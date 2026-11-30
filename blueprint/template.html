@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jain’s first conjecture — <!--VIEW_TITLE--></title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: white; color: #111; }
+body { display: flex; flex-direction: column; font: 14px Georgia, serif; }
+header { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; padding: 6px 10px; border-bottom: 1px solid #ddd; }
+h1 { font-size: 16px; margin: 0; }
+nav { display: flex; gap: 12px; font: 12px Arial, sans-serif; }
+nav a[aria-current] { color: #111; font-weight: bold; text-decoration: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 5px 12px; font: 12px Arial, sans-serif; }
+.legend span { white-space: nowrap; }
+.key { display: inline-block; width: 12px; height: 9px; border: 1px solid #888; border-radius: 50%; margin-right: 4px; }
+.proved { background: #c8e9ae; }.partial { background: #c4e2f3; }.conditional { background: #e5d9f2; }
+.controls { margin-left: auto; display: flex; align-items: center; gap: 5px; font: 12px Arial, sans-serif; }
+button { color: #111; background: #fff; border: 1px solid #bbb; border-radius: 2px; padding: 2px 7px; font: inherit; cursor: pointer; }
+button:hover { background: #eee; }
+a { color: #254f95; }
+#graph { flex: 1; min-height: 0; overflow: hidden; cursor: grab; touch-action: none; }
+#graph.dragging { cursor: grabbing; }
+#graph > svg { display: block; width: 100%; height: 100%; }
+.node { cursor: pointer; }
+.node:hover ellipse, .node:hover polygon { stroke: #111; stroke-width: 2; }
+.node a:focus { outline: none; }
+.node a:focus ellipse, .node a:focus polygon { stroke: #111; stroke-width: 3; }
+.edge { pointer-events: none; }
+dialog { width: min(560px, calc(100vw - 24px)); max-height: 80vh; padding: 16px 20px; border: 1px solid #777; overflow: auto; font: 14px/1.5 Georgia, serif; }
+dialog::backdrop { background: #0003; }
+dialog h2 { margin: 0 28px 8px 0; font-size: 19px; line-height: 1.2; }
+dialog h3 { font-size: 14px; margin: 14px 0 3px; }
+dialog p { margin: 8px 0; }
+dialog ul { margin: 4px 0; padding-left: 20px; }
+dialog li { margin: 3px 0; }
+dialog .close { position: absolute; right: 8px; top: 7px; font: 18px Arial, sans-serif; }
+dialog .meta { font: 12px Arial, sans-serif; color: #444; }
+dialog .sources { font: 12px/1.7 monospace; overflow-wrap: anywhere; }
+dialog .math-references { margin: 4px 0; padding-left: 20px; }
+dialog .math-references li { margin: 10px 0; }
+dialog .math-references p { margin: 2px 0; }
+dialog .reference-search { font-size: 12px; overflow-wrap: anywhere; }
+dialog .reference-note { color: #444; font-size: 12px; }
+@media print { header .controls { display: none; } #graph { overflow: visible; } }
+</style>
+<header>
+  <h1>Jain’s first conjecture</h1>
+  <div class="legend" aria-label="Node status">
+    <span><i class="key proved"></i>Formalized</span>
+    <span><i class="key partial"></i>Partial</span>
+    <span><i class="key"></i>Open</span>
+    <span><i class="key conditional"></i>Conditional</span>
+  </div>
+  <div class="controls">
+    <button id="zoom-out" aria-label="Zoom out">−</button>
+    <button id="zoom-in" aria-label="Zoom in">+</button>
+    <button id="fit">Fit</button>
+  </div>
+</header>
+<main id="graph" aria-label="Proof dependency DAG. Arrows point from prerequisites to results. Drag to pan; scroll to zoom; click a node for its statement, mathematical references and Lean sources.">
+<!--BLUEPRINT_DAG-->
+</main>
+<dialog id="detail" aria-labelledby="detail-title">
+  <button class="close" aria-label="Close result">×</button>
+  <div id="detail-body"></div>
+</dialog>
+<script>
+const data = /*BLUEPRINT_DATA*/;
+const nodes = new Map(data.nodes.map(n => [n.id, n]));
+const statusNames = {proved:'Formalized',partial:'Partial',open:'Open',conditional:'Conditional'};
+const graph = document.getElementById('graph');
+const svg = graph.querySelector('svg');
+const initial = svg.getAttribute('viewBox').split(/\s+/).map(Number);
+let box = [...initial], drag = null, moved = false;
+function redraw() { svg.setAttribute('viewBox', box.join(' ')); }
+function fit() { box = [...initial]; redraw(); }
+function zoom(factor, point) {
+  const newWidth = box[2] * factor;
+  if (newWidth < 150 || newWidth > initial[2] * 2) return;
+  const p = point || {x:box[0]+box[2]/2,y:box[1]+box[3]/2};
+  box = [p.x+(box[0]-p.x)*factor, p.y+(box[1]-p.y)*factor, newWidth, box[3]*factor];
+  redraw();
+}
+function localPoint(event) {
+  return new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+}
+document.getElementById('fit').onclick = fit;
+document.getElementById('zoom-in').onclick = () => zoom(0.75);
+document.getElementById('zoom-out').onclick = () => zoom(1/0.75);
+graph.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(Math.max(-150,Math.min(150,e.deltaY))*0.003),localPoint(e)); }, {passive:false});
+graph.addEventListener('pointerdown', e => {
+  if(e.button !== 0) return;
+  moved = false;
+  drag = {x:e.clientX,y:e.clientY,box:[...box],matrix:svg.getScreenCTM().inverse()};
+});
+graph.addEventListener('pointermove', e => {
+  if(!drag) return;
+  if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y) > 4) moved = true;
+  if(!moved) return;
+  const p = new DOMPoint(e.clientX,e.clientY).matrixTransform(drag.matrix);
+  const q = new DOMPoint(drag.x,drag.y).matrixTransform(drag.matrix);
+  box = [drag.box[0]-(p.x-q.x),drag.box[1]-(p.y-q.y),drag.box[2],drag.box[3]];
+  graph.classList.add('dragging'); redraw();
+});
+window.addEventListener('pointerup', () => { drag = null; graph.classList.remove('dragging'); });
+window.addEventListener('pointercancel', () => { drag = null; graph.classList.remove('dragging'); });
+const dialog = document.getElementById('detail');
+const body = document.getElementById('detail-body');
+function element(tag,text,cls) { const e=document.createElement(tag); if(text)e.textContent=text; if(cls)e.className=cls; return e; }
+function showMathReferences(n) {
+  const section=element('section'); section.setAttribute('aria-label','Mathematical references');
+  section.append(element('h3','Mathematical references'));
+  if(n.mathReferenceNote) section.append(element('p',n.mathReferenceNote,'reference-note'));
+  const list=element('ol',null,'math-references');
+  for(const id of n.mathReferences) {
+    const ref=data.mathReferences[id], source=data.mathSources[ref.source];
+    const item=element('li');
+    const citation=element(source.url?'a':'span',source.author+' — '+source.title);
+    if(source.url) {
+      citation.href=source.url+(source.linkType==='pdf'?'#page='+ref.page:'');
+      citation.target='_blank'; citation.rel='noopener';
+      citation.title=source.linkType==='pdf'?'Open online PDF page '+ref.page:'Open publication page';
+    }
+    item.append(citation,element('p',source.edition,'reference-note'),element('p',ref.location));
+    if(ref.search) item.append(element('p','Find in text: “'+ref.search+'”','reference-search'));
+    if(ref.note) item.append(element('p',ref.note,'reference-note'));
+    list.append(item);
+  }
+  section.append(list); body.append(section);
+}
+function show(id) {
+  const n = nodes.get(id); if(!n){showAlias(id);return;}
+  body.replaceChildren();
+  const h=element('h2',n.title); h.id='detail-title'; body.append(h);
+  body.append(element('p',`${n.mathContext} · ${statusNames[n.status]}`,'meta'));
+  body.append(element('p',n.summary));
+  showMathReferences(n);
+  if(n.scopeNote) body.append(element('p',n.scopeNote));
+  for(const [key,label] of [['done','Formalized'],['partial','Partly formalized'],['todo','Remaining']]) {
+    if(!n[key]?.length)continue;
+    body.append(element('h3',label)); const ul=element('ul');
+    for(const text of n[key])ul.append(element('li',text)); body.append(ul);
+  }
+  if(n.needs.length) {
+    body.append(element('h3','Dependencies')); const p=element('p');
+    n.needs.forEach((key,i)=>{ if(i)p.append(', '); const a=element('a',nodes.get(key).title); a.href='#'+key; a.onclick=e=>{e.preventDefault();show(key);}; p.append(a); }); body.append(p);
+  }
+  const sources=element('div',null,'sources');
+  for(const path of n.files){
+    const line=element('div');const a=element('a',path);a.href='../'+path;a.target='_blank';a.rel='noopener';line.append(a);sources.append(line);
+  }
+  if(sources.childElementCount){body.append(element('h3','Lean / project evidence'),sources);}
+  history.replaceState(null,'','#'+id);
+  if(!dialog.open)dialog.showModal();
+}
+function showAlias(id) {
+  const targets=data.meta.aliases?.[id]; if(!targets)return;
+  body.replaceChildren(); const h=element('h2','This block has been expanded'); h.id='detail-title'; body.append(h);
+  body.append(element('p','The former combined box now has these separate milestones.'));
+  const list=element('ul');
+  for(const key of targets){const li=element('li'), a=element('a',nodes.get(key).title); a.href='#'+key; a.onclick=e=>{e.preventDefault();show(key);};li.append(a);list.append(li);}
+  body.append(list); if(!dialog.open)dialog.showModal();
+}
+graph.addEventListener('click', e => {
+  const link=e.target.closest('a'); if(!link)return;
+  e.preventDefault(); if(moved){moved=false;return;}
+  show((link.getAttribute('href') || link.getAttribute('xlink:href')).slice(1));
+});
+dialog.querySelector('.close').onclick=()=>dialog.close();
+dialog.addEventListener('close',()=>history.replaceState(null,'',location.pathname+location.search));
+dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+for(const link of graph.querySelectorAll('.node a'))link.setAttribute('tabindex','0');
+fit();
+if(location.hash)show(location.hash.slice(1));
+window.addEventListener('hashchange',()=>{if(location.hash)show(location.hash.slice(1));});
+</script>
+</html>
