@@ -1,6 +1,7 @@
 # Frozen proof blueprint
 
-[Open the diagram](index.html): **289 milestones and 562 arrows** for the
+[Open the interactive diagram](index.html) or [the generated SVG](dependency_graph.svg):
+**289 milestones and 562 arrows** for the
 [remaining formalization plan](../leftover_plan.md). Every node is shown.
 Drag to pan, scroll or use +/− to zoom, and use Fit to see the whole graph.
 Click a node for its statement, status, prerequisites, mathematical references
@@ -22,13 +23,14 @@ proof-completion percentage is implied.
 ## What is frozen
 
 `frozen.json` fixes node IDs, titles, groups and prerequisites.
-`frozen_layout.svg` is the sole saved SVG and fixes every position, label and arrow.
+`frozen_layout.json` stores the fixed positions, labels, arrows and vector shapes.
 `frozen.lock.json` records the hashes and the explicit request authorizing the freeze.
-Ordinary builds verify the lock and apply current status colours to the graph
-embedded in `index.html`. They do not run Graphviz, change the layout, or write a
-second SVG. Status, explanations and evidence may change; helper lemmas belong in
-milestone details. A structural revision requires an explicit request and a
-separate refreeze.
+Every build verifies the lock and recreates `dependency_graph.svg` with current
+status colours. That same SVG is embedded in `index.html`. It is the only standalone
+SVG; the frozen layout is internal JSON data. Ordinary builds preserve the layout
+and do not run Graphviz. Status, explanations and evidence may change; helper
+lemmas belong in milestone details. A structural revision requires an explicit
+request and a separate refreeze.
 
 ## Rebuild and preview
 

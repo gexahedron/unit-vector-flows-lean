@@ -72,20 +72,39 @@ def structure(data):
     }
 
 
+def layout_data(element):
+    """Store the locked vector layout as data, not as a second published SVG."""
+    return {
+        "tag": element.tag,
+        "attributes": element.attrib,
+        "text": element.text,
+        "tail": element.tail,
+        "children": [layout_data(child) for child in element],
+    }
+
+
+def layout_element(data):
+    element = ET.Element(data["tag"], data["attributes"])
+    element.text, element.tail = data["text"], data["tail"]
+    element.extend(layout_element(child) for child in data["children"])
+    return element
+
+
 def freeze(data, reason):
     """Explicit structural revision, used only for a user-authorized refreeze."""
     assert reason.strip(), 'Record the explicit user request authorizing this freeze'
     (HERE / 'frozen.json').write_text(json.dumps(structure(data), ensure_ascii=False, indent=2) + '\n')
-    (HERE / 'frozen_layout.svg').write_text(dependency_graph(data))
+    layout = layout_data(ET.fromstring(dependency_graph(data)))
+    (HERE / 'frozen_layout.json').write_text(json.dumps(layout, ensure_ascii=False, indent=2) + '\n')
     lock = dict(date=data['meta']['freezeDate'], reason=reason,
                 nodes=len(data['nodes']), edges=sum(len(n['needs']) for n in data['nodes']),
                 files={name:hashlib.sha256((HERE/name).read_bytes()).hexdigest()
-                       for name in ('frozen.json','frozen_layout.svg')})
+                       for name in ('frozen.json','frozen_layout.json')})
     (HERE / 'frozen.lock.json').write_text(json.dumps(lock, indent=2) + '\n')
 
 
 def fixed_graph(data):
-    """No layout or topology regeneration: update status styling in the locked SVG."""
+    """Render the locked layout data with current status styling."""
     lock = json.loads((HERE / "frozen.lock.json").read_text())
     for name, digest in lock["files"].items():
         assert hashlib.sha256((HERE / name).read_bytes()).hexdigest() == digest, \
@@ -97,7 +116,7 @@ def fixed_graph(data):
     assert len(frozen) == len(inventory["nodes"]) == lock["nodes"]
     assert sum(len(node["needs"]) for node in frozen.values()) == lock["edges"]
     live = {node["id"]: node for node in data["nodes"]}
-    svg = ET.fromstring((HERE / "frozen_layout.svg").read_text())
+    svg = layout_element(json.loads((HERE / "frozen_layout.json").read_text()))
     groups = svg.findall(f".//{{{SVG_NS}}}g")
     svg_nodes = {group.attrib["id"].removeprefix("node-"): group
                  for group in groups if group.get("class") == "node"}
@@ -127,6 +146,7 @@ def write_page(template, data, svg):
     page = page.replace("<!--BLUEPRINT_DAG-->", svg)
     page = page.replace("<!--VIEW_TITLE-->", "frozen proof blueprint")
     (HERE / "index.html").write_text(page)
+    (HERE / "dependency_graph.svg").write_text(svg)
 
 
 def add_math_references(data, reference_dir=None):
