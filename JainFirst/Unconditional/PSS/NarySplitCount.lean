@@ -11,6 +11,8 @@ From the one-active-block equivalence `narySplitRigidEquiv` (package G6-T(a)):
 * `finite_isolatedStrip_of_blocks`: the isolated product fibre is finite as soon as every
   isolated factor fibre is (factor finiteness transported to the product, used for G6-T(e) in the
   reverse direction as well: `finite_isolatedStrip_factor_of_product`);
+* `sum_isolatedStrip_eq_sum_activeFactors`: for one endpoint pair, a one-moving-factor
+  equivalence computes its weighted count using only the factor fibres at that pair;
 * `sum_isolatedStrip_eq_splitCoeff`: any sum over isolated product orbits whose summand on an
   inserted orbit equals a factor summand is the split coefficient `splitCoeff` of the factor
   sums, in the block chord coordinates `blockChordEquiv`.
@@ -119,6 +121,27 @@ theorem finite_isolatedStrip_factor_of_all
   rw [hx v, hy v, update_self, update_self] at hv
   exact hv
 
+/-- The weighted count for one chosen pair of actual product chords. The factor
+weights, finite fibres and insertion identity are needed only at these endpoints. -/
+theorem sum_isolatedStrip_eq_sum_activeFactors {k : Type} [AddCommMonoid k]
+    [∀ v, DecidableEq (HamiltonianChord (A v) (T₀ v) (T₁ v))]
+    [Fintype (IsolatedStrip x y)] [∀ v, Fintype (IsolatedStrip (cr v x) (cr v y))]
+    (insert : IsolatedStrip x y ≃ NaryRigid
+      (fun w (a b : HamiltonianChord (A w) (T₀ w) (T₁ w)) ↦ IsolatedStrip a b)
+      (fun w ↦ cr w x) (fun w ↦ cr w y))
+    (g : IsolatedStrip x y → k) (gv : ∀ v, IsolatedStrip (cr v x) (cr v y) → k)
+    (hg : ∀ v (h : ∀ w, w ≠ v → cr w x = cr w y) q,
+      g (insert.symm ⟨v, ⟨h⟩, q⟩) = gv v q) :
+    ∑ q, g q = ∑ v, if ∀ w, w ≠ v → cr w x = cr w y then ∑ q, gv v q else 0 := by
+  classical
+  let S := fun w (a b : HamiltonianChord (A w) (T₀ w) (T₁ w)) ↦ IsolatedStrip a b
+  let : Fintype (NaryRigid S (fun w ↦ cr w x) (fun w ↦ cr w y)) := by
+    unfold NaryRigid
+    infer_instance
+  rw [← insert.symm.sum_comp]
+  exact (Finset.sum_congr rfl (fun ⟨v, ⟨h⟩, q⟩ _ ↦ hg v h q)).trans
+    (sum_naryRigid S (fun w ↦ cr w x) (fun w ↦ cr w y) gv)
+
 include hH hJ hL₀ hL₁ hstat in
 /-- **Isolated product counts are split coefficients of the factor counts.** For any finite
 weighted sum over the actual isolated product orbits whose summand at an inserted orbit is the
@@ -136,20 +159,8 @@ theorem sum_isolatedStrip_eq_splitCoeff {k : Type} [Field k]
     ∑ q, g q = splitCoeff (fun v a b ↦ ∑ q, gv v a b q)
       (blockChordEquiv ι A P hH hL₀ hL₁ x) (blockChordEquiv ι A P hH hL₀ hL₁ y) := by
   classical
-  let : Fintype (NaryRigid (fun w (a b : HamiltonianChord (A w) (T₀ w) (T₁ w)) ↦
-      IsolatedStrip a b) (fun w ↦ cr w x) (fun w ↦ cr w y)) := by
-    unfold NaryRigid
-    infer_instance
-  rw [← (narySplitRigidEquiv ι A P hH hJ hL₀ hL₁ hstat (x := x) (y := y)).symm.sum_comp]
-  have h1 : ∀ r : NaryRigid (fun w (a b : HamiltonianChord (A w) (T₀ w) (T₁ w)) ↦
-      IsolatedStrip a b) (fun w ↦ cr w x) (fun w ↦ cr w y),
-      g ((narySplitRigidEquiv ι A P hH hJ hL₀ hL₁ hstat (x := x) (y := y)).symm r) =
-        gv r.1 (cr r.1 x) (cr r.1 y) r.2.2 := by
-    rintro ⟨v, ⟨h⟩, q⟩
-    exact hg v h q
-  rw [Finset.sum_congr rfl fun r _ ↦ h1 r]
-  rw [sum_naryRigid (fun w (a b : HamiltonianChord (A w) (T₀ w) (T₁ w)) ↦ IsolatedStrip a b)
-    (fun w ↦ cr w x) (fun w ↦ cr w y) (fun v q ↦ gv v (cr v x) (cr v y) q)]
+  rw [sum_isolatedStrip_eq_sum_activeFactors ι A P hH hL₀ hL₁
+    (narySplitRigidEquiv ι A P hH hJ hL₀ hL₁ hstat) g (fun v ↦ gv v (cr v x) (cr v y)) hg]
   unfold splitCoeff
   refine Finset.sum_congr rfl fun v _ ↦ ?_
   rw [mul_ite, mul_one, mul_zero]

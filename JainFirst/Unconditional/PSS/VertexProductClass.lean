@@ -45,12 +45,14 @@ theorem selfDifferential_apply (b : G a a →₀ k) (z : G a a) [Fintype (G a a)
   refine Finset.sum_congr rfl fun x _ ↦ ?_
   rw [← Finsupp.smul_single_one, map_smul, Finsupp.smul_apply, smul_eq_mul]
 
-/-- **Surviving product class.** -/
-theorem homComplex_homology_zero_nontrivial_of_split (e : G a a ≃ ∀ v, Cf v) (u : G a a → kˣ)
+/-- Only rows meeting the cycle or columns meeting its detector enter the pairing. -/
+theorem homComplex_homology_zero_nontrivial_of_split_on_support (e : G a a ≃ ∀ v, Cf v) (u : G a a → kˣ)
     (d : ∀ v, Cf v → Cf v → k)
-    (hd : ∀ x y : G a a, selfDifferential deg C a (Finsupp.single x 1) y =
+    (c l : ∀ v, Cf v → k)
+    (hd : ∀ x y : G a a, ((∀ v, c v (e x v) ≠ 0) ∨ (∀ v, l v (e y v) ≠ 0)) →
+      selfDifferential deg C a (Finsupp.single x 1) y =
       (u x : k) * (u y : k)⁻¹ * splitCoeff d (e x) (e y))
-    (c l : ∀ v, Cf v → k) (hc : ∀ v b, ∑ a', c v a' * d v a' b = 0)
+    (hc : ∀ v b, ∑ a', c v a' * d v a' b = 0)
     (hl : ∀ v a', ∑ b, d v a' b * l v b = 0) (hcl : ∀ v, ∑ a', c v a' * l v a' = 1)
     (hdeg : ∀ x, (∀ v, c v (e x v) ≠ 0) → deg a a x = 0) :
     Nontrivial ((C.homComplex a a).homology 0) := by
@@ -66,9 +68,14 @@ theorem homComplex_homology_zero_nontrivial_of_split (e : G a a ≃ ∀ v, Cf v)
         (u z : k)⁻¹ * ((∏ v, c v (e x v)) * splitCoeff d (e x) (e z)) := by
       intro x
       change cc x * D (Finsupp.single x 1) z = _
-      rw [hd]
-      simp only [cc]
-      field_simp
+      by_cases nz : ∀ v, c v (e x v) ≠ 0
+      · rw [hd x z (Or.inl nz)]
+        simp only [cc]
+        field_simp
+      · push Not at nz
+        obtain ⟨v,hv⟩ := nz
+        have hz : (∏ j, c j (e x j)) = 0 := Finset.prod_eq_zero (Finset.mem_univ v) hv
+        simp [cc, hz]
     rw [Finset.sum_congr rfl fun x _ ↦ h1 x, ← Finset.mul_sum,
       Equiv.sum_comp e (fun x' ↦ (∏ v, c v (x' v)) * splitCoeff d x' (e z)),
       sum_prod_mul_splitCoeff d c hc, mul_zero]
@@ -79,9 +86,14 @@ theorem homComplex_homology_zero_nontrivial_of_split (e : G a a ≃ ∀ v, Cf v)
       intro y
       rw [selfDifferential_apply, Finset.sum_mul]
       refine Finset.sum_congr rfl fun x _ ↦ ?_
-      rw [hd]
-      simp only [lam]
-      field_simp
+      by_cases nz : ∀ v, l v (e y v) ≠ 0
+      · rw [hd x y (Or.inr nz)]
+        simp only [lam]
+        field_simp
+      · push Not at nz
+        obtain ⟨v,hv⟩ := nz
+        have hz : (∏ j, l j (e y j)) = 0 := Finset.prod_eq_zero (Finset.mem_univ v) hv
+        simp [lam, hz]
     rw [Finset.sum_congr rfl fun y _ ↦ h1 y, Finset.sum_comm]
     refine Finset.sum_eq_zero fun x _ ↦ ?_
     rw [← Finset.mul_sum, Equiv.sum_comp e (fun y' ↦ splitCoeff d (e x) y' * ∏ v, l v (y' v)),
@@ -121,5 +133,17 @@ theorem homComplex_homology_zero_nontrivial_of_split (e : G a a ≃ ∀ v, Cf v)
   have := hbdry b.val
   rw [hbval, hpair] at this
   exact one_ne_zero this
+
+/-- **Surviving product class.** -/
+theorem homComplex_homology_zero_nontrivial_of_split (e : G a a ≃ ∀ v, Cf v) (u : G a a → kˣ)
+    (d : ∀ v, Cf v → Cf v → k)
+    (hd : ∀ x y : G a a, selfDifferential deg C a (Finsupp.single x 1) y =
+      (u x : k) * (u y : k)⁻¹ * splitCoeff d (e x) (e y))
+    (c l : ∀ v, Cf v → k) (hc : ∀ v b, ∑ a', c v a' * d v a' b = 0)
+    (hl : ∀ v a', ∑ b, d v a' b * l v b = 0) (hcl : ∀ v, ∑ a', c v a' * l v a' = 1)
+    (hdeg : ∀ x, (∀ v, c v (e x v) ≠ 0) → deg a a x = 0) :
+    Nontrivial ((C.homComplex a a).homology 0) :=
+  homComplex_homology_zero_nontrivial_of_split_on_support deg C a e u d c l
+    (fun x y _ => hd x y) hc hl hcl hdeg
 
 end JainFirst.Unconditional.PSS

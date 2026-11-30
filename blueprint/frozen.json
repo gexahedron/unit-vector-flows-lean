@@ -6,14 +6,13 @@
     "Native charts and integer index",
     "Stable extraction",
     "Nonlinear gluing",
-    "Ordinary trine pearls",
-    "Ordinary antidiagonal pearls",
-    "Regular factors and split products",
-    "Full counted PSS",
-    "Universal torus normalization",
+    "Trine Hamiltonian strips",
+    "Antidiagonal Hamiltonian strips",
+    "Split products and continuation",
+    "Finite-coefficient torus counts",
     "Marked comparisons and transfer",
     "Counted units",
-    "Smith special model",
+    "One-object mirror model",
     "Algebraic foundations",
     "Final construction and verification"
   ],
@@ -32,18 +31,17 @@
     },
     {
       "id": "weights",
-      "title": "Common sphere weights",
+      "title": "Nowhere-zero polynomial circulation",
       "group": "Graph geometry",
-      "needs": [
-        "reduction"
-      ]
+      "needs": []
     },
     {
       "id": "background-lifts",
       "title": "Background cohomology lifts",
       "group": "Graph geometry",
       "needs": [
-        "weights"
+        "weights",
+        "relative-uct-square-weight-adapter"
       ]
     },
     {
@@ -79,7 +77,7 @@
       "title": "Vertex product potential",
       "group": "Graph geometry",
       "needs": [
-        "disc-evaluation",
+        "fixed-trine-potential",
         "graph-background"
       ]
     },
@@ -242,7 +240,8 @@
       "group": "Domains and selected data",
       "needs": [
         "coordinates",
-        "local-ends"
+        "local-ends",
+        "polygon-expansion"
       ]
     },
     {
@@ -905,16 +904,6 @@
       ]
     },
     {
-      "id": "compact-D",
-      "title": "Selected D compactification",
-      "group": "Nonlinear gluing",
-      "needs": [
-        "corner-compatibility",
-        "face-list",
-        "finite-rigid-fibres"
-      ]
-    },
-    {
       "id": "compact-S",
       "title": "Source S compactification",
       "group": "Nonlinear gluing",
@@ -926,7 +915,7 @@
     },
     {
       "id": "compact-T",
-      "title": "Universal T compactification",
+      "title": "Torus-only compactification",
       "group": "Nonlinear gluing",
       "needs": [
         "corner-compatibility",
@@ -936,350 +925,144 @@
     },
     {
       "id": "count-identities",
-      "title": "Polygon boundary identities",
+      "title": "Source and torus count identities",
       "group": "Nonlinear gluing",
       "needs": [
-        "compact-D",
         "compact-S",
         "compact-T",
-        "polygon-count-parity"
+        "polygon-count-parity",
+        "graph-strip-parity"
       ]
     },
     {
       "id": "topology",
       "title": "Trine projective topology",
-      "group": "Ordinary trine pearls",
+      "group": "Trine Hamiltonian strips",
       "needs": []
     },
     {
-      "id": "trine-classes",
-      "title": "Integral trine classes",
-      "group": "Ordinary trine pearls",
+      "id": "quotient-sphere-test",
+      "title": "Relative homomorphisms on spheres",
+      "group": "Trine Hamiltonian strips",
       "needs": [
         "topology"
       ]
     },
     {
-      "id": "discs",
-      "title": "Basic trine discs",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "trine-classes"
-      ]
-    },
-    {
-      "id": "trine-area",
-      "title": "Trine area homomorphism",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "trine-classes",
-        "discs"
-      ]
-    },
-    {
-      "id": "trine-maslov",
-      "title": "Trine Maslov homomorphism",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "trine-classes",
-        "discs"
-      ]
-    },
-    {
-      "id": "simple-disc-decomposition",
-      "title": "Simple-disc decomposition",
-      "group": "Ordinary trine pearls",
+      "id": "trine-minimal-types",
+      "title": "Three possible minimal-disc types",
+      "group": "Trine Hamiltonian strips",
       "needs": [
         "trine-maslov"
       ]
     },
     {
-      "id": "trine-support",
-      "title": "Minimal-disc class support",
-      "group": "Ordinary trine pearls",
+      "id": "trine-area",
+      "title": "Area from the sphere evaluations",
+      "group": "Trine Hamiltonian strips",
       "needs": [
-        "trine-maslov",
-        "discs"
+        "quotient-sphere-test"
+      ]
+    },
+    {
+      "id": "trine-maslov",
+      "title": "Maslov index and diagonal intersections",
+      "group": "Trine Hamiltonian strips",
+      "needs": [
+        "quotient-sphere-test"
       ]
     },
     {
       "id": "trine-J0-compactness",
       "title": "Adapted minimal-disc compactness",
-      "group": "Ordinary trine pearls",
+      "group": "Trine Hamiltonian strips",
       "needs": [
-        "trine-support"
+        "trine-minimal-types",
+        "trine-area"
       ]
     },
     {
       "id": "trine-character",
-      "title": "Trine relative character",
-      "group": "Ordinary trine pearls",
+      "title": "Weights from diagonal intersections",
+      "group": "Trine Hamiltonian strips",
       "needs": [
-        "trine-classes"
+        "quotient-sphere-test"
       ]
     },
     {
       "id": "trine-weight-cancellation",
-      "title": "Trine weight cancellation",
-      "group": "Ordinary trine pearls",
+      "title": "Explicit diagonal-disc weights",
+      "group": "Trine Hamiltonian strips",
       "needs": [
+        "weights",
         "trine-character"
+      ]
+    },
+    {
+      "id": "relative-uct-square-weight-adapter",
+      "title": "Relative lift over the finite coefficient field",
+      "group": "Trine Hamiltonian strips",
+      "needs": [
+        "quotient-sphere-test",
+        "trine-weight-cancellation",
+        "topology"
       ]
     },
     {
       "id": "disc-evaluation",
-      "title": "Minimal-disc evaluation degree",
-      "group": "Ordinary trine pearls",
+      "title": "Finite cyclically equivalent evaluation fibres",
+      "group": "Trine Hamiltonian strips",
       "needs": [
         "trine-J0-compactness",
-        "trine-character"
-      ]
-    },
-    {
-      "id": "marked-cycle",
-      "title": "Integral evaluation cycle",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "disc-evaluation",
-        "trine-classes"
-      ]
-    },
-    {
-      "id": "trine-cup",
-      "title": "RP³ cup algebra",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "topology"
+        "trine-minimal-types"
       ]
     },
     {
       "id": "trine-morse",
-      "title": "Perfect trine Morse complex",
-      "group": "Ordinary trine pearls",
+      "title": "Sheared flags and the four local degrees",
+      "group": "Trine Hamiltonian strips",
       "needs": [
         "topology"
       ]
     },
     {
-      "id": "morse-unary",
-      "title": "Pure Morse unary count",
-      "group": "Ordinary trine pearls",
+      "id": "fixed-trine-potential",
+      "title": "Zero curvature at fixed J₀",
+      "group": "Trine Hamiltonian strips",
       "needs": [
-        "trine-morse"
+        "disc-evaluation",
+        "trine-weight-cancellation"
       ]
     },
     {
-      "id": "morse-binary",
-      "title": "Pure Morse binary count",
-      "group": "Ordinary trine pearls",
+      "id": "small-H-support",
+      "title": "Small-Hamiltonian energy and index",
+      "group": "Trine Hamiltonian strips",
       "needs": [
-        "trine-morse"
+        "trine-area",
+        "trine-maslov",
+        "polygon-index",
+        "small-energy"
       ]
     },
     {
-      "id": "maslov",
-      "title": "Adapted one-disc carrier",
-      "group": "Ordinary trine pearls",
+      "id": "native-local-even-class",
+      "title": "An even cycle detected against the fourth column",
+      "group": "Trine Hamiltonian strips",
       "needs": [
-        "discs",
-        "trine-morse"
-      ]
-    },
-    {
-      "id": "unary-morse-end",
-      "title": "Broken Morse endpoint",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "maslov",
-        "morse-unary"
-      ]
-    },
-    {
-      "id": "minimum-unary-compactification",
-      "title": "Minimum unary compactification",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "maslov",
-        "unary-morse-end"
-      ]
-    },
-    {
-      "id": "trine-unary-table",
-      "title": "Adapted unary count table",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "minimum-unary-compactification",
-        "trine-classes"
-      ]
-    },
-    {
-      "id": "top-unary-compactification",
-      "title": "Top unary compactification",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "trine-unary-table"
-      ]
-    },
-    {
-      "id": "ordinary-neighborhood",
-      "title": "Ordinary parameter neighborhood",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "trine-morse"
-      ]
-    },
-    {
-      "id": "ordinary-first-incidence",
-      "title": "Ordinary first-incidence equality",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "ordinary-neighborhood",
-        "marked-cycle"
-      ]
-    },
-    {
-      "id": "ordinary-classical-product",
-      "title": "Ordinary classical product counts",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "ordinary-neighborhood",
-        "morse-binary"
-      ]
-    },
-    {
-      "id": "ordinary-unary-regularity",
-      "title": "Ordinary unary regularity",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "ordinary-neighborhood",
-        "simple-disc-decomposition"
-      ]
-    },
-    {
-      "id": "ordinary-binary-regularity",
-      "title": "Mixed pearl regularity",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "ordinary-neighborhood",
-        "simple-disc-decomposition"
-      ]
-    },
-    {
-      "id": "pearl-class-support",
-      "title": "Pearl finite class support",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "ordinary-unary-regularity",
-        "ordinary-binary-regularity",
-        "trine-maslov"
-      ]
-    },
-    {
-      "id": "pearl-compactification",
-      "title": "Ordinary pearl compactification",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "ordinary-unary-regularity",
-        "ordinary-binary-regularity",
-        "pearl-class-support"
-      ]
-    },
-    {
-      "id": "pearl-gluing",
-      "title": "Ordinary pearl gluing",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "pearl-compactification",
-        "ordinary-binary-regularity"
-      ]
-    },
-    {
-      "id": "boundary-sweep",
-      "title": "Ordinary integral boundary sweep",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "ordinary-first-incidence",
-        "pearl-compactification"
-      ]
-    },
-    {
-      "id": "mixed-Leibniz-11",
-      "title": "Leibniz identity at (1,1)",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "pearl-gluing",
-        "pearl-class-support"
-      ]
-    },
-    {
-      "id": "mixed-Leibniz-12",
-      "title": "Leibniz identity at (1,2)",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "pearl-gluing",
-        "pearl-class-support"
-      ]
-    },
-    {
-      "id": "low-binary-acceptance",
-      "title": "Actual LowBinaryAccepted data",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "boundary-sweep",
-        "mixed-Leibniz-11",
-        "mixed-Leibniz-12",
-        "ordinary-classical-product"
-      ]
-    },
-    {
-      "id": "low-binary-local",
-      "title": "Multiplicative collapse implication",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "low-binary-acceptance",
-        "trine-weight-cancellation",
-        "trine-cup"
-      ]
-    },
-    {
-      "id": "trine-zero-differential",
-      "title": "Ordinary trine zero differential",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "low-binary-local",
-        "low-binary-acceptance"
-      ]
-    },
-    {
-      "id": "trine-wide",
-      "title": "Ordinary trine nonvanishing",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "trine-zero-differential",
-        "trine-morse"
-      ]
-    },
-    {
-      "id": "pearl-source",
-      "title": "Ordinary pearl source theorem",
-      "group": "Ordinary trine pearls",
-      "needs": [
-        "pearl-gluing",
-        "mixed-Leibniz-11",
-        "mixed-Leibniz-12",
-        "trine-zero-differential"
+        "three-forward-cycles"
       ]
     },
     {
       "id": "antidiagonal-topology",
       "title": "Antidiagonal relative topology",
-      "group": "Ordinary antidiagonal pearls",
+      "group": "Antidiagonal Hamiltonian strips",
       "needs": []
     },
     {
       "id": "antidiagonal-area",
       "title": "Antidiagonal area",
-      "group": "Ordinary antidiagonal pearls",
+      "group": "Antidiagonal Hamiltonian strips",
       "needs": [
         "antidiagonal-topology"
       ]
@@ -1287,7 +1070,7 @@
     {
       "id": "antidiagonal-maslov",
       "title": "Antidiagonal Maslov index",
-      "group": "Ordinary antidiagonal pearls",
+      "group": "Antidiagonal Hamiltonian strips",
       "needs": [
         "antidiagonal-topology",
         "antidiagonal-area"
@@ -1296,58 +1079,41 @@
     {
       "id": "edge-curvature",
       "title": "Antidiagonal curvature vanishing",
-      "group": "Ordinary antidiagonal pearls",
+      "group": "Antidiagonal Hamiltonian strips",
       "needs": [
         "antidiagonal-maslov"
       ]
     },
     {
       "id": "antidiagonal-morse",
-      "title": "Perfect antidiagonal Morse data",
-      "group": "Ordinary antidiagonal pearls",
+      "title": "Two even antidiagonal chords",
+      "group": "Antidiagonal Hamiltonian strips",
       "needs": [
-        "antidiagonal-topology"
-      ]
-    },
-    {
-      "id": "antidiagonal-regularity",
-      "title": "Ordinary antidiagonal regularity",
-      "group": "Ordinary antidiagonal pearls",
-      "needs": [
-        "antidiagonal-morse",
-        "antidiagonal-maslov"
+        "antidiagonal-topology",
+        "factor-data"
       ]
     },
     {
       "id": "antidiagonal-zero-differential",
-      "title": "Antidiagonal zero differential",
-      "group": "Ordinary antidiagonal pearls",
+      "title": "Odd differential on even chords",
+      "group": "Antidiagonal Hamiltonian strips",
       "needs": [
-        "antidiagonal-regularity",
+        "antidiagonal-morse",
         "edge-curvature"
-      ]
-    },
-    {
-      "id": "edge-wide",
-      "title": "Ordinary antidiagonal nonvanishing",
-      "group": "Ordinary antidiagonal pearls",
-      "needs": [
-        "antidiagonal-zero-differential",
-        "antidiagonal-morse"
       ]
     },
     {
       "id": "factor-data",
       "title": "Factor chord data",
-      "group": "Regular factors and split products",
+      "group": "Split products and continuation",
       "needs": [
         "pairs"
       ]
     },
     {
       "id": "factor-variations",
-      "title": "Factor parameter richness",
-      "group": "Regular factors and split products",
+      "title": "Interior variations with fixed boundary J₀",
+      "group": "Split products and continuation",
       "needs": [
         "factor-data"
       ]
@@ -1355,7 +1121,7 @@
     {
       "id": "factor-spaces",
       "title": "Factor strip completions",
-      "group": "Regular factors and split products",
+      "group": "Split products and continuation",
       "needs": [
         "factor-data",
         "carriers"
@@ -1364,7 +1130,7 @@
     {
       "id": "factor-fredholm",
       "title": "Factor Fredholm theorem",
-      "group": "Regular factors and split products",
+      "group": "Split products and continuation",
       "needs": [
         "factor-spaces",
         "strip-fredholm"
@@ -1373,25 +1139,16 @@
     {
       "id": "factor-decay",
       "title": "Factor exponential decay",
-      "group": "Regular factors and split products",
+      "group": "Split products and continuation",
       "needs": [
         "factor-data",
         "decay"
       ]
     },
     {
-      "id": "factor-index",
-      "title": "Factor integer index",
-      "group": "Regular factors and split products",
-      "needs": [
-        "factor-fredholm",
-        "polygon-index"
-      ]
-    },
-    {
       "id": "factor-stationary",
       "title": "Factor stationary invertibility",
-      "group": "Regular factors and split products",
+      "group": "Split products and continuation",
       "needs": [
         "factor-fredholm",
         "constant-inverse"
@@ -1400,7 +1157,7 @@
     {
       "id": "factor-unique-continuation",
       "title": "Factor unique continuation",
-      "group": "Regular factors and split products",
+      "group": "Split products and continuation",
       "needs": [
         "factor-spaces"
       ]
@@ -1408,7 +1165,7 @@
     {
       "id": "factor-regularity",
       "title": "Regular factor selection",
-      "group": "Regular factors and split products",
+      "group": "Split products and continuation",
       "needs": [
         "factor-variations",
         "factor-fredholm",
@@ -1418,55 +1175,9 @@
       ]
     },
     {
-      "id": "factor-compactness",
-      "title": "Factor compactness",
-      "group": "Regular factors and split products",
-      "needs": [
-        "factor-regularity",
-        "factor-index",
-        "full-extraction"
-      ]
-    },
-    {
-      "id": "factor-class-support",
-      "title": "Factor finite class support",
-      "group": "Regular factors and split products",
-      "needs": [
-        "factor-compactness"
-      ]
-    },
-    {
-      "id": "factor-gluing",
-      "title": "Factor gluing",
-      "group": "Regular factors and split products",
-      "needs": [
-        "factor-regularity",
-        "factor-compactness",
-        "collar-coverage"
-      ]
-    },
-    {
-      "id": "factor-boundary",
-      "title": "Factor boundary identity",
-      "group": "Regular factors and split products",
-      "needs": [
-        "factor-gluing",
-        "factor-class-support"
-      ]
-    },
-    {
-      "id": "factor-complexes",
-      "title": "Actual factor Floer complexes",
-      "group": "Regular factors and split products",
-      "needs": [
-        "factor-boundary",
-        "factor-index"
-      ]
-    },
-    {
       "id": "split-data",
-      "title": "Regular split datum",
-      "group": "Regular factors and split products",
+      "title": "Regular split strip data",
+      "group": "Split products and continuation",
       "needs": [
         "factor-regularity",
         "factor-stationary"
@@ -1474,26 +1185,35 @@
     },
     {
       "id": "split-active-factor",
-      "title": "Single active strip factor",
-      "group": "Regular factors and split products",
+      "title": "One moving factor in an isolated product strip",
+      "group": "Split products and continuation",
       "needs": [
         "split-data",
-        "factor-index"
+        "factor-stationary"
       ]
     },
     {
-      "id": "split-degree",
-      "title": "Split degree additivity",
-      "group": "Regular factors and split products",
+      "id": "vertex-tuple-parity",
+      "title": "Parity on the even support",
+      "group": "Split products and continuation",
       "needs": [
-        "factor-index",
+        "split-data",
+        "trine-morse"
+      ]
+    },
+    {
+      "id": "edge-tuple-parity",
+      "title": "Even parity of every edge tuple",
+      "group": "Split products and continuation",
+      "needs": [
+        "antidiagonal-morse",
         "split-data"
       ]
     },
     {
       "id": "split-class",
-      "title": "Split capped-class decomposition",
-      "group": "Regular factors and split products",
+      "title": "Relative classes of isolated product strips",
+      "group": "Split products and continuation",
       "needs": [
         "signed-classes",
         "split-data"
@@ -1501,222 +1221,71 @@
     },
     {
       "id": "split-character",
-      "title": "Arbitrary-lift factorization",
-      "group": "Regular factors and split products",
+      "title": "Weights of isolated product strips",
+      "group": "Split products and continuation",
       "needs": [
         "split-class",
         "graph-background"
       ]
     },
     {
-      "id": "split-chain",
-      "title": "Split tensor chain isomorphism",
-      "group": "Regular factors and split products",
-      "needs": [
-        "factor-complexes",
-        "split-active-factor",
-        "split-degree",
-        "split-character"
-      ]
-    },
-    {
-      "id": "tensor",
-      "title": "Periodic Künneth algebra",
-      "group": "Regular factors and split products",
-      "needs": []
-    },
-    {
-      "id": "split-kunneth",
-      "title": "Geometric Künneth comparison",
-      "group": "Regular factors and split products",
-      "needs": [
-        "split-chain",
-        "tensor"
-      ]
-    },
-    {
       "id": "continuation-maps",
-      "title": "Class-preserving continuation",
-      "group": "Regular factors and split products",
+      "title": "Weighted strip continuation",
+      "group": "Split products and continuation",
       "needs": [
-        "factor-complexes",
         "split-data",
-        "compact-D"
+        "compact-S",
+        "cap-gauge"
       ]
     },
     {
       "id": "continuation-homotopies",
       "title": "Continuation inverse homotopies",
-      "group": "Regular factors and split products",
+      "group": "Split products and continuation",
       "needs": [
-        "continuation-maps"
-      ]
-    },
-    {
-      "id": "mixed-pss-carrier",
-      "title": "Elementary mixed PSS carrier",
-      "group": "Full counted PSS",
-      "needs": [
-        "signed-classes",
-        "polygon-expansion",
-        "trine-morse"
-      ]
-    },
-    {
-      "id": "pss-families",
-      "title": "Full PSS parameter families",
-      "group": "Full counted PSS",
-      "needs": [
-        "mixed-pss-carrier",
-        "factor-complexes",
-        "pearl-gluing"
-      ]
-    },
-    {
-      "id": "pss-regularity",
-      "title": "PSS regularity",
-      "group": "Full counted PSS",
-      "needs": [
-        "pss-families",
-        "factor-regularity",
-        "evaluation-transversality"
-      ]
-    },
-    {
-      "id": "pss-class-support",
-      "title": "PSS finite class support",
-      "group": "Full counted PSS",
-      "needs": [
-        "pss-regularity",
-        "factor-class-support",
-        "pearl-class-support"
-      ]
-    },
-    {
-      "id": "pss-compactification",
-      "title": "PSS compactification",
-      "group": "Full counted PSS",
-      "needs": [
-        "pss-regularity",
-        "full-extraction"
-      ]
-    },
-    {
-      "id": "pss-gluing",
-      "title": "PSS gluing",
-      "group": "Full counted PSS",
-      "needs": [
-        "pss-compactification",
-        "pss-regularity"
-      ]
-    },
-    {
-      "id": "pss-forward",
-      "title": "Pearl-to-Floer chain map",
-      "group": "Full counted PSS",
-      "needs": [
-        "pss-gluing",
-        "pss-class-support"
-      ]
-    },
-    {
-      "id": "pss-reverse",
-      "title": "Floer-to-pearl chain map",
-      "group": "Full counted PSS",
-      "needs": [
-        "pss-gluing",
-        "pss-class-support"
-      ]
-    },
-    {
-      "id": "pss-floer-homotopy",
-      "title": "PSS Floer composite homotopy",
-      "group": "Full counted PSS",
-      "needs": [
-        "pss-forward",
-        "pss-reverse",
-        "continuation-maps"
-      ]
-    },
-    {
-      "id": "pss-pearl-homotopy",
-      "title": "PSS pearl composite homotopy",
-      "group": "Full counted PSS",
-      "needs": [
-        "pss-forward",
-        "pss-reverse"
-      ]
-    },
-    {
-      "id": "pss-continuation",
-      "title": "PSS continuation compatibility",
-      "group": "Full counted PSS",
-      "needs": [
-        "pss-forward",
-        "pss-reverse",
-        "continuation-homotopies"
-      ]
-    },
-    {
-      "id": "pss-source",
-      "title": "Capped PSS source theorem",
-      "group": "Full counted PSS",
-      "needs": [
-        "pss-floer-homotopy",
-        "pss-pearl-homotopy",
-        "pss-continuation"
-      ]
-    },
-    {
-      "id": "vertex-pss",
-      "title": "Global vertex PSS acceptance",
-      "group": "Full counted PSS",
-      "needs": [
-        "pss-source",
-        "split-kunneth",
-        "continuation-homotopies",
-        "cap-gauge"
-      ]
-    },
-    {
-      "id": "edge-pss",
-      "title": "Global edge PSS acceptance",
-      "group": "Full counted PSS",
-      "needs": [
-        "pss-source",
-        "split-kunneth",
-        "continuation-homotopies",
-        "cap-gauge"
+        "continuation-maps",
+        "collar-coverage"
       ]
     },
     {
       "id": "vertex-self-nonzero",
       "title": "Vertex self-Floer nonvanishing",
-      "group": "Full counted PSS",
+      "group": "Split products and continuation",
       "needs": [
-        "vertex-pss",
-        "trine-wide"
+        "vertex-product-class",
+        "continuation-homotopies"
       ]
     },
     {
       "id": "edge-self-nonzero",
       "title": "Edge self-Floer nonvanishing",
-      "group": "Full counted PSS",
+      "group": "Split products and continuation",
       "needs": [
-        "edge-pss",
-        "edge-wide"
+        "antidiagonal-zero-differential",
+        "edge-tuple-parity",
+        "continuation-homotopies"
+      ]
+    },
+    {
+      "id": "vertex-product-class",
+      "title": "Tensor product of the even detectors",
+      "group": "Split products and continuation",
+      "needs": [
+        "native-local-even-class",
+        "product-strip-coefficients",
+        "vertex-tuple-parity"
       ]
     },
     {
       "id": "torus-character",
       "title": "Equator background lift",
-      "group": "Universal torus normalization",
+      "group": "Finite-coefficient torus counts",
       "needs": []
     },
     {
       "id": "hemisphere-weights",
       "title": "Hemisphere weights",
-      "group": "Universal torus normalization",
+      "group": "Finite-coefficient torus counts",
       "needs": [
         "torus-character"
       ]
@@ -1724,138 +1293,93 @@
     {
       "id": "critical-torus",
       "title": "Critical local system",
-      "group": "Universal torus normalization",
+      "group": "Finite-coefficient torus counts",
       "needs": [
         "hemisphere-weights"
-      ]
-    },
-    {
-      "id": "hemisphere-cancellation",
-      "title": "Morse hemisphere cancellation",
-      "group": "Universal torus normalization",
-      "needs": [
-        "critical-torus"
-      ]
-    },
-    {
-      "id": "toric-disc-evaluation",
-      "title": "Toric disc evaluation degrees",
-      "group": "Universal torus normalization",
-      "needs": [
-        "hemisphere-weights"
-      ]
-    },
-    {
-      "id": "toric-pearl",
-      "title": "Universal toric pearl complex",
-      "group": "Universal torus normalization",
-      "needs": [
-        "toric-disc-evaluation",
-        "hemisphere-cancellation",
-        "pearl-gluing"
-      ]
-    },
-    {
-      "id": "toric-spectral-sequence",
-      "title": "Toric pearl spectral sequence",
-      "group": "Universal torus normalization",
-      "needs": [
-        "toric-pearl"
-      ]
-    },
-    {
-      "id": "toric-jacobian",
-      "title": "Torus Jacobian identification",
-      "group": "Universal torus normalization",
-      "needs": [
-        "toric-spectral-sequence",
-        "koszul",
-        "laurent"
       ]
     },
     {
       "id": "universal-marked-data",
-      "title": "Universal marked-disc data",
-      "group": "Universal torus normalization",
+      "title": "Torus marked-disc data over A",
+      "group": "Finite-coefficient torus counts",
       "needs": [
-        "toric-disc-evaluation",
+        "critical-torus",
         "evaluation-transversality"
       ]
     },
     {
       "id": "universal-incidence",
-      "title": "Universal incidence counts",
-      "group": "Universal torus normalization",
+      "title": "Finite marked incidence counts",
+      "group": "Finite-coefficient torus counts",
       "needs": [
-        "universal-marked-data"
+        "universal-marked-data",
+        "marked-compactification"
       ]
     },
     {
       "id": "universal-CO-boundary",
-      "title": "Universal closed–open equation",
-      "group": "Universal torus normalization",
+      "title": "Closed–open cycle equation",
+      "group": "Finite-coefficient torus counts",
       "needs": [
         "universal-incidence",
-        "marked-compactification",
-        "marked-gluing"
-      ]
-    },
-    {
-      "id": "divisor-normalization",
-      "title": "Divisor normalization xᵢ ↦ zᵢ",
-      "group": "Universal torus normalization",
-      "needs": [
-        "universal-incidence",
-        "toric-jacobian"
-      ]
-    },
-    {
-      "id": "torus-model-comparison",
-      "title": "Selected torus model comparison",
-      "group": "Universal torus normalization",
-      "needs": [
-        "toric-pearl",
-        "torus-strip-regularity",
-        "pss-source"
+        "marked-gluing",
+        "count-identities"
       ]
     },
     {
       "id": "universal-algebra",
-      "title": "Twisted algebra compatibility",
-      "group": "Universal torus normalization",
+      "title": "Multiplicativity of the finite marked count",
+      "group": "Finite-coefficient torus counts",
       "needs": [
         "universal-CO-boundary",
-        "divisor-normalization",
-        "torus-model-comparison"
+        "cohomology-algebra"
       ]
     },
     {
-      "id": "universal-comparison",
-      "title": "UniversalTorusComparison",
-      "group": "Universal torus normalization",
+      "id": "finite-quantum-ring",
+      "title": "Finite quantum coefficient algebra",
+      "group": "Finite-coefficient torus counts",
       "needs": [
-        "torus-model-comparison",
-        "divisor-normalization",
+        "laurent"
+      ]
+    },
+    {
+      "id": "finite-torus-basis",
+      "title": "Split torus complex over A",
+      "group": "Finite-coefficient torus counts",
+      "needs": [
+        "finite-quantum-ring",
+        "hemisphere-weights",
+        "torus-strip-regularity",
+        "compact-T"
+      ]
+    },
+    {
+      "id": "pole-divisor-count",
+      "title": "Pole counts and the residual unit",
+      "group": "Finite-coefficient torus counts",
+      "needs": [
+        "universal-incidence",
+        "universal-CO-boundary",
+        "finite-torus-basis"
+      ]
+    },
+    {
+      "id": "primitive-unit",
+      "title": "Scalar action of a primitive unit",
+      "group": "Finite-coefficient torus counts",
+      "needs": [
+        "finite-quantum-ring"
+      ]
+    },
+    {
+      "id": "finite-CO-injective",
+      "title": "Native finite-coefficient CO⁰ injectivity",
+      "group": "Finite-coefficient torus counts",
+      "needs": [
+        "primitive-unit",
+        "pole-divisor-count",
         "universal-algebra"
-      ]
-    },
-    {
-      "id": "completed-CO-bijective",
-      "title": "Completed closed–open bijectivity",
-      "group": "Universal torus normalization",
-      "needs": [
-        "universal-comparison",
-        "flat-base-change",
-        "jacobian-nilpotence"
-      ]
-    },
-    {
-      "id": "universal-self-nonzero",
-      "title": "Universal torus nonvanishing",
-      "group": "Universal torus normalization",
-      "needs": [
-        "universal-comparison",
-        "completed-CO-bijective"
       ]
     },
     {
@@ -1913,12 +1437,15 @@
       ]
     },
     {
-      "id": "source-completed",
-      "title": "Source completed carrier",
+      "id": "finite-smith-square",
+      "title": "Smith comparison for the finite quotient",
       "group": "Marked comparisons and transfer",
       "needs": [
-        "source-CO",
-        "completion"
+        "finite-quantum-ring",
+        "jacobian-nilpotence",
+        "universal-CO-boundary",
+        "quantum-identification",
+        "source-Hochschild"
       ]
     },
     {
@@ -1941,30 +1468,12 @@
       ]
     },
     {
-      "id": "completed-square",
-      "title": "Completed comparison square",
-      "group": "Marked comparisons and transfer",
-      "needs": [
-        "source-completed",
-        "quantum-identification",
-        "universal-comparison"
-      ]
-    },
-    {
       "id": "Hochschild-square",
       "title": "Hochschild comparison square",
       "group": "Marked comparisons and transfer",
       "needs": [
         "source-Hochschild",
         "quantum-identification"
-      ]
-    },
-    {
-      "id": "completed-injectivity",
-      "title": "Completed-target injectivity",
-      "group": "Marked comparisons and transfer",
-      "needs": [
-        "completed-square"
       ]
     },
     {
@@ -2024,14 +1533,11 @@
     },
     {
       "id": "smith-transfer-source",
-      "title": "Smith transfer source theorem",
+      "title": "Finite Smith transfer on source subspaces",
       "group": "Marked comparisons and transfer",
       "needs": [
-        "completed-injectivity",
-        "Hochschild-square",
-        "CO-OC-adjointness",
-        "Cardy",
-        "unit-cycle-laws"
+        "finite-smith-square",
+        "Hochschild-square"
       ]
     },
     {
@@ -2040,7 +1546,7 @@
       "group": "Marked comparisons and transfer",
       "needs": [
         "smith-transfer-source",
-        "completed-CO-bijective"
+        "finite-CO-injective"
       ]
     },
     {
@@ -2128,168 +1634,21 @@
       ]
     },
     {
-      "id": "mixed-unit-homotopies",
-      "title": "Same-functor unit homotopies",
+      "id": "source-unit-model",
+      "title": "Source unit and bar comparison",
       "group": "Counted units",
       "needs": [
         "reverse-unit-functor",
-        "count-identities"
-      ]
-    },
-    {
-      "id": "unit-cochain-equations",
-      "title": "All-cochain unit equations",
-      "group": "Counted units",
-      "needs": [
-        "mixed-unit-homotopies",
         "unit-cycle-laws"
       ]
     },
     {
-      "id": "special-morse",
-      "title": "Special perfect Morse data",
-      "group": "Smith special model",
+      "id": "torus-laurent-model",
+      "title": "Smith’s functor on the critical torus",
+      "group": "One-object mirror model",
       "needs": [
-        "critical-torus"
-      ]
-    },
-    {
-      "id": "special-gauge",
-      "title": "Gauge hypertori",
-      "group": "Smith special model",
-      "needs": [
-        "special-morse"
-      ]
-    },
-    {
-      "id": "special-trees",
-      "title": "Special pearly-tree counts",
-      "group": "Smith special model",
-      "needs": [
-        "special-gauge",
-        "pearl-gluing"
-      ]
-    },
-    {
-      "id": "special-differential",
-      "title": "Special pearl differential",
-      "group": "Smith special model",
-      "needs": [
-        "special-trees"
-      ]
-    },
-    {
-      "id": "special-mixed",
-      "title": "Curved mixed object",
-      "group": "Smith special model",
-      "needs": [
-        "special-trees"
-      ]
-    },
-    {
-      "id": "special-map",
-      "title": "Specified special source map",
-      "group": "Smith special model",
-      "needs": [
-        "special-differential",
-        "special-mixed"
-      ]
-    },
-    {
-      "id": "wedge-action",
-      "title": "Leading wedge action",
-      "group": "Smith special model",
-      "needs": [
-        "special-map",
-        "koszul"
-      ]
-    },
-    {
-      "id": "filtration-correction",
-      "title": "Lower-filtration correction",
-      "group": "Smith special model",
-      "needs": [
-        "wedge-action"
-      ]
-    },
-    {
-      "id": "endomorphism-conjugation",
-      "title": "Endomorphism model conjugation",
-      "group": "Smith special model",
-      "needs": [
-        "filtration-correction",
-        "koszul"
-      ]
-    },
-    {
-      "id": "special-source-quasiiso",
-      "title": "Special-source quasi-isomorphism",
-      "group": "Smith special model",
-      "needs": [
-        "endomorphism-conjugation"
-      ]
-    },
-    {
-      "id": "pearl-chord-comparison",
-      "title": "Special pearl–chord comparison",
-      "group": "Smith special model",
-      "needs": [
-        "special-differential",
-        "torus-strip-regularity"
-      ]
-    },
-    {
-      "id": "pearl-chord-homotopies",
-      "title": "Pearl–chord inverse homotopies",
-      "group": "Smith special model",
-      "needs": [
-        "pearl-chord-comparison"
-      ]
-    },
-    {
-      "id": "mixed-endomorphism-comparison",
-      "title": "Mixed-endomorphism comparison",
-      "group": "Smith special model",
-      "needs": [
-        "special-mixed",
-        "torus-strip-regularity"
-      ]
-    },
-    {
-      "id": "mixed-endomorphism-homotopies",
-      "title": "Mixed inverse homotopies",
-      "group": "Smith special model",
-      "needs": [
-        "mixed-endomorphism-comparison"
-      ]
-    },
-    {
-      "id": "special-completion",
-      "title": "Special completion support",
-      "group": "Smith special model",
-      "needs": [
-        "mixed-endomorphism-homotopies",
-        "completion"
-      ]
-    },
-    {
-      "id": "fixed-special-square",
-      "title": "Fixed same-functor square",
-      "group": "Smith special model",
-      "needs": [
-        "pearl-chord-homotopies",
-        "special-completion",
-        "localized-functor",
-        "special-map"
-      ]
-    },
-    {
-      "id": "special",
-      "title": "Torus functor quasi-isomorphism",
-      "group": "Smith special model",
-      "needs": [
-        "fixed-special-square",
-        "special-source-quasiiso"
+        "critical-torus",
+        "ainfinity-functors"
       ]
     },
     {
@@ -2299,36 +1658,11 @@
       "needs": []
     },
     {
-      "id": "koszul",
-      "title": "Completed Koszul model",
-      "group": "Algebraic foundations",
-      "needs": [
-        "laurent"
-      ]
-    },
-    {
-      "id": "completion",
-      "title": "Regular-local completion",
-      "group": "Algebraic foundations",
-      "needs": [
-        "laurent"
-      ]
-    },
-    {
-      "id": "flat-base-change",
-      "title": "Flat cohomology base change",
-      "group": "Algebraic foundations",
-      "needs": [
-        "completion"
-      ]
-    },
-    {
       "id": "jacobian-nilpotence",
-      "title": "Nilpotent Jacobian action",
+      "title": "Nilpotence of the critical ideal in the quotient",
       "group": "Algebraic foundations",
       "needs": [
-        "laurent",
-        "completion"
+        "laurent"
       ]
     },
     {
@@ -2354,14 +1688,6 @@
       ]
     },
     {
-      "id": "strict-units",
-      "title": "Uncurved strictification",
-      "group": "Algebraic foundations",
-      "needs": [
-        "ainfinity"
-      ]
-    },
-    {
       "id": "bar-composition",
       "title": "Bar-composition algebra",
       "group": "Algebraic foundations",
@@ -2378,99 +1704,39 @@
       ]
     },
     {
-      "id": "faithful",
-      "title": "Full-faithfulness criterion",
+      "id": "finite-twisted-homs",
+      "title": "Finite twisted Hom comparison",
       "group": "Algebraic foundations",
       "needs": [
-        "bar-generation"
-      ]
-    },
-    {
-      "id": "finite-rank",
-      "title": "Finite-rank mirror objects",
-      "group": "Algebraic foundations",
-      "needs": [
-        "completion",
         "ainfinity-functors"
       ]
     },
     {
-      "id": "nonorthogonal",
-      "title": "MF nonorthogonality",
+      "id": "finite-mf-realization",
+      "title": "Finite Laurent matrix totalization",
       "group": "Algebraic foundations",
-      "needs": []
-    },
-    {
-      "id": "native-wrapper",
-      "title": "Corrected native witness interface",
-      "group": "Final construction and verification",
       "needs": [
-        "selected-geometry"
+        "finite-twisted-homs",
+        "torus-laurent-model"
       ]
     },
     {
       "id": "split-generation",
-      "title": "Actual torus split-generation",
+      "title": "Split-generation from the finite count",
       "group": "Final construction and verification",
       "needs": [
         "full-CO-injective",
         "Cardy",
-        "unit-cochain-equations",
+        "source-unit-model",
         "bar-generation"
       ]
     },
     {
-      "id": "localized-functor",
-      "title": "Own-count localized mirror functor",
-      "group": "Final construction and verification",
-      "needs": [
-        "count-identities",
-        "finite-generators",
-        "ainfinity-functors",
-        "unit-cochain-equations"
-      ]
-    },
-    {
-      "id": "shift-extension",
-      "title": "Extension through shifts",
-      "group": "Final construction and verification",
-      "needs": [
-        "localized-functor",
-        "special"
-      ]
-    },
-    {
-      "id": "cone-extension",
-      "title": "Extension through cones",
-      "group": "Final construction and verification",
-      "needs": [
-        "shift-extension"
-      ]
-    },
-    {
-      "id": "summand-extension",
-      "title": "Extension through summands",
-      "group": "Final construction and verification",
-      "needs": [
-        "cone-extension",
-        "split-generation"
-      ]
-    },
-    {
-      "id": "full-faithfulness",
-      "title": "Actual full faithfulness",
-      "group": "Final construction and verification",
-      "needs": [
-        "summand-extension",
-        "faithful"
-      ]
-    },
-    {
       "id": "mirror-nonzero",
-      "title": "Nonzero mirror images",
+      "title": "Nonzero mixed cohomology of the graph branes",
       "group": "Final construction and verification",
       "needs": [
-        "full-faithfulness",
+        "laurent-hull-comparison",
         "vertex-self-nonzero",
         "edge-self-nonzero"
       ]
@@ -2481,48 +1747,46 @@
       "group": "Final construction and verification",
       "needs": [
         "mirror-nonzero",
-        "nonorthogonal",
-        "finite-rank",
         "vertex-potential",
         "edge-potential"
       ]
     },
     {
       "id": "joint",
-      "title": "Single complete native witness",
+      "title": "Construct the simplified witnesses",
       "group": "Final construction and verification",
       "needs": [
-        "native-wrapper",
-        "compact-D",
+        "weights",
         "compact-S",
-        "compact-T",
-        "polygon-count-parity",
-        "universal-comparison",
-        "completed-CO-bijective",
-        "vertex-pss",
-        "edge-pss",
-        "smith-transfer-source",
-        "special",
-        "unit-cochain-equations",
-        "pearl-source"
+        "count-identities",
+        "vertex-self-nonzero",
+        "edge-self-nonzero",
+        "finite-CO-injective",
+        "split-generation",
+        "finite-mf-realization",
+        "retract-projections",
+        "torus-laurent-model",
+        "torus-hull-relabel"
       ]
     },
     {
       "id": "final-route",
-      "title": "Final conditional implication",
+      "title": "Simplified conditional implication",
       "group": "Final construction and verification",
       "needs": [
-        "joint",
-        "intersection"
+        "chosen-weight-intersection",
+        "reduction",
+        "sphere"
       ]
     },
     {
-      "id": "direct-endpoint",
-      "title": "Direct-endpoint corollary",
+      "id": "chosen-weight-intersection",
+      "title": "Intersection for the chosen square weights",
       "group": "Final construction and verification",
       "needs": [
         "joint",
-        "final-route"
+        "mirror-nonzero",
+        "intersection"
       ]
     },
     {
@@ -2555,9 +1819,7 @@
       "id": "fingerprints",
       "title": "Dependency fingerprint reconciliation",
       "group": "Final construction and verification",
-      "needs": [
-        "target"
-      ]
+      "needs": []
     },
     {
       "id": "aggregate-build",
@@ -2584,6 +1846,130 @@
         "target",
         "aggregate-build",
         "provenance-audit"
+      ]
+    },
+    {
+      "id": "matrix-derivative",
+      "title": "A homotopy for each squared parameter",
+      "group": "One-object mirror model",
+      "needs": [
+        "laurent"
+      ]
+    },
+    {
+      "id": "forward-cap-normalization",
+      "title": "Three triangular columns of the forward map",
+      "group": "Trine Hamiltonian strips",
+      "needs": [
+        "trine-morse",
+        "small-H-support",
+        "factor-regularity"
+      ]
+    },
+    {
+      "id": "selected-unary-fibres",
+      "title": "One first incidence and two middle incidences per disc type",
+      "group": "Trine Hamiltonian strips",
+      "needs": [
+        "trine-morse",
+        "trine-minimal-types",
+        "fixed-trine-potential"
+      ]
+    },
+    {
+      "id": "forward-cap-boundary",
+      "title": "Three forward boundary identities",
+      "group": "Trine Hamiltonian strips",
+      "needs": [
+        "selected-unary-fibres",
+        "forward-cap-normalization",
+        "collar-coverage",
+        "fixed-trine-potential"
+      ]
+    },
+    {
+      "id": "three-forward-cycles",
+      "title": "The three lowest Floer chords are cycles",
+      "group": "Trine Hamiltonian strips",
+      "needs": [
+        "forward-cap-boundary"
+      ]
+    },
+    {
+      "id": "laurent-parameters",
+      "title": "Successive regular Laurent coordinates",
+      "group": "Algebraic foundations",
+      "needs": [
+        "laurent"
+      ]
+    },
+    {
+      "id": "projection-survival",
+      "title": "A nonzero idempotent survives a regular reduction",
+      "group": "One-object mirror model",
+      "needs": [
+        "matrix-derivative",
+        "laurent-parameters"
+      ]
+    },
+    {
+      "id": "projection-descent",
+      "title": "Vanishing of the mixed corner descends",
+      "group": "One-object mirror model",
+      "needs": [
+        "laurent-parameters"
+      ]
+    },
+    {
+      "id": "retract-projections",
+      "title": "The projections of the split-generator retracts",
+      "group": "Final construction and verification",
+      "needs": [
+        "split-generation"
+      ]
+    },
+    {
+      "id": "laurent-hull-comparison",
+      "title": "Transport the retract corner through the torus model",
+      "group": "Final construction and verification",
+      "needs": [
+        "torus-hull-relabel",
+        "finite-mf-realization",
+        "retract-projections",
+        "laurent-corner"
+      ]
+    },
+    {
+      "id": "laurent-corner",
+      "title": "Nonzero mixed Laurent projection corner",
+      "group": "Algebraic foundations",
+      "needs": [
+        "projection-survival",
+        "projection-descent",
+        "residue-rank-one"
+      ]
+    },
+    {
+      "id": "product-strip-coefficients",
+      "title": "Product coefficients from the moving factor",
+      "group": "Split products and continuation",
+      "needs": [
+        "split-active-factor",
+        "split-character"
+      ]
+    },
+    {
+      "id": "residue-rank-one",
+      "title": "A rank-one map between the residue summands",
+      "group": "Algebraic foundations",
+      "needs": []
+    },
+    {
+      "id": "torus-hull-relabel",
+      "title": "Relabel a finite twist supported on the torus",
+      "group": "Algebraic foundations",
+      "needs": [
+        "finite-twisted-homs"
       ]
     }
   ]

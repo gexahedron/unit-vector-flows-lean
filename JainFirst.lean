@@ -2081,6 +2081,7 @@ public import JainFirst.RelativeMonotonicity
 public import JainFirst.RelativePrimitive
 public import JainFirst.RiemannSphereRoundTangent
 public import JainFirst.RoundAreaNormalization
+public import JainFirst.Simplified
 public import JainFirst.SmithAdicCompletion
 public import JainFirst.SmithComparisonObstructions
 public import JainFirst.SmithCompletedClosedOpen
@@ -2325,6 +2326,7 @@ public import JainFirst.TiltedTorusRotations
 public import JainFirst.TiltedTorusTransport
 public import JainFirst.TiltedTorusTransverse
 public import JainFirst.Topology.LocalSliceOpenEmbedding
+public import JainFirst.TorusEndLocalization
 public import JainFirst.TorusLuneAvoidance
 public import JainFirst.TorusLuneEmbeddingFacts
 public import JainFirst.TorusLuneEmbeddings

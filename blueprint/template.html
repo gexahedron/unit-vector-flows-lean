@@ -45,7 +45,7 @@ dialog .reference-note { color: #444; font-size: 12px; }
 @media print { header .controls { display: none; } #graph { overflow: visible; } }
 </style>
 <header>
-  <h1>Jain’s first conjecture</h1>
+  <h1>Jain’s first conjecture · simplified proof</h1>
   <div class="legend" aria-label="Node status">
     <span><i class="key proved"></i>Formalized</span>
     <span><i class="key partial"></i>Partial</span>
@@ -156,8 +156,7 @@ function show(id) {
 }
 function showAlias(id) {
   const targets=data.meta.aliases?.[id]; if(!targets)return;
-  body.replaceChildren(); const h=element('h2','This block has been expanded'); h.id='detail-title'; body.append(h);
-  body.append(element('p','The former combined box now has these separate milestones.'));
+  body.replaceChildren(); const h=element('h2','Related milestones in the simplified proof'); h.id='detail-title'; body.append(h);
   const list=element('ul');
   for(const key of targets){const li=element('li'), a=element('a',nodes.get(key).title); a.href='#'+key; a.onclick=e=>{e.preventDefault();show(key);};li.append(a);list.append(li);}
   body.append(list); if(!dialog.open)dialog.showModal();

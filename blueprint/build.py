@@ -144,7 +144,7 @@ def write_page(template, data, svg):
     payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     page = template.replace("/*BLUEPRINT_DATA*/", payload)
     page = page.replace("<!--BLUEPRINT_DAG-->", svg)
-    page = page.replace("<!--VIEW_TITLE-->", "frozen proof blueprint")
+    page = page.replace("<!--VIEW_TITLE-->", "simplified proof blueprint")
     (HERE / "index.html").write_text(page)
     (HERE / "dependency_graph.svg").write_text(svg)
 
@@ -228,6 +228,9 @@ def main():
     data = json.loads((HERE / "milestones.json").read_text())
     nodes = {node["id"]: node for node in data["nodes"]}
     assert len(nodes) == len(data["nodes"]), "Duplicate node IDs"
+    for alias, targets in data["meta"].get("aliases", {}).items():
+        assert alias not in nodes and targets and set(targets) <= nodes.keys(), \
+            f"Invalid blueprint bookmark: {alias}"
     visited, active = set(), set()
 
     def visit(key):

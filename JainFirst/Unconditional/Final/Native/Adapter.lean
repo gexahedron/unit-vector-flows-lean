@@ -9,7 +9,7 @@ import all JainFirst.Floer.V2.Perturbations
 import all JainFirst.Floer.V2.GraphCountConstruction
 
 /-!
-# The checked adapter of the corrected final interface
+# The ordinary-pearl graph endpoint for manuscript v1
 
 `jainFirstConjecture_of_finalNativeOrdinaryPearlWitnesses`: the corrected interface
 `FinalNativeOrdinaryPearlWitnessConstruction` implies the unchanged `JainFirstConjecture`, through
@@ -117,14 +117,10 @@ theorem comparisonOutputs_of_finalNative (h : FinalNativeOrdinaryPearlWitnessesA
   let : ∀ X Y, Fintype ((S).Generators X Y) := fun X Y ↦ fG (some X) (some Y)
   let : ∀ X Y : Unit, Fintype ((T).Generators X Y) := fun _ _ ↦ fG none none
   intro hd hb htd htb hs C F hobj hcounts
-  obtain ⟨⟨pole, PT, fCOT, hCOTpar, hCOTbdy, hcomp, -, smith, special, hF⟩, -⟩ :=
-    h hd hb htd htb hs
-  obtain ⟨d, -, -, hc, hsmith, hspecial, hadapt⟩ := hF F hobj hcounts
-  have hacc := countedComparisonAcceptance_of_final (S) (CO.quantumIncidence pole) ∅ χ
-    C .torus MFCategory F
+  obtain ⟨⟨pole, PT, fCOT, hCOTpar, hCOTbdy, hcomp, _, hfixed⟩, _⟩ := h hd hb htd htb hs
+  have hacc := countedAcceptance_of_fixedSmithComparisons i D fR hs C pole
     (CO.completedGraphCOZero G q βV βE D pole fT htd htb PT fCOT hCOTpar hCOTbdy)
-    (CO2.countedHochschildSquare (S) .torus C) (Fintype.card (Dart i.Edge)) d W 0 hc
-    (finalIncidencePairing K (Dart i.Edge)) ⟨hsmith, hspecial⟩ hadapt
+    hfixed F hobj hcounts
   have hinj := (CO2.completedGraphCOZero_bijective_of_Koszul_comparison G q βV βE D pole fT
     htd htb PT fCOT hCOTpar hCOTbdy hcomp).injective
   exact comparison_of_countedAcceptance (S) (CO.quantumIncidence pole) ∅ χ C .torus MFCategory F

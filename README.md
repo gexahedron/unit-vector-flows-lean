@@ -2,121 +2,84 @@
 
 **WARNING: everything below is written by a sloppy AI, we sincerely apologize for this.**
 
-Lean formalization work for Jain’s first unit-vector-flow conjecture, accompanying
-*S²-flows on bridgeless graphs*. The Lean namespace and Lake package retain their
-existing names, `JainFirst` and `jain_first`.
+Lean formalization of the proof in *S²-flows on bridgeless graphs*. The current v2
+manuscript uses the quantum algebra as the torus coefficient ring, a mirror
+functor on the critical torus, and three forward comparison caps on the trine. [Simplified paper (PDF)](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) ·
+[LaTeX source](paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex) ·
+[First version](paper/v1_main/s2_flows_bridgeless_graphs.pdf).
 
-**The unconditional proof of `JainFirst.JainFirstConjecture` remains open.**
-The repository contains proved ingredients, conditional assembly theorems and
-explicit construction obligations. A complete current-source aggregate verification
-also remains unfinished; publication of these sources is not a claim of a complete
-formal proof.
-
-- [Paper (PDF)](paper/v1_main/s2_flows_bridgeless_graphs.pdf) and
-  [LaTeX source](paper/v1_main/s2_flows_bridgeless_graphs.tex).
-- [Remaining formalization plan](leftover_plan.md): the single plan for the
-  manuscript/literature route, verification, construction gates and final audit.
-- [Frozen proof blueprint](blueprint/index.html): 289 milestones and 562 arrows.
-  Download/open the HTML locally or serve it as described below; GitHub’s file view
-  displays its source. Each popup includes mathematical reading locations and
-  public publisher/arXiv references.
+**The unconditional Lean proof of `JainFirst.JainFirstConjecture` remains open.**
+The simplified formalization proves that the original graph theorem follows from
+the geometric witnesses specified in `JainFirst.Simplified.WitnessConstruction`.
+The [remaining plan](leftover_plan.md) and [interactive blueprint](blueprint/index.html)
+identify the outstanding constructions.
 
 ## Target
 
-Assign a real Euclidean three-vector of norm one to every labelled edge of an
-arbitrary finite bridgeless multigraph, so the outgoing sum minus the incoming sum
-at each vertex is zero. The target includes loops, parallel edges, empty graphs,
-isolated vertices and disconnected graphs.
+Assign a real Euclidean three-vector of norm one to each labelled edge of a finite
+bridgeless multigraph, with outgoing sum minus incoming sum zero at every vertex.
+The statement includes loops, parallel edges, isolated vertices, empty graphs and
+disconnected graphs. [Graph statement](JainFirst/Graph.lean) · [Cubic reduction](JainFirst/Reduction.lean).
 
-[Graph.lean](JainFirst/Graph.lean) defines `JainFirstConjecture` and the flow/intersection
-encoding. [Reduction.lean](JainFirst/Reduction.lean) contains the graph reduction.
-The geometric intersection conclusion remains an explicit premise of the existing
-conditional reduction.
+## The simplified proof in Lean
 
-## Formalization status
-
-The graph reductions, compatible weights, substantial local topology and
-area/Maslov calculations, explicit disc calculations, selected strip geometry,
-and algebraic ingredients are formalized in their stated scopes. The specific
-pearl-data mismatch is repaired in the mathematical argument through independent
-ordinary pearl data and class-refined PSS. Normalized signed output classes and
-selected unary class/count/cap transport have scoped Lean proofs.
-
-The remaining work includes polygon analysis and integer index, full extraction,
-compactification and gluing, regular ordinary pearl complexes, counted PSS and
-continuation, marked/annular comparisons, counted units, and Smith’s source-model
-comparisons. These require actual geometric witnesses and proofs on the same
-selected data. They are detailed in [leftover_plan.md](leftover_plan.md).
-
-Useful entry points:
-
-| Component | Source |
+| Manuscript step | What Lean supplies |
 | --- | --- |
-| Graph target and reduction | [Graph.lean](JainFirst/Graph.lean), [Reduction.lean](JainFirst/Reduction.lean) |
-| Graph branes and background | [GraphBranes.lean](JainFirst/GraphBranes.lean) |
-| Torus algebra and completion | [EquatorJacobian.lean](JainFirst/EquatorJacobian.lean), [EquatorCompletion.lean](JainFirst/EquatorCompletion.lean) |
-| Matrix-factorization and tensor algebra | [MatrixFactorization.lean](JainFirst/MatrixFactorization.lean), [FloerTensor.lean](JainFirst/FloerTensor.lean) |
-| Corrected native construction contract | [Witness.lean](JainFirst/Unconditional/Final/Native/Witness.lean) |
-| Conditional implication to the graph target | [Adapter.lean](JainFirst/Unconditional/Final/Native/Adapter.lean) |
-| Scope and nonvacuity checks | [FinalHonesty.lean](JainFirst/PaperFaithful/FinalHonesty.lean) |
+| §3.1 | A nonzero endomorphism idempotent survives each regular Laurent reduction. Vanishing of a mixed corner descends, while a rank-one map detects it at the residue field. [Laurent corner theorem](JainFirst/LaurentProjectionTheorem.lean) · [Residue calculation](JainFirst/LaurentResidueCorner.lean) |
+| §3.2, closed–open | The subset-indexed differential vanishes over the quantum algebra A, and its homology has one basis vector per subset. Multiplicativity and the pole counts give F(a) = a·F(1). A nonzero residue coordinate of the unit proves injectivity of the actual marked map. [Finite torus counts](JainFirst/PaperFaithful/FiniteTorusCounts.lean) |
+| §3.2, generation and comparison | Smith’s finite-quotient transfer gives retracts of torus twists. The one-object comparison preserves composition, so the Laurent corner gives a nonzero morphism between the graph branes. [Smith transfer](JainFirst/PaperFaithful/FiniteSmithGeneration.lean) · [Retract comparison](JainFirst/TorusLaurentComparison.lean) |
+| §§4.1–4.2 | The first positive unary fibre has one point per disc type and the middle fibre has two. Their weighted sums vanish. The three forward-cap identities give three cycles, and a linear functional detects an even cycle for any fourth differential column. [Relative classes](JainFirst/TrineSphereRestriction.lean) · [Selected forward caps](JainFirst/Unconditional/PSS/SelectedForwardCaps.lean) |
+| §5 | The polynomial circulation gives graph weights over the single field F₂(θ). The native geometry uses the revision’s finite-extension alternative. Both constructions handle loops and parallel edges. [Polynomial graph construction](JainFirst/GraphPolynomialFlow.lean) · [Native square weights](JainFirst/SquareGraphWeights.lean) |
 
-The blueprint’s green nodes describe recorded scoped results. Conditional results
-retain their hypotheses, and a standard-only axiom report does not discharge
-mathematical premises. The frozen graph is not a percentage-completion metric.
+The remaining witnesses include realizing the incidence fibres and three cap
+identities on the native graph data, identifying split product counts, and
+constructing the marked torus and Smith comparisons. The one-object functor
+also needs the relabelling of its finite twists and their composition-preserving
+matrix totalizations. [Remaining constructions](leftover_plan.md).
 
 ## Lean setup and checks
 
-Install [elan](https://github.com/leanprover/elan), then work from the repository
-root. `lean-toolchain` selects Lean 4.36.0; `lake-manifest.json` pins Mathlib and
-Tau Ceti. Keep the manifest when reproducing this snapshot.
+Install [elan](https://github.com/leanprover/elan) and work from the repository
+root. The toolchain selects Lean 4.36.0, and the Lake manifest pins Mathlib and
+Tau Ceti. The focused v2 checks are
 
 ```sh
 lake exe cache get
+lake --wfail build +JainFirst.Simplified:olean
+lake env lean -j 1 -M4096 -DwarningAsError=true JainFirst/SimplifiedAudit.lean
+```
+
+For the public aggregate and its broader audit, run
+
+```sh
 lake --wfail build
 lake env lean -j 1 -M4096 -DwarningAsError=true JainFirst/Audit.lean
 ```
 
-These are the commands for verification, not a report that the full current tree
-passes them. `JainFirst.lean` is the public aggregate and does not import every
-source file. Gate 0 of [the plan](leftover_plan.md#gate-0-reconcile-and-complete-current-source-verification)
-requires the intended accepted leaves to be checked as well. The final theorem must
-retain the original target and eliminate every open mathematical premise; the
-standard baseline axioms are `propext`, `Classical.choice` and `Quot.sound`.
+Full current-source verification of the aggregate and its separately checked
+leaves is tracked in [Gate 0](leftover_plan.md#gate-0-verify-the-conditional-theorem).
+The focused audit checks the exact conditional statement and 87 declarations against
+the standard axiom baseline of `propext`, `Classical.choice` and `Quot.sound`.
+[Focused audit](JainFirst/SimplifiedAudit.lean).
 
 ## Blueprint
 
-The checked-in `blueprint/index.html` is self-contained. For a local preview with
-its linked Lean sources:
-
-```sh
-python3 blueprint/serve.py
-```
-
-Open `http://127.0.0.1:8765/blueprint/index.html`. To rebuild the HTML using Python
-3.9 or newer:
+The self-contained diagram has 221 milestones and 426 arrows. Open it locally
+or serve it with its linked Lean sources. [Interactive diagram](blueprint/index.html) ·
+[Rebuild and reference checks](blueprint/README.md).
 
 ```sh
 python3 blueprint/build.py
+python3 blueprint/serve.py
 ```
 
-A normal build needs only the published repository. It preserves the frozen node
-inventory, titles, dependencies and layout, checks the included manuscript and
-source links, and validates complete citation coverage. It does not run Lean or
-require Graphviz, Pandoc, research logs or local copies of external papers.
-See [blueprint/README.md](blueprint/README.md) for the update policy and optional
-reference-PDF verification.
+The local address is `http://127.0.0.1:8765/blueprint/index.html`.
+The builder checks the frozen graph, manuscript fingerprints and citation coverage.
 
-## Published contents and attribution
+## Attribution
 
-The repository contains the current `paper/v1_main` source/PDF, this README,
-`leftover_plan.md`, the current blueprint, the `JainFirst` Lean sources and public
-aggregate, and the Lake/toolchain files. The Git exclusions leave historical
-plans, archives, research logs, local literature, compiled artifacts and earlier
-paper variants outside the publication.
-
-[Tau Ceti](https://github.com/TauCetiProject/TauCeti) supplies symplectic and
-matrix-factorization infrastructure. The graph reduction and circulation
-construction follow the corresponding arguments in
-[CDCLean](https://github.com/openai/cdc-lean), using this project’s graph,
-coefficient and flow types. The manuscript and blueprint identify the mathematical
-literature, including [Smith’s paper](https://doi.org/10.3842/SIGMA.2026.013).
+Tau Ceti supplies symplectic and matrix-factorization infrastructure. The graph
+reduction and circulation construction follow CDCLean in this project's graph
+and coefficient types. The manuscript and blueprint give the mathematical
+references for each proof step. [Tau Ceti](https://github.com/TauCetiProject/TauCeti) ·
+[CDCLean](https://github.com/openai/cdc-lean) · [Smith’s paper](https://doi.org/10.3842/SIGMA.2026.013).
