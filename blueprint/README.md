@@ -22,12 +22,13 @@ proof-completion percentage is implied.
 ## What is frozen
 
 `frozen.json` fixes node IDs, titles, groups and prerequisites.
-`frozen_layout.svg` fixes every position, label and arrow. `frozen.lock.json`
-records the hashes and the explicit request authorizing the freeze.
-Ordinary builds verify the lock and recolour the saved SVG without running
-Graphviz or changing the layout. Status, explanations and evidence may change;
-helper lemmas belong in milestone details. A structural revision requires an
-explicit request and a separate refreeze.
+`frozen_layout.svg` is the sole saved SVG and fixes every position, label and arrow.
+`frozen.lock.json` records the hashes and the explicit request authorizing the freeze.
+Ordinary builds verify the lock and apply current status colours to the graph
+embedded in `index.html`. They do not run Graphviz, change the layout, or write a
+second SVG. Status, explanations and evidence may change; helper lemmas belong in
+milestone details. A structural revision requires an explicit request and a
+separate refreeze.
 
 ## Rebuild and preview
 

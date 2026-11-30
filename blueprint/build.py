@@ -60,7 +60,6 @@ def dependency_graph(data):
     svg = subprocess.run(["dot", "-Tsvg"], input=dot, text=True,
                          capture_output=True, check=True).stdout
     svg = svg[svg.index("<svg"):]
-    (HERE / "dependency_graph.svg").write_text(svg)
     return svg
 
 
@@ -128,7 +127,6 @@ def write_page(template, data, svg):
     page = page.replace("<!--BLUEPRINT_DAG-->", svg)
     page = page.replace("<!--VIEW_TITLE-->", "frozen proof blueprint")
     (HERE / "index.html").write_text(page)
-    (HERE / "dependency_graph.svg").write_text(svg)
 
 
 def add_math_references(data, reference_dir=None):
