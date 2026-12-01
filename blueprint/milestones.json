@@ -20,7 +20,7 @@
       "Replacing one edge",
       "The graph theorem"
     ],
-    "scope": "Revision 11, weighted ordinary complexes of pairs over F₂(t).",
+    "scope": "Weighted ordinary complexes of pairs over F₂(t), with the doubled trine character and balanced local Hamiltonian.",
     "verification": "Formalized statements and conditional implications give their hypotheses. The geometric witness construction is open.",
     "frozenRouteNote": "A parity-marked four-generator count, product strips, and one cylindrical comparison per edge.",
     "sections": [
@@ -538,6 +538,12 @@
         "mixed-index",
         "mixed-regularity",
         "continuation-regularity"
+      ],
+      "coincidence-cap": [
+        "diagonal-relative-degree"
+      ],
+      "moving-frame": [
+        "coincidence-degree"
       ]
     }
   },
@@ -4292,21 +4298,23 @@
       "title": "Decay at the mixed chord ends",
       "group": "Ordinary strips and minimal discs",
       "status": "partial",
-      "summary": "Verify uniform end decay of solutions and of weak kernel and adjoint representatives for the prescribed mixed strip operators.",
+      "summary": "Prove the uniform end limits and estimates used for mixed strips and their continuation families.",
       "needs": [
         "decay",
         "constant-inverse",
         "four-chords"
       ],
       "files": [
-        "JainFirst/Floer/V4/PairExistence/RoundGraphHeightPairs.lean",
-        "JainFirst/Floer/V4/PairExistence/RoundGraphHeightAsymptotics.lean",
-        "JainFirst/Floer/V4/PairExistence/RoundGraphHeightDecayAcceptance.lean",
-        "JainFirst/Pairwise/ScalarBarrierApplication.lean"
+        "JainFirst/Floer/StripEndTopology.lean",
+        "JainFirst/Native/StripAnalysis/StripScalarCrossingIndex.lean"
       ],
-      "done": [],
+      "done": [
+        "The compactified model arcs have actual limits at both chords. The tangent index calculation works directly on the weighted completion."
+      ],
       "partial": [],
-      "todo": [],
+      "todo": [
+        "Obtain the nonlinear decay and uniform estimates for the prescribed mixed data."
+      ],
       "paper": "s5",
       "paperLabel": "§5"
     },
@@ -4566,6 +4574,117 @@
       "paperLabel": "§5"
     },
     {
+      "id": "trine-double-lift",
+      "title": "Double a trine relative class",
+      "group": "Trine discs and local coefficients",
+      "status": "proved",
+      "summary": "The relative sequence and the homology of RP³ give a unique additive lift S(B) to absolute H₂ with j(S(B)) = 2B.",
+      "needs": [
+        "topology"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTrineCharacter.lean",
+        "JainFirst/TrineProjectiveHomology.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-projection-degrees",
+      "title": "Degrees of the doubled class",
+      "group": "Trine discs and local coefficients",
+      "status": "proved",
+      "summary": "Project S(B) to the three oriented spheres. The degrees are additive and take values 2eᵢ on the corresponding factor spheres.",
+      "needs": [
+        "trine-double-lift"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTrineCharacter.lean",
+        "JainFirst/TrineSphereDegrees.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-cyclic",
+      "title": "Cyclic action on doubled degrees",
+      "group": "Trine discs and local coefficients",
+      "status": "proved",
+      "summary": "The native rotation sends the degree at i to the original degree at i + 2 in Fin 3.",
+      "needs": [
+        "trine-projection-degrees"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTrineRotation.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "doubled-trine-character",
+      "title": "Trine character on relative homology",
+      "group": "Trine discs and local coefficients",
+      "status": "proved",
+      "summary": "The product of λᵢ raised to the three doubled degrees gives the prescribed character on every absolute class. For λᵢ = fᵢ⁻¹ the strip exponents are the negative degrees.",
+      "needs": [
+        "trine-projection-degrees"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTrineCharacter.lean",
+        "JainFirst/Pairwise.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-antipodal",
+      "title": "Antipodal inversion of the character",
+      "group": "Trine discs and local coefficients",
+      "status": "proved",
+      "summary": "The antipodal pair map negates each projection degree of S(B) and inverts the weight.",
+      "needs": [
+        "doubled-trine-character"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTrineSymmetry.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-character-unique",
+      "title": "Uniqueness of the trine character",
+      "group": "Trine discs and local coefficients",
+      "status": "proved",
+      "summary": "Two extensions of the prescribed absolute character agree after squaring on every relative class. Squaring is injective over the chosen characteristic-two field.",
+      "needs": [
+        "doubled-trine-character"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTrineCharacter.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
       "id": "quotient-sphere-test",
       "title": "Relative homomorphisms on spheres",
       "status": "proved",
@@ -4581,6 +4700,25 @@
       "done": [
         "trine_double_lifts and trine_relative_ext determine any homomorphism with injective doubling from its ambient restriction."
       ],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "diagonal-relative-degree",
+      "title": "Relative degree of a diagonal",
+      "group": "Trine discs and local coefficients",
+      "status": "proved",
+      "summary": "Project onto the two complementary sphere factors. Their sum of degrees descends to the pair relative to the diagonal complement.",
+      "needs": [
+        "topology"
+      ],
+      "files": [
+        "JainFirst/TrineIntersections.lean",
+        "JainFirst/TrineIntersectionSphere.lean"
+      ],
+      "done": [],
       "partial": [],
       "todo": [],
       "paper": "s5",
@@ -4624,6 +4762,29 @@
       "done": [
         "The restriction criterion is checked. The existing native proof also computes the Maslov evaluations in an integral basis."
       ],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-periods",
+      "title": "Maslov index and area of the doubled class",
+      "group": "Trine discs and local coefficients",
+      "status": "proved",
+      "summary": "Twice each diagonal intersection is the sum of the complementary doubled degrees. The Maslov index is twice the sum of all three degrees and the area is π times the index.",
+      "needs": [
+        "trine-projection-degrees",
+        "diagonal-relative-degree",
+        "trine-maslov",
+        "trine-area"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTrinePeriods.lean",
+        "JainFirst/TrineIntersectionSphere.lean",
+        "JainFirst/RelativeMonotonicity.lean"
+      ],
+      "done": [],
       "partial": [],
       "todo": [],
       "paper": "s5",
@@ -4859,6 +5020,22 @@
       "paperLabel": "§3"
     },
     {
+      "id": "path-character",
+      "title": "Characters of paths with reference ends",
+      "group": "Disc weights",
+      "status": "proved",
+      "summary": "Closing paths with endpoint references gives multiplicative weights under concatenation. Changing the basepoint or references conjugates the count by diagonal units.",
+      "needs": [],
+      "files": [
+        "JainFirst/Pairwise/PathCharacterTransport.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
       "id": "capped-weights",
       "title": "Weights of glued mixed strips",
       "group": "Disc weights",
@@ -4886,25 +5063,23 @@
     },
     {
       "id": "coincidence-degree",
-      "title": "Local degree equals analytic order",
+      "title": "Positivity of trine diagonal intersections",
       "group": "Disc weights",
-      "status": "partial",
-      "summary": "In a stereographic chart remove the nonvanishing factor multiplying the holomorphic difference. Sum its positive local orders to recover the global coincidence degree.",
+      "status": "proved",
+      "summary": "For a product-holomorphic trine disc each diagonal intersection number is the sum of the vanishing orders at its finite coincidence set.",
       "needs": [
-        "moving-frame"
+        "diagonal-relative-degree"
       ],
       "files": [
-        "JainFirst/J0TriangleIntersections.lean",
-        "JainFirst/TrineSignedIntersection.lean",
-        "JainFirst/PairwiseAudit.lean"
+        "JainFirst/TrineDiagonalPositivity.lean",
+        "JainFirst/DiagonalLocalDecomposition.lean",
+        "JainFirst/DiagonalLocalIndex.lean"
       ],
       "done": [
-        "The degree sum and analytic-order declarations used at this step are checked in PairwiseAudit."
+        "trineIntersection_eq_sum_diagonalMultiplicity and trineIntersection_nonneg apply to the actual disc, including multiple zeros."
       ],
       "partial": [],
-      "todo": [
-        "Construct the local comparison for the actual pair of trine disc components."
-      ],
+      "todo": [],
       "paper": "s5",
       "paperLabel": "§5"
     },
@@ -4917,10 +5092,9 @@
       "needs": [
         "coincidence-degree",
         "minimal-discs",
-        "trine-maslov",
-        "trine-area",
+        "trine-periods",
         "fixed-trine-potential",
-        "trine-character"
+        "trine-character-unique"
       ],
       "files": [
         "JainFirst/ProjectiveTrine.lean",
@@ -5040,41 +5214,6 @@
       "paperLabel": "§4"
     },
     {
-      "id": "coincidence-cap",
-      "title": "A coincidence-free cap",
-      "group": "Disc weights",
-      "status": "open",
-      "summary": "Cap a pair of boundary maps without coincidences and glue it to the original disc to define the sphere degree.",
-      "needs": [
-        "topology"
-      ],
-      "files": [],
-      "done": [],
-      "partial": [],
-      "todo": [],
-      "paper": "s5",
-      "paperLabel": "§5"
-    },
-    {
-      "id": "moving-frame",
-      "title": "Rotation frame on the capped sphere",
-      "group": "Disc weights",
-      "status": "partial",
-      "summary": "Identify the coincidence degree with the degree of the map obtained from a moving frame. Tau Ceti supplies the based-frame lift and degree operations.",
-      "needs": [
-        "coincidence-cap"
-      ],
-      "files": [
-        "JainFirst/PairwiseAudit.lean",
-        "JainFirst/TrineSignedIntersection.lean"
-      ],
-      "done": [],
-      "partial": [],
-      "todo": [],
-      "paper": "s5",
-      "paperLabel": "§5"
-    },
-    {
       "id": "torus-winding",
       "title": "Nonzero winding of a Maslov-two class",
       "group": "Disc weights",
@@ -5119,15 +5258,20 @@
       "summary": "Changing the reference at a generator conjugates every incident count by the same unit. Identify those units for the mixed strip character.",
       "needs": [
         "cap-algebra",
-        "cap-gauge"
+        "cap-gauge",
+        "path-character"
       ],
       "files": [
-        "JainFirst/NativeInterface/V2/MonotoneUnaryCappedGauge.lean",
-        "JainFirst/Pairwise/CappedWeightCancellation.lean"
+        "JainFirst/Pairwise/CappedWeightCancellation.lean",
+        "JainFirst/Pairwise/PathCharacterTransport.lean"
       ],
-      "done": [],
+      "done": [
+        "Path weights satisfy the reference-change and rebasing identities, including the entrywise count-matrix formula."
+      ],
       "partial": [],
-      "todo": [],
+      "todo": [
+        "Identify the path-space character with the two geometric cap evaluations."
+      ],
       "paper": "s3",
       "paperLabel": "§3"
     },
@@ -5135,18 +5279,26 @@
       "id": "circle-character",
       "title": "Holonomy of the two clean circles",
       "group": "The four vertex generators",
-      "status": "open",
-      "summary": "Compare the simultaneous upper-hemisphere disc on the trine and on the torus. Its two weights agree.",
+      "status": "partial",
+      "summary": "The simultaneous upper-hemisphere filling on each clean circle has trine and torus weight λ₁λ₂λ₃. Its cyclic symmetry and Maslov index six determine all three doubled degrees.",
       "needs": [
-        "trine-potential",
-        "torus-potential",
+        "trine-cyclic",
+        "trine-periods",
+        "trine-character-unique",
+        "hemisphere-weights",
         "capped-weights"
       ],
-      "files": [],
-      "done": [],
+      "files": [
+        "JainFirst/Pairwise/NativeTrineRotation.lean",
+        "JainFirst/Pairwise/NativeTrinePeriods.lean",
+        "JainFirst/Floer/CliffordTorus.lean"
+      ],
+      "done": [
+        "cleanCircleCharacter evaluates every cyclically fixed Maslov-six class as λ₁λ₂λ₃. All three of its doubled degrees are one."
+      ],
       "partial": [],
       "todo": [
-        "Make the native circle parametrizations, first-coordinate winding and two cap evaluations agree under the Hamiltonian isotopy."
+        "Construct the two fillings, identify their cyclic reparametrizations, and compare the two native evaluations on the common boundary."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -5156,14 +5308,115 @@
       "title": "Explicit trine coordinates",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "The radical formula gives three Euclidean unit vectors summing to zero. The positive imaginary branch is unique.",
+      "summary": "The radical and angular formulas define the same smooth native trine on the positive branch.",
       "needs": [],
       "files": [
-        "JainFirst/Pairwise/ExplicitTrineChart.lean"
+        "JainFirst/Pairwise/ExplicitTrineChart.lean",
+        "JainFirst/Pairwise/TrineAngleChart.lean",
+        "JainFirst/Pairwise/TrineNativeChart.lean"
       ],
       "done": [
-        "Lean proves the three unit norms, conservation and uniqueness, and inserts the vectors into the native graph trine constraint."
+        "The angular triple lies on the native trine and agrees with the unique positive radical branch."
       ],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-shear",
+      "title": "Symplectic angular shear",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "The mixed derivatives of the two trine angles agree. The shear and its inverse preserve the canonical normal form.",
+      "needs": [
+        "trine-chart"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineSymplecticShear.lean",
+        "JainFirst/Pairwise/TrineAngleChart.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "balanced-hamiltonian",
+      "title": "Balanced cosine Hamiltonian",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "For H = ε cos q cos p the tangent and normal coefficients on p = 0 agree. The two real-angle gradient arcs solve the Hamiltonian strip equation.",
+      "needs": [
+        "trine-chart"
+      ],
+      "files": [
+        "JainFirst/Pairwise/BalancedHamiltonian.lean",
+        "JainFirst/Pairwise/BalancedGradientArcs.lean",
+        "JainFirst/Pairwise/BalancedNativeData.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "balanced-tangent",
+      "title": "Tangent operator of a balanced arc",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "Multiplication by the explicit positive gauge conjugates the completed ε tanh(εs) operator to the elementary crossing. At small nonnegative weights it is Fredholm, onto and of index one.",
+      "needs": [
+        "balanced-hamiltonian",
+        "scalar-index"
+      ],
+      "files": [
+        "JainFirst/Pairwise/BalancedArcRegularity.lean",
+        "JainFirst/Pairwise/NativeScalarGauge.lean",
+        "JainFirst/Native/StripAnalysis/StripScalarCrossingIndex.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "native-local-strips",
+      "title": "The two six-dimensional model strips",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "Each compactified angle arc, paired with both stationary normal factors, defines a nonstationary Floer strip with the specified asymptotic chords on the real cover.",
+      "needs": [
+        "balanced-hamiltonian"
+      ],
+      "files": [
+        "JainFirst/Pairwise/BalancedCompactifiedArcs.lean",
+        "JainFirst/Pairwise/BalancedNativeStrips.lean",
+        "JainFirst/Pairwise/BalancedNativeNormalProduct.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "balanced-arc-energy",
+      "title": "Energy of each balanced arc",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "The native energy density integrates to 2ε. Both stationary normal factors have zero energy.",
+      "needs": [
+        "native-local-strips"
+      ],
+      "files": [
+        "JainFirst/Pairwise/BalancedNativeStrips.lean",
+        "JainFirst/Pairwise/BalancedNativeNormalProduct.lean"
+      ],
+      "done": [],
       "partial": [],
       "todo": [],
       "paper": "s5",
@@ -5190,6 +5443,24 @@
       "paperLabel": "§5"
     },
     {
+      "id": "balanced-reaction",
+      "title": "Dirichlet barrier with reaction",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "The quadratic test function kills a decaying Dirichlet solution with drift and reaction κ sin b cos b when 0 ≤ κ ≤ 1.",
+      "needs": [
+        "scalar-barrier"
+      ],
+      "files": [
+        "JainFirst/Pairwise/BalancedStripApplication.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
       "id": "local-arcs",
       "title": "The complete same-circle coefficient",
       "group": "The four vertex generators",
@@ -5200,7 +5471,8 @@
         "arc-regularity",
         "tube-escape",
         "circle-character",
-        "mixed-energy"
+        "mixed-energy",
+        "balanced-arc-energy"
       ],
       "files": [
         "JainFirst/Pairwise/ExplicitTrineChart.lean",
@@ -5248,6 +5520,22 @@
       "done": [
         "The even/odd partition, product identity and commutator calculation work over a characteristic-two coefficient ring."
       ],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "semicircle-marks",
+      "title": "Opposite winding on the two semicircles",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "For a common pair of endpoint reference paths, the two complementary semicircles have opposite parity. Parity is unchanged under relative-endpoint homotopy.",
+      "needs": [],
+      "files": [
+        "JainFirst/Pairwise/BoundaryWindingParity.lean"
+      ],
+      "done": [],
       "partial": [],
       "todo": [],
       "paper": "s5",
@@ -5318,6 +5606,25 @@
       "paperLabel": "§5"
     },
     {
+      "id": "strip-end-order",
+      "title": "Transpose between strip end conventions",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "Reading the same weighted strips in increasing time transposes the count with positive-end input. Its vanishing passes to the native product cochain.",
+      "needs": [
+        "vertex-zero"
+      ],
+      "files": [
+        "JainFirst/Pairwise/VertexCounts.lean",
+        "JainFirst/Pairwise.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
       "id": "vertex-model",
       "title": "Geometric four-generator count",
       "group": "The four vertex generators",
@@ -5373,7 +5680,8 @@
       "needs": [
         "split-strip-sum",
         "vertex-model",
-        "factor-cap-insertion"
+        "factor-cap-insertion",
+        "strip-end-order"
       ],
       "files": [
         "JainFirst/Pairwise.lean",
@@ -5411,17 +5719,22 @@
       "id": "circle-tubes",
       "title": "Symplectic charts at the intersection circles",
       "group": "The four vertex generators",
-      "status": "open",
-      "summary": "Construct the equivariant angular shear on the two trine–torus circles, with real and imaginary normal boundary planes.",
+      "status": "partial",
+      "summary": "Use the shear to give both clean circles product Darboux tubes with real and imaginary normal boundary planes.",
       "needs": [
-        "trine-chart"
+        "trine-shear"
       ],
       "files": [
-        "JainFirst/Pairwise/ExplicitTrineChart.lean"
+        "JainFirst/Pairwise/TrineNativeChart.lean",
+        "JainFirst/Pairwise/TrineSymplecticShear.lean"
       ],
-      "done": [],
+      "done": [
+        "The angular parametrization and both normal shear identities are checked."
+      ],
       "partial": [],
-      "todo": [],
+      "todo": [
+        "Descend the angle and install the two charts, supports and cutoffs in the ambient sphere product."
+      ],
       "paper": "s5",
       "paperLabel": "§5"
     },
@@ -5429,17 +5742,24 @@
       "id": "four-chords",
       "title": "The four perturbed chords",
       "group": "The four vertex generators",
-      "status": "open",
-      "summary": "The cutoff cosine Hamiltonian gives one nondegenerate maximum and minimum on each circle. Compactness away from the tubes excludes any other chord.",
+      "status": "partial",
+      "summary": "The four critical chords are the minimum and maximum on each of the two clean circles. The balanced Hamiltonian is installed with cutoff away from them.",
       "needs": [
-        "circle-tubes"
+        "circle-tubes",
+        "balanced-hamiltonian",
+        "balanced-reaction"
       ],
       "files": [
-        "JainFirst/Pairwise/VertexCounts.lean"
+        "JainFirst/Pairwise/BalancedNativeData.lean",
+        "JainFirst/Pairwise/BalancedStripApplication.lean"
       ],
-      "done": [],
+      "done": [
+        "The two endpoints and the stationary model chords are defined on the real angle cover."
+      ],
       "partial": [],
-      "todo": [],
+      "todo": [
+        "Descend the local chord classification and exclude additional chords on the complement of the two ambient tubes."
+      ],
       "paper": "s5",
       "paperLabel": "§5"
     },
@@ -5447,19 +5767,28 @@
       "id": "confined-arcs",
       "title": "Gradient arcs in the tube",
       "group": "The four vertex generators",
-      "status": "open",
-      "summary": "Identify the mixed strip equations with the scalar Dirichlet and mixed boundary problems. Their vanishing leaves the two negative-gradient arcs of energy 2ε.",
+      "status": "partial",
+      "summary": "The scalar DD reaction barrier forces p = 0, and the two normal coordinates vanish by their mixed boundary conditions. The circle equation leaves the two gradient arcs up to translation.",
       "needs": [
         "four-chords",
+        "balanced-reaction",
         "scalar-barrier",
+        "native-local-strips",
         "mixed-decay"
       ],
       "files": [
-        "JainFirst/Pairwise/ScalarBarrierApplication.lean"
+        "JainFirst/Pairwise/BalancedStripApplication.lean",
+        "JainFirst/Pairwise/ScalarBarrierApplication.lean",
+        "JainFirst/Pairwise/BalancedGradientArcs.lean",
+        "JainFirst/Pairwise/BalancedNativeNormalProduct.lean"
       ],
-      "done": [],
+      "done": [
+        "Lean has the scalar implications and both native model solutions."
+      ],
       "partial": [],
-      "todo": [],
+      "todo": [
+        "Pull each ambient confined strip through the charts and identify every resulting ODE trajectory up to translation."
+      ],
       "paper": "s5",
       "paperLabel": "§5"
     },
@@ -5467,19 +5796,26 @@
       "id": "arc-regularity",
       "title": "Kernel and cokernel of an arc",
       "group": "The four vertex generators",
-      "status": "open",
-      "summary": "In the linearized and adjoint equations the normal components vanish. The tangential kernel is the translation direction and the decaying adjoint kernel is zero.",
+      "status": "partial",
+      "summary": "The tangent crossing is onto of index one, and the two transverse normal operators are invertible. Translation spans the kernel of the full arc operator.",
       "needs": [
-        "confined-arcs",
-        "scalar-barrier",
-        "mixed-decay"
+        "native-local-strips",
+        "balanced-tangent",
+        "circle-tubes",
+        "constant-inverse"
       ],
       "files": [
-        "JainFirst/Pairwise/ScalarBarrierApplication.lean"
+        "JainFirst/Pairwise/BalancedArcRegularity.lean",
+        "JainFirst/Pairwise/BalancedNativeNormalProduct.lean",
+        "JainFirst/Native/StripAnalysis/StripScalarCrossingIndex.lean"
       ],
-      "done": [],
+      "done": [
+        "The bounded multiplier identifies the actual completed tangent operator with the regular scalar crossing."
+      ],
       "partial": [],
-      "todo": [],
+      "todo": [
+        "Identify the ambient linearization and its normal direct sum along each installed arc."
+      ],
       "paper": "s5",
       "paperLabel": "§5"
     },
@@ -5487,19 +5823,23 @@
       "id": "constant-chord-regularity",
       "title": "Regularity of the constant local strips",
       "group": "The four vertex generators",
-      "status": "open",
-      "summary": "At a fixed critical chord the drift is constant and invertible at the ends. Show that the linearized strip and its adjoint have zero decaying kernel.",
+      "status": "partial",
+      "summary": "At a critical chord the tangent coefficient is ±ε and both normal boundary angles are π/2. Their positive modal gaps give the fixed local continuation operator index zero.",
       "needs": [
         "four-chords",
-        "scalar-barrier",
-        "mixed-decay"
+        "constant-inverse"
       ],
       "files": [
-        "JainFirst/Pairwise/ScalarBarrierApplication.lean"
+        "JainFirst/Pairwise/BalancedNativeData.lean",
+        "JainFirst/Native/StripAnalysis/StripScalarWeightGap.lean"
       ],
-      "done": [],
+      "done": [
+        "The scalar constant-potential and transverse-line estimates are available."
+      ],
       "partial": [],
-      "todo": [],
+      "todo": [
+        "Identify these blocks and their direct sum with the native constant-chord linearization."
+      ],
       "paper": "s5",
       "paperLabel": "§5"
     },
@@ -5507,18 +5847,23 @@
       "id": "opposite-arc-marks",
       "title": "Opposite winding marks of the two arcs",
       "group": "The four vertex generators",
-      "status": "open",
+      "status": "partial",
       "summary": "The torus boundaries differ by one circuit of the circle. Exactly one arc contributes a unit to the odd count at each maximum.",
       "needs": [
-        "local-arcs"
+        "local-arcs",
+        "semicircle-marks"
       ],
       "files": [
-        "JainFirst/Pairwise/ParityMarkedCounts.lean",
-        "JainFirst/Pairwise/VertexCounts.lean"
+        "JainFirst/Pairwise/BoundaryWindingParity.lean",
+        "JainFirst/Pairwise/BalancedNativeNormalProduct.lean"
       ],
-      "done": [],
+      "done": [
+        "The two reference-closed model semicircles have opposite parity."
+      ],
       "partial": [],
-      "todo": [],
+      "todo": [
+        "Identify the torus boundary of each contributing ambient strip with its projected semicircle."
+      ],
       "paper": "s5",
       "paperLabel": "§5"
     },
@@ -5546,18 +5891,25 @@
       "id": "strip-reversal",
       "title": "Weighted antipodal strip reversal",
       "group": "The four vertex generators",
-      "status": "open",
+      "status": "partial",
       "summary": "Identify reversed strips for the transformed datum. Antipodal composition and path reversal invert the character twice, giving the transposed differential up to diagonal gauge.",
       "needs": [
         "capped-weights",
-        "reference-gauge"
+        "reference-gauge",
+        "trine-antipodal"
       ],
       "files": [
+        "JainFirst/Pairwise/PathCharacterTransport.lean",
+        "JainFirst/Pairwise/NativeTrineSymmetry.lean",
         "JainFirst/Pairwise/ReversalCancellation.lean"
       ],
-      "done": [],
+      "done": [
+        "Antipodal inversion and path reversal act on the actual homology and path characters."
+      ],
       "partial": [],
-      "todo": [],
+      "todo": [
+        "Construct the transformed Floer data and the weight-preserving correspondence on its rigid strips."
+      ],
       "paper": "s5",
       "paperLabel": "§5"
     },
@@ -5675,17 +6027,40 @@
       "id": "trace",
       "title": "Lift of the cylindrical trace",
       "group": "Replacing one edge",
-      "status": "open",
-      "summary": "Complete the local cobordism in the sphere product using the circle fibre and the unchanged antidiagonal polar caps.",
+      "status": "partial",
+      "summary": "Complete the lifted reduced cobordism with the unchanged polar fibres of the antidiagonal.",
       "needs": [
-        "handle-primitive"
+        "plane-handle",
+        "embedded-trace-lift",
+        "edge-lift-area"
+      ],
+      "files": [
+        "JainFirst/Pairwise/EdgeTraceLift.lean",
+        "JainFirst/Pairwise/NativeEdgeCircleLiftArea.lean"
+      ],
+      "done": [
+        "The nonpolar embedding and the native angular area calculation are formalized."
+      ],
+      "partial": [],
+      "todo": [
+        "Glue the polar product pieces and prove global smoothness, properness, and the three end identifications."
+      ],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "trace-cover",
+      "title": "The two open handle collars",
+      "group": "Replacing one edge",
+      "status": "open",
+      "summary": "Construct the cover of the completed trace by the two half-handle collars. Retract each to its incoming piece and identify their path-connected overlap.",
+      "needs": [
+        "trace"
       ],
       "files": [],
       "done": [],
       "partial": [],
-      "todo": [
-        "Formalize the tube, the area-coordinate inverse, embeddedness of the modified graph and completion at the poles."
-      ],
+      "todo": [],
       "paper": "s4",
       "paperLabel": "§4"
     },
@@ -5732,12 +6107,57 @@
       "id": "cylindrical-window",
       "title": "Planar confinement for the test curves",
       "group": "Replacing one edge",
-      "status": "open",
-      "summary": "For the two test curves prove a uniform compact planar window, both for ordinary strips and for horizontal continuation.",
+      "status": "partial",
+      "summary": "Choose the test curves and continuation tracks so every exterior region is excluded and both projected moduli lie in a fixed compact planar window.",
       "needs": [
-        "trace-character"
+        "trace-character",
+        "planar-image-barrier",
+        "exterior-ray"
       ],
-      "files": [],
+      "files": [
+        "JainFirst/Pairwise/NativePlanarBarrier.lean",
+        "JainFirst/Pairwise/StripProjection.lean"
+      ],
+      "done": [
+        "The native compactified projection and its open-mapping and exterior-fibre implications are proved."
+      ],
+      "partial": [],
+      "todo": [
+        "Construct the actual complementary regions and tracks and derive holomorphicity of the projection from the split exterior Floer equation."
+      ],
+      "paper": "s31",
+      "paperLabel": "§3.1"
+    },
+    {
+      "id": "planar-image-barrier",
+      "title": "Planar image of a compactified strip",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "A compactified strip avoids an unbounded connected open region when its four faces avoid it and the projection is holomorphic above it. The native strip supplies both boundary supports and asymptotic chords.",
+      "needs": [],
+      "files": [
+        "JainFirst/Pairwise/PlanarOpenMappingBarrier.lean",
+        "JainFirst/Pairwise/NativePlanarBarrier.lean",
+        "JainFirst/Pairwise/StripProjection.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s31",
+      "paperLabel": "§3.1"
+    },
+    {
+      "id": "exterior-ray",
+      "title": "Interior points on exterior rays",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "A holomorphic interior fibre of the projection that differs from one asymptotic value puts a neighbourhood of its value in the compactified image.",
+      "needs": [
+        "planar-image-barrier"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativePlanarBarrier.lean"
+      ],
       "done": [],
       "partial": [],
       "todo": [],
@@ -5811,10 +6231,90 @@
       "id": "plane-handle",
       "title": "The plane surgery handle",
       "group": "Replacing one edge",
-      "status": "open",
-      "summary": "Construct the embedded Lagrangian half-handle with its two boundary curves and its straight product tails.",
+      "status": "partial",
+      "summary": "Attach the flattened collar to the unchanged half-handle and extend its three product ends to horizontal rays.",
+      "needs": [
+        "handle-cutoff"
+      ],
+      "files": [
+        "JainFirst/Pairwise/ConcreteGraphTrace.lean",
+        "JainFirst/Pairwise/ConcreteFlattenedGraph.lean"
+      ],
+      "done": [
+        "The rounded profile, exact collar, band control and straight tails are checked."
+      ],
+      "partial": [],
+      "todo": [
+        "Construct the globally glued planar trace, its proper embedding and its cylindrical ends."
+      ],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "nonpolar-edge-coordinates",
+      "title": "Nonpolar edge coordinates",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "On the zero height-sum locus in the two spheres, the height, longitude ratio and fibre longitude give an explicit product with a circle.",
       "needs": [],
-      "files": [],
+      "files": [
+        "JainFirst/Pairwise/SphereCylinder.lean",
+        "JainFirst/Pairwise/EdgeCircleLift.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "embedded-trace-lift",
+      "title": "Embedding of the nonpolar trace",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "Lifting an embedded reduced trace is its product with the actual circle followed by the coordinate homeomorphism. The torus and antidiagonal ends are identified on the nonpolar locus.",
+      "needs": [
+        "nonpolar-edge-coordinates"
+      ],
+      "files": [
+        "JainFirst/Pairwise/EdgeTraceLift.lean",
+        "JainFirst/Pairwise/EdgeCircleLift.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "edge-lift-area",
+      "title": "Native area form on the edge lift",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "In angular coordinates the pullback of the sum of the two native sphere forms is dα ∧ dh. The fibre angle cancels.",
+      "needs": [
+        "nonpolar-edge-coordinates"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeSphereCylinderArea.lean",
+        "JainFirst/Pairwise/NativeEdgeCircleLiftArea.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "rounded-handle",
+      "title": "Smooth rounding of the crossing",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "The scaled even rounding dominates |t|, agrees with |t| on the tails and has a smooth odd primitive.",
+      "needs": [],
+      "files": [
+        "JainFirst/Pairwise/RoundedAbsoluteValue.lean"
+      ],
       "done": [],
       "partial": [],
       "todo": [],
@@ -5825,13 +6325,19 @@
       "id": "handle-area-chart",
       "title": "Area coordinates on the handle collars",
       "group": "Replacing one edge",
-      "status": "open",
-      "summary": "Use the explicit inverse of η = y + c(t)y²/2 to put both disjoint collar tubes in area coordinates.",
+      "status": "proved",
+      "summary": "The rotated graph coordinates have unit area Jacobian. The collar base projection has an explicit monotonicity bound and a unique smooth inverse.",
       "needs": [
-        "plane-handle"
+        "rounded-handle"
       ],
-      "files": [],
-      "done": [],
+      "files": [
+        "JainFirst/Pairwise/GraphTraceAlgebra.lean",
+        "JainFirst/Pairwise/GraphTraceInverse.lean",
+        "JainFirst/Pairwise/GraphTraceSmoothInverse.lean"
+      ],
+      "done": [
+        "The derivative, inverse, smooth dependence and reconstruction of the collar parameters are checked."
+      ],
       "partial": [],
       "todo": [],
       "paper": "s4",
@@ -5841,12 +6347,36 @@
       "id": "handle-primitive",
       "title": "Flattening the two handle collars",
       "group": "Replacing one edge",
-      "status": "open",
-      "summary": "Integrate the first graph component in q. The Lagrangian equation gives the other derivative, so the cutoff primitive makes the boundary cylindrical.",
+      "status": "proved",
+      "summary": "The explicit primitive G(τ) − r²τF(τ) − σG(t) has differential p dq + η dt in the graph coordinates.",
       "needs": [
         "handle-area-chart"
       ],
-      "files": [],
+      "files": [
+        "JainFirst/Pairwise/GraphTraceGeneratingFunction.lean",
+        "JainFirst/Pairwise/ConcreteGraphTrace.lean"
+      ],
+      "done": [
+        "The concrete generating function and the vanishing pullback of the symplectic form are proved."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "handle-cutoff",
+      "title": "Embedded cutoff and product tails",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "The definite cutoff of width R/8 gives an embedded exact collar inside its transverse band. It is the zero section near the boundary and unchanged outside the band.",
+      "needs": [
+        "handle-primitive"
+      ],
+      "files": [
+        "JainFirst/Pairwise/GraphCutoff.lean",
+        "JainFirst/Pairwise/ConcreteFlattenedGraph.lean"
+      ],
       "done": [],
       "partial": [],
       "todo": [],
@@ -5873,15 +6403,22 @@
       "id": "trace-loops",
       "title": "Loops deform to the torus end",
       "group": "Replacing one edge",
-      "status": "open",
+      "status": "partial",
       "summary": "The two overlapping handle collars have connected overlap and the sphere half is simply connected. The torus end surjects on the fundamental group.",
       "needs": [
-        "trace"
+        "trace-cover"
       ],
-      "files": [],
-      "done": [],
+      "files": [
+        "JainFirst/Pairwise/SurgeryLoopCompression.lean",
+        "JainFirst/Pairwise/NativeSurgeryTopology.lean"
+      ],
+      "done": [
+        "Path compression proves surjectivity on the actual fundamental group from a suitable open cover, a torus-side retraction and a simply connected sphere side."
+      ],
       "partial": [],
-      "todo": [],
+      "todo": [
+        "Supply these cover and retraction data on the completed edge cobordism."
+      ],
       "paper": "s4",
       "paperLabel": "§4"
     },

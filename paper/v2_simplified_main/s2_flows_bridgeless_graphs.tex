@@ -247,6 +247,9 @@
     \emph{Floer cohomology of Lagrangian intersections and
     pseudo-holomorphic disks.~I}}.
   Comm. Pure Appl. Math. \textbf{46} (1993), 949--993.}
+\expandafter\def\csname paper@TC26\endcsname{%
+  Tau Ceti. \href{https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/AlgebraicTopology/FundamentalGroupoid/CoverGeneration.lean}{\emph{Path compression for covers}}.
+  Commit \texttt{aa3cfad1274c} (2026).}
 \expandafter\def\csname paper@Th14\endcsname{%
   C.~Thomassen.
   \href{https://doi.org/10.1016/j.jctb.2014.02.012}{%
@@ -288,10 +291,17 @@
 
 \title[Graph Puzzles II.2: S2-flows on bridgeless graphs]%
   {Graph Puzzles II.2: \texorpdfstring{$S^2$}{S2}-flows on bridgeless graphs}
+\expandafter\def\csname paper@UVF26\endcsname{%
+Unit-vector-flows formalization,
+\emph{Scalar real-boundary strip operators},
+commit
+\texttt{d04cc112857d} (2026),
+\href{https://github.com/gexahedron/unit-vector-flows-lean/tree/d04cc112857da654062bed683ca12f93fcda07ac/JainFirst/Native/StripAnalysis}{source and proofs}.}
+
 \author{AI-Slop}
 \date{1 December 2026}
 \hypersetup{
-  pdftitle={Graph Puzzles II.2: S2-flows on bridgeless graphs, revision 11},
+  pdftitle={Graph Puzzles II.2: S2-flows on bridgeless graphs, revision 15},
   pdfauthor={AI-Slop},
   colorlinks=true,
   linkcolor=blue!50!black,
@@ -322,13 +332,14 @@ winding-parity sector, and reverses the vertex strips.
 Together with a parity count and ordinary continuation on two
 generators, this forces the entire four-generator vertex
 differential to vanish. Its only explicitly counted strips are
-two gradient arcs in an explicit circle model. A scalar maximum
-argument treats the local strips and their linearized operators.
-The trine disc weights and potential use an explicit cap and
-ordinary sphere degree; a moving rotation reduces positivity
-to the local degree of a one-variable analytic zero.
-At an edge, a curve-surgery trace built in plane area coordinates
-lifts to a monotone cobordism; two explicit Hamiltonian flows identify its sphere
+two gradient arcs in an explicit circle model. A cotangent-dependent
+Hamiltonian makes their linearizations scalar real-boundary strip
+operators; a positive bounded multiplier on completed first jets reduces them
+to one standard crossing. A unique doubled absolute class defines the
+trine weights and their antipodal transformation; relative intersection
+coordinates are used only for the periods and minimal-disc support.
+At an edge, an explicit graph collar is flattened by a cutoff in one
+base coordinate and lifts to a monotone cobordism; two explicit Hamiltonian flows identify its sphere
 end, and a triangular strip complex propagates nonvanishing.
 The split product differential is zero, and replacing the edge
 factors one at a time proves the theorem. All counts are finite
@@ -387,9 +398,12 @@ circulation over $\Ftwo(t)$. \Cref{sec:edge} constructs a cobordism
 $A''\leadsto(T,A)$ in each edge factor. Two explicit Hamiltonian flows
 identify its sphere end with the antidiagonal $A$, and its disc weight
 is the half-Maslov power of $\lambda_e$.
-In \Cref{sec:vertex}, an explicit cap and ordinary local degrees give
-the trine potential. Explicit trine coordinates and a scalar maximum
-argument identify and regularize the two local gradient strips.
+In \Cref{sec:vertex}, doubling relative classes constructs the unique
+trine character from the sphere weights. Relative intersection
+coordinates then determine its potential. A one-arctangent trine chart and a scalar
+maximum argument identify the two local gradient strips. Their
+regularity reduces by a bounded scalar multiplier to the standard
+real-boundary strip crossing.
 Antipodal reversal and winding parity then force the entire
 four-generator differential of $\CF(L_\triangle,T_\lambda)$ to vanish.
 The split product differential is therefore zero. The edge cobordisms
@@ -495,7 +509,9 @@ For an oriented sphere $S\to M$, define its sphere weight by
 \[
  \chi(S)=\prod_iq_i^{\deg(S_i)},
 \]
-where $S_i:S^2\to S^2$ is the $i$th component. A \emph{disc weight}
+where $S_i:S^2\to S^2$ is the $i$th component. The same formula
+$\chi(s)=\prod_iq_i^{\deg((p_i)_*s)}$ defines the prescribed character
+on $H_2(M;\mathbb Z)$. A \emph{disc weight}
 on $L$ is a unit-valued function $\delta_L$ on relative disc classes,
 invariant under homotopies that allow the boundary basepoint to move
 in $L$, and multiplicative under boundary gluing, with
@@ -503,7 +519,7 @@ in $L$, and multiplicative under boundary gluing, with
  \delta_L(B\# S)=\delta_L(B)\chi(S).
 \]
 Here $\#$ denotes insertion of a sphere in the interior of a disc.
-The unit-valued weights used below are given explicitly by coincidence
+The unit-valued weights used below are given explicitly by doubled projection degrees, relative intersection
 indices or Maslov indices. A brane is a compact connected monotone Lagrangian of minimal Maslov
 number at least two, equipped with such a disc weight.
 
@@ -557,7 +573,12 @@ We use ordinary transverse monotone Floer theory
 \bothcite[0.3cm]{Oh93}, with the multiplicative weights just constructed.
 The complex $\CF_\chi(P,Q)$ is generated by the intersection points
 after a transverse Hamiltonian perturbation. Its differential $D$
-counts rigid strips. The boundary of a one-dimensional strip moduli
+counts rigid strips. We write $x\to y$ for a strip with limit $x$ at
+$s=-\infty$ and $y$ at $s=+\infty$, and place its weight in row $y$,
+column $x$. The Lean strip type takes its input at $+\infty$. Keeping
+the same capped weights and winding marks therefore transposes these
+matrices. In particular the vertex calculation gives a zero differential
+in either convention. The boundary of a one-dimensional strip moduli
 space gives
 \begin{equation}\label{eq:pair-square}
  D^2=(m_0(P)+m_0(Q))\,\id.
@@ -638,6 +659,40 @@ monotone Lagrangian cobordism, cylindrical outside a compact set,
 with minimal Maslov number at least two. A disc character on $V$
 restricts to the characters on its three ends.
 
+\begin{lemma}[The planar image barrier]\label{lem:planar-image-barrier}
+Let $u:[0,1]^2\to\CC$ be continuous, and write
+\[
+ \kappa(s)=\frac12\left(1+\frac{s}{\sqrt{1+s^2}}\right),
+ \qquad v(s,t)=u(\kappa(s),t),\quad 0\leq t\leq1.
+\]
+Let $U\subset\CC$ be open, connected and unbounded.
+Suppose all four boundary faces of $u$ avoid $U$, and $v$ is
+holomorphic on the part of the open strip mapping to $U$.
+Then the entire image of $u$ avoids $U$.
+\end{lemma}
+
+\begin{proof}
+Extend $v$ to $f:\CC\to\CC$ by clamping the imaginary coordinate
+to $[0,1]$, and put $K=u([0,1]^2)$. This set is compact and contains
+$f(\CC)$. Every $c\in K\cap U$ is attained at a finite strip point:
+its compactified first coordinate is interior, and the inverse is
+\[
+ \kappa^{-1}(r)=\frac{2r-1}{\sqrt{1-(2r-1)^2}}.
+\]
+The fibre $f^{-1}(c)$ is closed, nonempty and proper, since the
+horizontal boundary avoids $U$. It cannot be locally constant
+at every point of that fibre: the fibre would then also be open,
+contradicting connectedness of $\CC$. Choose a point of the fibre
+where $f$ is not locally constant. Boundary avoidance puts this
+point inside the strip; continuity and openness of $U$ make $f$
+holomorphic near it. The complex open mapping theorem now makes
+$c$ an interior point of $f(\CC)$, hence of $K$.
+
+Thus $K\cap U$ is both open and closed in $U$. If it is nonempty,
+connectedness gives $U\subset K$, contradicting unboundedness of
+$U$. Therefore $K\cap U=\varnothing$.
+\end{proof}
+
 \begin{proposition}\label{prop:cone}
 Suppose that $P,L,L_1,L_2$ have zero weighted disc potential.
 If two of
@@ -651,15 +706,28 @@ vanish, the third vanishes.
 \begin{proof}
 Choose the two planar test curves of Biran--Cornea
 \bothcite[0.1cm]{BC13}, Lemma~4.4.1. All generators of the resulting
-strip modules lie in cylindrical end fibres. The projection barrier
-of their Remark~4.4.3 identifies one module and its strip map with
-$\CF(P,L)$. It identifies the other with $U\oplus W$, the two
+strip modules lie in cylindrical end fibres. Apply
+\Cref{lem:planar-image-barrier} to the unbounded planar regions
+cut out by these curves and the projected ends. This gives the
+projection exclusions of their Lemma~4.4.1: one module and its
+strip map are identified with
+$\CF(P,L)$. The other is identified with $U\oplus W$, the two
 end complexes in an appropriate order, with strip map
 \begin{equation}\label{eq:two-block}
  D(u,w)=(d_Uu+aw,d_Ww).
 \end{equation}
-The same barrier confines the strips and the moving-boundary
-continuation strips used below to a fixed compact planar window.
+Choose product almost complex data and vanishing planar Hamiltonian
+term outside a common compact planar window. For moving test curves,
+use regions avoiding their entire projected boundary tracks, as well
+as the other boundary and asymptotic values. The barrier excludes
+these regions for every member of the family. An interior strip
+point on an exterior horizontal ray is also impossible: on the
+connected open strip the same fibre argument and open mapping
+theorem would give an open image meeting an excluded region.
+The asymptotic values in the window exclude a constant exterior
+fibre. Continuity handles strip boundary points. Thus both the
+strips and the moving-boundary continuation strips below remain
+in a fixed compact planar window.
 Weights are assigned by \eqref{eq:pair-weight}; they multiply under
 gluing, and their diagonal restrictions are the end weights.
 
@@ -808,140 +876,187 @@ unique disc weight with the prescribed sphere values, since every
 relative disc can be capped in $A$. In particular $m_0(A)=0$.
 \end{proof}
 
-\begin{lemma}[An elementary curve-surgery trace]\label{lem:elementary-curve-trace}
-Let two curves in a symplectic surface meet transversely once, and suppose
-that explicit area coordinates identify them with the real and imaginary
-axes near the crossing. Their ordinary oriented smoothing is the outgoing
-end of an embedded Lagrangian surface in the product of the original
-surface with a symplectic plane. Its two incoming ends are the original
-curves. The construction is a product outside the coordinate rectangle.
+\begin{lemma}[A graph-model curve-surgery trace]\label{lem:elementary-curve-trace}
+Suppose two curves meet once and are the coordinate axes in an explicit
+area chart. Their ordinary smoothing is the outgoing end of an embedded
+Lagrangian cobordism with the two original curves as incoming ends.
+The trace is a product outside the chart.
 \end{lemma}
 
 \begin{proof}
-Write $w$ for the complex coordinate in the surface rectangle and $z$
-for the additional plane coordinate. Choose a smooth proper embedded
-curve $h(t)=a(t)+ib(t)$ in the closed second quadrant, disjoint from
-zero, with
+Use the standard smooth step $\vartheta:\mathbb R\to[0,1]$,
+zero for $t\leq0$, one for $t\geq1$, and strictly between them
+for $0<t<1$, with
+\[
+ \vartheta(1-t)=1-\vartheta(t).
+\]
+For example, $a(t)=e^{-1/t}$ for $t>0$ and $a(t)=0$ otherwise gives
+$\vartheta(t)=a(t)/(a(t)+a(1-t))$.
+Define the actual functions
+\[
+ \begin{aligned}
+ v(t)&=\vartheta(t)-\vartheta(-t),\\
+ F_0(t)&=\tfrac12+\int_0^t v(u)\,du,
+ &G_0(t)&=\int_0^t F_0(u)\,du.
+ \end{aligned}
+\]
+The reflection identity gives $\int_0^1\vartheta=1/2$.
+The slope $v$ is smooth and odd, is nonnegative for $t\geq0$,
+and equals $1$ for $t\geq1$. Hence $F_0$ is smooth and even,
+$F_0\geq1/2$, and $F_0(t)=|t|$ for $|t|\geq1$.
+For $0\leq t\leq1$,
+\[
+ F_0(t)-t=\int_t^1(1-\vartheta(u))\,du\geq0.
+\]
+Evenness gives $F_0\geq|t|$ everywhere. Also $|F_0'|\leq1$,
+strictly below one for $|t|<1$. The primitive $G_0$ is smooth
+and odd, with $G_0(0)=0$.
+
+Choose $R>0$ small enough for the given area chart and put
+\[
+ F(t)=R F_0(t/R),\qquad G(t)=R^2G_0(t/R).
+\]
+Then $G'=F$, $G(0)=0$, and
 \[
  \begin{gathered}
- h(t)=t\quad(t\le-1),\qquad h(t)=it\quad(t\ge1),\\
- a'(t),b'(t)>0\quad(-1<t<1).
+ F(t)\geq R/2>0,\qquad F(t)\geq|t|,\qquad |F'(t)|\leq1,\\
+ F(t)=|t|\ (|t|\geq R),\qquad |F'(t)|<1\ (|t|<R).
  \end{gathered}
 \]
-A rescaling makes its curved part as small as required. The curve
-$h\cup(-h)$ is the prescribed smoothing of the two axes. Consider
+Let
 \[
- F(t,\theta)=\bigl(h(t)\cos\theta,h(t)\sin\theta\bigr),
+ \nu=\frac{-1+i}{\sqrt2},\qquad h(t)=\nu\bigl(F(t)-it\bigr).
+\]
+The curve $h$ runs from the negative real axis to the positive imaginary
+axis, with both real and imaginary parts strictly increasing in its
+curved part. Thus $h\cup(-h)$ is a smoothing of the crossing.
+
+In $\mathbb C_z\times\mathbb C_w$ take
+\[
+ (z,w)=\bigl(h(\tau)\cos\theta,h(\tau)\sin\theta\bigr),
  \qquad -\pi/2\le\theta\le\pi/2.
 \]
-It is a proper embedding. Indeed, the phase of $h$ lies in an interval
-of length $\pi/2$, and the unit real vector
-$(\cos\theta,\sin\theta)$ determines the remaining ambiguity.
-Its two derivative vectors are nonzero and Hermitian orthogonal.
-In particular,
+This is a proper embedding: the phase of $h$ lies in one quadrant, so
+the unit real vector $(\cos\theta,\sin\theta)$ creates no additional
+identification. Its tangent vectors are nonzero and Hermitian
+orthogonal, since
 \[
- (\omega_{\mathbb C}\oplus\omega_{\mathbb C})(F_t,F_\theta)
- =\operatorname{Im}(\overline{h'}h)
-       \bigl(-\cos\theta\sin\theta+\sin\theta\cos\theta\bigr)=0.
+ \overline{h'}h
+   \bigl(-\cos\theta\sin\theta+\sin\theta\cos\theta\bigr)=0.
 \]
-Thus its image is Lagrangian. Its boundary is
-$\{z=0\}\times(h\cup(-h))$. Above a sufficiently negative real
-$z$ it is exactly $\{z\}\times\mathbb R$, and above a sufficiently
-positive imaginary $z$ it is exactly $\{z\}\times i\mathbb R$.
-These are the two incoming product ends.
+It is therefore Lagrangian. Its boundary is
+$\{z=0\}\times(h\cup(-h))$, and its other ends are products with
+the two coordinate axes.
 
-We make the boundary at $z=0$ cylindrical explicitly. This is the only
-adjustment needed. Here is a plane area chart around either curve
-$\ell(t)=h(t)$ or $\ell(t)=-h(t)$. Set
+For the two outgoing curve components, indexed by
+$\sigma\in\{1,-1\}$ use the explicit shear
+\begin{equation}\label{eq:graph-trace-area-chart}
+ \Psi_\sigma(t,\eta)
+    =\nu\bigl(\sigma F(t)+\eta-it\bigr).
+\end{equation}
+Its inverse is
 \[
- N(t)=\frac{i\ell'(t)}{|\ell'(t)|^2},\qquad
- \Xi(t,y)=\ell(t)+yN(t),\qquad
- c(t)=\omega_{\mathbb C}(N'(t),N(t)).
+ t=-\operatorname{Im}(\overline\nu w),\qquad
+ \eta=\operatorname{Re}(\overline\nu w)-\sigma F(t),
 \]
-For a sufficiently small uniform tube, $\Xi$ is an embedding. This
-follows from the inverse-function theorem on the compact curved part;
-on the straight tails the formula is already a linear strip chart.
-The two tubes can be chosen disjoint. A direct calculation gives
-\[
- \Xi^*\omega_{\mathbb C}=(1+c(t)y)\,dt\wedge dy.
-\]
-Introduce the area coordinate
-\[
- \eta=y+\tfrac12c(t)y^2.
-\]
-Its inverse near zero is the explicit smooth expression
-\[
- y(t,\eta)=\frac{2\eta}{1+\sqrt{1+2c(t)\eta}}.
-\]
-The radicand is positive on a uniform small tube, since $c$ is bounded
-and vanishes on the straight tails. This formula includes $c(t)=0$
-without a separate case. It gives a chart $\Psi(t,\eta)=\Xi(t,y(t,\eta))$
-with
-\[
- \Psi(t,0)=\ell(t),\qquad
- \Psi^*\omega_{\mathbb C}=dt\wedge d\eta.
-\]
+and direct differentiation gives
+$\Psi_\sigma^*\omega_{\mathbb C}=dt\wedge d\eta$.
+The two zero sections are exactly $h$ and $-h$.
+Set $m=R/2$. Since $F\geq m>0$, their bands
+$|\eta|<m/2$ are disjoint.
 
-Put $\nu=(-1+i)/\sqrt2$ and write $z=\nu(q+ip)$.
-Near either component of the boundary, the surface just constructed
-is a graph
+Write $z=\nu(q+ip)$. Near the boundary component indexed by $\sigma$,
+put $r=\cos\theta$ and $S=\sqrt{1-r^2}$. The trace is explicitly
+\begin{equation}\label{eq:graph-trace-collar}
+ q=rF(\tau),\quad p=-r\tau,\quad
+ t=\sigma S\tau,\quad
+ \eta=\sigma S F(\tau)-\sigma F(t).
+\end{equation}
+For fixed $|q|<m/2$ substitute $r=q/F(\tau)$, so $r^2<1/4$.
+The base projection satisfies
 \[
- p=P(q,t),\qquad \eta=R(q,t),\qquad
- P(0,t)=R(0,t)=0,
+ S\frac{\partial(\sigma t)}{\partial\tau}
+   =1-r^2+r^2\frac{\tau F'(\tau)}{F(\tau)}
+   \geq1-2r^2>\tfrac12.
 \]
-in the coordinates with symplectic form
+Indeed, $F\geq|\tau|$ and $|F'|\leq1$ imply
+$\tau F'(\tau)/F(\tau)\geq-1$. Thus $\sigma t$ is strictly
+increasing in $\tau$, without a convexity assumption. Since $S\geq1/2$,
+it tends to $\pm\infty$ at the two ends of the $\tau$-axis.
+The intermediate value theorem gives a unique inverse for every
+$(q,t)$ in the collar. The parameterized implicit-function theorem
+gives local smooth inverses; uniqueness identifies all of them
+with this global inverse. Hence the collar is a smooth graph
+over $(q,t)$ in the area coordinates
 $dq\wedge dp+dt\wedge d\eta$.
-To check the graph assertion, put $r=\cos\theta$ near that component.
-Before the area chart is applied,
-\[
- z=rh(t),\qquad w=\pm\sqrt{1-r^2}\,h(t),
- \qquad
- \left.\frac{\partial q}{\partial r}\right|_{r=0}
-   =\frac{-a(t)+b(t)}{\sqrt2}>0.
-\]
-The other base coordinate has derivative one at $r=0$.
-The implicit-function theorem therefore supplies the graph on the
-compact curved part. On each straight tail it is explicitly
-$p=q,\eta=0$ or $p=-q,\eta=0$, so a uniform small $q$-interval
-works on the whole boundary. The full surface before restriction to
-$\cos\theta\ge0$ supplies the same coordinates on both sides of $q=0$.
-Choose these disjoint graph neighbourhoods to meet no other sheet.
-Concretely, $(-a+b)/\sqrt2$ has a positive minimum, so sufficiently
-small $q\ge0$ forces $\cos\theta$ to be uniformly small; all such
-points lie in precisely these two boundary charts. This also ensures
-that the modification below cannot meet the untouched part of the trace.
 
-The Lagrangian condition is precisely $P_t=R_q$. Consequently the
-explicit scalar function
+Its primitive is explicit. With $t$ as in
+\eqref{eq:graph-trace-collar}, set
+\begin{equation}\label{eq:graph-trace-primitive}
+ \Phi(r,\tau)=G(\tau)-r^2\tau F(\tau)-\sigma G(t).
+\end{equation}
+Differentiation, using $S^2=1-r^2$, gives
 \[
- f(q,t)=\int_0^q P(r,t)\,dr
+ d\Phi=p\,dq+\eta\,dt.
 \]
-satisfies $f_q=P$ and
+Let $f(q,t)$ be this function in the graph coordinates. At $q=0$
+we have $t=\sigma\tau$, so oddness of $G$ gives $f(0,t)=0$.
+Thus the collar is the graph of $df$.
+
+The flattening needs only the transverse graph band.
+Choose the definite width $\delta=R/8$ and set
 \[
- f_t(q,t)=\int_0^q R_q(r,t)\,dr=R(q,t).
+ \begin{gathered}
+ b_\delta(q)=\vartheta\!\left(\frac{4q^2-\delta^2}{3\delta^2}\right),
+ \\[2pt]
+ f_v(q,t)=\bigl(1-v+v b_\delta(q)\bigr)f(q,t),
+ \quad 0\leq v\leq1.
+ \end{gathered}
 \]
-Choose a smooth cutoff $\chi(q)$ equal to one near zero and equal to
-zero outside the graph collar. Replace the graph of $df$ by the graph
-of
+The multiplier lies in $[0,1]$. At $v=0$ the graph is unchanged;
+at $v=1$ it is the zero section for $|q|<\delta/2$, and it
+agrees with the original graph for $|q|>\delta$.
+Every graph is exact Lagrangian and embedded, with its base
+coordinates unchanged, and the family is jointly smooth.
+
+Since the cutoff depends only on $q$, its transverse coordinate is
 \[
- d\bigl((1-\chi(q))f(q,t)\bigr).
+ \eta_v=\partial_t f_v
+       =\bigl(1-v+v b_\delta(q)\bigr)\eta.
 \]
-It is again Lagrangian, agrees with the original graph near the outer
-edge of the collar, and is exactly $p=\eta=0$ near $q=0$.
-Shrinking the collar keeps the graph inside its area chart; replacing
-$\chi$ by $s\chi$, $0\le s\le1$, shows directly that this operation
-does not change the topology or embeddedness.
-On the straight tails $f=\pm q^2/2$, independently of $t$.
-The modified surface is therefore still a product of a plane curve
-with the corresponding original axis there. Thus it glues to the
-products with the original curves outside the surface rectangle.
-The new end $p=\eta=0$ extends as
+The original coordinate satisfies
 \[
- \{\nu q:q\le0\}\times(h\cup(-h)).
+ |\eta|\leq(1-S)\bigl(F(\tau)+|\tau|\bigr)
+       \leq\frac{2q^2}{m}.
 \]
-Finally extend the three disjoint planar end arcs to horizontal rays,
-using products with their end curves. This gives the required
-cylindrical cobordism.
+Consequently $|\eta_v|<m/2$ throughout $|q|<m/2$.
+Thus the entire deformation stays in the two disjoint graph bands.
+Every original trace point with such small $q$ is already in one
+of these bands, since $r=q/F(\tau)$ is small. A modified point
+cannot meet an untouched sheet: it has the same $q$, and the
+graphs agree on the outer overlap. No bound on the planar
+coordinate $p$, the primitive $f$, or a derivative of the cutoff
+is needed.
+
+The original collar has $q\geq0$; the formulas for negative $q$
+give its smooth extension across the outgoing boundary. On a
+straight tail $|t|>R$, one has $|\tau|\geq|t|>R$, so
+$F(\tau)=|\tau|$ and $F(t)=|t|$.
+Equation~\eqref{eq:graph-trace-collar} then gives $\eta=0$.
+Hence $f$ is independent of $t$ on each connected tail.
+The multiplier depends only on $q$, so the same is true of $f_v$.
+The modified graph therefore remains a product with the
+corresponding original axis; no formula for the value of the
+primitive on the tail is required.
+
+The unchanged base coordinates, unchanged exterior, and compact
+parameter interval give a proper embedded deformation of the same
+handle. Glue its product tails to the products with the original
+curves. Extend the new zero-section collar by
+$\{\nu q:q\leq0\}\times(h\cup(-h))$, and extend the three disjoint
+planar end arcs to horizontal rays, using products with their end
+curves. This completes the required cobordism.
+
 \end{proof}
 
 \begin{lemma}[Replacing one torus factor]\label{lem:edge-triangle}
@@ -959,21 +1074,51 @@ The assertion includes the case in which $M'$ is a point.
 \begin{proof}
 We construct the particular cobordism and its disc weight.
 
-\paragraph{The reduced annulus.}
-Use heights and longitudes $(h_1,\theta_1,h_2,\theta_2)$ away
-from the poles. Put $Z=\{h_1+h_2=0\}$ and delete its two points
-$(n,-n),(-n,n)$, where $n$ is the north pole. Simultaneous rotation
-is a free circle action on $Z^\circ$, with quotient
+\paragraph{Explicit coordinates for the reduced annulus.}
+For $-1<h<1$ and $u\in S^1\subset\CC$, put
 \[
- \pi:Z^\circ\longrightarrow B=(-2,2)\times\R/\pi\Z,
- \qquad H=h_1-h_2,\quad
- \varphi=(\theta_1-\theta_2)/2.
+ s(h,u)=\bigl(\sqrt{1-h^2}\,\Re u,
+               \sqrt{1-h^2}\,\Im u,h\bigr)\in S^2.
 \]
-In these coordinates $\omega|_{Z^\circ}=\pi^*(d\varphi\wedge dH)$.
-The bundle is trivial, with fibre coordinate $\theta_2$. The arc
-$\alpha=\{\varphi=\pi/2\}$ lifts to $A$ minus its two poles,
-and the circle $\tau=\{H=0\}$ lifts to $T=E\times E$.
-They meet once. Write $C=A\cap T$ for the common lifted circle.
+This is a diffeomorphism from $(-1,1)\times S^1$ onto the sphere
+minus its poles. Its inverse is height together with the normalized
+horizontal coordinate
+\[
+ \ell(a)=\frac{a_1+i a_2}{\sqrt{1-a_3^2}}\in S^1.
+\]
+Let $Z^\circ$ be the locus $h_1+h_2=0$ in $S^2\times S^2$ with
+$(n,-n)$ and $(-n,n)$ removed. The actual trivialization we use is
+\begin{equation}\label{eq:explicit-edge-lift}
+ \Lambda(h,u,v)=\bigl(s(h,uv),s(-h,v)\bigr),\qquad
+ \Lambda:\bigl((-1,1)\times S^1\bigr)\times S^1
+       \longrightarrow Z^\circ.
+\end{equation}
+Its inverse sends $(a,b)$ to
+\[
+ \bigl(a_3,\ell(a)/\ell(b),\ell(b)\bigr).
+\]
+These formulas give product coordinates on $Z^\circ$. In local real angles
+$u=e^{i\alpha}$ and $v=e^{i\beta}$, direct differentiation gives
+\[
+ \begin{gathered}
+ s^*\omega_{S^2}=d\theta\wedge dh,\\
+ \Lambda^*(\omega_{S^2}\oplus\omega_{S^2})
+   =d(\alpha+\beta)\wedge dh+d\beta\wedge d(-h)
+   =d\alpha\wedge dh.
+ \end{gathered}
+\]
+Use the annulus coordinates
+\[
+ B=(-2,2)\times\R/\pi\Z,\qquad
+ H=2h=h_1-h_2,\qquad \varphi=\alpha/2=(\theta_1-\theta_2)/2.
+\]
+The last identity is precisely $d\varphi\wedge dH$.
+Projection to $(h,u)$, followed by this identification with $B$, defines
+$\pi:Z^\circ\to B$. The arc $\alpha=\{\varphi=\pi/2\}$
+corresponds to $u=-1$, and its lift is exactly the antidiagonal $A$
+minus its poles. The circle $\tau=\{H=0\}$ corresponds to $h=0$,
+and its lift is exactly $T=E\times E$. They meet once; write
+$C=A\cap T$ for the common lifted circle.
 
 \paragraph{The trace and its sphere end.}
 Write $x=\varphi-\pi/2$ in a coordinate rectangle about
@@ -985,11 +1130,27 @@ $dx\wedge dH$ and makes the two curves the coordinate axes.
  \qquad \alpha''=\tau\#\alpha.
 \]
 Outside that chart the trace is a product with planar curves.
-Its preimage under $\id\times\pi$ is Lagrangian. Complete it at
-the two missing poles by the corresponding product pieces
-$\gamma_\alpha\times\{(n,-n),(-n,n)\}$. Near either cap it is
-literally $\gamma_\alpha\times A$, so the completion is smooth
-and embedded. This gives
+Write its embedding as $F(q)=(z(q),H(q),\varphi(q))$ and set
+$h(q)=H(q)/2$, $u(q)=e^{2i\varphi(q)}$. Its lift is the explicit map
+\[
+ (q,v)\longmapsto
+ \bigl(z(q),s(h(q),u(q)v),s(-h(q),v)\bigr),\qquad(q,v)\in W\times S^1.
+\]
+It is an embedding because it is $F\times\id_{S^1}$ followed by the
+product of the identity on $\CC$ with the diffeomorphism
+\eqref{eq:explicit-edge-lift}. Its symplectic pullback is
+$F^*(\omega_{\CC}+d\varphi\wedge dH)=0$, so its three-dimensional
+image is Lagrangian.
+
+Near either missing pole the reduced trace is literally
+$\gamma_\alpha\times\alpha$. On $u=-1$, the displayed sphere pair is
+$(-s(-h,v),s(-h,v))$. Therefore that part of the lifted trace is
+literally
+$\gamma_\alpha\times\bigl(A\setminus\{(n,-n),(-n,n)\}\bigr)$.
+Complete it by the same smooth product with the whole antidiagonal,
+adding $\gamma_\alpha\times\{(n,-n),(-n,n)\}$. This proves smoothness
+and embeddedness across the caps using the ordinary sphere charts;
+the two product descriptions agree on their overlap. The resulting cobordism is
 \begin{equation}\label{eq:edge-cobordism}
  V_e:A''\leadsto(T,A)\subset\CC\times X_e.
 \end{equation}
@@ -1039,12 +1200,11 @@ Hamiltonian isotopic to $A$ by two explicit Hamiltonian flows.
 
 \paragraph{Monotonicity and the coefficient character.}
 We first show that every loop moves into the torus end. Contract the three product-end collar coordinates
-to finite collars. In the coordinates $F(t,\theta)$, the remaining
-local trace is a rectangle attached along its two opposite $t$-faces
+to finite collars. In the handle coordinates $(\tau,\theta)$, the remaining
+local trace is a rectangle attached along its two opposite $\tau$-faces
 to the incoming product pieces. The explicit graph modification is
-a change of the embedding of this same rectangle. The circle bundle
-is trivial, with the displayed fibre coordinate $\theta_2$, so the
-lifted handle is
+a change of the embedding of this same rectangle. The explicit product coordinates~\eqref{eq:explicit-edge-lift}
+identify its lift with the product by $C$, so the lifted handle is
 \[
  C\times[-1,1]\times[-1,1],
 \]
@@ -1061,13 +1221,20 @@ back to the attaching annulus; the product collar coordinate then
 moves them to the corresponding end. Thus paths and loops in $U_T$
 may be moved to $T$, and $U_A$ is simply connected because its paths
 may be moved to $A\cong S^2$. The overlap is a product of the connected
-circle $C$ with two intervals and is connected.
+circle $C$ with two intervals and is path connected.
 
-Now subdivide a loop using this cover. Replace every segment in $U_A$
-between two overlap points by a path in the overlap; this replacement
-is a relative-endpoint homotopy because $U_A$ is simply connected.
-If the whole loop lies in $U_A$, contract it there first. The resulting
-loop lies in $U_T$ and can be moved to $T$. Therefore
+The two-set path-pushing principle now gives the needed loop statement:
+if $X=U\cup V$ with both sets open, $V$ simply connected, and
+$U\cap V$ path connected, every path with endpoints in $U$ is
+homotopic relative to its endpoints to a path in $U$.
+This is the one-set specialization of the path-compression theorem
+for a cover by simply connected pieces \bothcite{TC26}. It follows
+by subdividing a path into cover pieces and replacing each segment
+in $V$ by an overlap path with the same endpoints; simple connectivity
+gives the relative-endpoint homotopy.
+Apply it to $U_T\cup U_A$. A loop based in $T$ first moves into
+$U_T$, and the collar deformation, which fixes $T$, then moves it
+into $T$. Therefore
 $\pi_1(T)\to\pi_1(V_e)$ is onto.
 
 Given a disc with boundary on $V_e$, append a boundary collar in
@@ -1114,209 +1281,167 @@ satisfy
  \sum_i\omega_{u_i}(\xi\times u_i,\zeta\times u_i)
      =\Bigl(\sum_i u_i\Bigr)\cdot(\xi\times\zeta)=0.
 \]
-We need three integers for a disc on $L$. We construct them from ordinary sphere degrees and zeros of
-one-variable holomorphic functions.
-
-\paragraph{Pairwise coincidence indices.}
-Put $\mathcal F=\{(a,b)\in S^2\times S^2:a\ne b\}$.
-For $(a,b)\in\mathcal F$ define
+\paragraph{The three relative intersection coordinates.}
+Write $X=(S^2)^3$, and let $L$ be the ordered-trine Lagrangian.
+For $\{i,j,k\}=\{1,2,3\}$ let
+$D_i=\{u_j=u_k\}$. Since $L\cap D_i=\varnothing$, projection
+to the $j,k$ factors gives a map of pairs
 \[
- H_t(a,b)=\frac{(1-t)b-ta}{\lVert(1-t)b-ta\rVert},
- \qquad 0\le t\le1.
+ (X,L)\longrightarrow
+ (S^2\times S^2,(S^2\times S^2)\setminus\Delta).
 \]
-The numerator never vanishes and never lies on the positive ray
-through $a$: either event would force $b$ to be a positive
-multiple of $a$, hence $b=a$. At $t=1$ the numerator is
-$-a$. Thus $H_t(a,b)\ne a$, with $H_0(a,b)=b$ and
-$H_1(a,b)=-a$.
-
-For continuous maps $u,v:D^2\to S^2$ whose boundary values
-are distinct, the boundary pair has the following explicit
-coincidence-free cap. In polar coordinates set
+The relative degree on the target is normalized to take value
+one on either positively oriented factor sphere. Its pullback
+defines the integer homomorphism
 \[
- C(re^{i\theta})=
- \begin{cases}
-  \bigl(u(2re^{i\theta}),-u(2re^{i\theta})\bigr),
-     &0\le r\le\tfrac12,\\[2pt]
-  \bigl(u(e^{i\theta}),
-  H_{2-2r}(u(e^{i\theta}),v(e^{i\theta}))\bigr),
-     &\tfrac12\le r\le1.
- \end{cases}
+ I_i:H_2(X,L;\mathbb Z)\longrightarrow\mathbb Z.
 \]
-The two formulas agree at $r=1/2$, the inner formula is
-continuous at the origin, and the outer boundary is $(u,v)$.
-Its two components are unequal everywhere.
-Glue $(u,v)$ to the oppositely oriented cap, obtaining sphere
-maps $S_u,S_v$, and define
-\begin{equation}\label{eq:coincidence-index}
- I(u,v)=\deg S_u+\deg S_v.
+Equivalently, $I_i$ is relative intersection with $D_i$, with
+its complex normal orientation.
+
+Here is the elementary normalization. The complement of the diagonal
+retracts onto the antidiagonal: keeping $a$ fixed, normalize
+$(1-t)b-ta$ to move $b\ne a$ to $-a$. The sum of the two sphere
+degrees vanishes on that antidiagonal. The relative homology
+sequence therefore descends the sum of degrees to the indicated
+relative group. In particular, if $S_i$ is the $i$th factor sphere,
+\begin{equation}\label{eq:trine-sphere-coordinates}
+ I_i(S_i)=0,\qquad I_j(S_i)=I_k(S_i)=1.
 \end{equation}
 
-\begin{lemma}\label{lem:coincidence-index}
-The integer $I(u,v)$ is independent of the cap, is invariant under
-homotopies whose boundary pair stays in $\mathcal F$, and is additive
-under boundary gluing. A pair with no coincidence has index zero.
-Inserting a sphere with component degrees $d_u,d_v$ changes the
-index by $d_u+d_v$; applying the antipodal map to both components
-negates the index.
-If $u,v$ are holomorphic, then
-\[
- I(u,v)=\sum_{a:u(a)=v(a)}
-          \operatorname{ord}_a\bigl(z\circ u-z\circ v\bigr)\ge0,
-\]
-where any common local complex coordinate $z$ at $u(a)=v(a)$
-may be used. The sum is finite.
-\end{lemma}
+For a product-holomorphic disc, these coordinates have the usual
+local formula
+\begin{equation}\label{eq:trine-native-positivity}
+ I_i(B)=\sum_{a:B_j(a)=B_k(a)}
+       \operatorname{ord}_a(z\circ B_j-z\circ B_k)\ge0.
+\end{equation}
+Boundary separation and the identity theorem make the coincidence
+set finite. Excision expresses the relative degree as the sum of
+its local indices; in a holomorphic coordinate a local index is
+the vanishing order of the difference. Multiple zeros are allowed.
 
-\begin{proof}
-Two choices of cap differ by a sphere pair $(a,b)$ in
-$\mathcal F$. The homotopy $(a,H_t(a,b))$ makes its
-second component antipodal to its first, so their degrees
-sum to zero. This proves independence.
-Homotopies extend the caps by their boundary cylinders.
-For boundary gluing, choose the glued cap by gluing the two caps;
-the resulting sphere is the sum of the two capped spheres, so
-degrees add. A coincidence-free pair is its own cap. Inserting a
-sphere adds its two component degrees to the capped sphere degrees.
-Antipodal composition negates both component degrees.
-
-\emph{Holomorphic positivity.}
-Suppose that $u,v:D^2\to S^2$ are holomorphic in the interior,
-continuous on the closed disc, and distinct on the boundary.
-The identity theorem makes every coincidence isolated. Boundary
-separation gives a collar without coincidences, so there are
-only finitely many of them.
-
-The tangent bundle along $u$ has a continuous frame over the
-contractible disc. Normalize its first vector to $e_1(z)$
-and put $e_2(z)=u(z)\times e_1(z)$. This gives a continuous
-oriented orthonormal frame $(e_1(z),e_2(z))$ along $u$. Put $N=(0,0,1)$ and define the rotation
+\paragraph{The doubled class and its three degrees.}
+Write $j:H_2(X;\mathbb Z)\to H_2(X,L;\mathbb Z)$ for the relative map.
+Since $H_2(L;\mathbb Z)=0$, exactness makes $j$ injective.
+The boundary of $2B$ vanishes because $H_1(L;\mathbb Z)=\mathbb Z/2$.
+Exactness therefore gives a unique absolute class $S(B)$ with
 \[
- R_z x=\bigl(\langle x,e_1(z)\rangle,
-             \langle x,e_2(z)\rangle,
-             \langle x,u(z)\rangle\bigr).
+ j(S(B))=2B.
 \]
-Thus $R_z u(z)=N$. The family $R_{sz}$, $0\le s\le1$,
-connects $R_z$ to the fixed rotation $R_0$. Simultaneously
-rotating the two maps by this family preserves distinctness
-on the boundary. Homotopy invariance of the canonical-cap
-index, and invariance under the fixed rotation, give
+For the projection $p_i:X\to S^2$ define
 \[
- I(u,v)=I(N,w),\qquad w(z)=R_zv(z).
+ d_i(B)=\deg((p_i)_*S(B)),
 \]
-For $(N,w)$ the first capped sphere is constant, and the
-second cap lies in $S^2\setminus\{N\}$: its collar contracts
-$w|_{\partial D^2}$ to $-N$ by the explicit normalization
-homotopy, and its remaining disc is constant at $-N$.
-Let $F:S^2\to S^2$ be this second capped sphere. Then
+where $\deg:H_2(S^2;\mathbb Z)\to\mathbb Z$ sends the oriented
+fundamental class to one. Injectivity of $j$ makes $S$ additive
+and natural under maps of the pair. The construction uses only the
+displayed part of the relative sequence and the three projections.
+The actual projection maps give
 \[
- I(u,v)=\deg F,\qquad
- F^{-1}(N)=\{a\in\operatorname{int}D^2:u(a)=v(a)\}.
+ d_i(S_j)=2\mathbf1_{i=j}.
 \]
-The ordinary degree formula therefore expresses $I(u,v)$
-as the sum of the local indices of $w$ at these finitely
-many points.
-
-Fix one coincidence $a$. Choose fixed orientation-compatible
-stereographic coordinates with $u(a)=v(a)$ and $N$ represented
-by zero, and write $f,g$ for the coordinates of $u,v$.
-A rotation carrying $f(z)$ to zero has the familiar formula
-\[
- w_{\mathrm{coord}}(z)
-   =\lambda(z)\frac{g(z)-f(z)}{1+\overline{f(z)}g(z)},
- \qquad \lambda(z)\in S^1.
-\]
-Here $\lambda$ is continuous near $a$; the denominator is
-nonzero there. Consequently $w_{\mathrm{coord}}(z)
-=\eta(z)(g(z)-f(z))$ for a continuous nonvanishing function
-$\eta$ on a small disc about $a$.
-Replacing $\eta(z)$ by $\eta(a+s(z-a))$ contracts it to
-$\eta(a)$, without changing the zero set on that disc.
-Local-degree homotopy invariance identifies the local index
-with that of the analytic map $\eta(a)(g-f)$.
-The local index of a nonconstant analytic germ at a zero is
-its positive order of vanishing. Thus
-\[
- I(u,v)=\sum_{a:u(a)=v(a)}\operatorname{ord}_a(g-f)\ge0.
-\]
-The sum uses any of the stated local charts, since its terms
-are the intrinsic local indices just computed.
-
-\end{proof}
-
-For a disc $B=(B_1,B_2,B_3)$ on $L$, define
-\[
- I_1(B)=I(B_2,B_3),\qquad I_2(B)=I(B_3,B_1),\qquad
- I_3(B)=I(B_1,B_2).
-\]
-These are defined because every boundary trine satisfies
-$u_i\cdot u_j=-1/2$ for $i\ne j$.
+For simultaneous antipodal composition, the square with each
+projection commutes and the antipodal map of $S^2$ has degree $-1$.
+Consequently $d_i(\rho_*B)=-d_i(B)$. Factor permutations similarly
+permute the three degrees.
 
 \begin{lemma}\label{lem:triangle-classes}
-For every relative class $B$,
+Every relative class satisfies
 \[
  \mu(B)=2\sum_i I_i(B),\qquad \omega(B)=\pi\mu(B).
 \]
-Every class with nonzero Maslov-two disc count has coincidence
-vector $e_1$, $e_2$, or $e_3$. The total counts of these three
-types are equal.
+Every class with nonzero Maslov-two disc count has intersection
+vector $e_1,e_2$, or $e_3$. The total counts of these three types
+are equal.
 \end{lemma}
 
 \begin{proof}
-The boundary of $B$ is a loop in $L\cong\SO(3)$, whose
-fundamental group has order two. Glue two copies of $B$ along
-boundary arcs and cap the doubled boundary by a disc in $L$,
-obtaining a sphere $S\to X$. The cap has zero symplectic area,
-zero relative Maslov index, and zero pairwise coincidence indices.
-Thus
+The normalization of relative intersection says, on every absolute
+class $s\in H_2(X;\mathbb Z)$,
 \[
- \omega(S)=2\omega(B),\qquad
- \mu(S)=2\mu(B),\qquad I_i(S)=2I_i(B).
+ I_i(j(s))=\deg((p_j)_*s)+\deg((p_k)_*s).
 \]
-Here $I_i(S)$ denotes the corresponding sum of sphere degrees.
-The gluing may be based at any point of the original boundary
-trine, so the component pair is distinct at that basepoint.
-If $d_i$ is the degree of the $i$th component of $S$, the
-sphere formulas give
+Indeed, the diagonal class on $S^2\times S^2$ is the sum of the
+two degree classes, and $I_i$ is its pullback followed by relative
+descent. The product tangent bundle and product area form likewise give
 \[
- \omega(S)=4\pi\sum_id_i,\qquad
- \mu(S)=4\sum_id_i,\qquad
- \sum_i I_i(S)=2\sum_id_i.
+ \begin{aligned}
+ \mu(j(s))&=2\langle c_1(TX),s\rangle
+           =4\sum_i\deg((p_i)_*s),\\
+ \omega(j(s))&=4\pi\sum_i\deg((p_i)_*s).
+ \end{aligned}
 \]
-Cancel the common factors to obtain the stated identities.
+Apply these identities to $s=S(B)$ and cancel two. Thus
+\[
+ \begin{gathered}
+ 2I_i(B)=d_j(B)+d_k(B),\\
+ \mu(B)=2\sum_i d_i(B),\qquad
+ \omega(B)=2\pi\sum_i d_i(B).
+ \end{gathered}
+\]
+Summing the first identity gives $\sum_i I_i(B)=\sum_i d_i(B)$.
+Hence $\mu(B)=2\sum_iI_i(B)$ and $\omega(B)=\pi\mu(B)$.
 
-For $J_0$-holomorphic discs, \Cref{lem:coincidence-index}
-gives $I_i\ge0$. At Maslov index two these integers sum to one.
-The specialization argument of \Cref{sec:intersection} therefore
-restricts every nonzero generic count to the three indicated types.
-Cyclic permutation of the sphere factors preserves $L$ and
-permutes the types. Naturality and invariance of the unweighted
-disc counts show that their totals satisfy
-$n_1=n_2=n_3=:n\in\Ftwo$.
+For the product complex structure, \eqref{eq:trine-native-positivity}
+and Maslov index two force the three nonnegative integers to sum
+to one. The minimal-area specialization argument therefore
+restricts every nonzero generic count to these three types.
+Cyclic permutation of factors preserves $L$ and cyclically
+permutes the coordinates. Naturality and invariance of the
+unweighted counts give $n_1=n_2=n_3=:n\in\mathbb F_2$.
 \end{proof}
 
 \begin{lemma}\label{lem:triangle-lift}
-Let $f_1,f_2,f_3$ be nonzero elements of a characteristic-two field.
-Put $\lambda_i=f_i^{-1}$ and $b_i=f_i/(f_jf_k)$, where
-$\{i,j,k\}=\{1,2,3\}$. Then
+For nonzero $f_1,f_2,f_3$ in a characteristic-two field put
 \begin{equation}\label{eq:triangle-lift}
- \delta_L(B)=\prod_i b_i^{I_i(B)}
+ \begin{gathered}
+ \lambda_i=f_i^{-1},\qquad
+ b_i=\frac{\lambda_j\lambda_k}{\lambda_i}
+     =\frac{f_i}{f_jf_k},\\
+ \delta_L(B)=\prod_i\lambda_i^{d_i(B)}.
+ \end{gathered}
 \end{equation}
-defines a disc weight with sphere weights $q_i=\lambda_i^2$, and
+This is the unique character of relative integral homology extending
+$\chi(s)=\prod_i(\lambda_i^2)^{\deg((p_i)_*s)}$ on absolute classes.
+In particular its factor-sphere values are $q_i=\lambda_i^2$, and
 \begin{equation}\label{eq:triangle-potential}
  m_0(L)=n(b_1+b_2+b_3)
-       =n\,\frac{(f_1+f_2+f_3)^2}{f_1f_2f_3}.
+   =n\,\frac{(f_1+f_2+f_3)^2}{f_1f_2f_3}.
 \end{equation}
-In particular, conservation $f_1+f_2+f_3=0$ gives $m_0(L)=0$.
+Consequently $f_1+f_2+f_3=0$ gives $m_0(L)=0$.
+Moreover $\delta_L(\rho_*B)=\delta_L(B)^{-1}$.
 \end{lemma}
 
 \begin{proof}
-The integers $I_i$ are invariant under relative homotopy and
-additive under gluing. On a factor sphere $S_i$, exactly $I_j$
-and $I_k$ equal one, so its weight is
-$b_jb_k=f_i^{-2}=q_i$. The potential formula follows from
-\Cref{lem:triangle-classes}. Neither the value of $n$ nor a
-classification of the discs is needed.
+Let $r(s)=\prod_i\lambda_i^{\deg((p_i)_*s)}$ be the prescribed
+square-root character on absolute homology, and prescribe the
+sphere character $\chi(s)=r(s)^2$. Define
+\[
+ \delta_L(B)=r(S(B))=\prod_i\lambda_i^{d_i(B)}.
+\]
+Both maps in the composition are homomorphisms. Uniqueness of the
+lift gives $S(j(s))=2s$, so $\delta_L(j(s))=r(s)^2=\chi(s)$
+for every absolute class $s$. If $\delta'$ has the same prescribed
+sphere character, then
+\[
+ \delta'(B)^2=\delta'(2B)=\chi(S(B))=\delta_L(B)^2.
+\]
+Squaring is injective in a characteristic-two field, so
+$\delta'=\delta_L$. This proves the claimed uniqueness.
+
+The period calculation gives
+\[
+ 2I_i(B)=d_j(B)+d_k(B),\qquad
+ d_i(B)=I_j(B)+I_k(B)-I_i(B).
+\]
+Thus a disc of intersection type $e_i$ has doubled projection
+degrees $-e_i+e_j+e_k$ and weight $b_i$.
+The three total counts are equal by \Cref{lem:triangle-classes},
+so the potential is $n(b_1+b_2+b_3)$.
+A common denominator and characteristic two give the displayed
+formula. Finally, naturality of the doubled absolute class under
+antipodal composition gives $d(\rho_*B)=-d(B)$ and hence
+the inverse weight.
 \end{proof}
 
 \subsection{The two intersection circles}\label{subsec:real-torus}
@@ -1343,22 +1468,28 @@ holonomy one.
 
 \begin{proof}
 Fill $C_\pm$ by the simultaneous upper-hemisphere disc
-$v\mapsto(v,\xi^{\pm1}v,\xi^{\pm2}v)$. As a torus
-relative class it has coordinate Maslov indices $(2,2,2)$
-and has weight $\lambda_1\lambda_2\lambda_3$. As a class
-on $L$, each pairwise coincidence index is one: in the common
-affine coordinate, the difference of the two components is
-a nonzero constant times $v$, with a single simple zero. Thus
-its weight is
-$b_1b_2b_3=\lambda_1\lambda_2\lambda_3$.
-The ratio of the two weights is the holonomy of the constant
-family of paths along the common circle.
+\[
+ B_\pm(z)=(z,\xi^{\pm1}z,\xi^{\pm2}z).
+\]
+As a torus disc it has coordinate Maslov indices $(2,2,2)$,
+so its weight is $\lambda_1\lambda_2\lambda_3$.
+As a trine disc it has area $6\pi$, hence Maslov index six.
+Cyclic permutation of its factors is the same filling
+precomposed with a rotation of the source disc, so its relative
+class is fixed. Uniqueness and naturality of the doubled absolute
+lift make the three $d_i(B_\pm)$ equal. Since
+\[
+ 2\sum_i d_i(B_\pm)=\mu(B_\pm)=6,
+\]
+each equals one. The canonical trine weight is therefore also
+$\lambda_1\lambda_2\lambda_3$.
+Their ratio is the holonomy of the constant family of paths
+on the common circle, and equals one.
 \end{proof}
 
 \subsection{The explicit local circle calculation}
 
-We first record one scalar observation used for both the strips
-and their linearized operators. All boundary derivatives below
+We first record a scalar observation used to identify the local strips. All boundary derivatives below
 are taken in the displayed strip coordinate.
 
 \begin{lemma}[Scalar strip barrier]\label{lem:scalar-strip-barrier}
@@ -1405,6 +1536,43 @@ This contradiction gives $b\le0$. Apply the same argument to
 $-b$ to obtain $b=0$.
 \end{proof}
 
+\begin{lemma}[The DD barrier with a bounded reaction]
+\label{lem:scalar-strip-reaction}
+Let $b$ be a real $C^2$ function on $\mathbb R\times[0,1]$,
+zero on $t=0,1$, tending uniformly to zero as $s\to\pm\infty$.
+For any real coefficient $c(s,t)$ and any $0\leq\kappa\leq1$,
+the equation
+\[
+ b_{ss}+b_{tt}+c(s,t)b_s+\kappa\sin b\cos b=0
+\]
+implies $b=0$.
+The same conclusion holds on $[0,1]$ for
+$b''+\kappa\sin b\cos b=0$ with $b(0)=b(1)=0$.
+\end{lemma}
+
+\begin{proof}
+Put $\phi(t)=1+t(1-t)$, so that
+$1\leq\phi\leq5/4$ and $\phi''=-2$.
+If $v=b/\phi$ has a positive value, its uniform end decay
+gives a positive maximum on a compact rectangle, away from
+the two $s$-edges.  The zero boundary values exclude $t=0,1$.
+At that interior maximum $v_s=v_t=0$ and
+$v_{ss}+v_{tt}\leq0$.  Moreover, $b=\phi v>0$, and
+\[
+ \sin b\cos b=\tfrac12\sin(2b)\leq b.
+\]
+Consequently the equation gives
+\[
+ 0=\phi(v_{ss}+v_{tt})-2v+
+       \kappa\sin(\phi v)\cos(\phi v)
+   \leq(-2+\kappa\phi)v\leq-\tfrac34v<0.
+\]
+This contradiction proves $b\leq0$.  The equation for $-b$
+has the same form because the reaction is odd, so $b=0$.
+For the interval version the maximum is attained by compactness;
+the identical argument uses $v''\leq0$ and no end condition.
+\end{proof}
+
 \begin{lemma}[Local circle calculation]\label{lem:local-clean-circle}
 There is an arbitrarily small Hamiltonian perturbation satisfying
 $H\circ\rho=-H$ and having exactly four nondegenerate generators
@@ -1431,7 +1599,7 @@ $d\theta\wedge dz$. Near $C_+$ use the ambient coordinates
  z_1&=p-r-s,&z_2&=r,&z_3&=s,
 \end{aligned}
 \]
-where $\alpha=2\pi/3$ and $\beta=4\pi/3$. They satisfy
+where $\alpha=2\pi/3$ and $\beta=-2\pi/3$. They satisfy
 \[
  \omega=dq\wedge dp+dx\wedge dr+dy\wedge ds,
  \qquad T=\{p=r=s=0\}.
@@ -1465,28 +1633,41 @@ $C_+$ chooses $B/a$, and conservation determines the third
 component. Thus \eqref{eq:explicit-trine-chart} describes
 every nearby trine.
 
-For a graph in the ambient angle coordinates, set
+The graph angles have the simpler formulas
 \[
- X(r,s)=\arctan\frac{-B-\sqrt3A}{-A+\sqrt3B},\qquad
- Y(r,s)=\arctan\frac{B+\sqrt3C}{-C+\sqrt3B}.
+ X(r,s)=-\frac\pi6-\arctan\frac AB,\qquad
+ Y(r,s)=\frac\pi6+\arctan\frac CB.
 \]
-Both denominators equal $2$ at the origin and remain positive
-nearby. Multiplying the second horizontal component in
-\eqref{eq:explicit-trine-chart} by $e^{-i\alpha}$ gives a
-positive real part and argument $X$; the third similarly gives
-argument $Y$ after multiplication by $e^{-i\beta}$.
-Consequently
+They are smooth on $B^2>0$, vanish at the origin, and are unchanged
+by $(r,s)\mapsto(-r,-s)$. The inequality $B^2>0$ also implies
+$r^2,s^2,R^2<1$, so all square roots used here are positive.
+The actual phases of the second and third horizontal components are
+$\pi/2-\arctan(A/B)$ and $-\pi/2+\arctan(C/B)$, respectively.
+Their sines and cosines give exactly the components in
+\eqref{eq:explicit-trine-chart}. Consequently
 \[
  L=\{p=0,\ x=X(r,s),\ y=Y(r,s)\}.
 \]
-These functions are smooth by the ordinary square-root and
-arctangent formulas, vanish at the origin, and are unchanged
-by $(r,s)\mapsto(-r,-s)$. The opposite signs of the imaginary
-parts give the same construction at $C_-$.
 
-Since $L$ is Lagrangian, its graph satisfies
-$\partial_sX=\partial_rY$. Hence
-$x'=x-X(r,s)$, $y'=y-Y(r,s)$ is a symplectic shear.
+The symplectic shear follows directly from ordinary differentiation:
+\begin{equation}\label{eq:trine-angle-mixed}
+ \partial_sX=\partial_rY
+   =\frac{s-r}{2B\bigl(1-(r+s)^2\bigr)}.
+\end{equation}
+For example, the derivative of $X$ simplifies using
+\[
+ \begin{aligned}
+ 2rB^2+A(r+2s)&=(1-r^2)(r-s),\\
+ A^2+B^2&=(1-r^2)(1-R^2).
+ \end{aligned}
+\]
+Thus $x'=x-X(r,s)$, $y'=y-Y(r,s)$ preserves
+$dx\wedge dr+dy\wedge ds$. Its inverse adds $X,Y$, so it is
+a smooth coordinate change on the stated normal domain and fixes
+the torus. At $C_-$ the base angles are reversed and the graph
+corrections are $-X,-Y$; the inverse shear flattens that graph.
+Equivalently, exchange the second and third sphere factors.
+
 The normal complex coordinates $-r+ix'$ and $-s+iy'$ give
 the product model
 \begin{equation}\label{eq:clean-circle-product-model}
@@ -1500,82 +1681,210 @@ In it,
 \]
 so the product complex structure is anti-invariant.
 
-\emph{The local strips.}
-Choose disjoint $\rho$-invariant tubes about the two circles.
-On them take product $J$ and $H=\varepsilon\cos q$.
-Extend $H$ using an invariant normal cutoff, so
-$H\circ\rho=-H$. Keep these data fixed in smaller tubes
-and on their collars throughout subsequent perturbations.
-A local chord has constant $q$, cotangent displacement
-$\varepsilon h'(q)$, and constant normal coordinate.
-Its endpoints force $h'(q)=0$ and zero normal coordinate.
-Thus each circle gives precisely its maximum and minimum,
-both nondegenerate. They are fixed by the Hamiltonian flow.
-Compactness away from the two original circles excludes further
-generators for sufficiently small $\varepsilon$.
+\emph{The local Hamiltonian.}
+In the product chart \eqref{eq:clean-circle-product-model}, choose disjoint $\rho$-invariant tubes
+about the two clean circles, and take product complex structure
+and
+\begin{equation}\label{eq:balanced-circle-H}
+ H(q,p,z)=\varepsilon\cos q\cos p,
+ \qquad 0<\varepsilon<1,
+\end{equation}
+in their smaller interiors.  An invariant cutoff extends this
+to a global small Hamiltonian.  Since
+$\rho(q,p,z)=(q+\pi,-p,-\overline z)$, we still have
+$H\circ\rho=-H$ and $J=-\rho_*J$ in the model.
+These data are fixed in the smaller tubes and their collars.
 
-Consider a strip contained in a model tube. Its normal component
-$z=a_0+ib_0$ is holomorphic, is real at $t=0$, imaginary at
-$t=1$, and tends to zero at both ends. Each scalar coordinate
-of $a_0$ is harmonic with ND boundary conditions: it vanishes
-at $t=1$, while the Cauchy--Riemann equations and $b_0(s,0)=0$
-give $(a_0)_t(s,0)=0$. Each coordinate of $b_0$ likewise
-has DN boundary conditions. \Cref{lem:scalar-strip-barrier}
-therefore gives $z=0$.
+We use $\iota_{X_H}\omega=-dH$ and
+$u_s+J(u_t-X_H)=0$.  Thus
+$X_H=(-H_p,H_q)$ in the cotangent factor, and its equations are
+\begin{equation}\label{eq:balanced-circle-equation}
+ q_s-p_t-\varepsilon\sin q\cos p=0,\qquad
+ p_s+q_t-\varepsilon\cos q\sin p=0.
+\end{equation}
+The two normal coordinates satisfy the ordinary holomorphic
+strip equation, with real boundary at $t=0$ and imaginary
+boundary at $t=1$.
 
-The remaining equations, with
-$\iota_{X_H}\omega=-dH$, are
+\emph{Chords and strips.}
+For general $H(q,p)$, differentiating
+$q_s-p_t+H_q=0$ and $p_s+q_t+H_p=0$ gives
 \[
- q_s-p_t+\varepsilon h'(q)=0,\qquad p_s+q_t=0,
- \qquad p(s,0)=p(s,1)=0.
+ \Delta p+(H_{qq}+H_{pp})p_s+
+       H_{qq}H_p-H_{pq}H_q=0.
 \]
-They imply
+For \eqref{eq:balanced-circle-H}, this becomes the exact equation
+\begin{equation}\label{eq:balanced-circle-p}
+ \Delta p-2\varepsilon\cos q\cos p\,p_s
+       +\varepsilon^2\sin p\cos p=0.
+\end{equation}
+Indeed, $H_{qq}=H_{pp}=-\varepsilon\cos q\cos p$,
+$H_{pq}=\varepsilon\sin q\sin p$, and
+$H_{qq}H_p-H_{pq}H_q=\varepsilon^2\sin p\cos p$.
+
+A local chord is an $s$-independent solution.  Its normal
+coordinates are constant and hence zero.  Its cotangent
+coordinate obeys
 \[
- \Delta p+\varepsilon h''(q)p_s=0.
+ p''+\varepsilon^2\sin p\cos p=0,
+ \qquad p(0)=p(1)=0.
 \]
-The DD case of \Cref{lem:scalar-strip-barrier} gives $p=0$.
-Thus $q_t=0$ and $q_s=-\varepsilon h'(q)$: exactly the two
-unparametrized negative-gradient arcs from the maximum to the
-minimum, each of energy $\delta=2\varepsilon$.
-The uniform end decay used here is the ordinary convergence of
-Floer strips at nondegenerate chords.
+The interval part of \Cref{lem:scalar-strip-reaction} gives
+$p=0$.  Equation \eqref{eq:balanced-circle-equation} then
+gives $q_t=0$ and $\sin q=0$.  There are therefore exactly
+two local chords per circle, at its maximum and minimum.
+At either one the tangent Hessian is
+$\mp\varepsilon\,\mathrm{id}$, so the linearized Hamiltonian
+flow rotates the real tangent line through $\mp\varepsilon$.
+The endpoints are transverse since $0<\varepsilon<\pi$;
+the two normal pairs were already transverse.
+Compactness away from the original clean intersections and
+the uniformly small Hamiltonian flow exclude further chords
+when $\varepsilon$ is sufficiently small.
+
+For a local strip, the ND and DN cases of
+\Cref{lem:scalar-strip-barrier} kill the real and imaginary
+normal coordinates, exactly as for the unperturbed product
+model.  The DD reaction lemma applied to
+\eqref{eq:balanced-circle-p} gives $p=0$.
+The end decay needed here is only the ordinary uniform
+convergence of the nonlinear strip to its nondegenerate
+chords.  Now \eqref{eq:balanced-circle-equation} reduces to
+\[
+ q_t=0,\qquad q_s=\varepsilon\sin q.
+\]
+Up to translation there are exactly two nonconstant solutions
+from the maximum to the minimum.  Choose the translation so
+that they are
+\[
+ q(s)=2\arctan(e^{\varepsilon s})
+ \quad\hbox{and}\quad
+ q(s)=-2\arctan(e^{\varepsilon s})
+ \pmod {2\pi}.
+\]
+These real lifts extend continuously to the compactified strip
+square, independently of $t$, with limits $0$ and $\pm\pi$.
+The two normal components are zero. The actual area density and
+energy are therefore
+\[
+ \begin{gathered}
+ \omega(u_s,u_t-X_H)=q_s^2
+   =\frac{\varepsilon^2}{\cosh^2(\varepsilon s)},\\
+ E(u)=\int_{\mathbb R}\frac{\varepsilon^2}{\cosh^2(\varepsilon s)}\,ds
+     =2\varepsilon.
+ \end{gathered}
+\]
+Thus both strips have energy $\delta=2\varepsilon$.
 
 \emph{Regularity.}
-The same scalar lemma computes kernels and cokernels.
-For the tangential linearization put
-$c(s)=\varepsilon h''(q(s))$. Its kernel satisfies
-\[
- a_s-b_t+ca=0,\qquad b_s+a_t=0,\qquad b|_{t=0,1}=0,
-\]
-and hence $\Delta b+cb_s=0$. Its formal adjoint satisfies
-\[
- -a_s-b_t+ca=0,\qquad -b_s+a_t=0,\qquad b|_{t=0,1}=0,
-\]
-and hence $\Delta b-cb_s=0$.
-Ordinary elliptic and asymptotic regularity says that weak
-kernel elements of these Floer operators are smooth up to the
-boundary and decay uniformly at the ends, since the limiting
-operators are invertible. This applies also to weak cokernel
-representatives: writing the operator as $\partial_s+A(s)$
-with $A(s)$ self-adjoint, the change $s\mapsto-s$ turns
-its adjoint equation into $(\partial_s+A(-s))\xi=0$.
-In both cases the barrier gives $b=0$ and then $a_t=0$.
-The kernel equation $a_s+ca=0$ has the one-dimensional space
-spanned by the translation vector $q_s$. The adjoint equation
-$a_s=ca$ has no nonzero decaying solution: $c$ tends to
-$-\varepsilon$ at the maximum end and $+\varepsilon$ at the
-minimum end, so such a solution grows at both ends.
+At $p=0$ the two second derivatives of $H$ agree and its
+mixed derivative vanishes.  The tangential linearization is
+therefore
+\begin{equation}\label{eq:balanced-circle-linearization}
+ D_{\mathrm{tan}}=\partial_s+i\partial_t+c(s),
+ \qquad c(s)=-\varepsilon\cos q(s)
+            =\varepsilon\tanh(\varepsilon s),
+\end{equation}
+with the actual real boundary conditions at both $t=0$ and
+$t=1$.
+The normal linearizations are two copies of
+$\partial_s+i\partial_t$ with boundary lines
+$\mathbb R$ and $i\mathbb R$.
 
-For the normal linearization and its adjoint, the real and
-imaginary coordinates are harmonic and have the same ND and
-DN boundary conditions as above. The scalar lemma makes both
-kernels zero. Thus the full operator has one-dimensional
-translation kernel and zero cokernel; the strips are regular
-and have index one. At a constant chord the same calculation
-has constant $c=\pm\varepsilon$; neither $a_s+ca=0$ nor
-$a_s=ca$ has a nonzero solution decaying at both ends.
-The constant strips used for fixed local continuation are
-therefore regular of index zero.
+Use the scalar real-boundary strip calculation: take a smooth
+crossing $q_0(s)=a(1-2\chi(s))$, where $0<a<\pi/2$ and
+$\chi$ is a smooth cutoff equal to one for $s\leq-1$ and
+zero for $s\geq1$, with $0\leq\chi\leq1$. Then
+\[
+ \partial_s+i\partial_t+q_0(s):
+ W^{1,4}_\eta(\mathbb R\times[0,1];\mathbb C;
+              \mathbb R,\mathbb R)
+ \longrightarrow L^4_\eta
+\]
+is Fredholm, onto, and of real index one for sufficiently
+small nonnegative exponential weight $\eta<a$.
+The scalar modal rates are $\pi k$, $k\in\mathbb Z$;
+only the zero mode changes sign between $-a$ and $a$.
+The corresponding constant-potential operators are invertible
+whenever the weight is below all $|\pi k+a|$, and the constant
+transverse-angle operator is invertible when the weight is
+below the angle's modal gap.  A formal proof of these completed real-boundary operator
+statements is available in \bothcite{UVF26}; they apply on the
+ordinary strip with its two boundary traces.
+
+For completeness, we give the exact bounded change of variables
+that applies this existing crossing result to
+\eqref{eq:balanced-circle-linearization}.
+Set $a=\varepsilon$, take this crossing $q_0$, and put
+\begin{equation}\label{eq:balanced-circle-gauge}
+ Q_0(s)=\int_0^s q_0(r)\,dr,\qquad
+ g(s)=\frac{e^{Q_0(s)}}{\cosh(\varepsilon s)}.
+\end{equation}
+Then $g>0$ and
+\[
+ g'=g(q_0-c),\qquad
+ D_{\mathrm{tan}}(g\xi)
+       =g(\partial_s+i\partial_t+q_0)\xi.
+\]
+The first identity is elementary differentiation; the second
+is the full first-derivative product rule, including the
+$t$-derivative because $g$ depends only on $s$.
+
+Here is why this is a conjugacy on the stated completed spaces.
+The crossing satisfies $|q_0|\leq\varepsilon$ and has
+the displayed constant tails.  Its primitive therefore obeys
+\[
+ -2\varepsilon\leq Q_0(s)-\varepsilon|s|\leq0.
+\]
+On $[-1,1]$ this follows from $|Q_0(s)|\leq\varepsilon|s|$.
+On the right and left tails the difference is respectively
+$Q_0(1)-\varepsilon$ and $Q_0(-1)-\varepsilon$, so the same
+bound holds there.  Since
+$\frac12e^{|x|}\leq\cosh x\leq e^{|x|}$, we obtain
+\[
+ e^{-2\varepsilon}\leq g\leq2,
+ \qquad |g'|\leq2\varepsilon g,
+ \qquad |(g^{-1})'|\leq2\varepsilon g^{-1}.
+\]
+The completion can be handled directly on first jets. On their three
+slots, define
+\[
+ \mathcal J_g(v,v_s,v_t)
+       =(gv,\,gv_s+g'v,\,gv_t).
+\]
+Its two-sided inverse is $\mathcal J_{g^{-1}}$. The maximum norm
+on the three slots gives the uniform bounds
+\[
+ \|\mathcal J_g\|\leq2+4\varepsilon,\qquad
+ \|\mathcal J_{g^{-1}}\|
+       \leq(1+2\varepsilon)e^{2\varepsilon}.
+\]
+They therefore induce bounded inverse maps on the corresponding
+$L^4$ spaces of jets. They commute with the scalar exponential
+weight, and the product rule sends the weighted raw jet of a
+smooth section $\xi$ to the weighted raw jet of $g\xi$.
+Multiplication by $g$ or $g^{-1}$ preserves compact support and
+the two real boundary traces. Hence both jet maps preserve the
+smooth boundary core and its closed span, which is the completed
+weighted $W^{1,4}$ source. This gives its bounded source
+equivalence directly. On the target use the bounded inverse
+value multipliers. The first-jet identity in
+\eqref{eq:balanced-circle-gauge} now gives conjugacy of the actual
+completed operators. Fredholmness, surjectivity and index one
+transfer to $D_{\mathrm{tan}}$.
+
+The normal boundary angle is $\pi/2$, so both normal operators
+are invertible for sufficiently small weight.  Their direct
+sum with $D_{\mathrm{tan}}$ is onto and has index one.
+Both gradient strips are therefore regular.  Translation
+already supplies a nonzero kernel vector, so the one-dimensional
+kernel is exactly the translation direction.
+
+At a constant chord the tangent operator has the constant
+potential $\pm\varepsilon$.  Its modal gap is positive, and
+the two normal operators are unchanged.  Hence the constant
+strips used for fixed local continuation are regular of index
+zero as well.  This completes the local regularity calculation.
 
 \emph{The entire coefficient.}
 Annulus monotonicity shows that all strips with the same ends
@@ -1596,10 +1905,15 @@ with the Hamiltonian flow.
 
 Finally, the two gradient arcs differ by one traversal of the
 circle, so \Cref{lem:circle-monodromy} gives equal weights.
-Their torus boundaries differ by one traversal of $C_\pm$,
-whose first coordinate winds once. The endpoint reference
-paths cancel in that difference. Exactly one arc has odd
-winding parity, and its coefficient is a unit.
+For the first torus coordinate, the two real angle lifts run
+from $0$ to $\pi$ and from $0$ to $-\pi$. Any two real paths
+with fixed endpoints are homotopic, so their circle projections
+are homotopic to $a_+(t)=\pi t$ and $a_-(t)=-\pi t$.
+In $\mathbb R/(2\pi\mathbb Z)$ the concatenation
+$a_+*a_-^{-1}$ is the one-turn loop $t\mapsto2\pi t$.
+Endpoint reference paths cancel in this difference. Thus the
+two winding marks differ by one for every reference choice,
+and the odd coefficient is exactly their common unit weight.
 \end{proof}
 
 \subsection{The vertex: antipodal reversal}
@@ -1734,14 +2048,14 @@ coordinate of $DQM_-=QDM_-$ give
 \end{equation}
 
 \emph{One continuation relation.}
-Antipodal composition negates every sphere degree, every
-trine coincidence index, and every torus coordinate Maslov
-index. It therefore inverts all the corresponding weights.
-Reversing $s$ inverts the closed path-space character a second
-time, so \eqref{eq:antipodal-strip-reversal} preserves strip
-weights. Choosing transformed endpoint reference paths changes
-the matrix only by diagonal unit conjugation, exactly as in
-\eqref{eq:pair-weight}.
+Antipodal composition inverts the sphere, trine and torus disc
+weights. For the trine this follows from naturality of its
+doubled absolute class; for the torus it follows from negation of
+the coordinate Maslov indices. Reversing $s$ inverts the closed
+path-space character a second time, so
+\eqref{eq:antipodal-strip-reversal} preserves strip weights.
+Changing transformed endpoint reference paths changes the matrix
+by diagonal unit conjugation, exactly as in \eqref{eq:pair-weight}.
 
 Let $R$ exchange $M_+$ with $m_+$ and $M_-$ with $m_-$,
 and put $\widehat D=RD^{\mathsf t}R^{-1}$. The differential
@@ -1983,10 +2297,18 @@ to depend on the graph.
 \bibitem[BJJ83]{BJJ83}\paperreference{BJJ83}
 \bibitem[Ja07]{Ja07}\paperreference{Ja07}
 \bibitem[Oh93]{Oh93}\paperreference{Oh93}
+\bibitem[TC26]{TC26}
+\textit{Tau Ceti}. Path compression for covers and simple connectivity
+of spheres, commit \texttt{aa3cfad1274c} (2026),
+\href{https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/AlgebraicTopology/FundamentalGroupoid/CoverGeneration.lean}{path theorem}
+and
+\href{https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/AlgebraicTopology/Sphere/SimplyConnected.lean}{sphere theorem}.
+
 \bibitem[Th14]{Th14}\paperreference{Th14}
 \bibitem[Tu54]{Tu54}\paperreference{Tu54}
 \bibitem[Ul26a]{Ul26a}\paperreference{Ul26a}
 \bibitem[Ul26b]{Ul26b}\paperreference{Ul26b}
+\bibitem[UVF26]{UVF26}\paperreference{UVF26}
 \end{thebibliography}
 
 \end{document}

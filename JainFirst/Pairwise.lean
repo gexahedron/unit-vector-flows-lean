@@ -10,12 +10,16 @@ public import JainFirst.Pairwise.ExplicitTrineChart
 public import JainFirst.Pairwise.ScalarBarrierApplication
 public import JainFirst.Pairwise.CappedWeightCancellation
 public import JainFirst.Pairwise.TorusInvolutionCancellation
+public import JainFirst.Pairwise.Revision15
+public import JainFirst.Pairwise.BalancedArcRegularity
+public import JainFirst.Pairwise.NativeTrinePeriods
+public import JainFirst.Pairwise.StripProjection
 public import JainFirst.Unconditional.PSS.NarySplitVertex
 public import JainFirst.Unconditional.PSS.NarySplitCount
 public import JainFirst.Floer.CliffordTorus
 public import JainFirst.Floer.UnperturbedChords
 
-/-! # The pairwise route to Jain's first conjecture (revision 11, §§5–6)
+/-! # The pairwise route to Jain's first conjecture (§§5–6)
 
 At every stage the complex counts isolated strips between actual Hamiltonian chords on
 the vertex brane and a product of equators and antidiagonals. Its coefficients evaluate
@@ -135,7 +139,8 @@ def tuples : C.Gen ≃ (V → Fin 4) :=
   (blockChordEquiv (vertexDartEquiv G φ) B.factor C.datum B.splitH
     (mem_vertexConstraint_iff G φ) (mem_base_torus G φ)).trans (Equiv.piCongrRight B.coords)
 
-theorem matrix_zero (h : ∀ v, (B.vertex v).Identities) : C.matrix f = 0 := by
+theorem matrix_zero_in_order (o : VertexEndOrder)
+    (h : ∀ v, (o.strips (B.vertex v)).Identities) : C.matrix f = 0 := by
   classical
   let := B.finite
   let coeff := fun v (x y : HamiltonianChord (B.factor v) trine (cliffordTorus (Fin 3))) ↦
@@ -143,7 +148,7 @@ theorem matrix_zero (h : ∀ v, (B.vertex v).Identities) : C.matrix f = 0 := by
   have hz v x y : coeff v x y = 0 := by
     obtain ⟨i, rfl⟩ := (B.coords v).symm.surjective x
     obtain ⟨j, rfl⟩ := (B.coords v).symm.surjective y
-    exact congrFun (congrFun ((B.vertex v).count_zero (h v)) j) i
+    exact congrFun (congrFun (o.count_zero (B.vertex v) (h v)) j) i
   ext y x
   change (∑ q : IsolatedStrip x y, (stripWeight f (C.exponent q) : K)) = 0
   rw [sum_isolatedStrip_eq_splitCoeff (vertexDartEquiv G φ) B.factor C.datum B.splitH B.splitJ
@@ -153,16 +158,20 @@ theorem matrix_zero (h : ∀ v, (B.vertex v).Identities) : C.matrix f = 0 := by
   change splitCoeff coeff _ _ = 0
   simp [splitCoeff, hz]
 
+theorem matrix_zero (h : ∀ v, (B.vertex v).Identities) : C.matrix f = 0 :=
+  B.matrix_zero_in_order .native h
+
 end VertexProduct
 
 /-- Each replacement supplies its off-diagonal identity and the two continuation
 maps and homotopy in `EdgeComparison`. The terminal Hamiltonian convention is supplied on the selected graph data by
 `Polygon.selectedGeometry_disjointZero`. -/
-structure GraphStripWitness (φ : ∀ v, Fin 3 ≃ G.Incident v) (f : E → Kˣ) where
+structure GraphStripWitness (φ : ∀ v, Fin 3 ≃ G.Incident v) (f : E → Kˣ)
+    (o : VertexEndOrder := .native) where
   stage : ∀ s : Finset E, StageCounts G s
   square : ∀ s, ((stage s).differential f).comp ((stage s).differential f) = 0
   base : VertexProduct G φ f (stage ∅)
-  identities : ∀ v, (base.vertex v).Identities
+  identities : ∀ v, (o.strips (base.vertex v)).Identities
   replaceEdge : ∀ s (e : E), e ∉ s →
     EdgeComparison ((stage (insert e s)).differential f) ((stage s).differential f)
   finalHamiltonian : ¬ (G.vertexConstraint ∩ Graph.edgeConstraint E).Nonempty →
@@ -170,10 +179,11 @@ structure GraphStripWitness (φ : ∀ v, Fin 3 ≃ G.Incident v) (f : E → Kˣ)
 
 namespace GraphStripWitness
 
-variable {G} {φ : ∀ v, Fin 3 ≃ G.Incident v} {f : E → Kˣ} (W : GraphStripWitness G φ f)
+variable {G} {φ : ∀ v, Fin 3 ≃ G.Incident v} {f : E → Kˣ} {o : VertexEndOrder}
+    (W : GraphStripWitness G φ f o)
 
 theorem base_nonacyclic : ¬ Acyclic ((W.stage ∅).differential f) := by
-  have hm := W.base.matrix_zero W.identities
+  have hm := W.base.matrix_zero_in_order o W.identities
   have hd : (W.stage ∅).differential f = 0 := by simp [StageCounts.differential, hm]
   intro h
   obtain ⟨z, hz⟩ := h (fun _ ↦ 1) (by simp [hd])
@@ -214,14 +224,23 @@ theorem graphCirculation_vertex (hb : G.Bridgeless) (v : V) (φ : Fin 3 ≃ G.In
   simpa only [Graph.divergence_eq_sum_incident, CharTwo.neg_eq, ite_self] using
     graphCirculation_conserved G hb v
 
+/-- The native trine disc character is the same monomial used by the graph
+count. Its exponents have a minus sign because λᵢ is the inverse circulation. -/
+theorem trineCharacter_eq_stripWeight (f : Fin 3 → Kˣ) (b : IntegralTrineRelativeSecondHomology) :
+    (NativeTrineWeights.nativeTrineCharacter (fun i ↦ (f i)⁻¹) b).toMul =
+      stripWeight f (-NativeTrineWeights.nativeTrineDoubleDegrees b) := by
+  rw [NativeTrineWeights.nativeTrineCharacter_apply]
+  simp [stripWeight, zpow_neg]
+
 /-- The outstanding construction is restricted to the conserved rational-function
 weights and nonempty loopless cubic graphs. -/
-def WitnessConstruction : Prop :=
+def WitnessConstruction (o : VertexEndOrder := .native) : Prop :=
   ∀ {V E : Type} [Fintype V] [Fintype E] [Nonempty E] (G : Graph V E),
     G.Loopless → G.Cubic → ∀ hb : G.Bridgeless,
-    ∃ φ : ∀ v, Fin 3 ≃ G.Incident v, Nonempty (GraphStripWitness G φ (graphCirculation G hb))
+    ∃ φ : ∀ v, Fin 3 ≃ G.Incident v, Nonempty (GraphStripWitness G φ (graphCirculation G hb) o)
 
-theorem jainFirstConjecture_of_witnesses (h : WitnessConstruction) : JainFirstConjecture := by
+theorem jainFirstConjecture_of_witnesses {o : VertexEndOrder} (h : WitnessConstruction o) :
+    JainFirstConjecture := by
   apply jainFirst_of_small
   intro V E _ _ G hb
   apply G.exists_unitFlow_of_cubic hb

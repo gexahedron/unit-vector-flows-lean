@@ -34,13 +34,11 @@ private theorem diagonalProjection_snd (i : Fin 3) :
   rw [trineSphereProjection_apply]
   fin_cases i <;> rfl
 
-/-- The diagonal intersections of an ambient class are the pairwise sums of its sphere
-coordinates. -/
-theorem trineIntersection_singularHomologyπ (p : TrineProduct)
-    (a : IntegralSecondHomology TrineProduct) :
-    trineIntersection (trinePair.singularHomologyπ intCoeffs 2 a) =
-      sphereIntersections (trineSecondHomologyCoordinates p a) := by
-  funext i
+/-- The diagonal coordinate on an absolute class is the sum of the two
+complementary projection degrees. -/
+theorem trineIntersection_sphere_projectionDegrees (a : IntegralSecondHomology TrineProduct)
+    (i : Fin 3) : trineIntersection (trinePair.singularHomologyπ intCoeffs 2 a) i =
+      trineProjectionDegrees a (i + 1) + trineProjectionDegrees a (i + 2) := by
   have h := congrArg (fun f : (H₂).obj (TopCat.of TrineProduct) ⟶ intCoeffs => f a)
     (trineIntersection_comp_singularHomologyπ i)
   change trineIntersection (trinePair.singularHomologyπ intCoeffs 2 a) i =
@@ -52,8 +50,16 @@ theorem trineIntersection_singularHomologyπ (p : TrineProduct)
       (ContinuousMap.singularHomologyMap ℤ 2 (trineDiagonalProjection i) a)) = _
   rw [← ContinuousMap.singularHomologyMap_comp, ← ContinuousMap.singularHomologyMap_comp,
     diagonalProjection_fst, diagonalProjection_snd]
-  rw [← orientedSphereH2_apply, ← orientedSphereH2_apply,
-    ← trineSecondHomologyCoordinates_apply p, ← trineSecondHomologyCoordinates_apply p]
+  simp only [trineProjectionDegrees_apply, orientedSphereH2_apply]
+
+/-- The diagonal intersections of an ambient class in the integral sphere basis. -/
+theorem trineIntersection_singularHomologyπ (p : TrineProduct)
+    (a : IntegralSecondHomology TrineProduct) :
+    trineIntersection (trinePair.singularHomologyπ intCoeffs 2 a) =
+      sphereIntersections (trineSecondHomologyCoordinates p a) := by
+  funext i
+  rw [trineIntersection_sphere_projectionDegrees]
+  simp only [trineProjectionDegrees_apply, ← trineSecondHomologyCoordinates_apply p]
   fin_cases i <;> rfl
 
 /-- Rotation by `j` changes the index of the cyclic projection from `i` to `i - j`. -/

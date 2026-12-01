@@ -1,5 +1,6 @@
 module
 
+public import JainFirst.TrinePair
 public import JainFirst.TrineClasses
 public import JainFirst.TrineRotatedDiscs
 public import JainFirst.TrineSphereHomology
@@ -22,9 +23,6 @@ open AlgebraicTopology CategoryTheory TauCeti
 namespace JainFirst
 
 local notation "intCoeffs" => ModuleCat.of ℤ ℤ
-
-/-- The second integral relative homology of the product of the three spheres and its trine. -/
-abbrev IntegralTrineRelativeSecondHomology := trinePair.singularHomology intCoeffs 2
 
 variable (p : TrineProduct) (I : IntegralTrineRelativeSecondHomology →ₗ[ℤ] (Fin 3 → ℤ))
   (ε : Fin 3 → ℤˣ)

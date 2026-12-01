@@ -1,5 +1,6 @@
 module
 
+public import JainFirst.NativeInterface.V2.StripSpaces
 public import JainFirst.NativeInterface.V2.Analysis
 public import JainFirst.NativeInterface.V2.Ends
 import all JainFirst.Floer.Strip
@@ -26,27 +27,6 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {form : SmoothTwoForm I M}
-
-/-- Two-ended weighted jets in the genuine strip coordinates. -/
-def stripJet (δ : ℝ) (ξ : ℝ × ℝ → E) (z : ℝ × ℝ) : E × E × E :=
-  Real.exp (δ * |z.1|) • (ξ z, fderivWithin ℝ ξ Floer.closedStrip z (1, 0),
-    fderivWithin ℝ ξ Floer.closedStrip z (0, 1))
-
-/-- Smooth compactly supported curved-boundary strip jets. -/
-def stripCore (δ : ℝ) (planes : Bool → ℝ → Submodule ℝ E) (p : ℝ≥0∞) :
-    Set (Lp (E × E × E) p (volume.restrict Floer.openStrip)) :=
-  {v | ∃ ξ : ℝ × ℝ → E, ContDiffOn ℝ ∞ ξ Floer.closedStrip ∧
-    HasCompactSupport ξ ∧ (∀ s, ξ (s, 0) ∈ planes false s ∧ ξ (s, 1) ∈ planes true s) ∧
-    (v : ℝ × ℝ → E × E × E) =ᵐ[volume.restrict Floer.openStrip] stripJet δ ξ}
-
-/-- Actual two-ended strip completion in the fixed raw jet norm. -/
-def StripW1p (δ : ℝ) (planes : Bool → ℝ → Submodule ℝ E)
-    (p : ℝ≥0∞) [Fact (1 ≤ p)] :
-    Submodule ℝ (Lp (E × E × E) p (volume.restrict Floer.openStrip)) :=
-  (Submodule.span ℝ (stripCore δ planes p)).topologicalClosure
-
-/-- Actual equation target in the same cylindrical coordinates. -/
-abbrev StripLp (p : ℝ≥0∞) := Lp E p (volume.restrict Floer.openStrip)
 
 variable (A : PairData (form := form)) {L₀ L₁ : Set M}
   (input output : Chord A L₀ L₁)

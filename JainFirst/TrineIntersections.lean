@@ -1,5 +1,6 @@
 module
 
+public import JainFirst.TrineSphereDegrees
 public import JainFirst.DiagonalComplement
 public import JainFirst.TrineRelativeDisc
 public import JainFirst.TrineSphereHomology
@@ -47,14 +48,6 @@ theorem diagonalAmbientDegree_def : diagonalAmbientDegree =
       (H₂).map (TopCat.ofHom (ContinuousMap.snd : C(UnitSphere × UnitSphere, UnitSphere)))) ≫
       sphereTwoHomologyIso.hom := by
   simp [diagonalAmbientDegree, firstProjection, secondProjection]
-
-/-- The antipodal map acts by minus the identity on integral second homology. -/
-theorem homologyTwo_antipode :
-    (H₂).map (TopCat.ofHom roundSphereAntipode) = -𝟙 _ := by
-  have h := reducedSingularHomologyFunctor_map_sphere_neg intCoeffs (E := Vec3) (n := 2)
-    (by simp [Vec3])
-  rw [show (2 : ℕ) = 1 + 1 from rfl, reducedSingularHomologyFunctor_succ] at h
-  simpa only [roundSphereAntipode, show (-1 : ℤ) ^ 3 = -1 by decide, neg_one_zsmul] using h
 
 private theorem diagonalAmbientDegree_comp_inclusion :
     (H₂).map offDiagonalPair.map ≫ diagonalAmbientDegree = 0 := by

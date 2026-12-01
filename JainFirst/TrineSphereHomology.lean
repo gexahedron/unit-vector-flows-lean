@@ -1,5 +1,6 @@
 module
 
+public import JainFirst.TrineSphereDegrees
 public import JainFirst.TrineLagrangian
 public import TauCeti.AlgebraicTopology.Singular.ModuleChains.Basic
 import TauCeti.AlgebraicTopology.Singular.Kunneth.Basic
@@ -22,10 +23,6 @@ open AlgebraicTopology CategoryTheory CategoryTheory.Limits MonoidalCategory Tau
 open scoped BigOperators
 
 namespace JainFirst
-
-/-- Second singular homology with integer coefficients. -/
-abbrev IntegralSecondHomology (X : Type) [TopologicalSpace X] :=
-  ((singularChains ℤ).obj (TopCat.of X)).homology 2
 
 local notation "Zₘ" => ModuleCat.of ℤ ℤ
 
@@ -110,55 +107,6 @@ theorem trineSecondHomology_finrank : Module.finrank ℤ (IntegralSecondHomology
   change Module.finrank ℤ (homologyInt 2 (S ⊗ (S ⊗ S))) = 3
   rw [productHomologyRank, antidiagonalTwo]
   simp [sphereHomologyRank, pairHomologyRankZero, pairHomologyRankOne, pairHomologyRankTwo]
-
-/-- The integral homology isomorphism oriented by the standard Euclidean basis. -/
-@[expose] def sphereTwoHomologyIso :
-    ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj Zₘ).obj S ≅ Zₘ :=
-  ((reducedSingularHomologySuccIso Zₘ 1).app S).symm ≪≫
-    reducedSingularHomologySphereIso Zₘ (EuclideanSpace.basisFun (Fin 3) ℝ)
-
-/-- Coordinates on integral `H₂(S²)` with the standard orientation. -/
-def orientedSphereH2 : IntegralSecondHomology UnitSphere ≃ₗ[ℤ] ℤ :=
-  sphereTwoHomologyIso.toLinearEquiv
-
-/-- The oriented coordinate is induced by the sphere homology isomorphism. -/
-theorem orientedSphereH2_apply (a : IntegralSecondHomology UnitSphere) :
-    orientedSphereH2 a = sphereTwoHomologyIso.hom a := by
-  unfold orientedSphereH2
-  rfl
-
-/-- The positive sphere generator in the convention of the background classes. -/
-def orientedSphereClass : IntegralSecondHomology UnitSphere :=
-  orientedSphereH2.symm 1
-
-/-- Project onto the specified sphere factor. -/
-def trineSphereProjection (i : Fin 3) : C(TrineProduct, UnitSphere) :=
-  ![ContinuousMap.fst, ContinuousMap.fst.comp ContinuousMap.snd,
-    ContinuousMap.snd.comp ContinuousMap.snd] i
-
-/-- The factor projections read the entries of the triple in order. -/
-theorem trineSphereProjection_apply (i : Fin 3) (p : TrineProduct) :
-    trineSphereProjection i p = ![p.1, p.2.1, p.2.2] i := by
-  fin_cases i <;> rfl
-
-/-- Include the specified sphere factor, fixing the others at the given point. -/
-def trineSphereFactor (p : TrineProduct) (i : Fin 3) : C(UnitSphere, TrineProduct) :=
-  ![(ContinuousMap.id UnitSphere).prodMk
-      ((ContinuousMap.const _ p.2.1).prodMk (ContinuousMap.const _ p.2.2)),
-    (ContinuousMap.const _ p.1).prodMk
-      ((ContinuousMap.id UnitSphere).prodMk (ContinuousMap.const _ p.2.2)),
-    (ContinuousMap.const _ p.1).prodMk
-      ((ContinuousMap.const _ p.2.1).prodMk (ContinuousMap.id UnitSphere))] i
-
-/-- Only the included sphere factor varies. -/
-theorem trineSphereFactor_apply (p : TrineProduct) (i : Fin 3) (x : UnitSphere) :
-    trineSphereFactor p i x = ![(x, p.2.1, p.2.2), (p.1, x, p.2.2), (p.1, p.2.1, x)] i := by
-  fin_cases i <;> rfl
-
-/-- The positive generator included through the chosen factor sphere. -/
-def trineSphereFactorClass (p : TrineProduct) (i : Fin 3) :
-    IntegralSecondHomology TrineProduct :=
-  ContinuousMap.singularHomologyMap ℤ 2 (trineSphereFactor p i) orientedSphereClass
 
 private theorem projection_comp_factor_same (p : TrineProduct) (i : Fin 3) :
     (trineSphereProjection i).comp (trineSphereFactor p i) = ContinuousMap.id _ := by

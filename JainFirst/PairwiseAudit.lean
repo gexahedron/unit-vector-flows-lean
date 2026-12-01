@@ -1,12 +1,16 @@
 module
 
 public import JainFirst.Pairwise
+import JainFirst.TrineDiagonalPositivity
 import TauCeti.Analysis.Complex.Conformal.LocalIndex
 import TauCeti.Topology.VectorBundle.Contractible
 
 /-! # Exact graph target, pairwise inputs and supporting axiom checks -/
 
 example : JainFirst.Pairwise.WitnessConstruction → JainFirst.JainFirstConjecture.{u,v} :=
+  JainFirst.Pairwise.jainFirstConjecture_of_witnesses
+
+example : JainFirst.Pairwise.WitnessConstruction .increasing → JainFirst.JainFirstConjecture.{u,v} :=
   JainFirst.Pairwise.jainFirstConjecture_of_witnesses
 
 /-- info: 'JainFirst.Pairwise.CappedWeightCancellation.cap_independent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -328,3 +332,99 @@ example : JainFirst.Pairwise.WitnessConstruction → JainFirst.JainFirstConjectu
 /-- info: 'JainFirst.Pairwise.EdgeShear.exists_positive_slope' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Pairwise.EdgeShear.exists_positive_slope
+
+/-- info: 'JainFirst.TrineHolomorphicDisc.trineIntersection_eq_sum_diagonalMultiplicity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.TrineHolomorphicDisc.trineIntersection_eq_sum_diagonalMultiplicity
+
+/-- info: 'JainFirst.Pairwise.NativeTrineWeights.nativeTrineDoubleLift_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeTrineWeights.nativeTrineDoubleLift_spec
+
+/-- info: 'JainFirst.Pairwise.NativeTrineWeights.nativeTrineCharacter_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeTrineWeights.nativeTrineCharacter_unique
+
+/-- info: 'JainFirst.Pairwise.NativeTrineWeights.nativeTrineCharacter_antipode' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeTrineWeights.nativeTrineCharacter_antipode
+
+/-- info: 'JainFirst.Pairwise.NativeTrineWeights.nativeTrineDoubleDegrees_rotate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeTrineWeights.nativeTrineDoubleDegrees_rotate
+
+/-- info: 'JainFirst.Pairwise.NativeTrineWeights.doubleDegree_eq_intersections' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeTrineWeights.doubleDegree_eq_intersections
+
+/-- info: 'JainFirst.Pairwise.NativeTrineWeights.maslov_eq_doubleDegree_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeTrineWeights.maslov_eq_doubleDegree_sum
+
+/-- info: 'JainFirst.Pairwise.NativeTrineWeights.area_eq_doubleDegree_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeTrineWeights.area_eq_doubleDegree_sum
+
+/-- info: 'JainFirst.Pairwise.NativeTrineWeights.cleanCircleCharacter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeTrineWeights.cleanCircleCharacter
+
+/-- info: 'JainFirst.Pairwise.trineCharacter_eq_stripWeight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.trineCharacter_eq_stripWeight
+
+/-- info: 'JainFirst.Pairwise.TrineAngles.normalShear_symplectic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAngles.normalShear_symplectic
+
+/-- info: 'JainFirst.Simplification12.balanced_strip_zero_DD' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Simplification12.balanced_strip_zero_DD
+
+/-- info: 'JainFirst.Simplification15.BalancedNative.positiveFullStrip_energy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Simplification15.BalancedNative.positiveFullStrip_energy
+
+/-- info: 'JainFirst.Simplification15.BalancedNative.negativeFullStrip_energy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Simplification15.BalancedNative.negativeFullStrip_energy
+
+/-- info: 'JainFirst.Pairwise.balancedTangent_regular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.balancedTangent_regular
+
+/-- info: 'JainFirst.Pairwise.BoundaryWindingParity.semicircle_oddMarks_opposite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.BoundaryWindingParity.semicircle_oddMarks_opposite
+
+/-- info: 'JainFirst.Pairwise.VertexStrips.count_reverseEnds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.VertexStrips.count_reverseEnds
+
+/-- info: 'JainFirst.Pairwise.VertexProduct.matrix_zero_in_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.VertexProduct.matrix_zero_in_order
+
+/-- info: 'JainFirst.Pairwise.GraphTrace.canonicalFlattenedGraph_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.GraphTrace.canonicalFlattenedGraph_spec
+
+/-- info: 'JainFirst.Pairwise.EdgeCircleLift.isEmbedding_traceLift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.EdgeCircleLift.isEmbedding_traceLift
+
+/-- info: 'JainFirst.Pairwise.EdgeCircleLift.nativeAngularLift_area' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.EdgeCircleLift.nativeAngularLift_area
+
+/-- info: 'JainFirst.Pairwise.SurgeryTopology.native_end_fundamentalGroup_surjective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.SurgeryTopology.native_end_fundamentalGroup_surjective
+
+/-- info: 'JainFirst.Pairwise.NativePlanarBarrier.image_mem_nhds_of_interior_fiber' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativePlanarBarrier.image_mem_nhds_of_interior_fiber
+
+/-- info: 'JainFirst.Pairwise.projectedStrip_avoids' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.projectedStrip_avoids

@@ -2,7 +2,7 @@
 
 **WARNING: everything below is written by a sloppy AI, we sincerely apologize for this.**
 
-Lean formalization of *S²-flows on bridgeless graphs*. Revision 11 uses
+Lean formalization of *S²-flows on bridgeless graphs*. Revision 15 uses
 weighted Floer complexes of pairs over F₂(t). An antipodal symmetry and a
 winding-parity count kill the four-generator vertex differential. Product
 strips and one cobordism per edge then give the graph intersection.
@@ -27,10 +27,11 @@ disconnected graphs. [Graph statement](JainFirst/Graph.lean) · [Cubic reduction
 | Manuscript step | Checked result and geometric inputs |
 | --- | --- |
 | §§2, 6 | A bridgeless graph supplies a conserved, nowhere-zero circulation over F₂(t). Cubic reduction and sphere intersection recover the original multigraph statement. [Polynomial flow](JainFirst/GraphPolynomialFlow.lean) · [Sphere constraints](JainFirst/SphereIntersection.lean) |
-| §§3–5 | Cap changes cancel algebraically, and a free involution cancels torus discs within each winding-parity class. The native cap and disc-count identifications remain open. [Cap weights](JainFirst/Pairwise/CappedWeightCancellation.lean) · [Torus involution](JainFirst/Pairwise/TorusInvolutionCancellation.lean) |
-| §5 | The trine chart gives unit vectors summing to zero. Three scalar strip barriers apply once the native strip or adjoint equation and its end conditions are identified. [Explicit coordinates](JainFirst/Pairwise/ExplicitTrineChart.lean) · [Scalar barriers](JainFirst/Pairwise/ScalarBarrierApplication.lean) |
-| §§5–6 | Two continuation columns and two entries of the winding-parity count force the vertex matrix to vanish. The one-active-factor theorem then kills the product matrix on the actual chord cochains. [Vertex counts](JainFirst/Pairwise/VertexCounts.lean) · [Native product counts](JainFirst/Unconditional/PSS/NarySplitCount.lean) |
-| §§3–4, 6 | The two-block algebra transports acyclicity in either ordering of the ends. Given the geometric chain maps and homotopy, induction replaces every edge and yields a graph flow. [Edge comparison](JainFirst/Pairwise/EdgeReplacement.lean) · [Graph assembly](JainFirst/Pairwise.lean) |
+| §§3–5 | Doubling a relative trine class and projecting to the three spheres gives its unique weight. The antipode inverts it. Diagonal intersections compute the Maslov index and area. Constructing the capped strip weights and the generic minimal-disc counts remains open. [Trine character](JainFirst/Pairwise/NativeTrineCharacter.lean) · [Periods](JainFirst/Pairwise/NativeTrinePeriods.lean) · [Diagonal positivity](JainFirst/TrineDiagonalPositivity.lean) |
+| §4 | The explicit surgery collar is an embedded exact graph. On the nonpolar edge locus its circle lift preserves the reduced area form. The global trace still needs the gluing at its poles and cylindrical ends. [Flattened collar](JainFirst/Pairwise/ConcreteFlattenedGraph.lean) · [Lifted area](JainFirst/Pairwise/NativeEdgeCircleLiftArea.lean) |
+| §5 | The balanced Hamiltonian has two explicit six-dimensional model strips of energy 2ε. Their completed tangent operator is onto of index one. Identifying the model with the ambient strips and proving it exhausts the relevant count are open. [Model strips](JainFirst/Pairwise/BalancedNativeNormalProduct.lean) · [Tangent operator](JainFirst/Pairwise/BalancedArcRegularity.lean) |
+| §§5–6 | Two continuation columns and two odd-winding entries force the four-generator differential to vanish. The proof works in either endpoint order. The one-active-factor theorem then kills the product matrix. [Vertex counts](JainFirst/Pairwise/VertexCounts.lean) · [Graph assembly](JainFirst/Pairwise.lean) |
+| §§3–4, 6 | The planar image barrier applies to a projected Floer strip with the stated boundary and holomorphicity conditions. Constructing the two test curves and the weighted comparison maps remains open. The two-block algebra transports acyclicity in either order. [Strip projection](JainFirst/Pairwise/StripProjection.lean) · [Edge comparison](JainFirst/Pairwise/EdgeReplacement.lean) |
 
 Recent native results include Fredholmness and neck identifications for selected
 cap operators, residual regularity for the selected polygon family, even
@@ -53,13 +54,13 @@ torus generation and matrix comparison. Its conditional Lean endpoint is
 
 Install [elan](https://github.com/leanprover/elan) and work from the repository root.
 The toolchain selects Lean 4.36.0, and the Lake manifest pins Mathlib and Tau Ceti.
-The 80 focused axiom checks cover the graph implication, the pairwise calculation,
-its graph inputs, and the imported degree and frame results.
+The focused audit checks the exact graph implication in both endpoint conventions,
+the native trine character and periods, the balanced strips, and the planar barrier.
 
 ```sh
 lake exe cache get
 lake --wfail build +JainFirst.Pairwise:olean
-lake env lean -j 1 -M4096 -DwarningAsError=true JainFirst/PairwiseAudit.lean
+lake env lean -j 1 -M8192 -DwarningAsError=true JainFirst/PairwiseAudit.lean
 ```
 
 The previous proof has a separate focused audit. The public aggregate includes
@@ -67,13 +68,13 @@ both endpoints.
 
 ```sh
 lake --wfail build
-lake env lean -j 1 -M4096 -DwarningAsError=true JainFirst/Audit.lean
+lake env lean -j 1 -M12288 -DwarningAsError=true JainFirst/Audit.lean
 lake env lean -j 1 -M4096 -DwarningAsError=true JainFirst/SimplifiedAudit.lean
 ```
 
 ## Blueprint
 
-The diagram has 196 milestones and 373 dependency arrows. Clicking a milestone
+The diagram has 219 milestones and 410 dependency arrows. Clicking a milestone
 shows its statement, proof status and sources.
 [Interactive diagram](blueprint/index.html) · [Reference checks](blueprint/README.md).
 

@@ -1049,8 +1049,64 @@
       "needs": []
     },
     {
+      "id": "trine-double-lift",
+      "title": "Double a trine relative class",
+      "group": "Trine discs and local coefficients",
+      "needs": [
+        "topology"
+      ]
+    },
+    {
+      "id": "trine-projection-degrees",
+      "title": "Degrees of the doubled class",
+      "group": "Trine discs and local coefficients",
+      "needs": [
+        "trine-double-lift"
+      ]
+    },
+    {
+      "id": "trine-cyclic",
+      "title": "Cyclic action on doubled degrees",
+      "group": "Trine discs and local coefficients",
+      "needs": [
+        "trine-projection-degrees"
+      ]
+    },
+    {
+      "id": "doubled-trine-character",
+      "title": "Trine character on relative homology",
+      "group": "Trine discs and local coefficients",
+      "needs": [
+        "trine-projection-degrees"
+      ]
+    },
+    {
+      "id": "trine-antipodal",
+      "title": "Antipodal inversion of the character",
+      "group": "Trine discs and local coefficients",
+      "needs": [
+        "doubled-trine-character"
+      ]
+    },
+    {
+      "id": "trine-character-unique",
+      "title": "Uniqueness of the trine character",
+      "group": "Trine discs and local coefficients",
+      "needs": [
+        "doubled-trine-character"
+      ]
+    },
+    {
       "id": "quotient-sphere-test",
       "title": "Relative homomorphisms on spheres",
+      "group": "Trine discs and local coefficients",
+      "needs": [
+        "topology"
+      ]
+    },
+    {
+      "id": "diagonal-relative-degree",
+      "title": "Relative degree of a diagonal",
       "group": "Trine discs and local coefficients",
       "needs": [
         "topology"
@@ -1070,6 +1126,17 @@
       "group": "Trine discs and local coefficients",
       "needs": [
         "quotient-sphere-test"
+      ]
+    },
+    {
+      "id": "trine-periods",
+      "title": "Maslov index and area of the doubled class",
+      "group": "Trine discs and local coefficients",
+      "needs": [
+        "trine-projection-degrees",
+        "diagonal-relative-degree",
+        "trine-maslov",
+        "trine-area"
       ]
     },
     {
@@ -1162,6 +1229,12 @@
       "needs": []
     },
     {
+      "id": "path-character",
+      "title": "Characters of paths with reference ends",
+      "group": "Disc weights",
+      "needs": []
+    },
+    {
       "id": "capped-weights",
       "title": "Weights of glued mixed strips",
       "group": "Disc weights",
@@ -1173,10 +1246,10 @@
     },
     {
       "id": "coincidence-degree",
-      "title": "Local degree equals analytic order",
+      "title": "Positivity of trine diagonal intersections",
       "group": "Disc weights",
       "needs": [
-        "moving-frame"
+        "diagonal-relative-degree"
       ]
     },
     {
@@ -1186,10 +1259,9 @@
       "needs": [
         "coincidence-degree",
         "minimal-discs",
-        "trine-maslov",
-        "trine-area",
+        "trine-periods",
         "fixed-trine-potential",
-        "trine-character"
+        "trine-character-unique"
       ]
     },
     {
@@ -1232,22 +1304,6 @@
       ]
     },
     {
-      "id": "coincidence-cap",
-      "title": "A coincidence-free cap",
-      "group": "Disc weights",
-      "needs": [
-        "topology"
-      ]
-    },
-    {
-      "id": "moving-frame",
-      "title": "Rotation frame on the capped sphere",
-      "group": "Disc weights",
-      "needs": [
-        "coincidence-cap"
-      ]
-    },
-    {
       "id": "torus-winding",
       "title": "Nonzero winding of a Maslov-two class",
       "group": "Disc weights",
@@ -1269,7 +1325,8 @@
       "group": "Disc weights",
       "needs": [
         "cap-algebra",
-        "cap-gauge"
+        "cap-gauge",
+        "path-character"
       ]
     },
     {
@@ -1277,8 +1334,10 @@
       "title": "Holonomy of the two clean circles",
       "group": "The four vertex generators",
       "needs": [
-        "trine-potential",
-        "torus-potential",
+        "trine-cyclic",
+        "trine-periods",
+        "trine-character-unique",
+        "hemisphere-weights",
         "capped-weights"
       ]
     },
@@ -1289,10 +1348,59 @@
       "needs": []
     },
     {
+      "id": "trine-shear",
+      "title": "Symplectic angular shear",
+      "group": "The four vertex generators",
+      "needs": [
+        "trine-chart"
+      ]
+    },
+    {
+      "id": "balanced-hamiltonian",
+      "title": "Balanced cosine Hamiltonian",
+      "group": "The four vertex generators",
+      "needs": [
+        "trine-chart"
+      ]
+    },
+    {
+      "id": "balanced-tangent",
+      "title": "Tangent operator of a balanced arc",
+      "group": "The four vertex generators",
+      "needs": [
+        "balanced-hamiltonian",
+        "scalar-index"
+      ]
+    },
+    {
+      "id": "native-local-strips",
+      "title": "The two six-dimensional model strips",
+      "group": "The four vertex generators",
+      "needs": [
+        "balanced-hamiltonian"
+      ]
+    },
+    {
+      "id": "balanced-arc-energy",
+      "title": "Energy of each balanced arc",
+      "group": "The four vertex generators",
+      "needs": [
+        "native-local-strips"
+      ]
+    },
+    {
       "id": "scalar-barrier",
       "title": "Scalar strip maximum principle",
       "group": "The four vertex generators",
       "needs": []
+    },
+    {
+      "id": "balanced-reaction",
+      "title": "Dirichlet barrier with reaction",
+      "group": "The four vertex generators",
+      "needs": [
+        "scalar-barrier"
+      ]
     },
     {
       "id": "local-arcs",
@@ -1303,7 +1411,8 @@
         "arc-regularity",
         "tube-escape",
         "circle-character",
-        "mixed-energy"
+        "mixed-energy",
+        "balanced-arc-energy"
       ]
     },
     {
@@ -1318,6 +1427,12 @@
     {
       "id": "parity-count",
       "title": "Parity of the ordinary strip counts",
+      "group": "The four vertex generators",
+      "needs": []
+    },
+    {
+      "id": "semicircle-marks",
+      "title": "Opposite winding on the two semicircles",
       "group": "The four vertex generators",
       "needs": []
     },
@@ -1351,6 +1466,14 @@
       ]
     },
     {
+      "id": "strip-end-order",
+      "title": "Transpose between strip end conventions",
+      "group": "The four vertex generators",
+      "needs": [
+        "vertex-zero"
+      ]
+    },
+    {
       "id": "vertex-model",
       "title": "Geometric four-generator count",
       "group": "The four vertex generators",
@@ -1378,7 +1501,8 @@
       "needs": [
         "split-strip-sum",
         "vertex-model",
-        "factor-cap-insertion"
+        "factor-cap-insertion",
+        "strip-end-order"
       ]
     },
     {
@@ -1394,7 +1518,7 @@
       "title": "Symplectic charts at the intersection circles",
       "group": "The four vertex generators",
       "needs": [
-        "trine-chart"
+        "trine-shear"
       ]
     },
     {
@@ -1402,7 +1526,9 @@
       "title": "The four perturbed chords",
       "group": "The four vertex generators",
       "needs": [
-        "circle-tubes"
+        "circle-tubes",
+        "balanced-hamiltonian",
+        "balanced-reaction"
       ]
     },
     {
@@ -1411,7 +1537,9 @@
       "group": "The four vertex generators",
       "needs": [
         "four-chords",
+        "balanced-reaction",
         "scalar-barrier",
+        "native-local-strips",
         "mixed-decay"
       ]
     },
@@ -1420,9 +1548,10 @@
       "title": "Kernel and cokernel of an arc",
       "group": "The four vertex generators",
       "needs": [
-        "confined-arcs",
-        "scalar-barrier",
-        "mixed-decay"
+        "native-local-strips",
+        "balanced-tangent",
+        "circle-tubes",
+        "constant-inverse"
       ]
     },
     {
@@ -1431,8 +1560,7 @@
       "group": "The four vertex generators",
       "needs": [
         "four-chords",
-        "scalar-barrier",
-        "mixed-decay"
+        "constant-inverse"
       ]
     },
     {
@@ -1440,7 +1568,8 @@
       "title": "Opposite winding marks of the two arcs",
       "group": "The four vertex generators",
       "needs": [
-        "local-arcs"
+        "local-arcs",
+        "semicircle-marks"
       ]
     },
     {
@@ -1459,7 +1588,8 @@
       "group": "The four vertex generators",
       "needs": [
         "capped-weights",
-        "reference-gauge"
+        "reference-gauge",
+        "trine-antipodal"
       ]
     },
     {
@@ -1514,7 +1644,17 @@
       "title": "Lift of the cylindrical trace",
       "group": "Replacing one edge",
       "needs": [
-        "handle-primitive"
+        "plane-handle",
+        "embedded-trace-lift",
+        "edge-lift-area"
+      ]
+    },
+    {
+      "id": "trace-cover",
+      "title": "The two open handle collars",
+      "group": "Replacing one edge",
+      "needs": [
+        "trace"
       ]
     },
     {
@@ -1541,7 +1681,23 @@
       "title": "Planar confinement for the test curves",
       "group": "Replacing one edge",
       "needs": [
-        "trace-character"
+        "trace-character",
+        "planar-image-barrier",
+        "exterior-ray"
+      ]
+    },
+    {
+      "id": "planar-image-barrier",
+      "title": "Planar image of a compactified strip",
+      "group": "Replacing one edge",
+      "needs": []
+    },
+    {
+      "id": "exterior-ray",
+      "title": "Interior points on exterior rays",
+      "group": "Replacing one edge",
+      "needs": [
+        "planar-image-barrier"
       ]
     },
     {
@@ -1577,6 +1733,36 @@
       "id": "plane-handle",
       "title": "The plane surgery handle",
       "group": "Replacing one edge",
+      "needs": [
+        "handle-cutoff"
+      ]
+    },
+    {
+      "id": "nonpolar-edge-coordinates",
+      "title": "Nonpolar edge coordinates",
+      "group": "Replacing one edge",
+      "needs": []
+    },
+    {
+      "id": "embedded-trace-lift",
+      "title": "Embedding of the nonpolar trace",
+      "group": "Replacing one edge",
+      "needs": [
+        "nonpolar-edge-coordinates"
+      ]
+    },
+    {
+      "id": "edge-lift-area",
+      "title": "Native area form on the edge lift",
+      "group": "Replacing one edge",
+      "needs": [
+        "nonpolar-edge-coordinates"
+      ]
+    },
+    {
+      "id": "rounded-handle",
+      "title": "Smooth rounding of the crossing",
+      "group": "Replacing one edge",
       "needs": []
     },
     {
@@ -1584,7 +1770,7 @@
       "title": "Area coordinates on the handle collars",
       "group": "Replacing one edge",
       "needs": [
-        "plane-handle"
+        "rounded-handle"
       ]
     },
     {
@@ -1593,6 +1779,14 @@
       "group": "Replacing one edge",
       "needs": [
         "handle-area-chart"
+      ]
+    },
+    {
+      "id": "handle-cutoff",
+      "title": "Embedded cutoff and product tails",
+      "group": "Replacing one edge",
+      "needs": [
+        "handle-primitive"
       ]
     },
     {
@@ -1606,7 +1800,7 @@
       "title": "Loops deform to the torus end",
       "group": "Replacing one edge",
       "needs": [
-        "trace"
+        "trace-cover"
       ]
     },
     {

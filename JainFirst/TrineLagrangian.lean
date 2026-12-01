@@ -1,5 +1,6 @@
 module
 
+public import JainFirst.TrineTopologicalCore
 public import JainFirst.TrineGeometry
 public import TauCeti.Geometry.Symplectic.Coadjoint.Sphere
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Level
@@ -25,10 +26,8 @@ open scoped BigOperators ContDiff Manifold EuclideanSpace
 
 namespace JainFirst
 
-/-- The three sphere factors in the local vertex problem. -/
-abbrev TrineProduct := UnitSphere × UnitSphere × UnitSphere
-
 local notation "I₃" => ModelWithCorners.prod (𝓡 2) (ModelWithCorners.prod (𝓡 2) (𝓡 2))
+
 
 /-- The area form on the three sphere factors. -/
 def trineProductForm : SmoothTwoForm I₃ TrineProduct :=
@@ -38,21 +37,10 @@ def trineProductForm : SmoothTwoForm I₃ TrineProduct :=
 def trineRotationAction : InfinitesimalAction (so (Fin 3) ℝ) I₃ TrineProduct :=
   sphereRotationAction.prod (sphereRotationAction.prod sphereRotationAction)
 
-/-- Sum of the three moment maps for rotations of the individual factors. -/
-def trineMoment (p : TrineProduct) : Module.Dual ℝ (so (Fin 3) ℝ) :=
-  soThreeDualEquiv ℝ (ofLp (p.1 : Vec3)) +
-    (soThreeDualEquiv ℝ (ofLp (p.2.1 : Vec3)) + soThreeDualEquiv ℝ (ofLp (p.2.2 : Vec3)))
-
 /-- The sum is a moment map for the diagonal rotation action. -/
 theorem isMomentMap_trineMoment : trineProductForm.IsMomentMap trineRotationAction trineMoment :=
   isMomentMap_sphereRotationAction.prod
     (isMomentMap_sphereRotationAction.prod isMomentMap_sphereRotationAction)
-
-/-- The zero level is the trine constraint. -/
-theorem trineMoment_eq_zero_iff (p : TrineProduct) :
-    trineMoment p = 0 ↔ (p.1 : Vec3) + ((p.2.1 : Vec3) + (p.2.2 : Vec3)) = 0 := by
-  rw [trineMoment, ← map_add, ← map_add, LinearEquiv.map_eq_zero_iff,
-    ← ofLp_add, ← ofLp_add, ofLp_eq_zero]
 
 private theorem cross_eq_zero_of_rotation_fixed (a : Fin 3 → ℝ) (x : UnitSphere)
     (h : sphereRotationAction (soThreeEquiv ℝ a) x = 0) : a ⨯₃ ofLp (x : Vec3) = 0 := by
@@ -114,37 +102,9 @@ theorem trineMoment_ker_isLagrangian (p : TrineProduct) (hp : trineMoment p = 0)
 
 local notation "Iₜ" => 𝓘(ℝ, Fin 3 → ℝ)
 
-/-- Identify the standard basis of three-space with the infinitesimal coordinate rotations. -/
-def trineRotationBasis : Basis (Fin 3) ℝ (so (Fin 3) ℝ) :=
-  (Pi.basisFun ℝ (Fin 3)).map (soThreeEquiv ℝ)
-
-/-- Coordinates of the trine moment map in the basis of rotations. -/
-def trineMomentCoordinates (p : TrineProduct) (i : Fin 3) : ℝ :=
-  trineMoment p (trineRotationBasis i)
-
 /-- The trine moment map is smooth in these coordinates. -/
 theorem contMDiff_trineMomentCoordinates : ContMDiff I₃ Iₜ ∞ trineMomentCoordinates :=
   contMDiff_pi_module_iff.2 (fun i => isMomentMap_trineMoment.contMDiff (trineRotationBasis i))
-
-/-- Reading a functional in the rotation basis preserves its zero set. -/
-theorem trineMomentCoordinates_eq_zero_iff (p : TrineProduct) :
-    trineMomentCoordinates p = 0 ↔ trineMoment p = 0 := by
-  constructor
-  · intro hp
-    apply trineRotationBasis.ext
-    intro i
-    change trineMomentCoordinates p i = 0
-    exact congrFun hp i
-  · intro hp
-    funext i
-    simp [trineMomentCoordinates, hp]
-
-/-- The regular level is the ordered-trine space, read in product coordinates. -/
-theorem trineMomentCoordinates_eq_zero_iff_mem_trine (p : TrineProduct) :
-    trineMomentCoordinates p = 0 ↔ ![p.1, p.2.1, p.2.2] ∈ trine := by
-  rw [trineMomentCoordinates_eq_zero_iff, trineMoment_eq_zero_iff]
-  change _ ↔ (∑ i : Fin 3, (![p.1, p.2.1, p.2.2] i : Vec3)) = 0
-  simp [Fin.sum_univ_three, add_assoc]
 
 /-- Zero is a regular value of the trine moment map in coordinates. -/
 theorem isRegularValue_trineMomentCoordinates :
@@ -154,9 +114,6 @@ theorem isRegularValue_trineMomentCoordinates :
   exact (isMomentMap_trineMoment.isRegularPoint_iff_isotropy_eq_bot trineRotationBasis
     (isSymplectic_trineProductForm.isNondegenerate.nondegenerate_bilinFormAt p)).2
     (trineRotation_isotropy_eq_bot p ((trineMomentCoordinates_eq_zero_iff p).1 hp))
-
-/-- The regular level defining the trine manifold. -/
-abbrev TrineLevel := {p : TrineProduct // trineMomentCoordinates p = 0}
 
 private theorem trineLevel_dimension :
     finrank ℝ (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2) ×
