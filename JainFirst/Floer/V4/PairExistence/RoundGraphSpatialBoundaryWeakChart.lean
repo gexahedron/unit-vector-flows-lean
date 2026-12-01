@@ -42,7 +42,7 @@ variable (S : SpatialStripTube I (M := M) δ planes)
 
 theorem continuous_stripMap (u : C(ChordInterval × ChordInterval, M)) :
     Continuous (stripMap u) :=
-  u.continuous.comp ((continuous_stripParameter.comp continuous_fst).prodMk
+  u.continuous.comp ((Floer.continuous_stripParameter.comp continuous_fst).prodMk
     (continuous_projIcc.comp continuous_snd))
 
 /-- The compactified tube controls ordinary continuity wherever the fibre
@@ -52,7 +52,7 @@ theorem continuousOn_tube_ball :
   let f : Point × E → (ChordInterval × ChordInterval) × E :=
     fun q ↦ ((stripParameter q.1.1, chordParameter q.1.2), q.2)
   have hf : Continuous f :=
-    (((continuous_stripParameter.comp (continuous_fst.comp continuous_fst)).prodMk
+    (((Floer.continuous_stripParameter.comp (continuous_fst.comp continuous_fst)).prodMk
       (continuous_projIcc.comp (continuous_snd.comp continuous_fst))).prodMk continuous_snd)
   have hm : MapsTo f ((univ : Set Point) ×ˢ ball (0 : E) S.radius)
       (univ ×ˢ ball (0 : E) S.radius) := fun _ h ↦ ⟨mem_univ _, h.2⟩

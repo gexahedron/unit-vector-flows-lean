@@ -21,7 +21,11 @@ public import JainFirst.Unconditional.Polygon.Centre.EndJets
 * `exists_deepReplacement`: for every `ε > 0` a literal operator `D'` with `‖D' - D‖ ≤ ε`, acting by
   an explicit row `row'` equal to `row` off the deep collars, whose deep identity in the frames of
   each end holds with the replaced symbol `sym' i` (equal to `sym` up to depth `a i`, to the constant
-  symbol beyond `a i + 1`, with a smooth genuine complex structure as `∂t` coefficient throughout).
+  symbol beyond `a i + 1`, with a smooth genuine complex structure as `∂t` coefficient throughout);
+  beyond `a i - 1` the replaced symbol is literally `replaceJet sym J_i β_i` and
+  `‖J_i‖ ‖sym - stripTailConstantSymbol J_i‖ ≤ 1` (the collar formula used by the excision gauge),
+  and `sym` is within a total-reality margin `θ` of the constant symbol there (both end planes stay
+  totally real for every interpolated structure: `exists_disjoint_map_margin`).
 -/
 
 public noncomputable section
@@ -63,6 +67,84 @@ theorem StripTransverseModel.principal_mul_self {V : Type} [NormedAddCommGroup V
   have h := LinearMap.congr_fun c.complexStructure.square_neg v
   simp only [LinearMap.comp_apply, LinearMap.neg_apply, LinearMap.id_apply] at h
   simp [StripTransverseModel.principal]
+
+/-- **A margin of total reality** (used to keep the end planes totally real for the interpolated
+structures of the replacement, see `EndFrameModel.exists_replacementField`): if `L` is disjoint from its
+image under an injective `J`, it stays disjoint from its image under every `P` close enough to `J`. -/
+theorem exists_disjoint_map_margin {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [FiniteDimensional ℝ V] (J : V →L[ℝ] V) (hJ : Function.Injective J) (L : Submodule ℝ V)
+    (hL : Disjoint L (L.map (J : V →ₗ[ℝ] V))) :
+    ∃ θ > (0 : ℝ), ∀ P : V →L[ℝ] V, ‖P - J‖ ≤ θ →
+      Disjoint L (L.map (P : V →ₗ[ℝ] V)) := by
+  let S : Set V := (L : Set V) ∩ Metric.sphere 0 1
+  have hLc : IsClosed (L : Set V) := L.isClosed_of_finiteDimensional
+  have hS : IsCompact S := (isCompact_sphere 0 1).inter_left hLc
+  let f : V → ℝ := fun v ↦ Metric.infDist (J v) (L : Set V)
+  have hf : Continuous f := (Metric.continuous_infDist_pt _).comp J.continuous
+  have hunit : ∀ v ∈ L, v ≠ 0 → ‖v‖⁻¹ • v ∈ S := fun v hv hv0 ↦
+    ⟨L.smul_mem _ hv, by simp [norm_smul, norm_ne_zero_iff.2 hv0]⟩
+  by_cases hne : S.Nonempty
+  · obtain ⟨v₀, hv₀, hmin⟩ := hS.exists_isMinOn hne hf.continuousOn
+    have hpos : 0 < f v₀ := by
+      have hJv : J v₀ ∉ (L : Set V) := by
+        intro hmem
+        have h0 : J v₀ = 0 := (Submodule.disjoint_def.1 hL) (J v₀) hmem
+          (Submodule.mem_map.2 ⟨v₀, hv₀.1, rfl⟩)
+        have hv0 : v₀ = 0 := hJ (h0.trans (map_zero J).symm)
+        have h1 := hv₀.2
+        rw [hv0, Metric.mem_sphere, dist_self] at h1
+        exact zero_ne_one h1
+      exact (hLc.notMem_iff_infDist_pos ⟨0, L.zero_mem⟩).1 hJv
+    refine ⟨f v₀ / 2, half_pos hpos, fun P hP ↦ ?_⟩
+    rw [Submodule.disjoint_def]
+    rintro x hx ⟨v, hv, rfl⟩
+    by_contra hx0
+    have hv0 : v ≠ 0 := fun h ↦ hx0 (by simp [h])
+    set u := ‖v‖⁻¹ • v with hu
+    have huS := hunit v hv hv0
+    have hPu : P u ∈ (L : Set V) := by
+      change P (‖v‖⁻¹ • v) ∈ L
+      rw [map_smul]
+      exact L.smul_mem _ hx
+    have hle : f u ≤ ‖P - J‖ := by
+      calc f u ≤ dist (J u) (P u) := Metric.infDist_le_dist_of_mem hPu
+        _ = ‖(P - J) u‖ := by rw [dist_comm, dist_eq_norm]; rfl
+        _ ≤ ‖P - J‖ * ‖u‖ := (P - J).le_opNorm u
+        _ = ‖P - J‖ := by
+          have : ‖u‖ = 1 := by simpa using huS.2
+          rw [this, mul_one]
+    have := isMinOn_iff.1 hmin u huS
+    linarith
+  · refine ⟨1, one_pos, fun P _ ↦ ?_⟩
+    rw [Submodule.disjoint_def]
+    intro x hx _
+    by_contra hx0
+    exact hne ⟨_, hunit x hx hx0⟩
+
+/-- **A total-reality margin of the two constant end planes** of a transverse model. -/
+theorem StripTransverseModel.exists_planes_margin {V : Type} [NormedAddCommGroup V]
+    [NormedSpace ℝ V] [FiniteDimensional ℝ V] (c : StripTransverseModel V) :
+    ∃ θ > (0 : ℝ), ∀ P : V →L[ℝ] V, ‖P - c.principal 0‖ ≤ θ →
+      ∀ b s, Disjoint (c.planes b s) ((c.planes b s).map (P : V →ₗ[ℝ] V)) := by
+  have hJ : Function.Injective (c.principal 0) := by
+    have hsq := StripTransverseModel.principal_mul_self c
+    have e : ∀ x, c.principal 0 (c.principal 0 x) = -x := fun x ↦ by
+      have := congrArg (fun T : V →L[ℝ] V ↦ T x) hsq
+      simpa using this
+    intro v w h
+    have h2 := congrArg (c.principal 0) h
+    rw [e, e] at h2
+    exact neg_injective h2
+  have hlow : Disjoint c.lowerPlane (c.lowerPlane.map ((c.principal 0 : V →L[ℝ] V) : V →ₗ[ℝ] V)) :=
+    (c.lowerLagrangian.isMaximalTotallyReal_of_compatible c.compatible).disjoint
+  have hup : Disjoint c.upperPlane (c.upperPlane.map ((c.principal 0 : V →L[ℝ] V) : V →ₗ[ℝ] V)) :=
+    (c.upperLagrangian.isMaximalTotallyReal_of_compatible c.compatible).disjoint
+  obtain ⟨θ₀, hθ₀, h₀⟩ := exists_disjoint_map_margin (c.principal 0) hJ c.lowerPlane hlow
+  obtain ⟨θ₁, hθ₁, h₁⟩ := exists_disjoint_map_margin (c.principal 0) hJ c.upperPlane hup
+  refine ⟨min θ₀ θ₁, lt_min hθ₀ hθ₁, fun P hP b s ↦ ?_⟩
+  cases b
+  · exact h₀ P (hP.trans (min_le_left _ _))
+  · exact h₁ P (hP.trans (min_le_right _ _))
 
 section Generic
 
@@ -215,11 +297,24 @@ theorem exists_replacementField {row : ℂ → (V × V × V) →L[ℝ] V}
       (∀ q b, (m.sym q + N q) (0, b, 0) = b) ∧
       (∀ q ∈ openStrip, m.start < depth q →
         jetPrincipal (m.sym q + N q) * jetPrincipal (m.sym q + N q) = -1) ∧
-      ContDiffOn ℝ ∞ (fun q ↦ m.sym q + N q) {q | q ∈ openStrip ∧ m.start < depth q} := by
+      ContDiffOn ℝ ∞ (fun q ↦ m.sym q + N q) {q | q ∈ openStrip ∧ m.start < depth q} ∧
+      (∀ q ∈ openStrip, a - 1 < depth q →
+        m.sym q + N q = replaceJet (m.sym q) (m.c.principal 0) (stripTailModelCutoff (out) a q) ∧
+          ‖m.c.principal 0‖ * ‖m.sym q - stripTailConstantSymbol (m.c.principal 0)‖ ≤ 1) ∧
+      (∃ θ > (0 : ℝ), (∀ P : V →L[ℝ] V, ‖P - m.c.principal 0‖ ≤ θ →
+          ∀ b s, Disjoint (m.c.planes b s) ((m.c.planes b s).map (P : V →ₗ[ℝ] V))) ∧
+        ∀ q ∈ openStrip, a - 1 < depth q →
+          (2 * ‖m.c.principal 0‖ ^ 2 + 1) *
+            ‖m.sym q - stripTailConstantSymbol (m.c.principal 0)‖ ≤ θ / 2) := by
   classical
+  obtain ⟨θ, hθ, hmargin⟩ := StripTransverseModel.exists_planes_margin m.c
   set J := m.c.principal 0 with hJdef
   have hJ : J * J = -1 := StripTransverseModel.principal_mul_self m.c
-  obtain ⟨L, hL⟩ := m.decay η hη
+  have hKJ : (0 : ℝ) < 2 * (2 * ‖J‖ ^ 2 + 1) := by positivity
+  obtain ⟨L, hL₀⟩ := m.decay (min η (θ / (2 * (2 * ‖J‖ ^ 2 + 1))))
+    (lt_min hη (div_pos hθ hKJ))
+  have hL : ∀ q ∈ openStrip, L < depth q → ‖m.sym q - stripTailConstantSymbol J‖ ≤ η :=
+    fun q hq hl ↦ (hL₀ q hq hl).trans (min_le_left _ _)
   set L' := max L (m.start + 3) with hL'
   set a := L' + 1 with ha
   let β : Point → ℝ := stripTailModelCutoff (out) a
@@ -253,7 +348,7 @@ theorem exists_replacementField {row : ℂ → (V × V × V) →L[ℝ] V}
     simp only [N, (show q ∈ openStrip ∧ L' < depth q from hq).1, (show q ∈ openStrip ∧ L' < depth q from hq).2, and_self, ↓reduceIte]
   have hdeepOpen : IsOpen {w : Point | depth w < a} :=
     isOpen_lt (contDiff_signedStripTailLength (out)).continuous continuous_const
-  refine ⟨a, N, by linarith, ?_, ?_, hN0, ?_, ?_, ?_, ?_⟩
+  refine ⟨a, N, by linarith, ?_, ?_, hN0, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro q hq
     by_cases hqa : depth q < a
     · have h0 : N =ᶠ[𝓝 q] fun _ ↦ 0 := by
@@ -297,6 +392,19 @@ theorem exists_replacementField {row : ℂ → (V × V × V) →L[ℝ] V}
     · refine ⟨U, hUo, ⟨hq.1, by linarith [le_of_not_gt hqa]⟩, ?_⟩
       refine (hRU.mono inter_subset_right).congr fun w hw ↦ ?_
       simp only [N, hw.2.1, hw.2.2, and_self, ↓reduceIte, add_sub_cancel]
+  · intro q hq hqa
+    have hl : L' < depth q := by linarith
+    refine ⟨?_, hsmall q hq hl⟩
+    show m.sym q + N q = replaceJet (m.sym q) J (β q)
+    simp only [N, hq, hl, and_self, ↓reduceIte, add_sub_cancel]
+  · refine ⟨θ, hθ, hmargin, fun q hq hqa ↦ ?_⟩
+    have hl : L < depth q := by linarith
+    have h1 := (hL₀ q hq hl).trans (min_le_right _ _)
+    have hpos : (0 : ℝ) < 2 * ‖J‖ ^ 2 + 1 := by positivity
+    calc (2 * ‖J‖ ^ 2 + 1) * ‖m.sym q - stripTailConstantSymbol J‖
+        ≤ (2 * ‖J‖ ^ 2 + 1) * (θ / (2 * (2 * ‖J‖ ^ 2 + 1))) :=
+          mul_le_mul_of_nonneg_left h1 hpos.le
+      _ = θ / 2 := by field_simp
 
 end EndFrameModel
 
@@ -346,7 +454,17 @@ theorem exists_deepReplacement (hS : S.Valid d) (hC : CylindricalOnEnds K S δ)
         (∀ q ∈ openStrip, (m k).start < signedStripTailLength (decide (k = 0)) q →
           jetPrincipal (sym' k q) * jetPrincipal (sym' k q) = -1) ∧
         ContDiffOn ℝ ∞ (sym' k)
-          {q | q ∈ openStrip ∧ (m k).start < signedStripTailLength (decide (k = 0)) q} := by
+          {q | q ∈ openStrip ∧ (m k).start < signedStripTailLength (decide (k = 0)) q} ∧
+        (∀ q ∈ openStrip, a k - 1 < signedStripTailLength (decide (k = 0)) q →
+          sym' k q = replaceJet ((m k).sym q) ((m k).c.principal 0)
+            (stripTailModelCutoff (decide (k = 0)) (a k) q) ∧
+          ‖(m k).c.principal 0‖ *
+            ‖(m k).sym q - stripTailConstantSymbol ((m k).c.principal 0)‖ ≤ 1) ∧
+        (∃ θ > (0 : ℝ), (∀ P : V →L[ℝ] V, ‖P - (m k).c.principal 0‖ ≤ θ →
+            ∀ b s, Disjoint ((m k).c.planes b s) (((m k).c.planes b s).map (P : V →ₗ[ℝ] V))) ∧
+          ∀ q ∈ openStrip, a k - 1 < signedStripTailLength (decide (k = 0)) q →
+            (2 * ‖(m k).c.principal 0‖ ^ 2 + 1) *
+              ‖(m k).sym q - stripTailConstantSymbol ((m k).c.principal 0)‖ ≤ θ / 2) := by
   classical
   choose c hc0 hcorr using fun k ↦ (m k).exists_correction hS hC
   let J : Fin (n + 1) → V →L[ℝ] V := fun k ↦ (m k).c.principal 0
@@ -361,7 +479,7 @@ theorem exists_deepReplacement (hS : S.Valid d) (hC : CylindricalOnEnds K S δ)
       rw [mul_one_div, div_le_one (by positivity)]
       linarith
     exact (mul_le_mul_of_nonneg_left (min_le_left _ _) (norm_nonneg _)).trans h1
-  choose a N ha hNc hNb hN0 hconst hds hsq hsm using
+  choose a N ha hNc hNb hN0 hconst hds hsq hsm hrep hmar using
     fun k ↦ (m k).exists_replacementField (hη k) (hηJ k)
   choose P hPn hPx using fun k ↦ hcorr k (N k) (hNc k) ((2 * ‖J k‖ ^ 2 + 1) * η k)
     (by have := hη k; positivity) (hNb k) (fun q hq ↦ hN0 k q (hq.trans (ha k)))
@@ -403,7 +521,7 @@ theorem exists_deepReplacement (hS : S.Valid d) (hC : CylindricalOnEnds K S δ)
   let D' := D + ∑ k, P k
   let row' : ℂ → (V × V × V) →L[ℝ] V := fun z ↦ row z + ∑ k, corr k z
   refine ⟨D', row', a, fun k q ↦ (m k).sym q + N k q, ?_, ?_, ?_, fun k ↦ ⟨ha k, ?_, ?_,
-    hconst k, hds k, hsq k, hsm k⟩⟩
+    hconst k, hds k, hsq k, hsm k, hrep k, hmar k⟩⟩
   · have h1 : D' - D = ∑ k, P k := by
       change D + ∑ k, P k - D = ∑ k, P k
       abel

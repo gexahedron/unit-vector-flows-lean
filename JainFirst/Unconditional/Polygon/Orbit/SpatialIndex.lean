@@ -243,7 +243,7 @@ theorem spatialLinearization_index_eq_round {δ : ℝ} (hδ : 0 < δ) (hW : Heig
       continuous_roundGraphSpatialCompactCentreComplex G φ u₀ T A⟩
   let q : C(Point, ChordInterval × ChordInterval) :=
     ⟨fun z ↦ (stripParameter z.1, chordParameter z.2),
-      (continuous_stripParameter.comp continuous_fst).prodMk
+      (Floer.continuous_stripParameter.comp continuous_fst).prodMk
         (continuous_projIcc.comp continuous_snd)⟩
   have hPull (z : Point) (hz : z ∈ closedStrip) : Jcompact (q z) = J z :=
     roundGraphSpatialCompactCentreComplex_pullback G φ u₀ T A z hz

@@ -123,7 +123,7 @@ theorem selectedEndModel_spec (M : SelectedLocalModel G φ a hn X d₀ x z u) :
       (∀ v : M.W, (D' v : ℂ → Fibre) =ᵐ[(Sₕ).measure] fun w ↦ row' w (v.val w)) ∧
       (∀ z, (∀ k, ∀ q ∈ endInterior k, ((Kd).endChart k).toFun q = z →
         signedStripTailLength (decide (k = 0)) q ≤ a' k) → row' z = selectedReplacementRow M z) ∧
-      ∀ k, (selectedEndModel M k).start + 3 ≤ a' k ∧
+      (∀ k, (selectedEndModel M k).start + 3 ≤ a' k ∧
         (∀ q ∈ openStrip, (selectedEndModel M k).start <
             signedStripTailLength (decide (k = 0)) q → ∀ j,
           sym' k q (stripFibreJetField (selectedEndModel M k).C q j) =
@@ -138,7 +138,30 @@ theorem selectedEndModel_spec (M : SelectedLocalModel G φ a hn X d₀ x z u) :
           jetPrincipal (sym' k q) * jetPrincipal (sym' k q) = -1) ∧
         ContDiffOn ℝ ∞ (sym' k)
           {q | q ∈ openStrip ∧ (selectedEndModel M k).start <
-            signedStripTailLength (decide (k = 0)) q} :=
+            signedStripTailLength (decide (k = 0)) q} ∧
+        (∀ q ∈ openStrip, a' k - 1 < signedStripTailLength (decide (k = 0)) q →
+          sym' k q = replaceJet ((selectedEndModel M k).sym q)
+            ((selectedEndModel M k).c.principal 0)
+            (stripTailModelCutoff (decide (k = 0)) (a' k) q) ∧
+          ‖(selectedEndModel M k).c.principal 0‖ *
+            ‖(selectedEndModel M k).sym q -
+              stripTailConstantSymbol ((selectedEndModel M k).c.principal 0)‖ ≤ 1) ∧
+        (∃ θ > (0 : ℝ), (∀ P : Fibre →L[ℝ] Fibre, ‖P - (selectedEndModel M k).c.principal 0‖ ≤ θ →
+            ∀ b s, Disjoint ((selectedEndModel M k).c.planes b s)
+              (((selectedEndModel M k).c.planes b s).map (P : Fibre →ₗ[ℝ] Fibre))) ∧
+          ∀ q ∈ openStrip, a' k - 1 < signedStripTailLength (decide (k = 0)) q →
+            (2 * ‖(selectedEndModel M k).c.principal 0‖ ^ 2 + 1) *
+              ‖(selectedEndModel M k).sym q -
+                stripTailConstantSymbol ((selectedEndModel M k).c.principal 0)‖ ≤ θ / 2)) ∧
+      ∃ (C : ℂ → AlmostComplexStructure Fibre) (Jc Bc : ℂ → Fibre →L[ℝ] Fibre),
+        ContDiffOn ℝ ∞ Jc d₀.val.surface ∧ ContDiffOn ℝ ∞ Bc d₀.val.surface ∧
+        (∀ w, (GraphPolygonReferenceField.modelSymplecticForm u.toFun).Compatible (C w)) ∧
+        EqOn (fun w ↦ (C w).toLinearMap.toContinuousLinearMap) Jc d₀.val.surface ∧
+        selectedReplacementRow M = fun w ↦ PolygonBodyLocalization.nativeBodyJetRow
+          (polygonPartnerCoordinates (Sₕ) d₀.val d₀.val
+            ((harmonicNormalizedSource hn d₀).discTransport (harmonicNormalizedSourceCenter hn d₀))
+            ((harmonicNormalizedSource hn d₀).discTransportInverse
+              (harmonicNormalizedSourceCenter hn d₀)) w) (Jc w) (Bc w) :=
   Classical.choose_spec (Classical.choose_spec M.exists_centreDeepReplacement)
 
 /-- **The literal input caps: realization of the boundary condition.** For an input end `i ≠ 0` of

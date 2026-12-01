@@ -19,6 +19,11 @@ import all JainFirst.NativeInterface.V2.Application
   the end symbol up to depth `a i` and the constant symbol `∂s + J_i ∂t` beyond `a i + 1`, with
   identity `∂s` coefficient and a smooth genuine complex structure as `∂t` coefficient throughout
   (small-norm deep replacement, Tau Ceti `exists_pos_isFredholm_and_index_eq_of_norm_sub_lt`).
+  It also exports (for the gauge of the linear excision, node `linear-excision`) the collar formula
+  `sym' = replaceJet sym J_i β_i` beyond depth `a i - 1` with `‖J_i‖ ‖sym - const‖ ≤ 1` there, a
+  total-reality margin `θ` of the end planes with `(2‖J_i‖² + 1) ‖sym - const‖ ≤ θ / 2` there, and the
+  body form `row = nativeBodyJetRow _ Jc Bc` of the centre row (`Jc` compatible with the constant
+  model form, `Jc`, `Bc` smooth on the surface).
 -/
 
 @[expose] public noncomputable section
@@ -178,7 +183,7 @@ theorem exists_centreDeepReplacement :
         (∀ v : M.W, (D' v : ℂ → Fibre) =ᵐ[(Sₕ).measure] fun w ↦ row' w (v.val w)) ∧
         (∀ z, (∀ k, ∀ q ∈ endInterior k, ((Kd).endChart k).toFun q = z →
           signedStripTailLength (decide (k = 0)) q ≤ a' k) → row' z = row z) ∧
-        ∀ k, (m k).start + 3 ≤ a' k ∧
+        (∀ k, (m k).start + 3 ≤ a' k ∧
           (∀ q ∈ openStrip, (m k).start < signedStripTailLength (decide (k = 0)) q → ∀ j,
             sym' k q (stripFibreJetField (m k).C q j) =
               (m k).T q (row' (((Kd).endChart k).toFun q) j)) ∧
@@ -190,8 +195,25 @@ theorem exists_centreDeepReplacement :
           (∀ q ∈ openStrip, (m k).start < signedStripTailLength (decide (k = 0)) q →
             jetPrincipal (sym' k q) * jetPrincipal (sym' k q) = -1) ∧
           ContDiffOn ℝ ∞ (sym' k)
-            {q | q ∈ openStrip ∧ (m k).start < signedStripTailLength (decide (k = 0)) q} := by
-  obtain ⟨C, Jc, Bc, -, -, -, -, hD, hm⟩ := M.centre_endFrameModels
+            {q | q ∈ openStrip ∧ (m k).start < signedStripTailLength (decide (k = 0)) q} ∧
+          (∀ q ∈ openStrip, a' k - 1 < signedStripTailLength (decide (k = 0)) q →
+            sym' k q = replaceJet ((m k).sym q) ((m k).c.principal 0)
+              (stripTailModelCutoff (decide (k = 0)) (a' k) q) ∧
+            ‖(m k).c.principal 0‖ *
+              ‖(m k).sym q - stripTailConstantSymbol ((m k).c.principal 0)‖ ≤ 1) ∧
+          (∃ θ > (0 : ℝ), (∀ P : Fibre →L[ℝ] Fibre, ‖P - (m k).c.principal 0‖ ≤ θ →
+              ∀ b s, Disjoint ((m k).c.planes b s) (((m k).c.planes b s).map (P : Fibre →ₗ[ℝ] Fibre))) ∧
+            ∀ q ∈ openStrip, a' k - 1 < signedStripTailLength (decide (k = 0)) q →
+              (2 * ‖(m k).c.principal 0‖ ^ 2 + 1) *
+                ‖(m k).sym q - stripTailConstantSymbol ((m k).c.principal 0)‖ ≤ θ / 2)) ∧
+        ∃ (C : ℂ → AlmostComplexStructure Fibre) (Jc Bc : ℂ → Fibre →L[ℝ] Fibre),
+          ContDiffOn ℝ ∞ Jc d₀.val.surface ∧ ContDiffOn ℝ ∞ Bc d₀.val.surface ∧
+          (∀ w, (GraphPolygonReferenceField.modelSymplecticForm u.toFun).Compatible (C w)) ∧
+          EqOn (fun w ↦ (C w).toLinearMap.toContinuousLinearMap) Jc d₀.val.surface ∧
+          row = fun w ↦ PolygonBodyLocalization.nativeBodyJetRow
+            (polygonPartnerCoordinates (Sₕ) d₀.val d₀.val ((Src).discTransport (Center))
+              ((Src).discTransportInverse (Center)) w) (Jc w) (Bc w) := by
+  obtain ⟨C, Jc, Bc, hJc', hBc', hCc', hCJ', hD, hm⟩ := M.centre_endFrameModels
   choose m hpl using hm
   have hzU : (a, ((0 : M.W), Center)) ∈ (univ : Set Λ) ×ˢ M.region := ⟨mem_univ _, M.centre_mem⟩
   have hd := ((M.smooth _ hzU).contDiffAt
@@ -208,7 +230,8 @@ theorem exists_centreDeepReplacement :
   obtain ⟨D', row', a', sym', hnorm, hx, hoff, hk⟩ :=
     exists_deepReplacement hS hC M.centreDerivative _ hD m (half_pos hε)
   obtain ⟨hF', hI⟩ := hstab D' (hnorm.trans_lt (half_lt_self hε))
-  exact ⟨_, m, hD, hpl, D', row', a', sym', hF', hI, hx, hoff, hk⟩
+  exact ⟨_, m, hD, hpl, D', row', a', sym', hF', hI, hx, hoff, hk, C, Jc, Bc, hJc', hBc', hCc',
+    hCJ', rfl⟩
 
 end SelectedLocalModel
 

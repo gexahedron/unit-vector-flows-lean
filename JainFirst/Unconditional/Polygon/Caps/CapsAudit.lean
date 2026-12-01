@@ -740,6 +740,24 @@ info: 'JainFirst.Unconditional.Polygon.Caps.selectedDeep_spec' depends on axioms
 #print axioms JainFirst.Unconditional.Polygon.Caps.selectedDeep_spec
 
 /--
+info: 'JainFirst.Unconditional.Polygon.Caps.selectedDeep_collar' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.Polygon.Caps.selectedDeep_collar
+
+/--
+info: 'JainFirst.Unconditional.Polygon.Caps.selectedReplacementRow_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.Polygon.Caps.selectedReplacementRow_body
+
+/--
+info: 'JainFirst.Unconditional.Polygon.Caps.selectedDeep_collar_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.Polygon.Caps.selectedDeep_collar_margin
+
+/--
 info: 'JainFirst.Unconditional.Polygon.Caps.selectedDeepSymbol_eq_capSymbol' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in

@@ -95,6 +95,72 @@ local notation "Rh" => harmonicAffineEndRadii d₀.val hn
   Classical.choose (Classical.choose_spec (Classical.choose_spec
     (Classical.choose_spec (selectedEndModel_spec M).2.2)))
 
+private theorem sd₁ (M : SelectedLocalModel G φ a hn X d₀ x z u) :
+    (selectedDeepOperator M).IsFredholm :=
+  (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
+    (Classical.choose_spec (selectedEndModel_spec M).2.2)))).1
+
+private theorem sd₂ (M : SelectedLocalModel G φ a hn X d₀ x z u) :
+    (selectedDeepOperator M).index = M.centreDerivative.index :=
+  (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
+    (Classical.choose_spec (selectedEndModel_spec M).2.2)))).2.1
+
+private theorem sd₃ (M : SelectedLocalModel G φ a hn X d₀ x z u) :
+    ∀ v : M.W, (selectedDeepOperator M v : ℂ → Fibre) =ᵐ[(Sₕ).measure]
+      fun w ↦ selectedDeepRow M w (v.val w) :=
+  (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
+    (Classical.choose_spec (selectedEndModel_spec M).2.2)))).2.2.1
+
+private theorem sd₄ (M : SelectedLocalModel G φ a hn X d₀ x z u) :
+    ∀ w, (∀ k, ∀ q ∈ endInterior k, ((Kd).endChart k).toFun q = w →
+      signedStripTailLength (decide (k = 0)) q ≤ selectedDeepDepth M k) →
+        selectedDeepRow M w = selectedReplacementRow M w :=
+  (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
+    (Classical.choose_spec (selectedEndModel_spec M).2.2)))).2.2.2.1
+
+private theorem sdk1 (M : SelectedLocalModel G φ a hn X d₀ x z u) (k : Fin (n + 1)) :
+    (selectedEndModel M k).start + 3 ≤ selectedDeepDepth M k :=
+  ((Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
+    (Classical.choose_spec (selectedEndModel_spec M).2.2)))).2.2.2.2.1 k).1
+
+private theorem sdk2 (M : SelectedLocalModel G φ a hn X d₀ x z u) (k : Fin (n + 1)) :
+    ∀ q ∈ openStrip, (selectedEndModel M k).start <
+      signedStripTailLength (decide (k = 0)) q → ∀ j,
+        selectedDeepSymbol M k q (stripFibreJetField (selectedEndModel M k).C q j) =
+          (selectedEndModel M k).T q (selectedDeepRow M (((Kd).endChart k).toFun q) j) :=
+  ((Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
+    (Classical.choose_spec (selectedEndModel_spec M).2.2)))).2.2.2.2.1 k).2.1
+
+private theorem sdk3 (M : SelectedLocalModel G φ a hn X d₀ x z u) (k : Fin (n + 1)) :
+    ∀ q ∈ openStrip, signedStripTailLength (decide (k = 0)) q ≤ selectedDeepDepth M k →
+      selectedDeepSymbol M k q = (selectedEndModel M k).sym q :=
+  ((Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
+    (Classical.choose_spec (selectedEndModel_spec M).2.2)))).2.2.2.2.1 k).2.2.1
+
+private theorem sdk4 (M : SelectedLocalModel G φ a hn X d₀ x z u) (k : Fin (n + 1)) :
+    ∀ q ∈ openStrip, selectedDeepDepth M k + 1 ≤ signedStripTailLength (decide (k = 0)) q →
+      selectedDeepSymbol M k q = stripTailConstantSymbol ((selectedEndModel M k).c.principal 0) :=
+  ((Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
+    (Classical.choose_spec (selectedEndModel_spec M).2.2)))).2.2.2.2.1 k).2.2.2.1
+
+private theorem sdk5 (M : SelectedLocalModel G φ a hn X d₀ x z u) (k : Fin (n + 1)) :
+    ∀ q c, selectedDeepSymbol M k q (0, c, 0) = c :=
+  ((Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
+    (Classical.choose_spec (selectedEndModel_spec M).2.2)))).2.2.2.2.1 k).2.2.2.2.1
+
+private theorem sdk6 (M : SelectedLocalModel G φ a hn X d₀ x z u) (k : Fin (n + 1)) :
+    ∀ q ∈ openStrip, (selectedEndModel M k).start < signedStripTailLength (decide (k = 0)) q →
+      jetPrincipal (selectedDeepSymbol M k q) * jetPrincipal (selectedDeepSymbol M k q) = -1 :=
+  ((Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
+    (Classical.choose_spec (selectedEndModel_spec M).2.2)))).2.2.2.2.1 k).2.2.2.2.2.1
+
+private theorem sdk7 (M : SelectedLocalModel G φ a hn X d₀ x z u) (k : Fin (n + 1)) :
+    ContDiffOn ℝ ∞ (selectedDeepSymbol M k)
+      {q | q ∈ openStrip ∧ (selectedEndModel M k).start <
+        signedStripTailLength (decide (k = 0)) q} :=
+  ((Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
+    (Classical.choose_spec (selectedEndModel_spec M).2.2)))).2.2.2.2.1 k).2.2.2.2.2.2.1
+
 /-- **Lemma 2 of C3 for the fixed choice `D' = selectedDeepOperator M`.** -/
 theorem selectedDeep_spec (M : SelectedLocalModel G φ a hn X d₀ x z u) :
     (selectedDeepOperator M).IsFredholm ∧
@@ -120,9 +186,56 @@ theorem selectedDeep_spec (M : SelectedLocalModel G φ a hn X d₀ x z u) :
           jetPrincipal (selectedDeepSymbol M k q) * jetPrincipal (selectedDeepSymbol M k q) = -1) ∧
         ContDiffOn ℝ ∞ (selectedDeepSymbol M k)
           {q | q ∈ openStrip ∧ (selectedEndModel M k).start <
-            signedStripTailLength (decide (k = 0)) q} :=
-  Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
-    (Classical.choose_spec (selectedEndModel_spec M).2.2)))
+            signedStripTailLength (decide (k = 0)) q} := by
+  exact ⟨sd₁ M, sd₂ M, sd₃ M, sd₄ M, fun k ↦ ⟨sdk1 M k, sdk2 M k, sdk3 M k, sdk4 M k, sdk5 M k,
+    sdk6 M k, sdk7 M k⟩⟩
+
+/-- **The collar formula of the fixed deep replacement** (Lemma 2 of C3): beyond depth
+`selectedDeepDepth M k - 1` the replaced symbol is `replaceJet (sym q) J_k β_k` with the cutoff
+`β_k = stripTailModelCutoff _ (selectedDeepDepth M k)`, and the end symbol is within `1 / ‖J_k‖`
+of the constant symbol there (so the conjugating frame `complexPathFrame` is invertible). -/
+theorem selectedDeep_collar (M : SelectedLocalModel G φ a hn X d₀ x z u) (k : Fin (n + 1)) :
+    ∀ q ∈ openStrip, selectedDeepDepth M k - 1 < signedStripTailLength (decide (k = 0)) q →
+      selectedDeepSymbol M k q = replaceJet ((selectedEndModel M k).sym q)
+          ((selectedEndModel M k).c.principal 0)
+          (stripTailModelCutoff (decide (k = 0)) (selectedDeepDepth M k) q) ∧
+        ‖(selectedEndModel M k).c.principal 0‖ *
+          ‖(selectedEndModel M k).sym q -
+            stripTailConstantSymbol ((selectedEndModel M k).c.principal 0)‖ ≤ 1 :=
+  ((Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
+    (Classical.choose_spec (selectedEndModel_spec M).2.2)))).2.2.2.2.1 k).2.2.2.2.2.2.2.1
+
+/-- **The total-reality margin of the fixed deep replacement** (Lemma 2 of C3): a margin `θ > 0` of
+the two constant end planes (every `P` with `‖P − J_k‖ ≤ θ` keeps them totally real) and
+`(2 ‖J_k‖² + 1) ‖sym q − const‖ ≤ θ / 2` beyond depth `selectedDeepDepth M k − 1`, so every interpolated
+structure `complexPath (jetPrincipal (sym q)) J_k β` of the collar keeps the end planes totally real. -/
+theorem selectedDeep_collar_margin (M : SelectedLocalModel G φ a hn X d₀ x z u) (k : Fin (n + 1)) :
+    ∃ θ > (0 : ℝ), (∀ P : Fibre →L[ℝ] Fibre, ‖P - (selectedEndModel M k).c.principal 0‖ ≤ θ →
+        ∀ b s, Disjoint ((selectedEndModel M k).c.planes b s)
+          (((selectedEndModel M k).c.planes b s).map (P : Fibre →ₗ[ℝ] Fibre))) ∧
+      ∀ q ∈ openStrip, selectedDeepDepth M k - 1 < signedStripTailLength (decide (k = 0)) q →
+        (2 * ‖(selectedEndModel M k).c.principal 0‖ ^ 2 + 1) *
+          ‖(selectedEndModel M k).sym q -
+            stripTailConstantSymbol ((selectedEndModel M k).c.principal 0)‖ ≤ θ / 2 :=
+  ((Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
+    (Classical.choose_spec (selectedEndModel_spec M).2.2)))).2.2.2.2.1 k).2.2.2.2.2.2.2.2
+
+/-- **The body form of the selected centre row** (the row of `centre_endFrameData`, kept through
+Lemma 2): `selectedReplacementRow M w = nativeBodyJetRow (partner coordinates) (Jc w) (Bc w)` with
+`Jc w` an almost complex structure compatible with the CONSTANT form
+`GraphPolygonReferenceField.modelSymplecticForm u.toFun`, and `Jc`, `Bc` smooth on the surface. -/
+theorem selectedReplacementRow_body (M : SelectedLocalModel G φ a hn X d₀ x z u) :
+    ∃ (C : ℂ → AlmostComplexStructure Fibre) (Jc Bc : ℂ → Fibre →L[ℝ] Fibre),
+      ContDiffOn ℝ ∞ Jc d₀.val.surface ∧ ContDiffOn ℝ ∞ Bc d₀.val.surface ∧
+      (∀ w, (GraphPolygonReferenceField.modelSymplecticForm u.toFun).Compatible (C w)) ∧
+      EqOn (fun w ↦ (C w).toLinearMap.toContinuousLinearMap) Jc d₀.val.surface ∧
+      selectedReplacementRow M = fun w ↦ PolygonBodyLocalization.nativeBodyJetRow
+        (polygonPartnerCoordinates (Sₕ) d₀.val d₀.val
+          ((harmonicNormalizedSource hn d₀).discTransport (harmonicNormalizedSourceCenter hn d₀))
+          ((harmonicNormalizedSource hn d₀).discTransportInverse
+            (harmonicNormalizedSourceCenter hn d₀)) w) (Jc w) (Bc w) := by
+  obtain ⟨_, _, _, _, h⟩ := (selectedEndModel_spec M).2.2
+  exact h.2.2.2.2.2
 
 /-- A window beyond the deep depth lies beyond `start + 4`. -/
 theorem selectedDeep_start_add_four_le (M : SelectedLocalModel G φ a hn X d₀ x z u)
