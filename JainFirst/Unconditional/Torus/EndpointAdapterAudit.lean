@@ -18,7 +18,8 @@ public import JainFirst.Unconditional.Torus.EndpointAdapter
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Unconditional.Torus.jainFirstConjecture_of_finalOrdinaryPearlRetraction
 
-/-- info: JainFirst.Unconditional.Torus.jainFirstConjecture_of_finalOrdinaryPearlRetraction :
-  JainFirst.Unconditional.Torus.FinalOrdinaryPearlRetractionConstruction → JainFirst.JainFirstConjecture -/
-#guard_msgs (whitespace := lax) in
-#check JainFirst.Unconditional.Torus.jainFirstConjecture_of_finalOrdinaryPearlRetraction
+/-- The exact type of the adapter (checked by elaboration, independent of how `#check` prints
+binder names and universe parameters). -/
+example : JainFirst.Unconditional.Torus.FinalOrdinaryPearlRetractionConstruction →
+    JainFirst.JainFirstConjecture :=
+  JainFirst.Unconditional.Torus.jainFirstConjecture_of_finalOrdinaryPearlRetraction

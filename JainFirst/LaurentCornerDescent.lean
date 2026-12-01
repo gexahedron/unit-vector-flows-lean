@@ -95,14 +95,13 @@ theorem projection_map {a e : Mat m m R} (he : Projection a e) : Projection (a.m
   · rw [← mapD, hh, map_sub_matrix, Matrix.map_mul]
 
 omit [CharP R' 2] in
-/-- A nonzero homotopy idempotent survives a regular reduction if the square of
-the parameter is nullhomotopic. -/
-theorem projection_survives {a e k : Mat m m R} {w t : R} (ha : a*a = w • 1)
-    (he : Projection a e) (hh : differential a a k = t^2 • 1)
-    (reg : Function.Injective (t * ·)) (surj : Function.Surjective ρ)
-    (ker : ∀ x, ρ x = 0 ↔ ∃ y, x = t*y) (hne : ¬ Boundary a a e) :
-    ¬ Boundary (a.map ρ) (a.map ρ) (e.map ρ) := by
-  rintro ⟨h, h₀⟩
+/-- A projection that dies after reduction is divisible by the parameter in cohomology. -/
+theorem projection_scalar_factor {a e : Mat m m R} {w t : R} (ha : a*a = w • 1)
+    (he : Projection a e) (reg : Function.Injective (t * ·)) (surj : Function.Surjective ρ)
+    (ker : ∀ x, ρ x = 0 ↔ ∃ y, x = t*y) :
+    Boundary (a.map ρ) (a.map ρ) (e.map ρ) →
+      ∃ u, Closed a a u ∧ Homologous a a e (t • u) := by
+  intro ⟨h, h₀⟩
   obtain ⟨v, rfl⟩ := mapSurj ρ surj h
   have hz : (e - differential a a v).map ρ = 0 := by rw [map_sub_matrix, mapD, h₀, sub_self]
   obtain ⟨u, hu⟩ := mapKer ρ t ker _ hz
@@ -114,8 +113,18 @@ theorem projection_survives {a e k : Mat m m R} {w t : R} (ha : a*a = w • 1)
     rw [map_sub, smul_zero]
     change differential a a e - differential a a (differential a a v) = 0
     rw [he.1, differential_sq ha ha, sub_self]
-  have het : Homologous a a e (t • u) := by
-    exact ⟨v, by change differential a a v = e - t • u; rw [← hu]; abel⟩
+  exact ⟨u, du, v, by change differential a a v = e - t • u; rw [← hu]; abel⟩
+
+omit [CharP R' 2] in
+/-- A nonzero homotopy idempotent survives a regular reduction if the square of
+the parameter is nullhomotopic. -/
+theorem projection_survives {a e k : Mat m m R} {w t : R} (ha : a*a = w • 1)
+    (he : Projection a e) (hh : differential a a k = t^2 • 1)
+    (reg : Function.Injective (t * ·)) (surj : Function.Surjective ρ)
+    (ker : ∀ x, ρ x = 0 ↔ ∃ y, x = t*y) (hne : ¬ Boundary a a e) :
+    ¬ Boundary (a.map ρ) (a.map ρ) (e.map ρ) := by
+  intro h
+  obtain ⟨u, du, het⟩ := projection_scalar_factor ρ ha he reg surj ker h
   have he2 := homologous_mul het het (show Closed a a (t • u) by
     rw [Closed, differential_smul, du, smul_zero]) he.1
   apply hne

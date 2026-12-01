@@ -1,47 +1,48 @@
 {
   "groups": [
+    "Graph and coefficients",
     "Graph geometry",
     "Domains and selected data",
     "Weighted strip analysis",
     "Native charts and integer index",
     "Stable extraction",
     "Nonlinear gluing",
-    "Trine Hamiltonian strips",
+    "Ordinary strips and minimal discs",
+    "Trine discs and local coefficients",
     "Antidiagonal Hamiltonian strips",
-    "Split products and continuation",
-    "Finite-coefficient torus counts",
-    "Marked comparisons and transfer",
-    "Counted units",
-    "One-object mirror model",
-    "Algebraic foundations",
-    "Final construction and verification"
+    "Disc weights",
+    "The four vertex generators",
+    "Replacing one edge",
+    "The graph theorem"
   ],
   "nodes": [
     {
       "id": "reduction",
-      "title": "Reduction to cubic graphs",
-      "group": "Graph geometry",
+      "title": "Reduction to loopless cubic graphs",
+      "group": "Graph and coefficients",
       "needs": []
     },
     {
       "id": "sphere",
       "title": "Flow–intersection equivalence",
-      "group": "Graph geometry",
+      "group": "Graph and coefficients",
       "needs": []
     },
     {
       "id": "weights",
-      "title": "Nowhere-zero polynomial circulation",
-      "group": "Graph geometry",
+      "title": "A circulation over F₂(t)",
+      "group": "Graph and coefficients",
       "needs": []
     },
     {
-      "id": "background-lifts",
-      "title": "Background cohomology lifts",
-      "group": "Graph geometry",
+      "id": "pair-supports",
+      "title": "Trine, torus and antidiagonal supports",
+      "group": "Graph and coefficients",
       "needs": [
-        "weights",
-        "relative-uct-square-weight-adapter"
+        "sphere",
+        "vertex-brane",
+        "edge-brane",
+        "torus-brane"
       ]
     },
     {
@@ -63,34 +64,6 @@
       "needs": []
     },
     {
-      "id": "graph-background",
-      "title": "Graph brane lifts",
-      "group": "Graph geometry",
-      "needs": [
-        "background-lifts",
-        "trine-character",
-        "antidiagonal-topology"
-      ]
-    },
-    {
-      "id": "vertex-potential",
-      "title": "Vertex product potential",
-      "group": "Graph geometry",
-      "needs": [
-        "fixed-trine-potential",
-        "graph-background"
-      ]
-    },
-    {
-      "id": "edge-potential",
-      "title": "Edge product potential",
-      "group": "Graph geometry",
-      "needs": [
-        "edge-curvature",
-        "graph-background"
-      ]
-    },
-    {
       "id": "pairs",
       "title": "Nondegenerate graph pairs",
       "group": "Domains and selected data",
@@ -101,11 +74,35 @@
       ]
     },
     {
-      "id": "finite-generators",
-      "title": "Finite chord bases",
+      "id": "polygon-norms",
+      "title": "Weighted polygon norms",
+      "group": "Domains and selected data",
+      "needs": [
+        "coordinates",
+        "local-ends",
+        "polygon-expansion"
+      ]
+    },
+    {
+      "id": "coordinates",
+      "title": "Stable-disc coordinates",
+      "group": "Domains and selected data",
+      "needs": []
+    },
+    {
+      "id": "local-ends",
+      "title": "Local stable ends",
       "group": "Domains and selected data",
       "needs": [
         "pairs"
+      ]
+    },
+    {
+      "id": "polygon-expansion",
+      "title": "Polygon source expansion",
+      "group": "Domains and selected data",
+      "needs": [
+        "local-ends"
       ]
     },
     {
@@ -117,80 +114,12 @@
       ]
     },
     {
-      "id": "coordinates",
-      "title": "Stable-disc coordinates",
-      "group": "Domains and selected data",
-      "needs": []
-    },
-    {
-      "id": "unary-ends",
-      "title": "Strip end germs",
-      "group": "Domains and selected data",
-      "needs": []
-    },
-    {
-      "id": "unary-perturbations",
-      "title": "Unary perturbations",
+      "id": "polygon-sources",
+      "title": "Moving source charts",
       "group": "Domains and selected data",
       "needs": [
-        "unary-ends",
-        "pairs"
-      ]
-    },
-    {
-      "id": "relative-gauge",
-      "title": "Relative rescaling limit",
-      "group": "Domains and selected data",
-      "needs": [
-        "coordinates"
-      ]
-    },
-    {
-      "id": "one-node",
-      "title": "One-node plumbing chart",
-      "group": "Domains and selected data",
-      "needs": [
-        "coordinates",
-        "relative-gauge"
-      ]
-    },
-    {
-      "id": "contraction",
-      "title": "Ordered tree contraction",
-      "group": "Domains and selected data",
-      "needs": []
-    },
-    {
-      "id": "two-edge",
-      "title": "Two-node plumbing corner",
-      "group": "Domains and selected data",
-      "needs": [
-        "one-node",
-        "contraction"
-      ]
-    },
-    {
-      "id": "local-ends",
-      "title": "Local stable ends",
-      "group": "Domains and selected data",
-      "needs": [
-        "pairs"
-      ]
-    },
-    {
-      "id": "end-extensions",
-      "title": "Local perturbation extension",
-      "group": "Domains and selected data",
-      "needs": [
-        "local-ends"
-      ]
-    },
-    {
-      "id": "mixed-corner-limits",
-      "title": "Mixed-corner limit",
-      "group": "Domains and selected data",
-      "needs": [
-        "contraction"
+        "atlas",
+        "polygon-norms"
       ]
     },
     {
@@ -205,13 +134,60 @@
       ]
     },
     {
-      "id": "low-arity-coherence",
-      "title": "Low-arity coherence",
+      "id": "one-node",
+      "title": "One-node plumbing chart",
       "group": "Domains and selected data",
       "needs": [
-        "unary-perturbations",
-        "local-ends",
+        "coordinates",
         "relative-gauge"
+      ]
+    },
+    {
+      "id": "relative-gauge",
+      "title": "Relative rescaling limit",
+      "group": "Domains and selected data",
+      "needs": [
+        "coordinates"
+      ]
+    },
+    {
+      "id": "two-edge",
+      "title": "Two-node plumbing corner",
+      "group": "Domains and selected data",
+      "needs": [
+        "one-node",
+        "contraction"
+      ]
+    },
+    {
+      "id": "contraction",
+      "title": "Ordered tree contraction",
+      "group": "Domains and selected data",
+      "needs": []
+    },
+    {
+      "id": "mixed-corner-limits",
+      "title": "Mixed-corner limit",
+      "group": "Domains and selected data",
+      "needs": [
+        "contraction"
+      ]
+    },
+    {
+      "id": "hamiltonian-relative-extension",
+      "title": "Relative Hamiltonian extension",
+      "group": "Domains and selected data",
+      "needs": [
+        "selected-geometry"
+      ]
+    },
+    {
+      "id": "selected-geometry",
+      "title": "Selected geometry specification",
+      "group": "Domains and selected data",
+      "needs": [
+        "coherent",
+        "finite-generators"
       ]
     },
     {
@@ -227,47 +203,91 @@
       ]
     },
     {
-      "id": "polygon-expansion",
-      "title": "Polygon source expansion",
+      "id": "unary-perturbations",
+      "title": "Unary perturbations",
+      "group": "Domains and selected data",
+      "needs": [
+        "unary-ends",
+        "pairs"
+      ]
+    },
+    {
+      "id": "unary-ends",
+      "title": "Strip end germs",
+      "group": "Domains and selected data",
+      "needs": []
+    },
+    {
+      "id": "end-extensions",
+      "title": "Local perturbation extension",
       "group": "Domains and selected data",
       "needs": [
         "local-ends"
       ]
     },
     {
-      "id": "polygon-norms",
-      "title": "Weighted polygon norms",
+      "id": "low-arity-coherence",
+      "title": "Low-arity coherence",
       "group": "Domains and selected data",
       "needs": [
-        "coordinates",
+        "unary-perturbations",
         "local-ends",
-        "polygon-expansion"
+        "relative-gauge"
       ]
     },
     {
-      "id": "polygon-sources",
-      "title": "Moving source charts",
+      "id": "finite-generators",
+      "title": "Finite chord bases",
       "group": "Domains and selected data",
       "needs": [
-        "atlas",
-        "polygon-norms"
+        "pairs"
       ]
     },
     {
-      "id": "selected-geometry",
-      "title": "Selected geometry specification",
-      "group": "Domains and selected data",
+      "id": "native-pair-regularity",
+      "title": "Native pair regularity",
+      "group": "Weighted strip analysis",
       "needs": [
-        "coherent",
-        "finite-generators"
+        "generic-strip-data",
+        "stationary-regularity",
+        "strip-translation"
       ]
     },
     {
-      "id": "hamiltonian-relative-extension",
-      "title": "Relative Hamiltonian extension",
-      "group": "Domains and selected data",
+      "id": "generic-strip-data",
+      "title": "Generic strip data",
+      "group": "Weighted strip analysis",
       "needs": [
-        "selected-geometry"
+        "strip-chart-coverage",
+        "strip-fredholm",
+        "decay"
+      ]
+    },
+    {
+      "id": "strip-chart-coverage",
+      "title": "Strip chart coverage",
+      "group": "Weighted strip analysis",
+      "needs": [
+        "strip-zero-recovery",
+        "strip-fredholm"
+      ]
+    },
+    {
+      "id": "strip-zero-recovery",
+      "title": "Strip zero recovery",
+      "group": "Weighted strip analysis",
+      "needs": [
+        "spatial-sections",
+        "decay"
+      ]
+    },
+    {
+      "id": "spatial-sections",
+      "title": "Physical strip section",
+      "group": "Weighted strip analysis",
+      "needs": [
+        "carriers",
+        "decay"
       ]
     },
     {
@@ -277,8 +297,51 @@
       "needs": []
     },
     {
+      "id": "decay",
+      "title": "Strip exponential decay",
+      "group": "Weighted strip analysis",
+      "needs": [
+        "pairs"
+      ]
+    },
+    {
+      "id": "strip-fredholm",
+      "title": "Strip Fredholm property",
+      "group": "Weighted strip analysis",
+      "needs": [
+        "spatial-sections",
+        "compact-multipliers",
+        "constant-inverse"
+      ]
+    },
+    {
       "id": "compact-multipliers",
       "title": "Compact lower-order terms",
+      "group": "Weighted strip analysis",
+      "needs": [
+        "carriers"
+      ]
+    },
+    {
+      "id": "constant-inverse",
+      "title": "Constant-strip inverse",
+      "group": "Weighted strip analysis",
+      "needs": [
+        "closed-range",
+        "weight-gauge"
+      ]
+    },
+    {
+      "id": "closed-range",
+      "title": "Closed range",
+      "group": "Weighted strip analysis",
+      "needs": [
+        "coercivity"
+      ]
+    },
+    {
+      "id": "coercivity",
+      "title": "W¹,⁴ coercivity",
       "group": "Weighted strip analysis",
       "needs": [
         "carriers"
@@ -293,48 +356,6 @@
       ]
     },
     {
-      "id": "coercivity",
-      "title": "W¹,⁴ coercivity",
-      "group": "Weighted strip analysis",
-      "needs": [
-        "carriers"
-      ]
-    },
-    {
-      "id": "closed-range",
-      "title": "Closed range",
-      "group": "Weighted strip analysis",
-      "needs": [
-        "coercivity"
-      ]
-    },
-    {
-      "id": "constant-inverse",
-      "title": "Constant-strip inverse",
-      "group": "Weighted strip analysis",
-      "needs": [
-        "closed-range",
-        "weight-gauge"
-      ]
-    },
-    {
-      "id": "corner-inverse",
-      "title": "Corner operator inverse",
-      "group": "Weighted strip analysis",
-      "needs": [
-        "constant-inverse",
-        "common-weight"
-      ]
-    },
-    {
-      "id": "decay",
-      "title": "Strip exponential decay",
-      "group": "Weighted strip analysis",
-      "needs": [
-        "pairs"
-      ]
-    },
-    {
       "id": "stationary-regularity",
       "title": "Stationary strip regularity",
       "group": "Weighted strip analysis",
@@ -343,43 +364,6 @@
         "constant-inverse",
         "pairs",
         "decay"
-      ]
-    },
-    {
-      "id": "spatial-sections",
-      "title": "Physical strip section",
-      "group": "Weighted strip analysis",
-      "needs": [
-        "carriers",
-        "decay"
-      ]
-    },
-    {
-      "id": "strip-fredholm",
-      "title": "Strip Fredholm property",
-      "group": "Weighted strip analysis",
-      "needs": [
-        "spatial-sections",
-        "compact-multipliers",
-        "constant-inverse"
-      ]
-    },
-    {
-      "id": "strip-zero-recovery",
-      "title": "Strip zero recovery",
-      "group": "Weighted strip analysis",
-      "needs": [
-        "spatial-sections",
-        "decay"
-      ]
-    },
-    {
-      "id": "strip-chart-coverage",
-      "title": "Strip chart coverage",
-      "group": "Weighted strip analysis",
-      "needs": [
-        "strip-zero-recovery",
-        "strip-fredholm"
       ]
     },
     {
@@ -392,23 +376,12 @@
       ]
     },
     {
-      "id": "generic-strip-data",
-      "title": "Generic strip data",
+      "id": "graph-strip-parity",
+      "title": "Graph-strip index parity",
       "group": "Weighted strip analysis",
       "needs": [
-        "strip-chart-coverage",
-        "strip-fredholm",
-        "decay"
-      ]
-    },
-    {
-      "id": "native-pair-regularity",
-      "title": "Native pair regularity",
-      "group": "Weighted strip analysis",
-      "needs": [
-        "generic-strip-data",
-        "stationary-regularity",
-        "strip-translation"
+        "native-pair-regularity",
+        "scalar-index"
       ]
     },
     {
@@ -421,20 +394,11 @@
       ]
     },
     {
-      "id": "graph-strip-parity",
-      "title": "Graph-strip index parity",
+      "id": "corner-inverse",
+      "title": "Corner operator inverse",
       "group": "Weighted strip analysis",
       "needs": [
-        "native-pair-regularity",
-        "scalar-index"
-      ]
-    },
-    {
-      "id": "torus-strip-regularity",
-      "title": "Selected torus regularity",
-      "group": "Weighted strip analysis",
-      "needs": [
-        "pairs",
+        "constant-inverse",
         "common-weight"
       ]
     },
@@ -443,6 +407,14 @@
       "title": "Signed polygon classes",
       "group": "Weighted strip analysis",
       "needs": []
+    },
+    {
+      "id": "cap-gauge",
+      "title": "Capped differential gauge",
+      "group": "Weighted strip analysis",
+      "needs": [
+        "unary-quotient"
+      ]
     },
     {
       "id": "unary-quotient",
@@ -455,11 +427,55 @@
       ]
     },
     {
-      "id": "cap-gauge",
-      "title": "Capped differential gauge",
-      "group": "Weighted strip analysis",
+      "id": "polygon-regularity",
+      "title": "Residual regularity of the selected polygons",
+      "group": "Native charts and integer index",
       "needs": [
-        "unary-quotient"
+        "native-chart-coverage",
+        "centre-fredholm",
+        "hamiltonian-relative-extension"
+      ]
+    },
+    {
+      "id": "native-chart-coverage",
+      "title": "Native nearby-solution coverage",
+      "group": "Native charts and integer index",
+      "needs": [
+        "native-parameter-recovery"
+      ]
+    },
+    {
+      "id": "native-parameter-recovery",
+      "title": "Parameter-dependent recovery",
+      "group": "Native charts and integer index",
+      "needs": [
+        "native-weighted-recovery"
+      ]
+    },
+    {
+      "id": "native-weighted-recovery",
+      "title": "Weighted recovery membership",
+      "group": "Native charts and integer index",
+      "needs": [
+        "native-inverse-traces",
+        "native-derivative-control"
+      ]
+    },
+    {
+      "id": "native-inverse-traces",
+      "title": "Inverse-tube trace control",
+      "group": "Native charts and integer index",
+      "needs": [
+        "selected-native-chart"
+      ]
+    },
+    {
+      "id": "selected-native-chart",
+      "title": "Selected native chart",
+      "group": "Native charts and integer index",
+      "needs": [
+        "centre-fredholm",
+        "polygon-sources"
       ]
     },
     {
@@ -473,23 +489,6 @@
       ]
     },
     {
-      "id": "selected-native-chart",
-      "title": "Selected native chart",
-      "group": "Native charts and integer index",
-      "needs": [
-        "centre-fredholm",
-        "polygon-sources"
-      ]
-    },
-    {
-      "id": "native-inverse-traces",
-      "title": "Inverse-tube trace control",
-      "group": "Native charts and integer index",
-      "needs": [
-        "selected-native-chart"
-      ]
-    },
-    {
       "id": "native-derivative-control",
       "title": "Recovery derivative control",
       "group": "Native charts and integer index",
@@ -499,28 +498,33 @@
       ]
     },
     {
-      "id": "native-weighted-recovery",
-      "title": "Weighted recovery membership",
+      "id": "linear-excision",
+      "title": "Linear gluing formula",
       "group": "Native charts and integer index",
       "needs": [
-        "native-inverse-traces",
-        "native-derivative-control"
+        "cap-fredholm",
+        "cap-end-identification",
+        "centre-fredholm"
       ]
     },
     {
-      "id": "native-parameter-recovery",
-      "title": "Parameter-dependent recovery",
+      "id": "cap-fredholm",
+      "title": "Cap Fredholm operators",
       "group": "Native charts and integer index",
       "needs": [
-        "native-weighted-recovery"
+        "cap-spaces",
+        "constant-inverse",
+        "compact-multipliers"
       ]
     },
     {
-      "id": "native-chart-coverage",
-      "title": "Native nearby-solution coverage",
+      "id": "cap-spaces",
+      "title": "Cap Sobolev spaces",
       "group": "Native charts and integer index",
       "needs": [
-        "native-parameter-recovery"
+        "input-cap",
+        "output-cap",
+        "carriers"
       ]
     },
     {
@@ -542,42 +546,12 @@
       ]
     },
     {
-      "id": "cap-spaces",
-      "title": "Cap Sobolev spaces",
-      "group": "Native charts and integer index",
-      "needs": [
-        "input-cap",
-        "output-cap",
-        "carriers"
-      ]
-    },
-    {
-      "id": "cap-fredholm",
-      "title": "Cap Fredholm operators",
-      "group": "Native charts and integer index",
-      "needs": [
-        "cap-spaces",
-        "constant-inverse",
-        "compact-multipliers"
-      ]
-    },
-    {
       "id": "cap-end-identification",
       "title": "Bounded cap end identification",
       "group": "Native charts and integer index",
       "needs": [
         "cap-spaces",
         "polygon-norms"
-      ]
-    },
-    {
-      "id": "linear-excision",
-      "title": "Linear gluing formula",
-      "group": "Native charts and integer index",
-      "needs": [
-        "cap-fredholm",
-        "cap-end-identification",
-        "centre-fredholm"
       ]
     },
     {
@@ -617,13 +591,13 @@
       ]
     },
     {
-      "id": "polygon-regularity",
-      "title": "Coherent polygon regularity",
+      "id": "energy-area-bound",
+      "title": "Energy bound for the selected data",
       "group": "Native charts and integer index",
       "needs": [
-        "native-chart-coverage",
-        "centre-fredholm",
-        "hamiltonian-relative-extension"
+        "selected-curvature-cost",
+        "end-energy-identity",
+        "capped-area-identity"
       ]
     },
     {
@@ -636,30 +610,46 @@
       ]
     },
     {
-      "id": "polygon-count-parity",
-      "title": "Polygon count parity",
+      "id": "frozen-unary",
+      "title": "Unary data in the selected family",
       "group": "Native charts and integer index",
       "needs": [
-        "polygon-index",
-        "index-additivity",
-        "polygon-regularity"
+        "unary-perturbations",
+        "selected-geometry"
       ]
     },
     {
-      "id": "energy-area-bound",
-      "title": "Fixed-arity energy bound",
+      "id": "selected-curvature-cost",
+      "title": "Uniform curvature cost",
       "group": "Native charts and integer index",
       "needs": [
-        "hamiltonian-relative-extension",
+        "hamiltonian-relative-extension"
+      ]
+    },
+    {
+      "id": "end-energy-identity",
+      "title": "Integrated energy at the strip ends",
+      "group": "Native charts and integer index",
+      "needs": [
+        "signed-classes"
+      ]
+    },
+    {
+      "id": "capped-area-identity",
+      "title": "Area of the capped representative",
+      "group": "Native charts and integer index",
+      "needs": [
         "signed-classes"
       ]
     },
     {
       "id": "small-energy",
-      "title": "Small-energy control",
+      "title": "Small-energy bounds on the selected family",
       "group": "Stable extraction",
       "needs": [
-        "carriers"
+        "interior-small-energy",
+        "boundary-small-energy",
+        "strip-small-energy"
       ]
     },
     {
@@ -692,7 +682,8 @@
       "group": "Stable extraction",
       "needs": [
         "principal-level",
-        "energy-area-bound",
+        "mixed-decay",
+        "mixed-energy",
         "bubble-energy"
       ]
     },
@@ -766,7 +757,7 @@
     },
     {
       "id": "full-extraction",
-      "title": "Full native convergence",
+      "title": "Convergence of the strip and disc buildings",
       "group": "Stable extraction",
       "needs": [
         "building-evaluations",
@@ -777,10 +768,10 @@
     },
     {
       "id": "face-list",
-      "title": "Low-dimensional face list",
+      "title": "Boundary strata in dimensions zero and one",
       "group": "Stable extraction",
       "needs": [
-        "polygon-index",
+        "mixed-index",
         "evaluation-transversality",
         "full-extraction"
       ]
@@ -792,7 +783,7 @@
       "needs": [
         "full-extraction",
         "face-list",
-        "energy-area-bound"
+        "mixed-energy"
       ]
     },
     {
@@ -801,7 +792,32 @@
       "group": "Stable extraction",
       "needs": [
         "finite-class-support",
-        "polygon-regularity"
+        "mixed-regularity"
+      ]
+    },
+    {
+      "id": "interior-small-energy",
+      "title": "Interior small-energy estimate",
+      "group": "Stable extraction",
+      "needs": [
+        "carriers"
+      ]
+    },
+    {
+      "id": "boundary-small-energy",
+      "title": "Boundary small-energy estimate",
+      "group": "Stable extraction",
+      "needs": [
+        "carriers"
+      ]
+    },
+    {
+      "id": "strip-small-energy",
+      "title": "Small-energy estimate on a strip",
+      "group": "Stable extraction",
+      "needs": [
+        "interior-small-energy",
+        "boundary-small-energy"
       ]
     },
     {
@@ -823,7 +839,7 @@
     },
     {
       "id": "face-pregluing",
-      "title": "General face pregluing",
+      "title": "Pregluing the strip and bubble faces",
       "group": "Nonlinear gluing",
       "needs": [
         "atlas",
@@ -837,7 +853,7 @@
       "group": "Nonlinear gluing",
       "needs": [
         "face-pregluing",
-        "polygon-regularity"
+        "mixed-regularity"
       ]
     },
     {
@@ -885,7 +901,7 @@
     },
     {
       "id": "collar-coverage",
-      "title": "Exhaustive collar coverage",
+      "title": "Coverage of the strip and disc collars",
       "group": "Nonlinear gluing",
       "needs": [
         "gluing-uniqueness",
@@ -894,72 +910,156 @@
       ]
     },
     {
-      "id": "corner-compatibility",
-      "title": "Collar corner compatibility",
-      "group": "Nonlinear gluing",
+      "id": "mixed-index",
+      "title": "Indices of ordinary mixed strips",
+      "group": "Ordinary strips and minimal discs",
       "needs": [
+        "pair-supports",
+        "index-additivity",
+        "strip-translation",
+        "graph-strip-parity"
+      ]
+    },
+    {
+      "id": "mixed-decay",
+      "title": "Decay at the mixed chord ends",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "decay",
+        "constant-inverse",
+        "four-chords"
+      ]
+    },
+    {
+      "id": "mixed-energy",
+      "title": "Energy at fixed endpoints and index",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "energy-area-bound",
+        "mixed-index"
+      ]
+    },
+    {
+      "id": "tube-escape",
+      "title": "Energy cost of leaving a vertex tube",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "strip-small-energy",
+        "mixed-energy"
+      ]
+    },
+    {
+      "id": "strip-compactness",
+      "title": "Finite ordinary mixed strip counts",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "finite-rigid-fibres",
+        "mixed-energy",
+        "mixed-regularity"
+      ]
+    },
+    {
+      "id": "strip-gluing",
+      "title": "Boundary parity for ordinary mixed strips",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "face-list",
         "collar-coverage",
         "gluing-smoothness",
-        "atlas"
+        "strip-compactness"
       ]
     },
     {
-      "id": "compact-S",
-      "title": "Source S compactification",
-      "group": "Nonlinear gluing",
+      "id": "minimal-discs",
+      "title": "Specialization of minimal discs",
+      "group": "Ordinary strips and minimal discs",
       "needs": [
-        "corner-compatibility",
-        "face-list",
-        "finite-rigid-fibres"
+        "disc-point-invariance",
+        "full-extraction"
       ]
     },
     {
-      "id": "compact-T",
-      "title": "Torus-only compactification",
-      "group": "Nonlinear gluing",
+      "id": "pair-square",
+      "title": "Ordinary weighted strip differential",
+      "group": "Ordinary strips and minimal discs",
       "needs": [
-        "corner-compatibility",
-        "face-list",
-        "finite-rigid-fibres"
+        "capped-weights",
+        "strip-gluing",
+        "trine-potential",
+        "torus-potential",
+        "edge-disc-character"
       ]
     },
     {
-      "id": "count-identities",
-      "title": "Source and torus count identities",
-      "group": "Nonlinear gluing",
+      "id": "mixed-regularity",
+      "title": "Regularity of ordinary mixed strips",
+      "group": "Ordinary strips and minimal discs",
       "needs": [
-        "compact-S",
-        "compact-T",
-        "polygon-count-parity",
-        "graph-strip-parity"
+        "pair-supports",
+        "native-pair-regularity",
+        "frozen-unary",
+        "arc-regularity",
+        "constant-chord-regularity"
+      ]
+    },
+    {
+      "id": "continuation-regularity",
+      "title": "Regularity of continuation families",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "mixed-regularity",
+        "polygon-regularity"
+      ]
+    },
+    {
+      "id": "disc-point-fibre",
+      "title": "Finiteness through a generic point",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "evaluation-transversality",
+        "full-extraction",
+        "bubble-energy"
+      ]
+    },
+    {
+      "id": "disc-point-invariance",
+      "title": "Invariance of the classwise point count",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "disc-point-fibre",
+        "continuation-regularity",
+        "collar-coverage"
+      ]
+    },
+    {
+      "id": "continuation-maps",
+      "title": "Weighted continuation chain maps",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "continuation-regularity",
+        "mixed-energy",
+        "strip-gluing",
+        "capped-weights"
       ]
     },
     {
       "id": "topology",
       "title": "Trine projective topology",
-      "group": "Trine Hamiltonian strips",
+      "group": "Trine discs and local coefficients",
       "needs": []
     },
     {
       "id": "quotient-sphere-test",
       "title": "Relative homomorphisms on spheres",
-      "group": "Trine Hamiltonian strips",
+      "group": "Trine discs and local coefficients",
       "needs": [
         "topology"
       ]
     },
     {
-      "id": "trine-minimal-types",
-      "title": "Three possible minimal-disc types",
-      "group": "Trine Hamiltonian strips",
-      "needs": [
-        "trine-maslov"
-      ]
-    },
-    {
       "id": "trine-area",
       "title": "Area from the sphere evaluations",
-      "group": "Trine Hamiltonian strips",
+      "group": "Trine discs and local coefficients",
       "needs": [
         "quotient-sphere-test"
       ]
@@ -967,15 +1067,23 @@
     {
       "id": "trine-maslov",
       "title": "Maslov index and diagonal intersections",
-      "group": "Trine Hamiltonian strips",
+      "group": "Trine discs and local coefficients",
       "needs": [
         "quotient-sphere-test"
       ]
     },
     {
+      "id": "trine-minimal-types",
+      "title": "Three possible minimal-disc types",
+      "group": "Trine discs and local coefficients",
+      "needs": [
+        "trine-maslov"
+      ]
+    },
+    {
       "id": "trine-J0-compactness",
       "title": "Adapted minimal-disc compactness",
-      "group": "Trine Hamiltonian strips",
+      "group": "Trine discs and local coefficients",
       "needs": [
         "trine-minimal-types",
         "trine-area"
@@ -984,7 +1092,7 @@
     {
       "id": "trine-character",
       "title": "Weights from diagonal intersections",
-      "group": "Trine Hamiltonian strips",
+      "group": "Trine discs and local coefficients",
       "needs": [
         "quotient-sphere-test"
       ]
@@ -992,65 +1100,28 @@
     {
       "id": "trine-weight-cancellation",
       "title": "Explicit diagonal-disc weights",
-      "group": "Trine Hamiltonian strips",
+      "group": "Trine discs and local coefficients",
       "needs": [
         "weights",
         "trine-character"
       ]
     },
     {
-      "id": "relative-uct-square-weight-adapter",
-      "title": "Relative lift over the finite coefficient field",
-      "group": "Trine Hamiltonian strips",
-      "needs": [
-        "quotient-sphere-test",
-        "trine-weight-cancellation",
-        "topology"
-      ]
-    },
-    {
       "id": "disc-evaluation",
       "title": "Finite cyclically equivalent evaluation fibres",
-      "group": "Trine Hamiltonian strips",
+      "group": "Trine discs and local coefficients",
       "needs": [
         "trine-J0-compactness",
         "trine-minimal-types"
       ]
     },
     {
-      "id": "trine-morse",
-      "title": "Sheared flags and the four local degrees",
-      "group": "Trine Hamiltonian strips",
-      "needs": [
-        "topology"
-      ]
-    },
-    {
       "id": "fixed-trine-potential",
       "title": "Zero curvature at fixed J₀",
-      "group": "Trine Hamiltonian strips",
+      "group": "Trine discs and local coefficients",
       "needs": [
         "disc-evaluation",
         "trine-weight-cancellation"
-      ]
-    },
-    {
-      "id": "small-H-support",
-      "title": "Small-Hamiltonian energy and index",
-      "group": "Trine Hamiltonian strips",
-      "needs": [
-        "trine-area",
-        "trine-maslov",
-        "polygon-index",
-        "small-energy"
-      ]
-    },
-    {
-      "id": "native-local-even-class",
-      "title": "An even cycle detected against the fourth column",
-      "group": "Trine Hamiltonian strips",
-      "needs": [
-        "three-forward-cycles"
       ]
     },
     {
@@ -1085,891 +1156,583 @@
       ]
     },
     {
-      "id": "antidiagonal-morse",
-      "title": "Two even antidiagonal chords",
-      "group": "Antidiagonal Hamiltonian strips",
+      "id": "cap-algebra",
+      "title": "Cap independence and multiplicativity",
+      "group": "Disc weights",
+      "needs": []
+    },
+    {
+      "id": "capped-weights",
+      "title": "Weights of glued mixed strips",
+      "group": "Disc weights",
       "needs": [
-        "antidiagonal-topology",
-        "factor-data"
+        "cap-algebra",
+        "pair-supports",
+        "signed-classes"
       ]
     },
     {
-      "id": "antidiagonal-zero-differential",
-      "title": "Odd differential on even chords",
-      "group": "Antidiagonal Hamiltonian strips",
+      "id": "coincidence-degree",
+      "title": "Local degree equals analytic order",
+      "group": "Disc weights",
       "needs": [
-        "antidiagonal-morse",
-        "edge-curvature"
+        "moving-frame"
       ]
     },
     {
-      "id": "factor-data",
-      "title": "Factor chord data",
-      "group": "Split products and continuation",
+      "id": "trine-potential",
+      "title": "Zero potential of the mixed trine",
+      "group": "Disc weights",
       "needs": [
-        "pairs"
+        "coincidence-degree",
+        "minimal-discs",
+        "trine-maslov",
+        "trine-area",
+        "fixed-trine-potential",
+        "trine-character"
       ]
     },
     {
-      "id": "factor-variations",
-      "title": "Interior variations with fixed boundary J₀",
-      "group": "Split products and continuation",
+      "id": "torus-involution",
+      "title": "Cancellation in each winding-parity class",
+      "group": "Disc weights",
+      "needs": []
+    },
+    {
+      "id": "torus-potential",
+      "title": "Torus discs and conjugation",
+      "group": "Disc weights",
       "needs": [
-        "factor-data"
+        "torus-involution",
+        "torus-conjugation"
       ]
     },
     {
-      "id": "factor-spaces",
-      "title": "Factor strip completions",
-      "group": "Split products and continuation",
+      "id": "edge-disc-character",
+      "title": "Character on the antidiagonal sphere",
+      "group": "Disc weights",
       "needs": [
-        "factor-data",
-        "carriers"
-      ]
-    },
-    {
-      "id": "factor-fredholm",
-      "title": "Factor Fredholm theorem",
-      "group": "Split products and continuation",
-      "needs": [
-        "factor-spaces",
-        "strip-fredholm"
-      ]
-    },
-    {
-      "id": "factor-decay",
-      "title": "Factor exponential decay",
-      "group": "Split products and continuation",
-      "needs": [
-        "factor-data",
-        "decay"
-      ]
-    },
-    {
-      "id": "factor-stationary",
-      "title": "Factor stationary invertibility",
-      "group": "Split products and continuation",
-      "needs": [
-        "factor-fredholm",
-        "constant-inverse"
-      ]
-    },
-    {
-      "id": "factor-unique-continuation",
-      "title": "Factor unique continuation",
-      "group": "Split products and continuation",
-      "needs": [
-        "factor-spaces"
-      ]
-    },
-    {
-      "id": "factor-regularity",
-      "title": "Regular factor selection",
-      "group": "Split products and continuation",
-      "needs": [
-        "factor-variations",
-        "factor-fredholm",
-        "factor-decay",
-        "factor-unique-continuation",
-        "factor-stationary"
-      ]
-    },
-    {
-      "id": "split-data",
-      "title": "Regular split strip data",
-      "group": "Split products and continuation",
-      "needs": [
-        "factor-regularity",
-        "factor-stationary"
-      ]
-    },
-    {
-      "id": "split-active-factor",
-      "title": "One moving factor in an isolated product strip",
-      "group": "Split products and continuation",
-      "needs": [
-        "split-data",
-        "factor-stationary"
-      ]
-    },
-    {
-      "id": "vertex-tuple-parity",
-      "title": "Parity on the even support",
-      "group": "Split products and continuation",
-      "needs": [
-        "split-data",
-        "trine-morse"
-      ]
-    },
-    {
-      "id": "edge-tuple-parity",
-      "title": "Even parity of every edge tuple",
-      "group": "Split products and continuation",
-      "needs": [
-        "antidiagonal-morse",
-        "split-data"
-      ]
-    },
-    {
-      "id": "split-class",
-      "title": "Relative classes of isolated product strips",
-      "group": "Split products and continuation",
-      "needs": [
-        "signed-classes",
-        "split-data"
-      ]
-    },
-    {
-      "id": "split-character",
-      "title": "Weights of isolated product strips",
-      "group": "Split products and continuation",
-      "needs": [
-        "split-class",
-        "graph-background"
-      ]
-    },
-    {
-      "id": "continuation-maps",
-      "title": "Weighted strip continuation",
-      "group": "Split products and continuation",
-      "needs": [
-        "split-data",
-        "compact-S",
-        "cap-gauge"
-      ]
-    },
-    {
-      "id": "continuation-homotopies",
-      "title": "Continuation inverse homotopies",
-      "group": "Split products and continuation",
-      "needs": [
-        "continuation-maps",
-        "collar-coverage"
-      ]
-    },
-    {
-      "id": "vertex-self-nonzero",
-      "title": "Vertex self-Floer nonvanishing",
-      "group": "Split products and continuation",
-      "needs": [
-        "vertex-product-class",
-        "continuation-homotopies"
-      ]
-    },
-    {
-      "id": "edge-self-nonzero",
-      "title": "Edge self-Floer nonvanishing",
-      "group": "Split products and continuation",
-      "needs": [
-        "antidiagonal-zero-differential",
-        "edge-tuple-parity",
-        "continuation-homotopies"
-      ]
-    },
-    {
-      "id": "vertex-product-class",
-      "title": "Tensor product of the even detectors",
-      "group": "Split products and continuation",
-      "needs": [
-        "native-local-even-class",
-        "product-strip-coefficients",
-        "vertex-tuple-parity"
+        "antidiagonal-area",
+        "edge-curvature",
+        "weights"
       ]
     },
     {
       "id": "torus-character",
       "title": "Equator background lift",
-      "group": "Finite-coefficient torus counts",
+      "group": "Disc weights",
       "needs": []
     },
     {
       "id": "hemisphere-weights",
       "title": "Hemisphere weights",
-      "group": "Finite-coefficient torus counts",
+      "group": "Disc weights",
       "needs": [
         "torus-character"
       ]
     },
     {
-      "id": "critical-torus",
-      "title": "Critical local system",
-      "group": "Finite-coefficient torus counts",
+      "id": "coincidence-cap",
+      "title": "A coincidence-free cap",
+      "group": "Disc weights",
       "needs": [
+        "topology"
+      ]
+    },
+    {
+      "id": "moving-frame",
+      "title": "Rotation frame on the capped sphere",
+      "group": "Disc weights",
+      "needs": [
+        "coincidence-cap"
+      ]
+    },
+    {
+      "id": "torus-winding",
+      "title": "Nonzero winding of a Maslov-two class",
+      "group": "Disc weights",
+      "needs": []
+    },
+    {
+      "id": "torus-conjugation",
+      "title": "Conjugation on torus disc classes",
+      "group": "Disc weights",
+      "needs": [
+        "disc-point-invariance",
+        "torus-winding",
         "hemisphere-weights"
       ]
     },
     {
-      "id": "universal-marked-data",
-      "title": "Torus marked-disc data over A",
-      "group": "Finite-coefficient torus counts",
+      "id": "reference-gauge",
+      "title": "Endpoint reference changes",
+      "group": "Disc weights",
       "needs": [
-        "critical-torus",
-        "evaluation-transversality"
+        "cap-algebra",
+        "cap-gauge"
       ]
     },
     {
-      "id": "universal-incidence",
-      "title": "Finite marked incidence counts",
-      "group": "Finite-coefficient torus counts",
+      "id": "circle-character",
+      "title": "Holonomy of the two clean circles",
+      "group": "The four vertex generators",
       "needs": [
-        "universal-marked-data",
-        "marked-compactification"
+        "trine-potential",
+        "torus-potential",
+        "capped-weights"
       ]
     },
     {
-      "id": "universal-CO-boundary",
-      "title": "Closed–open cycle equation",
-      "group": "Finite-coefficient torus counts",
-      "needs": [
-        "universal-incidence",
-        "marked-gluing",
-        "count-identities"
-      ]
-    },
-    {
-      "id": "universal-algebra",
-      "title": "Multiplicativity of the finite marked count",
-      "group": "Finite-coefficient torus counts",
-      "needs": [
-        "universal-CO-boundary",
-        "cohomology-algebra"
-      ]
-    },
-    {
-      "id": "finite-quantum-ring",
-      "title": "Finite quantum coefficient algebra",
-      "group": "Finite-coefficient torus counts",
-      "needs": [
-        "laurent"
-      ]
-    },
-    {
-      "id": "finite-torus-basis",
-      "title": "Split torus complex over A",
-      "group": "Finite-coefficient torus counts",
-      "needs": [
-        "finite-quantum-ring",
-        "hemisphere-weights",
-        "torus-strip-regularity",
-        "compact-T"
-      ]
-    },
-    {
-      "id": "pole-divisor-count",
-      "title": "Pole counts and the residual unit",
-      "group": "Finite-coefficient torus counts",
-      "needs": [
-        "universal-incidence",
-        "universal-CO-boundary",
-        "finite-torus-basis"
-      ]
-    },
-    {
-      "id": "primitive-unit",
-      "title": "Scalar action of a primitive unit",
-      "group": "Finite-coefficient torus counts",
-      "needs": [
-        "finite-quantum-ring"
-      ]
-    },
-    {
-      "id": "finite-CO-injective",
-      "title": "Native finite-coefficient CO⁰ injectivity",
-      "group": "Finite-coefficient torus counts",
-      "needs": [
-        "primitive-unit",
-        "pole-divisor-count",
-        "universal-algebra"
-      ]
-    },
-    {
-      "id": "marked-extensions",
-      "title": "Marked perturbation extension",
-      "group": "Marked comparisons and transfer",
-      "needs": [
-        "hamiltonian-relative-extension"
-      ]
-    },
-    {
-      "id": "marked-compactification",
-      "title": "Marked compactification",
-      "group": "Marked comparisons and transfer",
-      "needs": [
-        "marked-extensions",
-        "full-extraction",
-        "evaluation-transversality"
-      ]
-    },
-    {
-      "id": "marked-gluing",
-      "title": "Marked gluing",
-      "group": "Marked comparisons and transfer",
-      "needs": [
-        "marked-compactification",
-        "collar-coverage"
-      ]
-    },
-    {
-      "id": "source-CO",
-      "title": "Source closed–open counts",
-      "group": "Marked comparisons and transfer",
-      "needs": [
-        "marked-gluing",
-        "finite-rigid-fibres"
-      ]
-    },
-    {
-      "id": "source-OC",
-      "title": "All-input open–closed counts",
-      "group": "Marked comparisons and transfer",
-      "needs": [
-        "marked-gluing",
-        "finite-class-support"
-      ]
-    },
-    {
-      "id": "source-quantum",
-      "title": "Source quantum carrier",
-      "group": "Marked comparisons and transfer",
-      "needs": [
-        "source-CO",
-        "laurent"
-      ]
-    },
-    {
-      "id": "finite-smith-square",
-      "title": "Smith comparison for the finite quotient",
-      "group": "Marked comparisons and transfer",
-      "needs": [
-        "finite-quantum-ring",
-        "jacobian-nilpotence",
-        "universal-CO-boundary",
-        "quantum-identification",
-        "source-Hochschild"
-      ]
-    },
-    {
-      "id": "source-Hochschild",
-      "title": "Source Hochschild carrier",
-      "group": "Marked comparisons and transfer",
-      "needs": [
-        "source-CO",
-        "source-OC",
-        "bar-composition"
-      ]
-    },
-    {
-      "id": "quantum-identification",
-      "title": "Geometric quantum identification",
-      "group": "Marked comparisons and transfer",
-      "needs": [
-        "source-quantum",
-        "laurent"
-      ]
-    },
-    {
-      "id": "Hochschild-square",
-      "title": "Hochschild comparison square",
-      "group": "Marked comparisons and transfer",
-      "needs": [
-        "source-Hochschild",
-        "quantum-identification"
-      ]
-    },
-    {
-      "id": "pairing-separation",
-      "title": "Pairing separation",
-      "group": "Marked comparisons and transfer",
-      "needs": [
-        "source-OC",
-        "source-Hochschild"
-      ]
-    },
-    {
-      "id": "CO-OC-adjointness",
-      "title": "Closed–open adjointness",
-      "group": "Marked comparisons and transfer",
-      "needs": [
-        "pairing-separation",
-        "source-CO",
-        "source-OC"
-      ]
-    },
-    {
-      "id": "annular-data",
-      "title": "Annular perturbation data",
-      "group": "Marked comparisons and transfer",
-      "needs": [
-        "hamiltonian-relative-extension"
-      ]
-    },
-    {
-      "id": "annular-compactification",
-      "title": "Annular compactification",
-      "group": "Marked comparisons and transfer",
-      "needs": [
-        "annular-data",
-        "full-extraction",
-        "evaluation-transversality"
-      ]
-    },
-    {
-      "id": "annular-gluing",
-      "title": "Annular gluing",
-      "group": "Marked comparisons and transfer",
-      "needs": [
-        "annular-compactification",
-        "collar-coverage"
-      ]
-    },
-    {
-      "id": "Cardy",
-      "title": "Counted Cardy equation",
-      "group": "Marked comparisons and transfer",
-      "needs": [
-        "annular-gluing",
-        "CO-OC-adjointness"
-      ]
-    },
-    {
-      "id": "smith-transfer-source",
-      "title": "Finite Smith transfer on source subspaces",
-      "group": "Marked comparisons and transfer",
-      "needs": [
-        "finite-smith-square",
-        "Hochschild-square"
-      ]
-    },
-    {
-      "id": "full-CO-injective",
-      "title": "Full closed–open injectivity",
-      "group": "Marked comparisons and transfer",
-      "needs": [
-        "smith-transfer-source",
-        "finite-CO-injective"
-      ]
-    },
-    {
-      "id": "nullary-data",
-      "title": "Nullary perturbation data",
-      "group": "Counted units",
-      "needs": [
-        "hamiltonian-relative-extension"
-      ]
-    },
-    {
-      "id": "nullary-regularity",
-      "title": "Nullary regularity",
-      "group": "Counted units",
-      "needs": [
-        "nullary-data"
-      ]
-    },
-    {
-      "id": "nullary-compactification",
-      "title": "Nullary compactification",
-      "group": "Counted units",
-      "needs": [
-        "nullary-regularity",
-        "full-extraction"
-      ]
-    },
-    {
-      "id": "nullary-gluing",
-      "title": "Nullary gluing",
-      "group": "Counted units",
-      "needs": [
-        "nullary-compactification",
-        "collar-coverage"
-      ]
-    },
-    {
-      "id": "counted-unit",
-      "title": "Nullary counted unit",
-      "group": "Counted units",
-      "needs": [
-        "nullary-gluing"
-      ]
-    },
-    {
-      "id": "unit-cycle-laws",
-      "title": "Cyclewise unit laws",
-      "group": "Counted units",
-      "needs": [
-        "counted-unit"
-      ]
-    },
-    {
-      "id": "homotopy-unit-extension",
-      "title": "Geometric homotopy-unit extension",
-      "group": "Counted units",
-      "needs": [
-        "unit-cycle-laws"
-      ]
-    },
-    {
-      "id": "unit-differential",
-      "title": "Prescribed unit differential",
-      "group": "Counted units",
-      "needs": [
-        "homotopy-unit-extension"
-      ]
-    },
-    {
-      "id": "positive-inclusion",
-      "title": "Positive-operation inclusion",
-      "group": "Counted units",
-      "needs": [
-        "homotopy-unit-extension"
-      ]
-    },
-    {
-      "id": "reverse-unit-functor",
-      "title": "Prescribed reverse functor",
-      "group": "Counted units",
-      "needs": [
-        "unit-differential",
-        "positive-inclusion",
-        "bar-composition"
-      ]
-    },
-    {
-      "id": "source-unit-model",
-      "title": "Source unit and bar comparison",
-      "group": "Counted units",
-      "needs": [
-        "reverse-unit-functor",
-        "unit-cycle-laws"
-      ]
-    },
-    {
-      "id": "torus-laurent-model",
-      "title": "Smith’s functor on the critical torus",
-      "group": "One-object mirror model",
-      "needs": [
-        "critical-torus",
-        "ainfinity-functors"
-      ]
-    },
-    {
-      "id": "laurent",
-      "title": "Laurent–quantum presentation",
-      "group": "Algebraic foundations",
+      "id": "trine-chart",
+      "title": "Explicit trine coordinates",
+      "group": "The four vertex generators",
       "needs": []
     },
     {
-      "id": "jacobian-nilpotence",
-      "title": "Nilpotence of the critical ideal in the quotient",
-      "group": "Algebraic foundations",
-      "needs": [
-        "laurent"
-      ]
-    },
-    {
-      "id": "ainfinity",
-      "title": "Parity A∞ structures",
-      "group": "Algebraic foundations",
+      "id": "scalar-barrier",
+      "title": "Scalar strip maximum principle",
+      "group": "The four vertex generators",
       "needs": []
     },
     {
-      "id": "ainfinity-functors",
-      "title": "Parity A∞ functors",
-      "group": "Algebraic foundations",
+      "id": "local-arcs",
+      "title": "The complete same-circle coefficient",
+      "group": "The four vertex generators",
       "needs": [
-        "ainfinity"
+        "confined-arcs",
+        "arc-regularity",
+        "tube-escape",
+        "circle-character",
+        "mixed-energy"
       ]
     },
     {
-      "id": "cohomology-algebra",
-      "title": "A∞ cohomology algebra",
-      "group": "Algebraic foundations",
+      "id": "cross-indices",
+      "title": "Indices and areas of cross strips",
+      "group": "The four vertex generators",
       "needs": [
-        "ainfinity"
+        "local-arcs",
+        "mixed-energy"
       ]
     },
     {
-      "id": "bar-composition",
-      "title": "Bar-composition algebra",
-      "group": "Algebraic foundations",
+      "id": "parity-count",
+      "title": "Parity of the ordinary strip counts",
+      "group": "The four vertex generators",
+      "needs": []
+    },
+    {
+      "id": "marked-strips",
+      "title": "Odd part of the broken-strip identity",
+      "group": "The four vertex generators",
       "needs": [
-        "ainfinity-functors"
+        "parity-count",
+        "odd-bubble-boundary"
       ]
     },
     {
-      "id": "bar-generation",
-      "title": "Bar-generation implication",
-      "group": "Algebraic foundations",
+      "id": "reversal-columns",
+      "title": "Two maximum columns of continuation",
+      "group": "The four vertex generators",
       "needs": [
-        "bar-composition"
+        "strip-reversal",
+        "cross-indices",
+        "constant-chord-regularity",
+        "continuation-maps"
       ]
     },
     {
-      "id": "finite-twisted-homs",
-      "title": "Finite twisted Hom comparison",
-      "group": "Algebraic foundations",
+      "id": "vertex-zero",
+      "title": "Four-generator cancellation",
+      "group": "The four vertex generators",
       "needs": [
-        "ainfinity-functors"
+        "parity-count",
+        "reversal-relation"
       ]
     },
     {
-      "id": "finite-mf-realization",
-      "title": "Finite Laurent matrix totalization",
-      "group": "Algebraic foundations",
+      "id": "vertex-model",
+      "title": "Geometric four-generator count",
+      "group": "The four vertex generators",
       "needs": [
-        "finite-twisted-homs",
-        "torus-laurent-model"
+        "vertex-zero",
+        "vertex-shape",
+        "marked-strips",
+        "opposite-arc-marks",
+        "reversal-columns",
+        "pair-square"
       ]
     },
     {
-      "id": "split-generation",
-      "title": "Split-generation from the finite count",
-      "group": "Final construction and verification",
+      "id": "isolated-product",
+      "title": "One active factor in a product strip",
+      "group": "The four vertex generators",
       "needs": [
-        "full-CO-injective",
-        "Cardy",
-        "source-unit-model",
-        "bar-generation"
+        "stationary-isolation"
       ]
     },
     {
-      "id": "mirror-nonzero",
-      "title": "Nonzero mixed cohomology of the graph branes",
-      "group": "Final construction and verification",
+      "id": "product-model",
+      "title": "Zero differential on the vertex product",
+      "group": "The four vertex generators",
       "needs": [
-        "laurent-hull-comparison",
-        "vertex-self-nonzero",
-        "edge-self-nonzero"
+        "split-strip-sum",
+        "vertex-model",
+        "factor-cap-insertion"
       ]
+    },
+    {
+      "id": "torus-nonzero",
+      "title": "Nonzero cohomology at the all-torus stage",
+      "group": "The four vertex generators",
+      "needs": [
+        "product-model"
+      ]
+    },
+    {
+      "id": "circle-tubes",
+      "title": "Symplectic charts at the intersection circles",
+      "group": "The four vertex generators",
+      "needs": [
+        "trine-chart"
+      ]
+    },
+    {
+      "id": "four-chords",
+      "title": "The four perturbed chords",
+      "group": "The four vertex generators",
+      "needs": [
+        "circle-tubes"
+      ]
+    },
+    {
+      "id": "confined-arcs",
+      "title": "Gradient arcs in the tube",
+      "group": "The four vertex generators",
+      "needs": [
+        "four-chords",
+        "scalar-barrier",
+        "mixed-decay"
+      ]
+    },
+    {
+      "id": "arc-regularity",
+      "title": "Kernel and cokernel of an arc",
+      "group": "The four vertex generators",
+      "needs": [
+        "confined-arcs",
+        "scalar-barrier",
+        "mixed-decay"
+      ]
+    },
+    {
+      "id": "constant-chord-regularity",
+      "title": "Regularity of the constant local strips",
+      "group": "The four vertex generators",
+      "needs": [
+        "four-chords",
+        "scalar-barrier",
+        "mixed-decay"
+      ]
+    },
+    {
+      "id": "opposite-arc-marks",
+      "title": "Opposite winding marks of the two arcs",
+      "group": "The four vertex generators",
+      "needs": [
+        "local-arcs"
+      ]
+    },
+    {
+      "id": "odd-bubble-boundary",
+      "title": "Cancellation of the odd bubble terms",
+      "group": "The four vertex generators",
+      "needs": [
+        "strip-gluing",
+        "torus-potential",
+        "capped-weights"
+      ]
+    },
+    {
+      "id": "strip-reversal",
+      "title": "Weighted antipodal strip reversal",
+      "group": "The four vertex generators",
+      "needs": [
+        "capped-weights",
+        "reference-gauge"
+      ]
+    },
+    {
+      "id": "stationary-isolation",
+      "title": "Isolation of stationary strips",
+      "group": "The four vertex generators",
+      "needs": []
+    },
+    {
+      "id": "split-chords",
+      "title": "Product chords in vertex coordinates",
+      "group": "The four vertex generators",
+      "needs": [
+        "pair-supports",
+        "four-chords"
+      ]
+    },
+    {
+      "id": "factor-cap-insertion",
+      "title": "Weight of an inserted vertex strip",
+      "group": "The four vertex generators",
+      "needs": [
+        "capped-weights",
+        "split-chords"
+      ]
+    },
+    {
+      "id": "split-strip-sum",
+      "title": "Weighted sum over the moving vertex",
+      "group": "The four vertex generators",
+      "needs": [
+        "isolated-product"
+      ]
+    },
+    {
+      "id": "vertex-shape",
+      "title": "Parity pattern of the vertex differential",
+      "group": "The four vertex generators",
+      "needs": [
+        "cross-indices",
+        "local-arcs"
+      ]
+    },
+    {
+      "id": "reversal-relation",
+      "title": "The two-column matrix relation",
+      "group": "The four vertex generators",
+      "needs": []
+    },
+    {
+      "id": "trace",
+      "title": "Lift of the cylindrical trace",
+      "group": "Replacing one edge",
+      "needs": [
+        "handle-primitive"
+      ]
+    },
+    {
+      "id": "sphere-isotopy",
+      "title": "Hamiltonian identification of the sphere end",
+      "group": "Replacing one edge",
+      "needs": [
+        "trace",
+        "edge-shear"
+      ]
+    },
+    {
+      "id": "trace-character",
+      "title": "Restrictions of the trace character",
+      "group": "Replacing one edge",
+      "needs": [
+        "trace-maslov",
+        "edge-disc-character",
+        "sphere-isotopy"
+      ]
+    },
+    {
+      "id": "cylindrical-window",
+      "title": "Planar confinement for the test curves",
+      "group": "Replacing one edge",
+      "needs": [
+        "trace-character"
+      ]
+    },
+    {
+      "id": "cylindrical-comparison",
+      "title": "Weighted cylindrical chain comparison",
+      "group": "Replacing one edge",
+      "needs": [
+        "end-blocks",
+        "cross-block-equation",
+        "continuation-homotopies",
+        "pair-square"
+      ]
+    },
+    {
+      "id": "triangular-algebra",
+      "title": "Acyclicity of the two-block complex",
+      "group": "Replacing one edge",
+      "needs": [
+        "triangular-square"
+      ]
+    },
+    {
+      "id": "edge-replacement",
+      "title": "Replace an equator pair by a sphere",
+      "group": "Replacing one edge",
+      "needs": [
+        "cylindrical-comparison",
+        "triangular-algebra",
+        "primitive-retract"
+      ]
+    },
+    {
+      "id": "plane-handle",
+      "title": "The plane surgery handle",
+      "group": "Replacing one edge",
+      "needs": []
+    },
+    {
+      "id": "handle-area-chart",
+      "title": "Area coordinates on the handle collars",
+      "group": "Replacing one edge",
+      "needs": [
+        "plane-handle"
+      ]
+    },
+    {
+      "id": "handle-primitive",
+      "title": "Flattening the two handle collars",
+      "group": "Replacing one edge",
+      "needs": [
+        "handle-area-chart"
+      ]
+    },
+    {
+      "id": "edge-shear",
+      "title": "Periodic shear with positive slope",
+      "group": "Replacing one edge",
+      "needs": []
+    },
+    {
+      "id": "trace-loops",
+      "title": "Loops deform to the torus end",
+      "group": "Replacing one edge",
+      "needs": [
+        "trace"
+      ]
+    },
+    {
+      "id": "trace-maslov",
+      "title": "Maslov index and area of the trace",
+      "group": "Replacing one edge",
+      "needs": [
+        "trace-loops",
+        "hemisphere-weights"
+      ]
+    },
+    {
+      "id": "end-blocks",
+      "title": "Diagonal end complexes",
+      "group": "Replacing one edge",
+      "needs": [
+        "cylindrical-window",
+        "trace-character"
+      ]
+    },
+    {
+      "id": "cross-block-bubbles",
+      "title": "Bubble exclusion in a cross-block strip",
+      "group": "Replacing one edge",
+      "needs": [
+        "end-blocks",
+        "mixed-index",
+        "mixed-regularity"
+      ]
+    },
+    {
+      "id": "cross-block-equation",
+      "title": "Weighted off-diagonal boundary identity",
+      "group": "Replacing one edge",
+      "needs": [
+        "cross-block-bubbles",
+        "strip-gluing",
+        "capped-weights"
+      ]
+    },
+    {
+      "id": "continuation-homotopies",
+      "title": "Continuation inverse homotopies",
+      "group": "Replacing one edge",
+      "needs": [
+        "continuation-maps",
+        "cylindrical-window",
+        "collar-coverage"
+      ]
+    },
+    {
+      "id": "triangular-square",
+      "title": "Square of the triangular differential",
+      "group": "Replacing one edge",
+      "needs": []
+    },
+    {
+      "id": "primitive-retract",
+      "title": "Primitives under a chain retract",
+      "group": "Replacing one edge",
+      "needs": []
     },
     {
       "id": "intersection",
-      "title": "Weighted Lagrangian intersection",
-      "group": "Final construction and verification",
+      "title": "Disjoint graph supports have no generators",
+      "group": "The graph theorem",
       "needs": [
-        "mirror-nonzero",
-        "vertex-potential",
-        "edge-potential"
-      ]
-    },
-    {
-      "id": "joint",
-      "title": "Construct the simplified witnesses",
-      "group": "Final construction and verification",
-      "needs": [
-        "weights",
-        "compact-S",
-        "count-identities",
-        "vertex-self-nonzero",
-        "edge-self-nonzero",
-        "finite-CO-injective",
-        "split-generation",
-        "finite-mf-realization",
-        "retract-projections",
-        "torus-laurent-model",
-        "torus-hull-relabel"
-      ]
-    },
-    {
-      "id": "final-route",
-      "title": "Simplified conditional implication",
-      "group": "Final construction and verification",
-      "needs": [
-        "chosen-weight-intersection",
-        "reduction",
         "sphere"
       ]
     },
     {
-      "id": "chosen-weight-intersection",
-      "title": "Intersection for the chosen square weights",
-      "group": "Final construction and verification",
+      "id": "final-route",
+      "title": "Graph implication from pairwise witnesses",
+      "group": "The graph theorem",
       "needs": [
-        "joint",
-        "mirror-nonzero",
+        "reduction",
+        "weights",
+        "intersection",
+        "stage-induction"
+      ]
+    },
+    {
+      "id": "joint",
+      "title": "Construct witnesses on the same mixed pairs",
+      "group": "The graph theorem",
+      "needs": [
+        "weights",
+        "split-chords",
+        "factor-cap-insertion",
+        "vertex-model",
+        "cylindrical-comparison",
         "intersection"
       ]
     },
     {
       "id": "target",
       "title": "Jain’s first conjecture",
-      "group": "Final construction and verification",
+      "group": "The graph theorem",
       "needs": [
         "final-route",
-        "reduction",
-        "sphere"
+        "joint"
       ]
     },
     {
       "id": "rotated",
-      "title": "Prescribed-rotation corollary",
-      "group": "Final construction and verification",
+      "title": "Prescribed edge rotations",
+      "group": "The graph theorem",
       "needs": [
-        "intersection"
+        "joint"
       ]
     },
     {
       "id": "algebraic-flow",
-      "title": "Algebraic-coordinate corollary",
-      "group": "Final construction and verification",
+      "title": "Real algebraic coordinates",
+      "group": "The graph theorem",
       "needs": [
         "target"
       ]
     },
     {
-      "id": "fingerprints",
-      "title": "Dependency fingerprint reconciliation",
-      "group": "Final construction and verification",
-      "needs": []
-    },
-    {
-      "id": "aggregate-build",
-      "title": "Current-source aggregate build",
-      "group": "Final construction and verification",
+      "id": "stage-induction",
+      "title": "Nonvanishing for every edge subset",
+      "group": "The graph theorem",
       "needs": [
-        "fingerprints"
-      ]
-    },
-    {
-      "id": "provenance-audit",
-      "title": "Construction provenance audit",
-      "group": "Final construction and verification",
-      "needs": [
-        "joint",
-        "aggregate-build"
-      ]
-    },
-    {
-      "id": "exact-type-audit",
-      "title": "Unconditional exact-type audit",
-      "group": "Final construction and verification",
-      "needs": [
-        "target",
-        "aggregate-build",
-        "provenance-audit"
-      ]
-    },
-    {
-      "id": "matrix-derivative",
-      "title": "A homotopy for each squared parameter",
-      "group": "One-object mirror model",
-      "needs": [
-        "laurent"
-      ]
-    },
-    {
-      "id": "forward-cap-normalization",
-      "title": "Three triangular columns of the forward map",
-      "group": "Trine Hamiltonian strips",
-      "needs": [
-        "trine-morse",
-        "small-H-support",
-        "factor-regularity"
-      ]
-    },
-    {
-      "id": "selected-unary-fibres",
-      "title": "One first incidence and two middle incidences per disc type",
-      "group": "Trine Hamiltonian strips",
-      "needs": [
-        "trine-morse",
-        "trine-minimal-types",
-        "fixed-trine-potential"
-      ]
-    },
-    {
-      "id": "forward-cap-boundary",
-      "title": "Three forward boundary identities",
-      "group": "Trine Hamiltonian strips",
-      "needs": [
-        "selected-unary-fibres",
-        "forward-cap-normalization",
-        "collar-coverage",
-        "fixed-trine-potential"
-      ]
-    },
-    {
-      "id": "three-forward-cycles",
-      "title": "The three lowest Floer chords are cycles",
-      "group": "Trine Hamiltonian strips",
-      "needs": [
-        "forward-cap-boundary"
-      ]
-    },
-    {
-      "id": "laurent-parameters",
-      "title": "Successive regular Laurent coordinates",
-      "group": "Algebraic foundations",
-      "needs": [
-        "laurent"
-      ]
-    },
-    {
-      "id": "projection-survival",
-      "title": "A nonzero idempotent survives a regular reduction",
-      "group": "One-object mirror model",
-      "needs": [
-        "matrix-derivative",
-        "laurent-parameters"
-      ]
-    },
-    {
-      "id": "projection-descent",
-      "title": "Vanishing of the mixed corner descends",
-      "group": "One-object mirror model",
-      "needs": [
-        "laurent-parameters"
-      ]
-    },
-    {
-      "id": "retract-projections",
-      "title": "The projections of the split-generator retracts",
-      "group": "Final construction and verification",
-      "needs": [
-        "split-generation"
-      ]
-    },
-    {
-      "id": "laurent-hull-comparison",
-      "title": "Transport the retract corner through the torus model",
-      "group": "Final construction and verification",
-      "needs": [
-        "torus-hull-relabel",
-        "finite-mf-realization",
-        "retract-projections",
-        "laurent-corner"
-      ]
-    },
-    {
-      "id": "laurent-corner",
-      "title": "Nonzero mixed Laurent projection corner",
-      "group": "Algebraic foundations",
-      "needs": [
-        "projection-survival",
-        "projection-descent",
-        "residue-rank-one"
-      ]
-    },
-    {
-      "id": "product-strip-coefficients",
-      "title": "Product coefficients from the moving factor",
-      "group": "Split products and continuation",
-      "needs": [
-        "split-active-factor",
-        "split-character"
-      ]
-    },
-    {
-      "id": "residue-rank-one",
-      "title": "A rank-one map between the residue summands",
-      "group": "Algebraic foundations",
-      "needs": []
-    },
-    {
-      "id": "torus-hull-relabel",
-      "title": "Relabel a finite twist supported on the torus",
-      "group": "Algebraic foundations",
-      "needs": [
-        "finite-twisted-homs"
+        "torus-nonzero",
+        "edge-replacement"
       ]
     }
   ]

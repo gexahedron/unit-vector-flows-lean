@@ -2,17 +2,18 @@
 
 **WARNING: everything below is written by a sloppy AI, we sincerely apologize for this.**
 
-Lean formalization of the proof in *S²-flows on bridgeless graphs*. The current v2
-manuscript uses the quantum algebra as the torus coefficient ring, a mirror
-functor on the critical torus, and three forward comparison caps on the trine. [Simplified paper (PDF)](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) ·
+Lean formalization of *S²-flows on bridgeless graphs*. Revision 11 uses
+weighted Floer complexes of pairs over F₂(t). An antipodal symmetry and a
+winding-parity count kill the four-generator vertex differential. Product
+strips and one cobordism per edge then give the graph intersection.
+[Paper (PDF)](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) ·
 [LaTeX source](paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex) ·
 [First version](paper/v1_main/s2_flows_bridgeless_graphs.pdf).
 
-**The unconditional Lean proof of `JainFirst.JainFirstConjecture` remains open.**
-The simplified formalization proves that the original graph theorem follows from
-the geometric witnesses specified in `JainFirst.Simplified.WitnessConstruction`.
-The [remaining plan](leftover_plan.md) and [interactive blueprint](blueprint/index.html)
-identify the outstanding constructions.
+**The unconditional Lean proof of Jain’s first conjecture remains open.**
+The pairwise endpoint proves the graph theorem from the geometric construction
+in `JainFirst.Pairwise.WitnessConstruction`. [Lean endpoint](JainFirst/Pairwise.lean) ·
+[Remaining constructions](leftover_plan.md) · [Interactive blueprint](blueprint/index.html).
 
 ## Target
 
@@ -21,52 +22,60 @@ bridgeless multigraph, with outgoing sum minus incoming sum zero at every vertex
 The statement includes loops, parallel edges, isolated vertices, empty graphs and
 disconnected graphs. [Graph statement](JainFirst/Graph.lean) · [Cubic reduction](JainFirst/Reduction.lean).
 
-## The simplified proof in Lean
+## The pairwise proof in Lean
 
-| Manuscript step | What Lean supplies |
+| Manuscript step | Checked result and geometric inputs |
 | --- | --- |
-| §3.1 | A nonzero endomorphism idempotent survives each regular Laurent reduction. Vanishing of a mixed corner descends, while a rank-one map detects it at the residue field. [Laurent corner theorem](JainFirst/LaurentProjectionTheorem.lean) · [Residue calculation](JainFirst/LaurentResidueCorner.lean) |
-| §3.2, closed–open | The subset-indexed differential vanishes over the quantum algebra A, and its homology has one basis vector per subset. Multiplicativity and the pole counts give F(a) = a·F(1). A nonzero residue coordinate of the unit proves injectivity of the actual marked map. [Finite torus counts](JainFirst/PaperFaithful/FiniteTorusCounts.lean) |
-| §3.2, generation and comparison | Smith’s finite-quotient transfer gives retracts of torus twists. The one-object comparison preserves composition, so the Laurent corner gives a nonzero morphism between the graph branes. [Smith transfer](JainFirst/PaperFaithful/FiniteSmithGeneration.lean) · [Retract comparison](JainFirst/TorusLaurentComparison.lean) |
-| §§4.1–4.2 | The first positive unary fibre has one point per disc type and the middle fibre has two. Their weighted sums vanish. The three forward-cap identities give three cycles, and a linear functional detects an even cycle for any fourth differential column. [Relative classes](JainFirst/TrineSphereRestriction.lean) · [Selected forward caps](JainFirst/Unconditional/PSS/SelectedForwardCaps.lean) |
-| §5 | The polynomial circulation gives graph weights over the single field F₂(θ). The native geometry uses the revision’s finite-extension alternative. Both constructions handle loops and parallel edges. [Polynomial graph construction](JainFirst/GraphPolynomialFlow.lean) · [Native square weights](JainFirst/SquareGraphWeights.lean) |
+| §§2, 6 | A bridgeless graph supplies a conserved, nowhere-zero circulation over F₂(t). Cubic reduction and sphere intersection recover the original multigraph statement. [Polynomial flow](JainFirst/GraphPolynomialFlow.lean) · [Sphere constraints](JainFirst/SphereIntersection.lean) |
+| §§3–5 | Cap changes cancel algebraically, and a free involution cancels torus discs within each winding-parity class. The native cap and disc-count identifications remain open. [Cap weights](JainFirst/Pairwise/CappedWeightCancellation.lean) · [Torus involution](JainFirst/Pairwise/TorusInvolutionCancellation.lean) |
+| §5 | The trine chart gives unit vectors summing to zero. Three scalar strip barriers apply once the native strip or adjoint equation and its end conditions are identified. [Explicit coordinates](JainFirst/Pairwise/ExplicitTrineChart.lean) · [Scalar barriers](JainFirst/Pairwise/ScalarBarrierApplication.lean) |
+| §§5–6 | Two continuation columns and two entries of the winding-parity count force the vertex matrix to vanish. The one-active-factor theorem then kills the product matrix on the actual chord cochains. [Vertex counts](JainFirst/Pairwise/VertexCounts.lean) · [Native product counts](JainFirst/Unconditional/PSS/NarySplitCount.lean) |
+| §§3–4, 6 | The two-block algebra transports acyclicity in either ordering of the ends. Given the geometric chain maps and homotopy, induction replaces every edge and yields a graph flow. [Edge comparison](JainFirst/Pairwise/EdgeReplacement.lean) · [Graph assembly](JainFirst/Pairwise.lean) |
 
-The remaining witnesses include realizing the incidence fibres and three cap
-identities on the native graph data, identifying split product counts, and
-constructing the marked torus and Smith comparisons. The one-object functor
-also needs the relabelling of its finite twists and their composition-preserving
-matrix totalizations. [Remaining constructions](leftover_plan.md).
+Recent native results include Fredholmness and neck identifications for selected
+cap operators, residual regularity for the selected polygon family, even
+degrees on the selected antidiagonal self-pair, and the disjointness
+implication on the selected graph data. The ordinary mixed-pair compactifications
+and the cylindrical edge comparison are still required. [Native cap operators](JainFirst/Unconditional/Polygon/Caps/SelectedCapFredholm.lean) ·
+[Selected regularity](JainFirst/Unconditional/Polygon/Regular/Node.lean) ·
+[Edge degree](JainFirst/Unconditional/Polygon/Spec/EdgeDegree/SelectedEdgeDegree.lean) ·
+[Selected intersection](JainFirst/Unconditional/Final/SelectedIntersection.lean).
+
+## Earlier torus-generation proof
+
+Revision 6 gives a more general intersection theorem through finite jets,
+torus generation and matrix comparison. Its conditional Lean endpoint is
+`JainFirst.Simplified.jainFirstConjecture_of_witnesses`. [Revision 6 paper](paper/v2_simplified_main/torus_generation_route.pdf) ·
+[Finite-jet supplement](paper/v2_simplified_main/finite_jet_generation.pdf) ·
+[Revision 6 blueprint and proof status](blueprint/torus_generation.html).
 
 ## Lean setup and checks
 
-Install [elan](https://github.com/leanprover/elan) and work from the repository
-root. The toolchain selects Lean 4.36.0, and the Lake manifest pins Mathlib and
-Tau Ceti. The focused v2 checks are
+Install [elan](https://github.com/leanprover/elan) and work from the repository root.
+The toolchain selects Lean 4.36.0, and the Lake manifest pins Mathlib and Tau Ceti.
+The 80 focused axiom checks cover the graph implication, the pairwise calculation,
+its graph inputs, and the imported degree and frame results.
 
 ```sh
 lake exe cache get
-lake --wfail build +JainFirst.Simplified:olean
-lake env lean -j 1 -M4096 -DwarningAsError=true JainFirst/SimplifiedAudit.lean
+lake --wfail build +JainFirst.Pairwise:olean
+lake env lean -j 1 -M4096 -DwarningAsError=true JainFirst/PairwiseAudit.lean
 ```
 
-For the public aggregate and its broader audit, run
+The previous proof has a separate focused audit. The public aggregate includes
+both endpoints.
 
 ```sh
 lake --wfail build
 lake env lean -j 1 -M4096 -DwarningAsError=true JainFirst/Audit.lean
+lake env lean -j 1 -M4096 -DwarningAsError=true JainFirst/SimplifiedAudit.lean
 ```
-
-Full current-source verification of the aggregate and its separately checked
-leaves is tracked in [Gate 0](leftover_plan.md#gate-0-verify-the-conditional-theorem).
-The focused audit checks the exact conditional statement and 87 declarations against
-the standard axiom baseline of `propext`, `Classical.choice` and `Quot.sound`.
-[Focused audit](JainFirst/SimplifiedAudit.lean).
 
 ## Blueprint
 
-The self-contained diagram has 221 milestones and 426 arrows. Open it locally
-or serve it with its linked Lean sources. [Interactive diagram](blueprint/index.html) ·
-[Rebuild and reference checks](blueprint/README.md).
+The diagram has 196 milestones and 373 dependency arrows. Clicking a milestone
+shows its statement, proof status and sources.
+[Interactive diagram](blueprint/index.html) · [Reference checks](blueprint/README.md).
 
 ```sh
 python3 blueprint/build.py
@@ -74,12 +83,11 @@ python3 blueprint/serve.py
 ```
 
 The local address is `http://127.0.0.1:8765/blueprint/index.html`.
-The builder checks the frozen graph, manuscript fingerprints and citation coverage.
 
 ## Attribution
 
-Tau Ceti supplies symplectic and matrix-factorization infrastructure. The graph
-reduction and circulation construction follow CDCLean in this project's graph
-and coefficient types. The manuscript and blueprint give the mathematical
-references for each proof step. [Tau Ceti](https://github.com/TauCetiProject/TauCeti) ·
-[CDCLean](https://github.com/openai/cdc-lean) · [Smith’s paper](https://doi.org/10.3842/SIGMA.2026.013).
+The project uses Tau Ceti’s symplectic geometry and degree theory. Its cubic
+reduction and circulation construction follow CDCLean in this project’s graph
+and coefficient types. Biran and Cornea provide the cylindrical strip
+construction used for edge replacement. [Tau Ceti](https://github.com/TauCetiProject/TauCeti) ·
+[CDCLean](https://github.com/openai/cdc-lean) · [Lagrangian cobordism I, §4.4](https://dms.umontreal.ca/~cornea/lcob1-JAMS.pdf#page=18).

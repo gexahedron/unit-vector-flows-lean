@@ -61,7 +61,7 @@ theorem jacobian_maximalIdeal [CharP K 2] (roots : ι → Kˣ) {q : ι → K}
       rw [Ideal.mk_ker]
       exact laurentCriticalIdeal_le_criticalPointIdeal roots hroot))).symm
 
-private theorem span_range_pow_succ_eq_bot {A : Type*} [CommRing A] [Fintype ι]
+theorem span_range_pow_succ_eq_bot {A : Type*} [CommRing A] [Fintype ι]
     (f : ι → A) (hf : ∀ i, f i ^ 2 = 0) :
     Ideal.span (Set.range f) ^ (Fintype.card ι + 1) = ⊥ := by
   classical

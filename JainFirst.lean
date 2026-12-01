@@ -1782,6 +1782,7 @@ public import JainFirst.PSSComparison
 public import JainFirst.PSSFreeCoefficients
 public import JainFirst.PSSMaslovCover
 public import JainFirst.PSSPeriodicComparison
+public import JainFirst.Pairwise
 public import JainFirst.PaperFaithful.CO.Comparison
 public import JainFirst.PaperFaithful.CO.Complexes
 public import JainFirst.PaperFaithful.CO.Counted

@@ -144,7 +144,6 @@ def write_page(template, data, svg):
     payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     page = template.replace("/*BLUEPRINT_DATA*/", payload)
     page = page.replace("<!--BLUEPRINT_DAG-->", svg)
-    page = page.replace("<!--VIEW_TITLE-->", "simplified proof blueprint")
     (HERE / "index.html").write_text(page)
     (HERE / "dependency_graph.svg").write_text(svg)
 

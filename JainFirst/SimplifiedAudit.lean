@@ -1,29 +1,12 @@
 module
 
 public import JainFirst.Simplified
-import JainFirst.Unconditional.PSS.NarySplitCount
 import JainFirst.SmallHamiltonianSupport
-import JainFirst.PaperFaithful.Pearl2.TrineOrdinaryProductFirstCount
-import JainFirst.PaperFaithful.Pearl2.MiddleUnaryAssembly
 
 /-! # Exact conditional target and axiom audit for the simplified proof -/
 
 example : JainFirst.Simplified.WitnessConstruction → JainFirst.JainFirstConjecture :=
   JainFirst.Simplified.jainFirstConjecture_of_witnesses
-
-section Detector
-
-open JainFirst.Unconditional.PSS
-
--- The top chord can hit the index-two chord. The remaining even chord survives.
-private noncomputable def topToTwo : Module.End (ZMod 2) (Fin 4 →₀ ZMod 2) :=
-  Finsupp.linearCombination (ZMod 2) (fun j : Fin 4 => if j = 3 then trineChord 2 else 0)
-
-example : topToTwo (trineChord 0) = 0 ∧ topToTwo (trineChord 1) = 0 ∧
-    topToTwo (trineChord 2) = 0 ∧ topToTwo (trineChord 3) = trineChord 2 := by
-  simp [topToTwo, trineChord, Finsupp.linearCombination_single]
-
-end Detector
 
 /-- info: 'JainFirst.Floer.j0R5_finite_triangleProduct_classEvaluationFiber' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -97,10 +80,6 @@ end Detector
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.jainFirst_of_small
 
-/-- info: 'JainFirst.Unconditional.PSS.sum_isolatedStrip_eq_sum_activeFactors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.PSS.sum_isolatedStrip_eq_sum_activeFactors
-
 /-- info: 'JainFirst.Simplified.intersection_of_witnessesAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Simplified.intersection_of_witnessesAt
@@ -116,54 +95,6 @@ end Detector
 /-- info: 'SmallHamiltonianSupport.degree_support' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SmallHamiltonianSupport.degree_support
-
-/-- info: 'PrimitiveUnitInjectivity.scalar_leftInverse' does not depend on any axioms -/
-#guard_msgs (whitespace := lax) in
-#print axioms PrimitiveUnitInjectivity.scalar_leftInverse
-
-/-- info: 'PrimitiveUnitInjectivity.scalar_injective' does not depend on any axioms -/
-#guard_msgs (whitespace := lax) in
-#print axioms PrimitiveUnitInjectivity.scalar_injective
-
-/-- info: 'PrimitiveUnitInjectivity.functional_of_unit_coord' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms PrimitiveUnitInjectivity.functional_of_unit_coord
-
-/-- info: 'PrimitiveUnitInjectivity.functional_of_nonzero_residue' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms PrimitiveUnitInjectivity.functional_of_nonzero_residue
-
-/-- info: 'PrimitiveUnitInjectivity.scalar_injective_of_nonzero_residue' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms PrimitiveUnitInjectivity.scalar_injective_of_nonzero_residue
-
-/-- info: 'NilpotentTorusCoefficients.perturbation_square' depends on axioms: [propext] -/
-#guard_msgs (whitespace := lax) in
-#print axioms NilpotentTorusCoefficients.perturbation_square
-
-/-- info: 'NilpotentTorusCoefficients.perturbation_mul_inverse' depends on axioms: [propext] -/
-#guard_msgs (whitespace := lax) in
-#print axioms NilpotentTorusCoefficients.perturbation_mul_inverse
-
-/-- info: 'NilpotentTorusCoefficients.monodromy_inverse' depends on axioms: [propext] -/
-#guard_msgs (whitespace := lax) in
-#print axioms NilpotentTorusCoefficients.monodromy_inverse
-
-/-- info: 'NilpotentTorusCoefficients.hemisphere_sum_zero' depends on axioms: [propext] -/
-#guard_msgs (whitespace := lax) in
-#print axioms NilpotentTorusCoefficients.hemisphere_sum_zero
-
-/-- info: 'MatrixDerivativeHomotopy.map_mul_leibniz' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms MatrixDerivativeHomotopy.map_mul_leibniz
-
-/-- info: 'MatrixDerivativeHomotopy.map_scalar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms MatrixDerivativeHomotopy.map_scalar
-
-/-- info: 'MatrixDerivativeHomotopy.derivative_nullhomotopy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms MatrixDerivativeHomotopy.derivative_nullhomotopy
 
 /-- info: 'PolynomialCirculation.coeff_encoded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -201,110 +132,6 @@ end Detector
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.trine_relative_ext
 
-/-- info: 'JainFirst.Floer.zeroDifferentialCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Floer.zeroDifferentialCoordinates
-
-/-- info: 'JainFirst.Floer.splitTorusCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Floer.splitTorusCoordinates
-
-/-- info: 'JainFirst.PaperFaithful.finiteQuotient_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.PaperFaithful.finiteQuotient_coordinate
-
-/-- info: 'JainFirst.PaperFaithful.finiteSplitDifferential_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.PaperFaithful.finiteSplitDifferential_zero
-
-/-- info: 'JainFirst.PaperFaithful.CO.groundClosedOpenZero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.PaperFaithful.CO.groundClosedOpenZero
-
-/-- info: 'JainFirst.PaperFaithful.finiteCO_scalar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.PaperFaithful.finiteCO_scalar
-
-/-- info: 'JainFirst.PaperFaithful.finite_hemisphere_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.PaperFaithful.finite_hemisphere_zero
-
-/-- info: 'JainFirst.PaperFaithful.finiteGraphCOZero_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.PaperFaithful.finiteGraphCOZero_injective
-
-/-- info: 'JainFirst.PaperFaithful.splitGenerates_of_finiteSmith' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.PaperFaithful.splitGenerates_of_finiteSmith
-
-/-- info: 'JainFirst.AInfinityCategory.OneSidedTwistedComplex.mapHomCohomology_bijective_of_builtFrom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.AInfinityCategory.OneSidedTwistedComplex.mapHomCohomology_bijective_of_builtFrom
-
-/-- info: 'JainFirst.PaperFaithful.Pearl2.Incidence.ordinaryProductFirstIncidence_eventually_card_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.PaperFaithful.Pearl2.Incidence.ordinaryProductFirstIncidence_eventually_card_one
-
-/-- info: 'JainFirst.PaperFaithful.Pearl2.MiddleUnary.middleBoundary_phases' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.PaperFaithful.Pearl2.MiddleUnary.middleBoundary_phases
-
-/-- info: 'JainFirst.PaperFaithful.Pearl2.MiddleUnary.middleNormalJacobian_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.PaperFaithful.Pearl2.MiddleUnary.middleNormalJacobian_ne_zero
-
-/-- info: 'JainFirst.PaperFaithful.Pearl2.MiddleUnary.middleAssembly_class_parity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.PaperFaithful.Pearl2.MiddleUnary.middleAssembly_class_parity
-
-/-- info: 'JainFirst.Unconditional.PSS.SelectedUnaryFibres.firstCount_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.PSS.SelectedUnaryFibres.firstCount_zero
-
-/-- info: 'JainFirst.Unconditional.PSS.SelectedUnaryFibres.middleCount_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.PSS.SelectedUnaryFibres.middleCount_zero
-
-/-- info: 'JainFirst.Unconditional.PSS.SelectedForwardCaps.threeCycles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.PSS.SelectedForwardCaps.threeCycles
-
-/-- info: 'JainFirst.Unconditional.PSS.evenDetector_of_threeCycles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.PSS.evenDetector_of_threeCycles
-
-/-- info: 'JainFirst.Unconditional.PSS.homComplex_homology_zero_nontrivial_of_split_on_support' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.PSS.homComplex_homology_zero_nontrivial_of_split_on_support
-
-/-- info: 'JainFirst.Simplified.evenSelfClasses_of_forwardSplitModels' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Simplified.evenSelfClasses_of_forwardSplitModels
-
-/-- info: 'JainFirst.EquatorJacobian.parameterIdeal_prime' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.EquatorJacobian.parameterIdeal_prime
-
-/-- info: 'JainFirst.EquatorJacobian.criticalParameter_notMem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.EquatorJacobian.criticalParameter_notMem
-
-/-- info: 'JainFirst.EquatorJacobian.quotientParameter_regular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.EquatorJacobian.quotientParameter_regular
-
-/-- info: 'JainFirst.EquatorJacobian.parameterIdeal_univ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.EquatorJacobian.parameterIdeal_univ
-
-/-- info: 'JainFirst.EquatorJacobian.residueEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.EquatorJacobian.residueEquiv
-
-/-- info: 'JainFirst.EquatorJacobian.square_mul_partial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.EquatorJacobian.square_mul_partial
-
 /-- info: 'JainFirst.LaurentCorners.differential_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.LaurentCorners.differential_mul
@@ -321,10 +148,6 @@ end Detector
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.LaurentCorners.projection_map
 
-/-- info: 'JainFirst.LaurentCorners.projection_survives' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.LaurentCorners.projection_survives
-
 /-- info: 'JainFirst.LaurentCorners.vanishingCorner_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.LaurentCorners.vanishingCorner_map
@@ -332,18 +155,6 @@ end Detector
 /-- info: 'JainFirst.LaurentCorners.residueCorner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.LaurentCorners.residueCorner
-
-/-- info: 'JainFirst.LaurentCorners.cornerTower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.LaurentCorners.cornerTower
-
-/-- info: 'JainFirst.LaurentCorners.parameterHomotopy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.LaurentCorners.parameterHomotopy
-
-/-- info: 'JainFirst.LaurentCorners.laurentCorner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.LaurentCorners.laurentCorner
 
 /-- info: 'JainFirst.retract_projection_idempotent' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -357,17 +168,117 @@ end Detector
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.AInfinityCategory.nontrivial_of_retract_corner
 
-/-- info: 'JainFirst.FiniteMatrixPresentation.exists_corner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'JainFirst.Unconditional.PSS.minimalDisc_bit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms JainFirst.FiniteMatrixPresentation.exists_corner
+#print axioms JainFirst.Unconditional.PSS.minimalDisc_bit
 
-/-- info: 'JainFirst.PairHomComparison.pull_corner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'FiniteJetIdealCertificate.span_coefficients_le_of_square_relations' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms JainFirst.PairHomComparison.pull_corner
+#print axioms FiniteJetIdealCertificate.span_coefficients_le_of_square_relations
 
-/-- info: 'JainFirst.mixed_of_laurent_retracts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'TopProductJet.prod_eq_of_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms JainFirst.mixed_of_laurent_retracts
+#print axioms TopProductJet.prod_eq_of_nilpotent
+
+/-- info: 'JainFirst.PaperFaithful.ClosedOpenJet.variables_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.PaperFaithful.ClosedOpenJet.variables_pow
+
+/-- info: 'JainFirst.PaperFaithful.sourceClosedOpenJet_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.PaperFaithful.sourceClosedOpenJet_injective
+
+/-- info: 'JainFirst.PaperFaithful.splitGenerates_of_countedGeneration' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.PaperFaithful.splitGenerates_of_countedGeneration
+
+/-- info: 'JainFirst.LaurentCorners.formalCorner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.LaurentCorners.formalCorner
+
+/-- info: 'FiniteContractionCorrection.corrected_contraction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FiniteContractionCorrection.corrected_contraction
+
+/-- info: 'JainFirst.FiniteMatrixPresentation.exists_corner_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.FiniteMatrixPresentation.exists_corner_of
+
+/-- info: 'SeveralInfinitesimals.pathWeight_xor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SeveralInfinitesimals.pathWeight_xor
+
+/-- info: 'SeveralInfinitesimals.pathWeight_square' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SeveralInfinitesimals.pathWeight_square
+
+/-- info: 'SeveralInfinitesimals.commute_of_square_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SeveralInfinitesimals.commute_of_square_zero
+
+/-- info: 'SeveralRaisingOperators.eq_zero_of_comp_eq_zero_of_leftInverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SeveralRaisingOperators.eq_zero_of_comp_eq_zero_of_leftInverse
+
+/-- info: 'SeveralRaisingOperators.exists_predecessor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SeveralRaisingOperators.exists_predecessor
+
+/-- info: 'SeveralRaisingOperators.eq_zero_of_product_raising' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SeveralRaisingOperators.eq_zero_of_product_raising
+
+/-- info: 'JainFirst.Unconditional.PSS.ProductInfinitesimalStrips.differential_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.PSS.ProductInfinitesimalStrips.differential_zero
+
+/-- info: 'JainFirst.Simplified.evenSelfClasses_of_productSelfModels' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Simplified.evenSelfClasses_of_productSelfModels
+
+/-- info: 'IteratedDualNumbers.unit_of_constant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms IteratedDualNumbers.unit_of_constant
+
+/-- info: 'IteratedDualNumbers.eq_zero_of_partials_mul' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms IteratedDualNumbers.eq_zero_of_partials_mul
+
+/-- info: 'FiniteJetIdealCertificate.coefficients_are_potential_multiples' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms FiniteJetIdealCertificate.coefficients_are_potential_multiples
+
+/-- info: 'LocalMatrixSurvival.closed_unit_inverse' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LocalMatrixSurvival.closed_unit_inverse
+
+/-- info: 'LocalMatrixSurvival.projection_boundary_of_unit_complement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LocalMatrixSurvival.projection_boundary_of_unit_complement
+
+/-- info: 'LocalMatrixSurvival.projection_survives_residue' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LocalMatrixSurvival.projection_survives_residue
+
+/-- info: 'JainFirst.LaurentCorners.projection_survives_constantCoeff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.LaurentCorners.projection_survives_constantCoeff
+
+/-- info: 'JainFirst.LaurentCorners.vanishingCorner_constantCoeff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.LaurentCorners.vanishingCorner_constantCoeff
+
+/-- info: 'JainFirst.DirectTwistMatrices.bijective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.DirectTwistMatrices.bijective
+
+/-- info: 'JainFirst.DirectTwistMatrices.presentation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.DirectTwistMatrices.presentation
+
+/-- info: 'JainFirst.mixed_of_direct_formal_retracts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.mixed_of_direct_formal_retracts
 
 /-- info: 'JainFirst.Simplified.jainFirstConjecture_of_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

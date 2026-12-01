@@ -15,7 +15,7 @@ import all JainFirst.TwistedTransportCategory
 import all JainFirst.TwistedComplexShifts
 import all JainFirst.ParityAInfinityFunctor
 
-/-! # Generation from the finite-coefficient Smith transfer and counted Cardy identity -/
+/-! # Split-generation from a counted source injection and the Cardy identity -/
 
 public noncomputable section
 
@@ -45,9 +45,9 @@ variable {E H M O : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {V : Type} [AddCommGroup V] [Module k V]
   (finiteCO : (A →₀ k) →ₗ[k] V)
 
-/-- The source marked, annular and unit data, with Smith's transfer for
-the actual finite quantum coefficient count. -/
-def FiniteSmithGeneration : Prop :=
+/-- Marked, annular and unit comparisons for a specified test of the literal source closed–open map. -/
+def CountedGeneration
+    (test : ((A →₀ k) →ₗ[k] (CO.restrictedComplex D C T).homology 0) → Prop) : Prop :=
   ∃ (P : CO.DiscChoices D) (fCO : CO.IncidenceFinite D P incidence)
     (hpar : CO.CountParity D P incidence fCO w)
     (hb : ∀ X, CO.ClosedOpenBoundary D P incidence fCO w C X)
@@ -60,7 +60,7 @@ def FiniteSmithGeneration : Prop :=
     (quantumPairing : (A →₀ k) ≃ₗ[k] Module.Dual k (A →₀ k))
     (hochPairing : (CO.restrictedComplex D C T).homology 0 →ₗ[k]
       Module.Dual k (CO.countedChainHomology D C T hsq)),
-    CO.SmithCTransfer finiteCO (CO.closedOpen D P incidence fCO w hpar C T (hb T)) ∧
+    test (CO.closedOpen D P incidence fCO w hpar C T (hb T)) ∧
     Set.InjOn hochPairing
       (Set.range (CO.closedOpen D P incidence fCO w hpar C T (hb T))) ∧
     (∀ q z,
@@ -83,15 +83,20 @@ def FiniteSmithGeneration : Prop :=
       (∀ X Y, HEq (pback.component.first X Y) (HomotopyUnitExtension.projectHom C
         (CO.sourceCountedUnits D P incidence a0 fCO w hpar C hb κL κR hu) X Y))
 
-/-- Finite-coefficient injectivity gives split-generation of the source torus. -/
-theorem splitGenerates_of_finiteSmith (hinj : Function.Injective finiteCO)
-    (h : FiniteSmithGeneration D incidence a0 w C T finiteCO) :
+/-- The older finite-coefficient comparison is one possible source injectivity test. -/
+abbrev FiniteSmithGeneration : Prop :=
+  CountedGeneration D incidence a0 w C T (CO.SmithCTransfer finiteCO)
+
+/-- The native Cardy and unit data turn injectivity of the tested map into split-generation. -/
+theorem splitGenerates_of_countedGeneration
+    (test : ((A →₀ k) →ₗ[k] (CO.restrictedComplex D C T).homology 0) → Prop)
+    (hinj : ∀ f, test f → Function.Injective f)
+    (h : CountedGeneration D incidence a0 w C T test) :
     ∃ U : (twistedCategory C).CohomologicalUnits, TorusSplitGenerates C U T := by
   obtain ⟨P, fCO, hpar, hb, κL, κR, hu, POC, opposite, fOC, hsq, hbOC,
-    quantumPairing, hochPairing, hsmith, hpair, hadj, annulus, hcardy,
+    quantumPairing, hochPairing, htest, hpair, hadj, annulus, hcardy,
     Cp, Up, hdp, hop, pback, hpobj, hpfirst⟩ := h
-  have hco := CO.injective_of_smithCTransfer finiteCO
-    (CO.closedOpen D P incidence fCO w hpar C T (hb T)) hsmith hinj
+  have hco := hinj _ htest
   let U := CO.sourceCountedUnits D P incidence a0 fCO w hpar C hb κL κR hu
   let UT := CO.unitPairTwistedUnits C U Cp Up hdp hop
   let (X : O) : Module.Finite k
@@ -105,5 +110,12 @@ theorem splitGenerates_of_finiteSmith (hinj : Function.Injective finiteCO)
       (fun X ↦ CO.countedUnits_normalization D P incidence a0 fCO w hpar C hb κL κR hu X)
       hcardy
   exact ⟨UT, hgen⟩
+
+/-- Finite-coefficient injectivity gives split-generation via Smith's transfer. -/
+theorem splitGenerates_of_finiteSmith (hinj : Function.Injective finiteCO)
+    (h : FiniteSmithGeneration D incidence a0 w C T finiteCO) :
+    ∃ U : (twistedCategory C).CohomologicalUnits, TorusSplitGenerates C U T :=
+  splitGenerates_of_countedGeneration D incidence a0 w C T _ (fun co hco =>
+    CO.injective_of_smithCTransfer finiteCO co hco hinj) h
 
 end JainFirst.PaperFaithful

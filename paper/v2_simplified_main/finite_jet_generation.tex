@@ -1,0 +1,428 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\CO}{\operatorname{CO}}
+\newcommand{\HH}{\operatorname{HH}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\m}{\mathfrak m}
+\title{Torus generation from finite closed--open jets}
+\author{A proposed simplification, with explicit native-model obligations}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a product of two-spheres in characteristic two, the injectivity step
+in torus generation can be reduced to the nullary and unary closed--open
+counts, binary commutation on degree-one torus classes, and finite
+$A_\infty$ algebra. The auxiliary algebra is the square-zero algebra
+$K[t_1,\ldots,t_n]/(t_i^2)$, together with separate one-variable
+quadratic probes. The curvature error in unnormalized Hochschild
+evaluation is retained and then eliminated by an elementary
+iterated-dual-number induction. No geometric
+universal local system, Smith comparison, Hochschild normalization or comparison quasi-isomorphism,
+Jacobian-ring computation, isolated-critical-point theorem, or smoothness
+theorem is needed for this step. The usual closed--open product law and
+unit-hitting generation machinery are retained. The result below is a
+proof-level reduction: the native Floer model, its filtered transfer, and
+its low-order geometric counts remain explicit formalization obligations.
+\end{abstract}
+
+\section{The algebraic statement}
+
+Let $K$ be a field of characteristic two and let
+$E=\Lambda_K\langle e_1,\ldots,e_n\rangle$. Assume that
+$\A=(E,\mu)$ is minimal, uncurved and strictly unital, and is a
+strong superfiltered deformation of the exterior algebra: $\mu^r$
+has exterior filtration degree $2-r$, and its leading operations are
+the exterior product for $r=2$ and zero otherwise. The remaining
+terms lower exterior degree by at least two. Also assume
+\begin{equation}\label{eq:binary}
+ \mu^2(e_i,e_j)+\mu^2(e_j,e_i)=0 \qquad(1\leq i,j\leq n).
+\end{equation}
+This binary commutation is a separate hypothesis.
+
+Put $Q=K[\varepsilon_1,\ldots,\varepsilon_n]/(\varepsilon_i^2)$,
+and suppose $c:Q\to\HH^*(\A)$ is a unital $K$-algebra map.
+Choose even Hochschild cocycles $\xi_i$ representing
+$c(\varepsilon_i)$, with $\xi_i^0=0$. These are ordinary full
+Hochschild cochains; no normalization is assumed.
+For commuting nilpotent variables and $v=\sum_jt_je_j$, suppose
+their insertions are scalar, with
+\begin{equation}\label{eq:scalar-jets}
+ \operatorname{ev}_v(\xi_i)=\sum_{r\geq0}\xi_i^r(v,\ldots,v)
+ =y_i1,\qquad
+ y_i=\sum_jM_{ij}t_j+O((t)^2),\qquad\det M\ne0.
+\end{equation}
+Only the finitely many insertion coefficients used below are needed.
+The geometric application supplies the same scalar filtration bound
+in every arity, without calculating the higher counts.
+
+\begin{theorem}[Finite-jet injectivity without normalization]
+\label{thm:finite-jet}
+Under these hypotheses, $c$ is injective.
+\end{theorem}
+
+The proof uses the existing square-zero algebra
+\[
+ S=K[t_1,\ldots,t_n]/(t_i^2)
+\]
+and $n$ separate one-variable calculations through quadratic order.
+No multivariable cube algebra, normalized-Hochschild comparison,
+or explicit potential is required.
+
+\subsection{Finite insertion and its curvature error}
+
+Over any of the nilpotent coefficient rings used below, insert $v$
+before, between and after the displayed inputs of each operation,
+writing the resulting operations as $\mu_v^r$. All sums are finite.
+Filtration and parity make the curvature scalar:
+\[
+ \mu_v^0=P1,\qquad P\in(t)^2.
+\]
+Indeed its output has exterior degree at most two, and its leading
+degree-two part is $v\wedge v=0$; minimality removes the constant
+and linear terms. Set $d_v=\mu_v^1$ and $a*b=\mu_v^2(a,b)$.
+Strict unitality and the $A_\infty$ identities give
+\[
+ d_v^2=0,\qquad
+ d_v(a*b)=d_v(a)*b+a*d_v(b).
+\]
+The curvature terms in the first identity cancel in characteristic
+two; those in the second insert the strict unit into $\mu_v^3$.
+
+For an arbitrary full Hochschild cochain $\phi$, finite insertion gives
+\begin{align}
+ \operatorname{ev}_v(b\phi)
+ &=d_v\operatorname{ev}_v(\phi)+\phi_v^1(P1),
+ \label{eq:curved-evaluation}\\
+ \operatorname{ev}_v(\phi\smile\psi)
+ &=\mu_v^2(\operatorname{ev}_v\phi,
+                  \operatorname{ev}_v\psi).
+ \label{eq:eval-cup}
+\end{align}
+The error term in \eqref{eq:curved-evaluation} is retained throughout
+the coefficient calculation. After we prove $P=0$ over $S$, it
+vanishes for every cochain, including nullary square primitives.
+
+Put $g_j=d_ve_j$. Filtration makes $g_j$ scalar, while minimality
+and \eqref{eq:binary} give $g_j\in(t)^2$. For
+$I=\{i_1<\cdots<i_s\}$, let $w_I$ be the fixed left-nested
+$*$-product of the $e_{i_j}$, and put $w_\varnothing=1$.
+The leading term of $w_I$ is its exterior monomial. Thus the $w_I$
+form a basis, by a finite triangular inverse, and
+\begin{equation}\label{eq:koszul}
+ d_vw_I=\sum_{j\in I}g_jw_{I\setminus\{j\}}.
+\end{equation}
+This uses only the derivation identity and strict units; chain-level
+associativity of $*$ is unnecessary.
+
+\subsection{Square primitives and the quadratic calculation}
+
+Since $c(\varepsilon_i)^2=0$, choose a full Hochschild cochain
+$\psi_i$ with $b\psi_i=\xi_i\smile\xi_i$. A small unit calculation
+replaces normalization entirely. For any cochain $\phi$, minimality
+and strict unitality imply
+\[
+ (b\phi)^2(1,1)=\phi^1(1).
+\]
+The three binary terms sum to $\phi^1(1)$ in characteristic two;
+terms involving $\mu^1$ vanish, and every term involving
+$\mu^3$ has a unit input. Apply this first to the cocycle $\xi_i$,
+and then to $\psi_i$. Since $\xi_i^0=0$, the arity-two cup term
+at $(1,1)$ is $\mu^2(\xi_i^1(1),\xi_i^1(1))=0$. Hence
+\begin{equation}\label{eq:primitive-unit}
+ \xi_i^1(1)=0,\qquad\psi_i^1(1)=0.
+\end{equation}
+
+Write $z_i=\operatorname{ev}_v\psi_i$ and
+$u_i=(\psi_i)_v^1(1)$. Equation \eqref{eq:primitive-unit} says
+$u_i\in(t)(E\otimes B)$ in every coefficient ring $B$ under
+consideration. Equations \eqref{eq:curved-evaluation} and
+\eqref{eq:eval-cup} give
+\[
+ y_i^2 1=d_vz_i+Pu_i.
+\]
+Compare scalar coefficients in the basis $w_I$, using
+\eqref{eq:koszul}. There are a matrix $A=(a_{ij})$ and a vector
+$b=(b_i)$ with
+\begin{equation}\label{eq:relation-matrix}
+ y^2=Ag+Pb,\qquad b_i\in(t).
+\end{equation}
+The constant matrix $A_0=A(0)$ is independent of the chosen
+nilpotent variables: its entries are the coefficients of $w_{\{j\}}(0)$
+in the fixed vector $\psi_i^0$.
+
+For each $k$, perform a one-variable calculation with
+$v=ue_k$ over $K[u]/(u^3)$. Let $C_{jk}$ be the coefficient of
+$u^2$ in $d_{ue_k}e_j$. Here $g$ has no constant or linear term,
+and $Pb$ has order at least three. Comparing the coefficient of
+$u^2$ in \eqref{eq:relation-matrix} therefore gives
+\[
+ \sum_j(A_0)_{ij}C_{jk}=M_{ik}^2.
+\]
+These $n$ probes give
+\begin{equation}\label{eq:quadratic-matrix}
+ A_0C=M^{[2]},\qquad \det(M^{[2]})=(\det M)^2\ne0.
+\end{equation}
+Consequently $A_0$ is invertible. No cochain normalization has been
+used: the curvature error was killed only to quadratic order.
+
+\subsection{The square-zero algebra kills the curvature}
+
+Now perform the insertion over $S$. Its maximal ideal
+$\mathfrak n=(t_1,\ldots,t_n)$ satisfies $\mathfrak n^{n+1}=0$,
+and every element of $\mathfrak n$ has square zero. Thus $y_i^2=0$.
+The matrix $A$ has the same constant matrix $A_0$, so it is
+invertible over $S$. Equation \eqref{eq:relation-matrix} gives
+\begin{equation}\label{eq:gradient-divisibility}
+ g_i\in(P)\qquad\text{for all }i.
+\end{equation}
+
+In characteristic two the usual partial derivatives descend to
+$S$, because the ideal $(t_i^2)$ is stable under every partial.
+Finite insertion gives
+\[
+ g_i=\partial_iP.
+\]
+For a precise finite verification, form the scalar polynomial
+\[
+ \widetilde P\,1=\sum_{r=2}^{n+1}\mu^r(v,\ldots,v)
+ \quad\text{in }E\otimes_K K[t_1,\ldots,t_n].
+\]
+It reduces to $P$ over $S$. Differentiating a summand chooses one
+occurrence of $e_i$, so its derivative reduces to $d_ve_i$.
+Terms of degree larger than $n+1$ cannot contribute after reduction,
+and differentiation preserves the square ideal. This does not
+differentiate in the one-variable cube ring used in the probes.
+
+\begin{lemma}[Squarefree gradient divisibility]\label{lem:gradient}
+Let $p\in S$ have zero constant coefficient. If
+$\partial_i p\in(p)$ for every $i$, then $p=0$.
+\end{lemma}
+\begin{proof}
+Induct on $n$, using the iterated dual-number presentation.
+The case $n=0$ is the constant-coefficient assertion. Write
+$S=S'[\epsilon]/(\epsilon^2)$ and $p=a+\epsilon b$.
+Reducing the divisibility relations for the older partials modulo
+$\epsilon$ gives $\partial_j a\in(a)$. The augmentation of $a$
+is zero, so induction gives $a=0$. The newest relation says
+$b=pc$ for some $c\in S$, with $b$ included in the scalar
+summand. Taking scalar components now gives $b=0$.
+\end{proof}
+
+Apply the lemma to \eqref{eq:gradient-divisibility}. We obtain
+$P=0$ and hence $g_i=0$ for every $i$. Formula \eqref{eq:koszul}
+then makes the whole differential $d_v$ zero over $S$.
+Equation \eqref{eq:curved-evaluation} now shows that evaluation of
+\emph{every} full Hochschild cochain is a chain map to this zero
+differential complex. This proves the required detector directly,
+without a normalized-Hochschild quasi-isomorphism theorem.
+Moreover, \eqref{eq:eval-cup} holds for arbitrary full cochains by
+partitioning the inserted copies of $v$ among the two cochain blocks and
+the outer operation. With $P=d_v=0$, boundaries evaluate to zero and the
+cup identity descends to cohomology. The operation $\mu_v^2$ is now
+associative by the arity-three $A_\infty$ identity, and on scalar multiples
+of its strict unit it is ordinary scalar multiplication. We use unsuspended
+operations of degree $2-r$ and parity grading; every Koszul sign is $1$
+in the characteristic-two coefficient field.
+
+\subsection{The socle is detected}
+
+The quantum socle $s=\varepsilon_1\cdots\varepsilon_n$ satisfies
+\[
+ \operatorname{ev}_v(c(s))
+ =y_1\cdots y_n\,1
+ =\det(M)t_1\cdots t_n\,1\ne0.
+\]
+A term using a higher-order part of a $y_i$ has degree at least
+$n+1$ and vanishes in $S$. The remaining coefficient is the
+permanent of $M$, equal to its determinant in characteristic two.
+
+Every nonzero ideal of $Q$ contains the top squarefree monomial:
+choose an inclusion-minimal nonzero monomial in an element of
+the ideal and multiply by the complementary monomial. Applying
+this fact to $\ker c$ proves Theorem~\ref{thm:finite-jet}.
+
+\paragraph{Optional single-ring formulation.}
+The probes and the square-zero calculation can also be combined in
+$K[t_1,\ldots,t_n]/(t_i^2t_j: i,j)$, of dimension $2^n+n$.
+Its surviving monomials are the squarefree monomials and the pure
+squares. The separated proof above avoids constructing this extra
+ring and reuses the already implemented iterated dual numbers.
+
+
+\section{The native torus input}
+
+Take $T=(S^1)^n\subset(S^2)^n$, a background twist with sphere weights
+$q_i=\lambda_i^2\neq0$, and the critical rank-one local system with
+monodromies $\lambda_i$. The hemisphere count gives $m_0=0$. The direct local argument with
+several independent infinitesimal boundary transports gives zero unary
+differential on the $2^n$-generator perfect-Morse model; no Floer product
+comparison is needed. Let $e_i$ denote the degree-one class from the
+$i$th circle.
+
+The needed native construction consists of the following.
+\begin{enumerate}
+\item Construct a strictly unital strong superfiltered model of this
+torus algebra, together with the filtered comparison carrying the
+native closed--open cocycles to that model. A binary cohomology-ring
+isomorphism alone does not supply this construction.
+\item Use the usual unital closed--open product law
+$\CO:QH^*((S^2)^n)\to\HH^*(T)$, at least on the generator-square
+relations and their products. This law is retained geometric input.
+\item Calculate the following low-order terms in split perfect-Morse
+pearl data, and track their stated filtration bounds through the model
+comparison.
+\end{enumerate}
+
+\subsection{The two first-order counts, including the unit correction}
+
+For each factor choose a Morse minimum $r_j$ and maximum $p_j$, with
+$p_j\neq r_j$. We use cohomological Morse grading: boundary inputs lie
+on stable manifolds, while the boundary output lies on the unstable
+manifold of its critical point. Thus the unit output forces the point
+$r=(r_1,\ldots,r_n)$, and an $e_j$ input forces its $j$th coordinate to
+be $p_j$.
+These are protected split data for the indicated low-arity moduli spaces.
+The native construction must verify their regularity and extend them
+relatively to coherent perturbation data; the displayed incidence
+argument is not claimed for arbitrary perturbations of the Morse edges.
+In particular, the chosen edge fields along constant paths retain the
+critical points $r_j$.
+
+Let $x_i$ be represented by the chosen pole divisor in the $i$th sphere.
+This divisor is disjoint from $T$. The usual hemisphere count gives
+\begin{equation}\label{eq:native-jet}
+ \CO^0(x_i)=\lambda_i1,
+ \qquad \CO^1(x_i)(e_j)=\lambda_i\delta_{ij}1.
+\end{equation}
+Indeed, all zero-energy configurations are excluded by the interior
+pole constraint. For one degree-one boundary input and unit output,
+degree forces total Maslov index two. The interior-marked vertex must
+therefore be the unique nonconstant hemisphere vertex; other positive
+Maslov pearl components are excluded. Sphere bubbles contribute at least
+four to the Maslov index and are also excluded. It is nonconstant only in factor
+$i$. If $j\neq i$, the stationary $j$th coordinate cannot be both $r_j$
+and $p_j$. If $j=i$, the chosen hemisphere meets $p_i$ exactly once, and
+the marked-point evaluation has count one. Its weight is $\lambda_i$.
+The two Morse legs are constant at their critical points. No off-path
+stable constant subtree remains when the sole interior mark lies on
+this hemisphere and there are only two boundary ends. The selected
+hemisphere fibre is regular and compact; marked-point collisions are
+excluded by $p_i\neq r_i$ and by the pole lying off $T$.
+
+It is essential to subtract the \emph{actual} native unit cocycle rather
+than assume that a merely cohomologically unital model has a bare
+length-zero Hochschild unit. The required unit counts are
+\begin{equation}\label{eq:unit-jet}
+ \CO^0(1)=1,
+ \qquad \CO^1(1)(e_j)=0.
+\end{equation}
+Positive Maslov index would give negative output degree in either
+calculation. The first count is the single constant disc at $r$.
+For the second, a constant disc would have to meet both $p_j$ and $r_j$
+in its $j$th coordinate, which is impossible. Constant trees do not
+change this conclusion. A constant leaf carrying the interior mark and
+one boundary node is stable and may attach to a trivalent constant
+vertex. Nevertheless, along the unique path from the unit output to
+the boundary input, the output fixes the value $r$; constant vertices
+and finite Morse segments through the critical point $r$ preserve it.
+The input still cannot meet $p_j$. Unmarked bivalent ghosts collapse.
+For the pole calculation, if the sole nonconstant interior-marked
+hemisphere lay off this input--output path, the same argument would
+exclude the configuration. The surviving configuration is the
+hemisphere on that path counted in \eqref{eq:native-jet}.
+
+Set
+\[
+ \xi_i=\CO(x_i)-\lambda_i\CO(1).
+\]
+Before any strengthening of the model, \eqref{eq:native-jet} and
+\eqref{eq:unit-jet} give
+\[
+ \xi_i^0=0,
+ \qquad \xi_i^1(e_j)=\lambda_i\delta_{ij}1.
+\]
+The product law identifies its class with $\CO(\varepsilon_i)$, where
+$\varepsilon_i=x_i-\lambda_i$; in particular this class squares to zero.
+
+\subsection{Why only the first jet has to be counted}
+
+On $k$ degree-one inputs, a contribution to $\CO^k(x_i)$ has exterior
+output degree $2-\mu$. The pole constraint excludes $\mu=0$, so only
+$\mu=2$ can contribute and its output is scalar. On the same inputs,
+a contribution to $\CO^k(1)$ has degree $-\mu$, so again every
+contribution is scalar. These are filtration statements for all arities;
+they require no count of the higher components themselves.
+
+Filtered transfer preserves these bounds. At the level of minimal
+$A_\infty$ models, an uncurved gauge change acts on a Hochschild
+cochain by conjugation. Since $\xi_i^0=0$, its arity-one component
+transforms only by the linear component of that gauge change. The
+potential terms involving the second component and $\xi_i^0$ vanish.
+Consequently the invertibility of the matrix in \eqref{eq:native-jet}
+survives strengthening the model.
+
+No Hochschild normalization is performed after transfer. The ordinary full
+cocycles, including their possible higher unit-input components, enter the
+algebraic argument directly. The arity-two unit equation
+\eqref{eq:primitive-unit} and the vanishing of the scalar curvature over
+$S$ replace both normalization of representatives and normalization of
+square primitives.
+
+\subsection{Binary commutation is a separate low-order input}
+
+The linear term of $d_ve_i$ vanishes only if
+\eqref{eq:binary} holds. In the split model its classical part is the
+ordinary exterior product. A quantum contribution to
+$\mu^2(e_i,e_j)$ has scalar output and total Maslov index two. For
+$i\neq j$, the two distinct degree-one input constraints require
+nonconstant components in both factors $i$ and $j$, because the unit
+output is at $r$. That would require Maslov index at least four.
+Hence this mixed quantum contribution is zero. For $i=j$ the sum of
+the two identical terms is zero in characteristic two. This proves
+\eqref{eq:binary}; the values of the individual squares are not needed.
+
+\section{What this replaces and what remains}
+
+After the native model and counts above are constructed,
+Theorem~\ref{thm:finite-jet} gives injectivity of $\CO_{T_\lambda}$.
+The ordinary closed--open/open--closed adjunction and unit-hitting
+generation criterion then give split-generation exactly as in the
+existing proof. Its annular/Cardy and unit data remain required.
+
+The replacement eliminates the native finite-coefficient universal
+torus and its pole-divisor algebra map, Smith's mixed-Hochschild
+comparison and its geometric localized-mirror compatibility, and the
+Yoneda/completion comparison used to prove that transfer theorem.
+The finite coefficient rings here are algebraic probes. They are never
+regarded as higher-rank $K$-local systems.
+
+This generation argument should be combined with a separately verified
+algebraic model for the global nonorthogonality step. The present note
+does not prove that step or the foundational analytic construction of
+the Fukaya category. In particular it does not convert the repository's
+conditional endpoint into an unconditional theorem.
+
+\paragraph{Primary background.}
+The insertion identities are the elementary part of Section~5 of
+J.~Smith, \emph{Superfiltered $A_\infty$ deformations of the exterior
+algebra, and local mirror symmetry},
+\url{https://arxiv.org/pdf/1910.01096}; this note does not invoke its
+Hochschild quasi-isomorphism theorem. The localized-mirror comparison
+being removed is described in Theorem~C, Corollary~3.10 and
+Proposition~4.6 of J.~Smith, \emph{Hochschild Cohomology of the Fukaya
+Category via Floer Cohomology with Coefficients},
+\url{https://sigma-journal.com/2026/013/sigma26-013.pdf}.
+
+\end{document}

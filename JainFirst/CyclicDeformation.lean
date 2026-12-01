@@ -9,11 +9,8 @@ public import Mathlib.Tactic.FinCases
 /-!
 # A cyclic-vector detector for a first-order differential deformation
 
-The finite algebraic step of the lifted-strip argument: a linear map that
-commutes with Q and kills a cyclic vector is zero.  A four-generator bridge
-uses only the three leading coefficients of Q, without naming any coefficient
-of the original differential.  No analytic or geometric hypotheses are proved
-here.
+An endomorphism commuting with Q and killing a cyclic vector vanishes.
+The basis criterion uses only the unit leading coefficients of Q.
 -/
 
 @[expose] public section
@@ -55,13 +52,11 @@ theorem eq_zero_of_cyclic (D Q : V →ₗ[K] V) (v : V)
     simpa [hcyclic] using hspan
   exact LinearMap.ker_eq_top.mp hker
 
-/-- A commuting map is zero when it kills the first element of a basis and
-`Q` raises each basis vector to the next modulo earlier basis vectors.
-This arbitrary-rank version requires no matrix coordinates or field assumption. -/
-theorem eq_zero_of_raising_basis {n : ℕ} (b : Module.Basis (Fin (n + 1)) K V)
-    (D Q : V →ₗ[K] V) (hcomm : ∀ w, D (Q w) = Q (D w))
+/-- A commuting map kills the whole basis if the raising coefficients are units. -/
+theorem eq_zero_of_unit_raising_basis {n : ℕ} (b : Module.Basis (Fin (n + 1)) K V)
+    (D Q : V →ₗ[K] V) (c : Fin n → Kˣ) (hcomm : ∀ w, D (Q w) = Q (D w))
     (hzero : D (b 0) = 0)
-    (hraise : ∀ i : Fin n, Q (b i.castSucc) - b i.succ ∈
+    (hraise : ∀ i : Fin n, Q (b i.castSucc) - (c i : K) • b i.succ ∈
       Submodule.span K (b '' {j : Fin (n + 1) | j.val ≤ i.val})) :
     D = 0 := by
   have hkill : ∀ k (hk : k < n + 1), D (b ⟨k, hk⟩) = 0 := by
@@ -79,14 +74,25 @@ theorem eq_zero_of_raising_basis {n : ℕ} (b : Module.Basis (Fin (n + 1)) K V)
           rintro w ⟨j, hj, rfl⟩
           exact ih j.val (Nat.lt_succ_of_le hj) j.isLt
         have hm := hlower (hraise i)
-        change D (Q (b i.castSucc) - b i.succ) = 0 at hm
+        change D (Q (b i.castSucc) - (c i : K) • b i.succ) = 0 at hm
         have hprev : D (b i.castSucc) = 0 := by
           simpa [i] using ih k (Nat.lt_succ_self k) i.castSucc.isLt
-        rw [map_sub, hcomm, hprev, map_zero, zero_sub] at hm
-        exact neg_eq_zero.mp hm
+        rw [map_sub, hcomm, hprev, map_zero, map_smul, zero_sub] at hm
+        exact (c i).isUnit.smul_left_cancel.mp ((neg_eq_zero.mp hm).trans (smul_zero (c i : K)).symm)
   apply b.ext
   intro i
   exact hkill i.val i.isLt
+
+/-- A commuting map is zero when it kills the first element of a basis and
+`Q` raises each basis vector to the next modulo earlier basis vectors.
+This arbitrary-rank version requires no matrix coordinates or field assumption. -/
+theorem eq_zero_of_raising_basis {n : ℕ} (b : Module.Basis (Fin (n + 1)) K V)
+    (D Q : V →ₗ[K] V) (hcomm : ∀ w, D (Q w) = Q (D w))
+    (hzero : D (b 0) = 0)
+    (hraise : ∀ i : Fin n, Q (b i.castSucc) - b i.succ ∈
+      Submodule.span K (b '' {j : Fin (n + 1) | j.val ≤ i.val})) :
+    D = 0 := by
+  exact eq_zero_of_unit_raising_basis b D Q (fun _ => 1) hcomm hzero (by simpa using hraise)
 
 /-- The four-chord triangular-raising bridge.  The lower term in Q(x₂) is
 allowed to contain x₀ as well, although the Floer parity excludes that term.

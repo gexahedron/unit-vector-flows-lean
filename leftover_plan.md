@@ -1,217 +1,39 @@
-# Remaining formalization plan
+# Remaining formalization of the pairwise proof
 
-The target is the unit-vector-flow statement for every finite bridgeless
-multigraph. The v2 paper gives the mathematical proof. The Lean endpoint is
-`JainFirst.Simplified.jainFirstConjecture_of_witnesses`, conditional on
-`JainFirst.Simplified.WitnessConstruction`. Constructing the geometric witness for the chosen square weights is open. [Simplified paper](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) ·
-[Lean endpoint](JainFirst/Simplified.lean) · [Proof blueprint](blueprint/index.html).
+Revision 11 proves Jain’s graph theorem using ordinary weighted Floer complexes of pairs over F₂(t). The Lean implication is `JainFirst.Pairwise.jainFirstConjecture_of_witnesses`. Its hypothesis, `Pairwise.WitnessConstruction`, asks for mixed strip counts on the actual graph constraints and the comparisons between them. The unconditional graph theorem remains open. [Manuscript](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) · [Lean endpoint](JainFirst/Pairwise.lean) · [Blueprint](blueprint/index.html).
 
-## Gate 0. Verify the conditional theorem
+## 1. Weights and minimal discs
 
-Use the pinned Lean 4.36.0 toolchain, Mathlib and Tau Ceti. Check the current
-sources of the simplified branch, its aggregate import, and the v1 compatibility
-endpoint. Record which dependencies and separately checked leaves were rebuilt.
-For the v2 audit, run
+The graph code supplies one nowhere-zero polynomial circulation with zero divergence, the equation at each cubic vertex, and the reduction to loopless cubic graphs. For this circulation, cap the two boundary loops of a strip and assign the resulting Laurent monomial. Prove that gluing adds exponents, a stationary strip contributes one, and changing the references acts by diagonal units. The abstract cancellation identities are checked. [Graph circulation](JainFirst/GraphPolynomialFlow.lean) · [Cap algebra](JainFirst/Pairwise/CappedWeightCancellation.lean).
 
-```sh
-lake --wfail build +JainFirst.Simplified:olean
-lake env lean -j 1 -M4096 -DwarningAsError=true JainFirst/SimplifiedAudit.lean
-```
+Construct the compact one-dimensional comparison of point-constrained Maslov-two discs as the point and the regular data vary. On the torus, identify the conjugation involution on disc classes and its effect on winding, Maslov indices and weights. The cancellation in each parity sector is already formalized. On the trine, implement the explicit cap and moving tangent frame, then identify the local coincidence degree with analytic order. Doubling a boundary loop gives the sphere formulas for Maslov index and area. Reuse the fixed-product trine results and cyclic equality of the three types. [Torus cancellation](JainFirst/Pairwise/TorusInvolutionCancellation.lean) · [Trine topology](JainFirst/TrineBoundaryHomology.lean) · [Fixed-product trine discs](JainFirst/J0TriangleDiscCompactness.lean) · [Checked Tau Ceti declarations](JainFirst/PairwiseAudit.lean).
 
-The focused audit pins the exact conditional implication and checks the axiom sets of its algebraic and geometric reductions.
-The public aggregate, its audit and the v1 native audit were also checked
-against the installed dependencies. A separate compatibility check proves
-that extracting the shared definitions preserves the v1 witness proposition
-by definitional equality.
+## 2. Ordinary strip analysis
 
-The wider targets are `JainFirst`, `JainFirst.Audit` and
-`JainFirst.ConstructionProgressAudit`. Run the maintained leaf audits against
-the same source snapshot. The axiom baseline is `propext`, `Classical.choice`
-and `Quot.sound`. Check the proposition and all its mathematical premises
-alongside the axiom list.
+Prove finiteness of the isolated strip fibers, the weighted square from the boundary of the one-dimensional moduli, and the continuation identities for these pairs. The new selected input and output cap operators are Fredholm, with bounded identifications on neck windows. The residual regularity theorem for the selected polygon family and its frozen unary data supplies regularity results in that setting. The mixed tubes, their adjoints and the cylindrical perturbations still require their own regularity and uniform end decay. [Cap operators](JainFirst/Unconditional/Polygon/Caps/SelectedCapFredholm.lean) · [Neck maps](JainFirst/Unconditional/Polygon/Caps/SelectedCapNeck.lean) · [Selected regularity](JainFirst/Unconditional/Polygon/Regular/Node.lean) · [Frozen unary data](JainFirst/Unconditional/Perturbation/LowArity.lean).
 
-## Gate 1. Fix the data for the simplified proof
+The selected family now has a uniform curvature-cost estimate and interior and boundary small-energy results. Its energy/area reduction still takes an integrated identity at the ends and the identity with capped area. Apply the estimates to the prescribed mixed collars, prove a uniform escape cost and construct the compactification and gluing of the rigid, index-two and parametrized counts. [Energy/area reduction](JainFirst/Unconditional/Extraction/EnergyArea/SelectedReduction.lean) · [Small-energy strip estimates](JainFirst/Unconditional/Extraction/SmallEnergy/StripSmallEnergy.lean).
 
-Enumerate the edges and choose a binary circulation with value one at each
-distinguished edge. Its coefficient in a distinct power of θ prevents
-cancellation. The resulting rational-function weights satisfy every vertex
-equation. Set λₑ = fₑ⁻¹ and qₑ = λₑ². The native Floer endpoint uses the
-permitted finite binary extension and its embedding into the geometric field.
-[Polynomial circulation](JainFirst/GraphPolynomialFlow.lean) ·
-[Square weights](JainFirst/SquareGraphWeights.lean).
+## 3. The four vertex generators
 
-Keep both graph lifts and their single chosen source geometry. The torus
-pullback carries the finite Laurent quotient of the same background and winding
-character. The marked-disc, pole and unit data all refer to its native count.
-[Finite torus character](JainFirst/PaperFaithful/FiniteTorusCounts.lean).
+The radical chart satisfies the trine and unit equations. The scalar maximum principle covers the Dirichlet–Dirichlet and both mixed boundary conditions, starting from the original PDE. Connect the native charts and symplectic shear to the strip, kernel and adjoint equations. Prove that the fixed low-energy coefficients consist of the two regular arcs of opposite winding parity. Check the cross-reference area and index and the two maximum columns of reversal continuation. The product Morse Hamiltonians, chords and reference caps already constructed for the graph self-pairs are available as geometric groundwork. [Trine chart](JainFirst/Pairwise/ExplicitTrineChart.lean) · [Scalar barriers](JainFirst/Pairwise/ScalarBarrierApplication.lean) · [Product Hamiltonians](JainFirst/Unconditional/ProductModel/ProductHamiltonian.lean).
 
-## Gate 2. Construct the regular analytic data and integer indices
+Partition the same capped rigid strips by the first torus winding. The odd boundary identity, two nonzero odd coefficients and two continuation columns force the whole four-generator differential to vanish. Supply these geometric identities on the same local datum. For split data, identify the factor weights on inserted strips. The product matrix then vanishes by the existing one-active-factor equivalence. The nonempty tuple of generators detects a class directly. [Vertex counts](JainFirst/Pairwise/VertexCounts.lean) · [Native product counts](JainFirst/Unconditional/PSS/NarySplitCount.lean) · [Product application](JainFirst/Pairwise.lean).
 
-Complete the weighted Cauchy–Riemann analysis on the selected geometry and the
-factor models. Reuse the selected end models, unary parity, strip regularity,
-weighted Sobolev estimates, centre replacement and Sard–Smale selection.
-Construct the one-ended capping operators, bounded end identifications and
-linear gluing maps. Disc Riemann–Roch and excision must identify the **relative
-integer index** with the chosen local degree lifts, including domain parameters
-and the translation quotient. This supplies parity and the integer index of the trine strips.
+## 4. Replace one edge
 
-Complete nearby-solution recovery, decay, variation and evaluation
-transversality for the data actually counted. The energy/area bound is uniform
-at each fixed arity. For the trine keep Hamiltonian terms supported in the inner
-Weinstein neighbourhood. Fix Jₜ = J₀ at t = 0, 1 and choose the interior strip perturbations in a small neighbourhood of J₀. Use variations at interior-time slice-injective
-points to achieve regularity. A rescaled boundary disc then sees J₀.
-Seidel §§8–12, Oh II §§14–15 and Robbin–Salamon give the analytic inputs with
-the adaptations to punctures and totally real boundary conditions recorded in
-the blueprint. [Native analysis](JainFirst/Unconditional/Final/Native/NativeAnalysis.lean).
+Formalize the plane handle, its area chart, the scalar primitive used to flatten its boundary, and its lift to the two-sphere product. The sine shear in the supplied revision 11 has negative slope on part of the horizontal arc. Lemma 4.4 here uses the normalized logarithmic Hamiltonian for the sphere end. Lean checks its normalization, periodicity, two derivative formulas and strict increase on the horizontal segment. The angular derivative can be negative only where the original height is already strictly increasing. Prove that every loop can be moved to the torus end and that the character λ raised to half the Maslov index restricts to the prescribed end weights. [Periodic shear](JainFirst/Pairwise/EdgeShear.lean) · [Manuscript, Lemmas 4.2–4.4](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf#page=10).
 
-## Gate 3. Prove compactness and finite class support
+Construct the two planar test curves and prove confinement for strips and horizontal continuation. Identify the diagonal end complexes and prove the weighted off-diagonal boundary identity. A Maslov-two bubble between different end fibers would leave a nonconstant index-zero strip. Construct the chain maps and the homotopy transporting primitives back from the sphere end. The triangular algebra already handles both orders of the incoming ends. [Biran–Cornea, §4.4](https://dms.umontreal.ca/~cornea/lcob1-JAMS.pdf#page=18) · [Two-block complexes](JainFirst/Pairwise/TwoBlockAcyclicity.lean) · [Chain comparison](JainFirst/Pairwise/EdgeReplacement.lean).
 
-Extend the selected strip extraction and no-neck estimates to one subsequence
-carrying all principal levels, ghost components, disc and sphere trees, marked
-points and limiting perturbation data. Prove energy equality and additivity of
-the integral capped class along those strata. Combine relative index,
-monotonicity and incidence dimensions to classify the possible low-dimensional
-faces. Prove finiteness both across classes and within each realized class.
-For the trine, identify the rigid-strip and forward-cap indices, bound the
-Hamiltonian energy error, and prove class-zero confinement below the escape
-threshold for the local caps and continuation trajectories.
+## 5. Assemble the common witness
 
-Use the specified convergence and boundary maps for the operations that
-contribute to the source, universal, marked and annular counts. The compactness
-statements and their references have separate nodes for the different families.
-[Extraction and finiteness contracts](JainFirst/NativeInterface/V2/Boundary.lean).
+For each subset of edges, construct one ordinary pair with the vertex brane as its first boundary and that subset’s product of antidiagonals and equators as its second. Match the cap weights and the continuation maps to those literal counts, using the zero Hamiltonian convention on a disjoint terminal pair. Lean carries nonacyclicity from the empty subset to all edges, extracts an intersection, and applies the cubic reduction. On the earlier selected graph geometry the disjoint-pair convention and the implication from nonzero mixed cohomology to intersection have both been formalized. [Pairwise witness and induction](JainFirst/Pairwise.lean) · [Selected intersection](JainFirst/Unconditional/Final/SelectedIntersection.lean).
 
-## Gate 4. Glue the native boundaries and identify the counts
+The prescribed-rotation corollary for loopless bridgeless cubic graphs additionally needs Hamiltonian transport of the mixed complex. The algebraic-coordinate corollary needs real closed field transfer for the finite norm and divergence equations. [Manuscript, §7](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf#page=28).
 
-Use the existing pregluing, kernel frames, slice coverage and parametric Newton
-estimates on each physical face. Construct uniform right inverses, correct the
-approximate solutions and prove continuity, uniqueness modulo the prescribed
-symmetries, and coverage near the stratum. Match the resulting collars to the
-face maps of Gate 3. This gives finite rigid loci, compact one-dimensional
-families and their weighted boundary identities. Carry out the marked,
-continuation and annular versions for their own moduli spaces.
-The graph endpoint consumes the indicated source compactifications and parities.
-The torus count has its own finiteness, parity and closed–open boundary fields.
-[Source premises](JainFirst/Unconditional/Final/DirectAnalytic.lean).
+## Other proof routes
 
-## Gate 5. Detect the trine and antidiagonal even classes
+Revision 6 gives a more general intersection theorem via finite-jet detection and torus generation. Its Lean API and detailed status remain available. [Revision 6 paper](paper/v2_simplified_main/torus_generation_route.pdf) · [Finite-jet supplement](paper/v2_simplified_main/finite_jet_generation.pdf) · [Revision 6 plan](blueprint/torus_generation_plan.md) · [Revision 6 blueprint](blueprint/torus_generation.html).
 
-Keep the product complex structure at the bubbling boundary. The equal
-minimal-disc degrees and the weighted sum of the three trine classes give
-zero curvature. Choose regular sheared Morse data and four small chords.
-Identify the first positive unary fibre with one point of each relative class
-and the middle fibre with two of each. The two explicit middle solutions
-are transverse and lie in the open flag cells.
-[First incidence](JainFirst/PaperFaithful/Pearl2/TrineOrdinaryProductFirstCount.lean) ·
-[Middle incidences](JainFirst/PaperFaithful/Pearl2/MiddleUnaryAssembly.lean).
-
-Construct the counted forward comparison caps on the three low inputs.
-Use the escape threshold for class-zero confinement and the exact local
-Morse–Floer comparison for the three nonzero diagonal coefficients.
-Compactify the one-dimensional spaces giving the three forward identities.
-Include both class-zero Morse breaks through the top generator, and glue
-the shrinking segment to the minimal-disc bubble. Identify the two unary
-coefficients with the weighted fibres on these same data. The local algebra
-then gives an even cycle and its detector. Realize the antidiagonal model
-with two even chords. [Forward-cap reduction](JainFirst/Unconditional/PSS/SelectedForwardCaps.lean).
-
-## Gate 6. Pass the two even classes to the selected category
-
-Identify isolated product strips with a moving strip in one factor and
-stationary chords in the others. Match the relative weights and the endpoint
-cap gauge in the actual differential. Tensor the local cycles and functionals.
-The functional kills boundaries and evaluates to one on the even product
-cycle. Every edge-product generator is even. Construct graded continuation
-to the two graph self complexes on the same count category.
-[Isolated-strip counts](JainFirst/Unconditional/PSS/NarySplitCount.lean) ·
-[Product class](JainFirst/Unconditional/PSS/VertexProductClass.lean) ·
-[Graph witnesses](JainFirst/Simplified.lean).
-
-## Gate 7. Count over the finite quantum algebra
-
-Apply the quotient S → A, zᵢ ↦ xᵢ, to the actual torus strip and marked-disc
-coefficients. In the split torus model the two hemispheres contribute
-xᵢ + qᵢ/xᵢ = 0. Lean computes the zero differential and its subset basis.
-Identify this model with native torus cohomology and verify that its unit has
-nonzero reduction. Establish the pole-divisor formula and
-multiplicativity for the same count. The squarefree incidence basis then
-determines F(a) = a·F(1), and a primitive coordinate gives injectivity.
-[Split differential and homology](JainFirst/SplitTorusDifferential.lean) ·
-[Native finite map](JainFirst/PaperFaithful/FiniteTorusCounts.lean) ·
-[Primitive-unit lemma](JainFirst/PrimitiveUnitInjectivity.lean).
-
-## Gate 8. Transfer finite injectivity and construct the source retracts
-
-Use Smith’s Theorem C for S/I = A. The (N+1)-st power of the critical ideal in
-A vanishes. Identify the finite filtered comparison with the counted source
-closed–open map. Realize its Hochschild pairing, the open–closed adjunction,
-the annular Cardy identity and the source counted units with their unit-pair
-model. Their joint input implies split-generation by T.
-[Finite Smith generation](JainFirst/PaperFaithful/FiniteSmithGeneration.lean).
-
-## Gate 9. Realize finite torus twists over the Laurent ring
-
-Construct Smith’s one-object Laurent functor on the actual critical torus.
-Relabel twists supported on that torus and identify the finite matrix
-totalizations of their images. Both comparisons must preserve composition
-on total Hom. The finite filtration gives bijectivity of the extended functor.
-[One-object comparison](JainFirst/TorusLaurentComparison.lean).
-
-The remaining matrix and retract arguments are formalized. The parameter
-derivative homotopy survives in each quotient. Nonzero idempotents persist,
-vanishing corners descend, and a rank-one residue morphism gives a
-contradiction. Compressing the resulting total class gives a nonzero morphism
-between the original graph objects. [Laurent theorem](JainFirst/LaurentProjectionTheorem.lean) ·
-[Retract compression](JainFirst/TorusRetractCorners.lean).
-
-## Gate 10. Check the geometric comparisons on the chosen counts
-
-Check the trine confinement, diagonal caps and three weighted boundary
-identities, the product strip identifications, and graded continuation.
-For the critical torus check the pole and unit specializations,
-finite-coefficient Smith square and Laurent comparison of Proposition
-7.1(ii). The blueprint records the corresponding manuscript and source locations.
-
-## Gate 11. Assemble the unconditional theorem and its consequences
-
-Construct `JainFirst.Simplified.WitnessConstruction` for graph inputs carrying the chosen finite square weights,
-keeping the counts, classes, units and functor on the same chosen data. Apply
-`jainFirstConjecture_of_witnesses`, export a theorem of type
-`JainFirst.JainFirstConjecture` with no mathematical premise, then rerun Gate 0
-and the exact-type and axiom audits. The conditional implication is implemented.
-The construction and unconditional audit are open.
-
-The prescribed-rotation corollary (§6.1) additionally needs background and
-rotation transport. The real-algebraic-coordinate corollary (§6.2) needs the
-real-closed-field transfer. Each has its own endpoint in the blueprint.
-
-## Blueprint maintenance
-
-Update the milestone statuses and Lean evidence in `blueprint/milestones.json`
-and the source locations in `blueprint/math-references.json`, then run
-`python3 blueprint/build.py`. The v2 structure has 221 nodes and 426 arrows.
-[Blueprint build and freeze policy](blueprint/README.md).
-
-## Public mathematical sources
-
-The blueprint popups give the editions, sections, pages and search phrases used
-for the active argument. The list also includes background for the earlier local
-calculations.
-
-- [Paul Seidel — Fukaya Categories and Picard–Lefschetz Theory](https://ems.press/books/zlam/2). EMS, 2008.
-- [Yong-Geun Oh — Symplectic Topology and Floer Homology, Vol. II](https://www.cambridge.org/core/books/symplectic-topology-and-floer-homology/CAD2E29443A70E96F6CCCF36E40386B9). Cambridge University Press, 2015.
-- [Dusa McDuff and Dietmar Salamon — J-holomorphic Curves and Symplectic Topology](https://doi.org/10.1090/coll/052). Second edition, AMS, 2012.
-- [Fukaya, Oh, Ohta and Ono — Lagrangian Intersection Floer Theory](https://doi.org/10.1090/amsip/046.2). Parts I–II, AMS/IP, 2009.
-- [Jack Smith — Hochschild cohomology of the Fukaya category via Floer cohomology with coefficients](https://sigma-journal.com/2026/013/sigma26-013.pdf). SIGMA 22 (2026), 013.
-- [Jack Smith — Superfiltered A∞-deformations of the exterior algebra, and local mirror symmetry](https://arxiv.org/pdf/1910.01096v3). arXiv:1910.01096v3; J. London Math. Soc. 105 (2022).
-- [Nick Sheridan — On the Fukaya category of a Fano hypersurface in projective space](https://arxiv.org/pdf/1306.4143v5). arXiv:1306.4143v5, 2016 (127-page version).
-- [Paul Biran and Octav Cornea — Lagrangian topology and enumerative geometry](https://msp.org/gt/2012/16-2/gt-v16-n2-p09-s.pdf). Geometry & Topology 16 (2012), 963–1052.
-- [Paul Biran and Octav Cornea — Quantum Structures for Lagrangian Submanifolds](https://arxiv.org/pdf/0708.4221v1). arXiv:0708.4221, 2007.
-- [Lev Buhovsky — The Maslov class of Lagrangian tori and quantum products in Floer cohomology](https://doi.org/10.1142/S1793525310000240). J. Topol. Anal. 2 (2010), 57–75.
-- [Mikhail Khovanov and Paul Seidel — Quivers, Floer cohomology, and braid group actions](https://arxiv.org/pdf/math/0006056v2). Version 2, §5c, proof of Proposition 5.13.
-- [Yong-Geun Oh — Floer cohomology, spectral sequences, and the Maslov class of Lagrangian embeddings](https://academic.oup.com/imrn/article-abstract/1996/7/305/749666). IMRN 1996, no. 7, 305–346.
-- Jonathan David Evans and Yanki Lekili prove homogeneous-disc regularity and the Maslov-two evaluation result in Lemmas 3.3.1 and 3.5.1 of the accepted version, pp. 7–9. [Floer cohomology of the Chiang Lagrangian](https://arxiv.org/pdf/1401.4073v3).
-- [Laurent Lazzarini — Relative frames on J-holomorphic curves](https://doi.org/10.1007/s11784-010-0004-1). J. Fixed Point Theory Appl. 9 (2011), 213–256.
-- [Urs Frauenfelder and Kai Zehmisch — Gromov compactness for holomorphic discs with totally real boundary conditions](https://arxiv.org/pdf/1403.6139v2). arXiv:1403.6139v2, 2015.
-- [Joel Robbin and Dietmar Salamon — Asymptotic behaviour of holomorphic strips](https://ems.press/content/serial-article-files/17481). Ann. IHP Anal. Non Linéaire 18 (2001), 573–612.
-- [Frol Zapolsky — The Lagrangian Floer–quantum–PSS package and canonical orientations in Floer theory](https://arxiv.org/pdf/1507.02253v2). arXiv:1507.02253v2, 2015.
+The separate local cone draft in `archive/v3_claude_cone_main` also uses edge replacement. Its clean-cascade comparison at Maslov period two and its weighted cylindrical comparison required further justification. Revision 11 treats the vertex by ordinary perturbed strips and addresses the cross-block and continuation bubbles directly in Proposition 3.1. The native cylindrical proof is an open item above.

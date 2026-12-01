@@ -8,7 +8,7 @@ import all JainFirst.BarCohomologyRealization
 import all JainFirst.BarCohomologicalRealization
 import all JainFirst.TorusSplitGenerationTransfer
 
-/-! # The Laurent one-object comparison on the split-generator's retracts -/
+/-! # One-object matrix comparisons on retracts of torus twists -/
 
 public noncomputable section
 open CategoryTheory TauCeti
@@ -32,8 +32,8 @@ structure PairHomComparison (X : Bool → O) (Y : Bool → O') where
   comp : ∀ i j l a b, equiv i l (C.cohomologyComp _ _ _ a b) =
     D.cohomologyComp _ _ _ (equiv i j a) (equiv j l b)
 
-/-- Block totalization in matrix coordinates. Closed total matrices represent all
-classes, and matrix multiplication computes their cohomological composition. -/
+/-- Finite curved matrices presenting the four total Hom groups of a chosen pair.
+Closed matrices represent all classes, and multiplication computes composition. -/
 structure FiniteMatrixPresentation (X : Bool → O) {R : Type} [CommRing R] (w : R) where
   rank : Bool → ℕ
   d : ∀ i, Mat (rank i) (rank i) R
@@ -47,10 +47,12 @@ structure FiniteMatrixPresentation (X : Bool → O) {R : Type} [CommRing R] (w :
 
 variable {C D}
 
-/-- Nonzero idempotents in a matrix presentation have a nonzero mixed corner. -/
-theorem FiniteMatrixPresentation.exists_corner {ι : Type} [Fintype ι] (roots : ι → kˣ) {q : ι → k}
-    (hr : ∀ i, (roots i : k)^2 = q i) {X : Bool → O}
-    (M : FiniteMatrixPresentation C X (EquatorJacobian.laurentPotential q))
+/-- A nonzero matrix corner for the presented differentials gives a nonzero cohomological corner. -/
+theorem FiniteMatrixPresentation.exists_corner_of {R : Type} [CommRing R] [CharP R 2]
+    {X : Bool → O} {w : R} (M : FiniteMatrixPresentation C X w)
+    (corner : ∀ {e f}, Projection (M.d false) e → Projection (M.d true) f →
+      ¬ Boundary (M.d false) (M.d false) e → ¬ Boundary (M.d true) (M.d true) f →
+      ¬ VanishingCorner (a := M.d false) (b := M.d true) e f)
     (p : ∀ i, C.HomCohomology (X i) (X i))
     (hn : ∀ i, p i ≠ 0) (hi : ∀ i, C.cohomologyComp _ _ _ (p i) (p i) = p i) :
     ∃ c, C.cornerMap (p false) (p true) c ≠ 0 := by
@@ -60,8 +62,7 @@ theorem FiniteMatrixPresentation.exists_corner {ι : Type} [Fintype ι] (roots :
     rw [M.product i i i _ _ (ce i) (ce i), rep, hi]
   have nz i : ¬ Boundary (M.d i) (M.d i) (e i) := by
     intro h; exact hn i ((rep i).symm.trans ((M.zero _ _ _ _).mpr h))
-  have mixed := laurentCorner roots hr (M.curvature false) (M.curvature true)
-    (proj false) (proj true) (nz false) (nz true)
+  have mixed := corner (proj false) (proj true) (nz false) (nz true)
   by_contra! h
   apply mixed
   intro x hx
@@ -71,6 +72,15 @@ theorem FiniteMatrixPresentation.exists_corner {ι : Type} [Fintype ι] (roots :
   rw [M.product false true true _ _ (closed_mul hx (ce false)) (ce true),
     M.product false false true _ _ (ce false) hx, rep, rep]
   exact h (M.read false true x hx)
+
+/-- Nonzero idempotents in a matrix presentation have a nonzero mixed corner. -/
+theorem FiniteMatrixPresentation.exists_corner {ι : Type} [Fintype ι] (roots : ι → kˣ) {q : ι → k}
+    (hr : ∀ i, (roots i : k)^2 = q i) {X : Bool → O}
+    (M : FiniteMatrixPresentation C X (EquatorJacobian.laurentPotential q))
+    (p : ∀ i, C.HomCohomology (X i) (X i))
+    (hn : ∀ i, p i ≠ 0) (hi : ∀ i, C.cohomologyComp _ _ _ (p i) (p i) = p i) :
+    ∃ c, C.cornerMap (p false) (p true) c ≠ 0 := by
+  exact M.exists_corner_of (laurentCorner roots hr (M.curvature false) (M.curvature true)) p hn hi
 
 theorem PairHomComparison.pull_corner {X : Bool → O} {Y : Bool → O'}
     (E : PairHomComparison C D X Y) (p : ∀ i, C.HomCohomology (X i) (X i))
@@ -108,26 +118,36 @@ end General
 
 variable {k O : Type} [Field k] [CharP k 2] {Q : ParityLinearQuiver.{0,0,0} k O}
   (C : AInfinityCategory Q) (T : O) {ι : Type} [Fintype ι] (q : ι → k)
+  {R : Type} [CommRing R] [Algebra k R] [CharP R 2] (w : R)
 local notation "CT" => torusRestriction C T
 local notation "W" => EquatorJacobian.laurentPotential q
-local notation "MF" => (MatrixFactorization.dgCategoryOver (K := k) (w := W)).toAInfinity
+local notation "MF" => (MatrixFactorization.dgCategoryOver (K := k) (w := w)).toAInfinity
 
-/-- Only torus-labelled summands are relabelled; block totalization is required
-on images of such twists under the full one-object Laurent functor. -/
-def LaurentTorusModel : Prop :=
+/-- Relabelling the two finite torus twists and reading their totalized matrices. -/
+def TorusTwistPresentation (F : (CT).ParityFunctor MF) : Prop :=
+  ∀ (X : Bool → C.OneSidedTwistedComplex), (∀ i, (X i).BuiltFrom T) →
+    ∃ (Y : Bool → (CT).OneSidedTwistedComplex),
+      Nonempty (PairHomComparison (twistedCategory C) (twistedCategory CT) X Y) ∧
+      Nonempty (FiniteMatrixPresentation (twistedCategory MF)
+        (fun i => (twistedFunctor CT MF F).obj (Y i)) w)
+
+/-- A one-object comparison and finite matrix totalization over the chosen coefficient ring. -/
+def OneObjectMatrixModel : Prop :=
   ∃ (F : (CT).ParityFunctor MF), Function.Bijective (F.cohomologyMap () ()) ∧
-    ∀ (X : Bool → C.OneSidedTwistedComplex), (∀ i, (X i).BuiltFrom T) →
-      ∃ (Y : Bool → (CT).OneSidedTwistedComplex),
-        Nonempty (PairHomComparison (twistedCategory C) (twistedCategory CT) X Y) ∧
-        Nonempty (FiniteMatrixPresentation (twistedCategory MF)
-          (fun i => (twistedFunctor CT MF F).obj (Y i)) W)
+    TorusTwistPresentation C T w F
+
+/-- The Laurent specialization of the one-object comparison. -/
+abbrev LaurentTorusModel := OneObjectMatrixModel C T W
 
 set_option allowUnsafeReducibility true in
 attribute [local reducible] instCategoryCohomologyCategory instPreadditiveCohomologyCategory
 attribute [local irreducible] twistedCategory
 
-private theorem model_corners (roots : ι → kˣ) (hr : ∀ i, (roots i : k)^2 = q i)
-    (model : LaurentTorusModel C T q) (X : Bool → C.OneSidedTwistedComplex)
+theorem matrixModel_corners
+    (corner : ∀ {m n} {a e : Mat m m R} {b f : Mat n n R}, a*a = w • 1 → b*b = w • 1 →
+      Projection a e → Projection b f → ¬ Boundary a a e → ¬ Boundary b b f →
+      ¬ VanishingCorner (a := a) (b := b) e f)
+    (model : OneObjectMatrixModel C T w) (X : Bool → C.OneSidedTwistedComplex)
     (built : ∀ i, (X i).BuiltFrom T) : HasMixedCorners (twistedCategory C) X := by
   obtain ⟨F,hF,hull⟩ := model
   obtain ⟨Y, ⟨E⟩, ⟨M⟩⟩ := hull X built
@@ -137,9 +157,9 @@ private theorem model_corners (roots : ι → kˣ) (hr : ∀ i, (roots i : k)^2 
   let A := functorPairComparison G (twistedFunctor_cohomologyMap_bijective F bij) Y
   apply E.descend
   apply A.descend
-  exact M.exists_corner roots hr
+  exact M.exists_corner_of (corner (M.curvature false) (M.curvature true))
 
-private theorem mixed_of_twist_corners (side : Bool → O) (U : (twistedCategory C).CohomologicalUnits)
+theorem mixed_of_twist_corners (side : Bool → O) (U : (twistedCategory C).CohomologicalUnits)
     (hgen : TorusSplitGenerates C U T)
     (corners : ∀ X : Bool → C.OneSidedTwistedComplex, (∀ i, (X i).BuiltFrom T) →
       HasMixedCorners (twistedCategory C) X)
@@ -171,6 +191,6 @@ theorem mixed_of_laurent_retracts (roots : ι → kˣ) (hr : ∀ i, (roots i : k
     (hgen : TorusSplitGenerates C U T) (model : LaurentTorusModel C T q)
     (hself : ∀ i, Nontrivial (C.HomCohomologyZero (side i) (side i))) :
     Nontrivial (C.HomCohomology (side false) (side true)) := by
-  exact mixed_of_twist_corners C T side U hgen (model_corners C T q roots hr model) hself
+  exact mixed_of_twist_corners C T side U hgen (matrixModel_corners C T W (laurentCorner roots hr) model) hself
 
 end JainFirst

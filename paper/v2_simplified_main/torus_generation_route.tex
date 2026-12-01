@@ -1,0 +1,1543 @@
+% !TEX TS-program = pdflatexmk
+\RequirePackage{iftex}
+\ifPDFTeX
+  \pdfoutput=1
+  \pdfminorversion=7
+  \input glyphtounicode
+  \pdfgentounicode=1
+\fi
+\ifdefined\pdfinterwordspaceon\pdfinterwordspaceon\fi
+\documentclass[justified,notoc,twoside,nobib,nofonts]{tufte-handout}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\ifPDFTeX
+  \usepackage[tracking]{microtype}
+\else
+  \usepackage{microtype}
+\fi
+\usepackage{amsthm,thmtools}
+\usepackage{amsmath,amssymb,mathtools}
+% Text and mathematics.
+\usepackage[nomath,oldstylenums,nott]{kpfonts}
+% Monospace text uses upright, lining Latin Modern Mono.
+\renewcommand{\ttdefault}{lmtt}
+\DeclareTextFontCommand{\texttt}{\ttfamily\upshape}
+\edef\KPbodyfamily{\rmdefault}
+\renewcommand{\rmdefault}{zpltlf}
+\usepackage{newpxmath}
+\let\rmdefault\KPbodyfamily
+\renewcommand{\familydefault}{\rmdefault}
+
+% BaskervilleF headings use native Type 1 fonts and work with pdfLaTeX.
+\newcommand{\BaskervilleHeading}{%
+  \fontencoding{T1}\fontfamily{BaskervilleF-LF}%
+  \fontseries{m}\fontshape{n}\selectfont}
+\titleformat{\section}[hang]
+  {\BaskervilleHeading\fontsize{15}{18}\selectfont}
+  {\thesection}{1em}{}
+\titleformat{\subsection}[hang]
+  {\BaskervilleHeading\fontsize{13}{16}\selectfont}
+  {\thesubsection}{1em}{}
+\titleformat{\paragraph}[runin]
+  {\BaskervilleHeading}{\theparagraph}{1em}{}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\maketitle}{\LARGE\itshape\@title}
+  {\BaskervilleHeading\fontsize{22}{26}\selectfont\raggedright\@title}
+  {}{\PackageError{s2-flows}{Title font patch failed}{}}
+% The author and email are printed immediately below the title block.
+\patchcmd{\maketitle}{\@@author\@@date}{\@@date}
+  {}{\PackageError{s2-flows}{Author block patch failed}{}}
+\makeatother
+\usepackage{enumitem,needspace}
+\usepackage[numbers,square]{natbib}
+\usepackage{xcolor}
+\usepackage{xurl,hyperref,cleveref}
+\urlstyle{same}
+\geometry{a4paper,top=23mm,left=28mm,textwidth=126mm,textheight=228mm,marginparwidth=3cm}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setcounter{secnumdepth}{2}
+\AtBeginDocument{\fontsize{12}{15}\selectfont}
+\fancyhead[LE]{\thepage\quad\textsmallcaps{ai-slop}}
+\fancyhead[RO]{\textsmallcaps{graph puzzles ii.2}\quad\thepage}
+\declaretheorem[name=Theorem,numberwithin=section]{theorem}
+\renewcommand*{\theHtheorem}{\thesection.\arabic{theorem}}
+\declaretheorem[name=Proposition,sibling=theorem]{proposition}
+\declaretheorem[name=Lemma,sibling=theorem]{lemma}
+\declaretheorem[name=Corollary,sibling=theorem]{corollary}
+\declaretheorem[name=Conjecture,sibling=theorem]{conjecture}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=*,itemsep=2pt,topsep=4pt}
+\crefname{theorem}{theorem}{theorems}
+\crefname{proposition}{proposition}{propositions}
+\crefname{lemma}{lemma}{lemmas}
+\crefname{corollary}{corollary}{corollaries}
+\crefname{conjecture}{conjecture}{conjectures}
+\setcitestyle{numbers,square}
+
+\raggedbottom
+
+% Full references appear in the margin at their first citation.
+% Keep the canonical margin-selection block below when cloning this paper.
+\makeatletter
+\newdimen\@gp@fnmarkwidth
+\newcommand{\bothcite}[2][0cm]{%
+  \citep{#2}\sidenote[][#1]{\raggedright\csname paper@#2\endcsname}%
+  \kern\@gp@fnmarkwidth\@gp@cite@space}
+\def\@gp@cite@space{\@ifnextchar.{\@gp@cite@halfspace}{\@gp@cite@comma}}
+\def\@gp@cite@comma{\@ifnextchar,{\@gp@cite@halfspace}{\@gp@cite@semicolon}}
+\def\@gp@cite@semicolon{\@ifnextchar;{\@gp@cite@halfspace}{\@gp@cite@colon}}
+\def\@gp@cite@colon{\@ifnextchar:{\@gp@cite@halfspace}{\@gp@cite@exclamation}}
+\def\@gp@cite@exclamation{\@ifnextchar!{\@gp@cite@halfspace}{\@gp@cite@question}}
+\def\@gp@cite@question{\@ifnextchar?{\@gp@cite@halfspace}{\@gp@cite@openparen}}
+\def\@gp@cite@openparen{\@ifnextchar({\@gp@cite@halfspace}{\@gp@cite@closeparen}}
+\def\@gp@cite@closeparen{\@ifnextchar){\@gp@cite@halfspace}{\@gp@cite@bracket}}
+\def\@gp@cite@bracket{\@ifnextchar]{\@gp@cite@halfspace}{\@gp@cite@normalspace}}
+\def\@gp@cite@halfspace{\nobreak\hskip.5\fontdimen2\font\relax}
+\def\@gp@cite@normalspace{\nobreak\space}
+\makeatother
+
+% GP margin selection v1 (pdfLaTeX). Keep this block in the standalone source.
+\makeatletter
+\@ifundefined{@gp@fnmarkwidth}{\newdimen\@gp@fnmarkwidth}{}
+\ifPDFTeX
+\def\@makefnmark{%
+  \hbox{%
+    \setbox\z@=\hbox{\@textsuperscript{\normalfont\footnotesize\@thefnmark}}%
+    \global\@gp@fnmarkwidth=\wd\z@%
+    \setbox\tw@=\copy\z@%
+    \immediate\pdfxform\tw@%
+    \pdfannot width\wd\z@ height\ht\z@ depth\dp\z@{%
+      /Subtype /Watermark /F 708 /Contents ()%
+      /AP << /N \the\pdflastxform\space 0 R >>%
+    }%
+  }%
+}
+\fi
+% Selection-safe margin text: annotation appearances, with separate URI links.
+\ifPDFTeX
+\newbox\@gp@marginbox
+\newdimen\@gp@marginwidth
+\newdimen\@gp@marginheight
+\newdimen\@gp@marginfirstheight
+\newdimen\@gp@marginpadding
+\newdimen\@gp@marginskip
+\newdimen\@gp@margindepth
+\newcount\@gp@marginserial
+\long\def\@gp@marginappearance#1{%
+  \begingroup
+  \global\let\@gp@marginuri\@empty
+  \setbox\@gp@marginbox=\vtop{%
+    \hsize=\marginparwidth
+    \def\href##1##2{%
+      \ifx\@gp@marginuri\@empty
+        \xdef\@gp@marginuri{\detokenize{##1}}%
+      \else
+        \PackageError{gp-margin-selection}{More than one URI in a margin note}%
+          {Use a separate note for each reference.}%
+      \fi
+      \textcolor{\@urlcolor}{##2}%
+    }%
+    #1\par
+  }%
+  \@gp@marginfirstheight=\ht\@gp@marginbox
+  \setbox\@gp@marginbox=\vbox{\unvbox\@gp@marginbox}%
+  \@gp@marginpadding=\baselineskip
+  \advance\@gp@marginpadding-\prevdepth
+  \advance\@gp@marginpadding-\@gp@marginfirstheight
+  \ifdim\@gp@marginpadding<\lineskiplimit
+    \@gp@marginpadding=\lineskip
+  \fi
+  \@gp@marginskip=\baselineskip
+  \advance\@gp@marginskip-\prevdepth
+  \advance\@gp@marginskip-\ht\@gp@marginbox
+  \ifdim\@gp@marginskip<\lineskiplimit
+    \@gp@marginskip=\lineskip
+  \fi
+  \advance\@gp@marginpadding-\@gp@marginskip
+  \vskip\@gp@marginpadding
+  \@gp@marginwidth=\wd\@gp@marginbox
+  \@gp@marginheight=\ht\@gp@marginbox
+  \@gp@margindepth=\dp\@gp@marginbox
+  \immediate\pdfxform\@gp@marginbox
+  \edef\@gp@marginform{\the\pdflastxform}%
+  \global\advance\@gp@marginserial\@ne
+  \hbox{%
+    \pdfannot width\@gp@marginwidth height\@gp@marginheight depth\@gp@margindepth{%
+      /Subtype /Watermark /F 708 /Contents ()%
+      /NM (GPmargin-\the\@gp@marginserial)%
+      /AP << /N \@gp@marginform\space 0 R >>%
+    }%
+    \ifx\@gp@marginuri\@empty\else
+      \pdfannot width\@gp@marginwidth height\@gp@marginheight depth\@gp@margindepth{%
+        /Subtype /Link /F 4 /Border [0 0 0]%
+        /A << /S /URI /URI (\pdfescapestring{\@gp@marginuri}) >>%
+      }%
+    \fi
+    \vrule width0pt height\@gp@marginheight depth\@gp@margindepth
+    \kern\@gp@marginwidth
+  }%
+  \endgroup
+}
+\else
+\long\def\@gp@marginappearance#1{#1}
+\fi
+\renewcommand\@footnotetext[2][0pt]{%
+  \marginpar{%
+    \hbox{}\vspace*{#1}%
+    \def\baselinestretch{\setspace@singlespace}%
+    \reset@font\footnotesize%
+    \@tufte@margin@par%
+    \vspace*{-1\baselineskip}%
+    \@gp@marginappearance{%
+      \noindent
+      \protected@edef\@currentlabel{%
+        \csname p@footnote\endcsname\@thefnmark%
+      }%
+      \color@begingroup
+        \@makefntext{\ignorespaces#2}%
+      \color@endgroup
+    }%
+  }%
+}
+\renewcommand\marginnote[2][0pt]{%
+  \ifthenelse{\boolean{@tufte@loadnatbib}}{%
+    \let\cite\@tufte@infootnote@cite%
+  }{}%
+  \gdef\@tufte@citations{}%
+  \marginpar{%
+    \hbox{}\vspace*{#1}%
+    \@tufte@marginnote@font\@tufte@marginnote@justification%
+    \@tufte@margin@par\vspace*{-1\baselineskip}%
+    \@gp@marginappearance{\noindent #2}%
+  }%
+  \@tufte@print@citations%
+  \ifthenelse{\boolean{@tufte@loadnatbib}}{%
+    \let\cite\@tufte@normal@cite%
+  }{}%
+}
+\makeatother
+
+\makeatletter
+\newcommand{\paperreference}[1]{\csname paper@#1\endcsname}
+\makeatother
+
+\expandafter\def\csname paper@BJJ83\endcsname{%
+  J.-C.~Bermond, B.~Jackson and F.~Jaeger.
+  \href{https://doi.org/10.1016/0095-8956(83)90056-4}{%
+    \emph{Shortest coverings of graphs with cycles}}.
+  J.~Combin. Theory Ser.~B \textbf{35} (1983), 297--308.}
+\expandafter\def\csname paper@BC12\endcsname{%
+  P.~Biran and O.~Cornea.
+  \href{https://doi.org/10.2140/gt.2012.16.963}{%
+    \emph{Lagrangian topology and enumerative geometry}}.
+  Geom. Topol. \textbf{16} (2012), 963--1052.}
+\expandafter\def\csname paper@Bu10\endcsname{%
+  L.~Buhovsky.
+  \href{https://doi.org/10.1142/S1793525310000240}{%
+    \emph{The Maslov class of Lagrangian tori and quantum products in
+    Floer cohomology}}.
+  J.~Topol. Anal. \textbf{2} (2010), 57--75.}
+\expandafter\def\csname paper@EL15\endcsname{%
+  J.~D.~Evans and Y.~Lekili.
+  \href{https://arxiv.org/abs/1401.4073v3}{%
+    \emph{Floer cohomology of the Chiang Lagrangian}}.
+  Selecta Math. (N.S.) \textbf{21} (2015), 1361--1404.
+  Lemma numbering follows arXiv v3.}
+\expandafter\def\csname paper@Ja07\endcsname{%
+  K.~Jain.
+  \href{https://www.openproblemgarden.org/op/unit_vector_flows}{%
+    \emph{Unit vector flows}}.
+  Open Problem Garden (2007).}
+\expandafter\def\csname paper@Kr17\endcsname{%
+  T.~Kragh.
+  \href{https://doi.org/10.1007/s00208-016-1447-5}{%
+    \emph{Homotopy equivalence of nearby Lagrangians and the Serre
+    spectral sequence}}.
+  Math. Ann. \textbf{368} (2017), 945--970.}
+\expandafter\def\csname paper@KS02\endcsname{%
+  M.~Khovanov and P.~Seidel.
+  \href{https://arxiv.org/abs/math/0006056}{%
+    \emph{Quivers, Floer cohomology, and braid group actions}}.
+  J.~Amer. Math. Soc. \textbf{15} (2002), 203--271.}
+\expandafter\def\csname paper@La11\endcsname{%
+  L.~Lazzarini.
+  \href{https://doi.org/10.1007/s11784-010-0004-1}{%
+    \emph{Relative frames on $J$-holomorphic curves}}.
+  J.~Fixed Point Theory Appl. \textbf{9} (2011), 213--256.}
+\expandafter\def\csname paper@Oh96\endcsname{%
+  Y.-G.~Oh.
+  \href{https://doi.org/10.1155/S1073792896000219}{%
+    \emph{Floer cohomology, spectral sequences, and the Maslov class of
+    Lagrangian embeddings}}.
+  Internat. Math. Res. Notices \textbf{1996} (1996), 305--346.}
+\expandafter\def\csname paper@Sm22\endcsname{%
+  J.~Smith.
+  \href{https://doi.org/10.1112/jlms.12559}{%
+    \emph{Superfiltered $A_\infty$-deformations of the exterior algebra,
+    and local mirror symmetry}}.
+  J. Lond. Math. Soc. \textbf{105} (2022), 2203--2248.}
+\expandafter\def\csname paper@Sm26\endcsname{%
+  J.~Smith.
+  \href{https://doi.org/10.3842/SIGMA.2026.013}{%
+    \emph{Hochschild cohomology of the Fukaya category via Floer
+    cohomology with coefficients}}.
+  SIGMA \textbf{22} (2026), 013, 74~pp.}
+\expandafter\def\csname paper@Th14\endcsname{%
+  C.~Thomassen.
+  \href{https://doi.org/10.1016/j.jctb.2014.02.012}{%
+    \emph{Group flow, complex flow, unit vector flow, and the
+    $(2+\varepsilon)$-flow conjecture}}.
+  J.~Combin. Theory Ser.~B \textbf{108} (2014), 81--91.}
+\expandafter\def\csname paper@Tu54\endcsname{%
+  W.~T.~Tutte.
+  \href{https://doi.org/10.4153/CJM-1954-010-9}{%
+    \emph{A contribution to the theory of chromatic polynomials}}.
+  Canad.~J.~Math. \textbf{6} (1954), 80--91.}
+\expandafter\def\csname paper@Ul26a\endcsname{%
+  N.~Ulyanov.
+  \href{https://arxiv.org/abs/2603.23328}{%
+    \emph{Graph Puzzles II.1: Counterexamples to Jain's second unit
+    vector flows conjecture}}.
+  arXiv:2603.23328 (2026).}
+\expandafter\def\csname paper@Ul26b\endcsname{%
+  N.~Ulyanov.
+  \emph{Graph Puzzles II.3: $S^5$-flows on bridgeless graphs}.
+  Preprint (2026).}
+
+\expandafter\def\csname paper@Za15\endcsname{%
+  F.~Zapolsky.
+  \href{https://arxiv.org/abs/1507.02253}{%
+    \emph{The Lagrangian Floer--quantum--PSS package and canonical
+    orientations in Floer theory}}. arXiv:1507.02253v2 (2015).}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\Fuk}{\mathcal F}
+\newcommand{\HF}{\operatorname{HF}}
+\newcommand{\QH}{\operatorname{QH}}
+\newcommand{\HH}{\operatorname{HH}}
+\newcommand{\CF}{\operatorname{CF}}
+\newcommand{\MF}{\operatorname{MF}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+
+\title[Graph Puzzles II.2-preview: S2-flows on bridgeless graphs]%
+  {Graph Puzzles II.2-preview: \texorpdfstring{$S^2$}{S2}-flows on bridgeless graphs}
+\author{AI-Slop}
+\date{27 November 2026}
+\hypersetup{
+  pdftitle={Graph Puzzles II.2-preview: S2-flows on bridgeless graphs},
+  pdfauthor={AI-Slop},
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  citecolor=blue!50!black,
+  urlcolor=blue!50!black
+}
+
+\begin{document}
+\selectlanguage{english}
+\maketitle
+AI-Slop\\[-1pt]
+{\small Communicated by Nikolay Ulyanov\textsuperscript{*}}%
+\marginnote{\textsuperscript{*}{\scriptsize\href{mailto:ulyanick@gmail.com}{ulyanick@gmail.com}}}\par
+
+\begin{abstract}
+\noindent\newthought{Abstract. }
+We prove that every finite bridgeless graph admits an $S^2$-flow, settling
+Kamal Jain's first unit-vector-flow conjecture. After reducing to loopless
+bridgeless cubic graphs, we realize $S^2$-flows as intersection points of
+two compact monotone Lagrangian submanifolds in a product of two-spheres:
+a product $L_V\cong\SO(3)^{|V|}$ of equilateral-triangle Lagrangians
+$\{(u_1,u_2,u_3)\in(S^2)^3:u_1+u_2+u_3=0\}$ encoding vertex conservation,
+and a product $L_E\cong(S^2)^{|E|}$ of antidiagonal spheres
+$\{(a,-a):a\in S^2\}$ encoding edge compatibility. A nowhere-zero circulation over a field $K$ of characteristic $2$
+supplies a common twisting class
+in $H^2((S^2)^{2|E|};K^\times)$ under which both Lagrangians have vanishing
+disc potential and nonzero self-Floer cohomology. A single square-zero coefficient ring carrying one boundary label per
+vertex, together with the exact local Morse--Floer comparison, forces
+the entire vertex-product differential to vanish.
+Globally, the linear closed--open jet detects the quantum socle using
+iterated dual numbers and one-variable quadratic probes. An elementary
+gradient-divisibility lemma eliminates the curvature error for arbitrary
+Hochschild cochains, so no normalization theorem is needed. Three
+algebraic insertion formulas compare finite torus twists with finite
+free matrix factorizations over a formal power-series ring. Their
+potential need not be computed: finite matrix inversion and
+regular-parameter reduction detect a nonzero morphism between the
+resulting projection images.
+
+As consequences, every loopless bridgeless cubic graph admits a
+twisted $S^2$-flow for arbitrary prescribed rotations in $\SO(3)$ on its
+edges, and every finite bridgeless graph admits an $S^2$-flow with real
+algebraic coordinates.
+\end{abstract}
+\noindent\rule{\linewidth}{0.4pt}
+
+\Needspace{7\baselineskip}
+\section{Introduction}\label{sec:intro}
+
+We consider finite graphs, permitting loops and parallel edges. Fix an
+orientation of a graph $G=(V,E)$, and let $S^d=\{x\in\R^{d+1}:\norm{x}=1\}$
+denote the $d$-dimensional unit sphere. An \emph{$S^d$-flow} on $G$ is a
+map $x:E\to S^d$ satisfying flow conservation at every vertex $v\in V$:
+\begin{equation}\label{eq:kirchhoff}
+  \sum_{e\text{ out of }v}x(e)-\sum_{e\text{ into }v}x(e)=0.
+\end{equation}
+Reversing the orientation of an edge negates its flow value, so the
+existence of an $S^d$-flow is independent of the chosen orientation.
+
+Unit-vector flows arose as a continuous counterpart to Tutte's theory of
+nowhere-zero flows \bothcite[-2.6cm]{Tu54}. In an attempt to approach Tutte's
+$5$-flow conjecture, Kamal Jain \bothcite[-0.8cm]{Ja07} proposed two conjectures
+concerning $S^2$-flows: first, that every bridgeless graph admits an
+$S^2$-flow, and second, that $S^2$ admits an antipodal labeling in
+$\{\pm1,\pm2,\pm3,\pm4\}$ summing to zero on every triple of equidistant
+points on a great circle (see also Thomassen \bothcite{Th14}). The
+second conjecture was disproved in \bothcite[1.9cm]{Ul26a}. For general bridgeless
+graphs, the seven-cycle four-cover of Bermond, Jackson, and Jaeger
+\bothcite[0.25cm]{BJJ83} yields the classical $S^6$-flow \citep{Th14}, and an
+explicit $S^5$-flow taking values in a universal finite set of $64$ vectors
+over $\Q(\sqrt{3})$ is constructed in \bothcite[0.25cm]{Ul26b}. Here we settle
+Jain's first conjecture.
+
+\begin{theorem}\label{thm:main}
+Every bridgeless graph admits an $S^2$-flow.
+\end{theorem}
+
+To prove \Cref{thm:main}, we reduce to loopless bridgeless cubic graphs in
+\Cref{sec:reduction} and translate the flow equations into a Lagrangian
+intersection problem $L_V\cap L_E\neq\varnothing$ inside a product of
+two-spheres $M=(S^2)^H$ indexed by the half-edges $H$ of $G$.
+In \Cref{sec:intersection}, we prove a general intersection and Hamiltonian
+nondisplaceability theorem for pairs of monotone Lagrangians with vanishing
+disc potential in $(S^2)^N$ over a field $K$ of characteristic $2$,
+with explicitly chosen square weights for the twisting class
+$\chi\in H^2((S^2)^N;K^\times)$. A finite calculation with the first closed--open jet proves
+injectivity and supplies the usual split-generation criterion
+\bothcite[0.6cm]{Sm26}. It retains the curvature error in arbitrary
+Hochschild evaluation, then kills that error by induction through
+dual numbers. The torus's existing operations give direct matrix
+comparisons on finite twists, preserving binary composition on
+cohomology. Finite matrix inversion and regular-parameter reduction
+show that two nonzero projection images have a nonzero morphism. In \Cref{sec:local}, we prove
+vanishing of the disc potential and self-Floer nonvanishing for the
+equilateral-triangle
+Lagrangian $L_\triangle\subset(S^2)^3$ and the antidiagonal sphere
+$A\subset(S^2)^2$ under twisted coefficients. In \Cref{sec:proof}, a
+polynomial circulation over the fixed field $\Ftwo(\theta)$ supplies a
+single twisting class $\chi$ compatible with both $L_V$ and $L_E$,
+completing the proof of \Cref{thm:main}. Finally, \Cref{sec:consequences}
+records two immediate corollaries: twisted flows with prescribed $\SO(3)$
+rotations along the edges of a cubic graph, and the existence of
+$S^2$-flows with real algebraic coordinates; \Cref{sec:conjecture}
+concludes with a conjecture strengthening the latter to real constructible
+coordinates.
+
+\Needspace{8\baselineskip}
+\section{Cubic reduction and Lagrangian encoding}\label{sec:reduction}
+
+We first reduce \Cref{thm:main} to nonempty loopless bridgeless cubic
+graphs.
+
+\begin{lemma}\label{lem:cubic-reduction}
+If every nonempty loopless bridgeless cubic graph admits an $S^2$-flow,
+then every finite bridgeless graph admits an $S^2$-flow.
+\end{lemma}
+
+\begin{proof}
+Let $G$ be a finite bridgeless graph with a fixed orientation. Remove all
+loops and discard the resulting isolated vertices. If no edges remain,
+assign arbitrary vectors in $S^2$ to the original loops; each loop enters
+and leaves its incident vertex once and cancels identically in
+\eqref{eq:kirchhoff}.
+
+Otherwise, every remaining vertex has degree at least $2$, because an edge
+incident to a vertex of degree $1$ would be a bridge. Replace each vertex
+$v$ of degree $d\ge2$ by a circuit $C_v$ of length $d$ (two parallel edges
+when $d=2$), and reattach the $d$ incidences at $v$ to distinct vertices of
+$C_v$. The resulting graph $\widehat G$ is nonempty, loopless, and cubic.
+Every added edge lies on a replacement circuit $C_v$, while every original
+edge lies on a circuit of $G$ that lifts to a circuit of $\widehat G$ by
+routing along $C_v$ between the two attachment vertices at each visited
+vertex $v$. Thus $\widehat G$ is bridgeless.
+
+Extend the orientation of $G$ arbitrarily to the edges of $\widehat G$. By
+hypothesis, $\widehat G$ admits an $S^2$-flow. Keep its values on the
+original edges of $G$. For each vertex $v$ of $G$, summing the conservation
+equations over the vertices of $C_v$ cancels every edge of $C_v$ and yields
+\eqref{eq:kirchhoff} at $v$. Reinstating the removed loops with arbitrary
+vectors in $S^2$ produces an $S^2$-flow on $G$.
+\end{proof}
+
+Now let $G=(V,E)$ be a nonempty loopless bridgeless cubic graph. Let
+\[
+  H=\{(v,e)\in V\times E : v\text{ is incident to }e\}
+\]
+be its set of half-edges; since $G$ is loopless and cubic, each edge
+contributes two half-edges and each vertex belongs to three, so
+$|H|=3|V|=2|E|$. Set
+\[
+  M=(S^2)^H,
+\]
+endowed with the product symplectic form $\omega$ obtained from the
+standard round area form of total area $4\pi$ on each unit sphere $S^2$.
+Write $u=(u_{v,e})_{(v,e)\in H}\in M$, and define
+\begin{align*}
+  L_V&=\Bigl\{u\in M:\sum_{e\ni v}u_{v,e}=0
+       \text{ for every }v\in V\Bigr\},\\
+  L_E&=\bigl\{u\in M:u_{v,e}+u_{w,e}=0
+       \text{ for every }e\in E\text{ incident to }v,w\bigr\},
+\end{align*}
+where $e\ni v$ runs over the three edges incident to $v$. Then $L_V$ is a
+product over $V$ of copies of the \emph{equilateral-triangle Lagrangian}
+\[
+  L_\triangle=\{(u_1,u_2,u_3)\in(S^2)^3:u_1+u_2+u_3=0\},
+\]
+and $L_E$ is a product over $E$ of copies of the graph of the antipodal
+map, known as the \emph{antidiagonal sphere},
+\[
+  A=\{(a,-a):a\in S^2\}\cong S^2.
+\]
+For any $(u_1,u_2,u_3)\in L_\triangle$, expanding
+$\norm{u_1+u_2}^2=\norm{-u_3}^2=1$ yields $u_i\cdot u_j=-1/2$ for all
+$i\neq j$, so the three unit vectors form the vertices of an ordered
+equilateral triangle on a great circle. The diagonal action of $\SO(3)$ on
+$L_\triangle$ is therefore simply transitive, giving
+$L_\triangle\cong\SO(3)\cong\RP^3$.
+
+Fix an orientation of $G$. Every intersection point $u\in L_V\cap L_E$
+defines an $S^2$-flow $x:E\to S^2$: if an edge $e$ is oriented from $v$ to
+$w$, set $x(e)=u_{v,e}$. Then $u_{w,e}=-x(e)$ by the defining equation of
+$L_E$, and the defining equation of $L_V$ at each vertex $v$ becomes
+\eqref{eq:kirchhoff}.
+
+Throughout Sections~\ref{sec:intersection}--\ref{sec:proof}, $K$ denotes a
+field of characteristic $2$. In the graph application we use the
+single rational function field $K=\Ftwo(\theta)$. Whenever $K^\times$ appears as a
+coefficient group for cohomology, it is regarded as a discrete abelian
+group under multiplication.
+
+\Needspace{8\baselineskip}
+\section{An intersection theorem in products of spheres}\label{sec:intersection}
+
+Let $N\ge1$, let $M=(S^2)^N$ carry the product symplectic form $\omega$
+giving each factor area $4\pi$, and let $S_1,\dots,S_N$ be the positively
+oriented factor sphere classes generating $H_2(M;\Z)$. Recall that a compact
+Lagrangian submanifold $L\subset(M,\omega)$ is \emph{monotone} if there
+exists a constant $\tau>0$ such that $\omega(B)=\tau\,\mu(B)$ for all
+$B\in\pi_2(M,L)$, where $\mu:\pi_2(M,L)\to\Z$ is the Maslov index; its
+\emph{minimal Maslov number} is $N_L=\min\{\mu(B)>0:B\in\pi_2(M,L)\}$.
+Because $\omega|_L=0$ whereas every factor sphere satisfies
+$\omega(S_i)=4\pi$ and $c_1(S_i)=2$, the ambient manifold $M$ has minimal
+Chern number $2$, and every monotone Lagrangian in $M$ automatically has
+$\mu(S_i)=4$ in $\pi_2(M,L)$ and monotonicity constant $\tau=\pi$, meaning
+$\omega(B)=\pi\mu(B)$ for all $B\in\pi_2(M,L)$.
+
+By the universal coefficient theorem, a cohomology class
+$\chi\in H^2(M;K^\times)$ (which we call a \emph{twisting class}) is
+uniquely determined by assigning nonzero weights $q_1,\dots,q_N\in K^\times$
+to $S_1,\dots,S_N$. Following Remark~1.16(iii) and Appendix~C.3 of
+\citep{Sm26}, we twist the quantum cohomology and compact monotone Fukaya
+category of $M$ by $\chi$: in quantum cohomology each pseudoholomorphic
+sphere $u$ is weighted by $\chi([u])$, while in the Fukaya category
+pseudoholomorphic curves are weighted using a multiplicative $2$-cocycle
+$b$ representing $\chi$ together with trivializations along the
+Lagrangians. The ordinary closed--open product law, open--closed adjunction,
+and split-generation criterion are used with these same weights.
+Remark~1.16(iii) of \citep{Sm26} explains the background-twist extension;
+the coefficient is multiplicative at every boundary gluing. The
+comparison arguments below use only the native torus operations and
+finite or formal algebra. Working over characteristic $2$ allows us to omit signs
+and pin structures, while orientability of a compact monotone Lagrangian
+$L\subset M$ (with $N_L\ge2$) supplies a $\Z/2$-grading (see Section~2.2 of
+\citep{Sm26}). To specify a trivialization of $\chi|_L$, we equip $L$ with
+a \emph{lift} $\widetilde\chi\in H^2(M,L;K^\times)$ of $\chi$, given at the
+cochain level by a $1$-cochain $a_L$ on $L$ with $\delta a_L=b|_L$. Since
+$H^1(M;K^\times)=0$, the long exact cohomology sequence of the pair $(M,L)$
+shows that a lift exists if and only if $\chi|_L=1$, and any two lifts
+differ by a rank-one $K$-local system in $H^1(L;K^\times)$. For each pair
+$(L,\widetilde\chi)$, its \emph{disc potential} is the element
+\[
+  m_0(L)=\sum_{\mu(B)=2} n_B\,\widetilde\chi(B)\in K,
+\]
+where $B$ ranges over classes in $\operatorname{im}(\pi_2(M,L)\to H_2(M,L;\Z))$
+of Maslov index $2$ and $n_B\in\Ftwo$ is the mod-$2$ count of
+$J$-holomorphic discs in class $B$ passing through a generic point of $L$
+for a regular $\omega$-compatible almost complex structure $J$. Since $M$
+has minimal Chern number $2$, Chern-one sphere bubbling is absent, and
+weighting pseudoholomorphic strips and polygons by the relative evaluations
+of these cochains (which are multiplicative under gluing) equips the
+$\chi$-twisted Floer cochain space $\CF^*_\chi(P,Q)$ over $K$ with a
+differential $d$ satisfying $d^2=(m_0(P)-m_0(Q))\id$ (see Sections~2.2
+and~2.4 of \citep{Sm26}); hence the Floer cohomology $\HF^*_\chi(P,Q)$ is
+defined whenever $m_0(P)=m_0(Q)$. Pairs $(L,\widetilde\chi)$ with
+$m_0(L)=0$ form the objects (or \emph{branes}) of the $\Z/2$-graded
+$K$-linear compact monotone Fukaya category $\Fuk_\chi(M)_0$.
+
+\begin{theorem}\label{thm:intersection}
+Let $N\ge1$, let $M=(S^2)^N$ have equal-area factors of area $4\pi$, let
+$K$ be a field of characteristic $2$, and choose
+$\lambda_1,\dots,\lambda_N\in K^\times$. Let
+$\chi\in H^2(M;K^\times)$ assign weights $q_i=\lambda_i^2$ to the
+positively oriented factor sphere classes. Suppose that $P,Q\subset M$ satisfy the following conditions:
+\begin{enumerate}
+  \item $P$ and $Q$ are compact connected orientable monotone Lagrangians
+    with minimal Maslov number at least $2$;
+  \item $P$ and $Q$ carry lifts $\widetilde\chi_P\in H^2(M,P;K^\times)$ and
+    $\widetilde\chi_Q\in H^2(M,Q;K^\times)$ of $\chi$ with vanishing disc
+    potentials $m_0(P)=m_0(Q)=0$;
+  \item $\HF^*_\chi(P,P)\neq0$ and $\HF^*_\chi(Q,Q)\neq0$.
+\end{enumerate}
+Then $\HF^*_\chi(P,Q)\neq0$. In particular, $P$ and $Q$ intersect and
+remain mutually nondisplaceable under Hamiltonian isotopies.
+\end{theorem}
+
+\subsection{Projection corners over a formal power-series ring}\label{subsec:mf}
+
+Let $R=K[[t_1,\ldots,t_N]]$ over a field of characteristic two,
+with maximal ideal $\mathfrak m=(t_1,\ldots,t_N)$, and let
+$\mathcal P\in\mathfrak m$. A finite free matrix factorization is a
+finite free parity-graded $R$-module with an odd matrix $a$ satisfying
+$a^2=\mathcal P\id$. For differentials $a,b$ the total morphism
+complex consists of all matrices of the appropriate size, with
+$D(x)=bx+xa$. Then $D^2=0$ and
+$D(yx)=D(y)x+yD(x)$.
+
+\begin{lemma}[Formal projection corners]\label{lem:mf-nonorthogonality}
+Let $E,F$ be finite free factorizations of $\mathcal P$. Let $[e]$
+and $[f]$ be nonzero even idempotents in their endomorphism
+cohomologies. Then $[f]H^*\Hom(E,F)[e]\ne0$.
+\end{lemma}
+\begin{proof}
+Choose closed matrices representing the projections. First, their
+classes remain nonzero after reduction to the residue field $K$.
+Indeed, suppose the reduction of $e$ is a boundary and lift a
+primitive to $a$. Write $e^2-e=Dh$ and put $z=e-Da$. Then
+$Dz=0$, and $z$ is zero modulo the maximal ideal. Hence $1-z$ is
+invertible: its determinant reduces to $1$. Its inverse is closed,
+by applying $D$ to $(1-z)(1-z)^{-1}=1$. Finally,
+\[
+ e(1-z)=D(ea-h),\qquad
+ e=D\bigl((ea-h)(1-z)^{-1}\bigr),
+\]
+contradicting $[e]\ne0$. The same argument applies to $f$.
+This uses only finite matrix inversion over a local ring.
+
+We next descend vanishing of a mixed corner along the coordinates.
+After setting $t_1,\ldots,t_{i-1}$ to zero, let $t=t_i$ and
+write bars for reduction modulo $t$. Multiplication by $t$ is
+injective on every matrix entry. Write $\Pi(x)=fxe$; its induced
+map on cohomology is idempotent. Suppose this induced map is zero.
+For a residue cycle $\bar z$, lift $z$ and write $Dz=tu$.
+Regularity gives $Du=0$, hence $\Pi(u)=Dv$ for some $v$.
+The cochain $\Pi(z)-tv$ is closed. Applying $\Pi$ again gives
+a boundary upstairs; after reduction, $\bar\Pi^2(\bar z)$ is a
+boundary downstairs. Since the reduced projections are idempotent
+in cohomology, this proves
+\begin{equation}\label{eq:projection-descent}
+ [\Pi]=0\quad\Longrightarrow\quad[\bar\Pi]=0.
+\end{equation}
+
+At the final residue field, $\mathcal P(0)=0$. Split each square-zero
+vector-space complex into homology representatives and contractible
+pairs. Total morphism cohomology then identifies, compatibly with
+composition, with all linear maps between the homologies. The two
+surviving idempotents have nonzero images. A rank-one map between
+those images gives a nonzero corner, in one of the two parities.
+Now apply \eqref{eq:projection-descent} back through the parameters.
+\end{proof}
+
+
+\subsection{Finite matrix comparisons from the torus operations}
+\label{subsec:universal-model}\label{subsec:mirror}
+
+A \emph{strong superfiltered exterior model} is a strictly unital,
+minimal, uncurved $A_\infty$-algebra $\mathcal A$ on $\Lambda^*V$,
+with $V$ finite-dimensional, such that $\mu^k$ has exterior filtration
+degree $2-k$. Its leading operations are exterior multiplication for
+$k=2$ and zero otherwise. Every remaining term lowers exterior degree
+by at least two relative to this bound. The positive-area higher
+operations need not vanish.
+
+The following finite formulas are the object, unary, and binary parts
+of algebraic insertion \bothcite{Sm22}, Section~3.1. We need only
+these formulas on each pair of finite source twists.
+
+\begin{lemma}[Finite matrix comparison]\label{lem:finite-matrix-comparison}
+Let $\mathcal A$ be a strong superfiltered exterior model on
+$\Lambda V$, choose a basis $e_1,\ldots,e_N$ of $V$, and let
+$T$ be the object of its associated one-object $A_\infty$ category.
+Put $R=K[[t_1,\ldots,t_N]]$ and $v=\sum_i t_i e_i$.
+There is a scalar $\mathcal P\in(t_1,\ldots,t_N)^2$ such that
+every finite one-sided twist $X$ over $\mathcal A$ has a finite
+free matrix factorization $E_X$ of $\mathcal P$. There are chain
+maps
+\[
+ L_{X,Y}:\hom_{\operatorname{Tw}(\mathcal A)}(X,Y)
+ \longrightarrow\Hom_R(E_X,E_Y)
+\]
+which are quasi-isomorphisms over $K$ and preserve composition on
+cohomology.
+\end{lemma}
+\begin{proof}
+Write $\delta_X$ for the strictly triangular Maurer--Cartan matrix
+of $X$, and extend operations by finite matrix-path sums. Set
+\[
+ \mathcal P\,1=\sum_{k\ge2}\mu^k(v,\ldots,v),\qquad
+ E_X=R\otimes_K\hom(T,X).
+\]
+Filtration and parity make $\mathcal P$ scalar: the leading
+exterior-degree-two term is $v\wedge v=0$. Minimality gives
+$\mathcal P\in\mathfrak m^2$. Define, with repeated arguments
+abbreviated by powers,
+\begin{align*}
+ d_X(a)&=\sum_{r,k\ge0}
+  \mu^{r+k+1}(\delta_X^r,a,v^k),\\
+ L_f(a)&=\sum_{r,s,k\ge0}
+  \mu^{r+s+k+2}(\delta_Y^r,f,\delta_X^s,a,v^k),\\
+ H(g,f)(a)&=\sum_{r,s,t,k\ge0}
+  \mu^{r+s+t+k+3}
+   (\delta_Z^r,g,\delta_Y^s,f,\delta_X^t,a,v^k).
+\end{align*}
+Every formal coefficient is a finite sum: the power of $v$ is
+fixed by its monomial degree, while triangularity bounds all
+$\delta$ strings. Grouping the $A_\infty$ identities by the
+one, two, or three displayed morphism inputs gives
+\begin{align*}
+ d_X^2&=\mathcal P\id,\\
+ d_YL_f+L_fd_X&=L_{\mu^1_{\rm Tw}f},\\
+ d_ZH(g,f)+H(g,f)d_X
+ &=L_{\mu^2_{\rm Tw}(g,f)}+L_gL_f\\
+ &\quad+H(\mu^1_{\rm Tw}g,f)+H(g,\mu^1_{\rm Tw}f).
+\end{align*}
+The Maurer--Cartan terms vanish. Insertions of the remaining
+curvature $\mathcal P1$ vanish by strict unitality, except for
+the binary term in the first identity. Thus $E_X$ is a matrix
+factorization, $L$ is a chain map, and $H$ gives composition
+compatibility on cohomology. Only these identities are required;
+no full target $A_\infty$ functor is constructed.
+
+For one untwisted summand, the leading comparison is exterior
+multiplication into the endomorphism complex of
+$(R\otimes_K\Lambda V,v\wedge-)$. The ordinary Koszul calculation
+for the regular sequence $t_1,\ldots,t_N$ makes its cone acyclic.
+Choose a homogeneous contraction $h$ for this leading cone. For
+the full cone differential $D$, the defect
+$U=1-(Dh+hD)$ strictly lowers bounded exterior degree, hence is
+nilpotent. Since $DU=UD$,
+\[
+ h(1+U+\cdots+U^{r-1})
+\]
+contracts the full cone when $U^r=0$. Thus the one-summand
+comparison is a quasi-isomorphism over $K$.
+
+For arbitrary $X,Y$, filter matrix components from summand $i$
+to summand $j$ by the finite index weight $j-i$, choosing the
+triangular convention in which every $\delta$ entry advances its
+index. Every term containing a $\delta$ strictly raises the
+weight. On associated graded pieces, $L$ is a direct sum of
+shifted copies of the one-summand comparison. The same finite
+contraction correction, now using this finite index filtration,
+shows that $L_{X,Y}$ is a quasi-isomorphism.
+\end{proof}
+
+\begin{lemma}[Finite comparisons and retracts]\label{lem:finite-comparison-retracts}
+Let $T$ split-generate a cohomologically unital $A_\infty$ category.
+Suppose that every pair of finite twists of $T$ has a finite
+matrix comparison as in \Cref{lem:finite-matrix-comparison}, over
+the same local power-series ring and scalar potential vanishing
+at its closed point. Then any two objects with nonzero
+self-morphism cohomology have nonzero total morphism cohomology.
+\end{lemma}
+\begin{proof}
+Split-generation realizes the two objects as retracts of finite
+twists $X,Y$. Their projections are nonzero even idempotents in
+$H^*\hom(X,X)$ and $H^*\hom(Y,Y)$. The Hom isomorphisms and
+binary composition compatibility send these to nonzero
+idempotents in the matrix endomorphism cohomologies and identify
+the mixed corners. The matrix corner is nonzero by
+\Cref{lem:mf-nonorthogonality}. Compressing by the original
+retract maps gives a nonzero morphism between the original
+objects. No unit-compatibility condition on the matrix comparison
+is needed.
+\end{proof}
+
+
+\subsection{Generation from a finite closed--open jet}
+\label{subsec:finite-jet}
+
+\begin{lemma}\label{lem:finite-jet}
+Let $\mathcal A$ be a strong superfiltered exterior model on
+$\Lambda\langle e_1,\ldots,e_N\rangle$ with
+$\mu^2(e_i,e_j)=\mu^2(e_j,e_i)$ for all $i,j$. Put
+$Q=K[\varepsilon_1,\ldots,\varepsilon_N]/(\varepsilon_i^2)$.
+Suppose a unital algebra map $c:Q\to\HH^*(\mathcal A)$ has
+even full Hochschild cocycle representatives $\xi_i$ of
+$c(\varepsilon_i)$ with $\xi_i^0=0$. Suppose their components on
+degree-one inputs are scalar and
+\[
+ \xi_i^1(e_j)=M_{ij}1,\qquad\det M\ne0.
+\]
+Then $c$ is injective.
+\end{lemma}
+\begin{proof}
+We use the square-zero algebra
+$S=K[t_1,\ldots,t_N]/(t_i^2)$ and separate one-variable
+quadratic probes. No normalized Hochschild model is needed.
+
+For commuting nilpotent variables, insert $v=\sum_jt_je_j$
+before, between and after inputs of the operations, writing the
+result as $\mu_v$. All sums are finite. Filtration and parity give
+scalar curvature $\mu_v^0=P1$, with $P\in(t)^2$.
+Strict unitality makes $d_v=\mu_v^1$ square-zero and a derivation
+for $a*b=\mu_v^2(a,b)$. Set $g_j=d_ve_j$. Filtration makes
+$g_j$ scalar, while minimality and binary commutation give
+$g_j\in(t)^2$.
+
+For $I=\{i_1<\cdots<i_s\}$ let $w_I$ be the fixed
+left-nested $*$-product of the $e_{i_j}$, with
+$w_\varnothing=1$. Its leading term is the exterior monomial
+indexed by $I$, so the $w_I$ form a basis by a finite triangular
+inverse. The derivation identity gives
+\begin{equation}\label{eq:finite-koszul}
+ d_vw_I=\sum_{j\in I}g_jw_{I\setminus\{j\}}.
+\end{equation}
+No chain-level associativity is used.
+
+For any full Hochschild cochain $\phi$, let
+$\operatorname{ev}_v\phi=\sum_r\phi^r(v,\ldots,v)$.
+Expanding insertions gives
+\[
+ \operatorname{ev}_v(b\phi)
+ =d_v\operatorname{ev}_v\phi+\phi_v^1(P1),\qquad
+ \operatorname{ev}_v(\phi\smile\psi)
+ =\mu_v^2(\operatorname{ev}_v\phi,\operatorname{ev}_v\psi).
+\]
+We retain the curvature error. Write
+$\operatorname{ev}_v\xi_i=y_i1$, so
+$y_i=\sum_jM_{ij}t_j+O((t)^2)$.
+The square relation supplies a full cochain $\psi_i$ with
+$b\psi_i=\xi_i\smile\xi_i$.
+
+Minimality and strict unitality imply
+$(b\phi)^2(1,1)=\phi^1(1)$: the three binary terms sum to
+$\phi^1(1)$ in characteristic two, and all other terms vanish.
+Applying this first to $\xi_i$ and then to $\psi_i$, using
+$\xi_i^0=0$, gives
+$\xi_i^1(1)=\psi_i^1(1)=0$.
+Thus $u_i=(\psi_i)_v^1(1)$ has zero constant coefficient.
+The insertion identities say
+\[
+ y_i^2 1=d_v\operatorname{ev}_v\psi_i+Pu_i.
+\]
+Comparing scalar coefficients in \eqref{eq:finite-koszul} gives
+\begin{equation}\label{eq:jet-curvature-relation}
+ y^2=Ag+Pb,\qquad b_i\in(t).
+\end{equation}
+The constant matrix $A_0=A(0)$ consists of the coefficients of
+$w_{\{j\}}(0)$ in $\psi_i^0$, so it is independent of the probe.
+
+For each $k$, set $v=ue_k$ over $K[u]/(u^3)$, and let
+$C_{jk}$ be the coefficient of $u^2$ in $d_{ue_k}e_j$.
+The error $Pb$ has order at least three, and $g$ has no
+constant or linear term. Comparing quadratic coefficients in
+\eqref{eq:jet-curvature-relation} gives
+\[
+ A_0C=(M_{ik}^2)_{ik},\qquad
+ \det(A_0)\det(C)=(\det M)^2\ne0.
+\]
+Hence $A_0$ is invertible.
+
+Now work over $S$. Its maximal ideal is nilpotent, so $A$ is
+invertible. Every augmentation-zero element of $S$ has square
+zero in characteristic two. Thus \eqref{eq:jet-curvature-relation}
+gives $g_i\in(P)$ for every $i$.
+Partial derivatives descend to $S$, because they preserve
+$(t_i^2)$ in characteristic two, and finite insertion gives
+$g_i=\partial_iP$.
+To verify this without differentiating in a cube quotient, form
+the scalar polynomial
+$\widetilde P\,1=\sum_{r=2}^{N+1}\mu^r(v,\ldots,v)$
+before reduction. Its reduction is $P$, and differentiating chooses
+one inserted $e_i$, giving $g_i$ after reduction to $S$.
+
+The relations $\partial_iP\in(P)$ and $P(0)=0$ force $P=0$.
+Indeed, induct through the iterated dual-number presentation.
+Write $P=a+\epsilon b$ over the algebra on one fewer variable.
+Reducing the older relations modulo $\epsilon$ kills $a$ by
+induction. The newest relation has left side $b$ in the scalar
+summand; taking scalar components of $b=Pc$ then kills $b$.
+Consequently all $g_i=0$, and \eqref{eq:finite-koszul} gives
+$d_v=0$ over $S$.
+
+Since the curvature is now zero, evaluation of every full
+Hochschild cochain is a chain map to this zero-differential
+complex. The cup identity therefore descends to cohomology; on scalar
+unit values its product is ordinary multiplication. It detects the quantum socle:
+\[
+ c(\varepsilon_1\cdots\varepsilon_N)
+ \longmapsto y_1\cdots y_N\,1
+ =\det(M)t_1\cdots t_N\,1\ne0.
+\]
+Terms using a higher-order part have total degree at least $N+1$
+and vanish; the remaining permanent is the determinant in
+characteristic two. Every nonzero ideal of $Q$ contains the top
+squarefree monomial, by multiplying an inclusion-minimal nonzero
+monomial by its complement. Applying this to $\ker c$ proves
+injectivity.
+\end{proof}
+
+
+\begin{proof}[Proof of \Cref{thm:intersection}]
+Let $T=(S^1)^N\subset(S^2)^N$ be the product of equators. The
+$2N$ hemisphere classes form a basis of $H_2(M,T;\Z)$ and
+$H_1(M,T;\Z)=0$. Thus $\chi$ has a relative lift giving weights
+$1,q_i$ to the two hemispheres of factor $i$. Equip $T$ with
+monodromies $\lambda_i$ and denote the resulting brane by $T_\lambda$.
+The two weighted hemisphere counts in each factor are
+$\lambda_i$ and $q_i\lambda_i^{-1}=\lambda_i$. They cancel, so
+$m_0(T_\lambda)=0$. Its self-Floer differential can be computed without splitting
+the strip data. Use the product height Morse function and the ring
+$R_0=K\ltimes K^N$, with $\epsilon_i\epsilon_j=0$ for all $i,j$.
+On one side of $T_\lambda$, multiply the $i$th monodromy by
+$1+\epsilon_i$. Both hemisphere weights acquire this same factor,
+since $(1+\epsilon_i)^{-1}=1+\epsilon_i$, so both mixed
+curvatures vanish. The differential is
+$D_{R_0}=D+\sum_i\epsilon_iQ_i$ and $DQ_i=Q_iD$.
+The two circle Morse arcs have transport sum $\epsilon_i$.
+The coefficient-natural exact local comparison gives their coordinate
+raising operators on a common basis indexed by $\{0,1\}^N$;
+positive Maslov index lowers total Morse degree. The argument of
+\Cref{lem:product-raising}, with coordinate range $\{0,1\}$,
+therefore gives $D=0$ on all $2^N$ generators.
+
+Use a perfect-Morse model for this torus. Its zero-energy operations
+are ordinary torus cochains, and positive Maslov index lowers
+exterior degree by a positive even amount. Associative
+$A_\infty$ formality of the ordinary torus, followed by filtered
+unit strictification, gives a strong superfiltered exterior model
+$\mathcal A$; see \citep{Sm22}, Section~6.2 and Lemma~6.2.
+The comparison is uncurved and preserves the unit and the chosen
+basis of $H^1(T;K)$ in its linear part. No formality of the
+positive-area operations is claimed.
+
+We record the small geometric calculations used for generation.
+Choose coherent perturbations relative to the regular split data in
+these low arities, and transport the resulting cocycles by the
+filtered comparison. Choose distinct minimum and maximum points $r_j,p_j$ on each
+circle. In the cohomological Morse convention, inputs lie on stable
+manifolds and outputs on unstable manifolds. Thus the unit output
+is at $r=(r_j)$, while the degree-one input $e_j$ imposes its
+$j$th coordinate $p_j$.
+The binary products of distinct $e_i,e_j$ commute. Their classical
+part is exterior multiplication; a quantum scalar correction has
+Maslov index two and can move only one factor, whereas the two
+input constraints would require both factors to move. For equal
+indices the commutator is zero in characteristic two. These
+relations are preserved by the minimal-model comparison.
+
+The quantum algebra is
+\[
+ \begin{gathered}
+ \QH^*_\chi(M)=K[x_1,\ldots,x_N]/(x_i^2-q_i)\\
+ =K[\varepsilon_1,\ldots,\varepsilon_N]/(\varepsilon_i^2),
+ \qquad \varepsilon_i=x_i-\lambda_i.
+ \end{gathered}
+\]
+Represent $x_i$ by the pole divisor in factor $i$, disjoint from
+$T$. Its nullary and unary closed--open counts are
+\begin{equation}\label{eq:torus-co-jet}
+ CO^0(x_i)=\lambda_i1,\qquad
+ CO^1(x_i)(e_j)=\lambda_i\delta_{ij}1.
+\end{equation}
+The pole excludes zero-energy discs. For the unary count, the
+unit output forces total Maslov index two, so the interior-marked
+vertex is the sole nonconstant hemisphere, moving factor $i$.
+If $j\ne i$ the stationary coordinate cannot meet $p_j$; if $j=i$
+the boundary mark meets $p_i$ exactly once, with weight $\lambda_i$.
+
+Use the actual closed--open unit cocycle. Its corresponding counts
+are
+\[
+ CO^0(1)=1,\qquad CO^1(1)(e_j)=0.
+\]
+Positive Maslov index would give negative output degree. The
+nullary constant configuration is the point $r$. In the unary
+constant tree, the path from the unit output to the input stays
+at $r$: constant vertices and finite Morse segments through this
+critical point preserve it. Hence it cannot meet $p_j$. This also
+covers a stable constant leaf carrying the interior mark.
+The same observation excludes a pole hemisphere lying off the
+input--output path in \eqref{eq:torus-co-jet}.
+
+Set $\xi_i=CO(x_i)-\lambda_iCO(1)$. Its nullary term is exactly
+zero, and its unary term on $e_j$ is
+$\lambda_i\delta_{ij}1$. Subtracting before transfer is essential:
+an uncurved $A_\infty$ change of model transports this first nonzero
+component only by its linear part; corrections involving the
+second component multiply the vanished nullary term.
+
+On $k$ degree-one inputs, the pole cocycle has output degree
+$2-\mu$, with $\mu\ge2$, and the unit cocycle has output degree
+$-\mu$, with $\mu\ge0$. Every nonzero output is therefore scalar.
+These filtration bounds survive the filtered comparison.
+We keep the resulting full Hochschild cocycles without normalization.
+Thus the hypotheses of \Cref{lem:finite-jet} hold with
+$M=\operatorname{diag}(\lambda_1,\ldots,\lambda_N)$.
+
+The usual unital closed--open product law supplies the algebra map
+required there, including the square relations and the product
+representing the quantum socle. Consequently $CO_{T_\lambda}$ is
+injective. The generation criterion, Theorem~1.1 of \citep{Sm26},
+with the background-twist extension of Remark~1.16(iii), now shows
+that $T_\lambda$ split-generates $\Fuk_\chi(M)_0$.
+
+A pointed $A_\infty$ quasi-isomorphism from the native torus
+algebra to $\mathcal A$ transports each finite Maurer--Cartan
+matrix by the finite sum $\sum_{r\ge1}F^r(\delta^r)$.
+Its unary and binary twisted formulas preserve cohomology and
+composition: the finite index filtration reduces this assertion
+to the linear quasi-isomorphism. This is a comparison of the
+source twists; no inverse model map is assumed.
+Apply \Cref{lem:finite-matrix-comparison} to their images in
+$\mathcal A$. The resulting matrix comparisons use one formal
+power-series ring and one scalar potential $\mathcal P$ with
+$\mathcal P(0)=0$. The potential need not be identified.
+By \Cref{lem:finite-comparison-retracts}, the two nonzero objects
+$P,Q$ have $\HF^*_\chi(P,Q)\ne0$, and hence $P\cap Q\ne\varnothing$.
+
+For any Hamiltonian diffeomorphism $\phi$, transporting the lift of
+$Q$ along the isotopy preserves $\chi$, its disc potential, and its
+self-Floer cohomology. The same proof gives
+$\HF^*_\chi(P,\phi(Q))\ne0$, and hence
+$P\cap\phi(Q)\ne\varnothing$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\section{Local Floer calculations}\label{sec:local}
+
+We compute the required self-Floer groups directly from Hamiltonian
+strips. For a $C^2$-small Morse Hamiltonian, a strip between constant
+chords compactifies to a relative $2$-cycle, and its coefficient is
+$\widetilde\chi([u])$. Thus relative-class counts specialize directly to
+the twisted Floer differential. Ordinary weighted Floer continuation
+identifies these local choices with the coherent Floer data used in
+\Cref{sec:intersection}.
+
+\subsection{The equilateral-triangle Lagrangian and its minimal discs}%
+\label{subsec:triangle-discs}
+
+Write $X=(\CP^1)^3\cong(S^2)^3$, with area $4\pi$ on each factor, and
+put $L=L_\triangle=\{(u_1,u_2,u_3):u_1+u_2+u_3=0\}$.
+The identification $L\cong\SO(3)\cong\RP^3$ from
+\Cref{sec:reduction} shows that $L$ is compact, connected, orientable,
+and three-dimensional. It is Lagrangian directly: the tangent vectors
+induced by $\xi,\eta\in\R^3$ satisfy
+\[
+ \sum_{i=1}^3\omega_{u_i}(\xi\times u_i,\eta\times u_i)
+ =\left(\sum_{i=1}^3u_i\right)\cdot(\xi\times\eta)=0.
+\]
+Consider the three complex diagonal hypersurfaces
+\[
+ D_1=\{z_2=z_3\},\qquad D_2=\{z_3=z_1\},\qquad D_3=\{z_1=z_2\}.
+\]
+The equations $u_i\cdot u_j=-1/2$ for $i\ne j$ show that
+$L\cap(D_1\cup D_2\cup D_3)=\varnothing$.
+
+\begin{lemma}\label{lem:triangle-classes}
+Write $I_i(B)=B\cdot D_i$ for $B\in H_2(X,L;\Z)$. Then
+\[
+ \mu(B)=2\sum_i I_i(B),\qquad \omega(B)=\pi\mu(B).
+\]
+Thus $L$ is monotone with minimal Maslov number at least two.
+A $J_0$-holomorphic disc of Maslov index two has intersection vector
+$(I_1,I_2,I_3)=e_i$ for some $i$, is somewhere injective, and has
+boundary generating $\pi_1(L)\cong\Z/2$.
+\end{lemma}
+
+\begin{proof}
+The relative homology sequence and $H_1(X;\Z)=0$ give
+\[
+ H_2(X,L;\Z)/\operatorname{im}H_2(X;\Z)
+ \cong H_1(L;\Z)\cong\Z/2.
+\]
+Homomorphisms from this quotient to $\Z$ or $\R$ vanish. Consequently,
+homomorphisms from relative homology to either group agree if they
+agree on ambient sphere classes. The relative Maslov homomorphism is
+the relative first Chern class of the squared complex determinant
+line, with its canonical boundary trivialization along $L$.
+On the factor spheres,
+\[
+ I_i(S_j)=1-\delta_{ij},\qquad
+ \mu(S_j)=4,\qquad \omega(S_j)=4\pi.
+\]
+Applying the observation to the Maslov, area, and intersection
+homomorphisms proves the two formulas.
+
+Positivity of intersection gives $I_i(B)\ge0$ for a
+$J_0$-holomorphic disc; it cannot lie in $D_i$, because its boundary
+lies on $L$. For Maslov index two these integers sum to one. The
+disc therefore meets exactly one divisor, once and with multiplicity
+one. At that point it is transverse to the divisor and has no other
+preimage, so it is somewhere injective. Its boundary is nonzero in
+$H_1(L;\Z)$: otherwise its class would come from $H_2(X;\Z)$ and
+its Maslov index would be divisible by four. Finally,
+$\pi_1(L)\to H_1(L;\Z)$ is an isomorphism.
+\end{proof}
+
+Keep $J_0$ for the curvature calculation. The diagonal $\SO(3)$ action
+makes $(X,L)$ a homogeneous pair, with complexified action given by
+diagonal M\"obius transformations. The homogeneous-disc regularity
+lemma of Evans--Lekili \bothcite{EL15}, Lemma~3.3.1, applies. Thus the
+one-marked Maslov-two moduli space is smooth of dimension three.
+Its evaluation map is $\SO(3)$-equivariant. Differentiating the
+transitive action on $L$ shows that this map is a submersion, hence a
+local diffeomorphism. A marked evaluation fibre is compact: its
+discs have area $2\pi$, whereas each nonconstant disc has area at
+least $2\pi$ and each nonconstant sphere has area at least $4\pi$,
+so bubbling is impossible. The fibre is therefore finite.
+
+Let $n_i\in\Ftwo$ count its discs of intersection type $e_i$.
+Physical rotations identify fibres over different points and preserve
+intersection types. Cyclic factor rotation preserves $J_0$ and
+permutes the three types. These bijections give
+\begin{equation}\label{eq:sym-degree}
+ n_1=n_2=n_3=:n\in\Ftwo.
+\end{equation}
+
+\subsection{Infinitesimal coefficients and product self-Floer groups}%
+\label{subsec:triangle-hf}
+
+We use one finite algebra observation for both the torus and the
+vertex brane. It avoids a Floer product-complex theorem.
+\begin{lemma}[Several raising operators]\label{lem:several-raising}
+Let $C$ have a basis $y_a$ indexed by $a\in\{0,\ldots,r\}^{\Lambda}$,
+where $\Lambda$ is finite, and put $|a|=\sum_v a_v$.
+Suppose endomorphisms $D,Q_v$ satisfy $Dy_0=0$, $DQ_v=Q_vD$,
+and, whenever $a_v<r$,
+\[
+ Q_vy_a=\lambda_{v,a}y_{a+\delta_v}+z_{v,a},\qquad
+ \lambda_{v,a}\ne0,\qquad
+ z_{v,a}\in\langle y_b:|b|<|a|+1\rangle.
+\]
+Then $D=0$.
+\end{lemma}
+\begin{proof}
+Induct on $|a|$. If $|a|>0$, choose $v$ with $a_v>0$ and put
+$b=a-\delta_v$. The induction hypothesis gives
+$0=Q_vDy_b=DQ_vy_b=\lambda_{v,b}Dy_a$. Thus $Dy_a=0$.
+No commutation among the $Q_v$ is required.
+\end{proof}
+
+For a finite set $\Lambda$, use the square-zero coefficient ring
+\[
+ R=K\ltimes K^\Lambda
+   =K[\epsilon_v:v\in\Lambda]/
+      (\epsilon_v\epsilon_w:v,w\in\Lambda).
+\]
+Its dimension over $K$ is $1+|\Lambda|$. Products of any two
+infinitesimal labels vanish, and every $1+u$, $u\in K^\Lambda$,
+is an involutive unit in characteristic two.
+
+\begin{lemma}[Infinitesimal Morse criterion]\label{lem:product-raising}
+Let $P$ be a compact orientable monotone Lagrangian in an equal-area
+product of spheres, of minimal Maslov number at least two, with the
+original relative lift and $m_0(P)=0$.
+Suppose a perfect Morse function has generators $x_a$ indexed by
+$a\in\{0,\ldots,r\}^{\Lambda}$ and Morse index $|a|$.
+Suppose a rank-one $R$-local system $E$ reduces to the trivial system
+over $K$, has $m_0(P,E)=0$, and its
+Morse differential is
+\[
+ d_{M,R}=\sum_v\epsilon_v q_v,\qquad
+ q_vx_a=
+ \begin{cases}
+ x_{a+\delta_v},&a_v<r,\\
+ 0,&a_v=r.
+ \end{cases}
+\]
+Here the original coefficients specialize to $K$ by
+$\epsilon_v\mapsto0$. Then a sufficiently small Hamiltonian
+self-Floer model for $P$ has zero differential, and
+$\HF^0_\chi(P,P)\ne0$.
+\end{lemma}
+\begin{proof}
+Choose the small Morse Hamiltonian with one constant chord for each
+critical point and reference caps in a Weinstein neighbourhood.
+Use regular strip data with the prescribed curvature almost-complex
+structure at the bubbling boundary and regular interior variations,
+as in \bothcite{KS02}. The energy estimate and the escape bound give
+\begin{equation}\label{eq:small-hamiltonian-energy}
+ E\ge0,\qquad |E-\pi\mu(B)|\le\kappa,
+ \qquad \kappa<\min(2\pi,\epsilon_{\mathrm{escape}}).
+\end{equation}
+Thus $\mu(B)\ge0$ is even. A Maslov-zero strip stays in the exact
+neighbourhood and has zero relative class, so its original weight is
+one. The index equation is
+\begin{equation}\label{eq:strip-index}
+ |y_{\rm out}|+\mu(B)=|y_{\rm in}|+1.
+\end{equation}
+
+Place $E$ on only one boundary, using the original relative weight
+multiplied by its boundary transport. This gives one mixed complex
+\[
+ D_R=D+\sum_v\epsilon_vQ_v.
+\]
+Multiplicativity of transport under gluing and equality of the two
+zero curvatures give $D_R^2=0$. Its infinitesimal coefficients yield
+$DQ_v=Q_vD$ for every $v$. No condition on $Q_vQ_w$ is obtained or
+needed.
+
+Apply the exact local Morse--Floer comparison retaining boundary
+transport; see \bothcite{Kr17}, Section~2. It may be constructed by
+starting with the cotangent Morse model and continuing inside the
+exact neighbourhood. Choose the escape bound uniformly over this
+local continuation homotopy. Regard $R$ as a finite-dimensional
+$K$-local system, retaining its $R$-linear transport. The comparison
+has the form
+\[
+ F_R=F_0+\sum_v\epsilon_vF_v,
+ \qquad D_{\mathrm{loc},R}F_R=F_Rd_{M,R}.
+\]
+The constant term $F_0$ preserves integer degrees and is invertible.
+Indeed, a homotopy inverse $G_0$ gives $G_0F_0=1$, since the
+ordinary perfect Morse differential is zero; the two chain spaces
+have the same finite dimensions. The constant comparison identity
+therefore gives $D_0=0$. Its $\epsilon_v$ coefficient then gives
+\[
+ Q_{v,0}F_0=F_0q_v.
+\]
+This is one common comparison for all labels. In general $F_0$ is
+not diagonal, since a degree may contain several critical points.
+
+Use the common basis $y_a=F_0x_a$. The Maslov-zero part of $Q_v$
+has the prescribed coordinate-raising term. By
+\eqref{eq:strip-index}, every positive-area term has lower total
+Morse degree. The same index equation gives $Dy_0=0$, since the
+Maslov-zero differential is already zero. Now
+\Cref{lem:several-raising} gives $D=0$. The minimum generator and
+its coefficient functional detect a nonzero even class.
+\end{proof}
+
+\begin{lemma}[Products of weighted trines]\label{lem:vertex-product-hf}
+Let $\Lambda$ be finite. For each $v\in\Lambda$, let
+$b_{v,1},b_{v,2},b_{v,3}\in K^\times$ satisfy
+$b_{v,1}+b_{v,2}+b_{v,3}=0$. On
+$X_\Lambda=((S^2)^3)^\Lambda$, give the $i$th sphere at $v$ the
+weight $b_{v,j}b_{v,k}$, where $\{i,j,k\}=\{1,2,3\}$.
+The product $P=\prod_vL_{\triangle,v}$ has a relative lift with
+\[
+ m_0(P)=0,\qquad \HF^0_\chi(P,P)\ne0.
+\]
+\end{lemma}
+\begin{proof}
+If $\Lambda$ is empty, $P$ is a point and the assertions are immediate.
+Assume otherwise.
+At each vertex define the relative character
+\[
+ \widetilde\chi_v(B)=\prod_{i=1}^3b_{v,i}^{I_i(B)}.
+\]
+Since $I_j(S_i)=1-\delta_{ij}$, this has the required sphere
+weights. As $H_1((S^2)^3,L_\triangle;\Z)=0$, it determines a
+relative cohomology lift. Take the product of its pullbacks to
+$(X_\Lambda,P)$; no product relative-homology computation is needed.
+The equal counts in \eqref{eq:sym-degree} give
+\[
+ m_0(L_{\triangle,v})
+ =n(b_{v,1}+b_{v,2}+b_{v,3})=0.
+\]
+With product $J_0$, every Maslov-two disc has exactly one
+nonconstant factor: every nonconstant projection has positive even
+Maslov index. Potentials therefore add and $m_0(P)=0$.
+
+Use the local system from
+$\pi_1(P)\cong(\Z/2)^\Lambda$ sending the $v$th generator to
+$1+\epsilon_v$. A Maslov-two disc in factor $v$ has nontrivial
+boundary in that factor by \Cref{lem:triangle-classes}. Thus
+\[
+ m_0(P,E)=\sum_v(1+\epsilon_v)m_0(L_{\triangle,v})=0.
+\]
+Use the separated sum of the ordinary projective quadratic Morse
+functions, each with eigenvalues $0,1,2,3$. The two trajectories
+between adjacent indices are the two arcs of their projective
+coordinate line; their concatenation is the nontrivial loop.
+Their transport sum is $1+(1+\epsilon_v)=\epsilon_v$.
+An index-one product Morse trajectory moves only one factor, so the
+Morse differential is exactly the one in
+\Cref{lem:product-raising}, with $r=3$.
+That lemma proves the result on the whole product brane. There is
+no assertion that its positive-area Floer strips split as products.
+\end{proof}
+
+\begin{lemma}\label{lem:weighted-triangle}
+Let $b_1,b_2,b_3\in K^\times$ satisfy $b_1+b_2+b_3=0$, and let
+$\chi\in H^2(X;K^\times)$ assign weight $b_jb_k$ to $S_i$, where
+$\{i,j,k\}=\{1,2,3\}$. Then $L_\triangle$ admits a relative lift
+for which
+\[
+ m_0(L_\triangle)=0,\qquad
+ \HF^0_\chi(L_\triangle,L_\triangle)\ne0.
+\]
+\end{lemma}
+\begin{proof}
+This is the one-factor case of \Cref{lem:vertex-product-hf}.
+\end{proof}
+
+
+\subsection{Floer cohomology of the antidiagonal sphere}%
+\label{subsec:antidiagonal}
+
+\begin{lemma}\label{lem:edge}
+Equip $S^2\times S^2$ with equal-area factors of area $4\pi$ and assign
+equal weights $q,q\in K^\times$ to the factor sphere classes. The
+antidiagonal $A=\{(a,-a):a\in S^2\}$ is a compact connected orientable
+monotone Lagrangian with minimal Maslov number $4$, and it admits a lift
+$\widetilde\chi\in H^2(S^2\times S^2,A;K^\times)$ of the ambient twisting
+class $\chi$ for which
+\[
+ m_0(A)=0,\qquad \HF^0_\chi(A,A)\ne0.
+\]
+\end{lemma}
+
+\begin{proof}
+The antipodal map is an orientation-reversing isometry and negates the
+round area form, so its graph is Lagrangian. Its fundamental class maps
+to $S_1-S_2$, on which the ambient character is trivial because the two
+weights agree. Thus the background restricts trivially to $A$ and admits
+the indicated relative lift.
+
+The relative homology sequence, using $H_1(A;\Z)=0$, gives
+\[
+ H_2(S^2\times S^2,A;\Z)
+ =\Z\langle S_1,S_2\rangle/\Z\langle S_1-S_2\rangle\cong\Z.
+\]
+Its generator is represented by $S_1$ and has area $4\pi$ and Maslov
+index four. Pairing the relative area and Maslov classes proves
+monotonicity, and the represented generator proves that the minimal
+Maslov number is four. In particular $m_0(A)=0$.
+
+Choose a height function on $A\cong S^2$ and a small Hamiltonian image
+represented in a Weinstein neighborhood by the graph of its differential.
+The actual intersection Floer complex has precisely two generators.
+The local graph-of-a-Hessian index computation gives their Morse
+parities, both even. Since the Floer differential is odd, it vanishes
+for any relative-class coefficients. Either generator represents a
+nonzero even class.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\section{Proof of the main theorem}\label{sec:proof}
+
+By \Cref{lem:cubic-reduction}, it suffices to construct an $S^2$-flow on a
+nonempty loopless bridgeless cubic graph $G=(V,E)$. Use the fixed
+field $K=\Ftwo(\theta)$, where $\theta$ is an indeterminate. Order
+the edges as $e_0,\ldots,e_{m-1}$, and for each $j$ choose a circuit
+$C_j$ containing $e_j$. Define
+\[
+ f_e=\sum_{j:e\in C_j}\theta^j\in\Ftwo[\theta]\subset K.
+\]
+Each circuit characteristic vector is a circulation in characteristic
+two, so $\sum_{e\ni v}f_e=0$ at every vertex. The coefficient of
+$\theta^j$ in $f_{e_j}$ is one; therefore every $f_e$ is nonzero.
+This gives the required nowhere-zero circulation without any field-size
+choice or scalar-avoidance argument.
+
+Put $\lambda_e=f_e^{-1}$ and $q_e=\lambda_e^2$ for every $e\in E$.
+On the symplectic
+manifold $M=(S^2)^H$ of \Cref{sec:reduction}, assign weight $q_e$ to both
+half-edge sphere factors $S_{v,e}$ and $S_{w,e}$ belonging to each edge
+$e\in E$ (with incident vertices $v$ and $w$). This defines a single
+twisting class $\chi\in H^2(M;K^\times)$.
+
+We verify that $L_V$ and $L_E$ satisfy all hypotheses of
+\Cref{thm:intersection} for this twisting class $\chi$. At every vertex
+$v\in V$, write $\lambda_i=\lambda_{e_i}$ for its three incident edges.
+Dividing $f_{e_1}+f_{e_2}+f_{e_3}=0$ by their product gives
+\[
+ \lambda_1\lambda_2+\lambda_1\lambda_3+\lambda_2\lambda_3=0.
+\]
+Set $b_i=\lambda_j+\lambda_k$ for $\{i,j,k\}=\{1,2,3\}$. Then
+\[
+ b_i=\frac{\lambda_j\lambda_k}{\lambda_i}\ne0,\qquad
+ b_1+b_2+b_3=0,\qquad b_jb_k=\lambda_i^2=q_{e_i}.
+\]
+Thus \Cref{lem:weighted-triangle} applies to every factor
+$L_{\triangle,v}$ of $L_V=\prod_{v\in V}L_{\triangle,v}$.
+On every edge $e\in E$, both
+half-edge sphere factors carry weight $q_e$, so \Cref{lem:edge} applies to
+every factor $A_e$ of $L_E=\prod_{e\in E}A_e$.
+
+Let $\chi_v\in H^2((S^2)^3;K^\times)$ and $\chi_e\in H^2((S^2)^2;K^\times)$
+denote the restrictions of $\chi$ to the vertex factor at $v\in V$ and edge
+factor at $e\in E$, respectively, so that
+$\chi=\prod_{v\in V}\pr_v^*\chi_v=\prod_{e\in E}\pr_e^*\chi_e$ under the
+coordinate projections $\pr_v:M\to(S^2)^3$ and $\pr_e:M\to(S^2)^2$. Pulling
+back the local lifts $\widetilde\chi_v\in H^2((S^2)^3,L_{\triangle,v};K^\times)$
+of \Cref{lem:weighted-triangle} and
+$\widetilde\chi_e\in H^2((S^2)^2,A_e;K^\times)$ of \Cref{lem:edge} along
+the maps of pairs $\pr_v:(M,L_V)\to((S^2)^3,L_{\triangle,v})$ and
+$\pr_e:(M,L_E)\to((S^2)^2,A_e)$ produces global lifts of $\chi$:
+\begin{align*}
+  \widetilde\chi_V&=\prod_{v\in V}\pr_v^*\widetilde\chi_v\in H^2(M,L_V;K^\times),\\
+  \widetilde\chi_E&=\prod_{e\in E}\pr_e^*\widetilde\chi_e\in H^2(M,L_E;K^\times).
+\end{align*}
+
+By \Cref{lem:triangle-classes,lem:edge}, both $L_V$ and $L_E$ are compact,
+connected, orientable, monotone Lagrangians with minimal Maslov number
+at least two; for $L_E$ it is four. For the curvature calculation use the product complex structure. A product
+Maslov-two disc has only one nonconstant factor, since each nonconstant
+factor has positive even Maslov index. Thus potentials add, and
+\Cref{lem:weighted-triangle,lem:edge} gives
+\[
+ m_0(L_V)=m_0(L_E)=0.
+\]
+
+Apply \Cref{lem:vertex-product-hf} directly to $L_V$.
+Its mixed coefficient ring has one square-zero label for each
+vertex, and each local curvature vanishes. The entire vertex
+differential is therefore zero. The minimum generator and its
+coefficient functional detect a nonzero even class.
+For $L_E\cong(S^2)^{|E|}$, use the product of height Morse
+functions and a small Hamiltonian image. Every generator has
+even parity, so the odd differential is zero, and the generator
+set is nonempty. Consequently,
+\begin{equation}\label{eq:product-nonvanishing}
+ \HF^0_\chi(L_V,L_V)\ne0,\qquad
+ \HF^0_\chi(L_E,L_E)\ne0.
+\end{equation}
+Ordinary weighted Floer continuation transfers these calculations
+to the coherent data used in \Cref{thm:intersection}.
+
+All hypotheses of \Cref{thm:intersection} hold for $P=L_V$ and $Q=L_E$ with
+the common twisting class $\chi$. Consequently,
+\[
+  \HF^*_\chi(L_V,L_E)\neq0,
+\]
+so $L_V\cap L_E\neq\varnothing$. By the encoding in \Cref{sec:reduction},
+any point of $L_V\cap L_E$ yields an $S^2$-flow on $G$. This completes the
+proof of \Cref{thm:main}.
+
+\Needspace{8\baselineskip}
+\section{Consequences}\label{sec:consequences}
+
+\subsection{Prescribed edge rotations}\label{subsec:rotations}
+
+\begin{corollary}\label{cor:gauge}
+Let $G=(V,E)$ be a loopless bridgeless cubic graph with an arbitrary
+orientation, and assign a rotation $h_e\in\SO(3)$ to each edge $e\in E$.
+Then there exist unit vectors $x(e)\in S^2$ ($e\in E$) such that at every
+vertex $v\in V$,
+\[
+  \sum_{e\text{ out of }v}x(e)-\sum_{e\text{ into }v}h_e x(e)=0.
+\]
+\end{corollary}
+
+\begin{proof}
+If $E=\varnothing$ there is nothing to prove; assume $G$ is nonempty. For
+each edge $e\in E$ oriented from $v$ to $w$, replace the antidiagonal
+factor $A_e\subset S^2\times S^2$ by the twisted graph
+\[
+  A_{e,h}=\{(a,-h_ea):a\in S^2\}.
+\]
+Every proper rotation $h_e\in\SO(3)$ acts on $S^2$ as a Hamiltonian
+diffeomorphism (generated by the height function along its rotation axis),
+so $\id_{S^2}\times h_e$ is a Hamiltonian diffeomorphism of $S^2\times S^2$
+carrying $A_e$ to $A_{e,h}$. Hence $L_{E,h}=\prod_{e\in E}A_{e,h}$ is the
+image of $L_E$ under a Hamiltonian diffeomorphism of $M=(S^2)^H$. By the
+Hamiltonian nondisplaceability conclusion of \Cref{thm:intersection}
+applied to the pair $(L_V,L_E)$ with the twisting class $\chi$ of
+\Cref{sec:proof}, we obtain $L_V\cap L_{E,h}\neq\varnothing$. Setting
+$x(e)=u_{v,e}$ for a point $u\in L_V\cap L_{E,h}$ gives
+$u_{w,e}=-h_ex(e)$, and the defining equation of $L_V$ at each vertex
+yields the claimed conservation identity.
+\end{proof}
+
+Restricting the edge transformations to orientation-preserving rotations in
+$\SO(3)$ is essential. On the theta graph consisting of two vertices joined
+by three parallel edges all oriented in the same direction, the assignment
+$h_1=h_2=I$ and $h_3=-I\in\operatorname{O}(3)\setminus\SO(3)$ forces both
+$x_1+x_2+x_3=0$ and $x_1+x_2-x_3=0$, implying $x_3=0$ and leaving no
+unit-vector solution.
+
+\subsection{Real algebraic coordinates}\label{subsec:algebraic}
+
+\begin{corollary}\label{cor:algebraic}
+Every finite bridgeless graph admits an $S^2$-flow whose edge vectors have
+coordinates in the field $\overline{\Q}\cap\R$ of real algebraic numbers.
+\end{corollary}
+
+\begin{proof}
+Fix an orientation of $G=(V,E)$, and for each $e\in E$ write
+$x(e)=(x_{e,1},x_{e,2},x_{e,3})\in\R^3$. An $S^2$-flow is a solution to the
+finite system of polynomial equations with integer coefficients given by
+\eqref{eq:kirchhoff} together with
+\[
+  x_{e,1}^2+x_{e,2}^2+x_{e,3}^2=1\qquad(e\in E).
+\]
+By \Cref{thm:main}, this system has a solution in $\R^{3|E|}$. By the
+Tarski transfer principle for real closed fields, it also admits a solution
+in $(\overline{\Q}\cap\R)^{3|E|}$.
+\end{proof}
+
+In particular, decision procedures for real closed fields (such as
+cylindrical algebraic decomposition) terminate with an exact $S^2$-flow for
+any finite bridgeless graph.
+
+\Needspace{8\baselineskip}
+\section{An open conjecture}\label{sec:conjecture}
+
+\Cref{cor:algebraic} leaves open how small a subfield of
+$\overline{\Q}\cap\R$ suffices for the coordinates of an $S^2$-flow. Let
+$\mathcal{R}_{\surd}\subset\overline{\Q}\cap\R$ denote the smallest
+subfield of $\R$ closed under taking real square roots
+$a\mapsto\sqrt{a}$ ($a\ge 0$); equivalently, $\mathcal{R}_{\surd}$ is the
+field of real constructible numbers, whose elements lie in finite towers of
+real quadratic extensions of $\Q$.
+
+\begin{conjecture}[Constructible $S^2$-flow conjecture]\label{conj:constructible}
+Every finite bridgeless graph admits an $S^2$-flow with coordinates in
+$\mathcal{R}_{\surd}$.
+\end{conjecture}
+
+By the proof of \Cref{lem:cubic-reduction} (assigning a rational unit
+vector such as $(1,0,0)$ to each loop), \Cref{conj:constructible} is
+equivalent to its restriction to finite loopless bridgeless cubic graphs.
+Every bridgeless graph admitting a nowhere-zero $4$-flow---in particular,
+every $3$-edge-colorable cubic graph---already satisfies the conjecture
+over $\Q(\sqrt{2})$: three even subgraphs covering each edge twice yield
+circulations $c_1,c_2,c_3\in\{0,\pm1\}^E$ with two nonzero entries per
+edge, giving the $S^2$-flow $(c_1,c_2,c_3)/\sqrt{2}$. In contrast to the
+universal $64$-vector $S^5$-flow over $\Q(\sqrt{3})$ in \citep{Ul26b},
+\Cref{conj:constructible} permits the real quadratic tower and its height
+to depend on the graph.
+
+\begin{thebibliography}{Ul26a}
+\bibitem[BJJ83]{BJJ83}\paperreference{BJJ83}
+\bibitem[EL15]{EL15}\paperreference{EL15}
+\bibitem[Ja07]{Ja07}\paperreference{Ja07}
+\bibitem[Kr17]{Kr17}\paperreference{Kr17}
+\bibitem[KS02]{KS02}\paperreference{KS02}
+\bibitem[Sm22]{Sm22}\paperreference{Sm22}
+\bibitem[Sm26]{Sm26}\paperreference{Sm26}
+\bibitem[Th14]{Th14}\paperreference{Th14}
+\bibitem[Tu54]{Tu54}\paperreference{Tu54}
+\bibitem[Ul26a]{Ul26a}\paperreference{Ul26a}
+\bibitem[Ul26b]{Ul26b}\paperreference{Ul26b}
+\end{thebibliography}
+
+\end{document}
