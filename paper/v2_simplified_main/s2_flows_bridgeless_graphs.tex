@@ -301,7 +301,7 @@ commit
 \author{AI-Slop}
 \date{1 December 2026}
 \hypersetup{
-  pdftitle={Graph Puzzles II.2: S2-flows on bridgeless graphs, revision 15},
+  pdftitle={Graph Puzzles II.2: S2-flows on bridgeless graphs, revision 16},
   pdfauthor={AI-Slop},
   colorlinks=true,
   linkcolor=blue!50!black,
@@ -693,6 +693,64 @@ connectedness gives $U\subset K$, contradicting unboundedness of
 $U$. Therefore $K\cap U=\varnothing$.
 \end{proof}
 
+\begin{lemma}[A fixed window from horizontal ends]\label{lem:horizontal-window}
+Let $u:[0,1]^2\to\CC$ be continuous, with associated strip map $v$
+as in \Cref{lem:planar-image-barrier}. Fix
+\[
+ Q=\{z:|\Re z|\le R,\ |\Im z|\le B\}
+\]
+and a finite set $F\subset\mathbb R$. Suppose both asymptotic faces
+of $u$ lie in $Q$. Suppose also that the two horizontal boundary
+faces satisfy $|\Im u|\le B$, and outside $|\Re u|\le R$ their
+imaginary parts belong to $F$. If $v$ is holomorphic wherever its
+value lies outside $Q$, then $u([0,1]^2)\subset Q$.
+The same window works for any family satisfying these same conditions.
+\end{lemma}
+
+\begin{proof}
+First exclude a value $c$ with $\Re c>R$ and $\Im c\notin F$.
+Choose an open interval $(a,b)$ containing $\Im c$ and disjoint
+from $F$. The region
+\[
+ U=\{z:\Re z>R,\ a<\Im z<b\}
+\]
+is open, connected and unbounded. All four boundary faces avoid
+it, so \Cref{lem:planar-image-barrier} excludes $c$ from the entire
+compactified image.
+
+Now suppose an interior strip point maps to $c$ with $\Re c>R$
+and $\Im c\in F$. In the connected open source strip, the fibre
+of $c$ is closed, nonempty and proper: if the whole open strip
+mapped to $c$, continuity would contradict either asymptotic face
+lying in $Q$. Some point of the fibre therefore has a nonconstant
+germ, since otherwise that fibre would also be open. The map is
+holomorphic near that point, so its image contains a neighbourhood
+of $c$. This neighbourhood contains a point with the same real
+part and imaginary part outside the finite set $F$, contradicting
+the first paragraph. Thus $\Re v\le R$ throughout the open strip.
+Its density in the compactification and continuity give the same
+inequality on the whole square.
+
+Apply the argument to $-u$ for the other vertical side. For the
+upper and lower sides apply it to $-iu$ and $iu$, with the finite
+set empty: their boundary real parts are already bounded by $B$.
+These four inequalities give the claimed rectangle. Every bound
+used only the displayed common data, proving the family statement.
+\end{proof}
+
+For a Floer strip $w$ in $\CC\times M$, write $v=\pi\circ w$.
+Choose the perturbation data outside $Q$ so that
+\[
+ d\pi\circ J=i\,d\pi,\qquad d\pi(X_H)=0.
+\]
+Applying $d\pi$ to $w_s+J(w_t-X_H)=0$ gives
+$v_s+i v_t=0$. Smoothness and the ordinary Cauchy--Riemann
+criterion give the holomorphicity used above. This also applies
+to moving-boundary data outside a common window. Horizontal
+isotopies preserve the finitely many end heights there, so their
+entire boundary tracks satisfy the same conditions.
+
+
 \begin{proposition}\label{prop:cone}
 Suppose that $P,L,L_1,L_2$ have zero weighted disc potential.
 If two of
@@ -704,9 +762,12 @@ vanish, the third vanishes.
 \end{proposition}
 
 \begin{proof}
-Choose the two planar test curves of Biran--Cornea
-\bothcite[0.1cm]{BC13}, Lemma~4.4.1. All generators of the resulting
-strip modules lie in cylindrical end fibres. Apply
+Use the two planar test curves and the data of Biran--Cornea
+\bothcite[0.1cm]{BC13}, Lemma~4.4.1. These data make the planar strip
+projections holomorphic outside the central box, including the
+neighbourhoods of the end generators. All generators of the resulting
+strip modules lie in
+cylindrical end fibres. Apply
 \Cref{lem:planar-image-barrier} to the unbounded planar regions
 cut out by these curves and the projected ends. This gives the
 projection exclusions of their Lemma~4.4.1: one module and its
@@ -716,18 +777,13 @@ end complexes in an appropriate order, with strip map
 \begin{equation}\label{eq:two-block}
  D(u,w)=(d_Uu+aw,d_Ww).
 \end{equation}
-Choose product almost complex data and vanishing planar Hamiltonian
-term outside a common compact planar window. For moving test curves,
-use regions avoiding their entire projected boundary tracks, as well
-as the other boundary and asymptotic values. The barrier excludes
-these regions for every member of the family. An interior strip
-point on an exterior horizontal ray is also impossible: on the
-connected open strip the same fibre argument and open mapping
-theorem would give an open image meeting an excluded region.
-The asymptotic values in the window exclude a constant exterior
-fibre. Continuity handles strip boundary points. Thus both the
-strips and the moving-boundary continuation strips below remain
-in a fixed compact planar window.
+For uniform confinement, enlarge to one common rectangle while
+retaining these projection properties on the previously chosen regions.
+The horizontal ends of the cobordism and
+the entire moving test-curve family lie at a fixed finite set of heights
+there. The asymptotic chord projections lie inside the rectangle.
+\Cref{lem:horizontal-window} therefore confines all the ordinary strips
+and moving-boundary continuation strips below to that fixed window.
 Weights are assigned by \eqref{eq:pair-weight}; they multiply under
 gluing, and their diagonal restrictions are the end weights.
 
@@ -754,8 +810,10 @@ removing a Maslov-two bubble leaves
 expected dimension $-2+1=-1$, so those moduli have no bubble
 boundary either. Hence breaking and gluing give
 chain maps inverse up to chain homotopy. The compact planar window
-and ordinary energy estimates give finite counts; annulus
-monotonicity fixes the energy at fixed endpoints and index.
+and ordinary energy estimates give finite counts. Annulus
+monotonicity fixes the energy of ordinary strips at fixed endpoints
+and index; moving-boundary continuation instead has a uniform
+energy bound including the continuation Hamiltonian term.
 These arguments apply directly with the multiplicative weights,
 so the two complexes have isomorphic cohomology over $K$.
 
@@ -1198,43 +1256,100 @@ $A$ exactly to the completed lift of this graph. Composing with
 $\psi_\epsilon^{-1}$ sends $A$ to $A''$. Thus $A''$ is
 Hamiltonian isotopic to $A$ by two explicit Hamiltonian flows.
 
+% Replace the first topology block of "Monotonicity and the coefficient
+% character", ending immediately before "Given a disc with boundary on V_e".
+% The corrected logarithmic shear is not touched by this replacement.
 \paragraph{Monotonicity and the coefficient character.}
-We first show that every loop moves into the torus end. Contract the three product-end collar coordinates
-to finite collars. In the handle coordinates $(\tau,\theta)$, the remaining
-local trace is a rectangle attached along its two opposite $\tau$-faces
-to the incoming product pieces. The explicit graph modification is
-a change of the embedding of this same rectangle. The explicit product coordinates~\eqref{eq:explicit-edge-lift}
-identify its lift with the product by $C$, so the lifted handle is
+We construct the handle cover and its deformations explicitly. Write
+$I=[0,1]$ and $N=C\times I$ for the attaching annulus. In the native
+coordinates above, a convenient pair of annular embeddings is
 \[
- C\times[-1,1]\times[-1,1],
+ \begin{split}
+ d(r)&=(2r-1)/4,\qquad h(r)=d(r)/2,\\
+ i_T(v,r)&=(-e^{2i d(r)}v,v)\in S^1\times S^1=T,\\
+ i_A(v,r)&=s(h(r),v)\in S^2=A.
+ \end{split}
 \]
-with its two opposite faces $C\times\{-1,1\}\times[-1,1]$ attached
-to annular collars in $T$ and $A$, respectively. The polar pieces
-lie in the unchanged $A$-product piece.
+Here the ambient map of the sphere parameter is $b\mapsto(-b,b)$.
+Thus the two annuli are precisely the restrictions of
+\eqref{eq:explicit-edge-lift} with $(h,u)=(0,-e^{2id(r)})$ and
+$(h,u)=(-h(r),-1)$, respectively. The minus sign matches the actual trace: at symmetric
+straight cuts $\tau=\pm L$, its two reduced coordinates are
+$x=-\sqrt2 L\sin\theta$ and $H=\sqrt2 L\sin\theta$.
+Their injectivity follows from
+the second longitude and then the phase, or from the height and
+then the longitude. The phase interval has length less than $2\pi$.
+Compactness makes both maps closed embeddings. Smaller bands give
+the same construction by an affine change of the interval coordinate.
+The sphere parameter includes both polar caps, outside its annular band.
 
-Split the handle into the overlapping halves $s<1/2$ and $s>-1/2$,
-where $s$ is its first interval coordinate. Together with the incoming
-pieces these give an open cover $U_T\cup U_A$ of a neighbourhood of
-the core. Each added half is just an extension of a collar of its
-attaching annulus. Shrinking that interval coordinate moves paths
-back to the attaching annulus; the product collar coordinate then
-moves them to the corresponding end. Thus paths and loops in $U_T$
-may be moved to $T$, and $U_A$ is simply connected because its paths
-may be moved to $A\cong S^2$. The overlap is a product of the connected
-circle $C$ with two intervals and is path connected.
+The topological domain with the full incoming collars is
+\[
+ \begin{gathered}
+ \widetilde D=
+ \bigl((T\times I)\sqcup(I\times N)\sqcup(A\times I)\bigr)/\sim,\\
+ (0,a)\sim(i_T(a),1),\qquad
+ (1,a)\sim(i_A(a),1).
+ \end{gathered}
+\]
+Its external torus is $T\times\{0\}$. This is the standard collared
+handle domain of the lifted construction: the trace rectangle gives
+$I\times N$, its two attaching faces give the displayed annuli, and
+the unchanged product pieces give the two whole end collars.
+The graph flattening changes the embedding of this domain; its
+straight product tails still attach to the same end-curve bands.
+These descriptions use collar reparameterizations to identify the
+finite handle faces with the displayed annuli. The remaining outgoing product collar
+can be contracted to its boundary slice. Thus it suffices to prove
+the loop statement on $\widetilde D$.
 
-The two-set path-pushing principle now gives the needed loop statement:
-if $X=U\cup V$ with both sets open, $V$ simply connected, and
+For clarity, the collar-shortened core is
+\[
+ D=(T\sqcup(I\times N)\sqcup A)/\bigl((0,a)\sim i_T(a),\
+                                            (1,a)\sim i_A(a)\bigr).
+\]
+It is a homotopy model, not the three-dimensional smooth domain:
+the map $(x,r)\mapsto(x,(1-s)r+s)$ on the two end collars, with
+the whole handle fixed, gives an explicit strong deformation of
+$\widetilde D$ onto its copy of $D$ at collar coordinate one.
+We use the full domain directly below, so that based loops on
+$T\times\{0\}$ remain based on that external slice throughout.
+
+The handle coordinate $t$ extends continuously to $\widetilde D$
+by setting it to zero on $T\times I$ and to one on $A\times I$.
+Set
+\[
+ U_T=\{t<2/3\},\qquad U_A=\{t>1/3\}.
+\]
+These are open, cover the domain, and have path-connected overlap:
+the actual cylinder $(1/3,2/3)\times N$ maps onto that overlap.
+Define interval homotopies
+\[
+ \rho_T(s,t)=(1-s)t+s\max(0,3t-2),\qquad
+ \rho_A(s,t)=(1-s)t+s\min(1,3t).
+\]
+Both fix zero and one. Consequently applying $\rho_T$ or $\rho_A$
+to the handle coordinate, and fixing each end collar, respects both
+quotient identifications and defines a continuous homotopy on the
+whole domain. On $U_T$, the first homotopy stays in $U_T$ and ends
+in $T\times I$; it fixes that whole collar. Follow it by
+$(x,r)\mapsto(x,(1-s)r)$ inside the collar. The resulting deformation
+of $U_T$ ends in the actual external torus $T\times\{0\}$ and
+fixes that torus at every time. On $U_A$, the second homotopy retracts
+to the whole sphere collar $A\times I$. Contracting its interval
+factor gives $U_A\simeq A\cong S^2$, hence $U_A$ is simply connected.
+
+The two-set path-pushing principle now gives the loop statement.
+If $X=U\cup V$ with both sets open, $V$ simply connected, and
 $U\cap V$ path connected, every path with endpoints in $U$ is
 homotopic relative to its endpoints to a path in $U$.
-This is the one-set specialization of the path-compression theorem
-for a cover by simply connected pieces \bothcite{TC26}. It follows
-by subdividing a path into cover pieces and replacing each segment
-in $V$ by an overlap path with the same endpoints; simple connectivity
-gives the relative-endpoint homotopy.
-Apply it to $U_T\cup U_A$. A loop based in $T$ first moves into
-$U_T$, and the collar deformation, which fixes $T$, then moves it
-into $T$. Therefore
+Subdivide the path into cover pieces; replace every segment in $V$
+by an overlap path with the same endpoints. Simple connectivity of
+$V$ supplies each relative-endpoint homotopy. This is precisely the
+one-set case of the proved path-compression theorem in
+\bothcite{TC26}. Apply it to $U_T\cup U_A$, then apply the constructed
+relative deformation of $U_T$. Every loop based on the external
+torus moves into that same torus, with basepoint fixed. Therefore
 $\pi_1(T)\to\pi_1(V_e)$ is onto.
 
 Given a disc with boundary on $V_e$, append a boundary collar in
@@ -1467,24 +1582,37 @@ holonomy one.
 \end{lemma}
 
 \begin{proof}
-Fill $C_\pm$ by the simultaneous upper-hemisphere disc
+Put $a=(1,\xi^{\pm1},\xi^{\pm2})$ and fill the corresponding
+common circle by the simultaneous hemisphere disc
 \[
- B_\pm(z)=(z,\xi^{\pm1}z,\xi^{\pm2}z).
+ B_\pm(z)=(a_1z,a_2z,a_3z),\qquad |z|\le1.
 \]
-As a torus disc it has coordinate Maslov indices $(2,2,2)$,
-so its weight is $\lambda_1\lambda_2\lambda_3$.
-As a trine disc it has area $6\pi$, hence Maslov index six.
-Cyclic permutation of its factors is the same filling
-precomposed with a rotation of the source disc, so its relative
-class is fixed. Uniqueness and naturality of the doubled absolute
-lift make the three $d_i(B_\pm)$ equal. Since
+The affine sphere chart has equatorial value
+$(\Re z,-\Im z,0)$, so explicitly
 \[
- 2\sum_i d_i(B_\pm)=\mu(B_\pm)=6,
+ B_+(e^{it})=C_-(-t),\qquad B_-(e^{it})=C_+(-t).
 \]
-each equals one. The canonical trine weight is therefore also
-$\lambda_1\lambda_2\lambda_3$.
-Their ratio is the holonomy of the constant family of paths
-on the common circle, and equals one.
+Orient each cap by its forward complex boundary circuit, consistently
+on the trine and torus sides. Reversing this common orientation would
+invert both weights and leave their ratio unchanged. All three
+components lie in the same affine sphere chart. For each
+pair $j\ne k$ their difference is $(a_j-a_k)z$. The coefficient is
+nonzero, so there is exactly one coincidence, at the centre, and
+its local intersection multiplicity is one. The relative intersection
+formula therefore gives
+\[
+ I_1(B_\pm)=I_2(B_\pm)=I_3(B_\pm)=1.
+\]
+The previously established relation
+$d_i=I_j+I_k-I_i$ now yields $d_i(B_\pm)=1$ for every $i$.
+Consequently the canonical trine weight is
+\[
+ \delta_L(B_\pm)=\lambda_1\lambda_2\lambda_3.
+\]
+As a torus disc, each component is a standard hemisphere rotated
+by a unit complex phase, so its torus weight is the same product.
+The ratio of these two cap weights is the strip-weight holonomy
+of the constant family of paths on the common circle. It equals one.
 \end{proof}
 
 \subsection{The explicit local circle calculation}
@@ -1589,6 +1717,9 @@ invariance is required of the global regular data.
 \end{lemma}
 
 \begin{proof}
+% Replace the complete span from \emph{An explicit trine chart.}
+% through the line before \emph{The local Hamiltonian.} in Lemma local-clean-circle.
+
 \emph{An explicit trine chart.}
 Write a sphere point near the equator as
 $(\sqrt{1-z^2}e^{i\theta},z)$, with area form
@@ -1607,7 +1738,7 @@ where $\alpha=2\pi/3$ and $\beta=-2\pi/3$. They satisfy
 The trine equations can be solved explicitly. Put
 \[
  \begin{gathered}
- R=r+s,\qquad a=\sqrt{1-R^2},\\
+ R=r+s,\qquad \ell=\sqrt{1-R^2},\\
  A=-\tfrac12+rR,\qquad C=-\tfrac12+sR,\\
  B=\sqrt{\tfrac34-r^2-rs-s^2}.
  \end{gathered}
@@ -1615,21 +1746,21 @@ The trine equations can be solved explicitly. Put
 For small $r,s$ both square roots are positive. The horizontal
 components of a trine on the $C_+$ branch are exactly
 \begin{equation}\label{eq:explicit-trine-chart}
- e^{iq}a,\qquad e^{iq}\frac{A+iB}{a},\qquad
- e^{iq}\frac{C-iB}{a},
+ e^{iq}\ell,\qquad e^{iq}\frac{A+iB}{\ell},\qquad
+ e^{iq}\frac{C-iB}{\ell},
 \end{equation}
 with heights $-R,r,s$. Indeed,
 \[
- A+C=-a^2,\qquad
- A^2+B^2=(1-r^2)a^2,\qquad
- C^2+B^2=(1-s^2)a^2.
+ A+C=-\ell^2,\qquad
+ A^2+B^2=(1-r^2)\ell^2,\qquad
+ C^2+B^2=(1-s^2)\ell^2.
 \]
 These identities prove conservation and all three unit norms.
 Conversely, a nearby trine has $p=0$ and
 $u_1\cdot u_2=-1/2$. This fixes the real part of its second
-horizontal component to $A/a$; its norm fixes the squared
-imaginary part to $B^2/a^2$. The positive imaginary sign on
-$C_+$ chooses $B/a$, and conservation determines the third
+horizontal component to $A/\ell$; its norm fixes the squared
+imaginary part to $B^2/\ell^2$. The positive imaginary sign on
+$C_+$ chooses $B/\ell$, and conservation determines the third
 component. Thus \eqref{eq:explicit-trine-chart} describes
 every nearby trine.
 
@@ -1668,16 +1799,76 @@ the torus. At $C_-$ the base angles are reversed and the graph
 corrections are $-X,-Y$; the inverse shear flattens that graph.
 Equivalently, exchange the second and third sphere factors.
 
-The normal complex coordinates $-r+ix'$ and $-s+iy'$ give
-the product model
-\begin{equation}\label{eq:clean-circle-product-model}
- T^*S^1\times\mathbb C^2,\qquad
- L_0=0_{S^1}\times\mathbb R^2,\qquad
- L_1=0_{S^1}\times i\mathbb R^2.
-\end{equation}
-In it,
+The normal complex coordinates
 \[
- \rho(q,p,z)=(q+\pi,-p,-\overline z),
+ a+ib=-r+ix',\qquad c+id=-s+iy'
+\]
+give a particularly small construction of the actual ambient chart.
+Write
+\[
+ S(\theta,h)=(\sqrt{1-h^2}\cos\theta,
+               \sqrt{1-h^2}\sin\theta,h).
+\]
+On the open set where $B(-a,-c)^2>0$ and all three displayed
+heights lie in $(-1,1)$, define
+\begin{equation}\label{eq:native-trine-chart}
+\begin{split}
+ \Phi_+(q,p,a,b,c,d)=\bigl(&S(q,p+a+c),\\
+  &S(q+\alpha+b+X(-a,-c),-a),\\
+  &S(q+\beta+d+Y(-a,-c),-c)\bigr).
+\end{split}
+\end{equation}
+This is an actual smooth map into $(S^2)^3$. The single-sphere
+identity $S^*\omega_{S^2}=d\theta\wedge dh$ and
+\eqref{eq:trine-angle-mixed} give its actual pullback form
+\[
+ \Phi_+^*\omega=dq\wedge dp+da\wedge db+dc\wedge dd.
+\]
+Nondegeneracy of this form makes $d\Phi_+$ injective. The source
+and target both have dimension six, so the ordinary inverse
+function theorem makes $\Phi_+$ a local diffeomorphism.
+There is no need to construct a smooth argument function.
+Indeed, restrict $q$ to any interval of length less than $2\pi$
+and $b,d$ to $(-\pi/2,\pi/2)$. Equality of images first recovers
+$a,c,p$ from the three heights. Equality of the first longitude
+then recovers $q$; cancelling this common angle and the fixed
+corrections in the other two longitudes recovers $b,d$.
+Thus this restriction is injective and has a smooth inverse on
+its actual open image.
+
+Use the two $q$-intervals
+\[
+ (-\pi/4,5\pi/4),\qquad (-5\pi/4,\pi/4).
+\]
+They contain the complete real lifts $[0,\pi]$ and $[-\pi,0]$
+of the two local arcs, including their endpoints. They are two
+charts on the same clean circle $C_+$, not the two different
+clean circles. All formulas are $2\pi$-periodic in $q$, so the
+chart changes on their two overlap components are the identity
+or translation of $q$ by $2\pi$.
+
+The height formulas identify the torus preimage exactly as
+$p=a=c=0$. The already verified trine formulas send
+$p=b=d=0$ into $L$. After shrinking around the common circle,
+the positive-imaginary uniqueness argument above proves the
+converse as well. In these smaller coordinate neighbourhoods
+the boundary pair is therefore
+\begin{equation}\label{eq:clean-circle-product-model}
+ \begin{gathered}
+ \omega=dq\wedge dp+da\wedge db+dc\wedge dd,\\
+ L_0=\{p=b=d=0\},\qquad L_1=\{p=a=c=0\}.
+ \end{gathered}
+\end{equation}
+This gives the required local product model by explicit maps.
+The map $P(u_1,u_2,u_3)=(u_1,u_3,u_2)$ is a smooth
+symplectic involution preserving both boundary constraints.
+The chart $\Phi_-=P\circ\Phi_+$ supplies the corresponding
+construction around $C_-$. In particular no second normal
+coordinate calculation is required. Finally, evenness of $X,Y$
+gives
+\[
+ \rho(q,p,a+ib,c+id)
+   =(q+\pi,-p,-\overline{a+ib},-\overline{c+id}),
 \]
 so the product complex structure is anti-invariant.
 
@@ -1762,10 +1953,18 @@ that they are
  q(s)=-2\arctan(e^{\varepsilon s})
  \pmod {2\pi}.
 \]
-These real lifts extend continuously to the compactified strip
-square, independently of $t$, with limits $0$ and $\pm\pi$.
-The two normal components are zero. The actual area density and
-energy are therefore
+Apply $\Phi_+$ to $((q(s),0),(0,0),(0,0))$.
+The real lifts extend continuously to the actual compactified
+strip square, independently of $t$, with limits $0$ and
+$\pm\pi$. The two charts above contain their complete images,
+including the endpoints. Periodicity of $\Phi_+$ identifies the
+two input values $\pi$ and $-\pi$, and chart injectivity shows
+that this common input differs from the output at $0$.
+The resulting sphere-valued maps are smooth on the finite strip
+and satisfy the actual trine and equator boundary constraints.
+Composing with $P$ gives the same construction at $C_-$.
+The symplectic pullback formula transports the local Floer
+equation and energy. The actual area density and energy are therefore
 \[
  \begin{gathered}
  \omega(u_s,u_t-X_H)=q_s^2

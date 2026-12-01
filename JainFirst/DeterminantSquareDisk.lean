@@ -3,6 +3,7 @@ module
 public import JainFirst.DeterminantSquareSection
 import all JainFirst.DeterminantSquareSection
 import all JainFirst.DiscMaslov
+import all JainFirst.DiscBoundaryWinding
 import TauCeti.Topology.VectorBundle.Smul
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 

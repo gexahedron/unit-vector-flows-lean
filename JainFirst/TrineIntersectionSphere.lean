@@ -20,38 +20,6 @@ namespace JainFirst
 local notation "intCoeffs" => ModuleCat.of ℤ ℤ
 local notation "H₂" => Functor.obj (singularHomologyFunctor _ 2) intCoeffs
 
-private theorem diagonalProjection_fst (i : Fin 3) :
-    ContinuousMap.fst.comp (trineDiagonalProjection i) = trineSphereProjection (i + 1) := by
-  apply ContinuousMap.ext
-  intro p
-  rw [trineSphereProjection_apply]
-  fin_cases i <;> rfl
-
-private theorem diagonalProjection_snd (i : Fin 3) :
-    ContinuousMap.snd.comp (trineDiagonalProjection i) = trineSphereProjection (i + 2) := by
-  apply ContinuousMap.ext
-  intro p
-  rw [trineSphereProjection_apply]
-  fin_cases i <;> rfl
-
-/-- The diagonal coordinate on an absolute class is the sum of the two
-complementary projection degrees. -/
-theorem trineIntersection_sphere_projectionDegrees (a : IntegralSecondHomology TrineProduct)
-    (i : Fin 3) : trineIntersection (trinePair.singularHomologyπ intCoeffs 2 a) i =
-      trineProjectionDegrees a (i + 1) + trineProjectionDegrees a (i + 2) := by
-  have h := congrArg (fun f : (H₂).obj (TopCat.of TrineProduct) ⟶ intCoeffs => f a)
-    (trineIntersection_comp_singularHomologyπ i)
-  change trineIntersection (trinePair.singularHomologyπ intCoeffs 2 a) i =
-    diagonalAmbientDegree ((H₂).map (TopCat.ofHom (trineDiagonalProjection i)) a) at h
-  rw [h, diagonalAmbientDegree_def, Preadditive.add_comp]
-  change sphereTwoHomologyIso.hom (ContinuousMap.singularHomologyMap ℤ 2 ContinuousMap.fst
-      (ContinuousMap.singularHomologyMap ℤ 2 (trineDiagonalProjection i) a)) +
-    sphereTwoHomologyIso.hom (ContinuousMap.singularHomologyMap ℤ 2 ContinuousMap.snd
-      (ContinuousMap.singularHomologyMap ℤ 2 (trineDiagonalProjection i) a)) = _
-  rw [← ContinuousMap.singularHomologyMap_comp, ← ContinuousMap.singularHomologyMap_comp,
-    diagonalProjection_fst, diagonalProjection_snd]
-  simp only [trineProjectionDegrees_apply, orientedSphereH2_apply]
-
 /-- The diagonal intersections of an ambient class in the integral sphere basis. -/
 theorem trineIntersection_singularHomologyπ (p : TrineProduct)
     (a : IntegralSecondHomology TrineProduct) :

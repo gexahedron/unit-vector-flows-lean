@@ -1113,6 +1113,15 @@
       ]
     },
     {
+      "id": "trine-degrees-from-intersections",
+      "title": "Recover the three doubled degrees from intersections",
+      "group": "Trine discs and local coefficients",
+      "needs": [
+        "trine-projection-degrees",
+        "diagonal-relative-degree"
+      ]
+    },
+    {
       "id": "trine-area",
       "title": "Area from the sphere evaluations",
       "group": "Trine discs and local coefficients",
@@ -1133,8 +1142,7 @@
       "title": "Maslov index and area of the doubled class",
       "group": "Trine discs and local coefficients",
       "needs": [
-        "trine-projection-degrees",
-        "diagonal-relative-degree",
+        "trine-degrees-from-intersections",
         "trine-maslov",
         "trine-area"
       ]
@@ -1260,6 +1268,7 @@
         "coincidence-degree",
         "minimal-discs",
         "trine-periods",
+        "trine-cyclic",
         "fixed-trine-potential",
         "trine-character-unique"
       ]
@@ -1334,11 +1343,62 @@
       "title": "Holonomy of the two clean circles",
       "group": "The four vertex generators",
       "needs": [
-        "trine-cyclic",
-        "trine-periods",
-        "trine-character-unique",
-        "hemisphere-weights",
+        "cap-weight",
+        "torus-cap-evaluation",
         "capped-weights"
+      ]
+    },
+    {
+      "id": "torus-cap-evaluation",
+      "title": "Evaluate the torus weight on the same cap",
+      "group": "The four vertex generators",
+      "needs": [
+        "common-circle-cap",
+        "cap-boundary-orientation",
+        "hemisphere-weights"
+      ]
+    },
+    {
+      "id": "common-circle-cap",
+      "title": "A disc filling each clean circle",
+      "group": "The four vertex generators",
+      "needs": []
+    },
+    {
+      "id": "cap-chart-parameter",
+      "title": "Identify the cap boundary in each chart",
+      "group": "The four vertex generators",
+      "needs": [
+        "common-circle-cap",
+        "other-clean-circle"
+      ]
+    },
+    {
+      "id": "cap-boundary-orientation",
+      "title": "Orientation of the common-circle filling",
+      "group": "The four vertex generators",
+      "needs": [
+        "common-circle-cap"
+      ]
+    },
+    {
+      "id": "cap-diagonal-orders",
+      "title": "The three simple diagonal contacts",
+      "group": "The four vertex generators",
+      "needs": [
+        "common-circle-cap",
+        "coincidence-degree"
+      ]
+    },
+    {
+      "id": "cap-weight",
+      "title": "The trine weight of either cap",
+      "group": "The four vertex generators",
+      "needs": [
+        "cap-diagonal-orders",
+        "cap-boundary-orientation",
+        "trine-degrees-from-intersections",
+        "doubled-trine-character"
       ]
     },
     {
@@ -1353,6 +1413,57 @@
       "group": "The four vertex generators",
       "needs": [
         "trine-chart"
+      ]
+    },
+    {
+      "id": "ambient-trine-form",
+      "title": "The ambient chart pulls back the product form",
+      "group": "The four vertex generators",
+      "needs": [
+        "trine-shear"
+      ]
+    },
+    {
+      "id": "lower-trine-inclusion",
+      "title": "The real boundary plane lies in the trine",
+      "group": "The four vertex generators",
+      "needs": [
+        "ambient-trine-form",
+        "other-clean-circle"
+      ]
+    },
+    {
+      "id": "lower-trine-converse",
+      "title": "The trine preimage after shrinking",
+      "group": "The four vertex generators",
+      "needs": [
+        "lower-trine-inclusion",
+        "trine-inverse-branches"
+      ]
+    },
+    {
+      "id": "upper-torus-preimage",
+      "title": "The equator torus in ambient coordinates",
+      "group": "The four vertex generators",
+      "needs": [
+        "ambient-trine-form",
+        "other-clean-circle"
+      ]
+    },
+    {
+      "id": "trine-inverse-branches",
+      "title": "Two inverse charts on one clean circle",
+      "group": "The four vertex generators",
+      "needs": [
+        "ambient-trine-form"
+      ]
+    },
+    {
+      "id": "other-clean-circle",
+      "title": "Transfer the charts to the other circle",
+      "group": "The four vertex generators",
+      "needs": [
+        "trine-inverse-branches"
       ]
     },
     {
@@ -1377,6 +1488,28 @@
       "title": "The two six-dimensional model strips",
       "group": "The four vertex generators",
       "needs": [
+        "balanced-hamiltonian"
+      ]
+    },
+    {
+      "id": "ambient-model-arcs",
+      "title": "Compactified arcs in the three spheres",
+      "group": "The four vertex generators",
+      "needs": [
+        "native-local-strips",
+        "trine-inverse-branches",
+        "other-clean-circle",
+        "lower-trine-inclusion",
+        "upper-torus-preimage"
+      ]
+    },
+    {
+      "id": "ambient-strip-data",
+      "title": "Transport and extend the ambient strip data",
+      "group": "The four vertex generators",
+      "needs": [
+        "ambient-model-arcs",
+        "circle-tubes",
         "balanced-hamiltonian"
       ]
     },
@@ -1518,7 +1651,10 @@
       "title": "Symplectic charts at the intersection circles",
       "group": "The four vertex generators",
       "needs": [
-        "trine-shear"
+        "trine-inverse-branches",
+        "other-clean-circle",
+        "upper-torus-preimage",
+        "lower-trine-converse"
       ]
     },
     {
@@ -1528,7 +1664,8 @@
       "needs": [
         "circle-tubes",
         "balanced-hamiltonian",
-        "balanced-reaction"
+        "balanced-reaction",
+        "ambient-strip-data"
       ]
     },
     {
@@ -1539,7 +1676,7 @@
         "four-chords",
         "balanced-reaction",
         "scalar-barrier",
-        "native-local-strips",
+        "ambient-model-arcs",
         "mixed-decay"
       ]
     },
@@ -1548,7 +1685,7 @@
       "title": "Kernel and cokernel of an arc",
       "group": "The four vertex generators",
       "needs": [
-        "native-local-strips",
+        "ambient-strip-data",
         "balanced-tangent",
         "circle-tubes",
         "constant-inverse"
@@ -1569,7 +1706,8 @@
       "group": "The four vertex generators",
       "needs": [
         "local-arcs",
-        "semicircle-marks"
+        "semicircle-marks",
+        "cap-chart-parameter"
       ]
     },
     {
@@ -1650,11 +1788,44 @@
       ]
     },
     {
+      "id": "handle-realization",
+      "title": "Identify the domain with the smooth surgery trace",
+      "group": "Replacing one edge",
+      "needs": [
+        "trace",
+        "collared-handle-domain"
+      ]
+    },
+    {
       "id": "trace-cover",
       "title": "The two open handle collars",
       "group": "Replacing one edge",
       "needs": [
-        "trace"
+        "collared-handle-domain"
+      ]
+    },
+    {
+      "id": "handle-deformation",
+      "title": "Retractions of the two open collars",
+      "group": "Replacing one edge",
+      "needs": [
+        "trace-cover"
+      ]
+    },
+    {
+      "id": "attaching-annuli",
+      "title": "The two attaching annuli",
+      "group": "Replacing one edge",
+      "needs": [
+        "nonpolar-edge-coordinates"
+      ]
+    },
+    {
+      "id": "collared-handle-domain",
+      "title": "The collared quotient domain",
+      "group": "Replacing one edge",
+      "needs": [
+        "attaching-annuli"
       ]
     },
     {
@@ -1681,9 +1852,26 @@
       "title": "Planar confinement for the test curves",
       "group": "Replacing one edge",
       "needs": [
-        "trace-character",
-        "planar-image-barrier",
-        "exterior-ray"
+        "uniform-strip-window",
+        "cylindrical-test-curves",
+        "moving-strip-window"
+      ]
+    },
+    {
+      "id": "moving-strip-window",
+      "title": "Confine the moving-boundary family",
+      "group": "Replacing one edge",
+      "needs": [
+        "uniform-strip-window",
+        "cylindrical-test-curves"
+      ]
+    },
+    {
+      "id": "cylindrical-test-curves",
+      "title": "Choose the two test curves and end data",
+      "group": "Replacing one edge",
+      "needs": [
+        "trace-character"
       ]
     },
     {
@@ -1693,11 +1881,35 @@
       "needs": []
     },
     {
+      "id": "projected-floer-equation",
+      "title": "Holomorphicity from the native Floer equation",
+      "group": "Replacing one edge",
+      "needs": []
+    },
+    {
       "id": "exterior-ray",
       "title": "Interior points on exterior rays",
       "group": "Replacing one edge",
       "needs": [
         "planar-image-barrier"
+      ]
+    },
+    {
+      "id": "horizontal-end-barrier",
+      "title": "Exclude exterior horizontal heights",
+      "group": "Replacing one edge",
+      "needs": [
+        "planar-image-barrier",
+        "exterior-ray"
+      ]
+    },
+    {
+      "id": "uniform-strip-window",
+      "title": "A fixed rectangle for every ordinary strip",
+      "group": "Replacing one edge",
+      "needs": [
+        "horizontal-end-barrier",
+        "projected-floer-equation"
       ]
     },
     {
@@ -1800,7 +2012,8 @@
       "title": "Loops deform to the torus end",
       "group": "Replacing one edge",
       "needs": [
-        "trace-cover"
+        "trace-cover",
+        "handle-deformation"
       ]
     },
     {
@@ -1809,6 +2022,7 @@
       "group": "Replacing one edge",
       "needs": [
         "trace-loops",
+        "handle-realization",
         "hemisphere-weights"
       ]
     },
@@ -1818,6 +2032,7 @@
       "group": "Replacing one edge",
       "needs": [
         "cylindrical-window",
+        "cylindrical-test-curves",
         "trace-character"
       ]
     },
@@ -1848,7 +2063,17 @@
       "needs": [
         "continuation-maps",
         "cylindrical-window",
+        "cylindrical-continuation-energy",
         "collar-coverage"
+      ]
+    },
+    {
+      "id": "cylindrical-continuation-energy",
+      "title": "Uniform energy for cylindrical continuation",
+      "group": "Replacing one edge",
+      "needs": [
+        "cylindrical-test-curves",
+        "mixed-energy"
       ]
     },
     {

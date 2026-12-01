@@ -7,6 +7,7 @@ public import JainFirst.TrineSphereLocalDegree
 public import TauCeti.Geometry.Manifold.SmoothSingular.Smoothing
 import all JainFirst.MayerVietorisRelative
 import all JainFirst.TrineSphereLocalDegree
+import all JainFirst.SphereLocalDegreeCore
 import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Zero
 import TauCeti.Algebra.Homology.ModuleCat.Basic
 import TauCeti.Analysis.InnerProductSpace.Reflection

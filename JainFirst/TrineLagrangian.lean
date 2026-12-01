@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.TrineTopologicalCore
+public import JainFirst.TrineAmbientForm
 public import JainFirst.TrineGeometry
 public import TauCeti.Geometry.Symplectic.Coadjoint.Sphere
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Level
@@ -28,10 +29,6 @@ namespace JainFirst
 
 local notation "I₃" => ModelWithCorners.prod (𝓡 2) (ModelWithCorners.prod (𝓡 2) (𝓡 2))
 
-
-/-- The area form on the three sphere factors. -/
-def trineProductForm : SmoothTwoForm I₃ TrineProduct :=
-  sphereAreaForm.prod (sphereAreaForm.prod sphereAreaForm)
 
 /-- The diagonal infinitesimal action of the rotation Lie algebra. -/
 def trineRotationAction : InfinitesimalAction (so (Fin 3) ℝ) I₃ TrineProduct :=

@@ -10,7 +10,7 @@ public import JainFirst.Pairwise.ExplicitTrineChart
 public import JainFirst.Pairwise.ScalarBarrierApplication
 public import JainFirst.Pairwise.CappedWeightCancellation
 public import JainFirst.Pairwise.TorusInvolutionCancellation
-public import JainFirst.Pairwise.Revision15
+public import JainFirst.Pairwise.Revision16
 public import JainFirst.Pairwise.BalancedArcRegularity
 public import JainFirst.Pairwise.NativeTrinePeriods
 public import JainFirst.Pairwise.StripProjection
@@ -231,6 +231,14 @@ theorem trineCharacter_eq_stripWeight (f : Fin 3 → Kˣ) (b : IntegralTrineRela
       stripWeight f (-NativeTrineWeights.nativeTrineDoubleDegrees b) := by
   rw [NativeTrineWeights.nativeTrineCharacter_apply]
   simp [stripWeight, zpow_neg]
+
+/-- The oriented cap on either clean circle has the product of the three inverse
+circulation weights used by the graph strip count. -/
+theorem commonCircleCap_stripWeight (f : Fin 3 → Kˣ) (reverse : Bool) :
+    stripWeight f (-NativeTrineWeights.nativeTrineDoubleDegrees
+      (NativeTrineWeights.commonCircleCapClass reverse)) = ∏ i, (f i)⁻¹ := by
+  rw [← trineCharacter_eq_stripWeight]
+  exact NativeTrineWeights.nativeTrineCharacter_commonCircleCap (fun i ↦ (f i)⁻¹) reverse
 
 /-- The outstanding construction is restricted to the conserved rational-function
 weights and nonempty loopless cubic graphs. -/

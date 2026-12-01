@@ -428,3 +428,87 @@ example : JainFirst.Pairwise.WitnessConstruction .increasing → JainFirst.JainF
 /-- info: 'JainFirst.Pairwise.projectedStrip_avoids' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Pairwise.projectedStrip_avoids
+
+/-- info: 'JainFirst.Pairwise.NativeTrineWeights.cap_diagonal_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeTrineWeights.cap_diagonal_order
+
+/-- info: 'JainFirst.Pairwise.NativeTrineWeights.commonCircleCapClass_intersection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeTrineWeights.commonCircleCapClass_intersection
+
+/-- info: 'JainFirst.Pairwise.NativeTrineWeights.commonCircleCapClass_boundary_forward' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeTrineWeights.commonCircleCapClass_boundary_forward
+
+/-- info: 'JainFirst.Pairwise.NativeTrineWeights.nativeTrineCharacter_commonCircleComplexCap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeTrineWeights.nativeTrineCharacter_commonCircleComplexCap
+
+/-- info: 'JainFirst.Pairwise.NativeCircleIdentification.commonCircleBoundary_true_eq_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeCircleIdentification.commonCircleBoundary_true_eq_chart
+
+/-- info: 'JainFirst.Pairwise.NativeCircleIdentification.commonCircleBoundary_false_eq_other_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeCircleIdentification.commonCircleBoundary_false_eq_other_chart
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.ambientMap_nativeFullForm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.ambientMap_nativeFullForm
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.otherAmbientMap_nativeFullForm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.otherAmbientMap_nativeFullForm
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.branchChart_right_inverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.branchChart_right_inverse
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.ambientMap_equators_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.ambientMap_equators_iff
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.ambientMap_real_boundary_trine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.ambientMap_real_boundary_trine
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.ambientArcs_same_ends' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.ambientArcs_same_ends
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.otherPositiveAmbientArc_boundaries' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.otherPositiveAmbientArc_boundaries
+
+/-- info: 'JainFirst.Pairwise.NativeSurgeryHandle.torusAttach_native_lift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeSurgeryHandle.torusAttach_native_lift
+
+/-- info: 'JainFirst.Pairwise.NativeSurgeryHandle.sphereAttach_native_lift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeSurgeryHandle.sphereAttach_native_lift
+
+/-- info: 'JainFirst.Pairwise.DoubleMappingCylinder.isPathConnected_overlap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.DoubleMappingCylinder.isPathConnected_overlap
+
+/-- info: 'JainFirst.Pairwise.NativeSurgeryHandle.homotopic_into_torusEnd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeSurgeryHandle.homotopic_into_torusEnd
+
+/-- info: 'JainFirst.Pairwise.NativeSurgeryHandle.torusEnd_fundamentalGroup_surjective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeSurgeryHandle.torusEnd_fundamentalGroup_surjective
+
+/-- info: 'JainFirst.Pairwise.NativePlanarProjection.projectedMap_analyticAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativePlanarProjection.projectedMap_analyticAt
+
+/-- info: 'JainFirst.Pairwise.NativeFloerConfinement.native_strip_mem_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeFloerConfinement.native_strip_mem_window
+
+/-- info: 'JainFirst.Pairwise.commonCircleCap_stripWeight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.commonCircleCap_stripWeight

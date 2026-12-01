@@ -2,7 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeTrineRotation
 public import JainFirst.RelativeMonotonicity
-public import JainFirst.TrineIntersectionSphere
+public import JainFirst.Pairwise.NativeTrineIntersectionDegrees
 
 /-! # The doubled projection degrees and the trine periods -/
 
@@ -12,20 +12,14 @@ namespace JainFirst.Pairwise.NativeTrineWeights
 
 theorem two_mul_intersection (B : IntegralTrineRelativeSecondHomology) (i : Fin 3) :
     2 * trineIntersection B i = nativeTrineDoubleDegrees B (i + 1) +
-      nativeTrineDoubleDegrees B (i + 2) := by
-  have h := trineIntersection_sphere_projectionDegrees (nativeTrineDoubleLift B) i
-  rw [show trinePair.singularHomologyπ (ModuleCat.of ℤ ℤ) 2 (nativeTrineDoubleLift B) =
-    (2 : ℕ) • B from nativeTrineDoubleLift_spec B, map_nsmul] at h
-  simpa only [Pi.smul_apply, nsmul_eq_mul, Nat.cast_ofNat, nativeTrineDoubleDegrees_apply] using h
+      nativeTrineDoubleDegrees B (i + 2) :=
+  nativeTrineIntersection_double B i
 
 /-- This also identifies the three exponents of every minimal disc weight. -/
 theorem doubleDegree_eq_intersections (B : IntegralTrineRelativeSecondHomology) (i : Fin 3) :
     nativeTrineDoubleDegrees B i = trineIntersection B (i + 1) +
-      trineIntersection B (i + 2) - trineIntersection B i := by
-  have h₀ := two_mul_intersection B 0
-  have h₁ := two_mul_intersection B 1
-  have h₂ := two_mul_intersection B 2
-  fin_cases i <;> norm_num at h₀ h₁ h₂ ⊢ <;> omega
+      trineIntersection B (i + 2) - trineIntersection B i :=
+  nativeTrineDoubleDegrees_eq_intersections B i
 
 theorem maslov_eq_doubleDegree_sum (B : IntegralTrineRelativeSecondHomology) :
     trineRelativeMaslov B = 2 * ∑ i, nativeTrineDoubleDegrees B i := by
