@@ -1,5 +1,8 @@
 module
 
+public import JainFirst.Floer.StripTopologyCore
+import all JainFirst.Floer.StripTopologyCore
+
 public import JainFirst.NativeInterface.V2.StripSpaces
 public import JainFirst.NativeInterface.V2.Analysis
 public import JainFirst.NativeInterface.V2.Ends
@@ -30,18 +33,6 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable (A : PairData (form := form)) {L₀ L₁ : Set M}
   (input output : Chord A L₀ L₁)
-
-/-- Strip topology is fixed by its actual compactified map, before taking the quotient. -/
-instance stripTopology : TopologicalSpace (Strip input output) :=
-  .induced (fun u ↦ u.map) inferInstance
-
-/-- The topology on the translation quotient is the native quotient topology. -/
-@[no_expose] instance stripModuliTopology : TopologicalSpace (StripModuli input output) :=
-  inferInstanceAs (TopologicalSpace (Quotient (Floer.stripTranslation input output)))
-
-/-- Canonical native translation-quotient point. -/
-@[no_expose] def stripPoint (u : {u : Strip input output // u.Nonstationary}) :
-    StripModuli input output := Quotient.mk (Floer.stripTranslation input output) u
 
 /-- Actual strip residual in the pullback tangent fibre. -/
 def stripResidual (map : C(Floer.ChordInterval × Floer.ChordInterval, M)) (w : ℝ × ℝ) :

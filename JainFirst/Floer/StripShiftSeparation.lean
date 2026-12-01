@@ -1,8 +1,8 @@
 module
 
 public import JainFirst.Floer.CompactStripShift
-public import JainFirst.StripCompactnessHamiltonianEnds
-import all JainFirst.Native.BlockG2Gauge
+public import JainFirst.Floer.StripCore
+public import JainFirst.Floer.StripParameterTopology
 import all JainFirst.Floer.Strip
 import Mathlib.Topology.Order.Compact
 
@@ -21,7 +21,6 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Floer
 
-open JainFirst.Native.BlockG2 (periodic_eq_limit)
 
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 3400000
@@ -33,6 +32,15 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {I : ModelWithCorners ℝ E H} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {form : SmoothTwoForm I M} {A : StripData form} {L₀ L₁ : Set M}
   {input output : HamiltonianChord A L₀ L₁}
+
+private theorem periodic_eq_limit {X : Type*} [TopologicalSpace X] [T2Space X]
+    {f : ℝ → X} {a : ℝ} {l : X} (hper : Periodic f a) (ha : 0 < a)
+    (hlim : Tendsto f atTop (𝓝 l)) (s : ℝ) : f s = l := by
+  have hseq : Tendsto (fun n : ℕ ↦ s + (n : ℝ) * a) atTop atTop :=
+    tendsto_atTop_add_const_left _ s (tendsto_natCast_atTop_atTop.atTop_mul_const ha)
+  have hconst : Tendsto (fun _ : ℕ ↦ f s) atTop (𝓝 l) := by
+    exact (hlim.comp hseq).congr (fun n ↦ (hper.nat_mul n) s)
+  exact tendsto_nhds_unique tendsto_const_nhds hconst
 
 private theorem strip_eval_tendsto_input (u : Strip A input output) (t : ChordInterval) :
     Tendsto (fun s : ℝ ↦ u.map (stripParameter s, t)) atTop (𝓝 (input.val t)) := by
@@ -152,4 +160,3 @@ theorem Strip.exists_translation_small_of_closeness (u : Strip A input output) (
   exact lt_of_not_ge (fun hn ↦ hdist.not_ge (hbound a hn))
 
 end JainFirst.Floer
-

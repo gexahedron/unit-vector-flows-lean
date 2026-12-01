@@ -1,7 +1,7 @@
 module
 
-public import JainFirst.Native.BlockG2Translation
-import all JainFirst.Native.SliceStationaryStrips
+public import JainFirst.Floer.CompactLengthShiftCore
+public import JainFirst.Floer.StripParameterTopology
 import all JainFirst.Floer.Strip
 import Mathlib.Topology.ContinuousMap.Compact
 
@@ -15,19 +15,30 @@ literal addition.
 
 public noncomputable section
 
-open Function Metric Set TauCeti
+open Filter Function Metric Set TauCeti
 open scoped Topology
 
 namespace JainFirst.Floer
 
 open JainFirst.Native.BlockG2 (lengthShift continuous_lengthShift)
-open JainFirst.Native.Slice.Block (denseRange_stripParameter)
 
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1900000
 
 local notation "Square" => (ChordInterval × ChordInterval)
 local notation "Point" => (ℝ × ℝ)
+
+private theorem denseRange_stripParameter : DenseRange stripParameter := by
+  have hc : IsPreconnected (closure (range stripParameter)) :=
+    (isPreconnected_range continuous_stripParameter).closure
+  have h₀ : chordStart ∈ closure (range stripParameter) :=
+    mem_closure_of_tendsto stripParameter_tendsto_atBot
+      (Eventually.of_forall fun s ↦ mem_range_self s)
+  have h₁ : chordFinish ∈ closure (range stripParameter) :=
+    mem_closure_of_tendsto stripParameter_tendsto_atTop
+      (Eventually.of_forall fun s ↦ mem_range_self s)
+  intro r
+  exact hc.Icc_subset h₀ h₁ ⟨r.property.1, r.property.2⟩
 
 variable {M : Type} [TopologicalSpace M]
 
@@ -96,4 +107,3 @@ theorem dist_compactStripShift_le (a : ℝ) (u v : C(Square, M)) :
   exact ContinuousMap.dist_apply_le_dist _
 
 end JainFirst.Floer
-

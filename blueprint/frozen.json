@@ -46,6 +46,14 @@
       ]
     },
     {
+      "id": "connected-stage-labels",
+      "title": "Connected graph boundary labels",
+      "group": "Graph and coefficients",
+      "needs": [
+        "pair-supports"
+      ]
+    },
+    {
       "id": "vertex-brane",
       "title": "Vertex Lagrangian",
       "group": "Graph geometry",
@@ -940,12 +948,66 @@
       ]
     },
     {
+      "id": "same-circle-energy",
+      "title": "Energy of every relevant same-circle strip",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "mixed-energy",
+        "four-chords"
+      ]
+    },
+    {
       "id": "tube-escape",
       "title": "Energy cost of leaving a vertex tube",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "strip-small-energy",
-        "mixed-energy"
+        "fixed-vertex-confinement",
+        "varying-vertex-data",
+        "same-circle-energy"
+      ]
+    },
+    {
+      "id": "varying-vertex-data",
+      "title": "Regular perturbations preserving the local models",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "ambient-strip-data",
+        "fixed-vertex-family"
+      ]
+    },
+    {
+      "id": "fixed-vertex-confinement",
+      "title": "Uniform confinement for the actual global data",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "fixed-vertex-family",
+        "native-escape-estimate",
+        "vertex-intersection"
+      ]
+    },
+    {
+      "id": "fixed-vertex-family",
+      "title": "Uniform bounds for the fixed vertex family",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "ambient-strip-data",
+        "vertex-intersection"
+      ]
+    },
+    {
+      "id": "native-escape-estimate",
+      "title": "An energy cost for escape in a controlled family",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "strip-small-energy"
+      ]
+    },
+    {
+      "id": "vertex-intersection",
+      "title": "The compact boundary intersection is exactly two circles",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "circle-tubes"
       ]
     },
     {
@@ -1247,9 +1309,61 @@
       "title": "Weights of glued mixed strips",
       "group": "Disc weights",
       "needs": [
-        "cap-algebra",
+        "actual-strip-exponents",
+        "cap-algebra"
+      ]
+    },
+    {
+      "id": "integral-stage-degrees",
+      "title": "One integer degree per graph edge",
+      "group": "Disc weights",
+      "needs": [
         "pair-supports",
+        "trine-projection-degrees",
+        "diagonal-relative-degree",
+        "torus-character"
+      ]
+    },
+    {
+      "id": "graph-relative-lifts",
+      "title": "Relative cohomology lifts of one background",
+      "group": "Disc weights",
+      "needs": [
+        "connected-stage-labels",
+        "integral-stage-degrees"
+      ]
+    },
+    {
+      "id": "labelled-evaluation",
+      "title": "Evaluate open chains with all boundary labels",
+      "group": "Disc weights",
+      "needs": [
+        "graph-relative-lifts",
         "signed-classes"
+      ]
+    },
+    {
+      "id": "actual-strip-exponents",
+      "title": "Exponents of actual graph strips",
+      "group": "Disc weights",
+      "needs": [
+        "labelled-evaluation"
+      ]
+    },
+    {
+      "id": "quotient-exponents",
+      "title": "The labelled class descends under translation",
+      "group": "Disc weights",
+      "needs": [
+        "actual-strip-exponents"
+      ]
+    },
+    {
+      "id": "canonical-stage-count",
+      "title": "Canonical exponent for a finite stage count",
+      "group": "Disc weights",
+      "needs": [
+        "quotient-exponents"
       ]
     },
     {
@@ -1295,7 +1409,8 @@
       "needs": [
         "antidiagonal-area",
         "edge-curvature",
-        "weights"
+        "weights",
+        "integral-stage-degrees"
       ]
     },
     {
@@ -1335,7 +1450,8 @@
       "needs": [
         "cap-algebra",
         "cap-gauge",
-        "path-character"
+        "path-character",
+        "quotient-exponents"
       ]
     },
     {
@@ -1344,8 +1460,7 @@
       "group": "The four vertex generators",
       "needs": [
         "cap-weight",
-        "torus-cap-evaluation",
-        "capped-weights"
+        "torus-cap-evaluation"
       ]
     },
     {
@@ -1475,6 +1590,15 @@
       ]
     },
     {
+      "id": "vertex-cutoff",
+      "title": "Extend the balanced Hamiltonian over the three spheres",
+      "group": "The four vertex generators",
+      "needs": [
+        "balanced-hamiltonian",
+        "ambient-trine-form"
+      ]
+    },
+    {
       "id": "balanced-tangent",
       "title": "Tangent operator of a balanced arc",
       "group": "The four vertex generators",
@@ -1508,9 +1632,48 @@
       "title": "Transport and extend the ambient strip data",
       "group": "The four vertex generators",
       "needs": [
-        "ambient-model-arcs",
-        "circle-tubes",
-        "balanced-hamiltonian"
+        "deck-descent",
+        "vertex-cutoff",
+        "ambient-model-arcs"
+      ]
+    },
+    {
+      "id": "native-antipodal-data",
+      "title": "Antipodal transport on the two model tubes",
+      "group": "The four vertex generators",
+      "needs": [
+        "ambient-strip-data"
+      ]
+    },
+    {
+      "id": "four-global-arcs",
+      "title": "Four actual global vertex strips",
+      "group": "The four vertex generators",
+      "needs": [
+        "ambient-strip-data",
+        "native-local-strips",
+        "balanced-arc-energy"
+      ]
+    },
+    {
+      "id": "displayed-arc-winding",
+      "title": "The displayed arcs have opposite winding marks",
+      "group": "The four vertex generators",
+      "needs": [
+        "four-global-arcs",
+        "displayed-arc-caps",
+        "semicircle-marks",
+        "cap-chart-parameter"
+      ]
+    },
+    {
+      "id": "displayed-arc-caps",
+      "title": "Equal weights of each displayed arc pair",
+      "group": "The four vertex generators",
+      "needs": [
+        "four-global-arcs",
+        "circle-character",
+        "quotient-exponents"
       ]
     },
     {
@@ -1658,14 +1821,22 @@
       ]
     },
     {
+      "id": "deck-descent",
+      "title": "Descend the model complex structure",
+      "group": "The four vertex generators",
+      "needs": [
+        "circle-tubes"
+      ]
+    },
+    {
       "id": "four-chords",
       "title": "The four perturbed chords",
       "group": "The four vertex generators",
       "needs": [
         "circle-tubes",
-        "balanced-hamiltonian",
-        "balanced-reaction",
-        "ambient-strip-data"
+        "ambient-strip-data",
+        "four-global-arcs",
+        "balanced-reaction"
       ]
     },
     {
@@ -1676,7 +1847,7 @@
         "four-chords",
         "balanced-reaction",
         "scalar-barrier",
-        "ambient-model-arcs",
+        "four-global-arcs",
         "mixed-decay"
       ]
     },
@@ -1706,8 +1877,7 @@
       "group": "The four vertex generators",
       "needs": [
         "local-arcs",
-        "semicircle-marks",
-        "cap-chart-parameter"
+        "displayed-arc-winding"
       ]
     },
     {
@@ -1727,7 +1897,8 @@
       "needs": [
         "capped-weights",
         "reference-gauge",
-        "trine-antipodal"
+        "trine-antipodal",
+        "native-antipodal-data"
       ]
     },
     {
@@ -1746,12 +1917,70 @@
       ]
     },
     {
-      "id": "factor-cap-insertion",
-      "title": "Weight of an inserted vertex strip",
+      "id": "local-factor-presentation",
+      "title": "Transport the local model to a three-dart factor",
       "group": "The four vertex generators",
       "needs": [
-        "capped-weights",
-        "split-chords"
+        "ambient-strip-data",
+        "four-global-arcs"
+      ]
+    },
+    {
+      "id": "factor-cap-insertion",
+      "title": "Common ratio on the actual inserted carriers",
+      "group": "The four vertex generators",
+      "needs": [
+        "fixed-insertion-ratio",
+        "inserted-representative",
+        "canonical-stage-count"
+      ]
+    },
+    {
+      "id": "inserted-representative",
+      "title": "Identify the n-ary insertion with the assembled square",
+      "group": "The four vertex generators",
+      "needs": [
+        "assembled-strip-square",
+        "split-chords",
+        "local-factor-presentation",
+        "isolated-product"
+      ]
+    },
+    {
+      "id": "assembled-strip-square",
+      "title": "Assemble the actual factor strip maps",
+      "group": "The four vertex generators",
+      "needs": [
+        "actual-strip-exponents"
+      ]
+    },
+    {
+      "id": "closed-product-evaluation",
+      "title": "Agreement of graph and product weights on closed classes",
+      "group": "The four vertex generators",
+      "needs": [
+        "labelled-evaluation",
+        "integral-stage-degrees"
+      ]
+    },
+    {
+      "id": "fixed-insertion-ratio",
+      "title": "One insertion ratio at fixed ends and active vertex",
+      "group": "The four vertex generators",
+      "needs": [
+        "closed-product-evaluation",
+        "assembled-strip-square",
+        "quotient-exponents"
+      ]
+    },
+    {
+      "id": "inserted-arc-count",
+      "title": "The displayed pair after insertion into the graph",
+      "group": "The four vertex generators",
+      "needs": [
+        "fixed-insertion-ratio",
+        "displayed-arc-winding",
+        "displayed-arc-caps"
       ]
     },
     {
@@ -1783,8 +2012,26 @@
       "group": "Replacing one edge",
       "needs": [
         "plane-handle",
-        "embedded-trace-lift",
-        "edge-lift-area"
+        "surface-circle-lift",
+        "polar-overlap",
+        "lifted-collar-family"
+      ]
+    },
+    {
+      "id": "polar-product",
+      "title": "The ordinary Lagrangian product at a pole",
+      "group": "Replacing one edge",
+      "needs": [
+        "antidiagonal-area"
+      ]
+    },
+    {
+      "id": "polar-overlap",
+      "title": "Smooth overlap of a polar cap and the nonpolar lift",
+      "group": "Replacing one edge",
+      "needs": [
+        "full-nonpolar-bundle",
+        "polar-product"
       ]
     },
     {
@@ -1802,6 +2049,32 @@
       "group": "Replacing one edge",
       "needs": [
         "collared-handle-domain"
+      ]
+    },
+    {
+      "id": "torus-handle-h1",
+      "title": "Surjectivity of the torus inclusion on H₁",
+      "group": "Replacing one edge",
+      "needs": [
+        "trace-cover",
+        "handle-deformation"
+      ]
+    },
+    {
+      "id": "relative-handle-h2",
+      "title": "Surjectivity on second relative homology",
+      "group": "Replacing one edge",
+      "needs": [
+        "torus-handle-h1"
+      ]
+    },
+    {
+      "id": "handle-period-transfer",
+      "title": "Transfer area and Maslov parity from the torus",
+      "group": "Replacing one edge",
+      "needs": [
+        "relative-handle-h2",
+        "hemisphere-weights"
       ]
     },
     {
@@ -1848,13 +2121,30 @@
       ]
     },
     {
+      "id": "image-background",
+      "title": "Transport the vertex lift to its Hamiltonian image",
+      "group": "Replacing one edge",
+      "needs": [
+        "graph-relative-lifts"
+      ]
+    },
+    {
+      "id": "lower-cylinder-weight",
+      "title": "One coefficient system on the lower cylinder",
+      "group": "Replacing one edge",
+      "needs": [
+        "image-background",
+        "labelled-evaluation"
+      ]
+    },
+    {
       "id": "cylindrical-window",
       "title": "Planar confinement for the test curves",
       "group": "Replacing one edge",
       "needs": [
         "uniform-strip-window",
-        "cylindrical-test-curves",
-        "moving-strip-window"
+        "moving-strip-window",
+        "cylindrical-test-curves"
       ]
     },
     {
@@ -1862,8 +2152,7 @@
       "title": "Confine the moving-boundary family",
       "group": "Replacing one edge",
       "needs": [
-        "uniform-strip-window",
-        "cylindrical-test-curves"
+        "uniform-strip-window"
       ]
     },
     {
@@ -1871,7 +2160,17 @@
       "title": "Choose the two test curves and end data",
       "group": "Replacing one edge",
       "needs": [
-        "trace-character"
+        "trace-character",
+        "transverse-test-image"
+      ]
+    },
+    {
+      "id": "transverse-test-image",
+      "title": "Choose one simultaneous transverse Hamiltonian image",
+      "group": "Replacing one edge",
+      "needs": [
+        "image-background",
+        "pair-supports"
       ]
     },
     {
@@ -1946,7 +2245,7 @@
       "title": "The plane surgery handle",
       "group": "Replacing one edge",
       "needs": [
-        "handle-cutoff"
+        "assembled-handle"
       ]
     },
     {
@@ -1956,11 +2255,38 @@
       "needs": []
     },
     {
+      "id": "full-nonpolar-bundle",
+      "title": "Smooth nonpolar circle bundle in both longitudes",
+      "group": "Replacing one edge",
+      "needs": [
+        "nonpolar-edge-coordinates",
+        "edge-lift-area"
+      ]
+    },
+    {
+      "id": "surface-circle-lift",
+      "title": "Lift any embedded reduced Lagrangian surface",
+      "group": "Replacing one edge",
+      "needs": [
+        "full-nonpolar-bundle"
+      ]
+    },
+    {
       "id": "embedded-trace-lift",
       "title": "Embedding of the nonpolar trace",
       "group": "Replacing one edge",
       "needs": [
         "nonpolar-edge-coordinates"
+      ]
+    },
+    {
+      "id": "lifted-collar-family",
+      "title": "The lifted crossing collar and its deformation",
+      "group": "Replacing one edge",
+      "needs": [
+        "embedded-trace-lift",
+        "handle-collar-coordinates",
+        "full-nonpolar-bundle"
       ]
     },
     {
@@ -1976,6 +2302,14 @@
       "title": "Smooth rounding of the crossing",
       "group": "Replacing one edge",
       "needs": []
+    },
+    {
+      "id": "proper-rounded-handle",
+      "title": "The rounded handle is a proper Lagrangian embedding",
+      "group": "Replacing one edge",
+      "needs": [
+        "rounded-handle"
+      ]
     },
     {
       "id": "handle-area-chart",
@@ -2002,6 +2336,23 @@
       ]
     },
     {
+      "id": "handle-collar-coordinates",
+      "title": "Fit both flattened collars to the same handle",
+      "group": "Replacing one edge",
+      "needs": [
+        "proper-rounded-handle",
+        "handle-cutoff"
+      ]
+    },
+    {
+      "id": "assembled-handle",
+      "title": "A smooth proper deformation of the entire handle",
+      "group": "Replacing one edge",
+      "needs": [
+        "handle-collar-coordinates"
+      ]
+    },
+    {
       "id": "edge-shear",
       "title": "Periodic shear with positive slope",
       "group": "Replacing one edge",
@@ -2021,7 +2372,7 @@
       "title": "Maslov index and area of the trace",
       "group": "Replacing one edge",
       "needs": [
-        "trace-loops",
+        "handle-period-transfer",
         "handle-realization",
         "hemisphere-weights"
       ]
@@ -2033,7 +2384,17 @@
       "needs": [
         "cylindrical-window",
         "cylindrical-test-curves",
-        "trace-character"
+        "trace-character",
+        "planar-fibre-rigidity",
+        "lower-cylinder-weight"
+      ]
+    },
+    {
+      "id": "planar-fibre-rigidity",
+      "title": "Constancy of a planar fibre from one boundary interval",
+      "group": "Replacing one edge",
+      "needs": [
+        "projected-floer-equation"
       ]
     },
     {
@@ -2073,7 +2434,33 @@
       "group": "Replacing one edge",
       "needs": [
         "cylindrical-test-curves",
+        "continuation-energy-identity",
+        "long-neck-collar-bound",
         "mixed-energy"
+      ]
+    },
+    {
+      "id": "graph-collar-area",
+      "title": "Signed area of the moving graph collar",
+      "group": "Replacing one edge",
+      "needs": [
+        "moving-strip-window"
+      ]
+    },
+    {
+      "id": "long-neck-collar-bound",
+      "title": "A round-trip collar bound uniform in neck length",
+      "group": "Replacing one edge",
+      "needs": [
+        "graph-collar-area"
+      ]
+    },
+    {
+      "id": "continuation-energy-identity",
+      "title": "Native continuation energy and curvature",
+      "group": "Replacing one edge",
+      "needs": [
+        "end-energy-identity"
       ]
     },
     {
@@ -2113,8 +2500,10 @@
       "group": "The graph theorem",
       "needs": [
         "weights",
+        "canonical-stage-count",
         "split-chords",
         "factor-cap-insertion",
+        "inserted-arc-count",
         "vertex-model",
         "cylindrical-comparison",
         "intersection"

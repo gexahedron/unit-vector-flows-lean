@@ -1,5 +1,6 @@
 module
 
+public import JainFirst.BackgroundCohomologyCore
 public import JainFirst.ProjectiveTrine
 public import TauCeti.AlgebraicTopology.Cohomology.Relative
 public import TauCeti.AlgebraicTopology.Singular.Sphere
@@ -21,10 +22,6 @@ open AlgebraicTopology CategoryTheory TauCeti
 open scoped BigOperators
 
 namespace JainFirst
-
-/-- Singular cohomology in degree two with integral chains and coefficient module `M`. -/
-abbrev CohomologyTwo (M : ModuleCat.{0} ℤ) (X : Type) [TopologicalSpace X] :=
-  (TopCat.of X).singularCohomology (ModuleCat.of ℤ ℤ) ℤ M 2
 
 /-- Pullback of singular degree-two cohomology along a continuous map. -/
 abbrev pullbackTwo (M : ModuleCat.{0} ℤ) {X Y : Type} [TopologicalSpace X]

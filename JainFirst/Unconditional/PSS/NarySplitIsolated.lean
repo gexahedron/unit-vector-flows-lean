@@ -1,12 +1,13 @@
 module
 
 public import JainFirst.Unconditional.PSS.NarySplitStrips
-public import JainFirst.Floer.SplitProductRigidStrips
+public import JainFirst.Floer.IsolatedStripCore
+public import JainFirst.Floer.SplitProductStripsCore
 public import JainFirst.Floer.StripShiftSeparation
 public import JainFirst.Native.StripShiftQuotientTopology
 import all JainFirst.Floer.Strip
 import all JainFirst.Floer.HamiltonianStationaryStrip
-import all JainFirst.NativeInterface.V2.Strips
+import all JainFirst.Floer.StripTopologyCore
 
 /-!
 # Isolated strips of block-split data: exactly one active block
@@ -40,6 +41,63 @@ open JainFirst.Floer JainFirst.Floer.SplitProduct
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
+
+/-! The two elementary topology facts below are restated locally to avoid importing
+binary product regularity merely to use openness and stationarity of native maps. -/
+
+section NativeTopology
+
+variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  {form : SmoothTwoForm I M} (A : StripData form) {L₀ L₁ : Set M}
+  {a a' : HamiltonianChord A L₀ L₁}
+
+private theorem stationaryStrip_iff_not_nonstationary (u : Strip A a a') :
+    StationaryStrip A u ↔ ¬ u.Nonstationary := by
+  constructor
+  · intro hu
+    rintro ⟨s, s', t, h⟩
+    exact h ((hu (stripParameter s, t)).trans (hu (stripParameter s', t)).symm)
+  · intro hu
+    have he : u.map = chordStationaryMap A a := by
+      apply compactStripMap_ext
+      intro s t
+      have hconst : (fun r : ℝ ↦ u.map (stripParameter r, t)) =
+          fun _ ↦ u.map (stripParameter s, t) := by
+        funext r
+        exact not_ne_iff.mp (fun h ↦ hu ⟨r, s, t, h⟩)
+      have hlim := (u.map.continuous.tendsto (chordFinish, t)).comp
+        (stripParameter_tendsto_atTop.prodMk_nhds tendsto_const_nhds)
+      change Filter.Tendsto (fun r : ℝ ↦ u.map (stripParameter r, t))
+        Filter.atTop (𝓝 (u.map (chordFinish, t))) at hlim
+      rw [hconst, u.atInput] at hlim
+      exact tendsto_nhds_unique tendsto_const_nhds hlim
+    intro z
+    rw [he]
+    rfl
+
+omit A in
+private theorem isOpen_nonstationary {B : StripData form}
+    (a a' : HamiltonianChord B L₀ L₁) :
+    IsOpen {u : Strip B a a' | u.Nonstationary} := by
+  have he : {u : Strip B a a' | u.Nonstationary} =
+      ⋃ s : ℝ, ⋃ s' : ℝ, ⋃ t : ChordInterval,
+        {u | u.map (stripParameter s, t) ≠ u.map (stripParameter s', t)} := by
+    ext u
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Strip.Nonstationary]
+  rw [he]
+  apply isOpen_iUnion
+  intro s
+  apply isOpen_iUnion
+  intro s'
+  apply isOpen_iUnion
+  intro t
+  exact isOpen_ne_fun
+    (continuous_eval.comp (continuous_induced_dom.prodMk continuous_const))
+    (continuous_eval.comp (continuous_induced_dom.prodMk continuous_const))
+
+end NativeTopology
 
 /-! ### The one-active-block rigid type (pure combinatorics) -/
 

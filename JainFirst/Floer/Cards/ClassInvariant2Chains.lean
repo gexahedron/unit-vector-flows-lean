@@ -1,5 +1,8 @@
 module
 
+public import JainFirst.Floer.SimplexEdgeCore
+import all JainFirst.Floer.SimplexEdgeCore
+
 public import JainFirst.Floer.PolygonFilling
 public import JainFirst.StripRelativeClassSquare
 import all JainFirst.Floer.PolygonFilling
@@ -103,28 +106,6 @@ theorem d_simplexChain_boundarySector (a : C(ChordInterval, discBoundary)) :
   change (Cₛ closedDisc).d 2 1 (squareSimplexChain (boundarySector a)) = _
   rw [d_squareSimplexChain_two, boundarySector_face_zero, boundarySector_face_one,
     boundarySector_face_two]
-  rfl
-
-private theorem orientedEdge_face_zero :
-    orientedEdge.comp (simplexFace 0) = ContinuousMap.const _ 1 := by
-  ext s
-  change (simplexFace 0 s).weights 1 = (1 : ℝ)
-  exact (StdSimplex.weights_map_succAbove_of_eq
-    (show (0 : Fin 2).succAbove 0 = 1 from rfl) s).trans (by simp)
-
-private theorem orientedEdge_face_one :
-    orientedEdge.comp (simplexFace 1) = ContinuousMap.const _ 0 := by
-  ext s
-  exact StdSimplex.weights_map_succAbove_self 1 s
-
-/-- The boundary of a parametrized edge is its terminal point minus its initial point. -/
-theorem d_simplexChain_path {Y : Type} [TopologicalSpace Y] (a : C(ChordInterval, Y)) :
-    (Cₛ Y).d 1 0 (simplexChain (a.comp orientedEdge)) =
-      simplexChain (ContinuousMap.const _ (a 1)) -
-        simplexChain (ContinuousMap.const _ (a 0)) := by
-  change (Cₛ Y).d 1 0 (squareSimplexChain (a.comp orientedEdge)) = _
-  rw [d_squareSimplexChain_one, ContinuousMap.comp_assoc, orientedEdge_face_zero,
-    ContinuousMap.comp_assoc, orientedEdge_face_one]
   rfl
 
 /-- The initial point of an angular boundary arc. -/

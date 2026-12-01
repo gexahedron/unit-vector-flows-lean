@@ -2,7 +2,7 @@
 
 **WARNING: everything below is written by a sloppy AI, we sincerely apologize for this.**
 
-Lean formalization of *S²-flows on bridgeless graphs*. Revision 16 uses
+Lean formalization of *S²-flows on bridgeless graphs*. Revision 21 uses
 weighted Floer complexes of pairs over F₂(t). An antipodal symmetry and a
 winding-parity count kill the four-generator vertex differential. Product
 strips and one cobordism per edge then give the graph intersection.
@@ -12,7 +12,7 @@ strips and one cobordism per edge then give the graph intersection.
 
 **The unconditional Lean proof of Jain’s first conjecture remains open.**
 The pairwise endpoint proves the graph theorem from the geometric construction
-in `JainFirst.Pairwise.WitnessConstruction`. [Lean endpoint](JainFirst/Pairwise.lean) ·
+in `JainFirst.Pairwise.WitnessConstruction`. [Lean endpoint](JainFirst/Pairwise/GraphEndpoint.lean) ·
 [Remaining constructions](leftover_plan.md) · [Interactive blueprint](blueprint/index.html).
 
 ## Target
@@ -27,20 +27,13 @@ disconnected graphs. [Graph statement](JainFirst/Graph.lean) · [Cubic reduction
 | Manuscript step | Checked result and geometric inputs |
 | --- | --- |
 | §§2, 6 | A bridgeless graph supplies a conserved, nowhere-zero circulation over F₂(t). Cubic reduction and sphere intersection recover the original multigraph statement. [Polynomial flow](JainFirst/GraphPolynomialFlow.lean) · [Sphere constraints](JainFirst/SphereIntersection.lean) |
-| §§3–5 | The three components of a clean-circle cap meet pairwise only at its centre, each with order one. Both oriented caps have weight λ₁λ₂λ₃. The torus weight on the same cap, its path-space holonomy and the generic minimal-disc counts remain open. [Cap calculation](JainFirst/Pairwise/NativeTrineCircleCap.lean) · [Boundary orientation](JainFirst/Pairwise/NativeTrineCircleCapOrientation.lean) · [General periods](JainFirst/Pairwise/NativeTrinePeriods.lean) |
-| §4 | The nonpolar circle lift preserves the reduced area form. On the explicit collared handle, the external torus surjects on the fundamental group. Identifying this domain with the full smooth Lagrangian surgery remains open. [Lifted area](JainFirst/Pairwise/NativeEdgeCircleLiftArea.lean) · [Attaching annuli](JainFirst/Pairwise/NativeSurgeryAnnulus.lean) · [Handle topology](JainFirst/Pairwise/NativeSurgeryHandle.lean) |
-| §5 | Two symplectic angle charts on each clean circle carry the balanced model arcs into the three spheres, with the correct ends and boundary conditions. The model energy is 2ε. Transporting the ambient Floer data and exhausting the rigid count remain open. [Charts](JainFirst/Pairwise/TrineAmbientChart.lean) · [Sphere-valued arcs](JainFirst/Pairwise/TrineAmbientArcs.lean) · [Second circle](JainFirst/Pairwise/TrineAmbientOtherCircle.lean) |
-| §§5–6 | Two continuation columns and two odd-winding entries force the four-generator differential to vanish. The proof works in either endpoint order. The one-active-factor theorem then kills the product matrix. [Vertex counts](JainFirst/Pairwise/VertexCounts.lean) · [Graph assembly](JainFirst/Pairwise.lean) |
-| §§3–4, 6 | The exterior Floer equation gives holomorphic planar projection. Common horizontal end data confine all ordinary strips to one fixed rectangle. The two test curves, their moving-boundary comparison and the weighted chain maps remain open. [Projected equation](JainFirst/Pairwise/NativePlanarProjection.lean) · [Fixed rectangle](JainFirst/Pairwise/NativeFloerConfinement.lean) · [Edge comparison](JainFirst/Pairwise/EdgeReplacement.lean) |
+| §§3, 5–6 | The two clean-circle caps have equal trine and torus weights. One integral evaluation on open labelled chains gives the exponent of an actual graph strip and descends to its translation class. For finite isolated carriers this constructs the stage count matrix. [Common cap](JainFirst/Pairwise/NativeCommonCircleCoefficients.lean) · [Graph coefficients](JainFirst/Pairwise/NativeGraphStrips.lean) · [Stage counts](JainFirst/Pairwise/NativeGraphModuli.lean) |
+| §4 | The rounded handle and both flattened collars give one proper Lagrangian deformation. The nonpolar circle lift and the smooth overlap with the polar products are checked. The exterior curves, cylindrical ends and identification with the collared core remain open. [Assembled handle](JainFirst/Pairwise/GlobalFlattenedHandle.lean) · [Polar overlap](JainFirst/Pairwise/NativePolarOverlap.lean) · [Relative homology](JainFirst/Pairwise/NativeSurgeryRelativeHomology.lean) |
+| §5 | Four actual global strips have energy 2ε. On each circle the displayed pair has equal weights and opposite winding marks. All sufficiently small-energy strips for the fixed global family are confined. The index-one energy bound, varying regular data and exhaustive identification of the isolated strips remain open. [Global strips](JainFirst/Pairwise/TrineGlobalStrips.lean) · [Arc weights](JainFirst/Pairwise/TrineGlobalCapWeights.lean) · [Confinement](JainFirst/Pairwise/TrineGlobalConfinement.lean) |
+| §§5–6 | At fixed graph ends and active vertex all assembled strip weights have the same ratio to their local weights. This unit factors out of a zero local sum. Applying the formula to the graph count still requires identifying its inserted representative with the assembled square. [Insertion theorem](JainFirst/Pairwise/GraphInsertedCoefficients.lean) · [Graph endpoint](JainFirst/Pairwise/GraphEndpoint.lean) |
+| §§3–4, 6 | Ordinary and moving strips satisfy a fixed planar rectangle bound. The signed area of the test-curve collar is bounded uniformly in the round-trip neck length. The end-fibre identifications, compactified moduli and weighted continuation maps remain open. [Moving-strip confinement](JainFirst/Pairwise/NativeContinuationConfinement.lean) · [Planar collar](JainFirst/Floer/ContinuationPlanarCollar.lean) · [Edge comparison](JainFirst/Pairwise/EdgeReplacement.lean) |
 
-Recent native results include Fredholmness and neck identifications for selected
-cap operators, residual regularity for the selected polygon family, even
-degrees on the selected antidiagonal self-pair, and the disjointness
-implication on the selected graph data. The ordinary mixed-pair compactifications
-and the cylindrical edge comparison are still required. [Native cap operators](JainFirst/Unconditional/Polygon/Caps/SelectedCapFredholm.lean) ·
-[Selected regularity](JainFirst/Unconditional/Polygon/Regular/Node.lean) ·
-[Edge degree](JainFirst/Unconditional/Polygon/Spec/EdgeDegree/SelectedEdgeDegree.lean) ·
-[Selected intersection](JainFirst/Unconditional/Final/SelectedIntersection.lean).
+For the selected polygon and cap operators, Lean proves the linear gluing formula and computes the index of the glued disc from its boundary Maslov index. Applying these results to the mixed and cylindrical data requires identifying the corresponding operators. [Index gluing](JainFirst/Unconditional/Polygon/Caps/Excision/AssemblyIndex.lean) · [Glued disc](JainFirst/Unconditional/Polygon/Caps/Excision/GluedCoefficientBound.lean).
 
 ## Earlier torus-generation proof
 
@@ -54,9 +47,9 @@ torus generation and matrix comparison. Its conditional Lean endpoint is
 
 Install [elan](https://github.com/leanprover/elan) and work from the repository root.
 The toolchain selects Lean 4.36.0, and the Lake manifest pins Mathlib and Tau Ceti.
-The focused audit checks the exact graph implication in both endpoint conventions,
-the oriented cap weights, the ambient chart identities, the handle loop theorem,
-and the fixed planar window.
+The focused audit checks the graph implication in both endpoint conventions,
+the common insertion ratio, global strips and confinement, the surgery handle,
+and the cylindrical estimates.
 
 ```sh
 lake exe cache get
@@ -75,7 +68,7 @@ lake env lean -j 1 -M4096 -DwarningAsError=true JainFirst/SimplifiedAudit.lean
 
 ## Blueprint
 
-The diagram has 244 milestones and 462 dependency arrows. Clicking a milestone
+The diagram has 287 milestones and 550 dependency arrows. Clicking a milestone
 shows its statement, proof status and sources.
 [Interactive diagram](blueprint/index.html) · [Reference checks](blueprint/README.md).
 

@@ -20,7 +20,7 @@
       "Replacing one edge",
       "The graph theorem"
     ],
-    "scope": "Weighted Floer complexes of pairs over F₂(t), with the explicit common-circle caps, ambient trine charts and collared surgery handle.",
+    "scope": "Weighted ordinary Floer complexes of pairs over F₂(t), with a common integral graph evaluation, one-active-factor counts and the edge cobordism.",
     "verification": "Formalized statements and conditional implications give their hypotheses. The geometric witness construction is open.",
     "frozenRouteNote": "A parity-marked four-generator count, product strips, and one cylindrical comparison per edge.",
     "sections": [
@@ -595,7 +595,7 @@
       "files": [
         "JainFirst/GraphPolynomialFlow.lean",
         "JainFirst/PolynomialCirculation.lean",
-        "JainFirst/Pairwise.lean"
+        "JainFirst/Pairwise/GraphEndpoint.lean"
       ],
       "done": [
         "The resulting units have zero divergence. Their three values sum to zero in every enumeration of a cubic vertex."
@@ -618,7 +618,7 @@
         "torus-brane"
       ],
       "files": [
-        "JainFirst/Pairwise.lean",
+        "JainFirst/Pairwise/GraphEndpoint.lean",
         "JainFirst/Unconditional/PSS/NarySplitVertex.lean",
         "JainFirst/Floer/V4/PairExistence/GraphLagrangians.lean"
       ],
@@ -629,6 +629,24 @@
       "todo": [],
       "paper": "s2",
       "paperLabel": "§2"
+    },
+    {
+      "id": "connected-stage-labels",
+      "title": "Connected graph boundary labels",
+      "group": "Graph and coefficients",
+      "status": "proved",
+      "summary": "The vertex constraint and every intermediate edge subset are path connected. The ambient sphere product has H₁ = 0, so their relative first homology vanishes.",
+      "needs": [
+        "pair-supports"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeGraphCoefficientTopology.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s6",
+      "paperLabel": "§6"
     },
     {
       "id": "vertex-brane",
@@ -4369,20 +4387,138 @@
       "paperLabel": "§3"
     },
     {
+      "id": "same-circle-energy",
+      "title": "Energy of every relevant same-circle strip",
+      "group": "Ordinary strips and minimal discs",
+      "status": "open",
+      "summary": "Use the endpoints and index to give E = 2ε, or a uniform O(ε) bound, for every index-one strip in the same-circle coefficients.",
+      "needs": [
+        "mixed-energy",
+        "four-chords"
+      ],
+      "files": [],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
       "id": "tube-escape",
       "title": "Energy cost of leaving a vertex tube",
       "group": "Ordinary strips and minimal discs",
       "status": "partial",
-      "summary": "Apply the strip monotonicity estimate on a fixed collar. Choose 2ε smaller than the resulting uniform escape energy.",
+      "summary": "Confine the actual same-circle coefficients to the two model neighbourhoods at the small energies fixed by their endpoints and index.",
       "needs": [
-        "strip-small-energy",
-        "mixed-energy"
+        "fixed-vertex-confinement",
+        "varying-vertex-data",
+        "same-circle-energy"
       ],
       "files": [
-        "JainFirst/Unconditional/Extraction/SmallEnergy/StripSmallEnergy.lean",
-        "JainFirst/Unconditional/Extraction/SmallEnergy/SelectedInterior.lean",
-        "JainFirst/Unconditional/Extraction/SmallEnergy/SelectedBoundary.lean",
-        "JainFirst/Unconditional/ProductModel/ProductHamiltonian.lean"
+        "JainFirst/Floer/StripUniformConfinement.lean",
+        "JainFirst/Pairwise/TrineGlobalConfinement.lean"
+      ],
+      "done": [
+        "All family constants and the single-tube conclusion are proved for the fixed global compatible structure."
+      ],
+      "partial": [],
+      "todo": [
+        "Apply the varying-family theorem to the chosen regular perturbations and their index-one energy bound."
+      ],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "varying-vertex-data",
+      "title": "Regular perturbations preserving the local models",
+      "group": "Ordinary strips and minimal discs",
+      "status": "open",
+      "summary": "Construct regular varying structures with the prescribed local and boundary values. Verify their convergence and uniform tame bounds for the same confinement argument.",
+      "needs": [
+        "ambient-strip-data",
+        "fixed-vertex-family"
+      ],
+      "files": [],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "fixed-vertex-confinement",
+      "title": "Uniform confinement for the actual global data",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "Along ε → 0 with the fixed global structure, one energy threshold works for every chord and strip. For εₙ = 1/(n+1), energy at most C/(n+1) eventually puts the whole strip in a single model tube.",
+      "needs": [
+        "fixed-vertex-family",
+        "native-escape-estimate",
+        "vertex-intersection"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineGlobalConfinement.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "fixed-vertex-family",
+      "title": "Uniform bounds for the fixed vertex family",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "On the compact target the fixed compatible structure has a uniform tame bound. Scalar convergence of the global Hamiltonians gives the required chart bounds, including on boundary half-charts.",
+      "needs": [
+        "ambient-strip-data",
+        "vertex-intersection"
+      ],
+      "files": [
+        "JainFirst/Floer/CompactTameBounds.lean",
+        "JainFirst/Pairwise/ScalarCompactConvergence.lean",
+        "JainFirst/Pairwise/ScalarHalfChartConvergence.lean",
+        "JainFirst/Pairwise/TrineGlobalControlledFamily.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "native-escape-estimate",
+      "title": "An energy cost for escape in a controlled family",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "The native Floer equation, the boundary and interior small-energy estimates, and compactness give uniform confinement near the limiting intersection under the stated control of the family.",
+      "needs": [
+        "strip-small-energy"
+      ],
+      "files": [
+        "JainFirst/Floer/StripEscapeEnergy.lean",
+        "JainFirst/Floer/StripEscapeNative.lean",
+        "JainFirst/Floer/StripUniformConfinement.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "vertex-intersection",
+      "title": "The compact boundary intersection is exactly two circles",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "Construct the compact native embeddings for both boundary Lagrangians. Three unit complex numbers summing to zero give precisely the two parametrized equatorial trines.",
+      "needs": [
+        "circle-tubes"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineGlobalEmbeddings.lean",
+        "JainFirst/Pairwise/TrineGlobalIntersection.lean"
       ],
       "done": [],
       "partial": [],
@@ -4403,7 +4539,7 @@
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Boundary.lean",
-        "JainFirst/Pairwise.lean"
+        "JainFirst/Pairwise/GraphEndpoint.lean"
       ],
       "done": [],
       "partial": [],
@@ -4469,7 +4605,7 @@
         "edge-disc-character"
       ],
       "files": [
-        "JainFirst/Pairwise.lean",
+        "JainFirst/Pairwise/GraphEndpoint.lean",
         "JainFirst/Unconditional/Final/SelectedIntersection.lean"
       ],
       "done": [
@@ -4497,7 +4633,7 @@
       ],
       "files": [
         "JainFirst/Pairwise/VertexCounts.lean",
-        "JainFirst/Pairwise.lean"
+        "JainFirst/Pairwise/GraphEndpoint.lean"
       ],
       "done": [],
       "partial": [],
@@ -4516,7 +4652,7 @@
         "polygon-regularity"
       ],
       "files": [
-        "JainFirst/Pairwise.lean"
+        "JainFirst/Pairwise/GraphEndpoint.lean"
       ],
       "done": [],
       "partial": [],
@@ -4670,7 +4806,7 @@
       ],
       "files": [
         "JainFirst/Pairwise/NativeTrineCharacter.lean",
-        "JainFirst/Pairwise.lean"
+        "JainFirst/Pairwise/GraphEndpoint.lean"
       ],
       "done": [],
       "partial": [],
@@ -5089,26 +5225,145 @@
       "title": "Weights of glued mixed strips",
       "group": "Disc weights",
       "status": "partial",
-      "summary": "Attach the two boundary caps, identify the resulting sphere character and show that the weight of the inserted or broken strip is the product of its factor weights.",
+      "summary": "The labelled graph evaluation gives weights on actual strip classes. A geometric boundary or gluing identification turns a broken trajectory into the corresponding sum of labelled classes.",
       "needs": [
-        "cap-algebra",
-        "pair-supports",
-        "signed-classes"
+        "actual-strip-exponents",
+        "cap-algebra"
       ],
       "files": [
-        "JainFirst/Pairwise/CappedWeightCancellation.lean",
-        "JainFirst/Unconditional/PSS/ProductClass.lean",
-        "JainFirst/Pairwise.lean"
+        "JainFirst/Pairwise/NativeGraphStrips.lean",
+        "JainFirst/Pairwise/NativeCoefficientStrips.lean",
+        "JainFirst/Pairwise/CappedWeightCancellation.lean"
       ],
       "done": [
-        "The cap algebra and evaluation of Laurent monomials at the actual edge units are formalized."
+        "The actual cut, stationary-strip and cap-change identities are proved."
       ],
       "partial": [],
       "todo": [
-        "Construct the native caps, attach gluing and reversal to their exponents and identify the stationary contributions."
+        "Identify the ends of the chosen compactified moduli with the labelled cuts used in the count."
       ],
       "paper": "s3",
       "paperLabel": "§3"
+    },
+    {
+      "id": "integral-stage-degrees",
+      "title": "One integer degree per graph edge",
+      "group": "Disc weights",
+      "status": "proved",
+      "summary": "The vertex character uses the doubled trine degrees. A stage character uses diagonal degrees on antidiagonals and pole degrees on equators. Both restrict to twice the sum of the two sphere degrees at each edge.",
+      "needs": [
+        "pair-supports",
+        "trine-projection-degrees",
+        "diagonal-relative-degree",
+        "torus-character"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeGraphDegrees.lean",
+        "JainFirst/Pairwise/NativeTorusPoleDegrees.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "graph-relative-lifts",
+      "title": "Relative cohomology lifts of one background",
+      "group": "Disc weights",
+      "status": "proved",
+      "summary": "The integral Kronecker isomorphism lifts the vertex and stage characters over their common ambient class with values in ℤᴱ.",
+      "needs": [
+        "connected-stage-labels",
+        "integral-stage-degrees"
+      ],
+      "files": [
+        "JainFirst/Pairwise/IntegralCoefficientAssembly.lean",
+        "JainFirst/Pairwise/NativeGraphBackground.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "labelled-evaluation",
+      "title": "Evaluate open chains with all boundary labels",
+      "group": "Disc weights",
+      "status": "proved",
+      "summary": "Use one ambient cocycle and compatible primitives on every label. Their evaluation descends modulo labelled boundaries and recovers the prescribed relative degree on each label.",
+      "needs": [
+        "graph-relative-lifts",
+        "signed-classes"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeGraphBackground.lean",
+        "JainFirst/Pairwise/NativeCoefficientAssembly.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "actual-strip-exponents",
+      "title": "Exponents of actual graph strips",
+      "group": "Disc weights",
+      "status": "proved",
+      "summary": "Evaluate the native compactified square with a minus sign. Rectangle cuts add the exponent, and any stationary strip has exponent zero, including a stationary strip over a nonconstant chord.",
+      "needs": [
+        "labelled-evaluation"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeGraphStrips.lean",
+        "JainFirst/Pairwise/NativeCoefficientStrips.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "quotient-exponents",
+      "title": "The labelled class descends under translation",
+      "group": "Disc weights",
+      "status": "proved",
+      "summary": "A longitudinal reparametrization fixing the two ends preserves the full labelled class. Evaluation therefore descends to the strip quotient and its isolated elements.",
+      "needs": [
+        "actual-strip-exponents"
+      ],
+      "files": [
+        "JainFirst/Floer/SignedSquareReparametrization.lean",
+        "JainFirst/Floer/StripQuotientClass.lean",
+        "JainFirst/Pairwise/NativeCoefficientModuli.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "canonical-stage-count",
+      "title": "Canonical exponent for a finite stage count",
+      "group": "Disc weights",
+      "status": "proved",
+      "summary": "Given the stage datum, finitely many chords and finite isolated-strip fibres, the exponent in StageCounts evaluates representatives of the actual quotient class. Its matrix is the finite weighted sum.",
+      "needs": [
+        "quotient-exponents"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeGraphModuli.lean",
+        "JainFirst/Pairwise/StageCountsCore.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s6",
+      "paperLabel": "§6"
     },
     {
       "id": "coincidence-degree",
@@ -5205,25 +5460,20 @@
       "id": "edge-disc-character",
       "title": "Character on the antidiagonal sphere",
       "group": "Disc weights",
-      "status": "partial",
-      "summary": "The antidiagonal has minimal Maslov index four. Equal sphere weights make the weight of a filling independent of its choice.",
+      "status": "proved",
+      "summary": "Twice the relative diagonal degree gives the integral edge character on the antidiagonal. Its restriction to absolute classes agrees with the prescribed sphere weights.",
       "needs": [
         "antidiagonal-area",
         "edge-curvature",
-        "weights"
+        "weights",
+        "integral-stage-degrees"
       ],
       "files": [
-        "JainFirst/Antidiagonal.lean",
-        "JainFirst/AntidiagonalRelativePiTwo.lean",
-        "JainFirst/AntidiagonalMaslov.lean"
+        "JainFirst/Pairwise/NativeGraphDegrees.lean"
       ],
-      "done": [
-        "The antidiagonal topology and Maslov calculations are available on the compact graph brane."
-      ],
+      "done": [],
       "partial": [],
-      "todo": [
-        "Identify the capped character with both compact sphere ends of the edge trace."
-      ],
+      "todo": [],
       "paper": "s4",
       "paperLabel": "§4"
     },
@@ -5304,24 +5554,21 @@
       "id": "reference-gauge",
       "title": "Endpoint reference changes",
       "group": "Disc weights",
-      "status": "partial",
-      "summary": "Changing the reference at a generator conjugates every incident count by the same unit. Identify those units for the mixed strip character.",
+      "status": "proved",
+      "summary": "With reference classes of the prescribed end boundary, changing the evaluation multiplies a strip weight by gₓgᵧ⁻¹. For the native pair the formula descends to translation classes.",
       "needs": [
         "cap-algebra",
         "cap-gauge",
-        "path-character"
+        "path-character",
+        "quotient-exponents"
       ],
       "files": [
-        "JainFirst/Pairwise/CappedWeightCancellation.lean",
-        "JainFirst/Pairwise/PathCharacterTransport.lean"
+        "JainFirst/Pairwise/NativeCoefficientGauge.lean",
+        "JainFirst/Pairwise/NativeCoefficientModuli.lean"
       ],
-      "done": [
-        "Path weights satisfy the reference-change and rebasing identities, including the entrywise count-matrix formula."
-      ],
+      "done": [],
       "partial": [],
-      "todo": [
-        "Identify the path-space character with the two geometric cap evaluations."
-      ],
+      "todo": [],
       "paper": "s3",
       "paperLabel": "§3"
     },
@@ -5329,24 +5576,20 @@
       "id": "circle-character",
       "title": "Holonomy of the two clean circles",
       "group": "The four vertex generators",
-      "status": "partial",
-      "summary": "The ratio of the two cap weights is the strip holonomy around each clean circle. The common trine weight is λ₁λ₂λ₃.",
+      "status": "proved",
+      "summary": "The two native relative cohomology classes have the same pullback along either clean-circle filling. Their ratio on the forward circuit is one.",
       "needs": [
         "cap-weight",
-        "torus-cap-evaluation",
-        "capped-weights"
+        "torus-cap-evaluation"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeTrineCircleCapOrientation.lean",
-        "JainFirst/Pairwise/NativeTrineCircleCap.lean"
+        "JainFirst/Pairwise/NativeCommonCircleCoefficients.lean",
+        "JainFirst/Pairwise/NativeTorusCircleCap.lean",
+        "JainFirst/Pairwise/NativeTrineCircleCapOrientation.lean"
       ],
-      "done": [
-        "The actual trine weight and the orientation of its boundary are checked for both caps."
-      ],
+      "done": [],
       "partial": [],
-      "todo": [
-        "Evaluate the torus weight on the same cap and identify this ratio with the Floer path-space character."
-      ],
+      "todo": [],
       "paper": "s5",
       "paperLabel": "§5"
     },
@@ -5354,14 +5597,17 @@
       "id": "torus-cap-evaluation",
       "title": "Evaluate the torus weight on the same cap",
       "group": "The four vertex generators",
-      "status": "open",
-      "summary": "Identify the three rotated hemisphere components with the torus relative classes and evaluate their weights with the same forward boundary orientation.",
+      "status": "proved",
+      "summary": "On the same forward-oriented disk, the three south-pole degrees are one and the north-pole degrees are zero. The equator torus character therefore evaluates to λ₁λ₂λ₃.",
       "needs": [
         "common-circle-cap",
         "cap-boundary-orientation",
         "hemisphere-weights"
       ],
-      "files": [],
+      "files": [
+        "JainFirst/Pairwise/NativeTorusCircleCap.lean",
+        "JainFirst/Pairwise/NativeTorusPoleDegrees.lean"
+      ],
       "done": [],
       "partial": [],
       "todo": [],
@@ -5457,7 +5703,7 @@
       "files": [
         "JainFirst/Pairwise/NativeTrineCircleCapOrientation.lean",
         "JainFirst/Pairwise/NativeTrineIntersectionDegrees.lean",
-        "JainFirst/Pairwise.lean"
+        "JainFirst/Pairwise/GraphEndpoint.lean"
       ],
       "done": [],
       "partial": [],
@@ -5548,13 +5794,15 @@
       "id": "lower-trine-converse",
       "title": "The trine preimage after shrinking",
       "group": "The four vertex generators",
-      "status": "open",
-      "summary": "Shrink around the two arcs and use uniqueness of the positive radical solution to show that every nearby trine point satisfies p = b = d = 0.",
+      "status": "proved",
+      "summary": "On the positive local branch membership in the trine is equivalent to p = b = d = 0. Interchanging the last two factors gives the corresponding equivalence on the other circle.",
       "needs": [
         "lower-trine-inclusion",
         "trine-inverse-branches"
       ],
-      "files": [],
+      "files": [
+        "JainFirst/Pairwise/TrineAmbientPair.lean"
+      ],
       "done": [],
       "partial": [],
       "todo": [],
@@ -5639,6 +5887,25 @@
       "paperLabel": "§5"
     },
     {
+      "id": "vertex-cutoff",
+      "title": "Extend the balanced Hamiltonian over the three spheres",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "A fixed even height cutoff makes the Hamiltonian smooth including at the first sphere’s poles. It is linear in ε, antipodally odd, and invariant under swapping the last two factors.",
+      "needs": [
+        "balanced-hamiltonian",
+        "ambient-trine-form"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineGlobalHamiltonian.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
       "id": "balanced-tangent",
       "title": "Tangent operator of a balanced arc",
       "group": "The four vertex generators",
@@ -5706,14 +5973,103 @@
       "id": "ambient-strip-data",
       "title": "Transport and extend the ambient strip data",
       "group": "The four vertex generators",
-      "status": "open",
-      "summary": "Transport the balanced Hamiltonian and almost complex structure through the two inverse charts, match them on overlaps and extend them by cutoff. Identify their Floer equation on the sphere-valued arcs.",
+      "status": "proved",
+      "summary": "Extend the descended compatible structure across the two disjoint model neighbourhoods and use the global cutoff Hamiltonian. This gives one native global Floer datum agreeing with the balanced models on both circles.",
       "needs": [
-        "ambient-model-arcs",
-        "circle-tubes",
-        "balanced-hamiltonian"
+        "deck-descent",
+        "vertex-cutoff",
+        "ambient-model-arcs"
       ],
-      "files": [],
+      "files": [
+        "JainFirst/Pairwise/TrineAmbientExtension.lean",
+        "JainFirst/Pairwise/TrineGlobalData.lean",
+        "JainFirst/Pairwise/TrineGlobalHamiltonian.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "native-antipodal-data",
+      "title": "Antipodal transport on the two model tubes",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "The actual sphere antipode intertwines the native tangent structure with its negative on a neighbourhood of both clean circles. The global cutoff Hamiltonian changes sign.",
+      "needs": [
+        "ambient-strip-data"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineAmbientAntipodal.lean",
+        "JainFirst/Pairwise/TrineGlobalAntipodal.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "four-global-arcs",
+      "title": "Four actual global vertex strips",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "For one global datum, the two semicircles on each clean component give compactified Floer strips of energy 2ε. Each pair has common chords and distinct translation classes.",
+      "needs": [
+        "ambient-strip-data",
+        "native-local-strips",
+        "balanced-arc-energy"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineGlobalStrips.lean",
+        "JainFirst/Pairwise/TrineGlobalTransport.lean",
+        "JainFirst/Pairwise/TrineGlobalModuli.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "displayed-arc-winding",
+      "title": "The displayed arcs have opposite winding marks",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "The first-sphere boundary paths traverse opposite semicircles. On each component the marked sum of the displayed pair is one nonzero unit.",
+      "needs": [
+        "four-global-arcs",
+        "displayed-arc-caps",
+        "semicircle-marks",
+        "cap-chart-parameter"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineGlobalWinding.lean",
+        "JainFirst/Pairwise/TrineGlobalCapWeights.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "displayed-arc-caps",
+      "title": "Equal weights of each displayed arc pair",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "Cap the ambient arcs with the actual repeated boundary labels. Their native weights agree for the same chord ends on each circle and their sum vanishes in characteristic two.",
+      "needs": [
+        "four-global-arcs",
+        "circle-character",
+        "quotient-exponents"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineGlobalCaps.lean",
+        "JainFirst/Pairwise/TrineGlobalCapWeights.lean",
+        "JainFirst/Pairwise/TrineGlobalCoefficients.lean"
+      ],
       "done": [],
       "partial": [],
       "todo": [],
@@ -5933,7 +6289,7 @@
       ],
       "files": [
         "JainFirst/Pairwise/VertexCounts.lean",
-        "JainFirst/Pairwise.lean"
+        "JainFirst/Pairwise/GraphEndpoint.lean"
       ],
       "done": [],
       "partial": [],
@@ -5993,7 +6349,7 @@
       "title": "Zero differential on the vertex product",
       "group": "The four vertex generators",
       "status": "conditional",
-      "summary": "Under the split data and inserted-strip weight identity, every product matrix entry is the sum of the corresponding zero vertex entries.",
+      "summary": "Multiply each zero local sum by the common unit at its graph endpoints and active vertex. The one-active-factor count then gives a zero product matrix in either endpoint order.",
       "needs": [
         "split-strip-sum",
         "vertex-model",
@@ -6001,11 +6357,12 @@
         "strip-end-order"
       ],
       "files": [
-        "JainFirst/Pairwise.lean",
-        "JainFirst/Unconditional/PSS/NarySplitVertex.lean"
+        "JainFirst/Pairwise/GraphEndpoint.lean",
+        "JainFirst/Pairwise/GraphInsertedCoefficients.lean",
+        "JainFirst/Unconditional/PSS/NarySplitCount.lean"
       ],
       "done": [
-        "VertexProduct.matrix_zero applies the split count to the actual product chord cochains."
+        "VertexProduct.matrix_zero_in_order factors out each unit from the corresponding finite sum."
       ],
       "partial": [],
       "todo": [],
@@ -6022,7 +6379,7 @@
         "product-model"
       ],
       "files": [
-        "JainFirst/Pairwise.lean"
+        "JainFirst/Pairwise/GraphEndpoint.lean"
       ],
       "done": [
         "GraphStripWitness.base_nonacyclic proves this from the specified mixed strip data."
@@ -6036,8 +6393,8 @@
       "id": "circle-tubes",
       "title": "Symplectic charts at the intersection circles",
       "group": "The four vertex generators",
-      "status": "partial",
-      "summary": "Restrict the two symplectic angle branches on each clean circle so both Lagrangian boundaries have the prescribed linear coordinates.",
+      "status": "proved",
+      "summary": "Two inverse angle branches on each clean circle identify both Lagrangian boundary planes. The two circles have disjoint neighbourhoods on which the model structures can be prescribed.",
       "needs": [
         "trine-inverse-branches",
         "other-clean-circle",
@@ -6045,17 +6402,33 @@
         "lower-trine-converse"
       ],
       "files": [
-        "JainFirst/Pairwise/TrineAmbientChart.lean",
-        "JainFirst/Pairwise/TrineAmbientBoundary.lean",
-        "JainFirst/Pairwise/TrineAmbientOtherCircle.lean"
+        "JainFirst/Pairwise/TrineAmbientPair.lean",
+        "JainFirst/Pairwise/TrineAmbientBothCircles.lean",
+        "JainFirst/Pairwise/TrineAmbientChart.lean"
       ],
-      "done": [
-        "Both branches and the factor swap are checked, as are the torus preimage and the inclusion of the real plane in the trine."
-      ],
+      "done": [],
       "partial": [],
-      "todo": [
-        "Prove the lower-boundary converse on a sufficiently small neighbourhood."
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "deck-descent",
+      "title": "Descend the model complex structure",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "The fibres of the full angular map differ by integral turns with identity derivative. The constant compatible structure descends and agrees with every short inverse-chart structure.",
+      "needs": [
+        "circle-tubes"
       ],
+      "files": [
+        "JainFirst/Pairwise/TrineAmbientDeck.lean",
+        "JainFirst/Pairwise/TrineAmbientDescent.lean",
+        "JainFirst/Pairwise/TrineAmbientField.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
       "paper": "s5",
       "paperLabel": "§5"
     },
@@ -6064,24 +6437,23 @@
       "title": "The four perturbed chords",
       "group": "The four vertex generators",
       "status": "partial",
-      "summary": "The four critical chords are the minimum and maximum on each of the two clean circles. The balanced Hamiltonian is installed with cutoff away from them.",
+      "summary": "Identify every Hamiltonian chord for the chosen small perturbation with a maximum or a minimum on one of the clean circles.",
       "needs": [
         "circle-tubes",
-        "balanced-hamiltonian",
-        "balanced-reaction",
-        "ambient-strip-data"
+        "ambient-strip-data",
+        "four-global-arcs",
+        "balanced-reaction"
       ],
       "files": [
-        "JainFirst/Pairwise/TrineAmbientArcs.lean",
-        "JainFirst/Pairwise/TrineAmbientOtherCircle.lean",
-        "JainFirst/Pairwise/BalancedHamiltonian.lean"
+        "JainFirst/Pairwise/TrineGlobalStrips.lean",
+        "JainFirst/Pairwise/TrineGlobalIntersection.lean"
       ],
       "done": [
-        "Both sphere-valued arcs have the prescribed input and output on each circle."
+        "The displayed global strips give chords at those endpoints, and the unperturbed boundary intersection consists of the two clean circles."
       ],
       "partial": [],
       "todo": [
-        "Install the ambient cutoff and exclude further Hamiltonian chords."
+        "Prove the four-chord equivalence on the actual datum used for the count."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -6096,19 +6468,20 @@
         "four-chords",
         "balanced-reaction",
         "scalar-barrier",
-        "ambient-model-arcs",
+        "four-global-arcs",
         "mixed-decay"
       ],
       "files": [
-        "JainFirst/Pairwise/BalancedNativeNormalProduct.lean",
-        "JainFirst/Pairwise/TrineAmbientArcs.lean"
+        "JainFirst/Pairwise/TrineGlobalStrips.lean",
+        "JainFirst/Pairwise/TrineGlobalTransport.lean",
+        "JainFirst/Pairwise/BalancedNativeNormalProduct.lean"
       ],
       "done": [
-        "Both compactified model solutions have sphere-valued maps satisfying the two native boundary constraints."
+        "The global displayed strips satisfy the Floer equation and their model energy and ends are known."
       ],
       "partial": [],
       "todo": [
-        "Identify the transported ambient equation for every confined strip and classify its angle trajectory up to translation."
+        "Transport an arbitrary confined strip and its ends to the model and identify its translation class."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -6127,15 +6500,14 @@
       ],
       "files": [
         "JainFirst/Pairwise/BalancedArcRegularity.lean",
-        "JainFirst/Pairwise/BalancedNativeNormalProduct.lean",
-        "JainFirst/Native/StripAnalysis/StripScalarCrossingIndex.lean"
+        "JainFirst/Pairwise/TrineGlobalTransport.lean"
       ],
       "done": [
-        "The bounded multiplier identifies the actual completed tangent operator with the regular scalar crossing."
+        "The completed model tangent operator is onto of index one. The manuscript also computes its kernel and cokernel directly in Fourier modes."
       ],
       "partial": [],
       "todo": [
-        "Identify the ambient linearization and its normal direct sum along each installed arc."
+        "Identify the linearization of each actual confined carrier with the model direct sum and prove regularity and isolation."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -6169,22 +6541,21 @@
       "title": "Opposite winding marks of the two arcs",
       "group": "The four vertex generators",
       "status": "partial",
-      "summary": "The torus boundaries differ by one circuit of the circle. Exactly one arc contributes a unit to the odd count at each maximum.",
+      "summary": "Use the opposite first-sphere winding marks of the two displayed arcs to compute the entire odd coefficient at each maximum.",
       "needs": [
         "local-arcs",
-        "semicircle-marks",
-        "cap-chart-parameter"
+        "displayed-arc-winding"
       ],
       "files": [
-        "JainFirst/Pairwise/BoundaryWindingParity.lean",
-        "JainFirst/Pairwise/BalancedNativeNormalProduct.lean"
+        "JainFirst/Pairwise/TrineGlobalWinding.lean",
+        "JainFirst/Pairwise/TrineGlobalCapWeights.lean"
       ],
       "done": [
-        "The two reference-closed model semicircles have opposite parity."
+        "The native weights and opposite marks of the displayed pair are proved on both components."
       ],
       "partial": [],
       "todo": [
-        "Identify the torus boundary of each contributing ambient strip with its projected semicircle."
+        "Identify these two classes with the exhaustive isolated carrier in the count."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -6218,19 +6589,20 @@
       "needs": [
         "capped-weights",
         "reference-gauge",
-        "trine-antipodal"
+        "trine-antipodal",
+        "native-antipodal-data"
       ],
       "files": [
-        "JainFirst/Pairwise/PathCharacterTransport.lean",
         "JainFirst/Pairwise/NativeTrineSymmetry.lean",
-        "JainFirst/Pairwise/ReversalCancellation.lean"
+        "JainFirst/Pairwise/TrineGlobalAntipodal.lean",
+        "JainFirst/Pairwise/NativeCoefficientGauge.lean"
       ],
       "done": [
-        "Antipodal inversion and path reversal act on the actual homology and path characters."
+        "Antipodal transport of the trine weights and the model data is checked near both circles."
       ],
       "partial": [],
       "todo": [
-        "Construct the transformed Floer data and the weight-preserving correspondence on its rigid strips."
+        "Identify the reversed carriers and the continuation equations on the chosen regular data."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -6263,7 +6635,7 @@
         "four-chords"
       ],
       "files": [
-        "JainFirst/Pairwise.lean",
+        "JainFirst/Pairwise/GraphEndpoint.lean",
         "JainFirst/Unconditional/PSS/NarySplitVertex.lean"
       ],
       "done": [],
@@ -6273,18 +6645,141 @@
       "paperLabel": "§6"
     },
     {
-      "id": "factor-cap-insertion",
-      "title": "Weight of an inserted vertex strip",
+      "id": "local-factor-presentation",
+      "title": "Transport the local model to a three-dart factor",
       "group": "The four vertex generators",
       "status": "open",
-      "summary": "The capped weight of an inserted strip equals its local factor weight after applying the three incident edge weights. This is the identity VertexProduct.insertedWeight.",
+      "summary": "Identify the product of three native spheres with Fin 3 → S² in the split graph endpoint, transporting the Hamiltonian, almost complex structure, chords and strip equation.",
       "needs": [
-        "capped-weights",
-        "split-chords"
+        "ambient-strip-data",
+        "four-global-arcs"
       ],
       "files": [
-        "JainFirst/Pairwise.lean",
-        "JainFirst/Unconditional/PSS/ProductClass.lean"
+        "JainFirst/Unconditional/PSS/NarySplitStrips.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "factor-cap-insertion",
+      "title": "Common ratio on the actual inserted carriers",
+      "group": "The four vertex generators",
+      "status": "partial",
+      "summary": "For fixed graph ends and active vertex, the inserted weight is a unit multiple of its factor weight. The ratio can vary with the two complete chords and the active vertex.",
+      "needs": [
+        "fixed-insertion-ratio",
+        "inserted-representative",
+        "canonical-stage-count"
+      ],
+      "files": [
+        "JainFirst/Pairwise/GraphInsertedCoefficients.lean",
+        "JainFirst/Pairwise/GraphEndpoint.lean"
+      ],
+      "done": [
+        "The equality descends to the native isolated carrier once the representative map is identified."
+      ],
+      "partial": [],
+      "todo": [
+        "Supply the representative-map identification for the chosen n-ary split datum."
+      ],
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "inserted-representative",
+      "title": "Identify the n-ary insertion with the assembled square",
+      "group": "The four vertex generators",
+      "status": "open",
+      "summary": "Prove that a representative of the isolated graph class from the native split equivalence has the assembled compactified map on every dart.",
+      "needs": [
+        "assembled-strip-square",
+        "split-chords",
+        "local-factor-presentation",
+        "isolated-product"
+      ],
+      "files": [
+        "JainFirst/Pairwise/GraphInsertedCoefficients.lean",
+        "JainFirst/Unconditional/PSS/NarySplitIsolated.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "assembled-strip-square",
+      "title": "Assemble the actual factor strip maps",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "A family of compactified native squares defines a square on graph darts. Its vertex projections recover the original maps, including every inactive stationary chord.",
+      "needs": [
+        "actual-strip-exponents"
+      ],
+      "files": [
+        "JainFirst/Pairwise/GraphBaseStripAssembly.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "closed-product-evaluation",
+      "title": "Agreement of graph and product weights on closed classes",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "The graph evaluation and the sum of the vertex evaluations agree on each single-boundary class. Ambient H₁ vanishing gives equality on every closed labelled class.",
+      "needs": [
+        "labelled-evaluation",
+        "integral-stage-degrees"
+      ],
+      "files": [
+        "JainFirst/Pairwise/GraphBaseCoefficientProduct.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "fixed-insertion-ratio",
+      "title": "One insertion ratio at fixed ends and active vertex",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "Two insertions with the same full graph ends have closed difference. Their graph-to-local weight ratio is independent of the strip. Each inactive stationary strip contributes one.",
+      "needs": [
+        "closed-product-evaluation",
+        "assembled-strip-square",
+        "quotient-exponents"
+      ],
+      "files": [
+        "JainFirst/Pairwise/GraphInsertedCoefficients.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "inserted-arc-count",
+      "title": "The displayed pair after insertion into the graph",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "The literal first dart recovers the first-sphere winding path. On either component the inserted pair has zero unmarked sum and a nonzero marked coefficient.",
+      "needs": [
+        "fixed-insertion-ratio",
+        "displayed-arc-winding",
+        "displayed-arc-caps"
+      ],
+      "files": [
+        "JainFirst/Pairwise/GraphInsertedGlobalArcs.lean"
       ],
       "done": [],
       "partial": [],
@@ -6350,23 +6845,63 @@
       "title": "Lift of the cylindrical trace",
       "group": "Replacing one edge",
       "status": "partial",
-      "summary": "Complete the lifted reduced cobordism with the unchanged polar fibres of the antidiagonal.",
+      "summary": "Build the particular lifted edge cobordism, including its polar product pieces and three cylindrical ends.",
       "needs": [
         "plane-handle",
-        "embedded-trace-lift",
-        "edge-lift-area"
+        "surface-circle-lift",
+        "polar-overlap",
+        "lifted-collar-family"
       ],
       "files": [
-        "JainFirst/Pairwise/EdgeTraceLift.lean",
-        "JainFirst/Pairwise/NativeEdgeCircleLiftArea.lean"
+        "JainFirst/Pairwise/NativeCircleReduction.lean",
+        "JainFirst/Pairwise/NativePolarOverlap.lean",
+        "JainFirst/Pairwise/GlobalFlattenedHandle.lean"
       ],
       "done": [
-        "The nonpolar embedding and the native angular area calculation are formalized."
+        "The universal nonpolar lift, the polar product and their smooth overlap are checked."
       ],
       "partial": [],
       "todo": [
-        "Glue the polar product pieces and prove global smoothness, properness, and the three end identifications."
+        "Assemble these maps on the completed reduced exterior and identify the boundary collars and ends."
       ],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "polar-product",
+      "title": "The ordinary Lagrangian product at a pole",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "The map (z,b) ↦ (z,−b,b) pulls back the product form to the planar area form. A smooth embedded planar arc times the full sphere is Lagrangian.",
+      "needs": [
+        "antidiagonal-area"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeEdgePolarCompletion.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "polar-overlap",
+      "title": "Smooth overlap of a polar cap and the nonpolar lift",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "At longitude ratio −1 the circle lift is exactly the polar product map. Height and longitude give a smooth open embedding on the punctured sphere.",
+      "needs": [
+        "full-nonpolar-bundle",
+        "polar-product"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeEdgePolarCompletion.lean",
+        "JainFirst/Pairwise/NativePolarOverlap.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
       "paper": "s4",
       "paperLabel": "§4"
     },
@@ -6400,6 +6935,65 @@
         "JainFirst/Pairwise/DoubleMappingCylinderCover.lean",
         "JainFirst/Pairwise/DoubleMappingCylinderTopology.lean",
         "JainFirst/Pairwise/NativeSurgeryHandle.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "torus-handle-h1",
+      "title": "Surjectivity of the torus inclusion on H₁",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "Excision for the open halves, the connected overlap and the sphere-side contraction put every first homology class of the collared core in the image of its external torus.",
+      "needs": [
+        "trace-cover",
+        "handle-deformation"
+      ],
+      "files": [
+        "JainFirst/Pairwise/OpenCoverHomology.lean",
+        "JainFirst/Pairwise/NativeSurgeryHomology.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "relative-handle-h2",
+      "title": "Surjectivity on second relative homology",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "For an ambient embedding of the specified core, the exact sequences of the pairs take torus H₁-surjectivity to H₂(N,T) → H₂(N,V) surjectivity.",
+      "needs": [
+        "torus-handle-h1"
+      ],
+      "files": [
+        "JainFirst/Pairwise/RelativeHomologySurjection.lean",
+        "JainFirst/Pairwise/NativeSurgeryRelativeHomology.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "handle-period-transfer",
+      "title": "Transfer area and Maslov parity from the torus",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "Given the geometric area and Maslov characters and their torus restrictions, the relative surjection transfers the period identity and even Maslov index to the whole handle pair.",
+      "needs": [
+        "relative-handle-h2",
+        "hemisphere-weights"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeSurgeryRelativeHomology.lean",
+        "JainFirst/Pairwise/RelativeCoefficientTransfer.lean"
       ],
       "done": [],
       "partial": [],
@@ -6498,7 +7092,10 @@
         "edge-disc-character",
         "sphere-isotopy"
       ],
-      "files": [],
+      "files": [
+        "JainFirst/Pairwise/RelativeCoefficientTransfer.lean",
+        "JainFirst/Pairwise/NativeSurgeryRelativeHomology.lean"
+      ],
       "done": [],
       "partial": [],
       "todo": [
@@ -6508,26 +7105,65 @@
       "paperLabel": "§4"
     },
     {
+      "id": "image-background",
+      "title": "Transport the vertex lift to its Hamiltonian image",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "An ambient homeomorphism isotopic to the identity transports the vertex relative character over the same graph background and retains all stage labels.",
+      "needs": [
+        "graph-relative-lifts"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HomeomorphCoefficientTransport.lean",
+        "JainFirst/Pairwise/NativeGraphImageCoefficients.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "lower-cylinder-weight",
+      "title": "One coefficient system on the lower cylinder",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "Pull back the transported lift to ℂ × P′. Every moving lower test boundary lies in that label and every fibre restriction is the transported vertex character.",
+      "needs": [
+        "image-background",
+        "labelled-evaluation"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeGraphCylinder.lean",
+        "JainFirst/Pairwise/NativeImageCylinderCoefficients.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
       "id": "cylindrical-window",
       "title": "Planar confinement for the test curves",
       "group": "Replacing one edge",
       "status": "partial",
-      "summary": "Use one compact planar rectangle for the two test curves and the continuations between them.",
+      "summary": "Apply the common planar rectangle to the chosen ordinary strips and moving test-curve family.",
       "needs": [
         "uniform-strip-window",
-        "cylindrical-test-curves",
-        "moving-strip-window"
+        "moving-strip-window",
+        "cylindrical-test-curves"
       ],
       "files": [
         "JainFirst/Pairwise/NativeFloerConfinement.lean",
-        "JainFirst/Pairwise/NativePlanarProjection.lean"
+        "JainFirst/Pairwise/NativeContinuationConfinement.lean"
       ],
       "done": [
-        "Lean proves uniform confinement of ordinary native strips under the stated common exterior conditions."
+        "The fixed rectangle theorems hold for ordinary and moving native solutions under their exterior conditions."
       ],
       "partial": [],
       "todo": [
-        "Install those data on the two test curves and their moving-boundary moduli."
+        "Construct the geometric test-curve data and check those conditions on its tracks and ends."
       ],
       "paper": "s31",
       "paperLabel": "§3.1"
@@ -6536,14 +7172,14 @@
       "id": "moving-strip-window",
       "title": "Confine the moving-boundary family",
       "group": "Replacing one edge",
-      "status": "open",
-      "summary": "Apply the rectangle bound to the moving test-curve tracks with their asymptotic chords and split exterior equation.",
+      "status": "proved",
+      "summary": "For native moving-boundary continuation strips, common chord bounds, horizontal track heights and the split exterior Floer equation confine every compactified solution to one fixed rectangle.",
       "needs": [
-        "uniform-strip-window",
-        "cylindrical-test-curves"
+        "uniform-strip-window"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeFloerConfinement.lean"
+        "JainFirst/Floer/ContinuationCore.lean",
+        "JainFirst/Pairwise/NativeContinuationConfinement.lean"
       ],
       "done": [],
       "partial": [],
@@ -6556,9 +7192,29 @@
       "title": "Choose the two test curves and end data",
       "group": "Replacing one edge",
       "status": "open",
-      "summary": "Construct the test curves and their horizontal isotopy. Arrange common end heights and split projection data on the complementary regions and near the end generators.",
+      "summary": "Install the two graph curves with equal horizontal tails, their isotopy, and compatible split data near the whole lower curve and the end fibres.",
       "needs": [
-        "trace-character"
+        "trace-character",
+        "transverse-test-image"
+      ],
+      "files": [
+        "JainFirst/Floer/PlanarGraphContinuation.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s31",
+      "paperLabel": "§3.1"
+    },
+    {
+      "id": "transverse-test-image",
+      "title": "Choose one simultaneous transverse Hamiltonian image",
+      "group": "Replacing one edge",
+      "status": "open",
+      "summary": "Move the lower Lagrangian once to an image P′ transverse to all three ends. Transport the finite strip carriers between the graph complexes and these intersection complexes.",
+      "needs": [
+        "image-background",
+        "pair-supports"
       ],
       "files": [],
       "done": [],
@@ -6710,7 +7366,7 @@
       ],
       "files": [
         "JainFirst/Pairwise/EdgeReplacement.lean",
-        "JainFirst/Pairwise.lean"
+        "JainFirst/Pairwise/GraphEndpoint.lean"
       ],
       "done": [
         "The checked implication takes the cylindrical comparison maps and the two endpoint squares as geometric inputs."
@@ -6725,20 +7381,20 @@
       "title": "The plane surgery handle",
       "group": "Replacing one edge",
       "status": "partial",
-      "summary": "Attach the flattened collar to the unchanged half-handle and extend its three product ends to horizontal rays.",
+      "summary": "Attach the assembled, flattened handle to the particular exterior circle and arc in the reduced annulus, then construct the three horizontal cylindrical ends.",
       "needs": [
-        "handle-cutoff"
+        "assembled-handle"
       ],
       "files": [
-        "JainFirst/Pairwise/ConcreteGraphTrace.lean",
-        "JainFirst/Pairwise/ConcreteFlattenedGraph.lean"
+        "JainFirst/Pairwise/GlobalFlattenedHandle.lean",
+        "JainFirst/Pairwise/ConcreteGraphTrace.lean"
       ],
       "done": [
-        "The rounded profile, exact collar, band control and straight tails are checked."
+        "The full rounded handle and both collar replacements form one proper smooth Lagrangian family."
       ],
       "partial": [],
       "todo": [
-        "Construct the globally glued planar trace, its proper embedding and its cylindrical ends."
+        "Construct the reduced exterior curves, their global attachment and the complete cylindrical ends."
       ],
       "paper": "s4",
       "paperLabel": "§4"
@@ -6761,6 +7417,44 @@
       "paperLabel": "§4"
     },
     {
+      "id": "full-nonpolar-bundle",
+      "title": "Smooth nonpolar circle bundle in both longitudes",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "The smooth embedding ((h,u),v) ↦ (s(h,uv),s(−h,v)) covers the nonpolar zero level. Its area pullback holds on the full circle bundle.",
+      "needs": [
+        "nonpolar-edge-coordinates",
+        "edge-lift-area"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeCircleBundle.lean",
+        "JainFirst/Pairwise/NativeCircleReduction.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "surface-circle-lift",
+      "title": "Lift any embedded reduced Lagrangian surface",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "An embedded smooth reduced surface with zero reduced area pairing lifts to an embedded native Lagrangian after taking its product with the actual circle fibre.",
+      "needs": [
+        "full-nonpolar-bundle"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeCircleReduction.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
       "id": "embedded-trace-lift",
       "title": "Embedding of the nonpolar trace",
       "group": "Replacing one edge",
@@ -6772,6 +7466,27 @@
       "files": [
         "JainFirst/Pairwise/EdgeTraceLift.lean",
         "JainFirst/Pairwise/EdgeCircleLift.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "lifted-collar-family",
+      "title": "The lifted crossing collar and its deformation",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "On its crossing-chart domain the actual circle-fibre collar is a native Lagrangian embedding. The smooth deformation has the literal original, outer-overlap and outgoing-product slices.",
+      "needs": [
+        "embedded-trace-lift",
+        "handle-collar-coordinates",
+        "full-nonpolar-bundle"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeCircleEdgeCollar.lean",
+        "JainFirst/Pairwise/NativeCircleCollarFamily.lean"
       ],
       "done": [],
       "partial": [],
@@ -6807,6 +7522,25 @@
       "needs": [],
       "files": [
         "JainFirst/Pairwise/RoundedAbsoluteValue.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "proper-rounded-handle",
+      "title": "The rounded handle is a proper Lagrangian embedding",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "The round map on ℝ × S¹ is a proper native Lagrangian embedding into ℂ². Its restriction to the outgoing closed semicircle is a proper embedded trace with boundary.",
+      "needs": [
+        "rounded-handle"
+      ],
+      "files": [
+        "JainFirst/Pairwise/RoundedSurgeryHandle.lean",
+        "JainFirst/Pairwise/NativeRoundedSurgeryHandle.lean"
       ],
       "done": [],
       "partial": [],
@@ -6877,6 +7611,45 @@
       "paperLabel": "§4"
     },
     {
+      "id": "handle-collar-coordinates",
+      "title": "Fit both flattened collars to the same handle",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "The two signs in q = rF(τ), t = sτ give inverse coordinates on the small-q bands. Each flattened collar agrees with the unmodified handle on the switching overlap.",
+      "needs": [
+        "proper-rounded-handle",
+        "handle-cutoff"
+      ],
+      "files": [
+        "JainFirst/Pairwise/RoundedHandleCollars.lean",
+        "JainFirst/Pairwise/NativeCollarOverlap.lean",
+        "JainFirst/Pairwise/NativeFlattenedEdgeCollar.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "assembled-handle",
+      "title": "A smooth proper deformation of the entire handle",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "One map uses the appropriate flattened collar on each inner band and the rounded handle elsewhere. For each parameter it is a proper Lagrangian embedding, jointly smooth in the source and parameter, with the outgoing product formula at time one.",
+      "needs": [
+        "handle-collar-coordinates"
+      ],
+      "files": [
+        "JainFirst/Pairwise/GlobalFlattenedHandle.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
       "id": "edge-shear",
       "title": "Periodic shear with positive slope",
       "group": "Replacing one edge",
@@ -6906,7 +7679,9 @@
         "JainFirst/Pairwise/NativeSurgeryHandle.lean",
         "JainFirst/Pairwise/NativeSurgeryTopology.lean"
       ],
-      "done": [],
+      "done": [
+        "This stronger based-path result on the collared domain is available independently. Lemma 4.4 uses the direct H₁ calculation."
+      ],
       "partial": [],
       "todo": [],
       "paper": "s4",
@@ -6916,17 +7691,23 @@
       "id": "trace-maslov",
       "title": "Maslov index and area of the trace",
       "group": "Replacing one edge",
-      "status": "open",
-      "summary": "Move a disc boundary to the torus end and contract the planar component. The trace has area π times Maslov index and minimal index two.",
+      "status": "partial",
+      "summary": "For the embedded edge cobordism use the relative surjection, the area and Maslov values of torus hemispheres and factor spheres, and the zero contribution of its planar tangent.",
       "needs": [
-        "trace-loops",
+        "handle-period-transfer",
         "handle-realization",
         "hemisphere-weights"
       ],
-      "files": [],
-      "done": [],
+      "files": [
+        "JainFirst/Pairwise/NativeSurgeryRelativeHomology.lean"
+      ],
+      "done": [
+        "Transfer on the relative homology groups of the specified embedded quotient is proved."
+      ],
       "partial": [],
-      "todo": [],
+      "todo": [
+        "Identify that quotient with the particular completed surgery and supply its geometric area and Maslov homomorphisms and restrictions."
+      ],
       "paper": "s4",
       "paperLabel": "§4"
     },
@@ -6935,13 +7716,37 @@
       "title": "Diagonal end complexes",
       "group": "Replacing one edge",
       "status": "open",
-      "summary": "Identify the end-fibre generators and their weights. One test curve has a single end complex and the other has the two diagonal end complexes.",
+      "summary": "Use the lower graph boundary sign and equal-end monotonicity to force a constant boundary interval. Rigidity propagates it to the whole projected strip, and the end-fibre weights restrict from the common background.",
       "needs": [
         "cylindrical-window",
         "cylindrical-test-curves",
-        "trace-character"
+        "trace-character",
+        "planar-fibre-rigidity",
+        "lower-cylinder-weight"
       ],
-      "files": [],
+      "files": [
+        "JainFirst/Pairwise/NativePlanarRigidity.lean",
+        "JainFirst/Pairwise/NativeImageCylinderCoefficients.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s31",
+      "paperLabel": "§3.1"
+    },
+    {
+      "id": "planar-fibre-rigidity",
+      "title": "Constancy of a planar fibre from one boundary interval",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "For ordinary or moving-boundary strips, a constant boundary interval and analyticity near the distinguished fibre force the compactified projection to be constant.",
+      "needs": [
+        "projected-floer-equation"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativePlanarRigidity.lean",
+        "JainFirst/Pairwise/NativeContinuationConfinement.lean"
+      ],
       "done": [],
       "partial": [],
       "todo": [],
@@ -7011,13 +7816,81 @@
       "id": "cylindrical-continuation-energy",
       "title": "Uniform energy for cylindrical continuation",
       "group": "Replacing one edge",
-      "status": "open",
-      "summary": "Bound the energy along both horizontal continuations and their composition homotopies, including the contribution from the varying Hamiltonian and boundary data.",
+      "status": "partial",
+      "summary": "For the fixed transverse image use zero Hamiltonian, cap the graph collar in the product and compare its area and Maslov class with the fixed ends.",
       "needs": [
         "cylindrical-test-curves",
+        "continuation-energy-identity",
+        "long-neck-collar-bound",
         "mixed-energy"
       ],
-      "files": [],
+      "files": [
+        "JainFirst/Floer/ContinuationEnds.lean",
+        "JainFirst/Floer/ContinuationPlanarCollar.lean"
+      ],
+      "done": [
+        "Energy equals area for the native zero-Hamiltonian solution. The separate signed planar collar estimate is uniform through the round-trip homotopy."
+      ],
+      "partial": [],
+      "todo": [
+        "Attach the collar and endpoint caps in the full product, and identify their relative class and Maslov index to bound the geometric area."
+      ],
+      "paper": "s31",
+      "paperLabel": "§3.1"
+    },
+    {
+      "id": "graph-collar-area",
+      "title": "Signed area of the moving graph collar",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "For d = σ₁ − σ₀ take a primitive F. The collar area equals the difference of ρF at its ends minus the integral of ρ′F along the native lower boundary.",
+      "needs": [
+        "moving-strip-window"
+      ],
+      "files": [
+        "JainFirst/Floer/PlanarGraphContinuation.lean",
+        "JainFirst/Floer/ContinuationPlanarCollar.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s31",
+      "paperLabel": "§3.1"
+    },
+    {
+      "id": "long-neck-collar-bound",
+      "title": "A round-trip collar bound uniform in neck length",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "The forward/reverse cutoff has variation at most two for every neck length. A single bound on the primitive over the confinement rectangle bounds the signed collar integral.",
+      "needs": [
+        "graph-collar-area"
+      ],
+      "files": [
+        "JainFirst/Floer/PlanarGraphContinuation.lean",
+        "JainFirst/Floer/ContinuationPlanarCollar.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s31",
+      "paperLabel": "§3.1"
+    },
+    {
+      "id": "continuation-energy-identity",
+      "title": "Native continuation energy and curvature",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "The finite-rectangle energy identity, end limits and compact-family curvature allowance give the continuation energy bound when the geometric area limit is supplied. At zero Hamiltonian the native energy equals the signed area.",
+      "needs": [
+        "end-energy-identity"
+      ],
+      "files": [
+        "JainFirst/Floer/ContinuationEnergy.lean",
+        "JainFirst/Floer/ContinuationCurvature.lean",
+        "JainFirst/Floer/ContinuationEnds.lean",
+        "JainFirst/Floer/ContinuationFamilies.lean"
+      ],
       "done": [],
       "partial": [],
       "todo": [],
@@ -7091,7 +7964,7 @@
         "stage-induction"
       ],
       "files": [
-        "JainFirst/Pairwise.lean"
+        "JainFirst/Pairwise/GraphEndpoint.lean"
       ],
       "done": [
         "Pairwise.jainFirstConjecture_of_witnesses gives the original universe-polymorphic target, including the empty-edge case."
@@ -7106,17 +7979,21 @@
       "title": "Construct witnesses on the same mixed pairs",
       "group": "The graph theorem",
       "status": "open",
-      "summary": "Choose one family of mixed counts and comparison maps over the chosen circulation; its terminal Hamiltonian must satisfy the disjoint-pair convention.",
+      "summary": "Use the canonical labelled counts at every stage. Construct the local carriers, identify their inserted representatives, and attach the comparison maps and terminal disjoint-pair convention to those same counts.",
       "needs": [
         "weights",
+        "canonical-stage-count",
         "split-chords",
         "factor-cap-insertion",
+        "inserted-arc-count",
         "vertex-model",
         "cylindrical-comparison",
         "intersection"
       ],
       "files": [
-        "JainFirst/Pairwise.lean"
+        "JainFirst/Pairwise/GraphEndpoint.lean",
+        "JainFirst/Pairwise/NativeGraphModuli.lean",
+        "JainFirst/Pairwise/GraphInsertedCoefficients.lean"
       ],
       "done": [],
       "partial": [],
@@ -7138,7 +8015,7 @@
       ],
       "files": [
         "JainFirst/Graph.lean",
-        "JainFirst/Pairwise.lean"
+        "JainFirst/Pairwise/GraphEndpoint.lean"
       ],
       "done": [],
       "partial": [],
@@ -7202,7 +8079,7 @@
         "edge-replacement"
       ],
       "files": [
-        "JainFirst/Pairwise.lean"
+        "JainFirst/Pairwise/GraphEndpoint.lean"
       ],
       "done": [],
       "partial": [],

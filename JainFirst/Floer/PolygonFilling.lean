@@ -1,5 +1,8 @@
 module
 
+public import JainFirst.Floer.SimplexEdgeCore
+import all JainFirst.Floer.SimplexEdgeCore
+
 public import JainFirst.Floer.Polygon
 public import JainFirst.Floer.StripClass
 
@@ -70,11 +73,6 @@ def boundarySector (a : C(ChordInterval, discBoundary)) :
   ⟨fun s ↦ ⟨coneArc a s, by
       rw [mem_closedBall_zero_iff, norm_coneArc]
       exact sub_le_self _ (s.weights_nonneg 0)⟩, (coneArc_continuous a).subtype_mk _⟩
-
-/-- Parametrize a singular edge by the barycentric coordinate of its terminal vertex. -/
-def orientedEdge : C(StdSimplex ℝ (Fin 2), ChordInterval) :=
-  ⟨fun s ↦ ⟨s.weights 1, s.weights_nonneg 1, s.weights_apply_le_one 1⟩,
-    (StdSimplex.continuous_weights_apply ℝ 1).subtype_mk _⟩
 
 variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

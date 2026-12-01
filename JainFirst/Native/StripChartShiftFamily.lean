@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Native.StripShiftQuotientTopology
+public import JainFirst.NativeInterface.Data
 import all JainFirst.NativeInterface.V2.Strips
 import all JainFirst.NativeInterface.Data
 

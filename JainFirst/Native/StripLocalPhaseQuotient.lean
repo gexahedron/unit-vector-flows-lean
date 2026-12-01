@@ -4,6 +4,7 @@ public import JainFirst.Analysis.ContinuousShiftRoot
 public import JainFirst.Analysis.StripShiftIntegral
 public import JainFirst.Floer.StripShiftSeparation
 public import JainFirst.Native.StripShiftQuotientTopology
+public import JainFirst.NativeInterface.Data
 public import JainFirst.Topology.LocalSliceOpenEmbedding
 import all JainFirst.Native.StripShiftQuotientTopology
 import all JainFirst.NativeInterface.V2.Strips

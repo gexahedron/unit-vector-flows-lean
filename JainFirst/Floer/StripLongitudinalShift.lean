@@ -1,8 +1,8 @@
 module
 
 public import JainFirst.Floer.CompactStripShift
+public import JainFirst.Floer.StripCore
 import all JainFirst.Floer.Strip
-import all JainFirst.Native.BlockF2ClosedCore
 import Mathlib.MeasureTheory.Group.Measure
 import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.MeasureTheory.Function.L1Space.Integrable
@@ -22,13 +22,17 @@ open scoped ContDiff Manifold Topology
 namespace JainFirst.Floer
 
 open JainFirst.Native.BlockG2 (lengthShift lengthShift_start lengthShift_finish)
-open JainFirst.Native.Slice.Block (stripClosed_mem_nhds)
 
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 4100000
 
 local notation "Point" => (ℝ × ℝ)
 local notation "ν" => (volume.restrict openStrip : Measure Point)
+
+private theorem stripClosed_mem_nhds {z : Point} (hz : z ∈ Floer.openStrip) :
+    Floer.closedStrip ∈ 𝓝 z :=
+  mem_of_superset ((isOpen_Ioo.preimage continuous_snd).mem_nhds hz)
+    (fun _ h ↦ Ioo_subset_Icc_self h)
 
 private theorem measurePreserving_add_openStrip (a : ℝ) :
     MeasurePreserving (fun z : Point ↦ z + (a, 0)) ν ν := by
@@ -122,4 +126,3 @@ theorem Strip.longitudinalShift_nonstationary (u : Strip A input output) (hu : u
   simpa only [Strip.longitudinalShift_map, compactStripShift_finite, sub_add_cancel] using ht
 
 end JainFirst.Floer
-

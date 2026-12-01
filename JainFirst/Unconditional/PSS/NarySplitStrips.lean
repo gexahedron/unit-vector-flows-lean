@@ -3,9 +3,9 @@ module
 public import JainFirst.Unconditional.PSS.NarySplitChords
 public import JainFirst.Floer.HamiltonianStationaryStrip
 public import JainFirst.Floer.StripDensityBeforeEnergy
-public import JainFirst.NativeInterface.V2.Strips
+public import JainFirst.Floer.StripTopologyCore
 import all JainFirst.Floer.Strip
-import all JainFirst.NativeInterface.V2.Strips
+import all JainFirst.Floer.StripTopologyCore
 
 /-!
 # Block-split strip data on a finite sphere product: actual strips

@@ -512,3 +512,99 @@ example : JainFirst.Pairwise.WitnessConstruction .increasing → JainFirst.JainF
 /-- info: 'JainFirst.Pairwise.commonCircleCap_stripWeight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Pairwise.commonCircleCap_stripWeight
+
+/-- info: 'JainFirst.Pairwise.VertexProduct.ratio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.VertexProduct.ratio
+
+/-- info: 'JainFirst.Pairwise.VertexProduct.insertedWeight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.VertexProduct.insertedWeight
+
+/-- info: 'JainFirst.Pairwise.GraphCoefficients.baseEvaluation_vertexProduct_closed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.GraphCoefficients.baseEvaluation_vertexProduct_closed
+
+/-- info: 'JainFirst.Pairwise.GraphCoefficients.insertedStripWeight_common_ratio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.GraphCoefficients.insertedStripWeight_common_ratio
+
+/-- info: 'JainFirst.Pairwise.GraphCoefficients.canonicalStageCounts_weight_inserted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.GraphCoefficients.canonicalStageCounts_weight_inserted
+
+/-- info: 'JainFirst.Pairwise.GraphCoefficients.canonicalStageCounts_inserted_sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.GraphCoefficients.canonicalStageCounts_inserted_sum_zero
+
+/-- info: 'JainFirst.Pairwise.GraphCoefficients.insertedGlobalArcWeight_marked_pair_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.GraphCoefficients.insertedGlobalArcWeight_marked_pair_ne_zero
+
+/-- info: 'JainFirst.Pairwise.GraphTrace.globalFlattenedHandle_isLagrangianEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.GraphTrace.globalFlattenedHandle_isLagrangianEmbedding
+
+/-- info: 'JainFirst.Pairwise.GraphTrace.globalFlattenedHandle_family_isProperMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.GraphTrace.globalFlattenedHandle_family_isProperMap
+
+/-- info: 'JainFirst.Pairwise.EdgeCircleLift.nativeSurfaceLift_isLagrangianEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.EdgeCircleLift.nativeSurfaceLift_isLagrangianEmbedding
+
+/-- info: 'JainFirst.Pairwise.SphereCylinder.polarOverlapPoint_isOpenEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.SphereCylinder.polarOverlapPoint_isOpenEmbedding
+
+/-- info: 'JainFirst.Pairwise.NativeSurgeryHomology.torusToHandlePair_homologyTwo_surjective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeSurgeryHomology.torusToHandlePair_homologyTwo_surjective
+
+/-- info: 'JainFirst.Pairwise.NativeSurgeryHomology.area_maslov_transfer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeSurgeryHomology.area_maslov_transfer
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.reciprocal_globalData_singleTube_confinement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.reciprocal_globalData_singleTube_confinement
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.globalData_uniform_confinement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.globalData_uniform_confinement
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.globalIntersection_eq_cleanCircles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.globalIntersection_eq_cleanCircles
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.globalArcStrip_energy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.globalArcStrip_energy
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.globalArcWeight_pair_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.globalArcWeight_pair_eq
+
+/-- info: 'JainFirst.Pairwise.NativeTorusWeights.nativeCommonCircle_relativeBackground_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeTorusWeights.nativeCommonCircle_relativeBackground_eq
+
+/-- info: 'JainFirst.Pairwise.GraphCoefficients.canonicalStageCounts_matrix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.GraphCoefficients.canonicalStageCounts_matrix
+
+/-- info: 'JainFirst.Pairwise.NativeContinuationConfinement.native_continuation_mem_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeContinuationConfinement.native_continuation_mem_window
+
+/-- info: 'JainFirst.Pairwise.NativePlanarRigidity.native_strip_constant_projection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativePlanarRigidity.native_strip_constant_projection
+
+/-- info: 'JainFirst.Floer.exists_uniform_native_planar_collar_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.exists_uniform_native_planar_collar_bound
+
+/-- info: 'JainFirst.Floer.PlanarGraphContinuation.exists_uniform_roundTrip_collar_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.PlanarGraphContinuation.exists_uniform_roundTrip_collar_bound

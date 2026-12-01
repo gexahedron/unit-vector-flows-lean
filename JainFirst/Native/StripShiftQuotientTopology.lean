@@ -1,9 +1,8 @@
 module
 
 public import JainFirst.Floer.StripLongitudinalShift
-public import JainFirst.NativeInterface.V2.Strips
-import all JainFirst.NativeInterface.V2.Strips
-import all JainFirst.NativeInterface.Data
+public import JainFirst.Floer.StripTopologyCore
+import all JainFirst.Floer.StripTopologyCore
 
 /-!
 # The topological translation action on native nonstationary strips
@@ -25,10 +24,10 @@ set_option maxHeartbeats 2900000
 
 variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {form : SmoothTwoForm I M} (A : PairData (form := form)) {L₀ L₁ : Set M}
-  (input output : Chord A L₀ L₁)
+  {form : SmoothTwoForm I M} (A : Floer.StripData form) {L₀ L₁ : Set M}
+  (input output : Floer.HamiltonianChord A L₀ L₁)
 
-local notation "N" => Subtype (fun u : NativeInterface.Strip input output ↦ Floer.Strip.Nonstationary u)
+local notation "N" => Subtype (fun u : Floer.Strip A input output ↦ Floer.Strip.Nonstationary u)
 
 /-- Shift a nonstationary strip within the genuine native quotient carrier. -/
 def shiftNativeStrip (a : ℝ) (u : N) : N :=
@@ -39,7 +38,7 @@ def shiftNativeStrip (a : ℝ) (u : N) : N :=
   unfold shiftNativeStrip
   exact Floer.Strip.longitudinalShift_map _ _
 
-private theorem strip_ext_map {u v : NativeInterface.Strip input output} (he : u.map = v.map) : u = v := by
+private theorem strip_ext_map {u v : Floer.Strip A input output} (he : u.map = v.map) : u = v := by
   cases u
   cases v
   cases he
@@ -59,7 +58,7 @@ private theorem strip_ext_map {u v : NativeInterface.Strip input output} (he : u
 /-- Both the shift and the native strip can vary continuously. -/
 theorem continuous_shiftNativeStrip :
     Continuous (fun p : ℝ × N ↦ shiftNativeStrip A input output p.1 p.2) := by
-  have hm : Continuous (fun u : NativeInterface.Strip input output ↦ u.map) := continuous_induced_dom
+  have hm : Continuous (fun u : Floer.Strip A input output ↦ u.map) := continuous_induced_dom
   have hval : Continuous (fun p : ℝ × N ↦ (shiftNativeStrip A input output p.1 p.2).val) := by
     apply continuous_induced_rng.2
     change Continuous (fun p : ℝ × N ↦ (shiftNativeStrip A input output p.1 p.2).val.map)
@@ -105,4 +104,3 @@ theorem isOpenMap_stripPoint : IsOpenMap (stripPoint A input output) := by
   exact hU.preimage ((continuous_shiftNativeStrip A input output).comp (continuous_const.prodMk continuous_id))
 
 end JainFirst.NativeInterface.V2
-
