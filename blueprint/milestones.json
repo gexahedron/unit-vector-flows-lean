@@ -20,9 +20,9 @@
       "Replacing one edge",
       "The graph theorem"
     ],
-    "scope": "Weighted ordinary Floer complexes of pairs over F₂(t), with a common integral graph evaluation, one-active-factor counts and the edge cobordism.",
+    "scope": "Revision 32: ordinary parameter-dependent vertex strips, native trine area periods and the first energy window, and the actual incoming-torus homology of the lifted nonpolar edge region.",
     "verification": "Formalized statements and conditional implications give their hypotheses. The geometric witness construction is open.",
-    "frozenRouteNote": "The first winding derivative of the ordinary vertex differential, split product counts and one cylindrical comparison per edge.",
+    "frozenRouteNote": "The active vertex comparison uses a one-parameter family of ordinary strips. Earlier vertex continuation nodes remain as auxiliary results, outside the active vertex prerequisites. The edge proof uses the actual enlarged local/exterior cover and its incoming torus; the polar attachment remains.",
     "sections": [
       {
         "id": "s1",
@@ -3800,7 +3800,7 @@
       "title": "Small-energy bounds on the selected family",
       "status": "proved",
       "group": "Stable extraction",
-      "summary": "The actual selected strips and stable polygon components satisfy uniform local small-energy bounds for the derivative and energy density.",
+      "summary": "Actual selected strips have bounds uniform over seeds and label pairs. Along each supplied stable component limit, fixed source windows have uniform local bounds; boundary estimates hold eventually along the sequence.",
       "needs": [
         "interior-small-energy",
         "boundary-small-energy",
@@ -4658,29 +4658,23 @@
       "title": "Energy of every relevant same-circle strip",
       "group": "Ordinary strips and minimal discs",
       "status": "partial",
-      "summary": "A downward index-one trine strip and the displayed arc have the same ordered ends. The energy–index formula for this datum would give both energy 2ε.",
+      "summary": "The actual 2π periods already give E=2ε for every directed same-circle strip below 2π. Attach the ordinary relative Fredholm index to place every unrestricted index-one strip in that window.",
       "needs": [
-        "same-circle-class-area",
+        "native-trine-closed-area-periods",
         "same-circle-relative-index",
-        "four-chords",
-        "balanced-arc-energy",
-        "trine-periods",
-        "block-same-end-energy"
+        "balanced-arc-energy"
       ],
       "files": [
-        "JainFirst/Pairwise/TrineNativeEnergyIdentity.lean",
-        "JainFirst/StripCompactnessMonotonePeriods.lean",
-        "JainFirst/StripPrismEnergy.lean",
-        "JainFirst/Pairwise/StripNativeAreaClass.lean",
+        "JainFirst/Pairwise/TrineNativeAreaPeriods.lean",
+        "JainFirst/Pairwise/TrineFirstEnergyWindow.lean",
         "JainFirst/Native/BlockClosedDeterminantMaslov.lean"
       ],
       "done": [
-        "The reference energy and Hamiltonian correction equal 2ε. The generic theorem computes area on the actual labelled strip class.",
-        "For the unperturbed native block the energy difference of same-ended strips is π times the Maslov integer of the closed difference."
+        "The actual native area and period attachments are proved, including varying almost-complex data with the same Hamiltonian."
       ],
       "partial": [],
       "todo": [
-        "Apply the index and labelled-area identities to the same perturbed trine datum. The equal indices of a downward strip and the displayed arc then give equal energy in equation (4)."
+        "Attach the ordinary Fredholm–Maslov formula for the balanced perturbed trine datum."
       ],
       "paper": "s3",
       "paperLabel": "§3"
@@ -5297,10 +5291,10 @@
       "title": "Energy cost of leaving a vertex tube",
       "group": "Ordinary strips and minimal discs",
       "status": "partial",
-      "summary": "Apply confinement to every same-circle coefficient at the selected regular scales, using the index-one energy comparison.",
+      "summary": "Use the first-window area calculation and uniform compact-family confinement to classify all low-energy same-circle strips along the chosen path.",
       "needs": [
-        "scaled-confinement",
-        "varying-vertex-data",
+        "trine-first-energy-window",
+        "compact-family-vertex-confinement",
         "same-circle-energy"
       ],
       "files": [
@@ -5308,55 +5302,49 @@
         "JainFirst/Pairwise/TrineNativeEnergyIdentity.lean"
       ],
       "done": [
-        "The confinement theorem applies to all strips in a prescribed linear window."
+        "For each fixed prescribed datum the full first window is classified."
       ],
       "partial": [],
       "todo": [
-        "Put every strip in the full index-one coefficient inside that window for the chosen regular data."
+        "Attach uniformity over the controlled parameter family and the unrestricted index-one energy bound."
       ],
       "paper": "s5",
       "paperLabel": "§5"
     },
     {
       "id": "varying-vertex-data",
-      "title": "One anti-invariant regular structure at the chosen scales",
+      "title": "Controlled ordinary regular endpoints and universal paths",
       "group": "Ordinary strips and minimal discs",
       "status": "partial",
-      "summary": "Choose a global anti-invariant almost complex structure fixed on the two model neighbourhoods and regular for the countable sequence of small Hamiltonians.",
+      "summary": "Construct ordinary regular endpoints and a universally regular path from the antipodal datum, converging uniformly with derivatives to a fixed smooth limiting path and retaining the local models and time-boundary values.",
       "needs": [
         "ambient-strip-data",
-        "native-antipodal-data",
-        "free-reversal-points",
         "arc-regularity",
         "fixed-vertex-family",
-        "paired-perturbation-window",
-        "global-trine-antipodal-structure"
+        "mixed-regularity"
       ],
       "files": [
-        "JainFirst/Pairwise/StripComparisonRegularPoints.lean",
-        "JainFirst/Pairwise/TrineGlobalAntipodal.lean",
-        "JainFirst/Pairwise/TrineGlobalData.lean",
-        "JainFirst/Native/StripPerturbationWindow.lean",
-        "JainFirst/Pairwise/TrineAntiInvariantExtension.lean"
+        "JainFirst/Floer/StripVaryingConfinement.lean",
+        "JainFirst/Floer/StripConvergentConfinement.lean",
+        "JainFirst/Pairwise/TrineVaryingConfinement.lean"
       ],
       "done": [
-        "The global anti-invariant structure equals the models on the required closed neighbourhood. The native paired perturbation window with endpoint exclusions is available."
+        "Actual native arc regularity is proved upstream; existing generic parameter tools and fixed-boundary confinement are available."
       ],
       "partial": [],
       "todo": [
-        "Construct the perturbation family fixed on that neighbourhood, establish the manifold two-strip comparison and unique continuation, and apply relative Sard–Smale at all chosen scales."
+        "Construct the localized minimal-disc and strip choices, then controlled relative generic parameter paths."
       ],
       "paper": "s5",
       "paperLabel": "§5"
     },
     {
       "id": "nearby-regular-counts",
-      "title": "Compare index-one counts with nearby regular data",
+      "title": "Historical nearby-regular count comparison",
       "group": "Ordinary strips and minimal discs",
       "status": "open",
-      "summary": "For fixed ends, compactness and index additivity exclude bubbles and breaking. Use the sliced implicit-function theorem at each remaining strip to identify nearby counts with their integer windings and weights.",
+      "summary": "Historical obligation from the invariant-data route. Revision 30 chooses ordinary regular data directly and does not use this comparison of complete counts.",
       "needs": [
-        "varying-vertex-data",
         "strip-compactness",
         "mixed-index",
         "mixed-energy",
@@ -5368,7 +5356,9 @@
       ],
       "done": [],
       "partial": [],
-      "todo": [],
+      "todo": [
+        "Not required by the revision 30 vertex proof."
+      ],
       "paper": "s5",
       "paperLabel": "§5"
     },
@@ -7054,7 +7044,7 @@
       "title": "A global anti-invariant structure for the trine pair",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "The global compatible structure equals the prescribed models on a closed invariant neighbourhood containing both circles in its interior, and equals the round product outside the larger model region.",
+      "summary": "The global compatible structure equals the prescribed models on a closed invariant neighbourhood containing both circles in its interior, and equals the round product outside the larger model region. This established construction is retained as historical or reusable progress; invariant regularity is not used by revision 30.",
       "needs": [
         "native-antipodal-data",
         "invariant-cayley-cutoff",
@@ -7109,7 +7099,7 @@
       "title": "Reversal for the constructed trine datum",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "The actual antipode preserves the trine and equator labels. The global structure and odd Hamiltonian give native strip reversal at each Hamiltonian scale and exchange the ends on the translation quotients.",
+      "summary": "The actual antipode preserves the trine and equator labels. The global structure and odd Hamiltonian give native strip reversal at each Hamiltonian scale and exchange the ends on the translation quotients. This established construction is retained as historical or reusable progress; invariant regularity is not used by revision 30.",
       "needs": [
         "global-trine-antipodal-structure",
         "native-reversal-quotient"
@@ -7255,24 +7245,22 @@
       "status": "partial",
       "summary": "The complete downward same-circle index-one count consists of the two arcs. Its identification requires the unrestricted index-one energy comparison and regularity for the chosen datum.",
       "needs": [
-        "filtered-vertex-fibres",
+        "trine-first-energy-window",
         "arc-regularity",
-        "tube-escape",
-        "circle-character",
-        "nearby-regular-counts"
+        "same-circle-energy",
+        "compact-family-vertex-confinement"
       ],
       "files": [
-        "JainFirst/Pairwise/TrineFilteredNativeCounts.lean",
-        "JainFirst/Pairwise/TrineLowEnergyIsolatedCounts.lean",
-        "JainFirst/Pairwise/TrineNativeEnergyIdentity.lean",
-        "JainFirst/Pairwise/BalancedArcRegularity.lean"
+        "JainFirst/Pairwise/TrineFirstEnergyWindow.lean",
+        "JainFirst/Pairwise/TrineArcRegularity.lean",
+        "JainFirst/Pairwise/TrineLowEnergyIsolatedCounts.lean"
       ],
       "done": [
-        "The finite filtered fibres, their energies and their actual isolation are proved."
+        "The actual first energy window and native arc regularity are proved."
       ],
       "partial": [],
       "todo": [
-        "Identify every strip entering the unrestricted coefficient with this filtered calculation."
+        "Place the unrestricted index-one coefficient in that window and attach the controlled path uniformly."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -7424,14 +7412,14 @@
       "title": "Ordinary curved square with the first torus local system",
       "group": "The four vertex generators",
       "status": "open",
-      "summary": "Count the regular strips with weights w(u)zⁿ⁽ᵘ⁾. Prove the ordinary curved-square identity over F₂(t)(z) for these finite counts, compare the torus disc classes and windings under the involution, and transport the identity to the chosen datum.",
+      "summary": "Prove the curved-square identity for the full ordinary regular strip counts with weights w z^n, together with the actual torus-disc involution. No transfer from invariant data or nearby-count stability is used.",
       "needs": [
         "pair-square",
         "disc-point-invariance",
         "torus-conjugation",
         "trine-potential",
         "native-strip-winding",
-        "nearby-regular-counts"
+        "varying-vertex-data"
       ],
       "files": [
         "JainFirst/Pairwise/VertexWindingCriterion.lean",
@@ -7465,23 +7453,26 @@
     },
     {
       "id": "reversal-columns",
-      "title": "Two maximum columns in the earlier continuation proof",
+      "title": "Two selected maximum continuation columns",
       "group": "The four vertex generators",
       "status": "partial",
-      "summary": "The earlier continuation argument uses two maximum columns to obtain the scalar reversal relation. Its geometric column calculation remains partial.",
+      "summary": "Auxiliary continuation route, outside the revision 32 vertex prerequisites. Native zero-energy rigidity constructs the two maximum columns from the affine energy and stationary normalizations. No full continuation matrix, global finiteness premise or continuation parity attachment is needed.",
       "needs": [
-        "strip-reversal",
-        "cross-indices",
-        "constant-chord-regularity",
-        "continuation-maps"
+        "selected-native-maximum-counts",
+        "constant-chord-regularity"
       ],
       "files": [
-        "JainFirst/Pairwise/ReversalCancellation.lean",
-        "JainFirst/NativeInterface/V2/MonotoneUnaryCappedGauge.lean"
+        "JainFirst/Pairwise/VertexSelectedContinuationCount.lean",
+        "JainFirst/Pairwise/VertexContinuationEnergy.lean"
       ],
-      "done": [],
+      "done": [
+        "The selected-count implication, including the native endpoint-order bridge, is proved."
+      ],
       "partial": [],
-      "todo": [],
+      "todo": [
+        "Not required by the active revision 32 ordinary parameter-family comparison.",
+        "Attach the geometric affine energy identity and stationary normalizations."
+      ],
       "paper": "s5",
       "paperLabel": "§5"
     },
@@ -7530,18 +7521,21 @@
       "title": "Geometric four-generator count",
       "group": "The four vertex generators",
       "status": "open",
-      "summary": "Verify the parity shape, winding-deformed square, full downward odd entries and direct scalar reversal relation for the same regular four-generator count.",
+      "summary": "Assemble the full ordinary four-generator count, its parity shape, winding-deformed square, full downward odd entries and the scalar relation from the ordinary parameter family and antipodal gauge.",
       "needs": [
         "vertex-zero",
         "vertex-shape",
         "marked-strips",
         "opposite-arc-marks",
         "strip-reversal",
-        "reversal-diagonal-gauge"
+        "reversal-diagonal-gauge",
+        "native-parametric-boundary-count",
+        "vertex-parametric-compactification"
       ],
       "files": [
         "JainFirst/Pairwise/VertexWindingCriterion.lean",
         "JainFirst/Pairwise/TrineWindingDeformation.lean",
+        "JainFirst/Pairwise/VertexParametricCount.lean",
         "JainFirst/Pairwise/GraphCountEndpoint.lean"
       ],
       "done": [],
@@ -7969,12 +7963,11 @@
       "title": "Opposite winding marks of the two arcs",
       "group": "The four vertex generators",
       "status": "partial",
-      "summary": "The two arcs contribute equal units with opposite first-coordinate winding parity. Once the full same-circle fibres agree with these orbits, each odd entry is a unit.",
+      "summary": "The two local arcs have equal unit weights and opposite winding parity. Identify the same local arcs in the ordinary regular data using confinement and the exact energy formula; the two unrestricted odd entries then remain units.",
       "needs": [
         "local-arcs",
         "filtered-winding-count",
-        "native-filtered-first-jet",
-        "antipodal-filtered-count"
+        "native-filtered-first-jet"
       ],
       "files": [
         "JainFirst/Pairwise/TrineWindingDeformation.lean",
@@ -7984,11 +7977,11 @@
         "JainFirst/Pairwise/TrineAntiInvariantLocalCounts.lean"
       ],
       "done": [
-        "On the global anti-invariant trine datum the two native filtered downward entries are units for every winding reference, with a common threshold for the two circles."
+        "The native filtered first jet and winding-reference change calculation are proved. The historical anti-invariant datum also has these filtered counts, but is not required by the revision 30 route."
       ],
       "partial": [],
       "todo": [
-        "Transfer the two coefficients to the unrestricted regular count."
+        "Attach the native local weight and winding calculation to the chosen ordinary regular data and their full downward fibres."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -8015,50 +8008,45 @@
     },
     {
       "id": "strip-reversal",
-      "title": "Antipodal reversal on the same regular datum",
+      "title": "Index and weight transport between antipodal data",
       "group": "The four vertex generators",
       "status": "partial",
-      "summary": "Antipodal composition and longitudinal reflection reverse the two ends of a strip for the chosen anti-invariant structure. Compare its weight with the transformed coefficient using the reference gauge.",
+      "summary": "The actual native two-data reversal is constructed. Attach its realized Fredholm-index and regularity transport, labelled classes and coefficient gauge for the unrestricted ordinary regular counts.",
       "needs": [
         "capped-weights",
         "reference-gauge",
         "trine-antipodal",
         "varying-vertex-data",
-        "native-reversal-quotient",
-        "native-trine-reversal"
+        "native-ordinary-trine-reversal"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeTrineSymmetry.lean",
-        "JainFirst/Pairwise/TrineGlobalAntipodal.lean",
-        "JainFirst/Pairwise/NativeCoefficientGauge.lean",
-        "JainFirst/Pairwise/StripComparisonRegularPoints.lean",
-        "JainFirst/Native/StripReversalTopology.lean",
-        "JainFirst/Native/StripReversalOddHamiltonian.lean",
-        "JainFirst/Pairwise/TrineAntiInvariantData.lean",
-        "JainFirst/Pairwise/TrineAntiInvariantLocalCounts.lean"
+        "JainFirst/Pairwise/TrineOrdinaryReversal.lean",
+        "JainFirst/Native/StripReversalBetweenData.lean",
+        "JainFirst/Pairwise/NativeCoefficientGauge.lean"
       ],
       "done": [
-        "The constructed trine datum has a reversal at every Hamiltonian scale. It exchanges strip quotients and preserves energy. The trine character and cap gauge are also available."
+        "Actual transported data, strip equations, energies and homeomorphisms of strip quotients are constructed."
       ],
       "partial": [],
       "todo": [
-        "Identify Fredholm indices, regularity and geometric coefficient transport on the full regular fibres."
+        "Identify the realized Fredholm indices, regularity, labelled classes and weights under the constructed reversal."
       ],
       "paper": "s5",
       "paperLabel": "§5"
     },
     {
       "id": "reversal-diagonal-gauge",
-      "title": "The scalar relation from the diagonal reversal gauge",
+      "title": "The scalar relation from the antipodal gauge",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "For a count of the four-generator shape satisfying DG = GRDᵀR⁻¹, its maximum-to-maximum coordinate gives c₊s₂ = c₋s₃. The two coefficients are the corresponding diagonal units.",
+      "summary": "The selected entry of D^rho G=G R Dᵀ R⁻¹, combined with equality of the ordinary endpoint counts, gives c₊s₂=c₋s₃.",
       "needs": [
         "reversal-relation"
       ],
       "files": [
+        "JainFirst/Pairwise/ReversalCancellation.lean",
         "JainFirst/Pairwise/VertexWindingCriterion.lean",
-        "JainFirst/Pairwise/ReversalCancellation.lean"
+        "JainFirst/Pairwise/VertexParametricCount.lean"
       ],
       "done": [],
       "partial": [],
@@ -8071,7 +8059,7 @@
       "title": "A same-time partner branch forces translation",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "A countable compact cover of noncritical partners and the Floer equation turn open same-time matching into translation of the two Euclidean solutions. Unique continuation extends the local identification.",
+      "summary": "A countable compact cover of noncritical partners and the Floer equation turn open same-time matching into translation of the two Euclidean solutions. Unique continuation extends the local identification. This established construction is retained as historical or reusable progress; invariant regularity is not used by revision 30.",
       "needs": [
         "strip-translation"
       ],
@@ -8089,7 +8077,7 @@
       "title": "Dense points without a free-reversal partner",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "A global matching translate for a free reversal would produce a fixed point at its midpoint. Under the two-map hypotheses, points with no partner are dense.",
+      "summary": "A global matching translate for a free reversal would produce a fixed point at its midpoint. Under the two-map hypotheses, points with no partner are dense. This established construction is retained as historical or reusable progress; invariant regularity is not used by revision 30.",
       "needs": [
         "two-strip-translation"
       ],
@@ -8107,7 +8095,7 @@
       "title": "A time interval and two disjoint perturbation neighbourhoods",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "Retaining time makes the image of the compactified strip compact. At a point avoiding all finite antipodal partners and both limiting chord values, choose an interval and disjoint neighbourhoods U and ρU outside the prescribed set, with the second neighbourhood disjoint from the strip on that interval.",
+      "summary": "Retaining time makes the image of the compactified strip compact. At a point avoiding all finite antipodal partners and both limiting chord values, choose an interval and disjoint neighbourhoods U and ρU outside the prescribed set, with the second neighbourhood disjoint from the strip on that interval. This established construction is retained as historical or reusable progress; invariant regularity is not used by revision 30.",
       "needs": [
         "free-reversal-points"
       ],
@@ -8478,7 +8466,7 @@
       "title": "Identify the domain with the smooth surgery trace",
       "group": "Replacing one edge",
       "status": "partial",
-      "summary": "Identify the smooth cobordism after truncation with the collared core relative to the torus, so the end inclusion has the computed effect on homology.",
+      "summary": "Historical compact-core route, no longer required by revision 31. Identify the smooth cobordism after truncation with the collared core relative to the torus, so the end inclusion has the computed effect on homology.",
       "needs": [
         "trace",
         "embedded-surgery-core",
@@ -8500,7 +8488,7 @@
       ],
       "partial": [],
       "todo": [
-        "Complete the smooth exterior and polar assembly, and realize the reduced-source retraction on the slab relative to its incoming sections."
+        "Not required by the revision 31 direct open-cover proof."
       ],
       "paper": "s4",
       "paperLabel": "§4"
@@ -8653,7 +8641,7 @@
       "title": "Cut the reduced annulus along the joining band",
       "group": "Replacing one edge",
       "status": "open",
-      "summary": "Identify the single joining band in the actual truncated reduced source. Show its complement is a disk with the incoming arcs and band sides on one edge and the two polar arcs on the adjacent sides.",
+      "summary": "Historical compact-core route, no longer required by revision 31. Identify the single joining band in the actual truncated reduced source. Show its complement is a disk with the incoming arcs and band sides on one edge and the two polar arcs on the adjacent sides.",
       "needs": [
         "closed-trace-slab",
         "lifted-handle-rectangle",
@@ -8664,7 +8652,9 @@
       ],
       "done": [],
       "partial": [],
-      "todo": [],
+      "todo": [
+        "Not required by the revision 31 direct open-cover proof."
+      ],
       "paper": "s4",
       "paperLabel": "§4"
     },
@@ -8673,7 +8663,7 @@
       "title": "Descend the disk retraction through the polar fibres",
       "group": "Replacing one edge",
       "status": "open",
-      "summary": "Contract the complementary disk onto its incoming edge, fixing the joining band and preserving each polar side. Lift with fixed circle coordinate and descend across the collapsed polar fibres to the embedded core.",
+      "summary": "Historical compact-core route, no longer required by revision 31. Contract the complementary disk onto its incoming edge, fixing the joining band and preserving each polar side. Lift with fixed circle coordinate and descend across the collapsed polar fibres to the embedded core.",
       "needs": [
         "reduced-band-complement",
         "polar-overlap",
@@ -8685,7 +8675,9 @@
       ],
       "done": [],
       "partial": [],
-      "todo": [],
+      "todo": [
+        "Not required by the revision 31 direct open-cover proof."
+      ],
       "paper": "s4",
       "paperLabel": "§4"
     },
@@ -9582,21 +9574,22 @@
       "title": "Maslov index and area of the trace",
       "group": "Replacing one edge",
       "status": "partial",
-      "summary": "For the embedded edge cobordism use the relative surjection, the area and Maslov values of torus hemispheres and factor spheres, and the zero contribution of its planar tangent.",
+      "summary": "Use the direct-cover relative surjection and the incoming hemisphere and sphere values to obtain the geometric area/Maslov identity and even Maslov index on the actual complete edge cobordism.",
       "needs": [
-        "handle-period-transfer",
-        "handle-realization",
+        "actual-trace-relative-h2",
         "hemisphere-weights"
       ],
       "files": [
+        "JainFirst/Pairwise/RelativeCoefficientTransfer.lean",
+        "JainFirst/Pairwise/RelativeHomologySurjection.lean",
         "JainFirst/Pairwise/NativeSurgeryRelativeHomology.lean"
       ],
       "done": [
-        "Transfer on the relative homology groups of the specified embedded quotient is proved."
+        "The general character-transfer algebra and incoming period values are available."
       ],
       "partial": [],
       "todo": [
-        "Identify that quotient with the particular completed surgery and supply its geometric area and Maslov homomorphisms and restrictions."
+        "Attach the complete-trace relative surjection and identify the geometric area and Maslov characters and their incoming restrictions."
       ],
       "paper": "s4",
       "paperLabel": "§4"
@@ -9980,6 +9973,679 @@
       "todo": [],
       "paper": "s6",
       "paperLabel": "§6"
+    },
+    {
+      "id": "ordinary-antipodal-data",
+      "title": "Actual compatible antipodal transport",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "The negative pullback of a smooth compatible family is constructed as an actual smooth compatible datum; where the local model is anti-invariant the transported family equals that model.",
+      "needs": [],
+      "files": [
+        "JainFirst/Native/StripAntisymplecticPullback.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "native-two-data-reversal",
+      "title": "Native reversal between distinct Floer data",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "For an odd common Hamiltonian, actual native strips, chords and translation quotients are homeomorphic under antipodal reversal. The equation and energy are preserved. No Fredholm-index or weight transport is asserted here.",
+      "needs": [
+        "ordinary-antipodal-data"
+      ],
+      "files": [
+        "JainFirst/Native/StripReversalBetweenData.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "native-ordinary-trine-reversal",
+      "title": "Ordinary antipodal transport for the trine pair",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "The actual trine antipode and Hamiltonian discharge the geometric covariance hypotheses. The transported compatible datum retains the prescribed local structures.",
+      "needs": [
+        "native-two-data-reversal",
+        "native-antipodal-data"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineOrdinaryReversal.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "fixed-hamiltonian-continuation",
+      "title": "Fixed-Hamiltonian continuation energy",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "The actual native curvature term vanishes when only the compatible structure varies. Geometric area limits give exact energies with the shared Hamiltonian endpoint corrections.",
+      "needs": [
+        "continuation-energy-identity"
+      ],
+      "files": [
+        "JainFirst/Floer/FixedHamiltonianContinuation.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "native-continuation-zero-energy",
+      "title": "Zero-energy native continuation rigidity",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "An actual native zero-energy continuation solution has its entire compactified map equal to its endpoint chord.",
+      "needs": [
+        "fixed-hamiltonian-continuation"
+      ],
+      "files": [
+        "JainFirst/Floer/ContinuationZeroEnergy.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "native-stationary-continuation",
+      "title": "Actual stationary continuation solutions",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "For a fixed Hamiltonian the stationary native continuation solution is constructed. Zero-energy rigidity proves uniqueness.",
+      "needs": [
+        "native-continuation-zero-energy"
+      ],
+      "files": [
+        "JainFirst/Floer/ContinuationStationaryChord.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "vertex-affine-continuation-energy",
+      "title": "Attach the affine endpoint energy formula",
+      "group": "The four vertex generators",
+      "status": "partial",
+      "summary": "Auxiliary continuation route, outside the revision 32 vertex prerequisites. Actual continuation area and same-ended boundary cancellation are proved. Attach the realized Fredholm/Maslov comparison and reference-class periods to obtain E=π ind+a(target)-a(source).",
+      "needs": [
+        "native-continuation-class-area",
+        "native-continuation-class-boundary",
+        "same-circle-relative-index",
+        "cross-indices"
+      ],
+      "files": [
+        "JainFirst/Pairwise/VertexContinuationEnergy.lean",
+        "JainFirst/Pairwise/TrineContinuationClassArea.lean",
+        "JainFirst/Pairwise/ContinuationNativeClassBoundary.lean"
+      ],
+      "done": [
+        "Actual area and labelled boundary attachments are complete under the stated cylindrical continuation hypotheses."
+      ],
+      "partial": [],
+      "todo": [
+        "Not required by the active revision 32 ordinary parameter-family comparison.",
+        "Identify the closed labelled difference with the relative period/Maslov class and the realized ordinary/continuation Fredholm indices."
+      ],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "selected-native-maximum-counts",
+      "title": "Native maximum counts from affine energy",
+      "group": "The four vertex generators",
+      "status": "conditional",
+      "summary": "Auxiliary continuation route, outside the revision 32 vertex prerequisites. Given the affine energy identity and stationary index/weight normalizations, the two selected maximum fibres are finite by uniqueness and have stationary unit counts. IncreasingContinuationTrajectory explicitly matches the manuscript negative-to-positive endpoint order.",
+      "needs": [
+        "native-stationary-continuation",
+        "vertex-affine-continuation-energy"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeContinuationCountColumns.lean",
+        "JainFirst/Pairwise/VertexSelectedContinuationCount.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [
+        "Not required by the active revision 32 ordinary parameter-family comparison.",
+        "Discharge the exact energy identity and stationary index and weight hypotheses for the chosen geometric data."
+      ],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "selected-vertex-continuation",
+      "title": "One continuation boundary count of energy π",
+      "group": "The four vertex generators",
+      "status": "open",
+      "summary": "Auxiliary continuation route, outside the revision 32 vertex prerequisites. Construct only the index-one continuation compactification M+→M−. Its energy π excludes bubbles. The local two-strip pair cancels for each index-zero intermediate continuation of energy π−δ; the remaining boundary equates the two cross coefficients.",
+      "needs": [
+        "varying-vertex-data",
+        "strip-reversal",
+        "reversal-columns",
+        "local-arcs",
+        "continuation-regularity",
+        "vertex-affine-continuation-energy"
+      ],
+      "files": [
+        "JainFirst/Pairwise/VertexContinuationCriterion.lean",
+        "JainFirst/Pairwise/VertexSelectedContinuationCount.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [
+        "Not required by the active revision 32 ordinary parameter-family comparison.",
+        "Construct ordinary selected continuation regularity, compactification/gluing and weighted boundary identification. No inverse continuation or continuation homotopies at the vertex are required."
+      ],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "native-continuation-class-area",
+      "title": "Area of the actual trine continuation class",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "For fixed labels, constant ends, fixed Hamiltonian and exactly cylindrical compatible end data, the actual continuation class area equals energy minus the endpoint correction. The actual ordinary-reference comparison cancels that correction.",
+      "needs": [
+        "fixed-hamiltonian-continuation",
+        "trine-end-charts",
+        "native-class-area"
+      ],
+      "files": [
+        "JainFirst/Pairwise/ContinuationNativeLabelledClass.lean",
+        "JainFirst/Pairwise/ContinuationChartCaps.lean",
+        "JainFirst/Pairwise/ContinuationFullWindowArea.lean",
+        "JainFirst/Pairwise/ContinuationNativeCappedClass.lean",
+        "JainFirst/Pairwise/ContinuationNativeClassArea.lean",
+        "JainFirst/Pairwise/TrineContinuationClassArea.lean"
+      ],
+      "done": [
+        "Finite-energy cuts, cap decay, smooth capped representatives and their literal class identity are derived. No cap-area or area-limit premise remains."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "native-continuation-class-boundary",
+      "title": "Same-ended continuation classes have equal boundaries",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "The literal labelled boundaries agree for two continuation strips with the same ends and labels, even for different data. The same holds for an ordinary reference strip; both class differences have zero boundary.",
+      "needs": [
+        "native-labelled-square"
+      ],
+      "files": [
+        "JainFirst/Pairwise/ContinuationNativeClassBoundary.lean"
+      ],
+      "done": [
+        "The signed-triangle diagonal, labelled side endpoints and common end maps are computed at the singular-chain level."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-height-endpoint-interpolation",
+      "title": "Nondegenerate quadratic interpolation to a height",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "The concrete six-dimensional Hamiltonian field and flow are verified. The lower-to-upper endpoint matrix has determinant sin κ for every interpolation parameter, and is nondegenerate for κ=±ε with 0<ε<π.",
+      "needs": [
+        "trine-chart",
+        "balanced-hamiltonian"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineHeightInterpolation.lean"
+      ],
+      "done": [
+        "The derivative of the quadratic, its Hamiltonian contraction equation, explicit flow, initial value and sharp endpoint criterion are proved."
+      ],
+      "partial": [],
+      "todo": [
+        "This auxiliary result does not yet identify a native manifold Hessian, a weighted asymptotic operator or a transported Fredholm index."
+      ],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trace-local-contractible-patch",
+      "title": "An open contractible patch of the actual plane handle",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "The retained-coordinate source contracts explicitly. Both the earlier |t|<1/4 patch and the enlarged |t|<1/2 patch are open contractible subsets of the actual planeHandle for R<1/8.",
+      "needs": [
+        "plane-handle",
+        "completed-local-trace"
+      ],
+      "files": [
+        "JainFirst/Pairwise/PlaneHandleLocalTopology.lean",
+        "JainFirst/Pairwise/PlaneHandleGlobalCover.lean"
+      ],
+      "done": [
+        "The enlarged patch has |w|<9/8 and reuses the original exterior embeddings."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "trace-four-product-arms",
+      "title": "Exact product coordinates on the four local arms",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "For R<|t| the actual completed source has the displayed tail formula and unique source point at every retained (q,t) on each branch. The scalar coordinate is strictly increasing with positive orientation factor.",
+      "needs": [
+        "completed-local-trace",
+        "straight-handle-tails"
+      ],
+      "files": [
+        "JainFirst/Pairwise/PlaneHandleFourArms.lean"
+      ],
+      "done": [
+        "The formulas use the actual outgoing stretch and the already constructed completed trace, with the overlap threshold R<|t|."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "trace-polar-cap-topology",
+      "title": "Contractibility of the actual spherical polar caps",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "For σ²=1 and 0<c<1, the native spherical cap c<σ b₃ contracts by normalized straight segments to its pole. Its product with the planar line has zero integral H₁.",
+      "needs": [],
+      "files": [
+        "JainFirst/Pairwise/SpherePolarCapTopology.lean"
+      ],
+      "done": [
+        "The continuous contraction stays in the same cap; no disk homeomorphism or contractibility premise is assumed."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "open-cover-homology-comparison",
+      "title": "Homology comparison from the actual restricted maps",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "A continuous map is an integral homology isomorphism in every degree when its literal restrictions to both members of two open covers and their intersection are homotopy equivalences.",
+      "needs": [],
+      "files": [
+        "JainFirst/Pairwise/OpenCoverHomologyComparison.lean"
+      ],
+      "done": [
+        "The map of Mayer–Vietoris chain complexes and the induced map on the complete spaces are constructed."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "actual-trace-open-cover-h1",
+      "title": "Incoming torus surjectivity from the lifted open cover",
+      "group": "Replacing one edge",
+      "status": "partial",
+      "summary": "The actual incoming torus induces an isomorphism onto V₀ = traceLift((U ∪ Eτ) × S¹), a proper equatorial subregion of the full nonpolar carrier. Identify the actual cover by V₀ and enlarged polar products (signed sphere latitude greater than 1/4) and prove connected overlaps to obtain surjectivity onto the complete trace.",
+      "needs": [
+        "trace",
+        "actual-incoming-nonpolar-homology",
+        "trace-polar-cap-topology"
+      ],
+      "files": [
+        "JainFirst/Pairwise/PlaneHandleIncomingLiftHomology.lean",
+        "JainFirst/Pairwise/SpherePolarCapTopology.lean",
+        "JainFirst/Pairwise/OpenCoverHomology.lean",
+        "JainFirst/Pairwise/NativePolarOverlap.lean"
+      ],
+      "done": [
+        "The equatorial cover and the exact incoming torus homology map onto V₀ are fully proved."
+      ],
+      "partial": [
+        "The incoming homology theorem targets V₀, which is smaller than the full nonpolar cylindrical carrier. The manuscript uses enlarged polar products with signed sphere latitude greater than 1/4; the existing cylindrical atlas uses polar charts above 1/2. Their actual cover and overlap identifications remain to be constructed."
+      ],
+      "todo": [
+        "Identify the actual completed trace as the open union of V₀ and its two contractible polar products, with connected overlaps."
+      ],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "actual-trace-relative-h2",
+      "title": "Relative H₂ of the complete trace from its torus end",
+      "group": "Replacing one edge",
+      "status": "partial",
+      "summary": "Once the actual lifted-cover H₁ surjection is attached, the existing relative-pair exact-sequence theorem gives the torus-to-cobordism relative H₂ surjection without a compact-core comparison.",
+      "needs": [
+        "actual-trace-open-cover-h1"
+      ],
+      "files": [
+        "JainFirst/Pairwise/RelativeHomologySurjection.lean"
+      ],
+      "done": [
+        "The general theorem for an identity ambient map and a surjective H₁ map is proved."
+      ],
+      "partial": [],
+      "todo": [
+        "Instantiate the relative-pair morphism for the assembled complete cobordism and the actual incoming torus."
+      ],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "native-trine-area-restrictions",
+      "title": "Area pairing on the literal trine and equator labels",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "The restrictions of the native labelled area pairing agree with the actual geometric relative integration pairings on both labels, including the three literal smooth equator projections.",
+      "needs": [
+        "same-circle-class-area",
+        "trine-periods"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineNativeAreaRestrictions.lean"
+      ],
+      "done": [
+        "Projection naturality and the stereographic circle inversion are proved on the actual maps."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "native-trine-closed-area-periods",
+      "title": "Actual closed labelled areas lie in 2πℤ",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "Every actual labelled trine class with zero boundary has area in 2πℤ. Ordinary strips with common constant ends and the same Hamiltonian have congruent energies even when their almost-complex data differ.",
+      "needs": [
+        "native-trine-area-restrictions",
+        "same-circle-class-area"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineNativeAreaPeriods.lean"
+      ],
+      "done": [
+        "The actual labelled boundary difference vanishes; no index or period premise is assumed."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-first-energy-window",
+      "title": "Exactly two native arcs in the first energy window",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "For 0 < ε < π, every actual directed same-circle strip in the first energy window 0 < E < 2π has E = 2ε, without an index premise. The native quotient is identified with the low-energy quotient. For one fixed prescribed datum D and fixed local model neighborhood, a sufficiently small scaling threshold gives exactly the two displayed arc classes; uniformity over a parameter path remains separate.",
+      "needs": [
+        "native-trine-closed-area-periods",
+        "confined-arcs"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineFirstEnergyWindow.lean"
+      ],
+      "done": [
+        "The equivalence preserves the actual native class; its energy statement permits arbitrary J with the prescribed Hamiltonian."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "ordinary-parametric-native-moduli",
+      "title": "Actual ordinary strips with an external parameter",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "The native solution space is topologized by parameter and compactified map, then quotiented by translation preserving the parameter. Its fibres identify with the existing ordinary quotient; energy descends and is positive.",
+      "needs": [],
+      "files": [
+        "JainFirst/Floer/ParametricStripModuli.lean"
+      ],
+      "done": [
+        "Continuous parameter projection and fibre inclusions, the exact fibre equivalence, and actual energy positivity are proved.",
+        "fiberEquiv identifies each ordinary fibre as a set equivalence. A fibre homeomorphism, regularity and compactness are not conclusions of this theorem."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "ordinary-parametric-index",
+      "title": "One parameter removes the single slide obstruction",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "For an actual Fredholm operator, a universally surjective one-parameter extension and a nonzero translation vector force nonnegative ordinary index. At index zero the kernel and cokernel each have dimension one and the parameter-to-cokernel map is bijective.",
+      "needs": [],
+      "files": [
+        "JainFirst/Floer/ParametricStripIndex.lean"
+      ],
+      "done": [
+        "The index shift and obstruction calculation use existing finite-dimensional Fredholm parameter theory."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "compact-family-vertex-confinement",
+      "title": "Uniform confinement over the controlled ordinary path",
+      "group": "The four vertex generators",
+      "status": "partial",
+      "summary": "Construct the product-target attachment that makes the path parameter a sphere coordinate. Frozen boundary slices then give one fixed boundary structure, so the existing varying-data confinement theorem applies uniformly over r.",
+      "needs": [
+        "varying-vertex-data",
+        "fixed-vertex-family",
+        "scaled-confinement"
+      ],
+      "files": [
+        "JainFirst/Floer/StripVaryingConfinement.lean",
+        "JainFirst/Floer/StripConvergentConfinement.lean",
+        "JainFirst/Pairwise/TrineVaryingConfinement.lean"
+      ],
+      "done": [
+        "The required fixed-boundary varying-data estimates and actual strip confinement are available."
+      ],
+      "partial": [],
+      "todo": [
+        "Construct M×S² with labels Lᵢ×equator, pull back r through γ(q)=(1−q₁)/2, and prove constant-factor strip and energy identities. Keep generic perturbations smoothly convergent before fixing the final scale."
+      ],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "ordinary-vertex-affine-energy",
+      "title": "Attach the ordinary affine endpoint energy formula",
+      "group": "The four vertex generators",
+      "status": "partial",
+      "summary": "Attach E=π ind+a(target)−a(source) to actual ordinary strips on the controlled path. Only ordinary indices are required by the vertex argument.",
+      "needs": [
+        "same-circle-relative-index",
+        "native-trine-closed-area-periods",
+        "cross-indices"
+      ],
+      "files": [
+        "JainFirst/Pairwise/VertexContinuationEnergy.lean",
+        "JainFirst/Pairwise/TrineNativeAreaPeriods.lean"
+      ],
+      "done": [
+        "The affine table and actual native area periods are proved."
+      ],
+      "partial": [],
+      "todo": [
+        "Realize the cross reference, degree pattern and ordinary Fredholm–Maslov attachment."
+      ],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "vertex-parametric-breakings",
+      "title": "Classify every finite broken selected trajectory",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "Under the explicit nonnegative-index, positive affine-energy and degree-parity conditions, every selected index-one chain has one or two components. Its sole breaking is M₊→m₊→M₋ with indices (1,0).",
+      "needs": [
+        "ordinary-parametric-index"
+      ],
+      "files": [
+        "JainFirst/Pairwise/VertexParametricBreakings.lean"
+      ],
+      "done": [
+        "The theorem handles arbitrary finite chains and derives the absence of all longer breakings."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "native-parametric-boundary-count",
+      "title": "Weighted endpoint equality from the native compactification",
+      "group": "The four vertex generators",
+      "status": "conditional",
+      "summary": "The actual parameter-dependent index-one weight fibres, with exact endpoint and Bool×slide boundary, give equal endpoint weighted counts when the two actual local arc weights agree.",
+      "needs": [
+        "ordinary-parametric-native-moduli",
+        "vertex-parametric-breakings",
+        "displayed-arc-caps"
+      ],
+      "files": [
+        "JainFirst/Pairwise/VertexParametricCount.lean"
+      ],
+      "done": [
+        "Boundary parity and equal-weight pair cancellation are proved; the native source/target convention is checked at the literal compactified ends."
+      ],
+      "partial": [],
+      "todo": [
+        "Supply finite endpoint and slide fibres, the actual two-arc classification and the geometric compactification/gluing premise."
+      ],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "vertex-parametric-compactification",
+      "title": "Compactify the selected ordinary one-parameter moduli",
+      "group": "The four vertex generators",
+      "status": "open",
+      "summary": "Construct the energy-π universal one-manifold with its two endpoint fibres and the two local arcs followed by each actual index-zero slide. The slide space has energy π−2ε and no broken limits.",
+      "needs": [
+        "varying-vertex-data",
+        "compact-family-vertex-confinement",
+        "ordinary-vertex-affine-energy",
+        "trine-first-energy-window",
+        "ordinary-parametric-index",
+        "vertex-parametric-breakings",
+        "ordinary-parametric-native-moduli"
+      ],
+      "files": [
+        "JainFirst/Pairwise/VertexParametricCount.lean",
+        "JainFirst/ParametricTransversality.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [
+        "Attach universal regularity to the actual trine sections, construct compactness and local parameter-dependent gluing, and identify the complete boundary."
+      ],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "actual-plane-handle-open-cover",
+      "title": "The enlarged patch and original exterior pieces cover",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "For 0<R<1/8 the actual central patch |t|<1/2 is open and contractible, has |w|<9/8 inside the annulus chart, and together with the original exterior products covers the reduced surgery surface.",
+      "needs": [
+        "trace-local-contractible-patch",
+        "trace-four-product-arms"
+      ],
+      "files": [
+        "JainFirst/Pairwise/PlaneHandleGlobalCover.lean"
+      ],
+      "done": [
+        "The straight-arm identity |w|²=2t² gives the exact overlap with the original radius-one-half core."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "actual-plane-handle-exterior-topology",
+      "title": "Actual exterior and overlap product coordinates",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "The longitude and signed meridian exteriors have explicit interval-product homeomorphisms. On the entire equatorial overlap, membership in the local patch depends only on the annulus coordinate.",
+      "needs": [
+        "actual-plane-handle-open-cover"
+      ],
+      "files": [
+        "JainFirst/Pairwise/PlaneHandleExteriorTopology.lean",
+        "JainFirst/Pairwise/PlaneHandleOverlapProducts.lean"
+      ],
+      "done": [
+        "All exterior pieces are contractible. The whole disconnected equatorial overlap admits the literal fixed-planar-coordinate section homotopy equivalence."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "actual-incoming-nonpolar-homology",
+      "title": "Incoming torus homology of the actual nonpolar lift",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "For 0<R<1/8 and q>5R, the literal incoming circle induces an integral homology isomorphism in every degree onto U∪Eτ. The actual incoming torus has the same property onto the ambient image of (U∪Eτ)×Circle under traceLift.",
+      "needs": [
+        "actual-plane-handle-exterior-topology",
+        "open-cover-homology-comparison",
+        "surface-circle-lift"
+      ],
+      "files": [
+        "JainFirst/Pairwise/PlaneHandleIncomingTopology.lean",
+        "JainFirst/Pairwise/PlaneHandleIncomingHomology.lean",
+        "JainFirst/Pairwise/PlaneHandleIncomingLiftHomology.lean"
+      ],
+      "done": [
+        "The actual source cover, central interval, all restricted equivalences and both induced homology maps are constructed."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
     }
   ]
 }

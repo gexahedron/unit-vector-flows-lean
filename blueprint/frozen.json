@@ -1016,12 +1016,9 @@
       "title": "Energy of every relevant same-circle strip",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "same-circle-class-area",
+        "native-trine-closed-area-periods",
         "same-circle-relative-index",
-        "four-chords",
-        "balanced-arc-energy",
-        "trine-periods",
-        "block-same-end-energy"
+        "balanced-arc-energy"
       ]
     },
     {
@@ -1276,31 +1273,27 @@
       "title": "Energy cost of leaving a vertex tube",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "scaled-confinement",
-        "varying-vertex-data",
+        "trine-first-energy-window",
+        "compact-family-vertex-confinement",
         "same-circle-energy"
       ]
     },
     {
       "id": "varying-vertex-data",
-      "title": "One anti-invariant regular structure at the chosen scales",
+      "title": "Controlled ordinary regular endpoints and universal paths",
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "ambient-strip-data",
-        "native-antipodal-data",
-        "free-reversal-points",
         "arc-regularity",
         "fixed-vertex-family",
-        "paired-perturbation-window",
-        "global-trine-antipodal-structure"
+        "mixed-regularity"
       ]
     },
     {
       "id": "nearby-regular-counts",
-      "title": "Compare index-one counts with nearby regular data",
+      "title": "Historical nearby-regular count comparison",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "varying-vertex-data",
         "strip-compactness",
         "mixed-index",
         "mixed-energy",
@@ -2113,11 +2106,10 @@
       "title": "The complete same-circle coefficient",
       "group": "The four vertex generators",
       "needs": [
-        "filtered-vertex-fibres",
+        "trine-first-energy-window",
         "arc-regularity",
-        "tube-escape",
-        "circle-character",
-        "nearby-regular-counts"
+        "same-circle-energy",
+        "compact-family-vertex-confinement"
       ]
     },
     {
@@ -2187,7 +2179,7 @@
         "torus-conjugation",
         "trine-potential",
         "native-strip-winding",
-        "nearby-regular-counts"
+        "varying-vertex-data"
       ]
     },
     {
@@ -2201,13 +2193,11 @@
     },
     {
       "id": "reversal-columns",
-      "title": "Two maximum columns in the earlier continuation proof",
+      "title": "Two selected maximum continuation columns",
       "group": "The four vertex generators",
       "needs": [
-        "strip-reversal",
-        "cross-indices",
-        "constant-chord-regularity",
-        "continuation-maps"
+        "selected-native-maximum-counts",
+        "constant-chord-regularity"
       ]
     },
     {
@@ -2237,7 +2227,9 @@
         "marked-strips",
         "opposite-arc-marks",
         "strip-reversal",
-        "reversal-diagonal-gauge"
+        "reversal-diagonal-gauge",
+        "native-parametric-boundary-count",
+        "vertex-parametric-compactification"
       ]
     },
     {
@@ -2425,8 +2417,7 @@
       "needs": [
         "local-arcs",
         "filtered-winding-count",
-        "native-filtered-first-jet",
-        "antipodal-filtered-count"
+        "native-filtered-first-jet"
       ]
     },
     {
@@ -2441,20 +2432,19 @@
     },
     {
       "id": "strip-reversal",
-      "title": "Antipodal reversal on the same regular datum",
+      "title": "Index and weight transport between antipodal data",
       "group": "The four vertex generators",
       "needs": [
         "capped-weights",
         "reference-gauge",
         "trine-antipodal",
         "varying-vertex-data",
-        "native-reversal-quotient",
-        "native-trine-reversal"
+        "native-ordinary-trine-reversal"
       ]
     },
     {
       "id": "reversal-diagonal-gauge",
-      "title": "The scalar relation from the diagonal reversal gauge",
+      "title": "The scalar relation from the antipodal gauge",
       "group": "The four vertex generators",
       "needs": [
         "reversal-relation"
@@ -3116,8 +3106,7 @@
       "title": "Maslov index and area of the trace",
       "group": "Replacing one edge",
       "needs": [
-        "handle-period-transfer",
-        "handle-realization",
+        "actual-trace-relative-h2",
         "hemisphere-weights"
       ]
     },
@@ -3284,6 +3273,279 @@
       "needs": [
         "torus-nonzero",
         "edge-replacement"
+      ]
+    },
+    {
+      "id": "ordinary-antipodal-data",
+      "title": "Actual compatible antipodal transport",
+      "group": "The four vertex generators",
+      "needs": []
+    },
+    {
+      "id": "native-two-data-reversal",
+      "title": "Native reversal between distinct Floer data",
+      "group": "The four vertex generators",
+      "needs": [
+        "ordinary-antipodal-data"
+      ]
+    },
+    {
+      "id": "native-ordinary-trine-reversal",
+      "title": "Ordinary antipodal transport for the trine pair",
+      "group": "The four vertex generators",
+      "needs": [
+        "native-two-data-reversal",
+        "native-antipodal-data"
+      ]
+    },
+    {
+      "id": "fixed-hamiltonian-continuation",
+      "title": "Fixed-Hamiltonian continuation energy",
+      "group": "The four vertex generators",
+      "needs": [
+        "continuation-energy-identity"
+      ]
+    },
+    {
+      "id": "native-continuation-zero-energy",
+      "title": "Zero-energy native continuation rigidity",
+      "group": "The four vertex generators",
+      "needs": [
+        "fixed-hamiltonian-continuation"
+      ]
+    },
+    {
+      "id": "native-stationary-continuation",
+      "title": "Actual stationary continuation solutions",
+      "group": "The four vertex generators",
+      "needs": [
+        "native-continuation-zero-energy"
+      ]
+    },
+    {
+      "id": "vertex-affine-continuation-energy",
+      "title": "Attach the affine endpoint energy formula",
+      "group": "The four vertex generators",
+      "needs": [
+        "native-continuation-class-area",
+        "native-continuation-class-boundary",
+        "same-circle-relative-index",
+        "cross-indices"
+      ]
+    },
+    {
+      "id": "selected-native-maximum-counts",
+      "title": "Native maximum counts from affine energy",
+      "group": "The four vertex generators",
+      "needs": [
+        "native-stationary-continuation",
+        "vertex-affine-continuation-energy"
+      ]
+    },
+    {
+      "id": "selected-vertex-continuation",
+      "title": "One continuation boundary count of energy π",
+      "group": "The four vertex generators",
+      "needs": [
+        "varying-vertex-data",
+        "strip-reversal",
+        "reversal-columns",
+        "local-arcs",
+        "continuation-regularity",
+        "vertex-affine-continuation-energy"
+      ]
+    },
+    {
+      "id": "native-continuation-class-area",
+      "title": "Area of the actual trine continuation class",
+      "group": "The four vertex generators",
+      "needs": [
+        "fixed-hamiltonian-continuation",
+        "trine-end-charts",
+        "native-class-area"
+      ]
+    },
+    {
+      "id": "native-continuation-class-boundary",
+      "title": "Same-ended continuation classes have equal boundaries",
+      "group": "The four vertex generators",
+      "needs": [
+        "native-labelled-square"
+      ]
+    },
+    {
+      "id": "trine-height-endpoint-interpolation",
+      "title": "Nondegenerate quadratic interpolation to a height",
+      "group": "The four vertex generators",
+      "needs": [
+        "trine-chart",
+        "balanced-hamiltonian"
+      ]
+    },
+    {
+      "id": "trace-local-contractible-patch",
+      "title": "An open contractible patch of the actual plane handle",
+      "group": "Replacing one edge",
+      "needs": [
+        "plane-handle",
+        "completed-local-trace"
+      ]
+    },
+    {
+      "id": "trace-four-product-arms",
+      "title": "Exact product coordinates on the four local arms",
+      "group": "Replacing one edge",
+      "needs": [
+        "completed-local-trace",
+        "straight-handle-tails"
+      ]
+    },
+    {
+      "id": "trace-polar-cap-topology",
+      "title": "Contractibility of the actual spherical polar caps",
+      "group": "Replacing one edge",
+      "needs": []
+    },
+    {
+      "id": "open-cover-homology-comparison",
+      "title": "Homology comparison from the actual restricted maps",
+      "group": "Replacing one edge",
+      "needs": []
+    },
+    {
+      "id": "actual-trace-open-cover-h1",
+      "title": "Incoming torus surjectivity from the lifted open cover",
+      "group": "Replacing one edge",
+      "needs": [
+        "trace",
+        "actual-incoming-nonpolar-homology",
+        "trace-polar-cap-topology"
+      ]
+    },
+    {
+      "id": "actual-trace-relative-h2",
+      "title": "Relative H₂ of the complete trace from its torus end",
+      "group": "Replacing one edge",
+      "needs": [
+        "actual-trace-open-cover-h1"
+      ]
+    },
+    {
+      "id": "native-trine-area-restrictions",
+      "title": "Area pairing on the literal trine and equator labels",
+      "group": "The four vertex generators",
+      "needs": [
+        "same-circle-class-area",
+        "trine-periods"
+      ]
+    },
+    {
+      "id": "native-trine-closed-area-periods",
+      "title": "Actual closed labelled areas lie in 2πℤ",
+      "group": "The four vertex generators",
+      "needs": [
+        "native-trine-area-restrictions",
+        "same-circle-class-area"
+      ]
+    },
+    {
+      "id": "trine-first-energy-window",
+      "title": "Exactly two native arcs in the first energy window",
+      "group": "The four vertex generators",
+      "needs": [
+        "native-trine-closed-area-periods",
+        "confined-arcs"
+      ]
+    },
+    {
+      "id": "ordinary-parametric-native-moduli",
+      "title": "Actual ordinary strips with an external parameter",
+      "group": "The four vertex generators",
+      "needs": []
+    },
+    {
+      "id": "ordinary-parametric-index",
+      "title": "One parameter removes the single slide obstruction",
+      "group": "The four vertex generators",
+      "needs": []
+    },
+    {
+      "id": "compact-family-vertex-confinement",
+      "title": "Uniform confinement over the controlled ordinary path",
+      "group": "The four vertex generators",
+      "needs": [
+        "varying-vertex-data",
+        "fixed-vertex-family",
+        "scaled-confinement"
+      ]
+    },
+    {
+      "id": "ordinary-vertex-affine-energy",
+      "title": "Attach the ordinary affine endpoint energy formula",
+      "group": "The four vertex generators",
+      "needs": [
+        "same-circle-relative-index",
+        "native-trine-closed-area-periods",
+        "cross-indices"
+      ]
+    },
+    {
+      "id": "vertex-parametric-breakings",
+      "title": "Classify every finite broken selected trajectory",
+      "group": "The four vertex generators",
+      "needs": [
+        "ordinary-parametric-index"
+      ]
+    },
+    {
+      "id": "native-parametric-boundary-count",
+      "title": "Weighted endpoint equality from the native compactification",
+      "group": "The four vertex generators",
+      "needs": [
+        "ordinary-parametric-native-moduli",
+        "vertex-parametric-breakings",
+        "displayed-arc-caps"
+      ]
+    },
+    {
+      "id": "vertex-parametric-compactification",
+      "title": "Compactify the selected ordinary one-parameter moduli",
+      "group": "The four vertex generators",
+      "needs": [
+        "varying-vertex-data",
+        "compact-family-vertex-confinement",
+        "ordinary-vertex-affine-energy",
+        "trine-first-energy-window",
+        "ordinary-parametric-index",
+        "vertex-parametric-breakings",
+        "ordinary-parametric-native-moduli"
+      ]
+    },
+    {
+      "id": "actual-plane-handle-open-cover",
+      "title": "The enlarged patch and original exterior pieces cover",
+      "group": "Replacing one edge",
+      "needs": [
+        "trace-local-contractible-patch",
+        "trace-four-product-arms"
+      ]
+    },
+    {
+      "id": "actual-plane-handle-exterior-topology",
+      "title": "Actual exterior and overlap product coordinates",
+      "group": "Replacing one edge",
+      "needs": [
+        "actual-plane-handle-open-cover"
+      ]
+    },
+    {
+      "id": "actual-incoming-nonpolar-homology",
+      "title": "Incoming torus homology of the actual nonpolar lift",
+      "group": "Replacing one edge",
+      "needs": [
+        "actual-plane-handle-exterior-topology",
+        "open-cover-homology-comparison",
+        "surface-circle-lift"
       ]
     }
   ]
