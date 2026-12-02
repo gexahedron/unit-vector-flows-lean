@@ -195,6 +195,11 @@
   \emph{Addendum to ``Floer cohomology of Lagrangian intersections and
   pseudo-holomorphic disks.~I''}}.
   Comm. Pure Appl. Math. \textbf{48} (1995), 1299--1302.}
+\expandafter\def\csname paper@RS95\endcsname{%
+  J.~W.~Robbin and D.~A.~Salamon.
+  \href{https://doi.org/10.1112/blms/27.1.1}{%
+  \emph{The spectral flow and the Maslov index}}.
+  Bull. London Math. Soc. \textbf{27} (1995), 1--33.}
 \expandafter\def\csname paper@RS01\endcsname{%
   J.~W.~Robbin and D.~A.~Salamon.
   \href{https://doi.org/10.1016/S0294-1449(00)00066-4}{%
@@ -674,9 +679,17 @@ regular data and Hamiltonian isotopy, with the disc weight transported along the
 All counts used here are finite over the stated coefficient field.
 The two boundary loops of an annulus can be capped in the simply
 connected ambient manifold, so monotonicity on the two Lagrangians
-gives $\omega=\pi\mu$ on annuli. Two ordinary strips with the same
-ends and Fredholm index therefore have the same energy. Compactness
-and regularity make their zero-dimensional count finite.
+gives $\omega=\pi\mu$ on annuli. For two strips $u,v$ for the same $s$-independent Floer data and
+with the same ordered ends, the relative index formula in
+Section~7 of \bothcite[-1.2cm]{RS95} gives
+\[
+ \operatorname{ind}D_u-\operatorname{ind}D_v=\mu([u]-[v]);
+\]
+see \bothcite{Sa99} for the Fredholm and Maslov index conventions.
+Only this difference is needed: the contributions from the common
+asymptotic ends cancel. Thus equal indices imply equal areas and,
+by the energy identity, equal energies. Compactness and regularity
+then make the zero-dimensional count finite.
 For the nondegenerate strip ends, we use the asymptotic estimates
 of Robbin and Salamon \bothcite{RS01}.
 
@@ -745,8 +758,8 @@ point-constrained moduli is compact and zero-dimensional, so the
 sum defining $m_0$ has finite support.
 
 \begin{lemma}[Vanishing end caps]\label{lem:vanishing-end-caps}
-Suppose that a finite-energy strip for smooth data $H_t,J_t$ converges
-uniformly to a constant chord at one end. If a Darboux chart centred at that chord
+Suppose that a finite-energy strip for smooth data $H_t,J_t$, with
+$J_t$ $\omega$-tame, converges uniformly to a constant chord at one end. If a Darboux chart centred at that chord
 carries both boundary Lagrangians to linear subspaces, there is a
 sequence of cuts tending to the end whose radial caps have area
 tending to zero.
@@ -755,7 +768,8 @@ tending to zero.
 \begin{proof}
 Write $v$ for the strip in this chart, with limiting value zero,
 and let $\omega_0$ be the constant symplectic form. Restrict to a
-closed ball contained in the chart. Tameness and compactness
+closed ball contained in the chart. Uniform convergence places the
+entire sufficiently far tail inside this ball. Tameness and compactness
 give $c>0$ such that
 \[
  c|\xi|^2\leq\omega_0(\xi,J_t\xi).
@@ -1971,6 +1985,39 @@ longitude for $i_A$. Both are embeddings, since their domains are
 compact. Rescaling the interval gives the smaller annuli used in
 the smoothing.
 
+\paragraph{Truncation of the cylindrical ends.}
+The product ends can be shortened without moving their sphere
+coordinates. Put $q(z)=\Re(\overline\nu z)$ and choose $Q>5R$.
+For $s\in[0,1]$, define
+\[
+ a_s(q)=q-s\min\{q,0\},\qquad
+ b_s(q)=q-s\max\{q-Q,0\}.
+\]
+The outgoing planar factors coincide for $q\leq0$; write their
+common value as $\Gamma(q)=\Gamma_1(q)$. The ambient maps
+\[
+ C_s(z,y)=\bigl(z+\Gamma(a_s(q(z)))-\Gamma(q(z)),y\bigr)
+\]
+fix the region $q\geq0$. On an outgoing product they replace $q$
+by $a_s(q)$, and at $s=1$ the negative end reaches $q=0$.
+For $q>5R$, the incoming planar factors satisfy
+\[
+ \Gamma_\kappa(q)=\nu\bigl((1+i)q-4Ri(\kappa+1)\bigr).
+\]
+Their derivatives are both $\nu(1+i)$, so
+\[
+ D_s(z,y)=\bigl(z+\nu(1+i)(b_s(q(z))-q(z)),y\bigr)
+\]
+shortens both incoming products. It fixes $q\leq Q$, and for
+$q>Q$ the new coordinate remains in $[Q,q]$ and reaches $Q$ at
+$s=1$. The local and exterior products have the same planar factors,
+so these formulas agree on their overlaps. They also preserve the
+polar products, since they keep $y\in X_e$ fixed. Both families are
+continuous on the ambient product and therefore preserve the closures
+of all invariant pieces. Their restrictions give successive strong
+deformation retractions of $V_e$ onto $V_e\cap\{q\geq0\}$ and then
+onto $V_e\cap\{0\leq q\leq Q\}$.
+
 \paragraph{The compact core.}
 An explicit rectangle in $D$, multiplied by the circle fibre, joins
 the two attaching annuli. Fix $q_0=6R+1$ and write
@@ -2076,11 +2123,47 @@ have image $K$ at $t=1$, and fix every point of $K$ throughout.
 The external torus at $q=q_0+1$ is carried to the torus slice in $K$
 by its product collar.
 
+The relation between this compact union and the complete trace can be
+seen directly in the reduced source. Truncate the cylindrical ends at
+$q=0$ and $q=q_0$, and include the two polar levels as boundary arcs.
+The resulting reduced surface $S$ is an annulus. Indeed, the source
+construction attaches one band between the incoming circle collar and
+the incoming interval collar. Outside the crossing chart the source is
+a product, and there are no other attachments. Equivalently, cutting
+along the joining arc opens the incoming circle into an interval;
+the two complementary parts of the incoming arc lead to the two polar
+boundary arcs. The remaining source is a disk.
+
+The middle line $r=1/2$ of the displayed rectangle is the joining arc:
+there $a(r)=0$, $c(r)=1$, and
+$\tau=(2u-1)q_0$. Its endpoints lie on the two incoming components,
+and its interior has $0<q<q_0$. The entire rectangle avoids the polar
+levels and is an embedded band around this arc. The closure of its complement in $S$
+is therefore a disk. One boundary arc of that disk consists of the
+remaining incoming curves and the two sides of the band. The opposite
+boundary arc is the outgoing curve; the other two arcs are the polar
+sides. Choose a homeomorphism of this disk with $I^2$ carrying these
+four arcs to the top, bottom, left, and right edges, respectively.
+The homotopy
+\[
+ (x,y)\longmapsto\bigl(x,(1-s)y+s\bigr),\qquad 0\leq s\leq1,
+\]
+fixes the top edge and preserves each vertical edge. Extend it by the
+identity on the band. This gives a strong deformation retraction of
+$S$ onto the incoming curves together with the band.
+
+On the nonpolar part, lift this homotopy while keeping the global circle
+coordinate $v$ fixed. The polar sides remain polar throughout, so the
+homotopy descends when the corresponding circle fibres are collapsed.
+It thus retracts the truncated cobordism onto $K$, fixing the complete
+incoming torus and sphere. The preceding contractions of the product ends show that the
+complete cobordism has the same homotopy type, relative to its
+incoming sections.
+
 Orient the torus collar and extend this orientation
 over the handle. Choose the orientation of the sphere collar so
 that its attaching map reverses the induced boundary orientation.
-These choices orient $V_e$. Restoring the outgoing collar does not
-change the homotopy type relative to $T\times\{0\}$.
+These choices orient $V_e$.
 The handle coordinate $t$ extends over $\widetilde D$ by zero on
 the torus collar and by one on the sphere collar. The open sets
 \[
@@ -2750,12 +2833,28 @@ They preserve $J_{\mathrm{st}}$, so
  J_+\,d\Phi_+=d\Phi_+\,J_{\mathrm{st}}
 \]
 defines a smooth compatible structure on the image of $\Phi_+$.
-Use $P_*J_+$ near $C_-$. Since the two circles are compact and
-disjoint, these prescriptions extend to a global compatible $J$.
-For example, extend the associated positive metrics by a partition
-of unity and apply polar decomposition with respect to $\omega$;
-this retains each prescribed compatible structure where its metric
-is unchanged \bothcite{MS17}, Chapter~4.
+Use $P_*J_+$ near $C_-$. These prescriptions extend by a
+scalar cutoff in the compatible Cayley chart. To describe the
+construction, let $J_{\mathrm{rd}}$ be the round product structure
+and let $J_{\mathrm{loc}}$ denote the prescribed structure on the
+union of two disjoint model neighbourhoods. Put
+\[
+ A=-(1+J_{\mathrm{rd}}J_{\mathrm{loc}})
+       (1-J_{\mathrm{rd}}J_{\mathrm{loc}})^{-1}.
+\]
+For $g_{\mathrm{rd}}=\omega(\,\cdot\,,J_{\mathrm{rd}}\,\cdot\,)$,
+$A$ is self-adjoint, anticommutes with $J_{\mathrm{rd}}$, and has
+operator norm less than one. Conversely these conditions describe
+the compatible Cayley chart; see \bothcite{MS17}, Section~2.5.
+Choose a smooth function $\zeta$ with $0\leq\zeta\leq1$, equal to one
+on smaller model neighbourhoods, whose support lies inside the
+prescribed region. Then
+\begin{equation}\label{eq:cayley-cutoff}
+ J_\zeta=J_{\mathrm{rd}}(1+\zeta A)(1-\zeta A)^{-1}
+\end{equation}
+is smooth and compatible. It equals $J_{\mathrm{loc}}$ where
+$\zeta=1$ and extends by $J_{\mathrm{rd}}$ outside the support of $\zeta$.
+The bound $\|\zeta A\|<1$ ensures that the displayed inverse exists.
 
 Choose a $\rho$-invariant open neighbourhood $U_+$ of $C_+$
 contained in the region where the prescribed complex structure,
@@ -3011,10 +3110,21 @@ $\rho$-invariant tubes $V_+,V_-$ such that
 Here the full coordinate, Hamiltonian and boundary-pair formulas hold
 on $U_\pm$. Set $K=\overline{V_+}\cup\overline{V_-}$. Choose a
 compatible anti-invariant extension $J_{\partial}$ of the local
-structures. Such an extension is obtained by extending the associated
-metric, averaging it with its pullback by $\rho$, and applying the
-polar construction of a compatible structure. Since the local metric
-is already invariant, this retains the prescribed structures on $K$.
+structures by \eqref{eq:cayley-cutoff}. Indeed, choose a scalar cutoff
+$f$, with $0\leq f\leq1$, equal to one on $K$, with support in $U_+\cup U_-$, and take
+\[
+ \zeta=\tfrac12(f+f\circ\rho).
+\]
+The invariance of $K$ and $U_+\cup U_-$ gives $\zeta=1$ on $K$,
+$\zeta\circ\rho=\zeta$, and the same support condition. The round product
+structure is anti-invariant: on each sphere the antipode preserves
+the round metric and reverses the area form, so it anticommutes with
+the complex structure determined by them. Both endpoint structures in
+\eqref{eq:cayley-cutoff} are therefore anti-invariant wherever
+$\zeta\ne0$. Simultaneous negation of its two endpoints leaves the
+Cayley coordinate $A$ unchanged and negates $J_\zeta$. Naturality of
+the formula under $d\rho$ now gives
+$J_\zeta(\rho p)d\rho_p=-d\rho_pJ_\zeta(p)$ everywhere. Set $J_{\partial}=J_\zeta$.
 Let $\mathcal J_K^\rho$ be the space of smooth compatible families
 $J=(J_t)_{0\leq t\leq1}$ that agree with the local structures on $K$,
 satisfy $J_0=J_1=J_{\partial}$, and obey
@@ -3094,33 +3204,46 @@ $H_{\varepsilon_n}$.
 Intersecting these residual subsets, choose one family $J_t$ that is
 regular for every $H_{\varepsilon_n}$. The cutoff is fixed, so
 $H_{\varepsilon_n}=\varepsilon_nH_1$.
-For an arbitrary finite-energy strip from $x$ to $y$, integration of
-the strip equation on finite rectangles gives
+For a finite-energy strip from $x$ to $y$, put
 \[
- E(u)=\lim_{a\to-\infty,\ b\to+\infty\atop c\downarrow0,\ d\uparrow1}
-       \int_{[a,b]\times[c,d]}u^*\omega
-       +\int_0^1\bigl(H_t(x(t))-H_t(y(t))\bigr)\,dt.
+ E_{a,b}(u)=\int_{[a,b]\times[0,1]}
+                 \omega(u_s,J_tu_s)\,ds\,dt.
 \]
-Indeed, the energy integrals converge by finite energy, and the two
-Hamiltonian edge integrals converge by uniform convergence of the
-compactified map to its end chords. No rate of convergence is needed
-for this identity. The endpoint correction cancels when comparing
-two strips with the same ends. At each of the four constant chords,
-the local coordinates carry the two boundary Lagrangians to linear
-planes. Apply \Cref{lem:vanishing-end-caps} at both ends and cap along
-the resulting cuts. In a convex chart ball a compactified tail
-$w(r,t)$ has $w(0,t)=0$ and $w(1,t)=v_k(t)$. The homotopy
+With our convention $\iota_{X_H}\omega=-dH$, the strip equation gives
+\[
+ E_{a,b}(u)=\int_{[a,b]\times[0,1]}u^*\omega
+   +\int_0^1\bigl(H_t(u(a,t))-H_t(u(b,t))\bigr)\,dt.
+\]
+To obtain this identity, first integrate over
+$[a,b]\times[c,d]$ with $0<c<d<1$, and then let $c\downarrow0$
+and $d\uparrow1$. Smoothness up to the boundary makes the area
+density continuous on each compact window, so this limit requires
+no extension across the Lagrangians. Finite energy and uniform
+convergence to the end chords now give
+\[
+ \lim_{a\to-\infty,\ b\to+\infty}
+       \int_{[a,b]\times[0,1]}u^*\omega
+ =E(u)-\int_0^1\bigl(H_t(x(t))-H_t(y(t))\bigr)\,dt.
+\]
+The endpoint correction cancels when comparing two strips with the
+same ends.
+
+At each of the four constant chords, the local coordinates carry
+the two boundary Lagrangians to linear planes. Apply
+\Cref{lem:vanishing-end-caps} at both ends and attach the resulting
+radial caps. In a convex chart ball a compactified tail $w(r,t)$
+has $w(0,t)=0$ and $w(1,t)=v_k(t)$. The homotopy
 \[
  (1-\tau)w(r,t)+\tau r v_k(t),\qquad 0\leq\tau\leq1,
 \]
-fixes the cut and constant end and preserves both labelled boundary
-planes. Thus the capped strips represent the original relative
-strip class. The two end caps enter with opposite orientations,
-and both cap areas tend to zero. For each fixed pair of longitudinal
-cuts, smoothness on the compact strip lets the transverse cutoffs tend
-to $0$ and $1$. A diagonal choice identifies the limit of these
-full-width areas with the improper area above. It therefore agrees
-with the relative area evaluation.
+fixes the cut and constant end and preserves both boundary planes.
+Thus every capped strip represents the original relative strip
+class. The two caps enter with opposite orientations, so the area
+of a capped strip is its full-window area plus the negative-end
+cap area minus the positive-end cap area. Both cap areas tend to
+zero. The displayed full-window limit therefore equals the
+symplectic area of the relative strip class.
+
 Annulus monotonicity shows that every index-one strip
 $M_\pm\to m_\pm$ has energy $\delta_n=2\varepsilon_n$.
 The uniform threshold in \Cref{lem:uniform-strip-confinement}, applied
@@ -3752,6 +3875,7 @@ length may depend on the graph.
 \bibitem[MS17]{MS17}\paperreference{MS17}
 \bibitem[Oh93]{Oh93}\paperreference{Oh93}
 \bibitem[Oh95]{Oh95}\paperreference{Oh95}
+\bibitem[RS95]{RS95}\paperreference{RS95}
 \bibitem[RS01]{RS01}\paperreference{RS01}
 \bibitem[Sa99]{Sa99}\paperreference{Sa99}
 \bibitem[Th14]{Th14}\paperreference{Th14}

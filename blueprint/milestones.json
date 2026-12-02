@@ -3584,7 +3584,7 @@
       "title": "Integrated energy at the strip ends",
       "group": "Native charts and integer index",
       "status": "open",
-      "summary": "Prove the integrated energy identity including the chord end terms at the punctures.",
+      "summary": "For the selected polygon perturbations in every arity, integrate the energy identity including the Hamiltonian terms at all punctures.",
       "needs": [
         "signed-classes"
       ],
@@ -3602,7 +3602,7 @@
       "title": "Area of the capped representative",
       "group": "Native charts and integer index",
       "status": "open",
-      "summary": "Identify the area integral of the capped map with the selected area of its normalized integral class.",
+      "summary": "For the selected polygon perturbations in every arity, identify the area integral of the capped map with the selected area of its normalized integral class.",
       "needs": [
         "signed-classes"
       ],
@@ -4437,19 +4437,20 @@
         "same-circle-relative-index",
         "four-chords",
         "balanced-arc-energy",
-        "mixed-energy"
+        "trine-periods"
       ],
       "files": [
         "JainFirst/Pairwise/TrineNativeEnergyIdentity.lean",
         "JainFirst/StripCompactnessMonotonePeriods.lean",
-        "JainFirst/StripPrismEnergy.lean"
+        "JainFirst/StripPrismEnergy.lean",
+        "JainFirst/Pairwise/StripNativeAreaClass.lean"
       ],
       "done": [
-        "The reference energy and Hamiltonian corrections are explicit. The radial cap areas at the constant ends tend to zero along exhausting cuts."
+        "The reference energy and Hamiltonian correction equal 2ε. The generic theorem computes area on the actual labelled strip class."
       ],
       "partial": [],
       "todo": [
-        "Identify the area and the integer index difference on the common relative class."
+        "Apply the area theorem in the trine charts and the integer index comparison to a strip and a displayed arc. Annulus monotonicity on the closed difference then gives their energy equality."
       ],
       "paper": "s3",
       "paperLabel": "§3"
@@ -4466,6 +4467,24 @@
       "files": [
         "JainFirst/StripCompactnessHamiltonianEnds.lean",
         "JainFirst/Pairwise/TrineNativeEnergyIdentity.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "full-window-area",
+      "title": "The Hamiltonian identity on full-width windows",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "The pulled-back area density is continuous on every compact strip window. Integrate across the whole transverse interval at fixed longitudinal cuts, then send the cuts to the chord ends using finite energy and uniform convergence.",
+      "needs": [
+        "strip-area-limit"
+      ],
+      "files": [
+        "JainFirst/Pairwise/StripFullWindowArea.lean"
       ],
       "done": [],
       "partial": [],
@@ -4546,6 +4565,82 @@
       "paperLabel": "§3"
     },
     {
+      "id": "native-labelled-square",
+      "title": "The compactification represents the native strip class",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "The extended-real and native compactifications give the same integral class. The bijection between the two label index sets preserves each of the two boundary conditions.",
+      "needs": [
+        "signed-classes"
+      ],
+      "files": [
+        "JainFirst/Pairwise/StripNativeLabelledClass.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "native-capped-windows",
+      "title": "Join the smooth caps to the actual strip windows",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "At constant ends in centred symplectic charts with linear boundary labels, the caps and strip use the same smooth transverse parameter. A homotopy fixing the attaching edges identifies each joined square with the native compactified class.",
+      "needs": [
+        "native-labelled-square",
+        "vanishing-end-caps"
+      ],
+      "files": [
+        "JainFirst/Pairwise/StripNativeCappedClass.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "native-class-area",
+      "title": "Symplectic area of the native labelled strip class",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "For a closed nondegenerate form, smooth embedded isotropic labels and centred straightening charts at both constant ends, evaluation on the actual class equals the energy minus the difference of the chord Hamiltonian integrals.",
+      "needs": [
+        "native-capped-windows",
+        "full-window-area"
+      ],
+      "files": [
+        "JainFirst/Pairwise/StripNativeAreaClass.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "trine-end-charts",
+      "title": "The trine labels and their centred endpoint charts",
+      "group": "Ordinary strips and minimal discs",
+      "status": "open",
+      "summary": "Give both labels their smooth embedded manifold structures, check that the form vanishes there, and realize centred partial diffeomorphisms carrying both labels to linear subspaces and preserving the two-form at each constant chord.",
+      "needs": [
+        "circle-tubes",
+        "four-chords"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineGlobalEmbeddings.lean",
+        "JainFirst/Pairwise/StripNativeAreaClass.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
       "id": "trine-chord-correction",
       "title": "Hamiltonian correction for the four trine chords",
       "group": "Ordinary strips and minimal discs",
@@ -4569,24 +4664,24 @@
       "title": "Identify the area of the same-ended relative class",
       "group": "Ordinary strips and minimal discs",
       "status": "partial",
-      "summary": "Attach the small end caps to an exhausting strip rectangle with the induced orientations. The paper gives a boundary-preserving homotopy from each compactified tail to its radial cap and a diagonal exhaustion by full-width rectangles.",
+      "summary": "For the actual trine strip with fixed same-circle ends, evaluate its labelled class by the energy and the explicit chord Hamiltonians.",
       "needs": [
         "trine-chord-correction",
-        "signed-classes",
-        "capped-area-identity",
-        "vanishing-end-caps"
+        "native-class-area",
+        "trine-end-charts"
       ],
       "files": [
         "JainFirst/StripPrismEnergy.lean",
         "JainFirst/Pairwise/TrineNativeEnergyIdentity.lean",
-        "JainFirst/Pairwise/StripEndSmallCaps.lean"
+        "JainFirst/Pairwise/StripEndSmallCaps.lean",
+        "JainFirst/Pairwise/StripNativeAreaClass.lean"
       ],
       "done": [
-        "The exhausting cuts and vanishing end-cap integrals are checked for constant ends in the specified charts."
+        "The labelled area identity is proved under the endpoint chart hypotheses, and the downward chord correction equals 2ε."
       ],
       "partial": [],
       "todo": [
-        "Realize the relative chain homotopy, including the attaching parametrizations, and identify the resulting area with evaluation on the actual labelled class."
+        "Instantiate the smooth labels, their vanishing forms and the centred Darboux charts for the trine pair."
       ],
       "paper": "s3",
       "paperLabel": "§3"
@@ -4595,17 +4690,75 @@
       "id": "same-circle-relative-index",
       "title": "Integer index difference for the glued strip class",
       "group": "Ordinary strips and minimal discs",
-      "status": "open",
-      "summary": "Identify the difference of the actual mixed-strip Fredholm indices with the Maslov number of the same labelled class. Equal index one then gives zero Maslov difference.",
+      "status": "partial",
+      "summary": "For two native strips of the same datum with the same ordered ends, identify the Fredholm index difference with the Maslov number of the difference of their labelled classes.",
       "needs": [
-        "mixed-index",
-        "polygon-index",
-        "cap-degree",
-        "signed-classes"
+        "matched-boundary-frames",
+        "closed-maslov-restrictions",
+        "native-labelled-square"
       ],
       "files": [
         "JainFirst/Unconditional/Polygon/Index/Node.lean",
-        "JainFirst/Pairwise/TrineNativeEnergyIdentity.lean"
+        "JainFirst/Pairwise/TrineNativeEnergyIdentity.lean",
+        "JainFirst/Native/StripAnalysis/StripRelativeFrameMaslov.lean",
+        "JainFirst/Native/StripAnalysis/StripDeterminantPhaseIndex.lean",
+        "JainFirst/ClosedLabelledMaslovComparison.lean"
+      ],
+      "done": [
+        "The weighted strip operator has an integer phase formula. The frame-loop winding formula and the comparison of closed labelled evaluations are proved."
+      ],
+      "partial": [],
+      "todo": [
+        "Choose coherent end frames or include their orthogonal corrections. Identify the actual linearizations with the weighted operators and the capped tangent determinant loop with the relative frame loop on the class."
+      ],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "closed-maslov-restrictions",
+      "title": "Compare Maslov evaluations on closed labelled differences",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "When the ambient integral H₁ vanishes, the ordinary relative classes of each boundary label determine any additive evaluation on the kernel of the end-chain map. Two extensions that agree there give the same difference on same-ended classes.",
+      "needs": [
+        "signed-classes"
+      ],
+      "files": [
+        "JainFirst/ClosedLabelledMaslovComparison.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "frame-loop-winding",
+      "title": "Maslov number of a closed unitary frame loop",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "The totally real loop obtained by applying a closed unitary frame to the real plane has integer Maslov index twice the winding of the frame determinant.",
+      "needs": [],
+      "files": [
+        "JainFirst/Native/StripAnalysis/StripRelativeFrameMaslov.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "matched-boundary-frames",
+      "title": "The loop of two frames matched at their endpoints",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "Two continuous unitary frames with equal frames at both ends give a closed relative frame. The difference of their determinant angles computes its integer Maslov index.",
+      "needs": [
+        "frame-loop-winding"
+      ],
+      "files": [
+        "JainFirst/Native/StripAnalysis/StripRelativeFrameMaslov.lean"
       ],
       "done": [],
       "partial": [],
@@ -4650,20 +4803,22 @@
         "free-reversal-points",
         "arc-regularity",
         "fixed-vertex-family",
-        "paired-perturbation-window"
+        "paired-perturbation-window",
+        "global-trine-antipodal-structure"
       ],
       "files": [
         "JainFirst/Pairwise/StripComparisonRegularPoints.lean",
         "JainFirst/Pairwise/TrineGlobalAntipodal.lean",
         "JainFirst/Pairwise/TrineGlobalData.lean",
-        "JainFirst/Native/StripPerturbationWindow.lean"
+        "JainFirst/Native/StripPerturbationWindow.lean",
+        "JainFirst/Pairwise/TrineAntiInvariantExtension.lean"
       ],
       "done": [
-        "The model antipode, Euclidean partner criterion and a native paired perturbation window with endpoint exclusions are proved."
+        "The global anti-invariant structure equals the models on the required closed neighbourhood. The native paired perturbation window with endpoint exclusions is available."
       ],
       "partial": [],
       "todo": [
-        "Obtain the manifold comparison and unique continuation at suitable points. Apply relative Sard–Smale to the anti-invariant family fixed on both model neighbourhoods."
+        "Construct the perturbation family fixed on that neighbourhood, establish the manifold two-strip comparison and unique continuation, and apply relative Sard–Smale at all chosen scales."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -6298,6 +6453,61 @@
       "paperLabel": "§5"
     },
     {
+      "id": "invariant-cayley-cutoff",
+      "title": "Extend a compatible structure by an invariant scalar cutoff",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "Average a smooth scalar cutoff with its pullback by the involution. Multiplying the local Cayley coordinate by this cutoff stays inside the compatible chart and preserves anti-invariance.",
+      "needs": [],
+      "files": [
+        "JainFirst/Native/CayleyAntiExtension.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "round-antipodal-structure",
+      "title": "The antipode on the round sphere product",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "The sphere antipode reverses the area form, preserves the round metric and anticommutes with the round complex structure, including at infinity. These identities pass to the product.",
+      "needs": [],
+      "files": [
+        "JainFirst/Native/SphereAntipodalGeometry.lean",
+        "JainFirst/Native/SphereStructureMetric.lean",
+        "JainFirst/Native/SphereProductAntipodalStructure.lean",
+        "JainFirst/Pairwise/TrineAntipodalGeometry.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "global-trine-antipodal-structure",
+      "title": "A global anti-invariant structure for the trine pair",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "The global compatible structure equals the prescribed models on a closed invariant neighbourhood containing both circles in its interior, and equals the round product outside the larger model region.",
+      "needs": [
+        "native-antipodal-data",
+        "invariant-cayley-cutoff",
+        "round-antipodal-structure"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineAntiInvariantExtension.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
       "id": "native-reversal-equation",
       "title": "Construct the reversed Hamiltonian strip",
       "group": "The four vertex generators",
@@ -6325,6 +6535,27 @@
       ],
       "files": [
         "JainFirst/Native/StripReversalTopology.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "native-trine-reversal",
+      "title": "Reversal for the constructed trine datum",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "The actual antipode preserves the trine and equator labels. The global structure and odd Hamiltonian give native strip reversal at each Hamiltonian scale and exchange the ends on the translation quotients.",
+      "needs": [
+        "global-trine-antipodal-structure",
+        "native-reversal-quotient"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineAntipodalGeometry.lean",
+        "JainFirst/Pairwise/TrineAntiInvariantData.lean",
+        "JainFirst/Pairwise/TrineAntiInvariantLocalCounts.lean"
       ],
       "done": [],
       "partial": [],
@@ -7049,6 +7280,25 @@
       "paperLabel": "§5"
     },
     {
+      "id": "antipodal-filtered-count",
+      "title": "Both filtered counts for the global anti-invariant datum",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "For fixed C ≥ 2, one threshold works for both clean circles. Each downward fibre in E ≤ Cε has two isolated orbits, with Laurent first jet (0,w) for every winding reference, where w is the actual unit arc weight.",
+      "needs": [
+        "global-trine-antipodal-structure",
+        "native-filtered-first-jet"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineAntiInvariantLocalCounts.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
       "id": "local-strip-lift",
       "title": "Lift a model-contained strip with its boundary conditions",
       "group": "The four vertex generators",
@@ -7153,16 +7403,18 @@
       "needs": [
         "local-arcs",
         "filtered-winding-count",
-        "native-filtered-first-jet"
+        "native-filtered-first-jet",
+        "antipodal-filtered-count"
       ],
       "files": [
         "JainFirst/Pairwise/TrineWindingDeformation.lean",
         "JainFirst/Pairwise/TrineLowEnergyMarks.lean",
         "JainFirst/Pairwise/TrineLowEnergyWeights.lean",
-        "JainFirst/Pairwise/NativeWindingLocalCounts.lean"
+        "JainFirst/Pairwise/NativeWindingLocalCounts.lean",
+        "JainFirst/Pairwise/TrineAntiInvariantLocalCounts.lean"
       ],
       "done": [
-        "The two native filtered odd entries are units for every global winding-reference family, with one common threshold for the two circles."
+        "On the global anti-invariant trine datum the two native filtered downward entries are units for every winding reference, with a common threshold for the two circles."
       ],
       "partial": [],
       "todo": [
@@ -7202,7 +7454,8 @@
         "reference-gauge",
         "trine-antipodal",
         "varying-vertex-data",
-        "native-reversal-quotient"
+        "native-reversal-quotient",
+        "native-trine-reversal"
       ],
       "files": [
         "JainFirst/Pairwise/NativeTrineSymmetry.lean",
@@ -7210,14 +7463,16 @@
         "JainFirst/Pairwise/NativeCoefficientGauge.lean",
         "JainFirst/Pairwise/StripComparisonRegularPoints.lean",
         "JainFirst/Native/StripReversalTopology.lean",
-        "JainFirst/Native/StripReversalOddHamiltonian.lean"
+        "JainFirst/Native/StripReversalOddHamiltonian.lean",
+        "JainFirst/Pairwise/TrineAntiInvariantData.lean",
+        "JainFirst/Pairwise/TrineAntiInvariantLocalCounts.lean"
       ],
       "done": [
-        "The equation, energy and translation-quotient homeomorphism are constructed for symmetric strip data. The trine character and cap gauge are also available."
+        "The constructed trine datum has a reversal at every Hamiltonian scale. It exchanges strip quotients and preserves energy. The trine character and cap gauge are also available."
       ],
       "partial": [],
       "todo": [
-        "Apply the constructor to the global trine datum and identify the Fredholm index, regularity and geometric coefficient transport on the regular fibres."
+        "Identify Fredholm indices, regularity and geometric coefficient transport on the full regular fibres."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -7650,7 +7905,8 @@
         "trace",
         "embedded-surgery-core",
         "embedded-core-homology",
-        "collared-relative-h2"
+        "collared-relative-h2",
+        "polar-core-descent"
       ],
       "files": [
         "JainFirst/Pairwise/NativeTraceCoreEmbedding.lean",
@@ -7658,14 +7914,15 @@
         "JainFirst/Pairwise/NativeSurgeryRelativeHomology.lean",
         "JainFirst/Pairwise/NativeTraceCollaredEmbedding.lean",
         "JainFirst/Pairwise/NativeTraceCollaredDeformation.lean",
-        "JainFirst/Pairwise/NativeTraceCollaredHomology.lean"
+        "JainFirst/Pairwise/NativeTraceCollaredHomology.lean",
+        "JainFirst/Pairwise/NativeIncomingTraceRetraction.lean"
       ],
       "done": [
-        "The incoming finite collared image embeds, strongly deformation retracts onto the actual core and has the required relative H₂ surjection from the external torus."
+        "The full closed lifted cut retracts to its finite slab. Independently, the finite incoming collared image retracts to the embedded core and has the relative H₂ surjection from the external torus."
       ],
       "partial": [],
       "todo": [
-        "Attach the global outgoing and exterior pieces and compare the completed smooth cobordism with the finite collared image relative to the torus."
+        "Complete the smooth exterior and polar assembly, and realize the reduced-source retraction on the slab relative to its incoming sections."
       ],
       "paper": "s4",
       "paperLabel": "§4"
@@ -7745,6 +8002,108 @@
       ],
       "files": [
         "JainFirst/Pairwise/NativeTraceCollaredDeformation.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "outgoing-closed-contraction",
+      "title": "Contract the outgoing end of the closed lifted trace",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "The outgoing planar factors coincide for q ≤ 0. Contract q to max(q,0) while fixing the sphere pair. The homotopy preserves each reduced cut and extends to its closure, fixing q ≥ 0.",
+      "needs": [
+        "completed-local-trace",
+        "embedded-trace-lift"
+      ],
+      "files": [
+        "JainFirst/Pairwise/OutgoingTraceDeformation.lean",
+        "JainFirst/Pairwise/NativeOutgoingTraceRetraction.lean",
+        "JainFirst/Pairwise/NativeOutgoingTraceClosure.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "incoming-closed-contraction",
+      "title": "Contract both incoming ends of the closed lifted trace",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "For Q > 5R the incoming planar factors have the same derivative. Contract q to min(q,Q) with the sphere pair fixed. The homotopy preserves the closed incoming cut and fixes q ≤ Q.",
+      "needs": [
+        "completed-local-trace",
+        "embedded-trace-lift"
+      ],
+      "files": [
+        "JainFirst/Pairwise/IncomingTraceDeformation.lean",
+        "JainFirst/Pairwise/NativeIncomingTraceRetraction.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "closed-trace-slab",
+      "title": "The full closed cut and its finite slab",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "Composing the two contractions gives a homotopy equivalence of the closed lifted cut with its actual subset 0 ≤ q ≤ Q. The inverse map is the ambient inclusion.",
+      "needs": [
+        "outgoing-closed-contraction",
+        "incoming-closed-contraction"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeOutgoingTraceClosure.lean",
+        "JainFirst/Pairwise/NativeIncomingTraceRetraction.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "reduced-band-complement",
+      "title": "Cut the reduced annulus along the joining band",
+      "group": "Replacing one edge",
+      "status": "open",
+      "summary": "Identify the single joining band in the actual truncated reduced source. Show its complement is a disk with the incoming arcs and band sides on one edge and the two polar arcs on the adjacent sides.",
+      "needs": [
+        "closed-trace-slab",
+        "lifted-handle-rectangle",
+        "trace"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTraceCoreEmbedding.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "polar-core-descent",
+      "title": "Descend the disk retraction through the polar fibres",
+      "group": "Replacing one edge",
+      "status": "open",
+      "summary": "Contract the complementary disk onto its incoming edge, fixing the joining band and preserving each polar side. Lift with fixed circle coordinate and descend across the collapsed polar fibres to the embedded core.",
+      "needs": [
+        "reduced-band-complement",
+        "polar-overlap",
+        "embedded-surgery-core"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativePolarOverlap.lean",
+        "JainFirst/Pairwise/NativeTraceCoreEmbedding.lean"
       ],
       "done": [],
       "partial": [],

@@ -779,3 +779,79 @@ example : JainFirst.Pairwise.WitnessConstruction .increasing → JainFirst.JainF
 /-- info: 'JainFirst.Pairwise.GraphTrace.nativeTraceCollaredCharacters_ext' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Pairwise.GraphTrace.nativeTraceCollaredCharacters_ext
+
+/-- info: 'JainFirst.Floer.Strip.compactStripClass_eq_nativeClass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.Strip.compactStripClass_eq_nativeClass
+
+/-- info: 'JainFirst.Floer.Strip.exists_capped_representatives' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.Strip.exists_capped_representatives
+
+/-- info: 'JainFirst.Floer.Strip.integral_density_eq_area_add_hamiltonian_full_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.Strip.integral_density_eq_area_add_hamiltonian_full_window
+
+/-- info: 'JainFirst.Floer.Strip.tendsto_integral_symplecticArea_full_windows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.Strip.tendsto_integral_symplecticArea_full_windows
+
+/-- info: 'JainFirst.Floer.Strip.areaEvaluation_nativeClass_eq_energy_sub_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.Strip.areaEvaluation_nativeClass_eq_energy_sub_hamiltonian
+
+/-- info: 'JainFirst.StripCompactness.labelledHom_sub_eq_of_same_boundary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.StripCompactness.labelledHom_sub_eq_of_same_boundary
+
+/-- info: 'JainFirst.Native.StripAnalysis.maslovIndex_unitaryFrameMaslovLoop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Native.StripAnalysis.maslovIndex_unitaryFrameMaslovLoop
+
+/-- info: 'JainFirst.Native.StripAnalysis.maslovIndex_stripRelativeFrameMaslovLoop_of_phase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Native.StripAnalysis.maslovIndex_stripRelativeFrameMaslovLoop_of_phase
+
+/-- info: 'JainFirst.Floer.exists_compatible_anti_extension' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.exists_compatible_anti_extension
+
+/-- info: 'JainFirst.Floer.sphereAntipode_antiForm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.sphereAntipode_antiForm
+
+/-- info: 'JainFirst.Floer.triangleProductStructure_antipode' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.triangleProductStructure_antipode
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.exists_antipodalStructure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.exists_antipodalStructure
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.antipodalData_reversal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.antipodalData_reversal
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.scaledAntipodalData_reversal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.scaledAntipodalData_reversal
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.exists_antipodal_native_firstJet_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.exists_antipodal_native_firstJet_count
+
+/-- info: 'JainFirst.Pairwise.GraphTrace.closedOutgoingCircleTraceDeformation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.GraphTrace.closedOutgoingCircleTraceDeformation
+
+/-- info: 'JainFirst.Pairwise.GraphTrace.closedIncomingCircleTraceDeformation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.GraphTrace.closedIncomingCircleTraceDeformation
+
+/-- info: 'JainFirst.Pairwise.GraphTrace.closedTrimmedCircleTraceEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.GraphTrace.closedTrimmedCircleTraceEquiv
+
+/-- info: 'JainFirst.Pairwise.GraphTrace.closedTrimmedCircleTraceEquiv_invFun_val' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.GraphTrace.closedTrimmedCircleTraceEquiv_invFun_val

@@ -956,7 +956,7 @@
         "same-circle-relative-index",
         "four-chords",
         "balanced-arc-energy",
-        "mixed-energy"
+        "trine-periods"
       ]
     },
     {
@@ -965,6 +965,14 @@
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "signed-classes"
+      ]
+    },
+    {
+      "id": "full-window-area",
+      "title": "The Hamiltonian identity on full-width windows",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "strip-area-limit"
       ]
     },
     {
@@ -999,6 +1007,41 @@
       ]
     },
     {
+      "id": "native-labelled-square",
+      "title": "The compactification represents the native strip class",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "signed-classes"
+      ]
+    },
+    {
+      "id": "native-capped-windows",
+      "title": "Join the smooth caps to the actual strip windows",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "native-labelled-square",
+        "vanishing-end-caps"
+      ]
+    },
+    {
+      "id": "native-class-area",
+      "title": "Symplectic area of the native labelled strip class",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "native-capped-windows",
+        "full-window-area"
+      ]
+    },
+    {
+      "id": "trine-end-charts",
+      "title": "The trine labels and their centred endpoint charts",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "circle-tubes",
+        "four-chords"
+      ]
+    },
+    {
       "id": "trine-chord-correction",
       "title": "Hamiltonian correction for the four trine chords",
       "group": "Ordinary strips and minimal discs",
@@ -1013,9 +1056,8 @@
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "trine-chord-correction",
-        "signed-classes",
-        "capped-area-identity",
-        "vanishing-end-caps"
+        "native-class-area",
+        "trine-end-charts"
       ]
     },
     {
@@ -1023,10 +1065,31 @@
       "title": "Integer index difference for the glued strip class",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "mixed-index",
-        "polygon-index",
-        "cap-degree",
+        "matched-boundary-frames",
+        "closed-maslov-restrictions",
+        "native-labelled-square"
+      ]
+    },
+    {
+      "id": "closed-maslov-restrictions",
+      "title": "Compare Maslov evaluations on closed labelled differences",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
         "signed-classes"
+      ]
+    },
+    {
+      "id": "frame-loop-winding",
+      "title": "Maslov number of a closed unitary frame loop",
+      "group": "Ordinary strips and minimal discs",
+      "needs": []
+    },
+    {
+      "id": "matched-boundary-frames",
+      "title": "The loop of two frames matched at their endpoints",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "frame-loop-winding"
       ]
     },
     {
@@ -1049,7 +1112,8 @@
         "free-reversal-points",
         "arc-regularity",
         "fixed-vertex-family",
-        "paired-perturbation-window"
+        "paired-perturbation-window",
+        "global-trine-antipodal-structure"
       ]
     },
     {
@@ -1754,6 +1818,28 @@
       ]
     },
     {
+      "id": "invariant-cayley-cutoff",
+      "title": "Extend a compatible structure by an invariant scalar cutoff",
+      "group": "The four vertex generators",
+      "needs": []
+    },
+    {
+      "id": "round-antipodal-structure",
+      "title": "The antipode on the round sphere product",
+      "group": "The four vertex generators",
+      "needs": []
+    },
+    {
+      "id": "global-trine-antipodal-structure",
+      "title": "A global anti-invariant structure for the trine pair",
+      "group": "The four vertex generators",
+      "needs": [
+        "native-antipodal-data",
+        "invariant-cayley-cutoff",
+        "round-antipodal-structure"
+      ]
+    },
+    {
       "id": "native-reversal-equation",
       "title": "Construct the reversed Hamiltonian strip",
       "group": "The four vertex generators",
@@ -1765,6 +1851,15 @@
       "group": "The four vertex generators",
       "needs": [
         "native-reversal-equation"
+      ]
+    },
+    {
+      "id": "native-trine-reversal",
+      "title": "Reversal for the constructed trine datum",
+      "group": "The four vertex generators",
+      "needs": [
+        "global-trine-antipodal-structure",
+        "native-reversal-quotient"
       ]
     },
     {
@@ -2082,6 +2177,15 @@
       ]
     },
     {
+      "id": "antipodal-filtered-count",
+      "title": "Both filtered counts for the global anti-invariant datum",
+      "group": "The four vertex generators",
+      "needs": [
+        "global-trine-antipodal-structure",
+        "native-filtered-first-jet"
+      ]
+    },
+    {
       "id": "local-strip-lift",
       "title": "Lift a model-contained strip with its boundary conditions",
       "group": "The four vertex generators",
@@ -2128,7 +2232,8 @@
       "needs": [
         "local-arcs",
         "filtered-winding-count",
-        "native-filtered-first-jet"
+        "native-filtered-first-jet",
+        "antipodal-filtered-count"
       ]
     },
     {
@@ -2150,7 +2255,8 @@
         "reference-gauge",
         "trine-antipodal",
         "varying-vertex-data",
-        "native-reversal-quotient"
+        "native-reversal-quotient",
+        "native-trine-reversal"
       ]
     },
     {
@@ -2347,7 +2453,8 @@
         "trace",
         "embedded-surgery-core",
         "embedded-core-homology",
-        "collared-relative-h2"
+        "collared-relative-h2",
+        "polar-core-descent"
       ]
     },
     {
@@ -2385,6 +2492,53 @@
       "group": "Replacing one edge",
       "needs": [
         "embedded-incoming-collars"
+      ]
+    },
+    {
+      "id": "outgoing-closed-contraction",
+      "title": "Contract the outgoing end of the closed lifted trace",
+      "group": "Replacing one edge",
+      "needs": [
+        "completed-local-trace",
+        "embedded-trace-lift"
+      ]
+    },
+    {
+      "id": "incoming-closed-contraction",
+      "title": "Contract both incoming ends of the closed lifted trace",
+      "group": "Replacing one edge",
+      "needs": [
+        "completed-local-trace",
+        "embedded-trace-lift"
+      ]
+    },
+    {
+      "id": "closed-trace-slab",
+      "title": "The full closed cut and its finite slab",
+      "group": "Replacing one edge",
+      "needs": [
+        "outgoing-closed-contraction",
+        "incoming-closed-contraction"
+      ]
+    },
+    {
+      "id": "reduced-band-complement",
+      "title": "Cut the reduced annulus along the joining band",
+      "group": "Replacing one edge",
+      "needs": [
+        "closed-trace-slab",
+        "lifted-handle-rectangle",
+        "trace"
+      ]
+    },
+    {
+      "id": "polar-core-descent",
+      "title": "Descend the disk retraction through the polar fibres",
+      "group": "Replacing one edge",
+      "needs": [
+        "reduced-band-complement",
+        "polar-overlap",
+        "embedded-surgery-core"
       ]
     },
     {

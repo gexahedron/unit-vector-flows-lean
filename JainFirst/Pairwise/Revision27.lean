@@ -1,0 +1,25 @@
+module
+
+public import JainFirst.Pairwise.Revision26
+public import JainFirst.ClosedLabelledMaslovComparison
+public import JainFirst.Native.CayleyAntiExtension
+public import JainFirst.Native.SphereAntipodalGeometry
+public import JainFirst.Native.SphereProductAntipodalStructure
+public import JainFirst.Native.SphereStructureMetric
+public import JainFirst.Native.StripAnalysis.StripRelativeFrameMaslov
+public import JainFirst.Pairwise.IncomingTraceDeformation
+public import JainFirst.Pairwise.NativeIncomingTraceRetraction
+public import JainFirst.Pairwise.NativeOutgoingTraceClosure
+public import JainFirst.Pairwise.NativeOutgoingTraceRetraction
+public import JainFirst.Pairwise.OutgoingTraceDeformation
+public import JainFirst.Pairwise.StripFullWindowArea
+public import JainFirst.Pairwise.StripNativeAreaClass
+public import JainFirst.Pairwise.StripNativeCappedClass
+public import JainFirst.Pairwise.StripNativeLabelledClass
+public import JainFirst.Pairwise.TrineAntiInvariantData
+public import JainFirst.Pairwise.TrineAntiInvariantExtension
+public import JainFirst.Pairwise.TrineAntiInvariantLocalCounts
+public import JainFirst.Pairwise.TrineAntipodalGeometry
+
+/-! Revision 27: native geometric attachments and further reductions
+of the counted Floer construction. -/
