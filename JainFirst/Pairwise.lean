@@ -23,4 +23,6 @@ public import JainFirst.Pairwise.EdgeShearMonotone
 public import JainFirst.Pairwise.SphereEndHeightShear
 public import JainFirst.Pairwise.SphereEndLongitudeGraph
 
+public import JainFirst.Floer.StripClassConcatenation
+
 /-! The pairwise graph theorem and its geometric inputs. -/

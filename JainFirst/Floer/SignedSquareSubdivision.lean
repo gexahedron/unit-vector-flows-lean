@@ -3,7 +3,7 @@ module
 public import JainFirst.Floer.SignedSquareClass
 public import JainFirst.Native.BlockG2ClassSubdivision
 import all JainFirst.Floer.SignedSquareClass
-import all JainFirst.Native.BlockG2ClassConcat
+import all JainFirst.Native.BlockG2SquareMapClass
 import all JainFirst.Native.BlockG2ClassSubdivision
 import all JainFirst.StripRelativeClassSquare
 import all JainFirst.RelativeEvaluation
