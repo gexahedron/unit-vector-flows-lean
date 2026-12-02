@@ -23,7 +23,7 @@ This file states, for an arbitrary geometry,
 * `ClassAreaIdentity D area` (**package EA-3**): `∫ u^*ω = area(class u) + c(n, X, x, z)`;
 * `classEnergyIdentity_of_end_area`: EA-2 and EA-3 give `ClassEnergyIdentity D area`.
 
-The two predicates are the exact remaining statements; nothing here proves them.
+For the selected geometry, `SelectedClassArea.lean` proves EA-3 with offset zero.
 -/
 
 public noncomputable section

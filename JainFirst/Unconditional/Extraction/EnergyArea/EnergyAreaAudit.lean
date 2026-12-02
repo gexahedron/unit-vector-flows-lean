@@ -197,6 +197,18 @@ public import JainFirst.Unconditional.Extraction.EnergyArea.SelectedReduction
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Unconditional.Extraction.EnergyArea.classEnergyIdentity_of_end_area
 
+/-- info: 'JainFirst.Unconditional.Extraction.EnergyArea.selectedArea_polygonClass_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.Extraction.EnergyArea.selectedArea_polygonClass_eq_integral
+
+/-- info: 'JainFirst.Unconditional.Extraction.EnergyArea.selectedArea_configurationClass_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.Extraction.EnergyArea.selectedArea_configurationClass_eq_integral
+
+/-- info: 'JainFirst.Unconditional.Extraction.EnergyArea.selectedGeometry_classAreaIdentity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.Extraction.EnergyArea.selectedGeometry_classAreaIdentity
+
 /-- info: 'JainFirst.Unconditional.Extraction.EnergyArea.energyAreaAcceptance_of_end_area' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Unconditional.Extraction.EnergyArea.energyAreaAcceptance_of_end_area

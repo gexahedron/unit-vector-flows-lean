@@ -2,7 +2,7 @@ module
 
 public import JainFirst.Unconditional.Extraction.EnergyArea.SelectedArea
 public import JainFirst.Unconditional.Extraction.EnergyArea.SelectedCurvatureCost
-public import JainFirst.Unconditional.Extraction.EnergyArea.EndEnergyInterface
+public import JainFirst.Unconditional.Extraction.EnergyArea.SelectedClassArea
 
 /-!
 # The energy–area acceptance reduced to the class energy identity
@@ -12,9 +12,9 @@ With the uniform curvature cost of the selected geometry proved
 acceptance statement `EnergyAreaAcceptance G φ` of node `energy-area-bound` follows from the
 class energy identity alone (Seidel (8.12), monotone form; McDuff–Salamon §8.1).
 
-`energyAreaAcceptance_of_classEnergyIdentity` is an **intermediate result**: the hypothesis
-`∀ a, ClassEnergyIdentity (Polygon.selectedGeometry G φ a) (selectedArea G φ)` (packages EA-2 and
-EA-3) remains open.
+The selected class area identity (EA-3) is
+`selectedGeometry_classAreaIdentity`. The reduction also needs the integrated energy identity
+with end terms (EA-2).
 -/
 
 public noncomputable section
