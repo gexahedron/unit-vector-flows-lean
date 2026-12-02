@@ -4979,26 +4979,28 @@
       "id": "same-circle-class-area",
       "title": "Identify the area of the same-ended relative class",
       "group": "Ordinary strips and minimal discs",
-      "status": "partial",
-      "summary": "For the actual trine strip with fixed same-circle ends, evaluate its labelled class by the energy and the explicit chord Hamiltonians.",
+      "status": "proved",
+      "summary": "For every actual strip between the four prescribed trine chords, the symplectic area of its literal native labelled class is its energy minus the exact chord Hamiltonian correction. Downward same-circle strips have class area energy minus 2ε. The smooth label embeddings, vanishing forms and centered exact symplectic endpoint charts are instantiated from the trine geometry.",
       "needs": [
         "trine-chord-correction",
         "native-class-area",
         "trine-end-charts"
       ],
       "files": [
-        "JainFirst/StripPrismEnergy.lean",
+        "JainFirst/Pairwise/TrinePrescribedClassArea.lean",
+        "JainFirst/Pairwise/TrineNativeClassArea.lean",
+        "JainFirst/Pairwise/TrineLabelManifolds.lean",
+        "JainFirst/Pairwise/TrineEndpointCharts.lean",
         "JainFirst/Pairwise/TrineNativeEnergyIdentity.lean",
-        "JainFirst/Pairwise/StripEndSmallCaps.lean",
-        "JainFirst/Pairwise/StripNativeAreaClass.lean"
+        "JainFirst/Pairwise/TrinePrescribedClassAreaAudit.lean"
       ],
       "done": [
-        "The labelled area identity is proved under the endpoint chart hypotheses, and the downward chord correction equals 2ε."
+        "prescribedStrip_nativeClassArea_any_ends evaluates the actual u.polygonClass for every ordered pair of the four prescribed chords, with no remaining endpoint-chart or convergence hypotheses.",
+        "prescribedStrip_nativeClassArea proves the downward same-circle formula area = energy - 2ε; globalStrip_nativeClassArea specializes it to the particular global trine Floer datum.",
+        "prescribedStrip_nativeClassArea_difference cancels the chord correction for strips with identical ordered endpoints. Strict Lean and guarded standard-axiom checks and independent scope review passed."
       ],
       "partial": [],
-      "todo": [
-        "Instantiate the smooth labels, their vanishing forms and the centred Darboux charts for the trine pair."
-      ],
+      "todo": [],
       "paper": "s3",
       "paperLabel": "§3"
     },

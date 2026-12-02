@@ -1,5 +1,6 @@
 module
 
+public import JainFirst.Pairwise.TrinePrescribedClassArea
 public import JainFirst.Pairwise.NativeCylindricalTraceAcceptance
 public import JainFirst.Pairwise.Revision29
 public import JainFirst.Pairwise.BalancedArcRegularity
