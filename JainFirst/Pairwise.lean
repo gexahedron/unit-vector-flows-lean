@@ -32,4 +32,7 @@ public import JainFirst.Pairwise.SphereEndShearVectorField
 
 public import JainFirst.Pairwise.SphereEndRotationHamiltonian
 
+public import JainFirst.Pairwise.HamiltonianImageGenerators
+public import JainFirst.Pairwise.EndpointNullParameters
+
 /-! The pairwise graph theorem and its geometric inputs. -/
