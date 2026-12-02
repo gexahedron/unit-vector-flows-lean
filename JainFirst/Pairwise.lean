@@ -18,4 +18,6 @@ public import JainFirst.Native.BlockDeterminantMaslov
 public import JainFirst.Floer.SplitProductRigidStrips
 public import JainFirst.Native.BlockG2Translation
 
+public import JainFirst.Pairwise.EdgeShearMonotone
+
 /-! The pairwise graph theorem and its geometric inputs. -/
