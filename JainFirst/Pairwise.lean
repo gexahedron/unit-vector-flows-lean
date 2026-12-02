@@ -27,4 +27,7 @@ public import JainFirst.Floer.StripClassConcatenation
 
 public import JainFirst.Pairwise.NativeGraphStripConcatenation
 
+public import JainFirst.Pairwise.SphereEndShearHamiltonian
+public import JainFirst.Pairwise.SphereEndShearVectorField
+
 /-! The pairwise graph theorem and its geometric inputs. -/
