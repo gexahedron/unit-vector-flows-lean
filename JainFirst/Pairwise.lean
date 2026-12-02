@@ -46,5 +46,9 @@ public import JainFirst.Floer.SignedSquareEmbeddedRetracts
 public import JainFirst.Pairwise.HamiltonianImageStripData
 public import JainFirst.Pairwise.SignedSquareEndpointGauge
 public import JainFirst.Native.StripAnalysis.StripJetCompactPotentialIndex
+public import JainFirst.Pairwise.NativeGraphBreakWeights
+public import JainFirst.Pairwise.HamiltonianImageStripCarriers
+public import JainFirst.Pairwise.ClockedSquareCoefficientGauge
+public import JainFirst.Floer.MinimalDiscSourceGeometry
 
 /-! The pairwise graph theorem and its geometric inputs. -/
