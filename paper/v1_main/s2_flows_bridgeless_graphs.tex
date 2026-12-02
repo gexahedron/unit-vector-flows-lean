@@ -29,22 +29,22 @@
 \let\rmdefault\KPbodyfamily
 \renewcommand{\familydefault}{\rmdefault}
 
-% BaskervilleF headings use native Type 1 fonts and work with pdfLaTeX.
-\newcommand{\BaskervilleHeading}{%
-  \fontencoding{T1}\fontfamily{BaskervilleF-LF}%
+% Use a font present in Hexagon's TeX Live environment.
+\newcommand{\PaperHeading}{%
+  \fontencoding{T1}\fontfamily{jkposn}%
   \fontseries{m}\fontshape{n}\selectfont}
 \titleformat{\section}[hang]
-  {\BaskervilleHeading\fontsize{15}{18}\selectfont}
+  {\PaperHeading\fontsize{15}{18}\selectfont}
   {\thesection}{1em}{}
 \titleformat{\subsection}[hang]
-  {\BaskervilleHeading\fontsize{13}{16}\selectfont}
+  {\PaperHeading\fontsize{13}{16}\selectfont}
   {\thesubsection}{1em}{}
 \titleformat{\paragraph}[runin]
-  {\BaskervilleHeading}{\theparagraph}{1em}{}
+  {\PaperHeading}{\theparagraph}{1em}{}
 \usepackage{etoolbox}
 \makeatletter
 \patchcmd{\maketitle}{\LARGE\itshape\@title}
-  {\BaskervilleHeading\fontsize{22}{26}\selectfont\raggedright\@title}
+  {\PaperHeading\fontsize{22}{26}\selectfont\raggedright\@title}
   {}{\PackageError{s2-flows}{Title font patch failed}{}}
 % The author and email are printed immediately below the title block.
 \patchcmd{\maketitle}{\@@author\@@date}{\@@date}
@@ -80,12 +80,12 @@
 \raggedbottom
 
 % Full references appear in the margin at their first citation.
-% Keep the canonical margin-selection block below when cloning this paper.
+% This submission renders margin notes in page content so Hexagon keeps them.
 \makeatletter
 \newdimen\@gp@fnmarkwidth
 \newcommand{\bothcite}[2][0cm]{%
   \citep{#2}\sidenote[][#1]{\raggedright\csname paper@#2\endcsname}%
-  \kern\@gp@fnmarkwidth\@gp@cite@space}
+  \@gp@cite@space}
 \def\@gp@cite@space{\@ifnextchar.{\@gp@cite@halfspace}{\@gp@cite@comma}}
 \def\@gp@cite@comma{\@ifnextchar,{\@gp@cite@halfspace}{\@gp@cite@semicolon}}
 \def\@gp@cite@semicolon{\@ifnextchar;{\@gp@cite@halfspace}{\@gp@cite@colon}}
@@ -99,91 +99,9 @@
 \def\@gp@cite@normalspace{\nobreak\space}
 \makeatother
 
-% GP margin selection v1 (pdfLaTeX). Keep this block in the standalone source.
+% Hexagon-safe margin text in the page content stream.
 \makeatletter
-\@ifundefined{@gp@fnmarkwidth}{\newdimen\@gp@fnmarkwidth}{}
-\ifPDFTeX
-\def\@makefnmark{%
-  \hbox{%
-    \setbox\z@=\hbox{\@textsuperscript{\normalfont\footnotesize\@thefnmark}}%
-    \global\@gp@fnmarkwidth=\wd\z@%
-    \setbox\tw@=\copy\z@%
-    \immediate\pdfxform\tw@%
-    \pdfannot width\wd\z@ height\ht\z@ depth\dp\z@{%
-      /Subtype /Watermark /F 708 /Contents ()%
-      /AP << /N \the\pdflastxform\space 0 R >>%
-    }%
-  }%
-}
-\fi
-% Selection-safe margin text: annotation appearances, with separate URI links.
-\ifPDFTeX
-\newbox\@gp@marginbox
-\newdimen\@gp@marginwidth
-\newdimen\@gp@marginheight
-\newdimen\@gp@marginfirstheight
-\newdimen\@gp@marginpadding
-\newdimen\@gp@marginskip
-\newdimen\@gp@margindepth
-\newcount\@gp@marginserial
-\long\def\@gp@marginappearance#1{%
-  \begingroup
-  \global\let\@gp@marginuri\@empty
-  \setbox\@gp@marginbox=\vtop{%
-    \hsize=\marginparwidth
-    \def\href##1##2{%
-      \ifx\@gp@marginuri\@empty
-        \xdef\@gp@marginuri{\detokenize{##1}}%
-      \else
-        \PackageError{gp-margin-selection}{More than one URI in a margin note}%
-          {Use a separate note for each reference.}%
-      \fi
-      \textcolor{\@urlcolor}{##2}%
-    }%
-    #1\par
-  }%
-  \@gp@marginfirstheight=\ht\@gp@marginbox
-  \setbox\@gp@marginbox=\vbox{\unvbox\@gp@marginbox}%
-  \@gp@marginpadding=\baselineskip
-  \advance\@gp@marginpadding-\prevdepth
-  \advance\@gp@marginpadding-\@gp@marginfirstheight
-  \ifdim\@gp@marginpadding<\lineskiplimit
-    \@gp@marginpadding=\lineskip
-  \fi
-  \@gp@marginskip=\baselineskip
-  \advance\@gp@marginskip-\prevdepth
-  \advance\@gp@marginskip-\ht\@gp@marginbox
-  \ifdim\@gp@marginskip<\lineskiplimit
-    \@gp@marginskip=\lineskip
-  \fi
-  \advance\@gp@marginpadding-\@gp@marginskip
-  \vskip\@gp@marginpadding
-  \@gp@marginwidth=\wd\@gp@marginbox
-  \@gp@marginheight=\ht\@gp@marginbox
-  \@gp@margindepth=\dp\@gp@marginbox
-  \immediate\pdfxform\@gp@marginbox
-  \edef\@gp@marginform{\the\pdflastxform}%
-  \global\advance\@gp@marginserial\@ne
-  \hbox{%
-    \pdfannot width\@gp@marginwidth height\@gp@marginheight depth\@gp@margindepth{%
-      /Subtype /Watermark /F 708 /Contents ()%
-      /NM (GPmargin-\the\@gp@marginserial)%
-      /AP << /N \@gp@marginform\space 0 R >>%
-    }%
-    \ifx\@gp@marginuri\@empty\else
-      \pdfannot width\@gp@marginwidth height\@gp@marginheight depth\@gp@margindepth{%
-        /Subtype /Link /F 4 /Border [0 0 0]%
-        /A << /S /URI /URI (\pdfescapestring{\@gp@marginuri}) >>%
-      }%
-    \fi
-    \vrule width0pt height\@gp@marginheight depth\@gp@margindepth
-    \kern\@gp@marginwidth
-  }%
-  \endgroup
-}
-\else
 \long\def\@gp@marginappearance#1{#1}
-\fi
 \renewcommand\@footnotetext[2][0pt]{%
   \marginpar{%
     \hbox{}\vspace*{#1}%
@@ -240,6 +158,16 @@
     \emph{The Maslov class of Lagrangian tori and quantum products in
     Floer cohomology}}.
   J.~Topol. Anal. \textbf{2} (2010), 57--75.}
+\expandafter\def\csname paper@GKMRR25\endcsname{%
+  L.~G\'aborik, S.~Kurz, G.~Mazzuoccolo, J.~Rajn\'ik and F.~Rieg.
+  \href{https://arxiv.org/abs/2510.22234}{%
+    \emph{Manhattan and Chebyshev flows}}.
+  arXiv:2510.22234 (2025).}
+\expandafter\def\csname paper@HMM26\endcsname{%
+  H.~Houdrouge, B.~Miraftab and P.~Morin.
+  \href{https://arxiv.org/abs/2602.21526}{%
+    \emph{2-dimensional unit vector flows}}.
+  arXiv:2602.21526 (2026).}
 \expandafter\def\csname paper@Ja07\endcsname{%
   K.~Jain.
   \href{https://www.openproblemgarden.org/op/unit_vector_flows}{%
@@ -250,6 +178,27 @@
   \href{https://doi.org/10.1007/s11784-010-0004-1}{%
     \emph{Relative frames on $J$-holomorphic curves}}.
   J.~Fixed Point Theory Appl. \textbf{9} (2011), 213--256.}
+\expandafter\def\csname paper@LLLS26a\endcsname{%
+  C.~Li, J.~Li, R.~Luo and B.~Su.
+  \href{https://arxiv.org/abs/2601.12036}{%
+    \emph{High-dimensional $p$-normed flows}}.
+  arXiv:2601.12036 (2026).}
+\expandafter\def\csname paper@LLLS26b\endcsname{%
+  C.~Li, J.~Li, R.~Luo and B.~Su.
+  \href{https://arxiv.org/abs/2608.18725}{%
+    \emph{Reduction operations and characterizations of $S^1$-flows
+    in graphs}}.
+  arXiv:2608.18725 (2026).}
+\expandafter\def\csname paper@MMRT23\endcsname{%
+  D.~Mattiolo, G.~Mazzuoccolo, J.~Rajn\'ik and G.~Tabarelli.
+  \href{https://doi.org/10.1007/s40879-023-00694-1}{%
+    \emph{On $d$-dimensional nowhere-zero $r$-flows on a graph}}.
+  Eur.~J.~Math. \textbf{9} (2023), Article~101.}
+\expandafter\def\csname paper@MMRT26\endcsname{%
+  D.~Mattiolo, G.~Mazzuoccolo, J.~Rajn\'ik and G.~Tabarelli.
+  \href{https://ajc.maths.uq.edu.au/pdf/94/ajc_v94_p376.pdf}{%
+    \emph{Geometric description of $d$-dimensional flows of a graph}}.
+  Australas.~J.~Combin. \textbf{94} (2026), 376--384.}
 \expandafter\def\csname paper@Oh96\endcsname{%
   Y.-G.~Oh.
   \href{https://doi.org/10.1155/S1073792896000219}{%
@@ -283,6 +232,11 @@
   N.~Ulyanov.
   \emph{Graph Puzzles II.3: $S^5$-flows on bridgeless graphs}.
   Preprint (2026).}
+\expandafter\def\csname paper@WCLZ15\endcsname{%
+  Y.~Wang, J.~Cheng, R.~Luo and C.-Q.~Zhang.
+  \href{https://doi.org/10.1137/151006329}{%
+    \emph{Vector flows and integer flows}}.
+  SIAM J.~Discrete Math. \textbf{29} (2015), 2166--2178.}
 
 \newcommand{\R}{\mathbb R}
 \newcommand{\Q}{\mathbb Q}
@@ -381,6 +335,21 @@ Jain's first conjecture.
 \begin{theorem}\label{thm:main}
 Every bridgeless graph admits an $S^2$-flow.
 \end{theorem}
+
+Several earlier papers develop other approaches to vector flows.
+Houdrouge, Miraftab, and Morin \citep{HMM26} give a geometric
+characterization of $S^2$-flows on cubic graphs and show that their
+existence is preserved by a natural composition operation.
+Wang, Cheng, Luo, and Zhang \bothcite{WCLZ15} relate rank-restricted
+$S^1$-flows to integer flows. Li, Li, Luo, and Su \citep{LLLS26b}
+develop reduction operations and structural characterizations for
+$S^1$-flows. Mattiolo, Mazzuoccolo, Rajn\'ik, and Tabarelli study
+Euclidean nowhere-zero $r$-flows in varying dimensions \bothcite{MMRT23}
+and give geometric flow constructions related to cycle double covers
+\bothcite{MMRT26}. G\'aborik, Kurz, Mazzuoccolo, Rajn\'ik, and Rieg
+\bothcite{GKMRR25} study analogous flows under the Manhattan and Chebyshev
+norms. Li, Li, Luo, and Su \citep{LLLS26a} extend Euclidean nowhere-zero
+$r$-flows to high-dimensional $p$-normed flows.
 
 To prove \Cref{thm:main}, we reduce to loopless bridgeless cubic graphs in
 \Cref{sec:reduction} and translate the flow equations into a Lagrangian
@@ -1243,18 +1212,25 @@ universal $64$-vector $S^5$-flow over $\Q(\sqrt{3})$ in \citep{Ul26b},
 \Cref{conj:constructible} permits the real quadratic tower and its height
 to depend on the graph.
 
-\begin{thebibliography}{Ul26a}
+\begin{thebibliography}{GKMRR25}
 \bibitem[BJJ83]{BJJ83}\paperreference{BJJ83}
 \bibitem[BC12]{BC12}\paperreference{BC12}
 \bibitem[Bu10]{Bu10}\paperreference{Bu10}
+\bibitem[GKMRR25]{GKMRR25}\paperreference{GKMRR25}
+\bibitem[HMM26]{HMM26}\paperreference{HMM26}
 \bibitem[Ja07]{Ja07}\paperreference{Ja07}
 \bibitem[La11]{La11}\paperreference{La11}
+\bibitem[LLLS26a]{LLLS26a}\paperreference{LLLS26a}
+\bibitem[LLLS26b]{LLLS26b}\paperreference{LLLS26b}
+\bibitem[MMRT23]{MMRT23}\paperreference{MMRT23}
+\bibitem[MMRT26]{MMRT26}\paperreference{MMRT26}
 \bibitem[Oh96]{Oh96}\paperreference{Oh96}
 \bibitem[Sm26]{Sm26}\paperreference{Sm26}
 \bibitem[Th14]{Th14}\paperreference{Th14}
 \bibitem[Tu54]{Tu54}\paperreference{Tu54}
 \bibitem[Ul26a]{Ul26a}\paperreference{Ul26a}
 \bibitem[Ul26b]{Ul26b}\paperreference{Ul26b}
+\bibitem[WCLZ15]{WCLZ15}\paperreference{WCLZ15}
 \end{thebibliography}
 
 \end{document}
