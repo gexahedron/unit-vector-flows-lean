@@ -18,13 +18,13 @@ import JainFirst.Unconditional.Polygon.Centre.SelectedEndModels
 
 public noncomputable section
 
-open Complex Filter Function Manifold Matrix Matrix.UnitaryGroup Module Set TauCeti
-open scoped ContDiff ENNReal Manifold Matrix.Norms.Operator RealInnerProductSpace Topology
+open Complex Filter Function Manifold Matrix Matrix.UnitaryGroup Metric Module Set TauCeti
+open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Matrix.Norms.Operator RealInnerProductSpace Topology
 
 namespace JainFirst.Unconditional.Polygon.Index
 
 open Floer Floer.V4 NativeInterface NativeInterface.V2 NativeInterface.V2.MarkedAffineSplice Native.StripAnalysis
-  Native.Slice.Block Caps Caps.Degree DiscSobolev
+  Native.Slice.Block Analysis Caps Caps.Degree DiscSobolev
 open AffineEndRadiiCaps
 
 set_option backward.isDefEq.respectTransparency false
@@ -98,9 +98,9 @@ structure StripCappingData {V E : Type} [Fintype V] [Fintype E]
   loop_plane : ∀ z : Circle, circlePlanes loop z =
     gzPlanes R₀ (chordPath true) (capPathReverse (chordPath false)) (sidePath false) (sidePath true) 3 3 z
 
-/-- At the actual selected weight, excision computes the unquotiented section
-derivative on the actual strip, with a single input-cap index for each chord. -/
-theorem exists_stripSectionChart_index_eq_cappedMaslov
+/-- Excision computes the index on the supplied geometric spatial chart, so
+its index can be used on the same operator when a translation slice is available. -/
+theorem exists_spatialLinearization_index_eq_cappedMaslov
     {V E : Type} [Fintype V] [Fintype E] (G : Graph V E)
     (φ : ∀ v, Fin 3 ≃ G.Incident v) {X Y : Option V2.Label}
     {input output : HamiltonianChord (selectedPair G φ X Y)
@@ -108,19 +108,33 @@ theorem exists_stripSectionChart_index_eq_cappedMaslov
     {m : ℕ} {d : Domain m} {hm : 1 ≤ m}
     (u : Strip (selectedPair G φ X Y) input output)
     (ref : ∀ b : Bool, ChordCapModel G φ X Y (selectedPair G φ X Y) (if b then input else output))
-    (R₀ : AffineEndRadii d hm) :
-    ∃ (C : StripCappingData G φ u ref R₀)
-      (chart : StripSectionChart (selectedPair G φ X Y) input output 4 (selectedWeight G φ)),
-      chart.SectionRealized (selectedPair G φ X Y) input output
-        (graphBranes G φ (V2.decoration X)) (graphBranes G φ (V2.decoration Y)) ∧
-      ∃ b ∈ chart.core, chart.map b = u.map ∧ chart.sectionMap b = 0 ∧
-        (fderiv ℝ chart.sectionMap b).IsFredholm ∧
-        (fderiv ℝ chart.sectionMap b).index = C.loop.maslovIndex + (ref false).index - (ref true).index ∧
-        ((fderiv ℝ chart.sectionMap b).index : ZMod 2) =
-          roundGraphRelativeChordGeometricDegree G φ X Y (selectedPair G φ X Y)
-            (selectedPair_hamiltonian G φ X Y) input -
-          roundGraphRelativeChordGeometricDegree G φ X Y (selectedPair G φ X Y)
-            (selectedPair_hamiltonian G φ X Y) output := by
+    (R₀ : AffineEndRadii d hm)
+    (T : StripProductTransport
+      (heightGraphStripStraightenedMap G X Y φ (HeightGraphStripMap.ofStrip G X Y u)))
+    (hCert : ∀ i, SphereStripCertifiedTails
+      (stripSphereCoordinate
+        (heightGraphStripStraightenedMap G X Y φ (HeightGraphStripMap.ofStrip G X Y u)) i)
+      (T.coords i).matrix)
+    (bg : (ℝ × ℝ) →ᵇ RoundGraphSpatialJetFeatures E)
+    (hJet : ∀ z ∈ closedStrip, bg z = roundGraphSpatialJetAt G φ (HeightGraphStripMap.ofStrip G X Y u) T z)
+    (S : SpatialStripTube (sphereProductModel (Dart E)) (M := Dart E → UnitSphere) (selectedWeight G φ)
+      (roundGraphSpatialPlanes G φ (HeightGraphStripMap.ofStrip G X Y u) T))
+    (U₀ : Set (RoundGraphSpatialJetFeatures E)) (hU₀ : IsOpen U₀)
+    (hG : ContDiffOn ℝ ∞ (roundGraphSpatialPrincipal G φ (HeightGraphStripMap.ofStrip G X Y u)
+      (selectedPair G φ X Y).complexStructure) (U₀ ×ˢ ball (0 : Dart E → EuclideanSpace ℝ (Fin 2)) S.radius))
+    (hF : ContDiffOn ℝ ∞ (roundGraphSpatialZerothResidual G φ (HeightGraphStripMap.ofStrip G X Y u)
+      (selectedPair G φ X Y).complexStructure) (U₀ ×ˢ ball (0 : Dart E → EuclideanSpace ℝ (Fin 2)) S.radius))
+    (hBg : bg ∈ boundedCompositionDomain U₀)
+    (hTube : S.compactTube = roundGraphSpatialCompactTube G φ (HeightGraphStripMap.ofStrip G X Y u) T)
+    (hMap : S.map 0 = u.map) :
+    let D := S.spatialLinearization bg U₀ hU₀ _ _ hG hF
+    ∃ C : StripCappingData G φ u ref R₀,
+      D.IsFredholm ∧ D.index = C.loop.maslovIndex + (ref false).index - (ref true).index ∧
+      (D.index : ZMod 2) =
+        roundGraphRelativeChordGeometricDegree G φ X Y (selectedPair G φ X Y)
+          (selectedPair_hamiltonian G φ X Y) input -
+        roundGraphRelativeChordGeometricDegree G φ X Y (selectedPair G φ X Y)
+          (selectedPair_hamiltonian G φ X Y) output := by
   let pair := selectedPair G φ
   let pair₀ := roundGraphHeightPairData G φ
   let u₀ := HeightGraphStripMap.ofStrip G X Y u
@@ -132,8 +146,6 @@ theorem exists_stripSectionChart_index_eq_cappedMaslov
   have hRound := selectedPair_roundNeighborhoods G φ
   have hδ := selectedWeight_pos G φ
   have hW := selectedWeight_heightWeightFacts G φ
-  obtain ⟨T, hCert, bg, hJet, S, U₀, hU₀, hG, hF, hBg, hTube, hMap, _, hReal, hFD⟩ :=
-    exists_roundGraphRelativePair_spatialSectionCharts G φ pair hH hRound X Y input output u δ hδ
   obtain ⟨hFD₁, hIndex, hRoundFred⟩ := Orbit.spatialLinearization_index_eq_round G φ hδ hW
     pair hH hRound X Y input output u T hCert bg hJet S U₀ hU₀ hG hF hBg hTube hMap
   obtain ⟨e, ψ, hψ, c, κ, hEnd, hE, hΩ, hM, hZero, hLower, hUpper, hCentre, hC, hLag, hQLag,
@@ -293,14 +305,52 @@ theorem exists_stripSectionChart_index_eq_cappedMaslov
     exact (stripEuclideanProductEquiv_map_realImage _).symm
   let result : StripCappingData G φ u ref R₀ :=
     ⟨T, hCert, e, hE, A, hA, hAC, hSmall, ⟨κ, hκ, hNear⟩, r, hr, Ωv, hΩv, Qv, σ, Γ, hSide, hEnd, hΓ, Λl, hLoop⟩
-  let chart := S.spatialSectionChart bg U₀ hU₀ _ _ hG hF (pair X Y) input output
-  refine ⟨result, chart, hReal, 0, S.zero_mem_core, hMap, S.spatialSection_zero bg U₀ hU₀ _ _ hG hF, ?_, ?_, ?_⟩
-  · rw [hFD.fderiv]
-    exact hFD₁
-  · rw [hFD.fderiv]
-    change _ = Λl.maslovIndex + (ref false).index - (ref true).index
-    omega
-  · rw [hFD.fderiv, hIndex]
+  refine ⟨result, hFD₁, ?_, ?_⟩
+  · let body := S.spatialLinearization bg U₀ hU₀ _ _ hG hF
+    let tail := (outCap R₀ (capPathReverse (Γ false)) 3 δ).index
+    have hBody : body.index + ((ref true).index + tail) = (rankₛ : ℤ) + Λl.maslovIndex := hCapIndex
+    have hOutgoing : (ref false).index + tail = (rankₛ : ℤ) := hComplement
+    change body.index = Λl.maslovIndex + (ref false).index - (ref true).index
+    calc
+      _ = body.index + ((ref true).index + tail) - ((ref true).index + tail) := by abel
+      _ = (rankₛ : ℤ) + Λl.maslovIndex - ((ref true).index + tail) := by rw [hBody]
+      _ = _ := by rw [← hOutgoing]; abel
+  · rw [hIndex]
     exact hW.2.2.2.2.1 pair hH hRound X Y input output u T hCert hRoundFred
+
+/-- At the actual selected weight, excision computes the unquotiented section
+derivative on the actual strip, with a single input-cap index for each chord. -/
+theorem exists_stripSectionChart_index_eq_cappedMaslov
+    {V E : Type} [Fintype V] [Fintype E] (G : Graph V E)
+    (φ : ∀ v, Fin 3 ≃ G.Incident v) {X Y : Option V2.Label}
+    {input output : HamiltonianChord (selectedPair G φ X Y)
+      (V2.decoratedLabels G X) (V2.decoratedLabels G Y)}
+    {m : ℕ} {d : Domain m} {hm : 1 ≤ m}
+    (u : Strip (selectedPair G φ X Y) input output)
+    (ref : ∀ b : Bool, ChordCapModel G φ X Y (selectedPair G φ X Y) (if b then input else output))
+    (R₀ : AffineEndRadii d hm) :
+    ∃ (C : StripCappingData G φ u ref R₀)
+      (chart : StripSectionChart (selectedPair G φ X Y) input output 4 (selectedWeight G φ)),
+      chart.SectionRealized (selectedPair G φ X Y) input output
+        (graphBranes G φ (V2.decoration X)) (graphBranes G φ (V2.decoration Y)) ∧
+      ∃ b ∈ chart.core, chart.map b = u.map ∧ chart.sectionMap b = 0 ∧
+        (fderiv ℝ chart.sectionMap b).IsFredholm ∧
+        (fderiv ℝ chart.sectionMap b).index = C.loop.maslovIndex + (ref false).index - (ref true).index ∧
+        ((fderiv ℝ chart.sectionMap b).index : ZMod 2) =
+          roundGraphRelativeChordGeometricDegree G φ X Y (selectedPair G φ X Y)
+            (selectedPair_hamiltonian G φ X Y) input -
+          roundGraphRelativeChordGeometricDegree G φ X Y (selectedPair G φ X Y)
+            (selectedPair_hamiltonian G φ X Y) output := by
+  let pair := selectedPair G φ
+  obtain ⟨T, hCert, bg, hJet, S, U, hU, hG, hF, hBg, hTube, hMap, _, hReal, hFD⟩ :=
+    exists_roundGraphRelativePair_spatialSectionCharts G φ pair (selectedPair_hamiltonian G φ)
+      (selectedPair_roundNeighborhoods G φ) X Y input output u (selectedWeight G φ)
+      (selectedWeight_pos G φ)
+  obtain ⟨C, hFred, hIndex, hParity⟩ := exists_spatialLinearization_index_eq_cappedMaslov G φ u ref R₀
+    T hCert bg hJet S U hU hG hF hBg hTube hMap
+  refine ⟨C, S.spatialSectionChart bg U hU _ _ hG hF (pair X Y) input output,
+    hReal, 0, S.zero_mem_core, hMap, S.spatialSection_zero bg U hU _ _ hG hF, ?_⟩
+  rw [hFD.fderiv]
+  exact ⟨hFred, hIndex, hParity⟩
 
 end JainFirst.Unconditional.Polygon.Index

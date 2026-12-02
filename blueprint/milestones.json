@@ -3567,9 +3567,9 @@
     {
       "id": "energy-area-bound",
       "title": "Energy bound for the selected data",
-      "status": "partial",
+      "status": "proved",
       "group": "Native charts and integer index",
-      "summary": "The fixed-arity bound energy ≤ area(class) + C follows from the uniform curvature cost and the two energy and area identities.",
+      "summary": "For every selected seed parameter, positive arity, labels and chords, one constant bounds energy minus the selected area of the normalized class uniformly over all marked domains and configurations. The bound also holds on the relabelled source geometry.",
       "needs": [
         "selected-curvature-cost",
         "end-energy-identity",
@@ -3577,10 +3577,14 @@
       ],
       "files": [
         "JainFirst/Unconditional/Extraction/EnergyArea/SelectedReduction.lean",
-        "JainFirst/Unconditional/Extraction/EnergyArea/SelectedCurvatureCost.lean"
+        "JainFirst/Unconditional/Extraction/EnergyArea/SelectedEndEnergy.lean",
+        "JainFirst/Unconditional/Extraction/EnergyArea/SelectedClassArea.lean",
+        "JainFirst/Unconditional/Extraction/EnergyArea/SelectedCurvatureCost.lean",
+        "JainFirst/Unconditional/Extraction/EnergyArea/EnergyAreaAudit.lean"
       ],
       "done": [
-        "energyAreaAcceptance_of_end_area proves the reduction."
+        "selectedGeometry_classEnergyIdentity combines the integrated end identity with the exact selected class area.",
+        "selectedEnergyAreaAcceptance proves the selected energy-area bound and its relabelled source clause, with no remaining energy or area hypotheses. Strict Lean checks and the axiom audit pass."
       ],
       "partial": [],
       "todo": [],
@@ -3741,15 +3745,26 @@
       "id": "end-energy-identity",
       "title": "Integrated energy at the strip ends",
       "group": "Native charts and integer index",
-      "status": "open",
-      "summary": "For the selected polygon perturbations in every arity, integrate the energy identity including the Hamiltonian terms at all punctures.",
+      "status": "proved",
+      "summary": "For every selected seed parameter and every positive arity, the actual polygon energy is its symplectic area plus the input Hamiltonian integrals, minus the output Hamiltonian integral and the signed curvature integral. Both area and curvature are integrable.",
       "needs": [
         "signed-classes"
       ],
       "files": [
-        "JainFirst/Unconditional/Extraction/EnergyArea/SelectedReduction.lean"
+        "JainFirst/Unconditional/Extraction/EnergyArea/SelectedEndEnergy.lean",
+        "JainFirst/Unconditional/Extraction/EnergyArea/PolygonEndEnergy.lean",
+        "JainFirst/Unconditional/Extraction/EnergyArea/PolygonEndHamiltonian.lean",
+        "JainFirst/Unconditional/Extraction/EnergyArea/EndIntegratedStokes.lean",
+        "JainFirst/Unconditional/Extraction/EnergyArea/EndFluxCalculus.lean",
+        "JainFirst/Unconditional/Extraction/EnergyArea/EndFluxAverage.lean",
+        "JainFirst/Unconditional/Extraction/EnergyArea/EndCutoff.lean",
+        "JainFirst/Unconditional/Extraction/EnergyArea/EndStokes.lean",
+        "JainFirst/Unconditional/Extraction/EnergyArea/EnergyAreaAudit.lean"
       ],
-      "done": [],
+      "done": [
+        "selectedGeometry_endEnergyIdentity proves EA-2 on the literal selected configurations in every positive arity, including arity one.",
+        "The cutoff Stokes calculation retains the signed Hamiltonian integral at every puncture. Strict Lean checks and the axiom audit pass with only propext, Classical.choice and Quot.sound."
+      ],
       "partial": [],
       "todo": [],
       "paper": "foundations",
@@ -4542,14 +4557,26 @@
       "files": [
         "JainFirst/NativeInterface/V2/Analysis.lean",
         "JainFirst/NativeInterface/V2/Strips.lean",
-        "JainFirst/Floer/V4/PairExistence/RoundGraphCanonicalRelativeIntegerIndex.lean"
+        "JainFirst/Floer/V4/PairExistence/RoundGraphCanonicalRelativeIntegerIndex.lean",
+        "JainFirst/Unconditional/Polygon/Index/MixedStripIndexAudit.lean",
+        "JainFirst/Unconditional/Polygon/Index/SelectedMixedStripIndex.lean",
+        "JainFirst/Unconditional/Polygon/Index/SelectedMixedIndexChange.lean",
+        "JainFirst/Unconditional/Polygon/Index/SelectedStripCappedWinding.lean",
+        "JainFirst/Unconditional/Polygon/Index/SelectedGraphWindingComparison.lean",
+        "JainFirst/NativeInterface/V2/OrdinaryStripIndex.lean",
+        "JainFirst/Pairwise/StageBraneGeometry.lean",
+        "JainFirst/Native/StripAnalysis/StripCanonicalRelativeIndex.lean"
       ],
       "done": [
-        "The integer difference for graph-height strips with the same ordered ends is the Maslov evaluation of their actual signed square difference."
+        "The integer difference for graph-height strips with the same ordered ends is the Maslov evaluation of their actual signed square difference.",
+        "Every actual selected strip has full Fredholm index equal to its signed class winding plus the input chord index minus the output chord index. Modulo two this is the difference of the prescribed chord degrees.",
+        "For a selection with distinct geometric labels, the nonstationary strip chart has that exact full index and the physical longitudinal translation jet. The realized slice in the same chart lowers the index by one.",
+        "For identical ordered ends, the full index difference evaluates the actual closed labelled square difference. Adding a literal labelled disc changes the index by its Maslov number.",
+        "The intermediate stage supports have smooth Lagrangian branes. On the weighted round strip models with common transverse chord planes, the index difference is the winding of the actual signed square class whenever the extending frames read the two boundary plane paths."
       ],
       "partial": [],
       "todo": [
-        "Relate the index to the chosen chord gradings and to changes of capped strip class."
+        "Establish the relative index and disc-class change for actual proper-stage pairs (L_V, Y_S) and fixed-boundary cobordism strips, transporting their weighted section derivatives to common-gap round end models with compatible extending frames; realize the physical longitudinal translation and its index subtraction."
       ],
       "paper": "s3",
       "paperLabel": "§3"
@@ -8340,8 +8367,8 @@
       "id": "trace",
       "title": "Lift of the cylindrical trace",
       "group": "Replacing one edge",
-      "status": "partial",
-      "summary": "Complete the particular global cylindrical edge cobordism, extending the local plane surface and its lift through the exterior annuli and the polar products.",
+      "status": "proved",
+      "summary": "For every sufficiently small positive surgery radius, the lifted global reduced trace and the two polar products form one closed carrier with a smooth three-dimensional atlas. Its actual ambient inclusion is a proper Lagrangian embedding, extends the original local lift on the injective surgery chart, and has the two incoming torus/antidiagonal cylinders and the completed outgoing surgery fibre outside a compact planar window.",
       "needs": [
         "plane-handle",
         "surface-circle-lift",
@@ -8350,18 +8377,26 @@
         "completed-local-trace"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeCompletedTrace.lean",
-        "JainFirst/Pairwise/NativeSingleSourceTrace.lean",
-        "JainFirst/Pairwise/NativePolarOverlap.lean",
-        "JainFirst/Pairwise/NativeTraceAnnuli.lean"
+        "JainFirst/Pairwise/NativeCylindricalTraceAcceptance.lean",
+        "JainFirst/Pairwise/NativeCylindricalTraceAtlas.lean",
+        "JainFirst/Pairwise/NativeCylindricalTrace.lean",
+        "JainFirst/Pairwise/NativeCylindricalTracePolar.lean",
+        "JainFirst/Pairwise/NativePlaneHandleLift.lean",
+        "JainFirst/Pairwise/NativeCylindricalTraceLocal.lean",
+        "JainFirst/Pairwise/NativeCylindricalTraceEnds.lean",
+        "JainFirst/Pairwise/NativeCylindricalTraceBounds.lean",
+        "JainFirst/Pairwise/PlaneHandlePlanarBound.lean",
+        "JainFirst/Pairwise/NativeCylindricalTraceAudit.lean"
       ],
       "done": [
-        "The local proper trace, both horizontal local ends and the compact handle lift are available."
+        "cylindricalTrace_acceptance constructs the atlas and proves the single ambient inclusion proper and Lagrangian, assuming only 0 < R and 4R < 1/2.",
+        "The full reduced planeHandle supplies the exterior annuli and periodic longitude seam; ordinary antidiagonal sphere products complete both poles on exact open overlaps.",
+        "localCylindricalTraceInclusion_val identifies the retained local map literally with completedCircleTrace on the injective surgery chart.",
+        "cylindricalTrace_cylindrical_ends identifies the actual torus and full antidiagonal incoming ends and the completed surgery fibre outgoing end. cylindricalTrace_compact_planar_window proves all remaining points project into a compact planar set.",
+        "Strict Lean checks and the guarded axiom audit pass with only propext, Classical.choice and Quot.sound."
       ],
       "partial": [],
-      "todo": [
-        "Glue the global exterior, polar products and outgoing cylinders into one smooth proper Lagrangian."
-      ],
+      "todo": [],
       "paper": "s4",
       "paperLabel": "§4"
     },

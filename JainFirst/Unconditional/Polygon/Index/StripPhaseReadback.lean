@@ -19,7 +19,7 @@ namespace JainFirst.Unconditional.Polygon.Index
 
 open Floer Floer.V4 Floer.UnaryStrip NativeInterface NativeInterface.V2
   NativeInterface.V2.MarkedAffineSplice Native.StripAnalysis Native.Slice.Block
-  Caps Caps.Degree Torus AffineEndRadiiCaps
+  Caps Caps.Degree AffineEndRadiiCaps
 
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 6500000

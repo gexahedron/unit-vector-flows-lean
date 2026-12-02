@@ -1,5 +1,6 @@
 module
 
+public import JainFirst.Pairwise.NativeCylindricalTraceAudit
 public import JainFirst.Pairwise
 import JainFirst.TrineDiagonalPositivity
 import TauCeti.Analysis.Complex.Conformal.LocalIndex

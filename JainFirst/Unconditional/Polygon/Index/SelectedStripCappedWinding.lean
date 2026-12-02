@@ -54,7 +54,7 @@ local notation "D" => selectedGeometry G φ a
 local notation "labels" => (![X,Y] : Fin 2 → Option V2.Label)
 
 /-- The reference height chart also models the selected Hamiltonian chord. -/
-private def selectedStripReference (g : HamiltonianChord P (L X) (L Y)) :
+def selectedStripReference (g : HamiltonianChord P (L X) (L Y)) :
     ChordCapModel G φ X Y P g := by
   let h := selectedPair_hamiltonian G φ X Y
   let gH := roundGraphHeightChordOfSameHamiltonian G φ X Y P h g
@@ -63,24 +63,20 @@ private def selectedStripReference (g : HamiltonianChord P (L X) (L Y)) :
   rw [funext (Centre.chordFlow_congr_hamiltonian' P H h 0 1)]
   exact r.upper
 
-/-- At every actual strip, the selected full section derivative computes the
-integer given by the common capped signed class, with the original parity. -/
-theorem exists_stripSectionChart_index_eq_selectedRawClassIndex
-    (input output : (D).Generators X Y) (u : Strip input output) :
-    ∃ c : StripSectionChart ((D).pairData X Y) input output 4 δ,
-      c.SectionRealized ((D).pairData X Y) input output
-        (graphBranes G φ (V2.decoration X)) (graphBranes G φ (V2.decoration Y)) ∧
-      ∃ b ∈ c.core, c.map b = u.map ∧ c.sectionMap b = 0 ∧
-        (fderiv ℝ c.sectionMap b).IsFredholm ∧
-        (fderiv ℝ c.sectionMap b).index =
-          selectedRawClassIndex G φ a 1 labels (unaryInputs D X Y input) output
-            (stripClassWithLabels D X Y u) ∧
-        ((fderiv ℝ c.sectionMap b).index : ZMod 2) = (D).degree X Y input - (D).degree X Y output := by
-  let u' : Strip P input output := u
-  let ref (b : Bool) := selectedStripReference G φ X Y (if b then input else output)
-  let R₀ := harmonicAffineEndRadii normalizedTriangle le_rfl
-  obtain ⟨C, c, hc, b, hb, hmap, hzero, hFred, hIndex, hParity⟩ :=
-    exists_stripSectionChart_index_eq_cappedMaslov G φ u' ref R₀
+/-- The winding of any geometric capping model built with the selected
+reference ends reads back the actual signed strip class. -/
+theorem selectedStripCappingData_index_eq_rawClass
+    {input₀ output₀ : HamiltonianChord P (L X) (L Y)}
+    (u₀ : Floer.Strip P input₀ output₀)
+    (input output : (D).Generators X Y) (u : Strip input output)
+    (hInput : input₀.val = input.val) (hOutput : output₀.val = output.val) (hMapU : u₀.map = u.map)
+    (C : StripCappingData G φ u₀
+      (fun b ↦ selectedStripReference G φ X Y (if b then input₀ else output₀))
+      (harmonicAffineEndRadii normalizedTriangle le_rfl)) :
+    C.loop.maslovIndex + (selectedStripReference G φ X Y output₀).index -
+      (selectedStripReference G φ X Y input₀).index =
+      selectedRawClassIndex G φ a 1 labels (unaryInputs D X Y input) output
+        (stripClassWithLabels D X Y u) := by
   let d := oneNodeSecondNeckDomain
   let x := unaryInputs D X Y input
   obtain ⟨p, hpMap, _, hpClass⟩ := exists_filledPolygonWithLabels_ofStrip D X Y d u
@@ -112,10 +108,11 @@ theorem exists_stripSectionChart_index_eq_selectedRawClassIndex
       boundaryArc ((explicitPolygonExpansion Q).beginAngle i) ((explicitPolygonExpansion Q).endAngle i) :=
     congrArg (fun (t : Σ Q : PolygonData d (sphereProductForm Dartₑ), PolygonExpansion Q) ↦
       boundaryArc (t.2.beginAngle i) (t.2.endAngle i)) hData
-  have hHeight (g : (D).Generators X Y) :
+  have hHeight (g : (D).Generators X Y) (g₀ : HamiltonianChord P (L X) (L Y))
+      (h : g₀.val = g.val) :
       selectedHeightChord G φ X Y a g = roundGraphHeightChordOfSameHamiltonian G φ X Y P
-        (selectedPair_hamiltonian G φ X Y) g :=
-    Subtype.ext (selectedHeightChord_val G φ X Y a g)
+        (selectedPair_hamiltonian G φ X Y) g₀ :=
+    Subtype.ext ((selectedHeightChord_val G φ X Y a g).trans h.symm)
   let ends := selectedOrientedEndBoundary (G := G) (φ := φ) (a := a)
     (X := labels) (x := x) (z := output)
   have hEndOutput (t : ChordInterval) :
@@ -139,10 +136,10 @@ theorem exists_stripSectionChart_index_eq_selectedRawClassIndex
   have hν : complexLineSectionWinding v complexOrientedDiskClass = C.loop.maslovIndex := by
     apply strip_expandedDisk_winding_eq_cappedMaslov C d v
     · intro z
-      rw [hbase]
+      rw [hbase, hMapU]
       exact hEval _
     · intro i t
-      rw [stripStandardDisk_arc, ← hSideArc i]
+      rw [stripStandardDisk_arc, ← hSideArc i, hMapU]
       let q := boundaryInclusion (((D).expand 1 labels d).sideArc i t)
       have hside : @Eq ℂ (TopPair.Hom.fst v (complexToStandardDisc q)).2
           (graphBraneDeterminantSection G φ (FloerGeometry.sideLabels labels i) (p'.map q)) :=
@@ -161,21 +158,47 @@ theorem exists_stripSectionChart_index_eq_selectedRawClassIndex
         have harc := congrArg eval (ContinuousMap.congr_fun (hEndArc 0) t)
         have hcap := congrArg (fun y : (F).TotalSpace ↦ (y.2 : ℂ)) (he 0 t)
         have htime : unitInterval.symm t = reflectedChordParameter t := Subtype.ext rfl
-        have hpath := congrArg (fun g ↦ cap g (unitInterval.symm t)) (hHeight output)
+        have hpath := congrArg (fun g ↦ cap g (unitInterval.symm t)) (hHeight output output₀ hOutput)
         have hparam := congrArg (cap (roundGraphHeightChordOfSameHamiltonian G φ X Y P
-          (selectedPair_hamiltonian G φ X Y) output)) htime
+          (selectedPair_hamiltonian G φ X Y) output₀)) htime
         exact harc.symm.trans (hcap.trans ((hEndOutput t).trans (hpath.trans hparam)))
       · rw [stripStandardDisk_arc]
         have harc := congrArg eval (ContinuousMap.congr_fun (hEndArc 1) t)
         have hcap := congrArg (fun y : (F).TotalSpace ↦ (y.2 : ℂ)) (he 1 t)
-        have hpath := congrArg (fun g ↦ cap g t) (hHeight input)
+        have hpath := congrArg (fun g ↦ cap g t) (hHeight input input₀ hInput)
         exact harc.symm.trans (hcap.trans ((hEndInput t).trans hpath))
   rw [hpClass', hν] at hW
   have hRaw := selectedRawClassIndex_eq_of_winding G φ a labels x output
     (stripClassWithLabels D X Y u) C.loop.maslovIndex hW
-  refine ⟨c, hc, b, hb, hmap, hzero, hFred, ?_, ?_⟩
-  · rw [hIndex, hRaw, Fin.sum_univ_one]
-    rfl
-  · exact hParity
+  have hCapIndex (g₀ : HamiltonianChord P (L X) (L Y)) (g : (D).Generators X Y)
+      (h : g₀.val = g.val) :
+      (selectedStripReference G φ X Y g₀).index = selectedReferenceCapIndex G φ X Y a g := by
+    change (referenceChordCapModel G φ X Y (roundGraphHeightChordOfSameHamiltonian G φ X Y P
+      (selectedPair_hamiltonian G φ X Y) g₀)).index = _
+    unfold selectedReferenceCapIndex
+    exact referenceChordCap_index_congr G φ X Y _ _ _ _ _ _ h
+  rw [hRaw, Fin.sum_univ_one, hCapIndex output₀ output hOutput, hCapIndex input₀ input hInput]
+  rfl
+
+/-- At every actual strip, the selected full section derivative computes the
+integer given by the common capped signed class, with the original parity. -/
+theorem exists_stripSectionChart_index_eq_selectedRawClassIndex
+    (input output : (D).Generators X Y) (u : Strip input output) :
+    ∃ c : StripSectionChart ((D).pairData X Y) input output 4 δ,
+      c.SectionRealized ((D).pairData X Y) input output
+        (graphBranes G φ (V2.decoration X)) (graphBranes G φ (V2.decoration Y)) ∧
+      ∃ b ∈ c.core, c.map b = u.map ∧ c.sectionMap b = 0 ∧
+        (fderiv ℝ c.sectionMap b).IsFredholm ∧
+        (fderiv ℝ c.sectionMap b).index =
+          selectedRawClassIndex G φ a 1 labels (unaryInputs D X Y input) output
+            (stripClassWithLabels D X Y u) ∧
+        ((fderiv ℝ c.sectionMap b).index : ZMod 2) = (D).degree X Y input - (D).degree X Y output := by
+  let u' : Strip P input output := u
+  let ref (b : Bool) := selectedStripReference G φ X Y (if b then input else output)
+  let R₀ := harmonicAffineEndRadii normalizedTriangle le_rfl
+  obtain ⟨C, c, hc, b, hb, hmap, hzero, hFred, hIndex, hParity⟩ :=
+    exists_stripSectionChart_index_eq_cappedMaslov G φ u' ref R₀
+  exact ⟨c, hc, b, hb, hmap, hzero, hFred, hIndex.trans
+    (selectedStripCappingData_index_eq_rawClass G φ X Y a u' input output u rfl rfl rfl C), hParity⟩
 
 end JainFirst.Unconditional.Polygon.Index

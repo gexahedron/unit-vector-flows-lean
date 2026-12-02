@@ -212,3 +212,23 @@ public import JainFirst.Unconditional.Extraction.EnergyArea.SelectedReduction
 /-- info: 'JainFirst.Unconditional.Extraction.EnergyArea.energyAreaAcceptance_of_end_area' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Unconditional.Extraction.EnergyArea.energyAreaAcceptance_of_end_area
+
+/-- info: 'JainFirst.Unconditional.Extraction.EnergyArea.polygon_energy_identity_with_ends' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.Extraction.EnergyArea.polygon_energy_identity_with_ends
+
+/-- info: 'JainFirst.Unconditional.Extraction.EnergyArea.selectedPolygon_area_integrable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.Extraction.EnergyArea.selectedPolygon_area_integrable
+
+/-- info: 'JainFirst.Unconditional.Extraction.EnergyArea.selectedGeometry_endEnergyIdentity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.Extraction.EnergyArea.selectedGeometry_endEnergyIdentity
+
+/-- info: 'JainFirst.Unconditional.Extraction.EnergyArea.selectedGeometry_classEnergyIdentity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.Extraction.EnergyArea.selectedGeometry_classEnergyIdentity
+
+/-- info: 'JainFirst.Unconditional.Extraction.EnergyArea.selectedEnergyAreaAcceptance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.Extraction.EnergyArea.selectedEnergyAreaAcceptance

@@ -367,6 +367,7 @@ theorem final_poisson_aux {x y w c1 c2 P1 P2 A Q Sc m N s : ℝ} (hc1 : 0 ≤ c1
     exact mul_le_mul_of_nonneg_left hSQ (by positivity)
   nlinarith [e1, e2]
 
+set_option maxHeartbeats 800000 in
 /-- **The Poisson part of the curvature of the selected data.** At a point of the open disc,
 `|{K(∂_s), K(∂_t)}| ≤ κ ‖dw‖² Σ_B 1[core disc of B] / width_B²`, with
 `κ = (2·2ⁿ P1 + 4ⁿ P2 n N) n` depending only on the arity and the Poisson bounds. -/
