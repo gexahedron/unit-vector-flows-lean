@@ -7911,23 +7911,29 @@
       "id": "constant-chord-regularity",
       "title": "Regularity of the constant local strips",
       "group": "The four vertex generators",
-      "status": "partial",
-      "summary": "At a critical chord the tangent coefficient is ±ε and both normal boundary angles are π/2. Their positive modal gaps give the fixed local continuation operator index zero.",
+      "status": "proved",
+      "summary": "For 0 < ε and 2ε ≤ π, the actual native derivative at each of the four constant trine chords splits into tangent coefficient ±ε and two normal real/imaginary trace blocks with gaps π/2. It has a bounded inverse and Fredholm index zero at every weight 0 ≤ δ < ε. Fixed-local continuation data have the same actual nonlinear residual and derivative when their Hamiltonian vector field and J agree on the open tube.",
       "needs": [
         "four-chords",
         "constant-inverse"
       ],
       "files": [
-        "JainFirst/Pairwise/BalancedNativeData.lean",
-        "JainFirst/Native/StripAnalysis/StripScalarWeightGap.lean"
+        "JainFirst/Pairwise/TrineConstantRegularity.lean",
+        "JainFirst/Pairwise/TrineConstantContinuation.lean",
+        "JainFirst/Pairwise/TrineConstantOperator.lean",
+        "JainFirst/Pairwise/TrineConstantSection.lean",
+        "JainFirst/Pairwise/TrineConstantTube.lean",
+        "JainFirst/Pairwise/TrineConstantTubeGeometry.lean",
+        "JainFirst/Pairwise/TrineConstantRegularityAudit.lean"
       ],
       "done": [
-        "The scalar constant-potential and transverse-line estimates are available."
+        "exists_trineConstantLinearization_regular constructs the actual stationary native chart and genuine Fréchet derivative, with bounded inverse, surjectivity, Fredholmhood and index zero uniformly at all four chords for 0 ≤ δ < ε. Full geometric SectionRealized holds at positive weights.",
+        "The derivative and geometric residual are identified on the completed section and its dense smooth core; the native boundary planes, tangent frames and uniform bounds are proved from the literal trine geometry.",
+        "trineConstantContinuation_acceptance constructs an actual stationary ContinuationStrip and reuses the same nonlinear section, residual and inverse whenever X_H and J are fixed on the whole open tube. Arbitrary length/time dependence is permitted outside the tube; the class contains ofStripData(globalData ε).",
+        "All six implementation files, the guarded standard-axiom audit and independent mathematical scope review passed strict checks."
       ],
       "partial": [],
-      "todo": [
-        "Identify these blocks and their direct sum with the native constant-chord linearization."
-      ],
+      "todo": [],
       "paper": "s5",
       "paperLabel": "§5"
     },
