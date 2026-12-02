@@ -975,3 +975,11 @@ example : JainFirst.Pairwise.WitnessConstruction .increasing → JainFirst.JainF
 /-- info: 'JainFirst.Pairwise.TrineAmbient.trineNativeClassArea_eq_energy_sub_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Pairwise.TrineAmbient.trineNativeClassArea_eq_energy_sub_hamiltonian
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.trineArcSectionChart_core_residual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.trineArcSectionChart_core_residual
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.exists_trineArcLinearization_regular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.exists_trineArcLinearization_regular

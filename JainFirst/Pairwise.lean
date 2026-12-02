@@ -5,6 +5,7 @@ public import JainFirst.Pairwise.BalancedArcRegularity
 public import JainFirst.Pairwise.PlaneHandleCylinders
 public import JainFirst.Pairwise.PlaneHandleSmoothing
 public import JainFirst.Pairwise.TrineNativeClassArea
+public import JainFirst.Pairwise.TrineArcRegularity
 public import JainFirst.Native.BlockDeterminantMaslov
 public import JainFirst.Floer.SplitProductRigidStrips
 public import JainFirst.Native.BlockG2Translation
