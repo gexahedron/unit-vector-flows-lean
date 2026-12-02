@@ -3826,18 +3826,27 @@
     {
       "id": "bubble-energy",
       "title": "Bubble energy quantization",
-      "status": "partial",
+      "status": "proved",
       "group": "Stable extraction",
-      "summary": "Establish the energy threshold controlling actual sphere and boundary-disc bubbling in the required families.",
+      "summary": "One positive threshold controls actual nonconstant sphere and boundary-disc bubbles in the selected polygon and strip families, uniformly before the seed, arity, labels, domain and frozen node. Every nonconstant tame sphere in a finite round sphere product has energy at least 4π; the four actual compact embedded boundary labels have one common positive disc cost.",
       "needs": [
         "small-energy"
       ],
       "files": [
-        "JainFirst/Native/BlockC2SmallEnergy.lean",
-        "JainFirst/Native/BlockC2SphereAreaChern.lean",
-        "JainFirst/NativeInterface/V2/Boundary.lean"
+        "JainFirst/Unconditional/Extraction/BubbleEnergy/SelectedBubbles.lean",
+        "JainFirst/Unconditional/Extraction/BubbleEnergy/BubbleEnergyAudit.lean",
+        "JainFirst/Unconditional/Extraction/SmallEnergy/SelectedLabels.lean",
+        "JainFirst/Unconditional/Polygon/Spec/SelectedCoherence.lean",
+        "JainFirst/Native/BlockC2SphereDegree.lean",
+        "JainFirst/CompactnessG3a.lean"
       ],
-      "done": [],
+      "done": [
+        "sphereProduct_sphere_area_mem_four_pi proves the signed finite-product sphere area is 4π times an integer, without a nonempty-product restriction or a choice of frozen structure. Tame positivity gives the exact 4π sphere lower bound.",
+        "exists_pos_selected_disc_area_gap takes a finite minimum over the four literal compact embedded graph boundary labels, without assuming graph monotonicity or a pre-existing area gap.",
+        "exists_pos_selected_node_bubble_area_gap covers actual interior and boundary frozen structures in every polygon arity, including nullary and unary domains. Native coherence supplies the exact boundary product structure.",
+        "exists_pos_selected_strip_bubble_area_gap covers actual selected time-frozen strip spheres and both endpoint-frozen disc structures. The threshold is chosen before every seed and ordered label pair.",
+        "Strict Lean compilation, the guarded standard-axiom audit and independent mathematical scope review passed. The statements concern actual tame frozen-node families; they make no claim about unrestricted building carriers."
+      ],
       "partial": [],
       "todo": [],
       "paper": "foundations",
