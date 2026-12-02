@@ -90,6 +90,9 @@ public import JainFirst.BoundaryBootstrapRemoval
 public import JainFirst.BoundaryBootstrapSupport
 public import JainFirst.BoundaryBootstrapTangential
 public import JainFirst.BoundaryBootstrapTwisted
+public import JainFirst.BubbleAnnulusEnergy
+public import JainFirst.BubbleAnnulusGraph
+public import JainFirst.BubbleHalfAnnulusEnergy
 public import JainFirst.ChordCapDiscGrading
 public import JainFirst.ChordCapRotation
 public import JainFirst.CliffordAInfinityTotal
