@@ -8,6 +8,8 @@ public import JainFirst.StripPrismRelativeArea
 public import TauCeti.AlgebraicTopology.Sphere.SimplyConnected
 public import TauCeti.AlgebraicTopology.FundamentalGroup.Product
 import all JainFirst.Native.BlockC2Area
+import all JainFirst.Native.BlockC2LowerArea
+import all JainFirst.Native.BlockC2UpperArea
 import all JainFirst.Native.BlockC2AreaAtlas
 import all JainFirst.Native.BlockGDiscCoordinates
 import all JainFirst.RelativeEvaluation

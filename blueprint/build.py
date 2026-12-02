@@ -9,6 +9,7 @@ import re
 import subprocess
 import textwrap
 import xml.etree.ElementTree as ET
+from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -142,8 +143,14 @@ def fixed_graph(data):
 
 def write_page(template, data, svg):
     payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+    status_counts = Counter(node["status"] for node in data["nodes"])
+    legend = "\n".join(
+        f'    <span><i class="key {status}"></i>{label} ({status_counts[status]})</span>'
+        for status, label in STATUS_NAMES.items()
+    )
     page = template.replace("/*BLUEPRINT_DATA*/", payload)
     page = page.replace("<!--BLUEPRINT_DAG-->", svg)
+    page = page.replace("<!--BLUEPRINT_LEGEND-->", legend)
     (HERE / "index.html").write_text(page)
     (HERE / "dependency_graph.svg").write_text(svg)
 
@@ -268,6 +275,7 @@ def main():
     template = (HERE / "template.html").read_text()
     assert template.count("/*BLUEPRINT_DATA*/") == 1
     assert template.count("<!--BLUEPRINT_DAG-->") == 1
+    assert template.count("<!--BLUEPRINT_LEGEND-->") == 1
     if args.freeze is not None:
         freeze(data, args.freeze)
     svg = fixed_graph(data)

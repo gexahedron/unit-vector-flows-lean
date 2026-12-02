@@ -42,13 +42,19 @@ def ClosedClasses (t : ℝ) : Submodule ℤ (Native.BlockG.StripRelativeClass t)
 /-- A closed labelled class has an integral-pi area period, without an index hypothesis. -/
 theorem exists_int_area_closed {t : ℝ} (B : ClosedClasses t) :
     ∃ m : ℤ, blockClassArea t B.val = Real.pi * m := by
-  letI := simplyConnected_block
+  let := simplyConnected_block
   let x : Fin 3 → UnitSphere := fun _ ↦ roundSphereNorth
+  have hB : PolygonClass.boundary (X := TopCat.of (Fin 3 → UnitSphere))
+      (stripLabels (vertexTorus t) trine) B.val =
+        PolygonClass.boundary (X := TopCat.of (Fin 3 → UnitSphere))
+          (stripLabels (vertexTorus t) trine) 0 := by
+    rw [map_zero]
+    exact B.property
   obtain ⟨m, hm⟩ := StripCompactness.exists_int_period_of_boundary_eq
     (X := TopCat.of (Fin 3 → UnitSphere)) (stripLabels (vertexTorus t) trine) false
     (StripCompactness.exactAt_one_of_simplyConnected x)
     (blockClassArea t).toAddMonoidHom Real.pi (area_disc_period t)
-    (a := B.val) (b := 0) (by simpa using B.property)
+    (a := B.val) (b := 0) hB
   exact ⟨m, by simpa using hm⟩
 
 private def closedValue {t : ℝ} (B : ClosedClasses t) : ℤ :=
@@ -78,9 +84,12 @@ theorem area_eq_pi_closedMaslov {t : ℝ} (B : ClosedClasses t) :
 /-- A relative disc inclusion lies in the actual closed labelled class group. -/
 def closedDisc (t : ℝ) (j : Bool)
     (B : ↥((TopPair.ofSubset (X := TopCat.of (Fin 3 → UnitSphere))
-      (stripLabels (vertexTorus t) trine j)).singularHomology Zₘ 2)) : ClosedClasses t :=
-  ⟨PolygonClass.disc (stripLabels (vertexTorus t) trine) j B,
-    PolygonClass.boundary_disc _ j B⟩
+      (stripLabels (vertexTorus t) trine j)).singularHomology Zₘ 2)) : ClosedClasses t := by
+  let X := TopCat.of (Fin 3 → UnitSphere)
+  let L : Bool → Set X := stripLabels (vertexTorus t) trine
+  refine ⟨PolygonClass.disc (X := X) L j B, ?_⟩
+  change PolygonClass.boundary (X := X) L (PolygonClass.disc (X := X) L j B) = 0
+  exact PolygonClass.boundary_disc (X := X) L j B
 
 /-- The closed-class homomorphism restricts to the literal lower Maslov index. -/
 theorem closedMaslov_lower (t : ℝ) (B : DiscClass (vertexTorus t)) :
