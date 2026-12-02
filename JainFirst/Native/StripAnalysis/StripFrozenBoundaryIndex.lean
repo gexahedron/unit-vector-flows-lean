@@ -33,8 +33,9 @@ local notation "tail" b => (ite (b = true) (atTop : Filter ℝ) atBot)
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
 /-- Freeze the two literal boundaries by a complex gauge and retain its exponential
-convergence to the identity on both boundary edges. The gauge preserves the actual index. -/
-theorem exists_fredholm_stripFrozenBoundary_index_with_asymptoticGauge
+convergence to the identity on both boundary edges. The norm bound also lets the
+edge gauge deform to the identity through complex isomorphisms. -/
+theorem exists_fredholm_stripFrozenBoundary_index_with_edge_homotopy
     (hJ : form.Compatible J) (hMetric : ∀ v w : V, ⟪v, w⟫ = form v (J w))
     (P : PlaneField) (Q : Bool → Bool → Submodule ℝ V)
     (hP : ∀ b s, form.IsLagrangian (P b s)) (hQ : ∀ d b, form.IsLagrangian (Q d b))
@@ -53,6 +54,8 @@ theorem exists_fredholm_stripFrozenBoundary_index_with_asymptoticGauge
       (stripConstantPrincipal J.toLinearMap.toContinuousLinearMap δ P' 4).IsFredholm ∧
       (stripConstantPrincipal J.toLinearMap.toContinuousLinearMap δ P' 4).index =
         (stripConstantPrincipal J.toLinearMap.toContinuousLinearMap δ P 4).index ∧
+      (∀ z v, A z (J v) = J (A z v)) ∧
+      (∀ (b : Bool) s, ‖A (s, if b then 1 else 0) - 1‖ ≤ 1 / 2) ∧
       ∃ C ≥ (0 : ℝ), ∀ (b : Bool) s,
         ‖A (s, if b then 1 else 0) - 1‖ ≤ C * Real.exp (-κ * |s|) := by
   classical
@@ -107,10 +110,42 @@ theorem exists_fredholm_stripFrozenBoundary_index_with_asymptoticGauge
       N N (fun z hz ↦ (hJet z (hSub hz)).1)
       (fun z hz ↦ (hJet z (hSub hz)).2.1)
       hκ hN (fun z hz ↦ (hJet z (hSub hz)).2.2) hFred
-    refine ⟨h.1, h.2, K, hK, fun b s ↦ ?_⟩
-    rw [hEdge b s, show 1 + C b s - 1 = C b s by abel]
-    exact (le_add_of_nonneg_right (norm_nonneg _)).trans
-      ((hDecay b s).trans (mul_le_mul_of_nonneg_right (hKM b) (Real.exp_nonneg _)))
+    refine ⟨h.1, h.2, hAJ, ?_, K, hK, ?_⟩
+    · intro b s
+      rw [hEdge b s, show 1 + C b s - 1 = C b s by abel]
+      exact hSmall b s
+    · intro b s
+      rw [hEdge b s, show 1 + C b s - 1 = C b s by abel]
+      exact (le_add_of_nonneg_right (norm_nonneg _)).trans
+        ((hDecay b s).trans (mul_le_mul_of_nonneg_right (hKM b) (Real.exp_nonneg _)))
+
+/-- Freeze both literal boundaries with an index-preserving gauge converging
+exponentially to the identity on the boundary edges. -/
+theorem exists_fredholm_stripFrozenBoundary_index_with_asymptoticGauge
+    (hJ : form.Compatible J) (hMetric : ∀ v w : V, ⟪v, w⟫ = form v (J w))
+    (P : PlaneField) (Q : Bool → Bool → Submodule ℝ V)
+    (hP : ∀ b s, form.IsLagrangian (P b s)) (hQ : ∀ d b, form.IsLagrangian (Q d b))
+    (hProj : ∀ b, ContDiff ℝ ∞ (fun s ↦ (P b s).starProjection))
+    {κ : ℝ} (hκ : 0 < κ)
+    (hTail : ∀ b d, ∃ B ≥ (0 : ℝ), ∀ᶠ s in tail d,
+      ‖(P b s).starProjection - (Q d b).starProjection‖ +
+        ‖deriv (fun r ↦ (P b r).starProjection) s‖ ≤ B * Real.exp (-κ * |s|))
+    (δ : ℝ) (hδ : 0 ≤ δ)
+    (hFred : (stripConstantPrincipal J.toLinearMap.toContinuousLinearMap δ P 4).IsFredholm) :
+    ∃ (P' : PlaneField) (A : Pt → Endomorphism) (R : ℝ), 0 < R ∧
+      ContDiff ℝ ∞ A ∧ (∀ z, (A z).IsInvertible) ∧
+      (∀ (b : Bool) s, P' b s = (P b s).map (A (s, if b then 1 else 0)).toLinearMap) ∧
+      (∀ b s, form.IsLagrangian (P' b s)) ∧
+      (∀ (b d : Bool) s, (if d then R ≤ s else s ≤ -R) → P' b s = Q d b) ∧
+      (stripConstantPrincipal J.toLinearMap.toContinuousLinearMap δ P' 4).IsFredholm ∧
+      (stripConstantPrincipal J.toLinearMap.toContinuousLinearMap δ P' 4).index =
+        (stripConstantPrincipal J.toLinearMap.toContinuousLinearMap δ P 4).index ∧
+      ∃ C ≥ (0 : ℝ), ∀ (b : Bool) s,
+        ‖A (s, if b then 1 else 0) - 1‖ ≤ C * Real.exp (-κ * |s|) := by
+  obtain ⟨P', A, R, hR, hA, hInv, hPlane, hLag, hEnd, hFred', hI, _, _, hDecay⟩ :=
+    exists_fredholm_stripFrozenBoundary_index_with_edge_homotopy hJ hMetric P Q hP hQ hProj hκ
+      hTail δ hδ hFred
+  exact ⟨P', A, R, hR, hA, hInv, hPlane, hLag, hEnd, hFred', hI, hDecay⟩
 
 /-- An actual moving Lagrangian boundary can be made constant at the two limiting
 transverse models without changing the Fredholm index of its literal (W^{1,4}) completion. -/

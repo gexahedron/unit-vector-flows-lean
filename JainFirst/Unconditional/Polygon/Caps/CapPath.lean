@@ -360,8 +360,11 @@ theorem ofFrame_frame (F : ℝ → V →L[ℝ] V) (hF : ContDiff ℝ ∞ F)
 
 /-- **Existence of cap paths** for transverse Lagrangian end planes of a compatible pair: the graph
 path `x ↦ (1 - λ x) • 1 + λ x • B`. -/
-theorem CapPath.nonempty (hJ : Ω.Compatible J) (hs : Ω.IsLagrangian Λs) (he : Ω.IsLagrangian Λe)
-    (hT : Disjoint Λs Λe) : Nonempty (CapPath Ω J Λs Λe) := by
+theorem exists_graphCapPath (hJ : Ω.Compatible J) (hs : Ω.IsLagrangian Λs) (he : Ω.IsLagrangian Λe)
+    (hT : Disjoint Λs Λe) :
+    ∃ γ : CapPath Ω J Λs Λe, ∃ B : V →ₗ[ℝ] V, (∀ w ∈ Λs, B w ∈ Λe) ∧
+      (∀ w ∈ Λs, B w - J w ∈ Λs) ∧
+      ∀ x w, γ.frame x w = interpolate B (capTransition x) w := by
   obtain ⟨B, hBJ, hBe, hBs⟩ := exists_graphEnd hJ hs he hT
   let Bc : V →L[ℝ] V := LinearMap.toContinuousLinearMap B
   let F : ℝ → V →L[ℝ] V := fun x ↦
@@ -383,29 +386,87 @@ theorem CapPath.nonempty (hJ : Ω.Compatible J) (hs : Ω.IsLagrangian Λs) (he :
     have h := injective_of_complexLinear hJ hs (F x : V →ₗ[ℝ] V) (hJF x) (hlag x) (fun w hw hw0 ↦
       interpolate_injOn hJ hs B hBs (capTransition x) hw (by rw [← hFL]; exact hw0))
     exact h
-  refine ⟨ofFrame F hF hinj hJF (fun x hx ↦ ?_) (fun x hx ↦ ?_) hlag ?_⟩
-  · ext v
-    simp [F, capTransition_of_le hx]
-  · simp only [F, capTransition_of_ge hx, capTransition_of_ge le_rfl]
-  · have h1 : (F 1 : V →ₗ[ℝ] V) = B := by
-      ext v
-      simp [F, Bc, capTransition_of_ge le_rfl]
-    rw [h1]
-    refine Submodule.eq_of_le_of_finrank_eq ?_ ?_
-    · rintro _ ⟨w, hw, rfl⟩
-      exact hBe w hw
-    · have h2 := finrank_map_interpolate hJ hs B hBs 1
-      have h3 : interpolate B 1 = B := by
+  have hex : ∃ γ : CapPath Ω J Λs Λe, γ.frame = F := by
+    refine ⟨ofFrame F hF hinj hJF (fun x hx ↦ ?_) (fun x hx ↦ ?_) hlag ?_, rfl⟩
+    · ext v
+      simp [F, capTransition_of_le hx]
+    · simp only [F, capTransition_of_ge hx, capTransition_of_ge le_rfl]
+    · have h1 : (F 1 : V →ₗ[ℝ] V) = B := by
         ext v
-        simp [interpolate_apply]
-      rw [h3] at h2
-      rw [h2]
-      have h4 := hs.two_mul_finrank
-      have h5 := he.two_mul_finrank
-      omega
+        simp [F, Bc, capTransition_of_ge le_rfl]
+      rw [h1]
+      refine Submodule.eq_of_le_of_finrank_eq ?_ ?_
+      · rintro _ ⟨w, hw, rfl⟩
+        exact hBe w hw
+      · have h2 := finrank_map_interpolate hJ hs B hBs 1
+        have h3 : interpolate B 1 = B := by
+          ext v
+          simp [interpolate_apply]
+        rw [h3] at h2
+        rw [h2]
+        have h4 := hs.two_mul_finrank
+        have h5 := he.two_mul_finrank
+        omega
+  obtain ⟨γ, hγ⟩ := hex
+  refine ⟨γ, B, hBe, hBs, fun x w ↦ ?_⟩
+  rw [hγ]
+  exact DFunLike.congr_fun (hFL x) w
+
+/-- The graph-interpolation cap, with the half-plane end convention. -/
+def graphCapPath (hJ : Ω.Compatible J) (hs : Ω.IsLagrangian Λs) (he : Ω.IsLagrangian Λe)
+    (hT : Disjoint Λs Λe) : CapPath Ω J Λs Λe :=
+  (exists_graphCapPath hJ hs he hT).choose
+
+/-- The graph-interpolation construction gives a cap path for any transverse
+Lagrangian pair. -/
+theorem CapPath.nonempty (hJ : Ω.Compatible J) (hs : Ω.IsLagrangian Λs) (he : Ω.IsLagrangian Λe)
+    (hT : Disjoint Λs Λe) : Nonempty (CapPath Ω J Λs Λe) :=
+  ⟨graphCapPath hJ hs he hT⟩
 
 end Construction
 
+/-- The graph-interpolation cap planes depend only on the two end planes and their
+complex structure. The model forms can be chosen independently on either side. -/
+theorem graphCapPath_plane_map {V V' : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [FiniteDimensional ℝ V] [NormedAddCommGroup V'] [NormedSpace ℝ V'] [FiniteDimensional ℝ V']
+    {Ω : SymplecticForm V} {J : AlmostComplexStructure V} {Λs Λe : Submodule ℝ V}
+    {Ω' : SymplecticForm V'} {J' : AlmostComplexStructure V'} {Λs' Λe' : Submodule ℝ V'}
+    (hJ : Ω.Compatible J) (hs : Ω.IsLagrangian Λs) (he : Ω.IsLagrangian Λe) (hT : Disjoint Λs Λe)
+    (hJ' : Ω'.Compatible J') (hs' : Ω'.IsLagrangian Λs') (he' : Ω'.IsLagrangian Λe')
+    (hT' : Disjoint Λs' Λe') (A : V ≃L[ℝ] V')
+    (hA : ∀ v, A (J v) = J' (A v)) (hAs : Λs.map A.toLinearMap = Λs')
+    (hAe : Λe.map A.toLinearMap = Λe') (x : ℝ) :
+    ((graphCapPath hJ hs he hT).plane x).map A.toLinearMap = (graphCapPath hJ' hs' he' hT').plane x := by
+  obtain ⟨B, hBe, hBs, hB⟩ := (exists_graphCapPath hJ hs he hT).choose_spec
+  obtain ⟨B', hB'e, hB's, hB'⟩ := (exists_graphCapPath hJ' hs' he' hT').choose_spec
+  have hc : ∀ w ∈ Λs, B' (A w) = A (B w) := by
+    intro w hw
+    have hw' : A w ∈ Λs' := hAs ▸ Submodule.mem_map_of_mem hw
+    have heq : B' (A w) - A (B w) =
+        (B' (A w) - J' (A w)) - A (B w - J w) := by
+      rw [map_sub, hA]
+      abel
+    apply sub_eq_zero.mp
+    apply (Submodule.disjoint_def.mp hT') _
+    · rw [heq]
+      exact Λs'.sub_mem (hB's _ hw') (hAs ▸ Submodule.mem_map_of_mem (hBs _ hw))
+    · exact Λe'.sub_mem (hB'e _ hw') (hAe ▸ Submodule.mem_map_of_mem (hBe _ hw))
+  have hframe (w : V) (hw : w ∈ Λs) :
+      A ((graphCapPath hJ hs he hT).frame x w) = (graphCapPath hJ' hs' he' hT').frame x (A w) := by
+    unfold graphCapPath
+    rw [hB, hB', interpolate_apply, interpolate_apply, hc w hw, map_add, map_smul, map_smul]
+  ext v
+  constructor
+  · intro hv
+    obtain ⟨u, hu, rfl⟩ := Submodule.mem_map.mp hv
+    obtain ⟨w, hw, rfl⟩ := Submodule.mem_map.mp hu
+    exact Submodule.mem_map.mpr ⟨A w, hAs ▸ Submodule.mem_map_of_mem hw, (hframe w hw).symm⟩
+  · intro hv
+    obtain ⟨u, hu, rfl⟩ := Submodule.mem_map.mp hv
+    rw [← hAs] at hu
+    obtain ⟨w, hw, rfl⟩ := Submodule.mem_map.mp hu
+    exact Submodule.mem_map.mpr ⟨(graphCapPath hJ hs he hT).frame x w,
+      Submodule.mem_map_of_mem hw, hframe w hw⟩
 
 section Rotation
 

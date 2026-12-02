@@ -57,7 +57,8 @@ abbrev maslovDiskBoundaryPoint (t : I) : (D₂).snd :=
 
 /-- A determinant section in a prescribed extending frame has the boundary direction and
 winding of the given Maslov loop. -/
-theorem determinantSquareSection_diskCoordinates {F : Type}
+theorem determinantSquareSection_diskCoordinates {B : Type} [TopologicalSpace B]
+    {C : VectorBundleCore ℂ B ℂ ι} {F : Type}
     [NormedAddCommGroup F] [NormedSpace ℂ F]
     (s : P ⟶ thomPair ℂ C.Fiber) (u : D₂ ⟶ P)
     (v : C((D₂).fst, C.TotalSpace)) (hv : ∀ z, (v z).2 ≠ 0)
@@ -81,7 +82,7 @@ theorem determinantSquareSection_diskCoordinates {F : Type}
     let d : ℂ := (v z).2
     have hd : d ≠ 0 := hv z
     have ha' : r = a z * d := (div_mul_cancel₀ r hd).symm
-    exact (congrArg (fun x : P.fst => (⟨x, r⟩ : C.TotalSpace)) (hproj z)).trans
+    exact (congrArg (fun x : B => (⟨x, r⟩ : C.TotalSpace)) (hproj z)).trans
       (congrArg (fun c : ℂ => (⟨(v z).proj, c⟩ : C.TotalSpace)) ha')
   have ha : Continuous a := continuous_iff_continuousAt.2 fun z =>
     TauCeti.VectorBundle.continuousAt_of_eventually_eq_smul v.continuous.continuousAt

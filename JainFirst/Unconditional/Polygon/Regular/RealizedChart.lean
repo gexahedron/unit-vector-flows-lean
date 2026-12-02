@@ -153,9 +153,10 @@ theorem selected_hEnd (q : Λ) {n : ℕ} (hn : 2 ≤ n) (X : Fin (n + 1) → Lab
 
 variable {m : ℕ} {hn : 2 ≤ m + 2} {X : Fin (m + 3) → Label}
 
-set_option maxHeartbeats 1600000 in
-/-- **A realized native chart (parity-free) on the good region at a regular parameter.** -/
-theorem exists_goodRealizedChart (cov : GoodCover G φ) {q : Λ} (hq : cov.RegularAt q)
+set_option maxHeartbeats 2800000 in
+/-- Realization on the good region, retaining the native section, source and
+the readback of its actual representatives. -/
+theorem exists_goodRealizedChart_with_witness (cov : GoodCover G φ) {q : Λ} (hq : cov.RegularAt q)
     (j : cov.ι (m + 2) hn X)
     {x : ∀ i : Fin (m + 2), (selectedGeometry G φ q).Generators (X i.castSucc) (X i.succ)}
     {z : (selectedGeometry G φ q).Generators (X 0) (X (Fin.last (m + 2)))}
@@ -177,7 +178,17 @@ theorem exists_goodRealizedChart (cov : GoodCover G φ) {q : Λ} (hq : cov.Regul
           (harmonicNormalizedSource hn (cov.chart (m + 2) hn X j).1.d).discTransportInverse
             b.val.2) v.val.1.surface →
         moduliPoint (selectedGeometry G φ q) X x z v ∈ C.quotientChart.target) ∧
-      ((cov.chart (m + 2) hn X j).2.CentreParity → C.ParityFormula (selectedGeometry G φ q) X x z) := by
+      ((cov.chart (m + 2) hn X j).2.CentreParity → C.ParityFormula (selectedGeometry G φ q) X x z) ∧
+      (let c := cov.chart (m + 2) hn X j
+       let N := fun b ↦ c.2.model.sectionMap (q, b)
+       let U := goodRegion c q
+       ∃ (represent : {b // b ∈ U ∧ N b = 0} → (selectedGeometry G φ q).Configurations X x z)
+         (qc : OpenPartialHomeomorph {b // N b = 0} ((selectedGeometry G φ q).Moduli X x z)),
+         C = nativePolygonChart (selectedGeometry G φ q) hn X x z c.1.d c.2.model.T N U
+            represent qc ∧
+         ∀ b, (represent b).val.1 = (harmonicNormalizedSource hn c.1.d).domain b.val.2 ∧
+           (represent b).val.2.solution.toFun = c.2.model.T.map b.val.1 ∘
+             (harmonicNormalizedSource hn c.1.d).discTransportInverse b.val.2) := by
   classical
   set c := cov.chart (m + 2) hn X j with hcdef
   set Src := harmonicNormalizedSource hn c.1.d with hSrc
@@ -198,7 +209,8 @@ theorem exists_goodRealizedChart (cov : GoodCover G φ) {q : Λ} (hq : cov.Regul
   obtain ⟨qc, hqc⟩ := exists_goodQuotientChart c q hx hz represent (fun b ↦ (hrep b).1)
     (fun b ↦ (hrep b).2) b₀
   refine ⟨nativePolygonChart (selectedGeometry G φ q) hn X x z c.1.d c.2.model.T
-    (fun b ↦ c.2.model.sectionMap (q, b)) (goodRegion c q) represent qc, ?_, ?_, ?_⟩
+    (fun b ↦ c.2.model.sectionMap (q, b)) (goodRegion c q) represent qc,
+    ?_, ?_, ?_, ⟨represent, qc, rfl, hrep⟩⟩
   · -- realization
     obtain ⟨Cn, hCn, hNb⟩ := c.2.model.vertical_bound
     have hfix : ∀ b ∈ c.2.model.T.core Src.transportParameters,
@@ -257,8 +269,16 @@ theorem exists_goodRealizedChart (cov : GoodCover G φ) {q : Λ} (hq : cov.Regul
     obtain ⟨hCD, -, -, -, hFix, hFixIdx⟩ := c.2.regular _ hb.1
     have hdiff : DifferentiableAt ℝ c.2.model.sectionMap (q, b) := hCD.differentiableAt (by simp)
     have hslice := fderiv_slice_eq hdiff
-    change ((fderiv ℝ (fun b ↦ c.2.model.sectionMap (q, b)) b).index : ZMod 2) = _
-    rw [polygonIndex_mod_two_iff_fixed hn _ (by rw [hslice]; exact hFix), hslice, hFixIdx]
+    let D₀ := fderiv ℝ (fun y ↦ c.2.model.sectionMap (q, y)) b
+    have hFixSlice : (D₀.comp (ContinuousLinearMap.inl ℝ c.2.model.W (Fin (m + 2 - 2) → ℝ))).IsFredholm := by
+      dsimp only [D₀]
+      rw [hslice]
+      exact hFix
+    change (D₀.index : ZMod 2) = _
+    apply (polygonIndex_mod_two_iff_fixed hn D₀ hFixSlice
+      (fun i ↦ (selectedGeometry G φ q).degree _ _ (x i)) ((selectedGeometry G φ q).degree _ _ z)).2
+    dsimp only [D₀]
+    rw [hslice, hFixIdx]
     have hpar' := hpar
     simp only [SelectedNativeChart.CentreParity, SelectedUniversalChart.CentreParity] at hpar'
     change ((c.2.model.centreDerivative.index : ℤ) : ZMod 2) = _ at hpar'
@@ -266,5 +286,34 @@ theorem exists_goodRealizedChart (cov : GoodCover G φ) {q : Λ} (hq : cov.Regul
     rw [show x = fun i ↦ selectedGeneratorsSeedEquiv G φ c.1.a q _ _ (c.1.x i) from funext hx, hz]
     simp only [selectedGeometry_degree_seed]
     rfl
+
+set_option maxHeartbeats 1600000 in
+/-- **A realized native chart (parity-free) on the good region at a regular parameter.** -/
+theorem exists_goodRealizedChart (cov : GoodCover G φ) {q : Λ} (hq : cov.RegularAt q)
+    (j : cov.ι (m + 2) hn X)
+    {x : ∀ i : Fin (m + 2), (selectedGeometry G φ q).Generators (X i.castSucc) (X i.succ)}
+    {z : (selectedGeometry G φ q).Generators (X 0) (X (Fin.last (m + 2)))}
+    (hx : ∀ i, x i = selectedGeneratorsSeedEquiv G φ (cov.chart (m + 2) hn X j).1.a q _ _
+      ((cov.chart (m + 2) hn X j).1.x i))
+    (hz : z = selectedGeneratorsSeedEquiv G φ (cov.chart (m + 2) hn X j).1.a q _ _
+      (cov.chart (m + 2) hn X j).1.z)
+    (b₀ : {b // b ∈ goodRegion (cov.chart (m + 2) hn X j) q ∧
+      (cov.chart (m + 2) hn X j).2.model.sectionMap (q, b) = 0})
+    (gap : Fin (m + 3) → ℝ) (hgap : selectedWeight G φ < gap 0) :
+    ∃ C : PolygonChart (selectedGeometry G φ q) X x z 4,
+      C.RealizedExceptParity (selectedGeometry G φ q) X x z hn (selectedBranes G φ)
+        (selectedWeight G φ) gap ∧
+      (∀ (b : {b // b ∈ goodRegion (cov.chart (m + 2) hn X j) q ∧
+          (cov.chart (m + 2) hn X j).2.model.sectionMap (q, b) = 0})
+        (v : (selectedGeometry G φ q).Configurations X x z),
+        v.val.1 = (harmonicNormalizedSource hn (cov.chart (m + 2) hn X j).1.d).domain b.val.2 →
+        EqOn v.val.2.solution.toFun ((cov.chart (m + 2) hn X j).2.model.T.map b.val.1 ∘
+          (harmonicNormalizedSource hn (cov.chart (m + 2) hn X j).1.d).discTransportInverse
+            b.val.2) v.val.1.surface →
+        moduliPoint (selectedGeometry G φ q) X x z v ∈ C.quotientChart.target) ∧
+      ((cov.chart (m + 2) hn X j).2.CentreParity → C.ParityFormula (selectedGeometry G φ q) X x z) := by
+  obtain ⟨C, hreal, hcov, hpar, _⟩ :=
+    exists_goodRealizedChart_with_witness cov hq j hx hz b₀ gap hgap
+  exact ⟨C, hreal, hcov, hpar⟩
 
 end JainFirst.Unconditional.Polygon.Regular
