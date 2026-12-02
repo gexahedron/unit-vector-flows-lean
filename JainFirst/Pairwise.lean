@@ -40,5 +40,11 @@ public import JainFirst.Pairwise.TrineFrozenDiscNeighbourhoods
 public import JainFirst.Pairwise.SphereEndShearConfinement
 public import JainFirst.Pairwise.SimultaneousHamiltonianImage
 public import JainFirst.Pairwise.SphereEndHamiltonianIdentification
+public import JainFirst.Floer.StripBreakCutClass
+public import JainFirst.Floer.StripBreakPhysicalCuts
+public import JainFirst.Floer.SignedSquareEmbeddedRetracts
+public import JainFirst.Pairwise.HamiltonianImageStripData
+public import JainFirst.Pairwise.SignedSquareEndpointGauge
+public import JainFirst.Native.StripAnalysis.StripJetCompactPotentialIndex
 
 /-! The pairwise graph theorem and its geometric inputs. -/
