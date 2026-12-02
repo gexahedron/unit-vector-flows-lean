@@ -952,8 +952,49 @@
       "title": "Energy of every relevant same-circle strip",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "mixed-energy",
-        "four-chords"
+        "same-circle-class-area",
+        "same-circle-relative-index",
+        "four-chords",
+        "balanced-arc-energy",
+        "mixed-energy"
+      ]
+    },
+    {
+      "id": "strip-area-limit",
+      "title": "Improper symplectic area of an actual strip",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "signed-classes"
+      ]
+    },
+    {
+      "id": "trine-chord-correction",
+      "title": "Hamiltonian correction for the four trine chords",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "strip-area-limit",
+        "four-global-arcs"
+      ]
+    },
+    {
+      "id": "same-circle-class-area",
+      "title": "Identify the area of the same-ended relative class",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "trine-chord-correction",
+        "signed-classes",
+        "capped-area-identity"
+      ]
+    },
+    {
+      "id": "same-circle-relative-index",
+      "title": "Integer index difference for the glued strip class",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "mixed-index",
+        "polygon-index",
+        "cap-degree",
+        "signed-classes"
       ]
     },
     {
@@ -961,23 +1002,48 @@
       "title": "Energy cost of leaving a vertex tube",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "fixed-vertex-confinement",
+        "scaled-confinement",
         "varying-vertex-data",
         "same-circle-energy"
       ]
     },
     {
       "id": "varying-vertex-data",
-      "title": "Regular perturbations preserving the local models",
+      "title": "One anti-invariant regular structure at the chosen scales",
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "ambient-strip-data",
+        "native-antipodal-data",
+        "free-reversal-points",
+        "arc-regularity",
         "fixed-vertex-family"
+      ]
+    },
+    {
+      "id": "nearby-regular-counts",
+      "title": "Compare index-one counts with nearby regular data",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "varying-vertex-data",
+        "strip-compactness",
+        "mixed-index",
+        "mixed-energy",
+        "finite-rigid-fibres"
       ]
     },
     {
       "id": "fixed-vertex-confinement",
       "title": "Uniform confinement for the actual global data",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "fixed-vertex-family",
+        "native-escape-estimate",
+        "vertex-intersection"
+      ]
+    },
+    {
+      "id": "scaled-confinement",
+      "title": "Uniform confinement for a prescribed linear energy window",
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "fixed-vertex-family",
@@ -1394,6 +1460,15 @@
       "needs": []
     },
     {
+      "id": "reciprocal-potential",
+      "title": "The reciprocal disc potential has zero first jet",
+      "group": "Disc weights",
+      "needs": [
+        "torus-involution",
+        "winding-first-jet"
+      ]
+    },
+    {
       "id": "torus-potential",
       "title": "Torus discs and conjugation",
       "group": "Disc weights",
@@ -1703,12 +1778,11 @@
       "title": "The complete same-circle coefficient",
       "group": "The four vertex generators",
       "needs": [
-        "confined-arcs",
+        "filtered-vertex-fibres",
         "arc-regularity",
         "tube-escape",
         "circle-character",
-        "mixed-energy",
-        "balanced-arc-energy"
+        "nearby-regular-counts"
       ]
     },
     {
@@ -1733,17 +1807,57 @@
       "needs": []
     },
     {
-      "id": "marked-strips",
-      "title": "Odd part of the broken-strip identity",
+      "id": "native-strip-winding",
+      "title": "Integer boundary winding on translation classes",
       "group": "The four vertex generators",
       "needs": [
-        "parity-count",
-        "odd-bubble-boundary"
+        "quotient-exponents",
+        "semicircle-marks"
+      ]
+    },
+    {
+      "id": "winding-first-jet",
+      "title": "The first derivative picks out the odd winding",
+      "group": "The four vertex generators",
+      "needs": [
+        "native-strip-winding",
+        "parity-count"
+      ]
+    },
+    {
+      "id": "marked-strips",
+      "title": "The odd-winding count commutes with the full differential",
+      "group": "The four vertex generators",
+      "needs": [
+        "twisted-square",
+        "differentiate-square"
+      ]
+    },
+    {
+      "id": "twisted-square",
+      "title": "Ordinary curved square with the first torus local system",
+      "group": "The four vertex generators",
+      "needs": [
+        "pair-square",
+        "disc-point-invariance",
+        "torus-conjugation",
+        "trine-potential",
+        "native-strip-winding",
+        "nearby-regular-counts"
+      ]
+    },
+    {
+      "id": "differentiate-square",
+      "title": "Differentiate the Laurent-polynomial square",
+      "group": "The four vertex generators",
+      "needs": [
+        "winding-first-jet",
+        "reciprocal-potential"
       ]
     },
     {
       "id": "reversal-columns",
-      "title": "Two maximum columns of continuation",
+      "title": "Two maximum columns in the earlier continuation proof",
       "group": "The four vertex generators",
       "needs": [
         "strip-reversal",
@@ -1758,7 +1872,7 @@
       "group": "The four vertex generators",
       "needs": [
         "parity-count",
-        "reversal-relation"
+        "differentiate-square"
       ]
     },
     {
@@ -1778,8 +1892,8 @@
         "vertex-shape",
         "marked-strips",
         "opposite-arc-marks",
-        "reversal-columns",
-        "pair-square"
+        "strip-reversal",
+        "reversal-diagonal-gauge"
       ]
     },
     {
@@ -1798,7 +1912,20 @@
         "split-strip-sum",
         "vertex-model",
         "factor-cap-insertion",
-        "strip-end-order"
+        "strip-end-order",
+        "native-stationary-isolation"
+      ]
+    },
+    {
+      "id": "filtered-graph-matrix",
+      "title": "Vanishing of the filtered graph matrix",
+      "group": "The four vertex generators",
+      "needs": [
+        "filtered-vertex-fibres",
+        "displayed-arc-caps",
+        "filtered-split-fibres",
+        "factor-cap-insertion",
+        "split-chords"
       ]
     },
     {
@@ -1836,6 +1963,7 @@
         "circle-tubes",
         "ambient-strip-data",
         "four-global-arcs",
+        "scaled-confinement",
         "balanced-reaction"
       ]
     },
@@ -1845,10 +1973,67 @@
       "group": "The four vertex generators",
       "needs": [
         "four-chords",
+        "confined-scalar-equation",
+        "scaled-confinement",
+        "four-global-arcs"
+      ]
+    },
+    {
+      "id": "native-arc-isolation",
+      "title": "Isolate each arc in the full translation quotient",
+      "group": "The four vertex generators",
+      "needs": [
+        "confined-arcs"
+      ]
+    },
+    {
+      "id": "native-stationary-isolation",
+      "title": "Isolate the stationary strip at each trine chord",
+      "group": "The four vertex generators",
+      "needs": [
+        "four-chords",
+        "confined-arcs"
+      ]
+    },
+    {
+      "id": "filtered-vertex-fibres",
+      "title": "All sixteen filtered trine fibres",
+      "group": "The four vertex generators",
+      "needs": [
+        "native-arc-isolation",
+        "four-chords",
+        "confined-arcs"
+      ]
+    },
+    {
+      "id": "filtered-winding-count",
+      "title": "The two downward filtered odd entries are units",
+      "group": "The four vertex generators",
+      "needs": [
+        "filtered-vertex-fibres",
+        "winding-first-jet",
+        "displayed-arc-caps",
+        "displayed-arc-winding"
+      ]
+    },
+    {
+      "id": "local-strip-lift",
+      "title": "Lift a model-contained strip with its boundary conditions",
+      "group": "The four vertex generators",
+      "needs": [
+        "circle-tubes",
+        "ambient-strip-data",
+        "deck-descent"
+      ]
+    },
+    {
+      "id": "confined-scalar-equation",
+      "title": "Reduce the lifted equation to the real sine equation",
+      "group": "The four vertex generators",
+      "needs": [
+        "local-strip-lift",
         "balanced-reaction",
-        "scalar-barrier",
-        "four-global-arcs",
-        "mixed-decay"
+        "scalar-barrier"
       ]
     },
     {
@@ -1877,12 +2062,12 @@
       "group": "The four vertex generators",
       "needs": [
         "local-arcs",
-        "displayed-arc-winding"
+        "filtered-winding-count"
       ]
     },
     {
       "id": "odd-bubble-boundary",
-      "title": "Cancellation of the odd bubble terms",
+      "title": "Odd bubbles in the earlier marked-strip argument",
       "group": "The four vertex generators",
       "needs": [
         "strip-gluing",
@@ -1892,13 +2077,37 @@
     },
     {
       "id": "strip-reversal",
-      "title": "Weighted antipodal strip reversal",
+      "title": "Antipodal reversal on the same regular datum",
       "group": "The four vertex generators",
       "needs": [
         "capped-weights",
         "reference-gauge",
         "trine-antipodal",
-        "native-antipodal-data"
+        "varying-vertex-data"
+      ]
+    },
+    {
+      "id": "reversal-diagonal-gauge",
+      "title": "The scalar relation from the diagonal reversal gauge",
+      "group": "The four vertex generators",
+      "needs": [
+        "reversal-relation"
+      ]
+    },
+    {
+      "id": "two-strip-translation",
+      "title": "A same-time partner branch forces translation",
+      "group": "The four vertex generators",
+      "needs": [
+        "strip-translation"
+      ]
+    },
+    {
+      "id": "free-reversal-points",
+      "title": "Dense points without a free-reversal partner",
+      "group": "The four vertex generators",
+      "needs": [
+        "two-strip-translation"
       ]
     },
     {
@@ -1913,7 +2122,8 @@
       "group": "The four vertex generators",
       "needs": [
         "pair-supports",
-        "four-chords"
+        "four-chords",
+        "local-factor-presentation"
       ]
     },
     {
@@ -1992,6 +2202,25 @@
       ]
     },
     {
+      "id": "filtered-split-fibres",
+      "title": "Split isolated-strip fibres in an energy window",
+      "group": "The four vertex generators",
+      "needs": [
+        "isolated-product",
+        "native-stationary-isolation",
+        "local-factor-presentation"
+      ]
+    },
+    {
+      "id": "product-energy-spectrum",
+      "title": "Energy of every low-energy product strip",
+      "group": "The four vertex generators",
+      "needs": [
+        "confined-arcs",
+        "local-factor-presentation"
+      ]
+    },
+    {
       "id": "vertex-shape",
       "title": "Parity pattern of the vertex differential",
       "group": "The four vertex generators",
@@ -2014,7 +2243,8 @@
         "plane-handle",
         "surface-circle-lift",
         "polar-overlap",
-        "lifted-collar-family"
+        "lifted-collar-family",
+        "completed-local-trace"
       ]
     },
     {
@@ -2040,7 +2270,36 @@
       "group": "Replacing one edge",
       "needs": [
         "trace",
+        "embedded-surgery-core",
+        "embedded-core-homology"
+      ]
+    },
+    {
+      "id": "lifted-handle-rectangle",
+      "title": "Bound and embed the lifted compact handle",
+      "group": "Replacing one edge",
+      "needs": [
+        "completed-local-trace",
+        "full-nonpolar-bundle",
+        "attaching-annuli"
+      ]
+    },
+    {
+      "id": "embedded-surgery-core",
+      "title": "Identify the compact core inside the sphere product",
+      "group": "Replacing one edge",
+      "needs": [
+        "lifted-handle-rectangle",
         "collared-handle-domain"
+      ]
+    },
+    {
+      "id": "embedded-core-homology",
+      "title": "The torus surjects on integral H₁ of the embedded core",
+      "group": "Replacing one edge",
+      "needs": [
+        "embedded-surgery-core",
+        "torus-handle-h1"
       ]
     },
     {
@@ -2245,7 +2504,7 @@
       "title": "The plane surgery handle",
       "group": "Replacing one edge",
       "needs": [
-        "assembled-handle"
+        "completed-local-trace"
       ]
     },
     {
@@ -2350,6 +2609,32 @@
       "group": "Replacing one edge",
       "needs": [
         "handle-collar-coordinates"
+      ]
+    },
+    {
+      "id": "straight-handle-tails",
+      "title": "Straighten the two incoming tails exactly",
+      "group": "Replacing one edge",
+      "needs": [
+        "assembled-handle",
+        "handle-primitive"
+      ]
+    },
+    {
+      "id": "outgoing-local-collars",
+      "title": "Attach the local outgoing horizontal collars",
+      "group": "Replacing one edge",
+      "needs": [
+        "assembled-handle"
+      ]
+    },
+    {
+      "id": "completed-local-trace",
+      "title": "One proper local Lagrangian surface with horizontal ends",
+      "group": "Replacing one edge",
+      "needs": [
+        "straight-handle-tails",
+        "outgoing-local-collars"
       ]
     },
     {
@@ -2485,7 +2770,7 @@
     },
     {
       "id": "final-route",
-      "title": "Graph implication from pairwise witnesses",
+      "title": "Graph implication from the count witness",
       "group": "The graph theorem",
       "needs": [
         "reduction",
@@ -2496,15 +2781,14 @@
     },
     {
       "id": "joint",
-      "title": "Construct witnesses on the same mixed pairs",
+      "title": "Construct the six fields of the graph count witness",
       "group": "The graph theorem",
       "needs": [
         "weights",
         "canonical-stage-count",
         "split-chords",
-        "factor-cap-insertion",
-        "inserted-arc-count",
-        "vertex-model",
+        "product-model",
+        "filtered-graph-matrix",
         "cylindrical-comparison",
         "intersection"
       ]

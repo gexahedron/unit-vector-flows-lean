@@ -2,8 +2,8 @@
   "meta": {
     "title": "Jain’s first conjecture",
     "target": "A unit-vector flow on every finite bridgeless multigraph",
-    "snapshot": "2026-12-01",
-    "freezeDate": "2026-12-01",
+    "snapshot": "2026-12-02",
+    "freezeDate": "2026-12-02",
     "groups": [
       "Graph and coefficients",
       "Graph geometry",
@@ -22,7 +22,7 @@
     ],
     "scope": "Weighted ordinary Floer complexes of pairs over F₂(t), with a common integral graph evaluation, one-active-factor counts and the edge cobordism.",
     "verification": "Formalized statements and conditional implications give their hypotheses. The geometric witness construction is open.",
-    "frozenRouteNote": "A parity-marked four-generator count, product strips, and one cylindrical comparison per edge.",
+    "frozenRouteNote": "A winding deformation of the vertex differential, split product counts and one cylindrical comparison per edge.",
     "sections": [
       {
         "id": "s1",
@@ -4430,13 +4430,105 @@
       "id": "same-circle-energy",
       "title": "Energy of every relevant same-circle strip",
       "group": "Ordinary strips and minimal discs",
-      "status": "open",
-      "summary": "Use the endpoints and index to give E = 2ε, or a uniform O(ε) bound, for every index-one strip in the same-circle coefficients.",
+      "status": "partial",
+      "summary": "For a downward same-circle strip of index one, compare it with a displayed arc. Annulus monotonicity and equality of their integer indices give equality of energy once the class comparisons are established.",
       "needs": [
-        "mixed-energy",
-        "four-chords"
+        "same-circle-class-area",
+        "same-circle-relative-index",
+        "four-chords",
+        "balanced-arc-energy",
+        "mixed-energy"
       ],
-      "files": [],
+      "files": [
+        "JainFirst/Pairwise/TrineNativeEnergyIdentity.lean",
+        "JainFirst/StripCompactnessMonotonePeriods.lean",
+        "JainFirst/StripPrismEnergy.lean"
+      ],
+      "done": [
+        "The Hamiltonian end corrections and the reference energy 2ε are computed."
+      ],
+      "partial": [],
+      "todo": [
+        "Identify the area and the integer index difference on the common relative class."
+      ],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "strip-area-limit",
+      "title": "Improper symplectic area of an actual strip",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "On exhausting rectangles the integral of the symplectic form tends to the energy minus the difference of the chord Hamiltonian integrals. These end corrections cancel between any two strips with the same ends.",
+      "needs": [
+        "signed-classes"
+      ],
+      "files": [
+        "JainFirst/StripCompactnessHamiltonianEnds.lean",
+        "JainFirst/Pairwise/TrineNativeEnergyIdentity.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "trine-chord-correction",
+      "title": "Hamiltonian correction for the four trine chords",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "The chord integral is ε at a maximum and −ε at a minimum. The improper area of any downward same-circle strip is E − 2ε.",
+      "needs": [
+        "strip-area-limit",
+        "four-global-arcs"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineNativeEnergyIdentity.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "same-circle-class-area",
+      "title": "Identify the area of the same-ended relative class",
+      "group": "Ordinary strips and minimal discs",
+      "status": "open",
+      "summary": "Show that the difference of the two improper integrals evaluates the labelled class formed by gluing a strip to the reverse of the reference arc. The smooth-exhaustion criterion requires compatible caps with vanishing area correction.",
+      "needs": [
+        "trine-chord-correction",
+        "signed-classes",
+        "capped-area-identity"
+      ],
+      "files": [
+        "JainFirst/StripPrismEnergy.lean",
+        "JainFirst/Pairwise/TrineNativeEnergyIdentity.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "same-circle-relative-index",
+      "title": "Integer index difference for the glued strip class",
+      "group": "Ordinary strips and minimal discs",
+      "status": "open",
+      "summary": "Identify the difference of the actual mixed-strip Fredholm indices with the Maslov number of the same labelled class. Equal index one then gives zero Maslov difference.",
+      "needs": [
+        "mixed-index",
+        "polygon-index",
+        "cap-degree",
+        "signed-classes"
+      ],
+      "files": [
+        "JainFirst/Unconditional/Polygon/Index/Node.lean",
+        "JainFirst/Pairwise/TrineNativeEnergyIdentity.lean"
+      ],
       "done": [],
       "partial": [],
       "todo": [],
@@ -4448,37 +4540,71 @@
       "title": "Energy cost of leaving a vertex tube",
       "group": "Ordinary strips and minimal discs",
       "status": "partial",
-      "summary": "Confine the actual same-circle coefficients to the two model neighbourhoods at the small energies fixed by their endpoints and index.",
+      "summary": "Apply confinement to every same-circle coefficient at the selected regular scales, using the index-one energy comparison.",
       "needs": [
-        "fixed-vertex-confinement",
+        "scaled-confinement",
         "varying-vertex-data",
         "same-circle-energy"
       ],
       "files": [
-        "JainFirst/Floer/StripUniformConfinement.lean",
-        "JainFirst/Pairwise/TrineGlobalConfinement.lean"
+        "JainFirst/Pairwise/TrineScaledConfinement.lean",
+        "JainFirst/Pairwise/TrineNativeEnergyIdentity.lean"
       ],
       "done": [
-        "All family constants and the single-tube conclusion are proved for the fixed global compatible structure."
+        "The confinement theorem applies to all strips in a prescribed linear window."
       ],
       "partial": [],
       "todo": [
-        "Apply the varying-family theorem to the chosen regular perturbations and their index-one energy bound."
+        "Put every strip in the full index-one coefficient inside that window for the chosen regular data."
       ],
       "paper": "s5",
       "paperLabel": "§5"
     },
     {
       "id": "varying-vertex-data",
-      "title": "Regular perturbations preserving the local models",
+      "title": "One anti-invariant regular structure at the chosen scales",
       "group": "Ordinary strips and minimal discs",
-      "status": "open",
-      "summary": "Construct regular varying structures with the prescribed local and boundary values. Verify their convergence and uniform tame bounds for the same confinement argument.",
+      "status": "partial",
+      "summary": "Choose a global anti-invariant almost complex structure fixed on the two model neighbourhoods and regular for the countable sequence of small Hamiltonians.",
       "needs": [
         "ambient-strip-data",
+        "native-antipodal-data",
+        "free-reversal-points",
+        "arc-regularity",
         "fixed-vertex-family"
       ],
-      "files": [],
+      "files": [
+        "JainFirst/Pairwise/StripComparisonRegularPoints.lean",
+        "JainFirst/Pairwise/TrineGlobalAntipodal.lean",
+        "JainFirst/Pairwise/TrineGlobalData.lean"
+      ],
+      "done": [
+        "Antipodal transport on the prescribed models and the Euclidean free-partner criterion are proved."
+      ],
+      "partial": [],
+      "todo": [
+        "Globalize the two-map argument for these strips, then apply relative Sard–Smale in the anti-invariant parameter space."
+      ],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "nearby-regular-counts",
+      "title": "Compare index-one counts with nearby regular data",
+      "group": "Ordinary strips and minimal discs",
+      "status": "open",
+      "summary": "For fixed ends, compactness and index additivity exclude bubbles and breaking. Use the sliced implicit-function theorem at each remaining strip to identify nearby counts with their integer windings and weights.",
+      "needs": [
+        "varying-vertex-data",
+        "strip-compactness",
+        "mixed-index",
+        "mixed-energy",
+        "finite-rigid-fibres"
+      ],
+      "files": [
+        "JainFirst/Pairwise/StripComparisonRegularPoints.lean",
+        "JainFirst/Pairwise/TrineNativeEnergyIdentity.lean"
+      ],
       "done": [],
       "partial": [],
       "todo": [],
@@ -4498,6 +4624,28 @@
       ],
       "files": [
         "JainFirst/Pairwise/TrineGlobalConfinement.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "scaled-confinement",
+      "title": "Uniform confinement for a prescribed linear energy window",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "For each fixed C and all sufficiently small positive ε, a strip of energy at most Cε lies in a single model tube under the prescribed Hamiltonian, model and compact-set hypotheses. The compactified-image conclusion includes the ends.",
+      "needs": [
+        "fixed-vertex-family",
+        "native-escape-estimate",
+        "vertex-intersection"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineCompactVaryingConfinement.lean",
+        "JainFirst/Pairwise/TrineScaledConfinement.lean",
+        "JainFirst/Pairwise/TrineCompactModelNeighborhood.lean"
       ],
       "done": [],
       "partial": [],
@@ -5472,6 +5620,25 @@
       "paperLabel": "§4"
     },
     {
+      "id": "reciprocal-potential",
+      "title": "The reciprocal disc potential has zero first jet",
+      "group": "Disc weights",
+      "status": "proved",
+      "summary": "A finite weight-preserving free involution reversing integer winding pairs the terms azᵏ and az⁻ᵏ. Both their value and their derivative at one vanish in characteristic two.",
+      "needs": [
+        "torus-involution",
+        "winding-first-jet"
+      ],
+      "files": [
+        "JainFirst/Pairwise/WindingDeformation.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
       "id": "torus-potential",
       "title": "Torus discs and conjugation",
       "group": "Disc weights",
@@ -6178,23 +6345,27 @@
       "title": "The complete same-circle coefficient",
       "group": "The four vertex generators",
       "status": "partial",
-      "summary": "At the given ends and index every strip has energy 2ε. It stays in the tube and is one of its two regular arcs. The two weights agree by circle holonomy.",
+      "summary": "The complete downward same-circle index-one count consists of the two arcs. Its identification requires the unrestricted index-one energy comparison and regularity for the chosen datum.",
       "needs": [
-        "confined-arcs",
+        "filtered-vertex-fibres",
         "arc-regularity",
         "tube-escape",
         "circle-character",
-        "mixed-energy",
-        "balanced-arc-energy"
+        "nearby-regular-counts"
       ],
       "files": [
-        "JainFirst/Pairwise/ExplicitTrineChart.lean",
-        "JainFirst/Pairwise/ScalarBarrierApplication.lean",
-        "JainFirst/Unconditional/ProductModel/LocalHamiltonian.lean"
+        "JainFirst/Pairwise/TrineFilteredNativeCounts.lean",
+        "JainFirst/Pairwise/TrineLowEnergyIsolatedCounts.lean",
+        "JainFirst/Pairwise/TrineNativeEnergyIdentity.lean",
+        "JainFirst/Pairwise/BalancedArcRegularity.lean"
       ],
-      "done": [],
+      "done": [
+        "The finite filtered fibres, their energies and their actual isolation are proved."
+      ],
       "partial": [],
-      "todo": [],
+      "todo": [
+        "Identify every strip entering the unrestricted coefficient with this filtered calculation."
+      ],
       "paper": "s5",
       "paperLabel": "§5"
     },
@@ -6203,7 +6374,7 @@
       "title": "Indices and areas of cross strips",
       "group": "The four vertex generators",
       "status": "open",
-      "summary": "The half-disc reference has area π and index one. An index-zero maximum-to-opposite-minimum strip would have negative area.",
+      "summary": "The half-disc reference fixes the relative degree between the two circles. Its index parity and the same-circle calculation restrict the unmarked differential to the six displayed entries.",
       "needs": [
         "local-arcs",
         "mixed-energy"
@@ -6214,7 +6385,7 @@
       "done": [],
       "partial": [],
       "todo": [
-        "Realize the reference and Hamiltonian ribbon, compute the doubled area and index, and exclude unwanted continuation entries."
+        "Realize the reference strip and its Hamiltonian ribbon, compute the doubled area and index, and identify the relative degree on the actual mixed pairs."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -6255,18 +6426,107 @@
       "paperLabel": "§5"
     },
     {
-      "id": "marked-strips",
-      "title": "Odd part of the broken-strip identity",
+      "id": "native-strip-winding",
+      "title": "Integer boundary winding on translation classes",
       "group": "The four vertex generators",
-      "status": "partial",
-      "summary": "Mark each actual strip by its first torus winding. At a break the intermediate reference paths cancel, so the odd boundary gives commutation with the full differential.",
+      "status": "proved",
+      "summary": "Close the first upper torus coordinate by reference paths. The integer winding descends from the parametrized strip to the native quotient and its parity recovers the odd mark.",
       "needs": [
-        "parity-count",
-        "odd-bubble-boundary"
+        "quotient-exponents",
+        "semicircle-marks"
       ],
       "files": [
-        "JainFirst/Pairwise/VertexCounts.lean",
-        "JainFirst/Pairwise/TorusInvolutionCancellation.lean"
+        "JainFirst/Pairwise/NativeBoundaryWinding.lean",
+        "JainFirst/Pairwise/TrineWindingDeformation.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "winding-first-jet",
+      "title": "The first derivative picks out the odd winding",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "The first-order specialization of a finite Laurent sum records its value and its formal derivative at one. Over a field of characteristic two every integer exponent, including a negative one, contributes its parity.",
+      "needs": [
+        "native-strip-winding",
+        "parity-count"
+      ],
+      "files": [
+        "JainFirst/Pairwise/WindingDeformation.lean",
+        "JainFirst/Pairwise/TrineWindingDeformation.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "marked-strips",
+      "title": "The odd-winding count commutes with the full differential",
+      "group": "The four vertex generators",
+      "status": "partial",
+      "summary": "Apply the first derivative to the ordinary curved-square identity on the same finite vertex strip count. Its odd part Q commutes with D.",
+      "needs": [
+        "twisted-square",
+        "differentiate-square"
+      ],
+      "files": [
+        "JainFirst/Pairwise/VertexWindingCriterion.lean",
+        "JainFirst/Pairwise/WindingDeformation.lean",
+        "JainFirst/Pairwise/TrineWindingDeformation.lean"
+      ],
+      "done": [
+        "The Laurent descent, derivative identity and identification of Q with the odd sum are proved."
+      ],
+      "partial": [],
+      "todo": [
+        "Supply the ordinary twisted square and potential comparison on the chosen regular data."
+      ],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "twisted-square",
+      "title": "Ordinary curved square with the first torus local system",
+      "group": "The four vertex generators",
+      "status": "open",
+      "summary": "Count the regular strips with weights w(u)zⁿ⁽ᵘ⁾. Prove the ordinary curved-square identity over F₂(t)(z) for these finite counts, compare the torus disc classes and windings under the involution, and transport the identity to the chosen datum.",
+      "needs": [
+        "pair-square",
+        "disc-point-invariance",
+        "torus-conjugation",
+        "trine-potential",
+        "native-strip-winding",
+        "nearby-regular-counts"
+      ],
+      "files": [
+        "JainFirst/Pairwise/VertexWindingCriterion.lean",
+        "JainFirst/Pairwise/WindingDeformation.lean",
+        "JainFirst/Pairwise/NativeBoundaryWinding.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "differentiate-square",
+      "title": "Differentiate the Laurent-polynomial square",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "An injective scalar extension reflects the Laurent matrix identity. With W(1) = W′(1) = 0, specialization and differentiation give D² = 0 and DQ = QD.",
+      "needs": [
+        "winding-first-jet",
+        "reciprocal-potential"
+      ],
+      "files": [
+        "JainFirst/Pairwise/WindingDeformation.lean"
       ],
       "done": [],
       "partial": [],
@@ -6276,10 +6536,10 @@
     },
     {
       "id": "reversal-columns",
-      "title": "Two maximum columns of continuation",
+      "title": "Two maximum columns in the earlier continuation proof",
       "group": "The four vertex generators",
       "status": "partial",
-      "summary": "Index and area exclude the cross terms. The two remaining constant strips give units in the chosen maximum columns.",
+      "summary": "The earlier continuation argument uses two maximum columns to obtain the scalar reversal relation. Its geometric column calculation remains partial.",
       "needs": [
         "strip-reversal",
         "cross-indices",
@@ -6301,18 +6561,17 @@
       "title": "Four-generator cancellation",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "For a finite four-generator count of the displayed shape, square zero, the odd boundary and reversal continuation force the entire differential to vanish.",
+      "summary": "For a four-generator count of the prescribed shape, the ordinary curved square with zero first-order curvature, the two nonzero odd coefficients and the scalar reversal relation force the entire matrix to vanish.",
       "needs": [
         "parity-count",
-        "reversal-relation"
+        "differentiate-square"
       ],
       "files": [
-        "JainFirst/Pairwise/VertexCounts.lean",
-        "JainFirst/Pairwise/ReversalCancellation.lean"
+        "JainFirst/Pairwise/VertexWindingCriterion.lean",
+        "JainFirst/Pairwise/WindingDeformation.lean",
+        "JainFirst/Pairwise/VertexCounts.lean"
       ],
-      "done": [
-        "VertexStrips.count_zero derives the commutator from the odd boundary; the two continuation columns and two nonzero marked entries suffice."
-      ],
+      "done": [],
       "partial": [],
       "todo": [],
       "paper": "s5",
@@ -6342,22 +6601,24 @@
       "title": "Geometric four-generator count",
       "group": "The four vertex generators",
       "status": "open",
-      "summary": "Construct the actual regular vertex data satisfying the four-generator identities for every vertex of the graph.",
+      "summary": "Verify the parity shape, winding-deformed square, full downward odd entries and direct scalar reversal relation for the same regular four-generator count.",
       "needs": [
         "vertex-zero",
         "vertex-shape",
         "marked-strips",
         "opposite-arc-marks",
-        "reversal-columns",
-        "pair-square"
+        "strip-reversal",
+        "reversal-diagonal-gauge"
       ],
       "files": [
-        "JainFirst/Pairwise/VertexCounts.lean"
+        "JainFirst/Pairwise/VertexWindingCriterion.lean",
+        "JainFirst/Pairwise/TrineWindingDeformation.lean",
+        "JainFirst/Pairwise/GraphCountEndpoint.lean"
       ],
       "done": [],
       "partial": [],
       "todo": [
-        "Prove the sparse differential shape for these four chords and supply all identities on the same cap choices."
+        "Construct the full regular count and identify its geometric entries and relations."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -6389,21 +6650,48 @@
       "title": "Zero differential on the vertex product",
       "group": "The four vertex generators",
       "status": "conditional",
-      "summary": "Multiply each zero local sum by the common unit at its graph endpoints and active vertex. The one-active-factor count then gives a zero product matrix in either endpoint order.",
+      "summary": "For split data, finite unrestricted isolated fibres and vanishing complete local counts give zero for the canonical base matrix. The geometric comparison must account for the full count used in the witness.",
       "needs": [
         "split-strip-sum",
         "vertex-model",
         "factor-cap-insertion",
-        "strip-end-order"
+        "strip-end-order",
+        "native-stationary-isolation"
       ],
       "files": [
-        "JainFirst/Pairwise/GraphEndpoint.lean",
-        "JainFirst/Pairwise/GraphInsertedCoefficients.lean",
-        "JainFirst/Unconditional/PSS/NarySplitCount.lean"
+        "JainFirst/Pairwise/GraphNativeCount.lean",
+        "JainFirst/Pairwise/GraphNativeInsertion.lean",
+        "JainFirst/Pairwise/GraphCountEndpoint.lean"
       ],
       "done": [
-        "VertexProduct.matrix_zero_in_order factors out each unit from the corresponding finite sum."
+        "The graph-to-local coefficient formula is proved on the actual split carriers."
       ],
+      "partial": [],
+      "todo": [
+        "Identify the complete regular vertex count with the unrestricted isolated fibres for this stage."
+      ],
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "filtered-graph-matrix",
+      "title": "Vanishing of the filtered graph matrix",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "For fixed C ≥ 2 and a finite vertex set, take one sufficiently small scale at all vertices. The canonical graph matrix formed from every isolated orbit of energy at most Cε vanishes for the prescribed split data and native weights.",
+      "needs": [
+        "filtered-vertex-fibres",
+        "displayed-arc-caps",
+        "filtered-split-fibres",
+        "factor-cap-insertion",
+        "split-chords"
+      ],
+      "files": [
+        "JainFirst/Pairwise/ScaledTrineGraphCounts.lean",
+        "JainFirst/Pairwise/GraphFilteredZero.lean",
+        "JainFirst/Pairwise/TrineFilteredNativeCounts.lean"
+      ],
+      "done": [],
       "partial": [],
       "todo": [],
       "paper": "s6",
@@ -6476,25 +6764,23 @@
       "id": "four-chords",
       "title": "The four perturbed chords",
       "group": "The four vertex generators",
-      "status": "partial",
-      "summary": "Identify every Hamiltonian chord for the chosen small perturbation with a maximum or a minimum on one of the clean circles.",
+      "status": "proved",
+      "summary": "At all sufficiently small positive scales, every chord of the prescribed native trine datum is one of the maximum and minimum on either clean circle. The four displayed chords are distinct.",
       "needs": [
         "circle-tubes",
         "ambient-strip-data",
         "four-global-arcs",
+        "scaled-confinement",
         "balanced-reaction"
       ],
       "files": [
-        "JainFirst/Pairwise/TrineGlobalStrips.lean",
-        "JainFirst/Pairwise/TrineGlobalIntersection.lean"
+        "JainFirst/Pairwise/TrineSmallChords.lean",
+        "JainFirst/Pairwise/TrineLocalChordNormal.lean",
+        "JainFirst/Pairwise/TrineLocalChordTangential.lean"
       ],
-      "done": [
-        "The displayed global strips give chords at those endpoints, and the unperturbed boundary intersection consists of the two clean circles."
-      ],
+      "done": [],
       "partial": [],
-      "todo": [
-        "Prove the four-chord equivalence on the actual datum used for the count."
-      ],
+      "todo": [],
       "paper": "s5",
       "paperLabel": "§5"
     },
@@ -6502,27 +6788,154 @@
       "id": "confined-arcs",
       "title": "Gradient arcs in the tube",
       "group": "The four vertex generators",
-      "status": "partial",
-      "summary": "The scalar DD reaction barrier forces p = 0, and the two normal coordinates vanish by their mixed boundary conditions. The circle equation leaves the two gradient arcs up to translation.",
+      "status": "proved",
+      "summary": "Up to translation, a nonstationary strip in the model runs along one of two complementary gradient arcs. For fixed C the classification applies to every actual strip in the window E ≤ Cε at sufficiently small ε.",
       "needs": [
         "four-chords",
-        "balanced-reaction",
-        "scalar-barrier",
-        "four-global-arcs",
-        "mixed-decay"
+        "confined-scalar-equation",
+        "scaled-confinement",
+        "four-global-arcs"
       ],
       "files": [
-        "JainFirst/Pairwise/TrineGlobalStrips.lean",
-        "JainFirst/Pairwise/TrineGlobalTransport.lean",
-        "JainFirst/Pairwise/BalancedNativeNormalProduct.lean"
+        "JainFirst/Pairwise/TrineNativeScalarClassification.lean",
+        "JainFirst/Pairwise/TrineScaledScalarReduction.lean",
+        "JainFirst/Pairwise/TrineLowEnergyModuli.lean"
       ],
-      "done": [
-        "The global displayed strips satisfy the Floer equation and their model energy and ends are known."
-      ],
+      "done": [],
       "partial": [],
-      "todo": [
-        "Transport an arbitrary confined strip and its ends to the model and identify its translation class."
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "native-arc-isolation",
+      "title": "Isolate each arc in the full translation quotient",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "Model containment is open in the compact-open topology. The sign of a first-sphere coordinate separates the two arc orbits inside this neighbourhood.",
+      "needs": [
+        "confined-arcs"
       ],
+      "files": [
+        "JainFirst/Pairwise/TrineArcIsolation.lean",
+        "JainFirst/Pairwise/TrineLowEnergyIsolation.lean",
+        "JainFirst/Native/StripOrbitNeighborhood.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "native-stationary-isolation",
+      "title": "Isolate the stationary strip at each trine chord",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "At each of the four chords the stationary strip is an open singleton in the full parametrized strip space. This supplies every inactive factor in the split insertion.",
+      "needs": [
+        "four-chords",
+        "confined-arcs"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineStationaryIsolation.lean",
+        "JainFirst/Pairwise/TrineNativeStationaryIsolation.lean",
+        "JainFirst/Native/StationaryStripNeighborhood.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "filtered-vertex-fibres",
+      "title": "All sixteen filtered trine fibres",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "For fixed C ≥ 2 and sufficiently small positive ε, the two downward same-circle fibres each contain two nonstationary isolated orbits of energy 2ε. The fourteen other ordered fibres are empty in the window.",
+      "needs": [
+        "native-arc-isolation",
+        "four-chords",
+        "confined-arcs"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineFilteredNativeCounts.lean",
+        "JainFirst/Pairwise/TrineLowEnergyIsolatedCounts.lean",
+        "JainFirst/Pairwise/TrineLowEnergyModuli.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "filtered-winding-count",
+      "title": "The two downward filtered odd entries are units",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "At small positive scales the first jet for either downward fibre is (0,w), where w is the common weight of its two arcs. Exactly one orbit has odd winding.",
+      "needs": [
+        "filtered-vertex-fibres",
+        "winding-first-jet",
+        "displayed-arc-caps",
+        "displayed-arc-winding"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineWindingDeformation.lean",
+        "JainFirst/Pairwise/TrineLowEnergyMarks.lean",
+        "JainFirst/Pairwise/TrineFilteredNativeCounts.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "local-strip-lift",
+      "title": "Lift a model-contained strip with its boundary conditions",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "Lift the whole compactified strip to one angular branch and transport the Floer equation, both boundary planes and both chord ends. The lift keeps the full longitudinal parameter.",
+      "needs": [
+        "circle-tubes",
+        "ambient-strip-data",
+        "deck-descent"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineAmbientLift.lean",
+        "JainFirst/Pairwise/TrinePairLift.lean",
+        "JainFirst/Pairwise/TrineLocalStripLift.lean",
+        "JainFirst/Pairwise/TrineLocalStripEquation.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "confined-scalar-equation",
+      "title": "Reduce the lifted equation to the real sine equation",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "The normal and cotangent coordinates vanish by the boundary barriers. On the axis the remaining coordinate is time independent and satisfies the scalar gradient equation.",
+      "needs": [
+        "local-strip-lift",
+        "balanced-reaction",
+        "scalar-barrier"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineLocalStripNormal.lean",
+        "JainFirst/Pairwise/TrineLocalStripTangential.lean",
+        "JainFirst/Pairwise/TrineNativeScalarClassification.lean",
+        "JainFirst/Pairwise/BalancedScalarClassification.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
       "paper": "s5",
       "paperLabel": "§5"
     },
@@ -6543,11 +6956,11 @@
         "JainFirst/Pairwise/TrineGlobalTransport.lean"
       ],
       "done": [
-        "The completed model tangent operator is onto of index one. The manuscript also computes its kernel and cokernel directly in Fourier modes."
+        "The balanced tangent and scalar normal operators have the displayed kernel and cokernel. Each actual arc is isolated in its translation quotient."
       ],
       "partial": [],
       "todo": [
-        "Identify the linearization of each actual confined carrier with the model direct sum and prove regularity and isolation."
+        "Identify the actual chart linearization with these operators to prove regularity of the arc."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -6581,31 +6994,32 @@
       "title": "Opposite winding marks of the two arcs",
       "group": "The four vertex generators",
       "status": "partial",
-      "summary": "Use the opposite first-sphere winding marks of the two displayed arcs to compute the entire odd coefficient at each maximum.",
+      "summary": "The two arcs contribute equal units with opposite first-coordinate winding parity. Once the full same-circle fibres agree with these orbits, each odd entry is a unit.",
       "needs": [
         "local-arcs",
-        "displayed-arc-winding"
+        "filtered-winding-count"
       ],
       "files": [
-        "JainFirst/Pairwise/TrineGlobalWinding.lean",
-        "JainFirst/Pairwise/TrineGlobalCapWeights.lean"
+        "JainFirst/Pairwise/TrineWindingDeformation.lean",
+        "JainFirst/Pairwise/TrineLowEnergyMarks.lean",
+        "JainFirst/Pairwise/TrineLowEnergyWeights.lean"
       ],
       "done": [
-        "The native weights and opposite marks of the displayed pair are proved on both components."
+        "The assertion is proved for the full energy-window fibres."
       ],
       "partial": [],
       "todo": [
-        "Identify these two classes with the exhaustive isolated carrier in the count."
+        "Transfer the two coefficients to the unrestricted regular count."
       ],
       "paper": "s5",
       "paperLabel": "§5"
     },
     {
       "id": "odd-bubble-boundary",
-      "title": "Cancellation of the odd bubble terms",
+      "title": "Odd bubbles in the earlier marked-strip argument",
       "group": "The four vertex generators",
       "status": "open",
-      "summary": "In the odd part of the one-dimensional moduli space the trine bubble and residual constant strip have zero mark. The torus bubble contributions cancel in pairs.",
+      "summary": "The marked-strip proof requires a geometric identification of the odd bubble terms in a marked index-two compactification.",
       "needs": [
         "strip-gluing",
         "torus-potential",
@@ -6622,28 +7036,84 @@
     },
     {
       "id": "strip-reversal",
-      "title": "Weighted antipodal strip reversal",
+      "title": "Antipodal reversal on the same regular datum",
       "group": "The four vertex generators",
       "status": "partial",
-      "summary": "Identify reversed strips for the transformed datum. Antipodal composition and path reversal invert the character twice, giving the transposed differential up to diagonal gauge.",
+      "summary": "Antipodal composition and longitudinal reflection reverse the two ends of a strip for the chosen anti-invariant structure. Compare its weight with the transformed coefficient using the reference gauge.",
       "needs": [
         "capped-weights",
         "reference-gauge",
         "trine-antipodal",
-        "native-antipodal-data"
+        "varying-vertex-data"
       ],
       "files": [
         "JainFirst/Pairwise/NativeTrineSymmetry.lean",
         "JainFirst/Pairwise/TrineGlobalAntipodal.lean",
-        "JainFirst/Pairwise/NativeCoefficientGauge.lean"
+        "JainFirst/Pairwise/NativeCoefficientGauge.lean",
+        "JainFirst/Pairwise/StripComparisonRegularPoints.lean"
       ],
       "done": [
-        "Antipodal transport of the trine weights and the model data is checked near both circles."
+        "The trine character, model antipode and cap-change formulas are proved."
       ],
       "partial": [],
       "todo": [
-        "Identify the reversed carriers and the continuation equations on the chosen regular data."
+        "Construct the reversal bijection on the actual regular strip fibres and identify its diagonal gauge."
       ],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "reversal-diagonal-gauge",
+      "title": "The scalar relation from the diagonal reversal gauge",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "For a count of the four-generator shape satisfying DG = GRDᵀR⁻¹, its maximum-to-maximum coordinate gives c₊s₂ = c₋s₃. The two coefficients are the corresponding diagonal units.",
+      "needs": [
+        "reversal-relation"
+      ],
+      "files": [
+        "JainFirst/Pairwise/VertexWindingCriterion.lean",
+        "JainFirst/Pairwise/ReversalCancellation.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "two-strip-translation",
+      "title": "A same-time partner branch forces translation",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "For two Euclidean solutions of the same Floer equation, slice containment gives a local partner branch. The equation forces it to be a translation, which extends under the specified unique-continuation hypotheses.",
+      "needs": [
+        "strip-translation"
+      ],
+      "files": [
+        "JainFirst/Pairwise/StripComparisonRegularPoints.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "free-reversal-points",
+      "title": "Dense points without a free-reversal partner",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "A global matching translate for a free reversal would produce a fixed point at its midpoint. Under the two-map hypotheses, points with no partner are dense.",
+      "needs": [
+        "two-strip-translation"
+      ],
+      "files": [
+        "JainFirst/Pairwise/StripComparisonRegularPoints.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
       "paper": "s5",
       "paperLabel": "§5"
     },
@@ -6668,15 +7138,17 @@
       "id": "split-chords",
       "title": "Product chords in vertex coordinates",
       "group": "The four vertex generators",
-      "status": "open",
-      "summary": "Choose split Hamiltonian and complex structure on the vertex factors, and identify the chords of the literal stage with tuples of the four local chords.",
+      "status": "proved",
+      "summary": "For split vertex data the global graph chords are the tuples of local chords. Finite, nonempty local chord types yield a finite, nonempty global type, and at small scales the four trine chords supply the factors.",
       "needs": [
         "pair-supports",
-        "four-chords"
+        "four-chords",
+        "local-factor-presentation"
       ],
       "files": [
-        "JainFirst/Pairwise/GraphEndpoint.lean",
-        "JainFirst/Unconditional/PSS/NarySplitVertex.lean"
+        "JainFirst/Pairwise/GraphNativeCount.lean",
+        "JainFirst/Pairwise/TrineReindexedChords.lean",
+        "JainFirst/Pairwise/TrineSmallChords.lean"
       ],
       "done": [],
       "partial": [],
@@ -6688,14 +7160,17 @@
       "id": "local-factor-presentation",
       "title": "Transport the local model to a three-dart factor",
       "group": "The four vertex generators",
-      "status": "open",
-      "summary": "Identify the product of three native spheres with Fin 3 → S² in the split graph endpoint, transporting the Hamiltonian, almost complex structure, chords and strip equation.",
+      "status": "proved",
+      "summary": "The native tuple and three-dart presentations identify their data, chords, strip maps and energies. The translation-quotient homeomorphism preserves isolated orbits and their energy windows.",
       "needs": [
         "ambient-strip-data",
         "four-global-arcs"
       ],
       "files": [
-        "JainFirst/Unconditional/PSS/NarySplitStrips.lean"
+        "JainFirst/Pairwise/TrineProductReindex.lean",
+        "JainFirst/Pairwise/TrineReindexedChords.lean",
+        "JainFirst/Pairwise/TrineReindexedEnergy.lean",
+        "JainFirst/Pairwise/TrineReindexedModuli.lean"
       ],
       "done": [],
       "partial": [],
@@ -6707,24 +7182,21 @@
       "id": "factor-cap-insertion",
       "title": "Common ratio on the actual inserted carriers",
       "group": "The four vertex generators",
-      "status": "partial",
-      "summary": "For fixed graph ends and active vertex, the inserted weight is a unit multiple of its factor weight. The ratio can vary with the two complete chords and the active vertex.",
+      "status": "proved",
+      "summary": "For complete graph ends and an active vertex, the actual inserted quotient classes differ from their local weights by one common unit. The unit factors out of a finite local sum.",
       "needs": [
         "fixed-insertion-ratio",
         "inserted-representative",
         "canonical-stage-count"
       ],
       "files": [
-        "JainFirst/Pairwise/GraphInsertedCoefficients.lean",
-        "JainFirst/Pairwise/GraphEndpoint.lean"
+        "JainFirst/Pairwise/GraphNativeInsertion.lean",
+        "JainFirst/Pairwise/GraphNativeCount.lean",
+        "JainFirst/Pairwise/GraphInsertedCoefficients.lean"
       ],
-      "done": [
-        "The equality descends to the native isolated carrier once the representative map is identified."
-      ],
+      "done": [],
       "partial": [],
-      "todo": [
-        "Supply the representative-map identification for the chosen n-ary split datum."
-      ],
+      "todo": [],
       "paper": "s6",
       "paperLabel": "§6"
     },
@@ -6732,8 +7204,8 @@
       "id": "inserted-representative",
       "title": "Identify the n-ary insertion with the assembled square",
       "group": "The four vertex generators",
-      "status": "open",
-      "summary": "Prove that a representative of the isolated graph class from the native split equivalence has the assembled compactified map on every dart.",
+      "status": "proved",
+      "summary": "The native n-ary insertion with stationary inactive factors agrees pointwise on the compactified square with the graph assembly of the local representatives. Consequently their labelled strip weights agree.",
       "needs": [
         "assembled-strip-square",
         "split-chords",
@@ -6741,8 +7213,9 @@
         "isolated-product"
       ],
       "files": [
-        "JainFirst/Pairwise/GraphInsertedCoefficients.lean",
-        "JainFirst/Unconditional/PSS/NarySplitIsolated.lean"
+        "JainFirst/Pairwise/GraphNativeInsertion.lean",
+        "JainFirst/Pairwise/GraphBaseStripAssembly.lean",
+        "JainFirst/Pairwise/TrineReindexedModuli.lean"
       ],
       "done": [],
       "partial": [],
@@ -6846,11 +7319,53 @@
       "paperLabel": "§3"
     },
     {
+      "id": "filtered-split-fibres",
+      "title": "Split isolated-strip fibres in an energy window",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "The filtered isolated product fibre splits over its active vertex, with stationary isolation at the other vertices. Insertion preserves the geometric energy. Finite filtered local fibres suffice for the finite weighted sum.",
+      "needs": [
+        "isolated-product",
+        "native-stationary-isolation",
+        "local-factor-presentation"
+      ],
+      "files": [
+        "JainFirst/Unconditional/PSS/NaryFilteredCounts.lean",
+        "JainFirst/Unconditional/PSS/NaryInactiveIsolation.lean",
+        "JainFirst/Pairwise/GraphFilteredZero.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "product-energy-spectrum",
+      "title": "Energy of every low-energy product strip",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "For split trine data at one sufficiently small scale, each strip in the fixed linear window has energy 2ε times the number of nonstationary factors. In particular every nonstationary strip with energy strictly below 4ε has one active factor.",
+      "needs": [
+        "confined-arcs",
+        "local-factor-presentation"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineProductEnergySpectrum.lean",
+        "JainFirst/Pairwise/TrineReindexedEnergy.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
       "id": "vertex-shape",
       "title": "Parity pattern of the vertex differential",
       "group": "The four vertex generators",
       "status": "open",
-      "summary": "Use the relative index parity to restrict the possible matrix entries. The two complete same-circle coefficients vanish, leaving the six entries of the displayed differential.",
+      "summary": "Use the relative index parity to restrict the possible matrix entries. The two complete downward same-circle coefficients vanish, giving the displayed six-entry differential.",
       "needs": [
         "cross-indices",
         "local-arcs"
@@ -6885,24 +7400,26 @@
       "title": "Lift of the cylindrical trace",
       "group": "Replacing one edge",
       "status": "partial",
-      "summary": "Build the particular lifted edge cobordism, including its polar product pieces and three cylindrical ends.",
+      "summary": "Complete the particular global cylindrical edge cobordism, extending the local plane surface and its lift through the exterior annuli and the polar products.",
       "needs": [
         "plane-handle",
         "surface-circle-lift",
         "polar-overlap",
-        "lifted-collar-family"
+        "lifted-collar-family",
+        "completed-local-trace"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeCircleReduction.lean",
+        "JainFirst/Pairwise/NativeCompletedTrace.lean",
+        "JainFirst/Pairwise/NativeSingleSourceTrace.lean",
         "JainFirst/Pairwise/NativePolarOverlap.lean",
-        "JainFirst/Pairwise/GlobalFlattenedHandle.lean"
+        "JainFirst/Pairwise/NativeTraceAnnuli.lean"
       ],
       "done": [
-        "The universal nonpolar lift, the polar product and their smooth overlap are checked."
+        "The local proper trace, both horizontal local ends and the compact handle lift are available."
       ],
       "partial": [],
       "todo": [
-        "Assemble these maps on the completed reduced exterior and identify the boundary collars and ends."
+        "Glue the global exterior, polar products and outgoing cylinders into one smooth proper Lagrangian."
       ],
       "paper": "s4",
       "paperLabel": "§4"
@@ -6949,13 +7466,84 @@
       "id": "handle-realization",
       "title": "Identify the domain with the smooth surgery trace",
       "group": "Replacing one edge",
-      "status": "open",
-      "summary": "Match the attaching collars to the lifted smooth Lagrangian, including the polar pieces and the outgoing collar. Transport the torus inclusion through this identification.",
+      "status": "partial",
+      "summary": "Identify the smooth cobordism after truncation with the collared core relative to the torus, so the end inclusion has the computed effect on homology.",
       "needs": [
         "trace",
+        "embedded-surgery-core",
+        "embedded-core-homology"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTraceCoreEmbedding.lean",
+        "JainFirst/Pairwise/NativeTraceCoreHomology.lean",
+        "JainFirst/Pairwise/NativeSurgeryRelativeHomology.lean"
+      ],
+      "done": [
+        "The compact union in the actual sphere product and its torus H₁ surjection are proved."
+      ],
+      "partial": [],
+      "todo": [
+        "Compare the completed smooth exterior and its collars to this compact union relative to the torus end."
+      ],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "lifted-handle-rectangle",
+      "title": "Bound and embed the lifted compact handle",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "The handle rectangle lies in the injective longitude band. Its nonpolar lift is a closed embedding, and its two attaching faces are the specified annuli.",
+      "needs": [
+        "completed-local-trace",
+        "full-nonpolar-bundle",
+        "attaching-annuli"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TraceHandleRectangleBounds.lean",
+        "JainFirst/Pairwise/NativeTraceHandle.lean",
+        "JainFirst/Pairwise/NativeTraceAnnuli.lean",
+        "JainFirst/Pairwise/NativeCompletedTrace.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "embedded-surgery-core",
+      "title": "Identify the compact core inside the sphere product",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "The actual union of the torus, lifted handle and whole antidiagonal sphere, including both poles, is homeomorphic to the double mapping cylinder. The homeomorphism agrees with the specified torus inclusion.",
+      "needs": [
+        "lifted-handle-rectangle",
         "collared-handle-domain"
       ],
-      "files": [],
+      "files": [
+        "JainFirst/Pairwise/NativeTraceCore.lean",
+        "JainFirst/Pairwise/NativeTraceCoreEmbedding.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "embedded-core-homology",
+      "title": "The torus surjects on integral H₁ of the embedded core",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "Transport the torus-end map through the homeomorphism with the compact core. Its induced map on integral first homology is onto.",
+      "needs": [
+        "embedded-surgery-core",
+        "torus-handle-h1"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTraceCoreHomology.lean"
+      ],
       "done": [],
       "partial": [],
       "todo": [],
@@ -7421,20 +8009,21 @@
       "title": "The plane surgery handle",
       "group": "Replacing one edge",
       "status": "partial",
-      "summary": "Attach the assembled, flattened handle to the particular exterior circle and arc in the reduced annulus, then construct the three horizontal cylindrical ends.",
+      "summary": "Extend the completed local plane handle along the exterior circle and arc in the reduced annulus to obtain the global planar surgery trace.",
       "needs": [
-        "assembled-handle"
+        "completed-local-trace"
       ],
       "files": [
-        "JainFirst/Pairwise/GlobalFlattenedHandle.lean",
-        "JainFirst/Pairwise/ConcreteGraphTrace.lean"
+        "JainFirst/Pairwise/NativeSingleSourceTrace.lean",
+        "JainFirst/Pairwise/CompletedTraceEnds.lean",
+        "JainFirst/Pairwise/PlanarHorizontalEnds.lean"
       ],
       "done": [
-        "The full rounded handle and both collar replacements form one proper smooth Lagrangian family."
+        "The local surface and its exact incoming and outgoing products are checked on one source."
       ],
       "partial": [],
       "todo": [
-        "Construct the reduced exterior curves, their global attachment and the complete cylindrical ends."
+        "Attach the global exterior pieces with the required matching collars."
       ],
       "paper": "s4",
       "paperLabel": "§4"
@@ -7682,6 +8271,69 @@
       ],
       "files": [
         "JainFirst/Pairwise/GlobalFlattenedHandle.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "straight-handle-tails",
+      "title": "Straighten the two incoming tails exactly",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "The flattened primitive on each tail is an explicit affine function of the normal parameter. The straightened cap arcs are proper embeddings and give exact incoming products.",
+      "needs": [
+        "assembled-handle",
+        "handle-primitive"
+      ],
+      "files": [
+        "JainFirst/Pairwise/ExactStraightTails.lean",
+        "JainFirst/Pairwise/IncomingPlanarCaps.lean",
+        "JainFirst/Pairwise/HorizontalIncomingHandle.lean",
+        "JainFirst/Pairwise/HorizontalIncomingProducts.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "outgoing-local-collars",
+      "title": "Attach the local outgoing horizontal collars",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "The stretched outgoing coordinate matches the handle where the two definitions overlap. The two collar components are disjoint, and the planar end is horizontal.",
+      "needs": [
+        "assembled-handle"
+      ],
+      "files": [
+        "JainFirst/Pairwise/OutgoingCollarExtension.lean",
+        "JainFirst/Pairwise/HorizontalOutgoingCollar.lean",
+        "JainFirst/Pairwise/NativeOutgoingCollar.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "completed-local-trace",
+      "title": "One proper local Lagrangian surface with horizontal ends",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "An open subset of ℝ × S¹, cut out by Re c > −1, parametrizes the entire completed local trace. Its map is a proper Lagrangian embedding and its incoming and outgoing ends are horizontal.",
+      "needs": [
+        "straight-handle-tails",
+        "outgoing-local-collars"
+      ],
+      "files": [
+        "JainFirst/Pairwise/SingleSourceTrace.lean",
+        "JainFirst/Pairwise/NativeSingleSourceTrace.lean",
+        "JainFirst/Pairwise/CompletedTraceEnds.lean"
       ],
       "done": [],
       "partial": [],
@@ -7993,10 +8645,10 @@
     },
     {
       "id": "final-route",
-      "title": "Graph implication from pairwise witnesses",
+      "title": "Graph implication from the count witness",
       "group": "The graph theorem",
       "status": "conditional",
-      "summary": "Induction on subsets of edges propagates nonacyclicity to the all-antidiagonal stage. The graph reduction then returns a unit flow.",
+      "summary": "A count witness transports nonacyclicity to the all-antidiagonal stage. The resulting intersection and the bridgeless cubic reduction give the graph theorem. Every earlier strip witness supplies this count witness.",
       "needs": [
         "reduction",
         "weights",
@@ -8004,6 +8656,7 @@
         "stage-induction"
       ],
       "files": [
+        "JainFirst/Pairwise/GraphCountEndpoint.lean",
         "JainFirst/Pairwise/GraphEndpoint.lean"
       ],
       "done": [
@@ -8016,29 +8669,31 @@
     },
     {
       "id": "joint",
-      "title": "Construct witnesses on the same mixed pairs",
+      "title": "Construct the six fields of the graph count witness",
       "group": "The graph theorem",
       "status": "open",
-      "summary": "Use the canonical labelled counts at every stage. Construct the local carriers, identify their inserted representatives, and attach the comparison maps and terminal disjoint-pair convention to those same counts.",
+      "summary": "For one conserved weighting, construct the stage counts, square-zero identities, a nonempty base chord type, zero full base matrix, every edge comparison, and the final disjoint-pair Hamiltonian condition.",
       "needs": [
         "weights",
         "canonical-stage-count",
         "split-chords",
-        "factor-cap-insertion",
-        "inserted-arc-count",
-        "vertex-model",
+        "product-model",
+        "filtered-graph-matrix",
         "cylindrical-comparison",
         "intersection"
       ],
       "files": [
-        "JainFirst/Pairwise/GraphEndpoint.lean",
-        "JainFirst/Pairwise/NativeGraphModuli.lean",
-        "JainFirst/Pairwise/GraphInsertedCoefficients.lean"
+        "JainFirst/Pairwise/GraphCountEndpoint.lean",
+        "JainFirst/Pairwise/GraphNativeCount.lean",
+        "JainFirst/Pairwise/ScaledTrineGraphCounts.lean",
+        "JainFirst/Pairwise/EdgeReplacement.lean"
       ],
-      "done": [],
+      "done": [
+        "The canonical small-window base sum and the implication from a complete count witness are proved."
+      ],
       "partial": [],
       "todo": [
-        "Construct Pairwise.WitnessConstruction, including compatible cap exponents and strip identities on the actual stages."
+        "Realize all six fields on a common family of full geometric counts."
       ],
       "paper": "s6",
       "paperLabel": "§6"
@@ -8113,12 +8768,13 @@
       "title": "Nonvanishing for every edge subset",
       "group": "The graph theorem",
       "status": "conditional",
-      "summary": "Finite-set induction propagates nonacyclicity from the empty subset to all edges of the graph.",
+      "summary": "The zero base matrix and a nonempty base chord type give a nontrivial class. Each edge comparison transports nonacyclicity, so finite-set induction reaches the terminal stage.",
       "needs": [
         "torus-nonzero",
         "edge-replacement"
       ],
       "files": [
+        "JainFirst/Pairwise/GraphCountEndpoint.lean",
         "JainFirst/Pairwise/GraphEndpoint.lean"
       ],
       "done": [],
