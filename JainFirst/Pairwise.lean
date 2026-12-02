@@ -35,4 +35,6 @@ public import JainFirst.Pairwise.SphereEndRotationHamiltonian
 public import JainFirst.Pairwise.HamiltonianImageGenerators
 public import JainFirst.Pairwise.EndpointNullParameters
 
+public import JainFirst.Pairwise.TrineFrozenDiscNeighbourhoods
+
 /-! The pairwise graph theorem and its geometric inputs. -/

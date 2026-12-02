@@ -1,0 +1,50 @@
+module
+
+import all JainFirst.Pairwise.TrineFrozenDiscNeighbourhoods
+
+/-! Axiom audit for the actual four-end frozen region. -/
+
+#print axioms JainFirst.Pairwise.TrineAmbient.frozenEndPrimitivePairing
+#print axioms JainFirst.Pairwise.TrineAmbient.frozenEndPrimitivePairing_apply
+#print axioms JainFirst.Pairwise.TrineAmbient.frozenEndPrimitiveForm
+#print axioms JainFirst.Pairwise.TrineAmbient.contDiff_frozenEndPrimitiveForm
+#print axioms JainFirst.Pairwise.TrineAmbient.frozenEndPrimitiveForm_apply
+#print axioms JainFirst.Pairwise.TrineAmbient.extDeriv_frozenEndPrimitiveForm
+#print axioms JainFirst.Pairwise.TrineAmbient.extDeriv_frozenEndPrimitiveForm_native
+#print axioms JainFirst.Pairwise.TrineAmbient.frozenEndPrimitiveForm_lower
+#print axioms JainFirst.Pairwise.TrineAmbient.frozenEndPrimitiveForm_upper
+#print axioms JainFirst.Pairwise.TrineAmbient.swapLast_dist
+#print axioms JainFirst.Pairwise.TrineAmbient.ambientAntipode_dist
+#print axioms JainFirst.Pairwise.TrineAmbient.swapLast_globalArcEndPoint
+#print axioms JainFirst.Pairwise.TrineAmbient.ambientAntipode_globalArcEndPoint
+#print axioms JainFirst.Pairwise.TrineAmbient.frozenEndNeighbourhood
+#print axioms JainFirst.Pairwise.TrineAmbient.frozenEndRegion
+#print axioms JainFirst.Pairwise.TrineAmbient.frozenEndCoordinateChart
+#print axioms JainFirst.Pairwise.TrineAmbient.frozenEndCoordinateChart_apply
+#print axioms JainFirst.Pairwise.TrineAmbient.frozenEndCoordinateChart_pullback_primitive
+#print axioms JainFirst.Pairwise.TrineAmbient.frozenEndCoordinateChart_lower_iff
+#print axioms JainFirst.Pairwise.TrineAmbient.frozenEndCoordinateChart_upper_iff
+#print axioms JainFirst.Pairwise.TrineAmbient.frozenEndAmbientOpen
+#print axioms JainFirst.Pairwise.TrineAmbient.isOpen_frozenEndAmbientOpen
+#print axioms JainFirst.Pairwise.TrineAmbient.globalArcEndPoint_mem_frozenEndAmbientOpen
+#print axioms JainFirst.Pairwise.TrineAmbient.exists_frozenEndRadius
+#print axioms JainFirst.Pairwise.TrineAmbient.globalArcEndPoint_mem_interior_frozenEndNeighbourhood
+#print axioms JainFirst.Pairwise.TrineAmbient.isClosed_frozenEndRegion
+#print axioms JainFirst.Pairwise.TrineAmbient.swapLast_mem_frozenEndNeighbourhood
+#print axioms JainFirst.Pairwise.TrineAmbient.ambientAntipode_mem_frozenEndNeighbourhood
+#print axioms JainFirst.Pairwise.TrineAmbient.swapLast_image_frozenEndNeighbourhood
+#print axioms JainFirst.Pairwise.TrineAmbient.ambientAntipode_image_frozenEndNeighbourhood
+#print axioms JainFirst.Pairwise.TrineAmbient.swapLast_mem_frozenEndRegion
+#print axioms JainFirst.Pairwise.TrineAmbient.ambientAntipode_mem_frozenEndRegion
+#print axioms JainFirst.Pairwise.TrineAmbient.continuous_map_one_frozenEndNeighbourhood
+#print axioms JainFirst.Pairwise.TrineAmbient.not_nonstationary_of_image_frozenEndRegion
+#print axioms JainFirst.Pairwise.TrineAmbient.frozenStrip_endpoints_energy_classArea
+#print axioms JainFirst.Pairwise.TrineAmbient.frozenDiscLabel_lagrangian
+#print axioms JainFirst.Pairwise.TrineAmbient.exists_frozenDiscLabel_open
+#print axioms JainFirst.Pairwise.TrineAmbient.exists_discFree_frozenEndRadius
+#print axioms JainFirst.Pairwise.TrineAmbient.exactFrozenEndRadius
+#print axioms JainFirst.Pairwise.TrineAmbient.exactFrozenEndRadius_pos
+#print axioms JainFirst.Pairwise.TrineAmbient.exactFrozenEndRadius_contained
+#print axioms JainFirst.Pairwise.TrineAmbient.exactFrozenEndRadius_disjoint
+#print axioms JainFirst.Pairwise.TrineAmbient.exactFrozenEndRegion_disc_leaves
+#print axioms JainFirst.Pairwise.TrineAmbient.exactFrozenEndRegion_strip_stationary
