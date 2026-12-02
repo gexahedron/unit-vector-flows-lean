@@ -48,6 +48,7 @@ dialog .reference-note { color: #444; font-size: 12px; }
 <!--BLUEPRINT_LEGEND-->
   </div>
   <div class="controls">
+    <a href="archived.html">Archived routes</a>
     <button id="zoom-out" aria-label="Zoom out">−</button>
     <button id="zoom-in" aria-label="Zoom in">+</button>
     <button id="fit">Fit</button>
@@ -150,6 +151,11 @@ function show(id) {
   if(!dialog.open)dialog.showModal();
 }
 function showAlias(id) {
+  const archived=data.meta.archivedView;
+  if(archived && (archived.ids.includes(id) || archived.aliases.includes(id))) {
+    location.replace(archived.path+'#'+encodeURIComponent(id));
+    return;
+  }
   const previous=data.meta.previousView;
   if(previous?.ids.includes(id)) {
     location.replace(previous.path+'#'+encodeURIComponent(id));

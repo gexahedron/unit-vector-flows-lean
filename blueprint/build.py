@@ -155,6 +155,79 @@ def write_page(template, data, svg):
     (HERE / "dependency_graph.svg").write_text(svg)
 
 
+def preserved_routes(data):
+    """Keep the displayed graph on the reviewed route and retain every old record."""
+    manifest = json.loads((HERE / "pruning/manifest.json").read_text())
+    for name, digest in manifest["before"].items():
+        assert hashlib.sha256((HERE / "pruning" / name).read_bytes()).hexdigest() == digest, \
+            f"Pre-pruning catalogue changed: {name}"
+    catalogue = json.loads((HERE / "pruning/catalogue.json").read_text())
+    original = {node["id"]: node for node in catalogue["nodes"]}
+    baseline = json.loads((HERE / "pruning/before-milestones.json").read_text())
+    assert {node["id"] for node in baseline["nodes"]} <= original.keys(), \
+        "The pruning catalogue lost a pre-existing milestone"
+    assert len(original) == len(catalogue["nodes"]), "Duplicate catalogue node"
+    archive = json.loads((HERE / "archived.json").read_text())
+    retired = {node["id"]: node for node in archive["nodes"]}
+    live = {node["id"]: node for node in data["nodes"]}
+    assert len(retired) == len(archive["nodes"]), "Duplicate archived node"
+    assert not live.keys() & retired.keys(), "A node is both active and archived"
+    assert live.keys() | retired.keys() == original.keys(), "Pruning lost a node"
+    decisions = json.loads((HERE / "pruning/decisions.json").read_text())["nodes"]
+    assert decisions.keys() == original.keys(), "Every retained/archived node needs a reason"
+    for key, node in live.items():
+        assert decisions[key]["action"] == "keep" and decisions[key]["reason"]
+        assert node["needs"] == decisions[key]["needs"], f"Unreviewed dependencies: {key}"
+    for key, node in retired.items():
+        assert decisions[key]["action"] == "archive" and decisions[key]["reason"]
+        assert node["archiveReason"] == decisions[key]["reason"]
+        assert {field: node[field] for field in original[key]} == original[key], \
+            f"Archived statement/evidence changed: {key}"
+        for name in node["files"]:
+            path = (ROOT / name).resolve()
+            assert path.is_relative_to(ROOT) and path.is_file(), f"Archived source lost: {name}"
+    required = set()
+
+    def require(key):
+        assert key in live, f"Current proof refers to archived/missing node: {key}"
+        if key in required:
+            return
+        required.add(key)
+        for dependency in live[key]["needs"]:
+            require(dependency)
+
+    require(data["meta"]["proofRoot"])
+    assert required == live.keys(), "The current diagram contains nodes outside the final proof"
+    aliases = catalogue["meta"].get("aliases", {})
+    data["meta"]["archivedView"] = dict(path="archived.html", ids=list(retired),
+        aliases=[key for key, targets in aliases.items() if not set(targets) & live.keys()])
+    return archive
+
+
+def write_archive(data, archive):
+    """Publish the preserved statements separately from the current proof DAG."""
+    catalogue = json.loads((HERE / "pruning/catalogue.json").read_text())
+    references = json.loads((HERE / "pruning/catalogue-math-references.json").read_text())
+    assert references["nodes"].keys() == {node["id"] for node in catalogue["nodes"]}
+    payload = json.loads(json.dumps(archive))
+    payload["active"] = [{"id": node["id"], "title": node["title"]} for node in data["nodes"]]
+    payload["aliases"] = catalogue["meta"].get("aliases", {})
+    payload["mathReferences"] = references["references"]
+    payload["mathSources"] = {
+        key: {field: source.get(field) for field in ("author", "title", "edition", "url", "linkType")}
+        for key, source in references["sources"].items()
+    }
+    for node in payload["nodes"]:
+        binding = references["nodes"][node["id"]]
+        node["mathReferences"] = binding["references"]
+        node["mathContext"] = binding["context"]
+        node["mathReferenceNote"] = binding.get("note", "")
+    template = (HERE / "archive_template.html").read_text()
+    assert template.count("/*ARCHIVED_DATA*/") == 1
+    page = template.replace("/*ARCHIVED_DATA*/", json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c"))
+    (HERE / "archived.html").write_text(page)
+
+
 def add_math_references(data, reference_dir=None):
     """Attach checked reading locations without changing the frozen graph."""
     path = HERE / "math-references.json"
@@ -232,6 +305,7 @@ def main():
                         help='Optionally recheck the external PDF editions in this local directory')
     args = parser.parse_args()
     data = json.loads((HERE / "milestones.json").read_text())
+    archive = preserved_routes(data)
     nodes = {node["id"]: node for node in data["nodes"]}
     assert len(nodes) == len(data["nodes"]), "Duplicate node IDs"
     for alias, targets in data["meta"].get("aliases", {}).items():
@@ -280,9 +354,11 @@ def main():
         freeze(data, args.freeze)
     svg = fixed_graph(data)
     write_page(template, data, svg)
+    write_archive(data, archive)
     print(f"Built the single frozen blueprint: {len(nodes)} nodes, "
           f"{sum(len(n['needs']) for n in nodes.values())} arrows; "
-          "all shown. Mathematical references, published sources, DAG and structure/layout lock checked.")
+          f"{len(archive['nodes'])} preserved separately in the archive. "
+          "Mathematical references, source preservation, final-proof reachability, DAG and structure/layout lock checked.")
 
 
 if __name__ == "__main__":

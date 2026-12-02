@@ -8,6 +8,7 @@ public import JainFirst.Pairwise.NativeCylindricalTraceAcceptance
 public import JainFirst.Pairwise.NativeCylindricalTraceHomology
 public import JainFirst.Pairwise.Revision29
 public import JainFirst.Pairwise.Revision32
+public import JainFirst.Pairwise.Revision34
 public import JainFirst.Pairwise.BalancedArcRegularity
 public import JainFirst.Pairwise.PlaneHandleCylinders
 public import JainFirst.Pairwise.PlaneHandleSmoothing
