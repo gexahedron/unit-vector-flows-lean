@@ -6,8 +6,10 @@ public import JainFirst.Unconditional.Extraction.SmallEnergy.SelectedBoundary
 public import JainFirst.Unconditional.Extraction.SmallEnergy.BoundaryDensity
 public import JainFirst.Unconditional.Extraction.SmallEnergy.BoundaryOneSided
 public import JainFirst.Unconditional.Extraction.SmallEnergy.StripSmallEnergy
+public import JainFirst.Unconditional.Extraction.SmallEnergy.SelectedStripComplex
+public import JainFirst.Unconditional.Extraction.SmallEnergy.SelectedComponentComplex
 
-/-! # Axiom checks for the `small-energy` modules (clauses N1, SE-I and the SE-B derivative clause) -/
+/-! # Axiom checks for the local estimates and their application to the selected family -/
 
 /-- info: 'JainFirst.Unconditional.Extraction.SmallEnergy.exists_uniform_floer_meanValue_of_tendstoContDiffAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -224,3 +226,27 @@ public import JainFirst.Unconditional.Extraction.SmallEnergy.StripSmallEnergy
 /-- info: 'JainFirst.Unconditional.Extraction.SmallEnergy.exists_smallEnergy_strip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Unconditional.Extraction.SmallEnergy.exists_smallEnergy_strip
+
+/-- info: 'JainFirst.Unconditional.Extraction.SmallEnergy.selected_smallEnergy_strip_complex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.Extraction.SmallEnergy.selected_smallEnergy_strip_complex
+
+/-- info: 'JainFirst.Unconditional.Extraction.SmallEnergy.selectedComponent_smallEnergy_interior' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.Extraction.SmallEnergy.selectedComponent_smallEnergy_interior
+
+/-- info: 'JainFirst.Unconditional.Extraction.SmallEnergy.selectedComponent_smallEnergy_boundary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.Extraction.SmallEnergy.selectedComponent_smallEnergy_boundary
+
+/-- info: 'JainFirst.Unconditional.Extraction.SmallEnergy.exists_polygonBoundary_componentWindow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.Extraction.SmallEnergy.exists_polygonBoundary_componentWindow
+
+/-- info: 'JainFirst.Unconditional.Extraction.SmallEnergy.selectedComponent_smallEnergy_interior_complex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.Extraction.SmallEnergy.selectedComponent_smallEnergy_interior_complex
+
+/-- info: 'JainFirst.Unconditional.Extraction.SmallEnergy.selectedComponent_smallEnergy_boundary_complex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.Extraction.SmallEnergy.selectedComponent_smallEnergy_boundary_complex
