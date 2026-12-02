@@ -54,5 +54,10 @@ public import JainFirst.Pairwise.HamiltonianImageStripWeights
 public import JainFirst.Pairwise.TrineNativeSignedBlockClass
 public import JainFirst.Pairwise.NativeGraphBreakRetracts
 public import JainFirst.Floer.MinimalDiscAutomorphismDirections
+public import JainFirst.Pairwise.NativeCylindricalTraceMaslov
+public import JainFirst.Pairwise.NativeCylindricalTraceIncomingTangents
+public import JainFirst.Pairwise.NativeCylindricalTraceIncomingPair
+public import JainFirst.Floer.MinimalDiscLocalizedVariation
+public import JainFirst.Floer.HamiltonianBreakPhysicalCuts
 
 /-! The pairwise graph theorem and its geometric inputs. -/
