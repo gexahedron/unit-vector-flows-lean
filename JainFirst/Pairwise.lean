@@ -30,4 +30,6 @@ public import JainFirst.Pairwise.NativeGraphStripConcatenation
 public import JainFirst.Pairwise.SphereEndShearHamiltonian
 public import JainFirst.Pairwise.SphereEndShearVectorField
 
+public import JainFirst.Pairwise.SphereEndRotationHamiltonian
+
 /-! The pairwise graph theorem and its geometric inputs. -/
