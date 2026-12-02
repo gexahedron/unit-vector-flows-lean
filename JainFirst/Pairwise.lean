@@ -20,4 +20,7 @@ public import JainFirst.Native.BlockG2Translation
 
 public import JainFirst.Pairwise.EdgeShearMonotone
 
+public import JainFirst.Pairwise.SphereEndHeightShear
+public import JainFirst.Pairwise.SphereEndLongitudeGraph
+
 /-! The pairwise graph theorem and its geometric inputs. -/

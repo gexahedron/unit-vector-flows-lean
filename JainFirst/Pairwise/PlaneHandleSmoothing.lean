@@ -36,7 +36,7 @@ private theorem scale_radius_small {R : ℝ} (hR : 0 < R) (hsmall : 4 * R < 1 / 
   nlinarith
 
 /-- The rounded positive part of the unwrapped coordinate. -/
-private def arcPositivePart (R d : ℝ) : ℝ := (d + κ * scaled R (d / κ)) / 2
+@[expose] public def arcPositivePart (R d : ℝ) : ℝ := (d + κ * scaled R (d / κ)) / 2
 
 private theorem contDiff_arcPositivePart (R : ℝ) : ContDiff ℝ ∞ (arcPositivePart R) :=
   (contDiff_id.add (contDiff_const.mul
@@ -73,10 +73,10 @@ private theorem arcPositivePart_step {R d e : ℝ} (hR : 0 < R) (hde : d ≤ e) 
   unfold arcPositivePart
   constructor <;> nlinarith [he.1, he.2]
 
-private def arcLongitudeCoordinate (R d : ℝ) : ℝ :=
+@[expose] public def arcLongitudeCoordinate (R d : ℝ) : ℝ :=
   arcPositivePart R d - arcPositivePart R (d - Real.pi)
 
-private def arcHeightCoordinate (R d : ℝ) : ℝ := d - arcLongitudeCoordinate R d
+@[expose] public def arcHeightCoordinate (R d : ℝ) : ℝ := d - arcLongitudeCoordinate R d
 
 private theorem contDiff_arcLongitudeCoordinate (R : ℝ) : ContDiff ℝ ∞ (arcLongitudeCoordinate R) :=
   (contDiff_arcPositivePart R).sub ((contDiff_arcPositivePart R).comp (contDiff_id.sub contDiff_const))
