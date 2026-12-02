@@ -2,6 +2,8 @@ module
 
 public import JainFirst.Pairwise.Revision27
 public import JainFirst.Pairwise.BalancedArcRegularity
+public import JainFirst.Pairwise.PlaneHandleCylinders
+public import JainFirst.Pairwise.PlaneHandleSmoothing
 public import JainFirst.Floer.SplitProductRigidStrips
 public import JainFirst.Native.BlockG2Translation
 
