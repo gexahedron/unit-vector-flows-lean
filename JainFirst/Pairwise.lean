@@ -39,5 +39,6 @@ public import JainFirst.Pairwise.TrineFrozenDiscNeighbourhoods
 
 public import JainFirst.Pairwise.SphereEndShearConfinement
 public import JainFirst.Pairwise.SimultaneousHamiltonianImage
+public import JainFirst.Pairwise.SphereEndHamiltonianIdentification
 
 /-! The pairwise graph theorem and its geometric inputs. -/
