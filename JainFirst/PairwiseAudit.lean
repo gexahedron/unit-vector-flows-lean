@@ -955,3 +955,23 @@ example : JainFirst.Pairwise.WitnessConstruction .increasing → JainFirst.JainF
 /-- info: 'JainFirst.Native.Slice.Block.block_strip_energy_sub_eq_pi_mul_closedDeterminantMaslov' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Native.Slice.Block.block_strip_energy_sub_eq_pi_mul_closedDeterminantMaslov
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.trineLabel_isManifold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.trineLabel_isManifold
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.trineLabel_isSmoothEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.trineLabel_isSmoothEmbedding
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.trineLabel_mpullback_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.trineLabel_mpullback_eq_zero
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.exists_trineEndpointChart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.exists_trineEndpointChart
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.trineNativeClassArea_eq_energy_sub_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.trineNativeClassArea_eq_energy_sub_hamiltonian
