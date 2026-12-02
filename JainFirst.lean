@@ -91,6 +91,7 @@ public import JainFirst.BoundaryBootstrapSupport
 public import JainFirst.BoundaryBootstrapTangential
 public import JainFirst.BoundaryBootstrapTwisted
 public import JainFirst.BubbleAnnulusEnergy
+public import JainFirst.BubbleAnnulusFamilyOscillation
 public import JainFirst.BubbleAnnulusGraph
 public import JainFirst.BubbleHalfAnnulusEnergy
 public import JainFirst.ChordCapDiscGrading
@@ -1061,6 +1062,7 @@ public import JainFirst.HochschildBarClosedOpen
 public import JainFirst.HochschildBarCoderivation
 public import JainFirst.HochschildBarGrading
 public import JainFirst.HochschildBarStasheff
+public import JainFirst.HamiltonianFirstBubble
 public import JainFirst.HolomorphicDiscEnergyGap
 public import JainFirst.HolomorphicEnergyGap
 public import JainFirst.HolomorphicInteriorLimit

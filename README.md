@@ -22,6 +22,8 @@ in `JainFirst.Pairwise.CountWitnessConstruction`. [Lean endpoint](JainFirst/Pair
 
 The complete global cylindrical trace, the actual constant-chord derivatives, and the selected all-arity energy and bubble bounds proved after the revision 32 base are retained. The nonpolar carrier of the global trace is larger than V₀; its homology is not identified with V₀ by the new incoming-map theorem. [Proper trace](JainFirst/Pairwise/NativeCylindricalTraceAcceptance.lean) · [Constant-chord derivatives](JainFirst/Pairwise/TrineConstantRegularity.lean) · [Selected energy](JainFirst/Unconditional/Extraction/EnergyArea/SelectedReduction.lean).
 
+Boundary concentration for any fixed smooth Hamiltonian datum now constructs an actual first sphere or disc with original source scales, all jets and exact compact/full energy footprints. A converging family of source-dependent annulus structures has one common smallness threshold. Complete recursive trees and their matching data remain open. [Physical first bubble](JainFirst/HamiltonianFirstBubble.lean) · [Family annuli](JainFirst/BubbleAnnulusFamilyOscillation.lean).
+
 ## Target
 
 Assign a real Euclidean three-vector of norm one to each labelled edge of a finite
