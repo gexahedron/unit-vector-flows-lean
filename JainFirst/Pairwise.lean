@@ -59,5 +59,6 @@ public import JainFirst.Pairwise.NativeCylindricalTraceIncomingTangents
 public import JainFirst.Pairwise.NativeCylindricalTraceIncomingPair
 public import JainFirst.Floer.MinimalDiscLocalizedVariation
 public import JainFirst.Floer.HamiltonianBreakPhysicalCuts
+public import JainFirst.Pairwise.NativeCylindricalTraceMonotonicity
 
 /-! The pairwise graph theorem and its geometric inputs. -/
