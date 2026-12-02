@@ -60,4 +60,33 @@ theorem exists_endModelWeight :
   obtain ⟨ψ, hx, c, hzero, -, hL, hU, hC, hInv⟩ := h X Y g
   exact ⟨ψ, hx, c, hzero, hL, hU, hC, hInv δ (by rw [abs_of_pos hδ]; exact hδε)⟩
 
+/-- **The end-model weight condition with an interval of invertibility** (node `cap-degree`): the
+clauses of `EndModelWeight G φ δ` and, as last component, invertibility of the same constant model on
+`|ν| < ε` for some `ε > δ` (the interval of `exists_roundGraphHeight_uniform_normalizedEndModels`).
+Floer's strip index theorem (`exists_index_stripEuclidean_of_movingBoundary`) needs this interval at
+the ends of a strip; invertibility at the single weight `δ` does not give it without spectral theory. -/
+@[expose] def EndModelWeightInterval (δ : ℝ) : Prop :=
+  ∀ (X Y : Option V2.Label)
+    (g : HamiltonianChord (roundGraphHeightPairData G φ X Y) (V2.decoratedLabels G X)
+      (V2.decoratedLabels G Y)),
+    ∃ (ψ : PartialDiffeomorph (sphereProductModel (Dart E))
+        𝓘(ℝ, Dart E → EuclideanSpace ℝ (Fin 2)) (Dart E → UnitSphere)
+        (Dart E → EuclideanSpace ℝ (Fin 2)) ∞)
+      (_ : g.val chordStart ∈ ψ.source) (c : StripTransverseModel (Dart E → EuclideanSpace ℝ (Fin 2))),
+      ψ (g.val chordStart) = 0 ∧
+      ψ.toOpenPartialHomeomorph.IsImage (V2.decoratedLabels G X) c.lowerPlane ∧
+      ψ.toOpenPartialHomeomorph.IsImage
+        (chordFlow (roundGraphHeightPairData G φ X Y) 0 1 ⁻¹' V2.decoratedLabels G Y)
+        c.upperPlane ∧
+      (potentialProductStructure (Dart E)).chartPushforward ψ.toOpenPartialHomeomorph 0 =
+        c.principal 0 ∧
+      (stripConstantPrincipal (c.principal 0) δ c.planes 4).IsInvertible ∧
+      ∃ ε > δ, ∀ ν : ℝ, |ν| < ε → (stripConstantPrincipal (c.principal 0) ν c.planes 4).IsInvertible
+
+/-- The interval condition implies the single-weight condition. -/
+theorem EndModelWeightInterval.toEndModelWeight {δ : ℝ} (h : EndModelWeightInterval G φ δ) :
+    EndModelWeight G φ δ := fun X Y g ↦ by
+  obtain ⟨ψ, hx, c, hzero, hL, hU, hC, hInv, -⟩ := h X Y g
+  exact ⟨ψ, hx, c, hzero, hL, hU, hC, hInv⟩
+
 end JainFirst.Unconditional.Polygon.Centre

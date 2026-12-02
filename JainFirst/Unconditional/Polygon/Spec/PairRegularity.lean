@@ -80,7 +80,7 @@ theorem heightPair_regularityAcceptance (X Y : Label) (hreg : HeightStripRegular
     ∃ gap : HamiltonianChord (pair₀ X Y) (L X) (L Y) → ℝ,
       PairRegularityAcceptance (pair₀ X Y) (L₀ := L X) (L₁ := L Y) hσ (B X) (B Y) 4
         (selectedWeight G φ) (chordFlow (pair₀ X Y) 0) gap := by
-  obtain ⟨hStat, _, hQuot, _, _, _, _, gap, hGap, hDecay⟩ := selectedWeight_heightWeightFacts G φ
+  obtain ⟨hStat, _, hQuot, _, _, _, _, ⟨gap, hGap, hDecay⟩, -⟩ := selectedWeight_heightWeightFacts G φ
   have hH : ∀ X Y : Label, (pair₀ X Y).hamiltonian = (pair₀ X Y).hamiltonian := fun _ _ ↦ rfl
   have hRound := roundGraphHeight_chordGraphNeighborhoods G φ
   refine ⟨gap X Y, ?_, selectedWeight_pos G φ, graphBranes_valid G φ _, graphBranes_valid G φ _,

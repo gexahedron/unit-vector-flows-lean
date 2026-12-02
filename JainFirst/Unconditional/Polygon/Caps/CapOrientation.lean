@@ -378,8 +378,10 @@ theorem selectedEndChord_spec (M : SelectedLocalModel G φ a hn X d₀ x z u) (i
         (selectedEndModel M i).c.principal 0 ∧
       (selectedEndModel M i).sym = stripEndChartJetSymbol (J₀) (selectedEndChart M i)
         (chordFlowRawEnd (FloerGeometry.stripDataAtEnd (Base) X i)
-          (u.toFun ∘ ((FloerGeometry.polygonData (Base) n X d₀.val).endChart i).toFun)) :=
-  Classical.choose_spec (Classical.choose_spec ((selectedEndModel_spec M).2.1 i))
+          (u.toFun ∘ ((FloerGeometry.polygonData (Base) n X d₀.val).endChart i).toFun)) := by
+  obtain ⟨h₁, h₂, h₃, h₄, h₅, h₆, -⟩ :=
+    Classical.choose_spec (Classical.choose_spec ((selectedEndModel_spec M).2.1 i))
+  exact ⟨h₁, h₂, h₃, h₄, h₅, h₆⟩
 
 /-- **Node `input-cap`, orientation clause.** For every end `i` of the selected centre there is a
 cap path from the lower to the upper end plane of the selected end model whose end map carries the

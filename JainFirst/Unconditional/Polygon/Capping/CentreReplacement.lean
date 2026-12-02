@@ -24,6 +24,10 @@ import all JainFirst.NativeInterface.V2.Application
   total-reality margin `θ` of the end planes with `(2‖J_i‖² + 1) ‖sym - const‖ ≤ θ / 2` there, and the
   body form `row = nativeBodyJetRow _ Jc Bc` of the centre row (`Jc` compatible with the constant
   model form, `Jc`, `Bc` smooth on the surface).
+* (node `cap-degree`) the per-end clause of both theorems ends with three components passed through
+  from `selectedEnd_endFrameModel`: the chosen chord is the end chord of the generators
+  (`endPaths X x z i = g.val`), the constant model is invertible on `|ν| < ε` with `δ⋆ < ε`, and the
+  source frame `C` is the fibre derivative of the end chart tube.
 -/
 
 @[expose] public noncomputable section
@@ -106,7 +110,12 @@ theorem centre_endFrameModels :
             m.c.upperPlane ∧
           (J₀).chartPushforward ψ.toOpenPartialHomeomorph 0 = m.c.principal 0 ∧
           m.sym = stripEndChartJetSymbol (J₀) ψ (chordFlowRawEnd (FloerGeometry.stripDataAtEnd (Base) X i)
-            (u.toFun ∘ ((Kd).endChart i).toFun)) := by
+            (u.toFun ∘ ((Kd).endChart i).toFun)) ∧
+          (selectedGeometry G φ a).endPaths X x z i = g.val ∧
+          (∃ ε > δ⋆, ∀ ν : ℝ, |ν| < ε →
+            (Native.Slice.Block.stripConstantPrincipal (m.c.principal 0) ν m.c.planes 4).IsInvertible) ∧
+          m.C = fun q ↦ chartFibreFDeriv (polygonEndChartTube (FloerGeometry.stripDataAtEnd (Base) X i) ψ
+            (StripLikeEnd.toFun (AffineEndRadii.chart (Rh) i)) (M.A.tube G φ (labels))) q 0 := by
   obtain ⟨hτ, hσ, -, C, Jc, Bc, hJc, hBc, hC, hCJ, hJExact, hBExact, -, hRow⟩ :=
     exists_graphPolygonAffine_center_nativeBodyRow G φ (labels) hn d₀ (δ⋆) M.A (P⋆) (J₀) (hJ)
       (selectedDegree G φ) X (κ⋆) M.T M.tube_eq M.j M.jet_eq M.isOpen_base M.r_pos M.guard
@@ -155,7 +164,7 @@ theorem centre_endFrameModels :
   · exact selectedEnd_endFrameModel G φ (P⋆) (selectedPair_hamiltonian G φ)
       (selectedPair_roundNeighborhoods G φ) (selectedDegree G φ) (κ⋆)
       (Polygon.selectedSeedCoefficient_smooth E) a hn X d₀ x z u (δ⋆) i
-      (Centre.endModelWeight_selectedWeight G φ) M.A M.j M.jet_eq hGuard0 _ b₀ (hRowEnd i)
+      (Centre.endModelWeightInterval_selectedWeight G φ) M.A M.j M.jet_eq hGuard0 _ b₀ (hRowEnd i)
 
 /-- **Lemma 2 of C3 (deep replacement) for the literal centre derivative of the shared chart.** -/
 theorem exists_centreDeepReplacement :
@@ -175,7 +184,12 @@ theorem exists_centreDeepReplacement :
             (m i).c.upperPlane ∧
           (J₀).chartPushforward ψ.toOpenPartialHomeomorph 0 = (m i).c.principal 0 ∧
           (m i).sym = stripEndChartJetSymbol (J₀) ψ (chordFlowRawEnd (FloerGeometry.stripDataAtEnd (Base) X i)
-            (u.toFun ∘ ((Kd).endChart i).toFun))) ∧
+            (u.toFun ∘ ((Kd).endChart i).toFun)) ∧
+          (selectedGeometry G φ a).endPaths X x z i = g.val ∧
+          (∃ ε > δ⋆, ∀ ν : ℝ, |ν| < ε →
+            (Native.Slice.Block.stripConstantPrincipal ((m i).c.principal 0) ν (m i).c.planes 4).IsInvertible) ∧
+          (m i).C = fun q ↦ chartFibreFDeriv (polygonEndChartTube (FloerGeometry.stripDataAtEnd (Base) X i) ψ
+            (StripLikeEnd.toFun (AffineEndRadii.chart (Rh) i)) (M.A.tube G φ (labels))) q 0) ∧
       ∃ (D' : M.W →L[ℝ] PolygonLp (V := Fibre) (Sₕ) 4)
         (row' : ℂ → (Fibre × Fibre × Fibre) →L[ℝ] Fibre) (a' : Fin (n + 1) → ℝ)
         (sym' : Fin (n + 1) → ℝ × ℝ → (Fibre × Fibre × Fibre) →L[ℝ] Fibre),

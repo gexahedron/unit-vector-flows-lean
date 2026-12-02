@@ -96,7 +96,10 @@ theorem outputCapPlanes_wrongConvention {W : Type} [NormedAddCommGroup W] [Norme
   Classical.choose (Classical.choose_spec M.exists_centreDeepReplacement)
 
 /-- **Lemma 2 of C3 for the selected end models**: the plane identifications of their transverse
-models and the deep replacement `D'` (Fredholm, same index) with the same end models. -/
+models and the deep replacement `D'` (Fredholm, same index) with the same end models. The last three
+components of the per-end clause (node `cap-degree`) say that the chord `g` is the end chord of the
+generators, that the constant model is invertible on `|ν| < ε` with `δ⋆ < ε`, and give the source
+frame `C` as the fibre derivative of the end chart tube. -/
 theorem selectedEndModel_spec (M : SelectedLocalModel G φ a hn X d₀ x z u) :
     (∀ v : M.W, (M.centreDerivative v : ℂ → Fibre) =ᵐ[(Sₕ).measure]
       fun w ↦ selectedReplacementRow M w (v.val w)) ∧
@@ -115,7 +118,14 @@ theorem selectedEndModel_spec (M : SelectedLocalModel G φ a hn X d₀ x z u) :
         (J₀).chartPushforward ψ.toOpenPartialHomeomorph 0 = (selectedEndModel M i).c.principal 0 ∧
         (selectedEndModel M i).sym = stripEndChartJetSymbol (J₀) ψ
           (chordFlowRawEnd (FloerGeometry.stripDataAtEnd (Base) X i)
-            (u.toFun ∘ ((Kd).endChart i).toFun))) ∧
+            (u.toFun ∘ ((Kd).endChart i).toFun)) ∧
+        (selectedGeometry G φ a).endPaths X x z i = g.val ∧
+        (∃ ε > δ⋆, ∀ ν : ℝ, |ν| < ε →
+          (Native.Slice.Block.stripConstantPrincipal ((selectedEndModel M i).c.principal 0) ν
+            (selectedEndModel M i).c.planes 4).IsInvertible) ∧
+        (selectedEndModel M i).C = fun q ↦ chartFibreFDeriv
+          (polygonEndChartTube (FloerGeometry.stripDataAtEnd (Base) X i) ψ
+            (StripLikeEnd.toFun (AffineEndRadii.chart (Rh) i)) (M.A.tube G φ (labels))) q 0) ∧
     ∃ (D' : M.W →L[ℝ] PolygonLp (V := Fibre) (Sₕ) 4)
       (row' : ℂ → (Fibre × Fibre × Fibre) →L[ℝ] Fibre) (a' : Fin (n + 1) → ℝ)
       (sym' : Fin (n + 1) → ℝ × ℝ → (Fibre × Fibre × Fibre) →L[ℝ] Fibre),

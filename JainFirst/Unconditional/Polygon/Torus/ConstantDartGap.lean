@@ -482,7 +482,7 @@ theorem torusConstantDartFrames {X Y : Option V2.Label} (hX : V2.decoration X = 
     cases side
     · exact hLower 0 S.zero_mem_core s x
     · exact hUpper 0 S.zero_mem_core s x
-  obtain ⟨gap, hgap, -⟩ := (selectedWeight_heightWeightFacts G φ).2.2.2.2.2.2.2
+  obtain ⟨gap, hgap, -⟩ := (selectedWeight_heightWeightFacts G φ).2.2.2.2.2.2.2.1
   obtain ⟨⟨-, hδgap⟩, hE⟩ := hgap X Y input
   have hx₀T : input.val chordStart ∈ cliffordTorus D := by
     have h := input.property.1

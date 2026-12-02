@@ -11,7 +11,8 @@ import all JainFirst.NativeInterface.V2.Application
 # The selected universal chart with centre Fredholmness discharged (packages C2 and G2-E)
 
 * `endModelWeight_selectedWeight`: the end-model weight condition at `δ⋆` (spec v1.4 clause (g),
-  `selectedWeight_endModels`).
+  `selectedWeight_endModels`); `endModelWeightInterval_selectedWeight`: the same with the interval
+  of invertibility `|ν| < ε`, `δ⋆ < ε` (node `cap-degree`).
 * `exists_selectedUniversalChart_centre`: the universal local model of `Chart.exists_selectedUniversalChart`
   at a native polygon `u` (selected seed family, any pair family with the height Hamiltonian, round
   near the chords and frozen to `J₀` at the boundary times), exported with the reference tube equation
@@ -56,8 +57,16 @@ local instance fourThirds_conjugate_four : (ENNReal.ofReal (4 / 3)).HolderConjug
 theorem endModelWeight_selectedWeight {V E : Type} [Fintype V] [Fintype E] (G : Graph V E)
     (φ : ∀ v, Fin 3 ≃ G.Incident v) : EndModelWeight G φ (selectedWeight G φ) := by
   intro X Y g
-  obtain ⟨ψ, hx, c, hzero, -, hL, hU, hC, hInv⟩ := selectedWeight_endModels G φ X Y g
+  obtain ⟨ψ, hx, c, hzero, -, hL, hU, hC, hInv, -⟩ := selectedWeight_endModels G φ X Y g
   exact ⟨ψ, hx, c, hzero, hL, hU, hC, hInv⟩
+
+/-- **The end-model weight condition with its invertibility interval at `δ⋆`** (node `cap-degree`;
+last component of `selectedWeight_endModels`). -/
+theorem endModelWeightInterval_selectedWeight {V E : Type} [Fintype V] [Fintype E] (G : Graph V E)
+    (φ : ∀ v, Fin 3 ≃ G.Incident v) : EndModelWeightInterval G φ (selectedWeight G φ) := by
+  intro X Y g
+  obtain ⟨ψ, hx, c, hzero, -, hL, hU, hC, hInv, hIv⟩ := selectedWeight_endModels G φ X Y g
+  exact ⟨ψ, hx, c, hzero, hL, hU, hC, hInv, hIv⟩
 
 variable {V E : Type} [Fintype V] [Fintype E] (G : Graph V E) (φ : ∀ v, Fin 3 ≃ G.Incident v)
   (pair : Option V2.Label → Option V2.Label →

@@ -164,7 +164,8 @@ theorem selectedWeight_heightEndRateFacts : HeightEndRateFacts G φ (selectedWei
 /-- **Invertible constant end models at `δ⋆`** (v1.4, for centre Fredholmness): every height chord
 has a normalized chart in which both boundary supports are linear, `J₀` is the constant model
 principal, and the constant model operator is invertible on the weighted completion at the
-selected weight (`V4.exists_roundGraphHeight_uniform_normalizedEndModels` at `δ⋆`). -/
+selected weight (`V4.exists_roundGraphHeight_uniform_normalizedEndModels` at `δ⋆`), and (last
+component, node `cap-degree`) on an interval `|ν| < ε` with `δ⋆ < ε`. -/
 theorem selectedWeight_endModels (X Y : Label)
     (g : HamiltonianChord (I := Iₛ) (pair₀ X Y) (L X) (L Y)) :
     ∃ (ψ : PartialDiffeomorph Iₛ 𝓘(ℝ, Dart E → EuclideanSpace ℝ (Fin 2)) Mₛ
@@ -177,8 +178,17 @@ theorem selectedWeight_endModels (X Y : Label)
       ψ.toOpenPartialHomeomorph.IsImage (chordFlow (pair₀ X Y) 0 1 ⁻¹' L Y) c.upperPlane ∧
       (J₀).chartPushforward ψ.toOpenPartialHomeomorph 0 = c.principal 0 ∧
       (Native.Slice.Block.stripConstantPrincipal (c.principal 0) (selectedWeight G φ)
-        c.planes 4).IsInvertible :=
+        c.planes 4).IsInvertible ∧
+      ∃ ε > selectedWeight G φ, ∀ ν : ℝ, |ν| < ε →
+        (Native.Slice.Block.stripConstantPrincipal (c.principal 0) ν c.planes 4).IsInvertible :=
   (selectedWeight_heightWeightFacts G φ).2.2.2.2.2.1 X Y g
+
+/-- **The standard base pair is invertible on an interval around `δ⋆`** (node `cap-degree`, clause (j) of
+`HeightWeightFacts`): some `ε > δ⋆` with `standardBaseOperator (card (Dart E)) ν` invertible for `|ν| < ε`. -/
+theorem selectedWeight_standardBase :
+    ∃ ε > selectedWeight G φ, ∀ ν : ℝ, |ν| < ε →
+      (standardBaseOperator (Fintype.card (Dart E)) ν).IsInvertible :=
+  (selectedWeight_heightWeightFacts G φ).2.2.2.2.2.2.2.2
 
 private theorem selectedRelative_spec :
     RoundGraphChordGraphNeighborhoods G (selectedRelativePair G φ) ∧

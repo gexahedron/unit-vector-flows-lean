@@ -254,7 +254,7 @@ theorem torusFrameInput_of_constantDarts_of_zeroSets {X Y : Label}
     cases side
     · exact hLower 0 S.zero_mem_core s x
     · exact hUpper 0 S.zero_mem_core s x
-  obtain ⟨gap, hgap, hdec⟩ := (selectedWeight_heightWeightFacts G φ).2.2.2.2.2.2.2
+  obtain ⟨gap, hgap, hdec⟩ := (selectedWeight_heightWeightFacts G φ).2.2.2.2.2.2.2.1
   obtain ⟨rate, hδr, -, hasym⟩ := (hdec X Y input output).exists_rate
   have hδ := selectedWeight_pos G φ
   obtain ⟨C, hC⟩ := exists_stripAmbient_s_decay G φ u (hδ.trans hδr) (hasym u)

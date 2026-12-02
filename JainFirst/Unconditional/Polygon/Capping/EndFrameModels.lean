@@ -118,8 +118,12 @@ local notation "out" => decide (i = 0)
 
 include hH hRound x z in
 /-- **Strengthened end frame model at one end of a native polygon of the block-seed geometry**,
-with the plane identifications of the constant model. -/
-theorem selectedEnd_endFrameModel (hW : EndModelWeight G φ δ)
+with the plane identifications of the constant model. The last three components (node `cap-degree`,
+appended so that the earlier ones keep their positions) export what the proof already has: the chord
+`g` is the end chord of the generators (`exists_endChord`), the constant model is invertible on an
+interval `|ν| < ε` with `δ < ε` (`EndModelWeightInterval`), and the source frame `C` is the fibre
+derivative of the end chart tube. -/
+theorem selectedEnd_endFrameModel (hW : EndModelWeightInterval G φ δ)
     (A : GraphPolygonReferenceField d₀.val u.toFun) (j : d₀.val.surface →ᵇ TJet)
     (hJet : ∀ w : d₀.val.surface, j w = polygonFeatureFirstJet d₀.val (Sₕ) A.features w.val)
     (hGuard : ∀ w ∈ d₀.val.surface, graphPolygonResidualInput hn d₀ δ A (Center) w 0 ∈ (Ω))
@@ -134,7 +138,11 @@ theorem selectedEnd_endFrameModel (hW : EndModelWeight G φ δ)
         ψ.toOpenPartialHomeomorph.IsImage ((L) (lower)) m.c.lowerPlane ∧
         ψ.toOpenPartialHomeomorph.IsImage (chordFlow (Pair) 0 1 ⁻¹' (L) (upper)) m.c.upperPlane ∧
         (J₀).chartPushforward ψ.toOpenPartialHomeomorph 0 = m.c.principal 0 ∧
-        m.sym = stripEndChartJetSymbol (J₀) ψ (chordFlowRawEnd (Pair) (u.toFun ∘ (eK))) := by
+        m.sym = stripEndChartJetSymbol (J₀) ψ (chordFlowRawEnd (Pair) (u.toFun ∘ (eK))) ∧
+        (Selected a).endPaths X x z i = g.val ∧
+        (∃ ε > δ, ∀ ν : ℝ, |ν| < ε →
+          (Native.Slice.Block.stripConstantPrincipal (m.c.principal 0) ν m.c.planes 4).IsInvertible) ∧
+        m.C = fun q ↦ chartFibreFDeriv (polygonEndChartTube (Pair) ψ (eR) (A.tube G φ (labels))) q 0 := by
   classical
   have hPairEq : (Pair) = pair (lower) (upper) := by
     unfold FloerGeometry.stripDataAtEnd
@@ -147,7 +155,7 @@ theorem selectedEnd_endFrameModel (hW : EndModelWeight G φ δ)
     (a := a) (X := X) (x := x) (z := z) i
   let gH : HamiltonianChord (roundGraphHeightPairData G φ (lower) (upper)) ((L) (lower))
       ((L) (upper)) := ⟨g.val, by rw [← hHam]; exact g.property⟩
-  obtain ⟨ψ, hx, c, hzero, hLowH, hUpH, hCenter, hInv⟩ := hW (lower) (upper) gH
+  obtain ⟨ψ, hx, c, hzero, hLowH, hUpH, hCenter, hInv, hIv⟩ := hW (lower) (upper) gH
   have hUpper : ψ.toOpenPartialHomeomorph.IsImage (chordFlow (Pair) 0 1 ⁻¹' (L) (upper))
       c.upperPlane := by
     have hF : chordFlow (Pair) 0 1 = chordFlow (roundGraphHeightPairData G φ (lower) (upper)) 0 1 :=
@@ -269,7 +277,7 @@ theorem selectedEnd_endFrameModel (hW : EndModelWeight G φ δ)
       model_invertible := hModel, const_invertible := hInv, model_eq := hModelEq,
       sym_ds := fun q b ↦ stripEndChartJetSymbol_ds (J₀) ψ _ q b, sym_sq := hsq, sym_smooth := hsm,
       decay := hDec, deep := hDeep }
-  exact ⟨m, ψ, g, hx, hzero, hLowH, hUpper, hCenter, rfl⟩
+  exact ⟨m, ψ, g, hx, hzero, hLowH, hUpper, hCenter, rfl, hg, hIv, rfl⟩
 
 end End
 
