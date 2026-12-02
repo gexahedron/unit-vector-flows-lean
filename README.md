@@ -2,7 +2,7 @@
 
 **WARNING: everything below is written by a sloppy AI, we sincerely apologize for this.**
 
-Lean formalization of *S²-flows on bridgeless graphs*. Revision 27 uses the ordinary weighted Floer
+Lean formalization of *S²-flows on bridgeless graphs*. Revision 29 uses the ordinary weighted Floer
 differential with a variable recording first-coordinate winding. Its derivative
 selects the odd-winding strips. This and antipodal reversal give the local
 cancellation. A split product and one cobordism per edge give the graph intersection.
@@ -34,14 +34,16 @@ disconnected graphs. [Graph statement](JainFirst/Graph.lean) · [Cubic reduction
 | §§5–6 | The actual inserted graph strip has the assembled representative and the common weight ratio. One small scale works at every vertex and the canonical filtered base matrix vanishes. The graph witness requires zero for the full base matrix. [Insertion](JainFirst/Pairwise/GraphNativeInsertion.lean) · [Filtered graph matrix](JainFirst/Pairwise/ScaledTrineGraphCounts.lean) · [Count witness](JainFirst/Pairwise/GraphCountEndpoint.lean) |
 | §§3–4, 6 | Ordinary and moving strips satisfy a fixed planar rectangle bound. The signed area of the test-curve collar is bounded uniformly in the round-trip neck length. The end-fibre identifications, compactified moduli and weighted continuation maps remain open. [Moving-strip confinement](JainFirst/Pairwise/NativeContinuationConfinement.lean) · [Planar collar](JainFirst/Floer/ContinuationPlanarCollar.lean) · [Edge comparison](JainFirst/Pairwise/EdgeReplacement.lean) |
 
-For constant strip ends in centred Darboux charts that straighten both boundary labels, Lean identifies the area of the actual labelled class with the energy minus the Hamiltonian end correction. The same-circle application still needs the trine chart identities and the equality between the integer Fredholm index difference and the Maslov number of the difference class. The determinant-loop formula and the selected polygon index with caps are proved. [Labelled strip area](JainFirst/Pairwise/StripNativeAreaClass.lean) · [Relative frame Maslov index](JainFirst/Native/StripAnalysis/StripRelativeFrameMaslov.lean) · [Selected polygon index](JainFirst/Unconditional/Polygon/Index/CentreParity.lean).
+For a finite cubic graph with nonempty dart type and the fixed height Hamiltonians, Lean computes the integer Fredholm index difference of two actual strips with the same ordered ends as the Maslov number of their signed square difference. The theorem uses Sobolev exponent 4, sufficiently small positive weights and structures round near the chord graphs. Squaring the determinant makes the boundary phase independent of the orientations of the real frames. The common end contributions cancel directly on the two squares. [Graph-strip index theorem](JainFirst/Floer/V4/PairExistence/RoundGraphCanonicalRelativeIntegerIndex.lean) · [Two-square evaluation](JainFirst/LabelledSquareMaslovEvaluation.lean).
+
+On the product of three 2-spheres, six coordinate hemispheres determine the torus Maslov pairing. For unperturbed block strips with the same ends and tilt parameter 0 < t² < 3, the energy difference is π times the determinant Maslov number. The same-circle count still needs the index and labelled-area identities for the actual Hamiltonian-perturbed trine datum. [Hemisphere calculation](JainFirst/EquatorTorusHemisphereFrame.lean) · [Block energy](JainFirst/Native/BlockClosedDeterminantMaslov.lean) · [Labelled strip area](JainFirst/Pairwise/StripNativeAreaClass.lean).
 
 ## Earlier torus-generation proof
 
 Revision 6 gives a more general intersection theorem through finite jets,
 torus generation and matrix comparison. Its conditional Lean endpoint is
-`JainFirst.Simplified.jainFirstConjecture_of_witnesses`. [Revision 6 paper](paper/v2_simplified_main/torus_generation_route.pdf) ·
-[Finite-jet supplement](paper/v2_simplified_main/finite_jet_generation.pdf) ·
+`JainFirst.Simplified.jainFirstConjecture_of_witnesses`. [Revision 6 paper](https://github.com/gexahedron/unit-vector-flows-lean/blob/d5b520e9d290c5247a5c068936f3ad0170bbbde3/paper/v2_simplified_main/torus_generation_route.pdf) ·
+[Finite-jet supplement](https://github.com/gexahedron/unit-vector-flows-lean/blob/d5b520e9d290c5247a5c068936f3ad0170bbbde3/paper/v2_simplified_main/finite_jet_generation.pdf) ·
 [Revision 6 blueprint and proof status](blueprint/torus_generation.html).
 
 ## Lean setup and checks
@@ -49,8 +51,9 @@ torus generation and matrix comparison. Its conditional Lean endpoint is
 Install [elan](https://github.com/leanprover/elan) and work from the repository root.
 The toolchain selects Lean 4.36.0, and the Lake manifest pins Mathlib and Tau Ceti.
 The focused audit checks the reduced graph implication, both earlier endpoint
-conventions, the filtered vertex and graph counts, the winding identities, the
-surgery core and the cylindrical estimates.
+conventions, the filtered vertex and graph counts, the graph-strip index on
+the signed square difference, the block energy formula, the surgery core
+and the cylindrical estimates.
 
 ```sh
 lake exe cache get
@@ -69,7 +72,7 @@ lake env lean -j 1 -M4096 -DwarningAsError=true JainFirst/SimplifiedAudit.lean
 
 ## Blueprint
 
-The diagram has 347 milestones and 685 dependency arrows. Clicking a milestone
+The diagram has 369 milestones and 725 dependency arrows. Clicking a milestone
 shows its statement, proof status and sources.
 [Interactive diagram](blueprint/index.html) · [Reference checks](blueprint/README.md).
 

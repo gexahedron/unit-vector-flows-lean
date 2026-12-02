@@ -35,6 +35,7 @@ set_option maxHeartbeats 800000
 local notation "Zₘ" => ModuleCat.of ℤ ℤ
 
 /-- The closed part of the actual integral labelled block class group. -/
+@[expose]
 def ClosedClasses (t : ℝ) : Submodule ℤ (Native.BlockG.StripRelativeClass t) :=
   (PolygonClass.boundary (X := TopCat.of (Fin 3 → UnitSphere))
     (stripLabels (vertexTorus t) trine)).ker

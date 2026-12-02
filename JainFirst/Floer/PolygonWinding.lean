@@ -32,7 +32,7 @@ set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 100000
 set_option backward.isDefEq.respectTransparency false
 
-local instance : Linear ℤ (ModuleCat.{0} ℤ) := ModuleCat.instLinear
+local instance polygonWindingLinear : Linear ℤ (ModuleCat.{0} ℤ) := ModuleCat.instLinear
 
 local notation "Zₘ" => ModuleCat.of ℤ ℤ
 local notation "Cₛ" X => SSet.chainComplex (TopCat.toSSet.obj X) Zₘ

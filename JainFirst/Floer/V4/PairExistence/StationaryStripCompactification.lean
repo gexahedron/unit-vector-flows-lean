@@ -1,8 +1,8 @@
 module
 
-public import JainFirst.Native.BlockC2Area
+public import JainFirst.Native.SliceStationaryStrips
+public import JainFirst.StripEndConvergence
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
-import all JainFirst.Native.BlockC2Area
 import all JainFirst.Native.SliceStationaryStrips
 import all JainFirst.Floer.Strip
 import Mathlib.Topology.Order.Bornology
@@ -23,11 +23,33 @@ open scoped Topology ZeroAtInfty
 namespace JainFirst.NativeInterface.V2
 
 open Floer
-open Native.Slice.Block (extendedParameter extendedParameter_coe extendedParameter_bot
-  extendedParameter_top denseRange_stripParameter)
+open Native.Slice.Block (denseRange_stripParameter)
 
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
+
+private theorem parameter_compactification :
+    ∃ v : C(EReal × Icc (0 : ℝ) 1, ChordInterval),
+      (∀ s : ℝ, ∀ r, v (s, r) = stripParameter s) ∧
+        (∀ r, v (⊥, r) = chordStart) ∧ (∀ r, v (⊤, r) = chordFinish) := by
+  exact exists_continuous_stripCompactification
+    (Native.Slice.Block.continuous_stripParameter.comp continuous_fst).continuousOn
+    (stripParameter_tendsto_atBot.tendstoUniformlyOn_const _)
+    (stripParameter_tendsto_atTop.tendstoUniformlyOn_const _)
+
+private def extendedParameter : C(EReal, ChordInterval) :=
+  parameter_compactification.choose.comp
+    ⟨fun e ↦ (e, 0), continuous_id.prodMk continuous_const⟩
+
+private theorem extendedParameter_coe (s : ℝ) :
+    extendedParameter (s : EReal) = stripParameter s :=
+  parameter_compactification.choose_spec.1 s 0
+
+private theorem extendedParameter_bot : extendedParameter ⊥ = chordStart :=
+  parameter_compactification.choose_spec.2.1 0
+
+private theorem extendedParameter_top : extendedParameter ⊤ = chordFinish :=
+  parameter_compactification.choose_spec.2.2 0
 
 private theorem stripParameter_mem_Ioo (s : ℝ) :
     (stripParameter s : ℝ) ∈ Ioo (0 : ℝ) 1 := by

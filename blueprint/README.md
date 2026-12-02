@@ -1,6 +1,6 @@
 # Jain’s first conjecture
 
-The blueprint follows the pairwise proof through 347 milestones and 685 dependency arrows. Click a node to open its statement, Lean sources and mathematical references. [Interactive blueprint](index.html) · [SVG](dependency_graph.svg) · [Paper](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf).
+The blueprint follows the pairwise proof through 369 milestones and 725 dependency arrows. Click a node to open its statement, Lean sources and mathematical references. [Interactive blueprint](index.html) · [SVG](dependency_graph.svg) · [Paper](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf).
 
 Input and output caps, cap spaces, Fredholmness and neck identifications have individual nodes. Compactness, gluing and the cylindrical edge comparison are likewise broken down by construction. The earlier torus-generation argument has a separate diagram. [Torus-generation blueprint](torus_generation.html).
 

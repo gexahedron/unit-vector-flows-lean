@@ -855,3 +855,103 @@ example : JainFirst.Pairwise.WitnessConstruction .increasing → JainFirst.JainF
 /-- info: 'JainFirst.Pairwise.GraphTrace.closedTrimmedCircleTraceEquiv_invFun_val' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Pairwise.GraphTrace.closedTrimmedCircleTraceEquiv_invFun_val
+
+/-- info: 'JainFirst.Native.StripAnalysis.degree_stripRelativeSquaredDeterminantLoop_eq_of_planes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Native.StripAnalysis.degree_stripRelativeSquaredDeterminantLoop_eq_of_planes
+
+/-- info: 'JainFirst.Native.StripAnalysis.fredholm_index_difference_eq_squaredDeterminant_degree_of_halfTurns' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Native.StripAnalysis.fredholm_index_difference_eq_squaredDeterminant_degree_of_halfTurns
+
+/-- info: 'JainFirst.Native.StripAnalysis.fredholm_index_difference_stripPair_of_vanishing_potentials' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Native.StripAnalysis.fredholm_index_difference_stripPair_of_vanishing_potentials
+
+/-- info: 'JainFirst.Floer.V4.exists_roundGraphRelativePair_uniform_commonChordModels' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.V4.exists_roundGraphRelativePair_uniform_commonChordModels
+
+/-- info: 'JainFirst.Floer.V4.exists_roundGraphRelativePair_uniform_actualDerivativeIndexChart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.V4.exists_roundGraphRelativePair_uniform_actualDerivativeIndexChart
+
+/-- info: 'JainFirst.Floer.V4.exists_roundGraphRelativePair_uniform_integerIndexDifference' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.V4.exists_roundGraphRelativePair_uniform_integerIndexDifference
+
+/-- info: 'JainFirst.Native.StripAnalysis.exists_stripComplexGaugeCompactification' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Native.StripAnalysis.exists_stripComplexGaugeCompactification
+
+/-- info: 'JainFirst.Native.StripAnalysis.degree_eq_of_relative_square_gauge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Native.StripAnalysis.degree_eq_of_relative_square_gauge
+
+/-- info: 'JainFirst.Native.StripAnalysis.exists_unfrozen_stripRelativeLoop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Native.StripAnalysis.exists_unfrozen_stripRelativeLoop
+
+/-- info: 'JainFirst.Floer.V4.exists_roundGraphRelativePair_uniform_unfrozenIntegerIndexDifference' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.V4.exists_roundGraphRelativePair_uniform_unfrozenIntegerIndexDifference
+
+/-- info: 'JainFirst.closedDeterminantMaslov_disc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.closedDeterminantMaslov_disc
+
+/-- info: 'JainFirst.connecting_orientedSquareRelativeClass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.connecting_orientedSquareRelativeClass
+
+/-- info: 'JainFirst.closedLabelledThomWinding_signedSquare_difference' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.closedLabelledThomWinding_signedSquare_difference
+
+/-- info: 'JainFirst.closedLabelledThomWinding_eq_relativeComplexFrameDegree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.closedLabelledThomWinding_eq_relativeComplexFrameDegree
+
+/-- info: 'JainFirst.closedLabelledThomWinding_eq_relativeComplexFrameDegree_of_dense_planes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.closedLabelledThomWinding_eq_relativeComplexFrameDegree_of_dense_planes
+
+/-- info: 'JainFirst.Floer.V4.roundGraphSpatialCommonDeterminantFrames_eq_on_end_faces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.V4.roundGraphSpatialCommonDeterminantFrames_eq_on_end_faces
+
+/-- info: 'JainFirst.Floer.V4.exists_roundGraphRelativePair_uniform_canonicalIntegerIndexDifference' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.V4.exists_roundGraphRelativePair_uniform_canonicalIntegerIndexDifference
+
+/-- info: 'JainFirst.complexLineSectionWinding_pair_eq_of_determinantRays' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.complexLineSectionWinding_pair_eq_of_determinantRays
+
+/-- info: 'JainFirst.equatorTorusRelativeHom_eq_maslov_of_hemispheres' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.equatorTorusRelativeHom_eq_maslov_of_hemispheres
+
+/-- info: 'JainFirst.maslovIndex_equatorTorusHemisphereTangentLoop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.maslovIndex_equatorTorusHemisphereTangentLoop
+
+/-- info: 'JainFirst.Native.Slice.Block.lowerTangentDeterminantSection_winding_eq_maslov' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Native.Slice.Block.lowerTangentDeterminantSection_winding_eq_maslov
+
+/-- info: 'JainFirst.Native.Slice.Block.upperTangentDeterminantSection_winding_eq_maslov' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Native.Slice.Block.upperTangentDeterminantSection_winding_eq_maslov
+
+/-- info: 'JainFirst.Native.Slice.Block.blockClosedThomMaslov_eq_blockClosedDeterminantMaslov' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Native.Slice.Block.blockClosedThomMaslov_eq_blockClosedDeterminantMaslov
+
+/-- info: 'JainFirst.Native.Slice.Block.block_classArea_eq_pi_mul_closedDeterminantMaslov' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Native.Slice.Block.block_classArea_eq_pi_mul_closedDeterminantMaslov
+
+/-- info: 'JainFirst.Native.Slice.Block.block_strip_energy_sub_eq_pi_mul_closedDeterminantMaslov' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Native.Slice.Block.block_strip_energy_sub_eq_pi_mul_closedDeterminantMaslov

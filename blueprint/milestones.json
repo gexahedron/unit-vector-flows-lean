@@ -1673,6 +1673,110 @@
       "paperLabel": "Analytic foundations"
     },
     {
+      "id": "graph-end-models",
+      "title": "Common asymptotic models at the graph chords",
+      "group": "Weighted strip analysis",
+      "status": "proved",
+      "summary": "For the fixed height Hamiltonians and structures round near the chord graphs, the two ordered chords give common transverse end models for all strips between them. One positive weight bound works across these data.",
+      "needs": [
+        "pair-supports"
+      ],
+      "files": [
+        "JainFirst/Floer/V4/PairExistence/RoundGraphRelativeCommonEnds.lean",
+        "JainFirst/Floer/V4/PairExistence/RoundGraphCommonChordModels.lean",
+        "JainFirst/Floer/V4/PairExistence/RoundGraphCommonEndPlaneComparison.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "graph-derivative-index",
+      "title": "Index of the two graph-strip section derivatives",
+      "group": "Weighted strip analysis",
+      "status": "proved",
+      "summary": "At Sobolev exponent 4, the realized sections at both strips have Fredholm derivatives at zero. In fixed end coordinates the index difference is the determinant winding of their frozen boundary frames.",
+      "needs": [
+        "graph-end-models",
+        "moving-boundary-index",
+        "spatial-sections"
+      ],
+      "files": [
+        "JainFirst/Floer/V4/PairExistence/RoundGraphSpatialBoundaryDataInCharts.lean",
+        "JainFirst/Floer/V4/PairExistence/RoundGraphActualDerivativeIndexChart.lean",
+        "JainFirst/Floer/V4/PairExistence/RoundGraphRelativeIntegerIndex.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "unfrozen-graph-index",
+      "title": "Relative index in the original tangent planes",
+      "group": "Weighted strip analysis",
+      "status": "proved",
+      "summary": "For two actual graph-height strips with the same ordered ends, the difference of the realized derivative indices equals the degree in extending frames of the original tangent boundary planes.",
+      "needs": [
+        "graph-derivative-index",
+        "gauge-winding-zero"
+      ],
+      "files": [
+        "JainFirst/Floer/V4/PairExistence/RoundGraphUnfrozenRelativeIntegerIndex.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "graph-compactified-tangent-frames",
+      "title": "Common graph tangent frames on the chord faces",
+      "group": "Weighted strip analysis",
+      "status": "proved",
+      "summary": "The sphere-product rotations and the forward height flow give complex tangent frames over both compactified squares. Constancy of the tail rotations identifies their determinant frames on each entire common end face.",
+      "needs": [
+        "graph-end-models"
+      ],
+      "files": [
+        "JainFirst/Floer/V4/PairExistence/StripProductTransportContinuity.lean",
+        "JainFirst/Floer/V4/PairExistence/StripProductCommonComplexFrames.lean",
+        "JainFirst/Floer/V4/PairExistence/GraphBraneDeterminantSections.lean",
+        "JainFirst/Floer/V4/PairExistence/RoundGraphSpatialCommonComplexFrames.lean",
+        "JainFirst/Floer/V4/PairExistence/RoundGraphSpatialAlignedComplexPlanes.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "canonical-graph-index",
+      "title": "Graph-strip index on the actual signed square difference",
+      "group": "Weighted strip analysis",
+      "status": "proved",
+      "summary": "For a finite cubic graph with nonempty dart type, fixed height Hamiltonians and structures round near the chord graphs, the index difference is the canonical Maslov number of [u] − [v]. The theorem constructs Fredholm section derivatives for both strips with the same ordered ends at exponent 4 and every sufficiently small positive weight.",
+      "needs": [
+        "unfrozen-graph-index",
+        "graph-compactified-tangent-frames",
+        "square-frame-degree"
+      ],
+      "files": [
+        "JainFirst/Floer/V4/PairExistence/RoundGraphNativeFrameMaslov.lean",
+        "JainFirst/Floer/V4/PairExistence/RoundGraphCanonicalRelativeIntegerIndex.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
       "id": "carriers",
       "title": "Weighted strip completion",
       "status": "proved",
@@ -1788,6 +1892,24 @@
       "todo": [],
       "paper": "foundations",
       "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "vanishing-strip-potential",
+      "title": "Compactness of a uniformly vanishing potential",
+      "group": "Weighted strip analysis",
+      "status": "proved",
+      "summary": "A bounded zeroth-order coefficient tending uniformly to zero on both strip ends gives a compact multiplier from the weighted first Sobolev space to the target with the same weight. Rellich compactness handles the finite window and the tail supremum bounds the remainder.",
+      "needs": [
+        "compact-multipliers"
+      ],
+      "files": [
+        "JainFirst/Native/StripAnalysis/StripVanishingPotentialIndex.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
     },
     {
       "id": "constant-inverse",
@@ -2066,6 +2188,30 @@
       "todo": [],
       "paper": "foundations",
       "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "moving-boundary-index",
+      "title": "Relative index with two moving boundary planes",
+      "group": "Weighted strip analysis",
+      "status": "proved",
+      "summary": "For completed weighted strip operators with common transverse end planes, the index difference is the winding of the four squared determinant phases. Uniformly vanishing zeroth-order terms preserve this integer.",
+      "needs": [
+        "endpoint-plane-phase",
+        "vanishing-strip-potential",
+        "scalar-index"
+      ],
+      "files": [
+        "JainFirst/Native/StripAnalysis/StripRelativeHalfTurnIndex.lean",
+        "JainFirst/Native/StripAnalysis/StripRelativeUnitaryPairIndex.lean",
+        "JainFirst/Native/StripAnalysis/StripCommonPlanePairIndex.lean",
+        "JainFirst/Native/StripAnalysis/StripCommonPlanePairPotentialIndex.lean",
+        "JainFirst/Native/StripAnalysis/StripEuclideanMovingBoundaryRelativeIndex.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
     },
     {
       "id": "corner-inverse",
@@ -4379,13 +4525,17 @@
         "pair-supports",
         "index-additivity",
         "strip-translation",
-        "graph-strip-parity"
+        "graph-strip-parity",
+        "canonical-graph-index"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Analysis.lean",
-        "JainFirst/NativeInterface/V2/Strips.lean"
+        "JainFirst/NativeInterface/V2/Strips.lean",
+        "JainFirst/Floer/V4/PairExistence/RoundGraphCanonicalRelativeIntegerIndex.lean"
       ],
-      "done": [],
+      "done": [
+        "The integer difference for graph-height strips with the same ordered ends is the Maslov evaluation of their actual signed square difference."
+      ],
       "partial": [],
       "todo": [
         "Relate the index to the chosen chord gradings and to changes of capped strip class."
@@ -4423,7 +4573,7 @@
       "title": "Energy at fixed endpoints and index",
       "group": "Ordinary strips and minimal discs",
       "status": "partial",
-      "summary": "Annulus monotonicity fixes ordinary strip energy at fixed endpoints and index. In the continuation estimate one must include the moving Hamiltonian term.",
+      "summary": "For ordinary strips with fixed ends, the energy difference is π times the integer index difference. The continuation estimate also includes the moving Hamiltonian term.",
       "needs": [
         "energy-area-bound",
         "mixed-index"
@@ -4443,26 +4593,29 @@
       "title": "Energy of every relevant same-circle strip",
       "group": "Ordinary strips and minimal discs",
       "status": "partial",
-      "summary": "For a downward same-circle strip of index one, compare it with a displayed arc. Annulus monotonicity and equality of their integer indices give equality of energy once the class comparisons are established.",
+      "summary": "A downward index-one trine strip and the displayed arc have the same ordered ends. The energy–index formula for this datum would give both energy 2ε.",
       "needs": [
         "same-circle-class-area",
         "same-circle-relative-index",
         "four-chords",
         "balanced-arc-energy",
-        "trine-periods"
+        "trine-periods",
+        "block-same-end-energy"
       ],
       "files": [
         "JainFirst/Pairwise/TrineNativeEnergyIdentity.lean",
         "JainFirst/StripCompactnessMonotonePeriods.lean",
         "JainFirst/StripPrismEnergy.lean",
-        "JainFirst/Pairwise/StripNativeAreaClass.lean"
+        "JainFirst/Pairwise/StripNativeAreaClass.lean",
+        "JainFirst/Native/BlockClosedDeterminantMaslov.lean"
       ],
       "done": [
-        "The reference energy and Hamiltonian correction equal 2ε. The generic theorem computes area on the actual labelled strip class."
+        "The reference energy and Hamiltonian correction equal 2ε. The generic theorem computes area on the actual labelled strip class.",
+        "For the unperturbed native block the energy difference of same-ended strips is π times the Maslov integer of the closed difference."
       ],
       "partial": [],
       "todo": [
-        "Apply the area theorem in the trine charts and the integer index comparison to a strip and a displayed arc. Annulus monotonicity on the closed difference then gives their energy equality."
+        "Apply the index and labelled-area identities to the same perturbed trine datum. The equal indices of a downward strip and the displayed arc then give equal energy in equation (4)."
       ],
       "paper": "s3",
       "paperLabel": "§3"
@@ -4595,6 +4748,113 @@
       "paperLabel": "§3"
     },
     {
+      "id": "labelled-thom-integer",
+      "title": "Determinant winding on closed labelled classes",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "Boundary sections of one squared determinant line, nonzero on their respective labels, define an additive integer on the kernel of the labelled boundary map. On an ordinary relative disc this integer is the section winding.",
+      "needs": [
+        "signed-classes"
+      ],
+      "files": [
+        "JainFirst/LabelledThomChainMap.lean",
+        "JainFirst/LabelledThomLift.lean",
+        "JainFirst/LabelledThomRestriction.lean",
+        "JainFirst/ClosedLabelledThomWinding.lean",
+        "JainFirst/LabelledDeterminantMaslov.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "square-oriented-boundary",
+      "title": "Oriented boundary of the two-triangle square",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "The connecting map sends the relative fundamental square to its four oriented sides. The common diagonal cancels between its two triangles.",
+      "needs": [
+        "native-labelled-square"
+      ],
+      "files": [
+        "JainFirst/SquareRelativeClass.lean",
+        "JainFirst/RelativeBoundaryCircleWinding.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "two-square-winding",
+      "title": "Cancel the common vertical sides of two squares",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "Use the same nonzero section on each common chord side and extend the boundary data over each square. On their signed difference the winding is lower(u) − upper(u) − lower(v) + upper(v).",
+      "needs": [
+        "square-oriented-boundary",
+        "labelled-thom-integer"
+      ],
+      "files": [
+        "JainFirst/SquareBoundaryExtension.lean",
+        "JainFirst/SquareBoundaryWinding.lean",
+        "JainFirst/SquareThomWinding.lean",
+        "JainFirst/FramedSquareThomWinding.lean",
+        "JainFirst/SquareDeterminantPhase.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "tangent-determinant-rays",
+      "title": "Compare sections in the positive tangent rays",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "Straight-line interpolation between two sections in the same positive ray stays nonzero on the boundary and preserves relative winding. A fibrewise complex line isomorphism preserves winding and the induced determinant map transports the tangent rays.",
+      "needs": [
+        "labelled-thom-integer"
+      ],
+      "files": [
+        "JainFirst/LineSectionPairHomotopy.lean",
+        "JainFirst/RelativeLineWindingNaturality.lean",
+        "JainFirst/DeterminantSectionHomotopy.lean",
+        "JainFirst/DeterminantSquareMapRay.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "square-frame-degree",
+      "title": "Evaluate the closed class in extending complex frames",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "The winding of the four boundary frames equals the determinant integer on the signed square difference. Equality of the circle-valued phases at finite strip parameters extends to the endpoints by density.",
+      "needs": [
+        "endpoint-plane-phase",
+        "two-square-winding"
+      ],
+      "files": [
+        "JainFirst/LabelledSquareSectionMaps.lean",
+        "JainFirst/LabelledSquareMaslovEvaluation.lean",
+        "JainFirst/LabelledSquareDenseMaslovEvaluation.lean",
+        "JainFirst/LabelledSquareMaslovReference.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
       "id": "native-capped-windows",
       "title": "Join the smooth caps to the actual strip windows",
       "group": "Ordinary strips and minimal discs",
@@ -4700,14 +4960,15 @@
     },
     {
       "id": "same-circle-relative-index",
-      "title": "Integer index difference for the glued strip class",
+      "title": "Integer index difference for the perturbed trine strips",
       "group": "Ordinary strips and minimal discs",
       "status": "partial",
-      "summary": "For two native strips of the same datum with the same ordered ends, identify the Fredholm index difference with the Maslov number of the difference of their labelled classes.",
+      "summary": "For two strips of the trine counting datum with the same ordered ends, identify the Fredholm index difference with the Maslov number of their signed labelled class.",
       "needs": [
-        "matched-boundary-frames",
         "closed-maslov-restrictions",
-        "native-labelled-square"
+        "native-labelled-square",
+        "canonical-graph-index",
+        "block-closed-integer"
       ],
       "files": [
         "JainFirst/Unconditional/Polygon/Index/Node.lean",
@@ -4715,15 +4976,17 @@
         "JainFirst/Native/StripAnalysis/StripRelativeFrameMaslov.lean",
         "JainFirst/Native/StripAnalysis/StripDeterminantPhaseIndex.lean",
         "JainFirst/ClosedLabelledMaslovComparison.lean",
-        "JainFirst/Native/BlockDeterminantMaslov.lean"
+        "JainFirst/Native/BlockDeterminantMaslov.lean",
+        "JainFirst/Floer/V4/PairExistence/RoundGraphCanonicalRelativeIntegerIndex.lean",
+        "JainFirst/Native/BlockClosedDeterminantMaslov.lean"
       ],
       "done": [
-        "The weighted strip operator has an integer phase formula. The frame-loop winding formula and the comparison of closed labelled evaluations are proved.",
-        "The two actual tangent determinant sections in the common round core give the existing native Maslov evaluations and the integer Maslov difference of two same-ended strips."
+        "For the fixed graph height Hamiltonians the realized section derivatives satisfy the integer formula on the actual signed square difference. The squared determinant uses only the boundary planes.",
+        "The two native block tangent sections give the existing Maslov evaluation on every closed labelled class."
       ],
       "partial": [],
       "todo": [
-        "Choose coherent end frames or include their orthogonal corrections. Identify the actual linearizations with the weighted operators and the capped tangent determinant loop with the relative frame loop on the class."
+        "Specialize or transport the relative index formula to the Hamiltonian-perturbed trine counting datum and identify its closed class and tangent Maslov evaluation with the ones used in the area calculation."
       ],
       "paper": "s3",
       "paperLabel": "§3"
@@ -4756,6 +5019,111 @@
       "paperLabel": "§3"
     },
     {
+      "id": "block-lower-index",
+      "title": "Six hemisphere windings on the tilted lower torus",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "Rotating the six coordinate hemispheres into the native lower support gives winding two on each. These six values identify the tangent determinant winding with the lower Maslov pairing on all relative classes.",
+      "needs": [
+        "torus-hemisphere-phase",
+        "tangent-determinant-rays"
+      ],
+      "files": [
+        "JainFirst/Native/BlockTangentDeterminantSections.lean",
+        "JainFirst/Native/BlockLowerComplexTangentRotation.lean",
+        "JainFirst/Native/BlockLowerHemisphereCoordinates.lean",
+        "JainFirst/Native/BlockLowerDeterminantRestriction.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "block-upper-index",
+      "title": "The upper tangent section on the trine",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "The holomorphic regrouping of the three sphere coordinates carries the upper tangent plane to the trine tangent plane. The induced line isomorphism and agreement of the positive boundary rays identify the upper winding with the trine Maslov pairing.",
+      "needs": [
+        "tangent-determinant-rays",
+        "trine-maslov"
+      ],
+      "files": [
+        "JainFirst/Native/BlockComplexTangentRegrouping.lean",
+        "JainFirst/Native/BlockTangentDeterminantSections.lean",
+        "JainFirst/Native/BlockUpperDeterminantRestriction.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "block-closed-integer",
+      "title": "Identify the two closed block Maslov homomorphisms",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "The Thom-chain integer and the native closed determinant Maslov homomorphism agree on both ordinary relative groups. Since the ambient product is simply connected, this determines their values on every closed labelled class.",
+      "needs": [
+        "block-lower-index",
+        "block-upper-index",
+        "closed-maslov-restrictions",
+        "labelled-thom-integer"
+      ],
+      "files": [
+        "JainFirst/Native/BlockClosedDeterminantMaslov.lean",
+        "JainFirst/Native/BlockDeterminantMaslov.lean",
+        "JainFirst/ClosedLabelledMaslovComparison.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "block-area-maslov",
+      "title": "Area on a closed labelled block class",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "The native area of every closed labelled class for the tilted torus and trine is π times its determinant Maslov integer.",
+      "needs": [
+        "block-closed-integer",
+        "trine-periods"
+      ],
+      "files": [
+        "JainFirst/Native/BlockClosedDeterminantMaslov.lean",
+        "JainFirst/Native/BlockF3Maslov.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "block-same-end-energy",
+      "title": "Energy difference of unperturbed block strips",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "For tilt 0 < t² < 3 and two unperturbed native block strips with the same ordered ends, E(u) − E(v) is π times the determinant Maslov number of class(u) − class(v).",
+      "needs": [
+        "block-area-maslov"
+      ],
+      "files": [
+        "JainFirst/Native/BlockClosedDeterminantMaslov.lean",
+        "JainFirst/Native/BlockC2ClassArea.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
       "id": "frame-loop-winding",
       "title": "Maslov number of a closed unitary frame loop",
       "group": "Ordinary strips and minimal discs",
@@ -4782,6 +5150,68 @@
       ],
       "files": [
         "JainFirst/Native/StripAnalysis/StripRelativeFrameMaslov.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "endpoint-plane-phase",
+      "title": "Squared determinant of the boundary planes",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "The squared normalized determinant of a complex frame depends only on its real image. When both pairs have the same end planes, the four phases give a based circle loop for any choices of real-frame orientations.",
+      "needs": [
+        "frame-loop-winding"
+      ],
+      "files": [
+        "JainFirst/Native/StripAnalysis/StripRelativeSquaredDeterminant.lean",
+        "JainFirst/Native/StripAnalysis/StripRelativeSquaredDeterminantInvariance.lean",
+        "JainFirst/Native/StripAnalysis/StripComplexFrameWinding.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "freezing-gauge-extension",
+      "title": "Extend the freezing gauge over the square",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "Uniform convergence of the invertible complex gauge on the full strip ends gives a continuous extension to the compactified square. It is the identity along both vertical sides.",
+      "needs": [
+        "decay"
+      ],
+      "files": [
+        "JainFirst/Native/StripAnalysis/StripGaugeValueDecay.lean",
+        "JainFirst/Native/StripAnalysis/StripGaugeCompactification.lean",
+        "JainFirst/Native/StripAnalysis/StripFrozenBoundaryUniformGauge.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "gauge-winding-zero",
+      "title": "Remove the freezing gauge from the winding",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "Contracting the transverse coordinate makes the horizontal phase quotient of each extending gauge null-homotopic. The common axial change cancels on the two horizontal sides. Constant tails identify the winding on the finite window with the winding on the whole compactification.",
+      "needs": [
+        "freezing-gauge-extension",
+        "endpoint-plane-phase"
+      ],
+      "files": [
+        "JainFirst/Native/StripAnalysis/StripDeterminantGaugeSquare.lean",
+        "JainFirst/Native/StripAnalysis/StripPlateauCompactification.lean",
+        "JainFirst/Native/StripAnalysis/StripUnfrozenBoundaryFrames.lean",
+        "JainFirst/Native/StripAnalysis/StripUnfrozenBoundaryWinding.lean"
       ],
       "done": [],
       "partial": [],
@@ -5971,6 +6401,42 @@
       "files": [
         "JainFirst/EquatorTorusWeights.lean",
         "JainFirst/PaperFaithful/TorusPotentials.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "torus-hemisphere-basis",
+      "title": "Coordinate hemisphere generators of the product equator",
+      "group": "Disc weights",
+      "status": "proved",
+      "summary": "The two hemispheres in each of the N sphere factors form a basis for relative degree-two homology. An integral homomorphism taking the value two on these 2N classes equals the product Maslov pairing.",
+      "needs": [],
+      "files": [
+        "JainFirst/EquatorTorusMaslovGenerators.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "torus-hemisphere-phase",
+      "title": "Tangent winding of one coordinate hemisphere",
+      "group": "Disc weights",
+      "status": "proved",
+      "summary": "In a chart extending over the hemisphere the active tangent vector turns once around the boundary. All other factor directions are constant, so the squared determinant has winding two for either hemisphere.",
+      "needs": [
+        "torus-hemisphere-basis"
+      ],
+      "files": [
+        "JainFirst/EquatorTorusHemisphereFrame.lean",
+        "JainFirst/EquatorTorusTangentCharts.lean",
+        "JainFirst/EquatorTorusDeterminantMaslov.lean"
       ],
       "done": [],
       "partial": [],

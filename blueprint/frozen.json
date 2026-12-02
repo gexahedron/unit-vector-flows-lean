@@ -299,6 +299,51 @@
       ]
     },
     {
+      "id": "graph-end-models",
+      "title": "Common asymptotic models at the graph chords",
+      "group": "Weighted strip analysis",
+      "needs": [
+        "pair-supports"
+      ]
+    },
+    {
+      "id": "graph-derivative-index",
+      "title": "Index of the two graph-strip section derivatives",
+      "group": "Weighted strip analysis",
+      "needs": [
+        "graph-end-models",
+        "moving-boundary-index",
+        "spatial-sections"
+      ]
+    },
+    {
+      "id": "unfrozen-graph-index",
+      "title": "Relative index in the original tangent planes",
+      "group": "Weighted strip analysis",
+      "needs": [
+        "graph-derivative-index",
+        "gauge-winding-zero"
+      ]
+    },
+    {
+      "id": "graph-compactified-tangent-frames",
+      "title": "Common graph tangent frames on the chord faces",
+      "group": "Weighted strip analysis",
+      "needs": [
+        "graph-end-models"
+      ]
+    },
+    {
+      "id": "canonical-graph-index",
+      "title": "Graph-strip index on the actual signed square difference",
+      "group": "Weighted strip analysis",
+      "needs": [
+        "unfrozen-graph-index",
+        "graph-compactified-tangent-frames",
+        "square-frame-degree"
+      ]
+    },
+    {
       "id": "carriers",
       "title": "Weighted strip completion",
       "group": "Weighted strip analysis",
@@ -328,6 +373,14 @@
       "group": "Weighted strip analysis",
       "needs": [
         "carriers"
+      ]
+    },
+    {
+      "id": "vanishing-strip-potential",
+      "title": "Compactness of a uniformly vanishing potential",
+      "group": "Weighted strip analysis",
+      "needs": [
+        "compact-multipliers"
       ]
     },
     {
@@ -399,6 +452,16 @@
       "needs": [
         "compact-multipliers",
         "constant-inverse"
+      ]
+    },
+    {
+      "id": "moving-boundary-index",
+      "title": "Relative index with two moving boundary planes",
+      "group": "Weighted strip analysis",
+      "needs": [
+        "endpoint-plane-phase",
+        "vanishing-strip-potential",
+        "scalar-index"
       ]
     },
     {
@@ -925,7 +988,8 @@
         "pair-supports",
         "index-additivity",
         "strip-translation",
-        "graph-strip-parity"
+        "graph-strip-parity",
+        "canonical-graph-index"
       ]
     },
     {
@@ -956,7 +1020,8 @@
         "same-circle-relative-index",
         "four-chords",
         "balanced-arc-energy",
-        "trine-periods"
+        "trine-periods",
+        "block-same-end-energy"
       ]
     },
     {
@@ -1015,6 +1080,48 @@
       ]
     },
     {
+      "id": "labelled-thom-integer",
+      "title": "Determinant winding on closed labelled classes",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "signed-classes"
+      ]
+    },
+    {
+      "id": "square-oriented-boundary",
+      "title": "Oriented boundary of the two-triangle square",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "native-labelled-square"
+      ]
+    },
+    {
+      "id": "two-square-winding",
+      "title": "Cancel the common vertical sides of two squares",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "square-oriented-boundary",
+        "labelled-thom-integer"
+      ]
+    },
+    {
+      "id": "tangent-determinant-rays",
+      "title": "Compare sections in the positive tangent rays",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "labelled-thom-integer"
+      ]
+    },
+    {
+      "id": "square-frame-degree",
+      "title": "Evaluate the closed class in extending complex frames",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "endpoint-plane-phase",
+        "two-square-winding"
+      ]
+    },
+    {
       "id": "native-capped-windows",
       "title": "Join the smooth caps to the actual strip windows",
       "group": "Ordinary strips and minimal discs",
@@ -1062,12 +1169,13 @@
     },
     {
       "id": "same-circle-relative-index",
-      "title": "Integer index difference for the glued strip class",
+      "title": "Integer index difference for the perturbed trine strips",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "matched-boundary-frames",
         "closed-maslov-restrictions",
-        "native-labelled-square"
+        "native-labelled-square",
+        "canonical-graph-index",
+        "block-closed-integer"
       ]
     },
     {
@@ -1076,6 +1184,52 @@
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "signed-classes"
+      ]
+    },
+    {
+      "id": "block-lower-index",
+      "title": "Six hemisphere windings on the tilted lower torus",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "torus-hemisphere-phase",
+        "tangent-determinant-rays"
+      ]
+    },
+    {
+      "id": "block-upper-index",
+      "title": "The upper tangent section on the trine",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "tangent-determinant-rays",
+        "trine-maslov"
+      ]
+    },
+    {
+      "id": "block-closed-integer",
+      "title": "Identify the two closed block Maslov homomorphisms",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "block-lower-index",
+        "block-upper-index",
+        "closed-maslov-restrictions",
+        "labelled-thom-integer"
+      ]
+    },
+    {
+      "id": "block-area-maslov",
+      "title": "Area on a closed labelled block class",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "block-closed-integer",
+        "trine-periods"
+      ]
+    },
+    {
+      "id": "block-same-end-energy",
+      "title": "Energy difference of unperturbed block strips",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "block-area-maslov"
       ]
     },
     {
@@ -1090,6 +1244,31 @@
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "frame-loop-winding"
+      ]
+    },
+    {
+      "id": "endpoint-plane-phase",
+      "title": "Squared determinant of the boundary planes",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "frame-loop-winding"
+      ]
+    },
+    {
+      "id": "freezing-gauge-extension",
+      "title": "Extend the freezing gauge over the square",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "decay"
+      ]
+    },
+    {
+      "id": "gauge-winding-zero",
+      "title": "Remove the freezing gauge from the winding",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "freezing-gauge-extension",
+        "endpoint-plane-phase"
       ]
     },
     {
@@ -1597,6 +1776,20 @@
       "group": "Disc weights",
       "needs": [
         "torus-character"
+      ]
+    },
+    {
+      "id": "torus-hemisphere-basis",
+      "title": "Coordinate hemisphere generators of the product equator",
+      "group": "Disc weights",
+      "needs": []
+    },
+    {
+      "id": "torus-hemisphere-phase",
+      "title": "Tangent winding of one coordinate hemisphere",
+      "group": "Disc weights",
+      "needs": [
+        "torus-hemisphere-basis"
       ]
     },
     {
