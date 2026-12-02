@@ -25,4 +25,6 @@ public import JainFirst.Pairwise.SphereEndLongitudeGraph
 
 public import JainFirst.Floer.StripClassConcatenation
 
+public import JainFirst.Pairwise.NativeGraphStripConcatenation
+
 /-! The pairwise graph theorem and its geometric inputs. -/
