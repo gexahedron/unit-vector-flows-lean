@@ -769,6 +769,53 @@ its discs. For each regular pair $(J,p)$ the entire Maslov-two
 point-constrained moduli is compact and zero-dimensional, so the
 sum defining $m_0$ has finite support.
 
+\begin{lemma}[Vanishing end caps]\label{lem:vanishing-end-caps}
+Suppose that a finite-energy strip for smooth data $H_t,J_t$ converges
+uniformly to a constant chord at one end. If a Darboux chart centred at that chord
+carries both boundary Lagrangians to linear subspaces, there is a
+sequence of cuts tending to the end whose radial caps have area
+tending to zero.
+\end{lemma}
+
+\begin{proof}
+Write $v$ for the strip in this chart, with limiting value zero,
+and let $\omega_0$ be the constant symplectic form. Restrict to a
+closed ball contained in the chart. Tameness and compactness
+give $c>0$ such that
+\[
+ c|\xi|^2\leq\omega_0(\xi,J_t\xi).
+\]
+The same inequality applied to $J_t\xi$ gives
+$c|J_t\xi|^2\leq\omega_0(\xi,J_t\xi)$, since $J_t^2=-1$.
+Let $B$ bound the coordinate Hamiltonian field on this ball, and
+put $e=\omega_0(v_s,J_tv_s)$. The strip equation gives
+\[
+ |v_t|^2\leq 2c^{-1}e+2B^2.
+\]
+Finite energy supplies cuts $s_k$ tending to the chosen end with
+$\int_0^1e(s_k,t)\,dt\leq1$. Hence the slices
+$v_k(t)=v(s_k,t)$ satisfy
+\[
+ \int_0^1|v_k'(t)|^2\,dt\leq M:=2c^{-1}+2B^2,
+ \qquad r_k:=\sup_t|v_k(t)|\longrightarrow0.
+\]
+The radial cap $F_k(r,t)=rv_k(t)$ preserves the two boundary
+subspaces. Its area is
+\[
+ \int F_k^*\omega_0
+   =\frac12\int_0^1\omega_0(v_k,v_k')\,dt.
+\]
+We regard the radial rectangle as a piecewise smooth relative
+two-chain. Since
+$2|v_k'|\leq1+|v_k'|^2$, one obtains
+\[
+ \left|\int F_k^*\omega_0\right|
+ \leq\frac{\|\omega_0\|}{4}\,r_k
+       \left(1+\int_0^1|v_k'|^2\,dt\right)
+ \leq\frac{\|\omega_0\|}{4}\,r_k(1+M)\longrightarrow0.
+\]
+\end{proof}
+
 \paragraph{Products.}
 For a finite product of weighted Lagrangians with split data, the
 generator set is the product of the factor generator sets. Every
@@ -2010,19 +2057,51 @@ onto $K$ is a homeomorphism, since $D_0$ is compact and the
 ambient manifold is Hausdorff. In particular, this comparison includes
 the complete sphere slice, including both poles.
 
-After truncating the cylindrical ends, the lifted trace has the
-collared handle domain
+The finite incoming collars also have explicit ambient parametrizations.
+For $s\in I$, put $q(s)=q_0+1-s$ and define
+\[
+ \mathcal C_T(x,s)=(\Gamma_{-1}(q(s)),x),\qquad
+ \mathcal C_A(b,s)=(\Gamma_1(q(s)),(-b,b)).
+\]
+Here $x\in T$ and $b\in S^2$; in particular, the second map includes
+both poles on every sphere slice. On the attaching face $s=1$
+these maps agree with the two faces of $\mathcal H$. They therefore
+define a continuous map from the collared domain
 \[
  \begin{gathered}
  \widetilde D=
- \bigl((T\times I)\sqcup(I\times N)\sqcup(A\times I)\bigr)/\sim,\\
+ \bigl((T\times I)\sqcup(I\times N)\sqcup(S^2\times I)\bigr)/\sim,\\
  (0,a)\sim(i_T(a),1),\qquad
  (1,a)\sim(i_A(a),1).
  \end{gathered}
 \]
-The middle piece is the lifted trace rectangle; the other two pieces
-are its unchanged incoming collars. The sphere collar includes the
-two polar caps. Orient the torus collar and extend this orientation
+Each collar map is injective: the retained planar coordinate recovers
+$q(s)$, hence $s$, and the sphere factors recover the surface point.
+The two collars are disjoint because they have different planar heights.
+Every point of a collar has retained coordinate at least $q_0$, whereas
+the handle has retained coordinate at most $q_0$, with strict inequality
+away from its two faces. Thus a collar meets the handle precisely along
+its prescribed attaching annulus. The resulting map identifies
+$\widetilde D$ homeomorphically with the compact ambient union
+\[
+ \widetilde K=\mathcal C_T(T\times I)\cup
+             \mathcal H(I\times N)\cup
+             \mathcal C_A(S^2\times I).
+\]
+
+There is an explicit strong deformation retraction of $\widetilde K$
+onto $K$. Fix the handle pointwise, and on either collar replace its
+retained coordinate $q$ by
+\[
+ q_t=q_0+(1-t)(q-q_0),\qquad 0\le t\le1,
+\]
+without changing the surface coordinate. The formulas agree on the
+attaching annuli, since $q=q_0$ there. They are the identity at $t=0$,
+have image $K$ at $t=1$, and fix every point of $K$ throughout.
+The external torus at $q=q_0+1$ is carried to the torus slice in $K$
+by its product collar.
+
+Orient the torus collar and extend this orientation
 over the handle. Choose the orientation of the sphere collar so
 that its attaching map reverses the induced boundary orientation.
 These choices orient $V_e$. Restoring the outgoing collar does not
@@ -2972,18 +3051,19 @@ This is a nonempty Baire space in the smooth topology.
 We explain why these prescriptions permit regular strip data.
 For a nonstationary solution $u$, the map
 $v(s,t)=\rho(u(-s,t))$ solves the same equation, because
-$H\circ\rho=-H$. The usual injective-point argument applies to
-$u$ and $v$. More precisely, if an open set of points of $u$
-has same-time partners on $v$, first restrict to a small rectangle
-where $u_s\ne0$ and $u(s,t)$ avoids the two asymptotic chord
-values of $v$ at time $t$. Such a rectangle exists: equality with
-a fixed chord on an open set would force $u_s=0$ there.
-Uniform convergence at the ends then bounds all partner
-$s$-coordinates. The zeros of $v_s$ are isolated, so after removing
-their finitely many time levels in this compact region, the Baire
-argument in \bothcite{FHS95}, Section~4, gives a smaller open
-set with a continuous partner branch. Local injectivity of
-$(s,t)\mapsto(v(s,t),t)$ makes this branch smooth. Write it as
+$H\circ\rho=-H$. The injective-point comparison can be made without controlling
+partner parameters at the ends. Suppose that an open set of points
+of $u$ has same-time partners on $v$. Cover the noncritical locus
+of $v$ by countably many compact neighbourhoods on which
+$(s,t)\mapsto(v(s,t),t)$ is injective. Each image is compact,
+hence closed, and the inverse on that image is continuous.
+The isolated zeros of $v_s$ contribute only countably many
+horizontal time lines. Their union has empty interior by Baire
+category. Applying the same argument to the closed preimages
+of the compact images gives an open set with a continuous
+partner branch; compare \bothcite{FHS95}, Section~4.
+Local injectivity at a noncritical partner makes this branch smooth.
+Write
 \[
  u(s,t)=v(\phi(s,t),t).
 \]
@@ -2998,17 +3078,34 @@ This would imply
  u(s,t)=\rho(u(-s-a,t)),
 \]
 contradicting freeness of $\rho$ at $s=-a/2$.
-Consequently, a dense set of time-slice-injective points of $u$
-avoids the entire compactified antipodal time slice.
+Thus points without a finite same-time antipodal partner are
+dense. Intersect with the open dense set of ordinary time-slice-
+injective points and exclude the two antipodal asymptotic chord
+values. Each of the two excluded loci is closed and has empty interior:
+equality with a chord on an open set would give $u_s=0$ there.
+Choose $(s_0,t_0)$ in the resulting set.
+The point therefore avoids the entire compactified antipodal
+slice.
 
+For the perturbation support, retain the time coordinate. If
+$\overline u:I\times I\to M$ is the continuous compactification,
+then
+\[
+ \Gamma_u=\{(t,\overline u(\sigma,t)):\sigma,t\in I\}
+\]
+is compact. Writing $p=u(s_0,t_0)$, the point
+$(t_0,\rho p)$ lies outside $\Gamma_u$, so it has a product
+neighbourhood disjoint from $\Gamma_u$.
 A strip contained in $K$ is one of the local strips already
-classified, and its linearization is onto. Every other strip has
-an injective point outside $K$ whose same-time antipodal image
-is absent from the strip. A small perturbation of $J_t$ near
-this point can therefore be accompanied by its uniquely prescribed
-anti-invariant perturbation near the antipodal point. The second
-perturbation does not meet the strip. The usual local argument
-for surjectivity of the universal linearization is unchanged.
+classified, and its linearization is onto. For every other strip,
+choose the preceding point outside $K$. Shrinking the target
+neighbourhood $U$ of $p$ gives $U\cap\rho U=\varnothing$,
+with both sets outside $K$, and a time interval on which
+$\rho U$ misses the whole strip. A perturbation near $p$ may
+therefore be paired with its prescribed anti-invariant perturbation
+near $\rho p$. The second perturbation does not meet the strip,
+so the usual surjectivity argument for the universal linearization
+applies.
 The perturbations may be supported in $(0,1)\times(M\setminus K)$,
 so the boundary values and the local models remain fixed. The
 Sard--Smale argument gives regular data in a residual subset of
@@ -3033,7 +3130,22 @@ Indeed, the energy integrals converge by finite energy, and the two
 Hamiltonian edge integrals converge by uniform convergence of the
 compactified map to its end chords. No rate of convergence is needed
 for this identity. The endpoint correction cancels when comparing
-two strips with the same ends.
+two strips with the same ends. At each of the four constant chords,
+the local coordinates carry the two boundary Lagrangians to linear
+planes. Apply \Cref{lem:vanishing-end-caps} at both ends and cap along
+the resulting cuts. In a convex chart ball a compactified tail
+$w(r,t)$ has $w(0,t)=0$ and $w(1,t)=v_k(t)$. The homotopy
+\[
+ (1-\tau)w(r,t)+\tau r v_k(t),\qquad 0\leq\tau\leq1,
+\]
+fixes the cut and constant end and preserves both labelled boundary
+planes. Thus the capped strips represent the original relative
+strip class. The two end caps enter with opposite orientations,
+and both cap areas tend to zero. For each fixed pair of longitudinal
+cuts, smoothness on the compact strip lets the transverse cutoffs tend
+to $0$ and $1$. A diagonal choice identifies the limit of these
+full-width areas with the improper area above. It therefore agrees
+with the relative area evaluation.
 Annulus monotonicity shows that every index-one strip
 $M_\pm\to m_\pm$ has energy $\delta_n=2\varepsilon_n$.
 The uniform threshold in \Cref{lem:uniform-strip-confinement}, applied
@@ -3239,6 +3351,19 @@ Here $\left.\frac{d}{dz}z^n\right|_{z=1}=n$ for every
 integer $n$, whose image in $K$ is its parity. Thus $Q$ is
 exactly the odd-winding count already defined. Characteristic two
 gives $DQ=QD$.
+
+The local coefficients are independent of the endpoint references.
+Indeed, changing the reference paths adds an endpoint difference to
+each winding. For suitable integers $a_x$, the corresponding entries
+satisfy
+\[
+ D_{yx}(z)\longmapsto z^{a_y-a_x}D_{yx}(z),\qquad
+ Q_{yx}\longmapsto Q_{yx}+(a_y-a_x)D_{yx}.
+\]
+Thus a zero ordinary entry has a reference-independent linear
+coefficient. The two local entries of $D$ already vanish, so their
+odd coefficients may be computed with separate convenient reference
+paths on the two circles.
 
 The two local strips on either circle have equal weights and
 opposite winding parity. The exact local calculation therefore gives

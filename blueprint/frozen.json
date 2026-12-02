@@ -968,6 +968,37 @@
       ]
     },
     {
+      "id": "bounded-energy-cuts",
+      "title": "Exhausting cuts with bounded slice energy",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "strip-area-limit"
+      ]
+    },
+    {
+      "id": "bounded-chart-speeds",
+      "title": "Control the transverse speed on the chosen cuts",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "bounded-energy-cuts"
+      ]
+    },
+    {
+      "id": "radial-cap-area",
+      "title": "Bound radial cap area by slice radius and speed",
+      "group": "Ordinary strips and minimal discs",
+      "needs": []
+    },
+    {
+      "id": "vanishing-end-caps",
+      "title": "Vanishing area at both constant chord ends",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "bounded-chart-speeds",
+        "radial-cap-area"
+      ]
+    },
+    {
       "id": "trine-chord-correction",
       "title": "Hamiltonian correction for the four trine chords",
       "group": "Ordinary strips and minimal discs",
@@ -983,7 +1014,8 @@
       "needs": [
         "trine-chord-correction",
         "signed-classes",
-        "capped-area-identity"
+        "capped-area-identity",
+        "vanishing-end-caps"
       ]
     },
     {
@@ -1016,7 +1048,8 @@
         "native-antipodal-data",
         "free-reversal-points",
         "arc-regularity",
-        "fixed-vertex-family"
+        "fixed-vertex-family",
+        "paired-perturbation-window"
       ]
     },
     {
@@ -1721,6 +1754,20 @@
       ]
     },
     {
+      "id": "native-reversal-equation",
+      "title": "Construct the reversed Hamiltonian strip",
+      "group": "The four vertex generators",
+      "needs": []
+    },
+    {
+      "id": "native-reversal-quotient",
+      "title": "Reversal on chord and strip translation spaces",
+      "group": "The four vertex generators",
+      "needs": [
+        "native-reversal-equation"
+      ]
+    },
+    {
       "id": "four-global-arcs",
       "title": "Four actual global vertex strips",
       "group": "The four vertex generators",
@@ -1822,6 +1869,15 @@
       "needs": [
         "native-strip-winding",
         "parity-count"
+      ]
+    },
+    {
+      "id": "winding-reference-change",
+      "title": "Change the winding reference at each chord",
+      "group": "The four vertex generators",
+      "needs": [
+        "native-strip-winding",
+        "winding-first-jet"
       ]
     },
     {
@@ -2017,6 +2073,15 @@
       ]
     },
     {
+      "id": "native-filtered-first-jet",
+      "title": "The native filtered odd entries for any global references",
+      "group": "The four vertex generators",
+      "needs": [
+        "filtered-winding-count",
+        "winding-reference-change"
+      ]
+    },
+    {
       "id": "local-strip-lift",
       "title": "Lift a model-contained strip with its boundary conditions",
       "group": "The four vertex generators",
@@ -2062,7 +2127,8 @@
       "group": "The four vertex generators",
       "needs": [
         "local-arcs",
-        "filtered-winding-count"
+        "filtered-winding-count",
+        "native-filtered-first-jet"
       ]
     },
     {
@@ -2083,7 +2149,8 @@
         "capped-weights",
         "reference-gauge",
         "trine-antipodal",
-        "varying-vertex-data"
+        "varying-vertex-data",
+        "native-reversal-quotient"
       ]
     },
     {
@@ -2108,6 +2175,14 @@
       "group": "The four vertex generators",
       "needs": [
         "two-strip-translation"
+      ]
+    },
+    {
+      "id": "paired-perturbation-window",
+      "title": "A time interval and two disjoint perturbation neighbourhoods",
+      "group": "The four vertex generators",
+      "needs": [
+        "free-reversal-points"
       ]
     },
     {
@@ -2271,7 +2346,8 @@
       "needs": [
         "trace",
         "embedded-surgery-core",
-        "embedded-core-homology"
+        "embedded-core-homology",
+        "collared-relative-h2"
       ]
     },
     {
@@ -2291,6 +2367,42 @@
       "needs": [
         "lifted-handle-rectangle",
         "collared-handle-domain"
+      ]
+    },
+    {
+      "id": "embedded-incoming-collars",
+      "title": "Embed the two finite incoming collars with their handle",
+      "group": "Replacing one edge",
+      "needs": [
+        "embedded-surgery-core",
+        "lifted-handle-rectangle",
+        "collared-handle-domain"
+      ]
+    },
+    {
+      "id": "collared-core-retraction",
+      "title": "Retract the embedded collars while fixing the core",
+      "group": "Replacing one edge",
+      "needs": [
+        "embedded-incoming-collars"
+      ]
+    },
+    {
+      "id": "collared-external-torus-h1",
+      "title": "External torus surjectivity on H₁ of the collared image",
+      "group": "Replacing one edge",
+      "needs": [
+        "collared-core-retraction",
+        "embedded-core-homology"
+      ]
+    },
+    {
+      "id": "collared-relative-h2",
+      "title": "Relative H₂ and characters of the embedded collared pair",
+      "group": "Replacing one edge",
+      "needs": [
+        "collared-external-torus-h1",
+        "relative-handle-h2"
       ]
     },
     {

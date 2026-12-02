@@ -22,7 +22,7 @@
     ],
     "scope": "Weighted ordinary Floer complexes of pairs over F₂(t), with a common integral graph evaluation, one-active-factor counts and the edge cobordism.",
     "verification": "Formalized statements and conditional implications give their hypotheses. The geometric witness construction is open.",
-    "frozenRouteNote": "A winding deformation of the vertex differential, split product counts and one cylindrical comparison per edge.",
+    "frozenRouteNote": "The first winding derivative of the ordinary vertex differential, split product counts and one cylindrical comparison per edge.",
     "sections": [
       {
         "id": "s1",
@@ -4445,7 +4445,7 @@
         "JainFirst/StripPrismEnergy.lean"
       ],
       "done": [
-        "The Hamiltonian end corrections and the reference energy 2ε are computed."
+        "The reference energy and Hamiltonian corrections are explicit. The radial cap areas at the constant ends tend to zero along exhausting cuts."
       ],
       "partial": [],
       "todo": [
@@ -4466,6 +4466,78 @@
       "files": [
         "JainFirst/StripCompactnessHamiltonianEnds.lean",
         "JainFirst/Pairwise/TrineNativeEnergyIdentity.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "bounded-energy-cuts",
+      "title": "Exhausting cuts with bounded slice energy",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "The slice energy of a finite-energy strip is integrable. Choose cuts tending to either end on which the slice energies obey a common bound.",
+      "needs": [
+        "strip-area-limit"
+      ],
+      "files": [
+        "JainFirst/Pairwise/StripEnergySlices.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "bounded-chart-speeds",
+      "title": "Control the transverse speed on the chosen cuts",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "A compact chart supplies uniform taming and Hamiltonian-vector-field bounds. The Floer equation then bounds the integral of the squared coordinate speed on the chosen slices.",
+      "needs": [
+        "bounded-energy-cuts"
+      ],
+      "files": [
+        "JainFirst/Pairwise/StripFixedChartTaming.lean",
+        "JainFirst/Pairwise/StripChartSliceEnergy.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "radial-cap-area",
+      "title": "Bound radial cap area by slice radius and speed",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "The radial action in a symplectic chart is bounded by the slice radius times a uniform speed bound. Flattening the transverse parameter preserves this action and the two linear boundary conditions.",
+      "needs": [],
+      "files": [
+        "JainFirst/Pairwise/StripCapsSmallArea.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "vanishing-end-caps",
+      "title": "Vanishing area at both constant chord ends",
+      "group": "Ordinary strips and minimal discs",
+      "status": "proved",
+      "summary": "In centred symplectic charts at the two constant chords, continuous convergence sends the slice radii to zero. Along the actual exhausting cuts, both cap-area integrals tend to zero.",
+      "needs": [
+        "bounded-chart-speeds",
+        "radial-cap-area"
+      ],
+      "files": [
+        "JainFirst/Pairwise/StripEndSmallCaps.lean"
       ],
       "done": [],
       "partial": [],
@@ -4496,20 +4568,26 @@
       "id": "same-circle-class-area",
       "title": "Identify the area of the same-ended relative class",
       "group": "Ordinary strips and minimal discs",
-      "status": "open",
-      "summary": "Show that the difference of the two improper integrals evaluates the labelled class formed by gluing a strip to the reverse of the reference arc. The smooth-exhaustion criterion requires compatible caps with vanishing area correction.",
+      "status": "partial",
+      "summary": "Attach the small end caps to an exhausting strip rectangle with the induced orientations. The paper gives a boundary-preserving homotopy from each compactified tail to its radial cap and a diagonal exhaustion by full-width rectangles.",
       "needs": [
         "trine-chord-correction",
         "signed-classes",
-        "capped-area-identity"
+        "capped-area-identity",
+        "vanishing-end-caps"
       ],
       "files": [
         "JainFirst/StripPrismEnergy.lean",
-        "JainFirst/Pairwise/TrineNativeEnergyIdentity.lean"
+        "JainFirst/Pairwise/TrineNativeEnergyIdentity.lean",
+        "JainFirst/Pairwise/StripEndSmallCaps.lean"
       ],
-      "done": [],
+      "done": [
+        "The exhausting cuts and vanishing end-cap integrals are checked for constant ends in the specified charts."
+      ],
       "partial": [],
-      "todo": [],
+      "todo": [
+        "Realize the relative chain homotopy, including the attaching parametrizations, and identify the resulting area with evaluation on the actual labelled class."
+      ],
       "paper": "s3",
       "paperLabel": "§3"
     },
@@ -4571,19 +4649,21 @@
         "native-antipodal-data",
         "free-reversal-points",
         "arc-regularity",
-        "fixed-vertex-family"
+        "fixed-vertex-family",
+        "paired-perturbation-window"
       ],
       "files": [
         "JainFirst/Pairwise/StripComparisonRegularPoints.lean",
         "JainFirst/Pairwise/TrineGlobalAntipodal.lean",
-        "JainFirst/Pairwise/TrineGlobalData.lean"
+        "JainFirst/Pairwise/TrineGlobalData.lean",
+        "JainFirst/Native/StripPerturbationWindow.lean"
       ],
       "done": [
-        "Antipodal transport on the prescribed models and the Euclidean free-partner criterion are proved."
+        "The model antipode, Euclidean partner criterion and a native paired perturbation window with endpoint exclusions are proved."
       ],
       "partial": [],
       "todo": [
-        "Globalize the two-map argument for these strips, then apply relative Sard–Smale in the anti-invariant parameter space."
+        "Obtain the manifold comparison and unique continuation at suitable points. Apply relative Sard–Smale to the anti-invariant family fixed on both model neighbourhoods."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -6218,6 +6298,41 @@
       "paperLabel": "§5"
     },
     {
+      "id": "native-reversal-equation",
+      "title": "Construct the reversed Hamiltonian strip",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "For a smooth anti-symplectic involution preserving both boundary labels, an odd Hamiltonian and an anti-invariant complex structure send u(s,t) to ρ(u(−s,t)). The reversed map solves the same equation, exchanges the ends and preserves geometric energy and nonstationarity.",
+      "needs": [],
+      "files": [
+        "JainFirst/Native/StripReversalOddHamiltonian.lean",
+        "JainFirst/Native/StripReversal.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "native-reversal-quotient",
+      "title": "Reversal on chord and strip translation spaces",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "Reversal is a homeomorphism on the actual chord, parametrized-strip and nonstationary-strip spaces. Translation by a becomes translation by −a, giving a homeomorphism of the two end-reversed moduli spaces.",
+      "needs": [
+        "native-reversal-equation"
+      ],
+      "files": [
+        "JainFirst/Native/StripReversalTopology.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
       "id": "four-global-arcs",
       "title": "Four actual global vertex strips",
       "group": "The four vertex generators",
@@ -6458,6 +6573,27 @@
       "files": [
         "JainFirst/Pairwise/WindingDeformation.lean",
         "JainFirst/Pairwise/TrineWindingDeformation.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "winding-reference-change",
+      "title": "Change the winding reference at each chord",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "Changing winding references multiplies an entry by an endpoint monomial. The ordinary coefficient stays fixed and the first-order coefficient changes by the endpoint integer difference times the ordinary coefficient. A zero ordinary entry therefore has a reference-independent odd count.",
+      "needs": [
+        "native-strip-winding",
+        "winding-first-jet"
+      ],
+      "files": [
+        "JainFirst/Pairwise/WindingReferenceGauge.lean",
+        "JainFirst/Pairwise/NativeWindingReferenceGauge.lean",
+        "JainFirst/Pairwise/TrineWindingReferenceGauge.lean"
       ],
       "done": [],
       "partial": [],
@@ -6894,6 +7030,25 @@
       "paperLabel": "§5"
     },
     {
+      "id": "native-filtered-first-jet",
+      "title": "The native filtered odd entries for any global references",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "At one small-scale threshold, either downward native fibre is the two-element arc fibre for every winding-reference family. Its first-order count is (0,w), with w the actual arc weight.",
+      "needs": [
+        "filtered-winding-count",
+        "winding-reference-change"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeWindingLocalCounts.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
       "id": "local-strip-lift",
       "title": "Lift a model-contained strip with its boundary conditions",
       "group": "The four vertex generators",
@@ -6997,15 +7152,17 @@
       "summary": "The two arcs contribute equal units with opposite first-coordinate winding parity. Once the full same-circle fibres agree with these orbits, each odd entry is a unit.",
       "needs": [
         "local-arcs",
-        "filtered-winding-count"
+        "filtered-winding-count",
+        "native-filtered-first-jet"
       ],
       "files": [
         "JainFirst/Pairwise/TrineWindingDeformation.lean",
         "JainFirst/Pairwise/TrineLowEnergyMarks.lean",
-        "JainFirst/Pairwise/TrineLowEnergyWeights.lean"
+        "JainFirst/Pairwise/TrineLowEnergyWeights.lean",
+        "JainFirst/Pairwise/NativeWindingLocalCounts.lean"
       ],
       "done": [
-        "The assertion is proved for the full energy-window fibres."
+        "The two native filtered odd entries are units for every global winding-reference family, with one common threshold for the two circles."
       ],
       "partial": [],
       "todo": [
@@ -7044,20 +7201,23 @@
         "capped-weights",
         "reference-gauge",
         "trine-antipodal",
-        "varying-vertex-data"
+        "varying-vertex-data",
+        "native-reversal-quotient"
       ],
       "files": [
         "JainFirst/Pairwise/NativeTrineSymmetry.lean",
         "JainFirst/Pairwise/TrineGlobalAntipodal.lean",
         "JainFirst/Pairwise/NativeCoefficientGauge.lean",
-        "JainFirst/Pairwise/StripComparisonRegularPoints.lean"
+        "JainFirst/Pairwise/StripComparisonRegularPoints.lean",
+        "JainFirst/Native/StripReversalTopology.lean",
+        "JainFirst/Native/StripReversalOddHamiltonian.lean"
       ],
       "done": [
-        "The trine character, model antipode and cap-change formulas are proved."
+        "The equation, energy and translation-quotient homeomorphism are constructed for symmetric strip data. The trine character and cap gauge are also available."
       ],
       "partial": [],
       "todo": [
-        "Construct the reversal bijection on the actual regular strip fibres and identify its diagonal gauge."
+        "Apply the constructor to the global trine datum and identify the Fredholm index, regularity and geometric coefficient transport on the regular fibres."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -7086,7 +7246,7 @@
       "title": "A same-time partner branch forces translation",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "For two Euclidean solutions of the same Floer equation, slice containment gives a local partner branch. The equation forces it to be a translation, which extends under the specified unique-continuation hypotheses.",
+      "summary": "A countable compact cover of noncritical partners and the Floer equation turn open same-time matching into translation of the two Euclidean solutions. Unique continuation extends the local identification.",
       "needs": [
         "strip-translation"
       ],
@@ -7110,6 +7270,24 @@
       ],
       "files": [
         "JainFirst/Pairwise/StripComparisonRegularPoints.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "paired-perturbation-window",
+      "title": "A time interval and two disjoint perturbation neighbourhoods",
+      "group": "The four vertex generators",
+      "status": "proved",
+      "summary": "Retaining time makes the image of the compactified strip compact. At a point avoiding all finite antipodal partners and both limiting chord values, choose an interval and disjoint neighbourhoods U and ρU outside the prescribed set, with the second neighbourhood disjoint from the strip on that interval.",
+      "needs": [
+        "free-reversal-points"
+      ],
+      "files": [
+        "JainFirst/Native/StripPerturbationWindow.lean"
       ],
       "done": [],
       "partial": [],
@@ -7471,19 +7649,23 @@
       "needs": [
         "trace",
         "embedded-surgery-core",
-        "embedded-core-homology"
+        "embedded-core-homology",
+        "collared-relative-h2"
       ],
       "files": [
         "JainFirst/Pairwise/NativeTraceCoreEmbedding.lean",
         "JainFirst/Pairwise/NativeTraceCoreHomology.lean",
-        "JainFirst/Pairwise/NativeSurgeryRelativeHomology.lean"
+        "JainFirst/Pairwise/NativeSurgeryRelativeHomology.lean",
+        "JainFirst/Pairwise/NativeTraceCollaredEmbedding.lean",
+        "JainFirst/Pairwise/NativeTraceCollaredDeformation.lean",
+        "JainFirst/Pairwise/NativeTraceCollaredHomology.lean"
       ],
       "done": [
-        "The compact union in the actual sphere product and its torus H₁ surjection are proved."
+        "The incoming finite collared image embeds, strongly deformation retracts onto the actual core and has the required relative H₂ surjection from the external torus."
       ],
       "partial": [],
       "todo": [
-        "Compare the completed smooth exterior and its collars to this compact union relative to the torus end."
+        "Attach the global outgoing and exterior pieces and compare the completed smooth cobordism with the finite collared image relative to the torus."
       ],
       "paper": "s4",
       "paperLabel": "§4"
@@ -7524,6 +7706,83 @@
       "files": [
         "JainFirst/Pairwise/NativeTraceCore.lean",
         "JainFirst/Pairwise/NativeTraceCoreEmbedding.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "embedded-incoming-collars",
+      "title": "Embed the two finite incoming collars with their handle",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "The retained coordinate recovers the collar parameter, the planar heights distinguish the two surfaces, and the handle meets each collar only at its attaching face. The finite collared double mapping cylinder embeds as a closed subset of the ambient product, including both poles on each sphere slice.",
+      "needs": [
+        "embedded-surgery-core",
+        "lifted-handle-rectangle",
+        "collared-handle-domain"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTraceCollaredMap.lean",
+        "JainFirst/Pairwise/NativeTraceCollaredEmbedding.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "collared-core-retraction",
+      "title": "Retract the embedded collars while fixing the core",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "Contract the retained collar coordinate to its attaching value. The homotopy is the identity on the handle and both end surfaces in the compact core, and takes the external torus to its core slice.",
+      "needs": [
+        "embedded-incoming-collars"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTraceCollaredDeformation.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "collared-external-torus-h1",
+      "title": "External torus surjectivity on H₁ of the collared image",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "The actual exterior torus induces a surjection on integral first homology of the finite collared image. Its end map is an embedding.",
+      "needs": [
+        "collared-core-retraction",
+        "embedded-core-homology"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTraceCollaredHomology.lean"
+      ],
+      "done": [],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "collared-relative-h2",
+      "title": "Relative H₂ and characters of the embedded collared pair",
+      "group": "Replacing one edge",
+      "status": "proved",
+      "summary": "The inclusion from the external torus pair to the finite collared pair is surjective on integral relative H₂. Thus characters of the actual collared pair agreeing on the torus pair coincide.",
+      "needs": [
+        "collared-external-torus-h1",
+        "relative-handle-h2"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTraceCollaredHomology.lean"
       ],
       "done": [],
       "partial": [],

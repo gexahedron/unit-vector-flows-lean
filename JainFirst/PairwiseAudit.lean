@@ -715,3 +715,67 @@ example : JainFirst.Pairwise.WitnessConstruction .increasing → JainFirst.JainF
 /-- info: 'JainFirst.Pairwise.GraphTrace.nativeTraceCoreTorusEnd_homologyOne_surjective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Pairwise.GraphTrace.nativeTraceCoreTorusEnd_homologyOne_surjective
+
+/-- info: 'JainFirst.Floer.Strip.exists_energy_controlled_cuts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.Strip.exists_energy_controlled_cuts
+
+/-- info: 'JainFirst.Floer.exists_integral_native_chartSlice_speedSq_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.exists_integral_native_chartSlice_speedSq_bound
+
+/-- info: 'JainFirst.tendsto_integral_stripChartCap_zero_of_radius_speedSq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.tendsto_integral_stripChartCap_zero_of_radius_speedSq
+
+/-- info: 'JainFirst.Floer.Strip.exists_vanishing_end_chartCaps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.Strip.exists_vanishing_end_chartCaps
+
+/-- info: 'JainFirst.Floer.Strip.exists_paired_perturbation_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.Strip.exists_paired_perturbation_window
+
+/-- info: 'JainFirst.Floer.StripAntiSymmetry.ofOddHamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.StripAntiSymmetry.ofOddHamiltonian
+
+/-- info: 'JainFirst.Floer.StripAntiSymmetry.strip_energy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.StripAntiSymmetry.strip_energy
+
+/-- info: 'JainFirst.Floer.StripAntiSymmetry.stripModuliHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Floer.StripAntiSymmetry.stripModuliHomeomorph
+
+/-- info: 'JainFirst.Pairwise.WindingDeformation.linearMatrix_referenceGauge_of_entry_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.WindingDeformation.linearMatrix_referenceGauge_of_entry_zero
+
+/-- info: 'JainFirst.Pairwise.NativeBoundaryWinding.filteredOddCount_reference_independent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeBoundaryWinding.filteredOddCount_reference_independent
+
+/-- info: 'JainFirst.Pairwise.TrineAmbient.exists_scaledTrine_native_firstJet_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.TrineAmbient.exists_scaledTrine_native_firstJet_count
+
+/-- info: 'JainFirst.Pairwise.GraphTrace.nativeTraceCollaredMap_isClosedEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.GraphTrace.nativeTraceCollaredMap_isClosedEmbedding
+
+/-- info: 'JainFirst.Pairwise.GraphTrace.nativeTraceCollaredDeformation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.GraphTrace.nativeTraceCollaredDeformation
+
+/-- info: 'JainFirst.Pairwise.GraphTrace.nativeTraceCollaredTorusEnd_homologyOne_surjective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.GraphTrace.nativeTraceCollaredTorusEnd_homologyOne_surjective
+
+/-- info: 'JainFirst.Pairwise.GraphTrace.nativeTraceCollaredPairMap_homologyTwo_surjective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.GraphTrace.nativeTraceCollaredPairMap_homologyTwo_surjective
+
+/-- info: 'JainFirst.Pairwise.GraphTrace.nativeTraceCollaredCharacters_ext' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.GraphTrace.nativeTraceCollaredCharacters_ext
