@@ -52,5 +52,7 @@ public import JainFirst.Pairwise.ClockedSquareCoefficientGauge
 public import JainFirst.Floer.MinimalDiscSourceGeometry
 public import JainFirst.Pairwise.HamiltonianImageStripWeights
 public import JainFirst.Pairwise.TrineNativeSignedBlockClass
+public import JainFirst.Pairwise.NativeGraphBreakRetracts
+public import JainFirst.Floer.MinimalDiscAutomorphismDirections
 
 /-! The pairwise graph theorem and its geometric inputs. -/
