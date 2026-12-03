@@ -162,4 +162,6 @@ public import JainFirst.Pairwise.MixedStageCobordismDiscClassPlanarReduction
 public import JainFirst.Pairwise.MixedStageCobordismRelativeProductTangents
 public import JainFirst.Pairwise.NativeGraphUpperBoundaryDiscSplitWeights
 
+public import JainFirst.Floer.NativeStripUpperDiscMainComponent
+
 /-! The pairwise graph theorem and its geometric inputs. -/

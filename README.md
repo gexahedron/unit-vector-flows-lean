@@ -6,7 +6,7 @@ The revision 41 additions have passed local source-aware strict Lean replay: 264
 
 Lean formalization of *S²-flows on bridgeless graphs*.
 
-The height-parity node has also passed local strict replay of 129 modules and its exhaustive 159-declaration standard-axiom audit.
+The height-parity node has also passed local strict replay of 129 modules and its exhaustive 159-declaration standard-axiom audit. The [upper retained-main class theorem](JainFirst/Floer/NativeStripUpperDiscMainComponent.lean) is also checked against refreshed current dependencies, with an exhaustive 13-declaration audit; its body, node and neck hypotheses remain explicit.
 
 Revision 41 proves the actual native energy–degree identity, transfers complete local Laurent counts to the entire graph product, and constructs topological translation-quotient charts at every native nonstationary strip. The analytic count work at the all-torus base is confined to the three-sphere vertex problem. Published lower- and upper-disc excision and quantitative complement control are retained, together with a conditional retained-main class theorem for the lower branch.
 
