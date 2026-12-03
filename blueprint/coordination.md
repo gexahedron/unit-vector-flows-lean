@@ -18,3 +18,11 @@ The unconditional graph theorem remains open. Green means the full stated node h
 For this shared local checkout, keep at most two Lean compiler processes in total. Record process/session handles when allocating a slot; a stale timestamp alone is not proof that a job stopped. Codex's revision integration uses one sequential compiler slot and leaves one slot available for parallel work. Use `-j1` and a bounded memory budget.
 
 Commit and push verified work to `main`, as the user requested. Pull again and merge genuinely concurrent changes rather than overwriting them. Preserve reusable formalizations even when a new manuscript removes their nodes from the active proof graph.
+
+## Checked round-trine endpoint handoff
+
+The standalone theorem [`JainFirst.NativeInterface.V2.roundTrineDiscEndpointAcceptance`](../JainFirst/Floer/RoundTrineDiscEndpointAcceptance.lean#L136) proves the actual native endpoint predicate at every round-trine point for finite exponents (q>2). It uses the original conformal quotient, the physical CR derivative with full/sliced Fredholm indices 5/3, and the actual lifted evaluation on the same sliced kernel.
+
+The [same-witness proof](../JainFirst/Floer/RoundTrineDiscEndpointAcceptance.lean#L178-L198) uses one off-shell chart `D` throughout. It takes the marked weak quotient at exactly `D.e`, uses that same `D.e` for the nonlinear residual and lifted evaluation, then attaches the ambient sliced quotient on the common restricted neighborhood. The standalone proof already checks the bridge; coherent assembly can use the theorem directly where the model matches or follow this pattern without having to equate independently chosen charts. The physical marked-return chart imports the small [`RoundDiscMarkedLocalGerm`](../JainFirst/Floer/RoundDiscMarkedLocalGerm.lean) helper.
+
+This does not establish other hemisphere or equator endpoints, the entire constant-factor analytic chart, Hamiltonian transports, or global coherent assembly. The constant-equator marked quotient is [already checked separately](../JainFirst/Floer/RoundDiscProductConstantEquator.lean).
