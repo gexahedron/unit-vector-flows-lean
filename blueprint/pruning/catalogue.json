@@ -2,8 +2,8 @@
   "meta": {
     "title": "Jain’s first conjecture",
     "target": "A unit-vector flow on every finite bridgeless multigraph",
-    "snapshot": "2026-12-02",
-    "freezeDate": "2026-12-02",
+    "snapshot": "2026-12-03",
+    "freezeDate": "2026-12-03",
     "groups": [
       "Graph and coefficients",
       "Graph geometry",
@@ -20,9 +20,9 @@
       "Replacing one edge",
       "The graph theorem"
     ],
-    "scope": "Revision 34: two commuting vertex symmetries, universal coefficient specialization, actual endpoint flow derivatives, and geometric relative area on the complete cylindrical trace.",
+    "scope": "Preserved catalogue through revision 37, partitioned into the exact current proof closure and archive.",
     "verification": "Formalized statements and conditional implications give their hypotheses. The geometric witness construction is open.",
-    "frozenRouteNote": "The vertex uses one fixed small Hamiltonian and ordinary strip data invariant under the factor permutation and anti-invariant under the antipode. Free reversal cancels every same-circle coefficient; the universal coefficient involution and the ordinary square cancel the cross coefficients. Winding counts, nonstationary small-energy exhaustion and vertex-specific parameter families are auxiliary. Newer upstream global trace, full H1 and mixed-decay results are retained; actual relative H2 and area integration are attached in revision 34.",
+    "frozenRouteNote": "The proof fixes round time-boundary structures. Actual ordinary height tails and confined-strip exit use direct native frameworks; symmetries transport isolated quotient orbits. Minimal-disc analysis uses normalized affine representatives and polynomial right-solutions. Complete symmetric regularity, native nonlinear disc/quotient charts, compactification/gluing, universal gauges and the two-ended edge comparison remain explicit.",
     "sections": [
       {
         "id": "s1",
@@ -1762,9 +1762,10 @@
       "status": "proved",
       "summary": "For a finite cubic graph with nonempty dart type, fixed height Hamiltonians and structures round near the chord graphs, the index difference is the canonical Maslov number of [u] − [v]. The theorem constructs Fredholm section derivatives for both strips with the same ordered ends at exponent 4 and every sufficiently small positive weight.",
       "needs": [
-        "unfrozen-graph-index",
-        "graph-compactified-tangent-frames",
-        "square-frame-degree"
+        "moving-boundary-index",
+        "gauge-winding-zero",
+        "square-frame-degree",
+        "decay"
       ],
       "files": [
         "JainFirst/Floer/V4/PairExistence/RoundGraphNativeFrameMaslov.lean",
@@ -1799,19 +1800,18 @@
       "title": "Strip exponential decay",
       "status": "proved",
       "group": "Weighted strip analysis",
-      "summary": "All-order exponential decay holds for actual same-height strips with compatible structures round near the finite chord graphs.",
+      "summary": "The autonomous-tail framework gives all-order exponential decay and native weighted jets from nondegenerate round ends. Actual graph-height specializations are proved; the four-chord first-sphere height specialization is recorded separately.",
       "needs": [
         "pairs"
       ],
       "files": [
-        "JainFirst/Floer/V4/PairExistence/RoundGraphHeightPairs.lean",
+        "JainFirst/Floer/V4/PairExistence/StripAutonomousTailC1.lean",
+        "JainFirst/Floer/V4/PairExistence/ChordAutonomousTailJets.lean",
+        "JainFirst/Floer/V4/PairExistence/ChordNativeDecayTransport.lean",
+        "JainFirst/Floer/V4/PairExistence/ChordEndRealization.lean",
         "JainFirst/Floer/V4/PairExistence/RoundGraphHeightAsymptotics.lean",
         "JainFirst/Floer/V4/PairExistence/RoundGraphHeightDecayAcceptance.lean",
-        "JainFirst/Floer/V4/PairExistence/NonstationaryDecayAudit.lean",
-        "JainFirst/Floer/V4/PairExistence/RoundGraphHeightDecayAudit.lean",
-        "JainFirst/Floer/V4/PairExistence/RoundGraphRelativeTailC1.lean",
         "JainFirst/Floer/V4/PairExistence/RoundGraphRelativeDecay.lean",
-        "JainFirst/Floer/V4/PairExistence/RoundGraphRelativeDecayAudit.lean",
         "JainFirst/Floer/V4/PairExistence/RoundGraphReferenceWeight.lean",
         "JainFirst/Floer/V4/PairExistence/RoundGraphReferenceDecayAudit.lean"
       ],
@@ -1830,7 +1830,8 @@
       "needs": [
         "spatial-sections",
         "compact-multipliers",
-        "constant-inverse"
+        "pairs",
+        "common-weight"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Analysis.lean",
@@ -2014,7 +2015,7 @@
       "summary": "The actual stationary full-state derivative is surjective and Fredholm of index zero.",
       "needs": [
         "carriers",
-        "constant-inverse",
+        "strip-fredholm",
         "pairs",
         "decay"
       ],
@@ -2198,7 +2199,7 @@
       "needs": [
         "endpoint-plane-phase",
         "vanishing-strip-potential",
-        "scalar-index"
+        "strip-fredholm"
       ],
       "files": [
         "JainFirst/Native/StripAnalysis/StripRelativeHalfTurnIndex.lean",
@@ -3310,9 +3311,7 @@
       "status": "proved",
       "group": "Native charts and integer index",
       "summary": "Formalize the disc index theorem for the actual glued boundary loop and operator.",
-      "needs": [
-        "linear-excision"
-      ],
+      "needs": [],
       "files": [
         "JainFirst/Unconditional/Polygon/Caps/Excision/GluedCoefficientBound.lean",
         "JainFirst/Unconditional/Polygon/Caps/Excision/GluedLoop.lean",
@@ -3508,8 +3507,9 @@
       "group": "Native charts and integer index",
       "summary": "Prove the integral-class additivity of the actual polygon Fredholm index.",
       "needs": [
-        "polygon-index",
-        "signed-classes"
+        "signed-classes",
+        "moving-boundary-index",
+        "strip-fredholm"
       ],
       "files": [
         "JainFirst/Unconditional/Polygon/Index/SelectedRelativeIndex.lean",
@@ -3598,8 +3598,9 @@
       "group": "Native charts and integer index",
       "summary": "Prove transversality of the incidence evaluations for the designated families and admissible parameter directions.",
       "needs": [
-        "polygon-regularity",
-        "hamiltonian-relative-extension"
+        "minimal-disc-native-analysis",
+        "mixed-regularity",
+        "round-homogeneous-discs"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Analysis.lean",
@@ -3828,7 +3829,7 @@
       "title": "Bubble energy quantization",
       "status": "proved",
       "group": "Stable extraction",
-      "summary": "One positive threshold controls actual nonconstant sphere and boundary-disc bubbles in the selected polygon and strip families, uniformly before the seed, arity, labels, domain and frozen node. Every nonconstant tame sphere in a finite round sphere product has energy at least 4π; the four actual compact embedded boundary labels have one common positive disc cost.",
+      "summary": "One positive threshold controls actual nonconstant sphere and boundary-disc bubbles in the selected polygon and strip families, uniformly before the seed, arity, labels, domain and frozen node. Every nonconstant tame sphere in a finite round sphere product has energy at least 4π; the four actual compact embedded boundary labels have one common positive disc cost. In the actual trine/equator vertex pair the newer native results give the sharp costs 2pi for either nonconstant boundary disc and 4pi for a sphere; fixed-datum finite-boundary exclusion is separate from varying-data/interior compactness.",
       "needs": [
         "small-energy"
       ],
@@ -3864,7 +3865,8 @@
       "group": "Stable extraction",
       "summary": "One actual principal strip level is extracted on a common subsequence, retaining the physical data and compact-window energy convergence.",
       "needs": [
-        "decay"
+        "height-mixed-decay",
+        "small-energy"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Boundary.lean",
@@ -3886,7 +3888,8 @@
       "group": "Stable extraction",
       "summary": "Uniformly vanishing local energy on the actual moving necks implies vanishing total neck energy.",
       "needs": [
-        "decay"
+        "height-mixed-decay",
+        "small-energy"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Boundary.lean",
@@ -3909,9 +3912,10 @@
       "summary": "Extract every principal level on a simultaneous subsequence with its full order.",
       "needs": [
         "principal-level",
-        "mixed-decay",
+        "height-mixed-decay",
         "mixed-energy",
-        "bubble-energy"
+        "bubble-energy",
+        "equation-convergence"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Boundary.lean",
@@ -4059,8 +4063,8 @@
       "group": "Stable extraction",
       "summary": "The physical perturbation data and equations converge on every component of the extracted building.",
       "needs": [
-        "ordered-levels",
-        "coherent"
+        "small-energy",
+        "ordinary-stage-data"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Boundary.lean",
@@ -4083,10 +4087,8 @@
       "summary": "The full building accounts for all the original energy, with no lost neck contribution.",
       "needs": [
         "ordered-levels",
-        "sphere-trees",
-        "disc-trees",
         "no-neck",
-        "equation-convergence"
+        "ordinary-index-two-bubble-control"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Boundary.lean",
@@ -4108,9 +4110,10 @@
       "group": "Stable extraction",
       "summary": "The original integral class eventually equals the sum of all component classes on that same subsequence.",
       "needs": [
-        "ghost-stability",
         "signed-classes",
-        "energy-equality"
+        "ordered-levels",
+        "energy-equality",
+        "native-labelled-square"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Boundary.lean",
@@ -4160,8 +4163,9 @@
       "summary": "Classify breaking and Maslov-two disc bubbling for the ordinary strips and point-constrained discs. Sphere bubbles have too high an index.",
       "needs": [
         "mixed-index",
-        "evaluation-transversality",
-        "full-extraction"
+        "round-minimal-disc-charts",
+        "ordinary-low-dimensional-compactification",
+        "ordinary-index-two-bubble-control"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Boundary.lean",
@@ -4347,9 +4351,9 @@
       "group": "Nonlinear gluing",
       "summary": "Preglue the actual broken strip and minimal-disc boundary configurations in the relevant one-dimensional spaces.",
       "needs": [
-        "atlas",
-        "full-extraction",
-        "strip-pregluing"
+        "face-list",
+        "strip-pregluing",
+        "round-minimal-disc-charts"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Gluing.lean",
@@ -4380,7 +4384,8 @@
       "summary": "Construct uniformly bounded actual right inverses along each degenerating face.",
       "needs": [
         "face-pregluing",
-        "mixed-regularity"
+        "mixed-regularity",
+        "continuation-regularity"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Gluing.lean",
@@ -4533,7 +4538,7 @@
       "summary": "Prove convergence to the same face-to-building maps used in the extraction theorem.",
       "needs": [
         "glued-solution",
-        "full-extraction"
+        "ordinary-low-dimensional-compactification"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Gluing.lean",
@@ -4565,7 +4570,7 @@
       "needs": [
         "gluing-uniqueness",
         "gluing-convergence",
-        "native-chart-coverage"
+        "strip-chart-coverage"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Gluing.lean",
@@ -4598,8 +4603,8 @@
         "pair-supports",
         "index-additivity",
         "strip-translation",
-        "graph-strip-parity",
-        "canonical-graph-index"
+        "canonical-graph-index",
+        "moving-boundary-index"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Analysis.lean",
@@ -4636,8 +4641,8 @@
       "summary": "For prescribed trine data at every sufficiently small positive Hamiltonian scale, one positive exponential rate controls all actual chord pairs, all ordinary strips and every original within-jet order. Native continuation strips have the same estimates with prescribed model tails and arbitrary compact cores. Constants and entry cuts may depend on the solution; uniform end limits are derived from the native compactified maps.",
       "needs": [
         "decay",
-        "constant-inverse",
-        "four-chords"
+        "four-chords",
+        "trine-end-charts"
       ],
       "files": [
         "JainFirst/Pairwise/TrineMixedDecayAcceptance.lean",
@@ -4673,10 +4678,14 @@
       "title": "Energy at fixed endpoints and index",
       "group": "Ordinary strips and minimal discs",
       "status": "partial",
-      "summary": "For ordinary strips with fixed ends, the energy difference is π times the integer index difference. The continuation estimate also includes the moving Hamiltonian term.",
+      "summary": "For fixed ordered ends, the energy difference is π times the integer index difference. For each fixed index this gives a finite bound across the finitely many nonempty end-pair fibres. No absolute vertex reference normalization or numerical energy table is required.",
       "needs": [
-        "energy-area-bound",
-        "mixed-index"
+        "mixed-index",
+        "native-class-area",
+        "full-window-area",
+        "block-area-maslov",
+        "same-circle-relative-index",
+        "constant-trine-class-area"
       ],
       "files": [
         "JainFirst/Unconditional/Extraction/EnergyArea/SelectedCurvatureCost.lean",
@@ -4684,7 +4693,9 @@
       ],
       "done": [],
       "partial": [],
-      "todo": [],
+      "todo": [
+        "Attach the relative formula to the selected explicit height datum and actual ordinary stage carriers. Continuation energy uses the separate curvature or moving-boundary collar bounds, not equality of energy at fixed endpoints and index."
+      ],
       "paper": "s3",
       "paperLabel": "§3"
     },
@@ -5062,10 +5073,10 @@
     },
     {
       "id": "same-circle-relative-index",
-      "title": "Integer index difference for the perturbed trine strips",
+      "title": "Relative integer index for the explicit height datum",
       "group": "Ordinary strips and minimal discs",
       "status": "partial",
-      "summary": "For two strips of the trine counting datum with the same ordered ends, identify the Fredholm index difference with the Maslov number of their signed labelled class.",
+      "summary": "Identify the Fredholm-index difference of two actual height strips with the same ordered ends with the Maslov evaluation of their closed signed labelled difference.",
       "needs": [
         "closed-maslov-restrictions",
         "native-labelled-square",
@@ -5080,15 +5091,24 @@
         "JainFirst/ClosedLabelledMaslovComparison.lean",
         "JainFirst/Native/BlockDeterminantMaslov.lean",
         "JainFirst/Floer/V4/PairExistence/RoundGraphCanonicalRelativeIntegerIndex.lean",
-        "JainFirst/Native/BlockClosedDeterminantMaslov.lean"
+        "JainFirst/Native/BlockClosedDeterminantMaslov.lean",
+        "JainFirst/Native/StripAnalysis/StripJetPotentialCore.lean",
+        "JainFirst/Native/StripAnalysis/StripJetCompactPotentialIndex.lean",
+        "JainFirst/Native/StripAnalysis/StripJetCompactPotentialIndexAudit.lean",
+        "JainFirst/Pairwise/TrineNativeSignedBlockClass.lean",
+        "JainFirst/Pairwise/TrineNativeSignedBlockClassAudit.lean"
       ],
       "done": [
         "For the fixed graph height Hamiltonians the realized section derivatives satisfy the integer formula on the actual signed square difference. The squared determinant uses only the boundary planes.",
         "The two native block tangent sections give the existing Maslov evaluation on every closed labelled class."
       ],
-      "partial": [],
+      "partial": [
+        "On the completed weighted strip domain, a difference in the value coefficient alone is exactly the corresponding multiplication operator; if that difference is compact, a Fredholm reference supplies Fredholmness and the same integer index without requiring either tail potential to vanish.",
+        "The signed class of an actual native trine strip transports to the slope-zero block with the correct label swap and no sign change. Two native strips with the same ordered ends give a closed signed difference in the block. The Fredholm index and tangent determinant comparisons remain separate."
+      ],
       "todo": [
-        "Specialize or transport the relative index formula to the Hamiltonian-perturbed trine counting datum and identify its closed class and tangent Maslov evaluation with the ones used in the area calculation."
+        "Generalize or instantiate the round graph-height index construction for the explicit first-sphere axes and the selected datum. Its existing graph theorem hardcodes a Sard-selected axis family, so it is not already this specialization.",
+        "Identify the actual closed labelled class and tangent Maslov evaluation with the native geometric area comparison. No absolute index normalization is needed."
       ],
       "paper": "s3",
       "paperLabel": "§3"
@@ -5348,30 +5368,36 @@
     },
     {
       "id": "varying-vertex-data",
-      "title": "Ordinary regular data with both vertex symmetries",
+      "title": "Ordinary regular data with round boundary values and both symmetries",
       "group": "Ordinary strips and minimal discs",
       "status": "partial",
-      "summary": "For one fixed small Hamiltonian, choose J invariant under the factor permutation and anti-invariant under the antipode, retaining the local models only on four disjoint exact chord neighbourhoods. Every nonstationary strip leaves those neighbourhoods. Compact-window separation and localized four-term variations give the relative regularity argument.",
+      "summary": "Fix the first-sphere height, round boundary structures and round neighbourhoods of the four chords. Localized four-companion interior variations supply ordinary nonstationary strip regularity; the actual locally round stationary nonlinear inverse is proved.",
       "needs": [
-        "ambient-strip-data",
-        "four-chords",
-        "global-trine-antipodal-structure",
+        "round-height-data",
+        "height-chords",
         "native-klein-freeness",
         "free-reversal-points",
-        "native-trine-endpoint-flow"
+        "paired-perturbation-window",
+        "vertex-end-neighbourhood-exactness",
+        "generic-strip-data",
+        "height-stationary-regularity",
+        "round-minimal-disc-charts"
       ],
       "files": [
-        "JainFirst/Pairwise/TrineAntiInvariantExtension.lean",
+        "JainFirst/Pairwise/TrineHeightData.lean",
         "JainFirst/Pairwise/TrineKleinFreeness.lean",
         "JainFirst/Pairwise/StripComparisonRegularPoints.lean",
-        "JainFirst/Pairwise/TrineEndpointFlow.lean"
+        "JainFirst/Pairwise/TrineEndpointSpectrum.lean",
+        "JainFirst/Pairwise/TrineHeightStationaryLocal.lean"
       ],
       "done": [
-        "The native symmetry freeness and actual endpoint nondegeneracy are proved."
+        "The actual height datum, four full native chords, their flow nondegeneracy and geometric companion freeness are proved.",
+        "The actual nonlinear stationary sections and their bounded derivative inverses are constructed for the height datum, including structures round near the four chords."
       ],
       "partial": [],
       "todo": [
-        "Construct the simultaneous invariant/anti-invariant compatible extension and relative Sard–Smale argument, including native solution separation outside the four exact end neighbourhoods."
+        "Attach the compact-window/Baire/tail separating points, the allowed four-companion interior variations, actual universal surjectivity and relative Sard–Smale.",
+        "Complete the native minimal-disc nonlinear and quotient chart attachment. Boundary structures stay fixed throughout."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -5381,12 +5407,17 @@
       "title": "Local stability of the complete rigid strip counts",
       "group": "Ordinary strips and minimal discs",
       "status": "open",
-      "summary": "Every index-one strip at the symmetric datum has energy δ, π or 2π−δ, below 2π. Ordinary compactness excludes bubbling and breaking. Sliced implicit-function charts identify the complete finite counts with nearby fully regular counts while preserving labelled classes.",
+      "summary": "At the selected symmetric ordinary-regular datum, the actual affine formula gives a common index-one energy bound below 2pi. Construct varying-boundary-J compactness and sliced IFT bijections of complete rigid fibres, preserving full labelled classes. No winding mark is required.",
       "needs": [
         "strip-compactness",
+        "ordinary-low-dimensional-compactification",
         "ordinary-vertex-affine-energy",
         "varying-vertex-data",
-        "mixed-regularity"
+        "mixed-regularity",
+        "strip-chart-coverage",
+        "strip-translation",
+        "bubble-energy",
+        "mixed-decay"
       ],
       "files": [
         "JainFirst/Floer/V4/Regularity.lean",
@@ -5395,7 +5426,8 @@
       "done": [],
       "partial": [],
       "todo": [
-        "Construct ordinary compactness for smoothly varying data, allowing time-boundary J to vary; attach sliced IFT bijections preserving the complete labelled count."
+        "Prove ordinary compactness for smoothly varying J, including varying time-boundary values and interior source concentration; exclude breaking at the regular limit.",
+        "Construct exhaustive unique sliced IFT bijections simultaneously for all ordered chord pairs and prove preservation of their full labelled classes."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -5422,10 +5454,10 @@
     },
     {
       "id": "scaled-confinement",
-      "title": "Uniform confinement for a prescribed linear energy window",
+      "title": "Stationary chord localization from the proved confinement theorem",
       "group": "Ordinary strips and minimal discs",
       "status": "proved",
-      "summary": "For each fixed C and all sufficiently small positive ε, a strip of energy at most Cε lies in a single model tube under the prescribed Hamiltonian, model and compact-set hypotheses. The compactified-image conclusion includes the ends.",
+      "summary": "For sufficiently small Hamiltonian scale, apply the existing prescribed-model confinement theorem only to chordStationaryStrip, whose energy is zero, to localize every actual chord and invoke the local chord ODE. Preserve the existing source dependency of four-chords.",
       "needs": [
         "fixed-vertex-family",
         "native-escape-estimate",
@@ -5447,7 +5479,7 @@
       "title": "Uniform bounds for the fixed vertex family",
       "group": "Ordinary strips and minimal discs",
       "status": "proved",
-      "summary": "On the compact target the fixed compatible structure has a uniform tame bound. Scalar convergence of the global Hamiltonians gives the required chart bounds, including on boundary half-charts.",
+      "summary": "Compact target/tame and scaled Hamiltonian chart bounds for fixed prescribed data support the retained small-scale chord proof. They do not require or construct a shrinking selected sequence of regular J data.",
       "needs": [
         "ambient-strip-data",
         "vertex-intersection"
@@ -5510,9 +5542,11 @@
       "status": "partial",
       "summary": "Use compactness across classes and discreteness in each class to make the mixed strip coefficients finite.",
       "needs": [
-        "finite-rigid-fibres",
+        "ordinary-low-dimensional-compactification",
         "mixed-energy",
-        "mixed-regularity"
+        "mixed-regularity",
+        "strip-chart-coverage",
+        "strip-translation"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Boundary.lean",
@@ -5555,7 +5589,7 @@
       "summary": "A nonzero invariant count in a class supplies a convergent sequence to a disc at the prescribed product structure. Minimal area rules out splitting.",
       "needs": [
         "disc-point-invariance",
-        "full-extraction"
+        "ordinary-low-dimensional-compactification"
       ],
       "files": [
         "JainFirst/J0TriangleMarkedIsolation.lean",
@@ -5573,13 +5607,16 @@
       "title": "Ordinary weighted strip differential",
       "group": "Ordinary strips and minimal discs",
       "status": "partial",
-      "summary": "The finite ordinary count squares to the sum of endpoint potentials, hence to zero for the pairs used here.",
+      "summary": "Construct the ordinary compactified boundary/gluing identity on the same complete finite carriers, with unit weights over a commutative characteristic-two ring. At the universal vertex it must give D_R squared=0 over R itself; an identity only after field specialization is insufficient.",
       "needs": [
         "capped-weights",
         "strip-gluing",
+        "strip-compactness",
+        "mixed-regularity",
         "trine-potential",
         "torus-potential",
-        "edge-disc-character"
+        "edge-disc-character",
+        "round-minimal-disc-charts"
       ],
       "files": [
         "JainFirst/Pairwise/GraphEndpoint.lean",
@@ -5590,7 +5627,8 @@
       ],
       "partial": [],
       "todo": [
-        "Derive the square for each mixed stage from the weighted boundary identity."
+        "Attach the finite geometric index-two boundary, fixed round minimal-disc terms, collars and gluing to the selected stage count.",
+        "The full round triangle finite sums now vanish directly over characteristic-two rings. Finish the same coefficient-domain identity for the actual strip matrix, with multiplicativity at its broken ends."
       ],
       "paper": "s3",
       "paperLabel": "§3"
@@ -5600,13 +5638,19 @@
       "title": "Regularity of ordinary mixed strips",
       "group": "Ordinary strips and minimal discs",
       "status": "open",
-      "summary": "Construct regular data for these mixed pairs. On the two vertex tubes the local data are prescribed, so the variations must be supported outside them.",
+      "summary": "Construct ordinary all-index strip regularity and native quotient-chart coverage for the actual mixed stages, with fixed round boundary structures. At the vertex also preserve P/rho and the round end neighbourhoods; the locally round stationary nonlinear sections are already regular.",
       "needs": [
         "pair-supports",
-        "native-pair-regularity",
-        "frozen-unary",
-        "arc-regularity",
-        "constant-chord-regularity"
+        "generic-strip-data",
+        "strip-chart-coverage",
+        "strip-zero-recovery",
+        "spatial-sections",
+        "strip-fredholm",
+        "strip-translation",
+        "stationary-regularity",
+        "height-stationary-regularity",
+        "mixed-index",
+        "height-mixed-decay"
       ],
       "files": [
         "JainFirst/Pairwise/VertexCounts.lean",
@@ -5614,7 +5658,10 @@
       ],
       "done": [],
       "partial": [],
-      "todo": [],
+      "todo": [
+        "Attach actual nonlinear sections, Fredholm derivatives, nonzero translation directions and full native-topology slices for every counted isolated orbit.",
+        "Prove relative ordinary genericity with the fixed time-boundary structures and symmetric vertex conditions."
+      ],
       "paper": "s3",
       "paperLabel": "§3"
     },
@@ -5623,17 +5670,20 @@
       "title": "Regularity of continuation families",
       "group": "Ordinary strips and minimal discs",
       "status": "open",
-      "summary": "Choose transverse parameter-dependent strip data for continuation and its one-parameter homotopy, respecting the fixed local models.",
+      "summary": "Choose transverse continuation and one-parameter homotopy data with common nondegenerate ends and the required boundary and planar support conditions. Attach the actual parameter-dependent tail estimates as well as regularity.",
       "needs": [
         "mixed-regularity",
-        "polygon-regularity"
+        "strip-fredholm",
+        "spatial-sections"
       ],
       "files": [
         "JainFirst/Pairwise/GraphEndpoint.lean"
       ],
       "done": [],
       "partial": [],
-      "todo": [],
+      "todo": [
+        "Attach the matching ordinary-tail estimates to actual ContinuationStrip and inverse-homotopy families. The ordinary height-strip theorem alone does not provide this parameter-dependent attachment."
+      ],
       "paper": "s3",
       "paperLabel": "§3"
     },
@@ -5644,8 +5694,9 @@
       "status": "open",
       "summary": "At Maslov index two the marked disc and point constraint have complementary dimensions. The minimal area excludes a nonconstant splitting, so the regular point fibre is finite.",
       "needs": [
+        "minimal-disc-native-analysis",
         "evaluation-transversality",
-        "full-extraction",
+        "ordinary-low-dimensional-compactification",
         "bubble-energy"
       ],
       "files": [
@@ -5665,8 +5716,9 @@
       "summary": "For a path of regular endpoint data compactify the one-parameter point-constrained discs in one fixed relative class. Its two endpoint counts agree modulo two.",
       "needs": [
         "disc-point-fibre",
-        "continuation-regularity",
-        "collar-coverage"
+        "minimal-disc-native-analysis",
+        "evaluation-transversality",
+        "ordinary-low-dimensional-compactification"
       ],
       "files": [],
       "done": [],
@@ -5685,7 +5737,10 @@
         "continuation-regularity",
         "mixed-energy",
         "strip-gluing",
-        "capped-weights"
+        "capped-weights",
+        "ordinary-low-dimensional-compactification",
+        "cylindrical-window",
+        "cylindrical-continuation-energy"
       ],
       "files": [
         "JainFirst/Pairwise/EdgeReplacement.lean"
@@ -5959,7 +6014,8 @@
       "group": "Trine discs and local coefficients",
       "summary": "At the fixed product structure each Maslov-two disc has one simple diagonal collision, lies in a diagonal basis class and has nontrivial boundary in RP³.",
       "needs": [
-        "trine-maslov"
+        "coincidence-degree",
+        "trine-periods"
       ],
       "files": [
         "JainFirst/J0TriangleIntersections.lean",
@@ -6024,7 +6080,8 @@
       "summary": "For the incident roots λᵢ, the units bᵢ = λⱼ λₖ/λᵢ equal λⱼ + λₖ. Their sum is zero and the product bⱼ bₖ recovers qᵢ = λᵢ².",
       "needs": [
         "weights",
-        "trine-character"
+        "doubled-trine-character",
+        "trine-degrees-from-intersections"
       ],
       "files": [
         "JainFirst/ChosenSquareWeights.lean",
@@ -6210,12 +6267,39 @@
       "files": [
         "JainFirst/Pairwise/NativeGraphStrips.lean",
         "JainFirst/Pairwise/NativeCoefficientStrips.lean",
-        "JainFirst/Pairwise/CappedWeightCancellation.lean"
+        "JainFirst/Pairwise/CappedWeightCancellation.lean",
+        "JainFirst/Floer/StripClassConcatenation.lean",
+        "JainFirst/Pairwise/NativeGraphStripConcatenation.lean",
+        "JainFirst/Floer/SignedSquareCloseHomotopy.lean",
+        "JainFirst/Floer/SignedSquareEmbeddedRetracts.lean",
+        "JainFirst/Floer/StripBreakClock.lean",
+        "JainFirst/Floer/StripBreakCutControl.lean",
+        "JainFirst/Floer/StripBreakPhysicalCuts.lean",
+        "JainFirst/Floer/StripBreakClassConservation.lean",
+        "JainFirst/Floer/StripBreakCutClass.lean",
+        "JainFirst/Floer/StripBreakClassConservationAudit.lean",
+        "JainFirst/Pairwise/NativeGraphBreakWeights.lean",
+        "JainFirst/Pairwise/NativeGraphBreakWeightsAudit.lean",
+        "JainFirst/Pairwise/NativeGraphBreakRetracts.lean",
+        "JainFirst/Pairwise/NativeGraphBreakRetractsAudit.lean",
+        "JainFirst/Floer/HamiltonianBreakPhysicalFrame.lean",
+        "JainFirst/Floer/StripNeckConnectedConfinement.lean",
+        "JainFirst/Floer/HamiltonianBreakConfinement.lean",
+        "JainFirst/Floer/HamiltonianBreakPhysicalCuts.lean",
+        "JainFirst/Floer/HamiltonianBreakPhysicalCutsAudit.lean"
       ],
       "done": [
         "The actual cut, stationary-strip and cap-change identities are proved."
       ],
-      "partial": [],
+      "partial": [
+        "Continuous sewing of actual Hamiltonian strips along the entire common chord adds their integral labelled classes, without assuming the chord is constant.",
+        "The genuine integral labelled class of the continuous concatenation of two actual Hamiltonian strips is the sum of their classes, including nonconstant matched chords. The graph coefficient of that concatenation is the product of the two weights.",
+        "For compact embedded labels, uniform closeness of signed squares gives an actual label-preserving homotopy fixing the whole matched chords.",
+        "Growing translated windows with the stated physical neck controls give the exact eventual integral class sum. Supplying these controls for all designated compactified strata is separate.",
+        "For actual graph strips with the labelled retract witness and the stated metric cut controls, the integral edge exponents add and the unit monomial weight multiplies, also for arbitrary commutative monoids. The remaining analytic task is to extract those controls throughout the designated compactification.",
+        "The labelled retracts are constructed for the actual graph vertex support and literal intermediate stage in one ambient vector space. Actual stage unit monomials multiply under the stated two-level physical cut controls with no retraction or class-conservation hypothesis. The remaining analytic task is to extract those controls throughout the designated compactification.",
+        "Latest main derives the physical two-level cut controls from actual Hamiltonian inverse-flow slice-width estimates on connected necks and ordered growing body comparisons. It does not extract those analytic estimates from every compactified end or construct gluing."
+      ],
       "todo": [
         "Identify the ends of the chosen compactified moduli with the labelled cuts used in the count."
       ],
@@ -6366,25 +6450,27 @@
     },
     {
       "id": "trine-potential",
-      "title": "Zero potential of the mixed trine",
+      "title": "The actual round triangle potential is zero",
       "group": "Disc weights",
-      "status": "partial",
-      "summary": "Specialization restricts the three types at a generic datum. Cyclic symmetry equalizes their total counts and the circulation cancels their weighted sum.",
+      "status": "proved",
+      "summary": "The actual finite round count with the canonical doubled-degree character is zero at every boundary point over the original characteristic-two field when the three inverse units sum to zero. The same count cancels over a commutative characteristic-two ring for inverse unit circulation weights with sum-zero circulation.",
       "needs": [
-        "coincidence-degree",
-        "minimal-discs",
-        "trine-periods",
-        "trine-cyclic",
-        "fixed-trine-potential",
-        "trine-character-unique"
+        "round-disc-counts",
+        "doubled-trine-character",
+        "trine-degrees-from-intersections",
+        "trine-weight-cancellation"
       ],
       "files": [
-        "JainFirst/ProjectiveTrine.lean",
-        "JainFirst/TrineBoundaryHomology.lean",
-        "JainFirst/ChosenSquareWeights.lean",
-        "JainFirst/J0TriangleDiscCompactness.lean"
+        "JainFirst/Pairwise/TrineRoundPotential.lean",
+        "JainFirst/J0TriangleMarkedIsolation.lean",
+        "JainFirst/Pairwise/NativeTrineCharacter.lean",
+        "JainFirst/SquareTrineBackground.lean"
       ],
-      "done": [],
+      "done": [
+        "The doubled degrees of every actual diagonal class are −1 in its own coordinate and +1 in the other two.",
+        "The canonical native character evaluates as λⱼλₖ/λᵢ. Unconditional finite actual round fibres and physical rotations identify the three parity coefficients, so their weighted sum is zero under the reciprocal circulation relation ∑ᵢ λᵢ⁻¹=0.",
+        "The ring-valued theorem works on the same full actual fibre with inverse unit circulation weights and requires no algebraic closure, fraction field, generic marked point or disc-count invariance theorem."
+      ],
       "partial": [],
       "todo": [],
       "paper": "s5",
@@ -6392,16 +6478,16 @@
     },
     {
       "id": "torus-involution",
-      "title": "Cancellation in each winding-parity class",
+      "title": "Finite involution cancellation in characteristic two",
       "group": "Disc weights",
       "status": "proved",
-      "summary": "A weight-preserving free involution on finite support cancels each mark sector in characteristic two.",
+      "summary": "A weight-preserving fixed-point-free involution cancels a finite weighted sum in characteristic two. The current ordinary torus potential applies the unmarked theorem.",
       "needs": [],
       "files": [
         "JainFirst/Pairwise/TorusInvolutionCancellation.lean"
       ],
       "done": [
-        "The integer congruence μᵢ = 2wᵢ + 4dᵢ and total index two exclude a winding vector fixed by negation."
+        "The finite involution cancellation theorem is proved. Its optional invariant-mark generalization remains available in Lean."
       ],
       "partial": [],
       "todo": [],
@@ -6429,26 +6515,27 @@
     },
     {
       "id": "torus-potential",
-      "title": "Torus discs and conjugation",
+      "title": "The direct round hemisphere potential",
       "group": "Disc weights",
-      "status": "partial",
-      "summary": "Target antipodal composition and domain conjugation negate winding and preserve hemisphere weights.",
+      "status": "proved",
+      "summary": "At the round product structure the actual Maslov-two evaluation fibre consists of one disc for each coordinate and hemisphere. Equal weights on the two hemispheres cancel in characteristic two.",
       "needs": [
-        "torus-involution",
-        "torus-conjugation"
+        "round-disc-counts",
+        "torus-hemisphere-basis",
+        "hemisphere-weights",
+        "torus-character"
       ],
       "files": [
-        "JainFirst/EquatorDiscMaslov.lean",
-        "JainFirst/EquatorTorusWeights.lean",
-        "JainFirst/Pairwise/TorusInvolutionCancellation.lean"
+        "JainFirst/Floer/V4/Cards/PotentialTorusModuli.lean",
+        "JainFirst/Floer/V4/Cards/PotentialTorus.lean",
+        "JainFirst/EquatorTorusWeights.lean"
       ],
       "done": [
-        "The finite involution argument is proved, and existing equator modules provide disc and hemisphere calculations."
+        "The complete actual evaluation fibre is equivalent to the coordinate/hemisphere index set, with the prescribed integral class retained.",
+        "The existing product-potential calculation evaluates those weights and proves cancellation. No conjugation on arbitrary disc classes or varying-J count comparison is used."
       ],
       "partial": [],
-      "todo": [
-        "Construct the winding and involution adapters on relative classes and apply invariance of the actual minimal-disc counts."
-      ],
+      "todo": [],
       "paper": "s4",
       "paperLabel": "§4"
     },
@@ -6589,10 +6676,9 @@
       "title": "Endpoint reference changes",
       "group": "Disc weights",
       "status": "proved",
-      "summary": "With reference classes of the prescribed end boundary, changing the evaluation multiplies a strip weight by gₓgᵧ⁻¹. For the native pair the formula descends to translation classes.",
+      "summary": "The existing native field-valued endpoint gauge is proved from closed labelled-class agreement. The universal-domain vertex application must attach the common integral evaluation and its symmetry covariance; this adapter remains in strip-reversal and vertex-factor-swap-transport.",
       "needs": [
         "cap-algebra",
-        "cap-gauge",
         "path-character",
         "quotient-exponents"
       ],
@@ -6601,7 +6687,9 @@
         "JainFirst/Pairwise/NativeCoefficientModuli.lean"
       ],
       "done": [],
-      "partial": [],
+      "partial": [
+        "NativeCoefficientGauge is currently stated with [Field K]; the universal localization is a domain, not a field. Do not instantiate that theorem directly at R."
+      ],
       "todo": [],
       "paper": "s3",
       "paperLabel": "§3"
@@ -6946,8 +7034,7 @@
       "status": "proved",
       "summary": "Multiplication by the explicit positive gauge conjugates the completed ε tanh(εs) operator to the elementary crossing. At small nonnegative weights it is Fredholm, onto and of index one.",
       "needs": [
-        "balanced-hamiltonian",
-        "scalar-index"
+        "balanced-hamiltonian"
       ],
       "files": [
         "JainFirst/Pairwise/BalancedArcRegularity.lean",
@@ -7084,7 +7171,7 @@
       "title": "A global anti-invariant structure for the trine pair",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "The global compatible structure equals the prescribed models on a closed invariant neighbourhood containing both circles in its interior, and equals the round product outside the larger model region.",
+      "summary": "The constructed global compatible structure is rho-anti-invariant, equals the prescribed models around both clean circles and is round outside the larger region. Simultaneous P invariance with only four fixed end neighbourhoods is a separate remaining construction in varying-vertex-data.",
       "needs": [
         "native-antipodal-data",
         "invariant-cayley-cutoff",
@@ -7121,12 +7208,13 @@
       "title": "Reversal on chord and strip translation spaces",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "Reversal is a homeomorphism on the actual chord, parametrized-strip and nonstationary-strip spaces. Translation by a becomes translation by −a, giving a homeomorphism of the two end-reversed moduli spaces.",
+      "summary": "Native reversal is a homeomorphism of chord, strip and nonstationary-strip spaces, intertwines translation by a with translation by −a, and induces a homeomorphism of translation quotients. Its restriction gives a bijection of every isolated orbit, the exact StageCounts carrier.",
       "needs": [
         "native-reversal-equation"
       ],
       "files": [
-        "JainFirst/Native/StripReversalTopology.lean"
+        "JainFirst/Native/StripReversalTopology.lean",
+        "JainFirst/Native/StripReversalIsolated.lean"
       ],
       "done": [],
       "partial": [],
@@ -7262,15 +7350,15 @@
     },
     {
       "id": "balanced-reaction",
-      "title": "Dirichlet barrier with reaction",
+      "title": "The interval sine-reaction barrier for chords",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "The quadratic test function kills a decaying Dirichlet solution with drift and reaction κ sin b cos b when 0 ≤ κ ≤ 1.",
-      "needs": [
-        "scalar-barrier"
-      ],
+      "summary": "A continuous twice-differentiable solution of b-double-prime+kappa sin(b) cos(b)=0 on [0,1], with zero endpoint values and 0<=kappa<=1, vanishes. This is the one-dimensional input used by the native Hamiltonian chord ODE.",
+      "needs": [],
       "files": [
-        "JainFirst/Pairwise/BalancedStripApplication.lean"
+        "JainFirst/Pairwise/BalancedIntervalBarrier.lean",
+        "JainFirst/Pairwise/ScalarBarrierCalculus.lean",
+        "JainFirst/Pairwise/TrineLocalChordTangential.lean"
       ],
       "done": [],
       "partial": [],
@@ -7280,13 +7368,14 @@
     },
     {
       "id": "local-arcs",
-      "title": "Local reference strips for the index normalization",
+      "title": "Model reference strips for the index normalization",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "The explicit local arcs have actual regular index-one operators and computed energy. They serve as reference classes; the active vertex proof does not exhaust any nonstationary strip fibre by these arcs.",
+      "summary": "The explicit model-datum arcs have actual regular index-one derivatives and computed energy 2epsilon. They supply reference classes. They need not remain solutions for the final datum fixed only in four end neighbourhoods, and no full nonstationary strip fibre is exhausted.",
       "needs": [
         "four-global-arcs",
-        "arc-regularity"
+        "arc-regularity",
+        "balanced-arc-energy"
       ],
       "files": [
         "JainFirst/Pairwise/TrineArcRegularity.lean",
@@ -7296,7 +7385,9 @@
       "done": [
         "The actual local solutions, their energies and their regular index-one derivatives are proved."
       ],
-      "partial": [],
+      "partial": [
+        "Transfer of the reference-class index to the final interior datum remains in same-circle-relative-index/cross-indices."
+      ],
       "todo": [],
       "paper": "s5",
       "paperLabel": "§5"
@@ -7306,10 +7397,13 @@
       "title": "Indices and areas of cross strips",
       "group": "The four vertex generators",
       "status": "open",
-      "summary": "The explicit cross half-disc and its symplectic factor-swap image sew to an area-2π self-strip. Symplectic index naturality and the relative index-area formula force its index to be one.",
+      "summary": "Realize the cross half-disc, its zero-area Hamiltonian ribbon and the positive complementary P-image. Symplectic relative-index naturality and ordinary self-strip comparison give index one, independently of antipodal index preservation.",
       "needs": [
         "local-arcs",
-        "mixed-energy"
+        "constant-chord-regularity",
+        "same-circle-relative-index",
+        "block-area-maslov",
+        "other-clean-circle"
       ],
       "files": [
         "JainFirst/TrineSphereRestriction.lean"
@@ -7317,7 +7411,7 @@
       "done": [],
       "partial": [],
       "todo": [
-        "Realize the cross reference and its Hamiltonian ribbon, verify the complementary swapped half, and attach ordinary boundary-Maslov index naturality and the relative index formula."
+        "Attach the actual reference class/ribbon, positive swapped sewing and reference index under fixed end models. Do not use the already-desired ordinary affine formula or antipodal index preservation to normalize this reference."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -7518,15 +7612,16 @@
     },
     {
       "id": "vertex-zero",
-      "title": "Four-generator semilinear cancellation",
+      "title": "Conditional four-generator semilinear cancellation",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "After same-circle cancellation, the ordinary square gives two zero products. The coefficient involution relates the opposite factors up to units. Domain cancellation forces all four entries to vanish.",
+      "summary": "Over the actual universal domain, the already-zero same-circle shape, ordinary square and semilinear factor-swap diagonal gauge force all cross entries to vanish; exact finite specialization then gives zero over the target field. Geometric realization of the three premises is separate.",
       "needs": [
         "semilinear-vertex-cancellation",
         "universal-count-specialization"
       ],
       "files": [
+        "JainFirst/Pairwise/InvolutiveScalarCounts.lean",
         "JainFirst/Pairwise/SemilinearVertexCancellation.lean",
         "JainFirst/Pairwise/UniversalVertexCounts.lean"
       ],
@@ -7560,14 +7655,17 @@
       "title": "Geometric four-generator count",
       "group": "The four vertex generators",
       "status": "open",
-      "summary": "Construct the full ordinary four-generator count at a datum with both symmetries. Free antipodal reversal kills the same-circle entries over the universal domain; the factor-swap coefficient automorphism and ordinary square kill the cross entries. Specialize the same finite count to the graph coefficients.",
+      "summary": "Construct the full ordinary four-generator differential at one height datum with both symmetries and round boundary structures. Homogeneous-disc regularity permits the ordinary curved square directly at that datum. Attach the complete finite carriers and both universal coefficient gauges, then apply scalar and semilinear cancellation.",
       "needs": [
         "vertex-zero",
         "vertex-shape",
         "pair-square",
-        "nearby-regular-counts",
+        "varying-vertex-data",
         "reference-gauge",
-        "universal-trine-coefficients"
+        "universal-trine-coefficients",
+        "universal-count-specialization",
+        "vertex-factor-swap-transport",
+        "native-isolated-index-one"
       ],
       "files": [
         "JainFirst/Pairwise/InvolutiveScalarCounts.lean",
@@ -7579,24 +7677,23 @@
       "done": [],
       "partial": [],
       "todo": [
-        "Attach the actual regular finite carriers, ordinary curved square and the two labelled symmetry gauges."
+        "Construct/identify actual regular finite carriers and their full native isolated/index-one equivalence.",
+        "Prove the two actual labelled symmetry transports and universal endpoint gauges. Algebraic hshape, hSquare and hGauge remain inputs."
       ],
       "paper": "s5",
       "paperLabel": "§5"
     },
     {
       "id": "isolated-product",
-      "title": "One active factor in a product strip",
+      "title": "One active factor with its exact inactive openness predicate",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "With split data and isolated stationary strips, isolated nonstationary product strips have exactly one moving factor.",
-      "needs": [
-        "stationary-isolation"
-      ],
+      "summary": "For actual split data, every isolated nonstationary product orbit has one moving factor. Its exact indexing retains the openness of the fixed inactive stationary factors as a proposition depending on the active vertex and ends, not on the moving orbit. No global stationary-isolation premise is needed.",
+      "needs": [],
       "files": [
-        "JainFirst/Unconditional/PSS/NarySplitIsolated.lean",
-        "JainFirst/Unconditional/PSS/NarySplitCount.lean",
-        "JainFirst/Floer/V4/PairExistence/StationaryStripIsolation.lean"
+        "JainFirst/Unconditional/PSS/NaryInactiveIsolation.lean",
+        "JainFirst/Unconditional/PSS/NaryInactiveCount.lean",
+        "JainFirst/Unconditional/PSS/NarySplitIsolated.lean"
       ],
       "done": [
         "The native equivalence and weighted count formula require only the weight on an inserted factor to agree."
@@ -7611,25 +7708,26 @@
       "title": "Zero differential on the vertex product",
       "group": "The four vertex generators",
       "status": "conditional",
-      "summary": "For split data, finite unrestricted isolated fibres and vanishing complete local counts give zero for the canonical base matrix. The geometric comparison must account for the full count used in the witness.",
+      "summary": "For split regular data, index additivity and the nonzero translation vector give exactly one nonstationary factor in index one; other factors are stationary. Native insertion and its unit coefficient comparison transfer the zero vertex differential to the graph product.",
       "needs": [
         "split-strip-sum",
         "vertex-model",
         "factor-cap-insertion",
         "strip-end-order",
-        "native-stationary-isolation"
+        "native-isolated-index-one"
       ],
       "files": [
         "JainFirst/Pairwise/GraphNativeCount.lean",
         "JainFirst/Pairwise/GraphNativeInsertion.lean",
-        "JainFirst/Pairwise/GraphCountEndpoint.lean"
+        "JainFirst/Pairwise/GraphCountEndpoint.lean",
+        "JainFirst/Unconditional/PSS/NaryInactiveCount.lean"
       ],
       "done": [
         "The graph-to-local coefficient formula is proved on the actual split carriers."
       ],
       "partial": [],
       "todo": [
-        "Identify the complete regular vertex count with the unrestricted isolated fibres for this stage."
+        "Attach the full regular height counts to the existing native isolated-orbit product theorem and the graph-stage matrix."
       ],
       "paper": "s6",
       "paperLabel": "§6"
@@ -7726,15 +7824,16 @@
       "title": "The four perturbed chords",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "At all sufficiently small positive scales, every chord of the prescribed native trine datum is one of the maximum and minimum on either clean circle. The four displayed chords are distinct.",
+      "summary": "For each fixed prescribed datum with balanced Hamiltonian at scale one, all sufficiently small positive scales have exactly the four distinct constant native chords. No J agreement or J regularity premise is required. The existing proof uses confinement only for the zero-energy stationary strip of a chord; the threshold is quantified after that datum.",
       "needs": [
         "circle-tubes",
         "ambient-strip-data",
-        "four-global-arcs",
         "scaled-confinement",
-        "balanced-reaction"
+        "balanced-reaction",
+        "local-strip-lift"
       ],
       "files": [
+        "JainFirst/Pairwise/TrinePrescribedArcs.lean",
         "JainFirst/Pairwise/TrineSmallChords.lean",
         "JainFirst/Pairwise/TrineLocalChordNormal.lean",
         "JainFirst/Pairwise/TrineLocalChordTangential.lean"
@@ -7894,20 +7993,18 @@
     },
     {
       "id": "local-strip-lift",
-      "title": "Lift a model-contained strip with its boundary conditions",
+      "title": "Lift actual chord and strip maps through the angular charts",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "Lift the whole compactified strip to one angular branch and transport the Floer equation, both boundary planes and both chord ends. The lift keeps the full longitudinal parameter.",
+      "summary": "Actual compactified maps contained in a model component lift through the angular charts with their labelled boundary-plane conditions. The current chord proof uses this chart geometry for its zero-energy stationary carrier; no nonstationary-strip exhaustion or scalar classification is inferred.",
       "needs": [
         "circle-tubes",
-        "ambient-strip-data",
         "deck-descent"
       ],
       "files": [
         "JainFirst/Pairwise/TrineAmbientLift.lean",
         "JainFirst/Pairwise/TrinePairLift.lean",
-        "JainFirst/Pairwise/TrineLocalStripLift.lean",
-        "JainFirst/Pairwise/TrineLocalStripEquation.lean"
+        "JainFirst/Pairwise/TrineLocalChordNormal.lean"
       ],
       "done": [],
       "partial": [],
@@ -7947,8 +8044,7 @@
       "needs": [
         "ambient-strip-data",
         "balanced-tangent",
-        "circle-tubes",
-        "constant-inverse"
+        "circle-tubes"
       ],
       "files": [
         "JainFirst/Pairwise/TrineArcRegularity.lean",
@@ -7973,8 +8069,7 @@
       "status": "proved",
       "summary": "For 0 < ε and 2ε ≤ π, the actual native derivative at each of the four constant trine chords splits into tangent coefficient ±ε and two normal real/imaginary trace blocks with gaps π/2. It has a bounded inverse and Fredholm index zero at every weight 0 ≤ δ < ε. Fixed-local continuation data have the same actual nonlinear residual and derivative when their Hamiltonian vector field and J agree on the open tube.",
       "needs": [
-        "four-chords",
-        "constant-inverse"
+        "four-chords"
       ],
       "files": [
         "JainFirst/Pairwise/TrineConstantRegularity.lean",
@@ -8051,26 +8146,35 @@
       "title": "Reversal of full finite strip fibres and their weights",
       "group": "The four vertex generators",
       "status": "partial",
-      "summary": "At the symmetric datum the actual reversal preserves energy; the affine endpoint formula gives index preservation. The two sign changes preserve closed integer degree characters, so weights transform by one unit depending only on the ordered endpoints.",
+      "summary": "For the selected anti-invariant height datum, reversal transports the complete isolated native carrier and negates the target-transformed integral labelled class. Regular quotient charts identify this carrier with rigid strips; separate weighted operator conjugacy is unnecessary. The universal coefficient covariance and endpoint unit remain to be attached.",
       "needs": [
         "reference-gauge",
+        "labelled-evaluation",
         "trine-antipodal",
+        "torus-character",
         "varying-vertex-data",
-        "native-trine-reversal",
-        "native-reversal-index-energy",
-        "ordinary-vertex-affine-energy"
+        "round-height-data",
+        "native-klein-freeness",
+        "universal-trine-coefficients",
+        "native-reversal-quotient",
+        "native-isolated-index-one"
       ],
       "files": [
-        "JainFirst/Pairwise/TrineReversalFreeness.lean",
-        "JainFirst/Native/StripReversalIndexEnergy.lean",
+        "JainFirst/Floer/SignedSquareReflection.lean",
+        "JainFirst/Native/StripReversalIsolated.lean",
+        "JainFirst/Native/StripReversalClass.lean",
+        "JainFirst/Pairwise/TrineHeightIsolatedSymmetries.lean",
+        "JainFirst/Pairwise/TrineHeightIsolatedSymmetriesAudit.lean",
         "JainFirst/Pairwise/NativeCoefficientGauge.lean"
       ],
       "done": [
-        "Actual same-datum reversal and its energy-preserving quotient map are constructed; the conditional index-fibre homeomorphism is proved."
+        "Native reversal and geometric freeness for the prescribed height data are constructed.",
+        "The full isolated carrier bijection and literal identity [rρu]=−ρ_*[u] are proved, including nonconstant end chords, translation quotients and isolated representatives."
       ],
       "partial": [],
       "todo": [
-        "Attach the integer labelled-class action and endpoint scalar transport to the actual finite index-one fibres."
+        "Attach integral degree-character covariance and a universal-domain endpoint unit to the complete finite carrier.",
+        "Use common integral evaluation and closed-class comparison over the universal coefficient ring; the field-valued gauge alone does not give this adapter."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -8117,7 +8221,7 @@
       "title": "Dense points without a free-reversal partner",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "A global matching translate for a free reversal would produce a fixed point at its midpoint. Under the two-map hypotheses, points with no partner are dense. The two-map analytic hypotheses still need attachment to native manifold solutions for relative symmetric genericity.",
+      "summary": "The existing Euclidean two-solution separation theorem is an ingredient. Native manifold hypotheses, simultaneous separation from three companions, exclusion of their asymptotic ends and transport back from the Hamiltonian-untwisted picture remain in varying-vertex-data.",
       "needs": [
         "two-strip-translation"
       ],
@@ -8135,7 +8239,7 @@
       "title": "A time interval and two disjoint perturbation neighbourhoods",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "Retaining time makes the image of the compactified strip compact. At a point avoiding all finite antipodal partners and both limiting chord values, choose an interval and disjoint neighbourhoods U and ρU outside the prescribed set, with the second neighbourhood disjoint from the strip on that interval. This established construction is retained as historical or reusable progress; invariant regularity is not used by revision 30.",
+      "summary": "Existing compact/time-support separation constructs paired perturbation neighbourhoods under its supplied separation hypotheses. The constrained vertex construction must attach the native simultaneous four-companion hypotheses before the four-term symmetrization gives universal regularity.",
       "needs": [
         "free-reversal-points"
       ],
@@ -8173,7 +8277,7 @@
       "summary": "For split vertex data the global graph chords are the tuples of local chords. Finite, nonempty local chord types yield a finite, nonempty global type, and at small scales the four trine chords supply the factors.",
       "needs": [
         "pair-supports",
-        "four-chords",
+        "height-chords",
         "local-factor-presentation"
       ],
       "files": [
@@ -8192,10 +8296,9 @@
       "title": "Transport the local model to a three-dart factor",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "The native tuple and three-dart presentations identify their data, chords, strip maps and energies. The translation-quotient homeomorphism preserves isolated orbits and their energy windows.",
+      "summary": "For arbitrary actual tuple data, coordinate regrouping identifies data, chords, strip maps, energies, translation quotients and isolated fibres with the three-dart presentation. No local arc classification or stationary-isolation premise is used.",
       "needs": [
-        "ambient-strip-data",
-        "four-global-arcs"
+        "pair-supports"
       ],
       "files": [
         "JainFirst/Pairwise/TrineProductReindex.lean",
@@ -8236,12 +8339,11 @@
       "title": "Identify the n-ary insertion with the assembled square",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "The native n-ary insertion with stationary inactive factors agrees pointwise on the compactified square with the graph assembly of the local representatives. Consequently their labelled strip weights agree.",
+      "summary": "Actual n-ary insertion with stationary inactive representatives agrees pointwise on the compactified square with graph assembly. This map and labelled-weight comparison has no global stationary-isolation premise.",
       "needs": [
         "assembled-strip-square",
         "split-chords",
-        "local-factor-presentation",
-        "isolated-product"
+        "local-factor-presentation"
       ],
       "files": [
         "JainFirst/Pairwise/GraphNativeInsertion.lean",
@@ -8333,15 +8435,16 @@
     },
     {
       "id": "split-strip-sum",
-      "title": "Weighted sum over the moving vertex",
+      "title": "Unrestricted product sums without global stationary isolation",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "sum_isolatedStrip_eq_splitCoeff computes the finite weighted coefficient from the isolated-strip equivalence and the weights on the inserted representatives.",
+      "summary": "The exact inactive-openness indexing gives finite full product fibres from finite local isolated fibres. Each active vertex contributes either its whole local fibre or nothing, so zero full local inserted sums imply a zero full product sum.",
       "needs": [
         "isolated-product"
       ],
       "files": [
-        "JainFirst/Unconditional/PSS/NarySplitCount.lean"
+        "JainFirst/Unconditional/PSS/NaryInactiveCount.lean",
+        "JainFirst/Pairwise/GraphNativeCount.lean"
       ],
       "done": [],
       "partial": [],
@@ -8396,12 +8499,13 @@
       "title": "The four remaining cross-circle coefficients",
       "group": "The four vertex generators",
       "status": "open",
-      "summary": "Reference index parity leaves opposite-degree entries. Antipodal reversal and the domain scalar lemma cancel all same-circle entries in both directions. Only the two minimum-to-minimum and two maximum-to-maximum cross entries remain.",
+      "summary": "Oriented intersection parity restricts index-one entries to opposite-degree generators. Free antipodal reversal cancels every same-circle coefficient over the universal domain. Only the four cross-circle entries remain.",
       "needs": [
-        "cross-indices",
+        "height-orientation-grading",
         "strip-reversal",
         "involutive-scalar-counts",
-        "universal-trine-coefficients"
+        "universal-trine-coefficients",
+        "native-isolated-index-one"
       ],
       "files": [
         "JainFirst/Pairwise/InvolutiveScalarCounts.lean",
@@ -8410,7 +8514,7 @@
       "done": [],
       "partial": [],
       "todo": [
-        "Attach the ordinary degree pattern and actual free finite fibre involutions."
+        "Attach the orientation parity and actual complete finite index-one involutions."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -8927,16 +9031,31 @@
       "id": "sphere-isotopy",
       "title": "Hamiltonian identification of the sphere end",
       "group": "Replacing one edge",
-      "status": "partial",
+      "status": "proved",
       "summary": "Lift the height shear with the two cutoffs and follow it by the opposite rotations of the sphere factors. Identify the resulting lifted arc with the smoothed sphere.",
       "needs": [
         "trace",
         "edge-shear"
       ],
       "files": [
-        "JainFirst/Pairwise/EdgeShear.lean"
+        "JainFirst/Pairwise/EdgeShear.lean",
+        "JainFirst/Pairwise/EdgeShearMonotone.lean",
+        "JainFirst/Pairwise/SphereEndHeightShear.lean",
+        "JainFirst/Pairwise/SphereEndLongitudeGraph.lean",
+        "JainFirst/Pairwise/SphereEndShearHamiltonian.lean",
+        "JainFirst/Pairwise/SphereEndShearVectorField.lean",
+        "JainFirst/Pairwise/SphereEndRotationHamiltonian.lean",
+        "JainFirst/Pairwise/SphereEndShearConfinement.lean",
+        "JainFirst/Pairwise/SphereEndShearStationary.lean",
+        "JainFirst/Pairwise/SphereEndHamiltonianFlows.lean",
+        "JainFirst/Pairwise/SphereEndHamiltonianTrajectories.lean",
+        "JainFirst/Pairwise/SphereEndHamiltonianIdentification.lean",
+        "JainFirst/Pairwise/SphereEndHamiltonianIdentificationAudit.lean"
       ],
-      "done": [],
+      "done": [
+        "The smooth cutoff shear and opposite-rotation Hamiltonians have actual complete native flows. On the explicit moving arc their trajectories satisfy the Hamiltonian differential equations and stay in the cutoff region; the vertical tails and the necessary polar points are stationary.",
+        "The two time-one images are the same completed sheared graph. Composing the time-one opposite rotations with the inverse time-one cutoff shear takes the literal antidiagonal onto the actual smoothed surgery sphere, including the caps and both poles. The exact image theorem is nativeSphereEndHamiltonianIdentification."
+      ],
       "partial": [],
       "todo": [],
       "paper": "s4",
@@ -8946,21 +9065,27 @@
       "id": "trace-character",
       "title": "Restrictions of the trace character",
       "group": "Replacing one edge",
-      "status": "open",
-      "summary": "The character λ raised to half the Maslov index has the prescribed weights on the torus and on both sphere ends.",
+      "status": "partial",
+      "summary": "The geometric half-Maslov character defines unit coefficients on the entire relative group. Its full incoming torus restriction, hemisphere weights and ambient factor-sphere weights are explicit. Both geometric sphere-end restrictions and outgoing Hamiltonian transport remain to be attached.",
       "needs": [
         "trace-maslov",
         "edge-disc-character",
+        "hemisphere-weights",
         "sphere-isotopy"
       ],
       "files": [
+        "JainFirst/Pairwise/NativeCylindricalTraceCharacters.lean",
+        "JainFirst/Pairwise/NativeCylindricalTraceMonotonicity.lean",
         "JainFirst/Pairwise/RelativeCoefficientTransfer.lean",
-        "JainFirst/Pairwise/NativeSurgeryRelativeHomology.lean"
+        "JainFirst/Pairwise/EdgeShear.lean"
       ],
-      "done": [],
+      "done": [
+        "Latest main constructs the genuine integer half-Maslov homomorphism.",
+        "The actual unit-valued monoid homomorphism λ^(μ/2), its whole-group incoming torus restriction, four hemisphere values λ and factor-sphere values λ² are proved."
+      ],
       "partial": [],
       "todo": [
-        "Implement the collar homotopies, Maslov and area comparison and restrictions of the product character."
+        "Identify the restrictions on both actual sphere ends with the prescribed sphere weights, including the native outgoing-sphere Hamiltonian transport."
       ],
       "paper": "s4",
       "paperLabel": "§4"
@@ -9071,16 +9196,39 @@
       "id": "transverse-test-image",
       "title": "Choose one simultaneous transverse Hamiltonian image",
       "group": "Replacing one edge",
-      "status": "open",
+      "status": "partial",
       "summary": "Move the lower Lagrangian once to an image P′ transverse to all three ends. Transport the finite strip carriers between the graph complexes and these intersection complexes.",
       "needs": [
         "image-background",
         "pair-supports"
       ],
-      "files": [],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageGenerators.lean",
+        "JainFirst/Pairwise/EndpointNullParameters.lean",
+        "JainFirst/Pairwise/SimultaneousHamiltonianImage.lean",
+        "JainFirst/Pairwise/HamiltonianImageStripData.lean",
+        "JainFirst/Pairwise/HamiltonianImageStripDataAudit.lean",
+        "JainFirst/Pairwise/HamiltonianCoefficientGauge.lean",
+        "JainFirst/Pairwise/SignedSquareEndpointGauge.lean",
+        "JainFirst/Pairwise/SignedSquareEndpointGaugeAudit.lean",
+        "JainFirst/Pairwise/HamiltonianImageStripMaps.lean",
+        "JainFirst/Pairwise/HamiltonianImageStripCarriers.lean",
+        "JainFirst/Pairwise/HamiltonianImageStripCarriersAudit.lean",
+        "JainFirst/Pairwise/ClockedSquareCoefficientGauge.lean",
+        "JainFirst/Pairwise/ClockedSquareCoefficientGaugeAudit.lean",
+        "JainFirst/Pairwise/HamiltonianImageStripWeights.lean",
+        "JainFirst/Pairwise/HamiltonianImageStripWeightsAudit.lean"
+      ],
       "done": [],
-      "partial": [],
-      "todo": [],
+      "partial": [
+        "One actual height Hamiltonian makes the lower image transverse to a countable family of compact upper branes and gives finite native chord sets simultaneously.",
+        "For that fixed Hamiltonian the final-time frame gives smooth compatible zero-Hamiltonian data, the actual chord equivalence, and invertible energy-preserving maps of native strips, their translation quotients and their complete isolated carriers.",
+        "The actual transported brane characters and original evaluations differ by one generator endpoint gauge on every native strip; the naturality and carrier comparison are proved internally.",
+        "Continuation between independently selected graph-stage and common-image data remains separate from this same-Hamiltonian frame change."
+      ],
+      "todo": [
+        "Instantiate the proved simultaneous transverse-image and actual final-frame carrier/weight transports on the three actual cylindrical end embeddings. Construct continuation between independently chosen graph-stage data and the common-image data, then attach the weighted cylindrical comparison."
+      ],
       "paper": "s31",
       "paperLabel": "§3.1"
     },
@@ -9184,6 +9332,7 @@
         "end-blocks",
         "cross-block-equation",
         "continuation-homotopies",
+        "sphere-isotopy",
         "pair-square"
       ],
       "files": [
@@ -9618,25 +9767,29 @@
       "id": "trace-maslov",
       "title": "Maslov index and area of the trace",
       "group": "Replacing one edge",
-      "status": "partial",
-      "summary": "The actual incoming relative-H₂ surjection and the geometric area integration character are now attached. Identify the geometric Maslov character and its incoming hemisphere/sphere values to obtain the area–Maslov identity and even Maslov index on the complete trace.",
+      "status": "proved",
+      "summary": "The actual tangent-determinant Maslov character has value two on all four incoming hemispheres. The actual incoming relative-homology surjection gives ω=πμ on the complete cylindrical trace, image μ=2ℤ, and an actual smooth disc realizing the minimum two.",
       "needs": [
+        "actual-trace-maslov-character",
         "actual-trace-relative-h2",
-        "actual-trace-integration-area",
+        "actual-trace-incoming-area",
+        "torus-hemisphere-phase",
         "hemisphere-weights"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeCylindricalTraceRelativeHomology.lean",
-        "JainFirst/Pairwise/NativeCylindricalTraceArea.lean",
-        "JainFirst/Pairwise/RelativeCoefficientTransfer.lean"
+        "JainFirst/Pairwise/NativeCylindricalTraceHemisphereMaslov.lean",
+        "JainFirst/Pairwise/NativeCylindricalTraceMonotonicity.lean",
+        "JainFirst/Pairwise/NativeCylindricalTraceIncomingTangents.lean",
+        "JainFirst/Pairwise/NativeCylindricalTraceIncomingArea.lean",
+        "JainFirst/Pairwise/NativeCylindricalTraceMaslovAudit.lean"
       ],
       "done": [
-        "The literal relative-H₂ surjection and geometric integration naturality are proved."
+        "Latest main computes the actual incoming differential in extending hemisphere frames; its squared determinant has geometric Maslov value two on each coordinate hemisphere.",
+        "The complete native relative area equals π times the geometric Maslov character. The image is exactly 2ℤ, with no supplied character or normalization premise.",
+        "An additive integer half-Maslov character and an actual smooth Maslov-two trace-boundary disc are constructed. The latter is not asserted holomorphic for arbitrary later Floer data."
       ],
       "partial": [],
-      "todo": [
-        "Construct the determinant-Maslov character on the actual trace atlas and verify its incoming restriction and the required incoming geometric generator values."
-      ],
+      "todo": [],
       "paper": "s4",
       "paperLabel": "§4"
     },
@@ -9690,6 +9843,7 @@
       "summary": "A Maslov-two bubble would leave an index-zero strip between different end fibres. It cannot be constant and translation rules out a regular nonconstant one.",
       "needs": [
         "end-blocks",
+        "trace-maslov",
         "mixed-index",
         "mixed-regularity"
       ],
@@ -9812,7 +9966,8 @@
       "status": "proved",
       "summary": "The finite-rectangle energy identity, end limits and compact-family curvature allowance give the continuation energy bound when the geometric area limit is supplied. At zero Hamiltonian the native energy equals the signed area.",
       "needs": [
-        "end-energy-identity"
+        "full-window-area",
+        "native-class-area"
       ],
       "files": [
         "JainFirst/Floer/ContinuationEnergy.lean",
@@ -9913,11 +10068,13 @@
       "needs": [
         "weights",
         "canonical-stage-count",
+        "pair-square",
         "split-chords",
         "product-model",
-        "filtered-graph-matrix",
         "cylindrical-comparison",
-        "intersection"
+        "intersection",
+        "native-isolated-index-one",
+        "ordinary-stage-data"
       ],
       "files": [
         "JainFirst/Pairwise/GraphCountEndpoint.lean",
@@ -9930,7 +10087,8 @@
       ],
       "partial": [],
       "todo": [
-        "Realize all six fields on a common family of full geometric counts."
+        "Realize all six CountWitness fields using one common family of actual full geometric stage matrices; a filtered base matrix is not baseZero.",
+        "Identify native isolated carriers with the ordinary finite index-one counts and retain full pair regularity/index hypotheses."
       ],
       "paper": "s6",
       "paperLabel": "§6"
@@ -10270,7 +10428,7 @@
       ],
       "partial": [],
       "todo": [
-        "This auxiliary result does not yet identify a native manifold Hessian, a weighted asymptotic operator or a transported Fredholm index."
+        "The native Hessian, Hamiltonian linearization, actual flow derivative and tangent-space nondegeneracy are proved in the endpoint modules. Uniform weighted spectral gaps and arbitrary-strip Fredholm-Maslov transport remain separate."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -10389,12 +10547,13 @@
       "title": "Relative H₂ of the complete trace from its torus end",
       "group": "Replacing one edge",
       "status": "proved",
-      "summary": "For 0<R<1/8 and q>5R, the actual incoming torus pair map induces a surjection on integral relative H₂ into the complete native cylindrical trace. Relative characters are determined by their incoming restrictions.",
+      "summary": "For 0<R<1/8 and q>5R, the literal incoming torus embedding defines an identity-ambient pair map whose integral relative H₂ map onto the complete cylindrical trace pair is surjective. Additive characters on that exact pair, once defined, are determined by their incoming restrictions.",
       "needs": [
         "actual-trace-open-cover-h1"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeCylindricalTraceRelativeHomology.lean"
+        "JainFirst/Pairwise/NativeCylindricalTraceRelativeHomology.lean",
+        "JainFirst/Pairwise/RelativeHomologySurjection.lean"
       ],
       "done": [
         "The actual incoming embedding, both ambient pairs, their pair morphism and the exact-sequence instantiation are constructed."
@@ -10536,7 +10695,7 @@
       "title": "Attach the ordinary affine endpoint energy formula",
       "group": "The four vertex generators",
       "status": "partial",
-      "summary": "Attach E=π ind+a(target)−a(source) to actual ordinary strips for one fixed small Hamiltonian. The local arcs and the symplectically doubled cross reference fix the endpoint actions; no nonstationary low-energy exhaustion is used.",
+      "summary": "Attach E=pi*ind+a(target)-a(source) to arbitrary actual ordinary strips with fixed balanced Hamiltonian and four prescribed end models. The actual endpoint flow/nondegeneracy is proved, while weighted Fredholm-Maslov transport and the cross reference remain separate.",
       "needs": [
         "same-circle-relative-index",
         "native-trine-closed-area-periods",
@@ -10552,7 +10711,7 @@
       ],
       "partial": [],
       "todo": [
-        "Complete the arbitrary-strip relative Fredholm–Maslov attachment and the cross reference normalization."
+        "Specialize/transport the actual ordinary Fredholm-Maslov comparison and reference-class indices to the chosen balanced counting datum."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -10662,7 +10821,9 @@
       ],
       "files": [
         "JainFirst/Pairwise/PlaneHandleExteriorTopology.lean",
-        "JainFirst/Pairwise/PlaneHandleOverlapProducts.lean"
+        "JainFirst/Pairwise/PlaneHandleOverlapProducts.lean",
+        "JainFirst/Pairwise/PlaneHandleHeightBand.lean",
+        "JainFirst/Pairwise/SpherePolarBandTopology.lean"
       ],
       "done": [
         "All exterior pieces are contractible. The whole disconnected equatorial overlap admits the literal fixed-planar-coordinate section homotopy equivalence."
@@ -10674,7 +10835,7 @@
     },
     {
       "id": "actual-incoming-nonpolar-homology",
-      "title": "Incoming torus homology of the actual nonpolar lift",
+      "title": "Incoming torus homology of the actual equatorial subregion V₀",
       "group": "Replacing one edge",
       "status": "proved",
       "summary": "For 0<R<1/8 and q>5R, the literal incoming circle induces an integral homology isomorphism in every degree onto U∪Eτ. The actual incoming torus has the same property onto the ambient image of (U∪Eτ)×Circle under traceLift.",
@@ -10802,7 +10963,7 @@
       ],
       "partial": [],
       "todo": [
-        "The actual flow derivative and tangent-space nondegeneracy are now proved in native-trine-endpoint-flow. Uniform weighted gaps and arbitrary-strip index transport remain separate."
+        "The native Hamiltonian linearization, actual flow derivative, correct sign and tangent nondegeneracy are now proved in native-trine-endpoint-flow. Uniform weighted gaps and arbitrary-strip index transport remain separate."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -10882,7 +11043,7 @@
       "title": "Universal coefficient domain and its factor-swap involution",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "The literal localization F₂[X,Y,1/(XY(X+Y))] is a domain of characteristic two. Its three distinguished units sum to zero. The actual ring involution fixes X and exchanges Y with X+Y; specialization exists and is unique for any three units summing to zero.",
+      "summary": "The literal localization F2[X,Y,1/(XY(X+Y))] is a characteristic-two domain. Its three distinguished units sum to zero. The actual involution fixes X and swaps Y,X+Y. Specialization exists uniquely for any three units summing to zero in a commutative characteristic-two ring; nonzero elements suffice only in a field.",
       "needs": [],
       "files": [
         "JainFirst/Pairwise/UniversalTrineCoefficients.lean"
@@ -10900,7 +11061,7 @@
       "title": "Free involution counts with an endpoint scalar",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "For a finite free involution, nonzero weights transforming by one scalar force that scalar to square to one. In a characteristic-two domain it is one, and the complete weighted count vanishes, including the empty fibre case.",
+      "summary": "For a supplied finite free involution and nonzero weights transforming by one fixed scalar, a nonempty fibre forces the scalar to square to one. In a characteristic-two domain it is one, so the weighted count vanishes; an empty fibre already has zero count.",
       "needs": [],
       "files": [
         "JainFirst/Pairwise/InvolutiveScalarCounts.lean"
@@ -10933,10 +11094,10 @@
     },
     {
       "id": "universal-count-specialization",
-      "title": "Specialization on the same finite vertex strip carrier",
+      "title": "Specialization of the supplied finite vertex count",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "Integer unit-monomial weights on the supplied complete finite carrier define a universal matrix. Specialization gives the repository count term by term. Universal square zero, shape and semilinear gauge imply that original count is zero.",
+      "summary": "Integer unit-monomial weights on the supplied finite VertexStrips carrier define a universal matrix. Specialization gives the same carrier/exponent count exactly. Universal shape, square and semilinear gauge imply its vanishing. The carrier is abstract until geometrically instantiated; its unused mark field is irrelevant.",
       "needs": [
         "universal-trine-coefficients",
         "semilinear-vertex-cancellation"
@@ -10949,7 +11110,7 @@
       ],
       "partial": [],
       "todo": [
-        "The geometric finite carrier, shape, ordinary square and semilinear gauge remain explicit inputs."
+        "Supply the complete geometric finite carrier and actual integer exponents, zero-same-circle shape, universal square and semilinear diagonal gauge."
       ],
       "paper": "s5",
       "paperLabel": "§5"
@@ -10982,9 +11143,9 @@
       "title": "The two native symmetries give distinct strip translation classes",
       "group": "The four vertex generators",
       "status": "proved",
-      "summary": "The native factor permutation commutes with the antipode and has no fixed point on the trine. The antipode and its composite with the permutation have no ambient fixed point. The three companion strip maps cannot be translates of the original.",
+      "summary": "Actual P and rho commute; P has no trine fixed point, rho and P-rho have no ambient fixed point. The companion maps are not translates. These are native map/boundary facts; covariance as solutions and simultaneous separating-point genericity remain separate.",
       "needs": [
-        "native-reversal-freeness"
+        "round-antipodal-structure"
       ],
       "files": [
         "JainFirst/Pairwise/TrineKleinFreeness.lean"
@@ -11023,7 +11184,7 @@
       "title": "Actual integration character on the complete cylindrical trace",
       "group": "Replacing one edge",
       "status": "proved",
-      "summary": "The actual ambient symplectic form defines a relative homology pairing for the constructed Lagrangian trace. Every smooth disc with boundary on the trace has an incoming relative class with the same integrated area.",
+      "summary": "The literal native closed symplectic form defines the geometric area pairing on the accepted complete cylindrical trace pair. Its restriction is the same form's integration pairing on the actual incoming torus pair. Every actual smooth trace-boundary disc class has an incoming integral relative H₂ preimage with exactly equal integrated area; no incoming disc or relative π₂ surjection is constructed.",
       "needs": [
         "trace",
         "actual-trace-relative-h2"
@@ -11035,9 +11196,7 @@
         "Smoothness, closedness, the literal incoming pair map and naturality of the geometric integration pairing are attached."
       ],
       "partial": [],
-      "todo": [
-        "The geometric Maslov character and its incoming restriction are still needed to conclude monotonicity."
-      ],
+      "todo": [],
       "paper": "s4",
       "paperLabel": "§4"
     },
@@ -11045,7 +11204,7 @@
       "id": "ordinary-stage-data",
       "title": "Select the actual ordinary stage and edge endpoint data",
       "status": "open",
-      "summary": "Select the actual finite stage data and edge endpoints for the SAME CountWitness: finite nondegenerate native chord sets, genuine regular coverage of every isolated native orbit, legitimate common weighted charts, prescribed four endpoint models for one fixed-small-H symmetric vertex datum, and final empty-intersection implies zero-Hamiltonian convention. No coherent all-arity family or shrinking symmetric-data sequence is requested.",
+      "summary": "Select the actual graph stage and cylindrical end data while fixing the round boundary structures on all products of triangle, torus and antidiagonal factors, and transporting them on Hamiltonian images.",
       "needs": [
         "pairs",
         "finite-generators",
@@ -11064,14 +11223,14 @@
       "done": [],
       "partial": [],
       "todo": [
-        "Select the actual finite stage data and edge endpoints for the SAME CountWitness: finite nondegenerate native chord sets, genuine regular coverage of every isolated native orbit, legitimate common weighted charts, prescribed four endpoint models for one fixed-small-H symmetric vertex datum, and final empty-intersection implies zero-Hamiltonian convention. No coherent all-arity family or shrinking symmetric-data sequence is requested."
+        "Construct the actual all-index regular strip choices with these fixed time-boundary values and their required end conditions. The disc-count invariance construction has been removed."
       ],
       "scopeNote": "Supporting interfaces/partial results only; the new stated obligation is OPEN, not proved by these references."
     },
     {
       "id": "minimal-disc-native-analysis",
       "title": "Native minimal-disc Fredholm and regular auxiliary data",
-      "status": "open",
+      "status": "partial",
       "summary": "Realize actual simple Maslov-two discs/marked discs, their Banach charts and Fredholm dimension n+mu, quotient/mark dimensions and localized ordinary fully regular auxiliary choices outside the frozen exact endpoint neighborhoods. Nearby auxiliary time-boundary J may vary; no P/rho-equivariant disc regularity is requested. Evaluation transversality remains separate.",
       "needs": [
         "disc-index",
@@ -11082,13 +11241,23 @@
       "files": [
         "JainFirst/DiscRiemannRoch.lean",
         "JainFirst/HolomorphicDiscEnergyGap.lean",
-        "JainFirst/J0TriangleMarkedIsolation.lean"
+        "JainFirst/J0TriangleMarkedIsolation.lean",
+        "JainFirst/Floer/MinimalDiscSourceGeometry.lean",
+        "JainFirst/Floer/MinimalDiscSourceGeometryAudit.lean",
+        "JainFirst/Floer/MinimalDiscAutomorphismDirections.lean",
+        "JainFirst/Floer/MinimalDiscAutomorphismDirectionsAudit.lean",
+        "JainFirst/Floer/MinimalDiscLocalizedVariation.lean",
+        "JainFirst/Floer/MinimalDiscLocalizedVariationAudit.lean"
       ],
       "paper": "s3",
       "paperLabel": "§3",
       "group": "Ordinary strips and minimal discs",
       "done": [],
-      "partial": [],
+      "partial": [
+        "An actual simple native disc has trivial source-automorphism stabilizer. If its image leaves a closed frozen region, there is an injective interior point outside that region, with a preimage-neighbourhood control suitable for localized variations. Simplicity of all relevant discs and native Fredholm charts are separate.",
+        "The explicit rotation and two Möbius parameter directions, differentiated after composition with the actual native disc, are linearly independent under simplicity. The complete automorphism action realization and Fredholm quotient charts are separate.",
+        "An actual compactly supported compatible target variation gives a positive pairing with any continuous covector nonzero at an injective interior point in the free region. Annihilation against all such variations forces it to vanish on that region. The native Fredholm chart and the global regularity theorem remain separate."
+      ],
       "todo": [
         "Realize actual simple Maslov-two discs/marked discs, their Banach charts and Fredholm dimension n+mu, quotient/mark dimensions and localized ordinary fully regular auxiliary choices outside the frozen exact endpoint neighborhoods. Nearby auxiliary time-boundary J may vary; no P/rho-equivariant disc regularity is requested. Evaluation transversality remains separate."
       ],
@@ -11098,17 +11267,17 @@
       "id": "ordinary-index-two-bubble-control",
       "title": "Actual low-dimensional ordinary and edge bubble controls",
       "status": "open",
-      "summary": "For actual regular stage, nearby-J and edge families prove actual Maslov/Chern/area bounds and index-removal exclusions: sphere bubbling is excluded in the required dimensions; ordinary index-two boundary bubbles are a single Maslov-two disc on a stationary diagonal strip; at the fixed-H R34 vertex all index-one energies are delta, pi or 2pi-delta strictly below 2pi; edge chain-map/homotopy bubbles leave negative expected dimension. Retain the actual proper-stage and trace/cobordism Maslov/monotonicity attachments. Fixed-datum trine boundary first-component exclusions alone do not prove this.",
+      "summary": "Attach actual index loss to bubbles. Fixed round structures handle minimal disc bubbles on constant compact-stage strips. Cross-block cylindrical bubbles have impossible index-zero nonstationary principals; continuation/homotopy bubbles have negative-dimensional principals. No trace disc potential or general disc-count invariance is required.",
       "needs": [
         "bubble-energy",
         "mixed-index",
         "index-additivity",
         "disc-index",
-        "evaluation-transversality",
-        "minimal-disc-native-analysis",
+        "round-minimal-disc-charts",
         "trine-periods",
         "edge-disc-character",
-        "block-area-maslov"
+        "block-area-maslov",
+        "trace-maslov"
       ],
       "files": [
         "JainFirst/HamiltonianFirstBubble.lean",
@@ -11123,7 +11292,7 @@
       "done": [],
       "partial": [],
       "todo": [
-        "For actual regular stage, nearby-J and edge families prove actual Maslov/Chern/area bounds and index-removal exclusions: sphere bubbling is excluded in the required dimensions; ordinary index-two boundary bubbles are a single Maslov-two disc on a stationary diagonal strip; at the fixed-H R34 vertex all index-one energies are delta, pi or 2pi-delta strictly below 2pi; edge chain-map/homotopy bubbles leave negative expected dimension. Retain the actual proper-stage and trace/cobordism Maslov/monotonicity attachments. Fixed-datum trine boundary first-component exclusions alone do not prove this."
+        "Complete the genuine component index additivity, trace Maslov normalization and regular-principal exclusions on the selected compactified carriers."
       ],
       "scopeNote": "Supporting interfaces/partial results only; the new stated obligation is OPEN, not proved by these references."
     },
@@ -11131,7 +11300,7 @@
       "id": "ordinary-low-dimensional-compactification",
       "title": "Complete compactification of the required ordinary low-dimensional moduli",
       "status": "open",
-      "summary": "Construct every limit in the required zero/one-dimensional ordinary strip, marked minimal-disc, nearby ordinary-J and edge continuation/inverse-homotopy spaces, retaining actual parameters, ordered principal levels, matching endpoints/evaluations, full energy and full labelled classes. Allow nearby J with varying t=0,1 values/symmetries at ONE fixed Hamiltonian; discard constant strip levels and contract unstable minimal-disc ghosts. No shrinking-data or selected vertex-parametric gluing family, parity/Q boundary, arbitrary-energy stable building or all-arity polygon is requested. Existing first-component/no-neck inputs do not by themselves prove this theorem.",
+      "summary": "Construct the required ordinary strip and edge continuation/inverse-homotopy compactifications, with actual parameters, ordered principal levels, complete energy and labelled class matching. Only the fixed round minimal discs occur in compact-stage bubble faces; no varying-J point-constrained disc family is used.",
       "needs": [
         "ordered-levels",
         "equation-convergence",
@@ -11141,13 +11310,13 @@
         "small-energy",
         "mixed-energy",
         "mixed-regularity",
-        "mixed-decay"
+        "height-mixed-decay"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Boundary.lean",
         "JainFirst/HamiltonianStripNoNeck.lean",
         "JainFirst/HamiltonianFirstBubble.lean",
-        "JainFirst/Pairwise/TrineMixedDecay.lean"
+        "JainFirst/Pairwise/TrineEndpointSpectrum.lean"
       ],
       "paper": "s3",
       "paperLabel": "§3",
@@ -11155,31 +11324,34 @@
       "done": [],
       "partial": [],
       "todo": [
-        "Construct every limit in the required zero/one-dimensional ordinary strip, marked minimal-disc, nearby ordinary-J and edge continuation/inverse-homotopy spaces, retaining actual parameters, ordered principal levels, matching endpoints/evaluations, full energy and full labelled classes. Allow nearby J with varying t=0,1 values/symmetries at ONE fixed Hamiltonian; discard constant strip levels and contract unstable minimal-disc ghosts. No shrinking-data or selected vertex-parametric gluing family, parity/Q boundary, arbitrary-energy stable building or all-arity polygon is requested. Existing first-component/no-neck inputs do not by themselves prove this theorem."
+        "Complete the actual zero/one-dimensional ordinary and cylindrical strip compactifications and their continuation/homotopy families.",
+        "Retain exact energy, class and index matching, contract unstable constant components, and attach the regular fixed round marked-disc faces."
       ],
       "scopeNote": "Supporting interfaces/partial results only; the new stated obligation is OPEN, not proved by these references."
     },
     {
       "id": "vertex-end-neighbourhood-exactness",
-      "title": "Four exact frozen end neighbourhoods",
+      "title": "Disc and height-strip exit from the fixed neighbourhoods",
       "group": "The four vertex generators",
-      "status": "open",
-      "summary": "Construct four disjoint closed coordinate neighbourhoods of the actual constant chords, permuted by P and rho, with primitive zero on both boundary planes. Attach actual Stokes/class-area and zero-energy rigidity to show that a strip contained in their union is stationary and every nonconstant disc leaves it.",
+      "status": "proved",
+      "summary": "For each fixed height, one positive symmetric four-ball radius is chosen before the compatible structure and lies inside the existing disc-free radius. Every nonstationary actual height strip has an interior-strip point outside the union. Neither exponential decay nor a supplied zero-area class is needed.",
       "needs": [
-        "circle-tubes",
-        "four-chords",
-        "same-circle-class-area",
-        "constant-chord-regularity"
+        "height-chords",
+        "vertex-brane",
+        "torus-brane"
       ],
       "files": [
-        "JainFirst/Pairwise/TrineAmbientNativeForm.lean",
-        "JainFirst/Pairwise/TrinePrescribedClassArea.lean"
+        "JainFirst/Pairwise/TrineHeightFrozen.lean",
+        "JainFirst/Pairwise/TrineHeightFrozenAudit.lean",
+        "JainFirst/Pairwise/TrineFrozenDiscNeighbourhoods.lean",
+        "JainFirst/Pairwise/TrineFrozenEndNeighbourhoods.lean"
       ],
-      "done": [],
+      "done": [
+        "The four symmetric closed neighbourhoods, actual primitives and tame-disc exclusion are constructed.",
+        "Compact simultaneous Darboux charts and the finite-energy confined-strip theorem give zero energy for a confined actual height strip, for every compatible structure with that Hamiltonian. Connectedness and continuity then give an open-strip escape point for every nonstationary strip."
+      ],
       "partial": [],
-      "todo": [
-        "The actual four-neighbourhood construction and its native exactness/stationarity application are not established by the nonstationary exhaustion theorems or by Klein freeness."
-      ],
+      "todo": [],
       "paper": "s5",
       "paperLabel": "§5"
     },
@@ -11187,33 +11359,39 @@
       "id": "vertex-factor-swap-transport",
       "title": "The geometric semilinear factor-swap gauge",
       "group": "The four vertex generators",
-      "status": "open",
-      "summary": "At the selected P-invariant datum construct the actual ordinary index-one fibre bijections u to P-u, identify labelled class P_*[u] and integral degree permutation, and derive one universal endpoint-unit semilinear transport w(Pu)=d_xy sigma(w(u)). Attach the resulting diagonal matrix gauge on the same complete finite count.",
+      "status": "partial",
+      "summary": "The actual map u↦Pu is the composition of the native reversals for ρ and Pρ. It preserves the full isolated carrier and acts by P_* on integral labelled classes. The integral degree permutation and universal semilinear endpoint gauge remain to be attached.",
       "needs": [
         "varying-vertex-data",
-        "ordinary-vertex-affine-energy",
         "native-klein-freeness",
         "doubled-trine-character",
         "torus-character",
         "labelled-evaluation",
         "reference-gauge",
         "universal-trine-coefficients",
-        "native-isolated-index-one"
+        "native-isolated-index-one",
+        "native-reversal-quotient"
       ],
       "files": [
-        "JainFirst/Pairwise/TrineGlobalTransport.lean",
+        "JainFirst/Pairwise/TrineHeightIsolatedSymmetries.lean",
+        "JainFirst/Native/StripReversalIsolated.lean",
+        "JainFirst/Native/StripReversalClass.lean",
         "JainFirst/Pairwise/NativeGraphBackground.lean",
         "JainFirst/Pairwise/NativeCoefficientGauge.lean",
         "JainFirst/Pairwise/SemilinearVertexCancellation.lean"
       ],
-      "done": [],
+      "done": [
+        "The actual height symmetries and their Hamiltonian covariance are proved.",
+        "Two longitudinal reflections cancel, giving the literal factor-swap solution map, native quotient homeomorphism, full isolated-orbit bijection and P_* class action."
+      ],
       "partial": [],
       "todo": [
-        "Klein freeness does not establish solution covariance, class transformation, actual index fibres or universal endpoint gauge.",
-        "Do not infer universal-ring square/gauge identities by lifting a field-specialized identity through a potentially noninjective specialization."
+        "Attach the actual integral degree permutation and universal endpoint-unit semilinear coefficient transport to this complete carrier.",
+        "Do not lift a field-specialized identity through a potentially noninjective specialization."
       ],
       "paper": "s5",
-      "paperLabel": "§5"
+      "paperLabel": "§5",
+      "scopeNote": "The universal coefficient domain is not a field. The existing field-valued NativeCoefficientGauge is supporting evidence; the integral unit-valued adapter and actual symmetry covariance remain open here."
     },
     {
       "id": "native-isolated-index-one",
@@ -11240,6 +11418,422 @@
       ],
       "paper": "s3",
       "paperLabel": "§3"
+    },
+    {
+      "id": "height-chords",
+      "title": "The four native height chords",
+      "status": "proved",
+      "summary": "For 0<ε<π the first-sphere height has exactly four constant native chords, all nondegenerate. Classification uses the actual rotation, the trine sum and the two unchanged equator factors.",
+      "needs": [
+        "vertex-brane",
+        "torus-brane"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineHeightChords.lean",
+        "JainFirst/Pairwise/TrineEndpointFlow.lean"
+      ],
+      "done": [
+        "The actual native flow is the explicit first-sphere rotation. Every chord is one of the four constant endpoints, Bool × Bool is equivalent to the full native chord carrier, its cardinality is four, and every native chord is nondegenerate. The theorem holds for every 0<ε<π and every compatible structure with the prescribed Hamiltonian."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5",
+      "group": "The four vertex generators"
+    },
+    {
+      "id": "round-height-data",
+      "title": "The actual round height datum and reversal",
+      "status": "proved",
+      "summary": "The literal first-sphere height and the product-round structure define a native compatible strip datum. The factor-swap invariance and antipodal anti-invariance are proved. Native antipodal reversal is constructed, including for every prescribed anti-invariant height datum.",
+      "needs": [
+        "round-antipodal-structure"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineHeightData.lean"
+      ],
+      "done": [
+        "All geometric premises of the concrete round datum and its reversal are discharged; its reversal has no fixed chord or translated strip."
+      ],
+      "partial": [],
+      "todo": [
+        "Generic ordinary regularity is a separate construction."
+      ],
+      "paper": "s5",
+      "paperLabel": "§5",
+      "group": "The four vertex generators"
+    },
+    {
+      "id": "compact-family-chord-gap",
+      "title": "A uniform gap for compact families of transverse chord operators",
+      "status": "proved",
+      "summary": "Continuously varying endpoint planes, propagators and almost-complex structures over a compact parameter space admit one coercive L² bound. Both signs of a sufficiently small exponential weight are controlled.",
+      "needs": [],
+      "files": [
+        "JainFirst/Native/StripAnalysis/CompactChordGap.lean"
+      ],
+      "done": [
+        "The gap and structure norm bound are derived from compactness and transversality."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations",
+      "group": "Weighted strip analysis"
+    },
+    {
+      "id": "height-endpoint-gap",
+      "title": "The actual round height endpoint gap",
+      "status": "proved",
+      "summary": "For each 0<ε<π one positive gap works at all four actual endpoints, for the full compact balanced-to-height interpolation with the actual product-round structure. The height endpoint is θ=1. The propagator and embedded boundary planes are identified, not assumed.",
+      "needs": [
+        "height-chords",
+        "compact-family-chord-gap"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineEndpointSpectrum.lean"
+      ],
+      "done": [
+        "Actual coefficient continuity, flow-propagator equality, tangent-plane transversality, signed-weight coercivity and exclusion of small real eigenvalues are proved."
+      ],
+      "partial": [],
+      "todo": [
+        "A stationary nonlinear chart and inverse are not asserted by the one-dimensional gap theorem."
+      ],
+      "paper": "s5",
+      "paperLabel": "§5",
+      "group": "The four vertex generators"
+    },
+    {
+      "id": "height-stationary-regularity",
+      "title": "Actual stationary regularity for locally round height data",
+      "status": "proved",
+      "summary": "Untwisting by the actual height rotation preserves the round structure. The genuine native nonlinear stationary section has derivative equal to the completed constant-strip operator with the two actual transverse Lagrangian planes, and that derivative has a bounded inverse.",
+      "needs": [
+        "height-chords",
+        "stationary-regularity"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineHeightFlowStructure.lean",
+        "JainFirst/Pairwise/TrineHeightStationaryPlanes.lean",
+        "JainFirst/Pairwise/TrineHeightStationaryTube.lean",
+        "JainFirst/Pairwise/TrineHeightStationaryWeight.lean",
+        "JainFirst/Pairwise/TrineHeightStationaryRegularity.lean",
+        "JainFirst/Pairwise/TrineHeightStationaryLocal.lean"
+      ],
+      "done": [
+        "The actual flow/round-structure identity, literal nondegenerate boundary pair, normalized simultaneous chart and compatible complementary planes are proved.",
+        "A genuine nonlinear native chart, actual zero at the stationary strip, derivative identification, bounded inverse, Fredholmness, surjectivity and index zero are constructed.",
+        "The local version applies when the structure agrees with round data near the four chords. It chooses the weight bound from the fixed height planes before the allowed structure perturbation."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5",
+      "group": "The four vertex generators"
+    },
+    {
+      "id": "height-mixed-decay",
+      "title": "All-order decay for actual ordinary height strips",
+      "status": "proved",
+      "summary": "For every fixed 0<ε<π, one positive end weight is chosen before the compatible structure. Every actual ordinary strip whose structure is round near the four height chords has all-order exponential native asymptotics. This statement does not assert continuation-strip decay.",
+      "needs": [
+        "decay",
+        "height-chords"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineHeightTailC1.lean",
+        "JainFirst/Pairwise/TrineHeightDecay.lean",
+        "JainFirst/Pairwise/TrineHeightDecayAcceptance.lean",
+        "JainFirst/Pairwise/TrineHeightDecayAudit.lean"
+      ],
+      "done": [
+        "Actual endpoint planes, autonomous tail estimates, spectral end realization and native ChordDecayAcceptance are attached to every ordinary Strip, without a supplied decay assumption."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5",
+      "group": "The four vertex generators"
+    },
+    {
+      "id": "round-homogeneous-discs",
+      "title": "Native homogeneous-disc regularity and point evaluation",
+      "status": "partial",
+      "summary": "Realize the product-round disc operators on the trine and equator torus. Infinitesimal holomorphic group actions give surjectivity and boundary-evaluation submersions, as in Evans–Lekili Lemma 3.3.1.",
+      "needs": [
+        "minimal-disc-native-analysis",
+        "vertex-brane",
+        "torus-brane"
+      ],
+      "files": [
+        "JainFirst/DiscRiemannRoch.lean",
+        "JainFirst/J0TriangleMarkedIsolation.lean",
+        "JainFirst/J0ActionFields.lean",
+        "JainFirst/J0ActionCharts.lean",
+        "JainFirst/DiscRotatingFredholm.lean",
+        "JainFirst/PaperFaithful/Pearl2/TrineProductCompatibility.lean",
+        "JainFirst/PaperFaithful/Pearl2/RegularityHomogeneous.lean"
+      ],
+      "done": [
+        "The actual trine tangent kernel is the diagonal-rotation orbit tangent space. Existing modules supply holomorphic projective action sections and disc pullbacks, their finite singular evaluation set, and genuine scalar Sobolev surjectivity with constant real boundary."
+      ],
+      "partial": [],
+      "todo": [
+        "Identify the compact real action sections with the native boundary tangent fields; construct global pullback-bundle Sobolev transport and the actual operator product identity, then attach surjectivity and marked evaluation. The preferred-coordinate action matrix is not globally continuous across infinity, so its pointwise rank calculation alone is not the native operator attachment."
+      ],
+      "paper": "s5",
+      "paperLabel": "§5",
+      "group": "The four vertex generators"
+    },
+    {
+      "id": "height-orientation-grading",
+      "title": "The four orientation parities",
+      "status": "partial",
+      "summary": "The factor swap and simultaneous antipode each reverse the oriented intersection sign. Their action on the four height chords gives |M+|=|m−| and |m+|=|M−| with opposite parities.",
+      "needs": [
+        "height-chords",
+        "mixed-index"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineHeightOrientation.lean",
+        "JainFirst/Native/StripAnalysis/StripBoundarySignParity.lean",
+        "JainFirst/Floer/V4/PairExistence/RoundGraphHeightChordDegree.lean"
+      ],
+      "done": [
+        "The actual lower frame is identified with global diagonal rotation fields and the actual upper frame with the ordered circle fields. The native form paired with the true reverse-height-flow derivative gives a determinant whose sign changes under either endpoint involution; its four degrees are computed. The algebraic conversion from a boundary-sign parity premise and the existing selected round-graph parity results are available; the actual explicit-height Fredholm attachment remains separate."
+      ],
+      "partial": [],
+      "todo": [
+        "Compare these actual global ordered fields with the existing intrinsic orientation records and attach the arbitrary-strip Fredholm parity theorem for the explicit height datum. No absolute reference-strip index is required."
+      ],
+      "paper": "s5",
+      "paperLabel": "§5",
+      "group": "The four vertex generators"
+    },
+    {
+      "id": "vertex-symmetry-index",
+      "title": "Full operator conjugacy under the vertex symmetries",
+      "status": "partial",
+      "summary": "Differentiate the actual P-covariance and antipodal reversal of the Floer section at a solution. The induced weighted Sobolev isomorphisms conjugate the full operators, with a minus sign on the reversal target, and preserve the index.",
+      "needs": [
+        "round-height-data",
+        "native-reversal-quotient",
+        "strip-fredholm"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineHeightData.lean",
+        "JainFirst/Native/StripReversal.lean",
+        "JainFirst/Native/StripReversalIndexEnergy.lean"
+      ],
+      "done": [
+        "Native antipodal reversal and its full solution map are constructed; the generic index-fibre transport interface is available."
+      ],
+      "partial": [],
+      "todo": [
+        "Construct the induced maps on the actual weighted section spaces, prove the differentiated full-section conjugacies and discharge index preservation for both symmetries."
+      ],
+      "paper": "s5",
+      "paperLabel": "§5",
+      "group": "The four vertex generators"
+    },
+    {
+      "id": "constant-trine-class-area",
+      "title": "Geometric area of native strips with constant ends",
+      "status": "proved",
+      "summary": "For every actual strip on the literal trine/equator pair with constant end chords, the labelled relative area equals its geometric energy minus the Hamiltonian endpoint correction. The theorem allows arbitrary strip data.",
+      "needs": [
+        "native-class-area",
+        "vertex-brane",
+        "torus-brane"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineNativeClassArea.lean"
+      ],
+      "done": [
+        "The actual label atlases and endpoint chart hypotheses are discharged by the theorem. No balanced-Hamiltonian assumption occurs in its statement."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5",
+      "group": "The four vertex generators"
+    },
+    {
+      "id": "actual-trace-incoming-area",
+      "title": "The literal incoming hemisphere areas",
+      "status": "proved",
+      "summary": "The native incoming torus pair is explicitly isomorphic in relative homology to the standard two-sphere equator pair. Its geometric integration pairing agrees with that standard pairing, and each of the four literal incoming hemisphere classes has area 2π.",
+      "needs": [
+        "torus-hemisphere-basis",
+        "actual-trace-integration-area"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeCylindricalTraceIncomingPair.lean",
+        "JainFirst/Pairwise/NativeCylindricalTraceIncomingArea.lean"
+      ],
+      "done": [
+        "The actual base/fibre coordinates, longitude inversion, ambient constant planar factor, smooth projection maps and integration naturality are proved."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4",
+      "group": "Replacing one edge"
+    },
+    {
+      "id": "actual-trace-area-periods",
+      "title": "The exact area image of the complete trace",
+      "status": "proved",
+      "summary": "The actual trace area image is exactly 2πℤ; its surjective additive exponent is the geometric half-Maslov character. Factor spheres have area 4π and every positive geometric relative period is at least 2π.",
+      "needs": [
+        "actual-trace-incoming-area",
+        "actual-trace-relative-h2",
+        "actual-trace-integration-area"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeCylindricalTraceCharacters.lean",
+        "JainFirst/Pairwise/NativeCylindricalTraceMonotonicity.lean"
+      ],
+      "done": [
+        "The same geometric period statement is recovered from the normalized Maslov character, without a separately constructed area exponent or a supplied Maslov-normalization premise."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4",
+      "group": "Replacing one edge"
+    },
+    {
+      "id": "round-disc-counts",
+      "title": "Finite round disc fibres and point independence",
+      "status": "proved",
+      "summary": "The complete one-marked Maslov-two triangle fibre is finite; physical rotations identify each class fibre at every two boundary points. The torus fibre is exactly the two hemispheres per coordinate. These are actual fixed-structure carriers, with no generic-point or varying-J premise.",
+      "needs": [
+        "trine-minimal-types",
+        "trine-cyclic",
+        "torus-hemisphere-basis"
+      ],
+      "files": [
+        "JainFirst/J0TriangleMarkedIsolation.lean",
+        "JainFirst/J0TriangleEvaluation.lean",
+        "JainFirst/Floer/V4/Cards/PotentialTorusModuli.lean",
+        "JainFirst/Pairwise/TrineRoundPotential.lean"
+      ],
+      "done": [
+        "Actual finiteness, classwise point bijections and the full torus evaluation equivalence are already proved. The new ring-valued triangle sum uses these complete finite fibres."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s5",
+      "paperLabel": "§5",
+      "group": "Ordinary strips and minimal discs"
+    },
+    {
+      "id": "compact-disc-completion-map",
+      "title": "Native compact-disc completion and weak Sobolev graph",
+      "status": "proved",
+      "summary": "The literal compact-disc SurfaceW1p smooth-jet completion embeds as a closed subspace of the weak DiscW1p graph in complex product coordinates. The map retains every raw jet slot, boundary traces, and the actual Cauchy–Riemann residual.",
+      "needs": [],
+      "files": [
+        "JainFirst/Native/CompactDiscWeakCompletion.lean",
+        "JainFirst/Native/CompactDiscWeakCompletionAudit.lean",
+        "JainFirst/Native/CompactDiscPolynomialCompletion.lean",
+        "JainFirst/Native/CompactDiscTrineRegularity.lean"
+      ],
+      "done": [
+        "A bounded injective readout, bounded reverse jet writer, closed embedding and exact image criterion are proved.",
+        "For p>2, the trace lies in the prescribed real boundary planes. The native residual equals −2i times weak dbar, including equivalence of their zero equations.",
+        "A weak field represented by a smooth boundary-compatible map near the closed disc lies in the native completion, using an actual compact cutoff.",
+        "For the normalized affine trine family at finite q>2, the readout is onto and has a continuous linear inverse equal to the original raw-jet writer. This specialized reverse comparison does not assert surjectivity for arbitrary moving boundary planes."
+      ],
+      "partial": [],
+      "todo": [
+        "The general forward-map theorem does not assert reverse-completion surjectivity for arbitrary moving boundary planes; the normalized affine trine case is handled separately by the revision-37 polynomial argument."
+      ],
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations",
+      "group": "Native charts and integer index"
+    },
+    {
+      "id": "round-minimal-disc-charts",
+      "title": "Regular native charts for the fixed round minimal discs",
+      "status": "partial",
+      "summary": "Choose the normalized affine representative of each minimal trine disc. Explicit polynomial solutions and ordinary Lp density identify its native and weak linear domains; the actual residual and marked slice have the expected Fredholm indices. The nonlinear smooth tubular, physical chart and gluing attachments remain explicit.",
+      "needs": [
+        "disc-index",
+        "compact-disc-completion-map",
+        "vertex-brane",
+        "torus-brane",
+        "edge-brane"
+      ],
+      "files": [
+        "JainFirst/PaperFaithful/Pearl2/RegTrineParamModels.lean",
+        "JainFirst/PaperFaithful/Pearl2/RegTrineParamCharts.lean",
+        "JainFirst/PaperFaithful/Pearl2/TrineMaslovTwoWeakChart.lean",
+        "JainFirst/PaperFaithful/Pearl2/TrineVariableFirstEvaluation.lean",
+        "JainFirst/PaperFaithful/Pearl2/RegularityHemisphere.lean",
+        "JainFirst/Native/CompactDiscWeakCompletion.lean",
+        "JainFirst/Floer/MinimalDiscSourceGeometry.lean",
+        "JainFirst/Floer/MinimalDiscAutomorphismDirections.lean",
+        "JainFirst/J0DiscStabilizer.lean",
+        "JainFirst/J0MarkedSourceSlice.lean",
+        "JainFirst/Native/CompactDiscTrineKernel.lean",
+        "JainFirst/Native/CompactDiscTrineSlice.lean",
+        "JainFirst/Native/CompactDiscTrineRange.lean",
+        "JainFirst/Native/CompactDiscTrineAudit.lean",
+        "JainFirst/Native/CompactDiscPolynomialSolutions.lean",
+        "JainFirst/Native/CompactDiscPolynomialSolutionsAudit.lean",
+        "JainFirst/Native/CompactDiscTrineRegularity.lean",
+        "JainFirst/Native/CompactDiscPolynomialDensity.lean",
+        "JainFirst/Native/CompactDiscPolynomialWeak.lean",
+        "JainFirst/Native/CompactDiscPolynomialCompletion.lean",
+        "JainFirst/Native/TrineDiscEvaluationHomeomorph.lean",
+        "JainFirst/Native/TrineDiscEvaluationHomeomorphAudit.lean"
+      ],
+      "done": [
+        "The existing classification covers every actual parametrized Maslov-two triangle disc. Regular weak charts, marked constraints, boundary bootstrap and local native disc uniqueness are already available.",
+        "Latest main proves trivial source stabilizers and injective-point localization for simple actual discs, and constructs pointwise infinitesimal automorphism fields. The trine-specific stabilizer and collision/mark normalization choose explicit affine representatives.",
+        "Every weak affine trine kernel vector is represented by a global smooth field and belongs to the literal raw-jet completion. Native and weak kernels are equivalent and have dimension five.",
+        "The actual derivative source fields, with the trine scale 1/√3 and every Cartesian raw-jet slot, give a bounded center-contact slice of codimension two. Source recovery preserves the equation and marked evaluation; the sliced kernel has dimension three and evaluation on it is bijective.",
+        "For every scalar twist k≥−1, explicit globally smooth polynomial solutions satisfy the actual weak dbar equation and rotating real boundary condition, for arbitrary complex coefficients and finite sums. Polynomials in z and its conjugate are dense in the actual disc Lp space.",
+        "For finite q>2, polynomial right-solutions, the complete kernel and closedness of the native image prove surjectivity of the native readout onto the affine trine weak boundary domain. No uniform estimate on the polynomial corrections or general boundary-compatible smoothing theorem is needed.",
+        "On the original native source and target, the actual Cartesian residual is surjective and Fredholm of index five. Its bounded marked slice is surjective and Fredholm of index three, satisfies SingleEvaluationAcceptance and has a bounded equation/evaluation inverse. The native/weak continuous linear equivalence has the original raw-jet writer as inverse.",
+        "For the fixed round product structure and each actual diagonal Maslov-two class, the literal one-marked native quotient evaluation is a homeomorphism onto the trine. Its inverse is the quotient class of a continuously rotated reference disc, using the existing exhaustive classification; no continuity theorem for a chosen Möbius normalization is used."
+      ],
+      "partial": [],
+      "todo": [
+        "Construct the actual C∞ nonlinear native tubular realization and its all-base physical derivative/frame identities. Attach the regular local native chart and its compatibility with marked evaluation and the quotient required by gluing. The linear SingleEvaluationAcceptance statement does not itself construct DiscEndpointAcceptance.",
+        "Carry these nonlinear charts through products with constant factors and the prescribed Hamiltonian transports."
+      ],
+      "paper": "s5",
+      "paperLabel": "§5",
+      "group": "Ordinary strips and minimal discs"
+    },
+    {
+      "id": "actual-trace-maslov-character",
+      "title": "The geometric Maslov character of the complete trace",
+      "status": "proved",
+      "summary": "Construct the actual product complex tangent core on C × S² × S² and a nonvanishing squared tangent-determinant section on the full noncompact native trace. Its relative winding character is independent of the chosen tangent-ray section and evaluates as the tangent-loop Maslov index.",
+      "needs": [
+        "trace"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeCylindricalTraceMaslovCore.lean",
+        "JainFirst/Pairwise/NativeCylindricalTraceMaslov.lean",
+        "JainFirst/Pairwise/NativeCylindricalTraceIncomingTangents.lean",
+        "JainFirst/Pairwise/NativeCylindricalTraceMaslovCoreAudit.lean"
+      ],
+      "done": [
+        "The actual coordinate diffeomorphism, native-form compatibility and real-form property of the full trace differential are proved.",
+        "The noncompact determinant section, intrinsic relative integer character, choice independence and agreement with the geometric boundary-loop index are constructed without an area-based definition.",
+        "One sufficiently far-left incoming slice is constructed. On its literal cylinder the full actual trace tangent is the product of a fixed real planar line and the incoming torus differential image."
+      ],
+      "partial": [],
+      "todo": [],
+      "paper": "s4",
+      "paperLabel": "§4",
+      "group": "Replacing one edge"
     }
   ]
 }

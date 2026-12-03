@@ -1,0 +1,34 @@
+module
+
+public import JainFirst.Pairwise.TrineHeightIsolatedSymmetries
+
+/-! Axiom checks for literal reflection, the complete isolated carriers, and
+the actual integral classes of both prescribed height symmetries. -/
+
+#print axioms JainFirst.Floer.signedSquareClass_length_reverse
+#print axioms JainFirst.Floer.StripAntiSymmetry.isolated_iff
+#print axioms JainFirst.Floer.StripAntiSymmetry.isolatedStripHomeomorph
+#print axioms JainFirst.Floer.StripAntiSymmetry.finite_isolated_iff
+#print axioms JainFirst.Floer.StripAntiSymmetry.doubleReversalStripHomeomorph
+#print axioms JainFirst.Floer.StripAntiSymmetry.doubleReversalStripHomeomorph_map
+#print axioms JainFirst.Floer.StripAntiSymmetry.doubleReversalModuliHomeomorph
+#print axioms JainFirst.Floer.StripAntiSymmetry.doubleReversalModuliHomeomorph_mk
+#print axioms JainFirst.Floer.StripAntiSymmetry.doubleReversalIsolatedHomeomorph
+#print axioms JainFirst.Floer.StripAntiSymmetry.labelledClassMap
+#print axioms JainFirst.Floer.StripAntiSymmetry.strip_polygonClass
+#print axioms JainFirst.Floer.StripAntiSymmetry.stripModuliHomeomorph_polygonClass
+#print axioms JainFirst.Floer.StripAntiSymmetry.isolatedStripHomeomorph_polygonClass
+#print axioms JainFirst.Floer.StripAntiSymmetry.doubleReversalStripHomeomorph_polygonClass
+#print axioms JainFirst.Floer.StripAntiSymmetry.doubleReversalIsolatedHomeomorph_polygonClass
+#print axioms JainFirst.Pairwise.TrineAmbient.heightSwapLabelledClassMap
+#print axioms JainFirst.Pairwise.TrineAmbient.prescribedHeightSwapReversal
+#print axioms JainFirst.Pairwise.TrineAmbient.prescribedHeightReversalIsolated
+#print axioms JainFirst.Pairwise.TrineAmbient.prescribedHeightSwapStripHomeomorph
+#print axioms JainFirst.Pairwise.TrineAmbient.prescribedHeightSwapStripHomeomorph_map
+#print axioms JainFirst.Pairwise.TrineAmbient.prescribedHeightSwap_chord_apply
+#print axioms JainFirst.Pairwise.TrineAmbient.prescribedHeightSwapStripHomeomorph_polygonClass
+#print axioms JainFirst.Pairwise.TrineAmbient.prescribedHeightSwapModuliHomeomorph
+#print axioms JainFirst.Pairwise.TrineAmbient.prescribedHeightSwapIsolated
+#print axioms JainFirst.Pairwise.TrineAmbient.prescribedHeightSwapModuliHomeomorph_polygonClass
+#print axioms JainFirst.Pairwise.TrineAmbient.prescribedHeightSwapIsolated_polygonClass
+#print axioms JainFirst.Pairwise.TrineAmbient.prescribedHeightSwap_nonempty_isolated_iff

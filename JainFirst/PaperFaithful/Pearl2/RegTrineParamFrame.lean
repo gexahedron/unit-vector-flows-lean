@@ -70,15 +70,17 @@ private theorem differentiableOn_sourceParameter (a : Complex.UnitDisc) (c : Cir
       (c : ℂ) * ((z - (a : ℂ)) / denominator a z) := by
     funext z
     rw [sourceParameter, blaschkeFactor_of_norm_lt_one a.norm_lt_one]
+    rfl
   rw [he]
-  exact differentiableOn_const.mul
-    ((differentiableOn_id.sub_const a).div
-      (differentiableOn_const.sub (differentiableOn_const.mul differentiableOn_id))
+  exact (differentiableOn_const (c : ℂ)).mul
+    ((differentiableOn_id.sub_const (a : ℂ)).div
+      ((differentiableOn_const (1 : ℂ)).sub
+        ((differentiableOn_const (conj (a : ℂ))).mul differentiableOn_id))
       fun _ hz ↦ hz)
 
 /-- CE03/AD03, adaptation. The holomorphic scalar, nonzero on the closed disc,
 that removes the denominator and fixed phase from the index-two boundary line. -/
-@[expose] def sourceMultiplier (a : Complex.UnitDisc) (c : Circle) (z : ℂ) : ℂ :=
+def sourceMultiplier (a : Complex.UnitDisc) (c : Circle) (z : ℂ) : ℂ :=
   denominator a z ^ 2 * (c : ℂ)⁻¹
 
 private theorem differentiable_sourceMultiplier (a : Complex.UnitDisc) (c : Circle) :
@@ -104,7 +106,7 @@ theorem map_rotatingLine_boundaryParameter (a : Complex.UnitDisc) (c : Circle)
   have he : sourceMultiplier a c w * (boundaryParameter a c w : ℂ) =
       denominator a w ^ 2 * blaschkeFactor (a : ℂ) w := by
     dsimp [sourceMultiplier, boundaryParameter, sourceParameter]
-    field_simp [(Circle.coe_ne_zero c)] <;> ring
+    field_simp [(Circle.coe_ne_zero c)]
   rw [he]
   simpa only [denominator, Submodule.map_span, image_singleton,
     LinearMap.restrictScalars_apply, LinearMap.lsmul_apply, smul_eq_mul] using
@@ -115,17 +117,18 @@ private def diagonalMultiplier (a : Complex.UnitDisc) (c : Circle) (j : Fin 3)
 
 private theorem differentiable_diagonalMultiplier (a : Complex.UnitDisc) (c : Circle)
     (j : Fin 3) : Differentiable ℂ (diagonalMultiplier a c j) := by
+  change Differentiable ℂ (fun z ↦ if j = 2 then sourceMultiplier a c z else (1 : ℂ))
   by_cases h : j = 2
-  · simpa only [diagonalMultiplier, h, if_true] using differentiable_sourceMultiplier a c
-  · simpa only [diagonalMultiplier, h, if_false] using
+  · simpa only [h, ite_true] using differentiable_sourceMultiplier a c
+  · simpa only [h, ite_false] using
       (differentiable_const (1 : ℂ) : Differentiable ℂ (fun _ : ℂ ↦ (1 : ℂ)))
 
 private theorem diagonalMultiplier_ne_zero (a : Complex.UnitDisc) (c : Circle)
     (j : Fin 3) {z : ℂ} (hz : z ∈ closedBall (0 : ℂ) 1) :
     diagonalMultiplier a c j z ≠ 0 := by
   by_cases h : j = 2
-  · simpa only [diagonalMultiplier, h, if_true] using sourceMultiplier_ne_zero a c hz
-  · simp only [diagonalMultiplier, h, if_false, ne_eq, one_ne_zero, not_false_eq_true]
+  · simpa only [diagonalMultiplier, h, ite_true] using sourceMultiplier_ne_zero a c hz
+  · simp only [diagonalMultiplier, h, ite_false, ne_eq, one_ne_zero, not_false_eq_true]
 
 private def diagonalFrame (a : Complex.UnitDisc) (c : Circle) :
     HolomorphicDiscFrame (Fin 3 → ℂ) (Fin 3 → ℂ) :=
@@ -221,7 +224,7 @@ private theorem frameTrans_map {E F G : Type*}
 
 /-- CE03/AD03, adaptation. The explicit rational holomorphic frame for
 the actual tangent planes of a Blaschke-parametrized cyclic triangle disc. -/
-@[expose] def trineMobiusFrame (i : Fin 3) (a : Complex.UnitDisc) (c : Circle) :
+def trineMobiusFrame (i : Fin 3) (a : Complex.UnitDisc) (c : Circle) :
     HolomorphicDiscFrame (Fin 3 → ℂ) TrineComplexCoordinates :=
   frameTrans (frameTrans (diagonalFrame a c) (inverseShearFrame a c))
     (JainFirst.Native.BlockG2.constantFrame (triangleFactorRotation i))
@@ -246,7 +249,8 @@ theorem trineMobiusFrame_map (i : Fin 3) (a : Complex.UnitDisc) (c : Circle) (w 
     exact mem_triangleTangentPlanes_iff (boundaryParameter a c w) x
   have hD := frameTrans_map (diagonalFrame a c) (inverseShearFrame a c) w _ _ _
     (diagonalFrame_map a c w) hS
-  exact frameTrans_map _ _ w _ _ _ hD rfl
+  exact frameTrans_map (frameTrans (diagonalFrame a c) (inverseShearFrame a c))
+    (JainFirst.Native.BlockG2.constantFrame (triangleFactorRotation i)) w _ _ _ hD rfl
 
 variable {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))] (hp : 2 < p)
 
@@ -268,7 +272,7 @@ theorem trineMobiusTangent_regular (i : Fin 3) (a : Complex.UnitDisc) (c : Circl
     (trineMobiusFrame_map i a c)
   obtain ⟨hFred, hindex⟩ := hf' hf.1
   refine ⟨hs' hs, hFred, hindex.trans ?_, fun z ↦ ?_⟩
-  · simpa [Fintype.card_fin, sum_triangleTwists] using hf.2
+  · simpa [splitBoundaryDbarL, Fintype.card_fin, sum_triangleTwists] using hf.2
   · apply singleEvaluation_acceptance_of_frame hp (trineMobiusFrame i a c)
       (splitRotatingPlanes triangleTwists) (trineMobiusTangentPlanes i a c)
       (trineMobiusFrame_map i a c) z

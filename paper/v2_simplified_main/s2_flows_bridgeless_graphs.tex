@@ -495,10 +495,14 @@ complex has four generators. Antipodal reversal pairs the strips
 whose ends lie on one intersection circle. A permutation of two
 sphere factors acts together with a coefficient-ring involution on
 the remaining counts; the square-zero identity then forces all
-coefficients to vanish. The counting data are regular for ordinary
-strips and respect both symmetries. Compactness and the implicit
-function theorem identify their finite counts with those of nearby
-fully regular data.
+coefficients to vanish. A rotation in one sphere gives the four
+generators, and their oriented intersection signs determine the
+grading. The counting data respect both symmetries and are round
+at the two time boundaries. Homogeneity makes the boundary discs
+regular, so the ordinary strip compactification gives the
+square-zero identity for these data. We retain the round boundary
+structures at every compact stage; transitive group actions make
+the required disc counts independent of the constrained point.
 Taking products gives $\HF_\chi(L_V,T)\ne0$.
 
 For each edge we construct a cobordism from a Hamiltonian image
@@ -554,7 +558,7 @@ Now let $G=(V,E)$ be a nonempty loopless bridgeless cubic graph. Let
   \mathcal H=\{(v,e)\in V\times E : v\text{ is incident to }e\}
 \]
 be its set of half-edges; since $G$ is loopless and cubic, each edge
-contributes two half-edges and each vertex belongs to three, so
+contributes two half-edges and each vertex is incident to three, so
 $|\mathcal H|=3|V|=2|E|$. Set
 \[
   M=(S^2)^{\mathcal H},
@@ -700,6 +704,16 @@ preserve $[u]$, because they extend continuously to $Q$ and fix
 both ends. Thus the weights are defined on unparametrized strips,
 also when their limiting Hamiltonian chords are nonconstant.
 
+If instead $r(0)=1$ and $r(1)=0$, the same boundary calculation
+negates the two vertical side chains and both labelled endpoint
+pairs. Boundary injectivity in the source square therefore gives
+\[
+ [u\circ(r\times\operatorname{id})]=-[u].
+\]
+For a map $g$ preserving the labelled boundary supports,
+naturality therefore gives
+$[g\circ u\circ(r\times\operatorname{id})]=-g_*[u]$.
+
 For comparison with caps, let $\Sigma$ be an annulus with
 its two labelled boundary loops on $P,Q$, oriented by its
 boundary orientation. Cap those loops by $B_P,B_Q$ in $M$;
@@ -727,18 +741,35 @@ count matrix by diagonal units. The same construction applies to the
 cylindrical ambient space $\CC\times M$ used below.
 
 
-Choose regular compatible data $J$ and a generic point $p\in L$.
+\paragraph{Fixed boundary structures.}
+For each compact Lagrangian $L$ used below, fix a compatible
+structure $J_L$. On products of triangle Lagrangians, equators
+and antidiagonals, take the round product structure. On a
+Hamiltonian image $\phi(L)$, take $\phi_*J_L$ and transport the
+disc character by $\phi$. The Maslov-two discs and their
+one-point constraints are regular for these choices; see
+\Cref{lem:round-disc-regularity}.
+
 For $B\in H_2(M,L;\mathbb Z)$ with $\mu(B)=2$, let
+$n_B(p;J_L)\in\Ftwo$ be the parity of the finite set of
+unparametrized $J_L$-holomorphic discs in class $B$ with one
+boundary marked point mapped to $p\in L$.
+The symmetry argument below makes this number independent of $p$;
+write it as $n_B(J_L)$ and set
 \[
- n_B(p,J)\in\Ftwo
+ m_0(L;J_L)=\sum_{\mu(B)=2}n_B(J_L)\,\delta_L(B).
 \]
-be the parity of the finite set of unparametrized $J$-holomorphic
-discs in class $B$ with one boundary marked point mapped to $p$.
-The independence proved below lets us write this number as $n_B$.
-Put
-\[
- m_0(L)=\sum_{\mu(B)=2}n_B\,\delta_L(B).
-\]
+We abbreviate this to $m_0(L)$ when the chosen structure is clear.
+For every strip and fixed-boundary continuation problem on $(P,Q)$,
+we require
+\begin{equation}\label{eq:fixed-boundary-structures}
+ J_{s,0}=J_P,\qquad J_{s,1}=J_Q.
+\end{equation}
+Perturbations supported at interior times give ordinary strip
+transversality, by the injective-point argument of
+\cite[Sections~4--5]{FHS95}. The same restriction applies to
+continuation families. Thus all boundary bubbles use the fixed
+structures just specified.
 
 We use transverse monotone Lagrangian Floer theory
 \bothcite[0.3cm]{Oh93}, including the minimal-Maslov-two case
@@ -766,8 +797,22 @@ ring of characteristic two with multiplicative unit weights. Only
 this identity will be used with ring coefficients; the Floer
 cohomology groups in the argument are taken over fields.
 Thus equal potentials define $\HF_\chi(P,Q)$. Ordinary
-continuation is a chain map and induces invariance under changes of
-regular data and Hamiltonian isotopy, with the disc weight transported along the isotopy. Disjoint weighted Lagrangians have zero Floer cohomology.
+continuation gives chain homotopy equivalences between regular data
+satisfying \eqref{eq:fixed-boundary-structures}. In the chain-map
+and inverse-homotopy identities, a Maslov-two bubble would leave a
+principal continuation component of negative expected dimension,
+which genericity excludes.
+
+Hamiltonian transport is compatible with this restriction.
+If $P'=\phi_1(P)$ for a Hamiltonian isotopy $\phi_r$, use the
+change of variables $v(s,t)=\phi_{1-t}(u(s,t))$. It sends the
+boundary pair $(P,Q)$ to $(P',Q)$ and sends the prescribed
+boundary structures to $\phi_{1*}J_P$ and $J_Q$.
+Pullback converts the equation to a Hamiltonian equation on the
+original pair, where the preceding continuation argument applies.
+Disc classes, their weights and their regularity are transported
+together. This gives Hamiltonian invariance for the choices above.
+Disjoint weighted Lagrangians have zero Floer cohomology.
 
 \paragraph{Relative index and area.}
 For two strips $u,v$ with the same ordered nondegenerate ends and
@@ -863,21 +908,6 @@ so all counts used here are finite over the stated coefficient field.
 For the nondegenerate strip ends, we use the asymptotic estimates
 of Robbin and Salamon \bothcite{RS01}.
 
-For ordinary data with Hamiltonian $H_t$, a reference class $b:x\to y$
-of relative Fredholm index $k$ gives the equivalent formula
-\begin{equation}\label{eq:fixed-hamiltonian-index-area}
- \begin{gathered}
- E(u)=\mathcal A_H(b)+\pi(j-k),\\
- \mathcal A_H(b)=\omega(b)+h(x)-h(y),\qquad
- h(x)=\int_0^1H_t(x(t))\,dt.
- \end{gathered}
-\end{equation}
-for every index-$j$ strip with these ends. The reference indices
-are unchanged along a path of ordinary data that retains the
-structures near the chord graphs. After the Hamiltonian change of
-variables to a fixed transverse intersection pair, $\mathcal A_H$
-is the ordinary symplectic area.
-
 For a fixed-boundary continuation strip, direct substitution in
 the equation gives
 \[
@@ -907,40 +937,27 @@ its energy bound will follow from an explicit planar area calculation.
 Thus all complexes and comparison maps have coefficients in $K$,
 with no Novikov completion.
 
-\paragraph{Minimal discs, point constraints, and specialization.}
-The moduli space of Maslov-two discs with one boundary marked
-point has dimension $\dim L$. For regular $J$ and generic $p$,
-imposing that the marked point maps to $p$ gives dimension zero.
-Its discs have area $2\pi$. A nonconstant disc has area at least
-$2\pi$, and a nonconstant sphere has area at least $4\pi$.
-Thus no splitting into two nonconstant components is possible.
+\paragraph{Minimal discs and point constraints.}
+A Maslov-two disc has area $2\pi$ and is simple. Its moduli space
+with one boundary marked point has dimension $\dim L$.
+For the prescribed structures the evaluation map is a submersion,
+so each point fibre is zero-dimensional.
+No splitting into two nonconstant components is possible:
+every nonconstant disc has area at least $2\pi$, and every
+nonconstant sphere has area at least $4\pi$.
 A constant boundary component carrying only the marked point and
 one node is unstable and is contracted. Compactness therefore
-makes the point-constrained moduli a finite set.
+makes the entire point fibre finite, including all its relative classes.
 
-To compare two regular pairs $(J_0,p_0)$ and $(J_1,p_1)$,
-choose a generic one-parameter family $(J_t,p_t)$ joining them.
-The point path exists because $L$ is connected. In a fixed
-relative class its point-constrained moduli space has dimension
-one. The same area bound excludes bubbling, so its compactification
-is a compact one-manifold with boundary exactly the two endpoint
-sets. Its boundary has even cardinality. Consequently
-$n_B(p_0,J_0)=n_B(p_1,J_1)$.
-Relative classes already allow the boundary basepoint to move,
-so this comparison requires no additional transport of class labels.
-Naturality takes the constraint $p$ to its image; point independence
-then gives the classwise count identities used for the symmetries
-below.
-This also permits specialization to any prescribed compatible
-structure $J_*$. If $n_B\ne0$, choose regular $J_k\to J_*$
-and generic points $p_k$; point-count invariance supplies a disc
-in class $B$ for every $k$. Compactness and the same minimal-area
-bound give a single nonconstant $J_*$-disc in that class.
-Thus classes with nonzero count can be restricted by studying
-$J_*$-discs, without assuming that $J_*$ is regular or counting
-its discs. For each regular pair $(J,p)$ the entire Maslov-two
-point-constrained moduli is compact and zero-dimensional, so the
-sum defining $m_0$ has finite support.
+The compact connected group acting transitively on each of our
+round Lagrangians preserves the chosen complex structure.
+Every group element is isotopic to the identity through maps of
+the pair, so it preserves each relative class and its weight.
+An element carrying $p$ to $q$ consequently gives a bijection
+between their classwise evaluation fibres. On a Hamiltonian image,
+conjugate this action by the Hamiltonian diffeomorphism.
+This proves the asserted point independence for all the disc counts
+used here.
 
 \begin{lemma}[Vanishing end caps]\label{lem:vanishing-end-caps}
 Suppose that a finite-energy strip for smooth data $H_t,J_t$, with
@@ -951,42 +968,28 @@ tending to zero.
 \end{lemma}
 
 \begin{proof}
-Write $v$ for the strip in this chart, with limiting value zero,
-and let $\omega_0$ be the constant symplectic form. Restrict to a
-closed ball contained in the chart. Uniform convergence places the
-entire sufficiently far tail inside this ball. Tameness and compactness
-give $c>0$ such that
+Write $v$ for the strip in the chart, with limiting value zero.
+On a sufficiently small closed ball, tameness gives
+$c|\xi|^2\leq\omega_0(\xi,J_t\xi)$ for some $c>0$.
+Applying this also to $J_t\xi$ and using the strip equation gives
 \[
- c|\xi|^2\leq\omega_0(\xi,J_t\xi).
+ |v_t|^2\leq2c^{-1}e+2B^2,\qquad
+ e=\omega_0(v_s,J_tv_s),
 \]
-The same inequality applied to $J_t\xi$ gives
-$c|J_t\xi|^2\leq\omega_0(\xi,J_t\xi)$, since $J_t^2=-1$.
-Let $B$ bound the coordinate Hamiltonian field on this ball, and
-put $e=\omega_0(v_s,J_tv_s)$. The strip equation gives
-\[
- |v_t|^2\leq 2c^{-1}e+2B^2.
-\]
+where $B$ bounds the coordinate Hamiltonian field.
 Finite energy supplies cuts $s_k$ tending to the chosen end with
-$\int_0^1e(s_k,t)\,dt\leq1$. Hence the slices
-$v_k(t)=v(s_k,t)$ satisfy
+$\int_0^1e(s_k,t)\,dt\leq1$.
+For $v_k(t)=v(s_k,t)$, therefore,
 \[
- \int_0^1|v_k'(t)|^2\,dt\leq M:=2c^{-1}+2B^2,
+ \int_0^1|v_k'|^2\,dt\leq M:=2c^{-1}+2B^2,
  \qquad r_k:=\sup_t|v_k(t)|\longrightarrow0.
 \]
-The radial cap $F_k(r,t)=rv_k(t)$ preserves the two boundary
-subspaces. Its area is
-\[
- \int F_k^*\omega_0
-   =\frac12\int_0^1\omega_0(v_k,v_k')\,dt.
-\]
-We regard the radial rectangle as a piecewise smooth relative
-two-chain. Since
-$2|v_k'|\leq1+|v_k'|^2$, one obtains
+The radial cap $F_k(r,t)=rv_k(t)$ preserves both boundary planes.
+Its area tends to zero by Cauchy--Schwarz:
 \[
  \left|\int F_k^*\omega_0\right|
- \leq\frac{\|\omega_0\|}{4}\,r_k
-       \left(1+\int_0^1|v_k'|^2\,dt\right)
- \leq\frac{\|\omega_0\|}{4}\,r_k(1+M)\longrightarrow0.
+ =\frac12\left|\int_0^1\omega_0(v_k,v_k')\,dt\right|
+ \leq\frac12\|\omega_0\|r_k\sqrt{M}\longrightarrow0.
 \]
 \end{proof}
 
@@ -1000,43 +1003,21 @@ ordinary Floer equation on those windows therefore gives the
 energy identity with the stated Hamiltonian endpoint correction.
 
 \paragraph{Products.}
-For a finite product of weighted Lagrangians with split data, the
-generator set is the product of the factor generator sets. Every
-isolated nonstationary strip has exactly one nonstationary factor:
-translating one of two
-nonstationary factors relative to the other gives a nonconstant family
-in the quotient by simultaneous translation. Stationary factors need
-not be constant as functions of the transverse strip coordinate.
+Choose regular data on each factor and use their product.
+The generator set is the product of the factor generator sets,
+and the strip equation and its linearization split by factors.
+A stationary factor has index zero. Every nonstationary factor
+has index at least one, because its regular linearization has
+the nonzero translation vector in its kernel. Thus a strip of
+index one has precisely one nonstationary factor, also of index
+one; all its other factors are stationary.
 
-Fix product ends $x,y$ and an active factor $v$. Inserting a strip in
-factor $v$, with all other factors stationary, requires $x_w=y_w$
-for every $w\ne v$. When these equalities hold, the inserted orbit is
-isolated if and only if its active orbit is isolated and each inactive
-stationary strip is isolated in its full parametrized strip space.
-Indeed, insertion is a continuous injection on the active orbit space,
-so isolation of the inserted orbit implies isolation of the active
-orbit. To obtain the inactive conditions, vary one inactive factor
-while keeping the active
-representative fixed. Assembly followed by the translation quotient
-is continuous, and the inverse image of the given orbit is exactly
-the stationary strip in that factor: translation leaves a stationary
-strip unchanged. Its singleton is therefore open. Conversely, open
-stationary singletons make insertion an open map, so an isolated
-active orbit gives an isolated product orbit.
-
-Let $\eta_{x,y,v}\in\{0,1\}$ record whether these inactive endpoint
-equalities and isolation conditions hold. It depends only on the
-fixed inactive factors. Thus the product fibre with active factor $v$
-is either empty or is identified by insertion with the entire isolated
-factor fibre.
-In particular, finite isolated factor fibres give finite isolated
-product fibres without a separate assumption on stationary strips.
-Energy is additive under the product decomposition, and stationary
-factors have energy zero. Insertion therefore preserves energy exactly.
-The same description applies after imposing any common bound
-$E\leq B$: only the factor fibres within that bound need to be finite.
-Their weighted sums determine the product sum in the same energy
-window by the coefficient comparison below.
+For fixed product ends $x,y$, a strip active in factor $v$ can
+occur only if $x_w=y_w$ for every $w\ne v$.
+When these equalities hold, insertion of the stationary chords
+identifies its moduli space modulo translation with the full
+index-one factor moduli space. These identifications partition
+the product count into finite factor counts.
 
 Let $\mathscr E$ be the chosen labelled evaluation on the product, and
 let $\mathscr E_v$ be the evaluations on its factors. Suppose that the
@@ -1061,14 +1042,13 @@ factor $v$, there is a unit $c_{x,y,v}\in K^\times$ such that
  w(\iota_vu)=c_{x,y,v}w_v(u)
 \]
 for every such $u$. If there are no such strips, take $c_{x,y,v}=1$.
-For the regular data defining the Floer differentials, write $[y]Dx$
-for the coefficient of $y$ in $Dx$. The preceding decomposition gives
+Write $[y]Dx$ for the coefficient of $y$ in $Dx$. Then
 \begin{equation}\label{eq:product-differential}
  [y]D_{\mathrm{prod}}x
- =\sum_v\eta_{x,y,v}c_{x,y,v}\bigl([y_v]D_vx_v\bigr).
+ =\sum_{\substack{v\\x_w=y_w\ (w\ne v)}}
+       c_{x,y,v}\bigl([y_v]D_vx_v\bigr).
 \end{equation}
-If every factor differential is zero, the product differential is
-therefore zero, regardless of the values of $\eta_{x,y,v}$.
+If every factor differential is zero, the product differential is zero.
 For pairs with equal potentials, a nonempty product generator set
 then gives nonzero Floer cohomology.
 
@@ -1091,6 +1071,11 @@ Let $V:L\leadsto(L_1,L_2)\subset\CC\times M$ be a connected
 monotone Lagrangian cobordism, cylindrical outside a compact set,
 with minimal Maslov number at least two. A disc character on $V$
 restricts to the characters on its three ends.
+We take the compact ends and the test Lagrangian $P$ to be
+products of triangle Lagrangians, equators and antidiagonals,
+or Hamiltonian images of such products, with the boundary
+structures prescribed above. The grouping of sphere factors
+may differ between these Lagrangians.
 
 Write $\Sigma=\mathbb R\times[0,1]$ and
 $\overline\Sigma=[-\infty,\infty]\times[0,1]$.
@@ -1211,7 +1196,8 @@ $d\pi(X_{H_{s,t}})=0$ near the fibre are used.
 
 
 \begin{proposition}\label{prop:cone}
-Suppose that $P,L,L_1,L_2$ have zero weighted disc potential.
+Suppose that $P,L,L_1,L_2$, with the prescribed boundary structures,
+have zero weighted disc potential.
 If two of
 \[
  \HF_\chi(P,L),\qquad \HF_\chi(P,L_1),\qquad
@@ -1226,7 +1212,12 @@ $L,L_1,L_2$, transporting its disc character along that isotopy.
 Ordinary Hamiltonian invariance identifies $\HF_\chi(P',L_i)$
 with $\HF_\chi(P,L_i)$, and likewise for $L$. Work throughout
 this comparison with the intersection complexes for $P'$ and
-with the unperturbed strip equation. Use the test-curve configuration and projection-preserving regular
+with the unperturbed strip equation. At the lower time boundary,
+fix the product of $i$ on $\mathbb C$ with the transported
+structure on $P'$. In each cylindrical end, fix at the upper
+time boundary the structure already chosen for that end.
+Extend the upper structure over the compact part of $V$.
+Use the test-curve configuration and projection-preserving regular
 data in the proof of Biran--Cornea \bothcite[0.1cm]{BC13},
 Lemma~4.4.1. The two test curves are global graphs
 $\gamma_i=\{(x,\sigma_i(x)):x\in\mathbb R\}$.
@@ -1297,8 +1288,9 @@ zero; a constant strip cannot join generators in different end
 fibres. Sphere bubbling leaves negative index and is also excluded.
 Thus this compactification has only broken-strip boundary points,
 whose weighted count says $d_Ua+ad_W=0$. This proves $D^2=0$.
-Equivalently, bubble terms could affect only individual diagonal
-entries, which vanish by the end complexes.
+The diagonal identities use only the fixed disc data on the
+compact ends. No disc count on $V$ is needed: the cross-block
+compactifications have no bubble boundary.
 
 We compare the two graphs through the following Hamiltonian
 isotopy. Write
@@ -1384,7 +1376,7 @@ If the total complex and $U$ are acyclic, lift a $W$-cycle to a
 total cycle by solving $d_Uu=aw$ and project a total primitive.
 If the total complex and $W$ are acyclic, correct a total primitive
 of $(u,0)$ by a boundary so that its second coordinate is zero.
-These three elementary arguments prove the proposition.
+This proves the proposition.
 \end{proof}
 
 
@@ -1441,29 +1433,24 @@ relative generators gives
 Thus $\delta_T$ is a character of relative integral homology
 and has the stated sphere and hemisphere values.
 
-Let $\rho$ be the simultaneous antipodal map and let $c$ be
-complex conjugation on the domain disc. The operation
-$B^\vee=\rho\circ B\circ c$ is an involution on relative classes.
-The two orientation reversals preserve each coordinate Maslov
-index and exchange the two pole degrees:
-\[
- J_{i,-}(B^\vee)=J_{i,+}(B),\qquad
- J_{i,+}(B^\vee)=J_{i,-}(B).
-\]
-In particular $\delta_T(B^\vee)=\delta_T(B)$.
-A fixed class would have $J_{i,-}=J_{i,+}$ for every $i$,
-so every $\mu_i$ would be divisible by four. This is impossible
-when $\sum_i\mu_i=2$.
+For the round product structure, a Maslov-two disc has exactly
+one nonconstant coordinate. In that coordinate it parametrizes
+one of the two hemispheres biholomorphically; the remaining
+coordinates are constant. This is the product-equator case of
+\cite[Theorems~5.3 and~6.1]{CO06}. It also follows directly by
+reflecting each coordinate across the equator: its Maslov index
+is twice the degree of the resulting holomorphic sphere, so the
+nonnegative coordinate degrees sum to one.
 
-A $J$-holomorphic disc is sent to a
-$(-\rho_*J)$-holomorphic disc, with its boundary marked point
-sent to its antipode. Naturality and independence of the point
-and regular auxiliary data give $n_{B^\vee}=n_B$.
-The finite Maslov-two count therefore splits into pairs of
-distinct classes with equal coefficients and equal weights.
-Each pair cancels in characteristic two, proving $m_0(T)=0$.
-The same conclusion holds after a Hamiltonian isotopy, with the
-character transported along it.
+Through each point of $T$, each of the two hemispheres in
+coordinate $i$ gives one disc with a boundary marked point,
+modulo reparametrization. Both have weight $\lambda_i$. Hence
+\[
+ m_0(T;J_{\mathrm{prod}})
+   =\sum_{i=1}^N(\lambda_i+\lambda_i)=0.
+\]
+The same description and count transport to a Hamiltonian image
+with its transported complex structure and character.
 \end{proof}
 
 Now take $X_e=S^2\times S^2$, with equal weights
@@ -1653,7 +1640,7 @@ we have $t=\sigma\tau$, so oddness of $G$ gives $f(0,t)=0$.
 Thus the collar is the graph of $df$.
 
 We flatten the collar within the two disjoint graph bands.
-Choose the definite width $\delta=R/8$ and set
+Set $\delta=R/8$ and put
 \[
  \begin{gathered}
  b_\delta(q)=\vartheta\!\left(\frac{4q^2-\delta^2}{3\delta^2}\right),
@@ -1833,7 +1820,7 @@ $|q|\leq3R$, and the two completed arcs still agree for $q<R/32$.
 The identity $\Re(\overline\nu\Gamma_\kappa(q))=q$ again proves
 that each is a proper smooth embedding.
 
-There are no intersections introduced by these changes. Since
+The modified planar arcs remain disjoint. Since
 $F(0)=R/2$ and $|F'|\leq1$, we have
 $F(s)\leq|s|+R/2$. Consequently
 \[
@@ -1981,19 +1968,20 @@ above give the required three cylindrical ends.
 
 \begin{lemma}[Replacing one torus factor]\label{lem:edge-triangle}
 Let $M=X_e\times M'$, where $M'$ is a product of the same-area
-spheres. Let $R\subset M'$ be an orientable weighted Lagrangian of potential zero
-and let $P\subset M$ be a weighted Lagrangian of potential zero. With the product sphere and disc weights,
+spheres. Let $R\subset M'$ be a product of equators and
+antidiagonals, and let $P\subset M$ be a product of triangle
+Lagrangians. Equip both with the round structures and disc weights
+of potential zero. With the product sphere and disc weights,
 \[
  \HF_\chi(P,A\times R)=0
  \quad\Longrightarrow\quad
  \HF_\chi(P,T^e_\lambda\times R)=0.
 \]
-The assertion includes the case in which $M'$ is a point.
 \end{lemma}
 
 \begin{proof}
-We construct the particular cobordism and its disc weight.
-
+The comparison uses a Lagrangian cobordism with one torus end and
+two Hamiltonian isotopic sphere ends.
 \paragraph{Explicit coordinates for the reduced annulus.}
 For $-1<h<1$ and $u\in S^1\subset\CC$, put
 \[
@@ -2295,11 +2283,12 @@ this uses the splitting of the tangent bundle at the cylindrical
 end as the fixed real line in $\CC$ and $TT$; the fixed line has
 zero Maslov index. Contracting the planar factor identifies the
 source of \eqref{eq:edge-relative-surjection} with $H_2(X_e,T)$.
-This group is generated by the two upper hemispheres and the two
-factor spheres: the hemisphere boundaries generate $H_1(T)$,
-and the factor spheres generate $H_2(X_e)$, so the assertion follows
-from the exact sequence of the pair. Their area--Maslov values are,
-respectively, $(2\pi,2)$ and $(4\pi,4)$. Hence
+This group is generated by the four coordinate hemispheres.
+Their boundaries generate $H_1(T)$, and the two hemispheres
+in either factor add to its positive sphere class. Each
+hemisphere has area $2\pi$ and Maslov index two, by the
+tangent-line calculation in \Cref{lem:torus-potential}.
+Consequently
 \[
  \omega=\pi\mu,\qquad \mu\in2\mathbb Z
  \quad\text{on }H_2(N_e,T).
@@ -2345,6 +2334,39 @@ satisfy
  \sum_i\omega_{u_i}(\xi\times u_i,\zeta\times u_i)
      =\Bigl(\sum_i u_i\Bigr)\cdot(\xi\times\zeta)=0.
 \]
+
+\begin{lemma}[Round disc regularity]\label{lem:round-disc-regularity}
+Let $L'$ be a product of triangle Lagrangians, equators and
+antidiagonals in a product of round spheres. Every Maslov-two
+holomorphic disc with boundary on $L'$ is regular, and evaluation
+at one boundary marked point is a submersion. The same holds for
+a Hamiltonian image with the transported complex structure.
+\end{lemma}
+
+\begin{proof}
+The diagonal $\SO(3)$ action is holomorphic and Hamiltonian
+on both $(S^2)^3$ and $(S^2)^2$. The triangle Lagrangian and the
+antidiagonal are orbits of these respective actions.
+An equator is an orbit of a circle of rotations. Their products
+are therefore homogeneous Lagrangians under products of these
+compact connected groups; the complexified actions are diagonal
+M\"obius transformations and coordinate $\CC^\times$ actions.
+The regularity assertion is therefore
+\cite[Lemma~3.3.1]{EL15}.\sidenote{\raggedright
+  J.~D.~Evans and Y.~Lekili.
+  \href{https://doi.org/10.1007/s00029-014-0171-9}{%
+    \emph{Floer cohomology of the Chiang Lagrangian}}.
+  Selecta Math. (N.S.) \textbf{21} (2015), 1361--1404.}
+Indeed, the infinitesimal group actions give holomorphic
+sections of the pullback tangent bundle whose boundary values
+span the tangent space of the Lagrangian. These sections also
+make the derivative of the boundary evaluation surjective.
+Maslov-two discs are simple by minimality of their area.
+A Hamiltonian diffeomorphism identifies the disc equations and
+their linearizations for the transported structure, and carries
+the evaluation map to the transported evaluation map.
+\end{proof}
+
 \paragraph{The three relative intersection coordinates.}
 For $\{i,j,k\}=\{1,2,3\}$ let
 $D_i=\{u_j=u_k\}$. Since $L\cap D_i=\varnothing$, projection
@@ -2362,12 +2384,12 @@ defines the integer homomorphism
 Equivalently, $I_i$ is relative intersection with $D_i$, with
 its complex normal orientation.
 
-Here is the elementary normalization. The complement of the diagonal
-retracts onto the antidiagonal: keeping $a$ fixed, normalize
-$(1-t)b-ta$ to move $b\ne a$ to $-a$. The sum of the two sphere
-degrees vanishes on that antidiagonal. The relative homology
-sequence therefore descends the sum of degrees to the indicated
-relative group. In particular, if $S_i$ is the $i$th factor sphere,
+The complement of the diagonal retracts onto the antidiagonal:
+keeping $a$ fixed, normalize $(1-t)b-ta$ to move $b\ne a$
+to $-a$. The sum of the two sphere degrees vanishes on the
+antidiagonal. The relative homology sequence therefore
+descends this sum to the indicated relative group.
+In particular, if $S_i$ is the $i$th factor sphere,
 \begin{equation}\label{eq:triangle-sphere-coordinates}
  I_i(S_i)=0,\qquad I_j(S_i)=I_k(S_i)=1.
 \end{equation}
@@ -2443,13 +2465,18 @@ Apply these identities to $s=S(B)$ and cancel two. Thus
 Summing the first identity gives $\sum_i I_i(B)=\sum_i d_i(B)$.
 Hence $\mu(B)=2\sum_iI_i(B)$ and $\omega(B)=\pi\mu(B)$.
 
-For the product complex structure, \eqref{eq:triangle-intersection-positivity}
-and Maslov index two force the three nonnegative integers to sum
-to one. The minimal-area specialization argument therefore
-restricts every nonzero generic count to these three types.
-Cyclic permutation of factors preserves $L$ and cyclically
-permutes the coordinates. Naturality and invariance of the
-unweighted counts give $n_1=n_2=n_3=:n\in\mathbb F_2$.
+A Maslov-two disc has the least positive area, $2\pi$, and is
+therefore simple. By \Cref{lem:round-disc-regularity}, the product
+complex structure and every point constraint on $L$ are regular
+for these discs. Equation~\eqref{eq:triangle-intersection-positivity} then
+makes the three nonnegative intersection numbers sum to one.
+Thus every disc in the point-constrained count has one of the
+three stated types. Cyclic permutation of factors preserves
+$L$ and the product structure and cyclically permutes the types.
+A diagonal rotation returns the image of the constrained point
+to the original point. Such rotations preserve the intersection
+coordinates. These bijections give
+$n_1=n_2=n_3=:n\in\mathbb F_2$.
 \end{proof}
 
 \begin{lemma}\label{lem:triangle-lift}
@@ -2462,7 +2489,7 @@ For nonzero $f_1,f_2,f_3$ in a characteristic-two field put
  \delta_L(B)=\prod_i\lambda_i^{d_i(B)}.
  \end{gathered}
 \end{equation}
-This is the unique character of relative integral homology extending
+The character $\delta_L$ extends
 $\chi(s)=\prod_i(\lambda_i^2)^{\deg((p_i)_*s)}$ on absolute classes.
 In particular its factor-sphere values are $q_i=\lambda_i^2$, and
 \begin{equation}\label{eq:triangle-potential}
@@ -2482,13 +2509,7 @@ sphere character $\chi(s)=r(s)^2$. Define
 \]
 Both maps in the composition are homomorphisms. Uniqueness of the
 lift gives $S(j(s))=2s$, so $\delta_L(j(s))=r(s)^2=\chi(s)$
-for every absolute class $s$. If $\delta'$ has the same prescribed
-sphere character, then
-\[
- \delta'(B)^2=\delta'(2B)=\chi(S(B))=\delta_L(B)^2.
-\]
-Squaring is injective in a characteristic-two field, so
-$\delta'=\delta_L$. This proves the claimed uniqueness.
+for every absolute class $s$.
 
 The period calculation gives
 \[
@@ -2537,421 +2558,47 @@ $\rho$ commute.
 
 
 
-\subsection{Perturbation and reference strips}
+\subsection{A height perturbation}
 
-We first record a scalar boundary-value estimate for the Hamiltonian
-chords.
-
-\begin{lemma}[A Dirichlet barrier]\label{lem:scalar-strip-reaction}
-If $0\leq\kappa\leq1$ and $b:[0,1]\to\mathbb R$ is $C^2$ with
+\begin{lemma}[Four constant chords]\label{lem:local-clean-circle}
+For $0<\varepsilon<\pi$, the Hamiltonian
 \[
- b''+\kappa\sin b\cos b=0,\qquad b(0)=b(1)=0,
+ H_\varepsilon(u_1,u_2,u_3)=\varepsilon(u_1)_x
 \]
-then $b=0$.
-\end{lemma}
-
-\begin{proof}
-Put $\phi(t)=1+t(1-t)$, so $1\leq\phi\leq5/4$ and
-$\phi''=-2$. If $v=b/\phi$ has a positive maximum, it occurs
-at an interior point with $v'=0$ and $v''\leq0$.
-Since $\sin b\cos b=\tfrac12\sin(2b)\leq b$ there,
+has exactly four chords from $L$ to $T$. They are the constant
+chords at
 \[
- 0=\phi v''-2v+\kappa\sin(\phi v)\cos(\phi v)
-   \leq(-2+\kappa\phi)v\leq-\tfrac34v<0,
+ M_\pm=C_\pm(0),\qquad m_\pm=C_\pm(\pi),
 \]
-a contradiction. Apply the same argument to $-b$ to obtain
-$b=0$.
-\end{proof}
-
-
-
-\begin{lemma}[Perturbation and reference strips]\label{lem:local-clean-circle}
-For all sufficiently small $\varepsilon>0$, there is a Hamiltonian
-$H_\varepsilon=\varepsilon H_1$ satisfying
+and they are nondegenerate. Moreover
 $H_\varepsilon\circ P=H_\varepsilon$ and
-$H_\varepsilon\circ\rho=-H_\varepsilon$, whose chords from
-$L$ to $T$ are exactly four nondegenerate constant chords
-$M_+,m_+,M_-,m_-$.
-They are the maxima and minima of $\cos q$ on the two clean circles.
-There are compatible local models invariant under $P$ and
-anti-invariant under $\rho$, with reference-strip classes
-$\alpha_\pm:M_\pm\to m_\pm$ of index one and action-corrected
-area $2\varepsilon$. At the four chords the model stationary
-operators are invertible of index zero.
+$H_\varepsilon\circ\rho=-H_\varepsilon$.
 \end{lemma}
 
 \begin{proof}
+The flow rotates the first sphere about its $x$-axis through
+angle $-\varepsilon t$ and fixes the other two factors.
+For a chord with initial point $(u_1,u_2,u_3)\in L$, its endpoint
+condition makes $u_2,u_3$ equatorial. The triangle equation
+then makes $u_1$ equatorial as well. Write $u_1=(a,b,0)$.
+The height of its final point is $-b\sin\varepsilon$.
+Since $\sin\varepsilon\ne0$, one has $b=0$ and
+$u_1=\pm(1,0,0)$. These points are fixed by the flow.
+For either choice, the two ordered equatorial unit vectors
+summing to $-u_1$ give precisely the two displayed possibilities.
+Thus all four chords are constant, and there are no others.
 
-\emph{An explicit triangle chart.}
-Write a sphere point near the equator as
-$(\sqrt{1-z^2}e^{i\theta},z)$, with area form
-$d\theta\wedge dz$. Near $C_+$ use the ambient coordinates
-\[
-\begin{aligned}
- \theta_1&=q,&\theta_2&=q+\alpha+x,&\theta_3&=q+\beta+y,\\
- z_1&=p-r-s,&z_2&=r,&z_3&=s,
-\end{aligned}
-\]
-where $\alpha=2\pi/3$ and $\beta=-2\pi/3$. They satisfy
-\[
- \omega=dq\wedge dp+dx\wedge dr+dy\wedge ds,
- \qquad T=\{p=r=s=0\}.
-\]
-The triangle equations can be solved explicitly. Put
-\[
- \begin{gathered}
- R=r+s,\qquad \ell=\sqrt{1-R^2},\\
- A=-\tfrac12+rR,\qquad C=-\tfrac12+sR,\\
- B=\sqrt{\tfrac34-r^2-rs-s^2}.
- \end{gathered}
-\]
-For small $r,s$ both square roots are positive. The horizontal
-components of an equilateral triple on the $C_+$ branch are exactly
-\begin{equation}\label{eq:explicit-triangle-chart}
- e^{iq}\ell,\qquad e^{iq}\frac{A+iB}{\ell},\qquad
- e^{iq}\frac{C-iB}{\ell},
-\end{equation}
-with heights $-R,r,s$. Indeed,
-\[
- A+C=-\ell^2,\qquad
- A^2+B^2=(1-r^2)\ell^2,\qquad
- C^2+B^2=(1-s^2)\ell^2.
-\]
-These identities prove conservation and all three unit norms.
-Conversely, a nearby equilateral triple has $p=0$ and
-$u_1\cdot u_2=-1/2$. This fixes the real part of its second
-horizontal component to $A/\ell$; its norm fixes the squared
-imaginary part to $B^2/\ell^2$. The positive imaginary sign on
-$C_+$ chooses $B/\ell$, and conservation determines the third
-component. Thus \eqref{eq:explicit-triangle-chart} describes
-every nearby equilateral triple.
-
-The graph angles have the simpler formulas
-\[
- X(r,s)=-\frac\pi6-\arctan\frac AB,\qquad
- Y(r,s)=\frac\pi6+\arctan\frac CB.
-\]
-They are smooth on $B^2>0$, vanish at the origin, and are unchanged
-by $(r,s)\mapsto(-r,-s)$. The inequality $B^2>0$ also implies
-$r^2,s^2,R^2<1$, so all square roots used here are positive.
-The phases of the second and third horizontal components are
-$\pi/2-\arctan(A/B)$ and $-\pi/2+\arctan(C/B)$, respectively.
-Their sines and cosines give exactly the components in
-\eqref{eq:explicit-triangle-chart}. Consequently
-\[
- L=\{p=0,\ x=X(r,s),\ y=Y(r,s)\}.
-\]
-
-The symplectic shear follows directly from ordinary differentiation:
-\begin{equation}\label{eq:triangle-angle-mixed}
- \partial_sX=\partial_rY
-   =\frac{s-r}{2B\bigl(1-(r+s)^2\bigr)}.
-\end{equation}
-For example, the derivative of $X$ simplifies using
-\[
- \begin{aligned}
- 2rB^2+A(r+2s)&=(1-r^2)(r-s),\\
- A^2+B^2&=(1-r^2)(1-R^2).
- \end{aligned}
-\]
-Thus $x'=x-X(r,s)$, $y'=y-Y(r,s)$ preserves
-$dx\wedge dr+dy\wedge ds$. Its inverse adds $X,Y$, so it is
-a smooth coordinate change on the stated normal domain and fixes
-the torus. At $C_-$ the base angles are reversed and the graph
-corrections are $-X,-Y$; the inverse shear flattens that graph.
-Equivalently, exchange the second and third sphere factors.
-
-The normal complex coordinates
-\[
- a+ib=-r+ix',\qquad c+id=-s+iy'
-\]
-give an ambient symplectic chart.
-Write
-\[
- S(\theta,h)=(\sqrt{1-h^2}\cos\theta,
-               \sqrt{1-h^2}\sin\theta,h).
-\]
-On the open set where $B(-a,-c)^2>0$ and all three displayed
-heights lie in $(-1,1)$, define
-\begin{equation}\label{eq:triangle-symplectic-chart}
-\begin{split}
- \Phi_+(q,p,a,b,c,d)=\bigl(&S(q,p+a+c),\\
-  &S(q+\alpha+b+X(-a,-c),-a),\\
-  &S(q+\beta+d+Y(-a,-c),-c)\bigr).
-\end{split}
-\end{equation}
-This is a smooth map into $(S^2)^3$. The single-sphere
-identity $S^*\omega_{S^2}=d\theta\wedge dh$ and
-\eqref{eq:triangle-angle-mixed} give its pullback form
-\[
- \Phi_+^*\omega=dq\wedge dp+da\wedge db+dc\wedge dd.
-\]
-Nondegeneracy of this form makes $d\Phi_+$ injective. The source
-and target both have dimension six, so the ordinary inverse
-function theorem makes $\Phi_+$ a local diffeomorphism.
-To obtain injective charts, restrict $q$ to any interval of length less than $2\pi$
-and $b,d$ to $(-\pi/2,\pi/2)$. Equality of images first recovers
-$a,c,p$ from the three heights. Equality of the first longitude
-then recovers $q$; cancelling this common angle and the fixed
-corrections in the other two longitudes recovers $b,d$.
-Thus this restriction is injective and has a smooth inverse on
-its open image.
-
-Use the two $q$-intervals
-\[
- (-\pi/4,5\pi/4),\qquad (-5\pi/4,\pi/4).
-\]
-They contain the complete real lifts $[0,\pi]$ and $[-\pi,0]$
-of the two local arcs, including their endpoints. Both charts are neighbourhoods of arcs in $C_+$. All formulas are $2\pi$-periodic in $q$, so the
-chart changes on their two overlap components are the identity
-or translation of $q$ by $2\pi$.
-
-The height formulas identify the torus preimage exactly as
-$p=a=c=0$. The triangle preimage also has an explicit open
-branch condition. Write $R_q$ for rotation about the height
-axis, put $u=\Phi_+(q,p,a,b,c,d)$, and restrict to
-\[
- |b|,|d|<\pi/2,\qquad (R_{-q}u_2)_y>0.
-\]
-This is an open neighbourhood of the whole clean circle:
-on the circle its last expression is $\sin(2\pi/3)=\sqrt3/2$.
-If $u_1+u_2+u_3=0$, the three heights first give $p=0$.
-Set $r=-a$, $s=-c$, $\ell=\sqrt{1-(r+s)^2}$ and
-$B=\sqrt{3/4-r^2-rs-s^2}$. Then
-$R_{-q}u_1=(\ell,0,-r-s)$. The unit-length and
-$\langle u_1,u_2\rangle=-1/2$ equations, together with the
-positive $y$-component, force
-\[
- R_{-q}u_2=(A(r,s)/\ell,B/\ell,r).
-\]
-The third vector follows from their sum. Thus the image equals
-that obtained by setting $p=b=d=0$ while retaining $q,a,c$.
-Chart injectivity gives $p=b=d=0$.
-The converse is the explicit triangle formula. Hence these
-specified open neighbourhoods have exactly the boundary pair
-\begin{equation}\label{eq:clean-circle-product-model}
- \begin{gathered}
- \omega=dq\wedge dp+da\wedge db+dc\wedge dd,\\
- L_0=\{p=b=d=0\},\qquad L_1=\{p=a=c=0\}.
- \end{gathered}
-\end{equation}
-Thus these coordinates give the local product model.
-The factor swap $P$ preserves both boundary constraints.
-The chart $\Phi_-=P\circ\Phi_+$ supplies the corresponding
-construction around $C_-$. Evenness of $X,Y$
-gives
-\[
- \rho(q,p,a+ib,c+id)
-   =(q+\pi,-p,-\overline{a+ib},-\overline{c+id}),
-\]
-so the product complex structure is anti-invariant.
-
-\emph{The local Hamiltonian.}
-Define the Hamiltonian on the sphere product as follows. For
-$u=(u_1,u_2,u_3)$, write $h_i=(u_i)_z$ and use the smooth
-function on the band $|h_1|<1$
-\begin{equation}\label{eq:global-balanced-H}
- H_\varepsilon(u)=\varepsilon\,
-   \frac{(u_1)_x}{\sqrt{1-h_1^2}}\,
-   \cos(h_1+h_2+h_3).
-\end{equation}
-The displayed sphere chart has
-$(u_1)_x=\sqrt{1-h_1^2}\cos q$ and
-$h_1+h_2+h_3=p$. Consequently, on every angular branch,
-\begin{equation}\label{eq:balanced-circle-H}
- \Phi_+^*H_\varepsilon=\varepsilon\cos q\cos p,
- \qquad 0<\varepsilon<1.
-\end{equation}
-The same formula holds for $\Phi_-=P\circ\Phi_+$, because
-\eqref{eq:global-balanced-H} is unchanged by swapping the last
-two sphere factors. It is odd under simultaneous antipodes:
-the numerator changes sign, the denominator is unchanged,
-and cosine is even. A one-variable cutoff gives the global
-Hamiltonian directly. Fix an even smooth bump $\vartheta_0$ with
-$0\leq\vartheta_0\leq1$, equal to one on $[-1/2,1/2]$ and zero outside
-$(-3/4,3/4)$. Multiply \eqref{eq:global-balanced-H} by $\vartheta_0(h_1)$
-and extend by zero at the poles. This function is smooth on all
-$(S^2)^3$, remains odd under $\rho$ and invariant under $P$, and
-still has the exact balanced formula wherever $|h_1|<1/2$.
-Both clean circles lie in this smaller band. The cutoff is fixed,
-so the resulting global family is $H_\varepsilon=\varepsilon H_1$;
-its Hamiltonian flow is uniformly small as $\varepsilon\to0$.
-
-Let $J_{\mathrm{st}}$ denote multiplication by $i$ in the
-coordinates $(q+ip,a+ib,c+id)$. The chart determines a compatible
-almost-complex structure near each clean circle. On the full domain of $\Phi_+$, the deck
-transformations translate $q,b,d$ by multiples of $2\pi$.
-They preserve $J_{\mathrm{st}}$, so
-\[
- J_+\,d\Phi_+=d\Phi_+\,J_{\mathrm{st}}
-\]
-defines a smooth compatible structure on the image of $\Phi_+$.
-Use $P_*J_+$ near $C_-$. These prescriptions extend by a
-scalar cutoff in the compatible Cayley chart. To describe the
-construction, let $J_{\mathrm{rd}}$ be the round product structure
-and let $J_{\mathrm{loc}}$ denote the prescribed structure on the
-union of two disjoint model neighbourhoods. Put
-\[
- A=-(1+J_{\mathrm{rd}}J_{\mathrm{loc}})
-       (1-J_{\mathrm{rd}}J_{\mathrm{loc}})^{-1}.
-\]
-For $g_{\mathrm{rd}}=\omega(\,\cdot\,,J_{\mathrm{rd}}\,\cdot\,)$,
-$A$ is self-adjoint, anticommutes with $J_{\mathrm{rd}}$, and has
-operator norm less than one. Conversely these conditions describe
-the compatible Cayley chart; see \bothcite{MS17}, Section~2.5.
-Choose a smooth function $\zeta$ with $0\leq\zeta\leq1$, equal to one
-on smaller model neighbourhoods, whose support lies inside the
-prescribed region. Then
-\begin{equation}\label{eq:cayley-cutoff}
- J_\zeta=J_{\mathrm{rd}}(1+\zeta A)(1-\zeta A)^{-1}
-\end{equation}
-is smooth and compatible. It equals $J_{\mathrm{loc}}$ where
-$\zeta=1$ and extends by $J_{\mathrm{rd}}$ outside the support of $\zeta$.
-The bound $\|\zeta A\|<1$ ensures that the displayed inverse exists.
-
-Choose a $\rho$-invariant open neighbourhood $U_+$ of $C_+$
-contained in the region where the prescribed complex structure,
-the uncut Hamiltonian \eqref{eq:balanced-circle-H}, and both
-boundary normal forms agree. In particular, require the first
-sphere height to have absolute value less than $1/2$, and use
-the branch $|b|,|d|<\pi/2$ with positive relative imaginary part
-of the second sphere coordinate. Intersecting with its inverse
-image under $\rho$ retains these properties. Choose a smaller
-$\rho$-invariant neighbourhood $V_+$ with
-$\overline{V_+}\subset U_+$, and put
-$U=U_+\cup P(U_+)$ and $V=V_+\cup P(V_+)$. The two components are disjoint.
-The coordinate formula for $\rho$ gives
-\[
- J_{\rho(u)}\,d\rho_u=-d\rho_u\,J_u
- \qquad \bigl(u\in U_+\cup P(U_+)\bigr).
-\]
-Thus the local models are anti-invariant under $\rho$, while
-$H\circ\rho=-H$ globally.
-
-
-We use $\iota_{X_H}\omega=-dH$ and
-$u_s+J(u_t-X_H)=0$.  Thus
-$X_H=(-H_p,H_q)$ in the cotangent factor, and its equations are
-\begin{equation}\label{eq:balanced-circle-equation}
- q_s-p_t-\varepsilon\sin q\cos p=0,\qquad
- p_s+q_t-\varepsilon\cos q\sin p=0.
-\end{equation}
-The two normal coordinates satisfy the ordinary holomorphic
-strip equation, with real boundary at $t=0$ and imaginary
-boundary at $t=1$.
-
-\emph{The four chords.}
-In the product model, the normal coordinates of a Hamiltonian
-chord are constant. The lower and upper boundary conditions
-make them zero. The cotangent coordinates satisfy
-\[
- q_t=\varepsilon\cos q\sin p,\qquad
- p_t=-\varepsilon\sin q\cos p.
-\]
-Differentiating the second equation and substituting the first
-and second gives
-\[
- p_{tt}+\varepsilon^2\sin p\cos p=0,\qquad p(0)=p(1)=0.
-\]
-For $0<\varepsilon<1$, \Cref{lem:scalar-strip-reaction} gives
-$p=0$. The two first-order equations then give $q_t=0$ and
-$\sin q=0$. There are exactly two local chords per circle,
-at its maximum and minimum.
-At either one the tangent Hessian is
-$\mp\varepsilon\,\mathrm{id}$, so the linearized Hamiltonian
-flow rotates the real tangent line through $\mp\varepsilon$.
-The endpoints are transverse since $0<\varepsilon<\pi$;
-the two normal boundary pairs are already transverse.
-
-For sufficiently small $\varepsilon$, these are all global chords.
-Indeed, the flows of $\varepsilon H_1$ converge uniformly to the
-identity for $0\leq t\leq1$. If there were chords outside the
-fixed model neighbourhoods for a sequence $\varepsilon\to0$,
-compactness would give a subsequence of their initial points
-converging to a point of $L\cap T$. Their entire trajectories
-would converge uniformly to that point and hence lie in its
-model neighbourhood, a contradiction.
-
-\emph{The reference strips.}
-Use the compatible model structures near the clean circles and
-extend them by \eqref{eq:cayley-cutoff}.
-The maps with zero normal and cotangent momentum coordinates and
-\[
- q(s)=2\arctan(e^{\varepsilon s})
-\]
-solve \eqref{eq:balanced-circle-equation}, because
-$q_s=\varepsilon\sin q$ and $q_t=0$.
-Applying $\Phi_+$ gives a strip from $M_+$ to $m_+$;
-composition with $P$ gives the corresponding strip from
-$M_-$ to $m_-$.
-Symplecticity and the identity
-$\Phi_+^*H_\varepsilon=\varepsilon\cos q\cos p$
-transport the Hamiltonian equation and the energy density.
-Thus both strips have energy
-\[
- E(u)=\int_{\mathbb R}q_s^2\,ds
-     =\int_{\mathbb R}\frac{\varepsilon^2}
-                            {\cosh^2(\varepsilon s)}\,ds
-     =2\varepsilon.
-\]
-Their classes will be used as references for other ordinary data
-that retain these local end models.
-
-\emph{Regularity.}
-At $p=0$, the two diagonal entries of the Hessian of $H$ agree
-and the mixed entry vanishes. The tangential linearization is
-\begin{equation}\label{eq:balanced-circle-linearization}
- D_{\mathrm{tan}}=\partial_s+i\partial_t+c(s),\qquad
- c(s)=\varepsilon\tanh(\varepsilon s),
-\end{equation}
-with real boundary values at $t=0,1$. The two normal operators
-are $\partial_s+i\partial_t$, with boundary lines
-$\mathbb R$ and $i\mathbb R$.
-
-Consider these operators on $W^{1,4}\to L^4$ with the stated
-boundary conditions. Reflection across the two real boundary
-lines extends the tangential problem to a circle of length two.
-The operator commutes with the real-linear involution
-$\xi(s,t)\mapsto\overline{\xi(s,-t)}$, and the original problem
-is its invariant summand. Since $c(s)\to\pm\varepsilon$, the
-limiting monodromies are rotations through $\pm2\varepsilon$.
-They are nondegenerate for $0<\varepsilon<\pi$.
-The $L^p$ Fredholm criterion \bothcite{Sa99}, Theorem~2.2,
-therefore applies directly to $D_{\mathrm{tan}}$.
-
-The boundary eigenfunctions are $e^{i\pi kt}$, $k\in\mathbb Z$,
-with real coefficients. The kernel and formal-adjoint equations
-in mode $k$ have solutions proportional to
-\[
- \frac{e^{\pi ks}}{\cosh(\varepsilon s)}
- \quad\text{and}\quad
- e^{-\pi ks}\cosh(\varepsilon s),
-\]
-respectively. The first is integrable at both ends only for
-$k=0$; the second is never integrable at both ends.
-More explicitly, if $\eta\in L^{4/3}$ annihilates the range,
-testing against $\phi(s)e^{i\pi kt}$, with
-$\phi\in C_c^\infty(\mathbb R;\mathbb R)$, shows that its
-real Fourier coefficient $\eta_k$ satisfies the weak scalar
-equation $\eta_k'=(c-\pi k)\eta_k$. The integrating factor
-gives the second displayed solution. Since
-$\eta_k\in L^{4/3}(\mathbb R)$, its coefficient must vanish.
-Completeness of the real boundary modes gives $\eta=0$.
-Fredholmness gives closed range, so $D_{\mathrm{tan}}$ is onto,
-and its kernel is the real span of
-$\operatorname{sech}(\varepsilon s)$.
-
-For the normal boundary pair, the same Fredholm and modal
-argument uses the frequencies $\pi(k+\tfrac12)$ and makes
-both normal operators invertible.
-The full linearization is therefore onto of index one.
-Its kernel is the translation direction, proving regularity of
-the reference strips. At a constant chord the tangential potential
-is $\varepsilon$ or $-\varepsilon$; the same calculation gives
-an invertible operator, so the constant strips are regular of index zero.
-These indices are unchanged for sufficiently small exponential
-weights, since the asymptotic operators remain invertible.
-
+A tangent vector to $L$ at one of these points has the form
+$(\xi\times u_1,\xi\times u_2,\xi\times u_3)$.
+If its image under the time-one flow is tangent to $T$, the last
+two components have zero height. Since $u_2,u_3$ are linearly
+independent in the horizontal plane, $\xi$ must be vertical.
+The first component is then a multiple of the horizontal
+$y$-direction. Rotation through $-\varepsilon$ makes its height
+nonzero unless that multiple vanishes. Hence the linearized
+chord boundary problem has zero kernel, proving nondegeneracy.
+The two symmetry identities follow directly from the definition
+of $H_\varepsilon$.
 \end{proof}
 
 \subsection{The vertex: two commuting symmetries}
@@ -2970,37 +2617,39 @@ $\HF_\chi(L,T_\lambda)\ne0$.
 
 \begin{proof}
 \emph{The counting data.}
-Choose one sufficiently small Hamiltonian $H=H_\varepsilon$ from
-\Cref{lem:local-clean-circle}, with $\delta=2\varepsilon<\pi$.
-The symplectic involution $P$ and the anti-symplectic involution
-$\rho$ preserve both boundary Lagrangians and satisfy
-$H\circ P=H$ and $H\circ\rho=-H$.
-Both therefore commute with the Hamiltonian flow.
-They preserve the ordered transverse pair
-$(L,T_\varepsilon)$, where $T_\varepsilon=(\phi_H^1)^{-1}(T)$.
-Work first in the Hamiltonian picture, with boundary on $L$ and $T$.
+Fix $H=H_\varepsilon$ from \Cref{lem:local-clean-circle}.
+Both $P$ and $\rho$ commute with its flow. They preserve the
+ordered transverse pair $(L,T_\varepsilon)$, where
+$T_\varepsilon=(\phi_H^1)^{-1}(T)$.
+We use the Hamiltonian equation with boundary on $L$ and $T$.
 
-Take four disjoint closed coordinate neighbourhoods of the constant
-chords, inside the local models and permuted by $P$ and $\rho$.
-Let $\mathcal K$ be their union. In each chart the primitive
+Choose four disjoint small closed neighbourhoods of the chord
+points, permuted by $P$ and $\rho$, and let $\mathcal K$ be
+their union. Each has a local primitive $\lambda$ of $\omega$,
+whose restrictions to the two boundary Lagrangians have local
+primitives $f_L$ and $f_T$. A strip contained in $\mathcal K$
+lies in one component and has the same constant chord $x$ at both
+ends. Finite energy gives sequences of transverse end slices
+on which $\|\partial_su\|_{L^2}$ tends to zero. Since $u$ tends
+uniformly to $x$ and $X_H(x)=0$, the Floer equation makes
+$\|\partial_tu\|_{L^2}$ tend to zero along the same slices.
+The integrals of the bounded form $\lambda$ over these slices
+therefore tend to zero. The two remaining boundary integrals are separately
+$f_L(x)-f_L(x)$ and $f_T(x)-f_T(x)$, so its area is zero.
+Its Hamiltonian endpoint correction is also zero. The energy
+identity therefore makes it stationary. The same local
+exactness excludes nonconstant discs contained in $\mathcal K$.
+
+Let $J_{\mathrm{prod}}$ be the round product structure. Choose
+smooth compatible data $J_t$ invariant under $P$ and
+anti-invariant under $\rho$, with
 \[
- \lambda=-p\,dq+a\,db+c\,dd
+ J_0=J_1=J_{\mathrm{prod}},\qquad
+ J_t|_{\mathcal K}=J_{\mathrm{prod}}|_{\mathcal K}.
 \]
-vanishes on both boundary planes. A strip whose image is contained
-in $\mathcal K$ lies in one component and has the same constant
-chord at both ends. Its area is zero by this primitive, and its
-Hamiltonian endpoint correction is zero. Its energy is therefore
-zero, so it is stationary. Likewise, every nonconstant disc on
-either boundary Lagrangian leaves $\mathcal K$.
-
-The local complex structures and the round product structure
-are invariant under $P$ and anti-invariant under $\rho$.
-Average the scalar cutoff in \eqref{eq:cayley-cutoff} over
-$\{1,P,\rho,P\rho\}$. This gives a compatible extension retaining
-the models on $\mathcal K$ and satisfying both symmetries.
-We choose smooth compatible strip data $J_t$ with these properties,
-regular for ordinary strips. The following relative transversality
-argument justifies this choice.
+The round product structure satisfies all these conditions.
+Perturbations at interior times, supported outside
+$\mathcal K$, give ordinary regularity as follows.
 
 Remove the Hamiltonian by putting $v(s,t)=\phi_H^{-t}(u(s,t))$.
 For a nonstationary strip, the four maps
@@ -3041,120 +2690,85 @@ near this time and target value. The variation
 \[
  Y+P_*Y-\rho_*Y-(P\rho)_*Y
 \]
-has both required symmetries. Its other three supports miss the
-strip, so its pairing with a proposed cokernel element is the same
-as that of $Y$. Unique continuation gives surjectivity of the
-universal linearization. This is the localized proof of
+preserves the two symmetries and the fixed round values.
+Its other three supports miss the strip, so its pairing with
+a proposed cokernel element is the same as that of $Y$.
+Unique continuation gives surjectivity of the universal
+linearization. This is the localized proof of
 \cite[Proposition~5.13]{KS02}, applied to the four companion maps;
 the ordinary injective-point argument is given in
-\cite[Sections~4--5]{FHS95}. The perturbations are supported
-outside $\mathcal K$ and at interior times. The stationary
-operators in $\mathcal K$ are already invertible by the local
-calculation. Sard--Smale therefore gives the stated ordinary
-regular datum. No regularity of invariant disc data is needed.
+\cite[Sections~4--5]{FHS95}. Sard--Smale gives regularity for
+all nonstationary strips within the prescribed class of data.
+The height rotation preserves the round complex structure.
+Near each stationary strip, pulling back by this rotation
+therefore reduces the linearized equation to a constant strip
+operator with two transverse Lagrangian boundary planes.
+After a unitary change of coordinates it splits into scalar
+strip operators with nonzero boundary angles. Their Fourier
+expansions give bounded inverses, also for exponential weights
+smaller than the least angular gap. Thus the stationary strips
+are regular of index zero.
 
-\emph{Reference indices and energies.}
-The classes $\alpha_\pm:M_\pm\to m_\pm$ from
-\Cref{lem:local-clean-circle} have index one and action-corrected
-area $\delta$. Their indices are unchanged when the compatible
-data vary with the local end models fixed.
-A cross reference $\beta:m_+\to m_-$ has area $\pi$:
-at $m_+$ put $a=(-1,0,0)$, keep the first coordinate $a$ fixed,
-and take the other two coordinates to be
-$\zeta/\sqrt3$ and $-\zeta/\sqrt3$ in complex sphere
-coordinates centred at $-a$. On $|\zeta|=1$ the three vectors
-form a triangle, each moving coordinate caps an area-$\pi$
-disc, and the real diameter lies on $T$.
-A half-disc gives the reference. Appending the Hamiltonian
-ribbon to its torus boundary adds zero area, because its
-fixed endpoints have the same Hamiltonian value.
-
-Write $k$ for the index of $\beta$. The map $P$ preserves the
-ordered perturbed pair and exchanges the two local end models.
-Naturality of the boundary Maslov index gives
-$\operatorname{ind}(P\beta)=k$; the interior compatible data may
-be homotoped while the end models remain fixed.
-In the displayed half-disc, $P$ replaces $\zeta$ by $-\zeta$.
-Thus $P\beta$ runs from $m_-$ to $m_+$ through the
-complementary half. Both halves have positive orientation,
-and their torus cuts cancel when sewn.
-The self-strip class $\beta*(P\beta)$ has area $2\pi$ and
-index $2k$. Comparing it with the constant strip, of area and
-index zero, gives $2\pi=\pi(2k)$ by
-\eqref{eq:relative-index-area}. Hence $k=1$.
-The two minima have opposite parity, as do the two maxima.
-Together with the local reference indices, this gives the
-relative degrees
+\emph{The grading and the symmetry maps.}
+Orient $L$ by its identification with $\SO(3)$, orient $T$
+as a product of circles, and transport this orientation to
+$T_\varepsilon$. On $L$, the factor swap is right multiplication
+by a half-turn about the first vector of a reference triangle.
+The antipode is right multiplication by a half-turn about its
+normal. Both preserve orientation. On $T$, the map $P$ reverses
+orientation by exchanging two circle factors, whereas $\rho$
+is a translation and preserves orientation. Their commutation
+with the flow gives the same signs on $T_\varepsilon$.
+Finally, $P$ preserves ambient orientation and $\rho$ reverses
+it. Hence each map reverses the oriented intersection sign.
+The mod-two Fredholm index is the difference of the oriented
+intersection gradings; see \cite{RS95,Sa99}.
+After an overall shift the four degrees are therefore
 \[
  \deg M_+=\deg m_-=0,\qquad
- \deg m_+=\deg M_-=1
+ \deg m_+=\deg M_-=1.
 \]
-modulo two, after an overall shift.
 
-Put $\mathfrak a(M_\pm)=0$ and
-$\mathfrak a(m_\pm)=\delta-\pi$.
-References from $M_+$ to $M_+,m_+,m_-,M_-$ may be taken to be
-the constant class, $\alpha_+$, $\alpha_+*\beta$, and
-$\alpha_+*\beta*\alpha_-^{-1}$, respectively.
-Their areas minus $\pi$ times their indices are the corresponding
-values of $\mathfrak a$. Joining the inverse reference at $x$
-to the reference at $y$, and applying
-\eqref{eq:relative-index-area}, gives
-\begin{equation}\label{eq:vertex-endpoint-energy}
- E(u)=\pi\operatorname{ind}D_u+\mathfrak a(y)-\mathfrak a(x)
- \qquad(u:x\to y).
-\end{equation}
-Areas here are read in the fixed-intersection picture; before the
-Hamiltonian change of variables they are action-corrected areas.
-The formula persists when the Hamiltonian and local end models
-are fixed and the interior compatible data vary.
-
-The map $u\mapsto Pu$ preserves energy, and
-$\mathfrak a(Px)=\mathfrak a(x)$, so it preserves the index.
-Antipodal reversal is
+Both symmetries act continuously on the space of nonstationary
+strips with its compact-open topology. The factor swap commutes
+with longitudinal translation. Antipodal reversal,
 \begin{equation}\label{eq:antipodal-strip-reversal}
- r(u)(s,t)=\rho\bigl(u(-s,t)\bigr).
+ r(u)(s,t)=\rho\bigl(u(-s,t)\bigr),
 \end{equation}
-It also preserves energy. Since
-$\mathfrak a(\rho x)=\delta-\pi-\mathfrak a(x)$,
-the endpoint correction for $\rho y\to\rho x$ equals that for
-$x\to y$, so reversal preserves the index as well.
-Every index-one strip has energy $\delta$, $\pi$, or
-$2\pi-\delta$, all strictly below $2\pi$.
+changes a translation by $a$ into a translation by $-a$.
+Their inverses have the same continuity properties, so both
+maps induce homeomorphisms of the translation quotients.
+They therefore preserve the isolated orbits. For the regular
+data just chosen, the quotient near a nonstationary strip is a
+manifold of dimension $\operatorname{ind}D_u-1$; its isolated
+points are precisely the index-one orbits. Hence both symmetries
+give bijections of the complete rigid-strip fibres used below.
 
 \emph{Finite counts and the boundary identity.}
-The chosen symmetric datum is regular for ordinary strips.
-Approximate it smoothly by fully regular compatible strip data
-$J^{[k]}$, retaining the Hamiltonian and the models on
-$\mathcal K$. Their time-boundary values and their symmetries
-may vary. Every nonconstant minimal disc leaves $\mathcal K$
-and is simple, so the usual localized perturbation argument
-makes the required point constraints regular outside that set.
+For fixed ends, \eqref{eq:relative-index-area} makes the energy
+constant on each fixed-index fibre. There are only four
+generators, so these energies give a finite bound on all
+nonempty fibres of a prescribed index.
 
-The index-one energy bound is uniform for these nearby data.
-Monotone compactness \citep{Oh93,Oh95} excludes disc and sphere
-bubbles, whose minimum energies are $2\pi$ and $4\pi$.
-Every nonstationary component of a broken limit at $J$ has
-index at least one: its operator is onto and its kernel contains
-the nonzero translation vector. The component indices add to
-one, so there is exactly one nonstationary component.
-The same argument makes the rigid $J$-strip moduli compact.
-They are zero-dimensional modulo translation, hence finite.
+In a compactified index-one moduli space, every nonstationary
+strip component has index at least one: its operator is onto
+and its kernel contains the nonzero translation vector.
+A stationary strip has index zero. A nonconstant disc
+contributes at least two to the total index, and a nonconstant
+sphere contributes at least four. Index additivity therefore
+excludes bubbling and leaves exactly one nonstationary strip
+component. Monotone compactness \citep{Oh93,Oh95} makes the
+zero-dimensional quotient compact, hence finite.
 
-Choose a transverse translation slice at each member.
-The implicit function theorem supplies a unique nearby strip
-for sufficiently close data, and compactness rules out additional
-strips. Thus, for all sufficiently large $k$, the rigid moduli
-for $J$ and $J^{[k]}$ are in bijection for all ordered pairs of
-generators. These continuations remain in local charts of maps
-with the fixed labelled boundary conditions and asymptotic ends,
-so they preserve the full labelled classes.
-Every finite class-weighted matrix is consequently the same
-for $J$ and $J^{[k]}$. The ordinary curved-square identity
-\eqref{eq:pair-square} therefore holds for these counts over
-any commutative characteristic-two coefficient ring with unit
-weights. After specialization to a field, the matrix is the
-differential of a fully regular Floer complex.
+The only bubble boundary of an index-two strip moduli space is
+a Maslov-two disc attached to a stationary strip. Its almost
+complex structure is $J_0$ or $J_1$, hence the round product
+structure. By \Cref{lem:round-disc-regularity}, its operator and
+its point constraint at the chord are regular. Ordinary gluing
+therefore gives \eqref{eq:pair-square} directly for the chosen
+symmetric data. The same finite boundary identity applies
+over a commutative characteristic-two ring with unit weights,
+as explained in \Cref{sec:intersection}.
 
 \emph{Universal weights.}
 Work first in the integral domain
@@ -3260,14 +2874,14 @@ Finally, the given values $f_i\in K^\times$ define a ring map
 \]
 because $f_1+f_2=f_3$ and $f_1f_2f_3\ne0$.
 It sends $\Lambda_i$ to $\lambda_i$ and specializes each finite
-strip count term by term. The four-generator matrix over $K$
-is therefore zero. Any separately chosen $K$-valued evaluation
-with the same relative characters differs by diagonal unit
-conjugation, by \eqref{eq:pair-weight}, and hence gives the same
-vanishing conclusion. The comparison with fully regular data
-realizes this matrix as a Floer differential for $(L,T_\lambda)$.
-Its generator set is nonempty, proving the lemma.
+strip count term by term. The four-generator Floer differential
+over $K$ is therefore zero. Any separately chosen $K$-valued
+evaluation with the same relative characters differs by diagonal
+unit conjugation, by \eqref{eq:pair-weight}, and hence gives
+the same vanishing conclusion. The generator set is nonempty,
+proving the lemma.
 \end{proof}
+
 
 \Needspace{8\baselineskip}
 
@@ -3620,6 +3234,17 @@ length may depend on the graph.
   \href{https://doi.org/10.1016/0095-8956(83)90056-4}{%
     \emph{Shortest coverings of graphs with cycles}}.
   J.~Combin. Theory Ser.~B \textbf{35} (1983), 297--308.
+\bibitem[CO06]{CO06}%
+  C.-H.~Cho and Y.-G.~Oh.
+  \href{https://doi.org/10.4310/AJM.2006.v10.n4.a10}{%
+    \emph{Floer cohomology and disc instantons of Lagrangian torus
+    fibers in Fano toric manifolds}}.
+  Asian J. Math. \textbf{10} (2006), 773--814.
+\bibitem[EL15]{EL15}%
+  J.~D.~Evans and Y.~Lekili.
+  \href{https://doi.org/10.1007/s00029-014-0171-9}{%
+    \emph{Floer cohomology of the Chiang Lagrangian}}.
+  Selecta Math. (N.S.) \textbf{21} (2015), 1361--1404.
 \bibitem[FHS95]{FHS95}%
   A.~Floer, H.~Hofer and D.~Salamon.
   \href{https://doi.org/10.1215/S0012-7094-95-08010-7}{%
@@ -3669,11 +3294,6 @@ length may depend on the graph.
   \href{https://ajc.maths.uq.edu.au/pdf/94/ajc_v94_p376.pdf}{%
     \emph{Geometric description of $d$-dimensional flows of a graph}}.
   Australas.~J.~Combin. \textbf{94} (2026), 376--384.
-\bibitem[MS17]{MS17}%
-  D.~McDuff and D.~Salamon.
-  \href{https://doi.org/10.1093/oso/9780198794899.001.0001}{%
-  \emph{Introduction to symplectic topology}}.
-  Third edition, Oxford University Press, Oxford, 2017.
 \bibitem[Oh93]{Oh93}%
   Y.-G.~Oh.
   \href{https://doi.org/10.1002/cpa.3160460702}{%

@@ -1,11 +1,22 @@
-# Revision 34 blueprint pruning
+# Revision 37 blueprint pruning
 
-The user requested a diagram of the current proof, preserving reusable formalizations separately, and asked that revision 34 be included before pruning. The highlighted example was `handle-realization`, an obsolete compact-core identification.
+The active diagram is exactly the prerequisite closure of the full-proof node, as requested. It has 227 nodes and 484 arrows. The separate archive contains 212 records; the full catalogue still contains 439. The original 400-node snapshot and its reference index are unchanged.
 
-The original 400-node catalogue and reference index are saved as `before-milestones.json` and `before-math-references.json`, with their fingerprints in `manifest.json`. `catalogue.json` incorporates the 416 delivered revision 34 milestones and seven explicit OPEN attachments. `decisions.json` gives the reviewed action, reason and dependencies for every record. The current 270-node diagram and 153-node archive partition that catalogue exactly.
+Revision 36 had 231 active nodes and 495 arrows. Revision 37 removes four prerequisites:
 
-Necessity was reviewed by proof area against the delivered manuscript and actual Lean endpoint. Dependencies describe the mathematical proof, rather than every internal Lean import. Solved scalar/inverse implementation recipes are available through the retained proved interfaces. The native closed-class area–Maslov theorem remains visible because reference-index normalization still uses it. No proof status is upgraded merely by hiding a node.
+| Archived node | Replacement in the current proof |
+| --- | --- |
+| `vertex-symmetry-index` | The actual solution maps induce quotient homeomorphisms and preserve all isolated orbits. Regular quotient charts identify this carrier with index-one strips. Separate weighted operator conjugacy is unnecessary. |
+| `actual-trace-area-periods` | The normalized geometric identity ω=πμ gives the area lattice and coefficient exponent μ/2 directly. An independent area-exponent construction is unnecessary. |
+| `compact-family-chord-gap` | The actual ordinary height ends are attached directly to the autonomous nondegenerate-end framework. |
+| `height-endpoint-gap` | The proof fixes one height Hamiltonian and uses its actual spectral end realization. Balanced-to-height interpolation is auxiliary. |
 
-The current route retains the actual all-isolated native count interface, full ordinary regularity/quotient coverage, minimal-disc evaluation and invariance, low-dimensional compactness and gluing, universal-ring coefficient transport and the weighted edge continuation. Detailed selected vertex paths, marked counts, nonstationary arc exhaustion, duplicate carrier presentations and the historical collared-core route are archived. All original Lean theorem modules remain in place; only the aggregate imports are extended by delivered additive modules.
+Two further dependency reductions remove ordinary height decay and a supplied zero-class-area result from frozen-region strip exit. Finite energy, compact local primitives and the common constant chord suffice. The continuation energy identity also uses end limits and its geometric area-limit hypothesis without requiring exponential height decay.
 
-The build checks preservation and exact final-theorem reachability on every run. Ordinary status/evidence updates remain possible without changing the locked structure. A structural revision updates the catalogue/decisions and uses the explicitly authorized `--freeze` path.
+Ordinary height-strip decay is stated with its exact scope. Parameter-dependent continuation and inverse-homotopy tails remain explicit under `continuation-regularity`. Intrinsic grading, full native isolated/index-one coverage, symmetric ordinary regularity, nonlinear minimal-disc charts, compactification/gluing and universal coefficient gauges are retained.
+
+The disc development is recorded within the existing minimal-disc chart node. Polynomial right-solutions and ordinary Lp density replace a general boundary-compatible approximation theorem. Normalizing the collision and boundary mark permits work at affine representatives; arbitrary Möbius composition on completed source spaces is not required by the endpoint's existential choice of representative.
+
+Latest main's actual geometric trace Maslov normalization is credited as upstream work. Its new localized varying-disc result remains in the archive because the proof keeps round boundary structures fixed. Its new Hamiltonian physical-cut result is credited with its actual width and growing-window hypotheses; analytic extraction and gluing are still required.
+
+The build checks exact closure, partition, DAG, references, source preservation and the authorized structure/layout lock. A status is upgraded only for the precise proved statement. The current upstream trace construction replaces seven incompatible delivered trace files; the catalogue links to that construction and its new half-Maslov companion instead of retaining duplicate routes.

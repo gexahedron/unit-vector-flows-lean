@@ -2,6 +2,7 @@ module
 
 public import JainFirst.PaperFaithful.Pearl2.RegTrineParamCharts
 public import JainFirst.PaperFaithful.Pearl2.RegularityEvaluation
+import all JainFirst.PaperFaithful.Pearl2.RegTrineParamCharts
 import all JainFirst.PaperFaithful.Pearl2.RegularityRepresentative
 import all JainFirst.J0MarkedSourceSlice
 import all JainFirst.J0TriangleRotations
@@ -87,6 +88,7 @@ theorem exists_trineMobiusRepresentation
       change u.val az = v.map.val (f.toFun az) at he
       rw [← he]
       exact hc.2
+    change f.toFun az = 0
     simpa only [hv.2, mem_singleton_iff] using hvcol
   have hf₁ : f.toFun firstMark = 1 := (hmark 0).trans hv.1
   let n := DiscAutomorphism.markedNormalization a firstMark

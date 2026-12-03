@@ -1,0 +1,14 @@
+module
+
+import JainFirst.Native.CompactDiscWeakCompletion
+import JainFirst.PaperFaithful.Pearl2.RegTrineParamModels
+
+#print axioms JainFirst.NativeInterface.V2.compactDiscWeakL_isClosedEmbedding
+#print axioms JainFirst.NativeInterface.V2.mem_range_compactDiscWeakL_iff
+#print axioms JainFirst.NativeInterface.V2.compactDiscRawJetL_mem_of_smooth_representative
+#print axioms JainFirst.NativeInterface.V2.compactDiscWeakL_mem_boundarySubmodule
+#print axioms JainFirst.NativeInterface.V2.compactDiscBoundaryWeakL_injective
+#print axioms JainFirst.NativeInterface.V2.compactDiscResidualL_eq_dbarL
+#print axioms JainFirst.NativeInterface.V2.compactDiscResidualL_eq_zero_iff
+#print axioms JainFirst.PaperFaithful.Pearl2.Parametric.exists_trineMobiusRepresentation
+#print axioms JainFirst.PaperFaithful.Pearl2.Parametric.exists_trineRegularBoundaryChart_of_maslovTwo

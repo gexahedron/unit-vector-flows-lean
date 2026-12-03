@@ -9,6 +9,8 @@ public import JainFirst.Pairwise.NativeCylindricalTraceHomology
 public import JainFirst.Pairwise.Revision29
 public import JainFirst.Pairwise.Revision32
 public import JainFirst.Pairwise.Revision34
+public import JainFirst.Pairwise.Revision35
+public import JainFirst.Pairwise.Revision36
 public import JainFirst.Pairwise.BalancedArcRegularity
 public import JainFirst.Pairwise.PlaneHandleCylinders
 public import JainFirst.Pairwise.PlaneHandleSmoothing
@@ -60,5 +62,45 @@ public import JainFirst.Pairwise.NativeCylindricalTraceIncomingPair
 public import JainFirst.Floer.MinimalDiscLocalizedVariation
 public import JainFirst.Floer.HamiltonianBreakPhysicalCuts
 public import JainFirst.Pairwise.NativeCylindricalTraceMonotonicity
+
+public import JainFirst.Pairwise.Revision37
+
+public import JainFirst.Pairwise.NativeCylindricalTraceSphereCoefficient
+public import JainFirst.Floer.MinimalDiscAutomorphismRealization
+public import JainFirst.Pairwise.HamiltonianImageNativeCounts
+public import JainFirst.Floer.MinimalDiscSourceAction
+public import JainFirst.Floer.MinimalDiscSimpleAction
+public import JainFirst.Floer.MinimalDiscUniversalLinearization
+public import JainFirst.Floer.MinimalDiscTrineLocalRegularity
+public import JainFirst.Floer.MinimalDiscTrinePhysicalRegularity
+public import JainFirst.Pairwise.NativeGraphBreakMassWeights
+public import JainFirst.Pairwise.HamiltonianImageContinuationRoundTrip
+public import JainFirst.Pairwise.HamiltonianImageContinuationWeights
+public import JainFirst.Native.StripAnalysis.StripCommonTailPotentialIndex
+public import JainFirst.Native.StripAnalysis.StripSmallWeightInverse
+public import JainFirst.Pairwise.TrineNormalizedEndAngle
+public import JainFirst.Pairwise.TrineNativeDeterminantMaslov
+public import JainFirst.Pairwise.MixedStageEndWeights
+public import JainFirst.Pairwise.MixedStageMaslovSections
+public import JainFirst.Pairwise.MixedStageBoundaryRotation
+public import JainFirst.Floer.MinimalDiscTrineRegularCoverage
+public import JainFirst.Floer.MinimalDiscTrineNearbySimplicity
+public import JainFirst.Floer.MinimalDiscTrineFixedRegularCoverage
+public import JainFirst.Pairwise.HamiltonianImageContinuationFiniteFamily
+public import JainFirst.Pairwise.HamiltonianImageContinuationConcentration
+public import JainFirst.Pairwise.HamiltonianImageContinuationChartC1
+public import JainFirst.Pairwise.HamiltonianImageContinuationEndWindows
+public import JainFirst.Pairwise.HamiltonianImageContinuationPerturbCurvature
+public import JainFirst.Pairwise.HamiltonianImageContinuationRescaling
+public import JainFirst.Pairwise.HamiltonianImageContinuationLocalCounts
+public import JainFirst.Pairwise.HamiltonianImageContinuationClassArea
+public import JainFirst.Pairwise.MixedStageNonstationarySection
+public import JainFirst.Pairwise.MixedStageStationaryRegularity
+public import JainFirst.Pairwise.MixedStageEndDecayAcceptance
+public import JainFirst.Pairwise.MixedStageEuclideanBoundary
+public import JainFirst.Pairwise.TrineSpatialCompactTubeCentralFrame
+public import JainFirst.Pairwise.TrineSpatialNormalizedComplexFrame
+public import JainFirst.Pairwise.NativeGraphSelectedBreakWeights
+public import JainFirst.Pairwise.NativeGraphFiniteSelectedBreakWeights
 
 /-! The pairwise graph theorem and its geometric inputs. -/

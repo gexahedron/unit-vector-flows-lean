@@ -135,7 +135,9 @@ theorem exists_trineMobiusRegularBoundaryChart (i : Fin 3) (a : Complex.UnitDisc
   have hboundary (w : Circle) : representativeL hp v (circleInclusion w) ∈
       triangleChartLagrangian i := by
     change triangleChartMoment i (representativeL hp v (circleInclusion w)) = 0
-    rw [hrep, hbeq _ (sphere_subset_closedBall w.property)]
+    rw [hrep]
+    change triangleChartMoment i (b (w : ℂ)) = 0
+    rw [hbeq _ (sphere_subset_closedBall w.property)]
     exact triangleChartMoment_boundary i (boundaryParameter a c w)
   let u : boundaryMapSet hp (triangleChartLagrangian i) := ⟨v, hboundary⟩
   have huv : (∀ z : closedBall (0 : ℂ) 1,
