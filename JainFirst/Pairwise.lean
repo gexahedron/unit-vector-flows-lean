@@ -166,4 +166,6 @@ public import JainFirst.Floer.NativeStripUpperDiscMainComponent
 
 public import JainFirst.Pairwise.NativeCylindricalEndsSimultaneousImage
 
+public import JainFirst.Pairwise.Revision43
+
 /-! The pairwise graph theorem and its geometric inputs. -/

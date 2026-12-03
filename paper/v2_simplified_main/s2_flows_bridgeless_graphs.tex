@@ -81,12 +81,13 @@
 \raggedbottom
 
 % Full references appear in the margin at their first citation.
-% Margin references remain visible, printable and linked, outside body text selection.
+% Marginpar boxes are deferred to the end of each page's content stream so both
+% body text and margin text are cleanly selectable, and links cover only \href text.
 \makeatletter
 \newdimen\@gp@fnmarkwidth
 \newcommand{\bothcite}[2][0cm]{%
   \citep{#2}\sidenote[][#1]{\raggedright\csname paper@#2\endcsname}%
-  \@gp@cite@space}
+  \kern\@gp@fnmarkwidth\@gp@cite@space}
 \def\@gp@cite@space{\@ifnextchar.{\@gp@cite@halfspace}{\@gp@cite@comma}}
 \def\@gp@cite@comma{\@ifnextchar,{\@gp@cite@halfspace}{\@gp@cite@semicolon}}
 \def\@gp@cite@semicolon{\@ifnextchar;{\@gp@cite@halfspace}{\@gp@cite@colon}}
@@ -98,11 +99,8 @@
 \def\@gp@cite@bracket{\@ifnextchar]{\@gp@cite@halfspace}{\@gp@cite@normalspace}}
 \def\@gp@cite@halfspace{\nobreak\hskip.5\fontdimen2\font\relax}
 \def\@gp@cite@normalspace{\nobreak\space}
-\makeatother
 
-% GP margin selection v1 (pdfLaTeX). Keep this block in the standalone source.
-\makeatletter
-\@ifundefined{@gp@fnmarkwidth}{\newdimen\@gp@fnmarkwidth}{}
+% Keep body citation superscripts out of copied body text (pdfLaTeX).
 \ifPDFTeX
 \def\@makefnmark{%
   \hbox{%
@@ -116,109 +114,77 @@
     }%
   }%
 }
-\fi
-% Selection-safe margin text: annotation appearances, with separate URI links.
-\ifPDFTeX
-\newbox\@gp@marginbox
-\newdimen\@gp@marginwidth
-\newdimen\@gp@marginheight
-\newdimen\@gp@marginfirstheight
-\newdimen\@gp@marginpadding
-\newdimen\@gp@marginskip
-\newdimen\@gp@margindepth
-\newcount\@gp@marginserial
-\long\def\@gp@marginappearance#1{%
-  \begingroup
-  \global\let\@gp@marginuri\@empty
-  \setbox\@gp@marginbox=\vtop{%
-    \hsize=\marginparwidth
-    \def\href##1##2{%
-      \ifx\@gp@marginuri\@empty
-        \xdef\@gp@marginuri{\detokenize{##1}}%
-      \else
-        \PackageError{gp-margin-selection}{More than one URI in a margin note}%
-          {Use a separate note for each reference.}%
-      \fi
-      \textcolor{\@urlcolor}{##2}%
-    }%
-    #1\par
-  }%
-  \@gp@marginfirstheight=\ht\@gp@marginbox
-  \setbox\@gp@marginbox=\vbox{\unvbox\@gp@marginbox}%
-  \@gp@marginpadding=\baselineskip
-  \advance\@gp@marginpadding-\prevdepth
-  \advance\@gp@marginpadding-\@gp@marginfirstheight
-  \ifdim\@gp@marginpadding<\lineskiplimit
-    \@gp@marginpadding=\lineskip
-  \fi
-  \@gp@marginskip=\baselineskip
-  \advance\@gp@marginskip-\prevdepth
-  \advance\@gp@marginskip-\ht\@gp@marginbox
-  \ifdim\@gp@marginskip<\lineskiplimit
-    \@gp@marginskip=\lineskip
-  \fi
-  \advance\@gp@marginpadding-\@gp@marginskip
-  \vskip\@gp@marginpadding
-  \@gp@marginwidth=\wd\@gp@marginbox
-  \@gp@marginheight=\ht\@gp@marginbox
-  \@gp@margindepth=\dp\@gp@marginbox
-  \immediate\pdfxform\@gp@marginbox
-  \edef\@gp@marginform{\the\pdflastxform}%
-  \global\advance\@gp@marginserial\@ne
-  \hbox{%
-    \pdfannot width\@gp@marginwidth height\@gp@marginheight depth\@gp@margindepth{%
-      /Subtype /Watermark /F 708 /Contents ()%
-      /NM (GPmargin-\the\@gp@marginserial)%
-      /AP << /N \@gp@marginform\space 0 R >>%
-    }%
-    \ifx\@gp@marginuri\@empty\else
-      \pdfannot width\@gp@marginwidth height\@gp@marginheight depth\@gp@margindepth{%
-        /Subtype /Link /F 4 /Border [0 0 0]%
-        /A << /S /URI /URI (\pdfescapestring{\@gp@marginuri}) >>%
-      }%
-    \fi
-    \vrule width0pt height\@gp@marginheight depth\@gp@margindepth
-    \kern\@gp@marginwidth
-  }%
-  \endgroup
-}
 \else
-\long\def\@gp@marginappearance#1{#1}
+\global\@gp@fnmarkwidth=\z@
 \fi
-\renewcommand\@footnotetext[2][0pt]{%
-  \marginpar{%
-    \hbox{}\vspace*{#1}%
-    \def\baselinestretch{\setspace@singlespace}%
-    \reset@font\footnotesize%
-    \@tufte@margin@par%
-    \vspace*{-1\baselineskip}%
-    \@gp@marginappearance{%
-      \noindent
-      \protected@edef\@currentlabel{%
-        \csname p@footnote\endcsname\@thefnmark%
-      }%
-      \color@begingroup
-        \@makefntext{\ignorespaces#2}%
-      \color@endgroup
+
+% Collect marginpar boxes during \@addmarginpar and emit them after \@outputbox
+% so margin text is selectable and separated from body text in the PDF stream.
+\newbox\@gp@marginoverlay
+\newdimen\@gp@obht
+\newdimen\@gp@obdp
+\def\@addmarginpar{\@next\@marbox\@currlist{\@cons\@freelist\@marbox
+    \@cons\@freelist\@currbox}\@latexbug\@tempcnta\@ne
+    \if@twocolumn
+        \if@firstcolumn \@tempcnta\m@ne \fi
+    \else
+      \if@mparswitch
+         \ifodd\c@page \else\@tempcnta\m@ne \fi
+      \fi
+      \if@reversemargin \@tempcnta -\@tempcnta \fi
+    \fi
+    \ifnum\@tempcnta <\z@  \global\setbox\@marbox\box\@currbox \fi
+    \@tempdima\@mparbottom
+    \advance\@tempdima -\@pageht
+    \advance\@tempdima\ht\@marbox
+    \ifdim\@tempdima >\z@
+      \@latex@warning@no@line {Marginpar on page \thepage\space moved}%
+    \else
+      \@tempdima\z@
+    \fi
+    \global\@mparbottom\@pageht
+    \global\advance\@mparbottom\@tempdima
+    \global\advance\@mparbottom\dp\@marbox
+    \global\advance\@mparbottom\marginparpush
+    \advance\@tempdima -\ht\@marbox
+    \global\setbox \@marbox
+                   \vbox {\vskip \@tempdima
+                          \box \@marbox}%
+    \global \ht\@marbox \z@
+    \global \dp\@marbox \z@
+    \global\setbox\@gp@marginoverlay=\vbox{%
+      \offinterlineskip
+      \ifvoid\@gp@marginoverlay\else\unvbox\@gp@marginoverlay\fi
+      \vbox to\z@{%
+        \vskip\@pageht
+        \hb@xt@\columnwidth{%
+          \ifnum\@tempcnta >\z@
+            \hskip\columnwidth \hskip\marginparsep
+          \else
+            \hskip-\marginparsep \hskip-\marginparwidth
+          \fi
+          \box\@marbox \hss}%
+        \vss}%
     }%
-  }%
-}
-\renewcommand\marginnote[2][0pt]{%
-  \ifthenelse{\boolean{@tufte@loadnatbib}}{%
-    \let\cite\@tufte@infootnote@cite%
-  }{}%
-  \gdef\@tufte@citations{}%
-  \marginpar{%
-    \hbox{}\vspace*{#1}%
-    \@tufte@marginnote@font\@tufte@marginnote@justification%
-    \@tufte@margin@par\vspace*{-1\baselineskip}%
-    \@gp@marginappearance{\noindent #2}%
-  }%
-  \@tufte@print@citations%
-  \ifthenelse{\boolean{@tufte@loadnatbib}}{%
-    \let\cite\@tufte@normal@cite%
-  }{}%
-}
+    \kern -\@pagedp
+    \nointerlineskip
+    \hbox{\vrule \@height\z@ \@width\z@ \@depth\@pagedp}}
+
+\apptocmd{\@makecol}{%
+  \ifvoid\@gp@marginoverlay\else
+    \@gp@obht=\ht\@outputbox
+    \@gp@obdp=\dp\@outputbox
+    \setbox\@outputbox=\vbox to\@gp@obht{%
+      \box\@outputbox
+      \nointerlineskip
+      \kern-\@gp@obht
+      \kern-\@gp@obdp
+      \ifPDFTeX\pdfliteral{q Q}\fi
+      \box\@gp@marginoverlay
+      \vss
+    }%
+  \fi
+}{}{\PackageError{s2-flows}{Margin overlay patch failed}{}}
 \makeatother
 
 \makeatletter
@@ -389,12 +355,12 @@
 \newcommand{\norm}[1]{\lVert#1\rVert}
 
 
-\title[Graph Puzzles II.2: S2-flows on bridgeless graphs]%
-  {Graph Puzzles II.2: \texorpdfstring{$S^2$}{S2}-flows on bridgeless graphs}
+\title[Graph Puzzles II.2-preview: S2-flows on bridgeless graphs (unfurled edition)]%
+  {Graph Puzzles II.2-preview: \texorpdfstring{$S^2$}{S2}-flows on bridgeless graphs \mbox{(unfurled edition)}}
 \author{AI-Slop}
 \date{1 December 2026}
 \hypersetup{
-  pdftitle={Graph Puzzles II.2: S2-flows on bridgeless graphs},
+  pdftitle={Graph Puzzles II.2-preview: S2-flows on bridgeless graphs (unfurled edition)},
   pdfauthor={AI-Slop},
   colorlinks=true,
   linkcolor=blue!50!black,
@@ -2615,6 +2581,27 @@ Suppose that $K$ has an involutive automorphism $\sigma$ such that
 Use the disc weights of \Cref{lem:triangle-lift} and
 \Cref{lem:torus-potential}, with $\lambda_i=f_i^{-1}$.
 
+\begin{lemma}[An isolated orbit criterion]\label{lem:isolated-forward-slice}
+Let $W$ and $Y$ be real Banach spaces, let $U\subset W$ be an open
+neighbourhood of $0$, and let $\mathcal F:U\to Y$ be $C^1$, with
+$\mathcal F(0)=0$. Suppose that $D=d\mathcal F(0)$ is Fredholm and
+surjective. Let $\ell\in W^*$ and $v\in\ker D$ satisfy $\ell(v)=1$.
+If a continuous injection
+\[
+ q:\{b\in U:\mathcal F(b)=0,\ \ell(b)=0\}\longrightarrow Q
+\]
+sends $0$ to an isolated point of a topological space $Q$, then
+$\operatorname{ind}D=1$.
+\end{lemma}
+
+\begin{proof}
+The restriction $D|_{\ker\ell}$ is surjective: if $Dw=y$, then
+$D(w-\ell(w)v)=y$. Its Fredholm index is $\operatorname{ind}D-1$.
+The implicit-function theorem makes the sliced zero set near $0$
+a manifold of that dimension. Continuity and injectivity of $q$
+make $0$ isolated in this zero set, so its dimension is zero.
+\end{proof}
+
 \begin{lemma}\label{lem:vertex}
 The pair $(L,T_\lambda)$ has a transverse four-generator Floer
 complex over $\Lambda_K$ whose differential is zero. In particular
@@ -2698,13 +2685,52 @@ near this time and target value. The variation
 \]
 preserves the two symmetries and the fixed round values.
 Its other three supports miss the strip, so its pairing with
-a proposed cokernel element is the same as that of $Y$.
-Unique continuation gives surjectivity of the universal
-linearization. This is the localized proof of
-\cite[Proposition~5.13]{KS02}, applied to the four companion maps;
-the ordinary injective-point argument is given in
-\cite[Sections~4--5]{FHS95}. Sard--Smale gives regularity for
-all nonstationary strips within the prescribed class of data.
+a cokernel element is the same as that of $Y$.
+Elliptic regularity and unique continuation therefore show that
+no nonzero cokernel element annihilates all such variations.
+This is the localized argument of \cite[Proposition~5.13]{KS02},
+applied to the four companion maps; the ordinary injective-point
+argument is given in \cite[Sections~4--5]{FHS95}.
+
+Use the Cayley chart
+\[
+ \begin{gathered}
+ J_C=J_{\mathrm{prod}}(I+C)(I-C)^{-1},\\
+ C=C^*,\qquad CJ_{\mathrm{prod}}+J_{\mathrm{prod}}C=0,\qquad \|C\|<1,
+ \end{gathered}
+\]
+where the adjoint and norm use the round product metric.
+Choose a countable family of smooth self-adjoint fields anticommuting
+with $J_{\mathrm{prod}}$, dense in the uniform norm among such fields
+with the prescribed support. Form a weighted $\ell^2$-sum whose
+weights ensure convergence in every $C^k$ norm. Symmetrize this
+coefficient map and restrict the parameters to a small ball. This
+gives a smooth family on a separable Hilbert space, with the
+prescribed symmetries and frozen values.
+The differential of the Cayley chart is a fibrewise isomorphism.
+Thus, at every parameter, uniform density of the coefficient fields
+gives uniform density of the allowed structure variations.
+
+Fix a strip $u$ and a sufficiently small positive exponential
+weight $\delta$. Write $D_u:W^{1,4}_\delta\to L^4_\delta$ for
+its Fredholm linearization. A structure variation $Y$ contributes
+$A_u(Y)=Y_t(u)(\partial_tu-X_H)$. Convergence to the chords gives
+$S>0$ such that $u(s,t)\in\mathcal K$ for $|s|>S$, so this
+variation vanishes on both tails. On the remaining compact window,
+\[
+ \|A_u(Y)\|_{L^4_\delta}\le C_{u,\delta}\|Y\|_{C^0}.
+\]
+If $Y_p$ is the structure variation associated to a parameter
+direction $p$, its derivative in the strip equation is
+$B_up=A_u(Y_p)$. Uniform approximation therefore gives approximation
+in the completed target. The range of $D_u$ is closed, and its
+cokernel $Q_u$ is finite-dimensional. The preceding annihilator argument and density
+show that no nonzero functional on $Q_u$ vanishes on all parameter
+directions. The image of $B_u$ in $Q_u$ is a linear subspace,
+so it is all of $Q_u$. The universal linearization is therefore
+surjective. Apply Sard--Smale in a countable cover by the usual
+exponentially weighted strip charts. This gives regularity for all
+nonstationary strips within the prescribed class of data.
 The height rotation preserves the round complex structure.
 Near each stationary strip, pulling back by this rotation
 therefore reduces the linearized equation to a constant strip
@@ -2735,8 +2761,9 @@ After an overall shift the four degrees are therefore
  \deg m_+=\deg M_-=1.
 \]
 
-Both symmetries act continuously on the space of nonstationary
-strips with its compact-open topology. The factor swap commutes
+Give the strip maps the compact-open topology on the compactified
+strip square. Both symmetries act continuously on the space of
+nonstationary strips. The factor swap commutes
 with longitudinal translation. Antipodal reversal,
 \begin{equation}\label{eq:antipodal-strip-reversal}
  r(u)(s,t)=\rho\bigl(u(-s,t)\bigr),
@@ -2744,11 +2771,45 @@ with longitudinal translation. Antipodal reversal,
 changes a translation by $a$ into a translation by $-a$.
 Their inverses have the same continuity properties, so both
 maps induce homeomorphisms of the translation quotients.
-They therefore preserve the isolated orbits. For the regular
-data just chosen, the quotient near a nonstationary strip is a
-manifold of dimension $\operatorname{ind}D_u-1$; its isolated
-points are precisely the index-one orbits. Hence both symmetries
-give bijections of the complete rigid-strip fibres used below.
+They therefore preserve the isolated orbits. We verify their
+grading by applying \Cref{lem:isolated-forward-slice}.
+
+Fix a nonstationary strip $u$ whose translation class is isolated.
+Use a boundary-adapted chart $b\mapsto u_b$ on an exponentially
+weighted $W^{1,p}$ space, with $p>2$ and a sufficiently small
+positive weight. Exponential decay \cite{RS01} puts the translation
+vector $\partial_su$ in this space, and differentiating the equation
+gives $D_u\partial_su=0$. Choose a smooth covector field $\beta$
+along $u$, supported in a compact subset of the strip interior, such that
+\[
+ \ell(b)=\int_{\R\times[0,1]}\beta(b)\,ds\,dt,
+ \qquad \ell(\partial_su)=1.
+\]
+The fibrewise inverse of the tubular coordinates on the support
+of $\beta$ defines a continuous phase $\Phi$ on nearby strip maps,
+with $\Phi(u_b)=\ell(b)$.
+For $u^a(s,t)=u(s+a,t)$, its shift derivative satisfies
+$\left.\frac{d}{da}\Phi(u^a)\right|_{a=0}=1$.
+The derivative remains continuous in the compact-open map
+topology: after translating the integration variable, it falls
+on the smooth compactly supported kernel defining the phase.
+The shift derivative is positive on a smaller neighbourhood.
+Strict monotonicity and the intermediate value theorem give a
+unique small shift to the phase-zero slice, depending continuously
+on the map. Translation acts freely on nonstationary strips.
+Continuity and compactness therefore exclude shifts in any fixed
+compact interval away from zero from identifying two sufficiently
+close maps. Uniform closeness on the compactified square also
+excludes sufficiently large shifts: on a fixed interior window
+the shifted map approaches an end chord, whereas $u$ has two
+distinct values at the same transverse time. Elliptic regularity
+and the weighted end estimates show that nearby zeros of the strip
+section define finite-energy strips. The zeros with $\ell(b)=0$ therefore map
+continuously and injectively to the translation quotient.
+\Cref{lem:isolated-forward-slice}
+now gives $\operatorname{ind}D_u=1$. Both symmetries therefore
+preserve the complete isolated fibres, and every strip in those
+fibres has the required index and grading.
 
 \emph{Completed counts and the boundary identity.}
 For fixed ends, \eqref{eq:relative-degree-area} bounds the energy

@@ -61,4 +61,13 @@ theorem roundTrineEquatorNativeVariation (hq : 2 < q) (i : Fin 3) {g : TriangleR
   · exact roundDiscEquatorNativeVariation hq a hx₂ (E(i) v).2
       ((sndₗ).contDiff.comp_contDiffOn hξ) he₂ z
 
+/-- Revision-43 compatibility name for the already proved actual raw
+factor projection. The original variation theorem/signature is retained. -/
+theorem roundTrineEquatorNativeVariation_raw_split (i : Fin 3)
+    (x : W(i)) {ξ : ℂ → V₁ × V₂} (hξ : ContDiffOn ℝ ∞ ξ closedDisc)
+    (hx : (x.val : ℂ → (V₁ × V₂) × (V₁ × V₂) × (V₁ × V₂)) =ᵐ[μ] jet ξ) :
+    (((E(i) x).1).val : ℂ → V₁ × V₁ × V₁) =ᵐ[μ] jet (fun z ↦ (ξ z).1) ∧
+      (((E(i) x).2).val : ℂ → V₂ × V₂ × V₂) =ᵐ[μ] jet (fun z ↦ (ξ z).2) := by
+  simpa only [Function.comp_def] using roundTrineEquator_represented_factors i x ξ hξ hx
+
 end JainFirst.NativeInterface.V2
