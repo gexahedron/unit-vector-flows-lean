@@ -152,12 +152,6 @@ def write_page(template, data, svg):
     page = template.replace("/*BLUEPRINT_DATA*/", payload)
     page = page.replace("<!--BLUEPRINT_DAG-->", svg)
     page = page.replace("<!--BLUEPRINT_LEGEND-->", legend)
-    revision = data["meta"].get("revision")
-    verification = data["meta"].get("integrationStatus", "")
-    label = f"Revision {revision}" if revision is not None else ""
-    if verification:
-        label = f"{label} · {verification}" if label else verification
-    page = page.replace("<!--BLUEPRINT_VERIFICATION-->", escape(label))
     (HERE / "index.html").write_text(page)
     (HERE / "dependency_graph.svg").write_text(svg)
 
