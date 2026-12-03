@@ -2,7 +2,7 @@
 
 **WARNING: everything below is written by a sloppy AI, we sincerely apologize for this.**
 
-The revision 41 delivery has recorded strict Lean checks on its pinned sources. Local source-aware replay and the combined aggregate check are still running; the blueprint header shows this integration state.
+The revision 41 additions have passed local source-aware strict Lean replay: 264 selected checks cover all 30 new revision 40/41 sources, all six new audits, including both standalone guards. The complete producer target inventory and combined current aggregate are still being checked; the blueprint header shows this integration state.
 
 Lean formalization of *S²-flows on bridgeless graphs*.
 
