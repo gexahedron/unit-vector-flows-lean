@@ -143,4 +143,23 @@ public import JainFirst.Pairwise.CobordismFixedBoundaryWeightedIndex
 public import JainFirst.Floer.RoundDiscProductDomain
 public import JainFirst.Floer.RoundDiscProductTube
 
+public import JainFirst.Pairwise.Revision41
+
+public import JainFirst.Floer.RoundTrineDiscEndpointAcceptance
+
+public import JainFirst.Floer.RoundDiscProductConstantEquator
+
+public import JainFirst.Pairwise.CobordismFixedBoundaryEndEnergy
+
+public import JainFirst.Floer.RoundDiscProductEquatorNativeFredholm
+public import JainFirst.Floer.RoundDiscProductTrineEquatorMarked
+public import JainFirst.Floer.RoundDiscProductZeroDomain
+public import JainFirst.Floer.RoundDiscProductFredholm
+public import JainFirst.Pairwise.CobordismFixedBoundaryActualExponentialJets
+public import JainFirst.Pairwise.CobordismFixedBoundaryAmbientEndJets
+public import JainFirst.Pairwise.MixedStageRelativeEndpointPlanes
+public import JainFirst.Pairwise.MixedStageCobordismDiscClassPlanarReduction
+public import JainFirst.Pairwise.MixedStageCobordismRelativeProductTangents
+public import JainFirst.Pairwise.NativeGraphUpperBoundaryDiscSplitWeights
+
 /-! The pairwise graph theorem and its geometric inputs. -/

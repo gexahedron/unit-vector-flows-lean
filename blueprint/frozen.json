@@ -4,7 +4,7 @@
     "Graph geometry",
     "Domains and selected data",
     "Weighted strip analysis",
-    "Native charts and integer index",
+    "Native charts and local index",
     "Stable extraction",
     "Nonlinear gluing",
     "Ordinary strips and minimal discs",
@@ -30,7 +30,7 @@
     },
     {
       "id": "weights",
-      "title": "A circulation over F₂(t)",
+      "title": "A generic circulation with local coefficient involutions",
       "group": "Graph and coefficients",
       "needs": []
     },
@@ -141,17 +141,6 @@
       ]
     },
     {
-      "id": "canonical-graph-index",
-      "title": "Graph-strip index on the actual signed square difference",
-      "group": "Weighted strip analysis",
-      "needs": [
-        "moving-boundary-index",
-        "gauge-winding-zero",
-        "square-frame-degree",
-        "decay"
-      ]
-    },
-    {
       "id": "carriers",
       "title": "Weighted strip completion",
       "group": "Weighted strip analysis",
@@ -214,10 +203,9 @@
     },
     {
       "id": "moving-boundary-index",
-      "title": "Relative index with two moving boundary planes",
+      "title": "Parity of moving-boundary strip operators",
       "group": "Weighted strip analysis",
       "needs": [
-        "endpoint-plane-phase",
         "vanishing-strip-potential",
         "strip-fredholm"
       ]
@@ -231,18 +219,8 @@
     {
       "id": "disc-index",
       "title": "Disc Riemann–Roch index",
-      "group": "Native charts and integer index",
+      "group": "Native charts and local index",
       "needs": []
-    },
-    {
-      "id": "index-additivity",
-      "title": "Relative-class index additivity",
-      "group": "Native charts and integer index",
-      "needs": [
-        "signed-classes",
-        "moving-boundary-index",
-        "strip-fredholm"
-      ]
     },
     {
       "id": "small-energy",
@@ -287,7 +265,7 @@
       "needs": [
         "principal-level",
         "height-mixed-decay",
-        "mixed-energy",
+        "degree-energy-bound",
         "bubble-energy",
         "equation-convergence"
       ]
@@ -450,27 +428,12 @@
     },
     {
       "id": "mixed-index",
-      "title": "Indices of ordinary mixed strips",
+      "title": "Local Fredholm dimensions of ordinary mixed strips",
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "pair-supports",
-        "index-additivity",
-        "strip-translation",
-        "canonical-graph-index",
-        "moving-boundary-index"
-      ]
-    },
-    {
-      "id": "mixed-energy",
-      "title": "Energy at fixed endpoints and index",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "mixed-index",
-        "native-class-area",
-        "full-window-area",
-        "block-area-maslov",
-        "same-circle-relative-index",
-        "constant-trine-class-area"
+        "strip-fredholm",
+        "strip-translation"
       ]
     },
     {
@@ -529,48 +492,6 @@
       ]
     },
     {
-      "id": "labelled-thom-integer",
-      "title": "Determinant winding on closed labelled classes",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "signed-classes"
-      ]
-    },
-    {
-      "id": "square-oriented-boundary",
-      "title": "Oriented boundary of the two-triangle square",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "native-labelled-square"
-      ]
-    },
-    {
-      "id": "two-square-winding",
-      "title": "Cancel the common vertical sides of two squares",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "square-oriented-boundary",
-        "labelled-thom-integer"
-      ]
-    },
-    {
-      "id": "tangent-determinant-rays",
-      "title": "Compare sections in the positive tangent rays",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "labelled-thom-integer"
-      ]
-    },
-    {
-      "id": "square-frame-degree",
-      "title": "Evaluate the closed class in extending complex frames",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "endpoint-plane-phase",
-        "two-square-winding"
-      ]
-    },
-    {
       "id": "native-capped-windows",
       "title": "Join the smooth caps to the actual strip windows",
       "group": "Ordinary strips and minimal discs",
@@ -589,94 +510,6 @@
       ]
     },
     {
-      "id": "same-circle-relative-index",
-      "title": "Relative integer index for the explicit height datum",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "closed-maslov-restrictions",
-        "native-labelled-square",
-        "canonical-graph-index",
-        "block-closed-integer"
-      ]
-    },
-    {
-      "id": "closed-maslov-restrictions",
-      "title": "Compare Maslov evaluations on closed labelled differences",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "signed-classes"
-      ]
-    },
-    {
-      "id": "block-lower-index",
-      "title": "Six hemisphere windings on the tilted lower torus",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "torus-hemisphere-phase",
-        "tangent-determinant-rays"
-      ]
-    },
-    {
-      "id": "block-upper-index",
-      "title": "The upper tangent section on the trine",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "tangent-determinant-rays",
-        "trine-maslov"
-      ]
-    },
-    {
-      "id": "block-closed-integer",
-      "title": "Identify the two closed block Maslov homomorphisms",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "block-lower-index",
-        "block-upper-index",
-        "closed-maslov-restrictions",
-        "labelled-thom-integer"
-      ]
-    },
-    {
-      "id": "block-area-maslov",
-      "title": "Area on a closed labelled block class",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "block-closed-integer",
-        "trine-periods"
-      ]
-    },
-    {
-      "id": "frame-loop-winding",
-      "title": "Maslov number of a closed unitary frame loop",
-      "group": "Ordinary strips and minimal discs",
-      "needs": []
-    },
-    {
-      "id": "endpoint-plane-phase",
-      "title": "Squared determinant of the boundary planes",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "frame-loop-winding"
-      ]
-    },
-    {
-      "id": "freezing-gauge-extension",
-      "title": "Extend the freezing gauge over the square",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "decay"
-      ]
-    },
-    {
-      "id": "gauge-winding-zero",
-      "title": "Remove the freezing gauge from the winding",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "freezing-gauge-extension",
-        "endpoint-plane-phase"
-      ]
-    },
-    {
       "id": "varying-vertex-data",
       "title": "Ordinary regular data with round boundary values and both symmetries",
       "group": "Ordinary strips and minimal discs",
@@ -688,17 +521,16 @@
         "paired-perturbation-window",
         "vertex-end-neighbourhood-exactness",
         "generic-strip-data",
-        "height-stationary-regularity",
-        "round-minimal-disc-charts"
+        "height-stationary-regularity"
       ]
     },
     {
       "id": "strip-compactness",
-      "title": "Finite ordinary mixed strip counts",
+      "title": "Energy-bounded ordinary strip finiteness",
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "ordinary-low-dimensional-compactification",
-        "mixed-energy",
+        "degree-energy-bound",
         "mixed-regularity",
         "strip-chart-coverage",
         "strip-translation"
@@ -727,7 +559,8 @@
         "trine-potential",
         "torus-potential",
         "edge-disc-character",
-        "round-minimal-disc-charts"
+        "round-minimal-disc-charts",
+        "laurent-count-algebra"
       ]
     },
     {
@@ -764,7 +597,7 @@
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "continuation-regularity",
-        "mixed-energy",
+        "degree-energy-bound",
         "strip-gluing",
         "capped-weights",
         "ordinary-low-dimensional-compactification",
@@ -986,14 +819,6 @@
       ]
     },
     {
-      "id": "canonical-stage-count",
-      "title": "Canonical exponent for a finite stage count",
-      "group": "Disc weights",
-      "needs": [
-        "quotient-exponents"
-      ]
-    },
-    {
       "id": "coincidence-degree",
       "title": "Positivity of trine diagonal intersections",
       "group": "Disc weights",
@@ -1098,15 +923,8 @@
       "group": "The four vertex generators",
       "needs": [
         "semilinear-vertex-cancellation",
-        "universal-count-specialization"
-      ]
-    },
-    {
-      "id": "strip-end-order",
-      "title": "Transpose between strip end conventions",
-      "group": "The four vertex generators",
-      "needs": [
-        "vertex-zero"
+        "weights",
+        "laurent-count-algebra"
       ]
     },
     {
@@ -1119,8 +937,8 @@
         "pair-square",
         "varying-vertex-data",
         "reference-gauge",
-        "universal-trine-coefficients",
-        "universal-count-specialization",
+        "weights",
+        "laurent-count-algebra",
         "vertex-factor-swap-transport",
         "native-isolated-index-one"
       ]
@@ -1137,10 +955,7 @@
       "group": "The four vertex generators",
       "needs": [
         "split-strip-sum",
-        "vertex-model",
-        "factor-cap-insertion",
-        "strip-end-order",
-        "native-isolated-index-one"
+        "vertex-model"
       ]
     },
     {
@@ -1153,19 +968,16 @@
     },
     {
       "id": "strip-reversal",
-      "title": "Reversal of full finite strip fibres and their weights",
+      "title": "Reversal of complete strip fibres and their weights",
       "group": "The four vertex generators",
       "needs": [
         "reference-gauge",
         "labelled-evaluation",
         "trine-antipodal",
         "torus-character",
-        "varying-vertex-data",
         "round-height-data",
-        "native-klein-freeness",
-        "universal-trine-coefficients",
         "native-reversal-quotient",
-        "native-isolated-index-one"
+        "involutive-scalar-counts"
       ]
     },
     {
@@ -1217,7 +1029,7 @@
       "needs": [
         "fixed-insertion-ratio",
         "inserted-representative",
-        "canonical-stage-count"
+        "laurent-stage-count"
       ]
     },
     {
@@ -1259,10 +1071,11 @@
     },
     {
       "id": "split-strip-sum",
-      "title": "Unrestricted product sums without global stationary isolation",
+      "title": "Complete Laurent sums on the isolated product carrier",
       "group": "The four vertex generators",
       "needs": [
-        "isolated-product"
+        "isolated-product",
+        "factor-cap-insertion"
       ]
     },
     {
@@ -1273,7 +1086,7 @@
         "height-orientation-grading",
         "strip-reversal",
         "involutive-scalar-counts",
-        "universal-trine-coefficients",
+        "weights",
         "native-isolated-index-one"
       ]
     },
@@ -1663,7 +1476,7 @@
         "cylindrical-test-curves",
         "continuation-energy-identity",
         "long-neck-collar-bound",
-        "mixed-energy"
+        "degree-energy-bound"
       ]
     },
     {
@@ -1724,11 +1537,11 @@
     },
     {
       "id": "joint",
-      "title": "Construct the six fields of the graph count witness",
+      "title": "Construct the six fields for the generic Laurent count witness",
       "group": "The graph theorem",
       "needs": [
         "weights",
-        "canonical-stage-count",
+        "laurent-stage-count",
         "pair-square",
         "split-chords",
         "product-model",
@@ -1832,31 +1645,18 @@
       ]
     },
     {
-      "id": "universal-trine-coefficients",
-      "title": "Universal coefficient domain and its factor-swap involution",
-      "group": "The four vertex generators",
-      "needs": []
-    },
-    {
       "id": "involutive-scalar-counts",
       "title": "Free involution counts with an endpoint scalar",
       "group": "The four vertex generators",
-      "needs": []
+      "needs": [
+        "laurent-count-algebra"
+      ]
     },
     {
       "id": "semilinear-vertex-cancellation",
       "title": "Cross-circle cancellation by the semilinear swap",
       "group": "The four vertex generators",
       "needs": []
-    },
-    {
-      "id": "universal-count-specialization",
-      "title": "Specialization of the supplied finite vertex count",
-      "group": "The four vertex generators",
-      "needs": [
-        "universal-trine-coefficients",
-        "semilinear-vertex-cancellation"
-      ]
     },
     {
       "id": "native-klein-freeness",
@@ -1894,13 +1694,12 @@
       "needs": [
         "bubble-energy",
         "mixed-index",
-        "index-additivity",
         "disc-index",
         "round-minimal-disc-charts",
         "trine-periods",
         "edge-disc-character",
-        "block-area-maslov",
-        "trace-maslov"
+        "trace-maslov",
+        "local-index-gluing"
       ]
     },
     {
@@ -1914,7 +1713,7 @@
         "class-stabilization",
         "ordinary-index-two-bubble-control",
         "small-energy",
-        "mixed-energy",
+        "degree-energy-bound",
         "mixed-regularity",
         "height-mixed-decay"
       ]
@@ -1934,15 +1733,14 @@
       "title": "The geometric semilinear factor-swap gauge",
       "group": "The four vertex generators",
       "needs": [
-        "varying-vertex-data",
-        "native-klein-freeness",
         "doubled-trine-character",
         "torus-character",
         "labelled-evaluation",
         "reference-gauge",
-        "universal-trine-coefficients",
-        "native-isolated-index-one",
-        "native-reversal-quotient"
+        "weights",
+        "native-reversal-quotient",
+        "round-height-data",
+        "laurent-count-algebra"
       ]
     },
     {
@@ -1952,8 +1750,7 @@
       "needs": [
         "mixed-index",
         "mixed-regularity",
-        "strip-translation",
-        "strip-compactness"
+        "strip-translation"
       ]
     },
     {
@@ -1997,7 +1794,8 @@
       "group": "The four vertex generators",
       "needs": [
         "height-chords",
-        "mixed-index"
+        "moving-boundary-index",
+        "height-mixed-decay"
       ]
     },
     {
@@ -2032,7 +1830,7 @@
     {
       "id": "compact-disc-completion-map",
       "title": "Native compact-disc completion and weak Sobolev graph",
-      "group": "Native charts and integer index",
+      "group": "Native charts and local index",
       "needs": []
     },
     {
@@ -2053,6 +1851,46 @@
       "group": "Replacing one edge",
       "needs": [
         "trace"
+      ]
+    },
+    {
+      "id": "laurent-count-algebra",
+      "title": "Complete counts over integer Laurent series",
+      "group": "Disc weights",
+      "needs": []
+    },
+    {
+      "id": "laurent-stage-count",
+      "title": "Complete native stage counts",
+      "group": "Disc weights",
+      "needs": [
+        "quotient-exponents",
+        "laurent-count-algebra"
+      ]
+    },
+    {
+      "id": "degree-energy-bound",
+      "title": "Energy bounds from the integral labelled degree",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "integral-stage-degrees",
+        "labelled-evaluation",
+        "native-class-area",
+        "constant-trine-class-area",
+        "trine-periods",
+        "antidiagonal-area",
+        "torus-character",
+        "trace-maslov"
+      ]
+    },
+    {
+      "id": "local-index-gluing",
+      "title": "Local index additivity at broken and bubbled curves",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "mixed-index",
+        "disc-index",
+        "strip-fredholm"
       ]
     }
   ]
