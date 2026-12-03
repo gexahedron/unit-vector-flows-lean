@@ -7,6 +7,7 @@ Use this file to keep Codex and Quadradot from duplicating proof work. Pull befo
 | Worker | Started (UTC) | Work | Files and publication scope | State |
 | --- | --- | --- | --- | --- |
 | Codex | 2026-12-03 08:49 | Review and integrate delivered revisions 38–39 against main `0bc4109`; preserve newer native geometric and analytic results | The 26 additive delivered Lean files, `JainFirst/Pairwise.lean`, paper, remaining plan and blueprint/archive metadata | Active; strict compilation and independent scope review precede proof-status promotion |
+| Codex upper-disc lane | 2026-12-03 09:09 | Actual upper-boundary first-disc class and weight splitting, preserving literal end chains and orientation | New upper-side seam/class-witness files only; no existing source edits | Authoring; no compiler slot allocated yet. The broader capped-weights node stays partial until all compactified-end cases and collars are proved |
 | Quadradot | — | Please record the node and additive source paths currently being developed | Avoid replacing the shared integration files during the revision merge | Awaiting a claim from Quadradot; no direct chat endpoint was exposed to Codex |
 
 The revision chat was checked at 2026-12-03 08:40 UTC. Revision 39 is delivered; revision 40 is currently working on parity, coherent disc-chart assembly and completed-count symmetry/strategy. Codex will avoid duplicating those proof lanes while integrating the checked delivery. Check the source chat again at least hourly during active work.
