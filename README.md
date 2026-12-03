@@ -39,9 +39,11 @@ Seven superseded delivered trace files are omitted in favour of this upstream co
 
 [Stationary height inverse](JainFirst/Pairwise/TrineHeightStationaryLocal.lean) · [Round potential](JainFirst/Pairwise/TrineRoundPotential.lean) · [Hamiltonian cut controls](JainFirst/Floer/HamiltonianBreakPhysicalCuts.lean) · [Sphere-end identification](JainFirst/Pairwise/SphereEndHamiltonianIdentification.lean).
 
+For native first-sphere height strips with the same ordered ends, the [actual relative index and energy formula](JainFirst/Pairwise/TrineSpatialIndexHeightNativePair.lean) now identifies the integer Fredholm-index difference with the signed geometric Maslov value, and the difference of their energies with π times that value.
+
 ## The remaining geometric construction
 
-The active obligations are symmetric nonstationary regularity and full native strip quotient-chart coverage; actual relative integer index and intrinsic height parity; nonlinear native minimal-disc charts and their compatibility with the actual marked quotient, products and transports; continuation and inverse-homotopy tails; complete low-dimensional compactifications and gluing; integral character covariance and universal unit endpoint gauges; the weighted two-ended edge comparison; and assembly of the `CountWitness` fields. The [remaining-work plan](leftover_plan.md) gives their exact scope.
+The active obligations are symmetric nonstationary regularity and full native strip quotient-chart coverage; mixed and fixed-boundary cobordism index comparisons and intrinsic height parity; nonlinear native minimal-disc charts and their compatibility with the actual marked quotient, products and transports; continuation and inverse-homotopy tails; complete low-dimensional compactifications and gluing; integral character covariance and universal unit endpoint gauges; the weighted two-ended edge comparison; and assembly of the `CountWitness` fields. The [remaining-work plan](leftover_plan.md) gives their exact scope.
 
 `StageCounts.rigid` uses every native isolated translation orbit. Full regular quotient charts are required to identify that carrier with regular index-one counts. The topological symmetry argument preserves this requirement. Intrinsic parity is also essential: ungraded symmetry relations and the square-zero equation alone do not force the four-generator differential to vanish.
 

@@ -22,7 +22,7 @@ The remaining selection work is to attach the compact-window/Baire/tail separati
 
 ## 2. Attach the actual relative index and intrinsic grading
 
-The existing tangent-pairing signs give the orientation behaviour at the four height chords. The generic relative-index APIs and compact value-coefficient index-stability results are also available. What remains is their attachment to the actual arbitrary height-strip operators and boundary frames, giving the relative integer index–area formula and the mod-two intersection grading used in the vertex matrix.
+The [actual relative index theorem](JainFirst/Pairwise/TrineSpatialIndexHeightNativePair.lean) gives the Fredholm-index difference for any two actual height strips with the same ordered ends, on a common positive interval of weights. The difference is the native signed determinant Maslov value, and the difference of the physical energies is π times that integer. The tangent-pairing signs at the four height chords are known. Attach the mod-two intersection grading used in the vertex matrix; the separate proper-stage and fixed-boundary cobordism index comparisons are not established by this same-ended theorem.
 
 The new symmetry proof removes a different obligation. Native reversal induces a homeomorphism of the translation quotient and hence a bijection of all isolated orbits. The literal factor swap is the composition of the reversals for $\rho$ and $P\rho$. Its two longitudinal reflections cancel. Once the regular isolated/index-one identification is available, both maps transport the rigid fibres without a separate construction of symmetry-induced weighted Sobolev source and target isomorphisms.
 

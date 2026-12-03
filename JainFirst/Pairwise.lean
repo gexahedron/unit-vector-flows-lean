@@ -103,4 +103,6 @@ public import JainFirst.Pairwise.TrineSpatialNormalizedComplexFrame
 public import JainFirst.Pairwise.NativeGraphSelectedBreakWeights
 public import JainFirst.Pairwise.NativeGraphFiniteSelectedBreakWeights
 
+public import JainFirst.Pairwise.TrineSpatialIndexHeightNativePair
+
 /-! The pairwise graph theorem and its geometric inputs. -/
