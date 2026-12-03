@@ -1,3 +1,9 @@
+# Current blueprint preservation
+
+Formalization49 retains exactly208 active full-proof prerequisites and440 arrows. All235 archive records and443 catalogue IDs remain. The R45 manuscript, references, layout locks and previous history are unchanged. New proofs enrich existing cards; they add no helper nodes. Corrected gluing, coherent collars/square and proper-stage continuation remain open. Source/evidence review and producer verification are recorded separately from pending local replay of newer additions.
+
+The historical revision37 pruning account follows; its counts refer to that earlier snapshot.
+
 # Revision 37 blueprint pruning
 
 The active diagram is exactly the prerequisite closure of the full-proof node, as requested. It has 227 nodes and 484 arrows. The separate archive contains 212 records; the full catalogue still contains 439. The original 400-node snapshot and its reference index are unchanged.

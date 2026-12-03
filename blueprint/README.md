@@ -1,32 +1,25 @@
-# Jain’s first conjecture
+# Jain’s first conjecture blueprint
 
-The revision-37 blueprint contains exactly 227 prerequisites of the full-proof node and 484 dependency arrows. Click a node for its mathematical statement, source files, status and references. [Interactive blueprint](index.html) · [SVG](dependency_graph.svg) · [Paper](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf).
+[Open the current blueprint](index.html) · [Paper](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) · [Remaining work](../leftover_plan.md).
 
-The proof fixes round complex structures at both time boundaries throughout the compact-stage strip and continuation arguments. Actual finite round disc fibres are handled by rotations and explicit hemispheres. Revision 37 transports the complete isolated strip carrier by homeomorphisms of the translation quotient, uses direct ordinary height-tail estimates, proves confined height-strip rigidity by finite energy and local exactness, and takes the trace coefficient exponent directly from its normalized geometric half-Maslov character.
+The actual `blueprint/index.html` contains the Formalization49 evidence on the unchanged full-proof prerequisite closure: **208 active nodes and440 dependency arrows**. The separate [archive](archived.html) preserves235 records; the complete catalogue has443. Every active node is needed by the full-proof node. Historical and reusable formalizations remain preserved outside this active view.
 
-Four former prerequisites are now archived: separate weighted operator conjugacy for the vertex symmetries; the independent trace area-exponent route; compact-family interpolation coercivity; and the balanced-to-height interpolation gap. Ordinary quotient-chart coverage, intrinsic parity, actual continuation estimates, compactification/gluing and universal coefficient gauges remain active. Removing an unused route does not prove its former obligations.
+The prescribed-height trine pair has original native acceptance and whole original isolated-fibre finiteness. Formalization49 adds the actual critical first-disc marked attachment, whole neck and punctured compact-square body, original finite integral class and eventual source class/coefficient conservation on the same physical witness. Original isolated pairs also construct genuine Hamiltonian pregluing tubes with a uniform positive fibre radius. Corrected gluing, uniqueness, coverage, coherent collars, the native geometric square, proper-stage continuation and the full geometric witness remain open.
 
-The latest GitHub main closes the actual incoming hemisphere Maslov evaluations and the full-trace monotonicity identity. The remaining trace-character work concerns its geometric sphere-end restrictions and outgoing Hamiltonian transport. The fixed round minimal-disc development uses normalized affine representatives, polynomial right-solutions, the actual completion map and a bounded marked source slice; its nonlinear chart and quotient attachments remain explicit.
+The complete original lower-Clifford endpoint and exact pushed-round prescribed-image/time-one endpoints are source-reviewed. Further product branes and independently prescribed target structures remain. The locally accepted integral cylindrical coefficient packet retains its strict/audit/postflight review; shared split data and independent-data continuation remain unfinished.
 
-The [archive](archived.html) contains 212 auxiliary or superseded milestones. These records are outside the active proof graph and retain their statements, evidence and pruning reasons. Existing bookmarks redirect to them. The earlier [torus-generation diagram](torus_generation.html) is also available.
+Producer evidence for49 covers876 selected strict targets in an exact3904-project-source closure, with160 current fingerprints new since48 and3744 exact prior fingerprints reused. The exhaustive120-origin audit covers3128 declarations, including2087 private, with only `propext`, `Classical.choice` and `Quot.sound`. This producer evidence is separate from pending local Darwin replay of the60 new49 files and newer upstream modules. The published local seven-file coefficient acceptance and all earlier accepted scopes retain their exact recorded boundaries.
 
-## Build and preview
+## Rebuild
 
 From the repository root, run:
 
 ```sh
 python3 blueprint/build.py
-python3 blueprint/serve.py
 ```
 
-Open `http://127.0.0.1:8765/blueprint/index.html`. Green marks a formalized statement, blue partial progress, white an open step and purple a conditional implication. Counts of these statuses are not estimates of the amount of mathematical work completed.
+This regenerates the same `blueprint/index.html` path. Refresh that file in the browser after rebuilding. The optional `python3 blueprint/serve.py` serves those same files locally.
 
-Edit `milestones.json` for proof status and Lean evidence. Edit `math-references.json` for citations. The build checks source paths, manuscript fingerprints and reading locations. To check local copies of the cited external editions, use `python3 blueprint/build.py --reference-dir /path/to/reference-pdfs`.
+Edit `milestones.json` for statements, status and source evidence, and `math-references.json` for citations. Green means the full stated node is formalized; a narrower theorem adds evidence without closing its broader node. Status counts do not measure the amount of mathematical work completed.
 
-The node IDs, titles, prerequisites and layout are locked in `frozen.json`, `frozen_layout.json` and `frozen.lock.json`. An authorized structural change can be recorded with `python3 blueprint/build.py --freeze 'reason for the change'`. This step requires Graphviz.
-
-## Preservation and scope
-
-The original 400-node snapshot and its reference index remain unchanged. The current 439-record catalogue is partitioned into 227 active and 212 archived records. [Decisions](pruning/decisions.json) and the [manifest](pruning/manifest.json) record the exact GitHub base, delivery provenance and reason for every retained or archived node.
-
-Every build validates the exact target prerequisite closure, the active/archive partition, preservation of all original records, source paths, manuscript fingerprints, reference locations, the dependency DAG and the layout lock. Dependencies describe mathematical necessity rather than every internal Lean import. Superseded delivered trace implementations are replaced by the current upstream geometric construction, with the required period and coefficient conclusions supplied by its half-Maslov companion.
+The build checks exact target closure, active/archive partition, all original records and source paths, manuscript fingerprints and reading locations, references, the DAG and frozen layout. IDs, titles, prerequisites and layout are locked by `frozen.json`, `frozen_layout.json` and `frozen.lock.json`. The R45 manuscript and all archive/history/reference bytes are preserved. No new helper node or structural pruning is needed for49.
