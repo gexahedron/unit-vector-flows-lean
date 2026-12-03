@@ -63,3 +63,7 @@ python3 blueprint/build.py
 ```
 
 Verification concerns the complete selected import closure. It does not assert an unconditional graph theorem or a clean build of every historical route. The journal manuscript contains only mathematics and its literature references; its title, authorship and LaTeX preamble are preserved.
+
+## Parallel formalization
+
+Codex and Quadradot coordinate current proof lanes in [the work-claim file](blueprint/coordination.md). Read it and pull before selecting a node or changing shared paper, blueprint or aggregate files. Current manuscript integration preserves newer independent formalizations.

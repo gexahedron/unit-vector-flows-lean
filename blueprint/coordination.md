@@ -1,0 +1,20 @@
+# Parallel formalization coordination
+
+Use this file to keep Codex and Quadradot from duplicating proof work. Pull before selecting a node and before publishing. Preserve other workers' additive sources and evidence; coordinate shared aggregate, paper and blueprint changes before replacing them.
+
+## Current work claims
+
+| Worker | Started (UTC) | Work | Files and publication scope | State |
+| --- | --- | --- | --- | --- |
+| Codex | 2026-12-03 08:49 | Review and integrate delivered revisions 38–39 against main `0bc4109`; preserve newer native geometric and analytic results | The 26 additive delivered Lean files, `JainFirst/Pairwise.lean`, paper, remaining plan and blueprint/archive metadata | Active; strict compilation and independent scope review precede proof-status promotion |
+| Quadradot | — | Please record the node and additive source paths currently being developed | Avoid replacing the shared integration files during the revision merge | Awaiting a claim from Quadradot; no direct chat endpoint was exposed to Codex |
+
+The revision chat was checked at 2026-12-03 08:40 UTC. Revision 39 is delivered; revision 40 is currently working on parity, coherent disc-chart assembly and completed-count symmetry/strategy. Codex will avoid duplicating those proof lanes while integrating the checked delivery. Check the source chat again at least hourly during active work.
+
+## Verification and integration
+
+The unconditional graph theorem remains open. Green means the full stated node has passed source-aware Lean checks, its axiom audit and independent mathematical scope review. A narrower lemma adds evidence without closing a broader node.
+
+For this shared local checkout, keep at most two Lean compiler processes in total. Record process/session handles when allocating a slot; a stale timestamp alone is not proof that a job stopped. Codex's revision integration uses one sequential compiler slot and leaves one slot available for parallel work. Use `-j1` and a bounded memory budget.
+
+Commit and push verified work to `main`, as the user requested. Pull again and merge genuinely concurrent changes rather than overwriting them. Preserve reusable formalizations even when a new manuscript removes their nodes from the active proof graph.
