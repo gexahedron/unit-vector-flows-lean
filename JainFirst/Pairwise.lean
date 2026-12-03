@@ -139,4 +139,8 @@ public import JainFirst.Pairwise.HamiltonianImageContinuationTrineParameterSecti
 public import JainFirst.Pairwise.HamiltonianImageContinuationBoundaryReadback
 public import JainFirst.Pairwise.CobordismFixedBoundarySpatialCoefficients
 
+public import JainFirst.Pairwise.CobordismFixedBoundaryWeightedIndex
+public import JainFirst.Floer.RoundDiscProductDomain
+public import JainFirst.Floer.RoundDiscProductTube
+
 /-! The pairwise graph theorem and its geometric inputs. -/
