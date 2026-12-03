@@ -164,4 +164,6 @@ public import JainFirst.Pairwise.NativeGraphUpperBoundaryDiscSplitWeights
 
 public import JainFirst.Floer.NativeStripUpperDiscMainComponent
 
+public import JainFirst.Pairwise.NativeCylindricalEndsSimultaneousImage
+
 /-! The pairwise graph theorem and its geometric inputs. -/
