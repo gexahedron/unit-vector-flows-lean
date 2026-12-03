@@ -14,7 +14,7 @@ open scoped BigOperators ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Floer.V4
 
-open Floer NativeInterface.V2 JainFirst.Native.StripAnalysis JainFirst.StripGluing
+open Floer NativeInterface.V2 JainFirst.Native.StripAnalysis JainFirst.Native.Slice.Block JainFirst.StripGluing
 
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
@@ -48,6 +48,7 @@ local notation "fromWhole" => (fun R i ↦ spatialSpliceFromWholeFrame eL eR (J 
 local notation "Model" => (![P,(fun side _ ↦ B side),Q] : Fin 3 → PlaneField)
 local notation "shift" => (fun R : ℝ ↦ (![R,0,-R] : Fin 3 → ℝ))
 
+omit [FiniteDimensional ℝ E] in
 private theorem spatialSpliceModelPlanes_eq_shifted (R : ℝ) (i : Fin 3) :
     spatialSpliceModelPlanes P Q B R i = shiftedStripPlanes (Model i) (shift R i) := by
   fin_cases i
@@ -94,10 +95,15 @@ theorem exists_spatialChordSplice_fixedWeight_rightInverse
     have h' := (div_le_iff₀ hε).1 h
     rw [div_mul_eq_mul_div]
     exact (div_le_iff₀ hR₀).2 (by nlinarith only [h'])
-  obtain ⟨b,c,hb,_,hPart,hB⟩ := exists_spatialSplice_threeFibreMaps A hσ ψ S T eL eR B h16 hT
+  have hMaps := exists_spatialSplice_threeFibreMaps A hσ ψ S T eL eR B h16 hT
     hS.1 hS.2 hM₀ hM₁ hM₂ hM₃ (fun i z hz ↦ (hN i z hz).1)
     (fun i z hz ↦ (hN i z hz).2.1) (fun i z hz ↦ (hN i z hz).2.2.1)
     (fun i z hz ↦ (hN i z hz).2.2.2) 4
+  have hModel : spatialSpliceModelPlanes P Q B R =
+      fun i ↦ shiftedStripPlanes (Model i) (shift R i) :=
+    funext (spatialSpliceModelPlanes_eq_shifted B R)
+  rw [hModel] at hMaps
+  obtain ⟨b,c,hb,_,hPart,hB⟩ := hMaps
   have hA' : ∀ᵐ z ∂ν, ∀ v : E,
       stripSmoothWeightSpliceSymbol (coeff R) δ z (0,v,0) = v := by
     filter_upwards [stripSmoothWeightSpliceSymbol_ae (coeff R) δ,hA R] with z hz ha v
@@ -116,7 +122,6 @@ theorem exists_spatialChordSplice_fixedWeight_rightInverse
       · exact contDiffOn_const
       · exact hS.1.clm_inverse hS.2
       · exact contDiffOn_const
-  simp only [spatialSpliceModelPlanes_eq_shifted] at b c
   exact ⟨b,c,hPart,hB,hBound⟩
 
 end JainFirst.Floer.V4
