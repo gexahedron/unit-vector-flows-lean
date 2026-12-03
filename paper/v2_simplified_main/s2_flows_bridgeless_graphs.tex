@@ -385,10 +385,11 @@ Lagrangian submanifolds of a product of two-spheres. The vertex
 constraints are equilateral-triangle Lagrangians, and the edge
 constraints are antidiagonal spheres. A nowhere-zero circulation
 over a rational function field of characteristic two determines
-weights for Floer complexes of pairs. We count strips with formal
-Laurent series. Two commuting geometric involutions, together with
-automorphisms of the coefficient field, give nonvanishing against
-the product of equators.
+weights for Floer complexes of pairs. Monotonicity and the relative
+index formula make the required strip counts finite.
+Two commuting geometric involutions, together with automorphisms
+of the coefficient field, give nonvanishing against the product
+of equators.
 An explicit Lagrangian cobordism then replaces each pair of equators
 by an antidiagonal sphere. Its monotonicity and coefficient character
 follow from the relative homology sequence and Mayer--Vietoris.
@@ -459,12 +460,13 @@ function field of characteristic two and assign the same weight
 $\lambda_e=f_e^{-1}$ to the two hemispheres of each half-edge sphere.
 At a vertex, the relation
 $f_1+f_2+f_3=0$ makes the disc potential vanish. The vertex
-complex has four generators. Antipodal reversal pairs the strips
-whose ends lie on one intersection circle. A permutation of two
-sphere factors acts together with an involution of the coefficient
-field on the remaining counts. Independent variables in the circulation
-give this involution explicitly. The square-zero identity then forces all
-coefficients to vanish. A rotation in one sphere gives the four
+complex has four generators. The relative index formula makes
+every fixed-end rigid strip fibre finite, with one energy. Antipodal reversal pairs
+the strips whose ends lie on one intersection circle. A permutation
+of two sphere factors acts together with an involution of the
+coefficient field on the remaining finite counts. Independent
+variables in the circulation give this involution explicitly.
+The square-zero identity forces all these counts to vanish. A rotation in one sphere gives the four
 generators, and their oriented intersection signs determine the
 grading. The counting data respect both symmetries and are round
 at the two time boundaries. Homogeneity makes the boundary discs
@@ -568,10 +570,8 @@ Unless another coefficient ring is specified, throughout
 Sections~\ref{sec:intersection}--\ref{sec:proof}, $K$ denotes a
 field of characteristic $2$. In the graph application we use the
 rational function field over $\Ftwo$ constructed in
-Section~\ref{sec:proof}. We write $K^\times$ for its multiplicative group and
-$\Lambda_K=K((\mathsf T))$ for the field of formal Laurent series in
-one variable $\mathsf T$. Floer complexes and cohomology are taken over
-$\Lambda_K$.
+Section~\ref{sec:proof}. We write $K^\times$ for its multiplicative group.
+All Floer complexes and cohomology groups are taken over $K$.
 
 \Needspace{8\baselineskip}
 
@@ -579,8 +579,8 @@ $\Lambda_K$.
 
 Let $M=(S^2)^N$, with every factor of area $4\pi$.
 Write $p_i:M\to S^2$ for the coordinate projections and $S_i$
-for the positively oriented factor sphere classes. The compact Lagrangians used below are connected and orientable. A monotone Lagrangian in $M$ satisfies
-$\omega=\pi\mu$, because $\omega(S_i)=4\pi$ and $\mu(S_i)=4$.
+for the positively oriented factor sphere classes. The compact Lagrangians used below are connected and orientable. The monotonicity constant of a monotone Lagrangian in $M$ is
+$\pi$, since $\omega(S_i)=4\pi$ and $\mu(S_i)=4$.
 Its minimal Maslov number is therefore even and at least two.
 
 Fix a field $K$ of characteristic two and units $q_i\in K$.
@@ -621,7 +621,7 @@ therefore identifies
  H^2(M;A)&\cong\operatorname{Hom}(H_2(M),A).
  \end{aligned}
 \]
-These are the Kronecker maps: the possible
+The isomorphisms are the Kronecker maps; the
 $\operatorname{Ext}^1(H_1,A)$ terms vanish. Consequently
 $\delta_L$ gives a relative cohomology class $\beta_L$,
 and the restriction condition says that these classes lift
@@ -709,45 +709,33 @@ $\partial[u:x\to y]=e_y-e_x$. Choose reference classes $r_x$
 with end chain $e_x-e_*$ and let $g_x$ be the unit corresponding
 to $(\mathscr E-\mathscr E')(r_x)$. Then changing from $\mathscr E$ to $\mathscr E'$ multiplies
 the weight of $u:x\to y$ by $g_xg_y^{-1}$ and conjugates every
-count matrix by diagonal units. The same construction applies to the
-cylindrical ambient space $\CC\times M$ used below.
+count matrix by diagonal units. The construction also applies in $\CC\times M$.
 
 
-\paragraph{Integral area exponents.}
-Orientability makes the relative Maslov class even. Apply the same
-labelled-chain construction to the integral characters $\mu_L/2$,
-whose common restriction to an absolute class $S$ is
-$2\sum_i\deg((p_i)_*S)$. This gives an additive evaluation
-$\ell:\mathcal P\to\mathbb Z$. On every closed labelled class $a$,
+\paragraph{Closed classes and relative indices.}
+For a closed labelled class $a$, let $\mu(a)$ be its Maslov index.
+Fill its labelled boundary loops in the simply connected ambient
+manifold. This expresses $a$ as a sum of ordinary relative classes.
+The Maslov index is the sum of their Maslov indices; changing a
+filling changes the corresponding sphere and disc terms by opposite
+amounts. Since each boundary Lagrangian has monotonicity constant $\pi$,
 \begin{equation}\label{eq:closed-labelled-area}
- \omega(a)=2\pi\ell(a).
+ \omega(a)=\pi\mu(a).
 \end{equation}
-Indeed, fill the labelled boundary loops in the simply connected
-ambient manifold. The resulting decomposition expresses $a$ as
-a sum of ordinary relative classes, on each of which the equality
-follows from monotonicity. In the graph application we take
-$\ell=\sum_e\mathscr E_{\mathbb Z,e}$, using the degree characters of
-\Cref{lem:graph-integral-weights}.
 
-Give a strip the weight
-\begin{equation}\label{eq:completed-weight}
- \widehat w(u)=w(u)\mathsf T^{\ell([u])}\in\Lambda_K^\times.
+Let $u,v$ have the same ordered ends in a fixed-boundary strip
+problem. Write $D_u,D_v$ for their linearizations in the map
+variable, without any external parameter directions. The relative
+index formula \cite[Section~7]{RS95} gives
+\begin{equation}\label{eq:relative-index-area}
+ \operatorname{ind}D_u-\operatorname{ind}D_v
+ =\mu([u]-[v])
+ =\frac{1}{\pi}\left(\int u^*\omega-\int v^*\omega\right).
 \end{equation}
-Both evaluations are additive under sewing, so the completed weights
-multiply under gluing. Their sphere and disc restrictions are
-\[
- \widehat\chi(S)=\chi(S)\mathsf T^{2\sum_i\deg((p_i)_*S)},
- \qquad
- \widehat\delta_L(B)=\delta_L(B)\mathsf T^{\mu(B)/2}.
-\]
-The closed-class comparison therefore applies directly with coefficient
-group $\Lambda_K^\times$. A change of compatible evaluations rescales
-generators by one endpoint unit; for the monomial choices made here,
-this unit has the form $c\mathsf T^m$. A Maslov-two disc contributes
-the common factor $\mathsf T$, and a positive factor sphere contributes
-$\mathsf T^2$. We use the usual area completion of Floer counts
-\cite[Section~3.4.1]{Sm15}. The integral evaluation $\ell$ makes ordinary
-Laurent series sufficient; the energy bounds below verify summability.
+The asymptotic operators are fixed in this comparison. The interior
+Hamiltonian and almost complex structure may vary through a family
+with those ends. In particular, fixing the ends and the Fredholm
+index fixes the area.
 
 \paragraph{Fixed boundary structures.}
 For each compact Lagrangian $L$ used below, fix a compatible
@@ -787,24 +775,24 @@ Our Hamiltonian convention is
  \iota_{X_H}\omega=-dH,\qquad
  u_s+J_{s,t}(u_t-X_{H_{s,t}})=0.
 \]
-The complex $\CF_\chi(P,Q)$ is the $\Lambda_K$-vector space generated
+The complex $\CF_\chi(P,Q)$ is the $K$-vector space generated
 by the intersection points after a transverse Hamiltonian perturbation.
-Its differential $D$ counts all rigid strips with weights
-$\widehat w(u)$. We write $x\to y$ for a strip with limit $x$ at
+Its differential $D$ counts all rigid strips with weights $w(u)$.
+Here a rigid strip is a nonstationary strip of Fredholm index one,
+taken modulo longitudinal translation. The energy bounds below make
+these counts finite. We write $x\to y$ for a strip with limit $x$ at
 $s=-\infty$ and $y$ at $s=+\infty$, and place its weight in row $y$,
 column $x$. The boundary of a one-dimensional strip moduli
 space gives
 \begin{equation}\label{eq:pair-square}
- D^2=\mathsf T\bigl(m_0(P)+m_0(Q)\bigr)\,\id.
+ D^2=\bigl(m_0(P)+m_0(Q)\bigr)\,\id.
 \end{equation}
 Indeed, its ends are broken strips and Maslov-two discs on either
 boundary; gluing multiplies their weights. Sphere bubbling cannot
 occur in these dimensions, since the ambient minimal Chern number is
-two. For each power of $\mathsf T$, this is a finite boundary
-calculation. It uses only addition and multiplication of weights,
-so it also holds over $A((\mathsf T))$ for a commutative ring $A$
-of characteristic two with unit-valued weights. The cohomology
-groups in the argument are taken over the fields $\Lambda_K$.
+two. This is a finite boundary calculation. It uses only addition
+and multiplication of weights, so it also holds over a commutative
+ring of characteristic two with unit-valued weights.
 Thus equal potentials define $\HF_\chi(P,Q)$. Ordinary
 continuation gives chain homotopy equivalences between regular data
 satisfying \eqref{eq:fixed-boundary-structures}. In the chain-map
@@ -823,37 +811,32 @@ Disc classes, their weights and their regularity are transported
 together. This gives Hamiltonian invariance for the choices above.
 Disjoint weighted Lagrangians have zero Floer cohomology.
 
-\paragraph{Energy bounds and Laurent series.}
+\paragraph{Fixed-index energy bounds.}
 For two strips $u,v$ with the same ordered ends and the same
-$s$-independent Floer data, the Hamiltonian end terms cancel.
-Their difference is a closed labelled class, so
-\begin{equation}\label{eq:relative-degree-area}
- E(u)-E(v)=2\pi\bigl(\ell([u])-\ell([v])\bigr).
+longitudinally independent Floer data, the Hamiltonian end terms
+cancel. Equation~\eqref{eq:relative-index-area} therefore gives
+\begin{equation}\label{eq:fixed-index-energy}
+ E(u)-E(v)=\pi\bigl(\operatorname{ind}D_u-\operatorname{ind}D_v\bigr).
 \end{equation}
-For each ordered pair of ends joined by a strip, choose one such
-strip. There is then a real constant $c_{xy}$ such that
-$E(u)=2\pi\ell([u])+c_{xy}$ for every strip $u:x\to y$.
-Nonnegative energy bounds the integers $\ell([u])$ below. An upper
-bound on $\ell([u])$ bounds the energy. Compactness and regularity,
-with the usual index restrictions on broken and bubbled components,
-make the rigid-strip set below this bound finite. In particular,
-\[
- [y]Dx=\sum_{n\in\mathbb Z}
-   \left(\sum_{\substack{[u]:x\to y\ \mathrm{rigid}\\\ell([u])=n}}
-                  w(u)\right)\mathsf T^n
-\]
-is a Laurent series. No choice of reference strips enters its
-definition. For nondegenerate ends we use the asymptotic estimates
-of Robbin and Salamon \bothcite{RS01}.
+Thus every fixed-end, fixed-index moduli space has one energy.
+Bounded-energy compactness, regularity and the index restrictions
+on broken and bubbled components make the zero-dimensional
+translation quotient finite. Consequently the differential is
+an ordinary finite sum:
+\begin{equation}\label{eq:finite-strip-count}
+ [y]Dx=\sum_{[u]:x\to y\ \mathrm{rigid}}w(u).
+\end{equation}
+The index-two compactifications likewise have a common energy bound,
+so their full boundaries give \eqref{eq:pair-square}.
+For nondegenerate ends we use the asymptotic estimates of Robbin
+and Salamon \bothcite{RS01}.
 
-The same bounds justify the boundary identities coefficient by
-coefficient. With total exponent fixed, compactness applies at
-bounded energy. Each component of a broken strip has exponent bounded
-below; there are finitely many intermediate generators and finitely
-many decompositions of that exponent into the component exponents.
-Gluing adds the exponents, so the resulting finite identities are
-exactly the coefficients of the product of the full Laurent-series
-matrices.
+This finite-coefficient setting is also described in
+\cite[Remark~7.1.1]{BC13}. The fundamental-group condition there
+holds automatically in $(S^2)^N$ and $\CC\times(S^2)^N$,
+since both ambient manifolds are simply connected.
+For background on the monotone Floer complexes, see also
+\cite[Section~3.3.4]{Sm15}.
 
 For a fixed-boundary continuation strip, direct substitution in
 the equation gives
@@ -878,19 +861,29 @@ compact set $C$, the last integral has absolute value at most
 \[
  2S\max_{[-S,S]\times[0,1]\times C}|\partial_sH|.
 \]
-A compact smooth family of continuation data has a common bound.
-Together with \eqref{eq:closed-labelled-area}, this gives
-$0\le E(u)\le2\pi\ell([u])+C$ with one constant for the family
-and its finitely many ends. Hence continuation and homotopy counts
-are Laurent series as well. The moving-boundary comparison below
-uses the unperturbed equation; an explicit planar collar gives
-the corresponding bound, uniformly in the neck length.
+A compact smooth family stationary outside one common interval has
+a common bound. More generally, it suffices to bound
+$\int_{\mathbb R\times[0,1]}\sup_{p\in C}|\partial_sH(s,t,p)|\,ds\,dt$.
+This integral is unchanged by longitudinal translation of a transition
+and is bounded by the sum of the two transition bounds under
+concatenation. It therefore remains bounded as the intervening neck grows.
+For fixed ends and Fredholm index, the area term is constant by
+\eqref{eq:relative-index-area}. The Hamiltonian end terms are also
+fixed, so the energy is bounded on the entire fixed-index family.
+Continuation maps count index-zero strips; their chain-map identities
+use index-one strips. In a one-parameter homotopy, the parameter adds
+one to the expected dimension: its counts use index-minus-one strips,
+and its boundary identity uses index-zero strips. The zero-dimensional
+moduli spaces are finite, and the compactified one-dimensional spaces
+give finite boundary identities. The moving-boundary
+comparison below uses the unperturbed equation; an explicit planar
+collar gives its energy bound uniformly in the neck length.
 
 \paragraph{Minimal discs and point constraints.}
 A Maslov-two disc has area $2\pi$ and is simple. Its moduli space
 with one boundary marked point has dimension $\dim L$.
-For the prescribed structures the evaluation map is a submersion,
-so each point fibre is zero-dimensional.
+For the prescribed structures, boundary evaluation is a
+submersion, so each point fibre is zero-dimensional.
 No splitting into two nonconstant components is possible:
 every nonconstant disc has area at least $2\pi$, and every
 nonconstant sphere has area at least $4\pi$.
@@ -970,33 +963,28 @@ stationary strip is isolated in its parametrized fixed-end
 solution space. The product topology and projection to the
 active-factor quotient show that insertion gives an isolated
 product class precisely when the active class is isolated and
-these inactive stationary points are isolated. Thus the complete
-isolated product fibre is the disjoint union, over $v\in I_{x,y}$,
-of the complete isolated factor fibres. For regular data these
+these inactive stationary points are isolated. Thus the isolated product fibre is the disjoint union, over $v\in I_{x,y}$,
+of the isolated factor fibres. For regular data these
 isolated classes are the rigid strips counted by the differential.
 
-Suppose that, on each boundary label, the completed disc character is the
-product of the completed factor characters. Then the chosen completed
-product weight and
+Suppose that, on each boundary label, the disc character is the
+product of the factor characters. Then the chosen product weight and
 \[
- a\longmapsto\prod_v\widehat w_v\bigl((p_v)_*a\bigr)
+ a\longmapsto\prod_v w_v\bigl((p_v)_*a\bigr)
 \]
-agree on closed labelled classes. Two strips with the same complete chord
-ends have a closed difference, so the ratio of these weights is constant
+agree on closed labelled classes. Two strips with the same chord ends have a closed difference, so the ratio of these weights is constant
 on each such fibre.
 
 Write $\iota_vu$ for the strip obtained by inserting $u$ in factor $v$
 and the stationary chords in the other factors. Every inactive
 projection is a stationary strip and has weight one. Hence there is a
-unit $c_{x,y,v}\in\Lambda_K^\times$, independent of $u$, such that
+unit $c_{x,y,v}\in K^\times$, independent of $u$, such that
 \[
- \widehat w(\iota_vu)=c_{x,y,v}\widehat w_v(u).
+ w(\iota_vu)=c_{x,y,v}w_v(u).
 \]
-If the fibre is empty, take $c_{x,y,v}=1$. Each factor family is
-summable, and multiplication by a fixed Laurent series preserves
-summability. The finite disjoint union therefore proves summability
-of the entire product count. Write $[y]Dx$ for the coefficient
-of $y$ in $Dx$. Then
+If the fibre is empty, take $c_{x,y,v}=1$. The factor fibres are
+finite, so their finite disjoint union is the entire finite product
+fibre. Write $[y]Dx$ for the coefficient of $y$ in $Dx$. Then
 \begin{equation}\label{eq:product-differential}
  [y]D_{\mathrm{prod}}x
  =\sum_{v\in I_{x,y}}
@@ -1011,10 +999,24 @@ product boundary point $p=(p_v)$. Monotonicity and orientability imply
 that every nonconstant factor of a holomorphic disc has positive even
 Maslov index. A Maslov-two product disc therefore has exactly one
 nonconstant factor, of Maslov index two; its other factors are constant
-at the prescribed points $p_w$. For regular factor data, this identifies
-the point-constrained moduli space with the disjoint union of the
-corresponding factor moduli spaces. Each disc has the weight of its
-nonconstant factor. Consequently
+at the prescribed points $p_w$. For regular factor data, the point-constrained moduli space is
+therefore the disjoint union of the corresponding factor moduli
+spaces.
+
+This decomposition also describes the linearized problem.
+The operator is the direct sum of the active factor operator
+and the constant-disc operators. A constant factor has kernel
+$T_{p_w}L_w$ and zero cokernel; evaluation identifies this kernel
+with $T_{p_w}L_w$. The infinitesimal action of the disc
+automorphisms fixing the marked point is zero in these inactive
+factors. A slice in the active factor thus extends by taking its
+product with the inactive variation spaces. The sliced index is
+$\sum_v\dim L_v$, and surjectivity of the operator and of boundary
+evaluation follows from the corresponding factor statements.
+For our round factors these statements hold by
+\Cref{lem:round-disc-regularity}.
+
+Each disc has the weight of its nonconstant factor. Consequently
 \[
  m_0\Bigl(\prod_vL_v\Bigr)=\sum_v m_0(L_v).
 \]
@@ -1234,9 +1236,9 @@ to the end fibres gives the weights of the end complexes.
 
 It remains to verify $D^2=0$.
 Its diagonal blocks satisfy $d_U^2=d_W^2=0$.
-For a cross-block entry and a fixed power of $\mathsf T$, compactify
-the corresponding one-dimensional moduli of ordinary index-two
-strips. The area-exponent identity bounds their energy. A Maslov-two bubble would leave an
+For a cross-block entry, compactify the one-dimensional moduli
+space of ordinary index-two strips with the prescribed ends.
+Equation~\eqref{eq:fixed-index-energy} bounds their energy. A Maslov-two bubble would leave an
 index-zero strip. Regularity excludes a nonconstant such strip,
 since translation would give a nonzero kernel in Fredholm index
 zero; a constant strip cannot join generators in different end
@@ -1301,23 +1303,31 @@ collar by $4B$ in absolute value, including arbitrarily long necks.
 Apply this identity on finite cuts and pass to the asymptotic ends
 using endpoint convergence and fixed caps. Adjoining the collar
 replaces the moving lower boundary by the fixed Lagrangian
-$\gamma_0\times P'$. Collars with the same end data have identical
-end chains. Their difference, together with its labelled lower
-sides, is a cone boundary, since both collars lie in the lower
-label $\mathbb C\times P'$. Thus adjoining the collar changes
-$\ell$ only by an integer depending on the ends. Absorb this
-integer and the fixed endpoint caps into the endpoint constants.
-Differences of the collared classes have both boundaries on fixed
-monotone Lagrangians, so
-\eqref{eq:closed-labelled-area} gives their area difference as
-$2\pi$ times their exponent difference. Subtracting the collar area,
-bounded by $4B$, yields
+$\gamma_0\times P'$. For each comparison problem, the limiting values of $\rho$ and
+the ordered ends are fixed. The planar change of variables
+$\Phi_{-(1-t)\rho(s)}$ fixes the upper boundary and straightens the
+lower boundary to $\gamma_0$. Its limiting parametrized end paths
+and boundary-plane identifications depend only on those fixed data.
+The fibre maps $d\Phi$ conjugate the linearizations and preserve
+their Fredholm indices. Thus the endpoint terms cancel in the
+relative index formula.
+Writing $\widetilde u$ for the strip with its collar, homotopy
+invariance of the Maslov index gives
 \[
- 0\le E(u)\le2\pi\ell([u])+C
+ \operatorname{ind}D_u-\operatorname{ind}D_v
+ =\mu([\widetilde u]-[\widetilde v]).
 \]
-with one constant $C$ for both comparisons and the whole homotopy,
-including arbitrarily long necks. The equation has zero Hamiltonian,
-so the energy of the original comparison strip is its area.
+Both boundaries of the collared strips lie on genuine fixed
+Lagrangians, $\gamma_0\times P'$ and $V$, of monotonicity constant
+$\pi$; the exact contractible graph $\gamma_0$ contributes no
+relative area or Maslov index. Equation~\eqref{eq:closed-labelled-area} shows that all
+collared strips of a prescribed index and with the same ends
+have the same area. Subtracting the collar area, whose absolute
+value is at most $4B$, gives a common upper bound for $E(u)$.
+The original equation has zero Hamiltonian, so this energy is
+its area. The bound holds throughout each comparison and the whole
+homotopy, including arbitrarily long necks. There are finitely many
+end pairs and comparison problems, so one bound suffices for all of them.
 
 Count these ordinary moving-boundary continuation strips in both
 directions. In the index-one moduli proving the chain-map identity,
@@ -1327,12 +1337,11 @@ strips of Fredholm index zero with one homotopy parameter;
 removing a Maslov-two bubble leaves expected dimension
 $-2+1=-1$, so those moduli have no bubble boundary either.
 The common compact target window and the energy bound give
-compactness up to breaking with an upper bound on the exponent. The
-regular zero-dimensional moduli at a fixed exponent are finite. Breaking and
-gluing therefore give chain maps over $\Lambda_K$, inverse up to
-chain homotopy: for each coefficient, the boundary identity is
-finite and the common labelled evaluations make the weights
-multiply at every broken end. The two complexes consequently
+compactness up to breaking for each required index. The regular
+zero-dimensional moduli spaces are finite. Breaking and gluing
+therefore give chain maps over $K$, inverse up to chain homotopy.
+The common labelled evaluations make the weights multiply at
+every broken end in these finite boundary identities. The two complexes consequently
 have isomorphic cohomology.
 
 Finally, a triangular square-zero map has the two-of-three
@@ -1563,8 +1572,7 @@ area form is
    =dq\wedge dp+d(\sigma F(t)+\eta)\wedge d(-t)
    =dq\wedge dp+dt\wedge d\eta.
 \]
-The derivative of $F$ cancels. The two $w$ zero
-sections are exactly $h$ and $-h$. Set $m=R/2$. Since $F\geq m>0$,
+The derivative of $F$ cancels. The two $w$ zero sections have images $h$ and $-h$. Set $m=R/2$. Since $F\geq m>0$,
 their bands $|\eta|<m/2$ are disjoint.
 
 Write $z=\nu(q+ip)$. Near the boundary component indexed by $\sigma$,
@@ -1927,8 +1935,7 @@ $\Gamma_\kappa$ with the same parameter $q$ as the exterior products.
 Extend it by the product of $\Gamma_\kappa$ with the corresponding
 original curve outside the area chart. The equal formulas give smooth
 Lagrangian charts across these overlaps; the separated graph bands
-and retained base coordinates preserve embeddedness. The end formulas
-above give the required three cylindrical ends.
+and retained base coordinates preserve embeddedness. The end formulas give three cylindrical ends.
 
 \end{proof}
 
@@ -2209,24 +2216,6 @@ surjective. Thus
  H_1(T;\mathbb Z)\twoheadrightarrow H_1(V_e;\mathbb Z).
 \end{equation}
 
-The local orientation also extends over this cover. In the coordinates
-$c=(\cos\theta,\sin\theta)$, orient the local trace by
-$(\tau,\theta)$. On a straight arm,
-\[
- \det\frac{\partial(q,t)}{\partial(\tau,\theta)}
- =|\tau|\bigl(r\psi(r)+(1-r^2)\psi'(r)\bigr)>0.
-\]
-Both arms of each exterior piece therefore carry the same product
-orientation. The resulting orientation of $W$, together with the
-fibre circle, extends over both polar products. Indeed, writing
-$v=e^{i\theta_v}$, their sphere parameter is $b=s(-H/2,v)$, and
-\[
- \omega_{S^2}=d\theta_v\wedge d(-H/2)
-             =\tfrac12\,dH\wedge d\theta_v.
-\]
-Thus the product orientation agrees on both overlaps, and $V_e$
-is orientable.
-
 \paragraph{Monotonicity and the coefficient character.}
 
 Put $N_e=\CC\times X_e$, with $T$ in a fixed fibre of its incoming
@@ -2305,8 +2294,11 @@ satisfy
 Let $L'$ be a product of triangle Lagrangians, equators and
 antidiagonals in a product of round spheres. Every Maslov-two
 holomorphic disc with boundary on $L'$ is regular, and evaluation
-at one boundary marked point is a submersion. The same holds for
-a Hamiltonian image with the transported complex structure.
+at one boundary marked point is a submersion. At a constant disc
+with value $p$, the linearized operator is onto and its kernel
+consists of the constant sections with values in $T_pL'$.
+These statements also hold for a Hamiltonian image with the
+transported complex structure.
 \end{lemma}
 
 \begin{proof}
@@ -2327,7 +2319,12 @@ Indeed, the infinitesimal group actions give holomorphic
 sections of the pullback tangent bundle whose boundary values
 span the tangent space of the Lagrangian. These sections also
 make the derivative of the boundary evaluation surjective.
-Maslov-two discs are simple by minimality of their area.
+For a constant disc, the linearization is the ordinary
+$\bar\partial$ operator with a constant totally real boundary
+plane. Schwarz reflection shows that its kernel consists of
+constant tangent sections; surjectivity follows from the same
+homogeneous regularity argument. Maslov-two discs are simple
+by minimality of their area.
 A Hamiltonian diffeomorphism identifies the disc equations and
 their linearizations for the transported structure, and carries
 the evaluation map to the transported evaluation map.
@@ -2485,9 +2482,9 @@ The period calculation gives
 Thus a disc of intersection type $e_i$ has doubled projection
 degrees $-e_i+e_j+e_k$ and weight $b_i$.
 The three total counts are equal by \Cref{lem:triangle-classes},
-so the potential is $n(b_1+b_2+b_3)$.
-A common denominator and characteristic two give the displayed
-formula. Finally, naturality of the doubled absolute class under
+so the potential is $n(b_1+b_2+b_3)$. Putting this sum over a
+common denominator and using characteristic two gives
+\eqref{eq:triangle-potential}. Finally, naturality of the doubled absolute class under
 antipodal composition gives $d(\rho_*B)=-d(B)$ and hence
 the inverse weight.
 \end{proof}
@@ -2585,18 +2582,18 @@ Use the disc weights of \Cref{lem:triangle-lift} and
 Let $W$ and $Y$ be real Banach spaces, let $U\subset W$ be an open
 neighbourhood of $0$, and let $\mathcal F:U\to Y$ be $C^1$, with
 $\mathcal F(0)=0$. Suppose that $D=d\mathcal F(0)$ is Fredholm and
-surjective. Let $\ell\in W^*$ and $v\in\ker D$ satisfy $\ell(v)=1$.
+surjective. Let $\ell_0\in W^*$ and $v\in\ker D$ satisfy $\ell_0(v)=1$.
 If a continuous injection
 \[
- q:\{b\in U:\mathcal F(b)=0,\ \ell(b)=0\}\longrightarrow Q
+ q:\{b\in U:\mathcal F(b)=0,\ \ell_0(b)=0\}\longrightarrow Q
 \]
 sends $0$ to an isolated point of a topological space $Q$, then
 $\operatorname{ind}D=1$.
 \end{lemma}
 
 \begin{proof}
-The restriction $D|_{\ker\ell}$ is surjective: if $Dw=y$, then
-$D(w-\ell(w)v)=y$. Its Fredholm index is $\operatorname{ind}D-1$.
+The restriction $D|_{\ker\ell_0}$ is surjective: if $Dw=y$, then
+$D(w-\ell_0(w)v)=y$. Its Fredholm index is $\operatorname{ind}D-1$.
 The implicit-function theorem makes the sliced zero set near $0$
 a manifold of that dimension. Continuity and injectivity of $q$
 make $0$ isolated in this zero set, so its dimension is zero.
@@ -2604,7 +2601,7 @@ make $0$ isolated in this zero set, so its dimension is zero.
 
 \begin{lemma}\label{lem:vertex}
 The pair $(L,T_\lambda)$ has a transverse four-generator Floer
-complex over $\Lambda_K$ whose differential is zero. In particular
+complex over $K$ whose differential is zero. In particular
 $\HF_\chi(L,T_\lambda)\ne0$.
 \end{lemma}
 
@@ -2616,9 +2613,10 @@ ordered transverse pair $(L,T_\varepsilon)$, where
 $T_\varepsilon=(\phi_H^1)^{-1}(T)$.
 We use the Hamiltonian equation with boundary on $L$ and $T$.
 
-Choose four disjoint small closed neighbourhoods of the chord
-points, permuted by $P$ and $\rho$, and let $\mathcal K$ be
-their union. Each has a local primitive $\lambda$ of $\omega$,
+Choose four disjoint small closed neighbourhoods, each containing
+its chord point in its interior, permuted by $P$ and $\rho$.
+Let $\mathcal K$ be their union. On a neighbourhood of each
+component there is a primitive $\lambda$ of $\omega$,
 whose restrictions to the two boundary Lagrangians have local
 primitives $f_L$ and $f_T$. A strip contained in $\mathcal K$
 lies in one component and has the same constant chord $x$ at both
@@ -2711,19 +2709,37 @@ The differential of the Cayley chart is a fibrewise isomorphism.
 Thus, at every parameter, uniform density of the coefficient fields
 gives uniform density of the allowed structure variations.
 
-Fix a strip $u$ and a sufficiently small positive exponential
-weight $\delta$. Write $D_u:W^{1,4}_\delta\to L^4_\delta$ for
-its Fredholm linearization. A structure variation $Y$ contributes
-$A_u(Y)=Y_t(u)(\partial_tu-X_H)$. Convergence to the chords gives
-$S>0$ such that $u(s,t)\in\mathcal K$ for $|s|>S$, so this
-variation vanishes on both tails. On the remaining compact window,
+Every member of the family is round near the same four constant
+chords. Their asymptotic operators are therefore independent of
+the parameter and have a common positive spectral gap. Choose
+one positive exponential weight $\delta$ below this gap and the
+end-decay bounds. This weight is fixed for the whole family.
+For a strip $u$, write $D_u:W^{1,4}_\delta\to L^4_\delta$ for
+its Fredholm linearization. A single compact window suffices
+throughout a neighbourhood of $u$. Indeed, choose $a>0$ so that
+the closed $3a$-ball about each chord point lies in the interior
+of $\mathcal K$. Uniform convergence gives $S>0$ such that each
+tail of $u$ lies within distance $a$ of its limiting chord for
+$|s|>S$. If a nearby map $v$ satisfies
+$\sup_{s,t}d(v(s,t),u(s,t))<a$, its tails also lie in
+$\mathcal K$. Sobolev embedding and the local tubular coordinates
+ensure this uniform bound after shrinking the $W^{1,4}_\delta$
+chart. All members of the parameter family agree with
+$J_{\mathrm{prod}}$ on these tails.
+
+Consequently the physical residuals for the parameterized and
+reference structures differ only on $[-S,S]\times[0,1]$,
+throughout this same chart. Multiplying their difference by a
+smooth longitudinal cutoff equal to one on $[-S,S]$ leaves the
+equation unchanged. A structure variation $Y$ contributes
+$A_u(Y)=Y_t(u)(\partial_tu-X_H)$, and
 \[
  \|A_u(Y)\|_{L^4_\delta}\le C_{u,\delta}\|Y\|_{C^0}.
 \]
 If $Y_p$ is the structure variation associated to a parameter
 direction $p$, its derivative in the strip equation is
 $B_up=A_u(Y_p)$. Uniform approximation therefore gives approximation
-in the completed target. The range of $D_u$ is closed, and its
+in $L^4_\delta$. The range of $D_u$ is closed, and its
 cokernel $Q_u$ is finite-dimensional. The preceding annihilator argument and density
 show that no nonzero functional on $Q_u$ vanishes on all parameter
 directions. The image of $B_u$ in $Q_u$ is a linear subspace,
@@ -2782,12 +2798,12 @@ vector $\partial_su$ in this space, and differentiating the equation
 gives $D_u\partial_su=0$. Choose a smooth covector field $\beta$
 along $u$, supported in a compact subset of the strip interior, such that
 \[
- \ell(b)=\int_{\R\times[0,1]}\beta(b)\,ds\,dt,
- \qquad \ell(\partial_su)=1.
+ \ell_0(b)=\int_{\R\times[0,1]}\beta(b)\,ds\,dt,
+ \qquad \ell_0(\partial_su)=1.
 \]
 The fibrewise inverse of the tubular coordinates on the support
 of $\beta$ defines a continuous phase $\Phi$ on nearby strip maps,
-with $\Phi(u_b)=\ell(b)$.
+with $\Phi(u_b)=\ell_0(b)$.
 For $u^a(s,t)=u(s+a,t)$, its shift derivative satisfies
 $\left.\frac{d}{da}\Phi(u^a)\right|_{a=0}=1$.
 The derivative remains continuous in the compact-open map
@@ -2804,35 +2820,26 @@ excludes sufficiently large shifts: on a fixed interior window
 the shifted map approaches an end chord, whereas $u$ has two
 distinct values at the same transverse time. Elliptic regularity
 and the weighted end estimates show that nearby zeros of the strip
-section define finite-energy strips. The zeros with $\ell(b)=0$ therefore map
+section define finite-energy strips. The zeros with $\ell_0(b)=0$ therefore map
 continuously and injectively to the translation quotient.
 \Cref{lem:isolated-forward-slice}
 now gives $\operatorname{ind}D_u=1$. Both symmetries therefore
-preserve the complete isolated fibres, and every strip in those
+preserve the isolated fibres, and every strip in those
 fibres has the required index and grading.
 
-\emph{Completed counts and the boundary identity.}
-For fixed ends, \eqref{eq:relative-degree-area} bounds the energy
-on every fibre with an upper bound on the exponent. There are only four generators,
-so this bound can be chosen uniformly over the end pairs.
-
-In a compactified index-one moduli space, every nonstationary
-strip component has index at least one: its operator is onto
-and its kernel contains the nonzero translation vector.
-A stationary strip has index zero. A nonconstant disc
-contributes at least two to the total index, and a nonconstant
-sphere contributes at least four. Index additivity therefore
-excludes bubbling and leaves exactly one nonstationary strip
-component. Monotone compactness \citep{Oh93,Oh95} makes the
-zero-dimensional quotient with bounded exponent compact, hence finite.
-
-The only bubble boundary of an index-two strip moduli space is
-a Maslov-two disc attached to a stationary strip. Its almost
-complex structure is $J_0$ or $J_1$, hence the round product
-structure. By \Cref{lem:round-disc-regularity}, its operator and
-its point constraint at the chord are regular. Ordinary gluing
-therefore gives \eqref{eq:pair-square} directly for the chosen
-symmetric data, coefficient by coefficient in $\mathsf T$.
+\emph{Finite vertex counts.}
+Every rigid strip has index one. Equation~\eqref{eq:fixed-index-energy}
+therefore gives one energy on each fixed-end rigid fibre.
+In its compactification, every nonstationary strip component has
+index at least one: its operator is onto and its kernel contains
+the nonzero translation vector. A stationary strip has index zero.
+A nonconstant disc contributes at least two to the total index,
+and a nonconstant sphere contributes at least four. Index
+additivity excludes bubbling and leaves exactly one nonstationary
+strip component. Monotone compactness \citep{Oh93,Oh95} makes
+the full zero-dimensional quotient compact, hence finite.
+We use its finite count \eqref{eq:finite-strip-count} over $K$.
+The square identity of \Cref{sec:intersection} gives $D^2=0$.
 
 \emph{The weights.}
 Use the three doubled projection degrees on $L$ and the three
@@ -2840,21 +2847,10 @@ coordinate half-Maslov indices on $T$. Their restrictions to absolute
 classes are the same doubled sphere degrees. The labelled-chain
 construction of \Cref{sec:intersection}, with coefficient group $\Z^3$,
 gives one evaluation $\mathscr E_{\mathbb Z}$ with these restrictions.
-For an open labelled class $a$, set
+For an open labelled class $a$, define
 \[
- w(a)=\prod_{i=1}^3 f_i^{-\mathscr E_{\mathbb Z}(a)_i},\qquad
- \ell(a)=\sum_{i=1}^3\mathscr E_{\mathbb Z}(a)_i.
+ w(a)=\prod_{i=1}^3 f_i^{-\mathscr E_{\mathbb Z}(a)_i}.
 \]
-Set $\widehat\lambda_i=\lambda_i\mathsf T=f_i^{-1}\mathsf T$.
-Then the completed weight is the single character
-\[
- \widehat w(a)=w(a)\mathsf T^{\ell(a)}
-   =\prod_{i=1}^3\widehat\lambda_i^{\mathscr E_{\mathbb Z}(a)_i}.
-\]
-Substituting $\widehat\lambda_i$ in the character formulas of
-\Cref{lem:triangle-lift,lem:torus-potential} multiplies every Maslov-two
-contribution by $\mathsf T$. Both potentials still vanish, so the
-completed strip matrix $D$ over $\Lambda_K$ satisfies $D^2=0$.
 
 \emph{Antipodal cancellation on each circle.}
 Antipodal composition negates the sphere and both relative
@@ -2863,13 +2859,13 @@ doubled absolute class; for the torus it is the sign change of
 the coordinate Maslov indices. Longitudinal reversal also
 reverses the oriented labelled class, so
 $[r(u)]=-\rho_*[u]$.
-Consequently $a\mapsto\widehat w(-\rho_*a)$ and
-$a\mapsto\widehat w(a)$ have the same sphere and disc restrictions.
-Their ratio is constant on classes with the same end chain. Thus for
-every ordered pair $x,y$ there is a unit
-$c_{xy}\in\Lambda_K^\times$, independent of $u$, such that
+Consequently $a\mapsto w(-\rho_*a)$ and $a\mapsto w(a)$
+have the same sphere and disc restrictions. Their ratio is
+constant on classes with the same end chain. For every ordered
+pair $x,y$ there is therefore a unit $c_{xy}\in K^\times$,
+independent of $u$, such that
 \begin{equation}\label{eq:vertex-reversal-relation}
- \widehat w(r(u))=c_{xy}\widehat w(u)\qquad(u:x\to y).
+ w(r(u))=c_{xy}w(u)\qquad(u:x\to y).
 \end{equation}
 
 If $y=\rho x$, reversal is an involution of this same strip
@@ -2878,33 +2874,30 @@ fixed representative would give a fixed point of $\rho$ at
 its longitudinal midpoint. If the fibre is empty its count
 is zero. Otherwise apply \eqref{eq:vertex-reversal-relation}
 twice to one strip. Its weight is a unit, so $c_{xy}^2=1$.
-In the characteristic-two domain $\Lambda_K$ this gives
+In the characteristic-two field $K$ this gives
 $(c_{xy}+1)^2=0$, hence $c_{xy}=1$.
-Thus reversal pairs the complete weights equally, and each coefficient
-is a finite sum of cancelling pairs. Every coefficient of its count vanishes. This applies in both directions
-on both intersection circles.
+Reversal thus partitions the finite fibre into pairs of equal
+weight. Its count is zero. This applies in both directions on
+both intersection circles.
 
 \emph{The factor swap.}
-Extend $\sigma$ coefficientwise to $\Lambda_K$, fixing $\mathsf T$.
-It fixes $\widehat\lambda_1$ and exchanges
-$\widehat\lambda_2,\widehat\lambda_3$. Naturality of the doubled projection
-degrees and of the torus half-Maslov indices gives
+The automorphism $\sigma$ fixes $\lambda_1$ and exchanges
+$\lambda_2,\lambda_3$. Naturality of the doubled projection
+degrees and the torus half-Maslov indices gives
 \[
- \widehat\delta_L(P_*B)=\sigma\bigl(\widehat\delta_L(B)\bigr),
+ \delta_L(P_*B)=\sigma\bigl(\delta_L(B)\bigr),
  \qquad
- \widehat\delta_T(P_*B)=\sigma\bigl(\widehat\delta_T(B)\bigr).
+ \delta_T(P_*B)=\sigma\bigl(\delta_T(B)\bigr).
 \]
 The same identity holds for the sphere character. Hence
-$a\mapsto\widehat w(P_*a)$ and
-$a\mapsto\sigma(\widehat w(a))$ agree on closed labelled classes.
-For each ordered pair of ends, the closed-class comparison gives a unit
-$d_{xy}\in\Lambda_K^\times$ such that
+$a\mapsto w(P_*a)$ and $a\mapsto\sigma(w(a))$ agree on closed
+labelled classes. For each ordered pair of ends, the closed-class
+comparison gives a unit $b_{xy}\in K^\times$ such that
 \[
- \widehat w(Pu)=d_{xy}\,\sigma(\widehat w(u))\qquad(u:x\to y).
+ w(Pu)=b_{xy}\,\sigma(w(u))\qquad(u:x\to y).
 \]
-The coefficientwise automorphism and multiplication by the fixed unit
-commute with these summable families. Thus the same relation holds
-between the complete counts.
+Summing over the finite strip fibres gives the same relation
+between their counts.
 
 The same-circle coefficients are zero, and parity leaves
 \begin{equation}\label{eq:vertex-central-differential}
@@ -2913,22 +2906,23 @@ The same-circle coefficients are zero, and parity leaves
  Dm_+&=s_1m_-,&\qquad Dm_-&=s_3m_+.
  \end{aligned}
 \end{equation}
-The two diagonal entries of $D^2=0$ give
+The diagonal entries of $D^2=0$ give
 \begin{equation}\label{eq:vertex-cross-product}
  s_1s_3=0,\qquad s_2s_4=0.
 \end{equation}
 Since $P$ exchanges the two minima and the two maxima, its
-bijections of the complete strip fibres give units
-$a,b\in\Lambda_K^\times$
+bijections of the finite strip fibres give units
+$a,b\in K^\times$
 with
 \begin{equation}\label{eq:vertex-swap-relations}
  s_3=a\,\sigma(s_1),\qquad s_4=b\,\sigma(s_2).
 \end{equation}
-The domain property and injectivity of $\sigma$ imply
+Since $K$ is a field and $\sigma$ is injective,
 $s_1=s_2=0$, and then $s_3=s_4=0$. Thus $D=0$.
-Any other compatible evaluation differs by diagonal unit conjugation,
-by \eqref{eq:pair-weight}, and has the same vanishing differential.
-The generator set is nonempty, proving the lemma.
+By \eqref{eq:pair-weight}, a different compatible evaluation
+conjugates the differential by diagonal units and preserves its
+vanishing. The four generators therefore give nonzero
+Floer cohomology.
 \end{proof}
 
 
@@ -3013,18 +3007,7 @@ For every nonzero assignment $f:E\to K^\times$, the weights
  w_f(u)=\prod_{e\in E}f_e^{\nu(u)_e}
 \end{equation}
 restrict to the vertex, torus and antidiagonal characters used above.
-The integral area evaluation is
-\begin{equation}\label{eq:graph-area-exponent}
- \ell(u)=\sum_{e\in E}\mathscr E_{\mathbb Z}([u])_e
-        =-\sum_{e\in E}\nu(u)_e.
-\end{equation}
-Both geometric exponents are independent of $f$. Set
-$\widehat f_e=f_e\mathsf T^{-1}\in\Lambda_K^\times$. The completed
-strip weight is exactly
-\begin{equation}\label{eq:rescaled-edge-weights}
- \widehat w_f(u)=w_f(u)\mathsf T^{\ell(u)}
-               =\prod_{e\in E}\widehat f_e^{\nu(u)_e}.
-\end{equation}
+The exponent vector $\nu(u)$ is independent of $f$.
 \end{lemma}
 
 \begin{proof}
@@ -3082,28 +3065,16 @@ respectively. Substitution of $\lambda_e=f_e^{-1}$ therefore gives the
 disc characters used in the local proofs.
 
 At the all-equator stage, grouping the half-edges by vertices identifies
-both completed relative characters with the products of the vertex-factor
+both relative characters with the products of the vertex-factor
 characters. Use these characters in the product comparison of
-\Cref{sec:intersection}; all weights and counts lie in the same field
-$\Lambda_K$. At fixed ends, the completed weight
-of an inserted strip differs from its factor weight by one common unit.
-Consequently every vanishing factor count remains zero for these same
-graph coefficients.
-On each boundary label, the sum of the degree characters is the
-half-Maslov character, and therefore the relative area divided by
-$2\pi$. This proves \eqref{eq:graph-area-exponent} has the required
-area restriction. A cut adds the labelled classes, so it adds
-$\nu$ and $\ell$ and multiplies the completed weights.
-A stationary strip has zero labelled class, including when its
-Hamiltonian chord is nonconstant, and hence $\nu=0$ and $\ell=0$.
+\Cref{sec:intersection}; all weights and counts lie in $K$.
+At fixed ends, the weight of an inserted strip differs from its
+factor weight by one common unit. The vanishing factor counts
+therefore give vanishing counts with the graph coefficients.
+A cut adds the labelled classes, so it adds $\nu$ and multiplies
+the weights. A stationary strip has zero labelled class, including
+when its Hamiltonian chord is nonconstant, and hence $\nu=0$.
 \end{proof}
-
-Multiplication of all edge values by $\mathsf T^{-1}$ preserves flow
-conservation. The coefficient involution at a vertex fixes $\mathsf T$
-and has the prescribed action on its three incident values
-$\widehat f_e$. Thus the character and endpoint comparisons apply
-directly to the completed weights. The integer evaluation remains
-fixed throughout and supplies their energy and support bounds.
 
 The same construction applies to one edge comparison in
 $N=\CC\times M$. Write $\mathcal V_e=V_e\times R$ for its product cobordism. By \eqref{eq:edge-relative-surjection},
@@ -3145,12 +3116,11 @@ For each $z\in\CC$, the fibre inclusion $i_z(x)=(z,x)$ satisfies
 \]
 Thus every end recovers the transported vertex character.
 The two relative lifts over $\operatorname{pr}_M^*\alpha$ provide one
-labelled evaluation. Its sum over edges is the integral exponent
-$\ell$; on $\mathcal V_e$ this is the relative area divided by $2\pi$.
-On the moving lower boundary its primitive is pulled back from $P'$,
-as required in the planar collar calculation. Evaluating its integer
-exponents at $\widehat f_e$, as in \eqref{eq:rescaled-edge-weights},
-gives the completed weights used in \Cref{prop:cone}.
+labelled evaluation. On the moving lower boundary its primitive
+is pulled back from $P'$. Evaluating its integer exponents at
+$f_e$, as in \eqref{eq:graph-integer-weights}, gives the weights
+used in \Cref{prop:cone}. Their multiplicativity follows from the
+same labelled-chain identity throughout the comparison.
 
 
 \begin{theorem}\label{thm:intersection}
@@ -3171,9 +3141,7 @@ zero by \eqref{eq:triangle-potential}. On an edge both factors carry the
 weight $q_e$, and \Cref{lem:edge} gives the disc weight on $A_e\subset X_e$,
 with potential zero. Pulling back along the coordinate projections and
 multiplying gives disc weights on $L_V=\prod_vL_{\triangle,v}$ and
-$L_E=\prod_eA_e$. For split data a Maslov-two disc on a product has one
-nonconstant factor, since every nonconstant factor has positive even
-Maslov index. Potentials therefore add, and
+$L_E=\prod_eA_e$. The product formula for the potentials gives
 $m_0(L_V)=m_0(L_E)=0$. Both are compact, connected, orientable and
 monotone, with minimal Maslov number at least two, by
 \Cref{lem:triangle-classes,lem:edge}.
@@ -3249,10 +3217,8 @@ Every proper rotation $h_e\in\SO(3)$ acts on $S^2$ as a Hamiltonian
 diffeomorphism (generated by the height function along its rotation axis),
 so $\id_{S^2}\times h_e$ is a Hamiltonian diffeomorphism of $S^2\times S^2$
 carrying $A_e$ to $A_{e,h}$. Hence $L_{E,h}=\prod_{e\in E}A_{e,h}$ is the
-image of $L_E$ under a Hamiltonian diffeomorphism of $M=(S^2)^{\mathcal H}$. By the
-Hamiltonian nondisplaceability conclusion of \Cref{thm:intersection}
-applied to the pair $(L_V,L_E)$ with the twisting class $\chi$ of
-\Cref{sec:proof}, we obtain $L_V\cap L_{E,h}\neq\varnothing$. Setting
+image of $L_E$ under a Hamiltonian diffeomorphism of $M=(S^2)^{\mathcal H}$. The Hamiltonian nondisplaceability conclusion of
+\Cref{thm:intersection} gives $L_V\cap L_{E,h}\neq\varnothing$. Setting
 $x(e)=u_{v,e}$ for a point $u\in L_V\cap L_{E,h}$ gives
 $u_{w,e}=-h_ex(e)$, and the defining equation of $L_V$ at each vertex
 yields the claimed conservation identity.
