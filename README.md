@@ -4,7 +4,7 @@
 
 Lean formalization of *S²-flows on bridgeless graphs*.
 
-Formalization 50 constructs the unchanged-weight full physical splice right inverse and weak Newton corrections for original matching isolated prescribed-height strips. The actual restored offset, all-state G/F equation and one fixed final I/Packet are retained. The corrected weak zeros have exponential norm control; smooth finite-energy native recovery, parameter dependence, quotient uniqueness, collars, disc faces, the geometric square and proper-stage continuation remain open. The manuscript remains revision 45, unchanged.
+Formalization 51 constructs corrected-state right inverses and fixed-neck slice inversion, physical C0 convergence, nonstationarity, integral class addition and original coefficient multiplication for the entire original finite broken-pair carrier. It retains the original datum, positive weight, physical maps and weak equation. Smooth finite-energy native recovery, neck dependence, geometric quotient uniqueness, collars and the matrix-square argument remain open. The manuscript remains revision 45, unchanged.
 
 The paper now uses **finite counts over the original coefficient field throughout**. For fixed ends and Fredholm index, monotonicity fixes the area. Ordinary strips therefore have one energy; continuation strips have a uniform energy bound after the curvature or planar collar correction. Bounded-energy compactification and gluing remain necessary, but Laurent support, coefficientwise convergence and completed coefficient transport are absent from the active proof.
 
@@ -14,7 +14,7 @@ The paper now uses **finite counts over the original coefficient field throughou
 
 ## Main constructions and verification scope
 
-The R46–R50 and newer upstream conclusions below have passed source-scope review and carry independently checked delivered producer evidence. Their current local Darwin strict replay remains pending. Earlier accepted local scopes, including the seven-file cylindrical coefficient packet, retain their exact recorded boundaries.
+The R46–R51 and newer upstream conclusions below have passed source-scope review and carry independently checked delivered producer evidence. Their current local Darwin strict replay remains pending. Earlier accepted local scopes, including the seven-file cylindrical coefficient packet, retain their exact recorded boundaries.
 
 | Construction | Result and precise scope |
 | --- | --- |
@@ -77,3 +77,9 @@ Formalization 50 chooses κ before the compatible datum and keeps the original �
 Formalization 50 producer evidence covers 932 selected targets and 3991 local closure sources: 89 fresh fingerprints and 3902 exact R49 reuses; 8309 external source hashes, 10 pinned dependency HEADs and 3 configurations match. Its 47-origin audit covers 1308 declarations, 1001 private, using only `propext`, `Classical.choice` and `Quot.sound`. Historical cache acceptance covers source/import/configuration/toolchain fingerprints and MAIN `.olean` hashes only; 19955 CURRENT five-part hashes are a post-build snapshot, not historical companion lineage. Independent source/evidence and both mathematical lane reviews pass. Local Darwin replay of the 52 new/repaired files and 4 prior weighted sources remains pending.
 
 [Original-weight inverse](JainFirst/Pairwise/TrineHeightGluingInverse.lean) · [Actual restored correction](JainFirst/Pairwise/TrineHeightGluingCorrection.lean) · [Same selected datum](JainFirst/Pairwise/TrineKleinHilbertHeightGluingCorrection.lean) · [R50 exhaustive audit](JainFirst/Pairwise/Formalization50Audit.lean).
+
+## Formalization 51 integration, 3 December 2026
+
+Formalization 51 retains the same final I/Packet, actual restored equation, original positive weight and selected F/a/δ/rate. At every sufficiently long-neck correction the full derivative, including DG(x)[v]∂t x, has the canonical right inverse Q(DxQ)⁻¹ of norm at most 2M with the original inverse range. At each fixed neck a smooth state/forcing inverse is constructed on that slice; this is not smooth dependence on neck length. The actual physical maps converge in shifted closed-strip compact windows in C0, are eventually nonstationary, and have the sum of the two original integral classes and product of their original native quotient coefficients. One simultaneous threshold and positive bounds cover the complete original finite broken-pair carrier without changing its branches or correction packets. Native smooth finite-energy recovery and the geometric matrix square are not conclusions; the latter remains an explicit premise in the retained finite count implication.
+
+Recover actual smooth finite-energy native strips with exactly the completed physical maps. Then identify their native derivatives and indices, construct compatible moving-source identifications and smooth neck dependence, prove higher-derivative/energy convergence, translation-quotient uniqueness, coverage and coherent ordinary/disc collars. The geometric square-zero equation, remaining proper-stage/independent-data continuation and final six-field count witness remain open.

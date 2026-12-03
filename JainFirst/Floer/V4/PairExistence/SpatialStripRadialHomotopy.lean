@@ -49,7 +49,9 @@ theorem exists_spatialTube_radialHomotopy {b : State} (hb : b ∈ S.region) :
     apply S.compactTube_continuous.comp_continuous (continuous_snd.prodMk (h₀.smul h₁))
     intro p
     refine ⟨mem_univ _,?_⟩
-    rw [mem_ball_zero_iff,norm_smul,Real.norm_of_nonneg p.1.property.1]
+    rw [mem_ball_zero_iff]
+    change ‖(p.1 : ℝ) • S.compactValues b p.2‖ < S.radius
+    rw [norm_smul,Real.norm_of_nonneg p.1.property.1]
     exact (mul_le_of_le_one_left (norm_nonneg _) p.1.property.2).trans_lt
       (mem_ball_zero_iff.mp (S.compactValues_ball b p.2))
   have hLinear (τ : unitInterval) (q : Square) :
@@ -59,16 +61,22 @@ theorem exists_spatialTube_radialHomotopy {b : State} (hb : b ∈ S.region) :
     cases c using EReal.rec with
     | bot =>
       rw [stripEndHomeomorph_bot] at hC
-      change S.compactValues ((τ : ℝ) • b) (q.1,q.2) = _
+      change S.compactValues ((τ : ℝ) • b) (q.1,q.2) =
+        (τ : ℝ) • S.compactValues b (q.1,q.2)
       rw [← hC]
       change S.valueTube.map ((τ : ℝ) • b) (chordStart,q.2) = (τ : ℝ) • S.valueTube.map b (chordStart,q.2)
-      rw [S.valueTube.map_at_start,S.valueTube.map_at_start,smul_zero]
+      rw [S.valueTube.map_at_start,S.valueTube.map_at_start]
+      change (0 : E) = (τ : ℝ) • (0 : E)
+      rw [smul_zero]
     | top =>
       rw [stripEndHomeomorph_top] at hC
-      change S.compactValues ((τ : ℝ) • b) (q.1,q.2) = _
+      change S.compactValues ((τ : ℝ) • b) (q.1,q.2) =
+        (τ : ℝ) • S.compactValues b (q.1,q.2)
       rw [← hC]
       change S.valueTube.map ((τ : ℝ) • b) (chordFinish,q.2) = (τ : ℝ) • S.valueTube.map b (chordFinish,q.2)
-      rw [S.valueTube.map_at_finish,S.valueTube.map_at_finish,smul_zero]
+      rw [S.valueTube.map_at_finish,S.valueTube.map_at_finish]
+      change (0 : E) = (τ : ℝ) • (0 : E)
+      rw [smul_zero]
     | coe s =>
       rw [stripEndHomeomorph_coe] at hC
       let z : Point := (s,q.2)
