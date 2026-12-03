@@ -68,6 +68,7 @@ theorem roundTrineEquatorNativeVariation_raw_split (i : Fin 3)
     (hx : (x.val : ℂ → (V₁ × V₂) × (V₁ × V₂) × (V₁ × V₂)) =ᵐ[μ] jet ξ) :
     (((E(i) x).1).val : ℂ → V₁ × V₁ × V₁) =ᵐ[μ] jet (fun z ↦ (ξ z).1) ∧
       (((E(i) x).2).val : ℂ → V₂ × V₂ × V₂) =ᵐ[μ] jet (fun z ↦ (ξ z).2) := by
-  simpa only [Function.comp_def] using roundTrineEquator_represented_factors i x ξ hξ hx
+  simpa only [Function.comp_def, ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd']
+    using roundTrineEquator_represented_factors i x ξ hξ hx
 
 end JainFirst.NativeInterface.V2
