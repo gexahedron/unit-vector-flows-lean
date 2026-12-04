@@ -110,6 +110,11 @@ def freeze(data, reason):
     (HERE / 'frozen.lock.json').write_text(json.dumps(lock, indent=2) + '\n')
 
 
+def open_with_formalized_inputs(node, nodes):
+    return node['status'] == 'open' and all(nodes[key]['status'] == 'proved'
+                                          for key in node['needs'])
+
+
 def fixed_graph(data):
     """Render the locked layout data with current status styling."""
     lock = json.loads((HERE / "frozen.lock.json").read_text())
@@ -169,13 +174,21 @@ def fixed_graph(data):
     for key, group in svg_nodes.items():
         node = live[key]
         fill, stroke = COLORS[node["status"]]
+        inputs_formalized = open_with_formalized_inputs(node, live)
+        group.set('data-inputs-formalized', str(inputs_formalized).lower())
         for tag in ("ellipse", "polygon", "path"):
             for shape in group.iter(f"{{{SVG_NS}}}{tag}"):
                 shape.set("fill", fill)
-                shape.set("stroke", stroke)
+                shape.set("stroke", '#263341' if inputs_formalized else stroke)
+                shape.set('stroke-width', '3' if inputs_formalized else '2' if key == 'target' else '1')
+                if inputs_formalized:
+                    shape.set('vector-effect', 'non-scaling-stroke')
+                else:
+                    shape.attrib.pop('vector-effect', None)
         for link in group.iter(f"{{{SVG_NS}}}a"):
             link.set(f"{{{XLINK_NS}}}title",
-                     f'{node["title"]} — {STATUS_NAMES[node["status"]]} · {node["paperLabel"]}')
+                     f'{node["title"]} — {STATUS_NAMES[node["status"]]} · {node["paperLabel"]}' +
+                     (' · All inputs Formalized' if inputs_formalized else ''))
     rendered = ET.tostring(svg, encoding="unicode") + "\n"
     return rendered
 
@@ -187,6 +200,11 @@ def write_page(template, data, svg):
         f'    <span><i class="key {status}"></i>{label} ({status_counts[status]})</span>'
         for status, label in STATUS_NAMES.items() if status_counts[status]
     )
+    nodes = {node['id']: node for node in data['nodes']}
+    input_count = sum(open_with_formalized_inputs(node, nodes) for node in data['nodes'])
+    if input_count:
+        legend += ('\n    <span><i class="key inputs-formalized"></i>'
+                   f'Open with formalized inputs ({input_count})</span>')
     page = template.replace("/*BLUEPRINT_DATA*/", payload)
     page = page.replace("<!--BLUEPRINT_DAG-->", svg)
     page = page.replace("<!--BLUEPRINT_LEGEND-->", legend)

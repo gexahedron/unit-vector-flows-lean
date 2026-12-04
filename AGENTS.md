@@ -5,7 +5,7 @@
 
 ## Blueprint header
 
-- Keep the main blueprint header limited to the project title, status legend and zoom/fit controls.
+- Keep the main blueprint header limited to the project title, status legend, proof-area navigation and zoom/fit controls.
 - Do not display a revision subtitle or operational verification, producer, platform, replay or integration-status prose in that header.
 - Do not display “Archived routes” or another archive-navigation link in the main header. Preserve the archive files and historical formalizations.
 - Keep verification details in the evidence metadata and documentation. Future revision updates must preserve this header policy.
@@ -23,5 +23,6 @@
 
 - Keep the visual areas and smaller panels in `blueprint/layout_areas.json` separate from the mathematical node records.
 - Ordinary status and evidence updates must reuse the frozen node positions. Do not regenerate the layout as part of those updates.
+- Show a bold border on an Open node exactly when all its inputs are Formalized; keep its Open status unchanged and recalculate the border on every rebuild.
 - Inside every visual panel, place prerequisites above their results. Do not switch individual panels to a left-to-right layout for compactness.
 - Use `blueprint/build.py --relayout` for an explicitly requested visual reorganization; it must reject changes to the mathematical structure.

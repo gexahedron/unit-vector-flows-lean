@@ -13,6 +13,7 @@ h1 { font-size: 16px; margin: 0; }
 .legend span { white-space: nowrap; }
 .key { display: inline-block; width: 12px; height: 9px; border: 1px solid #888; border-radius: 50%; margin-right: 4px; }
 .proved { background: #c8e9ae; }.partial { background: #c4e2f3; }.conditional { background: #e5d9f2; }
+.key.inputs-formalized { background: #fff; border: 2px solid #263341; }
 .controls { margin-left: auto; display: flex; align-items: center; gap: 5px; font: 12px Arial, sans-serif; }
 button { color: #111; background: #fff; border: 1px solid #bbb; border-radius: 2px; padding: 2px 7px; font: inherit; cursor: pointer; }
 button:hover { background: #eee; }
@@ -21,15 +22,17 @@ a { color: #254f95; }
 #graph.dragging { cursor: grabbing; }
 #graph > svg { display: block; width: 100%; height: 100%; }
 .proof-area, .proof-panel { pointer-events: none; }
-#area-nav { position: absolute; left: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 5px; max-width: min(840px, calc(100% - 24px)); padding: 7px; background: #fffffff2; border: 1px solid #d5dbe2; border-radius: 6px; box-shadow: 0 2px 8px #15223812; font: 12px Arial, sans-serif; cursor: default; }
+#area-nav { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 5px; font: 12px Arial, sans-serif; }
 #area-nav:empty { display: none; }
-#area-nav button { border-color: #d7dce2; border-left: 4px solid var(--area-color); border-radius: 3px; padding: 5px 8px; }
+#area-nav button { border-color: #d7dce2; border-left: 4px solid var(--area-color); border-radius: 3px; padding: 3px 7px; }
 #area-nav button[aria-pressed="true"] { background: #edf2f7; border-top-color: #8c99a8; border-right-color: #8c99a8; border-bottom-color: #8c99a8; }
 #area-nav button:focus-visible { outline: 2px solid #254f95; outline-offset: 2px; }
 .node { cursor: pointer; }
 .node:hover ellipse, .node:hover polygon { stroke: #111; stroke-width: 2; }
 .node a:focus { outline: none; }
 .node a:focus ellipse, .node a:focus polygon { stroke: #111; stroke-width: 3; }
+.node[data-inputs-formalized="true"]:hover ellipse, .node[data-inputs-formalized="true"]:hover polygon,
+.node[data-inputs-formalized="true"] a:focus ellipse, .node[data-inputs-formalized="true"] a:focus polygon { stroke-width: 3.5; }
 .edge { pointer-events: none; }
 .edge[data-cross-panel="true"] { opacity: 0.38; }
 .edge[data-cross-area="true"] { opacity: 0.28; }
@@ -64,10 +67,10 @@ dialog .reference-note { color: #444; font-size: 12px; }
     <button id="zoom-in" aria-label="Zoom in">+</button>
     <button id="fit">Fit</button>
   </div>
+  <nav id="area-nav" aria-label="Zoom to a proof area"></nav>
 </header>
 <main id="graph" aria-label="Proof dependency DAG. Arrows point from prerequisites to results. Drag to pan; scroll to zoom; click a node for its statement, mathematical references and Lean sources.">
 <!--BLUEPRINT_DAG-->
-  <nav id="area-nav" aria-label="Zoom to a proof area"></nav>
 </main>
 <dialog id="detail" aria-labelledby="detail-title">
   <button class="close" aria-label="Close result">×</button>
