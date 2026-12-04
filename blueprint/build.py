@@ -181,10 +181,7 @@ def fixed_graph(data):
                 shape.set("fill", fill)
                 shape.set("stroke", '#263341' if inputs_formalized else stroke)
                 shape.set('stroke-width', '3' if inputs_formalized else '2' if key == 'target' else '1')
-                if inputs_formalized:
-                    shape.set('vector-effect', 'non-scaling-stroke')
-                else:
-                    shape.attrib.pop('vector-effect', None)
+                shape.attrib.pop('vector-effect', None)
         for link in group.iter(f"{{{SVG_NS}}}a"):
             link.set(f"{{{XLINK_NS}}}title",
                      f'{node["title"]} — {STATUS_NAMES[node["status"]]} · {node["paperLabel"]}' +
