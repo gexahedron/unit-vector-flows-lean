@@ -12,10 +12,10 @@
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
   "activeNodeCount": 557,
-  "activeEdgeCount": 1180,
+  "activeEdgeCount": 1179,
   "statusCounts": {
-    "proved": 420,
-    "open": 133,
+    "proved": 421,
+    "open": 132,
     "conditional": 4
   },
   "partitionVerdicts": {
@@ -30478,19 +30478,54 @@
       ]
     },
     "degree-energy-bound--proper-stage-fixed-index-energy": {
-      "nodeSha256": "223241634a056248220f0a816951901b1bd85c345df625d9e369932441e1d109",
+      "nodeSha256": "e010abac536b5a3b7d1e5e573a5fdd5dda44dece5e413a4a930705d86427632e",
       "reviewBasis": [
-        "ordinary_b",
-        "selectedEndJets"
+        "evidence/proper-stage-fixed-index-energy.json",
+        "evidence/proper-stage-fixed-index-energy.referee.md"
       ],
       "sourceChecks": [
         {
-          "path": "blueprint/evidence/complete-source-audit/source-snapshots/NativeSelectedFixedIndexEnergy.lean.txt",
-          "declaration": "exists_nativeSelected_fixedIndexEnergy_comparison",
-          "line": 192,
-          "materialHypotheses": "Same-height hH, all-stage round ends, before-datum epsilon, 0<delta<epsilon, actual NativeSelectedFredholmData C,D for the original full operators; no arbitrary chart-index invariance.",
-          "originalPath": "research/agents/revision50/native_fixed_index_energy/freezes/v1/canonical_ready/JainFirst/Pairwise/NativeSelectedFixedIndexEnergy.lean",
-          "role": "Exact-byte uncompiled supporting draft; no new proof credit."
+          "path": "JainFirst/Pairwise/NativeSelectedStageFixedIndexEnergy.lean",
+          "declaration": "JainFirst.Pairwise.nativeSelectedStage_chart_fixedIndex_energy_eq",
+          "line": 202,
+          "materialHypotheses": "Every OrdinaryStageFamily member P, StageWeight P δ, s≠∅, same complete ordered chord ends, and equality of the ACTUAL fderiv indices of the exact selectedSection charts at zero.",
+          "reading": "The retained hasFDerivAt equality transfers the supplied derivative indices to the same selectedSection linearizations, then gives original physical energy equality.",
+          "scope": "Strict local build and independent full-contract review PASS."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageFixedIndexEnergy.lean",
+          "declaration": "JainFirst.Pairwise.nativeSelectedStage_selectedSection_index_sub_eq_maslov",
+          "line": 77,
+          "materialHypotheses": "Same member, full chords and StageWeight δ; selectedSection_fredholm for those very retained sections.",
+          "reading": "Direct Euclidean relative-index computation on the retained frames; no fresh SectionRealized chart, index witness or index-invariance assumption."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageFixedIndexEnergyEuclidean.lean",
+          "declaration": "JainFirst.Pairwise.exists_nativeSelectedStageFixedIndexEnergy_euclidean",
+          "line": 75,
+          "materialHypotheses": "The same StageWeight, normalized chord models, actual retained transports and C¹ tails.",
+          "reading": "Build the end models with ε>δ while retaining δ itself; no full end-jets input."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageEnergyDegree.lean",
+          "declaration": "JainFirst.Pairwise.nativeSelectedStage_closedMaslov_eq_two_sum_graphDegree",
+          "line": 37,
+          "materialHypotheses": "The same original relative class and ordered strip difference.",
+          "reading": "Actual vertex/stage determinant Maslov calibrations give the original graph-degree sum."
+        },
+        {
+          "path": "JainFirst/Native/StripAnalysis/StripInvertibleWeightNeighborhood.lean",
+          "declaration": "JainFirst.Native.StripAnalysis.exists_stripConstantPrincipal_invertible_larger_interval",
+          "line": 72,
+          "materialHypotheses": "Invertibility throughout the closed original [-δ,δ] interval.",
+          "reading": "Openness at both endpoints extends the interval without decreasing or replacing δ."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageFixedIndexEnergyAudit.lean",
+          "declaration": "run_cmd actual-origin/exported-head/recursive Std3 audit",
+          "line": 21,
+          "materialHypotheses": "Four direct public/import-all implementation owners; externally pinned source and strict receipts.",
+          "reading": "All 83 originating declarations and all 8 exported public theorem heads are checked, including private and generated declarations."
         }
       ]
     },
@@ -38057,7 +38092,14 @@
     "JainFirst/Floer/GraphStageDiscSlicedRegularity.lean": "7b72bbf8884b719f14bdaf2133d6c7af3f9ff3bc09e2ee8698bc2dfed76345fd",
     "JainFirst/Floer/GraphVertexDiscRegularity.lean": "8aeca2022fd9b5a411993c2f5cf3ba6252ae4f8e5d75935fdad53f782615cf30",
     "JainFirst/Floer/GraphVertexDiscSlicedRegularity.lean": "889ebba06d23162946f72092ebb41f3703e09c22f6f0a819002219e81d63ccb0",
-    "JainFirst/Floer/GraphDiscRegularityAudit.lean": "35cf5dc083110c61beafdaefc2ea03ac6b57410ae82f9a8a338cb244de76b133"
+    "JainFirst/Floer/GraphDiscRegularityAudit.lean": "35cf5dc083110c61beafdaefc2ea03ac6b57410ae82f9a8a338cb244de76b133",
+    "JainFirst/Native/StripAnalysis/StripInvertibleWeightNeighborhood.lean": "f0bafec423d78e25d9959eda788b98475f38fbd4f37350565f99cccae628baca",
+    "JainFirst/Pairwise/NativeSelectedStageEnergyDegree.lean": "45f0954a94d0217244e96bd0dae2181851c10b18cfbbb4cc10d6654148731aac",
+    "JainFirst/Pairwise/NativeSelectedStageFixedIndexEnergyEuclidean.lean": "bdc859e4da05914eecd3b4776441f316b48c0c5e648d4f0c8c02e108384a0ba5",
+    "JainFirst/Pairwise/NativeSelectedStageFixedIndexEnergy.lean": "27a36d5b2645945247c9d06511fa9c047c9d0478e0f2dd461366555d00577956",
+    "JainFirst/Pairwise/NativeSelectedStageFixedIndexEnergyAudit.lean": "453e1909a2ef4911619c41f809bd2da38f1cdf280eff06c48890d4e77559466c",
+    "blueprint/evidence/proper-stage-fixed-index-energy.json": "aefb8472d614f5cdc57944ed361390cc1e26f4d6c682073931e282083a326363",
+    "blueprint/evidence/proper-stage-fixed-index-energy.referee.md": "1af7117778cbd17ec82faa42efa21edba22710f9f02228c31082a747cbe3c413"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -38236,6 +38278,18 @@
       "beforeStatus": "open",
       "afterStatus": "proved",
       "unchangedStructureAndLayout": true
+    },
+    "degree-energy-bound--proper-stage-fixed-index-energy": {
+      "evidence": "evidence/proper-stage-fixed-index-energy.json",
+      "evidenceSHA256": "aefb8472d614f5cdc57944ed361390cc1e26f4d6c682073931e282083a326363",
+      "transition": "evidence/proper-stage-fixed-index-energy.blueprint-transition.json",
+      "transitionSHA256": "75356811d16c31148465c1bb9ab3fc3ca9678020d447c9e35e9355f129438c2c",
+      "nodeSha256": "e010abac536b5a3b7d1e5e573a5fdd5dda44dece5e413a4a930705d86427632e",
+      "beforeStatus": "open",
+      "afterStatus": "proved",
+      "arrowsRemoved": 1,
+      "unchangedNodeGeometryAndOtherEdges": true,
+      "previousRecords": "atomic/history/proper-stage-fixed-index-energy-before.json"
     }
   },
   "paperNovelSupportingIntegration": {

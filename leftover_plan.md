@@ -1,6 +1,6 @@
 # Remaining work after graph-disc full regularity
 
-The actual [blueprint](blueprint/index.html) contains 557 actions and 1180 arrows, exactly the current chosen full-proof prerequisite closure. The [graph-disc regularity contribution](blueprint/evidence/graph-disc-regularity.md) adds 31 strict Lean sources and closes the original full-operator and full-index actions. It builds on the [native-data contribution](blueprint/evidence/native-disc-graph-attachments.md), which added 47 sources in 11 packages and closed three actions. The full `GenericFiniteCountWitnessConstruction` and unconditional graph theorem remain open. The manuscript remains R45.
+The actual [blueprint](blueprint/index.html) contains 557 actions and 1179 arrows, exactly the current chosen full-proof prerequisite closure. The [graph-disc regularity contribution](blueprint/evidence/graph-disc-regularity.md) adds 31 strict Lean sources and closes the original full-operator and full-index actions. It builds on the [native-data contribution](blueprint/evidence/native-disc-graph-attachments.md), which added 47 sources in 11 packages and closed three actions. The full `GenericFiniteCountWitnessConstruction` and unconditional graph theorem remain open. The manuscript remains R45.
 
 ## 1. Recover the retained native corrections
 
@@ -34,7 +34,7 @@ The concurrently proved proper-stage analysis-weight cap is chosen from the gene
 
 The incoming uniform closed-strip small-energy estimate is proved for every member P, including its protected base stage and both original strip edges. Its positive threshold and bound are chosen after P and work for every stage, full chord pair and strip of that same member. Preserve that existing estimate when constructing the remaining convergence and regularity applications.
 
-Select one regular member inside the class and establish the remaining physical sections, operator/index applications, full isolated-strip finiteness and native quotient coverage. Prove P total-energy convergence and the exact fixed-index bounds for its original full ends and weight.
+Select one regular member inside the class and establish the remaining physical sections, operator/index applications, full isolated-strip finiteness and native quotient coverage. The same-ended fixed-index physical-energy equality for the retained selected sections is now Formalized at every original StageWeight. Prove P total-energy convergence and the parent fixed-index energy-bound application; regular-family selection, full isolated-strip finiteness and native quotient coverage remain separate.
 
 The complete local-height boundary potentials also vanish at the same inverse incident units and original common background. Construct the geometric local-height curved identity, then local square zero. Construct the actual P curved identity before using the already proved potential cancellation to conclude its geometric square. Keep any existing hSquare assumption explicit until those boundary/gluing arguments are complete.
 
