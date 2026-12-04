@@ -14,8 +14,8 @@
   "activeNodeCount": 557,
   "activeEdgeCount": 1177,
   "statusCounts": {
-    "proved": 409,
-    "open": 144,
+    "proved": 411,
+    "open": 142,
     "conditional": 4
   },
   "partitionVerdicts": {
@@ -28705,18 +28705,131 @@
       ]
     },
     "mixed-regularity--represented-translation-jet": {
-      "nodeSha256": "91f45de31b1a7153c2e74b61e0f884791cc33a57bc6f92780672c90259a7984b",
+      "nodeSha256": "927184eced5e24e854626c24b768da0963bff9e1239a8c21ebd9e9493c34c9d0",
       "reviewBasis": [
         "ordinary_a",
         "selectedEndJets",
-        "selectedPhysicalSection"
+        "selectedPhysicalSection",
+        "selectedTranslationVector"
       ],
       "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Interfaces.lean",
+          "declaration": "sectionTranslationJet",
+          "line": 75,
+          "materialHypotheses": "Definition: the weighted jet of the longitudinal vector read in the tube frame at the centre.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Interfaces.lean",
+          "declaration": "SectionTranslationRepresented",
+          "line": 83,
+          "materialHypotheses": "Definition: equality of the full L⁴ representative with that jet, almost everywhere on the open strip.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Interfaces.lean",
+          "declaration": "RepresentedTranslationJetAction",
+          "line": 95,
+          "materialHypotheses": "Definition: exactly one such element in the domain of the retained section, for every strip.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "selectedOrbit",
+          "line": 198,
+          "materialHypotheses": "Member P, StageWeight G φ P δ, s ≠ ∅, strip u.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "selectedOrbit_jet",
+          "line": 227,
+          "materialHypotheses": "The same.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "selectedOrbit_jet_field",
+          "line": 240,
+          "materialHypotheses": "The same.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "selectedOrbit_unique",
+          "line": 252,
+          "materialHypotheses": "The same.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "existsUnique_selectedOrbit",
+          "line": 265,
+          "materialHypotheses": "The same.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "selectedOrbit_eq_zero_of_not_nonstationary",
+          "line": 276,
+          "materialHypotheses": "The same and ¬ u.Nonstationary.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "selectedOrbit_linearization",
+          "line": 334,
+          "materialHypotheses": "The same.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "representedTranslationJetAction",
+          "line": 369,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedSection/ConsumerFit.lean",
+          "declaration": "translationOrbit",
+          "line": 104,
+          "materialHypotheses": "Height Hamiltonian, u.Nonstationary, δ < rate and the ambient end jets at that rate.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedEndJets/Main.lean",
+          "declaration": "pairEndJets_of_heightStage",
+          "line": 157,
+          "materialHypotheses": "StageWeight and HeightStage.",
+          "role": "proof"
+        },
         {
           "path": "JainFirst/Pairwise/MixedStageCompatibleCoreTranslationOrbit.lean",
           "declaration": "exists_mixedStageCompatibleCoreTranslationOrbit_of_ambientChordJets",
           "line": 56,
-          "materialHypotheses": "Same height, nonstationary u, original full chord jets with delta<rate, exact retained tube and true background/principal coefficients. Produces represented orbit in original completion; actual P representation remains Open.",
+          "materialHypotheses": "Height Hamiltonian, nonstationary strip, δ < rate, ambient end jets, a tube with the canonical compact tube and the true jet background.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Pairwise/MixedStageCompatibleCoreTranslationField.lean",
+          "declaration": "mixedStageCompatibleCoreTranslationField_eq_mfderiv",
+          "line": 136,
+          "materialHypotheses": "The canonical compact tube; a point of the open strip.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/NativeInterface/V2/StripSpaces.lean",
+          "declaration": "stripJet",
+          "line": 21,
+          "materialHypotheses": "Definition: e^{δ|s|} times (value, ∂ₛ, ∂ₜ) within the closed strip.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/NativeInterface/V2/StripSpaces.lean",
+          "declaration": "StripW1p",
+          "line": 33,
+          "materialHypotheses": "Definition: a closed submodule of L⁴ of jet triples on the open strip.",
           "role": "proof"
         }
       ]
@@ -28754,10 +28867,11 @@
       ]
     },
     "mixed-regularity--selected-shift-derivative": {
-      "nodeSha256": "1bb7f3edf3546e979c9efd4619fc96c60d0ab6f68fca779f97ba676cde8e6dd5",
+      "nodeSha256": "e6a59506c166d0df0bd12637e71334642af3e35f0820ef1087cc7d02fd975692",
       "reviewBasis": [
         "ordinary_a",
-        "selectedEndJets"
+        "selectedEndJets",
+        "selectedTranslationVector"
       ],
       "sourceChecks": [
         {
@@ -28770,9 +28884,10 @@
       ]
     },
     "mixed-regularity--selected-represented-quotient": {
-      "nodeSha256": "497daeb14fdf56b8cde53d3a977e32e63281de6d83b8e500f5ad2f972a5b447b",
+      "nodeSha256": "91f6883d1a43657da2f06cff4a53a7726970be85f529d68a1eb9da5cba50299b",
       "reviewBasis": [
-        "ordinary_a"
+        "ordinary_a",
+        "selectedTranslationVector"
       ],
       "sourceChecks": [
         {
@@ -28785,17 +28900,46 @@
       ]
     },
     "mixed-regularity--translation-jet-nonzero": {
-      "nodeSha256": "4aa3be2378eb555c0f392ad9ef967d1731b2883ed07b93645c23c773a613b973",
+      "nodeSha256": "1077aab40c327f82e0188d82e4247450d8f3b7c37f78731acfd42e3c96912215",
       "reviewBasis": [
         "ordinary_a",
-        "selectedPhysicalSection"
+        "selectedPhysicalSection",
+        "selectedTranslationVector"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/MixedStageCompatibleCoreTranslationOrbit.lean",
-          "declaration": "exists_mixedStageCompatibleCoreTranslationOrbit_of_ambientChordJets",
-          "line": 56,
-          "materialHypotheses": "Nonstationary actual u, exact represented physical jet on same retained completion. Same-height source proves its produced orbit nonzero; selected P action correctly preserves prior orbit instead of replacing it.",
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "TranslationJetNonzeroAction",
+          "line": 362,
+          "materialHypotheses": "Definition: selectedOrbit ≠ 0 for every nonstationary strip.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "selectedOrbit_ne_zero",
+          "line": 305,
+          "materialHypotheses": "Member P, StageWeight G φ P δ, s ≠ ∅, u.Nonstationary.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "selectedOrbit_ne_zero_iff",
+          "line": 349,
+          "materialHypotheses": "Member, StageWeight, s ≠ ∅.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "translationJetNonzeroAction",
+          "line": 373,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Native/StripAnalysis/Translation.lean",
+          "declaration": "strip_translation_jet_ne_zero",
+          "line": 41,
+          "materialHypotheses": "A nonstationary strip and an element whose jet is the longitudinal vector in a frame of isomorphisms.",
           "role": "proof"
         }
       ]
@@ -37076,7 +37220,14 @@
     "JainFirst/HomogeneousStripEdgeJets.lean": "ce46204bb837fad3752af78a1c97c0f981080cd9a771083cf2f3279e0ecdc2ce",
     "JainFirst/HomogeneousStripInteriorJets.lean": "9a3add3740089638e3d9def90c153d7e1353c2548ebfe0db2c20b0946cf38c18",
     "JainFirst/Floer/V4/PairExistence/ChordFlowUntwisting.lean": "7cd9846f411146bf9362e10b8d1fb1e6c1f2799cb61ba96acd777867f90e02f7",
-    "JainFirst/Floer/V4/PolygonCharts/ChordFlowRawEnd.lean": "4cc448ac34ddab2c23c0ff86ccc323049852b40f65136050c2bad66f89a98baa"
+    "JainFirst/Floer/V4/PolygonCharts/ChordFlowRawEnd.lean": "4cc448ac34ddab2c23c0ff86ccc323049852b40f65136050c2bad66f89a98baa",
+    "JainFirst/Unconditional/SelectedTranslation/Interfaces.lean": "8f63b209df66bc96f9e9ee29316cd0cefe61bee674471ad61d6e73614300b1fa",
+    "JainFirst/Unconditional/SelectedTranslation/Main.lean": "bafe952c79063ccc641408dd314d21d3fb282fb004a621115890ad444367b02f",
+    "JainFirst/Unconditional/SelectedTranslation/ConsumerFit.lean": "8f3a6c87a2bb6f97758fd2df96bdbd7632978166142594c0d23471919ad616ae",
+    "JainFirst/Unconditional/SelectedTranslation/Audit.lean": "d9a5e818928080a4071549e18cefb09ccd98c2fdb70c064cc18a8ed57d60508a",
+    "JainFirst/Pairwise/MixedStageCompatibleCoreTranslationField.lean": "a3f356cae41cf5bcbf4003abad72848d4633dc3095451a4585f2f21fb95905c9",
+    "JainFirst/Native/StripAnalysis/Translation.lean": "afb52c19dfa22e04761b20ee2c4a8ff4f47ecc48506acbad6e46aedd3d05e540",
+    "JainFirst/NativeInterface/V2/StripSpaces.lean": "58f99553fd3f7d54ab8e19f0268226af9bcd304d338f5e953207a7741a7372d2"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -37503,5 +37654,28 @@
     "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for all eleven modules under JainFirst/Unconditional/EquationPassage; thirty-seven enforced three-axiom guards and two hypothesis-free examples in Audit.lean.",
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/equation-convergence-before.json"
+  },
+  "selectedTranslationVector": {
+    "date": "2026-12-04",
+    "request": "User, 4 Dec 2026: Formalize anything else (to formalized state), update blueprint, commit and push.",
+    "actions": [
+      "mixed-regularity--represented-translation-jet",
+      "mixed-regularity--translation-jet-nonzero",
+      "mixed-regularity--selected-shift-derivative",
+      "mixed-regularity--selected-represented-quotient"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "mixed-regularity--represented-translation-jet is recorded as Formalized: the retained element orbitᵤ of the weighted domain of the retained section is a definition for every strip of every stage s ≠ ∅ of every member, the unique element with the weighted jet of the longitudinal vector in the centre tube frame. mixed-regularity--translation-jet-nonzero is recorded as Formalized: that element is nonzero for nonstationary strips. Their two consumers get a note on the missing packaging; no status of a consumer changes and no arrow changes.",
+    "arrowsAdded": 0,
+    "statusCountsBefore": {
+      "proved": 409,
+      "open": 144,
+      "conditional": 4
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/translation/referee/REPORT.md, tracked copy blueprint/evidence/regularity-actions-translation-referee.md). Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for all modules under JainFirst/Unconditional/SelectedTranslation; forty-three enforced three-axiom guards and hypothesis-free examples in Audit.lean.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/selected-translation-vector-before.json"
   }
 }
