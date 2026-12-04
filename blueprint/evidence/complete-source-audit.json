@@ -14,8 +14,8 @@
   "activeNodeCount": 557,
   "activeEdgeCount": 1177,
   "statusCounts": {
-    "proved": 406,
-    "open": 147,
+    "proved": 408,
+    "open": 145,
     "conditional": 4
   },
   "partitionVerdicts": {
@@ -28056,10 +28056,11 @@
       ]
     },
     "mixed-regularity": {
-      "nodeSha256": "08f94c868f0de9bd1becb73dc520bbc155caabeebf97c4f30e11bdf88d14ffc6",
+      "nodeSha256": "8827a09043e7a947275a69d8580a6346e78f4454f7d544d59b01664ad814e161",
       "reviewBasis": [
         "ordinary_a",
-        "ordinaryStageClass"
+        "ordinaryStageClass",
+        "selectedPhysicalSection"
       ],
       "sourceChecks": [
         {
@@ -28244,32 +28245,167 @@
       ]
     },
     "mixed-regularity--selected-physical-section": {
-      "nodeSha256": "486e813c0ae8382c2da62f8ff696f0276d6eddfa4b1581f11a2016c2887bde3a",
+      "nodeSha256": "1f119fb560b09d5bbfa1d5fcea053b47155109c89e8d9562437a422eb1413010",
       "reviewBasis": [
         "ordinary_a",
-        "selectedStageWeight"
+        "selectedStageWeight",
+        "selectedPhysicalSection"
       ],
       "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/SelectedSection/Interfaces.lean",
+          "declaration": "CompletedPhysicalSection",
+          "line": 88,
+          "materialHypotheses": "Structure: frame, true jet background, tube on the planes of the frame, open jet domain, smooth coefficient maps of the original structure, canonical compact tube, centre, fixed ends, SectionRealized for the original datum and branes, derivative at 0.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedSection/Interfaces.lean",
+          "declaration": "BoundaryPlanes",
+          "line": 190,
+          "materialHypotheses": "Definition: on the tube region the frame takes the planes to the tangent spaces of the vertex and stage branes along both boundary lines.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedSection/Main.lean",
+          "declaration": "exists_selectedSection",
+          "line": 77,
+          "materialHypotheses": "Member P, StageWeight G φ P δ, s ≠ ∅, strip u; nothing on u.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedSection/Main.lean",
+          "declaration": "selectedSection",
+          "line": 95,
+          "materialHypotheses": "The same; the only use of choice.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedSection/Main.lean",
+          "declaration": "selectedSection_map_zero",
+          "line": 133,
+          "materialHypotheses": "The same.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedSection/Main.lean",
+          "declaration": "selectedSection_ends_fixed",
+          "line": 141,
+          "materialHypotheses": "The same.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedSection/Main.lean",
+          "declaration": "selectedSection_realized",
+          "line": 153,
+          "materialHypotheses": "The same.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedSection/Main.lean",
+          "declaration": "selectedSection_hasFDerivAt",
+          "line": 161,
+          "materialHypotheses": "The same.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedSection/Main.lean",
+          "declaration": "selectedSection_boundaryPlanes",
+          "line": 171,
+          "materialHypotheses": "The same.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedSection/Planes.lean",
+          "declaration": "spatialStripTube_boundaryPlanes",
+          "line": 65,
+          "materialHypotheses": "0 ≤ δ and the canonical compact tube.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedSection/ConsumerFit.lean",
+          "declaration": "selectedSection_spatialSectionOn",
+          "line": 136,
+          "materialHypotheses": "Member, StageWeight, s ≠ ∅, strip.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedWeight/ConsumerFit.lean",
+          "declaration": "stageWeight_fredholmAt",
+          "line": 57,
+          "materialHypotheses": "StageWeight and HeightStage.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Pairwise/MixedStageCompatibleCoreFredholm.lean",
+          "declaration": "exists_mixedStageCompatibleCore_uniform_fredholm_spatialSectionCharts",
+          "line": 102,
+          "materialHypotheses": "Reference nondegeneracy and finiteness, height Hamiltonian, round ends; every strip; 0 < δ < ε.",
+          "role": "proof"
+        },
         {
           "path": "JainFirst/Pairwise/MixedStageCompatibleCoreSpatialSection.lean",
           "declaration": "exists_mixedStageCompatibleCore_spatialSectionChart_of_jetBackground",
           "line": 85,
-          "materialHypotheses": "Requires supplied same-height/background/transport; selected P node correctly requires own original physical section with unchanged frame/tube/weight and leaves attachment Open.",
+          "materialHypotheses": "Height Hamiltonian, 0 < δ, true jet background, compact range; all constructed inside the Fredholm theorem for an arbitrary strip.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/NativeInterface/V2/Strips.lean",
+          "declaration": "SectionRealized",
+          "line": 77,
+          "materialHypotheses": "Definition: the residual identity holds on the smooth core of the region, smoothness on the region, nothing outside the region.",
           "role": "proof"
         }
       ]
     },
     "mixed-regularity--selected-fredholm": {
-      "nodeSha256": "58bd523e8ed947e89b49cf2b8209d4fa5a208b0dfa0caa42103c883a7b70a203",
+      "nodeSha256": "c769178ade97c738dffcebe2876924f41881018a80bb3befe29f8135cb33c7fa",
       "reviewBasis": [
-        "ordinary_a"
+        "ordinary_a",
+        "selectedPhysicalSection"
       ],
       "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/SelectedSection/Interfaces.lean",
+          "declaration": "FredholmRound",
+          "line": 180,
+          "materialHypotheses": "Definition: the linearization is Fredholm, its index equals that of the round model on the same planes and weight, and the round model is Fredholm.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedSection/ConsumerFit.lean",
+          "declaration": "selectedSection_fredholm",
+          "line": 128,
+          "materialHypotheses": "Member P, StageWeight G φ P δ, s ≠ ∅, strip u.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedSection/ConsumerFit.lean",
+          "declaration": "fredholmAt",
+          "line": 81,
+          "materialHypotheses": "A CompletedPhysicalSection with FredholmRound.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedSection/Main.lean",
+          "declaration": "selectedSection_hasFDerivAt",
+          "line": 161,
+          "materialHypotheses": "Member, StageWeight, s ≠ ∅, strip.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Pairwise/MixedStageCompatibleCoreFredholm.lean",
+          "declaration": "MixedStageCompatibleCoreFredholmAt",
+          "line": 77,
+          "materialHypotheses": "Definition: an existential statement; its witnesses are the retained data.",
+          "role": "proof"
+        },
         {
           "path": "JainFirst/Pairwise/MixedStageCompatibleCoreFredholm.lean",
           "declaration": "exists_mixedStageCompatibleCore_uniform_fredholm_spatialSectionCharts",
           "line": 102,
-          "materialHypotheses": "Existential section under exact restricted hypotheses; same P action explicitly demands identity with retained C_u, not selection of unrelated Fredholm chart.",
+          "materialHypotheses": "Reference nondegeneracy and finiteness, height Hamiltonian, round ends; every strip; 0 < δ < ε.",
           "role": "proof"
         }
       ]
@@ -28411,10 +28547,11 @@
       ]
     },
     "mixed-regularity--represented-translation-jet": {
-      "nodeSha256": "d2e23cf8d6824ff073a987ef66f80b838ea5c873bafb9b975387c6aecbcb2a3b",
+      "nodeSha256": "91f45de31b1a7153c2e74b61e0f884791cc33a57bc6f92780672c90259a7984b",
       "reviewBasis": [
         "ordinary_a",
-        "selectedEndJets"
+        "selectedEndJets",
+        "selectedPhysicalSection"
       ],
       "sourceChecks": [
         {
@@ -28442,10 +28579,11 @@
       ]
     },
     "mixed-regularity--selected-actual-weighted-inverse": {
-      "nodeSha256": "1bc8635f5795e00412ac6795eb5ceb579d4c4653529c8f79beb6afb67adf0e5c",
+      "nodeSha256": "13d7e9e14fd7ed2c5e9c49c11f6e790daf5544371be29df9937745fe747cd6f2",
       "reviewBasis": [
         "ordinary_a",
-        "selectedEndJets"
+        "selectedEndJets",
+        "selectedPhysicalSection"
       ],
       "sourceChecks": [
         {
@@ -28489,9 +28627,10 @@
       ]
     },
     "mixed-regularity--translation-jet-nonzero": {
-      "nodeSha256": "bd43b5cb18e192deddf178c37574dc205e10e16fb4d989679303a09c1c2f6e87",
+      "nodeSha256": "4aa3be2378eb555c0f392ad9ef967d1731b2883ed07b93645c23c773a613b973",
       "reviewBasis": [
-        "ordinary_a"
+        "ordinary_a",
+        "selectedPhysicalSection"
       ],
       "sourceChecks": [
         {
@@ -28519,9 +28658,10 @@
       ]
     },
     "mixed-regularity--arbitrary-zero-recovery": {
-      "nodeSha256": "008109b791c281b41e3d59fc68e6412557b542b36d62ef3d9653cf6e7dad6470",
+      "nodeSha256": "3db63678bf96b592e17b31608cf2c1c6945541c03ab17d0012087dfe9d89e837",
       "reviewBasis": [
-        "ordinary_a"
+        "ordinary_a",
+        "selectedPhysicalSection"
       ],
       "sourceChecks": [
         {
@@ -35124,10 +35264,11 @@
       ]
     },
     "collar-coverage--sobolev-frame-realizations": {
-      "nodeSha256": "a2368506817e07f15b7f8216284df230751a53397f40a6fb883d1be489a9cd12",
+      "nodeSha256": "641b9ec2afc6d1d388066469a13175f5c20a90dd4847ff470ae363e4af75ccaf",
       "reviewBasis": [
         "compactness_gluing",
-        "integration-overrides/30-collar-referee.json"
+        "integration-overrides/30-collar-referee.json",
+        "selectedPhysicalSection"
       ],
       "sourceChecks": [
         {
@@ -36756,7 +36897,12 @@
     "JainFirst/Floer/V4/PairExistence/ChordAmbientJetDecay.lean": "8df8943169ff96861a03985ec35503e3901360aa31f96500eccaf926f71402e5",
     "JainFirst/Pairwise/MixedStageCompatibleCoreEndProfiles.lean": "411b612b791c8adf65c9cd765de0b7c64c502020cb3c5c4f9a085c4f06e30ae3",
     "JainFirst/Floer/V4/PairExistence/ChordFlowAutonomousGeometry.lean": "d75603609d386ef7634f46765abb7f444b66f2a8b3e8279cd6d94097ed425163",
-    "JainFirst/NativeInterface/Ends.lean": "1027e0b22413de7ccd0b9189cfb660d0806c03b4d22207b4e35305de074fe4a4"
+    "JainFirst/NativeInterface/Ends.lean": "1027e0b22413de7ccd0b9189cfb660d0806c03b4d22207b4e35305de074fe4a4",
+    "JainFirst/Unconditional/SelectedSection/Interfaces.lean": "0662053b9b604012a738bccf46281c0a4a0d452581413181647478db377ba860",
+    "JainFirst/Unconditional/SelectedSection/Planes.lean": "50584f0fbb3dd454163502051e5f1bd28caf1a5004b6c19cd0e168be65c548e8",
+    "JainFirst/Unconditional/SelectedSection/Main.lean": "60a4f53f784d672e04a694c133767293c4ca29bc5b70b555d659f51eecf98e5f",
+    "JainFirst/Unconditional/SelectedSection/ConsumerFit.lean": "2debf81d74c907559c55ced4211f1dc6869d9e6888c65e2e4925a877faf0bef1",
+    "JainFirst/Unconditional/SelectedSection/Audit.lean": "5f5a77afaadfe2c43fc4f8fb02ba5451cc46cf38fa8d77082bac10130364bc6e"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -37133,5 +37279,32 @@
     "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for all modules under JainFirst/Unconditional/SelectedEndJets; sixteen enforced three-axiom guards and six hypothesis-free examples in Audit.lean.",
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/selected-end-jets-before.json"
+  },
+  "selectedPhysicalSection": {
+    "date": "2026-12-04",
+    "request": "User, 4 Dec 2026: Formalize anything else (to formalized state), update blueprint, commit and push.",
+    "actions": [
+      "mixed-regularity--selected-physical-section",
+      "mixed-regularity--selected-fredholm",
+      "mixed-regularity--represented-translation-jet",
+      "mixed-regularity--translation-jet-nonzero",
+      "mixed-regularity--selected-actual-weighted-inverse",
+      "mixed-regularity--arbitrary-zero-recovery",
+      "collar-coverage--sobolev-frame-realizations",
+      "mixed-regularity"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "mixed-regularity--selected-physical-section is recorded as Formalized: the retained completed physical section Cᵤ is a definition for every strip of every stage s ≠ ∅ of every member of the ordinary-stage class, with its frame, tube, planes, chart and linearization. mixed-regularity--selected-fredholm is recorded as Formalized for that same retained section. The consumers of the retained section get a note that they must use exactly this object; no status of a consumer changes and no arrow changes.",
+    "arrowsAdded": 0,
+    "statusCountsBefore": {
+      "proved": 406,
+      "open": 147,
+      "conditional": 4
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled checks (research/agents/weight_actions/section/referee/REPORT.md, tracked copy blueprint/evidence/regularity-actions-section-referee.md). Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for all modules under JainFirst/Unconditional/SelectedSection; twenty-two enforced three-axiom guards and four hypothesis-free examples in Audit.lean; the referee's check guards the structure and the claim predicates as well.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/selected-physical-section-before.json"
   }
 }
