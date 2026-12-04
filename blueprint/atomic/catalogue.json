@@ -7264,8 +7264,8 @@
     },
     {
       "id": "ordinary-stage-data",
-      "title": "Construct the class of coherent ordinary-stage families",
-      "statement": "There is one height axis family a, nondegenerate against every stage brane, such that for every local vertex datum (F, aL) with 0 < ε < π the class 𝒫(a, F, aL) of coherent stage families is nonempty. A member P assigns Floer data to every stage s: P(∅) is the vertex product of F.data aL; P(E) has zero Hamiltonian if the two final supports are disjoint; every other stage has the height Hamiltonian of a; for s ≠ ∅ the structure is the round J₀ at t = 0 and t = 1; at the height stages it is J₀ near the chord graphs of every stage. The interior structure of the height stages is free.",
+      "title": "A coherent ordinary-stage family exists",
+      "statement": "One generic height axis family a has a nonempty coherent stage class 𝒫(a, F, aL) for every admitted local vertex packet (F, aL).",
       "status": "proved",
       "needs": [
         "pairs",
@@ -7278,8 +7278,8 @@
         "JainFirst/Unconditional/OrdinaryStage/Selection.lean",
         "JainFirst/Unconditional/OrdinaryStage/Main.lean"
       ],
-      "assumptions": "Finite graph with an incidence enumeration and at least one edge. This action selects no member. In the proof, P is a member of 𝒫 for the axes a of this action and the local datum selected by varying-vertex-data after a is fixed (its weight cap is computed from a). The member used by all count fields is selected inside 𝒫 by mixed-regularity; properties used before that selection are proved for every member, later properties concern the selected member. The empty stage is fixed completely, so its regularity has to come from the local datum, and the mixed-stage analysis theorems, which need the height Hamiltonian, do not apply to it. pairs contributes only its zero-if-disjoint convention, reproduced at the full stage. Roundness near the chord graphs of all stages is the premise of the existing mixed-stage theorems; the neighbourhoods are existential.",
-      "evidence": "Structure OrdinaryStageFamily (Interfaces.lean). exists_genericHeightAxes_forall_packet_nonempty (Main.lean) from existsGenericHeightAxes, the transverse-test-image selector applied to the vertex brane and all stage branes, and ordinaryStageFamilyNonempty (Selection.lean). The witness of nonemptiness has constant J₀ at the height stages and is not claimed regular; OrdinaryStageFamily.changeInterior is the entry point for the regular selection. No regularity, strip finiteness, weight or end estimate is established here. Strict local Lean builds with receipts and enforced three-axiom audits; independent statement referee: research/agents/ordinary_stage_data/referee/REPORT.md.",
+      "assumptions": "Finite graph G with an incidence enumeration φ and at least one edge. Generic means GenericHeightAxes G φ a. Admitted packets are F : TrineKleinHilbertHeightFamily ε and aL : HilbertParameters with 0 < ε < π. The exact class is OrdinaryStageFamily G φ a F aL in JainFirst/Unconditional/OrdinaryStage/Interfaces.lean; its definition is recorded in evidence/ordinary-stage-data.json. The same axes a are fixed before the local packet is selected with its cap depending on a. This action selects no member: mixed-regularity must select the member used by all count fields inside this same class. The base datum is fully fixed, so its regularity must come from the local product datum. The height-stage mixed-analysis theorems do not apply to the empty stage.",
+      "evidence": "Structure OrdinaryStageFamily (Interfaces.lean). exists_genericHeightAxes_forall_packet_nonempty (Main.lean) from existsGenericHeightAxes, the transverse-test-image selector applied to the vertex brane and all stage branes, and ordinaryStageFamilyNonempty (Selection.lean). The witness of nonemptiness has constant J₀ at the height stages and is not claimed regular; OrdinaryStageFamily.changeInterior is the entry point for the regular selection. No regularity, strip finiteness, weight or end estimate is established here. Strict local Lean builds with receipts and enforced three-axiom audits; independent statement referee: evidence/ordinary-stage-class-referee.md. Exact strict receipts: evidence/ordinary-stage-data.json.",
       "legacyId": "ordinary-stage-data",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -7299,7 +7299,7 @@
         "JainFirst/Unconditional/OrdinaryStage/Interfaces.lean",
         "JainFirst/Unconditional/OrdinaryStage/RoundBoundary.lean"
       ],
-      "evidence": "roundBoundaryData (RoundBoundary.lean). The empty stage is baseRoundBoundary, from TrineKleinHilbertHeightFamily.roundBoundary, vertexProductStripData_structure and the coordinatewise identification of the block product of round structures with potentialProductStructure (Dart E). Strict local Lean builds with receipts and enforced three-axiom audits; independent statement referee: research/agents/ordinary_stage_data/referee/REPORT.md.",
+      "evidence": "roundBoundaryData (RoundBoundary.lean). The empty stage is baseRoundBoundary, from TrineKleinHilbertHeightFamily.roundBoundary, vertexProductStripData_structure and the coordinatewise identification of the block product of round structures with potentialProductStructure (Dart E). Strict local Lean builds with receipts and enforced three-axiom audits; independent statement referee: evidence/ordinary-stage-class-referee.md. Exact strict receipts: evidence/ordinary-stage-data.json.",
       "legacyId": "ordinary-stage-data",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -7322,7 +7322,7 @@
         "JainFirst/Unconditional/OrdinaryStage/Transport.lean",
         "JainFirst/Unconditional/OrdinaryStage/Main.lean"
       ],
-      "evidence": "transportedBoundaryData (Main.lean) from transportedBoundaryData_of_round (Transport.lean) and roundBoundaryData. The same transport in the initial-time frame, initialFrameTransportedBoundaryData, is proved as well. Strict local Lean builds with receipts and enforced three-axiom audits; independent statement referee: research/agents/ordinary_stage_data/referee/REPORT.md.",
+      "evidence": "transportedBoundaryData (Main.lean) from transportedBoundaryData_of_round (Transport.lean) and roundBoundaryData. The same transport in the initial-time frame, initialFrameTransportedBoundaryData, is proved as well. Strict local Lean builds with receipts and enforced three-axiom audits; independent statement referee: evidence/ordinary-stage-class-referee.md. Exact strict receipts: evidence/ordinary-stage-data.json.",
       "legacyId": "ordinary-stage-data",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -7346,7 +7346,7 @@
         "JainFirst/Unconditional/OrdinaryStage/Interfaces.lean",
         "JainFirst/Unconditional/OrdinaryStage/ChordFiniteness.lean"
       ],
-      "evidence": "chordFiniteness (ChordFiniteness.lean). Empty stage: finite_nativeBase_chords and the four local chords. Height stages: nondegeneracy of the axes and finite_chords_of_nondegenerate_endpoints, transferred by equality of Hamiltonians. Full stage with disjoint final supports: the carrier is empty. Strict local Lean builds with receipts and enforced three-axiom audits; independent statement referee: research/agents/ordinary_stage_data/referee/REPORT.md.",
+      "evidence": "chordFiniteness (ChordFiniteness.lean). Empty stage: finite_nativeBase_chords and the four local chords. Height stages: nondegeneracy of the axes and finite_chords_of_nondegenerate_endpoints, transferred by equality of Hamiltonians. Full stage with disjoint final supports: the carrier is empty. Strict local Lean builds with receipts and enforced three-axiom audits; independent statement referee: evidence/ordinary-stage-class-referee.md. Exact strict receipts: evidence/ordinary-stage-data.json.",
       "legacyId": "ordinary-stage-data",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -13189,17 +13189,19 @@
       "id": "cylindrical-test-curves--common-spectral-weight",
       "title": "One positive spectral weight for all selected ends",
       "statement": "For the already retained aligned-reference family Pᵢ = sphereHeightStripData (ref i) a, choose one δ>0 and gaps on all original compact-end chord carriers such that δ is admissible and each gap is realized by EndSpectralRealization for that same Pᵢ.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "cylindrical-test-curves--end-nondegeneracy",
         "cylindrical-test-curves--compact-end-chords-finite"
       ],
       "files": [
+        "JainFirst/Pairwise/NativeCylindricalRetainedSpectralWeight.lean",
+        "JainFirst/Pairwise/NativeCylindricalRetainedSpectralWeightAudit.lean",
         "JainFirst/Pairwise/NativeCylindricalEndsSpectral.lean",
         "JainFirst/Pairwise/NativeCylindricalEndsAlignedReferences.lean"
       ],
       "assumptions": "Keep the a, ref, Pᵢ, full chord paths, lower/upper branes and hEnd/hFinite from transverse-test-image--common-height-family unchanged. No second height selector or identification of distinct Jᵢ. Retain the resulting single δ and gap family in every downstream weighted application.",
-      "evidence": "NativeCylindricalEndsSpectral:168–195 supplies the finite-family spectral/minimum proof pattern; :140–156 reselects a, and :74 handles one P only. Exact application to the already retained Pᵢ is not exposed/checked; remains Open.",
+      "evidence": "NativeCylindricalRetainedSpectralWeight proves the finite-family minimum for the supplied P_i, then specializes it to the same retained ref and a. Both strict local Lean checks passed; the exported-head/actual-origin audit covers all 18 declarations and all three public theorems using only the standard three axioms. Independent mathematical review confirms no height reselection or change to the original full chords, branes or flow. See evidence/retained-spectral-weight.json and evidence/retained-spectral-weight.referee.md. Transport to the noncompact operator and Fredholm/regularity constructions remain separate.",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -17933,7 +17935,7 @@
         "JainFirst/Unconditional/OrdinaryStage/BaseStage.lean"
       ],
       "assumptions": "It uses only that P(∅) is the vertex product of F.data aL, through joint--base-hamiltonian, and 0 < ε < π, which are fields of the class. It does not depend on the interior structure. It holds for the member used by the count fields once mixed-regularity selects that member inside the class.",
-      "evidence": "baseNonempty (BaseStage.lean): nonempty_nativeBase_chords applied with hH := baseHamiltonian and one local chord per vertex, from prescribedHeightChordEquiv (height-chords) through the relabelling nativeLabelChordEquiv. Its type is FiniteCountWitness.baseNonempty for the base stage on P.data ∅. Strict local Lean builds with receipts; three standard axioms (enforced audits); compiled fit against the consumers and statement referee: research/agents/ordinary_stage_data/referee2/Referee2Fit.lean, research/agents/ordinary_stage_data/referee2/REPORT.md.",
+      "evidence": "baseNonempty (BaseStage.lean): nonempty_nativeBase_chords applied with hH := baseHamiltonian and one local chord per vertex, from prescribedHeightChordEquiv (height-chords) through the relabelling nativeLabelChordEquiv. Its type is FiniteCountWitness.baseNonempty for the base stage on P.data ∅. Strict local Lean builds with receipts; three standard axioms (enforced audits); compiled fit against the consumers and statement referee: evidence/ordinary-stage-class-referee.md. Exact strict receipts: evidence/ordinary-stage-data.json.",
       "legacyId": "joint",
       "group": "The graph theorem",
       "paper": "s6",
@@ -17983,7 +17985,7 @@
         "JainFirst/Unconditional/OrdinaryStage/Selection.lean"
       ],
       "assumptions": "This is the defining field final_zero of the class, so it holds by definition; the class is nonempty with it, and the regular selection must stay inside the class. pairs--disjoint-convention is provenance only: its convention is reproduced at the full stage, its theorem is not used. It holds for the member used by the count fields once mixed-regularity selects that member inside the class.",
-      "evidence": "finalHamiltonian (Selection.lean) is the field OrdinaryStageFamily.final_zero (Interfaces.lean). Its type is word for word FiniteCountWitness.finalHamiltonian for stages with datum P.data s. Strict local Lean builds with receipts; three standard axioms (enforced audits); compiled fit against the consumers and statement referee: research/agents/ordinary_stage_data/referee2/Referee2Fit.lean, research/agents/ordinary_stage_data/referee2/REPORT.md.",
+      "evidence": "finalHamiltonian (Selection.lean) is the field OrdinaryStageFamily.final_zero (Interfaces.lean). Its type is word for word FiniteCountWitness.finalHamiltonian for stages with datum P.data s. Strict local Lean builds with receipts; three standard axioms (enforced audits); compiled fit against the consumers and statement referee: evidence/ordinary-stage-class-referee.md. Exact strict receipts: evidence/ordinary-stage-data.json.",
       "legacyId": "joint",
       "group": "The graph theorem",
       "paper": "s6",
@@ -18321,7 +18323,7 @@
         "JainFirst/Unconditional/OrdinaryStage/BaseStage.lean"
       ],
       "assumptions": "The same incidence enumeration, the one selected local datum F.data aL at every vertex, and P(∅) of the member. True by definition of the class: its field base fixes P(∅) as the literal vertex product. No factorization of an independently chosen datum is proved. It holds for the member used by the count fields once mixed-regularity selects that member inside the class.",
-      "evidence": "baseHamiltonian (BaseStage.lean), statement BaseHamiltonian (Interfaces.lean): the class field OrdinaryStageFamily.base and the definitional readout vertexProductStripData_hamiltonian of the vertex-product construction (GraphVertexProductData.lean). It is exactly the premise hH of nativeBaseCounts with D := fun _ ↦ F.data aL and c := 0. Strict local Lean builds with receipts; three standard axioms (enforced audits); compiled fit against the consumers and statement referee: research/agents/ordinary_stage_data/referee2/Referee2Fit.lean, research/agents/ordinary_stage_data/referee2/REPORT.md.",
+      "evidence": "baseHamiltonian (BaseStage.lean), statement BaseHamiltonian (Interfaces.lean): the class field OrdinaryStageFamily.base and the definitional readout vertexProductStripData_hamiltonian of the vertex-product construction (GraphVertexProductData.lean). It is exactly the premise hH of nativeBaseCounts with D := fun _ ↦ F.data aL and c := 0. Strict local Lean builds with receipts; three standard axioms (enforced audits); compiled fit against the consumers and statement referee: evidence/ordinary-stage-class-referee.md. Exact strict receipts: evidence/ordinary-stage-data.json.",
       "legacyId": "joint",
       "group": "The graph theorem",
       "paper": "s6",
@@ -18345,7 +18347,7 @@
         "JainFirst/Unconditional/OrdinaryStage/BaseStage.lean"
       ],
       "assumptions": "The same incidence enumeration, the one selected local datum F.data aL at every vertex, and P(∅) of the member. True by definition of the class (field base). The interior structure of P(∅) is fixed by the class, so the regularity of P(∅) has to come from the local datum. It holds for the member used by the count fields once mixed-regularity selects that member inside the class.",
-      "evidence": "baseComplexStructure (BaseStage.lean), statement BaseComplexStructure (Interfaces.lean): the class field base together with vertexProductStripData_structure (GraphVertexProductData.lean). It is exactly the premise hJ of nativeBaseCounts and nativeBaseCounts_matrixOver_zero. Strict local Lean builds with receipts; three standard axioms (enforced audits); compiled fit against the consumers and statement referee: research/agents/ordinary_stage_data/referee2/Referee2Fit.lean, research/agents/ordinary_stage_data/referee2/REPORT.md.",
+      "evidence": "baseComplexStructure (BaseStage.lean), statement BaseComplexStructure (Interfaces.lean): the class field base together with vertexProductStripData_structure (GraphVertexProductData.lean). It is exactly the premise hJ of nativeBaseCounts and nativeBaseCounts_matrixOver_zero. Strict local Lean builds with receipts; three standard axioms (enforced audits); compiled fit against the consumers and statement referee: evidence/ordinary-stage-class-referee.md. Exact strict receipts: evidence/ordinary-stage-data.json.",
       "legacyId": "joint",
       "group": "The graph theorem",
       "paper": "s6",
@@ -26862,6 +26864,212 @@
           "sourceSha256": "7e1635191e5a52e2bd88c24ab1ec97434d2db1a01a9a86915f8fbc2bb921ccb1",
           "activeSupport": [
             "degree-energy-bound--vertex-maslov-degree"
+          ]
+        }
+      ]
+    },
+    "ordinaryStageClass": {
+      "current": true,
+      "source": "Eleven exact-source strict canonical builds and four enforced standard-axiom audits.",
+      "evidence": "evidence/ordinary-stage-data.json",
+      "evidenceSha256": "af1cf7b6a7818b80b5e4360cfd7fdd524c325ccd834661ea829a92a8ee95a847",
+      "records": [
+        {
+          "path": "JainFirst/Unconditional/OrdinaryStage/BaseStage.lean",
+          "sourceSha256": "1f9dd0628d2cca6f5e49af14a246ecd4b2f95a738b91c4de94099d8d0b9325db",
+          "activeSupport": [
+            "ordinary-stage-data",
+            "ordinary-stage-data--round-boundary-data",
+            "ordinary-stage-data--transported-boundary-data",
+            "ordinary-stage-data--chord-finiteness",
+            "joint--base-hamiltonian",
+            "joint--base-complex-structure",
+            "joint--final-hamiltonian",
+            "joint--base-nonempty"
+          ],
+          "disposition": "active-support",
+          "role": "Implementation or enforced standard-axiom audit of the nonempty coherent stage class and its member-independent properties."
+        },
+        {
+          "path": "JainFirst/Unconditional/OrdinaryStage/BaseStageAudit.lean",
+          "sourceSha256": "9824e78d18127371d89cbe6465cbbffbb7af052b3d74f8becc4ea15c2c19735f",
+          "activeSupport": [
+            "ordinary-stage-data",
+            "ordinary-stage-data--round-boundary-data",
+            "ordinary-stage-data--transported-boundary-data",
+            "ordinary-stage-data--chord-finiteness",
+            "joint--base-hamiltonian",
+            "joint--base-complex-structure",
+            "joint--final-hamiltonian",
+            "joint--base-nonempty"
+          ],
+          "disposition": "active-support",
+          "role": "Implementation or enforced standard-axiom audit of the nonempty coherent stage class and its member-independent properties."
+        },
+        {
+          "path": "JainFirst/Unconditional/OrdinaryStage/ChordFiniteness.lean",
+          "sourceSha256": "412662fbe2793fd3565b60c59c233e2f266ff9c84544b183b5e53edb6355f37e",
+          "activeSupport": [
+            "ordinary-stage-data",
+            "ordinary-stage-data--round-boundary-data",
+            "ordinary-stage-data--transported-boundary-data",
+            "ordinary-stage-data--chord-finiteness",
+            "joint--base-hamiltonian",
+            "joint--base-complex-structure",
+            "joint--final-hamiltonian",
+            "joint--base-nonempty"
+          ],
+          "disposition": "active-support",
+          "role": "Implementation or enforced standard-axiom audit of the nonempty coherent stage class and its member-independent properties."
+        },
+        {
+          "path": "JainFirst/Unconditional/OrdinaryStage/Interfaces.lean",
+          "sourceSha256": "cec8ca4ce821e7041cc39f9b0df501a0dc8964c4c01e5aae1e09800c04c0b59b",
+          "activeSupport": [
+            "ordinary-stage-data",
+            "ordinary-stage-data--round-boundary-data",
+            "ordinary-stage-data--transported-boundary-data",
+            "ordinary-stage-data--chord-finiteness",
+            "joint--base-hamiltonian",
+            "joint--base-complex-structure",
+            "joint--final-hamiltonian",
+            "joint--base-nonempty"
+          ],
+          "disposition": "active-support",
+          "role": "Implementation or enforced standard-axiom audit of the nonempty coherent stage class and its member-independent properties."
+        },
+        {
+          "path": "JainFirst/Unconditional/OrdinaryStage/Main.lean",
+          "sourceSha256": "3491ee76ebc27337b64641f3b793002aed3b3b33d116a8e8bd239f70b6ca4d26",
+          "activeSupport": [
+            "ordinary-stage-data",
+            "ordinary-stage-data--round-boundary-data",
+            "ordinary-stage-data--transported-boundary-data",
+            "ordinary-stage-data--chord-finiteness",
+            "joint--base-hamiltonian",
+            "joint--base-complex-structure",
+            "joint--final-hamiltonian",
+            "joint--base-nonempty"
+          ],
+          "disposition": "active-support",
+          "role": "Implementation or enforced standard-axiom audit of the nonempty coherent stage class and its member-independent properties."
+        },
+        {
+          "path": "JainFirst/Unconditional/OrdinaryStage/MainAudit.lean",
+          "sourceSha256": "f33653ba5826a73cb94370bf509837a3300fec7bc9e9b031b25a0f01e12f2a6a",
+          "activeSupport": [
+            "ordinary-stage-data",
+            "ordinary-stage-data--round-boundary-data",
+            "ordinary-stage-data--transported-boundary-data",
+            "ordinary-stage-data--chord-finiteness",
+            "joint--base-hamiltonian",
+            "joint--base-complex-structure",
+            "joint--final-hamiltonian",
+            "joint--base-nonempty"
+          ],
+          "disposition": "active-support",
+          "role": "Implementation or enforced standard-axiom audit of the nonempty coherent stage class and its member-independent properties."
+        },
+        {
+          "path": "JainFirst/Unconditional/OrdinaryStage/RoundBoundary.lean",
+          "sourceSha256": "b3da8abb171b6185cc795d24abec937c682011d992c8d418977d760af282e43a",
+          "activeSupport": [
+            "ordinary-stage-data",
+            "ordinary-stage-data--round-boundary-data",
+            "ordinary-stage-data--transported-boundary-data",
+            "ordinary-stage-data--chord-finiteness",
+            "joint--base-hamiltonian",
+            "joint--base-complex-structure",
+            "joint--final-hamiltonian",
+            "joint--base-nonempty"
+          ],
+          "disposition": "active-support",
+          "role": "Implementation or enforced standard-axiom audit of the nonempty coherent stage class and its member-independent properties."
+        },
+        {
+          "path": "JainFirst/Unconditional/OrdinaryStage/Selection.lean",
+          "sourceSha256": "69083e0ef8557b0800690f5b71f2f94b1559fce56ebf533801f67f6786fa8d50",
+          "activeSupport": [
+            "ordinary-stage-data",
+            "ordinary-stage-data--round-boundary-data",
+            "ordinary-stage-data--transported-boundary-data",
+            "ordinary-stage-data--chord-finiteness",
+            "joint--base-hamiltonian",
+            "joint--base-complex-structure",
+            "joint--final-hamiltonian",
+            "joint--base-nonempty"
+          ],
+          "disposition": "active-support",
+          "role": "Implementation or enforced standard-axiom audit of the nonempty coherent stage class and its member-independent properties."
+        },
+        {
+          "path": "JainFirst/Unconditional/OrdinaryStage/SelectionAudit.lean",
+          "sourceSha256": "4de7c7893ae013d27e0db9d93f9be553504c36ee04fe25a135033456830b1928",
+          "activeSupport": [
+            "ordinary-stage-data",
+            "ordinary-stage-data--round-boundary-data",
+            "ordinary-stage-data--transported-boundary-data",
+            "ordinary-stage-data--chord-finiteness",
+            "joint--base-hamiltonian",
+            "joint--base-complex-structure",
+            "joint--final-hamiltonian",
+            "joint--base-nonempty"
+          ],
+          "disposition": "active-support",
+          "role": "Implementation or enforced standard-axiom audit of the nonempty coherent stage class and its member-independent properties."
+        },
+        {
+          "path": "JainFirst/Unconditional/OrdinaryStage/Transport.lean",
+          "sourceSha256": "2241d93a67e7834866d8e5ff0a2967dcc26f2cbfd24f6a53e3116ce7c62b220c",
+          "activeSupport": [
+            "ordinary-stage-data",
+            "ordinary-stage-data--round-boundary-data",
+            "ordinary-stage-data--transported-boundary-data",
+            "ordinary-stage-data--chord-finiteness",
+            "joint--base-hamiltonian",
+            "joint--base-complex-structure",
+            "joint--final-hamiltonian",
+            "joint--base-nonempty"
+          ],
+          "disposition": "active-support",
+          "role": "Implementation or enforced standard-axiom audit of the nonempty coherent stage class and its member-independent properties."
+        },
+        {
+          "path": "JainFirst/Unconditional/OrdinaryStage/TransportAudit.lean",
+          "sourceSha256": "ac3d3d1356d8d2bec8e4473c3d926c31eb57f7b5176f4db7cbe33e9af8d5e70e",
+          "activeSupport": [
+            "ordinary-stage-data",
+            "ordinary-stage-data--round-boundary-data",
+            "ordinary-stage-data--transported-boundary-data",
+            "ordinary-stage-data--chord-finiteness",
+            "joint--base-hamiltonian",
+            "joint--base-complex-structure",
+            "joint--final-hamiltonian",
+            "joint--base-nonempty"
+          ],
+          "disposition": "active-support",
+          "role": "Implementation or enforced standard-axiom audit of the nonempty coherent stage class and its member-independent properties."
+        }
+      ]
+    },
+    "retainedSpectralWeight": {
+      "current": true,
+      "source": "Exact strict local implementation and exhaustive exported-head/actual-origin/axiom audit, with independent same-witness mathematical referee.",
+      "evidence": "evidence/retained-spectral-weight.json",
+      "scope": "One positive admissible spectral weight on the already retained original end family.",
+      "records": [
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalRetainedSpectralWeight.lean",
+          "sourceSha256": "feb3b425ce89ba8625a7df2eecd13504896475b7591270dd4c875c4c5a823ffe",
+          "activeSupport": [
+            "cylindrical-test-curves--common-spectral-weight"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalRetainedSpectralWeightAudit.lean",
+          "sourceSha256": "5ec28c0224ebe9d85fa4fce91b8c538d720e6ae61478fbfde3451233e5bf8875",
+          "activeSupport": [
+            "cylindrical-test-curves--common-spectral-weight"
           ]
         }
       ]
