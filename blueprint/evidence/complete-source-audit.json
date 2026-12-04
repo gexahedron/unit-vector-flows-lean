@@ -14,8 +14,8 @@
   "activeNodeCount": 557,
   "activeEdgeCount": 1177,
   "statusCounts": {
-    "proved": 408,
-    "open": 145,
+    "proved": 409,
+    "open": 144,
     "conditional": 4
   },
   "partitionVerdicts": {
@@ -26203,9 +26203,10 @@
       ]
     },
     "ordered-levels": {
-      "nodeSha256": "5566d8d8414e66e28916c690a95efe3cde0a735f6b470c6b184085299c55bbfb",
+      "nodeSha256": "a85b053ae3a358129fe237eaa1b1071c4041b73d03524cf19e548cc10efc8354",
       "reviewBasis": [
-        "compactness_gluing"
+        "compactness_gluing",
+        "principalEquationPassage"
       ],
       "sourceChecks": [
         {
@@ -26255,24 +26256,179 @@
       ]
     },
     "equation-convergence": {
-      "nodeSha256": "a4b05b029d897a31416e99124dd185a5e4f81b9c6b7150dd6386c9d4d6af9e2a",
+      "nodeSha256": "588f604d42eab98f6b8a048c45205e5a453342acfea04bdc22645d7a781dcc17",
       "reviewBasis": [
-        "compactness_gluing"
+        "compactness_gluing",
+        "principalEquationPassage"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/NativeInterface/V2/Boundary.lean",
-          "declaration": "EquationConverges",
-          "line": 128,
-          "materialHypotheses": "Pulled-back original one-forms and almost complex structures converge to the declared component data in every target chart, all derivatives, on compact loci.",
-          "sourceSha256": "4b8fcb16ac5810dc7268a292c74d9c5b1bc3a218db57e9a91b9b92336eadd5d8"
+          "path": "JainFirst/Unconditional/EquationPassage/Interfaces.lean",
+          "declaration": "PrincipalEquationPassage",
+          "line": 116,
+          "materialHypotheses": "Definition: for every member a threshold δ > 0 such that for all stages, chords, sequences, centres and finite Z, WindowEnergySmall gives (a) and (b).",
+          "role": "proof"
         },
         {
-          "path": "JainFirst/Native/BlockC2Limit.lean",
-          "declaration": "exists_block_native_concentration_subseq",
-          "line": 37,
-          "materialHypotheses": "Legacy block result has no arbitrary P equation-passing construction.",
-          "sourceSha256": "9235ec161096c7b42a6075bd57e6cd6633733866d4aa867bdb9f66382ef4a6ca"
+          "path": "JainFirst/Unconditional/EquationPassage/Interfaces.lean",
+          "declaration": "WindowEnergySmall",
+          "line": 57,
+          "materialHypotheses": "Definition: every point of the closed strip outside Z has a disc on whose intersection with the closed strip the energy is eventually below δ.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationPassage/Interfaces.lean",
+          "declaration": "FloerEquationAt",
+          "line": 66,
+          "materialHypotheses": "Definition: the equation of a strip, for a map of ℂ.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationPassage/Interfaces.lean",
+          "declaration": "PrincipalLimit",
+          "line": 76,
+          "materialHypotheses": "Definition: locally uniform convergence, smoothness, the equation at interior points outside Z, both boundary conditions outside Z, all chart jets.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationPassage/Main.lean",
+          "declaration": "principalEquationPassage",
+          "line": 29,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationPassage/Members.lean",
+          "declaration": "member_equationPassageAt",
+          "line": 82,
+          "materialHypotheses": "A member P; δ is half its small-energy threshold.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationPassage/Members.lean",
+          "declaration": "member_smallEnergyGradient",
+          "line": 71,
+          "materialHypotheses": "A member P; first conjunct of the small-energy theorem.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationPassage/Upgrade.lean",
+          "declaration": "equationPassageAt_of_smallEnergy",
+          "line": 250,
+          "materialHypotheses": "Symplectic compact target, isometric immersion into a normed space, compact Lagrangian embedding branes, the small-energy gradient estimate.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationPassage/Upgrade.lean",
+          "declaration": "principalLimit_of_tendsto",
+          "line": 164,
+          "materialHypotheses": "Compact gradient bounds and C⁰ convergence.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationPassage/Upgrade.lean",
+          "declaration": "floerEquationAt_of_straightened",
+          "line": 79,
+          "materialHypotheses": "The straightened limit solves the zero-Hamiltonian equation at the point.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationPassage/Gradient.lean",
+          "declaration": "compact_gradient_bound",
+          "line": 188,
+          "materialHypotheses": "The small-energy estimate and WindowEnergySmall.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationPassage/Transfer.lean",
+          "declaration": "compact_gradient_bound_transfer",
+          "line": 270,
+          "materialHypotheses": "Compact gradient bounds of the strips.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationPassage/Straightened.lean",
+          "declaration": "homogeneous_jets_off",
+          "line": 198,
+          "materialHypotheses": "Zero Hamiltonian, compact Lagrangian embedding branes, compact gradient bounds, C⁰ convergence off Z.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationPassage/TimeMap.lean",
+          "declaration": "jets_comp_timeMap",
+          "line": 36,
+          "materialHypotheses": "A jointly smooth time map and the jets of the maps.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationPassage/Extraction.lean",
+          "declaration": "exists_subseq_tendstoLocallyUniformlyOn",
+          "line": 44,
+          "materialHypotheses": "Compact gradient bounds.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Pairwise/OrdinaryStageSmallEnergy.lean",
+          "declaration": "ordinaryStageFamily_exists_smallEnergy_strip",
+          "line": 95,
+          "materialHypotheses": "A member P.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/HomogeneousStripClosedLimit.lean",
+          "declaration": "homogeneousStrip_limit_closed_smooth",
+          "line": 170,
+          "materialHypotheses": "Any strip datum with zero Hamiltonian; no hypothesis on the structure.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/HomogeneousStripEdgeJets.lean",
+          "declaration": "higher_convergence_homogeneous_closed_edge",
+          "line": 41,
+          "materialHypotheses": "Any strip datum with zero Hamiltonian; no hypothesis on the structure.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/HomogeneousStripInteriorJets.lean",
+          "declaration": "higher_convergence_native_interior_timeDependent",
+          "line": 38,
+          "materialHypotheses": "Any strip datum with zero Hamiltonian; no hypothesis on the structure.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Floer/V4/PairExistence/ChordFlowUntwisting.lean",
+          "declaration": "chordFlowStraightenedData",
+          "line": 35,
+          "materialHypotheses": "Definition: zero Hamiltonian, pulled-back structure.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Floer/V4/PolygonCharts/ChordFlowRawEnd.lean",
+          "declaration": "chordFlowRawEnd_derivatives",
+          "line": 54,
+          "materialHypotheses": "Nondegenerate form.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationPassage/ConsumerFit.lean",
+          "declaration": "principalLevel_clauses",
+          "line": 158,
+          "materialHypotheses": "Actual unary marked data, pairData = P(s), the stage branes, a main vertex carrying a unary configuration, WindowEnergySmall with Z = ∅, C⁰ convergence of the level maps.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationPassage/ConsumerFit.lean",
+          "declaration": "stripJetConverges_of_principalLimit",
+          "line": 78,
+          "materialHypotheses": "Z = ∅.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/NativeInterface/V2/Boundary.lean",
+          "declaration": "ParametrizedConverges",
+          "line": 336,
+          "materialHypotheses": "Map, smooth and equation clauses at every vertex.",
+          "role": "proof"
         }
       ]
     },
@@ -27193,14 +27349,15 @@
       ]
     },
     "ordinary-low-dimensional-compactification": {
-      "nodeSha256": "31a31301191fb505315650481878043ec392c294d14f88078ff7a745e8c4c0eb",
+      "nodeSha256": "77682d53454cb53aa923071669e2ea6e01f705f5e088b29d180592231f3c038a",
       "reviewBasis": [
         "ordinary_a",
         "evidence/paper-novel-formalization.json",
         "equationDataWindows",
         "discWindowData",
         "evidence/graph-stage-native.json",
-        "evidence/native-disc-graph-attachments-review.json"
+        "evidence/native-disc-graph-attachments-review.json",
+        "principalEquationPassage"
       ],
       "sourceChecks": [
         {
@@ -27818,9 +27975,10 @@
       ]
     },
     "strip-compactness--index-one-sequential-compactness": {
-      "nodeSha256": "bcb04bf0ee0749a90ad73a8ab9b0ad822a003a99b888e15cd16129760a7d2a7e",
+      "nodeSha256": "ee538fb2e6820a88a8c1353b7caf4ad82228b76aa4f2610b1ac00c651855d1bf",
       "reviewBasis": [
-        "ordinary_a"
+        "ordinary_a",
+        "principalEquationPassage"
       ],
       "sourceChecks": [
         {
@@ -36902,7 +37060,23 @@
     "JainFirst/Unconditional/SelectedSection/Planes.lean": "50584f0fbb3dd454163502051e5f1bd28caf1a5004b6c19cd0e168be65c548e8",
     "JainFirst/Unconditional/SelectedSection/Main.lean": "60a4f53f784d672e04a694c133767293c4ca29bc5b70b555d659f51eecf98e5f",
     "JainFirst/Unconditional/SelectedSection/ConsumerFit.lean": "2debf81d74c907559c55ced4211f1dc6869d9e6888c65e2e4925a877faf0bef1",
-    "JainFirst/Unconditional/SelectedSection/Audit.lean": "5f5a77afaadfe2c43fc4f8fb02ba5451cc46cf38fa8d77082bac10130364bc6e"
+    "JainFirst/Unconditional/SelectedSection/Audit.lean": "5f5a77afaadfe2c43fc4f8fb02ba5451cc46cf38fa8d77082bac10130364bc6e",
+    "JainFirst/Unconditional/EquationPassage/Interfaces.lean": "97f14ea8b19c104c92733b7c1b21211bf478181341fab15d91097339e36f965f",
+    "JainFirst/Unconditional/EquationPassage/Gradient.lean": "21ca837924055faf3114c12ba55f188a7947d744505189b6984f3355618d0bec",
+    "JainFirst/Unconditional/EquationPassage/Extraction.lean": "b9b212b51f174bbbb8cfe0c25787659a59c7e6d9eff265b9653d8e19260bbc23",
+    "JainFirst/Unconditional/EquationPassage/Transfer.lean": "e987915185aaeffa34f7c064bd15baddfdea7005b6c6da56bcbdfef7156db244",
+    "JainFirst/Unconditional/EquationPassage/Straightened.lean": "3488e499d4cecb9b0ece01af797743e3863108ab3bf8a4e269dec1e99a631e97",
+    "JainFirst/Unconditional/EquationPassage/TimeMap.lean": "f6fe20354c3a02e895a8a6446f6742783244eabaf2fe9fe4469e776b2907b86e",
+    "JainFirst/Unconditional/EquationPassage/Upgrade.lean": "ede1614f3f6eb9a2283eeb53830b9e8a96da20cd075d09597a107ad96e4d78fd",
+    "JainFirst/Unconditional/EquationPassage/Members.lean": "58d9388976d390de7b504961fdac90f20b41720c8068fe58d96cd48f2b681d31",
+    "JainFirst/Unconditional/EquationPassage/Main.lean": "231919644c71cbdcca4b6c086fcf476cc7766f2189ac2ba0f7c438ef54ccd790",
+    "JainFirst/Unconditional/EquationPassage/ConsumerFit.lean": "813cdd663e761bee55155a5729d0f92b5a0a01557b708ed56ede80a8d96dc238",
+    "JainFirst/Unconditional/EquationPassage/Audit.lean": "09a168a4ea20b129f2759e84d347cb27ab02e06e2c0cf4b0ce73740975dbeb0f",
+    "JainFirst/HomogeneousStripClosedLimit.lean": "050a166db53540a9d6ca612e7abf43370359adce47daa917793bea4de594ba74",
+    "JainFirst/HomogeneousStripEdgeJets.lean": "ce46204bb837fad3752af78a1c97c0f981080cd9a771083cf2f3279e0ecdc2ce",
+    "JainFirst/HomogeneousStripInteriorJets.lean": "9a3add3740089638e3d9def90c153d7e1353c2548ebfe0db2c20b0946cf38c18",
+    "JainFirst/Floer/V4/PairExistence/ChordFlowUntwisting.lean": "7cd9846f411146bf9362e10b8d1fb1e6c1f2799cb61ba96acd777867f90e02f7",
+    "JainFirst/Floer/V4/PolygonCharts/ChordFlowRawEnd.lean": "4cc448ac34ddab2c23c0ff86ccc323049852b40f65136050c2bad66f89a98baa"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -37306,5 +37480,28 @@
     "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for all modules under JainFirst/Unconditional/SelectedSection; twenty-two enforced three-axiom guards and four hypothesis-free examples in Audit.lean; the referee's check guards the structure and the claim predicates as well.",
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/selected-physical-section-before.json"
+  },
+  "principalEquationPassage": {
+    "date": "2026-12-04",
+    "request": "User, 4 Dec 2026: Formalize anything else (to formalized state), update blueprint, commit and push.",
+    "actions": [
+      "equation-convergence",
+      "ordered-levels",
+      "ordinary-low-dimensional-compactification",
+      "strip-compactness--index-one-sequential-compactness"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "equation-convergence is recorded as Formalized with an exact statement: for every member of the ordinary-stage class one energy threshold such that, on a window of the closed strip without energy concentration off a finite set, every locally uniform limit of the same translated strips is smooth, satisfies the actual Floer equation and the boundary conditions and is a limit in all derivatives, and a subsequence has such a limit. Its three consumers get a note on what they own (absence of concentration, centres, common subsequence; ends, energy, the excluded points, the punctured map and smooth clauses). No status of a consumer changes and no arrow changes.",
+    "arrowsAdded": 0,
+    "statusCountsBefore": {
+      "proved": 408,
+      "open": 145,
+      "conditional": 4
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/eqconv/referee/REPORT.md, tracked copy blueprint/evidence/regularity-actions-eqconv-referee.md). Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for all eleven modules under JainFirst/Unconditional/EquationPassage; thirty-seven enforced three-axiom guards and two hypothesis-free examples in Audit.lean.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/equation-convergence-before.json"
   }
 }
