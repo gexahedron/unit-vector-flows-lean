@@ -252,6 +252,22 @@ def preserved_atomic_routes(data):
         for name in node['files']:
             path = (ROOT / name).resolve()
             assert path.is_relative_to(ROOT) and path.is_file(), f'Preserved action source lost: {name}'
+    # A source library can remain useful after its action leaves the diagram.
+    # Keep every recorded source, and pin the explicitly current snapshot.
+    for packet in catalogue.get('sourceEvidence', {}).values():
+        seen_sources = set()
+        for record in packet.get('records', []):
+            name = record['path']
+            assert name not in seen_sources, f'Duplicate recorded source: {name}'
+            seen_sources.add(name)
+            path = (ROOT / name).resolve()
+            assert path.is_relative_to(ROOT) and path.is_file(), f'Preserved library source lost: {name}'
+            assert re.fullmatch(r'[0-9a-f]{64}', record['sourceSha256'])
+            if packet.get('current'):
+                assert hashlib.sha256(path.read_bytes()).hexdigest() == record['sourceSha256'], \
+                    f'Current reviewed source changed: {name}'
+                assert set(record.get('activeSupport', [])) <= live.keys(), \
+                    f'Source refers to a pruned action: {name}'
     required = set()
 
     def require(key):

@@ -1,3 +1,21 @@
+## Current coordination after Formalization 52
+
+This table supersedes the older work/status prose below. Preserve those records as history. The current proof graph has 551 single-action nodes and 1060 arrows; its full theorem remains open. Commit and push reviewed work directly to `main`, as requested. Keep the actual `blueprint/index.html` current and its header limited to the title, legend and zoom/fit controls.
+
+| Lane | Current scope | Acceptance and next boundary |
+| --- | --- | --- |
+| R52 integration | 35 additive delivered sources; exact local-S native-index/energy/compact-escape implications and parameter/projector/gauge results | Independent full source/math and producer-evidence reviews accepted. Darwin replay pending. Full-map recovery hypotheses remain explicit; no native recovery, P application, neck curve or collar is inferred. |
+| Codex native recovery | Immutable generic completed-zero engine and R51 same-family adapters within the existing 24-source plan | Source/math-reviewed, uncompiled; source plan is not execution approval. Recover the literal physical map with its original complete ends and finite energy. Preserve the frozen implementation/audit bytes. |
+| Codex fixed-index energy | Separate `NativeSelectedFixedIndexEnergy` implementation/audit within that 24-source plan | Source-only, uncompiled. Attach the actual same-domain Fredholm comparison to original physical energy and native Maslov/degree; no P endpoint promotion. |
+| Codex R52 realized-gluing consumer | New `NativePairedCompletedZeroTrineRealizedGluing` implementation/audit under the ignored R52 packet | Source/math and audit-design reviews accepted; compilation pending. It combines exact recovery with supplied-native R52 consequences. Existing 24 plus these two is a prospective 26, not a launch-approved runtime plan. |
+| Codex energy/Maslov queue | Existing 28-source packet; verified prefix 580 | `NativeGraphStripClassArea` stays frozen at `7cf5218f…`; target 581 has an isolated proof-repair trial. Preserve successful receipts. No whole-packet or energy14-subset acceptance yet. |
+| Parallel main834e535 | 21 additive marked-disc and compatible-perturbation sources merged from four concurrent commits | Independent source reviews underway. No new proof status follows from the merge; frozen compiler scopes unchanged. |
+| Source coauthor R53 | Delivered 41 new files for central-splice domains, parameter dependence and real-coordinate quotient/curve work | Delivery freshly observed and downloaded on 4 December, 01:24 UTC. Safe intake and independent reviews are pending; no new proof status. Recovery remains in the Codex lane. |
+
+The accepted sixteen-source cylindrical coefficient/split scope retains its exact evidence boundary. Full actual cylindrical ambient/branes/allowed-family attachment, ordinary P selection, chosen collars, parity, geometric square and the same-P six-field endpoint remain open. The chosen disc route uses round and exact pushed-round structures; independent target-J generalization is not an active obligation. Preserve the R45 paper, all historical formalizations and the frozen `019c8a61…` umbrella/compiler inputs.
+
+## Earlier coordination records
+
 # Parallel formalization coordination
 
 Use this file to keep Codex and Quadradot from duplicating proof work. Pull before selecting a node and before publishing. Preserve other workers' additive sources and evidence; coordinate shared aggregate, paper and blueprint changes before replacing them.
