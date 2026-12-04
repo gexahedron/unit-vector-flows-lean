@@ -18,3 +18,9 @@
 - Keep only the prerequisites of the chosen full proof in the active graph. Prune unnecessary tasks whether completed or unfinished, including obsolete alternatives, duplicate conclusions, verification chores and proof-development history.
 - Preserve pruned Lean formalizations, source references and original node records outside the active blueprint. Never reintroduce a task merely because an older revision included it.
 - When splitting properties of selected data, keep the same selected witnesses throughout the proof.
+
+## Blueprint layout
+
+- Keep the visual areas and smaller panels in `blueprint/layout_areas.json` separate from the mathematical node records.
+- Ordinary status and evidence updates must reuse the frozen node positions. Do not regenerate the layout as part of those updates.
+- Use `blueprint/build.py --relayout` for an explicitly requested visual reorganization; it must reject changes to the mathematical structure.

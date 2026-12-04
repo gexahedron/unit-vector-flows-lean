@@ -33,6 +33,10 @@ ET.register_namespace("xlink", XLINK_NS)
 
 
 def dependency_graph(data):
+    area_file = HERE / 'layout_areas.json'
+    if area_file.exists():
+        from organized_layout import build_svg
+        return build_svg(data, json.loads(area_file.read_text()))
     quote = lambda value: json.dumps(value, ensure_ascii=False)
     lines = [
         'digraph blueprint {',
@@ -101,7 +105,8 @@ def freeze(data, reason):
     lock = dict(date=data['meta']['freezeDate'], reason=reason,
                 nodes=len(data['nodes']), edges=sum(len(n['needs']) for n in data['nodes']),
                 files={name:hashlib.sha256((HERE/name).read_bytes()).hexdigest()
-                       for name in ('frozen.json','frozen_layout.json')})
+                       for name in ('frozen.json','frozen_layout.json','layout_areas.json')
+                       if (HERE/name).exists()})
     (HERE / 'frozen.lock.json').write_text(json.dumps(lock, indent=2) + '\n')
 
 
@@ -123,6 +128,28 @@ def fixed_graph(data):
     svg_nodes = {group.attrib["id"].removeprefix("node-"): group
                  for group in groups if group.get("class") == "node"}
     assert svg_nodes.keys() == frozen.keys(), "Frozen SVG node mismatch"
+    area_file = HERE / 'layout_areas.json'
+    if area_file.exists():
+        areas = json.loads(area_file.read_text())['areas']
+        memberships = [(key, area['id']) for area in areas
+                       for panel in area['panels'] for key in panel['nodeIds']]
+        assert len(memberships) == len(set(key for key, _ in memberships)) == len(live), \
+            'Every active node needs exactly one visual area'
+        assert set(key for key, _ in memberships) == live.keys(), 'Visual area inventory changed'
+        for key, area_id in memberships:
+            assert svg_nodes[key].get('data-area-id') == area_id, f'Wrong visual area: {key}'
+        area_of = dict(memberships)
+        panel_of = {key: panel['id'] for area in areas for panel in area['panels']
+                    for key in panel['nodeIds']}
+        for group in groups:
+            if group.get('class') != 'edge':
+                continue
+            source, target = group.find(f'{{{SVG_NS}}}title').text.split('->')
+            group.set('data-cross-area', str(area_of[source] != area_of[target]).lower())
+            group.set('data-cross-panel', str(panel_of[source] != panel_of[target]).lower())
+        area_groups = {group.get('data-area-id'): group for group in groups
+                       if group.get('class') == 'proof-area'}
+        assert area_groups.keys() == {area['id'] for area in areas}, 'Frozen visual areas changed'
     edges = {group.find(f"{{{SVG_NS}}}title").text
              for group in groups if group.get("class") == "edge"}
     expected_edges = {f'{dep}->{node["id"]}'
@@ -511,8 +538,11 @@ def validate_source_review(data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--freeze', metavar='USER_REQUEST',
+    revision = parser.add_mutually_exclusive_group()
+    revision.add_argument('--freeze', metavar='USER_REQUEST',
                         help='Explicitly replace the locked structure/layout after a user-authorized revision')
+    revision.add_argument('--relayout', metavar='USER_REQUEST',
+                        help='Replace only the visual layout; the mathematical structure must be unchanged')
     parser.add_argument('--reference-dir', type=Path,
                         help='Optionally recheck the external PDF editions in this local directory')
     args = parser.parse_args()
@@ -566,7 +596,11 @@ def main():
     assert template.count("/*BLUEPRINT_DATA*/") == 1
     assert template.count("<!--BLUEPRINT_DAG-->") == 1
     assert template.count("<!--BLUEPRINT_LEGEND-->") == 1
-    if args.freeze is not None:
+    if args.relayout is not None:
+        assert structure(data) == json.loads((HERE / 'frozen.json').read_text()), \
+            'A layout-only change cannot change nodes, titles, groups or dependencies'
+        freeze(data, args.relayout)
+    elif args.freeze is not None:
         freeze(data, args.freeze)
     svg = fixed_graph(data)
     write_page(template, data, svg)
