@@ -1,0 +1,335 @@
+{
+  "sourceCommit": "d91d586a34407ee87141ed93effa9fddca383624",
+  "request": "User, 4 Dec 2026: Formalize anything else (to formalized state), update blueprint, commit and push.",
+  "decisions": {
+    "mixed-regularity--selected-end-jets": {
+      "action": "keep",
+      "reason": "Required by the precise action(s): mixed-regularity--represented-translation-jet, mixed-regularity--selected-actual-weighted-inverse, mixed-regularity--selected-shift-derivative"
+    },
+    "mixed-regularity--represented-translation-jet": {
+      "action": "keep",
+      "reason": "Required by the precise action(s): mixed-regularity--selected-shift-derivative, mixed-regularity--translation-jet-nonzero"
+    },
+    "mixed-regularity--selected-actual-weighted-inverse": {
+      "action": "keep",
+      "reason": "Required by the precise action(s): mixed-regularity--actual-shift-lift, mixed-regularity--selected-represented-quotient"
+    },
+    "mixed-regularity--selected-shift-derivative": {
+      "action": "keep",
+      "reason": "Required by the precise action(s): mixed-regularity--smooth-completed-translation"
+    },
+    "strip-gluing--stage-preglue": {
+      "action": "keep",
+      "reason": "Complete source audit: this precise action is required by uniform-right-inverse--proper-stage, strip-gluing--stage-completed-correction, preglue-error--proper-stage, nonlinear-estimates--proper-stage. Its hypotheses, source scope and same-witness input contract are reviewed in evidence/complete-source-audit.json."
+    },
+    "degree-energy-bound--proper-stage-fixed-index-energy": {
+      "action": "keep",
+      "reason": "Complete source audit: this precise action is required by degree-energy-bound. Its hypotheses, source scope and same-witness input contract are reviewed in evidence/complete-source-audit.json."
+    }
+  },
+  "nodes": [
+    {
+      "id": "mixed-regularity--selected-end-jets",
+      "title": "Control the selected full chord-end jets",
+      "statement": "Every actual native strip of every height stage of P (every stage s ≠ ∅) has all-order exponential jets toward its original parametrized end chords at a rate greater than the retained δ, common to each entire fixed-ended stratum.",
+      "status": "open",
+      "needs": [
+        "ordinary-stage-data",
+        "mixed-regularity--selected-weight",
+        "decay"
+      ],
+      "files": [
+        "JainFirst/Floer/V4/PairExistence/ChordAutonomousTailJets.lean",
+        "JainFirst/Floer/V4/PairExistence/ChordNativeDecayTransport.lean"
+      ],
+      "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip.",
+      "evidence": "Open same-P full-end attachment. Prove the required end hypotheses for P; the generic autonomous-tail theorem is only a supporting tool. Constants may depend on the strip and derivative order; the rate for a fixed datum and chord pair is common before varying the strip. A trine-only end estimate or a supplied zero-H readout is not this conclusion. Update, 4 Dec: the retained weight and the nondegenerate round ends are available for the stages s ≠ ∅ only; product nondegeneracy at the base stage P(∅) is not proved, so the statement is for the stages s ≠ ∅. For those stages stageWeight_endDecay (JainFirst/Unconditional/SelectedWeight/ConsumerFit.lean) gives, for every member, one rate above δ and both end charts with C¹ decay of every strip between a chord pair, the input of the all-order autonomous-tail theorem.",
+      "legacyId": "mixed-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "witnesses": {
+        "family": "ordinary-stage-data",
+        "weight": "mixed-regularity--selected-weight"
+      }
+    },
+    {
+      "id": "mixed-regularity--represented-translation-jet",
+      "title": "Represent the actual translation vector",
+      "statement": "For every actual strip u of P, construct the element orbitᵤ of the retained weighted domain of Cᵤ whose jet is exactly the physical longitudinal vector in the retained frame Fᵤ.",
+      "status": "open",
+      "needs": [
+        "mixed-regularity--selected-physical-section",
+        "mixed-regularity--selected-end-jets"
+      ],
+      "files": [
+        "JainFirst/Pairwise/MixedStageCompatibleCoreTranslationOrbit.lean",
+        "JainFirst/Pairwise/MixedStageCompatibleCoreTranslationSlice.lean"
+      ],
+      "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip. Retain Cᵤ and exactly its frame Fᵤ, tube Tᵤ and moving trace planes from selected-physical-section. Use exactly orbitᵤ from represented-translation-jet.",
+      "evidence": "Open same-P representation in the exact retained completion. Height-compatible translation-orbit sources provide restricted linear support; the original P, frame, trace planes and weight must still be attached. This action does not assert nonvanishing.",
+      "legacyId": "mixed-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "witnesses": {
+        "family": "ordinary-stage-data",
+        "weight": "mixed-regularity--selected-weight",
+        "section": "mixed-regularity--selected-physical-section",
+        "orbit": "mixed-regularity--represented-translation-jet"
+      }
+    },
+    {
+      "id": "mixed-regularity--selected-actual-weighted-inverse",
+      "title": "Recover nearby selected-stage strips continuously",
+      "statement": "Every actual strip u of the same selected ordinary-stage family P has a native map neighbourhood whose actual same-ended strips lift continuously to zeros of its retained completed section Cᵤ.",
+      "status": "open",
+      "needs": [
+        "mixed-regularity--selected-physical-section",
+        "mixed-regularity--selected-fredholm",
+        "mixed-regularity--selected-end-jets"
+      ],
+      "files": [
+        "JainFirst/Pairwise/MixedStageCobordismRelativePhaseWeightedActualInverse.lean"
+      ],
+      "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip. Retain Cᵤ and exactly its frame Fᵤ, tube Tᵤ and moving trace planes from selected-physical-section.",
+      "evidence": "Open same-P application. The target consists only of actual native strips with the same original full end chords. The cited ActualInverse theorem proves a zero-H fixed-boundary implication with a supplied Fredholm section and common true end readouts. It does not construct this application to P. A proof may work directly in the original P coordinates or use the exact Hamiltonian final-time frame and transport the result back; in the latter method every source, end, frame and native-topology identification must be proved within this action. P is not assumed to have zero Hamiltonian.",
+      "legacyId": "mixed-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "witnesses": {
+        "family": "ordinary-stage-data",
+        "weight": "mixed-regularity--selected-weight",
+        "section": "mixed-regularity--selected-physical-section"
+      }
+    },
+    {
+      "id": "mixed-regularity--selected-shift-derivative",
+      "title": "Differentiate the selected weighted shift",
+      "statement": "The retained weighted lift fᵤ of each actual selected-stage strip has Banach derivative equal to the same represented vector orbitᵤ at zero in the unchanged domain of Cᵤ.",
+      "status": "open",
+      "needs": [
+        "mixed-regularity--actual-shift-lift",
+        "mixed-regularity--represented-translation-jet",
+        "mixed-regularity--selected-end-jets"
+      ],
+      "files": [
+        "JainFirst/Pairwise/MixedStageCobordismRelativePhaseWeightedShiftDerivative.lean",
+        "JainFirst/Pairwise/MixedStageCobordismRelativePhaseWeightedShiftOrbit.lean"
+      ],
+      "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip. Retain Cᵤ and exactly its frame Fᵤ, tube Tᵤ and moving trace planes from selected-physical-section. Use exactly orbitᵤ from represented-translation-jet. Use exactly fᵤ from actual-shift-lift.",
+      "evidence": "Open same-P application. ShiftDerivative establishes differentiability for a supplied continuously represented shift lift and supplied physical weighted orbit; ShiftOrbit supplies a narrower zero-H construction under its own Fredholm/readout/phase inputs. Neither proves this original P application. No smooth action on all completed zeros is claimed here.",
+      "legacyId": "mixed-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "witnesses": {
+        "family": "ordinary-stage-data",
+        "weight": "mixed-regularity--selected-weight",
+        "section": "mixed-regularity--selected-physical-section",
+        "orbit": "mixed-regularity--represented-translation-jet",
+        "lift": "mixed-regularity--actual-shift-lift"
+      }
+    },
+    {
+      "id": "strip-gluing--stage-preglue",
+      "title": "Construct the selected-stage broken-pair preglue",
+      "statement": "Construct the literal physical preglue of each required matching broken pair for the same selected ordinary-stage family P.",
+      "status": "open",
+      "needs": [
+        "ordinary-stage-data",
+        "unary-ends",
+        "mixed-regularity--selected-end-jets"
+      ],
+      "files": [
+        "JainFirst/StripGluingPreglue.lean",
+        "JainFirst/Pairwise/GraphEndpoint.lean"
+      ],
+      "assumptions": "Use the same selected P(s), original positive weight, full ordered ends and entire native carriers.",
+      "evidence": "The proved prescribed-height trine preglue is a local-S prototype; it does not construct these P preglues. Retain the actual curved traces and full original exterior chord paths.",
+      "legacyId": "strip-gluing",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "degree-energy-bound--proper-stage-fixed-index-energy",
+      "title": "Equate actual proper-stage fixed-index energy",
+      "statement": "Two same-ended strips with equal actual native Fredholm index on the unchanged selected proper-stage data have equal physical energy.",
+      "status": "open",
+      "needs": [
+        "degree-energy-bound--proper-stage-physical-energy",
+        "degree-energy-bound--vertex-maslov-degree",
+        "degree-energy-bound--stage-maslov-degree",
+        "mixed-index",
+        "mixed-regularity--selected-fredholm",
+        "mixed-regularity--selected-end-jets"
+      ],
+      "files": [
+        "blueprint/evidence/complete-source-audit/source-snapshots/NativeSelectedFixedIndexEnergy.lean.txt"
+      ],
+      "assumptions": "Use P and δ from the selected-stage analysis actions and exactly their physical sections Cᵤ. Prove the same-height/round-end and before-datum interval attachments needed by the supported native index comparison, and identify its NativeSelectedFredholmData operators with those same Cᵤ; alternatively prove the comparison directly for Cᵤ. Do not assume a second index witness or a fresh smaller weight.",
+      "evidence": "Own NativeSelectedFixedIndexEnergy two-source draft plus its28-source dependencies are uncompiled; no arbitrary chart-index invariance is assumed. The linked source is an exact-byte snapshot of an uncompiled supporting draft, preserved for review; it gives no new proof credit.",
+      "legacyId": "degree-energy-bound",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3"
+    }
+  ],
+  "references": {
+    "mixed-regularity--selected-end-jets": {
+      "references": [
+        "oh-regularity",
+        "ks-local-variations",
+        "r-local"
+      ],
+      "context": "§3 · Control the selected full chord-end jets",
+      "note": "Proved for every member, every retained weight and every stage s ≠ ∅: one rate above the weight, chosen before the strip."
+    },
+    "mixed-regularity--represented-translation-jet": {
+      "references": [
+        "oh-regularity",
+        "ks-local-variations",
+        "r-local"
+      ],
+      "context": "§3 · Represent the actual translation vector",
+      "note": "Open application to the same selected ordinary-stage family P. The cited Lean sources provide restricted supporting results; their hypotheses are not an existence proof for the retained P inputs."
+    },
+    "mixed-regularity--selected-actual-weighted-inverse": {
+      "references": [
+        "oh-regularity",
+        "ks-local-variations",
+        "r-local"
+      ],
+      "context": "§3 · Recover nearby selected-stage strips continuously",
+      "note": "Open application to the same selected ordinary-stage family P. The cited Lean sources provide restricted supporting results; their hypotheses are not an existence proof for the retained P inputs."
+    },
+    "mixed-regularity--selected-shift-derivative": {
+      "references": [
+        "oh-regularity",
+        "ks-local-variations",
+        "r-local"
+      ],
+      "context": "§3 · Differentiate the selected weighted shift",
+      "note": "Open application to the same selected ordinary-stage family P. The cited Lean sources provide restricted supporting results; their hypotheses are not an existence proof for the retained P inputs."
+    },
+    "strip-gluing--stage-preglue": {
+      "references": [
+        "r-square",
+        "oh-gluing",
+        "ms-right-inverse"
+      ],
+      "context": "§3 · Boundary parity for ordinary mixed strips"
+    },
+    "degree-energy-bound--proper-stage-fixed-index-energy": {
+      "references": [
+        "r-degree-area",
+        "rs95-strip-index",
+        "r-vertex-relative-index",
+        "bc13-finite-coefficients"
+      ],
+      "context": "§3 · Energy bounds at fixed relative index"
+    }
+  },
+  "reviewRecords": {
+    "mixed-regularity--selected-end-jets": {
+      "nodeSha256": "1fa93ed9c87220dc2394c2605d109b07e4d8287f926a78a161cd20b215d65608",
+      "reviewBasis": [
+        "ordinary_a",
+        "selectedStageWeight"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Floer/V4/PairExistence/ChordAutonomousTailJets.lean",
+          "declaration": "exists_autonomous_tail_allOrders_exp",
+          "line": 156,
+          "materialHypotheses": "Autonomous tame tail, actual Lagrangian embeddings, centered chart, C1 exponential estimate at supplied positive rate and full boundary equation. Gives all orders at same rate; selected P applicability not proved.",
+          "role": "restricted support; actual P attachment Open"
+        },
+        {
+          "path": "JainFirst/Floer/V4/PairExistence/ChordNativeDecayTransport.lean",
+          "declaration": "exponentialChordAsymptotics_of_chordFlow_coordinates",
+          "line": 65,
+          "materialHypotheses": "Supplied all-order decay in true centered chord-flow coordinates at same rate; transports back to native parametrized full chords. Does not prove a uniform P rate.",
+          "role": "restricted support"
+        }
+      ]
+    },
+    "mixed-regularity--represented-translation-jet": {
+      "nodeSha256": "33dee090769757bba884972c79062d1308e5185e0abef5050d0490858f0a6857",
+      "reviewBasis": [
+        "ordinary_a"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/MixedStageCompatibleCoreTranslationOrbit.lean",
+          "declaration": "exists_mixedStageCompatibleCoreTranslationOrbit_of_ambientChordJets",
+          "line": 56,
+          "materialHypotheses": "Same height, nonstationary u, original full chord jets with delta<rate, exact retained tube and true background/principal coefficients. Produces represented orbit in original completion; actual P representation remains Open.",
+          "role": "proof"
+        }
+      ]
+    },
+    "mixed-regularity--selected-actual-weighted-inverse": {
+      "nodeSha256": "21d0c01a6515273ba0a06e379d86898c95b7f6212a38527bbd514cc71c65d3f5",
+      "reviewBasis": [
+        "ordinary_a"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/MixedStageCobordismRelativePhaseWeightedActualInverse.lean",
+          "declaration": "exists_mixedStageCobordismRelativePhaseWeightedActualInverse",
+          "line": 56,
+          "materialHypotheses": "Exactly zero-H fixed-boundary situation; full ranges, Fredholm same C, 0<=delta<rate, common true constant-end readouts over EVERY actual same-ended strip. Target actual strips only. Selected P correctly Open unless exact flow-frame transport and topology proved.",
+          "role": "proof"
+        }
+      ]
+    },
+    "mixed-regularity--selected-shift-derivative": {
+      "nodeSha256": "440249423dc3eeeb49378426e608ec2deb9d0308916d89046701351ded8607a2",
+      "reviewBasis": [
+        "ordinary_a"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/MixedStageCobordismRelativePhaseWeightedShiftDerivative.lean",
+          "declaration": "mixedStageCobordismRelativePhaseWeightedShift_hasDerivAt",
+          "line": 90,
+          "materialHypotheses": "Supplied retained C, delta>=0<rate, true end readouts, f(0)=0, f continuous at0, f eventually represents actual compactStripShift, supplied orbit has exact physical jet. Proves derivative f prime(0)=orbit; DOES NOT construct f.",
+          "role": "proof"
+        }
+      ]
+    },
+    "strip-gluing--stage-preglue": {
+      "nodeSha256": "1f17834386da7ad78b9f02b6b527ce6ac8d90f3a7da31cdc66c621acbf707d3c",
+      "reviewBasis": [
+        "ordinary_b"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/StripGluingPreglue.lean",
+          "declaration": "chartPreglue / chartPreglue_boundary",
+          "line": 153,
+          "materialHypotheses": "Actual common flattened chart, full left/right maps, plane membership and neck target containment; exponential tails alone do not construct P pregluing."
+        }
+      ]
+    },
+    "degree-energy-bound--proper-stage-fixed-index-energy": {
+      "nodeSha256": "e1f66b8b5520c1aa85c7152d8fbc1334cfdba62b902ca102e4415bcd7461bf82",
+      "reviewBasis": [
+        "ordinary_b"
+      ],
+      "sourceChecks": [
+        {
+          "path": "blueprint/evidence/complete-source-audit/source-snapshots/NativeSelectedFixedIndexEnergy.lean.txt",
+          "declaration": "exists_nativeSelected_fixedIndexEnergy_comparison",
+          "line": 192,
+          "materialHypotheses": "Same-height hH, all-stage round ends, before-datum epsilon, 0<delta<epsilon, actual NativeSelectedFredholmData C,D for the original full operators; no arbitrary chart-index invariance.",
+          "originalPath": "research/agents/revision50/native_fixed_index_energy/freezes/v1/canonical_ready/JainFirst/Pairwise/NativeSelectedFixedIndexEnergy.lean",
+          "role": "Exact-byte uncompiled supporting draft; no new proof credit."
+        }
+      ]
+    }
+  }
+}

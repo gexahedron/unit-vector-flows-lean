@@ -3825,19 +3825,28 @@
     {
       "id": "mixed-regularity--selected-end-jets",
       "title": "Control the selected full chord-end jets",
-      "statement": "Every actual native strip of every height stage of P (every stage s ≠ ∅) has all-order exponential jets toward its original parametrized end chords at a rate greater than the retained δ, common to each entire fixed-ended stratum.",
-      "status": "open",
+      "statement": "For every member P of the class 𝒫(a, F, aL) of ordinary-stage-data and every δ with StageWeight(P, δ) (this includes every δ ∈ (0, ε(a)) and the retained weight of mixed-regularity--selected-weight): for every stage s ≠ ∅ and every ordered pair of chords (i, o) of P(s) there are, chosen before the strip, one rate r with 0 < δ < r and one chart at each end centred at the start point of the end chord, such that every actual native strip u of P(s) with input chord i (x → +∞) and output chord o (x → −∞) converges with all derivatives at the exponential rate r to its original parametrized end chords, in three forms: (a) for ι∘u − ι∘(end chord)(t) in the sphere-product inclusion ι; (b) in the native sense: in the preferred chart at every ambient point, on every compact set of chord times that the chart covers, with the strip in the chart on the tail; (c) for the strip straightened by the actual chord flow, in the chosen centred charts. Constants and tail lengths depend on the strip and the order; in (b) also on the end, the chart and the compact set. The full stage with disjoint final supports has no chords. Nothing is claimed for the base stage P(∅).",
+      "status": "proved",
       "needs": [
         "ordinary-stage-data",
         "mixed-regularity--selected-weight",
         "decay"
       ],
       "files": [
+        "JainFirst/Unconditional/SelectedEndJets/Interfaces.lean",
+        "JainFirst/Unconditional/SelectedEndJets/Main.lean",
+        "JainFirst/Unconditional/SelectedEndJets/ConsumerFit.lean",
+        "JainFirst/Unconditional/SelectedEndJets/Audit.lean",
         "JainFirst/Floer/V4/PairExistence/ChordAutonomousTailJets.lean",
-        "JainFirst/Floer/V4/PairExistence/ChordNativeDecayTransport.lean"
+        "JainFirst/Floer/V4/PairExistence/ChordNativeDecayTransport.lean",
+        "JainFirst/Floer/V4/PairExistence/ChordAmbientJetDecay.lean",
+        "JainFirst/Pairwise/MixedStageCompatibleCoreEndProfiles.lean",
+        "JainFirst/Floer/V4/PairExistence/ChordFlowAutonomousGeometry.lean",
+        "JainFirst/NativeInterface/Ends.lean",
+        "JainFirst/Unconditional/SelectedWeight/ConsumerFit.lean"
       ],
-      "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip.",
-      "evidence": "Open same-P full-end attachment. Prove the required end hypotheses for P; the generic autonomous-tail theorem is only a supporting tool. Constants may depend on the strip and derivative order; the rate for a fixed datum and chord pair is common before varying the strip. A trine-only end estimate or a supplied zero-H readout is not this conclusion. Update, 4 Dec: the retained weight and the nondegenerate round ends are available for the stages s ≠ ∅ only; product nondegeneracy at the base stage P(∅) is not proved, so the statement is for the stages s ≠ ∅. For those stages stageWeight_endDecay (JainFirst/Unconditional/SelectedWeight/ConsumerFit.lean) gives, for every member, one rate above δ and both end charts with C¹ decay of every strip between a chord pair, the input of the all-order autonomous-tail theorem.",
+      "assumptions": "Same member P and same retained δ as selected-weight; the charts are selected-weight's end-decay charts. Only the fields height, ends_round and axes_generic of P are used; the interior structure is arbitrary, so the statement holds for the member selected later. No hypothesis on strips, no regularity, no strip finiteness. Lean's Strip (P.data s) i o is the strip the manuscript writes o → i. The straightening is to the initial-time frame (lower brane fixed, upper brane moved back by the flow).",
+      "evidence": "selectedEndJetsAction (SelectedEndJets/Main.lean) proves SelectedEndJetsAction (Interfaces.lean), which unfolds to PairEndJets: a rate with δ < rate and the three forms ChartEndJets, AmbientEndJets and NativeEndJets (NativeInterface.ExponentialChordAsymptotics). The cap and the order of choices (axes, cap, local packet, member, stage, chord pair, rate, strip): memberEndJets_of_cap, endJetsBelowCap, endJetsOrder, assembled in selectedEndJets. Route: stageWeight_endDecay (SelectedWeight/ConsumerFit.lean) gives C¹ decay at a rate above δ in charts chosen before the strip; strip_tail_allOrders feeds the actual datum into exists_autonomous_tail_allOrders_exp (decay): at a height stage the Hamiltonian is the literal height Hamiltonian and the structure is round near every chord graph, so the straightened tail of the actual strip solves the autonomous round equation (mixedStageCompatibleCore_round_tail_cr), with the actual Lagrangian sides; exists_ambientChordJets_of_chordFlow_coordinates and exponentialChordAsymptotics_of_chordFlow_coordinates transport the jets to forms (a) and (b) at the same rate. Compiled consumer fits (ConsumerFit.lean): stageWeight_translationSliceAt (the translation slice at the retained δ for every nonstationary strip), chartEndJets_readoutJets and stageWeight_endJets_consumerForms (end readout jets of the straightened zero-Hamiltonian strip), chartEndJets_centeredJets (jets in any chart centred at the end chord). An existing uniform theorem (MixedStageCompatibleCoreTranslationAmbientJets) chooses its rate after the datum and cannot replace this route. Strict local Lean builds with receipts; sixteen enforced three-axiom guards and six hypothesis-free examples (Audit.lean); independent statement referee with its own compiled check (hand transcription of the statement, non-vacuity, C⁰ end limits on the correct tails, an end-swap test, chart-source containment): blueprint/evidence/regularity-actions-endjets-referee.md.",
       "legacyId": "mixed-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -3861,7 +3870,7 @@
         "JainFirst/Pairwise/MixedStageCompatibleCoreTranslationSlice.lean"
       ],
       "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip. Retain Cᵤ and exactly its frame Fᵤ, tube Tᵤ and moving trace planes from selected-physical-section. Use exactly orbitᵤ from represented-translation-jet.",
-      "evidence": "Open same-P representation in the exact retained completion. Height-compatible translation-orbit sources provide restricted linear support; the original P, frame, trace planes and weight must still be attached. This action does not assert nonvanishing.",
+      "evidence": "Open same-P representation in the exact retained completion. Height-compatible translation-orbit sources provide restricted linear support; the original P, frame, trace planes and weight must still be attached. This action does not assert nonvanishing. Update, 4 Dec: mixed-regularity--selected-end-jets is Formalized and supplies exactly the end premise of the orbit and slice theorems (ambient chord-subtracted jets at a rate above δ); stageWeight_translationSliceAt (JainFirst/Unconditional/SelectedEndJets/ConsumerFit.lean) gives the translation slice at the retained δ for every nonstationary strip of every stage s ≠ ∅ of every member. That slice chooses its own transport, background and tube; attaching them to the retained Cᵤ, frame and planes remains this action.",
       "legacyId": "mixed-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -3912,7 +3921,7 @@
         "JainFirst/Pairwise/MixedStageCobordismRelativePhaseWeightedActualInverse.lean"
       ],
       "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip. Retain Cᵤ and exactly its frame Fᵤ, tube Tᵤ and moving trace planes from selected-physical-section.",
-      "evidence": "Open same-P application. The target consists only of actual native strips with the same original full end chords. The cited ActualInverse theorem proves a zero-H fixed-boundary implication with a supplied Fredholm section and common true end readouts. It does not construct this application to P. A proof may work directly in the original P coordinates or use the exact Hamiltonian final-time frame and transport the result back; in the latter method every source, end, frame and native-topology identification must be proved within this action. P is not assumed to have zero Hamiltonian.",
+      "evidence": "Open same-P application. The target consists only of actual native strips with the same original full end chords. The cited ActualInverse theorem proves a zero-H fixed-boundary implication with a supplied Fredholm section and common true end readouts. It does not construct this application to P. A proof may work directly in the original P coordinates or use the exact Hamiltonian final-time frame and transport the result back; in the latter method every source, end, frame and native-topology identification must be proved within this action. P is not assumed to have zero Hamiltonian. Update, 4 Dec: mixed-regularity--selected-end-jets is Formalized for the strips of P(s), s ≠ ∅. The cited zero-Hamiltonian source needs end readout jets for every strip of the straightened datum; chartEndJets_readoutJets (JainFirst/Unconditional/SelectedEndJets/ConsumerFit.lean) gives them for straightened strips of strips of P(s) only, in the initial-time frame. The inverse of the straightening (every strip of the straightened datum comes from a strip of P(s)) and the change to the final-time frame are not formalized and remain part of this action.",
       "legacyId": "mixed-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -3938,7 +3947,7 @@
         "JainFirst/Pairwise/MixedStageCobordismRelativePhaseWeightedShiftOrbit.lean"
       ],
       "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip. Retain Cᵤ and exactly its frame Fᵤ, tube Tᵤ and moving trace planes from selected-physical-section. Use exactly orbitᵤ from represented-translation-jet. Use exactly fᵤ from actual-shift-lift.",
-      "evidence": "Open same-P application. ShiftDerivative establishes differentiability for a supplied continuously represented shift lift and supplied physical weighted orbit; ShiftOrbit supplies a narrower zero-H construction under its own Fredholm/readout/phase inputs. Neither proves this original P application. No smooth action on all completed zeros is claimed here.",
+      "evidence": "Open same-P application. ShiftDerivative establishes differentiability for a supplied continuously represented shift lift and supplied physical weighted orbit; ShiftOrbit supplies a narrower zero-H construction under its own Fredholm/readout/phase inputs. Neither proves this original P application. No smooth action on all completed zeros is claimed here. Update, 4 Dec: mixed-regularity--selected-end-jets is Formalized for the strips of P(s), s ≠ ∅. ShiftDerivative takes end readout jets of the given strip, which chartEndJets_readoutJets (JainFirst/Unconditional/SelectedEndJets/ConsumerFit.lean) supplies for the straightened strip of each strip of P(s); ShiftOrbit needs them for every strip of the zero-Hamiltonian datum, which requires the inverse of the straightening and remains part of this action.",
       "legacyId": "mixed-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -5112,7 +5121,7 @@
         "blueprint/evidence/complete-source-audit/source-snapshots/NativeSelectedFixedIndexEnergy.lean.txt"
       ],
       "assumptions": "Use P and δ from the selected-stage analysis actions and exactly their physical sections Cᵤ. Prove the same-height/round-end and before-datum interval attachments needed by the supported native index comparison, and identify its NativeSelectedFredholmData operators with those same Cᵤ; alternatively prove the comparison directly for Cᵤ. Do not assume a second index witness or a fresh smaller weight.",
-      "evidence": "Own NativeSelectedFixedIndexEnergy two-source draft plus its28-source dependencies are uncompiled; no arbitrary chart-index invariance is assumed. The linked source is an exact-byte snapshot of an uncompiled supporting draft, preserved for review; it gives no new proof credit.",
+      "evidence": "Own NativeSelectedFixedIndexEnergy two-source draft plus its28-source dependencies are uncompiled; no arbitrary chart-index invariance is assumed. The linked source is an exact-byte snapshot of an uncompiled supporting draft, preserved for review; it gives no new proof credit. Note, 4 Dec (statement referee of mixed-regularity--selected-end-jets): the cited snapshot takes no end-jet premise; it uses the Fredholm sections and the constant ends of the straightened map. The arrow from mixed-regularity--selected-end-jets is therefore not used by the present route of this action; the owning lane can confirm or remove it.",
       "legacyId": "degree-energy-bound",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -10736,7 +10745,7 @@
         "JainFirst/Pairwise/GraphEndpoint.lean"
       ],
       "assumptions": "Use the same selected P(s), original positive weight, full ordered ends and entire native carriers.",
-      "evidence": "The proved prescribed-height trine preglue is a local-S prototype; it does not construct these P preglues. Retain the actual curved traces and full original exterior chord paths.",
+      "evidence": "The proved prescribed-height trine preglue is a local-S prototype; it does not construct these P preglues. Retain the actual curved traces and full original exterior chord paths. Update, 4 Dec: mixed-regularity--selected-end-jets is Formalized for the strips of P(s), s ≠ ∅. It gives the all-order exponential jets of both strips in any one chart centred at the shared chord (chartEndJets_centeredJets, JainFirst/Unconditional/SelectedEndJets/ConsumerFit.lean). The cited StripGluingPreglue source is a vector-space prototype (full derivatives on the plane, linear boundary planes); the preglue with the actual curved traces remains this action.",
       "legacyId": "strip-gluing",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",

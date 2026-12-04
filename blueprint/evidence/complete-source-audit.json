@@ -14,8 +14,8 @@
   "activeNodeCount": 557,
   "activeEdgeCount": 1177,
   "statusCounts": {
-    "proved": 405,
-    "open": 148,
+    "proved": 406,
+    "open": 147,
     "conditional": 4
   },
   "partitionVerdicts": {
@@ -28275,32 +28275,146 @@
       ]
     },
     "mixed-regularity--selected-end-jets": {
-      "nodeSha256": "1fa93ed9c87220dc2394c2605d109b07e4d8287f926a78a161cd20b215d65608",
+      "nodeSha256": "927d2eb8f9da146d441f4de5d091c0200de3f7e3c44d642e951fc661ebe0af00",
       "reviewBasis": [
         "ordinary_a",
-        "selectedStageWeight"
+        "selectedStageWeight",
+        "selectedEndJets"
       ],
       "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/SelectedEndJets/Interfaces.lean",
+          "declaration": "ChartEndJets",
+          "line": 75,
+          "materialHypotheses": "Definition: for each end one centred chart before the strip; for every strip and order, constants C, R and the bound on the tail (input: R ≤ x; output: x ≤ −R).",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedEndJets/Interfaces.lean",
+          "declaration": "AmbientEndJets",
+          "line": 90,
+          "materialHypotheses": "Definition: the same bound for ι∘u − ι∘(end chord) within the closed strip.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedEndJets/Interfaces.lean",
+          "declaration": "NativeEndJets",
+          "line": 100,
+          "materialHypotheses": "Definition: ExponentialChordAsymptotics for every strip.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedEndJets/Interfaces.lean",
+          "declaration": "PairEndJets",
+          "line": 109,
+          "materialHypotheses": "Definition: a rate with 0 < rate, δ < rate and the three forms.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedEndJets/Interfaces.lean",
+          "declaration": "SelectedEndJetsAction",
+          "line": 124,
+          "materialHypotheses": "Definition: StageWeight P δ gives MemberEndJets P δ.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedEndJets/Main.lean",
+          "declaration": "selectedEndJetsAction",
+          "line": 192,
+          "materialHypotheses": "Only StageWeight G φ P δ.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedEndJets/Main.lean",
+          "declaration": "strip_tail_allOrders",
+          "line": 85,
+          "materialHypotheses": "HeightStage, a centred chart, 0 < rate and the C¹ tail bound; all discharged in chartEndJets_of_stageWeight.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedEndJets/Main.lean",
+          "declaration": "memberEndJets_of_cap",
+          "line": 197,
+          "materialHypotheses": "HeightWeightCap a ε, 0 < δ < ε.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedEndJets/Main.lean",
+          "declaration": "endJetsOrder",
+          "line": 215,
+          "materialHypotheses": "None; the internal premise is the selector shape.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedWeight/ConsumerFit.lean",
+          "declaration": "stageWeight_endDecay",
+          "line": 83,
+          "materialHypotheses": "StageWeight and HeightStage.",
+          "role": "proof"
+        },
         {
           "path": "JainFirst/Floer/V4/PairExistence/ChordAutonomousTailJets.lean",
           "declaration": "exists_autonomous_tail_allOrders_exp",
           "line": 156,
-          "materialHypotheses": "Autonomous tame tail, actual Lagrangian embeddings, centered chart, C1 exponential estimate at supplied positive rate and full boundary equation. Gives all orders at same rate; selected P applicability not proved.",
-          "role": "restricted support; actual P attachment Open"
+          "materialHypotheses": "J tame; both sides Lagrangian embeddings meeting at x; chart centred at x; map smooth on the closed strip with tail tending to x; Cauchy–Riemann equation with the fixed J eventually on the tail; sides on the branes; C¹ bound at the rate.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Pairwise/MixedStageCompatibleCoreEndProfiles.lean",
+          "declaration": "mixedStageCompatibleCore_round_tail_cr",
+          "line": 61,
+          "materialHypotheses": "Height-Hamiltonian equality and MixedStageCompatibleCoreRoundEnds of the actual datum.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Floer/V4/PairExistence/ChordAmbientJetDecay.lean",
+          "declaration": "exists_ambientChordJets_of_chordFlow_coordinates",
+          "line": 44,
+          "materialHypotheses": "ι smooth, 0 < rate, centred all-order chart jets of the straightened strip at both ends.",
+          "role": "proof"
         },
         {
           "path": "JainFirst/Floer/V4/PairExistence/ChordNativeDecayTransport.lean",
           "declaration": "exponentialChordAsymptotics_of_chordFlow_coordinates",
           "line": 65,
-          "materialHypotheses": "Supplied all-order decay in true centered chord-flow coordinates at same rate; transports back to native parametrized full chords. Does not prove a uniform P rate.",
-          "role": "restricted support"
+          "materialHypotheses": "0 < rate and the same chart jets.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Floer/V4/PairExistence/ChordFlowAutonomousGeometry.lean",
+          "declaration": "chordFlowStraightened_tendsto_end",
+          "line": 130,
+          "materialHypotheses": "Nothing beyond the Strip carrier.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/NativeInterface/Ends.lean",
+          "declaration": "ExponentialChordAsymptotics",
+          "line": 62,
+          "materialHypotheses": "Definition: for every end, ambient point and compact set of chord times covered by the chart, and every order, constants C and R, with the strip in the chart on the tail.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedEndJets/ConsumerFit.lean",
+          "declaration": "stageWeight_translationSliceAt",
+          "line": 82,
+          "materialHypotheses": "StageWeight, HeightStage and u.Nonstationary.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedEndJets/ConsumerFit.lean",
+          "declaration": "chartEndJets_readoutJets",
+          "line": 110,
+          "materialHypotheses": "ChartEndJets at the rate; one strip.",
+          "role": "proof"
         }
       ]
     },
     "mixed-regularity--represented-translation-jet": {
-      "nodeSha256": "33dee090769757bba884972c79062d1308e5185e0abef5050d0490858f0a6857",
+      "nodeSha256": "d2e23cf8d6824ff073a987ef66f80b838ea5c873bafb9b975387c6aecbcb2a3b",
       "reviewBasis": [
-        "ordinary_a"
+        "ordinary_a",
+        "selectedEndJets"
       ],
       "sourceChecks": [
         {
@@ -28328,9 +28442,10 @@
       ]
     },
     "mixed-regularity--selected-actual-weighted-inverse": {
-      "nodeSha256": "21d0c01a6515273ba0a06e379d86898c95b7f6212a38527bbd514cc71c65d3f5",
+      "nodeSha256": "1bc8635f5795e00412ac6795eb5ceb579d4c4653529c8f79beb6afb67adf0e5c",
       "reviewBasis": [
-        "ordinary_a"
+        "ordinary_a",
+        "selectedEndJets"
       ],
       "sourceChecks": [
         {
@@ -28343,9 +28458,10 @@
       ]
     },
     "mixed-regularity--selected-shift-derivative": {
-      "nodeSha256": "440249423dc3eeeb49378426e608ec2deb9d0308916d89046701351ded8607a2",
+      "nodeSha256": "1bb7f3edf3546e979c9efd4619fc96c60d0ab6f68fca779f97ba676cde8e6dd5",
       "reviewBasis": [
-        "ordinary_a"
+        "ordinary_a",
+        "selectedEndJets"
       ],
       "sourceChecks": [
         {
@@ -29516,9 +29632,10 @@
       ]
     },
     "degree-energy-bound--proper-stage-fixed-index-energy": {
-      "nodeSha256": "e1f66b8b5520c1aa85c7152d8fbc1334cfdba62b902ca102e4415bcd7461bf82",
+      "nodeSha256": "223241634a056248220f0a816951901b1bd85c345df625d9e369932441e1d109",
       "reviewBasis": [
-        "ordinary_b"
+        "ordinary_b",
+        "selectedEndJets"
       ],
       "sourceChecks": [
         {
@@ -34556,9 +34673,10 @@
       ]
     },
     "strip-gluing--stage-preglue": {
-      "nodeSha256": "1f17834386da7ad78b9f02b6b527ce6ac8d90f3a7da31cdc66c621acbf707d3c",
+      "nodeSha256": "86705849caf1d90e0311f338797d4a20876aeb115c6ee36af0ed7799f860bdfd",
       "reviewBasis": [
-        "ordinary_b"
+        "ordinary_b",
+        "selectedEndJets"
       ],
       "sourceChecks": [
         {
@@ -36630,7 +36748,15 @@
     "JainFirst/Pairwise/NativeHeightTrineBoundaryPotentials.lean": "46e284208e2c03e83986d49176cf1e5592f4061a86f17f25d3c8a5b40054867b",
     "JainFirst/Pairwise/NativeHeightTrineAudit.lean": "be309088fd2ff9bf1ca4c0c4c5896f8b73b3dbf6872480fd7914201c147b8cdf",
     "JainFirst/Pairwise/NativeHeightTrineEndpoint.lean": "0b4def971042cfa77795a5a6a8e74e11ec0acc44d9949edbc77e8e607301beee",
-    "JainFirst/Pairwise/NativeHeightTrineEndpointAudit.lean": "3c987fafdab6361507b3560ef320f0024044692461cec3a444a66b424488ad13"
+    "JainFirst/Pairwise/NativeHeightTrineEndpointAudit.lean": "3c987fafdab6361507b3560ef320f0024044692461cec3a444a66b424488ad13",
+    "JainFirst/Unconditional/SelectedEndJets/Interfaces.lean": "972b4683eb1564845eef20c4579be7b6fe28e902aac39fee18a95d2c5019d393",
+    "JainFirst/Unconditional/SelectedEndJets/Main.lean": "5c5122a09642dccb9c962bcf27299f8329017c05ba6def8e8ddeee0d1cc21005",
+    "JainFirst/Unconditional/SelectedEndJets/ConsumerFit.lean": "5ffbb7396729d03362766877fc0c502aebea229d65edf2017945639127d3c6e9",
+    "JainFirst/Unconditional/SelectedEndJets/Audit.lean": "bfa21aaf230b948cbbe1dd0eae21bdd802085f70921a56e847907f826e55ff55",
+    "JainFirst/Floer/V4/PairExistence/ChordAmbientJetDecay.lean": "8df8943169ff96861a03985ec35503e3901360aa31f96500eccaf926f71402e5",
+    "JainFirst/Pairwise/MixedStageCompatibleCoreEndProfiles.lean": "411b612b791c8adf65c9cd765de0b7c64c502020cb3c5c4f9a085c4f06e30ae3",
+    "JainFirst/Floer/V4/PairExistence/ChordFlowAutonomousGeometry.lean": "d75603609d386ef7634f46765abb7f444b66f2a8b3e8279cd6d94097ed425163",
+    "JainFirst/NativeInterface/Ends.lean": "1027e0b22413de7ccd0b9189cfb660d0806c03b4d22207b4e35305de074fe4a4"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -36982,5 +37108,30 @@
     "manuscript_revision": 45,
     "whole_project_replay": false,
     "scope": "Actual native determinant graph disc counts and stable-tree rigidity, exact same retained-data potentials/endpoints, and original full graph/cylinder carrier and signed-class/count attachments. Remaining analytic constructions retain their explicit boundaries."
+  },
+  "selectedEndJets": {
+    "date": "2026-12-04",
+    "request": "User, 4 Dec 2026: Formalize anything else (to formalized state), update blueprint, commit and push.",
+    "actions": [
+      "mixed-regularity--selected-end-jets",
+      "mixed-regularity--represented-translation-jet",
+      "mixed-regularity--selected-actual-weighted-inverse",
+      "mixed-regularity--selected-shift-derivative",
+      "strip-gluing--stage-preglue",
+      "degree-energy-bound--proper-stage-fixed-index-energy"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "mixed-regularity--selected-end-jets is recorded as Formalized for the stages s ≠ ∅ of every member of the ordinary-stage class: one rate above the retained weight, chosen before the strip, with all-order exponential convergence of every strip to its original parametrized end chords in the ambient, native and straightened forms. Its five consumers get a note on the exact form they can take from it; no status of a consumer changes and no arrow changes.",
+    "arrowsAdded": 0,
+    "statusCountsBefore": {
+      "proved": 405,
+      "open": 148,
+      "conditional": 4
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/endjets/referee/REPORT.md, tracked copy blueprint/evidence/regularity-actions-endjets-referee.md). Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for all modules under JainFirst/Unconditional/SelectedEndJets; sixteen enforced three-axiom guards and six hypothesis-free examples in Audit.lean.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/selected-end-jets-before.json"
   }
 }
