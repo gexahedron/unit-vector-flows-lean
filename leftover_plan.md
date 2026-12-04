@@ -1,6 +1,6 @@
 # Remaining work after the native-data attachments
 
-The actual [blueprint](blueprint/index.html) contains 558 actions and 1180 arrows, exactly the current chosen full-proof prerequisite closure. The new [native-data contribution](blueprint/evidence/native-disc-graph-attachments.md) adds 47 strict Lean sources in 11 packages and closes three precise actions. The full `GenericFiniteCountWitnessConstruction` and unconditional graph theorem remain open. The manuscript remains R45.
+The actual [blueprint](blueprint/index.html) contains 557 actions and 1180 arrows, exactly the current chosen full-proof prerequisite closure. The new [native-data contribution](blueprint/evidence/native-disc-graph-attachments.md) adds 47 strict Lean sources in 11 packages and closes three precise actions. The full `GenericFiniteCountWitnessConstruction` and unconditional graph theorem remain open. The manuscript remains R45.
 
 ## 1. Recover the retained native corrections
 

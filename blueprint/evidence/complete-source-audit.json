@@ -11,11 +11,11 @@
   "verificationBoundary": "Source declarations, material hypotheses, inputs/consumers, selected witnesses and proof relevance reviewed. Recorded compiler evidence was not replaced by a fresh whole-project build. Imported compact-window jets retain their aggregate-only verification provenance.",
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
-  "activeNodeCount": 558,
+  "activeNodeCount": 557,
   "activeEdgeCount": 1180,
   "statusCounts": {
     "proved": 416,
-    "open": 138,
+    "open": 137,
     "conditional": 4
   },
   "partitionVerdicts": {
@@ -391,7 +391,8 @@
     "semilinear-vertex-cancellation--minimum-gauge",
     "stationary-regularity",
     "transverse-test-image--global-carrier-finiteness",
-    "common-weight"
+    "common-weight",
+    "mixed-regularity--supported-compatible-variation"
   ],
   "preservedSnapshot": "atomic/history/complete-source-audit-before/snapshot.json",
   "originalAudit": {
@@ -28218,11 +28219,12 @@
       ]
     },
     "mixed-regularity": {
-      "nodeSha256": "8827a09043e7a947275a69d8580a6346e78f4454f7d544d59b01664ad814e161",
+      "nodeSha256": "85e24135a4f569951ee9714d42a0364e74a7984281f39a7ff104b8c02aca39e1",
       "reviewBasis": [
         "ordinary_a",
         "ordinaryStageClass",
-        "selectedPhysicalSection"
+        "selectedPhysicalSection",
+        "stagePerturbationFamily"
       ],
       "sourceChecks": [
         {
@@ -28253,21 +28255,6 @@
           "line": 123,
           "materialHypotheses": "Same native section/source and actual representatives, original open quotient chart, represented physical translation, surjective sliced derivative and index drop. None is automatically supplied by weighted actual-represented topology alone.",
           "role": "contract; selected P construction Open"
-        }
-      ]
-    },
-    "mixed-regularity--supported-compatible-variation": {
-      "nodeSha256": "9115f395aa5feafac00fb399de528767bd71766aca1dc596d51385ca861986ce",
-      "reviewBasis": [
-        "ordinary_a"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/CobordismFixedBoundarySupportedVariation.lean",
-          "declaration": "exists_cobordismFixedBoundary_supportedCompatibleVariation",
-          "line": 166,
-          "materialHypotheses": "Nondegenerate smooth form, native StripData A, supplied smooth vertical field Y which lies pointwise in actual compatible tangent space. Constructs jointly smooth family B with SAME H, fixed off Y.tsupport, velocity Y. Does not provide paper-admissible support.",
-          "role": "proof"
         }
       ]
     },
@@ -28949,17 +28936,242 @@
       ]
     },
     "mixed-regularity--admissible-perturbation-region": {
-      "nodeSha256": "f20168a89c319a0862ab2b94e3e511ead14f77137fccb05004dacff0cc68cca6",
+      "nodeSha256": "fd4ad06090d20c16d581d7e4329207045a7a77c06c87aac44658b71dbfdae54f",
       "reviewBasis": [
-        "ordinary_a"
+        "ordinary_a",
+        "stagePerturbationFamily"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/CobordismFixedBoundarySupportedVariation.lean",
-          "declaration": "exists_cobordismFixedBoundary_supportedCompatibleVariation",
-          "line": 166,
-          "materialHypotheses": "Supplied compatible field and its support give a variation fixed off support. Actual visit coverage, end avoidance and paper-permitted same-P family are NOT supplied.",
-          "role": "restricted support; globally permitted P perturbations Open"
+          "path": "JainFirst/Unconditional/StagePerturbation/Interfaces.lean",
+          "declaration": "HeightStagePerturbation",
+          "line": 75,
+          "materialHypotheses": "Structure: the fields of the first-height template (support, cutoff, radius, data, coverage, cutoff support equal to the free target, same Hamiltonian, joint smoothness, Cayley coefficient formula with the Hilbert coefficient, round outside the free target) and round at the parameter 0.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StagePerturbation/Interfaces.lean",
+          "declaration": "RequiredVisits",
+          "line": 122,
+          "materialHypotheses": "Definition: for every nonstationary strip an open nonempty set of points of the open strip over the free target, with nonzero time derivative and the injectivity filter condition.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StagePerturbation/Interfaces.lean",
+          "declaration": "FrozenCollars",
+          "line": 134,
+          "materialHypotheses": "Definition: U closed with every chord start of the reference, at every stage, in its interior.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StagePerturbation/Interfaces.lean",
+          "declaration": "MemberVisits",
+          "line": 139,
+          "materialHypotheses": "Definition: RequiredVisits for every member at every height stage.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StagePerturbation/Interfaces.lean",
+          "declaration": "FamilyMembers",
+          "line": 148,
+          "materialHypotheses": "Definition: for every packet and member P, every parameter gives a member with the family's datum at the height stages and P's data elsewhere; parameter 0 is the round reference; visits.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StagePerturbation/Interfaces.lean",
+          "declaration": "AdmissiblePerturbationRegion",
+          "line": 164,
+          "materialHypotheses": "Definition: for generic axes, U and the family.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StagePerturbation/Main.lean",
+          "declaration": "admissiblePerturbationRegion",
+          "line": 46,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StagePerturbation/Main.lean",
+          "declaration": "exists_heightStagePerturbation_members",
+          "line": 55,
+          "materialHypotheses": "GenericHeightAxes G φ a.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StagePerturbation/Collars.lean",
+          "declaration": "exists_mixedStage_frozenCollars",
+          "line": 160,
+          "materialHypotheses": "GenericHeightAxes; per datum: the reference Hamiltonian and round chord ends at every stage.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StagePerturbation/Visits.lean",
+          "declaration": "requiredVisits_of_escape",
+          "line": 66,
+          "materialHypotheses": "U closed, the reference Hamiltonian, one escape point.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StagePerturbation/Visits.lean",
+          "declaration": "exists_mixedStage_freeRegularRegions",
+          "line": 81,
+          "materialHypotheses": "GenericHeightAxes.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StagePerturbation/Visits.lean",
+          "declaration": "memberVisits_of_freeRegularRegions",
+          "line": 92,
+          "materialHypotheses": "The free regular regions for all such data.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StagePerturbation/Family.lean",
+          "declaration": "exists_heightStagePerturbation",
+          "line": 67,
+          "materialHypotheses": "U closed.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StagePerturbation/Family.lean",
+          "declaration": "perturbedMember",
+          "line": 232,
+          "materialHypotheses": "A member P, the family, FrozenCollars, a parameter.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StagePerturbation/Family.lean",
+          "declaration": "boundary_round",
+          "line": 97,
+          "materialHypotheses": "None beyond the family.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StagePerturbation/Family.lean",
+          "declaration": "ends_round",
+          "line": 142,
+          "materialHypotheses": "FrozenCollars.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StagePerturbation/Family.lean",
+          "declaration": "data_zero",
+          "line": 127,
+          "materialHypotheses": "None beyond the family.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/OrdinaryStage/Interfaces.lean",
+          "declaration": "OrdinaryStageFamily",
+          "line": 103,
+          "materialHypotheses": "The class: height, boundary_round, ends_round.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/OrdinaryStage/Interfaces.lean",
+          "declaration": "HeightStage",
+          "line": 85,
+          "materialHypotheses": "Definition: s ≠ ∅ and not the full stage with disjoint final supports.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/OrdinaryStage/Selection.lean",
+          "declaration": "changeInterior",
+          "line": 241,
+          "materialHypotheses": "Same base, same Hamiltonians, round at the boundary times, round ends at the height stages.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/OrdinaryStage/Selection.lean",
+          "declaration": "genericHeightAxes_nondegenerate",
+          "line": 94,
+          "materialHypotheses": "GenericHeightAxes.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/OrdinaryStage/Selection.lean",
+          "declaration": "genericHeightAxes_finite",
+          "line": 103,
+          "materialHypotheses": "GenericHeightAxes.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedWeight/EndDecay.lean",
+          "declaration": "exists_mixedStageCompatibleCore_memberUniform_C1",
+          "line": 187,
+          "materialHypotheses": "Reference nondegeneracy and finiteness; per datum the reference Hamiltonian and round ends at every stage.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Floer/V4/PairExistence/ChordFlowBoundary.lean",
+          "declaration": "exists_chordFlow_endDarbouxChart",
+          "line": 123,
+          "materialHypotheses": "A nondegenerate pair.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Floer/V4/PairExistence/FiniteFrozenCollars.lean",
+          "declaration": "exists_finite_disjoint_closedBall_collars",
+          "line": 18,
+          "materialHypotheses": "Finitely many distinct centres.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Floer/V4/PairExistence/ChordFlowLocalExactness.lean",
+          "declaration": "chordFlowStrip_energy_eq_zero_of_closedDarboux_image",
+          "line": 42,
+          "materialHypotheses": "Image in one chart, both branes sent to isotropic subspaces, standard form, end jets tending to 0; no hypothesis on the structure.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/StripCompactnessHamiltonianEnergy.lean",
+          "declaration": "not_nonstationary_of_energy_eq_zero",
+          "line": 71,
+          "materialHypotheses": "Energy 0.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Floer/V4/PairExistence/ChordFlowRegularPoints.lean",
+          "declaration": "exists_chordFlowStraightened_freeRegularRegion",
+          "line": 93,
+          "materialHypotheses": "A nonstationary strip, a closed set, one escape point; any datum.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Floer/V4/PairExistence/ChordFlowPhysicalFreeRegion.lean",
+          "declaration": "chordFlowFreeTarget",
+          "line": 58,
+          "materialHypotheses": "Definition: interior times, chord-flow image at time 0 outside U.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Floer/V4/PairExistence/ChordFlowPhysicalFreeRegion.lean",
+          "declaration": "chordFlow_physical_freeRegion",
+          "line": 78,
+          "materialHypotheses": "A free regular region in straightened coordinates.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Native/NativeRelativeHilbertFamily.lean",
+          "declaration": "nativeRelativeHilbertCoefficient",
+          "line": 43,
+          "materialHypotheses": "Definition: the Hilbert coefficient field with cutoff.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Native/NativeRelativeHilbertFamily.lean",
+          "declaration": "exists_nativeRelativeHilbertFamily",
+          "line": 93,
+          "materialHypotheses": "A compatible base structure; an open free target.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Floer/V4/PairExistence/RoundGraphRelativeHilbertPair.lean",
+          "declaration": "RoundGraphRelativeHilbertPair",
+          "line": 45,
+          "materialHypotheses": "The first-height template, for the field comparison.",
+          "role": "proof"
         }
       ]
     },
@@ -37356,7 +37568,21 @@
     "JainFirst/Pairwise/OrdinaryStagePreglueAudit.lean": "6729ef917f381a7713994dbc01f5a4883949ba8074088b4a3da59ae80f2b0ee5",
     "JainFirst/Pairwise/OrdinaryStagePreglueBase.lean": "57fec2f8550af6c488c46192001c0ce06e5e12164ca83e1ee039c340efedc61a",
     "JainFirst/Pairwise/OrdinaryStagePreglueResidual.lean": "73901a6ccf2dacebefb80a2534eabaadd15743022436bbfbab28b6a466c621d1",
-    "JainFirst/Pairwise/OrdinaryStagePreglueTails.lean": "f6ed2016f3b5eb708500fb4620afd6c1eedc5e5711438903b54fa66652f4e190"
+    "JainFirst/Pairwise/OrdinaryStagePreglueTails.lean": "f6ed2016f3b5eb708500fb4620afd6c1eedc5e5711438903b54fa66652f4e190",
+    "JainFirst/Unconditional/StagePerturbation/Interfaces.lean": "3b0dfc3f74f2d0f5f592fb9dac31bc38c0b5e53267283cbefe37b579b83c20f1",
+    "JainFirst/Unconditional/StagePerturbation/Collars.lean": "65baa8d979ae53c2e47ff54537e27208896c667adfbe90afaddf3b445d17b14b",
+    "JainFirst/Unconditional/StagePerturbation/Visits.lean": "ebfbce71410d92f4c4829bde9be8970cb494af10b0732e5efcc24853694f19c0",
+    "JainFirst/Unconditional/StagePerturbation/Family.lean": "46449f883189ee4fd54af74d84a9547b4a097ac79e09862122bc160beafeee79",
+    "JainFirst/Unconditional/StagePerturbation/Main.lean": "6bcf9b69bbd6fb6163842a76c737fe3c85eec2f99272e7cc7fafde636b5302ba",
+    "JainFirst/Unconditional/StagePerturbation/ConsumerFit.lean": "9d8a19fa955f8ddcd541b1483708b62c80896980980b0d66416e4879dbe4d0a0",
+    "JainFirst/Unconditional/StagePerturbation/Audit.lean": "434118a19c275348c443a70c3e893efa0f2f6b0957af790df02b18addcb803a9",
+    "JainFirst/Floer/V4/PairExistence/ChordFlowBoundary.lean": "5ad7ac14f5c3a0652e938473ea2fff23951705db6cd40cb1b73c6e0ca59c1898",
+    "JainFirst/Floer/V4/PairExistence/FiniteFrozenCollars.lean": "8eda2325af6ffe0eaaf73ad75e41d3a6299a507e71bbdb262e91cf15a4561438",
+    "JainFirst/Floer/V4/PairExistence/ChordFlowLocalExactness.lean": "564b07d6525da1bc9fdb4c4982ca75378ff50d9c574a7e397529342a06059aa3",
+    "JainFirst/Floer/V4/PairExistence/ChordFlowRegularPoints.lean": "228c74fa81fbc07448b64ded57a2b50d6c6bd88784b412eb62eb4cdf27b15acf",
+    "JainFirst/Floer/V4/PairExistence/ChordFlowPhysicalFreeRegion.lean": "fa5898a89d710feec2a96b005c1d318611d43396f3057b8c44d5087f588d1498",
+    "JainFirst/Native/NativeRelativeHilbertFamily.lean": "f05cd0ba035b84f049527a2b97c1cab2a1e79a4e755fd393a0bb47299782d9e9",
+    "JainFirst/StripCompactnessHamiltonianEnergy.lean": "efcb87db6f0e5283a001dfe980b9295eccb97d3e98754b20f1f6867b03cfd19d"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -37858,5 +38084,28 @@
     "evidence": "evidence/paper-geometric-attachments.json",
     "verification": "All 22 new sources passed strict local Lean checks. Exhaustive actual-origin/public/Std3 audits and independent exact-source mathematical reviews passed. Imported dependencies remain at their separately recorded verification boundary; no fresh whole-project strict replay is claimed.",
     "scope": "Actual noncompact cylindrical branes and complete chord carriers, literal physical preglues for the same family at every stage, and native tubes for all original graph-product Maslov-two evaluation fibres. Broader analytic endpoint, restored-section, native recovery, collars and final finite-count witness remain open."
+  },
+  "stagePerturbationFamily": {
+    "date": "2026-12-04",
+    "request": "User, 4 Dec 2026: Formalize \"Construct globally permitted perturbations\" (to formalized state), update blueprint, commit and push.",
+    "actions": [
+      "mixed-regularity--admissible-perturbation-region",
+      "mixed-regularity"
+    ],
+    "addedActions": [],
+    "retiredActions": [
+      "mixed-regularity--supported-compatible-variation"
+    ],
+    "change": "mixed-regularity--admissible-perturbation-region is recorded as Formalized with an exact statement: one closed collar of all chord starts and one Hilbert family of height-stage data, chosen from the axes alone, every parameter giving a member of the ordinary-stage class, and the visits of every nonstationary strip of every member to the free region at regular time-slice-injective points. Its inputs become ordinary-stage-data and mixed-regularity--selected-weight, which the proof uses; mixed-regularity--supported-compatible-variation, which the proof does not use and nothing else consumes, is preserved outside the active graph. mixed-regularity gets a note on what it can cite and what it still owns.",
+    "arrowsAdded": 0,
+    "statusCountsBefore": {
+      "proved": 412,
+      "open": 142,
+      "conditional": 4
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/perturbation/referee/REPORT.md, tracked copy blueprint/evidence/regularity-actions-perturbation-referee.md). Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for all seven modules under JainFirst/Unconditional/StagePerturbation; thirty-six enforced three-axiom guards and seven hypothesis-free examples in Audit.lean.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/stage-perturbation-family-before.json"
   }
 }
