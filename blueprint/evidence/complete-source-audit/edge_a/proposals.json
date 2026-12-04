@@ -1,0 +1,378 @@
+{
+  "updates": [
+    {
+      "id": "sphere-isotopy",
+      "set": {
+        "statement": "The inverse time-one cutoff shear composed with the time-one opposite rotations maps the literal antidiagonal onto the actual smoothed surgery sphere.",
+        "assumptions": "0 < R and 4R < 1/2. Use one controlled D : SphereEndShearData R, including the caps and both poles; the map is shear(−1) ∘ rotation(1)."
+      }
+    },
+    {
+      "id": "sphere-isotopy--complete-shear-flow",
+      "set": {
+        "assumptions": "The selected cutoff shear has angular parameter a > 1 on the native compact S² × S²; its scale ε is fixed."
+      }
+    },
+    {
+      "id": "sphere-isotopy--shear-trajectories",
+      "set": {
+        "statement": "On (−1, 2), the explicit moving shear arc satisfies the actual cutoff-shear Hamiltonian differential equation.",
+        "assumptions": "0 < R and 4R < 1/2; use the same D with 0 < D.scale < (D.angularParameter − 1)/4, and moving-arc longitude different from 0 and π."
+      }
+    },
+    {
+      "id": "sphere-isotopy--cutoff-confinement",
+      "set": {
+        "statement": "For t ∈ [−1, 2], the explicit moving shear arc stays in the cutoff-one region.",
+        "assumptions": "0 < R and 4R < 1/2; a > 1 and 0 < ε < (a − 1)/4; the moving-arc longitude is different from 0 and π. Choose the same controlled D supplied by exists_controlled_sphereEndShearData."
+      }
+    },
+    {
+      "id": "sphere-isotopy--stationary-tails-poles",
+      "set": {
+        "assumptions": "The same cutoff-shear parameter a > 1; the antidiagonal stationary locus and the polar region |height| > 3/4, for all flow times.",
+        "files": [
+          "JainFirst/Pairwise/SphereEndShearStationary.lean",
+          "JainFirst/Pairwise/SphereEndHamiltonianFlows.lean"
+        ]
+      }
+    },
+    {
+      "id": "sphere-isotopy--same-completed-image",
+      "set": {
+        "statement": "The time-one shear image of the actual smoothed surgery sphere equals the time-one rotation image of the literal antidiagonal, including both pole pairs.",
+        "assumptions": "0 < R and 4R < 1/2; the same controlled D with D.scale < (D.angularParameter − 1)/4. Both images equal nativeSphereEndShearedGraph D ∪ nativeSphereEndPolePairs."
+      }
+    },
+    {
+      "id": "trace-character",
+      "set": {
+        "statement": "On the full incoming torus relative group, the complete-trace character λ^(μ/2) equals λ raised to the sum of the four coordinate hemisphere degrees.",
+        "assumptions": "0 < R < 1/8 and q > 5R; use the literal incoming pair map and the same λ in the commutative coefficient group. All four coordinate hemisphere weights have this identical λ."
+      }
+    },
+    {
+      "id": "cylindrical-test-curves--compact-end-branes",
+      "set": {
+        "assumptions": "For finite E, 0 < R < 1/8 and a fixed edge e, use the literal complete family i ∈ Finset E × Bool and the same selected native sphere-end map."
+      }
+    },
+    {
+      "id": "cylindrical-test-curves--end-nondegeneracy",
+      "set": {
+        "files": [
+          "JainFirst/Pairwise/NativeCylindricalEndsSpectral.lean",
+          "JainFirst/Pairwise/NativeCylindricalEndsAlignedReferences.lean",
+          "JainFirst/Pairwise/NativeCylindricalEndsSimultaneousImage.lean"
+        ],
+        "evidence": "exists_nativeTraceEnds_uniform_spectralWeight_prescribedReferences. Use the same a and hEnd/hFinite from exists_nativeCylindricalEnds_aligned_references; nativeTraceEnds_nondegenerate_of_endpoints converts its actual endpoint certificates without selecting a new datum."
+      }
+    },
+    {
+      "id": "cylindrical-test-curves--compact-end-chords-finite",
+      "set": {
+        "files": [
+          "JainFirst/Pairwise/NativeCylindricalEndsSpectral.lean",
+          "JainFirst/Pairwise/NativeCylindricalEndsAlignedReferences.lean",
+          "JainFirst/Pairwise/NativeCylindricalEndsSimultaneousImage.lean"
+        ],
+        "evidence": "The Finite conjunct in exists_nativeTraceEnds_uniform_spectralWeight_prescribedReferences. Use the same a and hEnd/hFinite from exists_nativeCylindricalEnds_aligned_references; nativeTraceEnds_nondegenerate_of_endpoints converts its actual endpoint certificates without selecting a new datum."
+      }
+    },
+    {
+      "id": "cylindrical-test-curves--common-spectral-weight",
+      "set": {
+        "evidence": "exists_nativeTraceEnds_uniform_spectralWeight_prescribedReferences; the gap realization is EndSpectralRealization. Retain the a,Pᵢ,hEnd,hFinite already supplied by the aligned-reference selection. Apply the spectral-realization and finite-minimum argument in NativeCylindricalEndsSpectral:168–194 to these same carriers; do not make another existential height selection.",
+        "files": [
+          "JainFirst/Pairwise/NativeCylindricalEndsSpectral.lean",
+          "JainFirst/Pairwise/NativeCylindricalEndsAlignedReferences.lean"
+        ]
+      }
+    },
+    {
+      "id": "transverse-test-image",
+      "set": {
+        "statement": "For smooth maps from compact boundaryless brane sources of complementary dimensions into a finite product of spheres, one height Hamiltonian makes the lower image transverse to every upper map in the prescribed countable family.",
+        "assumptions": "The finite-dimensional smooth sources are compact and boundaryless, the upper family is countable, and its dimension sum with the lower source is the ambient dimension. Fix the reference strip datum before choosing one a for the entire family."
+      }
+    },
+    {
+      "id": "transverse-test-image--zero-h-final-frame",
+      "set": {
+        "assumptions": "A fixed original StripData P on a finite-dimensional compact boundaryless smooth symplectic manifold. Use the complete flow of this same Hamiltonian; the lower label moves by chordFlow P 0 1 and the upper label remains fixed."
+      }
+    },
+    {
+      "id": "transverse-test-image--aligned-reference-family",
+      "set": {
+        "assumptions": "Fix one smooth compatible lower J₀ and each smooth compatible upper Jᵢ on the same native finite sphere-product ambient; define the original references by nativeCylindricalAlignedReferences before selecting a."
+      }
+    },
+    {
+      "id": "exterior-ray",
+      "set": {
+        "assumptions": "The value is attained on the open strip, the projection is analytic at every interior point of that fibre, and at some interior chord parameter b ∈ (0, 1) the finish-end value differs from it."
+      }
+    },
+    {
+      "id": "horizontal-end-barrier",
+      "set": {
+        "statement": "If the end maps have real coordinate at most R, the boundary tails beyond R have imaginary coordinates in a finite set, and the exterior projection is holomorphic, then every compactified projection point has real coordinate at most R.",
+        "assumptions": "One fixed R and finite set F of boundary imaginary coordinates; use the actual four boundary/end conditions of compactified_re_le."
+      }
+    },
+    {
+      "id": "plane-handle",
+      "set": {
+        "assumptions": "0 < R and 4R < 1/2; use the same actual planeHandle hR, completed local trace and exterior annular pieces."
+      }
+    },
+    {
+      "id": "plane-handle--overlap-agreement",
+      "set": {
+        "assumptions": "0 < R and 4R < 1/2; use the same actual planeHandle hR, completed local trace and exterior annular pieces."
+      }
+    },
+    {
+      "id": "plane-handle--smooth-atlas",
+      "set": {
+        "assumptions": "0 < R and 4R < 1/2; use the same actual planeHandle hR, completed local trace and exterior annular pieces."
+      }
+    },
+    {
+      "id": "proper-rounded-handle",
+      "set": {
+        "assumptions": "R > 0 and Complex.normSq ν = 1 for the fixed actual rotation ν."
+      }
+    },
+    {
+      "id": "handle-area-chart--monotonicity",
+      "set": {
+        "statement": "For F = scaled R and |q| < R/4, the actual collar base projection is strictly increasing in its longitudinal parameter.",
+        "assumptions": "R > 0. The proved profile bounds are F ≥ R/2, |t| ≤ F(t), and |F′(t)| ≤ 1; use this same F in the inverse and primitive.",
+        "files": [
+          "JainFirst/Pairwise/GraphTraceInverse.lean",
+          "JainFirst/Pairwise/RoundedAbsoluteValue.lean"
+        ]
+      }
+    },
+    {
+      "id": "handle-area-chart--smooth-inverse",
+      "set": {
+        "statement": "For the same F = scaled R, the collar base projection has a unique inverse smooth jointly in (q, t) on |q| < R/4.",
+        "assumptions": "R > 0; retain the same profile and the collar band from the monotonicity statement.",
+        "files": [
+          "JainFirst/Pairwise/GraphTraceInverse.lean",
+          "JainFirst/Pairwise/GraphTraceSmoothInverse.lean",
+          "JainFirst/Pairwise/RoundedAbsoluteValue.lean"
+        ]
+      }
+    },
+    {
+      "id": "handle-primitive",
+      "set": {
+        "assumptions": "R > 0, σ² = 1, F = scaled R, G = scaledPrimitive R and |q| < R/4; τ and r are the inverse coordinates from this same collar chart.",
+        "files": [
+          "JainFirst/Pairwise/GraphTraceGeneratingFunction.lean",
+          "JainFirst/Pairwise/ConcreteGraphTrace.lean"
+        ]
+      }
+    },
+    {
+      "id": "handle-primitive--lagrangian-graph",
+      "set": {
+        "statement": "On |q| < R/4, the concrete handle graph defined by the same generating function pulls the symplectic form back to zero.",
+        "assumptions": "R > 0 and σ² = 1; use the same concrete profile and generating function."
+      }
+    },
+    {
+      "id": "handle-cutoff--unchanged-outside",
+      "set": {
+        "statement": "The same cutoff collar equals the original collar wherever δ < |q| < R/4.",
+        "assumptions": "R > 0, σ² = 1 and δ > 0; use the same profile and any fixed deformation parameter v."
+      }
+    },
+    {
+      "id": "handle-collar-coordinates",
+      "set": {
+        "statement": "For σ ∈ {−1, 1}, q = rF(τ) and t = σ√(1 − r²)τ recover the same rounded-handle parameters through the inverse collar coordinates.",
+        "assumptions": "R > 0, F = scaled R, |q| < R/4 and the circle parameter has imaginary part σ√(1 − r²). Use the same τ and r in graphTau and graphR."
+      }
+    },
+    {
+      "id": "handle-collar-coordinates--switching-overlap",
+      "set": {
+        "assumptions": "R > 0, σ² = 1 and R/8 < |q| < R/4; retain the same rotation ν and deformation parameter v."
+      }
+    }
+  ],
+  "addNodes": [],
+  "removeIds": [
+    "lifted-collar-family"
+  ],
+  "dependencyRewrites": [
+    {
+      "id": "trace",
+      "needs": [
+        "trace--smooth-atlas",
+        "surface-circle-lift",
+        "polar-overlap",
+        "completed-local-trace"
+      ],
+      "remove": [
+        "lifted-collar-family"
+      ],
+      "add": [],
+      "reason": "Actual complete-trace proof uses the global planeHandle surface lift plus polar products. NativeCylindricalTraceAtlas:31–57 does not use nativeCircleCollar."
+    },
+    {
+      "id": "trace--smooth-atlas",
+      "needs": [
+        "plane-handle",
+        "polar-overlap",
+        "surface-circle-lift",
+        "polar-product"
+      ],
+      "remove": [
+        "lifted-collar-family"
+      ],
+      "add": [
+        "surface-circle-lift",
+        "polar-product"
+      ],
+      "reason": "Atlas proof explicitly constructs a nonpolar patch using nativeSurfaceLift_of_annulus_isLagrangianEmbedding and polarArc patches; replace unused local collar by its actual global prerequisites."
+    },
+    {
+      "id": "polar-product--form-pullback",
+      "needs": [],
+      "remove": [
+        "antidiagonal-area"
+      ],
+      "add": [],
+      "reason": "Relative antidiagonal area in homology does not establish pointwise form cancellation. polarProduct_area directly proves cancellation using the actual antidiagonal Lagrangian embedding at NativeEdgePolarCompletion:22; keep that source proof as the local basis."
+    },
+    {
+      "id": "cylindrical-test-curves--compact-end-branes",
+      "needs": [
+        "trace",
+        "sphere-isotopy"
+      ],
+      "remove": [
+        "pair-supports"
+      ],
+      "add": [],
+      "reason": "pair-supports is only empty-stage = Clifford torus. The source at253 proves every stage directly from nativeStageParam_isLagrangianEmbedding and the same symplectic sphere-end map, so that equality is not its geometric prerequisite."
+    },
+    {
+      "id": "cylindrical-test-curves--end-nondegeneracy",
+      "needs": [
+        "cylindrical-test-curves--compact-end-branes",
+        "transverse-test-image--common-height-family"
+      ],
+      "remove": [
+        "transverse-test-image"
+      ],
+      "add": [
+        "transverse-test-image--common-height-family"
+      ],
+      "reason": "Consume the already selected aligned-reference a and its hEnd/hFinite, not a second invocation of the generic simultaneous selector."
+    },
+    {
+      "id": "cylindrical-test-curves--compact-end-chords-finite",
+      "needs": [
+        "cylindrical-test-curves--compact-end-branes",
+        "transverse-test-image--common-height-family"
+      ],
+      "remove": [
+        "transverse-test-image"
+      ],
+      "add": [
+        "transverse-test-image--common-height-family"
+      ],
+      "reason": "Consume the already selected aligned-reference a and its hEnd/hFinite, not a second invocation of the generic simultaneous selector."
+    },
+    {
+      "id": "cylindrical-test-curves--whole-cylindrical-chords-finite",
+      "needs": [
+        "cylindrical-test-curves--actual-brane-attachment",
+        "cylindrical-test-curves--full-incidence",
+        "cylindrical-test-curves--compact-end-chords-finite"
+      ],
+      "remove": [
+        "transverse-test-image"
+      ],
+      "add": [
+        "cylindrical-test-curves--compact-end-chords-finite"
+      ],
+      "reason": "The noncompact-stage action must use the compact-end carriers of the same selected reference family, rather than a separate generic countable transversality choice. Full noncompact finiteness stays open."
+    },
+    {
+      "id": "transverse-test-image",
+      "needs": [],
+      "remove": [
+        "image-background",
+        "pair-supports"
+      ],
+      "add": [],
+      "reason": "Neither coefficient transport nor the empty-stage=Clifford identity is an input of the generic simultaneous-height theorem. Its actual smooth/compact/dimension hypotheses are now explicit."
+    },
+    {
+      "id": "transverse-test-image--zero-h-final-frame",
+      "needs": [],
+      "remove": [
+        "image-background"
+      ],
+      "add": [],
+      "reason": "The frame-change construction uses the same complete Hamiltonian flow and symplectic tangent transport, not relative coefficient-character transport."
+    },
+    {
+      "id": "transverse-test-image--aligned-reference-family",
+      "needs": [],
+      "remove": [
+        "image-background",
+        "pair-supports"
+      ],
+      "add": [],
+      "reason": "The common-lower Cayley path construction takes compatible endpoint structures; it uses neither the coefficient transport nor the empty-stage support equality."
+    },
+    {
+      "id": "transverse-test-image--common-height-family",
+      "needs": [
+        "transverse-test-image--aligned-reference-family",
+        "transverse-test-image",
+        "vertex-brane",
+        "cylindrical-test-curves--compact-end-branes"
+      ],
+      "remove": [],
+      "add": [
+        "vertex-brane",
+        "cylindrical-test-curves--compact-end-branes"
+      ],
+      "reason": "Applying the generic selector to the actual enlarged family requires its actual smooth compact lower/upper branes and dimension identities; common-reference construction alone does not provide their geometry. The source discharges dimensions by mixedStage_complementary_dimensions at NativeCylindricalEndsSimultaneousImage:231–243."
+    },
+    {
+      "id": "actual-incoming-nonpolar-homology",
+      "needs": [
+        "actual-incoming-nonpolar-homology--incoming-circle",
+        "embedded-trace-lift"
+      ],
+      "remove": [
+        "surface-circle-lift"
+      ],
+      "add": [
+        "embedded-trace-lift"
+      ],
+      "reason": "PlaneHandleIncomingLiftHomology:99,103 explicitly invokes EdgeCircleLift.isEmbedding_traceLift. Cross-shard repair sent to edge_b owner."
+    }
+  ],
+  "preservation": "Preserve every original node record and all Lean/source files outside the active graph. No canonical edits or new kernel checks were performed.",
+  "additionalSourceActions": [
+    {
+      "id": "cylindrical-test-curves--common-spectral-weight",
+      "action": "Expose the existing finite-family spectral realization/minimum argument for arbitrary retained P_i,hEnd,hFinite, or expose a single combined selector. Do not equate separately chosen existential heights.",
+      "path": "JainFirst/Pairwise/NativeCylindricalEndsSpectral.lean",
+      "line": 168,
+      "status": "review-needed source evidence handle; no new kernel check claimed"
+    }
+  ]
+}

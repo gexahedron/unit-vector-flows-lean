@@ -1,0 +1,184 @@
+{
+  "updates": [
+    {
+      "id": "capped-weights--finite-profile-weights",
+      "set": {
+        "statement": "For the same nonempty bubble-free selected prescribed-height trine sequence, the eventual original native trine weight equals the product of the weights of all selected profiles.",
+        "needs": [
+          "class-stabilization--selected-class-sum",
+          "labelled-evaluation"
+        ],
+        "files": [
+          "JainFirst/Pairwise/TrineHeightSelectedConservation.lean",
+          "JainFirst/Pairwise/TrineGlobalCoefficients.lean",
+          "JainFirst/Pairwise/TrineLowEnergyWeights.lean",
+          "JainFirst/Pairwise/NativeCoefficientAssembly.lean",
+          "JainFirst/Pairwise/NativeCoefficientStrips.lean"
+        ],
+        "assumptions": "Use the same original S, complete native end chords, selected subsequence and entire profile list as the class-sum theorem, the same native trine/torus labels and the same three coefficient units. This is the local three-factor weight; a graph-stage specialization is not being inferred from a Dart E carrier.",
+        "evidence": "prescribedHeight_selected_finite_endpoints_energy_class gives the actual local integral class sum; globalTrine_eq_nativeLabels and globalEquators_eq_nativeLabels identify the labels without changing the map; nativeLabelStrip retains the map and nativePolygonWeight_add sends that same finite sum to the product. NativeGraphFiniteSelectedBreakWeights instead concerns actual graph-stage/Dart E carriers and is not the local-S source."
+      }
+    },
+    {
+      "id": "capped-weights--proper-stage-disc-profile",
+      "set": {
+        "statement": "At each required proper-stage first-disc face, select one subsequence of normalized representatives of the original native strip orbits and one boundary disc with locally uniform rescaled convergence, convergent centres and positive scales tending to zero.",
+        "needs": [
+          "ordinary-index-two-bubble-control",
+          "quotient-exponents"
+        ],
+        "assumptions": "Retain the original P(s), full ordered chords and source native orbits. Choose any required longitudinal translations once, obtaining normalized representatives ũ_n of u_{σ(n)}; then retain exactly those translations, σ,d,s,a,s₀ and side b throughout body/node/neck/class conservation. Their classes equal the original classes by translation invariance.",
+        "evidence": "Open selection of the hConv, hs, ha and ha₀ premises of the lower/upper class-conservation implications. Finite-centre convergence is sought for the chosen normalized representatives, not imposed on arbitrary drifting representatives; no separate normalization programme is introduced."
+      }
+    },
+    {
+      "id": "capped-weights--proper-stage-body",
+      "set": {
+        "statement": "For that same normalized proper-stage first-disc sequence, construct an actual retained strip v with the original full ends and uniform convergence on every punctured compact square, including both tails.",
+        "assumptions": "Use the identical normalized maps ũ_n, original P(s), σ,translations,d,s,a,s₀ and side b. For every ρ>0 and η>0, eventually dist(ũ_n.map z,v.map z)<η whenever dist(z,(stripParameter s₀,b))≥ρ."
+      }
+    },
+    {
+      "id": "capped-weights--proper-stage-node",
+      "set": {
+        "files": [
+          "JainFirst/Floer/NativeStripBoundaryDiscMainComponent.lean",
+          "JainFirst/Floer/NativeStripUpperDiscMainComponent.lean"
+        ],
+        "assumptions": "Use exactly the normalized maps ũ_n, σ,translations,d,v,s,a,s₀ and side b retained by the proper-stage profile/body inputs."
+      }
+    },
+    {
+      "id": "capped-weights--proper-stage-neck",
+      "set": {
+        "files": [
+          "JainFirst/Floer/NativeStripBoundaryDiscMainComponent.lean",
+          "JainFirst/Floer/NativeStripUpperDiscMainComponent.lean"
+        ],
+        "assumptions": "Use exactly the normalized maps ũ_n, σ,translations,d,v,s,a,s₀ and side b of the profile/body/node inputs. For every η>0 choose ρ>0,R₀>0 so that eventually every z in the corresponding lower/upper disc exterior with dist(z,(stripParameter s₀,b))<ρ has dist(ũ_n.map z,d(1))<η."
+      }
+    },
+    {
+      "id": "capped-weights--proper-stage-controls",
+      "set": {
+        "assumptions": "Same original P(s), full ordered chords, subsequence, normalized representatives ũ_n, translations, retained actual strip v, rescaled disc d, side b, centres s→s₀ and positive scales a→0 in every input. Apply the class-conservation implication to ũ_n and recover the original u_{σ(n)} class by the same translation invariance."
+      }
+    },
+    {
+      "id": "capped-weights--continuation-broken-class",
+      "set": {
+        "title": "Add the original continuation collar classes",
+        "statement": "On every required native recovery collar for the same selected K or H_tau, the original labelled class equals the sum of its actual matched component classes.",
+        "needs": [
+          "continuation-data",
+          "continuation-analysis--parameter-data",
+          "signed-classes"
+        ],
+        "files": [
+          "JainFirst/Floer/ContinuationCore.lean",
+          "JainFirst/Pairwise/ContinuationNativeLabelledClass.lean",
+          "JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean"
+        ],
+        "assumptions": "Retain exactly K and the selected H_tau, their full matched intermediate chord paths, ordered end chords, original labels or moving tracks and the recovery maps supplied by the relevant fixed-K or parameter-family gluing node. This action proves class attachment on those supplied actual collars; it neither constructs collars nor replaces their maps by literal concatenations. All required total-dimension-at-most-one families use the separate same-family no-bubble result.",
+        "evidence": "ContinuationStrip.sewClass_eq_add and stageContinuationWeight_sew prove class/weight addition on a literal concatenation with fixed labels. Identifying the original recovered K/H_tau class with that concatenation (and supplying any required moving-track labelled transport) remains Open. The same actual collar/class identity is required by fixed-K chain-map and H_tau weighted-boundary consumers."
+      }
+    },
+    {
+      "id": "native-hemisphere-weight-calibration",
+      "set": {
+        "evidence": "Open equality on the original inserted hemisphere classes. nativeTorusPoleDegree_eq_projected_hemisphere and stageEquatorDegree_eq_stagePoleDegree provide the exact local/stage hemisphere-degree readouts; the integral hemisphere basis identifies these classes and polygonWeight_disc supplies the inverse-degree coefficient convention. No separate q,z scalar formula or algebraically-closed lift is needed."
+      }
+    }
+  ],
+  "addNodes": [],
+  "removeIds": [
+    "capped-weights",
+    "capped-weights--continuation-controls",
+    "capped-weights--continuation-disc-profile",
+    "capped-weights--continuation-body",
+    "capped-weights--continuation-node",
+    "capped-weights--continuation-neck",
+    "hemisphere-weights",
+    "edge-disc-character"
+  ],
+  "dependencyRewrites": [
+    {
+      "id": "pair-square--boundary-weight-identity",
+      "addNeeds": [
+        "capped-weights--finite-profile-weights"
+      ],
+      "removeNeeds": [
+        "capped-weights"
+      ]
+    },
+    {
+      "id": "pair-square--disc-boundary-weight",
+      "addNeeds": [
+        "class-stabilization--critical-native-weight",
+        "capped-weights--proper-stage-controls",
+        "labelled-evaluation"
+      ],
+      "removeNeeds": [
+        "capped-weights"
+      ]
+    },
+    {
+      "id": "pair-square--curved-identity",
+      "addNeeds": [],
+      "removeNeeds": [
+        "capped-weights"
+      ]
+    },
+    {
+      "id": "continuation-maps",
+      "addNeeds": [
+        "transverse-test-image--continuation-weight",
+        "trace-character",
+        "lower-cylinder-weight"
+      ],
+      "removeNeeds": [
+        "capped-weights"
+      ]
+    },
+    {
+      "id": "continuation-homotopies--weighted-boundary",
+      "addNeeds": [
+        "capped-weights--continuation-broken-class"
+      ],
+      "removeNeeds": [
+        "capped-weights"
+      ]
+    },
+    {
+      "id": "transverse-test-image--independent-weighted-map",
+      "addNeeds": [
+        "capped-weights--continuation-broken-class"
+      ],
+      "removeNeeds": []
+    },
+    {
+      "id": "native-hemisphere-weight-calibration",
+      "addNeeds": [
+        "torus-hemisphere-basis"
+      ],
+      "removeNeeds": [
+        "hemisphere-weights"
+      ]
+    },
+    {
+      "id": "trace-character",
+      "addNeeds": [],
+      "removeNeeds": [
+        "hemisphere-weights",
+        "edge-disc-character"
+      ]
+    },
+    {
+      "id": "pair-square--same-family-potential-cancellation",
+      "addNeeds": [],
+      "removeNeeds": [
+        "edge-disc-character"
+      ]
+    }
+  ]
+}

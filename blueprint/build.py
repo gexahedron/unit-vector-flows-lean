@@ -413,6 +413,102 @@ def add_math_references(data, reference_dir=None):
     data["meta"]["math_reference_digest"] = hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def validate_action_inputs(data):
+    """Check explicit conditional premises and selected-witness dependencies.
+
+    This validates recorded contracts, not the mathematics of the cited sources.
+    Generic proved implications may have ordinary hypotheses without input nodes;
+    Conditional applications must identify the unfinished actions they await.
+    """
+    nodes = {node['id']: node for node in data['nodes']}
+    ancestors = {}
+
+    def prerequisites(key):
+        if key not in ancestors:
+            result = set(nodes[key]['needs'])
+            for dependency in nodes[key]['needs']:
+                result.update(prerequisites(dependency))
+            ancestors[key] = result
+        return ancestors[key]
+
+    for key, node in nodes.items():
+        conditions = node.get('conditionalOn', [])
+        if node['status'] == 'conditional':
+            assert conditions, f'Conditional action has no explicit premise inputs: {key}'
+            targets = [entry['node'] for entry in conditions]
+            assert len(targets) == len(set(targets)), f'Duplicate conditional input: {key}'
+            assert set(targets) <= set(node['needs']), f'Conditional premise lacks an incoming arrow: {key}'
+            assert all(entry.get('hypothesis', '').strip() for entry in conditions), \
+                f'Conditional input has no mathematical meaning: {key}'
+            assert any(nodes[dependency]['status'] != 'proved'
+                       for dependency in targets), \
+                f'Conditional action has no unfinished input; review its application status: {key}'
+        else:
+            assert not conditions, f'Only conditional applications carry conditionalOn: {key}'
+        if node['status'] == 'proved':
+            assert all(nodes[dependency]['status'] == 'proved'
+                       for dependency in node['needs']), \
+                f'Formalized action awaits an unfinished input: {key}'
+        for role, witness in node.get('witnesses', {}).items():
+            assert role in {'family', 'weight', 'section', 'orbit', 'lift',
+                            'continuationData', 'continuationWeight',
+                            'continuationSection', 'continuationMember',
+                            'homotopyData', 'homotopySection',
+                            'properStageDisc', 'properStageBody',
+                            'collarRealization'}, \
+                f'Unknown selected-witness role: {key}/{role}'
+            assert witness in nodes, f'Missing selected-witness action: {key}/{role}'
+            assert witness == key or witness in prerequisites(key), \
+                f'Selected witness is not supplied by an input: {key}/{role}'
+            # A consumer cannot silently replace a witness attached by its input.
+            for dependency in node['needs']:
+                previous = nodes[dependency].get('witnesses', {}).get(role)
+                assert previous is None or previous == witness, \
+                    f'Selected witness changed across an arrow: {dependency} -> {key}/{role}'
+
+
+def reviewed_action_digest(node):
+    """Bind a source review to the actual statement, status and input contract."""
+    generated = {'sources', 'mathReferences', 'mathContext', 'mathReferenceNote'}
+    record = {key: value for key, value in node.items() if key not in generated}
+    return hashlib.sha256(json.dumps(record, ensure_ascii=False,
+                                    sort_keys=True).encode()).hexdigest()
+
+
+def validate_source_review(data):
+    """Reject unreviewed drift after the complete source-level audit.
+
+    The receipt records the review's scope; this does not run Lean or verify
+    theorem application automatically. Update only the affected review records
+    when intentionally changing a statement or its mathematical inputs.
+    """
+    name = data['meta'].get('sourceAudit')
+    if name is None:
+        return
+    path = (HERE / name).resolve()
+    assert path.is_relative_to(HERE) and path.is_file(), 'Missing source-audit receipt'
+    receipt = json.loads(path.read_text())
+    contracts = receipt['activeContracts']
+    assert set(contracts) == {node['id'] for node in data['nodes']}, \
+        'Source audit must cover exactly the active actions'
+    required_sources = set()
+    for node in data['nodes']:
+        review = contracts[node['id']]
+        assert review['nodeSha256'] == reviewed_action_digest(node), \
+            f'Statement/status/inputs changed after source review: {node["id"]}'
+        assert review['reviewBasis'] and review['sourceChecks'], \
+            f'Missing mathematical source-review basis: {node["id"]}'
+        required_sources.update(node['files'])
+        required_sources.update(check['path'] for check in review['sourceChecks'])
+    assert required_sources <= receipt['sourceSha256'].keys(), \
+        'Source audit omitted an active citation or checked source fingerprint'
+    for name, digest in receipt['sourceSha256'].items():
+        path = (ROOT / name).resolve()
+        assert path.is_relative_to(ROOT) and path.is_file()
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, \
+            f'Source changed after the recorded action audit: {name}'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--freeze', metavar='USER_REQUEST',
@@ -457,6 +553,8 @@ def main():
                 "path": name,
                 "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
             })
+    validate_action_inputs(data)
+    validate_source_review(data)
     sections = data["meta"].get("sections", [])
     section_ids = {section["id"] for section in sections}
     for node in nodes.values():

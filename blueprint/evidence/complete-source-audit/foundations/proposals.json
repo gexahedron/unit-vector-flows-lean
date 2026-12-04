@@ -1,0 +1,277 @@
+{
+  "updates": [
+    {
+      "id": "pair-supports",
+      "set": {
+        "needs": []
+      }
+    },
+    {
+      "id": "connected-stage-labels--stage-connected",
+      "set": {
+        "needs": []
+      }
+    },
+    {
+      "id": "common-weight",
+      "set": {
+        "needs": [
+          "pairs",
+          "finite-generators"
+        ]
+      }
+    },
+    {
+      "id": "unary-ends",
+      "set": {
+        "files": [
+          "JainFirst/Floer/UnaryStripTransport.lean",
+          "JainFirst/Floer/UnaryStripSmooth.lean",
+          "JainFirst/Floer/UnaryStripPerturbations.lean",
+          "JainFirst/Floer/UnaryStripBoundaryLabels.lean"
+        ],
+        "evidence": "unaryEndChart_separated; unaryEndChart_contDiffOn; StripData.polygonData, separatedEnds field."
+      }
+    },
+    {
+      "id": "generic-strip-data",
+      "set": {
+        "needs": [
+          "strip-fredholm",
+          "decay",
+          "generic-strip-data--frozen-family",
+          "generic-strip-data--same-hamiltonian"
+        ],
+        "assumptions": "Finite cubic graph G with fixed incidence enumeration. One delta below the prescribed cap, one relative family and one parameter are selected together. Centered derivative transport keeps the same datum, physical tube, actual background jets and smooth coefficient domain. No Klein symmetry and no equality with an independently selected common-weight witness is asserted."
+      }
+    },
+    {
+      "id": "strip-chart-coverage",
+      "set": {
+        "statement": "For the same admissible nonstationary trine chart, its completed-zero representation has image exactly a native compact-open map ball.",
+        "assumptions": "Exact trine datum D and full input/output chords; original S.compactTube = trineSpatialCompactTube u.map T, S.map 0 = u.map; original trace planes; bounded background equal to actual physical jets on closedStrip; open product coefficient domain, smooth actual G/F and background membership. Certified tails of the same T; positive reference decay rate and ExponentialChordAsymptotics for u; both full chords constant; original positive delta. These are reference hypotheses, never energy of an unknown zero. Nonstationary u; Fredholmness of this exact S.spatialLinearization; native close-map recovery for the same S; an arbitrary open state neighborhood of zero."
+      }
+    },
+    {
+      "id": "strip-chart-coverage--open-embedding",
+      "set": {
+        "statement": "For the same admissible nonstationary trine chart, restrict its zero-to-strip representation to an open embedding into native strip space.",
+        "assumptions": "Exact trine datum D and full input/output chords; original S.compactTube = trineSpatialCompactTube u.map T, S.map 0 = u.map; original trace planes; bounded background equal to actual physical jets on closedStrip; open product coefficient domain, smooth actual G/F and background membership. Certified tails of the same T; positive reference decay rate and ExponentialChordAsymptotics for u; both full chords constant; original positive delta. These are reference hypotheses, never energy of an unknown zero. Nonstationary u; Fredholmness of this exact S.spatialLinearization; native close-map recovery for the same S; an arbitrary open state neighborhood of zero."
+      }
+    },
+    {
+      "id": "strip-chart-coverage--continuous-reader",
+      "set": {
+        "title": "Read trine coordinate values continuously",
+        "statement": "The original genuine trine tube has a continuous bounded-value coordinate reader on a compact-open neighborhood of its central physical map.",
+        "files": [
+          "JainFirst/Pairwise/TrineSpatialNativeReadoutTopology.lean"
+        ],
+        "evidence": "exists_trineSpatialTube_continuous_readout; R (S.map b) = S.fullBoundedValue b.",
+        "assumptions": "Fix the same physical trine compact tube S, transport and actual edge traces. The reader lands in bounded continuous coordinate values; the following Fredholm zero-set estimate is what recovers the full state topology."
+      }
+    },
+    {
+      "id": "strip-chart-coverage--native-map-recovery",
+      "set": {
+        "needs": [
+          "carriers",
+          "height-mixed-decay"
+        ],
+        "statement": "For the same locally round first-height trine datum and a weight below its uniform end rate, recover every sufficiently close same-ended native strip as a regional state in the original tube.",
+        "assumptions": "Exact trine datum D and full input/output chords; original S.compactTube = trineSpatialCompactTube u.map T, S.map 0 = u.map; original trace planes; bounded background equal to actual physical jets on closedStrip; open product coefficient domain, smooth actual G/F and background membership. The uniform all-order ambient end rate applies to every same-ended native strip and exceeds the fixed weight."
+      }
+    },
+    {
+      "id": "strip-chart-coverage--small-state-neighborhood",
+      "set": {
+        "needs": [
+          "height-orientation-grading--fredholm",
+          "strip-chart-coverage--continuous-reader"
+        ],
+        "statement": "For the selected trine chart with its own Fredholm linearization, sufficiently small native map distance on completed zeros forces the original state into any prescribed neighborhood of zero.",
+        "assumptions": "Use the exact S, background and coefficient domain retained by TrineSpatialSectionHasIndex / TrineSpatialHeightModelReadout.actualSection_boundaryIndex; no transfer from an unrelated graph chart or independently selected tube.",
+        "files": [
+          "JainFirst/Pairwise/TrineSpatialNativeZeroSmallNeighborhood.lean",
+          "JainFirst/Pairwise/TrineSpatialHeightBoundaryIndex.lean",
+          "JainFirst/Pairwise/TrineSpatialSectionHeightFredholm.lean"
+        ]
+      }
+    },
+    {
+      "id": "strip-zero-recovery",
+      "set": {
+        "assumptions": "Exact trine datum D and full input/output chords; original S.compactTube = trineSpatialCompactTube u.map T, S.map 0 = u.map; original trace planes; bounded background equal to actual physical jets on closedStrip; open product coefficient domain, smooth actual G/F and background membership. Certified tails of the same T; positive reference decay rate and ExponentialChordAsymptotics for u; both full chords constant; original positive delta. These are reference hypotheses, never energy of an unknown zero."
+      }
+    },
+    {
+      "id": "strip-zero-recovery--native-strip",
+      "set": {
+        "assumptions": "Exact trine datum D and full input/output chords; original S.compactTube = trineSpatialCompactTube u.map T, S.map 0 = u.map; original trace planes; bounded background equal to actual physical jets on closedStrip; open product coefficient domain, smooth actual G/F and background membership. Certified tails of the same T; positive reference decay rate and ExponentialChordAsymptotics for u; both full chords constant; original positive delta. These are reference hypotheses, never energy of an unknown zero."
+      }
+    },
+    {
+      "id": "strip-zero-recovery--continuous-representation",
+      "set": {
+        "assumptions": "Exact trine datum D and full input/output chords; original S.compactTube = trineSpatialCompactTube u.map T, S.map 0 = u.map; original trace planes; bounded background equal to actual physical jets on closedStrip; open product coefficient domain, smooth actual G/F and background membership. Certified tails of the same T; positive reference decay rate and ExponentialChordAsymptotics for u; both full chords constant; original positive delta. These are reference hypotheses, never energy of an unknown zero."
+      }
+    },
+    {
+      "id": "strip-zero-recovery--finite-energy",
+      "set": {
+        "assumptions": "Exact trine datum D and full input/output chords; original S.compactTube = trineSpatialCompactTube u.map T, S.map 0 = u.map; original trace planes; bounded background equal to actual physical jets on closedStrip; open product coefficient domain, smooth actual G/F and background membership. Certified tails of the same T; positive reference decay rate and ExponentialChordAsymptotics for u; both full chords constant; original positive delta. These are reference hypotheses, never energy of an unknown zero."
+      }
+    },
+    {
+      "id": "spatial-sections",
+      "set": {
+        "statement": "For the same trine family with fixed Hamiltonian and jointly smooth compatible structures, the actual relative residual defines a jointly smooth section on its original weighted completion.",
+        "assumptions": "Exact trine datum D and full input/output chords; original S.compactTube = trineSpatialCompactTube u.map T, S.map 0 = u.map; original trace planes; bounded background equal to actual physical jets on closedStrip; open product coefficient domain, smooth actual G/F and background membership. A normed parameter family pair with common Hamiltonian and JointStripComplexSmooth; original p=4 weighted carrier.",
+        "files": [
+          "JainFirst/Native/SpatialRelativeSection.lean",
+          "JainFirst/Pairwise/TrineKleinHilbertSpatialSection.lean"
+        ],
+        "evidence": "exists_trineSpatial_jointSection_on; SpatialStripTube.spatialRelativeSection_contDiffOn, with the supplied actual coefficient domain."
+      }
+    },
+    {
+      "id": "spatial-sections--smooth-coefficients",
+      "set": {
+        "statement": "For the same trine parameter family, the actual varying principal coefficient is jointly smooth on its physical domain.",
+        "assumptions": "Actual trine map f; parameter family pair; JointStripComplexSmooth.",
+        "files": [
+          "JainFirst/Pairwise/TrineKleinHilbertSpatialCoefficients.lean"
+        ],
+        "evidence": "contDiffOn_trineSpatialResidualPrincipal_family."
+      }
+    },
+    {
+      "id": "spatial-sections--zeroth-smoothness",
+      "set": {
+        "statement": "For the same trine family with fixed Hamiltonian, the actual varying zeroth-order coefficient is jointly smooth on that physical domain.",
+        "assumptions": "Actual trine map f; JointStripComplexSmooth and all family Hamiltonians equal the same base Hamiltonian.",
+        "files": [
+          "JainFirst/Pairwise/TrineKleinHilbertSpatialCoefficients.lean"
+        ],
+        "evidence": "contDiffOn_trineSpatialResidualZeroth_family."
+      }
+    },
+    {
+      "id": "spatial-sections--common-domain",
+      "set": {
+        "statement": "Choose one trine tube and one open coefficient domain for the actual parameter family and its state neighborhood.",
+        "assumptions": "Positive original weight; bounded actual trine jet background with closure of its range lying over the original compact feature image. Retain the single selected S and U for every later property."
+      }
+    },
+    {
+      "id": "spatial-sections--state-derivative",
+      "set": {
+        "needs": [
+          "carriers"
+        ],
+        "statement": "For a given spatial tube with smooth actual coefficients on its open domain, the completed section’s derivative at zero equals that tube’s original spatial linearization.",
+        "assumptions": "Original tube, weight, trace planes and p=4 carrier; smooth G,F on U × the tube coordinate ball; bounded physical background in boundedCompositionDomain U. This is a derivative identity, not a construction of physical coefficients.",
+        "files": [
+          "JainFirst/Floer/V4/PairExistence/SpatialStripNonlinearSection.lean",
+          "JainFirst/Native/SpatialRelativeSection.lean"
+        ],
+        "evidence": "SpatialStripTube.spatialSection_hasFDerivAt_zero; spatialRelativeSection_state_at_center."
+      }
+    },
+    {
+      "id": "spatial-sections--frozen-window",
+      "set": {
+        "statement": "For the trine family frozen on one open set containing both full chord graphs, one end window works for every parameter and every state in one neighborhood of zero.",
+        "assumptions": "Same physical tube and center, same Hamiltonian, one open frozen set containing both compactified full chord graphs, and literal family equality with the reference complex structure on that set."
+      }
+    },
+    {
+      "id": "spatial-sections--completed-residual",
+      "set": {
+        "statement": "On that common trine state neighborhood, the original relative section equals the uncut weighted physical coordinate residual almost everywhere.",
+        "assumptions": "Exact trine datum D and full input/output chords; original S.compactTube = trineSpatialCompactTube u.map T, S.map 0 = u.map; original trace planes; bounded background equal to actual physical jets on closedStrip; open product coefficient domain, smooth actual G/F and background membership. A normed parameter family pair with common Hamiltonian and JointStripComplexSmooth; original p=4 weighted carrier. Keep the same frozen tail window and neighborhood; no arbitrary graph-family realization follows."
+      }
+    },
+    {
+      "id": "spatial-sections--weak-equation",
+      "set": {
+        "statement": "Every completed trine zero in that same neighborhood satisfies the genuine weak Cauchy–Riemann equation.",
+        "assumptions": "Exact trine datum D and full input/output chords; original S.compactTube = trineSpatialCompactTube u.map T, S.map 0 = u.map; original trace planes; bounded background equal to actual physical jets on closedStrip; open product coefficient domain, smooth actual G/F and background membership. A normed parameter family pair with common Hamiltonian and JointStripComplexSmooth; original p=4 weighted carrier. Keep the same frozen tail window and neighborhood; no arbitrary graph-family realization follows."
+      }
+    },
+    {
+      "id": "strip-fredholm",
+      "set": {
+        "statement": "For every actual strip in the relative graph-height family and every positive weight in one common interval, construct a realized spatial chart whose original completed derivative is Fredholm.",
+        "needs": [
+          "spatial-sections--state-derivative",
+          "compact-multipliers",
+          "pairs",
+          "generic-strip-data--frozen-family",
+          "generic-strip-data--same-hamiltonian"
+        ],
+        "assumptions": "Finite cubic graph with fixed incidence enumeration; the actual relative pair has the reference height Hamiltonian and round neighborhoods of all full chord graphs. Retain the single constructed transport, physical background, tube, domain and derivative. The theorem is uniform in weights below its interval and does not identify independent existential weight choices."
+      }
+    },
+    {
+      "id": "carriers",
+      "set": {
+        "files": [
+          "JainFirst/Native/StripAnalysis/Sobolev.lean"
+        ],
+        "evidence": "JainFirst.Native.StripAnalysis.stripSobolevValue; stripSobolevValue_ae.",
+        "assumptions": "Original weighted jet completion over a complete real normed fibre; nonnegative weight and p>=1. No equation or Fredholm assumption."
+      }
+    },
+    {
+      "id": "compact-multipliers",
+      "set": {
+        "files": [
+          "JainFirst/Native/StripAnalysis/Rellich.lean"
+        ],
+        "evidence": "JainFirst.Native.StripAnalysis.isCompactOperator_stripGrowingValue_mul_of_exp_decay.",
+        "assumptions": "Finite-dimensional source fibre, complete target, original nonnegative weight, finite p>2, and an actual bounded coefficient with positive-rate exponential decay."
+      }
+    }
+  ],
+  "addNodes": [],
+  "removeIds": [
+    "stationary-regularity"
+  ],
+  "dependencyRewrites": [
+    {
+      "id": "varying-vertex-data",
+      "remove": [
+        "generic-strip-data"
+      ],
+      "add": [],
+      "reason": "The cited consumer proves a separate trine statement; the graph-height producer does not supply that ambient/data witness."
+    },
+    {
+      "id": "height-stationary-regularity--operator",
+      "remove": [
+        "stationary-regularity"
+      ],
+      "add": [],
+      "reason": "The cited consumer proves a separate trine statement; the graph-height producer does not supply that ambient/data witness."
+    },
+    {
+      "id": "mixed-index--physical-section",
+      "remove": [
+        "spatial-sections"
+      ],
+      "add": [
+        "spatial-sections--state-derivative"
+      ],
+      "reason": "MixedStageCompatibleCoreSpatialSection:85 constructs its own generic physical coefficients/domain under hH,hJet,hCompact; uses the generic exact-tube derivative identity, not trine physical section."
+    },
+    {
+      "id": "continuation-regularity",
+      "remove": [
+        "spatial-sections"
+      ],
+      "add": [],
+      "reason": "Trine physical joint-section existence does not supply arbitrary graph continuation data. This action remains Open with its actual graph regularity/Fredholm prerequisites."
+    }
+  ]
+}

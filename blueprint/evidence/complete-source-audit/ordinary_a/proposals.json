@@ -1,0 +1,308 @@
+{
+  "updates": [
+    {
+      "id": "ordinary-index-two-bubble-control",
+      "set": {
+        "needs": [
+          "mixed-index",
+          "disc-index",
+          "trace-maslov",
+          "local-index-gluing--proper-stage",
+          "mixed-regularity"
+        ],
+        "assumptions": "Use the same selected ordinary-stage family P, original full component operators and weight. Apply actual all-index regularity to every nonstationary principal component, together with the original trace normalization and component index identities; the prescribed-height critical-disc case is separate."
+      }
+    },
+    {
+      "id": "ordinary-index-two-bubble-control--critical-shape",
+      "set": {
+        "statement": "In the concentration branch for a fixed-ended certified full-index-two prescribed-height sequence, the selected limiting configuration has one stationary profile and one boundary concentration point.",
+        "assumptions": "Fix 0<ε<π and the theorem’s cap κ chosen before D. D has the literal firstSphereHeightHamiltonian ε and is round near all four original chord endpoints for every time in [0,1]. Use 0<δ<κ, actual off-centre regularity at δ for every nonstationary strip, and certified full native index two for every source strip. Retain the same extracted subsequence, shifts and profile; the source energy bound is derived, not supplied. This is the restricted concentration alternative, not a proper-stage construction.",
+        "evidence": "exists_trineHeight_family_uniform_indexTwo_concentration_alternative constructs the concentration alternative with these inputs; TrineHeightCriticalBoundaryProfile records its one stationary profile and one boundary point."
+      }
+    },
+    {
+      "id": "local-index-gluing--disc-face-index",
+      "set": {
+        "statement": "For an actual marked strip–disc boundary configuration, the full Fredholm index after smoothing equals the main strip’s full index plus the attached disc’s Maslov index.",
+        "assumptions": "Use the same original full end chords, datum, weight and boundary brane. Include the boundary-mark, node-matching and smoothing directions with their actual operators; retain the disc Maslov convention. For a stationary main component use its full operator rather than subtracting a translation dimension.",
+        "files": [
+          "JainFirst/NativeInterface/V2/OrdinaryStripIndex.lean",
+          "JainFirst/NativeInterface/V2/Analysis.lean"
+        ],
+        "evidence": "Open marked gluing-index theorem. OrdinaryStripIndex.fullIndex_pos supplies only positivity of an already realized nonstationary quotient; Analysis.StripIndexRealization specifies its full-versus-sliced index convention. Neither proves this smoothing formula."
+      }
+    },
+    {
+      "id": "local-index-gluing--proper-stage",
+      "set": {
+        "title": "Attach proper-stage relative indices",
+        "statement": "For every component and same-ended reference strip of the selected P, the index difference of their retained full derivatives equals the Maslov evaluation of their original signed class difference.",
+        "assumptions": "Retain the same selected P, original positive δ, complete chord paths, original classes and selected physical sections Cᵤ. Prove the required reference normalization for those same operators. Identify the constructed compatible-core charts with the retained sections or prove this equality directly; do not choose new sections as a substitute.",
+        "needs": [
+          "mixed-index",
+          "disc-index",
+          "strip-fredholm",
+          "mixed-regularity--selected-fredholm"
+        ],
+        "files": [
+          "JainFirst/Pairwise/MixedStageRelativeCompatibleCoreSectionIndex.lean",
+          "JainFirst/NativeInterface/V2/OrdinaryStripIndex.lean"
+        ],
+        "evidence": "Open actual P attachment. exists_mixedStageRelativeCompatibleCoreSectionIndex_eq_disc proves the relative formula for its own constructed charts under the exact height/reference hypotheses; OrdinaryStripIndex only gives positivity after actual realization."
+      }
+    },
+    {
+      "id": "mixed-index",
+      "set": {
+        "statement": "For two same-ended proper-stage strips, construct realized full native sections whose derivative-index difference equals the Maslov evaluation of their original signed class difference.",
+        "assumptions": "Same prescribed height Hamiltonian and original δ in the before-core interval; compatible interior, round chord neighbourhoods, all-stage reference nondegeneracy and finite reference chords. The dart set is nonempty. The theorem constructs the two SectionRealized charts; an application to previously retained Cᵤ must identify those operators separately."
+      }
+    },
+    {
+      "id": "mixed-index--physical-section",
+      "set": {
+        "assumptions": "Finite cubic incidence data and fixed axes; actual strip u has the literal mixedStageRoundData height Hamiltonian. Supply its StripProductTransport T in the straightened coordinates, δ>0, a bounded background equal to the true first spatial jets on the full closed strip, and a compact feature set containing that background range. Construct the chart for these same inputs. This theorem does not construct these inputs for the selected family P.",
+        "evidence": "exists_mixedStageCompatibleCore_spatialSectionChart_of_jetBackground, with hH, supplied T, hJet and hCompact, constructs the complete physical residual section and its actual derivative."
+      }
+    },
+    {
+      "id": "mixed-index--fredholm-derivative",
+      "set": {
+        "statement": "Under the prescribed-height end hypotheses, every actual compatible-core strip admits a realized weighted section with Fredholm full derivative on its original moving-plane completion.",
+        "assumptions": "For the fixed mixedStageRoundData reference, every stage has nondegenerate full chord ends and finitely many chords. A positive cap is chosen before the compatible datum A. A has that same literal Hamiltonian and round structure on all stage chord neighbourhoods. Retain 0<δ<cap. These are the theorem’s constructed sections; identifying a previously retained Cᵤ is the separate Open selected-fredholm action.",
+        "evidence": "exists_mixedStageCompatibleCore_uniform_fredholm_spatialSectionCharts constructs MixedStageCompatibleCoreFredholmAt for each original strip under its explicit reference and end hypotheses."
+      }
+    },
+    {
+      "id": "strip-area-limit",
+      "set": {
+        "title": "Take the full-width strip-area limit",
+        "statement": "Along exhausting full-width strip windows, the original symplectic area converges to energy minus the ordered input-minus-output chord Hamiltonian-integral difference.",
+        "needs": [
+          "full-window-area"
+        ],
+        "files": [
+          "JainFirst/Pairwise/StripFullWindowArea.lean"
+        ],
+        "assumptions": "Actual finite-energy strip with a nondegenerate form; longitudinal cuts aₙ tend to −∞ and bₙ to +∞, while the full transverse interval [0,1] is retained.",
+        "evidence": "Strip.tendsto_integral_symplecticArea_full_windows derives this limit from the compact full-window identity, original energy integrability and the actual Hamiltonian end integrals. The older varying-transverse rectangle theorem remains preserved in source."
+      }
+    },
+    {
+      "id": "full-window-area",
+      "set": {
+        "statement": "For every a≤b, the integral of the original Floer density on [a,b]×[0,1] equals its symplectic-area integral plus ∫₀¹H(t,u(b,t))dt−∫₀¹H(t,u(a,t))dt.",
+        "needs": [],
+        "assumptions": "The original finite-energy Strip has a nondegenerate form and smooth actual map on the closed strip.",
+        "evidence": "Strip.integral_density_eq_area_add_hamiltonian_full_window; the full-width identity is proved directly, before taking the exhausting-window limit."
+      }
+    },
+    {
+      "id": "bounded-energy-cuts--slice-integrability",
+      "set": {
+        "needs": [],
+        "evidence": "Strip.integrable_sliceEnergy applies Fubini to the actual Strip.finiteEnergy density on the full closed strip."
+      }
+    },
+    {
+      "id": "bounded-chart-speeds--hamiltonian-field",
+      "set": {
+        "files": [
+          "JainFirst/Pairwise/StripChartSliceEnergy.lean"
+        ],
+        "assumptions": "The actual nondegenerate form and fixed smooth chart are retained, with a compact subset of its target and time in [0,1].",
+        "evidence": "continuousOn_chartHamiltonianVectorField and exists_native_chart_tame_hamiltonian_bounds bound the actual chart Hamiltonian vector field on that compact set."
+      }
+    },
+    {
+      "id": "radial-cap-area",
+      "set": {
+        "statement": "For a C¹ coordinate slice v with ‖v(t)‖≤r, its radial symplectic action has absolute value at most (‖σ‖/4)r(1+∫₀¹‖v′(t)‖²dt).",
+        "assumptions": "r≥0 and σ is the original chart symplectic form. For an actual chart cap, use the same centred symplectic chart with the radius ball inside its target and the actual smooth slice in its source.",
+        "evidence": "abs_stripSliceAction_le_radius_mul_speedSq and abs_integral_stripChartCap_le_radius_mul_speedSq; a uniform squared-speed bound then makes the estimate tend to zero when r tends to zero."
+      }
+    },
+    {
+      "id": "vanishing-end-caps",
+      "set": {
+        "assumptions": "Actual finite-energy strip with nondegenerate form. Both original chord paths are constant, and each end has a supplied centred symplectic chart. Use the same exhausting cuts and caps from the radius, taming, Hamiltonian and slice-energy estimates.",
+        "evidence": "Strip.exists_vanishing_end_chartCaps proves decay for these actual constant-end chart caps; applying this to nonconstant original chords requires an additional exact coordinate/transport argument."
+      }
+    },
+    {
+      "id": "native-labelled-square",
+      "set": {
+        "assumptions": "Both full original end chord paths are constant at their actual endpoints. Retain the same strip map, lower/upper labels and native relabelling homomorphism. Nonconstant chord applications must first prove their own exact straightening/transport identification.",
+        "evidence": "Strip.compactStripClass_eq_nativeClass explicitly requires hendMinus and hendPlus. Its equality is for the same extended-real and native compactifications after the original relabelling."
+      }
+    },
+    {
+      "id": "native-capped-windows",
+      "set": {
+        "assumptions": "Use the same original strip, cuts, transverse parametrization and caps. The form is nondegenerate, the two labels are smooth embeddings, both original chord paths are constant, and each centred symplectic end chart simultaneously takes both boundary labels to its specified linear subspaces.",
+        "evidence": "Strip.exists_capped_representatives constructs actual smooth capped windows with the required native class using these precise chart and constant-end hypotheses."
+      }
+    },
+    {
+      "id": "native-class-area",
+      "set": {
+        "needs": [
+          "native-capped-windows",
+          "strip-area-limit"
+        ],
+        "assumptions": "Closed nondegenerate form, smooth embedded isotropic labels, constant original end chords, and centred symplectic end charts each simultaneously straightening both labels to fixed linear subspaces.",
+        "evidence": "Strip.areaEvaluation_nativeClass_eq_energy_sub_hamiltonian applies exists_capped_representatives and tendsto_integral_symplecticArea_full_windows to the same strip and native class."
+      }
+    },
+    {
+      "id": "varying-vertex-data--round-time-boundary",
+      "set": {
+        "files": [
+          "JainFirst/Pairwise/TrineKleinHilbertHeightStationary.lean"
+        ],
+        "evidence": "TrineKleinHilbertHeightFamily.roundBoundary derives the round structure on both complete time-boundary slices from the same F.coefficient and F.cutoff_free."
+      }
+    },
+    {
+      "id": "strip-compactness--height-index-one-compactness",
+      "set": {
+        "statement": "Every fixed-ended sequence of actual full-index-one prescribed-height strips has a subsequence converging in the original native translation quotient.",
+        "assumptions": "Fix 0<ε<π. The positive cap κ precedes D, which has the literal first-height Hamiltonian and round ACS near the four original endpoints for all t∈[0,1]. Use 0<δ<κ and actual off-centre regularity of every nonstationary strip. Every source strip has certified full native index one on its original transported weighted completion and is nonstationary. The energy bound is derived internally.",
+        "evidence": "exists_trineHeight_family_uniform_indexOne_native_compactness constructs an actual native full-index-one limit with original quotient convergence; it assumes no external energy bound."
+      }
+    },
+    {
+      "id": "strip-compactness--regular-quotient-isolation",
+      "set": {
+        "files": [
+          "JainFirst/NativeInterface/V2/Strips.lean",
+          "JainFirst/NativeInterface/V2/Analysis.lean"
+        ],
+        "assumptions": "Use the same selected P, actual full-index-one strip, retained section and original positive weight. Its actual smooth native quotient chart and surjective sliced derivative must be supplied by the linked same-P actions.",
+        "evidence": "Open same-P isolation. StripChart.Realized and StripIndexRealization identify the actual sliced operator, with index equal to full index minus one; after the required native chart attachment, the regular index-zero local slice must be proved isolated."
+      }
+    },
+    {
+      "id": "strip-gluing--trine-native-weight-product",
+      "set": {
+        "statement": "The native polygon weight of each sufficiently long retained trine completed physical map equals the product of its original two quotient weights.",
+        "assumptions": "Same matching isolated L,R, splice S, inverse family I and correction C, original nonnegative δ, and fixed rate,K,ρ; quantify over every correction at an eventual common neck. Use the same field and unit character λ. This is the signed native polygon class of C.physicalMap, without presupposing a genuine native Strip recovery.",
+        "evidence": "TrineHeightIsolatedPairSplice.eventually_nativeWeight_eq_mul. The separate eventually_nativeStripWeight_eq_mul_of_map_eq consumes a supplied native g with full map equality."
+      }
+    },
+    {
+      "id": "pair-square--boundary-weight-identity",
+      "set": {
+        "title": "Identify broken-strip boundary weights",
+        "statement": "At every actual broken-strip boundary of the required Q moduli, the original native weight equals the product of the original two component weights.",
+        "needs": [
+          "capped-weights",
+          "strip-gluing--trine-native-weight-product",
+          "strip-gluing--stage-class-addition"
+        ],
+        "evidence": "Open actual boundary identification. The completed local-S map weight product is established, while actual boundary recovery and same-P class/weight attachment remain required. Disc-boundary weights are a separate action."
+      }
+    },
+    {
+      "id": "pair-square--curved-identity",
+      "set": {
+        "statement": "For each selected ordinary datum P(s), its original finite native strip matrix satisfies Dₛ²=(m₀(Lvertex)+m₀(Lstage(s)))id over the chosen characteristic-two coefficient field.",
+        "assumptions": "Retain the same selected P, complete native finite carriers, original boundary labels (including their exact transported identifications), and the same coefficient units in both matrix weights and boundary potentials. This curved identity precedes the separate potential-cancellation action."
+      }
+    },
+    {
+      "id": "mixed-regularity--supported-compatible-variation",
+      "set": {
+        "assumptions": "Nondegenerate smooth form, original StripData A, and a supplied smooth vertical field Y that lies pointwise in the compatible tangent space at A.complexStructure. The variation keeps the same Hamiltonian. Its support is exactly the supplied physical support; constructing the paper-permitted support for P is the separate Open action.",
+        "evidence": "exists_cobordismFixedBoundary_supportedCompatibleVariation constructs the jointly smooth compatible family fixed off Y.tsupport, with derivative Y at zero."
+      }
+    },
+    {
+      "id": "mixed-regularity",
+      "set": {
+        "files": [
+          "JainFirst/NativeInterface/V2/Analysis.lean",
+          "JainFirst/Pairwise/GraphEndpoint.lean"
+        ]
+      }
+    },
+    {
+      "id": "mixed-regularity--native-quotient-coverage",
+      "set": {
+        "files": [
+          "JainFirst/NativeInterface/V2/Strips.lean",
+          "JainFirst/Pairwise/GraphEndpoint.lean"
+        ]
+      }
+    },
+    {
+      "id": "mixed-regularity--arbitrary-zero-recovery",
+      "set": {
+        "files": [
+          "JainFirst/NativeInterface/V2/Strips.lean",
+          "JainFirst/Pairwise/GraphEndpoint.lean"
+        ]
+      }
+    },
+    {
+      "id": "mixed-regularity--recovered-zero-energy",
+      "set": {
+        "files": [
+          "JainFirst/NativeInterface/V2/Strips.lean",
+          "JainFirst/Pairwise/GraphEndpoint.lean"
+        ]
+      }
+    },
+    {
+      "id": "mixed-regularity--smooth-completed-translation",
+      "set": {
+        "files": [
+          "JainFirst/NativeInterface/V2/Strips.lean",
+          "JainFirst/Pairwise/GraphEndpoint.lean"
+        ]
+      }
+    }
+  ],
+  "addNodes": [
+    {
+      "id": "pair-square--disc-boundary-weight",
+      "title": "Identify disc-boundary weights",
+      "statement": "At every actual disc-bubble boundary of the required Q moduli, the original native weight equals the principal-component weight multiplied by the character of that same attached disc class.",
+      "status": "open",
+      "needs": [
+        "capped-weights",
+        "round-minimal-disc-charts",
+        "ordinary-stage-data--round-boundary-data",
+        "ordinary-stage-data--transported-boundary-data",
+        "varying-vertex-data--round-time-boundary"
+      ],
+      "files": [
+        "JainFirst/Pairwise/GraphEndpoint.lean"
+      ],
+      "evidence": "Open actual disc-boundary class/weight attachment. Retain the same chosen principal component, disc and node; the boundary-label and potential formulas must apply to the original Q data. The graph endpoint square field does not prove this identity.",
+      "legacyId": "pair-square",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "assumptions": "Q is the fixed local trine datum S or an ordinary stage P(s), with its original datum, positive weight, full carriers and chosen corrections."
+    }
+  ],
+  "removeIds": [],
+  "dependencyRewrites": [
+    {
+      "id": "pair-square--curved-identity",
+      "add": [
+        "pair-square--disc-boundary-weight"
+      ],
+      "remove": []
+    },
+    {
+      "id": "pair-square--local-height-curvature",
+      "add": [
+        "pair-square--disc-boundary-weight"
+      ],
+      "remove": []
+    }
+  ]
+}

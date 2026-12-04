@@ -133,8 +133,16 @@ function show(id) {
   if(n.assumptions) body.append(element('p',n.assumptions,'meta'));
   showMathReferences(n);
   if(n.needs.length) {
-    body.append(element('h3','Dependencies')); const p=element('p');
-    n.needs.forEach((key,i)=>{ if(i)p.append(', '); const a=element('a',nodes.get(key).title); a.href='#'+key; a.onclick=e=>{e.preventDefault();show(key);}; p.append(a); }); body.append(p);
+    body.append(element('h3','Dependencies')); const list=element('ul');
+    const conditions=new Map((n.conditionalOn || []).map(input=>[input.node,input.hypothesis]));
+    for(const key of n.needs) {
+      const input=nodes.get(key), li=element('li'), a=element('a',input.title);
+      a.href='#'+key; a.onclick=e=>{e.preventDefault();show(key);};
+      li.append(a,element('span',' · '+statusNames[input.status],'meta'));
+      if(conditions.has(key)) li.append(element('p',conditions.get(key),'meta'));
+      list.append(li);
+    }
+    body.append(list);
   }
   const sources=element('div',null,'sources');
   for(const path of n.files){

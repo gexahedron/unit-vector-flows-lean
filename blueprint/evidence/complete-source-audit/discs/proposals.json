@@ -1,0 +1,385 @@
+{
+  "updates": [
+    {
+      "id": "doubled-trine-character",
+      "set": {
+        "assumptions": "K is the chosen coefficient field, λᵢ ∈ Kˣ, and dᵢ are the doubled projection degrees.",
+        "evidence": "nativeTrineCharacter and nativeTrineCharacter_sphere; uniqueness is not part of this node."
+      }
+    },
+    {
+      "id": "quotient-sphere-test",
+      "set": {
+        "statement": "An integral trine relative homomorphism into an additive abelian group with injective doubling is determined by its ambient restriction."
+      }
+    },
+    {
+      "id": "diagonal-relative-degree",
+      "set": {
+        "needs": []
+      }
+    },
+    {
+      "id": "capped-weights",
+      "set": {
+        "needs": [
+          "actual-strip-exponents",
+          "capped-weights--finite-profile-weights",
+          "class-stabilization--critical-native-weight",
+          "capped-weights--proper-stage-controls",
+          "capped-weights--continuation-controls",
+          "strip-gluing--stage-class-addition",
+          "capped-weights--continuation-broken-class"
+        ],
+        "assumptions": "For every designated face use its original datum, coefficient evaluation, full ordered end chords, selected subsequence and limiting components. Fixed-S results apply only to that same S; selected P and continuation attachments remain separate.",
+        "evidence": "The fixed-stage selected-profile and prescribed-height critical-disc implications are available. The actual designated P/continuation face attachments and moving-data class conservation remain open."
+      }
+    },
+    {
+      "id": "capped-weights--proper-stage-controls",
+      "set": {
+        "needs": [
+          "capped-weights--proper-stage-disc-profile",
+          "capped-weights--proper-stage-body",
+          "capped-weights--proper-stage-node",
+          "capped-weights--proper-stage-neck"
+        ],
+        "files": [
+          "JainFirst/Floer/NativeStripBoundaryDiscMainComponent.lean",
+          "JainFirst/Floer/NativeStripUpperDiscMainComponent.lean",
+          "JainFirst/Pairwise/NativeGraphBreakRetracts.lean"
+        ],
+        "assumptions": "Same original P(s), full ordered chords, subsequence σ, source u∘σ, retained actual strip v, rescaled disc d, side b, centres s→s₀ and positive scales a→0 in every input.",
+        "evidence": "eventually_actualStrip_lowerDisc_class_eq_main_add_disc and its upper analogue require profile, node, full punctured compact-square body and rectangular-neck hypotheses separately. Actual-stage neighborhood retracts are constructed by exists_stageSquareNeighborhoodRetracts. Concrete face controls remain open."
+      }
+    },
+    {
+      "id": "capped-weights--proper-stage-node",
+      "set": {
+        "needs": [
+          "capped-weights--proper-stage-disc-profile",
+          "capped-weights--proper-stage-body"
+        ],
+        "statement": "For the same selected proper-stage disc and retained strip, prove v(stripParameter s₀,b)=d(1) at the actual attaching boundary point.",
+        "assumptions": "Use exactly the σ,d,v,s,a,s₀ and side b retained by the proper-stage profile and body inputs.",
+        "evidence": "Open hNode premise of the lower/upper actual-strip class-conservation implications; index-loss exclusion alone does not establish this equality."
+      }
+    },
+    {
+      "id": "capped-weights--proper-stage-neck",
+      "set": {
+        "needs": [
+          "capped-weights--proper-stage-node"
+        ],
+        "statement": "For the same proper-stage first-disc selection, the original strip image on the shrinking rectangular exterior is uniformly confined near d(1).",
+        "assumptions": "Use exactly the σ,d,v,s,a,s₀ and side b of the profile/body/node inputs. For every η>0 choose ρ>0,R₀>0 so that eventually every z in the corresponding native lower/upper disc exterior with dist(z,(stripParameter s₀,b))<ρ has dist(u(σn).map z,d(1))<η.",
+        "evidence": "Open hNeck premise of the lower/upper actual-strip main-component theorem, separate from hAway body convergence."
+      }
+    },
+    {
+      "id": "capped-weights--continuation-controls",
+      "set": {
+        "title": "Conserve the continuation first-disc class",
+        "statement": "At each required continuation first-disc face, the original labelled continuation class equals the retained-main class plus the attached disc class.",
+        "needs": [
+          "capped-weights--continuation-disc-profile",
+          "capped-weights--continuation-body",
+          "capped-weights--continuation-node",
+          "capped-weights--continuation-neck"
+        ],
+        "assumptions": "Same actual continuation family, original coefficient labels, complete limiting end chords, selected subsequence, retained body, disc and recovery scales in every input.",
+        "evidence": "The cited lower/upper main-component implications are fixed-P strip results. Their continuation analogue and the actual moving-data attachment remain open; no fixed-S or fixed-P result is promoted to a continuation construction."
+      }
+    },
+    {
+      "id": "integral-stage-degrees--stage-degrees",
+      "set": {
+        "needs": [
+          "pair-supports",
+          "diagonal-relative-degree"
+        ]
+      }
+    },
+    {
+      "id": "trine-potential--common-parity",
+      "set": {
+        "assumptions": "The coefficient ring is commutative of characteristic two; use the fixed product-round trine and one arbitrary class weight function on the complete actual finite fibres."
+      }
+    },
+    {
+      "id": "torus-potential",
+      "set": {
+        "statement": "For the fixed product-round torus and a supplied field-valued character, the complete actual disc potential vanishes in characteristic two if its opposite hemisphere-class weights agree.",
+        "assumptions": "Same actual product-round structure and full class-preserving hemisphere fibre; a characteristic-two coefficient field and the same supplied character throughout. Identifying the selected native graph character with these weights is a separate action.",
+        "files": [
+          "JainFirst/Floer/V4/Cards/PotentialCounts.lean",
+          "JainFirst/Floer/V4/Cards/PotentialTorus.lean",
+          "JainFirst/EquatorTorusWeights.lean"
+        ],
+        "evidence": "sum_maslovTwoEvaluationFiber_eq_sum and discPotential_eq_sum_of_classEquiv reindex the complete class-preserving round fibre; opposite equal terms cancel in characteristic two. equatorWeightedDiscCount_eq_zero_of_sq is the explicit q,z formula. V4 normalization cards are not constructed here."
+      }
+    },
+    {
+      "id": "torus-potential--weighted-formula",
+      "set": {
+        "statement": "For the fixed product-round torus and a supplied character, the complete actual disc potential is the sum of that same character on the coordinate-hemisphere classes.",
+        "needs": [
+          "round-disc-counts--torus-evaluation"
+        ],
+        "files": [
+          "JainFirst/Floer/V4/Cards/PotentialCounts.lean",
+          "JainFirst/Floer/V4/Cards/PotentialTorusModuli.lean"
+        ],
+        "assumptions": "Use the class-preserving equivalence of the complete actual product-round fibre and the same field-valued relative character. No coefficient-normalization card or completed-field lift is constructed by this reindexing identity.",
+        "evidence": "discPotential_eq_sum_of_classEquiv and sum_maslovTwoEvaluationFiber_eq_sum, applied to torusProductEvaluationEquiv with torusProductEvaluationEquiv_class."
+      }
+    },
+    {
+      "id": "edge-disc-character",
+      "set": {
+        "needs": [
+          "weights",
+          "integral-stage-degrees"
+        ]
+      }
+    },
+    {
+      "id": "torus-character",
+      "set": {
+        "title": "Lift the native equator character",
+        "statement": "The actual native three-factor equator character lifts the common trine/torus sphere background over the original coefficient field.",
+        "needs": [
+          "diagonal-relative-degree",
+          "doubled-trine-character"
+        ],
+        "files": [
+          "JainFirst/Pairwise/NativeTorusPoleDegrees.lean",
+          "JainFirst/Pairwise/NativeCoefficientAssembly.lean"
+        ],
+        "assumptions": "K is the original coefficient field and λ is the same three-component unit vector; sphere restriction is λᵢ² in factor i.",
+        "evidence": "nativeTorusCharacter, nativeTorusCharacter_absolute, nativeCharacters_agree_absolute, nativeBranes true and nativeBranes_evaluate. The lift uses relative H₁ vanishing and needs no algebraic closure."
+      }
+    },
+    {
+      "id": "hemisphere-weights",
+      "set": {
+        "title": "Evaluate the scalar hemisphere weights",
+        "statement": "For unit background values qᵢ and unit boundary holonomies zᵢ, the two coordinate-hemisphere weight expressions are zᵢ and qᵢ/zᵢ.",
+        "needs": [],
+        "assumptions": "q and z lie in the units of the original coefficient field. Identifying these expressions with a chosen native relative character is a separate calibration action.",
+        "evidence": "equatorHemisphereHolonomy and equatorHemisphereWeight explicitly omit IsAlgClosed; the stronger polygon-evaluation theorem has that extra hypothesis and is not used as an original-field construction."
+      }
+    },
+    {
+      "id": "torus-hemisphere-basis",
+      "set": {
+        "files": [
+          "JainFirst/EquatorTorusHomology.lean",
+          "JainFirst/EquatorTorusMaslovGenerators.lean"
+        ],
+        "evidence": "equatorTorusHemisphereBasis and equatorTorusHemisphereBasis_apply; equatorTorusRelativeHom_ext is its direct use on integral relative pairings."
+      }
+    },
+    {
+      "id": "reference-gauge",
+      "set": {
+        "statement": "For the local native trine/torus labels, characters agreeing on closed labelled classes differ by one fixed unit on each fixed complete end-chain fibre.",
+        "assumptions": "Original coefficient field; the same local native labels, full ordered endpoint chain and disc-character restrictions; equality is of ratios, not raw open-class evaluations."
+      }
+    },
+    {
+      "id": "reference-gauge--coefficient-naturality",
+      "set": {
+        "statement": "Specializing the one fixed local native trine/torus integer degree vector commutes with the coefficient-field map on every open labelled class.",
+        "assumptions": "Fields K,L, one ring homomorphism K→L, the same nativePolygonDegrees and the same open class; no independently chosen character or completed-field extension is introduced."
+      }
+    }
+  ],
+  "addNodes": [
+    {
+      "id": "capped-weights--proper-stage-disc-profile",
+      "title": "Select the proper-stage first-disc profile",
+      "statement": "At each required proper-stage first-disc face, select one subsequence and one actual boundary disc with locally uniform rescaled convergence, convergent centres and positive scales tending to zero.",
+      "status": "open",
+      "needs": [
+        "ordinary-index-two-bubble-control"
+      ],
+      "files": [
+        "JainFirst/Floer/NativeStripBoundaryDiscMainComponent.lean",
+        "JainFirst/Floer/NativeStripUpperDiscMainComponent.lean"
+      ],
+      "assumptions": "Retain the original P(s), complete ordered end chords, source sequence u, side b and the exact selected σ,d,s,a,s₀ for every subsequent body/node/neck statement.",
+      "evidence": "Open construction of the hConv, hs, ha and ha₀ premises of the lower/upper class-conservation implications; the prescribed-height S first-disc witness does not construct these P witnesses.",
+      "legacyId": "capped-weights",
+      "group": "Disc weights",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "capped-weights--proper-stage-body",
+      "title": "Recover the proper-stage retained body",
+      "statement": "For that same proper-stage first-disc selection, construct an actual retained strip v with the original full ends and uniform convergence of u∘σ on every punctured compact square, including both tails.",
+      "status": "open",
+      "needs": [
+        "capped-weights--proper-stage-disc-profile"
+      ],
+      "files": [
+        "JainFirst/Floer/NativeStripBoundaryDiscMainComponent.lean",
+        "JainFirst/Floer/NativeStripUpperDiscMainComponent.lean"
+      ],
+      "assumptions": "Use the exact original P(s), σ,d,s,a,s₀ and side b; for every ρ>0 and η>0, eventually dist(u(σn).map z,v.map z)<η whenever dist(z,(stripParameter s₀,b))≥ρ.",
+      "evidence": "Open hAway premise in eventually_actualStrip_lowerDisc_class_eq_main_add_disc and the upper analogue. Compact-window convergence alone is insufficient.",
+      "legacyId": "capped-weights",
+      "group": "Disc weights",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "capped-weights--continuation-disc-profile",
+      "title": "Select the continuation first-disc profile",
+      "statement": "For each required continuation first-disc face, choose a single rescaled boundary disc and subsequence with locally uniform convergence for the actual varying continuation maps.",
+      "status": "open",
+      "needs": [
+        "continuation-regularity"
+      ],
+      "files": [
+        "JainFirst/Floer/NativeStripBoundaryDiscMainComponent.lean",
+        "JainFirst/Floer/NativeStripUpperDiscMainComponent.lean"
+      ],
+      "assumptions": "Retain the exact moving continuation data, source sequence, side, subsequence, positive shrinking scales and limiting centre; the disc solves the limiting boundary complex structure.",
+      "evidence": "Open moving-data counterpart of the fixed-P hConv/scale premises; continuation regularity does not itself give compactness or select a disc.",
+      "legacyId": "capped-weights",
+      "group": "Disc weights",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "capped-weights--continuation-body",
+      "title": "Recover the continuation retained body",
+      "statement": "For the same continuation first-disc selection, construct the retained main map with the original limiting full ends and uniform convergence on every punctured compact square, including both tails.",
+      "status": "open",
+      "needs": [
+        "capped-weights--continuation-disc-profile"
+      ],
+      "files": [
+        "JainFirst/Floer/NativeStripBoundaryDiscMainComponent.lean",
+        "JainFirst/Floer/NativeStripUpperDiscMainComponent.lean"
+      ],
+      "assumptions": "Use the same moving data, subsequence, disc, side, centre and scales as the continuation-profile input.",
+      "evidence": "Open actual continuation analogue of hAway; a compact-window or fixed-P theorem does not prove it.",
+      "legacyId": "capped-weights",
+      "group": "Disc weights",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "capped-weights--continuation-node",
+      "title": "Attach the continuation first-disc node",
+      "statement": "For the same continuation disc and retained main map, prove equality of their actual attaching boundary values.",
+      "status": "open",
+      "needs": [
+        "capped-weights--continuation-disc-profile",
+        "capped-weights--continuation-body"
+      ],
+      "files": [
+        "JainFirst/Floer/NativeStripBoundaryDiscMainComponent.lean",
+        "JainFirst/Floer/NativeStripUpperDiscMainComponent.lean"
+      ],
+      "assumptions": "Same selected continuation profile/body witnesses and actual boundary point.",
+      "evidence": "Open moving-data hNode attachment, distinct from body convergence and neck confinement.",
+      "legacyId": "capped-weights",
+      "group": "Disc weights",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "capped-weights--continuation-neck",
+      "title": "Control the continuation first-disc neck",
+      "statement": "For the same continuation first-disc selection, confine the original maps on the shrinking rectangular exterior uniformly near the attached disc value.",
+      "status": "open",
+      "needs": [
+        "capped-weights--continuation-node"
+      ],
+      "files": [
+        "JainFirst/Floer/NativeStripBoundaryDiscMainComponent.lean",
+        "JainFirst/Floer/NativeStripUpperDiscMainComponent.lean"
+      ],
+      "assumptions": "Same moving family, source sequence, subsequence, disc, retained main map, centre and scales as profile/body/node inputs; retain the lower/upper exterior quantifiers of hNeck.",
+      "evidence": "Open moving-data neck confinement. The fixed-P implication is supporting evidence, not this construction.",
+      "legacyId": "capped-weights",
+      "group": "Disc weights",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "capped-weights--continuation-broken-class",
+      "title": "Add the continuation broken classes",
+      "statement": "At every required broken continuation face, prove that the original labelled class is the sum of the actual limiting component classes.",
+      "status": "open",
+      "needs": [
+        "continuation-regularity",
+        "signed-classes"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeGraphFiniteSelectedBreakWeights.lean",
+        "JainFirst/Floer/StripQuotientClass.lean"
+      ],
+      "assumptions": "Retain the same original continuation family, actual compactified face, full matched intermediate chord, ordered end chords and coefficient labels on all components.",
+      "evidence": "Open actual continuation class attachment. The supplied fixed-stage selected-profile theorem and translation invariance do not construct this moving-data equality.",
+      "legacyId": "capped-weights",
+      "group": "Disc weights",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "native-hemisphere-weight-calibration",
+      "title": "Calibrate the native hemisphere coefficients",
+      "statement": "For every required round native torus factor, identify its actual relative-character value on each coordinate hemisphere with the prescribed inverse circulation unit.",
+      "status": "open",
+      "needs": [
+        "torus-character",
+        "integral-stage-degrees",
+        "labelled-evaluation",
+        "hemisphere-weights",
+        "weights"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTorusPoleDegrees.lean",
+        "JainFirst/Pairwise/NativeGraphDegrees.lean",
+        "JainFirst/Pairwise/NativeGraphBackground.lean",
+        "JainFirst/EquatorTorusHomology.lean"
+      ],
+      "assumptions": "Use the same original coefficient field, circulation f, incidence enumeration and inverse-degree sign convention as the selected local S or graph P(s); identify the actual inserted hemisphere classes under the exact factor maps. Same native lift and both opposite hemispheres throughout.",
+      "evidence": "Open explicit calibration on the original native/graph relative classes. Native degree definitions, hemisphere basis and the generic q,z formulas are supporting ingredients; the V4 supplied normalization cards and algebraically-closed equator lift do not provide this original-field attachment.",
+      "legacyId": "hemisphere-weights",
+      "group": "Disc weights",
+      "paper": "s4",
+      "paperLabel": "§4"
+    }
+  ],
+  "removeIds": [],
+  "dependencyRewrites": [
+    {
+      "id": "pair-square--same-family-potential-cancellation",
+      "addNeeds": [
+        "edge-curvature"
+      ],
+      "removeNeeds": []
+    },
+    {
+      "id": "pair-square--same-family-potential-cancellation",
+      "addNeeds": [
+        "native-hemisphere-weight-calibration"
+      ],
+      "removeNeeds": []
+    },
+    {
+      "id": "pair-square--local-height-zero",
+      "addNeeds": [
+        "native-hemisphere-weight-calibration"
+      ],
+      "removeNeeds": []
+    }
+  ],
+  "archivePolicy": "Preserve original node records/evidence in audit history; no Lean formalization is removed. New actions are mathematical prerequisites, not verification chores."
+}

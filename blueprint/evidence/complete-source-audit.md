@@ -1,0 +1,46 @@
+# Complete blueprint source audit — 4 December 2026
+
+All **536 previously active actions** were reviewed against their source declarations, material hypotheses, incoming dependencies, direct consumers, status, selected witnesses and necessity in the chosen full proof. The actual [blueprint](../index.html) has been rebuilt with **557 actions and 1165 arrows**.
+
+The earlier audit missed the cancellation node's own missing square-zero dependency. Seeing that hypothesis at a downstream consumer was insufficient. This audit checked each action's contract and its application separately.
+
+## Git pull and merge
+
+Before integrating the complete audit, `main` was pulled from `9f35fdea6ef7e974363254c7725a1463474dabf0` to `65f9f0496b7ee9ac323a16ed16efb138590cfbd7`. The first pull refused overlapping local README changes. Those two files were backed up and stashed, the pull fast-forwarded, and the local changes were reapplied. The blueprint README conflict was resolved by retaining both the incoming compact-window result and the local repairs. No merge conflicts remain; the backup stash is retained.
+
+## Coverage and evidence
+
+| Source-review partition | Original actions |
+| --- | ---: |
+| Foundations | 57 |
+| Compactness and gluing | 56 |
+| Ordinary strips, first partition | 66 |
+| Ordinary strips, second partition | 66 |
+| Discs and coefficients | 52 |
+| Vertex and endpoint | 77 |
+| Edge replacement, first partition | 81 |
+| Edge replacement, second partition | 81 |
+| **Total, with no gaps or duplicate assignments** | **536** |
+
+The [machine-readable audit](complete-source-audit.json) contains all 536 original review entries, 757 original source checks, final dispositions, and a source-bound contract for every final active action. It pins 569 cited or checked files. The [partition reviews and independent referees](complete-source-audit/) retain the full findings, proposed fixes and rejected proposals. All 500 initially cited source files remained unchanged during the audit.
+
+The final graph has **386 Formalized, 167 Open and 4 Conditional** actions. It adds 34 necessary actions, preserves 13 superseded or unnecessary original actions outside the active proof, and revises 280 retained original records, including citation and evidence clarification. These counts measure the graph's organization, not mathematical progress. All original Lean formalizations remain in place. The [pre-audit snapshot](../atomic/history/complete-source-audit-before/snapshot.json) preserves the original graph and supporting records.
+
+## Repairs
+
+- **Conditional premises:** the finite vertex cancellation has a direct square-zero input for its identical datum, full matrix and coefficients. Every Conditional node identifies its unfinished premises explicitly. The ordinary-stage inverse and shift remain Open selected-data applications, with their actual weight, section, Fredholm, end-jet, translation and lift prerequisites.
+- **Exact source scope:** corrected the weighted-value reader citation, generic versus trine Sobolev/section scopes, existential chart statements, critical-neck derivative source, lower-Clifford slice/index evidence, finite-profile weights and continuation energy hypotheses. A generic theorem with supplied hypotheses does not close an application to an independently selected family.
+- **Selected witnesses:** kept the same P, weight and physical section through its analysis; the same normalized representatives, subsequence, disc, body and scales through proper-stage class conservation; and the same K and relative homotopy selection through continuation analysis. The common spectral weight for the already retained reference family remains Open because the cited existential theorem reselects its height.
+- **Missing necessary applications:** exposed proper-stage physical-equation recovery, disc residual estimates, remaining marked-disc index/surjectivity clauses, native hemisphere calibration, the local-S marked torus fibre transport, whole continuation analysis and compactifications, and fixed-cylinder rigid cross-block quotient finiteness. Their status is Open.
+- **Imported local-S jets:** recorded the pulled compact-window theorem as a separate Formalized implication for supplied exact native recoveries. Actual P jets, native recovery existence, coherent collars and the full convergence relation remain separate obligations.
+- **Pruning:** removed the redundant principal and stationary branches, unused semilinear gauge branches, local lifted-collar task, exterior-contractibility task, duplicate continuation finiteness, aggregate weight task and unused scalar/edge-character route. The chosen low-dimensional continuation route excludes bubbles, so continuation-disc weight constructions are unnecessary. Identical original collar frames give identity norm comparison with constant one; two proposed frame-comparison chores were rejected.
+
+## Validation
+
+The actual builder passed preservation, full-proof reachability, acyclicity, mathematical-reference, source-path, source-audit and locked-layout checks. Published HTML contracts exactly match the reviewed records, and the SVG contains every one of the 1165 expected arrows. JavaScript syntax passed for the current, archived and bundled pages. The main header retains only the title, legend and zoom/fit controls.
+
+Regression checks reject a missing square-zero arrow, a switched selected translation witness, an unreviewed statement, a Formalized node with unfinished inputs, an omitted source fingerprint, a changed source fingerprint and a missing action review. The builder now requires every active citation and checked source to be fingerprinted.
+
+This is a complete **source, hypothesis and dependency audit of the active blueprint**, followed by repair review and build validation. It is not a new whole-project Lean compilation or axiom audit. Existing verification evidence retains its recorded scope; the imported compact-window contribution has aggregate producer provenance. Browser rendering was unavailable under the local-file access policy, so no browser visual-inspection result is claimed.
+
+The publication check replaced local-only draft references with exact-byte evidence snapshots. Their original paths and hashes remain in `sourceRelocations`; all affected applications remain Open. Historical obligation records are explicitly distinguished from mathematical source evidence.

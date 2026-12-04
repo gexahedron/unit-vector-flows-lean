@@ -93,9 +93,7 @@
       "id": "pair-supports",
       "title": "Identify the torus stage",
       "group": "Graph and coefficients",
-      "needs": [
-        "torus-brane"
-      ]
+      "needs": []
     },
     {
       "id": "connected-stage-labels",
@@ -110,9 +108,7 @@
       "id": "connected-stage-labels--stage-connected",
       "title": "Connect every intermediate support",
       "group": "Graph and coefficients",
-      "needs": [
-        "pair-supports"
-      ]
+      "needs": []
     },
     {
       "id": "connected-stage-labels--ambient-h1",
@@ -161,7 +157,8 @@
       "title": "Choose the selected common weight",
       "group": "Domains and selected data",
       "needs": [
-        "pairs"
+        "pairs",
+        "finite-generators"
       ]
     },
     {
@@ -183,7 +180,6 @@
       "title": "Select regularity for every nonstationary strip",
       "group": "Weighted strip analysis",
       "needs": [
-        "strip-chart-coverage",
         "strip-fredholm",
         "decay",
         "generic-strip-data--frozen-family",
@@ -217,7 +213,7 @@
     },
     {
       "id": "strip-chart-coverage--continuous-reader",
-      "title": "Construct the continuous weighted reader",
+      "title": "Read trine coordinate values continuously",
       "group": "Weighted strip analysis",
       "needs": [
         "carriers"
@@ -228,8 +224,8 @@
       "title": "Recover states from native map closeness",
       "group": "Weighted strip analysis",
       "needs": [
-        "strip-zero-recovery",
-        "height-mixed-decay"
+        "height-mixed-decay",
+        "carriers"
       ]
     },
     {
@@ -237,8 +233,8 @@
       "title": "Control every state neighborhood",
       "group": "Weighted strip analysis",
       "needs": [
-        "strip-fredholm",
-        "strip-chart-coverage--continuous-reader"
+        "strip-chart-coverage--continuous-reader",
+        "height-orientation-grading--fredholm"
       ]
     },
     {
@@ -352,7 +348,7 @@
       "title": "Identify the original state derivative",
       "group": "Weighted strip analysis",
       "needs": [
-        "spatial-sections"
+        "carriers"
       ]
     },
     {
@@ -410,7 +406,8 @@
         "spatial-sections--state-derivative",
         "compact-multipliers",
         "pairs",
-        "common-weight"
+        "generic-strip-data--frozen-family",
+        "generic-strip-data--same-hamiltonian"
       ]
     },
     {
@@ -419,16 +416,6 @@
       "group": "Weighted strip analysis",
       "needs": [
         "carriers"
-      ]
-    },
-    {
-      "id": "stationary-regularity",
-      "title": "Prove stationary surjectivity",
-      "group": "Weighted strip analysis",
-      "needs": [
-        "carriers",
-        "pairs",
-        "decay"
       ]
     },
     {
@@ -475,10 +462,12 @@
     },
     {
       "id": "small-energy",
-      "title": "Bound all selected strip derivatives",
+      "title": "Bound selected-stage strip derivatives",
       "group": "Stable extraction",
       "needs": [
-        "strip-small-energy"
+        "strip-small-energy",
+        "ordinary-stage-data",
+        "equation-convergence--physical-data"
       ]
     },
     {
@@ -488,22 +477,10 @@
       "needs": []
     },
     {
-      "id": "principal-level",
-      "title": "Extract one physical principal level",
-      "group": "Stable extraction",
-      "needs": [
-        "height-mixed-decay",
-        "small-energy"
-      ]
-    },
-    {
       "id": "no-neck",
       "title": "Remove moving-strip neck energy",
       "group": "Stable extraction",
-      "needs": [
-        "height-mixed-decay",
-        "small-energy"
-      ]
+      "needs": []
     },
     {
       "id": "no-neck--half-annulus-control",
@@ -522,10 +499,10 @@
     },
     {
       "id": "no-neck--critical-boundary-control",
-      "title": "Bound critical neck boundary derivatives",
+      "title": "Bound scaled critical-neck derivatives",
       "group": "Stable extraction",
       "needs": [
-        "ordinary-index-two-bubble-control--critical-disc-witness--map-convergence"
+        "no-neck--critical-exterior-mass"
       ]
     },
     {
@@ -533,8 +510,7 @@
       "title": "Control critical radial shells",
       "group": "Stable extraction",
       "needs": [
-        "ordinary-index-two-bubble-control--critical-disc-witness--shrinking-footprint",
-        "ordinary-index-two-bubble-control--critical-disc-witness--full-footprint-mass"
+        "no-neck--critical-boundary-control"
       ]
     },
     {
@@ -544,7 +520,6 @@
       "needs": [
         "no-neck--half-annulus-control",
         "no-neck--critical-exterior-mass",
-        "no-neck--critical-boundary-control",
         "no-neck--critical-shell-control"
       ]
     },
@@ -561,7 +536,8 @@
       "title": "Match the critical disc attaching value",
       "group": "Stable extraction",
       "needs": [
-        "no-neck--critical-radial-neck"
+        "no-neck--critical-radial-neck",
+        "ordinary-index-two-bubble-control--critical-disc-witness--map-convergence"
       ]
     },
     {
@@ -571,7 +547,8 @@
       "needs": [
         "no-neck--critical-radial-neck",
         "ordinary-index-two-bubble-control--critical-disc-witness--centre-limit",
-        "ordinary-index-two-bubble-control--critical-disc-witness--shrinking-footprint"
+        "ordinary-index-two-bubble-control--critical-disc-witness--shrinking-footprint",
+        "no-neck--critical-marked-node"
       ]
     },
     {
@@ -579,7 +556,6 @@
       "title": "Order required ordinary principal levels",
       "group": "Stable extraction",
       "needs": [
-        "principal-level",
         "degree-energy-bound",
         "equation-convergence"
       ]
@@ -588,9 +564,7 @@
       "id": "ordered-levels--selected-family",
       "title": "Extract a nonempty selected profile family",
       "group": "Stable extraction",
-      "needs": [
-        "principal-level"
-      ]
+      "needs": []
     },
     {
       "id": "ordered-levels--chord-matching",
@@ -615,7 +589,6 @@
       "title": "Converge required physical perturbation data",
       "group": "Stable extraction",
       "needs": [
-        "small-energy",
         "ordinary-stage-data"
       ]
     },
@@ -654,7 +627,9 @@
       "group": "Stable extraction",
       "needs": [
         "no-neck--critical-marked-node",
-        "no-neck--critical-rectangle"
+        "no-neck--critical-rectangle",
+        "ordinary-index-two-bubble-control--critical-disc-witness--full-footprint-mass",
+        "ordinary-index-two-bubble-control--critical-disc-witness--map-convergence"
       ]
     },
     {
@@ -679,17 +654,13 @@
       "id": "interior-small-energy",
       "title": "Bound the interior derivative",
       "group": "Stable extraction",
-      "needs": [
-        "carriers"
-      ]
+      "needs": []
     },
     {
       "id": "boundary-small-energy",
       "title": "Bound the boundary derivative",
       "group": "Stable extraction",
-      "needs": [
-        "carriers"
-      ]
+      "needs": []
     },
     {
       "id": "strip-small-energy",
@@ -705,8 +676,7 @@
       "title": "Construct the physical strip preglue",
       "group": "Nonlinear gluing",
       "needs": [
-        "decay",
-        "unary-ends"
+        "height-mixed-decay"
       ]
     },
     {
@@ -749,7 +719,8 @@
       "needs": [
         "face-pregluing",
         "uniform-right-inverse",
-        "nonlinear-estimates"
+        "nonlinear-estimates",
+        "face-pregluing--disc-residual"
       ]
     },
     {
@@ -786,8 +757,7 @@
       "title": "Bound minimal-disc nonlinear remainders",
       "group": "Nonlinear gluing",
       "needs": [
-        "face-pregluing",
-        "preglue-error"
+        "face-pregluing"
       ]
     },
     {
@@ -854,7 +824,8 @@
         "glued-solution",
         "strip-gluing--native-finite-energy",
         "strip-gluing--stage-smooth-recovery",
-        "strip-gluing--stage-finite-energy"
+        "strip-gluing--stage-finite-energy",
+        "strip-gluing--stage-physical-equation"
       ]
     },
     {
@@ -885,16 +856,6 @@
       ]
     },
     {
-      "id": "gluing-convergence--physical-jets",
-      "title": "Converge glued physical derivatives",
-      "group": "Nonlinear gluing",
-      "needs": [
-        "glued-solution",
-        "gluing-convergence--closed-window-c0",
-        "strip-gluing--stage-smooth-recovery"
-      ]
-    },
-    {
       "id": "gluing-convergence--trine-exact-recovery-energy-addition",
       "title": "Add energies of exact local-S recoveries",
       "group": "Nonlinear gluing",
@@ -910,7 +871,8 @@
       "needs": [
         "strip-gluing--stage-smooth-recovery",
         "strip-gluing--stage-finite-energy",
-        "strip-gluing--stage-class-addition"
+        "strip-gluing--stage-class-addition",
+        "strip-gluing--stage-physical-equation"
       ]
     },
     {
@@ -932,7 +894,6 @@
         "gluing-smoothness--trine-spliced-source-identifications",
         "gluing-smoothness--proper-stage-spliced-source-identifications",
         "nonlinear-estimates--corrected-right-inverse",
-        "gluing-convergence--physical-jets",
         "gluing-convergence--trine-exact-recovery-energy-addition",
         "gluing-convergence--proper-stage-total-energy",
         "gluing-convergence--closed-window-c0",
@@ -943,7 +904,10 @@
         "strip-gluing--native-finite-energy",
         "strip-gluing--stage-smooth-recovery",
         "strip-gluing--stage-finite-energy",
-        "mixed-regularity--native-quotient-coverage"
+        "mixed-regularity--native-quotient-coverage",
+        "gluing-convergence--trine-exact-recovery-jets",
+        "gluing-convergence--proper-stage-physical-jets",
+        "strip-gluing--stage-physical-equation"
       ]
     },
     {
@@ -1000,7 +964,8 @@
         "mixed-index",
         "disc-index",
         "trace-maslov",
-        "local-index-gluing--proper-stage"
+        "local-index-gluing--proper-stage",
+        "mixed-regularity"
       ]
     },
     {
@@ -1070,21 +1035,23 @@
     },
     {
       "id": "local-index-gluing--disc-face-index",
-      "title": "Compute the marked strip-disc gluing index",
+      "title": "Compute the minimal-disc smoothing index",
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "disc-index",
-        "strip-fredholm"
+        "strip-fredholm",
+        "round-minimal-disc-charts"
       ]
     },
     {
       "id": "local-index-gluing--proper-stage",
-      "title": "Attach proper-stage component indices",
+      "title": "Attach proper-stage relative indices",
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "mixed-index",
         "disc-index",
-        "strip-fredholm"
+        "strip-fredholm",
+        "mixed-regularity--selected-fredholm"
       ]
     },
     {
@@ -1122,7 +1089,7 @@
       "title": "Realize the proper-stage section",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "spatial-sections"
+        "spatial-sections--state-derivative"
       ]
     },
     {
@@ -1142,27 +1109,23 @@
     },
     {
       "id": "strip-area-limit",
-      "title": "Take the improper strip-area limit",
+      "title": "Take the full-width strip-area limit",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "signed-classes"
+        "full-window-area"
       ]
     },
     {
       "id": "full-window-area",
       "title": "Integrate a full-width strip window",
       "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "strip-area-limit"
-      ]
+      "needs": []
     },
     {
       "id": "bounded-energy-cuts--slice-integrability",
       "title": "Integrate longitudinal slice energy",
       "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "strip-area-limit"
-      ]
+      "needs": []
     },
     {
       "id": "bounded-energy-cuts",
@@ -1246,7 +1209,7 @@
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "native-capped-windows",
-        "full-window-area"
+        "strip-area-limit"
       ]
     },
     {
@@ -1257,7 +1220,6 @@
         "round-height-data",
         "height-chords",
         "native-klein-freeness",
-        "generic-strip-data",
         "height-stationary-regularity"
       ]
     },
@@ -1361,7 +1323,9 @@
         "strip-compactness",
         "collar-coverage--broken-collar",
         "collar-coverage--disc-collar",
-        "collar-coverage--disc-coverage"
+        "collar-coverage--disc-coverage",
+        "collar-coverage--parameter-full-convergence",
+        "collar-coverage--sobolev-frame-realizations"
       ]
     },
     {
@@ -1397,15 +1361,12 @@
     },
     {
       "id": "pair-square--boundary-weight-identity",
-      "title": "Prove the full boundary weight identity",
+      "title": "Identify broken-strip boundary weights",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "capped-weights",
         "strip-gluing--trine-native-weight-product",
-        "round-minimal-disc-charts",
-        "ordinary-stage-data--round-boundary-data",
-        "ordinary-stage-data--transported-boundary-data",
-        "strip-gluing--stage-class-addition"
+        "strip-gluing--stage-class-addition",
+        "capped-weights--finite-profile-weights"
       ]
     },
     {
@@ -1413,14 +1374,14 @@
       "title": "Prove the curved boundary identity",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "capped-weights",
         "strip-gluing",
         "strip-compactness",
         "mixed-regularity",
         "round-minimal-disc-charts",
         "canonical-stage-count",
         "ordinary-low-dimensional-compactification--boundary-parity",
-        "pair-square--boundary-weight-identity"
+        "pair-square--boundary-weight-identity",
+        "pair-square--disc-boundary-weight"
       ]
     },
     {
@@ -1432,9 +1393,10 @@
         "ordinary-stage-data--transported-boundary-data",
         "trine-potential",
         "torus-potential",
-        "edge-disc-character",
         "weights--characteristic-two",
-        "weights--cubic-sum"
+        "weights--cubic-sum",
+        "edge-curvature",
+        "native-hemisphere-weight-calibration"
       ]
     },
     {
@@ -1444,9 +1406,8 @@
       "needs": [
         "ordinary-stage-data",
         "generic-strip-data",
-        "mixed-index--fredholm-derivative",
-        "mixed-regularity--admissible-perturbation-region",
-        "mixed-regularity--common-local-regular-parameters"
+        "mixed-regularity--selected-fredholm",
+        "mixed-regularity--admissible-perturbation-region"
       ]
     },
     {
@@ -1457,15 +1418,9 @@
         "mixed-regularity",
         "mixed-regularity--arbitrary-zero-recovery",
         "mixed-regularity--recovered-zero-energy",
-        "mixed-regularity--represented-quotient-homeomorph",
+        "mixed-regularity--selected-represented-quotient",
         "mixed-regularity--smooth-completed-translation"
       ]
-    },
-    {
-      "id": "mixed-regularity--transition-region-visit",
-      "title": "Find an actual transition visit",
-      "group": "Ordinary strips and minimal discs",
-      "needs": []
     },
     {
       "id": "mixed-regularity--supported-compatible-variation",
@@ -1474,56 +1429,97 @@
       "needs": []
     },
     {
-      "id": "mixed-regularity--finite-joint-family",
-      "title": "Construct one finite joint family",
-      "group": "Ordinary strips and minimal discs",
-      "needs": []
-    },
-    {
-      "id": "mixed-regularity--finite-joint-onto",
-      "title": "Prove the finite joint derivative onto",
+      "id": "mixed-regularity--selected-weight",
+      "title": "Choose the selected-stage analysis weight",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "mixed-regularity--finite-joint-family",
-        "mixed-regularity--transition-region-visit"
+        "ordinary-stage-data",
+        "ordinary-stage-data--chord-finiteness",
+        "common-weight"
       ]
     },
     {
-      "id": "mixed-regularity--joint-zero-kernel-chart",
-      "title": "Chart the augmented completed zeros",
+      "id": "mixed-regularity--selected-physical-section",
+      "title": "Realize each selected-stage physical section",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "mixed-regularity--finite-joint-onto"
+        "ordinary-stage-data",
+        "mixed-regularity--selected-weight",
+        "mixed-index--physical-section"
       ]
     },
     {
-      "id": "mixed-regularity--common-local-regular-parameters",
-      "title": "Select common local regular parameters",
+      "id": "mixed-regularity--selected-fredholm",
+      "title": "Prove the selected section Fredholm",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "mixed-regularity--finite-joint-family",
-        "mixed-regularity--joint-zero-kernel-chart"
+        "mixed-regularity--selected-physical-section",
+        "mixed-index--fredholm-derivative"
       ]
     },
     {
-      "id": "mixed-regularity--actual-weighted-inverse",
-      "title": "Recover nearby actual strips continuously",
-      "group": "Ordinary strips and minimal discs",
-      "needs": []
-    },
-    {
-      "id": "mixed-regularity--represented-quotient-homeomorph",
-      "title": "Chart the represented quotient topologically",
+      "id": "mixed-regularity--selected-end-jets",
+      "title": "Control the selected full chord-end jets",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "mixed-regularity--actual-weighted-inverse"
+        "ordinary-stage-data",
+        "mixed-regularity--selected-weight",
+        "decay"
       ]
     },
     {
-      "id": "mixed-regularity--differentiate-actual-shift",
-      "title": "Differentiate the actual weighted shift",
+      "id": "mixed-regularity--represented-translation-jet",
+      "title": "Represent the actual translation vector",
       "group": "Ordinary strips and minimal discs",
-      "needs": []
+      "needs": [
+        "mixed-regularity--selected-physical-section",
+        "mixed-regularity--selected-end-jets"
+      ]
+    },
+    {
+      "id": "mixed-regularity--actual-shift-lift",
+      "title": "Lift the actual selected-stage shifts",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "mixed-regularity--selected-actual-weighted-inverse"
+      ]
+    },
+    {
+      "id": "mixed-regularity--selected-actual-weighted-inverse",
+      "title": "Recover nearby selected-stage strips continuously",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "mixed-regularity--selected-physical-section",
+        "mixed-regularity--selected-fredholm",
+        "mixed-regularity--selected-end-jets"
+      ]
+    },
+    {
+      "id": "mixed-regularity--selected-shift-derivative",
+      "title": "Differentiate the selected weighted shift",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "mixed-regularity--actual-shift-lift",
+        "mixed-regularity--represented-translation-jet",
+        "mixed-regularity--selected-end-jets"
+      ]
+    },
+    {
+      "id": "mixed-regularity--selected-represented-quotient",
+      "title": "Chart the selected represented quotient",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "mixed-regularity--selected-actual-weighted-inverse",
+        "mixed-regularity--translation-jet-nonzero"
+      ]
+    },
+    {
+      "id": "mixed-regularity--translation-jet-nonzero",
+      "title": "Prove the retained translation vector nonzero",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "mixed-regularity--represented-translation-jet"
+      ]
     },
     {
       "id": "mixed-regularity--admissible-perturbation-region",
@@ -1531,8 +1527,7 @@
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "ordinary-stage-data",
-        "mixed-regularity--supported-compatible-variation",
-        "mixed-regularity--transition-region-visit"
+        "mixed-regularity--supported-compatible-variation"
       ]
     },
     {
@@ -1540,7 +1535,8 @@
       "title": "Recover arbitrary proper-stage zeros",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "strip-zero-recovery"
+        "strip-zero-recovery",
+        "mixed-regularity--selected-physical-section"
       ]
     },
     {
@@ -1553,11 +1549,13 @@
     },
     {
       "id": "mixed-regularity--smooth-completed-translation",
-      "title": "Smooth the completed translation action",
+      "title": "Smooth the local selected-stage translation",
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "mixed-regularity--arbitrary-zero-recovery",
-        "mixed-regularity--differentiate-actual-shift"
+        "mixed-regularity--selected-shift-derivative",
+        "mixed-regularity--recovered-zero-energy",
+        "mixed-regularity"
       ]
     },
     {
@@ -1565,9 +1563,10 @@
       "title": "Select regular continuation data",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "mixed-regularity",
-        "strip-fredholm",
-        "spatial-sections"
+        "continuation-data",
+        "continuation-analysis--native-local-zeros",
+        "continuation-analysis--fredholm",
+        "continuation-analysis--universal-onto"
       ]
     },
     {
@@ -1576,7 +1575,11 @@
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "continuation-maps--finite-counts",
-        "capped-weights"
+        "ordinary-stage-data--chord-finiteness",
+        "cylindrical-test-curves--whole-cylindrical-chords-finite",
+        "transverse-test-image--continuation-weight",
+        "trace-character",
+        "lower-cylinder-weight"
       ]
     },
     {
@@ -1585,7 +1588,8 @@
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "continuation-regularity",
-        "degree-energy-bound",
+        "continuation-analysis--fredholm",
+        "cylindrical-comparison--actual-index-attachment",
         "cylindrical-continuation-energy"
       ]
     },
@@ -1594,8 +1598,8 @@
       "title": "Make continuation counts finite",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "continuation-maps--fixed-index-energy",
-        "ordinary-low-dimensional-compactification",
+        "continuation-maps--zero-dimensional-compactness",
+        "continuation-analysis--native-local-zeros",
         "continuation-regularity"
       ]
     },
@@ -1664,7 +1668,10 @@
         "round-minimal-disc-charts--remaining-sliced-operators",
         "round-minimal-disc-charts--remaining-evaluation-rank",
         "round-minimal-disc-charts--required-graph-regroupings",
-        "round-minimal-disc-charts--remaining-product-transports"
+        "round-minimal-disc-charts--remaining-product-transports",
+        "round-minimal-disc-charts--remaining-full-index",
+        "round-minimal-disc-charts--remaining-sliced-index",
+        "round-minimal-disc-charts--remaining-slice-onto"
       ]
     },
     {
@@ -1877,7 +1884,8 @@
       "title": "Prove the remaining sliced operators Fredholm",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "round-minimal-disc-charts--remaining-full-operators"
+        "round-minimal-disc-charts--remaining-full-operators",
+        "round-minimal-disc-charts--remaining-marked-quotients"
       ]
     },
     {
@@ -1903,7 +1911,8 @@
       "needs": [
         "round-minimal-disc-charts--remaining-marked-quotients",
         "round-minimal-disc-charts--marked-quotient-transport",
-        "round-minimal-disc-charts--pushed-round-structure"
+        "round-minimal-disc-charts--pushed-round-structure",
+        "ordinary-stage-data--transported-boundary-data"
       ]
     },
     {
@@ -1960,7 +1969,9 @@
         "degree-energy-bound--proper-stage-physical-energy",
         "degree-energy-bound--vertex-maslov-degree",
         "degree-energy-bound--stage-maslov-degree",
-        "mixed-index"
+        "mixed-index",
+        "mixed-regularity--selected-fredholm",
+        "mixed-regularity--selected-end-jets"
       ]
     },
     {
@@ -2030,9 +2041,7 @@
       "id": "diagonal-relative-degree",
       "title": "Descend the diagonal degree",
       "group": "Trine discs and local coefficients",
-      "needs": [
-        "topology"
-      ]
+      "needs": []
     },
     {
       "id": "trine-degrees-from-intersections",
@@ -2133,24 +2142,12 @@
       ]
     },
     {
-      "id": "capped-weights",
-      "title": "Conserve weights at every compactified end",
-      "group": "Disc weights",
-      "needs": [
-        "actual-strip-exponents",
-        "capped-weights--finite-profile-weights",
-        "class-stabilization--critical-native-weight",
-        "capped-weights--proper-stage-controls",
-        "capped-weights--continuation-controls"
-      ]
-    },
-    {
       "id": "capped-weights--finite-profile-weights",
       "title": "Multiply the weights of a selected finite break",
       "group": "Disc weights",
       "needs": [
         "class-stabilization--selected-class-sum",
-        "actual-strip-exponents"
+        "labelled-evaluation"
       ]
     },
     {
@@ -2159,15 +2156,9 @@
       "group": "Disc weights",
       "needs": [
         "capped-weights--proper-stage-node",
-        "capped-weights--proper-stage-neck"
-      ]
-    },
-    {
-      "id": "capped-weights--continuation-controls",
-      "title": "Derive continuation disc attachment controls",
-      "group": "Disc weights",
-      "needs": [
-        "continuation-regularity"
+        "capped-weights--proper-stage-neck",
+        "capped-weights--proper-stage-disc-profile",
+        "capped-weights--proper-stage-body"
       ]
     },
     {
@@ -2194,8 +2185,7 @@
       "group": "Disc weights",
       "needs": [
         "pair-supports",
-        "diagonal-relative-degree",
-        "torus-character"
+        "diagonal-relative-degree"
       ]
     },
     {
@@ -2307,8 +2297,6 @@
       "title": "Cancel the fixed round torus potential",
       "group": "Disc weights",
       "needs": [
-        "round-disc-counts--torus-evaluation",
-        "hemisphere-weights",
         "torus-potential--weighted-formula"
       ]
     },
@@ -2317,33 +2305,16 @@
       "title": "Evaluate the fixed round torus potential",
       "group": "Disc weights",
       "needs": [
-        "round-disc-counts--torus-evaluation",
-        "hemisphere-weights"
-      ]
-    },
-    {
-      "id": "edge-disc-character",
-      "title": "Match the antidiagonal character to sphere weights",
-      "group": "Disc weights",
-      "needs": [
-        "antidiagonal-area",
-        "edge-curvature",
-        "weights",
-        "integral-stage-degrees"
+        "round-disc-counts--torus-evaluation"
       ]
     },
     {
       "id": "torus-character",
-      "title": "Construct the equator relative background lift",
-      "group": "Disc weights",
-      "needs": []
-    },
-    {
-      "id": "hemisphere-weights",
-      "title": "Evaluate the two hemisphere weights",
+      "title": "Lift the native equator character",
       "group": "Disc weights",
       "needs": [
-        "torus-character"
+        "diagonal-relative-degree",
+        "doubled-trine-character"
       ]
     },
     {
@@ -2441,13 +2412,14 @@
     },
     {
       "id": "vertex-zero",
-      "title": "Cancel the finite native count assuming its square",
+      "title": "Cancel the selected finite native count",
       "group": "The four vertex generators",
       "needs": [
-        "semilinear-vertex-cancellation",
         "vertex-shape",
         "vertex-factor-swap-transport",
-        "varying-vertex-data--selected-whole-fibres"
+        "varying-vertex-data--selected-whole-fibres",
+        "pair-square--local-height-zero",
+        "semilinear-vertex-cancellation--scalar-pair"
       ]
     },
     {
@@ -2457,7 +2429,6 @@
       "needs": [
         "varying-vertex-data",
         "vertex-zero",
-        "pair-square--local-height-zero",
         "weights--characteristic-two",
         "weights--local-involution",
         "weights--fixed-first",
@@ -2726,30 +2697,8 @@
       "needs": []
     },
     {
-      "id": "semilinear-vertex-cancellation",
-      "title": "Cancel the supported matrix from its square and gauge",
-      "group": "The four vertex generators",
-      "needs": [
-        "semilinear-vertex-cancellation--scalar-pair",
-        "semilinear-vertex-cancellation--minimum-gauge",
-        "semilinear-vertex-cancellation--maximum-gauge"
-      ]
-    },
-    {
       "id": "semilinear-vertex-cancellation--scalar-pair",
       "title": "Cancel a semilinear scalar pair",
-      "group": "The four vertex generators",
-      "needs": []
-    },
-    {
-      "id": "semilinear-vertex-cancellation--minimum-gauge",
-      "title": "Read the minimum semilinear relation",
-      "group": "The four vertex generators",
-      "needs": []
-    },
-    {
-      "id": "semilinear-vertex-cancellation--maximum-gauge",
-      "title": "Read the maximum semilinear relation",
       "group": "The four vertex generators",
       "needs": []
     },
@@ -2919,8 +2868,7 @@
       "group": "The four vertex generators",
       "needs": [
         "height-stationary-regularity--zero",
-        "height-chords--nondegenerate",
-        "stationary-regularity"
+        "height-chords--nondegenerate"
       ]
     },
     {
@@ -2985,18 +2933,14 @@
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "trine-minimal-types",
-        "trine-cyclic",
-        "torus-hemisphere-basis"
+        "trine-cyclic"
       ]
     },
     {
       "id": "round-disc-counts--point-independence",
       "title": "Identify each round trine class fibre at two points",
       "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "trine-cyclic",
-        "trine-minimal-types"
-      ]
+      "needs": []
     },
     {
       "id": "round-disc-counts--torus-evaluation",
@@ -3014,7 +2958,6 @@
         "trace--smooth-atlas",
         "surface-circle-lift",
         "polar-overlap",
-        "lifted-collar-family",
         "completed-local-trace"
       ]
     },
@@ -3025,7 +2968,8 @@
       "needs": [
         "plane-handle",
         "polar-overlap",
-        "lifted-collar-family"
+        "surface-circle-lift",
+        "polar-product"
       ]
     },
     {
@@ -3064,9 +3008,7 @@
       "id": "polar-product--form-pullback",
       "title": "Area pullback for the polar product",
       "group": "Replacing one edge",
-      "needs": [
-        "antidiagonal-area"
-      ]
+      "needs": []
     },
     {
       "id": "polar-overlap",
@@ -3142,9 +3084,7 @@
       "title": "The incoming trace character restriction",
       "group": "Replacing one edge",
       "needs": [
-        "trace-maslov--half-maslov",
-        "edge-disc-character",
-        "hemisphere-weights"
+        "trace-maslov--half-maslov"
       ]
     },
     {
@@ -3233,8 +3173,7 @@
       "group": "Replacing one edge",
       "needs": [
         "trace",
-        "sphere-isotopy",
-        "pair-supports"
+        "sphere-isotopy"
       ]
     },
     {
@@ -3242,8 +3181,8 @@
       "title": "The selected compact ends are nondegenerate",
       "group": "Replacing one edge",
       "needs": [
-        "transverse-test-image",
-        "cylindrical-test-curves--compact-end-branes"
+        "cylindrical-test-curves--compact-end-branes",
+        "transverse-test-image--common-height-family"
       ]
     },
     {
@@ -3251,8 +3190,8 @@
       "title": "Finite full chord carriers on the compact ends",
       "group": "Replacing one edge",
       "needs": [
-        "transverse-test-image",
-        "cylindrical-test-curves--compact-end-branes"
+        "cylindrical-test-curves--compact-end-branes",
+        "transverse-test-image--common-height-family"
       ]
     },
     {
@@ -3346,7 +3285,7 @@
       "needs": [
         "cylindrical-test-curves--actual-brane-attachment",
         "cylindrical-test-curves--full-incidence",
-        "transverse-test-image"
+        "cylindrical-test-curves--compact-end-chords-finite"
       ]
     },
     {
@@ -3371,27 +3310,19 @@
       "id": "transverse-test-image",
       "title": "One simultaneous transverse Hamiltonian image",
       "group": "Replacing one edge",
-      "needs": [
-        "image-background",
-        "pair-supports"
-      ]
+      "needs": []
     },
     {
       "id": "transverse-test-image--zero-h-final-frame",
       "title": "The fixed final frame has zero Hamiltonian",
       "group": "Replacing one edge",
-      "needs": [
-        "image-background"
-      ]
+      "needs": []
     },
     {
       "id": "transverse-test-image--aligned-reference-family",
       "title": "Align the original lower reference endpoint",
       "group": "Replacing one edge",
-      "needs": [
-        "image-background",
-        "pair-supports"
-      ]
+      "needs": []
     },
     {
       "id": "transverse-test-image--common-height-family",
@@ -3399,7 +3330,9 @@
       "group": "Replacing one edge",
       "needs": [
         "transverse-test-image--aligned-reference-family",
-        "transverse-test-image"
+        "transverse-test-image",
+        "vertex-brane",
+        "cylindrical-test-curves--compact-end-branes"
       ]
     },
     {
@@ -3449,21 +3382,10 @@
       "group": "Replacing one edge",
       "needs": [
         "continuation-maps",
-        "transverse-test-image--independent-data-interpolation",
+        "continuation-maps--one-dimensional-compactification",
+        "continuation-maps--boundary-gluing",
         "transverse-test-image--continuation-sewing-weight",
-        "cylindrical-test-curves--all-strip-regularity",
-        "transverse-test-image--global-carrier-finiteness"
-      ]
-    },
-    {
-      "id": "transverse-test-image--global-carrier-finiteness",
-      "title": "Finite complete independent-continuation rigid carriers",
-      "group": "Replacing one edge",
-      "needs": [
-        "continuation-regularity",
-        "strip-compactness",
-        "cylindrical-continuation-energy",
-        "cylindrical-window"
+        "capped-weights--continuation-broken-class"
       ]
     },
     {
@@ -3522,6 +3444,7 @@
       "title": "Attach the actual cylindrical moving-boundary index",
       "group": "Replacing one edge",
       "needs": [
+        "continuation-analysis--fredholm",
         "cylindrical-test-curves--actual-brane-attachment",
         "moving-boundary-index",
         "cylindrical-continuation-energy--class-identification"
@@ -3621,16 +3544,6 @@
       "group": "Replacing one edge",
       "needs": [
         "nonpolar-edge-coordinates"
-      ]
-    },
-    {
-      "id": "lifted-collar-family",
-      "title": "The lifted crossing collar is Lagrangian",
-      "group": "Replacing one edge",
-      "needs": [
-        "embedded-trace-lift",
-        "handle-collar-coordinates",
-        "full-nonpolar-bundle"
       ]
     },
     {
@@ -3745,7 +3658,7 @@
     },
     {
       "id": "straight-handle-tails--affine-primitive",
-      "title": "The tail primitive is explicitly affine",
+      "title": "Compute the primitive on each straight tail",
       "group": "Replacing one edge",
       "needs": [
         "assembled-handle",
@@ -3809,7 +3722,8 @@
         "actual-trace-maslov-character",
         "actual-trace-relative-h2",
         "actual-trace-incoming-area",
-        "trace-maslov--hemisphere-index"
+        "trace-maslov--hemisphere-index",
+        "actual-trace-incoming-area--standard-pair-isomorphism"
       ]
     },
     {
@@ -3828,7 +3742,8 @@
       "group": "Replacing one edge",
       "needs": [
         "trace-maslov--hemisphere-index",
-        "actual-trace-relative-h2"
+        "actual-trace-relative-h2",
+        "actual-trace-incoming-area--standard-pair-isomorphism"
       ]
     },
     {
@@ -3871,7 +3786,7 @@
     },
     {
       "id": "planar-fibre-rigidity",
-      "title": "A constant boundary interval forces a constant projection",
+      "title": "A constant lower boundary forces a constant projection",
       "group": "Replacing one edge",
       "needs": [
         "projected-floer-equation"
@@ -3879,7 +3794,7 @@
     },
     {
       "id": "cross-block-bubbles",
-      "title": "Exclude bubbles in actual cross-block strips",
+      "title": "Exclude actual cross-block energy concentration",
       "group": "Replacing one edge",
       "needs": [
         "cross-block-bubbles--residual-chain-index",
@@ -3907,12 +3822,13 @@
       "needs": [
         "cross-block-bubbles--relative-chain-energy-index",
         "cylindrical-window",
-        "cylindrical-test-curves--actual-brane-attachment"
+        "cylindrical-test-curves--actual-brane-attachment",
+        "trace-maslov--image-even-integers"
       ]
     },
     {
       "id": "cross-block-bubbles--residual-chain-index",
-      "title": "Bubbling makes the residual chain index nonpositive",
+      "title": "Concentration forces a nonpositive chain index",
       "group": "Replacing one edge",
       "needs": [
         "cross-block-bubbles--relative-chain-energy-index",
@@ -3942,7 +3858,8 @@
       "group": "Replacing one edge",
       "needs": [
         "cross-block-equation--broken-end-weights",
-        "cross-block-equation--index-two-boundary"
+        "cross-block-equation--index-two-boundary",
+        "cross-block-equation--rigid-finiteness"
       ]
     },
     {
@@ -3950,8 +3867,9 @@
       "title": "Cross-block broken-end weights multiply",
       "group": "Replacing one edge",
       "needs": [
-        "capped-weights",
-        "cross-block-bubbles"
+        "cross-block-bubbles",
+        "trace-character",
+        "lower-cylinder-weight"
       ]
     },
     {
@@ -3960,8 +3878,9 @@
       "group": "Replacing one edge",
       "needs": [
         "cross-block-bubbles",
-        "strip-gluing",
-        "strip-compactness"
+        "cylindrical-window",
+        "cylindrical-test-curves--all-strip-fredholm",
+        "cylindrical-test-curves--all-strip-regularity"
       ]
     },
     {
@@ -3981,10 +3900,12 @@
       "group": "Replacing one edge",
       "needs": [
         "continuation-maps",
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--parameter-fredholm",
+        "continuation-analysis--parameter-regularity",
+        "continuation-analysis--endpoint-compactness",
         "cylindrical-window",
-        "cylindrical-continuation-energy",
-        "strip-compactness",
-        "collar-coverage"
+        "cylindrical-continuation-energy"
       ]
     },
     {
@@ -3993,7 +3914,8 @@
       "group": "Replacing one edge",
       "needs": [
         "continuation-homotopies--bubble-negative-index",
-        "continuation-regularity"
+        "continuation-regularity",
+        "continuation-analysis--parameter-regularity"
       ]
     },
     {
@@ -4003,8 +3925,9 @@
       "needs": [
         "continuation-homotopies--parameter-compactification",
         "continuation-homotopies--negative-bubble-remainder",
-        "capped-weights",
-        "strip-gluing"
+        "continuation-homotopies--parameter-gluing",
+        "transverse-test-image--continuation-sewing-weight",
+        "capped-weights--continuation-broken-class"
       ]
     },
     {
@@ -4012,8 +3935,13 @@
       "title": "The actual homotopy bubble remainder has negative index",
       "group": "Replacing one edge",
       "needs": [
+        "continuation-analysis--parameter-index",
         "cylindrical-comparison--actual-index-attachment",
-        "trace-maslov"
+        "trace-maslov",
+        "trace-maslov--image-even-integers",
+        "degree-energy-bound--vertex-maslov-degree",
+        "degree-energy-bound--stage-maslov-degree",
+        "degree-energy-bound--compact-stage-class-area"
       ]
     },
     {
@@ -4024,7 +3952,8 @@
         "cylindrical-continuation-energy--equal-end-area-degree",
         "cylindrical-continuation-energy--endpoint-area-bound",
         "long-neck-collar-bound",
-        "continuation-energy-identity"
+        "continuation-energy-identity",
+        "cylindrical-continuation-energy--analytic-correction-bound"
       ]
     },
     {
@@ -4032,6 +3961,8 @@
       "title": "Collar the actual moving boundary to a fixed Lagrangian",
       "group": "Replacing one edge",
       "needs": [
+        "continuation-data",
+        "continuation-analysis--parameter-data",
         "cylindrical-test-curves--actual-brane-attachment",
         "cylindrical-test-curves--complete-shear"
       ]
@@ -4071,8 +4002,10 @@
       "needs": [
         "cylindrical-continuation-energy--class-identification",
         "cylindrical-continuation-energy--collared-maslov",
-        "degree-energy-bound",
-        "trace-maslov"
+        "trace-maslov",
+        "degree-energy-bound--compact-stage-class-area",
+        "degree-energy-bound--vertex-maslov-degree",
+        "degree-energy-bound--stage-maslov-degree"
       ]
     },
     {
@@ -4088,9 +4021,7 @@
       "id": "graph-collar-area",
       "title": "The moving graph collar has the signed area formula",
       "group": "Replacing one edge",
-      "needs": [
-        "moving-strip-window"
-      ]
+      "needs": []
     },
     {
       "id": "long-neck-collar-bound",
@@ -4105,9 +4036,7 @@
       "id": "long-neck-collar-bound--cutoff-variation",
       "title": "The round-trip cutoff has variation at most two",
       "group": "Replacing one edge",
-      "needs": [
-        "graph-collar-area"
-      ]
+      "needs": []
     },
     {
       "id": "continuation-energy-identity",
@@ -4116,9 +4045,7 @@
       "needs": [
         "continuation-energy-identity--finite-window-identity",
         "continuation-energy-identity--end-limits",
-        "continuation-energy-identity--curvature-allowance",
-        "full-window-area",
-        "native-class-area"
+        "continuation-energy-identity--curvature-allowance"
       ]
     },
     {
@@ -4199,8 +4126,7 @@
       "group": "Replacing one edge",
       "needs": [
         "trace",
-        "actual-incoming-nonpolar-homology",
-        "trace-polar-cap-topology"
+        "actual-plane-handle-open-cover"
       ]
     },
     {
@@ -4208,7 +4134,8 @@
       "title": "The actual meridian overlap has the exact interval product",
       "group": "Replacing one edge",
       "needs": [
-        "actual-trace-open-cover-h1--open-cover"
+        "actual-trace-open-cover-h1--open-cover",
+        "actual-plane-handle-exterior-topology--meridian-product"
       ]
     },
     {
@@ -4271,15 +4198,6 @@
       ]
     },
     {
-      "id": "actual-plane-handle-exterior-topology--exterior-contractibility",
-      "title": "The actual exterior pieces are contractible",
-      "group": "Replacing one edge",
-      "needs": [
-        "actual-plane-handle-exterior-topology",
-        "actual-plane-handle-exterior-topology--meridian-product"
-      ]
-    },
-    {
       "id": "actual-plane-handle-exterior-topology--overlap-membership",
       "title": "Equatorial patch membership depends only on the annulus coordinate",
       "group": "Replacing one edge",
@@ -4301,7 +4219,7 @@
       "group": "Replacing one edge",
       "needs": [
         "actual-incoming-nonpolar-homology--incoming-circle",
-        "surface-circle-lift"
+        "embedded-trace-lift"
       ]
     },
     {
@@ -4309,9 +4227,9 @@
       "title": "The incoming circle has the homology of U ∪ Eτ",
       "group": "Replacing one edge",
       "needs": [
-        "actual-plane-handle-exterior-topology--exterior-contractibility",
         "actual-plane-handle-exterior-topology--section-equivalence",
-        "open-cover-homology-comparison"
+        "open-cover-homology-comparison",
+        "actual-plane-handle-exterior-topology"
       ]
     },
     {
@@ -4342,7 +4260,7 @@
     },
     {
       "id": "actual-trace-incoming-area--standard-pair-isomorphism",
-      "title": "The incoming pair has the standard relative homology",
+      "title": "Standard hemispheres generate the incoming relative classes",
       "group": "Replacing one edge",
       "needs": [
         "actual-trace-relative-h2--literal-pair-map"
@@ -4350,7 +4268,7 @@
     },
     {
       "id": "actual-trace-incoming-area--standard-area-pairing",
-      "title": "The incoming area pairing is the standard pairing",
+      "title": "Pull back incoming area along each sphere factor",
       "group": "Replacing one edge",
       "needs": [
         "actual-trace-incoming-area--standard-pair-isomorphism",
@@ -4441,8 +4359,7 @@
       "needs": [
         "ordinary-stage-data",
         "split-chords--nonempty",
-        "joint--base-hamiltonian",
-        "joint--base-complex-structure"
+        "joint--base-hamiltonian"
       ]
     },
     {
@@ -4508,7 +4425,8 @@
         "ordinary-low-dimensional-compactification--boundary-parity",
         "strip-gluing",
         "pair-square--boundary-weight-identity",
-        "varying-vertex-data--selected-whole-fibres"
+        "varying-vertex-data--selected-whole-fibres",
+        "pair-square--disc-boundary-weight"
       ]
     },
     {
@@ -4521,7 +4439,9 @@
         "trine-potential",
         "torus-potential",
         "weights--characteristic-two",
-        "weights--cubic-sum"
+        "weights--cubic-sum",
+        "native-hemisphere-weight-calibration",
+        "round-disc-counts--native-height-torus-transport"
       ]
     },
     {
@@ -4529,7 +4449,8 @@
       "title": "Attach the proper-stage first-disc node",
       "group": "Disc weights",
       "needs": [
-        "ordinary-index-two-bubble-control"
+        "capped-weights--proper-stage-disc-profile",
+        "capped-weights--proper-stage-body"
       ]
     },
     {
@@ -4546,8 +4467,8 @@
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "ordinary-stage-data",
-        "decay",
-        "unary-ends"
+        "unary-ends",
+        "mixed-regularity--selected-end-jets"
       ]
     },
     {
@@ -4589,7 +4510,8 @@
         "strip-gluing--stage-smooth-recovery",
         "strip-gluing--stage-finite-energy",
         "signed-classes",
-        "native-labelled-square"
+        "native-labelled-square",
+        "strip-gluing--stage-physical-equation"
       ]
     },
     {
@@ -4723,6 +4645,357 @@
       "needs": [
         "ordinary-index-two-bubble-control--critical-disc-witness",
         "ordinary-index-two-bubble-control--critical-source-energy"
+      ]
+    },
+    {
+      "id": "face-pregluing--disc-residual",
+      "title": "Bound the actual disc preglue residual",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "face-pregluing"
+      ]
+    },
+    {
+      "id": "strip-gluing--stage-physical-equation",
+      "title": "Prove the selected-stage physical equation",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "strip-gluing--stage-completed-correction",
+        "strip-gluing--stage-smooth-recovery"
+      ]
+    },
+    {
+      "id": "gluing-convergence--trine-exact-recovery-jets",
+      "title": "Converge exact trine recovery jets",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "gluing-convergence--closed-window-c0"
+      ]
+    },
+    {
+      "id": "gluing-convergence--proper-stage-physical-jets",
+      "title": "Converge selected-stage physical jets",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "strip-gluing--stage-smooth-recovery",
+        "strip-gluing--stage-physical-equation",
+        "strip-gluing--stage-finite-energy"
+      ]
+    },
+    {
+      "id": "collar-coverage--parameter-full-convergence",
+      "title": "Identify collar parameter convergence",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "collar-coverage--broken-collar",
+        "collar-coverage--disc-collar",
+        "gluing-convergence--trine-exact-recovery-jets",
+        "gluing-convergence--proper-stage-physical-jets",
+        "gluing-convergence--trine-exact-recovery-energy-addition",
+        "gluing-convergence--proper-stage-total-energy"
+      ]
+    },
+    {
+      "id": "collar-coverage--sobolev-frame-realizations",
+      "title": "Realize the original collar Sobolev norm",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "collar-coverage--broken-collar",
+        "collar-coverage--disc-collar",
+        "gluing-smoothness--trine-spliced-source-identifications",
+        "gluing-smoothness--proper-stage-spliced-source-identifications",
+        "mixed-regularity--selected-physical-section"
+      ]
+    },
+    {
+      "id": "pair-square--disc-boundary-weight",
+      "title": "Identify disc-boundary weights",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "round-minimal-disc-charts",
+        "ordinary-stage-data--round-boundary-data",
+        "ordinary-stage-data--transported-boundary-data",
+        "varying-vertex-data--round-time-boundary",
+        "class-stabilization--critical-native-weight",
+        "capped-weights--proper-stage-controls",
+        "labelled-evaluation"
+      ]
+    },
+    {
+      "id": "continuation-maps--zero-dimensional-compactness",
+      "title": "Compactify the actual rigid continuation fibres",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "continuation-regularity",
+        "continuation-analysis--native-local-zeros",
+        "continuation-analysis--endpoint-compactness",
+        "continuation-maps--fixed-index-energy",
+        "cylindrical-comparison--actual-index-attachment",
+        "continuation-homotopies--negative-bubble-remainder",
+        "cylindrical-window"
+      ]
+    },
+    {
+      "id": "round-minimal-disc-charts--remaining-full-index",
+      "title": "Compute the remaining full disc indices",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "round-minimal-disc-charts--remaining-full-operators",
+        "disc-index"
+      ]
+    },
+    {
+      "id": "round-minimal-disc-charts--remaining-sliced-index",
+      "title": "Compute the remaining marked disc indices",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "round-minimal-disc-charts--remaining-sliced-operators",
+        "round-minimal-disc-charts--remaining-full-index"
+      ]
+    },
+    {
+      "id": "round-minimal-disc-charts--remaining-slice-onto",
+      "title": "Prove the remaining marked operators onto",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "round-minimal-disc-charts--remaining-sliced-operators"
+      ]
+    },
+    {
+      "id": "capped-weights--proper-stage-disc-profile",
+      "title": "Select the proper-stage first-disc profile",
+      "group": "Disc weights",
+      "needs": [
+        "ordinary-index-two-bubble-control",
+        "quotient-exponents"
+      ]
+    },
+    {
+      "id": "capped-weights--proper-stage-body",
+      "title": "Recover the proper-stage retained body",
+      "group": "Disc weights",
+      "needs": [
+        "capped-weights--proper-stage-disc-profile"
+      ]
+    },
+    {
+      "id": "capped-weights--continuation-broken-class",
+      "title": "Add the original continuation collar classes",
+      "group": "Disc weights",
+      "needs": [
+        "continuation-data",
+        "continuation-analysis--parameter-data",
+        "signed-classes"
+      ]
+    },
+    {
+      "id": "native-hemisphere-weight-calibration",
+      "title": "Calibrate the native hemisphere coefficients",
+      "group": "Disc weights",
+      "needs": [
+        "torus-character",
+        "integral-stage-degrees",
+        "labelled-evaluation",
+        "weights",
+        "torus-hemisphere-basis"
+      ]
+    },
+    {
+      "id": "cylindrical-continuation-energy--analytic-correction-bound",
+      "title": "Bound the same continuation analytic correction",
+      "group": "Replacing one edge",
+      "needs": [
+        "continuation-data",
+        "continuation-analysis--parameter-data",
+        "cylindrical-window",
+        "continuation-energy-identity--end-limits",
+        "continuation-energy-identity--curvature-allowance"
+      ]
+    },
+    {
+      "id": "round-disc-counts--native-height-torus-transport",
+      "title": "Transport the native height torus fibre",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "varying-vertex-data--round-time-boundary",
+        "torus-hemisphere-basis"
+      ]
+    },
+    {
+      "id": "continuation-data",
+      "title": "Construct the admissible continuation family",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "ordinary-stage-data",
+        "cylindrical-test-curves--actual-brane-attachment",
+        "transverse-test-image--independent-data-interpolation"
+      ]
+    },
+    {
+      "id": "continuation-analysis--common-weight",
+      "title": "Choose the continuation end weight",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "continuation-data",
+        "ordinary-stage-data--chord-finiteness",
+        "cylindrical-test-curves--whole-cylindrical-chords-finite"
+      ]
+    },
+    {
+      "id": "continuation-analysis--end-jets",
+      "title": "Control the actual continuation end jets",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "continuation-data",
+        "continuation-analysis--common-weight"
+      ]
+    },
+    {
+      "id": "continuation-analysis--sections",
+      "title": "Realize the full continuation section",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "continuation-data",
+        "continuation-analysis--common-weight",
+        "continuation-analysis--end-jets"
+      ]
+    },
+    {
+      "id": "continuation-analysis--native-local-zeros",
+      "title": "Identify the native continuation zero charts",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "continuation-analysis--sections",
+        "continuation-analysis--end-jets"
+      ]
+    },
+    {
+      "id": "continuation-analysis--fredholm",
+      "title": "Prove the full continuation derivative Fredholm",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "continuation-analysis--sections",
+        "continuation-analysis--common-weight",
+        "continuation-analysis--end-jets"
+      ]
+    },
+    {
+      "id": "continuation-analysis--universal-onto",
+      "title": "Realize the permitted continuation variations",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "continuation-analysis--sections",
+        "continuation-analysis--fredholm",
+        "continuation-data"
+      ]
+    },
+    {
+      "id": "continuation-analysis--endpoint-compactness",
+      "title": "Compactify the actual autonomous end pieces",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "continuation-data",
+        "ordinary-low-dimensional-compactification",
+        "cylindrical-window",
+        "cylindrical-test-curves--all-strip-fredholm",
+        "cylindrical-test-curves--all-strip-regularity"
+      ]
+    },
+    {
+      "id": "continuation-analysis--parameter-data",
+      "title": "Construct the relative continuation homotopies",
+      "group": "Replacing one edge",
+      "needs": [
+        "continuation-data",
+        "continuation-regularity"
+      ]
+    },
+    {
+      "id": "continuation-analysis--parameter-sections",
+      "title": "Realize the parameterized continuation section",
+      "group": "Replacing one edge",
+      "needs": [
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--sections",
+        "continuation-analysis--native-local-zeros"
+      ]
+    },
+    {
+      "id": "continuation-analysis--parameter-fredholm",
+      "title": "Prove the full parameter derivative Fredholm",
+      "group": "Replacing one edge",
+      "needs": [
+        "continuation-analysis--parameter-sections",
+        "continuation-analysis--fredholm"
+      ]
+    },
+    {
+      "id": "continuation-analysis--parameter-index",
+      "title": "Identify the continuation parameter index",
+      "group": "Replacing one edge",
+      "needs": [
+        "continuation-analysis--parameter-fredholm",
+        "cylindrical-comparison--actual-index-attachment"
+      ]
+    },
+    {
+      "id": "continuation-analysis--parameter-regularity",
+      "title": "Make the same homotopy family regular",
+      "group": "Replacing one edge",
+      "needs": [
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--parameter-sections",
+        "continuation-analysis--parameter-fredholm",
+        "continuation-analysis--universal-onto"
+      ]
+    },
+    {
+      "id": "continuation-homotopies--parameter-gluing",
+      "title": "Construct the actual continuation homotopy collars",
+      "group": "Replacing one edge",
+      "needs": [
+        "continuation-homotopies--parameter-compactification",
+        "continuation-homotopies--negative-bubble-remainder",
+        "continuation-analysis--parameter-regularity",
+        "continuation-analysis--end-jets"
+      ]
+    },
+    {
+      "id": "continuation-maps--one-dimensional-compactification",
+      "title": "Compactify the actual continuation chain-map fibres",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "continuation-regularity",
+        "continuation-analysis--native-local-zeros",
+        "continuation-analysis--endpoint-compactness",
+        "continuation-maps--fixed-index-energy",
+        "cylindrical-comparison--actual-index-attachment",
+        "continuation-homotopies--negative-bubble-remainder",
+        "cylindrical-window"
+      ]
+    },
+    {
+      "id": "continuation-maps--boundary-gluing",
+      "title": "Recover the actual continuation breakings",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "continuation-maps--one-dimensional-compactification",
+        "continuation-regularity",
+        "continuation-analysis--end-jets"
+      ]
+    },
+    {
+      "id": "cross-block-equation--rigid-finiteness",
+      "title": "Make the actual rigid cross-block quotient finite",
+      "group": "Replacing one edge",
+      "needs": [
+        "cylindrical-test-curves--whole-cylindrical-chords-finite",
+        "cylindrical-test-curves--all-strip-fredholm",
+        "cylindrical-test-curves--all-strip-regularity",
+        "cylindrical-window",
+        "cross-block-bubbles--relative-chain-energy-index",
+        "degree-energy-bound--compact-stage-class-area",
+        "trace-maslov--image-even-integers"
       ]
     }
   ]

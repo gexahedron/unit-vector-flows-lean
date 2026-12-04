@@ -1,0 +1,1018 @@
+{
+  "nodes": [
+    {
+      "id": "reduction",
+      "title": "Reduce to loopless cubic graphs",
+      "statement": "Unit-flow existence for every finite loopless cubic bridgeless multigraph implies unit-flow existence for every finite bridgeless multigraph.",
+      "status": "proved",
+      "needs": [
+        "reduction--finite-labels"
+      ],
+      "files": [
+        "JainFirst/CubicReduction.lean"
+      ],
+      "assumptions": "The quantifier includes loops, parallel edges, isolated vertices and the empty graph.",
+      "evidence": "exists_unitFlow_of_cubic.",
+      "legacyId": "reduction",
+      "group": "Graph and coefficients",
+      "paper": "s2",
+      "paperLabel": "§2"
+    },
+    {
+      "id": "reduction--finite-labels",
+      "title": "Transport arbitrary finite labels",
+      "statement": "The small-universe Jain conjecture implies its version for arbitrary finite vertex and edge label types.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/GraphRelabel.lean"
+      ],
+      "evidence": "jainFirst_of_small.",
+      "legacyId": "reduction",
+      "group": "Graph and coefficients",
+      "paper": "s2",
+      "paperLabel": "§2"
+    },
+    {
+      "id": "sphere",
+      "title": "Identify flow with intersection",
+      "statement": "The graph vertex and edge constraints intersect if and only if the graph admits a unit-vector flow.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/SphereIntersection.lean"
+      ],
+      "evidence": "sphereIntersection_iff.",
+      "legacyId": "sphere",
+      "group": "Graph and coefficients",
+      "paper": "s2",
+      "paperLabel": "§2"
+    },
+    {
+      "id": "weights",
+      "title": "Construct generic unit edge values",
+      "statement": "The canonical independent-variable graph circulation takes values in the units of its fixed fraction field.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/Pairwise/GenericGraphCirculation.lean"
+      ],
+      "evidence": "circulation; polynomialCirculation_ne_zero.",
+      "legacyId": "weights",
+      "group": "Graph and coefficients",
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "weights--characteristic-two",
+      "title": "Identify characteristic two",
+      "statement": "That fixed generic coefficient field has characteristic two.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/Pairwise/GenericCirculation.lean"
+      ],
+      "evidence": "Coeff = FractionRing (MvPolynomial E (ZMod 2)) and its characteristic-two instance.",
+      "legacyId": "weights",
+      "group": "Graph and coefficients",
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "weights--conservation",
+      "title": "Prove generic conservation",
+      "statement": "The same generic unit edge values have zero divergence at every vertex.",
+      "status": "proved",
+      "needs": [
+        "weights"
+      ],
+      "files": [
+        "JainFirst/Pairwise/GenericGraphCirculation.lean"
+      ],
+      "evidence": "circulation_conserved.",
+      "legacyId": "weights",
+      "group": "Graph and coefficients",
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "weights--cubic-sum",
+      "title": "Prove the cubic incident sum zero",
+      "statement": "Every enumeration of a cubic vertex gives a zero sum of its three values of that same circulation.",
+      "status": "proved",
+      "needs": [
+        "weights--conservation"
+      ],
+      "files": [
+        "JainFirst/Pairwise/GenericGraphCirculation.lean"
+      ],
+      "evidence": "circulation_vertex.",
+      "legacyId": "weights",
+      "group": "Graph and coefficients",
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "weights--local-involution",
+      "title": "Construct the local field automorphism",
+      "statement": "At each cubic vertex construct the coefficient-field automorphism used for the local swap.",
+      "status": "proved",
+      "needs": [
+        "weights--cubic-sum",
+        "weights--characteristic-two"
+      ],
+      "files": [
+        "JainFirst/Pairwise/GenericGraphCirculation.lean"
+      ],
+      "assumptions": "No action fixing unrelated graph-edge values is asserted.",
+      "evidence": "exists_vertex_involution; GenericCirculation.exists_field_swap.",
+      "legacyId": "weights",
+      "group": "Graph and coefficients",
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "weights--fixed-first",
+      "title": "Fix the first incident coefficient",
+      "statement": "That same local automorphism fixes the first incident circulation value.",
+      "status": "proved",
+      "needs": [
+        "weights--local-involution"
+      ],
+      "files": [
+        "JainFirst/Pairwise/GenericGraphCirculation.lean",
+        "JainFirst/Pairwise/GenericCirculation.lean"
+      ],
+      "evidence": "exists_vertex_involution, first-value equality.",
+      "legacyId": "weights",
+      "group": "Graph and coefficients",
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "weights--swap-other-two",
+      "title": "Exchange the other incident coefficients",
+      "statement": "That same local automorphism interchanges the remaining two incident circulation values.",
+      "status": "proved",
+      "needs": [
+        "weights--local-involution"
+      ],
+      "files": [
+        "JainFirst/Pairwise/GenericGraphCirculation.lean",
+        "JainFirst/Pairwise/GenericCirculation.lean"
+      ],
+      "evidence": "exists_vertex_involution, the two transposition equalities.",
+      "legacyId": "weights",
+      "group": "Graph and coefficients",
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "pair-supports",
+      "title": "Identify the torus stage",
+      "statement": "The empty intermediate edge stage equals the Clifford torus.",
+      "status": "proved",
+      "needs": [
+        "torus-brane"
+      ],
+      "files": [
+        "JainFirst/Pairwise/GraphEndpoint.lean"
+      ],
+      "evidence": "edgeStage_empty.",
+      "legacyId": "pair-supports",
+      "group": "Graph and coefficients",
+      "paper": "s2",
+      "paperLabel": "§2"
+    },
+    {
+      "id": "connected-stage-labels",
+      "title": "Vanishing stage relative first homology",
+      "statement": "Every intermediate edge-stage pair has zero first integral relative homology.",
+      "status": "proved",
+      "needs": [
+        "connected-stage-labels--stage-connected",
+        "connected-stage-labels--ambient-h1"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeGraphCoefficientTopology.lean"
+      ],
+      "evidence": "stage_relativeHomologyOne_zero.",
+      "legacyId": "connected-stage-labels",
+      "group": "Graph and coefficients",
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "connected-stage-labels--stage-connected",
+      "title": "Connect every intermediate support",
+      "statement": "Every actual intermediate edge-stage support is path connected.",
+      "status": "proved",
+      "needs": [
+        "pair-supports"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeGraphCoefficientTopology.lean"
+      ],
+      "evidence": "stage_pathConnected.",
+      "legacyId": "connected-stage-labels",
+      "group": "Graph and coefficients",
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "connected-stage-labels--ambient-h1",
+      "title": "Compute ambient first homology",
+      "statement": "The dart-sphere product has zero first integral homology.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/Pairwise/NativeGraphCoefficientTopology.lean"
+      ],
+      "evidence": "ambient_homologyOne_zero.",
+      "legacyId": "connected-stage-labels",
+      "group": "Graph and coefficients",
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "vertex-brane",
+      "title": "Prove the vertex brane Lagrangian",
+      "statement": "The actual decorated vertex parametrization is a Lagrangian embedding.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/Floer/V4/PairExistence/GraphLagrangians.lean"
+      ],
+      "evidence": "graphLagrangianObligation and graphBranes_valid at the corresponding decoration; NativePairsAudit.",
+      "legacyId": "vertex-brane",
+      "group": "Graph geometry",
+      "paper": "s2",
+      "paperLabel": "§2"
+    },
+    {
+      "id": "edge-brane",
+      "title": "Prove the edge brane Lagrangian",
+      "statement": "The actual decorated edge parametrization is a Lagrangian embedding.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/Floer/V4/PairExistence/GraphLagrangians.lean"
+      ],
+      "evidence": "graphLagrangianObligation and graphBranes_valid at the corresponding decoration; NativePairsAudit.",
+      "legacyId": "edge-brane",
+      "group": "Graph geometry",
+      "paper": "s2",
+      "paperLabel": "§2"
+    },
+    {
+      "id": "torus-brane",
+      "title": "Prove the equator-product brane Lagrangian",
+      "statement": "The actual decorated equator-product parametrization is a Lagrangian embedding.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/Floer/V4/PairExistence/GraphLagrangians.lean"
+      ],
+      "evidence": "graphLagrangianObligation and graphBranes_valid at the corresponding decoration; NativePairsAudit.",
+      "legacyId": "torus-brane",
+      "group": "Graph geometry",
+      "paper": "s2",
+      "paperLabel": "§2"
+    },
+    {
+      "id": "pairs",
+      "title": "Select nondegenerate height pairs",
+      "statement": "Choose the actual selected height graph-pair family with nondegenerate native Hamiltonian chords.",
+      "status": "proved",
+      "needs": [
+        "vertex-brane",
+        "edge-brane",
+        "torus-brane"
+      ],
+      "files": [
+        "JainFirst/Floer/V4/PairExistence/RoundGraphHeightPairs.lean"
+      ],
+      "assumptions": "The same roundGraphHeightPairData G φ family is used in pairs, finite-generators and the selected height-weight atom; do not identify it with the older independent Sard selector.",
+      "evidence": "roundGraphHeightPairData; roundGraphHeightPairData_nondegenerate; roundGraphHeightPairData_nativeNondegenerate.",
+      "legacyId": "pairs",
+      "group": "Domains and selected data",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "pairs--disjoint-convention",
+      "title": "Prescribe the disjoint-pair Hamiltonian",
+      "statement": "In that same selected height family the Hamiltonian is identically zero exactly when the two supports are disjoint.",
+      "status": "proved",
+      "needs": [
+        "pairs"
+      ],
+      "files": [
+        "JainFirst/Floer/V4/PairExistence/RoundGraphHeightPairs.lean"
+      ],
+      "evidence": "roundGraphHeightPairData_zero_iff.",
+      "legacyId": "pairs",
+      "group": "Domains and selected data",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "common-weight",
+      "title": "Choose the selected common weight",
+      "statement": "The same selected graph-pair family admits one positive admissible weight below all its actual chord thresholds.",
+      "status": "proved",
+      "needs": [
+        "pairs"
+      ],
+      "files": [
+        "JainFirst/Floer/V4/PairExistence/RoundGraphHeightDecayAcceptance.lean"
+      ],
+      "assumptions": "Use the same selected height family as pairs and finite-generators, not an independently selected roundGraphPairData family.",
+      "evidence": "exists_roundGraphHeightPairData_chordDecayAcceptance, common δ/gap/AdmissibleWeight conclusion.",
+      "legacyId": "common-weight",
+      "group": "Domains and selected data",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "unary-ends",
+      "title": "Construct separated unary strip ends",
+      "statement": "Every two-punctured domain has the specified separated strip-like end germs.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/Floer/UnaryStripSmooth.lean",
+        "JainFirst/Floer/UnaryStripPerturbations.lean",
+        "JainFirst/Floer/UnaryStripBoundaryLabels.lean"
+      ],
+      "evidence": "unaryEndChart_contDiffOn and the unary end/translation-germ construction retained by UnaryPerturbationsAudit.",
+      "legacyId": "unary-ends",
+      "group": "Domains and selected data",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "finite-generators",
+      "title": "Prove the actual chord basis finite",
+      "statement": "The actual generator type of each selected graph pair is finite.",
+      "status": "proved",
+      "needs": [
+        "pairs"
+      ],
+      "files": [
+        "JainFirst/Floer/V4/PairExistence/RoundGraphHeightPairs.lean"
+      ],
+      "assumptions": "The identical selected roundGraphHeightPairData family from pairs.",
+      "evidence": "roundGraphHeightPairGenerators, constructed from roundGraphHeightPairData_nondegenerate and finite_chords_of_nondegenerate_endpoints.",
+      "legacyId": "finite-generators",
+      "group": "Domains and selected data",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "generic-strip-data",
+      "title": "Select regularity for every nonstationary strip",
+      "statement": "One selected parameter in the relative graph-pair family makes the actual centered derivative onto for every nonstationary native strip in every ordered chord stratum.",
+      "status": "proved",
+      "needs": [
+        "strip-chart-coverage",
+        "strip-fredholm",
+        "decay",
+        "generic-strip-data--frozen-family",
+        "generic-strip-data--same-hamiltonian"
+      ],
+      "files": [
+        "JainFirst/Floer/V4/PairExistence/RoundGraphRelativeGenericStrips.lean",
+        "JainFirst/Floer/V4/PairExistence/RoundGraphRelativeCenteredRegularity.lean"
+      ],
+      "assumptions": "This is all-index/all-nonstationary regularity, not only isolated index-one regularity.",
+      "evidence": "exists_roundGraphRelative_genericStripData; RoundGraphRelativeStripRegular.centered_derivative_onto.",
+      "legacyId": "generic-strip-data",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "generic-strip-data--frozen-family",
+      "title": "Retain the frozen chord neighborhoods",
+      "statement": "The same relative family used for the generic parameter is frozen on the original chord neighborhoods.",
+      "status": "proved",
+      "needs": [
+        "pairs"
+      ],
+      "files": [
+        "JainFirst/Floer/V4/PairExistence/RoundGraphRelativeGenericStrips.lean"
+      ],
+      "assumptions": "The family and selected parameter are identical to generic-strip-data, not independently reselected.",
+      "evidence": "RoundGraphRelativeHilbertPair.sameHamiltonian, frozen and endTime_round.",
+      "legacyId": "generic-strip-data",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "generic-strip-data--same-hamiltonian",
+      "title": "Retain the height Hamiltonian",
+      "statement": "The same generic-parameter family has the original prescribed height Hamiltonian.",
+      "status": "proved",
+      "needs": [
+        "pairs"
+      ],
+      "files": [
+        "JainFirst/Floer/V4/PairExistence/RoundGraphRelativeGenericStrips.lean"
+      ],
+      "assumptions": "Use the identical family and selected parameter; no independent selector.",
+      "evidence": "RoundGraphRelativeHilbertPair.sameHamiltonian.",
+      "legacyId": "generic-strip-data",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "strip-chart-coverage",
+      "title": "Identify the exact native map-ball image",
+      "statement": "The original completed zero-chart representation has image exactly a native compact-open map ball around its nonstationary centre.",
+      "status": "proved",
+      "needs": [
+        "strip-chart-coverage--open-embedding",
+        "strip-chart-coverage--native-map-recovery"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineSpatialNativeOpenImage.lean"
+      ],
+      "assumptions": "Same original trine tube, datum, full chords and accepted positive weight.",
+      "evidence": "exists_trineSpatialSectionZero_nonstationary_openEmbedding_of_native_map_ball.",
+      "legacyId": "strip-chart-coverage",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "strip-chart-coverage--continuous-reader",
+      "title": "Construct the continuous weighted reader",
+      "statement": "Every given genuine trine tube has a continuous reader for its original weighted state near the centre.",
+      "status": "proved",
+      "needs": [
+        "carriers"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineSpatialWeightedReadout.lean"
+      ],
+      "assumptions": "Its original physical background and trace planes remain fixed.",
+      "evidence": "exists_trineSpatial_weightedReadout.",
+      "legacyId": "strip-chart-coverage",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "strip-chart-coverage--native-map-recovery",
+      "title": "Recover states from native map closeness",
+      "statement": "Every sufficiently close native strip in the compact-open map topology has a regional weighted state with its actual brane traces in the original tube.",
+      "status": "proved",
+      "needs": [
+        "strip-zero-recovery",
+        "height-mixed-decay"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineSpatialNativeRecovery.lean",
+        "JainFirst/Pairwise/TrineSpatialNativeLocalCoverage.lean"
+      ],
+      "assumptions": "Small weighted state norm is not assumed.",
+      "evidence": "exists_trineSpatialTube_native_map_ball; exists_trineHeight_family_uniform_spatialLocalCoverage.",
+      "legacyId": "strip-chart-coverage",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "strip-chart-coverage--small-state-neighborhood",
+      "title": "Control every state neighborhood",
+      "statement": "On actual completed zeros sufficiently small native map distance forces the original state into any prescribed neighborhood of zero.",
+      "status": "proved",
+      "needs": [
+        "strip-fredholm",
+        "strip-chart-coverage--continuous-reader"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineSpatialNativeZeroSmallNeighborhood.lean"
+      ],
+      "evidence": "exists_trineSpatialTube_zero_mem_of_map_dist_lt; Fredholm value estimate.",
+      "legacyId": "strip-chart-coverage",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "strip-chart-coverage--open-embedding",
+      "title": "Prove the zero representation openly embeds",
+      "statement": "Near a nonstationary centre the actual zero-set representation is an open embedding in native strip space.",
+      "status": "proved",
+      "needs": [
+        "strip-zero-recovery--continuous-representation",
+        "strip-chart-coverage--small-state-neighborhood",
+        "strip-chart-coverage--native-map-recovery"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineSpatialNativeOpenImage.lean"
+      ],
+      "evidence": "exists_trineSpatialSectionZero_nonstationary_openEmbedding_of_native_map_ball, IsOpenEmbedding.",
+      "legacyId": "strip-chart-coverage",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "strip-zero-recovery",
+      "title": "Identify trine zeros with native strips",
+      "statement": "On the original regional trine domain completed-section vanishing is equivalent to representation by a native finite-energy strip.",
+      "status": "proved",
+      "needs": [
+        "strip-zero-recovery--native-strip",
+        "strip-zero-recovery--native-implies-zero"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineSpatialNativeZeroCriterion.lean"
+      ],
+      "assumptions": "Same tube map, original datum, full endpoints and accepted weight; not the uncompiled generic NativePairedCompletedZero drafts.",
+      "evidence": "trineSpatialSection_zero_iff_native_strip.",
+      "legacyId": "strip-zero-recovery",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "strip-zero-recovery--interior-smoothness",
+      "title": "Bootstrap interior zero smoothness",
+      "statement": "Every regional completed trine zero is smooth in the open strip.",
+      "status": "proved",
+      "needs": [
+        "spatial-sections--weak-equation"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineSpatialZeroRegularity.lean"
+      ],
+      "evidence": "trineSpatialSection_zero_smooth_interior.",
+      "legacyId": "strip-zero-recovery",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "strip-zero-recovery--boundary-smoothness",
+      "title": "Bootstrap both closed edges",
+      "statement": "Every regional completed trine zero is smooth through both closed strip edges.",
+      "status": "proved",
+      "needs": [
+        "strip-zero-recovery--interior-smoothness"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineSpatialZeroBoundary.lean"
+      ],
+      "evidence": "trineSpatialSection_zero_smooth_closedStrip.",
+      "legacyId": "strip-zero-recovery",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "strip-zero-recovery--physical-equation",
+      "title": "Recover the physical strip equation",
+      "statement": "Every regional completed trine zero satisfies the original manifold-valued strip equation.",
+      "status": "proved",
+      "needs": [
+        "strip-zero-recovery--boundary-smoothness",
+        "spatial-sections--weak-equation"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineSpatialZeroStrip.lean"
+      ],
+      "evidence": "trineSpatialSection_zero_core_and_equation.",
+      "legacyId": "strip-zero-recovery",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "strip-zero-recovery--finite-energy",
+      "title": "Derive finite original strip energy",
+      "statement": "Every regional completed trine zero has integrable original strip density.",
+      "status": "proved",
+      "needs": [
+        "strip-zero-recovery--physical-equation",
+        "height-mixed-decay"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineSpatialZeroEnergy.lean",
+        "JainFirst/Pairwise/TrineSpatialZeroStrip.lean"
+      ],
+      "assumptions": "Reference decay and certified actual tails are derived upstream; unknown zero energy is not a premise.",
+      "evidence": "memLp_trineSpatialTube_ambient_longitudinal_two; trine_stripFiniteEnergy_of_longitudinal_memLp.",
+      "legacyId": "strip-zero-recovery",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "strip-zero-recovery--native-strip",
+      "title": "Construct the native strip of a zero",
+      "statement": "The literal tube map of every such completed trine zero defines an original native Strip.",
+      "status": "proved",
+      "needs": [
+        "strip-zero-recovery--boundary-smoothness",
+        "strip-zero-recovery--physical-equation",
+        "strip-zero-recovery--finite-energy"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineSpatialZeroStrip.lean"
+      ],
+      "evidence": "exists_trineSpatialSectionZero_strip.",
+      "legacyId": "strip-zero-recovery",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "strip-zero-recovery--native-implies-zero",
+      "title": "Prove represented native maps solve the section",
+      "statement": "Any represented native strip in the same regional trine tube makes the original completed section vanish.",
+      "status": "proved",
+      "needs": [
+        "spatial-sections"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineSpatialNativeZeroCriterion.lean"
+      ],
+      "assumptions": "No section-zero premise is imposed on the represented native strip.",
+      "evidence": "trineSpatialSection_zero_of_native_map.",
+      "legacyId": "strip-zero-recovery",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "strip-zero-recovery--continuous-representation",
+      "title": "Prove native recovery continuous",
+      "statement": "Near a nonstationary centre the same zero-to-strip representation is continuous.",
+      "status": "proved",
+      "needs": [
+        "strip-zero-recovery--native-strip"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineSpatialZeroRepresentation.lean"
+      ],
+      "evidence": "exists_trineSpatialSectionZero_nonstationary_representation, continuity.",
+      "legacyId": "strip-zero-recovery",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "spatial-sections",
+      "title": "Construct the completed relative section",
+      "statement": "The actual relative-height residual defines a jointly smooth section on its original weighted completion.",
+      "status": "proved",
+      "needs": [
+        "carriers",
+        "spatial-sections--smooth-coefficients",
+        "spatial-sections--common-domain",
+        "spatial-sections--zeroth-smoothness"
+      ],
+      "files": [
+        "JainFirst/Native/StripSpatialSection.lean",
+        "JainFirst/Pairwise/TrineKleinHilbertSpatialSection.lean"
+      ],
+      "assumptions": "The original physical tube, background and coefficients are retained.",
+      "evidence": "contDiffOn_stripSpatialSection; exists_trineSpatial_jointSection_on.",
+      "legacyId": "spatial-sections",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "spatial-sections--smooth-coefficients",
+      "title": "Prove principal-coefficient smoothness",
+      "statement": "The actual varying principal coefficient is jointly smooth on its physical domain.",
+      "status": "proved",
+      "needs": [
+        "carriers"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineKleinHilbertSpatialCoefficients.lean",
+        "JainFirst/Pairwise/TrineKleinHilbertSpatialIdentification.lean"
+      ],
+      "evidence": "Actual coefficient smoothness used by exists_trineSpatial_jointSection_on.",
+      "legacyId": "spatial-sections",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "spatial-sections--common-domain",
+      "title": "Choose the common coefficient domain",
+      "statement": "Choose one open coefficient domain for the actual parameter family and tube-state neighborhood.",
+      "status": "proved",
+      "needs": [
+        "carriers"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineKleinHilbertSpatialSection.lean"
+      ],
+      "evidence": "exists_trineSpatial_jointCoefficientDomain.",
+      "legacyId": "spatial-sections",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "spatial-sections--state-derivative",
+      "title": "Identify the original state derivative",
+      "statement": "The completed section’s state derivative equals the original spatial linearization.",
+      "status": "proved",
+      "needs": [
+        "spatial-sections"
+      ],
+      "files": [
+        "JainFirst/Native/StripSpatialSection.lean",
+        "JainFirst/Pairwise/TrineKleinHilbertSpatialSection.lean"
+      ],
+      "evidence": "hasFDerivAt_stripSpatialSection_zero; exists_trineSpatial_jointSection_on.",
+      "legacyId": "spatial-sections",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "spatial-sections--frozen-window",
+      "title": "Choose one common frozen-tail window",
+      "statement": "One end window works for every parameter and completed state in one open neighborhood of zero.",
+      "status": "proved",
+      "needs": [
+        "spatial-sections--common-domain"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineSpatialFrozenWindow.lean"
+      ],
+      "assumptions": "The compactified tube continuity supplies the window; parameter-field decay is not assumed.",
+      "evidence": "exists_trineSpatial_uniformFrozenCoefficients.",
+      "legacyId": "spatial-sections",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "spatial-sections--completed-residual",
+      "title": "Identify the uncut completed residual",
+      "statement": "On that common neighborhood the original section equals the uncut weighted coordinate residual almost everywhere.",
+      "status": "proved",
+      "needs": [
+        "spatial-sections",
+        "spatial-sections--frozen-window"
+      ],
+      "files": [
+        "JainFirst/Native/SpatialRelativeWeakEquation.lean",
+        "JainFirst/Pairwise/TrineSpatialFrozenWindow.lean"
+      ],
+      "assumptions": "All completed states are quantified, not only the smooth core.",
+      "evidence": "spatialRelativeSection_ae; trineSpatial_relativeSection_ae.",
+      "legacyId": "spatial-sections",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "spatial-sections--weak-equation",
+      "title": "Derive the weak equation at each zero",
+      "statement": "Every completed zero in that same neighborhood satisfies the genuine weak Cauchy–Riemann equation.",
+      "status": "proved",
+      "needs": [
+        "spatial-sections--completed-residual"
+      ],
+      "files": [
+        "JainFirst/Native/SpatialRelativeWeakEquation.lean",
+        "JainFirst/Pairwise/TrineSpatialFrozenWindow.lean"
+      ],
+      "evidence": "spatialRelativeSection_zero_weakEquation; trineSpatial_relativeSection_zero_weakEquation.",
+      "legacyId": "spatial-sections",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "spatial-sections--zeroth-smoothness",
+      "title": "Prove zeroth-coefficient smoothness",
+      "statement": "The actual varying zeroth-order coefficient is jointly smooth on the same physical domain.",
+      "status": "proved",
+      "needs": [
+        "carriers"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineKleinHilbertSpatialCoefficients.lean",
+        "JainFirst/Pairwise/TrineKleinHilbertSpatialIdentification.lean"
+      ],
+      "evidence": "Actual coefficient smoothness used by exists_trineSpatial_jointSection_on.",
+      "legacyId": "spatial-sections",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "carriers",
+      "title": "Retain the completed strip value",
+      "statement": "The native jet completion has its canonical Sobolev value representative.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/Native/BlockF2Sobolev.lean"
+      ],
+      "assumptions": "Nonnegative weight on the original growing-weight completion.",
+      "evidence": "stripSobolevValue; stripSobolevValue_ae.",
+      "legacyId": "carriers",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "decay",
+      "title": "Prove all-order autonomous-tail decay",
+      "statement": "A native strip with nondegenerate round autonomous ends has all-order exponential chord asymptotics.",
+      "status": "proved",
+      "needs": [
+        "pairs"
+      ],
+      "files": [
+        "JainFirst/Floer/V4/PairExistence/StripAutonomousTailC1.lean",
+        "JainFirst/Floer/V4/PairExistence/ChordAutonomousTailJets.lean",
+        "JainFirst/Floer/V4/PairExistence/ChordNativeDecayTransport.lean"
+      ],
+      "assumptions": "Retain the actual autonomous-tail/round-end and nondegeneracy hypotheses.",
+      "evidence": "Autonomous-tail C1 convergence, all-order jet estimates and native chart transport in the listed modules.",
+      "legacyId": "decay",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "strip-fredholm",
+      "title": "Prove same-height Fredholmness",
+      "statement": "Every actual ordinary same-height section derivative is Fredholm on its original completion throughout one common positive interval.",
+      "status": "proved",
+      "needs": [
+        "spatial-sections--state-derivative",
+        "compact-multipliers",
+        "pairs",
+        "common-weight"
+      ],
+      "files": [
+        "JainFirst/Floer/V4/PairExistence/RoundGraphRelativeSpatialFredholm.lean"
+      ],
+      "assumptions": "Retain its original relative-height and locally round end hypotheses; no generic surjectivity.",
+      "evidence": "exists_roundGraphRelativePair_uniform_fredholm_spatialSectionCharts.",
+      "legacyId": "strip-fredholm",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "compact-multipliers",
+      "title": "Prove decaying multiplier compactness",
+      "statement": "An exponentially decaying zeroth-order coefficient gives a compact value-slot multiplier at the original weight.",
+      "status": "proved",
+      "needs": [
+        "carriers"
+      ],
+      "files": [
+        "JainFirst/Native/BlockF2CompactPerturbation.lean"
+      ],
+      "assumptions": "Finite-dimensional fibre, finite p>2 and nonnegative weight.",
+      "evidence": "isCompactOperator_stripGrowingValue_mul_of_exp_decay.",
+      "legacyId": "compact-multipliers",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "stationary-regularity",
+      "title": "Prove stationary surjectivity",
+      "statement": "The actual stationary full-state derivative for the selected graph-height family is surjective.",
+      "status": "proved",
+      "needs": [
+        "carriers",
+        "pairs",
+        "decay"
+      ],
+      "files": [
+        "JainFirst/Floer/V4/PairExistence/StationaryRoundGraphRegularity.lean"
+      ],
+      "assumptions": "Same selected common weight, actual chart and full-state derivative across all three atoms.",
+      "evidence": "exists_roundGraphHeight_stationaryRegularity, Surjective.",
+      "legacyId": "stationary-regularity",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "moving-boundary-index",
+      "title": "Compute the moving-boundary integer index",
+      "statement": "The actual weighted Euclidean moving-boundary strip operator has the finite-modal integer index formula.",
+      "status": "proved",
+      "needs": [
+        "carriers"
+      ],
+      "files": [
+        "JainFirst/Native/StripAnalysis/StripEuclideanMovingBoundaryIndex.lean"
+      ],
+      "assumptions": "Smooth Lagrangian projectors with C1 endpoint decay, transverse limit planes, an endpoint inverse interval and reference Fredholmness are explicit hypotheses.",
+      "evidence": "exists_index_stripEuclidean_of_movingBoundary, integer index conclusion.",
+      "legacyId": "moving-boundary-index",
+      "group": "Weighted strip analysis",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "signed-classes",
+      "title": "Compute the normalized class boundary",
+      "statement": "The normalized labelled ordinary-strip class has integral boundary equal to its input chord charge minus its output chord charge.",
+      "status": "proved",
+      "needs": [
+        "signed-classes--reversal-filler"
+      ],
+      "files": [
+        "JainFirst/Floer/NormalizedPolygonClass.lean",
+        "JainFirst/Floer/ConfigurationEndCharges.lean"
+      ],
+      "assumptions": "Specialize the existing all-arity theorem to arity one with the original full endpoint paths.",
+      "evidence": "FilledPolygon.normalizedPolygonClassWithLabels_boundary; configurationClass_boundary_endCharges.",
+      "legacyId": "signed-classes",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "signed-classes--reversal-filler",
+      "title": "Compute the reversal filler boundary",
+      "statement": "The output-chord reversal filler has the exact integral boundary required for input-minus-output normalization.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/Floer/ChordReversalChains.lean"
+      ],
+      "evidence": "outputReversalChain_boundary; outputReversalClass_boundary.",
+      "legacyId": "signed-classes",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "disc-index",
+      "title": "Compute the glued disc index",
+      "statement": "The actual glued disc operator has real index equal to its complex rank plus the Maslov index of its glued boundary loop.",
+      "status": "proved",
+      "needs": [
+        "disc-index--fredholm"
+      ],
+      "files": [
+        "JainFirst/DiscRiemannRoch.lean",
+        "JainFirst/Unconditional/Polygon/Caps/Excision/AssemblyIndex.lean"
+      ],
+      "assumptions": "Finite p>2 and the actual C1 maximal totally real glued boundary loop.",
+      "evidence": "boundaryDbarL_isFredholm_index_maslov; excision_index_maslov.",
+      "legacyId": "disc-index",
+      "group": "Native charts and local index",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "disc-index--fredholm",
+      "title": "Prove the glued disc operator Fredholm",
+      "statement": "The actual closed-disc operator with that C1 totally real glued boundary loop is Fredholm.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/DiscRiemannRoch.lean"
+      ],
+      "assumptions": "Finite p>2; no arbitrary nonsmooth boundary regularity is inferred.",
+      "evidence": "boundaryDbarL_isFredholm_index_maslov, IsFredholm.",
+      "legacyId": "disc-index",
+      "group": "Native charts and local index",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "compact-disc-completion-map",
+      "title": "Embed the native disc completion closedly",
+      "statement": "The literal compact-disc smooth-jet completion maps by a closed embedding into the weak DiscW1p graph.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/Native/CompactDiscWeakCompletion.lean"
+      ],
+      "assumptions": "Original area-measure norms and arbitrary prescribed real boundary planes; this is the forward map.",
+      "evidence": "compactDiscWeakL_isClosedEmbedding.",
+      "legacyId": "compact-disc-completion-map",
+      "group": "Native charts and local index",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    }
+  ]
+}
