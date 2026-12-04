@@ -34,7 +34,7 @@ The [original bundled records](bundled.html) preserve all 208 cards before this 
 
 ## Rebuild
 
-The graph is arranged in seven lightly shaded proof areas, divided into 27 smaller panels. The area shortcuts zoom to a region; **Fit** returns to the whole proof. Node colors still indicate proof status. Connections between panels are lighter, and hovering or focusing a node highlights its incoming and outgoing arrows.
+The graph is arranged in seven lightly shaded proof areas, divided into 27 smaller panels. Within each panel, prerequisites are above their results and dependency arrows run downward. The area shortcuts zoom to a region; **Fit** returns to the whole proof. Node colors still indicate proof status. Connections between panels are lighter, and hovering or focusing a node highlights its incoming and outgoing arrows.
 
 The area assignments are in `layout_areas.json`; they do not change the mathematical groups, statements or dependencies. The positions are saved in the frozen layout and reused by ordinary rebuilds. An explicitly requested visual reorganization uses `python3 blueprint/build.py --relayout "the user request"`; that command checks that the mathematical structure is unchanged.
 

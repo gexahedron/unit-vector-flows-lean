@@ -23,4 +23,5 @@
 
 - Keep the visual areas and smaller panels in `blueprint/layout_areas.json` separate from the mathematical node records.
 - Ordinary status and evidence updates must reuse the frozen node positions. Do not regenerate the layout as part of those updates.
+- Inside every visual panel, place prerequisites above their results. Do not switch individual panels to a left-to-right layout for compactness.
 - Use `blueprint/build.py --relayout` for an explicitly requested visual reorganization; it must reject changes to the mathematical structure.

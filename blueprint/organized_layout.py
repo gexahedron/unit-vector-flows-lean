@@ -64,10 +64,8 @@ def local_layout(nodes, direction):
 
 
 def choose_panel_layout(nodes):
-    candidates = [local_layout(nodes, direction) for direction in ("TB", "LR")]
-    def score(p):
-        return max(p["width"] / 1850, p["height"] / 1050) + .08 * (p["width"] * p["height"] / 1e6)
-    return min(candidates, key=score)
+    """Keep prerequisites above their results in every panel."""
+    return local_layout(nodes, "TB")
 
 
 def pack_items(items, target_width, gap=30):

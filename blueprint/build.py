@@ -141,10 +141,21 @@ def fixed_graph(data):
         area_of = dict(memberships)
         panel_of = {key: panel['id'] for area in areas for panel in area['panels']
                     for key in panel['nodeIds']}
+        def node_y(key):
+            node = svg_nodes[key]
+            ellipse = node.find(f'.//{{{SVG_NS}}}ellipse')
+            if ellipse is not None:
+                return float(ellipse.get('cy'))
+            polygon = node.find(f'.//{{{SVG_NS}}}polygon')
+            ys = [float(point.split(',')[1]) for point in polygon.get('points').split()]
+            return (min(ys) + max(ys)) / 2
         for group in groups:
             if group.get('class') != 'edge':
                 continue
             source, target = group.find(f'{{{SVG_NS}}}title').text.split('->')
+            if panel_of[source] == panel_of[target]:
+                assert node_y(source) < node_y(target), \
+                    f'Panel dependency must run top-to-bottom: {source} -> {target}'
             group.set('data-cross-area', str(area_of[source] != area_of[target]).lower())
             group.set('data-cross-panel', str(panel_of[source] != panel_of[target]).lower())
         area_groups = {group.get('data-area-id'): group for group in groups
