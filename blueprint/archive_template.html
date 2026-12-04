@@ -32,11 +32,12 @@ ul { padding-left:20px; } [hidden] { display:none; }
 const data=/*ARCHIVED_DATA*/;
 const active=new Map(data.active.map(n=>[n.id,n]));
 const nodes=new Map(data.nodes.map(n=>[n.id,n]));
+const others=new Map((data.otherRecords||[]).map(n=>[n.id,n]));
 const names={proved:'Formalized',partial:'Partial',open:'Open',conditional:'Conditional'};
 const records=document.getElementById('records'), search=document.getElementById('search');
 const cards=[];
 function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;}
-function nodeLink(id){const n=nodes.get(id)||active.get(id),a=el('a',n?.title||id);a.href=(active.has(id)?'index.html':'archived.html')+'#'+encodeURIComponent(id);return a;}
+function nodeLink(id){const n=nodes.get(id)||active.get(id)||others.get(id),a=el('a',n?.title||id);a.href=(nodes.has(id)?(data.recordPath||'archived.html'):active.has(id)?'index.html':others.get(id)?.path||'archived.html')+'#'+encodeURIComponent(id);return a;}
 for(const n of data.nodes){
   const card=el('details');card.id=n.id;
   const summary=el('summary',n.title),meta=el('span',null,'meta');
@@ -62,7 +63,8 @@ function filter(){const q=search.value.trim().toLowerCase();let shown=0;for(cons
 function showHash(){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;
   if(active.has(id)){location.replace('index.html#'+encodeURIComponent(id));return;}
   let card=document.getElementById(id);
-  if(!card){const target=data.aliases?.[id]?.find(k=>nodes.has(k));if(target)card=document.getElementById(target);}
+  if(!card&&others.has(id)){location.replace(others.get(id).path+'#'+encodeURIComponent(id));return;}
+  if(!card){const target=data.aliases?.[id]?.find(k=>nodes.has(k)||active.has(k)||others.has(k));if(target){if(nodes.has(target))card=document.getElementById(target);else{location.replace(nodeLink(target).href);return;}}}
   if(card){search.value='';filter();card.open=true;card.scrollIntoView();}
 }
 search.addEventListener('input',filter);window.addEventListener('hashchange',showHash);filter();showHash();

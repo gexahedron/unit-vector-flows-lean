@@ -147,7 +147,7 @@ def write_page(template, data, svg):
     status_counts = Counter(node["status"] for node in data["nodes"])
     legend = "\n".join(
         f'    <span><i class="key {status}"></i>{label} ({status_counts[status]})</span>'
-        for status, label in STATUS_NAMES.items()
+        for status, label in STATUS_NAMES.items() if status_counts[status]
     )
     page = template.replace("/*BLUEPRINT_DATA*/", payload)
     page = page.replace("<!--BLUEPRINT_DAG-->", svg)
@@ -158,6 +158,8 @@ def write_page(template, data, svg):
 
 def preserved_routes(data):
     """Keep the displayed graph on the reviewed route and retain every old record."""
+    if data['meta'].get('atomicPlan'):
+        return preserved_atomic_routes(data)
     manifest = json.loads((HERE / "pruning/manifest.json").read_text())
     for name, digest in manifest["before"].items():
         assert hashlib.sha256((HERE / "pruning" / name).read_bytes()).hexdigest() == digest, \
@@ -205,6 +207,99 @@ def preserved_routes(data):
     return archive
 
 
+def preserved_atomic_routes(data):
+    """Validate the single-action graph without deleting its bundled ancestry."""
+    directory = HERE / 'atomic'
+    manifest = json.loads((directory / 'manifest.json').read_text())
+    for name, digest in manifest['preserved'].items():
+        path = (HERE / name).resolve()
+        assert path.is_relative_to(HERE) and path.is_file()
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, \
+            f'Preserved blueprint history changed: {name}'
+    baseline = json.loads((directory / 'before-milestones.json').read_text())
+    assert not baseline['meta'].get('atomicPlan')
+    archive = preserved_routes(baseline)
+    for node in baseline['nodes']:
+        for name in node['files']:
+            path = (ROOT / name).resolve()
+            assert path.is_relative_to(ROOT) and path.is_file(), f'Original bundled source lost: {name}'
+    catalogue = json.loads((directory / 'catalogue.json').read_text())
+    candidates = {node['id']: node for node in catalogue['nodes']}
+    assert len(candidates) == len(catalogue['nodes']), 'Duplicate action in atomic catalogue'
+    legacy = {node['id'] for node in baseline['nodes']}
+    coverage = json.loads((directory / 'coverage.json').read_text())
+    assert set(coverage['nodes']) == legacy, 'Every bundled record needs a preservation/decomposition decision'
+    for node in baseline['nodes']:
+        original_digest = hashlib.sha256(json.dumps(node, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+        assert coverage['nodes'][node['id']]['originalSha256'] == original_digest, \
+            f'Original bundled record lost or changed: {node["id"]}'
+    decisions = json.loads((directory / 'decisions.json').read_text())['nodes']
+    assert set(decisions) == set(candidates), 'Every candidate action needs a relevance decision'
+    live = {node['id']: node for node in data['nodes']}
+    assert len(live) == len(data['nodes']) and set(live) <= set(candidates)
+    for key, node in candidates.items():
+        assert node['legacyId'] in legacy
+        assert node['status'] in {'proved', 'open', 'conditional'}, f'Bundled progress status: {key}'
+        assert isinstance(node['statement'], str) and node['statement'].strip()
+        assert not set(node) & {'done', 'partial', 'todo', 'scopeNote', 'summary'}, \
+            f'Bundled work list in action: {key}'
+        assert decisions[key]['reason'], f'Missing proof-relevance reason: {key}'
+        if key in live:
+            assert node == live[key], f'Unreviewed action change: {key}'
+            assert decisions[key]['action'] == 'keep'
+        else:
+            assert decisions[key]['action'] == 'preserve-only'
+        for name in node['files']:
+            path = (ROOT / name).resolve()
+            assert path.is_relative_to(ROOT) and path.is_file(), f'Preserved action source lost: {name}'
+    required = set()
+
+    def require(key):
+        assert key in live, f'Full proof refers to a pruned/missing action: {key}'
+        if key not in required:
+            required.add(key)
+            for dependency in live[key]['needs']:
+                require(dependency)
+
+    require(data['meta']['proofRoot'])
+    assert required == set(live), 'Unneeded actions remain outside the full-proof prerequisite closure'
+    data['meta']['archivedView'] = baseline['meta']['archivedView']
+    data['meta']['bundledView'] = {'path': 'bundled.html', 'ids': sorted(legacy - set(live))}
+    return archive
+
+
+def write_bundled_history(data):
+    """Keep the original multi-claim cards available outside the active diagram."""
+    baseline = json.loads((HERE / 'atomic/before-milestones.json').read_text())
+    references = json.loads((HERE / 'atomic/before-math-references.json').read_text())
+    payload = {
+        'nodes': baseline['nodes'], 'active': [],
+        'recordPath': 'bundled.html',
+        'otherRecords': [dict(id=node['id'], title=node['title'], path='archived.html')
+                         for node in json.loads((HERE / 'archived.json').read_text())['nodes']],
+        'aliases': baseline['meta'].get('aliases', {}),
+        'mathReferences': references['references'],
+        'mathSources': {
+            key: {field: source.get(field) for field in ('author', 'title', 'edition', 'url', 'linkType')}
+            for key, source in references['sources'].items()
+        },
+    }
+    for node in payload['nodes']:
+        node['archiveReason'] = 'Original bundled record preserved before the single-action proof revision.'
+        binding = references['nodes'][node['id']]
+        node['mathReferences'] = binding['references']
+        node['mathContext'] = binding['context']
+        node['mathReferenceNote'] = binding.get('note', '')
+    template = (HERE / 'archive_template.html').read_text()
+    template = template.replace('Archived proof routes', 'Preserved bundled records')
+    template = template.replace('archived.html', 'bundled.html')
+    template = template.replace('href="archived.json"', 'href="atomic/before-milestones.json"')
+    template = template.replace('href="pruning/decisions.json"', 'href="atomic/decisions.json"')
+    template = template.replace('Pruning decisions', 'Action relevance decisions')
+    page = template.replace('/*ARCHIVED_DATA*/', json.dumps(payload, ensure_ascii=False).replace('<', '\\u003c'))
+    (HERE / 'bundled.html').write_text(page)
+
+
 def write_archive(data, archive):
     """Publish the preserved statements separately from the current proof DAG."""
     catalogue = json.loads((HERE / "pruning/catalogue.json").read_text())
@@ -212,6 +307,10 @@ def write_archive(data, archive):
     assert references["nodes"].keys() == {node["id"] for node in catalogue["nodes"]}
     payload = json.loads(json.dumps(archive))
     payload["active"] = [{"id": node["id"], "title": node["title"]} for node in data["nodes"]]
+    if data['meta'].get('atomicPlan'):
+        bundled = json.loads((HERE / 'atomic/before-milestones.json').read_text())
+        payload['otherRecords'] = [dict(id=node['id'], title=node['title'], path='bundled.html')
+                                   for node in bundled['nodes']]
     payload["aliases"] = catalogue["meta"].get("aliases", {})
     payload["mathReferences"] = references["references"]
     payload["mathSources"] = {
@@ -306,6 +405,8 @@ def main():
                         help='Optionally recheck the external PDF editions in this local directory')
     args = parser.parse_args()
     data = json.loads((HERE / "milestones.json").read_text())
+    if (HERE / 'atomic/manifest.json').exists():
+        assert data['meta'].get('atomicPlan'), 'An older bundled revision cannot replace the single-action blueprint'
     archive = preserved_routes(data)
     nodes = {node["id"]: node for node in data["nodes"]}
     assert len(nodes) == len(data["nodes"]), "Duplicate node IDs"
@@ -356,6 +457,8 @@ def main():
     svg = fixed_graph(data)
     write_page(template, data, svg)
     write_archive(data, archive)
+    if data['meta'].get('atomicPlan'):
+        write_bundled_history(data)
     print(f"Built the single frozen blueprint: {len(nodes)} nodes, "
           f"{sum(len(n['needs']) for n in nodes.values())} arrows; "
           f"{len(archive['nodes'])} preserved separately in the archive. "

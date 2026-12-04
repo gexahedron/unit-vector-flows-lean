@@ -128,15 +128,10 @@ function show(id) {
   const n = nodes.get(id); if(!n){showAlias(id);return;}
   body.replaceChildren();
   const h=element('h2',n.title); h.id='detail-title'; body.append(h);
-  body.append(element('p',`${n.mathContext} · ${statusNames[n.status]}`,'meta'));
-  body.append(element('p',n.summary));
+  body.append(element('p',`${n.paperLabel} · ${statusNames[n.status]}`,'meta'));
+  body.append(element('p',n.statement));
+  if(n.assumptions) body.append(element('p',n.assumptions,'meta'));
   showMathReferences(n);
-  if(n.scopeNote) body.append(element('p',n.scopeNote));
-  for(const [key,label] of [['done','Formalized'],['partial','Partly formalized'],['todo','Remaining']]) {
-    if(!n[key]?.length)continue;
-    body.append(element('h3',label)); const ul=element('ul');
-    for(const text of n[key])ul.append(element('li',text)); body.append(ul);
-  }
   if(n.needs.length) {
     body.append(element('h3','Dependencies')); const p=element('p');
     n.needs.forEach((key,i)=>{ if(i)p.append(', '); const a=element('a',nodes.get(key).title); a.href='#'+key; a.onclick=e=>{e.preventDefault();show(key);}; p.append(a); }); body.append(p);
@@ -160,7 +155,12 @@ function showAlias(id) {
     location.replace(previous.path+'#'+encodeURIComponent(id));
     return;
   }
-  const targets=data.meta.aliases?.[id]; if(!targets)return;
+  const targets=data.meta.aliases?.[id];
+  if(!targets) {
+    const bundled=data.meta.bundledView;
+    if(bundled?.ids.includes(id)) location.replace(bundled.path+'#'+encodeURIComponent(id));
+    return;
+  }
   if(targets.length===1){show(targets[0]);return;}
   body.replaceChildren(); const h=element('h2','Milestones'); h.id='detail-title'; body.append(h);
   const list=element('ul');

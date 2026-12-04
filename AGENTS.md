@@ -10,3 +10,11 @@
 - Do not display “Archived routes” or another archive-navigation link in the main header. Preserve the archive files and historical formalizations.
 - Keep verification details in the evidence metadata and documentation. Future revision updates must preserve this header policy.
 - Rebuild the actual `blueprint/index.html`; do not deliver updates in a separate preview directory.
+
+## Blueprint nodes and pruning
+
+- Each active node represents exactly one self-contained mathematical statement or action. Split independent conclusions and obligations into separate nodes; do not bundle them in `Formalized`/`Remaining` lists, a scope paragraph, or a record-construction title.
+- Give each action its own honest status and precise hypotheses. A narrower proved implication does not close an unmet geometric construction.
+- Keep only the prerequisites of the chosen full proof in the active graph. Prune unnecessary tasks whether completed or unfinished, including obsolete alternatives, duplicate conclusions, verification chores and proof-development history.
+- Preserve pruned Lean formalizations, source references and original node records outside the active blueprint. Never reintroduce a task merely because an older revision included it.
+- When splitting properties of selected data, keep the same selected witnesses throughout the proof.
