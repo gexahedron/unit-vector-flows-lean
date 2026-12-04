@@ -1,6 +1,6 @@
 # Remaining work after Formalization 53
 
-The actual [blueprint](blueprint/index.html) contains 535 actions and 1049 arrows, exactly the chosen full-proof prerequisite closure. `GenericFiniteCountWitnessConstruction` and the unconditional graph theorem remain open. R52’s 35 and R53’s 41 additive sources have independent mathematical and delivered-producer-evidence acceptance at their exact scopes; local Darwin replay is pending. The manuscript remains R45.
+The actual [blueprint](blueprint/index.html) contains 535 actions and 1050 arrows, exactly the chosen full-proof prerequisite closure. `GenericFiniteCountWitnessConstruction` and the unconditional graph theorem remain open. R52’s 35 and R53’s 41 additive sources have independent mathematical and delivered-producer-evidence acceptance at their exact scopes; local Darwin replay is pending. The manuscript remains R45.
 
 1. **Recover the retained local-S corrections.** Construct smooth finite-energy native strips with exactly the completed physical maps and the original ends, datum and positive weight. R52 already proves native Fredholm index two, exact original total-energy addition and compact escape for every **supplied** genuine strip `g` with literal full compactified-map equality `g.map = C.physicalMap`. These implications do not construct g or its finite-energy field. The stronger old-splice/native-operator identity is unused by the chosen index route and stays outside the active graph.
 
