@@ -116,6 +116,19 @@ the horizontal upper cylinder. -/
 def incomingPlanarSlopePlanes (m : ℝ) (b : Bool) (_s : ℝ) : Submodule ℝ ℂ :=
   if b then scalarStripRealLine else Submodule.span ℝ ({1 + (m : ℂ) * Complex.I} : Set ℂ)
 
+/-- The lower line in the scalar model is written in the unrotated
+physical graph frame. -/
+theorem incomingPlanarSlopePlanes_lower (m s : ℝ) :
+    incomingPlanarSlopePlanes m false s =
+      Submodule.span ℝ ({1 + (m : ℂ) * Complex.I} : Set ℂ) := by
+  rfl
+
+/-- On the horizontal cylinder the original upper line is independent
+of both the lower graph slope and the longitudinal coordinate. -/
+theorem incomingPlanarSlopePlanes_upper (m s : ℝ) :
+    incomingPlanarSlopePlanes m true s = scalarStripRealLine := by
+  rfl
+
 /-- Invertibility for the unrotated slope problem on its own physical
 growing weighted source and target. The full ambient direct-sum
 identification is a separate step. -/
@@ -210,3 +223,11 @@ end JainFirst.Pairwise
 /-- info: 'JainFirst.Pairwise.exists_incomingCrossing_planarSlopeWeightCap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Pairwise.exists_incomingCrossing_planarSlopeWeightCap
+
+/-- info: 'JainFirst.Pairwise.incomingPlanarSlopePlanes_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.incomingPlanarSlopePlanes_lower
+
+/-- info: 'JainFirst.Pairwise.incomingPlanarSlopePlanes_upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.incomingPlanarSlopePlanes_upper
