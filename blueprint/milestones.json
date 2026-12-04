@@ -574,7 +574,8 @@
       "conditional": "A checked deduction awaits the geometric inputs explicitly linked by conditionalOn; it does not prove those inputs."
     },
     "sourceAudit": "evidence/complete-source-audit.json",
-    "sourceAuditScope": "Complete source/hypothesis/dependency/status/atomicity/witness/relevance audit of every original active action, followed by independent repair review. No fresh whole-project Lean replay."
+    "sourceAuditScope": "Complete source/hypothesis/dependency/status/atomicity/witness/relevance audit of every original active action, followed by independent repair review. No fresh whole-project Lean replay.",
+    "nativeDiscGraphAttachments": "evidence/native-disc-graph-attachments.json"
   },
   "nodes": [
     {
@@ -2797,9 +2798,15 @@
         "JainFirst/Floer/GraphStageDiscEnergy.lean",
         "JainFirst/Floer/GraphStageSphereArea.lean",
         "JainFirst/Floer/GraphStageDiscStableReduction.lean",
-        "JainFirst/Floer/GraphStageDiscStableAudit.lean"
+        "JainFirst/Floer/GraphStageDiscStableAudit.lean",
+        "JainFirst/Pairwise/GraphStageNativeStableArea.lean",
+        "JainFirst/Pairwise/GraphStageNativeStableReduction.lean",
+        "JainFirst/Pairwise/GraphStageNativeAudit.lean",
+        "JainFirst/Pairwise/GraphVertexNativeStableArea.lean",
+        "JainFirst/Pairwise/GraphVertexNativeStableReduction.lean",
+        "JainFirst/Pairwise/GraphVertexNativeAudit.lean"
       ],
-      "evidence": "For every tame structure on the original graph product, physical stage-disc areas are integral multiples of 2pi and nonconstant sphere areas are at least 4pi. An existing original StableMarkedDisc of total energy 2pi has no spheres and no nodes: the energy gap leaves one live disc, and the original stability flags exclude all ghosts. graphStageStable_single_disc retains the original root map, mark, total full class and evaluation; under the round structure the root has the literal hemisphere normal form. This reduces an existing stable carrier. Extraction of such a limit, original-topology convergence, no-neck conservation and construction of the required compactified configuration spaces remain open. See evidence/graph-stage-stable-reduction.json. Update, 4 Dec: the equation clause of ParametrizedConverges at the disc vertex of a minimal-disc limit (target one-form 0 and the label structure, along bubble rescaling windows) is the separate action equation-convergence--disc-window-data; equation-convergence and equation-convergence--physical-data are principal-only. The map clauses along the rescaling gauge and the node-collapse clauses at that vertex remain part of this action. Update, 4 Dec (later): equation-convergence--disc-window-data is Formalized. Its general form assumes that the pulled-back strip time of the disc-vertex gauges converges to the boundary time; this is proved for the boundary rescaling windows (node flag at 1), so the producer of minimal-disc limits must use those windows at the disc vertex or prove that time convergence for its own gauges (discVertex_equationConverges, discVertex_equationConverges_boundaryWindow in JainFirst/Unconditional/DiscWindowData/ConsumerFit.lean).",
+      "evidence": "For every tame structure, the physical energy of an existing original vertex or stage marked disc tree is pi times the actual determinant Maslov of that same total full integral class. The exact sphere component source class is retained. A stable tree of native Maslov two has no spheres and no nodes; its original root, mark, total class and evaluation give an element of the original Maslov-two fibre. Under the fixed round structure its entire map has the single active vertex factor or literal stage hemisphere normal form. This proves reduction of an existing stable carrier. Extraction of such a limit, original-topology convergence, no-neck conservation and the compactified configuration spaces remain open. The separately proved equation-convergence--disc-window-data action supplies the equation clause with zero one-form and round label structure on its explicit boundary rescaling windows, with node flag 1 and positive scales tending to zero. A producer using other disc-vertex gauges must prove TimeCollapses for those same gauges; principal-window data convergence does not supply it. The native consumer also requires the actual UnaryStripData and pairData = P(s) bridge and a disc label with structure J0. Map convergence and node-collapse at that same vertex remain part of this compactification action. Existing stable-tree reduction supplies none of those limit, gauge or native-geometry constructions. See evidence/graph-stage-native.json and evidence/graph-vertex-native.json.",
       "legacyId": "ordinary-low-dimensional-compactification",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -3563,10 +3570,12 @@
       ],
       "files": [
         "JainFirst/Pairwise/GraphEndpoint.lean",
-        "JainFirst/Pairwise/FiniteStageCountEndpoint.lean"
+        "JainFirst/Pairwise/FiniteStageCountEndpoint.lean",
+        "JainFirst/Pairwise/GraphOrdinaryDiscPotential.lean",
+        "JainFirst/Pairwise/GraphOrdinaryDiscPotentialAudit.lean"
       ],
       "assumptions": "At the endpoint f is exactly GenericCirculation.circulation G hb in its fixed generic coefficient field. More general field statements must retain the actual compatible unit-weight/potential hypotheses, not arbitrary edge units.",
-      "evidence": "This precise attachment remains unmet; interface or uncompiled source text is not proof.",
+      "evidence": "The two complete original boundary potentials now cancel for every member of the same OrdinaryStageFamily, with its own frozen structures, actual determinant Maslov maps, original graph branes and fixed generic circulation. The actual final-time frame uses its existing common-background branes and exact pushed lower structure. The geometric curved strip identity still requires the compactified one-dimensional boundary and coherent gluing; consequently this differential-square action remains open. No hSquare premise is removed from the finite endpoint. See evidence/graph-ordinary-disc-potential.json.",
       "legacyId": "pair-square",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -3621,8 +3630,8 @@
     {
       "id": "pair-square--same-family-potential-cancellation",
       "title": "Cancel the same-family curvature",
-      "statement": "The required boundary potentials cancel for the same selected stage family P over the chosen characteristic-two coefficient field.",
-      "status": "open",
+      "statement": "For every member P of the same prescribed OrdinaryStageFamily and the already chosen characteristic-two generic circulation, the two complete original boundary disc potentials cancel at every ordinary stage.",
+      "status": "proved",
       "needs": [
         "ordinary-stage-data--round-boundary-data",
         "ordinary-stage-data--transported-boundary-data",
@@ -3640,14 +3649,23 @@
         "JainFirst/Pairwise/GraphVertexRoundDiscPotential.lean",
         "JainFirst/Pairwise/GraphVertexRoundPotentialAudit.lean",
         "JainFirst/Pairwise/GraphStageRoundPotential.lean",
-        "JainFirst/Pairwise/GraphStageRoundPotentialAudit.lean"
+        "JainFirst/Pairwise/GraphStageRoundPotentialAudit.lean",
+        "JainFirst/Pairwise/GraphOrdinaryDiscPotential.lean",
+        "JainFirst/Pairwise/GraphNativeDiscTransport.lean",
+        "JainFirst/Pairwise/GraphNativeDiscTransportCounts.lean",
+        "JainFirst/Pairwise/GraphVertexNativePotential.lean",
+        "JainFirst/Pairwise/GraphStageNativePotential.lean",
+        "JainFirst/Pairwise/GraphOrdinaryDiscPotentialAudit.lean",
+        "JainFirst/Pairwise/GraphNativeDiscTransportAudit.lean",
+        "JainFirst/Pairwise/GraphStageNativeAudit.lean",
+        "JainFirst/Pairwise/GraphVertexNativeAudit.lean"
       ],
-      "evidence": "The complete original fixed-round vertex count now equals the full sum of squared incident units divided by their vertex product and vanishes for the same conserved characteristic-two circulation. The complete original graph-stage degree-one count is the sum of the two identical inverse edge units at each inactive dart and vanishes without an additional flow condition. Both computations use the literal coefficient images of the original integral branes. The existing discPotential consumers retain their actual calibration boundary: the stage theorem supplies an unchanged Maslov function with an explicit degree-one calibration. Attachment to the same selected family P, its true native determinant Maslov and its actual round or transported boundary structures remains open. See evidence/graph-vertex-round-potential.json and evidence/graph-stage-round-potential.json.",
+      "evidence": "boundaryStructure_eq_round proves the actual frozen lower and upper structures of the same family member, including its protected base stage. Finiteness of both complete native Maslov-two fibres follows from the actual determinant classifications. lowerPotential_eq_zero and upperPotential_eq_zero compute the existing Floer.discPotential with original branes and full classes; boundaryPotentials_generic_cancel proves their cancellation with the same generic circulation. The actual chordFinalFrameData of that same P has its precise Hamiltonian-pushed lower structure and unchanged upper structure. The final-frame cancellation uses the existing chordFinalFrameBranes over their unchanged common background; equality of inverse relative pair maps and Hamiltonian homotopy identify its coefficient evaluations with the transported original full classes. Strict source-aware kernel and exhaustive actual-origin/exported-head/standard-axiom audit evidence: evidence/graph-ordinary-disc-potential.json. Regular selection of P remains a separate construction. The actual curved strip identity and geometric boundary/collar construction remain open. The image Maslov is the genuine original determinant transported through the actual inverse relative pair map; these files do not calibrate a separately defined target determinant.",
       "legacyId": "pair-square",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
       "paperLabel": "§3",
-      "assumptions": "The coefficient units are exactly f = GenericCirculation.circulation G hb, with its vertex conservation relations, in the chosen generic characteristic-two field."
+      "assumptions": "Fix the same graph G, incidence numbering φ, height a, local height family F and parameter aL, and retain P : OrdinaryStageFamily G φ a F aL throughout. Use its actual frozen structures, the original mixedStageDiscMaslov, original unitBranes and exactly GenericCirculation.circulation G hb. The result is a universal property of every allowed P, and therefore of the later regularly selected member; it does not select P or assume the curved identity."
     },
     {
       "id": "mixed-regularity",
@@ -4345,10 +4363,16 @@
         "round-minimal-disc-charts--remaining-slice-onto"
       ],
       "files": [
-        "JainFirst/Floer/RoundDiscEndpointChart.lean"
+        "JainFirst/Floer/RoundDiscEndpointChart.lean",
+        "JainFirst/Pairwise/NativeHeightTorusEndpoint.lean",
+        "JainFirst/Pairwise/NativeHeightTorusEndpointAudit.lean",
+        "JainFirst/Pairwise/GraphStageNativeFibre.lean",
+        "JainFirst/Pairwise/GraphVertexNativeEnergy.lean",
+        "JainFirst/Pairwise/NativeHeightTrineEndpoint.lean",
+        "JainFirst/Pairwise/NativeHeightTrineEndpointAudit.lean"
       ],
       "assumptions": "Original universal endpoint contract; completed branches below retain their exact brane, structure, class and common witnesses.",
-      "evidence": "This precise attachment remains unmet; interface or uncompiled source text is not proof.",
+      "evidence": "The complete original native Maslov-two graph fibres are classified with their full classes and maps. NativeHeightTrineEndpoint and NativeHeightTorusEndpoint additionally supply the existing full DiscEndpointAcceptance at both literal local boundaries of the same F.data a, using its actual frozen structures and genuine native determinant indices. The lower endpoint brane is proved equal to trineArcBrane false with its identical intrinsic atlas and physical embedding; the upper endpoint uses the exact original inverse coordinate-class map. For q>2 these local endpoints retain the original completed nonlinear CR realization, marked quotient charts, full and sliced Fredholm/index/onto clauses and intrinsic evaluation-on-kernel surjectivity. Completed regrouping and analytic endpoint constructions for all remaining whole graph-product branches remain open; the two local endpoints do not supply those larger products. See evidence/native-height-trine-endpoint.json, evidence/native-height-torus-endpoint.json, evidence/graph-stage-native.json and evidence/graph-vertex-native.json.",
       "legacyId": "round-minimal-disc-charts",
       "group": "Ordinary strips and minimal discs",
       "paper": "s5",
@@ -4753,8 +4777,8 @@
     {
       "id": "round-minimal-disc-charts--remaining-actual-classes",
       "title": "Identify the active minimal-disc factor",
-      "statement": "Identify each actual Maslov-two disc on a required fixed-round compact graph label with its single active factor.",
-      "status": "open",
+      "statement": "Every actual native determinant-Maslov-two round disc on a literal compact graph vertex or stage label has exactly one active original factor, with its full integral insertion class and entire closed map retained.",
+      "status": "proved",
       "needs": [
         "degree-energy-bound--vertex-maslov-degree",
         "degree-energy-bound--stage-maslov-degree",
@@ -4780,14 +4804,20 @@
         "JainFirst/Floer/GraphStageDiscSupport.lean",
         "JainFirst/Floer/GraphStageDiscAudit.lean",
         "JainFirst/Floer/GraphStageDiscFibre.lean",
-        "JainFirst/Pairwise/GraphStageRoundPotentialAudit.lean"
+        "JainFirst/Pairwise/GraphStageRoundPotentialAudit.lean",
+        "JainFirst/Pairwise/GraphVertexNativeMaslov.lean",
+        "JainFirst/Pairwise/GraphVertexNativeEnergy.lean",
+        "JainFirst/Pairwise/GraphStageNativeMaslov.lean",
+        "JainFirst/Pairwise/GraphStageNativeFibre.lean",
+        "JainFirst/Pairwise/GraphStageNativeAudit.lean",
+        "JainFirst/Pairwise/GraphVertexNativeAudit.lean"
       ],
-      "evidence": "The original vertex evaluation fibre at the existing vertexMaslov is parametrized by V times Fin 3, preserving its full insertion classes. For every literal intermediate edgeStage s, physical area 2pi is equivalent to total native stage degree one. graphStageDisc_unique_active_edge and graphStageDisc_areaTwoPi_normalForm identify its unique unreplaced edge and active dart/hemisphere, preserving the entire closed map, original marked value and full class. graphStageDegreeOneFibreEquiv exhausts the complete original degree-one fibre, with two hemispheres per inactive dart. The true native determinant-Maslov calibrations for vertex and stage labels remain open; the proved physical-area classification does not redefine that Maslov index. See evidence/graph-stage-disc-core.json and evidence/graph-stage-round-potential.json.",
+      "evidence": "The actual determinant calibration identifies original vertex and stage Maslov two with total degree one on every full relative class. graphVertexNative_round_single_factor identifies the entire original round disc with its moving original vertex projection inserted at its own marked boundary value and proves every other vertex projection constant. maslov_two_disc_normalForm gives the full physical Blaschke hemisphere on one unreplaced edge/dart, with the original evaluation as the constant complement. Their exact classwise characterizations and complete original evaluation-fibre equivalences exhaust all native Maslov-two classes. The fully replaced stage has no Maslov-two class. These statements supply the actual single-factor identification required before separate physical-tube and product-endpoint constructions. Strict source-aware kernel and exhaustive actual-origin/exported-head/standard-axiom audit evidence: evidence/graph-vertex-native.json. No graph-factor physical tube, intrinsic completion, Fredholm product endpoint or gluing construction is proved by the classification alone. The whole-map conclusion uses the fixed round structure; only the separate energy and Maslov gaps hold for arbitrary tame structures.",
       "legacyId": "round-minimal-disc-charts",
       "group": "Ordinary strips and minimal discs",
       "paper": "s5",
       "paperLabel": "§5",
-      "assumptions": "Same finite graph/incidence numbering; literal vertexConstraint or edgeStage s; original round product structure and true native determinant Maslov; same original closed-disc map, marked value and full insertion class; image transports separate."
+      "assumptions": "Fix the same finite graph and incidence numbering, literal vertexConstraint or edgeStage s, original potentialProductStructure, and independently constructed mixedStageDiscMaslov. Retain the original closed-disc map, marked evaluation and integral relative class. Hamiltonian image transport and analytic product-chart constructions remain separate."
     },
     {
       "id": "round-minimal-disc-charts--remaining-physical-tubes",
@@ -4837,9 +4867,13 @@
         "JainFirst/Floer/GraphVertexDiscEvaluation.lean",
         "JainFirst/Floer/GraphStageDiscMarked.lean",
         "JainFirst/Floer/GraphStageDiscEvaluation.lean",
-        "JainFirst/Floer/GraphStageDiscMarkedAudit.lean"
+        "JainFirst/Floer/GraphStageDiscMarkedAudit.lean",
+        "JainFirst/Pairwise/GraphStageNativeFibre.lean",
+        "JainFirst/Pairwise/GraphVertexNativeEnergy.lean",
+        "JainFirst/Pairwise/NativeHeightTorusTopology.lean",
+        "JainFirst/Pairwise/NativeHeightTorusEndpoint.lean"
       ],
-      "evidence": "The original round vertex classwise quotient evaluates homeomorphically onto the vertex constraint. For every original stage hemisphere insertion class, graphStageClassEvaluationHomeomorph likewise identifies the full one-marked conformal quotient with edgeStage s by literal boundary evaluation. Its continuous inverse is an actual marked hemisphere, and equality of evaluations gives one original reparametrization of the whole closed disc with constant physical complement. Each classwise fibre has one orbit. A chart from the completed native nonlinear CR zero slice remains open, as do the associated operator and kernel-evaluation endpoints. See evidence/graph-stage-round-potential.json.",
+      "evidence": "For every realized actual determinant-Maslov-two full class on the fixed round vertex or any graph stage, the original one-marked conformal quotient evaluates homeomorphically to its literal boundary support and the classwise point fibre has one orbit. These facts now use mixedStageDiscMaslov itself. The same-height native torus has its original compact-open quotient transport and complete local analytic DiscEndpointAcceptance. Constructing the completed nonlinear zero-slice charts for every remaining whole graph-product branch is still required. See evidence/graph-stage-native.json, evidence/graph-vertex-native.json, evidence/native-height-torus.json and evidence/native-height-torus-endpoint.json.",
       "legacyId": "round-minimal-disc-charts",
       "group": "Ordinary strips and minimal discs",
       "paper": "s5",
@@ -4912,9 +4946,12 @@
         "JainFirst/Floer/GraphStageDiscClass.lean",
         "JainFirst/Floer/GraphStageDiscProjection.lean",
         "JainFirst/Floer/GraphStageDiscSupport.lean",
-        "JainFirst/Floer/GraphStageDiscAudit.lean"
+        "JainFirst/Floer/GraphStageDiscAudit.lean",
+        "JainFirst/Pairwise/GraphStageNativeMaslov.lean",
+        "JainFirst/Pairwise/GraphVertexNativeEnergy.lean",
+        "JainFirst/Pairwise/NativeHeightTorusEndpoint.lean"
       ],
-      "evidence": "The original vertex insertion has a full homology map independent of its constant complement and reconstructs physical representatives in the original class. The corresponding graph-stage insertion/projection maps now retain the literal physical coordinates, and graphStageEquatorFactor_homologyMap_eq proves independence of the whole insertion homology map from its complementary point by an actual pair homotopy. graphStageDisc_reconstruct and graphStageDisc_relClass_reconstruct recover the original whole map and full integral class. Regroupings of completed native source spaces, tubular charts and physical operators remain open. See evidence/graph-stage-disc-core.json.",
+      "evidence": "Original vertex and stage insertion/projection maps preserve full integral classes and the entire physical disc map. The actual determinant-Maslov-two classification now identifies exactly one active original vertex or hemisphere factor, with constant complement and original boundary evaluation. The complete same-height native three-sphere torus endpoint is attached separately. Regrouping the completed native source spaces, literal tubes and physical operators for every whole graph-product branch remains open. See evidence/graph-stage-native.json, evidence/graph-vertex-native.json and evidence/native-height-torus-endpoint.json.",
       "legacyId": "round-minimal-disc-charts",
       "group": "Ordinary strips and minimal discs",
       "paper": "s5",
@@ -4932,9 +4969,13 @@
         "ordinary-stage-data--transported-boundary-data"
       ],
       "files": [
-        "JainFirst/Floer/RoundDiscHamiltonianTransportChart.lean"
+        "JainFirst/Floer/RoundDiscHamiltonianTransportChart.lean",
+        "JainFirst/Pairwise/GraphNativeDiscTransport.lean",
+        "JainFirst/Pairwise/GraphNativeDiscTransportCounts.lean",
+        "JainFirst/Pairwise/GraphNativeDiscTransportAudit.lean",
+        "JainFirst/Pairwise/GraphOrdinaryDiscPotential.lean"
       ],
-      "evidence": "This precise attachment remains unmet; interface or uncompiled source text is not proof.",
+      "evidence": "GraphNativeDiscTransport proves the actual full integral class equivalence, compact-open marked quotient homeomorphism and complete native Maslov-two fibre transport under a prescribed diffeomorphism and its exact pushed-round structure. The original source determinant is transported through its inverse pair map. For the actual Hamiltonian time-one map, the original final-frame brane over the unchanged common background has the same full-class evaluation and potential. These map, quotient and coefficient identities do not construct the required transported completed nonlinear/Fredholm endpoint charts for every remaining graph product. See evidence/graph-native-disc-transport.json and evidence/graph-ordinary-disc-potential.json.",
       "legacyId": "round-minimal-disc-charts",
       "group": "Ordinary strips and minimal discs",
       "paper": "s5",
@@ -5728,10 +5769,14 @@
         "weights"
       ],
       "files": [
-        "JainFirst/Pairwise/TrineRoundPotential.lean"
+        "JainFirst/Pairwise/TrineRoundPotential.lean",
+        "JainFirst/Pairwise/NativeHeightTrineFibre.lean",
+        "JainFirst/Pairwise/NativeHeightTrineCounts.lean",
+        "JainFirst/Pairwise/NativeHeightTrineSelected.lean",
+        "JainFirst/Pairwise/NativeHeightTrineAudit.lean"
       ],
       "assumptions": "The three circulation values are units and their sum is zero; the structure is the fixed product-round structure.",
-      "evidence": "nativeRoundTrinePotential_eq_zero and roundTriangleWeightedCount_inverse_eq_zero.",
+      "evidence": "The original commutative-ring round potential theorem remains proved. NativeHeightTrine additionally identifies the complete original genuine determinant-Maslov-two fibre with Fin 3, preserving each full trineDiagonalBasis class and its unique original marked quotient orbit through each point. The physical-to-native lower pair map is the literal identity on every full class, so the existing native brane and prescribed character compute the original discPotential. The same F.data a frozen time-zero structure has this complete fibre and potential, with the original inverse circulation units and no new parameter, finite model, lift or field selection. See evidence/native-height-trine.json.",
       "legacyId": "trine-potential",
       "group": "Disc weights",
       "paper": "s5",
@@ -5805,10 +5850,13 @@
         "JainFirst/Floer/V4/Cards/PotentialCounts.lean",
         "JainFirst/Floer/V4/Cards/PotentialTorus.lean",
         "JainFirst/Native/SliceTorusBubbles.lean",
-        "JainFirst/EquatorTorusWeights.lean"
+        "JainFirst/EquatorTorusWeights.lean",
+        "JainFirst/Pairwise/NativeHeightTorusSelected.lean",
+        "JainFirst/Pairwise/NativeHeightTorusCounts.lean",
+        "JainFirst/Pairwise/NativeHeightTorusAudit.lean"
       ],
-      "assumptions": "Use the same original coefficient field, actual round structure, integral hemisphere classes, class-preserving full-fibre equivalence and relative character throughout. This implication does not construct an application to an independently represented torus.",
-      "evidence": "sum_maslovTwoEvaluationFiber_eq_sum and discPotential_eq_sum_of_classEquiv reindex the complete class-preserving round fibre; opposite equal terms cancel in characteristic two. equatorWeightedDiscCount_eq_zero_of_sq is the explicit q,z formula. V4 normalization cards are not constructed here.",
+      "assumptions": "Retain the same complete actual fibre, Maslov convention, original relative classes and supplied field-valued character. The graph-dart fibre equivalence is proved by PotentialTorusModuli; the three-factor Clifford fibre equivalence by SliceTorusBubbles. NativeHeightTorus supplies the original marked-quotient/evaluation transport to nested TrineProduct/globalEquators for the same retained datum and computes its actual boundary-brane potential.",
+      "evidence": "sum_maslovTwoEvaluationFiber_eq_sum and discPotential_eq_sum_of_classEquiv reindex the complete class-preserving round fibre; opposite equal terms cancel in characteristic two. equatorWeightedDiscCount_eq_zero_of_sq is the explicit q,z formula. V4 normalization cards are not constructed here. The missing complete-fibre application to the same nested native height torus is now constructed in NativeHeightTorusSelected/Counts, preserving the original native determinant, full classes, same F.data a and actual boundary brane. See evidence/native-height-torus.json.",
       "legacyId": "torus-potential",
       "group": "Disc weights",
       "paper": "s4",
@@ -7892,9 +7940,14 @@
       ],
       "files": [
         "JainFirst/Pairwise/NativeCylindricalSplitData.lean",
-        "JainFirst/Pairwise/NativeCylindricalEndsLagrangian.lean"
+        "JainFirst/Pairwise/NativeCylindricalEndsLagrangian.lean",
+        "JainFirst/Pairwise/NativeCylindricalGraphSupport.lean",
+        "JainFirst/Pairwise/NativeCylindricalGraphEnds.lean",
+        "JainFirst/Pairwise/NativeCylindricalGraphIncoming.lean",
+        "JainFirst/Pairwise/NativeCylindricalGraphSelectedHeight.lean",
+        "JainFirst/Pairwise/NativeCylindricalGraphAudit.lean"
       ],
-      "evidence": "Compact end brane validity and literal-product baseline do not provide this full noncompact attachment.",
+      "evidence": "NativeCylindricalGraph proves literal full-dart support identities at all three actual crossings, including the inserted antidiagonal pole points and outgoing surgery sphere. The same actualSharedData/originalFinalData and actual coordinate maps identify original full end chords, strips and quotients. The lower graph is its actual Hamiltonian time-one image, shared by every retained reference index because the entire height flows agree. These exact support and carrier identifications are strictly checked. Construction/attachment of the full noncompact admissible analytic-brane package remains open. See evidence/native-cylindrical-graph.json and evidence/native-cylindrical-graph-finite.json.",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -7969,9 +8022,12 @@
         "cylindrical-test-curves--compact-end-chords-finite"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeCylindricalEndsSimultaneousImage.lean"
+        "JainFirst/Pairwise/NativeCylindricalEndsSimultaneousImage.lean",
+        "JainFirst/Pairwise/NativeCylindricalGraphFiniteChords.lean",
+        "JainFirst/Pairwise/NativeCylindricalGraphSelectedHeight.lean",
+        "JainFirst/Pairwise/NativeCylindricalGraphFiniteChordsAudit.lean"
       ],
-      "evidence": "The compact-end full chord theorem does not prove this noncompact carrier statement; the actual-ambient draft is uncompiled.",
+      "evidence": "The complete literal incoming and outgoing noncompact chord carriers for actualSharedData with cobordismFixedBoundaryLower/Upper are now finite at the same retained height whenever its original compact-end family is finite. incomingGraphChordsEquiv exhausts the whole incoming carrier by the disjoint sum of both original full-dart end carriers, preserving each entire path and exact complex crossing. selectedHeight_outgoing_finite and selectedHeight_incoming_finite extend an already retained a and hFinite unchanged; exists_selectedHeight_all_finite obtains all original endpoint nondegeneracy and finite carriers from one existing selector invocation for each fixed edge. The broader action stays open until these exact labels/datum are attached to the full actual analytic-brane package. No isolated-strip finiteness follows from finite chords. See evidence/native-cylindrical-graph-finite.json.",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -8378,9 +8434,13 @@
         "JainFirst/Pairwise/NativeCylindricalDiagonalCounts.lean",
         "JainFirst/Pairwise/NativeCylindricalDiagonalAudit.lean",
         "JainFirst/Pairwise/NativeCylindricalActualEndGeometry.lean",
-        "JainFirst/Pairwise/NativeCylindricalActualEndAudit.lean"
+        "JainFirst/Pairwise/NativeCylindricalActualEndAudit.lean",
+        "JainFirst/Pairwise/NativeCylindricalGraphFiniteChords.lean",
+        "JainFirst/Pairwise/NativeCylindricalGraphEndClasses.lean",
+        "JainFirst/Pairwise/NativeCylindricalGraphEndCounts.lean",
+        "JainFirst/Pairwise/NativeCylindricalGraphEndCountsAudit.lean"
       ],
-      "evidence": "The original native incoming strip carrier in the forbidden geometric direction is empty, hence its complete isolated quotient and every weighted count vanish. NativeCylindricalDiagonalCounts makes the native input/output convention and the paper increasing-s convention explicit by transposing their matrices, including the existing StageCounts matrix adapter. NativeCylindricalActualEnds derives the same forbidden entry for the literal constructed actualSharedData, without a supplied planar-compatibility certificate. This proves the baseline order and zero entry; identification of actual continuation maps with the selected triangular complexes remains open. See evidence/cylindrical-diagonal-geometry.json and evidence/cylindrical-actual-end-counts.json.",
+      "evidence": "The original incoming forbidden-direction carrier and weighted entry vanish for the constructed actualSharedData. Its whole incoming chord set is the exact disjoint union of both full-dart end carriers. The actual diagonal strip/quotient/isolated identifications now preserve full original signed classes and identify complete finite diagonal counts under restriction of one common ambient evaluation. The existing native-versus-paper matrix convention still uses the explicit transpose. Identifying the required selected regular continuation maps and their complete triangular complexes remains open, as do the continuation/homotopy and full analytic-brane attachments. See evidence/cylindrical-diagonal-geometry.json, evidence/native-cylindrical-graph-finite.json and evidence/native-cylindrical-graph-end-counts.json.",
       "legacyId": "cylindrical-comparison",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -9032,9 +9092,14 @@
         "JainFirst/Pairwise/NativeCylindricalActualEndGeometry.lean",
         "JainFirst/Pairwise/NativeCylindricalActualEndCounts.lean",
         "JainFirst/Pairwise/NativeCylindricalActualEndAudit.lean",
-        "JainFirst/Pairwise/NativeCylindricalOriginalEndSplitData.lean"
+        "JainFirst/Pairwise/NativeCylindricalOriginalEndSplitData.lean",
+        "JainFirst/Pairwise/NativeCylindricalGraphEnds.lean",
+        "JainFirst/Pairwise/NativeCylindricalGraphIncoming.lean",
+        "JainFirst/Pairwise/NativeCylindricalGraphEndClasses.lean",
+        "JainFirst/Pairwise/NativeCylindricalGraphEndCounts.lean",
+        "JainFirst/Pairwise/NativeCylindricalGraphEndCountsAudit.lean"
       ],
-      "evidence": "Literal fixed-fibre projection and insertion now identify the original finite-energy strip spaces, their unchanged real-translation quotients and their actual isolated-point carriers. Their original signed polygon classes correspond under the actual fibre inclusion. Restriction of the same common labelled evaluation gives the pulled-back background and brane characters and proves exact weighted count equality. NativeCylindricalActualEnds applies this to the constructed actualSharedData and its identical three actualCompactEnds, deriving all zero-H, planar-J and vertical-J hypotheses from the existing ambient-extension constructor. Ambient finiteness follows from finiteness of the compact original isolated carrier. The full selected regular cylindrical weighted complex still requires its admissible regular family and analytic brane attachment. Independently normalized canonical end evaluations still require their endpoint gauge; the paper end evaluations chosen by restriction do not. See evidence/cylindrical-diagonal-fibres.json and evidence/cylindrical-actual-end-counts.json.",
+      "evidence": "The original full-dart end labels are now identified with every actual compact crossing support. Their whole finite-energy strip spaces, original real-translation quotients and complete isolated carriers are homeomorphic to the actual outgoing or incoming diagonal carriers for the identical actualSharedData. The literal full-dart inclusion preserves each signed integral class including both open chord ends. Restricting one common ambient evaluation gives exact equality of complete finite weighted counts; ambient isolated finiteness is transferred from the original full end carrier. These statements apply to the prescribed same-height baseline. The selected admissible regular cylindrical complex and full analytic-brane attachment remain open. Independently normalized end evaluations still need their endpoint gauge; the paper end evaluations chosen by restriction do not. See evidence/native-cylindrical-graph.json and evidence/native-cylindrical-graph-end-counts.json.",
       "legacyId": "end-blocks",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -10596,10 +10661,14 @@
       ],
       "files": [
         "JainFirst/Pairwise/GraphEndpoint.lean",
-        "JainFirst/Pairwise/FiniteStageCountEndpoint.lean"
+        "JainFirst/Pairwise/FiniteStageCountEndpoint.lean",
+        "JainFirst/Pairwise/NativeHeightTrineBoundaryPotentials.lean",
+        "JainFirst/Pairwise/NativeHeightTrineSelected.lean",
+        "JainFirst/Pairwise/NativeHeightTrineAudit.lean",
+        "JainFirst/Pairwise/NativeHeightTorusCounts.lean"
       ],
       "assumptions": "At the graph endpoint λᵢ = f(incidentᵢ)⁻¹ for the same generic circulation f. The local curved identity itself is valid before imposing potential cancellation; this zero-square claim needs the compatible coefficient hypothesis.",
-      "evidence": "Explicit remaining attachment; no completion is inferred from the supporting abstract or restricted theorems.",
+      "evidence": "Both complete original native boundary potentials of the same retained height datum now vanish at its actual frozen time-zero and time-one structures, with genuine native determinant indices and the compatible inverse incident circulation units. NativeHeightTrineBoundaryPotentials uses the original two native branes pulled back by their actual ambient identity maps over one explicit common background, proved equal to the original nativeAmbientBackground. Each full relative class retains its original weight; no family member or coefficient is reselected. The remaining geometric local-height curved identity is still required to deduce the square of the complete native four-chord matrix. This square-zero action therefore remains open. See evidence/native-height-trine.json and evidence/native-height-torus.json.",
       "legacyId": "pair-square",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -11448,8 +11517,8 @@
     {
       "id": "round-disc-counts--native-height-torus-transport",
       "title": "Transport the native height torus fibre",
-      "statement": "For the same selected height datum S, identify each complete original equator Maslov-two marked evaluation fibre with the proved six-element Clifford hemisphere fibre, preserving its actual integral disc class.",
-      "status": "open",
+      "statement": "For the same retained height datum S = F.data a, the complete original equator Maslov-two marked evaluation fibre at its actual frozen time-one structure is class-preservingly equivalent to Fin 3 × Bool.",
+      "status": "proved",
       "needs": [
         "varying-vertex-data--round-time-boundary",
         "torus-hemisphere-basis"
@@ -11457,10 +11526,16 @@
       "files": [
         "JainFirst/Native/SliceTorusBubbles.lean",
         "JainFirst/Pairwise/TrineHeightCriticalDiscClasses.lean",
-        "JainFirst/Native/BlockGDiscCoordinates.lean"
+        "JainFirst/Native/BlockGDiscCoordinates.lean",
+        "JainFirst/Pairwise/NativeHeightTorusCoordinates.lean",
+        "JainFirst/Pairwise/NativeHeightTorusTopology.lean",
+        "JainFirst/Pairwise/NativeHeightTorusFibre.lean",
+        "JainFirst/Pairwise/NativeHeightTorusSelected.lean",
+        "JainFirst/Pairwise/NativeHeightTorusCounts.lean",
+        "JainFirst/Pairwise/NativeHeightTorusAudit.lean"
       ],
-      "assumptions": "Retain the same S=F.data a, literal globalEquators=nativeLabels true, actual frozen structure at time one, actual marked evaluation point and native determinant Maslov convention. Use the existing triangle-coordinate diffeomorphism and trineNativeEquatorClassEquiv; the required transport is on original holomorphic discs modulo the original marked reparametrizations, with commuting evaluation and class maps. Do not select a new datum or replace the full fibre by chosen hemisphere representatives.",
-      "evidence": "SliceTorusBubbles.evaluationEquiv/evaluationEquiv_class/finite_evaluationFiber already prove the complete Fin3 Clifford fibre. TrineHeightCriticalDiscClasses.trineNativeEquatorClassEquiv and trineNativeBoundaryMaslov_equator prove exact class and Maslov comparisons, and trineEquatorRoundDisc supplies map-level support. The remaining attachment is the actual marked-disc/quotient/evaluation equivalence back to nested TrineProduct/globalEquators; a homology isomorphism and classification of individual area-2pi disc classes do not themselves establish that full-fibre transport.",
+      "assumptions": "Retain the same TrineKleinHilbertHeightFamily F, Hilbert parameter a, literal globalEquators boundary, original evaluation point and genuine trineNativeBoundaryMaslov true. The original holomorphic discs, full integral classes, marked reparametrization quotient and actual F.roundBoundary a are used throughout; no new datum, selected representatives, finite-fibre assumption or numerical Maslov calibration is supplied.",
+      "evidence": "The constructed triangle-coordinate maps transport whole holomorphic discs, commute with every original marked DiscAutomorphism, preserve the actual full integral class via trineNativeEquatorClassEquiv, and descend to inverse maps of the original conformal quotient. Evaluation commutes at every marked point. The classwise maps are homeomorphisms for the original compact-open map-and-mark quotient topology and its evaluation subspaces. The genuine native Maslov comparison then identifies the entire time-one fibre of the same F.data a with all six Clifford hemispheres; exact class readback and derived finiteness/cardinality retain each original class. The attached common-background native brane evaluates each hemisphere as the prescribed factor unit, so the complete native weighted count and the original discPotential vanish in characteristic two without changing F or a. Strict source-aware kernel and exhaustive actual-origin/exported-head/standard-axiom audit evidence: evidence/native-height-torus.json. No regular selection of the height family is constructed by this packet. No graph regrouping, graph-product endpoint or gluing/collar theorem follows from this local height-torus transport. The separately prepared NativeHeightTorusEndpoint packet attaches the actual completed local endpoint and may be cited only after its own strict audit.",
       "legacyId": "round-disc-counts",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",

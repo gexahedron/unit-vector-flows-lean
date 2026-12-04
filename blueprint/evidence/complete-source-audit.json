@@ -14,8 +14,8 @@
   "activeNodeCount": 557,
   "activeEdgeCount": 1177,
   "statusCounts": {
-    "proved": 402,
-    "open": 151,
+    "proved": 405,
+    "open": 148,
     "conditional": 4
   },
   "partitionVerdicts": {
@@ -27193,12 +27193,14 @@
       ]
     },
     "ordinary-low-dimensional-compactification": {
-      "nodeSha256": "502807553dc3c6b75a1105d40ff856a9fc2ae55f001d91aab2b103ed7be197da",
+      "nodeSha256": "31a31301191fb505315650481878043ec392c294d14f88078ff7a745e8c4c0eb",
       "reviewBasis": [
         "ordinary_a",
         "evidence/paper-novel-formalization.json",
         "equationDataWindows",
-        "discWindowData"
+        "discWindowData",
+        "evidence/graph-stage-native.json",
+        "evidence/native-disc-graph-attachments-review.json"
       ],
       "sourceChecks": [
         {
@@ -27237,6 +27239,24 @@
           "declaration": "graphStageStable_round_normalForm",
           "line": 356,
           "materialHypotheses": "Existing original stable tree of total physical energy 2pi under the original round product structure; the surviving original root has the entire closed-disc Blaschke hemisphere normal form."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphStageNativeStableArea.lean",
+          "declaration": "tree_energy_eq_pi_mul_maslov",
+          "line": 132,
+          "materialHypotheses": "Same original stage MarkedDiscTree, original totalClass, actual determinant mixedStageDiscMaslov and exact physical component integrals; no limit extraction."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphStageNativeStableReduction.lean",
+          "declaration": "stable_maslov_two_original_fibre",
+          "line": 97,
+          "materialHypotheses": "Existing original stable marked tree, tame J and actual total Maslov two; preserves original root, marked point, full class and evaluation."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphVertexNativeStableReduction.lean",
+          "declaration": "graphVertexNativeStable_maslov_two_original_fibre",
+          "line": 388,
+          "materialHypotheses": "Existing original vertex stable tree, tame J and actual total determinant Maslov two; no sphere/no node theorem supplies the same marked representative."
         }
       ]
     },
@@ -27908,9 +27928,11 @@
       ]
     },
     "pair-square": {
-      "nodeSha256": "36398a9a79d1e186230570d9a8f11f4a6699cadf9526872277aade1d9a6af252",
+      "nodeSha256": "8a20b4f4ef357a96746014ecd8f125f50df7a952a6247b2194db2baf54b130c8",
       "reviewBasis": [
-        "ordinary_a"
+        "ordinary_a",
+        "evidence/graph-ordinary-disc-potential.json",
+        "evidence/native-disc-graph-attachments-review.json"
       ],
       "sourceChecks": [
         {
@@ -27919,6 +27941,12 @@
           "line": 145,
           "materialHypotheses": "GraphStripWitness.square and FiniteCountWitness.square ASSUME exactly the desired stage square. Curvature plus actual compatible generic circulation cancellation must prove it for same P.",
           "role": "consumer contract; square and coherent stage data are supplied fields, not proved here"
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphOrdinaryDiscPotential.lean",
+          "declaration": "boundaryPotentials_generic_cancel",
+          "line": 98,
+          "materialHypotheses": "Same original ordinary family member at every stage and fixed characteristic-two generic circulation. The theorem supplies potential cancellation only, not the geometric curved strip identity."
         }
       ]
     },
@@ -27955,11 +27983,13 @@
       ]
     },
     "pair-square--same-family-potential-cancellation": {
-      "nodeSha256": "3a15a38ca182ce7974bd4076ecd0e1a05d24e79dc18b21c14489ebee534812bd",
+      "nodeSha256": "28db668cd5f467b32fdcda00040c558bae7d0f6cee2f14b5bf039b39c00dcd8e",
       "reviewBasis": [
         "discs",
         "integration-overrides/90-final-disc-pruning.json",
-        "evidence/paper-novel-formalization.json"
+        "evidence/paper-novel-formalization.json",
+        "evidence/graph-ordinary-disc-potential.json",
+        "evidence/native-disc-graph-attachments-review.json"
       ],
       "sourceChecks": [
         {
@@ -27986,6 +28016,42 @@
           "declaration": "graphStageRoundDiscPotential_eq_zero",
           "line": 157,
           "materialHypotheses": "The unchanged supplied Maslov function must satisfy its explicit Maslov-two iff native degree-one calibration; this does not prove that native determinant identity."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphOrdinaryDiscPotential.lean",
+          "declaration": "JainFirst.Pairwise.OrdinaryNativePotentials.boundaryStructure_eq_round",
+          "line": 44,
+          "materialHypotheses": "Fix the same graph G, incidence numbering φ, height a, local height family F and parameter aL, and retain P : OrdinaryStageFamily G φ a F aL throughout. Use its actual frozen structures, the original mixedStageDiscMaslov, original unitBranes and exactly GenericCirculation.circulation G hb. The result is a universal property of every allowed P, and therefore of the later regularly selected member; it does not select P or assume the curved identity."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphOrdinaryDiscPotential.lean",
+          "declaration": "JainFirst.Pairwise.OrdinaryNativePotentials.lowerPotential_eq_zero",
+          "line": 68,
+          "materialHypotheses": "Fix the same graph G, incidence numbering φ, height a, local height family F and parameter aL, and retain P : OrdinaryStageFamily G φ a F aL throughout. Use its actual frozen structures, the original mixedStageDiscMaslov, original unitBranes and exactly GenericCirculation.circulation G hb. The result is a universal property of every allowed P, and therefore of the later regularly selected member; it does not select P or assume the curved identity."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphOrdinaryDiscPotential.lean",
+          "declaration": "JainFirst.Pairwise.OrdinaryNativePotentials.upperPotential_eq_zero",
+          "line": 77,
+          "materialHypotheses": "Fix the same graph G, incidence numbering φ, height a, local height family F and parameter aL, and retain P : OrdinaryStageFamily G φ a F aL throughout. Use its actual frozen structures, the original mixedStageDiscMaslov, original unitBranes and exactly GenericCirculation.circulation G hb. The result is a universal property of every allowed P, and therefore of the later regularly selected member; it does not select P or assume the curved identity."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphOrdinaryDiscPotential.lean",
+          "declaration": "JainFirst.Pairwise.OrdinaryNativePotentials.boundaryPotentials_generic_cancel",
+          "line": 98,
+          "materialHypotheses": "Fix the same graph G, incidence numbering φ, height a, local height family F and parameter aL, and retain P : OrdinaryStageFamily G φ a F aL throughout. Use its actual frozen structures, the original mixedStageDiscMaslov, original unitBranes and exactly GenericCirculation.circulation G hb. The result is a universal property of every allowed P, and therefore of the later regularly selected member; it does not select P or assume the curved identity."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphOrdinaryDiscPotential.lean",
+          "declaration": "JainFirst.Pairwise.OrdinaryNativePotentials.finalFrameLowerStructure",
+          "line": 122,
+          "materialHypotheses": "Fix the same graph G, incidence numbering φ, height a, local height family F and parameter aL, and retain P : OrdinaryStageFamily G φ a F aL throughout. Use its actual frozen structures, the original mixedStageDiscMaslov, original unitBranes and exactly GenericCirculation.circulation G hb. The result is a universal property of every allowed P, and therefore of the later regularly selected member; it does not select P or assume the curved identity."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphOrdinaryDiscPotential.lean",
+          "declaration": "JainFirst.Pairwise.OrdinaryNativePotentials.finalFrameBoundaryPotentials_generic_cancel",
+          "line": 201,
+          "materialHypotheses": "Fix the same graph G, incidence numbering φ, height a, local height family F and parameter aL, and retain P : OrdinaryStageFamily G φ a F aL throughout. Use its actual frozen structures, the original mixedStageDiscMaslov, original unitBranes and exactly GenericCirculation.circulation G hb. The result is a universal property of every allowed P, and therefore of the later regularly selected member; it does not select P or assume the curved identity."
         }
       ]
     },
@@ -28579,9 +28645,11 @@
       ]
     },
     "round-minimal-disc-charts": {
-      "nodeSha256": "253da4a513e74fd8bc1abef62f7e23de153395d369c71f094e7f4cc4b5ea388a",
+      "nodeSha256": "e1fd704189ad96603e20712d9ecc1e9a806ffa6a609e72ccbffddd9c63a0d8d6",
       "reviewBasis": [
-        "ordinary_b"
+        "ordinary_b",
+        "evidence/native-height-torus-endpoint.json",
+        "evidence/native-disc-graph-attachments-review.json"
       ],
       "sourceChecks": [
         {
@@ -28589,6 +28657,24 @@
           "declaration": "DiscEndpointChart / discEndpointAcceptance_iff_charts",
           "line": 27,
           "materialHypotheses": "One actual normalized representative, same finite-q>2 completion, tube/map/frame/section/slice/orbits/evaluation; full index dim(L)+2, sliced index dim(L), sliced onto and kernel-evaluation onto are independent required clauses."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTorusEndpoint.lean",
+          "declaration": "selectedEndpointAcceptance",
+          "line": 90,
+          "materialHypotheses": "Same TrineKleinHilbertHeightFamily F, same Hilbert parameter a, q>2, original globalEquators and native boundary Maslov; complete existing analytic endpoint contract, not a supplied chart or Fredholm assumption."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTrineEndpoint.lean",
+          "declaration": "endpointBrane_eq",
+          "line": 35,
+          "materialHypotheses": "Exact equality of the original lower strip brane and completed standalone endpoint brane, including model, intrinsic atlas and physical embedding; no equality premise."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTrineEndpoint.lean",
+          "declaration": "selectedEndpointAcceptance",
+          "line": 70,
+          "materialHypotheses": "Same TrineKleinHilbertHeightFamily F, same Hilbert parameter a, q>2, original globalTrine and actual native determinant at frozen time zero; existing full analytic endpoint contract."
         }
       ]
     },
@@ -28907,10 +28993,12 @@
       ]
     },
     "round-minimal-disc-charts--remaining-actual-classes": {
-      "nodeSha256": "683e13a1d608434cb7ad4628193cfa6ebff329427d62aef5dd912bf23ebf2187",
+      "nodeSha256": "39c8276a8bcd21595b9c034df697b6921fdc402fd530cc2f19529f1e55522ee7",
       "reviewBasis": [
         "ordinary_b",
-        "evidence/paper-novel-formalization.json"
+        "evidence/paper-novel-formalization.json",
+        "evidence/graph-vertex-native.json",
+        "evidence/native-disc-graph-attachments-review.json"
       ],
       "sourceChecks": [
         {
@@ -28960,6 +29048,54 @@
           "declaration": "graphStageDegreeOneFibreEquiv",
           "line": 84,
           "materialHypotheses": "Complete original sigma fibre over all full relative classes of total degree one; no classwise exhaustion or finiteness hypothesis is supplied."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphVertexNativeMaslov.lean",
+          "declaration": "JainFirst.Pairwise.GraphCoefficients.graphVertexNativeMaslov_eq_vertexMaslov",
+          "line": 61,
+          "materialHypotheses": "Fix the same finite graph and incidence numbering, literal vertexConstraint or edgeStage s, original potentialProductStructure, and independently constructed mixedStageDiscMaslov. Retain the original closed-disc map, marked evaluation and integral relative class. Hamiltonian image transport and analytic product-chart constructions remain separate."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphVertexNativeEnergy.lean",
+          "declaration": "JainFirst.Pairwise.GraphCoefficients.graphVertexNative_round_class",
+          "line": 211,
+          "materialHypotheses": "Fix the same finite graph and incidence numbering, literal vertexConstraint or edgeStage s, original potentialProductStructure, and independently constructed mixedStageDiscMaslov. Retain the original closed-disc map, marked evaluation and integral relative class. Hamiltonian image transport and analytic product-chart constructions remain separate."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphVertexNativeEnergy.lean",
+          "declaration": "JainFirst.Pairwise.GraphCoefficients.graphVertexNative_round_single_factor",
+          "line": 230,
+          "materialHypotheses": "Fix the same finite graph and incidence numbering, literal vertexConstraint or edgeStage s, original potentialProductStructure, and independently constructed mixedStageDiscMaslov. Retain the original closed-disc map, marked evaluation and integral relative class. Hamiltonian image transport and analytic product-chart constructions remain separate."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphVertexNativeEnergy.lean",
+          "declaration": "JainFirst.Pairwise.GraphCoefficients.graphVertexNativeMaslovTwoClass_has_disc_iff",
+          "line": 248,
+          "materialHypotheses": "Fix the same finite graph and incidence numbering, literal vertexConstraint or edgeStage s, original potentialProductStructure, and independently constructed mixedStageDiscMaslov. Retain the original closed-disc map, marked evaluation and integral relative class. Hamiltonian image transport and analytic product-chart constructions remain separate."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphStageNativeMaslov.lean",
+          "declaration": "JainFirst.Pairwise.NativeGraphStage.maslov_two_disc_class",
+          "line": 161,
+          "materialHypotheses": "Fix the same finite graph and incidence numbering, literal vertexConstraint or edgeStage s, original potentialProductStructure, and independently constructed mixedStageDiscMaslov. Retain the original closed-disc map, marked evaluation and integral relative class. Hamiltonian image transport and analytic product-chart constructions remain separate."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphStageNativeMaslov.lean",
+          "declaration": "JainFirst.Pairwise.NativeGraphStage.maslov_two_disc_normalForm",
+          "line": 172,
+          "materialHypotheses": "Fix the same finite graph and incidence numbering, literal vertexConstraint or edgeStage s, original potentialProductStructure, and independently constructed mixedStageDiscMaslov. Retain the original closed-disc map, marked evaluation and integral relative class. Hamiltonian image transport and analytic product-chart constructions remain separate."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphStageNativeFibre.lean",
+          "declaration": "JainFirst.Pairwise.NativeGraphStage.maslovTwoClass_has_disc_iff",
+          "line": 105,
+          "materialHypotheses": "Fix the same finite graph and incidence numbering, literal vertexConstraint or edgeStage s, original potentialProductStructure, and independently constructed mixedStageDiscMaslov. Retain the original closed-disc map, marked evaluation and integral relative class. Hamiltonian image transport and analytic product-chart constructions remain separate."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphStageNativeMaslov.lean",
+          "declaration": "JainFirst.Pairwise.NativeGraphStage.univ_maslov_ne_two",
+          "line": 91,
+          "materialHypotheses": "Fix the same finite graph and incidence numbering, literal vertexConstraint or edgeStage s, original potentialProductStructure, and independently constructed mixedStageDiscMaslov. Retain the original closed-disc map, marked evaluation and integral relative class. Hamiltonian image transport and analytic product-chart constructions remain separate."
         }
       ]
     },
@@ -29004,10 +29140,12 @@
       ]
     },
     "round-minimal-disc-charts--remaining-marked-quotients": {
-      "nodeSha256": "6fbc2720eb8039ead80d974b410651df5b3aaffc36547e9260540fc76b923099",
+      "nodeSha256": "5e5b4b61e8dccf66bf6d0be0f542fa78a40acf8689f41bde0a49bf986559b0e7",
       "reviewBasis": [
         "ordinary_b",
-        "evidence/paper-novel-formalization.json"
+        "evidence/paper-novel-formalization.json",
+        "evidence/graph-vertex-native.json",
+        "evidence/native-disc-graph-attachments-review.json"
       ],
       "sourceChecks": [
         {
@@ -29063,6 +29201,24 @@
           "declaration": "graphStageClassFibre_card",
           "line": 184,
           "materialHypotheses": "The entire actual classwise evaluation fibre has exactly one orbit; derived from the proved original quotient homeomorphism."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphStageNativeFibre.lean",
+          "declaration": "maslovTwoClass_evaluation_homeomorph",
+          "line": 122,
+          "materialHypotheses": "Literal round stage, actual determinant Maslov-two full class realized by an original disc; original quotient topology and boundary evaluation."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphVertexNativeEnergy.lean",
+          "declaration": "graphVertexNativeMaslovTwoClass_evaluation_homeomorph",
+          "line": 265,
+          "materialHypotheses": "Literal round vertex label, actual determinant Maslov-two full class realized by an original disc; original marked quotient and evaluation."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTorusEndpoint.lean",
+          "declaration": "selectedEndpointAcceptance",
+          "line": 90,
+          "materialHypotheses": "Same selected F.data a and q>2; complete local three-sphere torus analytic endpoint, not all graph-product branches."
         }
       ]
     },
@@ -29127,10 +29283,12 @@
       ]
     },
     "round-minimal-disc-charts--required-graph-regroupings": {
-      "nodeSha256": "ce4e49be55646ac41f685a8a225bfb2cf3ebfacefaeb6c1df5d02805e37bfe57",
+      "nodeSha256": "fd8d48ff1300227bfb628a998ad0fe58fa6b622116068ded4846a6e7ece757d1",
       "reviewBasis": [
         "ordinary_b",
-        "evidence/paper-novel-formalization.json"
+        "evidence/paper-novel-formalization.json",
+        "evidence/graph-stage-native.json",
+        "evidence/native-disc-graph-attachments-review.json"
       ],
       "sourceChecks": [
         {
@@ -29186,13 +29344,27 @@
           "declaration": "graphStageDisc_relClass_reconstruct",
           "line": 121,
           "materialHypotheses": "Same original stage disc and literal insertion, with the explicit hcomp premise that every complementary coordinate is constant at the same marked value on closedDisc; equality is in full integral relative homology."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphStageNativeMaslov.lean",
+          "declaration": "maslov_two_disc_normalForm",
+          "line": 172,
+          "materialHypotheses": "Same fixed-round original stage disc and actual determinant Maslov two; exact whole-map Blaschke hemisphere form."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphVertexNativeEnergy.lean",
+          "declaration": "graphVertexNative_round_single_factor",
+          "line": 230,
+          "materialHypotheses": "Same fixed-round original vertex disc and actual determinant Maslov two; all other original vertex projections constant."
         }
       ]
     },
     "round-minimal-disc-charts--remaining-product-transports": {
-      "nodeSha256": "3a7f167dab6f8f8b5e2a06185a7523ceaf473eaa9ba80423edb46061878beead",
+      "nodeSha256": "b1f99bf8ec8c239d86cd9eda101f0bc85ebe9e6ab8b3fdeca7e92796039056d8",
       "reviewBasis": [
-        "ordinary_b"
+        "ordinary_b",
+        "evidence/graph-native-disc-transport.json",
+        "evidence/native-disc-graph-attachments-review.json"
       ],
       "sourceChecks": [
         {
@@ -29206,6 +29378,24 @@
           "declaration": "DiscEndpointChart / discEndpointAcceptance_iff_charts",
           "line": 27,
           "materialHypotheses": "One actual normalized representative, same finite-q>2 completion, tube/map/frame/section/slice/orbits/evaluation; full index dim(L)+2, sliced index dim(L), sliced onto and kernel-evaluation onto are independent required clauses."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphNativeDiscTransport.lean",
+          "declaration": "imageModuliHomeomorph",
+          "line": 95,
+          "materialHypotheses": "Prescribed actual ambient diffeomorphism, exact image support/pushed round structure, original full integral class and marked conformal quotient."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphNativeDiscTransportCounts.lean",
+          "declaration": "timeOneOriginalBackgroundBrane_evaluate",
+          "line": 150,
+          "materialHypotheses": "Actual Hamiltonian time-one map of the supplied datum; same unchanged background and existing image brane; equality of actual inverse pair maps and flow homotopy."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphOrdinaryDiscPotential.lean",
+          "declaration": "finalFrameBoundaryPotentials_generic_cancel",
+          "line": 201,
+          "materialHypotheses": "Same arbitrary member P of the allowed family class, actual final-frame branes and fixed GenericCirculation units; inherited source determinant on the moved lower side."
         }
       ]
     },
@@ -29939,9 +30129,11 @@
       ]
     },
     "trine-potential": {
-      "nodeSha256": "8146815da546f67e453542c9a6d90dba79c16f2958748fcb98dfadef5731a2e9",
+      "nodeSha256": "97806123562b37834813210ca4c553bd8fa1b93d5c56cdaa8199d7f22eea8ecc",
       "reviewBasis": [
-        "discs"
+        "discs",
+        "evidence/native-height-trine.json",
+        "evidence/native-disc-graph-attachments-review.json"
       ],
       "sourceChecks": [
         {
@@ -29955,6 +30147,24 @@
           "declaration": "nativeRoundTrinePotential_eq_zero",
           "line": 163,
           "materialHypotheses": "Field K, CharP K2; units lambda with sum of inverse values=0; same round structure."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTrineFibre.lean",
+          "declaration": "evaluationEquiv",
+          "line": 53,
+          "materialHypotheses": "Original round globalTrine, genuine trineNativeBoundaryMaslov false, complete original marked conformal quotient and all integral classes."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTrineCounts.lean",
+          "declaration": "physicalClassToNative_eq",
+          "line": 53,
+          "materialHypotheses": "Every original full lower relative class; literal ambient identity pair map, no numerical degree-only comparison."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTrineSelected.lean",
+          "declaration": "selectedPotential_inverse_circulation_eq_zero",
+          "line": 197,
+          "materialHypotheses": "Same family F and Hilbert parameter a, actual frozen time-zero structure, original native brane; characteristic-two field and the same three unit circulation values summing to zero."
         }
       ]
     },
@@ -30001,10 +30211,12 @@
       ]
     },
     "torus-potential": {
-      "nodeSha256": "4e867e614d433feab3bcb1c9116367645e0b605835d3a9ed9d8f31498bb897f0",
+      "nodeSha256": "fe45f9f654fabde27241e129cb71bb023da73b458f8da405c145e84b27ac5e5f",
       "reviewBasis": [
         "discs",
-        "integration-overrides/40-disc-referee.json"
+        "integration-overrides/40-disc-referee.json",
+        "evidence/native-height-torus.json",
+        "evidence/native-disc-graph-attachments-review.json"
       ],
       "sourceChecks": [
         {
@@ -30018,6 +30230,12 @@
           "declaration": "equatorWeightedDiscCount_eq_zero_of_sq",
           "line": 352,
           "materialHypotheses": "Any Field K, CharP K2, q,z units with z²=q; algebraically closed hypothesis explicitly omitted; refers to explicit weighted hemisphere sum."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTorusCounts.lean",
+          "declaration": "selectedPotential_eq_zero",
+          "line": 189,
+          "materialHypotheses": "Same F.data a, original frozen time-one structure, trineNativeBoundaryMaslov true, complete original evaluation fibre and actual native boundary brane; arbitrary fixed factor units in characteristic two."
         }
       ]
     },
@@ -31859,9 +32077,11 @@
       ]
     },
     "cylindrical-test-curves--actual-brane-attachment": {
-      "nodeSha256": "6d15e61295963b7696f05fb70fb597493fe9b165d2cd32d17dc551cdf438aa31",
+      "nodeSha256": "a973301d82f9f4b8e7803801d66cc838ec3fa9036acd6deef515f19f6c6dd4d2",
       "reviewBasis": [
-        "edge_a"
+        "edge_a",
+        "evidence/native-cylindrical-graph.json",
+        "evidence/native-disc-graph-attachments-review.json"
       ],
       "sourceChecks": [
         {
@@ -31881,6 +32101,18 @@
           "scope": "open contract; no proof certificate claimed",
           "originalPath": "research/agents/blueprint_complete_audit_2026_12_04/base-milestones.json",
           "role": "Historical obligation context only; no mathematical formalization."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalGraphSupport.lean",
+          "declaration": "originalUpper_eq_brane_support",
+          "line": 188,
+          "materialHypotheses": "Original graph end support and actual compact-end parameter image; proper torus membership and inserted antidiagonal handled by literal coordinates."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalGraphSelectedHeight.lean",
+          "declaration": "originalMovedLower_eq_finalLower",
+          "line": 51,
+          "materialHypotheses": "Same retained height a and all prescribed reference indices; equality of original complete Hamiltonian flows, not a new selector."
         }
       ]
     },
@@ -31945,9 +32177,11 @@
       ]
     },
     "cylindrical-test-curves--whole-cylindrical-chords-finite": {
-      "nodeSha256": "aa1a52e3b854781979ee68441c7ae6de5341ea219e45d158c870462e15435fd6",
+      "nodeSha256": "585ccaa8a8375f8202068d023b47a1c072a1a8cda5285296ad81037119cdf7ba",
       "reviewBasis": [
-        "edge_a"
+        "edge_a",
+        "evidence/native-cylindrical-graph-finite.json",
+        "evidence/native-disc-graph-attachments-review.json"
       ],
       "sourceChecks": [
         {
@@ -31967,6 +32201,24 @@
           "scope": "open contract; no proof certificate claimed",
           "originalPath": "research/agents/blueprint_complete_audit_2026_12_04/base-milestones.json",
           "role": "Historical obligation context only; no mathematical formalization."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalGraphFiniteChords.lean",
+          "declaration": "incomingGraphChordsEquiv",
+          "line": 104,
+          "materialHypotheses": "Same actualSharedData, original reference family, height, full lower support, proper stage edge not in s and both entire original end chord carriers."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalGraphSelectedHeight.lean",
+          "declaration": "selectedHeight_incoming_finite",
+          "line": 118,
+          "materialHypotheses": "Already retained height a and its finite original physical compact-end family; same actual moved graph support and reference structures, no second selector."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalGraphSelectedHeight.lean",
+          "declaration": "exists_selectedHeight_all_finite",
+          "line": 138,
+          "materialHypotheses": "One original generic height selector for a fixed edge gives all proper stages simultaneously; no uniform height across distinct edges or identification with a separately chosen witness."
         }
       ]
     },
@@ -32352,10 +32604,12 @@
       ]
     },
     "cylindrical-comparison--identify-triangular-complex": {
-      "nodeSha256": "2ab1766dd2f15ba95c406ae7dac0779407487a9a742c271ddd55fe01e0408722",
+      "nodeSha256": "21ddacd7ea274dd1b14352db034b226360e8b456831059aa2c095315d9e7fbc2",
       "reviewBasis": [
         "edge_a",
-        "evidence/paper-novel-formalization.json"
+        "evidence/paper-novel-formalization.json",
+        "evidence/native-cylindrical-graph-end-counts.json",
+        "evidence/native-disc-graph-attachments-review.json"
       ],
       "sourceChecks": [
         {
@@ -32393,6 +32647,24 @@
           "declaration": "incoming_forbidden_weighted_count_zero",
           "line": 174,
           "materialHypotheses": "Constructed same actualSharedData, original torus/antidiagonal incoming endpoint locations, Fintype of that complete original isolated fibre, and any weighting of it. Derived carrier emptiness gives zero; this does not construct a continuation map."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalGraphFiniteChords.lean",
+          "declaration": "incomingGraphChordsEquiv",
+          "line": 104,
+          "materialHypotheses": "Complete original incoming carrier at the same baseline, not a selected finite subset."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalGraphEndCounts.lean",
+          "declaration": "outgoingFullEndWeightedCount_eq",
+          "line": 171,
+          "materialHypotheses": "Same prescribed actual datum and complete finite original end isolated carrier, common ambient evaluation restricted by literal full-dart inclusion."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalGraphEndCounts.lean",
+          "declaration": "incomingFullEndWeightedCount_eq",
+          "line": 269,
+          "materialHypotheses": "Both actual diagonal end counts under that same restricted evaluation; selected continuation maps and independent gauges remain separate."
         }
       ]
     },
@@ -32919,10 +33191,12 @@
       ]
     },
     "end-blocks": {
-      "nodeSha256": "6dd7b65bb24c5ed0ea6f4b2a59cca9d80760f53d77708a3117a215920d19d0dd",
+      "nodeSha256": "d6a418e226a06bd2cfc2fe90073377905ed136a76fdd5da908033bd27d5b7614",
       "reviewBasis": [
         "edge_b",
-        "evidence/paper-novel-formalization.json"
+        "evidence/paper-novel-formalization.json",
+        "evidence/native-cylindrical-graph-end-counts.json",
+        "evidence/native-disc-graph-attachments-review.json"
       ],
       "sourceChecks": [
         {
@@ -32978,6 +33252,24 @@
           "declaration": "incomingWeightedCount_eq",
           "line": 255,
           "materialHypotheses": "Each of the two original incoming crossings of the same constructed baseline, with the corresponding actualCompactEnds and same common evaluation restricted to that end. Only compact isolated-carrier finiteness is supplied; no regular-family or independent-normalization assertion."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalGraphEndClasses.lean",
+          "declaration": "outgoingGraphStrip_polygonClass",
+          "line": 161,
+          "materialHypotheses": "Constructed original full-dart strip homeomorphism at the actual crossing, same entire signed square and original boundary labels/open ends."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalGraphEndClasses.lean",
+          "declaration": "incomingGraphStrip_polygonClass",
+          "line": 203,
+          "materialHypotheses": "Same incoming constructed data and proper original stage; literal full-dart insertion, not a supplied class identity."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalGraphEndCounts.lean",
+          "declaration": "incomingFullEndWeightedCount_eq",
+          "line": 269,
+          "materialHypotheses": "Finite entire original end isolated carrier; same common ambient evaluation restricted along the actual inclusion. No independently normalized gauge identity or analytic finiteness is supplied."
         }
       ]
     },
@@ -34181,10 +34473,12 @@
       ]
     },
     "pair-square--local-height-zero": {
-      "nodeSha256": "fc53eccff32086f8cb22585c560baf1e8738f391ed20900da378a625970861c6",
+      "nodeSha256": "8ece9ae440ee6a76b3366d01771edbea6d7eb1131d59f195bd4f2ed348828f99",
       "reviewBasis": [
         "discs",
-        "integration-overrides/40-disc-referee.json"
+        "integration-overrides/40-disc-referee.json",
+        "evidence/native-height-trine.json",
+        "evidence/native-disc-graph-attachments-review.json"
       ],
       "sourceChecks": [
         {
@@ -34198,6 +34492,24 @@
           "declaration": "graphCirculation_vertex",
           "line": 196,
           "materialHypotheses": "Actual incident circulation satisfies the vertex sum relation."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTrineBoundaryPotentials.lean",
+          "declaration": "boundaryBackground_eq_original",
+          "line": 69,
+          "materialHypotheses": "The shared identity pullback background equals the unchanged original nativeAmbientBackground on the same ambient space."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTrineBoundaryPotentials.lean",
+          "declaration": "boundaryBranes_evaluate",
+          "line": 77,
+          "materialHypotheses": "Every full integral class at either original boundary; same nativeBranes and actual identity pair maps."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTrineBoundaryPotentials.lean",
+          "declaration": "selectedBoundaryPotentials_inverse_cancel",
+          "line": 134,
+          "materialHypotheses": "One unchanged F.data a, actual frozen boundary structures and native determinant indices, same fixed field and inverse circulation units. No curved strip identity, boundary compactification or gluing is assumed proved."
         }
       ]
     },
@@ -35008,9 +35320,11 @@
       ]
     },
     "round-disc-counts--native-height-torus-transport": {
-      "nodeSha256": "bd1c092dc8a155b46ef0589db523224963343820c8eb28a25dbe5bb21d1cb235",
+      "nodeSha256": "1409a4ce2d0b3c3749bcb3039e4b43f142aafaceba484fdfa71d29e9c3de7812",
       "reviewBasis": [
-        "integration-overrides/40-disc-referee.json"
+        "integration-overrides/40-disc-referee.json",
+        "evidence/native-height-torus.json",
+        "evidence/native-disc-graph-attachments-review.json"
       ],
       "sourceChecks": [
         {
@@ -35084,6 +35398,66 @@
           "declaration": "roundBoundary",
           "line": 60,
           "materialHypotheses": "The SAME selected F,a has the original round ACS on complete time-boundary slices, so time-one frozen structure is the actual round structure."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTorusCoordinates.lean",
+          "declaration": "JainFirst.Pairwise.NativeHeightTorus.moduliEquiv",
+          "line": 174,
+          "materialHypotheses": "Retain the same TrineKleinHilbertHeightFamily F, Hilbert parameter a, literal globalEquators boundary, original evaluation point and genuine trineNativeBoundaryMaslov true. The original holomorphic discs, full integral classes, marked reparametrization quotient and actual F.roundBoundary a are used throughout; no new datum, selected representatives, finite-fibre assumption or numerical Maslov calibration is supplied."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTorusCoordinates.lean",
+          "declaration": "JainFirst.Pairwise.NativeHeightTorus.classFiberEquiv",
+          "line": 196,
+          "materialHypotheses": "Retain the same TrineKleinHilbertHeightFamily F, Hilbert parameter a, literal globalEquators boundary, original evaluation point and genuine trineNativeBoundaryMaslov true. The original holomorphic discs, full integral classes, marked reparametrization quotient and actual F.roundBoundary a are used throughout; no new datum, selected representatives, finite-fibre assumption or numerical Maslov calibration is supplied."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTorusTopology.lean",
+          "declaration": "JainFirst.Pairwise.NativeHeightTorus.moduliHomeomorph",
+          "line": 80,
+          "materialHypotheses": "Retain the same TrineKleinHilbertHeightFamily F, Hilbert parameter a, literal globalEquators boundary, original evaluation point and genuine trineNativeBoundaryMaslov true. The original holomorphic discs, full integral classes, marked reparametrization quotient and actual F.roundBoundary a are used throughout; no new datum, selected representatives, finite-fibre assumption or numerical Maslov calibration is supplied."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTorusTopology.lean",
+          "declaration": "JainFirst.Pairwise.NativeHeightTorus.classFiberHomeomorph",
+          "line": 104,
+          "materialHypotheses": "Retain the same TrineKleinHilbertHeightFamily F, Hilbert parameter a, literal globalEquators boundary, original evaluation point and genuine trineNativeBoundaryMaslov true. The original holomorphic discs, full integral classes, marked reparametrization quotient and actual F.roundBoundary a are used throughout; no new datum, selected representatives, finite-fibre assumption or numerical Maslov calibration is supplied."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTorusFibre.lean",
+          "declaration": "JainFirst.Pairwise.NativeHeightTorus.maslovTwoFiberEquiv",
+          "line": 36,
+          "materialHypotheses": "Retain the same TrineKleinHilbertHeightFamily F, Hilbert parameter a, literal globalEquators boundary, original evaluation point and genuine trineNativeBoundaryMaslov true. The original holomorphic discs, full integral classes, marked reparametrization quotient and actual F.roundBoundary a are used throughout; no new datum, selected representatives, finite-fibre assumption or numerical Maslov calibration is supplied."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTorusFibre.lean",
+          "declaration": "JainFirst.Pairwise.NativeHeightTorus.evaluationEquiv_class",
+          "line": 59,
+          "materialHypotheses": "Retain the same TrineKleinHilbertHeightFamily F, Hilbert parameter a, literal globalEquators boundary, original evaluation point and genuine trineNativeBoundaryMaslov true. The original holomorphic discs, full integral classes, marked reparametrization quotient and actual F.roundBoundary a are used throughout; no new datum, selected representatives, finite-fibre assumption or numerical Maslov calibration is supplied."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTorusSelected.lean",
+          "declaration": "JainFirst.Pairwise.NativeHeightTorus.selectedEvaluationEquiv",
+          "line": 88,
+          "materialHypotheses": "Retain the same TrineKleinHilbertHeightFamily F, Hilbert parameter a, literal globalEquators boundary, original evaluation point and genuine trineNativeBoundaryMaslov true. The original holomorphic discs, full integral classes, marked reparametrization quotient and actual F.roundBoundary a are used throughout; no new datum, selected representatives, finite-fibre assumption or numerical Maslov calibration is supplied."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTorusSelected.lean",
+          "declaration": "JainFirst.Pairwise.NativeHeightTorus.selectedEvaluationEquiv_class",
+          "line": 95,
+          "materialHypotheses": "Retain the same TrineKleinHilbertHeightFamily F, Hilbert parameter a, literal globalEquators boundary, original evaluation point and genuine trineNativeBoundaryMaslov true. The original holomorphic discs, full integral classes, marked reparametrization quotient and actual F.roundBoundary a are used throughout; no new datum, selected representatives, finite-fibre assumption or numerical Maslov calibration is supplied."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTorusSelected.lean",
+          "declaration": "JainFirst.Pairwise.NativeHeightTorus.card_selectedEvaluationFiber",
+          "line": 106,
+          "materialHypotheses": "Retain the same TrineKleinHilbertHeightFamily F, Hilbert parameter a, literal globalEquators boundary, original evaluation point and genuine trineNativeBoundaryMaslov true. The original holomorphic discs, full integral classes, marked reparametrization quotient and actual F.roundBoundary a are used throughout; no new datum, selected representatives, finite-fibre assumption or numerical Maslov calibration is supplied."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTorusCounts.lean",
+          "declaration": "JainFirst.Pairwise.NativeHeightTorus.selectedPotential_eq_zero",
+          "line": 189,
+          "materialHypotheses": "Retain the same TrineKleinHilbertHeightFamily F, Hilbert parameter a, literal globalEquators boundary, original evaluation point and genuine trineNativeBoundaryMaslov true. The original holomorphic discs, full integral classes, marked reparametrization quotient and actual F.roundBoundary a are used throughout; no new datum, selected representatives, finite-fibre assumption or numerical Maslov calibration is supplied."
         }
       ]
     },
@@ -36209,7 +36583,54 @@
     "JainFirst/Unconditional/DiscWindowData/BoundaryWindows.lean": "b6299ad2f0a2884bf09ae537fe66e5126a07143ebd80df9683e2fe6a14e715bd",
     "JainFirst/Unconditional/DiscWindowData/ConsumerFit.lean": "a66a0b9dd4bf71aab2efa47c73b2fee40ff677499b3f513dbef91fdd5be2ac10",
     "JainFirst/Unconditional/DiscWindowData/Audit.lean": "f263da0db857d935f4e5a8eb895485ff327594134de3b9b02b8a41633595325e",
-    "JainFirst/PaperFaithful/Pearl2/JointSmoothConvergence.lean": "6d02cfb1edc4956b54d852f873a1462326309c498a176071a669973be0664371"
+    "JainFirst/PaperFaithful/Pearl2/JointSmoothConvergence.lean": "6d02cfb1edc4956b54d852f873a1462326309c498a176071a669973be0664371",
+    "JainFirst/Pairwise/GraphStageNativeMaslov.lean": "49c9ed44ed3628d4ae6d0459e54ac18256446a136fc3043c14498c6bf3d5deb1",
+    "JainFirst/Pairwise/GraphStageNativeFibre.lean": "f470fd5374f17b3695e5515595f2f79173d27fd9f05e4f872019ca71179d0c26",
+    "JainFirst/Pairwise/GraphStageNativePotential.lean": "54c9608b3977ba27334fa54dcf00c7f6862c4d18e5d75d4c9c13beb4caff6a4c",
+    "JainFirst/Pairwise/GraphStageNativeStableArea.lean": "324258182a1fdf5724d766ec4be85b9db15793fb6f798e1cce9dccce54c0f324",
+    "JainFirst/Pairwise/GraphStageNativeStableReduction.lean": "2daad0acf54595c56fa21e559b760457c703efa241a406002209ec9a46d7c71d",
+    "JainFirst/Pairwise/GraphStageNativeAudit.lean": "27d905cbc0018a2f3dac3bdd9426865e4ac29fe9236bade7fb0a415ceaded6f8",
+    "JainFirst/Pairwise/GraphVertexNativeMaslov.lean": "17e20e2d07371f86bf5696c85f48a5ced11db57c7c8e2d95e492840560054cad",
+    "JainFirst/Pairwise/GraphVertexNativePotential.lean": "4b9174414adc73b2bae048fb7e49bb9afceab78fe7290f783f93d876db0c2bc3",
+    "JainFirst/Pairwise/GraphVertexNativeEnergy.lean": "25e156d9fd370deef875b859bfe7102424859aa1996a3edb332f8a346392d761",
+    "JainFirst/Pairwise/GraphVertexNativeStableArea.lean": "f3210f369d5b9e795a9308644b08576cad9c8a154885b4fc84f81d3839dba188",
+    "JainFirst/Pairwise/GraphVertexNativeStableReduction.lean": "cb4a7de475073b438ae3aa71bd61f2fa56c463104eaf70751740e7161aad60f4",
+    "JainFirst/Pairwise/GraphVertexNativeAudit.lean": "c0aca15a0e866932f9ca8f5e9ddefbc20750f976fe0b5b8fc2c6743149cfe239",
+    "JainFirst/Pairwise/NativeCylindricalGraphSupport.lean": "ab1e9a206edd9abd73f590201de3cce26785d158b4c4e5ea1eb51c48fbda4fce",
+    "JainFirst/Pairwise/NativeCylindricalGraphMaps.lean": "d99d1159dac062145840fda88615b73c33a959ae8fe57a47441661fd9f4a088d",
+    "JainFirst/Pairwise/NativeCylindricalGraphChords.lean": "307ded08c6d2bf29ebd7df2e76f6ce6065b74d20c4bddd17bf63ba92fa918f4d",
+    "JainFirst/Pairwise/NativeCylindricalGraphStrips.lean": "6ea9150a880056fae492dc4feca7d5c8a3fcd87044810cfd0b290271e70feec3",
+    "JainFirst/Pairwise/NativeCylindricalGraphModuli.lean": "8410d920b1530425721b434a709d2ab068060d5d145befcfee2b5a704b93b7eb",
+    "JainFirst/Pairwise/NativeCylindricalGraphWeights.lean": "e024fa62e87b16f72b5480829a37144b65db382124cdea31bebaa877162618f6",
+    "JainFirst/Pairwise/NativeCylindricalGraphEnds.lean": "963f2e037a74b2061966b3ce696a24774de4402151ccc21cda1062a0b6c2982c",
+    "JainFirst/Pairwise/NativeCylindricalGraphIncoming.lean": "8c99cb4870204e4f43a06af98eb3803ab38fd83f562701644655c89c28880cc9",
+    "JainFirst/Pairwise/NativeCylindricalGraphAudit.lean": "c334412a341c1fc3abad08dc75e63d5741bb656c83d8cdc09ede215af09f61e7",
+    "JainFirst/Pairwise/NativeCylindricalGraphFiniteChords.lean": "92b32772ae2d52b6cfb754dd06865869a82f6a451c5e9b0baf4cf89e4a1744ac",
+    "JainFirst/Pairwise/NativeCylindricalGraphSelectedHeight.lean": "490dc8736f3f98c9cd06d50d0fc968a864e69396852d86681e3e1c676e776f26",
+    "JainFirst/Pairwise/NativeCylindricalGraphFiniteChordsAudit.lean": "e81e1eb640360232031949605dbaacd932dc238d6ec88a16f210d9772d9b5323",
+    "JainFirst/Pairwise/NativeCylindricalGraphEndClasses.lean": "3b19910616c9b214ce227bc6cf64cc30d2515ddd7c0a3195c750ca680f657265",
+    "JainFirst/Pairwise/NativeCylindricalGraphEndCounts.lean": "5493ea69bf4dff4c5848071bf841eaa983b04504c15d2c4d1bd0b645f63cff0f",
+    "JainFirst/Pairwise/NativeCylindricalGraphEndCountsAudit.lean": "82a2bb8104cc48cd2110f728551b376e9d4b4f42d2738993fa6d66eda304964f",
+    "JainFirst/Pairwise/GraphNativeDiscTransport.lean": "f4de750ff2c04caa7a94d019c3c179dbd50b258a4e7f6543c9e6076ea7982912",
+    "JainFirst/Pairwise/GraphNativeDiscTransportCounts.lean": "5a120ac3fc384250bde039f2297812f78bb69bc497cd36ff53866bdc26709940",
+    "JainFirst/Pairwise/GraphNativeDiscTransportAudit.lean": "693e12d98fcf68abdbc3a1af2634fda41ffe5441cb5e3bef59e5286cb2550481",
+    "JainFirst/Pairwise/GraphOrdinaryDiscPotential.lean": "142028fe1d66fcef33aed0859ddc107068669de5cb4102ad7d992a4dec0eb3b1",
+    "JainFirst/Pairwise/GraphOrdinaryDiscPotentialAudit.lean": "c57c49543146a11e82c2664c7aa528912af950ac38ce263050a7b3764a81ef11",
+    "JainFirst/Pairwise/NativeHeightTorusCoordinates.lean": "8fd73675c2e2226c1f2c2841970b90527d8c61747ffba0825e98a312e917aaff",
+    "JainFirst/Pairwise/NativeHeightTorusFibre.lean": "f5e856ade6bbf0ddf3b5e8afa019803b341f2b99ab4c273e57ba63724762481d",
+    "JainFirst/Pairwise/NativeHeightTorusSelected.lean": "c56df02e79b484ed47405810448992bc617a68c3b9b9cf3c3643afe2512ce9a5",
+    "JainFirst/Pairwise/NativeHeightTorusCounts.lean": "80a517f0c1a83ed5742f22f14ec53f0216729f1785c230dbccc8a7631c88794a",
+    "JainFirst/Pairwise/NativeHeightTorusTopology.lean": "4e940bcf262109d358cde9abd212493234731c988c4c6b32b83d807f9b5ac964",
+    "JainFirst/Pairwise/NativeHeightTorusAudit.lean": "010e59308ee091f7d5c5c275382fa9aae7f0e3b278b81841f78e9ebaee9ec576",
+    "JainFirst/Pairwise/NativeHeightTorusEndpoint.lean": "fac00f5c97ddf1838634dfedbaec0126610e9b03bc7eff15aaacedaef586e031",
+    "JainFirst/Pairwise/NativeHeightTorusEndpointAudit.lean": "59e2b6b0fb82b14fb12e5ef67bd15d6a22eabbb4aa7ba257ae715ba4a67c6b8c",
+    "JainFirst/Pairwise/NativeHeightTrineFibre.lean": "b5bc9769d94a7c873adfe55ec33de159d4721991d7ed2b4e353320da7c831781",
+    "JainFirst/Pairwise/NativeHeightTrineCounts.lean": "022dd96167c8bd0d3067a226739ed04b570bdf6f6f528d672c6108bb623b6f35",
+    "JainFirst/Pairwise/NativeHeightTrineSelected.lean": "35ea50dfc65fac44792191b0cd5e9d803750d6f09fe04b924491eb829169b2ff",
+    "JainFirst/Pairwise/NativeHeightTrineBoundaryPotentials.lean": "46e284208e2c03e83986d49176cf1e5592f4061a86f17f25d3c8a5b40054867b",
+    "JainFirst/Pairwise/NativeHeightTrineAudit.lean": "be309088fd2ff9bf1ca4c0c4c5896f8b73b3dbf6872480fd7914201c147b8cdf",
+    "JainFirst/Pairwise/NativeHeightTrineEndpoint.lean": "0b4def971042cfa77795a5a6a8e74e11ec0acc44d9949edbc77e8e607301beee",
+    "JainFirst/Pairwise/NativeHeightTrineEndpointAudit.lean": "3c987fafdab6361507b3560ef320f0024044692461cec3a444a66b424488ad13"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -36270,7 +36691,8 @@
     "evidence/complete-source-audit/integration/80-final-scope-referee.json": "9bbe7f1353ffde1a3aac246cf1f4d63336e2df3ac05629053c7ec91eb161c523",
     "evidence/complete-source-audit/integration/90-final-disc-pruning.json": "0a04b6f0e4245db9469b002bdfda6137be85f6fd6c8019f1678240f15b228aa2",
     "evidence/complete-source-audit/discs/final_candidate_review.md": "3e1cca9fdfce0ecabfb67e23a0b68f2d1d07532c0f1bf895f575275da117b60b",
-    "evidence/complete-source-audit/prepush_merge_review.json": "bfb952952d00cf2ced44dd45529dc4e4084530126e4b7e5c094c341e6ff9fd59"
+    "evidence/complete-source-audit/prepush_merge_review.json": "bfb952952d00cf2ced44dd45529dc4e4084530126e4b7e5c094c341e6ff9fd59",
+    "evidence/native-disc-graph-attachments-review.json": "134294a884d9eb9d0bcc318dc7d0278e9b29d6a92492eb69f65c6c8288eb9081"
   },
   "newLocalKernelVerification": false,
   "leanSourcesChangedByAudit": false,
@@ -36515,5 +36937,50 @@
     "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for all modules under JainFirst/Unconditional/DiscWindowData; forty enforced three-axiom guards and four hypothesis-free examples in Audit.lean.",
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/disc-window-data-before.json"
+  },
+  "nativeDiscGraphAttachments": {
+    "date": "2026-12-04",
+    "base_commit": "c358f3998d393efbdd1185d69c93d43dd8aade3c",
+    "receipt": "evidence/native-disc-graph-attachments.json",
+    "independent_review": "evidence/native-disc-graph-attachments-review.json",
+    "preserved_before": "atomic/history/native-disc-graph-attachments-before.json",
+    "preserved_docs": "atomic/history/native-disc-graph-attachments-docs-before.json",
+    "new_lean_sources": 47,
+    "packet_count": 11,
+    "promoted_actions": [
+      "round-disc-counts--native-height-torus-transport",
+      "pair-square--same-family-potential-cancellation",
+      "round-minimal-disc-charts--remaining-actual-classes"
+    ],
+    "updated_actions": [
+      "round-disc-counts--native-height-torus-transport",
+      "pair-square--same-family-potential-cancellation",
+      "round-minimal-disc-charts--remaining-actual-classes",
+      "ordinary-low-dimensional-compactification",
+      "round-minimal-disc-charts",
+      "round-minimal-disc-charts--remaining-marked-quotients",
+      "round-minimal-disc-charts--required-graph-regroupings",
+      "round-minimal-disc-charts--remaining-product-transports",
+      "pair-square",
+      "cylindrical-test-curves--actual-brane-attachment",
+      "cylindrical-test-curves--whole-cylindrical-chords-finite",
+      "end-blocks",
+      "cylindrical-comparison--identify-triangular-complex",
+      "torus-potential",
+      "trine-potential",
+      "pair-square--local-height-zero"
+    ],
+    "status_counts": {
+      "proved": 405,
+      "open": 148,
+      "conditional": 4
+    },
+    "active_actions": 557,
+    "dependency_arrows": 1177,
+    "dependencies_unchanged": true,
+    "locked_layout_unchanged": true,
+    "manuscript_revision": 45,
+    "whole_project_replay": false,
+    "scope": "Actual native determinant graph disc counts and stable-tree rigidity, exact same retained-data potentials/endpoints, and original full graph/cylinder carrier and signed-class/count attachments. Remaining analytic constructions retain their explicit boundaries."
   }
 }
