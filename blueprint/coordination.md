@@ -1,6 +1,6 @@
 ## Current coordination after Formalization 53
 
-This table supersedes the older work/status prose below. Preserve those records as history. The current proof graph has 549 single-action nodes and 1063 arrows; its full theorem remains open. Commit and push reviewed work directly to `main`, as requested. Keep the actual `blueprint/index.html` current and its header limited to the title, legend and zoom/fit controls.
+This table supersedes the older work/status prose below. Preserve those records as history. The current proof graph has 535 single-action nodes and 1049 arrows; its full theorem remains open. Commit and push reviewed work directly to `main`, as requested. Keep the actual `blueprint/index.html` current and its header limited to the title, legend and zoom/fit controls.
 
 | Lane | Current scope | Acceptance and next boundary |
 | --- | --- | --- |

@@ -7187,8 +7187,7 @@
       "status": "open",
       "needs": [
         "ordinary-stage-data",
-        "ordinary-stage-data--round-boundary-data",
-        "round-minimal-disc-charts--hamiltonian-image-lagrangian"
+        "ordinary-stage-data--round-boundary-data"
       ],
       "files": [
         "JainFirst/Pairwise/GraphCountEndpoint.lean"
@@ -7295,9 +7294,7 @@
         "disc-index",
         "compact-disc-completion-map",
         "round-minimal-disc-charts--standalone-trine-chart",
-        "round-minimal-disc-charts--moving-trine-product-charts",
         "round-minimal-disc-charts--lower-clifford-all-charts",
-        "round-minimal-disc-charts--prescribed-image-charts",
         "round-minimal-disc-charts--remaining-marked-quotients",
         "round-minimal-disc-charts--remaining-full-operators",
         "round-minimal-disc-charts--remaining-sliced-operators",
@@ -7912,20 +7909,32 @@
     },
     {
       "id": "round-minimal-disc-charts--remaining-actual-classes",
-      "title": "Classify the remaining actual classes",
-      "statement": "Classify actual required product-brane Maslov-two representatives, including constant-trine/moving-equator hemispheres.",
+      "title": "Identify the active minimal-disc factor",
+      "statement": "Identify each actual Maslov-two disc on a required fixed-round compact graph label with its single active factor.",
       "status": "open",
       "needs": [
-        "disc-index"
+        "degree-energy-bound--vertex-maslov-degree",
+        "degree-energy-bound--stage-maslov-degree",
+        "degree-energy-bound--compact-stage-class-area",
+        "trine-minimal-types",
+        "round-disc-counts--torus-evaluation",
+        "antidiagonal-area"
       ],
       "files": [
-        "JainFirst/Floer/RoundDiscProductClasswiseAcceptance.lean"
+        "JainFirst/Floer/RoundDiscProductClasswiseAcceptance.lean",
+        "JainFirst/Floer/V4/Cards/PotentialArea.lean",
+        "JainFirst/Floer/V4/Cards/PotentialVertexModuli.lean",
+        "JainFirst/Floer/V4/Cards/PotentialSupport.lean",
+        "JainFirst/J0SplitDiscs.lean",
+        "JainFirst/J0ProductDiscs.lean",
+        "JainFirst/EquatorTorusDisc.lean"
       ],
-      "evidence": "This precise attachment remains unmet; interface or uncompiled source text is not proof.",
+      "evidence": "Existing vertex-product and scalar hemisphere decompositions are reusable at their named pairings. Their application to the original native graph Maslov integer and the actual stage mixture remains open. RoundDiscProductClasswiseAcceptance is a generic endpoint template, not a classification theorem.",
       "legacyId": "round-minimal-disc-charts",
       "group": "Ordinary strips and minimal discs",
       "paper": "s5",
-      "paperLabel": "§5"
+      "paperLabel": "§5",
+      "assumptions": "Same finite graph/incidence numbering; literal vertexConstraint or edgeStage s; original round product structure and true native determinant Maslov; same original closed-disc map, marked value and full insertion class; image transports separate."
     },
     {
       "id": "round-minimal-disc-charts--remaining-physical-tubes",
@@ -8052,7 +8061,9 @@
       "statement": "Construct the required actual Hamiltonian transports of the remaining product-disc endpoint charts.",
       "status": "open",
       "needs": [
-        "round-minimal-disc-charts--remaining-marked-quotients"
+        "round-minimal-disc-charts--remaining-marked-quotients",
+        "round-minimal-disc-charts--marked-quotient-transport",
+        "round-minimal-disc-charts--pushed-round-structure"
       ],
       "files": [
         "JainFirst/Floer/RoundDiscHamiltonianTransportChart.lean"

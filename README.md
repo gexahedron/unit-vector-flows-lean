@@ -59,7 +59,7 @@ The six witness fields remain stage, square, baseNonempty, baseZero, replaceEdge
 
 ## Blueprint and verification
 
-The displayed blueprint contains exactly **549 atomic actions and 1063 arrows**, the full prerequisite closure of target. Its action catalogue retains 997 records, including 448 actions outside the active proof. The original 208 bundled cards and 235 earlier archived records remain unchanged and separate. Every active action is reached from the full theorem; all 2291 original source paths, 35 reviewed R52 additions and 41 reviewed R53 additions remain preserved. A proved implication with supplied native-recovery hypotheses is not native recovery existence.
+The displayed blueprint contains exactly **535 atomic actions and 1049 arrows**, the full prerequisite closure of target. Its action catalogue retains 997 records, including 462 actions outside the active proof. The original 208 bundled cards and 235 earlier archived records remain unchanged and separate. Every active action is reached from the full theorem; all 2291 original source paths, 35 reviewed R52 additions and 41 reviewed R53 additions remain preserved. A proved implication with supplied native-recovery hypotheses is not native recovery existence.
 
 The preceding Formalization49 integration preserved GitHub through `61b30d2417465264995cbba23d56892df0d94870`. All 81 newly incoming Lean sources are preserved byte for byte; all 65 incoming implementation origins join the 55 new trine implementation origins in the exhaustive audit. Existing contributor sources remain unchanged. The delivered producer selected replay records exact source/import/toolchain fingerprints, artifact hashes and clean dependency pins.
 
