@@ -24,5 +24,7 @@
 - Keep the visual areas and smaller panels in `blueprint/layout_areas.json` separate from the mathematical node records.
 - Ordinary status and evidence updates must reuse the frozen node positions. Do not regenerate the layout as part of those updates.
 - Show a bold border on an Open node exactly when all its inputs are Formalized; keep its Open status unchanged and recalculate the border on every rebuild.
+- Keep those borders visible at Fit zoom with a restrained adaptive width; do not use either a thick fixed-width ring or an outline that disappears in the overview.
+- Use softly tinted pill buttons for the header's proof-area navigation.
 - Inside every visual panel, place prerequisites above their results. Do not switch individual panels to a left-to-right layout for compactness.
 - Use `blueprint/build.py --relayout` for an explicitly requested visual reorganization; it must reject changes to the mathematical structure.

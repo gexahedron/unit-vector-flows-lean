@@ -24,15 +24,17 @@ a { color: #254f95; }
 .proof-area, .proof-panel { pointer-events: none; }
 #area-nav { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 5px; font: 12px Arial, sans-serif; }
 #area-nav:empty { display: none; }
-#area-nav button { border-color: #d7dce2; border-left: 4px solid var(--area-color); border-radius: 3px; padding: 3px 7px; }
-#area-nav button[aria-pressed="true"] { background: #edf2f7; border-top-color: #8c99a8; border-right-color: #8c99a8; border-bottom-color: #8c99a8; }
+#area-nav button { border: 1px solid transparent; border-radius: 999px; padding: 4px 10px; background: color-mix(in srgb, var(--area-color) 12%, white); }
+#area-nav button:hover { background: color-mix(in srgb, var(--area-color) 18%, white); }
+#area-nav button[aria-pressed="true"] { background: color-mix(in srgb, var(--area-color) 25%, white); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--area-color) 65%, white); }
 #area-nav button:focus-visible { outline: 2px solid #254f95; outline-offset: 2px; }
 .node { cursor: pointer; }
 .node:hover ellipse, .node:hover polygon { stroke: #111; stroke-width: 2; }
 .node a:focus { outline: none; }
 .node a:focus ellipse, .node a:focus polygon { stroke: #111; stroke-width: 3; }
+.node[data-inputs-formalized="true"] ellipse, .node[data-inputs-formalized="true"] polygon { stroke-width: var(--ready-stroke, 3px); }
 .node[data-inputs-formalized="true"]:hover ellipse, .node[data-inputs-formalized="true"]:hover polygon,
-.node[data-inputs-formalized="true"] a:focus ellipse, .node[data-inputs-formalized="true"] a:focus polygon { stroke-width: 3.5; }
+.node[data-inputs-formalized="true"] a:focus ellipse, .node[data-inputs-formalized="true"] a:focus polygon { stroke-width: calc(var(--ready-stroke, 3px) * 1.15); }
 .edge { pointer-events: none; }
 .edge[data-cross-panel="true"] { opacity: 0.38; }
 .edge[data-cross-area="true"] { opacity: 0.28; }
@@ -84,7 +86,17 @@ const graph = document.getElementById('graph');
 const svg = graph.querySelector('svg');
 const initial = svg.getAttribute('viewBox').split(/\s+/).map(Number);
 let box = [...initial], drag = null, moved = false;
-function redraw() { svg.setAttribute('viewBox', box.join(' ')); }
+function updateReadyOutlines() {
+  const matrix = svg.getScreenCTM();
+  if(!matrix) return;
+  const scale = Math.hypot(matrix.a, matrix.b);
+  if(!scale) return;
+  // Keep the overview legible without the old heavy fixed-width rings.
+  const screenWidth = Math.max(0.9, Math.min(2.4, 3 * scale));
+  svg.style.setProperty('--ready-stroke', `${screenWidth / scale}px`);
+}
+function redraw() { svg.setAttribute('viewBox', box.join(' ')); updateReadyOutlines(); }
+new ResizeObserver(updateReadyOutlines).observe(graph);
 function fit() { box = [...initial]; selectArea(null); redraw(); }
 function zoom(factor, point) {
   const newWidth = box[2] * factor;
