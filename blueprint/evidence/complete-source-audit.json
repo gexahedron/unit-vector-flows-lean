@@ -14,8 +14,8 @@
   "activeNodeCount": 557,
   "activeEdgeCount": 1177,
   "statusCounts": {
-    "proved": 400,
-    "open": 153,
+    "proved": 401,
+    "open": 152,
     "conditional": 4
   },
   "partitionVerdicts": {
@@ -25971,25 +25971,27 @@
       ]
     },
     "small-energy": {
-      "nodeSha256": "39e763229f17074f327fa27904f2f147a12447dea8d7c8b06b6ea9851c331c68",
+      "nodeSha256": "9a103d4c5b3e7d726c36e939ccecc9343cf30ecb7dcce9f21948172c22108782",
       "reviewBasis": [
-        "compactness_gluing",
-        "equationDataWindows"
+        "evidence/ordinary-stage-small-energy.json",
+        "evidence/ordinary-stage-small-energy.referee.md"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Unconditional/Extraction/SmallEnergy/SelectedStripComplex.lean",
-          "declaration": "selected_smallEnergy_strip_complex",
-          "line": 106,
-          "materialHypotheses": "One δ,C before HamiltonianSeedParameters a and Option V2.Label pair of Polygon.selectedGeometry G φ a; 0<r≤1/4, m=r²+local original energy<δ.",
-          "sourceSha256": "a6ba6cce447be23f1f5c9565a30927e257859f3e9b29f45f824850b7127978ec"
+          "path": "JainFirst/Pairwise/OrdinaryStageSmallEnergy.lean",
+          "declaration": "ordinaryStageFamily_exists_smallEnergy_strip",
+          "line": 95,
+          "materialHypotheses": "One member of the same OrdinaryStageFamily; finite graph and incidence enumeration. Actual compact Lagrangian geometry, tame round boundary structure and original domain are constructed from existing results.",
+          "reading": "Choose positive thresholds and nonnegative constants at each actual stage, take a finite positive minimum and common upper bound, and retain P, the full original chord carriers, strip maps and density. Includes both closed-strip edges and the base stage.",
+          "scope": "Strict local build; exact contract independently reviewed."
         },
         {
-          "path": "JainFirst/Unconditional/Extraction/SmallEnergy/StripSmallEnergy.lean",
-          "declaration": "exists_uniform_smallEnergy_strip",
-          "line": 336,
-          "materialHypotheses": "Compact embedded Lagrangian boundaries; fixed tame boundary J0; lower/upper HalfChartDataConvergeWithin; eventual members of OnePoint family.",
-          "sourceSha256": "8570e4b80aeb4a6efeb9d9dabc0f56c181600577c4f9da011c44219cb8d4ad4f"
+          "path": "JainFirst/Pairwise/OrdinaryStageSmallEnergyAudit.lean",
+          "declaration": "run_cmd actual-origin/exported-theorem/recursive Std3 audit",
+          "line": 14,
+          "materialHypotheses": "Imports the actual new implementation; source and artifact hashes bound in public evidence.",
+          "reading": "Checks the exact single public theorem from its originating owner and all 17 declarations, including 16 private/generated declarations.",
+          "scope": "Strict local audit build passed."
         }
       ]
     },
@@ -36110,7 +36112,10 @@
     "JainFirst/Unconditional/SelectedWeight/ConsumerFit.lean": "cb1d9c656b945d586f3140a79d938609c5858f7a19a0212c8a546155c7c25b28",
     "JainFirst/Unconditional/SelectedWeight/Audit.lean": "64af704fb1770aa2d1902366b125219c190d21501803a9114b7faea4d7772351",
     "JainFirst/Pairwise/MixedStageCompatibleCoreEnds.lean": "1397d45c156b09cf15312bf763ae3154f6472dda1d62aa0187f6be8d232060aa",
-    "JainFirst/Pairwise/MixedStageEndWeights.lean": "e3278b4bc188afe783511b71c6adcf515ba3bf5be04704c3205cf2c4b8102412"
+    "JainFirst/Pairwise/MixedStageEndWeights.lean": "e3278b4bc188afe783511b71c6adcf515ba3bf5be04704c3205cf2c4b8102412",
+    "JainFirst/Pairwise/OrdinaryStageSmallEnergy.lean": "7d466b6cf654613b4a839aca06fc881a4a6c342a2ab1bbcba1dee386e46c72f9",
+    "JainFirst/Pairwise/OrdinaryStageSmallEnergyAudit.lean": "b9d29303047681311c41098fdc503e31bc061addeb3ae7ae4d535d9e574b6519",
+    "JainFirst/Pairwise/StageBraneGeometry.lean": "157ca52542cdc1c368cf6e0ae1e4addc672f02e2539224ff11534a83dccf0ce5"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -36274,6 +36279,16 @@
       "beforeStatus": "open",
       "afterStatus": "proved",
       "dependenciesUnchanged": true
+    },
+    "small-energy": {
+      "evidence": "evidence/ordinary-stage-small-energy.json",
+      "evidenceSHA256": "82e4fb71c1daa204bd6aeea24ecc0473ddb700917f806f9eaf61e32d77f7830a",
+      "transition": "evidence/ordinary-stage-small-energy.blueprint-transition.json",
+      "transitionSHA256": "125fcf044e5047c75b9e2f1ba904b8f5722135406afb149ff72a35776a39f89b",
+      "nodeSha256": "9a103d4c5b3e7d726c36e939ccecc9343cf30ecb7dcce9f21948172c22108782",
+      "beforeStatus": "open",
+      "afterStatus": "proved",
+      "unchangedStructureAndLayout": true
     }
   },
   "paperNovelSupportingIntegration": {

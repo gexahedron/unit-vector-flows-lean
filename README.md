@@ -12,6 +12,8 @@ The compact-window convergence contribution upgrades the retained local-S gluing
 
 The [common spectral weight for the retained cylindrical ends](blueprint/evidence/retained-spectral-weight.json) is formalized for the already selected references and height, with no second selector. Its strict local implementation and exhaustive axiom/export audit passed.
 
+The [selected-stage small-energy derivative estimate](blueprint/evidence/ordinary-stage-small-energy.json) is formalized with one positive threshold and bound for every stage of the same family, including the base stage and both closed-strip edges. Strict Lean builds and an exhaustive origin/export/axiom audit passed.
+
 The same supplied matched native strip chain between the two literal incoming crossings contains a nonstationary level. This action has passed strict local Lean verification and an exhaustive origin/public/axiom audit; chain extraction, energy calibration and the total-index arguments remain open. [Proof](JainFirst/Pairwise/NativeCylindricalMatchedChainNonstationary.lean) · [Evidence](blueprint/evidence/matched-chain-nonstationarity.json).
 
 The paper now uses **finite counts over the original coefficient field throughout**. For fixed ends and Fredholm index, monotonicity fixes the area. Ordinary strips therefore have one energy; continuation strips have a uniform energy bound after the curvature or planar collar correction. Bounded-energy compactification and gluing remain necessary, but Laurent support, coefficientwise convergence and completed coefficient transport are absent from the active proof.
