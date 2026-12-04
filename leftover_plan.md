@@ -1,6 +1,6 @@
 # Remaining work after graph-disc full regularity
 
-The actual [blueprint](blueprint/index.html) contains 557 actions and 1179 arrows, exactly the current chosen full-proof prerequisite closure. The [graph-disc regularity contribution](blueprint/evidence/graph-disc-regularity.md) adds 31 strict Lean sources and closes the original full-operator and full-index actions. It builds on the [native-data contribution](blueprint/evidence/native-disc-graph-attachments.md), which added 47 sources in 11 packages and closed three actions. The full `GenericFiniteCountWitnessConstruction` and unconditional graph theorem remain open. The manuscript remains R45.
+The actual [blueprint](blueprint/index.html) contains 557 actions and 1184 arrows, exactly the current chosen full-proof prerequisite closure. The [graph-disc regularity contribution](blueprint/evidence/graph-disc-regularity.md) adds 31 strict Lean sources and closes the original full-operator and full-index actions. It builds on the [native-data contribution](blueprint/evidence/native-disc-graph-attachments.md), which added 47 sources in 11 packages and closed three actions. The full `GenericFiniteCountWitnessConstruction` and unconditional graph theorem remain open. The manuscript remains R45.
 
 ## 1. Recover the retained native corrections
 

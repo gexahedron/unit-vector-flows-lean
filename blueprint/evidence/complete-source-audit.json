@@ -12,7 +12,7 @@
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
   "activeNodeCount": 557,
-  "activeEdgeCount": 1179,
+  "activeEdgeCount": 1184,
   "statusCounts": {
     "proved": 421,
     "open": 132,
@@ -375,7 +375,8 @@
     "round-minimal-disc-charts--remaining-sliced-index",
     "strip-gluing--stage-physical-equation",
     "equation-convergence--disc-window-data",
-    "equation-convergence--punctured-level-clauses"
+    "equation-convergence--punctured-level-clauses",
+    "mixed-regularity--base-stage"
   ],
   "retiredActions": [
     "actual-plane-handle-exterior-topology--exterior-contractibility",
@@ -392,7 +393,8 @@
     "stationary-regularity",
     "transverse-test-image--global-carrier-finiteness",
     "common-weight",
-    "mixed-regularity--supported-compatible-variation"
+    "mixed-regularity--supported-compatible-variation",
+    "generic-strip-data"
   ],
   "preservedSnapshot": "atomic/history/complete-source-audit-before/snapshot.json",
   "originalAudit": {
@@ -25327,28 +25329,6 @@
         }
       ]
     },
-    "generic-strip-data": {
-      "nodeSha256": "2a4a0ef0756af846edb4a8d037e1f4d32efec99e2d376dd0cd81ce688433e476",
-      "reviewBasis": [
-        "foundations"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Floer/V4/PairExistence/RoundGraphRelativeGenericStrips.lean",
-          "actualDeclaration": "exists_roundGraphRelative_genericStripData",
-          "line": 61,
-          "materialHypotheses": "Finite graph G, cubic phi, positive cap epsilon.",
-          "conclusion": "One delta below cap, collars, relative Hilbert family, parameter a, exact chord gaps/decay and regularity for every nonstationary native graph strip."
-        },
-        {
-          "path": "JainFirst/Floer/V4/PairExistence/RoundGraphRelativeCenteredRegularity.lean",
-          "actualDeclaration": "RoundGraphRelativeStripRegular.centered_derivative_onto",
-          "line": 67,
-          "materialHypotheses": "The same regular witness; exact centered physical tube, nonnegative delta, actual background jets, smooth coefficient domain and background membership.",
-          "conclusion": "Centered actual section derivative is surjective."
-        }
-      ]
-    },
     "generic-strip-data--frozen-family": {
       "nodeSha256": "a3cc667ff7c5d8da261ed3a13b17399e038e6a367fb7b3147c9a08b161f96d81",
       "reviewBasis": [
@@ -26804,9 +26784,10 @@
       ]
     },
     "uniform-right-inverse": {
-      "nodeSha256": "7a9124b338c9829f20fc79eb8b10bc338dd66ac9edb3a63650068cc4fddf8db4",
+      "nodeSha256": "18e29194d9bce0a9a3ca370bab3f665fee8d1cdb4bd4a87bec1382725423b08a",
       "reviewBasis": [
-        "compactness_gluing"
+        "compactness_gluing",
+        "stageRegularMember"
       ],
       "sourceChecks": [
         {
@@ -28219,27 +28200,217 @@
       ]
     },
     "mixed-regularity": {
-      "nodeSha256": "85e24135a4f569951ee9714d42a0364e74a7984281f39a7ff104b8c02aca39e1",
+      "nodeSha256": "892ab3052d3d12e894d8604b71e99c78cff2f5044e913f8fa7a65e9e87f076f4",
       "reviewBasis": [
         "ordinary_a",
         "ordinaryStageClass",
         "selectedPhysicalSection",
-        "stagePerturbationFamily"
+        "stagePerturbationFamily",
+        "stageRegularMember"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/GraphEndpoint.lean",
-          "declaration": "GraphStripWitness",
-          "line": 145,
-          "materialHypotheses": "No same-P all-index regular selector in GraphEndpoint. SectionDerivativeRegularity requires actual retained section derivative, Fredholmness and onto-ness; generic selection plus permitted family remain Open.",
-          "role": "consumer contract; square and coherent stage data are supplied fields, not proved here"
+          "path": "JainFirst/Unconditional/StageRegularity/Main/AllStrips.lean",
+          "declaration": "AllStripsRegular",
+          "line": 38,
+          "materialHypotheses": "Definition: onto retained linearization at every strip of every stage s ≠ ∅.",
+          "role": "proof"
         },
         {
-          "path": "JainFirst/NativeInterface/V2/Analysis.lean",
-          "declaration": "SectionDerivativeRegularity",
-          "line": 127,
-          "materialHypotheses": "Every actual regional zero has HasFDerivAt same A(b), Fredholm A(b) and surjective A(b); this is a contract, not given by graph witnesses.",
-          "role": "contract"
+          "path": "JainFirst/Unconditional/StageRegularity/Main/AllStrips.lean",
+          "declaration": "MixedRegularityAll",
+          "line": 49,
+          "materialHypotheses": "Definition: generic axes, packet, a weight of every member, a member P₀; a member equal to P₀ off the height stages with AllStripsRegular for every proof of its weight.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Main/AllStrips.lean",
+          "declaration": "mixedRegularityAll",
+          "line": 78,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Main/AllStrips.lean",
+          "declaration": "mixedRegularityAllOrder",
+          "line": 86,
+          "materialHypotheses": "None; the internal premise is the selector shape.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Main/ResidualMember.lean",
+          "declaration": "residualRegularMember",
+          "line": 40,
+          "materialHypotheses": "GenericHeightAxes G φ a.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Main/Action.lean",
+          "declaration": "mixedRegularity",
+          "line": 23,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Interfaces.lean",
+          "declaration": "RetainedRegular",
+          "line": 100,
+          "materialHypotheses": "Definition: the same for nonstationary strips.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Interfaces.lean",
+          "declaration": "MixedJointCenter",
+          "line": 183,
+          "materialHypotheses": "Structure: centred tube, true jet background, a joint section equal to the family's weighted residual on the core for every parameter, Fredholm left partial and onto derivative at the centre.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Interfaces.lean",
+          "declaration": "FrameConjugacy",
+          "line": 347,
+          "materialHypotheses": "Definition: isomorphisms conjugating the derivative at a core state of a chart to the linearization of any completed section of the same strip.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Assembly.lean",
+          "declaration": "mixedRegularity_of_packages",
+          "line": 78,
+          "materialHypotheses": "JointCentersExist, ResidualRegular, FrameConjugacy.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Assembly.lean",
+          "declaration": "surjective_of_mixedStripRegular",
+          "line": 59,
+          "materialHypotheses": "FrameConjugacy, 0 < δ, a regular witness.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Centers/JointCenters.lean",
+          "declaration": "jointCentersExist",
+          "line": 199,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Joint/Section.lean",
+          "declaration": "jointSectionExists",
+          "line": 284,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Universal/AtVisit.lean",
+          "declaration": "universalAtVisit",
+          "line": 207,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Frame/ConjugacyCentred.lean",
+          "declaration": "frameConjugacy",
+          "line": 176,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Frame/ConjugacyCentred.lean",
+          "declaration": "mixedStageOffCentre_fderiv_conjugate",
+          "line": 61,
+          "materialHypotheses": "Height Hamiltonian, 0 < δ, canonical compact tube, true background, coefficient domain and smoothness, a core state with the strip's map.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Readout/WeightedReadout.lean",
+          "declaration": "weightedReadout",
+          "line": 117,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Residual/Stratum.lean",
+          "declaration": "residualRegular",
+          "line": 195,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Residual/Stratum.lean",
+          "declaration": "residual_mixedStage_regularChordStratum",
+          "line": 61,
+          "materialHypotheses": "The weighted readout, end decay above δ for every parameter, centres at nonstationary strips.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Stationary/Main.lean",
+          "declaration": "stationaryRetainedRegular",
+          "line": 256,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Stationary/Main.lean",
+          "declaration": "surjective_linearization_of_not_nonstationary",
+          "line": 78,
+          "materialHypotheses": "Height Hamiltonian, round ends, 0 < δ, the invertible constant end model of the weight at the input chord, a strip that is not nonstationary.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Native/StripAnalysis/RelativeSardSmalePullback.lean",
+          "declaration": "exists_nativeRelative_badParameterNeighborhood",
+          "line": 27,
+          "materialHypotheses": "A smooth map with Fredholm left partial and onto derivative at the centre.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StagePerturbation/Main.lean",
+          "declaration": "admissiblePerturbationRegion",
+          "line": 46,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StagePerturbation/Family.lean",
+          "declaration": "perturbedMember",
+          "line": 232,
+          "materialHypotheses": "A member, the family, the collar, a parameter.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedWeight/ConsumerFit.lean",
+          "declaration": "stageWeight_fredholmAt",
+          "line": 57,
+          "materialHypotheses": "StageWeight and HeightStage.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedWeight/Main.lean",
+          "declaration": "selectedWeightOrder",
+          "line": 108,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedEndJets/Main.lean",
+          "declaration": "selectedEndJetsAction",
+          "line": 192,
+          "materialHypotheses": "Only StageWeight.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedSection/Main.lean",
+          "declaration": "selectedSection",
+          "line": 95,
+          "materialHypotheses": "Member, StageWeight, s ≠ ∅, strip.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Floer/V4/PairExistence/RoundGraphRelativeGenericStrips.lean",
+          "declaration": "exists_roundGraphRelative_genericStripData",
+          "line": 61,
+          "materialHypotheses": "The first-height template; its conclusion is not used.",
+          "role": "proof"
         }
       ]
     },
@@ -33151,9 +33322,10 @@
       ]
     },
     "cylindrical-test-curves--all-strip-regularity": {
-      "nodeSha256": "952a956bca0de3ac87a357622a728f5392c802a11434e6d49a08a059269195e6",
+      "nodeSha256": "6680d1a55f69e26518ba39ebcdba1c41a4e0aefbe5be9b3c5054fc743dbfd0c8",
       "reviewBasis": [
-        "edge_a"
+        "edge_a",
+        "stageRegularMember"
       ],
       "sourceChecks": [
         {
@@ -36069,10 +36241,11 @@
       ]
     },
     "continuation-maps--zero-dimensional-compactness": {
-      "nodeSha256": "d34ef1ecebdee397dcc6629608cb5780ade4021c34e1eb4192128381b169cd25",
+      "nodeSha256": "8245bb0f72b378a990ccfe7b8f53d6deebee1c6b74e08e1d735fd465e14e5381",
       "reviewBasis": [
         "integration-overrides/60-continuation-referee.json",
-        "ordinary_b"
+        "ordinary_b",
+        "stageRegularMember"
       ],
       "sourceChecks": [
         {
@@ -36732,9 +36905,10 @@
       ]
     },
     "continuation-analysis--endpoint-compactness": {
-      "nodeSha256": "4a091bc3df4559bbf4bb0b291aa20d40eec3a86ab64cebd429b59e11d9b8db9b",
+      "nodeSha256": "486f2c36cb53404e5971ed90dde12793c181ecba9c9b6b06362439beeec13b7e",
       "reviewBasis": [
-        "integration-overrides/60-continuation-referee.json"
+        "integration-overrides/60-continuation-referee.json",
+        "stageRegularMember"
       ],
       "sourceChecks": [
         {
@@ -36861,9 +37035,10 @@
       ]
     },
     "continuation-maps--one-dimensional-compactification": {
-      "nodeSha256": "25b940d57b01f59f5e0bdeaa108f5d9bd4f763d459e7c148e29cff6b94075319",
+      "nodeSha256": "68887d1418504b031deb4814d66c663f972eef6d9b22ad6c60808647aac21840",
       "reviewBasis": [
-        "integration-overrides/60-continuation-referee.json"
+        "integration-overrides/60-continuation-referee.json",
+        "stageRegularMember"
       ],
       "sourceChecks": [
         {
@@ -36881,9 +37056,10 @@
       ]
     },
     "continuation-maps--boundary-gluing": {
-      "nodeSha256": "580313867db05e4d152b6d2ccba4d187cbdfe54a6a87f609681f51f72fb8289b",
+      "nodeSha256": "dd12021d2e7153a8dc346addd113b109a8459c3aaecad907e08444b3779c5b56",
       "reviewBasis": [
-        "integration-overrides/60-continuation-referee.json"
+        "integration-overrides/60-continuation-referee.json",
+        "stageRegularMember"
       ],
       "sourceChecks": [
         {
@@ -37226,6 +37402,28 @@
           "declaration": "Configurations",
           "line": 62,
           "materialHypotheses": "Unary configurations have positive energy.",
+          "role": "statement"
+        }
+      ]
+    },
+    "mixed-regularity--base-stage": {
+      "nodeSha256": "d3033d98d10eb06d58be5beaa9c459deff8fb52d7b6c2b09f98104e7223e1b34",
+      "reviewBasis": [
+        "stageRegularMember"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Interfaces.lean",
+          "declaration": "BaseStageNativeRegular",
+          "line": 163,
+          "materialHypotheses": "Definition, not proved: every nonstationary strip of P(∅) is the centre of a realized native section chart with onto derivative.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedWeight/Interfaces.lean",
+          "declaration": "BaseStageNativeAdmissible",
+          "line": 184,
+          "materialHypotheses": "Definition, not proved: the retained weight lies below a realized end gap of every product chord.",
           "role": "statement"
         }
       ]
@@ -38099,7 +38297,21 @@
     "JainFirst/Pairwise/NativeSelectedStageFixedIndexEnergy.lean": "27a36d5b2645945247c9d06511fa9c047c9d0478e0f2dd461366555d00577956",
     "JainFirst/Pairwise/NativeSelectedStageFixedIndexEnergyAudit.lean": "453e1909a2ef4911619c41f809bd2da38f1cdf280eff06c48890d4e77559466c",
     "blueprint/evidence/proper-stage-fixed-index-energy.json": "aefb8472d614f5cdc57944ed361390cc1e26f4d6c682073931e282083a326363",
-    "blueprint/evidence/proper-stage-fixed-index-energy.referee.md": "1af7117778cbd17ec82faa42efa21edba22710f9f02228c31082a747cbe3c413"
+    "blueprint/evidence/proper-stage-fixed-index-energy.referee.md": "1af7117778cbd17ec82faa42efa21edba22710f9f02228c31082a747cbe3c413",
+    "JainFirst/Unconditional/StageRegularity/Interfaces.lean": "b26ad2516498d4f4e15cadffc66e9abe015eb45251a3fc673b3f1080c5d2b487",
+    "JainFirst/Unconditional/StageRegularity/Assembly.lean": "33f45ee7382eb360e2a5a2bbdcdd093f126ec96e72c5fc50ce2fa7098bcf61b4",
+    "JainFirst/Unconditional/StageRegularity/Main/Action.lean": "a576db3e9f1fc63a7abcda96cfb17c3db576396c656d379d1519b1a22a20cd4a",
+    "JainFirst/Unconditional/StageRegularity/Main/AllStrips.lean": "9602a877ff1542716d48879c8d9c53ec853fb36dae92698800f805f210734b72",
+    "JainFirst/Unconditional/StageRegularity/Main/ResidualMember.lean": "5eb2e96228dcd4db4db5a23d420924ad656e3a6317f3c4a85d93bfe60bc13ff9",
+    "JainFirst/Unconditional/StageRegularity/Main/Audit.lean": "75e54cd178914e9484c77e14defc32ca878ad16f0f465c84b9176a660f112f5a",
+    "JainFirst/Unconditional/StageRegularity/Joint/Section.lean": "db6272369a84700ef22f034193bfcc432031596aacecdf039a660c0ba02c7162",
+    "JainFirst/Unconditional/StageRegularity/Universal/AtVisit.lean": "86333e96611a66154003d96a8bb4b163d5d6fc996aef2106d42b173eda9b9796",
+    "JainFirst/Unconditional/StageRegularity/Frame/ConjugacyCentred.lean": "709d4480ea3141b5777799e3383254658ad3247e0107e8d146d6cff35d91add2",
+    "JainFirst/Unconditional/StageRegularity/Readout/WeightedReadout.lean": "d78d181274c56a7a39760e9242ec467407189d94d009ad4b570ca07a91e16a5a",
+    "JainFirst/Unconditional/StageRegularity/Centers/JointCenters.lean": "35bb39573b1921de35ed79d68f7b003ff5ef662b865e6c0030e1c769e67ca5fb",
+    "JainFirst/Unconditional/StageRegularity/Residual/Stratum.lean": "677b7317566ece13d922d68d70f616cd991d68433779504d67ac72198bed98de",
+    "JainFirst/Unconditional/StageRegularity/Stationary/Main.lean": "ccb5a861fe1f843f765b726cd44984d8254361f0eb5f3e1fc773548ba6ac710c",
+    "JainFirst/Native/StripAnalysis/RelativeSardSmalePullback.lean": "071ef9b17647da079777c9eaa30bc11002e144cdb209ed589fede46d6cc6c61b"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -38704,5 +38916,35 @@
     "evidence": "evidence/graph-disc-regularity.json",
     "verification": "All 31 additive sources passed strict local checking. The exhaustive audit checks 30 actual module origins, 569 declarations including 218 private, and 102 required exported public heads; recursive axioms are exactly propext, Classical.choice and Quot.sound. Independent mathematical, scope and paper reviews passed. Imported dependencies retain their recorded verification boundary; no fresh whole-project rebuild is claimed.",
     "scope": "Actual full original vertex/stage disc derivatives, onto Fredholm and intrinsic index dim(L)+2. Original-source normalized slice and completed zero-set product equivalences provide supporting progress. Physical orbit, native marked-chart/evaluation and complete Hamiltonian-image endpoints remain Open."
+  },
+  "stageRegularMember": {
+    "date": "2026-12-04",
+    "request": "User, 4 Dec 2026: formalize mixed-regularity (to formalized state), update blueprint, commit and push.",
+    "actions": [
+      "mixed-regularity",
+      "continuation-maps--one-dimensional-compactification",
+      "continuation-maps--boundary-gluing",
+      "continuation-maps--zero-dimensional-compactness",
+      "continuation-analysis--endpoint-compactness",
+      "cylindrical-test-curves--all-strip-regularity",
+      "uniform-right-inverse"
+    ],
+    "addedActions": [
+      "mixed-regularity--base-stage"
+    ],
+    "retiredActions": [
+      "generic-strip-data"
+    ],
+    "change": "mixed-regularity is recorded as Formalized with an exact statement: for generic axes, every local packet, every weight of all members and every member there is a member, equal to it off the height stages, whose retained sections have onto linearization at every strip (stationary or not, any index) of every stage s ≠ ∅. Its inputs become the five actions whose conclusions the proof uses. The base stage, which the old record assigned to this action and which is not provable from the proved inputs, becomes the new Open action mixed-regularity--base-stage, an input of the continuation actions that need the base stage as a regular endpoint. generic-strip-data, whose conclusion the proof does not use and which nothing else consumes, is preserved outside the active graph.",
+    "arrowsAdded": 5,
+    "statusCountsBefore": {
+      "proved": 421,
+      "open": 132,
+      "conditional": 4
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/mixedreg/referee/REPORT.md, tracked copy blueprint/evidence/regularity-actions-mixed-regularity-referee.md). Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for all forty-one modules under JainFirst/Unconditional/StageRegularity; enforced three-axiom guards in Main/Audit.lean and in each package audit; the folder was rebuilt strictly after the documentation corrections.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/stage-regular-member-before.json"
   }
 }
