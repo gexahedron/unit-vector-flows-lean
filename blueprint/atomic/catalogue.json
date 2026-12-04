@@ -6887,7 +6887,7 @@
         "JainFirst/Pairwise/GraphEndpoint.lean"
       ],
       "assumptions": "This action selects the member P used by all count fields, so it must include every genericity requirement on P. Its inputs are to be read for every member of the class, because they are used before the member is chosen. The member has to be produced inside the class, keeping the Hamiltonians, the fixed time-boundary values and the round chord ends (OrdinaryStageFamily.changeInterior); nonstationary strips must be shown to leave the round neighbourhoods of the chord graphs. The empty stage is fixed in the class, so its regularity has to come from the selected local datum.",
-      "evidence": "Open application of all-index regular selection to the same coherent family P and its retained physical sections. The exact family/admissibility and same-section identifications remain to be constructed. Restricted fixed-zero-H finite-joint results are preserved outside this chosen route. UPDATE 4 Dec: the class of ordinary-stage-data and its member-independent properties are formalized in JainFirst/Unconditional/OrdinaryStage; no member is selected there and no regularity is proved. Update, 4 Dec: mixed-regularity--selected-fredholm is Formalized for the retained sections (selectedSection, JainFirst/Unconditional/SelectedSection) of every member at the stages s ≠ ∅; the surjectivity statements of this action are about the linearizations of exactly those sections.",
+      "evidence": "Open application of all-index regular selection to the same coherent family P and its retained physical sections. The exact family/admissibility and same-section identifications remain to be constructed. Restricted fixed-zero-H finite-joint results are preserved outside this chosen route. UPDATE 4 Dec: the class of ordinary-stage-data and its member-independent properties are formalized in JainFirst/Unconditional/OrdinaryStage; no member is selected there and no regularity is proved. Update, 4 Dec: mixed-regularity--selected-fredholm is Formalized for the retained sections (selectedSection, JainFirst/Unconditional/SelectedSection) of every member at the stages s ≠ ∅; the surjectivity statements of this action are about the linearizations of exactly those sections. Update, 4 Dec (perturbation family): mixed-regularity--admissible-perturbation-region is Formalized (JainFirst/Unconditional/StagePerturbation). This action can cite it for: the closed collar U of all chord starts; the one Hilbert family on Λ for all height stages; the members perturbedMember P fam hU p of the class (the family's datum at the height stages, P elsewhere, the round reference at the parameter 0); the frozen boundary times and chord neighbourhoods common to all parameters; and the visits of every nonstationary strip of every member at every height stage, which discharges the requirement that nonstationary strips leave the round neighbourhoods. It still owns: the joint section in state and parameter and its parameter derivative; the ambient parameter action and its surjectivity at a visit; universal surjectivity at a visit; the Sard–Smale selection for each height stage and chord pair and the finite intersection in Λ; the identification with the selectedSection linearization at the selected weight; the base stage from the local datum; the all-index and stationary-strip bookkeeping.",
       "legacyId": "mixed-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -7083,21 +7083,37 @@
     {
       "id": "mixed-regularity--admissible-perturbation-region",
       "title": "Construct globally permitted perturbations",
-      "statement": "Construct the paper-admissible proper-stage perturbation family covering the required actual visits while preserving complete ends.",
-      "status": "open",
+      "statement": "For axes a generic for all stages there are, chosen from a alone (before the local packet and the member), (i) a closed set U of the target containing in its interior the start point of every chord of the height Hamiltonian of mixedStageRoundData a from the vertex brane to the stage brane, at every stage s (these are the chords of every height-stage datum of every member), and (ii) one family of strip data indexed by the separable Hilbert space Λ = ℓ², with the height Hamiltonian at every parameter, jointly smooth in the parameter, whose structure is given by the Cayley formula J₀(1 + C)(1 − C)⁻¹ with C in the compatible Cayley ball, C being the Hilbert coefficient field (the parameter mapped onto a ball of positive radius) multiplied by a smooth cutoff that is nonzero exactly on the free region — the points (t, x) with 0 < t < 1 whose image under the height flow from time t back to time 0 lies outside U — and equal to the round structure J₀ outside that region and everywhere at the parameter 0; such that: (a) for every local packet (F, aL), every member P of 𝒫(a, F, aL) and every parameter p, the stage family with the family's datum at every height stage (every s ≠ ∅ except the full stage when the final supports are disjoint) and with P's data at the base stage and, when the final supports are disjoint, at the full stage, is again a member of 𝒫(a, F, aL) (the Hamiltonians, the round structure at the two boundary times and the round structure near all chord graphs are preserved), the parameter 0 giving the round reference at every height stage; (b) every nonstationary strip u between two chords of its stage, at every height stage of every member of 𝒫(a, F, aL), for every local packet, has an open nonempty set of points z of the open strip at which (t(z), u(z)) lies in the free region, ∂ₜu − X_H ≠ 0, and every point whose time–target value is near (t(z), u(z)) is near z.",
+      "status": "proved",
       "needs": [
         "ordinary-stage-data",
-        "mixed-regularity--supported-compatible-variation"
+        "mixed-regularity--selected-weight"
       ],
       "files": [
-        "JainFirst/Pairwise/GraphEndpoint.lean"
+        "JainFirst/Unconditional/StagePerturbation/Interfaces.lean",
+        "JainFirst/Unconditional/StagePerturbation/Collars.lean",
+        "JainFirst/Unconditional/StagePerturbation/Visits.lean",
+        "JainFirst/Unconditional/StagePerturbation/Family.lean",
+        "JainFirst/Unconditional/StagePerturbation/Main.lean",
+        "JainFirst/Unconditional/StagePerturbation/ConsumerFit.lean",
+        "JainFirst/Unconditional/StagePerturbation/Audit.lean",
+        "JainFirst/Unconditional/OrdinaryStage/Interfaces.lean",
+        "JainFirst/Unconditional/OrdinaryStage/Selection.lean",
+        "JainFirst/Unconditional/SelectedWeight/EndDecay.lean",
+        "JainFirst/Floer/V4/PairExistence/ChordFlowBoundary.lean",
+        "JainFirst/Floer/V4/PairExistence/FiniteFrozenCollars.lean",
+        "JainFirst/Floer/V4/PairExistence/ChordFlowLocalExactness.lean",
+        "JainFirst/Floer/V4/PairExistence/ChordFlowRegularPoints.lean",
+        "JainFirst/Floer/V4/PairExistence/ChordFlowPhysicalFreeRegion.lean",
+        "JainFirst/Native/NativeRelativeHilbertFamily.lean",
+        "JainFirst/Floer/V4/PairExistence/RoundGraphRelativeHilbertPair.lean"
       ],
-      "evidence": "Open construction of the permitted same-P perturbation family. Establish the required actual visits and support avoidance for P. A cross-incoming fixed-zero-H strip visiting a cylindrical transition region is not a proof of this ordinary-stage application.",
+      "evidence": "admissiblePerturbationRegion (StagePerturbation/Main.lean) proves AdmissiblePerturbationRegion (Interfaces.lean: HeightStagePerturbation, RequiredVisits, FrozenCollars, MemberVisits, FamilyMembers) with no hypothesis; explicit form exists_heightStagePerturbation_members with perturbedMember (Family.lean). Escape: exists_mixedStage_frozenCollars (Collars.lean) — end Darboux charts of the reference from the general exists_chordFlow_endDarbouxChart, pairwise disjoint closed balls indexed by the chord-start points (chords of different stages may share a start), connectedness, local exactness (chordFlowStrip_energy_eq_zero_of_closedDarboux_image) and the member-uniform end decay exists_mixedStageCompatibleCore_memberUniform_C1; a strip that stays in the collar has zero energy and is stationary. Visits: requiredVisits_of_escape, exists_mixedStage_freeRegularRegions, memberVisits_of_freeRegularRegions (Visits.lean), on the general exists_chordFlowStraightened_freeRegularRegion (the injective-point theorem, not re-proved) and chordFlow_physical_freeRegion (back to the original coordinates). Family: exists_heightStagePerturbation from the general exists_nativeRelativeHilbertFamily; the structure has exactly the fields of the first-height template RoundGraphRelativeHilbertPair plus zero_round; HeightStagePerturbation.boundary_round, ends_round and data_zero translate the frozen region to the class conditions in the original coordinates; membership is by OrdinaryStageFamily.changeInterior. Conveniences for the consumer, outside the statement (ConsumerFit.lean): the chord equivalence, an open frozen chord neighbourhood common to all parameters, the tail cutoff window and Fredholm charts at every parameter. The collar of the proof is a finite union of small closed balls, a proper subset of the target. Strict local Lean builds with receipts; thirty-six enforced three-axiom guards and seven hypothesis-free examples (Audit.lean); independent statement referee with its own compiled check (no point of the free region at a boundary time; a round companion member for every member; the round values of every family datum read off from membership; the visits inside the family's own cutoff support; the general surjectivity of the ambient parameter action instantiated with the family's coefficient): blueprint/evidence/regularity-actions-perturbation-referee.md.",
       "legacyId": "mixed-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
       "paperLabel": "§3",
-      "assumptions": "Use the same selected family P and its complete frozen time-boundary/end data. The supporting compatible-variation theorem applies only after its support conditions are supplied for these data."
+      "assumptions": "Finite graph G with incidence enumeration φ; axes a generic for all stages; the class 𝒫(a, F, aL) of ordinary-stage-data (literal Hamiltonian of mixedStageRoundData a at every height stage, round at both boundary times, round on open neighbourhoods of the chord graphs of every stage, interior structure arbitrary). One datum serves all height stages: strip data carry no branes, and the class's conditions on a height-stage datum do not depend on the stage. The family perturbs the round reference, not a given member's interior structure; choosing the member (a regular parameter) belongs to mixed-regularity. The base stage and the full stage with disjoint final supports are not perturbed, and the product chords of P(∅) are not in U. The visits are proved for every member without roundness on the moving collar, using only the class's round chord ends (through the member-uniform end decay of mixed-regularity--selected-weight) and local exactness. No regularity, Fredholm, transversality or Sard–Smale statement is made."
     },
     {
       "id": "mixed-regularity--arbitrary-zero-recovery",
@@ -22856,9 +22872,7 @@
         {
           "path": "JainFirst/Pairwise/CobordismFixedBoundarySupportedVariation.lean",
           "sourceSha256": "fa7602733683eed89c340570b1efc03a92fa6fb04461c8f816723f546fe3902e",
-          "activeSupport": [
-            "mixed-regularity--supported-compatible-variation"
-          ],
+          "activeSupport": [],
           "role": "Source support at the exact recorded per-action scope; Open applications remain unproved."
         },
         {
