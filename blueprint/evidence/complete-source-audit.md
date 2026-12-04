@@ -22,7 +22,7 @@ Before integrating the complete audit, `main` was pulled from `9f35fdea6ef7e9743
 | Edge replacement, second partition | 81 |
 | **Total, with no gaps or duplicate assignments** | **536** |
 
-The [machine-readable audit](complete-source-audit.json) contains all 536 original review entries, 757 original source checks, final dispositions, and a source-bound contract for every final active action. It pins 569 cited or checked files. The [partition reviews and independent referees](complete-source-audit/) retain the full findings, proposed fixes and rejected proposals. All 500 initially cited source files remained unchanged during the audit.
+The [machine-readable audit](complete-source-audit.json) contains all 536 original review entries, 757 original source checks, final dispositions, and a source-bound contract for every final active action. It pins 578 cited or checked files. The [partition reviews and independent referees](complete-source-audit/) retain the full findings, proposed fixes and rejected proposals. All 500 initially cited source files remained unchanged during the audit.
 
 The final graph has **386 Formalized, 167 Open and 4 Conditional** actions. It adds 34 necessary actions, preserves 13 superseded or unnecessary original actions outside the active proof, and revises 280 retained original records, including citation and evidence clarification. These counts measure the graph's organization, not mathematical progress. All original Lean formalizations remain in place. The [pre-audit snapshot](../atomic/history/complete-source-audit-before/snapshot.json) preserves the original graph and supporting records.
 
@@ -44,3 +44,5 @@ Regression checks reject a missing square-zero arrow, a switched selected transl
 This is a complete **source, hypothesis and dependency audit of the active blueprint**, followed by repair review and build validation. It is not a new whole-project Lean compilation or axiom audit. Existing verification evidence retains its recorded scope; the imported compact-window contribution has aggregate producer provenance. Browser rendering was unavailable under the local-file access policy, so no browser visual-inspection result is claimed.
 
 The publication check replaced local-only draft references with exact-byte evidence snapshots. Their original paths and hashes remain in `sourceRelocations`; all affected applications remain Open. Historical obligation records are explicitly distinguished from mathematical source evidence.
+
+Before publication, remote commit `9b8eed8` was merged with a [scoped source review](complete-source-audit/prepush_merge_review.json). Its ordinary-stage convergence and graph vertex-disc results add supporting evidence to five existing Open actions. The 557 nodes, 1165 arrows and all statuses are unchanged. The incoming aggregate verification remains separate from local replay.
