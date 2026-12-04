@@ -6,7 +6,7 @@ Each active node states one self-contained mathematical action, with its own sta
 
 The full theorem remains open. A proved implication with stated hypotheses does not mean that its missing geometric inputs have been constructed. Selected local trine results, remaining ordinary-stage constructions and independent-data cylindrical continuation retain their distinct scopes. All properties of selected data refer to the same specified witnesses.
 
-R52 supplies exact local-S native-index and total-energy implications for an already supplied genuine strip whose full map equals the retained correction, together with conditional compact escape in the original quotient. These implications do not construct that strip. The corresponding ordinary-stage P applications and smooth finite-energy recovery remain open. Component projector/gauge/readout results support the still-open full moving-domain construction; they do not supply a chosen continuous gauge or smooth neck map. The source labels use independently checked delivered producer evidence and full mathematical source reviews; local Darwin replay remains pending.
+R53 supplies chosen C0 local identifications of the full retained local-S weighted splice source and real-coordinate neighbourhoods at supplied exact native recoveries of sufficiently long corrections. P source identifications, smooth neck dependence and actual S/P smooth finite-energy recovery remain open. The current action graph separates these scopes. The local R45 manuscript and all prior source/record/evidence history remain preserved; local Darwin replay is pending.
 
 ## Preserved work
 
