@@ -14,8 +14,8 @@
   "activeNodeCount": 557,
   "activeEdgeCount": 1177,
   "statusCounts": {
-    "proved": 401,
-    "open": 152,
+    "proved": 402,
+    "open": 151,
     "conditional": 4
   },
   "partitionVerdicts": {
@@ -27193,11 +27193,12 @@
       ]
     },
     "ordinary-low-dimensional-compactification": {
-      "nodeSha256": "31dc3af225d952170716938bdc3911d6c9a9bac8e830873c892e92e66849ddc2",
+      "nodeSha256": "502807553dc3c6b75a1105d40ff856a9fc2ae55f001d91aab2b103ed7be197da",
       "reviewBasis": [
         "ordinary_a",
         "evidence/paper-novel-formalization.json",
-        "equationDataWindows"
+        "equationDataWindows",
+        "discWindowData"
       ],
       "sourceChecks": [
         {
@@ -35412,38 +35413,123 @@
       ]
     },
     "equation-convergence--disc-window-data": {
-      "nodeSha256": "22b061dcc956bc786395c6a44e79dfb1eacc59001f0faf5dd240788ee2dae88d",
+      "nodeSha256": "f283f99edf639ffb9aa5f6826d7cfdfbd322fb09c3f9120910cc8d2e53a4e40c",
       "reviewBasis": [
-        "equationDataWindows"
+        "equationDataWindows",
+        "discWindowData"
       ],
       "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/DiscWindowData/Interfaces.lean",
+          "declaration": "TimeCollapses",
+          "line": 67,
+          "materialHypotheses": "Definition: local landing in the punctured discs and C^k convergence of the pulled-back time to t₀ on compacts of the locus; only the gauges and the scalar time enter.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscWindowData/Interfaces.lean",
+          "declaration": "DiscWindowDataConverges",
+          "line": 88,
+          "materialHypotheses": "UniqueDiffOn ℝ locus and TimeCollapses.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscWindowData/Interfaces.lean",
+          "declaration": "MemberDiscWindowDataConverges",
+          "line": 142,
+          "materialHypotheses": "t₀ = 0 ∨ t₀ = 1, UniqueDiffOn ℝ locus and TimeCollapses.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscWindowData/Interfaces.lean",
+          "declaration": "MemberBoundaryWindowDataConverges",
+          "line": 154,
+          "materialHypotheses": "t₀ = 0 ∨ t₀ = 1, ε m > 0, ε → 0, locus ⊆ closedDisc \\ {1}, UniqueDiffOn ℝ locus.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscWindowData/General.lean",
+          "declaration": "discWindowDataConverges",
+          "line": 141,
+          "materialHypotheses": "None beyond the statement.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscWindowData/Members.lean",
+          "declaration": "memberDiscWindowDataConverges",
+          "line": 41,
+          "materialHypotheses": "None beyond the statement.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscWindowData/BoundaryWindows.lean",
+          "declaration": "boundaryWindowsCollapse",
+          "line": 224,
+          "materialHypotheses": "None beyond the statement.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscWindowData/BoundaryWindows.lean",
+          "declaration": "boundaryWindowsCollapse_closedDisc",
+          "line": 283,
+          "materialHypotheses": "t₀ = 0 ∨ t₀ = 1, ε m > 0, ε → 0.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscWindowData/BoundaryWindows.lean",
+          "declaration": "uniqueDiffOn_closedDisc_diff_one",
+          "line": 275,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscWindowData/BoundaryWindows.lean",
+          "declaration": "memberBoundaryWindowDataConverges",
+          "line": 294,
+          "materialHypotheses": "None beyond the statement.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscWindowData/ConsumerFit.lean",
+          "declaration": "discVertex_equationConverges",
+          "line": 130,
+          "materialHypotheses": "UnaryStripData D l₀ l₁, D.pairData l₀ l₁ = P.data s, J l = J₀, the vertex is .disc l w, t₀ ∈ {0, 1}, TimeCollapses on smoothBuildingLocus.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscWindowData/ConsumerFit.lean",
+          "declaration": "discVertex_equationConverges_boundaryWindow",
+          "line": 176,
+          "materialHypotheses": "The same without TimeCollapses, plus 1 ∈ nodeFlags, ε m > 0, ε → 0; the gauges are the windows.",
+          "role": "proof"
+        },
         {
           "path": "JainFirst/NativeInterface/V2/Boundary.lean",
           "declaration": "ParametrizedConverges",
           "line": 336,
           "materialHypotheses": "The equation clause is required at every vertex of the building, including disc vertices.",
-          "role": "statement"
-        },
-        {
-          "path": "JainFirst/NativeInterface/V2/Boundary.lean",
-          "declaration": "BuildingComponent.oneForm",
-          "line": 112,
-          "materialHypotheses": "The one-form of a disc or sphere component is 0.",
-          "role": "statement"
-        },
-        {
-          "path": "JainFirst/NativeInterface/V2/Boundary.lean",
-          "declaration": "BuildingComponent.structure",
-          "line": 104,
-          "materialHypotheses": "The structure of a disc component is the label structure J a.",
-          "role": "statement"
+          "role": "proof"
         },
         {
           "path": "JainFirst/NativeInterface/V2/Boundary.lean",
           "declaration": "EquationConverges",
           "line": 128,
           "materialHypotheses": "All-order convergence of the pulled-back one-forms and structures on compacts of the locus.",
-          "role": "statement"
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/OrdinaryStage/RoundBoundary.lean",
+          "declaration": "roundBoundaryData",
+          "line": 118,
+          "materialHypotheses": "Every member, every stage, t = 0 or t = 1.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/PaperFaithful/Pearl2/JointSmoothConvergence.lean",
+          "declaration": "joint_smooth_iteratedFDerivWithin_tendstoUniformlyOn",
+          "line": 62,
+          "materialHypotheses": "Joint smoothness in the parameter and the point on an open set containing the limit slice.",
+          "role": "proof"
         }
       ]
     }
@@ -36115,7 +36201,15 @@
     "JainFirst/Pairwise/MixedStageEndWeights.lean": "e3278b4bc188afe783511b71c6adcf515ba3bf5be04704c3205cf2c4b8102412",
     "JainFirst/Pairwise/OrdinaryStageSmallEnergy.lean": "7d466b6cf654613b4a839aca06fc881a4a6c342a2ab1bbcba1dee386e46c72f9",
     "JainFirst/Pairwise/OrdinaryStageSmallEnergyAudit.lean": "b9d29303047681311c41098fdc503e31bc061addeb3ae7ae4d535d9e574b6519",
-    "JainFirst/Pairwise/StageBraneGeometry.lean": "157ca52542cdc1c368cf6e0ae1e4addc672f02e2539224ff11534a83dccf0ce5"
+    "JainFirst/Pairwise/StageBraneGeometry.lean": "157ca52542cdc1c368cf6e0ae1e4addc672f02e2539224ff11534a83dccf0ce5",
+    "JainFirst/Unconditional/DiscWindowData/Interfaces.lean": "be155ded580ba06beb3a1705d2c6d1693e7a954b7fe6588119b510caae39d652",
+    "JainFirst/Unconditional/DiscWindowData/Jets.lean": "98e1d069ea845b9f0117c45a39cdb01822786f6f4824067738801dd11e3d41e0",
+    "JainFirst/Unconditional/DiscWindowData/General.lean": "4cf0b8b9153ece3b4b6817a4ba784813646f99c61ab318217c69913dba5385d4",
+    "JainFirst/Unconditional/DiscWindowData/Members.lean": "81f8fac3d764875d53b34c887093c4f4bca14e7dce8d85fa6b3afa260e8b399e",
+    "JainFirst/Unconditional/DiscWindowData/BoundaryWindows.lean": "b6299ad2f0a2884bf09ae537fe66e5126a07143ebd80df9683e2fe6a14e715bd",
+    "JainFirst/Unconditional/DiscWindowData/ConsumerFit.lean": "a66a0b9dd4bf71aab2efa47c73b2fee40ff677499b3f513dbef91fdd5be2ac10",
+    "JainFirst/Unconditional/DiscWindowData/Audit.lean": "f263da0db857d935f4e5a8eb895485ff327594134de3b9b02b8a41633595325e",
+    "JainFirst/PaperFaithful/Pearl2/JointSmoothConvergence.lean": "6d02cfb1edc4956b54d852f873a1462326309c498a176071a669973be0664371"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -36400,5 +36494,26 @@
     "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for all modules under JainFirst/Unconditional/SelectedWeight; fourteen enforced three-axiom audits in Audit.lean. The instantiation of the order of choices with the local selector is checked by binder shape (referee), not compiled.",
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/selected-weight-before.json"
+  },
+  "discWindowData": {
+    "date": "2026-12-04",
+    "request": "User, 4 Dec 2026: Formalize anything else (to formalized state), update blueprint, commit and push.",
+    "actions": [
+      "equation-convergence--disc-window-data",
+      "ordinary-low-dimensional-compactification"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "equation-convergence--disc-window-data is recorded as Formalized: the conditional statement for gauges whose pulled-back strip time collapses to a boundary time, and the unconditional statement along the boundary rescaling windows. The time convergence for other gauges stays the obligation of the producer of minimal-disc limits, and the record says so; ordinary-low-dimensional-compactification notes it.",
+    "arrowsAdded": 0,
+    "statusCountsBefore": {
+      "proved": 401,
+      "open": 152,
+      "conditional": 4
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/discwindow/referee/REPORT.md, tracked copy blueprint/evidence/weight-actions-discwindow-referee.md). Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for all modules under JainFirst/Unconditional/DiscWindowData; forty enforced three-axiom guards and four hypothesis-free examples in Audit.lean.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/disc-window-data-before.json"
   }
 }
