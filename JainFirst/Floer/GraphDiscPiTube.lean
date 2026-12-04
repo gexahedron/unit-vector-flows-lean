@@ -28,7 +28,7 @@ namespace JainFirst.NativeInterface.V2
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxHeartbeats 150000
-set_option maxHeartbeats 4200000
+set_option maxHeartbeats 600000
 
 variable {ι E : Type} [Fintype ι] [DecidableEq ι]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -62,7 +62,9 @@ theorem graphDiscPi_represented (x : W(graphDiscPiPlanes P)) {ξ : ℂ → ι �
     (hraw : (x.val : ℂ → (ι → E) × (ι → E) × (ι → E)) =ᵐ[μ] jet ξ) (i : ι) :
     ((G x i).val : ℂ → E × E × E) =ᵐ[μ] jet (fun z ↦ ξ z i) := by
   rw [graphDiscPiDomainEquiv_val]
-  exact compactDiscRawSlotMapLp_represented (ContinuousLinearMap.proj i) x.val hξ hraw
+  simpa only [Function.comp_def, ContinuousLinearMap.proj_apply] using
+    compactDiscRawSlotMapLp_represented
+      (ContinuousLinearMap.proj i : (ι → E) →L[ℝ] E) x.val hξ hraw
 
 /-- A whole graph vector is represented by a genuine smooth raw jet
 exactly when each of its actual factor readers is so represented. -/
@@ -143,7 +145,10 @@ theorem exists_graphDiscPi_tubularRealization [Nonempty ι]
     constructor
     · intro i hi
       rw [(G).map_zero]
-      exact ⟨hC i (h0 i), by simpa using mem_ball_self hr₀⟩
+      refine ⟨hC i (h0 i), ?_⟩
+      change (v i) 0 ∈ ball 0 r₀
+      rw [(v i).map_zero]
+      exact mem_ball_self hr₀
     · intro i hi
       rw [(G).map_zero]
       exact h0 i
@@ -166,7 +171,7 @@ theorem exists_graphDiscPi_tubularRealization [Nonempty ι]
     intro i
     have hs : ContDiff ℝ ∞ (fun z : D × ℂ × (ι → E) ↦ (z.1, z.2.1, z.2.2 i)) :=
       contDiff_fst.prodMk (contDiff_snd.fst.prodMk
-        ((ContinuousLinearMap.proj i).contDiff.comp contDiff_snd.snd))
+        ((ContinuousLinearMap.proj i : (ι → E) →L[ℝ] E).contDiff.comp contDiff_snd.snd))
     refine (hSmooth i).comp hs.contMDiff.contMDiffOn ?_
     rintro z ⟨⟨x, hx, hp⟩, hz, hv⟩
     exact ⟨⟨G x i, hread x hx i, hp⟩, hz, ((norm_le_pi_norm z.2.2 i).trans_lt hv).trans_le (hri i)⟩

@@ -86,14 +86,17 @@ theorem graphConstantDiscValue_mem_boundary (e : E ≃L[ℝ] C) (P : Submodule �
   have h := (mem_boundarySubmodule hq id (fun _ : Circle ↦ P.map e.toLinearMap)).1
     (compactDiscWeakL_mem_boundarySubmodule (fun _ : ℂ ↦ P.map e.toLinearMap) hq (G x)) w
   obtain ⟨v, hv, he⟩ := h
+  simp only [id_eq] at he
   change e.symm (representativeL hq (compactDiscWeakL _ (G x)) (circleInclusion w)) ∈ P
-  rw [← he, e.symm_apply_apply]
+  rw [← he]
+  change e.symm (e v) ∈ P
+  rw [e.symm_apply_apply]
   exact hv
 
 section Chart
 
 variable {H M F : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [MetricSpace M] [ChartedSpace H M]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 /-- A genuine boundary chart gives a finite-radius native tube for a
@@ -153,9 +156,12 @@ theorem exists_graphConstantDiscTube_fromChart (e : E ≃L[ℝ] C) (P : Submodul
   refine ⟨U, core, m, hU, h0, inter_subset_left, hd, ?_, ?_, ?_, ?_⟩
   · funext z
     by_cases hz : z ∈ K
-    · rw [m, dite_eq_left hz, V.map_zero]
-      simpa only [tube, f, ContinuousMap.zero_apply, map_zero, add_zero] using ψ.left_inv hy
-    · exact dif_neg hz
+    · change m 0 (⟨z, hz⟩ : K) = y
+      rw [hm, V.map_zero]
+      change ψ.symm (ψ y + L (0 : E)) = y
+      rw [map_zero, add_zero]
+      exact ψ.left_inv hy
+    · exact dite_eq_right hz
   · refine ⟨V, tube, r, hr, ?_, hcore, ?_, ?_, ?_⟩
     · exact fun ξ x hξ hraw z ↦ graphConstantDiscValue_represented e P hq x hξ hraw z
     · have hC : ContDiff ℝ ∞ (fun v : (Fin 0 → ℝ) × ℂ × E ↦ f v.2.2) :=
@@ -167,6 +173,7 @@ theorem exists_graphConstantDiscTube_fromChart (e : E ≃L[ℝ] C) (P : Submodul
       apply L.injective
       exact add_left_cancel (ψ.symm.toOpenPartialHomeomorph.injOn (hball hv) (hball hw) he)
   · intro x hx w
+    change m x (circleInclusion w : ℂ) ∈ S
     rw [hm x (circleInclusion w)]
     apply (hflat.symm_apply_mem_iff (hball (mem_ball_zero_iff.2 (hnorm x hx (circleInclusion w))))).2
     have hy₀ : (ψ y).2 = 0 := (hflat.apply_mem_iff hy).2 hS
@@ -202,7 +209,7 @@ chart differential is constructed from the adapted chart, not assumed. -/
 theorem exists_graphConstantDiscTube_of_totallyReal (e : E ≃L[ℝ] C) (hq : 2 < q)
     (J : ContMDiffAlmostComplexStructure I ⊤ M) (f : N → M)
     (hf : IsTotallyRealEmbedding I' I ∞ J.almostComplexStructureAt f) (p : N) :
-    let P := (mfderiv I' I f p).range
+    let P : Submodule ℝ E := (mfderiv I' I f p).range
     ∃ (U core : Set W(P)) (m : W(P) → ℂ → M),
       IsOpen U ∧ 0 ∈ core ∧ core ⊆ U ∧ U ⊆ closure core ∧
       m 0 = (fun _ ↦ f p) ∧
@@ -229,12 +236,14 @@ theorem exists_graphConstantDiscTube_of_totallyReal (e : E ≃L[ℝ] C) (hq : 2 
     exact (hχ.isImage.apply_mem_iff hx).2 ⟨x, rfl⟩
   have hder := A.hasFDerivAt.hasMFDerivAt.comp p (hψd.hasMFDerivAt.comp p hfd.hasMFDerivAt)
   have hz : mfderiv I' 𝓘(ℝ, F) (A ∘ ψ ∘ f) p = 0 := by
-    rw [hzero.mfderiv_eq]
-    exact mfderiv_const
+    rw [hzero.mfderiv_eq, mfderiv_const, ContinuousLinearMap.comp_zero]
   have hcomp := hder.mfderiv
   rw [hz] at hcomp
   have hw := DFunLike.congr_fun hcomp w
-  simpa only [ContinuousLinearMap.zero_apply, ContinuousLinearMap.comp_apply, ← hL] using hw.symm
+  change (0 : F) =
+    (mfderiv I 𝓘(ℝ, F × F) ψ (f p) (mfderiv I' I f p w)).2 at hw
+  rw [← hL] at hw
+  exact hw.symm
 
 end TotallyReal
 

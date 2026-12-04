@@ -47,11 +47,11 @@ local notation "hσ" => sphereProductForm_isSymplectic D
 local notation "J₀" => potentialProductStructure D
 local notation "Square" => (ChordInterval × ChordInterval)
 local notation "Point" => (ℝ × ℝ)
-local notation "μ" => (volume.restrict openStrip : Measure Point)
+local notation "μ" => (volume.restrict Floer.openStrip : Measure Point)
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
-variable {a : D → Vec3} {ε : ℝ}
+variable {a : Dart E → Vec3} {ε : ℝ}
   {F : TrineAmbient.TrineKleinHilbertHeightFamily ε}
   {aL : JainFirst.Analysis.HilbertParameters}
   (P : OrdinaryStageFamily G φ a F aL)
@@ -128,7 +128,7 @@ theorem exists_weightedPhysicalPreglue {δ : ℝ} (hw : StageWeight G φ P δ)
     hSizeR
   have hPhys (z : Point) (hz : z ∈ chordPreglueBuffer) :
       stripMap m z = chordFlowChartTube (P.data s) c.chart (z.2, η R z) :=
-    (hMap (show z ∈ closedStrip from hz.2)).trans
+    (hMap (show z ∈ Floer.closedStrip from hz.2)).trans
       (chordFlowPreglue_eq_tube_of_buffer (P.data s) hσ u v c.chart R
         (hBuffer z hz).1 (hBuffer z hz).2.1)
   have hR (z : Point) (hz : z ∈ chordPreglueWindow) :

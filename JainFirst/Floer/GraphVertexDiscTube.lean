@@ -7,6 +7,10 @@ public import JainFirst.Floer.RoundTrineDiscNativeTube
 public import JainFirst.Pairwise.GraphVertexNativeEnergy
 import all JainFirst.Floer.GraphDiscPiTube
 import all JainFirst.Floer.GraphDiscRegroupTube
+import all JainFirst.Floer.GraphVertexDiscRegroup
+import all JainFirst.Floer.GraphConstantRoundFactors
+import all JainFirst.Floer.RoundTrineDiscNativeTube
+import all JainFirst.Pairwise.GraphVertexNativeEnergy
 import all JainFirst.Native.TrineDiscEvaluationHomeomorph
 import all JainFirst.PaperFaithful.Pearl2.RegularityRepresentative
 
@@ -30,7 +34,7 @@ namespace JainFirst.NativeInterface.V2
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 4200000
+set_option maxHeartbeats 600000
 set_option synthInstance.maxHeartbeats 160000
 
 variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq V]
@@ -83,6 +87,7 @@ theorem exists_graphVertexDiscTube (hq : 2 < q) (v : V) (i : Fin 3)
   have hBa (x : W(roundTrineAmbientPlanes i)) (hx : x ∈ Ua) (w : Circle) :
       ma x w ∈ triangle := by
     let z := JainFirst.DiscSobolev.circleInclusion w
+    change ma x (z : ℂ) ∈ triangle
     have hsrc := (hGraph x hx z).1
     have heq := (hGraph x hx z).2
     have hB := (ca (roundTrineDiscAmbientWeakEquiv hq i x)).property w
@@ -103,27 +108,24 @@ theorem exists_graphVertexDiscTube (hq : 2 < q) (v : V) (i : Fin 3)
         ∀ x ∈ U, ∀ z : Circle, m x z ∈ triangle := by
     by_cases hw : w = v
     · subst w
-      simpa only [P, graphVertexDiscFactorPlanes, if_pos rfl] using
-        (show ∃ (U core : Set W(roundTrineAmbientPlanes i))
-          (m : W(roundTrineAmbientPlanes i) → ℂ → TrineProduct),
-          IsOpen U ∧ 0 ∈ core ∧ core ⊆ U ∧ U ⊆ closure core ∧ m 0 = b ∧
-          TubularChartRealization (I := triangleModel) closedDisc μ (q : ℝ≥0∞) jet
-            (ContinuousLinearMap.id ℝ _) W(roundTrineAmbientPlanes i).subtypeL
-            (fun _ ↦ (0 : Fin 0 → ℝ)) U core m ∧
-          ∀ x ∈ U, ∀ z : Circle, m x z ∈ triangle from
-          ⟨Ua, Ca, ma, hUa, h0a, hCa, hDa, hMa', hTa, hBa⟩)
+      have hP : P v = roundTrineAmbientPlanes i := by
+        dsimp only [P, graphVertexDiscFactorPlanes]
+        exact ite_eq_left rfl
+      rw [hP]
+      refine ⟨Ua, Ca, ma, hUa, h0a, hCa, hDa, ?_, hTa, hBa⟩
+      rw [hMa']
+      funext z
+      exact (ite_eq_left rfl).symm
     · obtain ⟨U, core, m, hU, h0, hc, hd, hm0, ht, hB, _⟩ :=
         exists_graphConstantTrineDiscTube hq (vertexEvaluationPoint G φ p w)
-      simpa only [P, graphVertexDiscFactorPlanes, if_neg hw] using
-        (show ∃ (U core : Set W(graphConstantTrinePlanes (vertexEvaluationPoint G φ p w)))
-          (m : W(graphConstantTrinePlanes (vertexEvaluationPoint G φ p w)) → ℂ → TrineProduct),
-          IsOpen U ∧ 0 ∈ core ∧ core ⊆ U ∧ U ⊆ closure core ∧
-          m 0 = (fun _ ↦ (vertexEvaluationPoint G φ p w).val) ∧
-          TubularChartRealization (I := triangleModel) closedDisc μ (q : ℝ≥0∞) jet
-            (ContinuousLinearMap.id ℝ _) W(graphConstantTrinePlanes (vertexEvaluationPoint G φ p w)).subtypeL
-            (fun _ ↦ (0 : Fin 0 → ℝ)) U core m ∧
-          ∀ x ∈ U, ∀ z : Circle, m x z ∈ triangle from
-          ⟨U, core, m, hU, h0, hc, hd, hm0, ht, hB⟩)
+      have hP : P w = graphConstantTrinePlanes (vertexEvaluationPoint G φ p w) := by
+        dsimp only [P, graphVertexDiscFactorPlanes]
+        exact ite_eq_right hw
+      rw [hP]
+      refine ⟨U, core, m, hU, h0, hc, hd, ?_, ht, hB⟩
+      rw [hm0]
+      funext z
+      exact (ite_eq_right hw).symm
   choose U C m hU h0 hc hd hm0 ht hB using hex
   obtain ⟨U₀, core, hU₀, hc₀, hcoreU, hdense, hfactorU, _, htube⟩ :=
     exists_graphDiscPi_tubularRealization hU h0 hc hd ht
@@ -139,6 +141,7 @@ theorem exists_graphVertexDiscTube (hq : 2 < q) (v : V) (i : Fin 3)
     graphDiscTube_core_smooth _ hsub hT⟩
   · funext z
     apply Ψ.injective
+    change Ψ (m₀ 0 z) = Ψ ((graphVertexClassMarkedSection G φ v i p p).map.val z)
     rw [show Ψ (m₀ 0 z) = graphDiscPiMap m (A 0) z from Ψ.apply_symm_apply _,
       A.map_zero, graphVertexClassMarkedSection_map, graphVertexRegroup_originalInsertion]
     funext w
@@ -149,8 +152,10 @@ theorem exists_graphVertexDiscTube (hq : 2 < q) (v : V) (i : Fin 3)
     rw [hm0 w]
     by_cases hw : w = v
     · subst w
-      simp only [if_pos rfl, Function.update_same]
-    · simp only [if_neg hw, Function.update_of_ne hw]
+      rw [Function.update_self]
+      exact ite_eq_left rfl
+    · rw [Function.update_of_ne hw]
+      exact ite_eq_right hw
   · intro x hx z
     apply (G.mem_vertexConstraint_iff_trine φ _).2
     intro w
@@ -189,6 +194,7 @@ theorem exists_graphVertexNativeFibreTube [DecidableEq E] (hq : 2 < q)
   have hquot : (Quotient.mk _ u : DiscModuli (potentialProductStructure (Dart E)) 1
       (graphVertexDiscClass G φ v i p)) = a := by
     apply (graphVertexClassEvaluationHomeomorph G φ v i p).injective
+    rw [graphVertexClassEvaluationHomeomorph_apply, graphVertexClassEvaluationHomeomorph_apply]
     change u.map.val.eval (u.mark 0) = DiscModuli.eval 0 a
     exact (graphVertexClassMarkedSection_eval G φ v i p p).trans ha.symm
   obtain ⟨U, core, m, hU, h0, hc, hd, hm0, ht, hB, hs⟩ :=

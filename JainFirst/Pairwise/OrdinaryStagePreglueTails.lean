@@ -4,6 +4,7 @@ public import JainFirst.Pairwise.OrdinaryStagePreglue
 public import JainFirst.Unconditional.SelectedWeight.ConsumerFit
 public import JainFirst.StripGluingChartBounds
 import all JainFirst.Floer.V4.PairExistence.ChordFlowUntwisting
+import all JainFirst.Floer.V4.PairExistence.StationaryChordFlowTube
 import all JainFirst.Floer.V4.Cards.GeneratorsFlow
 import all JainFirst.Floer.Strip
 
@@ -46,7 +47,7 @@ local notation "J₀" => potentialProductStructure D
 local notation "Width" => Icc (0 : ℝ) 1
 local notation "Band" => Set.prod (univ : Set ℝ) Width
 
-variable {a : D → Vec3} {ε : ℝ}
+variable {a : Dart E → Vec3} {ε : ℝ}
   {F : TrineAmbient.TrineKleinHilbertHeightFamily ε}
   {aL : JainFirst.Analysis.HilbertParameters}
   (P : OrdinaryStageFamily G φ a F aL)
@@ -131,13 +132,13 @@ theorem exists_matchingTailC1 {δ : ℝ} (hw : StageWeight G φ P δ)
           stripMap (chordFlowStraightenedMap (hσ).isNondegenerate u) (x, t) ∈ c.chart.source ∧
           ‖c.chart (stripMap (chordFlowStraightenedMap (hσ).isNondegenerate u) (x, t))‖ +
             ‖fderivWithin ℝ (c.chart ∘ stripMap
-              (chordFlowStraightenedMap (hσ).isNondegenerate u)) closedStrip (x, t)‖ ≤
+              (chordFlowStraightenedMap (hσ).isNondegenerate u)) Floer.closedStrip (x, t)‖ ≤
                 K * Real.exp (-(κ * x))) ∧
         (∀ᶠ x in atBot, ∀ t ∈ Width,
           stripMap (chordFlowStraightenedMap (hσ).isNondegenerate v) (x, t) ∈ c.chart.source ∧
           ‖c.chart (stripMap (chordFlowStraightenedMap (hσ).isNondegenerate v) (x, t))‖ +
             ‖fderivWithin ℝ (c.chart ∘ stripMap
-              (chordFlowStraightenedMap (hσ).isNondegenerate v)) closedStrip (x, t)‖ ≤
+              (chordFlowStraightenedMap (hσ).isNondegenerate v)) Floer.closedStrip (x, t)‖ ≤
                 K * Real.exp (κ * x)) := by
   obtain ⟨ru, hru, hδu, ⟨χ, hχ, hχ₀, hDu⟩, -⟩ :=
     stageWeight_endDecay G φ P hw hs middle output
@@ -153,11 +154,11 @@ theorem exists_matchingTailC1 {δ : ℝ} (hw : StageWeight G φ P δ)
     bound_at_smaller_rate hCu (min_le_left ru rv) (hx t ht)
   have hv' := hv.mono fun x hx t ht ↦
     bound_at_smaller_rate hCv (min_le_right ru rv) (hx t ht)
-  have hb : Band ⊆ closedStrip := fun _ hz ↦ hz.2
+  have hb : Band ⊆ Floer.closedStrip := fun _ hz ↦ hz.2
   have hUS := ((chordFlowStraightenedMap_smooth (hσ).isNondegenerate u).of_le
-    (by simp : 1 ≤ ∞)).mono hb
+    (by simp : (1 : ℕ∞ω) ≤ (∞ : ℕ∞ω))).mono hb
   have hVS := ((chordFlowStraightenedMap_smooth (hσ).isNondegenerate v).of_le
-    (by simp : 1 ≤ ∞)).mono hb
+    (by simp : (1 : ℕ∞ω) ≤ (∞ : ℕ∞ω))).mono hb
   have hUl := chordFlowStraightened_tendsto_end hσ u false
   have hVl := chordFlowStraightened_tendsto_end hσ v true
   obtain ⟨Bu, hBu, hBu'⟩ := StripGluing.exists_exp_end_bound_changeChart
@@ -166,7 +167,7 @@ theorem exists_matchingTailC1 {δ : ℝ} (hw : StageWeight G φ P δ)
   obtain ⟨Bv, hBv, hBv'⟩ := StripGluing.exists_exp_end_bound_changeChart
     η c.chart hη c.center_mem hη₀ c.center_zero hVS hVl
     (by linarith : 0 < Cv + 1) (fun x ↦ -κ * |x|) hv'
-  have hEq : Band = closedStrip := le_antisymm hb (fun _ hz ↦ ⟨mem_univ _, hz⟩)
+  have hEq : Band = Floer.closedStrip := le_antisymm hb (fun _ hz ↦ ⟨mem_univ _, hz⟩)
   refine ⟨max Bu Bv, hBu.trans_le (le_max_left _ _), ?_, ?_⟩
   · filter_upwards [hBu', eventually_ge_atTop (0 : ℝ)] with x hx hnon t ht
     refine ⟨(hx t ht).1, ?_⟩

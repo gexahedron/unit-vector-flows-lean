@@ -30,8 +30,8 @@ variable {E F H H' M N : Type}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace H] [TopologicalSpace H']
   {I : ModelWithCorners ℝ E H} {I' : ModelWithCorners ℝ F H'}
-  [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [MetricSpace N] [ChartedSpace H' N] [IsManifold I' ∞ N]
+  [MetricSpace M] [ChartedSpace H M]
+  [MetricSpace N] [ChartedSpace H' N]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 local notation "μ" => surfaceMeasure compactDiscNorm Floer.openDisc
@@ -113,8 +113,10 @@ theorem graphDiscRegroup_neighbourhood (R : E ≃ₗᵢ[ℝ] F) (P : ℂ → Sub
       G ⁻¹' U ⊆ closure (G ⁻¹' core) := by
   let G := graphDiscRegroupDomain (p := p) R P
   refine ⟨hU.preimage G.continuous, ?_, preimage_mono hc, ?_⟩
-  · simpa only [mem_preimage, G.map_zero] using h0
+  · change G 0 ∈ core
+    simpa only [G.map_zero] using h0
   · intro x hx
+    change x ∈ closure (G.toHomeomorph ⁻¹' core)
     rw [← G.toHomeomorph.preimage_closure]
     exact hd hx
 
@@ -133,6 +135,7 @@ theorem graphDiscTube_core_smooth (P : ℂ → Submodule ℝ E)
     apply hSmooth.comp (contDiffOn_const.prodMk (contDiffOn_id.prodMk hξ)).contMDiffOn
     intro z hz
     refine ⟨⟨x, hc hx, rfl⟩, hz, ?_⟩
+    change ‖ξ z‖ < r
     rw [← hread ⟨z, hz⟩]
     exact (hMap x (hc hx) ⟨z, hz⟩).1
   exact hC.congr fun z hz ↦ (hMap x (hc hx) ⟨z, hz⟩).2.trans

@@ -82,14 +82,14 @@ structure LocalPhysicalPreglue (A : StripData trineProductForm)
     {input middle output : HamiltonianChord A (nativeLabels false) (nativeLabels true)}
     (u : Strip A middle output) (v : Strip A input middle) (R : ℝ)
     (m : C(Square, TrineProduct)) : Prop where
-  smooth : ContMDiffOn 𝓘(ℝ, Point) I₃ ∞ (stripMap m) closedStrip
+  smooth : ContMDiffOn 𝓘(ℝ, Point) I₃ ∞ (stripMap m) Floer.closedStrip
   atOutput : ∀ t : ChordInterval, m (chordStart, t) = output.val t
   atInput : ∀ t : ChordInterval, m (chordFinish, t) = input.val t
   atLower : ∀ t : ChordInterval, m (t, chordStart) ∈ nativeLabels false
   atUpper : ∀ t : ChordInterval, m (t, chordFinish) ∈ nativeLabels true
-  left : ∀ z ∈ closedStrip, z.1 ≤ -1 → stripMap m z = stripMap u.map (z + (R, 0))
-  right : ∀ z ∈ closedStrip, 1 ≤ z.1 → stripMap m z = stripMap v.map (z - (R, 0))
-  off_neck : ∀ z ∈ openStrip, 1 < |z.1| → stripResidual A m z = 0
+  left : ∀ z ∈ Floer.closedStrip, z.1 ≤ -1 → stripMap m z = stripMap u.map (z + (R, 0))
+  right : ∀ z ∈ Floer.closedStrip, 1 ≤ z.1 → stripMap m z = stripMap v.map (z - (R, 0))
+  off_neck : ∀ z ∈ Floer.openStrip, 1 < |z.1| → stripResidual A m z = 0
 
 /-- Preglue in the already retained chart, and keep the literal interior
 formula together with the original full physical properties. -/
@@ -99,7 +99,7 @@ theorem eventually_localPhysicalPreglue_in_chart (A : StripData trineProductForm
     (u : Strip A middle output) (v : Strip A input middle) :
     ∀ᶠ R : ℝ in atTop, ∃ m : C(Square, TrineProduct),
       EqOn (stripMap m)
-        (chordFlowChartPreglue A isSymplectic_trineProductForm u v c.chart R) closedStrip ∧
+        (chordFlowChartPreglue A isSymplectic_trineProductForm u v c.chart R) Floer.closedStrip ∧
       LocalPhysicalPreglue A u v R m := by
   filter_upwards [eventually_chordFlowChartPreglue_compactified A isSymplectic_trineProductForm
     u v c.chart c.center_mem c.center_zero c.lowerPlane c.upperPlane
@@ -143,16 +143,16 @@ def FullPhysicalPreglue {A : StripData σ} {s : Finset E}
     {input middle output : mixedStageChord G A s}
     (u : Strip A middle output) (v : Strip A input middle) (R : ℝ)
     (m : C(Square, M)) : Prop :=
-  ContMDiffOn 𝓘(ℝ, Point) Iₛ ∞ (stripMap m) closedStrip ∧
+  ContMDiffOn 𝓘(ℝ, Point) Iₛ ∞ (stripMap m) Floer.closedStrip ∧
   (∀ t : ChordInterval, m (chordStart, t) = output.val t) ∧
   (∀ t : ChordInterval, m (chordFinish, t) = input.val t) ∧
   (∀ t : ChordInterval, m (t, chordStart) ∈ G.vertexConstraint) ∧
   (∀ t : ChordInterval, m (t, chordFinish) ∈ edgeStage s) ∧
-  (∀ z ∈ closedStrip, z.1 ≤ -1 → stripMap m z = stripMap u.map (z + (R, 0))) ∧
-  (∀ z ∈ closedStrip, 1 ≤ z.1 → stripMap m z = stripMap v.map (z - (R, 0))) ∧
-  (∀ z ∈ openStrip, 1 < |z.1| → stripResidual A m z = 0)
+  (∀ z ∈ Floer.closedStrip, z.1 ≤ -1 → stripMap m z = stripMap u.map (z + (R, 0))) ∧
+  (∀ z ∈ Floer.closedStrip, 1 ≤ z.1 → stripMap m z = stripMap v.map (z - (R, 0))) ∧
+  (∀ z ∈ Floer.openStrip, 1 < |z.1| → stripResidual A m z = 0)
 
-variable {a : D → Vec3} {ε : ℝ}
+variable {a : Dart E → Vec3} {ε : ℝ}
   {F : TrineAmbient.TrineKleinHilbertHeightFamily ε}
   {aL : JainFirst.Analysis.HilbertParameters}
   (P : OrdinaryStageFamily G φ a F aL)
@@ -160,17 +160,17 @@ variable {a : D → Vec3} {ε : ℝ}
 /-- The exact zero-offset Hamiltonian splitting of the protected base. -/
 theorem base_hamiltonian_split : ∀ t x, (P.data ∅).hamiltonian (t, x) =
     (0 : ℝ) + ∑ j : V, (piData (F.data aL)).hamiltonian
-      (t, blockRestrict (vertexDartEquiv G φ) j x) := by
+      (t, blockRestrict (Unconditional.PSS.vertexDartEquiv G φ) j x) := by
   intro t x
   rw [P.base, GraphCoefficients.vertexProductStripData_hamiltonian, zero_add]
 
 /-- The exact original complex-structure splitting, with every dart retained. -/
 theorem base_structure_split : ∀ (t : ℝ) (x : M) (w : TangentSpace Iₛ x) (j : V)
     (i : Fin 3), (P.data ∅).complexStructure.tangentEndomorphism (t, x) w
-      (vertexDartEquiv G φ ⟨j, i⟩) =
+      (Unconditional.PSS.vertexDartEquiv G φ ⟨j, i⟩) =
     (piData (F.data aL)).complexStructure.tangentEndomorphism
-      (t, blockRestrict (vertexDartEquiv G φ) j x)
-      (fun k ↦ w (vertexDartEquiv G φ ⟨j, k⟩)) i := by
+      (t, blockRestrict (Unconditional.PSS.vertexDartEquiv G φ) j x)
+      (fun k ↦ w (Unconditional.PSS.vertexDartEquiv G φ ⟨j, k⟩)) i := by
   intro t x w j i
   rw [P.base]
   exact GraphCoefficients.vertexProductStripData_structure G φ (fun _ ↦ F.data aL) t x w j i
@@ -179,7 +179,7 @@ theorem base_structure_split : ∀ (t : ℝ) (x : M) (w : TangentSpace Iₛ x) (
 def baseChord (j : V) (x : mixedStageChord G (P.data ∅) ∅) :
     HamiltonianChord (F.data aL) (nativeLabels false) (nativeLabels true) :=
   tupleChord (F.data aL)
-    (chordRestrict (vertexDartEquiv G φ) (fun _ : V ↦ piData (F.data aL))
+    (chordRestrict (Unconditional.PSS.vertexDartEquiv G φ) (fun _ : V ↦ piData (F.data aL))
       (P.data ∅) (base_hamiltonian_split G φ P)
       (mem_vertexConstraint_iff G φ) (mem_base_torus G φ) j x)
 
@@ -188,7 +188,7 @@ def baseStrip (j : V) {input output : mixedStageChord G (P.data ∅) ∅}
     (u : Strip (P.data ∅) input output) :
     Strip (F.data aL) (baseChord G φ P j input) (baseChord G φ P j output) :=
   tupleStrip (F.data aL)
-    (blockStrip (vertexDartEquiv G φ) (fun _ : V ↦ piData (F.data aL))
+    (blockStrip (Unconditional.PSS.vertexDartEquiv G φ) (fun _ : V ↦ piData (F.data aL))
       (P.data ∅) (base_hamiltonian_split G φ P) (base_structure_split G φ P)
       (mem_vertexConstraint_iff G φ) (mem_base_torus G φ) j u)
 
@@ -204,7 +204,7 @@ the retained vertex charts. This map involves no neck-dependent chart choice. -/
 def basePreglueFormula {input middle output : mixedStageChord G (P.data ∅) ∅}
     (u : Strip (P.data ∅) middle output) (v : Strip (P.data ∅) input middle)
     (R : ℝ) (z : Point) : M :=
-  blockAssemble (vertexDartEquiv G φ) (fun j ↦ toPi
+  blockAssemble (Unconditional.PSS.vertexDartEquiv G φ) (fun j ↦ toPi
     (chordFlowChartPreglue (F.data aL) isSymplectic_trineProductForm
       (baseStrip G φ P j u) (baseStrip G φ P j v) (baseChart G φ P middle j).chart R z))
 
@@ -215,11 +215,11 @@ structure BasePregluePacket {input middle output : mixedStageChord G (P.data ∅
   localMap : V → C(Square, TrineProduct)
   local_map_eq : ∀ j, EqOn (stripMap (localMap j))
     (chordFlowChartPreglue (F.data aL) isSymplectic_trineProductForm
-      (baseStrip G φ P j u) (baseStrip G φ P j v) (baseChart G φ P middle j).chart R) closedStrip
+      (baseStrip G φ P j u) (baseStrip G φ P j v) (baseChart G φ P middle j).chart R) Floer.closedStrip
   local_properties : ∀ j, LocalPhysicalPreglue (F.data aL)
     (baseStrip G φ P j u) (baseStrip G φ P j v) R (localMap j)
   map : C(Square, M)
-  map_eq_assembly : map = assembleMapC (vertexDartEquiv G φ) (fun j ↦ piMap (localMap j))
+  map_eq_assembly : map = assembleMapC (Unconditional.PSS.vertexDartEquiv G φ) (fun j ↦ piMap (localMap j))
   physical : FullPhysicalPreglue G u v R map
 
 /-- The entire physical strip map is the named formula in the charts fixed
@@ -228,11 +228,11 @@ theorem BasePregluePacket.map_formula
     {input middle output : mixedStageChord G (P.data ∅) ∅}
     {u : Strip (P.data ∅) middle output} {v : Strip (P.data ∅) input middle} {R : ℝ}
     (C : BasePregluePacket G φ P u v R) :
-    EqOn (stripMap C.map) (basePreglueFormula G φ P u v R) closedStrip := by
+    EqOn (stripMap C.map) (basePreglueFormula G φ P u v R) Floer.closedStrip := by
   intro z hz
   rw [C.map_eq_assembly]
-  change blockAssemble (vertexDartEquiv G φ) (fun j ↦ toPi (stripMap (C.localMap j) z)) =
-    blockAssemble (vertexDartEquiv G φ) (fun j ↦ toPi
+  change blockAssemble (Unconditional.PSS.vertexDartEquiv G φ) (fun j ↦ toPi (stripMap (C.localMap j) z)) =
+    blockAssemble (Unconditional.PSS.vertexDartEquiv G φ) (fun j ↦ toPi
       (chordFlowChartPreglue (F.data aL) isSymplectic_trineProductForm
         (baseStrip G φ P j u) (baseStrip G φ P j v) (baseChart G φ P middle j).chart R z))
   congr 1
@@ -246,7 +246,7 @@ theorem eventually_basePregluePacket
     (input middle output : mixedStageChord G (P.data ∅) ∅)
     (u : Strip (P.data ∅) middle output) (v : Strip (P.data ∅) input middle) :
     ∀ᶠ R : ℝ in atTop, Nonempty (BasePregluePacket G φ P u v R) := by
-  let ι := vertexDartEquiv G φ
+  let ι := Unconditional.PSS.vertexDartEquiv G φ
   let A := fun _ : V ↦ piData (F.data aL)
   have hH := base_hamiltonian_split G φ P
   have hJ := base_structure_split G φ P
@@ -255,7 +255,7 @@ theorem eventually_basePregluePacket
   have hEach : ∀ j : V, ∀ᶠ R : ℝ in atTop, ∃ m : C(Square, TrineProduct),
       EqOn (stripMap m)
         (chordFlowChartPreglue (F.data aL) isSymplectic_trineProductForm
-          (U j) (Vv j) (baseChart G φ P middle j).chart R) closedStrip ∧
+          (U j) (Vv j) (baseChart G φ P middle j).chart R) Floer.closedStrip ∧
       LocalPhysicalPreglue (F.data aL) (U j) (Vv j) R m := by
     intro j
     exact eventually_localPhysicalPreglue_in_chart (F.data aL)
@@ -266,12 +266,12 @@ theorem eventually_basePregluePacket
   let n := fun j ↦ piMap (m₀ j)
   let m := assembleMapC ι n
   have hn : ∀ j, ContMDiffOn 𝓘(ℝ, Point) (sphereProductModel (Fin 3)) ∞
-      (stripMap (n j)) closedStrip := fun j ↦ piMap_smooth (hm₀ j).smooth
-  have hm : ContMDiffOn 𝓘(ℝ, Point) Iₛ ∞ (stripMap m) closedStrip :=
+      (stripMap (n j)) Floer.closedStrip := fun j ↦ piMap_smooth (hm₀ j).smooth
+  have hm : ContMDiffOn 𝓘(ℝ, Point) Iₛ ∞ (stripMap m) Floer.closedStrip :=
     assembleMapC_smooth ι hn
   have hread (j : V) (q : Square) : blockRestrict ι j (m q) = n j q :=
     congrArg (fun f : C(Square, Fin 3 → UnitSphere) ↦ f q) (blockMapC_assemble ι n j)
-  have hleft (z : Point) (hz : z ∈ closedStrip) (hside : z.1 ≤ -1) :
+  have hleft (z : Point) (hz : z ∈ Floer.closedStrip) (hside : z.1 ≤ -1) :
       stripMap m z = stripMap u.map (z + (R, 0)) := by
     funext d
     obtain ⟨⟨j, i⟩, rfl⟩ := ι.surjective d
@@ -283,7 +283,7 @@ theorem eventually_basePregluePacket
     change toPi (toTuple (blockRestrict ι j (stripMap u.map (z + (R, 0))))) i = _
     rw [toPi_toTuple]
     rfl
-  have hright (z : Point) (hz : z ∈ closedStrip) (hside : 1 ≤ z.1) :
+  have hright (z : Point) (hz : z ∈ Floer.closedStrip) (hside : 1 ≤ z.1) :
       stripMap m z = stripMap v.map (z - (R, 0)) := by
     funext d
     obtain ⟨⟨j, i⟩, rfl⟩ := ι.surjective d
@@ -295,8 +295,7 @@ theorem eventually_basePregluePacket
     change toPi (toTuple (blockRestrict ι j (stripMap v.map (z - (R, 0))))) i = _
     rw [toPi_toTuple]
     rfl
-  refine ⟨{ localMap := m₀, local_map_eq := hmEq, local_properties := hm₀,
-    map := m, map_eq_assembly := rfl, physical := ?_ }⟩
+  refine ⟨⟨m₀, hmEq, hm₀, m, rfl, ?_⟩⟩
   refine ⟨hm, ?_, ?_, ?_, ?_, hleft, hright, ?_⟩
   · intro t
     funext d

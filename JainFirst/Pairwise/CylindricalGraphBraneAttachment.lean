@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.CylindricalGraphBraneAttachmentLower
 public import JainFirst.Pairwise.CylindricalGraphBraneAttachmentUpper
+import all TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 
 /-!
 # Analytic branes for the actual cylindrical graph datum
@@ -27,7 +28,7 @@ open scoped ContDiff Manifold
 
 namespace JainFirst.Pairwise.CylindricalGraphBraneAttachment
 
-open Floer GraphTrace NativeInterface.V2 NativeCylindricalGraph NativeCylindricalReindex
+open Floer Floer.V4 GraphTrace NativeInterface.V2 NativeCylindricalGraph NativeCylindricalReindex
   NativeCylindricalOriginalEnds GraphCoefficients.NativeVertexSupport
 
 set_option autoImplicit false
@@ -41,11 +42,14 @@ local notation "RD" => RemainingDart edge
 local notation "IV" => nativeVertexModel V
 local notation "IT" => 𝓘(ℝ, (ℝ × ℝ) × ℝ)
 local notation "IA" =>
-  ((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel RD)
+  (ModelWithCorners.prod
+    (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+    (sphereProductModel RD))
 local notation "A" => CobordismFixedBoundaryAmbient (RD → UnitSphere)
 local notation "hA" =>
-  (cylindricalTraceAmbientForm_isSymplectic.prod
-    (sphereProductForm_isSymplectic RD)).isNondegenerate
+  (SmoothTwoForm.IsSymplectic.isNondegenerate
+    (SmoothTwoForm.IsSymplectic.prod cylindricalTraceAmbientForm_isSymplectic
+      (sphereProductForm_isSymplectic RD)))
 
 section Lower
 
@@ -73,7 +77,7 @@ theorem lowerBrane_isManifold :
   infer_instance
 
 theorem lowerBrane_isLagrangian :
-    hA.IsLagrangianEmbedding (lowerBrane G φ edge P hprofile).model
+    (hA).IsLagrangianEmbedding (lowerBrane G φ edge P hprofile).model
       (lowerBrane G φ edge P hprofile).embedding :=
   lowerEmbedding_isLagrangian G φ edge P hprofile
 
@@ -98,8 +102,17 @@ def upperBrane (s : Finset E) : BraneData IA A where
   modelSpace := ((ℝ × ℝ) × ℝ) × (nativeStageBrane (remainingActive edge s)).modelSpace
   chartSpace := ModelProd ((ℝ × ℝ) × ℝ)
     (nativeStageBrane (remainingActive edge s)).chartSpace
-  model := IT.prod (nativeStageModel (remainingActive edge s))
+  model := (IT).prod (nativeStageModel (remainingActive edge s))
   carrier := cylindricalTrace hR × NativeStageCarrier (remainingActive edge s)
+  charts := by
+    change ChartedSpace
+      (ModelProd ((ℝ × ℝ) × ℝ)
+        (ModelProd
+          (ModelPi fun _ : (↑(remainingActive edge s) : Type) ↦ EuclideanSpace ℝ (Fin 2))
+          (ModelPi fun _ : StageEquatorDart (remainingActive edge s) ↦
+            EuclideanSpace ℝ (Fin 1))))
+      (cylindricalTrace hR × NativeStageCarrier (remainingActive edge s))
+    infer_instance
   embedding := upperEmbedding edge hR s
 
 theorem upperBrane_support (s : Finset E) :
@@ -109,12 +122,12 @@ theorem upperBrane_support (s : Finset E) :
 
 theorem upperBrane_isManifold (s : Finset E) :
     IsManifold (upperBrane edge hR s).model ∞ (upperBrane edge hR s).carrier := by
-  change IsManifold (IT.prod (nativeStageModel (remainingActive edge s))) ∞
+  change IsManifold ((IT).prod (nativeStageModel (remainingActive edge s))) ∞
     (cylindricalTrace hR × NativeStageCarrier (remainingActive edge s))
   infer_instance
 
 theorem upperBrane_isLagrangian (s : Finset E) :
-    hA.IsLagrangianEmbedding (upperBrane edge hR s).model
+    (hA).IsLagrangianEmbedding (upperBrane edge hR s).model
       (upperBrane edge hR s).embedding :=
   upperEmbedding_isLagrangian edge hR s
 

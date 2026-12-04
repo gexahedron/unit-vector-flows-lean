@@ -1,13 +1,13 @@
 module
 
 public import JainFirst.Floer.GraphConstantDiscTube
-public import JainFirst.Floer.RoundTrineDiscAmbientCoordinates
-public import JainFirst.Floer.RoundDiscProductEquatorNativeTube
 public import JainFirst.J0TriangleTameness
 public import JainFirst.Antidiagonal
 public import JainFirst.J0SplitDiscs
 import all JainFirst.Floer.GraphConstantDiscTube
 import all JainFirst.Native.SliceBlockGeometry
+import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Actual inactive trine and antidiagonal disc factors
@@ -36,13 +36,13 @@ local notation "μ" => surfaceMeasure compactDiscNorm Floer.openDisc
 local notation "jet" => surfaceJet compactDiscNorm Floer.closedDisc
 local notation "F" => EuclideanSpace ℝ (Fin 2)
 local notation "Iₜ" => 𝓘(ℝ, Fin 3 → ℝ)
-local notation "I₂" => (𝓡 2).prod (𝓡 2)
+local notation "I₂" => ModelWithCorners.prod (𝓡 2) (𝓡 2)
 
 variable {q : ℝ≥0} [Fact (1 ≤ (q : ℝ≥0∞))]
 
 /-- The literal embedded tangent image at an inactive trine value. -/
 def graphConstantTrinePlanes (p : TrineLevel) (_ : ℂ) :
-    Submodule ℝ RoundTrineAmbientModel :=
+    Submodule ℝ (F × F × F) :=
   (mfderiv Iₜ triangleModel (Subtype.val : TrineLevel → TrineProduct) p).range
 
 /-- Every actual trine point supplies its constant native-disc tube and
@@ -58,11 +58,19 @@ theorem exists_graphConstantTrineDiscTube (hq : 2 < q) (p : TrineLevel) :
       (∀ x ∈ U, ∀ w : Circle, m x w ∈ triangle) ∧
       ∀ x ∈ core, ContMDiffOn 𝓘(ℝ, ℂ) triangleModel ∞ (m x) closedDisc := by
   let : Nonempty TrineLevel := ⟨p⟩
+  let e : F ≃L[ℝ] ℂ := Complex.orthonormalBasisOneI.repr.symm.toContinuousLinearEquiv
   have hTR := isLagrangianEmbedding_trineLevel.isTotallyRealEmbedding triangleProductStructure_tames
-  simpa only [graphConstantTrinePlanes, Subtype.range_coe_subtype, Set.ofPred_mem_eq] using
-    exists_graphConstantDiscTube_of_totallyReal roundTrineAmbientLinear hq
+  obtain ⟨U, core, m, hU, h0, hcU, hd, hm0, htube, hboundary, hcore⟩ :=
+    exists_graphConstantDiscTube_of_totallyReal (I := triangleModel) (I' := Iₜ)
+      (e.prodCongr (e.prodCongr e)) hq
       (triangleProductStructure.toContMDiff ⊤)
       (Subtype.val : TrineLevel → TrineProduct) hTR p
+  refine ⟨U, core, m, hU, h0, hcU, hd, hm0, htube, ?_, hcore⟩
+  intro x hx w
+  obtain ⟨y, hy⟩ := hboundary x hx w
+  change trineMomentCoordinates (m x w) = 0
+  rw [← hy]
+  exact y.property
 
 /-- The literal tangent image of the round antidiagonal embedding. -/
 def graphConstantAntidiagonalPlanes (p : UnitSphere) (_ : ℂ) : Submodule ℝ (F × F) :=
@@ -102,9 +110,10 @@ theorem exists_graphConstantAntidiagonalDiscTube (hq : 2 < q) (p : UnitSphere) :
       ∀ x ∈ core, ContMDiffOn 𝓘(ℝ, ℂ) I₂ ∞ (m x) closedDisc := by
   have hTR := isLagrangianEmbedding_antidiagonal.isTotallyRealEmbedding
     graphAntidiagonalRoundStructure_tames
+  let e : F ≃L[ℝ] ℂ := Complex.orthonormalBasisOneI.repr.symm.toContinuousLinearEquiv
   obtain ⟨U, core, m, hU, h0, hcU, hd, hm0, htube, hboundary, hcore⟩ :=
     exists_graphConstantDiscTube_of_totallyReal
-      (roundDiscEquatorModelLinear.prodCongr roundDiscEquatorModelLinear) hq
+      (e.prodCongr e) hq
       ((discProductStructure TiltedTorus.sphereStructure TiltedTorus.sphereStructure).toContMDiff ⊤)
       (fun x : UnitSphere ↦ (x, -x)) hTR p
   refine ⟨U, core, m, hU, h0, hcU, hd, hm0, htube, ?_, hcore⟩

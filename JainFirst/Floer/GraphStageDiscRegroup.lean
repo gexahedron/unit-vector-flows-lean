@@ -1,7 +1,7 @@
 module
 
 public import JainFirst.Floer.GraphDiscRegroupTube
-public import JainFirst.Floer.GraphStageDiscMarked
+public import JainFirst.GraphBranes
 
 /-! Literal grouping of the two darts of each original graph edge. -/
 
@@ -21,7 +21,8 @@ set_option synthInstance.maxHeartbeats 130000
 variable {E : Type} [Fintype E]
 
 local notation "F" => EuclideanSpace ℝ (Fin 2)
-local notation "Iₑ" => ModelWithCorners.pi (fun _ : E ↦ (𝓡 2).prod (𝓡 2))
+local notation "Iₑ" => ModelWithCorners.pi
+  (fun _ : E ↦ ModelWithCorners.prod (𝓡 2) (𝓡 2))
 local notation "Iₛ" => sphereProductModel (Dart E)
 
 /-- Pair the original false and true darts of each edge. -/

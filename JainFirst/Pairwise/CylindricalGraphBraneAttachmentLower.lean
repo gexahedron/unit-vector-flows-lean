@@ -5,6 +5,7 @@ public import JainFirst.Pairwise.NativeVertexAreaSupport
 public import JainFirst.Pairwise.MixedStageFinalFrameEndCharts
 public import JainFirst.Pairwise.MixedStageCobordismRelativeProductLagrangians
 import all JainFirst.Floer.V4.Cards.Generators2Branes
+import all TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 
 /-!
 # The original moved vertex brane on every cylindrical test graph
@@ -38,15 +39,19 @@ local notation "IV" => nativeVertexModel V
 local notation "IC" => compactModel edge
 local notation "RD" => RemainingDart edge
 local notation "IA" =>
-  ((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel RD)
+  (ModelWithCorners.prod
+    (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+    (sphereProductModel RD))
 local notation "A" => CobordismFixedBoundaryAmbient (RD → UnitSphere)
 local notation "hC" =>
-  ((isSymplectic_sphereAreaForm.isNondegenerate.prod
-    isSymplectic_sphereAreaForm.isNondegenerate).prod
-      (sphereProductForm_isSymplectic RD).isNondegenerate)
+  (SmoothTwoForm.IsNondegenerate.prod
+    (SmoothTwoForm.IsNondegenerate.prod isSymplectic_sphereAreaForm.isNondegenerate
+      isSymplectic_sphereAreaForm.isNondegenerate)
+    (SmoothTwoForm.IsSymplectic.isNondegenerate (sphereProductForm_isSymplectic RD)))
 local notation "hA" =>
-  (GraphTrace.cylindricalTraceAmbientForm_isSymplectic.prod
-    (sphereProductForm_isSymplectic RD)).isNondegenerate
+  (SmoothTwoForm.IsSymplectic.isNondegenerate
+    (SmoothTwoForm.IsSymplectic.prod GraphTrace.cylindricalTraceAmbientForm_isSymplectic
+      (sphereProductForm_isSymplectic RD)))
 
 /-- No point or parameter is reselected: the full original forward flow is used. -/
 def movedLowerParam : (V → TrineLevel) → Compact edge :=
@@ -60,7 +65,7 @@ theorem movedLowerParam_isSmoothEmbedding :
 
 /-- The complete compact factor, for the actual regrouped product form. -/
 theorem movedLowerParam_isLagrangian :
-    hC.IsLagrangianEmbedding IV (movedLowerParam G φ edge P) := by
+    (hC).IsLagrangianEmbedding IV (movedLowerParam G φ edge P) := by
   apply (SmoothTwoForm.IsNondegenerate.isLagrangianEmbedding_iff_of_isSmoothEmbedding
     (movedLowerParam_isSmoothEmbedding G φ edge P)).mpr
   exact (SmoothTwoForm.IsNondegenerate.isLagrangianMap_diffeomorph_comp_iff
@@ -68,6 +73,7 @@ theorem movedLowerParam_isLagrangian :
     (chordFlowForward_lagrangianEmbedding P (sphereProductForm_isSymplectic (Dart E))
       (nativeVertexParam_isLagrangianEmbedding G φ) 1).isLagrangianMap
 
+omit [Fintype V] in
 /-- Exact range in the existing original lower-label convention. -/
 theorem movedLowerParam_range :
     range (movedLowerParam G φ edge P) =
@@ -79,15 +85,16 @@ def movedLowerEmbedding : SmoothEmbedding IV IC ∞ (V → TrineLevel) (Compact 
   SmoothEmbedding.ofIsSmoothEmbedding _ (movedLowerParam_isSmoothEmbedding G φ edge P)
 
 @[simp] theorem movedLowerEmbedding_apply (p : V → TrineLevel) :
-    movedLowerEmbedding G φ edge P p = movedLowerParam G φ edge P p := rfl
+    movedLowerEmbedding G φ edge P p = movedLowerParam G φ edge P p :=
+  SmoothEmbedding.ofIsSmoothEmbedding_apply _ _ _
 
 theorem movedLowerEmbedding_isProperMap :
     IsProperMap (movedLowerEmbedding G φ edge P) :=
-  (movedLowerEmbedding G φ edge P).continuous.isProperMap
+  (movedLowerEmbedding G φ edge P).contMDiff.continuous.isProperMap
 
 theorem movedLowerEmbedding_range_isClosed :
     IsClosed (range (movedLowerEmbedding G φ edge P)) :=
-  (isCompact_range (movedLowerEmbedding G φ edge P).continuous).isClosed
+  (isCompact_range (movedLowerEmbedding G φ edge P).contMDiff.continuous).isClosed
 
 variable {profile : ℝ → ℝ} (hprofile : ContDiff ℝ ∞ profile)
 
@@ -113,17 +120,23 @@ theorem lowerEmbedding_range :
   rw [movedLowerParam_range]
 
 theorem lowerEmbedding_isLagrangian :
-    hA.IsLagrangianEmbedding (𝓘(ℝ).prod IV) (lowerEmbedding G φ edge P hprofile) :=
+    (hA).IsLagrangianEmbedding (𝓘(ℝ).prod IV) (lowerEmbedding G φ edge P hprofile) :=
   mixedStageCobordismRelativeLowerEmbedding_isLagrangian RD hprofile
     (movedLowerEmbedding G φ edge P) (movedLowerParam_isLagrangian G φ edge P).isLagrangianMap
 
 /-- The horizontal coordinate is proper because the entire vertex factor is compact. -/
 theorem lowerEmbedding_isProperMap :
     IsProperMap (lowerEmbedding G φ edge P hprofile) := by
+  have hfst : (fun z : A ↦ z.1.1.re) ∘ lowerEmbedding G φ edge P hprofile =
+      (Prod.fst : ℝ × (V → TrineLevel) → ℝ) := by
+    funext p
+    rw [Function.comp_apply, lowerEmbedding_apply]
+    rfl
   apply isProperMap_of_comp_of_t2
-    (lowerEmbedding G φ edge P hprofile).continuous
+    (lowerEmbedding G φ edge P hprofile).contMDiff.continuous
     (Complex.continuous_re.comp (continuous_fst.comp continuous_fst))
-  change IsProperMap (Prod.fst : ℝ × (V → TrineLevel) → ℝ)
+  change IsProperMap ((fun z : A ↦ z.1.1.re) ∘ lowerEmbedding G φ edge P hprofile)
+  rw [hfst]
   exact isProperMap_fst_of_compactSpace
 
 end JainFirst.Pairwise.CylindricalGraphBraneAttachment

@@ -1,7 +1,7 @@
 module
 
 public import JainFirst.Floer.GraphDiscRegroupTube
-public import JainFirst.Floer.GraphVertexDiscMarked
+public import JainFirst.Floer.V4.Cards.PotentialVertexGeometry
 import all JainFirst.Floer.V4.Cards.PotentialVertexGeometry
 
 /-! Literal vertex grouping of the original dart manifold and tangent model. -/
@@ -110,7 +110,7 @@ theorem graphVertexRegroup_originalInsertion [DecidableEq V] (v : V)
   funext w
   by_cases hw : w = v
   · subst w
-    rw [Function.update_same]
+    rw [Function.update_self]
     change ((TopPair.Hom.fst (G.vertexBraneFactor φ v p)) x (φ v 0).val,
       (TopPair.Hom.fst (G.vertexBraneFactor φ v p)) x (φ v 1).val,
       (TopPair.Hom.fst (G.vertexBraneFactor φ v p)) x (φ v 2).val) = x

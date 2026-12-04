@@ -10,6 +10,7 @@ import all JainFirst.Floer.RoundTorusMovingHemisphereDiscScalarTube
 import all JainFirst.Floer.RoundDiscProductEquatorNativeTube
 import all JainFirst.Floer.RoundTorusMovingHemisphereDiscActiveInversionSphere
 import all JainFirst.Floer.GraphStageDiscClass
+import all JainFirst.Floer.GraphStageDiscMarked
 import all JainFirst.Floer.RoundDiscProductConstantEquator
 
 /-!
@@ -38,7 +39,7 @@ namespace JainFirst.NativeInterface.V2
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxHeartbeats 150000
-set_option maxHeartbeats 4200000
+set_option maxHeartbeats 600000
 
 local notation "F" => EuclideanSpace ℝ (Fin 2)
 local notation "μ" => surfaceMeasure compactDiscNorm Floer.openDisc
@@ -120,9 +121,11 @@ theorem graphCliffordFactorMap_zero (hq : 2 < q) (k : Bool) (a : Circle) (moving
       exact inner_spherePoint _
     · change rot (roundTorusMovingHemisphereDiscNativeMap hq a⁻¹ 0 z) =
         S (EquatorDisc.standard true a⁻¹ z)
-      rw [roundTorusMovingHemisphereDiscNativeMap_zero, inner_spherePoint,
+      rw [roundTorusMovingHemisphereDiscNativeMap_zero]
+      change rot (roundTorusMovingHemisphereDiscSpherePoint (((a⁻¹ : Circle) : ℂ) * z)) =
+        S ((hemisphereChart true).symm (((a⁻¹ : Circle) : ℂ) * z))
+      rw [inner_spherePoint,
         roundTorusMovingHemisphereDiscReciprocal_poleChart]
-      rfl
 
 section WholeProduct
 
@@ -150,7 +153,7 @@ theorem exists_graphCliffordDiscTube (hq : 2 < q) (j : ι) (k : Bool) (a : ι �
       TubularChartRealization (I := sphereProductModel ι) closedDisc μ (q : ℝ≥0∞) jet
         (ContinuousLinearMap.id ℝ _) W(graphCliffordDiscPlanes j).subtypeL
         (fun _ ↦ (0 : D)) U core (graphCliffordDiscMap hq j k a) := by
-  letI : Nonempty ι := ⟨j⟩
+  have : Nonempty ι := ⟨j⟩
   have h := fun i ↦ graphCliffordFactor_tubularRealization hq k (a i) (decide (i = j))
   obtain ⟨U, core, hU, h0, hC, hD, _, _, hT⟩ := exists_graphDiscPi_tubularRealization
     (fun i ↦ (h i).1) (fun i ↦ (h i).2.1) (fun i ↦ (h i).2.2.1)
@@ -165,8 +168,11 @@ theorem graphCliffordDiscMap_zero (hq : 2 < q) (j : ι) (k : Bool) (a : ι → C
         (S (EquatorDisc.standard k (graphCliffordHemispherePhase k (a j)) z)) := by
   funext i
   change graphCliffordFactorMap hq k (a i) (decide (i = j))
-    (graphDiscPiDomainEquiv _ 0 i) z = _
-  rw [(graphDiscPiDomainEquiv _).map_zero]
+    (graphDiscPiDomainEquiv
+      (fun i : ι ↦ graphCliffordFactorPlanes (decide (i = j))) 0 i) z = _
+  rw [(graphDiscPiDomainEquiv
+    (fun i : ι ↦ graphCliffordFactorPlanes (decide (i = j)))).map_zero]
+  change graphCliffordFactorMap hq k (a i) (decide (i = j)) 0 z = _
   rw [graphCliffordFactorMap_zero]
   by_cases h : i = j
   · subst i
@@ -183,7 +189,7 @@ variable {E : Type} [Fintype E] [DecidableEq E]
 def graphCliffordOriginalPoint (a : Dart E → Circle) : edgeStage (∅ : Finset E) :=
   ⟨fun d ↦ (roundDiscSphereEquatorPoint (a d)).val, by
     intro e
-    simp only [Finset.not_mem_empty, ↓reduceIte]
+    simp only [Finset.notMem_empty, ↓reduceIte]
     intro b
     exact (roundDiscSphereEquatorPoint (a (e,b))).property⟩
 
@@ -194,11 +200,12 @@ theorem graphCliffordDiscMap_zero_originalInsertion (hq : 2 < q) (e : E) (b k : 
     (a : Dart E → Circle) (z : ℂ) :
     graphCliffordDiscMap hq (e,b) k a 0 z =
       TopPair.Hom.fst (graphStageEquatorFactor (∅ : Finset E) e
-        (Finset.not_mem_empty e) b (graphCliffordOriginalPoint a))
+        (Finset.notMem_empty e) b (graphCliffordOriginalPoint a))
         (EquatorDisc.standard k (graphCliffordHemispherePhase k (a (e,b))) z) := by
   rw [graphStageEquatorFactor_apply, graphCliffordDiscMap_zero]
   rfl
 
+omit [Fintype E] [DecidableEq E] in
 /-- Every original full Clifford boundary point has its original
 coordinatewise phase presentation. -/
 theorem graphCliffordOriginalPoint_surjective :
@@ -207,23 +214,25 @@ theorem graphCliffordOriginalPoint_surjective :
   have h (d : Dart E) : ∃ a : Circle, (roundDiscSphereEquatorPoint a).val = p.val d := by
     have hp : p.val d ∈ roundDiscSphereEquator := by
       have h := p.property d.1
-      simp only [Finset.not_mem_empty, ↓reduceIte] at h
+      simp only [Finset.notMem_empty, ↓reduceIte] at h
       exact h d.2
     obtain ⟨a, ha⟩ := surjective_roundDiscSphereEquatorPoint ⟨p.val d, hp⟩
     exact ⟨a, congrArg Subtype.val ha⟩
   choose a ha using h
   exact ⟨a, Subtype.ext (funext ha)⟩
 
+omit [Fintype E] [DecidableEq E] in
 /-- The phase retained by the actual graph hemisphere section agrees
 with the one used by the constructed whole native tube. -/
 theorem graphCliffordOriginalPoint_phase (e : E) (b k : Bool) (a : Dart E → Circle) :
-    graphStageBoundaryPhase (∅ : Finset E) e (Finset.not_mem_empty e) b k
+    graphStageBoundaryPhase (∅ : Finset E) e (Finset.notMem_empty e) b k
       (graphCliffordOriginalPoint a) = graphCliffordHemispherePhase k (a (e,b)) := by
   apply Subtype.ext
-  change hemisphereChart k (S.symm ((roundDiscSphereEquatorPoint (a (e,b))).val)) = _
+  change hemisphereChart k (OnePoint.homeomorphSphere.symm
+    ((roundDiscSphereEquatorPoint (a (e,b))).val)) = _
   have he : (roundDiscSphereEquatorPoint (a (e,b))).val = S (a (e,b) : ℂ) :=
     roundRiemannSphere_apply (a (e,b) : ℂ)
-  rw [he, S.symm_apply_apply]
+  rw [he, OnePoint.homeomorphSphere.symm_apply_apply]
   cases k <;> simp [hemisphereChart, graphCliffordHemispherePhase]
 
 /-- The complete zero map is the existing actual smooth holomorphic
@@ -231,7 +240,7 @@ graph standard disc, so its original full class and mark are retained. -/
 theorem graphCliffordDiscMap_zero_standardDisc (hq : 2 < q) (e : E) (b k : Bool)
     (a : Dart E → Circle) :
     graphCliffordDiscMap hq (e,b) k a 0 =
-      (graphStageRoundStandardDisc (∅ : Finset E) e (Finset.not_mem_empty e) b k
+      (graphStageRoundStandardDisc (∅ : Finset E) e (Finset.notMem_empty e) b k
         (graphCliffordOriginalPoint a)).val := by
   funext z
   rw [graphStageRoundStandardDisc_map, graphCliffordOriginalPoint_phase]
@@ -246,7 +255,7 @@ theorem exists_graphCliffordDiscTube_at_originalPoint (hq : 2 < q)
       graphCliffordOriginalPoint a = p ∧
       IsOpen U ∧ 0 ∈ core ∧ core ⊆ U ∧ U ⊆ closure core ∧
       graphCliffordDiscMap hq (e,b) k a 0 =
-        (graphStageRoundStandardDisc (∅ : Finset E) e (Finset.not_mem_empty e) b k p).val ∧
+        (graphStageRoundStandardDisc (∅ : Finset E) e (Finset.notMem_empty e) b k p).val ∧
       TubularChartRealization (I := sphereProductModel (Dart E)) closedDisc μ (q : ℝ≥0∞) jet
         (ContinuousLinearMap.id ℝ _) W(graphCliffordDiscPlanes (e,b)).subtypeL
         (fun _ ↦ (0 : D)) U core (graphCliffordDiscMap hq (e,b) k a) := by

@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.CylindricalGraphBraneAttachmentRemaining
 public import JainFirst.Pairwise.MixedStageCobordismRelativeProductLagrangians
+import all TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 
 /-!
 # The full trace product on the original remaining graph stage
@@ -32,11 +33,14 @@ variable {E : Type} [Fintype E] [DecidableEq E] (edge : E)
 local notation "RD" => RemainingDart edge
 local notation "IT" => 𝓘(ℝ, (ℝ × ℝ) × ℝ)
 local notation "IA" =>
-  ((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel RD)
+  (ModelWithCorners.prod
+    (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+    (sphereProductModel RD))
 local notation "A" => CobordismFixedBoundaryAmbient (RD → UnitSphere)
 local notation "hA" =>
-  (cylindricalTraceAmbientForm_isSymplectic.prod
-    (sphereProductForm_isSymplectic RD)).isNondegenerate
+  (SmoothTwoForm.IsSymplectic.isNondegenerate
+    (SmoothTwoForm.IsSymplectic.prod cylindricalTraceAmbientForm_isSymplectic
+      (sphereProductForm_isSymplectic RD)))
 
 local instance : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=
   cylindricalTraceSmoothAtlas hR (Fact.out (p := R < 1 / 8))
@@ -46,7 +50,7 @@ local instance : IsManifold IT ∞ (cylindricalTrace hR) :=
 
 /-- The entire original noncompact upper brane, with all untouched factors. -/
 def upperEmbedding (s : Finset E) :
-    SmoothEmbedding (IT.prod (nativeStageModel (remainingActive edge s))) IA ∞
+    SmoothEmbedding ((IT).prod (nativeStageModel (remainingActive edge s))) IA ∞
       (cylindricalTrace hR × NativeStageCarrier (remainingActive edge s)) A :=
   cobordismFixedBoundaryUpperEmbedding hR (remainingEmbedding edge s)
 
@@ -65,7 +69,7 @@ theorem upperEmbedding_range (s : Finset E) :
 
 /-- Lagrangian for the same native area form as the constructed cylindrical datum. -/
 theorem upperEmbedding_isLagrangian (s : Finset E) :
-    hA.IsLagrangianEmbedding (IT.prod (nativeStageModel (remainingActive edge s)))
+    (hA).IsLagrangianEmbedding ((IT).prod (nativeStageModel (remainingActive edge s)))
       (upperEmbedding edge hR s) :=
   mixedStageCobordismRelativeUpperEmbedding_isLagrangian RD hR
     (remainingEmbedding edge s) (remainingParam_isLagrangian edge s).isLagrangianMap
@@ -83,6 +87,6 @@ theorem upperEmbedding_isProperMap (s : Finset E) :
   exact ((isClosed_cylindricalTrace hR (by
     have hsmall := Fact.out (p := R < 1 / 8)
     linarith)).isProperMap_subtypeVal).prodMap
-    (remainingEmbedding edge s).continuous.isProperMap
+    (remainingEmbedding edge s).contMDiff.continuous.isProperMap
 
 end JainFirst.Pairwise.CylindricalGraphBraneAttachment

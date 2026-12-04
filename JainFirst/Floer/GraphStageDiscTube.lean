@@ -9,6 +9,10 @@ public import JainFirst.Floer.RoundTorusMovingHemisphereDiscFrameRead
 public import JainFirst.Pairwise.GraphStageNativeFibre
 import all JainFirst.Floer.GraphDiscPiTube
 import all JainFirst.Floer.GraphDiscRegroupTube
+import all JainFirst.Floer.GraphCliffordDiscTube
+import all JainFirst.Floer.GraphConstantRoundFactors
+import all JainFirst.Floer.GraphStageDiscRegroup
+import all JainFirst.Pairwise.GraphStageNativeFibre
 import all JainFirst.Floer.RoundDiscProductTube
 import all JainFirst.Floer.GraphStageDiscClass
 import all JainFirst.Floer.RoundDiscProductConstantEquator
@@ -33,20 +37,21 @@ namespace JainFirst.NativeInterface.V2
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 4600000
+set_option maxHeartbeats 600000
 set_option synthInstance.maxHeartbeats 170000
 
 variable {E : Type} [Fintype E] [DecidableEq E]
   {q : ℝ≥0} [Fact (1 ≤ (q : ℝ≥0∞))]
 
 local notation "F" => EuclideanSpace ℝ (Fin 2)
-local notation "I₂" => (𝓡 2).prod (𝓡 2)
+local notation "I₂" => ModelWithCorners.prod (𝓡 2) (𝓡 2)
 local notation "Iₛ" => sphereProductModel (Dart E)
 local notation "μ" => surfaceMeasure compactDiscNorm Floer.openDisc
 local notation "jet" => surfaceJet compactDiscNorm Floer.closedDisc
 local notation "S" => OnePoint.homeomorphSphere
 local notation:max "W(" P ")" => RealCompactDiscW1p (p := (q : ℝ≥0∞)) P
 
+omit [Fintype E] [DecidableEq E] in
 private theorem graphStageTube_phasePoint (s : Finset E) (j : E) (hj : j ∉ s)
     (d : Bool) (p : edgeStage s) :
     (roundDiscSphereEquatorPoint (graphStageBoundaryPhase s j hj d false p)).val = p.val (j, d) := by
@@ -58,16 +63,17 @@ private theorem graphStageTube_phasePoint (s : Finset E) (j : E) (hj : j ∉ s)
   simpa only [EquatorDisc.standard_apply, mul_one, hemisphereChart,
     OnePoint.affineChart_symm_apply] using h
 
+omit [Fintype E] [DecidableEq E] in
 private theorem graphStageTube_phase (s : Finset E) (j : E) (hj : j ∉ s)
     (d k : Bool) (p : edgeStage s) :
     graphStageBoundaryPhase s j hj d k p =
       graphCliffordHemispherePhase k (graphStageBoundaryPhase s j hj d false p) := by
   apply Subtype.ext
-  change hemisphereChart k (S.symm (p.val (j, d))) = _
+  change hemisphereChart k (OnePoint.homeomorphSphere.symm (p.val (j, d))) = _
   rw [← graphStageTube_phasePoint s j hj d p]
   have he : (roundDiscSphereEquatorPoint (graphStageBoundaryPhase s j hj d false p)).val =
       S ((graphStageBoundaryPhase s j hj d false p : ℂ) : OnePoint ℂ) := roundRiemannSphere_apply _
-  rw [he, S.symm_apply_apply]
+  rw [he, OnePoint.homeomorphSphere.symm_apply_apply]
   cases k <;> simp [hemisphereChart, graphCliffordHemispherePhase]
 
 private theorem graphStageTube_coordinate (s : Finset E) (e : E) (he : e ∉ s)
@@ -78,8 +84,8 @@ private theorem graphStageTube_coordinate (s : Finset E) (e : E) (he : e ∉ s)
   rw [graphStageRoundStandardDisc_map, graphStageEquatorFactor_apply]
   by_cases hd : d = (e, b)
   · subst d
-    simp only [Function.update_same, if_pos rfl]
-  · simp only [Function.update_of_ne hd, if_neg hd]
+    simp only [Function.update_self, ite_true]
+  · simp only [Function.update_of_ne hd, ite_eq_right hd]
 
 /-- The two original scalar plane families on an unreplaced graph edge. -/
 def graphStageEquatorPairPlanes (e : E) (b : Bool) (j : E) (z : ℂ) :
@@ -95,10 +101,12 @@ private theorem graphStageTube_scalar_zero (hq : 2 < q) (s : Finset E)
         (graphStageRoundStandardDisc s e he b k p).val z (j, d) := by
   rw [graphCliffordFactorMap_zero, graphStageTube_coordinate]
   by_cases hd : (j, d) = (e, b)
-  · obtain ⟨rfl, rfl⟩ := Prod.mk.inj hd
-    simp only [decide_eq_true_eq, if_pos rfl]
+  · obtain ⟨hje, hdb⟩ := Prod.mk.inj hd
+    subst j
+    subst d
+    simp only [decide_eq_true_eq, ite_true]
     rw [← graphStageTube_phase s e he b k p]
-  · simp only [hd, decide_false, Bool.false_eq_true, if_false]
+  · simp only [hd, decide_false, Bool.false_eq_true, ite_false]
     exact graphStageTube_phasePoint s j hj d p
 
 private theorem graphStageTube_scalar_boundary (hq : 2 < q) (k : Bool) (a : Circle)
@@ -199,25 +207,29 @@ theorem exists_graphStageDiscTube (hq : 2 < q) (s : Finset E)
     · have hje : j ≠ e := fun h ↦ he (h ▸ hj)
       have hanti : p.val (j, true) = -p.val (j, false) := by
         apply Subtype.ext
-        simpa only [edgeStage, mem_ofPred_eq, if_pos hj] using p.property j
+        simpa only [edgeStage, mem_ofPred_eq, ite_eq_left hj, coe_neg_sphere] using p.property j
       obtain ⟨U, core, m, hU, h0, hc, hd, hm0, ht, hB, _⟩ :=
         exists_graphConstantAntidiagonalDiscTube hq (p.val (j, false))
       have hm0' : m 0 = (fun z ↦ (u.val z (j, false), u.val z (j, true))) := by
         rw [hm0]
         funext z
-        simp only [u, graphStageTube_coordinate, Prod.mk.injEq, hje, false_and, if_false, hanti]
-      simpa only [P, graphStageDiscFactorPlanes, Support, mem_ofPred_eq, if_pos hj] using
-        (show ∃ (U core : Set W(graphConstantAntidiagonalPlanes (p.val (j, false))))
-          (m : W(graphConstantAntidiagonalPlanes (p.val (j, false))) → ℂ → UnitSphere × UnitSphere),
-          IsOpen U ∧ 0 ∈ core ∧ core ⊆ U ∧ U ⊆ closure core ∧
-          m 0 = (fun z ↦ (u.val z (j, false), u.val z (j, true))) ∧
-          TubularChartRealization (I := I₂) closedDisc μ (q : ℝ≥0∞) jet
-            (ContinuousLinearMap.id ℝ _) W(graphConstantAntidiagonalPlanes (p.val (j, false))).subtypeL
-            (fun _ ↦ (0 : Fin 0 → ℝ)) U core m ∧
-          ∀ x ∈ U, ∀ w : Circle, (m x w).2 = -(m x w).1 from
-          ⟨U, core, m, hU, h0, hc, hd, hm0', ht, hB⟩)
-    · simpa only [P, graphStageDiscFactorPlanes, Support, mem_ofPred_eq, if_neg hj, u] using
+        simp only [u, graphStageTube_coordinate, Prod.mk.injEq, hje, false_and, ite_false, hanti]
+      have hP : P j = graphConstantAntidiagonalPlanes (p.val (j, false)) := by
+        dsimp only [P, graphStageDiscFactorPlanes]
+        exact ite_eq_left hj
+      rw [hP]
+      refine ⟨U, core, m, hU, h0, hc, hd, hm0', ht, ?_⟩
+      intro x hx w
+      simpa only [Support, mem_ofPred_eq, ite_eq_left hj] using hB x hx w
+    · have hP : P j = graphStageEquatorPairPlanes e b j := by
+        dsimp only [P, graphStageDiscFactorPlanes]
+        exact ite_eq_right hj
+      rw [hP]
+      obtain ⟨U, core, m, hU, h0, hc, hd, hm0, ht, hB⟩ :=
         exists_graphStageEquatorPairTube hq s e he b k p j hj
+      refine ⟨U, core, m, hU, h0, hc, hd, hm0, ht, ?_⟩
+      intro x hx w
+      simpa only [Support, mem_ofPred_eq, ite_eq_right hj] using hB x hx w
   choose U C m hU h0 hc hd hm0 ht hB using hex
   obtain ⟨U₀, core, hU₀, hc₀, hcoreU, hdense, hfactorU, _, htube⟩ :=
     exists_graphDiscPi_tubularRealization hU h0 hc hd ht
@@ -233,6 +245,7 @@ theorem exists_graphStageDiscTube (hq : 2 < q) (s : Finset E)
     graphDiscTube_core_smooth _ hsub hT⟩
   · funext z
     apply Ψ.injective
+    change Ψ (m₀ 0 z) = Ψ (u.val z)
     rw [show Ψ (m₀ 0 z) = graphDiscPiMap m (A 0) z from Ψ.apply_symm_apply _, A.map_zero]
     funext j
     change m j (graphDiscPiDomainEquiv P 0 j) z = (u.val z (j, false), u.val z (j, true))
@@ -242,15 +255,16 @@ theorem exists_graphStageDiscTube (hq : 2 < q) (s : Finset E)
     have hb : Ψ (m₀ x w) j ∈ Support j := by
       rw [show Ψ (m₀ x w) = graphDiscPiMap m (A x) w from Ψ.apply_symm_apply _]
       exact hB j _ (hfactorU (A x) hx j) w
+    change (m₀ x w (j, false), m₀ x w (j, true)) ∈ Support j at hb
     by_cases hj : j ∈ s
-    · rw [if_pos hj]
+    · rw [ite_eq_left hj]
       have h : (m₀ x w (j, true)) = -(m₀ x w (j, false)) := by
-        simpa only [Support, mem_ofPred_eq, if_pos hj] using hb
-      exact congrArg Subtype.val h
-    · rw [if_neg hj]
+        simpa only [Support, mem_ofPred_eq, ite_eq_left hj] using hb
+      simpa only [coe_neg_sphere] using congrArg Subtype.val h
+    · rw [ite_eq_right hj]
       have h : m₀ x w (j, false) ∈ roundDiscSphereEquator ∧
           m₀ x w (j, true) ∈ roundDiscSphereEquator := by
-        simpa only [Support, mem_ofPred_eq, if_neg hj] using hb
+        simpa only [Support, mem_ofPred_eq, ite_eq_right hj] using hb
       intro d
       cases d
       · exact h.1
@@ -283,6 +297,7 @@ theorem exists_graphStageNativeFibreTube {V : Type} [Fintype V]
   have hquot : (Quotient.mk _ u : DiscModuli (potentialProductStructure (Dart E)) 1
       (graphStageDiscClass s e he b k p)) = a := by
     apply (graphStageClassEvaluationHomeomorph s e he b k p).injective
+    rw [graphStageClassEvaluationHomeomorph_apply, graphStageClassEvaluationHomeomorph_apply]
     change u.map.val.eval (u.mark 0) = DiscModuli.eval 0 a
     exact (graphStageClassMarkedSection_eval s e he b k p p).trans ha.symm
   obtain ⟨U, core, m, hU, h0, hc, hd, hm0, ht, hB, hs⟩ :=

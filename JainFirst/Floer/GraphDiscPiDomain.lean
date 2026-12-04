@@ -85,6 +85,7 @@ graph-factor tangent model. -/
 def graphDiscPiPlanes (P : ι → ℂ → Submodule ℝ E) (z : ℂ) : Submodule ℝ (ι → E) :=
   Submodule.pi Set.univ (fun i ↦ P i z)
 
+omit [Fintype ι] [DecidableEq ι] in
 @[simp] theorem mem_graphDiscPiPlanes (P : ι → ℂ → Submodule ℝ E) (z : ℂ) (v : ι → E) :
     v ∈ graphDiscPiPlanes P z ↔ ∀ i, v i ∈ P i z := by
   simp [graphDiscPiPlanes, Submodule.mem_pi]
@@ -108,7 +109,7 @@ def graphDiscPiInsertL (P : ι → ℂ → Submodule ℝ E) (i : ι) :
       by_cases h : i = j
       · subst j
         simpa using hv
-      · simpa [h] using (P j z).zero_mem)
+      · simp [h])
 
 /-- Reassemble the actual completed graph jet by its finite sum of
 literal factor insertions. -/
@@ -120,19 +121,17 @@ def graphDiscPiJoinL (P : ι → ℂ → Submodule ℝ E) :
     (i j : ι) (x : W(P i)) :
     graphDiscPiSplitL P (graphDiscPiInsertL P i x) j =
       if h : i = j then h ▸ x else 0 := by
-  change realCompactDiscJetMapL (ContinuousLinearMap.proj j) _
-    (realCompactDiscJetMapL (ContinuousLinearMap.single ℝ (fun _ : ι ↦ E) i) _ x) = _
+  dsimp only [graphDiscPiSplitL, graphDiscPiInsertL, ContinuousLinearMap.pi_apply]
   rw [graphDiscJetMap_comp]
   by_cases h : i = j
   · subst j
-    simp only [dif_pos rfl]
     have he : (ContinuousLinearMap.proj i).comp
         (ContinuousLinearMap.single ℝ (fun _ : ι ↦ E) i) = ContinuousLinearMap.id ℝ E := by
       ext v
       simp
     simp only [he]
     exact graphDiscJetMap_id (P i) x
-  · simp only [dif_neg h]
+  · simp only [dite_eq_right h]
     have he : (ContinuousLinearMap.proj j).comp
         (ContinuousLinearMap.single ℝ (fun _ : ι ↦ E) i) = (0 : E →L[ℝ] E) := by
       ext v
@@ -140,6 +139,7 @@ def graphDiscPiJoinL (P : ι → ℂ → Submodule ℝ E) :
     simp only [he]
     exact graphDiscJetMap_zero (P i) (P j) x
 
+omit [DecidableEq ι] in
 /-- The entire original raw graph jet is determined by its actual
 factor readers. -/
 theorem graphDiscPiSplitL_injective (P : ι → ℂ → Submodule ℝ E) :
@@ -171,7 +171,7 @@ theorem graphDiscPiSplitL_injective (P : ι → ℂ → Submodule ℝ E) :
     (x : (i : ι) → W(P i)) :
     graphDiscPiSplitL P (graphDiscPiJoinL P x) = x := by
   funext j
-  simp only [graphDiscPiJoinL, ContinuousLinearMap.sum_apply, ContinuousLinearMap.comp_apply,
+  simp only [graphDiscPiJoinL, sum_apply, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.proj_apply, map_sum, Finset.sum_apply, graphDiscPiSplitL_insert]
   simp
 
@@ -193,7 +193,8 @@ derivatives in each original factor. -/
 theorem graphDiscPiDomainEquiv_val (P : ι → ℂ → Submodule ℝ E)
     (x : W(graphDiscPiPlanes P)) (i : ι) :
     (graphDiscPiDomainEquiv P x i).val =
-      compactDiscRawSlotMapLp (ContinuousLinearMap.proj i) x.val := rfl
+      compactDiscRawSlotMapLp (ContinuousLinearMap.proj i) x.val := by
+  rfl
 
 end FiniteFactors
 

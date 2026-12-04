@@ -55,7 +55,7 @@ local notation "hσ" => sphereProductForm_isSymplectic D
 local notation "Square" => (ChordInterval × ChordInterval)
 local notation "Point" => (ℝ × ℝ)
 
-variable {a : D → Vec3} {ε : ℝ}
+variable {a : Dart E → Vec3} {ε : ℝ}
   {F : TrineAmbient.TrineKleinHilbertHeightFamily ε}
   {aL : JainFirst.Analysis.HilbertParameters}
   (P : OrdinaryStageFamily G φ a F aL)
@@ -90,7 +90,7 @@ theorem heightStage_of_chord {s : Finset E} (hs : s ≠ ∅)
     (middle : mixedStageChord G (P.data s) s) : HeightStage G s := by
   refine ⟨hs, ?_⟩
   rintro ⟨rfl, hd⟩
-  letI := isEmpty_chords_final P hd
+  let := isEmpty_chords_final P hd
   exact isEmptyElim middle
 
 /-- One chart chosen from the middle chord, independently of the two strips,
@@ -106,15 +106,15 @@ def PhysicalPreglue {s : Finset E}
     (c : ChartAt G φ P s middle)
     (u : Strip (P.data s) middle output) (v : Strip (P.data s) input middle)
     (R : ℝ) (m : C(Square, M)) : Prop :=
-  EqOn (stripMap m) (chordFlowChartPreglue (P.data s) hσ u v c.chart R) closedStrip ∧
-  ContMDiffOn 𝓘(ℝ, Point) Iₛ ∞ (stripMap m) closedStrip ∧
+  EqOn (stripMap m) (chordFlowChartPreglue (P.data s) hσ u v c.chart R) Floer.closedStrip ∧
+  ContMDiffOn 𝓘(ℝ, Point) Iₛ ∞ (stripMap m) Floer.closedStrip ∧
   (∀ t : ChordInterval, m (chordStart, t) = output.val t) ∧
   (∀ t : ChordInterval, m (chordFinish, t) = input.val t) ∧
   (∀ t : ChordInterval, m (t, chordStart) ∈ G.vertexConstraint) ∧
   (∀ t : ChordInterval, m (t, chordFinish) ∈ edgeStage s) ∧
-  (∀ z ∈ closedStrip, z.1 ≤ -1 → stripMap m z = stripMap u.map (z + (R, 0))) ∧
-  (∀ z ∈ closedStrip, 1 ≤ z.1 → stripMap m z = stripMap v.map (z - (R, 0))) ∧
-  (∀ z ∈ openStrip, 1 < |z.1| → stripResidual (P.data s) m z = 0)
+  (∀ z ∈ Floer.closedStrip, z.1 ≤ -1 → stripMap m z = stripMap u.map (z + (R, 0))) ∧
+  (∀ z ∈ Floer.closedStrip, 1 ≤ z.1 → stripMap m z = stripMap v.map (z - (R, 0))) ∧
+  (∀ z ∈ Floer.openStrip, 1 < |z.1| → stripResidual (P.data s) m z = 0)
 
 /-- The literal native preglue exists for every matching pair in any one
 retained simultaneous chart. No preglue or curved-trace certificate is assumed. -/

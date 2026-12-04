@@ -3,6 +3,7 @@ module
 public import JainFirst.Pairwise.NativeCylindricalGraphSupport
 public import JainFirst.Pairwise.StageBraneGeometry
 import all TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import all TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
 
 /-!
@@ -22,7 +23,7 @@ open scoped BigOperators ContDiff Manifold
 
 namespace JainFirst.Pairwise.CylindricalGraphBraneAttachment
 
-open Floer NativeInterface.V2 NativeCylindricalGraph NativeCylindricalReindex
+open Floer Floer.V4 NativeInterface.V2 NativeCylindricalGraph NativeCylindricalReindex
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -93,16 +94,25 @@ theorem remainingCoordinateDiffeomorph_mpullback :
 theorem remainingCoordinateDiffeomorph_mem (s : Finset E) (x : D₀ → UnitSphere) :
     remainingCoordinateDiffeomorph edge x ∈ remainingStage edge s ↔
       x ∈ edgeStage (remainingActive edge s) := by
-  change (∀ (f : E) (hf : f ≠ edge),
-    if f ∈ s then
-      (x (⟨f, hf⟩, true) : Vec3) = -(x (⟨f, hf⟩, false) : Vec3)
-    else ∀ b : Bool, (x (⟨f, hf⟩, b) : Vec3) 2 = 0) ↔
-      ∀ f : RemainingEdge edge,
-        if f ∈ remainingActive edge s then
-          (x (f, true) : Vec3) = -(x (f, false) : Vec3)
-        else ∀ b : Bool, (x (f, b) : Vec3) 2 = 0
-  simp only [mem_remainingActive]
-  exact ⟨fun h f ↦ h f.val f.property, fun h f hf ↦ h ⟨f, hf⟩⟩
+  constructor
+  · intro h f
+    have hf := h f.val f.property
+    by_cases hs : f.val ∈ s
+    · rw [ite_eq_left ((mem_remainingActive edge s f).mpr hs)]
+      rw [ite_eq_left hs] at hf
+      exact hf
+    · rw [ite_eq_right (fun hmem ↦ hs ((mem_remainingActive edge s f).mp hmem))]
+      rw [ite_eq_right hs] at hf
+      exact hf
+  · intro h f hf
+    have hh := h (⟨f, hf⟩ : RemainingEdge edge)
+    by_cases hs : f ∈ s
+    · rw [ite_eq_left hs]
+      rw [ite_eq_left ((mem_remainingActive edge s ⟨f, hf⟩).mpr hs)] at hh
+      exact hh
+    · rw [ite_eq_right hs]
+      rw [ite_eq_right (fun hmem ↦ hs ((mem_remainingActive edge s ⟨f, hf⟩).mp hmem))] at hh
+      exact hh
 
 /-- The literal original remaining-stage parametrization. -/
 def remainingParam (s : Finset E) :
@@ -160,7 +170,8 @@ def remainingEmbedding (s : Finset E) :
 
 @[simp] theorem remainingEmbedding_apply (s : Finset E)
     (p : NativeStageCarrier (remainingActive edge s)) :
-    remainingEmbedding edge s p = remainingParam edge s p := rfl
+    remainingEmbedding edge s p = remainingParam edge s p :=
+  SmoothEmbedding.ofIsSmoothEmbedding_apply _ _ _
 
 /-- Compactness is derived from the finite original sphere/circle product. -/
 theorem remainingStage_isCompact (s : Finset E) : IsCompact (remainingStage edge s) := by
@@ -169,7 +180,7 @@ theorem remainingStage_isCompact (s : Finset E) : IsCompact (remainingStage edge
 
 theorem remainingEmbedding_range_isClosed (s : Finset E) :
     IsClosed (range (remainingEmbedding edge s)) :=
-  (isCompact_range (remainingEmbedding edge s).continuous).isClosed
+  (isCompact_range (remainingEmbedding edge s).contMDiff.continuous).isClosed
 
 /-- Even the empty remaining product contributes its unique point. -/
 theorem remainingEmbedding_range_nonempty (s : Finset E) :

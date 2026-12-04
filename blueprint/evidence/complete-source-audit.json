@@ -11,11 +11,11 @@
   "verificationBoundary": "Source declarations, material hypotheses, inputs/consumers, selected witnesses and proof relevance reviewed. Recorded compiler evidence was not replaced by a fresh whole-project build. Imported compact-window jets retain their aggregate-only verification provenance.",
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
-  "activeNodeCount": 557,
-  "activeEdgeCount": 1177,
+  "activeNodeCount": 558,
+  "activeEdgeCount": 1180,
   "statusCounts": {
-    "proved": 409,
-    "open": 144,
+    "proved": 416,
+    "open": 138,
     "conditional": 4
   },
   "partitionVerdicts": {
@@ -374,7 +374,8 @@
     "round-minimal-disc-charts--remaining-slice-onto",
     "round-minimal-disc-charts--remaining-sliced-index",
     "strip-gluing--stage-physical-equation",
-    "equation-convergence--disc-window-data"
+    "equation-convergence--disc-window-data",
+    "equation-convergence--punctured-level-clauses"
   ],
   "retiredActions": [
     "actual-plane-handle-exterior-topology--exterior-contractibility",
@@ -26256,10 +26257,11 @@
       ]
     },
     "equation-convergence": {
-      "nodeSha256": "588f604d42eab98f6b8a048c45205e5a453342acfea04bdc22645d7a781dcc17",
+      "nodeSha256": "70d839a558027e48dcaf15f384f3873a061c415c912a5e5ca45c740f91823534",
       "reviewBasis": [
         "compactness_gluing",
-        "principalEquationPassage"
+        "principalEquationPassage",
+        "puncturedLevelClauses"
       ],
       "sourceChecks": [
         {
@@ -27349,7 +27351,7 @@
       ]
     },
     "ordinary-low-dimensional-compactification": {
-      "nodeSha256": "77682d53454cb53aa923071669e2ea6e01f705f5e088b29d180592231f3c038a",
+      "nodeSha256": "5b8e9ca2e4dcaa8da38a30240dbd11cdcfef5f47dd92bcb29757eca229752e9c",
       "reviewBasis": [
         "ordinary_a",
         "evidence/paper-novel-formalization.json",
@@ -27357,7 +27359,8 @@
         "discWindowData",
         "evidence/graph-stage-native.json",
         "evidence/native-disc-graph-attachments-review.json",
-        "principalEquationPassage"
+        "principalEquationPassage",
+        "puncturedLevelClauses"
       ],
       "sourceChecks": [
         {
@@ -27975,10 +27978,11 @@
       ]
     },
     "strip-compactness--index-one-sequential-compactness": {
-      "nodeSha256": "ee538fb2e6820a88a8c1353b7caf4ad82228b76aa4f2610b1ac00c651855d1bf",
+      "nodeSha256": "1b38bf3e683e825b8784d9e80b3f8226b01d4a7acf82ae49b53540c9697e6792",
       "reviewBasis": [
         "ordinary_a",
-        "principalEquationPassage"
+        "principalEquationPassage",
+        "puncturedLevelClauses"
       ],
       "sourceChecks": [
         {
@@ -28705,18 +28709,131 @@
       ]
     },
     "mixed-regularity--represented-translation-jet": {
-      "nodeSha256": "91f45de31b1a7153c2e74b61e0f884791cc33a57bc6f92780672c90259a7984b",
+      "nodeSha256": "927184eced5e24e854626c24b768da0963bff9e1239a8c21ebd9e9493c34c9d0",
       "reviewBasis": [
         "ordinary_a",
         "selectedEndJets",
-        "selectedPhysicalSection"
+        "selectedPhysicalSection",
+        "selectedTranslationVector"
       ],
       "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Interfaces.lean",
+          "declaration": "sectionTranslationJet",
+          "line": 75,
+          "materialHypotheses": "Definition: the weighted jet of the longitudinal vector read in the tube frame at the centre.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Interfaces.lean",
+          "declaration": "SectionTranslationRepresented",
+          "line": 83,
+          "materialHypotheses": "Definition: equality of the full L⁴ representative with that jet, almost everywhere on the open strip.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Interfaces.lean",
+          "declaration": "RepresentedTranslationJetAction",
+          "line": 95,
+          "materialHypotheses": "Definition: exactly one such element in the domain of the retained section, for every strip.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "selectedOrbit",
+          "line": 198,
+          "materialHypotheses": "Member P, StageWeight G φ P δ, s ≠ ∅, strip u.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "selectedOrbit_jet",
+          "line": 227,
+          "materialHypotheses": "The same.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "selectedOrbit_jet_field",
+          "line": 240,
+          "materialHypotheses": "The same.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "selectedOrbit_unique",
+          "line": 252,
+          "materialHypotheses": "The same.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "existsUnique_selectedOrbit",
+          "line": 265,
+          "materialHypotheses": "The same.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "selectedOrbit_eq_zero_of_not_nonstationary",
+          "line": 276,
+          "materialHypotheses": "The same and ¬ u.Nonstationary.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "selectedOrbit_linearization",
+          "line": 334,
+          "materialHypotheses": "The same.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "representedTranslationJetAction",
+          "line": 369,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedSection/ConsumerFit.lean",
+          "declaration": "translationOrbit",
+          "line": 104,
+          "materialHypotheses": "Height Hamiltonian, u.Nonstationary, δ < rate and the ambient end jets at that rate.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedEndJets/Main.lean",
+          "declaration": "pairEndJets_of_heightStage",
+          "line": 157,
+          "materialHypotheses": "StageWeight and HeightStage.",
+          "role": "proof"
+        },
         {
           "path": "JainFirst/Pairwise/MixedStageCompatibleCoreTranslationOrbit.lean",
           "declaration": "exists_mixedStageCompatibleCoreTranslationOrbit_of_ambientChordJets",
           "line": 56,
-          "materialHypotheses": "Same height, nonstationary u, original full chord jets with delta<rate, exact retained tube and true background/principal coefficients. Produces represented orbit in original completion; actual P representation remains Open.",
+          "materialHypotheses": "Height Hamiltonian, nonstationary strip, δ < rate, ambient end jets, a tube with the canonical compact tube and the true jet background.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Pairwise/MixedStageCompatibleCoreTranslationField.lean",
+          "declaration": "mixedStageCompatibleCoreTranslationField_eq_mfderiv",
+          "line": 136,
+          "materialHypotheses": "The canonical compact tube; a point of the open strip.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/NativeInterface/V2/StripSpaces.lean",
+          "declaration": "stripJet",
+          "line": 21,
+          "materialHypotheses": "Definition: e^{δ|s|} times (value, ∂ₛ, ∂ₜ) within the closed strip.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/NativeInterface/V2/StripSpaces.lean",
+          "declaration": "StripW1p",
+          "line": 33,
+          "materialHypotheses": "Definition: a closed submodule of L⁴ of jet triples on the open strip.",
           "role": "proof"
         }
       ]
@@ -28754,10 +28871,11 @@
       ]
     },
     "mixed-regularity--selected-shift-derivative": {
-      "nodeSha256": "1bb7f3edf3546e979c9efd4619fc96c60d0ab6f68fca779f97ba676cde8e6dd5",
+      "nodeSha256": "e6a59506c166d0df0bd12637e71334642af3e35f0820ef1087cc7d02fd975692",
       "reviewBasis": [
         "ordinary_a",
-        "selectedEndJets"
+        "selectedEndJets",
+        "selectedTranslationVector"
       ],
       "sourceChecks": [
         {
@@ -28770,9 +28888,10 @@
       ]
     },
     "mixed-regularity--selected-represented-quotient": {
-      "nodeSha256": "497daeb14fdf56b8cde53d3a977e32e63281de6d83b8e500f5ad2f972a5b447b",
+      "nodeSha256": "91f6883d1a43657da2f06cff4a53a7726970be85f529d68a1eb9da5cba50299b",
       "reviewBasis": [
-        "ordinary_a"
+        "ordinary_a",
+        "selectedTranslationVector"
       ],
       "sourceChecks": [
         {
@@ -28785,17 +28904,46 @@
       ]
     },
     "mixed-regularity--translation-jet-nonzero": {
-      "nodeSha256": "4aa3be2378eb555c0f392ad9ef967d1731b2883ed07b93645c23c773a613b973",
+      "nodeSha256": "1077aab40c327f82e0188d82e4247450d8f3b7c37f78731acfd42e3c96912215",
       "reviewBasis": [
         "ordinary_a",
-        "selectedPhysicalSection"
+        "selectedPhysicalSection",
+        "selectedTranslationVector"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/MixedStageCompatibleCoreTranslationOrbit.lean",
-          "declaration": "exists_mixedStageCompatibleCoreTranslationOrbit_of_ambientChordJets",
-          "line": 56,
-          "materialHypotheses": "Nonstationary actual u, exact represented physical jet on same retained completion. Same-height source proves its produced orbit nonzero; selected P action correctly preserves prior orbit instead of replacing it.",
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "TranslationJetNonzeroAction",
+          "line": 362,
+          "materialHypotheses": "Definition: selectedOrbit ≠ 0 for every nonstationary strip.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "selectedOrbit_ne_zero",
+          "line": 305,
+          "materialHypotheses": "Member P, StageWeight G φ P δ, s ≠ ∅, u.Nonstationary.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "selectedOrbit_ne_zero_iff",
+          "line": 349,
+          "materialHypotheses": "Member, StageWeight, s ≠ ∅.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTranslation/Main.lean",
+          "declaration": "translationJetNonzeroAction",
+          "line": 373,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Native/StripAnalysis/Translation.lean",
+          "declaration": "strip_translation_jet_ne_zero",
+          "line": 41,
+          "materialHypotheses": "A nonstationary strip and an element whose jet is the longitudinal vector in a frame of isomorphisms.",
           "role": "proof"
         }
       ]
@@ -29514,22 +29662,23 @@
       ]
     },
     "round-minimal-disc-charts--remaining-physical-tubes": {
-      "nodeSha256": "e925e05218612987f3eed3fef96bb6707134f93120ae2a0c0c6b06e8c9ba3b5d",
+      "nodeSha256": "40ae0b7b4e43cca0a5d68ce59932562b5aac71b05cca6f4c51291fe5c2485c43",
       "reviewBasis": [
-        "ordinary_b"
+        "paperGeometricAttachments",
+        "independent-exact-source-mathematical-review"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Floer/RoundDiscProductTube.lean",
-          "declaration": "exists_roundDiscProduct_tubularRealization",
-          "line": 116,
-          "materialHypotheses": "Supplied genuine factor tubes, open regions/dense smooth cores and positive radii; yields literal product tube on same raw product completion."
+          "path": "JainFirst/Floer/GraphVertexDiscTube.lean",
+          "declaration": "exists_graphVertexNativeFibreTube",
+          "line": 173,
+          "materialHypotheses": "Original native determinant-Maslov-two evaluation fibre; same full integral class and quotient point, mark 1, actual representative and one same neighborhood/core/map with original off-shell boundary and smooth core; finite q>2."
         },
         {
-          "path": "JainFirst/Floer/RoundDiscEndpointChart.lean",
-          "declaration": "DiscEndpointChart / discEndpointAcceptance_iff_charts",
-          "line": 27,
-          "materialHypotheses": "One actual normalized representative, same finite-q>2 completion, tube/map/frame/section/slice/orbits/evaluation; full index dim(L)+2, sliced index dim(L), sliced onto and kernel-evaluation onto are independent required clauses."
+          "path": "JainFirst/Floer/GraphStageDiscTube.lean",
+          "declaration": "exists_graphStageNativeFibreTube",
+          "line": 276,
+          "materialHypotheses": "Every original native stage evaluation fibre and its unchanged full class/quotient/mark; actual constant antidiagonal/equator and moving hemisphere factors, exact graph regrouping, same-witness original boundary/core properties."
         }
       ]
     },
@@ -29697,79 +29846,23 @@
       ]
     },
     "round-minimal-disc-charts--required-graph-regroupings": {
-      "nodeSha256": "fd8d48ff1300227bfb628a998ad0fe58fa6b622116068ded4846a6e7ece757d1",
+      "nodeSha256": "f5720629ccbe199d3361860a9bb1a4ba951c71dbe24f48402e5f3a674980b49b",
       "reviewBasis": [
-        "ordinary_b",
-        "evidence/paper-novel-formalization.json",
-        "evidence/graph-stage-native.json",
-        "evidence/native-disc-graph-attachments-review.json"
+        "paperGeometricAttachments",
+        "independent-exact-source-mathematical-review"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Floer/RoundDiscProductDomain.lean",
-          "declaration": "roundDiscProductDomainEquiv",
-          "line": 137,
-          "materialHypotheses": "Two fixed actual trace-plane fields and original raw completion p≥1; general finite graph regrouping remains an application."
+          "path": "JainFirst/Floer/GraphDiscPiDomain.lean",
+          "declaration": "graphDiscPiDomainEquiv",
+          "line": 186,
+          "materialHypotheses": "Actual native completed source, original value and both derivative slots, genuine boundary-preserving split and join."
         },
         {
-          "path": "JainFirst/Floer/RoundDiscEndpointChart.lean",
-          "declaration": "DiscEndpointChart / discEndpointAcceptance_iff_charts",
-          "line": 27,
-          "materialHypotheses": "One actual normalized representative, same finite-q>2 completion, tube/map/frame/section/slice/orbits/evaluation; full index dim(L)+2, sliced index dim(L), sliced onto and kernel-evaluation onto are independent required clauses."
-        },
-        {
-          "path": "JainFirst/Floer/GraphVertexDiscClass.lean",
-          "line": 85,
-          "declaration": "vertexBraneFactor_homologyMap_eq",
-          "materialHypotheses": "Finite graph G and incidence enumeration phi; literal product-round vertexConstraint and specified full graphVertexDiscClass. No native determinant-Maslov identification, completed Sobolev/CR chart, operator or evaluation-kernel rank is constructed. Actual pair homotopy proves the entire insertion relative homology map independent of complementary graph point."
-        },
-        {
-          "path": "JainFirst/Floer/GraphVertexDiscMarked.lean",
-          "line": 92,
-          "declaration": "graphVertexClassMarkedSection_map",
-          "materialHypotheses": "Finite graph G and incidence enumeration phi; literal product-round vertexConstraint and specified full graphVertexDiscClass. No native determinant-Maslov identification, completed Sobolev/CR chart, operator or evaluation-kernel rank is constructed. Retains the exact finite-graph physical insertion map."
-        },
-        {
-          "path": "JainFirst/Floer/GraphVertexDiscMarked.lean",
-          "line": 148,
-          "declaration": "graphVertexMarked_inactive_constant",
-          "materialHypotheses": "Finite graph G and incidence enumeration phi; literal product-round vertexConstraint and specified full graphVertexDiscClass. No native determinant-Maslov identification, completed Sobolev/CR chart, operator or evaluation-kernel rank is constructed. Every inactive graph factor of an arbitrary representative in the class is constant."
-        },
-        {
-          "path": "JainFirst/Floer/GraphVertexDiscMarked.lean",
-          "line": 161,
-          "declaration": "graphVertexMarked_reconstruct",
-          "materialHypotheses": "Finite graph G and incidence enumeration phi; literal product-round vertexConstraint and specified full graphVertexDiscClass. No native determinant-Maslov identification, completed Sobolev/CR chart, operator or evaluation-kernel rank is constructed. Reconstructs the whole original closed-disc map from its active trine factor and constant complement; completed sources/operators still require regrouping."
-        },
-        {
-          "path": "JainFirst/Floer/GraphStageDiscClass.lean",
-          "declaration": "graphStageEquatorFactor_homologyMap_eq",
-          "line": 142,
-          "materialHypotheses": "Original finite graph-stage pair and literal coordinate insertion; actual pair homotopy makes the full homology map independent of the complementary stage point."
-        },
-        {
-          "path": "JainFirst/Floer/GraphStageDiscSupport.lean",
-          "declaration": "graphStageDisc_reconstruct",
-          "line": 98,
-          "materialHypotheses": "Original stage disc and the explicit hcomp premise: every complementary physical coordinate is constant at the same marked value on closedDisc. The classification consumer derives this premise from its exact native singleton support; reconstruction retains the whole closed-disc map."
-        },
-        {
-          "path": "JainFirst/Floer/GraphStageDiscSupport.lean",
-          "declaration": "graphStageDisc_relClass_reconstruct",
-          "line": 121,
-          "materialHypotheses": "Same original stage disc and literal insertion, with the explicit hcomp premise that every complementary coordinate is constant at the same marked value on closedDisc; equality is in full integral relative homology."
-        },
-        {
-          "path": "JainFirst/Pairwise/GraphStageNativeMaslov.lean",
-          "declaration": "maslov_two_disc_normalForm",
-          "line": 172,
-          "materialHypotheses": "Same fixed-round original stage disc and actual determinant Maslov two; exact whole-map Blaschke hemisphere form."
-        },
-        {
-          "path": "JainFirst/Pairwise/GraphVertexNativeEnergy.lean",
-          "declaration": "graphVertexNative_round_single_factor",
-          "line": 230,
-          "materialHypotheses": "Same fixed-round original vertex disc and actual determinant Maslov two; all other original vertex projections constant."
+          "path": "JainFirst/Floer/GraphDiscRegroupTube.lean",
+          "declaration": "graphDiscRegroup_tube",
+          "line": 54,
+          "materialHypotheses": "Raw completed source/tube transport through the same coordinate isometry and actual ambient derivative. Does not construct the full physical Cauchy--Riemann/Fredholm/sliced/quotient endpoint."
         }
       ]
     },
@@ -32492,42 +32585,23 @@
       ]
     },
     "cylindrical-test-curves--actual-brane-attachment": {
-      "nodeSha256": "a973301d82f9f4b8e7803801d66cc838ec3fa9036acd6deef515f19f6c6dd4d2",
+      "nodeSha256": "2bd64d3434890f3a93ed0e5a365580b9057b2ba15c0368712bdf86cf6b41e72a",
       "reviewBasis": [
-        "edge_a",
-        "evidence/native-cylindrical-graph.json",
-        "evidence/native-disc-graph-attachments-review.json"
+        "paperGeometricAttachments",
+        "independent-exact-source-mathematical-review"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/NativeCylindricalEndsLagrangian.lean",
-          "declaration": "nativeTraceEndStageBrane (compact ends only)",
-          "line": 291,
-          "materialHypotheses": "Compact stage labels exist; full actual cylindrical analytic embeddings not supplied",
-          "reading": "Open attachment is the needed bridge from actual support sets to analytic labels; compact end branes do not discharge it.",
-          "scope": "outstanding action; cited source is an interface or limited precursor"
+          "path": "JainFirst/Pairwise/CylindricalGraphBraneAttachment.lean",
+          "declaration": "lowerBrane_support / upperBrane_support / exists_nativeSections",
+          "line": 67,
+          "materialHypotheses": "Original generic graph data and Hamiltonian. Genuine smooth proper Lagrangian embeddings with exactly original supports, compact-factor closed ranges and native tangent determinant sections; no compact-validity predicate for noncompact branes."
         },
         {
-          "path": "blueprint/atomic/history/complete-source-audit-before/milestones.json",
-          "line": 7853,
-          "declaration": "cylindrical-test-curves--actual-brane-attachment (open blueprint action)",
-          "materialHypotheses": "The exact selected data and prerequisites in this open action remain to be constructed or attached.",
-          "reading": "This is an honest outstanding action, not an accepted source theorem. Other source checks show the precise boundary of the existing precursor/interface.",
-          "scope": "open contract; no proof certificate claimed",
-          "originalPath": "research/agents/blueprint_complete_audit_2026_12_04/base-milestones.json",
-          "role": "Historical obligation context only; no mathematical formalization."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalGraphSupport.lean",
-          "declaration": "originalUpper_eq_brane_support",
-          "line": 188,
-          "materialHypotheses": "Original graph end support and actual compact-end parameter image; proper torus membership and inserted antidiagonal handled by literal coordinates."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalGraphSelectedHeight.lean",
-          "declaration": "originalMovedLower_eq_finalLower",
-          "line": 51,
-          "materialHypotheses": "Same retained height a and all prescribed reference indices; equality of original complete Hamiltonian flows, not a new selector."
+          "path": "JainFirst/Pairwise/CylindricalGraphBraneAttachmentRemaining.lean",
+          "declaration": "remainingEmbedding_range_isClosed / remainingEmbedding_range_nonempty",
+          "line": 181,
+          "materialHypotheses": "Original remaining stage and literal remaining-dart reindex, including the empty remaining index set."
         }
       ]
     },
@@ -32592,48 +32666,23 @@
       ]
     },
     "cylindrical-test-curves--whole-cylindrical-chords-finite": {
-      "nodeSha256": "585ccaa8a8375f8202068d023b47a1c072a1a8cda5285296ad81037119cdf7ba",
+      "nodeSha256": "5293202cf2a170bace4d1e7f04d52612fbcf53f038e749ec93abcfca2cb839ef",
       "reviewBasis": [
-        "edge_a",
-        "evidence/native-cylindrical-graph-finite.json",
-        "evidence/native-disc-graph-attachments-review.json"
+        "paperGeometricAttachments",
+        "independent-exact-source-mathematical-review"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/NativeCylindricalEndsSimultaneousImage.lean",
-          "declaration": "exists_nativeTraceEnds_simultaneous_finite_chords_prescribedReferences (compact end boundary)",
-          "line": 264,
-          "materialHypotheses": "Only complete compact-end chord carriers are finite in this source",
-          "reading": "The full noncompact stage action remains open; actual attachment/incidence and same-data transport are still required.",
-          "scope": "outstanding action; cited source is an interface or limited precursor"
+          "path": "JainFirst/Pairwise/CylindricalGraphBraneAttachment.lean",
+          "declaration": "exists_selectedHeight_constructedBranes_finite",
+          "line": 228,
+          "materialHypotheses": "One original height selector for each fixed edge; all original endpoint nondegeneracy and finite compact-end carriers retained at that exact height, and all constructed incoming/outgoing full carriers finite."
         },
         {
-          "path": "blueprint/atomic/history/complete-source-audit-before/milestones.json",
-          "line": 7926,
-          "declaration": "cylindrical-test-curves--whole-cylindrical-chords-finite (open blueprint action)",
-          "materialHypotheses": "The exact selected data and prerequisites in this open action remain to be constructed or attached.",
-          "reading": "This is an honest outstanding action, not an accepted source theorem. Other source checks show the precise boundary of the existing precursor/interface.",
-          "scope": "open contract; no proof certificate claimed",
-          "originalPath": "research/agents/blueprint_complete_audit_2026_12_04/base-milestones.json",
-          "role": "Historical obligation context only; no mathematical formalization."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalGraphFiniteChords.lean",
-          "declaration": "incomingGraphChordsEquiv",
-          "line": 104,
-          "materialHypotheses": "Same actualSharedData, original reference family, height, full lower support, proper stage edge not in s and both entire original end chord carriers."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalGraphSelectedHeight.lean",
-          "declaration": "selectedHeight_incoming_finite",
-          "line": 118,
-          "materialHypotheses": "Already retained height a and its finite original physical compact-end family; same actual moved graph support and reference structures, no second selector."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalGraphSelectedHeight.lean",
-          "declaration": "exists_selectedHeight_all_finite",
-          "line": 138,
-          "materialHypotheses": "One original generic height selector for a fixed edge gives all proper stages simultaneously; no uniform height across distinct edges or identification with a separately chosen witness."
+          "path": "JainFirst/Pairwise/CylindricalGraphBraneAttachment.lean",
+          "declaration": "incomingChords_finite / outgoingChords_finite",
+          "line": 207,
+          "materialHypotheses": "Same actualSharedData, original fixed-boundary labels and constructed branes; complete path-preserving carriers, not finite selected subsets."
         }
       ]
     },
@@ -34971,17 +35020,29 @@
       ]
     },
     "strip-gluing--stage-preglue": {
-      "nodeSha256": "86705849caf1d90e0311f338797d4a20876aeb115c6ee36af0ed7799f860bdfd",
+      "nodeSha256": "f0f70add996cece5cc23d583bb1336a57dc99b7088e6044d9255df9a7daecffa",
       "reviewBasis": [
-        "ordinary_b",
-        "selectedEndJets"
+        "paperGeometricAttachments",
+        "independent-exact-source-mathematical-review"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/StripGluingPreglue.lean",
-          "declaration": "chartPreglue / chartPreglue_boundary",
-          "line": 153,
-          "materialHypotheses": "Actual common flattened chart, full left/right maps, plane membership and neck target containment; exponential tails alone do not construct P pregluing."
+          "path": "JainFirst/Pairwise/OrdinaryStagePreglueBase.lean",
+          "declaration": "eventually_allStagePhysicalPreglue",
+          "line": 350,
+          "materialHypotheses": "Same supplied OrdinaryStageFamily P and original matching full-ended native strips at every stage, including the base. Actual curved boundary, compactified ends, exact translated tails and off-neck original physical residual; no supplied preglue or strip regularity hypothesis."
+        },
+        {
+          "path": "JainFirst/Pairwise/OrdinaryStagePreglueBase.lean",
+          "declaration": "eventually_basePregluePacket / BasePregluePacket.map_formula",
+          "line": 245,
+          "materialHypotheses": "Charts fixed at the original middle chord before strips and neck parameter; every original vertex-factor chord-flow formula and full incidence-coordinate assembly retained."
+        },
+        {
+          "path": "JainFirst/Pairwise/OrdinaryStagePreglueResidual.lean",
+          "declaration": "exists_weightedPhysicalPreglue",
+          "line": 62,
+          "materialHypotheses": "Supporting estimate only: original StageWeight and round ends, constants before R, decay rate above the same positive weight. No restored completed-section identity asserted."
         }
       ]
     },
@@ -36323,6 +36384,189 @@
           "role": "proof"
         }
       ]
+    },
+    "equation-convergence--punctured-level-clauses": {
+      "nodeSha256": "64f416a691353bc1a06484ae142bd877f3270f4efa313f6af9b1746ac8d9fa5d",
+      "reviewBasis": [
+        "puncturedLevelClauses"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/PuncturedLevels/Interfaces.lean",
+          "declaration": "PuncturedPrincipalLevelClauses",
+          "line": 218,
+          "materialHypotheses": "Definition: MemberPassage P δ; actual unary marked data, pairData = P(s), the two branes; a unary main vertex with any filled polygon; WindowEnergySmall δ … Z; C⁰ convergence of the level maps on the closed strip minus Z; every point of buildingLocus has strip coordinate outside Z.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/PuncturedLevels/Interfaces.lean",
+          "declaration": "StripJetConvergesOff",
+          "line": 60,
+          "materialHypotheses": "Definition: values and chart derivatives within the closed strip, uniformly on compact subsets of the closed strip minus Z.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/PuncturedLevels/Interfaces.lean",
+          "declaration": "SmoothClauseAt",
+          "line": 114,
+          "materialHypotheses": "Definition: literally the smooth clause of ParametrizedConverges at one vertex.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/PuncturedLevels/Interfaces.lean",
+          "declaration": "MemberPassage",
+          "line": 195,
+          "materialHypotheses": "Definition: the member body of PrincipalEquationPassage.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/PuncturedLevels/Members.lean",
+          "declaration": "puncturedPrincipalLevelClauses",
+          "line": 114,
+          "materialHypotheses": "None.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/PuncturedLevels/Members.lean",
+          "declaration": "levelJetsOff",
+          "line": 83,
+          "materialHypotheses": "MemberPassage, bridge facts, WindowEnergySmall, C⁰ convergence off Z.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/PuncturedLevels/Members.lean",
+          "declaration": "exists_memberPassage",
+          "line": 55,
+          "materialHypotheses": "None.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/PuncturedLevels/Members.lean",
+          "declaration": "principalLevel_clauses_of_punctured",
+          "line": 138,
+          "materialHypotheses": "The hypotheses of principalLevel_clauses.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/PuncturedLevels/Jets.lean",
+          "declaration": "principalJetBridge",
+          "line": 78,
+          "materialHypotheses": "A principal limit; agreement with the strips and the limit on the window.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/PuncturedLevels/MapClause.lean",
+          "declaration": "allChart_off_core",
+          "line": 59,
+          "materialHypotheses": "Smooth maps; jets off Z; a compact set mapped into the source with strip coordinates outside Z.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/PuncturedLevels/MapClause.lean",
+          "declaration": "puncturedMapClause",
+          "line": 238,
+          "materialHypotheses": "A relatively open part of the source with strip coordinates outside Z; jets off Z.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/PuncturedLevels/MapClause.lean",
+          "declaration": "buildingLocus_relOpen",
+          "line": 366,
+          "materialHypotheses": "A main vertex.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/PuncturedLevels/MapClause.lean",
+          "declaration": "puncturedVertexMapClause",
+          "line": 441,
+          "materialHypotheses": "Strip coordinates of the building locus outside Z; jets off Z.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/PuncturedLevels/MapClause.lean",
+          "declaration": "puncturedVertexSmoothClause",
+          "line": 472,
+          "materialHypotheses": "The same.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/PuncturedLevels/MapClause.lean",
+          "declaration": "smoothClauseAt_of_allChart",
+          "line": 450,
+          "materialHypotheses": "Gauges finite on the smooth locus; the map clause.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/PuncturedLevels/MapClause.lean",
+          "declaration": "stripCoord_avoid_buildingLocus_iff",
+          "line": 422,
+          "materialHypotheses": "A unary main vertex.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationPassage/Main.lean",
+          "declaration": "principalEquationPassage",
+          "line": 29,
+          "materialHypotheses": "None.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationPassage/ConsumerFit.lean",
+          "declaration": "levelStripMap_eqOn_shift",
+          "line": 113,
+          "materialHypotheses": "Actual unary marked data.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationPassage/ConsumerFit.lean",
+          "declaration": "principalLevel_clauses",
+          "line": 158,
+          "materialHypotheses": "Z = ∅; the vertex carries a configuration.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/Extraction/LevelChartConvergence.lean",
+          "declaration": "allChartMapConverges_of_stripJet",
+          "line": 250,
+          "materialHypotheses": "The unpunctured original.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/Extraction/StripChainConvergence.lean",
+          "declaration": "affine_of_allChartMapConverges",
+          "line": 68,
+          "materialHypotheses": "Gauges finite on the locus.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/NativeInterface/V2/Boundary.lean",
+          "declaration": "buildingLocus",
+          "line": 327,
+          "materialHypotheses": "Definition: the source minus the node points of the links at the vertex.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/NativeInterface/V2/Boundary.lean",
+          "declaration": "ParametrizedConverges",
+          "line": 336,
+          "materialHypotheses": "Map clause, smooth clause and equation clause at every vertex.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/NativeInterface/V2/Boundary.lean",
+          "declaration": "RepresentsStationaryBubble",
+          "line": 474,
+          "materialHypotheses": "The main component has energy 0.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Floer/GeometricCounts.lean",
+          "declaration": "Configurations",
+          "line": 62,
+          "materialHypotheses": "Unary configurations have positive energy.",
+          "role": "statement"
+        }
+      ]
     }
   },
   "sourceSha256": {
@@ -37076,7 +37320,43 @@
     "JainFirst/HomogeneousStripEdgeJets.lean": "ce46204bb837fad3752af78a1c97c0f981080cd9a771083cf2f3279e0ecdc2ce",
     "JainFirst/HomogeneousStripInteriorJets.lean": "9a3add3740089638e3d9def90c153d7e1353c2548ebfe0db2c20b0946cf38c18",
     "JainFirst/Floer/V4/PairExistence/ChordFlowUntwisting.lean": "7cd9846f411146bf9362e10b8d1fb1e6c1f2799cb61ba96acd777867f90e02f7",
-    "JainFirst/Floer/V4/PolygonCharts/ChordFlowRawEnd.lean": "4cc448ac34ddab2c23c0ff86ccc323049852b40f65136050c2bad66f89a98baa"
+    "JainFirst/Floer/V4/PolygonCharts/ChordFlowRawEnd.lean": "4cc448ac34ddab2c23c0ff86ccc323049852b40f65136050c2bad66f89a98baa",
+    "JainFirst/Unconditional/SelectedTranslation/Interfaces.lean": "8f63b209df66bc96f9e9ee29316cd0cefe61bee674471ad61d6e73614300b1fa",
+    "JainFirst/Unconditional/SelectedTranslation/Main.lean": "bafe952c79063ccc641408dd314d21d3fb282fb004a621115890ad444367b02f",
+    "JainFirst/Unconditional/SelectedTranslation/ConsumerFit.lean": "8f3a6c87a2bb6f97758fd2df96bdbd7632978166142594c0d23471919ad616ae",
+    "JainFirst/Unconditional/SelectedTranslation/Audit.lean": "d9a5e818928080a4071549e18cefb09ccd98c2fdb70c064cc18a8ed57d60508a",
+    "JainFirst/Pairwise/MixedStageCompatibleCoreTranslationField.lean": "a3f356cae41cf5bcbf4003abad72848d4633dc3095451a4585f2f21fb95905c9",
+    "JainFirst/Native/StripAnalysis/Translation.lean": "afb52c19dfa22e04761b20ee2c4a8ff4f47ecc48506acbad6e46aedd3d05e540",
+    "JainFirst/NativeInterface/V2/StripSpaces.lean": "58f99553fd3f7d54ab8e19f0268226af9bcd304d338f5e953207a7741a7372d2",
+    "JainFirst/Unconditional/PuncturedLevels/Interfaces.lean": "7eecfbbbc6e0fe34cc43195a439ccd4f7248bbfcccd4cf4dabf3446bfa58e5bb",
+    "JainFirst/Unconditional/PuncturedLevels/Jets.lean": "61460c8ebbb61159fbb47ff8365684bd8561488a358503def4fef6ac8152ecd4",
+    "JainFirst/Unconditional/PuncturedLevels/MapClause.lean": "c20a69f95bcc9b216807853825cfb61e698e25a65e535b22b2ec6d69536a70b3",
+    "JainFirst/Unconditional/PuncturedLevels/Members.lean": "e676b8de4a4e8984625664f0cf09bec8ddf8ffa80d9fb7672f0b6a79c74c2c2b",
+    "JainFirst/Unconditional/PuncturedLevels/Audit.lean": "ca506c047a5ee50adc7f9c106b26f31aa470629e60566904dea46654f8264d55",
+    "JainFirst/Unconditional/Extraction/LevelChartConvergence.lean": "e126ab27206c4d6d97092674069c5de895cdeceed6b9713b9efe8bac0120c096",
+    "JainFirst/Floer/GeometricCounts.lean": "fd1b21ffafafb288dfbd5af4bf4c4cd777006dbf06c25ad81c93e65514a74f43",
+    "JainFirst/Floer/GraphCliffordDiscTube.lean": "485e048896b9fb0772c269defe1e395768ef44c2bda2ec25dca81573201c19a2",
+    "JainFirst/Floer/GraphCliffordDiscTubeAudit.lean": "bd1e466c58779965807ba252aa9f73991901f5c3eb9bf2e523c18ebbcf6b9a8d",
+    "JainFirst/Floer/GraphConstantDiscTube.lean": "e7d6f3809921324ddddd7c7c1a64d6b4e99e78d8468c780d4be74387251970c0",
+    "JainFirst/Floer/GraphConstantRoundFactors.lean": "f1d5fba9ffccbe2727c2b5d8edf8aeccabf44737e4769766de007857f58c4400",
+    "JainFirst/Floer/GraphDiscPiDomain.lean": "e61d808e456bb5435d1f77af34e0f41da79441a23901ac4ad5237f256d09d3b6",
+    "JainFirst/Floer/GraphDiscPiTube.lean": "599fab51feeeebe8896a7003f659d3d0e99edb82b4df2b2a42740b0a0bcdb92e",
+    "JainFirst/Floer/GraphDiscRegroupTube.lean": "ea7ed536b2129a59fa8f3148e699dfe1ea20dea115e37e2f00a7d0d10a5cb9f5",
+    "JainFirst/Floer/GraphProductDiscTubeAudit.lean": "379857dd52429a6bad62f08a825181f9377c1901b07f48205911c44103bae541",
+    "JainFirst/Floer/GraphStageDiscRegroup.lean": "e5d584271bd4832cc3c927502856cf6dc730229af1459694f27963887de16b9d",
+    "JainFirst/Floer/GraphStageDiscTube.lean": "715cc122aa4f20146c5de1d946e57ac6ab1880c9670e0a6a8031763ad8760db4",
+    "JainFirst/Floer/GraphVertexDiscRegroup.lean": "a71895aa1ce708e04388f12df6e5b997072f7a6f59a71e3bd81d93b4d187dd0e",
+    "JainFirst/Floer/GraphVertexDiscTube.lean": "affcb41c050b13409d7d25200c3d1c0078cc130a88dbcb7c55b50d84671302a5",
+    "JainFirst/Pairwise/CylindricalGraphBraneAttachment.lean": "2ae18fe3812c799d2a5f452ce77ea88f4bb7ce94411aed044ec8810bfd9adb19",
+    "JainFirst/Pairwise/CylindricalGraphBraneAttachmentAudit.lean": "341957c107efb8a64bf5206a088b6b00b508eb24b565311680c8d5e7ac416146",
+    "JainFirst/Pairwise/CylindricalGraphBraneAttachmentLower.lean": "a4c10f30d1dd39d4da50ba3c6a45d4eb839f03f7169bb0b53f8e91574d8bc093",
+    "JainFirst/Pairwise/CylindricalGraphBraneAttachmentRemaining.lean": "5ee312d339c486f6f57496910df558bb9c3189cb1e97919d9df7ff07ffff3cb5",
+    "JainFirst/Pairwise/CylindricalGraphBraneAttachmentUpper.lean": "3925efe10ebe6bdf91f850e160f8d3f2b176ef674a8f45c6c8e1a8b76165489e",
+    "JainFirst/Pairwise/OrdinaryStagePreglue.lean": "4983290ab799b3745a27bd28130bced07b42dbb033a1007ef8df4890af0cae1e",
+    "JainFirst/Pairwise/OrdinaryStagePreglueAudit.lean": "6729ef917f381a7713994dbc01f5a4883949ba8074088b4a3da59ae80f2b0ee5",
+    "JainFirst/Pairwise/OrdinaryStagePreglueBase.lean": "57fec2f8550af6c488c46192001c0ce06e5e12164ca83e1ee039c340efedc61a",
+    "JainFirst/Pairwise/OrdinaryStagePreglueResidual.lean": "73901a6ccf2dacebefb80a2534eabaadd15743022436bbfbab28b6a466c621d1",
+    "JainFirst/Pairwise/OrdinaryStagePreglueTails.lean": "f6ed2016f3b5eb708500fb4620afd6c1eedc5e5711438903b54fa66652f4e190"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -37503,5 +37783,80 @@
     "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for all eleven modules under JainFirst/Unconditional/EquationPassage; thirty-seven enforced three-axiom guards and two hypothesis-free examples in Audit.lean.",
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/equation-convergence-before.json"
+  },
+  "selectedTranslationVector": {
+    "date": "2026-12-04",
+    "request": "User, 4 Dec 2026: Formalize anything else (to formalized state), update blueprint, commit and push.",
+    "actions": [
+      "mixed-regularity--represented-translation-jet",
+      "mixed-regularity--translation-jet-nonzero",
+      "mixed-regularity--selected-shift-derivative",
+      "mixed-regularity--selected-represented-quotient"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "mixed-regularity--represented-translation-jet is recorded as Formalized: the retained element orbitᵤ of the weighted domain of the retained section is a definition for every strip of every stage s ≠ ∅ of every member, the unique element with the weighted jet of the longitudinal vector in the centre tube frame. mixed-regularity--translation-jet-nonzero is recorded as Formalized: that element is nonzero for nonstationary strips. Their two consumers get a note on the missing packaging; no status of a consumer changes and no arrow changes.",
+    "arrowsAdded": 0,
+    "statusCountsBefore": {
+      "proved": 409,
+      "open": 144,
+      "conditional": 4
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/translation/referee/REPORT.md, tracked copy blueprint/evidence/regularity-actions-translation-referee.md). Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for all modules under JainFirst/Unconditional/SelectedTranslation; forty-three enforced three-axiom guards and hypothesis-free examples in Audit.lean.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/selected-translation-vector-before.json"
+  },
+  "puncturedLevelClauses": {
+    "date": "2026-12-04",
+    "request": "User, 4 Dec 2026: Formalize anything else (to formalized state), update blueprint, commit and push.",
+    "actions": [
+      "ordinary-low-dimensional-compactification",
+      "equation-convergence",
+      "strip-compactness--index-one-sequential-compactness"
+    ],
+    "addedActions": [
+      "equation-convergence--punctured-level-clauses"
+    ],
+    "retiredActions": [],
+    "change": "New action equation-convergence--punctured-level-clauses, recorded as Formalized: the map and smooth clauses of the native convergence at a principal vertex whose node flags carry the excluded points of the window, for any filled unary polygon at the vertex. The statement referee of equation-convergence found that no action owned this conversion; it is now an input of ordinary-low-dimensional-compactification. The sentences of equation-convergence, ordinary-low-dimensional-compactification and strip-compactness--index-one-sequential-compactness that described it as not formalized are replaced.",
+    "arrowsAdded": 3,
+    "statusCountsBefore": {
+      "proved": 411,
+      "open": 142,
+      "conditional": 4
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/punctured/referee/REPORT.md, tracked copy blueprint/evidence/regularity-actions-punctured-referee.md). Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for all modules under JainFirst/Unconditional/PuncturedLevels; twenty-nine enforced three-axiom guards and seven hypothesis-free examples in Audit.lean.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/punctured-level-clauses-before.json"
+  },
+  "paperGeometricAttachments": {
+    "date": "2026-12-04",
+    "baseMain": "5f2d89d66db0b235b9a192eb42fb7e266b152f6c",
+    "actions": [
+      "round-minimal-disc-charts--remaining-physical-tubes",
+      "round-minimal-disc-charts--required-graph-regroupings",
+      "cylindrical-test-curves--actual-brane-attachment",
+      "cylindrical-test-curves--whole-cylindrical-chords-finite",
+      "strip-gluing--stage-preglue"
+    ],
+    "statusChanges": {
+      "cylindrical-test-curves--actual-brane-attachment": "open -> proved",
+      "cylindrical-test-curves--whole-cylindrical-chords-finite": "open -> proved",
+      "strip-gluing--stage-preglue": "open -> proved",
+      "round-minimal-disc-charts--remaining-physical-tubes": "open -> proved"
+    },
+    "statusUnchanged": {
+      "round-minimal-disc-charts--required-graph-regroupings": "open"
+    },
+    "addedActions": [],
+    "retiredActions": [],
+    "arrowsAdded": 0,
+    "arrowsRemoved": 0,
+    "previousRecords": "atomic/history/paper-geometric-attachments-before.json",
+    "evidence": "evidence/paper-geometric-attachments.json",
+    "verification": "All 22 new sources passed strict local Lean checks. Exhaustive actual-origin/public/Std3 audits and independent exact-source mathematical reviews passed. Imported dependencies remain at their separately recorded verification boundary; no fresh whole-project strict replay is claimed.",
+    "scope": "Actual noncompact cylindrical branes and complete chord carriers, literal physical preglues for the same family at every stage, and native tubes for all original graph-product Maslov-two evaluation fibres. Broader analytic endpoint, restored-section, native recovery, collars and final finite-count witness remain open."
   }
 }
