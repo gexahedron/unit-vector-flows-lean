@@ -18396,17 +18396,17 @@
       "id": "cross-block-bubbles--nonstationary-residual-level",
       "title": "Cross-block ends force a nonstationary residual level",
       "statement": "The same retained matched chain joining the two distinct original cross-block end fibres contains a nonstationary strip level.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "cylindrical-test-curves--full-incidence"
       ],
       "files": [
-        "JainFirst/Floer/BrokenStrips.lean",
-        "JainFirst/StripCompactnessIndex.lean",
+        "JainFirst/Pairwise/NativeCylindricalMatchedChainNonstationary.lean",
+        "JainFirst/Pairwise/NativeCylindricalMatchedChainNonstationaryAudit.lean",
         "JainFirst/NativeInterface/V2/OrdinaryStripIndex.lean",
         "JainFirst/Pairwise/NativeCylindricalTestConfiguration.lean"
       ],
-      "evidence": "OPEN exact actual matched-chain application of the full-incidence/end-distinction and stationary-endpoint lemmas. This is not a new compactness, class-conservation or end-block complex-identification theorem.",
+      "evidence": "Strict local Lean verification and an exhaustive actual-origin audit prove this exact matched-chain application. The implementation and the separately run audit passed with -j1 -M8192 -DwarningAsError=true; all 12 actual-origin declarations, including 9 private/generated declarations and the 3 exact exported public heads, use only propext, Classical.choice and Quot.sound recursively. Source and qualified dependency lineage are independently checked in evidence/matched-chain-nonstationarity.json. The proof consumes the same supplied nonempty matched chain and its actual exterior crossings; extraction, energy and Fredholm-index claims remain separate.",
       "legacyId": "cross-block-bubbles",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -19252,6 +19252,33 @@
         }
       },
       "localArtifactBoundary": "Recorded Linux producer-selected strict scope is accepted with explicit historical/runtime limits. No Linux artifact is adopted; local Darwin replay remains pending. Own uncompiled recovery/fixed-index/realized-gluing drafts receive no proof credit."
+    },
+    "matchedChainNonstationarity": {
+      "current": true,
+      "source": "Locally verified frozen implementation and separate actual-origin audit; same supplied matched native chain.",
+      "evidence": "evidence/matched-chain-nonstationarity.json",
+      "records": [
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalMatchedChainNonstationary.lean",
+          "sourceSha256": "3f207769a3d2baf4fb0715267092524944a560dd8787d4a99896228813640ac8",
+          "role": "Actual matched-chain nonstationarity theorem",
+          "activeSupport": [
+            "cross-block-bubbles--nonstationary-residual-level"
+          ],
+          "disposition": "active-support",
+          "current": true
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalMatchedChainNonstationaryAudit.lean",
+          "sourceSha256": "b804d1bf87f03f9e7fe36384fe22af9dc5bc86891315ca40ebf9fbd04c2f2152",
+          "role": "Executed actual-origin recursive Std3 and exact exported-public-head audit",
+          "activeSupport": [
+            "cross-block-bubbles--nonstationary-residual-level"
+          ],
+          "disposition": "active-support",
+          "current": true
+        }
+      ]
     }
   }
 }
