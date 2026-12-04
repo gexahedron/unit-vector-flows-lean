@@ -890,25 +890,6 @@
       "paperLabel": "Analytic foundations"
     },
     {
-      "id": "common-weight",
-      "title": "Choose the selected common weight",
-      "statement": "The same selected graph-pair family admits one positive admissible weight below all its actual chord thresholds.",
-      "status": "proved",
-      "needs": [
-        "pairs",
-        "finite-generators"
-      ],
-      "files": [
-        "JainFirst/Floer/V4/PairExistence/RoundGraphHeightDecayAcceptance.lean"
-      ],
-      "assumptions": "Use the same selected height family as pairs and finite-generators, not an independently selected roundGraphPairData family.",
-      "evidence": "exists_roundGraphHeightPairData_chordDecayAcceptance, common δ/gap/AdmissibleWeight conclusion.",
-      "legacyId": "common-weight",
-      "group": "Domains and selected data",
-      "paper": "foundations",
-      "paperLabel": "Analytic foundations"
-    },
-    {
       "id": "unary-ends",
       "title": "Construct separated unary strip ends",
       "statement": "Every two-punctured domain has the specified separated strip-like end germs.",
@@ -3731,18 +3712,28 @@
     {
       "id": "mixed-regularity--selected-weight",
       "title": "Choose the selected-stage analysis weight",
-      "statement": "Choose one positive weight δ admissible for every full original chord pair of the same selected ordinary-stage family P.",
-      "status": "open",
+      "statement": "For axes a generic for all stages there is a cap ε(a) > 0, chosen from a (and the graph data) alone, such that every δ ∈ (0, ε(a)) is admissible for every chord pair of every stage s ≠ ∅ of every member of 𝒫(a, F, aL), for every local packet (F, aL): at each actual chord δ lies below a realized end spectral gap of its end operator (framed by the actual flow and branes); the constant round end model is invertible at every weight |δ′| ≤ δ; there is a rate bound γ > δ and, at each end, one chart centred at the chord, chosen before the strip, in which every actual strip with that end decays in C¹ at every rate below γ; and every actual strip between two such chords has a realized weighted section at δ with Fredholm derivative of the round-model index. (The full stage with disjoint final supports has no chords.) The retained δ is the weight obtained by applying the local selector of varying-vertex-data with cap ε(a), with its packet (F, aL) and all its conclusions at that δ. Nothing is claimed for the product chords of the base stage P(∅).",
+      "status": "proved",
       "needs": [
         "ordinary-stage-data",
         "ordinary-stage-data--chord-finiteness",
-        "common-weight"
+        "mixed-index--fredholm-derivative",
+        "decay",
+        "varying-vertex-data"
       ],
       "files": [
-        "JainFirst/Pairwise/MixedStageCompatibleCoreFredholm.lean"
+        "JainFirst/Unconditional/SelectedWeight/Interfaces.lean",
+        "JainFirst/Unconditional/SelectedWeight/EndDecay.lean",
+        "JainFirst/Unconditional/SelectedWeight/Spectral.lean",
+        "JainFirst/Unconditional/SelectedWeight/Main.lean",
+        "JainFirst/Unconditional/SelectedWeight/ConsumerFit.lean",
+        "JainFirst/Unconditional/SelectedWeight/Audit.lean",
+        "JainFirst/Pairwise/MixedStageCompatibleCoreFredholm.lean",
+        "JainFirst/Pairwise/MixedStageCompatibleCoreEnds.lean",
+        "JainFirst/Pairwise/MixedStageEndWeights.lean"
       ],
-      "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip.",
-      "evidence": "Open same-P attachment. The compatible-core theorem supplies a uniform interval under its exact same-height, all-stage nondegeneracy and round-end hypotheses; establish these for P or prove the required interval directly. The existing common-weight node is a restricted supporting construction, not a second choice for P.",
+      "assumptions": "Use the class 𝒫(a, F, aL) of ordinary-stage-data: every height stage has the literal Hamiltonian of mixedStageRoundData a and the round structure on open neighbourhoods of all chord graphs; the interior structure is arbitrary, so the statement holds for the member selected later. The cap precedes the local packet, the member, the stage, the chord and the strip. The base stage P(∅) (vertex product of F.data aL) is analysed per factor at the local packet's accepted weight; its product nondegeneracy and product end gap are not proved here and are not used by the consumers of this action. The selector is to be invoked once, at the cap ε(a); the same packet (F, aL) indexes the class and is the local datum of the vertex model.",
+      "evidence": "heightWeightCap_exists (SelectedWeight/Main.lean): ε(a) is the minimum of the compatible-core Fredholm interval (exists_mixedStageCompatibleCore_uniform_fredholm_spatialSectionCharts), the end-model interval (exists_mixedStageCompatibleCore_uniform_endModels), the reference spectral bound (exists_reference_spectralCap, from mixedStage_uniform_spectralWeight_of_nondegenerate) and a member-uniform C¹ rate bound, all from the reference datum of the axes. endSpectralRealization_of_roundEnds (Spectral.lean) transfers the reference realization to every member; exists_mixedStageCompatibleCore_memberUniform_C1 (EndDecay.lean, on exists_common_tailC1_chart_atTop/atBot) gives the C¹ bound before the member. Full stage: finalStageChordless. Order of choices: selectedWeightOrder accepts any statement of the selector's shape at the cap and retains its conclusion at the same δ, F, aL; the instantiation with exists_trineKleinHilbertHeight_accepted_whole_sourceGluing is a one-line application checked by binder shape, not compiled. Assembly: selectedWeight. Compiled consumer fits (ConsumerFit.lean): stageWeight_fredholmAt, stageWeight_endDecay. BaseStageNativeAdmissible (Interfaces.lean) states the unproved base-stage product admissibility; it is not part of this action. Strict local Lean builds with receipts; fourteen enforced three-axiom audits (Audit.lean); independent statement referee with its own compiled check: blueprint/evidence/weight-actions-selected-referee.md.",
       "legacyId": "mixed-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -3755,7 +3746,7 @@
     {
       "id": "mixed-regularity--selected-physical-section",
       "title": "Realize each selected-stage physical section",
-      "statement": "For every actual native strip u of P, construct its completed physical section Cᵤ at the retained weight δ on the full original moving-trace domain.",
+      "statement": "For every actual native strip u of every height stage of P (every stage s ≠ ∅; the full stage with disjoint final supports has no strips), construct its completed physical section Cᵤ at the retained weight δ on the full original moving-trace domain.",
       "status": "open",
       "needs": [
         "ordinary-stage-data",
@@ -3767,7 +3758,7 @@
         "JainFirst/NativeInterface/V2/Analysis.lean"
       ],
       "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip. Retain Cᵤ and exactly its frame Fᵤ, tube Tᵤ and moving trace planes from selected-physical-section.",
-      "evidence": "Open attachment to the exact selected P. Retain the actual frame and tube chosen in this construction in Cᵤ. Its map is the original nonlinear residual and its centre is the original u; a compatible-core source theorem under additional height/background hypotheses does not establish this application.",
+      "evidence": "Open attachment to the exact selected P. Retain the actual frame and tube chosen in this construction in Cᵤ. Its map is the original nonlinear residual and its centre is the original u; a compatible-core source theorem under additional height/background hypotheses does not establish this application. Update, 4 Dec: the retained weight is supplied by mixed-regularity--selected-weight for the stages s ≠ ∅ only, and mixed-index--physical-section needs the literal height Hamiltonian, which the base stage P(∅) does not have; the statement is therefore for the stages s ≠ ∅. For those stages stageWeight_fredholmAt (JainFirst/Unconditional/SelectedWeight/ConsumerFit.lean) already gives a realized weighted section with Fredholm derivative for every strip of every member; identifying it with the retained Cᵤ, frame and tube remains this action.",
       "legacyId": "mixed-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -3805,7 +3796,7 @@
     {
       "id": "mixed-regularity--selected-end-jets",
       "title": "Control the selected full chord-end jets",
-      "statement": "Every actual native strip of P has all-order exponential jets toward its original parametrized end chords at a rate greater than the retained δ, common to each entire fixed-ended stratum.",
+      "statement": "Every actual native strip of every height stage of P (every stage s ≠ ∅) has all-order exponential jets toward its original parametrized end chords at a rate greater than the retained δ, common to each entire fixed-ended stratum.",
       "status": "open",
       "needs": [
         "ordinary-stage-data",
@@ -3817,7 +3808,7 @@
         "JainFirst/Floer/V4/PairExistence/ChordNativeDecayTransport.lean"
       ],
       "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip.",
-      "evidence": "Open same-P full-end attachment. Prove the required end hypotheses for P; the generic autonomous-tail theorem is only a supporting tool. Constants may depend on the strip and derivative order; the rate for a fixed datum and chord pair is common before varying the strip. A trine-only end estimate or a supplied zero-H readout is not this conclusion.",
+      "evidence": "Open same-P full-end attachment. Prove the required end hypotheses for P; the generic autonomous-tail theorem is only a supporting tool. Constants may depend on the strip and derivative order; the rate for a fixed datum and chord pair is common before varying the strip. A trine-only end estimate or a supplied zero-H readout is not this conclusion. Update, 4 Dec: the retained weight and the nondegenerate round ends are available for the stages s ≠ ∅ only; product nondegeneracy at the base stage P(∅) is not proved, so the statement is for the stages s ≠ ∅. For those stages stageWeight_endDecay (JainFirst/Unconditional/SelectedWeight/ConsumerFit.lean) gives, for every member, one rate above δ and both end charts with C¹ decay of every strip between a chord pair, the input of the all-order autonomous-tail theorem.",
       "legacyId": "mixed-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -11505,7 +11496,7 @@
         "JainFirst/Pairwise/HamiltonianImageContinuationTrineNativeSection.lean"
       ],
       "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Construct the gaps/nondegeneracy for the full actual endpoint operators. Choose the weight before the solution charts, retaining it over all supported perturbations and required neck lengths because their actual endpoints are fixed. Compact-end reference gaps apply only after an exact operator identification; no common-height substitution is allowed.",
-      "evidence": "Open actual-end spectral attachment. The trine section theorem takes δ≥0 as input and does not prove a spectral interval or identify arbitrary graph/cylindrical endpoint operators.",
+      "evidence": "Open actual-end spectral attachment. The trine section theorem takes δ≥0 as input and does not prove a spectral interval or identify arbitrary graph/cylindrical endpoint operators. Note, 4 Dec: where a required endpoint datum is the base stage P(∅) of a member of the class of ordinary-stage-data (the vertex product of the local datum, an endpoint of the edge comparison at s = ∅), nondegeneracy of its product chords and a realized product end gap above the weight are part of this action. mixed-regularity--selected-weight supplies admissibility at the stages s ≠ ∅ only; the unproved statement is BaseStageNativeAdmissible (JainFirst/Unconditional/SelectedWeight/Interfaces.lean) together with product nondegeneracy. The elementary product coercivity bound in the sup norm gives only the minimal local gap divided by √|V|, so a sharper product lemma is needed.",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",

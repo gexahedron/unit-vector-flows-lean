@@ -11,11 +11,11 @@
   "verificationBoundary": "Source declarations, material hypotheses, inputs/consumers, selected witnesses and proof relevance reviewed. Recorded compiler evidence was not replaced by a fresh whole-project build. Imported compact-window jets retain their aggregate-only verification provenance.",
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
-  "activeNodeCount": 558,
+  "activeNodeCount": 557,
   "activeEdgeCount": 1177,
   "statusCounts": {
     "proved": 400,
-    "open": 154,
+    "open": 153,
     "conditional": 4
   },
   "partitionVerdicts": {
@@ -389,7 +389,8 @@
     "semilinear-vertex-cancellation--maximum-gauge",
     "semilinear-vertex-cancellation--minimum-gauge",
     "stationary-regularity",
-    "transverse-test-image--global-carrier-finiteness"
+    "transverse-test-image--global-carrier-finiteness",
+    "common-weight"
   ],
   "preservedSnapshot": "atomic/history/complete-source-audit-before/snapshot.json",
   "originalAudit": {
@@ -25280,21 +25281,6 @@
         }
       ]
     },
-    "common-weight": {
-      "nodeSha256": "31ebb3b80fec92b018e79fa4c132878618ece5cb7b3c327eaefd874b9eca0fc4",
-      "reviewBasis": [
-        "foundations"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Floer/V4/PairExistence/RoundGraphHeightDecayAcceptance.lean",
-          "actualDeclaration": "exists_roundGraphHeightPairData_chordDecayAcceptance",
-          "line": 45,
-          "materialHypotheses": "Finite G, cubic phi, exact roundGraphHeightPairData; finite actual native chord types.",
-          "conclusion": "Exists one positive delta, all chord gap witnesses and AdmissibleWeight/EndSpectralRealization/decay for the fixed family."
-        }
-      ]
-    },
     "unary-ends": {
       "nodeSha256": "51a7ec2fa0ebd69cf7abda746d6fcad1b4237f6983e5e064982bb66fa108933e",
       "reviewBasis": [
@@ -28054,24 +28040,145 @@
       ]
     },
     "mixed-regularity--selected-weight": {
-      "nodeSha256": "e2c90f7d0def32d82d470336daed8976b04d2df8c169e85fae16ffc790c0a835",
+      "nodeSha256": "4373f132bb901cf1a5016cc8094c4d82dc54c3492a113cc8351e480fad21e95d",
       "reviewBasis": [
-        "ordinary_a"
+        "ordinary_a",
+        "selectedStageWeight"
       ],
       "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/SelectedWeight/Interfaces.lean",
+          "declaration": "HeightWeightCap",
+          "line": 125,
+          "materialHypotheses": "ε precedes δ, the local packet, the member, the stage, the chord pair and the strip.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedWeight/Main.lean",
+          "declaration": "heightWeightCap_exists",
+          "line": 62,
+          "materialHypotheses": "GenericHeightAxes G φ a only.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedWeight/Main.lean",
+          "declaration": "finalStageChordless",
+          "line": 97,
+          "materialHypotheses": "None (class field final_zero; FinalDisjoint in the statement).",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedWeight/Main.lean",
+          "declaration": "stageWeight_of_cap",
+          "line": 101,
+          "materialHypotheses": "HeightWeightCap a ε and 0 < δ < ε.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedWeight/Main.lean",
+          "declaration": "selectedWeightOrder",
+          "line": 108,
+          "materialHypotheses": "None; the internal premise is the shape of the local selector (for every cap β a weight δ ∈ (0, β)).",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedWeight/Main.lean",
+          "declaration": "selectedWeight",
+          "line": 118,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedWeight/EndDecay.lean",
+          "declaration": "exists_sameFlow_commonInputTailC1",
+          "line": 65,
+          "materialHypotheses": "Compatible J and a reference nondegenerate pair; per datum: the same chord flow, the same start point, the tail Cauchy–Riemann equation.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedWeight/EndDecay.lean",
+          "declaration": "exists_sameFlow_commonOutputTailC1",
+          "line": 109,
+          "materialHypotheses": "As for the input end.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedWeight/EndDecay.lean",
+          "declaration": "exists_mixedStageCompatibleCore_memberUniform_C1",
+          "line": 187,
+          "materialHypotheses": "Reference nondegeneracy and finiteness at all stages; per datum: the same Hamiltonian and round ends at all stages.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedWeight/Spectral.lean",
+          "declaration": "endSpectralRealization_of_roundEnds",
+          "line": 43,
+          "materialHypotheses": "The same Hamiltonian, round ends at the stage, the same chord path.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedWeight/Spectral.lean",
+          "declaration": "exists_reference_spectralCap",
+          "line": 72,
+          "materialHypotheses": "GenericHeightAxes G φ a.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedWeight/ConsumerFit.lean",
+          "declaration": "stageWeight_fredholmAt",
+          "line": 57,
+          "materialHypotheses": "A member, its StageWeight δ, a height stage, a strip.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedWeight/ConsumerFit.lean",
+          "declaration": "stageWeight_endDecay",
+          "line": 83,
+          "materialHypotheses": "A member, its StageWeight δ, a height stage, a chord pair.",
+          "role": "proof"
+        },
         {
           "path": "JainFirst/Pairwise/MixedStageCompatibleCoreFredholm.lean",
           "declaration": "exists_mixedStageCompatibleCore_uniform_fredholm_spatialSectionCharts",
           "line": 102,
-          "materialHypotheses": "Supplies before-A uniform interval ONLY under same-height reference, all-stage nondegenerate finite chords and round ends; same selected arbitrary P attachment remains expressly Open.",
+          "materialHypotheses": "Reference nondegeneracy and finiteness; datum: the same Hamiltonian, round ends at all stages; 0 < δ < ε.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Pairwise/MixedStageCompatibleCoreEnds.lean",
+          "declaration": "exists_mixedStageCompatibleCore_uniform_endModels",
+          "line": 109,
+          "materialHypotheses": "Reference nondegeneracy and finiteness; datum: the same Hamiltonian.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Pairwise/MixedStageEndWeights.lean",
+          "declaration": "mixedStage_uniform_spectralWeight_of_nondegenerate",
+          "line": 92,
+          "materialHypotheses": "Nondegeneracy and finiteness of the supplied datum (here the reference datum of the axes).",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Floer/V4/PairExistence/StripAutonomousTailC1.lean",
+          "declaration": "exists_common_tailC1_chart_atTop",
+          "line": 157,
+          "materialHypotheses": "Symplectic form, compatible J, Lagrangian embeddings, transverse corner.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Pairwise/TrineKleinHilbertHeightSourceGluing.lean",
+          "declaration": "exists_trineKleinHilbertHeight_accepted_whole_sourceGluing",
+          "line": 45,
+          "materialHypotheses": "0 < ε < π and a positive cap β; used by binder shape only, not compiled in this lane.",
           "role": "proof"
         }
       ]
     },
     "mixed-regularity--selected-physical-section": {
-      "nodeSha256": "67431ba5a713865203dc2746ac1031303d1cf64a3e489a5afee7dd4b433053e0",
+      "nodeSha256": "486e813c0ae8382c2da62f8ff696f0276d6eddfa4b1581f11a2016c2887bde3a",
       "reviewBasis": [
-        "ordinary_a"
+        "ordinary_a",
+        "selectedStageWeight"
       ],
       "sourceChecks": [
         {
@@ -28099,9 +28206,10 @@
       ]
     },
     "mixed-regularity--selected-end-jets": {
-      "nodeSha256": "d0f26201c4e20ff25b3b311a0f93c7a2e87b04ccfaf6c168a91e4acebd060d76",
+      "nodeSha256": "1fa93ed9c87220dc2394c2605d109b07e4d8287f926a78a161cd20b215d65608",
       "reviewBasis": [
-        "ordinary_a"
+        "ordinary_a",
+        "selectedStageWeight"
       ],
       "sourceChecks": [
         {
@@ -35003,9 +35111,10 @@
       ]
     },
     "continuation-analysis--common-weight": {
-      "nodeSha256": "894b8c22047eeffba75011302eace0b2b325ad9bc2e3b6d2c72b911005446d2b",
+      "nodeSha256": "884f96c0c36242bba0726c1eaa869ea6af562072411db78b71c65428acf7f008",
       "reviewBasis": [
-        "integration-overrides/60-continuation-referee.json"
+        "integration-overrides/60-continuation-referee.json",
+        "selectedStageWeight"
       ],
       "sourceChecks": [
         {
@@ -35993,7 +36102,15 @@
     "JainFirst/Unconditional/EquationData/Main.lean": "8e8ff02b6bf3b29f173efc5f55bf570300af27b31439222b99454b84baf6a451",
     "JainFirst/Unconditional/EquationData/ConsumerFit.lean": "833022614585b067d27807df574641b927cf0ecdb3201cf27fc7b3498096e2ba",
     "JainFirst/Unconditional/Extraction/StripGauge.lean": "9f8c988d074832aca942087cffaa10c7c2fae04744a3a6d5240783fc7fac6f05",
-    "JainFirst/Unconditional/Extraction/StripChainConvergence.lean": "d95979694d635600f9c5ac07a6ed49b98ff38b6baf699ef36af0c945e3eed368"
+    "JainFirst/Unconditional/Extraction/StripChainConvergence.lean": "d95979694d635600f9c5ac07a6ed49b98ff38b6baf699ef36af0c945e3eed368",
+    "JainFirst/Unconditional/SelectedWeight/Interfaces.lean": "022572844963f104698b4b9137837cb7654e5f1180d02ad889ad926c06ee1b8a",
+    "JainFirst/Unconditional/SelectedWeight/EndDecay.lean": "3074f7a05adff135d427b639862146bac29bf597531105b99eb22ccb382e7943",
+    "JainFirst/Unconditional/SelectedWeight/Spectral.lean": "93b7d13c22d3ddf60f815e25b65e1494f10d643e1dbe0e006edd9ee00f177b61",
+    "JainFirst/Unconditional/SelectedWeight/Main.lean": "a4b3505b12c92020829932779c2c6d0488269fd7503d5c397d7d7bef1cb94e24",
+    "JainFirst/Unconditional/SelectedWeight/ConsumerFit.lean": "cb1d9c656b945d586f3140a79d938609c5858f7a19a0212c8a546155c7c25b28",
+    "JainFirst/Unconditional/SelectedWeight/Audit.lean": "64af704fb1770aa2d1902366b125219c190d21501803a9114b7faea4d7772351",
+    "JainFirst/Pairwise/MixedStageCompatibleCoreEnds.lean": "1397d45c156b09cf15312bf763ae3154f6472dda1d62aa0187f6be8d232060aa",
+    "JainFirst/Pairwise/MixedStageEndWeights.lean": "e3278b4bc188afe783511b71c6adcf515ba3bf5be04704c3205cf2c4b8102412"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -36243,5 +36360,30 @@
     "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for all modules under JainFirst/Unconditional/EquationData; nine enforced three-axiom guards and four hypothesis-free examples in Audit.lean.",
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/equation-data-before.json"
+  },
+  "selectedStageWeight": {
+    "date": "2026-12-04",
+    "request": "User, 4 Dec 2026: Formalize anything else (to formalized state), update blueprint, commit and push.",
+    "actions": [
+      "mixed-regularity--selected-weight",
+      "mixed-regularity--selected-physical-section",
+      "mixed-regularity--selected-end-jets",
+      "continuation-analysis--common-weight"
+    ],
+    "addedActions": [],
+    "retiredActions": [
+      "common-weight"
+    ],
+    "change": "mixed-regularity--selected-weight is reworded to the uniform weight cap for all stages s ≠ ∅ of every member of the class of stage families and recorded as Formalized; its inputs become the actions its proof uses (mixed-index--fredholm-derivative, decay, varying-vertex-data added; common-weight removed). Its consumers mixed-regularity--selected-physical-section and mixed-regularity--selected-end-jets are reworded to the stages s ≠ ∅ and stay Open. continuation-analysis--common-weight records that the base stage P(∅) as an endpoint datum is part of it. common-weight, used by no remaining action, is preserved outside the active graph.",
+    "arrowsAdded": 0,
+    "statusCountsBefore": {
+      "proved": 400,
+      "open": 154,
+      "conditional": 4
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/selected/referee/REPORT.md, tracked copy blueprint/evidence/weight-actions-selected-referee.md). Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for all modules under JainFirst/Unconditional/SelectedWeight; fourteen enforced three-axiom audits in Audit.lean. The instantiation of the order of choices with the local selector is checked by binder shape (referee), not compiled.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/selected-weight-before.json"
   }
 }
