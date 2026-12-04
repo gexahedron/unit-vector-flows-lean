@@ -3632,8 +3632,8 @@
     },
     {
       "id": "mixed-regularity",
-      "title": "Make the selected stage derivative onto",
-      "statement": "Every relevant all-index ordinary strip for the single selected stage family P has surjective actual state derivative.",
+      "title": "Select a member with onto stage derivatives",
+      "statement": "There is a member P of the class of coherent stage families of ordinary-stage-data such that every relevant all-index ordinary strip of P has surjective actual state derivative.",
       "status": "open",
       "needs": [
         "ordinary-stage-data",
@@ -3645,8 +3645,8 @@
         "JainFirst/NativeInterface/V2/Analysis.lean",
         "JainFirst/Pairwise/GraphEndpoint.lean"
       ],
-      "assumptions": "The same P from ordinary-stage-data, with its fixed time-boundary values and actual end conditions.",
-      "evidence": "Open application of all-index regular selection to the same coherent family P and its retained physical sections. The exact family/admissibility and same-section identifications remain to be constructed. Restricted fixed-zero-H finite-joint results are preserved outside this chosen route.",
+      "assumptions": "This action selects the member P used by all count fields, so it must include every genericity requirement on P. Its inputs are to be read for every member of the class, because they are used before the member is chosen. The member has to be produced inside the class, keeping the Hamiltonians, the fixed time-boundary values and the round chord ends (OrdinaryStageFamily.changeInterior); nonstationary strips must be shown to leave the round neighbourhoods of the chord graphs. The empty stage is fixed in the class, so its regularity has to come from the selected local datum.",
+      "evidence": "Open application of all-index regular selection to the same coherent family P and its retained physical sections. The exact family/admissibility and same-section identifications remain to be constructed. Restricted fixed-zero-H finite-joint results are preserved outside this chosen route. UPDATE 4 Dec: the class of ordinary-stage-data and its member-independent properties are formalized in JainFirst/Unconditional/OrdinaryStage; no member is selected there and no regularity is proved.",
       "legacyId": "mixed-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -4169,19 +4169,22 @@
     },
     {
       "id": "ordinary-stage-data",
-      "title": "Choose one common ordinary-stage family",
-      "statement": "Choose one coherent family P of actual ordinary-stage data for all stage counts.",
-      "status": "open",
+      "title": "Construct the class of coherent ordinary-stage families",
+      "statement": "There is one height axis family a, nondegenerate against every stage brane, such that for every local vertex datum (F, aL) with 0 < ε < π the class 𝒫(a, F, aL) of coherent stage families is nonempty. A member P assigns Floer data to every stage s: P(∅) is the vertex product of F.data aL; P(E) has zero Hamiltonian if the two final supports are disjoint; every other stage has the height Hamiltonian of a; for s ≠ ∅ the structure is the round J₀ at t = 0 and t = 1; at the height stages it is J₀ near the chord graphs of every stage. The interior structure of the height stages is free.",
+      "status": "proved",
       "needs": [
         "pairs",
-        "varying-vertex-data"
+        "varying-vertex-data",
+        "transverse-test-image"
       ],
       "files": [
-        "JainFirst/Pairwise/GraphCountEndpoint.lean",
-        "JainFirst/Pairwise/StageCountsCore.lean"
+        "JainFirst/Pairwise/StageCountsCore.lean",
+        "JainFirst/Unconditional/OrdinaryStage/Interfaces.lean",
+        "JainFirst/Unconditional/OrdinaryStage/Selection.lean",
+        "JainFirst/Unconditional/OrdinaryStage/Main.lean"
       ],
-      "assumptions": "All subsequent stage properties refer to this same P; no independent selectors are identified.",
-      "evidence": "This precise attachment remains unmet; interface or uncompiled source text is not proof.",
+      "assumptions": "Finite graph with an incidence enumeration and at least one edge. This action selects no member. In the proof, P is a member of 𝒫 for the axes a of this action and the local datum selected by varying-vertex-data after a is fixed (its weight cap is computed from a). The member used by all count fields is selected inside 𝒫 by mixed-regularity; properties used before that selection are proved for every member, later properties concern the selected member. The empty stage is fixed completely, so its regularity has to come from the local datum, and the mixed-stage analysis theorems, which need the height Hamiltonian, do not apply to it. pairs contributes only its zero-if-disjoint convention, reproduced at the full stage. Roundness near the chord graphs of all stages is the premise of the existing mixed-stage theorems; the neighbourhoods are existential.",
+      "evidence": "Structure OrdinaryStageFamily (Interfaces.lean). exists_genericHeightAxes_forall_packet_nonempty (Main.lean) from existsGenericHeightAxes, the transverse-test-image selector applied to the vertex brane and all stage branes, and ordinaryStageFamilyNonempty (Selection.lean). The witness of nonemptiness has constant J₀ at the height stages and is not claimed regular; OrdinaryStageFamily.changeInterior is the entry point for the regular selection. No regularity, strip finiteness, weight or end estimate is established here. Strict local Lean builds with receipts and enforced three-axiom audits; independent statement referee: research/agents/ordinary_stage_data/referee/REPORT.md.",
       "legacyId": "ordinary-stage-data",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -4190,55 +4193,70 @@
     {
       "id": "ordinary-stage-data--round-boundary-data",
       "title": "Retain the prescribed round boundary data",
-      "statement": "The same stage family P has the required round time-boundary values on each triangle/torus/antidiagonal product.",
-      "status": "open",
+      "statement": "Every member P of the class of coherent stage families has the round product structure J₀ on the whole ambient at t = 0 and at t = 1, at every stage including the empty one.",
+      "status": "proved",
       "needs": [
-        "ordinary-stage-data"
+        "ordinary-stage-data",
+        "varying-vertex-data--round-time-boundary",
+        "local-factor-presentation--coordinates"
       ],
       "files": [
-        "JainFirst/Pairwise/GraphCountEndpoint.lean"
+        "JainFirst/Unconditional/OrdinaryStage/Interfaces.lean",
+        "JainFirst/Unconditional/OrdinaryStage/RoundBoundary.lean"
       ],
-      "evidence": "This precise attachment remains unmet; interface or uncompiled source text is not proof.",
+      "evidence": "roundBoundaryData (RoundBoundary.lean). The empty stage is baseRoundBoundary, from TrineKleinHilbertHeightFamily.roundBoundary, vertexProductStripData_structure and the coordinatewise identification of the block product of round structures with potentialProductStructure (Dart E). Strict local Lean builds with receipts and enforced three-axiom audits; independent statement referee: research/agents/ordinary_stage_data/referee/REPORT.md.",
       "legacyId": "ordinary-stage-data",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
-      "paperLabel": "§3"
+      "paperLabel": "§3",
+      "assumptions": "For a nonempty stage this is a defining condition of the class, the manuscript's requirement on the boundary structures. At the empty stage it is derived from the round time-boundary values of the local datum through the vertex product."
     },
     {
       "id": "ordinary-stage-data--transported-boundary-data",
       "title": "Transport the prescribed image boundary data",
-      "statement": "The same family P retains the actual Hamiltonian transports of those round boundary structures on image branes.",
-      "status": "open",
+      "statement": "For every member P of the class and every stage s, the final-time frame of P(s), which has zero Hamiltonian, the lower brane moved to its time-one image and the upper brane fixed, has the pushed-round structure φ₁_*J₀ at t = 0 and the round J₀ at t = 1.",
+      "status": "proved",
       "needs": [
         "ordinary-stage-data",
-        "ordinary-stage-data--round-boundary-data"
+        "ordinary-stage-data--round-boundary-data",
+        "transverse-test-image--zero-h-final-frame",
+        "round-minimal-disc-charts--pushed-round-structure"
       ],
       "files": [
-        "JainFirst/Pairwise/GraphCountEndpoint.lean"
+        "JainFirst/Unconditional/OrdinaryStage/Interfaces.lean",
+        "JainFirst/Unconditional/OrdinaryStage/Transport.lean",
+        "JainFirst/Unconditional/OrdinaryStage/Main.lean"
       ],
-      "evidence": "This precise attachment remains unmet; interface or uncompiled source text is not proof.",
+      "evidence": "transportedBoundaryData (Main.lean) from transportedBoundaryData_of_round (Transport.lean) and roundBoundaryData. The same transport in the initial-time frame, initialFrameTransportedBoundaryData, is proved as well. Strict local Lean builds with receipts and enforced three-axiom audits; independent statement referee: research/agents/ordinary_stage_data/referee/REPORT.md.",
       "legacyId": "ordinary-stage-data",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
-      "paperLabel": "§3"
+      "paperLabel": "§3",
+      "assumptions": "φ₁ is the time-one map of the Hamiltonian of P(s). The statement is a formal consequence of the round boundary values and of the definitions of the frame and of the pushed-round structure. Nothing is asserted about disc classes, disc characters or regularity on the image brane."
     },
     {
       "id": "ordinary-stage-data--chord-finiteness",
-      "title": "Make the selected stage chords finite",
-      "statement": "Every complete actual chord carrier of that same selected stage family P is finite.",
-      "status": "open",
+      "title": "Prove every member's stage chords finite",
+      "statement": "For every member P of the class and every stage s, the complete chord carrier of P(s) between the vertex brane and the stage brane, which is the generator type of the stage counts, is finite.",
+      "status": "proved",
       "needs": [
         "ordinary-stage-data",
-        "finite-generators"
+        "finite-generators",
+        "height-chords",
+        "split-chords--finite",
+        "intersection"
       ],
       "files": [
-        "JainFirst/Pairwise/StageCountsCore.lean"
+        "JainFirst/Pairwise/StageCountsCore.lean",
+        "JainFirst/Unconditional/OrdinaryStage/Interfaces.lean",
+        "JainFirst/Unconditional/OrdinaryStage/ChordFiniteness.lean"
       ],
-      "evidence": "This precise attachment remains unmet; interface or uncompiled source text is not proof.",
+      "evidence": "chordFiniteness (ChordFiniteness.lean). Empty stage: finite_nativeBase_chords and the four local chords. Height stages: nondegeneracy of the axes and finite_chords_of_nondegenerate_endpoints, transferred by equality of Hamiltonians. Full stage with disjoint final supports: the carrier is empty. Strict local Lean builds with receipts and enforced three-axiom audits; independent statement referee: research/agents/ordinary_stage_data/referee/REPORT.md.",
       "legacyId": "ordinary-stage-data",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
-      "paperLabel": "§3"
+      "paperLabel": "§3",
+      "assumptions": "This is finiteness for the members' own Hamiltonians. The reference nondegeneracy and finiteness of the common height Hamiltonian at every stage, needed by the mixed-stage analysis theorems, is a property of the axes of the parent action (compatibleCoreReference)."
     },
     {
       "id": "native-isolated-index-one",
@@ -10383,20 +10401,24 @@
     },
     {
       "id": "joint--base-nonempty",
-      "title": "Make the selected base chord carrier nonempty",
-      "statement": "The empty-stage native chord carrier of the coherent stage family P is nonempty.",
-      "status": "open",
+      "title": "Prove every member's base chord carrier nonempty",
+      "statement": "For every member P of 𝒫(a, F, aL), the chord carrier of P(∅) from the vertex constraint to the empty edge stage, which is the generator type of the base stage counts, is nonempty.",
+      "status": "proved",
       "needs": [
         "ordinary-stage-data",
         "split-chords--nonempty",
-        "joint--base-hamiltonian"
+        "joint--base-hamiltonian",
+        "height-chords"
       ],
       "files": [
         "JainFirst/Pairwise/FiniteStageCountEndpoint.lean",
-        "JainFirst/Pairwise/GraphNativeFiniteCount.lean"
+        "JainFirst/Pairwise/GraphNativeFiniteCount.lean",
+        "JainFirst/Pairwise/GraphNativeCount.lean",
+        "JainFirst/Unconditional/OrdinaryStage/Interfaces.lean",
+        "JainFirst/Unconditional/OrdinaryStage/BaseStage.lean"
       ],
-      "assumptions": "P is the same stage family used for all six finite-count fields.",
-      "evidence": "FiniteCountWitness.baseNonempty is the exact endpoint obligation; product chord descriptions alone do not identify an arbitrary selected base datum.",
+      "assumptions": "It uses only that P(∅) is the vertex product of F.data aL, through joint--base-hamiltonian, and 0 < ε < π, which are fields of the class. It does not depend on the interior structure. It holds for the member used by the count fields once mixed-regularity selects that member inside the class.",
+      "evidence": "baseNonempty (BaseStage.lean): nonempty_nativeBase_chords applied with hH := baseHamiltonian and one local chord per vertex, from prescribedHeightChordEquiv (height-chords) through the relabelling nativeLabelChordEquiv. Its type is FiniteCountWitness.baseNonempty for the base stage on P.data ∅. Strict local Lean builds with receipts; three standard axioms (enforced audits); compiled fit against the consumers and statement referee: research/agents/ordinary_stage_data/referee2/Referee2Fit.lean, research/agents/ordinary_stage_data/referee2/REPORT.md.",
       "legacyId": "joint",
       "group": "The graph theorem",
       "paper": "s6",
@@ -10433,18 +10455,20 @@
     },
     {
       "id": "joint--final-hamiltonian",
-      "title": "Impose the final disjoint-pair Hamiltonian condition",
-      "statement": "If the final graph supports are disjoint, the Hamiltonian of P at the full edge stage vanishes everywhere.",
-      "status": "open",
+      "title": "Read off the zero final Hamiltonian",
+      "statement": "For every member P of 𝒫(a, F, aL): if the vertex constraint and the edge constraint of the graph are disjoint, the Hamiltonian of P at the full edge stage vanishes at every (t, x).",
+      "status": "proved",
       "needs": [
         "ordinary-stage-data",
         "pairs--disjoint-convention"
       ],
       "files": [
-        "JainFirst/Pairwise/FiniteStageCountEndpoint.lean"
+        "JainFirst/Pairwise/FiniteStageCountEndpoint.lean",
+        "JainFirst/Unconditional/OrdinaryStage/Interfaces.lean",
+        "JainFirst/Unconditional/OrdinaryStage/Selection.lean"
       ],
-      "assumptions": "P is the same coherent stage family used by all count fields.",
-      "evidence": "FiniteCountWitness.finalHamiltonian; this is a separate selection requirement, not a consequence of merely having regular finite counts.",
+      "assumptions": "This is the defining field final_zero of the class, so it holds by definition; the class is nonempty with it, and the regular selection must stay inside the class. pairs--disjoint-convention is provenance only: its convention is reproduced at the full stage, its theorem is not used. It holds for the member used by the count fields once mixed-regularity selects that member inside the class.",
+      "evidence": "finalHamiltonian (Selection.lean) is the field OrdinaryStageFamily.final_zero (Interfaces.lean). Its type is word for word FiniteCountWitness.finalHamiltonian for stages with datum P.data s. Strict local Lean builds with receipts; three standard axioms (enforced audits); compiled fit against the consumers and statement referee: research/agents/ordinary_stage_data/referee2/Referee2Fit.lean, research/agents/ordinary_stage_data/referee2/REPORT.md.",
       "legacyId": "joint",
       "group": "The graph theorem",
       "paper": "s6",
@@ -10745,9 +10769,9 @@
     },
     {
       "id": "joint--base-hamiltonian",
-      "title": "Factor the selected base Hamiltonian",
-      "statement": "The Hamiltonian of P(∅) equals the actual product Hamiltonian of the same selected local height factors.",
-      "status": "open",
+      "title": "Read off the base Hamiltonian as a vertex sum",
+      "statement": "For every member P of the class 𝒫(a, F, aL) of ordinary-stage-data, at every (t, x) the Hamiltonian of P(∅) equals the sum over the vertices v of the Hamiltonian of the reindexed local datum piData(F.data aL) at the v-block of x under the incidence enumeration, with additive constant 0.",
+      "status": "proved",
       "needs": [
         "ordinary-stage-data",
         "varying-vertex-data",
@@ -10755,10 +10779,13 @@
       ],
       "files": [
         "JainFirst/Pairwise/FiniteStageCountEndpoint.lean",
-        "JainFirst/Pairwise/GraphNativeFiniteCount.lean"
+        "JainFirst/Pairwise/GraphNativeFiniteCount.lean",
+        "JainFirst/Pairwise/GraphVertexProductData.lean",
+        "JainFirst/Unconditional/OrdinaryStage/Interfaces.lean",
+        "JainFirst/Unconditional/OrdinaryStage/BaseStage.lean"
       ],
-      "assumptions": "Use the same incidence enumeration, local factors and empty-stage datum P(∅).",
-      "evidence": "Explicit remaining attachment; no completion is inferred from the supporting abstract or restricted theorems.",
+      "assumptions": "The same incidence enumeration, the one selected local datum F.data aL at every vertex, and P(∅) of the member. True by definition of the class: its field base fixes P(∅) as the literal vertex product. No factorization of an independently chosen datum is proved. It holds for the member used by the count fields once mixed-regularity selects that member inside the class.",
+      "evidence": "baseHamiltonian (BaseStage.lean), statement BaseHamiltonian (Interfaces.lean): the class field OrdinaryStageFamily.base and the definitional readout vertexProductStripData_hamiltonian of the vertex-product construction (GraphVertexProductData.lean). It is exactly the premise hH of nativeBaseCounts with D := fun _ ↦ F.data aL and c := 0. Strict local Lean builds with receipts; three standard axioms (enforced audits); compiled fit against the consumers and statement referee: research/agents/ordinary_stage_data/referee2/Referee2Fit.lean, research/agents/ordinary_stage_data/referee2/REPORT.md.",
       "legacyId": "joint",
       "group": "The graph theorem",
       "paper": "s6",
@@ -10766,9 +10793,9 @@
     },
     {
       "id": "joint--base-complex-structure",
-      "title": "Factor the selected base complex structure",
-      "statement": "The almost complex structure of P(∅) equals the actual block product structure of the same selected local height factors.",
-      "status": "open",
+      "title": "Read off the base complex structure blockwise",
+      "statement": "For every member P of 𝒫(a, F, aL), every (t, x), tangent vector w, vertex v and i ∈ Fin 3, the component of J_{P(∅)}(t, x) w at the dart ⟨v, i⟩ of the incidence enumeration equals the i-th component of J_{piData(F.data aL)}(t, x|_v)(w|_v); that is, P(∅) carries the block product structure of the one selected local datum.",
+      "status": "proved",
       "needs": [
         "ordinary-stage-data",
         "varying-vertex-data",
@@ -10776,10 +10803,13 @@
       ],
       "files": [
         "JainFirst/Pairwise/FiniteStageCountEndpoint.lean",
-        "JainFirst/Pairwise/GraphNativeFiniteCount.lean"
+        "JainFirst/Pairwise/GraphNativeFiniteCount.lean",
+        "JainFirst/Pairwise/GraphVertexProductData.lean",
+        "JainFirst/Unconditional/OrdinaryStage/Interfaces.lean",
+        "JainFirst/Unconditional/OrdinaryStage/BaseStage.lean"
       ],
-      "assumptions": "Use the same incidence enumeration, local factors and empty-stage datum P(∅).",
-      "evidence": "Explicit remaining attachment; no completion is inferred from the supporting abstract or restricted theorems.",
+      "assumptions": "The same incidence enumeration, the one selected local datum F.data aL at every vertex, and P(∅) of the member. True by definition of the class (field base). The interior structure of P(∅) is fixed by the class, so the regularity of P(∅) has to come from the local datum. It holds for the member used by the count fields once mixed-regularity selects that member inside the class.",
+      "evidence": "baseComplexStructure (BaseStage.lean), statement BaseComplexStructure (Interfaces.lean): the class field base together with vertexProductStripData_structure (GraphVertexProductData.lean). It is exactly the premise hJ of nativeBaseCounts and nativeBaseCounts_matrixOver_zero. Strict local Lean builds with receipts; three standard axioms (enforced audits); compiled fit against the consumers and statement referee: research/agents/ordinary_stage_data/referee2/Referee2Fit.lean, research/agents/ordinary_stage_data/referee2/REPORT.md.",
       "legacyId": "joint",
       "group": "The graph theorem",
       "paper": "s6",

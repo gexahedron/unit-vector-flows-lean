@@ -1,0 +1,190 @@
+{
+  "sourceCommit": "6dfc393f66ae7ee6312dd1a7433c216012654c92",
+  "request": "User, 4 Dec 2026: do what's best according to my goal: i want a full formalization of jain's conjecture, blueprint must correspond to it.",
+  "nodes": [
+    {
+      "id": "joint--base-hamiltonian",
+      "title": "Factor the selected base Hamiltonian",
+      "statement": "The Hamiltonian of P(∅) equals the actual product Hamiltonian of the same selected local height factors.",
+      "status": "open",
+      "needs": [
+        "ordinary-stage-data",
+        "varying-vertex-data",
+        "local-factor-presentation--coordinates"
+      ],
+      "files": [
+        "JainFirst/Pairwise/FiniteStageCountEndpoint.lean",
+        "JainFirst/Pairwise/GraphNativeFiniteCount.lean"
+      ],
+      "assumptions": "Use the same incidence enumeration, local factors and empty-stage datum P(∅).",
+      "evidence": "Explicit remaining attachment; no completion is inferred from the supporting abstract or restricted theorems.",
+      "legacyId": "joint",
+      "group": "The graph theorem",
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "joint--base-complex-structure",
+      "title": "Factor the selected base complex structure",
+      "statement": "The almost complex structure of P(∅) equals the actual block product structure of the same selected local height factors.",
+      "status": "open",
+      "needs": [
+        "ordinary-stage-data",
+        "varying-vertex-data",
+        "local-factor-presentation--coordinates"
+      ],
+      "files": [
+        "JainFirst/Pairwise/FiniteStageCountEndpoint.lean",
+        "JainFirst/Pairwise/GraphNativeFiniteCount.lean"
+      ],
+      "assumptions": "Use the same incidence enumeration, local factors and empty-stage datum P(∅).",
+      "evidence": "Explicit remaining attachment; no completion is inferred from the supporting abstract or restricted theorems.",
+      "legacyId": "joint",
+      "group": "The graph theorem",
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "joint--final-hamiltonian",
+      "title": "Impose the final disjoint-pair Hamiltonian condition",
+      "statement": "If the final graph supports are disjoint, the Hamiltonian of P at the full edge stage vanishes everywhere.",
+      "status": "open",
+      "needs": [
+        "ordinary-stage-data",
+        "pairs--disjoint-convention"
+      ],
+      "files": [
+        "JainFirst/Pairwise/FiniteStageCountEndpoint.lean"
+      ],
+      "assumptions": "P is the same coherent stage family used by all count fields.",
+      "evidence": "FiniteCountWitness.finalHamiltonian; this is a separate selection requirement, not a consequence of merely having regular finite counts.",
+      "legacyId": "joint",
+      "group": "The graph theorem",
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "joint--base-nonempty",
+      "title": "Make the selected base chord carrier nonempty",
+      "statement": "The empty-stage native chord carrier of the coherent stage family P is nonempty.",
+      "status": "open",
+      "needs": [
+        "ordinary-stage-data",
+        "split-chords--nonempty",
+        "joint--base-hamiltonian"
+      ],
+      "files": [
+        "JainFirst/Pairwise/FiniteStageCountEndpoint.lean",
+        "JainFirst/Pairwise/GraphNativeFiniteCount.lean"
+      ],
+      "assumptions": "P is the same stage family used for all six finite-count fields.",
+      "evidence": "FiniteCountWitness.baseNonempty is the exact endpoint obligation; product chord descriptions alone do not identify an arbitrary selected base datum.",
+      "legacyId": "joint",
+      "group": "The graph theorem",
+      "paper": "s6",
+      "paperLabel": "§6"
+    }
+  ],
+  "references": {
+    "joint--base-hamiltonian": {
+      "references": [
+        "r-base",
+        "r-final",
+        "r-end"
+      ],
+      "context": "§6 · Construct the six fields for the generic finite count witness",
+      "note": "Proved for every member of the class: the base datum is the vertex product by definition of the class, with additive constant 0."
+    },
+    "joint--base-complex-structure": {
+      "references": [
+        "r-base",
+        "r-final",
+        "r-end"
+      ],
+      "context": "§6 · Construct the six fields for the generic finite count witness",
+      "note": "Proved for every member of the class, dart by dart: the base datum carries the block product structure of the local datum by definition of the class."
+    },
+    "joint--final-hamiltonian": {
+      "references": [
+        "r-base",
+        "r-final",
+        "r-end"
+      ],
+      "context": "§6 · Construct the six fields for the generic finite count witness",
+      "note": "Proved for every member of the class; it is a defining condition of the class."
+    },
+    "joint--base-nonempty": {
+      "references": [
+        "r-base",
+        "r-final",
+        "r-end"
+      ],
+      "context": "§6 · Construct the six fields for the generic finite count witness",
+      "note": "Proved for every member of the class from the product description of the base chords and the four local height chords."
+    }
+  },
+  "reviewRecords": {
+    "joint--base-hamiltonian": {
+      "nodeSha256": "89bcea64617df6d68dcb0ee2e8770e1925303d9c03a56d69030654f4ecccc075",
+      "reviewBasis": [
+        "vertex_endpoint"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/GraphNativeFiniteCount.lean",
+          "declaration": "nativeBaseCounts_matrixOver_zero hH",
+          "line": 33,
+          "materialHypotheses": "Same selected global P(empty), SAME local height factors D(v), incidence enumeration φ. hH is product sum up to constant c; hJ is literal block product derivative equality. Open tasks ask the stronger literal Hamiltonian equality (c=0) and exact J attachment."
+        }
+      ]
+    },
+    "joint--base-complex-structure": {
+      "nodeSha256": "c74d4ff810f4b8dee40e87fd1d15d428a1bdbeda2984435dcc0e283efce1296c",
+      "reviewBasis": [
+        "vertex_endpoint"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/GraphNativeFiniteCount.lean",
+          "declaration": "nativeBaseCounts_matrixOver_zero hJ",
+          "line": 35,
+          "materialHypotheses": "Same selected global P(empty), SAME local height factors D(v), incidence enumeration φ. hH is product sum up to constant c; hJ is literal block product derivative equality. Open tasks ask the stronger literal Hamiltonian equality (c=0) and exact J attachment."
+        }
+      ]
+    },
+    "joint--final-hamiltonian": {
+      "nodeSha256": "35e20fd782715ccbc1e95c96048a8933522e685e3d6dd8c906b79ec2d0aba74b",
+      "reviewBasis": [
+        "vertex_endpoint"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/FiniteStageCountEndpoint.lean",
+          "declaration": "FiniteCountWitness.finalHamiltonian",
+          "line": 59,
+          "materialHypotheses": "Exact endpoint field in one supplied W; actual stage(s), full native carriers and SAME Field 𝕜 with fixed f throughout. Its construction remains open."
+        }
+      ]
+    },
+    "joint--base-nonempty": {
+      "nodeSha256": "b1962158efdcbc934e0654e9aa338802a5946fa6bafb87d7b7da2d126bce415a",
+      "reviewBasis": [
+        "vertex_endpoint"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/FiniteStageCountEndpoint.lean",
+          "declaration": "FiniteCountWitness.baseNonempty",
+          "line": 54,
+          "materialHypotheses": "Exact endpoint field in one supplied W; actual stage(s), full native carriers and SAME Field 𝕜 with fixed f throughout. Its construction remains open."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphNativeCount.lean",
+          "declaration": "nonempty_nativeBase_chords",
+          "line": 54,
+          "materialHypotheses": "Supports desired field once same P(empty) satisfies exact split hH and local carriers nonempty; no hJ requirement."
+        }
+      ]
+    }
+  }
+}

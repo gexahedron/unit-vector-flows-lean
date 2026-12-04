@@ -12,10 +12,10 @@
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
   "activeNodeCount": 557,
-  "activeEdgeCount": 1165,
+  "activeEdgeCount": 1174,
   "statusCounts": {
-    "proved": 390,
-    "open": 163,
+    "proved": 398,
+    "open": 155,
     "conditional": 4
   },
   "partitionVerdicts": {
@@ -27948,9 +27948,10 @@
       ]
     },
     "mixed-regularity": {
-      "nodeSha256": "2ead8d124c07f51fcd4c8cff2874a0e62f34bf59f512506c80102601292f4cad",
+      "nodeSha256": "08f94c868f0de9bd1becb73dc520bbc155caabeebf97c4f30e11bdf88d14ffc6",
       "reviewBasis": [
-        "ordinary_a"
+        "ordinary_a",
+        "ordinaryStageClass"
       ],
       "sourceChecks": [
         {
@@ -28301,82 +28302,87 @@
       ]
     },
     "ordinary-stage-data": {
-      "nodeSha256": "4c045e5407ab6f4a0ba5d5fd158eec4aa39c76cc9e1e4b431aff5bab11d4d3b0",
+      "nodeSha256": "aed9c6c1c5d8db4ee696637406a6f4d6e9d8d368120399084f9aaf85511bca55",
       "reviewBasis": [
-        "ordinary_b"
+        "ordinary_b",
+        "ordinaryStageClass"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/StageCountsCore.lean",
-          "declaration": "StageCounts",
-          "line": 26,
-          "materialHypotheses": "A fixed graph stage s; datum, complete actual chord Fintype, complete isolated-fibre Fintypes and native exponents are separate fields."
+          "path": "JainFirst/Unconditional/OrdinaryStage/Main.lean",
+          "declaration": "exists_genericHeightAxes_forall_packet_nonempty",
+          "line": 51,
+          "materialHypotheses": "Finite V and E, graph G, incidence enumeration φ, Nonempty E; no analytic hypothesis. Conclusion: one a with GenericHeightAxes G φ a and, for every local family F, parameter aL and 0 < ε < π, Nonempty (OrdinaryStageFamily G φ a F aL).",
+          "role": "proof"
         },
         {
-          "path": "JainFirst/Pairwise/GraphCountEndpoint.lean",
-          "declaration": "CountWitness",
-          "line": 25,
-          "materialHypotheses": "One stage family for all square, base, replacement and terminal-Hamiltonian fields; no construction theorem is asserted."
+          "path": "JainFirst/Unconditional/OrdinaryStage/Interfaces.lean",
+          "declaration": "OrdinaryStageFamily",
+          "line": 103,
+          "materialHypotheses": "Fields: data, 0 < ε < π, axes_generic, base (literal vertex product), final_zero, height (literal Hamiltonian equality at height stages), boundary_round (s ≠ ∅, t = 0 or 1), ends_round (every stage's chord graphs, at height stages). No regularity or finiteness field.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/OrdinaryStage/Selection.lean",
+          "declaration": "ordinaryStageWitness",
+          "line": 197,
+          "materialHypotheses": "Explicit member: vertex product at ∅, zero-Hamiltonian round datum at the full stage when the final supports are disjoint, mixedStageRoundData a otherwise; constant J₀, not claimed regular.",
+          "role": "proof"
         }
       ]
     },
     "ordinary-stage-data--round-boundary-data": {
-      "nodeSha256": "16c9d350754c25a175c275187db05225088fe17e80897e418a2c93adeb0a293c",
+      "nodeSha256": "5fffe4b9155d78ba0b353a959403cb348d6375f919bdde9f373b4f65c8288aed",
       "reviewBasis": [
-        "ordinary_b"
+        "ordinary_b",
+        "ordinaryStageClass"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/StageCountsCore.lean",
-          "declaration": "StageCounts",
-          "line": 26,
-          "materialHypotheses": "A fixed graph stage s; datum, complete actual chord Fintype, complete isolated-fibre Fintypes and native exponents are separate fields."
-        },
-        {
-          "path": "JainFirst/Pairwise/GraphCountEndpoint.lean",
-          "declaration": "CountWitness",
-          "line": 25,
-          "materialHypotheses": "One stage family for all square, base, replacement and terminal-Hamiltonian fields; no construction theorem is asserted."
+          "path": "JainFirst/Unconditional/OrdinaryStage/RoundBoundary.lean",
+          "declaration": "roundBoundaryData",
+          "line": 118,
+          "materialHypotheses": "Any member P, any stage s, t = 0 or t = 1, any ambient point. For s ≠ ∅ the field boundary_round; for s = ∅ baseRoundBoundary, derived from TrineKleinHilbertHeightFamily.roundBoundary.",
+          "role": "proof"
         }
       ]
     },
     "ordinary-stage-data--transported-boundary-data": {
-      "nodeSha256": "4dbcefb2e9218317326b1cbb4c2679ec454bc733c9582da8ff349b64b8f7cedc",
+      "nodeSha256": "381e9c4dda10ceedda0f2d9a0735064db9a657feb3b1dc9195fa7830b364c3b6",
       "reviewBasis": [
-        "ordinary_b"
+        "ordinary_b",
+        "ordinaryStageClass"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/StageCountsCore.lean",
-          "declaration": "StageCounts",
-          "line": 26,
-          "materialHypotheses": "A fixed graph stage s; datum, complete actual chord Fintype, complete isolated-fibre Fintypes and native exponents are separate fields."
+          "path": "JainFirst/Unconditional/OrdinaryStage/Main.lean",
+          "declaration": "transportedBoundaryData",
+          "line": 66,
+          "materialHypotheses": "Any member P, any stage, any ambient point; uses roundBoundaryData and the definitions chordFinalFrameData and roundDiscHamiltonianPushACS; no further hypothesis.",
+          "role": "proof"
         },
         {
-          "path": "JainFirst/Pairwise/GraphCountEndpoint.lean",
-          "declaration": "CountWitness",
-          "line": 25,
-          "materialHypotheses": "One stage family for all square, base, replacement and terminal-Hamiltonian fields; no construction theorem is asserted."
+          "path": "JainFirst/Unconditional/OrdinaryStage/Transport.lean",
+          "declaration": "transportedBoundaryData_of_round",
+          "line": 127,
+          "materialHypotheses": "Hypothesis RoundBoundaryData for the same class; conclusion TransportedBoundaryData.",
+          "role": "proof"
         }
       ]
     },
     "ordinary-stage-data--chord-finiteness": {
-      "nodeSha256": "c85b71548cbe5fea55ecf8ee6f8e6956279d75e1d65a16694779f8d382187bb2",
+      "nodeSha256": "c316a3aaae1740480e416d7bbe8d232818a30a1b78c359606416b0fc28241481",
       "reviewBasis": [
-        "ordinary_b"
+        "ordinary_b",
+        "ordinaryStageClass"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/StageCountsCore.lean",
-          "declaration": "StageCounts",
-          "line": 26,
-          "materialHypotheses": "A fixed graph stage s; datum, complete actual chord Fintype, complete isolated-fibre Fintypes and native exponents are separate fields."
-        },
-        {
-          "path": "JainFirst/Pairwise/GraphCountEndpoint.lean",
-          "declaration": "CountWitness",
-          "line": 25,
-          "materialHypotheses": "One stage family for all square, base, replacement and terminal-Hamiltonian fields; no construction theorem is asserted."
+          "path": "JainFirst/Unconditional/OrdinaryStage/ChordFiniteness.lean",
+          "declaration": "chordFiniteness",
+          "line": 100,
+          "materialHypotheses": "Any member P, any stage s; uses the fields base, height, final_zero, axes_generic, local_pos, local_lt_pi; no further hypothesis.",
+          "role": "proof"
         }
       ]
     },
@@ -33892,22 +33898,25 @@
       ]
     },
     "joint--base-nonempty": {
-      "nodeSha256": "b1962158efdcbc934e0654e9aa338802a5946fa6bafb87d7b7da2d126bce415a",
+      "nodeSha256": "4e6101669c54c740e2a29dec393cfaefbe122914b95c8c8f09546ab4c64341ba",
       "reviewBasis": [
-        "vertex_endpoint"
+        "vertex_endpoint",
+        "ordinaryStageClass"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/FiniteStageCountEndpoint.lean",
-          "declaration": "FiniteCountWitness.baseNonempty",
-          "line": 54,
-          "materialHypotheses": "Exact endpoint field in one supplied W; actual stage(s), full native carriers and SAME Field 𝕜 with fixed f throughout. Its construction remains open."
+          "path": "JainFirst/Unconditional/OrdinaryStage/BaseStage.lean",
+          "declaration": "baseNonempty",
+          "line": 67,
+          "materialHypotheses": "Any member P; no further hypothesis. Uses baseHamiltonian as hH, nonempty_nativeBase_chords and localNativeChord_nonempty (prescribedHeightChordEquiv with the class fields 0 < ε < π).",
+          "role": "proof"
         },
         {
           "path": "JainFirst/Pairwise/GraphNativeCount.lean",
           "declaration": "nonempty_nativeBase_chords",
           "line": 54,
-          "materialHypotheses": "Supports desired field once same P(empty) satisfies exact split hH and local carriers nonempty; no hJ requirement."
+          "materialHypotheses": "Exact split hH for the same P(∅) and nonempty local chord carriers; no hJ requirement.",
+          "role": "proof"
         }
       ]
     },
@@ -33932,16 +33941,18 @@
       ]
     },
     "joint--final-hamiltonian": {
-      "nodeSha256": "35e20fd782715ccbc1e95c96048a8933522e685e3d6dd8c906b79ec2d0aba74b",
+      "nodeSha256": "6866aca9d078507aa5866d13f5843e91111348c8f634dc19cdcac1e3fcca0ae4",
       "reviewBasis": [
-        "vertex_endpoint"
+        "vertex_endpoint",
+        "ordinaryStageClass"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/FiniteStageCountEndpoint.lean",
-          "declaration": "FiniteCountWitness.finalHamiltonian",
-          "line": 59,
-          "materialHypotheses": "Exact endpoint field in one supplied W; actual stage(s), full native carriers and SAME Field 𝕜 with fixed f throughout. Its construction remains open."
+          "path": "JainFirst/Unconditional/OrdinaryStage/Selection.lean",
+          "declaration": "finalHamiltonian",
+          "line": 124,
+          "materialHypotheses": "Any member P; hypothesis FinalDisjoint G; conclusion the type of FiniteCountWitness.finalHamiltonian. It is the field final_zero.",
+          "role": "proof"
         }
       ]
     },
@@ -34192,30 +34203,41 @@
       ]
     },
     "joint--base-hamiltonian": {
-      "nodeSha256": "89bcea64617df6d68dcb0ee2e8770e1925303d9c03a56d69030654f4ecccc075",
+      "nodeSha256": "1f3a2fdbd8ed3525dacdbc7cdf95e43977cd56a42217e04b945b4b638a18efa1",
       "reviewBasis": [
-        "vertex_endpoint"
+        "vertex_endpoint",
+        "ordinaryStageClass"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/GraphNativeFiniteCount.lean",
-          "declaration": "nativeBaseCounts_matrixOver_zero hH",
-          "line": 33,
-          "materialHypotheses": "Same selected global P(empty), SAME local height factors D(v), incidence enumeration φ. hH is product sum up to constant c; hJ is literal block product derivative equality. Open tasks ask the stronger literal Hamiltonian equality (c=0) and exact J attachment."
+          "path": "JainFirst/Unconditional/OrdinaryStage/BaseStage.lean",
+          "declaration": "baseHamiltonian",
+          "line": 47,
+          "materialHypotheses": "Any member P, any (t, x); no further hypothesis. Rewrites by the field base and vertexProductStripData_hamiltonian; D := fun _ ↦ F.data aL, c = 0.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphVertexProductData.lean",
+          "declaration": "vertexProductStripData",
+          "line": 192,
+          "materialHypotheses": "Supplied local family D : V → StripData trineProductForm; constructs the product datum on the full dart product; no selection, weight or count.",
+          "role": "proof"
         }
       ]
     },
     "joint--base-complex-structure": {
-      "nodeSha256": "c74d4ff810f4b8dee40e87fd1d15d428a1bdbeda2984435dcc0e283efce1296c",
+      "nodeSha256": "121751e8dde4be08c85a7f09974d23acffa6f09441b527108b7093a5abfcbceb",
       "reviewBasis": [
-        "vertex_endpoint"
+        "vertex_endpoint",
+        "ordinaryStageClass"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/GraphNativeFiniteCount.lean",
-          "declaration": "nativeBaseCounts_matrixOver_zero hJ",
-          "line": 35,
-          "materialHypotheses": "Same selected global P(empty), SAME local height factors D(v), incidence enumeration φ. hH is product sum up to constant c; hJ is literal block product derivative equality. Open tasks ask the stronger literal Hamiltonian equality (c=0) and exact J attachment."
+          "path": "JainFirst/Unconditional/OrdinaryStage/BaseStage.lean",
+          "declaration": "baseComplexStructure",
+          "line": 53,
+          "materialHypotheses": "Any member P, any (t, x), w, v, i; no further hypothesis. Rewrites by the field base and vertexProductStripData_structure.",
+          "role": "proof"
         }
       ]
     },
@@ -35862,7 +35884,15 @@
     "JainFirst/Pairwise/NativeStageCommonTorusTopology.lean": "65871ae4d811b9d00aeb93dc76e7ed4fc24893ab84e1197966edcbb4a5f10543",
     "JainFirst/Pairwise/NativeStageMaslovDegreeOriginAudit.lean": "941e584a321941c3c18fcc786343a98c0aa8bdf990d72146408e4ac517755a3b",
     "JainFirst/Pairwise/NativeVertexDoubleLift.lean": "c45fe9ac00ff03f9103e8b8b9ebdca6b8b7928aceb48861b65d748e7150afb2d",
-    "JainFirst/Pairwise/NativeVertexStageMaslovDegreeOriginAudit.lean": "7e1635191e5a52e2bd88c24ab1ec97434d2db1a01a9a86915f8fbc2bb921ccb1"
+    "JainFirst/Pairwise/NativeVertexStageMaslovDegreeOriginAudit.lean": "7e1635191e5a52e2bd88c24ab1ec97434d2db1a01a9a86915f8fbc2bb921ccb1",
+    "JainFirst/Unconditional/OrdinaryStage/Interfaces.lean": "cec8ca4ce821e7041cc39f9b0df501a0dc8964c4c01e5aae1e09800c04c0b59b",
+    "JainFirst/Unconditional/OrdinaryStage/Selection.lean": "69083e0ef8557b0800690f5b71f2f94b1559fce56ebf533801f67f6786fa8d50",
+    "JainFirst/Unconditional/OrdinaryStage/Main.lean": "3491ee76ebc27337b64641f3b793002aed3b3b33d116a8e8bd239f70b6ca4d26",
+    "JainFirst/Unconditional/OrdinaryStage/RoundBoundary.lean": "b3da8abb171b6185cc795d24abec937c682011d992c8d418977d760af282e43a",
+    "JainFirst/Unconditional/OrdinaryStage/Transport.lean": "2241d93a67e7834866d8e5ff0a2967dcc26f2cbfd24f6a53e3116ce7c62b220c",
+    "JainFirst/Unconditional/OrdinaryStage/ChordFiniteness.lean": "412662fbe2793fd3565b60c59c233e2f266ff9c84544b183b5e53edb6355f37e",
+    "JainFirst/Pairwise/GraphVertexProductData.lean": "e9d47267b113d54878bfcee762098c8b11340c97b76c80fbdff36cb3c0be2abd",
+    "JainFirst/Unconditional/OrdinaryStage/BaseStage.lean": "1f9dd0628d2cca6f5e49af14a246ecd4b2f95a738b91c4de94099d8d0b9325db"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -36035,5 +36065,44 @@
     "onlyPromotedAction": "native-hemisphere-weight-calibration",
     "newLeanSources": 40,
     "newWholeProjectReplay": false
+  },
+  "ordinaryStageClass": {
+    "date": "2026-12-04",
+    "request": "User, 4 Dec 2026: formalize the ordinary-stage-data node; then: do what's best according to my goal: i want a full formalization of jain's conjecture, blueprint must correspond to it.",
+    "actions": [
+      "ordinary-stage-data",
+      "ordinary-stage-data--round-boundary-data",
+      "ordinary-stage-data--transported-boundary-data",
+      "ordinary-stage-data--chord-finiteness",
+      "mixed-regularity"
+    ],
+    "change": "The four ordinary-stage-data actions are reworded to the class of coherent stage families that is formalized, recorded as proved and given the prerequisites their proofs use; mixed-regularity is reworded as the action that selects the member of the class and stays open.",
+    "arrowsAdded": 8,
+    "statusCountsBefore": {
+      "proved": 390,
+      "open": 163,
+      "conditional": 4
+    },
+    "reviewBasis": "Statement referee of the Claude lane (research/agents/ordinary_stage_data/referee/REPORT.md), survey with consumer table (research/agents/ordinary_stage_data/survey/PLAN.md). Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for all modules under JainFirst/Unconditional/OrdinaryStage; enforced three-axiom audits SelectionAudit, BaseStageAudit, TransportAudit, MainAudit.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/ordinary-stage-class-before.json",
+    "jointReadouts": {
+      "actions": [
+        "joint--base-hamiltonian",
+        "joint--base-complex-structure",
+        "joint--final-hamiltonian",
+        "joint--base-nonempty"
+      ],
+      "change": "Four adjacent actions are reworded to what is proved for every member of the class and recorded as proved; joint--base-nonempty gains the prerequisite height-chords.",
+      "arrowsAdded": 1,
+      "statusCountsBefore": {
+        "proved": 394,
+        "open": 159,
+        "conditional": 4
+      },
+      "reviewBasis": "Second statement referee of the Claude lane with a compiled fit against nativeBaseCounts and FiniteCountWitness (research/agents/ordinary_stage_data/referee2/REPORT.md, research/agents/ordinary_stage_data/referee2/Referee2Fit.lean). Three of the four hold by definition of the class; the records say so.",
+      "previousRecords": "atomic/history/ordinary-stage-joint-before.json"
+    }
   }
 }
