@@ -1,6 +1,6 @@
-# Remaining work after the native-data attachments
+# Remaining work after graph-disc full regularity
 
-The actual [blueprint](blueprint/index.html) contains 557 actions and 1180 arrows, exactly the current chosen full-proof prerequisite closure. The new [native-data contribution](blueprint/evidence/native-disc-graph-attachments.md) adds 47 strict Lean sources in 11 packages and closes three precise actions. The full `GenericFiniteCountWitnessConstruction` and unconditional graph theorem remain open. The manuscript remains R45.
+The actual [blueprint](blueprint/index.html) contains 557 actions and 1180 arrows, exactly the current chosen full-proof prerequisite closure. The [graph-disc regularity contribution](blueprint/evidence/graph-disc-regularity.md) adds 31 strict Lean sources and closes the original full-operator and full-index actions. It builds on the [native-data contribution](blueprint/evidence/native-disc-graph-attachments.md), which added 47 sources in 11 packages and closed three actions. The full `GenericFiniteCountWitnessConstruction` and unconditional graph theorem remain open. The manuscript remains R45.
 
 ## 1. Recover the retained native corrections
 
@@ -20,7 +20,9 @@ The accepted local-S source and compact-window jet implications keep their hypot
 
 The actual determinant Maslov/degree identities, full single-active-factor classifications, original classwise evaluation homeomorphisms and complete native point-fibre counts are now available for the vertex and every stage. Both actual local trine/torus analytic endpoints are attached to the same F.data a, with genuine native determinant indices and original strip branes.
 
-Construct the remaining graph-product regroupings on the original completed source spaces, literal tubes and nonlinear CR sections. Prove the required whole-product full and sliced Fredholm/index/onto clauses and intrinsic evaluation-on-kernel ranks. Attach their Hamiltonian transports and actual disc-face gluing.
+The [graph-disc regularity contribution](blueprint/evidence/graph-disc-regularity.md) now constructs an actual enriched physical section for every original native vertex/stage Maslov-two fibre point, preserving the full integral class, original quotient point and mark 1. Its genuine full derivative is onto Fredholm with index dim(L)+2 in the intrinsic dimension of the same original brane. Select this enriched witness once and project its inherited section; regularity of an independently chosen earlier section is not asserted.
+
+The same completed residual also has an algebraically normalized slice, an onto Fredholm restricted derivative of index dim(L), and finite-product sliced-zero homeomorphisms. Finish the retained physical reparametrization-jet identities and attach these nonlinear zero slices to the original native marked conformal quotients. Prove the intrinsic evaluation-on-kernel ranks, then attach the complete Hamiltonian-transformed endpoints and actual disc-face gluing. The sliced/chart blueprint nodes remain open until those geometric identifications are supplied.
 
 The new image packet already transports whole original discs, full classes, marked quotients, finite fibres and common-background potentials under the exact pushed-round structure. It does not construct the missing completed graph-product endpoint charts or identify a separately defined image determinant without proof.
 
@@ -53,5 +55,7 @@ Supply the stage, square, baseNonempty, baseZero, replaceEdge and finalHamiltoni
 The new work substantially reduces graph-specific class, coefficient and same-data attachments. Remaining general analytic constructions and concrete project-specific identifications both persist, so it is not yet accurate to describe every remaining gap as a theorem already supplied by the literature.
 
 ## Verification boundary
+
+The later graph-disc regularity contribution adds 31 strictly checked sources and an exhaustive 30-origin audit of 569 declarations, including 218 private declarations and 102 required exported public heads. Only the full-operator and full-index actions are promoted. Its exact source/import/configuration/artifact receipts and independent reviews are recorded in [the integration evidence](blueprint/evidence/graph-disc-regularity.json).
 
 All 47 new packet sources and their exhaustive actual-origin/exported-head/standard-axiom audits passed strict Lean checking; the integration receipt records the exact source/import/toolchain/configuration/six-output dependency postflight. This is not a fresh whole-project or external-library rebuild. Earlier contributor and producer scopes retain their own evidence boundaries. Historical plans and node contracts are preserved with hashes before this update.
