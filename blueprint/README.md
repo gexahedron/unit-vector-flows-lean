@@ -8,6 +8,8 @@ The full theorem remains open. A proved implication with stated hypotheses does 
 
 R53 supplies chosen C0 local identifications of the full retained local-S weighted splice source and real-coordinate neighbourhoods at supplied exact native recoveries of sufficiently long corrections. P source identifications, smooth neck dependence and actual S/P smooth finite-energy recovery remain open. The current action graph separates these scopes. The local R45 manuscript and all prior source/record/evidence history remain preserved; local Darwin replay is pending.
 
+The cross-block exclusion uses one retained matched chain and five open actions: actual relative energy/index calibration, a normalized +2π mass bound from the same first physical bubble, and the contradictory total-index deductions. Six now-unused proved trine translation features remain available only in the preserved catalogue/history. The exact R53 source and real-coordinate implications keep their accepted scopes.
+
 ## Preserved work
 
 The [original bundled records](bundled.html) preserve all 208 cards before this revision, including their complete progress lists and source references. The earlier [archived routes](archived.html) retain all 235 older records. Their Lean sources remain in place.

@@ -47,6 +47,8 @@ The source retains the earlier exact physical residual, common frozen-window and
 
 ## Remaining geometry
 
+The cross-block no-bubble route now retains a matched native strip chain. Two genuine open inputs are the actual full-product source-minus-chain energy/index identity and one normalized original-density bound ΣE(level)+2π≤E(source), derived from that same first physical bubble. They give a nonpositive total without regularity; actual regularity and a nonzero physical translation kernel give a positive total for the same chain. All five application actions remain open. Neither a single full-ended principal nor complete bubble-class conservation is required for this exclusion.
+
 The first-height datum has full original native pair acceptance, unrestricted index-one compactness, finite entire isolated fibres and finite original two-level configuration carriers. The critical stationary-plus-disc alternative now has its actual marked attachment, whole neck, finite round class and original class/coefficient conservation.
 
 Formalization 50 source-proves the original-weight full physical right inverse and actual weak Newton correction for original isolated prescribed-height pairs. Recover the same completed zeros as smooth finite-energy native strips; then prove native neck-parameter dependence, quotient uniqueness, convergence in the full extraction topology, coverage and coherent ordinary/disc collars. The fourteen-module generic completed-zero v4 packet is independently source-reviewed but UNCOMPILED, so it supplies no kernel credit here. The native geometric square and proper-stage/independent-data continuation remain open.
@@ -57,7 +59,7 @@ The six witness fields remain stage, square, baseNonempty, baseZero, replaceEdge
 
 ## Blueprint and verification
 
-The displayed blueprint contains exactly **553 atomic actions and 1066 arrows**, the full prerequisite closure of target. Its action catalogue retains 992 records, including 439 actions outside the active proof. The original 208 bundled cards and 235 earlier archived records remain unchanged and separate. Every active action is reached from the full theorem; all 2291 original source paths, 35 reviewed R52 additions and 41 reviewed R53 additions remain preserved. A proved implication with supplied native-recovery hypotheses is not native recovery existence.
+The displayed blueprint contains exactly **549 atomic actions and 1063 arrows**, the full prerequisite closure of target. Its action catalogue retains 997 records, including 448 actions outside the active proof. The original 208 bundled cards and 235 earlier archived records remain unchanged and separate. Every active action is reached from the full theorem; all 2291 original source paths, 35 reviewed R52 additions and 41 reviewed R53 additions remain preserved. A proved implication with supplied native-recovery hypotheses is not native recovery existence.
 
 The preceding Formalization49 integration preserved GitHub through `61b30d2417465264995cbba23d56892df0d94870`. All 81 newly incoming Lean sources are preserved byte for byte; all 65 incoming implementation origins join the 55 new trine implementation origins in the exhaustive audit. Existing contributor sources remain unchanged. The delivered producer selected replay records exact source/import/toolchain fingerprints, artifact hashes and clean dependency pins.
 

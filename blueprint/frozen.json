@@ -432,58 +432,6 @@
       ]
     },
     {
-      "id": "strip-translation",
-      "title": "Identify the native quotient map",
-      "group": "Weighted strip analysis",
-      "needs": [
-        "strip-chart-coverage",
-        "strip-translation--phase-chart",
-        "strip-translation--nearby-shift"
-      ]
-    },
-    {
-      "id": "strip-translation--phase",
-      "title": "Construct the actual translation phase",
-      "group": "Weighted strip analysis",
-      "needs": [
-        "carriers"
-      ]
-    },
-    {
-      "id": "strip-translation--phase-derivative-positive",
-      "title": "Prove the centre phase derivative positive",
-      "group": "Weighted strip analysis",
-      "needs": [
-        "strip-translation--phase"
-      ]
-    },
-    {
-      "id": "strip-translation--phase-chart",
-      "title": "Construct the actual quotient phase chart",
-      "group": "Weighted strip analysis",
-      "needs": [
-        "strip-translation--phase",
-        "strip-translation--phase-derivative-positive"
-      ]
-    },
-    {
-      "id": "strip-translation--coordinate-velocity",
-      "title": "Identify inverse-coordinate velocity",
-      "group": "Weighted strip analysis",
-      "needs": [
-        "strip-chart-coverage--native-map-recovery"
-      ]
-    },
-    {
-      "id": "strip-translation--nearby-shift",
-      "title": "Differentiate nearby physical shifts",
-      "group": "Weighted strip analysis",
-      "needs": [
-        "strip-translation--coordinate-velocity",
-        "strip-zero-recovery"
-      ]
-    },
-    {
       "id": "moving-boundary-index",
       "title": "Compute the moving-boundary integer index",
       "group": "Weighted strip analysis",
@@ -4041,37 +3989,58 @@
       "title": "Exclude bubbles in actual cross-block strips",
       "group": "Replacing one edge",
       "needs": [
-        "cross-block-bubbles--residual-index-zero",
-        "cross-block-bubbles--residual-nonconstant",
-        "cross-block-bubbles--translation-exclusion"
+        "cross-block-bubbles--residual-chain-index",
+        "cross-block-bubbles--positive-residual-chain-index"
       ]
     },
     {
-      "id": "cross-block-bubbles--residual-index-zero",
-      "title": "A cross-block bubble leaves index zero",
+      "id": "cross-block-bubbles--relative-chain-energy-index",
+      "title": "Compute the actual cylindrical chain energy-index difference",
       "group": "Replacing one edge",
       "needs": [
+        "cylindrical-test-curves--all-strip-fredholm",
+        "cylindrical-test-curves--whole-cylindrical-chords-finite",
+        "native-labelled-square",
         "trace-maslov",
-        "mixed-index"
+        "degree-energy-bound--vertex-maslov-degree",
+        "degree-energy-bound--stage-maslov-degree",
+        "degree-energy-bound--compact-stage-class-area"
       ]
     },
     {
-      "id": "cross-block-bubbles--residual-nonconstant",
-      "title": "The residual cross-block strip cannot be constant",
+      "id": "cross-block-bubbles--profile-bubble-mass",
+      "title": "Budget the retained cross-block profile and bubble mass",
       "group": "Replacing one edge",
       "needs": [
-        "end-blocks"
+        "cross-block-bubbles--relative-chain-energy-index",
+        "cylindrical-window",
+        "cylindrical-test-curves--actual-brane-attachment"
       ]
     },
     {
-      "id": "cross-block-bubbles--translation-exclusion",
-      "title": "Translation excludes the regular index-zero residual strip",
+      "id": "cross-block-bubbles--residual-chain-index",
+      "title": "Bubbling makes the residual chain index nonpositive",
       "group": "Replacing one edge",
       "needs": [
-        "mixed-regularity",
-        "strip-translation",
-        "cross-block-bubbles--residual-index-zero",
-        "cross-block-bubbles--residual-nonconstant"
+        "cross-block-bubbles--relative-chain-energy-index",
+        "cross-block-bubbles--profile-bubble-mass"
+      ]
+    },
+    {
+      "id": "cross-block-bubbles--nonstationary-residual-level",
+      "title": "Cross-block ends force a nonstationary residual level",
+      "group": "Replacing one edge",
+      "needs": [
+        "cylindrical-test-curves--full-incidence"
+      ]
+    },
+    {
+      "id": "cross-block-bubbles--positive-residual-chain-index",
+      "title": "Translation makes the residual chain index positive",
+      "group": "Replacing one edge",
+      "needs": [
+        "cross-block-bubbles--nonstationary-residual-level",
+        "cylindrical-test-curves--all-strip-regularity"
       ]
     },
     {
