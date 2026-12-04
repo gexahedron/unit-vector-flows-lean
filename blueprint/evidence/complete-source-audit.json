@@ -11,10 +11,10 @@
   "verificationBoundary": "Source declarations, material hypotheses, inputs/consumers, selected witnesses and proof relevance reviewed. Recorded compiler evidence was not replaced by a fresh whole-project build. Imported compact-window jets retain their aggregate-only verification provenance.",
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
-  "activeNodeCount": 557,
-  "activeEdgeCount": 1174,
+  "activeNodeCount": 558,
+  "activeEdgeCount": 1177,
   "statusCounts": {
-    "proved": 399,
+    "proved": 400,
     "open": 154,
     "conditional": 4
   },
@@ -373,7 +373,8 @@
     "round-minimal-disc-charts--remaining-full-index",
     "round-minimal-disc-charts--remaining-slice-onto",
     "round-minimal-disc-charts--remaining-sliced-index",
-    "strip-gluing--stage-physical-equation"
+    "strip-gluing--stage-physical-equation",
+    "equation-convergence--disc-window-data"
   ],
   "retiredActions": [
     "actual-plane-handle-exterior-topology--exterior-contractibility",
@@ -25984,9 +25985,10 @@
       ]
     },
     "small-energy": {
-      "nodeSha256": "9757cde4903fc22195b6284b609f9c158bb231239e0ae9a268296efe864bd4c4",
+      "nodeSha256": "39e763229f17074f327fa27904f2f147a12447dea8d7c8b06b6ea9851c331c68",
       "reviewBasis": [
-        "compactness_gluing"
+        "compactness_gluing",
+        "equationDataWindows"
       ],
       "sourceChecks": [
         {
@@ -26287,24 +26289,74 @@
       ]
     },
     "equation-convergence--physical-data": {
-      "nodeSha256": "e58083ca1cbf2548d4abbf1287fa013fc1ebef7d9a04b451dfcd3433357ed480",
+      "nodeSha256": "1b0b11bcc5100122b29efdfa6e01aa939a6ac1f53f21220223a7b7d7aae5455b",
       "reviewBasis": [
-        "compactness_gluing"
+        "compactness_gluing",
+        "equationDataWindows"
       ],
       "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/EquationData/Interfaces.lean",
+          "declaration": "PrincipalWindowDataConverges",
+          "line": 100,
+          "materialHypotheses": "Every member P, stage s, domains dseq and d′, translations cs; locus ⊆ d′.surface.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationData/Main.lean",
+          "declaration": "principalWindowDataConverges",
+          "line": 39,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationData/Translation.lean",
+          "declaration": "levelGaugeInvariant",
+          "line": 43,
+          "materialHypotheses": "Any strip datum; z ∈ d′.surface.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationData/Translation.lean",
+          "declaration": "levelGaugeDataConverges",
+          "line": 56,
+          "materialHypotheses": "Any strip datum; locus ⊆ d′.surface.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationData/ConsumerFit.lean",
+          "declaration": "principalVertex_equationConverges",
+          "line": 96,
+          "materialHypotheses": "A native geometry with UnaryStripData D l₀ l₁ and D.pairData l₀ l₁ = P.data s; the vertex is .main 1 ![l₀, l₁].",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationData/ConsumerFit.lean",
+          "declaration": "memberChartStructureConverges",
+          "line": 56,
+          "materialHypotheses": "K compact inside d′.surface × chart target.",
+          "role": "proof"
+        },
         {
           "path": "JainFirst/NativeInterface/V2/Boundary.lean",
           "declaration": "EquationConverges",
           "line": 128,
-          "materialHypotheses": "All-order convergence of actual pulled-back one-forms and J on each compact principal window; not a map gradient estimate.",
-          "sourceSha256": "4b8fcb16ac5810dc7268a292c74d9c5b1bc3a218db57e9a91b9b92336eadd5d8"
+          "materialHypotheses": "All-order convergence of the pulled-back one-forms and structures on compacts of the locus.",
+          "role": "proof"
         },
         {
-          "path": "JainFirst/Native/BlockC2Limit.lean",
-          "declaration": "exists_block_native_concentration_subseq",
-          "line": 37,
-          "materialHypotheses": "Fixed old block map convergence does not establish P perturbation-data convergence.",
-          "sourceSha256": "9235ec161096c7b42a6075bd57e6cd6633733866d4aa867bdb9f66382ef4a6ca"
+          "path": "JainFirst/Unconditional/Extraction/StripGauge.lean",
+          "declaration": "levelGauge",
+          "line": 195,
+          "materialHypotheses": "The Möbius map of the strip translation by c from d′ to d.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/Extraction/StripChainConvergence.lean",
+          "declaration": "equationConverges_levelGauge",
+          "line": 126,
+          "materialHypotheses": "The committed producer lemma for a geometry with UnaryStripData; re-derived from this action by the referee.",
+          "role": "proof"
         }
       ]
     },
@@ -27153,10 +27205,11 @@
       ]
     },
     "ordinary-low-dimensional-compactification": {
-      "nodeSha256": "ba9f360ca8a2cdaf7147634e0b5975d29bd8e01b4fe437060ba2ef64af1b84ef",
+      "nodeSha256": "31dc3af225d952170716938bdc3911d6c9a9bac8e830873c892e92e66849ddc2",
       "reviewBasis": [
         "ordinary_a",
-        "evidence/paper-novel-formalization.json"
+        "evidence/paper-novel-formalization.json",
+        "equationDataWindows"
       ],
       "sourceChecks": [
         {
@@ -35246,6 +35299,42 @@
           "materialHypotheses": "Both finitely many realized classes and finite fibres for the entire native rigid carrier."
         }
       ]
+    },
+    "equation-convergence--disc-window-data": {
+      "nodeSha256": "22b061dcc956bc786395c6a44e79dfb1eacc59001f0faf5dd240788ee2dae88d",
+      "reviewBasis": [
+        "equationDataWindows"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/NativeInterface/V2/Boundary.lean",
+          "declaration": "ParametrizedConverges",
+          "line": 336,
+          "materialHypotheses": "The equation clause is required at every vertex of the building, including disc vertices.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/NativeInterface/V2/Boundary.lean",
+          "declaration": "BuildingComponent.oneForm",
+          "line": 112,
+          "materialHypotheses": "The one-form of a disc or sphere component is 0.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/NativeInterface/V2/Boundary.lean",
+          "declaration": "BuildingComponent.structure",
+          "line": 104,
+          "materialHypotheses": "The structure of a disc component is the label structure J a.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/NativeInterface/V2/Boundary.lean",
+          "declaration": "EquationConverges",
+          "line": 128,
+          "materialHypotheses": "All-order convergence of the pulled-back one-forms and structures on compacts of the locus.",
+          "role": "statement"
+        }
+      ]
     }
   },
   "sourceSha256": {
@@ -35898,7 +35987,13 @@
     "JainFirst/Unconditional/OrdinaryStage/SelectionAudit.lean": "4de7c7893ae013d27e0db9d93f9be553504c36ee04fe25a135033456830b1928",
     "JainFirst/Unconditional/OrdinaryStage/TransportAudit.lean": "ac3d3d1356d8d2bec8e4473c3d926c31eb57f7b5176f4db7cbe33e9af8d5e70e",
     "JainFirst/Pairwise/NativeCylindricalRetainedSpectralWeight.lean": "feb3b425ce89ba8625a7df2eecd13504896475b7591270dd4c875c4c5a823ffe",
-    "JainFirst/Pairwise/NativeCylindricalRetainedSpectralWeightAudit.lean": "5ec28c0224ebe9d85fa4fce91b8c538d720e6ae61478fbfde3451233e5bf8875"
+    "JainFirst/Pairwise/NativeCylindricalRetainedSpectralWeightAudit.lean": "5ec28c0224ebe9d85fa4fce91b8c538d720e6ae61478fbfde3451233e5bf8875",
+    "JainFirst/Unconditional/EquationData/Interfaces.lean": "8ba856f7519aa629988b31918bf38b8a55225a2cf708c4d3bb7d1ad5a06012d4",
+    "JainFirst/Unconditional/EquationData/Translation.lean": "c0e3de3e34b5f645c6a48a99744cfdc2da8d2e95b0356500d64898ca314baf03",
+    "JainFirst/Unconditional/EquationData/Main.lean": "8e8ff02b6bf3b29f173efc5f55bf570300af27b31439222b99454b84baf6a451",
+    "JainFirst/Unconditional/EquationData/ConsumerFit.lean": "833022614585b067d27807df574641b927cf0ecdb3201cf27fc7b3498096e2ba",
+    "JainFirst/Unconditional/Extraction/StripGauge.lean": "9f8c988d074832aca942087cffaa10c7c2fae04744a3a6d5240783fc7fac6f05",
+    "JainFirst/Unconditional/Extraction/StripChainConvergence.lean": "d95979694d635600f9c5ac07a6ed49b98ff38b6baf699ef36af0c945e3eed368"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -36125,5 +36220,28 @@
       "sha256": "af1cf7b6a7818b80b5e4360cfd7fdd524c325ccd834661ea829a92a8ee95a847"
     },
     "parentStatementReview": "The parent is the single existential of exists_genericHeightAxes_forall_packet_nonempty; its exact class definition is linked in the assumptions and public evidence."
+  },
+  "equationDataWindows": {
+    "date": "2026-12-04",
+    "request": "User, 4 Dec 2026: Formalize anything else (to formalized state), update blueprint, commit and push.",
+    "actions": [
+      "equation-convergence--physical-data",
+      "small-energy",
+      "ordinary-low-dimensional-compactification"
+    ],
+    "addedActions": [
+      "equation-convergence--disc-window-data"
+    ],
+    "change": "equation-convergence--physical-data is reworded to the level gauges of strip translations and recorded as Formalized. Its statement referee found that the equation clause at the disc vertex of a minimal-disc limit is owned by no action: the new Open action equation-convergence--disc-window-data states it and is an input of ordinary-low-dimensional-compactification. small-energy loses the input equation-convergence--physical-data, which its route does not use, and gains ordinary-stage-data--round-boundary-data, which it does.",
+    "arrowsAdded": 3,
+    "statusCountsBefore": {
+      "proved": 399,
+      "open": 154,
+      "conditional": 4
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/equation/referee/REPORT.md, tracked copy blueprint/evidence/weight-actions-equation-referee.md). Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for all modules under JainFirst/Unconditional/EquationData; nine enforced three-axiom guards and four hypothesis-free examples in Audit.lean.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/equation-data-before.json"
   }
 }

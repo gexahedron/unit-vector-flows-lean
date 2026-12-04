@@ -2561,14 +2561,15 @@
       "needs": [
         "strip-small-energy",
         "ordinary-stage-data",
-        "equation-convergence--physical-data"
+        "ordinary-stage-data--round-boundary-data"
       ],
       "files": [
         "JainFirst/Unconditional/Extraction/SmallEnergy/StripSmallEnergy.lean",
-        "JainFirst/NativeInterface/V2/Boundary.lean"
+        "JainFirst/NativeInterface/V2/Boundary.lean",
+        "JainFirst/Unconditional/EquationData/ConsumerFit.lean"
       ],
       "assumptions": "Retain the same selected P, original full boundary branes and stripDensity. Construct the actual interior and lower/upper boundary chart-data hypotheses and the required uniformity; for 0<r≤1/4 keep m=r²+local original energy and the bound r²‖du‖²≤C m when m<δ.",
-      "evidence": "Open same-P application. StripSmallEnergy.exists_uniform_smallEnergy_strip supplies a generic theorem under actual common boundary J0 and two one-sided chart-data convergence hypotheses. The preserved selected_smallEnergy_strip_complex theorem concerns only Polygon.selectedGeometry Hamiltonian seeds and does not construct these P hypotheses.",
+      "evidence": "Open same-P application. StripSmallEnergy.exists_uniform_smallEnergy_strip supplies a generic theorem under actual common boundary J0 and two one-sided chart-data convergence hypotheses. The preserved selected_smallEnergy_strip_complex theorem concerns only Polygon.selectedGeometry Hamiltonian seeds and does not construct these P hypotheses. Update, 4 Dec: for every member P of the class of ordinary-stage-data and every stage, all data hypotheses of exists_uniform_smallEnergy_strip are discharged in memberStripSmallEnergy (JainFirst/Unconditional/EquationData/ConsumerFit.lean): hends from the round boundary structures (ordinary-stage-data--round-boundary-data), hlow and hupp from the library lemmas stripLower_halfChartDataConvergeWithin_const and stripUpper_halfChartDataConvergeWithin_const for the constant family. This route does not use EquationConverges, so equation-convergence--physical-data is no longer an input. What remains open is geometric: the embedding, that the boundary structure tames the form, and the Lagrangian embeddings of both branes for P.",
       "legacyId": "small-energy",
       "group": "Stable extraction",
       "paper": "foundations",
@@ -3280,21 +3281,46 @@
     },
     {
       "id": "equation-convergence--physical-data",
-      "title": "Converge required physical perturbation data",
-      "statement": "Prove convergence of the actual perturbation data on the principal windows needed by the remaining ordinary low-dimensional limits.",
-      "status": "open",
+      "title": "Converge stage data along principal level gauges",
+      "statement": "For every member P of the class 𝒫(a, F, aL) of ordinary-stage-data, every stage s, all unary domains d_m and d′, and all translations c_m: pull back the unary one-forms and almost complex structures of the same datum P(s) on d_m by the level gauges from d′ (the strip translations by c_m from d′ to d_m). These pulled-back data converge to the unary datum of P(s) on d′, with all chart derivatives, uniformly on compact subsets of every locus in the punctured disc of d′. On that punctured disc they equal it for every m. The disc-vertex clause along disc-bubble rescaling windows is not covered.",
+      "status": "proved",
       "needs": [
         "ordinary-stage-data"
       ],
       "files": [
-        "JainFirst/NativeInterface/V2/Boundary.lean"
+        "JainFirst/NativeInterface/V2/Boundary.lean",
+        "JainFirst/Unconditional/EquationData/Interfaces.lean",
+        "JainFirst/Unconditional/EquationData/Translation.lean",
+        "JainFirst/Unconditional/EquationData/Main.lean",
+        "JainFirst/Unconditional/EquationData/ConsumerFit.lean",
+        "JainFirst/Unconditional/Extraction/StripGauge.lean",
+        "JainFirst/Unconditional/Extraction/StripChainConvergence.lean"
       ],
-      "evidence": "Open convergence of the same P pulled-back one-forms and almost complex structures, with all required chart derivatives on compact principal windows (Boundary.EquationConverges:128). A map small-energy bound does not establish this data convergence.",
+      "evidence": "principalWindowDataConverges (EquationData/Main.lean) proves PrincipalWindowDataConverges (Interfaces.lean) with no hypothesis, as levelGaugeDataConverges (P.data s) (Translation.lean). That rests on the exact invariance levelGaugeInvariant, from unaryTime_affineRead_levelGauge and unaryTime_differential_affineRead_levelGauge (Extraction/StripGauge.lean): the data of a strip datum do not depend on the strip coordinate, so the pulled-back sequence is constant. It is the geometry-free, sub-locus form of the producer lemma equationConverges_levelGauge (Extraction/StripChainConvergence.lean). Compiled consumer fits (ConsumerFit.lean): principalVertex_equationConverges gives the equation clause of ParametrizedConverges at every unary main vertex of any building on its smooth locus, for a geometry with UnaryStripData and pairData = P(s); memberChartStructureConverges gives the hypothesis of equationConverges_almostComplexInChartAt. Strict local Lean builds with receipts; nine enforced three-axiom guards (Audit.lean); independent statement referee with its own compiled check: blueprint/evidence/weight-actions-equation-referee.md.",
       "legacyId": "equation-convergence",
       "group": "Stable extraction",
       "paper": "foundations",
       "paperLabel": "Analytic foundations",
-      "assumptions": "Only the required index-one/index-two sequences of the same remaining ordinary-stage family P; no arbitrary-energy or recursive bubble-building claim."
+      "assumptions": "Only the strip datum P(s) of a member is used; no other property of the class is used, and the statement holds for every strip datum. The gauges are the level gauges StripGauge.levelGauge; producers of the required broken-strip, index-one and minimal-disc limits must use them at their principal (unary main) vertices, as parametrizedConverges_stripChain does. Turning the statement into the native clause needs a geometry whose unary data on the pair are those of P(s) (UnaryStripData, pairData = P(s)); that bridge is not part of this action. No regularity, energy, map convergence or selection."
+    },
+    {
+      "id": "equation-convergence--disc-window-data",
+      "title": "Converge stage data on minimal-disc windows",
+      "statement": "For every member P of the class 𝒫(a, F, aL) of ordinary-stage-data, every stage s and each boundary time t₀ ∈ {0, 1}: along every sequence of reparametrizations of unary domains whose pulled-back strip time converges to t₀ with all derivatives on compact subsets of the locus — in particular along the boundary rescaling windows of a minimal disc, on the closed disc minus the node point — the pulled-back unary one-forms of P(s) converge to 0 and the pulled-back almost complex structures converge to the round structure J₀, with all chart derivatives, uniformly on compact subsets of the locus.",
+      "status": "open",
+      "needs": [
+        "ordinary-stage-data",
+        "ordinary-stage-data--round-boundary-data"
+      ],
+      "files": [
+        "JainFirst/NativeInterface/V2/Boundary.lean"
+      ],
+      "evidence": "Open. The equation clause of ParametrizedConverges (Boundary.lean) is required at every vertex, hence at the disc vertex of a minimal-disc limit, where the target one-form is 0 and the target structure is the label structure (BuildingComponent.oneForm, BuildingComponent.structure). The gauge there is a bubble rescaling, and the convergence is a genuine limit, not a constant sequence; the principal-window action covers only unary main vertices. Found by the statement referee of equation-convergence--physical-data (blueprint/evidence/weight-actions-equation-referee.md). A Lean statement and proof are in progress in the Claude lane (JainFirst/Unconditional/DiscWindowData).",
+      "legacyId": "equation-convergence",
+      "group": "Stable extraction",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations",
+      "assumptions": "The same datum P(s) of a member; its structures at the two boundary times are round by ordinary-stage-data--round-boundary-data. Only the data clause at a disc vertex: the map clauses along the rescaling gauge and the node-collapse clauses belong to ordinary-low-dimensional-compactification. No regularity, energy, map convergence or selection."
     },
     {
       "id": "energy-equality",
@@ -5156,7 +5182,8 @@
         "class-stabilization",
         "ordinary-index-two-bubble-control",
         "collar-coverage",
-        "mixed-regularity--native-quotient-coverage"
+        "mixed-regularity--native-quotient-coverage",
+        "equation-convergence--disc-window-data"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Boundary.lean",
@@ -5165,7 +5192,7 @@
         "JainFirst/Floer/GraphStageDiscStableReduction.lean",
         "JainFirst/Floer/GraphStageDiscStableAudit.lean"
       ],
-      "evidence": "For every tame structure on the original graph product, physical stage-disc areas are integral multiples of 2pi and nonconstant sphere areas are at least 4pi. An existing original StableMarkedDisc of total energy 2pi has no spheres and no nodes: the energy gap leaves one live disc, and the original stability flags exclude all ghosts. graphStageStable_single_disc retains the original root map, mark, total full class and evaluation; under the round structure the root has the literal hemisphere normal form. This reduces an existing stable carrier. Extraction of such a limit, original-topology convergence, no-neck conservation and construction of the required compactified configuration spaces remain open. See evidence/graph-stage-stable-reduction.json.",
+      "evidence": "For every tame structure on the original graph product, physical stage-disc areas are integral multiples of 2pi and nonconstant sphere areas are at least 4pi. An existing original StableMarkedDisc of total energy 2pi has no spheres and no nodes: the energy gap leaves one live disc, and the original stability flags exclude all ghosts. graphStageStable_single_disc retains the original root map, mark, total full class and evaluation; under the round structure the root has the literal hemisphere normal form. This reduces an existing stable carrier. Extraction of such a limit, original-topology convergence, no-neck conservation and construction of the required compactified configuration spaces remain open. See evidence/graph-stage-stable-reduction.json. Update, 4 Dec: the equation clause of ParametrizedConverges at the disc vertex of a minimal-disc limit (target one-form 0 and the label structure, along bubble rescaling windows) is the separate action equation-convergence--disc-window-data; equation-convergence and equation-convergence--physical-data are principal-only. The map clauses along the rescaling gauge and the node-collapse clauses at that vertex remain part of this action.",
       "legacyId": "ordinary-low-dimensional-compactification",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
