@@ -14,8 +14,8 @@
   "activeNodeCount": 557,
   "activeEdgeCount": 1180,
   "statusCounts": {
-    "proved": 418,
-    "open": 135,
+    "proved": 420,
+    "open": 133,
     "conditional": 4
   },
   "partitionVerdicts": {
@@ -29419,11 +29419,14 @@
       ]
     },
     "round-minimal-disc-charts": {
-      "nodeSha256": "e1fd704189ad96603e20712d9ecc1e9a806ffa6a609e72ccbffddd9c63a0d8d6",
+      "nodeSha256": "d5045b76edbbd12153f8f7a30f609bc605b598e724565dac28f2dd5b5495af9f",
       "reviewBasis": [
         "ordinary_b",
         "evidence/native-height-torus-endpoint.json",
-        "evidence/native-disc-graph-attachments-review.json"
+        "evidence/native-disc-graph-attachments-review.json",
+        "evidence/graph-disc-regularity/reviews/graph-disc-paper-review.md",
+        "evidence/graph-disc-regularity/reviews/graph-disc-scope-review.md",
+        "evidence/graph-disc-regularity/reviews/graph-disc-operator-review.md"
       ],
       "sourceChecks": [
         {
@@ -29449,8 +29452,57 @@
           "declaration": "selectedEndpointAcceptance",
           "line": 70,
           "materialHypotheses": "Same TrineKleinHilbertHeightFamily F, same Hilbert parameter a, q>2, original globalTrine and actual native determinant at frozen time zero; existing full analytic endpoint contract."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscSectionRegularity.lean",
+          "declaration": "GraphDiscRegularSection",
+          "line": 34,
+          "materialHypotheses": "Generic certificate extending one retained physical GraphDiscSection by a bounded operator, its derivative equality, Fredholmness, surjectivity and index equality; existence is supplied by the actual factor/product/native-fibre constructors."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscNativeRegularity.lean",
+          "declaration": "exists_graphVertexNativeFibreRegularSection_intrinsic",
+          "line": 36,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscBraneDimensions.lean",
+          "declaration": "graphDiscStageBrane_dimension",
+          "line": 50,
+          "materialHypotheses": "Finite edge type and decidable equality; intrinsic nativeStageBrane model dimension is twice card(E), for every finite stage; no disc, q, operator or regularity premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphStageDiscRegularity.lean",
+          "declaration": "exists_graphStageNativeFibreRegularSection",
+          "line": 186,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphVertexDiscRegularity.lean",
+          "declaration": "exists_graphVertexNativeFibreRegularSection",
+          "line": 130,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscSlicedRegularSection.lean",
+          "declaration": "GraphDiscSlicedRegularSection",
+          "line": 36,
+          "materialHypotheses": "Generic extension of one GraphDiscRegularSection by a retained bounded two-dimensional normalization with two normalized full-kernel vectors; physical orbit jet and marked quotient/evaluation identifications are absent."
+        },
+        {
+          "path": "JainFirst/Floer/GraphStageDiscSlicedRegularity.lean",
+          "declaration": "exists_graphStageNativeFibreSlicedRegularSection",
+          "line": 213,
+          "materialHypotheses": "Finite graph and cubic incidence numbering, finite Sobolev exponent q>2, fixed original round structure and arbitrary original native Maslov-two stage evaluation-fibre point. Constructs one representative and an enriched physical section with full operator and bounded normalization together; no supplied graph-product regularity certificate. Physical orbit, native quotient/evaluation attachment remains open."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscPiMarkedChart.lean",
+          "declaration": "graphDiscPiSlicedZeroHomeomorph",
+          "line": 117,
+          "materialHypotheses": "Finite indexed original native completions, arbitrary factor residuals, active index and bounded active slice; exact homeomorphism of their product sliced zero spaces, with no physical residual, Fredholm or conformal-quotient hypothesis/conclusion."
         }
-      ]
+      ],
+      "graphDiscRegularityScope": "Two full-operator/index promotions only; stronger-record same-witness construction and all remaining marked/chart obligations as independently reviewed in evidence/graph-disc-regularity.json."
     },
     "round-minimal-disc-charts--standalone-trine-chart": {
       "nodeSha256": "d734b925ed15c36f324513264232cd5b111941c2de0a00223f1fc0305671ffe7",
@@ -29922,12 +29974,15 @@
       ]
     },
     "round-minimal-disc-charts--remaining-marked-quotients": {
-      "nodeSha256": "5e5b4b61e8dccf66bf6d0be0f542fa78a40acf8689f41bde0a49bf986559b0e7",
+      "nodeSha256": "406e8fbdb0ecde6f24639b9eeec50836cb664372724a3a208aed57da56e3f44e",
       "reviewBasis": [
         "ordinary_b",
         "evidence/paper-novel-formalization.json",
         "evidence/graph-vertex-native.json",
-        "evidence/native-disc-graph-attachments-review.json"
+        "evidence/native-disc-graph-attachments-review.json",
+        "evidence/graph-disc-regularity/reviews/graph-disc-paper-review.md",
+        "evidence/graph-disc-regularity/reviews/graph-disc-scope-review.md",
+        "evidence/graph-disc-regularity/reviews/graph-disc-operator-review.md"
       ],
       "sourceChecks": [
         {
@@ -30001,13 +30056,65 @@
           "declaration": "selectedEndpointAcceptance",
           "line": 90,
           "materialHypotheses": "Same selected F.data a and q>2; complete local three-sphere torus analytic endpoint, not all graph-product branches."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscSectionRegularity.lean",
+          "declaration": "GraphDiscRegularSection",
+          "line": 34,
+          "materialHypotheses": "Generic certificate extending one retained physical GraphDiscSection by a bounded operator, its derivative equality, Fredholmness, surjectivity and index equality; existence is supplied by the actual factor/product/native-fibre constructors."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscNativeRegularity.lean",
+          "declaration": "exists_graphVertexNativeFibreRegularSection_intrinsic",
+          "line": 36,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscBraneDimensions.lean",
+          "declaration": "graphDiscStageBrane_dimension",
+          "line": 50,
+          "materialHypotheses": "Finite edge type and decidable equality; intrinsic nativeStageBrane model dimension is twice card(E), for every finite stage; no disc, q, operator or regularity premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphStageDiscRegularity.lean",
+          "declaration": "exists_graphStageNativeFibreRegularSection",
+          "line": 186,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphVertexDiscRegularity.lean",
+          "declaration": "exists_graphVertexNativeFibreRegularSection",
+          "line": 130,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscSlicedRegularSection.lean",
+          "declaration": "GraphDiscSlicedRegularSection",
+          "line": 36,
+          "materialHypotheses": "Generic extension of one GraphDiscRegularSection by a retained bounded two-dimensional normalization with two normalized full-kernel vectors; physical orbit jet and marked quotient/evaluation identifications are absent."
+        },
+        {
+          "path": "JainFirst/Floer/GraphStageDiscSlicedRegularity.lean",
+          "declaration": "exists_graphStageNativeFibreSlicedRegularSection",
+          "line": 213,
+          "materialHypotheses": "Finite graph and cubic incidence numbering, finite Sobolev exponent q>2, fixed original round structure and arbitrary original native Maslov-two stage evaluation-fibre point. Constructs one representative and an enriched physical section with full operator and bounded normalization together; no supplied graph-product regularity certificate. Physical orbit, native quotient/evaluation attachment remains open."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscPiMarkedChart.lean",
+          "declaration": "graphDiscPiSlicedZeroHomeomorph",
+          "line": 117,
+          "materialHypotheses": "Finite indexed original native completions, arbitrary factor residuals, active index and bounded active slice; exact homeomorphism of their product sliced zero spaces, with no physical residual, Fredholm or conformal-quotient hypothesis/conclusion."
         }
-      ]
+      ],
+      "graphDiscRegularityScope": "Two full-operator/index promotions only; stronger-record same-witness construction and all remaining marked/chart obligations as independently reviewed in evidence/graph-disc-regularity.json."
     },
     "round-minimal-disc-charts--remaining-full-operators": {
-      "nodeSha256": "20b6107dea8f927df1e40caa5a836b4cef6428597bd8118e98d7a95db512a171",
+      "nodeSha256": "095af580b8cf873be3c29b76f73743a2b1425fab3f121f5e89161676699aacf6",
       "reviewBasis": [
-        "ordinary_b"
+        "ordinary_b",
+        "evidence/graph-disc-regularity/reviews/graph-disc-paper-review.md",
+        "evidence/graph-disc-regularity/reviews/graph-disc-scope-review.md",
+        "evidence/graph-disc-regularity/reviews/graph-disc-operator-review.md"
       ],
       "sourceChecks": [
         {
@@ -30021,13 +30128,47 @@
           "declaration": "DiscEndpointChart / discEndpointAcceptance_iff_charts",
           "line": 27,
           "materialHypotheses": "One actual normalized representative, same finite-q>2 completion, tube/map/frame/section/slice/orbits/evaluation; full index dim(L)+2, sliced index dim(L), sliced onto and kernel-evaluation onto are independent required clauses."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscSectionRegularity.lean",
+          "declaration": "GraphDiscRegularSection",
+          "line": 34,
+          "materialHypotheses": "Generic certificate extending one retained physical GraphDiscSection by a bounded operator, its derivative equality, Fredholmness, surjectivity and index equality; existence is supplied by the actual factor/product/native-fibre constructors."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscNativeRegularity.lean",
+          "declaration": "exists_graphVertexNativeFibreRegularSection_intrinsic",
+          "line": 36,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscBraneDimensions.lean",
+          "declaration": "graphDiscStageBrane_dimension",
+          "line": 50,
+          "materialHypotheses": "Finite edge type and decidable equality; intrinsic nativeStageBrane model dimension is twice card(E), for every finite stage; no disc, q, operator or regularity premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphStageDiscRegularity.lean",
+          "declaration": "exists_graphStageNativeFibreRegularSection",
+          "line": 186,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphVertexDiscRegularity.lean",
+          "declaration": "exists_graphVertexNativeFibreRegularSection",
+          "line": 130,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
         }
-      ]
+      ],
+      "graphDiscRegularityScope": "Two full-operator/index promotions only; stronger-record same-witness construction and all remaining marked/chart obligations as independently reviewed in evidence/graph-disc-regularity.json."
     },
     "round-minimal-disc-charts--remaining-sliced-operators": {
-      "nodeSha256": "0e46f0645a271d9aeae726b24aec4a5acc1fb763034ece37083d00f62841b858",
+      "nodeSha256": "695e7f8ed5c58be971a2064cfc048d1f544a092e7f178a5b9e3354251ba6874b",
       "reviewBasis": [
-        "integration-overrides/10-disc-index-referee.json"
+        "integration-overrides/10-disc-index-referee.json",
+        "evidence/graph-disc-regularity/reviews/graph-disc-paper-review.md",
+        "evidence/graph-disc-regularity/reviews/graph-disc-scope-review.md",
+        "evidence/graph-disc-regularity/reviews/graph-disc-operator-review.md"
       ],
       "sourceChecks": [
         {
@@ -30041,8 +30182,57 @@
           "declaration": "DiscEndpointChart / discEndpointAcceptance_iff_charts",
           "line": 27,
           "materialHypotheses": "One actual normalized representative, same finite-q>2 completion, tube/map/frame/section/slice/orbits/evaluation; full index dim(L)+2, sliced index dim(L), sliced onto and kernel-evaluation onto are independent required clauses."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscSectionRegularity.lean",
+          "declaration": "GraphDiscRegularSection",
+          "line": 34,
+          "materialHypotheses": "Generic certificate extending one retained physical GraphDiscSection by a bounded operator, its derivative equality, Fredholmness, surjectivity and index equality; existence is supplied by the actual factor/product/native-fibre constructors."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscNativeRegularity.lean",
+          "declaration": "exists_graphVertexNativeFibreRegularSection_intrinsic",
+          "line": 36,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscBraneDimensions.lean",
+          "declaration": "graphDiscStageBrane_dimension",
+          "line": 50,
+          "materialHypotheses": "Finite edge type and decidable equality; intrinsic nativeStageBrane model dimension is twice card(E), for every finite stage; no disc, q, operator or regularity premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphStageDiscRegularity.lean",
+          "declaration": "exists_graphStageNativeFibreRegularSection",
+          "line": 186,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphVertexDiscRegularity.lean",
+          "declaration": "exists_graphVertexNativeFibreRegularSection",
+          "line": 130,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscSlicedRegularSection.lean",
+          "declaration": "GraphDiscSlicedRegularSection",
+          "line": 36,
+          "materialHypotheses": "Generic extension of one GraphDiscRegularSection by a retained bounded two-dimensional normalization with two normalized full-kernel vectors; physical orbit jet and marked quotient/evaluation identifications are absent."
+        },
+        {
+          "path": "JainFirst/Floer/GraphStageDiscSlicedRegularity.lean",
+          "declaration": "exists_graphStageNativeFibreSlicedRegularSection",
+          "line": 213,
+          "materialHypotheses": "Finite graph and cubic incidence numbering, finite Sobolev exponent q>2, fixed original round structure and arbitrary original native Maslov-two stage evaluation-fibre point. Constructs one representative and an enriched physical section with full operator and bounded normalization together; no supplied graph-product regularity certificate. Physical orbit, native quotient/evaluation attachment remains open."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscPiMarkedChart.lean",
+          "declaration": "graphDiscPiSlicedZeroHomeomorph",
+          "line": 117,
+          "materialHypotheses": "Finite indexed original native completions, arbitrary factor residuals, active index and bounded active slice; exact homeomorphism of their product sliced zero spaces, with no physical residual, Fredholm or conformal-quotient hypothesis/conclusion."
         }
-      ]
+      ],
+      "graphDiscRegularityScope": "Two full-operator/index promotions only; stronger-record same-witness construction and all remaining marked/chart obligations as independently reviewed in evidence/graph-disc-regularity.json."
     },
     "round-minimal-disc-charts--remaining-evaluation-rank": {
       "nodeSha256": "521f85fcd47c28ae28758a6df8e2fbe5730cdde111236d8d6745881b613246a3",
@@ -30065,10 +30255,13 @@
       ]
     },
     "round-minimal-disc-charts--required-graph-regroupings": {
-      "nodeSha256": "8d55364dff544280b25011e07055f90abcc7be3fe8f3af7fb40e4abaf136b446",
+      "nodeSha256": "3ac576fecc0b9fae5cbc2f600b81d480065b4e1602439c855e7922265baecbf3",
       "reviewBasis": [
         "paperAnalyticAttachments",
-        "independent-exact-source-mathematical-review"
+        "independent-exact-source-mathematical-review",
+        "evidence/graph-disc-regularity/reviews/graph-disc-paper-review.md",
+        "evidence/graph-disc-regularity/reviews/graph-disc-scope-review.md",
+        "evidence/graph-disc-regularity/reviews/graph-disc-operator-review.md"
       ],
       "sourceChecks": [
         {
@@ -30076,8 +30269,57 @@
           "declaration": "exists_graphDiscRegroupSection",
           "line": 86,
           "materialHypotheses": "Literal original raw-source and Lp-target transport with actual manifold derivative CR identity. Complete derivative/frame/Fredholm/slice/quotient endpoint still separate."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscSectionRegularity.lean",
+          "declaration": "GraphDiscRegularSection",
+          "line": 34,
+          "materialHypotheses": "Generic certificate extending one retained physical GraphDiscSection by a bounded operator, its derivative equality, Fredholmness, surjectivity and index equality; existence is supplied by the actual factor/product/native-fibre constructors."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscNativeRegularity.lean",
+          "declaration": "exists_graphVertexNativeFibreRegularSection_intrinsic",
+          "line": 36,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscBraneDimensions.lean",
+          "declaration": "graphDiscStageBrane_dimension",
+          "line": 50,
+          "materialHypotheses": "Finite edge type and decidable equality; intrinsic nativeStageBrane model dimension is twice card(E), for every finite stage; no disc, q, operator or regularity premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphStageDiscRegularity.lean",
+          "declaration": "exists_graphStageNativeFibreRegularSection",
+          "line": 186,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphVertexDiscRegularity.lean",
+          "declaration": "exists_graphVertexNativeFibreRegularSection",
+          "line": 130,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscSlicedRegularSection.lean",
+          "declaration": "GraphDiscSlicedRegularSection",
+          "line": 36,
+          "materialHypotheses": "Generic extension of one GraphDiscRegularSection by a retained bounded two-dimensional normalization with two normalized full-kernel vectors; physical orbit jet and marked quotient/evaluation identifications are absent."
+        },
+        {
+          "path": "JainFirst/Floer/GraphStageDiscSlicedRegularity.lean",
+          "declaration": "exists_graphStageNativeFibreSlicedRegularSection",
+          "line": 213,
+          "materialHypotheses": "Finite graph and cubic incidence numbering, finite Sobolev exponent q>2, fixed original round structure and arbitrary original native Maslov-two stage evaluation-fibre point. Constructs one representative and an enriched physical section with full operator and bounded normalization together; no supplied graph-product regularity certificate. Physical orbit, native quotient/evaluation attachment remains open."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscPiMarkedChart.lean",
+          "declaration": "graphDiscPiSlicedZeroHomeomorph",
+          "line": 117,
+          "materialHypotheses": "Finite indexed original native completions, arbitrary factor residuals, active index and bounded active slice; exact homeomorphism of their product sliced zero spaces, with no physical residual, Fredholm or conformal-quotient hypothesis/conclusion."
         }
-      ]
+      ],
+      "graphDiscRegularityScope": "Two full-operator/index promotions only; stronger-record same-witness construction and all remaining marked/chart obligations as independently reviewed in evidence/graph-disc-regularity.json."
     },
     "round-minimal-disc-charts--remaining-product-transports": {
       "nodeSha256": "b1f99bf8ec8c239d86cd9eda101f0bc85ebe9e6ab8b3fdeca7e92796039056d8",
@@ -35807,10 +36049,13 @@
       ]
     },
     "round-minimal-disc-charts--remaining-full-index": {
-      "nodeSha256": "9e54bb79fd7ba7e4608c0d70570781c1264381950a7d11ffcee9d7d0fbd63450",
+      "nodeSha256": "908f3068b63ed35aa7c97a9d5380f28e1f6c2b08bd37bcab705e825ea3d03d2b",
       "reviewBasis": [
         "integration-overrides/10-disc-index-referee.json",
-        "ordinary_b"
+        "ordinary_b",
+        "evidence/graph-disc-regularity/reviews/graph-disc-paper-review.md",
+        "evidence/graph-disc-regularity/reviews/graph-disc-scope-review.md",
+        "evidence/graph-disc-regularity/reviews/graph-disc-operator-review.md"
       ],
       "sourceChecks": [
         {
@@ -35844,13 +36089,47 @@
           "line": 64,
           "fact": "Boundedly conjugated actual full product derivative is Fredholm, index additive and onto given the corresponding actual factor hypotheses.",
           "materialHypotheses": "Boundedly conjugated actual full product derivative is Fredholm, index additive and onto given the corresponding actual factor hypotheses."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscSectionRegularity.lean",
+          "declaration": "GraphDiscRegularSection",
+          "line": 34,
+          "materialHypotheses": "Generic certificate extending one retained physical GraphDiscSection by a bounded operator, its derivative equality, Fredholmness, surjectivity and index equality; existence is supplied by the actual factor/product/native-fibre constructors."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscNativeRegularity.lean",
+          "declaration": "exists_graphVertexNativeFibreRegularSection_intrinsic",
+          "line": 36,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscBraneDimensions.lean",
+          "declaration": "graphDiscStageBrane_dimension",
+          "line": 50,
+          "materialHypotheses": "Finite edge type and decidable equality; intrinsic nativeStageBrane model dimension is twice card(E), for every finite stage; no disc, q, operator or regularity premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphStageDiscRegularity.lean",
+          "declaration": "exists_graphStageNativeFibreRegularSection",
+          "line": 186,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphVertexDiscRegularity.lean",
+          "declaration": "exists_graphVertexNativeFibreRegularSection",
+          "line": 130,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
         }
-      ]
+      ],
+      "graphDiscRegularityScope": "Two full-operator/index promotions only; stronger-record same-witness construction and all remaining marked/chart obligations as independently reviewed in evidence/graph-disc-regularity.json."
     },
     "round-minimal-disc-charts--remaining-sliced-index": {
-      "nodeSha256": "4a23d5e3769188baebba686d67896b3eb2e9e60b32473eab72958e873785eaa0",
+      "nodeSha256": "102610651ba00b46e673a29c02a4685fd29cf2f2012aef5e58fa45bf85eab1d5",
       "reviewBasis": [
-        "ordinary_b"
+        "ordinary_b",
+        "evidence/graph-disc-regularity/reviews/graph-disc-paper-review.md",
+        "evidence/graph-disc-regularity/reviews/graph-disc-scope-review.md",
+        "evidence/graph-disc-regularity/reviews/graph-disc-operator-review.md"
       ],
       "sourceChecks": [
         {
@@ -35877,13 +36156,65 @@
           "line": 53,
           "fact": "Active sliced operator plus inactive full operator; both actual factors Fredholm and onto; output product sliced index additive and onto.",
           "materialHypotheses": "Active sliced operator plus inactive full operator; both actual factors Fredholm and onto; output product sliced index additive and onto."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscSectionRegularity.lean",
+          "declaration": "GraphDiscRegularSection",
+          "line": 34,
+          "materialHypotheses": "Generic certificate extending one retained physical GraphDiscSection by a bounded operator, its derivative equality, Fredholmness, surjectivity and index equality; existence is supplied by the actual factor/product/native-fibre constructors."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscNativeRegularity.lean",
+          "declaration": "exists_graphVertexNativeFibreRegularSection_intrinsic",
+          "line": 36,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscBraneDimensions.lean",
+          "declaration": "graphDiscStageBrane_dimension",
+          "line": 50,
+          "materialHypotheses": "Finite edge type and decidable equality; intrinsic nativeStageBrane model dimension is twice card(E), for every finite stage; no disc, q, operator or regularity premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphStageDiscRegularity.lean",
+          "declaration": "exists_graphStageNativeFibreRegularSection",
+          "line": 186,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphVertexDiscRegularity.lean",
+          "declaration": "exists_graphVertexNativeFibreRegularSection",
+          "line": 130,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscSlicedRegularSection.lean",
+          "declaration": "GraphDiscSlicedRegularSection",
+          "line": 36,
+          "materialHypotheses": "Generic extension of one GraphDiscRegularSection by a retained bounded two-dimensional normalization with two normalized full-kernel vectors; physical orbit jet and marked quotient/evaluation identifications are absent."
+        },
+        {
+          "path": "JainFirst/Floer/GraphStageDiscSlicedRegularity.lean",
+          "declaration": "exists_graphStageNativeFibreSlicedRegularSection",
+          "line": 213,
+          "materialHypotheses": "Finite graph and cubic incidence numbering, finite Sobolev exponent q>2, fixed original round structure and arbitrary original native Maslov-two stage evaluation-fibre point. Constructs one representative and an enriched physical section with full operator and bounded normalization together; no supplied graph-product regularity certificate. Physical orbit, native quotient/evaluation attachment remains open."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscPiMarkedChart.lean",
+          "declaration": "graphDiscPiSlicedZeroHomeomorph",
+          "line": 117,
+          "materialHypotheses": "Finite indexed original native completions, arbitrary factor residuals, active index and bounded active slice; exact homeomorphism of their product sliced zero spaces, with no physical residual, Fredholm or conformal-quotient hypothesis/conclusion."
         }
-      ]
+      ],
+      "graphDiscRegularityScope": "Two full-operator/index promotions only; stronger-record same-witness construction and all remaining marked/chart obligations as independently reviewed in evidence/graph-disc-regularity.json."
     },
     "round-minimal-disc-charts--remaining-slice-onto": {
-      "nodeSha256": "a5cced76010800aa37c08582e91cbfeff8660cd5104e8102b2da5a79959b72fd",
+      "nodeSha256": "1e817a229afa7e50456e52c5843bdbbc49231b4ede809e3462cfd70536f80c02",
       "reviewBasis": [
-        "ordinary_b"
+        "ordinary_b",
+        "evidence/graph-disc-regularity/reviews/graph-disc-paper-review.md",
+        "evidence/graph-disc-regularity/reviews/graph-disc-scope-review.md",
+        "evidence/graph-disc-regularity/reviews/graph-disc-operator-review.md"
       ],
       "sourceChecks": [
         {
@@ -35910,8 +36241,57 @@
           "line": 53,
           "fact": "Active sliced operator plus inactive full operator; both actual factors Fredholm and onto; output product sliced index additive and onto.",
           "materialHypotheses": "Active sliced operator plus inactive full operator; both actual factors Fredholm and onto; output product sliced index additive and onto."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscSectionRegularity.lean",
+          "declaration": "GraphDiscRegularSection",
+          "line": 34,
+          "materialHypotheses": "Generic certificate extending one retained physical GraphDiscSection by a bounded operator, its derivative equality, Fredholmness, surjectivity and index equality; existence is supplied by the actual factor/product/native-fibre constructors."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscNativeRegularity.lean",
+          "declaration": "exists_graphVertexNativeFibreRegularSection_intrinsic",
+          "line": 36,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscBraneDimensions.lean",
+          "declaration": "graphDiscStageBrane_dimension",
+          "line": 50,
+          "materialHypotheses": "Finite edge type and decidable equality; intrinsic nativeStageBrane model dimension is twice card(E), for every finite stage; no disc, q, operator or regularity premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphStageDiscRegularity.lean",
+          "declaration": "exists_graphStageNativeFibreRegularSection",
+          "line": 186,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphVertexDiscRegularity.lean",
+          "declaration": "exists_graphVertexNativeFibreRegularSection",
+          "line": 130,
+          "materialHypotheses": "One actual retained full original native Maslov-two representative at finite q>2, original round graph structure, full class and original completion. Construct the enriched physical section and its actual derivative together; no graph-product regularity/index premise."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscSlicedRegularSection.lean",
+          "declaration": "GraphDiscSlicedRegularSection",
+          "line": 36,
+          "materialHypotheses": "Generic extension of one GraphDiscRegularSection by a retained bounded two-dimensional normalization with two normalized full-kernel vectors; physical orbit jet and marked quotient/evaluation identifications are absent."
+        },
+        {
+          "path": "JainFirst/Floer/GraphStageDiscSlicedRegularity.lean",
+          "declaration": "exists_graphStageNativeFibreSlicedRegularSection",
+          "line": 213,
+          "materialHypotheses": "Finite graph and cubic incidence numbering, finite Sobolev exponent q>2, fixed original round structure and arbitrary original native Maslov-two stage evaluation-fibre point. Constructs one representative and an enriched physical section with full operator and bounded normalization together; no supplied graph-product regularity certificate. Physical orbit, native quotient/evaluation attachment remains open."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscPiMarkedChart.lean",
+          "declaration": "graphDiscPiSlicedZeroHomeomorph",
+          "line": 117,
+          "materialHypotheses": "Finite indexed original native completions, arbitrary factor residuals, active index and bounded active slice; exact homeomorphism of their product sliced zero spaces, with no physical residual, Fredholm or conformal-quotient hypothesis/conclusion."
         }
-      ]
+      ],
+      "graphDiscRegularityScope": "Two full-operator/index promotions only; stronger-record same-witness construction and all remaining marked/chart obligations as independently reviewed in evidence/graph-disc-regularity.json."
     },
     "capped-weights--proper-stage-disc-profile": {
       "nodeSha256": "97ac5e95a373cf99523ab49be799cccadc291dd8888c968766bbf6e8c61d1212",
@@ -37646,7 +38026,38 @@
     "JainFirst/Pairwise/OrdinaryStagePreglueErrorAudit.lean": "e94cbd78c62ede315db703bc9ebbbc629fc0c3b98b7bdc70b58baf73bf848abc",
     "JainFirst/Pairwise/OrdinaryStagePreglueFrame.lean": "d558ef452de03fc1dbb86f9c9da671803986527e2b4aef2f995fa6902f267d64",
     "JainFirst/Pairwise/OrdinaryStagePreglueRawBackground.lean": "25fb4a96393de020987d0485681b11b1153ed609ce9c8cfd091e5638a3918330",
-    "JainFirst/Pairwise/OrdinaryStagePreglueSection.lean": "0f05b7b25a2d656a94bf31a6e45bb429ae05f3ebbc516cbd5c0d9d1acbedd226"
+    "JainFirst/Pairwise/OrdinaryStagePreglueSection.lean": "0f05b7b25a2d656a94bf31a6e45bb429ae05f3ebbc516cbd5c0d9d1acbedd226",
+    "JainFirst/Floer/GraphActiveDiscRegularity.lean": "802eb9d94c6a932d51d9fac6218db18121d58c999f333cbc51dbc19a679a1d46",
+    "JainFirst/Floer/GraphActiveDiscSliceNormalization.lean": "da33aed4f66dbce77cb8f78d4e880caf15956a353983f5d5124d9f36d3e54845",
+    "JainFirst/Floer/GraphActiveDiscSlicedSection.lean": "515c4632d3178a4da394ec9d9a5ff072d08a6e8e81c0234b8754de11e22f524b",
+    "JainFirst/Floer/GraphCliffordDiscRegularity.lean": "1938b13017087d8eb282673b3b64fc6da109b075d1bdf4380ec8ce45e1f643d4",
+    "JainFirst/Floer/GraphCliffordDiscSlicedRegularity.lean": "1d49f30bf5bfea107fbb13ae5b5a03d0eab1789987e88d8c33b079b9e86f1c85",
+    "JainFirst/Floer/GraphConstantDiscCoordinates.lean": "4dc1a83e1cd1167fd7cf6c0e8d4356cf80aa04a987aaefc58bbf68ec13d4f1a7",
+    "JainFirst/Floer/GraphConstantDiscFredholm.lean": "ca88bd163fa8a41ea53603a6285b78e11813bc41eb3fe491860bf1f726d9e79c",
+    "JainFirst/Floer/GraphConstantDiscLinearization.lean": "51e2869c5bcc25878d8399926cff8acfec9c5a6a11d243e4c9a310081becf471",
+    "JainFirst/Floer/GraphConstantDiscRegularSection.lean": "cba4d31352fd125bfbad3425ed7462d9a4fd7dd0f1056d7c9e861f5247935149",
+    "JainFirst/Floer/GraphConstantRoundRegularity.lean": "e468f6d4df0e6e6772a6e9ccfd41b90648e0247556fa6bcf68fef57f6947e96e",
+    "JainFirst/Floer/GraphDiscActiveFactor.lean": "90d5ffbee4668a63fa19c340b7ce8029f1113d7b54293bd02c47f02e083cc430",
+    "JainFirst/Floer/GraphDiscBraneDimensions.lean": "76439bc6f43869be018421488f9502ee1613e15962f12eb21eb709c9564c0424",
+    "JainFirst/Floer/GraphDiscNativeRegularity.lean": "80b19d5832e4985b68cc27c67f53ca0b6f3824317fa6475f6be4b216dba0b414",
+    "JainFirst/Floer/GraphDiscPiMarkedChart.lean": "066aead537b32fc83c5b64ed80a445787b2b3f53f9cd89db9e3a6e36d2295c5c",
+    "JainFirst/Floer/GraphDiscPiRegularSection.lean": "44a346e3a5c0d73cc235e9be0f0824be6919f846d997ba81f6e9531c9c21a3a6",
+    "JainFirst/Floer/GraphDiscPiRegularity.lean": "69ffebf932c14f1874a42bb7875afca2ab68b8a4d7ccbd6eacf7256f1eca5ecb",
+    "JainFirst/Floer/GraphDiscPiSlicedRegularity.lean": "77f1b0a36c228dc9289f0f79a7b4b903824439fb57df2bbd0ce6f79d81e70f90",
+    "JainFirst/Floer/GraphDiscPiSlicedSection.lean": "7051fdc894b975e6995eae90d586ba403984a839e26696444680872c0bed92b9",
+    "JainFirst/Floer/GraphDiscProductRegularity.lean": "cb8e8fd9d85711e24b542d4b47ba61840af89854745c53ea3657bc1b7910752d",
+    "JainFirst/Floer/GraphDiscProductSlicedSection.lean": "6df806dce2bc1014f342451f3771af37715c244d3b252ac4b2d81b5ef2304810",
+    "JainFirst/Floer/GraphDiscRegroupRegularity.lean": "7879f317c8151a5c0b11a1bc30683c0ed23340385424e0ff9da1663d6434d6cf",
+    "JainFirst/Floer/GraphDiscRegroupSlicedSection.lean": "e5531bce24cb1c242524e09a58460c7a10c14d65dc277604f40699c451a7c93a",
+    "JainFirst/Floer/GraphDiscRightSliceNormalization.lean": "c8b5ccdf290d552805068fe819489efad85e85cb3c312039d9c82fa1bddfa99d",
+    "JainFirst/Floer/GraphDiscSectionRegularity.lean": "d70e58c92a4af5f8240f62eba8c42b82fa64e6a1733ab67fefd8259373a3d642",
+    "JainFirst/Floer/GraphDiscSliceNormalization.lean": "8f6773da0552f92ea0490e52a9d65d6d21937be90a1aa284292209b7bdbbdb4e",
+    "JainFirst/Floer/GraphDiscSlicedRegularSection.lean": "0dfb3861dda220f0a382f50d74e10d3af399054bfbac3fc1c4477c0fd45e4c33",
+    "JainFirst/Floer/GraphStageDiscRegularity.lean": "9a6e4b4583320ea672f2b4ee33e79266c220ba166e51b0226ca5aa93d1d08db6",
+    "JainFirst/Floer/GraphStageDiscSlicedRegularity.lean": "7b72bbf8884b719f14bdaf2133d6c7af3f9ff3bc09e2ee8698bc2dfed76345fd",
+    "JainFirst/Floer/GraphVertexDiscRegularity.lean": "8aeca2022fd9b5a411993c2f5cf3ba6252ae4f8e5d75935fdad53f782615cf30",
+    "JainFirst/Floer/GraphVertexDiscSlicedRegularity.lean": "889ebba06d23162946f72092ebb41f3703e09c22f6f0a819002219e81d63ccb0",
+    "JainFirst/Floer/GraphDiscRegularityAudit.lean": "35cf5dc083110c61beafdaefc2ea03ac6b57410ae82f9a8a338cb244de76b133"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -37708,7 +38119,11 @@
     "evidence/complete-source-audit/integration/90-final-disc-pruning.json": "0a04b6f0e4245db9469b002bdfda6137be85f6fd6c8019f1678240f15b228aa2",
     "evidence/complete-source-audit/discs/final_candidate_review.md": "3e1cca9fdfce0ecabfb67e23a0b68f2d1d07532c0f1bf895f575275da117b60b",
     "evidence/complete-source-audit/prepush_merge_review.json": "bfb952952d00cf2ced44dd45529dc4e4084530126e4b7e5c094c341e6ff9fd59",
-    "evidence/native-disc-graph-attachments-review.json": "134294a884d9eb9d0bcc318dc7d0278e9b29d6a92492eb69f65c6c8288eb9081"
+    "evidence/native-disc-graph-attachments-review.json": "134294a884d9eb9d0bcc318dc7d0278e9b29d6a92492eb69f65c6c8288eb9081",
+    "evidence/graph-disc-regularity/reviews/graph-disc-paper-review.md": "1520a56d97f8918aa81f83573db448846699742636d576fcbf1174910ea68304",
+    "evidence/graph-disc-regularity/reviews/graph-disc-scope-review.md": "f371ae63f93a7009be927f6f992dcdd171278d900cba4538728c035325795153",
+    "evidence/graph-disc-regularity/reviews/graph-disc-operator-review.md": "6f1cca85447421cf92984233041cfdfb8b2f0c8fe210b6301188b708d5974169",
+    "evidence/graph-disc-regularity/reviews/graph-disc-integration-review.md": "57f528d976fad7690922e1ea125a8ad4e7b66913c6f3420d0be3d41554619c69"
   },
   "newLocalKernelVerification": false,
   "leanSourcesChangedByAudit": false,
@@ -38200,5 +38615,40 @@
     "evidence": "evidence/paper-analytic-attachments.json",
     "verification": "All 29 new sources passed strict local checks. Three disjoint exhaustive actual-origin/public/Std3 audits and independent source/action reviews passed. Imported dependencies remain at their separately recorded boundary; no fresh whole-project strict replay is claimed.",
     "scope": "Actual original native graph-disc nonlinear sections and restored all-stage physical preglue error. Original cylindrical ordinary count sections and joint initial weight selection are supporting reductions; full moving-boundary comparison/homotopy Fredholm action remains Open."
+  },
+  "graphDiscRegularity": {
+    "date": "2026-12-04",
+    "baseMain": "71d8253637b73d2daa47afcfb083498cf5a9eba7",
+    "initialSnapshot": "cb7516f11d58ae2994700902697cec3a4ca8a486",
+    "actions": [
+      "round-minimal-disc-charts--remaining-full-operators",
+      "round-minimal-disc-charts--remaining-full-index",
+      "round-minimal-disc-charts--remaining-sliced-operators",
+      "round-minimal-disc-charts--remaining-sliced-index",
+      "round-minimal-disc-charts--remaining-slice-onto",
+      "round-minimal-disc-charts--remaining-marked-quotients",
+      "round-minimal-disc-charts--required-graph-regroupings",
+      "round-minimal-disc-charts"
+    ],
+    "statusChanges": {
+      "round-minimal-disc-charts--remaining-full-operators": "open -> proved",
+      "round-minimal-disc-charts--remaining-full-index": "open -> proved"
+    },
+    "statusUnchanged": {
+      "round-minimal-disc-charts--remaining-sliced-operators": "open",
+      "round-minimal-disc-charts--remaining-sliced-index": "open",
+      "round-minimal-disc-charts--remaining-slice-onto": "open",
+      "round-minimal-disc-charts--remaining-marked-quotients": "open",
+      "round-minimal-disc-charts--required-graph-regroupings": "open",
+      "round-minimal-disc-charts": "open"
+    },
+    "addedActions": [],
+    "retiredActions": [],
+    "arrowsAdded": 0,
+    "arrowsRemoved": 0,
+    "previousRecords": "atomic/history/graph-disc-regularity-before.json",
+    "evidence": "evidence/graph-disc-regularity.json",
+    "verification": "All 31 additive sources passed strict local checking. The exhaustive audit checks 30 actual module origins, 569 declarations including 218 private, and 102 required exported public heads; recursive axioms are exactly propext, Classical.choice and Quot.sound. Independent mathematical, scope and paper reviews passed. Imported dependencies retain their recorded verification boundary; no fresh whole-project rebuild is claimed.",
+    "scope": "Actual full original vertex/stage disc derivatives, onto Fredholm and intrinsic index dim(L)+2. Original-source normalized slice and completed zero-set product equivalences provide supporting progress. Physical orbit, native marked-chart/evaluation and complete Hamiltonian-image endpoints remain Open."
   }
 }
