@@ -167,17 +167,6 @@
       ]
     },
     {
-      "id": "generic-strip-data",
-      "title": "Select regularity for every nonstationary strip",
-      "group": "Weighted strip analysis",
-      "needs": [
-        "strip-fredholm",
-        "decay",
-        "generic-strip-data--frozen-family",
-        "generic-strip-data--same-hamiltonian"
-      ]
-    },
-    {
       "id": "generic-strip-data--frozen-family",
       "title": "Retain the frozen chord neighborhoods",
       "group": "Weighted strip analysis",
@@ -1416,9 +1405,20 @@
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "ordinary-stage-data",
-        "generic-strip-data",
-        "mixed-regularity--selected-fredholm",
-        "mixed-regularity--admissible-perturbation-region"
+        "mixed-regularity--admissible-perturbation-region",
+        "mixed-regularity--selected-weight",
+        "mixed-regularity--selected-physical-section",
+        "mixed-regularity--selected-end-jets"
+      ]
+    },
+    {
+      "id": "mixed-regularity--base-stage",
+      "title": "Prove base-stage regularity from the local datum",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "ordinary-stage-data",
+        "mixed-regularity--selected-weight",
+        "varying-vertex-data"
       ]
     },
     {
@@ -3289,7 +3289,8 @@
       "needs": [
         "cylindrical-test-curves--admissible-perturbations",
         "cylindrical-test-curves--all-strip-fredholm",
-        "mixed-regularity"
+        "mixed-regularity",
+        "mixed-regularity--base-stage"
       ]
     },
     {
@@ -4747,7 +4748,8 @@
         "continuation-maps--fixed-index-energy",
         "cylindrical-comparison--actual-index-attachment",
         "continuation-homotopies--negative-bubble-remainder",
-        "cylindrical-window"
+        "cylindrical-window",
+        "mixed-regularity--base-stage"
       ]
     },
     {
@@ -4913,7 +4915,8 @@
         "ordinary-low-dimensional-compactification",
         "cylindrical-window",
         "cylindrical-test-curves--all-strip-fredholm",
-        "cylindrical-test-curves--all-strip-regularity"
+        "cylindrical-test-curves--all-strip-regularity",
+        "mixed-regularity--base-stage"
       ]
     },
     {
@@ -4986,7 +4989,8 @@
         "continuation-maps--fixed-index-energy",
         "cylindrical-comparison--actual-index-attachment",
         "continuation-homotopies--negative-bubble-remainder",
-        "cylindrical-window"
+        "cylindrical-window",
+        "mixed-regularity--base-stage"
       ]
     },
     {
@@ -4996,7 +5000,8 @@
       "needs": [
         "continuation-maps--one-dimensional-compactification",
         "continuation-regularity",
-        "continuation-analysis--end-jets"
+        "continuation-analysis--end-jets",
+        "mixed-regularity--base-stage"
       ]
     },
     {

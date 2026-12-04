@@ -3928,7 +3928,7 @@
       "files": [
         "JainFirst/NativeInterface/V2/Gluing.lean"
       ],
-      "evidence": "Unmet obligation in the original record; supporting references do not establish this claim.",
+      "evidence": "Unmet obligation in the original record; supporting references do not establish this claim. Update, 4–5 Dec (mixed-regularity): mixed-regularity is Formalized for every strip of the stages s ≠ ∅, stationary strips included. At a stationary strip — the strip side of a minimal-disc face — the retained linearization is onto (stationaryRetainedRegular, JainFirst/Unconditional/StageRegularity/Stationary/Main.lean); its proof conjugates it to the invertible constant end model, so invertibility is available there although it is not exported. Uniformity in the neck length, the marked point and the disc side remain this action.",
       "legacyId": "uniform-right-inverse",
       "group": "Nonlinear gluing",
       "paper": "foundations",
@@ -6874,20 +6874,40 @@
     {
       "id": "mixed-regularity",
       "title": "Select a member with onto stage derivatives",
-      "statement": "There is a member P of the class of coherent stage families of ordinary-stage-data such that every relevant all-index ordinary strip of P has surjective actual state derivative.",
-      "status": "open",
+      "statement": "For axes a generic for all stages, every local packet (F, aL), every weight δ that is a weight of every member of the class 𝒫(a, F, aL) of ordinary-stage-data (in particular the retained weight of mixed-regularity--selected-weight, obtained below the cap ε(a) before the member) and every member P₀, there is a member P of 𝒫(a, F, aL), chosen after δ and equal to P₀ at the base stage and, when the final supports are disjoint, at the full stage, such that for every stage s ≠ ∅ and every actual native strip u of P(s) between two chords of that stage — stationary or not, of any index — the linearization of the retained completed physical section Cᵤ of mixed-regularity--selected-physical-section (its derivative at the centre, from the weight-δ completion W^{1,4}_δ of its moving trace planes to L⁴ of the e^{δ|s|}-weighted residual) is onto. With the collar U and the family of mixed-regularity--admissible-perturbation-region, chosen from a alone, P can be taken to be the member with the family's datum at a parameter p, for every p in a residual set of the Hilbert parameter space Λ depending on δ. The full stage with disjoint final supports has no chords. Nothing is claimed for the strips of the base stage P(∅) (action mixed-regularity--base-stage).",
+      "status": "proved",
       "needs": [
         "ordinary-stage-data",
-        "generic-strip-data",
-        "mixed-regularity--selected-fredholm",
-        "mixed-regularity--admissible-perturbation-region"
+        "mixed-regularity--admissible-perturbation-region",
+        "mixed-regularity--selected-weight",
+        "mixed-regularity--selected-physical-section",
+        "mixed-regularity--selected-end-jets"
       ],
       "files": [
-        "JainFirst/NativeInterface/V2/Analysis.lean",
-        "JainFirst/Pairwise/GraphEndpoint.lean"
+        "JainFirst/Unconditional/StageRegularity/Interfaces.lean",
+        "JainFirst/Unconditional/StageRegularity/Assembly.lean",
+        "JainFirst/Unconditional/StageRegularity/Main/Action.lean",
+        "JainFirst/Unconditional/StageRegularity/Main/AllStrips.lean",
+        "JainFirst/Unconditional/StageRegularity/Main/ResidualMember.lean",
+        "JainFirst/Unconditional/StageRegularity/Main/Audit.lean",
+        "JainFirst/Unconditional/StageRegularity/Joint/Section.lean",
+        "JainFirst/Unconditional/StageRegularity/Universal/AtVisit.lean",
+        "JainFirst/Unconditional/StageRegularity/Frame/ConjugacyCentred.lean",
+        "JainFirst/Unconditional/StageRegularity/Readout/WeightedReadout.lean",
+        "JainFirst/Unconditional/StageRegularity/Centers/JointCenters.lean",
+        "JainFirst/Unconditional/StageRegularity/Residual/Stratum.lean",
+        "JainFirst/Unconditional/StageRegularity/Stationary/Main.lean",
+        "JainFirst/Unconditional/StagePerturbation/Main.lean",
+        "JainFirst/Unconditional/StagePerturbation/Family.lean",
+        "JainFirst/Unconditional/SelectedSection/Main.lean",
+        "JainFirst/Unconditional/SelectedEndJets/Main.lean",
+        "JainFirst/Unconditional/SelectedWeight/Main.lean",
+        "JainFirst/Unconditional/SelectedWeight/ConsumerFit.lean",
+        "JainFirst/Native/StripAnalysis/RelativeSardSmalePullback.lean",
+        "JainFirst/Floer/V4/PairExistence/RoundGraphRelativeGenericStrips.lean"
       ],
-      "assumptions": "This action selects the member P used by all count fields, so it must include every genericity requirement on P. Its inputs are to be read for every member of the class, because they are used before the member is chosen. The member has to be produced inside the class, keeping the Hamiltonians, the fixed time-boundary values and the round chord ends (OrdinaryStageFamily.changeInterior); nonstationary strips must be shown to leave the round neighbourhoods of the chord graphs. The empty stage is fixed in the class, so its regularity has to come from the selected local datum.",
-      "evidence": "Open application of all-index regular selection to the same coherent family P and its retained physical sections. The exact family/admissibility and same-section identifications remain to be constructed. Restricted fixed-zero-H finite-joint results are preserved outside this chosen route. UPDATE 4 Dec: the class of ordinary-stage-data and its member-independent properties are formalized in JainFirst/Unconditional/OrdinaryStage; no member is selected there and no regularity is proved. Update, 4 Dec: mixed-regularity--selected-fredholm is Formalized for the retained sections (selectedSection, JainFirst/Unconditional/SelectedSection) of every member at the stages s ≠ ∅; the surjectivity statements of this action are about the linearizations of exactly those sections. Update, 4 Dec (perturbation family): mixed-regularity--admissible-perturbation-region is Formalized (JainFirst/Unconditional/StagePerturbation). This action can cite it for: the closed collar U of all chord starts; the one Hilbert family on Λ for all height stages; the members perturbedMember P fam hU p of the class (the family's datum at the height stages, P elsewhere, the round reference at the parameter 0); the frozen boundary times and chord neighbourhoods common to all parameters; and the visits of every nonstationary strip of every member at every height stage, which discharges the requirement that nonstationary strips leave the round neighbourhoods. It still owns: the joint section in state and parameter and its parameter derivative; the ambient parameter action and its surjectivity at a visit; universal surjectivity at a visit; the Sard–Smale selection for each height stage and chord pair and the finite intersection in Λ; the identification with the selectedSection linearization at the selected weight; the base stage from the local datum; the all-index and stationary-strip bookkeeping.",
+      "assumptions": "Finite graph G with incidence enumeration φ; axes generic for all stages. The member is produced inside the class (OrdinaryStageFamily.changeInterior through perturbedMember), keeping the Hamiltonians, the round time-boundary values and the round chord ends; it agrees with P₀ off the height stages. The inputs are read for every member, because the weight must serve every parameter of the family before the member is chosen. One weight: regularity is claimed at the given δ only. Nonstationary strips leave the round chord neighbourhoods by the visits of admissible-perturbation-region. The selection covers every genericity requirement on the strips of P(s), s ≠ ∅ (all indices; stationary strips are regular for every member by the invertible constant end model). The empty stage is fixed in the class and is the same for every member, so no choice of P affects it; its native regularity (product nondegeneracy, product end gap above δ, product section, transfer of the local regularity) is the separate action mixed-regularity--base-stage.",
+      "evidence": "mixedRegularityAll and mixedRegularityAllOrder (StageRegularity/Main/AllStrips.lean) and the residual form residualRegularMember (Main/ResidualMember.lean) are proved with no hypothesis beyond the graph data; the nonstationary forms are mixedRegularity and mixedRegularityOrder (Main/Action.lean). Checked assembly mixedRegularity_of_packages (Assembly.lean) from three package statements: jointCentersExist (Centers/JointCenters.lean; a joint centre at every nonstationary strip, from the joint section in state and parameter jointSectionExists, universal surjectivity at a visit universalAtVisit, and Fredholmness by conjugacy from the weight's Fredholm witness), residualRegular (Residual/Stratum.lean; the Sard–Smale selection on every chord stratum, with the weighted readout weightedReadout placing every nearby strip of every nearby parameter in a centre's chart, and a countable intersection over stages and chords), and frameConjugacy (Frame/ConjugacyCentred.lean; the derivative at any state of any chart of a strip is conjugate by isomorphisms to the linearization of any completed section of that strip, in particular the retained one). Stationary strips: stationaryRetainedRegular (Stationary/Main.lean), from the constant frame, the conjugacy and the invertible constant end model of the weight. The residual set is nonempty because the parameter space is a complete Hilbert space. Route: the first-height proof of generic-strip-data (RoundGraphRelativeGenericStrips.lean and its closure) carried over to the height stages; manuscript lines 757–766 and 2640–2759. The Fredholm input is the witness of the weight (stageWeight_fredholmAt), equivalent by frameConjugacy to mixed-regularity--selected-fredholm. The selection does not use the native weighted inverse of mixed-regularity--selected-actual-weighted-inverse. Strict local Lean builds with receipts for 41 modules; enforced three-axiom audits (Main/Audit.lean and the package audits); independent statement referee with its own compiled check (the weight hypothesis is satisfiable; an actual member with all strips regular; the local selector is accepted; onto but not injective at nonstationary strips; the residual form): blueprint/evidence/regularity-actions-mixed-regularity-referee.md.",
       "legacyId": "mixed-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -6897,6 +6917,27 @@
         "weight": "mixed-regularity--selected-weight",
         "section": "mixed-regularity--selected-physical-section"
       }
+    },
+    {
+      "id": "mixed-regularity--base-stage",
+      "title": "Prove base-stage regularity from the local datum",
+      "statement": "For axes a generic for all stages, the local packet (F, aL) and the weight δ retained by mixed-regularity--selected-weight (the local selector at the cap ε(a), with its per-factor acceptance at δ), the base datum P(∅) — the vertex product of the local datum, the same for every member of 𝒫(a, F, aL) — has nondegenerate product chords, δ lies below a realized end spectral gap of every product chord, and every actual native strip u of P(∅) between two product chords, stationary or not, is the centre of a realized native section chart at weight δ (vertex brane and empty-stage brane) whose derivative at u is onto.",
+      "status": "open",
+      "needs": [
+        "ordinary-stage-data",
+        "mixed-regularity--selected-weight",
+        "varying-vertex-data"
+      ],
+      "files": [
+        "JainFirst/Unconditional/StageRegularity/Interfaces.lean",
+        "JainFirst/Unconditional/SelectedWeight/Interfaces.lean"
+      ],
+      "evidence": "Open. Split off from mixed-regularity by its statement referee (blueprint/evidence/regularity-actions-mixed-regularity-referee.md): the old record assigned the base stage to that action, but the retained sections exist only at the stages s ≠ ∅ and the selection of the member cannot affect P(∅). Lean shapes of the statement, neither proved: BaseStageNativeAdmissible (JainFirst/Unconditional/SelectedWeight/Interfaces.lean) for the gaps and BaseStageNativeRegular (JainFirst/Unconditional/StageRegularity/Interfaces.lean) for the onto derivative, to be extended to stationary strips, together with product nondegeneracy at ∅. Not provable from the proved inputs today: it needs product nondegeneracy, a product end gap above δ (the elementary product bound gives only the minimal factor gap divided by the square root of the number of vertices), a product section chart and the transfer of the per-factor regularity of the local selector to the product. The gap part overlaps continuation-analysis--common-weight. The count fields at ∅ do not need it (baseZero uses topologically isolated strips, the product transfer and the vertex model); it is needed where P(∅) is a regular continuation endpoint (replaceEdge ∅ e).",
+      "legacyId": "mixed-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "assumptions": "Use the same axes, local packet and retained weight as mixed-regularity--selected-weight and the base datum fixed by the class of ordinary-stage-data. The statement is about P(∅) only and does not depend on the member. The per-factor regularity at δ is the local selector's acceptance (varying-vertex-data); the product statement is this action."
     },
     {
       "id": "mixed-regularity--native-quotient-coverage",
@@ -13692,12 +13733,13 @@
       "needs": [
         "cylindrical-test-curves--admissible-perturbations",
         "cylindrical-test-curves--all-strip-fredholm",
-        "mixed-regularity"
+        "mixed-regularity",
+        "mixed-regularity--base-stage"
       ],
       "files": [
         "JainFirst/Unconditional/CrossBlock/Interface.lean"
       ],
-      "evidence": "No accepted full-family genericity construction is supplied by the end/split packets.",
+      "evidence": "No accepted full-family genericity construction is supplied by the end/split packets. Update, 4–5 Dec (mixed-regularity): mixed-regularity is Formalized for the strips of the stages s ≠ ∅ of the selected member (mixedRegularityAll, JainFirst/Unconditional/StageRegularity). This action is about strips of the cylindrical datum; what it takes from mixed-regularity is to be fixed by its lane. Because this action is on the continuation route, where the base stage P(∅) is an endpoint, the new Open action mixed-regularity--base-stage is added as an input (statement referee of mixed-regularity).",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -19766,7 +19808,8 @@
         "continuation-maps--fixed-index-energy",
         "cylindrical-comparison--actual-index-attachment",
         "continuation-homotopies--negative-bubble-remainder",
-        "cylindrical-window"
+        "cylindrical-window",
+        "mixed-regularity--base-stage"
       ],
       "files": [
         "JainFirst/Floer/ContinuationCore.lean",
@@ -19775,7 +19818,7 @@
         "JainFirst/NativeInterface/V2/Boundary.lean"
       ],
       "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Retain the actual K, full fixed ends, boundary tracks and Fredholm index. Construct continuation-specific extraction and exclude bubbling and end breaking using the actual index losses and endpoint regularity; no energy cutoff or ordinary-strip translation quotient is introduced. Autonomous endpoint compactness supports only its identified limiting pieces.",
-      "evidence": "Open full continuation compactness. ChartCompactness:117 is confined to an interior chart; BoundaryCompactness:51 is fixed-boundary value convergence under supplied chart/scaled-gradient bounds. Neither constructs full continuation building extraction or rules out breaking.",
+      "evidence": "Open full continuation compactness. ChartCompactness:117 is confined to an interior chart; BoundaryCompactness:51 is fixed-boundary value convergence under supplied chart/scaled-gradient bounds. Neither constructs full continuation building extraction or rules out breaking. Update, 4–5 Dec (base stage): mixed-regularity is Formalized for the stages s ≠ ∅ only. Native regularity of the base stage P(∅) — where it is a regular endpoint of this action — is the new Open action mixed-regularity--base-stage (product nondegeneracy, product end gap above the retained weight, a product section chart with onto derivative), now an input here.",
       "legacyId": "continuation-maps",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -20253,14 +20296,15 @@
         "ordinary-low-dimensional-compactification",
         "cylindrical-window",
         "cylindrical-test-curves--all-strip-fredholm",
-        "cylindrical-test-curves--all-strip-regularity"
+        "cylindrical-test-curves--all-strip-regularity",
+        "mixed-regularity--base-stage"
       ],
       "files": [
         "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
         "JainFirst/NativeInterface/V2/Boundary.lean"
       ],
       "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Identify each limiting end equation, brane, full chord carrier, index and weight with the identical selected endpoint. Ordinary S/P compactification supports only an end piece proved equal to that S/P datum. Supply remaining actual endpoint compactifications separately within this action. No statement here compactifies the central s-dependent continuation component.",
-      "evidence": "Open endpoint application. EndWindows:110/143/179 and228 retain the exact ordinary equation/energy on translated end windows, not a full end profile or its compactification.",
+      "evidence": "Open endpoint application. EndWindows:110/143/179 and228 retain the exact ordinary equation/energy on translated end windows, not a full end profile or its compactification. Update, 4–5 Dec (base stage): mixed-regularity is Formalized for the stages s ≠ ∅ only. Native regularity of the base stage P(∅) — where it is a regular endpoint of this action — is the new Open action mixed-regularity--base-stage (product nondegeneracy, product end gap above the retained weight, a product section chart with onto derivative), now an input here.",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -20453,14 +20497,15 @@
         "continuation-maps--fixed-index-energy",
         "cylindrical-comparison--actual-index-attachment",
         "continuation-homotopies--negative-bubble-remainder",
-        "cylindrical-window"
+        "cylindrical-window",
+        "mixed-regularity--base-stage"
       ],
       "files": [
         "JainFirst/Floer/ContinuationCore.lean",
         "JainFirst/NativeInterface/V2/Boundary.lean"
       ],
       "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. This is a fixed-K fibre, without quotient by translation. Prove actual extraction, matching and exclusion of unwanted bubbles or breakings using the same full continuation index and actual regular endpoint operators.",
-      "evidence": "Open full continuation one-dimensional compactification. Zero-dimensional finiteness alone gives no chain-map equation.",
+      "evidence": "Open full continuation one-dimensional compactification. Zero-dimensional finiteness alone gives no chain-map equation. Update, 4–5 Dec (base stage): mixed-regularity is Formalized for the stages s ≠ ∅ only. Native regularity of the base stage P(∅) — where it is a regular endpoint of this action — is the new Open action mixed-regularity--base-stage (product nondegeneracy, product end gap above the retained weight, a product section chart with onto derivative), now an input here.",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -20482,14 +20527,15 @@
       "needs": [
         "continuation-maps--one-dimensional-compactification",
         "continuation-regularity",
-        "continuation-analysis--end-jets"
+        "continuation-analysis--end-jets",
+        "mixed-regularity--base-stage"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Gluing.lean",
         "JainFirst/Floer/ContinuationCore.lean"
       ],
       "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Keep the actual continuation component, ordinary end component, matching chord and coefficients. Prove recovery and uniqueness/coverage for the full K operator; do not replace the continuation component by an autonomous strip.",
-      "evidence": "Open continuation-specific gluing. The existing ordinary strip gluing theorem does not supply this collar.",
+      "evidence": "Open continuation-specific gluing. The existing ordinary strip gluing theorem does not supply this collar. Update, 4–5 Dec (base stage): mixed-regularity is Formalized for the stages s ≠ ∅ only. Native regularity of the base stage P(∅) — where it is a regular endpoint of this action — is the new Open action mixed-regularity--base-stage (product nondegeneracy, product end gap above the retained weight, a product section chart with onto derivative), now an input here.",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -22657,16 +22703,13 @@
         {
           "path": "JainFirst/Floer/V4/PairExistence/RoundGraphRelativeCenteredRegularity.lean",
           "sourceSha256": "6b02eb1ed9881624a3227e0529547bcef8612d87a342e84ceb45e308e77d2cd3",
-          "activeSupport": [
-            "generic-strip-data"
-          ],
+          "activeSupport": [],
           "role": "Source support at the exact recorded per-action scope; Open applications remain unproved."
         },
         {
           "path": "JainFirst/Floer/V4/PairExistence/RoundGraphRelativeGenericStrips.lean",
           "sourceSha256": "0c05e062c01e9ff18e72bcc7c54ad6e56966ccc90e61ef378e6b095a378ca833",
           "activeSupport": [
-            "generic-strip-data",
             "generic-strip-data--frozen-family",
             "generic-strip-data--same-hamiltonian"
           ],

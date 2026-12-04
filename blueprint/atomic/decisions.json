@@ -122,8 +122,8 @@
       "reason": "Required by the precise action(s): ordinary-stage-data--chord-finiteness"
     },
     "generic-strip-data": {
-      "action": "keep",
-      "reason": "Complete source audit: this precise action is required by mixed-regularity. Its hypotheses, source scope and same-witness input contract are reviewed in evidence/complete-source-audit.json."
+      "action": "preserve-only",
+      "reason": "Preserved outside the active graph: its only consumer, mixed-regularity, is formalized by carrying its proof over to the height stages and does not use its conclusion (statement referee recorded under stageRegularMember in evidence/complete-source-audit.json). The record stays in this catalogue; the Lean sources are unchanged and their general lemmas remain in use."
     },
     "generic-strip-data--frozen-family": {
       "action": "keep",
@@ -1467,7 +1467,7 @@
     },
     "mixed-regularity": {
       "action": "keep",
-      "reason": "Complete source audit: this precise action is required by uniform-right-inverse, uniform-right-inverse--proper-stage, ordinary-index-two-bubble-control, local-index-gluing--proper-stage-recovered-index-two, strip-compactness--regular-quotient-isolation, pair-square--curved-identity, mixed-regularity--native-quotient-coverage, mixed-regularity--smooth-completed-translation, cylindrical-test-curves--all-strip-regularity, strip-gluing--stage-completed-correction. Its hypotheses, source scope and same-witness input contract are reviewed in evidence/complete-source-audit.json."
+      "reason": "The member selection used by all count fields. Recorded as Formalized after the statement referee (stageRegularMember in evidence/complete-source-audit.json), for the stages s ≠ ∅; the base stage is split off as mixed-regularity--base-stage; inputs are the five actions whose conclusions the proof uses."
     },
     "mixed-regularity--native-quotient-coverage": {
       "action": "keep",
@@ -4172,6 +4172,10 @@
     "equation-convergence--punctured-level-clauses": {
       "action": "keep",
       "reason": "This precise action is required by ordinary-low-dimensional-compactification: the map and smooth clauses of the original-topology convergence at the stationary principal vertex of a minimal-disc limit, which carries a node flag. Added after the statement referee of equation-convergence found that no action owned it (principalEquationPassage in evidence/complete-source-audit.json)."
+    },
+    "mixed-regularity--base-stage": {
+      "action": "keep",
+      "reason": "Required where the base stage P(∅) is a regular endpoint of an ordinary continuation (replaceEdge ∅ e). Split off from mixed-regularity, which is formalized for the stages s ≠ ∅, after its statement referee (stageRegularMember in evidence/complete-source-audit.json)."
     }
   }
 }
