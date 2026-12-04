@@ -8397,37 +8397,42 @@
       "id": "degree-energy-bound--vertex-maslov-degree",
       "title": "Calibrate the actual vertex Maslov integer",
       "statement": "The actual full graph-vertex disc Maslov integer equals twice the sum of its original vertex degrees.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "integral-stage-degrees",
         "mixed-index--determinant-sections"
       ],
       "files": [
-        "blueprint/evidence/complete-source-audit/source-snapshots/MixedStageVertexMaslovDegree.lean.txt"
+        "JainFirst/Pairwise/MixedStageVertexMaslovDegree.lean",
+        "JainFirst/Pairwise/NativeVertexDoubleLift.lean",
+        "JainFirst/Pairwise/NativeVertexStageMaslovDegreeOriginAudit.lean"
       ],
-      "evidence": "Own MixedStageVertexMaslovDegree dependency belongs to the pending28-source area/Maslov queue; source review is not a kernel proof. The linked source is an exact-byte snapshot of an uncompiled supporting draft, preserved for review; it gives no new proof credit.",
+      "evidence": "The actual vertex support has exponent-two first integral homology, so twice the SAME original relative class has one ambient lift. Agreement of the actual determinant winding on that same ambient class with the original torus calibration gives the twice-degree identity by integer cancellation. Strict canonical compilation and the actual-origin/public-export/recursive-axiom audit passed; independent mathematical and artifact reviews accepted this exact scope. See evidence/native-maslov-degrees.json. Physical Fredholm index and geometric regularity remain separate obligations.",
       "legacyId": "degree-energy-bound",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
-      "paperLabel": "§3"
+      "paperLabel": "§3",
+      "assumptions": "Fixed finite graph, original incidence equivalences φ : ∀ v, Fin 3 ≃ G.Incident v, and the original integral relative disc class. Maslov uses the actual squared tangent determinant and fixed positive Thom normalization."
     },
     {
       "id": "degree-energy-bound--stage-maslov-degree",
       "title": "Calibrate the actual stage Maslov integer",
       "statement": "For every actual proper stage, its disc Maslov integer equals twice the sum of its original stage degrees.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "integral-stage-degrees",
         "mixed-index--determinant-sections"
       ],
       "files": [
-        "blueprint/evidence/complete-source-audit/source-snapshots/MixedStageStageMaslovDegree.lean.txt"
+        "JainFirst/Pairwise/MixedStageStageMaslovDegree.lean",
+        "JainFirst/Pairwise/NativeStageMaslovDegreeOriginAudit.lean"
       ],
-      "evidence": "Own MixedStageStageMaslovDegree dependency is pending in the uncompiled28-source queue. The linked source is an exact-byte snapshot of an uncompiled supporting draft, preserved for review; it gives no new proof credit.",
+      "evidence": "The actual common torus surjects onto the stage relative class. Its derived constant complex plane comparison preserves actual determinant winding, and the original degree maps are compared on the SAME lifted class. Strict canonical compilation and the actual-origin/public-export/recursive-axiom audit passed; independent mathematical and artifact reviews accepted this exact scope. See evidence/native-maslov-degrees.json. Physical Fredholm index and geometric regularity remain separate obligations.",
       "legacyId": "degree-energy-bound",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
-      "paperLabel": "§3"
+      "paperLabel": "§3",
+      "assumptions": "Fixed finite graph, original incidence equivalences φ : ∀ v, Fin 3 ≃ G.Incident v, and the original integral relative disc class. Maslov uses the actual squared tangent determinant and fixed positive Thom normalization."
     },
     {
       "id": "degree-energy-bound--proper-stage-physical-energy",
@@ -26722,6 +26727,112 @@
           ],
           "disposition": "active-support",
           "role": "Fresh strict implementation or exhaustive audit within the associated mathematical packet; no additional active action is introduced."
+        }
+      ]
+    },
+    "nativeMaslovDegrees": {
+      "current": true,
+      "source": "Exact strict canonical sources and actual required-public/origin/axiom audits, with independent mathematics and full finite artifact acceptance.",
+      "evidence": "evidence/native-maslov-degrees.json",
+      "scope": "Only the original vertex and all-stage actual Maslov/degree identities; current native sources and their explicit incidence/carrier clarifications are preserved. Other geometry/analytic obligations stay separate.",
+      "records": [
+        {
+          "path": "JainFirst/Pairwise/ActualDeterminantAbsoluteAgreement.lean",
+          "sourceSha256": "feeaf8b3e30fc906f0252ddd15b96e37be04a08e82e237bc3a19643a87dffd0b",
+          "activeSupport": [
+            "degree-energy-bound--vertex-maslov-degree"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/ConstantComplexPlaneExtension.lean",
+          "sourceSha256": "a9e37825db3f04885c788f27064fa83fc24b672b3e5d372dca20c668d922169e",
+          "activeSupport": [
+            "degree-energy-bound--stage-maslov-degree"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/ConstantDeterminantPlaneComparison.lean",
+          "sourceSha256": "6e4501ce3090f7184743dead1c97e217adbb3dee7a396d76975cda8896bcda8e",
+          "activeSupport": [
+            "degree-energy-bound--stage-maslov-degree"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/FixedEquatorEdgeDegreeComparison.lean",
+          "sourceSha256": "e339d9f05d36b24acc4be0e62645e30f2974dc934061a8b7e79f117e261973b3",
+          "activeSupport": [
+            "degree-energy-bound--stage-maslov-degree"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/MixedStageStageMaslovDegree.lean",
+          "sourceSha256": "5e1d2bed81d1ce3eaa53694b76c0999d2a02e3190f897b3df73647cb1aa5ef61",
+          "activeSupport": [
+            "degree-energy-bound--stage-maslov-degree"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/MixedStageVertexMaslovDegree.lean",
+          "sourceSha256": "94d881195cb6c7838c6ab8bd37b13d20d39d49a6918edf12bb4cccaf63a0d41f",
+          "activeSupport": [
+            "degree-energy-bound--vertex-maslov-degree"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeStageCommonTorusDegrees.lean",
+          "sourceSha256": "72164a3679f96b8367adebc0cb889305b7d3feb0053a51fe0505f8e0d33e9057",
+          "activeSupport": [
+            "degree-energy-bound--stage-maslov-degree"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeStageCommonTorusDeterminantData.lean",
+          "sourceSha256": "9881feb6a2b371fcaf618cd0cc944fd0226b080a16c4d5f827729063ef52df33",
+          "activeSupport": [
+            "degree-energy-bound--stage-maslov-degree"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeStageCommonTorusGaussRange.lean",
+          "sourceSha256": "3157b7986a8b69e5da5f25022067553fba138272f3764ce86e6b51aa5c4c30fb",
+          "activeSupport": [
+            "degree-energy-bound--stage-maslov-degree"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeStageCommonTorusPlaneComparison.lean",
+          "sourceSha256": "6dd05c23d545e8e6d2571b25df458f044c6291e400dfdde655d9e9b912d6021f",
+          "activeSupport": [
+            "degree-energy-bound--stage-maslov-degree"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeStageCommonTorusTopology.lean",
+          "sourceSha256": "65871ae4d811b9d00aeb93dc76e7ed4fc24893ab84e1197966edcbb4a5f10543",
+          "activeSupport": [
+            "degree-energy-bound--stage-maslov-degree"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeStageMaslovDegreeOriginAudit.lean",
+          "sourceSha256": "941e584a321941c3c18fcc786343a98c0aa8bdf990d72146408e4ac517755a3b",
+          "activeSupport": [
+            "degree-energy-bound--stage-maslov-degree"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeVertexDoubleLift.lean",
+          "sourceSha256": "c45fe9ac00ff03f9103e8b8b9ebdca6b8b7928aceb48861b65d748e7150afb2d",
+          "activeSupport": [
+            "degree-energy-bound--vertex-maslov-degree"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeVertexStageMaslovDegreeOriginAudit.lean",
+          "sourceSha256": "7e1635191e5a52e2bd88c24ab1ec97434d2db1a01a9a86915f8fbc2bb921ccb1",
+          "activeSupport": [
+            "degree-energy-bound--vertex-maslov-degree"
+          ]
         }
       ]
     }
