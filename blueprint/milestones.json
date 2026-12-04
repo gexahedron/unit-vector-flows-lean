@@ -2389,49 +2389,6 @@
       "assumptions": "Q is the fixed local trine datum S or an ordinary stage P(s), with its original datum, positive weight, full carriers and chosen corrections."
     },
     {
-      "id": "gluing-smoothness",
-      "title": "Differentiate gluing in the neck parameter",
-      "statement": "For each required pair Q, prove compatible smooth neck-length dependence of its same physical gluing map.",
-      "status": "open",
-      "needs": [
-        "glued-solution",
-        "gluing-smoothness--trine-spliced-source-identifications",
-        "gluing-smoothness--proper-stage-spliced-source-identifications",
-        "strip-gluing--native-finite-energy",
-        "strip-gluing--stage-smooth-recovery",
-        "strip-gluing--stage-finite-energy",
-        "nonlinear-estimates--corrected-right-inverse"
-      ],
-      "files": [
-        "JainFirst/NativeInterface/V2/Gluing.lean",
-        "JainFirst/Pairwise/TrineHeightGluingParameterBackground.lean",
-        "JainFirst/Pairwise/TrineHeightGluingParameterOffset.lean",
-        "JainFirst/Pairwise/TrineHeightGluingParameterReadout.lean",
-        "JainFirst/Pairwise/TrineSpatialGluingParameterBackground.lean",
-        "JainFirst/Pairwise/TrineSpatialGluingParameterCoefficients.lean",
-        "JainFirst/Pairwise/TrineSpatialGluingParameterJets.lean",
-        "JainFirst/Pairwise/TrineSpatialGluingParameterOffset.lean",
-        "JainFirst/Pairwise/TrineSpatialGluingParameterReadout.lean",
-        "JainFirst/Pairwise/TrineHeightGluingParameterLinearizationInverse.lean",
-        "JainFirst/Pairwise/TrineHeightGluingParameterLinearizationSource.lean",
-        "JainFirst/Pairwise/TrineHeightGluingParameterLinearizationSymbol.lean",
-        "JainFirst/Pairwise/TrineHeightGluingSmoothOffset.lean",
-        "JainFirst/Pairwise/TrineHeightGluingSmoothParameterBackground.lean",
-        "JainFirst/Pairwise/TrineHeightGluingSmoothParameterReadout.lean",
-        "JainFirst/Pairwise/TrineSpatialGluingParameterLinearizationCoefficient.lean",
-        "JainFirst/Pairwise/TrineSpatialGluingParameterLinearizationInverse.lean",
-        "JainFirst/Pairwise/TrineSpatialGluingSmoothParameterBackground.lean",
-        "JainFirst/Pairwise/TrineSpatialGluingSmoothParameterCompact.lean",
-        "JainFirst/Pairwise/TrineSpatialGluingSmoothParameterReadout.lean"
-      ],
-      "evidence": "Open smooth neck dependence of the same corrected/native family. R53 supplies chosen C0 full local-S source identifications, exact local continuous centre-operator inverses and C∞ original fixed-window offsets/readouts. It does not construct continuous or smooth correction-packet choices or C∞ dependence of the full required source/tail data. The P attachment and actual S/P native recovery remain open.",
-      "legacyId": "gluing-smoothness",
-      "group": "Nonlinear gluing",
-      "paper": "foundations",
-      "paperLabel": "Analytic foundations",
-      "assumptions": "Q is the fixed local trine datum S or an ordinary stage P(s), with its original datum, positive weight, full carriers and chosen corrections."
-    },
-    {
       "id": "gluing-smoothness--trine-spliced-source-identifications",
       "title": "Identify the local-S moving full splice sources",
       "statement": "Construct chosen C0 local identifications of the full retained local-S weighted splice source on one neck ray.",
@@ -2601,11 +2558,13 @@
     {
       "id": "collar-coverage--broken-collar",
       "title": "Construct broken-strip quotient collars",
-      "statement": "For each required pair Q, construct the translation-quotient collar charts from its same corrected strip family.",
+      "statement": "For every required pair Q and every contributing broken pair in its full original carrier, construct coherent homeomorphic collars in the original native translation quotient, realized by the same chosen physical correction maps.",
       "status": "open",
       "needs": [
         "gluing-uniqueness",
-        "gluing-smoothness",
+        "gluing-smoothness--trine-spliced-source-identifications",
+        "gluing-smoothness--proper-stage-spliced-source-identifications",
+        "nonlinear-estimates--corrected-right-inverse",
         "gluing-convergence--physical-jets",
         "gluing-convergence--trine-exact-recovery-energy-addition",
         "gluing-convergence--proper-stage-total-energy",
@@ -2622,12 +2581,12 @@
       "files": [
         "JainFirst/NativeInterface/V2/Gluing.lean"
       ],
-      "evidence": "Open actual quotient collar construction. R53 now gives a real-coordinate neighbourhood at every supplied exact native local-S recovery, beyond the earlier nonlinear-zero-set quotient chart. That pointwise coordinate is not a neck-parametrized gluing curve. Actual S/P smooth finite-energy recovery, P index/chart applications, neck-map continuity/injectivity/openness/coverage, full convergence and collar coherence remain required; compact escape does not construct them.",
+      "evidence": "Open actual coherent quotient-collar construction. The required conclusion is the broken-strip specialization of NativeEndGluingAcceptance in the original quotient/Gromov topology: a homeomorphism onto an open U, representation by the same full native correction maps, recovery of every original sequence converging to that broken pair, exact class, and equivalence between collar-parameter convergence to zero and the fixed FullConverges relation. Retain full spatial smoothness/Sobolev realizations, original physical-jet and energy convergence, exact original class/weight identities, and one frame/first-jet comparison bound over the entire punctured collar. R53 supplies pointwise real coordinates for supplied exact local-S recoveries and partial parameter tools; it does not construct coherent packet choices, injectivity, openness or geometric coverage. C-infinity neck dependence is a useful stronger possible method, not the required endpoint. Actual S/P recovery and P source/index applications remain open; no proof status is promoted. Local-S reapplication boundary: TrineKleinHilbertHeightNativeGluing.lean:87-100 chooses κ before the compatible datum through the original min(β,κ) selection and uses the resulting δ<κ proof. TrineHeightGluingNativeIndex.lean:91-124 requires that proof together with the same actual all-strip regularity and chain additivity, and its eventual conclusion quantifies over every actual packet C and every exact native recovery. Therefore a coherent-packet construction at the same F,a,δ,rate must retain/export the original selection cap proof and explicitly reinstantiate the all-C regular/index, energy, class/weight, nonstationarity and compact-escape ancestors for its actual packets, then repack the complete original carrier at a common later threshold while retaining all existing fields and coefficient-uniform bounds. Same selected values alone neither transfer old A.native_recovery nor imply δ<κ. The original cap is not replaced by a newly assumed bound or a second datum selector; if its proof is not exposed by the retained interface, that retention/repacking step remains Open. The S cap is not a P attachment, and none of these conditional consequences supplies the still-required actual native recovery. No new premise, collar weakening or Green credit is introduced.",
       "legacyId": "collar-coverage",
       "group": "Nonlinear gluing",
       "paper": "foundations",
       "paperLabel": "Analytic foundations",
-      "assumptions": "Q is the fixed local trine datum S or an ordinary stage P(s), with its original datum, positive weight, full carriers and chosen corrections."
+      "assumptions": "Q ranges over the fixed selected local trine datum S=F.data a and every required ordinary stage P(s), with its original D,H,J, boundary labels and complete parametrized end chords. Retain the same F,a, positive original δ and rate, original component representatives/maps, branch data L,R,I, alignments, B, splice construction and complete finite broken-pair carrier. One common later neck threshold and all bounds are fixed before the varying neck and all coefficient characters. Coherent correction choices must be constructed. If a family A is already supplied and retained, the collar must use exactly its packet physicalMaps; no continuity upgrade of arbitrary pointwise choices is assumed. An existential selected-family construction may choose coherent packets before retaining its family, without reselecting F,a,δ,rate or the original component maps; it is not an identification with an arbitrary earlier A. For the local-S native-index attachment, retain the original before-datum cap and the proof δ<κ from the one original selected construction; same F,a,δ,rate or δ>0 alone does not establish that inequality. A changed coherent packet family must be repackaged by reapplying the actual all-C ancestor theorems with their retained hypotheses and proofs at a common later threshold, not by inheriting the old A.native_recovery field. Retaining/exporting the original cap proof and performing those applications are construction work, not new supplied conclusions. If A is already retained, A and its literal maps stay fixed."
     },
     {
       "id": "collar-coverage--disc-collar",
@@ -3506,7 +3465,6 @@
       "needs": [
         "face-list",
         "collar-coverage",
-        "gluing-smoothness",
         "strip-compactness",
         "collar-coverage--broken-collar",
         "collar-coverage--disc-collar",

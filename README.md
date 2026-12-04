@@ -4,7 +4,7 @@
 
 Lean formalization of *S²-flows on bridgeless graphs*.
 
-Formalization 53 adds chosen C0 local identifications of the full original local-S splice sources, exact local continuous centre-operator inverses and smooth original fixed-window offsets. Every supplied exact native recovery of a sufficiently long retained correction has actual real coordinates in the original translation quotient. The same F, a, positive δ, rate, original finite family and correction packets are retained. Native smooth finite-energy recovery, P applications, smooth neck dependence, quotient gluing uniqueness/coverage, collars and the geometric square remain open. The manuscript remains revision 45, unchanged.
+Formalization 53 adds chosen C0 local identifications of the full original local-S splice sources, exact local continuous centre-operator inverses and smooth original fixed-window offsets. Every supplied exact native recovery of a sufficiently long retained correction has actual real coordinates in the original translation quotient. The same F, a, positive δ, rate, original finite family and correction packets are retained. Native smooth finite-energy recovery, P applications, coherent correction families, quotient gluing uniqueness/coverage, collars and the geometric square remain open. The manuscript remains revision 45, unchanged.
 
 The same supplied matched native strip chain between the two literal incoming crossings contains a nonstationary level. This action has passed strict local Lean verification and an exhaustive origin/public/axiom audit; chain extraction, energy calibration and the total-index arguments remain open. [Proof](JainFirst/Pairwise/NativeCylindricalMatchedChainNonstationary.lean) · [Evidence](blueprint/evidence/matched-chain-nonstationarity.json).
 
@@ -16,7 +16,7 @@ The paper now uses **finite counts over the original coefficient field throughou
 
 ## Main constructions and verification scope
 
-The R46–R53 and newer upstream conclusions below have passed source-scope review and carry independently checked delivered producer evidence. Their current local Darwin strict replay remains pending. Earlier accepted local scopes, including the seven-file cylindrical coefficient packet, retain their exact recorded boundaries.
+The R46–R53 and newer upstream conclusions below retain their exact source and evidence boundaries. The frozen R46 union passed strict local verification and independent postflight for 612 targets and 3,643 project sources; later additions remain separately qualified. [Exact verification scope](blueprint/evidence/frozen-r46-local-scope.json). Earlier accepted local scopes retain their recorded boundaries.
 
 | Construction | Result and precise scope |
 | --- | --- |
@@ -61,7 +61,7 @@ The six witness fields remain stage, square, baseNonempty, baseZero, replaceEdge
 
 ## Blueprint and verification
 
-The displayed blueprint contains exactly **535 atomic actions and 1049 arrows**, the full prerequisite closure of target. Its action catalogue retains 997 records, including 462 actions outside the active proof. The original 208 bundled cards and 235 earlier archived records remain unchanged and separate. Every active action is reached from the full theorem; all 2291 original source paths, 35 reviewed R52 additions and 41 reviewed R53 additions remain preserved. A proved implication with supplied native-recovery hypotheses is not native recovery existence.
+The displayed blueprint contains exactly **534 atomic actions and 1044 arrows**, the full prerequisite closure of target. Its action catalogue retains 997 records, including 463 actions outside the active proof. The original 208 bundled cards and 235 earlier archived records remain unchanged and separate. Every active action is reached from the full theorem; all 2291 original source paths, 35 reviewed R52 additions and 41 reviewed R53 additions remain preserved. A proved implication with supplied native-recovery hypotheses is not native recovery existence.
 
 The preceding Formalization49 integration preserved GitHub through `61b30d2417465264995cbba23d56892df0d94870`. All 81 newly incoming Lean sources are preserved byte for byte; all 65 incoming implementation origins join the 55 new trine implementation origins in the exhaustive audit. Existing contributor sources remain unchanged. The delivered producer selected replay records exact source/import/toolchain fingerprints, artifact hashes and clean dependency pins.
 
@@ -86,7 +86,7 @@ Formalization 50 producer evidence covers 932 selected targets and 3991 local cl
 
 Formalization 51 retains the same final I/Packet, actual restored equation, original positive weight and selected F/a/δ/rate. At every sufficiently long-neck correction the full derivative, including DG(x)[v]∂t x, has the canonical right inverse Q(DxQ)⁻¹ of norm at most 2M with the original inverse range. At each fixed neck a smooth state/forcing inverse is constructed on that slice; this is not smooth dependence on neck length. The actual physical maps converge in shifted closed-strip compact windows in C0, are eventually nonstationary, and have the sum of the two original integral classes and product of their original native quotient coefficients. One simultaneous threshold and positive bounds cover the complete original finite broken-pair carrier without changing its branches or correction packets. Native smooth finite-energy recovery and the geometric matrix square are not conclusions; the latter remains an explicit premise in the retained finite count implication.
 
-Recover actual smooth finite-energy native strips with exactly the completed physical maps. R52 already provides the local-S native-index-two and total-energy implications for every such exact recovery, without identifying its full operator with the earlier splice derivative. The P native-index and total-energy applications remain open. Construct compatible full moving-source identifications and smooth neck dependence, prove higher-derivative convergence, translation-quotient uniqueness, coverage and coherent ordinary/disc collars. The geometric square-zero equation, remaining proper-stage/independent-data continuation and final six-field count witness remain open.
+Recover actual smooth finite-energy native strips with exactly the completed physical maps. R52 already provides the local-S native-index-two and total-energy implications for every such exact recovery, without identifying its full operator with the earlier splice derivative. The P native-index and total-energy applications remain open. Construct compatible full moving-source identifications and coherent actual neck families, prove higher-derivative convergence, translation-quotient uniqueness, coverage and coherent ordinary/disc collars. The geometric square-zero equation, remaining proper-stage/independent-data continuation and final six-field count witness remain open.
 
 
 ## Formalization 52 integration
