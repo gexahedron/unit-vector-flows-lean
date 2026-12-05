@@ -8826,6 +8826,31 @@
       "assumptions": "The manuscript boundary structures of cylindrical-test-curves--fixed-boundary-structures. mixedStageRoundData a is the reference datum of the stage perturbation class; the stage regularity packages are stated only for height stages, which exclude ∅ and the full stage with disjoint supports — extending them is the obligation of cylindrical-test-curves--false-end-residual-regularity, not of this action."
     },
     {
+      "id": "cylindrical-test-curves--false-end-weight-cap",
+      "title": "Cap the weights of the false ends",
+      "statement": "With the manuscript boundary structures: for every height a with nondegenerate chord endpoints at the false end indices there is ε(a) > 0, depending on the height alone, such that every δ ∈ (0, ε(a)) has the false-end weight property for every closed collar U of the chord starts of all end indices and every end family Q over U: for every parameter p, every stage s (∅ and the full stage included) and every chord pair of Q(p)(s, false), δ is admissible (realized end gap, invertible end models, member-uniform C¹ end decay above δ) and every strip of the pair has the realized Fredholm section of the compatible-core theorem at δ.",
+      "status": "proved",
+      "needs": [
+        "cylindrical-test-curves--fixed-boundary-structures",
+        "cylindrical-test-curves--end-perturbations",
+        "cylindrical-test-curves--false-end-round-seeds",
+        "mixed-regularity--selected-weight"
+      ],
+      "files": [
+        "JainFirst/Unconditional/CylindricalEndData/FalseEnd/Interfaces.lean",
+        "JainFirst/Unconditional/CylindricalEndData/FalseEnd/Adapter.lean",
+        "JainFirst/Unconditional/CylindricalEndData/FalseEnd/Assembly.lean",
+        "JainFirst/Unconditional/CylindricalEndData/FalseEnd/Reduction.lean",
+        "JainFirst/Unconditional/CylindricalEndData/FalseEnd/Main.lean"
+      ],
+      "evidence": "falseEndWeightCap (FalseEnd/Reduction.lean:34) proves FalseEndWeightCap (Interfaces.lean:394) with no hypothesis, via falseEndWeightCap_of_packages (Assembly.lean:94) from datumWeightCap (Adapter.lean:204: min of exists_mixedStageCompatibleCore_uniform_fredholm_spatialSectionCharts, …_uniform_endModels, exists_reference_spectralCap, …_memberUniform_C1), falseFamilies, falseCollars, activeEndsRound (Adapter.lean). FalseEndWeight: Interfaces.lean:359. Strict local builds with receipts; enforced three-axiom guards; independent statement referee with its own compiled check (feref): blueprint/evidence/cylindrical-false-end-referee.md. Decision and survey: blueprint/evidence/cylindrical-end-regularity-decision.md.",
+      "legacyId": "cylindrical-test-curves",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "assumptions": "Manuscript boundary structures (lines 740–766). The members Q(p)(s, false) keep the height Hamiltonian of the round datum and are round near every chord graph (frozen collars), so the uniform caps of the round height datum apply; ε(a) does not depend on U, Q or p. No regularity is used or asserted."
+    },
+    {
       "id": "cylindrical-test-curves--end-escape-collar",
       "title": "Fix a collar that nonstationary end strips escape",
       "statement": "For every height a at which every end index has nondegenerate chord endpoints and finitely many end chords — in particular the one retained common height, without a new selection — there is a neighbourhood N of the chord starts of all end indices such that, for every collar U ⊆ N (closed, every chord start in its interior), every end family Q over U, every parameter p and every end index i (the outgoing-image indices and the stages ∅ and full included), every nonstationary strip u of Q(p)(i) between the vertex brane and the end brane of i has a nonempty open set of points (s, t) of the open strip at which (t, u(s, t)) lies in the permitted region of U, ∂ₜu − X_H(u) ≠ 0 and the time–target map is locally injective (the visit form RequiredVisits of the Sard–Smale engines); in particular u leaves the moving collar. At that height a collar U ⊆ N and an end family over U with the member properties of end-perturbations exist.",
@@ -8853,26 +8878,40 @@
     {
       "id": "cylindrical-test-curves--false-end-residual-regularity",
       "title": "Regularize the false ends residually",
-      "statement": "For the retained end family Q over the escape collar, with the manuscript boundary structures, and the retained weight δ: for every stage s (including ∅ and the full stage), residually many parameters p make every nonstationary strip of the end equation Q(p) at the index (s, false), between the vertex brane and the stage brane, regular in a realized chart.",
-      "status": "open",
+      "statement": "With the manuscript boundary structures: for every height a with nondegenerate chord endpoints at the false end indices, every closed collar U of the chord starts of all end indices, every end family Q over U whose members at the false indices have the visits of the escape collar, and every weight δ with the false-end weight property: for every stage s (including ∅ and the full stage), residually many parameters p make every nonstationary strip of the end equation Q(p) at the index (s, false), between the vertex brane and the end brane of (s, false) (the stage brane), regular at δ in a realized chart.",
+      "status": "proved",
       "needs": [
         "cylindrical-test-curves--end-perturbations",
         "cylindrical-test-curves--fixed-boundary-structures",
         "cylindrical-test-curves--end-escape-collar",
-        "cylindrical-test-curves--end-family-weight-cap",
         "mixed-regularity",
         "cylindrical-test-curves--false-end-round-seeds"
       ],
       "files": [
         "JainFirst/Unconditional/CylindricalEndData/Interfaces.lean",
-        "JainFirst/Unconditional/StageRegularity/Interfaces.lean"
+        "JainFirst/Unconditional/StageRegularity/Interfaces.lean",
+        "JainFirst/Unconditional/CylindricalEndData/FalseEnd/Interfaces.lean",
+        "JainFirst/Unconditional/CylindricalEndData/FalseEnd/Adapter.lean",
+        "JainFirst/Unconditional/CylindricalEndData/FalseEnd/Realized.lean",
+        "JainFirst/Unconditional/CylindricalEndData/FalseEnd/DatumJets.lean",
+        "JainFirst/Unconditional/CylindricalEndData/FalseEnd/Assembly.lean",
+        "JainFirst/Unconditional/CylindricalEndData/FalseEnd/Reduction.lean",
+        "JainFirst/Unconditional/CylindricalEndData/FalseEnd/Main.lean",
+        "JainFirst/Unconditional/CylindricalEndData/FalseEnd/Audit.lean",
+        "JainFirst/Unconditional/CylindricalEndData/FalseEnd/Centres/Section.lean",
+        "JainFirst/Unconditional/CylindricalEndData/FalseEnd/Centres/AmbientAction.lean",
+        "JainFirst/Unconditional/CylindricalEndData/FalseEnd/Centres/AtVisit.lean",
+        "JainFirst/Unconditional/CylindricalEndData/FalseEnd/Centres/JointCenters.lean",
+        "JainFirst/Unconditional/CylindricalEndData/FalseEnd/Centres/Audit.lean",
+        "JainFirst/Unconditional/CylindricalEndData/FalseEnd/Residual/Stratum.lean",
+        "JainFirst/Unconditional/CylindricalEndData/FalseEnd/Residual/Audit.lean"
       ],
-      "evidence": "Not proved. The seeds of the false indices are the round height data, so each literal family p ↦ Q(p)(s, false) can be fed to the proved analytic packages of mixed-regularity (jointCentersExist, residualRegular, JainFirst/Unconditional/StageRegularity) through an adapter: zero base coefficient from base_eq and injectivity of the Cayley formula, GenericHeightAxes from the retained endpoint nondegeneracy, the global coverage field replaced by support inclusion at active visits (cutoff_active, cutoff_support), and the stage statements extended to every stage, including ∅ and the full stage (whose zero-Hamiltonian no-chord argument does not apply to the height equation). Decision and survey: blueprint/evidence/cylindrical-end-regularity-decision.md.",
+      "evidence": "falseEndResidualRegularity (JainFirst/Unconditional/CylindricalEndData/FalseEnd/Main.lean:36) proves FalseEndResidualRegularity (Interfaces.lean:380) with no hypothesis, through falseEndResidualRegularity_of_packages (Assembly.lean:56). Adapter (Adapter.lean:144): the literal family p ↦ Q(p)(s, false) is an ActiveHeightFamily — the stage perturbation class with the global coverage field replaced by support inclusion where the cutoff is active (cutoff_active, cutoff_support), zero base coefficient because the false seeds are round — with frozen collars from EndCollar and required visits from EndVisits. Re-typed analytic packages of mixed-regularity at every stage: joint centres (activeJointCentersExist, Centres/JointCenters.lean:137: the joint section, the certified jet background, universal surjectivity at a visit, Fredholm by conjugacy, frameConjugacy) and the residual set (activeResidualRegular, Residual/Stratum.lean:205, with weightedReadout); the only use of coverage (StageRegularity/Universal/AtVisit.lean:168) is replaced by active_support at the nonzero cutoff (Centres/AtVisit.lean:198). End jets for an arbitrary datum (DatumJets.lean); the onto derivative at the parameter gives a realized chart (Realized.lean). retainedFalseEndRegularity re-invokes the height selector and is a non-vacuity corollary only. Strict local builds with receipts; enforced three-axiom guards; independent statement referee with its own compiled check (feref): blueprint/evidence/cylindrical-false-end-referee.md. Decision and survey: blueprint/evidence/cylindrical-end-regularity-decision.md.",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1",
-      "assumptions": "Manuscript boundary structures (lines 740–766): the round product structure J₀ on the vertex brane and on the stage branes, Φ_*J₀ on the outgoing image, for the actual retained Φ = nativeTraceEdgeEndMap. Same retained height a, collar, end family Q, weight δ and cylindrical families throughout; nothing is re-selected downstream. A new selection inside Q at the common height and retained weight: the selected member of mixed-regularity and residualRegularMember are not reused, and the protected base branch of ordinary-stage-data is not redefined (its local-product datum is different). Only the analytic packages of mixed-regularity are reused."
+      "assumptions": "Manuscript boundary structures (lines 740–766): the round product structure J₀ on the vertex brane and on the stage branes, Φ_*J₀ on the outgoing image. The statement is for every height with the false endpoint nondegeneracy, every collar and every end family with visits, so it applies to the retained height, the collar inside the escape neighbourhood and the retained end family without a new selection; the false-end weight property is the admissibility of δ for every chord pair of every Q(p)(s, false) and the Fredholm compatible-core section at δ of each of their strips; it holds below the cap of cylindrical-test-curves--false-end-weight-cap, and the retained weight is taken there by cylindrical-test-curves--end-family-weight-cap. A new selection inside Q: the selected member of mixed-regularity and residualRegularMember are not used, and the protected base branch of ordinary-stage-data is not redefined. Only the analytic packages of mixed-regularity are reused, re-typed to a family without the global coverage field and without the height-stage guard. One residual set for all stages: falseEndRegular_allStages (Assembly.lean:106); the tuple selection over all indices is end-data-regularity."
     },
     {
       "id": "cylindrical-test-curves--image-end-residual-regularity",
@@ -8924,14 +8963,15 @@
     {
       "id": "cylindrical-test-curves--end-family-weight-cap",
       "title": "Bound weights before end selection",
-      "statement": "Produce one cap β > 0 such that every weight in (0, β) is admissible for every end datum Q(p) and for every member F(p, s)(b) of the associated cylindrical families, over all parameters (p, b): below the end spectral gaps, inside the uniform Fredholm windows and below the continuation cap.",
+      "statement": "Produce one cap β > 0 such that every weight in (0, β) is admissible for every end datum Q(p) and for every member F(p, s)(b) of the associated cylindrical families, over all parameters (p, b): below the end spectral gaps, inside the uniform Fredholm windows below the continuation cap, and not above the cap ε(a) of cylindrical-test-curves--false-end-weight-cap, so that the retained weight has the false-end weight property for the retained end family.",
       "status": "open",
       "needs": [
         "cylindrical-test-curves--end-perturbations",
         "cylindrical-test-curves--aligned-reference-cylinder",
         "cylindrical-test-curves--common-spectral-weight",
         "cylindrical-test-curves--all-strip-fredholm",
-        "continuation-analysis--common-weight"
+        "continuation-analysis--common-weight",
+        "cylindrical-test-curves--false-end-weight-cap"
       ],
       "files": [
         "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",

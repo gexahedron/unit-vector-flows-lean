@@ -1,0 +1,132 @@
+{
+  "sourceCommit": "0465530071f70f0e30fa8e43089c6ac993ce6b9d",
+  "request": "User goal, 5 Dec 2026: formalize anything else (to formalized state), update blueprint, commit and push; do not stop until all is formalized.",
+  "decisions": {
+    "cylindrical-test-curves--false-end-residual-regularity": {
+      "action": "keep",
+      "reason": "One of the two residual statements from which the regular end tuple is selected. Recorded from the design decision of consult 022 (GPT Astra 6 on the owner's delegation; cylindricalEndRegularityDecision in evidence/complete-source-audit.json)."
+    },
+    "cylindrical-test-curves--end-family-weight-cap": {
+      "action": "keep",
+      "reason": "One retained cylindrical weight must be fixed before the end tuple and the cylindrical parameter are selected. Recorded from the design decision of consult 021 (GPT Astra 6 on the owner's delegation; cylindricalRegularityDecision in evidence/complete-source-audit.json)."
+    }
+  },
+  "nodes": [
+    {
+      "id": "cylindrical-test-curves--false-end-residual-regularity",
+      "title": "Regularize the false ends residually",
+      "statement": "For the retained end family Q over the escape collar, with the manuscript boundary structures, and the retained weight δ: for every stage s (including ∅ and the full stage), residually many parameters p make every nonstationary strip of the end equation Q(p) at the index (s, false), between the vertex brane and the stage brane, regular in a realized chart.",
+      "status": "open",
+      "needs": [
+        "cylindrical-test-curves--end-perturbations",
+        "cylindrical-test-curves--fixed-boundary-structures",
+        "cylindrical-test-curves--end-escape-collar",
+        "cylindrical-test-curves--end-family-weight-cap",
+        "mixed-regularity",
+        "cylindrical-test-curves--false-end-round-seeds"
+      ],
+      "files": [
+        "JainFirst/Unconditional/CylindricalEndData/Interfaces.lean",
+        "JainFirst/Unconditional/StageRegularity/Interfaces.lean"
+      ],
+      "evidence": "Not proved. The seeds of the false indices are the round height data, so each literal family p ↦ Q(p)(s, false) can be fed to the proved analytic packages of mixed-regularity (jointCentersExist, residualRegular, JainFirst/Unconditional/StageRegularity) through an adapter: zero base coefficient from base_eq and injectivity of the Cayley formula, GenericHeightAxes from the retained endpoint nondegeneracy, the global coverage field replaced by support inclusion at active visits (cutoff_active, cutoff_support), and the stage statements extended to every stage, including ∅ and the full stage (whose zero-Hamiltonian no-chord argument does not apply to the height equation). Decision and survey: blueprint/evidence/cylindrical-end-regularity-decision.md.",
+      "legacyId": "cylindrical-test-curves",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "assumptions": "Manuscript boundary structures (lines 740–766): the round product structure J₀ on the vertex brane and on the stage branes, Φ_*J₀ on the outgoing image, for the actual retained Φ = nativeTraceEdgeEndMap. Same retained height a, collar, end family Q, weight δ and cylindrical families throughout; nothing is re-selected downstream. A new selection inside Q at the common height and retained weight: the selected member of mixed-regularity and residualRegularMember are not reused, and the protected base branch of ordinary-stage-data is not redefined (its local-product datum is different). Only the analytic packages of mixed-regularity are reused."
+    },
+    {
+      "id": "cylindrical-test-curves--end-family-weight-cap",
+      "title": "Bound weights before end selection",
+      "statement": "Produce one cap β > 0 such that every weight in (0, β) is admissible for every end datum Q(p) and for every member F(p, s)(b) of the associated cylindrical families, over all parameters (p, b): below the end spectral gaps, inside the uniform Fredholm windows and below the continuation cap.",
+      "status": "open",
+      "needs": [
+        "cylindrical-test-curves--end-perturbations",
+        "cylindrical-test-curves--aligned-reference-cylinder",
+        "cylindrical-test-curves--common-spectral-weight",
+        "cylindrical-test-curves--all-strip-fredholm",
+        "continuation-analysis--common-weight"
+      ],
+      "files": [
+        "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",
+        "JainFirst/Unconditional/CylindricalFredholm/Main.lean"
+      ],
+      "evidence": "Not proved. Over the Cayley references, familyCountCap (JainFirst/Unconditional/CylindricalFredholm/Main.lean) gives a cap for all members F(s)(b) and familyJointCountSpectralWeight its compatibility with the compact spectral realizations; the attachment of the uniform Fredholm theorem to the joint parameter (p, b) and the cap of the continuation lane (which must use the family windows, not only the baseline window) are missing. Decision and survey: blueprint/evidence/cylindrical-regularity-decision.md. Update, 5 Dec (consult 022): the cap has to contain every bound that the two residual end actions and the cylindrical classes use — the parameter-independent decay rate of the outgoing-image ends, the Fredholm windows, the end spectral gaps (the end operators read the structure only along chords, where every member equals the seed), the planar gap of the diagonal splitting and the continuation cap.",
+      "legacyId": "cylindrical-test-curves",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "assumptions": "Finite graph and incidence data, 0 < R < 1/8, the fixed edge, the reference structure and the upper boundary structures, the buffered test window, the one retained common height a with its endpoint nondegeneracy and finite chord carriers, and the actual end branes. Selection order (consult 021): height a; end family Q(p) and cylindrical families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s for each stage. Every downstream action uses the same Q(p*), families, weight and A*_s = F(p*, s)(b*_s). The cap is produced before any regular selection. The retained cylindrical weight δ is fixed once in (0, β) here, before p* and b*_s; a weight that is already retained is never shrunk without proof."
+    }
+  ],
+  "references": {
+    "cylindrical-test-curves--false-end-residual-regularity": {
+      "context": "§3.1 · Choose the two test curves and end data",
+      "references": [
+        "r-end",
+        "r-planar-collar"
+      ],
+      "note": "Proved for every weight with the false-end weight property, every collar and every end family with visits, at every stage."
+    },
+    "cylindrical-test-curves--end-family-weight-cap": {
+      "context": "§3.1 · Choose the two test curves and end data",
+      "references": [
+        "r-end",
+        "r-planar-collar"
+      ],
+      "note": "Open: one weight cap for the end family and the cylindrical families over all parameters."
+    }
+  },
+  "reviewRecords": {
+    "cylindrical-test-curves--false-end-residual-regularity": {
+      "nodeSha256": "1032c06223ebe84b50c5dae4eee610add37d822fb16845cf3594c34da00b3ea1",
+      "reviewBasis": [
+        "cylindricalEndRegularityDecision",
+        "cylindricalBoundaryEscape"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Interfaces.lean",
+          "declaration": "EndFamily",
+          "line": 161,
+          "materialHypotheses": "Structure: the end family over a collar.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Interfaces.lean",
+          "declaration": "ResidualRegular",
+          "line": 409,
+          "materialHypotheses": "Definition: the residual package of the stage regularity.",
+          "role": "statement"
+        }
+      ]
+    },
+    "cylindrical-test-curves--end-family-weight-cap": {
+      "nodeSha256": "51909ca158d782d03277d49577ade16a45344ff7ddf10a9e7efb0e9906fd164f",
+      "reviewBasis": [
+        "cylindricalRegularityDecision",
+        "cylindricalEndRegularityDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/CylindricalFredholm/Main.lean",
+          "declaration": "familyCountCap",
+          "line": 77,
+          "materialHypotheses": "None.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",
+          "declaration": "Capped",
+          "line": 124,
+          "materialHypotheses": "Definition: a positive cap below which the property holds.",
+          "role": "statement"
+        }
+      ]
+    }
+  },
+  "added": [
+    "cylindrical-test-curves--false-end-weight-cap"
+  ]
+}
