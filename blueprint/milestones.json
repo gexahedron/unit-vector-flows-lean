@@ -1781,22 +1781,35 @@
     {
       "id": "ordered-levels",
       "title": "Order required ordinary principal levels",
-      "statement": "Extract every principal level required by the ordinary low-dimensional compactness argument on one simultaneous subsequence in its full order.",
-      "status": "open",
+      "statement": "For every member P of the class of ordinary-stage-data, every δ with StageWeight(P, δ) and every integer k there are a level cost χ > 0 and a bound B, chosen before the stage, the chords and the sequence, such that for every stage s ≠ ∅, every pair of chords x, y of P(s) and every sequence of actual strips of P(s) from x to y whose retained selectedSection chart derivatives at zero (the retained completed physical sections of degree-energy-bound) all have Fredholm index k (index one and index two are the required cases) there are one strictly increasing subsequence and finitely many levels, N of them with N·χ ≤ B, in full order: centre sequences c₁, …, c_N along the subsequence with c_j − c_i → ∞ for i < j, eventually strictly increasing in the level index, such that (1) each level eventually carries original energy at least χ in a fixed window around its centre; (2) each level has a finite set Z_i of the closed strip off which the strips translated by its centres have no energy concentration, at every positive threshold; (3) the translated strips converge on the closed strip minus Z_i to a limit v_i in the sense of equation-convergence (locally uniformly, smooth up to both boundary lines, the Floer equation of P(s), both boundary conditions, all jets); (4) the levels exhaust the sequence at unit scale: for every η > 0 there is R such that eventually every window of radius 2 at distance at least R from all centres has original energy below η; and (5) for each level, Z_i and v_i are the concentration set and the complex map of the filled strip of one selected profile of the general extraction (GraphCoefficients.ActualStageSelectedProfile) of the same subsequence and centres: that filled strip is an actual finite-energy strip of P(s) between two chords of P(s), defined on the whole closed strip; Z_i is empty or that strip is nonstationary; every point of Z_i eventually carries original energy at least χ on the translated footprint of every disc around it; and on every compact subset of the closed strip minus Z_i the original energy of the translated strips converges to that of the filled strip.",
+      "status": "proved",
       "needs": [
         "degree-energy-bound",
-        "equation-convergence"
+        "equation-convergence",
+        "ordinary-stage-data--chord-finiteness"
       ],
       "files": [
-        "JainFirst/NativeInterface/V2/Boundary.lean",
-        "JainFirst/Native/BlockC2Limit.lean"
+        "JainFirst/Unconditional/OrderedLevels/Interfaces.lean",
+        "JainFirst/Unconditional/OrderedLevels/Assembly.lean",
+        "JainFirst/Unconditional/OrderedLevels/Main.lean",
+        "JainFirst/Unconditional/OrderedLevels/Nondegenerate.lean",
+        "JainFirst/Unconditional/OrderedLevels/NoConcentration.lean",
+        "JainFirst/Unconditional/OrderedLevels/Audit.lean",
+        "JainFirst/Pairwise/NativeGraphSelectedBreakWeights.lean",
+        "JainFirst/Floer/NativeStripSelectedProfiles.lean",
+        "JainFirst/Pairwise/OrdinaryStageBaseEndNondegenerate.lean",
+        "JainFirst/Pairwise/NativeSelectedStageEnergyBound.lean",
+        "JainFirst/Unconditional/EquationPassage/Main.lean",
+        "JainFirst/Unconditional/EquationPassage/Interfaces.lean",
+        "JainFirst/Unconditional/OrdinaryStage/ChordFiniteness.lean",
+        "JainFirst/Unconditional/OrdinaryStage/Interfaces.lean"
       ],
-      "evidence": "Open actual P ordered extraction. Boundary.ParametrizedConverges/FullConverges specifies the required common limiting data; the old fixed BlockC2 result is only supporting history and does not select P profiles. Update, 4 Dec: equation-convergence is Formalized (principalEquationPassage, JainFirst/Unconditional/EquationPassage). For each required principal level of the same P and stage this action owns: the centres; a finite set Z of excluded points; the proof that the translated strips have no energy concentration at the threshold of P outside Z (concentration analysis from the energy bound of degree-energy-bound; every positive threshold suffices and the hypothesis is stable under subsequences, windowEnergySmall_comp); one common subsequence for all levels (iterate part (b) with principalLimit_comp); and the order of the levels. equation-convergence then gives one smooth limit solving the equation on the closed strip minus Z per level; it gives no ends, no energy and nothing at the points of Z.",
+      "evidence": "orderedSelectedProfiles (OrderedLevels/Main.lean) is proved with no hypothesis beyond the graph data, and orderedPrincipalLevels (same file; clauses (1)–(4) without the profiles, where the sets Z_i are only finite supersets of the concentration points) is its projection. The proof goes through memberOrderedLevels (same file; not part of this statement): for every member one level cost χ > 0 such that every sequence of strips with fixed ends and energy at most B, at every stage, the base stage included, has ordered principal levels with selected profiles and N·χ ≤ B. Checked assembly (Assembly.lean): the general extraction of selected strip profiles on the literal graph-stage pair (GraphCoefficients.exists_actualStage_selected_strip_profiles, JainFirst/Pairwise/NativeGraphSelectedBreakWeights.lean — concentration sets with an energy quantum, maximal separated windows, a diagonal subsequence, ordered centres), whose hypotheses are nondegeneracy of the stage pair and finitely many chords, is applied to every stage of the member: stageNondegenerate (Nondegenerate.lean; base stage from the vertex product (vertexProduct_baseStage_nondegeneratePair, JainFirst/Pairwise/OrdinaryStageBaseEndNondegenerate.lean, compiled with no node; used only because one level cost is taken over all stages), height stages from the generic axes, the full stage with disjoint final supports vacuously) and chordFiniteness (ordinary-stage-data--chord-finiteness). The energy bound of the fixed-index sequences is degree-energy-bound (nativeSelectedStage_fixedIndex_uniform_energy_bound). No concentration off the concentration set of a selected profile is profileNoConcentration (NoConcentration.lean, from the profile's compact-mass convergence; stated for every Floer.V4.NativeSelectedStripProfile, the type of the trine profiles too (not instantiated for them here)), and the limit clause is principalEquationPassage of equation-convergence at that threshold. Non-vacuity (Audit.lean and the referee's check): the empty family of levels does not exhaust a sequence with a window of positive mass; a constant sequence of a strip with a window of positive mass has at least one level; the weight hypothesis is satisfiable for every member; any persistent unit window of positive mass stays within a fixed distance of a listed centre. Strict local Lean builds (leanq, warnings as errors) with receipts whose source and artifact hashes match, for the six modules under JainFirst/Unconditional/OrderedLevels; enforced three-axiom guards in Audit.lean, Assembly.lean, Nondegenerate.lean and NoConcentration.lean. The base modules of the general extraction (NativeGraphSelectedBreakWeights, NativeStripSelectedProfiles and their imports) were compiled by lake and have no strict receipt, so they were not checked with warnings as errors; the axiom guards show that no sorry and no axiom beyond propext, Classical.choice and Quot.sound occurs in the dependency closure of the guarded theorems. Independent statement referee with its own compiled check: blueprint/evidence/ordered-levels-referee.md.",
       "legacyId": "ordered-levels",
       "group": "Stable extraction",
       "paper": "foundations",
       "paperLabel": "Analytic foundations",
-      "assumptions": "Only the required index-one/index-two sequences of the same remaining ordinary-stage family P; no arbitrary-energy or recursive bubble-building claim."
+      "assumptions": "Finite graph G with incidence enumeration φ; any member P of the class and any δ with StageWeight(P, δ). The retained sections and their index are those of degree-energy-bound (family ordinary-stage-data, weight mixed-regularity--selected-weight, section mixed-regularity--selected-physical-section); δ enters the proof only through that energy bound. Stages s ≠ ∅ only, where the retained sections exist; the base stage has no retained index. Only the required fixed-index sequences of P(s) are treated; no arbitrary-energy or recursive bubble-building claim; the trine datum S is ordered-levels--selected-family. Not part of this action: the matching of the chords of adjacent levels with each other and of the extreme levels with x and y; the bubbles at the points of Z_i (only their energy ≥ χ is given); nonstationarity of a level whose Z_i is nonempty; the neck energy and the energy identity (energy-equality, with no-neck); classes (class-stabilization); the identification of each level as a unary configuration of a native geometry and the other clauses of the compactification."
     },
     {
       "id": "ordered-levels--selected-family",
@@ -1965,7 +1978,7 @@
         "JainFirst/Native/BlockC2Building.lean",
         "JainFirst/Native/BlockC2Limit.lean"
       ],
-      "evidence": "The generic arbitrary-energy/full-recursive-building formulation is broader than the selected proof route; this is the exact remaining low-dimensional conservation or extraction action, without credit from narrower selected results.",
+      "evidence": "The generic arbitrary-energy/full-recursive-building formulation is broader than the selected proof route; this is the exact remaining low-dimensional conservation or extraction action, without credit from narrower selected results. Update, 5 Dec (ordered levels): ordered-levels is Formalized (orderedSelectedProfiles, JainFirst/Unconditional/OrderedLevels/Main.lean). For a fixed-index sequence of a stage s ≠ ∅ it gives one subsequence, the ordered centres, and for each level one retained selected profile whose exceptional set and limit are those of the level; keep these same witnesses. The energy of the levels and of the necks between them is this action. The levels exhaust the sequence at unit scale: far from all centres every radius-2 window, the window of the hMass hypothesis of no-neck, has uniformly small energy.",
       "legacyId": "energy-equality",
       "group": "Stable extraction",
       "paper": "foundations",
@@ -1986,7 +1999,7 @@
       "files": [
         "JainFirst/Native/BlockC2Limit.lean"
       ],
-      "evidence": "The generic arbitrary-energy/full-recursive-building formulation is broader than the selected proof route; this is the exact remaining low-dimensional conservation or extraction action, without credit from narrower selected results.",
+      "evidence": "The generic arbitrary-energy/full-recursive-building formulation is broader than the selected proof route; this is the exact remaining low-dimensional conservation or extraction action, without credit from narrower selected results. Update, 5 Dec (ordered levels): ordered-levels is Formalized (orderedSelectedProfiles, JainFirst/Unconditional/OrderedLevels/Main.lean). For a fixed-index sequence of a stage s ≠ ∅ it gives one subsequence, the ordered centres, and for each level one retained selected profile whose exceptional set and limit are those of the level; keep these same witnesses. The classes of the levels are this action.",
       "legacyId": "class-stabilization",
       "group": "Stable extraction",
       "paper": "foundations",
@@ -2271,9 +2284,12 @@
         "JainFirst/Unconditional/StageGluing/RightInverse/Interfaces.lean",
         "JainFirst/Unconditional/StageGluing/RightInverse/Assembly.lean",
         "JainFirst/Unconditional/StageGluing/RightInverse/Frames.lean",
-        "JainFirst/Unconditional/StageGluing/RightInverse/Audit.lean"
+        "JainFirst/Unconditional/StageGluing/RightInverse/Audit.lean",
+        "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Interfaces.lean",
+        "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Assembly.lean",
+        "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Audit.lean"
       ],
-      "evidence": "Unmet obligation in the original record; supporting references do not establish this claim. Update, 5 Dec (survey, tracked in blueprint/evidence/stage-gluing-nonlinear-referee.md): read literally the old statement is not provable — 'the' splice derivative is not defined, because a restored preglue leaves its transport free and a change of frame costs a factor of the size of its derivative, so no bound for every restored preglue follows from the inputs (it is expected to fail for transports oscillating on the neck; not formalized); and the base stage would need mixed-regularity--base-stage. The survey found no obstruction to the form with some restored preglue (Lean shape UniformRightInverseProperStage and companions, StageGluing/RightInverse/Interfaces.lean, not proved). That shape is weaker than the statement above, which binds the inverse to the retained family of strip-gluing--stage-uniform-frames. Proved reductions of that shape: the general fixed-weight splice engine applies unchanged (uniformRightInverse_of_models, uniformRightInverseProperStage_of_packages, Assembly.lean) and the cut-off step is done (splicedComparison_of_frameData, uniformRightInverseProperStage_of_frames, Frames.lean). They give the statement above when the retained family is the family of SplicedFrameData (Frames.lean). Remaining packages, about 4,500–7,200 lines: right inverses of the two exterior models and of the neck model from the regularity of the pieces; the spliced transport and its restored preglue (shared with strip-gluing--stage-uniform-frames); the exterior and the middle symbol defects, the middle one on the neck window where the preglue is not a solution. The old file pointer JainFirst/NativeInterface/V2/Gluing.lean is an unrelated collar interface.",
+      "evidence": "Unmet obligation in the original record; supporting references do not establish this claim. Update, 5 Dec (survey, tracked in blueprint/evidence/stage-gluing-nonlinear-referee.md): read literally the old statement is not provable — 'the' splice derivative is not defined, because a restored preglue leaves its transport free and a change of frame costs a factor of the size of its derivative, so no bound for every restored preglue follows from the inputs (it is expected to fail for transports oscillating on the neck; not formalized); and the base stage would need mixed-regularity--base-stage. The survey found no obstruction to the form with some restored preglue (Lean shape UniformRightInverseProperStage and companions, StageGluing/RightInverse/Interfaces.lean, not proved). That shape is weaker than the statement above, which binds the inverse to the retained family of strip-gluing--stage-uniform-frames. Proved reductions of that shape: the general fixed-weight splice engine applies unchanged (uniformRightInverse_of_models, uniformRightInverseProperStage_of_packages, Assembly.lean) and the cut-off step is done (splicedComparison_of_frameData, uniformRightInverseProperStage_of_frames, Frames.lean). They give the statement above when the retained family is the family of SplicedFrameData (Frames.lean). Remaining packages, about 4,500–7,200 lines: right inverses of the two exterior models and of the neck model from the regularity of the pieces; the exterior and the middle symbol defects, the middle one on the neck window where the preglue is not a solution. The old file pointer JainFirst/NativeInterface/V2/Gluing.lean is an unrelated collar interface. Update, 5 Dec (uniform frames): strip-gluing--stage-uniform-frames is Formalized. The retained family is retainedFrames (StageGluing/Frames/Main.lean): its restored preglue at R carries the spliced transport of PreglueFrameFamily (StageGluing/Frames/Interfaces.lean) — on s ≤ −1 and on s ≥ 1 the translated certified transport of the left or right strip times a constant rotation, with the relation between the two rotations, their limit and uniform convergence to the identity on the window |s| ≤ 1. This replaces the spliced transport planned by the survey (patches beyond R/16, a stabilizer angle); its exterior patches lie in s ≤ −1 and s ≥ 1 for R ≥ 16. Still to do in this action: the right inverses of the exterior models and of the neck model; the comparison maps of SplicedFrameData (StageGluing/RightInverse/Frames.lean) for this family, with exterior models whose frames are the family's fixed transports; the exterior and the middle symbol defects. The exterior models must therefore be completed physical sections whose frames are the family's fixed transports (the certified fields left and right of retainedFrames). Three steps are part of this action: constructing such sections on prescribed frames (exists_completedPhysicalSection_of_fredholmAt chooses its own frame); identifying the family's axes with the member's axes at s ≠ ∅ (both have the stage Hamiltonian); and their right inverses from the regularity of the retained sections by a frame change. A family built from other fixed transports (splicedPreglueFrames accepts any transports with bounded jets) may replace retainedFrames only if this record, strip-gluing--stage-uniform-frames and strip-gluing--stage-completed-correction are re-bound to it together. Update, 5 Dec (architect plan on the retained family; statements and reductions compiled, not refereed, no status change): the action is stated for retainedFrames itself as RetainedUniformRightInverse (StageGluing/RightInverse/Retained/Interfaces.lean), which implies the earlier shape with some restored preglue (uniformRightInverseProperStage_of_retained). The reduction is redone for the family as built (Retained/Assembly.lean): the cut-off step with one comparison per patch (exists_retainedRightInverse_of_patches), the neck model from the end model of the weight (exists_neckChart_invertible, NeckChart.exists_rightInverse), and the assembly retainedUniformRightInverse_of_readback from five package statements, none proved: exterior models on the retained certified transports and their right inverses (ExteriorModelsExist, ExteriorModelInverses; this includes that the retained axes are the member's axes), the exterior comparison (ExteriorComparison; the defect is the weight term, not zero), the zeroth readback with the residual kept (ZerothReadbackWithResidual) and the middle comparison from it (MiddleComparison; the hard part is uniform bounds on the chart transition). Estimated 2,550–4,000 lines in four packages that can run in parallel; the plan is tracked in blueprint/evidence/uniform-right-inverse-retained-plan.md. The published SpliceModels and SplicedFrameData of the first survey cannot be filled by the retained family as they stand (model axes fixed to the class axes; neck fixed to the selected chart, where no proved input gives invertibility); the new reduction avoids both.",
       "legacyId": "uniform-right-inverse",
       "group": "Nonlinear gluing",
       "paper": "foundations",
@@ -2868,7 +2884,7 @@
         "JainFirst/Pairwise/GraphVertexNativeStableReduction.lean",
         "JainFirst/Pairwise/GraphVertexNativeAudit.lean"
       ],
-      "evidence": "For every tame structure, the physical energy of an existing original vertex or stage marked disc tree is pi times the actual determinant Maslov of that same total full integral class. The exact sphere component source class is retained. A stable tree of native Maslov two has no spheres and no nodes; its original root, mark, total class and evaluation give an element of the original Maslov-two fibre. Under the fixed round structure its entire map has the single active vertex factor or literal stage hemisphere normal form. This proves reduction of an existing stable carrier. Extraction of such a limit, original-topology convergence, no-neck conservation and the compactified configuration spaces remain open. The separately proved equation-convergence--disc-window-data action supplies the equation clause with zero one-form and round label structure on its explicit boundary rescaling windows, with node flag 1 and positive scales tending to zero. A producer using other disc-vertex gauges must prove TimeCollapses for those same gauges; principal-window data convergence does not supply it. The native consumer also requires the actual UnaryStripData and pairData = P(s) bridge and a disc label with structure J0. Map convergence and node-collapse at that same vertex remain part of this compactification action. Existing stable-tree reduction supplies none of those limit, gauge or native-geometry constructions. See evidence/graph-stage-native.json and evidence/graph-vertex-native.json. Update, 4 Dec (equation passage): each principal level supplied by equation-convergence is a smooth solution on the closed strip minus a finite set Z. This action owns: finite energy and energy accounting of the levels; removal of singularities and the bubbles at Z; the chord ends; nonstationarity; making each level an actual unary configuration of a native geometry (actual unary marked data, pairData = P(s), stage branes) with C⁰ convergence of the level maps to it; and the domain, node, neck, end, side, energy and class clauses. At a principal vertex without node flags carrying a unary configuration, principalLevel_clauses (JainFirst/Unconditional/EquationPassage/ConsumerFit.lean) gives the map, smooth and equation clauses for the level gauges. At a principal vertex with node flags (Z ≠ ∅; the stationary strip of a minimal-disc limit), equation-convergence--punctured-level-clauses gives the map clause on the building locus and the smooth clause within the smooth building locus for the level gauges; the equation clause there is principalVertex_equationConverges. This action still owns: the centres, the sets Z and the absence of concentration at the threshold of equation-convergence, with the same δ (through ordered-levels); identifying each principal limit as the level map of the filled polygon at the vertex (removal of singularities at Z; the stationary strip in the minimal-disc face) and the C⁰ convergence of the level maps on the closed strip minus Z to it; forming the building with node flags of that vertex at the strip positions of Z; the bubbles themselves, with their gauges and map clauses; the node-collapse clauses between the level gauges and the bubble gauges; the domain, landing, side, end, energy and class clauses; and the validity of the building.",
+      "evidence": "For every tame structure, the physical energy of an existing original vertex or stage marked disc tree is pi times the actual determinant Maslov of that same total full integral class. The exact sphere component source class is retained. A stable tree of native Maslov two has no spheres and no nodes; its original root, mark, total class and evaluation give an element of the original Maslov-two fibre. Under the fixed round structure its entire map has the single active vertex factor or literal stage hemisphere normal form. This proves reduction of an existing stable carrier. Extraction of such a limit, original-topology convergence, no-neck conservation and the compactified configuration spaces remain open. The separately proved equation-convergence--disc-window-data action supplies the equation clause with zero one-form and round label structure on its explicit boundary rescaling windows, with node flag 1 and positive scales tending to zero. A producer using other disc-vertex gauges must prove TimeCollapses for those same gauges; principal-window data convergence does not supply it. The native consumer also requires the actual UnaryStripData and pairData = P(s) bridge and a disc label with structure J0. Map convergence and node-collapse at that same vertex remain part of this compactification action. Existing stable-tree reduction supplies none of those limit, gauge or native-geometry constructions. See evidence/graph-stage-native.json and evidence/graph-vertex-native.json. Update, 4 Dec (equation passage): each principal level supplied by equation-convergence is a smooth solution on the closed strip minus a finite set Z. This action owns: finite energy and energy accounting of the levels; removal of singularities and the bubbles at Z; the chord ends; nonstationarity; making each level an actual unary configuration of a native geometry (actual unary marked data, pairData = P(s), stage branes) with C⁰ convergence of the level maps to it; and the domain, node, neck, end, side, energy and class clauses. At a principal vertex without node flags carrying a unary configuration, principalLevel_clauses (JainFirst/Unconditional/EquationPassage/ConsumerFit.lean) gives the map, smooth and equation clauses for the level gauges. At a principal vertex with node flags (Z ≠ ∅; the stationary strip of a minimal-disc limit), equation-convergence--punctured-level-clauses gives the map clause on the building locus and the smooth clause within the smooth building locus for the level gauges; the equation clause there is principalVertex_equationConverges. This action still owns: the centres, the sets Z and the absence of concentration at the threshold of equation-convergence, with the same δ (through ordered-levels); identifying each principal limit as the level map of the filled polygon at the vertex (removal of singularities at Z; the stationary strip in the minimal-disc face) and the C⁰ convergence of the level maps on the closed strip minus Z to it; forming the building with node flags of that vertex at the strip positions of Z; the bubbles themselves, with their gauges and map clauses; the node-collapse clauses between the level gauges and the bubble gauges; the domain, landing, side, end, energy and class clauses; and the validity of the building. Update, 5 Dec (ordered levels): ordered-levels is Formalized (orderedSelectedProfiles, JainFirst/Unconditional/OrderedLevels/Main.lean). For a fixed-index sequence of a stage s ≠ ∅ it gives one subsequence, the ordered centres, and for each level one retained selected profile whose exceptional set and limit are those of the level; keep these same witnesses. For P(s), s ≠ ∅, this supplies the centres, the sets Z and the absence of concentration at every positive threshold (so at the δ of equation-convergence), one subsequence and the order, and for the same witnesses the selected profile p_i of each level: v_i is on the whole closed strip the complex map of an actual finite-energy strip of P(s) between two chords of P(s) (the analytic removal of singularities of the level limit across Z_i, its finite energy and its chords), Z_i is empty or that strip is nonstationary, and every point of Z_i carries energy at least χ. Use these profiles and no re-extracted limit. Still owned here: the trine datum S (profiles from ordered-levels--selected-family) and the base stage (no retained index; memberOrderedLevels gives the levels of any bounded-energy sequence there); the matching of the chords of adjacent levels and with the ends of the sequence; the bubbles at Z_i with their gauges and map clauses; nonstationarity of a level with Z_i ≠ ∅; energy and class accounting; the identification of each level as the level map of a unary configuration of a native geometry (pairData = P(s), stage branes) with C⁰ convergence of the level maps; and the node-collapse, domain, landing, side, end, energy and class clauses and the validity of the building.",
       "legacyId": "ordinary-low-dimensional-compactification",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -3511,14 +3527,15 @@
         "degree-energy-bound",
         "equation-convergence",
         "energy-equality",
-        "class-stabilization"
+        "class-stabilization",
+        "ordered-levels"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Boundary.lean",
         "JainFirst/Floer/NativeStripC0SmoothStageProfiles.lean"
       ],
       "assumptions": "Same original end chords, actual native index and prescribed weight; no collar premise.",
-      "evidence": "The analogous full first-height theorem is proved; the proper-stage same-P attachment remains open. For an already retained native ordinary-stage profile whose retained concentration is empty, NativeStripC0SmoothStageProfiles proves convergence of every physical spatial derivative on the same translated sequence and compact chart windows. It preserves the original selected subsequence, centers, profile strip and full ends. Extraction, concentration exclusion, complete-end control and convergence in the original compactified quotient topology remain separate; this action remains Open. See evidence/native-stage-vertex-disc.json. Update, 4 Dec: equation-convergence is Formalized (principalEquationPassage, JainFirst/Unconditional/EquationPassage): on a window without energy concentration every limit of the translated strips is a smooth solution with the boundary conditions and a limit in all derivatives, and principalLevel_clauses gives the map, smooth and equation clauses at a principal vertex without node flags. Ends, energy, the identification of each level as a unary configuration and the remaining clauses stay with this action; concentration exclusion belongs to this action; with it every level has Z = ∅ and principalLevel_clauses applies. If a building with bubbles at a principal level were formed first, its punctured clauses would be equation-convergence--punctured-level-clauses (not a prerequisite of this route).",
+      "evidence": "The analogous full first-height theorem is proved; the proper-stage same-P attachment remains open. For an already retained native ordinary-stage profile whose retained concentration is empty, NativeStripC0SmoothStageProfiles proves convergence of every physical spatial derivative on the same translated sequence and compact chart windows. It preserves the original selected subsequence, centers, profile strip and full ends. Extraction, concentration exclusion, complete-end control and convergence in the original compactified quotient topology remain separate; this action remains Open. See evidence/native-stage-vertex-disc.json. Update, 4 Dec: equation-convergence is Formalized (principalEquationPassage, JainFirst/Unconditional/EquationPassage): on a window without energy concentration every limit of the translated strips is a smooth solution with the boundary conditions and a limit in all derivatives, and principalLevel_clauses gives the map, smooth and equation clauses at a principal vertex without node flags. Ends, energy, the identification of each level as a unary configuration and the remaining clauses stay with this action; concentration exclusion belongs to this action; with it every level has Z = ∅ and principalLevel_clauses applies. If a building with bubbles at a principal level were formed first, its punctured clauses would be equation-convergence--punctured-level-clauses (not a prerequisite of this route). Update, 5 Dec (ordered levels): the extraction is ordered-levels (orderedSelectedProfiles with k = 1, JainFirst/Unconditional/OrderedLevels/Main.lean): one subsequence, ordered centres and for each level a selected profile of type GraphCoefficients.ActualStageSelectedProfile, the input type of nativeStageSelectedProfile_smooth_complex_convergence (NativeStripC0SmoothStageProfiles.lean); concentration exclusion (every Z_i = ∅), complete-end control and convergence in the original quotient topology remain with this action.",
       "legacyId": "strip-compactness",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -3797,7 +3814,7 @@
         "JainFirst/Unconditional/StageRegularity/Interfaces.lean",
         "JainFirst/Unconditional/SelectedWeight/Interfaces.lean"
       ],
-      "evidence": "Open. Split off from mixed-regularity by its statement referee (blueprint/evidence/regularity-actions-mixed-regularity-referee.md): the old record assigned the base stage to that action, but the retained sections exist only at the stages s ≠ ∅ and the selection of the member cannot affect P(∅). Lean shapes of the statement, neither proved: BaseStageNativeAdmissible (JainFirst/Unconditional/SelectedWeight/Interfaces.lean) for the gaps and BaseStageNativeRegular (JainFirst/Unconditional/StageRegularity/Interfaces.lean) for the onto derivative, to be extended to stationary strips, together with product nondegeneracy at ∅. Not provable from the proved inputs today: it needs product nondegeneracy, a product end gap above δ (the elementary product bound gives only the minimal factor gap divided by the square root of the number of vertices), a product section chart and the transfer of the per-factor regularity of the local selector to the product. The gap part overlaps continuation-analysis--common-weight. The count fields at ∅ do not need it (baseZero uses topologically isolated strips, the product transfer and the vertex model); it is needed where P(∅) is a regular continuation endpoint (replaceEdge ∅ e).",
+      "evidence": "Open. Split off from mixed-regularity by its statement referee (blueprint/evidence/regularity-actions-mixed-regularity-referee.md): the old record assigned the base stage to that action, but the retained sections exist only at the stages s ≠ ∅ and the selection of the member cannot affect P(∅). Lean shapes of the statement, neither proved: BaseStageNativeAdmissible (JainFirst/Unconditional/SelectedWeight/Interfaces.lean) for the gaps and BaseStageNativeRegular (JainFirst/Unconditional/StageRegularity/Interfaces.lean) for the onto derivative, to be extended to stationary strips, together with product nondegeneracy at ∅. Not provable from the proved inputs today: product nondegeneracy at ∅ is compiled (vertexProduct_baseStage_nondegeneratePair, JainFirst/Pairwise/OrdinaryStageBaseEndNondegenerate.lean; used by ordered-levels through stageNondegenerate_base), but it needs a product end gap above δ (the elementary product bound gives only the minimal factor gap divided by the square root of the number of vertices), a product section chart and the transfer of the per-factor regularity of the local selector to the product. The gap part overlaps continuation-analysis--common-weight. The count fields at ∅ do not need it (baseZero uses topologically isolated strips, the product transfer and the vertex model); it is needed where P(∅) is a regular continuation endpoint (replaceEdge ∅ e).",
       "legacyId": "mixed-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -7986,7 +8003,7 @@
       "id": "cylindrical-window",
       "title": "A common rectangle for the chosen cylindrical family",
       "statement": "The chosen ordinary strips and moving test-curve continuation strips satisfy one common planar confinement rectangle.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "uniform-strip-window",
         "moving-strip-window",
@@ -7997,9 +8014,11 @@
       ],
       "files": [
         "JainFirst/Pairwise/NativeFloerConfinement.lean",
-        "JainFirst/Pairwise/NativeContinuationConfinement.lean"
+        "JainFirst/Pairwise/NativeContinuationConfinement.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowFamily.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowContinuation.lean"
       ],
-      "evidence": "Open actual application. The cited supporting declarations do not establish this selected-data construction; exact source hypotheses are recorded in evidence/complete-source-audit.json.",
+      "evidence": "The single explicit rectangle with radii W.C+2 and W.H confines every original ordinary strip of every member of the retained actual family and every actual moving-test-curve continuation formed within it. A genuine smooth joining exists for any two family parameters, with the entire exact output and input coefficient collars. Full chord bounds, all boundary-track tails and exterior equations are proved. Independently selected comparison data and regular continuation moduli remain separate. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json.",
       "legacyId": "cylindrical-window",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -8305,16 +8324,18 @@
       "id": "cylindrical-test-curves--admissible-perturbations",
       "title": "Construct the admissible perturbation family",
       "statement": "Construct a permitted admissible perturbation family on the actual cylindrical datum.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "cylindrical-test-curves--actual-brane-attachment",
         "cylindrical-test-curves--whole-end-paths",
         "cylindrical-test-curves--moving-lower-readback"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeCylindricalSplitData.lean"
+        "JainFirst/Pairwise/NativeCylindricalSplitData.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleFamily.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleVisits.lean"
       ],
-      "evidence": "The accepted baseline does not establish generic admissible whole-family perturbations.",
+      "evidence": "An actual supported compatible Hilbert/Cayley family is constructed around the exact original full-dart cylindrical datum on the noncompact target. The nonempty full free region has compact closure; its cutoff is active throughout. The original Hamiltonian, complete time boundaries, original end neighborhoods and whole moving lower structure are retained. Parameter zero is the whole baseline. Choosing the initial buffered window before its graphs and this family also supplies genuine regular cross-block visits. Regular-parameter selection is separate. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json.",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -8358,9 +8379,10 @@
         "mixed-regularity--base-stage"
       ],
       "files": [
-        "JainFirst/Unconditional/CrossBlock/Interface.lean"
+        "JainFirst/Unconditional/CrossBlock/Interface.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleUniversal.lean"
       ],
-      "evidence": "No accepted full-family genericity construction is supplied by the end/split packets. Update, 4–5 Dec (mixed-regularity): mixed-regularity is Formalized for the strips of the stages s ≠ ∅ of the selected member (mixedRegularityAll, JainFirst/Unconditional/StageRegularity). This action is about strips of the cylindrical datum; what it takes from mixed-regularity is to be fixed by its lane. Because this action is on the continuation route, where the base stage P(∅) is an endpoint, the new Open action mixed-regularity--base-stage is added as an input (statement referee of mixed-regularity).",
+      "evidence": "No accepted full-family genericity construction is supplied by the end/split packets. Update, 4–5 Dec (mixed-regularity): mixed-regularity is Formalized for the strips of the stages s ≠ ∅ of the selected member (mixedRegularityAll, JainFirst/Unconditional/StageRegularity). This action is about strips of the cylindrical datum; what it takes from mixed-regularity is to be fixed by its lane. Because this action is on the continuation route, where the base stage P(∅) is an endpoint, the new Open action mixed-regularity--base-stage is added as an input (statement referee of mixed-regularity). The actual initially buffered supported family now supplies the original protected full chord paths and cross-incoming active visits. For a supplied native spatial chart at the same family member and original strip, Fredholmness of its own linearization gives surjectivity of the genuine joint derivative. Global Fredholm attachment, diagonal regularity and a single regular-parameter selector are still required; this action remains open. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json.",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -8397,15 +8419,16 @@
       "id": "cylindrical-test-curves--perturbation-end-readback",
       "title": "Preserve whole-end paths under actual perturbation",
       "statement": "Every member of the chosen actual perturbation family retains the required original whole-end ACS paths.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "cylindrical-test-curves--admissible-perturbations",
         "cylindrical-test-curves--whole-end-paths"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeCylindricalSelectedSplitData.lean"
+        "JainFirst/Pairwise/NativeCylindricalSelectedSplitData.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean"
       ],
-      "evidence": "Open actual application. The cited supporting declarations do not establish this selected-data construction; exact source hypotheses are recorded in evidence/complete-source-audit.json.",
+      "evidence": "Every member of the same constructed family has the full original compact-end tangent equation on an open neighborhood of each entire selected end fibre, at every real transverse time. The actual original-edge assembly gives the exact full-dart end equation. Hamiltonian chords are identified by their complete unchanged paths, which avoid even the closure of the perturbation region. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json.",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -8415,15 +8438,16 @@
       "id": "cylindrical-test-curves--perturbation-lower-readback",
       "title": "Preserve the lower structure under actual perturbation",
       "statement": "Every member of that same actual perturbation family retains the required common lower structure along the whole moving-lower family.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "cylindrical-test-curves--admissible-perturbations",
         "cylindrical-test-curves--moving-lower-readback"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeCylindricalSelectedSplitData.lean"
+        "JainFirst/Pairwise/NativeCylindricalSelectedSplitData.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean"
       ],
-      "evidence": "Open actual application. The cited supporting declarations do not establish this selected-data construction; exact source hypotheses are recorded in evidence/complete-source-audit.json.",
+      "evidence": "Every parameter of the same actual family retains the one original transported lower structure along the entire affine moving-lower family at the time boundary. The original fixed-boundary embedding intertwines that structure with the actual perturbed tangent equation. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json.",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -9457,9 +9481,10 @@
         "JainFirst/Pairwise/NativeCylindricalGraphIncoming.lean",
         "JainFirst/Pairwise/NativeCylindricalGraphEndClasses.lean",
         "JainFirst/Pairwise/NativeCylindricalGraphEndCounts.lean",
-        "JainFirst/Pairwise/NativeCylindricalGraphEndCountsAudit.lean"
+        "JainFirst/Pairwise/NativeCylindricalGraphEndCountsAudit.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleEndCounts.lean"
       ],
-      "evidence": "The original full-dart end labels are now identified with every actual compact crossing support. Their whole finite-energy strip spaces, original real-translation quotients and complete isolated carriers are homeomorphic to the actual outgoing or incoming diagonal carriers for the identical actualSharedData. The literal full-dart inclusion preserves each signed integral class including both open chord ends. Restricting one common ambient evaluation gives exact equality of complete finite weighted counts; ambient isolated finiteness is transferred from the original full end carrier. These statements apply to the prescribed same-height baseline. The selected admissible regular cylindrical complex and full analytic-brane attachment remain open. Independently normalized end evaluations still need their endpoint gauge; the paper end evaluations chosen by restriction do not. See evidence/native-cylindrical-graph.json and evidence/native-cylindrical-graph-end-counts.json.",
+      "evidence": "The original full-dart end labels are now identified with every actual compact crossing support. Their whole finite-energy strip spaces, original real-translation quotients and complete isolated carriers are homeomorphic to the actual outgoing or incoming diagonal carriers for the identical actualSharedData. The literal full-dart inclusion preserves each signed integral class including both open chord ends. Restricting one common ambient evaluation gives exact equality of complete finite weighted counts; ambient isolated finiteness is transferred from the original full end carrier. These statements apply to the prescribed same-height baseline. The selected admissible regular cylindrical complex and full analytic-brane attachment remain open. Independently normalized end evaluations still need their endpoint gauge; the paper end evaluations chosen by restriction do not. See evidence/native-cylindrical-graph.json and evidence/native-cylindrical-graph-end-counts.json. The new admissible-family extension proves full original compact-end strip, translation-quotient and isolated-carrier homeomorphisms for every parameter of the same actual supported family. Geometric restriction of one common ambient labelled evaluation gives exact complete finite weighted counts, deriving ambient finiteness from the original compact carrier. Selection of the required regular cylindrical complex, rigid-index identification and the comparison with independently selected ordinary-stage data still remain open. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json.",
       "legacyId": "end-blocks",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -9469,7 +9494,7 @@
       "id": "end-blocks--constant-boundary-interval",
       "title": "Force a constant boundary interval in an equal-end strip",
       "statement": "For the actual equal-end strip, the lower graph boundary sign and equal-end monotonicity force a constant boundary interval.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "cylindrical-window",
         "cylindrical-test-curves"
@@ -9483,9 +9508,10 @@
         "JainFirst/Pairwise/NativeCylindricalDiagonalActual.lean",
         "JainFirst/Pairwise/NativeCylindricalDiagonalAudit.lean",
         "JainFirst/Pairwise/NativeCylindricalActualEndGeometry.lean",
-        "JainFirst/Pairwise/NativeCylindricalActualEndAudit.lean"
+        "JainFirst/Pairwise/NativeCylindricalActualEndAudit.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleEndGeometry.lean"
       ],
-      "evidence": "The original native strip equation now gives the lower graph identity d_t(y-sigma(x))=(1+sigma-prime(x)^2)d_s x. The actual incoming/outgoing trace geometry and open mapping exclude the forbidden side without a supplied image or monotonicity premise. Equal original incoming ends therefore make the whole lower boundary constant. NativeCylindricalActualEnds.incoming_lower_constant applies this to the constructed actualSharedData from the same original full-dart references and height, deriving its zero Hamiltonian and planar J condition. Extension to the selected admissible regular perturbations remains open. See evidence/cylindrical-diagonal-geometry.json and evidence/cylindrical-actual-end-counts.json.",
+      "evidence": "For every actual equal-end incoming strip of every retained admissible family member, the native lower-boundary sign and original end ordering force the entire lower boundary to be constant. The zero Hamiltonian and exterior planar J equation are derived properties of that family; no image-containment or monotonicity certificate is supplied. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json.",
       "legacyId": "end-blocks",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -9495,7 +9521,7 @@
       "id": "end-blocks--constant-projection",
       "title": "Equal-end cylindrical strips have constant projection",
       "statement": "The whole compactified planar projection of each required actual equal-end cylindrical strip is constant.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "end-blocks--constant-boundary-interval",
         "planar-fibre-rigidity",
@@ -9506,9 +9532,10 @@
         "JainFirst/Pairwise/NativeCylindricalDiagonalActual.lean",
         "JainFirst/Pairwise/NativeCylindricalDiagonalAudit.lean",
         "JainFirst/Pairwise/NativeCylindricalActualEndGeometry.lean",
-        "JainFirst/Pairwise/NativeCylindricalActualEndAudit.lean"
+        "JainFirst/Pairwise/NativeCylindricalActualEndAudit.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleEndGeometry.lean"
       ],
-      "evidence": "The actual incoming equal-end strip has a constant whole compactified planar projection; every outgoing strip has the exact unique outgoing crossing as its projection. These conclusions are derived from the native equation, the actual trace exclusions and lower-boundary rigidity. NativeCylindricalActualEnds specializes them to the literal actualSharedData, so no planar-intertwining or zero-H certificate is supplied for that baseline. The action for the required selected admissible perturbations remains open. See evidence/cylindrical-diagonal-geometry.json and evidence/cylindrical-actual-end-counts.json.",
+      "evidence": "Every actual equal-end incoming strip of the same family has constant planar projection on the full compactified source. Every outgoing strip lies over the unique original outgoing crossing. The native equation, original trace exclusions and lower-boundary rigidity prove these statements for all supported perturbations. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json.",
       "legacyId": "end-blocks",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -11127,7 +11154,7 @@
         "JainFirst/Pairwise/GraphEndpoint.lean"
       ],
       "assumptions": "Use the same P(s), original weight, full ends and complete finite broken-pair carrier; choose one common eventual neck threshold before its corrections and retain those corrections thereafter.",
-      "evidence": "The actual P residual estimate, full physical splice inverse and nonlinear estimates must be discharged in proving this existence action. The S-only inverse and Newton construction do not supply them. No smoothness, physical finite-energy or collar conclusion is included. Update, 5 Dec (uniform frames): the restored preglues produced by preglue-error--proper-stage keep a rotation transport and a coordinate tube chosen separately for each neck length, with no bound uniform in the neck length, and the source space of the restored equation depends on that transport. The Newton step needs the error bound, the right inverse and the nonlinear estimate for one and the same restored preglue: take the retained family of strip-gluing--stage-uniform-frames. On it the nonlinear estimate is Formalized (framedRemainderEstimate, StageGluing/Nonlinear/Main.lean; fit with the Newton step in ConsumerFit.lean), the right inverse is uniform-right-inverse--proper-stage (stages s ≠ ∅), and the error bound has to be transferred from the restored preglue of preglue-error--proper-stage to the retained one: the norm of the centre value is the weighted norm of the physical residual of the common preglue map and does not depend on the frame (Lean shape RestoredErrorForEvery, StageGluing/RightInverse/Interfaces.lean, stated for s ≠ ∅, not proved; this transfer is owned by this action). At the base stage ∅ the Newton step also needs a uniform right inverse, which no node owns: uniform-right-inverse--proper-stage covers only s ≠ ∅, and an inverse at ∅ would need mixed-regularity--base-stage. Until it is decided whether this action is required at ∅, it is closable only for stages s ≠ ∅.",
+      "evidence": "The actual P residual estimate, full physical splice inverse and nonlinear estimates must be discharged in proving this existence action. The S-only inverse and Newton construction do not supply them. No smoothness, physical finite-energy or collar conclusion is included. Update, 5 Dec (uniform frames): the restored preglues produced by preglue-error--proper-stage keep a rotation transport and a coordinate tube chosen separately for each neck length, with no bound uniform in the neck length, and the source space of the restored equation depends on that transport. The Newton step needs the error bound, the right inverse and the nonlinear estimate for one and the same restored preglue: take the retained family of strip-gluing--stage-uniform-frames. On it the nonlinear estimate is Formalized (framedRemainderEstimate, StageGluing/Nonlinear/Main.lean; fit with the Newton step in ConsumerFit.lean), the right inverse is uniform-right-inverse--proper-stage (stages s ≠ ∅), and the error bound has to be transferred from the restored preglue of preglue-error--proper-stage to the retained one: the norm of the centre value is the weighted norm of the physical residual of the common preglue map and does not depend on the frame (Lean shape RestoredErrorForEvery, StageGluing/RightInverse/Interfaces.lean, stated for s ≠ ∅, not proved; this transfer is owned by this action). At the base stage ∅ the Newton step also needs a uniform right inverse, which no node owns: uniform-right-inverse--proper-stage covers only s ≠ ∅, and an inverse at ∅ would need mixed-regularity--base-stage. Until it is decided whether this action is required at ∅, it is closable only for stages s ≠ ∅. Update, 5 Dec (uniform frames): strip-gluing--stage-uniform-frames is Formalized; the retained family is retainedFrames (StageGluing/Frames/Main.lean), and the nonlinear estimate holds on it with one radius and one constant (retainedFrames_remainderEstimate). What remains for the Newton step on that family: the uniform right inverse (uniform-right-inverse--proper-stage, open, stages s ≠ ∅) and the transfer of the error bound of preglue-error--proper-stage to it (owned by this action).",
       "legacyId": "strip-gluing",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -11218,7 +11245,7 @@
         "JainFirst/Pairwise/OrdinaryStagePreglueSection.lean"
       ],
       "assumptions": "Use the actual selected P datum, original positive weight and its broken-pair preglue; choose the uniform bounds before the neck parameter.",
-      "evidence": "The literal broken-pair preglue of the same selected OrdinaryStageFamily now carries its actual restored native completed equation at the unchanged positive weight. Its centre value is the genuine weighted physical residual, and the full displaced smooth core satisfies the actual residual identity with original boundaries and full exterior chord paths. The selected height-stage estimate transfers through a fixed middle-chart comparison and an isometric centre frame; the base uses every original vertex factor, exact base Hamiltonian/flow reindexing and the retained BasePregluePacket. The final all-stage constructor includes the empty stage, and the disjoint final stage is vacuous. Rates and comparison constants, and then the broken-pair error constant, are fixed before the neck parameter R. No simultaneous product-end nondegeneracy or weight reselection is introduced. Strict local checks, exhaustive audit and independent full-action review passed. Uniform nonlinear remainder bounds, correction, native zero recovery and collars remain separate. See evidence/paper-analytic-attachments.json. Update, 5 Dec (uniform frames): the restored preglue of this action is chosen for each neck length with its own transport and coordinate tube; its error bound does not depend on these choices, because the centre frame is an isometry (centreResidual_norm); no other bound uniform in the neck length is retained. Restored preglues with frame bounds fixed before the neck parameter are the Open action strip-gluing--stage-uniform-frames; the nonlinear estimate (nonlinear-estimates--proper-stage) is Formalized for every restored preglue with bounded frame data.",
+      "evidence": "The literal broken-pair preglue of the same selected OrdinaryStageFamily now carries its actual restored native completed equation at the unchanged positive weight. Its centre value is the genuine weighted physical residual, and the full displaced smooth core satisfies the actual residual identity with original boundaries and full exterior chord paths. The selected height-stage estimate transfers through a fixed middle-chart comparison and an isometric centre frame; the base uses every original vertex factor, exact base Hamiltonian/flow reindexing and the retained BasePregluePacket. The final all-stage constructor includes the empty stage, and the disjoint final stage is vacuous. Rates and comparison constants, and then the broken-pair error constant, are fixed before the neck parameter R. No simultaneous product-end nondegeneracy or weight reselection is introduced. Strict local checks, exhaustive audit and independent full-action review passed. Uniform nonlinear remainder bounds, correction, native zero recovery and collars remain separate. See evidence/paper-analytic-attachments.json. Update, 5 Dec (uniform frames): the restored preglue of this action is chosen for each neck length with its own transport and coordinate tube; its error bound does not depend on these choices, because the centre frame is an isometry (centreResidual_norm); no other bound uniform in the neck length is retained. Restored preglues with frame bounds fixed before the neck parameter are the action strip-gluing--stage-uniform-frames (Formalized 5 Dec; retained family retainedFrames, StageGluing/Frames/Main.lean); the nonlinear estimate (nonlinear-estimates--proper-stage) is Formalized for every restored preglue with bounded frame data.",
       "legacyId": "strip-gluing",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -11255,7 +11282,7 @@
         "JainFirst/Floer/V4/PairExistence/SpatialSpliceCompactQuadratic.lean"
       ],
       "assumptions": "Finite graph G with incidence enumeration φ; any member P of the class and its positive weight δ (StageWeight; only 0 ≤ δ is used). The restored equation, its source and its derivative are those of an arbitrary restored preglue (the structure RestoredPreglue of preglue-error--proper-stage, not only the one that action retains): the source depends on the neck length and on the transport, the target L⁴ is fixed. The frame bounds restrict this universally quantified restored preglue; they bound its retained construction data (axes, tube radius, first jet of the straightened preglue core in its transport) and assume no estimate of the equation. No regularity and no right inverse is used. The estimate is the hypothesis of the Newton step of strip-gluing--stage-completed-correction for the same derivative that the right inverse inverts.",
-      "evidence": "framedRemainderEstimate (StageGluing/Nonlinear/Main.lean) is proved with no hypothesis beyond the graph data. Two packages: framedFibreLipschitz (Lipschitz/Main.lean) — the two actual coefficient maps of the restored equation (principal part and Hadamard factor of the zeroth residual) are Lipschitz in the fibre along the retained background, on a fibre ball and with a constant fixed by the stage and the frame bounds, because they depend on the core only through the background value and the tangent direction map at the base point, which range in a compact set determined by the bounds — and framedRemainderEstimate_of_fibreLipschitz (Estimate/Main.lean) — the generic quadratic estimate of a spatial strip tube on a sub-ball, with the Sobolev value bound that is uniform over all tubes and trace planes. Consequences: every restored preglue satisfies the estimate with constants from its own frame bounds (exists_remainderEstimateAt; each one is framed by its own axes, background norm and tube radius), and with framed restored preglues for all large necks the estimate holds in the consumer's order of choices (nonlinearEstimatesProperStage_of_framedExists). Fit with the Newton step: exists_zero_of_remainderEstimateAt (ConsumerFit.lean). The survey of this action (tracked with the referee report) found that the old wording presupposed a family of restored equations with controlled frames, which the restored preglues of preglue-error--proper-stage are not shown to be: their transport and tube are chosen separately for each neck length with no bound uniform in it, and a uniform statement over all restored preglues is not true (the structure admits tubes of arbitrarily small radius; survey argument, not formalized). Hence the frame class here and the separate action strip-gluing--stage-uniform-frames. Strict local Lean builds with receipts; enforced three-axiom audits (MainAudit.lean and the package audits); independent statement referee with its own compiled check (the derivative is the actual derivative of the literal restored equation and the operator the right inverse inverts; the estimate is the quadratic hypothesis of the Newton step; the frame class bounds only the true first jet, the axes and the tube radius; with the proved error theorem every stage and pair has, for all large necks, a restored preglue with the error bound and the estimate, its constants chosen after the neck length; only 0 ≤ δ is used; the consumer's assembly from a framed family with inverses): blueprint/evidence/stage-gluing-nonlinear-referee.md.",
+      "evidence": "framedRemainderEstimate (StageGluing/Nonlinear/Main.lean) is proved with no hypothesis beyond the graph data. Two packages: framedFibreLipschitz (Lipschitz/Main.lean) — the two actual coefficient maps of the restored equation (principal part and Hadamard factor of the zeroth residual) are Lipschitz in the fibre along the retained background, on a fibre ball and with a constant fixed by the stage and the frame bounds, because they depend on the core only through the background value and the tangent direction map at the base point, which range in a compact set determined by the bounds — and framedRemainderEstimate_of_fibreLipschitz (Estimate/Main.lean) — the generic quadratic estimate of a spatial strip tube on a sub-ball, with the Sobolev value bound that is uniform over all tubes and trace planes. Consequences: every restored preglue satisfies the estimate with constants from its own frame bounds (exists_remainderEstimateAt; each one is framed by its own axes, background norm and tube radius), and with framed restored preglues for all large necks the estimate holds in the consumer's order of choices (nonlinearEstimatesProperStage_of_framedExists). Fit with the Newton step: exists_zero_of_remainderEstimateAt (ConsumerFit.lean). The survey of this action (tracked with the referee report) found that the old wording presupposed a family of restored equations with controlled frames, which the restored preglues of preglue-error--proper-stage are not shown to be: their transport and tube are chosen separately for each neck length with no bound uniform in it, and a uniform statement over all restored preglues is not true (the structure admits tubes of arbitrarily small radius; survey argument, not formalized). Hence the frame class here and the separate action strip-gluing--stage-uniform-frames. Strict local Lean builds with receipts; enforced three-axiom audits (MainAudit.lean and the package audits); independent statement referee with its own compiled check (the derivative is the actual derivative of the literal restored equation and the operator the right inverse inverts; the estimate is the quadratic hypothesis of the Newton step; the frame class bounds only the true first jet, the axes and the tube radius; with the proved error theorem every stage and pair has, for all large necks, a restored preglue with the error bound and the estimate, its constants chosen after the neck length; only 0 ≤ δ is used; the consumer's assembly from a framed family with inverses): blueprint/evidence/stage-gluing-nonlinear-referee.md. Update, 5 Dec (uniform frames): strip-gluing--stage-uniform-frames is Formalized. On its retained family the estimate holds with one radius and one constant for every neck length from the start of the family on (retainedFrames_remainderEstimate, StageGluing/Frames/Main.lean), and in the consumer's order of choices with no hypothesis (nonlinearEstimatesProperStage, same file).",
       "legacyId": "strip-gluing",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -11264,23 +11291,41 @@
     {
       "id": "strip-gluing--stage-uniform-frames",
       "title": "Frame the restored preglues uniformly in the neck length",
-      "statement": "For every member P of the class of ordinary-stage-data, its weight δ, every stage s, chord triple and matching broken pair (u, v) of P(s) there are auxiliary axes a and bounds Λ and r₀ > 0, fixed before the neck parameter, and for all sufficiently large R a restored completed equation of the literal preglue of the pair at neck length R (same P, weight, pair, preglue map and weighted physical residual as offset) whose retained frame data are bounded by (a, Λ, r₀): auxiliary axes a, coordinate tube radius at least r₀, and jet background (time, straightened position, frame matrices and their first strip derivatives) bounded by Λ on the closed strip. This family is retained: the uniform right inverse and the correction are stated for it.",
-      "status": "open",
+      "statement": "For every member P of the class of ordinary-stage-data, its weight δ, every stage s (the base stage included), every chord triple and every matching broken pair (u, v) of P(s) there are auxiliary axes a with the stage Hamiltonian and bounds Λ and r₀ > 0, fixed before the neck parameter, and for all sufficiently large R a restored completed equation of the literal preglue of the pair at neck length R (same P, weight, pair, preglue map and weighted physical residual as offset) whose retained frame data are bounded by (a, Λ, r₀): auxiliary axes a, coordinate tube radius at least r₀, and jet background (the true first jet of the straightened preglue core in the retained transport: time, position, frame matrices and their first strip derivatives) bounded by Λ on the closed strip. One such family is retained for each pair: from a neck length R₀ on, the restored equation at R carries a rotation transport T_R of the straightened literal preglue that is spliced from fixed certified transports T_u, T_v of the two straightened strips — for s ≤ −1 it is T_u translated by R times a constant rotation, for s ≥ 1 it is T_v translated by −R times a constant rotation, the right rotation being the left one carried through the two constant end matrices of T_u and T_v; the left rotations converge, as R → ∞, to the transpose of the end matrix of T_u at s = +∞, and on the window |s| ≤ 1 the transport converges uniformly to the identity. The uniform right inverse and the correction are stated for this family.",
+      "status": "proved",
       "needs": [
         "strip-gluing--stage-preglue",
-        "preglue-error--proper-stage"
+        "preglue-error--proper-stage",
+        "mixed-regularity--selected-weight"
       ],
       "files": [
+        "JainFirst/Unconditional/StageGluing/Frames/Interfaces.lean",
+        "JainFirst/Unconditional/StageGluing/Frames/Assembly.lean",
+        "JainFirst/Unconditional/StageGluing/Frames/AssemblyAudit.lean",
+        "JainFirst/Unconditional/StageGluing/Frames/Retained.lean",
+        "JainFirst/Unconditional/StageGluing/Frames/Main.lean",
+        "JainFirst/Unconditional/StageGluing/Frames/MainAudit.lean",
+        "JainFirst/Unconditional/StageGluing/Frames/Neck/Main.lean",
+        "JainFirst/Unconditional/StageGluing/Frames/Neck/HeightMain.lean",
+        "JainFirst/Unconditional/StageGluing/Frames/Neck/BaseMain.lean",
+        "JainFirst/Unconditional/StageGluing/Frames/Transport/Main.lean",
+        "JainFirst/Unconditional/StageGluing/Frames/Sections/Main.lean",
+        "JainFirst/Unconditional/StageGluing/Frames/Sections/Retained.lean",
         "JainFirst/Unconditional/StageGluing/Nonlinear/Interfaces.lean",
-        "JainFirst/Unconditional/StageGluing/RightInverse/Frames.lean",
-        "JainFirst/Pairwise/OrdinaryStagePreglueEquation.lean"
+        "JainFirst/Unconditional/StageGluing/Nonlinear/Lipschitz/Center.lean",
+        "JainFirst/Unconditional/StageGluing/Nonlinear/Lipschitz/CompactClass.lean",
+        "JainFirst/Unconditional/StageGluing/Nonlinear/Lipschitz/ParamCoefficients.lean",
+        "JainFirst/Pairwise/OrdinaryStagePreglueEquation.lean",
+        "JainFirst/Pairwise/OrdinaryStagePreglueBackground.lean",
+        "JainFirst/Pairwise/OrdinaryStagePreglueResidual.lean",
+        "JainFirst/Pairwise/OrdinaryStagePreglueBase.lean"
       ],
-      "evidence": "Open. Found by the surveys of nonlinear-estimates--proper-stage and uniform-right-inverse--proper-stage (tracked in blueprint/evidence/stage-gluing-nonlinear-referee.md): no proved action supplies it. The restored preglues of preglue-error--proper-stage take their transport from a compact subdivision whose counts are chosen for each neck length and their tube radius from the generalized tube lemma for each neck length. Lean shapes, none proved: FramedRestoredPreglueExists with the package shapes UniformPreglueJets (a rotation transport of the straightened preglue whose jet is bounded uniformly in the neck length; nothing of this kind exists in the sources) and UniformFramedCoefficientSections (a uniform tube and coefficient section over a jet bound), and the checked assembly framedRestoredPreglueExists_of_packages (StageGluing/Nonlinear/Interfaces.lean). For the right inverse the transport must moreover agree off the neck with translated certified transports of the two strips up to a constant alignment, with comparison maps to the exterior and the neck models (SplicedFrameData, StageGluing/RightInverse/Frames.lean); build the family once in that form. Estimated 2,400–3,900 lines; the transport is the hard part.",
+      "evidence": "framedRestoredPreglueExists (StageGluing/Frames/Main.lean) is proved with no hypothesis beyond the graph data, and retainedFrames (Main.lean; structure RetainedFrames, Retained.lean) is the retained family. Checked assembly (Assembly.lean) from four packages. (1) uniformPreglueNeckControl (Neck/Main.lean; height stages Neck/HeightMain.lean, base stage Neck/BaseMain.lean): on the window |s| ≤ 1 the straightened literal preglue has first derivative bounded uniformly in the neck length and converges uniformly to the middle chord. (2) fixedStripFrames (Neck/Main.lean): every strip of every stage has a certified rotation transport of its straightened core with bounded true jet. (3) splicedPreglueFrames (Transport/Main.lean): from (1) and any two rotation transports of the two straightened strips with bounded jets, the spliced transport family PreglueFrameFamily — a genuine rotation transport of the straightened literal preglue for every large neck length, with jet bound independent of the neck length and the spliced form above; the frame is built from the preglue position and the normalized tangent projection of a cutoff blend of the two translated fixed frames. (4) uniformFramedCoefficientSections and retainedFramedCoefficientSections (Sections/Main.lean, Sections/Retained.lean): over any transport with jet bounded by Λ, a restored preglue on that very transport with coordinate tube radius fixed by the axes and Λ alone (uniform injectivity radius over the compact frame class; the compact frame class and the injectivity of the fibre derivative at its centres are the lemmas frameClass, isCompact_frameClass, frameClass_center_mem and paramFiberDerivative_zero_injective of the Lean of nonlinear-estimates--proper-stage (Nonlinear/Lipschitz/Center.lean, CompactClass.lean, ParamCoefficients.lean); its estimate is not used). Consequences: the nonlinear remainder estimate holds on the retained family with one radius and one constant (retainedFrames_remainderEstimate) and in the consumer's order of choices with no hypothesis (nonlinearEstimatesProperStage). The spliced transport applies to any fixed transports with bounded jets, in particular to the frame of any completed physical section (stripFrameJetBound_of_completedSection). Construction plan and the argument for every field of the transport: tracked with the referee report. Strict local Lean builds with receipts; enforced three-axiom audits (MainAudit.lean, AssemblyAudit.lean and the package audits); independent statement referee with its own compiled check: blueprint/evidence/stage-gluing-frames-referee.md.",
       "legacyId": "strip-gluing",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
       "paperLabel": "§3",
-      "assumptions": "Use the same selected P, original positive weight, full ends and the literal preglue of strip-gluing--stage-preglue; only the auxiliary data (axes, transport, tube, background) of the restored equation is chosen here, with bounds before the neck parameter. Keep the one chosen family in the right inverse and in the correction. The norm of the centre value does not depend on the frame (centreResidual_norm), so the error bound of preglue-error--proper-stage transfers to this family; that transfer (Lean shape RestoredErrorForEvery) is not yet formalized and is a step of strip-gluing--stage-completed-correction."
+      "assumptions": "Finite graph G with incidence enumeration φ; any member P of the class and its weight δ (StageWeight: its C¹ end decay is used for the fixed strip frames and for the neck control at the stages s ≠ ∅; its sign 0 ≤ δ is used for the coordinate tube at every stage, the base stage included; nothing else of it is used at the base stage). The literal preglue is that of the original construction of strip-gluing--stage-preglue, at the height stages in the selected chart of the middle chord and at the base stage as the vertex product of the local preglues; only the auxiliary data of the restored equation (axes, transport, tube, background) are chosen here. The axes are any axes with the stage Hamiltonian; the fixed transports T_u, T_v are certified transports of the two strips, chosen together with the family of each pair (the transport of one strip need not be the same in different pairs); the family is one choice for each pair (retainedFrames), kept by the later actions. No regularity and no right inverse is used."
     },
     {
       "id": "joint--base-hamiltonian",
@@ -11334,7 +11379,7 @@
       "id": "cylindrical-window--end-bounds",
       "title": "Bound the actual planar chord ends",
       "statement": "The planar projections of all required actual chord ends lie in the prescribed common rectangle.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "cylindrical-test-curves",
         "cylindrical-test-curves--admissible-perturbations",
@@ -11344,9 +11389,11 @@
       ],
       "files": [
         "JainFirst/Pairwise/NativeFloerConfinement.lean",
-        "JainFirst/Pairwise/NativeContinuationConfinement.lean"
+        "JainFirst/Pairwise/NativeContinuationConfinement.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowGeometry.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean"
       ],
-      "evidence": "Explicit remaining attachment; no completion is inferred from the supporting abstract or restricted theorems.",
+      "evidence": "All complete original chord paths of every retained family member lie in the same explicit rectangle W.C+2 by W.H. Their full ODE makes them constant because the original Hamiltonian is zero; actual lower/upper intersection geometry bounds their positions. The same proof covers the complete continuation endpoint carriers. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json.",
       "legacyId": "cylindrical-window",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -11357,7 +11404,7 @@
       "id": "cylindrical-window--boundary-tails",
       "title": "Confine the actual boundary-track tails",
       "statement": "For the same chosen boundary tracks, all projected heights satisfy |Im πx| ≤ B, and whenever |Re πx| > R the height Im πx lies in one common finite set F.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "cylindrical-test-curves",
         "cylindrical-test-curves--admissible-perturbations",
@@ -11367,9 +11414,10 @@
       ],
       "files": [
         "JainFirst/Pairwise/NativeFloerConfinement.lean",
-        "JainFirst/Pairwise/NativeContinuationConfinement.lean"
+        "JainFirst/Pairwise/NativeContinuationConfinement.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowGeometry.lean"
       ],
-      "evidence": "Explicit remaining attachment; no completion is inferred from the supporting abstract or restricted theorems.",
+      "evidence": "All actual lower interpolation tracks and the full upper trace have height bounded by W.H. Beyond W.C+2 their heights belong to the same finite set {-W.H,W.H,0,8R Im(rotation),-4R Im(rotation)}, chosen independently of parameters and solutions. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json.",
       "legacyId": "cylindrical-window",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -11380,7 +11428,7 @@
       "id": "cylindrical-window--complex-structure",
       "title": "Intertwine the actual exterior projection",
       "statement": "On the actual chosen exterior region the planar projection intertwines the native almost complex structure with the standard planar structure.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "cylindrical-test-curves",
         "cylindrical-test-curves--admissible-perturbations",
@@ -11390,9 +11438,11 @@
       ],
       "files": [
         "JainFirst/Pairwise/NativeFloerConfinement.lean",
-        "JainFirst/Pairwise/NativeContinuationConfinement.lean"
+        "JainFirst/Pairwise/NativeContinuationConfinement.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowFamily.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowContinuation.lean"
       ],
-      "evidence": "Explicit remaining attachment; no completion is inferred from the supporting abstract or restricted theorems.",
+      "evidence": "Every family member and every constructed same-family continuation obeys the native exterior projection equation outside the same common rectangle. Its complement lies in the frozen original exterior, so the exact equation follows from the actual original datum. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json.",
       "legacyId": "cylindrical-window",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -11403,7 +11453,7 @@
       "id": "cylindrical-window--hamiltonian",
       "title": "Annihilate the exterior Hamiltonian projection",
       "statement": "On the actual chosen exterior region the planar projection annihilates the Hamiltonian vector field.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "cylindrical-test-curves",
         "cylindrical-test-curves--admissible-perturbations",
@@ -11413,9 +11463,11 @@
       ],
       "files": [
         "JainFirst/Pairwise/NativeFloerConfinement.lean",
-        "JainFirst/Pairwise/NativeContinuationConfinement.lean"
+        "JainFirst/Pairwise/NativeContinuationConfinement.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowContinuation.lean"
       ],
-      "evidence": "Explicit remaining attachment; no completion is inferred from the supporting abstract or restricted theorems.",
+      "evidence": "The original full Hamiltonian is zero for every family member and every constructed same-family continuation. Its actual Hamiltonian vector field, and hence its planar projection, vanish everywhere, including the required exterior. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json.",
       "legacyId": "cylindrical-window",
       "group": "Replacing one edge",
       "paper": "s31",

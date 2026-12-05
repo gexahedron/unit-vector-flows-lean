@@ -21,7 +21,7 @@ Two consequences are recorded:
   its own axes, tube radius and background norm). Uniformity in the neck length is exactly the
   uniformity of these three bounds.
 * `nonlinearEstimatesProperStage_of_framedExists`: with restored preglues whose frame bounds are
-  fixed before the neck parameter (`FramedRestoredPreglueExists`, not proved here; a separate
+  fixed before the neck parameter (`FramedRestoredPreglueExists`, proved in `StageGluing/Frames/Main.lean`; a separate
   construction shared with the uniform right inverse), the estimate holds in the order of choices
   of the consumer.
 -/
