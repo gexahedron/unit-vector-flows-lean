@@ -188,3 +188,21 @@ The sole math-reference delta updates the note for `mixed-regularity--actual-shi
 Relative to the prior reviewed upstream, milestone changes concern `mixed-regularity--actual-shift-lift`, `ordered-levels`, `ordinary-index-two-bubble-control` and `strip-gluing--native-finite-energy`. Relative to the premerge head, only the first two change. All lie outside the reviewed endpoint prerequisite closure. The **three exact target records and digests**, **35 endpoint node records** and **110 transitive prerequisite records** remain identical, including the standalone trine and lower Clifford/height-torus prerequisites. The manuscript/EL mappings and the transported-source `imageMaslov` qualification remain unchanged.
 
 The **35/35 strict receipt** and **1,974/1,974 inherited closure** completion boundary is preserved. The coordinator reports fresh full artifact validation against the new upstream. I confirmed that the previously verified final Ordinary/Audit receipts and audit log bytes remain unchanged; this refresh invokes no compiler or further replay. The JSON history records both prior full-file hashes, all comparison revisions and exact changed-node/reference metadata. No tracked files, Git refs or dependency caches were modified.
+
+
+## Bind accepted upstream metadata after merge — 2026-12-05T11:52:20.553341+00:00
+
+The previously accepted upstream delta from `f243d2a76aa8f1ec0120ac12c915691c270c0540` to `9942c9103f05484d27668a1bf132c4f025a7a980` is now bound to merged head `fde3261c6b94e583cd8e3b655d1a722ec63f5b4a`. This refresh preserves every earlier finding and history entry. The preceding JSON artifact has SHA256 `99cb0b61fd03ff198426407f9d4c6d7fee6e14a4e9e7bc631553f378f7579205`; the preceding Markdown artifact has SHA256 `3d25c5d8dfc824cd74af48554eaef10a1c432a007a2fb406d0bd9b138db5c692`.
+
+**Scoped mathematical acceptance remains true, with no blocker or code fix.** All 2380 protected fingerprints were rechecked. Only the two blueprint JSON files changed, and both now equal the new upstream's exact bytes:
+
+| File | Previous SHA256 | Refreshed SHA256 |
+| --- | --- | --- |
+| `blueprint/math-references.json` | `63603154c6e0fd828cdca3921c02d81bd4ef41aa01048585cb57adacbd3d0ffc` | `9790cae8c36a87d19d5927439317fb502e1eed373e1a9444b6e665c5cd05d622` |
+| `blueprint/milestones.json` | `8661f58ef7f862aae4e29f6668a2a06c20ff5361168668a67844a273bd10ddb3` | `b6563a0eca27484f84c46d54f2f204a9208cf0b445065b178bf6c3f8c751ddcd` |
+
+The three exact target records/digests, all 35 endpoint records, all 110 transitive prerequisites and all 26 transitive consumer records and their consumer set remain unchanged. So do every previously fingerprinted Lean source, the retained standalone trine/torus cases, and all reviewed manuscript/EL source/reference records. The unrelated note change concerns `mixed-regularity--selected-shift-derivative`; the other changed milestone records concern restored-stage supplied-zero properties, retaining Conditional status and the unconstructed completed-correction prerequisite. The underlying new mathematics is outside this endpoint refresh.
+
+The current frozen graph, frozen layout, lock and layout-area files equal upstream byte-for-byte. The premerge comparison established that the only moved node is `strip-gluing--stage-physical-equation`, shifted 12 pixels upward, with seven changed incident routes and the sole added physical-equation-to-finite-energy edge. All other 555 node elements and nonincident routes are unchanged. The JSON history records the exact current hashes of these preserved upstream inputs.
+
+The prior **35/35 strict receipt** and **1,974/1,974 inherited closure** completion boundary and the separately recorded final Ordinary/Audit receipt verification are carried forward unchanged. This binding refresh performs no new proof review, receipt review or compiler invocation. The original source findings, transported-source `imageMaslov` limitation and global obligations remain in force. No tracked files, Git refs or dependency caches were modified.
