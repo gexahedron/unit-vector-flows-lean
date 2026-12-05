@@ -170,3 +170,21 @@ The coordinator now reports **35/35 strict receipts complete** and the inherited
 The exhaustive audit log has SHA256 `26cdd3edf0392fcab031eb7cb0ace81bc187c37202e43bc6c162c53c4a33e18b`. These observations supersede the earlier pending Ordinary/Audit snapshots, which remain preserved in the history. This referee invoked no Lean compiler and did not revalidate the other 33 strict receipts in this focused refresh. The JSON makes the coordinator-reported all-35 completion and the referee's two-receipt verification explicit; the coordinator's final complete evidence revalidation remains its own gate.
 
 No additional mathematical code fix is required. The exact accepted scope, standalone height-trine/torus obligations, transported-source Maslov limitation and remaining global obligations are preserved. No tracked files, Git refs or dependency caches were modified.
+
+
+## Focused final upstream integration refresh — 2026-12-05T11:34:26.608775+00:00
+
+This refresh preserves all prior review findings and history. Current head is `cf998dae0d47e95062dd2c142eb13cb06c78aa91` and upstream baseline is `f243d2a76aa8f1ec0120ac12c915691c270c0540`. I compared the prior reviewed upstream `6c644cfb45e0a66056a47041024b9beec3f73bce`, the premerge head `7f285c6117f1d405b2128c86d69c6a5912d87894` and the current tree. The preceding JSON artifact has SHA256 `bb929d77af6c1b6fc7db211387f6206de55f61859617b988f190be2f0330f7e5`; the preceding Markdown artifact has SHA256 `98b61329c4d996e008eede104bfbc739f5c5bba2f2f5f0736d2362bfccfbae67`.
+
+**Scoped mathematical acceptance remains true, with no new blocker or code fix.** All 2380 fingerprints were checked. Only `blueprint/math-references.json` and `blueprint/milestones.json` changed; all previously fingerprinted Lean sources and other protected files remain byte-identical.
+
+| File | Previous SHA256 | Refreshed SHA256 |
+| --- | --- | --- |
+| `blueprint/math-references.json` | `77ea7e55da9fd49905a8d8b42d503ec840ed5aa79a1bdea33d48a732e41f3e4e` | `63603154c6e0fd828cdca3921c02d81bd4ef41aa01048585cb57adacbd3d0ffc` |
+| `blueprint/milestones.json` | `6f95063e46f626779a948b5e1cc2a66264734c873998f2cd045c809193d17465` | `8661f58ef7f862aae4e29f6668a2a06c20ff5361168668a67844a273bd10ddb3` |
+
+The sole math-reference delta updates the note for `mixed-regularity--actual-shift-lift` from an open application to the named formalized actual native shift lift; its reference list and context are unchanged. No endpoint reference, manuscript/EL source record or retained standalone reference changes. This unrelated mathematical note update was inspected for disjointness; this refresh does not assess the underlying new theorem.
+
+Relative to the prior reviewed upstream, milestone changes concern `mixed-regularity--actual-shift-lift`, `ordered-levels`, `ordinary-index-two-bubble-control` and `strip-gluing--native-finite-energy`. Relative to the premerge head, only the first two change. All lie outside the reviewed endpoint prerequisite closure. The **three exact target records and digests**, **35 endpoint node records** and **110 transitive prerequisite records** remain identical, including the standalone trine and lower Clifford/height-torus prerequisites. The manuscript/EL mappings and the transported-source `imageMaslov` qualification remain unchanged.
+
+The **35/35 strict receipt** and **1,974/1,974 inherited closure** completion boundary is preserved. The coordinator reports fresh full artifact validation against the new upstream. I confirmed that the previously verified final Ordinary/Audit receipts and audit log bytes remain unchanged; this refresh invokes no compiler or further replay. The JSON history records both prior full-file hashes, all comparison revisions and exact changed-node/reference metadata. No tracked files, Git refs or dependency caches were modified.
