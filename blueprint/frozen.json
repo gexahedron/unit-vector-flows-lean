@@ -1055,13 +1055,9 @@
       "title": "Compute the recovered proper-stage native index",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "strip-gluing--stage-class-addition",
-        "mixed-index",
+        "strip-gluing--stage-pair-correction",
         "local-index-gluing--proper-stage",
-        "mixed-index--fredholm-derivative",
-        "mixed-regularity",
-        "strip-gluing--stage-smooth-recovery",
-        "strip-gluing--stage-finite-energy"
+        "native-labelled-square"
       ]
     },
     {
@@ -1255,11 +1251,10 @@
       "title": "Prove selected stage-fibre finiteness",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "ordinary-stage-data",
         "strip-compactness--index-one-sequential-compactness",
         "strip-compactness--regular-quotient-isolation",
-        "degree-energy-bound",
-        "mixed-regularity--native-quotient-coverage"
+        "mixed-regularity--recovered-zero-energy",
+        "split-strip-sum--finite"
       ]
     },
     {
@@ -1283,12 +1278,10 @@
       "title": "Compactify selected index-one sequences",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "ordinary-stage-data",
-        "degree-energy-bound",
-        "equation-convergence",
-        "energy-equality",
-        "class-stabilization",
-        "ordered-levels"
+        "ordered-levels",
+        "local-index-gluing--proper-stage",
+        "mixed-regularity",
+        "mixed-regularity--selected-represented-quotient"
       ]
     },
     {
@@ -1297,7 +1290,7 @@
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "mixed-regularity",
-        "mixed-regularity--native-quotient-coverage"
+        "mixed-regularity--selected-represented-quotient"
       ]
     },
     {
@@ -1570,7 +1563,8 @@
         "continuation-data",
         "continuation-analysis--native-local-zeros",
         "continuation-analysis--fredholm",
-        "continuation-analysis--universal-onto"
+        "continuation-analysis--universal-onto",
+        "cylindrical-test-curves--selected-comparison-endpoints"
       ]
     },
     {
@@ -3271,23 +3265,130 @@
     },
     {
       "id": "cylindrical-test-curves--all-strip-fredholm",
-      "title": "Fredholmness for the required cylindrical strips",
+      "title": "Uniform Fredholm windows for the ordinary strips of the admissible cylindrical family",
       "group": "Replacing one edge",
       "needs": [
         "cylindrical-test-curves--actual-brane-attachment",
         "cylindrical-test-curves--common-spectral-weight",
-        "strip-fredholm"
+        "cylindrical-test-curves--admissible-perturbations",
+        "cylindrical-test-curves--perturbation-end-readback",
+        "cylindrical-test-curves--whole-cylindrical-chords-finite"
       ]
     },
     {
       "id": "cylindrical-test-curves--all-strip-regularity",
-      "title": "Regularity for all actual cylindrical strips",
+      "title": "Select one fully regular cylindrical member",
+      "group": "Replacing one edge",
+      "needs": [
+        "cylindrical-test-curves--cross-regularity",
+        "cylindrical-test-curves--stationary-regularity",
+        "cylindrical-test-curves--diagonal-regularity"
+      ]
+    },
+    {
+      "id": "cylindrical-test-curves--end-perturbations",
+      "title": "Construct permitted end perturbations",
+      "group": "Replacing one edge",
+      "needs": [
+        "transverse-test-image--common-height-family",
+        "cylindrical-test-curves--end-nondegeneracy",
+        "cylindrical-test-curves--compact-end-chords-finite"
+      ]
+    },
+    {
+      "id": "cylindrical-test-curves--aligned-reference-cylinder",
+      "title": "Build the cylinder over the perturbed end paths",
+      "group": "Replacing one edge",
+      "needs": [
+        "cylindrical-test-curves--end-perturbations",
+        "cylindrical-test-curves--actual-brane-attachment",
+        "cylindrical-test-curves--admissible-perturbations",
+        "cylindrical-test-curves--all-strip-fredholm"
+      ]
+    },
+    {
+      "id": "cylindrical-test-curves--end-family-weight-cap",
+      "title": "Bound weights before end selection",
+      "group": "Replacing one edge",
+      "needs": [
+        "cylindrical-test-curves--end-perturbations",
+        "cylindrical-test-curves--aligned-reference-cylinder",
+        "cylindrical-test-curves--common-spectral-weight",
+        "cylindrical-test-curves--all-strip-fredholm",
+        "continuation-analysis--common-weight"
+      ]
+    },
+    {
+      "id": "cylindrical-test-curves--end-data-regularity",
+      "title": "Select regular isolated-end paths",
+      "group": "Replacing one edge",
+      "needs": [
+        "cylindrical-test-curves--end-perturbations",
+        "cylindrical-test-curves--end-family-weight-cap"
+      ]
+    },
+    {
+      "id": "cylindrical-test-curves--diagonal-split-transfer",
+      "title": "Split the diagonal linearization",
+      "group": "Replacing one edge",
+      "needs": [
+        "end-blocks--constant-projection",
+        "cylindrical-test-curves--perturbation-end-readback",
+        "cylindrical-test-curves--actual-brane-attachment",
+        "cylindrical-test-curves--all-strip-fredholm",
+        "cylindrical-test-curves--aligned-reference-cylinder"
+      ]
+    },
+    {
+      "id": "cylindrical-test-curves--selection-conjugacy",
+      "title": "Transfer regularity between charts",
+      "group": "Replacing one edge",
+      "needs": [
+        "cylindrical-test-curves--actual-brane-attachment",
+        "cylindrical-test-curves--all-strip-fredholm"
+      ]
+    },
+    {
+      "id": "cylindrical-test-curves--cross-regularity",
+      "title": "Regularize cross strips",
       "group": "Replacing one edge",
       "needs": [
         "cylindrical-test-curves--admissible-perturbations",
         "cylindrical-test-curves--all-strip-fredholm",
-        "mixed-regularity",
-        "mixed-regularity--base-stage"
+        "cylindrical-test-curves--whole-cylindrical-chords-finite",
+        "cylindrical-test-curves--selection-conjugacy",
+        "cylindrical-test-curves--aligned-reference-cylinder"
+      ]
+    },
+    {
+      "id": "cylindrical-test-curves--stationary-regularity",
+      "title": "Regularize stationary strips",
+      "group": "Replacing one edge",
+      "needs": [
+        "cylindrical-test-curves--common-spectral-weight",
+        "cylindrical-test-curves--all-strip-fredholm",
+        "cylindrical-test-curves--selection-conjugacy",
+        "cylindrical-test-curves--aligned-reference-cylinder"
+      ]
+    },
+    {
+      "id": "cylindrical-test-curves--diagonal-regularity",
+      "title": "Regularize diagonal strips",
+      "group": "Replacing one edge",
+      "needs": [
+        "cylindrical-test-curves--end-data-regularity",
+        "cylindrical-test-curves--diagonal-split-transfer",
+        "cylindrical-test-curves--selection-conjugacy",
+        "cylindrical-test-curves--aligned-reference-cylinder"
+      ]
+    },
+    {
+      "id": "cylindrical-test-curves--selected-comparison-endpoints",
+      "title": "Join the selected cylindrical datum by the comparison families",
+      "group": "Replacing one edge",
+      "needs": [
+        "continuation-data",
+        "cylindrical-test-curves--all-strip-regularity"
       ]
     },
     {
@@ -3470,7 +3571,8 @@
         "transverse-test-image--independent-weighted-map",
         "continuation-homotopies",
         "end-blocks",
-        "cross-block-equation"
+        "cross-block-equation",
+        "cylindrical-test-curves--selected-comparison-endpoints"
       ]
     },
     {
@@ -3481,7 +3583,8 @@
         "transverse-test-image--independent-weighted-map",
         "continuation-homotopies",
         "end-blocks",
-        "cross-block-equation"
+        "cross-block-equation",
+        "cylindrical-test-curves--selected-comparison-endpoints"
       ]
     },
     {
@@ -3774,7 +3877,9 @@
         "end-blocks--constant-projection",
         "trace-character",
         "lower-cylinder-weight--fibre-restriction",
-        "cylindrical-test-curves--all-strip-regularity"
+        "cylindrical-test-curves--all-strip-regularity",
+        "cylindrical-test-curves--end-data-regularity",
+        "cylindrical-test-curves--diagonal-split-transfer"
       ]
     },
     {
@@ -4896,7 +5001,8 @@
       "needs": [
         "continuation-data",
         "continuation-analysis--common-weight",
-        "continuation-analysis--end-jets"
+        "continuation-analysis--end-jets",
+        "cylindrical-test-curves--selected-comparison-endpoints"
       ]
     },
     {
@@ -4947,7 +5053,8 @@
       "group": "Replacing one edge",
       "needs": [
         "continuation-data",
-        "continuation-regularity"
+        "continuation-regularity",
+        "cylindrical-test-curves--selected-comparison-endpoints"
       ]
     },
     {
