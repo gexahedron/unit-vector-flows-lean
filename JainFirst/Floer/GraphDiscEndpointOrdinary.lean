@@ -53,6 +53,7 @@ theorem graphDiscEndpointOrdinary_lower (hq : 2 < q) (s : Finset E) (p₀ : G.ve
   rw [OrdinaryNativePotentials.boundaryStructure_eq_round G φ a F aL P s 0 (Or.inl rfl)]
   exact graphVertexDiscEndpointAcceptance G φ hq p₀
 
+omit [DecidableEq V] in
 /-- The actual upper frozen boundary of the same family has complete
 endpoint acceptance for every original stage fibre. -/
 theorem graphDiscEndpointOrdinary_upper (hq : 2 < q) (s : Finset E) (p₀ : edgeStage s) :
@@ -62,6 +63,7 @@ theorem graphDiscEndpointOrdinary_upper (hq : 2 < q) (s : Finset E) (p₀ : edge
   rw [OrdinaryNativePotentials.boundaryStructure_eq_round G φ a F aL P s 1 (Or.inr rfl)]
   exact graphStageDiscEndpointAcceptance G φ hq s p₀
 
+omit [DecidableEq V] in
 /-- The exact pullback equation needed by the transported endpoint is
 proved for the actual target boundary structure of this same datum. -/
 theorem graphDiscEndpointOrdinary_finalLowerPullback (s : Finset E) :
@@ -85,6 +87,7 @@ theorem graphDiscEndpointOrdinary_finalLower (hq : 2 < q) (s : Finset E)
   exact graphDiscEndpointImageAcceptance G φ hq none
     (chordFlowDiffeomorph (P.data s) hσ 0 1) p₀
 
+omit [DecidableEq V] in
 /-- The upper endpoint of the same final-time frame is the complete
 original stage endpoint with its unchanged original full classes. -/
 theorem graphDiscEndpointOrdinary_finalUpper (hq : 2 < q) (s : Finset E)
