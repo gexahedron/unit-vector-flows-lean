@@ -5,8 +5,6 @@ public import JainFirst.Floer.GraphStageDiscEndpointBraneTangent
 public import JainFirst.Floer.GraphActiveDiscEndpointStageFactor
 public import JainFirst.Floer.GraphConstantDiscEndpointRound
 public import JainFirst.Floer.GraphConstantDiscEndpointEquatorPair
-public import JainFirst.Floer.GraphStageDiscIntrinsicEvaluationAssembly
-public import JainFirst.Floer.GraphStageDiscIntrinsicEvaluationActive
 public import JainFirst.Floer.GraphConstantDiscIntrinsicRound
 public import JainFirst.Floer.GraphConstantDiscIntrinsicEquatorPair
 public import JainFirst.Floer.GraphStageDiscNativeMarkedConstruction
@@ -17,8 +15,6 @@ public import JainFirst.Floer.GraphConstantDiscMarkedRound
 public import JainFirst.Floer.GraphConstantDiscMarkedEquatorPair
 public import JainFirst.Floer.GraphStageDiscTube
 import all JainFirst.Floer.GraphStageDiscEndpointBraneTangent
-import all JainFirst.Floer.GraphStageDiscIntrinsicEvaluationAssembly
-import all JainFirst.Floer.GraphStageDiscIntrinsicEvaluationActive
 import all JainFirst.Floer.GraphConstantDiscIntrinsicRound
 import all JainFirst.Floer.GraphConstantDiscIntrinsicEquatorPair
 import all JainFirst.Floer.GraphStageDiscNativeMarkedConstruction
@@ -135,12 +131,13 @@ private theorem stageEndpointActivePacket
       simpa only [graphStageNativeEdgeSupport, mem_ofPred_eq, ite_eq_right he, mem_prod]
         using a.boundary x hx w }
   have hA : GraphDiscEndpointGeometry (graphStageDiscEndpointFactorBrane s e) A.toGraphDiscSection := by
-    rw [graphStageDiscEndpointFactorBrane, if_neg he]
+    rw [graphStageDiscEndpointFactorBrane, ite_eq_right he]
     exact ⟨hga.boundary_tangent, hga.state_variation, hga.frame_bounds⟩
   exact ⟨A.toGraphDiscSlicedRegularSection.toGraphDiscRegularSection,
     hA, A.normalization, A.physical_orbit, ⟨ea⟩, a.zeroChart, a.zeroChart_source,
     a.zeroChart_at_zero, a.zeroChart_physical⟩
 
+omit [Fintype E] in
 private theorem stageEndpointConstantPacket
     (s : Finset E) (j : E)
     (Q : Submodule ℝ (F × F)) (y : UnitSphere × UnitSphere) (S : Set (UnitSphere × UnitSphere))
@@ -282,7 +279,7 @@ theorem exists_graphStageDiscEndpointSection_of_active (hq : 2 < q)
           rw [← hs, hp]
           obtain ⟨a, ea, hga⟩ := exists_graphConstantAntidiagonalDiscEndpointSection hq (p₀.val (j,false))
           refine ⟨a, ?_, fun _ ↦ ea, fun h ↦ False.elim (h hj)⟩
-          simpa only [graphStageDiscEndpointFactorBrane, if_pos hj] using hga
+          simpa only [graphStageDiscEndpointFactorBrane, ite_eq_left hj] using hga
         · have hs : {y : UnitSphere × UnitSphere |
               y.1 ∈ roundDiscSphereEquator ∧ y.2 ∈ roundDiscSphereEquator} =
               graphStageNativeEdgeSupport s j := by
@@ -308,7 +305,7 @@ theorem exists_graphStageDiscEndpointSection_of_active (hq : 2 < q)
             stageEndpointEquatorEmbedding
           rw [hEmbed] at ea
           refine ⟨a, ?_, fun h ↦ False.elim (hj h), fun _ ↦ ea⟩
-          simpa only [graphStageDiscEndpointFactorBrane, if_neg hj] using hga
+          simpa only [graphStageDiscEndpointFactorBrane, ite_eq_right hj] using hga
       obtain ⟨a, hga, eS, eC⟩ := ha
       have hκ : κ j = 2 := by simp only [κ, ite_eq_right hje]
       have hc : (fun z ↦ if j = e then (u₀.map.val z ((),false), u₀.map.val z ((),true))
