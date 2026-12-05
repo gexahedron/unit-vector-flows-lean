@@ -11,10 +11,10 @@
   "verificationBoundary": "Source declarations, material hypotheses, inputs/consumers, selected witnesses and proof relevance reviewed. Recorded compiler evidence was not replaced by a fresh whole-project build. Imported compact-window jets retain their aggregate-only verification provenance.",
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
-  "activeNodeCount": 556,
-  "activeEdgeCount": 1191,
+  "activeNodeCount": 557,
+  "activeEdgeCount": 1196,
   "statusCounts": {
-    "proved": 453,
+    "proved": 454,
     "open": 95,
     "conditional": 8
   },
@@ -377,7 +377,8 @@
     "equation-convergence--disc-window-data",
     "equation-convergence--punctured-level-clauses",
     "mixed-regularity--base-stage",
-    "strip-gluing--stage-uniform-frames"
+    "strip-gluing--stage-uniform-frames",
+    "strip-gluing--stage-pair-correction"
   ],
   "retiredActions": [
     "actual-plane-handle-exterior-topology--exterior-contractibility",
@@ -28065,10 +28066,11 @@
       ]
     },
     "local-index-gluing--disc-face-index": {
-      "nodeSha256": "69318a4ad267b4fe6d3086abe0feeec2a7cfee6703d2256015a39e71624d04d0",
+      "nodeSha256": "f3aa99ebf816bb9bd946ba04ec2ad778e7a7ed26428e86b8672146cc2c75d830",
       "reviewBasis": [
         "integration-overrides/10-disc-index-referee.json",
-        "ordinary_a"
+        "ordinary_a",
+        "stagePairCorrection"
       ],
       "sourceChecks": [
         {
@@ -37256,13 +37258,14 @@
       ]
     },
     "strip-gluing--stage-completed-correction": {
-      "nodeSha256": "bdda7b63b607aa62f18c812ae5ae4833893934b158f1b7e3b50367287853ca6f",
+      "nodeSha256": "28bf4e7009dca2914c79fe5cc7f83e639810db782eac60325ccd32ce1ace8690",
       "reviewBasis": [
         "ordinary_b",
         "stageNonlinearRemainder",
         "stageUniformFrames",
         "stageUniformRightInverse",
-        "nativeRecoveryIndex"
+        "nativeRecoveryIndex",
+        "stagePairCorrection"
       ],
       "sourceChecks": [
         {
@@ -39724,6 +39727,105 @@
           "role": "proof"
         }
       ]
+    },
+    "strip-gluing--stage-pair-correction": {
+      "nodeSha256": "5a433f1d36433e8d404a8149c8a5be0fb144d647827470c46b679cac4e88e057",
+      "reviewBasis": [
+        "stagePairCorrection"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Correction/Interfaces.lean",
+          "declaration": "PairCorrection",
+          "line": 102,
+          "materialHypotheses": "Definition: member, StageWeight, AllStripsRegular, stage s ≠ ∅, chord triple; a rate; pair; bound, constant, radius; for all large R and every proof that R is past the start of the family, CorrectedAt of the retained restored preglue at the bound C·e^{−κR}.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Correction/Interfaces.lean",
+          "declaration": "IsCorrection",
+          "line": 63,
+          "materialHypotheses": "Definition: the ball lies in the region, a right inverse of the derivative at the centre with its bound, a zero in the ball, the region and the range, with its norm bound, unique in the ball and the range.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Correction/Main.lean",
+          "declaration": "pairCorrection",
+          "line": 196,
+          "materialHypotheses": "None.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Correction/Main.lean",
+          "declaration": "exists_correction_threshold",
+          "line": 129,
+          "materialHypotheses": "A member, StageWeight, AllStripsRegular, a stage s ≠ ∅ and a matching broken pair.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Correction/Main.lean",
+          "declaration": "retainedCorrection",
+          "line": 273,
+          "materialHypotheses": "A member, StageWeight, AllStripsRegular, a stage s ≠ ∅ and a matching broken pair.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Correction/Main.lean",
+          "declaration": "RetainedCorrection",
+          "line": 212,
+          "materialHypotheses": "Structure: bound, constant, radius, threshold past the start of the family, right inverses and corrections for all larger R with IsCorrection.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Correction/ErrorTransfer.lean",
+          "declaration": "restoredErrorForEvery",
+          "line": 176,
+          "materialHypotheses": "None.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Correction/ErrorTransfer.lean",
+          "declaration": "physicalPreglue_map_unique",
+          "line": 72,
+          "materialHypotheses": "Two physical preglues of the same pair, chart and neck.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Interfaces.lean",
+          "declaration": "RestoredErrorForEvery",
+          "line": 203,
+          "materialHypotheses": "Definition: the exponential error bound for every restored preglue of a pair and neck, stages s ≠ ∅.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Main.lean",
+          "declaration": "retainedInverse_and_estimate",
+          "line": 70,
+          "materialHypotheses": "A member, StageWeight, AllStripsRegular, a stage s ≠ ∅ and a matching broken pair.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Nonlinear/ConsumerFit.lean",
+          "declaration": "exists_zero_of_remainderEstimateAt",
+          "line": 46,
+          "materialHypotheses": "The estimate at a restored preglue, a right inverse of its derivative at the centre with a bound, and the two size conditions of the Newton step.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/OrdinaryStagePreglueEquation.lean",
+          "declaration": "exists_allStage_restoredPreglue_error",
+          "line": 167,
+          "materialHypotheses": "StageWeight, a stage and a chord triple.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/OrdinaryStagePreglueSection.lean",
+          "declaration": "centreResidual_norm",
+          "line": 264,
+          "materialHypotheses": "A coefficient section and a point of the open strip.",
+          "role": "statement"
+        }
+      ]
     }
   },
   "sourceSha256": {
@@ -40919,7 +41021,12 @@
     "JainFirst/Pairwise/NativeTrineCorrectionAudit.lean": "bc5ad90db136b03d83955111eb67005c62d8ea7ae1fbfdc512e906b72e78e254",
     "JainFirst/Pairwise/NativeRestoredStageClassClocks.lean": "986c7195885d23b1579b1e1601a6d41b80d5f8f6562ed3aface2db173c13d972",
     "JainFirst/Pairwise/NativeRestoredStageNativeAudit.lean": "a1ddb5c7543ced62915b33f20fe1531e4f46fd899cadc1f3ae0101501cc42842",
-    "JainFirst/Pairwise/NativeRestoredStageCorrectionAudit.lean": "2d53262a0da0bb3c86e85995c752629b3df8152ab70832742530d66dcd0b9cfd"
+    "JainFirst/Pairwise/NativeRestoredStageCorrectionAudit.lean": "2d53262a0da0bb3c86e85995c752629b3df8152ab70832742530d66dcd0b9cfd",
+    "JainFirst/Unconditional/StageGluing/Correction/Interfaces.lean": "a2e61b2892659adc3276bbc6741fee6ff0e6e003ae4b722cfa79b96fa6dba6bf",
+    "JainFirst/Unconditional/StageGluing/Correction/Main.lean": "e30bc938d7f77c35a5a91ed4aa5e6361fca5d94d909e1c22cb571d771544ed26",
+    "JainFirst/Unconditional/StageGluing/Correction/ErrorTransfer.lean": "3b656196fa5a0fb6ae2f74fb8c70f7c28756cd2720fe811525dc71e04bf2462e",
+    "JainFirst/Unconditional/StageGluing/Correction/Audit.lean": "835de92594ad13fb794eaa86e7660329fc28eec3f100514ad5e3001d8224d48a",
+    "JainFirst/Unconditional/DiscFaceIndex/Interfaces.lean": "49664ce4114c82d5b761bed543634ea438a51c19d16c623c49f252eac900965f"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -42104,5 +42211,28 @@
     },
     "scope": "Actual original native recoveries, proper-stage isolation iff retained index one and whole isolated-carrier energy, universal same-frame error transfer, actual retained Newton corrections and full finite-carrier assembly under explicit whole-fibre finiteness, and original class/exact energy/convergence. Base, finite compactness, smooth quotient coverage, coherent neck dependence, collars, geometric boundary counts and the final graph theorem remain separate.",
     "statementsAssumptionsWitnessesTitlesInputsAndGeometryUnchanged": true
+  },
+  "stagePairCorrection": {
+    "date": "2026-12-04",
+    "request": "User, 5 Dec 2026: formalize some more actions (to formalized state), update blueprint, commit and push.",
+    "actions": [
+      "strip-gluing--stage-completed-correction",
+      "local-index-gluing--disc-face-index"
+    ],
+    "addedActions": [
+      "strip-gluing--stage-pair-correction"
+    ],
+    "retiredActions": [],
+    "change": "The correction of the preglue of one matching broken pair becomes its own action strip-gluing--stage-pair-correction, recorded as Formalized: for a member whose retained sections are regular, a stage s ≠ ∅ and a pair, the restored completed equation of the retained restored preglue has, for all large neck lengths, a zero exponentially close to the centre and unique in a ball of the slice of the right inverse. It is an input of strip-gluing--stage-completed-correction, which keeps the common threshold over the finite carrier of pairs and stays Open. The open local-index-gluing--disc-face-index gets the finding of its survey.",
+    "arrowsAdded": 5,
+    "statusCountsBefore": {
+      "proved": 453,
+      "open": 95,
+      "conditional": 8
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/correction/referee/REPORT.md, tracked copy blueprint/evidence/stage-gluing-correction-referee.md). Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the four modules under JainFirst/Unconditional/StageGluing/Correction and for JainFirst/Unconditional/DiscFaceIndex/Interfaces.lean (statements only); enforced three-axiom guards in Correction/Audit.lean.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/stage-pair-correction-before.json"
   }
 }
