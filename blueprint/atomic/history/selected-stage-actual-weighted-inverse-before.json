@@ -1,0 +1,82 @@
+{
+  "mathReferenceBefore": {
+    "references": [
+      "oh-regularity",
+      "ks-local-variations",
+      "r-local"
+    ],
+    "context": "§3 · Recover nearby selected-stage strips continuously",
+    "note": "Open application to the same selected ordinary-stage family P. The cited Lean sources provide restricted supporting results; their hypotheses are not an existence proof for the retained P inputs."
+  },
+  "actionId": "mixed-regularity--selected-actual-weighted-inverse",
+  "before": {
+    "id": "mixed-regularity--selected-actual-weighted-inverse",
+    "title": "Recover nearby selected-stage strips continuously",
+    "statement": "Every actual strip u of the same selected ordinary-stage family P has a native map neighbourhood whose actual same-ended strips lift continuously to zeros of its retained completed section Cᵤ.",
+    "status": "open",
+    "needs": [
+      "mixed-regularity--selected-physical-section",
+      "mixed-regularity--selected-fredholm",
+      "mixed-regularity--selected-end-jets"
+    ],
+    "files": [
+      "JainFirst/Pairwise/MixedStageCobordismRelativePhaseWeightedActualInverse.lean"
+    ],
+    "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip. Retain Cᵤ and exactly its frame Fᵤ, tube Tᵤ and moving trace planes from selected-physical-section.",
+    "evidence": "Open same-P application. The target consists only of actual native strips with the same original full end chords. The cited ActualInverse theorem proves a zero-H fixed-boundary implication with a supplied Fredholm section and common true end readouts. It does not construct this application to P. A proof may work directly in the original P coordinates or use the exact Hamiltonian final-time frame and transport the result back; in the latter method every source, end, frame and native-topology identification must be proved within this action. P is not assumed to have zero Hamiltonian. Update, 4 Dec: mixed-regularity--selected-end-jets is Formalized for the strips of P(s), s ≠ ∅. The cited zero-Hamiltonian source needs end readout jets for every strip of the straightened datum; chartEndJets_readoutJets (JainFirst/Unconditional/SelectedEndJets/ConsumerFit.lean) gives them for straightened strips of strips of P(s) only, in the initial-time frame. The inverse of the straightening (every strip of the straightened datum comes from a strip of P(s)) and the change to the final-time frame are not formalized and remain part of this action. Update, 4 Dec: the retained section is now the definition selectedSection (JainFirst/Unconditional/SelectedSection/Main.lean) with its frame, tube, planes, chart and linearization. Use exactly that object and its fields; a witness re-extracted from MixedStageCompatibleCoreFredholmAt, MixedStageCompatibleCoreSpatialSectionOn or MixedStageCompatibleCoreTranslationSliceAt is not known to be it. The cited zero-Hamiltonian source works with a CobordismFixedBoundarySpatialSectionData, a different object: the zeros of this action must be zeros of the retained chart's section on the retained tube region, and its Fredholm input is selectedSection_fredholm.",
+    "legacyId": "mixed-regularity",
+    "group": "Ordinary strips and minimal discs",
+    "paper": "s3",
+    "paperLabel": "§3",
+    "witnesses": {
+      "family": "ordinary-stage-data",
+      "weight": "mixed-regularity--selected-weight",
+      "section": "mixed-regularity--selected-physical-section"
+    }
+  },
+  "beforeAuditContract": {
+    "nodeSha256": "13d7e9e14fd7ed2c5e9c49c11f6e790daf5544371be29df9937745fe747cd6f2",
+    "reviewBasis": [
+      "ordinary_a",
+      "selectedEndJets",
+      "selectedPhysicalSection"
+    ],
+    "sourceChecks": [
+      {
+        "path": "JainFirst/Pairwise/MixedStageCobordismRelativePhaseWeightedActualInverse.lean",
+        "declaration": "exists_mixedStageCobordismRelativePhaseWeightedActualInverse",
+        "line": 56,
+        "materialHypotheses": "Exactly zero-H fixed-boundary situation; full ranges, Fredholm same C, 0<=delta<rate, common true constant-end readouts over EVERY actual same-ended strip. Target actual strips only. Selected P correctly Open unless exact flow-frame transport and topology proved.",
+        "role": "proof"
+      }
+    ]
+  },
+  "oldSupportingSourceRecords": [
+    {
+      "packet": "completeSourceAudit",
+      "record": {
+        "path": "JainFirst/Pairwise/MixedStageCobordismRelativePhaseWeightedActualInverse.lean",
+        "sourceSha256": "a831f0127a68305066f5d5d43d70458b182b30441b1edca27679bd6a388ca6ea",
+        "activeSupport": [
+          "mixed-regularity--selected-actual-weighted-inverse"
+        ],
+        "role": "Source support at the exact recorded per-action scope; Open applications remain unproved."
+      }
+    }
+  ],
+  "oldSupportingReferences": [
+    {
+      "path": "JainFirst/Pairwise/MixedStageCobordismRelativePhaseWeightedActualInverse.lean",
+      "sha256": "a831f0127a68305066f5d5d43d70458b182b30441b1edca27679bd6a388ca6ea"
+    }
+  ],
+  "protectedSHA256": {
+    "blueprint/frozen.json": "dc1aec71f075b0290ca595d19c70129e870caf81e9e231f0ed7a8bf3d6cdd033",
+    "blueprint/frozen_layout.json": "677bb1cd5b81391985f2d7abd8b427bf84b777b92ae1f096adb43e481c85512f",
+    "blueprint/frozen.lock.json": "5b1dd7657894a0e9f53dff2ce1c31e6225a4e91387351409fc586ac47be66840",
+    "blueprint/layout_areas.json": "a60c2b014da09724d3cfd5d699aaa61bac6ce6acffae5a7abd38685fb659c6ac",
+    "blueprint/template.html": "5e4d630d35a42ec982a07b3d14617a7b4cd11e3e8f127070c2bf4872fc60ae51",
+    "JainFirst/Pairwise.lean": "019c8a613216de4dde2f34c53100bb1f34516d57aa616527ced65d6e70af66e6",
+    "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10"
+  }
+}

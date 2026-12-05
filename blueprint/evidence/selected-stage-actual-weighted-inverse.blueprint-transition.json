@@ -1,0 +1,94 @@
+{
+  "actionId": "mixed-regularity--selected-actual-weighted-inverse",
+  "before": {
+    "id": "mixed-regularity--selected-actual-weighted-inverse",
+    "title": "Recover nearby selected-stage strips continuously",
+    "statement": "Every actual strip u of the same selected ordinary-stage family P has a native map neighbourhood whose actual same-ended strips lift continuously to zeros of its retained completed section Cᵤ.",
+    "status": "open",
+    "needs": [
+      "mixed-regularity--selected-physical-section",
+      "mixed-regularity--selected-fredholm",
+      "mixed-regularity--selected-end-jets"
+    ],
+    "files": [
+      "JainFirst/Pairwise/MixedStageCobordismRelativePhaseWeightedActualInverse.lean"
+    ],
+    "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip. Retain Cᵤ and exactly its frame Fᵤ, tube Tᵤ and moving trace planes from selected-physical-section.",
+    "evidence": "Open same-P application. The target consists only of actual native strips with the same original full end chords. The cited ActualInverse theorem proves a zero-H fixed-boundary implication with a supplied Fredholm section and common true end readouts. It does not construct this application to P. A proof may work directly in the original P coordinates or use the exact Hamiltonian final-time frame and transport the result back; in the latter method every source, end, frame and native-topology identification must be proved within this action. P is not assumed to have zero Hamiltonian. Update, 4 Dec: mixed-regularity--selected-end-jets is Formalized for the strips of P(s), s ≠ ∅. The cited zero-Hamiltonian source needs end readout jets for every strip of the straightened datum; chartEndJets_readoutJets (JainFirst/Unconditional/SelectedEndJets/ConsumerFit.lean) gives them for straightened strips of strips of P(s) only, in the initial-time frame. The inverse of the straightening (every strip of the straightened datum comes from a strip of P(s)) and the change to the final-time frame are not formalized and remain part of this action. Update, 4 Dec: the retained section is now the definition selectedSection (JainFirst/Unconditional/SelectedSection/Main.lean) with its frame, tube, planes, chart and linearization. Use exactly that object and its fields; a witness re-extracted from MixedStageCompatibleCoreFredholmAt, MixedStageCompatibleCoreSpatialSectionOn or MixedStageCompatibleCoreTranslationSliceAt is not known to be it. The cited zero-Hamiltonian source works with a CobordismFixedBoundarySpatialSectionData, a different object: the zeros of this action must be zeros of the retained chart's section on the retained tube region, and its Fredholm input is selectedSection_fredholm.",
+    "legacyId": "mixed-regularity",
+    "group": "Ordinary strips and minimal discs",
+    "paper": "s3",
+    "paperLabel": "§3",
+    "witnesses": {
+      "family": "ordinary-stage-data",
+      "weight": "mixed-regularity--selected-weight",
+      "section": "mixed-regularity--selected-physical-section"
+    }
+  },
+  "after": {
+    "id": "mixed-regularity--selected-actual-weighted-inverse",
+    "title": "Recover nearby selected-stage strips continuously",
+    "statement": "For every nonempty stage s of the same selected ordinary-stage family P and every actual native strip u with its full original end chords, u has a native map neighbourhood whose actual same-ended strips lift continuously to zeros of the exact retained completed section Cᵤ = selectedSection G φ P hw hs u.",
+    "status": "proved",
+    "needs": [
+      "mixed-regularity--selected-physical-section",
+      "mixed-regularity--selected-fredholm",
+      "mixed-regularity--selected-end-jets"
+    ],
+    "files": [
+      "JainFirst/Pairwise/NativeSelectedStageInverseCoverage.lean",
+      "JainFirst/Pairwise/NativeSelectedStageInverseReadback.lean",
+      "JainFirst/Pairwise/NativeSelectedStageInverseTopology.lean",
+      "JainFirst/Pairwise/NativeSelectedStageActualWeightedInverse.lean",
+      "JainFirst/Pairwise/NativeSelectedStageActualWeightedInverseAudit.lean"
+    ],
+    "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip. Retain Cᵤ and exactly its frame Fᵤ, tube Tᵤ and moving trace planes from selected-physical-section. The retained selectedSection and all three prerequisites apply to s ≠ ∅; base-stage regularity remains a separate action. The neighbourhood uses the original native map topology, without an assumed small weighted difference or a supplied invertible derivative.",
+    "evidence": "exists_nativeSelectedStage_actualWeightedInverse constructs an open native map neighbourhood and continuous readback into the SAME retained selectedSection. It sends the original centre to zero, reads every nearby actual same-ended native strip as a regional zero with its literal original physical map, and gives full original-region uniqueness whenever such a map lies in the neighbourhood. The proof derives original-weight membership from cancellation of the same full chord profiles, uses the actual retained finite tube inverse and reverse moving traces, and proves zero-subspace topology using the unchanged Fredholm completed derivative and bounded value reader. No zero-Hamiltonian replacement, newly selected section, weighted-smallness or derivative-invertibility premise is introduced. Nonempty-stage scope is exactly that of the three retained-section prerequisites; the base-stage action is separate. All five strict implementation/audit builds passed, including an exhaustive four-owner/107-declaration/eight-public-theorem Std3 audit. Independent exact-source and full-contract mathematical review passed. See evidence/selected-stage-actual-weighted-inverse.json and evidence/selected-stage-actual-weighted-inverse.referee.md.",
+    "legacyId": "mixed-regularity",
+    "group": "Ordinary strips and minimal discs",
+    "paper": "s3",
+    "paperLabel": "§3",
+    "witnesses": {
+      "family": "ordinary-stage-data",
+      "weight": "mixed-regularity--selected-weight",
+      "section": "mixed-regularity--selected-physical-section"
+    }
+  },
+  "beforeDigest": "13d7e9e14fd7ed2c5e9c49c11f6e790daf5544371be29df9937745fe747cd6f2",
+  "afterDigest": "f1d86aff8a217b4ecfeb1580e6794c0f93bb287c2aac1573b2e5b78dc5795994",
+  "beforeStatus": "open",
+  "afterStatus": "proved",
+  "promotedActions": [
+    "mixed-regularity--selected-actual-weighted-inverse"
+  ],
+  "retiredActions": [],
+  "addedActions": [],
+  "arrowsAdded": 0,
+  "arrowsRemoved": 0,
+  "structureTitlesLayoutAndHeaderUnchanged": true,
+  "stageScopeMadeExplicitFromUnchangedPrerequisites": true,
+  "sameOriginalSelectedMemberWeightAndRetainedSection": true,
+  "evidence": "evidence/selected-stage-actual-weighted-inverse.json",
+  "evidenceSHA256": "3d97e6d4bb70ef42325be31c8318f8e1063ed1f17a49269959aaea89c998fdbc",
+  "referee": "evidence/selected-stage-actual-weighted-inverse.referee.md",
+  "refereeSHA256": "02f3aac138895ee292fa7e0f0fa65a02ac8d9d8a3b5e5d6bdf6232f935c6843b",
+  "previousRecords": "atomic/history/selected-stage-actual-weighted-inverse-before.json",
+  "activeActions": 556,
+  "dependencyArrows": 1185,
+  "statusCounts": {
+    "proved": 431,
+    "open": 121,
+    "conditional": 4
+  },
+  "protectedSHA256": {
+    "blueprint/frozen.json": "dc1aec71f075b0290ca595d19c70129e870caf81e9e231f0ed7a8bf3d6cdd033",
+    "blueprint/frozen_layout.json": "677bb1cd5b81391985f2d7abd8b427bf84b777b92ae1f096adb43e481c85512f",
+    "blueprint/frozen.lock.json": "5b1dd7657894a0e9f53dff2ce1c31e6225a4e91387351409fc586ac47be66840",
+    "blueprint/layout_areas.json": "a60c2b014da09724d3cfd5d699aaa61bac6ce6acffae5a7abd38685fb659c6ac",
+    "blueprint/template.html": "5e4d630d35a42ec982a07b3d14617a7b4cd11e3e8f127070c2bf4872fc60ae51",
+    "JainFirst/Pairwise.lean": "019c8a613216de4dde2f34c53100bb1f34516d57aa616527ced65d6e70af66e6",
+    "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10"
+  },
+  "builderInvoked": false,
+  "GitInvoked": false
+}
