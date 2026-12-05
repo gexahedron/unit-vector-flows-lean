@@ -8617,21 +8617,28 @@
     {
       "id": "degree-energy-bound",
       "title": "Bound selected ordinary fixed-index energy",
-      "statement": "Bound original physical energy on each required fixed-index fibre of the same selected ordinary-stage family P.",
-      "status": "open",
+      "statement": "For every ordinary-stage member P, every δ with StageWeight(P, δ) and every integer k, one bound B ≥ 0 is chosen before all stages s ≠ ∅, full ordered chord pairs and actual strips u, and bounds the original physical energy of every such u whose retained selectedSection chart derivative at zero has Fredholm index k.",
+      "status": "proved",
       "needs": [
         "ordinary-stage-data",
         "degree-energy-bound--proper-stage-fixed-index-energy"
       ],
       "files": [
-        "JainFirst/Pairwise/StripNativeAreaClass.lean"
+        "JainFirst/Pairwise/NativeSelectedStageEnergyBound.lean",
+        "JainFirst/Pairwise/NativeSelectedStageEnergyBoundAudit.lean",
+        "JainFirst/Pairwise/NativeSelectedStageFixedIndexEnergy.lean"
       ],
-      "assumptions": "Same original datum, ordered parametrized ends and original admissible weight; no fresh selector.",
-      "evidence": "This precise attachment remains unmet; interface or uncompiled source text is not proof.",
+      "assumptions": "Retain the supplied P, its original positive StageWeight δ, original branes, full parametrized chord carriers and the literal selectedSection G φ P hw hs u. The fibre index is the index of its actual fderiv at zero, identified with the SAME retained linearization. B may depend on P, δ and k, but not on the nonempty stage, full chord pair or strip. No fresh selector, datum, weight, section or energy cutoff is introduced; no regularity or finiteness of strip fibres is assumed. The protected base P(∅) has no retained-section index in this construction: base counts use the separate product-model route; native base-index/continuation gaps and downstream all-stage base-case bookkeeping remain Open.",
+      "evidence": "nativeSelectedStage_fixedIndex_energy_bound bounds each fixed-ended retained-index fibre by its common original energy, with an explicit empty-fibre case. nativeSelectedStage_fixedIndex_uniform_energy_bound uses the finite stage set and complete finite original chord carriers to choose a single nonnegative bound before the stage and ends. It uses the accepted same-P/same-δ energy equality, without assuming regularity or strip finiteness. Both new strict implementation/audit builds and the exhaustive actual-origin/export/Std3 audit passed (6 implementation declarations, 3 private/generated-private, both required exported theorem heads). Independent exact-source and full-contract mathematical review passed. See evidence/selected-stage-energy-bound.json and evidence/selected-stage-energy-bound.referee.md. This closes the required nonempty-stage retained-index energy bound only; it does not supply base-stage analysis or repair downstream all-stage base-case bookkeeping.",
       "legacyId": "degree-energy-bound",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
-      "paperLabel": "§3"
+      "paperLabel": "§3",
+      "witnesses": {
+        "family": "ordinary-stage-data",
+        "weight": "mixed-regularity--selected-weight",
+        "section": "mixed-regularity--selected-physical-section"
+      }
     },
     {
       "id": "degree-energy-bound--height-relative-index-energy",
@@ -8836,7 +8843,7 @@
         "JainFirst/Pairwise/NativeSelectedStageFixedIndexEnergyAudit.lean"
       ],
       "assumptions": "Use exactly the supplied P, its original positive StageWeight δ, full parametrized chord ends and original branes. The compared sections Cᵤ and Cᵥ are literally selectedSection G φ P hw hs u and selectedSection G φ P hw hs v. Their actual chart derivatives equal those sections' retained linearizations. The proof does not select a second chart or operator, assume chart-index invariance, replace P, shrink δ, require full end jets, regularity, or strip finiteness. Nothing is asserted for the base stage P(∅); a chordless final stage is vacuous.",
-      "evidence": "nativeSelectedStage_chart_fixedIndex_energy_eq applies to the actual derivative of each retained selectedSection chart. Its hasFDerivAt readout identifies that derivative with the same linearization; the actual relative-index comparison and original Maslov/graph-degree and physical-area calibrations then give energy equality. StageWeight's closed normalized end-model inverse interval is extended to an open interval containing the SAME δ, and its C¹ decay suffices: the selected-end-jets action is unused. All five strict local implementation/audit builds passed, with an exhaustive actual-origin/export/recursive Std3 audit of 83 declarations across four implementations and all 8 required public theorem heads. Independent exact-source and same-witness mathematical review passed. See evidence/proper-stage-fixed-index-energy.json and evidence/proper-stage-fixed-index-energy.referee.md. This closes this energy-equality action only; the parent energy-bound application remains Open.",
+      "evidence": "nativeSelectedStage_chart_fixedIndex_energy_eq applies to the actual derivative of each retained selectedSection chart. Its hasFDerivAt readout identifies that derivative with the same linearization; the actual relative-index comparison and original Maslov/graph-degree and physical-area calibrations then give energy equality. StageWeight's closed normalized end-model inverse interval is extended to an open interval containing the SAME δ, and its C¹ decay suffices: the selected-end-jets action is unused. All five strict local implementation/audit builds passed, with an exhaustive actual-origin/export/recursive Std3 audit of 83 declarations across four implementations and all 8 required public theorem heads. Independent exact-source and same-witness mathematical review passed. See evidence/proper-stage-fixed-index-energy.json and evidence/proper-stage-fixed-index-energy.referee.md. This closes this energy-equality action only. At this comparison’s acceptance, the separate parent energy-bound application was still Open; its later status is tracked by that action.",
       "legacyId": "degree-energy-bound",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -25003,8 +25010,7 @@
           "path": "JainFirst/Pairwise/StripNativeAreaClass.lean",
           "sourceSha256": "a0c9e0dff0bfc46e0639f31eae64e667ca8b0fa0a2100cc300da81fd22ef34bb",
           "activeSupport": [
-            "native-class-area",
-            "degree-energy-bound"
+            "native-class-area"
           ],
           "role": "Source support at the exact recorded per-action scope; Open applications remain unproved."
         },
@@ -29720,6 +29726,28 @@
           "sourceSha256": "e4138952a0e72db8bac8a7d99c64fed959367ae385996ec5a208d73a6671682b",
           "activeSupport": [
             "local-index-gluing--proper-stage"
+          ]
+        }
+      ]
+    },
+    "selectedStageEnergyBound": {
+      "current": true,
+      "evidence": "evidence/selected-stage-energy-bound.json",
+      "source": "Two fresh strict local builds, exhaustive actual-origin/export/Std3 audit and independent same-witness mathematical review.",
+      "scope": "One nonnegative original physical-energy bound per P/StageWeight δ/integer index, before every nonempty stage and full chord pair; base-stage analysis is separate.",
+      "records": [
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageEnergyBound.lean",
+          "sourceSha256": "05cb617531b3b5a77e49f4b2175a4798c0e32913d481f19f41f3ebcfc16b18e0",
+          "activeSupport": [
+            "degree-energy-bound"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageEnergyBoundAudit.lean",
+          "sourceSha256": "db2a2bb0079a53d09284aa8409e7fb090f9708a4b6a07ab73b00e19af89b59c0",
+          "activeSupport": [
+            "degree-energy-bound"
           ]
         }
       ]

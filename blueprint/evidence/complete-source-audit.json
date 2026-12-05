@@ -14,8 +14,8 @@
   "activeNodeCount": 557,
   "activeEdgeCount": 1184,
   "statusCounts": {
-    "proved": 426,
-    "open": 127,
+    "proved": 427,
+    "open": 126,
     "conditional": 4
   },
   "partitionVerdicts": {
@@ -30656,24 +30656,40 @@
       ]
     },
     "degree-energy-bound": {
-      "nodeSha256": "ef50c0fc4f2aaf4825a7b4fafe489fec92f5b8b6acade2b8a6258033f131ee37",
+      "nodeSha256": "e115f9404862d26a02171eea79ce96c1af034652ca574bee98f17c4ffc0e7d2c",
       "reviewBasis": [
-        "ordinary_b"
+        "evidence/selected-stage-energy-bound.json",
+        "evidence/selected-stage-energy-bound.referee.md"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/StripNativeAreaClass.lean",
-          "declaration": "Strip.areaEvaluation_nativeClass_eq_energy_sub_hamiltonian",
-          "line": 52,
-          "materialHypotheses": "Original native class, fixed strip datum/chords, actual smooth branes/end caps and area form; energy correction retains Hamiltonian endpoint terms."
+          "path": "JainFirst/Pairwise/NativeSelectedStageEnergyBound.lean",
+          "declaration": "JainFirst.Pairwise.nativeSelectedStage_fixedIndex_uniform_energy_bound",
+          "line": 76,
+          "materialHypotheses": "Every original P, StageWeight P δ and integer k; the bound precedes all s≠∅, full ordered ends and strips with actual retained chart derivative index k.",
+          "reading": "Finite complete stage/chord carriers give one nonnegative common bound, using the fixed-ended equal-index energy theorem. No strip-fibre finiteness or generic regularity premise.",
+          "scope": "Strict build and independent full-contract referee PASS."
         },
         {
-          "path": "blueprint/evidence/complete-source-audit/source-snapshots/NativeSelectedFixedIndexEnergy.lean.txt",
-          "declaration": "exists_nativeSelected_fixedIndexEnergy",
-          "line": 251,
-          "materialHypotheses": "Same actual fixed-ended native operator indices at the unchanged admissible weight, same-height and round-end hypotheses.",
-          "originalPath": "research/agents/revision50/native_fixed_index_energy/freezes/v1/canonical_ready/JainFirst/Pairwise/NativeSelectedFixedIndexEnergy.lean",
-          "role": "Exact-byte uncompiled supporting draft; no new proof credit."
+          "path": "JainFirst/Pairwise/NativeSelectedStageEnergyBound.lean",
+          "declaration": "JainFirst.Pairwise.nativeSelectedStage_fixedIndex_energy_bound",
+          "line": 54,
+          "materialHypotheses": "The same P, original StageWeight δ, nonempty stage, full ordered ends and actual retained fderiv index.",
+          "reading": "The empty fibre is handled explicitly; an inhabited fibre has one original physical energy by the accepted retained-index comparison."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageFixedIndexEnergy.lean",
+          "declaration": "JainFirst.Pairwise.nativeSelectedStage_chart_fixedIndex_energy_eq",
+          "line": 202,
+          "materialHypotheses": "The identical original P/δ and exact selectedSection derivatives with the same full chord ends.",
+          "reading": "Previously accepted physical-energy equality on each retained-index fibre."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageEnergyBoundAudit.lean",
+          "declaration": "run_cmd actual-origin/exported-head/recursive Std3 audit",
+          "line": 14,
+          "materialHypotheses": "Actual direct public/import-all implementation owner, with source and strict receipt bindings in the public evidence.",
+          "reading": "All 6 originating declarations and both required exported theorem heads are checked, including private and generated declarations."
         }
       ]
     },
@@ -30772,7 +30788,7 @@
       ]
     },
     "degree-energy-bound--proper-stage-fixed-index-energy": {
-      "nodeSha256": "e010abac536b5a3b7d1e5e573a5fdd5dda44dece5e413a4a930705d86427632e",
+      "nodeSha256": "f6d8d8709fa58a7e922f49c38e2dfbee1c9238acb5cf73a66ae3e3ab629c12e3",
       "reviewBasis": [
         "evidence/proper-stage-fixed-index-energy.json",
         "evidence/proper-stage-fixed-index-energy.referee.md"
@@ -38536,7 +38552,11 @@
     "JainFirst/Pairwise/NativeSelectedStageRelativeIndexAudit.lean": "e4138952a0e72db8bac8a7d99c64fed959367ae385996ec5a208d73a6671682b",
     "JainFirst/Pairwise/MixedStageDiscClassDifference.lean": "b6a256b8e43a4262556ee8de01930f8d9ac29eb3af11ab25bb773c7b0ff688e2",
     "blueprint/evidence/selected-stage-relative-index.json": "e1a513c80e5eb8af62d82d1b98c75cdd7955ab453868a5fd80b0ecc635bf8f3c",
-    "blueprint/evidence/selected-stage-relative-index.referee.md": "7962c1dbf597141c63ab0e1c5da52f34efd0cfe443f5a113e1b91f4bf54f08fc"
+    "blueprint/evidence/selected-stage-relative-index.referee.md": "7962c1dbf597141c63ab0e1c5da52f34efd0cfe443f5a113e1b91f4bf54f08fc",
+    "JainFirst/Pairwise/NativeSelectedStageEnergyBound.lean": "05cb617531b3b5a77e49f4b2175a4798c0e32913d481f19f41f3ebcfc16b18e0",
+    "JainFirst/Pairwise/NativeSelectedStageEnergyBoundAudit.lean": "db2a2bb0079a53d09284aa8409e7fb090f9708a4b6a07ab73b00e19af89b59c0",
+    "blueprint/evidence/selected-stage-energy-bound.json": "7b029a0500b91d40b28400cb78e5fc40edd7f871ce01c99e7f2a29b23ff12438",
+    "blueprint/evidence/selected-stage-energy-bound.referee.md": "2cbb5892f98324cac571f7eee3c454a05638df7544f390a47c8e630989c38c0b"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -38738,6 +38758,17 @@
       "afterStatus": "proved",
       "unchangedStructureAndLayout": true,
       "previousRecords": "atomic/history/selected-stage-relative-index-before.json"
+    },
+    "degree-energy-bound": {
+      "evidence": "evidence/selected-stage-energy-bound.json",
+      "evidenceSHA256": "7b029a0500b91d40b28400cb78e5fc40edd7f871ce01c99e7f2a29b23ff12438",
+      "transition": "evidence/selected-stage-energy-bound.blueprint-transition.json",
+      "transitionSHA256": "45578f1c80dc6c6553397aa6fd293c59065d77eda29ed3660c518e43b4dbfe50",
+      "nodeSha256": "e115f9404862d26a02171eea79ce96c1af034652ca574bee98f17c4ffc0e7d2c",
+      "beforeStatus": "open",
+      "afterStatus": "proved",
+      "unchangedStructureAndLayout": true,
+      "previousRecords": "atomic/history/selected-stage-energy-bound-before.json"
     }
   },
   "paperNovelSupportingIntegration": {
