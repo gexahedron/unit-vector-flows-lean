@@ -4,6 +4,7 @@ public import JainFirst.Pairwise.NativeCylindricalAlignedSplitData
 import all JainFirst.Pairwise.NativeCylindricalSplitCompact
 import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.CayleyPath
 import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
+import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Pullback
 
 /-!
 # Pointwise dependence of the actual cylindrical extension
@@ -120,10 +121,8 @@ theorem compactData_tangentEndomorphism_congr
     exact (P.complexStructure.freeze_apply t _ v).trans
       ((DFunLike.congr_fun h v).trans (Q.complexStructure.freeze_apply t _ v).symm)
   have hCompactFrozen :
-      ((NativeCylindricalOriginalEnds.compactData edge P).complexStructure.freezeSmooth t).
-        toEndomorphism x =
-      ((NativeCylindricalOriginalEnds.compactData edge Q).complexStructure.freezeSmooth t).
-        toEndomorphism x := by
+      ((NativeCylindricalOriginalEnds.compactData edge P).complexStructure.freezeSmooth t).toEndomorphism x =
+      ((NativeCylindricalOriginalEnds.compactData edge Q).complexStructure.freezeSmooth t).toEndomorphism x := by
     rw [NativeCylindricalOriginalEnds.compactData_freezeSmooth,
       NativeCylindricalOriginalEnds.compactData_freezeSmooth]
     simp only [NativeCylindricalOriginalEnds.compactStructure,
@@ -198,10 +197,11 @@ theorem actualSharedData_complexStructure_congr
       (actualSharedData edge C s a c).complexStructure := by
   apply ContMDiffAlmostComplexStructureFamily.ext
   intro q v
-  apply DFunLike.congr_fun
-    (actualSharedData_tangentEndomorphism_congr_of_lower_eq edge B C s a c q.1 q.2 hLower ?_) v
-  intro i
-  exact congrArg (fun J ↦ J.tangentEndomorphism (q.1, (q.2.1.2, q.2.2))) (hEnds i)
+  have hPoint := actualSharedData_tangentEndomorphism_congr_of_lower_eq
+    edge B C s a c q.1 q.2 hLower
+    (fun i ↦ congrArg (fun J ↦ J.tangentEndomorphism (q.1, (q.2.1.2, q.2.2))) (hEnds i))
+  convert! (transparency := .all) (postTransparency := .all)
+    (DFunLike.congr_fun hPoint v) using 0
 
 /-- The complete cylindrical comparison can be supplied directly in the
 original full-dart end coordinates, at the same actual compact point. -/

@@ -20,7 +20,7 @@ open Floer GraphTrace NativeCylindricalOriginalEnds
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
-variable {E : Type} [Fintype E] [DecidableEq E]
+variable {E : Type} [Fintype E]
 
 local instance : Fact (Module.finrank ℝ Vec3 = 2 + 1) := ⟨by simp [Vec3]⟩
 local instance : IsManifold (𝓡 2) ∞ UnitSphere :=
@@ -75,7 +75,7 @@ theorem originalLower_eq (B C : AlignedEndReferences E)
 
 /-- The very same lower structure is retained in the selected-edge compact
 coordinates. No new compatible structure is chosen. -/
-theorem actualCompactLower_eq (edge : E) (B C : AlignedEndReferences E)
+theorem actualCompactLower_eq [DecidableEq E] (edge : E) (B C : AlignedEndReferences E)
     (hLower : B.lower = C.lower) (a : Dart E → Vec3) :
     actualCompactLower edge B a = actualCompactLower edge C a := by
   unfold actualCompactLower
@@ -111,7 +111,7 @@ theorem originalHeightData_eq_of_reference_structures (B C : AlignedEndReference
 
 /-- Equality of the actual retained height equations gives equality of the
 whole cylindrical baseline, not just an isomorphism of its end equations. -/
-theorem actualSharedData_eq_of_height_data (edge : E) (B C : AlignedEndReferences E)
+theorem actualSharedData_eq_of_height_data [DecidableEq E] (edge : E) (B C : AlignedEndReferences E)
     (a : Dart E → Vec3)
     (hP : ∀ i, originalHeightData B a i = originalHeightData C a i)
     (s : Finset E) (c : ℝ) :
@@ -126,7 +126,7 @@ theorem actualSharedData_eq_of_height_data (edge : E) (B C : AlignedEndReference
 /-- The seed interpolation is recovered whenever the whole reference
 structure family agrees with it, even if the references already carry the
 height Hamiltonian. -/
-theorem actualSharedData_eq_of_reference_structures (edge : E)
+theorem actualSharedData_eq_of_reference_structures [DecidableEq E] (edge : E)
     (B C : AlignedEndReferences E)
     (hJ : ∀ i, (B.reference i).complexStructure = (C.reference i).complexStructure)
     (s : Finset E) (a : Dart E → Vec3) (c : ℝ) :

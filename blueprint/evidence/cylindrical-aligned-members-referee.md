@@ -4,7 +4,8 @@
 
 **Review status:** independent source and mathematical contract review of the
 additive generalized-cylinder package, including checkpoint
-`ebbcdd119d2504f2863ef5280e119f2cc68b2083`. This report does **not** certify a
+`ebbcdd119d2504f2863ef5280e119f2cc68b2083` and the preserved upstream progress
+through `5bd8a1e`. This report does **not** certify a
 completed Lean build or a passed recursive axiom audit. Those receipts must
 be checked on the final source snapshot before any blueprint promotion.
 
@@ -159,15 +160,67 @@ full-dart height-data coefficient normalizations, independent-data
 continuation comparison, geometric compactification, collars or final
 chain-level identities.
 
-No regular end tuple or cylindrical parameter is selected. Diagonal
-linearized splitting, diagonal regularity, stationary regularity and the
-off-diagonal regularity selections remain their separate actions. Likewise,
-the within-family continuation confinement above does not construct the
-independently selected comparison data, their analytic Fredholm packages,
-or the moving-boundary and homotopy comparison moduli.
+No regular end tuple or cylindrical parameter is selected by this package.
+Upstream main through `5bd8a1e` now records the generic
+`cylindrical-test-curves--same-fibre-split` and
+`cylindrical-test-curves--end-frame-transport` as proved, with the member
+correspondence and conditional member transfer in the preserved 28-source
+diagonal package. `cylindrical-test-curves--end-data-regularity` is also
+proved upstream in universal form for every weight satisfying its two end
+weight properties. These advances must not be described as unconstructed.
+
+Attaching that diagonal transfer to these particular retained families and
+their literal baselines, then carrying out the final retained-weight and
+regular-parameter assembly, is outside the present thirteen-action claim.
+Diagonal regularity, stationary regularity and the off-diagonal regularity
+selections remain separate consumer actions. Likewise, the within-family
+continuation confinement above does not construct the independently selected
+comparison data, their analytic Fredholm packages, or the moving-boundary
+and homotopy comparison moduli. The concurrently integrated base physical
+Hamiltonian forcing and proper-stage quotient coverage are preserved
+upstream contributions and receive no credit from this package.
 
 Existing Quadradot, Claude and Antigravity implementations are consumers or
 preserved upstream sources, not modified implementations in this additive
 lane. In particular this package does not claim Claude's `.ofEndFamily`,
 image-end residual regularity or diagonal split-transfer work, or
 Antigravity's continuation-analysis work.
+
+## Handoff to the retained member diagonal transfer
+
+The next consumer can use the existing
+`JainFirst.Unconditional.CylindricalRegularity.Diagonal.endsDiagonalTransfer_of_fredholm_correspondence`
+in `Diagonal/Main.lean` for **these retained families**, with
+`Λ := HilbertParameters` and `ends := Q.data`. No edit to the owned diagonal
+implementation is required for the following downstream adapter:
+
+1. Prove the literal baseline equality between `CM.memberCylinder hQ WB p s`
+   and `Diagonal.memberSharedData edge hRef upper hUpper a Q p s`.
+   `CM.memberCompactEnds_eq` gives precisely its `endsCompactData` argument;
+   `AL.actualCompactLower_eq` with the seed bundle gives its fixed seed lower
+   structure. Transport `CM.retainedFamily hQ W p s` along this equality and
+   prove that its `.data b` is exactly `CM.retainedData hQ W p s b`. This
+   transport must preserve the chosen family rather than select another.
+2. Produce `Diagonal.EndsJointFredholm` for this transported family. Its
+   `ProductFrameFredholmAt` conclusion quantifies over **every certified
+   frame**. `CM.JointCountWindow` retains a selected full native package and
+   does not itself state that stronger quantifier. The same raw theorem
+   `exists_cobordismFixedBoundary_family_uniform_actualWeightedFredholm`,
+   with the same product parameter, `frozenSet`, seed baseline, labels and
+   chord cover, supplies the needed every-frame output. The output reduction
+   is already illustrated by `Diagonal.Fredholm.family_productFrameFredholm`
+   in `Diagonal/Fredholm/Generic.lean`. Combine the resulting stage windows
+   using `Diagonal.Fredholm.endsJointFredholm_of_stageWindows` in
+   `Diagonal/Fredholm/Seed.lean`.
+3. Supply the correspondence directly by
+   `Diagonal.Correspondence.endsCorrespondence_of_hamiltonian` in
+   `Diagonal/Correspondence/Main.lean`, using `Q.sameHamiltonian`. Then apply
+   `endsDiagonalTransfer_of_fredholm_correspondence`. Its planar-gap minimum
+   is already part of the proved assembly.
+
+This is the per-retained-family route. The broader
+`memberDiagonalTransfer_of_jointFredholm` accepts `MemberJointFredholm`,
+which universally quantifies over every admissible family over the member
+baselines; the presently chosen-family theorem must not be presented as
+that stronger universal package. Neither adapter nor the resulting retained
+transfer is claimed or implemented by this thirteen-action review.
