@@ -4022,17 +4022,17 @@
     {
       "id": "mixed-regularity--actual-shift-lift",
       "title": "Lift the actual selected-stage shifts",
-      "statement": "The literal translation curve of each actual strip u of P has a continuous weighted lift fᵤ through zero in the same source of Cᵤ, representing the original shifted maps for all sufficiently small shifts.",
-      "status": "open",
+      "statement": "For every actual native strip u of P(s), s ≠ ∅, its original longitudinal translation curve has one retained weighted lift fᵤ = selectedShiftLift through zero in the same source of Cᵤ, continuous on one neighbourhood of zero and representing the original shifted maps for every sufficiently small shift.",
+      "status": "proved",
       "needs": [
         "mixed-regularity--selected-actual-weighted-inverse"
       ],
       "files": [
-        "JainFirst/Pairwise/MixedStageCobordismRelativePhaseWeightedShiftFamily.lean",
-        "JainFirst/Pairwise/MixedStageCobordismRelativePhaseWeightedShiftDerivative.lean"
+        "JainFirst/Pairwise/NativeSelectedStageActualShiftLift.lean",
+        "JainFirst/Pairwise/NativeSelectedStageActualShiftLiftAudit.lean"
       ],
-      "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip. Retain Cᵤ and exactly its frame Fᵤ, tube Tᵤ and moving trace planes from selected-physical-section. Use exactly fᵤ from actual-shift-lift.",
-      "evidence": "Open same-P lift. Apply the same actual inverse to the continuous original shift curve and retain this fᵤ afterwards. The direct derivative theorem assumes f, f 0 = 0, continuity and actual representation; it does not construct these inputs.",
+      "assumptions": "Use the same selected P, original positive StageWeight δ, full original end chords and branes. Retain exactly Cᵤ = selectedSection, its frame Fᵤ, tube Tᵤ, moving planes and weighted source. The named fᵤ is constructed once here, before choosing its retained radius or taking any later window, derivative or endpoint readout. No shift lift, derivative or nonstationarity premise is supplied. The retained section applies to nonempty stages; base-stage regularity remains separate.",
+      "evidence": "exists_nativeSelectedStage_actualShiftLift applies the SAME actual-native inverse to the continuous original compactified shift curve. Canonical longitudinalShift supplies an actual native Strip for the original Hamiltonian datum and full original end chords at every shift. The open inverse domain pulls back to one neighbourhood of zero and yields a continuous lift with fᵤ(0)=0, exact regional membership, original section zero and literal map representation. selectedShiftLift retains this ONE curve; selectedShiftRadius chooses one radius afterwards. All eventual and complete-endpoint readouts use the same fᵤ, with no window-dependent rechoice. Two strict implementation/audit bindings, exhaustive one-owner/37-declaration/nine-public-API audit (seven theorems and two definitions) with only Std3 axioms, and independent exact-source full-contract mathematical review passed. See evidence/selected-stage-actual-shift-lift.json and evidence/selected-stage-actual-shift-lift.referee.md. No derivative, global weighted action, represented translation tangent or quotient-slice claim is promoted.",
       "legacyId": "mixed-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
