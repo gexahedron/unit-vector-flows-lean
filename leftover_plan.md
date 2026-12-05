@@ -58,6 +58,8 @@ Finally fill the common-witness stage, square, base-nonempty, base-zero, edge-co
 
 ## Verification and paper correspondence
 
+The [PaperLib reuse assessment](blueprint/evidence/formal-papers-reuse.md) records pinned neck-estimate and Cauchy–Riemann gauge candidates for the remaining native attachments. Its first implemented contribution supplies exact triple-transition domains and cocycle identities for the existing quotient-coordinate records, preserving their selected representatives. These supporting lemmas leave the geometric collar and compactification actions Open; further imports require the same recursive standard-three-axiom check and an exact native-consumer comparison.
+
 Every new source in the current contribution has a successful warning-as-error receipt with stable source, configuration, direct-import and five-artifact hashes. All originating declarations, including generated/private declarations, are included in exhaustive audits; recursive axioms are limited to `propext`, `Classical.choice` and `Quot.sound`. Independent implementation and consumer reviews preserve the original selected-witness scopes. This is a scoped verification, not a fresh whole-project compilation.
 
 The reviewed arguments agree with the manuscript’s area normalization, minimal-disc degeneration, cylindrical factors and order of weight selection. No paper correction was indicated by this contribution. The aligned-family issue above is an explicit remaining formalization attachment, and the manuscript remains unchanged.

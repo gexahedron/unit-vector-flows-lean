@@ -8,8 +8,9 @@ public import JainFirst.Pairwise.NativeCylindricalAlignedCongruence
 
 The set is exactly the union required by the cylindrical construction: the
 closure of the buffered cylindrical free region and the pullback of the
-closure of the compact end-variation locus. Both parameter quantifiers lie
-inside its definition, so the set precedes every choice of member.
+closure of the compact end-variation locus. The latter includes every end
+parameter and selected end index; the fixed free region contains every
+cylindrical parameter's variation. Thus the set precedes both parameters.
 -/
 
 @[expose] public noncomputable section

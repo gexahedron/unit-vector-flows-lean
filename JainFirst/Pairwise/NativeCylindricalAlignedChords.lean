@@ -106,6 +106,7 @@ section GraphLabels
 variable {V : Type} [Fintype V] (G : Graph V E)
   (φ : ∀ v, Fin 3 ≃ G.Incident v)
 
+omit [DecidableEq E] [Fintype V] in
 /-- The moved vertex support depends only on the common height flow, not
 on the aligned reference path or on the end index. -/
 theorem height_lower_support_eq_seed (B : AlignedEndReferences E)

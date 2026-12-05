@@ -4,7 +4,7 @@ public import JainFirst.Unconditional.CylindricalAlignedMembers.FredholmStatemen
 public import JainFirst.Unconditional.CylindricalAlignedMembers.Frozen
 public import JainFirst.Unconditional.CylindricalAlignedMembers.Readback
 public import JainFirst.Unconditional.CylindricalFredholm.FamilyStripFamilies
-public import JainFirst.Pairwise.CylindricalGraphFredholm
+public import JainFirst.Pairwise.CylindricalGraphFredholmTransversality
 public import JainFirst.Pairwise.NativeCylindricalAlignedChords
 
 /-!

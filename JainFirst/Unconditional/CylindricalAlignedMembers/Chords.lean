@@ -1,6 +1,6 @@
 module
 
-public import JainFirst.Unconditional.CylindricalAlignedMembers.FredholmStatements
+public import JainFirst.Unconditional.CylindricalAlignedMembers.Construction
 public import JainFirst.Pairwise.NativeCylindricalAlignedChords
 
 /-!
@@ -49,6 +49,15 @@ local notation "Rest" => remainingStage edge s
 local notation "A" => retainedData hQ W p s b
 local notation "F" => retainedFamily hQ W p s
 
+include hQ in
+private theorem seed_completeChords_finite (i : Finset E × Bool) :
+    Finite (HamiltonianChord (originalHeightData hRef upper hUpper a i)
+      G.vertexConstraint
+      (range (nativeTraceEndStageParam hR (Fact.out (p := R < 1 / 8)) edge i))) := by
+  have h := (hQ 0 i).2.2.2.2.2.2.1
+  rw [(hQ 0 i).2.2.2.2.1] at h
+  exact h
+
 /-- Every actual retained member has a finite full outgoing carrier at
 the same height and between the same original graph labels. -/
 theorem retainedData_outgoing_chords_finite :
@@ -56,7 +65,7 @@ theorem retainedData_outgoing_chords_finite :
       (cobordismFixedBoundaryUpper hR Rest)) :=
   (NativeCylindricalAlignedChords.seed_chords_finite_iff hRef upper hUpper F b _ _).mp
     (selectedHeight_outgoing_finite G hRef upper hUpper edge WB
-      (Fact.out (p := R < 1 / 8)) a (retained_seed_chords_finite hQ) s)
+      (Fact.out (p := R < 1 / 8)) a (seed_completeChords_finite hQ) s)
 
 /-- At every proper stage both incoming crossing fibres belong to the
 same finite complete carrier, for every pair of retained parameters. -/
@@ -65,6 +74,6 @@ theorem retainedData_incoming_chords_finite (he : edge ∉ s) :
       (cobordismFixedBoundaryUpper hR Rest)) :=
   (NativeCylindricalAlignedChords.seed_chords_finite_iff hRef upper hUpper F b _ _).mp
     (selectedHeight_incoming_finite G hRef upper hUpper edge WB
-      (Fact.out (p := R < 1 / 8)) a (retained_seed_chords_finite hQ) s he)
+      (Fact.out (p := R < 1 / 8)) a (seed_completeChords_finite hQ) s he)
 
 end JainFirst.Unconditional.CylindricalAlignedMembers

@@ -5,7 +5,7 @@
 **Review status:** independent source and mathematical contract review of the
 additive generalized-cylinder package, including checkpoint
 `ebbcdd119d2504f2863ef5280e119f2cc68b2083` and the preserved upstream progress
-through `5bd8a1e`. This report does **not** certify a
+through `9f0c7f2`. This report does **not** certify a
 completed Lean build or a passed recursive axiom audit. Those receipts must
 be checked on the final source snapshot before any blueprint promotion.
 
@@ -72,7 +72,7 @@ builds and audits. It is not a request to promote additional actions.
 | `cylindrical-window--hamiltonian` | All members and within-family continuations have zero Hamiltonian, so the Hamiltonian vector field and its planar projection vanish. | `CM.retainedData_hamiltonian_zero`; `AA.hamiltonian_zero`, `projection_H`, `domainContinuation_hamiltonian_zero`, `domainContinuation_projection_H`. The full vector-field conclusion is the existing `SmoothTwoForm.hamiltonianVectorField_const` applied to the proved zero Hamiltonian. |
 | `cylindrical-test-curves--member-frozen-neighbourhoods` | The **defined** `K(s)` is closed, fixed before `p,b`, and every member agrees with the same original cylinder outside it. | `CM.compactVariation`, `frozenSet`, `frozenSet_isClosed`, `retainedData_frozen`, `retainedData_frozen_seed` in `Frozen.lean`. `compactVariation_eq` in `Protection.lean` identifies the very same variation locus with the literal final-frame locus. |
 | `cylindrical-test-curves--member-chord-protection` | The same `K(s)` misses every point of every complete outgoing chord, and every proper-stage incoming chord, for every `p,b` and transverse time in `[0,1]`. | `CM.outgoingChord_not_mem_frozenSet` and `incomingChord_not_mem_frozenSet` in `Protection.lean`, specialized to `retainedData` and `retainedData_hamiltonian_zero`. These results are stronger in transverse time: all real times are allowed. The four `EndSupport*` implementations establish protection of the exact end-variation closure from the retained collar. |
-| `cylindrical-test-curves--member-chords-finite` | Every member has finite complete outgoing and proper-stage incoming chord carriers on the original labels, at the retained height. | `CM.retainedData_outgoing_chords_finite` and `retainedData_incoming_chords_finite` in `Chords.lean`. Finiteness is read from `hQ` at zero by `retained_seed_chords_finite`, then transported by `NativeCylindricalAlignedChords.seed_chords_finite_iff`, which is identity on complete paths. No strip-finiteness premise is introduced. |
+| `cylindrical-test-curves--member-chords-finite` | Every member has finite complete outgoing and proper-stage incoming chord carriers on the original labels, at the retained height. | `CM.retainedData_outgoing_chords_finite` and `retainedData_incoming_chords_finite` in `Chords.lean`. Finiteness is read directly from the zero-parameter conjunct of `hQ` by a private helper in `Chords.lean`, then transported by `NativeCylindricalAlignedChords.seed_chords_finite_iff`, which is identity on complete paths. This source depends on `Construction`, not the Fredholm package. No strip-finiteness premise is introduced. |
 | `end-blocks--constant-boundary-interval` | Every incoming strip with equal planar end coordinates has constant **projected** lower boundary. | `CM.retainedData_incoming_lower_constant` in `Geometry.lean`, an actual-member instantiation of `NativeCylindricalAlignedEnds.incoming_lower_constant`. The statement is about the planar lower side, as in the manuscript argument. |
 | `end-blocks--constant-projection` | Every outgoing strip, and every equal-end incoming strip, has constant planar projection on the entire compactified source. | `CM.retainedData_incoming_constant_projection`, `retainedData_outgoing_constant_projection`, `retainedData_outgoing_projection_eq_crossing` in `Geometry.lean`. The outgoing value is the same unique test-curve crossing. |
 | `end-blocks--triangular-order` | At every proper stage there is no incoming strip with negative end over the torus crossing and positive end over the antidiagonal crossing. | `CM.retainedData_incoming_forbidden_empty` in `Geometry.lean`. Its conclusion holds whenever those actual endpoint conditions hold, hence in particular at every proper stage. Native `output` is the negative longitudinal end and `input` the positive end; the proof preserves this order. |
@@ -217,6 +217,13 @@ implementation is required for the following downstream adapter:
    `Diagonal/Correspondence/Main.lean`, using `Q.sameHamiltonian`. Then apply
    `endsDiagonalTransfer_of_fredholm_correspondence`. Its planar-gap minimum
    is already part of the proved assembly.
+
+The upstream `same-fibre-split` assumption note must preserve this
+distinction: the now supplied selected native-package window does not itself
+state `ProductFrameFredholmAt` for every certified frame. Clarifying that
+consumer note changes no theorem, mathematical premise, status or dependency.
+It is separate from the two blueprint statement corrections above and does
+not promote the remaining diagonal-transfer action.
 
 This is the per-retained-family route. The broader
 `memberDiagonalTransfer_of_jointFredholm` accepts `MemberJointFredholm`,

@@ -44,7 +44,7 @@ K_s=\overline{\operatorname{freeRegion}(WB)}
 \Pi_c^{-1}\bigl(\overline{\mathcal V_s}\bigr),
 \]
 
-where `Π_c` retains time and the selected-edge compact coordinate. Both parameter quantifiers are inside the definition of the variation locus. Thus `K_s` is fixed before `p` and `b`, rather than chosen separately for each member. It is closed, and `retainedData_frozen_seed` proves equality with the same original cylinder outside it.
+where `Π_c` retains time and the selected-edge compact coordinate. The variation locus includes every end parameter `p` and selected end index `k`. The buffered free region already contains every cylindrical parameter's variation. Thus `K_s` is fixed before both `p` and `b`. It is closed, and `retainedData_frozen_seed` proves equality with the same original cylinder outside it.
 
 The closure is essential. Pointwise freezing of each individual member would not by itself protect the closure of the union over all parameters. The supplied end collar produces one open transported final-frame neighbourhood, common to every parameter and end index. Every end member is fixed there, so the entire variation closure is disjoint from that neighbourhood. Every complete original end chord lies in it. The selected-edge coordinate argument transfers this protection to the exact compact variation closure used in `K_s`.
 
@@ -87,6 +87,8 @@ Two blueprint statements need correction to match the paper and the exact implem
 2. The equal-end lower-boundary conclusion is constancy of its **planar projection**. The paper says this explicitly. The compact-coordinate lower side of a nonconstant end strip need not be constant. The blueprint sentence is clarified accordingly.
 
 These are recorded statement corrections, not silent changes of notation. The action IDs, titles, prerequisites, frozen positions and arrow geometry are retained. The generic chord-end and boundary-tail geometry statements apply at the buffered window without alteration.
+
+One existing diagonal-splitting consumer note is also clarified. Its explicit `ProductFrameFredholmAt` premise supplies a section in every certified frame; the ordinary window proved here packages a selected native frame. Exposing the raw uniform engine's every-frame output remains part of the retained-member diagonal-transfer assembly. This clarification changes neither the generic splitting theorem nor its status or dependencies.
 
 ## Verification boundary and remaining proof work
 
