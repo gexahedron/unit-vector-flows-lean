@@ -14,8 +14,8 @@
   "activeNodeCount": 568,
   "activeEdgeCount": 1236,
   "statusCounts": {
-    "proved": 462,
-    "open": 96,
+    "proved": 464,
+    "open": 94,
     "conditional": 10
   },
   "partitionVerdicts": {
@@ -39745,46 +39745,213 @@
       ]
     },
     "continuation-analysis--common-weight": {
-      "nodeSha256": "671f2e4eb363f72eb2a075bdbfaf6f97a39f2feced6102cbb4b5fd6028f8bc12",
+      "nodeSha256": "1c6a0f51cc1c0cc5eacdd122e57d868a4feaf85fe8685c402ff5c0c3bc030629",
       "reviewBasis": [
         "integration-overrides/60-continuation-referee.json",
         "selectedStageWeight",
-        "admissibleContinuationData"
+        "admissibleContinuationData",
+        "continuationCommonWeightAndEndJets"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/HamiltonianImageContinuationTrineNativeSection.lean",
-          "declaration": "exists_trineContinuation_nativeSpatialSection",
-          "line": 118,
-          "materialHypotheses": "Fixed trine/equator boundaries, exact H,J collars and supplied geometric hB; δ≥0 is supplied, not a spectral-gap conclusion."
+          "path": "JainFirst/Unconditional/ContinuationWeight/Interfaces.lean",
+          "declaration": "ContinuationCommonWeightAction",
+          "line": 338,
+          "materialHypotheses": "Joint cap before local selection (ContinuationCommonWeightCap) and selection-order theorem (ContinuationCommonWeightOrder) across all endpoint families of K_b.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationWeight/Main.lean",
+          "declaration": "continuationCommonWeightCap",
+          "line": 39,
+          "materialHypotheses": "Generic height axes a, ε ∈ (0, π), compatible (Jref, upper), R ∈ (0, 1/8), window W, retained a_cyl with compact endpoint nondegeneracy and chord finiteness.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationWeight/Main.lean",
+          "declaration": "continuationCommonWeightOrder",
+          "line": 67,
+          "materialHypotheses": "Any local selector producing (rate, δ < β, F, aL) at cap β.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationWeight/Main.lean",
+          "declaration": "continuationCommonWeight",
+          "line": 75,
+          "materialHypotheses": "None (only finite cubic graph G, φ).",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationWeight/FinalFrameSpectral.lean",
+          "declaration": "endSpectralRealization_chordFinalFrame",
+          "line": 264,
+          "materialHypotheses": "Compact symplectic manifold; exact same spectral gap on chordFinalFrameData.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationWeight/FinalFrameSpectral.lean",
+          "declaration": "exists_endSpectralRealization_zeroHamiltonian",
+          "line": 111,
+          "materialHypotheses": "Any compact or noncompact symplectic manifold, zero-H datum, transverse embedded branes.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationWeight/ZeroHEndRates.lean",
+          "declaration": "exists_roundChord_memberUniform_rateWitness",
+          "line": 302,
+          "materialHypotheses": "Fixed reference compatible J_ref agreeing with A along chord; yields member-independent rate = γ/4.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationWeight/OrdinaryAllStages.lean",
+          "declaration": "exists_ordinaryAllStages_cap",
+          "line": 434,
+          "materialHypotheses": "Generic height axes a, ε ∈ (0, π); covers all proper stages and base stage ∅ before (F, aL) and P.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationWeight/OrdinaryAllStages.lean",
+          "declaration": "baseStage_summedBlockGap_at_weight",
+          "line": 496,
+          "materialHypotheses": "Local PairRegularityAcceptance at δ; yields sharper block-diagonal base-stage coercivity without √|V| loss.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationWeight/CylindricalAllEnds.lean",
+          "declaration": "exists_cylindricalCompactEnds_cap",
+          "line": 89,
+          "materialHypotheses": "Retained a_cyl with compact endpoint nondegeneracy and finiteness; covers physical and final frames.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationWeight/CylindricalAllEnds.lean",
+          "declaration": "exists_cylindricalEdgeEnds_cap",
+          "line": 184,
+          "materialHypotheses": "Retained a_cyl and window W; covers outgoing (all s) and incoming (edge ∉ s) noncompact ends.",
+          "role": "proof"
         }
       ]
     },
     "continuation-analysis--end-jets": {
-      "nodeSha256": "4dd2a26990af04acabc9ba159e3764a9dd2b17843e09a40c35cf57fa92e320a3",
+      "nodeSha256": "486e38fb8e9831d4248d332ca3321326c75d0e53e88b0328cd9b5aca178a0b51",
       "reviewBasis": [
-        "integration-overrides/60-continuation-referee.json"
+        "integration-overrides/60-continuation-referee.json",
+        "continuationCommonWeightAndEndJets"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
-          "declaration": "eventually_cylindricalContinuationBetween_ordinary_window",
-          "line": 228,
-          "materialHypotheses": "Literal unperturbed interpolation, escaping shifts and compact source windows; output only end equation and energy inequality."
+          "path": "JainFirst/Unconditional/ContinuationEndJets/Interfaces.lean",
+          "declaration": "ContinuationEndJetsAction",
+          "line": 271,
+          "materialHypotheses": "Acceptance statement covering OrdinaryContinuationEndJets (including s = ∅), OrdinaryToCylindricalContinuationEndJets (physical/final, both directions), and CylindricalMovingContinuationEndJets (both directions, edge ∉ s).",
+          "role": "proof"
         },
         {
-          "path": "JainFirst/Pairwise/HamiltonianImageContinuationTrineNativeSection.lean",
-          "declaration": "exists_trineContinuationSpatialJetBackground",
+          "path": "JainFirst/Unconditional/ContinuationEndJets/Main.lean",
+          "declaration": "continuationEndJets",
+          "line": 36,
+          "materialHypotheses": "Any retained δ satisfying ContinuationCommonWeightAt.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationEndJets/Main.lean",
+          "declaration": "continuationCommonWeight_and_endJets_below_cap",
+          "line": 48,
+          "materialHypotheses": "Joint cap corollary combining ContinuationFamilyEndpointsFixed and all three end-jet conclusions.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationEndJets/ZeroHTailEngine.lean",
+          "declaration": "exists_zeroHTail_allOrders_of_witness",
+          "line": 876,
+          "materialHypotheses": "Any compact or noncompact symplectic manifold, zero-H datum, half-strip tail ray, ZeroHEndRateWitness W.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationEndJets/ZeroHTailEngine.lean",
+          "declaration": "exists_zeroHTail_readoutJets_of_witness",
+          "line": 1073,
+          "materialHypotheses": "Any smooth finite-dimensional ambient readout ι : M → W' and order k : ℕ.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationEndJets/ZeroHTailEngine.lean",
+          "declaration": "exists_zeroHTail_extChartJets_of_witness",
+          "line": 1100,
+          "materialHypotheses": "Any extChartAt I x₀ containing j₀ p and order k : ℕ.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationEndJets/ZeroHTailEngine.lean",
+          "declaration": "exists_globalClosedStrip_firstJetBound_of_twoEndExpDecay",
+          "line": 1300,
+          "materialHypotheses": "Two-ended exponential decay toward smooth time-only end paths; yields global closedStrip first-jet bound.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationEndJets/FinalFrameTailBridge.lean",
+          "declaration": "exists_compactContinuation_endJets_of_witness",
+          "line": 325,
+          "materialHypotheses": "Compact symplectic manifold, exact collar of D on P, ZeroHEndRateWitness on chordFinalFrameData.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationEndJets/CompactContinuation.lean",
+          "declaration": "exists_zeroHContinuation_endJets_of_witness",
+          "line": 66,
+          "materialHypotheses": "Compact or noncompact zero-H collar; directly reusable for A*-collared families.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationEndJets/CompactContinuation.lean",
+          "declaration": "ordinaryContinuationEndJets",
+          "line": 418,
+          "materialHypotheses": "OrdinaryStageAllStagesAdmissible at δ across all stages including base stage ∅.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationEndJets/CompactContinuation.lean",
+          "declaration": "ordinaryToCylindricalContinuationEndJets",
+          "line": 436,
+          "materialHypotheses": "OrdinaryStageAllStagesAdmissible and CylindricalCompactEndsAdmissible at δ.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationEndJets/CylindricalContinuation.lean",
+          "declaration": "cylindricalMovingContinuationEndJets",
+          "line": 64,
+          "materialHypotheses": "CylindricalEdgeEndsAdmissible at δ; moving-boundary cylindrical strips at proper stages edge ∉ s.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationEndJets/ConsumerFit.lean",
+          "declaration": "weighted_tail_decay_of_continuationStripFullEndJets",
           "line": 55,
-          "materialHypotheses": "Actual full derivative of physical feature map has a supplied uniform-in-source bound hB for this solution."
+          "materialHypotheses": "Any ContinuationStripFullEndJets u δ; yields surplus decay η > 0 for exp(δ|s|)-weighted jets.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationEndJets/ConsumerFit.lean",
+          "declaration": "global_firstJet_bound_of_continuationStripFullEndJets",
+          "line": 116,
+          "materialHypotheses": "Any ContinuationStripFullEndJets u δ and smooth readout ι : M → V.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationEndJets/ConsumerFit.lean",
+          "declaration": "integrableOn_exp_tail_rpow",
+          "line": 130,
+          "materialHypotheses": "Any η > 0, p ≥ 1, R ≥ 0; yields IntegrableOn on both strip tails.",
+          "role": "proof"
         }
       ]
     },
     "continuation-analysis--sections": {
-      "nodeSha256": "a555981adb93fb21e3d39a694ba780fe2e192d082d0aac37bc64e3f9ce6f7a50",
+      "nodeSha256": "b5f6a017e90c9c2de1e6cf6d2fd856b0bf80dcdccd928ab25f4cb2c58f54a31b",
       "reviewBasis": [
         "integration-overrides/60-continuation-referee.json",
-        "cylindricalFamilyFredholm"
+        "cylindricalFamilyFredholm",
+        "continuationCommonWeightAndEndJets"
       ],
       "sourceChecks": [
         {
@@ -39823,9 +39990,10 @@
       ]
     },
     "continuation-analysis--fredholm": {
-      "nodeSha256": "8b7a857c35c9037ff7028b5e67f813c3cbc074dee876dc404b01a434e98778f8",
+      "nodeSha256": "a61df27e29fc42b49c465590cfc6e21389ce72937f1c8f299dd6f59edc11d3c8",
       "reviewBasis": [
-        "integration-overrides/60-continuation-referee.json"
+        "integration-overrides/60-continuation-referee.json",
+        "continuationCommonWeightAndEndJets"
       ],
       "sourceChecks": [
         {
@@ -43086,7 +43254,23 @@
     "JainFirst/Pairwise/NativeSelectedStageCompactnessFiniteness.lean": "82eaeb29a2a7e3dde78100490d94596e874eb533d7c630523dea08657f49a161",
     "JainFirst/Pairwise/NativeSelectedStageProfileConvergence.lean": "bdb26317328cab5dca9e311b1c5385f92b27411297921f2dd9771d14fc6d6921",
     "JainFirst/Pairwise/NativeSelectedStageProfileConvergenceAudit.lean": "3bb929d4de3a6d28071db4bb245de923712c8527ce563cb096ef4feb516ad3ee",
-    "JainFirst/Pairwise/NativeSelectedStageProfileConvergenceIndex.lean": "f1ebed630ad3a201df0330237b5d847b1a28fd5b0d394b65da57ad6345d12995"
+    "JainFirst/Pairwise/NativeSelectedStageProfileConvergenceIndex.lean": "f1ebed630ad3a201df0330237b5d847b1a28fd5b0d394b65da57ad6345d12995",
+    "JainFirst/Unconditional/ContinuationWeight/FinalFrameSpectral.lean": "273e851ffc6d07307d3d3d8fa6809df5ffb98429a6a7e0c59f30f5d937cbf3d5",
+    "JainFirst/Unconditional/ContinuationWeight/ZeroHEndRates.lean": "56e654f67572fe4bc4b2adea911f701d935fab078488981c2ab157217f6609c1",
+    "JainFirst/Unconditional/ContinuationWeight/Interfaces.lean": "168f52d52af27b78989ac566b3fcfb7aa09f6d076816fcad4ce2dcdd06f3e443",
+    "JainFirst/Unconditional/ContinuationWeight/OrdinaryAllStages.lean": "e170e105be4410853cdb53228afdd2d65ab4720f4c2c24aafe3ff64aa2ddf293",
+    "JainFirst/Unconditional/ContinuationWeight/CylindricalAllEnds.lean": "81f4aa6da278c3fca2a1ea35708c21ed0f238c4e04d9e93ed05401fb383d42de",
+    "JainFirst/Unconditional/ContinuationWeight/Main.lean": "91a9ccbec8d549eba5db706a0b622c7f70bbe4b3e6823c0b5842a3935a702939",
+    "JainFirst/Unconditional/ContinuationWeight/Audit.lean": "ee208b1b40240b73ca22b24e0c0653f5375954d97a17354452cc604648b8831c",
+    "JainFirst/Pairwise/OrdinaryStageBaseEndApplication.lean": "22a29e4069423147320f3b49c810c37f2410a11bccfa92919b6daa1d79c44da8",
+    "JainFirst/Unconditional/ContinuationEndJets/ZeroHTailEngine.lean": "1d255b3007b525178f80279a664dc4d36d872ee30d4d9f6db294f36a02f9aa2d",
+    "JainFirst/Unconditional/ContinuationEndJets/FinalFrameTailBridge.lean": "65b37b9227f9bd8643f80ab7f0cd8e0fc2c7ab70dbb59a100ebc8598d966581b",
+    "JainFirst/Unconditional/ContinuationEndJets/Interfaces.lean": "1b92e2cce30a9082efa99a60f8a1802335a02ecc9f8009407c4fc1e0d6038ad8",
+    "JainFirst/Unconditional/ContinuationEndJets/CompactContinuation.lean": "e333c837b9f3ced6ffe9fa6847c004966fd6514074ae9bfddba27572d94a2f06",
+    "JainFirst/Unconditional/ContinuationEndJets/CylindricalContinuation.lean": "a3baae190d756eb06aef3f0360120a4c15a3fe36fc1a7809c1efb85be1c8700c",
+    "JainFirst/Unconditional/ContinuationEndJets/Main.lean": "40c9ba3f7719be492d5f6d36f09004d08fd73c1a52f58a6001cc977d0a5b713d",
+    "JainFirst/Unconditional/ContinuationEndJets/ConsumerFit.lean": "7da5186ce923767d58e5bafdc211bb2c8e748b4506d3ddbe47a46d53cdc12824",
+    "JainFirst/Unconditional/ContinuationEndJets/Audit.lean": "3e95e2f28de0883a74a4715f6143db22f5352ab9ab29daac5d24e36517ac8a1c"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -44549,5 +44733,48 @@
         "reason": "The actual already selected pairwise correction supplies its own regional zero. The proved native class-addition theorem for every supplied regional zero and the genuine relative-index identity apply directly; the stronger all-stage selected-family construction is not a premise."
       }
     ]
+  },
+  "continuationCommonWeightAndEndJets": {
+    "date": "2026-12-05",
+    "request": "User, 5 Dec 2026: Formalize some more actions (to formalized state), update blueprint, commit and push.",
+    "actions": [
+      "continuation-analysis--common-weight",
+      "continuation-analysis--end-jets",
+      "continuation-analysis--sections",
+      "continuation-analysis--fredholm"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "continuation-analysis--common-weight and continuation-analysis--end-jets are recorded as Formalized in JainFirst/Unconditional/ContinuationWeight (7 additive modules) and JainFirst/Unconditional/ContinuationEndJets (8 additive modules). continuationCommonWeightCap / continuationCommonWeightOrder / continuationCommonWeight construct one downward-closed positive weight cap β > 0 before solution charts and local selection such that every δ ∈ (0, β) is simultaneously admissible across every required endpoint family of K_b (all ordinary stages s ≠ ∅ via StageWeight, the protected base stage s = ∅ with baseStage_nondegeneratePair, BaseStageNativeAdmissible, and companion sharper block-diagonal coercivity baseStage_summedBlockGap_at_weight, exact final-time frames chordFinalFrameData with member-independent ZeroHEndRateWitness rates > δ, retained cylindrical compact physical/final ends originalHeightData / originalFinalData without reselecting height a_cyl, and noncompact edge-first actualSharedData outgoing/incoming ends with literal noncompact EndSpectralRealization, ordinaryCountWindow, and ZeroHEndRateWitness rates > δ), with exact parameter invariance across all b : HilbertParameters. continuationEndJets proves that at any retained weight δ satisfying ContinuationCommonWeightAt, every full native continuation strip u of every family K_b from continuation-data (ordinary-stage pairs including s = ∅, ordinary-to-cylindrical physical/final pairs in both directions, and moving-boundary cylindrical comparison pairs in both directions over actualSharedData, movingLowerTrack, and upperBrane) has all-order smooth ambient readout jets, all-order native extChartAt exponential chord asymptotics at rates rate_pos, rate_neg > δ toward the actual unstraightened parametrized end chords, global uniform closed-strip jet bounds (including map-side first-jet bounds), weighted tail decay at surplus rate η > 0, and tail L^p integrability. Downstream continuation-analysis--sections and continuation-analysis--fredholm remain Open with updated notes; no arrow, node count, title, or frozen layout position changes.",
+    "arrowsAdded": 0,
+    "statusCountsBefore": {
+      "proved": 462,
+      "open": 96,
+      "conditional": 10
+    },
+    "reviewBasis": "Independent full-contract and same-witness referee reports (research/agents/continuation_analysis/REFEREE_COMMON_WEIGHT.md -> blueprint/evidence/continuation-common-weight-referee.md; research/agents/continuation_analysis/REFEREE_END_JETS.md -> blueprint/evidence/continuation-end-jets-referee.md) and structured cryptographic receipts (blueprint/evidence/continuation-common-weight.json, blueprint/evidence/continuation-end-jets.json).",
+    "verification": "Strict local Lean 4.36 builds (leanq.py build, -DwarningAsError=true) with matching current-SHA receipts for all 15 additive modules (7 under JainFirst/Unconditional/ContinuationWeight and 8 under JainFirst/Unconditional/ContinuationEndJets); 0 missing transitive oleans; zero forbidden tokens; 30 enforced three-axiom #guard_msgs checks in ContinuationWeight/Audit.lean and 19 in ContinuationEndJets/Audit.lean ([propext, Classical.choice, Quot.sound] only).",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/continuation-analysis-weight-jets-before.json",
+    "laneReceipts": {
+      "continuation-analysis--common-weight": {
+        "path": "blueprint/evidence/continuation-common-weight.json",
+        "sha256": "8aa6fa5c0c241575382def8588720e9302f056ef9f70d83871cf90333917b36e"
+      },
+      "continuation-analysis--end-jets": {
+        "path": "blueprint/evidence/continuation-end-jets.json",
+        "sha256": "d8d2653b216d1f716c7e1221474a2fb01b9cb802f01be8aa498d3075930f93e9"
+      }
+    },
+    "refereeCopies": {
+      "continuation-analysis--common-weight": {
+        "path": "blueprint/evidence/continuation-common-weight-referee.md",
+        "sha256": "2f037220d2e5e36f1093358d49b1140bcd7968dacad80c8fd6666b1d2074e162"
+      },
+      "continuation-analysis--end-jets": {
+        "path": "blueprint/evidence/continuation-end-jets-referee.md",
+        "sha256": "952abc4b01f71164520d42559bee084723db44080c70eb2e939a2c3664ba7abf"
+      }
+    }
   }
 }

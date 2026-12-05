@@ -1,0 +1,238 @@
+{
+  "sourceCommit": "f6a7d252cbbcd02688e8238c67dacfe3d1221274",
+  "request": "User, 5 Dec 2026: Formalize some more actions (to formalized state), update blueprint, commit and push.",
+  "decisions": {
+    "continuation-analysis--common-weight": {
+      "action": "keep",
+      "reason": "Complete source audit: this precise action is required by continuation-analysis--end-jets, continuation-analysis--sections, continuation-analysis--fredholm. Its hypotheses, source scope and same-witness input contract are reviewed in evidence/complete-source-audit.json."
+    },
+    "continuation-analysis--end-jets": {
+      "action": "keep",
+      "reason": "Complete source audit: this precise action is required by continuation-analysis--sections, continuation-analysis--native-local-zeros, continuation-analysis--fredholm, continuation-homotopies--parameter-gluing, continuation-maps--boundary-gluing. Its hypotheses, source scope and same-witness input contract are reviewed in evidence/complete-source-audit.json."
+    },
+    "continuation-analysis--sections": {
+      "action": "keep",
+      "reason": "Complete source audit: this precise action is required by continuation-analysis--native-local-zeros, continuation-analysis--fredholm, continuation-analysis--universal-onto, continuation-analysis--parameter-sections. Its hypotheses, source scope and same-witness input contract are reviewed in evidence/complete-source-audit.json."
+    },
+    "continuation-analysis--fredholm": {
+      "action": "keep",
+      "reason": "Complete source audit: this precise action is required by continuation-regularity, continuation-maps--fixed-index-energy, cylindrical-comparison--actual-index-attachment, continuation-analysis--universal-onto, continuation-analysis--parameter-fredholm. Its hypotheses, source scope and same-witness input contract are reviewed in evidence/complete-source-audit.json."
+    }
+  },
+  "nodes": [
+    {
+      "id": "continuation-analysis--common-weight",
+      "title": "Choose the continuation end weight",
+      "statement": "One retained positive weight is admissible for every actual end operator in each required endpoint family of K_b.",
+      "status": "open",
+      "needs": [
+        "continuation-data",
+        "ordinary-stage-data--chord-finiteness",
+        "cylindrical-test-curves--whole-cylindrical-chords-finite"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationTrineNativeSection.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Construct the gaps/nondegeneracy for the full actual endpoint operators. Choose the weight before the solution charts, retaining it over all supported perturbations and required neck lengths because their actual endpoints are fixed. Compact-end reference gaps apply only after an exact operator identification; no common-height substitution is allowed.",
+      "evidence": "Open actual-end spectral attachment. The trine section theorem takes δ≥0 as input and does not prove a spectral interval or identify arbitrary graph/cylindrical endpoint operators. Note, 4 Dec: where a required endpoint datum is the base stage P(∅) of a member of the class of ordinary-stage-data (the vertex product of the local datum, an endpoint of the edge comparison at s = ∅), nondegeneracy of its product chords and a realized product end gap above the weight are part of this action. mixed-regularity--selected-weight supplies admissibility at the stages s ≠ ∅ only; the unproved statement is BaseStageNativeAdmissible (JainFirst/Unconditional/SelectedWeight/Interfaces.lean) together with product nondegeneracy. The elementary product coercivity bound in the sup norm gives only the minimal local gap divided by √|V|, so a sharper product lemma is needed. Update, 5 Dec: continuation-data is now Formalized (JainFirst/Unconditional/ContinuationData), making this action ready. Every member K.family.data b retains exact Iic 0 / Ici 1 end data (exact_negative, exact_positive), so the asymptotic end operators are independent of b. Selecting the common positive weight across the full endpoint operator families stays with this action.",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "witnesses": {
+        "continuationData": "continuation-data",
+        "continuationWeight": "continuation-analysis--common-weight"
+      }
+    },
+    {
+      "id": "continuation-analysis--end-jets",
+      "title": "Control the actual continuation end jets",
+      "statement": "Every full native solution for K_b has the weighted end jets required by its original continuation charts at the retained weight.",
+      "status": "open",
+      "needs": [
+        "continuation-data",
+        "continuation-analysis--common-weight"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationTrineNativeSection.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Use exact H,J and boundary attachment at each end, actual asymptotic chord paths and the same weight. Establish the geometric first-jet bounds needed for finite-feature coefficients and the higher tails used in Fredholm/gluing. Bounds here may depend on the solution; uniform estimates for compactness and neck gluing remain separate obligations.",
+      "evidence": "Open full continuation end analysis. EndWindows:228 gives only ordinary equations and an energy inequality on escaping compact windows. TrineNativeSection:118 still assumes its geometric hB first-jet bound.",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "witnesses": {
+        "continuationData": "continuation-data",
+        "continuationWeight": "continuation-analysis--common-weight"
+      }
+    },
+    {
+      "id": "continuation-analysis--sections",
+      "title": "Realize the full continuation section",
+      "statement": "The original full s-dependent continuation residual for K_b defines a jointly smooth section on its retained weighted state completion.",
+      "status": "open",
+      "needs": [
+        "continuation-data",
+        "continuation-analysis--common-weight",
+        "continuation-analysis--end-jets",
+        "cylindrical-test-curves--selected-comparison-endpoints"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageContinuationWeightedSection.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationTrineNativeSection.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationTrineParameterSection.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Construct the physical tubes/frames and exact coefficient identities for all required actual branes and tracks, retaining the native endpoint paths and tangent planes. The section includes the admissible perturbation parameters and its derivative is the literal derivative of that same residual, not an ordinary zero-H or trine model.",
+      "evidence": "Open full-product realization. WeightedSection:58 proves a smooth-core residual identity for a supplied tube/background and exact coefficients. TrineNativeSection:118 and TrineParameterSection:179 construct only the fixed trine/equator application with exact collars and a supplied geometric first-jet bound. Update, 5 Dec (statement referee of cylindrical-test-curves--all-strip-fredholm): the moving-boundary cylindrical comparison families of continuation-data item (3) join the baseline actualSharedData at both collars (CylindricalContinuationFamily, JainFirst/Unconditional/ContinuationData/Interfaces.lean), while the cylindrical counts, regularity and cross-block actions use the selected member of cylindrical-test-curves--all-strip-regularity. The new Open action cylindrical-test-curves--selected-comparison-endpoints (the comparison families with collars equal to the selected member) is added as an input; this action's status and statement are unchanged.",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "witnesses": {
+        "continuationData": "continuation-data",
+        "continuationWeight": "continuation-analysis--common-weight",
+        "continuationSection": "continuation-analysis--sections"
+      }
+    },
+    {
+      "id": "continuation-analysis--fredholm",
+      "title": "Prove the full continuation derivative Fredholm",
+      "statement": "At every actual solution for K_b, the derivative in the state variable at fixed b of its retained original continuation section is Fredholm.",
+      "status": "open",
+      "needs": [
+        "continuation-analysis--sections",
+        "continuation-analysis--common-weight",
+        "continuation-analysis--end-jets"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageContinuationWeightedSection.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationUniversal.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Use the same weighted completion, physical boundary tangent paths and full s-dependent coefficients. This state derivative is distinct from the universal derivative including perturbation parameters and supplies the operator whose index is used later; the geometric index formula is the separate actual-index-attachment action.",
+      "evidence": "Open actual full continuation Fredholm application. Universal:53 and FiniteFamily:204 assume L.IsFredholm; neither constructs it. The ordinary same-height and zero-H cylindrical strip theorems do not apply to arbitrary K_b.",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "witnesses": {
+        "continuationData": "continuation-data",
+        "continuationWeight": "continuation-analysis--common-weight",
+        "continuationSection": "continuation-analysis--sections"
+      }
+    }
+  ],
+  "references": {
+    "continuation-analysis--common-weight": {
+      "references": [
+        "oh-regularity",
+        "r-cross",
+        "r-reverse"
+      ],
+      "context": "§3 · Choose the continuation end weight",
+      "note": "Proved unconditionally via a downward-closed positive cap β > 0 before solution charts and local selection (composable by min with local trine selectors and CylindricalFredholm.familyCountCap): every δ ∈ (0, β) simultaneously serves all ordinary stages (including the protected base stage ∅ with BaseStageNativeAdmissible, baseStage_nondegeneratePair, and companion sharper block-diagonal coercivity), exact final-time frames with member-independent decay rates > δ, retained cylindrical compact physical/final ends without height reselection, and noncompact edge-first actualSharedData outgoing/incoming ends, uniformly over all b : HilbertParameters."
+    },
+    "continuation-analysis--end-jets": {
+      "references": [
+        "oh-regularity",
+        "r-cross",
+        "r-reverse"
+      ],
+      "context": "§3 · Control the actual continuation end jets",
+      "note": "Proved unconditionally from continuation-data and continuation-analysis--common-weight for every full native continuation strip u of every family K_b from continuation-data (ordinary pairs including s = ∅, ordinary-to-cylindrical physical/final pairs in both directions, and moving-boundary cylindrical comparison pairs in both directions over actualSharedData, movingLowerTrack, and upperBrane): all-order ambient readout jets, all-order native extChartAt asymptotics above δ, global uniform closed-strip jet bounds (including map-side first-jet bounds), weighted exponential tail decay, and tail L^p integrability; the generic zero-H engine carries over directly to A*-collared families once cylindrical-test-curves--selected-comparison-endpoints is formalized."
+    },
+    "continuation-analysis--sections": {
+      "references": [
+        "oh-regularity",
+        "r-cross",
+        "r-reverse"
+      ],
+      "context": "§3 · Realize the full continuation section",
+      "note": "Supporting mathematical context; exact selected-data scope and source audit are recorded in the action and audit receipt."
+    },
+    "continuation-analysis--fredholm": {
+      "references": [
+        "oh-regularity",
+        "r-cross",
+        "r-reverse"
+      ],
+      "context": "§3 · Prove the full continuation derivative Fredholm",
+      "note": "Supporting mathematical context; exact selected-data scope and source audit are recorded in the action and audit receipt."
+    }
+  },
+  "reviewRecords": {
+    "continuation-analysis--common-weight": {
+      "nodeSha256": "671f2e4eb363f72eb2a075bdbfaf6f97a39f2feced6102cbb4b5fd6028f8bc12",
+      "reviewBasis": [
+        "integration-overrides/60-continuation-referee.json",
+        "selectedStageWeight",
+        "admissibleContinuationData"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/HamiltonianImageContinuationTrineNativeSection.lean",
+          "declaration": "exists_trineContinuation_nativeSpatialSection",
+          "line": 118,
+          "materialHypotheses": "Fixed trine/equator boundaries, exact H,J collars and supplied geometric hB; δ≥0 is supplied, not a spectral-gap conclusion."
+        }
+      ]
+    },
+    "continuation-analysis--end-jets": {
+      "nodeSha256": "4dd2a26990af04acabc9ba159e3764a9dd2b17843e09a40c35cf57fa92e320a3",
+      "reviewBasis": [
+        "integration-overrides/60-continuation-referee.json"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
+          "declaration": "eventually_cylindricalContinuationBetween_ordinary_window",
+          "line": 228,
+          "materialHypotheses": "Literal unperturbed interpolation, escaping shifts and compact source windows; output only end equation and energy inequality."
+        },
+        {
+          "path": "JainFirst/Pairwise/HamiltonianImageContinuationTrineNativeSection.lean",
+          "declaration": "exists_trineContinuationSpatialJetBackground",
+          "line": 55,
+          "materialHypotheses": "Actual full derivative of physical feature map has a supplied uniform-in-source bound hB for this solution."
+        }
+      ]
+    },
+    "continuation-analysis--sections": {
+      "nodeSha256": "a555981adb93fb21e3d39a694ba780fe2e192d082d0aac37bc64e3f9ce6f7a50",
+      "reviewBasis": [
+        "integration-overrides/60-continuation-referee.json",
+        "cylindricalFamilyFredholm"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/HamiltonianImageContinuationWeightedSection.lean",
+          "declaration": "spatialSection_realized_of_continuationCoefficients",
+          "line": 59,
+          "materialHypotheses": "Fixed boundary sets, supplied tube S centered at actual u, bounded smooth finite-feature coefficients and exact hG/hF identities. No arbitrary-family tube or atlas is constructed."
+        },
+        {
+          "path": "JainFirst/Pairwise/HamiltonianImageContinuationTrineParameterSection.lean",
+          "declaration": "exists_trineContinuation_nativeParameterSection",
+          "line": 179,
+          "materialHypotheses": "Fixed trine/equator application, exact H,J end collars, δ≥0 and geometric first-jet bound; supported finite Hamiltonian directions."
+        }
+      ]
+    },
+    "continuation-analysis--fredholm": {
+      "nodeSha256": "8b7a857c35c9037ff7028b5e67f813c3cbc074dee876dc404b01a434e98778f8",
+      "reviewBasis": [
+        "integration-overrides/60-continuation-referee.json"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/HamiltonianImageContinuationUniversal.lean",
+          "declaration": "surjective_continuationWeightedUniversal_of_hamiltonianDirections",
+          "line": 53,
+          "materialHypotheses": "hL:L.IsFredholm is a PREMISE; same actual htest, frame, weighted CR coefficients and admissible hApprox directions required."
+        }
+      ]
+    }
+  }
+}
