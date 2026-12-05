@@ -125,7 +125,8 @@
     "atomic/history/cylindrical-retyping-decision-before.json": "949d6b2e4aeb4bb6986f5ae1e23653a23eef66ec81dd9dc1724a05fe56d5a37e",
     "atomic/history/cylindrical-false-end-before.json": "283ee820bfa1b14fb2e0c3edf416e0dfa08b1f9c943e2a75744918b3b264d955",
     "atomic/history/cylindrical-retyping-before.json": "7a62669e9b9ddac18befc66a477ba1f85b4116a049d1358e4f0c7a11fa2a8799",
-    "atomic/history/cylindrical-image-end-before.json": "d9cd2f238096af422ec6f2b913a83c31db8be7acc0c12785c38242f84c0132ce"
+    "atomic/history/cylindrical-image-end-before.json": "d9cd2f238096af422ec6f2b913a83c31db8be7acc0c12785c38242f84c0132ce",
+    "atomic/history/cylindrical-end-tuple-before.json": "b34b58a0bda3b19f14e8c624af3ed364d75999856927ae812d340287c209eb38"
   },
   "policy": "One self-contained mathematical action per active node; retain only the chosen full-proof prerequisite closure. Preserve all old records, source references and formalizations outside the active diagram.",
   "counts": {
@@ -3107,6 +3108,51 @@
     "refereeCopy": {
       "path": "blueprint/evidence/cylindrical-image-end-referee.md",
       "sha256": "006473ec192a34708a8d2a77b86b686173484e9a1cd94ad81e1bea17bcbfb845"
+    }
+  },
+  "cylindricalEndTupleRegularity": {
+    "actions": [
+      "cylindrical-test-curves--end-data-regularity",
+      "cylindrical-test-curves--diagonal-regularity",
+      "end-blocks",
+      "cylindrical-test-curves--false-end-residual-regularity",
+      "cylindrical-test-curves--image-end-residual-regularity",
+      "cylindrical-test-curves--end-family-weight-cap"
+    ],
+    "addedActions": [],
+    "statusChanges": {
+      "cylindrical-test-curves--end-data-regularity": "open -> proved"
+    },
+    "statusUnchanged": {
+      "cylindrical-test-curves--diagonal-regularity": "open",
+      "end-blocks": "open",
+      "cylindrical-test-curves--false-end-residual-regularity": "proved",
+      "cylindrical-test-curves--image-end-residual-regularity": "proved",
+      "cylindrical-test-curves--end-family-weight-cap": "open"
+    },
+    "retiredActions": [],
+    "previousRecords": "atomic/history/cylindrical-end-tuple-before.json",
+    "theorems": [
+      "JainFirst.Unconditional.CylindricalEndData.Selection.endTupleResidual",
+      "JainFirst.Unconditional.CylindricalEndData.Selection.endTupleWeightCap",
+      "JainFirst.Unconditional.CylindricalEndData.Selection.endTuple_at_height",
+      "JainFirst.Unconditional.CylindricalEndData.Selection.usedEndIndices_eq",
+      "JainFirst.Unconditional.CylindricalEndData.Selection.endTupleRegular_iff_false_image",
+      "JainFirst.Unconditional.CylindricalEndData.Selection.exists_endTupleRegular_mem_ball",
+      "JainFirst.Unconditional.CylindricalEndData.Selection.endTupleRegular_zero_iff_endDataRegular",
+      "JainFirst.Unconditional.CylindricalEndData.Selection.endTupleResidual_of_collarEscapes",
+      "JainFirst.Unconditional.CylindricalEndData.Selection.exists_endTupleRegular_mem_open"
+    ],
+    "sourceSha256": {
+      "JainFirst/Unconditional/CylindricalEndData/Selection/Audit.lean": "42c05a04a86218dad2d7a684efc35a70921bbc0eeaa15e16523f2568d4e7c8aa",
+      "JainFirst/Unconditional/CylindricalEndData/Selection/Interfaces.lean": "9ac2dc7417a8e806355758befc9b36e21c4834b123be3c60aed8cf425d989014",
+      "JainFirst/Unconditional/CylindricalEndData/Selection/Main.lean": "fd67183ecb290c58a064148ab5cc561eff66d2678bd495e8ac851c8b705973b6"
+    },
+    "request": "User goal, 5 Dec 2026: formalize anything else (to formalized state), update blueprint, commit and push; do not stop until all is formalized.",
+    "scope": "cylindrical-test-curves--end-data-regularity is recorded as Formalized in the form the consumers use: at the manuscript boundary structures, for every height with the end hypotheses, every collar, every end family whose members at the used end indices have the visits of the escape collar and every weight with the false-end and the image-end weight properties, residually many parameters make every nonstationary strip of every used end regular in a realized chart. It no longer takes cylindrical-test-curves--end-family-weight-cap (the proof takes the two weight properties as a hypothesis); the two consumers that use the retained weight, cylindrical-test-curves--diagonal-regularity and end-blocks, take cylindrical-test-curves--end-family-weight-cap directly.",
+    "refereeCopy": {
+      "path": "blueprint/evidence/cylindrical-end-tuple-referee.md",
+      "sha256": "17395ce82655e338322c521e8e647fd373fdc14b7993355d732d536899bed06a"
     }
   }
 }
