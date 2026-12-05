@@ -358,7 +358,6 @@
         "unary-ends"
       ],
       "regularity": [
-        "strip-zero-recovery",
         "strip-chart-coverage"
       ],
       "compact-terms": [
@@ -1130,25 +1129,6 @@
       "assumptions": "Exact trine datum D and full input/output chords; original S.compactTube = trineSpatialCompactTube u.map T, S.map 0 = u.map; original trace planes; bounded background equal to actual physical jets on closedStrip; open product coefficient domain, smooth actual G/F and background membership. Certified tails of the same T; positive reference decay rate and ExponentialChordAsymptotics for u; both full chords constant; original positive delta. These are reference hypotheses, never energy of an unknown zero. Nonstationary u; Fredholmness of this exact S.spatialLinearization; native close-map recovery for the same S; an arbitrary open state neighborhood of zero."
     },
     {
-      "id": "strip-zero-recovery",
-      "title": "Identify trine zeros with native strips",
-      "statement": "On the original regional trine domain completed-section vanishing is equivalent to representation by a native finite-energy strip.",
-      "status": "proved",
-      "needs": [
-        "strip-zero-recovery--native-strip",
-        "strip-zero-recovery--native-implies-zero"
-      ],
-      "files": [
-        "JainFirst/Pairwise/TrineSpatialNativeZeroCriterion.lean"
-      ],
-      "assumptions": "Exact trine datum D and full input/output chords; original S.compactTube = trineSpatialCompactTube u.map T, S.map 0 = u.map; original trace planes; bounded background equal to actual physical jets on closedStrip; open product coefficient domain, smooth actual G/F and background membership. Certified tails of the same T; positive reference decay rate and ExponentialChordAsymptotics for u; both full chords constant; original positive delta. These are reference hypotheses, never energy of an unknown zero.",
-      "evidence": "trineSpatialSection_zero_iff_native_strip.",
-      "legacyId": "strip-zero-recovery",
-      "group": "Weighted strip analysis",
-      "paper": "foundations",
-      "paperLabel": "Analytic foundations"
-    },
-    {
       "id": "strip-zero-recovery--interior-smoothness",
       "title": "Bootstrap interior zero smoothness",
       "statement": "Every regional completed trine zero is smooth in the open strip.",
@@ -1239,24 +1219,6 @@
       "paper": "foundations",
       "paperLabel": "Analytic foundations",
       "assumptions": "Exact trine datum D and full input/output chords; original S.compactTube = trineSpatialCompactTube u.map T, S.map 0 = u.map; original trace planes; bounded background equal to actual physical jets on closedStrip; open product coefficient domain, smooth actual G/F and background membership. Certified tails of the same T; positive reference decay rate and ExponentialChordAsymptotics for u; both full chords constant; original positive delta. These are reference hypotheses, never energy of an unknown zero."
-    },
-    {
-      "id": "strip-zero-recovery--native-implies-zero",
-      "title": "Prove represented native maps solve the section",
-      "statement": "Any represented native strip in the same regional trine tube makes the original completed section vanish.",
-      "status": "proved",
-      "needs": [
-        "spatial-sections"
-      ],
-      "files": [
-        "JainFirst/Pairwise/TrineSpatialNativeZeroCriterion.lean"
-      ],
-      "assumptions": "No section-zero premise is imposed on the represented native strip.",
-      "evidence": "trineSpatialSection_zero_of_native_map.",
-      "legacyId": "strip-zero-recovery",
-      "group": "Weighted strip analysis",
-      "paper": "foundations",
-      "paperLabel": "Analytic foundations"
     },
     {
       "id": "strip-zero-recovery--continuous-representation",
@@ -4201,22 +4163,24 @@
     {
       "id": "mixed-regularity--arbitrary-zero-recovery",
       "title": "Recover arbitrary proper-stage zeros",
-      "statement": "Every relevant original completed proper-stage zero has a smooth physical representative equal to its literal map.",
-      "status": "open",
+      "statement": "For every ordinary-stage member P, every δ with StageWeight(P, δ), every stage s ≠ ∅, every full ordered chord pair and native centre u, every zero b in the entire original coordinate region of the retained selectedSection Cᵤ has a smooth literal physical map on the closed strip, satisfies the original Hamiltonian CR equation, lies on the original vertex and stage branes, and has both full original chord ends.",
+      "status": "proved",
       "needs": [
-        "strip-zero-recovery",
         "mixed-regularity--selected-physical-section"
       ],
       "files": [
-        "JainFirst/NativeInterface/V2/Strips.lean",
-        "JainFirst/Pairwise/GraphEndpoint.lean"
+        "JainFirst/NativePairedCompletedZeroRegularity.lean",
+        "JainFirst/Pairwise/NativeSelectedStageZeroDomain.lean",
+        "JainFirst/Pairwise/NativeSelectedStageZeroGeometry.lean",
+        "JainFirst/Pairwise/NativeSelectedStageZeroRecovery.lean",
+        "JainFirst/Pairwise/NativeSelectedStageZeroRecoveryAudit.lean"
       ],
-      "evidence": "Generic20 and actual-ambient completed-zero drafts are uncompiled; actual-represented inverse APIs do not remove this gap. Update, 4 Dec: the retained section is now the definition selectedSection (JainFirst/Unconditional/SelectedSection/Main.lean) with its frame, tube, planes, chart and linearization. Use exactly that object and its fields; a witness re-extracted from MixedStageCompatibleCoreFredholmAt, MixedStageCompatibleCoreSpatialSectionOn or MixedStageCompatibleCoreTranslationSliceAt is not known to be it. chart_centre (SelectedSection/ConsumerFit.lean) gives the centre in the core with map u and section value 0; that value is structural, and the equation of u enters through the residual identity on the core.",
+      "evidence": "selectedSection_zero_recovery applies directly to the SAME retained selectedSection over its full original region. The actual all-radius coefficient-domain lemma, original brane embeddings and nonlinear trace identities supply the generic completed-zero regularity engine. It derives closed-strip smoothness and the actual physical equation, then retains the literal chart map, both original branes and complete ordered chord paths. The old centred-trine zero/native equivalence is unused. All five strict implementation/audit builds passed, with an exhaustive four-owner actual-origin/export/Std3 audit (196 declarations, 114 private, all 13 required theorem/definition/record APIs). Independent exact-source and full-contract mathematical review passed. See evidence/selected-stage-zero-recovery.json and evidence/selected-stage-zero-recovery.referee.md. Finite original energy and native quotient coverage are not promoted.",
       "legacyId": "mixed-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
       "paperLabel": "§3",
-      "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip. Retain Cᵤ and exactly its frame Fᵤ, tube Tᵤ and moving trace planes from selected-physical-section.",
+      "assumptions": "Use exactly P, its original positive StageWeight δ and Cᵤ = selectedSection G φ P hw hs u with its retained frame, tube, moving trace planes, background and chart. The unknown state b belongs to Cᵤ.chart.region and satisfies Cᵤ.chart.sectionMap b = 0. No smaller fibre ball, fresh section, represented-core, smoothness, finite-energy or native-strip premise is imposed on b. The base P(∅) is outside the retained-section action; the chordless final stage is vacuous. Original finite energy and native quotient coverage remain separate Open actions.",
       "witnesses": {
         "family": "ordinary-stage-data",
         "weight": "mixed-regularity--selected-weight",

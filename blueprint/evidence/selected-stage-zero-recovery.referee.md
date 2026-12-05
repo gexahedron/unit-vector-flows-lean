@@ -1,0 +1,34 @@
+# Retained proper-stage completed-zero recovery: source referee
+
+**PASS — source mathematics and full action-contract review only.** Reviewed the four exact current sources below on 2026-12-05. No compiler, canonical-source edit, Git operation or blueprint mutation was performed by this referee. This report does not certify kernel acceptance, audit execution or a blueprint status change; the recovery strict run and origin audit were pending when this review was written.
+
+| Source | SHA256 |
+| --- | --- |
+| `JainFirst/NativePairedCompletedZeroRegularity.lean` | `db3f0e833c3ed2617144ee862e4d23e69d99cdaadb5bc5479167f4d7165ff3fd` |
+| `JainFirst/Pairwise/NativeSelectedStageZeroDomain.lean` | `b7ed0e83c7465cf1f2db6be41011ba9f7167a5bbed105acca49f84762c615722` |
+| `JainFirst/Pairwise/NativeSelectedStageZeroGeometry.lean` | `f64be54dc30cc6f7d3f383d94c248eb77c97708de733fc31ed9812772ffbd544` |
+| `JainFirst/Pairwise/NativeSelectedStageZeroRecovery.lean` | `e810f59180c3b648308379e0e58a1b7124cb0154b5bc7051f5b28f1733c802db` |
+
+## Exact action and witnesses
+
+The active `mixed-regularity--arbitrary-zero-recovery` action asks for a smooth physical representative equal to every relevant original completed proper-stage zero's literal map. `SelectedStageZero.selectedSection_zero_recovery` quantifies over the supplied ordinary family, its unchanged `StageWeight` delta, every nonempty stage, full original input/output chords, actual centre strip, and every state in that exact `selectedSection` chart region whose exact completed section vanishes. No new section, frame, background, tube, trace planes, weight, stage or chord path is chosen. The chart map is definitionally the retained tube map. The original datum's arbitrary compatible complex structure is used in the conclusion `stripResidual (family.data stage) ... = 0`.
+
+The general `completedPhysicalSection_zero_recovery` proves closed-strip physical smoothness, the true Hamiltonian equation, both original brane conditions on the entire compactified boundary, and both full ordered chord ends for the same literal map. Its height-Hamiltonian equality is discharged by the selected wrapper: a nonempty stage with an actual input chord cannot be the disjoint empty-chord branch. This does not select a different family or datum.
+
+## Full-region regularity route
+
+`full_coefficientDomain` identifies the ambient vertical derivative throughout the original tube ball with the sphere-product inclusion derivative composed with the inverse of that tube's frame. Both are injective, and the ambient value is the inclusion of that same tube point. This supplies domain membership on the full retained radius, without a smaller ball or compactness selection.
+
+`completedPhysicalSection_region_norm` obtains the strict sup-norm bound directly from the original regional membership. `completedPhysicalSection_zero_bootstrap` invokes the generic engine with `r = C.tube.radius` and `le_rfl`. `completedPhysicalSection_coefficients` proves the identities for every displacement in that full ball. `completedPhysicalSection_zero_weak` obtains the weak equation from the actual completed section zero; `completedPhysicalSection_base_zero` uses the original centre strip's equation and `C.map_zero`, extending to the boundary by continuity. `completedPhysicalSection_feature_product_smooth` proves smoothness of the given background composition, without regularity of the unknown zero. `completedPhysicalSection_finite_support` derives both original embedded-brane supports from the literal moving-plane trace. The finite physical readout and its vertical left inverse use the same actual ambient formula and geometric Gram inverse.
+
+The generic engine is noncircular: weak interior and both adapted-boundary bootstraps establish physical smoothness first; the geometric readout then establishes smoothness of the original continuous displacement, its raw jet and membership in the original core. The weak equation becomes classical and is transported to the original physical residual. The upper-edge source map is `z ↦ i - z`; both source directions and the forcing acquire the matching sign. No unknown-state smoothness, core membership, finite energy or native-strip witness is a premise.
+
+The repaired generic source was compared with frozen `e2265997e1cd16b6bc6aaf3c969bb9d488c7eaeb6be841063af0c2de820f7774` and `generic-final.patch` (`2f49c60fa6466064e6f0a5e8fc8052fe456cc35f9c4f7fd6d0701d314e61ad54`). Restored proof-only section dependencies and typed rewrites preserve the reviewed mathematics. `AmbientGeometry`, `PhysicalReadout` and the complete `completedWeakZero_regular` signature are byte-identical to that frozen source.
+
+Recovery was rereviewed after its explicit-typing patches, extraction of six local facts into the private helpers named above, and final positivity/chart-zero wrappers. `sectionRealized_weight_pos` extracts the existing positive-weight conjunct from an abstract chart's `SectionRealized` proof; `completedPhysicalSection_weight_pos` applies it to exactly `C.chart` and `C.realized`. `completedPhysicalSection_chart_zero` only exposes the definitionally identical original completed spatial-section equation from `hz`. Each helper derives its conclusion from the same original geometric data and, where needed, the same state, regional membership and section zero. None introduces an additional unknown-state assumption. The two public theorem headers and conclusions are unchanged. The bootstrap still passes the exact original tube radius, data, weak equation, branes and readout to the same generic theorem. Diagnostic commands are absent; `Elab.async=false` affects elaboration scheduling only. The final change from reviewed `240f4e92ba0051731c3619d02871f11a96c8fb53944d94555a0e0c690f455f04` only qualifies the existing `complexClosedStrip` name in the private weak helper's return type; reversing that single qualification reproduces that hash. PASS is preserved.
+
+## Audit and limits
+
+The audit source requires the four exact implementation owners as direct public and import-all imports; it checks the intended thirteen exported record/definition/theorem heads, actual owner and declaration kind. It enumerates every originating declaration, including private/generated declarations, and recursively restricts axioms to `propext`, `Classical.choice`, `Quot.sound`. This is a review of the audit contract, not a claim that the audit ran.
+
+Finite original physical energy remains the separate `mixed-regularity--recovered-zero-energy` obligation. A native `Strip` would also require its `finiteEnergy` integrability field; merely having a real-valued energy integral does not provide it. Native quotient coverage and smooth completed translation therefore remain separate open actions. The chosen recovery proof does not use the trine-only zero-recovery route. No additional mathematical blocker was found for this recovery action at the pinned hashes.

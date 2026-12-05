@@ -7172,22 +7172,24 @@
     {
       "id": "mixed-regularity--arbitrary-zero-recovery",
       "title": "Recover arbitrary proper-stage zeros",
-      "statement": "Every relevant original completed proper-stage zero has a smooth physical representative equal to its literal map.",
-      "status": "open",
+      "statement": "For every ordinary-stage member P, every δ with StageWeight(P, δ), every stage s ≠ ∅, every full ordered chord pair and native centre u, every zero b in the entire original coordinate region of the retained selectedSection Cᵤ has a smooth literal physical map on the closed strip, satisfies the original Hamiltonian CR equation, lies on the original vertex and stage branes, and has both full original chord ends.",
+      "status": "proved",
       "needs": [
-        "strip-zero-recovery",
         "mixed-regularity--selected-physical-section"
       ],
       "files": [
-        "JainFirst/NativeInterface/V2/Strips.lean",
-        "JainFirst/Pairwise/GraphEndpoint.lean"
+        "JainFirst/NativePairedCompletedZeroRegularity.lean",
+        "JainFirst/Pairwise/NativeSelectedStageZeroDomain.lean",
+        "JainFirst/Pairwise/NativeSelectedStageZeroGeometry.lean",
+        "JainFirst/Pairwise/NativeSelectedStageZeroRecovery.lean",
+        "JainFirst/Pairwise/NativeSelectedStageZeroRecoveryAudit.lean"
       ],
-      "evidence": "Generic20 and actual-ambient completed-zero drafts are uncompiled; actual-represented inverse APIs do not remove this gap. Update, 4 Dec: the retained section is now the definition selectedSection (JainFirst/Unconditional/SelectedSection/Main.lean) with its frame, tube, planes, chart and linearization. Use exactly that object and its fields; a witness re-extracted from MixedStageCompatibleCoreFredholmAt, MixedStageCompatibleCoreSpatialSectionOn or MixedStageCompatibleCoreTranslationSliceAt is not known to be it. chart_centre (SelectedSection/ConsumerFit.lean) gives the centre in the core with map u and section value 0; that value is structural, and the equation of u enters through the residual identity on the core.",
+      "evidence": "selectedSection_zero_recovery applies directly to the SAME retained selectedSection over its full original region. The actual all-radius coefficient-domain lemma, original brane embeddings and nonlinear trace identities supply the generic completed-zero regularity engine. It derives closed-strip smoothness and the actual physical equation, then retains the literal chart map, both original branes and complete ordered chord paths. The old centred-trine zero/native equivalence is unused. All five strict implementation/audit builds passed, with an exhaustive four-owner actual-origin/export/Std3 audit (196 declarations, 114 private, all 13 required theorem/definition/record APIs). Independent exact-source and full-contract mathematical review passed. See evidence/selected-stage-zero-recovery.json and evidence/selected-stage-zero-recovery.referee.md. Finite original energy and native quotient coverage are not promoted.",
       "legacyId": "mixed-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
       "paperLabel": "§3",
-      "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip. Retain Cᵤ and exactly its frame Fᵤ, tube Tᵤ and moving trace planes from selected-physical-section.",
+      "assumptions": "Use exactly P, its original positive StageWeight δ and Cᵤ = selectedSection G φ P hw hs u with its retained frame, tube, moving trace planes, background and chart. The unknown state b belongs to Cᵤ.chart.region and satisfies Cᵤ.chart.sectionMap b = 0. No smaller fibre ball, fresh section, represented-core, smoothness, finite-energy or native-strip premise is imposed on b. The base P(∅) is outside the retained-section action; the chordless final stage is vacuous. Original finite energy and native quotient coverage remain separate Open actions.",
       "witnesses": {
         "family": "ordinary-stage-data",
         "weight": "mixed-regularity--selected-weight",
@@ -23213,7 +23215,6 @@
             "local-index-gluing--disc-face-index",
             "strip-compactness--regular-quotient-isolation",
             "mixed-regularity--native-quotient-coverage",
-            "mixed-regularity--arbitrary-zero-recovery",
             "mixed-regularity--recovered-zero-energy",
             "mixed-regularity--smooth-completed-translation"
           ],
@@ -23461,7 +23462,6 @@
             "mixed-regularity",
             "mixed-regularity--native-quotient-coverage",
             "mixed-regularity--admissible-perturbation-region",
-            "mixed-regularity--arbitrary-zero-recovery",
             "mixed-regularity--recovered-zero-energy",
             "mixed-regularity--smooth-completed-translation",
             "pair-square--local-height-curvature",
@@ -26262,10 +26262,7 @@
         {
           "path": "JainFirst/Pairwise/TrineSpatialNativeZeroCriterion.lean",
           "sourceSha256": "1492cf3109f7a53206b81a10dcd9e33765b3b6ea5acbc79618c86bc952e09f5d",
-          "activeSupport": [
-            "strip-zero-recovery",
-            "strip-zero-recovery--native-implies-zero"
-          ],
+          "activeSupport": [],
           "role": "Source support at the exact recorded per-action scope; Open applications remain unproved."
         },
         {
@@ -30145,6 +30142,55 @@
           ],
           "disposition": "active-support",
           "current": true
+        }
+      ]
+    },
+    "selectedStageZeroRecovery": {
+      "current": true,
+      "evidence": "evidence/selected-stage-zero-recovery.json",
+      "source": "Five strict local builds, exhaustive four-owner/export/Std3 audit and independent exact-source full-contract referee.",
+      "scope": "Full retained coordinate-region smooth physical recovery at every supplied member and original StageWeight; finite energy and quotient coverage are separate.",
+      "records": [
+        {
+          "path": "JainFirst/NativePairedCompletedZeroRegularity.lean",
+          "sourceSha256": "db3f0e833c3ed2617144ee862e4d23e69d99cdaadb5bc5479167f4d7165ff3fd",
+          "activeSupport": [
+            "mixed-regularity--arbitrary-zero-recovery"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageZeroDomain.lean",
+          "sourceSha256": "b7ed0e83c7465cf1f2db6be41011ba9f7167a5bbed105acca49f84762c615722",
+          "activeSupport": [
+            "mixed-regularity--arbitrary-zero-recovery"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageZeroGeometry.lean",
+          "sourceSha256": "f64be54dc30cc6f7d3f383d94c248eb77c97708de733fc31ed9812772ffbd544",
+          "activeSupport": [
+            "mixed-regularity--arbitrary-zero-recovery"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageZeroRecovery.lean",
+          "sourceSha256": "e810f59180c3b648308379e0e58a1b7124cb0154b5bc7051f5b28f1733c802db",
+          "activeSupport": [
+            "mixed-regularity--arbitrary-zero-recovery"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageZeroRecoveryAudit.lean",
+          "sourceSha256": "34bd061fba310df871dd9b9bd336c3a399d913e1fbe046a8b02b14ea4aebbf9c",
+          "activeSupport": [
+            "mixed-regularity--arbitrary-zero-recovery"
+          ]
+        },
+        {
+          "path": "blueprint/evidence/selected-stage-zero-recovery/original-regularity.lean.txt",
+          "sourceSha256": "e2265997e1cd16b6bc6aaf3c969bb9d488c7eaeb6be841063af0c2de820f7774",
+          "activeSupport": [],
+          "role": "Historical original uncompiled draft, preserved for exact comparison. Proof credit belongs to the strict current canonical sources above."
         }
       ]
     }

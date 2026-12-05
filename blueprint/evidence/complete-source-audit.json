@@ -11,11 +11,11 @@
   "verificationBoundary": "Source declarations, material hypotheses, inputs/consumers, selected witnesses and proof relevance reviewed. Recorded compiler evidence was not replaced by a fresh whole-project build. Imported compact-window jets retain their aggregate-only verification provenance.",
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
-  "activeNodeCount": 558,
-  "activeEdgeCount": 1189,
+  "activeNodeCount": 556,
+  "activeEdgeCount": 1185,
   "statusCounts": {
-    "proved": 429,
-    "open": 125,
+    "proved": 428,
+    "open": 124,
     "conditional": 4
   },
   "partitionVerdicts": {
@@ -395,7 +395,9 @@
     "transverse-test-image--global-carrier-finiteness",
     "common-weight",
     "mixed-regularity--supported-compatible-variation",
-    "generic-strip-data"
+    "generic-strip-data",
+    "strip-zero-recovery",
+    "strip-zero-recovery--native-implies-zero"
   ],
   "preservedSnapshot": "atomic/history/complete-source-audit-before/snapshot.json",
   "originalAudit": {
@@ -25471,21 +25473,6 @@
         }
       ]
     },
-    "strip-zero-recovery": {
-      "nodeSha256": "148da4b488bd9ec91fd8f8837627706527a502cc860054f5e0fda555d1a3338a",
-      "reviewBasis": [
-        "foundations"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/TrineSpatialNativeZeroCriterion.lean",
-          "actualDeclaration": "trineSpatialSection_zero_iff_native_strip",
-          "line": 90,
-          "materialHypotheses": "Exact trine datum D and full input/output chords; original S.compactTube = trineSpatialCompactTube u.map T, S.map 0 = u.map; original trace planes; bounded background equal to actual physical jets on closedStrip; open product coefficient domain, smooth actual G/F and background membership. Certified tails of the same T; positive reference decay rate and ExponentialChordAsymptotics for u; both full chords constant; original positive delta. These are reference hypotheses, never energy of an unknown zero. Regional b.",
-          "conclusion": "Section vanishes iff there exists a unique same-ended native strip with map S.map b."
-        }
-      ]
-    },
     "strip-zero-recovery--interior-smoothness": {
       "nodeSha256": "92028590f86a37421315dfb1c71b8d9f8bbd5ecd6f3efb7d3fa6556b9c2cf0d9",
       "reviewBasis": [
@@ -25572,21 +25559,6 @@
           "line": 143,
           "materialHypotheses": "Exact trine datum D and full input/output chords; original S.compactTube = trineSpatialCompactTube u.map T, S.map 0 = u.map; original trace planes; bounded background equal to actual physical jets on closedStrip; open product coefficient domain, smooth actual G/F and background membership. Certified tails of the same T; positive reference decay rate and ExponentialChordAsymptotics for u; both full chords constant; original positive delta. These are reference hypotheses, never energy of an unknown zero. Regional completed zero.",
           "conclusion": "A genuine native finite-energy Strip has literal map S.map b."
-        }
-      ]
-    },
-    "strip-zero-recovery--native-implies-zero": {
-      "nodeSha256": "c752d0ef73d2ada06918d5fb9ae0725559ec0f0e0669ab18bd31db34052c832d",
-      "reviewBasis": [
-        "foundations"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/TrineSpatialNativeZeroCriterion.lean",
-          "actualDeclaration": "trineSpatialSection_zero_of_native_map",
-          "line": 53,
-          "materialHypotheses": "Exact trine datum D and full input/output chords; original S.compactTube = trineSpatialCompactTube u.map T, S.map 0 = u.map; original trace planes; bounded background equal to actual physical jets on closedStrip; open product coefficient domain, smooth actual G/F and background membership. Nonnegative delta, regional b, native w with w.map=S.map b.",
-          "conclusion": "b belongs to smooth core and original completed section vanishes."
         }
       ]
     },
@@ -29372,18 +29344,55 @@
       ]
     },
     "mixed-regularity--arbitrary-zero-recovery": {
-      "nodeSha256": "3db63678bf96b592e17b31608cf2c1c6945541c03ab17d0012087dfe9d89e837",
+      "nodeSha256": "56b1c626b2879008002cffc7d15d2991715beaa4da4c6876dcccdb079e694925",
       "reviewBasis": [
-        "ordinary_a",
-        "selectedPhysicalSection"
+        "evidence/selected-stage-zero-recovery.json",
+        "evidence/selected-stage-zero-recovery.referee.md"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/NativeInterface/V2/Strips.lean",
-          "declaration": "StripSectionChart.SectionRealized",
-          "line": 77,
-          "materialHypotheses": "Residual identity holds on smooth dense core; does not make every arbitrary regional completed zero smooth. Same-P arbitrary-zero recovery is therefore correctly Open.",
-          "role": "contract; weak-zero recovery Open"
+          "path": "JainFirst/Pairwise/NativeSelectedStageZeroRecovery.lean",
+          "declaration": "JainFirst.Pairwise.SelectedStageZero.selectedSection_zero_recovery",
+          "line": 336,
+          "materialHypotheses": "The SAME selectedSection P/StageWeight δ/nonempty stage/centre, with arbitrary b in its FULL original coordinate region and section value zero.",
+          "reading": "Closed-strip smoothness of the literal physical map, actual Hamiltonian CR equation, both original brane boundaries and full ordered chord paths. No unknown smoothness, energy, represented-core or native-map premise.",
+          "scope": "Strict build and independent full-contract referee PASS."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageZeroRecovery.lean",
+          "declaration": "JainFirst.Pairwise.SelectedStageZero.completedPhysicalSection_zero_recovery",
+          "line": 290,
+          "materialHypotheses": "The SAME selectedSection P/StageWeight δ/nonempty stage/centre, with arbitrary b in its FULL original coordinate region and section value zero.",
+          "reading": "Closed-strip smoothness of the literal physical map, actual Hamiltonian CR equation, both original brane boundaries and full ordered chord paths. No unknown smoothness, energy, represented-core or native-map premise.",
+          "scope": "Strict build and independent full-contract referee PASS."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageZeroDomain.lean",
+          "declaration": "JainFirst.Pairwise.SelectedStageZero.full_coefficientDomain",
+          "line": 38,
+          "materialHypotheses": "The literal retained tube and its full original radius.",
+          "reading": "Actual vertical-differential injectivity yields all-radius coefficient-domain membership; no smaller unknown-state ball."
+        },
+        {
+          "path": "JainFirst/NativePairedCompletedZeroRegularity.lean",
+          "declaration": "JainFirst.NativePairedCompletedZero.completedWeakZero_regular",
+          "line": 751,
+          "materialHypotheses": "Actual original ambient/brane geometry, physical readout and derived completed weak equation.",
+          "reading": "Interior and both original closed-boundary bootstraps; physical regularity and equation are conclusions. No finite-energy conclusion is used here."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageZeroGeometry.lean",
+          "declaration": "JainFirst.Pairwise.SelectedStageZero.physicalReadout",
+          "line": 169,
+          "materialHypotheses": "The SAME selected frame, tube, actual Hamiltonian and original all-state trace geometry.",
+          "reading": "Constructs the actual readout and derives its inverse from the ambient inclusion and literal inverse frame."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageZeroRecoveryAudit.lean",
+          "declaration": "run_cmd actual-origin/exported-API/recursive Std3 audit",
+          "line": 22,
+          "materialHypotheses": "Four direct public/import-all implementation owners, externally source/strict-receipt bound.",
+          "reading": "All 196 originating declarations and all 13 theorem/definition/record exported APIs, including private and generated declarations."
         }
       ]
     },
@@ -38859,7 +38868,14 @@
     "JainFirst/Floer/GraphVertexDiscIntrinsicEvaluationActive.lean": "0ade757804345e6f9642b1c164480795092b8f91644562b82ed3140aa7e89419",
     "JainFirst/Floer/GraphVertexDiscIntrinsicEvaluationAssembly.lean": "a782d8229f317d7775df16616a44cbcc3025ceaa4a592ef391faddd7ced45965",
     "JainFirst/Floer/GraphVertexDiscIntrinsicEvaluationConstruction.lean": "050c1f171ac73c16a13e95fc74c9f048f728128141b9039f497023599a71e23c",
-    "JainFirst/Floer/GraphVertexDiscIntrinsicEvaluationCoverage.lean": "9352d1de7079ea5fd2668ba9962deb7049b9339e3204ce4bf97d6673b30005ec"
+    "JainFirst/Floer/GraphVertexDiscIntrinsicEvaluationCoverage.lean": "9352d1de7079ea5fd2668ba9962deb7049b9339e3204ce4bf97d6673b30005ec",
+    "JainFirst/NativePairedCompletedZeroRegularity.lean": "db3f0e833c3ed2617144ee862e4d23e69d99cdaadb5bc5479167f4d7165ff3fd",
+    "JainFirst/Pairwise/NativeSelectedStageZeroDomain.lean": "b7ed0e83c7465cf1f2db6be41011ba9f7167a5bbed105acca49f84762c615722",
+    "JainFirst/Pairwise/NativeSelectedStageZeroGeometry.lean": "f64be54dc30cc6f7d3f383d94c248eb77c97708de733fc31ed9812772ffbd544",
+    "JainFirst/Pairwise/NativeSelectedStageZeroRecovery.lean": "e810f59180c3b648308379e0e58a1b7124cb0154b5bc7051f5b28f1733c802db",
+    "JainFirst/Pairwise/NativeSelectedStageZeroRecoveryAudit.lean": "34bd061fba310df871dd9b9bd336c3a399d913e1fbe046a8b02b14ea4aebbf9c",
+    "blueprint/evidence/selected-stage-zero-recovery.json": "d48e034c686669dcb26955ec1b145bd54a2ad8384ee3b150fdb27364f1d6d241",
+    "blueprint/evidence/selected-stage-zero-recovery.referee.md": "691dd3cd84890d69c5c267bfebf288c6c852256fff0fcb4e6e2a3b638d81c5c0"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -39072,6 +39088,21 @@
       "afterStatus": "proved",
       "unchangedStructureAndLayout": true,
       "previousRecords": "atomic/history/selected-stage-energy-bound-before.json"
+    },
+    "mixed-regularity--arbitrary-zero-recovery": {
+      "evidence": "evidence/selected-stage-zero-recovery.json",
+      "evidenceSHA256": "d48e034c686669dcb26955ec1b145bd54a2ad8384ee3b150fdb27364f1d6d241",
+      "transition": "evidence/selected-stage-zero-recovery.blueprint-transition.json",
+      "transitionSHA256": "5fe26b9acb8e4db363b669da45e81be28efb64c8f2dee5ff8ef4b7c09aeb70b7",
+      "nodeSha256": "56b1c626b2879008002cffc7d15d2991715beaa4da4c6876dcccdb079e694925",
+      "beforeStatus": "open",
+      "afterStatus": "proved",
+      "retiredActions": [
+        "strip-zero-recovery",
+        "strip-zero-recovery--native-implies-zero"
+      ],
+      "remainingNodeAndEdgeGeometryUnchanged": true,
+      "previousRecords": "atomic/history/selected-stage-zero-recovery-before.json"
     }
   },
   "paperNovelSupportingIntegration": {
