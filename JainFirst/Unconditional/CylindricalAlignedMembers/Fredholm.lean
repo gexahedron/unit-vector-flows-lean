@@ -87,6 +87,19 @@ theorem joint_incoming_window (s : Finset E) (he : edge ∉ s) :
     (fun r x ↦ actualSharedData_hamiltonian edge hRef upper hUpper s a
       (R * horizontalTraceRotation.im) r x) he g t chordStart
 
+/-- The complete ordinary-strip action: outgoing at every stage and
+incoming at every proper stage, with each window preceding both retained
+parameters and every strip in its full native carrier. -/
+theorem joint_ordinary_sections (s : Finset E) :
+    (∃ r > (0 : ℝ), ∃ η > (0 : ℝ), η ≤ r ∧
+      JointCountWindow hQ W
+        (contDiff_cylindricalTestProfile WB.H (WB.C + 1)) s r η) ∧
+    (edge ∉ s → ∃ r > (0 : ℝ), ∃ η > (0 : ℝ), η ≤ r ∧
+      JointCountWindow hQ W
+        (contDiff_cylindricalTestProfile WB.H (-WB.C - 2)) s r η) :=
+  ⟨joint_outgoing_window hQ W hU s,
+    fun he ↦ joint_incoming_window hQ W hU s he⟩
+
 /-- One positive cap works for all stages, both ordinary profiles, both
 parameters, and every original strip. No parameter is fixed to obtain it. -/
 theorem joint_count_cap : JointCountCap hQ W := by

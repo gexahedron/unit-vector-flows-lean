@@ -1,7 +1,7 @@
 module
 
 public import JainFirst.Unconditional.CylindricalAlignedMembers.Construction
-public import JainFirst.Pairwise.CylindricalGraphFredholmWeight
+public import JainFirst.Pairwise.CylindricalGraphBraneAttachment
 public import JainFirst.Pairwise.MixedStageCobordismRelativeUniformSignedIndex
 
 /-!

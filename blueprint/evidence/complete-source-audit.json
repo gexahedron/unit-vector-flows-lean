@@ -12,10 +12,10 @@
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
   "activeNodeCount": 580,
-  "activeEdgeCount": 1285,
+  "activeEdgeCount": 1286,
   "statusCounts": {
-    "proved": 471,
-    "open": 99,
+    "proved": 472,
+    "open": 98,
     "conditional": 10
   },
   "partitionVerdicts": {
@@ -36805,10 +36805,11 @@
       ]
     },
     "end-blocks": {
-      "nodeSha256": "2ae3883e3bc0d55bff3e938d64c859feac43f466476c1d6e8725b79efbeb0331",
+      "nodeSha256": "a8f59dc6807a51aea3181d3229565826d27abfb515c3ba05d8af6469abd4cc32",
       "reviewBasis": [
         "Independent mathematical, original-object, same-witness, exact-node and manuscript scope review in evidence/admissible-cylindrical-family.json; source, direct imports, configuration and all five outputs strictly checked.",
-        "cylindricalRegularityDecision"
+        "cylindricalRegularityDecision",
+        "cylindricalEndTupleRegularity"
       ],
       "sourceChecks": [
         {
@@ -42500,13 +42501,14 @@
       ]
     },
     "cylindrical-test-curves--end-family-weight-cap": {
-      "nodeSha256": "4ce3c55983cf0dca6bc3a9d9c3caeae45212fe7191d66fa58b50d9d04ac694c1",
+      "nodeSha256": "767b32db4a21f9315578b123cce847c041a141bf21029d222a22ef41e8786564",
       "reviewBasis": [
         "cylindricalRegularityDecision",
         "cylindricalEndRegularityDecision",
         "cylindricalFalseEndRegularity",
         "cylindricalRetyping",
-        "cylindricalImageEndRegularity"
+        "cylindricalImageEndRegularity",
+        "cylindricalEndTupleRegularity"
       ],
       "sourceChecks": [
         {
@@ -42526,18 +42528,68 @@
       ]
     },
     "cylindrical-test-curves--end-data-regularity": {
-      "nodeSha256": "8bcfa28fbeb7965247ae2d3962bcb415d95cec13d3eeeb69c77f8ac8e63f61e3",
+      "nodeSha256": "305832b91ca6b7f795eceea72e7d56b44236a59b42bd4b0c36d0fbfd5fedecdb",
       "reviewBasis": [
         "cylindricalRegularityDecision",
-        "cylindricalEndRegularityDecision"
+        "cylindricalEndRegularityDecision",
+        "cylindricalEndTupleRegularity"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",
-          "declaration": "EndDataRegular",
-          "line": 326,
-          "materialHypotheses": "Definition: every nonstationary strip of the three end equations of every stage is regular in a realized chart at the weight.",
-          "role": "statement"
+          "path": "JainFirst/Unconditional/CylindricalEndData/Selection/Interfaces.lean",
+          "declaration": "EndTupleResidual",
+          "line": 134,
+          "materialHypotheses": "Definition: manuscript structures; height with the end hypotheses at every index, collar, end family with the visits at every used index endIndex edge s k for every parameter, weight with both end weight properties; one residual set of parameters at which the end tuple is regular.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Selection/Interfaces.lean",
+          "declaration": "EndTupleRegular",
+          "line": 100,
+          "materialHypotheses": "Definition: every stage, every k : Fin 3, every nonstationary strip of the member at endIndex edge s k between the vertex brane and the end brane of that index is ActualStripStateRegular at the weight.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Selection/Interfaces.lean",
+          "declaration": "EndTupleWeight",
+          "line": 126,
+          "materialHypotheses": "Definition: FalseEndWeight and ImageEndWeight.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Selection/Main.lean",
+          "declaration": "endTupleResidual",
+          "line": 219,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Selection/Main.lean",
+          "declaration": "usedEndIndices_eq",
+          "line": 80,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Selection/Main.lean",
+          "declaration": "endTupleRegular_iff_false_image",
+          "line": 194,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Selection/Main.lean",
+          "declaration": "endTupleResidual_of_collarEscapes",
+          "line": 257,
+          "materialHypotheses": "CollarEscapes of the collar in place of the visits hypothesis.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Selection/Main.lean",
+          "declaration": "exists_endTupleRegular_mem_ball",
+          "line": 299,
+          "materialHypotheses": "The hypotheses of EndTupleResidual.",
+          "role": "proof"
         }
       ]
     },
@@ -42698,9 +42750,10 @@
       ]
     },
     "cylindrical-test-curves--diagonal-regularity": {
-      "nodeSha256": "ddc19e52716b4f4c6cb9bcec655fe8acdaa932ac4307ceec459ec82a61684f8e",
+      "nodeSha256": "8ad7125660ec3401a878aab9f3fde61b710a869c28be6c56267c58b6d329e478",
       "reviewBasis": [
-        "cylindricalRegularityDecision"
+        "cylindricalRegularityDecision",
+        "cylindricalEndTupleRegularity"
       ],
       "sourceChecks": [
         {
@@ -42822,11 +42875,12 @@
       ]
     },
     "cylindrical-test-curves--false-end-residual-regularity": {
-      "nodeSha256": "866d0e16f8cbee9182d3f9fbdd7345be05e22fc7bd11a0f140829108c3a13939",
+      "nodeSha256": "d598f4af2ac398a3b03a8698201d0f541f7c14076330aa1c43a5cc2036c23420",
       "reviewBasis": [
         "cylindricalEndRegularityDecision",
         "cylindricalBoundaryEscape",
-        "cylindricalFalseEndRegularity"
+        "cylindricalFalseEndRegularity",
+        "cylindricalEndTupleRegularity"
       ],
       "sourceChecks": [
         {
@@ -42881,10 +42935,11 @@
       ]
     },
     "cylindrical-test-curves--image-end-residual-regularity": {
-      "nodeSha256": "716868fcef2d15ae82067a681c7f186bfc70ed54e235c844eee2a65a231aa498",
+      "nodeSha256": "85ad81967ff0a09468bfc9c7fdf743363374645fe43dd83c5021f7c44730275d",
       "reviewBasis": [
         "cylindricalEndRegularityDecision",
-        "cylindricalImageEndRegularity"
+        "cylindricalImageEndRegularity",
+        "cylindricalEndTupleRegularity"
       ],
       "sourceChecks": [
         {
@@ -44694,7 +44749,10 @@
     "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Transport/ChartTransport.lean": "aa18b363247aecc8906c52b91781a739709cedc1124f474cad6c5b0e5aa3c70b",
     "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Transport/Generic.lean": "c22caf0520b06cefa2e4cbc2e4cdcfae55d6a947c6646f6566d236b01b739fdc",
     "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Transport/Image.lean": "e896711454947a7057b4e4ac2ad9598820e32cd4356ba1165d786edb86c249a6",
-    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Transport/Audit.lean": "e833a9e9ea58a8cb37b2a1d8a24ddac59a240b3a1300a741d6cf7f1ba6339945"
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Transport/Audit.lean": "e833a9e9ea58a8cb37b2a1d8a24ddac59a240b3a1300a741d6cf7f1ba6339945",
+    "JainFirst/Unconditional/CylindricalEndData/Selection/Interfaces.lean": "9ac2dc7417a8e806355758befc9b36e21c4834b123be3c60aed8cf425d989014",
+    "JainFirst/Unconditional/CylindricalEndData/Selection/Main.lean": "fd67183ecb290c58a064148ab5cc561eff66d2678bd495e8ac851c8b705973b6",
+    "JainFirst/Unconditional/CylindricalEndData/Selection/Audit.lean": "42c05a04a86218dad2d7a684efc35a70921bbc0eeaa15e16523f2568d4e7c8aa"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -46483,5 +46541,30 @@
     "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the modules under JainFirst/Unconditional/CylindricalEndData/ImageEnd (5 top-level modules, Sections: 3, Centres: 6, Residual: 3, Transport: 4); enforced three-axiom guards in the five Audit.lean files and in Main.lean.",
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/cylindrical-image-end-before.json"
+  },
+  "cylindricalEndTupleRegularity": {
+    "date": "2026-12-05",
+    "request": "User goal, 5 Dec 2026: formalize anything else (to formalized state), update blueprint, commit and push; do not stop until all is formalized.",
+    "actions": [
+      "cylindrical-test-curves--end-data-regularity",
+      "cylindrical-test-curves--diagonal-regularity",
+      "end-blocks",
+      "cylindrical-test-curves--false-end-residual-regularity",
+      "cylindrical-test-curves--image-end-residual-regularity",
+      "cylindrical-test-curves--end-family-weight-cap"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "cylindrical-test-curves--end-data-regularity is recorded as Formalized in the form the consumers use: at the manuscript boundary structures, for every height with the end hypotheses, every collar, every end family whose members at the used end indices have the visits of the escape collar and every weight with the false-end and the image-end weight properties, residually many parameters make every nonstationary strip of every used end regular in a realized chart. It no longer takes cylindrical-test-curves--end-family-weight-cap (the proof takes the two weight properties as a hypothesis); the two consumers that use the retained weight, cylindrical-test-curves--diagonal-regularity and end-blocks, take cylindrical-test-curves--end-family-weight-cap directly.",
+    "arrowsAdded": 1,
+    "statusCountsBefore": {
+      "proved": 471,
+      "open": 99,
+      "conditional": 10
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/cylenddata/referee5/REPORT.md, tracked copy blueprint/evidence/cylindrical-end-tuple-referee.md). Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the three modules under JainFirst/Unconditional/CylindricalEndData/Selection; 20 enforced three-axiom guards in Audit.lean.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/cylindrical-end-tuple-before.json"
   }
 }

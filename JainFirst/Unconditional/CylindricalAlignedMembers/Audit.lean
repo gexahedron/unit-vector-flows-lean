@@ -7,6 +7,8 @@ public import JainFirst.Unconditional.CylindricalAlignedMembers.Protection
 public import JainFirst.Unconditional.CylindricalAlignedMembers.FredholmStatements
 public import JainFirst.Unconditional.CylindricalAlignedMembers.FredholmSections
 public import JainFirst.Unconditional.CylindricalAlignedMembers.Fredholm
+public import JainFirst.Unconditional.CylindricalAlignedMembers.Chords
+public import JainFirst.Unconditional.CylindricalAlignedMembers.Geometry
 import all JainFirst.Unconditional.CylindricalAlignedMembers.Construction
 import all JainFirst.Unconditional.CylindricalAlignedMembers.Frozen
 import all JainFirst.Unconditional.CylindricalAlignedMembers.Readback
@@ -14,6 +16,8 @@ import all JainFirst.Unconditional.CylindricalAlignedMembers.Protection
 import all JainFirst.Unconditional.CylindricalAlignedMembers.FredholmStatements
 import all JainFirst.Unconditional.CylindricalAlignedMembers.FredholmSections
 import all JainFirst.Unconditional.CylindricalAlignedMembers.Fredholm
+import all JainFirst.Unconditional.CylindricalAlignedMembers.Chords
+import all JainFirst.Unconditional.CylindricalAlignedMembers.Geometry
 import Lean
 
 /-! Exhaustive actual-origin, public-export, declaration-kind and recursive
@@ -54,6 +58,7 @@ run_cmd do
     (`JainFirst.Unconditional.CylindricalAlignedMembers.Readback, #[
       `JainFirst.Unconditional.CylindricalAlignedMembers.retainedData_hamiltonian_zero,
       `JainFirst.Unconditional.CylindricalAlignedMembers.retainedData_original_end,
+      `JainFirst.Unconditional.CylindricalAlignedMembers.retainedData_original_end_neighborhood,
       `JainFirst.Unconditional.CylindricalAlignedMembers.retainedData_moving_lower,
       `JainFirst.Unconditional.CylindricalAlignedMembers.retainedData_strip_mem_commonWindow]),
     (`JainFirst.Unconditional.CylindricalAlignedMembers.Protection, #[
@@ -73,12 +78,22 @@ run_cmd do
     (`JainFirst.Unconditional.CylindricalAlignedMembers.Fredholm, #[
       `JainFirst.Unconditional.CylindricalAlignedMembers.joint_outgoing_window,
       `JainFirst.Unconditional.CylindricalAlignedMembers.joint_incoming_window,
+      `JainFirst.Unconditional.CylindricalAlignedMembers.joint_ordinary_sections,
       `JainFirst.Unconditional.CylindricalAlignedMembers.joint_count_cap,
       `JainFirst.Unconditional.CylindricalAlignedMembers.joint_familySelection_of_window,
       `JainFirst.Unconditional.CylindricalAlignedMembers.joint_familySelection_exists,
-      `JainFirst.Unconditional.CylindricalAlignedMembers.joint_selection_cap])]
-  unless owners.size == 7 do
-    throwError "Aligned cylindrical members audit must have exactly seven implementation owners"
+      `JainFirst.Unconditional.CylindricalAlignedMembers.joint_selection_cap]),
+    (`JainFirst.Unconditional.CylindricalAlignedMembers.Chords, #[
+      `JainFirst.Unconditional.CylindricalAlignedMembers.retainedData_outgoing_chords_finite,
+      `JainFirst.Unconditional.CylindricalAlignedMembers.retainedData_incoming_chords_finite]),
+    (`JainFirst.Unconditional.CylindricalAlignedMembers.Geometry, #[
+      `JainFirst.Unconditional.CylindricalAlignedMembers.retainedData_incoming_lower_constant,
+      `JainFirst.Unconditional.CylindricalAlignedMembers.retainedData_incoming_constant_projection,
+      `JainFirst.Unconditional.CylindricalAlignedMembers.retainedData_incoming_forbidden_empty,
+      `JainFirst.Unconditional.CylindricalAlignedMembers.retainedData_outgoing_constant_projection,
+      `JainFirst.Unconditional.CylindricalAlignedMembers.retainedData_outgoing_projection_eq_crossing])]
+  unless owners.size == 9 do
+    throwError "Aligned cylindrical members audit must have exactly nine implementation owners"
   let requiredDefinitions : Array Name := #[
     `JainFirst.Unconditional.CylindricalAlignedMembers.references,
     `JainFirst.Unconditional.CylindricalAlignedMembers.memberFinalData,
@@ -156,8 +171,8 @@ run_cmd do
       ("private", toJson countPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"ALIGNED_CYLINDRICAL_MEMBERS_ORIGIN {summary.compress}"
-  unless seenRequired.size == 42 do
-    throwError "Aligned cylindrical members audit must check exactly 42 explicit public heads"
+  unless seenRequired.size == 51 do
+    throwError "Aligned cylindrical members audit must check exactly 51 explicit public heads"
   let summary := Json.mkObj [
     ("origins", toJson owners.size),
     ("declarations", toJson total),
