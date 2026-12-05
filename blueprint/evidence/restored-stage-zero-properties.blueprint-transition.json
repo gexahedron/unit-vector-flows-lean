@@ -1,0 +1,231 @@
+{
+  "actionIds": [
+    "strip-gluing--stage-smooth-recovery",
+    "strip-gluing--stage-physical-equation",
+    "strip-gluing--stage-finite-energy"
+  ],
+  "before": {
+    "strip-gluing--stage-smooth-recovery": {
+      "id": "strip-gluing--stage-smooth-recovery",
+      "title": "Recover a smooth selected-stage correction",
+      "statement": "The same selected-stage completed correction has a smooth physical representative equal to its literal restored-offset map.",
+      "status": "open",
+      "needs": [
+        "strip-gluing--stage-completed-correction"
+      ],
+      "files": [
+        "JainFirst/Pairwise/GraphEndpoint.lean",
+        "JainFirst/NativeInterface/V2/Analysis.lean"
+      ],
+      "assumptions": "Use the same selected P(s), original positive weight, full ordered ends and entire native carriers.",
+      "evidence": "This is a P-family application obligation. The local-S restored-offset consumer and the generic completed-zero drafts remain uncompiled and do not establish this application. This action does not yet assert native Strip membership.",
+      "legacyId": "strip-gluing",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    "strip-gluing--stage-physical-equation": {
+      "legacyId": "strip-gluing",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "id": "strip-gluing--stage-physical-equation",
+      "title": "Prove the selected-stage physical equation",
+      "statement": "The same smooth selected-stage correction satisfies the original Hamiltonian-perturbed Cauchy–Riemann equation on the open strip.",
+      "needs": [
+        "strip-gluing--stage-completed-correction",
+        "strip-gluing--stage-smooth-recovery"
+      ],
+      "assumptions": "Retain exactly the selected P(s), original positive δ, restored nonzero physical offset, full original end paths, moving trace planes and literal physical map of the completed correction. Do not select a different native solution.",
+      "evidence": "Open same-P zero-to-physical-equation attachment. StripCore.Strip.equation is an independent field. SectionRealization (Analysis:67) agrees with the physical residual only on its declared dense smooth core; completed zero plus smooth same-map recovery does not itself establish that the correction is in the core or that its residual vanishes. Prove the required completion-to-physical readout here.",
+      "files": [
+        "JainFirst/NativeInterface/V2/Analysis.lean",
+        "JainFirst/Floer/StripCore.lean"
+      ],
+      "status": "open"
+    },
+    "strip-gluing--stage-finite-energy": {
+      "id": "strip-gluing--stage-finite-energy",
+      "title": "Prove selected-stage correction finite energy",
+      "statement": "The same recovered selected-stage physical correction has finite original stripDensity energy.",
+      "status": "open",
+      "needs": [
+        "strip-gluing--stage-smooth-recovery",
+        "strip-gluing--stage-completed-correction"
+      ],
+      "files": [
+        "JainFirst/Pairwise/GraphEndpoint.lean",
+        "JainFirst/NativeInterface/V2/Analysis.lean"
+      ],
+      "assumptions": "Use the same selected P(s), original positive weight, full ordered ends and entire native carriers.",
+      "evidence": "Separate energy application obligation for the exact same map, both closed edges and full original ends; no unknown-energy certificate is a premise.",
+      "legacyId": "strip-gluing",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3"
+    }
+  },
+  "after": {
+    "strip-gluing--stage-smooth-recovery": {
+      "id": "strip-gluing--stage-smooth-recovery",
+      "title": "Recover a smooth selected-stage correction",
+      "statement": "The same selected-stage completed correction has a smooth physical representative equal to its literal restored-offset map.",
+      "status": "conditional",
+      "needs": [
+        "strip-gluing--stage-completed-correction"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeRestoredStageGeometry.lean",
+        "JainFirst/Pairwise/NativeRestoredStageRecovery.lean",
+        "JainFirst/Pairwise/NativeRestoredStageAudit.lean"
+      ],
+      "assumptions": "Use the same selected P(s), original positive weight, full ordered ends and entire native carriers. Supplied-original-zero scope: For every supplied original OrdinaryStageFamily P, hw : StageWeight G φ P δ, matching original native broken pair u/v with its full ordered input/middle/output chords, and W : RetainedFrames G φ hw u v, take every original R with hR : W.frames.start ≤ R, B := W.restored R hR, and every b in the entire original B.nativeChart.region satisfying B.nativeChart.sectionMap b = 0. Retain the same P.data stage, positive δ, W, B, generally nonzero B.offset, moving planes, transport, tube radius, native carriers and literal B.nativeChart.map b throughout. All stages, including the empty stage, are covered. The retained wrapper derives weight positivity and the original auxiliary-axis Hamiltonian identity from hw and W; no new family, later neck, smaller radius, replacement zero, unknown smoothness, energy, represented-core or native-Strip premise is supplied for b. This is a property of supplied regional zeros; their existence and a coherent selected correction family are not asserted.",
+      "evidence": "Conditional selected-correction application. The universal supplied-zero theorem below is strictly checked, but the actual selected zero and coherent correction family are not constructed. retainedFrames_zero_smooth proves closed-strip smoothness, at both original edges and in the interior, of the literal (W.restored R hR).nativeChart.map b. For every supplied original OrdinaryStageFamily P, hw : StageWeight G φ P δ, matching original native broken pair u/v with its full ordered input/middle/output chords, and W : RetainedFrames G φ hw u v, take every original R with hR : W.frames.start ≤ R, B := W.restored R hR, and every b in the entire original B.nativeChart.region satisfying B.nativeChart.sectionMap b = 0. Retain the same P.data stage, positive δ, W, B, generally nonzero B.offset, moving planes, transport, tube radius, native carriers and literal B.nativeChart.map b throughout. All stages, including the empty stage, are covered. The retained wrapper derives weight positivity and the original auxiliary-axis Hamiltonian identity from hw and W; no new family, later neck, smaller radius, replacement zero, unknown smoothness, energy, represented-core or native-Strip premise is supplied for b. This is a property of supplied regional zeros; their existence and a coherent selected correction family are not asserted. Five strict implementation/audit jobs, exhaustive four-owner audit (71 declarations, 59 private/generated-private, eight exported theorem APIs; only Std3 axioms), and independent exact-source full-contract review passed. See evidence/restored-stage-recovery.json and evidence/restored-stage-recovery.referee.md. strip-gluing--stage-completed-correction remains Open; no zero/coherent-family existence, Newton selection, parameter dependence, quotient, class, index or collar claim is made.",
+      "legacyId": "strip-gluing",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "conditionalOn": [
+        {
+          "node": "strip-gluing--stage-completed-correction",
+          "hypothesis": "Construct and retain the actual original completed correction zero b in the same W.restored nativeChart, on the one common eventual neck range, with all original family, weight, frame, offset and end choices retained."
+        }
+      ]
+    },
+    "strip-gluing--stage-physical-equation": {
+      "legacyId": "strip-gluing",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "id": "strip-gluing--stage-physical-equation",
+      "title": "Prove the selected-stage physical equation",
+      "statement": "The same smooth selected-stage correction satisfies the original Hamiltonian-perturbed Cauchy–Riemann equation on the open strip.",
+      "needs": [
+        "strip-gluing--stage-completed-correction",
+        "strip-gluing--stage-smooth-recovery"
+      ],
+      "assumptions": "Retain exactly the selected P(s), original positive δ, restored nonzero physical offset, full original end paths, moving trace planes and literal physical map of the completed correction. Do not select a different native solution. Supplied-original-zero scope: For every supplied original OrdinaryStageFamily P, hw : StageWeight G φ P δ, matching original native broken pair u/v with its full ordered input/middle/output chords, and W : RetainedFrames G φ hw u v, take every original R with hR : W.frames.start ≤ R, B := W.restored R hR, and every b in the entire original B.nativeChart.region satisfying B.nativeChart.sectionMap b = 0. Retain the same P.data stage, positive δ, W, B, generally nonzero B.offset, moving planes, transport, tube radius, native carriers and literal B.nativeChart.map b throughout. All stages, including the empty stage, are covered. The retained wrapper derives weight positivity and the original auxiliary-axis Hamiltonian identity from hw and W; no new family, later neck, smaller radius, replacement zero, unknown smoothness, energy, represented-core or native-Strip premise is supplied for b. This is a property of supplied regional zeros; their existence and a coherent selected correction family are not asserted.",
+      "evidence": "Conditional selected-correction application. The universal supplied-zero theorem below is strictly checked, but the actual selected zero and coherent correction family are not constructed. retainedFrames_zero_physical_equation proves the original stripResidual vanishes at every open-strip point of the same literal map, directly from its restored-offset completed equation. For every supplied original OrdinaryStageFamily P, hw : StageWeight G φ P δ, matching original native broken pair u/v with its full ordered input/middle/output chords, and W : RetainedFrames G φ hw u v, take every original R with hR : W.frames.start ≤ R, B := W.restored R hR, and every b in the entire original B.nativeChart.region satisfying B.nativeChart.sectionMap b = 0. Retain the same P.data stage, positive δ, W, B, generally nonzero B.offset, moving planes, transport, tube radius, native carriers and literal B.nativeChart.map b throughout. All stages, including the empty stage, are covered. The retained wrapper derives weight positivity and the original auxiliary-axis Hamiltonian identity from hw and W; no new family, later neck, smaller radius, replacement zero, unknown smoothness, energy, represented-core or native-Strip premise is supplied for b. This is a property of supplied regional zeros; their existence and a coherent selected correction family are not asserted. Five strict implementation/audit jobs, exhaustive four-owner audit (71 declarations, 59 private/generated-private, eight exported theorem APIs; only Std3 axioms), and independent exact-source full-contract review passed. See evidence/restored-stage-recovery.json and evidence/restored-stage-recovery.referee.md. strip-gluing--stage-completed-correction remains Open; no zero/coherent-family existence, Newton selection, parameter dependence, quotient, class, index or collar claim is made.",
+      "files": [
+        "JainFirst/Pairwise/NativeRestoredStageGeometry.lean",
+        "JainFirst/Pairwise/NativeRestoredStageRecovery.lean",
+        "JainFirst/Pairwise/NativeRestoredStageEquation.lean",
+        "JainFirst/Pairwise/NativeRestoredStageAudit.lean"
+      ],
+      "status": "conditional",
+      "conditionalOn": [
+        {
+          "node": "strip-gluing--stage-completed-correction",
+          "hypothesis": "Construct and retain the actual original completed correction zero b in the same W.restored nativeChart, on the one common eventual neck range, with all original family, weight, frame, offset and end choices retained."
+        }
+      ]
+    },
+    "strip-gluing--stage-finite-energy": {
+      "id": "strip-gluing--stage-finite-energy",
+      "title": "Prove selected-stage correction finite energy",
+      "statement": "The same recovered selected-stage physical correction has finite original stripDensity energy.",
+      "status": "conditional",
+      "needs": [
+        "strip-gluing--stage-smooth-recovery",
+        "strip-gluing--stage-completed-correction",
+        "strip-gluing--stage-physical-equation"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeRestoredStageGeometry.lean",
+        "JainFirst/Pairwise/NativeRestoredStageRecovery.lean",
+        "JainFirst/Pairwise/NativeRestoredStageEquation.lean",
+        "JainFirst/Pairwise/NativeRestoredStageEnergy.lean",
+        "JainFirst/Pairwise/NativeRestoredStageAudit.lean"
+      ],
+      "assumptions": "Use the same selected P(s), original positive weight, full ordered ends and entire native carriers. Supplied-original-zero scope: For every supplied original OrdinaryStageFamily P, hw : StageWeight G φ P δ, matching original native broken pair u/v with its full ordered input/middle/output chords, and W : RetainedFrames G φ hw u v, take every original R with hR : W.frames.start ≤ R, B := W.restored R hR, and every b in the entire original B.nativeChart.region satisfying B.nativeChart.sectionMap b = 0. Retain the same P.data stage, positive δ, W, B, generally nonzero B.offset, moving planes, transport, tube radius, native carriers and literal B.nativeChart.map b throughout. All stages, including the empty stage, are covered. The retained wrapper derives weight positivity and the original auxiliary-axis Hamiltonian identity from hw and W; no new family, later neck, smaller radius, replacement zero, unknown smoothness, energy, represented-core or native-Strip premise is supplied for b. This is a property of supplied regional zeros; their existence and a coherent selected correction family are not asserted.",
+      "evidence": "Conditional selected-correction application. The universal supplied-zero theorem below is strictly checked, but the actual selected zero and coherent correction family are not constructed. retainedFrames_zero_finiteEnergy proves IntegrableOn of the original stripDensity of that same literal map on the whole open strip. Its proof uses the checked physical equation, original shifted native component energy, a compact neck bound and reference-subtracted correction readout. For every supplied original OrdinaryStageFamily P, hw : StageWeight G φ P δ, matching original native broken pair u/v with its full ordered input/middle/output chords, and W : RetainedFrames G φ hw u v, take every original R with hR : W.frames.start ≤ R, B := W.restored R hR, and every b in the entire original B.nativeChart.region satisfying B.nativeChart.sectionMap b = 0. Retain the same P.data stage, positive δ, W, B, generally nonzero B.offset, moving planes, transport, tube radius, native carriers and literal B.nativeChart.map b throughout. All stages, including the empty stage, are covered. The retained wrapper derives weight positivity and the original auxiliary-axis Hamiltonian identity from hw and W; no new family, later neck, smaller radius, replacement zero, unknown smoothness, energy, represented-core or native-Strip premise is supplied for b. This is a property of supplied regional zeros; their existence and a coherent selected correction family are not asserted. Five strict implementation/audit jobs, exhaustive four-owner audit (71 declarations, 59 private/generated-private, eight exported theorem APIs; only Std3 axioms), and independent exact-source full-contract review passed. See evidence/restored-stage-recovery.json and evidence/restored-stage-recovery.referee.md. strip-gluing--stage-completed-correction remains Open; no zero/coherent-family existence, Newton selection, parameter dependence, quotient, class, index or collar claim is made.",
+      "legacyId": "strip-gluing",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "conditionalOn": [
+        {
+          "node": "strip-gluing--stage-completed-correction",
+          "hypothesis": "Construct and retain the actual original completed correction zero b in the same W.restored nativeChart, on the one common eventual neck range, with all original family, weight, frame, offset and end choices retained."
+        }
+      ]
+    }
+  },
+  "promotedActions": [],
+  "retiredActions": [],
+  "addedActions": [],
+  "arrowsAdded": [
+    "strip-gluing--stage-physical-equation->strip-gluing--stage-finite-energy"
+  ],
+  "arrowsRemoved": [],
+  "constructionStatusUnchanged": "open",
+  "allNonTargetNodeRecordsUnchanged": true,
+  "titlesGroupsOrderAndHeaderUnchanged": true,
+  "allOtherNodePositionsAndNonincidentEdgeGeometryUnchanged": true,
+  "frozenLayoutWritten": false,
+  "rootMustApplyMinimalLayoutRepair": {
+    "node": "strip-gluing--stage-physical-equation",
+    "verticalDeltaPixels": -12,
+    "rerouteExistingIncidentEdges": [
+      "strip-gluing--stage-completed-correction->strip-gluing--stage-physical-equation",
+      "strip-gluing--stage-physical-equation->collar-coverage--broken-collar",
+      "strip-gluing--stage-physical-equation->gluing-convergence--proper-stage-physical-jets",
+      "strip-gluing--stage-physical-equation->gluing-convergence--proper-stage-total-energy",
+      "strip-gluing--stage-physical-equation->gluing-uniqueness",
+      "strip-gluing--stage-physical-equation->strip-gluing--stage-class-addition",
+      "strip-gluing--stage-smooth-recovery->strip-gluing--stage-physical-equation"
+    ],
+    "appendNewEdge": "strip-gluing--stage-physical-equation->strip-gluing--stage-finite-energy",
+    "updateFrozenLockLayoutHash": true
+  },
+  "evidence": "evidence/restored-stage-recovery.json",
+  "evidenceSHA256": "cf98445016b0d2ac9c5671139186ceec94160fca91cff78087e7c2a9f419e032",
+  "referee": "evidence/restored-stage-recovery.referee.md",
+  "refereeSHA256": "9b496d3aa64fbea435c8d4e1328587bb19cb54ed168a229bbf19b13c390294c5",
+  "previousRecords": "atomic/history/restored-stage-zero-properties-before.json",
+  "statusCounts": {
+    "proved": 445,
+    "open": 104,
+    "conditional": 7
+  },
+  "activeActions": 556,
+  "dependencyArrows": 1189,
+  "protectedBeforeSHA256": {
+    "blueprint/frozen.json": "df91cf4e6b90092333035c182b95e7231fcca189cb81ea36e8e0c5ad09e6d843",
+    "blueprint/frozen.lock.json": "c56e2b82ffa6df7a5595341ed0866d9949cca7e050cfc45d857e970c876ff6f3",
+    "blueprint/frozen_layout.json": "7cee42d8fc8ff662f706e799798fa3cc2a9f3982f08238d7d0986971831398f1",
+    "blueprint/layout_areas.json": "a60c2b014da09724d3cfd5d699aaa61bac6ce6acffae5a7abd38685fb659c6ac",
+    "blueprint/template.html": "5e4d630d35a42ec982a07b3d14617a7b4cd11e3e8f127070c2bf4872fc60ae51",
+    "JainFirst/Pairwise.lean": "019c8a613216de4dde2f34c53100bb1f34516d57aa616527ced65d6e70af66e6",
+    "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10"
+  },
+  "permittedSemanticChanges": [
+    "finite-energy needs plus exactly one reviewed prerequisite",
+    "matching frozen semantic/lock"
+  ],
+  "builderInvoked": false,
+  "GitInvoked": false,
+  "minimalLayoutRepairApplied": {
+    "evidence": "evidence/restored-stage-zero-properties.layout-transition.json",
+    "evidenceSHA256": "2e936b6d570b6bd9d9707339c587000e2b656b99b10b6f5756a6d6e58414ee03",
+    "movedNode": "strip-gluing--stage-physical-equation",
+    "deltaY": -12.0,
+    "modifiedIncidentEdges": [
+      "strip-gluing--stage-completed-correction->strip-gluing--stage-physical-equation",
+      "strip-gluing--stage-physical-equation->collar-coverage--broken-collar",
+      "strip-gluing--stage-physical-equation->gluing-convergence--proper-stage-physical-jets",
+      "strip-gluing--stage-physical-equation->gluing-convergence--proper-stage-total-energy",
+      "strip-gluing--stage-physical-equation->gluing-uniqueness",
+      "strip-gluing--stage-physical-equation->strip-gluing--stage-class-addition",
+      "strip-gluing--stage-smooth-recovery->strip-gluing--stage-physical-equation"
+    ],
+    "allOtherNodePositionsAndNonincidentEdgeGeometryUnchanged": true
+  },
+  "checkedConditionalActions": [
+    "strip-gluing--stage-smooth-recovery",
+    "strip-gluing--stage-physical-equation",
+    "strip-gluing--stage-finite-energy"
+  ],
+  "afterStatus": "conditional",
+  "applicationStatusCorrection": "Actual builder validate_action_inputs correctly rejects a Formalized application with an unfinished construction prerequisite. No guard was weakened, no required edge removed, and no geometric existence claim is credited."
+}

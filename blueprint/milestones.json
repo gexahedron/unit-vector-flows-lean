@@ -4082,18 +4082,20 @@
       "id": "mixed-regularity--selected-shift-derivative",
       "title": "Differentiate the selected weighted shift",
       "statement": "The retained weighted lift fᵤ of each actual selected-stage strip has Banach derivative equal to the same represented vector orbitᵤ at zero in the unchanged domain of Cᵤ.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "mixed-regularity--actual-shift-lift",
         "mixed-regularity--represented-translation-jet",
         "mixed-regularity--selected-end-jets"
       ],
       "files": [
-        "JainFirst/Pairwise/MixedStageCobordismRelativePhaseWeightedShiftDerivative.lean",
-        "JainFirst/Pairwise/MixedStageCobordismRelativePhaseWeightedShiftOrbit.lean"
+        "JainFirst/Pairwise/NativeSelectedStageShiftRecoveryVelocity.lean",
+        "JainFirst/Pairwise/NativeSelectedStageRawShiftDerivative.lean",
+        "JainFirst/Pairwise/NativeSelectedStageActualShiftDerivative.lean",
+        "JainFirst/Pairwise/NativeSelectedStageActualShiftDerivativeAudit.lean"
       ],
       "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip. Retain Cᵤ and exactly its frame Fᵤ, tube Tᵤ and moving trace planes from selected-physical-section. Use exactly orbitᵤ from represented-translation-jet. Use exactly fᵤ from actual-shift-lift.",
-      "evidence": "Open same-P application. ShiftDerivative establishes differentiability for a supplied continuously represented shift lift and supplied physical weighted orbit; ShiftOrbit supplies a narrower zero-H construction under its own Fredholm/readout/phase inputs. Neither proves this original P application. No smooth action on all completed zeros is claimed here. Update, 4 Dec: mixed-regularity--selected-end-jets is Formalized for the strips of P(s), s ≠ ∅. ShiftDerivative takes end readout jets of the given strip, which chartEndJets_readoutJets (JainFirst/Unconditional/SelectedEndJets/ConsumerFit.lean) supplies for the straightened strip of each strip of P(s); ShiftOrbit needs them for every strip of the zero-Hamiltonian datum, which requires the inverse of the straightening and remains part of this action. Update, 4 Dec (translation vector): orbitᵤ is now the definition selectedOrbit (JainFirst/Unconditional/SelectedTranslation/Main.lean) in the unchanged domain of Cᵤ, with its jet identity in the centre tube frame; selectedOrbit_rawJet_of_centreFrame gives the raw-jet premise of the cited theorems for every frame family with the centre-frame relation to the retained tube, and selectedOrbit_linearization shows the retained linearization kills orbitᵤ. The cited theorems are stated for the cobordism section data of a zero-Hamiltonian strip with end readout jets toward constant points; packaging the retained tube in that form after the chord-flow straightening, with trace planes equal to the retained planes (or redoing the proofs on the retained section), is not formalized and remains part of this action.",
+      "evidence": "selectedShiftLift_hasDerivAt proves that the SAME named selectedShiftLift has Banach derivative at zero equal to the SAME named selectedOrbit in the unchanged weighted domain of selectedSection. The actual mixed-stage finite inverse is constructed from that same retained tube/frame; its derivative is derived from its genuine local inverse identity and the true physical vertical derivative. Full raw weighted jet differentiation uses the original parametrized chord paths at the already proved rate above the SAME δ. Uniform ambient nearness follows from continuity of the original native shifts, and the final vector is identified by the existing selectedOrbit uniqueness theorem. No derivative, represented-orbit, zero-Hamiltonian, constant-end or transported-frame premise is added, and neither the named lift nor its selected radius is redefined. Four strict implementation/audit bindings, exhaustive three-owner/94-declaration/three-public-theorem audit with only Std3 axioms, and independent exact-source full-contract mathematical review passed. See evidence/selected-stage-actual-shift-derivative.json and evidence/selected-stage-actual-shift-derivative.referee.md. The full smooth local completed action, derivatives at every shift, base-stage extension and quotient-slice conclusions remain separate.",
       "legacyId": "mixed-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -11181,40 +11183,57 @@
       "id": "strip-gluing--stage-smooth-recovery",
       "title": "Recover a smooth selected-stage correction",
       "statement": "The same selected-stage completed correction has a smooth physical representative equal to its literal restored-offset map.",
-      "status": "open",
+      "status": "conditional",
       "needs": [
         "strip-gluing--stage-completed-correction"
       ],
       "files": [
-        "JainFirst/Pairwise/GraphEndpoint.lean",
-        "JainFirst/NativeInterface/V2/Analysis.lean"
+        "JainFirst/Pairwise/NativeRestoredStageGeometry.lean",
+        "JainFirst/Pairwise/NativeRestoredStageRecovery.lean",
+        "JainFirst/Pairwise/NativeRestoredStageAudit.lean"
       ],
-      "assumptions": "Use the same selected P(s), original positive weight, full ordered ends and entire native carriers.",
-      "evidence": "This is a P-family application obligation. The local-S restored-offset consumer and the generic completed-zero drafts remain uncompiled and do not establish this application. This action does not yet assert native Strip membership.",
+      "assumptions": "Use the same selected P(s), original positive weight, full ordered ends and entire native carriers. Supplied-original-zero scope: For every supplied original OrdinaryStageFamily P, hw : StageWeight G φ P δ, matching original native broken pair u/v with its full ordered input/middle/output chords, and W : RetainedFrames G φ hw u v, take every original R with hR : W.frames.start ≤ R, B := W.restored R hR, and every b in the entire original B.nativeChart.region satisfying B.nativeChart.sectionMap b = 0. Retain the same P.data stage, positive δ, W, B, generally nonzero B.offset, moving planes, transport, tube radius, native carriers and literal B.nativeChart.map b throughout. All stages, including the empty stage, are covered. The retained wrapper derives weight positivity and the original auxiliary-axis Hamiltonian identity from hw and W; no new family, later neck, smaller radius, replacement zero, unknown smoothness, energy, represented-core or native-Strip premise is supplied for b. This is a property of supplied regional zeros; their existence and a coherent selected correction family are not asserted.",
+      "evidence": "Conditional selected-correction application. The universal supplied-zero theorem below is strictly checked, but the actual selected zero and coherent correction family are not constructed. retainedFrames_zero_smooth proves closed-strip smoothness, at both original edges and in the interior, of the literal (W.restored R hR).nativeChart.map b. For every supplied original OrdinaryStageFamily P, hw : StageWeight G φ P δ, matching original native broken pair u/v with its full ordered input/middle/output chords, and W : RetainedFrames G φ hw u v, take every original R with hR : W.frames.start ≤ R, B := W.restored R hR, and every b in the entire original B.nativeChart.region satisfying B.nativeChart.sectionMap b = 0. Retain the same P.data stage, positive δ, W, B, generally nonzero B.offset, moving planes, transport, tube radius, native carriers and literal B.nativeChart.map b throughout. All stages, including the empty stage, are covered. The retained wrapper derives weight positivity and the original auxiliary-axis Hamiltonian identity from hw and W; no new family, later neck, smaller radius, replacement zero, unknown smoothness, energy, represented-core or native-Strip premise is supplied for b. This is a property of supplied regional zeros; their existence and a coherent selected correction family are not asserted. Five strict implementation/audit jobs, exhaustive four-owner audit (71 declarations, 59 private/generated-private, eight exported theorem APIs; only Std3 axioms), and independent exact-source full-contract review passed. See evidence/restored-stage-recovery.json and evidence/restored-stage-recovery.referee.md. strip-gluing--stage-completed-correction remains Open; no zero/coherent-family existence, Newton selection, parameter dependence, quotient, class, index or collar claim is made.",
       "legacyId": "strip-gluing",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
-      "paperLabel": "§3"
+      "paperLabel": "§3",
+      "conditionalOn": [
+        {
+          "node": "strip-gluing--stage-completed-correction",
+          "hypothesis": "Construct and retain the actual original completed correction zero b in the same W.restored nativeChart, on the one common eventual neck range, with all original family, weight, frame, offset and end choices retained."
+        }
+      ]
     },
     {
       "id": "strip-gluing--stage-finite-energy",
       "title": "Prove selected-stage correction finite energy",
       "statement": "The same recovered selected-stage physical correction has finite original stripDensity energy.",
-      "status": "open",
+      "status": "conditional",
       "needs": [
         "strip-gluing--stage-smooth-recovery",
-        "strip-gluing--stage-completed-correction"
+        "strip-gluing--stage-completed-correction",
+        "strip-gluing--stage-physical-equation"
       ],
       "files": [
-        "JainFirst/Pairwise/GraphEndpoint.lean",
-        "JainFirst/NativeInterface/V2/Analysis.lean"
+        "JainFirst/Pairwise/NativeRestoredStageGeometry.lean",
+        "JainFirst/Pairwise/NativeRestoredStageRecovery.lean",
+        "JainFirst/Pairwise/NativeRestoredStageEquation.lean",
+        "JainFirst/Pairwise/NativeRestoredStageEnergy.lean",
+        "JainFirst/Pairwise/NativeRestoredStageAudit.lean"
       ],
-      "assumptions": "Use the same selected P(s), original positive weight, full ordered ends and entire native carriers.",
-      "evidence": "Separate energy application obligation for the exact same map, both closed edges and full original ends; no unknown-energy certificate is a premise.",
+      "assumptions": "Use the same selected P(s), original positive weight, full ordered ends and entire native carriers. Supplied-original-zero scope: For every supplied original OrdinaryStageFamily P, hw : StageWeight G φ P δ, matching original native broken pair u/v with its full ordered input/middle/output chords, and W : RetainedFrames G φ hw u v, take every original R with hR : W.frames.start ≤ R, B := W.restored R hR, and every b in the entire original B.nativeChart.region satisfying B.nativeChart.sectionMap b = 0. Retain the same P.data stage, positive δ, W, B, generally nonzero B.offset, moving planes, transport, tube radius, native carriers and literal B.nativeChart.map b throughout. All stages, including the empty stage, are covered. The retained wrapper derives weight positivity and the original auxiliary-axis Hamiltonian identity from hw and W; no new family, later neck, smaller radius, replacement zero, unknown smoothness, energy, represented-core or native-Strip premise is supplied for b. This is a property of supplied regional zeros; their existence and a coherent selected correction family are not asserted.",
+      "evidence": "Conditional selected-correction application. The universal supplied-zero theorem below is strictly checked, but the actual selected zero and coherent correction family are not constructed. retainedFrames_zero_finiteEnergy proves IntegrableOn of the original stripDensity of that same literal map on the whole open strip. Its proof uses the checked physical equation, original shifted native component energy, a compact neck bound and reference-subtracted correction readout. For every supplied original OrdinaryStageFamily P, hw : StageWeight G φ P δ, matching original native broken pair u/v with its full ordered input/middle/output chords, and W : RetainedFrames G φ hw u v, take every original R with hR : W.frames.start ≤ R, B := W.restored R hR, and every b in the entire original B.nativeChart.region satisfying B.nativeChart.sectionMap b = 0. Retain the same P.data stage, positive δ, W, B, generally nonzero B.offset, moving planes, transport, tube radius, native carriers and literal B.nativeChart.map b throughout. All stages, including the empty stage, are covered. The retained wrapper derives weight positivity and the original auxiliary-axis Hamiltonian identity from hw and W; no new family, later neck, smaller radius, replacement zero, unknown smoothness, energy, represented-core or native-Strip premise is supplied for b. This is a property of supplied regional zeros; their existence and a coherent selected correction family are not asserted. Five strict implementation/audit jobs, exhaustive four-owner audit (71 declarations, 59 private/generated-private, eight exported theorem APIs; only Std3 axioms), and independent exact-source full-contract review passed. See evidence/restored-stage-recovery.json and evidence/restored-stage-recovery.referee.md. strip-gluing--stage-completed-correction remains Open; no zero/coherent-family existence, Newton selection, parameter dependence, quotient, class, index or collar claim is made.",
       "legacyId": "strip-gluing",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
-      "paperLabel": "§3"
+      "paperLabel": "§3",
+      "conditionalOn": [
+        {
+          "node": "strip-gluing--stage-completed-correction",
+          "hypothesis": "Construct and retain the actual original completed correction zero b in the same W.restored nativeChart, on the one common eventual neck range, with all original family, weight, frame, offset and end choices retained."
+        }
+      ]
     },
     {
       "id": "strip-gluing--stage-class-addition",
@@ -11636,13 +11655,21 @@
         "strip-gluing--stage-completed-correction",
         "strip-gluing--stage-smooth-recovery"
       ],
-      "assumptions": "Retain exactly the selected P(s), original positive δ, restored nonzero physical offset, full original end paths, moving trace planes and literal physical map of the completed correction. Do not select a different native solution.",
-      "evidence": "Open same-P zero-to-physical-equation attachment. StripCore.Strip.equation is an independent field. SectionRealization (Analysis:67) agrees with the physical residual only on its declared dense smooth core; completed zero plus smooth same-map recovery does not itself establish that the correction is in the core or that its residual vanishes. Prove the required completion-to-physical readout here.",
+      "assumptions": "Retain exactly the selected P(s), original positive δ, restored nonzero physical offset, full original end paths, moving trace planes and literal physical map of the completed correction. Do not select a different native solution. Supplied-original-zero scope: For every supplied original OrdinaryStageFamily P, hw : StageWeight G φ P δ, matching original native broken pair u/v with its full ordered input/middle/output chords, and W : RetainedFrames G φ hw u v, take every original R with hR : W.frames.start ≤ R, B := W.restored R hR, and every b in the entire original B.nativeChart.region satisfying B.nativeChart.sectionMap b = 0. Retain the same P.data stage, positive δ, W, B, generally nonzero B.offset, moving planes, transport, tube radius, native carriers and literal B.nativeChart.map b throughout. All stages, including the empty stage, are covered. The retained wrapper derives weight positivity and the original auxiliary-axis Hamiltonian identity from hw and W; no new family, later neck, smaller radius, replacement zero, unknown smoothness, energy, represented-core or native-Strip premise is supplied for b. This is a property of supplied regional zeros; their existence and a coherent selected correction family are not asserted.",
+      "evidence": "Conditional selected-correction application. The universal supplied-zero theorem below is strictly checked, but the actual selected zero and coherent correction family are not constructed. retainedFrames_zero_physical_equation proves the original stripResidual vanishes at every open-strip point of the same literal map, directly from its restored-offset completed equation. For every supplied original OrdinaryStageFamily P, hw : StageWeight G φ P δ, matching original native broken pair u/v with its full ordered input/middle/output chords, and W : RetainedFrames G φ hw u v, take every original R with hR : W.frames.start ≤ R, B := W.restored R hR, and every b in the entire original B.nativeChart.region satisfying B.nativeChart.sectionMap b = 0. Retain the same P.data stage, positive δ, W, B, generally nonzero B.offset, moving planes, transport, tube radius, native carriers and literal B.nativeChart.map b throughout. All stages, including the empty stage, are covered. The retained wrapper derives weight positivity and the original auxiliary-axis Hamiltonian identity from hw and W; no new family, later neck, smaller radius, replacement zero, unknown smoothness, energy, represented-core or native-Strip premise is supplied for b. This is a property of supplied regional zeros; their existence and a coherent selected correction family are not asserted. Five strict implementation/audit jobs, exhaustive four-owner audit (71 declarations, 59 private/generated-private, eight exported theorem APIs; only Std3 axioms), and independent exact-source full-contract review passed. See evidence/restored-stage-recovery.json and evidence/restored-stage-recovery.referee.md. strip-gluing--stage-completed-correction remains Open; no zero/coherent-family existence, Newton selection, parameter dependence, quotient, class, index or collar claim is made.",
       "files": [
-        "JainFirst/NativeInterface/V2/Analysis.lean",
-        "JainFirst/Floer/StripCore.lean"
+        "JainFirst/Pairwise/NativeRestoredStageGeometry.lean",
+        "JainFirst/Pairwise/NativeRestoredStageRecovery.lean",
+        "JainFirst/Pairwise/NativeRestoredStageEquation.lean",
+        "JainFirst/Pairwise/NativeRestoredStageAudit.lean"
       ],
-      "status": "open"
+      "status": "conditional",
+      "conditionalOn": [
+        {
+          "node": "strip-gluing--stage-completed-correction",
+          "hypothesis": "Construct and retain the actual original completed correction zero b in the same W.restored nativeChart, on the one common eventual neck range, with all original family, weight, frame, offset and end choices retained."
+        }
+      ]
     },
     {
       "legacyId": "gluing-convergence",
