@@ -3859,7 +3859,7 @@
     },
     "strip-gluing--stage-completed-correction": {
       "action": "keep",
-      "reason": "Required by the selected-stage gluing consumers. After the statement referee of strip-gluing--stage-pair-correction (stagePairCorrection in evidence/complete-source-audit.json) this action keeps the common threshold and constants over the finite carrier of pairs; the correction of each pair is the new action."
+      "reason": "Required by the selected-stage gluing consumers. Formalized after the statement referee (baseStageCorrection in evidence/complete-source-audit.json): the common threshold and constants over the complete finite carrier of all stages, base included. The base pair correction, its right inverse, the onto-ness of the completed base sections and the chart transfer with a Hamiltonian term are the new actions strip-gluing--base-pair-correction, uniform-right-inverse--base-stage, mixed-regularity--base-completed-sections and mixed-regularity--hamiltonian-chart-transfer. nonlinear-estimates--proper-stage is no longer an input: it is used only inside the two pair corrections."
     },
     "strip-gluing--stage-smooth-recovery": {
       "action": "keep",
@@ -4288,6 +4288,22 @@
     "cylindrical-test-curves--end-frame-transport": {
       "action": "keep",
       "reason": "Regularity is invariant under the final-frame gauge and the coordinate change; the statement does not mention the cylinder and is its own action by the single-statement rule. Recorded after the statement referee (cylindricalDiagonalSplit in evidence/complete-source-audit.json)."
+    },
+    "mixed-regularity--hamiltonian-chart-transfer": {
+      "action": "keep",
+      "reason": "Chart independence of onto-ness at a zero, for any strip datum and any Hamiltonian, is a statement about one strip that does not mention the stages; by the single-statement rule it is its own action, like cylindrical-test-curves--selection-conjugacy (the zero-Hamiltonian transfer to a cross-block selection), whose statement it does not use. It stands with the regularity actions of the selected-stage analysis, before its only consumer mixed-regularity--base-completed-sections. Recorded after the statement referee (baseStageCorrection in evidence/complete-source-audit.json)."
+    },
+    "mixed-regularity--base-completed-sections": {
+      "action": "keep",
+      "reason": "The onto-ness of the completed base sections is the base-stage counterpart of the regularity that mixed-regularity gives at the stages s ≠ ∅, and the premise of the base right inverse; one statement about base strips, its own action. It stands with mixed-regularity--base-stage in the selected-stage analysis, as mixed-regularity stands before uniform-right-inverse--proper-stage. Recorded after the statement referee (baseStageCorrection in evidence/complete-source-audit.json)."
+    },
+    "uniform-right-inverse--base-stage": {
+      "action": "keep",
+      "reason": "The base-stage counterpart of uniform-right-inverse--proper-stage: one statement, the uniform right inverse at ∅ on the retained family, used by the base pair correction; recorded as its own action beside its proper-stage counterpart (same group and panel). Recorded after the statement referee (baseStageCorrection in evidence/complete-source-audit.json)."
+    },
+    "strip-gluing--base-pair-correction": {
+      "action": "keep",
+      "reason": "The base-stage counterpart of strip-gluing--stage-pair-correction: one statement about one base broken pair, used by the common correction of strip-gluing--stage-completed-correction; its own action beside its proper-stage counterpart. The error transfer to every restored base preglue is part of its proof, as restoredErrorForEvery is part of the proof of strip-gluing--stage-pair-correction. Recorded after the statement referee (baseStageCorrection in evidence/complete-source-audit.json)."
     }
   }
 }
