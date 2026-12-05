@@ -11,10 +11,10 @@
   "verificationBoundary": "Source declarations, material hypotheses, inputs/consumers, selected witnesses and proof relevance reviewed. Recorded compiler evidence was not replaced by a fresh whole-project build. Imported compact-window jets retain their aggregate-only verification provenance.",
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
-  "activeNodeCount": 558,
-  "activeEdgeCount": 1199,
+  "activeNodeCount": 559,
+  "activeEdgeCount": 1208,
   "statusCounts": {
-    "proved": 456,
+    "proved": 457,
     "open": 92,
     "conditional": 10
   },
@@ -379,7 +379,8 @@
     "mixed-regularity--base-stage",
     "strip-gluing--stage-uniform-frames",
     "strip-gluing--stage-pair-correction",
-    "mixed-regularity--stationary-index-zero"
+    "mixed-regularity--stationary-index-zero",
+    "cylindrical-test-curves--selected-comparison-endpoints"
   ],
   "retiredActions": [
     "actual-plane-handle-exterior-topology--exterior-contractibility",
@@ -30851,11 +30852,12 @@
       ]
     },
     "continuation-regularity": {
-      "nodeSha256": "0b681f32a802ef60b923cf12239889c683255d9c61108162ba4ed8e17db6d123",
+      "nodeSha256": "0fda50e9308534170f7ac4b488be770799da505f684e5f311a23d5ea2d9f2f9f",
       "reviewBasis": [
         "foundations",
         "integration-overrides/60-continuation-referee.json",
-        "ordinary_b"
+        "ordinary_b",
+        "cylindricalFamilyFredholm"
       ],
       "sourceChecks": [
         {
@@ -35064,23 +35066,89 @@
       ]
     },
     "cylindrical-test-curves--all-strip-fredholm": {
-      "nodeSha256": "6231a1a4aee16ad4f5f62ed243b30ea834c19dbcce9a16a820779440d5a0e1c0",
+      "nodeSha256": "c3049d6e38b62a0769818abf780b0e5a76c159c8c7fd2f8b791c9c9fd73f1a7a",
       "reviewBasis": [
         "paperAnalyticAttachments",
-        "independent-exact-source-mathematical-review"
+        "independent-exact-source-mathematical-review",
+        "cylindricalFamilyFredholm"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/CylindricalGraphFredholm.lean",
-          "declaration": "outgoing_uniform_sections / incoming_uniform_sections",
-          "line": 73,
-          "materialHypotheses": "Original a/reference family, full input/output chords and actual strip; constructed tangent complements and branes discharge native whole-strip section hypotheses. Moving-boundary comparison/homotopy not included."
+          "path": "JainFirst/Unconditional/CylindricalFredholm/Statements.lean",
+          "declaration": "FamilyOrdinarySections",
+          "line": 100,
+          "materialHypotheses": "Definition: height with its end transversality and finite carriers, stage, admissible family; one window for the outgoing profile and, at proper stages, for the incoming profile.",
+          "role": "proof"
         },
         {
-          "path": "JainFirst/Pairwise/CylindricalGraphFredholmTransversality.lean",
-          "declaration": "retained_outgoing_tangent_isCompl / retained_incoming_tangent_isCompl",
-          "line": 243,
-          "materialHypotheses": "Retained original compact hEnd; actual full noncompact brane tangent images at all original crossings, no abstract surrogate boundary planes."
+          "path": "JainFirst/Unconditional/CylindricalFredholm/Statements.lean",
+          "declaration": "FamilyCountWindow",
+          "line": 81,
+          "materialHypotheses": "Definition: for every parameter and every strip of that member, a uniform strip family in the window.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalFredholm/Statements.lean",
+          "declaration": "FamilyCountCap",
+          "line": 120,
+          "materialHypotheses": "Definition: families fixed at all stages, then a positive cap below which every weight lies in every window.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalFredholm/Main.lean",
+          "declaration": "familyOrdinarySections",
+          "line": 70,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalFredholm/Main.lean",
+          "declaration": "familyCountCap",
+          "line": 77,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalFredholm/Main.lean",
+          "declaration": "exists_retained_family_windows",
+          "line": 223,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalFredholm/FamilyStripFamilies.lean",
+          "declaration": "exists_mixedStageCobordismRelativeFamilyUniformStripFamilies",
+          "line": 75,
+          "materialHypotheses": "A strip-data family with zero Hamiltonian, a finite chord enumeration with tangent complements and chord cover, a closed set avoiding the chord points, and the complex structure frozen off it.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Pairwise/CobordismFixedBoundaryFamilyUniformWeightFredholm.lean",
+          "declaration": "exists_cobordismFixedBoundary_family_uniform_actualWeightedFredholm",
+          "line": 53,
+          "materialHypotheses": "A strip-data family with zero Hamiltonian, a finite chord enumeration with tangent complements and chord cover, a closed set K avoiding the chord points, and the complex structure frozen off K.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean",
+          "declaration": "chordEquiv",
+          "line": 39,
+          "materialHypotheses": "An admissible family and a parameter.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalGraphSelectedHeight.lean",
+          "declaration": "selectedHeight_outgoing_finite",
+          "line": 102,
+          "materialHypotheses": "The selected height with its finite compact carriers.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleFamily.lean",
+          "declaration": "exists_actualFamily",
+          "line": 195,
+          "materialHypotheses": "The retained shared data, a stage and a height.",
+          "role": "proof"
         }
       ]
     },
@@ -35497,9 +35565,10 @@
       ]
     },
     "cylindrical-comparison--identify-end-complexes": {
-      "nodeSha256": "ab81a93358cb6f21ab2ab00537d2dd796546f0968cd2c558bf7f36e5a37e5029",
+      "nodeSha256": "53a9fd4530a354e331da1de5bc9981e185a26090e312fd1ae8ed56a9da3f93f7",
       "reviewBasis": [
-        "edge_a"
+        "edge_a",
+        "cylindricalFamilyFredholm"
       ],
       "sourceChecks": [
         {
@@ -35523,12 +35592,13 @@
       ]
     },
     "cylindrical-comparison--identify-triangular-complex": {
-      "nodeSha256": "21ddacd7ea274dd1b14352db034b226360e8b456831059aa2c095315d9e7fbc2",
+      "nodeSha256": "a5297307ea7c34838165b1a1cc6a0c902a991a003abf030c6c2872f19b09ff3a",
       "reviewBasis": [
         "edge_a",
         "evidence/paper-novel-formalization.json",
         "evidence/native-cylindrical-graph-end-counts.json",
-        "evidence/native-disc-graph-attachments-review.json"
+        "evidence/native-disc-graph-attachments-review.json",
+        "cylindricalFamilyFredholm"
       ],
       "sourceChecks": [
         {
@@ -39161,9 +39231,10 @@
       ]
     },
     "continuation-analysis--sections": {
-      "nodeSha256": "3471724f3e45978a3901610d5d99939c0c2c39acaaead55bd7fbaae60c6653cb",
+      "nodeSha256": "a555981adb93fb21e3d39a694ba780fe2e192d082d0aac37bc64e3f9ce6f7a50",
       "reviewBasis": [
-        "integration-overrides/60-continuation-referee.json"
+        "integration-overrides/60-continuation-referee.json",
+        "cylindricalFamilyFredholm"
       ],
       "sourceChecks": [
         {
@@ -39253,9 +39324,10 @@
       ]
     },
     "continuation-analysis--parameter-data": {
-      "nodeSha256": "dc2b8d6c8a1a88f4d6cd6acac0df33cc7786dd00e29c4346e8220419da54c771",
+      "nodeSha256": "83d2a70323234299dd574170c6a9f124854e4f8ddd748a8acf8eb92085086659",
       "reviewBasis": [
-        "integration-overrides/60-continuation-referee.json"
+        "integration-overrides/60-continuation-referee.json",
+        "cylindricalFamilyFredholm"
       ],
       "sourceChecks": [
         {
@@ -40942,6 +41014,35 @@
           "role": "statement"
         }
       ]
+    },
+    "cylindrical-test-curves--selected-comparison-endpoints": {
+      "nodeSha256": "eb321b8a687edc7f11cdd180cd8d5926b6a1bc850356e6a84f9d456e2b41ad8b",
+      "reviewBasis": [
+        "cylindricalFamilyFredholm"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/Interfaces.lean",
+          "declaration": "CylindricalContinuationFamily",
+          "line": 167,
+          "materialHypotheses": "Definition: an admissible family over ContinuationData.ofStripData of the baseline actualSharedData, both collars equal to actualSharedData.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/PerturbationCore.lean",
+          "declaration": "exists_admissibleContinuationFamily",
+          "line": 303,
+          "materialHypotheses": "Any base continuation datum exact on the two end strip data over the collars, an open target region inside a compact one and a smooth cutoff with that open support.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleFamily.lean",
+          "declaration": "exists_actualFamily",
+          "line": 195,
+          "materialHypotheses": "The retained shared data, a stage and a height.",
+          "role": "statement"
+        }
+      ]
     }
   },
   "sourceSha256": {
@@ -42194,7 +42295,14 @@
     "JainFirst/Pairwise/NativeSelectedStageMatchedProfiles.lean": "3543e0b337bab16eebf5fcadba8d526fccf425e00db0e8e69c2f8c0e3a3d22c2",
     "JainFirst/Pairwise/NativeSelectedStageProfileBudgetAudit.lean": "9a6bacf32f0365554a771e03802fde2cbbb305665728669895fd4f709f54fe36",
     "JainFirst/Pairwise/NativeSelectedStageProfileMatching.lean": "4db02a7a747bf2c5a25e60081c7d94f213d68024573a17ff7013ea62ebaed30f",
-    "JainFirst/Pairwise/NativeSelectedStageProfileNonempty.lean": "176a669b3aa26bc97322c8d431de6cd1a25f5bf98cfb7b5ff42849a73e216086"
+    "JainFirst/Pairwise/NativeSelectedStageProfileNonempty.lean": "176a669b3aa26bc97322c8d431de6cd1a25f5bf98cfb7b5ff42849a73e216086",
+    "JainFirst/Unconditional/CylindricalFredholm/Statements.lean": "a407aed26e5d0279a48d63612210a7849cec3888fe96e251fd8ec95e3c6c09de",
+    "JainFirst/Unconditional/CylindricalFredholm/FamilyStripFamilies.lean": "3de61e72dc7a9ce2eaad644f82380c6a382f4a0a20f178a4ba00356676935f59",
+    "JainFirst/Unconditional/CylindricalFredholm/FamilySections.lean": "d6f559c23768054134e311cbcff0635b418575243f1dc5be4a682706a432a668",
+    "JainFirst/Unconditional/CylindricalFredholm/Main.lean": "05b5437ac4458097053b3300237bf50c100354ca58b3e988a9d99332884c45e1",
+    "JainFirst/Unconditional/CylindricalFredholm/Audit.lean": "4810e1cf2a3597afda635a89a0bc7b8d4c5afe0a1f7fb0a1f205f2b6bad35fa4",
+    "JainFirst/Pairwise/CobordismFixedBoundaryFamilyUniformWeightFredholm.lean": "5514055c4b39012173f12b2c1b39b1ba1be724cd1766c778065bcffd857d172d",
+    "JainFirst/Pairwise/CobordismFixedBoundaryUniformWeightSlice.lean": "b687baf500497c21603378f63f4f7f72a495981ec8e1ffa66b9983025e7b3a7f"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -43475,5 +43583,32 @@
     "preservedIntegrationBase": "8921ce54d03eccd09d1df179a99d4738c7b77a18",
     "frozenGraphChanged": false,
     "paperChanged": false
+  },
+  "cylindricalFamilyFredholm": {
+    "date": "2026-12-04",
+    "request": "User goal, 5 Dec 2026: formalize anything else (to formalized state), update blueprint, commit and push; do not stop until all is formalized.",
+    "actions": [
+      "cylindrical-test-curves--all-strip-fredholm",
+      "continuation-analysis--sections",
+      "continuation-regularity",
+      "continuation-analysis--parameter-data",
+      "cylindrical-comparison--identify-triangular-complex",
+      "cylindrical-comparison--identify-end-complexes"
+    ],
+    "addedActions": [
+      "cylindrical-test-curves--selected-comparison-endpoints"
+    ],
+    "retiredActions": [],
+    "change": "cylindrical-test-curves--all-strip-fredholm is recorded as Formalized for the strips that its consumers use: every ordinary incoming and outgoing strip of every member of the admissible cylindrical family has its native Fredholm realization in one window chosen before the parameter and the strip, with a cap below which every weight lies in every window. The Fredholm property of the moving-boundary comparison strips of the continuation-data families and of the homotopy strips is continuation-analysis--fredholm and continuation-analysis--parameter-fredholm; those comparison families join the baseline actualSharedData, and joining the selected member is the new Open action cylindrical-test-curves--selected-comparison-endpoints. It becomes an input of continuation-analysis--sections, continuation-regularity, continuation-analysis--parameter-data, cylindrical-comparison--identify-triangular-complex, cylindrical-comparison--identify-end-complexes. The action takes cylindrical-test-curves--admissible-perturbations, cylindrical-test-curves--perturbation-end-readback and cylindrical-test-curves--whole-cylindrical-chords-finite as inputs and no longer takes strip-fredholm.",
+    "arrowsAdded": 9,
+    "statusCountsBefore": {
+      "proved": 456,
+      "open": 92,
+      "conditional": 10
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/cylfredholm/referee/REPORT.md, tracked copy blueprint/evidence/cylindrical-family-fredholm-referee.md). Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the five modules under JainFirst/Unconditional/CylindricalFredholm; enforced three-axiom guards in Audit.lean.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/cylindrical-family-fredholm-before.json"
   }
 }

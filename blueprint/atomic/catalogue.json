@@ -7397,14 +7397,15 @@
         "continuation-data",
         "continuation-analysis--native-local-zeros",
         "continuation-analysis--fredholm",
-        "continuation-analysis--universal-onto"
+        "continuation-analysis--universal-onto",
+        "cylindrical-test-curves--selected-comparison-endpoints"
       ],
       "files": [
         "JainFirst/Pairwise/HamiltonianImageContinuationLocalRegularity.lean",
         "JainFirst/Pairwise/HamiltonianImageContinuationUniversal.lean",
         "JainFirst/Pairwise/HamiltonianImageContinuationLocalCounts.lean"
       ],
-      "evidence": "This precise attachment remains unmet; interface or uncompiled source text is not proof.",
+      "evidence": "This precise attachment remains unmet; interface or uncompiled source text is not proof. Update, 5 Dec (statement referee of cylindrical-test-curves--all-strip-fredholm): the moving-boundary cylindrical comparison families of continuation-data item (3) join the baseline actualSharedData at both collars (CylindricalContinuationFamily, JainFirst/Unconditional/ContinuationData/Interfaces.lean), while the cylindrical counts, regularity and cross-block actions use the selected member of cylindrical-test-curves--all-strip-regularity. The new Open action cylindrical-test-curves--selected-comparison-endpoints (the comparison families with collars equal to the selected member) is added as an input; this action's status and statement are unchanged.",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -13995,13 +13996,15 @@
     },
     {
       "id": "cylindrical-test-curves--all-strip-fredholm",
-      "title": "Fredholmness for the required cylindrical strips",
-      "statement": "Every actual strip required by the selected cylindrical count and continuation/homotopy argument has the needed native Fredholm realization.",
-      "status": "open",
+      "title": "Uniform Fredholm windows for the ordinary strips of the admissible cylindrical family",
+      "statement": "For the selected height a (with its compact endpoint nondegeneracy and finite compact chord carriers), every stage s and every admissible cylindrical family F of cylindrical-test-curves--admissible-perturbations around the retained actualSharedData at (s, a), there is one analytic window (r, η), 0 < η ≤ r, chosen after F and before the Hilbert parameter b and the strip, such that every strip of every member F(b) in the complete outgoing carrier — and, at the proper stages (edge ∉ s), in the complete incoming carrier — has its native frame, tube and zero-weight reference section with Fredholm derivative and, at every weight 0 ≤ δ < η, a native weighted section with the same symbol, a Fredholm derivative of the reference index and, for nonstationary strips, the physical translation slice. For families fixed at all stages there is a cap β > 0 such that every δ ∈ (0, β) lies in all these windows.",
+      "status": "proved",
       "needs": [
         "cylindrical-test-curves--actual-brane-attachment",
         "cylindrical-test-curves--common-spectral-weight",
-        "strip-fredholm"
+        "cylindrical-test-curves--admissible-perturbations",
+        "cylindrical-test-curves--perturbation-end-readback",
+        "cylindrical-test-curves--whole-cylindrical-chords-finite"
       ],
       "files": [
         "JainFirst/Pairwise/MixedStageCobordismRelativeUniformSections.lean",
@@ -14011,13 +14014,24 @@
         "JainFirst/Pairwise/CylindricalGraphFredholmEnds.lean",
         "JainFirst/Pairwise/CylindricalGraphFredholmTangents.lean",
         "JainFirst/Pairwise/CylindricalGraphFredholmTransversality.lean",
-        "JainFirst/Pairwise/CylindricalGraphFredholmWeight.lean"
+        "JainFirst/Pairwise/CylindricalGraphFredholmWeight.lean",
+        "JainFirst/Unconditional/CylindricalFredholm/Statements.lean",
+        "JainFirst/Unconditional/CylindricalFredholm/FamilyStripFamilies.lean",
+        "JainFirst/Unconditional/CylindricalFredholm/FamilySections.lean",
+        "JainFirst/Unconditional/CylindricalFredholm/Main.lean",
+        "JainFirst/Unconditional/CylindricalFredholm/Audit.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleFamily.lean",
+        "JainFirst/Pairwise/CobordismFixedBoundaryFamilyUniformWeightFredholm.lean",
+        "JainFirst/Pairwise/CobordismFixedBoundaryUniformWeightSlice.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean",
+        "JainFirst/Pairwise/NativeCylindricalGraphSelectedHeight.lean"
       ],
-      "evidence": "Supporting construction now derives the actual lower/upper tangent complements at all three literal trace crossings from the retained compact endpoint transversality, including the original trace atlas at poles. Every strip in the full ordinary incoming and outgoing carriers of the retained actualSharedData receives a genuine native nonlinear section, same-tube reference Fredholm derivative and small-weight family, with analytic windows chosen before the strip. A joint first selector can choose one weight for all those ordinary count windows and the unchanged compact spectral realizations. This does not transport an arbitrary previously retained compact-only weight or instantiate a general admissible perturbation family. The paper comparison/homotopy problems have moving boundaries and an s-dependent straightened equation; their actual section/linearization conjugation and joint original-weight coverage remain unconstructed. This full action therefore remains Open. See evidence/paper-analytic-attachments.json.",
+      "evidence": "Supporting construction now derives the actual lower/upper tangent complements at all three literal trace crossings from the retained compact endpoint transversality, including the original trace atlas at poles. Every strip in the full ordinary incoming and outgoing carriers of the retained actualSharedData receives a genuine native nonlinear section, same-tube reference Fredholm derivative and small-weight family, with analytic windows chosen before the strip. A joint first selector can choose one weight for all those ordinary count windows and the unchanged compact spectral realizations. This does not transport an arbitrary previously retained compact-only weight or instantiate a general admissible perturbation family. The paper comparison/homotopy problems have moving boundaries and an s-dependent straightened equation; their actual section/linearization conjugation and joint original-weight coverage remain unconstructed. This full action therefore remains Open. See evidence/paper-analytic-attachments.json. Update, 5 Dec: familyOrdinarySections and familyCountCap (JainFirst/Unconditional/CylindricalFredholm/Main.lean) prove the statement with no hypothesis beyond the retained height data. The analytic input is exists_cobordismFixedBoundary_family_uniform_actualWeightedFredholm applied to F.data with frozen set the closure of the free region; the zero-weight reference and the index and slice certificates are restored in exists_mixedStageCobordismRelativeFamilyUniformStripFamilies (FamilyStripFamilies.lean). Chord cover and protection: Family.chordEquiv, ActualFamily.outgoing/incoming_chord_protected; carrier finiteness: selectedHeight_outgoing/incoming_finite. At parameter zero a family window gives the baseline ordinaryCountWindow (familyCountWindow_zero); on the retained height and actual families the windows exist (exists_retained_family_windows). familyJointCountSpectralWeight shows compatibility of the cap with the compact spectral realizations; it is not the retained weight. Strict local builds with receipts, an enforced three-axiom audit and an independent statement referee with its own compiled check: blueprint/evidence/cylindrical-family-fredholm-referee.md.",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
-      "paperLabel": "§3.1"
+      "paperLabel": "§3.1",
+      "assumptions": "The families F(s) are fixed for all stages before any weight; the window depends only on F, s and the profile, for every test window W (in particular bufferedWindow W). The strips are the ordinary strips of the members F(b): fixed lower boundary on the test-curve graph times P′, fixed upper boundary V, zero Hamiltonian, full carriers including cross-incoming and end-fibre strips; they are the strips used by cylindrical-test-curves--all-strip-regularity, the three cross-block actions and the autonomous cylindrical end pieces of continuation-analysis--endpoint-compactness, which use one selection fixed from this window. This action does not select the weight: the single retained weight of the cylindrical datum is chosen once, after the families, below the minimum of this cap, the compact spectral cap of cylindrical-test-curves--common-spectral-weight and the cap of continuation-analysis--common-weight. Not part of this action: the Fredholm property of the moving-boundary strips of the cylindrical comparison families of continuation-data (item 3), which is continuation-analysis--fredholm, and of the homotopy strips of continuation-analysis--parameter-data, which is continuation-analysis--parameter-fredholm. Those comparison families are built over the baseline actualSharedData = F(0); joining the selected member is cylindrical-test-curves--selected-comparison-endpoints."
     },
     {
       "id": "cylindrical-test-curves--all-strip-regularity",
@@ -14039,6 +14053,28 @@
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1"
+    },
+    {
+      "id": "cylindrical-test-curves--selected-comparison-endpoints",
+      "title": "Join the selected cylindrical datum by the comparison families",
+      "statement": "For the selected regular member A* = F(b*) of the admissible cylindrical family, construct at every stage and in both directions an admissible moving-boundary continuation family with exact negative and positive collars equal to A*, whose lower boundary moves between the two test-curve graphs with joint C^∞ moving profile matching cylindricalTestComplexShear, unchanged planar split and lower/end-fibre complex structures, uniform confinement to the window (W.C + 3) (W.H + 1), a nonempty free-region visit, linear curvature bounds and dense localized Hamiltonian directions.",
+      "status": "open",
+      "needs": [
+        "continuation-data",
+        "cylindrical-test-curves--all-strip-regularity"
+      ],
+      "files": [
+        "JainFirst/Unconditional/ContinuationData/Interfaces.lean",
+        "JainFirst/Unconditional/ContinuationData/PerturbationCore.lean",
+        "JainFirst/Unconditional/ContinuationData/CylindricalMoving.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleFamily.lean"
+      ],
+      "evidence": "Not constructed. continuation-data item (3) constructs these families over the baseline only: CylindricalContinuationFamily.family is an AdmissibleContinuationFamily over ContinuationData.ofStripData of actualSharedData with both collars equal to actualSharedData (JainFirst/Unconditional/ContinuationData/Interfaces.lean; construction in CylindricalMoving.lean). The generic construction exists_admissibleContinuationFamily (PerturbationCore.lean) applies over any base with exact ends. The members of the admissible family are F.data b with F.data 0 = actualSharedData (NativeCylindricalAdmissibleFamily.lean). Recorded by the statement referee of cylindrical-test-curves--all-strip-fredholm: blueprint/evidence/cylindrical-family-fredholm-referee.md.",
+      "legacyId": "cylindrical-test-curves",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "assumptions": "Same height, window, families F(s), retained weight and selected b* as cylindrical-test-curves--all-strip-regularity and the cross-block actions; never substitute the baseline actualSharedData = F(0) for A* unless b* = 0. continuation-data item (3) constructs these families only over the baseline (ContinuationData/Interfaces.lean, CylindricalContinuationFamily); its generic construction exists_admissibleContinuationFamily applies over any base. The chord end operators of A* equal the baseline ones (chord paths avoid the closure of the free region), so the continuation weight cap may be computed before b*; that identification must be proved where it is used."
     },
     {
       "id": "cylindrical-test-curves--whole-cylindrical-chords-finite",
@@ -15786,12 +15822,13 @@
         "transverse-test-image--independent-weighted-map",
         "continuation-homotopies",
         "end-blocks",
-        "cross-block-equation"
+        "cross-block-equation",
+        "cylindrical-test-curves--selected-comparison-endpoints"
       ],
       "files": [
         "JainFirst/Pairwise/EdgeReplacement.lean"
       ],
-      "evidence": "The identification is a remaining geometric obligation, distinct from same-Hamiltonian coefficient conjugacy.",
+      "evidence": "The identification is a remaining geometric obligation, distinct from same-Hamiltonian coefficient conjugacy. Update, 5 Dec (statement referee of cylindrical-test-curves--all-strip-fredholm): the moving-boundary cylindrical comparison families of continuation-data item (3) join the baseline actualSharedData at both collars (CylindricalContinuationFamily, JainFirst/Unconditional/ContinuationData/Interfaces.lean), while the cylindrical counts, regularity and cross-block actions use the selected member of cylindrical-test-curves--all-strip-regularity. The new Open action cylindrical-test-curves--selected-comparison-endpoints (the comparison families with collars equal to the selected member) is added as an input; this action's status and statement are unchanged.",
       "legacyId": "cylindrical-comparison",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -15806,7 +15843,8 @@
         "transverse-test-image--independent-weighted-map",
         "continuation-homotopies",
         "end-blocks",
-        "cross-block-equation"
+        "cross-block-equation",
+        "cylindrical-test-curves--selected-comparison-endpoints"
       ],
       "files": [
         "JainFirst/Pairwise/EdgeReplacement.lean",
@@ -15819,7 +15857,7 @@
         "JainFirst/Pairwise/NativeCylindricalGraphEndCounts.lean",
         "JainFirst/Pairwise/NativeCylindricalGraphEndCountsAudit.lean"
       ],
-      "evidence": "The original incoming forbidden-direction carrier and weighted entry vanish for the constructed actualSharedData. Its whole incoming chord set is the exact disjoint union of both full-dart end carriers. The actual diagonal strip/quotient/isolated identifications now preserve full original signed classes and identify complete finite diagonal counts under restriction of one common ambient evaluation. The existing native-versus-paper matrix convention still uses the explicit transpose. Identifying the required selected regular continuation maps and their complete triangular complexes remains open, as do the continuation/homotopy and full analytic-brane attachments. See evidence/cylindrical-diagonal-geometry.json, evidence/native-cylindrical-graph-finite.json and evidence/native-cylindrical-graph-end-counts.json.",
+      "evidence": "The original incoming forbidden-direction carrier and weighted entry vanish for the constructed actualSharedData. Its whole incoming chord set is the exact disjoint union of both full-dart end carriers. The actual diagonal strip/quotient/isolated identifications now preserve full original signed classes and identify complete finite diagonal counts under restriction of one common ambient evaluation. The existing native-versus-paper matrix convention still uses the explicit transpose. Identifying the required selected regular continuation maps and their complete triangular complexes remains open, as do the continuation/homotopy and full analytic-brane attachments. See evidence/cylindrical-diagonal-geometry.json, evidence/native-cylindrical-graph-finite.json and evidence/native-cylindrical-graph-end-counts.json. Update, 5 Dec (statement referee of cylindrical-test-curves--all-strip-fredholm): the moving-boundary cylindrical comparison families of continuation-data item (3) join the baseline actualSharedData at both collars (CylindricalContinuationFamily, JainFirst/Unconditional/ContinuationData/Interfaces.lean), while the cylindrical counts, regularity and cross-block actions use the selected member of cylindrical-test-curves--all-strip-regularity. The new Open action cylindrical-test-curves--selected-comparison-endpoints (the comparison families with collars equal to the selected member) is added as an input; this action's status and statement are unchanged.",
       "legacyId": "cylindrical-comparison",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -20689,7 +20727,8 @@
       "needs": [
         "continuation-data",
         "continuation-analysis--common-weight",
-        "continuation-analysis--end-jets"
+        "continuation-analysis--end-jets",
+        "cylindrical-test-curves--selected-comparison-endpoints"
       ],
       "files": [
         "JainFirst/Pairwise/HamiltonianImageContinuationWeightedSection.lean",
@@ -20697,7 +20736,7 @@
         "JainFirst/Pairwise/HamiltonianImageContinuationTrineParameterSection.lean"
       ],
       "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Construct the physical tubes/frames and exact coefficient identities for all required actual branes and tracks, retaining the native endpoint paths and tangent planes. The section includes the admissible perturbation parameters and its derivative is the literal derivative of that same residual, not an ordinary zero-H or trine model.",
-      "evidence": "Open full-product realization. WeightedSection:58 proves a smooth-core residual identity for a supplied tube/background and exact coefficients. TrineNativeSection:118 and TrineParameterSection:179 construct only the fixed trine/equator application with exact collars and a supplied geometric first-jet bound.",
+      "evidence": "Open full-product realization. WeightedSection:58 proves a smooth-core residual identity for a supplied tube/background and exact coefficients. TrineNativeSection:118 and TrineParameterSection:179 construct only the fixed trine/equator application with exact collars and a supplied geometric first-jet bound. Update, 5 Dec (statement referee of cylindrical-test-curves--all-strip-fredholm): the moving-boundary cylindrical comparison families of continuation-data item (3) join the baseline actualSharedData at both collars (CylindricalContinuationFamily, JainFirst/Unconditional/ContinuationData/Interfaces.lean), while the cylindrical counts, regularity and cross-block actions use the selected member of cylindrical-test-curves--all-strip-regularity. The new Open action cylindrical-test-curves--selected-comparison-endpoints (the comparison families with collars equal to the selected member) is added as an input; this action's status and statement are unchanged.",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -20821,14 +20860,15 @@
       "status": "open",
       "needs": [
         "continuation-data",
-        "continuation-regularity"
+        "continuation-regularity",
+        "cylindrical-test-curves--selected-comparison-endpoints"
       ],
       "files": [
         "JainFirst/Pairwise/HamiltonianImageContinuationRoundTrip.lean",
         "JainFirst/Pairwise/HamiltonianImageContinuationData.lean"
       ],
       "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Let H_tau,c denote this retained candidate family, where tau is the geometric homotopy/neck parameter and c is the permitted relative perturbation parameter. The regularity action chooses one c* and thereafter H_tau means H_tau,c*. Include every required neck length. Its finite boundary data are exactly the already selected K and the required literal identity data; its infinite-neck composition limits are the matched buildings of those same selected K maps, not a finite continuation datum equated to an algebraic composition operator. Every candidate is relative to these faces and retains the same full endpoints, tracks and admissible family K_b; later selection of c* must not reselect the K map faces.",
-      "evidence": "Open actual relative family construction. The explicit round-trip interpolation is a baseline; it does not supply regular compatible homotopy faces or full-product moving-boundary attachment.",
+      "evidence": "Open actual relative family construction. The explicit round-trip interpolation is a baseline; it does not supply regular compatible homotopy faces or full-product moving-boundary attachment. Update, 5 Dec (statement referee of cylindrical-test-curves--all-strip-fredholm): the moving-boundary cylindrical comparison families of continuation-data item (3) join the baseline actualSharedData at both collars (CylindricalContinuationFamily, JainFirst/Unconditional/ContinuationData/Interfaces.lean), while the cylindrical counts, regularity and cross-block actions use the selected member of cylindrical-test-curves--all-strip-regularity. The new Open action cylindrical-test-curves--selected-comparison-endpoints (the comparison families with collars equal to the selected member) is added as an input; this action's status and statement are unchanged.",
       "legacyId": "continuation-homotopies",
       "group": "Replacing one edge",
       "paper": "s31",

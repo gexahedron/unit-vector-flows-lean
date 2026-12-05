@@ -114,7 +114,8 @@
     "atomic/history/continuation-data-before.json": "fa8c11715e89275d08ef759faf4be0380ebf1c0f24fb906007c09ec8c8a840d5",
     "atomic/history/stage-uniform-right-inverse-before.json": "095057e60dbb48f576a78370efb562fe07674721b97b47686d7832b9913f4f72",
     "atomic/history/stage-pair-correction-before.json": "0762e5d63838779313b73ca2d779f6b88d6fd18e7c5b3c9d59cab8b51664cec8",
-    "atomic/history/stationary-index-zero-before.json": "e1f7bc44e5a6c5b891d7f47409e5419101c1284d370c0907b178a1e81cea2135"
+    "atomic/history/stationary-index-zero-before.json": "e1f7bc44e5a6c5b891d7f47409e5419101c1284d370c0907b178a1e81cea2135",
+    "atomic/history/cylindrical-family-fredholm-before.json": "3394ba59beb7a7875143f3ddc27be4cf1879ae35f43d9bca34e6bb820c9fd574"
   },
   "policy": "One self-contained mathematical action per active node; retain only the chosen full-proof prerequisite closure. Preserve all old records, source references and formalizations outside the active diagram.",
   "counts": {
@@ -2537,6 +2538,52 @@
     "refereeCopy": {
       "path": "blueprint/evidence/stationary-index-zero-referee.md",
       "sha256": "3ff85ff99ed78abe7dcd5138ffd6309b34eb845da39c4caeb175ef56932ad9e1"
+    }
+  },
+  "cylindricalFamilyFredholm": {
+    "actions": [
+      "cylindrical-test-curves--all-strip-fredholm",
+      "continuation-analysis--sections",
+      "continuation-regularity",
+      "continuation-analysis--parameter-data",
+      "cylindrical-comparison--identify-triangular-complex",
+      "cylindrical-comparison--identify-end-complexes"
+    ],
+    "addedActions": [
+      "cylindrical-test-curves--selected-comparison-endpoints"
+    ],
+    "statusChanges": {
+      "cylindrical-test-curves--selected-comparison-endpoints": "new -> open",
+      "cylindrical-test-curves--all-strip-fredholm": "open -> proved"
+    },
+    "statusUnchanged": {
+      "continuation-analysis--sections": "open",
+      "continuation-regularity": "open",
+      "continuation-analysis--parameter-data": "open",
+      "cylindrical-comparison--identify-triangular-complex": "open",
+      "cylindrical-comparison--identify-end-complexes": "open"
+    },
+    "retiredActions": [],
+    "previousRecords": "atomic/history/cylindrical-family-fredholm-before.json",
+    "theorems": [
+      "JainFirst.Unconditional.CylindricalFredholm.familyOrdinarySections",
+      "JainFirst.Unconditional.CylindricalFredholm.familyCountCap",
+      "JainFirst.Unconditional.CylindricalFredholm.familyJointCountSpectralWeight",
+      "JainFirst.Unconditional.CylindricalFredholm.familyJointCountSpectralSelection",
+      "JainFirst.Unconditional.CylindricalFredholm.exists_retained_family_windows"
+    ],
+    "sourceSha256": {
+      "JainFirst/Unconditional/CylindricalFredholm/Audit.lean": "4810e1cf2a3597afda635a89a0bc7b8d4c5afe0a1f7fb0a1f205f2b6bad35fa4",
+      "JainFirst/Unconditional/CylindricalFredholm/FamilySections.lean": "d6f559c23768054134e311cbcff0635b418575243f1dc5be4a682706a432a668",
+      "JainFirst/Unconditional/CylindricalFredholm/FamilyStripFamilies.lean": "3de61e72dc7a9ce2eaad644f82380c6a382f4a0a20f178a4ba00356676935f59",
+      "JainFirst/Unconditional/CylindricalFredholm/Main.lean": "05b5437ac4458097053b3300237bf50c100354ca58b3e988a9d99332884c45e1",
+      "JainFirst/Unconditional/CylindricalFredholm/Statements.lean": "a407aed26e5d0279a48d63612210a7849cec3888fe96e251fd8ec95e3c6c09de"
+    },
+    "request": "User goal, 5 Dec 2026: formalize anything else (to formalized state), update blueprint, commit and push; do not stop until all is formalized.",
+    "scope": "cylindrical-test-curves--all-strip-fredholm is recorded as Formalized for the strips that its consumers use: every ordinary incoming and outgoing strip of every member of the admissible cylindrical family has its native Fredholm realization in one window chosen before the parameter and the strip, with a cap below which every weight lies in every window. The Fredholm property of the moving-boundary comparison strips of the continuation-data families and of the homotopy strips is continuation-analysis--fredholm and continuation-analysis--parameter-fredholm; those comparison families join the baseline actualSharedData, and joining the selected member is the new Open action cylindrical-test-curves--selected-comparison-endpoints. It becomes an input of continuation-analysis--sections, continuation-regularity, continuation-analysis--parameter-data, cylindrical-comparison--identify-triangular-complex, cylindrical-comparison--identify-end-complexes. The action takes cylindrical-test-curves--admissible-perturbations, cylindrical-test-curves--perturbation-end-readback and cylindrical-test-curves--whole-cylindrical-chords-finite as inputs and no longer takes strip-fredholm.",
+    "refereeCopy": {
+      "path": "blueprint/evidence/cylindrical-family-fredholm-referee.md",
+      "sha256": "eb9b3d081dcd54f6a964b43ea5b7e393fc7d8d761ece101492e2b47ea1e1ff2d"
     }
   }
 }
