@@ -5,6 +5,7 @@ public import JainFirst.Floer.RoundDiscHamiltonianTransportDiscReadout
 public import JainFirst.Floer.RoundDiscHamiltonianTransportStateAtBase
 public import JainFirst.Floer.RoundDiscHamiltonianTransportChart
 public import JainFirst.Floer.RoundDiscEndpointChart
+import all JainFirst.Floer.RoundDiscEndpointChart
 import all JainFirst.Floer.RoundDiscHamiltonianTransportDiscReadout
 import all JainFirst.Floer.RoundDiscHamiltonianTransportBrane
 import all JainFirst.Floer.RoundDiscHamiltonianTransportMarked

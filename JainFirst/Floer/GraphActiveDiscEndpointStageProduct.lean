@@ -3,7 +3,8 @@ module
 public import JainFirst.Floer.GraphDiscEndpointProductGeometry
 public import JainFirst.Floer.GraphHemisphereDiscEndpointGeometry
 public import JainFirst.Floer.GraphConstantDiscEndpointEquator
-public import JainFirst.Floer.GraphStageDiscIntrinsicEvaluationProduct
+public import JainFirst.Floer.GraphDiscPhysicalOrbitProductSection
+public import JainFirst.Floer.GraphStageDiscActiveMarkedConstant
 import all JainFirst.Floer.GraphDiscPhysicalOrbitProductSection
 import all JainFirst.Floer.GraphStageDiscActiveMarkedConstant
 import all JainFirst.Floer.GraphActiveDiscPhysicalOrbit

@@ -3,6 +3,7 @@ module
 public import JainFirst.Floer.GraphDiscEndpointTangent
 public import JainFirst.Floer.GraphDiscRegroupSectionGeometry
 public import JainFirst.Floer.RoundTrineDiscEndpointAcceptance
+public import JainFirst.NativeInterface.V2.Application
 import all JainFirst.Floer.GraphDiscEndpointBranes
 import all JainFirst.Floer.GraphDiscEndpointTangent
 import all JainFirst.Floer.GraphDiscRegroupSectionGeometry
@@ -55,6 +56,7 @@ theorem graphVertexDiscEndpointBrane_tangentAt (y : V → TrineProduct)
     (v : TangentSpace Iₛ ((Ψ).symm y)) :
     (graphBranes G φ Floer.V2.Label.vertex).TangentAt ((Ψ).symm y) v ↔
       (Bπ).TangentAt y ((R) v) := by
+  let : ChartedSpace (Bπ).chartSpace (V → TrineLevel) := (Bπ).charts
   have hB : MDifferentiable (Bπ).model Iπ (Bπ).embedding := by
     apply mdifferentiable_pi_iff.2
     intro j
@@ -78,8 +80,7 @@ theorem graphVertexDiscEndpointBrane_tangentAt (y : V → TrineProduct)
     rw [hD] at hb
     change (R).symm (mfderiv (Bπ).model Iπ (Bπ).embedding a b) = v at hb
     refine ⟨a, ha', (R) v, ⟨b, ?_⟩, rfl⟩
-    have h := congrArg (R) hb
-    simpa only [(R).apply_symm_apply] using h
+    exact (R).symm_apply_eq.mp hb
   · rintro ⟨a, ha, w, hw, hwv⟩
     change w = (R) v at hwv
     obtain ⟨b, hb⟩ := hw
@@ -87,6 +88,6 @@ theorem graphVertexDiscEndpointBrane_tangentAt (y : V → TrineProduct)
     change mfderiv (Bπ).model Iₛ (vertexBraneParam G φ) a b = v
     rw [hD]
     change (R).symm (mfderiv (Bπ).model Iπ (Bπ).embedding a b) = v
-    rw [hb, hwv, (R).symm_apply_apply]
+    exact (congrArg (R).symm (hb.trans hwv)).trans ((R).symm_apply_apply v)
 
 end JainFirst.NativeInterface.V2

@@ -50,6 +50,8 @@ theorem exists_graphConstantTrineDiscEndpointSection (hq : 2 < q) (p : TrineLeve
         d.U d.map d.linearization) ∧
       GraphDiscEndpointGeometry roundTrineEndpointBrane
         d.toGraphDiscRegularSection.toGraphDiscSection := by
+  let : roundTrineEndpointBrane.model.Boundaryless :=
+    inferInstanceAs ((𝓘(ℝ, Fin 3 → ℝ)).Boundaryless)
   obtain ⟨d, ⟨c⟩, ⟨eval⟩⟩ := exists_graphConstantTrineDiscIntrinsicSection hq p
   have hB : IsSmoothEmbedding roundTrineEndpointBrane.model triangleModel ∞
       roundTrineEndpointBrane.embedding := isLagrangianEmbedding_trineLevel.isSmoothEmbedding
@@ -71,6 +73,8 @@ theorem exists_graphConstantAntidiagonalDiscEndpointSection (hq : 2 < q) (p : Un
         d.U d.map d.linearization) ∧
       GraphDiscEndpointGeometry graphConstantDiscEndpointAntidiagonalBrane
         d.toGraphDiscRegularSection.toGraphDiscSection := by
+  let : graphConstantDiscEndpointAntidiagonalBrane.model.Boundaryless :=
+    inferInstanceAs ((𝓡 2).Boundaryless)
   obtain ⟨d, ⟨c⟩, ⟨eval⟩⟩ := exists_graphConstantAntidiagonalDiscIntrinsicSection hq p
   obtain ⟨U', hU', h0', hsub, hgeom⟩ := c.exists_endpointGeometry_restriction
     (graphConstantDiscIntrinsicScalarEquiv.prodCongr graphConstantDiscIntrinsicScalarEquiv)

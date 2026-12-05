@@ -3,6 +3,7 @@ module
 public import JainFirst.Floer.RoundTorusMovingHemisphereDiscActiveInversionSphere
 public import JainFirst.Floer.RoundDiscProductEquatorCircleTangent
 public import JainFirst.Floer.RoundDiscHamiltonianTransportBrane
+public import JainFirst.Floer.RoundDiscHamiltonianTransportTube
 public import JainFirst.Floer.V4.PairExistence.SphereRawTransport
 import all JainFirst.EquatorAreaSymmetry
 import all JainFirst.Floer.RoundDiscHamiltonianTransportBrane

@@ -82,7 +82,7 @@ The reviewed R45 §5 lemma treats products of triangle Lagrangians, equators and
 
 The proof uses the already formalized explicit factor operators and their kernels, then retains all physical and intrinsic data through products and transports. It provides an explicit analytic route to the required geometric result. It does not claim a general theorem for every homogeneous Lagrangian or declare a new global manifold structure on all of `DiscModuli`.
 
-Independent review has found no discrepancy in this scope that requires a mathematical change to the manuscript. The R45 TeX source remains unchanged. This contribution does not by itself complete the unconditional Jain theorem: native recovery, the remaining gluing and collar constructions, compactification and finite-count conclusions retain their own obligations and parallel work lanes.
+Independent review has found no discrepancy in this scope that requires a mathematical change to the manuscript. The R45 TeX source remains unchanged. This contribution does not by itself complete the unconditional Jain theorem: the remaining gluing and collar constructions, compactification and finite-count conclusions retain their own obligations and parallel work lanes. The latest upstream contributions on proper-stage zero recovery and energy finiteness are preserved.
 
 ## Verification and integration
 

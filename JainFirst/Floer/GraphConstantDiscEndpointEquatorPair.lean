@@ -45,6 +45,7 @@ local notation "B₂" => graphDiscEndpointProductBrane B₁ B₁
 equator-pair support of the inactive graph edge. -/
 theorem graphConstantDiscEndpointEquatorPairBrane_support : (B₂).support = S₂ := by
   rw [graphDiscEndpointProductBrane_support, roundDiscEquatorEndpointBrane_support]
+  rfl
 
 /-- The canonical marked equator pair has all three physical clauses
 on the very same product tube used by its original support chart. -/

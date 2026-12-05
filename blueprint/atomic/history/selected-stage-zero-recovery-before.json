@@ -1,0 +1,926 @@
+{
+  "actionId": "mixed-regularity--arbitrary-zero-recovery",
+  "before": {
+    "id": "mixed-regularity--arbitrary-zero-recovery",
+    "title": "Recover arbitrary proper-stage zeros",
+    "statement": "Every relevant original completed proper-stage zero has a smooth physical representative equal to its literal map.",
+    "status": "open",
+    "needs": [
+      "strip-zero-recovery",
+      "mixed-regularity--selected-physical-section"
+    ],
+    "files": [
+      "JainFirst/NativeInterface/V2/Strips.lean",
+      "JainFirst/Pairwise/GraphEndpoint.lean"
+    ],
+    "evidence": "Generic20 and actual-ambient completed-zero drafts are uncompiled; actual-represented inverse APIs do not remove this gap. Update, 4 Dec: the retained section is now the definition selectedSection (JainFirst/Unconditional/SelectedSection/Main.lean) with its frame, tube, planes, chart and linearization. Use exactly that object and its fields; a witness re-extracted from MixedStageCompatibleCoreFredholmAt, MixedStageCompatibleCoreSpatialSectionOn or MixedStageCompatibleCoreTranslationSliceAt is not known to be it. chart_centre (SelectedSection/ConsumerFit.lean) gives the centre in the core with map u and section value 0; that value is structural, and the equation of u enters through the residual identity on the core.",
+    "legacyId": "mixed-regularity",
+    "group": "Ordinary strips and minimal discs",
+    "paper": "s3",
+    "paperLabel": "§3",
+    "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip. Retain Cᵤ and exactly its frame Fᵤ, tube Tᵤ and moving trace planes from selected-physical-section.",
+    "witnesses": {
+      "family": "ordinary-stage-data",
+      "weight": "mixed-regularity--selected-weight",
+      "section": "mixed-regularity--selected-physical-section"
+    }
+  },
+  "beforeAuditContract": {
+    "nodeSha256": "3db63678bf96b592e17b31608cf2c1c6945541c03ab17d0012087dfe9d89e837",
+    "reviewBasis": [
+      "ordinary_a",
+      "selectedPhysicalSection"
+    ],
+    "sourceChecks": [
+      {
+        "path": "JainFirst/NativeInterface/V2/Strips.lean",
+        "declaration": "StripSectionChart.SectionRealized",
+        "line": 77,
+        "materialHypotheses": "Residual identity holds on smooth dense core; does not make every arbitrary regional completed zero smooth. Same-P arbitrary-zero recovery is therefore correctly Open.",
+        "role": "contract; weak-zero recovery Open"
+      }
+    ]
+  },
+  "retiredRecords": [
+    {
+      "id": "strip-zero-recovery",
+      "title": "Identify trine zeros with native strips",
+      "statement": "On the original regional trine domain completed-section vanishing is equivalent to representation by a native finite-energy strip.",
+      "status": "proved",
+      "needs": [
+        "strip-zero-recovery--native-strip",
+        "strip-zero-recovery--native-implies-zero"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineSpatialNativeZeroCriterion.lean"
+      ],
+      "assumptions": "Exact trine datum D and full input/output chords; original S.compactTube = trineSpatialCompactTube u.map T, S.map 0 = u.map; original trace planes; bounded background equal to actual physical jets on closedStrip; open product coefficient domain, smooth actual G/F and background membership. Certified tails of the same T; positive reference decay rate and ExponentialChordAsymptotics for u; both full chords constant; original positive delta. These are reference hypotheses, never energy of an unknown zero.",
+      "evidence": "trineSpatialSection_zero_iff_native_strip.",
+      "legacyId": "strip-zero-recovery",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    },
+    {
+      "id": "strip-zero-recovery--native-implies-zero",
+      "title": "Prove represented native maps solve the section",
+      "statement": "Any represented native strip in the same regional trine tube makes the original completed section vanish.",
+      "status": "proved",
+      "needs": [
+        "spatial-sections"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineSpatialNativeZeroCriterion.lean"
+      ],
+      "assumptions": "No section-zero premise is imposed on the represented native strip.",
+      "evidence": "trineSpatialSection_zero_of_native_map.",
+      "legacyId": "strip-zero-recovery",
+      "group": "Weighted strip analysis",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations"
+    }
+  ],
+  "retiredMathReferences": {
+    "strip-zero-recovery": {
+      "context": "Analytic foundations · Strip zero recovery",
+      "references": [
+        "oh-fredholm",
+        "seidel-fredholm",
+        "r-forward-isolation"
+      ]
+    },
+    "strip-zero-recovery--native-implies-zero": {
+      "context": "Analytic foundations · Strip zero recovery",
+      "references": [
+        "oh-fredholm",
+        "seidel-fredholm",
+        "r-forward-isolation"
+      ]
+    }
+  },
+  "retiredAuditContracts": {
+    "strip-zero-recovery": {
+      "nodeSha256": "148da4b488bd9ec91fd8f8837627706527a502cc860054f5e0fda555d1a3338a",
+      "reviewBasis": [
+        "foundations"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/TrineSpatialNativeZeroCriterion.lean",
+          "actualDeclaration": "trineSpatialSection_zero_iff_native_strip",
+          "line": 90,
+          "materialHypotheses": "Exact trine datum D and full input/output chords; original S.compactTube = trineSpatialCompactTube u.map T, S.map 0 = u.map; original trace planes; bounded background equal to actual physical jets on closedStrip; open product coefficient domain, smooth actual G/F and background membership. Certified tails of the same T; positive reference decay rate and ExponentialChordAsymptotics for u; both full chords constant; original positive delta. These are reference hypotheses, never energy of an unknown zero. Regional b.",
+          "conclusion": "Section vanishes iff there exists a unique same-ended native strip with map S.map b."
+        }
+      ]
+    },
+    "strip-zero-recovery--native-implies-zero": {
+      "nodeSha256": "c752d0ef73d2ada06918d5fb9ae0725559ec0f0e0669ab18bd31db34052c832d",
+      "reviewBasis": [
+        "foundations"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/TrineSpatialNativeZeroCriterion.lean",
+          "actualDeclaration": "trineSpatialSection_zero_of_native_map",
+          "line": 53,
+          "materialHypotheses": "Exact trine datum D and full input/output chords; original S.compactTube = trineSpatialCompactTube u.map T, S.map 0 = u.map; original trace planes; bounded background equal to actual physical jets on closedStrip; open product coefficient domain, smooth actual G/F and background membership. Nonnegative delta, regional b, native w with w.map=S.map b.",
+          "conclusion": "b belongs to smooth core and original completed section vanishes."
+        }
+      ]
+    }
+  },
+  "beforeDecisions": {
+    "strip-zero-recovery": {
+      "action": "keep",
+      "reason": "Complete source audit: this precise action is required by mixed-regularity--arbitrary-zero-recovery. Its hypotheses, source scope and same-witness input contract are reviewed in evidence/complete-source-audit.json."
+    },
+    "mixed-regularity--arbitrary-zero-recovery": {
+      "action": "keep",
+      "reason": "Complete source audit: this precise action is required by mixed-regularity--native-quotient-coverage, mixed-regularity--recovered-zero-energy, mixed-regularity--smooth-completed-translation. Its hypotheses, source scope and same-witness input contract are reviewed in evidence/complete-source-audit.json."
+    },
+    "strip-zero-recovery--native-implies-zero": {
+      "action": "keep",
+      "reason": "Required by the precise action(s): strip-zero-recovery"
+    }
+  },
+  "beforeLegacyCoverage": {
+    "originalSha256": "32b4556b0a2aa2350fd89d3829f90f11f80b17d472cc00631a261ca9c2996b8d",
+    "primaryId": "strip-zero-recovery",
+    "items": [
+      {
+        "item": "done[0]",
+        "atoms": [
+          "strip-zero-recovery--interior-smoothness",
+          "strip-zero-recovery--boundary-smoothness",
+          "strip-zero-recovery--physical-equation",
+          "strip-zero-recovery--finite-energy",
+          "strip-zero-recovery--continuous-representation",
+          "strip-zero-recovery--injective-representation"
+        ],
+        "disposition": "active",
+        "reason": "Independent conclusions are represented by separate atoms."
+      },
+      {
+        "item": "done[1]",
+        "atoms": [
+          "strip-zero-recovery--native-implies-zero",
+          "strip-zero-recovery",
+          "strip-zero-recovery--unique-strip"
+        ],
+        "disposition": "active",
+        "reason": "Independent conclusions are represented by separate atoms."
+      },
+      {
+        "item": "summary",
+        "atoms": [
+          "strip-zero-recovery",
+          "strip-zero-recovery--interior-smoothness",
+          "strip-zero-recovery--boundary-smoothness",
+          "strip-zero-recovery--physical-equation",
+          "strip-zero-recovery--finite-energy",
+          "strip-zero-recovery--native-strip",
+          "strip-zero-recovery--native-implies-zero",
+          "strip-zero-recovery--unique-strip",
+          "strip-zero-recovery--continuous-representation",
+          "strip-zero-recovery--injective-representation"
+        ],
+        "disposition": "active",
+        "reason": "Independent conclusions are represented by separate atoms."
+      }
+    ],
+    "completeSourceAudit": {
+      "activeActions": [
+        "strip-zero-recovery",
+        "strip-zero-recovery--interior-smoothness",
+        "strip-zero-recovery--boundary-smoothness",
+        "strip-zero-recovery--physical-equation",
+        "strip-zero-recovery--finite-energy",
+        "strip-zero-recovery--native-strip",
+        "strip-zero-recovery--native-implies-zero",
+        "strip-zero-recovery--continuous-representation"
+      ],
+      "receipt": "evidence/complete-source-audit.json"
+    }
+  },
+  "oldSupportingSourceRecords": [
+    {
+      "packet": "completeSourceAudit",
+      "record": {
+        "path": "JainFirst/NativeInterface/V2/Strips.lean",
+        "sourceSha256": "bc064ab1bd1f6c58aa83509d145fd857c97dc85dd0a2322deef5f023dfaf72b1",
+        "activeSupport": [
+          "local-index-gluing--disc-face-index",
+          "strip-compactness--regular-quotient-isolation",
+          "mixed-regularity--native-quotient-coverage",
+          "mixed-regularity--arbitrary-zero-recovery",
+          "mixed-regularity--recovered-zero-energy",
+          "mixed-regularity--smooth-completed-translation"
+        ],
+        "role": "Source support at the exact recorded per-action scope; Open applications remain unproved."
+      }
+    },
+    {
+      "packet": "completeSourceAudit",
+      "record": {
+        "path": "JainFirst/Pairwise/GraphEndpoint.lean",
+        "sourceSha256": "5a2c7c67df9ad2b59f9fbce368631fe1aeb85dc54755d7112a9c814002b15025",
+        "activeSupport": [
+          "pair-supports",
+          "gluing-smoothness--proper-stage-spliced-source-identifications",
+          "gluing-convergence--proper-stage-total-energy",
+          "pair-square",
+          "pair-square--boundary-weight-identity",
+          "pair-square--curved-identity",
+          "pair-square--same-family-potential-cancellation",
+          "mixed-regularity",
+          "mixed-regularity--native-quotient-coverage",
+          "mixed-regularity--admissible-perturbation-region",
+          "mixed-regularity--arbitrary-zero-recovery",
+          "mixed-regularity--recovered-zero-energy",
+          "mixed-regularity--smooth-completed-translation",
+          "pair-square--local-height-curvature",
+          "pair-square--local-height-zero",
+          "strip-gluing--stage-preglue",
+          "strip-gluing--stage-completed-correction",
+          "strip-gluing--stage-smooth-recovery",
+          "strip-gluing--stage-finite-energy",
+          "strip-gluing--stage-class-addition",
+          "preglue-error--proper-stage",
+          "nonlinear-estimates--proper-stage",
+          "pair-square--disc-boundary-weight"
+        ],
+        "role": "Source support at the exact recorded per-action scope; Open applications remain unproved."
+      }
+    },
+    {
+      "packet": "completeSourceAudit",
+      "record": {
+        "path": "JainFirst/Pairwise/TrineSpatialNativeZeroCriterion.lean",
+        "sourceSha256": "1492cf3109f7a53206b81a10dcd9e33765b3b6ea5acbc79618c86bc952e09f5d",
+        "activeSupport": [
+          "strip-zero-recovery",
+          "strip-zero-recovery--native-implies-zero"
+        ],
+        "role": "Source support at the exact recorded per-action scope; Open applications remain unproved."
+      }
+    }
+  ],
+  "oldSupportingReferences": [
+    {
+      "path": "JainFirst/NativeInterface/V2/Strips.lean",
+      "sha256": "bc064ab1bd1f6c58aa83509d145fd857c97dc85dd0a2322deef5f023dfaf72b1"
+    },
+    {
+      "path": "JainFirst/Pairwise/GraphEndpoint.lean",
+      "sha256": "5a2c7c67df9ad2b59f9fbce368631fe1aeb85dc54755d7112a9c814002b15025"
+    },
+    {
+      "path": "JainFirst/Pairwise/TrineSpatialNativeZeroCriterion.lean",
+      "sha256": "1492cf3109f7a53206b81a10dcd9e33765b3b6ea5acbc79618c86bc952e09f5d"
+    }
+  ],
+  "beforeAliases": {
+    "branes": [
+      "vertex-brane",
+      "edge-brane",
+      "torus-brane"
+    ],
+    "unary": [
+      "unary-ends"
+    ],
+    "regularity": [
+      "strip-zero-recovery",
+      "strip-chart-coverage"
+    ],
+    "compact-terms": [
+      "compact-multipliers"
+    ],
+    "fredholm": [
+      "strip-fredholm",
+      "disc-index",
+      "local-index-gluing--trine-exact-recovery-index-two",
+      "local-index-gluing--proper-stage-recovered-index-two"
+    ],
+    "bubble": [
+      "small-energy"
+    ],
+    "extraction": [
+      "ordered-levels--selected-family",
+      "no-neck",
+      "ordered-levels",
+      "equation-convergence",
+      "energy-equality",
+      "class-stabilization",
+      "face-list"
+    ],
+    "trine-invariants": [
+      "trine-area",
+      "trine-maslov"
+    ],
+    "antidiagonal": [
+      "antidiagonal-topology",
+      "antidiagonal-area",
+      "antidiagonal-maslov"
+    ],
+    "pss": [
+      "continuation-maps",
+      "continuation-homotopies"
+    ],
+    "torus-weights": [
+      "torus-character"
+    ],
+    "native-wrapper": [
+      "final-route"
+    ],
+    "mixed-pss-carrier": [
+      "continuation-maps",
+      "continuation-homotopies"
+    ],
+    "pss-families": [
+      "continuation-maps",
+      "continuation-homotopies"
+    ],
+    "pss-regularity": [
+      "continuation-maps",
+      "continuation-homotopies"
+    ],
+    "pss-class-support": [
+      "continuation-maps",
+      "continuation-homotopies"
+    ],
+    "pss-compactification": [
+      "continuation-maps",
+      "continuation-homotopies"
+    ],
+    "pss-gluing": [
+      "continuation-maps",
+      "continuation-homotopies"
+    ],
+    "pss-forward": [
+      "continuation-maps",
+      "continuation-homotopies"
+    ],
+    "pss-reverse": [
+      "continuation-maps",
+      "continuation-homotopies"
+    ],
+    "pss-continuation": [
+      "continuation-maps",
+      "continuation-homotopies"
+    ],
+    "pss-source": [
+      "continuation-maps",
+      "continuation-homotopies"
+    ],
+    "pss-floer-homotopy": [
+      "continuation-homotopies"
+    ],
+    "pss-pearl-homotopy": [
+      "continuation-homotopies"
+    ],
+    "trine-classes": [
+      "quotient-sphere-test"
+    ],
+    "discs": [
+      "trine-minimal-types"
+    ],
+    "trine-support": [
+      "trine-minimal-types"
+    ],
+    "factor-variations": [
+      "mixed-regularity"
+    ],
+    "factor-spaces": [
+      "carriers"
+    ],
+    "factor-fredholm": [
+      "strip-fredholm"
+    ],
+    "factor-decay": [
+      "decay"
+    ],
+    "factor-stationary": [
+      "height-stationary-regularity--operator"
+    ],
+    "factor-unique-continuation": [
+      "mixed-regularity"
+    ],
+    "factor-regularity": [
+      "mixed-regularity"
+    ],
+    "ordinary-index": [
+      "mixed-index",
+      "mixed-regularity",
+      "continuation-regularity"
+    ],
+    "coincidence-cap": [
+      "diagonal-relative-degree"
+    ],
+    "moving-frame": [
+      "coincidence-degree"
+    ],
+    "bubble-energy": [
+      "bubble-energy--sphere-gap"
+    ],
+    "gluing-convergence": [
+      "gluing-convergence--closed-window-c0",
+      "gluing-convergence--trine-exact-recovery-jets",
+      "gluing-convergence--proper-stage-physical-jets",
+      "gluing-convergence--trine-exact-recovery-energy-addition",
+      "gluing-convergence--proper-stage-total-energy"
+    ],
+    "product-model": [
+      "product-model--base-counts",
+      "product-model--local-zero-transfer"
+    ],
+    "handle-cutoff": [
+      "handle-cutoff--unchanged-outside"
+    ],
+    "trace-local-contractible-patch": [
+      "trace-local-contractible-patch--open"
+    ],
+    "joint": [
+      "joint--base-nonempty",
+      "joint--base-zero",
+      "joint--final-hamiltonian",
+      "joint--edge-comparison",
+      "joint--base-hamiltonian",
+      "joint--base-complex-structure"
+    ],
+    "local-index-gluing": [
+      "local-index-gluing--trine-exact-recovery-index-two",
+      "local-index-gluing--proper-stage-recovered-index-two",
+      "local-index-gluing--disc-face-index",
+      "local-index-gluing--proper-stage"
+    ],
+    "local-index-gluing--expected-index": [
+      "local-index-gluing--trine-exact-recovery-index-two",
+      "local-index-gluing--proper-stage-recovered-index-two"
+    ],
+    "gluing-convergence--energy": [
+      "gluing-convergence--trine-exact-recovery-energy-addition",
+      "gluing-convergence--proper-stage-total-energy"
+    ],
+    "gluing-smoothness--moving-spaces": [
+      "gluing-smoothness--trine-spliced-source-identifications",
+      "gluing-smoothness--proper-stage-spliced-source-identifications"
+    ],
+    "cross-block-bubbles--residual-index-zero": [
+      "cross-block-bubbles--residual-chain-index"
+    ],
+    "cross-block-bubbles--residual-nonconstant": [
+      "cross-block-bubbles--nonstationary-residual-level"
+    ],
+    "cross-block-bubbles--translation-exclusion": [
+      "cross-block-bubbles--positive-residual-chain-index"
+    ],
+    "mixed-regularity--actual-weighted-inverse": [
+      "mixed-regularity--selected-actual-weighted-inverse"
+    ],
+    "mixed-regularity--differentiate-actual-shift": [
+      "mixed-regularity--selected-shift-derivative"
+    ],
+    "mixed-regularity--represented-quotient-homeomorph": [
+      "mixed-regularity--selected-represented-quotient"
+    ],
+    "principal-level": [
+      "ordered-levels--selected-family"
+    ],
+    "gluing-convergence--physical-jets": [
+      "gluing-convergence--trine-exact-recovery-jets",
+      "gluing-convergence--proper-stage-physical-jets"
+    ]
+  },
+  "beforeFrozenTarget": {
+    "id": "mixed-regularity--arbitrary-zero-recovery",
+    "title": "Recover arbitrary proper-stage zeros",
+    "group": "Ordinary strips and minimal discs",
+    "needs": [
+      "strip-zero-recovery",
+      "mixed-regularity--selected-physical-section"
+    ]
+  },
+  "retiredFrozenNodes": [
+    {
+      "id": "strip-zero-recovery",
+      "title": "Identify trine zeros with native strips",
+      "group": "Weighted strip analysis",
+      "needs": [
+        "strip-zero-recovery--native-strip",
+        "strip-zero-recovery--native-implies-zero"
+      ]
+    },
+    {
+      "id": "strip-zero-recovery--native-implies-zero",
+      "title": "Prove represented native maps solve the section",
+      "group": "Weighted strip analysis",
+      "needs": [
+        "spatial-sections"
+      ]
+    }
+  ],
+  "removedFrozenGroups": [
+    {
+      "tag": "{http://www.w3.org/2000/svg}g",
+      "attributes": {
+        "id": "edge38",
+        "class": "edge",
+        "transform": "translate(2948.8240 -5584.4048)",
+        "opacity": ".72"
+      },
+      "text": "\n",
+      "tail": "\n\n",
+      "children": [
+        {
+          "tag": "{http://www.w3.org/2000/svg}title",
+          "attributes": {},
+          "text": "spatial-sections->strip-zero-recovery--native-implies-zero",
+          "tail": "\n",
+          "children": []
+        },
+        {
+          "tag": "{http://www.w3.org/2000/svg}path",
+          "attributes": {
+            "fill": "none",
+            "stroke": "#8c98a2",
+            "stroke-width": "0.7",
+            "d": "M353.04,-976.18C353.04,-922.83 353.04,-802.87 353.04,-744.7"
+          },
+          "text": null,
+          "tail": "\n",
+          "children": []
+        },
+        {
+          "tag": "{http://www.w3.org/2000/svg}polygon",
+          "attributes": {
+            "fill": "#8c98a2",
+            "stroke": "#8c98a2",
+            "stroke-width": "0.7",
+            "points": "354.97,-744.82 353.04,-739.32 351.12,-744.82 354.97,-744.82"
+          },
+          "text": null,
+          "tail": "\n",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "{http://www.w3.org/2000/svg}g",
+      "attributes": {
+        "id": "edge345",
+        "class": "edge",
+        "opacity": ".28"
+      },
+      "text": "\n",
+      "tail": "\n\n",
+      "children": [
+        {
+          "tag": "{http://www.w3.org/2000/svg}title",
+          "attributes": {},
+          "text": "strip-zero-recovery->mixed-regularity--arbitrary-zero-recovery",
+          "tail": "\n",
+          "children": []
+        },
+        {
+          "tag": "{http://www.w3.org/2000/svg}path",
+          "attributes": {
+            "fill": "none",
+            "stroke": "#929da6",
+            "stroke-width": "0.7",
+            "d": "M3374.06,-5803.42C3621.77,-5670.37 4791.38,-5042.12 5053.63,-4901.26"
+          },
+          "text": null,
+          "tail": "\n",
+          "children": []
+        },
+        {
+          "tag": "{http://www.w3.org/2000/svg}polygon",
+          "attributes": {
+            "fill": "#929da6",
+            "stroke": "#929da6",
+            "stroke-width": "0.7",
+            "points": "5054.42,-4903.02 5058.35,-4898.72 5052.6,-4899.63 5054.42,-4903.02"
+          },
+          "text": null,
+          "tail": "\n",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "{http://www.w3.org/2000/svg}g",
+      "attributes": {
+        "id": "edge28",
+        "class": "edge",
+        "transform": "translate(2948.8240 -5584.4048)",
+        "opacity": ".72"
+      },
+      "text": "\n",
+      "tail": "\n\n",
+      "children": [
+        {
+          "tag": "{http://www.w3.org/2000/svg}title",
+          "attributes": {},
+          "text": "strip-zero-recovery--native-implies-zero->strip-zero-recovery",
+          "tail": "\n",
+          "children": []
+        },
+        {
+          "tag": "{http://www.w3.org/2000/svg}path",
+          "attributes": {
+            "fill": "none",
+            "stroke": "#8c98a2",
+            "stroke-width": "0.7",
+            "d": "M353.04,-683.31C353.04,-649.51 353.04,-589.3 353.04,-537.76 353.04,-537.76 353.04,-537.76 353.04,-438.12 353.04,-381.46 364.15,-316.3 371.84,-277.94"
+          },
+          "text": null,
+          "tail": "\n",
+          "children": []
+        },
+        {
+          "tag": "{http://www.w3.org/2000/svg}polygon",
+          "attributes": {
+            "fill": "#8c98a2",
+            "stroke": "#8c98a2",
+            "stroke-width": "0.7",
+            "points": "373.72,-278.38 372.93,-272.6 369.95,-277.61 373.72,-278.38"
+          },
+          "text": null,
+          "tail": "\n",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "{http://www.w3.org/2000/svg}g",
+      "attributes": {
+        "id": "edge27",
+        "class": "edge",
+        "transform": "translate(2948.8240 -5584.4048)",
+        "opacity": ".72"
+      },
+      "text": "\n",
+      "tail": "\n\n",
+      "children": [
+        {
+          "tag": "{http://www.w3.org/2000/svg}title",
+          "attributes": {},
+          "text": "strip-zero-recovery--native-strip->strip-zero-recovery",
+          "tail": "\n",
+          "children": []
+        },
+        {
+          "tag": "{http://www.w3.org/2000/svg}path",
+          "attributes": {
+            "fill": "none",
+            "stroke": "#8c98a2",
+            "stroke-width": "0.7",
+            "d": "M493.38,-315.84C472.19,-302.68 446.01,-286.42 424.05,-272.78"
+          },
+          "text": null,
+          "tail": "\n",
+          "children": []
+        },
+        {
+          "tag": "{http://www.w3.org/2000/svg}polygon",
+          "attributes": {
+            "fill": "#8c98a2",
+            "stroke": "#8c98a2",
+            "stroke-width": "0.7",
+            "points": "425.15,-271.2 419.47,-269.93 423.12,-274.47 425.15,-271.2"
+          },
+          "text": null,
+          "tail": "\n",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "{http://www.w3.org/2000/svg}g",
+      "attributes": {
+        "id": "node-strip-zero-recovery",
+        "class": "node",
+        "data-area-id": "analysis"
+      },
+      "text": "\n",
+      "tail": "\n\n",
+      "children": [
+        {
+          "tag": "{http://www.w3.org/2000/svg}title",
+          "attributes": {},
+          "text": "strip-zero-recovery",
+          "tail": "\n",
+          "children": []
+        },
+        {
+          "tag": "{http://www.w3.org/2000/svg}g",
+          "attributes": {
+            "id": "a_node-strip-zero-recovery"
+          },
+          "text": null,
+          "tail": "\n",
+          "children": [
+            {
+              "tag": "{http://www.w3.org/2000/svg}a",
+              "attributes": {
+                "{http://www.w3.org/1999/xlink}href": "#strip-zero-recovery",
+                "{http://www.w3.org/1999/xlink}title": "Identify trine zeros with native strips — Formalized · Analytic foundations"
+              },
+              "text": "\n",
+              "tail": "\n",
+              "children": [
+                {
+                  "tag": "{http://www.w3.org/2000/svg}ellipse",
+                  "attributes": {
+                    "fill": "#c8e9ae",
+                    "stroke": "#60953b",
+                    "cx": "3327.87",
+                    "cy": "-5828.23",
+                    "rx": "102.42",
+                    "ry": "27.32"
+                  },
+                  "text": null,
+                  "tail": "\n",
+                  "children": []
+                },
+                {
+                  "tag": "{http://www.w3.org/2000/svg}text",
+                  "attributes": {
+                    "text-anchor": "middle",
+                    "x": "3327.87",
+                    "y": "-5830.88",
+                    "font-family": "Times,serif",
+                    "font-size": "13.00"
+                  },
+                  "text": "Identify trine zeros with",
+                  "tail": "\n",
+                  "children": []
+                },
+                {
+                  "tag": "{http://www.w3.org/2000/svg}text",
+                  "attributes": {
+                    "text-anchor": "middle",
+                    "x": "3327.87",
+                    "y": "-5815.88",
+                    "font-family": "Times,serif",
+                    "font-size": "13.00"
+                  },
+                  "text": "native strips",
+                  "tail": "\n",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "{http://www.w3.org/2000/svg}g",
+      "attributes": {
+        "id": "node-strip-zero-recovery--native-implies-zero",
+        "class": "node",
+        "data-area-id": "analysis"
+      },
+      "text": "\n",
+      "tail": "\n\n",
+      "children": [
+        {
+          "tag": "{http://www.w3.org/2000/svg}title",
+          "attributes": {},
+          "text": "strip-zero-recovery--native-implies-zero",
+          "tail": "\n",
+          "children": []
+        },
+        {
+          "tag": "{http://www.w3.org/2000/svg}g",
+          "attributes": {
+            "id": "a_node-strip-zero-recovery--native-implies-zero"
+          },
+          "text": null,
+          "tail": "\n",
+          "children": [
+            {
+              "tag": "{http://www.w3.org/2000/svg}a",
+              "attributes": {
+                "{http://www.w3.org/1999/xlink}href": "#strip-zero-recovery--native-implies-zero",
+                "{http://www.w3.org/1999/xlink}title": "Prove represented native maps solve the section — Formalized · Analytic foundations"
+              },
+              "text": "\n",
+              "tail": "\n",
+              "children": [
+                {
+                  "tag": "{http://www.w3.org/2000/svg}ellipse",
+                  "attributes": {
+                    "fill": "#c8e9ae",
+                    "stroke": "#60953b",
+                    "cx": "3301.86",
+                    "cy": "-6295.25",
+                    "rx": "105.07",
+                    "ry": "27.32"
+                  },
+                  "text": null,
+                  "tail": "\n",
+                  "children": []
+                },
+                {
+                  "tag": "{http://www.w3.org/2000/svg}text",
+                  "attributes": {
+                    "text-anchor": "middle",
+                    "x": "3301.86",
+                    "y": "-6297.9",
+                    "font-family": "Times,serif",
+                    "font-size": "13.00"
+                  },
+                  "text": "Prove represented native",
+                  "tail": "\n",
+                  "children": []
+                },
+                {
+                  "tag": "{http://www.w3.org/2000/svg}text",
+                  "attributes": {
+                    "text-anchor": "middle",
+                    "x": "3301.86",
+                    "y": "-6282.9",
+                    "font-family": "Times,serif",
+                    "font-size": "13.00"
+                  },
+                  "text": "maps solve the section",
+                  "tail": "\n",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "removedDotLines": [
+    "\"strip-zero-recovery\" [id=\"node-strip-zero-recovery\", label=\"Identify trine zeros with\\nnative strips\", fillcolor=\"#c8e9ae\", color=\"#60953b\", URL=\"#strip-zero-recovery\", tooltip=\"Identify trine zeros with native strips — Formalized · Analytic foundations\"];\n",
+    "\"strip-zero-recovery--native-implies-zero\" [id=\"node-strip-zero-recovery--native-implies-zero\", label=\"Prove represented native\\nmaps solve the section\", fillcolor=\"#c8e9ae\", color=\"#60953b\", URL=\"#strip-zero-recovery--native-implies-zero\", tooltip=\"Prove represented native maps solve the section — Formalized · Analytic foundations\"];\n",
+    "\"strip-zero-recovery--native-strip\" -> \"strip-zero-recovery\";\n",
+    "\"strip-zero-recovery--native-implies-zero\" -> \"strip-zero-recovery\";\n",
+    "\"spatial-sections\" -> \"strip-zero-recovery--native-implies-zero\";\n",
+    "\"strip-zero-recovery\" -> \"mixed-regularity--arbitrary-zero-recovery\";\n"
+  ],
+  "beforeAreaPanels": [
+    {
+      "id": "analysis-sections",
+      "title": "Sections and native strip recovery",
+      "nodeIds": [
+        "carriers",
+        "compact-multipliers",
+        "decay",
+        "generic-strip-data--frozen-family",
+        "generic-strip-data--same-hamiltonian",
+        "moving-boundary-index",
+        "signed-classes",
+        "signed-classes--reversal-filler",
+        "spatial-sections",
+        "spatial-sections--common-domain",
+        "spatial-sections--completed-residual",
+        "spatial-sections--frozen-window",
+        "spatial-sections--smooth-coefficients",
+        "spatial-sections--state-derivative",
+        "spatial-sections--weak-equation",
+        "spatial-sections--zeroth-smoothness",
+        "strip-chart-coverage",
+        "strip-chart-coverage--continuous-reader",
+        "strip-chart-coverage--native-map-recovery",
+        "strip-chart-coverage--open-embedding",
+        "strip-chart-coverage--small-state-neighborhood",
+        "strip-fredholm",
+        "strip-zero-recovery",
+        "strip-zero-recovery--boundary-smoothness",
+        "strip-zero-recovery--continuous-representation",
+        "strip-zero-recovery--finite-energy",
+        "strip-zero-recovery--interior-smoothness",
+        "strip-zero-recovery--native-implies-zero",
+        "strip-zero-recovery--native-strip",
+        "strip-zero-recovery--physical-equation"
+      ]
+    }
+  ],
+  "beforeFrozenLock": {
+    "date": "2026-12-04",
+    "reason": "User, 5 Dec 2026: formalise some other action (to formalized state), update blueprint, commit and push. nonlinear-estimates--proper-stage is recorded as Formalized as the remainder estimate for every restored preglue with bounded frame data, with preglue-error--proper-stage (whose restored equation it is about) as a further input. The existence of restored preglues with frame bounds fixed before the neck parameter, which no proved action supplies, becomes the new Open action strip-gluing--stage-uniform-frames (inputs strip-gluing--stage-preglue and preglue-error--proper-stage), an input of uniform-right-inverse--proper-stage and of strip-gluing--stage-completed-correction. No other node, title, group or arrow changes.",
+    "nodes": 558,
+    "edges": 1189,
+    "files": {
+      "frozen.json": "5e8b3e847a840f2db9ac2ec28b6298cdda53c4e16c542ec1ab8b021bdc9dbd80",
+      "frozen_layout.json": "a78f399ad936497974f3270859623005a3d580efee6a91a3a71e0f4813d186e1",
+      "layout_areas.json": "61af706807391115a37f7ace53f9dafa4f8c14afbe4ba22a467946bd25e0282a"
+    }
+  },
+  "beforeSHA256": {
+    "blueprint/template.html": "5e4d630d35a42ec982a07b3d14617a7b4cd11e3e8f127070c2bf4872fc60ae51",
+    "JainFirst/Pairwise.lean": "019c8a613216de4dde2f34c53100bb1f34516d57aa616527ced65d6e70af66e6",
+    "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",
+    "blueprint/frozen.json": "5e8b3e847a840f2db9ac2ec28b6298cdda53c4e16c542ec1ab8b021bdc9dbd80",
+    "blueprint/frozen_layout.json": "a78f399ad936497974f3270859623005a3d580efee6a91a3a71e0f4813d186e1",
+    "blueprint/frozen.lock.json": "95a5d7dec198d4c4f5c10277e3f1db3bf86d2109cd0d7de31f6da80c71edb9bf",
+    "blueprint/layout_areas.json": "61af706807391115a37f7ace53f9dafa4f8c14afbe4ba22a467946bd25e0282a"
+  }
+}
