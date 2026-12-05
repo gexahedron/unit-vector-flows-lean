@@ -115,7 +115,8 @@
     "atomic/history/stage-uniform-right-inverse-before.json": "095057e60dbb48f576a78370efb562fe07674721b97b47686d7832b9913f4f72",
     "atomic/history/stage-pair-correction-before.json": "0762e5d63838779313b73ca2d779f6b88d6fd18e7c5b3c9d59cab8b51664cec8",
     "atomic/history/stationary-index-zero-before.json": "e1f7bc44e5a6c5b891d7f47409e5419101c1284d370c0907b178a1e81cea2135",
-    "atomic/history/cylindrical-family-fredholm-before.json": "3394ba59beb7a7875143f3ddc27be4cf1879ae35f43d9bca34e6bb820c9fd574"
+    "atomic/history/cylindrical-family-fredholm-before.json": "3394ba59beb7a7875143f3ddc27be4cf1879ae35f43d9bca34e6bb820c9fd574",
+    "atomic/history/cylindrical-regularity-decision-before.json": "68abbdadefc2bf6b54452c6f973db60519bbff411b5acb519e4754a7631b6e9b"
   },
   "policy": "One self-contained mathematical action per active node; retain only the chosen full-proof prerequisite closure. Preserve all old records, source references and formalizations outside the active diagram.",
   "counts": {
@@ -2584,6 +2585,57 @@
     "refereeCopy": {
       "path": "blueprint/evidence/cylindrical-family-fredholm-referee.md",
       "sha256": "eb9b3d081dcd54f6a964b43ea5b7e393fc7d8d761ece101492e2b47ea1e1ff2d"
+    }
+  },
+  "cylindricalRegularityDecision": {
+    "actions": [
+      "cylindrical-test-curves--all-strip-regularity",
+      "end-blocks",
+      "cylindrical-test-curves--selected-comparison-endpoints"
+    ],
+    "addedActions": [
+      "cylindrical-test-curves--end-perturbations",
+      "cylindrical-test-curves--aligned-reference-cylinder",
+      "cylindrical-test-curves--end-family-weight-cap",
+      "cylindrical-test-curves--end-data-regularity",
+      "cylindrical-test-curves--diagonal-split-transfer",
+      "cylindrical-test-curves--selection-conjugacy",
+      "cylindrical-test-curves--cross-regularity",
+      "cylindrical-test-curves--stationary-regularity",
+      "cylindrical-test-curves--diagonal-regularity"
+    ],
+    "statusChanges": {
+      "cylindrical-test-curves--end-perturbations": "new -> open",
+      "cylindrical-test-curves--aligned-reference-cylinder": "new -> open",
+      "cylindrical-test-curves--end-family-weight-cap": "new -> open",
+      "cylindrical-test-curves--end-data-regularity": "new -> open",
+      "cylindrical-test-curves--diagonal-split-transfer": "new -> open",
+      "cylindrical-test-curves--selection-conjugacy": "new -> open",
+      "cylindrical-test-curves--cross-regularity": "new -> open",
+      "cylindrical-test-curves--stationary-regularity": "new -> open",
+      "cylindrical-test-curves--diagonal-regularity": "new -> open"
+    },
+    "statusUnchanged": {
+      "cylindrical-test-curves--all-strip-regularity": "open",
+      "end-blocks": "open",
+      "cylindrical-test-curves--selected-comparison-endpoints": "open"
+    },
+    "retiredActions": [],
+    "previousRecords": "atomic/history/cylindrical-regularity-decision-before.json",
+    "theorems": [
+      "JainFirst.Unconditional.CylindricalRegularity.allStripRegularity_of_packages",
+      "JainFirst.Unconditional.CylindricalRegularity.allStripRegularity_of_subpackages",
+      "JainFirst.Unconditional.CylindricalRegularity.exists_regular_member"
+    ],
+    "sourceSha256": {
+      "JainFirst/Unconditional/CylindricalRegularity/Assembly.lean": "f1e40f6ec972d64e4e013c9b8f208bd49c2a544bbf393c0dcb890f4056d16394",
+      "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean": "bf9301d506aee2ced4f6749d78d272d79314d6f3fe2c52efbc2febf692a5c326"
+    },
+    "request": "User, 5 Dec 2026: \"Ask astra 6 to decide\" (how the cylinder gets regular end data), under the goal: formalize anything else (to formalized state), update blueprint, commit and push.",
+    "scope": "Design decision recorded, no status change. cylindrical-test-curves--all-strip-regularity becomes the selection of one fully regular member as the assembly of three classes of strips (cylindrical-test-curves--cross-regularity, cylindrical-test-curves--stationary-regularity, cylindrical-test-curves--diagonal-regularity), with the chart transfer cylindrical-test-curves--selection-conjugacy. The equal-end strips lie in the frozen region of every member, so their regularity is that of the isolated-end equations: regular end paths are selected by interior-time perturbations at the common height (cylindrical-test-curves--end-perturbations, cylindrical-test-curves--end-family-weight-cap, cylindrical-test-curves--end-data-regularity), the cylinder is built over them (cylindrical-test-curves--aligned-reference-cylinder) and the diagonal linearization splits (cylindrical-test-curves--diagonal-split-transfer). The direct arrows from mixed-regularity and mixed-regularity--base-stage into cylindrical-test-curves--all-strip-regularity are removed.",
+    "refereeCopy": {
+      "path": "blueprint/evidence/cylindrical-regularity-decision.md",
+      "sha256": "acfd592819b54c01d99903ed11b3f4bc82c3e414f6800546d7ec5c41a9ae824b"
     }
   }
 }

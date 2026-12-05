@@ -11,11 +11,11 @@
   "verificationBoundary": "Source declarations, material hypotheses, inputs/consumers, selected witnesses and proof relevance reviewed. Recorded compiler evidence was not replaced by a fresh whole-project build. Imported compact-window jets retain their aggregate-only verification provenance.",
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
-  "activeNodeCount": 559,
-  "activeEdgeCount": 1208,
+  "activeNodeCount": 568,
+  "activeEdgeCount": 1243,
   "statusCounts": {
     "proved": 457,
-    "open": 92,
+    "open": 101,
     "conditional": 10
   },
   "partitionVerdicts": {
@@ -380,7 +380,16 @@
     "strip-gluing--stage-uniform-frames",
     "strip-gluing--stage-pair-correction",
     "mixed-regularity--stationary-index-zero",
-    "cylindrical-test-curves--selected-comparison-endpoints"
+    "cylindrical-test-curves--selected-comparison-endpoints",
+    "cylindrical-test-curves--end-perturbations",
+    "cylindrical-test-curves--aligned-reference-cylinder",
+    "cylindrical-test-curves--end-family-weight-cap",
+    "cylindrical-test-curves--end-data-regularity",
+    "cylindrical-test-curves--diagonal-split-transfer",
+    "cylindrical-test-curves--selection-conjugacy",
+    "cylindrical-test-curves--cross-regularity",
+    "cylindrical-test-curves--stationary-regularity",
+    "cylindrical-test-curves--diagonal-regularity"
   ],
   "retiredActions": [
     "actual-plane-handle-exterior-topology--exterior-contractibility",
@@ -35153,18 +35162,39 @@
       ]
     },
     "cylindrical-test-curves--all-strip-regularity": {
-      "nodeSha256": "5ffe0a1f0121b5301195a13c0ff2cce64f5e3a050f43fb04eb5a326f22f83ec1",
+      "nodeSha256": "d9a553123454335f7a05859a973fd345e4707d1cf6125cab21112e4a0ecbf306",
       "reviewBasis": [
-        "Independent mathematical, original-object, same-witness, exact-node and manuscript scope review in evidence/admissible-cylindrical-family.json; source, direct imports, configuration and all five outputs strictly checked."
+        "Independent mathematical, original-object, same-witness, exact-node and manuscript scope review in evidence/admissible-cylindrical-family.json; source, direct imports, configuration and all five outputs strictly checked.",
+        "cylindricalRegularityDecision"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleUniversal.lean",
-          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.ActualFamily.universal_surjective_of_fredholm",
-          "line": 92,
-          "sourceSha256": "311c32700c05872132043094a44ea8f186ce31300fd6a7cb5f531f820c235fcd",
-          "materialHypotheses": "Fix the original edge, stage, trace radius, full-dart compatible reference and upper structures, and the same initially chosen test window W. Construct and retain one ActualFamily F; subsequent parameters, full chord paths and native strips vary in that same F. No regular parameter is selected. Fix an actual cross-incoming strip, its native spatial chart/frame/tube and analysis weight; assume that same linearization IsFredholm.",
-          "reading": "The actual universal derivative is onto. Support, protected whole chord paths and active visit are established by the original geometry, not assumed."
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",
+          "declaration": "AllStripRegularity",
+          "line": 208,
+          "materialHypotheses": "Definition: retained height and families; a cap, and below it residually many parameters making every strip regular for every member selection, both profiles.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Assembly.lean",
+          "declaration": "allStripRegularity_of_packages",
+          "line": 136,
+          "materialHypotheses": "CrossRegularity, StationaryRegularity and DiagonalRegularity.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Assembly.lean",
+          "declaration": "exists_regular_member",
+          "line": 155,
+          "materialHypotheses": "AllStripRegularity.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CrossBlock/Interface.lean",
+          "declaration": "AllStripsRegular",
+          "line": 144,
+          "materialHypotheses": "Definition: every strip of the datum is regular for the selection.",
+          "role": "proof"
         }
       ]
     },
@@ -36180,9 +36210,10 @@
       ]
     },
     "end-blocks": {
-      "nodeSha256": "6dbc96a8a176a59e03def3400a968ba6aa8eaf6b4964b165b6c7748572832712",
+      "nodeSha256": "2ae3883e3bc0d55bff3e938d64c859feac43f466476c1d6e8725b79efbeb0331",
       "reviewBasis": [
-        "Independent mathematical, original-object, same-witness, exact-node and manuscript scope review in evidence/admissible-cylindrical-family.json; source, direct imports, configuration and all five outputs strictly checked."
+        "Independent mathematical, original-object, same-witness, exact-node and manuscript scope review in evidence/admissible-cylindrical-family.json; source, direct imports, configuration and all five outputs strictly checked.",
+        "cylindricalRegularityDecision"
       ],
       "sourceChecks": [
         {
@@ -41016,9 +41047,10 @@
       ]
     },
     "cylindrical-test-curves--selected-comparison-endpoints": {
-      "nodeSha256": "eb321b8a687edc7f11cdd180cd8d5926b6a1bc850356e6a84f9d456e2b41ad8b",
+      "nodeSha256": "6631aee1504114f75957ab3c0bfc3b6204d7b8ab020f2bb73659fadd74f59c50",
       "reviewBasis": [
-        "cylindricalFamilyFredholm"
+        "cylindricalFamilyFredholm",
+        "cylindricalRegularityDecision"
       ],
       "sourceChecks": [
         {
@@ -41040,6 +41072,204 @@
           "declaration": "exists_actualFamily",
           "line": 195,
           "materialHypotheses": "The retained shared data, a stage and a height.",
+          "role": "statement"
+        }
+      ]
+    },
+    "cylindrical-test-curves--end-perturbations": {
+      "nodeSha256": "94f8152fa1f8e0be45fbd5bf103f4c6521f94bb400a0436a54ea1ae21612732f",
+      "reviewBasis": [
+        "cylindricalRegularityDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalEndReferenceData.lean",
+          "declaration": "nativeCylindricalEndReferenceData",
+          "line": 57,
+          "materialHypotheses": "Definition: the fixed aligned Cayley reference path.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalOriginalEndSplitData.lean",
+          "declaration": "originalHeightData",
+          "line": 205,
+          "materialHypotheses": "Definition: the isolated-end data over the Cayley reference.",
+          "role": "statement"
+        }
+      ]
+    },
+    "cylindrical-test-curves--aligned-reference-cylinder": {
+      "nodeSha256": "9affe28e4eabf644d79d615364bb4bd30a7dd096f5f0f1d64fa1e6d27479dd7f",
+      "reviewBasis": [
+        "cylindricalRegularityDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalOriginalEndSplitData.lean",
+          "declaration": "actualSharedData",
+          "line": 293,
+          "materialHypotheses": "Definition: the shared split datum over the Cayley references.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleFamily.lean",
+          "declaration": "exists_actualFamily",
+          "line": 195,
+          "materialHypotheses": "The retained shared data, a stage and a height.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/CobordismFixedBoundaryFamilyUniformWeightFredholm.lean",
+          "declaration": "exists_cobordismFixedBoundary_family_uniform_actualWeightedFredholm",
+          "line": 53,
+          "materialHypotheses": "A strip-data family over any parameter type with zero Hamiltonian, a finite chord enumeration with tangent complements and chord cover, a closed set K avoiding the chord points, and the complex structure frozen off K.",
+          "role": "statement"
+        }
+      ]
+    },
+    "cylindrical-test-curves--end-family-weight-cap": {
+      "nodeSha256": "22640f0a83dc2195930fe1b8a37fbe82cbb263ae7446c7bb81c241184c41c94e",
+      "reviewBasis": [
+        "cylindricalRegularityDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/CylindricalFredholm/Main.lean",
+          "declaration": "familyCountCap",
+          "line": 77,
+          "materialHypotheses": "None.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",
+          "declaration": "Capped",
+          "line": 124,
+          "materialHypotheses": "Definition: a positive cap below which the property holds.",
+          "role": "statement"
+        }
+      ]
+    },
+    "cylindrical-test-curves--end-data-regularity": {
+      "nodeSha256": "3cdc96bb284a62ad7aaba63258b5816aec2b2376319b3107446ebc3036789695",
+      "reviewBasis": [
+        "cylindricalRegularityDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",
+          "declaration": "EndDataRegular",
+          "line": 326,
+          "materialHypotheses": "Definition: every nonstationary strip of the three end equations of every stage is regular in a realized chart at the weight.",
+          "role": "statement"
+        }
+      ]
+    },
+    "cylindrical-test-curves--diagonal-split-transfer": {
+      "nodeSha256": "e5cf7b7d611f7b033cc9eaf348441b540cb3aaf21d772694be191326375cf548",
+      "reviewBasis": [
+        "cylindricalRegularityDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",
+          "declaration": "DiagonalTransfer",
+          "line": 351,
+          "materialHypotheses": "Definition: for the retained height and families, a cap below which end-data regularity gives realized-chart regularity of the diagonal strips of residually many members.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleEndGeometry.lean",
+          "declaration": "outgoing_constant_projection",
+          "line": 120,
+          "materialHypotheses": "A strip of a member for the outgoing profile.",
+          "role": "statement"
+        }
+      ]
+    },
+    "cylindrical-test-curves--selection-conjugacy": {
+      "nodeSha256": "f5fff6b6d81b69dc14a1afba96a148449e21e41e00d447041ffb4652096e14b7",
+      "reviewBasis": [
+        "cylindricalRegularityDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",
+          "declaration": "SelectionConjugacy",
+          "line": 309,
+          "materialHypotheses": "Definition: member, selection in a window, weight inside it, strip; realized-chart regularity implies regularity for the selection.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Assembly.lean",
+          "declaration": "classRegularity_of_actual",
+          "line": 235,
+          "materialHypotheses": "SelectionConjugacy and realized-chart regularity of the class.",
+          "role": "statement"
+        }
+      ]
+    },
+    "cylindrical-test-curves--cross-regularity": {
+      "nodeSha256": "8723dd569ba4dc9d0d7ef2562ef99d0d965728208768b07c55209e4da39ace8e",
+      "reviewBasis": [
+        "cylindricalRegularityDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",
+          "declaration": "CrossActualRegularity",
+          "line": 298,
+          "materialHypotheses": "Definition: for the retained height and families, a cap below which residually many parameters make every cross strip regular in a realized chart.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Assembly.lean",
+          "declaration": "crossRegularity_of_actual",
+          "line": 252,
+          "materialHypotheses": "CrossActualRegularity and SelectionConjugacy.",
+          "role": "statement"
+        }
+      ]
+    },
+    "cylindrical-test-curves--stationary-regularity": {
+      "nodeSha256": "a6543923ea14372f641f4bcf054180a8255fa1d739b276374b529719cc68ee4a",
+      "reviewBasis": [
+        "cylindricalRegularityDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",
+          "declaration": "StationaryActualRegularity",
+          "line": 303,
+          "materialHypotheses": "Definition: the realized-chart regularity of the stationary class, cap form.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Assembly.lean",
+          "declaration": "stationaryRegularity_of_actual",
+          "line": 259,
+          "materialHypotheses": "StationaryActualRegularity and SelectionConjugacy.",
+          "role": "statement"
+        }
+      ]
+    },
+    "cylindrical-test-curves--diagonal-regularity": {
+      "nodeSha256": "ddc19e52716b4f4c6cb9bcec655fe8acdaa932ac4307ceec459ec82a61684f8e",
+      "reviewBasis": [
+        "cylindricalRegularityDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",
+          "declaration": "DiagonalRegularity",
+          "line": 254,
+          "materialHypotheses": "Definition: the diagonal class, cap form.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Assembly.lean",
+          "declaration": "diagonalRegularity_of_endData",
+          "line": 266,
+          "materialHypotheses": "EndDataRegularity, DiagonalTransfer and SelectionConjugacy.",
           "role": "statement"
         }
       ]
@@ -42302,7 +42532,9 @@
     "JainFirst/Unconditional/CylindricalFredholm/Main.lean": "05b5437ac4458097053b3300237bf50c100354ca58b3e988a9d99332884c45e1",
     "JainFirst/Unconditional/CylindricalFredholm/Audit.lean": "4810e1cf2a3597afda635a89a0bc7b8d4c5afe0a1f7fb0a1f205f2b6bad35fa4",
     "JainFirst/Pairwise/CobordismFixedBoundaryFamilyUniformWeightFredholm.lean": "5514055c4b39012173f12b2c1b39b1ba1be724cd1766c778065bcffd857d172d",
-    "JainFirst/Pairwise/CobordismFixedBoundaryUniformWeightSlice.lean": "b687baf500497c21603378f63f4f7f72a495981ec8e1ffa66b9983025e7b3a7f"
+    "JainFirst/Pairwise/CobordismFixedBoundaryUniformWeightSlice.lean": "b687baf500497c21603378f63f4f7f72a495981ec8e1ffa66b9983025e7b3a7f",
+    "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean": "bf9301d506aee2ced4f6749d78d272d79314d6f3fe2c52efbc2febf692a5c326",
+    "JainFirst/Unconditional/CylindricalRegularity/Assembly.lean": "f1e40f6ec972d64e4e013c9b8f208bd49c2a544bbf393c0dcb890f4056d16394"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -43610,5 +43842,37 @@
     "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the five modules under JainFirst/Unconditional/CylindricalFredholm; enforced three-axiom guards in Audit.lean.",
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/cylindrical-family-fredholm-before.json"
+  },
+  "cylindricalRegularityDecision": {
+    "date": "2026-12-05",
+    "request": "User, 5 Dec 2026: \"Ask astra 6 to decide\" (how the cylinder gets regular end data), under the goal: formalize anything else (to formalized state), update blueprint, commit and push.",
+    "actions": [
+      "cylindrical-test-curves--all-strip-regularity",
+      "end-blocks",
+      "cylindrical-test-curves--selected-comparison-endpoints"
+    ],
+    "addedActions": [
+      "cylindrical-test-curves--end-perturbations",
+      "cylindrical-test-curves--aligned-reference-cylinder",
+      "cylindrical-test-curves--end-family-weight-cap",
+      "cylindrical-test-curves--end-data-regularity",
+      "cylindrical-test-curves--diagonal-split-transfer",
+      "cylindrical-test-curves--selection-conjugacy",
+      "cylindrical-test-curves--cross-regularity",
+      "cylindrical-test-curves--stationary-regularity",
+      "cylindrical-test-curves--diagonal-regularity"
+    ],
+    "retiredActions": [],
+    "change": "Design decision recorded, no status change. cylindrical-test-curves--all-strip-regularity becomes the selection of one fully regular member as the assembly of three classes of strips (cylindrical-test-curves--cross-regularity, cylindrical-test-curves--stationary-regularity, cylindrical-test-curves--diagonal-regularity), with the chart transfer cylindrical-test-curves--selection-conjugacy. The equal-end strips lie in the frozen region of every member, so their regularity is that of the isolated-end equations: regular end paths are selected by interior-time perturbations at the common height (cylindrical-test-curves--end-perturbations, cylindrical-test-curves--end-family-weight-cap, cylindrical-test-curves--end-data-regularity), the cylinder is built over them (cylindrical-test-curves--aligned-reference-cylinder) and the diagonal linearization splits (cylindrical-test-curves--diagonal-split-transfer). The direct arrows from mixed-regularity and mixed-regularity--base-stage into cylindrical-test-curves--all-strip-regularity are removed.",
+    "arrowsAdded": 35,
+    "statusCountsBefore": {
+      "proved": 457,
+      "open": 92,
+      "conditional": 10
+    },
+    "reviewBasis": "Design decision by GPT Astra 6 (gpt-6-astra, read-only consult 021) on the project owner's delegation, on the survey of the Claude lane with strictly compiled statements (research/agents/weight_actions/cylregularity/consult-021-reply.md, research/agents/weight_actions/cylregularity/survey-PLAN.md; tracked copy blueprint/evidence/cylindrical-regularity-decision.md). All new actions are Open; no statement is recorded as proved. Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the statement and assembly modules JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean and JainFirst/Unconditional/CylindricalRegularity/Assembly.lean (definitions and implications between packages only; enforced three-axiom guards).",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/cylindrical-regularity-decision-before.json"
   }
 }
