@@ -3,6 +3,17 @@
 Tracked copies of the reports cited by the blueprint records of this lane (the `research/` folder is not tracked). Sources are named above each report.
 
 
+## Editorial correction from the subsequent integration review — 5 December 2026
+
+This note is separate from the original referee report. Three summary occurrences of `empty` below have been
+corrected to `nonempty` to match `NativeSelectedStripProfile.essential` in
+`JainFirst/Floer/NativeStripSelectedProfiles.lean`:
+`concentration.Nonempty ∨ strip.Nonstationary`.
+Thus a concentration-free profile must be nonstationary; a stationary profile with concentration is permitted.
+The Lean source and the `OrderedLevels` audit already state the correct disjunction. This editorial correction
+changes no Lean declaration, mathematical action, verification boundary or accepted referee verdict. Apart from
+these three words and this labelled note, the tracked report is unchanged.
+
 ---
 
 ## Referee: ordered-levels
@@ -62,7 +73,7 @@ records there are byte-identical to fee18ed).
 7. **What the export adds.** `olref_export_content`, from `orderedSelectedProfiles`: each `v i` is, on all of ℂ, the
    complex map of an actual `Strip (P.data s) x' y'` with chords of P(s); that strip has an integrable density whose
    integral is its energy; `v i` is smooth on the whole closed strip, `Z i` included, and satisfies both boundary
-   conditions at every real abscissa; either `Z i` is empty or that strip is nonstationary; every point of `Z i`
+   conditions at every real abscissa; either `Z i` is nonempty or that strip is nonstationary; every point of `Z i`
    eventually carries mass ≥ χ on the translated footprint of every ball around it.
 
 ### Q1. Is the Lean what the statement says, and is it non-vacuous?
@@ -231,7 +242,7 @@ eventually every window of radius 2 at distance at least R from all centres has 
 each level, Z_i and v_i are the concentration set and the complex map of the filled strip of one selected profile of
 the general extraction (GraphCoefficients.ActualStageSelectedProfile) of the same subsequence and centres: that
 filled strip is an actual finite-energy strip of P(s) between two chords of P(s), defined on the whole closed strip;
-Z_i is empty or that strip is nonstationary; every point of Z_i eventually carries original energy at least χ on the
+Z_i is nonempty or that strip is nonstationary; every point of Z_i eventually carries original energy at least χ on the
 translated footprint of every disc around it; and on every compact subset of the closed strip minus Z_i the original
 energy of the translated strips converges to that of the filled strip."
 
@@ -271,7 +282,7 @@ Replace the text after the common levels note by:
 (so at the δ of equation-convergence), one subsequence and the order, and for the same witnesses the selected profile
 p_i of each level: v_i is on the whole closed strip the complex map of an actual finite-energy strip of P(s) between
 two chords of P(s) (the analytic removal of singularities of the level limit across Z_i, its finite energy and its
-chords), Z_i is empty or that strip is nonstationary, and every point of Z_i carries energy at least χ. Use these
+chords), Z_i is nonempty or that strip is nonstationary, and every point of Z_i carries energy at least χ. Use these
 profiles and no re-extracted limit. Still owned here: the trine datum S (profiles from
 ordered-levels--selected-family) and the base stage (no retained index; memberOrderedLevels gives the levels of any
 bounded-energy sequence there); the matching of the chords of adjacent levels and with the ends of the sequence; the
