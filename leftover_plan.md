@@ -1,6 +1,6 @@
 # Remaining work on the manuscript proof
 
-The [current blueprint](blueprint/index.html) has **574 actions and 1,255 arrows: 472 Formalized, 98 Open and 10 Conditional**. These counts describe the selected proof route, not a percentage of mathematical completion. The full Jain theorem remains Open.
+The [current blueprint](blueprint/index.html) has **574 actions and 1,255 arrows: 474 Formalized, 98 Open and 10 Conditional**. These counts describe the selected proof route, not a percentage of mathematical completion. The full Jain theorem remains Open.
 
 The [first-disc and cylindrical-factor contribution](blueprint/evidence/native-paper-frontier.md) closes five proper-stage actions: actual minimal-disc extraction, the full punctured compactified body, marked attachment, rectangular neck control, and conservation of the original integral class. The same source coefficient follows by evaluating the existing character. It also proves complete energy and class conservation for every supplied original proper-stage index-one/index-two ordered selection, constructs both actual cylindrical factor area–Maslov calibrations and even area periods, and advances the original-weight base inverse. Its [verification](blueprint/evidence/native-paper-frontier.json) covers 56 fresh strict sources, seven exhaustive audits, 596 originating declarations and 165 required exported heads.
 
@@ -57,6 +57,8 @@ For the cylindrical comparison, construct the fixed-boundary collars, full-produ
 Finally fill the common-witness stage, square, base-nonempty, base-zero, edge-comparison and final-Hamiltonian fields with the canonical native carriers and stage exponents. The existing abstract algebra and graph-theoretic endpoint must consume these constructed geometric fields. No independently reselected datum, weight or continuation endpoint may replace the retained choices.
 
 ## Verification and paper correspondence
+
+The [PaperLib reuse assessment](blueprint/evidence/formal-papers-reuse.md) records pinned neck-estimate and Cauchy–Riemann gauge candidates for the remaining native attachments. Its first implemented contribution supplies exact triple-transition domains and cocycle identities for the existing quotient-coordinate records, preserving their selected representatives. These supporting lemmas leave the geometric collar and compactification actions Open; further imports require the same recursive standard-three-axiom check and an exact native-consumer comparison.
 
 Every new source in the current contribution has a successful warning-as-error receipt with stable source, configuration, direct-import and five-artifact hashes. All originating declarations, including generated/private declarations, are included in exhaustive audits; recursive axioms are limited to `propext`, `Classical.choice` and `Quot.sound`. Independent implementation and consumer reviews preserve the original selected-witness scopes. This is a scoped verification, not a fresh whole-project compilation.
 

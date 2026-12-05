@@ -4,7 +4,7 @@
 
 This is an independent mathematical and contract review of the ten implementation
 modules listed below. The reviewed source snapshot was read on 2026-12-05, with
-repository HEAD `3e61a01a3695a8d0f9a24c67dc31fd90190d97a2`. The ten-source
+repository HEAD `04f52e5b227507f63bef057d18c90e51b0803643`. The ten-source
 fingerprint, rather than HEAD alone, identifies the reviewed implementations.
 
 **Source-review conclusion:** no mathematical or same-witness contract blocker
@@ -13,11 +13,26 @@ integral-class conservation and combines it with the existing proper-stage
 consumer, at one initially selected datum and weight. It also constructs the
 original ordered profiles to which that consumer applies.
 
-**Verification condition:** strict compilation and the exhaustive actual-origin,
-export, declaration-kind and recursive-axiom audit were pending when this report
-was written. This report is not a kernel-check receipt. Any source change requires
-a renewed fingerprint and review of the change; the promotion recommendation
-below is conditional on successful strict checks of the exact accepted sources.
+**Verification condition:** only `NativeBaseStageLimitingFredholm.lean` has a
+recorded strict pass at this review checkpoint. The reviewer inspected its
+receipt: the source hash matches the row below, Lean 4.36.0 ran with
+`warningAsError=true`, exit code was zero, elapsed time was 49.611 seconds, the
+recorded source/import/configuration inputs were stable, all six output artifacts
+were recorded, and the log was empty. The other nine implementation modules and
+the exhaustive actual-origin, export, declaration-kind and recursive-axiom audit
+remain pending. This report does not replace the strict receipts. Any source
+change requires a renewed fingerprint and review of the change; the promotion
+recommendation below is conditional on successful strict checks of all the exact
+accepted sources.
+
+The refresh at this HEAD changes only the Fredholm module relative to the first
+reviewed implementation snapshot. The other nine implementation hashes and the
+reviewed manuscript are unchanged. The compiler-driven changes open the existing
+`Matrix.Norms.Operator` scope, install completeness of each actual `StripW1p`
+factor from its definition as a closed submodule, and omit an unused section
+`[DecidableEq E]` assumption from the product Fredholm theorem. They add no
+mathematical premise and do not change the original witnesses, product
+derivative, energy/class contracts or scope conclusions below.
 
 Only this review file is written by the independent reviewer. No Lean source,
 paper, action status, dependency or layout is modified here.
@@ -98,7 +113,11 @@ constant-energy input, not a conservation premise about a limiting sequence.
 proves Fredholmness and index additivity for the full normalized product
 derivative. It uses finite-product Fredholm/index results and the bounded source
 and target coordinate equivalences. The statement now includes the required
-`[DecidableEq V]` instance.
+`[DecidableEq V]` instance. Completeness of each actual source factor is supplied
+by `Submodule.topologicalClosure.completeSpace`, since `StripW1p` is defined as
+the topological closure of the strip-core span in the complete jet `Lp` space.
+This verifies the hypotheses of `fredholm_index_piMap` without adding a
+completeness premise to the public theorem.
 
 `localSection_of_hasIndex` extracts a realized local nonlinear section and its
 actual derivative from each retained `TrineSpatialSectionHasIndex` witness.
@@ -272,7 +291,7 @@ normalized.
 | --- | --- | --- |
 | 1 | `JainFirst/Pairwise/NativeBaseStageLimitingIndexLocal.lean` | `0d63c12906a66e026f219ada8afbdd880847f158aa93e3ac70143065b1c60c49` |
 | 2 | `JainFirst/Pairwise/NativeBaseStageLimitingIndex.lean` | `d34a70a80c61d44aa7b3a9dca76e1ec95813df570ce101297e8fa2088cf4570f` |
-| 3 | `JainFirst/Pairwise/NativeBaseStageLimitingFredholm.lean` | `2dd75f3799796a8fda1d6289d2414d1ffcc771d69d51fe8021275ac80c164165` |
+| 3 | `JainFirst/Pairwise/NativeBaseStageLimitingFredholm.lean` | `7b0f5c7ddee20f357490a78e1044f80d0a62cc3e57696a3995bde0795b95dfcb` |
 | 4 | `JainFirst/Pairwise/NativeBaseStageLimitingSection.lean` | `78aba4dea08b2b440100d24f2f63d156393238a0e9c22348d027c03ac51967ee` |
 | 5 | `JainFirst/Pairwise/NativeBaseStageLimitingSelection.lean` | `dcf6a3b142bed8eba9f37fbc82a52ffb57f5f4bdb15bf3101d7f4c476ee86500` |
 | 6 | `JainFirst/Pairwise/NativeBaseStageLimitingProfiles.lean` | `a9ef547e7e288c9cd2a1515040475dc83254256ae72ed90f069c1bf4d32006c9` |
@@ -282,7 +301,7 @@ normalized.
 | 10 | `JainFirst/Pairwise/NativeAllStageLowDimConservationSelection.lean` | `ddcb79452cdc81267c9965609ae2fb605a8c6e2b9dccea1a37f07ea1607efe60` |
 
 Aggregate digest:
-`7153c5989691571be7d0555d5a2453edccd10b3618e70505178ed119189c7ed5`.
+`1035299115344bcb394ab6bad0d80713391e61c1c90280617dabff700f1c9f16`.
 
 Reproduce from the repository root with Python:
 

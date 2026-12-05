@@ -22,7 +22,7 @@ is used: the product section's own derivative is computed directly.
 @[expose] public noncomputable section
 
 open Function Manifold Set TauCeti
-open scoped BigOperators ContDiff ENNReal Manifold
+open scoped BigOperators ContDiff ENNReal Manifold Matrix.Norms.Operator
 
 namespace JainFirst.Pairwise.NativeBaseStageLimiting
 
@@ -40,6 +40,7 @@ local instance baseLimitingFredholmExponent : Fact ((1 : ℝ≥0∞) ≤ 4) := �
 variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   (G : Graph V E) (φ : ∀ v, Fin 3 ≃ G.Incident v)
 
+omit [DecidableEq E] in
 /-- Full Fredholmness and integer additivity for the literal normalized
 base derivative, on its original weighted source and residual target. -/
 theorem baseStripNormalizedDerivative_fredholm_index [DecidableEq V]
@@ -51,6 +52,8 @@ theorem baseStripNormalizedDerivative_fredholm_index [DecidableEq V]
       (baseStripNormalizedDerivative G φ r hr δ planes 4 L).index =
         ∑ v, (L v).index := by
   classical
+  let : ∀ v : V, CompleteSpace (StripW1p δ (planes v) 4) :=
+    fun _ ↦ Submodule.topologicalClosure.completeSpace _
   obtain ⟨hFred, hIndex⟩ := fredholm_index_piMap L hL
   refine ⟨(hFred.comp_equiv (baseStripNormalizedSource G φ r hr δ planes 4)).equiv_comp
     (baseStripNormalizedTarget G φ r hr 4).symm, ?_⟩
