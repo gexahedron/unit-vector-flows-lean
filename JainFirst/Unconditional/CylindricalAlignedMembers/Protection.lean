@@ -52,7 +52,7 @@ compact final-frame locus used by the collar proof. -/
 theorem compactVariation_eq (s : Finset E) :
     compactVariation hQ s = compactEndVariation Q edge s := by
   ext q
-  simp only [compactVariation, compactEndVariation, mem_setOf_eq, memberCompactEnds_eq]
+  simp only [compactVariation, compactEndVariation, mem_ofPred_eq, memberCompactEnds_eq]
   rfl
 
 theorem compactVariation_closure_eq (s : Finset E) :
