@@ -3937,21 +3937,27 @@
     {
       "id": "uniform-right-inverse--proper-stage",
       "title": "Invert proper-stage face operators",
-      "statement": "The full physical selected-stage broken-pair splice derivative has a right inverse with norm bounded uniformly for all sufficiently large neck lengths.",
+      "statement": "For a member P of the class of ordinary-stage-data whose retained completed sections have onto linearization at every strip of every stage s ≠ ∅ (mixed-regularity), its weight δ, every stage s ≠ ∅ and every matching broken pair (u, v) of P(s): there is a bound M, fixed before the neck parameter, such that for all sufficiently large R the derivative at the centre of the restored completed equation of the retained uniformly framed restored preglue of the pair at neck length R (strip-gluing--stage-uniform-frames) has a right inverse of norm at most M.",
       "status": "open",
       "needs": [
         "mixed-regularity",
         "strip-gluing--stage-preglue",
-        "preglue-error--proper-stage"
+        "preglue-error--proper-stage",
+        "strip-gluing--stage-uniform-frames"
       ],
       "files": [
-        "JainFirst/NativeInterface/V2/Gluing.lean"
+        "JainFirst/NativeInterface/V2/Gluing.lean",
+        "JainFirst/Unconditional/StageGluing/RightInverse/Interfaces.lean",
+        "JainFirst/Unconditional/StageGluing/RightInverse/Assembly.lean",
+        "JainFirst/Unconditional/StageGluing/RightInverse/Frames.lean",
+        "JainFirst/Unconditional/StageGluing/RightInverse/Audit.lean"
       ],
-      "evidence": "Unmet obligation in the original record; supporting references do not establish this claim.",
+      "evidence": "Unmet obligation in the original record; supporting references do not establish this claim. Update, 5 Dec (survey, tracked in blueprint/evidence/stage-gluing-nonlinear-referee.md): read literally the old statement is not provable — 'the' splice derivative is not defined, because a restored preglue leaves its transport free and a change of frame costs a factor of the size of its derivative, so no bound for every restored preglue follows from the inputs (it is expected to fail for transports oscillating on the neck; not formalized); and the base stage would need mixed-regularity--base-stage. The survey found no obstruction to the form with some restored preglue (Lean shape UniformRightInverseProperStage and companions, StageGluing/RightInverse/Interfaces.lean, not proved). That shape is weaker than the statement above, which binds the inverse to the retained family of strip-gluing--stage-uniform-frames. Proved reductions of that shape: the general fixed-weight splice engine applies unchanged (uniformRightInverse_of_models, uniformRightInverseProperStage_of_packages, Assembly.lean) and the cut-off step is done (splicedComparison_of_frameData, uniformRightInverseProperStage_of_frames, Frames.lean). They give the statement above when the retained family is the family of SplicedFrameData (Frames.lean). Remaining packages, about 4,500–7,200 lines: right inverses of the two exterior models and of the neck model from the regularity of the pieces; the spliced transport and its restored preglue (shared with strip-gluing--stage-uniform-frames); the exterior and the middle symbol defects, the middle one on the neck window where the preglue is not a solution. The old file pointer JainFirst/NativeInterface/V2/Gluing.lean is an unrelated collar interface.",
       "legacyId": "uniform-right-inverse",
       "group": "Nonlinear gluing",
       "paper": "foundations",
-      "paperLabel": "Analytic foundations"
+      "paperLabel": "Analytic foundations",
+      "assumptions": "The operator is the derivative at the centre of the literal restored equation of the literal preglue, between the weight-δ completion of its moving trace planes and L⁴; its source depends on the neck length and on the retained transport, so the statement is about the one retained family of strip-gluing--stage-uniform-frames, the same on which the nonlinear estimate and the correction are used. If the retained family is not built as the family of SplicedFrameData (StageGluing/RightInverse/Frames.lean), the comparison of its frames with a spliced frame (a frame change whose first derivative is bounded by the frame bounds) is part of this action. Any bounded right inverse serves the Newton step; nothing is asked about the kernel. Uniformity is per broken pair. The base stage is not covered: it needs mixed-regularity--base-stage."
     },
     {
       "id": "uniform-right-inverse--continuation",
@@ -18595,14 +18601,15 @@
         "ordinary-stage-data--chord-finiteness",
         "preglue-error--proper-stage",
         "uniform-right-inverse--proper-stage",
-        "nonlinear-estimates--proper-stage"
+        "nonlinear-estimates--proper-stage",
+        "strip-gluing--stage-uniform-frames"
       ],
       "files": [
         "JainFirst/StripGluingNewton.lean",
         "JainFirst/Pairwise/GraphEndpoint.lean"
       ],
       "assumptions": "Use the same P(s), original weight, full ends and complete finite broken-pair carrier; choose one common eventual neck threshold before its corrections and retain those corrections thereafter.",
-      "evidence": "The actual P residual estimate, full physical splice inverse and nonlinear estimates must be discharged in proving this existence action. The S-only inverse and Newton construction do not supply them. No smoothness, physical finite-energy or collar conclusion is included.",
+      "evidence": "The actual P residual estimate, full physical splice inverse and nonlinear estimates must be discharged in proving this existence action. The S-only inverse and Newton construction do not supply them. No smoothness, physical finite-energy or collar conclusion is included. Update, 5 Dec (uniform frames): the restored preglues produced by preglue-error--proper-stage keep a rotation transport and a coordinate tube chosen separately for each neck length, with no bound uniform in the neck length, and the source space of the restored equation depends on that transport. The Newton step needs the error bound, the right inverse and the nonlinear estimate for one and the same restored preglue: take the retained family of strip-gluing--stage-uniform-frames. On it the nonlinear estimate is Formalized (framedRemainderEstimate, StageGluing/Nonlinear/Main.lean; fit with the Newton step in ConsumerFit.lean), the right inverse is uniform-right-inverse--proper-stage (stages s ≠ ∅), and the error bound has to be transferred from the restored preglue of preglue-error--proper-stage to the retained one: the norm of the centre value is the weighted norm of the physical residual of the common preglue map and does not depend on the frame (Lean shape RestoredErrorForEvery, StageGluing/RightInverse/Interfaces.lean, stated for s ≠ ∅, not proved; this transfer is owned by this action). At the base stage ∅ the Newton step also needs a uniform right inverse, which no node owns: uniform-right-inverse--proper-stage covers only s ≠ ∅, and an inverse at ∅ would need mixed-regularity--base-stage. Until it is decided whether this action is required at ∅, it is closable only for stages s ≠ ∅.",
       "legacyId": "strip-gluing",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -18693,7 +18700,7 @@
         "JainFirst/Pairwise/OrdinaryStagePreglueSection.lean"
       ],
       "assumptions": "Use the actual selected P datum, original positive weight and its broken-pair preglue; choose the uniform bounds before the neck parameter.",
-      "evidence": "The literal broken-pair preglue of the same selected OrdinaryStageFamily now carries its actual restored native completed equation at the unchanged positive weight. Its centre value is the genuine weighted physical residual, and the full displaced smooth core satisfies the actual residual identity with original boundaries and full exterior chord paths. The selected height-stage estimate transfers through a fixed middle-chart comparison and an isometric centre frame; the base uses every original vertex factor, exact base Hamiltonian/flow reindexing and the retained BasePregluePacket. The final all-stage constructor includes the empty stage, and the disjoint final stage is vacuous. Rates and comparison constants, and then the broken-pair error constant, are fixed before the neck parameter R. No simultaneous product-end nondegeneracy or weight reselection is introduced. Strict local checks, exhaustive audit and independent full-action review passed. Uniform nonlinear remainder bounds, correction, native zero recovery and collars remain separate. See evidence/paper-analytic-attachments.json.",
+      "evidence": "The literal broken-pair preglue of the same selected OrdinaryStageFamily now carries its actual restored native completed equation at the unchanged positive weight. Its centre value is the genuine weighted physical residual, and the full displaced smooth core satisfies the actual residual identity with original boundaries and full exterior chord paths. The selected height-stage estimate transfers through a fixed middle-chart comparison and an isometric centre frame; the base uses every original vertex factor, exact base Hamiltonian/flow reindexing and the retained BasePregluePacket. The final all-stage constructor includes the empty stage, and the disjoint final stage is vacuous. Rates and comparison constants, and then the broken-pair error constant, are fixed before the neck parameter R. No simultaneous product-end nondegeneracy or weight reselection is introduced. Strict local checks, exhaustive audit and independent full-action review passed. Uniform nonlinear remainder bounds, correction, native zero recovery and collars remain separate. See evidence/paper-analytic-attachments.json. Update, 5 Dec (uniform frames): the restored preglue of this action is chosen for each neck length with its own transport and coordinate tube; its error bound does not depend on these choices, because the centre frame is an isometry (centreResidual_norm); no other bound uniform in the neck length is retained. Restored preglues with frame bounds fixed before the neck parameter are the Open action strip-gluing--stage-uniform-frames; the nonlinear estimate (nonlinear-estimates--proper-stage) is Formalized for every restored preglue with bounded frame data.",
       "legacyId": "strip-gluing",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -18702,21 +18709,60 @@
     {
       "id": "nonlinear-estimates--proper-stage",
       "title": "Bound the selected-stage nonlinear remainder",
-      "statement": "The original selected-stage completed equation satisfies the uniform nonlinear remainder estimate on its chosen source ball.",
-      "status": "open",
+      "statement": "For every member P of the class of ordinary-stage-data, its weight δ, every stage s (the base stage included), every auxiliary axes a and frame bounds Λ and r₀ > 0 there are a radius ρ > 0 and a constant K ≥ 0 such that, for every chord triple, every matching broken pair (u, v) of P(s), every neck length R and every restored completed equation B of the literal preglue of the pair at R (same P, weight, pair, preglue map and weighted physical residual as offset) whose retained frame data are bounded by (a, Λ, r₀) — auxiliary axes a, coordinate tube radius at least r₀, jet background (the true first jet of the straightened preglue core in the retained transport: time, position, frame matrices and their first strip derivatives) bounded by Λ on the closed strip — the closed ball of radius ρ of the source W^{1,4}_δ of B lies in the coordinate region of its tube, and the remainder N(x) = F(x) − F(0) − DF(0)x of the restored equation F of B, with DF(0) its actual derivative at the centre, satisfies ‖N(x) − N(y)‖ ≤ K(‖x‖ + ‖y‖)‖x − y‖ on that ball. The radius and the constant do not depend on the chords, the pair, the neck length or B. Restored preglues with frame bounds fixed before the neck parameter are the separate action strip-gluing--stage-uniform-frames.",
+      "status": "proved",
       "needs": [
-        "strip-gluing--stage-preglue"
+        "strip-gluing--stage-preglue",
+        "preglue-error--proper-stage"
       ],
       "files": [
+        "JainFirst/Unconditional/StageGluing/Nonlinear/Interfaces.lean",
+        "JainFirst/Unconditional/StageGluing/Nonlinear/Audit.lean",
+        "JainFirst/Unconditional/StageGluing/Nonlinear/Main.lean",
+        "JainFirst/Unconditional/StageGluing/Nonlinear/MainAudit.lean",
+        "JainFirst/Unconditional/StageGluing/Nonlinear/ConsumerFit.lean",
+        "JainFirst/Unconditional/StageGluing/Nonlinear/Estimate/Main.lean",
+        "JainFirst/Unconditional/StageGluing/Nonlinear/Estimate/SubBall.lean",
+        "JainFirst/Unconditional/StageGluing/Nonlinear/Estimate/Audit.lean",
+        "JainFirst/Unconditional/StageGluing/Nonlinear/Lipschitz/Main.lean",
+        "JainFirst/Unconditional/StageGluing/Nonlinear/Lipschitz/ParamCoefficients.lean",
+        "JainFirst/Unconditional/StageGluing/Nonlinear/Lipschitz/Center.lean",
+        "JainFirst/Unconditional/StageGluing/Nonlinear/Lipschitz/CompactClass.lean",
+        "JainFirst/Unconditional/StageGluing/Nonlinear/Lipschitz/Audit.lean",
+        "JainFirst/Pairwise/OrdinaryStagePreglueEquation.lean",
+        "JainFirst/Pairwise/OrdinaryStagePreglueSection.lean",
         "JainFirst/StripGluingNewton.lean",
-        "JainFirst/Pairwise/GraphEndpoint.lean"
+        "JainFirst/Floer/V4/PairExistence/SpatialStripQuadratic.lean",
+        "JainFirst/Floer/V4/PairExistence/SpatialStripUniformValue.lean",
+        "JainFirst/Floer/V4/PairExistence/SpatialSpliceCompactQuadratic.lean"
       ],
-      "assumptions": "Use the actual selected P datum, original positive weight and its broken-pair preglue; choose the uniform bounds before the neck parameter.",
-      "evidence": "Explicit remaining attachment; no completion is inferred from the supporting abstract or restricted theorems.",
+      "assumptions": "Finite graph G with incidence enumeration φ; any member P of the class and its positive weight δ (StageWeight; only 0 ≤ δ is used). The restored equation, its source and its derivative are those of an arbitrary restored preglue (the structure RestoredPreglue of preglue-error--proper-stage, not only the one that action retains): the source depends on the neck length and on the transport, the target L⁴ is fixed. The frame bounds restrict this universally quantified restored preglue; they bound its retained construction data (axes, tube radius, first jet of the straightened preglue core in its transport) and assume no estimate of the equation. No regularity and no right inverse is used. The estimate is the hypothesis of the Newton step of strip-gluing--stage-completed-correction for the same derivative that the right inverse inverts.",
+      "evidence": "framedRemainderEstimate (StageGluing/Nonlinear/Main.lean) is proved with no hypothesis beyond the graph data. Two packages: framedFibreLipschitz (Lipschitz/Main.lean) — the two actual coefficient maps of the restored equation (principal part and Hadamard factor of the zeroth residual) are Lipschitz in the fibre along the retained background, on a fibre ball and with a constant fixed by the stage and the frame bounds, because they depend on the core only through the background value and the tangent direction map at the base point, which range in a compact set determined by the bounds — and framedRemainderEstimate_of_fibreLipschitz (Estimate/Main.lean) — the generic quadratic estimate of a spatial strip tube on a sub-ball, with the Sobolev value bound that is uniform over all tubes and trace planes. Consequences: every restored preglue satisfies the estimate with constants from its own frame bounds (exists_remainderEstimateAt; each one is framed by its own axes, background norm and tube radius), and with framed restored preglues for all large necks the estimate holds in the consumer's order of choices (nonlinearEstimatesProperStage_of_framedExists). Fit with the Newton step: exists_zero_of_remainderEstimateAt (ConsumerFit.lean). The survey of this action (tracked with the referee report) found that the old wording presupposed a family of restored equations with controlled frames, which the restored preglues of preglue-error--proper-stage are not shown to be: their transport and tube are chosen separately for each neck length with no bound uniform in it, and a uniform statement over all restored preglues is not true (the structure admits tubes of arbitrarily small radius; survey argument, not formalized). Hence the frame class here and the separate action strip-gluing--stage-uniform-frames. Strict local Lean builds with receipts; enforced three-axiom audits (MainAudit.lean and the package audits); independent statement referee with its own compiled check (the derivative is the actual derivative of the literal restored equation and the operator the right inverse inverts; the estimate is the quadratic hypothesis of the Newton step; the frame class bounds only the true first jet, the axes and the tube radius; with the proved error theorem every stage and pair has, for all large necks, a restored preglue with the error bound and the estimate, its constants chosen after the neck length; only 0 ≤ δ is used; the consumer's assembly from a framed family with inverses): blueprint/evidence/stage-gluing-nonlinear-referee.md.",
       "legacyId": "strip-gluing",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
       "paperLabel": "§3"
+    },
+    {
+      "id": "strip-gluing--stage-uniform-frames",
+      "title": "Frame the restored preglues uniformly in the neck length",
+      "statement": "For every member P of the class of ordinary-stage-data, its weight δ, every stage s, chord triple and matching broken pair (u, v) of P(s) there are auxiliary axes a and bounds Λ and r₀ > 0, fixed before the neck parameter, and for all sufficiently large R a restored completed equation of the literal preglue of the pair at neck length R (same P, weight, pair, preglue map and weighted physical residual as offset) whose retained frame data are bounded by (a, Λ, r₀): auxiliary axes a, coordinate tube radius at least r₀, and jet background (time, straightened position, frame matrices and their first strip derivatives) bounded by Λ on the closed strip. This family is retained: the uniform right inverse and the correction are stated for it.",
+      "status": "open",
+      "needs": [
+        "strip-gluing--stage-preglue",
+        "preglue-error--proper-stage"
+      ],
+      "files": [
+        "JainFirst/Unconditional/StageGluing/Nonlinear/Interfaces.lean",
+        "JainFirst/Unconditional/StageGluing/RightInverse/Frames.lean",
+        "JainFirst/Pairwise/OrdinaryStagePreglueEquation.lean"
+      ],
+      "evidence": "Open. Found by the surveys of nonlinear-estimates--proper-stage and uniform-right-inverse--proper-stage (tracked in blueprint/evidence/stage-gluing-nonlinear-referee.md): no proved action supplies it. The restored preglues of preglue-error--proper-stage take their transport from a compact subdivision whose counts are chosen for each neck length and their tube radius from the generalized tube lemma for each neck length. Lean shapes, none proved: FramedRestoredPreglueExists with the package shapes UniformPreglueJets (a rotation transport of the straightened preglue whose jet is bounded uniformly in the neck length; nothing of this kind exists in the sources) and UniformFramedCoefficientSections (a uniform tube and coefficient section over a jet bound), and the checked assembly framedRestoredPreglueExists_of_packages (StageGluing/Nonlinear/Interfaces.lean). For the right inverse the transport must moreover agree off the neck with translated certified transports of the two strips up to a constant alignment, with comparison maps to the exterior and the neck models (SplicedFrameData, StageGluing/RightInverse/Frames.lean); build the family once in that form. Estimated 2,400–3,900 lines; the transport is the hard part.",
+      "legacyId": "strip-gluing",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "assumptions": "Use the same selected P, original positive weight, full ends and the literal preglue of strip-gluing--stage-preglue; only the auxiliary data (axes, transport, tube, background) of the restored equation is chosen here, with bounds before the neck parameter. Keep the one chosen family in the right inverse and in the correction. The norm of the centre value does not depend on the frame (centreResidual_norm), so the error bound of preglue-error--proper-stage transfers to this family; that transfer (Lean shape RestoredErrorForEvery) is not yet formalized and is a step of strip-gluing--stage-completed-correction."
     },
     {
       "id": "joint--base-hamiltonian",
