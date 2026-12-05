@@ -1,0 +1,94 @@
+name: Ordinary boundary strict validation
+
+on:
+  push:
+    branches:
+      - codex/verify-ordinary-boundary-20261205-cbf0
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ordinary-boundary-validation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  strict-ordinary-boundary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      ORDINARY_CI_DISABLE_PEER_REUSE: '1'
+      ORDINARY_CI_WORKFLOW_SHA: ${{ github.workflow_sha }}
+      ORDINARY_CI_WORKFLOW_REF: ${{ github.workflow_ref }}
+    steps:
+      - name: Set isolated runner paths
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          base = Path(os.environ['RUNNER_TEMP']) / 'ordinary-cbf0'
+          values = {
+              'ORDINARY_CI_BASE': base,
+              'ORDINARY_CI_SHARED_REPO': base / 'unit-vector-flows-lean',
+              'ORDINARY_CI_TOOLCHAIN': base / 'toolchain/lean-4.36.0-linux',
+          }
+          with open(os.environ['GITHUB_ENV'], 'a') as output:
+              for name, value in values.items():
+                  output.write(f'{name}={value}\n')
+          PY
+
+      - name: Check out the exact CI commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Prepare isolated worktree and verified Lean distribution
+        run: python3 .github/scripts/ordinary-boundary/prepare_ci.py
+
+      - name: Fetch exact pinned external caches without proof rebuilding
+        id: external-bootstrap
+        run: python3 -u .github/scripts/ordinary-boundary/bootstrap_external.py
+
+      - name: Restore receipt-guarded inherited project progress
+        id: project-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            ${{ env.ORDINARY_CI_BASE }}/build/lib/lean
+            ${{ env.ORDINARY_CI_BASE }}/build/receipts
+            ${{ env.ORDINARY_CI_BASE }}/build/logs
+          key: ordinary-boundary-v1-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ordinary-boundary-v1-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      - name: Build with at most three compilers and collect strict evidence
+        id: validation
+        run: python3 -u .github/scripts/ordinary-boundary/run_validation.py
+
+      - name: Package exact evidence and useful failure diagnostics
+        if: always()
+        run: python3 .github/scripts/ordinary-boundary/package_evidence.py
+
+      - name: Upload immutable validation evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ordinary-boundary-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.ORDINARY_CI_BASE }}/ci-artifact/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 3
+
+      - name: Save partial inherited progress for the next exact-input replay
+        if: always() && steps.validation.outcome != 'skipped'
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            ${{ env.ORDINARY_CI_BASE }}/build/lib/lean
+            ${{ env.ORDINARY_CI_BASE }}/build/receipts
+            ${{ env.ORDINARY_CI_BASE }}/build/logs
+          key: ordinary-boundary-v1-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.run_id }}-${{ github.run_attempt }}
