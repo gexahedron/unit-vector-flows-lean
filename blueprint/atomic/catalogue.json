@@ -14266,6 +14266,32 @@
       "assumptions": "Manuscript boundary structures (lines 740–766). The members Q(p)(s, false) keep the height Hamiltonian of the round datum and are round near every chord graph (frozen collars), so the uniform caps of the round height datum apply; ε(a) does not depend on U, Q or p. No regularity is used or asserted."
     },
     {
+      "id": "cylindrical-test-curves--image-end-weight-cap",
+      "title": "Cap the weights of the outgoing-image ends",
+      "statement": "With the manuscript boundary structures: for every height a with nondegenerate chord endpoints and finitely many end chords at the outgoing-image end indices, and every closed collar U of the chord starts of all end indices, there is ε(a, U) > 0 such that every δ ∈ (0, ε(a, U)) has the image-end weight property for every end family Q over U: for every stage s there are a rate r and a window η with δ < η ≤ r, chosen before the parameter and the strip, such that for every parameter p every strip of the final-frame equation of Q(p) at the index (insert edge s, true), between the vertex brane moved by the time-one height flow and the outgoing-image brane, has a frame with end readout jets at rate r, a bounded matrix derivative, a compact tube and weighted sections with Fredholm linearization at every weight in [0, η).",
+      "status": "proved",
+      "needs": [
+        "cylindrical-test-curves--fixed-boundary-structures",
+        "cylindrical-test-curves--end-perturbations",
+        "transverse-test-image--zero-h-final-frame"
+      ],
+      "files": [
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Interfaces.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Assembly.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Main.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Sections/Main.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Sections/Frame.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Sections/Audit.lean",
+        "JainFirst/Pairwise/CobordismFixedBoundaryFamilyUniformWeightFredholm.lean"
+      ],
+      "evidence": "imageEndWeightCap (ImageEnd/Main.lean:43) proves ImageEndWeightCap (Interfaces.lean:224) with no hypothesis, from imageUniformSections (Sections/Main.lean:258) by imageEndWeightCap_of_sections (Assembly.lean:80; minimum over the finitely many stages). imageUniformSections applies the generic family theorem exists_cobordismFixedBoundary_family_uniform_actualWeightedFredholm once per stage to the final frames of all members of all end families over the collar (so the rate and the window are chosen before the family, the parameter and the strip), with the seed end chords as labels, transversality from the endpoint nondegeneracy, the frozen set of the collar, and certified sphere-product frames (Sections/Frame.lean). Strict local builds with receipts; enforced three-axiom guards; independent statement referee with its own compiled check: blueprint/evidence/cylindrical-image-end-referee.md. Decision and survey: blueprint/evidence/cylindrical-end-regularity-decision.md.",
+      "legacyId": "cylindrical-test-curves",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "assumptions": "Manuscript boundary structures (lines 740–766). The equation of an outgoing-image end is read in its exact final frame: zero Hamiltonian, time-dependent complex structure, the vertex brane moved by the height flow, the image brane unchanged. The cap depends on the height and the collar (the frozen set depends on the collar), not on the end family or the parameter. No regularity is used or asserted."
+    },
+    {
       "id": "cylindrical-test-curves--end-escape-collar",
       "title": "Fix a collar that nonstationary end strips escape",
       "statement": "For every height a at which every end index has nondegenerate chord endpoints and finitely many end chords — in particular the one retained common height, without a new selection — there is a neighbourhood N of the chord starts of all end indices such that, for every collar U ⊆ N (closed, every chord start in its interior), every end family Q over U, every parameter p and every end index i (the outgoing-image indices and the stages ∅ and full included), every nonstationary strip u of Q(p)(i) between the vertex brane and the end brane of i has a nonempty open set of points (s, t) of the open strip at which (t, u(s, t)) lies in the permitted region of U, ∂ₜu − X_H(u) ≠ 0 and the time–target map is locally injective (the visit form RequiredVisits of the Sard–Smale engines); in particular u leaves the moving collar. At that height a collar U ⊆ N and an end family over U with the member properties of end-perturbations exist.",
@@ -14331,24 +14357,42 @@
     {
       "id": "cylindrical-test-curves--image-end-residual-regularity",
       "title": "Regularize the outgoing-image ends residually",
-      "statement": "For the retained end family Q over the escape collar, with the manuscript boundary structures, and the retained weight δ: for every stage s, residually many parameters p make every nonstationary strip of the end equation Q(p) at the index (insert edge s, true), between the vertex brane and the outgoing-image brane nativeTraceEdgeEndMap ∘ nativeStageParam (insert edge s), regular in a realized chart.",
-      "status": "open",
+      "statement": "With the manuscript boundary structures: for every height a with nondegenerate chord endpoints and finitely many end chords at the outgoing-image end indices, every closed collar U of the chord starts of all end indices, every end family Q over U whose members at the outgoing-image indices have the visits of the escape collar, and every weight δ with the image-end weight property: for every stage s (∅ and the stages containing the edge included; for edge ∈ s the index is (s, true)), residually many parameters p make every nonstationary strip of the end equation Q(p) at the index (insert edge s, true), between the vertex brane and the outgoing-image brane nativeTraceEdgeEndMap ∘ nativeStageParam (insert edge s), regular at δ in a realized chart.",
+      "status": "proved",
       "needs": [
         "cylindrical-test-curves--end-perturbations",
         "cylindrical-test-curves--fixed-boundary-structures",
         "cylindrical-test-curves--end-escape-collar",
-        "cylindrical-test-curves--end-family-weight-cap"
+        "transverse-test-image--zero-h-final-frame"
       ],
       "files": [
         "JainFirst/Unconditional/CylindricalEndData/Interfaces.lean",
-        "JainFirst/Pairwise/NativeCylindricalEndsSimultaneousImage.lean"
+        "JainFirst/Pairwise/NativeCylindricalEndsSimultaneousImage.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Embeddings.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Interfaces.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Assembly.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Main.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Audit.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Centres/FinalFrameFamily.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Centres/WeightedAt.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Centres/AmbientAction.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Centres/UniversalAt.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Centres/JointCentres.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Centres/Audit.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Residual/Generic.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Residual/Main.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Residual/Audit.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Transport/ChartTransport.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Transport/Generic.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Transport/Image.lean",
+        "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Transport/Audit.lean"
       ],
-      "evidence": "Not proved. The upper brane is not a stage brane and its time-1 structure Φ_*J₀ is not round, so the seed is a genuinely time-dependent path near its chords and the round compatible core of mixed-regularity does not apply; transporting the pair by Φ also moves the vertex brane, so it does not reduce to a stage pair. To prove directly: frozen-end decay with a parameter-independent admissible rate (constants and chart windows may depend on the strip), weighted Fredholm charts, universal surjectivity and the residual selection. Manifold-generic starting points: SpatialStripTube.spatialRelativeSection, surjective_stripWeightedUniversal_of_hilbertWindow, exists_actualStripStateRegular_badNeighborhood, residual_nativeRelative_good_of_local. Decision and survey: blueprint/evidence/cylindrical-end-regularity-decision.md.",
+      "evidence": "imageEndResidualRegularity (JainFirst/Unconditional/CylindricalEndData/ImageEnd/Main.lean:38) proves ImageEndResidualRegularity (Interfaces.lean:206; ImageEndWeight :182, ImageEndRegular :193) with no hypothesis, through imageEndResidualRegularity_of_packages (Assembly.lean:63) from three packages. Joint centres (imageJointCentres, Centres/JointCentres.lean:203; universal surjectivity Centres/UniversalAt.lean:94): joint smoothness of the final-frame family, the parameter section with the perturbation coefficient conjugated by the final-frame transport and read at the physical point, universal surjectivity at a visit, the joint section. Residual selection (imageFinalResidual, Residual/Main.lean:82): strata by pairs of seed chords, local nowhere-dense bad sets, ordered-end cover, a dense Gδ is residual. Frame transport (Transport.imageFrameTransport, Transport/Image.lean:151; generic Transport/Generic.lean:293): a realized chart and its regularity are transported between the final frame and the original frame (generic lemmas in both directions, Transport/Generic.lean; the norm bound of the height flow with constant 1). Final-frame strips correspond to end strips (exists_finalStrip_of_endStrip, Embeddings.lean:121); one residual set for all stages: imageEndRegular_allStages (Assembly.lean:92). The converse transport actualStripStateRegular_finalFrame_of_original is compiled for the diagonal split transfer and is not used here. Strict local builds with receipts; enforced three-axiom guards; independent statement referee with its own compiled check: blueprint/evidence/cylindrical-image-end-referee.md. Decision and survey: blueprint/evidence/cylindrical-end-regularity-decision.md.",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1",
-      "assumptions": "Manuscript boundary structures (lines 740–766): the round product structure J₀ on the vertex brane and on the stage branes, Φ_*J₀ on the outgoing image, for the actual retained Φ = nativeTraceEdgeEndMap. Same retained height a, collar, end family Q, weight δ and cylindrical families throughout; nothing is re-selected downstream. Only the true indices that contain the edge are used by the cylinder (the image of endIndex). A new selection inside Q; nothing is reduced to the stage theorem by transporting only the upper brane."
+      "assumptions": "Manuscript boundary structures (lines 740–766): the round product structure J₀ on the vertex brane and on the stage branes, Φ_*J₀ on the outgoing image. The statement is for every height with the image-end hypotheses, every collar and every end family with visits, so it applies to the retained height, the collar inside the escape neighbourhood and the retained end family without a new selection; the image-end weight property (ImageEndWeight, Interfaces.lean:182) is: δ > 0 and, for every stage s, a rate r and a window η with δ < η ≤ r, chosen before the parameter and the strip, such that every strip of the final-frame equation of every Q(p) at (insert edge s, true) has end readout jets at the rate r and realized weighted sections with Fredholm linearization at every weight in [0, η) — a decay and Fredholm property, not regularity; it holds below the cap of cylindrical-test-curves--image-end-weight-cap, and the retained weight is taken there by cylindrical-test-curves--end-family-weight-cap. A new selection inside Q; nothing is reduced to the stage theorem by transporting only the upper brane. The equation is read in its exact final frame (zero Hamiltonian, time-dependent structure) and regularity is transported back to the original frame: the same strip, the literal vertex brane and end brane of (insert edge s, true), the same weight δ, section map and core point (the height flow is a product of rotations, so the frame comparison constant is unchanged). Only the true indices that contain the edge are used by the cylinder. One residual set for all stages: imageEndRegular_allStages; the tuple selection over all indices is end-data-regularity."
     },
     {
       "id": "cylindrical-test-curves--aligned-reference-cylinder",
@@ -14422,7 +14466,7 @@
     {
       "id": "cylindrical-test-curves--end-family-weight-cap",
       "title": "Bound weights before end selection",
-      "statement": "Produce one cap β > 0 such that every weight in (0, β) is admissible for every end datum Q(p) and for every member F(p, s)(b) of the associated cylindrical families, over all parameters (p, b): below the end spectral gaps, inside the uniform Fredholm windows below the continuation cap, and not above the cap ε(a) of cylindrical-test-curves--false-end-weight-cap, so that the retained weight has the false-end weight property for the retained end family.",
+      "statement": "Produce one cap β > 0 such that every weight in (0, β) is admissible for every end datum Q(p) and for every member F(p, s)(b) of the associated cylindrical families, over all parameters (p, b): below the end spectral gaps, inside the uniform Fredholm windows below the continuation cap, not above the cap ε(a) of cylindrical-test-curves--false-end-weight-cap and not above the cap ε(a, U) of cylindrical-test-curves--image-end-weight-cap at the retained collar U, so that the retained weight has the false-end weight property and the image-end weight property for the retained end family.",
       "status": "open",
       "needs": [
         "cylindrical-test-curves--end-perturbations",
@@ -14430,18 +14474,19 @@
         "cylindrical-test-curves--all-strip-fredholm",
         "continuation-analysis--common-weight",
         "cylindrical-test-curves--false-end-weight-cap",
-        "cylindrical-test-curves--member-end-gaps"
+        "cylindrical-test-curves--member-end-gaps",
+        "cylindrical-test-curves--image-end-weight-cap"
       ],
       "files": [
         "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",
         "JainFirst/Unconditional/CylindricalFredholm/Main.lean"
       ],
-      "evidence": "Not proved. Over the Cayley references, familyCountCap (JainFirst/Unconditional/CylindricalFredholm/Main.lean) gives a cap for all members F(s)(b) and familyJointCountSpectralWeight its compatibility with the compact spectral realizations; the attachment of the uniform Fredholm theorem to the joint parameter (p, b) and the cap of the continuation lane (which must use the family windows, not only the baseline window) are missing. Decision and survey: blueprint/evidence/cylindrical-regularity-decision.md. Update, 5 Dec (consult 022): the cap has to contain every bound that the two residual end actions and the cylindrical classes use — the parameter-independent decay rate of the outgoing-image ends, the Fredholm windows, the end spectral gaps (the end operators read the structure only along chords, where every member equals the seed), the planar gap of the diagonal splitting and the continuation cap. Update, 5 Dec (consult 023): this action carries the combined positive cap below the joint Fredholm windows of cylindrical-test-curves--all-strip-fredholm for all stages, profiles and (p, b) — not inferred from caps chosen separately for each p — and below the end gaps of every member (cylindrical-test-curves--member-end-gaps, the ∀-form transfer applied to the retained seed weight and gaps, which replaces the seed cylindrical-test-curves--common-spectral-weight as input).",
+      "evidence": "Not proved. Over the Cayley references, familyCountCap (JainFirst/Unconditional/CylindricalFredholm/Main.lean) gives a cap for all members F(s)(b) and familyJointCountSpectralWeight its compatibility with the compact spectral realizations; the attachment of the uniform Fredholm theorem to the joint parameter (p, b) and the cap of the continuation lane (which must use the family windows, not only the baseline window) are missing. Decision and survey: blueprint/evidence/cylindrical-regularity-decision.md. Update, 5 Dec (consult 022): the cap has to contain every bound that the two residual end actions and the cylindrical classes use — the parameter-independent decay rate of the outgoing-image ends, the Fredholm windows, the end spectral gaps (the end operators read the structure only along chords, where every member equals the seed), the planar gap of the diagonal splitting and the continuation cap. Update, 5 Dec (consult 023): this action carries the combined positive cap below the joint Fredholm windows of cylindrical-test-curves--all-strip-fredholm for all stages, profiles and (p, b) — not inferred from caps chosen separately for each p — and below the end gaps of every member (cylindrical-test-curves--member-end-gaps, the ∀-form transfer applied to the retained seed weight and gaps, which replaces the seed cylindrical-test-curves--common-spectral-weight as input). Update, 5 Dec (image ends): the image part is the proved cylindrical-test-curves--image-end-weight-cap (imageEndWeightCap, ImageEnd/Main.lean:43): ε(a, U) > 0 from the height and the collar, below which every weight has the image-end weight property for every end family over U; this action takes the minimum with it.",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1",
-      "assumptions": "Finite graph and incidence data, 0 < R < 1/8, the fixed edge, the reference structure and the upper boundary structures, the buffered test window, the one retained common height a with its endpoint nondegeneracy and finite chord carriers, and the actual end branes. Selection order (consult 021): height a; end family Q(p) and cylindrical families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s for each stage. Every downstream action uses the same Q(p*), families, weight and A*_s = F(p*, s)(b*_s). The cap is produced before any regular selection. The retained cylindrical weight δ is fixed once in (0, β) here, before p* and b*_s; a weight that is already retained is never shrunk without proof."
+      "assumptions": "Finite graph and incidence data, 0 < R < 1/8, the fixed edge, the reference structure and the upper boundary structures, the buffered test window, the one retained common height a with its endpoint nondegeneracy and finite chord carriers, and the actual end branes. Selection order (consults 021, 022): height a; one collar U inside the escape neighbourhood; end family Q(p) over U and cylindrical families F(p, s); one weight cap for all (p, b), taken after the collar, since the cap ε(a, U) of cylindrical-test-curves--image-end-weight-cap depends on it; the retained weight δ; the regular end tuple p*; then b*_s for each stage. Every downstream action uses the same Q(p*), families, weight and A*_s = F(p*, s)(b*_s). The cap is produced before any regular selection. The retained cylindrical weight δ is fixed once in (0, β) here, before p* and b*_s; a weight that is already retained is never shrunk without proof."
     },
     {
       "id": "cylindrical-test-curves--end-data-regularity",
