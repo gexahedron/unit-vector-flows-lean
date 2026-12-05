@@ -26,7 +26,7 @@ import all JainFirst.Floer.RoundDiscProductEquatorLiftedEvaluation
 order of the darts is preserved whether the active hemisphere is the
 left or right factor; only that factor is normalized. -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Complex Function Manifold MeasureTheory Set TauCeti Topology
 open JainFirst.Floer JainFirst.DiscSobolev
@@ -39,18 +39,24 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 3500000
 set_option synthInstance.maxHeartbeats 150000
 
+local instance graphStageDiscIntrinsicEvaluationProductSubmoduleNormedSpace
+    {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (S : Submodule ℝ X) : NormedSpace ℝ S :=
+  SubmoduleClass.toNormedSpace (𝕜 := ℝ) (R := ℝ) S
+
 variable {q : ℝ≥0} [Fact (1 ≤ (q : ℝ≥0∞))]
 
-local notation "F" => EuclideanSpace ℝ (Fin 2)
+local notation "F₂" => EuclideanSpace ℝ (Fin 2)
 local notation "μ" => surfaceMeasure compactDiscNorm Floer.openDisc
 local notation "Pₘ" => roundTorusMovingHemisphereDiscNativePlanes
 local notation "P꜀" => roundDiscEquatorNativePlanes
-local notation "ι" => (fun z : Circle ↦ (roundDiscSphereEquatorPoint z).val)
+local notation "ι" => (fun z : Circle ↦ Subtype.val (roundDiscSphereEquatorPoint z))
 
 /-- The unchanged canonical equator section has its literal circle lift. -/
 def graphStageEquatorNativeEvaluation (hq : 2 < q) (a : Circle) :
     let d := graphStageActiveEquatorRegularSection hq a
     GraphDiscNativeEvaluation (𝓡 1) ι d.U d.map d.linearization := by
+  refine Classical.choice ?_
   let d := graphStageActiveEquatorRegularSection hq a
   obtain ⟨U, eval, hU, h0, he0, hlift, hder, honto⟩ :=
     exists_roundDiscEquatorNativeLiftedEvaluation hq a
@@ -61,7 +67,7 @@ def graphStageEquatorNativeEvaluation (hq : 2 < q) (a : Circle) :
     evaluation := eval, evaluation_zero := he0,
     lift := hlift, derivative := fderiv ℝ eval 0,
     hasFDerivAt_zero := hder, kernel_onto := honto }
-  exact e.restrictBase d.U d.open_U (d.core_subset d.zero_core)
+  exact ⟨e.restrictBase d.U d.open_U (d.core_subset d.zero_core)⟩
 
 /-- Exact native pair evaluation when the original left dart is active. -/
 def graphStageActivePairNativeEvaluationLeft (hq : 2 < q) (k : Bool) (a c : Circle) :
@@ -71,7 +77,7 @@ def graphStageActivePairNativeEvaluationLeft (hq : 2 < q) (k : Bool) (a c : Circ
       (graphCliffordFactorPlanes true) P꜀ TiltedTorus.sphereStructure TiltedTorus.sphereStructure
       (graphCliffordFactorMap hq k a true 0) (roundDiscSphereEquatorPoint c).val
       roundDiscSphereEquator roundDiscSphereEquator 3 1 da dc
-    GraphDiscNativeEvaluation ((𝓡 1).prod (𝓡 1)) (Prod.map ι ι)
+    GraphDiscNativeEvaluation (X := d.normalization.slice.ker) ((𝓡 1).prod (𝓡 1)) (Prod.map ι ι)
       (Subtype.val ⁻¹' d.U) (fun x z ↦ d.map x.val z)
       (d.linearization.comp d.normalization.slice.ker.subtypeL) := by
   let da := graphCliffordActivePhysicalSlicedSection hq k a
@@ -82,9 +88,10 @@ def graphStageActivePairNativeEvaluationLeft (hq : 2 < q) (k : Bool) (a c : Circ
     roundDiscSphereEquator roundDiscSphereEquator 3 1 da dc
   let σ := (graphActiveHemisphereDiscNormalization hq).slice
   let G := roundDiscProductSliceEquiv (Q := P꜀) σ
-  let T := (roundDiscProductLpEquiv (E := F) (F := F) (p := (q : ℝ≥0∞)) μ).symm
+  let T := (roundDiscProductLpEquiv (E := F₂) (F := F₂) (p := (q : ℝ≥0∞)) μ).symm
   let e := ((graphCliffordActiveNativeEvaluation hq k a).prod
-    (graphStageEquatorNativeEvaluation hq c)).sourceEquiv G T
+    (graphStageEquatorNativeEvaluation hq c)).sourceEquiv
+      (X' := d.normalization.slice.ker) G T
   exact e.restrictBase (Subtype.val ⁻¹' d.U)
     (d.open_U.preimage continuous_subtype_val) (d.core_subset d.zero_core)
 
@@ -96,7 +103,7 @@ def graphStageActivePairNativeEvaluationRight (hq : 2 < q) (k : Bool) (a c : Cir
       P꜀ (graphCliffordFactorPlanes true) TiltedTorus.sphereStructure TiltedTorus.sphereStructure
       (roundDiscSphereEquatorPoint c).val (graphCliffordFactorMap hq k a true 0)
       roundDiscSphereEquator roundDiscSphereEquator 1 3 dc da
-    GraphDiscNativeEvaluation ((𝓡 1).prod (𝓡 1)) (Prod.map ι ι)
+    GraphDiscNativeEvaluation (X := d.normalization.slice.ker) ((𝓡 1).prod (𝓡 1)) (Prod.map ι ι)
       (Subtype.val ⁻¹' d.U) (fun x z ↦ d.map x.val z)
       (d.linearization.comp d.normalization.slice.ker.subtypeL) := by
   let dc := graphStageActiveEquatorRegularSection hq c
@@ -107,9 +114,10 @@ def graphStageActivePairNativeEvaluationRight (hq : 2 < q) (k : Bool) (a c : Cir
     roundDiscSphereEquator roundDiscSphereEquator 1 3 dc da
   let σ := (graphActiveHemisphereDiscNormalization hq).slice
   let G := graphStageActiveRightSliceEquiv (P := P꜀) σ
-  let T := (roundDiscProductLpEquiv (E := F) (F := F) (p := (q : ℝ≥0∞)) μ).symm
+  let T := (roundDiscProductLpEquiv (E := F₂) (F := F₂) (p := (q : ℝ≥0∞)) μ).symm
   let e := ((graphStageEquatorNativeEvaluation hq c).prod
-    (graphCliffordActiveNativeEvaluation hq k a)).sourceEquiv G T
+    (graphCliffordActiveNativeEvaluation hq k a)).sourceEquiv
+      (X' := d.normalization.slice.ker) G T
   exact e.restrictBase (Subtype.val ⁻¹' d.U)
     (d.open_U.preimage continuous_subtype_val) (d.core_subset d.zero_core)
 

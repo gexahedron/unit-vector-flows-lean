@@ -16,8 +16,8 @@ import all JainFirst.Pairwise.GraphStageNativeFibre
 
 The constructed section retains the original full integral class,
 original marked conformal quotient point and original boundary evaluation.
-The literal intrinsic chart evaluation has a derivative onto the same
-retained sliced kernel. All active and inactive factors are constructed
+The literal intrinsic chart evaluation has a derivative surjective on the
+same retained sliced kernel. All active and inactive factors are constructed
 internally, without an analytic rank premise.
 -/
 
@@ -33,13 +33,18 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1500000
 
+local instance graphStageIntrinsicCoverageSliceNormedSpace
+    {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (S : Submodule ℝ X) : NormedSpace ℝ S :=
+  SubmoduleClass.toNormedSpace (𝕜 := ℝ) (R := ℝ) S
+
 variable {E : Type} [Fintype E] [DecidableEq E]
 
 /-- Every original native mixed-stage Maslov-two evaluation-fibre point
 has one actual physical section whose retained marked source slice
 charts its original full-class conformal quotient. The same record
 retains actual full and sliced regularity, both physical source orbits,
-and the genuine intrinsic marked-evaluation derivative onto its sliced kernel. -/
+and the genuine intrinsic marked-evaluation derivative surjective on its sliced kernel. -/
 theorem exists_graphStageNativeFibreIntrinsicSection {V : Type} [Fintype V]
     (G : Graph V E) (φ : ∀ v, Fin 3 ≃ G.Incident v)
     {q : ℝ≥0} [Fact (1 ≤ (q : ℝ≥0∞))] (hq : 2 < q) (s : Finset E) (p₀ : edgeStage s)
@@ -51,7 +56,8 @@ theorem exists_graphStageNativeFibreIntrinsicSection {V : Type} [Fintype V]
       ∃ planes : ℂ → Submodule ℝ (Dart E → EuclideanSpace ℝ (Fin 2)),
         ∃ D : GraphDiscNativeMarkedSection (p := (q : ℝ≥0∞)) planes
           (potentialProductStructure (Dart E)) u (2 * (Fintype.card E : ℤ) + 2),
-          Nonempty (GraphDiscNativeEvaluation (nativeStageModel s) (nativeStageParam s)
+          Nonempty (GraphDiscNativeEvaluation (X := D.normalization.slice.ker)
+            (nativeStageModel s) (nativeStageParam s)
             (Subtype.val ⁻¹' D.U) (fun x z ↦ D.map x.val z)
             (D.linearization.comp D.normalization.slice.ker.subtypeL)) := by
   rcases a with ⟨⟨B,hμ⟩,⟨a,ha⟩⟩

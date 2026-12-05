@@ -15,6 +15,7 @@ import all JainFirst.Floer.RoundTorusMovingHemisphereDiscScalarSlice
 import all JainFirst.Floer.RoundTorusMovingHemisphereDiscFrameRead
 import all JainFirst.Floer.RoundTorusMovingHemisphereDiscActiveInversionSphere
 import all JainFirst.Floer.RoundTorusMovingHemisphereDiscScalarTube
+import all JainFirst.DiscSobolev
 
 /-!
 # Intrinsic first-mark evaluation for both physical hemispheres
@@ -26,7 +27,7 @@ centre slice, and its kernel preimages come from the actual scalar CR
 kernel on that slice.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Complex Function Manifold MeasureTheory Set TauCeti Topology
 open JainFirst.Floer JainFirst.DiscSobolev
@@ -38,6 +39,11 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2200000
 set_option synthInstance.maxHeartbeats 140000
+
+local instance graphActiveHemisphereIntrinsicEvaluationSubmoduleNormedSpace
+    {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (S : Submodule ℝ X) : NormedSpace ℝ S :=
+  SubmoduleClass.toNormedSpace (𝕜 := ℝ) (R := ℝ) S
 
 local notation "F" => EuclideanSpace ℝ (Fin 2)
 local notation "V" => EuclideanSpace ℝ (Fin 1)
@@ -58,13 +64,13 @@ variable {q : ℝ≥0} [Fact (1 ≤ (q : ℝ≥0∞))]
 
 local notation "W" => RoundTorusMovingHemisphereDiscNativeGraph (q := q)
 local notation "G" => roundTorusMovingHemisphereDiscNativeEquiv (q := q)
-local notation "σ" hq => (graphActiveHemisphereDiscNormalization hq).slice
+local notation "σ" hq => GraphDiscSliceNormalization.slice (graphActiveHemisphereDiscNormalization hq)
 local notation "D" => roundTorusMovingHemisphereDiscNativeResidual (q := q)
 local notation "b₁" => (⟨1, by simp⟩ : closedDisc)
 
 /-- Literal real boundary readout, before the physical hemisphere sign. -/
 def graphHemisphereNativeMarkedRead (hq : 2 < q) : W →L[ℝ] ℝ :=
-  (1 / 2 : ℝ) • (Complex.reCLM.comp (L.toContinuousLinearMap.comp
+  (1 / 2 : ℝ) • (Complex.reCLM.comp ((L).toContinuousLinearMap.comp
     ((ContinuousMap.evalCLM ℝ b₁).comp (roundTorusMovingHemisphereDiscNativeValue hq))))
 
 theorem graphHemisphereNativeMarkedRead_lift (hq : 2 < q) (a : Circle) (x : W) :
@@ -73,7 +79,7 @@ theorem graphHemisphereNativeMarkedRead_lift (hq : 2 < q) (a : Circle) (x : W) :
         roundTorusMovingHemisphereDiscNativeMap hq a x 1 := by
   obtain ⟨r, hr, hm⟩ := roundTorusMovingHemisphereDiscNativeMap_real_boundary hq a x (1 : Circle)
   have hr' : L (roundTorusMovingHemisphereDiscNativeValue hq x b₁) = (r : ℂ) := by
-    simpa only [Circle.coe_one, one_mul] using hr
+    simpa only [circleInclusion, Circle.coe_one, one_mul] using hr
   have he : graphHemisphereNativeMarkedRead hq x = r / 2 := by
     change (1 / 2 : ℝ) * (L (roundTorusMovingHemisphereDiscNativeValue hq x b₁)).re = r / 2
     rw [hr', Complex.ofReal_re]
@@ -86,21 +92,21 @@ through the original raw-slot equivalence to the real native source. -/
 theorem graphHemisphereNativeMarkedRead_kernel_onto (hq : 2 < q) (r : ℝ) :
     ∃ x : (σ hq).ker, D x.val = 0 ∧ graphHemisphereNativeMarkedRead hq x.val = r := by
   obtain ⟨w, hw, he⟩ := (roundTorusMovingHemisphereDiscScalarSliced_regular hq).2.2.2 (2 * r)
-  have hx : G.symm w.val ∈ (σ hq).ker := by
-    change roundTorusMovingHemisphereDiscScalarSlice hq (G (G.symm w.val)) = 0
-    rw [G.apply_symm_apply]
+  have hx : (G).symm w.val ∈ (σ hq).ker := by
+    change roundTorusMovingHemisphereDiscScalarSlice hq (G ((G).symm w.val)) = 0
+    rw [(G).apply_symm_apply]
     exact w.property
-  refine ⟨⟨G.symm w.val, hx⟩, ?_, ?_⟩
+  refine ⟨⟨(G).symm w.val, hx⟩, ?_, ?_⟩
   · change (roundDiscEquatorTargetEquiv (q := q)).symm
       (compactDiscResidualL roundTorusMovingHemisphereDiscScalarPlanes
-        (G (G.symm w.val))) = 0
-    rw [G.apply_symm_apply]
+        (G ((G).symm w.val))) = 0
+    rw [(G).apply_symm_apply]
     change (roundDiscEquatorTargetEquiv (q := q)).symm
       (roundTorusMovingHemisphereDiscScalarSlicedResidual hq w) = 0
     rw [hw, map_zero]
   · change (1 / 2 : ℝ) *
-      (L (roundTorusMovingHemisphereDiscNativeValue hq (G.symm w.val) b₁)).re = r
-    rw [roundTorusMovingHemisphereDiscNativeValue_complex, G.apply_symm_apply]
+      (L (roundTorusMovingHemisphereDiscNativeValue hq ((G).symm w.val) b₁)).re = r
+    rw [roundTorusMovingHemisphereDiscNativeValue_complex, (G).apply_symm_apply]
     change (1 / 2 : ℝ) * roundTorusMovingHemisphereDiscScalarSlicedEvaluation hq w = r
     rw [he]
     ring
@@ -109,7 +115,7 @@ theorem graphHemisphereNativeMarkedRead_kernel_onto (hq : 2 < q) (r : ℝ) :
 lift, with full rank on the same section's normalized CR kernel. -/
 def graphCliffordActiveNativeEvaluation (hq : 2 < q) (k : Bool) (a : Circle) :
     let d := graphCliffordActivePhysicalSlicedSection hq k a
-    GraphDiscNativeEvaluation (𝓡 1) (fun z : Circle ↦ (roundDiscSphereEquatorPoint z).val)
+    GraphDiscNativeEvaluation (X := d.normalization.slice.ker) (𝓡 1) (fun z : Circle ↦ (roundDiscSphereEquatorPoint z).val)
       (Subtype.val ⁻¹' d.U) (fun x z ↦ d.map x.val z)
       (d.linearization.comp d.normalization.slice.ker.subtypeL) := by
   let d := graphCliffordActivePhysicalSlicedSection hq k a
@@ -129,8 +135,8 @@ def graphCliffordActiveNativeEvaluation (hq : 2 < q) (k : Bool) (a : Circle) :
     ((contMDiff_roundDiscEquatorCircleCurve a).continuous.comp R.continuous)
   have h0 : (0 : (σ hq).ker) ∈ U := by
     change c (R 0) ∈ χ.source
-    rw [R.map_zero, roundDiscEquatorCircleCurve_zero]
-    exact mem_extChartAt_source a
+    rw [R.map_zero]
+    simpa only [c, roundDiscEquatorCircleCurve_zero] using mem_extChartAt_source a
   have hread (x : (σ hq).ker) : (roundDiscSphereEquatorPoint (c (R x))).val = d.map x.val 1 := by
     cases k
     · exact graphHemisphereNativeMarkedRead_lift hq a x.val
@@ -140,21 +146,24 @@ def graphCliffordActiveNativeEvaluation (hq : 2 < q) (k : Bool) (a : Circle) :
           (roundTorusMovingHemisphereDiscNativeMap hq a⁻¹ x.val 1)
       rw [← graphHemisphereNativeMarkedRead_lift hq a⁻¹ x.val,
         roundTorusMovingHemisphereDiscReciprocal_circle, graphHemisphereCircleCurve_inv]
-  obtain ⟨B, hB⟩ := exists_roundDiscEquatorCircleCurve_extChart_derivative a
+  let B := Classical.choose (exists_roundDiscEquatorCircleCurve_extChart_derivative a)
+  have hB := Classical.choose_spec (exists_roundDiscEquatorCircleCurve_extChart_derivative a)
   let eval : (σ hq).ker → V := fun x ↦ χ (c (R x)) - χ a
   have he : HasFDerivAt eval (B.toContinuousLinearMap.comp R) 0 := by
     have hB' : HasFDerivAt (fun r : ℝ ↦ χ (c r) - χ a) B.toContinuousLinearMap (R 0) := by
       simpa only [R.map_zero] using hB
     exact hB'.comp 0 R.hasFDerivAt
-  let e : GraphDiscNativeEvaluation (𝓡 1)
+  let e : GraphDiscNativeEvaluation (X := d.normalization.slice.ker) (𝓡 1)
       (fun z : Circle ↦ (roundDiscSphereEquatorPoint z).val) Set.univ
       (fun x : (σ hq).ker ↦ fun z ↦ d.map x.val z)
       (d.linearization.comp d.normalization.slice.ker.subtypeL) := {
     region := U, open_region := hU, zero_mem := h0,
     region_subset := fun _ _ ↦ Set.mem_univ _, centre := a,
-    centre_map := by simpa only [R.map_zero, roundDiscEquatorCircleCurve_zero] using hread 0,
+    centre_map := by simpa only [R.map_zero, c, roundDiscEquatorCircleCurve_zero] using hread 0,
     evaluation := eval,
-    evaluation_zero := by change χ (c (R 0)) - χ a = 0; rw [R.map_zero, roundDiscEquatorCircleCurve_zero, sub_self],
+    evaluation_zero := by
+      change χ (c (R 0)) - χ a = 0
+      simp only [R.map_zero, c, roundDiscEquatorCircleCurve_zero, sub_self],
     lift := fun x hx ↦ ⟨c (R x), hread x, hx, rfl⟩,
     derivative := B.toContinuousLinearMap.comp R, hasFDerivAt_zero := he,
     kernel_onto := fun v ↦ by

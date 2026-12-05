@@ -37,11 +37,10 @@ set_option synthInstance.maxHeartbeats 150000
 variable {q : ℝ≥0} [Fact (1 ≤ (q : ℝ≥0∞))]
 
 local notation "P" => roundDiscEquatorNativePlanes 0
-local notation "E" => EuclideanSpace ℝ (Fin 2)
+local notation "E₂" => EuclideanSpace ℝ (Fin 2)
 local notation "μ" => surfaceMeasure compactDiscNorm Floer.openDisc
 local notation "J₂" => discProductStructure TiltedTorus.sphereStructure TiltedTorus.sphereStructure
-local notation "S₂" => ({y : UnitSphere × UnitSphere |
-  y.1 ∈ roundDiscSphereEquator ∧ y.2 ∈ roundDiscSphereEquator})
+local notation "S₂" => Set.prod roundDiscSphereEquator roundDiscSphereEquator
 
 /-- Package the already proved literal circle lift of the canonical
 constant equator section, keeping its actual full completed operator. -/
@@ -80,7 +79,7 @@ theorem graphConstantEquatorPairDiscMarkedSection_nativeEvaluation
   obtain ⟨eb⟩ := graphConstantEquatorDiscMarkedSection_nativeEvaluation hq b
   let G := roundDiscProductDomainEquiv (p := (q : ℝ≥0∞))
     (fun _ : ℂ ↦ P) (fun _ : ℂ ↦ P)
-  let T := (roundDiscProductLpEquiv (E := E) (F := E) (p := (q : ℝ≥0∞)) μ).symm
+  let T := (roundDiscProductLpEquiv (E := E₂) (F := E₂) (p := (q : ℝ≥0∞)) μ).symm
   let ev := (ea.prod eb).sourceEquiv G T
   exact ⟨ev.restrictBase d.U d.open_U (d.core_subset d.zero_core)⟩
 

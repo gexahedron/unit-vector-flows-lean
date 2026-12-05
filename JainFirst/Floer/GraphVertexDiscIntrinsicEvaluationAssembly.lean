@@ -47,6 +47,11 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 6000000
 set_option synthInstance.maxHeartbeats 180000
 
+local instance graphVertexDiscIntrinsicEvaluationAssemblySubmoduleNormedSpace
+    {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (S : Submodule ℝ X) : NormedSpace ℝ S :=
+  SubmoduleClass.toNormedSpace (𝕜 := ℝ) (R := ℝ) S
+
 variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq V]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
   (G : Graph V E) (φ : ∀ v, Fin 3 ≃ G.Incident v)
@@ -81,7 +86,7 @@ theorem graphVertexIntrinsicSectionOfFactors
       (vertexEvaluationPoint G φ p₀ w.val).val)
     (hg : ∀ w x, x ∈ (g w).source → ∀ z ∈ closedDisc,
       (d w.val).map x.val z = (g w x).val)
-    (eA : GraphDiscNativeEvaluation 𝓘(ℝ, Fin 3 → ℝ) (fun a : TrineLevel ↦ a.val)
+    (eA : GraphDiscNativeEvaluation (X := N.slice.ker) 𝓘(ℝ, Fin 3 → ℝ) (fun a : TrineLevel ↦ a.val)
       (Subtype.val ⁻¹' (d v).U) (fun x z ↦ (d v).map x.val z)
       ((d v).linearization.comp N.slice.ker.subtypeL))
     (eI : ∀ w : {w : V // w ≠ v},
@@ -92,7 +97,7 @@ theorem graphVertexIntrinsicSectionOfFactors
       (potentialProductStructure (Dart E))
       (graphVertexNativeMarkedProduct G φ v i p₀ u₀
         (fun w ↦ vertexEvaluationPoint G φ p₀ w.val)) (∑ w, κ w),
-      Nonempty (GraphDiscNativeEvaluation
+      Nonempty (GraphDiscNativeEvaluation (X := D.normalization.slice.ker)
         (ModelWithCorners.pi fun _ : V ↦ 𝓘(ℝ, Fin 3 → ℝ)) (vertexBraneParam G φ)
         (Subtype.val ⁻¹' D.U) (fun x z ↦ D.map x.val z)
         (D.linearization.comp D.normalization.slice.ker.subtypeL)) := by
@@ -227,7 +232,7 @@ theorem graphVertexIntrinsicSectionOfFactors
     let e := eR.restrictBase (Subtype.val ⁻¹' D''.U)
       (D''.open_U.preimage continuous_subtype_val) (D''.core_subset D''.zero_core)
     refine ⟨?_⟩
-    change GraphDiscNativeEvaluation
+    change GraphDiscNativeEvaluation (X := D''.normalization.slice.ker)
       (ModelWithCorners.pi fun _ : V ↦ 𝓘(ℝ, Fin 3 → ℝ)) (vertexBraneParam G φ)
       (Subtype.val ⁻¹' D''.U) (fun x z ↦ D''.map x.val z)
       (D''.linearization.comp D''.normalization.slice.ker.subtypeL)

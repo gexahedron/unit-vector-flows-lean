@@ -42,6 +42,11 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 3200000
 set_option synthInstance.maxHeartbeats 180000
 
+local instance graphVertexDiscIntrinsicEvaluationConstructionSubmoduleNormedSpace
+    {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (S : Submodule ℝ X) : NormedSpace ℝ S :=
+  SubmoduleClass.toNormedSpace (𝕜 := ℝ) (R := ℝ) S
+
 variable {q : ℝ≥0} [Fact (1 ≤ (q : ℝ≥0∞))]
 
 private theorem intrinsicActiveFactorPacket
@@ -49,14 +54,14 @@ private theorem intrinsicActiveFactorPacket
     (κ k : ℤ) (i : Fin 3) (u₀ : MarkedDisc triangleProductStructure 1 (trineDiagonalBasis i))
     (hP : P = Q) (hκ : κ = k) (hc : centre = u₀.map.val.toFun)
     (a : GraphDiscNativeMarkedSection (p := (q : ℝ≥0∞)) Q triangleProductStructure u₀ k)
-    (e : GraphDiscNativeEvaluation 𝓘(ℝ, Fin 3 → ℝ) (fun b : TrineLevel ↦ b.val)
+    (e : GraphDiscNativeEvaluation (X := a.normalization.slice.ker) 𝓘(ℝ, Fin 3 → ℝ) (fun b : TrineLevel ↦ b.val)
       (Subtype.val ⁻¹' a.U) (fun x z ↦ a.map x.val z)
       (a.linearization.comp a.normalization.slice.ker.subtypeL)) :
     ∃ d : GraphDiscRegularSection (p := (q : ℝ≥0∞)) P triangleProductStructure centre triangle κ,
       ∃ N : GraphDiscSliceNormalization d.linearization,
         (∀ j : Fin 2, GraphDiscPhysicalOrbit P (d.map 0) (d.frame 0)
           (graphDiscNormalizationOrbit N j) (graphDiscMarkedSource j)) ∧
-        Nonempty (GraphDiscNativeEvaluation 𝓘(ℝ, Fin 3 → ℝ) (fun b : TrineLevel ↦ b.val)
+        Nonempty (GraphDiscNativeEvaluation (X := N.slice.ker) 𝓘(ℝ, Fin 3 → ℝ) (fun b : TrineLevel ↦ b.val)
           (Subtype.val ⁻¹' d.U) (fun x z ↦ d.map x.val z)
           (d.linearization.comp N.slice.ker.subtypeL)) ∧
         ∃ α : OpenPartialHomeomorph {x : N.slice.ker // d.residual x.val = 0}
@@ -108,7 +113,7 @@ theorem exists_graphVertexDiscIntrinsicSection (hq : 2 < q) (v : V) (i : Fin 3)
     ∃ D : GraphDiscNativeMarkedSection (p := (q : ℝ≥0∞)) (graphVertexDiscPlanes G φ v i p₀)
       (potentialProductStructure (Dart E)) (graphVertexNativeMarkedReference G φ v i p₀)
       (3 * (Fintype.card V : ℤ) + 2),
-      Nonempty (GraphDiscNativeEvaluation
+      Nonempty (GraphDiscNativeEvaluation (X := D.normalization.slice.ker)
         (ModelWithCorners.pi fun _ : V ↦ 𝓘(ℝ, Fin 3 → ℝ)) (vertexBraneParam G φ)
         (Subtype.val ⁻¹' D.U) (fun x z ↦ D.map x.val z)
         (D.linearization.comp D.normalization.slice.ker.subtypeL)) := by
@@ -123,7 +128,7 @@ theorem exists_graphVertexDiscIntrinsicSection (hq : 2 < q) (v : V) (i : Fin 3)
     ∃ N : GraphDiscSliceNormalization d.linearization,
       (∀ j : Fin 2, GraphDiscPhysicalOrbit (P w) (d.map 0) (d.frame 0)
         (graphDiscNormalizationOrbit N j) (graphDiscMarkedSource j)) ∧
-      Nonempty (GraphDiscNativeEvaluation 𝓘(ℝ, Fin 3 → ℝ) (fun b : TrineLevel ↦ b.val)
+      Nonempty (GraphDiscNativeEvaluation (X := N.slice.ker) 𝓘(ℝ, Fin 3 → ℝ) (fun b : TrineLevel ↦ b.val)
         (Subtype.val ⁻¹' d.U) (fun x z ↦ d.map x.val z)
         (d.linearization.comp N.slice.ker.subtypeL)) ∧
       ∃ α : OpenPartialHomeomorph {x : N.slice.ker // d.residual x.val = 0}
@@ -178,6 +183,7 @@ theorem exists_graphVertexDiscIntrinsicSection (hq : 2 < q) (v : V) (i : Fin 3)
     simp_rw [hk]
     rw [Finset.sum_add_distrib]
     simp [Finset.sum_ite_eq', mul_comm]
-  simpa only [hsum, graphVertexDiscPlanes, P, graphVertexNativeMarkedReference, u₀] using h
+  rw [hsum] at h
+  simpa only [graphVertexDiscPlanes, P, graphVertexNativeMarkedReference, u₀] using h
 
 end JainFirst.NativeInterface.V2

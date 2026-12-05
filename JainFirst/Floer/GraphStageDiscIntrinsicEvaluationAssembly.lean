@@ -48,6 +48,11 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 3200000
 set_option synthInstance.maxHeartbeats 180000
 
+local instance graphStageDiscIntrinsicEvaluationAssemblySubmoduleNormedSpace
+    {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (S : Submodule ℝ X) : NormedSpace ℝ S :=
+  SubmoduleClass.toNormedSpace (𝕜 := ℝ) (R := ℝ) S
+
 variable {E : Type} [Fintype E] [DecidableEq E]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
@@ -88,7 +93,7 @@ theorem graphStageIntrinsicSectionOfFactors
       (p₀.val (j.val,false), p₀.val (j.val,true)))
     (hg : ∀ j x, x ∈ (g j).source → ∀ z ∈ closedDisc,
       (d j.val).map x.val z = (g j x).val)
-    (eA : GraphDiscNativeEvaluation ((𝓡 1).prod (𝓡 1))
+    (eA : GraphDiscNativeEvaluation (X := N.slice.ker) ((𝓡 1).prod (𝓡 1))
       (fun z : Circle × Circle ↦ (equatorBraneParam z.1, equatorBraneParam z.2))
       (Subtype.val ⁻¹' (d e).U) (fun x z ↦ (d e).map x.val z)
       ((d e).linearization.comp N.slice.ker.subtypeL))
@@ -104,7 +109,7 @@ theorem graphStageIntrinsicSectionOfFactors
       (potentialProductStructure (Dart E))
       (graphStageNativeMarkedProduct s e he b k p₀ u₀
         (fun j ↦ graphStageNativeBoundaryHomeomorph s p₀ j.val)) (∑ j, κ j),
-      Nonempty (GraphDiscNativeEvaluation (nativeStageModel s) (nativeStageParam s)
+      Nonempty (GraphDiscNativeEvaluation (X := D.normalization.slice.ker) (nativeStageModel s) (nativeStageParam s)
         (Subtype.val ⁻¹' D.U) (fun x z ↦ D.map x.val z)
         (D.linearization.comp D.normalization.slice.ker.subtypeL)) := by
   let : Nonempty E := ⟨e⟩
@@ -251,7 +256,7 @@ theorem graphStageIntrinsicSectionOfFactors
     let ev := eR.restrictBase (Subtype.val ⁻¹' D''.U)
       (D''.open_U.preimage continuous_subtype_val) (D''.core_subset D''.zero_core)
     refine ⟨?_⟩
-    change GraphDiscNativeEvaluation (nativeStageModel s) (nativeStageParam s)
+    change GraphDiscNativeEvaluation (X := D''.normalization.slice.ker) (nativeStageModel s) (nativeStageParam s)
       (Subtype.val ⁻¹' D''.U) (fun x z ↦ D''.map x.val z)
       (D''.linearization.comp D''.normalization.slice.ker.subtypeL)
     exact ev

@@ -47,6 +47,11 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 5000000
 set_option synthInstance.maxHeartbeats 150000
 
+local instance graphStageDiscIntrinsicEvaluationActiveSubmoduleNormedSpace
+    {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (S : Submodule ℝ X) : NormedSpace ℝ S :=
+  SubmoduleClass.toNormedSpace (𝕜 := ℝ) (R := ℝ) S
+
 variable {E : Type} [Fintype E] [DecidableEq E]
   {q : ℝ≥0} [Fact (1 ≤ (q : ℝ≥0∞))]
 
@@ -64,7 +69,7 @@ Fredholm, marked quotient or weak recovery premise. -/
 theorem exists_graphStageDiscActiveIntrinsicFactor (hq : 2 < q)
     (s : Finset E) (e : E) (he : e ∉ s) (b k : Bool) (p₀ : edgeStage s) :
     ∃ a : GraphStageDiscActiveMarkedFactor (q := q) s e he b k p₀,
-      Nonempty (GraphDiscNativeEvaluation ((𝓡 1).prod (𝓡 1))
+      Nonempty (GraphDiscNativeEvaluation (X := a.normalization.slice.ker) ((𝓡 1).prod (𝓡 1))
         (Prod.map (fun z : Circle ↦ (roundDiscSphereEquatorPoint z).val)
           (fun z : Circle ↦ (roundDiscSphereEquatorPoint z).val))
         (Subtype.val ⁻¹' a.U) (fun x z ↦ a.map x.val z)

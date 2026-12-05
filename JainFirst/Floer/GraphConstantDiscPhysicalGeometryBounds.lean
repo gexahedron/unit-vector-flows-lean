@@ -5,6 +5,7 @@ public import JainFirst.Floer.V4.PairExistence.StationarySphereFrameNorm
 import all JainFirst.Floer.GraphConstantDiscPhysicalGeometry
 import all JainFirst.Floer.V4.PairExistence.StationarySphereFrameNorm
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 
 /-!
 # Uniform physical bounds for retained constant-disc frames
@@ -35,6 +36,7 @@ variable {E F A H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
+omit [IsManifold I ∞ M] in
 /-- On every compact chart region, the actual frame and inverse have a
 common bound in the original tangent norm.  The norm identity is supplied
 by the genuine ambient inclusion (as for the round sphere products). -/
@@ -42,7 +44,7 @@ theorem exists_graphDiscChartFrame_bounds_on_compact
     (ψ : PartialDiffeomorph I 𝓘(ℝ, F) M F ∞) (L : E ≃L[ℝ] F)
     (ι : M → A) (hι : ContMDiff I 𝓘(ℝ, A) ∞ ι)
     (hnorm : ∀ (y : M) (v : TangentSpace I y),
-      ‖mfderiv I 𝓘(ℝ, A) ι y v‖ = ‖tangentSpaceCastModel I y v‖)
+      ‖mvfderiv I ι y v‖ = ‖tangentSpaceCastModel I y v‖)
     {K : Set F} (hK : IsCompact K) (hKtarget : K ⊆ ψ.target) :
     ∃ C : ℝ, 0 < C ∧ ∀ s ∈ K, ∀ v,
       ‖graphDiscChartFrame ψ L (ψ.symm s) v‖ ≤
@@ -58,14 +60,15 @@ theorem exists_graphDiscChartFrame_bounds_on_compact
   have hread (s : F) (hs : s ∈ ψ.target) (v : E) :
       ‖D s v‖ = ‖tangentSpaceCastModel I (ψ.symm s)
         ((graphDiscChartFrame ψ L (ψ.symm s)).symm v)‖ := by
-    have hd := ((hι (ψ.symm s)).mdifferentiableAt (by simp)).hasMFDerivAt.comp s
-      (ψ.symm.mdifferentiableAt (by simp) hs).hasMFDerivAt
-    have hder : fderiv ℝ f s = (mfderiv I 𝓘(ℝ, A) ι (ψ.symm s)).comp
-        (mfderiv 𝓘(ℝ, F) I ψ.symm s) := hd.hasFDerivAt.fderiv
+    have hd := mvfderiv_comp_apply s ((hι (ψ.symm s)).mdifferentiableAt (by simp))
+      (ψ.symm.mdifferentiableAt (by simp) hs) (L v)
+    have hder : fderiv ℝ f s (L v) = mvfderiv I ι (ψ.symm s)
+        (mfderiv 𝓘(ℝ, F) I ψ.symm s (L v)) :=
+      (TauCeti.mvfderiv_eq_fderiv_apply f s (L v)).symm.trans hd
     have hinv := graphDiscChartFrame_symm_apply ψ L (ψ.map_target hs) v
     rw [ψ.right_inv hs] at hinv
     change ‖fderiv ℝ f s (L v)‖ = _
-    rw [hder, ContinuousLinearMap.comp_apply, ← hinv]
+    rw [hder, ← hinv]
     exact hnorm _ _
   have hinj (s : F) (hs : s ∈ K) : Injective (D s) := by
     apply (D s).toLinearMap.ker_eq_bot.mp
@@ -105,7 +108,7 @@ theorem exists_graphConstantDisc_frameBounds_restriction
       d.frame x z = graphDiscChartFrame ψ L (d.map x z))
     (ι : M → A) (hι : ContMDiff I 𝓘(ℝ, A) ∞ ι)
     (hnorm : ∀ (a : M) (v : TangentSpace I a),
-      ‖mfderiv I 𝓘(ℝ, A) ι a v‖ = ‖tangentSpaceCastModel I a v‖) :
+      ‖mvfderiv I ι a v‖ = ‖tangentSpaceCastModel I a v‖) :
     ∃ U' : Set W(P), IsOpen U' ∧ 0 ∈ U' ∧ U' ⊆ d.U ∧
       ∃ B : ℝ, 0 < B ∧ ∀ x ∈ U', ∀ z ∈ closedDisc, ∀ v,
         ‖d.frame x z v‖ ≤ B * ‖tangentSpaceCastModel I (d.map x z) v‖ ∧

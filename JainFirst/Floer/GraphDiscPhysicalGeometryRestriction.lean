@@ -114,7 +114,7 @@ evaluation function, derivative and kernel-rank witness are unchanged. -/
 theorem GraphDiscNativeEvaluation.exists_ambientRestriction
     {I' : ModelWithCorners ℝ F H'} {embed : N → Z} (S : Submodule ℝ X)
     {U : Set X} {map : S → ℂ → Z} {A : S →L[ℝ] Y}
-    (e : GraphDiscNativeEvaluation I' embed (Subtype.val ⁻¹' U) map A)
+    (e : GraphDiscNativeEvaluation (X := S) I' embed (Subtype.val ⁻¹' U) map A)
     (hU : IsOpen U) (h0 : (0 : X) ∈ U) :
     ∃ V : Set X, IsOpen V ∧ 0 ∈ V ∧ V ⊆ U ∧
       ∀ x : S, x.val ∈ V → ∃ z : N,

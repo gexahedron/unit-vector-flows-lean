@@ -3,7 +3,6 @@ module
 public import JainFirst.Floer.GraphConstantDiscIntrinsicAttachment
 public import JainFirst.Floer.GraphConstantDiscIntrinsicCoordinates
 public import JainFirst.Floer.GraphConstantDiscIntrinsicEvaluation
-import all JainFirst.Floer.GraphConstantDiscMarkedAttachment
 import all JainFirst.Floer.GraphConstantDiscMarkedSection
 public import JainFirst.Floer.GraphConstantDiscCoordinates
 public import JainFirst.Floer.GraphConstantDiscFredholm
@@ -209,7 +208,6 @@ theorem exists_graphConstantDiscIntrinsicCoordinates_fromChart (e : E ≃L[ℝ] 
     exact hm x z
   · intro x z
     rw [hframe, hmap]
-    rfl
 
 
 

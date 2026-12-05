@@ -20,7 +20,7 @@ the literal native stage carrier and its extended chart, without changing
 the atlas through a topological support homeomorphism.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open Function Manifold MeasureTheory Set TauCeti Topology
 open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise
@@ -33,6 +33,11 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 6000000
 set_option synthInstance.maxHeartbeats 180000
 
+local instance graphStageDiscIntrinsicEvaluationAssemblyFactorsSubmoduleNormedSpace
+    {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (S : Submodule ℝ X) : NormedSpace ℝ S :=
+  SubmoduleClass.toNormedSpace (𝕜 := ℝ) (R := ℝ) S
+
 variable {E : Type} [Fintype E] [DecidableEq E]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
@@ -41,17 +46,32 @@ local notation "F₁" => EuclideanSpace ℝ (Fin 1)
 local notation "μ" => surfaceMeasure compactDiscNorm Floer.openDisc
 local notation:max "W(" P ")" => RealCompactDiscW1p (p := p) P
 
+omit [DecidableEq E] in
+private theorem stageRegroupInverse_apply (c : E → UnitSphere × UnitSphere)
+    (j : E) (b : Bool) :
+    (graphStageRegroupDiffeomorph (E := E)).symm c (j, b) =
+      if b then (c j).2 else (c j).1 := rfl
+
 /-- Read the original sphere and dart-circle tangent coordinates from
 the edge-factor evaluations.  Unused factor coordinates are discarded. -/
+@[expose]
 def graphStageNativeEvaluationRead (s : Finset E) :
     ((E → F₂) × (E → F₁ × F₁)) →L[ℝ]
       ((s → F₂) × (StageEquatorDart s → F₁)) :=
-  (ContinuousLinearMap.pi fun j : s ↦
-    (ContinuousLinearMap.proj j.val).comp (ContinuousLinearMap.fst ℝ _ _)).prod
-  (ContinuousLinearMap.pi fun d : StageEquatorDart s ↦
-    ((if d.val.2 then ContinuousLinearMap.snd ℝ F₁ F₁
-      else ContinuousLinearMap.fst ℝ F₁ F₁).comp
-        (ContinuousLinearMap.proj d.val.1)).comp (ContinuousLinearMap.snd ℝ _ _))
+  let X := (E → F₂) × (E → F₁ × F₁)
+  let Lₛ : X →L[ℝ] (E → F₂) :=
+    ContinuousLinearMap.fst ℝ (E → F₂) (E → F₁ × F₁)
+  let Lcircle : X →L[ℝ] (E → F₁ × F₁) :=
+    ContinuousLinearMap.snd ℝ (E → F₂) (E → F₁ × F₁)
+  let Rₛ : X →L[ℝ] (s → F₂) := ContinuousLinearMap.pi fun j : s ↦
+    (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : E ↦ F₂) j.val).comp Lₛ
+  let Rcircle : X →L[ℝ] (StageEquatorDart s → F₁) :=
+    ContinuousLinearMap.pi fun d : StageEquatorDart s ↦
+      let B : (F₁ × F₁) →L[ℝ] F₁ :=
+        if d.val.2 then ContinuousLinearMap.snd ℝ F₁ F₁ else ContinuousLinearMap.fst ℝ F₁ F₁
+      (B.comp (ContinuousLinearMap.proj (R := ℝ)
+        (φ := fun _ : E ↦ F₁ × F₁) d.val.1)).comp Lcircle
+  Rₛ.prod Rcircle
 
 /-- Assemble actual intrinsic factor evaluations into the original stage
 brane atlas, on the kernel of the same finite-product sliced operator. -/
@@ -60,7 +80,7 @@ def graphStagePiNativeEvaluation
     (e : E) (he : e ∉ s) (σ : W(P e) →L[ℝ] (ℝ × ℝ))
     (A : ∀ j, W(P j) →L[ℝ] Lp (F₂ × F₂) p μ)
     (U : ∀ j, Set W(P j)) (m : ∀ j, W(P j) → ℂ → UnitSphere × UnitSphere)
-    (eA : GraphDiscNativeEvaluation ((𝓡 1).prod (𝓡 1))
+    (eA : GraphDiscNativeEvaluation (X := σ.ker) ((𝓡 1).prod (𝓡 1))
       (fun z : Circle × Circle ↦ (equatorBraneParam z.1, equatorBraneParam z.2))
       (Subtype.val ⁻¹' U e) (fun x z ↦ m e x.val z) ((A e).comp σ.ker.subtypeL))
     (eIS : ∀ j : {j : E // j ≠ e}, j.val ∈ s →
@@ -70,7 +90,7 @@ def graphStagePiNativeEvaluation
       GraphDiscNativeEvaluation ((𝓡 1).prod (𝓡 1))
         (fun z : Circle × Circle ↦ (equatorBraneParam z.1, equatorBraneParam z.2))
         (U j.val) (m j.val) (A j.val)) :
-    GraphDiscNativeEvaluation (nativeStageModel s) (nativeStageParam s) Set.univ
+    GraphDiscNativeEvaluation (X := (graphDiscPiSlice P e σ).ker) (nativeStageModel s) (nativeStageParam s) Set.univ
       (fun x : (graphDiscPiSlice P e σ).ker ↦ fun z ↦
         (graphStageRegroupDiffeomorph (E := E)).symm
           (fun j ↦ m j (graphDiscPiDomainEquiv P x.val j) z))
@@ -98,23 +118,25 @@ def graphStagePiNativeEvaluation
   let DS := graphDiscPiMarkedEvaluationDerivative P e σ (0 : σ.ker →L[ℝ] F₂) LS
   let DC := graphDiscPiMarkedEvaluationDerivative P e σ eA.derivative LC
   let R := graphStageNativeEvaluationRead s
-  let eval := fun x ↦ R (evalS x, evalC x)
-  let D := R.comp (DS.prod DC)
+  let X := (graphDiscPiSlice P e σ).ker
+  let eval : X → ((s → F₂) × (StageEquatorDart s → F₁)) :=
+    fun x ↦ R (evalS x, evalC x)
+  let D : X →L[ℝ] ((s → F₂) × (StageEquatorDart s → F₁)) := R.comp (DS.prod DC)
   have hS : HasFDerivAt evalS DS 0 := by
     apply graphDiscPiMarkedEvaluation_hasFDerivAt
-    · exact hasFDerivAt_const (0 : σ.ker) (0 : F₂)
+    · exact hasFDerivAt_const (𝕜 := ℝ) (0 : F₂) (0 : σ.ker)
     · intro j
       by_cases hj : j.val ∈ s
       · simpa only [ES, LS, dite_eq_left hj] using (eIS j hj).hasFDerivAt_zero
       · simpa only [ES, LS, dite_eq_right hj] using
-          (hasFDerivAt_const (0 : W(P j.val)) (0 : F₂))
+          (hasFDerivAt_const (𝕜 := ℝ) (0 : F₂) (0 : W(P j.val)))
   have hC : HasFDerivAt evalC DC 0 := by
     apply graphDiscPiMarkedEvaluation_hasFDerivAt
     · exact eA.hasFDerivAt_zero
     · intro j
       by_cases hj : j.val ∈ s
       · simpa only [EC, LC, dite_eq_left hj] using
-          (hasFDerivAt_const (0 : W(P j.val)) (0 : F₁ × F₁))
+          (hasFDerivAt_const (𝕜 := ℝ) (0 : F₁ × F₁) (0 : W(P j.val)))
       · simpa only [EC, LC, dite_eq_right hj] using (eIC j hj).hasFDerivAt_zero
   have hEvalS0 : evalS 0 = 0 := by
     funext j
@@ -139,8 +161,15 @@ def graphStagePiNativeEvaluation
       (equatorBraneParam (yC j).1, equatorBraneParam (yC j).2) = m j.val 0 1 := by
     by_cases hj : j.val = e
     · subst e
-      simpa only [yC, dite_eq_left rfl] using eA.centre_map
+      simpa only [yC, dite_eq_left rfl, Submodule.coe_zero] using eA.centre_map
     · simpa only [yC, dite_eq_right hj] using (eIC ⟨j.val, hj⟩ j.property).centre_map
+  have hPair : HasFDerivAt (fun x : X ↦ (evalS x, evalC x)) (DS.prod DC) (0 : X) :=
+    HasFDerivAt.prodMk (𝕜 := ℝ) (E := X) (F := E → F₂) (G := E → F₁ × F₁) hS hC
+  have hD : HasFDerivAt eval D (0 : X) := by
+    exact ContinuousLinearMap.comp_hasFDerivAt (𝕜 := ℝ) (E := X)
+      (F := (E → F₂) × (E → F₁ × F₁))
+      (G := (s → F₂) × (StageEquatorDart s → F₁))
+      (f := fun x : X ↦ (evalS x, evalC x)) (f' := DS.prod DC) (x := (0 : X)) R hPair
   refine {
     region := G ⁻¹' (eA.region ×ˢ Set.pi Set.univ UI)
     open_region := (eA.open_region.prod
@@ -153,7 +182,7 @@ def graphStagePiNativeEvaluation
     evaluation_zero := by change R (evalS 0, evalC 0) = 0; rw [hEvalS0, hEvalC0]; exact R.map_zero
     lift := ?_
     derivative := D
-    hasFDerivAt_zero := R.hasFDerivAt.comp 0 (hS.prodMk hC)
+    hasFDerivAt_zero := hD
     kernel_onto := ?_ }
   · by_cases hj : j.val ∈ s
     · simpa only [UI, dite_eq_left hj] using (eIS j hj).open_region
@@ -162,25 +191,25 @@ def graphStagePiNativeEvaluation
     rw [G.map_zero]
     refine ⟨eA.zero_mem, fun j _ ↦ ?_⟩
     by_cases hj : j.val ∈ s
-    · simpa only [UI, dite_eq_left hj] using (eIS j hj).zero_mem
-    · simpa only [UI, dite_eq_right hj] using (eIC j hj).zero_mem
+    · simpa only [UI, dite_eq_left hj, Prod.snd_zero, Pi.zero_apply] using (eIS j hj).zero_mem
+    · simpa only [UI, dite_eq_right hj, Prod.snd_zero, Pi.zero_apply] using (eIC j hj).zero_mem
   · funext ⟨j, b⟩
     by_cases hj : j ∈ s
     · have h := (eIS (inactive ⟨j, hj⟩) hj).centre_map
       cases b
       · simpa only [y, yS, nativeStageParam, dite_eq_left hj, Bool.false_eq_true, ite_false,
-          graphStageRegroupDiffeomorph, graphStageRegroupEquiv, map_zero, Pi.zero_apply] using
+          stageRegroupInverse_apply, Submodule.coe_zero, map_zero, Pi.zero_apply] using
           congrArg Prod.fst h
       · simpa only [y, yS, nativeStageParam, dite_eq_left hj, ite_true,
-          graphStageRegroupDiffeomorph, graphStageRegroupEquiv, map_zero, Pi.zero_apply] using
+          stageRegroupInverse_apply, Submodule.coe_zero, map_zero, Pi.zero_apply] using
           congrArg Prod.snd h
     · have h := hyC ⟨j, hj⟩
       cases b
       · simpa only [y, nativeStageParam, dite_eq_right hj, Bool.false_eq_true, ite_false,
-          graphStageRegroupDiffeomorph, graphStageRegroupEquiv, map_zero, Pi.zero_apply] using
+          stageRegroupInverse_apply, Submodule.coe_zero, map_zero, Pi.zero_apply] using
           congrArg Prod.fst h
       · simpa only [y, nativeStageParam, dite_eq_right hj, ite_true,
-          graphStageRegroupDiffeomorph, graphStageRegroupEquiv, map_zero, Pi.zero_apply] using
+          stageRegroupInverse_apply, Submodule.coe_zero, map_zero, Pi.zero_apply] using
           congrArg Prod.snd h
   · intro x hx
     have hSx (j : s) : ∃ z : UnitSphere,
@@ -189,7 +218,7 @@ def graphStagePiNativeEvaluation
         evalS x j.val = extChartAt (𝓡 2) (yS j) z - extChartAt (𝓡 2) (yS j) (yS j) := by
       have hj : j.val ≠ e := (inactive j).property
       have hu : (G x).2 (inactive j) ∈ (eIS (inactive j) j.property).region := by
-        simpa only [UI, dite_eq_left j.property] using hx.2 (inactive j) (Set.mem_univ _)
+        simpa only [UI, inactive, dite_eq_left j.property] using hx.2 (inactive j) (Set.mem_univ _)
       obtain ⟨z, hz, hs, hv⟩ := (eIS (inactive j) j.property).lift ((G x).2 (inactive j)) hu
       refine ⟨z, hz, hs, ?_⟩
       simpa only [evalS, graphDiscPiMarkedEvaluation, dite_eq_right hj, ES,
@@ -204,7 +233,7 @@ def graphStagePiNativeEvaluation
       · subst e
         obtain ⟨z, hz, hs, hv⟩ := eA.lift (G x).1 hx.1
         exact ⟨z, hz, by simpa only [yC, dite_eq_left rfl] using hs,
-          by simpa only [evalC, graphDiscPiMarkedEvaluation, yC, dite_eq_left rfl] using hv⟩
+          by simpa [evalC, graphDiscPiMarkedEvaluation, yC, G] using hv⟩
       · have hu : (G x).2 ⟨j.val, hj⟩ ∈ (eIC ⟨j.val, hj⟩ j.property).region := by
           simpa only [UI, dite_eq_right j.property] using hx.2 ⟨j.val, hj⟩ (Set.mem_univ _)
         obtain ⟨z, hz, hs, hv⟩ := (eIC ⟨j.val, hj⟩ j.property).lift ((G x).2 ⟨j.val, hj⟩) hu
@@ -222,15 +251,15 @@ def graphStagePiNativeEvaluation
       · have h := hzS ⟨j, hj⟩
         cases b
         · simpa only [z, nativeStageParam, dite_eq_left hj, Bool.false_eq_true, ite_false,
-            graphStageRegroupDiffeomorph, graphStageRegroupEquiv] using congrArg Prod.fst h
+            stageRegroupInverse_apply] using congrArg Prod.fst h
         · simpa only [z, nativeStageParam, dite_eq_left hj, ite_true,
-            graphStageRegroupDiffeomorph, graphStageRegroupEquiv] using congrArg Prod.snd h
+            stageRegroupInverse_apply] using congrArg Prod.snd h
       · have h := hzC ⟨j, hj⟩
         cases b
         · simpa only [z, nativeStageParam, dite_eq_right hj, Bool.false_eq_true, ite_false,
-            graphStageRegroupDiffeomorph, graphStageRegroupEquiv] using congrArg Prod.fst h
+            stageRegroupInverse_apply] using congrArg Prod.fst h
         · simpa only [z, nativeStageParam, dite_eq_right hj, ite_true,
-            graphStageRegroupDiffeomorph, graphStageRegroupEquiv] using congrArg Prod.snd h
+            stageRegroupInverse_apply] using congrArg Prod.snd h
     · rw [nativeStageModel, extChartAt_prod, PartialEquiv.prod_source]
       refine ⟨(graphDiscPi_extChartAt_source yS zS).2 hsS,
         (graphDiscPi_extChartAt_source y.2 z.2).2 ?_⟩
@@ -252,7 +281,7 @@ def graphStagePiNativeEvaluation
             ContinuousLinearMap.prod_apply, ContinuousLinearMap.pi_apply,
             ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_fst',
             ContinuousLinearMap.coe_snd', ContinuousLinearMap.proj_apply,
-            Bool.false_eq_true, ite_false, Prod.fst_sub, Pi.sub_apply,
+            Bool.false_eq_true, ite_false, Prod.fst_sub, Prod.snd_sub, Pi.sub_apply,
             graphDiscPi_extChartAt_apply] using congrArg Prod.fst h
         · simpa only [eval, R, graphStageNativeEvaluationRead, y, z, hb,
             ContinuousLinearMap.prod_apply, ContinuousLinearMap.pi_apply,

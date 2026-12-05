@@ -76,8 +76,10 @@ theorem GraphConstantDiscIntrinsicCoordinates.nativeEvaluation
   have hread_eq : (read ∘ fun x ↦ d.map x 1) =ᶠ[𝓝 (0 : W(P))] Q := by
     filter_upwards [d.open_U.mem_nhds (d.core_subset d.zero_core)] with x hx
     change (c.chart (d.map x 1)).1 - (c.chart (embed p₀)).1 = Q x
-    rw [c.map_eq x hx (⟨1, by simp⟩ : K),
-      c.chart.right_inv (c.values x hx (⟨1, by simp⟩ : K))]
+    have hcoord : c.chart (d.map x 1) = c.chart (embed p₀) + c.linear (V₁ x) :=
+      (congrArg c.chart (c.map_eq x hx (⟨1, by simp⟩ : K))).trans
+        (c.chart.right_inv (c.values x hx (⟨1, by simp⟩ : K)))
+    rw [hcoord]
     change (c.chart (embed p₀)).1 + (c.linear (V₁ x)).1 -
       (c.chart (embed p₀)).1 = (c.linear (V₁ x)).1
     abel

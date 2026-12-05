@@ -45,11 +45,11 @@ def graphDiscPiNativeEvaluation
     (P : ι → ℂ → Submodule ℝ E) (a : ι) (σ : W(P a) →L[ℝ] (ℝ × ℝ))
     (A : ∀ i, W(P i) →L[ℝ] Lp E p μ)
     (U : ∀ i, Set W(P i)) (m : ∀ i, W(P i) → ℂ → M) (embed : N → M)
-    (eA : GraphDiscNativeEvaluation I embed (Subtype.val ⁻¹' U a)
+    (eA : GraphDiscNativeEvaluation (X := σ.ker) I embed (Subtype.val ⁻¹' U a)
       (fun x z ↦ m a x.val z) ((A a).comp σ.ker.subtypeL))
     (eI : ∀ i : {i // i ≠ a}, GraphDiscNativeEvaluation I embed (U i.val)
       (m i.val) (A i.val)) :
-    GraphDiscNativeEvaluation (ModelWithCorners.pi fun _ : ι ↦ I)
+    GraphDiscNativeEvaluation (X := (graphDiscPiSlice P a σ).ker) (ModelWithCorners.pi fun _ : ι ↦ I)
       (fun z : ι → N ↦ fun i ↦ embed (z i)) Set.univ
       (fun x : (graphDiscPiSlice P a σ).ker ↦ fun z i ↦
         m i (graphDiscPiDomainEquiv P x.val i) z)
@@ -82,8 +82,8 @@ def graphDiscPiNativeEvaluation
   · funext i
     by_cases h : i = a
     · subst i
-      simpa only [y, dite_eq_left rfl, map_zero, Pi.zero_apply] using eA.centre_map
-    · simpa only [y, dite_eq_right h, map_zero, Pi.zero_apply] using (eI ⟨i, h⟩).centre_map
+      simpa only [y, dite_eq_left rfl, Submodule.coe_zero, map_zero, Pi.zero_apply] using eA.centre_map
+    · simpa only [y, dite_eq_right h, Submodule.coe_zero, map_zero, Pi.zero_apply] using (eI ⟨i, h⟩).centre_map
   · funext i
     by_cases h : i = a
     · simpa only [graphDiscPiMarkedEvaluation, dite_eq_left h, map_zero,

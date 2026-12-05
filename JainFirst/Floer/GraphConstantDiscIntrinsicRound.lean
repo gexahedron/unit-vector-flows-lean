@@ -1,7 +1,8 @@
 module
 
 public import JainFirst.Floer.GraphConstantDiscIntrinsicConstruction
-public import JainFirst.Floer.GraphConstantDiscMarkedRound
+public import JainFirst.Floer.GraphConstantRoundFactors
+public import JainFirst.TiltedTorusRotations
 import all JainFirst.Floer.GraphConstantRoundFactors
 import all JainFirst.Native.SliceBlockGeometry
 
@@ -27,7 +28,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 600000
 set_option synthInstance.maxHeartbeats 120000
 
-local notation "F" => EuclideanSpace ℝ (Fin 2)
+local notation "F₂" => EuclideanSpace ℝ (Fin 2)
 local notation "Iₜ" => 𝓘(ℝ, Fin 3 → ℝ)
 local notation "I₂" => ModelWithCorners.prod (𝓡 2) (𝓡 2)
 
@@ -35,7 +36,7 @@ variable {q : ℝ≥0} [Fact (1 ≤ (q : ℝ≥0∞))]
 
 /-- The exact physical real/complex value coordinates used for the
 constant round factors. -/
-def graphConstantDiscIntrinsicScalarEquiv : F ≃L[ℝ] ℂ :=
+def graphConstantDiscIntrinsicScalarEquiv : F₂ ≃L[ℝ] ℂ :=
   Complex.orthonormalBasisOneI.repr.symm.toContinuousLinearEquiv
 
 /-- An inactive trine section with its retained physical formulas and
@@ -62,8 +63,10 @@ theorem exists_graphConstantTrineDiscIntrinsicSection (hq : 2 < q) (p : TrineLev
       exact y.property
     · intro hx
       exact ⟨⟨x, hx⟩, rfl⟩
-  simpa only [graphConstantTrinePlanes, hs, Module.finrank_pi, Module.finrank_self,
-    Fintype.card_fin, mul_one, Nat.cast_ofNat] using h
+  have hdim : (Module.finrank ℝ (Fin 3 → ℝ) : ℤ) = 3 := by simp
+  dsimp only at h
+  rw [hs, hdim] at h
+  simpa only [graphConstantTrinePlanes, e] using h
 
 /-- An inactive antidiagonal section with its exact coupled source and
 genuine intrinsic rank in the original sphere chart. -/
@@ -72,7 +75,7 @@ theorem exists_graphConstantAntidiagonalDiscIntrinsicSection (hq : 2 < q) (p : U
       (graphConstantAntidiagonalPlanes p 0)
       (discProductStructure TiltedTorus.sphereStructure TiltedTorus.sphereStructure)
       (p, -p) {x | x.2 = -x.1} 2,
-      Nonempty (GraphConstantDiscIntrinsicCoordinates (F := F)
+      Nonempty (GraphConstantDiscIntrinsicCoordinates (F := F₂)
         (graphConstantDiscIntrinsicScalarEquiv.prodCongr graphConstantDiscIntrinsicScalarEquiv)
         hq d) ∧
       Nonempty (GraphDiscNativeEvaluation (𝓡 2) (fun x : UnitSphere ↦ (x, -x))
@@ -90,6 +93,9 @@ theorem exists_graphConstantAntidiagonalDiscIntrinsicSection (hq : 2 < q) (p : U
       rfl
     · intro hx
       exact ⟨x.1, Prod.ext rfl hx.symm⟩
-  simpa [graphConstantAntidiagonalPlanes, hs] using h
+  have hdim : (Module.finrank ℝ F₂ : ℤ) = 2 := by simp
+  dsimp only at h
+  rw [hs, hdim] at h
+  simpa only [graphConstantAntidiagonalPlanes, e] using h
 
 end JainFirst.NativeInterface.V2

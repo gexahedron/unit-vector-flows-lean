@@ -126,6 +126,7 @@ run_cmd do
       `JainFirst.NativeInterface.V2.GraphDiscNativeEvaluation.restrictBase,
       `JainFirst.NativeInterface.V2.GraphDiscNativeEvaluation.mapTarget]),
     (`JainFirst.Floer.GraphDiscNativeEvaluationIntrinsic, #[
+      `JainFirst.NativeInterface.V2.GraphDiscNativeMarkedSection.intrinsicEvaluation_zeroChart,
       `JainFirst.NativeInterface.V2.exists_graphVertexNativeFibreEvaluatedSection_intrinsic,
       `JainFirst.NativeInterface.V2.exists_graphStageNativeFibreEvaluatedSection_intrinsic]),
     (`JainFirst.Floer.GraphDiscNativeEvaluationPi, #[
@@ -189,9 +190,9 @@ run_cmd do
     unless fullEnv.header.moduleNames.contains owner do
       throwError m!"Missing graph disc intrinsic evaluation implementation owner: {owner}"
     unless env.imports.any (fun imp ↦ imp.module == owner && imp.isExported) do
-      throwError m!"Graph disc marked charts owner must be a direct public import: {owner}"
+      throwError m!"Graph disc intrinsic evaluation owner must be a direct public import: {owner}"
     unless env.imports.any (fun imp ↦ imp.module == owner && imp.importAll) do
-      throwError m!"Graph disc marked charts owner must be a direct import-all: {owner}"
+      throwError m!"Graph disc intrinsic evaluation owner must be a direct import-all: {owner}"
     let names := (fullEnv.constants.fold (init := #[]) fun acc name _ ↦
       match fullEnv.getModuleIdxFor? name with
       | none => acc
@@ -206,9 +207,9 @@ run_cmd do
       unless fullEnv.contains name && publicEnv.contains name do
         throwError m!"Missing or non-exported graph disc intrinsic evaluation public head: {name}"
       if isPrivateName name then
-        throwError m!"Graph disc marked charts required-public head is private: {name}"
+        throwError m!"Graph disc intrinsic evaluation required-public head is private: {name}"
       unless names.contains name do
-        throwError m!"Graph disc marked charts public head has the wrong actual owner: {name}"
+        throwError m!"Graph disc intrinsic evaluation public head has the wrong actual owner: {name}"
     for name in names do
       let axioms ← collectAxioms name
       for axiomName in axioms do
@@ -232,8 +233,8 @@ run_cmd do
       ("private", toJson countPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"GRAPH_DISC_EVALUATION_ORIGIN {summary.compress}"
-  unless seenRequired.size == 65 do
-    throwError "Graph disc marked charts audit has the wrong explicit public-head count"
+  unless seenRequired.size == 66 do
+    throwError "Graph disc intrinsic evaluation audit has the wrong explicit public-head count"
   let summary := Json.mkObj [
     ("origins", toJson owners.size),
     ("declarations", toJson total),

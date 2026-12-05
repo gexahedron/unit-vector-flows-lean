@@ -1,6 +1,5 @@
 module
 
-public import JainFirst.Floer.GraphConstantDiscMarkedAttachment
 public import JainFirst.Floer.GraphConstantDiscMarkedZero
 public import JainFirst.Floer.GraphConstantDiscMarkedSupport
 public import JainFirst.Floer.GraphConstantDiscMarkedSection

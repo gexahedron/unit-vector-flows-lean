@@ -19,7 +19,7 @@ frame bounds after an open restriction.  No second section is selected.
 public noncomputable section
 
 open Complex Function Manifold MeasureTheory Metric Set TauCeti
-open JainFirst.Floer
+open JainFirst.Floer JainFirst.DiscSobolev
 open scoped ContDiff ENNReal Manifold NNReal Topology
 
 namespace JainFirst.NativeInterface.V2
@@ -43,6 +43,7 @@ local notation "μ" => surfaceMeasure compactDiscNorm Floer.openDisc
 local notation "jet" => surfaceJet compactDiscNorm Floer.closedDisc
 local notation:max "W(" P ")" => RealCompactDiscW1p (p := (q : ℝ≥0∞)) (fun _ : ℂ ↦ P)
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 /-- Every represented state line of the retained constant section has
 the derivative prescribed by its very same physical frame. -/
 theorem GraphConstantDiscIntrinsicCoordinates.physicalVariation
@@ -59,6 +60,7 @@ theorem GraphConstantDiscIntrinsicCoordinates.physicalVariation
     c.chart c.linear y c.values c.map_eq (fun x _ z ↦ c.frame_eq x z)
     hx v hξ hraw ⟨z, hz⟩
 
+omit [FiniteDimensional ℝ E] in
 /-- The retained frame recognizes the tangent of the original brane at
 every actual boundary state in the supplied neighbourhood. -/
 theorem GraphConstantDiscIntrinsicCoordinates.boundaryTangent
@@ -82,11 +84,14 @@ theorem GraphConstantDiscIntrinsicCoordinates.boundaryTangent
     rw [hplanes]
     exact c.flat
   have hsource : d.map x w ∈ c.chart.source := by
-    rw [c.map_eq x hx (circleInclusion w)]
-    exact c.chart.map_target (c.values x hx (circleInclusion w))
+    have hmap : d.map x (w : ℂ) = c.chart.symm
+        (c.chart y + c.linear (graphConstantDiscValue e P hq x (circleInclusion w))) :=
+      c.map_eq x hx (circleInclusion w)
+    exact hmap.symm ▸ c.chart.map_target (c.values x hx (circleInclusion w))
   rw [c.frame_eq x w]
   exact graphDiscChartFrame_tangentAt B hB c.chart c.linear P hflat hsource (d.boundary x hx w) v
 
+omit [FiniteDimensional ℝ F] in
 /-- The original ambient norm identity gives one smaller open source
 neighbourhood with uniform bounds for the unchanged retained frame. -/
 theorem GraphConstantDiscIntrinsicCoordinates.exists_frameBounds
@@ -96,7 +101,7 @@ theorem GraphConstantDiscIntrinsicCoordinates.exists_frameBounds
     (c : GraphConstantDiscIntrinsicCoordinates (F := F) e hq d)
     (ι : M → A) (hι : ContMDiff I 𝓘(ℝ, A) ∞ ι)
     (hnorm : ∀ (a : M) (v : TangentSpace I a),
-      ‖mfderiv I 𝓘(ℝ, A) ι a v‖ = ‖tangentSpaceCastModel I a v‖) :
+      ‖mvfderiv I ι a v‖ = ‖tangentSpaceCastModel I a v‖) :
     ∃ U' : Set W(P), IsOpen U' ∧ 0 ∈ U' ∧ U' ⊆ d.U ∧
       ∃ B : ℝ, 0 < B ∧ ∀ x ∈ U', ∀ z ∈ closedDisc, ∀ v,
         ‖d.frame x z v‖ ≤ B * ‖tangentSpaceCastModel I (d.map x z) v‖ ∧
@@ -116,7 +121,7 @@ theorem GraphConstantDiscIntrinsicCoordinates.exists_physicalGeometry_restrictio
     (c : GraphConstantDiscIntrinsicCoordinates (F := F) e hq d)
     (ι : M → A) (hι : ContMDiff I 𝓘(ℝ, A) ∞ ι)
     (hnorm : ∀ (a : M) (v : TangentSpace I a),
-      ‖mfderiv I 𝓘(ℝ, A) ι a v‖ = ‖tangentSpaceCastModel I a v‖) :
+      ‖mvfderiv I ι a v‖ = ‖tangentSpaceCastModel I a v‖) :
     ∃ (U' : Set W(P)) (hU' : IsOpen U') (h0' : 0 ∈ U') (hsub : U' ⊆ d.U),
       GraphDiscPhysicalGeometry B
         (d.toGraphDiscRegularSection.toGraphDiscSection.restrictOpen U' hU' h0' hsub) := by

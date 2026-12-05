@@ -29,7 +29,7 @@ set_option maxHeartbeats 1400000
 variable {E F H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [MetricSpace M] [ChartedSpace H M]
 
 private theorem graphDiscBrane_tangentAt_iff_mem_tangent (B : BraneData I M)
     (hB : Injective B.embedding) (a : B.carrier) (v : TangentSpace I (B.embedding a)) :
@@ -74,7 +74,8 @@ theorem graphDiscChartFrame_tangentAt
     · intro hv
       exact ⟨L.symm (mfderiv I 𝓘(ℝ, F) ψ (B.embedding a) v), hv, L.apply_symm_apply _⟩
     · rintro ⟨w, hw, hwv⟩
-      rw [← hwv, L.symm_apply_apply]
+      have h : L w = mfderiv I 𝓘(ℝ, F) ψ (B.embedding a) v := hwv
+      rw [← h, L.symm_apply_apply]
       exact hw
   exact hlinear.trans (hb ▸ hmem)
 

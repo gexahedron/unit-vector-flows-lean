@@ -29,6 +29,11 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1500000
 
+local instance graphVertexDiscIntrinsicEvaluationCoverageSubmoduleNormedSpace
+    {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (S : Submodule ℝ X) : NormedSpace ℝ S :=
+  SubmoduleClass.toNormedSpace (𝕜 := ℝ) (R := ℝ) S
+
 variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq V]
   (G : Graph V E) (φ : ∀ v, Fin 3 ≃ G.Incident v)
 
@@ -45,7 +50,7 @@ theorem exists_graphVertexNativeFibreIntrinsicSection [DecidableEq E]
       ∃ planes : ℂ → Submodule ℝ (Dart E → EuclideanSpace ℝ (Fin 2)),
         ∃ D : GraphDiscNativeMarkedSection (p := (q : ℝ≥0∞)) planes
           (potentialProductStructure (Dart E)) u (3 * (Fintype.card V : ℤ) + 2),
-          Nonempty (GraphDiscNativeEvaluation
+          Nonempty (GraphDiscNativeEvaluation (X := D.normalization.slice.ker)
             (ModelWithCorners.pi fun _ : V ↦ 𝓘(ℝ, Fin 3 → ℝ)) (vertexBraneParam G φ)
             (Subtype.val ⁻¹' D.U) (fun x z ↦ D.map x.val z)
             (D.linearization.comp D.normalization.slice.ker.subtypeL)) := by

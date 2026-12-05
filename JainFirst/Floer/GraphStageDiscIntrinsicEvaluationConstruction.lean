@@ -15,8 +15,10 @@ import all JainFirst.Floer.GraphStageDiscIntrinsicEvaluationAssembly
 import all JainFirst.Floer.GraphStageDiscIntrinsicEvaluationActive
 import all JainFirst.Floer.GraphConstantDiscIntrinsicRound
 import all JainFirst.Floer.GraphConstantDiscIntrinsicEquatorPair
+import all JainFirst.Floer.GraphStageDiscNativeMarkedConstruction
 import all JainFirst.Floer.GraphDiscNativeEvaluation
 import all JainFirst.EquatorRelativeArea
+import all JainFirst.TiltedTorusRotations
 import all JainFirst.Floer.V4.Cards.Generators2Branes
 import all JainFirst.Floer.RoundDiscProductConstantEquator
 import all JainFirst.Floer.GraphStageDiscNativeMarkedAssembly
@@ -54,6 +56,22 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 6000000
 set_option synthInstance.maxHeartbeats 180000
 
+local instance graphStageIntrinsicConstructionSliceNormedSpace
+    {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (S : Submodule ℝ X) : NormedSpace ℝ S :=
+  SubmoduleClass.toNormedSpace (𝕜 := ℝ) (R := ℝ) S
+
+private theorem stageIntrinsicEquatorEmbedding :
+    Prod.map (fun z : Circle ↦ (roundDiscSphereEquatorPoint z).val)
+      (fun z : Circle ↦ (roundDiscSphereEquatorPoint z).val) =
+      (fun z : Circle × Circle ↦ (equatorBraneParam z.1, equatorBraneParam z.2)) := by
+  have h (z : Circle) : (roundDiscSphereEquatorPoint z).val = equatorBraneParam z := by
+    change roundRiemannSphere ((z : ℂ) : OnePoint ℂ) =
+      OnePoint.homeomorphSphere ((z : ℂ) : OnePoint ℂ)
+    exact roundRiemannSphere_apply _
+  funext z
+  exact Prod.ext (h z.1) (h z.2)
+
 variable {E : Type} [Fintype E] [DecidableEq E]
   {q : ℝ≥0} [Fact (1 ≤ (q : ℝ≥0∞))]
 
@@ -63,7 +81,7 @@ local notation "J₂" => discProductStructure TiltedTorus.sphereStructure Tilted
 private theorem stageIntrinsicActivePacket
     (s : Finset E) (e : E) (he : e ∉ s) (b k : Bool) (p₀ : edgeStage s)
     (a : GraphStageDiscActiveMarkedFactor (q := q) s e he b k p₀)
-    (ea : GraphDiscNativeEvaluation ((𝓡 1).prod (𝓡 1))
+    (ea : GraphDiscNativeEvaluation (X := a.normalization.slice.ker) ((𝓡 1).prod (𝓡 1))
       (fun z : Circle × Circle ↦ (equatorBraneParam z.1, equatorBraneParam z.2))
       (Subtype.val ⁻¹' a.U) (fun x z ↦ a.map x.val z)
       (a.linearization.comp a.normalization.slice.ker.subtypeL))
@@ -78,7 +96,7 @@ private theorem stageIntrinsicActivePacket
       ∃ N : GraphDiscSliceNormalization d.linearization,
         (∀ l : Fin 2, GraphDiscPhysicalOrbit P (d.map 0) (d.frame 0)
           (graphDiscNormalizationOrbit N l) (graphDiscMarkedSource l)) ∧
-        Nonempty (GraphDiscNativeEvaluation ((𝓡 1).prod (𝓡 1))
+        Nonempty (GraphDiscNativeEvaluation (X := N.slice.ker) ((𝓡 1).prod (𝓡 1))
           (fun z : Circle × Circle ↦ (equatorBraneParam z.1, equatorBraneParam z.2))
           (Subtype.val ⁻¹' d.U) (fun x z ↦ d.map x.val z)
           (d.linearization.comp N.slice.ker.subtypeL)) ∧
@@ -111,6 +129,7 @@ private theorem stageIntrinsicActivePacket
     A.normalization, A.physical_orbit, ⟨ea⟩, a.zeroChart, a.zeroChart_source,
     a.zeroChart_at_zero, a.zeroChart_physical⟩
 
+omit [Fintype E] [DecidableEq E] in
 private theorem stageIntrinsicConstantPacket
     (s : Finset E) (j : E)
     (Q : Submodule ℝ (F × F)) (y : UnitSphere × UnitSphere) (S : Set (UnitSphere × UnitSphere))
@@ -143,14 +162,15 @@ edge packet, constructing every inactive factor internally. -/
 theorem exists_graphStageDiscIntrinsicSection_of_active (hq : 2 < q)
     (s : Finset E) (e : E) (he : e ∉ s) (b k : Bool) (p₀ : edgeStage s)
     (a₀ : GraphStageDiscActiveMarkedFactor (q := q) s e he b k p₀)
-    (ea₀ : GraphDiscNativeEvaluation ((𝓡 1).prod (𝓡 1))
+    (ea₀ : GraphDiscNativeEvaluation (X := a₀.normalization.slice.ker) ((𝓡 1).prod (𝓡 1))
       (fun z : Circle × Circle ↦ (equatorBraneParam z.1, equatorBraneParam z.2))
       (Subtype.val ⁻¹' a₀.U) (fun x z ↦ a₀.map x.val z)
       (a₀.linearization.comp a₀.normalization.slice.ker.subtypeL)) :
     ∃ D : GraphDiscNativeMarkedSection (p := (q : ℝ≥0∞))
       (graphStageDiscPlanes s e b p₀) (potentialProductStructure (Dart E))
       (graphStageNativeMarkedReference s e he b k p₀) (2 * (Fintype.card E : ℤ) + 2),
-      Nonempty (GraphDiscNativeEvaluation (nativeStageModel s) (nativeStageParam s)
+      Nonempty (GraphDiscNativeEvaluation (X := D.normalization.slice.ker)
+        (nativeStageModel s) (nativeStageParam s)
         (Subtype.val ⁻¹' D.U) (fun x z ↦ D.map x.val z)
         (D.linearization.comp D.normalization.slice.ker.subtypeL)) := by
   let P := graphStageDiscFactorPlanes s e b p₀
@@ -164,7 +184,7 @@ theorem exists_graphStageDiscIntrinsicSection_of_active (hq : 2 < q)
     ∃ N : GraphDiscSliceNormalization d.linearization,
       (∀ l : Fin 2, GraphDiscPhysicalOrbit (P j) (d.map 0) (d.frame 0)
         (graphDiscNormalizationOrbit N l) (graphDiscMarkedSource l)) ∧
-      Nonempty (GraphDiscNativeEvaluation ((𝓡 1).prod (𝓡 1))
+      Nonempty (GraphDiscNativeEvaluation (X := N.slice.ker) ((𝓡 1).prod (𝓡 1))
         (fun z : Circle × Circle ↦ (equatorBraneParam z.1, equatorBraneParam z.2))
         (Subtype.val ⁻¹' d.U) (fun x z ↦ d.map x.val z)
         (d.linearization.comp N.slice.ker.subtypeL)) ∧
@@ -213,13 +233,15 @@ theorem exists_graphStageDiscIntrinsicSection_of_active (hq : 2 < q)
         · simp only [P, graphStageDiscFactorPlanes, Q, ite_eq_right hj,
             graphStageEquatorPairPlanes, Prod.mk.injEq, hje, false_and, decide_false]
           rfl
-      have ha : ∃ a : GraphConstantDiscMarkedSection (p := (q : ℝ≥0∞)) Q J₂
+      let Input (R : Submodule ℝ (F × F)) : Prop :=
+        ∃ a : GraphConstantDiscMarkedSection (p := (q : ℝ≥0∞)) R J₂
           (p₀.val (j,false), p₀.val (j,true)) (graphStageNativeEdgeSupport s j) 2,
           (j ∈ s → Nonempty (GraphDiscNativeEvaluation (𝓡 2)
             (fun z : UnitSphere ↦ (z, -z)) a.U a.map a.linearization)) ∧
           (j ∉ s → Nonempty (GraphDiscNativeEvaluation ((𝓡 1).prod (𝓡 1))
             (fun z : Circle × Circle ↦ (equatorBraneParam z.1, equatorBraneParam z.2))
-            a.U a.map a.linearization)) := by
+            a.U a.map a.linearization))
+      have ha : Input Q := by
         by_cases hj : j ∈ s
         · have hs : {y : UnitSphere × UnitSphere | y.2 = -y.1} = graphStageNativeEdgeSupport s j := by
             ext y
@@ -233,7 +255,10 @@ theorem exists_graphStageDiscIntrinsicSection_of_active (hq : 2 < q)
           have hp : p₀.val (j,true) = -p₀.val (j,false) := by
             apply Subtype.ext
             simpa only [edgeStage, mem_ofPred_eq, ite_eq_left hj, coe_neg_sphere] using p₀.property j
-          simp only [Q, ite_eq_left hj]
+          have hQ : Q = graphConstantAntidiagonalPlanes (p₀.val (j,false)) 0 := by
+            simp only [Q, ite_eq_left hj]
+          rw [hQ]
+          dsimp only [Input]
           rw [← hs, hp]
           obtain ⟨a, _, ea⟩ := exists_graphConstantAntidiagonalDiscIntrinsicSection hq (p₀.val (j,false))
           exact ⟨a, fun _ ↦ ea, fun h ↦ False.elim (h hj)⟩
@@ -247,10 +272,20 @@ theorem exists_graphStageDiscIntrinsicSection_of_active (hq : 2 < q)
             have h : ∀ a : Bool, (p₀.val (j,a) : Vec3) 2 = 0 := by
               simpa only [ite_eq_right hj] using p₀.property j
             exact ⟨h false, h true⟩
-          simp only [Q, ite_eq_right hj]
+          have hQ : Q = (roundDiscEquatorNativePlanes 0).prod (roundDiscEquatorNativePlanes 0) := by
+            simp only [Q, ite_eq_right hj]
+          rw [hQ]
+          dsimp only [Input]
           rw [← hs]
+          have hp' : (p₀.val (j,false), p₀.val (j,true)) ∈
+              Set.prod roundDiscSphereEquator roundDiscSphereEquator := hp
           obtain ⟨a, ea⟩ := exists_graphConstantEquatorPairDiscIntrinsicSection hq
-            ⟨(p₀.val (j,false), p₀.val (j,true)), hp⟩
+            ⟨(p₀.val (j,false), p₀.val (j,true)), hp'⟩
+          have hEmbed : (fun z : Circle × Circle ↦
+              ((roundDiscSphereEquatorPoint z.1).val, (roundDiscSphereEquatorPoint z.2).val)) =
+              (fun z : Circle × Circle ↦ (equatorBraneParam z.1, equatorBraneParam z.2)) :=
+            stageIntrinsicEquatorEmbedding
+          rw [hEmbed] at ea
           exact ⟨a, fun h ↦ False.elim (hj h), fun _ ↦ ea⟩
       obtain ⟨a, eS, eC⟩ := ha
       have hκ : κ j = 2 := by simp only [κ, ite_eq_right hje]
@@ -277,7 +312,8 @@ theorem exists_graphStageDiscIntrinsicSection_of_active (hq : 2 < q)
     simp_rw [hk]
     rw [Finset.sum_add_distrib]
     simp [Finset.sum_ite_eq', mul_comm]
-  simpa only [hsum, graphStageDiscPlanes, P, graphStageNativeMarkedReference, u₀] using h
+  rw [hsum] at h
+  simpa only [graphStageDiscPlanes, P, graphStageNativeMarkedReference, u₀] using h
 
 /-- Every original hemisphere branch on every mixed graph stage has its
 actual native marked section. The active pair and all constant pairs
@@ -287,10 +323,12 @@ theorem exists_graphStageDiscIntrinsicSection (hq : 2 < q)
     ∃ D : GraphDiscNativeMarkedSection (p := (q : ℝ≥0∞))
       (graphStageDiscPlanes s e b p₀) (potentialProductStructure (Dart E))
       (graphStageNativeMarkedReference s e he b k p₀) (2 * (Fintype.card E : ℤ) + 2),
-      Nonempty (GraphDiscNativeEvaluation (nativeStageModel s) (nativeStageParam s)
+      Nonempty (GraphDiscNativeEvaluation (X := D.normalization.slice.ker)
+        (nativeStageModel s) (nativeStageParam s)
         (Subtype.val ⁻¹' D.U) (fun x z ↦ D.map x.val z)
         (D.linearization.comp D.normalization.slice.ker.subtypeL)) := by
   obtain ⟨a, ⟨ea⟩⟩ := exists_graphStageDiscActiveIntrinsicFactor hq s e he b k p₀
+  rw [stageIntrinsicEquatorEmbedding] at ea
   exact exists_graphStageDiscIntrinsicSection_of_active hq s e he b k p₀ a ea
 
 end JainFirst.NativeInterface.V2

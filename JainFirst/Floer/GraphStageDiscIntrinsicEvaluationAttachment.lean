@@ -23,6 +23,11 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1500000
 
+local instance graphStageDiscIntrinsicEvaluationAttachmentSubmoduleNormedSpace
+    {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (S : Submodule ℝ X) : NormedSpace ℝ S :=
+  SubmoduleClass.toNormedSpace (𝕜 := ℝ) (R := ℝ) S
+
 variable {E : Type} [Fintype E] [DecidableEq E]
   {q : ℝ≥0} [Fact (1 ≤ (q : ℝ≥0∞))]
 
@@ -39,7 +44,7 @@ theorem exists_graphStageDiscActiveIntrinsicFactor_of_chart
       (graphStageRoundStandardDisc s e he b k p₀).val z (e, true)))
     (d : GraphDiscPhysicalSlicedSection (p := (q : ℝ≥0∞)) P J₂ centre
       (roundDiscSphereEquator ×ˢ roundDiscSphereEquator) 4)
-    (ev : GraphDiscNativeEvaluation ((𝓡 1).prod (𝓡 1))
+    (ev : GraphDiscNativeEvaluation (X := d.normalization.slice.ker) ((𝓡 1).prod (𝓡 1))
       (Prod.map (fun z : Circle ↦ (roundDiscSphereEquatorPoint z).val)
         (fun z : Circle ↦ (roundDiscSphereEquatorPoint z).val))
       (Subtype.val ⁻¹' d.U) (fun x z ↦ d.map x.val z)
@@ -56,7 +61,7 @@ theorem exists_graphStageDiscActiveIntrinsicFactor_of_chart
         EqOn (fun z ↦ (u.map.val z ((), false), u.map.val z ((), true)))
           (d.map x.val.val) closedDisc ∧ α x = Quotient.mk _ u) :
     ∃ a : GraphStageDiscActiveMarkedFactor (q := q) s e he b k p₀,
-      Nonempty (GraphDiscNativeEvaluation ((𝓡 1).prod (𝓡 1))
+      Nonempty (GraphDiscNativeEvaluation (X := a.normalization.slice.ker) ((𝓡 1).prod (𝓡 1))
         (Prod.map (fun z : Circle ↦ (roundDiscSphereEquatorPoint z).val)
           (fun z : Circle ↦ (roundDiscSphereEquatorPoint z).val))
         (Subtype.val ⁻¹' a.U) (fun x z ↦ a.map x.val z)

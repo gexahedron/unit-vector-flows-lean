@@ -5,6 +5,7 @@ public import JainFirst.Floer.GraphDiscPhysicalGeometry
 import all JainFirst.Floer.GraphConstantDiscTube
 import all JainFirst.Floer.GraphConstantDiscSection
 import all TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
 # Physical state variation in the retained constant-disc chart
@@ -35,6 +36,7 @@ variable {E F H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
+omit [IsManifold I ∞ M] in
 /-- The inverse physical frame is the genuine inverse-chart derivative
 applied to the retained constant linear coordinates. -/
 theorem graphDiscChartFrame_symm_apply
@@ -42,12 +44,18 @@ theorem graphDiscChartFrame_symm_apply
     {y : M} (hy : y ∈ ψ.source) (v : E) :
     (graphDiscChartFrame ψ L y).symm v =
       mfderiv 𝓘(ℝ, F) I ψ.symm (ψ y) (L v) := by
-  apply (graphDiscChartFrame ψ L y).injective
-  rw [ContinuousLinearEquiv.apply_symm_apply, graphDiscChartFrame_apply ψ L hy]
-  have h := ψ.mfderiv_apply_mfderiv_symm_apply (by simp) (ψ.map_source hy) (L v)
-  rw [ψ.left_inv hy] at h
-  rw [h, L.symm_apply_apply]
+  let B := graphDiscChartFrame ψ L y
+  have hread : (mfderiv I 𝓘(ℝ, F) ψ y (B.symm v) : F) = L v := by
+    calc
+      _ = L (L.symm (mfderiv I 𝓘(ℝ, F) ψ y (B.symm v))) :=
+        (L.apply_symm_apply _).symm
+      _ = L (B (B.symm v)) :=
+        congrArg L (graphDiscChartFrame_apply ψ L hy (B.symm v)).symm
+      _ = L v := congrArg L (B.apply_symm_apply v)
+  have h := ψ.mfderiv_symm_apply_mfderiv_apply (by simp) hy (B.symm v)
+  exact ((congrArg (fun a : F ↦ mfderiv 𝓘(ℝ, F) I ψ.symm (ψ y) a) hread).symm.trans h).symm
 
+omit [IsManifold I ∞ M] in
 /-- An affine line in the genuine adapted chart has velocity given by
 the inverse of that chart's physical frame. -/
 theorem graphDiscChart_physicalVariation
@@ -59,10 +67,11 @@ theorem graphDiscChart_physicalVariation
   let η (t : ℝ) : F := ψ y + t • L v
   have hη : HasFDerivAt η ((1 : ℝ →L[ℝ] ℝ).smulRight (L v)) 0 :=
     ((hasFDerivAt_id (0 : ℝ)).smul_const (L v)).const_add (ψ y)
+  have hη0 : η 0 = ψ y := by simp only [η, zero_smul, add_zero]
   have hbase : HasMFDerivAt 𝓘(ℝ, F) I ψ.symm (η 0)
       (mfderiv 𝓘(ℝ, F) I ψ.symm (ψ y)) := by
-    simpa only [η, zero_smul, add_zero] using
-      (ψ.symm.mdifferentiableAt (by simp) (ψ.map_source hy)).hasMFDerivAt
+    rw [hη0]
+    exact (ψ.symm.mdifferentiableAt (by simp) (ψ.map_source hy)).hasMFDerivAt
   have hinverse : mfderiv 𝓘(ℝ, F) I ψ.symm (ψ y) (L v) = B.symm v := by
     exact (graphDiscChartFrame_symm_apply ψ L hy v).symm
   apply (hbase.comp 0 hη.hasMFDerivAt).congr_mfderiv

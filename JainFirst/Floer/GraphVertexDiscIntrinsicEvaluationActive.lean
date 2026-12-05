@@ -32,6 +32,11 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 3600000
 set_option synthInstance.maxHeartbeats 150000
 
+local instance graphVertexDiscIntrinsicEvaluationActiveSubmoduleNormedSpace
+    {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (S : Submodule ℝ X) : NormedSpace ℝ S :=
+  SubmoduleClass.toNormedSpace (𝕜 := ℝ) (R := ℝ) S
+
 variable {q : ℝ≥0} [Fact (1 ≤ (q : ℝ≥0∞))]
 
 local notation "μ" => surfaceMeasure compactDiscNorm Floer.openDisc
@@ -80,7 +85,7 @@ theorem exists_graphActiveTrineIntrinsicSection_of_chart (hq : 2 < q) (i : Fin 3
       D.residual = roundTrineDiscAmbientResidual hq i d.e ∧
       D.linearization = roundTrineAmbientResidualL i ∧
       D.normalization.slice = roundTrineDiscAmbientSlice hq i ∧
-      Nonempty (GraphDiscNativeEvaluation Iₜ (fun a : TrineLevel ↦ a.val)
+      Nonempty (GraphDiscNativeEvaluation (X := D.normalization.slice.ker) Iₜ (fun a : TrineLevel ↦ a.val)
         (Subtype.val ⁻¹' D.U) (fun x z ↦ D.map x.val z)
         (D.linearization.comp D.normalization.slice.ker.subtypeL)) := by
   let σ := roundTrineDiscAmbientSlice hq i
@@ -98,7 +103,7 @@ theorem exists_graphActiveTrineIntrinsicSection_of_chart (hq : 2 < q) (i : Fin 3
       (Y := Lp RoundTrineAmbientModel q μ)
       hq i g d.e d.e_smooth d.e_derivative d.open_U (d.core_subset d.zero_core)
       l d.region_mapsTo d.map d.map_readout σ.ker A hL
-  let e : GraphDiscNativeEvaluation Iₜ (fun a : TrineLevel ↦ a.val)
+  let e : GraphDiscNativeEvaluation (X := σ.ker) Iₜ (fun a : TrineLevel ↦ a.val)
       (Subtype.val ⁻¹' U) (fun x : σ.ker ↦ d.map x.val)
       ((roundTrineAmbientResidualL i).comp σ.ker.subtypeL) := {
     region := Subtype.val ⁻¹' U
@@ -126,7 +131,7 @@ theorem exists_graphActiveTrineIntrinsicSection (hq : 2 < q)
     (i : Fin 3) (a : TrineLevel) :
     ∃ D : GraphDiscNativeMarkedSection (p := (q : ℝ≥0∞)) (roundTrineAmbientPlanes i)
       triangleProductStructure (triangleClassMarkedSection i a) 5,
-      Nonempty (GraphDiscNativeEvaluation Iₜ (fun b : TrineLevel ↦ b.val)
+      Nonempty (GraphDiscNativeEvaluation (X := D.normalization.slice.ker) Iₜ (fun b : TrineLevel ↦ b.val)
         (Subtype.val ⁻¹' D.U) (fun x z ↦ D.map x.val z)
         (D.linearization.comp D.normalization.slice.ker.subtypeL)) := by
   obtain ⟨d⟩ := exists_roundTrineDiscOffShellChart hq i (trineEvaluationRotation i a)
