@@ -3,12 +3,12 @@ module
 public import JainFirst.Floer.GraphDiscEndpointGeometry
 public import JainFirst.Floer.RoundDiscEndpointChart
 public import JainFirst.Floer.GraphDiscNativeEvaluation
+import all JainFirst.Floer.RoundDiscEndpointChart
 import all JainFirst.Floer.GraphDiscEndpointGeometry
 import all JainFirst.Floer.GraphDiscNativeMarkedSection
 import all JainFirst.Floer.GraphDiscPhysicalGeometryRestriction
 import all JainFirst.Floer.GraphDiscPhysicalOrbit
 import all JainFirst.Floer.GraphDiscSlicedRegularSection
-import all JainFirst.Floer.RoundTrineDiscEndpointAcceptance
 
 /-!
 # The full original endpoint from one retained physical marked section
@@ -70,11 +70,8 @@ theorem graphDiscEndpointChart_of_retainedSection
     hD.boundary_tangent, hD.state_variation, hD.frame_bounds, ?_, ?_,
     D.normalization.slice₀, D.normalization.slice₁, ?_, ?_⟩
   · exact fun x hx ↦ ⟨D.core_smooth x hx, D.residual_physical x hx⟩
-  · simpa only [graphDiscNormalizationOrbit, graphDiscMarkedSource,
-      ite_eq_left rfl] using D.toGraphDiscPhysicalSlicedSection.orbit_raw_physical 0
-  · simpa only [graphDiscNormalizationOrbit, graphDiscMarkedSource,
-      show (1 : Fin 2) ≠ 0 from by decide, ite_false] using
-      D.toGraphDiscPhysicalSlicedSection.orbit_raw_physical 1
+  · exact D.toGraphDiscPhysicalSlicedSection.orbit_raw_physical 0
+  · exact D.toGraphDiscPhysicalSlicedSection.orbit_raw_physical 1
   · refine ⟨D.zeroChart, D.zeroChart_source, ?_, ?_⟩
     · have hmem : (⟨0, D.residual_zero⟩ :
           {x : D.normalization.slice.ker // D.residual x.val = 0}) ∈ D.zeroChart.source := by
@@ -95,12 +92,11 @@ theorem graphDiscEndpointChart_of_retainedSection
           (D.linearization.comp D.normalization.slice.ker.subtypeL) =
             (Module.finrank ℝ brane.modelSpace : ℤ) := by
         simpa only [add_sub_cancel_right] using hindex
-      exact roundDiscEndpointOperatorAssembly
-        D.residual D.linearization D.normalization.slice.ker e.evaluation
-        D.normalization.orbit₀ D.normalization.orbit₁
-        (Module.finrank ℝ brane.modelSpace) D.hasFDerivAt_zero
-        (by simpa only [e.hasFDerivAt_zero.fderiv] using e.hasFDerivAt_zero)
-        D.normalization.kernel₀ D.normalization.kernel₁ D.fredholm D.index_eq
-        hF hindex' honto e.kernel_fderiv_onto
+      dsimp only
+      rw [D.hasFDerivAt_zero.fderiv]
+      exact ⟨D.hasFDerivAt_zero,
+        by simpa only [e.hasFDerivAt_zero.fderiv] using e.hasFDerivAt_zero,
+        D.normalization.kernel₀, D.normalization.kernel₁, D.fredholm, D.index_eq,
+        hF, hindex', honto, e.kernel_fderiv_onto⟩
 
 end JainFirst.NativeInterface.V2
