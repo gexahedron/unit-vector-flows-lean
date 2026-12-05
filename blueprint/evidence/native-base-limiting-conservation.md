@@ -1,0 +1,118 @@
+# Original base and all-stage limiting conservation
+
+Date: 5 December 2026. Branch: `codex/base-limiting-conservation-20261205-33b22`.
+Pull request: [#12](https://github.com/gexahedron/unit-vector-flows-lean/pull/12).
+
+**Verification is pending.** This report describes the implemented proof and its independently reviewed mathematical contract. Strict Lean compilation and the exhaustive actual-origin audit must pass before the two action statuses change. The implementation is published as a draft checkpoint.
+
+## The gap addressed
+
+The existing proper-stage theorem conserves original energy and the full signed integral class for required index-one and index-two sequences, but it explicitly assumes `stage ≠ ∅`. The compactification consumer also includes the original base datum `P.data ∅`. Consequently, the existing `energy-equality` and `class-stabilization` actions cannot be closed by the proper-stage result alone.
+
+This contribution supplies the base case and combines it with the unchanged proper-stage theorem. It also constructs the actual ordered profiles from one fixed-index energy bound, so the final result does not assume the limiting profiles have already been chosen. The two results concern the original selected family and original positive weight.
+
+The base datum is the product of the selected perturbed local trine datum `F.data aL`. Its Hamiltonian and interior complex structure are retained. The argument does not replace it by a zero-Hamiltonian or round-interior model.
+
+## One initial choice of data and weight
+
+`selectedWeightOrder_with_originalPacket_limitingIndex` strengthens the original joint selector while retaining all of its previous outputs. Before the selector is invoked, it imposes the caps required for the local actual-index construction, the base normalized model, the proper-stage weight and an arbitrary additional positive bound.
+
+The result retains the same `rate`, `δ`, `F` and `aL` for:
+
+- The complete `OriginalLocalPacket`.
+- An actual `LocalIndexSystem (F.data aL) δ`.
+- The base normalized-model weight cap.
+- `StageWeight` for every ordinary member.
+- Original product-chord nondegeneracy and `BaseStageNativeAdmissible`.
+- The existing realized native base charts with surjective derivative.
+
+There is no second selection of the local datum and no later shrinking of an already retained weight. The selected-weight blueprint statement remains its existing proper-stage statement; the stronger joint selection is supporting evidence.
+
+## The base integer is an actual derivative index
+
+`LocalIndexSystem` retains one certified transport and actual `TrineSpatialSectionHasIndex` witness for each local strip. Existing local results give nonnegative index, positive index for every nonstationary strip, zero index for stationary strips, and the relative energy formula for a matched chain. These are constructed from the unchanged original local packet at the capped weight.
+
+For a full base strip `u`, define
+
+\[
+I_0(u)=\sum_{v\in V} I_v(u_v).
+\]
+
+Here `u_v` is the literal local restriction of the original full-dart strip. Full energy splits over those same restrictions. For any matched nonempty chain of base strips `u_i`,
+
+\[
+E(u)-\sum_i E(u_i)
+=\pi\left(I_0(u)-\sum_i I_0(u_i)\right).
+\]
+
+The inputs and outputs in this identity are complete Hamiltonian chord paths. They are not represented only by endpoints or discrete labels.
+
+`baseStripNormalizedDerivative_fredholm_index` proves Fredholmness and index additivity for the literal normalized product derivative. The bounded source and target equivalences used in the existing product chart transport the actual local derivatives. `exists_product_native_indexedSection` retains the full realization, original center, original compactified map, actual derivative and its index. Finally,
+
+\[
+\operatorname{index}\bigl(D\mathcal F_{C_u}(b_u)\bigr)=I_0(u)
+\]
+
+is the theorem `selectedBaseSection_index` for the newly retained actual base section. Thus the index in the energy and concentration proofs belongs to a realized geometric section.
+
+The exact indexed chart is not separately asserted to have surjective derivative. The positivity needed here is already proved using the original local regularity. Existing base native regularity is preserved by the joint selector, but identifying every other chosen chart or exterior operator with this indexed chart remains a separate obligation.
+
+## The original global profiles and the index-two disc
+
+The proof uses the supplied global `ActualStageSelectedProfile` family, its original subsequence and its original centers. It does not extract a separate subsequence for each vertex factor.
+
+The actual all-stage concentration budget and the base relative-energy formula imply the following conclusions.
+
+| Source index | Consequence for the original selected profiles |
+| --- | --- |
+| One | Concentration is absent; the nonempty selected chain has one principal level. |
+| Two, with concentration | The chain has one stationary principal strip and one boundary concentration point. The full source chords agree, the principal energy is zero, and every source strip has energy `2π`. |
+
+The index-two disc alternative is essential. The proof does not claim that base index-two sequences are bubble-free.
+
+`base_criticalBoundaryProfile_of_selected` constructs the existing `CriticalBoundaryProfile` contract from exactly that selection. The existing physical first-disc, punctured-body, marked-node, rectangular-neck and integral-class theorems are stage-unrestricted once this contract is supplied. They therefore produce an actual original-boundary disc, with its boundary label and orientation, for the base configuration as well.
+
+## Energy and the full signed class use one final limit
+
+`base_lowDim_selected_conservation` constructs one final restriction `τ` and one optional actual boundary disc `b`. If concentration is absent, `τ = id` and `b = none`. In the concentrating case, `τ` is precisely the physical first-disc witness's `w.sub`.
+
+The final source subsequence is `σ ∘ τ`. The principal maps and complete ends are unchanged, and the original ordered convergence, including every chart-jet clause, restricts to the same centers `cᵢ ∘ τ`.
+
+For this one choice, every source energy satisfies
+
+\[
+E(u_n)=\sum_i E(p_i)+E(b),
+\]
+
+and the final source sequence has eventual full integral-class equality
+
+\[
+[u_{\sigma(\tau(n))}]
+=\sum_i[p_i]+[b].
+\]
+
+The zero optional disc contributes zero energy and class. In the nonzero case, `[b]` is the genuine original boundary-labelled `PolygonClass`. The statement is not only an energy or degree equality. The original coefficient character can be applied to this same class without changing the boundary label, orientation or selected subsequence.
+
+No energy equality, class equality, concentration exclusion, physical bubble, body, node, neck or stable-building certificate is added as an unproved premise.
+
+## The all-stage construction
+
+`retainedAllStageIndex` uses `I₀` at the base and the exact existing `selectedSection` derivative at every proper stage. `retainedAllStageIndex_base_actual` identifies its base branch with the actual constructed base derivative. `retainedAllStageIndex_proper` retains the proper-stage section without alteration.
+
+`allStage_lowDim_selected_conservation` combines the two branches. Its proper-stage regularity input is the existing `RetainedRegular` contract for the same member and weight. Its local index system is supplied by the strengthened initial selector above.
+
+The extraction producer is also explicit. `base_fixedIndex_uniform_energy_bound` uses the finite carrier of complete base chord pairs and equality of energy within each inhabited fixed-index fiber. It does not assume that the strip or quotient carrier is finite. Combining this bound with the existing proper-stage bound yields one nonnegative bound before the stage, full chord pair and source sequence are chosen.
+
+`allStage_orderedSelectedProfiles` uses the original member's extraction theorem to choose one positive cost `χ` for every stage. `allStage_lowDim_conservation` then returns the actual ordered profiles and their common final energy-and-class witness for every required index-one or index-two sequence.
+
+## Verification and action scope
+
+The contribution consists of ten additive implementation modules and one exhaustive audit module. The audit requires 35 named public heads with their exact originating modules and declaration kinds, enumerates every declaration originating in the ten implementations including private and generated declarations, and rejects recursive axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+
+The independent [mathematical and source review](native-base-limiting-conservation-review.md) records the exact source fingerprint, paper fit and consumer boundaries. Strict compilation, exact source/import/configuration/artifact receipts and the resulting declaration totals will be attached before acceptance.
+
+After those gates pass, exactly `energy-equality` and `class-stabilization` are eligible for promotion. Their statements, assumptions and existing mathematical prerequisites remain unchanged. The frozen graph geometry is preserved.
+
+The result does not construct the full compactified moduli spaces, actual broken or disc collar coverage, collar coherence, the complete all-stage correction family, surjectivity of the exact retained base exterior operators, the geometric weighted square identity, or the final common finite-count witness. Those actions remain separate. The full Jain theorem remains open.
+
+The independent review found no manuscript correction needed for this contribution. The manuscript is unchanged. The claimed parallel cylindrical, aligned-reference, disc, continuation and boundary-coefficient lanes are outside these new source prefixes.

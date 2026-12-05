@@ -1,0 +1,318 @@
+# Independent review: native base limiting conservation
+
+## Review status and source identity
+
+This is an independent mathematical and contract review of the ten implementation
+modules listed below. The reviewed source snapshot was read on 2026-12-05, with
+repository HEAD `3e61a01a3695a8d0f9a24c67dc31fd90190d97a2`. The ten-source
+fingerprint, rather than HEAD alone, identifies the reviewed implementations.
+
+**Source-review conclusion:** no mathematical or same-witness contract blocker
+was found in this snapshot. The code constructs the missing base-stage energy and
+integral-class conservation and combines it with the existing proper-stage
+consumer, at one initially selected datum and weight. It also constructs the
+original ordered profiles to which that consumer applies.
+
+**Verification condition:** strict compilation and the exhaustive actual-origin,
+export, declaration-kind and recursive-axiom audit were pending when this report
+was written. This report is not a kernel-check receipt. Any source change requires
+a renewed fingerprint and review of the change; the promotion recommendation
+below is conditional on successful strict checks of the exact accepted sources.
+
+Only this review file is written by the independent reviewer. No Lean source,
+paper, action status, dependency or layout is modified here.
+
+## Exact original gap and consumer
+
+The existing actions `energy-equality` and `class-stabilization` include the base
+stage of the same ordinary-stage family. Their statements respectively require
+total original-energy conservation and eventual integral-class conservation in
+the required index-one/index-two ordinary limits. They do not ask for
+arbitrary-energy compactness or a recursively assembled bubble tree.
+
+`NativeSelectedStageLowDimConservation.ordinaryStage_lowDim_selected_conservation`
+already treats the proper stages with the explicit hypothesis `stage ≠ ∅`. It
+consumes the original `ActualStageSelectedProfile` family and its full
+`OrderedLevelsAlong` witness. The new base theorem uses this same selection
+interface; the all-stage wrapper preserves the proper-stage operator and proof.
+
+For fixed original `P`, `StageWeight G φ P δ`, a constructed
+`LocalIndexSystem (F.data aL) δ`, and the existing retained proper-stage regularity,
+`NativeAllStageLowDimConservation.allStage_lowDim_selected_conservation` applies
+to every stage, full chord pair and fixed-index sequence, with index one or two.
+It accepts the supplied original profiles `p`, subsequence `σ`, centres `c` and
+positive concentration cost `χ`. Its single conclusion returns:
+
+- one strictly increasing further subsequence `τ` and one optional actual
+  boundary disc `b`;
+- `SelectedDiscAlternative` for those same profiles and that same disc;
+- the original complete ordered-level convergence restricted literally to
+  `σ ∘ τ` and `c i ∘ τ`;
+- `b ≠ none → k = 2`;
+- equality of every original source energy with the sum of the unchanged profile
+  energies and the actual optional disc area;
+- energy convergence and eventual equality of the full signed integral
+  `polygonClass` with the sum of those same profile classes and the genuine
+  optional disc class.
+
+Energy and class are therefore conclusions for one common constructed limit.
+Neither conclusion, absence of concentration, a bubble certificate, nor a
+replacement family of profiles is supplied as a new hypothesis.
+
+## Mathematical and witness review
+
+### Local indices and the physical product formula
+
+`NativeBaseStageLimitingIndexLocal.LocalIndexSystem` retains a certified transport
+and an actual `TrineSpatialSectionHasIndex` witness for each local strip. The
+constructor `exists_localIndexSystem_cap` obtains its cap before the local family,
+parameter and positive weight. Existing capped-phase, positive-index,
+stationary-index and relative-chain theorems construct its fields. Original
+off-centre regularity supplies positivity on nonstationary local strips;
+stationary strips have index zero. The full source-minus-matched-chain energy
+formula is constructed for these same transport/index witnesses.
+
+`exists_originalPacket_localIndexSystem_cap` obtains the needed regularity from
+the complete original local packet. In particular, the later consumer's
+`LocalIndexSystem` premise has a producer at the original selection, rather than
+being an assumed energy-conservation package.
+
+`NativeBaseStageLimitingIndex` uses `P.base`, the actual selected trine product
+datum. This datum retains its original Hamiltonian and perturbed structure; it is
+not replaced by a globally round, unperturbed model. `localBaseStrip` is the
+literal block restriction of the original full strip and `localBaseChord` retains
+the complete chord paths. Physical energy is the sum of the block energies, and
+nonstationarity is detected in a block. The index is the sum of the indices from
+the same local system.
+
+`base_energy_sub_sum_eq_pi_mul_index_defect` sums the local physical
+source-minus-chain formulas, using the full ordered endpoint matches. It yields
+the global relative energy/index identity without assuming an absolute
+energy/index formula. `base_fixedIndex_energy_eq` then compares two actual base
+strips with the same full ordered ends and the same index. This is the needed
+constant-energy input, not a conservation premise about a limiting sequence.
+
+### The integer is realized by an actual full derivative
+
+`NativeBaseStageLimitingFredholm.baseStripNormalizedDerivative_fredholm_index`
+proves Fredholmness and index additivity for the full normalized product
+derivative. It uses finite-product Fredholm/index results and the bounded source
+and target coordinate equivalences. The statement now includes the required
+`[DecidableEq V]` instance.
+
+`localSection_of_hasIndex` extracts a realized local nonlinear section and its
+actual derivative from each retained `TrineSpatialSectionHasIndex` witness.
+`exists_product_native_indexedSection` uses those exact factor charts, centres
+and derivatives to construct a realized original graph section. Its centre maps
+to the entire original compactified strip map; it is a zero, its actual
+derivative exists and is Fredholm, and its index is the sum of the retained local
+indices.
+
+`NativeBaseStageLimitingSection.exists_base_indexedSection` and
+`selectedBaseSection_index` attach that product derivative to the exact
+`baseIndex` used in the energy and concentration proofs. This is not a formal
+integer assigned independently of the original analytic operator.
+
+**Exact-chart limitation.** This chain proves Fredholmness and the index of the
+chosen `selectedBaseSection` derivative. It does **not** assert surjectivity of
+that exact derivative. The local index system has no field giving surjectivity
+of every exact retained local operator. The original native base regularity
+producer supplies a realized onto chart, but the code does not identify it with
+this indexed chart. Stationary index zero alone is not an onto proof. The reviewed
+conservation proofs need the constructed index, its nonnegativity/positivity and
+the energy identity; they do not silently use this missing exact-chart
+surjectivity. No isolation/index-one equivalence, quotient dimension or local
+chart-coverage claim should be inferred from this contribution.
+
+### One original selection, before every later consumer
+
+`selectedWeightOrder_with_originalPacket_limitingIndex` places the local index
+cap, the normalized base-model cap and an arbitrary additional positive cap `β`
+inside the property passed to the existing native-base selector. There is one
+invocation of `originalLocalPacket_selector`, after all these caps have been
+fixed. It returns the same `rate`, `δ`, `F` and `aL` with:
+
+- the entire `OriginalLocalPacket`, without deleting a count, gluing or
+  coefficient-bearing field or weakening its square hypothesis;
+- the constructed local index system at that same datum and weight;
+- the retained base-model cap and the requested `δ < β`;
+- `StageWeight` for every original family `P`, original base nondegeneracy,
+  `BaseStageNativeAdmissible`, and the pre-existing realized native onto-chart
+  conclusion.
+
+There is no late weight shrinking, replacement local datum or second independent
+packet. This is an existence result for the strengthened **initial** selection.
+It does not show that an arbitrary previously chosen `δ` satisfying only
+`StageWeight` automatically has a local index system. The original action is
+applied at the common selected witnesses; documentation must retain this order.
+
+### Classification on the original global profiles
+
+`NativeBaseStageLimitingProfiles` applies the sharp physical selected-profile
+budget directly to the supplied original global profiles. It does not extract
+factorwise limits with unrelated subsequences and then substitute them for the
+original profiles.
+
+For index one, the relative energy/index formula and nonnegative local indices
+exclude concentration and yield the required single essential level. For index
+two with concentration, the same budget forces zero index for every principal
+profile, hence stationarity and zero profile energy. Essentiality and the budget
+then give exactly one principal level and one concentration point. The interior
+cost is too large; the concentration is on the boundary. The original source
+energy is `2π`, and the full source ends agree.
+
+`base_criticalBoundaryProfile_of_selected` constructs a genuine
+`CriticalBoundaryProfile` with the same original `σ`, centre and principal strip.
+The index-two boundary-disc alternative is included, not excluded by an
+incorrect base-product no-bubbling assertion. Empty vertex types and empty
+profile families introduce no hidden nonemptiness premise in the final
+consumer.
+
+### Physical first disc and full integral class
+
+`NativeBaseStageLimitingConservation.base_lowDim_selected_conservation` uses the
+all-stage `CriticalBoundaryProfile.exists_physicalFirstDisc` and the existing
+generic physical-disc/class-conservation helpers. It constructs an actual
+boundary disc of area `2π` and Maslov index two in the concentrating case. The
+disc class is its original boundary-labelled integral class, not an element
+defined only by the energy scalar.
+
+In the nonconcentrating case, `τ = id`: the original subsequence is preserved.
+In the concentrating case, `τ = w.sub`, exactly the subsequence of the constructed
+physical first-disc witness. The same `SelectedDiscAlternative` is passed to the
+integral-class theorem. The principal maps, original full ends and restricted
+ordered-level jets are retained together with this disc.
+
+`NativeAllStageLowDimConservation.retainedAllStageIndex` uses the new actual
+base-product index at the empty stage. At every proper stage it is exactly the
+old retained `selectedSection` derivative index.
+`retainedAllStageIndex_base_actual` records its equality to the actual derivative
+of `selectedBaseSection` at that section's own centre. The all-stage consumer is
+the direct empty/proper stage split with these identifications.
+
+### Extraction is supplied, with uniform quantifiers
+
+`NativeBaseStageLimitingEnergyBound.base_fixedIndex_uniform_energy_bound` uses
+the finite carrier of complete base chords and the proved same-end,
+same-index energy equality. It selects a reference energy only for inhabited
+fixed-index endpoint pairs, uses zero for empty pairs, and sums nonnegative
+reference energies to obtain one bound before any chord pair or strip is given.
+It does not assume finiteness of the strip moduli space.
+
+`NativeAllStageLowDimConservationSelection` takes the maximum of this base bound
+and the existing proper-stage bound. One `memberOrderedLevels` invocation
+supplies a positive cost before every stage, full chord pair and source
+sequence. `allStage_lowDim_conservation` constructs the original `σ`, `c` and
+`p`, then calls the conservation consumer on exactly those witnesses. Both the
+initial and final restricted `OrderedLevelsAlong` conclusions remain explicit.
+
+For each fixed index `k`, the resulting quantifier order is: common cost and
+bound; every stage and full chord pair; every sequence at that index; one
+original extraction; one final restriction and optional physical disc carrying
+both conservation conclusions. No user-prescribed energy cutoff is needed.
+
+## Manuscript correspondence
+
+The manuscript examined is
+`paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex`. These are the precise
+labels or named paragraphs supported by this contribution:
+
+| Paper location | Relevant assertion | What the reviewed chain supplies |
+| --- | --- | --- |
+| `sec:intersection`, “Closed classes and relative indices”; `eq:relative-index-area` | Differences of actual strip indices equal the Maslov difference and the area difference divided by `π`, with the same full ordered ends. | The local actual relative-chain formula, transported and summed on the literal base product. |
+| `sec:intersection`, “Fixed-index energy bounds”; `eq:fixed-index-energy` | “Thus every fixed-end, fixed-index moduli space has one energy.” | Actual base fixed-index energy equality, its finite-end uniform bound, and the all-stage bound. |
+| `sec:intersection`, “Compatible weights for strips” | Cutting and sewing add the full labelled classes; disc attachment uses the class of its boundary label; stationary strips have zero class. | Eventual equality of the original full `polygonClass` to the principal classes plus the same actual disc class. |
+| `eq:fixed-boundary-structures` | Boundary bubbles use the prescribed boundary structures. | The selected original datum and actual first-disc witness remain the ones used by the existing physical-disc construction. |
+| Proof of `lem:vertex` in `sec:vertex`, paragraph “Finite vertex counts” | Nonstationary components have positive index; stationary strips have index zero; low total index restricts bubbles and breaking. | The base-product index and physical budget justify the required index-one and index-two profile alternatives, including the stationary-plus-disc case at index two. |
+| Proof of `lem:graph-integral-weights`, paragraph starting “At the all-equator stage” | Grouping half-edges by vertices gives the product comparison; “A cut adds the labelled classes”. | Literal product restriction without changing native labels, and full integral-class conservation in the corresponding ordinary limits. |
+
+No contradiction with these manuscript assertions was found, and no paper
+correction is recommended from this review. The energy identity and class
+bookkeeping are components of the paper's compactification argument. They do
+not alone establish compactness of the zero-dimensional translation quotient,
+its identification with index-one strips, all boundary collars, the full
+square-zero identity `eq:pair-square`, or the final nonvanishing/Jain conclusion.
+The manuscript's broader claims should not be marked fully formalized on the
+strength of this chain alone.
+
+## Conditional action recommendation
+
+After a fresh strict build of the exact accepted sources and successful
+exhaustive declaration/origin/export/recursive-axiom checks, promote exactly:
+
+| Action | Recommended status change | Reason |
+| --- | --- | --- |
+| `energy-equality` | Open to Formalized | The original required low-dimensional limiting-energy conclusion now includes the base stage, with a producer for the same selected profiles. |
+| `class-stabilization` | Open to Formalized | The same final selection now carries eventual conservation of the original integral class, including the genuine optional boundary disc. |
+
+Keep the original statements and their low-dimensional, same-family scope. Keep
+the existing action dependencies and frozen graph positions. The
+`ordered-levels` action's recorded proper-stage statement should not be
+silently broadened: the new all-stage producer uses the existing general
+bounded-energy `memberOrderedLevels` library theorem together with the new base
+bound. The proper-stage first-disc and control statements likewise retain their
+precise scopes; their generic helpers are applied to a newly constructed base
+critical profile.
+
+No additional active edge to a separately chosen base onto chart is justified by
+this proof, because that chart is not its index witness. Do not promote ordinary
+low-dimensional compactification, native quotient coverage or isolation,
+collars, exact retained exterior surjectivity, weighted square, joint base counts
+or the final theorem from this contribution. This report changes no status.
+
+## Reproducible ten-source fingerprint
+
+The order below is part of the fingerprint. Each file hash is SHA-256 of its
+unmodified bytes. The aggregate SHA-256 input is, for each row in this order:
+UTF-8 repository-relative path, one NUL byte, the lowercase hexadecimal file
+hash in ASCII, and one LF byte. Thus neither whitespace nor file order is
+normalized.
+
+| Order | Repository-relative path | SHA-256 |
+| --- | --- | --- |
+| 1 | `JainFirst/Pairwise/NativeBaseStageLimitingIndexLocal.lean` | `0d63c12906a66e026f219ada8afbdd880847f158aa93e3ac70143065b1c60c49` |
+| 2 | `JainFirst/Pairwise/NativeBaseStageLimitingIndex.lean` | `d34a70a80c61d44aa7b3a9dca76e1ec95813df570ce101297e8fa2088cf4570f` |
+| 3 | `JainFirst/Pairwise/NativeBaseStageLimitingFredholm.lean` | `2dd75f3799796a8fda1d6289d2414d1ffcc771d69d51fe8021275ac80c164165` |
+| 4 | `JainFirst/Pairwise/NativeBaseStageLimitingSection.lean` | `78aba4dea08b2b440100d24f2f63d156393238a0e9c22348d027c03ac51967ee` |
+| 5 | `JainFirst/Pairwise/NativeBaseStageLimitingSelection.lean` | `dcf6a3b142bed8eba9f37fbc82a52ffb57f5f4bdb15bf3101d7f4c476ee86500` |
+| 6 | `JainFirst/Pairwise/NativeBaseStageLimitingProfiles.lean` | `a9ef547e7e288c9cd2a1515040475dc83254256ae72ed90f069c1bf4d32006c9` |
+| 7 | `JainFirst/Pairwise/NativeBaseStageLimitingConservation.lean` | `f65b71bb6f5c27031f820cbcc27e88ed318c98d302e5fc9f65bb898153fa41ac` |
+| 8 | `JainFirst/Pairwise/NativeAllStageLowDimConservation.lean` | `1206a841489a3d003938852abeac070520913aacfe1c33165e28262c6fa554c7` |
+| 9 | `JainFirst/Pairwise/NativeBaseStageLimitingEnergyBound.lean` | `27699af5a7dbbeff13ad31c7e0edb7f5cfe9b3b23aee2c81b020d8bfb594cf85` |
+| 10 | `JainFirst/Pairwise/NativeAllStageLowDimConservationSelection.lean` | `ddcb79452cdc81267c9965609ae2fb605a8c6e2b9dccea1a37f07ea1607efe60` |
+
+Aggregate digest:
+`7153c5989691571be7d0555d5a2453edccd10b3618e70505178ed119189c7ed5`.
+
+Reproduce from the repository root with Python:
+
+```python
+import hashlib
+from pathlib import Path
+
+names = [
+    "NativeBaseStageLimitingIndexLocal",
+    "NativeBaseStageLimitingIndex",
+    "NativeBaseStageLimitingFredholm",
+    "NativeBaseStageLimitingSection",
+    "NativeBaseStageLimitingSelection",
+    "NativeBaseStageLimitingProfiles",
+    "NativeBaseStageLimitingConservation",
+    "NativeAllStageLowDimConservation",
+    "NativeBaseStageLimitingEnergyBound",
+    "NativeAllStageLowDimConservationSelection",
+]
+aggregate = hashlib.sha256()
+for name in names:
+    path = Path("JainFirst/Pairwise") / (name + ".lean")
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    aggregate.update(path.as_posix().encode("utf-8"))
+    aggregate.update(b"\0" + digest.encode("ascii") + b"\n")
+    print(digest, path.as_posix())
+print("aggregate", aggregate.hexdigest())
+```
+
+This ten-source fingerprint excludes the separate audit module, imported
+dependencies, manuscript and this review. Strict build receipts must independently
+identify their full checked closure and audit source. The implementation digest
+must be updated if any compile fix changes one of these ten files.
