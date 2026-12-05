@@ -6977,17 +6977,37 @@
       "id": "mixed-regularity--base-stage",
       "title": "Prove base-stage regularity from the local datum",
       "statement": "For axes a generic for all stages, the local packet (F, aL) and the weight δ retained by mixed-regularity--selected-weight (the local selector at the cap ε(a), with its per-factor acceptance at δ), the base datum P(∅) — the vertex product of the local datum, the same for every member of 𝒫(a, F, aL) — has nondegenerate product chords, δ lies below a realized end spectral gap of every product chord, and every actual native strip u of P(∅) between two product chords, stationary or not, is the centre of a realized native section chart at weight δ (vertex brane and empty-stage brane) whose derivative at u is onto.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "ordinary-stage-data",
         "mixed-regularity--selected-weight",
         "varying-vertex-data"
       ],
       "files": [
-        "JainFirst/Unconditional/StageRegularity/Interfaces.lean",
-        "JainFirst/Unconditional/SelectedWeight/Interfaces.lean"
+        "JainFirst/Pairwise/NativeBaseStageLocalRegularity.lean",
+        "JainFirst/Pairwise/NativeBaseStageProductDerivative.lean",
+        "JainFirst/Pairwise/NativeBaseStageComplexCoordinates.lean",
+        "JainFirst/Pairwise/NativeBaseStageProductFrame.lean",
+        "JainFirst/Pairwise/NativeBaseStageMapVariation.lean",
+        "JainFirst/Pairwise/NativeBaseStageSectionRealized.lean",
+        "JainFirst/Pairwise/NativeBaseStageRegularProduct.lean",
+        "JainFirst/Pairwise/OrdinaryStageBaseTubeRadius.lean",
+        "JainFirst/Pairwise/OrdinaryStageBaseTubeGeometry.lean",
+        "JainFirst/Pairwise/OrdinaryStageBaseNormalizedJets.lean",
+        "JainFirst/Pairwise/OrdinaryStageBaseTubularChart.lean",
+        "JainFirst/Pairwise/OrdinaryStageBaseBoundaryTangents.lean",
+        "JainFirst/Pairwise/OrdinaryStageBaseNormalizedResidual.lean",
+        "JainFirst/Pairwise/OrdinaryStageBaseNormalizedTrace.lean",
+        "JainFirst/Pairwise/OrdinaryStageBaseFrameBounds.lean",
+        "JainFirst/Pairwise/OrdinaryStageBaseReferenceSpectral.lean",
+        "JainFirst/Pairwise/OrdinaryStageBaseJointWeight.lean",
+        "JainFirst/Pairwise/NativeBaseStageOriginalPacket.lean",
+        "JainFirst/Pairwise/NativeBaseStageJointRegularity.lean",
+        "JainFirst/Pairwise/NativeBaseStageMain.lean",
+        "JainFirst/Pairwise/NativeBaseStageManifoldAssembly.lean",
+        "JainFirst/Pairwise/NativeBaseStageFullAudit.lean"
       ],
-      "evidence": "Open. Split off from mixed-regularity by its statement referee (blueprint/evidence/regularity-actions-mixed-regularity-referee.md): the old record assigned the base stage to that action, but the retained sections exist only at the stages s ≠ ∅ and the selection of the member cannot affect P(∅). Lean shapes of the statement, neither proved: BaseStageNativeAdmissible (JainFirst/Unconditional/SelectedWeight/Interfaces.lean) for the gaps and BaseStageNativeRegular (JainFirst/Unconditional/StageRegularity/Interfaces.lean) for the onto derivative, to be extended to stationary strips, together with product nondegeneracy at ∅. Not provable from the proved inputs today: product nondegeneracy at ∅ is compiled (vertexProduct_baseStage_nondegeneratePair, JainFirst/Pairwise/OrdinaryStageBaseEndNondegenerate.lean; used by ordered-levels through stageNondegenerate_base), but it needs a product end gap above δ (the elementary product bound gives only the minimal factor gap divided by the square root of the number of vertices), a product section chart and the transfer of the per-factor regularity of the local selector to the product. The gap part overlaps continuation-analysis--common-weight. The count fields at ∅ do not need it (baseZero uses topologically isolated strips, the product transfer and the vertex model); it is needed where P(∅) is a regular continuation endpoint (replaceEdge ∅ e).",
+      "evidence": "selectedWeightOrder_with_originalPacket_nativeBase invokes the complete original local selector once after fixing the local height and before selecting F, aL and δ. A reference product cap in the actual native dart norm is chosen beforehand and transferred along the identical round ends; every original packet field and every-member proper-stage weight is retained. The SAME selected F/aL/δ give all three original base conclusions: product chord nondegeneracy; native realized end spectral gaps strictly above δ; and, for every actual original base strip, a genuine SectionRealized chart with the literal original map as its centre, section zero and surjective actual derivative. Local regularity is transferred by exact completed source/target equivalences; actual tube, boundary trace, normalized frame, residual, raw jets and full closed-strip variation supply every realization field. Stationary, arbitrary-index and empty-product cases are included. No second packet, smaller retained δ, supplied desired geometry or arbitrary-old-δ upgrade is used. Twenty-two current strict implementation/audit bindings and an exhaustive 21-origin/601-declaration/421-private/84-public-head audit (62 theorem, 22 definition, source-pinned kind checks and only Std3 axioms), with independent exact-source full-contract and audit-only review, passed. See evidence/native-base-stage-regularity.json and evidence/native-base-stage-regularity.referee.md.",
       "legacyId": "mixed-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -31240,6 +31260,168 @@
           "sourceSha256": "447860e3e3fcb23ed032701c8c210f347dc28c982360f177fb22c66261e23fc7",
           "activeSupport": [
             "mixed-regularity--smooth-completed-translation"
+          ]
+        }
+      ]
+    },
+    "nativeBaseStageRegularity": {
+      "current": true,
+      "evidence": "evidence/native-base-stage-regularity.json",
+      "source": "22 exact strict bindings, exhaustive 21-origin/601-declaration/84-public-head/Std3 audit with source-declared kinds, independent full-contract final seal.",
+      "scope": "One initial complete original packet and same retained δ; original base nondegeneracy, native gap above δ, all actual strips realized at their exact centre with onto derivative.",
+      "records": [
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStageLocalRegularity.lean",
+          "sourceSha256": "d4d9fc49fc9a5b3a08a03f787930253fd41cd0d1a547a9897773c5de9300e905",
+          "activeSupport": [
+            "mixed-regularity--base-stage"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStageProductDerivative.lean",
+          "sourceSha256": "0956be2a251a7fb838ce1e0d538bfe0967b9c4b5850d52b010ea5a791159d90f",
+          "activeSupport": [
+            "mixed-regularity--base-stage"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStageComplexCoordinates.lean",
+          "sourceSha256": "73c18bc23581d415fb432157c61ea1dc22ec2a48748da146a3b08f77f59208bf",
+          "activeSupport": [
+            "mixed-regularity--base-stage"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStageProductFrame.lean",
+          "sourceSha256": "1e5db05f8d2a5901bf2110f7da191f90029db72e54e3e85ad467ecc0df6ae610",
+          "activeSupport": [
+            "mixed-regularity--base-stage"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStageMapVariation.lean",
+          "sourceSha256": "8883bb39981ceeb0e794b3a73c162df1ed7e060c9fab24b6a98427c3f57e12bd",
+          "activeSupport": [
+            "mixed-regularity--base-stage"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStageSectionRealized.lean",
+          "sourceSha256": "a40bc6df7475b98f5f2b1cc076ee2dc8b0606abf07320468dc950d80ca025c9b",
+          "activeSupport": [
+            "mixed-regularity--base-stage"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStageRegularProduct.lean",
+          "sourceSha256": "356764f19aa2c460924258c82e9b6e6f83172d555bf02248e366c407094fa749",
+          "activeSupport": [
+            "mixed-regularity--base-stage"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/OrdinaryStageBaseTubeRadius.lean",
+          "sourceSha256": "994984fdf099e13e3924905a6f65377e16b827fce402d8904ff335e49f7b4841",
+          "activeSupport": [
+            "mixed-regularity--base-stage"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/OrdinaryStageBaseTubeGeometry.lean",
+          "sourceSha256": "e4d6eda91b40a38171a69f5f772726e4781c628f3a1a20630240fa93a049bd62",
+          "activeSupport": [
+            "mixed-regularity--base-stage"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/OrdinaryStageBaseNormalizedJets.lean",
+          "sourceSha256": "8da217b0a85b6a0788cfc52e5c267ffb29b87a6c1d141a818278b83172ea1a78",
+          "activeSupport": [
+            "mixed-regularity--base-stage"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/OrdinaryStageBaseTubularChart.lean",
+          "sourceSha256": "18ccf58f2aaaeaec14908a2d8f2e075e5b2fbb4da340dea40add4e0ef3b77f92",
+          "activeSupport": [
+            "mixed-regularity--base-stage"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/OrdinaryStageBaseBoundaryTangents.lean",
+          "sourceSha256": "1adc0c96389908b53c16c7d73330d17c4ee2c9e2c98ae5717fe0e7a99b443ddb",
+          "activeSupport": [
+            "mixed-regularity--base-stage"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/OrdinaryStageBaseNormalizedResidual.lean",
+          "sourceSha256": "54d6dd64307af8f704b3ec77af05917f70122230f76072933f5e539e3268ba1b",
+          "activeSupport": [
+            "mixed-regularity--base-stage"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/OrdinaryStageBaseNormalizedTrace.lean",
+          "sourceSha256": "e7d7a7fe2a3141a546080f675c9d0fc235e613f125eb01a954851a55ecff315f",
+          "activeSupport": [
+            "mixed-regularity--base-stage"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/OrdinaryStageBaseFrameBounds.lean",
+          "sourceSha256": "ebf57315f46138b830e23d55dc94e2040676fee2b865a3255dd0ba63a29d4385",
+          "activeSupport": [
+            "mixed-regularity--base-stage"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/OrdinaryStageBaseReferenceSpectral.lean",
+          "sourceSha256": "80ebd748792431273a6083e1a972d3218139d0a95f2b8f1c9a5a70a3e9d71f7d",
+          "activeSupport": [
+            "mixed-regularity--base-stage"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/OrdinaryStageBaseJointWeight.lean",
+          "sourceSha256": "82a5e2ad399e1f7386c9580fd7746335c32957bfd4df5688385b73050b2efc61",
+          "activeSupport": [
+            "mixed-regularity--base-stage"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStageOriginalPacket.lean",
+          "sourceSha256": "674fe0ad85658ab8b12b67d7693b9e03aed41072aada08c3867ae1c08f5c4247",
+          "activeSupport": [
+            "mixed-regularity--base-stage"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStageJointRegularity.lean",
+          "sourceSha256": "f61719bee7733bcf274fcf30e439ef2a3166bb04980dce52baa63c69ee1fa102",
+          "activeSupport": [
+            "mixed-regularity--base-stage"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStageMain.lean",
+          "sourceSha256": "6762b4247d6e752aafe094ab3b8b14f8c5ce767b9ab8d934d6bd266f903dcf06",
+          "activeSupport": [
+            "mixed-regularity--base-stage"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStageManifoldAssembly.lean",
+          "sourceSha256": "36ebcb7f58f0a3bf9bfcf6e971347b2808b67d8f276a2a9d3cfb853a84de9c5a",
+          "activeSupport": [
+            "mixed-regularity--base-stage"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStageFullAudit.lean",
+          "sourceSha256": "da47bbcbb04e6157cceffe3ededc6595cec532187b62d73654d58763678fcb16",
+          "activeSupport": [
+            "mixed-regularity--base-stage"
           ]
         }
       ]
