@@ -60,6 +60,7 @@ local instance : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=
 local instance : IsManifold IT ∞ (cylindricalTrace hR) :=
   cylindricalTraceSmoothAtlas_isManifold hR (Fact.out (p := R < 1 / 8))
 
+include hQ in
 /-- Nondegeneracy is already part of the retained end-family contract.
 Reading it at parameter zero gives the original seed at the same height. -/
 theorem retained_seed_endpoints (i : Finset E × Bool) :
@@ -70,6 +71,7 @@ theorem retained_seed_endpoints (i : Finset E × Bool) :
   rw [(hQ 0 i).2.2.2.2.1] at h
   exact h
 
+include hQ in
 /-- The finite seed carrier is the complete original carrier, obtained
 from the same supplied family rather than from a new height selector. -/
 theorem retained_seed_chords_finite (i : Finset E × Bool) :
@@ -106,10 +108,10 @@ def JointCountCap : Prop :=
   ∃ β > (0 : ℝ), ∀ δ : ℝ, 0 < δ → δ < β →
     (∀ s : Finset E, ∃ r > (0 : ℝ), ∃ η > (0 : ℝ), δ < η ∧ η ≤ r ∧
       JointCountWindow hQ W
-        (contDiff_cylindricalTestProfile WB.H (WB.C + 1)) s r η) ∧
+        (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) s r η) ∧
     (∀ s : Finset E, edge ∉ s → ∃ r > (0 : ℝ), ∃ η > (0 : ℝ), δ < η ∧ η ≤ r ∧
       JointCountWindow hQ W
-        (contDiff_cylindricalTestProfile WB.H (-WB.C - 2)) s r η)
+        (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) s r η)
 
 /-- The exact native section selection on each retained member, with the
 same two window bounds for both parameter axes. -/

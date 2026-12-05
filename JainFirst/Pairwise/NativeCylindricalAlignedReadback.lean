@@ -33,7 +33,7 @@ variable {R : ℝ} {hR : 0 < R} {W : NativeCylindricalTestWindow hR}
 
 namespace ActualFamily
 
-variable {W} {E : Type} [Fintype E] [DecidableEq E] {edge : E}
+variable {E : Type} [Fintype E] [DecidableEq E] {edge : E}
   {B : AlignedEndReferences E}
   {s : Finset E} {a : Dart E → Vec3}
   (F : ActualFamily W edge B s a)

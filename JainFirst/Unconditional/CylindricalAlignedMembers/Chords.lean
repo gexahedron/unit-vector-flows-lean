@@ -26,6 +26,7 @@ open JainFirst.Analysis JainFirst.Floer JainFirst.Pairwise
   JainFirst.Unconditional.CylindricalEndData
 
 set_option autoImplicit false
+set_option maxErrors 1
 set_option backward.isDefEq.respectTransparency false
 
 variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
@@ -51,7 +52,7 @@ local notation "F" => retainedFamily hQ W p s
 /-- Every actual retained member has a finite full outgoing carrier at
 the same height and between the same original graph labels. -/
 theorem retainedData_outgoing_chords_finite :
-    Finite (HamiltonianChord A (cobordismFixedBoundaryLower WB.outgoingProfile L)
+    Finite (HamiltonianChord A (cobordismFixedBoundaryLower (WB).outgoingProfile L)
       (cobordismFixedBoundaryUpper hR Rest)) :=
   (NativeCylindricalAlignedChords.seed_chords_finite_iff hRef upper hUpper F b _ _).mp
     (selectedHeight_outgoing_finite G hRef upper hUpper edge WB
@@ -60,7 +61,7 @@ theorem retainedData_outgoing_chords_finite :
 /-- At every proper stage both incoming crossing fibres belong to the
 same finite complete carrier, for every pair of retained parameters. -/
 theorem retainedData_incoming_chords_finite (he : edge ∉ s) :
-    Finite (HamiltonianChord A (cobordismFixedBoundaryLower WB.incomingProfile L)
+    Finite (HamiltonianChord A (cobordismFixedBoundaryLower (WB).incomingProfile L)
       (cobordismFixedBoundaryUpper hR Rest)) :=
   (NativeCylindricalAlignedChords.seed_chords_finite_iff hRef upper hUpper F b _ _).mp
     (selectedHeight_incoming_finite G hRef upper hUpper edge WB

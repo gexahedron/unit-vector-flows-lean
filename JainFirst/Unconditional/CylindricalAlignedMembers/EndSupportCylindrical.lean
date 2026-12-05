@@ -27,6 +27,7 @@ open JainFirst.Analysis JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise
   JainFirst.Pairwise.NativeCylindricalGraph
 
 set_option autoImplicit false
+set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 set_option linter.unusedSectionVars false
@@ -41,20 +42,24 @@ local notation "Ambient" => CobordismFixedBoundaryAmbient (RD → UnitSphere)
 local notation "σ" => sphereProductForm (Dart E)
 
 variable
-  {Jref : SmoothAlmostComplexStructure Ifull Full}
-  {hRef : σ.Compatible Jref}
-  {upper : Finset E × Bool → SmoothAlmostComplexStructure Ifull Full}
-  {hUpper : ∀ i, σ.Compatible (upper i)}
-  {a : Dart E → Vec3} {U : Set Full}
+  {Jref : SmoothAlmostComplexStructure
+    (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
+  {hRef : (sphereProductForm (Dart E)).Compatible Jref}
+  {upper : Finset E × Bool → SmoothAlmostComplexStructure
+    (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
+  {hUpper : ∀ i, (sphereProductForm (Dart E)).Compatible (upper i)}
+  {a : Dart E → Vec3} {U : Set (Dart E → UnitSphere)}
   (Q : EndFamily hRef upper hUpper a U)
   {R : ℝ} {hR : 0 < R} [Fact (R < 1 / 8)]
   (W : NativeCylindricalTestWindow hR) (s : Finset E)
   (hU : EndCollar G edge hRef upper hUpper hR a U)
-  (A : StripData (NativeCylindricalEdgeFirst.edgeForm RD))
+  (A : StripData (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge)))
   (hA : ∀ t x, A.hamiltonian (t, x) = 0)
 
 local notation "L" => compactSupport edge (originalMovedLower G hRef upper hUpper a)
 local notation "Rest" => remainingStage edge s
+
+include hU hA
 
 /-- Projecting at any genuine end fibre produces an original compact end
 chord with the same whole path, which is protected by the retained collar. -/
@@ -93,6 +98,7 @@ theorem outgoingChord_not_mem_compactEndSupport
     W.outgoingProfile W.outgoingCrossing 0 (outgoing_compactUpper edge W s) g
     (NativeCylindricalDiagonal.Fibre.outgoing_chord_point W L Rest A hA g) t τ
 
+omit hU hA in
 /-- Lower-label membership upgrades equality of real crossing coordinates
 to equality of the literal complex test-curve crossing. -/
 theorem incomingChord_point_of_re

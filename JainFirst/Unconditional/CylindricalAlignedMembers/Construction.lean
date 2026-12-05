@@ -73,6 +73,8 @@ theorem memberFinal_eq (p : HilbertParameters) (i : Finset E × Bool) :
   unfold NativeCylindricalAligned.originalFinalData memberFinalData
   rw [memberHeight_eq hQ p i]
 
+include hQ
+
 /-- Every parameter and every end index use one original lower structure. -/
 theorem memberFinal_lower (p : HilbertParameters) (i : Finset E × Bool) :
     (memberFinalData (Q := Q) p i).complexStructure.freezeSmooth 0 =

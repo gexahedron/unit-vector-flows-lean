@@ -26,6 +26,7 @@ open JainFirst.Analysis JainFirst.Floer JainFirst.Pairwise
   JainFirst.Unconditional.CylindricalEndData
 
 set_option autoImplicit false
+set_option maxErrors 1
 set_option backward.isDefEq.respectTransparency false
 
 variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
@@ -50,9 +51,10 @@ local notation "F" => retainedFamily hQ W p s
 
 section Incoming
 
-variable {input output : HamiltonianChord A
-  (cobordismFixedBoundaryLower WB.incomingProfile L)
-  (cobordismFixedBoundaryUpper hR Rest)}
+variable {input output : HamiltonianChord (retainedData hQ W p s b)
+  (cobordismFixedBoundaryLower (NativeCylindricalAdmissible.bufferedWindow W).incomingProfile
+    (compactSupport edge (originalMovedLower G hRef upper hUpper a)))
+  (cobordismFixedBoundaryUpper hR (remainingStage edge s))}
 
 /-- Equal planar end coordinates force the entire projected lower side
 of every incoming strip of the actual member to be constant. -/
@@ -72,8 +74,8 @@ theorem retainedData_incoming_constant_projection (u : Strip A input output)
 positive end over the antidiagonal crossing. The native output is the
 negative longitudinal end. This also applies at every proper stage. -/
 theorem retainedData_incoming_forbidden_empty
-    (hnegative : (output.val chordStart).1.1.re = WB.torusCrossing)
-    (hpositive : (input.val chordStart).1.1.re = WB.antidiagonalCrossing) :
+    (hnegative : (output.val chordStart).1.1.re = (WB).torusCrossing)
+    (hpositive : (input.val chordStart).1.1.re = (WB).antidiagonalCrossing) :
     IsEmpty (Strip A input output) :=
   NativeCylindricalAlignedEnds.incoming_forbidden_empty F b L Rest hnegative hpositive
 
@@ -81,9 +83,10 @@ end Incoming
 
 section Outgoing
 
-variable {input output : HamiltonianChord A
-  (cobordismFixedBoundaryLower WB.outgoingProfile L)
-  (cobordismFixedBoundaryUpper hR Rest)}
+variable {input output : HamiltonianChord (retainedData hQ W p s b)
+  (cobordismFixedBoundaryLower (NativeCylindricalAdmissible.bufferedWindow W).outgoingProfile
+    (compactSupport edge (originalMovedLower G hRef upper hUpper a)))
+  (cobordismFixedBoundaryUpper hR (remainingStage edge s))}
 
 /-- Every outgoing strip of every actual retained member has constant
 projection on the whole compactified source. -/
@@ -95,7 +98,7 @@ theorem retainedData_outgoing_constant_projection (u : Strip A input output) :
 buffered test curve, with the original height normalization. -/
 theorem retainedData_outgoing_projection_eq_crossing (u : Strip A input output) :
     ∀ q, (u.map q).1.1 =
-      (⟨WB.outgoingCrossing, -4 * R * horizontalTraceRotation.im⟩ : ℂ) :=
+      (⟨(WB).outgoingCrossing, -4 * R * horizontalTraceRotation.im⟩ : ℂ) :=
   NativeCylindricalAlignedEnds.outgoing_projection_eq_crossing F b L Rest u
 
 end Outgoing

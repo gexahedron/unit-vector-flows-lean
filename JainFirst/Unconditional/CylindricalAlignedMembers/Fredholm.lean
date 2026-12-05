@@ -63,43 +63,47 @@ local instance : IsManifold IT ∞ (cylindricalTrace hR) :=
 
 variable (hU : EndCollar G edge hRef upper hUpper hR a U)
 
+include hU in
 /-- Every outgoing ordinary strip of every actual member has the native
 uniform strip-family package in one window, chosen before `p` and `b`. -/
 theorem joint_outgoing_window (s : Finset E) :
     ∃ r > (0 : ℝ), ∃ η > (0 : ℝ), η ≤ r ∧
       JointCountWindow hQ W
-        (contDiff_cylindricalTestProfile WB.H (WB.C + 1)) s r η := by
+        (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) s r η := by
   apply joint_outgoing_window_of_protected_chords hQ W s
   intro g t
   exact outgoingChord_not_mem_frozenSet hQ W s hU (A₀ s)
     (fun r x ↦ actualSharedData_hamiltonian edge hRef upper hUpper s a
       (R * horizontalTraceRotation.im) r x) g t chordStart
 
+include hU in
 /-- At every proper stage the entire incoming carrier, including its
 cross-component strips, shares one window over the same pair `(p, b)`. -/
 theorem joint_incoming_window (s : Finset E) (he : edge ∉ s) :
     ∃ r > (0 : ℝ), ∃ η > (0 : ℝ), η ≤ r ∧
       JointCountWindow hQ W
-        (contDiff_cylindricalTestProfile WB.H (-WB.C - 2)) s r η := by
+        (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) s r η := by
   apply joint_incoming_window_of_protected_chords hQ W s he
   intro g t
   exact incomingChord_not_mem_frozenSet hQ W s hU (A₀ s)
     (fun r x ↦ actualSharedData_hamiltonian edge hRef upper hUpper s a
       (R * horizontalTraceRotation.im) r x) he g t chordStart
 
+include hU in
 /-- The complete ordinary-strip action: outgoing at every stage and
 incoming at every proper stage, with each window preceding both retained
 parameters and every strip in its full native carrier. -/
 theorem joint_ordinary_sections (s : Finset E) :
     (∃ r > (0 : ℝ), ∃ η > (0 : ℝ), η ≤ r ∧
       JointCountWindow hQ W
-        (contDiff_cylindricalTestProfile WB.H (WB.C + 1)) s r η) ∧
+        (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) s r η) ∧
     (edge ∉ s → ∃ r > (0 : ℝ), ∃ η > (0 : ℝ), η ≤ r ∧
       JointCountWindow hQ W
-        (contDiff_cylindricalTestProfile WB.H (-WB.C - 2)) s r η) :=
+        (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) s r η) :=
   ⟨joint_outgoing_window hQ W hU s,
     fun he ↦ joint_incoming_window hQ W hU s he⟩
 
+include hU in
 /-- One positive cap works for all stages, both ordinary profiles, both
 parameters, and every original strip. No parameter is fixed to obtain it. -/
 theorem joint_count_cap : JointCountCap hQ W := by
@@ -133,31 +137,33 @@ theorem joint_familySelection_of_window {profile : ℝ → ℝ}
   intro p b
   exact ⟨fun {_ _} u ↦ Classical.choice (h p b u)⟩
 
+include hU in
 /-- The native selections exist jointly on all actual members for the
 outgoing and the complete proper-stage incoming ordinary carriers. -/
 theorem joint_familySelection_exists (s : Finset E) :
     (∃ r > (0 : ℝ), ∃ η > (0 : ℝ), η ≤ r ∧
       JointFamilySelection hQ W
-        (contDiff_cylindricalTestProfile WB.H (WB.C + 1)) s r η) ∧
+        (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) s r η) ∧
     (edge ∉ s → ∃ r > (0 : ℝ), ∃ η > (0 : ℝ), η ≤ r ∧
       JointFamilySelection hQ W
-        (contDiff_cylindricalTestProfile WB.H (-WB.C - 2)) s r η) := by
+        (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) s r η) := by
   obtain ⟨r, hr, η, hη, hηr, hW⟩ := joint_outgoing_window hQ W hU s
   refine ⟨⟨r, hr, η, hη, hηr,
     joint_familySelection_of_window hQ W _ s hW⟩, fun he ↦ ?_⟩
   obtain ⟨r', hr', η', hη', hηr', hW'⟩ := joint_incoming_window hQ W hU s he
   exact ⟨r', hr', η', hη', hηr', joint_familySelection_of_window hQ W _ s hW'⟩
 
+include hU in
 /-- A cap in the native consumer shape. Any already retained positive
 weight below this cap uses these same families and same complete carriers. -/
 theorem joint_selection_cap :
     ∃ β > (0 : ℝ), ∀ δ : ℝ, 0 < δ → δ < β →
       (∀ s : Finset E, ∃ r > (0 : ℝ), ∃ η > (0 : ℝ), δ < η ∧ η ≤ r ∧
         JointFamilySelection hQ W
-          (contDiff_cylindricalTestProfile WB.H (WB.C + 1)) s r η) ∧
+          (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) s r η) ∧
       (∀ s : Finset E, edge ∉ s → ∃ r > (0 : ℝ), ∃ η > (0 : ℝ), δ < η ∧ η ≤ r ∧
         JointFamilySelection hQ W
-          (contDiff_cylindricalTestProfile WB.H (-WB.C - 2)) s r η) := by
+          (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) s r η) := by
   obtain ⟨β, hβ, hcap⟩ := joint_count_cap hQ W hU
   refine ⟨β, hβ, fun δ hδ hδβ ↦ ?_⟩
   obtain ⟨hOut, hIn⟩ := hcap δ hδ hδβ

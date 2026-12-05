@@ -24,6 +24,7 @@ open JainFirst.Analysis JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise
   JainFirst.Pairwise.NativeCylindricalOriginalEnds JainFirst.Unconditional.CylindricalEndData
 
 set_option autoImplicit false
+set_option maxErrors 1
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 set_option linter.unusedSectionVars false
@@ -36,11 +37,13 @@ local notation "σ" => sphereProductForm (Dart E)
 local notation "hσ" => sphereProductForm_isSymplectic (Dart E)
 
 variable
-  {Jref : SmoothAlmostComplexStructure Ifull Full}
-  {hRef : σ.Compatible Jref}
-  {upper : Finset E × Bool → SmoothAlmostComplexStructure Ifull Full}
-  {hUpper : ∀ i, σ.Compatible (upper i)}
-  {a : Dart E → Vec3} {U : Set Full}
+  {Jref : SmoothAlmostComplexStructure
+    (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
+  {hRef : (sphereProductForm (Dart E)).Compatible Jref}
+  {upper : Finset E × Bool → SmoothAlmostComplexStructure
+    (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
+  {hUpper : ∀ i, (sphereProductForm (Dart E)).Compatible (upper i)}
+  {a : Dart E → Vec3} {U : Set (Dart E → UnitSphere)}
   (Q : EndFamily hRef upper hUpper a U)
 
 local notation "P" => originalHeightData hRef upper hUpper a
@@ -121,16 +124,18 @@ variable {V : Type} [Fintype V] (G : Graph V E) (edge : E)
   {R : ℝ} (hR : 0 < R) [Fact (R < 1 / 8)]
   (hU : EndCollar G edge hRef upper hUpper hR a U)
 
+include hU
+
 /-- Every original seed chord has its final point in the same transported
 collar interior, before any member is selected. -/
 theorem seedChord_finish_frozen (i : Finset E × Bool)
     (g : EndChord G edge hR (P i) i) (t : ℝ) :
     (t, g.val chordFinish) ∈ N := by
   have he : chordFlow (P i) 0 1 (g.val chordStart) = g.val chordFinish :=
-    chord_eq_flow (P i) hσ.isNondegenerate g chordFinish
+    chord_eq_flow (P i) (hσ).isNondegenerate g chordFinish
   change chordFlow (P (∅, false)) 1 0 (g.val chordFinish) ∈ interior U
   rw [support_seedFlow_eq (hRef := hRef) (upper := upper) (hUpper := hUpper)
-    (a := a) (∅, false) i, ← he, chordFlow_trans (P i) hσ.isNondegenerate, chordFlow_self]
+    (a := a) (∅, false) i, ← he, chordFlow_trans (P i) (hσ).isNondegenerate, chordFlow_self]
   exact hU.2 i g
 
 theorem seedFinalChord_frozen (i : Finset E × Bool)
@@ -160,10 +165,10 @@ theorem memberChord_finish_frozen (p : HilbertParameters) (i : Finset E × Bool)
     chordEquivOfHamiltonian (Q.sameHamiltonian p i) _ _ g
   have hg : g'.val = g.val := rfl
   have he : chordFlow (P i) 0 1 (g.val chordStart) = g.val chordFinish := by
-    simpa only [hg] using chord_eq_flow (P i) hσ.isNondegenerate g' chordFinish
+    simpa only [hg] using chord_eq_flow (P i) (hσ).isNondegenerate g' chordFinish
   change chordFlow (P (∅, false)) 1 0 (g.val chordFinish) ∈ interior U
   rw [support_seedFlow_eq (hRef := hRef) (upper := upper) (hUpper := hUpper)
-    (a := a) (∅, false) i, ← he, chordFlow_trans (P i) hσ.isNondegenerate, chordFlow_self]
+    (a := a) (∅, false) i, ← he, chordFlow_trans (P i) (hσ).isNondegenerate, chordFlow_self]
   exact hU.2 i g'
 
 /-- Every point of every complete final-frame member chord stays in the

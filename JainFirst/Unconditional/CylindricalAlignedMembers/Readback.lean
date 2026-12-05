@@ -44,7 +44,7 @@ local notation "F" => retainedFamily hQ W p s
 local notation "A" => retainedData hQ W p s b
 
 theorem retainedData_hamiltonian_zero (t : ℝ) (x : Target) :
-    A.hamiltonian (t, x) = 0 :=
+    (A).hamiltonian (t, x) = 0 :=
   NativeCylindricalAlignedAdmissible.ActualFamily.hamiltonian_zero F b t x
 
 /-- The complete original end equation of Q(p), in full-dart coordinates,
@@ -53,12 +53,12 @@ theorem retainedData_original_end (i : Fin 3) (t : ℝ) (x : Compact)
     (v : TangentSpace Iedge ((nativeCylindricalSelectedEndPoint WB i, x.1), x.2)) :
     let P := memberFinalData (Q := Q) p (endIndex edge s i)
     let q := ((nativeCylindricalSelectedEndPoint WB i, x.1), x.2)
-    A.hamiltonian (t, q) =
+    (A).hamiltonian (t, q) =
         P.hamiltonian (t, NativeCylindricalReindex.assemble edge x) ∧
-      (A.complexStructure.tangentEndomorphism (t, q) v).1.1 = Complex.I * v.1.1 ∧
+      ((A).complexStructure.tangentEndomorphism (t, q) v).1.1 = Complex.I * v.1.1 ∧
       mfderiv Icompact (sphereProductModel (Dart E)) (NativeCylindricalReindex.assemble edge) x
-        ((A.complexStructure.tangentEndomorphism (t, q) v).1.2,
-          (A.complexStructure.tangentEndomorphism (t, q) v).2) =
+        (((A).complexStructure.tangentEndomorphism (t, q) v).1.2,
+          ((A).complexStructure.tangentEndomorphism (t, q) v).2) =
         P.complexStructure.tangentEndomorphism
           (t, NativeCylindricalReindex.assemble edge x)
           (mfderiv Icompact (sphereProductModel (Dart E))
@@ -74,12 +74,12 @@ theorem retainedData_original_end_neighborhood (i : Fin 3) (t : ℝ)
     (x : Compact) (v : TangentSpace Iedge ((z, x.1), x.2)) :
     let P := memberFinalData (Q := Q) p (endIndex edge s i)
     let q := ((z, x.1), x.2)
-    A.hamiltonian (t, q) =
+    (A).hamiltonian (t, q) =
         P.hamiltonian (t, NativeCylindricalReindex.assemble edge x) ∧
-      (A.complexStructure.tangentEndomorphism (t, q) v).1.1 = Complex.I * v.1.1 ∧
+      ((A).complexStructure.tangentEndomorphism (t, q) v).1.1 = Complex.I * v.1.1 ∧
       mfderiv Icompact (sphereProductModel (Dart E)) (NativeCylindricalReindex.assemble edge) x
-        ((A.complexStructure.tangentEndomorphism (t, q) v).1.2,
-          (A.complexStructure.tangentEndomorphism (t, q) v).2) =
+        (((A).complexStructure.tangentEndomorphism (t, q) v).1.2,
+          ((A).complexStructure.tangentEndomorphism (t, q) v).2) =
         P.complexStructure.tangentEndomorphism
           (t, NativeCylindricalReindex.assemble edge x)
           (mfderiv Icompact (sphereProductModel (Dart E))
@@ -103,13 +103,13 @@ structure, independent of BOTH end-family and cylindrical parameters. -/
 theorem retainedData_moving_lower (r y : ℝ) (x : Compact)
     (v : TangentSpace Iedge
       ((cobordismFixedPlanarParam
-        (PlanarGraphContinuation.height WB.outgoingProfile WB.incomingProfile r) y, x.1), x.2)) :
+        (PlanarGraphContinuation.height (WB).outgoingProfile (WB).incomingProfile r) y, x.1), x.2)) :
     let q := ((cobordismFixedPlanarParam
-      (PlanarGraphContinuation.height WB.outgoingProfile WB.incomingProfile r) y, x.1), x.2)
-    (A.complexStructure.tangentEndomorphism (0, q) v).1.1 = Complex.I * v.1.1 ∧
+      (PlanarGraphContinuation.height (WB).outgoingProfile (WB).incomingProfile r) y, x.1), x.2)
+    ((A).complexStructure.tangentEndomorphism (0, q) v).1.1 = Complex.I * v.1.1 ∧
     mfderiv Icompact (sphereProductModel (Dart E)) (NativeCylindricalReindex.assemble edge) x
-      ((A.complexStructure.tangentEndomorphism (0, q) v).1.2,
-        (A.complexStructure.tangentEndomorphism (0, q) v).2) =
+      (((A).complexStructure.tangentEndomorphism (0, q) v).1.2,
+        ((A).complexStructure.tangentEndomorphism (0, q) v).2) =
       (originalLower hRef upper hUpper a).toEndomorphism
         (NativeCylindricalReindex.assemble edge x)
         (mfderiv Icompact (sphereProductModel (Dart E))

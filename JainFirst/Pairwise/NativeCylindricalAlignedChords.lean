@@ -27,6 +27,7 @@ open Floer Floer.V4 GraphTrace NativeCylindricalReindex
 open NativeCylindricalOriginalEnds (AlignedEndReferences)
 
 set_option autoImplicit false
+set_option maxErrors 1
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 600000
 
@@ -45,7 +46,7 @@ private instance : IsManifold (sphereProductModel RD) ∞ (RD → UnitSphere) :=
 /-- Equal Hamiltonians identify the entire native carriers by the identity
 on paths, independently of the complex structures. -/
 def chordEquivOfHamiltonian {A₀ A₁ : StripData σ}
-    (hH : A₀.hamiltonian = A₁.hamiltonian) (L₀ L₁ : Set Ambient) :
+    (hH : (A₀).hamiltonian = A₁.hamiltonian) (L₀ L₁ : Set Ambient) :
     HamiltonianChord A₀ L₀ L₁ ≃ HamiltonianChord A₁ L₀ L₁ where
   toFun g := ⟨g.val, by
     obtain ⟨h₀, h₁, hs, hv⟩ := g.property
@@ -59,7 +60,7 @@ def chordEquivOfHamiltonian {A₀ A₁ : StripData σ}
   right_inv _ := Subtype.ext rfl
 
 @[simp] theorem chordEquivOfHamiltonian_val {A₀ A₁ : StripData σ}
-    (hH : A₀.hamiltonian = A₁.hamiltonian) (L₀ L₁ : Set Ambient)
+    (hH : (A₀).hamiltonian = A₁.hamiltonian) (L₀ L₁ : Set Ambient)
     (g : HamiltonianChord A₀ L₀ L₁) :
     (chordEquivOfHamiltonian hH L₀ L₁ g).val = g.val := rfl
 
@@ -79,9 +80,9 @@ local notation "A₀" => NativeCylindricalOriginalEnds.actualSharedData edge hRe
 
 /-- A member of any aligned family and the retained Cayley seed have the
 same zero Hamiltonian at the same original height and stage. -/
-theorem seed_hamiltonian_eq : A₀.hamiltonian = (F.data b).hamiltonian := by
-  funext q
-  obtain ⟨t, x⟩ := q
+theorem seed_hamiltonian_eq : (A₀).hamiltonian = (F.data b).hamiltonian := by
+  apply DFunLike.ext
+  rintro ⟨t, x⟩
   rw [NativeCylindricalOriginalEnds.actualSharedData_hamiltonian,
     ActualFamily.hamiltonian_zero F b]
 
@@ -136,6 +137,8 @@ variable [Fact (R < 1 / 8)]
       (NativeCylindricalOriginalEnds.originalHeightData hRef upper hUpper a i)
       G.vertexConstraint (range (nativeTraceEndStageParam hR
         (Fact.out (p := R < 1 / 8)) edge i))))
+
+include hFinite
 
 /-- Every member of every aligned cylinder has a finite full outgoing
 carrier, at the same height and the literal constructed graph branes. -/

@@ -2,7 +2,8 @@ module
 
 public import JainFirst.Unconditional.CylindricalAlignedMembers.Frozen
 public import JainFirst.Unconditional.CylindricalAlignedMembers.EndSupportCylindrical
-public import JainFirst.Pairwise.CylindricalGraphBraneAttachment
+public import JainFirst.Pairwise.NativeCylindricalAdmissibleFreeRegion
+public import JainFirst.Pairwise.NativeCylindricalDiagonalGeometry
 
 /-!
 # The common frozen set misses every whole cylindrical chord
@@ -61,17 +62,19 @@ theorem compactVariation_closure_eq (s : Finset E) :
 
 variable (W : NativeCylindricalTestWindow hR) (s : Finset E)
   (hU : EndCollar G edge hRef upper hUpper hR a U)
-  (A : StripData (NativeCylindricalEdgeFirst.edgeForm RD))
+  (A : StripData (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge)))
   (hA : ∀ t x, A.hamiltonian (t, x) = 0)
 
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
 local notation "L" => compactSupport edge (originalMovedLower G hRef upper hUpper a)
 local notation "Rest" => remainingStage edge s
 
+include hU hA
+
 /-- Every point of every complete outgoing chord avoids the exact common
 closed set, at every real transverse time. -/
 theorem outgoingChord_not_mem_frozenSet
-    (g : HamiltonianChord A (cobordismFixedBoundaryLower WB.outgoingProfile L)
+    (g : HamiltonianChord A (cobordismFixedBoundaryLower (WB).outgoingProfile L)
       (cobordismFixedBoundaryUpper hR Rest)) (t : ℝ) (τ : ChordInterval) :
     (t, g.val τ) ∉ frozenSet hQ W s := by
   have hCentral : (t, g.val τ) ∉
@@ -92,7 +95,7 @@ theorem outgoingChord_not_mem_frozenSet
 /-- At every proper stage both complete incoming fibres avoid the very
 same closed set used for all parameter-uniform analytic estimates. -/
 theorem incomingChord_not_mem_frozenSet (he : edge ∉ s)
-    (g : HamiltonianChord A (cobordismFixedBoundaryLower WB.incomingProfile L)
+    (g : HamiltonianChord A (cobordismFixedBoundaryLower (WB).incomingProfile L)
       (cobordismFixedBoundaryUpper hR Rest)) (t : ℝ) (τ : ChordInterval) :
     (t, g.val τ) ∉ frozenSet hQ W s := by
   have hCentral : (t, g.val τ) ∉

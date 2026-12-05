@@ -27,6 +27,7 @@ open JainFirst.Analysis JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise
   JainFirst.Pairwise.NativeCylindricalReindex JainFirst.Pairwise.NativeCylindricalGraph
 
 set_option autoImplicit false
+set_option maxErrors 1
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 set_option linter.unusedSectionVars false
@@ -39,11 +40,13 @@ local notation "σ" => sphereProductForm (Dart E)
 local notation "hσ" => sphereProductForm_isSymplectic (Dart E)
 
 variable
-  {Jref : SmoothAlmostComplexStructure Ifull Full}
-  {hRef : σ.Compatible Jref}
-  {upper : Finset E × Bool → SmoothAlmostComplexStructure Ifull Full}
-  {hUpper : ∀ i, σ.Compatible (upper i)}
-  {a : Dart E → Vec3} {U : Set Full}
+  {Jref : SmoothAlmostComplexStructure
+    (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
+  {hRef : (sphereProductForm (Dart E)).Compatible Jref}
+  {upper : Finset E × Bool → SmoothAlmostComplexStructure
+    (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
+  {hUpper : ∀ i, (sphereProductForm (Dart E)).Compatible (upper i)}
+  {a : Dart E → Vec3} {U : Set (Dart E → UnitSphere)}
   (Q : EndFamily hRef upper hUpper a U) (edge : E) (s : Finset E)
 
 /-- The literal compact-coordinate variation locus of the three exact
@@ -103,6 +106,8 @@ section ChordProtection
 variable {V : Type} [Fintype V] (G : Graph V E)
   {R : ℝ} (hR : 0 < R) [Fact (R < 1 / 8)]
   (hU : EndCollar G edge hRef upper hUpper hR a U)
+
+include hU
 
 /-- Every seed compact end chord also avoids this same parameter-uniform
 support, with the original height and collar retained. -/

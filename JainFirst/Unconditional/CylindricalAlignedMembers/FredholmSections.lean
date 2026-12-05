@@ -70,29 +70,29 @@ local instance : IsManifold IT ∞ (cylindricalTrace hR) :=
 /-- One outgoing native window for the whole two-parameter carrier,
 provided that the exact common frozen set protects its seed chords. -/
 theorem joint_outgoing_window_of_protected_chords (s : Finset E)
-    (hProtected : ∀ (g : HamiltonianChord (A₀ s) (L₀ WB.outgoingProfile) (L₁ s))
+    (hProtected : ∀ (g : HamiltonianChord (A₀ s) (L₀ (WB).outgoingProfile) (L₁ s))
       (t : ℝ), (t, g.val chordStart) ∉ frozenSet hQ W s) :
     ∃ r > (0 : ℝ), ∃ η > (0 : ℝ), η ≤ r ∧
       JointCountWindow hQ W
-        (contDiff_cylindricalTestProfile WB.H (WB.C + 1)) s r η := by
-  let hprofile : ContDiff ℝ ∞ WB.outgoingProfile :=
-    contDiff_cylindricalTestProfile WB.H (WB.C + 1)
+        (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) s r η := by
+  let hprofile : ContDiff ℝ ∞ (WB).outgoingProfile :=
+    contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)
   let j₀ := lowerEmbedding G φ edge (P (∅, false)) hprofile
   let j₁ := upperEmbedding edge hR s
-  have hRange₀ : range j₀ = L₀ WB.outgoingProfile :=
+  have hRange₀ : range j₀ = L₀ (WB).outgoingProfile :=
     lowerEmbedding_range G φ edge (P (∅, false)) hprofile
   have hRange₁ : range j₁ = L₁ s := upperEmbedding_range edge hR s
   have hZeroA : ∀ t x, (A₀ s).hamiltonian (t, x) = 0 := fun t x ↦
     actualSharedData_hamiltonian edge hRef upper hUpper s a
       (R * horizontalTraceRotation.im) t x
-  have : Finite (HamiltonianChord (A₀ s) (L₀ WB.outgoingProfile) (L₁ s)) :=
+  have : Finite (HamiltonianChord (A₀ s) (L₀ (WB).outgoingProfile) (L₁ s)) :=
     selectedHeight_outgoing_finite G hRef upper hUpper edge WB
       (Fact.out (p := R < 1 / 8)) a (retained_seed_chords_finite hQ) s
-  have hp0 (c : HamiltonianChord (A₀ s) (L₀ WB.outgoingProfile) (L₁ s)) :
+  have hp0 (c : HamiltonianChord (A₀ s) (L₀ (WB).outgoingProfile) (L₁ s)) :
       ∃ x, j₀ x = c.val chordStart :=
     Set.mem_range.mp
       (mixedStageCobordismRelative_mem_range_of_eq (j₀ : _ → _) hRange₀ c.property.1)
-  have hq0 (c : HamiltonianChord (A₀ s) (L₀ WB.outgoingProfile) (L₁ s)) :
+  have hq0 (c : HamiltonianChord (A₀ s) (L₀ (WB).outgoingProfile) (L₁ s)) :
       ∃ y, j₁ y = c.val chordStart := by
     obtain ⟨y, hy⟩ := Set.mem_range.mp
       (mixedStageCobordismRelative_mem_range_of_eq (j₁ : _ → _) hRange₁ c.property.2.1)
@@ -100,7 +100,7 @@ theorem joint_outgoing_window_of_protected_chords (s : Finset E)
       (Native.Gluing.chord_constant_of_zeroHamiltonian (A₀ s) hZeroA c chordFinish)⟩
   choose x₀ hx₀ using hp0
   choose x₁ hx₁ using hq0
-  have hEndK (c : HamiltonianChord (A₀ s) (L₀ WB.outgoingProfile) (L₁ s))
+  have hEndK (c : HamiltonianChord (A₀ s) (L₀ (WB).outgoingProfile) (L₁ s))
       (t : ℝ) (_ht : t ∈ Icc (0 : ℝ) 1) :
       (t, j₀ (x₀ c)) ∉ frozenSet hQ W s := by
     rw [hx₀ c]
@@ -126,29 +126,29 @@ theorem joint_outgoing_window_of_protected_chords (s : Finset E)
 /-- One incoming native window for the complete two-ended carrier,
 including strips between its components, uniformly over both parameters. -/
 theorem joint_incoming_window_of_protected_chords (s : Finset E) (he : edge ∉ s)
-    (hProtected : ∀ (g : HamiltonianChord (A₀ s) (L₀ WB.incomingProfile) (L₁ s))
+    (hProtected : ∀ (g : HamiltonianChord (A₀ s) (L₀ (WB).incomingProfile) (L₁ s))
       (t : ℝ), (t, g.val chordStart) ∉ frozenSet hQ W s) :
     ∃ r > (0 : ℝ), ∃ η > (0 : ℝ), η ≤ r ∧
       JointCountWindow hQ W
-        (contDiff_cylindricalTestProfile WB.H (-WB.C - 2)) s r η := by
-  let hprofile : ContDiff ℝ ∞ WB.incomingProfile :=
-    contDiff_cylindricalTestProfile WB.H (-WB.C - 2)
+        (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) s r η := by
+  let hprofile : ContDiff ℝ ∞ (WB).incomingProfile :=
+    contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)
   let j₀ := lowerEmbedding G φ edge (P (∅, false)) hprofile
   let j₁ := upperEmbedding edge hR s
-  have hRange₀ : range j₀ = L₀ WB.incomingProfile :=
+  have hRange₀ : range j₀ = L₀ (WB).incomingProfile :=
     lowerEmbedding_range G φ edge (P (∅, false)) hprofile
   have hRange₁ : range j₁ = L₁ s := upperEmbedding_range edge hR s
   have hZeroA : ∀ t x, (A₀ s).hamiltonian (t, x) = 0 := fun t x ↦
     actualSharedData_hamiltonian edge hRef upper hUpper s a
       (R * horizontalTraceRotation.im) t x
-  have : Finite (HamiltonianChord (A₀ s) (L₀ WB.incomingProfile) (L₁ s)) :=
+  have : Finite (HamiltonianChord (A₀ s) (L₀ (WB).incomingProfile) (L₁ s)) :=
     selectedHeight_incoming_finite G hRef upper hUpper edge WB
       (Fact.out (p := R < 1 / 8)) a (retained_seed_chords_finite hQ) s he
-  have hp0 (c : HamiltonianChord (A₀ s) (L₀ WB.incomingProfile) (L₁ s)) :
+  have hp0 (c : HamiltonianChord (A₀ s) (L₀ (WB).incomingProfile) (L₁ s)) :
       ∃ x, j₀ x = c.val chordStart :=
     Set.mem_range.mp
       (mixedStageCobordismRelative_mem_range_of_eq (j₀ : _ → _) hRange₀ c.property.1)
-  have hq0 (c : HamiltonianChord (A₀ s) (L₀ WB.incomingProfile) (L₁ s)) :
+  have hq0 (c : HamiltonianChord (A₀ s) (L₀ (WB).incomingProfile) (L₁ s)) :
       ∃ y, j₁ y = c.val chordStart := by
     obtain ⟨y, hy⟩ := Set.mem_range.mp
       (mixedStageCobordismRelative_mem_range_of_eq (j₁ : _ → _) hRange₁ c.property.2.1)
@@ -156,7 +156,7 @@ theorem joint_incoming_window_of_protected_chords (s : Finset E) (he : edge ∉ 
       (Native.Gluing.chord_constant_of_zeroHamiltonian (A₀ s) hZeroA c chordFinish)⟩
   choose x₀ hx₀ using hp0
   choose x₁ hx₁ using hq0
-  have hEndK (c : HamiltonianChord (A₀ s) (L₀ WB.incomingProfile) (L₁ s))
+  have hEndK (c : HamiltonianChord (A₀ s) (L₀ (WB).incomingProfile) (L₁ s))
       (t : ℝ) (_ht : t ∈ Icc (0 : ℝ) 1) :
       (t, j₀ (x₀ c)) ∉ frozenSet hQ W s := by
     rw [hx₀ c]

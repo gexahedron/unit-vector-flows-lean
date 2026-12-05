@@ -28,6 +28,7 @@ open Floer Floer.SplitProduct GraphTrace NativeCylindricalOriginalEnds
   NativeCylindricalAlignedAdmissible
 
 set_option autoImplicit false
+set_option maxErrors 1
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 300000
 
