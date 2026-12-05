@@ -1,6 +1,6 @@
 module
 
-public import JainFirst.Pairwise.NativeCylindricalEndsAlignedReferences
+public import JainFirst.Pairwise.NativeCylindricalEndReferenceData
 import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
 
 /-!
@@ -75,18 +75,16 @@ def seed {Jref : SmoothAlmostComplexStructure
   lower_compatible := hRef
   upper := upper
   upper_compatible := hUpper
-  reference := nativeCylindricalAlignedReferences hRef upper hUpper
+  reference := fun i ↦ nativeCylindricalEndReferenceData hRef (hUpper i)
   reference_lower i := by
     ext x v
-    simpa only [nativeCylindricalAlignedReferences,
-      ContMDiffAlmostComplexStructureFamily.freezeSmooth_toEndomorphism,
+    simpa only [ContMDiffAlmostComplexStructureFamily.freezeSmooth_toEndomorphism,
       ContMDiffAlmostComplexStructureFamily.freeze_toEndomorphism_apply,
       ContMDiffAlmostComplexStructureFamily.tangentEndomorphism_apply] using
       nativeCylindricalEndReferenceData_lower hRef (hUpper i) le_rfl x v
   reference_upper i := by
     ext x v
-    simpa only [nativeCylindricalAlignedReferences,
-      ContMDiffAlmostComplexStructureFamily.freezeSmooth_toEndomorphism,
+    simpa only [ContMDiffAlmostComplexStructureFamily.freezeSmooth_toEndomorphism,
       ContMDiffAlmostComplexStructureFamily.freeze_toEndomorphism_apply,
       ContMDiffAlmostComplexStructureFamily.tangentEndomorphism_apply] using
       nativeCylindricalEndReferenceData_upper hRef (hUpper i) le_rfl x v
