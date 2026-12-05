@@ -7281,7 +7281,7 @@
       "id": "mixed-regularity--smooth-completed-translation",
       "title": "Smooth the local selected-stage translation",
       "statement": "For each retained regular physical section Cᵤ, construct a smooth local translation action in its regional completed-zero charts agreeing with the original physical shifts.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "mixed-regularity--arbitrary-zero-recovery",
         "mixed-regularity--selected-shift-derivative",
@@ -7289,10 +7289,22 @@
         "mixed-regularity"
       ],
       "files": [
-        "JainFirst/NativeInterface/V2/Strips.lean",
-        "JainFirst/Pairwise/GraphEndpoint.lean"
+        "JainFirst/Analysis/FiniteSeparatingObservations.lean",
+        "JainFirst/Analysis/SmoothBoundedObservationIntegral.lean",
+        "JainFirst/Analysis/SmoothShiftObservationIntegral.lean",
+        "JainFirst/Analysis/RegularZeroCoordinates.lean",
+        "JainFirst/Analysis/RegularZeroObservationCoordinates.lean",
+        "JainFirst/Analysis/FiniteAveragedStripObservations.lean",
+        "JainFirst/Analysis/LocalActionFromPhysicalShift.lean",
+        "JainFirst/Analysis/SmoothLocalActionFromObservations.lean",
+        "JainFirst/Pairwise/NativeSelectedStageSmoothNativeZero.lean",
+        "JainFirst/Pairwise/NativeSelectedStageSmoothZeroCoordinates.lean",
+        "JainFirst/Pairwise/NativeSelectedStageSmoothMoments.lean",
+        "JainFirst/Pairwise/NativeSelectedStageSmoothObservationData.lean",
+        "JainFirst/Pairwise/NativeSelectedStageSmoothTranslation.lean",
+        "JainFirst/Pairwise/NativeSelectedStageSmoothTranslationAudit.lean"
       ],
-      "evidence": "Open local smooth-action construction for the same regular completed-zero charts. It uses the actual same-P surjectivity, recovered native representatives and finite energy, and retains the original shift lift and vector. Differentiability of a single supplied shift curve does not establish this local action.",
+      "evidence": "selectedSection_smoothLocalTranslation constructs a JOINT C∞ partial local action in finite-dimensional regional completed-zero charts of the SAME retained regular Cᵤ. Finite compact averaged tests separate the actual finite kernel (including the zero-kernel/empty-test case); their reconstruction and the finite-dimensional inverse function theorem give smooth observation coordinates. Moving physical shifts into the compact observation kernel proves joint C∞ moments. Full-regional zero recovery, actual recovered energy integrability and the native inverse identify the constructed action with the original physical shifts. Its explicit open partial domain contains every identity pair and satisfies identity, valid inverse and composition laws. The centre curve agrees locally with the SAME named selectedShiftLift and has the SAME selectedOrbit derivative. Original P, positive δ, full chord paths and branes, Cᵤ/frame/tube/moving planes and regularity are retained; selectedMember_smoothLocalTranslation uses exactly the supplied AllStripsRegular member. Fourteen strict bindings, exhaustive thirteen-owner/288-declaration/83-private/25-public-API (17 theorem, 5 inductive, 3 definition) recursive Std3 audit and independent exact-source full-contract review passed. See evidence/selected-stage-smooth-translation.json and evidence/selected-stage-smooth-translation.referee.md. Ambient Sobolev translation smoothness, base-stage extension and native quotient coverage are separate claims.",
       "legacyId": "mixed-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -23443,8 +23455,7 @@
           "activeSupport": [
             "local-index-gluing--disc-face-index",
             "strip-compactness--regular-quotient-isolation",
-            "mixed-regularity--native-quotient-coverage",
-            "mixed-regularity--smooth-completed-translation"
+            "mixed-regularity--native-quotient-coverage"
           ],
           "role": "Source support at the exact recorded per-action scope; Open applications remain unproved."
         },
@@ -23690,7 +23701,6 @@
             "mixed-regularity",
             "mixed-regularity--native-quotient-coverage",
             "mixed-regularity--admissible-perturbation-region",
-            "mixed-regularity--smooth-completed-translation",
             "pair-square--local-height-curvature",
             "pair-square--local-height-zero",
             "strip-gluing--stage-preglue",
@@ -31168,9 +31178,115 @@
         }
       ]
     },
+    "selectedStageSmoothTranslation": {
+      "current": true,
+      "evidence": "evidence/selected-stage-smooth-translation.json",
+      "source": "Fourteen strict bindings, exhaustive thirteen-owner/25-public-API recursive Std3 audit and independent exact-source full-contract review.",
+      "scope": "Joint C∞ partial local action in the SAME regular regional completed-zero charts, original physical shifts, identity/inverse/composition and SAME named f/orbit, retaining original P/δ/C/full chords; no ambient Sobolev-action or native quotient-coverage claim.",
+      "records": [
+        {
+          "path": "JainFirst/Analysis/FiniteSeparatingObservations.lean",
+          "sourceSha256": "4f4c088f71331afe1814c6439cb1247c209c8d763cf0178a9b952f70930db54b",
+          "activeSupport": [
+            "mixed-regularity--smooth-completed-translation"
+          ]
+        },
+        {
+          "path": "JainFirst/Analysis/SmoothBoundedObservationIntegral.lean",
+          "sourceSha256": "2a4ab73ca8d849731c4bfd3f84fd3869e52efb69b738043bac875c67908b73f3",
+          "activeSupport": [
+            "mixed-regularity--smooth-completed-translation"
+          ]
+        },
+        {
+          "path": "JainFirst/Analysis/SmoothShiftObservationIntegral.lean",
+          "sourceSha256": "0533ce1f7acf076342912ff3c52f0c2d355063873a246eaefaf79922b3760fb5",
+          "activeSupport": [
+            "mixed-regularity--smooth-completed-translation"
+          ]
+        },
+        {
+          "path": "JainFirst/Analysis/RegularZeroCoordinates.lean",
+          "sourceSha256": "c7e824bbd02fd7b3596b6f2b15aad45dc11d7ae77f7e5bd669e49c01ca631f4e",
+          "activeSupport": [
+            "mixed-regularity--smooth-completed-translation"
+          ]
+        },
+        {
+          "path": "JainFirst/Analysis/RegularZeroObservationCoordinates.lean",
+          "sourceSha256": "dfca86ebdd001b89552b4c4400734c49e98f681c0b024a5161a10d36831db2df",
+          "activeSupport": [
+            "mixed-regularity--smooth-completed-translation"
+          ]
+        },
+        {
+          "path": "JainFirst/Analysis/FiniteAveragedStripObservations.lean",
+          "sourceSha256": "b88e7aadea19f70faeefb949b6adfdcdaf87db70bd85d1c972a557e65cbb2b9f",
+          "activeSupport": [
+            "mixed-regularity--smooth-completed-translation"
+          ]
+        },
+        {
+          "path": "JainFirst/Analysis/LocalActionFromPhysicalShift.lean",
+          "sourceSha256": "cc86fd9f8f0a35327c002f0459d5a61928191227fff5efc2e35443aebd324472",
+          "activeSupport": [
+            "mixed-regularity--smooth-completed-translation"
+          ]
+        },
+        {
+          "path": "JainFirst/Analysis/SmoothLocalActionFromObservations.lean",
+          "sourceSha256": "df1078e7b95caddb805de2c620d36ee72089607546030cc9a16e37036b8e656b",
+          "activeSupport": [
+            "mixed-regularity--smooth-completed-translation"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageSmoothNativeZero.lean",
+          "sourceSha256": "e712751b333d9dacaeb35a29941e510671d4865dee9f4c2adf4bef5d367da866",
+          "activeSupport": [
+            "mixed-regularity--smooth-completed-translation"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageSmoothZeroCoordinates.lean",
+          "sourceSha256": "8aa30786c5b1aa80fcdc5735b0c11fd31410de6c81ada4bcd12db574295b84d7",
+          "activeSupport": [
+            "mixed-regularity--smooth-completed-translation"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageSmoothMoments.lean",
+          "sourceSha256": "d6ee46c7322803d006110d701e7f137af2cc43f6fbebd68d1fe18842f6bece6d",
+          "activeSupport": [
+            "mixed-regularity--smooth-completed-translation"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageSmoothObservationData.lean",
+          "sourceSha256": "48ca0893abd2317f3eb6b9db69e2458c8b41a1d579ccc8706984aa95d701da4c",
+          "activeSupport": [
+            "mixed-regularity--smooth-completed-translation"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageSmoothTranslation.lean",
+          "sourceSha256": "b5cee87cab80896d8933dd20400cfcdf0e5729603f111d9994f6649fb4c4341c",
+          "activeSupport": [
+            "mixed-regularity--smooth-completed-translation"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageSmoothTranslationAudit.lean",
+          "sourceSha256": "447860e3e3fcb23ed032701c8c210f347dc28c982360f177fb22c66261e23fc7",
+          "activeSupport": [
+            "mixed-regularity--smooth-completed-translation"
+          ]
+        }
+      ]
+    },
     "nativeRecoveryIndex": {
       "date": "2026-12-05",
-      "baseMain": "108d72558279434f557d5b01ec3c5660a322a9d0",
+      "baseMain": "d8454250a65729214cccfea36c0b50fd4e1e437a",
       "actions": [
         "mixed-regularity--native-quotient-coverage",
         "strip-compactness--regular-quotient-isolation",
