@@ -2,15 +2,15 @@
 
 **Date:** 5 December 2026. **Contribution:** the generalized cylindrical-reference lane, session `5fb234`.
 
-**Verification status:** the mathematical source and contract review is complete. Final strict compilation and exhaustive axiom audits are still pending. No blueprint completion is asserted by this draft report.
+**Verification status:** All **31 new Lean sources passed strict warning-as-error checks**. Four exhaustive audits cover **735 originating declarations**, including **394 private/generated declarations**, and guard **202 required public heads** in **27 implementation origins**. Recursive axioms are limited to `propext`, `Classical.choice` and `Quot.sound`. The final source, recorded import, configuration and five-part artifact checks pass. The additional IR-signature inventory is recorded separately as a final postflight check; the earlier five-part receipts are not retroactively described as six-part checks.
 
 ## What the contribution establishes
 
 The construction is generalized from the fixed Cayley seed to the literal end family `Q(p)` required by the paper's cone argument. It retains the full end equations, one lower structure for every parameter and end index, the original upper structures, the same height and collar, and one cylindrical Hilbert family for every parameter and stage. The new joint Fredholm attachment uses one window before both the end parameter and cylindrical parameter are chosen.
 
-The implementation is additive. Existing seed definitions retain their computational behaviour, and no existing Lean implementation is edited. The new sources are under `JainFirst/Pairwise/NativeCylindricalAligned*` and `JainFirst/Unconditional/CylindricalAlignedMembers/`. Claude's end-data and diagonal-regularity sources, Quadradot's implementations and Antigravity's continuation sources are preserved. Concurrent image-end and whole-end-tuple residual regularity, generic diagonal splitting and end-frame transport, base Hamiltonian forcing and proper-stage quotient coverage were incorporated during the work.
+The implementation is additive. Existing seed definitions retain their computational behaviour, and no existing Lean implementation is edited. The new sources are under `JainFirst/Pairwise/NativeCylindricalAligned*` and `JainFirst/Unconditional/CylindricalAlignedMembers/`. Claude's end-data and diagonal-regularity sources, Quadradot's implementations and Antigravity's continuation sources are preserved. Concurrent image-end and whole-end-tuple residual regularity, generic diagonal splitting and end-frame transport, base Hamiltonian forcing, proper-stage quotient coverage, and the final base-stage correction and six recovery applications were incorporated during the work. The latter contribution's four new supporting actions and its current frozen layout are preserved.
 
-The exact action-by-action comparison is in the [independent referee report](cylindrical-aligned-members-referee.md). The [machine verification receipt](cylindrical-aligned-members.json) will record the completed check scope when all gates pass. This contribution does not assert the full unconditional Jain theorem.
+The exact action-by-action comparison is in the [independent referee report](cylindrical-aligned-members-referee.md). The [machine verification receipt](cylindrical-aligned-members.json) records the completed check scope and exact source hashes. This contribution does not assert the full unconditional Jain theorem.
 
 ## Literal end data and one common lower structure
 
@@ -81,7 +81,7 @@ The actual-member results appear in [Geometry.lean](../../JainFirst/Unconditiona
 
 The reviewed R45 cone argument is in `paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex`, Git blob `3602589b5ccbf49c104ea5eee3cb5025379ca952`, around the choice of lower/upper structures and the triangular end-block argument. No mathematical mismatch requiring a manuscript edit was found in the part reviewed. The earlier formalization was restricted to the seed equations; the new construction addresses the required actual end-family members.
 
-Two blueprint statements need correction to match the paper and the exact implementation:
+Two blueprint statements were corrected to match the paper and the exact implementation:
 
 1. The retained families already use `WB := bufferedWindow W`. Their common rectangle is `commonWindow WB`, with radii `WB.C + 2` and `WB.H`, equivalently the initial radii `W.C + 3` and `W.H + 1`. The old confinement sentence still displayed the unbuffered bounds. The paper requires a sufficiently enlarged common rectangle and has no conflicting numerical bound.
 2. The equal-end lower-boundary conclusion is constancy of its **planar projection**. The paper says this explicitly. The compact-coordinate lower side of a nonconstant end strip need not be constant. The blueprint sentence is clarified accordingly.
@@ -92,10 +92,18 @@ One existing diagonal-splitting consumer note is also clarified. Its explicit `P
 
 ## Verification boundary and remaining proof work
 
-Publication requires strict Lean checks of every new source, the four exhaustive origin audits, final source/import/configuration/artifact fingerprint agreement and the independent contract review. The private dependency replay is tracked separately from strict checks of the new modules. Pinned external dependency caches are also distinguished from fresh project-source compilation. Exact counts and hashes belong in the machine receipt, not in an assertion of a whole-project replay.
+All **31 new Lean sources passed strict warning-as-error checks**. Four exhaustive audits cover **735 originating declarations**, including **394 private/generated declarations**, and guard **202 required public heads** in **27 implementation origins**. Recursive axioms are limited to `propext`, `Classical.choice` and `Quot.sound`. The final source, recorded import, configuration and five-part artifact checks pass. The additional IR-signature inventory is recorded separately as a final postflight check; the earlier five-part receipts are not retroactively described as six-part checks.
+
+The exact inherited prerequisite scope contains **1397 project modules**. Fresh inherited-source replay and exact validated reuse of completed peer outputs are identified separately in the machine receipt. Peer outputs are adopted only when their source, compiler, configuration and direct-import artifact hashes match the current inputs; previously checked artifacts are preserved. Pinned external dependency caches have their own provenance and final artifact validation. This is a scoped verification of the new contribution and its prerequisites, not a fresh compilation of every source in the repository.
+
+| Inherited verification kind | Modules |
+| --- | ---: |
+| `unchanged-inherited-source-exact-peer-cache-reuse` | 162 |
+| `unchanged-inherited-source-replay` | 1235 |
+
 
 The full graph theorem remains open. This package supplies the actual cylindrical data and ordinary analytic windows needed downstream. The combined weight cap must also include the member end gaps, continuation bound, buffered planar gaps and false/image-end caps. The upstream whole-end-tuple residual theorem and generic diagonal splitting/frame transport are already proved at their stated hypotheses; their actual retained-family assembly and the subsequent regular cylindrical parameter selection remain separate.
 
-For the diagonal handoff, first identify the literal baseline and transport the same `retainedFamily`, retaining equality of its entire `.data`. The existing diagonal consumer also needs the raw joint uniform engine's Fredholm property in every certified frame. Our selected native-package interface does not itself state that universal-frame property. The existing generic reduction and `Diagonal.Fredholm.endsJointFredholm_of_stageWindows` provide the assembly route. The referee report names the exact producer and consumer declarations and distinguishes this route for the chosen families from a stronger claim about every possible family.
+For the diagonal handoff, first identify the literal baseline and transport the same `retainedFamily`, retaining equality of its entire `.data`. The existing diagonal consumer also needs the raw joint uniform engine's Fredholm property in every certified frame. Our selected native-package interface does not itself state that universal-frame property. Expose that adapter and its window before fixing the combined cap and final weight, unless the adapter is proved at exactly the already retained window. A fresh call to the raw engine can return a different existential window, which must enter the initial minimum; it cannot justify silently shrinking the retained weight later. The existing generic reduction and `Diagonal.Fredholm.endsJointFredholm_of_stageWindows` provide the assembly route. The referee report names the exact producer and consumer declarations and distinguishes this route for the chosen families from a stronger claim about every possible family.
 
 Independent selected-member comparisons, stable compactification, coherent collars and final geometric count identities remain separate. Existing parallel-agent ownership of those constructions is preserved.

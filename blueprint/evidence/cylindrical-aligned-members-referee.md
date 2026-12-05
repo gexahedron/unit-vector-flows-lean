@@ -2,12 +2,61 @@
 
 **Date:** 5 December 2026. **Lane:** `5fb234`.
 
-**Review status:** independent source and mathematical contract review of the
-additive generalized-cylinder package, including checkpoint
-`ebbcdd119d2504f2863ef5280e119f2cc68b2083` and the preserved upstream progress
-through `9f0c7f2`. This report does **not** certify a
-completed Lean build or a passed recursive axiom audit. Those receipts must
-be checked on the final source snapshot before any blueprint promotion.
+**Review status:** independent source and mathematical contract review is
+complete for the final additive generalized-cylinder package. All **31 new
+Lean sources**, including the **four exhaustive origin audits**, passed
+strict checks with warnings treated as errors. The final source fingerprints,
+current strict receipts and lossless detailed evidence were checked against
+the completed [machine certificate](cylindrical-aligned-members.json), whose
+`validation.complete` is `true`. The synchronized upstream main
+`b1c3bf1214e8938c6ec29ea524705b09bb8bb31b` and its concurrent contributions
+are preserved. This verification covers the new contribution and its exact
+prerequisites; it is not a fresh whole-repository build or a proof of the
+remaining blueprint actions or the unconditional Jain theorem.
+
+## Completed verification
+
+The certificate's 31 `sourceSha256` entries match the current files, and all
+31 corresponding strict receipts remain current. The four audits enumerate
+disjoint sets of implementation origins, including their private and
+generated declarations:
+
+| Audit | Implementation origins | Declarations | Private declarations | Required public heads |
+| --- | ---: | ---: | ---: | ---: |
+| `NativeCylindricalAlignedCoreAudit` | 11 | 215 | 89 | 72 |
+| `NativeCylindricalAlignedDiagonalAudit` | 3 | 165 | 107 | 40 |
+| `CylindricalAlignedMembers.EndSupportAudit` | 4 | 123 | 65 | 39 |
+| `CylindricalAlignedMembers.Audit` | 9 | 232 | 133 | 51 |
+| **Exact disjoint union** | **27** | **735** | **394** | **202** |
+
+The 202 explicitly required public heads comprise 158 theorems, 40
+definitions, three abbreviations and one structure. Recursive axiom
+inspection over all 735 declarations finds exactly the standard three
+axioms: `Classical.choice`, `Quot.sound` and `propext`.
+
+The inherited prerequisite closure contains **1,397 project modules**:
+**1,235** underwent fresh inherited-source replay, and **162** use exact
+validated reuse of completed peer outputs. Those two verification kinds are
+recorded separately from strict checks of the new sources. Native receipts
+bind the source, compiler, configuration, direct imports and five output
+parts. Peer reuse also validates its six-part inputs and outputs against the
+original producer receipts. The pinned external dependency validation
+checks **40,600 five-part hashes for 8,120 modules**. A separate final
+postflight inventory checks **9,548 IR import signatures**, covering 1,428
+project and 8,120 external modules; it does not retroactively turn native
+five-part compile receipts into historical six-part checks.
+
+The certificate confirms that every pre-existing Lean source and the
+toolchain and Lake configuration files are unchanged against the synchronized
+main above. Its SHA-256 is
+`4930ab6adbe78cae47bfe638ae9b1ac1dc743cff015103a5bdfb613e63441016`.
+The [compressed detailed record](cylindrical-aligned-members-details.json.gz)
+has SHA-256
+`e765953ae0d7a37e0bb27d3a32d961dde43508f2fcd80f455101c7a811c77b4d`;
+its compressed and decompressed lengths and hashes were independently
+matched to the certificate. These receipts certify the scoped source
+checks; the contract and manuscript findings below are the independent
+mathematical review.
 
 ## Result and retained objects
 
@@ -43,8 +92,8 @@ Buffering precedes the choice of profiles and families.
 This exposed a genuine **blueprint bound/notation error**: consult 023
 constructs the retained families over the buffered window, while the
 `cylindrical-window` sentence still printed the raw initial `W.C + 2,W.H`.
-The required metadata repair is to state `commonWindow WB`, explicitly
-defining `WB := bufferedWindow W`, and to name the same rectangle in the
+The reviewed metadata repair states `commonWindow WB`, explicitly
+defines `WB := bufferedWindow W`, and names the same rectangle in the
 `cylindrical-window--complex-structure` assumptions. This is not a silent
 renaming of the input window. The generic `end-bounds` and `boundary-tails`
 actions require no change; they are instantiated at `WB`. The manuscript
@@ -59,8 +108,8 @@ Names below use the following namespace abbreviations:
 - `AA` = `JainFirst.Pairwise.NativeCylindricalAlignedAdmissible.ActualFamily`.
 - `AL` = `JainFirst.Pairwise.NativeCylindricalAligned`.
 
-The table records source coverage, subject to successful final strict
-builds and audits. It is not a request to promote additional actions.
+The table records the source coverage confirmed by the completed strict
+checks and audits. Its claim is limited to these thirteen actions.
 
 | Claimed action | Contract checked | Exact source declarations and attachment |
 | --- | --- | --- |
@@ -131,10 +180,10 @@ The first review found two narrower draft statements. The end readback was
 initially only on the selected fibre; it now holds on the named open
 neighbourhood. The moving-lower readback initially stated only the compact
 assembly-derivative equation; it now also states the planar `i` component.
-Both issues have been addressed in the reviewed source. Compilation remains
-the separate pending gate.
+Both issues have been addressed in the final source, and their full
+declarations passed the completed strict checks and exhaustive audits.
 
-A second blueprint wording correction is needed for
+A second blueprint wording correction concerns
 `end-blocks--constant-boundary-interval`. Its sentence said that the incoming
 strip “has constant lower boundary,” whereas both the manuscript and the
 Lean theorem assert that the **planar projection along the entire lower
@@ -161,7 +210,7 @@ continuation comparison, geometric compactification, collars or final
 chain-level identities.
 
 No regular end tuple or cylindrical parameter is selected by this package.
-Upstream main through `5bd8a1e` now records the generic
+The preserved upstream main records the generic
 `cylindrical-test-curves--same-fibre-split` and
 `cylindrical-test-curves--end-frame-transport` as proved, with the member
 correspondence and conditional member transfer in the preserved 28-source
@@ -179,6 +228,32 @@ comparison data, their analytic Fredholm packages, or the moving-boundary
 and homotopy comparison moduli. The concurrently integrated base physical
 Hamiltonian forcing and proper-stage quotient coverage are preserved
 upstream contributions and receive no credit from this package.
+
+The latest synchronized main also preserves Claude's
+[BaseCorrection](base-stage-correction-referee.md) and
+[Recovery](stage-recovery-applications-referee.md) contributions: exact base
+exterior surjectivity, the retained base inverse, the all-stage completed
+correction, and its six recovery/invariant applications under their recorded
+original-packet and retained-weight-cap hypotheses. Those applications use
+the published pointwise `AllStageCorrectionFamily`; its `proper` field pins
+the separately chosen proper-stage corrections. The approved consult 024
+[coordination decision](../coordination.md) keeps that family pointwise.
+Future collars and their class, weight, convergence and boundary consumers
+will use a distinct neck-continuous coherent family over the retained frames,
+with a family interface that omits the choice-pinning `proper` field.
+Downstream adapters must therefore accept arbitrary zeros satisfying the
+correction clause, or a general family of such zeros, rather than require
+the literal published `allStageCorrectionFamily`. The every-zero recovery
+theorems can then serve both the published pointwise family and the future
+coherent family. The coordination decision does not itself construct that
+coherent family or prove continuity or equality of independent correction
+choices. Base limiting conservation, stable collar coverage and
+compactification remain separate obligations. The reviewed coordination-only
+synchronization to `8f545c828d1e18b75c676adf6b492b8f400067b3` preserves this
+handoff and adds no Lean, configuration or action changes to the proof
+verification baseline `b1c3bf1214e8938c6ec29ea524705b09bb8bb31b` recorded
+above. These upstream actions and their dependency graph are preserved,
+not re-promoted or counted among this package's thirteen actions.
 
 Existing Quadradot, Claude and Antigravity implementations are consumers or
 preserved upstream sources, not modified implementations in this additive
@@ -217,6 +292,15 @@ implementation is required for the following downstream adapter:
    `Diagonal/Correspondence/Main.lean`, using `Q.sameHamiltonian`. Then apply
    `endsDiagonalTransfer_of_fredholm_correspondence`. Its planar-gap minimum
    is already part of the proved assembly.
+
+Expose this every-frame interface **before fixing the combined cap and the
+retained weight**. A fresh call to the raw uniform engine may produce a
+different window; `JointCountWindow` and `joint_count_cap` do not identify
+that new window with their original existential witness. Either retain both
+outputs from one window witness, prove that the stronger interface holds at
+the already retained window, or include the fresh every-frame cap in the
+initial minimum before choosing the weight. The handoff does not permit
+shrinking a weight that has already been retained.
 
 The upstream `same-fibre-split` assumption note must preserve this
 distinction: the now supplied selected native-package window does not itself
