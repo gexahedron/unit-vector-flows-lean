@@ -52,6 +52,7 @@ theorem graphDiscEndpointNativeAcceptance (hq : 2 < q) (j : Option (Finset E))
   | none => exact graphVertexDiscEndpointAcceptance G φ hq p₀
   | some s => exact graphStageDiscEndpointAcceptance G φ hq s p₀
 
+omit [Fintype V] [DecidableEq V] [DecidableEq E] in
 /-- The class used by the physical marked-chart transport is the
 original integral image-class equivalence, not a new class selector. -/
 theorem graphDiscEndpointTransportClass_eq (j : Option (Finset E))
