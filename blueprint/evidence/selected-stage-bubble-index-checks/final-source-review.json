@@ -1,0 +1,373 @@
+{
+  "result": "PASS",
+  "review_state": "FINAL: independently read exact source snapshot and all six strict receipts and exhaustive audit are current",
+  "date": "2026-12-05",
+  "reviewer": "/root/paper_gap_audit",
+  "implementation_independent": true,
+  "review_result": "PASS",
+  "reviewed_modules": [
+    "NativeSelectedStageBubbleClasses",
+    "NativeSelectedStageBubbleIndex",
+    "NativeSelectedStageBubbleGeometry",
+    "NativeSelectedStageBubbleExclusion",
+    "NativeSelectedStageBubbleEnergy",
+    "NativeSelectedStageBubbleAudit"
+  ],
+  "same_witness": "Same OrdinaryStageFamily P, original positive StageWeight hw, nonempty stage, actual fderiv of that same selectedSection chart, same complete ordered HamiltonianChord endpoints for source u and principal v. Each supplied StableDiscComponent keeps its physical map, side, frozen tame structure and full relative class. No family, weight, section, derivative, principal or component is reselected.",
+  "findings": [
+    "Classes preserves original full relative classes under lower/upper label embeddings and computes their exact native determinant Maslov sum; the stronger class-conservation premise is explicit.",
+    "Index rewrites the actual fderiv via the retained section's HasFDerivAt. Onto implies nonnegative full index, and the original represented translation gives a nonzero vector in the same finite-dimensional kernel for nonstationary strips, hence positive index.",
+    "Geometry derives area = pi * native Maslov for both original physical sides. Tameness yields nonnegative component costs, nonconstant discs cost at least two, nonconstant spheres at least four, and zero cost is equivalent to physical constancy.",
+    "Energy uses the existing same-ended exact energy/index identity for the same retained operator and weight. The actual physical mass inequality E(v)+sum area(c)<=E(u) implies the index-loss inequality without class conservation, no-neck equality or index-additivity assumptions.",
+    "At source index at most one all components are constant. At source index at most two spheres are constant and a nonstationary principal excludes all bubbles. A nonconstant bubble forces source index two, stationary principal index zero, exactly one original Maslov-two disc, all other components constant, equal full chord ends, and equality of the physical mass budget.",
+    "Explicit sphere-product model and target binders preserve the intended original Dart E product and avoid local-notation hygiene; they do not replace the target or any native operator."
+  ],
+  "reviewed_existing_interfaces": [
+    {
+      "path": "JainFirst/Unconditional/StageRegularity/Main/AllStrips.lean",
+      "declarations": [
+        "JainFirst.Unconditional.StageRegularity.AllStripsRegular",
+        "JainFirst.Unconditional.StageRegularity.mixedRegularityAll"
+      ],
+      "reading": "The definition covers every strip, stationary or nonstationary, and gives surjectivity of selectedSection G phi P hw at the identical selected P and hw. Existing verification scope is unchanged."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeSelectedStageFixedIndexEnergy.lean",
+      "declaration": "JainFirst.Pairwise.nativeSelectedStage_energy_sub_eq_pi_mul_selectedSection_index_sub",
+      "reading": "Exact physical energy difference is pi times the unchanged retained linearization index difference for the same complete ordered chord ends and original StageWeight."
+    },
+    {
+      "path": "JainFirst/Unconditional/OrderedLevels/Main.lean",
+      "declarations": [
+        "JainFirst.Unconditional.OrderedLevels.orderedSelectedProfiles",
+        "JainFirst.Unconditional.OrderedLevels.memberOrderedLevels"
+      ],
+      "reading": "For the same ordinary P, original StageWeight and retained fixed index, orderedSelectedProfiles chooses a positive level cost and energy bound before the nonempty stage, chords and source sequence, then supplies one common subsequence, finitely ordered separated centres, and the same ActualStageSelectedProfile witnesses. Each profile contains an actual filled finite-energy native strip of P.data s with full input/output Hamiltonian chords, its finite concentration set, local convergence and compact-mass convergence away from that set, and positive mass lower bounds at its concentration points. MemberOrderedLevels additionally covers every stage, including the base, for any bounded-energy sequence. Exact essentiality: concentration.Nonempty OR strip.Nonstationary. Consequently a profile with no concentration is nonstationary. A stationary profile WITH concentration is allowed and is compatible with the Maslov-two exception. The matched stable building and total physical mass budget remain distinct obligations."
+    }
+  ],
+  "audit_review": "All five implementation origins are direct public imports and import-all. The inventory includes every actual-owner public/private/generated declaration, requires 33 specified exported theorem heads with theorem-kind guards, and recursively permits only propext, Classical.choice and Quot.sound.",
+  "paper_alignment": "Matches R45 sec:intersection, eq:pair-square and eq:fixed-index-energy: the stationary index-zero principal with exactly one Maslov-two disc is the permitted diagonal curvature face, whose weighted sum cancels by the zero-potential calculations. Physical constant ghosts still require stable-domain contraction. Cross-block and continuation exclusions need their own actual geometric/operator attachments. No manuscript correction is indicated.",
+  "remaining": [
+    "Use the already constructed orderedSelectedProfiles witnesses from OrderedLevels/Main.lean for the same P, original StageWeight and fixed-index sequence. Complete those SAME filled principal profiles to an actual matched stable building by identifying consecutive and exterior full chords and attaching the original physical disc/sphere components. Principal profiles themselves, their finite energy and individual chord ends are already constructed upstream.",
+    "Prove the physical mass budget for those exact extracted witnesses.",
+    "Handle several principal levels with same-weight full-operator index accounting and corresponding chain energy budgets.",
+    "Supply stable-domain and attaching data and remove ghosts only by a separate stability argument.",
+    "Construct the compactified low-dimensional moduli, topology, collars, gluing and boundary identities."
+  ],
+  "blueprint_status": {
+    "ordinary-index-two-bubble-control": "open"
+  },
+  "final_review_path": "/workspace/scratch/922f922e1a1f/bootstrap/selected-stage-bubble-index-final-review.json",
+  "paper_alignment_review": "/workspace/scratch/922f922e1a1f/bootstrap/selected-stage-bubble-paper-alignment.json",
+  "paper_alignment_sha256": "37c840361ec91d2f085874dfa21f91e8eba55f485a353abd4b741914afb8d5b9",
+  "remaining_boundary_attachment": [
+    "Use the already constructed orderedSelectedProfiles witnesses from OrderedLevels/Main.lean for the same P, original StageWeight and fixed-index sequence. Complete those SAME filled principal profiles to an actual matched stable building by identifying consecutive and exterior full chords and attaching the original physical disc/sphere components. Principal profiles themselves, their finite energy and individual chord ends are already constructed upstream.",
+    "Prove the physical mass budget for those exact extracted witnesses. For more than one principal level, supply the matched-chain energy/index comparison at the same retained full operators and weight; one cannot replace a broken chain by an assumed single native strip.",
+    "Attach each extracted boundary bubble to the prescribed time-boundary structure, original lower or upper label, full integral relative class, and its actual nodal value at the original chord boundary point.",
+    "Retain the stable domain tree, nodes and markings. Use the resulting stability combinatorics to contract only unstable constant ghosts. Physical constancy alone does not remove a component, and the nonconstant Maslov-two disc is an allowed boundary face.",
+    "Identify the surviving stationary-main/disc configuration with the original one-boundary-marked Maslov-two evaluation fibre, including its automorphism quotient, exact evaluation point and weight. A Hamiltonian stationary strip can depend on transverse time; its equality of full chord ends is the invariant needed here.",
+    "Construct actual full-index-two smoothing and local collars for those same faces, and prove that the compactified one-dimensional moduli boundary has exactly the required broken-strip and allowed disc faces with the correct parity.",
+    "Use multiplicativity of the common labelled evaluation and stationary weight one to identify each allowed diagonal bubble weight with the original disc character. Then the finite boundary sum is (m0(lower)+m0(upper)) id and the existing zero-potential computations give cancellation.",
+    "Keep compact ordinary-stage, noncompact cross-block and s-dependent continuation/homotopy operators distinct until their own actual realization and same-object comparisons are supplied."
+  ],
+  "paper_source": {
+    "path": "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+    "sha256": "c98555c82b9cb6a8b7f6b59d8440eb163c6be901d2e978c2f810b63a9fb1c74d",
+    "revision": "R45"
+  },
+  "paper_passages": [
+    {
+      "labels": [
+        "sec:intersection",
+        "eq:fixed-boundary-structures"
+      ],
+      "paragraph": "Fixed boundary structures",
+      "lines": [
+        739,
+        768
+      ],
+      "reading": "The prescribed structures on the two time boundaries determine the actual boundary-disc problems. To use the component classification in the curvature count, extracted bubbles must be attached to these same fixed structures and original brane labels."
+    },
+    {
+      "labels": [
+        "sec:intersection",
+        "eq:pair-square"
+      ],
+      "paragraph": "Ordinary weighted Floer differential and its square",
+      "lines": [
+        770,
+        801
+      ],
+      "reading": "The manuscript explicitly includes Maslov-two discs on either boundary among the one-dimensional ordinary-strip moduli ends. The curvature formula D^2=(m0(P)+m0(Q)) id is diagonal. The formal stationary-principal, equal-full-ends exception is precisely the allowed bubble kind; it is not an error and must not be discarded by ordinary regularity."
+    },
+    {
+      "labels": [
+        "eq:relative-index-area",
+        "eq:fixed-index-energy"
+      ],
+      "paragraph": "Closed classes and relative indices; fixed-index energy bounds",
+      "lines": [
+        721,
+        735,
+        814,
+        831
+      ],
+      "reading": "The same-ended full operator index and physical energy difference are the identities used by the new physical-budget implication. The formal theorem derives the index-loss inequality without requiring an exact geometric class-conservation or no-neck equality hypothesis."
+    },
+    {
+      "labels": [
+        "sec:intersection"
+      ],
+      "paragraph": "Minimal discs and point constraints",
+      "lines": [
+        882,
+        902
+      ],
+      "reading": "Area 2pi makes a Maslov-two disc simple; every other nonconstant disc costs at least 2pi and every nonconstant sphere at least 4pi. The stated stability contraction concerns a constant boundary component with only one mark and one node. It does not contract the actual nonconstant Maslov-two disc. The formal result proves physical constancy of other components, but does not yet supply their nodes or establish instability."
+    },
+    {
+      "labels": [
+        "sec:intersection",
+        "lem:round-disc-regularity"
+      ],
+      "paragraph": "Product potentials",
+      "lines": [
+        997,
+        1022
+      ],
+      "reading": "The product one-point disc fibre has one active Maslov-two factor and constant inactive factors, and its weights sum to the factor potentials. The new component-index classification does not itself construct this marked fibre or its evaluation multiplicities."
+    },
+    {
+      "labels": [
+        "lem:torus-potential",
+        "lem:edge",
+        "lem:triangle-lift",
+        "eq:triangle-potential",
+        "thm:intersection"
+      ],
+      "paragraph": "Vanishing graph-stage potentials",
+      "lines": [
+        1411,
+        1429,
+        1440,
+        1462,
+        2447,
+        2466,
+        3135,
+        3180
+      ],
+      "reading": "Torus hemispheres cancel in equal-weight characteristic-two pairs; antidiagonals have no Maslov-two discs; the triangle potential vanishes by the circulation relation. Product and Hamiltonian transport preserve the specified potential calculations. Hence the allowed diagonal disc faces contribute zero after the weighted sum is identified with m0(lower)+m0(upper). Vanishing of that sum is algebraic cancellation, not absence of the geometric faces."
+    },
+    {
+      "labels": [
+        "subsec:cobordism",
+        "prop:cone"
+      ],
+      "paragraph": "Cross-block proof of D^2=0",
+      "lines": [
+        1237,
+        1250
+      ],
+      "reading": "Here the actual cylindrical equation has zero Hamiltonian. A stationary strip is therefore constant and cannot join different end fibres. The manuscript excludes cross-block bubbles and handles diagonal identities using fixed compact-end disc data. The compact proper-stage theorem under review is compatible with that argument but is not, without a same-operator geometric attachment, a theorem about the noncompact cylindrical datum."
+    },
+    {
+      "labels": [
+        "prop:cone"
+      ],
+      "paragraph": "Moving comparison and homotopy bubble dimensions",
+      "lines": [
+        1332,
+        1349
+      ],
+      "reading": "The continuation chain-map and one-parameter homotopy arguments use negative expected dimension of the remaining continuation problem. They require their actual family parameter indices and regularity. Ordinary longitudinal translation and its positive-index argument cannot simply be substituted for an s-dependent continuation equation."
+    },
+    {
+      "labels": [
+        "lem:vertex",
+        "eq:fixed-index-energy"
+      ],
+      "paragraph": "Finite vertex counts",
+      "lines": [
+        2830,
+        2844
+      ],
+      "reading": "Index-one ordinary sources have no nonconstant bubbles, and every nonstationary principal level has positive index from its translation vector. The new one-principal result supplies the same inequality at its exact inputs. The stated conclusion for an entire broken compactification still needs extraction, a matched-chain index/energy statement, and native quotient compactness."
+    }
+  ],
+  "ordinary_diagonal_bubble_exception": "The stationary index-zero principal plus exactly one Maslov-two disc is the expected ordinary diagonal exception in R45. The theorem fits the curvature/cancellation argument and the separate constant-ghost stability paragraph. Upstream OrderedLevels now constructs the actual ordered filled principal profiles; matching their chords, attaching actual bubbles and stable nodes, proving the same-witness physical mass budget and multilevel index relation, and constructing the gluing boundary remain separate. No manuscript correction is indicated.",
+  "paper_edit_required": false,
+  "available_ordered_principal_profiles": {
+    "commit": "f87f451",
+    "paths": {
+      "JainFirst/Unconditional/OrderedLevels/Main.lean": "9f8040856c1a904fe2d5daa08704e203f5d41c4806845a8d4cbf23e63465f307",
+      "JainFirst/Unconditional/OrderedLevels/Interfaces.lean": "f4ad3b5dab96ae3a9abc6acff1b08a85ab1da37177cf79799e44453b9cbdaf58",
+      "JainFirst/Unconditional/OrderedLevels/Assembly.lean": "c9ab141664d20ccd8cbc42d52f98753cf948f6efab05661a75f78fc319058ab1",
+      "JainFirst/Floer/NativeStripSelectedProfiles.lean": "0c225e242108d0d4de91b139af6849fc279d83ada8682faa193f296e4da6acf8"
+    },
+    "declarations": [
+      "JainFirst.Unconditional.OrderedLevels.orderedSelectedProfiles",
+      "JainFirst.Unconditional.OrderedLevels.memberOrderedLevels",
+      "JainFirst.Unconditional.OrderedLevels.OrderedSelectedProfiles",
+      "JainFirst.Floer.V4.NativeSelectedStripProfile"
+    ],
+    "already_constructed": "For the same ordinary P, original StageWeight and retained fixed index, orderedSelectedProfiles chooses a positive level cost and energy bound before the nonempty stage, chords and source sequence, then supplies one common subsequence, finitely ordered separated centres, and the same ActualStageSelectedProfile witnesses. Each profile contains an actual filled finite-energy native strip of P.data s with full input/output Hamiltonian chords, its finite concentration set, local convergence and compact-mass convergence away from that set, and positive mass lower bounds at its concentration points. MemberOrderedLevels additionally covers every stage, including the base, for any bounded-energy sequence.",
+    "essentiality_exact": "concentration.Nonempty OR strip.Nonstationary. Consequently a profile with no concentration is nonstationary. A stationary profile WITH concentration is allowed and is compatible with the Maslov-two exception.",
+    "not_yet_supplied": "Matching of consecutive profile chords and identification with the exterior source chords; actual physical disc/sphere bubbles at the concentration points; the combined principal-plus-bubble physical mass budget; total neck-energy control; stable domain tree, nodes and marked attachments; several-principal-level retained full-operator index accounting.",
+    "local_exhaustion_limit": "LevelsExhaust controls each fixed-radius window away from the listed centres. It does not by itself rule out a positive total energy spread over increasingly many small neck windows.",
+    "review_boundary": "Direct source-scope review of the newly merged constructor; its existing verification boundary is retained. The six new bubble sources neither import nor change OrderedLevels.",
+    "incoming_prose_typo": "At the incoming f87f451 snapshot, three summary passages in ordered-levels-referee.md said empty where the actual essentiality disjunction says nonempty. The native source, OrderedLevels audit and detailed referee discussion have the correct statement. A separate labelled editorial correction patch was prepared for root integration; its review verifies that only those three words and the editorial note change, with no Lean, action, frozen-graph or verdict change.",
+    "editorial_correction": {
+      "path": "blueprint/evidence/ordered-levels-referee.md",
+      "base_sha256": "17c4f6020ebd02aaac0d2254e6fa3f6777cc1782604e67a9769d0cd1cc43f3af",
+      "corrected_sha256": "89778eafb9e8107f03cf5d6c76d466b36a6984a48cda95cad393c4d2578dcd61",
+      "patch_sha256": "4d223d8163d24bd0f52fd7f3e1146eb7a6d5d4793d51edc60583b937d82c84f2",
+      "remaining_report_bytes_unchanged": true
+    },
+    "editorial_correction_application": {
+      "path": "blueprint/evidence/ordered-levels-essentiality-correction.json",
+      "sha256": "0bf89e546e2ba07a31b7a1ae85d1c86067db76191f70ac6529e20dadb8ec89a5",
+      "result": "PASS: applied exact reviewed editorial correction",
+      "applied_path": "blueprint/evidence/ordered-levels-referee.md",
+      "applied_sha256": "89778eafb9e8107f03cf5d6c76d466b36a6984a48cda95cad393c4d2578dcd61",
+      "independent_preparation_sha256": "6643bb68f449f16ff4ed3eb92f6aceb916469c8c9212278becb0ca78682b6e54",
+      "scope": "Three prose words and one labelled editorial note; no Lean declaration, mathematical action, status, dependency, manuscript or graph geometry change."
+    }
+  },
+  "editorial_correction_review": {
+    "path": "/workspace/scratch/922f922e1a1f/bootstrap/ordered-levels-essentiality-editorial-review.json",
+    "sha256": "6643bb68f449f16ff4ed3eb92f6aceb916469c8c9212278becb0ca78682b6e54"
+  },
+  "editorial_correction_application": {
+    "path": "blueprint/evidence/ordered-levels-essentiality-correction.json",
+    "sha256": "0bf89e546e2ba07a31b7a1ae85d1c86067db76191f70ac6529e20dadb8ec89a5",
+    "result": "PASS: applied exact reviewed editorial correction",
+    "applied_path": "blueprint/evidence/ordered-levels-referee.md",
+    "applied_sha256": "89778eafb9e8107f03cf5d6c76d466b36a6984a48cda95cad393c4d2578dcd61",
+    "independent_preparation_sha256": "6643bb68f449f16ff4ed3eb92f6aceb916469c8c9212278becb0ca78682b6e54",
+    "scope": "Three prose words and one labelled editorial note; no Lean declaration, mathematical action, status, dependency, manuscript or graph geometry change."
+  },
+  "final_source_rereview_notes": [
+    {
+      "path": "JainFirst/Pairwise/NativeSelectedStageBubbleIndex.lean",
+      "previous_sha256": "1f6333e73dc3c77dd4dce2fb955c7b06ef19a078958f112ee8014eefcc859147",
+      "reviewed_sha256": "45a205ee66f399e932d33fb5d4d433b81e2519047ccda3cb50b5b9c810008d1d",
+      "result": "PASS",
+      "review": "Independently reread the entire final Index source and the compiled NativeSelectedStageRelativeIndex typed-derivative pattern. The two index-sign proofs now introduce explicitly typed equalities between the actual fderiv of that same selectedSection chart.sectionMap and its retained linearization before rewriting. All four theorem statements, original P/hw/stage/chord/strip objects, full derivative indices, the same native translation kernel argument and the separate explicit class-conservation premise are preserved. No new analytic assumption or witness choice is introduced."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeSelectedStageBubbleExclusion.lean",
+      "previous_sha256": "5d22d3c6baa00f026a2220df76ed9baec3eee3753893150b82e97ae3492582fd",
+      "reviewed_sha256": "e995593f0bc116770a85e99a6d3667d165b9927ca7ab0a2c9c12e8684c6f6772",
+      "result": "PASS",
+      "review": "Independently reread the entire final source. The local idx notation explicitly applies ContinuousLinearMap.index to fderiv of StripSectionChart.sectionMap of CompletedPhysicalSection.chart of the identical selectedSection G phi P hw hs w. The mu notation explicitly applies StableDiscComponent.relClass to the identical original component. These are precisely the prior field projections in full constant form. All statements, same-family/weight/operator/chord/component binders, actual energy or explicit class hypotheses, and every index-loss/classification proof step remain the same; no quotation-precheck suppression or new analytic premise is introduced."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeSelectedStageBubbleEnergy.lean",
+      "previous_sha256": "6e993fa427e0f4ac5da083c031de7d4dd4dd47688b5d2542610b45acf499e31e",
+      "reviewed_sha256": "4a603ad92d9e4767eb64aadbca475025acce8615ac888ddc47a8491ede2f35f2",
+      "result": "PASS",
+      "review": "Independently reread the entire final source. The local idx notation explicitly applies ContinuousLinearMap.index to fderiv of StripSectionChart.sectionMap of CompletedPhysicalSection.chart of the identical selectedSection G phi P hw hs w. The mu notation explicitly applies StableDiscComponent.relClass to the identical original component. These are precisely the prior field projections in full constant form. All statements, same-family/weight/operator/chord/component binders, actual energy or explicit class hypotheses, and every index-loss/classification proof step remain the same; no quotation-precheck suppression or new analytic premise is introduced."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeSelectedStageBubbleEnergy.lean",
+      "previous_sha256": "4a603ad92d9e4767eb64aadbca475025acce8615ac888ddc47a8491ede2f35f2",
+      "reviewed_sha256": "4ad0eaa8b0cec98fcc8ad2cb7686fc46877cee2ab1d7d2a89f99b6f543a23ef3",
+      "result": "PASS",
+      "review": "Independently compared the exact diff against the prior fully reviewed Energy source and reread the two bridge proofs. Only proof bodies change: explicitly typed hDu/hDv express the same actual chart derivatives as their same retained linearizations before using the existing energy/index identity; cast normalization now also includes the physical budget; positive-pi cancellation uses le_of_mul_le_mul_left. The physical inequality and all theorem statements/inputs are unchanged. Algebra remains E(v)+pi*sum(mu)<=E(u) and E(u)-E(v)=pi*(idx(u)-idx(v)), hence idx(v)+sum(mu)<=idx(u). No class conservation, no-neck equality or index-additivity premise is added."
+    }
+  ],
+  "sources_sha256": {
+    "JainFirst/Pairwise/NativeSelectedStageBubbleClasses.lean": "e3cd6312296219810804c57c4daf59d1ab0dabf879bdd8f0a987b65f84104721",
+    "JainFirst/Pairwise/NativeSelectedStageBubbleIndex.lean": "45a205ee66f399e932d33fb5d4d433b81e2519047ccda3cb50b5b9c810008d1d",
+    "JainFirst/Pairwise/NativeSelectedStageBubbleGeometry.lean": "a6816b9fcb3f3fe9178b29213e08fd6f03e2a6d9c10880cc8774518eb710fba5",
+    "JainFirst/Pairwise/NativeSelectedStageBubbleExclusion.lean": "e995593f0bc116770a85e99a6d3667d165b9927ca7ab0a2c9c12e8684c6f6772",
+    "JainFirst/Pairwise/NativeSelectedStageBubbleEnergy.lean": "4ad0eaa8b0cec98fcc8ad2cb7686fc46877cee2ab1d7d2a89f99b6f543a23ef3",
+    "JainFirst/Pairwise/NativeSelectedStageBubbleAudit.lean": "54e44debd99e1f45062fd5834ad8edac912b1b929742e645b0ecf7de0fd9a8f1"
+  },
+  "strict_receipts": [
+    {
+      "module": "JainFirst.Pairwise.NativeSelectedStageBubbleClasses",
+      "receipt": "/workspace/scratch/922f922e1a1f/strict-endpoint/JainFirst.Pairwise.NativeSelectedStageBubbleClasses.json",
+      "receipt_sha256": "927f12d5fc3c8a8c668056437dae13a2dadd05905cc9b262a379a6f265ec784e",
+      "seconds": 5.02,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_configuration_and_direct_import_snapshot_current": true,
+      "all_five_output_artifacts_current": true
+    },
+    {
+      "module": "JainFirst.Pairwise.NativeSelectedStageBubbleIndex",
+      "receipt": "/workspace/scratch/922f922e1a1f/strict-endpoint/JainFirst.Pairwise.NativeSelectedStageBubbleIndex.json",
+      "receipt_sha256": "237977407397d1403057e35bf26bd4d7cf0f659b39f85e3cd00c7ec1cec857ff",
+      "seconds": 14.76,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_configuration_and_direct_import_snapshot_current": true,
+      "all_five_output_artifacts_current": true
+    },
+    {
+      "module": "JainFirst.Pairwise.NativeSelectedStageBubbleGeometry",
+      "receipt": "/workspace/scratch/922f922e1a1f/strict-endpoint/JainFirst.Pairwise.NativeSelectedStageBubbleGeometry.json",
+      "receipt_sha256": "186b406d5a3d38c065e1ad4c698f0368dd2628117a1b45d3af0b06c08c459ed9",
+      "seconds": 17.07,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_configuration_and_direct_import_snapshot_current": true,
+      "all_five_output_artifacts_current": true
+    },
+    {
+      "module": "JainFirst.Pairwise.NativeSelectedStageBubbleExclusion",
+      "receipt": "/workspace/scratch/922f922e1a1f/strict-endpoint/JainFirst.Pairwise.NativeSelectedStageBubbleExclusion.json",
+      "receipt_sha256": "e1774c3b5e3db59a18b2a1aee6ec53b9f317579222536ec449cb5c1ba3aaa4e6",
+      "seconds": 17.32,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_configuration_and_direct_import_snapshot_current": true,
+      "all_five_output_artifacts_current": true
+    },
+    {
+      "module": "JainFirst.Pairwise.NativeSelectedStageBubbleEnergy",
+      "receipt": "/workspace/scratch/922f922e1a1f/strict-endpoint/JainFirst.Pairwise.NativeSelectedStageBubbleEnergy.json",
+      "receipt_sha256": "3a47aae8c5abdd601bfcd791236a12ab5237bf481e7b81fa417b207e4931f2f4",
+      "seconds": 23.99,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_configuration_and_direct_import_snapshot_current": true,
+      "all_five_output_artifacts_current": true
+    },
+    {
+      "module": "JainFirst.Pairwise.NativeSelectedStageBubbleAudit",
+      "receipt": "/workspace/scratch/922f922e1a1f/strict-endpoint/JainFirst.Pairwise.NativeSelectedStageBubbleAudit.json",
+      "receipt_sha256": "cc273766a25b68fba575c74e7815fb83ce674c236b37977f56f29a914d85e44e",
+      "seconds": 9.74,
+      "log_sha256": "07bc6c874b19f1d913fd1b3c832bcacf2885ad33fbe499961c9bf8b392abfb73",
+      "source_configuration_and_direct_import_snapshot_current": true,
+      "all_five_output_artifacts_current": true
+    }
+  ],
+  "verification": {
+    "strict_sources": 6,
+    "warning_as_error": true,
+    "exact_source_configuration_direct_import_and_five_output_postflight": "PASS",
+    "postflight_distinct_files": 75,
+    "audit": {
+      "declarations": 145,
+      "distinct_axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "origins": 5,
+      "private": 86,
+      "required_public": 33
+    },
+    "allowed_recursive_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compiler_distribution": {
+      "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "archiveSha256": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb",
+      "archiveBytes": 607649028,
+      "leanBinarySha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "sourceUrl": "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+    },
+    "boundary": "Strict exact-source checks for these six additive modules and their exhaustive actual-origin/public-head recursive-axiom audit. Imported project and external-library scopes retain their previous boundaries. No new whole-repository or external-library rebuild is claimed."
+  }
+}
