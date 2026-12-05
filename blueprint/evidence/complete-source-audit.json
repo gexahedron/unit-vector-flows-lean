@@ -12,10 +12,10 @@
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
   "activeNodeCount": 556,
-  "activeEdgeCount": 1186,
+  "activeEdgeCount": 1188,
   "statusCounts": {
-    "proved": 432,
-    "open": 120,
+    "proved": 443,
+    "open": 109,
     "conditional": 4
   },
   "partitionVerdicts": {
@@ -26158,25 +26158,145 @@
       ]
     },
     "ordered-levels": {
-      "nodeSha256": "a85b053ae3a358129fe237eaa1b1071c4041b73d03524cf19e548cc10efc8354",
+      "nodeSha256": "854b84f6d7737733dfbe16542838c5cc996130370660d97affbf8136da42c137",
       "reviewBasis": [
         "compactness_gluing",
-        "principalEquationPassage"
+        "principalEquationPassage",
+        "orderedPrincipalLevels"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Native/BlockC2Limit.lean",
-          "declaration": "exists_block_native_concentration_subseq",
-          "line": 37,
-          "materialHypotheses": "Only legacy fixed three-sphere block t and its native strips; bounded energy gives one concentration-subsequence/map, not coherent P ordered extraction.",
-          "sourceSha256": "9235ec161096c7b42a6075bd57e6cd6633733866d4aa867bdb9f66382ef4a6ca"
+          "path": "JainFirst/Unconditional/OrderedLevels/Interfaces.lean",
+          "declaration": "OrderedSelectedProfiles",
+          "line": 154,
+          "materialHypotheses": "Definition: member, StageWeight, index; a level cost and a bound; stage s ≠ ∅, chords, a sequence with that retained index; levels with N χ ≤ B, a selected profile for every level and OrderedLevelsAlong for its concentration set and filled strip.",
+          "role": "proof"
         },
         {
-          "path": "JainFirst/NativeInterface/V2/Boundary.lean",
-          "declaration": "ParametrizedConverges / FullConverges",
-          "line": 336,
-          "materialHypotheses": "One parametrized representative and reparametrizations; all-chart maps/jets, label and end matching, physical EquationConverges, total energy and eventual original class; FullConverges is existential descent at line406.",
-          "sourceSha256": "4b8fcb16ac5810dc7268a292c74d9c5b1bc3a218db57e9a91b9b92336eadd5d8"
+          "path": "JainFirst/Unconditional/OrderedLevels/Interfaces.lean",
+          "declaration": "OrderedPrincipalLevels",
+          "line": 141,
+          "materialHypotheses": "Definition: the same without the profiles.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/OrderedLevels/Interfaces.lean",
+          "declaration": "OrderedLevelsAlong",
+          "line": 117,
+          "materialHypotheses": "Definition: one strictly increasing subsequence, ordered centres, every level principal, the levels exhaust the sequence.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/OrderedLevels/Interfaces.lean",
+          "declaration": "PrincipalLevel",
+          "line": 109,
+          "materialHypotheses": "Definition: the level carries χ, no concentration off Z, a principal limit on the strip minus Z.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/OrderedLevels/Interfaces.lean",
+          "declaration": "LevelsExhaust",
+          "line": 92,
+          "materialHypotheses": "Definition: far from all centres every window of radius 2 has small mass.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/OrderedLevels/Interfaces.lean",
+          "declaration": "MemberOrderedLevels",
+          "line": 169,
+          "materialHypotheses": "Definition: every stage, every bounded-energy sequence with fixed ends (not part of the statement).",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/OrderedLevels/Main.lean",
+          "declaration": "orderedSelectedProfiles",
+          "line": 49,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/OrderedLevels/Main.lean",
+          "declaration": "orderedPrincipalLevels",
+          "line": 53,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/OrderedLevels/Main.lean",
+          "declaration": "memberOrderedLevels",
+          "line": 44,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/OrderedLevels/Nondegenerate.lean",
+          "declaration": "stageNondegenerate",
+          "line": 91,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/OrderedLevels/NoConcentration.lean",
+          "declaration": "profileNoConcentration",
+          "line": 112,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/OrderedLevels/NoConcentration.lean",
+          "declaration": "nativeSelectedStripProfile_noConcentrationOff",
+          "line": 78,
+          "materialHypotheses": "Any selected strip profile of a sequence with its centres.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/OrderedLevels/Assembly.lean",
+          "declaration": "orderedPrincipalLevels_of_parts",
+          "line": 104,
+          "materialHypotheses": "StageNondegenerate and ProfileNoConcentration.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeGraphSelectedBreakWeights.lean",
+          "declaration": "exists_actualStage_selected_strip_profiles",
+          "line": 70,
+          "materialHypotheses": "A nondegenerate stage pair, finitely many chords, a bounded-energy sequence with fixed ends.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Floer/NativeStripSelectedProfiles.lean",
+          "declaration": "NativeSelectedStripProfile",
+          "line": 39,
+          "materialHypotheses": "Structure: the filled strip with its chords, the concentration set, essentiality, concentration and window masses, compact-mass convergence, convergence off the concentration set.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Pairwise/OrdinaryStageBaseEndNondegenerate.lean",
+          "declaration": "vertexProduct_baseStage_nondegeneratePair",
+          "line": 134,
+          "materialHypotheses": "The selected local height datum with 0 < ε < π (fields of the member).",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageEnergyBound.lean",
+          "declaration": "nativeSelectedStage_fixedIndex_uniform_energy_bound",
+          "line": 76,
+          "materialHypotheses": "StageWeight and a fixed retained index at a stage s ≠ ∅.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/EquationPassage/Main.lean",
+          "declaration": "principalEquationPassage",
+          "line": 29,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/OrdinaryStage/ChordFiniteness.lean",
+          "declaration": "chordFiniteness",
+          "line": 100,
+          "materialHypotheses": "A member of the class.",
+          "role": "proof"
         }
       ]
     },
@@ -26461,9 +26581,10 @@
       ]
     },
     "energy-equality": {
-      "nodeSha256": "6c9115b47559c659ebfd0dd2ff49cffb560f616405fd357319ab4709c3502ba7",
+      "nodeSha256": "c38daa086c108184bc940c8a11aa8175e9411e6b0ba2a4b485544eb60623f7a1",
       "reviewBasis": [
-        "compactness_gluing"
+        "compactness_gluing",
+        "orderedPrincipalLevels"
       ],
       "sourceChecks": [
         {
@@ -26483,9 +26604,10 @@
       ]
     },
     "class-stabilization": {
-      "nodeSha256": "7c1924acae78bc374f0843bfd9cdb75060005257b9c8eb4274729e0496490182",
+      "nodeSha256": "4a442a9dab409fcc8c051e3d38554192ef427bb97b236ba4cf3139955283d382",
       "reviewBasis": [
-        "compactness_gluing"
+        "compactness_gluing",
+        "orderedPrincipalLevels"
       ],
       "sourceChecks": [
         {
@@ -26773,11 +26895,12 @@
       ]
     },
     "uniform-right-inverse--proper-stage": {
-      "nodeSha256": "7c4c2e80e3540d8bf620da417c250b1f3bc2bc5614eae17f759bf93601f8af68",
+      "nodeSha256": "6d2750c5c9c564cc8f0511832b05589f92ed6fbc02ed824cc5181288951e1fd7",
       "reviewBasis": [
         "compactness_gluing",
         "stageNonlinearRemainder",
-        "stageUniformFrames"
+        "stageUniformFrames",
+        "orderedPrincipalLevels"
       ],
       "sourceChecks": [
         {
@@ -27382,7 +27505,7 @@
       ]
     },
     "ordinary-low-dimensional-compactification": {
-      "nodeSha256": "5b8e9ca2e4dcaa8da38a30240dbd11cdcfef5f47dd92bcb29757eca229752e9c",
+      "nodeSha256": "e907f90bc7d3d0793cdd5c82271289121c7a39d25eb9f4f574203188baddd67d",
       "reviewBasis": [
         "ordinary_a",
         "evidence/paper-novel-formalization.json",
@@ -27391,7 +27514,8 @@
         "evidence/graph-stage-native.json",
         "evidence/native-disc-graph-attachments-review.json",
         "principalEquationPassage",
-        "puncturedLevelClauses"
+        "puncturedLevelClauses",
+        "orderedPrincipalLevels"
       ],
       "sourceChecks": [
         {
@@ -28032,11 +28156,12 @@
       ]
     },
     "strip-compactness--index-one-sequential-compactness": {
-      "nodeSha256": "1b38bf3e683e825b8784d9e80b3f8226b01d4a7acf82ae49b53540c9697e6792",
+      "nodeSha256": "3bc10e2bcd3f6c3673a7f7bc4bcad5e3558f40419e9a4a539dd48b6a9d676a90",
       "reviewBasis": [
         "ordinary_a",
         "principalEquationPassage",
-        "puncturedLevelClauses"
+        "puncturedLevelClauses",
+        "orderedPrincipalLevels"
       ],
       "sourceChecks": [
         {
@@ -33381,28 +33506,55 @@
       ]
     },
     "cylindrical-window": {
-      "nodeSha256": "c7f8a585a46b181d8dc3ba9c170d6b950d89698d95e75b072161ea8c8c2277be",
+      "nodeSha256": "a76d49a93cf5a4bfcf55e8bdd62ff79b2411332b5edb76c7847b2ec202632a35",
       "reviewBasis": [
-        "edge_a"
+        "Independent mathematical, original-object, same-witness, exact-node and manuscript scope review in evidence/admissible-cylindrical-family.json; source, direct imports, configuration and all five outputs strictly checked."
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/NativeFloerConfinement.lean",
-          "declaration": "native_strip_mem_window (open geometric application)",
-          "line": 135,
-          "materialHypotheses": "π smooth; actual chord ends, boundary supports, exterior J-intertwining and killed Hamiltonian; common R,B,F supplied",
-          "reading": "Open action is necessary: theorem does not construct the four actual geometry/data hypotheses. Continuation analogue:NativeContinuationConfinement:101.",
-          "scope": "outstanding action; cited source is an interface or limited precursor"
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowFamily.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.ActualFamily.strip_mem_commonWindow",
+          "line": 80,
+          "sourceSha256": "d47ea3510616c2811859493689eaf9be54a7615e85fc961100c4c6d12ad7f540",
+          "materialHypotheses": "One constructed ActualFamily F; arbitrary family parameter b; the original lower and upper supports; interpolation r in [0,1]; a full native Strip with complete original HamiltonianChord endpoints.",
+          "reading": "Discharges chord bounds, both actual boundary-track hypotheses, exterior J and Hamiltonian projection. Every point of the complete compactified strip lies in the same rectangle selected from W before F, b or the strip.",
+          "scope": "actual original cylindrical datum and the same retained admissible family"
         },
         {
-          "path": "blueprint/atomic/history/complete-source-audit-before/milestones.json",
-          "line": 7581,
-          "declaration": "cylindrical-window (open blueprint action)",
-          "materialHypotheses": "The exact selected data and prerequisites in this open action remain to be constructed or attached.",
-          "reading": "This is an honest outstanding action, not an accepted source theorem. Other source checks show the precise boundary of the existing precursor/interface.",
-          "scope": "open contract; no proof certificate claimed",
-          "originalPath": "research/agents/blueprint_complete_audit_2026_12_04/base-milestones.json",
-          "role": "Historical obligation context only; no mathematical formalization."
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowContinuation.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.ActualFamily.domainContinuation_mem_commonWindow",
+          "line": 199,
+          "sourceSha256": "2d83251a9db701fb3021bc838ab673e809bd3adab230c0e42b14459738caa2d4",
+          "materialHypotheses": "The same F; a smooth parameter map b : R x R -> HilbertParameters; explicitly retained same-F input/output parameters and complete HamiltonianChord paths; arbitrary track : ChordInterval -> ChordInterval; an actual ContinuationStrip for the constructed F.domainContinuation.",
+          "reading": "Constructed compatible domain-dependent data inherit literal zero H and the exterior projection equation. All original end and boundary geometry is discharged. No exterior-equation, end-bound or tail premise is supplied at this actual-family endpoint.",
+          "scope": "actual original cylindrical datum and the same retained admissible family"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowContinuation.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.ActualFamily.joiningContinuation_mem_commonWindow",
+          "line": 222,
+          "sourceSha256": "2d83251a9db701fb3021bc838ab673e809bd3adab230c0e42b14459738caa2d4",
+          "materialHypotheses": "Any two endpoint parameters of the same F; original complete endpoint chords and arbitrary original moving track; an actual native ContinuationStrip for F.joiningContinuation.",
+          "reading": "Confinement applies to a concrete smooth joining datum, not an assumed admissible continuation. Together with the complete collar readbacks, this closes the literal chosen-family common-rectangle statement.",
+          "scope": "actual original cylindrical datum and the same retained admissible family"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowContinuation.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.Family.joiningContinuation_output",
+          "line": 126,
+          "sourceSha256": "2d83251a9db701fb3021bc838ab673e809bd3adab230c0e42b14459738caa2d4",
+          "materialHypotheses": "A retained Family F and its two endpoint parameters; s <= 0; arbitrary real transverse time and target point.",
+          "reading": "Both the full Hamiltonian and full native tangent endomorphism equal the selected output datum on the entire negative collar.",
+          "scope": "actual original cylindrical datum and the same retained admissible family"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowContinuation.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.Family.joiningContinuation_input",
+          "line": 137,
+          "sourceSha256": "2d83251a9db701fb3021bc838ab673e809bd3adab230c0e42b14459738caa2d4",
+          "materialHypotheses": "The same retained F and endpoint parameters; 1 <= s; arbitrary real transverse time and target point.",
+          "reading": "Both actual coefficients equal the selected input datum on the entire positive collar, matching native chordFinish/input convention.",
+          "scope": "actual original cylindrical datum and the same retained admissible family"
         }
       ]
     },
@@ -33697,28 +33849,34 @@
       ]
     },
     "cylindrical-test-curves--admissible-perturbations": {
-      "nodeSha256": "00c90a2d60dd5f539aaffe82d13b5da43e1213cd6e302a24ee8f02b3e4cd36ff",
+      "nodeSha256": "758c919370b45434638ff0f9ed5e2e48f20841645414fcbcfe2298dcfb24b300",
       "reviewBasis": [
-        "edge_a"
+        "Independent mathematical, original-object, same-witness, exact-node and manuscript scope review in evidence/admissible-cylindrical-family.json; source, direct imports, configuration and all five outputs strictly checked."
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/NativeCylindricalSplitData.lean",
-          "declaration": "NativeCylindricalSplit.data (baseline, not a perturbation-family theorem)",
-          "line": 116,
-          "materialHypotheses": "Literal compatible zero-H baseline only; actual family/admissibility not constructed",
-          "reading": "Open family construction must preserve this same original ambient and labels; later readback nodes retain distinct obligations.",
-          "scope": "outstanding action; cited source is an interface or limited precursor"
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleFamily.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.exists_actualFamily",
+          "line": 195,
+          "sourceSha256": "266a912612f19c729d64ead67cab862b7131c8a205eba24e0c56b35bec9362cb",
+          "materialHypotheses": "Fix the original edge, stage, trace radius, full-dart compatible reference and upper structures, and the same initially chosen test window W. Construct and retain one ActualFamily F; subsequent parameters, full chord paths and native strips vary in that same F. No regular parameter is selected.",
+          "reading": "Existence is discharged by the original compatible-Cayley construction on the actual closed embedded noncompact target; no perturbation family or compatible split certificate is assumed."
         },
         {
-          "path": "blueprint/atomic/history/complete-source-audit-before/milestones.json",
-          "line": 7873,
-          "declaration": "cylindrical-test-curves--admissible-perturbations (open blueprint action)",
-          "materialHypotheses": "The exact selected data and prerequisites in this open action remain to be constructed or attached.",
-          "reading": "This is an honest outstanding action, not an accepted source theorem. Other source checks show the precise boundary of the existing precursor/interface.",
-          "scope": "open contract; no proof certificate claimed",
-          "originalPath": "research/agents/blueprint_complete_audit_2026_12_04/base-milestones.json",
-          "role": "Historical obligation context only; no mathematical formalization."
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleFamily.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.Family.data_zero",
+          "line": 146,
+          "sourceSha256": "266a912612f19c729d64ead67cab862b7131c8a205eba24e0c56b35bec9362cb",
+          "materialHypotheses": "Fix the original edge, stage, trace radius, full-dart compatible reference and upper structures, and the same initially chosen test window W. Construct and retain one ActualFamily F; subsequent parameters, full chord paths and native strips vary in that same F. No regular parameter is selected.",
+          "reading": "Equality of the whole StripData at parameter zero with the original baseline."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleVisits.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.exists_actualFamily_with_regular_visits",
+          "line": 239,
+          "sourceSha256": "de2e96f8d529215376f4a1c420d2da883c29809d67faf9c1b557dbb44297c116",
+          "materialHypotheses": "Fix the original edge, stage, trace radius, full-dart compatible reference and upper structures, and the same initially chosen test window W. Construct and retain one ActualFamily F; subsequent parameters, full chord paths and native strips vary in that same F. No regular parameter is selected.",
+          "reading": "The buffered window is selected once before its test curves/family. Every actual cross-incoming strip then has an open nonempty active regular-visit patch."
         }
       ]
     },
@@ -33744,17 +33902,18 @@
       ]
     },
     "cylindrical-test-curves--all-strip-regularity": {
-      "nodeSha256": "6680d1a55f69e26518ba39ebcdba1c41a4e0aefbe5be9b3c5054fc743dbfd0c8",
+      "nodeSha256": "5ffe0a1f0121b5301195a13c0ff2cce64f5e3a050f43fb04eb5a326f22f83ec1",
       "reviewBasis": [
-        "edge_a",
-        "stageRegularMember"
+        "Independent mathematical, original-object, same-witness, exact-node and manuscript scope review in evidence/admissible-cylindrical-family.json; source, direct imports, configuration and all five outputs strictly checked."
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Unconditional/CrossBlock/Interface.lean",
-          "line": 144,
-          "declaration": "AllStripsRegular",
-          "materialHypotheses": "Original same-A selected physical family, 0<δ<η and every actual strip LevelRegular at the same δ. This is the contract, not its construction."
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleUniversal.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.ActualFamily.universal_surjective_of_fredholm",
+          "line": 92,
+          "sourceSha256": "311c32700c05872132043094a44ea8f186ce31300fd6a7cb5f531f820c235fcd",
+          "materialHypotheses": "Fix the original edge, stage, trace radius, full-dart compatible reference and upper structures, and the same initially chosen test window W. Construct and retain one ActualFamily F; subsequent parameters, full chord paths and native strips vary in that same F. No regular parameter is selected. Fix an actual cross-incoming strip, its native spatial chart/frame/tube and analysis weight; assume that same linearization IsFredholm.",
+          "reading": "The actual universal derivative is onto. Support, protected whole chord paths and active visit are established by the original geometry, not assumed."
         }
       ]
     },
@@ -33780,54 +33939,74 @@
       ]
     },
     "cylindrical-test-curves--perturbation-end-readback": {
-      "nodeSha256": "207bf0565a5126e16a560b7aa6011a7f49102b2da469f275109ad739dabcf1dd",
+      "nodeSha256": "21224b240482f715f8b5e5f347b6fc2dab8f8a1039e7e2faf967ab06d29b676f",
       "reviewBasis": [
-        "edge_a"
+        "Independent mathematical, original-object, same-witness, exact-node and manuscript scope review in evidence/admissible-cylindrical-family.json; source, direct imports, configuration and all five outputs strictly checked."
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/NativeCylindricalSelectedSplitData.lean",
-          "declaration": "nativeCylindricalSelectedSplitData_at_end (unperturbed baseline)",
-          "line": 70,
-          "materialHypotheses": "Literal unperturbed split datum; same Q_i; no theorem for the permitted perturbation family",
-          "reading": "Open uniform readback is necessary for every member, not only the baseline.",
-          "scope": "outstanding action; cited source is an interface or limited precursor"
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.ActualFamily.at_end_neighborhood",
+          "line": 175,
+          "sourceSha256": "28f621b5619b969729ffb25aa89c81e0cd98333b2bd82798ba97228660f0faa2",
+          "materialHypotheses": "Fix the original edge, stage, trace radius, full-dart compatible reference and upper structures, and the same initially chosen test window W. Construct and retain one ActualFamily F; subsequent parameters, full chord paths and native strips vary in that same F. No regular parameter is selected.",
+          "reading": "The whole original compact end equation, on an actual open neighborhood and all compact-factor points, is derived from frozen-region readback."
         },
         {
-          "path": "blueprint/atomic/history/complete-source-audit-before/milestones.json",
-          "line": 7943,
-          "declaration": "cylindrical-test-curves--perturbation-end-readback (open blueprint action)",
-          "materialHypotheses": "The exact selected data and prerequisites in this open action remain to be constructed or attached.",
-          "reading": "This is an honest outstanding action, not an accepted source theorem. Other source checks show the precise boundary of the existing precursor/interface.",
-          "scope": "open contract; no proof certificate claimed",
-          "originalPath": "research/agents/blueprint_complete_audit_2026_12_04/base-milestones.json",
-          "role": "Historical obligation context only; no mathematical formalization."
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.ActualFamily.at_original_end",
+          "line": 217,
+          "sourceSha256": "28f621b5619b969729ffb25aa89c81e0cd98333b2bd82798ba97228660f0faa2",
+          "materialHypotheses": "Fix the original edge, stage, trace radius, full-dart compatible reference and upper structures, and the same initially chosen test window W. Construct and retain one ActualFamily F; subsequent parameters, full chord paths and native strips vary in that same F. No regular parameter is selected.",
+          "reading": "The original selected-edge assembly intertwines with the full-dart end structure; no new reference choice."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.Family.chordEquiv_val",
+          "line": 53,
+          "sourceSha256": "28f621b5619b969729ffb25aa89c81e0cd98333b2bd82798ba97228660f0faa2",
+          "materialHypotheses": "Fix the original edge, stage, trace radius, full-dart compatible reference and upper structures, and the same initially chosen test window W. Construct and retain one ActualFamily F; subsequent parameters, full chord paths and native strips vary in that same F. No regular parameter is selected.",
+          "reading": "The complete original Hamiltonian chord path is literally unchanged."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.ActualFamily.incoming_chord_protected",
+          "line": 145,
+          "sourceSha256": "28f621b5619b969729ffb25aa89c81e0cd98333b2bd82798ba97228660f0faa2",
+          "materialHypotheses": "Fix the original edge, stage, trace radius, full-dart compatible reference and upper structures, and the same initially chosen test window W. Construct and retain one ActualFamily F; subsequent parameters, full chord paths and native strips vary in that same F. No regular parameter is selected.",
+          "reading": "Every point of every complete original incoming chord path avoids the closure of the actual free region."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.ActualFamily.outgoing_chord_protected",
+          "line": 160,
+          "sourceSha256": "28f621b5619b969729ffb25aa89c81e0cd98333b2bd82798ba97228660f0faa2",
+          "materialHypotheses": "Fix the original edge, stage, trace radius, full-dart compatible reference and upper structures, and the same initially chosen test window W. Construct and retain one ActualFamily F; subsequent parameters, full chord paths and native strips vary in that same F. No regular parameter is selected.",
+          "reading": "Every point of every complete original outgoing chord path avoids the closure of the same free region."
         }
       ]
     },
     "cylindrical-test-curves--perturbation-lower-readback": {
-      "nodeSha256": "0e9cd95804ffcaabf3d3f60301cd24e86c6b0d764e62918c1b3f9d90d4304199",
+      "nodeSha256": "076cf0574a76075eb4b2a83e704704cf2b71f86e70e9ca338e448075e313a2e7",
       "reviewBasis": [
-        "edge_a"
+        "Independent mathematical, original-object, same-witness, exact-node and manuscript scope review in evidence/admissible-cylindrical-family.json; source, direct imports, configuration and all five outputs strictly checked."
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/NativeCylindricalSelectedSplitData.lean",
-          "declaration": "nativeCylindricalSelectedSplitData_at_moving_lower (unperturbed baseline)",
-          "line": 86,
-          "materialHypotheses": "Literal unperturbed split datum and common derived lower J₀",
-          "reading": "Open uniform readback must retain the same whole moving-lower structure under actual allowed perturbations.",
-          "scope": "outstanding action; cited source is an interface or limited precursor"
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.ActualFamily.at_moving_lower",
+          "line": 239,
+          "sourceSha256": "28f621b5619b969729ffb25aa89c81e0cd98333b2bd82798ba97228660f0faa2",
+          "materialHypotheses": "Fix the original edge, stage, trace radius, full-dart compatible reference and upper structures, and the same initially chosen test window W. Construct and retain one ActualFamily F; subsequent parameters, full chord paths and native strips vary in that same F. No regular parameter is selected.",
+          "reading": "All moving-lower parameters, real graph coordinates and original compact points are covered."
         },
         {
-          "path": "blueprint/atomic/history/complete-source-audit-before/milestones.json",
-          "line": 7959,
-          "declaration": "cylindrical-test-curves--perturbation-lower-readback (open blueprint action)",
-          "materialHypotheses": "The exact selected data and prerequisites in this open action remain to be constructed or attached.",
-          "reading": "This is an honest outstanding action, not an accepted source theorem. Other source checks show the precise boundary of the existing precursor/interface.",
-          "scope": "open contract; no proof certificate claimed",
-          "originalPath": "research/agents/blueprint_complete_audit_2026_12_04/base-milestones.json",
-          "role": "Historical obligation context only; no mathematical formalization."
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.ActualFamily.moving_lower_intertwines",
+          "line": 254,
+          "sourceSha256": "28f621b5619b969729ffb25aa89c81e0cd98333b2bd82798ba97228660f0faa2",
+          "materialHypotheses": "Fix the original edge, stage, trace radius, full-dart compatible reference and upper structures, and the same initially chosen test window W. Construct and retain one ActualFamily F; subsequent parameters, full chord paths and native strips vary in that same F. No regular parameter is selected.",
+          "reading": "Exact tangent intertwining for the original moving-lower insertion."
         }
       ]
     },
@@ -34748,151 +34927,66 @@
       ]
     },
     "end-blocks": {
-      "nodeSha256": "d6a418e226a06bd2cfc2fe90073377905ed136a76fdd5da908033bd27d5b7614",
+      "nodeSha256": "6dbc96a8a176a59e03def3400a968ba6aa8eaf6b4964b165b6c7748572832712",
       "reviewBasis": [
-        "edge_b",
-        "evidence/paper-novel-formalization.json",
-        "evidence/native-cylindrical-graph-end-counts.json",
-        "evidence/native-disc-graph-attachments-review.json"
+        "Independent mathematical, original-object, same-witness, exact-node and manuscript scope review in evidence/admissible-cylindrical-family.json; source, direct imports, configuration and all five outputs strictly checked."
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/NativePlanarRigidity.lean",
-          "declaration": "native_strip_constant_projection",
-          "line": 158,
-          "materialHypotheses": "Only rigidity from entire constant lower boundary, smooth projection, open fibre neighborhood and split J/zero projected X there; does not identify diagonal complexes."
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleEndCounts.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissibleEnds.outgoingWeightedCount_eq",
+          "line": 156,
+          "sourceSha256": "5f067d6bd05bace2f20d3305e38b26acf477b8c7fc6e1b947fd19c04276fa988",
+          "materialHypotheses": "Fix the original edge, stage, trace radius, full-dart compatible reference and upper structures, and the same initially chosen test window W. Construct and retain one ActualFamily F; subsequent parameters, full chord paths and native strips vary in that same F. No regular parameter is selected. Finiteness of the original compact isolated carrier; a common ambient labelled evaluation and character.",
+          "reading": "The whole finite original outgoing count equals the geometrically restricted compact-end count; ambient finiteness is transferred."
         },
         {
-          "path": "JainFirst/Pairwise/NativeImageCylinderCoefficients.lean",
-          "declaration": "imageCylinderBrane_evaluate_slice",
-          "line": 82,
-          "materialHypotheses": "Same G,φ,h,H and literal slice; character restriction only, not moduli/index correspondence."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalDiagonalFibreMaps.lean",
-          "declaration": "insertMap_equation_iff",
-          "line": 200,
-          "materialHypotheses": "Literal product forms; ambient and compact-end Hamiltonians identically zero; full vertical J agreement on the specified fibre; a compactified map smooth on the closed strip and an interior source point. The original physical equations are equivalent at that point."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalDiagonalFibreModuli.lean",
-          "declaration": "moduliHomeomorph",
-          "line": 105,
-          "materialHypotheses": "Literal compact-open native strip topologies and same translation parameter; both ambient and end Hamiltonians are zero, their actual J structures agree on vertical fibre tangents, and all original ambient strips are confined to that fibre. Preserves the original nonstationary quotient."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalDiagonalFibreWeights.lean",
-          "declaration": "insertStrip_polygonClass",
-          "line": 169,
-          "materialHypotheses": "Exact inserted native strip; both ambient and end Hamiltonians are zero and their actual J structures agree on vertical fibre tangents. The class identity preserves the original signed square class, both actual chord ends and distinct Bool boundary labels."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalDiagonalFibreWeights.lean",
-          "declaration": "restrictedEvaluation_absolute",
-          "line": 97,
-          "materialHypotheses": "Same common ambient labelled evaluation from the original branes; literal fibre pullback background, proved by absolute homology naturality."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalDiagonalFibreWeights.lean",
-          "declaration": "restrictedEvaluation_disc",
-          "line": 121,
-          "materialHypotheses": "Same common ambient labelled evaluation from original branes; the actual pulled-back end-brane character on every original relative end class."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalActualEndCounts.lean",
-          "declaration": "outgoingWeightedCount_eq",
-          "line": 151,
-          "materialHypotheses": "Constructed original actualSharedData and actualCompactEnds at the outgoing crossing, same compatible references/height, literal boundary supports and common evaluation restriction. Only finiteness of the original compact isolated carrier is supplied; geometric compatibility and ambient finiteness are derived."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalActualEndCounts.lean",
-          "declaration": "incomingWeightedCount_eq",
-          "line": 255,
-          "materialHypotheses": "Each of the two original incoming crossings of the same constructed baseline, with the corresponding actualCompactEnds and same common evaluation restricted to that end. Only compact isolated-carrier finiteness is supplied; no regular-family or independent-normalization assertion."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalGraphEndClasses.lean",
-          "declaration": "outgoingGraphStrip_polygonClass",
-          "line": 161,
-          "materialHypotheses": "Constructed original full-dart strip homeomorphism at the actual crossing, same entire signed square and original boundary labels/open ends."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalGraphEndClasses.lean",
-          "declaration": "incomingGraphStrip_polygonClass",
-          "line": 203,
-          "materialHypotheses": "Same incoming constructed data and proper original stage; literal full-dart insertion, not a supplied class identity."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalGraphEndCounts.lean",
-          "declaration": "incomingFullEndWeightedCount_eq",
-          "line": 269,
-          "materialHypotheses": "Finite entire original end isolated carrier; same common ambient evaluation restricted along the actual inclusion. No independently normalized gauge identity or analytic finiteness is supplied."
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleEndCounts.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissibleEnds.incomingWeightedCount_eq",
+          "line": 260,
+          "sourceSha256": "5f067d6bd05bace2f20d3305e38b26acf477b8c7fc6e1b947fd19c04276fa988",
+          "materialHypotheses": "Fix the original edge, stage, trace radius, full-dart compatible reference and upper structures, and the same initially chosen test window W. Construct and retain one ActualFamily F; subsequent parameters, full chord paths and native strips vary in that same F. No regular parameter is selected. The corresponding original incoming compact carrier is finite.",
+          "reading": "Both actual incoming diagonal carriers retain their original quotient topology and common-evaluation weights."
         }
       ]
     },
     "end-blocks--constant-boundary-interval": {
-      "nodeSha256": "0b4f3a9d75a477e16bee3eeeda328ca6b7b913f14d06c88d008e7abfc2a5bc52",
+      "nodeSha256": "b64681f98d2db7097dfa0c81971e5c779c753fb042b30f12dba4817d6b0579b6",
       "reviewBasis": [
-        "edge_b",
-        "evidence/paper-novel-formalization.json"
+        "Independent mathematical, original-object, same-witness, exact-node and manuscript scope review in evidence/admissible-cylindrical-family.json; source, direct imports, configuration and all five outputs strictly checked."
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/NativePlanarRigidity.lean",
-          "declaration": "native_strip_constant_projection (unmet hb input)",
-          "line": 158,
-          "materialHypotheses": "Consumer requires ∀a, π(u.map(a,chordStart))=c; no actual equal-end sign/monotonicity construction in cited source."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalDiagonalBoundary.lean",
-          "declaration": "lower_graph_normal_derivative",
-          "line": 85,
-          "materialHypotheses": "Projected map C1 on the closed strip, differentiable lower graph, original lower boundary graph identity and closed-strip within-derivative CR identity at the chosen boundary point; derives the exact normal derivative identity."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalDiagonalActual.lean",
-          "declaration": "incoming_same_end_lower_constant",
-          "line": 149,
-          "materialHypotheses": "Actual constructed test window and original native strip; zero Hamiltonian, exterior planar J intertwining and equality of the two actual incoming end coordinates. No side exclusion, monotonicity or constant interval is supplied."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalActualEndGeometry.lean",
-          "declaration": "incoming_lower_constant",
-          "line": 142,
-          "materialHypotheses": "Same constructed actualSharedData, original compatible references and retained height, literal lower compact support and upper remaining support, and equal actual incoming end coordinates. Zero Hamiltonian and planar J compatibility are derived; no regular perturbation is selected."
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleEndGeometry.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissibleEnds.incoming_lower_constant",
+          "line": 72,
+          "sourceSha256": "fd8426e61b1235b2ec9a832d33e1e479af77e3873cd3647f252f9ad5ac2f34fc",
+          "materialHypotheses": "Fix the original edge, stage, trace radius, full-dart compatible reference and upper structures, and the same initially chosen test window W. Construct and retain one ActualFamily F; subsequent parameters, full chord paths and native strips vary in that same F. No regular parameter is selected. The native strip has equal original incoming end coordinates.",
+          "reading": "Whole lower-boundary constancy is stronger than the required interval statement. No regularity or index premise."
         }
       ]
     },
     "end-blocks--constant-projection": {
-      "nodeSha256": "a9a5c773a1a0c2d61fdd03493a573c6692810f67e6b116c5ec51a76fb798fd2f",
+      "nodeSha256": "7be3529026a62dc3c8e415323d2114c347065f97ca0e6f6cec5d2fb9312577d4",
       "reviewBasis": [
-        "edge_b",
-        "evidence/paper-novel-formalization.json"
+        "Independent mathematical, original-object, same-witness, exact-node and manuscript scope review in evidence/admissible-cylindrical-family.json; source, direct imports, configuration and all five outputs strictly checked."
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/NativePlanarRigidity.lean",
-          "declaration": "native_strip_constant_projection (application)",
-          "line": 158,
-          "materialHypotheses": "Same u and full lower-boundary constancy, hJ and hX on one open neighborhood of c; actual attachments remain Open."
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleEndGeometry.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissibleEnds.incoming_constant_projection",
+          "line": 79,
+          "sourceSha256": "fd8426e61b1235b2ec9a832d33e1e479af77e3873cd3647f252f9ad5ac2f34fc",
+          "materialHypotheses": "Fix the original edge, stage, trace radius, full-dart compatible reference and upper structures, and the same initially chosen test window W. Construct and retain one ActualFamily F; subsequent parameters, full chord paths and native strips vary in that same F. No regular parameter is selected. Equal original incoming end coordinates.",
+          "reading": "The entire compactified native strip, including all boundary faces, projects constantly."
         },
         {
-          "path": "JainFirst/Pairwise/NativeCylindricalDiagonalActual.lean",
-          "declaration": "incoming_same_end_constant_projection",
-          "line": 161,
-          "materialHypotheses": "Actual constructed test window; original strip with zero Hamiltonian and exterior planar J intertwining; equal original end coordinates. The entire closed compactified projection is constant."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalActualEndGeometry.lean",
-          "declaration": "incoming_constant_projection",
-          "line": 149,
-          "materialHypotheses": "The same literal original actualSharedData and equal original incoming ends; geometric compatibility is proved by its constructor, not supplied separately."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalActualEndGeometry.lean",
-          "declaration": "outgoing_projection_eq_crossing",
-          "line": 199,
-          "materialHypotheses": "Every original outgoing strip for the same actualSharedData lies in the actual unique outgoing crossing fibre; no equality of endpoint coordinates is required."
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleEndGeometry.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissibleEnds.outgoing_projection_eq_crossing",
+          "line": 126,
+          "sourceSha256": "fd8426e61b1235b2ec9a832d33e1e479af77e3873cd3647f252f9ad5ac2f34fc",
+          "materialHypotheses": "Fix the original edge, stage, trace radius, full-dart compatible reference and upper structures, and the same initially chosen test window W. Construct and retain one ActualFamily F; subsequent parameters, full chord paths and native strips vary in that same F. No regular parameter is selected. An arbitrary original outgoing strip.",
+          "reading": "The constant is the unique actual outgoing crossing at the original normalization; equality of end coordinates is derived."
         }
       ]
     },
@@ -36461,64 +36555,106 @@
       ]
     },
     "cylindrical-window--end-bounds": {
-      "nodeSha256": "beff43659b7abb90ebb2e96aba5e967d7023907befa557e9bf46598e2d5d252c",
+      "nodeSha256": "875fc6df105b10a058143ae4541e462eaefba3c1622095c1b59d7216b8ad450d",
       "reviewBasis": [
-        "edge_b"
+        "Independent mathematical, original-object, same-witness, exact-node and manuscript scope review in evidence/admissible-cylindrical-family.json; source, direct imports, configuration and all five outputs strictly checked."
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/NativeFloerConfinement.lean",
-          "declaration": "native_strip_mem_window.hinput/houtput",
-          "line": 138,
-          "materialHypotheses": "Every time parameter of both full chord paths in common windowR B."
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowGeometry.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.chord_mem_commonWindow",
+          "line": 172,
+          "sourceSha256": "fda160fed50cd7e266a3b6a737a42aea18c87c2fc5d9941f8e3cba85deeda75e",
+          "materialHypotheses": "Original native trace/test window W and literal lower/upper supports; any real interpolation r; complete original HamiltonianChord for a zero-H datum.",
+          "reading": "Proves the full chord constant from its actual ODE, then proves its original lower/upper intersection cannot reach either graph tail because W.H exceeds the trace band. No endpoint confinement premise occurs.",
+          "scope": "actual original cylindrical datum and the same retained admissible family"
         },
         {
-          "path": "JainFirst/Pairwise/NativeContinuationConfinement.lean",
-          "declaration": "native_continuation_mem_window.hinput/houtput",
-          "line": 104,
-          "materialHypotheses": "Same condition for actual continuation input/output maps; attachment stays Open."
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.ActualFamily.hamiltonian_zero",
+          "line": 114,
+          "sourceSha256": "28f621b5619b969729ffb25aa89c81e0cd98333b2bd82798ba97228660f0faa2",
+          "materialHypotheses": "Every parameter of the same ActualFamily constructed around exact actualSharedData with the retained original edge, stage, references and height.",
+          "reading": "Discharges the zero-H hypothesis for every original family chord, including the selected continuation endpoint members.",
+          "scope": "actual original cylindrical datum and the same retained admissible family"
         }
       ]
     },
     "cylindrical-window--boundary-tails": {
-      "nodeSha256": "7a4de773dd6b6e752a8c5f46d741e3bbe65e556c5ea71f0ad1a04d0d0cfc76d3",
+      "nodeSha256": "b680243acf9688cece17f990f9734695aed57ec9a728838eae49aa3981f3c857",
       "reviewBasis": [
-        "edge_b"
+        "Independent mathematical, original-object, same-witness, exact-node and manuscript scope review in evidence/admissible-cylindrical-family.json; source, direct imports, configuration and all five outputs strictly checked."
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/NativeContinuationConfinement.lean",
-          "declaration": "native_continuation_mem_window.hlower/hupper",
-          "line": 106,
-          "materialHypotheses": "All boundary images obey |Imπx|≤B and |Reπx|>R implies Imπx∈one common finite F; horizontally unbounded tails allowed."
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowGeometry.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.lower_track_bounds",
+          "line": 93,
+          "sourceSha256": "fda160fed50cd7e266a3b6a737a42aea18c87c2fc5d9941f8e3cba85deeda75e",
+          "materialHypotheses": "The same W, original lower compact support, a point on the literal graph of movingProfile W r, with r in [0,1].",
+          "reading": "Height is at most W.H. Beyond horizontal radius W.C+2 the graph has one of the two unchanged heights +/-W.H, in one fixed finite set independent of r.",
+          "scope": "actual original cylindrical datum and the same retained admissible family"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowGeometry.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.upper_track_bounds",
+          "line": 103,
+          "sourceSha256": "fda160fed50cd7e266a3b6a737a42aea18c87c2fc5d9941f8e3cba85deeda75e",
+          "materialHypotheses": "The same W and a point on the full actual upper completed cylindrical trace times its original remaining support.",
+          "reading": "The actual trace band bounds height by W.H, and its three literal cylindrical ends give heights 0, 8R Im(rotation), -4R Im(rotation) in the same finite tail set. The polar caps are included through W.band.",
+          "scope": "actual original cylindrical datum and the same retained admissible family"
         }
       ]
     },
     "cylindrical-window--complex-structure": {
-      "nodeSha256": "576d788def5df05f4c3c789c0470d5cfb327b836df0f3bb3059765a4252b85fa",
+      "nodeSha256": "806af7332bc1b5ed157498d1324b5b289ab290602f9fc93ccfa5d92548c6d29d",
       "reviewBasis": [
-        "edge_b"
+        "Independent mathematical, original-object, same-witness, exact-node and manuscript scope review in evidence/admissible-cylindrical-family.json; source, direct imports, configuration and all five outputs strictly checked."
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/NativeContinuationConfinement.lean",
-          "declaration": "native_continuation_mem_window.hJ",
-          "line": 110,
-          "materialHypotheses": "Every z,x outside same window and every tangent v; dπ(Jv)=i*dπ(v). Ordinary analogue NativeFloerConfinement142."
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowFamily.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.ActualFamily.window_exterior_J",
+          "line": 71,
+          "sourceSha256": "d47ea3510616c2811859493689eaf9be54a7615e85fc961100c4c6d12ad7f540",
+          "materialHypotheses": "Every member of the same ActualFamily and a point outside commonWindow W; arbitrary full native tangent vector.",
+          "reading": "The complement of the new rectangle lies in the original frozen exterior; exact family readback and original actualSharedData projection compatibility prove native J intertwining.",
+          "scope": "actual original cylindrical datum and the same retained admissible family"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowContinuation.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.ActualFamily.domainContinuation_exterior_J",
+          "line": 175,
+          "sourceSha256": "2d83251a9db701fb3021bc838ab673e809bd3adab230c0e42b14459738caa2d4",
+          "materialHypotheses": "The same F, any smooth full-domain Hilbert parameter field, a point outside the same commonWindow W and an arbitrary full native tangent vector.",
+          "reading": "The actual constructed continuation J is literally F.data (b z) at transverse time z.2. The same proved exterior identity applies without a new compatibility hypothesis.",
+          "scope": "actual original cylindrical datum and the same retained admissible family"
         }
       ]
     },
     "cylindrical-window--hamiltonian": {
-      "nodeSha256": "1903545595052ccdef4683605120885f5240a937618a112f962139b17131a64c",
+      "nodeSha256": "7eace8e61f723b3f55b70607973076a29846912a5b690fc81c47fd9b6b34df70",
       "reviewBasis": [
-        "edge_b"
+        "Independent mathematical, original-object, same-witness, exact-node and manuscript scope review in evidence/admissible-cylindrical-family.json; source, direct imports, configuration and all five outputs strictly checked."
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/NativeContinuationConfinement.lean",
-          "declaration": "native_continuation_mem_window.hX",
-          "line": 113,
-          "materialHypotheses": "Every z,x outside same window; dπ of Hamiltonian vector field=0. Ordinary analogue NativeFloerConfinement145."
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.ActualFamily.projection_H",
+          "line": 138,
+          "sourceSha256": "28f621b5619b969729ffb25aa89c81e0cd98333b2bd82798ba97228660f0faa2",
+          "materialHypotheses": "Every member of the same ActualFamily; arbitrary time and target point.",
+          "reading": "The original whole Hamiltonian is literally zero, so its native Hamiltonian vector field has zero planar projection everywhere.",
+          "scope": "actual original cylindrical datum and the same retained admissible family"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowContinuation.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissible.ActualFamily.domainContinuation_projection_H",
+          "line": 186,
+          "sourceSha256": "2d83251a9db701fb3021bc838ab673e809bd3adab230c0e42b14459738caa2d4",
+          "materialHypotheses": "The same F and an arbitrary smooth full-domain Hilbert parameter field; any source and target point.",
+          "reading": "The actual continuation retains the complete original zero Hamiltonian. Its Hamiltonian vector field has zero planar projection globally, hence on the required exterior.",
+          "scope": "actual original cylindrical datum and the same retained admissible family"
         }
       ]
     },
@@ -38017,9 +38153,10 @@
       ]
     },
     "mixed-regularity--base-stage": {
-      "nodeSha256": "d3033d98d10eb06d58be5beaa9c459deff8fb52d7b6c2b09f98104e7223e1b34",
+      "nodeSha256": "1040c3cdd0afe258583889a36370698cab7802e748dda6cf034bfc5f6c4f8ae3",
       "reviewBasis": [
-        "stageRegularMember"
+        "stageRegularMember",
+        "orderedPrincipalLevels"
       ],
       "sourceChecks": [
         {
@@ -39243,6 +39380,18 @@
     "JainFirst/Pairwise/NativeSelectedStageZeroEnergyAudit.lean": "749a5f3f24db3bf3d756fd60b90d7d318ec79aeb7da9f2d460bed83a05f495e8",
     "blueprint/evidence/selected-stage-zero-energy.json": "39a782622b91558cab3941a3cad610b1aa442f404fe64e697eb4fd14055c0c53",
     "blueprint/evidence/selected-stage-zero-energy.referee.md": "6a9a9668bb7f38538f7d27a052b00190ecf17d0d354e5f02ac057c29bed9bdcd",
+    "JainFirst/Unconditional/StageGluing/Frames/Interfaces.lean": "8ae4449150f03b18749b6486a08f0f98a7f9cba36e971fb1e8b9cdefe8a7d1a5",
+    "JainFirst/Unconditional/StageGluing/Frames/Assembly.lean": "be9a05f8b3b2478da244052f7167a86784f3134a711da3618279b9e7dec16634",
+    "JainFirst/Unconditional/StageGluing/Frames/AssemblyAudit.lean": "cb0895e1427ed3a7adf0ae7aff98aa9406b6cde23d6bd11b1394d0e9cb8a76ca",
+    "JainFirst/Unconditional/StageGluing/Frames/Retained.lean": "41d60f042da5a93e7bfdaf3b21dd6f63e94407b2b79ed4a95b3836eb22c4ddc9",
+    "JainFirst/Unconditional/StageGluing/Frames/Main.lean": "e0eb47bd2181dc74e650ddf6e619e9ff4c4d49fb615f8a3ae300e610304c8457",
+    "JainFirst/Unconditional/StageGluing/Frames/MainAudit.lean": "f62fcb6e74fabbd8f5eff245007efff1cc74d91ddeaa742df65694b3fb37225e",
+    "JainFirst/Unconditional/StageGluing/Frames/Neck/Main.lean": "222039d02fc2c20d587d2d9a76f44c35ee2397c951254a763db26195c9a21ac8",
+    "JainFirst/Unconditional/StageGluing/Frames/Neck/HeightMain.lean": "b60f860a3c802724530d4bac80a96a9336f83ee83f5c3c2fdd02a6d7c007aa36",
+    "JainFirst/Unconditional/StageGluing/Frames/Neck/BaseMain.lean": "7e7e2433fd2538cb781bd5508b712c581fb232383f56da772b98b6e2c4b7550b",
+    "JainFirst/Unconditional/StageGluing/Frames/Transport/Main.lean": "e3a389b16dc9c7bceedfde1eaefffaaef9191e8ed3eafccfe82dc04a5301554a",
+    "JainFirst/Unconditional/StageGluing/Frames/Sections/Main.lean": "c1c6e0354950e51b7af897b57f5cde6cbb80236eb504ab2fef38d4edc2c2377e",
+    "JainFirst/Unconditional/StageGluing/Frames/Sections/Retained.lean": "693bea279df6c996919b574fe351b317d7562323a4138cb60f2e3b0d2e777172",
     "JainFirst/Pairwise/NativeRestoredTrineBackground.lean": "43aa32b89fab6a792bfa7bff27870915715672e58e37c38d6ebb5508bae7084a",
     "JainFirst/Pairwise/NativeRestoredTrineGeometry.lean": "2c28af59584f5d313461cddd2bd736ff251cdad765b8c7bcfb4995b02e957579",
     "JainFirst/Pairwise/NativeRestoredTrinePhysical.lean": "a012b229d35208bd15ebf5280e99073c988b6901a6fddbf06feb06caec9dafbd",
@@ -39257,18 +39406,33 @@
     "JainFirst/Pairwise/NativeSelectedStageActualWeightedInverseAudit.lean": "e507da113a5b65f5c9582d879fd5f508590909dfbf01584dde4529917a3642b7",
     "blueprint/evidence/selected-stage-actual-weighted-inverse.json": "3d97e6d4bb70ef42325be31c8318f8e1063ed1f17a49269959aaea89c998fdbc",
     "blueprint/evidence/selected-stage-actual-weighted-inverse.referee.md": "02f3aac138895ee292fa7e0f0fa65a02ac8d9d8a3b5e5d6bdf6232f935c6843b",
-    "JainFirst/Unconditional/StageGluing/Frames/Interfaces.lean": "8ae4449150f03b18749b6486a08f0f98a7f9cba36e971fb1e8b9cdefe8a7d1a5",
-    "JainFirst/Unconditional/StageGluing/Frames/Assembly.lean": "be9a05f8b3b2478da244052f7167a86784f3134a711da3618279b9e7dec16634",
-    "JainFirst/Unconditional/StageGluing/Frames/AssemblyAudit.lean": "cb0895e1427ed3a7adf0ae7aff98aa9406b6cde23d6bd11b1394d0e9cb8a76ca",
-    "JainFirst/Unconditional/StageGluing/Frames/Retained.lean": "41d60f042da5a93e7bfdaf3b21dd6f63e94407b2b79ed4a95b3836eb22c4ddc9",
-    "JainFirst/Unconditional/StageGluing/Frames/Main.lean": "e0eb47bd2181dc74e650ddf6e619e9ff4c4d49fb615f8a3ae300e610304c8457",
-    "JainFirst/Unconditional/StageGluing/Frames/MainAudit.lean": "f62fcb6e74fabbd8f5eff245007efff1cc74d91ddeaa742df65694b3fb37225e",
-    "JainFirst/Unconditional/StageGluing/Frames/Neck/Main.lean": "222039d02fc2c20d587d2d9a76f44c35ee2397c951254a763db26195c9a21ac8",
-    "JainFirst/Unconditional/StageGluing/Frames/Neck/HeightMain.lean": "b60f860a3c802724530d4bac80a96a9336f83ee83f5c3c2fdd02a6d7c007aa36",
-    "JainFirst/Unconditional/StageGluing/Frames/Neck/BaseMain.lean": "7e7e2433fd2538cb781bd5508b712c581fb232383f56da772b98b6e2c4b7550b",
-    "JainFirst/Unconditional/StageGluing/Frames/Transport/Main.lean": "e3a389b16dc9c7bceedfde1eaefffaaef9191e8ed3eafccfe82dc04a5301554a",
-    "JainFirst/Unconditional/StageGluing/Frames/Sections/Main.lean": "c1c6e0354950e51b7af897b57f5cde6cbb80236eb504ab2fef38d4edc2c2377e",
-    "JainFirst/Unconditional/StageGluing/Frames/Sections/Retained.lean": "693bea279df6c996919b574fe351b317d7562323a4138cb60f2e3b0d2e777172"
+    "JainFirst/Pairwise/NativeCylindricalAdmissibleFreeRegion.lean": "60a64c9e1dea7dfa2833503b438eef63de3aa6705d8e39e8a61fdebf84dc81b7",
+    "JainFirst/Pairwise/NativeCylindricalAdmissibleRegion.lean": "3579019a7432340501868100090843db67a6d8d2cb74d97620dddae437ae20fc",
+    "JainFirst/Pairwise/NativeCylindricalAdmissibleFamily.lean": "266a912612f19c729d64ead67cab862b7131c8a205eba24e0c56b35bec9362cb",
+    "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean": "28f621b5619b969729ffb25aa89c81e0cd98333b2bd82798ba97228660f0faa2",
+    "JainFirst/Pairwise/NativeCylindricalAdmissibleVisits.lean": "de2e96f8d529215376f4a1c420d2da883c29809d67faf9c1b557dbb44297c116",
+    "JainFirst/Pairwise/NativeCylindricalAdmissibleUniversal.lean": "311c32700c05872132043094a44ea8f186ce31300fd6a7cb5f531f820c235fcd",
+    "JainFirst/Pairwise/NativeCylindricalAdmissibleFamilyAudit.lean": "bbbc66c1e8fd2de6300e6b00de9f292672eb71c6112ad705fd262ce4ea5858fa",
+    "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowGeometry.lean": "fda160fed50cd7e266a3b6a737a42aea18c87c2fc5d9941f8e3cba85deeda75e",
+    "JainFirst/Pairwise/NativeCylindricalAdmissibleWindow.lean": "f58340e759b087623a27c641100661b743b153d3829a547308cb0086968b57d0",
+    "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowFamily.lean": "d47ea3510616c2811859493689eaf9be54a7615e85fc961100c4c6d12ad7f540",
+    "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowContinuation.lean": "2d83251a9db701fb3021bc838ab673e809bd3adab230c0e42b14459738caa2d4",
+    "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowAudit.lean": "f274b97dcbc88398470d5a059a2e8a6971fe4cb0a75fc546658f45aa053375e6",
+    "JainFirst/Pairwise/NativeCylindricalAdmissibleEndGeometry.lean": "fd8426e61b1235b2ec9a832d33e1e479af77e3873cd3647f252f9ad5ac2f34fc",
+    "JainFirst/Pairwise/NativeCylindricalAdmissibleEndCounts.lean": "5f067d6bd05bace2f20d3305e38b26acf477b8c7fc6e1b947fd19c04276fa988",
+    "JainFirst/Pairwise/NativeCylindricalAdmissibleEndAudit.lean": "1bc9efb6da8b5226c91e3dd4096e65b6949a5024dfb46c5b477fc3ccfda15348",
+    "JainFirst/Unconditional/OrderedLevels/Interfaces.lean": "f4ad3b5dab96ae3a9abc6acff1b08a85ab1da37177cf79799e44453b9cbdaf58",
+    "JainFirst/Unconditional/OrderedLevels/Assembly.lean": "c9ab141664d20ccd8cbc42d52f98753cf948f6efab05661a75f78fc319058ab1",
+    "JainFirst/Unconditional/OrderedLevels/Main.lean": "9f8040856c1a904fe2d5daa08704e203f5d41c4806845a8d4cbf23e63465f307",
+    "JainFirst/Unconditional/OrderedLevels/Nondegenerate.lean": "2555d21719f7695d982b671bad2e175c1ee08040c549f045544210e41ca1fde5",
+    "JainFirst/Unconditional/OrderedLevels/NoConcentration.lean": "9eccc5e18a337ffbc34d483507841e19e0e586f5f7c7ed5c7d47fe45f7d58272",
+    "JainFirst/Unconditional/OrderedLevels/Audit.lean": "2cf4351ca09738fba9d0f86c409772f9dc1bb696eda43484260350e154962adc",
+    "JainFirst/Pairwise/NativeGraphSelectedBreakWeights.lean": "edf0ec5a304373102f23c2c7727274e452464fe625f5580d320811ce5e2e9f22",
+    "JainFirst/Floer/NativeStripSelectedProfiles.lean": "0c225e242108d0d4de91b139af6849fc279d83ada8682faa193f296e4da6acf8",
+    "JainFirst/Pairwise/OrdinaryStageBaseEndNondegenerate.lean": "4c714a308e984fd412849dfae868a36371953473e2dcd78fc2811e4854d4d3f4",
+    "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Interfaces.lean": "9cd6795eb6370d3421cf77bb41920c8888911d92670dfbae8a552ae9363d3e93",
+    "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Assembly.lean": "03106e10db5c5bd22a22083938ef35c3770e33d46de61e6ecdb306513f18f6c2",
+    "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Audit.lean": "49e7c347c23eafaa93cd7925a5cdb21b85c4503962baecfdb2d61caba0947f61"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -40078,5 +40242,95 @@
     "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for all modules under JainFirst/Unconditional/StageGluing/Frames; enforced three-axiom guards in MainAudit.lean, AssemblyAudit.lean and each package audit.",
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/stage-uniform-frames-before.json"
+  },
+  "admissibleCylindricalFamily": {
+    "date": "2026-12-05",
+    "baseMain": "e90b519cf22aa6584bd2e9f9a3d5daf25ae1cd26",
+    "actions": [
+      "cylindrical-test-curves--admissible-perturbations",
+      "cylindrical-test-curves--perturbation-end-readback",
+      "cylindrical-test-curves--perturbation-lower-readback",
+      "cylindrical-window",
+      "cylindrical-window--end-bounds",
+      "cylindrical-window--boundary-tails",
+      "cylindrical-window--complex-structure",
+      "cylindrical-window--hamiltonian",
+      "end-blocks--constant-boundary-interval",
+      "end-blocks--constant-projection",
+      "end-blocks",
+      "cylindrical-test-curves--all-strip-regularity"
+    ],
+    "statusChanges": {
+      "cylindrical-test-curves--admissible-perturbations": "open -> proved",
+      "cylindrical-test-curves--perturbation-end-readback": "open -> proved",
+      "cylindrical-test-curves--perturbation-lower-readback": "open -> proved",
+      "cylindrical-window": "open -> proved",
+      "cylindrical-window--end-bounds": "open -> proved",
+      "cylindrical-window--boundary-tails": "open -> proved",
+      "cylindrical-window--complex-structure": "open -> proved",
+      "cylindrical-window--hamiltonian": "open -> proved",
+      "end-blocks--constant-boundary-interval": "open -> proved",
+      "end-blocks--constant-projection": "open -> proved"
+    },
+    "statusUnchanged": {
+      "end-blocks": "open",
+      "cylindrical-test-curves--all-strip-regularity": "open"
+    },
+    "addedActions": [],
+    "retiredActions": [],
+    "arrowsAdded": 0,
+    "arrowsRemoved": 0,
+    "previousRecords": "atomic/history/admissible-cylindrical-family-before.json",
+    "evidence": "evidence/admissible-cylindrical-family.json",
+    "statusCountsBefore": {
+      "proved": 430,
+      "open": 122,
+      "conditional": 4
+    },
+    "statusCountsAfter": {
+      "proved": 440,
+      "open": 112,
+      "conditional": 4
+    },
+    "verification": "All 15 additive Lean modules passed strict exact-source checks. Exhaustive actual-origin audits cover 402 declarations, 175 private declarations and 110 required public heads in 12 implementation modules, allowing only propext, Classical.choice and Quot.sound. Independent final mathematical and scope review passed.",
+    "scope": [
+      "Construct an actual supported compatible Hilbert/Cayley family around the same original full-dart zero-H cylindrical datum on its noncompact planar-times-sphere target. The original full end equations, both time boundaries, entire moving lower family and complete chord paths are retained for every member; parameter zero is the whole baseline.",
+      "Choose the buffered window before its test curves and family. Every actual cross-incoming strip visits the nonempty free region, and has an active regular time-slice-injective patch. Given its native spatial chart, Fredholmness of that chart linearization implies surjectivity of the genuine joint derivative; a regular parameter is not selected.",
+      "The explicit common rectangle W.C+2 by W.H confines every actual ordinary strip and every moving-test-curve continuation formed within the same family. Complete chord bounds, uniform boundary heights, finite tail heights and exterior J/H equations are derived from the actual geometry. Genuine smooth joins retain the entire endpoint coefficient collars.",
+      "For every member of that same family, equal incoming ends force a constant whole lower boundary and constant full compactified planar projection; every outgoing projection equals the unique original crossing. The forbidden incoming native carrier is empty before regularity or index assumptions.",
+      "Literal insertion and projection preserve the full original compact-end finite-energy strips, their original translation quotients and all isolated points, with the original topology. Restricting one common labelled ambient evaluation proves exact finite weighted-count identities; ambient finiteness is derived from compact-end isolated finiteness."
+    ],
+    "remainingBoundaries": [
+      "All-strip Fredholmness and selection of one globally regular cylindrical member, with the required original diagonal-end regularity attachment.",
+      "Identification of isolated quotient points with the required rigid-index carrier, full finite-strip compactification, and off-diagonal index/energy/compactness applications.",
+      "Continuation and homotopy comparison with independently selected regular ordinary-stage data; membership in this one family is not inferred.",
+      "The broad end-blocks action and the unconditional Jain theorem remain open."
+    ]
+  },
+  "orderedPrincipalLevels": {
+    "date": "2026-12-04",
+    "request": "User, 5 Dec 2026: formalize anything else (to formalized state), update blueprint, commit and push.",
+    "actions": [
+      "ordered-levels",
+      "energy-equality",
+      "class-stabilization",
+      "ordinary-low-dimensional-compactification",
+      "strip-compactness--index-one-sequential-compactness",
+      "mixed-regularity--base-stage",
+      "uniform-right-inverse--proper-stage"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "ordered-levels is recorded as Formalized with an exact statement: for every member, weight and index there are a level cost and a bound such that every sequence of strips of a nonempty stage with fixed ends and that retained index has, on one subsequence, finitely many principal levels in full order that exhaust it at unit scale, each with a finite exceptional set off which there is no energy concentration, a limit in the sense of equation-convergence, and the selected profile whose concentration set and filled strip they are. The finiteness of chords, which the proof uses, becomes an input; the index-one sequential compactness, which takes these profiles, gets this action as an input.",
+    "arrowsAdded": 2,
+    "statusCountsBefore": {
+      "proved": 440,
+      "open": 112,
+      "conditional": 4
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/ordered/referee/REPORT.md, tracked copy blueprint/evidence/ordered-levels-referee.md). Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with receipts whose source and artifact hashes match, for the six modules under JainFirst/Unconditional/OrderedLevels; enforced three-axiom guards in Audit.lean, Assembly.lean, Nondegenerate.lean and NoConcentration.lean. The base modules of the general extraction (NativeGraphSelectedBreakWeights, NativeStripSelectedProfiles and their imports) were compiled by lake and have no strict receipt, so they were not checked with warnings as errors; the axiom guards show that no sorry and no axiom beyond propext, Classical.choice and Quot.sound occurs in the dependency closure of the guarded theorems.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/ordered-principal-levels-before.json"
   }
 }
