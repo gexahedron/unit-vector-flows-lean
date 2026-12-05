@@ -12,10 +12,10 @@
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
   "activeNodeCount": 556,
-  "activeEdgeCount": 1190,
+  "activeEdgeCount": 1191,
   "statusCounts": {
-    "proved": 451,
-    "open": 98,
+    "proved": 452,
+    "open": 97,
     "conditional": 7
   },
   "partitionVerdicts": {
@@ -26896,20 +26896,133 @@
       ]
     },
     "uniform-right-inverse--proper-stage": {
-      "nodeSha256": "6d2750c5c9c564cc8f0511832b05589f92ed6fbc02ed824cc5181288951e1fd7",
+      "nodeSha256": "8258cee35fb53631ac8cf6e34e5e0496f2cc52ce72771d8ea5992187f435a681",
       "reviewBasis": [
         "compactness_gluing",
         "stageNonlinearRemainder",
         "stageUniformFrames",
-        "orderedPrincipalLevels"
+        "orderedPrincipalLevels",
+        "stageUniformRightInverse"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/NativeInterface/V2/Gluing.lean",
-          "declaration": "NativeEndGluingAcceptance",
-          "line": 36,
-          "materialHypotheses": "Original Geometry D, labels, full ends, relative class, branes, Sobolev exponent, weight/gap and FullBuilding; includes actual native collar, FullConverges coverage/equivalence and uniform frame norm realization.",
-          "sourceSha256": "d15617822744ce82ebb844f997c410d56e612d4b02d896a969156b150fe91dd0"
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Interfaces.lean",
+          "declaration": "RetainedUniformRightInverse",
+          "line": 118,
+          "materialHypotheses": "Definition: member, StageWeight, AllStripsRegular, stage s ≠ ∅, pair; a bound M; for all large R and every proof that R is past the start of the family, HasRightInverseLE of the retained restored preglue.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Interfaces.lean",
+          "declaration": "HasRightInverseLE",
+          "line": 150,
+          "materialHypotheses": "Definition: a bounded operator Q with spliceDerivative ∘ Q = id and ‖Q‖ ≤ M.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Interfaces.lean",
+          "declaration": "spliceDerivative",
+          "line": 112,
+          "materialHypotheses": "Definition: the spatial linearization of the coefficient section of a restored preglue B, from the weight-δ completion on restoredPlanes B to L⁴; it is the derivative at the centre of the restored equation (spliceDerivative_hasFDerivAt).",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Main.lean",
+          "declaration": "retainedUniformRightInverse",
+          "line": 58,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Main.lean",
+          "declaration": "retainedInverse_and_estimate",
+          "line": 70,
+          "materialHypotheses": "A member, StageWeight, AllStripsRegular, a stage s ≠ ∅ and a matching broken pair.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Assembly.lean",
+          "declaration": "retainedUniformRightInverse_of_readback",
+          "line": 326,
+          "materialHypotheses": "ExteriorModelsExist, ExteriorModelInverses, ExteriorComparison, ZerothReadbackWithResidual and the middle comparison from it.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Assembly.lean",
+          "declaration": "exists_retainedRightInverse_of_patches",
+          "line": 218,
+          "materialHypotheses": "Three model right inverses and three patch comparisons with defects tending to zero.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Assembly.lean",
+          "declaration": "exists_neckChart_invertible",
+          "line": 51,
+          "materialHypotheses": "StageWeight at the middle chord.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Exterior/Main.lean",
+          "declaration": "exteriorModelsExist",
+          "line": 47,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Exterior/Main.lean",
+          "declaration": "exteriorModelInverses",
+          "line": 62,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Comparison/Main.lean",
+          "declaration": "exteriorComparison",
+          "line": 231,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Readback/Main.lean",
+          "declaration": "zerothReadbackWithResidual",
+          "line": 56,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Middle/Main.lean",
+          "declaration": "middleComparison_of_readback",
+          "line": 240,
+          "materialHypotheses": "ZerothReadbackWithResidual.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Frames/Main.lean",
+          "declaration": "retainedFrames",
+          "line": 90,
+          "materialHypotheses": "StageWeight and a matching broken pair.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Main/AllStrips.lean",
+          "declaration": "AllStripsRegular",
+          "line": 38,
+          "materialHypotheses": "Definition: onto retained linearization at every strip of every stage s ≠ ∅.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Frame/ConjugacyCentred.lean",
+          "declaration": "frameConjugacy",
+          "line": 176,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Native/StripAnalysis/StripFixedWeightAsymptoticSplice.lean",
+          "declaration": "exists_uniform_fixedWeight_nativeSplice_rightInverse",
+          "line": 37,
+          "materialHypotheses": "Three model right inverses and a spliced comparison with small defects.",
+          "role": "proof"
         }
       ]
     },
@@ -36782,11 +36895,12 @@
       ]
     },
     "strip-gluing--stage-completed-correction": {
-      "nodeSha256": "854688f99287b86f7a366bd4cfee262323bc67fefc3257c58cd58f67d518e562",
+      "nodeSha256": "e589aff2a43dbb2ba856c47da5683507dac9e298dde19ea78da78552243d95e2",
       "reviewBasis": [
         "ordinary_b",
         "stageNonlinearRemainder",
-        "stageUniformFrames"
+        "stageUniformFrames",
+        "stageUniformRightInverse"
       ],
       "sourceChecks": [
         {
@@ -40298,7 +40412,14 @@
     "JainFirst/Unconditional/ContinuationData/CylindricalMoving.lean": "0bcabd9739f982a35f35eb98d2a7ffadcfbd28cb79b0900f73ea148dcabf3412",
     "JainFirst/Unconditional/ContinuationData/Main.lean": "410031d61f7c6d4286c675db03b89033a6944af253b6bdf435e31c16fd913375",
     "JainFirst/Unconditional/ContinuationData/ConsumerFit.lean": "5d33c088877539c42390530f44ee813f5818eb43dfe010f302f6d5a0f5744a56",
-    "JainFirst/Unconditional/ContinuationData/Audit.lean": "ad0d4f2373014462b3f56357d351987faa570aa6a7c9cefaa1570eb77b3d9b5b"
+    "JainFirst/Unconditional/ContinuationData/Audit.lean": "ad0d4f2373014462b3f56357d351987faa570aa6a7c9cefaa1570eb77b3d9b5b",
+    "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Main.lean": "e5a99a5c78b657d85d77e6dcc59bc2e51c523959f18a3eb65cd83e622aa745a4",
+    "JainFirst/Unconditional/StageGluing/RightInverse/Retained/MainAudit.lean": "ef3757072e6750ce4b4b27fff765ec2380c4ed8c072fd108e5c44a691e9ba5a4",
+    "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Exterior/Main.lean": "a3a839e5b12ea8de57bfaa3eb81f1d589143e294a74b29dcaf1a458b855d51c8",
+    "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Comparison/Main.lean": "2f1171566f3b2c01cbc126c716f40f7a841238881d874ee9cd04bf6c1bd46fb2",
+    "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Readback/Main.lean": "41a12ccaf97a4b4fc7c6cd97e2b45eb134e89f1ff399e71551542bf3c84c01e5",
+    "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Middle/Main.lean": "7ecdc4a2cadc49ee0adb6043bba9890c2147cb7704220ab8d824a311e4756920",
+    "JainFirst/Native/StripAnalysis/StripFixedWeightAsymptoticSplice.lean": "78fc464307893ed1387dbba813df3b2caab249a3f450082e06deafb15b64510e"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -41409,5 +41530,26 @@
       "path": "blueprint/evidence/continuation-data-referee.md",
       "sha256": "1a3105d10cc1f0bc7a8c2509516f0710ef0e942a20bec297603bda6939036e84"
     }
+  },
+  "stageUniformRightInverse": {
+    "date": "2026-12-04",
+    "request": "User, 5 Dec 2026: formalize some action (to formalized state), update blueprint, commit and push.",
+    "actions": [
+      "uniform-right-inverse--proper-stage",
+      "strip-gluing--stage-completed-correction"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "uniform-right-inverse--proper-stage is recorded as Formalized for the stages s ≠ ∅: for a member whose retained sections are regular and every matching broken pair, the derivative at the centre of the restored equation of the retained uniformly framed restored preglue has, for all large neck lengths, a right inverse with a bound fixed before the neck length. Together with the nonlinear estimate on the retained family, the inverse holds on the same retained restored preglue (retainedInverse_and_estimate). The base stage is not covered.",
+    "arrowsAdded": 1,
+    "statusCountsBefore": {
+      "proved": 451,
+      "open": 98,
+      "conditional": 7
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/inverse/referee/REPORT.md, tracked copy blueprint/evidence/stage-gluing-inverse-referee.md). Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for all modules under JainFirst/Unconditional/StageGluing/RightInverse/Retained; enforced three-axiom guards in MainAudit.lean, Audit.lean and each package audit.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/stage-uniform-right-inverse-before.json"
   }
 }
