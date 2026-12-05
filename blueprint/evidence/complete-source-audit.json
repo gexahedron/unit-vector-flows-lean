@@ -11,10 +11,10 @@
   "verificationBoundary": "Source declarations, material hypotheses, inputs/consumers, selected witnesses and proof relevance reviewed. Recorded compiler evidence was not replaced by a fresh whole-project build. Imported compact-window jets retain their aggregate-only verification provenance.",
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
-  "activeNodeCount": 580,
-  "activeEdgeCount": 1286,
+  "activeNodeCount": 582,
+  "activeEdgeCount": 1291,
   "statusCounts": {
-    "proved": 472,
+    "proved": 474,
     "open": 98,
     "conditional": 10
   },
@@ -402,7 +402,9 @@
     "cylindrical-test-curves--member-frozen-neighbourhoods",
     "cylindrical-test-curves--member-chord-protection",
     "end-blocks--triangular-order",
-    "cylindrical-test-curves--image-end-weight-cap"
+    "cylindrical-test-curves--image-end-weight-cap",
+    "cylindrical-test-curves--same-fibre-split",
+    "cylindrical-test-curves--end-frame-transport"
   ],
   "retiredActions": [
     "actual-plane-handle-exterior-topology--exterior-contractibility",
@@ -42501,14 +42503,15 @@
       ]
     },
     "cylindrical-test-curves--end-family-weight-cap": {
-      "nodeSha256": "767b32db4a21f9315578b123cce847c041a141bf21029d222a22ef41e8786564",
+      "nodeSha256": "b2eb4168b49dbf452e25f44da23a4fc3e515aca7ec537cd95eba787b42647f98",
       "reviewBasis": [
         "cylindricalRegularityDecision",
         "cylindricalEndRegularityDecision",
         "cylindricalFalseEndRegularity",
         "cylindricalRetyping",
         "cylindricalImageEndRegularity",
-        "cylindricalEndTupleRegularity"
+        "cylindricalEndTupleRegularity",
+        "cylindricalDiagonalSplit"
       ],
       "sourceChecks": [
         {
@@ -42594,9 +42597,10 @@
       ]
     },
     "cylindrical-test-curves--diagonal-split-transfer": {
-      "nodeSha256": "e5cf7b7d611f7b033cc9eaf348441b540cb3aaf21d772694be191326375cf548",
+      "nodeSha256": "332bff79b1370da24a991c662bf8266811b48cbad0763d6e22f87e6125df28d1",
       "reviewBasis": [
-        "cylindricalRegularityDecision"
+        "cylindricalRegularityDecision",
+        "cylindricalDiagonalSplit"
       ],
       "sourceChecks": [
         {
@@ -43298,6 +43302,71 @@
           "path": "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Sections/Main.lean",
           "declaration": "imageUniformSections",
           "line": 258,
+          "materialHypotheses": "None.",
+          "role": "statement"
+        }
+      ]
+    },
+    "cylindrical-test-curves--same-fibre-split": {
+      "nodeSha256": "3e6209cbdbcf125dafd79a31266b1c576f61cb2a5ca580c7c3551b0fd71f6d0e",
+      "reviewBasis": [
+        "cylindricalDiagonalSplit"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Interfaces.lean",
+          "declaration": "SplitDiagonalTransfer",
+          "line": 179,
+          "materialHypotheses": "Definition: the general one-strip statement.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Interfaces.lean",
+          "declaration": "SameFibreSplit",
+          "line": 210,
+          "materialHypotheses": "Definition: the companion compact section with the two implications.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Planes/SameFibreSplit.lean",
+          "declaration": "splitDiagonalTransfer",
+          "line": 48,
+          "materialHypotheses": "None.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Planes/SameFibreSplit.lean",
+          "declaration": "sameFibreSplit",
+          "line": 40,
+          "materialHypotheses": "None.",
+          "role": "statement"
+        }
+      ]
+    },
+    "cylindrical-test-curves--end-frame-transport": {
+      "nodeSha256": "bbdfde495ce5991ef341bd0eef2f6926aa16a2e6959b223e2dbc0bb15e0961ad",
+      "reviewBasis": [
+        "cylindricalDiagonalSplit"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Interfaces.lean",
+          "declaration": "EndFrameTransport",
+          "line": 268,
+          "materialHypotheses": "Definition: the transport statement.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Transport/Main.lean",
+          "declaration": "endFrameTransport",
+          "line": 138,
+          "materialHypotheses": "None.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Transport/FlowBound.lean",
+          "declaration": "chordFrameNormBound_of_sphereProduct",
+          "line": 114,
           "materialHypotheses": "None.",
           "role": "statement"
         }
@@ -44752,7 +44821,39 @@
     "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Transport/Audit.lean": "e833a9e9ea58a8cb37b2a1d8a24ddac59a240b3a1300a741d6cf7f1ba6339945",
     "JainFirst/Unconditional/CylindricalEndData/Selection/Interfaces.lean": "9ac2dc7417a8e806355758befc9b36e21c4834b123be3c60aed8cf425d989014",
     "JainFirst/Unconditional/CylindricalEndData/Selection/Main.lean": "fd67183ecb290c58a064148ab5cc561eff66d2678bd495e8ac851c8b705973b6",
-    "JainFirst/Unconditional/CylindricalEndData/Selection/Audit.lean": "42c05a04a86218dad2d7a684efc35a70921bbc0eeaa15e16523f2568d4e7c8aa"
+    "JainFirst/Unconditional/CylindricalEndData/Selection/Audit.lean": "42c05a04a86218dad2d7a684efc35a70921bbc0eeaa15e16523f2568d4e7c8aa",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Interfaces.lean": "15fafabb9db3610baa113a2a46c3df9bebc5ba334519add4c28c3726f5ca434b",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Packages.lean": "57c25e31bab8c40b5442b43176c5f66bcb39722b9f040fb84c50e33893b3abf3",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Assembly.lean": "f32d25c55610d2835da953e9ee7c3ff00f61d0e543c6efd22afe6b7637ad8d06",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Compact/Companion.lean": "1cd41429a2ab814853c1a01e063f92883405593df42f6cda20c077bae3e6e702",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Compact/SymbolFrame.lean": "ba080fbfda6ffbf4baddd0e9a59f4ac5b5e955399c2838ce7e36eaaf33576105",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Compact/Symbol.lean": "5b0ab57906e98c98aea2ace51c707978f8bae66c3062ca8c4cb275cc6672c228",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Compact/Audit.lean": "77018ca1d9806fd52f588e5b765c27a445c4495b57d25f048e36ba0f721aee72",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Planes/Conjugation.lean": "d363247eb824c41631a44f76658a37b36fff03589fb93e8cf3b4729c6eab5f86",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Planes/TracePlanes.lean": "ad4fb42e487053dfed631f2ca68f67330678984dd0f4cb83fd020ca2650ad94d",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Planes/Reduction.lean": "5049ad3cb3c582830a0f88a6ec922292142d7004e1b5fcbc96c2378751bdb712",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Planes/Assembly.lean": "05464067b81ae4da5e1f2e00db14b22a6f38160b1d457913bdba86a0783bd953",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Planes/SameFibreSplit.lean": "a7ed78160031b7da8d09a3c1751de16f5fcf7b118db4de272c9e19cfa1423dab",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Planes/Audit.lean": "430ef3045b9f89dd6d1d8006a8014c6ef9b0d464de59e527f3b5364f0ac57db2",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Audit.lean": "ef8179c15f6963939228988f0459f149ab96fd3c6db4ae79735d8002dc5d99a1",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Correspondence/Fibre.lean": "5265c1034771d9bef489c7e69a3d89c4e314ded73b31b4b87212f8336fd9d9f6",
+    "JainFirst/Pairwise/CobordismFixedBoundaryIncomingPlanarAngleCaps.lean": "5ebf7a8f6b3685981b1a234885cfabf161495f1a0e5ca9ec0991c70558a8c76b",
+    "JainFirst/Pairwise/CobordismFixedBoundaryRetainedProductFrame.lean": "c33411562748615d01fb0de95ae0676981331a3caf1610e1efc549b3d3ae7bea",
+    "JainFirst/Pairwise/CobordismFixedBoundarySameFibreSymbol.lean": "cf9b7552ab1bd6fcc66f64a7319f2f29954c478878d34a385f97919ab7dc531c",
+    "JainFirst/Native/StripAnalysis/StripBinaryProductCarrier.lean": "92710da4c68b032985babc30f4d216c1f2b3376f2d86ce4420fe814f30ea025a",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Transport/FlowBound.lean": "7cd3fb669c2903feaeb309386e48baa30567986929ec55aa301458414968f140",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Transport/ModelChange.lean": "89492f62e6b955566c327bb246e2c0733d075e25e2e41f3c9b845d8f67fc861a",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Transport/Coordinates.lean": "20e9f932c84b243eebe180f3f6a3e9bd9bc55db063b9053f0a4806227593b96a",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Transport/Main.lean": "133ca78a50f186085c776240ad18b131cbeadc385ed9d4c6794dbabc1a7f6174",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Transport/Audit.lean": "f0fc1c74ecaee49cd7c2811881f7c6b151d7d5caf1346d42bae4ac500bbd1a57",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Correspondence/EndStrip.lean": "d9dc5ca165e49a2e7f905b3d77eac4ba5ca6af6a77aa25911e900f6cc49986ae",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Main.lean": "4ec8c2444bb32f204d8e8326aaa7d3ff644d64a9c58c5f6b0b59562355872330",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/MainAudit.lean": "f0dd7ddcce00a7ab61667a62d6911e05c38742a298bc8e38163469f611a1e709",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Fredholm/Generic.lean": "6445ef90d5e5c01e0105a2481c25c51e337fa90de83587309dd5aa4b36e39c45",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Fredholm/Seed.lean": "9d4fd626df9bb32bf9725ed5455a181d9ab597ffa3fb11275c1997c964a5f86a",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Fredholm/Audit.lean": "7310edf411b365c90914045b3bdccb9ba1e8f5bb3ba032a48f6c40837ca460c4",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Correspondence/Main.lean": "6fc5024a7eb99528143e38f3d8834ec262df18e6af6fe8a1125b69183ba0e34e",
+    "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Correspondence/Audit.lean": "065f6f230e38461ee5a01806e1defb437073d1ac71c4449489e1a3c38b50e87b"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -46566,5 +46667,29 @@
     "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the three modules under JainFirst/Unconditional/CylindricalEndData/Selection; 20 enforced three-axiom guards in Audit.lean.",
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/cylindrical-end-tuple-before.json"
+  },
+  "cylindricalDiagonalSplit": {
+    "date": "2026-12-05",
+    "request": "User goal, 5 Dec 2026: formalize anything else (to formalized state), update blueprint, commit and push; do not stop until all is formalized.",
+    "actions": [
+      "cylindrical-test-curves--diagonal-split-transfer",
+      "cylindrical-test-curves--end-family-weight-cap"
+    ],
+    "addedActions": [
+      "cylindrical-test-curves--same-fibre-split",
+      "cylindrical-test-curves--end-frame-transport"
+    ],
+    "retiredActions": [],
+    "change": "Two generic statements used by cylindrical-test-curves--diagonal-split-transfer are recorded as their own Formalized actions: cylindrical-test-curves--same-fibre-split (for a strip lying in one fibre with the weighted Fredholm property, regularity of its compact part gives regularity of the strip, below the planar gap, for any zero-Hamiltonian datum that is a product near the fibre) and cylindrical-test-curves--end-frame-transport (regularity of an end strip gives regularity of its compact final-frame image at the same weight). cylindrical-test-curves--diagonal-split-transfer takes both as inputs, stays Open and is re-typed to its compiled member form (retitled \"Transfer end regularity to the diagonal strips of the members\"): the implication is proved over the Cayley seed families and, for the members of the end family, reduced to their joint Fredholm window. The statement of cylindrical-test-curves--end-family-weight-cap now names the planar cap of the three crossings.",
+    "arrowsAdded": 5,
+    "statusCountsBefore": {
+      "proved": 472,
+      "open": 98,
+      "conditional": 10
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/cylenddata/referee6/REPORT.md, tracked copy blueprint/evidence/cylindrical-diagonal-split-referee.md). Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the 28 modules under JainFirst/Unconditional/CylindricalRegularity/Diagonal (6 top-level modules including Main and its audit, Compact: 4, Planes: 6, Transport: 5, Fredholm: 3, Correspondence: 4); enforced three-axiom guards in the seven audit modules.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/cylindrical-diagonal-split-before.json"
   }
 }
