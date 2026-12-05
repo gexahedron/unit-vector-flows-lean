@@ -1576,10 +1576,10 @@
       "needs": [
         "continuation-maps--finite-counts",
         "ordinary-stage-data--chord-finiteness",
-        "cylindrical-test-curves--whole-cylindrical-chords-finite",
         "transverse-test-image--continuation-weight",
         "trace-character",
-        "lower-cylinder-weight"
+        "lower-cylinder-weight",
+        "cylindrical-test-curves--member-chords-finite"
       ]
     },
     {
@@ -3211,6 +3211,15 @@
       ]
     },
     {
+      "id": "cylindrical-test-curves--member-end-gaps",
+      "title": "Realize the seed end gaps for every end member",
+      "group": "Replacing one edge",
+      "needs": [
+        "cylindrical-test-curves--common-spectral-weight",
+        "cylindrical-test-curves--end-perturbations"
+      ]
+    },
+    {
       "id": "cylindrical-test-curves--literal-product-split",
       "title": "Construct the literal-product zero-H datum",
       "group": "Replacing one edge",
@@ -3237,20 +3246,10 @@
       ]
     },
     {
-      "id": "cylindrical-test-curves--actual-ambient-extension",
-      "title": "Extend the baseline to the actual cylindrical ambient",
-      "group": "Replacing one edge",
-      "needs": [
-        "cylindrical-test-curves--literal-product-split",
-        "trace"
-      ]
-    },
-    {
       "id": "cylindrical-test-curves--actual-brane-attachment",
       "title": "Attach the actual cylindrical analytic branes",
       "group": "Replacing one edge",
       "needs": [
-        "cylindrical-test-curves--actual-ambient-extension",
         "trace",
         "lower-cylinder-weight"
       ]
@@ -3267,14 +3266,17 @@
     },
     {
       "id": "cylindrical-test-curves--all-strip-fredholm",
-      "title": "Uniform Fredholm windows for the ordinary strips of the admissible cylindrical family",
+      "title": "Uniform Fredholm windows for the ordinary strips of all cylindrical members",
       "group": "Replacing one edge",
       "needs": [
         "cylindrical-test-curves--actual-brane-attachment",
-        "cylindrical-test-curves--common-spectral-weight",
         "cylindrical-test-curves--admissible-perturbations",
-        "cylindrical-test-curves--perturbation-end-readback",
-        "cylindrical-test-curves--whole-cylindrical-chords-finite"
+        "cylindrical-test-curves--whole-cylindrical-chords-finite",
+        "cylindrical-test-curves--aligned-reference-cylinder",
+        "cylindrical-test-curves--member-frozen-neighbourhoods",
+        "cylindrical-test-curves--member-chord-protection",
+        "cylindrical-window--hamiltonian",
+        "cylindrical-test-curves--label-transversality"
       ]
     },
     {
@@ -3362,11 +3364,28 @@
       "group": "Replacing one edge",
       "needs": [
         "cylindrical-test-curves--end-perturbations",
-        "cylindrical-test-curves--actual-brane-attachment",
         "cylindrical-test-curves--admissible-perturbations",
-        "cylindrical-test-curves--all-strip-fredholm",
         "cylindrical-test-curves--fixed-boundary-structures",
-        "cylindrical-test-curves--end-escape-collar"
+        "cylindrical-test-curves--end-escape-collar",
+        "cylindrical-test-curves--literal-product-split"
+      ]
+    },
+    {
+      "id": "cylindrical-test-curves--member-frozen-neighbourhoods",
+      "title": "Freeze all cylindrical members off one closed set per stage",
+      "group": "Replacing one edge",
+      "needs": [
+        "cylindrical-test-curves--aligned-reference-cylinder"
+      ]
+    },
+    {
+      "id": "cylindrical-test-curves--member-chord-protection",
+      "title": "Keep the common frozen set off the member chords",
+      "group": "Replacing one edge",
+      "needs": [
+        "cylindrical-test-curves--member-frozen-neighbourhoods",
+        "cylindrical-test-curves--end-perturbations",
+        "cylindrical-window--hamiltonian"
       ]
     },
     {
@@ -3376,10 +3395,10 @@
       "needs": [
         "cylindrical-test-curves--end-perturbations",
         "cylindrical-test-curves--aligned-reference-cylinder",
-        "cylindrical-test-curves--common-spectral-weight",
         "cylindrical-test-curves--all-strip-fredholm",
         "continuation-analysis--common-weight",
-        "cylindrical-test-curves--false-end-weight-cap"
+        "cylindrical-test-curves--false-end-weight-cap",
+        "cylindrical-test-curves--member-end-gaps"
       ]
     },
     {
@@ -3418,7 +3437,11 @@
       "needs": [
         "cylindrical-test-curves--admissible-perturbations",
         "cylindrical-test-curves--selection-conjugacy",
-        "cylindrical-test-curves--aligned-reference-cylinder"
+        "cylindrical-test-curves--aligned-reference-cylinder",
+        "cylindrical-test-curves--all-strip-fredholm",
+        "cylindrical-test-curves--member-chords-finite",
+        "cylindrical-test-curves--actual-brane-attachment",
+        "cylindrical-test-curves--label-transversality"
       ]
     },
     {
@@ -3428,7 +3451,12 @@
       "needs": [
         "cylindrical-test-curves--all-strip-fredholm",
         "cylindrical-test-curves--selection-conjugacy",
-        "cylindrical-test-curves--aligned-reference-cylinder"
+        "cylindrical-test-curves--aligned-reference-cylinder",
+        "cylindrical-test-curves--member-chords-finite",
+        "cylindrical-test-curves--actual-brane-attachment",
+        "cylindrical-test-curves--label-transversality",
+        "cylindrical-test-curves--member-frozen-neighbourhoods",
+        "cylindrical-test-curves--member-chord-protection"
       ]
     },
     {
@@ -3448,12 +3476,14 @@
       "group": "Replacing one edge",
       "needs": [
         "continuation-data",
-        "cylindrical-test-curves--all-strip-regularity"
+        "cylindrical-test-curves--all-strip-regularity",
+        "cylindrical-test-curves--perturbation-end-readback",
+        "cylindrical-test-curves--perturbation-lower-readback"
       ]
     },
     {
       "id": "cylindrical-test-curves--whole-cylindrical-chords-finite",
-      "title": "Finite full chord carriers on the actual cylindrical stage",
+      "title": "Finite full chord carriers of the seed cylinder",
       "group": "Replacing one edge",
       "needs": [
         "cylindrical-test-curves--actual-brane-attachment",
@@ -3462,12 +3492,34 @@
       ]
     },
     {
+      "id": "cylindrical-test-curves--member-chords-finite",
+      "title": "Finite chord carriers of every cylindrical member",
+      "group": "Replacing one edge",
+      "needs": [
+        "cylindrical-test-curves--whole-cylindrical-chords-finite",
+        "cylindrical-test-curves--aligned-reference-cylinder",
+        "cylindrical-window--hamiltonian",
+        "cylindrical-test-curves--actual-brane-attachment"
+      ]
+    },
+    {
+      "id": "cylindrical-test-curves--label-transversality",
+      "title": "The cylinder labels meet transversally at every chord point",
+      "group": "Replacing one edge",
+      "needs": [
+        "cylindrical-test-curves--end-nondegeneracy",
+        "cylindrical-test-curves--actual-brane-attachment",
+        "cylindrical-test-curves--full-incidence"
+      ]
+    },
+    {
       "id": "cylindrical-test-curves--perturbation-end-readback",
       "title": "Preserve whole-end paths under actual perturbation",
       "group": "Replacing one edge",
       "needs": [
         "cylindrical-test-curves--admissible-perturbations",
-        "cylindrical-test-curves--whole-end-paths"
+        "cylindrical-test-curves--whole-end-paths",
+        "cylindrical-test-curves--aligned-reference-cylinder"
       ]
     },
     {
@@ -3476,7 +3528,8 @@
       "group": "Replacing one edge",
       "needs": [
         "cylindrical-test-curves--admissible-perturbations",
-        "cylindrical-test-curves--moving-lower-readback"
+        "cylindrical-test-curves--moving-lower-readback",
+        "cylindrical-test-curves--aligned-reference-cylinder"
       ]
     },
     {
@@ -3644,7 +3697,8 @@
         "continuation-homotopies",
         "end-blocks",
         "cross-block-equation",
-        "cylindrical-test-curves--selected-comparison-endpoints"
+        "cylindrical-test-curves--selected-comparison-endpoints",
+        "end-blocks--triangular-order"
       ]
     },
     {
@@ -3947,8 +4001,9 @@
       "title": "Force a constant boundary interval in an equal-end strip",
       "group": "Replacing one edge",
       "needs": [
-        "cylindrical-window",
-        "cylindrical-test-curves"
+        "cylindrical-test-curves",
+        "cylindrical-window--hamiltonian",
+        "cylindrical-window--complex-structure"
       ]
     },
     {
@@ -3958,7 +4013,19 @@
       "needs": [
         "end-blocks--constant-boundary-interval",
         "planar-fibre-rigidity",
-        "cylindrical-test-curves--admissible-perturbations"
+        "cylindrical-test-curves--admissible-perturbations",
+        "cylindrical-window--hamiltonian",
+        "cylindrical-window--complex-structure"
+      ]
+    },
+    {
+      "id": "end-blocks--triangular-order",
+      "title": "No incoming strip in the forbidden direction",
+      "group": "Replacing one edge",
+      "needs": [
+        "cylindrical-window--hamiltonian",
+        "cylindrical-window--complex-structure",
+        "cylindrical-test-curves--unique-crossings"
       ]
     },
     {
@@ -3984,12 +4051,12 @@
       "group": "Replacing one edge",
       "needs": [
         "cylindrical-test-curves--all-strip-fredholm",
-        "cylindrical-test-curves--whole-cylindrical-chords-finite",
         "native-labelled-square",
         "trace-maslov",
         "degree-energy-bound--vertex-maslov-degree",
         "degree-energy-bound--stage-maslov-degree",
-        "degree-energy-bound--compact-stage-class-area"
+        "degree-energy-bound--compact-stage-class-area",
+        "cylindrical-test-curves--member-chords-finite"
       ]
     },
     {
@@ -4150,7 +4217,7 @@
       "group": "Replacing one edge",
       "needs": [
         "cylindrical-continuation-energy--fixed-boundary-collar",
-        "cylindrical-test-curves--whole-cylindrical-chords-finite"
+        "cylindrical-test-curves--member-chords-finite"
       ]
     },
     {
@@ -4759,10 +4826,7 @@
       "group": "Replacing one edge",
       "needs": [
         "cylindrical-test-curves",
-        "cylindrical-test-curves--admissible-perturbations",
-        "projected-floer-equation",
-        "cylindrical-test-curves--perturbation-end-readback",
-        "cylindrical-test-curves--perturbation-lower-readback"
+        "projected-floer-equation"
       ]
     },
     {
@@ -4771,10 +4835,7 @@
       "group": "Replacing one edge",
       "needs": [
         "cylindrical-test-curves",
-        "cylindrical-test-curves--admissible-perturbations",
-        "projected-floer-equation",
-        "cylindrical-test-curves--perturbation-end-readback",
-        "cylindrical-test-curves--perturbation-lower-readback"
+        "projected-floer-equation"
       ]
     },
     {
@@ -4785,20 +4846,18 @@
         "cylindrical-test-curves",
         "cylindrical-test-curves--admissible-perturbations",
         "projected-floer-equation",
-        "cylindrical-test-curves--perturbation-end-readback",
-        "cylindrical-test-curves--perturbation-lower-readback"
+        "cylindrical-test-curves--aligned-reference-cylinder"
       ]
     },
     {
       "id": "cylindrical-window--hamiltonian",
-      "title": "Annihilate the exterior Hamiltonian projection",
+      "title": "Every cylindrical member has zero Hamiltonian",
       "group": "Replacing one edge",
       "needs": [
         "cylindrical-test-curves",
         "cylindrical-test-curves--admissible-perturbations",
         "projected-floer-equation",
-        "cylindrical-test-curves--perturbation-end-readback",
-        "cylindrical-test-curves--perturbation-lower-readback"
+        "cylindrical-test-curves--aligned-reference-cylinder"
       ]
     },
     {
@@ -5062,7 +5121,9 @@
         "continuation-data",
         "continuation-analysis--common-weight",
         "continuation-analysis--end-jets",
-        "cylindrical-test-curves--selected-comparison-endpoints"
+        "cylindrical-test-curves--selected-comparison-endpoints",
+        "cylindrical-test-curves--member-frozen-neighbourhoods",
+        "cylindrical-test-curves--member-chord-protection"
       ]
     },
     {
@@ -5198,13 +5259,13 @@
       "title": "Make the actual rigid cross-block quotient finite",
       "group": "Replacing one edge",
       "needs": [
-        "cylindrical-test-curves--whole-cylindrical-chords-finite",
         "cylindrical-test-curves--all-strip-fredholm",
         "cylindrical-test-curves--all-strip-regularity",
         "cylindrical-window",
         "cross-block-bubbles--relative-chain-energy-index",
         "degree-energy-bound--compact-stage-class-area",
-        "trace-maslov--image-even-integers"
+        "trace-maslov--image-even-integers",
+        "cylindrical-test-curves--member-chords-finite"
       ]
     }
   ]

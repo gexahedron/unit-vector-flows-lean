@@ -7552,15 +7552,15 @@
       "needs": [
         "continuation-maps--finite-counts",
         "ordinary-stage-data--chord-finiteness",
-        "cylindrical-test-curves--whole-cylindrical-chords-finite",
         "transverse-test-image--continuation-weight",
         "trace-character",
-        "lower-cylinder-weight"
+        "lower-cylinder-weight",
+        "cylindrical-test-curves--member-chords-finite"
       ],
       "files": [
         "JainFirst/Pairwise/EdgeReplacement.lean"
       ],
-      "evidence": "This precise attachment remains unmet; interface or uncompiled source text is not proof.",
+      "evidence": "This precise attachment remains unmet; interface or uncompiled source text is not proof. Update, 5 Dec (consult 023): the finite cylindrical chord carriers of its endpoint A*_s are those of the member, cylindrical-test-curves--member-chords-finite (not the seed cylindrical-test-curves--whole-cylindrical-chords-finite).",
       "legacyId": "continuation-maps",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -13585,8 +13585,8 @@
     {
       "id": "cylindrical-window",
       "title": "A common rectangle for the chosen cylindrical family",
-      "statement": "The chosen ordinary strips and moving test-curve continuation strips satisfy one common planar confinement rectangle.",
-      "status": "proved",
+      "statement": "For every parameter p of the retained end family, every stage s and every Hilbert parameter b, every strip of the member F(p, s)(b) over both test graphs and every intermediate moving graph, and every moving-test-curve continuation formed within one family F(p, s), lies in the one common rectangle of radii W.C + 2 and W.H.",
+      "status": "open",
       "needs": [
         "uniform-strip-window",
         "moving-strip-window",
@@ -13601,11 +13601,12 @@
         "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowFamily.lean",
         "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowContinuation.lean"
       ],
-      "evidence": "The single explicit rectangle with radii W.C+2 and W.H confines every original ordinary strip of every member of the retained actual family and every actual moving-test-curve continuation formed within it. A genuine smooth joining exists for any two family parameters, with the entire exact output and input coefficient collars. Full chord bounds, all boundary-track tails and exterior equations are proved. Independently selected comparison data and regular continuation moduli remain separate. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json.",
+      "evidence": "Open (consult 023): the member contract is not proved. After the generalization it is the seed argument (strip_mem_commonWindow and the continuation versions) with the member versions of the exterior equation and of the zero Hamiltonian. Proved over the Cayley seed — scoped evidence, for the seed families F(0, s) around actualSharedData = A(0, s) only, not for the members F(p, s)(b) with p ≠ 0: seed statement: \"The chosen ordinary strips and moving test-curve continuation strips satisfy one common planar confinement rectangle.\" Seed proof: The single explicit rectangle with radii W.C+2 and W.H confines every original ordinary strip of every member of the retained actual family and every actual moving-test-curve continuation formed within it. A genuine smooth joining exists for any two family parameters, with the entire exact output and input coefficient collars. Full chord bounds, all boundary-track tails and exterior equations are proved. Independently selected comparison data and regular continuation moduli remain separate. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json. Recorded from the decision of consult 023 (GPT Astra 6 on the owner's delegation, confirmed by the owner; cylindricalRetyping in evidence/complete-source-audit.json). Decision and audit: blueprint/evidence/cylindrical-retyping-decision.md.",
       "legacyId": "cylindrical-window",
       "group": "Replacing one edge",
       "paper": "s31",
-      "paperLabel": "§3.1"
+      "paperLabel": "§3.1",
+      "assumptions": "The rectangle is chosen from the test window before any end parameter, family parameter, strip or interpolation parameter. Same retained height a, collar U, end family Q, constructed data A(p, s) and admissible families F(p, s) of cylindrical-test-curves--aligned-reference-cylinder for all parameters (p, b); nothing is re-selected, and no height selector is invoked again. Selection order (consults 021–023): height a; collar U; end family Q(p) and families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s; every downstream action uses A*_s = F(p*, s)(b*_s). Independently selected comparison data and regular continuation moduli are separate actions."
     },
     {
       "id": "cylindrical-window--exterior-conditions",
@@ -13875,7 +13876,7 @@
     {
       "id": "cylindrical-test-curves--common-spectral-weight",
       "title": "One positive spectral weight for all selected ends",
-      "statement": "For the already retained aligned-reference family Pᵢ = sphereHeightStripData (ref i) a, choose one δ>0 and gaps on all original compact-end chord carriers such that δ is admissible and each gap is realized by EndSpectralRealization for that same Pᵢ.",
+      "statement": "For the already retained aligned-reference family Pᵢ = sphereHeightStripData (ref i) a — the seed end data Q(0) of the end family, not its members Q(p), p ≠ 0 — choose one δ>0 and gaps on all original compact-end chord carriers such that δ is admissible and each gap is realized by EndSpectralRealization for that same Pᵢ.",
       "status": "proved",
       "needs": [
         "cylindrical-test-curves--end-nondegeneracy",
@@ -13894,16 +13895,41 @@
         "JainFirst/Pairwise/CylindricalGraphFredholmWeight.lean"
       ],
       "assumptions": "Keep the a, ref, Pᵢ, full chord paths, lower/upper branes and hEnd/hFinite from transverse-test-image--common-height-family unchanged. No second height selector or identification of distinct Jᵢ. Retain the resulting single δ and gap family in every downstream weighted application.",
-      "evidence": "The original retained-family compact spectral theorem and its accepted verification remain unchanged. The new exists_joint_count_spectral_weight strengthens the INITIAL selection at the same retained height and reference family: one positive weight, the original compact gap realizations, and actual whole-strip analytic windows for every ordinary outgoing stage and proper incoming stage are chosen before any strip. It intersects finitely many actual native analytic windows with the compact spectral window. It does not accept or change an already retained downstream weight, and it does not yet include moving-boundary comparison/homotopy sections. Strict local checks, exhaustive audit and independent review passed. See evidence/paper-analytic-attachments.json.",
+      "evidence": "The original retained-family compact spectral theorem and its accepted verification remain unchanged. The new exists_joint_count_spectral_weight strengthens the INITIAL selection at the same retained height and reference family: one positive weight, the original compact gap realizations, and actual whole-strip analytic windows for every ordinary outgoing stage and proper incoming stage are chosen before any strip. It intersects finitely many actual native analytic windows with the compact spectral window. It does not accept or change an already retained downstream weight, and it does not yet include moving-boundary comparison/homotopy sections. Strict local checks, exhaustive audit and independent review passed. See evidence/paper-analytic-attachments.json. Scope (consult 023): the realization of the same retained δ₀ and gaps at every member Q(p) is cylindrical-test-curves--member-end-gaps, whose input this seed action is.",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1"
     },
     {
+      "id": "cylindrical-test-curves--member-end-gaps",
+      "title": "Realize the seed end gaps for every end member",
+      "statement": "For every height a, every closed collar U of the end chord starts and every end family Q over U with the member properties of cylindrical-test-curves--end-perturbations (in particular the retained a, U, Q), and for every weight δ₀ and gaps on the seed end chords such that δ₀ is admissible for each gap and each gap is realized by EndSpectralRealization of the seed P(a, i) between the vertex brane and the end brane of i (the conclusion shape of cylindrical-test-curves--common-spectral-weight; in particular its retained δ₀ and gaps): for every parameter p, every end index i and every chord g of the member Q(p) at i, δ₀ is admissible for the seed gap of the chord with the same path, and that gap is realized by EndSpectralRealization of Q(p) at g with the same two branes.",
+      "status": "proved",
+      "needs": [
+        "cylindrical-test-curves--common-spectral-weight",
+        "cylindrical-test-curves--end-perturbations"
+      ],
+      "files": [
+        "JainFirst/Unconditional/CylindricalEndData/Gaps/Interfaces.lean",
+        "JainFirst/Unconditional/CylindricalEndData/Gaps/Main.lean",
+        "JainFirst/Unconditional/CylindricalEndData/Gaps/Audit.lean",
+        "JainFirst/Pairwise/NativeCylindricalRetainedSpectralWeight.lean",
+        "JainFirst/NativeInterface/V2/Strips.lean",
+        "JainFirst/Unconditional/CylindricalEndData/Interfaces.lean",
+        "JainFirst/Unconditional/CylindricalEndData/FirstLemmas.lean"
+      ],
+      "evidence": "memberGapTransfer : MemberGapTransfer (JainFirst/Unconditional/CylindricalEndData/Gaps/Main.lean:118; Interfaces.lean:86), with no hypothesis, via endSpectralRealization_of_hamiltonian_eq (Main.lean:56) and member_tangentEndomorphism_eq_seed (Main.lean:94; EndCollar, the collar conjunct of EndMembers, CylindricalEndData/Interfaces.lean:209–211). Corollaries memberEndGaps (Main.lean:128) and memberEndGaps_uniform (:138) obtain a weight anew and are not the source of the retained weight. Audit.lean: five guards; content at the manuscript structures; non-vacuity. Strict leanq builds with current receipts (agent meg). Referee rtref, rtref_Check.lean (strict check exit 0, ten guards, joint-selector same-witness check).",
+      "legacyId": "cylindrical-test-curves",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "assumptions": "The retained a, U, Q, δ₀ and gaps are obtained once and passed unchanged. Consumers apply this ∀-form to them and never to a re-selected weight (boundary-escape referee). No nondegeneracy, finiteness or regularity is assumed beyond EndCollar and EndMembers; no height selector. Member and seed chords with the same path correspond by chordEquivOfHamiltonian. Every 0 < δ ≤ δ₀ is admissible as well."
+    },
+    {
       "id": "cylindrical-test-curves--literal-product-split",
       "title": "Construct the literal-product zero-H datum",
-      "statement": "The aligned original references and the same common-height selection determine one compatible zero-H strip datum on the literal ℂ × M.",
+      "statement": "The aligned original references and the same common-height selection determine one compatible zero-H strip datum on the literal ℂ × M. The construction is generic: any three zero-Hamiltonian end data with one common lower slice determine such a datum (NativeCylindricalSplit.data); the aligned original references are its seed instance.",
       "status": "proved",
       "needs": [
         "transverse-test-image--aligned-reference-family",
@@ -13915,7 +13941,7 @@
         "JainFirst/Pairwise/NativeCylindricalSplitDataAudit.lean"
       ],
       "assumptions": "Only the accepted literal-product baseline; no full actual cylindrical ambient or analytic-brane attachment.",
-      "evidence": "Accepted nine-file split publication; no ambient extension or projected-equation certificate is a constructor premise.",
+      "evidence": "Accepted nine-file split publication; no ambient extension or projected-equation certificate is a constructor premise. Scope (consult 023): cylindrical-test-curves--aligned-reference-cylinder applies the construction to the final frames of every member Q(p).",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -13943,7 +13969,7 @@
     {
       "id": "cylindrical-test-curves--whole-end-paths",
       "title": "The baseline retains the entire original end paths",
-      "statement": "On the explicit open end plateaux, that same literal-product datum equals all three original end ACS time paths at every compact-factor point.",
+      "statement": "On the explicit open end plateaux, that same literal-product datum equals all three original end ACS time paths at every compact-factor point. The readback holds for the literal-product datum of any three zero-Hamiltonian end data (nativeCylindricalSelectedSplitData_at_end, hypothesis hZero); the original end paths are its seed instance.",
       "status": "proved",
       "needs": [
         "cylindrical-test-curves--literal-product-split"
@@ -13992,7 +14018,7 @@
         "JainFirst/Pairwise/NativeCylindricalSelectedSplitData.lean",
         "JainFirst/Pairwise/NativeCylindricalSplitData.lean"
       ],
-      "assumptions": "The fixed original aligned reference family and identical common height a.",
+      "assumptions": "Any three end data whose time-0 slices are one lower structure (hypothesis hLower of nativeCylindricalSelectedSplitData_at_moving_lower) and the identical common height a; the original aligned reference family is its seed instance.",
       "evidence": "Source-reviewed declarations: JainFirst/Pairwise/NativeCylindricalSelectedSplitData.lean:86 nativeCylindricalSelectedSplitData_at_moving_lower. Exact hypothesis and consumer review: evidence/complete-source-audit.json.",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
@@ -14024,10 +14050,9 @@
     {
       "id": "cylindrical-test-curves--actual-brane-attachment",
       "title": "Attach the actual cylindrical analytic branes",
-      "statement": "Identify the boundary labels of the extended datum with the original cylindrical stage analytic branes.",
+      "statement": "Identify the boundary labels of every cylindrical datum A(p, s) (built from the common height flow and the trace; no end path enters) with the original cylindrical stage analytic branes.",
       "status": "proved",
       "needs": [
-        "cylindrical-test-curves--actual-ambient-extension",
         "trace",
         "lower-cylinder-weight"
       ],
@@ -14045,7 +14070,7 @@
         "JainFirst/Pairwise/CylindricalGraphBraneAttachmentRemaining.lean",
         "JainFirst/Pairwise/CylindricalGraphBraneAttachmentUpper.lean"
       ],
-      "evidence": "The actual lower compact embedding is the original vertex parametrization followed by the original Hamiltonian time-one flow and selected-edge coordinates. Its full real graph and the upper completed trace times the unchanged remaining stage are genuine smooth proper Lagrangian embeddings. Their supports are exactly the original fixed-boundary labels; lowerBrane/upperBrane retain these embeddings and native determinant tangent sections. Closed compact-factor ranges and nonemptiness discharge the precise brane premises of CrossBlock.NodeSummary; compact BraneData.Valid is not asserted for noncompact branes. The empty remaining-factor case is included. Strip transversality, physical energy/index, confinement and independent-data continuation remain separate actions. All five implementation/audit sources passed strict local Lean checks and independent mathematical review. See evidence/paper-geometric-attachments.json.",
+      "evidence": "The actual lower compact embedding is the original vertex parametrization followed by the original Hamiltonian time-one flow and selected-edge coordinates. Its full real graph and the upper completed trace times the unchanged remaining stage are genuine smooth proper Lagrangian embeddings. Their supports are exactly the original fixed-boundary labels; lowerBrane/upperBrane retain these embeddings and native determinant tangent sections. Closed compact-factor ranges and nonemptiness discharge the precise brane premises of CrossBlock.NodeSummary; compact BraneData.Valid is not asserted for noncompact branes. The empty remaining-factor case is included. Strip transversality, physical energy/index, confinement and independent-data continuation remain separate actions. All five implementation/audit sources passed strict local Lean checks and independent mathematical review. See evidence/paper-geometric-attachments.json. Update, 5 Dec (consult 023): the labels are built from the height flow and the trace alone, with no end path — lowerBrane from the chord flow of an arbitrary height datum (CylindricalGraphBraneAttachment.lean:60, :67), upperBrane from the completed trace and the remaining stage (:101, :118) — so they are the labels of every cylindrical datum A(p, s). The input actual-ambient-extension is pruned: the proof does not use the realization of the datum on the ambient. The corollaries typed to actualSharedData (:189, :207, :228) are content of cylindrical-test-curves--whole-cylindrical-chords-finite.",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -14054,7 +14079,7 @@
     {
       "id": "cylindrical-test-curves--admissible-perturbations",
       "title": "Construct the admissible perturbation family",
-      "statement": "Construct a permitted admissible perturbation family on the actual cylindrical datum.",
+      "statement": "Construct a permitted admissible perturbation family around a base strip datum on the actual cylindrical target over the buffered window; the construction (exists_family) applies around any base datum, and the family around actualSharedData is its seed instance.",
       "status": "proved",
       "needs": [
         "cylindrical-test-curves--actual-brane-attachment",
@@ -14066,7 +14091,7 @@
         "JainFirst/Pairwise/NativeCylindricalAdmissibleFamily.lean",
         "JainFirst/Pairwise/NativeCylindricalAdmissibleVisits.lean"
       ],
-      "evidence": "An actual supported compatible Hilbert/Cayley family is constructed around the exact original full-dart cylindrical datum on the noncompact target. The nonempty full free region has compact closure; its cutoff is active throughout. The original Hamiltonian, complete time boundaries, original end neighborhoods and whole moving lower structure are retained. Parameter zero is the whole baseline. Choosing the initial buffered window before its graphs and this family also supplies genuine regular cross-block visits. Regular-parameter selection is separate. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json.",
+      "evidence": "An actual supported compatible Hilbert/Cayley family is constructed around the exact original full-dart cylindrical datum on the noncompact target. The nonempty full free region has compact closure; its cutoff is active throughout. The original Hamiltonian, complete time boundaries, original end neighborhoods and whole moving lower structure are retained. Parameter zero is the whole baseline. Choosing the initial buffered window before its graphs and this family also supplies genuine regular cross-block visits. Regular-parameter selection is separate. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json. Scope (consult 023): cylindrical-test-curves--aligned-reference-cylinder applies the construction around every A(p, s).",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -14074,15 +14099,18 @@
     },
     {
       "id": "cylindrical-test-curves--all-strip-fredholm",
-      "title": "Uniform Fredholm windows for the ordinary strips of the admissible cylindrical family",
-      "statement": "For the selected height a (with its compact endpoint nondegeneracy and finite compact chord carriers), every stage s and every admissible cylindrical family F of cylindrical-test-curves--admissible-perturbations around the retained actualSharedData at (s, a), there is one analytic window (r, η), 0 < η ≤ r, chosen after F and before the Hilbert parameter b and the strip, such that every strip of every member F(b) in the complete outgoing carrier — and, at the proper stages (edge ∉ s), in the complete incoming carrier — has its native frame, tube and zero-weight reference section with Fredholm derivative and, at every weight 0 ≤ δ < η, a native weighted section with the same symbol, a Fredholm derivative of the reference index and, for nonstationary strips, the physical translation slice. For families fixed at all stages there is a cap β > 0 such that every δ ∈ (0, β) lies in all these windows.",
-      "status": "proved",
+      "title": "Uniform Fredholm windows for the ordinary strips of all cylindrical members",
+      "statement": "For the retained height a, the retained end family Q and the retained admissible families F(p, s) of cylindrical-test-curves--aligned-reference-cylinder: for every stage s and each required profile — the outgoing profile at every stage, the incoming profile at the proper stages (edge ∉ s) — there is one analytic window (r, η), 0 < η ≤ r, chosen after the families and before the parameters (p, b) and the strip, such that for every p and every b every strip of F(p, s)(b) in the complete chord carrier of that profile has its native frame, tube and zero-weight reference section with Fredholm derivative and, at every weight 0 ≤ δ < η, a native weighted section with the same symbol, a Fredholm derivative of the reference index and, for nonstationary strips, the physical translation slice.",
+      "status": "open",
       "needs": [
         "cylindrical-test-curves--actual-brane-attachment",
-        "cylindrical-test-curves--common-spectral-weight",
         "cylindrical-test-curves--admissible-perturbations",
-        "cylindrical-test-curves--perturbation-end-readback",
-        "cylindrical-test-curves--whole-cylindrical-chords-finite"
+        "cylindrical-test-curves--whole-cylindrical-chords-finite",
+        "cylindrical-test-curves--aligned-reference-cylinder",
+        "cylindrical-test-curves--member-frozen-neighbourhoods",
+        "cylindrical-test-curves--member-chord-protection",
+        "cylindrical-window--hamiltonian",
+        "cylindrical-test-curves--label-transversality"
       ],
       "files": [
         "JainFirst/Pairwise/MixedStageCobordismRelativeUniformSections.lean",
@@ -14104,12 +14132,12 @@
         "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean",
         "JainFirst/Pairwise/NativeCylindricalGraphSelectedHeight.lean"
       ],
-      "evidence": "Supporting construction now derives the actual lower/upper tangent complements at all three literal trace crossings from the retained compact endpoint transversality, including the original trace atlas at poles. Every strip in the full ordinary incoming and outgoing carriers of the retained actualSharedData receives a genuine native nonlinear section, same-tube reference Fredholm derivative and small-weight family, with analytic windows chosen before the strip. A joint first selector can choose one weight for all those ordinary count windows and the unchanged compact spectral realizations. This does not transport an arbitrary previously retained compact-only weight or instantiate a general admissible perturbation family. The paper comparison/homotopy problems have moving boundaries and an s-dependent straightened equation; their actual section/linearization conjugation and joint original-weight coverage remain unconstructed. This full action therefore remains Open. See evidence/paper-analytic-attachments.json. Update, 5 Dec: familyOrdinarySections and familyCountCap (JainFirst/Unconditional/CylindricalFredholm/Main.lean) prove the statement with no hypothesis beyond the retained height data. The analytic input is exists_cobordismFixedBoundary_family_uniform_actualWeightedFredholm applied to F.data with frozen set the closure of the free region; the zero-weight reference and the index and slice certificates are restored in exists_mixedStageCobordismRelativeFamilyUniformStripFamilies (FamilyStripFamilies.lean). Chord cover and protection: Family.chordEquiv, ActualFamily.outgoing/incoming_chord_protected; carrier finiteness: selectedHeight_outgoing/incoming_finite. At parameter zero a family window gives the baseline ordinaryCountWindow (familyCountWindow_zero); on the retained height and actual families the windows exist (exists_retained_family_windows). familyJointCountSpectralWeight shows compatibility of the cap with the compact spectral realizations; it is not the retained weight. Strict local builds with receipts, an enforced three-axiom audit and an independent statement referee with its own compiled check: blueprint/evidence/cylindrical-family-fredholm-referee.md.",
+      "evidence": "Open (consult 023): the member contract is not proved. Route (audit): rerun FamilySections.lean (familyOrdinarySections) with parameter type HilbertParameters × HilbertParameters, base A(0, s) and frozen set K(s); about 350 Lean lines. Proved over the Cayley seed — scoped evidence, for the seed families F(0, s) around actualSharedData = A(0, s) only, not for the members F(p, s)(b) with p ≠ 0: seed statement: \"For the selected height a (with its compact endpoint nondegeneracy and finite compact chord carriers), every stage s and every admissible cylindrical family F of cylindrical-test-curves--admissible-perturbations around the retained actualSharedData at (s, a), there is one analytic window (r, η), 0 < η ≤ r, chosen after F and before the Hilbert parameter b and the strip, such that every strip of every member F(b) in the complete outgoing carrier — and, at the proper stages (edge ∉ s), in the complete incoming carrier — has its native frame, tube and zero-weight reference section with Fredholm derivative and, at every weight 0 ≤ δ < η, a native weighted section with the same symbol, a Fredholm derivative of the reference index and, for nonstationary strips, the physical translation slice. For families fixed at all stages there is a cap β > 0 such that every δ ∈ (0, β) lies in all these windows.\" Seed proof: Supporting construction now derives the actual lower/upper tangent complements at all three literal trace crossings from the retained compact endpoint transversality, including the original trace atlas at poles. Every strip in the full ordinary incoming and outgoing carriers of the retained actualSharedData receives a genuine native nonlinear section, same-tube reference Fredholm derivative and small-weight family, with analytic windows chosen before the strip. A joint first selector can choose one weight for all those ordinary count windows and the unchanged compact spectral realizations. This does not transport an arbitrary previously retained compact-only weight or instantiate a general admissible perturbation family. The paper comparison/homotopy problems have moving boundaries and an s-dependent straightened equation; their actual section/linearization conjugation and joint original-weight coverage remain unconstructed. This full action therefore remains Open. See evidence/paper-analytic-attachments.json. Update, 5 Dec: familyOrdinarySections and familyCountCap (JainFirst/Unconditional/CylindricalFredholm/Main.lean) prove the statement with no hypothesis beyond the retained height data. The analytic input is exists_cobordismFixedBoundary_family_uniform_actualWeightedFredholm applied to F.data with frozen set the closure of the free region; the zero-weight reference and the index and slice certificates are restored in exists_mixedStageCobordismRelativeFamilyUniformStripFamilies (FamilyStripFamilies.lean). Chord cover and protection: Family.chordEquiv, ActualFamily.outgoing/incoming_chord_protected; carrier finiteness: selectedHeight_outgoing/incoming_finite. At parameter zero a family window gives the baseline ordinaryCountWindow (familyCountWindow_zero); on the retained height and actual families the windows exist (exists_retained_family_windows). familyJointCountSpectralWeight shows compatibility of the cap with the compact spectral realizations; it is not the retained weight. Strict local builds with receipts, an enforced three-axiom audit and an independent statement referee with its own compiled check: blueprint/evidence/cylindrical-family-fredholm-referee.md. Recorded from the decision of consult 023 (GPT Astra 6 on the owner's delegation, confirmed by the owner; cylindricalRetyping in evidence/complete-source-audit.json). Decision and audit: blueprint/evidence/cylindrical-retyping-decision.md.",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1",
-      "assumptions": "The families F(s) are fixed for all stages before any weight; the window depends only on F, s and the profile, for every test window W (in particular bufferedWindow W). The strips are the ordinary strips of the members F(b): fixed lower boundary on the test-curve graph times P′, fixed upper boundary V, zero Hamiltonian, full carriers including cross-incoming and end-fibre strips; they are the strips used by cylindrical-test-curves--all-strip-regularity, the three cross-block actions and the autonomous cylindrical end pieces of continuation-analysis--endpoint-compactness, which use one selection fixed from this window. This action does not select the weight: the single retained weight of the cylindrical datum is chosen once, after the families, below the minimum of this cap, the compact spectral cap of cylindrical-test-curves--common-spectral-weight and the cap of continuation-analysis--common-weight. Not part of this action: the Fredholm property of the moving-boundary strips of the cylindrical comparison families of continuation-data (item 3), which is continuation-analysis--fredholm, and of the homotopy strips of continuation-analysis--parameter-data, which is continuation-analysis--parameter-fredholm. Those comparison families are built over the baseline actualSharedData = F(0); joining the selected member is cylindrical-test-curves--selected-comparison-endpoints."
+      "assumptions": "Joint statement over (p, b) (consult 023): the arbitrary-parameter uniform engine exists_cobordismFixedBoundary_family_uniform_actualWeightedFredholm is applied to the family (p, b) ↦ F(p, s)(b) with baseline A(0, s), the one closed frozen set K(s) of cylindrical-test-curves--member-frozen-neighbourhoods, which avoids the chord points by cylindrical-test-curves--member-chord-protection, the finite chord carriers of the baseline A(0, s) (cylindrical-test-curves--whole-cylindrical-chords-finite; every member has the same chord paths, chordEquivOfHamiltonian) and the label transversality (cylindrical-test-curves--label-transversality); no end spectral gap enters the windows; the theorem for the seed families over A(0, s) does not give uniformity in p. The families are fixed for all p and s before any weight; the window depends only on the families, s and the profile. This action selects no weight and states no cap: the combined positive cap below these windows for all stages, profiles and (p, b) is cylindrical-test-curves--end-family-weight-cap, not inferred from caps chosen separately for each p. The strips are the ordinary strips of the members: fixed lower boundary on the test-curve graph times P′, fixed upper boundary V, zero Hamiltonian (cylindrical-window--hamiltonian), full carriers including cross-incoming and end-fibre strips; they are the strips of cylindrical-test-curves--all-strip-regularity, the cross-block actions and the autonomous cylindrical end pieces of continuation-analysis--endpoint-compactness. Not part of this action: the moving-boundary comparison strips of continuation-data item (3) (continuation-analysis--fredholm) and the homotopy strips of continuation-analysis--parameter-data (continuation-analysis--parameter-fredholm); joining the selected member A*_s = F(p*, s)(b*_s) is cylindrical-test-curves--selected-comparison-endpoints. Same retained height a, collar U, end family Q, constructed data A(p, s) and admissible families F(p, s) of cylindrical-test-curves--aligned-reference-cylinder for all parameters (p, b); nothing is re-selected, and no height selector is invoked again. Selection order (consults 021–023): height a; collar U; end family Q(p) and families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s; every downstream action uses A*_s = F(p*, s)(b*_s)."
     },
     {
       "id": "cylindrical-test-curves--all-strip-regularity",
@@ -14325,27 +14353,71 @@
     {
       "id": "cylindrical-test-curves--aligned-reference-cylinder",
       "title": "Build the cylinder over the perturbed end paths",
-      "statement": "For every member Q(p) of the end family (compatible end paths with the common lower slice at time 0 and the prescribed upper slices at time 1), construct the cylindrical datum — end height and final-frame data, the one common transported lower structure, the compact ends, the shared split datum, the moved lower data — and the admissible families F(p, s), with the properties Formalized over the Cayley references: actual brane attachment, whole-end and lower readback, finite chord carriers, the free region with its cross-incoming visits, the end counts, the uniform Fredholm windows with frozen neighbourhoods common to all parameters (p, b), transverse intersection of the literal lower and upper Lagrangian embeddings at every baseline chord, and the physical-section atlas of every strip of every member F(p, s)(b) in one window common to all parameters (p, b).",
+      "statement": "For the retained height a, the retained collar U and the retained end family Q over U with EndMembers, for every parameter p and every stage s: construct the cylindrical datum A(p, s) on the edge-first cylindrical target from the literal final-frame data chordFinalFrameData (Q.data p (endIndex edge s k)), k = 0, 1, 2, in selected-edge coordinates, with the one lower structure L(a) — the time-0 slice of these final frames, independent of p and of the end index — and the prescribed upper slices, such that A(0, s) is the seed cylinder actualSharedData; and retain one admissible family F(p, s) around A(p, s) over the buffered window.",
       "status": "open",
       "needs": [
         "cylindrical-test-curves--end-perturbations",
-        "cylindrical-test-curves--actual-brane-attachment",
         "cylindrical-test-curves--admissible-perturbations",
-        "cylindrical-test-curves--all-strip-fredholm",
         "cylindrical-test-curves--fixed-boundary-structures",
-        "cylindrical-test-curves--end-escape-collar"
+        "cylindrical-test-curves--end-escape-collar",
+        "cylindrical-test-curves--literal-product-split"
       ],
       "files": [
         "JainFirst/Pairwise/NativeCylindricalOriginalEndSplitData.lean",
         "JainFirst/Pairwise/NativeCylindricalAdmissibleFamily.lean",
-        "JainFirst/Pairwise/CobordismFixedBoundaryFamilyUniformWeightFredholm.lean"
+        "JainFirst/Unconditional/CylindricalEndData/Interfaces.lean",
+        "JainFirst/Unconditional/CylindricalEndData/FirstLemmas.lean"
       ],
-      "evidence": "Not constructed. The existing sources are typed to the fixed Cayley references: originalReference, originalHeightData, originalFinalData, originalLower, actualCompactEnds, actualSharedData, originalMovedLower and ActualFamily must take arbitrary aligned end paths, and the graph and end-count attachments, the Fredholm and regularity interfaces and the continuation endpoints must follow (the decision counts 50 modules, about 11,900 lines, that mention them; not all need rewriting). Reusable as they are: the generic compactData, NativeCylindricalEdgeFirst.data, NativeCylindricalAdmissible.Family and exists_family, and exists_cobordismFixedBoundary_family_uniform_actualWeightedFredholm, which accepts an arbitrary parameter type. Decision and survey: blueprint/evidence/cylindrical-regularity-decision.md. Update, 5 Dec (consult 022): the constructor is to build F(p, s) from the literal final-frame data of Q(p) at the three end indices of the stage; its lower slice is the height-flow pushforward of J₀, independent of p and of the end index (finalFrame_freezeSmooth_zero_eq and EndMembers.finalFrame_freeze_zero, JainFirst/Unconditional/CylindricalEndData), and its upper boundary is prescribed; at p = 0 the final-frame data are the retained ones (EndMembers.finalFrame_zero). The decision asks that the counts, finiteness and Fredholm conclusions listed in this statement become separate actions re-typed to the constructed families, each with its own status; that needs an audit of which sources are already independent of the references, and until it is done they stay recorded here so that the obligation does not disappear. Update, 5 Dec (audit and consult 023): only two proof steps of the cylinder sources use the explicit Cayley path (NativeCylindricalOriginalEndSplitData.lean, the lower slice at time 0 and the upper slice at time 1), and both facts hold for every member of the end family (EndMembers). Decided Lean approach: generalized declarations under distinct names over one bundle of aligned end references, with the existing seed declarations preserved so that all current call sites compile unchanged; the member constructor from the literal final frames of Q(p) under JainFirst/Unconditional/CylindricalEndData; one lower structure independent of p and of the end index; the baseline at p = 0 equal to the seed cylinder; no new height selection. Decided recording: this action becomes strictly the constructor, and the readback, window, end-geometry and Fredholm actions that are statements about the Cayley seed are restated for the families over the end family and reopened, with member chord finiteness, member end gaps and common frozen neighbourhoods as separate actions; that restatement needs its own statement referee and is not applied yet. Decision, request and audit: blueprint/evidence/cylindrical-retyping-decision.md.",
+      "evidence": "Not constructed. The existing sources are typed to the fixed Cayley references: originalReference, originalHeightData, originalFinalData, originalLower, actualCompactEnds, actualSharedData, originalMovedLower and ActualFamily must take arbitrary aligned end paths, and the graph and end-count attachments, the Fredholm and regularity interfaces and the continuation endpoints must follow (the decision counts 50 modules, about 11,900 lines, that mention them; not all need rewriting). Reusable as they are: the generic compactData, NativeCylindricalEdgeFirst.data, NativeCylindricalAdmissible.Family and exists_family, and exists_cobordismFixedBoundary_family_uniform_actualWeightedFredholm, which accepts an arbitrary parameter type. Decision and survey: blueprint/evidence/cylindrical-regularity-decision.md. Update, 5 Dec (consult 022): the constructor is to build F(p, s) from the literal final-frame data of Q(p) at the three end indices of the stage; its lower slice is the height-flow pushforward of J₀, independent of p and of the end index (finalFrame_freezeSmooth_zero_eq and EndMembers.finalFrame_freeze_zero, JainFirst/Unconditional/CylindricalEndData), and its upper boundary is prescribed; at p = 0 the final-frame data are the retained ones (EndMembers.finalFrame_zero). The decision asks that the counts, finiteness and Fredholm conclusions listed in this statement become separate actions re-typed to the constructed families, each with its own status; that needs an audit of which sources are already independent of the references, and until it is done they stay recorded here so that the obligation does not disappear. Update, 5 Dec (audit and consult 023): only two proof steps of the cylinder sources use the explicit Cayley path (NativeCylindricalOriginalEndSplitData.lean, the lower slice at time 0 and the upper slice at time 1), and both facts hold for every member of the end family (EndMembers). Decided Lean approach: generalized declarations under distinct names over one bundle of aligned end references, with the existing seed declarations preserved so that all current call sites compile unchanged; the member constructor from the literal final frames of Q(p) under JainFirst/Unconditional/CylindricalEndData; one lower structure independent of p and of the end index; the baseline at p = 0 equal to the seed cylinder; no new height selection. Decided recording: this action becomes strictly the constructor, and the readback, window, end-geometry and Fredholm actions that are statements about the Cayley seed are restated for the families over the end family and reopened, with member chord finiteness, member end gaps and common frozen neighbourhoods as separate actions; that restatement needs its own statement referee and is not applied yet. Decision, request and audit: blueprint/evidence/cylindrical-retyping-decision.md. Update, 5 Dec (consult 023 applied): restated strictly as the constructor; its Fredholm input and its bundled conclusions (brane attachment, readbacks, finite carriers, free region and visits, end counts, Fredholm windows with frozen neighbourhoods, transversality, physical-section atlas) are removed and carried by the separate actions named in the assumptions. Lean route: generalized declarations over one bundle AlignedEndReferences with the seed declarations preserved; the member constructor .ofEndFamily Q hQ p under JainFirst/Unconditional/CylindricalEndData; the seed is actualSharedData (NativeCylindricalOriginalEndSplitData.lean:293); finalFrame_freezeSmooth_zero_eq (CylindricalEndData/FirstLemmas.lean:120); exists_family (NativeCylindricalAdmissibleFamily.lean:108). Not constructed yet (about 100 Lean lines after the generalization, audit).",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1",
-      "assumptions": "Finite graph and incidence data, 0 < R < 1/8, the fixed edge, the reference structure and the upper boundary structures, the buffered test window, the one retained common height a with its endpoint nondegeneracy and finite chord carriers, and the actual end branes. Selection order (consult 021): height a; end family Q(p) and cylindrical families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s for each stage. Every downstream action uses the same Q(p*), families, weight and A*_s = F(p*, s)(b*_s). Equal Hamiltonians and equal lower slices keep one common transported lower structure. The Formalized cylindrical actions remain statements about the Cayley references; this action carries them to the members Q(p). Old formalizations are preserved."
+      "assumptions": "Strictly a construction (consult 023): no count, finiteness, readback, frozen-set, chord-protection, Fredholm, transversality, atlas or regularity conclusion is part of this action; each is a separate action over the same A(p, s) and F(p, s) (cylindrical-test-curves--perturbation-end-readback, cylindrical-test-curves--perturbation-lower-readback, cylindrical-test-curves--member-chords-finite, cylindrical-test-curves--member-frozen-neighbourhoods, cylindrical-test-curves--member-chord-protection, cylindrical-test-curves--label-transversality, cylindrical-test-curves--all-strip-fredholm, the cylindrical-window and end-blocks actions, cylindrical-test-curves--cross-regularity, cylindrical-test-curves--stationary-regularity). The Hamiltonian of A(p, s) is that of the final frames; its vanishing for every member is cylindrical-window--hamiltonian. Requirements of the decision: the compact ends are literally the final frames of Q.data p (endIndex edge s k), transported through the existing coordinate diffeomorphism; if the generalized construction keeps sphereHeightStripData, its equality with Q.data p i at the retained height is proved before the final frame is used; one lower structure independent of both p and the end index (finalFrame_freezeSmooth_zero_eq) with the manuscript boundary structures; one family F(p, s) retained around each constructed baseline. Same retained height a, collar U, end family Q, constructed data A(p, s) and admissible families F(p, s) of cylindrical-test-curves--aligned-reference-cylinder for all parameters (p, b); nothing is re-selected, and no height selector is invoked again. Selection order (consults 021–023): height a; collar U; end family Q(p) and families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s; every downstream action uses A*_s = F(p*, s)(b*_s). Old formalizations are preserved."
+    },
+    {
+      "id": "cylindrical-test-curves--member-frozen-neighbourhoods",
+      "title": "Freeze all cylindrical members off one closed set per stage",
+      "statement": "For every stage s, let K(s) be the union of the closure of the free region of the buffered window and the set of pairs (t, x) whose compact component x_c in selected-edge coordinates satisfies: (t, x_c) lies in the closure of the set of (t′, y) at which, for some parameter p of the retained end family and some k ∈ {0, 1, 2}, the compact end structure of A(p, s) at k (the final frame of Q.data p (endIndex edge s k) in selected-edge coordinates) differs from that of A(0, s). K(s) is closed and fixed before the parameters. For every parameter p and every Hilbert parameter b, the complex structure of the member F(p, s)(b) equals that of the seed cylinder A(0, s) at every (t, x) outside K(s).",
+      "status": "open",
+      "needs": [
+        "cylindrical-test-curves--aligned-reference-cylinder"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleFamily.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleFreeRegion.lean",
+        "JainFirst/Pairwise/NativeCylindricalEdgeFirstSplitData.lean",
+        "JainFirst/Pairwise/NativeCylindricalSplitCompact.lean",
+        "JainFirst/Unconditional/CylindricalEndData/Interfaces.lean"
+      ],
+      "evidence": "Not proved. Route: Family.frozen (NativeCylindricalAdmissibleFamily.lean:102); the edge-first datum is pointwise in the three compact end structures (NativeCylindricalEdgeFirstSplitData.lean:157, compactStructure NativeCylindricalSplitCompact.lean:55). Decision and audit: blueprint/evidence/cylindrical-retyping-decision.md; statement referee rtref (required change H1): blueprint/evidence/cylindrical-retyping-referee.md.",
+      "legacyId": "cylindrical-test-curves",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "assumptions": "Same retained height a, collar U, end family Q, constructed data A(p, s) and admissible families F(p, s) of cylindrical-test-curves--aligned-reference-cylinder for all parameters (p, b); nothing is re-selected, and no height selector is invoked again. Selection order (consults 021–023): height a; collar U; end family Q(p) and families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s; every downstream action uses A*_s = F(p*, s)(b*_s). K(s) is the one defined frozen set used by cylindrical-test-curves--all-strip-fredholm and cylindrical-test-curves--member-chord-protection (same witness)."
+    },
+    {
+      "id": "cylindrical-test-curves--member-chord-protection",
+      "title": "Keep the common frozen set off the member chords",
+      "statement": "For every stage s, the set K(s) defined in cylindrical-test-curves--member-frozen-neighbourhoods contains no pair (t, x) with t ∈ [0, 1] and x a point of a chord path of the complete outgoing carrier of a member F(p, s)(b), nor, at the proper stages (edge ∉ s), of its complete incoming carrier, for any parameter p of the retained end family and any Hilbert parameter b.",
+      "status": "open",
+      "needs": [
+        "cylindrical-test-curves--member-frozen-neighbourhoods",
+        "cylindrical-test-curves--end-perturbations",
+        "cylindrical-window--hamiltonian"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleFreeRegion.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean",
+        "JainFirst/Unconditional/CylindricalEndData/Interfaces.lean"
+      ],
+      "evidence": "Not proved. Route: the chords of a zero-Hamiltonian member are constant at points over the exterior planar crossings, which avoid the closure of the free region (not_mem_closure_freeRegion_of_exterior, NativeCylindricalAdmissibleFreeRegion.lean:90; seed instances ActualFamily.outgoing_chord_protected and incoming_chord_protected, NativeCylindricalAdmissibleReadback.lean:160, :145), and the end part of K(s) avoids the chord graphs by the collar conjunct of EndMembers (JainFirst/Unconditional/CylindricalEndData/Interfaces.lean:209–211). Consult 023: chord protection is its own statement, not a conjunct of the readback or of the frozen set. Decision and audit: blueprint/evidence/cylindrical-retyping-decision.md.",
+      "legacyId": "cylindrical-test-curves",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "assumptions": "Same retained height a, collar U, end family Q, constructed data A(p, s) and admissible families F(p, s) of cylindrical-test-curves--aligned-reference-cylinder for all parameters (p, b); nothing is re-selected, and no height selector is invoked again. Selection order (consults 021–023): height a; collar U; end family Q(p) and families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s; every downstream action uses A*_s = F(p*, s)(b*_s). The same K(s) as cylindrical-test-curves--member-frozen-neighbourhoods; the zero Hamiltonian of the members is cylindrical-window--hamiltonian."
     },
     {
       "id": "cylindrical-test-curves--end-family-weight-cap",
@@ -14355,16 +14427,16 @@
       "needs": [
         "cylindrical-test-curves--end-perturbations",
         "cylindrical-test-curves--aligned-reference-cylinder",
-        "cylindrical-test-curves--common-spectral-weight",
         "cylindrical-test-curves--all-strip-fredholm",
         "continuation-analysis--common-weight",
-        "cylindrical-test-curves--false-end-weight-cap"
+        "cylindrical-test-curves--false-end-weight-cap",
+        "cylindrical-test-curves--member-end-gaps"
       ],
       "files": [
         "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",
         "JainFirst/Unconditional/CylindricalFredholm/Main.lean"
       ],
-      "evidence": "Not proved. Over the Cayley references, familyCountCap (JainFirst/Unconditional/CylindricalFredholm/Main.lean) gives a cap for all members F(s)(b) and familyJointCountSpectralWeight its compatibility with the compact spectral realizations; the attachment of the uniform Fredholm theorem to the joint parameter (p, b) and the cap of the continuation lane (which must use the family windows, not only the baseline window) are missing. Decision and survey: blueprint/evidence/cylindrical-regularity-decision.md. Update, 5 Dec (consult 022): the cap has to contain every bound that the two residual end actions and the cylindrical classes use — the parameter-independent decay rate of the outgoing-image ends, the Fredholm windows, the end spectral gaps (the end operators read the structure only along chords, where every member equals the seed), the planar gap of the diagonal splitting and the continuation cap.",
+      "evidence": "Not proved. Over the Cayley references, familyCountCap (JainFirst/Unconditional/CylindricalFredholm/Main.lean) gives a cap for all members F(s)(b) and familyJointCountSpectralWeight its compatibility with the compact spectral realizations; the attachment of the uniform Fredholm theorem to the joint parameter (p, b) and the cap of the continuation lane (which must use the family windows, not only the baseline window) are missing. Decision and survey: blueprint/evidence/cylindrical-regularity-decision.md. Update, 5 Dec (consult 022): the cap has to contain every bound that the two residual end actions and the cylindrical classes use — the parameter-independent decay rate of the outgoing-image ends, the Fredholm windows, the end spectral gaps (the end operators read the structure only along chords, where every member equals the seed), the planar gap of the diagonal splitting and the continuation cap. Update, 5 Dec (consult 023): this action carries the combined positive cap below the joint Fredholm windows of cylindrical-test-curves--all-strip-fredholm for all stages, profiles and (p, b) — not inferred from caps chosen separately for each p — and below the end gaps of every member (cylindrical-test-curves--member-end-gaps, the ∀-form transfer applied to the retained seed weight and gaps, which replaces the seed cylindrical-test-curves--common-spectral-weight as input).",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -14454,7 +14526,11 @@
       "needs": [
         "cylindrical-test-curves--admissible-perturbations",
         "cylindrical-test-curves--selection-conjugacy",
-        "cylindrical-test-curves--aligned-reference-cylinder"
+        "cylindrical-test-curves--aligned-reference-cylinder",
+        "cylindrical-test-curves--all-strip-fredholm",
+        "cylindrical-test-curves--member-chords-finite",
+        "cylindrical-test-curves--actual-brane-attachment",
+        "cylindrical-test-curves--label-transversality"
       ],
       "files": [
         "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",
@@ -14468,22 +14544,27 @@
         "JainFirst/Unconditional/CylindricalRegularity/Cross/Audit.lean",
         "JainFirst/Unconditional/CylindricalRegularity/Conjugacy/Main.lean"
       ],
-      "evidence": "Proved in general form, not yet for the selected end paths: residual_cross_levelRegular (JainFirst/Unconditional/CylindricalRegularity/Main.lean) — for every admissible family on the buffered window over a zero-Hamiltonian baseline, with literal smooth embeddings of the incoming lower graph and the upper trace, finitely many baseline incoming chords and a physical-section atlas in one window (r, η) for every strip of every member, every member selection in (r′, η′) and every 0 < δ < min(η, η′), residually many b make every incoming cross strip regular for the selection; Cross.residual_cross_of_atlas (strata by ordered pairs of baseline chords, joint section and universal surjectivity at a free-region visit, local nowhere-dense bad sets, ordered-end cover, dense Gδ) then Conjugacy.levelRegular_of_actualStripStateRegular. Outgoing: Cross.samePlanarEnd_of_outgoing. Instance over the Cayley seed references, no hypothesis: crossRegularity, from Cross.crossActualRegularity with the atlas Cross.incoming_physicalSections. Remaining: the hypotheses for F(p*, s) (cylindrical-test-curves--aligned-reference-cylinder) with windows common to all (p, b). Strict local Lean builds with receipts; enforced three-axiom guards; statement referee with its own compiled check (crref): blueprint/evidence/cylindrical-cross-regularity-referee.md. Lean shapes: CrossActualRegularity (realized charts) and CrossRegularity, with crossRegularity_of_actual (JainFirst/Unconditional/CylindricalRegularity). Route: joint section and universal surjectivity at a free-region visit of every cross strip (universal_surjective_of_fredholm), physical-section atlas with its window before b, local nowhere-dense bad sets, countable ordered-end cover. For the outgoing profile the class is empty. Decision and survey: blueprint/evidence/cylindrical-regularity-decision.md.",
+      "evidence": "Proved in general form, not yet for the selected end paths: residual_cross_levelRegular (JainFirst/Unconditional/CylindricalRegularity/Main.lean) — for every admissible family on the buffered window over a zero-Hamiltonian baseline, with literal smooth embeddings of the incoming lower graph and the upper trace, finitely many baseline incoming chords and a physical-section atlas in one window (r, η) for every strip of every member, every member selection in (r′, η′) and every 0 < δ < min(η, η′), residually many b make every incoming cross strip regular for the selection; Cross.residual_cross_of_atlas (strata by ordered pairs of baseline chords, joint section and universal surjectivity at a free-region visit, local nowhere-dense bad sets, ordered-end cover, dense Gδ) then Conjugacy.levelRegular_of_actualStripStateRegular. Outgoing: Cross.samePlanarEnd_of_outgoing. Instance over the Cayley seed references, no hypothesis: crossRegularity, from Cross.crossActualRegularity with the atlas Cross.incoming_physicalSections. Remaining: the hypotheses for F(p*, s) (cylindrical-test-curves--aligned-reference-cylinder) with windows common to all (p, b). Strict local Lean builds with receipts; enforced three-axiom guards; statement referee with its own compiled check (crref): blueprint/evidence/cylindrical-cross-regularity-referee.md. Lean shapes: CrossActualRegularity (realized charts) and CrossRegularity, with crossRegularity_of_actual (JainFirst/Unconditional/CylindricalRegularity). Route: joint section and universal surjectivity at a free-region visit of every cross strip (universal_surjective_of_fredholm), physical-section atlas with its window before b, local nowhere-dense bad sets, countable ordered-end cover. For the outgoing profile the class is empty. Decision and survey: blueprint/evidence/cylindrical-regularity-decision.md. Update, 5 Dec (consult 023): the hypotheses are no longer hidden in cylindrical-test-curves--aligned-reference-cylinder (strictly the constructor); their actions are inputs: cylindrical-test-curves--all-strip-fredholm (joint over (p, b)), cylindrical-test-curves--member-chords-finite, cylindrical-test-curves--actual-brane-attachment, cylindrical-test-curves--label-transversality.",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1",
-      "assumptions": "Finite graph and incidence data, 0 < R < 1/8, the fixed edge, the reference structure and the upper boundary structures, the buffered test window, the one retained common height a with its endpoint nondegeneracy and finite chord carriers, and the actual end branes. Selection order (consult 021): height a; end family Q(p) and cylindrical families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s for each stage. Every downstream action uses the same Q(p*), families, weight and A*_s = F(p*, s)(b*_s). The family is the retained one; a self-constructed regular family is not a substitute. b* = 0 is not available from genericity. The general theorem applies to F(p*, s) once cylindrical-test-curves--aligned-reference-cylinder supplies a baseline of the generic constructor (zero Hamiltonian and planar block i, automatic), the literal Lagrangian embeddings of the incoming lower graph and of the upper trace with their ranges, finitely many baseline incoming chords, and transverse intersection of the two embeddings at every baseline incoming chord, hence the physical-section atlas in one window common to all parameters (p, b), below which the retained δ is chosen. The outgoing profile has no cross strip for every family over such a baseline."
+      "assumptions": "Finite graph and incidence data, 0 < R < 1/8, the fixed edge, the reference structure and the upper boundary structures, the buffered test window, the one retained common height a with its endpoint nondegeneracy and finite chord carriers, and the actual end branes. Selection order (consult 021): height a; end family Q(p) and cylindrical families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s for each stage. Every downstream action uses the same Q(p*), families, weight and A*_s = F(p*, s)(b*_s). The family is the retained one; a self-constructed regular family is not a substitute. b* = 0 is not available from genericity. The general theorem applies to F(p*, s) with its real prerequisites as inputs (consult 023): the baseline A(p*, s) and the family F(p*, s) of cylindrical-test-curves--aligned-reference-cylinder (zero Hamiltonian and planar block i, automatic), the literal Lagrangian embeddings of the incoming lower graph and of the upper trace with their ranges (cylindrical-test-curves--actual-brane-attachment), finitely many baseline incoming chords (cylindrical-test-curves--member-chords-finite), and the physical-section atlas in one window common to all parameters (p, b) (cylindrical-test-curves--all-strip-fredholm), below which the retained δ is chosen; transverse intersection of the two embeddings at every chord point is cylindrical-test-curves--label-transversality (the same labels for every member). The outgoing profile has no cross strip for every family over such a baseline."
     },
     {
       "id": "cylindrical-test-curves--stationary-regularity",
       "title": "Regularize stationary strips",
-      "statement": "For the retained admissible families F(p*, s) over the selected end paths there is one cap β > 0, fixed before the selections and the parameter, such that for every weight 0 < δ < β, every member selection in a window (r, η) with δ < η and every parameter b, every stationary strip of F(p*, s)(b) is CrossBlock.LevelRegular for the selection at δ, for the outgoing profile at every stage and the incoming profile at the proper stages (edge ∉ s).",
+      "statement": "For the retained admissible families F(p, s) over the end family there is one cap β > 0, fixed before the end tuple p*, the selections and the parameters, such that for every weight 0 < δ < β, every parameter p of the end family (in particular p*), every member selection in a window (r, η) with δ < η and every Hilbert parameter b, every stationary strip of F(p, s)(b) is CrossBlock.LevelRegular for the selection at δ, for the outgoing profile at every stage and the incoming profile at the proper stages (edge ∉ s).",
       "status": "open",
       "needs": [
         "cylindrical-test-curves--all-strip-fredholm",
         "cylindrical-test-curves--selection-conjugacy",
-        "cylindrical-test-curves--aligned-reference-cylinder"
+        "cylindrical-test-curves--aligned-reference-cylinder",
+        "cylindrical-test-curves--member-chords-finite",
+        "cylindrical-test-curves--actual-brane-attachment",
+        "cylindrical-test-curves--label-transversality",
+        "cylindrical-test-curves--member-frozen-neighbourhoods",
+        "cylindrical-test-curves--member-chord-protection"
       ],
       "files": [
         "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",
@@ -14497,12 +14578,12 @@
         "JainFirst/Unconditional/CylindricalRegularity/Conjugacy/Main.lean",
         "JainFirst/Pairwise/CobordismFixedBoundaryFamilyFramedEndWeights.lean"
       ],
-      "evidence": "Proved in general form, not yet for the selected end paths: family_stationary_levelRegular (JainFirst/Unconditional/CylindricalRegularity/StationaryMain.lean) — for every admissible family over a zero-Hamiltonian baseline with Lagrangian embedded sides meeting transversally, finitely many baseline chords and chords outside the closure of the free region: one cap before the selection; below it and inside the selection window every stationary strip of every member is regular. Route: Stationary.family_stationary_cap → exists_stationaryRegular_cap: a stationary zero-H strip is constant at its chord point; in the identity frame the centre symbol is the end model ∂ₛ + J(t, x₀)∂ₜ with vanishing zeroth-order part, on the physical endpoint planes (ConstantModel.lean); the end operator is invertible below exists_cobordismFixedBoundary_family_finite_physicalEndpointWeights; an onto linearization gives a realized chart (Realization.lean); then Conjugacy.levelRegular_of_actualStripStateRegular. Instance over the Cayley seed references, no hypothesis: stationaryRegularity (Stationary.stationaryActualRegularity). Remaining: the hypotheses for F(p*, s) and the (p, b)-uniform cap (cylindrical-test-curves--aligned-reference-cylinder). Strict local Lean builds with receipts; enforced three-axiom guards; statement referee with its own compiled check (crref): blueprint/evidence/cylindrical-cross-regularity-referee.md. Decision and survey: blueprint/evidence/cylindrical-regularity-decision.md.",
+      "evidence": "Proved in general form, not yet for the selected end paths: family_stationary_levelRegular (JainFirst/Unconditional/CylindricalRegularity/StationaryMain.lean) — for every admissible family over a zero-Hamiltonian baseline with Lagrangian embedded sides meeting transversally, finitely many baseline chords and chords outside the closure of the free region: one cap before the selection; below it and inside the selection window every stationary strip of every member is regular. Route: Stationary.family_stationary_cap → exists_stationaryRegular_cap: a stationary zero-H strip is constant at its chord point; in the identity frame the centre symbol is the end model ∂ₛ + J(t, x₀)∂ₜ with vanishing zeroth-order part, on the physical endpoint planes (ConstantModel.lean); the end operator is invertible below exists_cobordismFixedBoundary_family_finite_physicalEndpointWeights; an onto linearization gives a realized chart (Realization.lean); then Conjugacy.levelRegular_of_actualStripStateRegular. Instance over the Cayley seed references, no hypothesis: stationaryRegularity (Stationary.stationaryActualRegularity). Remaining: the hypotheses for F(p*, s) and the (p, b)-uniform cap (cylindrical-test-curves--aligned-reference-cylinder). Strict local Lean builds with receipts; enforced three-axiom guards; statement referee with its own compiled check (crref): blueprint/evidence/cylindrical-cross-regularity-referee.md. Decision and survey: blueprint/evidence/cylindrical-regularity-decision.md. Update, 5 Dec (consult 023): the cap is stated uniform in p, as the assumptions require (δ is retained before p*); the hypotheses are no longer hidden in cylindrical-test-curves--aligned-reference-cylinder (strictly the constructor); their actions are inputs: cylindrical-test-curves--all-strip-fredholm (joint), cylindrical-test-curves--member-chords-finite, cylindrical-test-curves--actual-brane-attachment, cylindrical-test-curves--label-transversality, cylindrical-test-curves--member-frozen-neighbourhoods, cylindrical-test-curves--member-chord-protection. No end spectral gap is used (the cap uses the physical endpoint weights).",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1",
-      "assumptions": "Finite graph and incidence data, 0 < R < 1/8, the fixed edge, the reference structure and the upper boundary structures, the buffered test window, the one retained common height a with its endpoint nondegeneracy and finite chord carriers, and the actual end branes. Selection order (consult 021): height a; end family Q(p) and cylindrical families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s for each stage. Every downstream action uses the same Q(p*), families, weight and A*_s = F(p*, s)(b*_s). Stationary strips are levels of matched chains; the cross-block actions need them regular. Every parameter b, not only a residual set. The general theorem applies to F(p*, s) once cylindrical-test-curves--aligned-reference-cylinder supplies a baseline of the generic constructor (zero Hamiltonian automatic), the literal Lagrangian embeddings with their ranges, finitely many baseline chords and transverse intersection of the two embeddings at every intersection point; chord protection is automatic for lower sides on the test graphs. The cap is the minimum of the family Fredholm window and the physical end-weight window at the chord points, both uniform in b; since the retained δ is chosen before p*, both are taken over the (p, b)-family (exists_stationaryRegular_cap accepts any parameter type)."
+      "assumptions": "Finite graph and incidence data, 0 < R < 1/8, the fixed edge, the reference structure and the upper boundary structures, the buffered test window, the one retained common height a with its endpoint nondegeneracy and finite chord carriers, and the actual end branes. Selection order (consult 021): height a; end family Q(p) and cylindrical families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s for each stage. Every downstream action uses the same Q(p*), families, weight and A*_s = F(p*, s)(b*_s). Stationary strips are levels of matched chains; the cross-block actions need them regular. Every parameter b, not only a residual set. The general theorem applies to the joint family (p, b) ↦ F(p, s)(b) with its real prerequisites as inputs (consult 023): the baseline A(0, s) and the families F(p, s) of cylindrical-test-curves--aligned-reference-cylinder (zero Hamiltonian automatic), the literal Lagrangian embeddings with their ranges (cylindrical-test-curves--actual-brane-attachment), finitely many baseline chords (cylindrical-test-curves--member-chords-finite), the Fredholm windows over (p, b) (cylindrical-test-curves--all-strip-fredholm) and one frozen set common to all (p, b) (cylindrical-test-curves--member-frozen-neighbourhoods) that avoids the chords (cylindrical-test-curves--member-chord-protection), so that the cap is uniform in p; transverse intersection of the two embeddings at every intersection point is cylindrical-test-curves--label-transversality (the same labels for every member); chord protection is automatic for lower sides on the test graphs. The cap is the minimum of the family Fredholm window and the physical end-weight window at the chord points, both uniform in b; since the retained δ is chosen before p*, both are taken over the (p, b)-family (exists_stationaryRegular_cap accepts any parameter type)."
     },
     {
       "id": "cylindrical-test-curves--diagonal-regularity",
@@ -14530,11 +14611,13 @@
     {
       "id": "cylindrical-test-curves--selected-comparison-endpoints",
       "title": "Join the selected cylindrical datum by the comparison families",
-      "statement": "For the selected regular member A* = F(b*) of the admissible cylindrical family, construct at every stage and in both directions an admissible moving-boundary continuation family with exact negative and positive collars equal to A*, whose lower boundary moves between the two test-curve graphs with joint C^∞ moving profile matching cylindricalTestComplexShear, unchanged planar split and lower/end-fibre complex structures, uniform confinement to the window (W.C + 3) (W.H + 1), a nonempty free-region visit, linear curvature bounds and dense localized Hamiltonian directions.",
+      "statement": "For every stage s and the selected regular member A*_s = F(p*, s)(b*_s) of the retained admissible family F(p*, s) over the selected end paths Q(p*), construct in both directions an admissible moving-boundary continuation family with exact negative and positive collars equal to A*_s, whose lower boundary moves between the two test-curve graphs with joint C^∞ moving profile matching cylindricalTestComplexShear, unchanged planar split and lower/end-fibre complex structures, uniform confinement to the window (W.C + 3) (W.H + 1), a nonempty free-region visit, linear curvature bounds and dense localized Hamiltonian directions.",
       "status": "open",
       "needs": [
         "continuation-data",
-        "cylindrical-test-curves--all-strip-regularity"
+        "cylindrical-test-curves--all-strip-regularity",
+        "cylindrical-test-curves--perturbation-end-readback",
+        "cylindrical-test-curves--perturbation-lower-readback"
       ],
       "files": [
         "JainFirst/Unconditional/ContinuationData/Interfaces.lean",
@@ -14542,17 +14625,17 @@
         "JainFirst/Unconditional/ContinuationData/CylindricalMoving.lean",
         "JainFirst/Pairwise/NativeCylindricalAdmissibleFamily.lean"
       ],
-      "evidence": "Not constructed. continuation-data item (3) constructs these families over the baseline only: CylindricalContinuationFamily.family is an AdmissibleContinuationFamily over ContinuationData.ofStripData of actualSharedData with both collars equal to actualSharedData (JainFirst/Unconditional/ContinuationData/Interfaces.lean; construction in CylindricalMoving.lean). The generic construction exists_admissibleContinuationFamily (PerturbationCore.lean) applies over any base with exact ends. The members of the admissible family are F.data b with F.data 0 = actualSharedData (NativeCylindricalAdmissibleFamily.lean). Recorded by the statement referee of cylindrical-test-curves--all-strip-fredholm: blueprint/evidence/cylindrical-family-fredholm-referee.md. Update, 5 Dec (consult 021): the selected member is A*_s = F(p*, s)(b*_s), built over the selected end paths Q(p*) of cylindrical-test-curves--end-data-regularity (cylindrical-test-curves--aligned-reference-cylinder). Status and statement unchanged.",
+      "evidence": "Not constructed. continuation-data item (3) constructs these families over the baseline only: CylindricalContinuationFamily.family is an AdmissibleContinuationFamily over ContinuationData.ofStripData of actualSharedData with both collars equal to actualSharedData (JainFirst/Unconditional/ContinuationData/Interfaces.lean; construction in CylindricalMoving.lean). The generic construction exists_admissibleContinuationFamily (PerturbationCore.lean) applies over any base with exact ends. The members of the admissible family are F.data b with F.data 0 = actualSharedData (NativeCylindricalAdmissibleFamily.lean). Recorded by the statement referee of cylindrical-test-curves--all-strip-fredholm: blueprint/evidence/cylindrical-family-fredholm-referee.md. Update, 5 Dec (consult 021): the selected member is A*_s = F(p*, s)(b*_s), built over the selected end paths Q(p*) of cylindrical-test-curves--end-data-regularity (cylindrical-test-curves--aligned-reference-cylinder). Status and statement unchanged. Update, 5 Dec (consult 023): statement written for A*_s = F(p*, s)(b*_s) (was A* = F(b*)); the two readbacks are inputs (audit); the identification of the end operators through the common frozen set is an input of continuation-analysis--sections (statement referee rtref, L2).",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1",
-      "assumptions": "Same height, window, families F(s), retained weight and selected b* as cylindrical-test-curves--all-strip-regularity and the cross-block actions; never substitute the baseline actualSharedData = F(0) for A* unless b* = 0. continuation-data item (3) constructs these families only over the baseline (ContinuationData/Interfaces.lean, CylindricalContinuationFamily); its generic construction exists_admissibleContinuationFamily applies over any base. The chord end operators of A* equal the baseline ones (chord paths avoid the closure of the free region), so the continuation weight cap may be computed before b*; that identification must be proved where it is used."
+      "assumptions": "Same height, window, end family, families F(p*, s), retained weight, p* and b*_s as cylindrical-test-curves--all-strip-regularity and the cross-block actions; never substitute the seed baseline A(0, s) = actualSharedData for A*_s. continuation-data item (3) constructs these families only over the seed baseline (ContinuationData/Interfaces.lean, CylindricalContinuationFamily); its generic construction exists_admissibleContinuationFamily applies over any base. The lower and end-fibre structures of A*_s are read back by cylindrical-test-curves--perturbation-lower-readback and cylindrical-test-curves--perturbation-end-readback. The identification of the chord end operators of A*_s with those of A(0, s), through which the continuation weight cap computed at the seed baseline applies, is not used by this construction; it belongs to continuation-analysis--sections. Same retained height a, collar U, end family Q, constructed data A(p, s) and admissible families F(p, s) of cylindrical-test-curves--aligned-reference-cylinder for all parameters (p, b); nothing is re-selected, and no height selector is invoked again. Selection order (consults 021–023): height a; collar U; end family Q(p) and families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s; every downstream action uses A*_s = F(p*, s)(b*_s)."
     },
     {
       "id": "cylindrical-test-curves--whole-cylindrical-chords-finite",
-      "title": "Finite full chord carriers on the actual cylindrical stage",
-      "statement": "Prove finiteness of the complete Hamiltonian chord carrier on the actual noncompact cylindrical stage.",
+      "title": "Finite full chord carriers of the seed cylinder",
+      "statement": "At the retained height a (with its finite compact end carriers; endpoint nondegeneracy is not used) and for every stage s, the complete outgoing chord carrier of the seed cylinder actualSharedData = A(0, s) — the cylindrical datum over the Cayley seed final frames — between the lower label of the outgoing profile and the upper label of s is finite, and at every proper stage (edge ∉ s) so is its complete incoming carrier.",
       "status": "proved",
       "needs": [
         "cylindrical-test-curves--actual-brane-attachment",
@@ -14570,49 +14653,98 @@
         "JainFirst/Pairwise/CylindricalGraphBraneAttachmentRemaining.lean",
         "JainFirst/Pairwise/CylindricalGraphBraneAttachmentUpper.lean"
       ],
-      "evidence": "outgoingChords_finite and incomingChords_finite prove finiteness of the entire original noncompact chord carriers for the constructed actual lower/upper branes. exists_selectedHeight_constructedBranes_finite uses the original selector once for each fixed edge and retains that same height, original endpoint nondegeneracy and complete original finite end carriers through every incoming/outgoing family member. The exact full-path carrier equivalences are reused unchanged. No finiteness of isolated strips, common height across independently selected edges, or identification with a separately selected ordinary family is inferred. Strict implementation/audit checks and independent mathematical review passed. See evidence/paper-geometric-attachments.json.",
+      "evidence": "outgoingChords_finite and incomingChords_finite prove finiteness of the entire original noncompact chord carriers for the constructed actual lower/upper branes. exists_selectedHeight_constructedBranes_finite uses the original selector once for each fixed edge and retains that same height, original endpoint nondegeneracy and complete original finite end carriers through every incoming/outgoing family member. The exact full-path carrier equivalences are reused unchanged. No finiteness of isolated strips, common height across independently selected edges, or identification with a separately selected ordinary family is inferred. Strict implementation/audit checks and independent mathematical review passed. See evidence/paper-geometric-attachments.json. Update, 5 Dec (consult 023, recording B): stated explicitly at the retained height for the seed cylinder (outgoingChords_finite, incomingChords_finite, CylindricalGraphBraneAttachment.lean:189, :207, with hFinite at the retained height); the member-dependent consumers (continuation-maps, the energy index, the endpoint caps, rigid finiteness) now take cylindrical-test-curves--member-chords-finite; cylindrical-test-curves--all-strip-fredholm keeps this input (one finite set of chord points of the baseline A(0, s) covers every member of the joint family, CobordismFixedBoundaryFamilyUniformWeightFredholm.lean:53), and so does the seed consumer continuation-analysis--common-weight (its cylindrical edge-end cap is typed to actualSharedData: exists_cylindricalEdgeEnds_cap, JainFirst/Unconditional/ContinuationWeight/CylindricalAllEnds.lean:184).",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
-      "paperLabel": "§3.1"
+      "paperLabel": "§3.1",
+      "assumptions": "Seed statement kept Formalized by recording B of consult 023: the member finiteness cylindrical-test-curves--member-chords-finite transfers it. At the retained height: exists_selectedHeight_constructedBranes_finite (CylindricalGraphBraneAttachment.lean:228) selects a height and is not used at the retained height."
+    },
+    {
+      "id": "cylindrical-test-curves--member-chords-finite",
+      "title": "Finite chord carriers of every cylindrical member",
+      "statement": "At the retained height a, for every parameter p of the retained end family, every stage s and every Hilbert parameter b, the complete outgoing chord carrier of the member F(p, s)(b) between the lower label of the outgoing profile and the upper label of s is finite, and at every proper stage (edge ∉ s) so is its complete incoming carrier.",
+      "status": "open",
+      "needs": [
+        "cylindrical-test-curves--whole-cylindrical-chords-finite",
+        "cylindrical-test-curves--aligned-reference-cylinder",
+        "cylindrical-window--hamiltonian",
+        "cylindrical-test-curves--actual-brane-attachment"
+      ],
+      "files": [
+        "JainFirst/Pairwise/CylindricalGraphBraneAttachment.lean",
+        "JainFirst/Pairwise/NativeCylindricalGraphSelectedHeight.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean",
+        "JainFirst/Unconditional/CylindricalEndData/FirstLemmas.lean"
+      ],
+      "evidence": "Not proved. Route (consult 023, recording B): transfer of the seed result cylindrical-test-curves--whole-cylindrical-chords-finite — the members F(p, s)(b) and the seed cylinder A(0, s) have the same (zero) Hamiltonian and the same boundary labels, so their complete chord carriers are the same paths (chordEquivOfHamiltonian, JainFirst/Unconditional/CylindricalEndData/FirstLemmas.lean:49, and Family.chordEquiv, NativeCylindricalAdmissibleReadback.lean:39), and finiteness transfers along the equivalence. About 30 Lean lines after the constructor exists (audit). Decision and audit: blueprint/evidence/cylindrical-retyping-decision.md.",
+      "legacyId": "cylindrical-test-curves",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "assumptions": "Same retained height a, collar U, end family Q, constructed data A(p, s) and admissible families F(p, s) of cylindrical-test-curves--aligned-reference-cylinder for all parameters (p, b); nothing is re-selected, and no height selector is invoked again. Selection order (consults 021–023): height a; collar U; end family Q(p) and families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s; every downstream action uses A*_s = F(p*, s)(b*_s). The labels are those of cylindrical-test-curves--actual-brane-attachment (built from the height flow and the trace, the same for every member); the zero Hamiltonian of the members is cylindrical-window--hamiltonian. No finiteness of strips is asserted."
+    },
+    {
+      "id": "cylindrical-test-curves--label-transversality",
+      "title": "The cylinder labels meet transversally at every chord point",
+      "statement": "At every height a at which every end index has nondegenerate chord endpoints (in particular the retained height) and for every stage s, the literal lower embedding of the outgoing test profile and the upper embedding of s (completed trace × remaining stage) have complementary tangent images at every pair of points with the same image; at the proper stages (edge ∉ s) the same holds for the incoming profile.",
+      "status": "proved",
+      "needs": [
+        "cylindrical-test-curves--end-nondegeneracy",
+        "cylindrical-test-curves--actual-brane-attachment",
+        "cylindrical-test-curves--full-incidence"
+      ],
+      "files": [
+        "JainFirst/Pairwise/CylindricalGraphFredholmTransversality.lean"
+      ],
+      "evidence": "retained_outgoing_tangent_isCompl, retained_incoming_tangent_isCompl (JainFirst/Pairwise/CylindricalGraphFredholmTransversality.lean:243, :264), via retained_compactEnd_tangent_isCompl (:223) and selected_crossing_tangent_isCompl (:55); previously a step of the seed all-strip-fredholm proof (FamilySections.lean:127, :187) and bundled in the old constructor; axiom guards in rtref_Check.lean. Statement referee rtref: blueprint/evidence/cylindrical-retyping-referee.md.",
+      "legacyId": "cylindrical-test-curves",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "assumptions": "The lower embedding is built from the common height flow only (movedLowerParam_reference_eq, :211), so the labels and their intersection points are the same for every A(p, s) and every member; no selector is invoked."
     },
     {
       "id": "cylindrical-test-curves--perturbation-end-readback",
       "title": "Preserve whole-end paths under actual perturbation",
-      "statement": "Every member of the chosen actual perturbation family retains the required original whole-end ACS paths.",
-      "status": "proved",
+      "statement": "For every parameter p of the retained end family, every stage s, every Hilbert parameter b, every end k ∈ {0, 1, 2} and every real time t: on an open neighbourhood of the k-th selected end fibre, the complex structure of the member F(p, s)(b) is the product of the planar structure i and the final-frame structure of Q(p) at the end index endIndex edge s k (chordFinalFrameData (Q.data p (endIndex edge s k))), read in selected-edge coordinates through the assembly derivative.",
+      "status": "open",
       "needs": [
         "cylindrical-test-curves--admissible-perturbations",
-        "cylindrical-test-curves--whole-end-paths"
+        "cylindrical-test-curves--whole-end-paths",
+        "cylindrical-test-curves--aligned-reference-cylinder"
       ],
       "files": [
         "JainFirst/Pairwise/NativeCylindricalSelectedSplitData.lean",
         "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean"
       ],
-      "evidence": "Every member of the same constructed family has the full original compact-end tangent equation on an open neighborhood of each entire selected end fibre, at every real transverse time. The actual original-edge assembly gives the exact full-dart end equation. Hamiltonian chords are identified by their complete unchanged paths, which avoid even the closure of the perturbation region. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json.",
+      "evidence": "Open (consult 023): the member contract is not proved. After the generalization of the cylinder sources it is the seed readback (at_end_neighborhood, at_original_end) at the member references. Proved over the Cayley seed — scoped evidence, for the seed families F(0, s) around actualSharedData = A(0, s) only, not for the members F(p, s)(b) with p ≠ 0: seed statement: \"Every member of the chosen actual perturbation family retains the required original whole-end ACS paths.\" Seed proof: Every member of the same constructed family has the full original compact-end tangent equation on an open neighborhood of each entire selected end fibre, at every real transverse time. The actual original-edge assembly gives the exact full-dart end equation. Hamiltonian chords are identified by their complete unchanged paths, which avoid even the closure of the perturbation region. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json. Recorded from the decision of consult 023 (GPT Astra 6 on the owner's delegation, confirmed by the owner; cylindricalRetyping in evidence/complete-source-audit.json). Decision and audit: blueprint/evidence/cylindrical-retyping-decision.md.",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
-      "paperLabel": "§3.1"
+      "paperLabel": "§3.1",
+      "assumptions": "Same retained height a, collar U, end family Q, constructed data A(p, s) and admissible families F(p, s) of cylindrical-test-curves--aligned-reference-cylinder for all parameters (p, b); nothing is re-selected, and no height selector is invoked again. Selection order (consults 021–023): height a; collar U; end family Q(p) and families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s; every downstream action uses A*_s = F(p*, s)(b*_s). One statement: the Hamiltonian of the members is cylindrical-window--hamiltonian, and the position of their chords relative to the common frozen set is cylindrical-test-curves--member-chord-protection (consult 023: separate statements, not conjuncts of this readback)."
     },
     {
       "id": "cylindrical-test-curves--perturbation-lower-readback",
       "title": "Preserve the lower structure under actual perturbation",
-      "statement": "Every member of that same actual perturbation family retains the required common lower structure along the whole moving-lower family.",
-      "status": "proved",
+      "statement": "For every parameter p of the retained end family, every stage s, every Hilbert parameter b and every point of every member of the affine moving lower family (both test graphs included), the complex structure of F(p, s)(b) at time 0 is the product of the planar structure i and the one lower structure L(a) of cylindrical-test-curves--aligned-reference-cylinder, read in selected-edge coordinates through the assembly derivative.",
+      "status": "open",
       "needs": [
         "cylindrical-test-curves--admissible-perturbations",
-        "cylindrical-test-curves--moving-lower-readback"
+        "cylindrical-test-curves--moving-lower-readback",
+        "cylindrical-test-curves--aligned-reference-cylinder"
       ],
       "files": [
         "JainFirst/Pairwise/NativeCylindricalSelectedSplitData.lean",
         "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean"
       ],
-      "evidence": "Every parameter of the same actual family retains the one original transported lower structure along the entire affine moving-lower family at the time boundary. The original fixed-boundary embedding intertwines that structure with the actual perturbed tangent equation. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json.",
+      "evidence": "Open (consult 023): the member contract is not proved. After the generalization it is the seed readback (at_moving_lower, moving_lower_intertwines) at the member references, with the lower slice of finalFrame_freezeSmooth_zero_eq. Proved over the Cayley seed — scoped evidence, for the seed families F(0, s) around actualSharedData = A(0, s) only, not for the members F(p, s)(b) with p ≠ 0: seed statement: \"Every member of that same actual perturbation family retains the required common lower structure along the whole moving-lower family.\" Seed proof: Every parameter of the same actual family retains the one original transported lower structure along the entire affine moving-lower family at the time boundary. The original fixed-boundary embedding intertwines that structure with the actual perturbed tangent equation. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json. Recorded from the decision of consult 023 (GPT Astra 6 on the owner's delegation, confirmed by the owner; cylindricalRetyping in evidence/complete-source-audit.json). Decision and audit: blueprint/evidence/cylindrical-retyping-decision.md.",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
-      "paperLabel": "§3.1"
+      "paperLabel": "§3.1",
+      "assumptions": "Same retained height a, collar U, end family Q, constructed data A(p, s) and admissible families F(p, s) of cylindrical-test-curves--aligned-reference-cylinder for all parameters (p, b); nothing is re-selected, and no height selector is invoked again. Selection order (consults 021–023): height a; collar U; end family Q(p) and families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s; every downstream action uses A*_s = F(p*, s)(b*_s). L(a) is the one lower structure of the constructor, independent of p, of the end index and of b."
     },
     {
       "id": "transverse-test-image",
@@ -15186,7 +15318,7 @@
     {
       "id": "transverse-test-image--aligned-reference-family",
       "title": "Align the original lower reference endpoint",
-      "statement": "The original fixed compatible reference paths share one lower endpoint.",
+      "statement": "The original fixed compatible reference paths share one lower endpoint. These reference paths define the seed of the end family: its member at parameter 0 is the height datum over them, Q.data 0 i = sphereHeightStripData (ref i) a.",
       "status": "proved",
       "needs": [],
       "files": [
@@ -15241,7 +15373,7 @@
     {
       "id": "transverse-test-image--common-lower-structure",
       "title": "The selected final frames have one lower structure",
-      "statement": "The literal final-frame data for that same selected family have the derived common transported lower complex structure.",
+      "statement": "The literal final-frame data for that same selected family — the seed end data P(a, i) = sphereHeightStripData (ref i) a, the members of the end family at parameter 0 — have the derived common transported lower complex structure.",
       "status": "proved",
       "needs": [
         "transverse-test-image--aligned-reference-family",
@@ -15251,7 +15383,7 @@
       "files": [
         "JainFirst/Pairwise/NativeCylindricalEndsAlignedReferences.lean"
       ],
-      "evidence": "Source-reviewed declarations: JainFirst/Pairwise/NativeCylindricalEndReferenceData.lean:126 nativeCylindricalFinalFrame_common_lower. Exact hypothesis and consumer review: evidence/complete-source-audit.json.",
+      "evidence": "Source-reviewed declarations: JainFirst/Pairwise/NativeCylindricalEndReferenceData.lean:126 nativeCylindricalFinalFrame_common_lower. Exact hypothesis and consumer review: evidence/complete-source-audit.json. Scope (consult 023): a statement about the seed end data; for the members of the end family the common lower slice is the EndMembers conjunct with finalFrame_freezeSmooth_zero_eq, used by cylindrical-test-curves--aligned-reference-cylinder.",
       "legacyId": "transverse-test-image",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -16317,7 +16449,8 @@
         "continuation-homotopies",
         "end-blocks",
         "cross-block-equation",
-        "cylindrical-test-curves--selected-comparison-endpoints"
+        "cylindrical-test-curves--selected-comparison-endpoints",
+        "end-blocks--triangular-order"
       ],
       "files": [
         "JainFirst/Pairwise/EdgeReplacement.lean",
@@ -16330,7 +16463,7 @@
         "JainFirst/Pairwise/NativeCylindricalGraphEndCounts.lean",
         "JainFirst/Pairwise/NativeCylindricalGraphEndCountsAudit.lean"
       ],
-      "evidence": "The original incoming forbidden-direction carrier and weighted entry vanish for the constructed actualSharedData. Its whole incoming chord set is the exact disjoint union of both full-dart end carriers. The actual diagonal strip/quotient/isolated identifications now preserve full original signed classes and identify complete finite diagonal counts under restriction of one common ambient evaluation. The existing native-versus-paper matrix convention still uses the explicit transpose. Identifying the required selected regular continuation maps and their complete triangular complexes remains open, as do the continuation/homotopy and full analytic-brane attachments. See evidence/cylindrical-diagonal-geometry.json, evidence/native-cylindrical-graph-finite.json and evidence/native-cylindrical-graph-end-counts.json. Update, 5 Dec (statement referee of cylindrical-test-curves--all-strip-fredholm): the moving-boundary cylindrical comparison families of continuation-data item (3) join the baseline actualSharedData at both collars (CylindricalContinuationFamily, JainFirst/Unconditional/ContinuationData/Interfaces.lean), while the cylindrical counts, regularity and cross-block actions use the selected member of cylindrical-test-curves--all-strip-regularity. The new Open action cylindrical-test-curves--selected-comparison-endpoints (the comparison families with collars equal to the selected member) is added as an input; this action's status and statement are unchanged.",
+      "evidence": "The original incoming forbidden-direction carrier and weighted entry vanish for the constructed actualSharedData. Its whole incoming chord set is the exact disjoint union of both full-dart end carriers. The actual diagonal strip/quotient/isolated identifications now preserve full original signed classes and identify complete finite diagonal counts under restriction of one common ambient evaluation. The existing native-versus-paper matrix convention still uses the explicit transpose. Identifying the required selected regular continuation maps and their complete triangular complexes remains open, as do the continuation/homotopy and full analytic-brane attachments. See evidence/cylindrical-diagonal-geometry.json, evidence/native-cylindrical-graph-finite.json and evidence/native-cylindrical-graph-end-counts.json. Update, 5 Dec (statement referee of cylindrical-test-curves--all-strip-fredholm): the moving-boundary cylindrical comparison families of continuation-data item (3) join the baseline actualSharedData at both collars (CylindricalContinuationFamily, JainFirst/Unconditional/ContinuationData/Interfaces.lean), while the cylindrical counts, regularity and cross-block actions use the selected member of cylindrical-test-curves--all-strip-regularity. The new Open action cylindrical-test-curves--selected-comparison-endpoints (the comparison families with collars equal to the selected member) is added as an input; this action's status and statement are unchanged. Update, 5 Dec (consult 023, statement referee rtref, M4): the zero block of the triangular order — no incoming strip of the selected member in the forbidden direction — is end-blocks--triangular-order (input); the evidence above proves it over the seed baseline only.",
       "legacyId": "cylindrical-comparison",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -17602,11 +17735,12 @@
     {
       "id": "end-blocks--constant-boundary-interval",
       "title": "Force a constant boundary interval in an equal-end strip",
-      "statement": "For the actual equal-end strip, the lower graph boundary sign and equal-end monotonicity force a constant boundary interval.",
-      "status": "proved",
+      "statement": "For every parameter p of the retained end family, every stage s and every Hilbert parameter b, every incoming strip of the member F(p, s)(b) whose two chords have equal planar end coordinates has constant lower boundary.",
+      "status": "open",
       "needs": [
-        "cylindrical-window",
-        "cylindrical-test-curves"
+        "cylindrical-test-curves",
+        "cylindrical-window--hamiltonian",
+        "cylindrical-window--complex-structure"
       ],
       "files": [
         "JainFirst/Pairwise/NativePlanarRigidity.lean",
@@ -17620,21 +17754,24 @@
         "JainFirst/Pairwise/NativeCylindricalActualEndAudit.lean",
         "JainFirst/Pairwise/NativeCylindricalAdmissibleEndGeometry.lean"
       ],
-      "evidence": "For every actual equal-end incoming strip of every retained admissible family member, the native lower-boundary sign and original end ordering force the entire lower boundary to be constant. The zero Hamiltonian and exterior planar J equation are derived properties of that family; no image-containment or monotonicity certificate is supplied. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json.",
+      "evidence": "Open (consult 023): the member contract is not proved. The generic theorems of NativeCylindricalDiagonalActual.lean take any datum with zero Hamiltonian and the exterior equation; the member versions of those are cylindrical-window--hamiltonian and cylindrical-window--complex-structure (the window rectangle is not used). Proved over the Cayley seed — scoped evidence, for the seed families F(0, s) around actualSharedData = A(0, s) only, not for the members F(p, s)(b) with p ≠ 0: seed statement: \"For the actual equal-end strip, the lower graph boundary sign and equal-end monotonicity force a constant boundary interval.\" Seed proof: For every actual equal-end incoming strip of every retained admissible family member, the native lower-boundary sign and original end ordering force the entire lower boundary to be constant. The zero Hamiltonian and exterior planar J equation are derived properties of that family; no image-containment or monotonicity certificate is supplied. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json. Recorded from the decision of consult 023 (GPT Astra 6 on the owner's delegation, confirmed by the owner; cylindricalRetyping in evidence/complete-source-audit.json). Decision and audit: blueprint/evidence/cylindrical-retyping-decision.md.",
       "legacyId": "end-blocks",
       "group": "Replacing one edge",
       "paper": "s31",
-      "paperLabel": "§3.1"
+      "paperLabel": "§3.1",
+      "assumptions": "Same retained height a, collar U, end family Q, constructed data A(p, s) and admissible families F(p, s) of cylindrical-test-curves--aligned-reference-cylinder for all parameters (p, b); nothing is re-selected, and no height selector is invoked again. Selection order (consults 021–023): height a; collar U; end family Q(p) and families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s; every downstream action uses A*_s = F(p*, s)(b*_s). The end order of the incoming strips and the lower-boundary sign are steps of this proof (NativeCylindricalDiagonal.incoming_end_order, incoming_same_end_lower_constant, generic in the datum given its zero Hamiltonian and exterior equation), not separate conclusions."
     },
     {
       "id": "end-blocks--constant-projection",
       "title": "Equal-end cylindrical strips have constant projection",
-      "statement": "The whole compactified planar projection of each required actual equal-end cylindrical strip is constant.",
-      "status": "proved",
+      "statement": "For every parameter p of the retained end family, every stage s and every Hilbert parameter b, every equal-end strip of the member F(p, s)(b) — every outgoing strip, whose projection is the unique outgoing crossing, and every incoming strip whose two chords have equal planar end coordinates — has constant planar projection on the whole compactified source.",
+      "status": "open",
       "needs": [
         "end-blocks--constant-boundary-interval",
         "planar-fibre-rigidity",
-        "cylindrical-test-curves--admissible-perturbations"
+        "cylindrical-test-curves--admissible-perturbations",
+        "cylindrical-window--hamiltonian",
+        "cylindrical-window--complex-structure"
       ],
       "files": [
         "JainFirst/Pairwise/NativePlanarRigidity.lean",
@@ -17644,11 +17781,34 @@
         "JainFirst/Pairwise/NativeCylindricalActualEndAudit.lean",
         "JainFirst/Pairwise/NativeCylindricalAdmissibleEndGeometry.lean"
       ],
-      "evidence": "Every actual equal-end incoming strip of the same family has constant planar projection on the full compactified source. Every outgoing strip lies over the unique original outgoing crossing. The native equation, original trace exclusions and lower-boundary rigidity prove these statements for all supported perturbations. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json.",
+      "evidence": "Open (consult 023): the member contract is not proved. The generic theorems of NativeCylindricalDiagonalActual.lean take any datum with zero Hamiltonian and the exterior equation; the member versions of those are cylindrical-window--hamiltonian and cylindrical-window--complex-structure. Proved over the Cayley seed — scoped evidence, for the seed families F(0, s) around actualSharedData = A(0, s) only, not for the members F(p, s)(b) with p ≠ 0: seed statement: \"The whole compactified planar projection of each required actual equal-end cylindrical strip is constant.\" Seed proof: Every actual equal-end incoming strip of the same family has constant planar projection on the full compactified source. Every outgoing strip lies over the unique original outgoing crossing. The native equation, original trace exclusions and lower-boundary rigidity prove these statements for all supported perturbations. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json. Recorded from the decision of consult 023 (GPT Astra 6 on the owner's delegation, confirmed by the owner; cylindricalRetyping in evidence/complete-source-audit.json). Decision and audit: blueprint/evidence/cylindrical-retyping-decision.md.",
       "legacyId": "end-blocks",
       "group": "Replacing one edge",
       "paper": "s31",
-      "paperLabel": "§3.1"
+      "paperLabel": "§3.1",
+      "assumptions": "Same retained height a, collar U, end family Q, constructed data A(p, s) and admissible families F(p, s) of cylindrical-test-curves--aligned-reference-cylinder for all parameters (p, b); nothing is re-selected, and no height selector is invoked again. Selection order (consults 021–023): height a; collar U; end family Q(p) and families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s; every downstream action uses A*_s = F(p*, s)(b*_s). Only the constant projection: the emptiness of the forbidden incoming carrier is end-blocks--triangular-order."
+    },
+    {
+      "id": "end-blocks--triangular-order",
+      "title": "No incoming strip in the forbidden direction",
+      "statement": "For every parameter p of the retained end family, every proper stage s (edge ∉ s) and every Hilbert parameter b, the member F(p, s)(b) has no incoming strip whose negative end is a chord over the torus crossing and whose positive end is a chord over the antidiagonal crossing.",
+      "status": "open",
+      "needs": [
+        "cylindrical-window--hamiltonian",
+        "cylindrical-window--complex-structure",
+        "cylindrical-test-curves--unique-crossings"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeCylindricalDiagonalActual.lean",
+        "JainFirst/Pairwise/NativeCylindricalTestConfiguration.lean",
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleEndGeometry.lean"
+      ],
+      "evidence": "Not proved for the members. Generic incoming_torus_to_antidiagonal_empty (NativeCylindricalDiagonalActual.lean:191; incoming_end_order :130, incoming_crossing_order NativeCylindricalTestConfiguration.lean:136); proved over the seed only: incoming_forbidden_empty (NativeCylindricalAdmissibleEndGeometry.lean:86); manuscript :1195–1210. Statement referee rtref (required change M4): blueprint/evidence/cylindrical-retyping-referee.md.",
+      "legacyId": "end-blocks",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "assumptions": "Same retained height a, collar U, end family Q, constructed data A(p, s) and admissible families F(p, s) of cylindrical-test-curves--aligned-reference-cylinder for all parameters (p, b); nothing is re-selected, and no height selector is invoked again. Selection order (consults 021–023): height a; collar U; end family Q(p) and families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s; every downstream action uses A*_s = F(p*, s)(b*_s). The zero block of the triangular order of the two-end complex (manuscript s2_flows_bridgeless_graphs.tex:1195–1210); the generic theorem takes any datum with zero Hamiltonian and the exterior equation, whose member versions are cylindrical-window--hamiltonian and cylindrical-window--complex-structure."
     },
     {
       "id": "planar-fibre-rigidity",
@@ -18047,12 +18207,12 @@
       "status": "open",
       "needs": [
         "cylindrical-continuation-energy--fixed-boundary-collar",
-        "cylindrical-test-curves--whole-cylindrical-chords-finite"
+        "cylindrical-test-curves--member-chords-finite"
       ],
       "files": [
         "JainFirst/Floer/ContinuationEnds.lean"
       ],
-      "evidence": "Open actual application. The cited supporting declarations do not establish this selected-data construction; exact source hypotheses are recorded in evidence/complete-source-audit.json.",
+      "evidence": "Open actual application. The cited supporting declarations do not establish this selected-data construction; exact source hypotheses are recorded in evidence/complete-source-audit.json. Update, 5 Dec (consult 023): the finite chord carriers at the cylindrical endpoint A*_s are cylindrical-test-curves--member-chords-finite (not the seed cylindrical-test-curves--whole-cylindrical-chords-finite).",
       "legacyId": "cylindrical-continuation-energy",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -19714,14 +19874,11 @@
     {
       "id": "cylindrical-window--end-bounds",
       "title": "Bound the actual planar chord ends",
-      "statement": "The planar projections of all required actual chord ends lie in the prescribed common rectangle.",
+      "statement": "For every strip datum with zero Hamiltonian on the cylindrical ambient, the planar projection of every complete chord between the lower graph of any interpolation profile (both test graphs included) and the upper trace lies in the prescribed common rectangle of radii W.C + 2 and W.H.",
       "status": "proved",
       "needs": [
         "cylindrical-test-curves",
-        "cylindrical-test-curves--admissible-perturbations",
-        "projected-floer-equation",
-        "cylindrical-test-curves--perturbation-end-readback",
-        "cylindrical-test-curves--perturbation-lower-readback"
+        "projected-floer-equation"
       ],
       "files": [
         "JainFirst/Pairwise/NativeFloerConfinement.lean",
@@ -19729,12 +19886,12 @@
         "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowGeometry.lean",
         "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean"
       ],
-      "evidence": "All complete original chord paths of every retained family member lie in the same explicit rectangle W.C+2 by W.H. Their full ODE makes them constant because the original Hamiltonian is zero; actual lower/upper intersection geometry bounds their positions. The same proof covers the complete continuation endpoint carriers. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json.",
+      "evidence": "All complete original chord paths of every retained family member lie in the same explicit rectangle W.C+2 by W.H. Their full ODE makes them constant because the original Hamiltonian is zero; actual lower/upper intersection geometry bounds their positions. The same proof covers the complete continuation endpoint carriers. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json. Update, 5 Dec (consult 023): stated for every zero-Hamiltonian datum. The proof uses only chord_constant_of_zeroHamiltonian and intersection_mem_commonWindow (NativeCylindricalAdmissibleWindowGeometry.lean:172, :124), not the perturbation readbacks (NativeCylindricalAdmissibleReadback.lean:175, :239) and not the admissible family (the file imports only NativeCylindricalTestConfiguration and NativeFloerConfinement), whose arrows are removed; the seed instance ActualFamily.hamiltonian_zero (NativeCylindricalAdmissibleReadback.lean:114) is no longer a check.",
       "legacyId": "cylindrical-window",
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1",
-      "assumptions": "Use the same actual selected test curves, perturbation family and original end data."
+      "assumptions": "Generic in the datum (scope sentence of consult 023, audit class G): the members F(p, s)(b) are covered once their Hamiltonian vanishes (cylindrical-window--hamiltonian, an input of cylindrical-window beside this action). The same test window and labels; the rectangle is chosen before any parameter or solution."
     },
     {
       "id": "cylindrical-window--boundary-tails",
@@ -19743,17 +19900,14 @@
       "status": "proved",
       "needs": [
         "cylindrical-test-curves",
-        "cylindrical-test-curves--admissible-perturbations",
-        "projected-floer-equation",
-        "cylindrical-test-curves--perturbation-end-readback",
-        "cylindrical-test-curves--perturbation-lower-readback"
+        "projected-floer-equation"
       ],
       "files": [
         "JainFirst/Pairwise/NativeFloerConfinement.lean",
         "JainFirst/Pairwise/NativeContinuationConfinement.lean",
         "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowGeometry.lean"
       ],
-      "evidence": "All actual lower interpolation tracks and the full upper trace have height bounded by W.H. Beyond W.C+2 their heights belong to the same finite set {-W.H,W.H,0,8R Im(rotation),-4R Im(rotation)}, chosen independently of parameters and solutions. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json.",
+      "evidence": "All actual lower interpolation tracks and the full upper trace have height bounded by W.H. Beyond W.C+2 their heights belong to the same finite set {-W.H,W.H,0,8R Im(rotation),-4R Im(rotation)}, chosen independently of parameters and solutions. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json. Update, 5 Dec (consult 023): the proof is lower_track_bounds and upper_track_bounds (NativeCylindricalAdmissibleWindowGeometry.lean:93, :103), about the planar boundary tracks only, with no strip datum; it does not use the perturbation readbacks or the admissible family, whose arrows are removed.",
       "legacyId": "cylindrical-window",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -19763,14 +19917,13 @@
     {
       "id": "cylindrical-window--complex-structure",
       "title": "Intertwine the actual exterior projection",
-      "statement": "On the actual chosen exterior region the planar projection intertwines the native almost complex structure with the standard planar structure.",
-      "status": "proved",
+      "statement": "For every parameter p of the retained end family, every stage s and every Hilbert parameter b, outside the common rectangle the planar projection intertwines the complex structure of the member F(p, s)(b), and of every continuation formed within the family F(p, s), with the standard planar structure i.",
+      "status": "open",
       "needs": [
         "cylindrical-test-curves",
         "cylindrical-test-curves--admissible-perturbations",
         "projected-floer-equation",
-        "cylindrical-test-curves--perturbation-end-readback",
-        "cylindrical-test-curves--perturbation-lower-readback"
+        "cylindrical-test-curves--aligned-reference-cylinder"
       ],
       "files": [
         "JainFirst/Pairwise/NativeFloerConfinement.lean",
@@ -19778,24 +19931,23 @@
         "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowFamily.lean",
         "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowContinuation.lean"
       ],
-      "evidence": "Every family member and every constructed same-family continuation obeys the native exterior projection equation outside the same common rectangle. Its complement lies in the frozen original exterior, so the exact equation follows from the actual original datum. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json.",
+      "evidence": "Open (consult 023): the member contract is not proved. After the generalization it is the seed argument (window_exterior_J, domainContinuation_exterior_J; exterior_J uses only Family.exterior_readback and shared_projection_J) at the member references. Proved over the Cayley seed — scoped evidence, for the seed families F(0, s) around actualSharedData = A(0, s) only, not for the members F(p, s)(b) with p ≠ 0: seed statement: \"On the actual chosen exterior region the planar projection intertwines the native almost complex structure with the standard planar structure.\" Seed proof: Every family member and every constructed same-family continuation obeys the native exterior projection equation outside the same common rectangle. Its complement lies in the frozen original exterior, so the exact equation follows from the actual original datum. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json. Recorded from the decision of consult 023 (GPT Astra 6 on the owner's delegation, confirmed by the owner; cylindricalRetyping in evidence/complete-source-audit.json). Decision and audit: blueprint/evidence/cylindrical-retyping-decision.md.",
       "legacyId": "cylindrical-window",
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1",
-      "assumptions": "Use the same actual selected test curves, perturbation family and original end data."
+      "assumptions": "Same retained height a, collar U, end family Q, constructed data A(p, s) and admissible families F(p, s) of cylindrical-test-curves--aligned-reference-cylinder for all parameters (p, b); nothing is re-selected, and no height selector is invoked again. Selection order (consults 021–023): height a; collar U; end family Q(p) and families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s; every downstream action uses A*_s = F(p*, s)(b*_s). The complement of the rectangle lies in the frozen exterior, where every member equals A(p, s) (Family.exterior_readback) and A(p, s) satisfies the planar projection equation of the edge-first datum; the perturbation readbacks are not used."
     },
     {
       "id": "cylindrical-window--hamiltonian",
-      "title": "Annihilate the exterior Hamiltonian projection",
-      "statement": "On the actual chosen exterior region the planar projection annihilates the Hamiltonian vector field.",
-      "status": "proved",
+      "title": "Every cylindrical member has zero Hamiltonian",
+      "statement": "For every parameter p of the retained end family, every stage s and every Hilbert parameter b, the Hamiltonian of the member F(p, s)(b) and of every continuation formed within the family F(p, s) is zero, so its Hamiltonian vector field, and the planar projection of that field on the exterior region, vanish.",
+      "status": "open",
       "needs": [
         "cylindrical-test-curves",
         "cylindrical-test-curves--admissible-perturbations",
         "projected-floer-equation",
-        "cylindrical-test-curves--perturbation-end-readback",
-        "cylindrical-test-curves--perturbation-lower-readback"
+        "cylindrical-test-curves--aligned-reference-cylinder"
       ],
       "files": [
         "JainFirst/Pairwise/NativeFloerConfinement.lean",
@@ -19803,12 +19955,12 @@
         "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean",
         "JainFirst/Pairwise/NativeCylindricalAdmissibleWindowContinuation.lean"
       ],
-      "evidence": "The original full Hamiltonian is zero for every family member and every constructed same-family continuation. Its actual Hamiltonian vector field, and hence its planar projection, vanish everywhere, including the required exterior. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json.",
+      "evidence": "Open (consult 023): the member contract is not proved. After the generalization it is the seed argument (hamiltonian_zero, projection_H, domainContinuation_projection_H; hamiltonian_zero uses only sameHamiltonian, not the readbacks): every member has the Hamiltonian of A(p, s), that of the final frames. Proved over the Cayley seed — scoped evidence, for the seed families F(0, s) around actualSharedData = A(0, s) only, not for the members F(p, s)(b) with p ≠ 0: seed statement: \"On the actual chosen exterior region the planar projection annihilates the Hamiltonian vector field.\" Seed proof: The original full Hamiltonian is zero for every family member and every constructed same-family continuation. Its actual Hamiltonian vector field, and hence its planar projection, vanish everywhere, including the required exterior. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json. Recorded from the decision of consult 023 (GPT Astra 6 on the owner's delegation, confirmed by the owner; cylindricalRetyping in evidence/complete-source-audit.json). Decision and audit: blueprint/evidence/cylindrical-retyping-decision.md.",
       "legacyId": "cylindrical-window",
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1",
-      "assumptions": "Use the same actual selected test curves, perturbation family and original end data."
+      "assumptions": "Same retained height a, collar U, end family Q, constructed data A(p, s) and admissible families F(p, s) of cylindrical-test-curves--aligned-reference-cylinder for all parameters (p, b); nothing is re-selected, and no height selector is invoked again. Selection order (consults 021–023): height a; collar U; end family Q(p) and families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s; every downstream action uses A*_s = F(p*, s)(b*_s). Consult 023: the vanishing of the Hamiltonian of the members belongs to this action (it is not a conjunct of the readbacks or of the constructor)."
     },
     {
       "id": "ordinary-index-two-bubble-control--critical-disc-witness--map-convergence",
@@ -20187,12 +20339,12 @@
       "status": "open",
       "needs": [
         "cylindrical-test-curves--all-strip-fredholm",
-        "cylindrical-test-curves--whole-cylindrical-chords-finite",
         "native-labelled-square",
         "trace-maslov",
         "degree-energy-bound--vertex-maslov-degree",
         "degree-energy-bound--stage-maslov-degree",
-        "degree-energy-bound--compact-stage-class-area"
+        "degree-energy-bound--compact-stage-class-area",
+        "cylindrical-test-curves--member-chords-finite"
       ],
       "files": [
         "JainFirst/Pairwise/MixedStageCobordismRelativeSelectedUniformSignedIndex.lean",
@@ -20241,7 +20393,7 @@
         "JainFirst/Pairwise/NativeCylindricalFactorTrine.lean",
         "JainFirst/Pairwise/NativeCylindricalFactorWinding.lean"
       ],
-      "evidence": "The actual factor calibrations are now constructed: movedLower_factorMaslovArea uses the literal original forward Hamiltonian image of the vertex trine product followed by the actual selected-edge regrouping; remaining_factorMaslovArea uses the original full stage with the selected edge inserted, freezes its actual antipodal pair and proves original area, derivative, tangent-plane and squared-determinant slice naturality. The exact existing LowerFactorMaslovArea and RestFactorMaslovArea interfaces are checked by the Contracts consumer. No factor monotonicity, numerical Maslov agreement or transported-section conclusion is assumed. The lower theorem quantifies over arbitrary original StripData; the remaining factor is independent of seed data, so both survive the recorded aligned-end-reference generalization. The generic chain energy/index deduction still requires attachment to the same actual selected cylindrical member, its literal branes/tangent sections, original operators, weight and matched chain. That full action stays Open. Earlier full-product/slice-generation and readback records remain in cross-block-factor-reduction.json and cross-block-energy-readback.json. Exact fresh strict builds, exhaustive actual-origin/export/kind/recursive-axiom audits and independent same-witness reviews: evidence/native-paper-frontier.json and evidence/native-paper-frontier.md.",
+      "evidence": "The actual factor calibrations are now constructed: movedLower_factorMaslovArea uses the literal original forward Hamiltonian image of the vertex trine product followed by the actual selected-edge regrouping; remaining_factorMaslovArea uses the original full stage with the selected edge inserted, freezes its actual antipodal pair and proves original area, derivative, tangent-plane and squared-determinant slice naturality. The exact existing LowerFactorMaslovArea and RestFactorMaslovArea interfaces are checked by the Contracts consumer. No factor monotonicity, numerical Maslov agreement or transported-section conclusion is assumed. The lower theorem quantifies over arbitrary original StripData; the remaining factor is independent of seed data, so both survive the recorded aligned-end-reference generalization. The generic chain energy/index deduction still requires attachment to the same actual selected cylindrical member, its literal branes/tangent sections, original operators, weight and matched chain. That full action stays Open. Earlier full-product/slice-generation and readback records remain in cross-block-factor-reduction.json and cross-block-energy-readback.json. Exact fresh strict builds, exhaustive actual-origin/export/kind/recursive-axiom audits and independent same-witness reviews: evidence/native-paper-frontier.json and evidence/native-paper-frontier.md. Update, 5 Dec (consult 023): the complete finite chord carrier of the selected datum A*_s is cylindrical-test-curves--member-chords-finite (not the seed cylindrical-test-curves--whole-cylindrical-chords-finite).",
       "legacyId": "cross-block-bubbles",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -21187,7 +21339,7 @@
     {
       "id": "continuation-data",
       "title": "Construct the admissible continuation family",
-      "statement": "Unconditionally construct one admissible separable-Hilbert-parameterized family K_b (b : HilbertParameters) of native continuation data joining every required ordered pair of retained endpoint data: (0) every ordered pair of compact fixed-boundary strip data on Dart E → UnitSphere; (1) every ordered pair of OrdinaryStageFamily members across arbitrary parameters and stages, retaining the fixed round product structure J₀ at t = 0 and t = 1 for every b and longitudinal slice; (2) every ordinary-to-cylindrical physical end pair (P.data s, originalHeightData) and final-time frame pair (chordFinalFrameData (P.data s), originalFinalData) in both directions; and (3) both moving-boundary cylindrical comparison directions over actualSharedData and the constructed lowerBrane and upperBrane embeddings, with exact negative/positive collars, joint C^∞ moving profile matching cylindricalTestComplexShear, unchanged planar split and lower/end-fibre complex structures, uniform planar confinement to window (W.C + 3) (W.H + 1), guaranteed nonempty open free-region visit inside sourceCore, linear curvature cost bounds, and dense localized Hamiltonian directions.",
+      "statement": "Unconditionally construct one admissible separable-Hilbert-parameterized family K_b (b : HilbertParameters) of native continuation data joining every required ordered pair of retained endpoint data: (0) every ordered pair of compact fixed-boundary strip data on Dart E → UnitSphere; (1) every ordered pair of OrdinaryStageFamily members across arbitrary parameters and stages, retaining the fixed round product structure J₀ at t = 0 and t = 1 for every b and longitudinal slice; (2) every ordinary-to-cylindrical physical end pair (P.data s, originalHeightData) and final-time frame pair (chordFinalFrameData (P.data s), originalFinalData) in both directions, at the seed end data Q(0) (at a member Q(p) such a pair is an instance of (0)); and (3) both moving-boundary cylindrical comparison directions over actualSharedData (the seed baseline A(0, s) only; the selected member A*_s is joined by cylindrical-test-curves--selected-comparison-endpoints) and the constructed lowerBrane and upperBrane embeddings, with exact negative/positive collars, joint C^∞ moving profile matching cylindricalTestComplexShear, unchanged planar split and lower/end-fibre complex structures, uniform planar confinement to window (W.C + 3) (W.H + 1), guaranteed nonempty open free-region visit inside sourceCore, linear curvature cost bounds, and dense localized Hamiltonian directions.",
       "status": "proved",
       "needs": [
         "ordinary-stage-data",
@@ -21295,7 +21447,9 @@
         "continuation-data",
         "continuation-analysis--common-weight",
         "continuation-analysis--end-jets",
-        "cylindrical-test-curves--selected-comparison-endpoints"
+        "cylindrical-test-curves--selected-comparison-endpoints",
+        "cylindrical-test-curves--member-frozen-neighbourhoods",
+        "cylindrical-test-curves--member-chord-protection"
       ],
       "files": [
         "JainFirst/Pairwise/HamiltonianImageContinuationWeightedSection.lean",
@@ -21303,7 +21457,7 @@
         "JainFirst/Pairwise/HamiltonianImageContinuationTrineParameterSection.lean"
       ],
       "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Construct the physical tubes/frames and exact coefficient identities for all required actual branes and tracks, retaining the native endpoint paths and tangent planes. The section includes the admissible perturbation parameters and its derivative is the literal derivative of that same residual, not an ordinary zero-H or trine model.",
-      "evidence": "Open full-product realization. WeightedSection:58 proves a smooth-core residual identity for a supplied tube/background and exact coefficients. TrineNativeSection:118 and TrineParameterSection:179 construct only the fixed trine/equator application with exact collars and a supplied geometric first-jet bound. Update, 5 Dec (statement referee of cylindrical-test-curves--all-strip-fredholm): the moving-boundary cylindrical comparison families of continuation-data item (3) join the baseline actualSharedData at both collars (CylindricalContinuationFamily, JainFirst/Unconditional/ContinuationData/Interfaces.lean), while the cylindrical counts, regularity and cross-block actions use the selected member of cylindrical-test-curves--all-strip-regularity. The new Open action cylindrical-test-curves--selected-comparison-endpoints (the comparison families with collars equal to the selected member) is added as an input; this action's status and statement are unchanged. Update, 5 Dec: continuation-analysis--common-weight (JainFirst/Unconditional/ContinuationWeight) and continuation-analysis--end-jets (JainFirst/Unconditional/ContinuationEndJets) are now Formalized, supplying the downward-closed common weight cap β > 0 (covering all ordinary stages including s = ∅, retained cylindrical compact physical/final ends, and baseline edge-first actualSharedData ends) and all-order ambient readout / native extChartAt exponential end jets above δ plus map-side global first-jet bounds for every full native solution of every K_b from continuation-data. Constructing the full physical tubes/transports/sections (including the feature-map hB bound from map jets + StripProductTransport and A*-collared families from cylindrical-test-curves--selected-comparison-endpoints) remains with this action.",
+      "evidence": "Open full-product realization. WeightedSection:58 proves a smooth-core residual identity for a supplied tube/background and exact coefficients. TrineNativeSection:118 and TrineParameterSection:179 construct only the fixed trine/equator application with exact collars and a supplied geometric first-jet bound. Update, 5 Dec (statement referee of cylindrical-test-curves--all-strip-fredholm): the moving-boundary cylindrical comparison families of continuation-data item (3) join the baseline actualSharedData at both collars (CylindricalContinuationFamily, JainFirst/Unconditional/ContinuationData/Interfaces.lean), while the cylindrical counts, regularity and cross-block actions use the selected member of cylindrical-test-curves--all-strip-regularity. The new Open action cylindrical-test-curves--selected-comparison-endpoints (the comparison families with collars equal to the selected member) is added as an input; this action's status and statement are unchanged. Update, 5 Dec: continuation-analysis--common-weight (JainFirst/Unconditional/ContinuationWeight) and continuation-analysis--end-jets (JainFirst/Unconditional/ContinuationEndJets) are now Formalized, supplying the downward-closed common weight cap β > 0 (covering all ordinary stages including s = ∅, retained cylindrical compact physical/final ends, and baseline edge-first actualSharedData ends) and all-order ambient readout / native extChartAt exponential end jets above δ plus map-side global first-jet bounds for every full native solution of every K_b from continuation-data. Constructing the full physical tubes/transports/sections (including the feature-map hB bound from map jets + StripProductTransport and A*-collared families from cylindrical-test-curves--selected-comparison-endpoints) remains with this action. Update, 5 Dec (consult 023, statement referee rtref, L2): the chord end operators of the selected member A*_s = F(p*, s)(b*_s) equal those of the seed baseline A(0, s), because A*_s equals A(0, s) off the common frozen set K(s) (cylindrical-test-curves--member-frozen-neighbourhoods), which avoids the chords (cylindrical-test-curves--member-chord-protection); so the continuation weight cap computed at the seed baseline applies to the A*-collared families of cylindrical-test-curves--selected-comparison-endpoints; this identification is proved here, where it is used. Target to be confirmed with the continuation lane.",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -21663,13 +21817,13 @@
       "statement": "For each ordered pair of distinct original cross-block chords of the same selected zero-H cylindrical datum A, the entire full-index-one native strip carrier modulo longitudinal translation is finite.",
       "status": "open",
       "needs": [
-        "cylindrical-test-curves--whole-cylindrical-chords-finite",
         "cylindrical-test-curves--all-strip-fredholm",
         "cylindrical-test-curves--all-strip-regularity",
         "cylindrical-window",
         "cross-block-bubbles--relative-chain-energy-index",
         "degree-energy-bound--compact-stage-class-area",
-        "trace-maslov--image-even-integers"
+        "trace-maslov--image-even-integers",
+        "cylindrical-test-curves--member-chords-finite"
       ],
       "files": [
         "JainFirst/Unconditional/CrossBlock/Interface.lean",
@@ -21678,7 +21832,7 @@
         "JainFirst/NativeInterface/V2/Boundary.lean"
       ],
       "assumptions": "Keep the same full original A, lower/upper analytic branes, physical-family selection, full ordered chord paths and one original positive δ from the common admissible window. Count the whole full-index-one quotient, across all realized classes, with no energy cutoff or fresh selector. Use RelativeChainEnergyIndex to derive equal physical energy for same-ended index-one strips (or an empty fibre), the actual common compact window, and the same operators for regularity/isolation. This action must prove the index-one compactness/no-bubble application and the actual quotient isolation needed for finiteness. The exact index-two concentration theorem and index-two ProfileBubbleMass do not discharge that index-one application. Generator-carrier finiteness alone is not strip-quotient finiteness.",
-      "evidence": "Open same-A rigid-finiteness construction. TotalIndex.energy_eq_of_levelIndex_eq:132 gives equality of original energy for any same-ended equal-index pair, including index one. Interface.levelIndex:97 and AllStripsRegular:144 fix the physical selection/weight. MassClosed.exists_retained_chain_two_pi_literal_of_window:154 explicitly assumes source index two at181–184, so it is only supporting geometry, not an index-one theorem. Boundary.finite_rigid_of_finiteRealizedClasses:535 illustrates whole-carrier finiteness requirements and does not construct this cylindrical quotient.",
+      "evidence": "Open same-A rigid-finiteness construction. TotalIndex.energy_eq_of_levelIndex_eq:132 gives equality of original energy for any same-ended equal-index pair, including index one. Interface.levelIndex:97 and AllStripsRegular:144 fix the physical selection/weight. MassClosed.exists_retained_chain_two_pi_literal_of_window:154 explicitly assumes source index two at181–184, so it is only supporting geometry, not an index-one theorem. Boundary.finite_rigid_of_finiteRealizedClasses:535 illustrates whole-carrier finiteness requirements and does not construct this cylindrical quotient. Update, 5 Dec (consult 023): the finite chord carrier of the selected datum A*_s is cylindrical-test-curves--member-chords-finite (not the seed cylindrical-test-curves--whole-cylindrical-chords-finite).",
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1",
@@ -25075,7 +25229,6 @@
             "cylindrical-test-curves--literal-product-split",
             "cylindrical-test-curves--whole-end-paths",
             "cylindrical-test-curves--moving-lower-readback",
-            "cylindrical-test-curves--actual-ambient-extension",
             "cylindrical-test-curves--actual-brane-attachment",
             "cylindrical-test-curves--admissible-perturbations"
           ],
@@ -27889,30 +28042,22 @@
         {
           "path": "JainFirst/Pairwise/NativeCylindricalSelectedEdgeReindex.lean",
           "sourceSha256": "64938ea44a5869223b410bc2fca91191b1990ab2af99d9a1c2ce1c66429411e9",
-          "activeSupport": [
-            "cylindrical-test-curves--actual-ambient-extension"
-          ]
+          "activeSupport": []
         },
         {
           "path": "JainFirst/Pairwise/NativeCylindricalEdgeFirstSplitData.lean",
           "sourceSha256": "5e6344a0ccb60c601f6a6c2e83dd56f12201c402ed5dc49b9662d2a1874e4917",
-          "activeSupport": [
-            "cylindrical-test-curves--actual-ambient-extension"
-          ]
+          "activeSupport": []
         },
         {
           "path": "JainFirst/Pairwise/NativeCylindricalOriginalEndSplitData.lean",
           "sourceSha256": "1e2f429375d1370ae1a9db0418ba939d91845d3fe76bc0b7e2f3aab1d1b592f8",
-          "activeSupport": [
-            "cylindrical-test-curves--actual-ambient-extension"
-          ]
+          "activeSupport": []
         },
         {
           "path": "JainFirst/Pairwise/NativeCylindricalAmbientExtensionOriginAudit.lean",
           "sourceSha256": "ebf00001b2d6b22cbee7a161552729b3d997e1f3164e844d5011ed8c53fb36b1",
-          "activeSupport": [
-            "cylindrical-test-curves--actual-ambient-extension"
-          ]
+          "activeSupport": []
         }
       ]
     },
