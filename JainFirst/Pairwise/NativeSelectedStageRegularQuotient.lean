@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Analysis.RegularRepresentedQuotient
 public import JainFirst.Pairwise.NativeSelectedStageRepresentedQuotient
+public import JainFirst.Pairwise.NativeSelectedStageActualWeightedInverse
 public import JainFirst.Pairwise.NativeSelectedStageControlledQuotient
 public import JainFirst.Pairwise.NativeSelectedStageSmoothNativeZero
 public import JainFirst.Floer.SplitProductStationaryInsertion
@@ -25,6 +26,7 @@ open JainFirst.Floer JainFirst.Floer.V4 JainFirst.NativeInterface.V2 JainFirst.A
 open JainFirst.Unconditional.OrdinaryStage JainFirst.Unconditional.SelectedWeight
 open JainFirst.Unconditional.SelectedSection JainFirst.Unconditional.SelectedTranslation
 open JainFirst.Pairwise.NativeSelectedStageSmooth
+open JainFirst.Pairwise.NativeSelectedStageInverse
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -54,34 +56,33 @@ local instance nativeSelectedStageRegularQuotientManifold :
   exact TauCeti.instIsManifoldPi (I := fun _ : D ↦ 𝓡 2) (M := fun _ : D ↦ UnitSphere)
 
 /-- For the original selected section with onto linearization, the
-native quotient near a nonstationary proper-stage strip has a chart
+native quotient near a nonstationary strip has a chart
 modelled on the finite kernel of its exact phase-restricted derivative.
 The inverse is represented smoothly in the original weighted space. -/
-theorem exists_selectedStage_regularQuotient_atPhase
-    {axes : D → Vec3} {εL : ℝ} {F : TrineAmbient.TrineKleinHilbertHeightFamily εL}
-    {aL : JainFirst.Analysis.HilbertParameters}
-    (P : OrdinaryStageFamily G φ axes F aL) {δ : ℝ} (hw : StageWeight G φ P δ)
-    {stage : Finset E} (hs : stage ≠ ∅) {i o : mixedStageChord G (P.data stage) stage}
-    (u : Strip (P.data stage) i o) (hn : u.Nonstationary)
-    (hOn : Surjective (selectedSection G φ P hw hs u).linearization)
-    (Q : ActualPhase (selectedSection G φ P hw hs u) (selectedOrbit G φ P hw hs u))
-    (controls : Set {v : Strip (P.data stage) i o // v.Nonstationary})
+theorem exists_completedPhysicalSection_regularQuotient_atPhase
+    {axes : D → Vec3} {A : StripData σ} {stage : Finset E}
+    {i o : mixedStageChord G A stage} {u : Strip A i o} {δ : ℝ}
+    (C : CompletedPhysicalSection G φ axes u δ) (hn : u.Nonstationary)
+    (hFred : C.linearization.IsFredholm) (hOn : Surjective C.linearization)
+    {orbit : StripW1p δ C.planes 4} (hOrbit : C.linearization orbit = 0)
+    (Q : ActualPhase C orbit) (hInverse : HasActualWeightedInverse G φ C)
+    (hRecovery : ∀ b ∈ Q.window, C.chart.sectionMap b = 0 →
+      ∃ v : Strip A i o, v.map = C.chart.map b)
+    (controls : Set {v : Strip A i o // v.Nonstationary})
     (hControls : IsOpen controls) (hCentreControls : ⟨u,hn⟩ ∈ controls) :
-    let C := selectedSection G φ P hw hs u
-    ∃ (Nbh : Set {v : Strip (P.data stage) i o // v.Nonstationary}),
+    ∃ (Nbh : Set {v : Strip A i o // v.Nonstationary}),
       IsOpen Nbh ∧ Nbh ⊆ controls ∧
-        InjOn (stripPoint (P.data stage) i o) (Nbh ∩ {v | Q.phase 0 v.val.map = 0}) ∧
+        InjOn (stripPoint A i o) (Nbh ∩ {v | Q.phase 0 v.val.map = 0}) ∧
       Nonempty (RegularQuotientCoordinates (X := Q.slice.ker) (C.linearization.comp Q.slice.ker.subtypeL)
-        (stripPoint (P.data stage) i o ⟨u,hn⟩) (fun (b : Q.slice.ker) q ↦
+        (stripPoint A i o ⟨u,hn⟩) (fun (b : Q.slice.ker) q ↦
           b.val ∈ Q.window ∧ C.chart.sectionMap b.val = 0 ∧
-          ∃ v : {v : Strip (P.data stage) i o // v.Nonstationary},
-            v ∈ Nbh ∧ C.chart.map b.val = v.val.map ∧ q = stripPoint (P.data stage) i o v)) := by
-  let C := selectedSection G φ P hw hs u
+          ∃ v : {v : Strip A i o // v.Nonstationary},
+            v ∈ Nbh ∧ C.chart.map b.val = v.val.map ∧ q = stripPoint A i o v)) := by
   let X := StripW1p δ C.planes 4
   let : CompleteSpace X := Submodule.topologicalClosure.completeSpace _
   obtain ⟨Nbh,O,hNbh,hSub,huNbh,hInj,hO,_,hb₀,H,hH⟩ :=
-    exists_selectedStage_controlledQuotient G φ P hw hs u hn Q controls hControls hCentreControls
-  let Strips := Strip (P.data stage) i o
+    exists_completedPhysicalSection_controlledQuotient G φ C hn Q hInverse controls hControls hCentreControls
+  let Strips := Strip A i o
   let Moving := {v : Strips // v.Nonstationary}
   let m (v : Strips) : Maps := v.map
   have hm : IsEmbedding m := by
@@ -111,8 +112,7 @@ theorem exists_selectedStage_regularQuotient_atPhase
     (C.tube.continuousOn_map.mono Q.window_region).comp hp.continuous.continuousOn
       (fun _ hz ↦ hz)
   have hActual (z : Z) (hz : z ∈ p ⁻¹' Q.window) : ∃ v : Strips, C.chart.map (p z) = m v := by
-    obtain ⟨v,hv⟩ := exists_nativeStrip_of_selectedZero G φ P hw hs u (p z)
-      (Q.window_region hz) z.property
+    obtain ⟨v,hv⟩ := hRecovery (p z) hz z.property
     exact ⟨v,hv.symm⟩
   have hRange : range j =
       {z | z ∈ p ⁻¹' Q.window ∧ ∃ v ∈ V, (C.chart.map ∘ p) z = m v} := by
@@ -133,16 +133,47 @@ theorem exists_selectedStage_regularQuotient_atPhase
   have hSmooth : ContDiffOn ℝ ∞ C.chart.sectionMap C.chart.region :=
     C.realized.2.2.2.2.2.2.2.1
   obtain ⟨hFin,_,⟨R⟩⟩ := exists_regularPhaseZeroCoordinates Q.slice
-    (selectedOrbit G φ P hw hs u) C.tube.region_isOpen C.tube.zero_mem_region
-    hSmooth C.hasFDerivAt (selectedSection_fredholm G φ P hw hs u).1 hOn
-    C.chart_centre.2.2 Q.slice_normalized (selectedOrbit_linearization G φ P hw hs u)
+    orbit C.tube.region_isOpen C.tube.zero_mem_region
+    hSmooth C.hasFDerivAt hFred hOn
+    C.chart_centre.2.2 Q.slice_normalized hOrbit
   have hj₀ : j b₀ = ⟨0,C.chart_centre.2.2⟩ := Subtype.ext (Subtype.ext rfl)
-  have hq₀ : q b₀ = stripPoint (P.data stage) i o ⟨u,hn⟩ :=
+  have hq₀ : q b₀ = stripPoint A i o ⟨u,hn⟩ :=
     hH b₀ ⟨u,hn⟩ huNbh C.chart_centre.2.1
   refine ⟨Nbh,hNbh,hSub,hInj,exists_regularRepresentedQuotientCoordinates R hFin j q hjOpen hq b₀ hj₀ hq₀ ?_⟩
   intro b
   obtain ⟨v,hv,hmv⟩ := b.property.2.2.2
   exact ⟨b.property.1,b.property.2.1,v,hv,hmv,hH b v hv hmv⟩
+
+/-- For the original selected section with onto linearization, the
+native quotient near a nonstationary proper-stage strip has a chart
+modelled on the finite kernel of its exact phase-restricted derivative.
+The inverse is represented smoothly in the original weighted space. -/
+theorem exists_selectedStage_regularQuotient_atPhase
+    {axes : D → Vec3} {εL : ℝ} {F : TrineAmbient.TrineKleinHilbertHeightFamily εL}
+    {aL : JainFirst.Analysis.HilbertParameters}
+    (P : OrdinaryStageFamily G φ axes F aL) {δ : ℝ} (hw : StageWeight G φ P δ)
+    {stage : Finset E} (hs : stage ≠ ∅) {i o : mixedStageChord G (P.data stage) stage}
+    (u : Strip (P.data stage) i o) (hn : u.Nonstationary)
+    (hOn : Surjective (selectedSection G φ P hw hs u).linearization)
+    (Q : ActualPhase (selectedSection G φ P hw hs u) (selectedOrbit G φ P hw hs u))
+    (controls : Set {v : Strip (P.data stage) i o // v.Nonstationary})
+    (hControls : IsOpen controls) (hCentreControls : ⟨u,hn⟩ ∈ controls) :
+    let C := selectedSection G φ P hw hs u
+    ∃ (Nbh : Set {v : Strip (P.data stage) i o // v.Nonstationary}),
+      IsOpen Nbh ∧ Nbh ⊆ controls ∧
+        InjOn (stripPoint (P.data stage) i o) (Nbh ∩ {v | Q.phase 0 v.val.map = 0}) ∧
+      Nonempty (RegularQuotientCoordinates (X := Q.slice.ker) (C.linearization.comp Q.slice.ker.subtypeL)
+        (stripPoint (P.data stage) i o ⟨u,hn⟩) (fun (b : Q.slice.ker) q ↦
+          b.val ∈ Q.window ∧ C.chart.sectionMap b.val = 0 ∧
+          ∃ v : {v : Strip (P.data stage) i o // v.Nonstationary},
+            v ∈ Nbh ∧ C.chart.map b.val = v.val.map ∧ q = stripPoint (P.data stage) i o v)) := by
+  let C := selectedSection G φ P hw hs u
+  exact exists_completedPhysicalSection_regularQuotient_atPhase G φ C hn
+    (selectedSection_fredholm G φ P hw hs u).1 hOn
+    (selectedOrbit_linearization G φ P hw hs u) Q
+    (exists_nativeSelectedStage_actualWeightedInverse G φ P hw hs u)
+    (fun b hb hz ↦ exists_nativeStrip_of_selectedZero G φ P hw hs u b (Q.window_region hb) hz)
+    controls hControls hCentreControls
 
 /-- For the original selected section with onto linearization, the
 native quotient near a nonstationary proper-stage strip has a chart
@@ -181,3 +212,8 @@ end JainFirst.Pairwise.NativeSelectedStageQuotient
 /-- info: 'JainFirst.Pairwise.NativeSelectedStageQuotient.exists_selectedStage_regularQuotient_atPhase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Pairwise.NativeSelectedStageQuotient.exists_selectedStage_regularQuotient_atPhase
+
+
+/-- info: 'JainFirst.Pairwise.NativeSelectedStageQuotient.exists_completedPhysicalSection_regularQuotient_atPhase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeSelectedStageQuotient.exists_completedPhysicalSection_regularQuotient_atPhase

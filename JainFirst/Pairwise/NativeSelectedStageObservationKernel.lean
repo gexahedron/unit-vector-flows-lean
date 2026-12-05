@@ -123,20 +123,20 @@ theorem exists_regionalPhysicalObservationKernel
 
 /-- The normalized translation phase can be chosen with its literal
 smooth ambient kernel, so its values on other shifted charts are smooth. -/
-theorem exists_actualPhase_with_literalKernel {a : D → Vec3} {εL : ℝ}
-    {F : TrineAmbient.TrineKleinHilbertHeightFamily εL} {aL : JainFirst.Analysis.HilbertParameters}
-    (P : OrdinaryStageFamily G φ a F aL) {δ : ℝ} (hw : StageWeight G φ P δ)
-    {s : Finset E} (hs : s ≠ ∅) {i o : mixedStageChord G (P.data s) s}
-    (u : Strip (P.data s) i o) (hn : u.Nonstationary) :
-    let C := selectedSection G φ P hw hs u
-    ∃ (Q : ActualPhase C (selectedOrbit G φ P hw hs u))
+theorem exists_completedPhysicalSection_phase_with_literalKernel
+    {axes : D → Vec3} {A : StripData σ} {stage : Finset E}
+    {i o : mixedStageChord G A stage} {u : Strip A i o} {δ : ℝ}
+    (C : CompletedPhysicalSection G φ axes u δ) (hδ : 0 ≤ δ)
+    (orbit : StripW1p δ C.planes 4) (hNonzero : orbit ≠ 0)
+    (f : ℝ → StripW1p δ C.planes 4) (hf0 : f 0 = 0)
+    (hDeriv : HasDerivAt f orbit 0)
+    (hLift : ∀ᶠ r in 𝓝 (0 : ℝ), C.chart.map (f r) = compactStripShift r u.map) :
+    ∃ (Q : ActualPhase C orbit)
       (K : Point × Ambient → ℝ) (S : Set Point),
       ContDiff ℝ ∞ K ∧ IsCompact S ∧ (∀ z y, z ∉ S → K (z,y) = 0) ∧
       ∀ a f, Q.phase a f = stripShiftIntegral K ds (ι ∘ stripMap f) a := by
-  let C := selectedSection G φ P hw hs u
-  let orbit := selectedOrbit G φ P hw hs u
   obtain ⟨β,hβ,hβc,ℓ,hSupp,_,hNorm⟩ :=
-    C.tube.exists_normalized_averagedSlice hw.1.le (selectedOrbit_ne_zero G φ P hw hs u hn)
+    C.tube.exists_normalized_averagedSlice hδ hNonzero
   let slice := (SpatialStripTube.averagedValueFunctional β hβ.continuous hβc ℓ).comp C.tube.fullBoundedValue
   obtain ⟨K,N,hK,hKS,hN,hN₀,hNR,hRead⟩ :=
     exists_regionalPhysicalObservationKernel G φ C β hβ hβc hSupp ℓ
@@ -148,32 +148,49 @@ theorem exists_actualPhase_with_literalKernel {a : D → Vec3} {εL : ℝ}
   have hv : Continuous (uncurry v) :=
     (sphereProductInclusion_contMDiff D).continuous.comp
       (continuous_eval.comp (continuous_fst.prodMk (hp.comp continuous_snd)))
-  obtain ⟨hCont,hContD,hDeriv⟩ := stripShiftIntegral_hasDerivAt_continuous K
+  obtain ⟨hCont,hContD,hDerivPhase⟩ := stripShiftIntegral_hasDerivAt_continuous K
     (hK.of_le (by simp)) hβc hKS ds v hv
   have hD : Continuous (fun p : ℝ × Maps ↦ deriv (fun a ↦ phase a p.2) p.1) :=
-    hContD.congr fun p ↦ (hDeriv p.1 p.2).deriv.symm
+    hContD.congr fun p ↦ (hDerivPhase p.1 p.2).deriv.symm
   have hZero : phase 0 u.map = 0 := by
     have H := hRead 0 hN₀
     rw [C.chart_centre.2.1] at H
     exact H.trans (map_zero slice)
   have hShift : ∀ a f, phase a f = phase 0 (compactStripShift a f) :=
     fun a f ↦ stripShiftIntegral_compactStripShift ι K f a
-  let f := selectedShiftLift G φ P hw hs u
-  have hf0 : f 0 = 0 := (selectedShiftLift_spec G φ P hw hs u).1
-  have hf : ContinuousAt f 0 := (selectedShiftLift_spec G φ P hw hs u).2.1
+  have hf : ContinuousAt f 0 := hDeriv.continuousAt
   have hfN : ∀ᶠ r in 𝓝 (0 : ℝ), f r ∈ N :=
     hf.preimage_mem_nhds (hN.mem_nhds (hf0.symm ▸ hN₀))
   have hEq : (fun r ↦ phase r u.map) =ᶠ[𝓝 (0 : ℝ)] (fun r ↦ slice (f r)) := by
-    filter_upwards [hfN,selectedShiftLift_eventually G φ P hw hs u] with r hr hrep
-    rw [hShift,hrep.2.1.symm]
+    filter_upwards [hfN,hLift] with r hr hrep
+    rw [hShift,hrep.symm]
     exact hRead (f r) hr
   have hSlope : HasDerivAt (fun r ↦ phase r u.map) 1 0 := by
-    have h := slice.hasFDerivAt.comp_hasDerivAt 0 (selectedShiftLift_hasDerivAt G φ P hw hs u)
+    have h := slice.hasFDerivAt.comp_hasDerivAt 0 hDeriv
     have hOne : slice orbit = 1 := hNorm
     rw [hOne] at h
     exact h.congr_of_eventuallyEq hEq
   exact ⟨⟨slice,phase,N,hN,hN₀,hNR,hNorm,hCont,hD,hZero,hSlope,hShift,hRead⟩,
     K,tsupport β,hK,hβc,hKS,fun _ _ ↦ rfl⟩
+
+/-- The normalized translation phase can be chosen with its literal
+smooth ambient kernel, so its values on other shifted charts are smooth. -/
+theorem exists_actualPhase_with_literalKernel {a : D → Vec3} {εL : ℝ}
+    {F : TrineAmbient.TrineKleinHilbertHeightFamily εL} {aL : JainFirst.Analysis.HilbertParameters}
+    (P : OrdinaryStageFamily G φ a F aL) {δ : ℝ} (hw : StageWeight G φ P δ)
+    {s : Finset E} (hs : s ≠ ∅) {i o : mixedStageChord G (P.data s) s}
+    (u : Strip (P.data s) i o) (hn : u.Nonstationary) :
+    let C := selectedSection G φ P hw hs u
+    ∃ (Q : ActualPhase C (selectedOrbit G φ P hw hs u))
+      (K : Point × Ambient → ℝ) (S : Set Point),
+      ContDiff ℝ ∞ K ∧ IsCompact S ∧ (∀ z y, z ∉ S → K (z,y) = 0) ∧
+      ∀ a f, Q.phase a f = stripShiftIntegral K ds (ι ∘ stripMap f) a := by
+  let C := selectedSection G φ P hw hs u
+  exact exists_completedPhysicalSection_phase_with_literalKernel G φ C hw.1.le
+    (selectedOrbit G φ P hw hs u) (selectedOrbit_ne_zero G φ P hw hs u hn)
+    (selectedShiftLift G φ P hw hs u) (selectedShiftLift_spec G φ P hw hs u).1
+    (selectedShiftLift_hasDerivAt G φ P hw hs u)
+    ((selectedShiftLift_eventually G φ P hw hs u).mono fun _ h ↦ h.2.1)
 
 end JainFirst.Pairwise.NativeSelectedStageSmooth
 
@@ -185,3 +202,8 @@ end JainFirst.Pairwise.NativeSelectedStageSmooth
 /-- info: 'JainFirst.Pairwise.NativeSelectedStageSmooth.exists_actualPhase_with_literalKernel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Pairwise.NativeSelectedStageSmooth.exists_actualPhase_with_literalKernel
+
+
+/-- info: 'JainFirst.Pairwise.NativeSelectedStageSmooth.exists_completedPhysicalSection_phase_with_literalKernel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeSelectedStageSmooth.exists_completedPhysicalSection_phase_with_literalKernel

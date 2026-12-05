@@ -19,7 +19,7 @@ open JainFirst.Floer JainFirst.Floer.V4 JainFirst.NativeInterface.V2 JainFirst.A
 open JainFirst.Unconditional.SelectedSection JainFirst.Unconditional.StageRegularity
 open JainFirst.Unconditional.OrdinaryStage JainFirst.Unconditional.SelectedWeight
 open JainFirst.Unconditional.SelectedTranslation JainFirst.Pairwise.NativeSelectedStageShift
-open JainFirst.Pairwise.NativeSelectedStageQuotient
+open JainFirst.Pairwise.NativeSelectedStageQuotient JainFirst.Pairwise.NativeSelectedStageInverse
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -168,6 +168,50 @@ private theorem exists_observedNativeQuotient_fromCoordinates
 
 end Assembly
 
+/-- At every regular moving centre from the original
+section, the native quotient has a genuine observed chart. Its model is
+the exact normalized phase-restricted derivative kernel. -/
+theorem exists_observedNativeQuotient_of_completedPhysicalSection
+    {axes : D → Vec3} {A : StripData σ} {stage : Finset E}
+    {i o : mixedStageChord G A stage} {u : Strip A i o} {δ : ℝ}
+    (C : CompletedPhysicalSection G φ axes u δ) (hn : u.Nonstationary)
+    (hδ : 0 ≤ δ) (hFred : C.linearization.IsFredholm) (hOn : Surjective C.linearization)
+    {orbit : StripW1p δ C.planes 4} (hOrbit : C.linearization orbit = 0)
+    (Q : ActualPhase C orbit) (hInverse : HasActualWeightedInverse G φ C)
+    (hRecovery : ∀ b ∈ Q.window, C.chart.sectionMap b = 0 →
+      ∃ v : Strip A i o, v.map = C.chart.map b)
+    (K : Point × Ambient → ℝ) (S : Set Point) (hK : ContDiff ℝ ∞ K) (hS : IsCompact S)
+    (hOff : ∀ z y, z ∉ S → K (z,y) = 0)
+    (hLiteral : ∀ a f, Q.phase a f = stripShiftIntegral K ds (ι ∘ stripMap f) a) :
+    Nonempty (ObservedNativeQuotientAt (X := Q.slice.ker) G φ C
+      (stripPoint A i o ⟨u,hn⟩) (C.linearization.comp Q.slice.ker.subtypeL)) := by
+  let M := {v : Strip A i o // v.Nonstationary}
+  let controls : Set M := {v | 0 < deriv (fun a ↦ Q.phase a v.val.map) 0}
+  have hm : Continuous (fun v : M ↦ v.val.map) :=
+    (show Continuous (fun v : Strip A i o ↦ v.map) from continuous_induced_dom).comp
+      continuous_subtype_val
+  have hControls : IsOpen controls :=
+    isOpen_lt continuous_const
+      (Q.phase_deriv_continuous.comp (continuous_const.prodMk hm))
+  have hu : (⟨u,hn⟩ : M) ∈ controls := by
+    change 0 < deriv (fun a ↦ Q.phase a u.map) 0
+    rw [Q.phase_slope.deriv]
+    exact zero_lt_one
+  obtain ⟨N,hN,hNctrl,hInj,⟨R⟩⟩ :=
+    exists_completedPhysicalSection_regularQuotient_atPhase G φ C hn hFred hOn hOrbit
+      Q hInverse hRecovery controls hControls hu
+  let A : Q.slice.ker →L[ℝ] _ := C.linearization.comp Q.slice.ker.subtypeL
+  refine exists_observedNativeQuotient_fromCoordinates (X := Q.slice.ker) G φ C hδ
+    (L := A) Q.slice.ker.subtypeL Subtype.val_injective N hN Q.phase Q.phase_shift
+    (fun v hv ↦ hNctrl hv) hInj K S hK hS hOff hLiteral ?_
+  refine { R with rep_spec := ?_ }
+  intro k hk
+  obtain ⟨hWindow,hZ,v,hv,hvMap,hq⟩ := R.rep_spec k hk
+  have hPhase : Q.phase 0 v.val.map = 0 :=
+    (congrArg (Q.phase 0) hvMap).symm.trans
+      ((Q.reads_slice _ hWindow).trans (R.rep k).property)
+  exact ⟨Q.window_region hWindow,hZ,v,hv,hvMap,hPhase,hq⟩
+
 /-- At every regular moving centre from the original proper-stage
 section, the native quotient has a genuine observed chart. Its model is
 the exact normalized phase-restricted derivative kernel. -/
@@ -183,36 +227,22 @@ theorem exists_observedNativeQuotient
       Nonempty (ObservedNativeQuotientAt (X := Q.slice.ker) G φ C
         (stripPoint (P.data stage) i o ⟨u,hn⟩) (C.linearization.comp Q.slice.ker.subtypeL)) := by
   let C := selectedSection G φ P hw hs u
-  let M := {v : Strip (P.data stage) i o // v.Nonstationary}
   obtain ⟨Q,K,S,hK,hS,hOff,hLiteral⟩ :=
     exists_actualPhase_with_literalKernel G φ P hw hs u hn
-  let controls : Set M := {v | 0 < deriv (fun a ↦ Q.phase a v.val.map) 0}
-  have hm : Continuous (fun v : M ↦ v.val.map) :=
-    (show Continuous (fun v : Strip (P.data stage) i o ↦ v.map) from continuous_induced_dom).comp
-      continuous_subtype_val
-  have hControls : IsOpen controls :=
-    isOpen_lt continuous_const
-      (Q.phase_deriv_continuous.comp (continuous_const.prodMk hm))
-  have hu : (⟨u,hn⟩ : M) ∈ controls := by
-    change 0 < deriv (fun a ↦ Q.phase a u.map) 0
-    rw [Q.phase_slope.deriv]
-    exact zero_lt_one
-  obtain ⟨N,hN,hNctrl,hInj,⟨R⟩⟩ :=
-    exists_selectedStage_regularQuotient_atPhase G φ P hw hs u hn hOn Q controls hControls hu
-  let A : Q.slice.ker →L[ℝ] _ := C.linearization.comp Q.slice.ker.subtypeL
-  refine ⟨Q,exists_observedNativeQuotient_fromCoordinates (X := Q.slice.ker) G φ C hw.1.le
-    (L := A) Q.slice.ker.subtypeL Subtype.val_injective N hN Q.phase Q.phase_shift
-    (fun v hv ↦ hNctrl hv) hInj K S hK hS hOff hLiteral ?_⟩
-  refine { R with rep_spec := ?_ }
-  intro k hk
-  obtain ⟨hWindow,hZ,v,hv,hvMap,hq⟩ := R.rep_spec k hk
-  have hPhase : Q.phase 0 v.val.map = 0 :=
-    (congrArg (Q.phase 0) hvMap).symm.trans
-      ((Q.reads_slice _ hWindow).trans (R.rep k).property)
-  exact ⟨Q.window_region hWindow,hZ,v,hv,hvMap,hPhase,hq⟩
+  exact ⟨Q,exists_observedNativeQuotient_of_completedPhysicalSection G φ C hn hw.1.le
+    (selectedSection_fredholm G φ P hw hs u).1 hOn
+    (selectedOrbit_linearization G φ P hw hs u) Q
+    (exists_nativeSelectedStage_actualWeightedInverse G φ P hw hs u)
+    (fun b hb hz ↦ exists_nativeStrip_of_selectedZero G φ P hw hs u b (Q.window_region hb) hz)
+    K S hK hS hOff hLiteral⟩
 
 end JainFirst.Pairwise.NativeSelectedStageSmooth
 
 /-- info: 'JainFirst.Pairwise.NativeSelectedStageSmooth.exists_observedNativeQuotient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Pairwise.NativeSelectedStageSmooth.exists_observedNativeQuotient
+
+
+/-- info: 'JainFirst.Pairwise.NativeSelectedStageSmooth.exists_observedNativeQuotient_of_completedPhysicalSection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeSelectedStageSmooth.exists_observedNativeQuotient_of_completedPhysicalSection
