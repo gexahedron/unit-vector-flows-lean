@@ -2,7 +2,7 @@
 
 Date: 5 December 2026. Manuscript: R45, §5, `lem:round-disc-regularity`.
 
-**Draft verification record.** The constructions below are undergoing strict source checks and an exhaustive dependency audit. No blueprint action is promoted by this draft.
+**Verified contribution.** The 35 additive Lean sources passed strict checking and the exhaustive actual-origin axiom audit. The two remaining endpoint construction actions and their aggregate are Formalized; the original node statements and prerequisites are unchanged.
 
 This contribution assembles complete analytic marked-disc endpoints for the original vertex and mixed-stage graph branes, and transports those endpoints using the actual Hamiltonian time-one maps and prescribed boundary structures of the same ordinary family. It completes the physical compatibility work left after the intrinsic evaluation construction: original embedded tangency, the represented state derivative, and uniform two-sided frame bounds must all hold on the same section that already carries its regular operators, marked quotient chart and evaluation.
 
@@ -86,4 +86,14 @@ Independent review has found no discrepancy in this scope that requires a mathem
 
 ## Verification and integration
 
-Strict checks, final recursive axiom inventory, exact-byte receipts, source preservation, latest-main integration and the frozen blueprint postflight are pending completion. This section will be replaced by the final accepted evidence before publication.
+All 35 additive Lean sources passed strict local checks at their exact final source, configuration, direct-import and five-output hashes. The exhaustive audit covers 478 declarations, including 304 private declarations and 93 explicitly required public heads, in 33 implementation origins. Recursive axioms are exactly propext, Classical.choice and Quot.sound. Independent mathematical, original-object, same-witness, manuscript and exact-scope source review passed. See evidence/graph-disc-endpoints.json.
+
+Every additive source passed warning-as-error checking at its exact final source, configuration, direct-import and five-output bytes. The exhaustive actual-origin audit recursively checks all implementation declarations, including private and generated declarations. Every reachable inherited project source is unchanged and has either a direct compiler replay or exact-byte producer results reused from the registered parallel worktree. Reused results retain verbatim producer receipts/logs and complete logical input/output path bijections; they are not new local compiler invocations. Inherited checks were not warning-as-error checks. Pinned external dependencies were restored from the existing caches. This is not a fresh whole-repository or external-dependency source rebuild.
+
+The exact inherited project dependency frontier contains 1974 unchanged sources: 1940 directly replayed here and 34 checked by the parallel producer with exact-byte results reused here. All 7396 pre-existing Lean source files are preserved relative to integrated main `37ffcde0ac3f92f4b3dc343e888ef588433d46b0`. The upstream recovery, energy and base-stage contributions are retained. The final frozen-geometry build and transition check are recorded in [the blueprint postflight](graph-disc-endpoints/blueprint-postflight.json).
+
+The complete [machine-readable receipt](graph-disc-endpoints.json) links the strict compiler logs, source/output hashes, exhaustive axiom inventory and independent reviews.
+
+## Next paper-near bridge
+
+The minimal-disc smoothing-index action now has all its prerequisite actions Formalized, but its own native attachment remains Open. The [consumer diagnostic](graph-disc-endpoints/reviews/disc-face-next-bridge.md) identifies a shorter possible route for nonempty stages: use the existing relative-index theorem for the literal retained strip derivatives, after proving the actual corrected smoothing's full relative class differs from the same stationary reference by the attached Maslov-two disc, and identifying index zero for that exact retained reference. The base stage retains its separate scope. This is a source-level reduction of the next task, not a proof of its missing geometric class-surgery or smoothing attachment.

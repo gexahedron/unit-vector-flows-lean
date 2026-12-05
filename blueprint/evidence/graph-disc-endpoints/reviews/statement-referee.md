@@ -206,3 +206,21 @@ The three exact target records/digests, all 35 endpoint records, all 110 transit
 The current frozen graph, frozen layout, lock and layout-area files equal upstream byte-for-byte. The premerge comparison established that the only moved node is `strip-gluing--stage-physical-equation`, shifted 12 pixels upward, with seven changed incident routes and the sole added physical-equation-to-finite-energy edge. All other 555 node elements and nonincident routes are unchanged. The JSON history records the exact current hashes of these preserved upstream inputs.
 
 The prior **35/35 strict receipt** and **1,974/1,974 inherited closure** completion boundary and the separately recorded final Ordinary/Audit receipt verification are carried forward unchanged. This binding refresh performs no new proof review, receipt review or compiler invocation. The original source findings, transported-source `imageMaslov` limitation and global obligations remain in force. No tracked files, Git refs or dependency caches were modified.
+
+
+## Bind accepted represented-quotient metadata after merge — 2026-12-05T11:59:03.561315+00:00
+
+The accepted upstream metadata delta from `9942c9103f05484d27668a1bf132c4f025a7a980` to `37ffcde0ac3f92f4b3dc343e888ef588433d46b0` is now bound to merged head `c4e433e5b87c19e7405526db80b862dda3084d6d`. Every earlier finding and history entry is preserved. The preceding JSON artifact has SHA256 `cf8566940f63eec0d8051c60b319ed051c1a37f25a5e78b46c04b1698db43490`; the preceding Markdown artifact has SHA256 `9d01b5af782d994d7a1fc7aed65e3245ac11673e1787dad6512f06a68dd7bb42`.
+
+**Scoped mathematical acceptance remains true, with no blocker or code fix.** All 2380 protected fingerprints were rechecked. Only the two blueprint JSON files changed, and both equal the new upstream's exact bytes:
+
+| File | Previous SHA256 | Refreshed SHA256 |
+| --- | --- | --- |
+| `blueprint/math-references.json` | `9790cae8c36a87d19d5927439317fb502e1eed373e1a9444b6e665c5cd05d622` | `ac9b6b53004883ebb681e4bcc27e8311f44029c51e72c0a1d03d1ceedbdccd13` |
+| `blueprint/milestones.json` | `b6563a0eca27484f84c46d54f2f204a9208cf0b445065b178bf6c3f8c751ddcd` | `9e1441758c20c0064bcb0728895fb0e677571d86ebe2fdf32c514620a028889e` |
+
+The three exact target records/digests, all 35 endpoint records, all 110 transitive prerequisites and all 26 transitive consumer records and their consumer set remain unchanged. Every previously fingerprinted Lean source, the standalone trine/torus cases, and all reviewed manuscript/EL source/reference records remain unchanged. The sole changed milestone and reference note concern `mixed-regularity--selected-represented-quotient`, outside that protected endpoint graph. This narrow refresh does not assess the new quotient proof.
+
+The frozen graph, frozen layout, lock and layout-area files equal upstream byte-for-byte. The premerge comparison verified that only the represented-quotient node changes, with three existing incident routes and the sole added shift-derivative-to-quotient edge; all other 555 node elements and nonincident routes are unchanged. The upstream lock records the quotient node's downward move of 146.47 pixels and its hashes match. The JSON history records the preserved current frozen-input hashes.
+
+The prior **35/35 strict receipt** and **1,974/1,974 inherited closure** completion boundary and the separately recorded final Ordinary/Audit receipt verification carry forward unchanged. No new proof or receipt review, compiler invocation, tracked-file edit, Git-ref change or dependency-cache mutation was performed. The original source findings, transported-source `imageMaslov` limitation and global obligations remain in force.
