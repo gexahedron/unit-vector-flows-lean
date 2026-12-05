@@ -7189,7 +7189,7 @@
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
       "paperLabel": "§3",
-      "assumptions": "Use exactly P, its original positive StageWeight δ and Cᵤ = selectedSection G φ P hw hs u with its retained frame, tube, moving trace planes, background and chart. The unknown state b belongs to Cᵤ.chart.region and satisfies Cᵤ.chart.sectionMap b = 0. No smaller fibre ball, fresh section, represented-core, smoothness, finite-energy or native-strip premise is imposed on b. The base P(∅) is outside the retained-section action; the chordless final stage is vacuous. Original finite energy and native quotient coverage remain separate Open actions.",
+      "assumptions": "Use exactly P, its original positive StageWeight δ and Cᵤ = selectedSection G φ P hw hs u with its retained frame, tube, moving trace planes, background and chart. The unknown state b belongs to Cᵤ.chart.region and satisfies Cᵤ.chart.sectionMap b = 0. No smaller fibre ball, fresh section, represented-core, smoothness, finite-energy or native-strip premise is imposed on b. The base P(∅) is outside the retained-section action; the chordless final stage is vacuous. Original finite energy and native quotient coverage are separate actions.",
       "witnesses": {
         "family": "ordinary-stage-data",
         "weight": "mixed-regularity--selected-weight",
@@ -7199,16 +7199,18 @@
     {
       "id": "mixed-regularity--recovered-zero-energy",
       "title": "Prove proper-stage zero energy finiteness",
-      "statement": "Prove finite original physical energy for every such recovered proper-stage zero.",
-      "status": "open",
+      "statement": "For every ordinary-stage member P, every δ with StageWeight(P, δ), every stage s ≠ ∅, every full ordered chord pair, native centre u and zero b in the entire original coordinate region of Cᵤ = selectedSection G φ P hw hs u, the original physical density stripDensity (P.data s) (Cᵤ.chart.map b) is integrable on openStrip.",
+      "status": "proved",
       "needs": [
         "mixed-regularity--arbitrary-zero-recovery"
       ],
       "files": [
-        "JainFirst/NativeInterface/V2/Strips.lean",
-        "JainFirst/Pairwise/GraphEndpoint.lean"
+        "JainFirst/NativePairedCompletedZeroEnergyReadout.lean",
+        "JainFirst/Floer/V4/PairExistence/SphereProductStripLongitudinalL2.lean",
+        "JainFirst/Pairwise/NativeSelectedStageZeroEnergy.lean",
+        "JainFirst/Pairwise/NativeSelectedStageZeroEnergyAudit.lean"
       ],
-      "evidence": "This precise attachment remains unmet; interface or uncompiled source text is not proof.",
+      "evidence": "selectedSection_zero_finiteEnergy proves IntegrableOn of the ORIGINAL stripDensity for the literal map of every full-region retained zero. completedPhysicalSection_zero_finiteEnergy first derives reference-subtracted longitudinal L² from the globally smooth actual ambient readout at the original positive weighted completion. The native reference centre supplies its own ambient longitudinal L²; the actual sphere-product metric and physical CR equation convert the resulting field into original density integrability. P, δ, frame, tube, region, equation and full chord paths remain unchanged. All four strict implementation/audit builds passed, with an exhaustive three-owner actual-origin/export/Std3 audit (63 declarations, 53 private, all eight required public APIs). Independent exact-source and full-contract mathematical review passed. See evidence/selected-stage-zero-energy.json and evidence/selected-stage-zero-energy.referee.md. This closes original physical-energy integrability only; native quotient coverage is not promoted.",
       "legacyId": "mixed-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -7218,7 +7220,7 @@
         "weight": "mixed-regularity--selected-weight",
         "section": "mixed-regularity--selected-physical-section"
       },
-      "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip. Retain Cᵤ and exactly its frame Fᵤ, tube Tᵤ and moving trace planes from selected-physical-section."
+      "assumptions": "Retain the SAME P, original positive StageWeight δ, full chord paths, original branes, selectedSection Cᵤ, frame, tube, moving trace planes, background and literal physical map. The unknown b is in Cᵤ.chart.region and satisfies Cᵤ.chart.sectionMap b = 0. No unknown-zero finite-energy, native-strip, smaller-radius, smaller-region or smaller-weight premise is assumed. The actual native reference centre u supplies its own finite-energy field; the accepted arbitrary-zero recovery supplies smoothness and the physical equation for b. The base P(∅) is outside the retained-section action, and a chordless final stage is vacuous. Native quotient coverage remains a separate Open action."
     },
     {
       "id": "mixed-regularity--smooth-completed-translation",
@@ -23215,7 +23217,6 @@
             "local-index-gluing--disc-face-index",
             "strip-compactness--regular-quotient-isolation",
             "mixed-regularity--native-quotient-coverage",
-            "mixed-regularity--recovered-zero-energy",
             "mixed-regularity--smooth-completed-translation"
           ],
           "role": "Source support at the exact recorded per-action scope; Open applications remain unproved."
@@ -23462,7 +23463,6 @@
             "mixed-regularity",
             "mixed-regularity--native-quotient-coverage",
             "mixed-regularity--admissible-perturbation-region",
-            "mixed-regularity--recovered-zero-energy",
             "mixed-regularity--smooth-completed-translation",
             "pair-square--local-height-curvature",
             "pair-square--local-height-zero",
@@ -30191,6 +30191,42 @@
           "sourceSha256": "e2265997e1cd16b6bc6aaf3c969bb9d488c7eaeb6be841063af0c2de820f7774",
           "activeSupport": [],
           "role": "Historical original uncompiled draft, preserved for exact comparison. Proof credit belongs to the strict current canonical sources above."
+        }
+      ]
+    },
+    "selectedStageZeroEnergy": {
+      "current": true,
+      "evidence": "evidence/selected-stage-zero-energy.json",
+      "source": "Four strict local builds, exhaustive three-owner/export/Std3 audit and independent exact-source full-contract referee.",
+      "scope": "Original stripDensity integrability for every original full-region retained zero at the same member and StageWeight; native quotient coverage is separate.",
+      "records": [
+        {
+          "path": "JainFirst/NativePairedCompletedZeroEnergyReadout.lean",
+          "sourceSha256": "e40efbed34ef31c17706ba78490fc14b76e8e1e580e4a0516e0be2564a5a0fae",
+          "activeSupport": [
+            "mixed-regularity--recovered-zero-energy"
+          ]
+        },
+        {
+          "path": "JainFirst/Floer/V4/PairExistence/SphereProductStripLongitudinalL2.lean",
+          "sourceSha256": "5f2c608c44debd9d0558ae6686b1234a0c08d79bc439f6bf37968e4308557213",
+          "activeSupport": [
+            "mixed-regularity--recovered-zero-energy"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageZeroEnergy.lean",
+          "sourceSha256": "a48704f3c8c4ca0d5728a1a91c80e03181f6e69e0df2653c4172efc980defa98",
+          "activeSupport": [
+            "mixed-regularity--recovered-zero-energy"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageZeroEnergyAudit.lean",
+          "sourceSha256": "749a5f3f24db3bf3d756fd60b90d7d318ec79aeb7da9f2d460bed83a05f495e8",
+          "activeSupport": [
+            "mixed-regularity--recovered-zero-energy"
+          ]
         }
       ]
     }
