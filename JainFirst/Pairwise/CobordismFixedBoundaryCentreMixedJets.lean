@@ -94,10 +94,10 @@ def tubeAmbientResidual (Λ : B × E → W) (J : W → W →L[ℝ] W)
 at the centre needs only the physical centre and vertical frame
 along the base. This comparison preserves the varying principal
 endomorphism and does not assume equality of any off-centre inverse. -/
-theorem tubeAmbientResidual_centre_fderiv_congr
+theorem tubeAmbientResidual_centre_fderiv_congr_local
     {Λ Ψ : B × E → W} {J : W → W →L[ℝ] W}
     (z : B) (hΛ : ContDiffAt ℝ ∞ Λ (z,0)) (hΨ : ContDiffAt ℝ ∞ Ψ (z,0))
-    (hJ : ContDiff ℝ ∞ J) (s t : B)
+    (hJ : ContDiffAt ℝ ∞ J (Λ (z,0))) (s t : B)
     (hCentre : (fun y : B ↦ Λ (y,0)) =ᶠ[nhds z] (fun y : B ↦ Ψ (y,0)))
     (hFrame : ∀ v : E, (fun y : B ↦ fderiv ℝ Λ (y,0) (0,v)) =ᶠ[nhds z]
       (fun y : B ↦ fderiv ℝ Ψ (y,0) (0,v))) :
@@ -123,19 +123,34 @@ theorem tubeAmbientResidual_centre_fderiv_congr
   have hJet (w : B) : jet Λ w 0 = jet Ψ w 0 ∧
       fderiv ℝ (jet Λ w) 0 = fderiv ℝ (jet Ψ w) 0 :=
     tube_centre_horizontal_jet_first_order_congr z hΛ hΨ w hCentre hFrame
-  have hchain (F : B × E → W) (hF : ContDiffAt ℝ ∞ F (z,0)) :=
-    (hJ.differentiable (by simp) (val F 0)).hasFDerivAt.comp (0 : E)
+  have hchain (F : B × E → W) (hF : ContDiffAt ℝ ∞ F (z,0))
+      (hJF : ContDiffAt ℝ ∞ J (val F 0)) :=
+    (hJF.differentiableAt (by simp)).hasFDerivAt.comp (0 : E)
       ((hdVal F hF).differentiableAt.hasFDerivAt)
-  have hFormula (F : B × E → W) (hF : ContDiffAt ℝ ∞ F (z,0)) :
+  have hFormula (F : B × E → W) (hF : ContDiffAt ℝ ∞ F (z,0))
+      (hJF : ContDiffAt ℝ ∞ J (val F 0)) :
       fderiv ℝ (tubeAmbientResidual F J z s t) 0 =
         fderiv ℝ (jet F s) 0 +
         ((J (val F 0)).comp (fderiv ℝ (jet F t) 0) +
           ((fderiv ℝ J (val F 0)).comp (fderiv ℝ (val F) 0)).flip (jet F t 0)) := by
-    have hh := (hdJet F hF s).hasFDerivAt.add ((hchain F hF).clm_apply
+    have hh := (hdJet F hF s).hasFDerivAt.add ((hchain F hF hJF).clm_apply
       (hdJet F hF t).hasFDerivAt)
     change HasFDerivAt (tubeAmbientResidual F J z s t) _ 0 at hh
     exact hh.fderiv
-  rw [hFormula Λ hΛ, hFormula Ψ hΨ, hc, hVal, (hJet s).2, (hJet t).1, (hJet t).2]
+  have hJ' : ContDiffAt ℝ ∞ J (val Ψ 0) := hc ▸ hJ
+  rw [hFormula Λ hΛ hJ, hFormula Ψ hΨ hJ', hc, hVal, (hJet s).2, (hJet t).1, (hJet t).2]
+
+/-- Globally smooth principal endomorphism as a special case. -/
+theorem tubeAmbientResidual_centre_fderiv_congr
+    {Λ Ψ : B × E → W} {J : W → W →L[ℝ] W}
+    (z : B) (hΛ : ContDiffAt ℝ ∞ Λ (z,0)) (hΨ : ContDiffAt ℝ ∞ Ψ (z,0))
+    (hJ : ContDiff ℝ ∞ J) (s t : B)
+    (hCentre : (fun y : B ↦ Λ (y,0)) =ᶠ[nhds z] (fun y ↦ Ψ (y,0)))
+    (hFrame : ∀ v : E, (fun y : B ↦ fderiv ℝ Λ (y,0) (0,v)) =ᶠ[nhds z]
+      (fun y ↦ fderiv ℝ Ψ (y,0) (0,v))) :
+    fderiv ℝ (tubeAmbientResidual Λ J z s t) 0 =
+      fderiv ℝ (tubeAmbientResidual Ψ J z s t) 0 :=
+  tubeAmbientResidual_centre_fderiv_congr_local z hΛ hΨ hJ.contDiffAt s t hCentre hFrame
 
 end JainFirst.Pairwise
 
@@ -162,3 +177,7 @@ end JainFirst.Pairwise
 /-- info: 'JainFirst.Pairwise.tubeAmbientResidual_centre_fderiv_congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Pairwise.tubeAmbientResidual_centre_fderiv_congr
+
+/-- info: 'JainFirst.Pairwise.tubeAmbientResidual_centre_fderiv_congr_local' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.tubeAmbientResidual_centre_fderiv_congr_local
