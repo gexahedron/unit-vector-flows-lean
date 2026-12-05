@@ -113,6 +113,8 @@ Their hypothesis-form constructors, `BaseCorrection.stageCompletedCorrection` an
 
 The upstream family retains its actual broken-pair carrier, original frames, literal proper-stage corrections and one base choice. Its energy and class-addition theorems concern the generated gluing strips. The present contribution concerns arbitrary original fixed-index sequences and their actual ordered extractions; it does not select or replace a correction family, source sequence or principal profile.
 
+That accepted correction family is a pointwise choice of zeros, without a neck-continuity conclusion. The [current collar design decision](../coordination.md) calls for a coherent family over the same retained frames; its choices need not be the pointwise `AllStageCorrectionFamily` choices. The limiting-sequence theorem here does not identify those families or impose the latter structure's `proper` field on a future collar. Downstream gluing invariants should use the existing every-zero statements, or the announced general family interface when available, on their actual chosen corrections.
+
 ## Verification and action scope
 
 The contribution consists of ten additive implementation modules and one exhaustive audit module. The audit requires 35 named public heads with their exact originating modules and declaration kinds, enumerates every declaration originating in the ten implementations including private and generated declarations, and rejects recursive axioms other than `propext`, `Classical.choice` and `Quot.sound`.

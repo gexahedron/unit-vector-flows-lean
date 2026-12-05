@@ -4,8 +4,7 @@
 
 This is an independent mathematical and contract review of the ten implementation
 modules listed below. The reviewed source snapshot was read on 2026-12-05, with
-repository HEAD `012cfd03285cb9ebb2eaf00c5f7de02e0563bd6e` and the reviewed
-working-tree compiler fixes in the Index and Section modules. The ten-source
+repository HEAD `2ffeb386c0382072aa82fc31c0abebb6986723fc`. The ten-source
 fingerprint, rather than HEAD alone, identifies the reviewed implementations.
 
 **Source-review conclusion:** no mathematical or same-witness contract blocker
@@ -14,9 +13,9 @@ integral-class conservation and combines it with the existing proper-stage
 consumer, at one initially selected datum and weight. It also constructs the
 original ordered profiles to which that consumer applies.
 
-**Verification condition:** four of this contribution's ten implementations have
+**Verification condition:** five of this contribution's ten implementations have
 production strict passes at this review checkpoint. The reviewer inspected the
-four module receipts:
+five module receipts:
 
 | Implementation | Strict result | Elapsed seconds |
 | --- | --- | --- |
@@ -24,11 +23,12 @@ four module receipts:
 | `NativeBaseStageLimitingIndex.lean` | Pass | 8.267 |
 | `NativeBaseStageLimitingFredholm.lean` | Pass | 49.611 |
 | `NativeBaseStageLimitingSection.lean` | Pass | 18.629 |
+| `NativeBaseStageLimitingSelection.lean` | Pass | 36.677 |
 
 Each source hash matches the corresponding row below. Each receipt records Lean
 4.36.0 with `warningAsError=true`, exit code zero, identical stable
 source/import/configuration inputs before and after the check, six output
-artifacts, and an empty log. The other six implementation modules and the
+artifacts, and an empty log. The other five implementation modules and the
 exhaustive actual-origin, export, declaration-kind and recursive-axiom audit
 remain pending. This report does not replace the strict receipts. Any source
 change requires a renewed fingerprint and review of the change; the promotion
@@ -293,6 +293,16 @@ for total energy and physical jets retain the historical `proper-stage` text,
 but their reviewed `TotalEnergyAt` and `PhysicalJetsAt` contracts quantify over
 the all-stage carrier.
 
+The correction in this structure is a pointwise choice for each neck length
+`R`; its interfaces impose no continuity in `R`. Physical-jet convergence along
+cofinal neck sequences does not assert continuous neck dependence. In addition,
+the `proper` field pins the existing proper-stage choices separately at each
+neck length. No identification of this pointwise family with a future coherent
+collar family is asserted. Compatibility for that future construction concerns
+the retained datum, positive weight and frames, together with the applicable
+per-zero recovery contracts; it does not require the continuous family to be
+this exact `AllStageCorrectionFamily` value.
+
 These upstream energy/class statements apply to the generated gluing family.
 Our conservation statements apply to the arbitrary original fixed-index source
 sequences and their actual ordered extractions. The upstream constructors do not
@@ -300,7 +310,7 @@ choose or replace our source `u`, subsequences `σ` and `τ`, centres `c`, profi
 `p`, or physical first-disc witness. The two constructions can therefore retain
 the same ambient data and weight while serving their distinct consumers.
 
-Exact retained exterior surjectivity and the complete common correction family,
+Exact retained exterior surjectivity and the complete common pointwise correction family,
 with these recovery applications, must now be described as available upstream.
 The present contribution neither earns their status credit nor reopens them.
 The remaining caveat is the absence, in these ten modules, of a separate onto or
