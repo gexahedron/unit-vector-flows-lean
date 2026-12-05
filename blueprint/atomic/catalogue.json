@@ -3941,7 +3941,7 @@
       "files": [
         "JainFirst/NativeInterface/V2/Gluing.lean"
       ],
-      "evidence": "Unmet obligation in the original record; supporting references do not establish this claim. Update, 4–5 Dec (mixed-regularity): mixed-regularity is Formalized for every strip of the stages s ≠ ∅, stationary strips included. At a stationary strip — the strip side of a minimal-disc face — the retained linearization is onto (stationaryRetainedRegular, JainFirst/Unconditional/StageRegularity/Stationary/Main.lean); its proof conjugates it to the invertible constant end model, so invertibility is available there although it is not exported. Uniformity in the neck length, the marked point and the disc side remain this action.",
+      "evidence": "Unmet obligation in the original record; supporting references do not establish this claim. Update, 4–5 Dec (mixed-regularity): mixed-regularity is Formalized for every strip of the stages s ≠ ∅, stationary strips included. At a stationary strip — the strip side of a minimal-disc face — the retained linearization is onto (stationaryRetainedRegular, JainFirst/Unconditional/StageRegularity/Stationary/Main.lean) and invertible (mixed-regularity--stationary-index-zero: stationaryRetainedLinearizationInvertible, JainFirst/Unconditional/DiscFaceIndex/StationaryIndexZero.lean). Uniformity in the neck length, the marked point and the disc side remain this action.",
       "legacyId": "uniform-right-inverse",
       "group": "Nonlinear gluing",
       "paper": "foundations",
@@ -5566,9 +5566,9 @@
       "statement": "Every genuine native smoothing at a required stationary-main Maslov-two disc face has retained full strip Fredholm index two.",
       "status": "open",
       "needs": [
-        "disc-index",
-        "strip-fredholm",
-        "round-minimal-disc-charts"
+        "round-minimal-disc-charts",
+        "mixed-regularity--stationary-index-zero",
+        "local-index-gluing--proper-stage"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Analysis.lean",
@@ -5576,14 +5576,17 @@
         "JainFirst/NativeInterface/V2/Boundary.lean",
         "JainFirst/Floer/RoundDiscEndpointChart.lean",
         "JainFirst/DiscRiemannRoch.lean",
-        "JainFirst/Unconditional/DiscFaceIndex/Interfaces.lean"
+        "JainFirst/Unconditional/DiscFaceIndex/Interfaces.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/Main.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/ClassIndexTwo.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/Audit.lean"
       ],
-      "evidence": "Open actual native smoothing-index attachment. StripIndexRealization fixes full versus quotient indices; StationaryOperatorRegularity fixes stationary full index0; DiscEndpointChart fixes raw n+2, one-marked n and endpoint rank. Their matching/smoothing bookkeeping gives full index2, but the cited contracts do not prove the required gluing theorem. Update, 5 Dec (survey, tracked in blueprint/evidence/stage-gluing-correction-referee.md; not refereed): not closable now. No Lean object exists for a genuine native smoothing supplied by the correction family (face-pregluing, face-pregluing--disc-residual and face-pregluing--disc-corrections are Open and define nothing), and the one fact the index needs about a smoothing — its original class is the stationary class plus the attached disc class — is concluded by no action. No gluing theorem is needed for the index itself: with that class identity, the relative index formula of local-index-gluing--proper-stage would give retained index two (survey argument, not formalized) for P(s), s ≠ ∅, once the stationary strip is known to have retained index zero (its linearization is conjugate to an invertible model in the proof of mixed-regularity; not exported). Lean shapes, none proved: StationaryRetainedIndexZero, LowerDiscFaceClassIndexTwo, UpperDiscFaceClassIndexTwo, DiscFaceIndexFor and the missing inputs LowerDiscFaceSmoothingClass, UpperDiscFaceSmoothingClass (JainFirst/Unconditional/DiscFaceIndex/Interfaces.lean). The inputs disc-index and strip-fredholm are not used by this route; it would use local-index-gluing--proper-stage, mixed-regularity and a class-addition action for disc-face corrections, which does not exist yet. The Open capped-weights--proper-stage-controls states the same class identity for compactness sequences at proper-stage first-disc faces, not for the smoothings of a correction family. The base stage has no retained section. This covers the stages P(s), s ≠ ∅ only. For Q = S the same bookkeeping would use the trine-height relative and chain index theorems, whose weights are chosen by separate existential statements; whether the accepted S weight lies below them is unchecked.",
+      "evidence": "Open actual native smoothing-index attachment. StripIndexRealization fixes full versus quotient indices; StationaryOperatorRegularity fixes stationary full index0; DiscEndpointChart fixes raw n+2, one-marked n and endpoint rank. Their matching/smoothing bookkeeping gives full index2, but the cited contracts do not prove the required gluing theorem. Update, 5 Dec (survey, tracked in blueprint/evidence/stage-gluing-correction-referee.md; not refereed): not closable now. No Lean object exists for a genuine native smoothing supplied by the correction family (face-pregluing, face-pregluing--disc-residual and face-pregluing--disc-corrections are Open and define nothing), and the one fact the index needs about a smoothing — its original class is the stationary class plus the attached disc class — is concluded by no action. No gluing theorem is needed for the index itself: with that class identity, the relative index formula of local-index-gluing--proper-stage and the retained index zero of the stationary strip (mixed-regularity--stationary-index-zero) give retained index two for P(s), s ≠ ∅ (proved as an implication; see the update of 5 Dec below). Lean shapes (JainFirst/Unconditional/DiscFaceIndex/Interfaces.lean): StationaryRetainedIndexZero, LowerDiscFaceClassIndexTwo and UpperDiscFaceClassIndexTwo are proved; DiscFaceIndexFor for the genuine family and its missing inputs LowerDiscFaceSmoothingClass, UpperDiscFaceSmoothingClass are not. The route uses local-index-gluing--proper-stage, mixed-regularity--stationary-index-zero and a class-addition action for disc-face corrections, which does not exist yet; disc-index and strip-fredholm enter only through local-index-gluing--proper-stage. The Open capped-weights--proper-stage-controls states the same class identity for compactness sequences at proper-stage first-disc faces, not for the smoothings of a correction family. The base stage has no retained section. This covers the stages P(s), s ≠ ∅ only. For Q = S the same bookkeeping would use the trine-height relative and chain index theorems, whose weights are chosen by separate existential statements; whether the accepted S weight lies below them is unchecked. Update, 5 Dec (implication proved): for P(s), s ≠ ∅, a strip with the ends of a chord z whose original class is the class of the stationary strip at z plus the disc class of an element of the Maslov-two evaluation fibre on the vertex brane at z(0) or on the stage brane at z(1) (only its class, of Maslov number two, is used) has retained index two (lowerDiscFaceClassIndexTwo, upperDiscFaceClassIndexTwo, JainFirst/Unconditional/DiscFaceIndex/Main.lean), from the relative index formula of local-index-gluing--proper-stage and the retained index zero of the stationary strip (mixed-regularity--stationary-index-zero). No strip with such a class is supplied by any proved action: this action still needs the genuine smoothing family of the correction and the class of each smoothing (Lean shapes LowerDiscFaceSmoothingClass, UpperDiscFaceSmoothingClass; with them discFaceIndexFor_of_lowerSmoothingClass and discFaceIndexFor_of_upperSmoothingClass give the statement for the family).",
       "legacyId": "local-index-gluing",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
       "paperLabel": "§3",
-      "assumptions": "Use the same Q=S or selected P(s), original complete end chords, datum, admissible positive weight and retained physical full derivative. The stationary main has its same-Q realized full index zero. The actual disc has Maslov two; its original raw derivative has index n+2 and its normalized one-marked slice has index n, with endpoint evaluation onto. Quantify over genuine smoothings supplied by the same correction family; do not assert their existence here, substitute a new operator, or subtract translation from the stationary main."
+      "assumptions": "Use the same Q=S or selected P(s), original complete end chords, datum, admissible positive weight and retained physical full derivative. The stationary main has its same-Q realized full index zero (for P(s), s ≠ ∅: mixed-regularity--stationary-index-zero). The actual disc has Maslov two; its original raw derivative has index n+2 and its normalized one-marked slice has index n, with endpoint evaluation onto. Quantify over genuine smoothings supplied by the same correction family; do not assert their existence here, substitute a new operator, or subtract translation from the stationary main."
     },
     {
       "id": "local-index-gluing--proper-stage",
@@ -6984,6 +6987,33 @@
         "weight": "mixed-regularity--selected-weight",
         "section": "mixed-regularity--selected-physical-section"
       }
+    },
+    {
+      "id": "mixed-regularity--stationary-index-zero",
+      "title": "Compute the retained index of stationary strips",
+      "statement": "For every member P of the class 𝒫(a, F, aL) of ordinary-stage-data, every δ with StageWeight(P, δ) (in particular the retained weight of mixed-regularity--selected-weight), every stage s ≠ ∅, every chord pair of P(s) and every stationary strip u of P(s) between them (one that is not nonstationary; the stationary strip at each chord of P(s) is one), the linearization of the retained completed physical section Cᵤ of mixed-regularity--selected-physical-section — its derivative at the centre, from the weight-δ completion W^{1,4}_δ of its moving trace planes to L⁴, equal to the derivative at zero of the retained chart — is invertible (a continuous linear equivalence, in particular bijective); hence its index, in the shape used by degree-energy-bound and local-index-gluing--proper-stage, is zero. The full stage with disjoint final supports has no chords. Nothing is claimed for P(∅).",
+      "status": "proved",
+      "needs": [
+        "ordinary-stage-data",
+        "mixed-regularity--selected-weight",
+        "mixed-regularity--selected-physical-section"
+      ],
+      "files": [
+        "JainFirst/Unconditional/DiscFaceIndex/Interfaces.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/StationaryIndexZero.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/Main.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/Audit.lean",
+        "JainFirst/Unconditional/StageRegularity/Stationary/Main.lean",
+        "JainFirst/Unconditional/StageRegularity/Stationary/ConstantFrame.lean",
+        "JainFirst/Unconditional/StageRegularity/Frame/ConjugacyCentred.lean",
+        "JainFirst/Unconditional/SelectedSection/Main.lean"
+      ],
+      "evidence": "stationaryRetainedBijective, stationaryRetainedInvertible and stationaryRetainedIndexZero (JainFirst/Unconditional/DiscFaceIndex/StationaryIndexZero.lean, Main.lean) are proved with no hypothesis beyond the graph data, for every member; no selection of a regular member is used. The proof is that of the stationary clause of mixed-regularity (stationaryRetainedRegular, StageRegularity/Stationary/Main.lean) carried one step further: the retained linearization is conjugate, by the continuous linear equivalences of frameConjugacy, to the constant end model of the weight at the chord, which is invertible; so it is itself a continuous linear equivalence. Audit: at every chord of every stage s ≠ ∅ the stationary strip is not nonstationary and has bijective retained derivative of index zero. Strict local Lean builds with receipts; enforced three-axiom audit (Audit.lean); independent statement referee with its own compiled check: blueprint/evidence/stationary-index-zero-referee.md.",
+      "legacyId": "mixed-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "assumptions": "Finite graph G with incidence enumeration φ; any member P (no regular member is selected) and any δ with StageWeight(P, δ). At the height stages the proof uses only the height Hamiltonian and the round chord ends of the member and the clause of StageWeight that the constant round end model at the input chord is invertible at δ. Stages s ≠ ∅ only, where the retained sections exist; at a stage without chords the statement is vacuous. The operator is the same retained object as in mixed-regularity, degree-energy-bound and local-index-gluing--proper-stage; nothing is re-selected."
     },
     {
       "id": "mixed-regularity--base-stage",

@@ -113,7 +113,8 @@
     "atomic/history/ordered-principal-levels-before.json": "d83d558cd64e5297ee3baaee99e29a243e8a32f0170b4d2688af0624ff10cd2f",
     "atomic/history/continuation-data-before.json": "fa8c11715e89275d08ef759faf4be0380ebf1c0f24fb906007c09ec8c8a840d5",
     "atomic/history/stage-uniform-right-inverse-before.json": "095057e60dbb48f576a78370efb562fe07674721b97b47686d7832b9913f4f72",
-    "atomic/history/stage-pair-correction-before.json": "0762e5d63838779313b73ca2d779f6b88d6fd18e7c5b3c9d59cab8b51664cec8"
+    "atomic/history/stage-pair-correction-before.json": "0762e5d63838779313b73ca2d779f6b88d6fd18e7c5b3c9d59cab8b51664cec8",
+    "atomic/history/stationary-index-zero-before.json": "e1f7bc44e5a6c5b891d7f47409e5419101c1284d370c0907b178a1e81cea2135"
   },
   "policy": "One self-contained mathematical action per active node; retain only the chosen full-proof prerequisite closure. Preserve all old records, source references and formalizations outside the active diagram.",
   "counts": {
@@ -2498,6 +2499,44 @@
     "refereeCopy": {
       "path": "blueprint/evidence/stage-gluing-correction-referee.md",
       "sha256": "36ba16e9ca1cd2360ac822b7de5f601b5a784461714e76e6837e4ff5e27b78f3"
+    }
+  },
+  "stationaryIndexZero": {
+    "actions": [
+      "local-index-gluing--disc-face-index",
+      "uniform-right-inverse"
+    ],
+    "addedActions": [
+      "mixed-regularity--stationary-index-zero"
+    ],
+    "statusChanges": {
+      "mixed-regularity--stationary-index-zero": "new -> proved"
+    },
+    "statusUnchanged": {
+      "local-index-gluing--disc-face-index": "open",
+      "uniform-right-inverse": "open"
+    },
+    "retiredActions": [],
+    "previousRecords": "atomic/history/stationary-index-zero-before.json",
+    "theorems": [
+      "JainFirst.Unconditional.DiscFaceIndex.stationaryRetainedIndexZero",
+      "JainFirst.Unconditional.DiscFaceIndex.stationaryRetainedInvertible",
+      "JainFirst.Unconditional.DiscFaceIndex.stationaryRetainedBijective",
+      "JainFirst.Unconditional.DiscFaceIndex.lowerDiscFaceClassIndexTwo",
+      "JainFirst.Unconditional.DiscFaceIndex.upperDiscFaceClassIndexTwo"
+    ],
+    "sourceSha256": {
+      "JainFirst/Unconditional/DiscFaceIndex/Audit.lean": "ab0227399ecafd0121ee6f9a2fcf9312390e5c45f5a75af81af3352a42ccd9de",
+      "JainFirst/Unconditional/DiscFaceIndex/ClassIndexTwo.lean": "2f5373df839c4da4a2c6df21175596128e80754c6c627ce6a2fc70a3ed247e48",
+      "JainFirst/Unconditional/DiscFaceIndex/Interfaces.lean": "49664ce4114c82d5b761bed543634ea438a51c19d16c623c49f252eac900965f",
+      "JainFirst/Unconditional/DiscFaceIndex/Main.lean": "0f7236aef9272aa9b9ebcc948d227afb8939ba15d5e2ef0e019f6770f9aac1c3",
+      "JainFirst/Unconditional/DiscFaceIndex/StationaryIndexZero.lean": "1a96c53e84bd27f444f7c2f7ededb98675b114d775db39d616deabd16e027aaa"
+    },
+    "request": "User, 5 Dec 2026: formalize some more actions (to formalized state), update blueprint, commit and push.",
+    "scope": "The retained index of stationary strips becomes its own action mixed-regularity--stationary-index-zero, recorded as Formalized: at every chord of every stage s ≠ ∅ of every member, the linearization of the retained section of the stationary strip is bijective, so its index is zero. It and local-index-gluing--proper-stage become inputs of the open local-index-gluing--disc-face-index, which records the proved implication from the class of a strip to index two and stays Open.",
+    "refereeCopy": {
+      "path": "blueprint/evidence/stationary-index-zero-referee.md",
+      "sha256": "3ff85ff99ed78abe7dcd5138ffd6309b34eb845da39c4caeb175ef56932ad9e1"
     }
   }
 }

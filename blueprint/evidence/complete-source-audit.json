@@ -11,10 +11,10 @@
   "verificationBoundary": "Source declarations, material hypotheses, inputs/consumers, selected witnesses and proof relevance reviewed. Recorded compiler evidence was not replaced by a fresh whole-project build. Imported compact-window jets retain their aggregate-only verification provenance.",
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
-  "activeNodeCount": 557,
-  "activeEdgeCount": 1196,
+  "activeNodeCount": 558,
+  "activeEdgeCount": 1199,
   "statusCounts": {
-    "proved": 455,
+    "proved": 456,
     "open": 94,
     "conditional": 8
   },
@@ -378,7 +378,8 @@
     "equation-convergence--punctured-level-clauses",
     "mixed-regularity--base-stage",
     "strip-gluing--stage-uniform-frames",
-    "strip-gluing--stage-pair-correction"
+    "strip-gluing--stage-pair-correction",
+    "mixed-regularity--stationary-index-zero"
   ],
   "retiredActions": [
     "actual-plane-handle-exterior-topology--exterior-contractibility",
@@ -26881,10 +26882,11 @@
       ]
     },
     "uniform-right-inverse": {
-      "nodeSha256": "18e29194d9bce0a9a3ca370bab3f665fee8d1cdb4bd4a87bec1382725423b08a",
+      "nodeSha256": "3a283f250e3fcfb01c8c17953af3b92667163e61a9cddcfa70e51894d39d172c",
       "reviewBasis": [
         "compactness_gluing",
-        "stageRegularMember"
+        "stageRegularMember",
+        "stationaryIndexZero"
       ],
       "sourceChecks": [
         {
@@ -28066,11 +28068,12 @@
       ]
     },
     "local-index-gluing--disc-face-index": {
-      "nodeSha256": "f3aa99ebf816bb9bd946ba04ec2ad778e7a7ed26428e86b8672146cc2c75d830",
+      "nodeSha256": "fc233dcba4113f1ff10675448ad9d6111165504770f6270d8ddce3955b4f7d68",
       "reviewBasis": [
         "integration-overrides/10-disc-index-referee.json",
         "ordinary_a",
-        "stagePairCorrection"
+        "stagePairCorrection",
+        "stationaryIndexZero"
       ],
       "sourceChecks": [
         {
@@ -40659,6 +40662,70 @@
           "role": "statement"
         }
       ]
+    },
+    "mixed-regularity--stationary-index-zero": {
+      "nodeSha256": "b0a0e26cde512f939f00434b2174122fc747c740eee7a0b5cde405b900c7f441",
+      "reviewBasis": [
+        "stationaryIndexZero"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/DiscFaceIndex/Interfaces.lean",
+          "declaration": "StationaryRetainedIndexZero",
+          "line": 83,
+          "materialHypotheses": "Definition: member, StageWeight, stage s ≠ ∅, a strip that is stationary; retained index zero.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFaceIndex/Main.lean",
+          "declaration": "stationaryRetainedIndexZero",
+          "line": 47,
+          "materialHypotheses": "None.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFaceIndex/StationaryIndexZero.lean",
+          "declaration": "stationaryRetainedBijective",
+          "line": 285,
+          "materialHypotheses": "A member, StageWeight, a stage s ≠ ∅ and a strip that is not nonstationary.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFaceIndex/StationaryIndexZero.lean",
+          "declaration": "stationaryRetainedInvertible",
+          "line": 274,
+          "materialHypotheses": "A member, StageWeight, a stage s ≠ ∅ and a strip that is not nonstationary.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFaceIndex/StationaryIndexZero.lean",
+          "declaration": "isInvertible_linearization_of_not_nonstationary",
+          "line": 65,
+          "materialHypotheses": "Height Hamiltonian, round ends, 0 < δ, the invertible constant end model of the weight at the input chord, a strip that is not nonstationary.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Stationary/ConstantFrame.lean",
+          "declaration": "stationary_straightened_eq",
+          "line": 91,
+          "materialHypotheses": "Height Hamiltonian; a strip that is not nonstationary.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Frame/ConjugacyCentred.lean",
+          "declaration": "frameConjugacy",
+          "line": 176,
+          "materialHypotheses": "None.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedSection/Main.lean",
+          "declaration": "selectedSection",
+          "line": 95,
+          "materialHypotheses": "Member, StageWeight, s ≠ ∅, strip.",
+          "role": "statement"
+        }
+      ]
     }
   },
   "sourceSha256": {
@@ -41883,7 +41950,12 @@
     "JainFirst/Pairwise/NativeBaseStageManifoldAssembly.lean": "36ebcb7f58f0a3bf9bfcf6e971347b2808b67d8f276a2a9d3cfb853a84de9c5a",
     "JainFirst/Pairwise/NativeBaseStageFullAudit.lean": "da47bbcbb04e6157cceffe3ededc6595cec532187b62d73654d58763678fcb16",
     "blueprint/evidence/native-base-stage-regularity.json": "2a0208968a4c40a0169a4c7a485db4728929a614c52433587b7a9197d0ea3d54",
-    "blueprint/evidence/native-base-stage-regularity.referee.md": "10befdeff7ea4f02e971cb13dd3413d7672a87f962138ed378c6fc78b0139f5d"
+    "blueprint/evidence/native-base-stage-regularity.referee.md": "10befdeff7ea4f02e971cb13dd3413d7672a87f962138ed378c6fc78b0139f5d",
+    "JainFirst/Unconditional/DiscFaceIndex/StationaryIndexZero.lean": "1a96c53e84bd27f444f7c2f7ededb98675b114d775db39d616deabd16e027aaa",
+    "JainFirst/Unconditional/DiscFaceIndex/Main.lean": "0f7236aef9272aa9b9ebcc948d227afb8939ba15d5e2ef0e019f6770f9aac1c3",
+    "JainFirst/Unconditional/DiscFaceIndex/Audit.lean": "ab0227399ecafd0121ee6f9a2fcf9312390e5c45f5a75af81af3352a42ccd9de",
+    "JainFirst/Unconditional/StageRegularity/Stationary/ConstantFrame.lean": "1f9a26a53fa8941e54665050b0174117520e306e5cfdfbfb53b3f81b9a074e16",
+    "JainFirst/Unconditional/DiscFaceIndex/ClassIndexTwo.lean": "2f5373df839c4da4a2c6df21175596128e80754c6c627ce6a2fc70a3ed247e48"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -43102,5 +43174,28 @@
     "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the four modules under JainFirst/Unconditional/StageGluing/Correction and for JainFirst/Unconditional/DiscFaceIndex/Interfaces.lean (statements only); enforced three-axiom guards in Correction/Audit.lean.",
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/stage-pair-correction-before.json"
+  },
+  "stationaryIndexZero": {
+    "date": "2026-12-04",
+    "request": "User, 5 Dec 2026: formalize some more actions (to formalized state), update blueprint, commit and push.",
+    "actions": [
+      "local-index-gluing--disc-face-index",
+      "uniform-right-inverse"
+    ],
+    "addedActions": [
+      "mixed-regularity--stationary-index-zero"
+    ],
+    "retiredActions": [],
+    "change": "The retained index of stationary strips becomes its own action mixed-regularity--stationary-index-zero, recorded as Formalized: at every chord of every stage s ≠ ∅ of every member, the linearization of the retained section of the stationary strip is bijective, so its index is zero. It and local-index-gluing--proper-stage become inputs of the open local-index-gluing--disc-face-index, which records the proved implication from the class of a strip to index two and stays Open.",
+    "arrowsAdded": 3,
+    "statusCountsBefore": {
+      "proved": 455,
+      "open": 94,
+      "conditional": 8
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/stationary/referee/REPORT.md, tracked copy blueprint/evidence/stationary-index-zero-referee.md). Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the five modules under JainFirst/Unconditional/DiscFaceIndex; enforced three-axiom guards in Audit.lean.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/stationary-index-zero-before.json"
   }
 }
