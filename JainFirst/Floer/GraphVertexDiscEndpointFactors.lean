@@ -3,12 +3,10 @@ module
 public import JainFirst.Floer.GraphVertexDiscEndpointAssembly
 public import JainFirst.Floer.GraphActiveDiscEndpointGeometry
 public import JainFirst.Floer.GraphConstantDiscEndpointRound
-public import JainFirst.Floer.GraphVertexDiscIntrinsicEvaluationAssembly
 public import JainFirst.Floer.GraphVertexDiscIntrinsicEvaluationActive
 public import JainFirst.Floer.GraphConstantDiscIntrinsicRound
 public import JainFirst.Floer.GraphVertexDiscNativeMarkedConstruction
 import all JainFirst.Floer.GraphDiscNativeEvaluation
-import all JainFirst.Floer.GraphVertexDiscIntrinsicEvaluationAssembly
 import all JainFirst.Floer.GraphVertexDiscIntrinsicEvaluationActive
 import all JainFirst.Floer.GraphConstantDiscIntrinsicRound
 public import JainFirst.Floer.GraphVertexDiscNativeMarkedActive
