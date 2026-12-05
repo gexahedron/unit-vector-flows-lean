@@ -51,8 +51,8 @@ or derivable. A statement for *every* `RestoredPreglue` is not true (the tube ra
 Hence the action is the estimate for every restored preglue of the **same retained type** whose
 frame data are bounded (`UniformlyFramed`): fixed auxiliary axes, tube radius `≥ r₀`, true jet
 background bounded by `Λ` on the closed strip. The existence of such restored preglues with bounds
-fixed before the neck parameter is the separate open action `strip-gluing--stage-uniform-frames`
-(`FramedRestoredPreglueExists`, not proved). The uniform right inverse is stated for the retained
+fixed before the neck parameter is the separate action `strip-gluing--stage-uniform-frames`
+(`FramedRestoredPreglueExists`, proved in `StageGluing/Frames/Main.lean`). The uniform right inverse is stated for the retained
 family of that action, so that the consumer applies the inverse and the estimate to one `B`.
 
 ## Statements
@@ -60,8 +60,8 @@ family of that action, so that the consumer applies the inverse and the estimate
 * `FramedRemainderEstimate`: the action `nonlinear-estimates--proper-stage` — the estimate for every
   framed restored preglue, with constants depending only on `(P, δ, s, a, Λ, r₀)`, uniform in the
   chords, the pair and `R`.
-* `FramedRestoredPreglueExists`: the open action `strip-gluing--stage-uniform-frames` (a new
-  construction shared with the uniform right inverse; not proved) — framed restored preglues exist
+* `FramedRestoredPreglueExists`: the action `strip-gluing--stage-uniform-frames` (a construction
+  shared with the uniform right inverse; proved in `StageGluing/Frames/Main.lean`) — framed restored preglues exist
   for all large `R`.
 * `NonlinearEstimatesProperStage`: the composite with the frame action, in the consumer's order of
   choices.
@@ -138,7 +138,7 @@ def UniformlyFramed {axes : Dart E → Vec3} {ε : ℝ}
 /-! ## The composite in the consumer's order of choices -/
 
 /-- **Composite of `nonlinear-estimates--proper-stage` with `strip-gluing--stage-uniform-frames`**,
-in the consumer's order of choices; it follows from `FramedRestoredPreglueExists` (the open action
+in the consumer's order of choices; it follows from `FramedRestoredPreglueExists` (the action
 `strip-gluing--stage-uniform-frames`) by `nonlinearEstimatesProperStage_of_framedExists`
 (`Main.lean`). For the selected member `P` and its original
 positive weight `δ` (`StageWeight`, node `mixed-regularity--selected-weight`), every stage `s`
@@ -213,12 +213,13 @@ def FramedFibreLipschitz : Prop :=
                 (P.data s).complexStructure) (B.coefficientSection.background z, y)‖ ≤
               K * ‖x - y‖
 
-/-! ## The open action: existence of framed restored preglues (shared with the right inverse) -/
+/-! ## The action strip-gluing--stage-uniform-frames: existence of framed restored preglues -/
 
-/-- **Action `strip-gluing--stage-uniform-frames` (open; not proved here).** For every stage, chord triple and broken pair there are axes `a` and frame bounds
-`Λ, r₀ > 0` such that restored preglues with these frame bounds exist for all large `R`. This is a
-new construction (a transport along the preglue family with uniformly bounded first derivatives,
-and a uniform tube); no proved node supplies it. -/
+/-- **Action `strip-gluing--stage-uniform-frames`** (proved as `Frames.framedRestoredPreglueExists`,
+`StageGluing/Frames/Main.lean`). For every stage, chord triple and broken pair there are axes `a` and
+frame bounds `Λ, r₀ > 0` such that restored preglues with these frame bounds exist for all large `R`.
+The construction (a spliced rotation transport along the preglue family with uniformly bounded first
+derivatives, and a uniform tube) is in `StageGluing/Frames/`. -/
 def FramedRestoredPreglueExists : Prop :=
   ∀ {axes : Dart E → Vec3} {ε : ℝ} {F : TrineAmbient.TrineKleinHilbertHeightFamily ε}
     {aL : HilbertParameters} (P : OrdinaryStageFamily G φ axes F aL) {δ : ℝ},
@@ -300,7 +301,7 @@ theorem framedRestoredPreglueExists_of_packages
   obtain ⟨B, _, hB⟩ := hSection input middle output u v R m h T hT
   exact ⟨B, hB⟩
 
-/-- The composite follows from the existence of framed restored preglues (the open frame action)
+/-- The composite follows from the existence of framed restored preglues (the frame action)
 and the class estimate (the action); all constants are chosen before the neck parameter. -/
 theorem nonlinearEstimatesProperStage_of_packages
     (hExists : FramedRestoredPreglueExists G φ) (hEstimate : FramedRemainderEstimate G φ) :

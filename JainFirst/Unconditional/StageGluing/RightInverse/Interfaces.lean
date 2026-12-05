@@ -52,8 +52,8 @@ of norm at most `M`, `M` fixed before `R`. Its centre value has the same norm fo
 (`RestoredErrorForEvery`), so the proved error bound applies to the `B` of this action; the
 consumer's nonlinear estimate must be proved for the same `B` (see `PLAN.md`).
 
-The blueprint record (5 Dec 2026) binds the inverse to the retained family of the open action
-`strip-gluing--stage-uniform-frames` (restored preglues with frame bounds fixed before the neck
+The blueprint record (5 Dec 2026) binds the inverse to the retained family of the action
+`strip-gluing--stage-uniform-frames` (`Frames.retainedFrames`, `StageGluing/Frames/Main.lean`) (restored preglues with frame bounds fixed before the neck
 parameter), on which the nonlinear estimate is proved (`Nonlinear/Main.lean`); the ∃-form in this
 file is the survey's shape and is weaker than that record.
 

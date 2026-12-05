@@ -6,7 +6,7 @@ public import JainFirst.Unconditional.StageGluing.Nonlinear.Interfaces
 # Audit of the nonlinear-remainder statement file
 
 The three compiled assemblies use only the standard axioms, and the composite of the action with
-the open frame action follows from the package statements with no further hypothesis. No package
+the frame action follows from the package statements with no further hypothesis. No package
 statement is proved here; the action itself is proved in `Main.lean` and audited in
 `MainAudit.lean`.
 -/
