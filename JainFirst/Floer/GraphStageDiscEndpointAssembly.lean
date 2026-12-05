@@ -227,7 +227,10 @@ theorem graphStageEndpointSectionOfFactors
     have h := graphStageDiscEndpointBrane_tangentAt s (Ψ.symm y) v
     change (nativeStageBrane s).TangentAt (Ψ.symm y) v ↔
       ∀ j, (graphStageDiscEndpointFactorBrane s j).TangentAt (Ψ (Ψ.symm y) j) (R v j) at h
-    simpa only [Ψ.apply_symm_apply] using h
+    have hy : Ψ (Ψ.symm y) = y := Ψ.apply_symm_apply y
+    exact h.trans (Iff.of_eq (congrArg
+      (fun z : E → UnitSphere × UnitSphere ↦
+        ∀ j, (graphStageDiscEndpointFactorBrane s j).TangentAt (z j) (R v j)) hy))
   have hD'' : GraphDiscEndpointGeometry (nativeStageBrane s) D''.toGraphDiscSection :=
     graphDiscEndpointRegroupGeometry R Ψ (graphStageRegroup_symm_mfderiv (E := E))
       (nativeStageBrane s) (graphDiscEndpointPiBrane (graphStageDiscEndpointFactorBrane s)) hB
