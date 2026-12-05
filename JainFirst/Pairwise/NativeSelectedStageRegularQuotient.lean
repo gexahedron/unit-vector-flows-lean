@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Analysis.RegularRepresentedQuotient
 public import JainFirst.Pairwise.NativeSelectedStageRepresentedQuotient
+public import JainFirst.Pairwise.NativeSelectedStageControlledQuotient
 public import JainFirst.Pairwise.NativeSelectedStageSmoothNativeZero
 public import JainFirst.Floer.SplitProductStationaryInsertion
 import all JainFirst.Pairwise.MixedStageCobordismRelativePhaseWeightedSliceCarrier
@@ -56,25 +57,30 @@ local instance nativeSelectedStageRegularQuotientManifold :
 native quotient near a nonstationary proper-stage strip has a chart
 modelled on the finite kernel of its exact phase-restricted derivative.
 The inverse is represented smoothly in the original weighted space. -/
-theorem exists_selectedStage_regularQuotient
+theorem exists_selectedStage_regularQuotient_atPhase
     {axes : D → Vec3} {εL : ℝ} {F : TrineAmbient.TrineKleinHilbertHeightFamily εL}
     {aL : JainFirst.Analysis.HilbertParameters}
     (P : OrdinaryStageFamily G φ axes F aL) {δ : ℝ} (hw : StageWeight G φ P δ)
     {stage : Finset E} (hs : stage ≠ ∅) {i o : mixedStageChord G (P.data stage) stage}
     (u : Strip (P.data stage) i o) (hn : u.Nonstationary)
-    (hOn : Surjective (selectedSection G φ P hw hs u).linearization) :
+    (hOn : Surjective (selectedSection G φ P hw hs u).linearization)
+    (Q : ActualPhase (selectedSection G φ P hw hs u) (selectedOrbit G φ P hw hs u))
+    (controls : Set {v : Strip (P.data stage) i o // v.Nonstationary})
+    (hControls : IsOpen controls) (hCentreControls : ⟨u,hn⟩ ∈ controls) :
     let C := selectedSection G φ P hw hs u
-    ∃ (Q : ActualPhase C (selectedOrbit G φ P hw hs u)),
+    ∃ (Nbh : Set {v : Strip (P.data stage) i o // v.Nonstationary}),
+      IsOpen Nbh ∧ Nbh ⊆ controls ∧
+        InjOn (stripPoint (P.data stage) i o) (Nbh ∩ {v | Q.phase 0 v.val.map = 0}) ∧
       Nonempty (RegularQuotientCoordinates (X := Q.slice.ker) (C.linearization.comp Q.slice.ker.subtypeL)
         (stripPoint (P.data stage) i o ⟨u,hn⟩) (fun (b : Q.slice.ker) q ↦
           b.val ∈ Q.window ∧ C.chart.sectionMap b.val = 0 ∧
           ∃ v : {v : Strip (P.data stage) i o // v.Nonstationary},
-            C.chart.map b.val = v.val.map ∧ q = stripPoint (P.data stage) i o v)) := by
+            v ∈ Nbh ∧ C.chart.map b.val = v.val.map ∧ q = stripPoint (P.data stage) i o v)) := by
   let C := selectedSection G φ P hw hs u
   let X := StripW1p δ C.planes 4
   let : CompleteSpace X := Submodule.topologicalClosure.completeSpace _
-  obtain ⟨Q,Nbh,O,hNbh,huNbh,hO,_,hb₀,H,hH⟩ :=
-    exists_selectedStage_representedQuotient G φ P hw hs u hn
+  obtain ⟨Nbh,O,hNbh,hSub,huNbh,hInj,hO,_,hb₀,H,hH⟩ :=
+    exists_selectedStage_controlledQuotient G φ P hw hs u hn Q controls hControls hCentreControls
   let Strips := Strip (P.data stage) i o
   let Moving := {v : Strips // v.Nonstationary}
   let m (v : Strips) : Maps := v.map
@@ -133,13 +139,45 @@ theorem exists_selectedStage_regularQuotient
   have hj₀ : j b₀ = ⟨0,C.chart_centre.2.2⟩ := Subtype.ext (Subtype.ext rfl)
   have hq₀ : q b₀ = stripPoint (P.data stage) i o ⟨u,hn⟩ :=
     hH b₀ ⟨u,hn⟩ huNbh C.chart_centre.2.1
-  refine ⟨Q,exists_regularRepresentedQuotientCoordinates R hFin j q hjOpen hq b₀ hj₀ hq₀ ?_⟩
+  refine ⟨Nbh,hNbh,hSub,hInj,exists_regularRepresentedQuotientCoordinates R hFin j q hjOpen hq b₀ hj₀ hq₀ ?_⟩
   intro b
   obtain ⟨v,hv,hmv⟩ := b.property.2.2.2
-  exact ⟨b.property.1,b.property.2.1,v,hmv,hH b v hv hmv⟩
+  exact ⟨b.property.1,b.property.2.1,v,hv,hmv,hH b v hv hmv⟩
+
+/-- For the original selected section with onto linearization, the
+native quotient near a nonstationary proper-stage strip has a chart
+modelled on the finite kernel of its exact phase-restricted derivative.
+The inverse is represented smoothly in the original weighted space. -/
+theorem exists_selectedStage_regularQuotient
+    {axes : D → Vec3} {εL : ℝ} {F : TrineAmbient.TrineKleinHilbertHeightFamily εL}
+    {aL : JainFirst.Analysis.HilbertParameters}
+    (P : OrdinaryStageFamily G φ axes F aL) {δ : ℝ} (hw : StageWeight G φ P δ)
+    {stage : Finset E} (hs : stage ≠ ∅) {i o : mixedStageChord G (P.data stage) stage}
+    (u : Strip (P.data stage) i o) (hn : u.Nonstationary)
+    (hOn : Surjective (selectedSection G φ P hw hs u).linearization) :
+    let C := selectedSection G φ P hw hs u
+    ∃ (Q : ActualPhase C (selectedOrbit G φ P hw hs u)),
+      Nonempty (RegularQuotientCoordinates (X := Q.slice.ker) (C.linearization.comp Q.slice.ker.subtypeL)
+        (stripPoint (P.data stage) i o ⟨u,hn⟩) (fun (b : Q.slice.ker) q ↦
+          b.val ∈ Q.window ∧ C.chart.sectionMap b.val = 0 ∧
+          ∃ v : {v : Strip (P.data stage) i o // v.Nonstationary},
+            C.chart.map b.val = v.val.map ∧ q = stripPoint (P.data stage) i o v)) := by
+  obtain ⟨Q⟩ := exists_actualPhase G φ P hw hs u hn
+  obtain ⟨_,_,_,_,⟨R⟩⟩ :=
+    exists_selectedStage_regularQuotient_atPhase G φ P hw hs u hn hOn Q univ
+      isOpen_univ (mem_univ _)
+  refine ⟨Q,⟨{ R with rep_spec := ?_ }⟩⟩
+  intro k hk
+  obtain ⟨hW,hZ,v,_,hMap,hQuot⟩ := R.rep_spec k hk
+  exact ⟨hW,hZ,v,hMap,hQuot⟩
 
 end JainFirst.Pairwise.NativeSelectedStageQuotient
 
 /-- info: 'JainFirst.Pairwise.NativeSelectedStageQuotient.exists_selectedStage_regularQuotient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Pairwise.NativeSelectedStageQuotient.exists_selectedStage_regularQuotient
+
+
+/-- info: 'JainFirst.Pairwise.NativeSelectedStageQuotient.exists_selectedStage_regularQuotient_atPhase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeSelectedStageQuotient.exists_selectedStage_regularQuotient_atPhase
