@@ -21,7 +21,7 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.CylindricalAlignedMembers
 
-open JainFirst.Analysis JainFirst.Floer JainFirst.GraphTrace JainFirst.Pairwise
+open JainFirst.Analysis JainFirst.Floer JainFirst.Pairwise.GraphTrace JainFirst.Pairwise
   JainFirst.Pairwise.NativeCylindricalOriginalEnds
   JainFirst.Pairwise.NativeCylindricalReindex
   JainFirst.Pairwise.NativeCylindricalGraph

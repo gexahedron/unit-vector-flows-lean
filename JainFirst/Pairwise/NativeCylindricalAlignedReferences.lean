@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Pairwise.NativeCylindricalEndReferenceData
+public import JainFirst.Floer.SphereProduct
 import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
 
 /-!
@@ -19,7 +20,7 @@ open scoped ContDiff Manifold
 
 namespace JainFirst.Pairwise.NativeCylindricalOriginalEnds
 
-open Floer GraphTrace NativeInterface.V2
+open Floer
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -48,9 +49,8 @@ theorem reference_lower_apply (i : Finset E × Bool) (x : Dart E → UnitSphere)
   have h := congrArg (fun J : SmoothAlmostComplexStructure
       (sphereProductModel (Dart E)) (Dart E → UnitSphere) ↦ J.toEndomorphism x v)
     (B.reference_lower i)
-  simpa only [ContMDiffAlmostComplexStructureFamily.freezeSmooth_toEndomorphism,
-    ContMDiffAlmostComplexStructureFamily.freeze_toEndomorphism_apply,
-    ContMDiffAlmostComplexStructureFamily.tangentEndomorphism_apply] using h
+  rw [ContMDiffAlmostComplexStructureFamily.freezeSmooth_toEndomorphism] at h
+  exact ((B.reference i).complexStructure.freeze_apply _ x v).symm.trans h
 
 theorem reference_upper_apply (i : Finset E × Bool) (x : Dart E → UnitSphere)
     (v : TangentSpace (sphereProductModel (Dart E)) x) :
@@ -59,9 +59,8 @@ theorem reference_upper_apply (i : Finset E × Bool) (x : Dart E → UnitSphere)
   have h := congrArg (fun J : SmoothAlmostComplexStructure
       (sphereProductModel (Dart E)) (Dart E → UnitSphere) ↦ J.toEndomorphism x v)
     (B.reference_upper i)
-  simpa only [ContMDiffAlmostComplexStructureFamily.freezeSmooth_toEndomorphism,
-    ContMDiffAlmostComplexStructureFamily.freeze_toEndomorphism_apply,
-    ContMDiffAlmostComplexStructureFamily.tangentEndomorphism_apply] using h
+  rw [ContMDiffAlmostComplexStructureFamily.freezeSmooth_toEndomorphism] at h
+  exact ((B.reference i).complexStructure.freeze_apply _ x v).symm.trans h
 
 /-- The old Cayley reference family, with precisely its original paths. -/
 def seed {Jref : SmoothAlmostComplexStructure
@@ -76,18 +75,8 @@ def seed {Jref : SmoothAlmostComplexStructure
   upper := upper
   upper_compatible := hUpper
   reference := fun i ↦ nativeCylindricalEndReferenceData hRef (hUpper i)
-  reference_lower i := by
-    ext x v
-    simpa only [ContMDiffAlmostComplexStructureFamily.freezeSmooth_toEndomorphism,
-      ContMDiffAlmostComplexStructureFamily.freeze_toEndomorphism_apply,
-      ContMDiffAlmostComplexStructureFamily.tangentEndomorphism_apply] using
-      nativeCylindricalEndReferenceData_lower hRef (hUpper i) le_rfl x v
-  reference_upper i := by
-    ext x v
-    simpa only [ContMDiffAlmostComplexStructureFamily.freezeSmooth_toEndomorphism,
-      ContMDiffAlmostComplexStructureFamily.freeze_toEndomorphism_apply,
-      ContMDiffAlmostComplexStructureFamily.tangentEndomorphism_apply] using
-      nativeCylindricalEndReferenceData_upper hRef (hUpper i) le_rfl x v
+  reference_lower i := nativeCylindricalEndReferenceData_freeze_zero hRef (hUpper i)
+  reference_upper i := nativeCylindricalEndReferenceData_freeze_one hRef (hUpper i)
 
 end AlignedEndReferences
 

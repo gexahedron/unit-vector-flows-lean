@@ -50,9 +50,10 @@ theorem compactStructure_toEndomorphism_congr
       ((Q i).complexStructure.freezeSmooth t).toEndomorphism x =
         ((Q' i).complexStructure.freezeSmooth t).toEndomorphism x := by
     ext v
-    simp only [ContMDiffAlmostComplexStructureFamily.freezeSmooth_toEndomorphism,
-      ContMDiffAlmostComplexStructureFamily.freeze_toEndomorphism_apply]
-    exact DFunLike.congr_fun (hEnds i) v
+    simp only [ContMDiffAlmostComplexStructureFamily.freezeSmooth_toEndomorphism]
+    exact ((Q i).complexStructure.freeze_apply t x v).trans
+      ((DFunLike.congr_fun (hEnds i) v).trans
+        ((Q' i).complexStructure.freeze_apply t x v).symm)
   simp only [compactStructure, compactTwo, compactOne,
     SmoothTwoForm.Compatible.cayleyPath_toEndomorphism, hLower, hFreeze]
 
@@ -110,21 +111,31 @@ theorem compactData_tangentEndomorphism_congr
       (t, x) =
       (NativeCylindricalOriginalEnds.compactData edge Q).complexStructure.tangentEndomorphism
         (t, x) := by
-  change ((NativeCylindricalOriginalEnds.compactData edge P).complexStructure.freezeSmooth t).
-      toEndomorphism x =
-    ((NativeCylindricalOriginalEnds.compactData edge Q).complexStructure.freezeSmooth t).
-      toEndomorphism x
-  rw [NativeCylindricalOriginalEnds.compactData_freezeSmooth,
-    NativeCylindricalOriginalEnds.compactData_freezeSmooth]
-  simp only [NativeCylindricalOriginalEnds.compactStructure,
-    SmoothAlmostComplexStructure.pullback_toEndomorphism]
-  apply congrArg _
-  change (P.complexStructure.freezeSmooth t).toEndomorphism
+  have hFrozen : (P.complexStructure.freezeSmooth t).toEndomorphism
       (NativeCylindricalReindex.assemble edge x) =
     (Q.complexStructure.freezeSmooth t).toEndomorphism
-      (NativeCylindricalReindex.assemble edge x)
-  simpa only [ContMDiffAlmostComplexStructureFamily.freezeSmooth_toEndomorphism,
-    ContMDiffAlmostComplexStructureFamily.freeze_toEndomorphism_apply] using h
+      (NativeCylindricalReindex.assemble edge x) := by
+    ext v
+    simp only [ContMDiffAlmostComplexStructureFamily.freezeSmooth_toEndomorphism]
+    exact (P.complexStructure.freeze_apply t _ v).trans
+      ((DFunLike.congr_fun h v).trans (Q.complexStructure.freeze_apply t _ v).symm)
+  have hCompactFrozen :
+      ((NativeCylindricalOriginalEnds.compactData edge P).complexStructure.freezeSmooth t).
+        toEndomorphism x =
+      ((NativeCylindricalOriginalEnds.compactData edge Q).complexStructure.freezeSmooth t).
+        toEndomorphism x := by
+    rw [NativeCylindricalOriginalEnds.compactData_freezeSmooth,
+      NativeCylindricalOriginalEnds.compactData_freezeSmooth]
+    simp only [NativeCylindricalOriginalEnds.compactStructure,
+      SmoothAlmostComplexStructure.pullback_toEndomorphism,
+      NativeCylindricalReindex.coordinateDiffeomorph_symm_apply]
+    exact congrArg _ hFrozen
+  ext v
+  have hv := DFunLike.congr_fun hCompactFrozen v
+  simp only [ContMDiffAlmostComplexStructureFamily.freezeSmooth_toEndomorphism] at hv
+  have hP := (NativeCylindricalOriginalEnds.compactData edge P).complexStructure.freeze_apply t x v
+  have hQ := (NativeCylindricalOriginalEnds.compactData edge Q).complexStructure.freeze_apply t x v
+  exact hP.symm.trans (hv.trans hQ)
 
 end OriginalCoordinates
 

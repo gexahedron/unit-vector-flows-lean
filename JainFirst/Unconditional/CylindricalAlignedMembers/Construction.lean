@@ -23,7 +23,7 @@ open scoped ContDiff Manifold
 
 namespace JainFirst.Unconditional.CylindricalAlignedMembers
 
-open JainFirst.Analysis JainFirst.Floer JainFirst.Floer.V4 JainFirst.GraphTrace
+open JainFirst.Analysis JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise.GraphTrace
   JainFirst.Pairwise JainFirst.Pairwise.NativeCylindricalOriginalEnds
   JainFirst.Unconditional.CylindricalEndData JainFirst.Native.Slice.Block.F3
 

@@ -11,11 +11,11 @@
   "verificationBoundary": "Source declarations, material hypotheses, inputs/consumers, selected witnesses and proof relevance reviewed. Recorded compiler evidence was not replaced by a fresh whole-project build. Imported compact-window jets retain their aggregate-only verification provenance.",
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
-  "activeNodeCount": 579,
-  "activeEdgeCount": 1281,
+  "activeNodeCount": 580,
+  "activeEdgeCount": 1285,
   "statusCounts": {
-    "proved": 469,
-    "open": 100,
+    "proved": 471,
+    "open": 99,
     "conditional": 10
   },
   "partitionVerdicts": {
@@ -401,7 +401,8 @@
     "cylindrical-test-curves--member-end-gaps",
     "cylindrical-test-curves--member-frozen-neighbourhoods",
     "cylindrical-test-curves--member-chord-protection",
-    "end-blocks--triangular-order"
+    "end-blocks--triangular-order",
+    "cylindrical-test-curves--image-end-weight-cap"
   ],
   "retiredActions": [
     "actual-plane-handle-exterior-topology--exterior-contractibility",
@@ -42499,12 +42500,13 @@
       ]
     },
     "cylindrical-test-curves--end-family-weight-cap": {
-      "nodeSha256": "2ec7cf29faf783791e8ca77fb65ab5e4479e41eb6415579eb65fe736b2623e03",
+      "nodeSha256": "4ce3c55983cf0dca6bc3a9d9c3caeae45212fe7191d66fa58b50d9d04ac694c1",
       "reviewBasis": [
         "cylindricalRegularityDecision",
         "cylindricalEndRegularityDecision",
         "cylindricalFalseEndRegularity",
-        "cylindricalRetyping"
+        "cylindricalRetyping",
+        "cylindricalImageEndRegularity"
       ],
       "sourceChecks": [
         {
@@ -42879,24 +42881,60 @@
       ]
     },
     "cylindrical-test-curves--image-end-residual-regularity": {
-      "nodeSha256": "11d2dce3a415e84648febeb3eb6a3dd2d426a9331a68f0611d2b7621adeeb8d4",
+      "nodeSha256": "716868fcef2d15ae82067a681c7f186bfc70ed54e235c844eee2a65a231aa498",
       "reviewBasis": [
-        "cylindricalEndRegularityDecision"
+        "cylindricalEndRegularityDecision",
+        "cylindricalImageEndRegularity"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Unconditional/CylindricalEndData/Interfaces.lean",
-          "declaration": "EndChord",
-          "line": 143,
-          "materialHypotheses": "Definition: chords from the vertex brane to the end brane of the index.",
-          "role": "statement"
+          "path": "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Interfaces.lean",
+          "declaration": "ImageEndResidualRegularity",
+          "line": 206,
+          "materialHypotheses": "Definition: height with the image-end hypotheses, collar, end family with visits at the image indices, weight with ImageEndWeight; for every stage residually many parameters are regular.",
+          "role": "proof"
         },
         {
-          "path": "JainFirst/Pairwise/NativeCylindricalEndsSimultaneousImage.lean",
-          "declaration": "nativeTraceEdgeEndMap",
-          "line": 79,
-          "materialHypotheses": "Definition: the actual outgoing end map.",
-          "role": "statement"
+          "path": "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Main.lean",
+          "declaration": "imageEndResidualRegularity",
+          "line": 38,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Centres/JointCentres.lean",
+          "declaration": "imageJointCentres",
+          "line": 203,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Residual/Main.lean",
+          "declaration": "imageFinalResidual",
+          "line": 82,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Transport/Image.lean",
+          "declaration": "imageFrameTransport",
+          "line": 151,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Transport/Generic.lean",
+          "declaration": "actualStripStateRegular_of_finalFrame",
+          "line": 293,
+          "materialHypotheses": "Any strip datum; branes related by the final-frame transport; a two-sided norm bound of the flow derivative; a strip and its final-frame image; regularity of the final-frame strip.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Assembly.lean",
+          "declaration": "imageEndRegular_allStages",
+          "line": 92,
+          "materialHypotheses": "The action, a height, a collar, an end family with visits and a weight with ImageEndWeight.",
+          "role": "proof"
         }
       ]
     },
@@ -43170,6 +43208,42 @@
           "declaration": "incoming_forbidden_empty",
           "line": 86,
           "materialHypotheses": "Seed: a family over the Cayley seed references and a parameter.",
+          "role": "statement"
+        }
+      ]
+    },
+    "cylindrical-test-curves--image-end-weight-cap": {
+      "nodeSha256": "b18d59d52337dd788889b291fc6c04402ed43c9adcbad9ea5f9dee930df0f5da",
+      "reviewBasis": [
+        "cylindricalImageEndRegularity"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Interfaces.lean",
+          "declaration": "ImageEndWeightCap",
+          "line": 224,
+          "materialHypotheses": "Definition: height with the image-end hypotheses, collar; a positive cap for every end family and weight below it.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Interfaces.lean",
+          "declaration": "ImageEndWeight",
+          "line": 182,
+          "materialHypotheses": "Definition: for every stage a rate and a window before the parameter and the strip, with physical sections for every strip of the final frame.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Main.lean",
+          "declaration": "imageEndWeightCap",
+          "line": 43,
+          "materialHypotheses": "None.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Sections/Main.lean",
+          "declaration": "imageUniformSections",
+          "line": 258,
+          "materialHypotheses": "None.",
           "role": "statement"
         }
       ]
@@ -44599,7 +44673,28 @@
     "JainFirst/Pairwise/NativeSelectedStageLowDimConservationSelection.lean": "d3cec0f49705e86d76ff353575edb0ccddeab83cf9daf73574148cd447dfe74c",
     "JainFirst/Unconditional/CylindricalEndData/Gaps/Interfaces.lean": "1ff44d10fbfa18c604201cc981e172b907b515bb0cc586851433808cce4b3354",
     "JainFirst/Unconditional/CylindricalEndData/Gaps/Main.lean": "8c33930c2f8cc4fa6cfeb54c971ce0593977e21aaa71d37c811bc3fd6c6d9905",
-    "JainFirst/Unconditional/CylindricalEndData/Gaps/Audit.lean": "42a3af4bdf23fa5a0b374613e3ae3d03186d8788e1609fc09811959338e6c005"
+    "JainFirst/Unconditional/CylindricalEndData/Gaps/Audit.lean": "42a3af4bdf23fa5a0b374613e3ae3d03186d8788e1609fc09811959338e6c005",
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Interfaces.lean": "d4ceb4e49baf7e8de28429b0aea0f930386d68fc4ce908d6123630053a8f8b36",
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Assembly.lean": "26b2470edad5f8b587093a3345c113e928f2bc68f4c13d974c78534d19f6e7ce",
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Main.lean": "6014b55c5ee2492eee0f961f142067a476c3acd28775163dcf7bda54763cff03",
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Sections/Main.lean": "81c80ef86d0014d65be102e662020d01c01528ba5ea44e9c6af03ab1b599ec4d",
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Sections/Frame.lean": "2dbcd7b55ede37ade78041a1a502be1e5e56d3057daa8f53e180a5524641b39c",
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Sections/Audit.lean": "c1111f4abe0d6199e3e24682868aed617a14fb30101e4db9b1099f5cc7fbb1dd",
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Embeddings.lean": "22199889dd93ee39685d4e30b4151c1c16e362967cd029f8159e9514b234eeb7",
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Audit.lean": "af2827466228cd89957e7b09f880458eb5e120d2a0382502349f09e97670394e",
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Centres/FinalFrameFamily.lean": "72d1dcfeb84302591807c0c4f1246564eb07598ee06913a6edfbd77f30f3a97c",
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Centres/WeightedAt.lean": "2788230771e90519309a57abfa521e086087c4c60e000560dc05c7372b2105bb",
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Centres/AmbientAction.lean": "4bc419332dc633c1676f6a0ad7e0dd11d633c5405b981762c8bdf6af66f9d50f",
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Centres/UniversalAt.lean": "f400cb035fb793bdf1cd0ecc901d90fe29a8553f3b8f11ae1cfc89c464380b9a",
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Centres/JointCentres.lean": "19c37ed6f18087c4fb8f3175930d72ff64f1dd5c889e04394293750adda9e604",
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Centres/Audit.lean": "ade86ef01fc80807a4508e40718ce3623556e678a7f196f9962ffef8aebb944e",
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Residual/Generic.lean": "5c48500c9d811e38417f1edc4132db7f65bb65ea82f4d25b1cbcf66b6f89b383",
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Residual/Main.lean": "f4d19508a0f20babfd5751ab331f8ffd79b9a29b4c4a9bb38c7630ccbb87e5fd",
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Residual/Audit.lean": "1f8627ff5fd5651bdd4b05bd1334e6c3814ba9ac75e0299eea4ca84d2c96963d",
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Transport/ChartTransport.lean": "aa18b363247aecc8906c52b91781a739709cedc1124f474cad6c5b0e5aa3c70b",
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Transport/Generic.lean": "c22caf0520b06cefa2e4cbc2e4cdcfae55d6a947c6646f6566d236b01b739fdc",
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Transport/Image.lean": "e896711454947a7057b4e4ac2ad9598820e32cd4356ba1165d786edb86c249a6",
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Transport/Audit.lean": "e833a9e9ea58a8cb37b2a1d8a24ddac59a240b3a1300a741d6cf7f1ba6339945"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -46365,5 +46460,28 @@
     "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the three modules under JainFirst/Unconditional/CylindricalEndData/Gaps/ (Interfaces, Main, Audit; agent meg); enforced three-axiom guards in Gaps/Audit.lean; the referee's strict check module rtref_Check.lean (exit 0, ten enforced guards, including retained_outgoing_tangent_isCompl and retained_incoming_tangent_isCompl). No other Lean statement is recorded as proved. The cascade was decided from the cited Lean: NativeCylindricalAdmissibleWindowGeometry.lean:93, :103, :172 (no use of the readbacks), CylindricalGraphBraneAttachment.lean:60, :101 (no use of the ambient extension).",
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/cylindrical-retyping-before.json"
+  },
+  "cylindricalImageEndRegularity": {
+    "date": "2026-12-05",
+    "request": "User goal, 5 Dec 2026: formalize anything else (to formalized state), update blueprint, commit and push; do not stop until all is formalized.",
+    "actions": [
+      "cylindrical-test-curves--image-end-residual-regularity",
+      "cylindrical-test-curves--end-family-weight-cap"
+    ],
+    "addedActions": [
+      "cylindrical-test-curves--image-end-weight-cap"
+    ],
+    "retiredActions": [],
+    "change": "cylindrical-test-curves--image-end-residual-regularity is recorded as Formalized: at the manuscript boundary structures, for every height with the image-end hypotheses, every collar, every end family whose members at the outgoing-image indices have the visits of the escape collar and every weight with the image-end weight property, residually many parameters make every nonstationary strip of every outgoing-image end regular in a realized chart. The cap below which every weight has that property becomes the separate Formalized action cylindrical-test-curves--image-end-weight-cap, an input of cylindrical-test-curves--end-family-weight-cap, whose statement now requires its cap not to exceed ε(a, U); cylindrical-test-curves--image-end-residual-regularity no longer takes cylindrical-test-curves--end-family-weight-cap as an input.",
+    "arrowsAdded": 4,
+    "statusCountsBefore": {
+      "proved": 469,
+      "open": 100,
+      "conditional": 10
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/cylenddata/referee4/REPORT.md, tracked copy blueprint/evidence/cylindrical-image-end-referee.md). Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the modules under JainFirst/Unconditional/CylindricalEndData/ImageEnd (5 top-level modules, Sections: 3, Centres: 6, Residual: 3, Transport: 4); enforced three-axiom guards in the five Audit.lean files and in Main.lean.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/cylindrical-image-end-before.json"
   }
 }

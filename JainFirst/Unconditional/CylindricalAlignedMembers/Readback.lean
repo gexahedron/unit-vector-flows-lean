@@ -13,7 +13,7 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.CylindricalAlignedMembers
 
-open JainFirst.Analysis JainFirst.Floer JainFirst.GraphTrace JainFirst.Pairwise
+open JainFirst.Analysis JainFirst.Floer JainFirst.Pairwise.GraphTrace JainFirst.Pairwise
   JainFirst.Pairwise.NativeCylindricalOriginalEnds
   JainFirst.Unconditional.CylindricalEndData JainFirst.Native.Slice.Block.F3
 
@@ -66,6 +66,38 @@ theorem retainedData_original_end (i : Fin 3) (t : ℝ) (x : Compact)
   have h := NativeCylindricalAlignedAdmissible.ActualFamily.at_original_end F b i t x v
   simpa only [memberFinal_eq hQ] using h
 
+/-- The entire original end equation is retained on the open neighbourhood
+`selectedEndNeighborhood`, which contains the complete selected end fibre.
+The openness and containment are the existing geometric neighbourhood lemmas. -/
+theorem retainedData_original_end_neighborhood (i : Fin 3) (t : ℝ)
+    {z : ℂ} (hz : z ∈ NativeCylindricalAdmissible.selectedEndNeighborhood WB i)
+    (x : Compact) (v : TangentSpace Iedge ((z, x.1), x.2)) :
+    let P := memberFinalData (Q := Q) p (endIndex edge s i)
+    let q := ((z, x.1), x.2)
+    A.hamiltonian (t, q) =
+        P.hamiltonian (t, NativeCylindricalReindex.assemble edge x) ∧
+      (A.complexStructure.tangentEndomorphism (t, q) v).1.1 = Complex.I * v.1.1 ∧
+      mfderiv Icompact (sphereProductModel (Dart E)) (NativeCylindricalReindex.assemble edge) x
+        ((A.complexStructure.tangentEndomorphism (t, q) v).1.2,
+          (A.complexStructure.tangentEndomorphism (t, q) v).2) =
+        P.complexStructure.tangentEndomorphism
+          (t, NativeCylindricalReindex.assemble edge x)
+          (mfderiv Icompact (sphereProductModel (Dart E))
+            (NativeCylindricalReindex.assemble edge) x (v.1.2, v.2)) := by
+  dsimp only
+  have h := NativeCylindricalAlignedAdmissible.ActualFamily.at_end_neighborhood
+    F b i t hz x v
+  refine ⟨?_, congrArg (fun w ↦ w.1.1) h, ?_⟩
+  · rw [retainedData_hamiltonian_zero]
+    rfl
+  · rw [h]
+    change mfderiv Icompact (sphereProductModel (Dart E))
+      (NativeCylindricalReindex.assemble edge) x
+      ((NativeCylindricalAligned.actualCompactEnds edge (references hQ p) s a i).complexStructure.tangentEndomorphism (t, x) (v.1.2, v.2)) = _
+    rw [memberCompactEnds_eq hQ]
+    exact compactData_intertwines edge
+      (memberFinalData (Q := Q) p (endIndex edge s i)) t x (v.1.2, v.2)
+
 /-- The full moving lower boundary reads back to one fixed original lower
 structure, independent of BOTH end-family and cylindrical parameters. -/
 theorem retainedData_moving_lower (r y : ℝ) (x : Compact)
@@ -74,6 +106,7 @@ theorem retainedData_moving_lower (r y : ℝ) (x : Compact)
         (PlanarGraphContinuation.height WB.outgoingProfile WB.incomingProfile r) y, x.1), x.2)) :
     let q := ((cobordismFixedPlanarParam
       (PlanarGraphContinuation.height WB.outgoingProfile WB.incomingProfile r) y, x.1), x.2)
+    (A.complexStructure.tangentEndomorphism (0, q) v).1.1 = Complex.I * v.1.1 ∧
     mfderiv Icompact (sphereProductModel (Dart E)) (NativeCylindricalReindex.assemble edge) x
       ((A.complexStructure.tangentEndomorphism (0, q) v).1.2,
         (A.complexStructure.tangentEndomorphism (0, q) v).2) =
@@ -81,11 +114,14 @@ theorem retainedData_moving_lower (r y : ℝ) (x : Compact)
         (NativeCylindricalReindex.assemble edge x)
         (mfderiv Icompact (sphereProductModel (Dart E))
           (NativeCylindricalReindex.assemble edge) x (v.1.2, v.2)) := by
-  have h := NativeCylindricalAlignedAdmissible.ActualFamily.moving_lower_intertwines
-    F b r y x v
-  rw [NativeCylindricalAligned.originalLower_eq (references hQ p)
-    (.seed hRef upper hUpper) rfl a] at h
-  exact h
+  refine ⟨?_, ?_⟩
+  · exact congrArg (fun w ↦ w.1.1)
+      (NativeCylindricalAlignedAdmissible.ActualFamily.at_moving_lower F b r y x v)
+  · have h := NativeCylindricalAlignedAdmissible.ActualFamily.moving_lower_intertwines
+      F b r y x v
+    rw [NativeCylindricalAligned.originalLower_eq (references hQ p)
+      (.seed hRef upper hUpper) rfl a] at h
+    exact h
 
 /-- The same preselected rectangle contains the whole ordinary-strip
 carrier for both parameters and every intervening lower graph. -/
