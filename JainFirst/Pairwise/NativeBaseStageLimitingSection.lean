@@ -36,6 +36,7 @@ variable {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E]
   (P : OrdinaryStageFamily G φ axes F aL) {δ : ℝ}
   (S : LocalIndexSystem (F.data aL) δ)
 
+omit [DecidableEq V] in
 /-- The literal original graph section realizes the exact index used in
 the physical energy formula. All local witnesses are from the same `S`. -/
 theorem exists_base_indexedSection (hδ : 0 < δ)
@@ -86,6 +87,7 @@ def selectedBaseSection (hδ : 0 < δ)
     exact ⟨⟨C, hC, b, hb, hm, hz, hd, hf, hi⟩⟩
   exact Classical.choice h
 
+omit [DecidableEq V] in
 /-- The computed base integer is the Fredholm index of this retained
 actual nonlinear graph section, at precisely its original centre. -/
 theorem selectedBaseSection_index (hδ : 0 < δ)

@@ -48,6 +48,7 @@ local notation "L" => mem_vertexConstraint_iff G φ
 local notation "U" => mem_base_torus G φ
 local notation "Chord" => mixedStageChord G (P.data ∅) ∅
 
+omit [DecidableEq V] in
 /-- Restriction to an original vertex block preserves the same physical
 energy under the tuple regrouping and identity boundary-label change. -/
 theorem localBaseStrip_energy {i o : Chord} (u : Strip (P.data ∅) i o) (v : V) :
@@ -65,6 +66,7 @@ theorem base_energy_eq_sum_local {i o : Chord} (u : Strip (P.data ∅) i o) :
   rw [strip_energy_eq_sum_blocks e A (P.data ∅) H J L U]
   exact Finset.sum_congr rfl fun v _ ↦ (localBaseStrip_energy G φ P u v).symm
 
+omit [DecidableEq V] in
 /-- Original graph nonstationarity is detected by one of the same literal
 local strips. No translation or independently selected factor is used. -/
 theorem base_nonstationary_iff_exists_local {i o : Chord} (u : Strip (P.data ∅) i o) :
@@ -84,12 +86,14 @@ def baseIndex {δ : ℝ} (S : LocalIndexSystem D δ)
     {i o : Chord} (u : Strip (P.data ∅) i o) : ℤ :=
   ∑ v, S.index (localBaseStrip G φ F aL P v u)
 
+omit [DecidableEq V] in
 /-- Every actual base-product index is nonnegative. -/
 theorem baseIndex_nonneg {δ : ℝ} (S : LocalIndexSystem D δ)
     {i o : Chord} (u : Strip (P.data ∅) i o) : 0 ≤ baseIndex G φ P S u := by
   classical
   exact Finset.sum_nonneg fun v _ ↦ S.index_nonneg (localBaseStrip G φ F aL P v u)
 
+omit [DecidableEq V] in
 /-- Every original nonstationary base strip has positive actual total
 index, because at least one of its original local factors is nonstationary. -/
 theorem baseIndex_pos {δ : ℝ} (S : LocalIndexSystem D δ)
@@ -101,6 +105,7 @@ theorem baseIndex_pos {δ : ℝ} (S : LocalIndexSystem D δ)
     (Finset.single_le_sum
       (fun w _ ↦ S.index_nonneg (localBaseStrip G φ F aL P w u)) (Finset.mem_univ v))
 
+omit [DecidableEq V] in
 /-- A stationary original base strip has zero actual total index. -/
 theorem baseIndex_zero {δ : ℝ} (S : LocalIndexSystem D δ)
     {i o : Chord} (u : Strip (P.data ∅) i o) (hu : ¬u.Nonstationary) :
@@ -163,6 +168,6 @@ theorem base_fixedIndex_energy_eq {δ : ℝ} (S : LocalIndexSystem D δ)
     (fun _ : Fin 1 ↦ input) (fun _ : Fin 1 ↦ output) (fun _ : Fin 1 ↦ v)
     rfl (fun i : Fin 0 ↦ i.elim0) rfl
   apply sub_eq_zero.mp
-  simpa only [Fin.sum_univ_one, hIndex, sub_self, Int.cast_zero, mul_zero] using h
+  simpa [hIndex] using h
 
 end JainFirst.Pairwise.NativeBaseStageLimiting

@@ -4,7 +4,8 @@
 
 This is an independent mathematical and contract review of the ten implementation
 modules listed below. The reviewed source snapshot was read on 2026-12-05, with
-repository HEAD `7f2a88d308cfdba3df54f684d40f03a8870e4cbf`. The ten-source
+repository HEAD `012cfd03285cb9ebb2eaf00c5f7de02e0563bd6e` and the reviewed
+working-tree compiler fixes in the Index and Section modules. The ten-source
 fingerprint, rather than HEAD alone, identifies the reviewed implementations.
 
 **Source-review conclusion:** no mathematical or same-witness contract blocker
@@ -13,28 +14,37 @@ integral-class conservation and combines it with the existing proper-stage
 consumer, at one initially selected datum and weight. It also constructs the
 original ordered profiles to which that consumer applies.
 
-**Verification condition:** among this contribution's ten implementations, only
-`NativeBaseStageLimitingFredholm.lean` has a recorded strict pass at this review
-checkpoint. The reviewer inspected its
-receipt: the source hash matches the row below, Lean 4.36.0 ran with
-`warningAsError=true`, exit code was zero, elapsed time was 49.611 seconds, the
-recorded source/import/configuration inputs were stable, all six output artifacts
-were recorded, and the log was empty. The other nine implementation modules and
-the exhaustive actual-origin, export, declaration-kind and recursive-axiom audit
+**Verification condition:** four of this contribution's ten implementations have
+production strict passes at this review checkpoint. The reviewer inspected the
+four module receipts:
+
+| Implementation | Strict result | Elapsed seconds |
+| --- | --- | --- |
+| `NativeBaseStageLimitingIndexLocal.lean` | Pass | 6.475 |
+| `NativeBaseStageLimitingIndex.lean` | Pass | 8.267 |
+| `NativeBaseStageLimitingFredholm.lean` | Pass | 49.611 |
+| `NativeBaseStageLimitingSection.lean` | Pass | 18.629 |
+
+Each source hash matches the corresponding row below. Each receipt records Lean
+4.36.0 with `warningAsError=true`, exit code zero, identical stable
+source/import/configuration inputs before and after the check, six output
+artifacts, and an empty log. The other six implementation modules and the
+exhaustive actual-origin, export, declaration-kind and recursive-axiom audit
 remain pending. This report does not replace the strict receipts. Any source
 change requires a renewed fingerprint and review of the change; the promotion
 recommendation below is conditional on successful strict checks of all the exact
 accepted sources.
 
-Of this contribution's ten sources, only the Fredholm module has changed relative
-to the first reviewed implementation snapshot. All ten hashes are unchanged from
-the refresh at `04f52e5`; the reviewed manuscript is unchanged. The compiler-driven
-changes open the existing
-`Matrix.Norms.Operator` scope, install completeness of each actual `StripW1p`
-factor from its definition as a closed submodule, and omit an unused section
-`[DecidableEq E]` assumption from the product Fredholm theorem. They add no
-mathematical premise and do not change the original witnesses, product
-derivative, energy/class contracts or scope conclusions below.
+Relative to the preceding review at `7f2a88d`, only Index and Section have changed;
+the other eight implementation hashes are unchanged. Index omits five unused
+section `[DecidableEq V]` assumptions and uses `simpa [hIndex]` to simplify the
+singleton relative-chain formula in `base_fixedIndex_energy_eq`. Section omits
+two unused `[DecidableEq V]` assumptions. These changes add no premise and
+preserve the actual source, index, section and selected witnesses. The earlier
+Fredholm changes open the existing `Matrix.Norms.Operator` scope, install
+completeness of each actual `StripW1p` factor from its definition as a closed
+submodule, and omit an unused `[DecidableEq E]` assumption. The original product
+derivative, energy/class contracts and scope conclusions below are unchanged.
 
 This HEAD also preserves the upstream `e7343bf`/`74d386b` base completed-section
 surjectivity, all-stage correction and six recovery applications. Their relevant
@@ -359,9 +369,9 @@ normalized.
 | Order | Repository-relative path | SHA-256 |
 | --- | --- | --- |
 | 1 | `JainFirst/Pairwise/NativeBaseStageLimitingIndexLocal.lean` | `0d63c12906a66e026f219ada8afbdd880847f158aa93e3ac70143065b1c60c49` |
-| 2 | `JainFirst/Pairwise/NativeBaseStageLimitingIndex.lean` | `d34a70a80c61d44aa7b3a9dca76e1ec95813df570ce101297e8fa2088cf4570f` |
+| 2 | `JainFirst/Pairwise/NativeBaseStageLimitingIndex.lean` | `679a43f5968109e2175fe4ee8a5bede4ad59b9a7e76af0b74e11091e2cf463c7` |
 | 3 | `JainFirst/Pairwise/NativeBaseStageLimitingFredholm.lean` | `7b0f5c7ddee20f357490a78e1044f80d0a62cc3e57696a3995bde0795b95dfcb` |
-| 4 | `JainFirst/Pairwise/NativeBaseStageLimitingSection.lean` | `78aba4dea08b2b440100d24f2f63d156393238a0e9c22348d027c03ac51967ee` |
+| 4 | `JainFirst/Pairwise/NativeBaseStageLimitingSection.lean` | `802aed8cf247dc95bc1076068805a98667a51a8a7119d6f90fb8be936a921a2c` |
 | 5 | `JainFirst/Pairwise/NativeBaseStageLimitingSelection.lean` | `dcf6a3b142bed8eba9f37fbc82a52ffb57f5f4bdb15bf3101d7f4c476ee86500` |
 | 6 | `JainFirst/Pairwise/NativeBaseStageLimitingProfiles.lean` | `a9ef547e7e288c9cd2a1515040475dc83254256ae72ed90f069c1bf4d32006c9` |
 | 7 | `JainFirst/Pairwise/NativeBaseStageLimitingConservation.lean` | `f65b71bb6f5c27031f820cbcc27e88ed318c98d302e5fc9f65bb898153fa41ac` |
@@ -370,7 +380,7 @@ normalized.
 | 10 | `JainFirst/Pairwise/NativeAllStageLowDimConservationSelection.lean` | `ddcb79452cdc81267c9965609ae2fb605a8c6e2b9dccea1a37f07ea1607efe60` |
 
 Aggregate digest:
-`1035299115344bcb394ab6bad0d80713391e61c1c90280617dabff700f1c9f16`.
+`273710a2f45896ea37effe11e40ba21c50c1f2abfacfdf9e0f7aa036669d17ca`.
 
 Reproduce from the repository root with Python:
 
