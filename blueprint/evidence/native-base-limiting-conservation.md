@@ -55,7 +55,7 @@ The inputs and outputs in this identity are complete Hamiltonian chord paths. Th
 
 is the theorem `selectedBaseSection_index` for the newly retained actual base section. Thus the index in the energy and concentration proofs belongs to a realized geometric section.
 
-The exact indexed chart is not separately asserted to have surjective derivative. The positivity needed here is already proved using the original local regularity. Existing base native regularity is preserved by the joint selector, but identifying every other chosen chart or exterior operator with this indexed chart remains a separate obligation.
+The exact indexed chart is not separately asserted to have surjective derivative. The positivity needed here is already proved using the original local regularity. Existing base native regularity is preserved by the joint selector. This contribution does not separately prove surjectivity or an isolation/index-one bridge for its exact `selectedBaseSection`.
 
 ## The original global profiles and the index-two disc
 
@@ -105,6 +105,14 @@ The extraction producer is also explicit. `base_fixedIndex_uniform_energy_bound`
 
 `allStage_orderedSelectedProfiles` uses the original member's extraction theorem to choose one positive cost `χ` for every stage. `allStage_lowDim_conservation` then returns the actual ordered profiles and their common final energy-and-class witness for every required index-one or index-two sequence.
 
+## Compatibility with the completed correction family
+
+The merged [base correction](base-stage-correction-referee.md) and [recovery applications](stage-recovery-applications-referee.md) supply exact retained base-exterior surjectivity, a common all-stage correction family and all six native recovery applications. These accepted upstream results are preserved here.
+
+Their hypothesis-form constructors, `BaseCorrection.stageCompletedCorrection` and `Recovery.allStageCorrectionFamily`, consume the same original packet, `BaseModelWeightCap`, original weight below that cap, member `P` and `StageWeight` retained by the stronger limiting-index selector. The required `AllStripsRegular` follows from the existing `RetainedRegular` input through `surjective_selectedSection_of_retainedRegular` on the same `P` and weight. Apply those constructors directly to the retained witnesses; an additional order-of-choices selection is unnecessary.
+
+The upstream family retains its actual broken-pair carrier, original frames, literal proper-stage corrections and one base choice. Its energy and class-addition theorems concern the generated gluing strips. The present contribution concerns arbitrary original fixed-index sequences and their actual ordered extractions; it does not select or replace a correction family, source sequence or principal profile.
+
 ## Verification and action scope
 
 The contribution consists of ten additive implementation modules and one exhaustive audit module. The audit requires 35 named public heads with their exact originating modules and declaration kinds, enumerates every declaration originating in the ten implementations including private and generated declarations, and rejects recursive axioms other than `propext`, `Classical.choice` and `Quot.sound`.
@@ -113,6 +121,6 @@ The independent [mathematical and source review](native-base-limiting-conservati
 
 After those gates pass, exactly `energy-equality` and `class-stabilization` are eligible for promotion. Their statements, assumptions and existing mathematical prerequisites remain unchanged. The frozen graph geometry is preserved.
 
-The result does not construct the full compactified moduli spaces, actual broken or disc collar coverage, collar coherence, the complete all-stage correction family, surjectivity of the exact retained base exterior operators, the geometric weighted square identity, or the final common finite-count witness. Those actions remain separate. The full Jain theorem remains open.
+The result does not construct the full compactified moduli spaces, actual broken or disc collar coverage, collar coherence, the geometric weighted square identity, or the final common finite-count witness. Those actions remain separate. The completed upstream exterior-surjectivity, correction-family and recovery results retain their own proof credit. The full Jain theorem remains open.
 
 The independent review found no manuscript correction needed for this contribution. The manuscript is unchanged. The claimed parallel cylindrical, aligned-reference, disc, continuation and boundary-coefficient lanes are outside these new source prefixes.

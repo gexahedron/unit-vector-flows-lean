@@ -4,7 +4,7 @@
 
 This is an independent mathematical and contract review of the ten implementation
 modules listed below. The reviewed source snapshot was read on 2026-12-05, with
-repository HEAD `04f52e5b227507f63bef057d18c90e51b0803643`. The ten-source
+repository HEAD `7f2a88d308cfdba3df54f684d40f03a8870e4cbf`. The ten-source
 fingerprint, rather than HEAD alone, identifies the reviewed implementations.
 
 **Source-review conclusion:** no mathematical or same-witness contract blocker
@@ -13,8 +13,9 @@ integral-class conservation and combines it with the existing proper-stage
 consumer, at one initially selected datum and weight. It also constructs the
 original ordered profiles to which that consumer applies.
 
-**Verification condition:** only `NativeBaseStageLimitingFredholm.lean` has a
-recorded strict pass at this review checkpoint. The reviewer inspected its
+**Verification condition:** among this contribution's ten implementations, only
+`NativeBaseStageLimitingFredholm.lean` has a recorded strict pass at this review
+checkpoint. The reviewer inspected its
 receipt: the source hash matches the row below, Lean 4.36.0 ran with
 `warningAsError=true`, exit code was zero, elapsed time was 49.611 seconds, the
 recorded source/import/configuration inputs were stable, all six output artifacts
@@ -25,14 +26,22 @@ change requires a renewed fingerprint and review of the change; the promotion
 recommendation below is conditional on successful strict checks of all the exact
 accepted sources.
 
-The refresh at this HEAD changes only the Fredholm module relative to the first
-reviewed implementation snapshot. The other nine implementation hashes and the
-reviewed manuscript are unchanged. The compiler-driven changes open the existing
+Of this contribution's ten sources, only the Fredholm module has changed relative
+to the first reviewed implementation snapshot. All ten hashes are unchanged from
+the refresh at `04f52e5`; the reviewed manuscript is unchanged. The compiler-driven
+changes open the existing
 `Matrix.Norms.Operator` scope, install completeness of each actual `StripW1p`
 factor from its definition as a closed submodule, and omit an unused section
 `[DecidableEq E]` assumption from the product Fredholm theorem. They add no
 mathematical premise and do not change the original witnesses, product
 derivative, energy/class contracts or scope conclusions below.
+
+This HEAD also preserves the upstream `e7343bf`/`74d386b` base completed-section
+surjectivity, all-stage correction and six recovery applications. Their relevant
+interfaces are reviewed below for compatibility with the same original selection.
+They are accepted upstream results, separate from the pending checks of this
+contribution; this report does not re-audit their implementation or reset their
+statuses.
 
 Only this review file is written by the independent reviewer. No Lean source,
 paper, action status, dependency or layout is modified here.
@@ -137,11 +146,15 @@ chosen `selectedBaseSection` derivative. It does **not** assert surjectivity of
 that exact derivative. The local index system has no field giving surjectivity
 of every exact retained local operator. The original native base regularity
 producer supplies a realized onto chart, but the code does not identify it with
-this indexed chart. Stationary index zero alone is not an onto proof. The reviewed
+this indexed chart. The merged upstream `BaseCorrection.Onto.baseSectionOnto` now
+also proves surjectivity of the certified completed physical base sections and
+supplies the exact exterior applications. Those completions are preserved. No
+identification or transfer from them to this particular `selectedBaseSection`
+is asserted here. Stationary index zero alone is not an onto proof. The reviewed
 conservation proofs need the constructed index, its nonnegativity/positivity and
-the energy identity; they do not silently use this missing exact-chart
-surjectivity. No isolation/index-one equivalence, quotient dimension or local
-chart-coverage claim should be inferred from this contribution.
+the energy identity; they do not silently use exact-chart surjectivity. No
+isolation/index-one equivalence, quotient dimension or local chart-coverage claim
+should be inferred from this contribution.
 
 ### One original selection, before every later consumer
 
@@ -230,6 +243,61 @@ bound; every stage and full chord pair; every sequence at that index; one
 original extraction; one final restriction and optional physical disc carrying
 both conservation conclusions. No user-prescribed energy cutoff is needed.
 
+## Compatibility with the merged base correction and recovery
+
+The upstream contribution in `e7343bf` and `74d386b`, retained through main
+`b1c3bf1` at this review HEAD, fits the initial selection used here. The following
+checks concern the public contracts needed for that compatibility.
+
+`BaseSectionOnto` in `BaseCorrection/InterfacesBase.lean` consumes the original
+`OriginalLocalPacket εL hε hπ rate δ F aL`, a
+`BaseModelWeightCap G φ εL baseCap`, and `δ < baseCap`. It then treats the same
+member `P`, original base strip, original Hamiltonian and completed physical
+section at `δ`, with the section's certified frame tails.
+`BaseCorrection.Onto.baseSectionOnto` proves that contract.
+`surjective_baseExteriorLeft` and `surjective_baseExteriorRight` in
+`BaseCorrection/Main.lean` apply it to the literal retained exterior models;
+`baseRetainedRightInverse` and the base-pair correction are consequently available
+at the same packet and weight. All three initial packet/cap inputs are explicit
+outputs of `selectedWeightOrder_with_originalPacket_limitingIndex`.
+
+`BaseCorrection.stageCompletedCorrection` and
+`Recovery.allStageCorrectionFamily` consume those same initial outputs together
+with `P`, `hw : StageWeight G φ P δ` and
+`hreg : AllStripsRegular G φ P hw`. This last condition is compatible with the
+`RetainedRegular G φ P hw` input of our all-stage conservation theorem:
+`surjective_selectedSection_of_retainedRegular` extends it to stationary proper
+strips, yielding `AllStripsRegular` on the same `P` and `hw`. No further datum,
+weight or member selection is required. The hypothesis-form constructors should
+be instantiated with these retained witnesses; a second invocation of an
+order-of-choices selector is unnecessary.
+
+`Recovery.AllStageCorrectionFamily` retains one common set of constants and one
+threshold over the original carrier `AllStageBrokenConfigurations G φ P`,
+including the base. Its preglues use the original `retainedFrames`; the `proper`
+field preserves the previously selected proper-stage inverses and corrections
+literally. Its recovery theorems provide smooth maps, the original physical
+equation, finite energy, eventual class addition, total-energy addition and
+convergence, and physical-jet convergence for that same family. The action names
+for total energy and physical jets retain the historical `proper-stage` text,
+but their reviewed `TotalEnergyAt` and `PhysicalJetsAt` contracts quantify over
+the all-stage carrier.
+
+These upstream energy/class statements apply to the generated gluing family.
+Our conservation statements apply to the arbitrary original fixed-index source
+sequences and their actual ordered extractions. The upstream constructors do not
+choose or replace our source `u`, subsequences `σ` and `τ`, centres `c`, profiles
+`p`, or physical first-disc witness. The two constructions can therefore retain
+the same ambient data and weight while serving their distinct consumers.
+
+Exact retained exterior surjectivity and the complete common correction family,
+with these recovery applications, must now be described as available upstream.
+The present contribution neither earns their status credit nor reopens them.
+The remaining caveat is the absence, in these ten modules, of a separate onto or
+isolation bridge for our particular indexed base chart. Full compactification
+topology, collar coverage/coherence and the geometric weighted-square and final
+common-witness conclusions remain beyond the reviewed conservation result.
+
 ## Manuscript correspondence
 
 The manuscript examined is
@@ -276,8 +344,9 @@ critical profile.
 No additional active edge to a separately chosen base onto chart is justified by
 this proof, because that chart is not its index witness. Do not promote ordinary
 low-dimensional compactification, native quotient coverage or isolation,
-collars, exact retained exterior surjectivity, weighted square, joint base counts
-or the final theorem from this contribution. This report changes no status.
+collars, weighted square, joint base counts or the final theorem from this
+contribution. Preserve the accepted upstream exact-exterior, completed-correction
+and recovery statuses described above. This report changes no status.
 
 ## Reproducible ten-source fingerprint
 
