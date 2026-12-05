@@ -12,10 +12,10 @@
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
   "activeNodeCount": 556,
-  "activeEdgeCount": 1190,
+  "activeEdgeCount": 1191,
   "statusCounts": {
-    "proved": 447,
-    "open": 102,
+    "proved": 452,
+    "open": 97,
     "conditional": 7
   },
   "partitionVerdicts": {
@@ -26896,20 +26896,133 @@
       ]
     },
     "uniform-right-inverse--proper-stage": {
-      "nodeSha256": "6d2750c5c9c564cc8f0511832b05589f92ed6fbc02ed824cc5181288951e1fd7",
+      "nodeSha256": "8258cee35fb53631ac8cf6e34e5e0496f2cc52ce72771d8ea5992187f435a681",
       "reviewBasis": [
         "compactness_gluing",
         "stageNonlinearRemainder",
         "stageUniformFrames",
-        "orderedPrincipalLevels"
+        "orderedPrincipalLevels",
+        "stageUniformRightInverse"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/NativeInterface/V2/Gluing.lean",
-          "declaration": "NativeEndGluingAcceptance",
-          "line": 36,
-          "materialHypotheses": "Original Geometry D, labels, full ends, relative class, branes, Sobolev exponent, weight/gap and FullBuilding; includes actual native collar, FullConverges coverage/equivalence and uniform frame norm realization.",
-          "sourceSha256": "d15617822744ce82ebb844f997c410d56e612d4b02d896a969156b150fe91dd0"
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Interfaces.lean",
+          "declaration": "RetainedUniformRightInverse",
+          "line": 118,
+          "materialHypotheses": "Definition: member, StageWeight, AllStripsRegular, stage s ≠ ∅, pair; a bound M; for all large R and every proof that R is past the start of the family, HasRightInverseLE of the retained restored preglue.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Interfaces.lean",
+          "declaration": "HasRightInverseLE",
+          "line": 150,
+          "materialHypotheses": "Definition: a bounded operator Q with spliceDerivative ∘ Q = id and ‖Q‖ ≤ M.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Interfaces.lean",
+          "declaration": "spliceDerivative",
+          "line": 112,
+          "materialHypotheses": "Definition: the spatial linearization of the coefficient section of a restored preglue B, from the weight-δ completion on restoredPlanes B to L⁴; it is the derivative at the centre of the restored equation (spliceDerivative_hasFDerivAt).",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Main.lean",
+          "declaration": "retainedUniformRightInverse",
+          "line": 58,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Main.lean",
+          "declaration": "retainedInverse_and_estimate",
+          "line": 70,
+          "materialHypotheses": "A member, StageWeight, AllStripsRegular, a stage s ≠ ∅ and a matching broken pair.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Assembly.lean",
+          "declaration": "retainedUniformRightInverse_of_readback",
+          "line": 326,
+          "materialHypotheses": "ExteriorModelsExist, ExteriorModelInverses, ExteriorComparison, ZerothReadbackWithResidual and the middle comparison from it.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Assembly.lean",
+          "declaration": "exists_retainedRightInverse_of_patches",
+          "line": 218,
+          "materialHypotheses": "Three model right inverses and three patch comparisons with defects tending to zero.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Assembly.lean",
+          "declaration": "exists_neckChart_invertible",
+          "line": 51,
+          "materialHypotheses": "StageWeight at the middle chord.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Exterior/Main.lean",
+          "declaration": "exteriorModelsExist",
+          "line": 47,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Exterior/Main.lean",
+          "declaration": "exteriorModelInverses",
+          "line": 62,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Comparison/Main.lean",
+          "declaration": "exteriorComparison",
+          "line": 231,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Readback/Main.lean",
+          "declaration": "zerothReadbackWithResidual",
+          "line": 56,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Middle/Main.lean",
+          "declaration": "middleComparison_of_readback",
+          "line": 240,
+          "materialHypotheses": "ZerothReadbackWithResidual.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Frames/Main.lean",
+          "declaration": "retainedFrames",
+          "line": 90,
+          "materialHypotheses": "StageWeight and a matching broken pair.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Main/AllStrips.lean",
+          "declaration": "AllStripsRegular",
+          "line": 38,
+          "materialHypotheses": "Definition: onto retained linearization at every strip of every stage s ≠ ∅.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Frame/ConjugacyCentred.lean",
+          "declaration": "frameConjugacy",
+          "line": 176,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Native/StripAnalysis/StripFixedWeightAsymptoticSplice.lean",
+          "declaration": "exists_uniform_fixedWeight_nativeSplice_rightInverse",
+          "line": 37,
+          "materialHypotheses": "Three model right inverses and a spliced comparison with small defects.",
+          "role": "proof"
         }
       ]
     },
@@ -30413,7 +30526,7 @@
       ]
     },
     "round-minimal-disc-charts": {
-      "nodeSha256": "b2fc261c8aa0df501d6643101abeff8a2f5a6344401df2dd0f258f684283084a",
+      "nodeSha256": "17cbcf4ea5426e10b76ce4c2ee3769702ee0f53964a82805622c79c2e95e68ab",
       "reviewBasis": [
         "ordinary_b",
         "evidence/native-height-torus-endpoint.json",
@@ -30425,7 +30538,15 @@
         "evidence/graph-disc-evaluation/reviews/constant-intrinsic-review.json",
         "evidence/graph-disc-evaluation/reviews/paper_scope_evaluation_source_review.json",
         "evidence/graph-disc-evaluation/reviews/root-active-trine-review.json",
-        "evidence/graph-disc-evaluation/reviews/native_evaluation_physical_review.json"
+        "evidence/graph-disc-evaluation/reviews/native_evaluation_physical_review.json",
+        "evidence/graph-disc-endpoints/producer-reuse/independent-review.json",
+        "evidence/graph-disc-endpoints/reviews/active-agent-review.json",
+        "evidence/graph-disc-endpoints/reviews/constant-agent-review.json",
+        "evidence/graph-disc-endpoints/reviews/statement-referee.json",
+        "evidence/graph-disc-endpoints/reviews/statement-referee.md",
+        "evidence/graph-disc-endpoints/reviews/paper-correspondence-review.json",
+        "evidence/graph-disc-endpoints/reviews/disc-face-next-bridge.json",
+        "evidence/graph-disc-endpoints/reviews/disc-face-next-bridge.md"
       ],
       "sourceChecks": [
         {
@@ -30537,11 +30658,42 @@
           "declaration": "GraphConstantDiscIntrinsicCoordinates.exists_physicalGeometry_restriction",
           "materialHypotheses": "The actual retained adapted coordinates of the supplied constant section, original smooth brane embedding, and actual smooth ambient inclusion with its tangent norm identity. The result restricts the same section; it does not assemble a whole-graph endpoint.",
           "conclusion": "Original boundary tangency, represented state derivative and positive uniform two-sided frame bounds on one smaller open neighbourhood."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscEndpointAcceptance.lean",
+          "declaration": "graphVertexDiscEndpointAcceptance / graphStageDiscEndpointAcceptance",
+          "materialHypotheses": "Finite original graph with incidence enumeration, q>2 and the prescribed original vertex/stage point. No additional physical geometry, rank, Fredholm, regularity or endpoint-existence premise.",
+          "conclusion": "The complete unchanged DiscEndpointAcceptance contract over the entire original native Maslov-two evaluation fibre."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscEndpointAttachment.lean",
+          "declaration": "graphDiscEndpointChart_of_retainedSection",
+          "materialHypotheses": "One retained marked section, its actual physical geometry and intrinsic evaluation. A single ambient open restriction retains that same section and all operators.",
+          "conclusion": "Every clause of the original full DiscEndpointChart, including actual physical source jets and original intrinsic evaluation derivative."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscEndpointTransportChart.lean",
+          "declaration": "graphDiscEndpointChart_transport",
+          "materialHypotheses": "The prescribed finite-sphere diffeomorphism, original smooth brane embedding, source endpoint and actual full transported class equality.",
+          "conclusion": "The entire endpoint chart transported by that map and its exact pushed source structure; uniform frame bounds are constructed."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscEndpointTransportAcceptance.lean",
+          "declaration": "graphDiscEndpointImageAcceptance",
+          "materialHypotheses": "Same original graph, q>2, original vertex or stage, prescribed map and arbitrary point of its actual image support; existing imageMaslov convention.",
+          "conclusion": "Complete endpoint coverage for every point of the full transported native fibre with its original integral class."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscEndpointOrdinary.lean",
+          "declaration": "graphDiscEndpointOrdinary_lower / upper / finalLowerPullback / finalLower / finalUpper / initialLower / initialUpper",
+          "materialHypotheses": "The same arbitrary OrdinaryStageFamily P, its actual member P.data s and prescribed original point. The actual forward/inverse time-one maps and frozen structures are not reselected.",
+          "conclusion": "Full analytic endpoints on both original boundaries and in both prescribed Hamiltonian frames; exact final lower source-pullback identity."
         }
       ],
       "graphDiscRegularityScope": "Two full-operator/index promotions only; stronger-record same-witness construction and all remaining marked/chart obligations as independently reviewed in evidence/graph-disc-regularity.json.",
       "graphDiscMarkedEvidence": "evidence/graph-disc-marked.json",
-      "graphDiscEvaluationEvidence": "evidence/graph-disc-evaluation.json"
+      "graphDiscEvaluationEvidence": "evidence/graph-disc-evaluation.json",
+      "graphDiscEndpointsEvidence": "evidence/graph-disc-endpoints.json"
     },
     "round-minimal-disc-charts--standalone-trine-chart": {
       "nodeSha256": "d734b925ed15c36f324513264232cd5b111941c2de0a00223f1fc0305671ffe7",
@@ -31373,7 +31525,7 @@
       "graphDiscEvaluationEvidence": "evidence/graph-disc-evaluation.json"
     },
     "round-minimal-disc-charts--required-graph-regroupings": {
-      "nodeSha256": "57a971dd84736584e90291443cd4c29902af2d930e3daf4ed47932daa5a516d9",
+      "nodeSha256": "1c8ce307b8e75076b092eccbfd594516c3e6f6f21d5e3be81e93e3707376682a",
       "reviewBasis": [
         "paperAnalyticAttachments",
         "independent-exact-source-mathematical-review",
@@ -31384,7 +31536,15 @@
         "evidence/graph-disc-evaluation/reviews/constant-intrinsic-review.json",
         "evidence/graph-disc-evaluation/reviews/paper_scope_evaluation_source_review.json",
         "evidence/graph-disc-evaluation/reviews/root-active-trine-review.json",
-        "evidence/graph-disc-evaluation/reviews/native_evaluation_physical_review.json"
+        "evidence/graph-disc-evaluation/reviews/native_evaluation_physical_review.json",
+        "evidence/graph-disc-endpoints/producer-reuse/independent-review.json",
+        "evidence/graph-disc-endpoints/reviews/active-agent-review.json",
+        "evidence/graph-disc-endpoints/reviews/constant-agent-review.json",
+        "evidence/graph-disc-endpoints/reviews/statement-referee.json",
+        "evidence/graph-disc-endpoints/reviews/statement-referee.md",
+        "evidence/graph-disc-endpoints/reviews/paper-correspondence-review.json",
+        "evidence/graph-disc-endpoints/reviews/disc-face-next-bridge.json",
+        "evidence/graph-disc-endpoints/reviews/disc-face-next-bridge.md"
       ],
       "sourceChecks": [
         {
@@ -31478,18 +31638,39 @@
           "declaration": "GraphConstantDiscIntrinsicCoordinates.exists_physicalGeometry_restriction",
           "materialHypotheses": "The actual retained adapted coordinates of the supplied constant section, original smooth brane embedding, and actual smooth ambient inclusion with its tangent norm identity. The result restricts the same section; it does not assemble a whole-graph endpoint.",
           "conclusion": "Original boundary tangency, represented state derivative and positive uniform two-sided frame bounds on one smaller open neighbourhood."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscEndpointAcceptance.lean",
+          "declaration": "graphVertexDiscEndpointAcceptance / graphStageDiscEndpointAcceptance",
+          "materialHypotheses": "Finite original graph with incidence enumeration, q>2 and the prescribed original vertex/stage point. No additional physical geometry, rank, Fredholm, regularity or endpoint-existence premise.",
+          "conclusion": "The complete unchanged DiscEndpointAcceptance contract over the entire original native Maslov-two evaluation fibre."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscEndpointAttachment.lean",
+          "declaration": "graphDiscEndpointChart_of_retainedSection",
+          "materialHypotheses": "One retained marked section, its actual physical geometry and intrinsic evaluation. A single ambient open restriction retains that same section and all operators.",
+          "conclusion": "Every clause of the original full DiscEndpointChart, including actual physical source jets and original intrinsic evaluation derivative."
         }
       ],
       "graphDiscRegularityScope": "Two full-operator/index promotions only; stronger-record same-witness construction and all remaining marked/chart obligations as independently reviewed in evidence/graph-disc-regularity.json.",
       "graphDiscMarkedEvidence": "evidence/graph-disc-marked.json",
-      "graphDiscEvaluationEvidence": "evidence/graph-disc-evaluation.json"
+      "graphDiscEvaluationEvidence": "evidence/graph-disc-evaluation.json",
+      "graphDiscEndpointsEvidence": "evidence/graph-disc-endpoints.json"
     },
     "round-minimal-disc-charts--remaining-product-transports": {
-      "nodeSha256": "b1f99bf8ec8c239d86cd9eda101f0bc85ebe9e6ab8b3fdeca7e92796039056d8",
+      "nodeSha256": "78f315bde41f7fa3344afb91cea3c9a7e0ab7edff70ce5494903c44006068ed2",
       "reviewBasis": [
         "ordinary_b",
         "evidence/graph-native-disc-transport.json",
-        "evidence/native-disc-graph-attachments-review.json"
+        "evidence/native-disc-graph-attachments-review.json",
+        "evidence/graph-disc-endpoints/producer-reuse/independent-review.json",
+        "evidence/graph-disc-endpoints/reviews/active-agent-review.json",
+        "evidence/graph-disc-endpoints/reviews/constant-agent-review.json",
+        "evidence/graph-disc-endpoints/reviews/statement-referee.json",
+        "evidence/graph-disc-endpoints/reviews/statement-referee.md",
+        "evidence/graph-disc-endpoints/reviews/paper-correspondence-review.json",
+        "evidence/graph-disc-endpoints/reviews/disc-face-next-bridge.json",
+        "evidence/graph-disc-endpoints/reviews/disc-face-next-bridge.md"
       ],
       "sourceChecks": [
         {
@@ -31521,8 +31702,27 @@
           "declaration": "finalFrameBoundaryPotentials_generic_cancel",
           "line": 201,
           "materialHypotheses": "Same arbitrary member P of the allowed family class, actual final-frame branes and fixed GenericCirculation units; inherited source determinant on the moved lower side."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscEndpointTransportChart.lean",
+          "declaration": "graphDiscEndpointChart_transport",
+          "materialHypotheses": "The prescribed finite-sphere diffeomorphism, original smooth brane embedding, source endpoint and actual full transported class equality.",
+          "conclusion": "The entire endpoint chart transported by that map and its exact pushed source structure; uniform frame bounds are constructed."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscEndpointTransportAcceptance.lean",
+          "declaration": "graphDiscEndpointImageAcceptance",
+          "materialHypotheses": "Same original graph, q>2, original vertex or stage, prescribed map and arbitrary point of its actual image support; existing imageMaslov convention.",
+          "conclusion": "Complete endpoint coverage for every point of the full transported native fibre with its original integral class."
+        },
+        {
+          "path": "JainFirst/Floer/GraphDiscEndpointOrdinary.lean",
+          "declaration": "graphDiscEndpointOrdinary_lower / upper / finalLowerPullback / finalLower / finalUpper / initialLower / initialUpper",
+          "materialHypotheses": "The same arbitrary OrdinaryStageFamily P, its actual member P.data s and prescribed original point. The actual forward/inverse time-one maps and frozen structures are not reselected.",
+          "conclusion": "Full analytic endpoints on both original boundaries and in both prescribed Hamiltonian frames; exact final lower source-pullback identity."
         }
-      ]
+      ],
+      "graphDiscEndpointsEvidence": "evidence/graph-disc-endpoints.json"
     },
     "degree-energy-bound": {
       "nodeSha256": "e115f9404862d26a02171eea79ce96c1af034652ca574bee98f17c4ffc0e7d2c",
@@ -35747,9 +35947,10 @@
       ]
     },
     "cylindrical-continuation-energy--fixed-boundary-collar": {
-      "nodeSha256": "1e92efaee68fc836b1c8c4fe9379dbaa34606b5d20c17fdbd1d1e347a8f783db",
+      "nodeSha256": "a1c3af1d9b0b5730d3a2d477bd52a2a4e94e9742e49af538efbeb6adac313dcf",
       "reviewBasis": [
-        "integration-overrides/60-continuation-referee.json"
+        "integration-overrides/60-continuation-referee.json",
+        "admissibleContinuationData"
       ],
       "sourceChecks": [
         {
@@ -36695,11 +36896,12 @@
       ]
     },
     "strip-gluing--stage-completed-correction": {
-      "nodeSha256": "854688f99287b86f7a366bd4cfee262323bc67fefc3257c58cd58f67d518e562",
+      "nodeSha256": "e589aff2a43dbb2ba856c47da5683507dac9e298dde19ea78da78552243d95e2",
       "reviewBasis": [
         "ordinary_b",
         "stageNonlinearRemainder",
-        "stageUniformFrames"
+        "stageUniformFrames",
+        "stageUniformRightInverse"
       ],
       "sourceChecks": [
         {
@@ -37945,10 +38147,11 @@
       ]
     },
     "cylindrical-continuation-energy--analytic-correction-bound": {
-      "nodeSha256": "0a8e7fd780d5bb92df7092f0c3f51d0e6ff171cf86f573479f5ad407fc18088b",
+      "nodeSha256": "40a60319bf655b25a6b68866b21ca15fde69e058a988e214196b9b5b166fc8eb",
       "reviewBasis": [
         "edge_b",
-        "integration-overrides/60-continuation-referee.json"
+        "integration-overrides/60-continuation-referee.json",
+        "admissibleContinuationData"
       ],
       "sourceChecks": [
         {
@@ -38108,36 +38311,146 @@
       ]
     },
     "continuation-data": {
-      "nodeSha256": "4b4acc386ef68a9fbb8b090671285bd1db231a96055e661ab74664240e2db579",
+      "nodeSha256": "38399c200073a27299b0999629b30a0f7fa356e051f044d820558814ee7f27c7",
       "reviewBasis": [
-        "integration-overrides/60-continuation-referee.json"
+        "integration-overrides/60-continuation-referee.json",
+        "admissibleContinuationData"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Floer/ContinuationCore.lean",
-          "declaration": "ContinuationData",
-          "line": 30,
-          "materialHypotheses": "Smooth H(s,t,x), smooth compatible J(s,t,x); endpoint equality/support restrictions not included."
+          "path": "JainFirst/Unconditional/ContinuationData/Interfaces.lean",
+          "declaration": "AdmissibleContinuationFamilies",
+          "line": 290,
+          "materialHypotheses": "Acceptance statement covering arbitrary compact pairs, cross-parameter/cross-stage OrdinaryStageFamily pairs retaining J₀, ordinary-to-cylindrical physical/final pairs, and both moving-boundary cylindrical comparison directions.",
+          "role": "proof"
         },
         {
-          "path": "JainFirst/Pairwise/HamiltonianImageContinuationData.lean",
-          "declaration": "cylindricalContinuationBetween",
-          "line": 146,
-          "materialHypotheses": "Same ambient form and two supplied endpoint StripData; native direction is Q positive input to P negative output."
+          "path": "JainFirst/Unconditional/ContinuationData/Main.lean",
+          "declaration": "admissibleContinuationFamilies",
+          "line": 25,
+          "materialHypotheses": "None (only finite graph G, φ).",
+          "role": "proof"
         },
         {
-          "path": "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
-          "declaration": "ContinuationData.ExactOnStripData",
-          "line": 44,
-          "materialHypotheses": "Literal H and J equality on the specified source interval, every t and target point."
+          "path": "JainFirst/Unconditional/ContinuationData/ScalarHilbert.lean",
+          "declaration": "contDiff_scalarHilbertMap_eval",
+          "line": 123,
+          "materialHypotheses": "Any real normed space X and compact K : Compacts X.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/ScalarHilbert.lean",
+          "declaration": "denseRange_scalarHilbertMap",
+          "line": 133,
+          "materialHypotheses": "Any real normed space X and compact K : Compacts X.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/PerturbationCore.lean",
+          "declaration": "exists_admissibleContinuationFamily",
+          "line": 303,
+          "materialHypotheses": "Nondegenerate form, smooth ambient embedding/local retraction, exact Iic 0 / Ici 1 collars of D₀, and smooth target cutoff χ_target with open support O_target ⊆ K_target compact.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/CompactPairs.lean",
+          "declaration": "cylindricalContinuationBetween_boundary_eq",
+          "line": 47,
+          "materialHypotheses": "Shared almost-complex structure J_fix at slice t.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/CompactPairs.lean",
+          "declaration": "exists_compactContinuationFamily",
+          "line": 91,
+          "materialHypotheses": "Any ordered pair (P_minus, P_plus) of StripData (sphereProductForm (Dart E)).",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/CompactPairs.lean",
+          "declaration": "ordinaryStage_compactContinuationFamily",
+          "line": 134,
+          "materialHypotheses": "Any two OrdinaryStageFamily members P₁, P₂ and stages s₁, s₂.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/CompactPairs.lean",
+          "declaration": "ordinaryToCylindrical_compactContinuationFamily",
+          "line": 159,
+          "materialHypotheses": "Any OrdinaryStageFamily member P, stage s, compatible (Jref, upper), height a_cyl, index i.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/CylindricalMoving.lean",
+          "declaration": "exists_cylindricalContinuationFamily",
+          "line": 473,
+          "materialHypotheses": "Any edge, compatible (Jref, upper), R ∈ (0, 1/8), window W, stage s, a_cyl, forward : Bool.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/CylindricalMoving.lean",
+          "declaration": "contDiff_movingProfile_stripParameter",
+          "line": 132,
+          "materialHypotheses": "Any NativeCylindricalTestWindow W and direction forward : Bool.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/CylindricalMoving.lean",
+          "declaration": "movingProfile_eq_shear",
+          "line": 148,
+          "materialHypotheses": "Exact identification with cylindricalTestComplexShear W.C W.H (movingBoundaryClock forward c).",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/CylindricalMoving.lean",
+          "declaration": "cylindricalFamily_lower_structure",
+          "line": 685,
+          "materialHypotheses": "Any CylindricalContinuationFamily K and parameter b : HilbertParameters.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/CylindricalMoving.lean",
+          "declaration": "cylindricalFamily_end_fibre_structure",
+          "line": 714,
+          "materialHypotheses": "Any CylindricalContinuationFamily K, parameter b, and selected end i : Fin 3.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/ConsumerFit.lean",
+          "declaration": "surjective_universal_compact",
+          "line": 420,
+          "materialHypotheses": "Any CompactContinuationFamily K, b₀, Fredholm L with interior CR tests and continuous frame.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/ConsumerFit.lean",
+          "declaration": "surjective_universal_cylindrical",
+          "line": 457,
+          "materialHypotheses": "Any CylindricalContinuationFamily K, b₀, Fredholm L with interior CR tests; free_region_visit supplies W_u automatically.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/ConsumerFit.lean",
+          "declaration": "escaping_end_window_of_admissible",
+          "line": 534,
+          "materialHypotheses": "Any AdmissibleContinuationFamily F and parameter sequence b : ι → HilbertParameters.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/ConsumerFit.lean",
+          "declaration": "uniform_energy_bound_on_ball_of_admissible",
+          "line": 580,
+          "materialHypotheses": "Any AdmissibleContinuationFamily F, compact C ⊆ M, and radius R_ball ≥ 0.",
+          "role": "proof"
         }
       ]
     },
     "continuation-analysis--common-weight": {
-      "nodeSha256": "884f96c0c36242bba0726c1eaa869ea6af562072411db78b71c65428acf7f008",
+      "nodeSha256": "671f2e4eb363f72eb2a075bdbfaf6f97a39f2feced6102cbb4b5fd6028f8bc12",
       "reviewBasis": [
         "integration-overrides/60-continuation-referee.json",
-        "selectedStageWeight"
+        "selectedStageWeight",
+        "admissibleContinuationData"
       ],
       "sourceChecks": [
         {
@@ -38224,9 +38537,10 @@
       ]
     },
     "continuation-analysis--universal-onto": {
-      "nodeSha256": "d699f6a73a4bf4eec341293d5106f26955434403e899ace14d8ec4ac8ff6bc69",
+      "nodeSha256": "d5c192316abccd87e90c6d1dbb3b542ab5e5389df8ccbf5d9b6ffc9aed2742fb",
       "reviewBasis": [
-        "integration-overrides/60-continuation-referee.json"
+        "integration-overrides/60-continuation-referee.json",
+        "admissibleContinuationData"
       ],
       "sourceChecks": [
         {
@@ -38238,10 +38552,11 @@
       ]
     },
     "continuation-analysis--endpoint-compactness": {
-      "nodeSha256": "486f2c36cb53404e5971ed90dde12793c181ecba9c9b6b06362439beeec13b7e",
+      "nodeSha256": "0c1e058dbe9dfae904cb55ca257bc25653f285295b3bb453c13015a37618b733",
       "reviewBasis": [
         "integration-overrides/60-continuation-referee.json",
-        "stageRegularMember"
+        "stageRegularMember",
+        "admissibleContinuationData"
       ],
       "sourceChecks": [
         {
@@ -40056,6 +40371,56 @@
     "JainFirst/Pairwise/NativeSelectedStageRepresentedQuotientAudit.lean": "40349aba9ceacd46f0a9ee23925c0ca3056b7d29179bc953921e51694d9bd448",
     "blueprint/evidence/selected-stage-represented-quotient.json": "420fec5c94295a241c35987e458b9b03fd19dcf0182a06235d6caa04b1e38318",
     "blueprint/evidence/selected-stage-represented-quotient.referee.md": "73bc777458788d3a81cfd499feb596135c4a4b811a8dabee7f54f77450c08704",
+    "JainFirst/Floer/GraphActiveDiscEndpointAudit.lean": "b1e530681899c49f375525a63294c7437fd4f9ebdbaa3b8e6f601e1475201e28",
+    "JainFirst/Floer/GraphActiveDiscEndpointGeometry.lean": "6087b0b502b0a5a006c4dd4fdffad98b36a07f18d41cd26d6f1c15c3341309b7",
+    "JainFirst/Floer/GraphActiveDiscEndpointStageAttachment.lean": "75c378b824f6f5741480baf4604d1fdb1ea38f838af550f6767828210598d4a0",
+    "JainFirst/Floer/GraphActiveDiscEndpointStageFactor.lean": "42967470833bf255397a6296804a95aae427a1d91bd733579dda47c96eb8c3d6",
+    "JainFirst/Floer/GraphActiveDiscEndpointStageProduct.lean": "2293ec63033d6c057811b73829f78ab40d1e39ab51b7487996144b5d3569df96",
+    "JainFirst/Floer/GraphConstantDiscEndpointBranes.lean": "946002638e8350b13874f0695869789cebcfefc70b7065593aaf75c3a46f749e",
+    "JainFirst/Floer/GraphConstantDiscEndpointCoordinates.lean": "f546ce6cd29d136f9b0d16eb4e05b3583137d6f3983b7710015bb1fabb8b3b4d",
+    "JainFirst/Floer/GraphConstantDiscEndpointEquator.lean": "d5070a54b49846d6b43c78b76025f766796275029261613c8cca4614d5f0605d",
+    "JainFirst/Floer/GraphConstantDiscEndpointEquatorPair.lean": "5b9dd1ec59047bed05060e18bb335fe3f7016a568c9aedb0f6528932aae37d1e",
+    "JainFirst/Floer/GraphConstantDiscEndpointRestriction.lean": "3a9ac69e68617eeec9b44830ddc5e9253ebe9d4b60b16939d1f3641f0a807de6",
+    "JainFirst/Floer/GraphConstantDiscEndpointRound.lean": "c89c6651800982de093d825493b536129365f5b2743c250870f5f8f51e506f4c",
+    "JainFirst/Floer/GraphDiscEndpointAcceptance.lean": "0961f5c804b09b5a4dc2768b4c7fba44c69e0a28d6bc926ecd6f761ebac96b25",
+    "JainFirst/Floer/GraphDiscEndpointAttachment.lean": "72f75ed9aa6ece902a51fd4cd03250bf5899d91f9f5f6ba04ebd24784bb82e87",
+    "JainFirst/Floer/GraphDiscEndpointAudit.lean": "f447a0ce2d2bdb518451b3f43b8f7f9476f1c98af7dec676eb06e57ca4c12f62",
+    "JainFirst/Floer/GraphDiscEndpointBranes.lean": "fa2ed12d909ed0ca5f3fd53cd8f557012deab561696b5f550b08f3c313f3eabd",
+    "JainFirst/Floer/GraphDiscEndpointGeometry.lean": "b84f861630d9e4d099f90fbcc31e7dfd26d8273bdb1f7bfbefc66abfa546854a",
+    "JainFirst/Floer/GraphDiscEndpointOrdinary.lean": "7edc0c3c09f81cbf5212a0816a9da796fe75c99d07d2af06b03bb3dfa2a77911",
+    "JainFirst/Floer/GraphDiscEndpointPiGeometry.lean": "6a53c6bb0a9e1052a80795969e624e2f6b8851c6804033d3b2dbfcc0684279e5",
+    "JainFirst/Floer/GraphDiscEndpointProductGeometry.lean": "b654042f46d56c13756e0370c4a2714b8b96f3c7afe832135692a8b310a7c029",
+    "JainFirst/Floer/GraphDiscEndpointRegroupGeometry.lean": "08dd56bf57d667129452b9f23f5d0b1bc3d8035b859c800bf545a93f2b67ea99",
+    "JainFirst/Floer/GraphDiscEndpointTangent.lean": "1529b4c64997f91561b69c38fdbbc132fa56f089e5d374d95fea6c309d312a81",
+    "JainFirst/Floer/GraphDiscEndpointTransportAcceptance.lean": "abae2ded88bde329a6bb3e2df4b8dc0e1d2895c380d7fb49312d359a82c6bd11",
+    "JainFirst/Floer/GraphDiscEndpointTransportAmbient.lean": "5e2855a0f9007ddc5a7763ae1368cd3b4df9ec6ecd3e9c535b921b5ecd74739e",
+    "JainFirst/Floer/GraphDiscEndpointTransportBounds.lean": "d52c22825ee7417a1cf59fa46250c4cbd4cb5004bfe6d0ab20e14eb62610a510",
+    "JainFirst/Floer/GraphDiscEndpointTransportChart.lean": "965640cb69ba9f4f0d4d8d0b193023910b5d3a8f326d5ff2104bf22f14d8a44d",
+    "JainFirst/Floer/GraphHemisphereDiscEndpointGeometry.lean": "65c32456425ace8d4ed1aed504cc47f40309e64b30b92f78c030d6bf36958cbf",
+    "JainFirst/Floer/GraphHemisphereDiscEndpointReciprocal.lean": "8007c7b369017c4c5d0168f85585c403b6c5f58bf2c1f09c5a7df0c380dd1edd",
+    "JainFirst/Floer/GraphStageDiscEndpointAssembly.lean": "d7766418b842521607293d7f37c17b1e97b394e903ac8f13352906a88b5959b7",
+    "JainFirst/Floer/GraphStageDiscEndpointBraneTangent.lean": "2dc92470ebb09dd0b33a53e5bdc52bbecedb59bf088bb60472cb4f1174d2fb38",
+    "JainFirst/Floer/GraphStageDiscEndpointCoverage.lean": "7801a818cb2246af78420e3c3540b6433ce350238c40a19d319961bc5942f80b",
+    "JainFirst/Floer/GraphStageDiscEndpointFactors.lean": "8cbed53dd70d37c605e2492070a7d10294d397c52e2eb5d8eba15c23cc833fbb",
+    "JainFirst/Floer/GraphVertexDiscEndpointAssembly.lean": "be705d59473be3111a65db154b2fa4a95789aafd821b20bc23800a5b62cc71a9",
+    "JainFirst/Floer/GraphVertexDiscEndpointBraneTangent.lean": "7d41a3ba01b3919d97e7dba0b455a4249a0907e7b5290ab33e8e92c17b6f08dc",
+    "JainFirst/Floer/GraphVertexDiscEndpointCoverage.lean": "8d3922c598695cc3e0f0dbdda2e68ff548fece371674496e26fbb15ac7e05092",
+    "JainFirst/Floer/GraphVertexDiscEndpointFactors.lean": "2e6c7a37cec25d039c1577dae2398bd07175f6f50d648d75bc079baea965c771",
+    "JainFirst/Unconditional/ContinuationData/ScalarHilbert.lean": "88eb88fed2629e83b35dcf067aae0a191a02b31a313c48f4d06ee163d05f867e",
+    "JainFirst/Unconditional/ContinuationData/PerturbationCore.lean": "e7f5a58a31cba75e14d560b46531cfbe4fe32df881076d8afbf1e17af60e23fe",
+    "JainFirst/Unconditional/ContinuationData/Interfaces.lean": "218eb1c06f62b374abb662cff90b215b6b0c505640f09e3b3568f40ef6f4f02e",
+    "JainFirst/Unconditional/ContinuationData/CompactPairs.lean": "f3a91f21ae04d16b36b97ed396ae9b53025d7b4520fd44218782e012e63c4c1f",
+    "JainFirst/Unconditional/ContinuationData/CylindricalMoving.lean": "0bcabd9739f982a35f35eb98d2a7ffadcfbd28cb79b0900f73ea148dcabf3412",
+    "JainFirst/Unconditional/ContinuationData/Main.lean": "410031d61f7c6d4286c675db03b89033a6944af253b6bdf435e31c16fd913375",
+    "JainFirst/Unconditional/ContinuationData/ConsumerFit.lean": "5d33c088877539c42390530f44ee813f5818eb43dfe010f302f6d5a0f5744a56",
+    "JainFirst/Unconditional/ContinuationData/Audit.lean": "ad0d4f2373014462b3f56357d351987faa570aa6a7c9cefaa1570eb77b3d9b5b",
+    "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Main.lean": "e5a99a5c78b657d85d77e6dcc59bc2e51c523959f18a3eb65cd83e622aa745a4",
+    "JainFirst/Unconditional/StageGluing/RightInverse/Retained/MainAudit.lean": "ef3757072e6750ce4b4b27fff765ec2380c4ed8c072fd108e5c44a691e9ba5a4",
+    "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Exterior/Main.lean": "a3a839e5b12ea8de57bfaa3eb81f1d589143e294a74b29dcaf1a458b855d51c8",
+    "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Comparison/Main.lean": "2f1171566f3b2c01cbc126c716f40f7a841238881d874ee9cd04bf6c1bd46fb2",
+    "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Readback/Main.lean": "41a12ccaf97a4b4fc7c6cd97e2b45eb134e89f1ff399e71551542bf3c84c01e5",
+    "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Middle/Main.lean": "7ecdc4a2cadc49ee0adb6043bba9890c2147cb7704220ab8d824a311e4756920",
+    "JainFirst/Native/StripAnalysis/StripFixedWeightAsymptoticSplice.lean": "78fc464307893ed1387dbba813df3b2caab249a3f450082e06deafb15b64510e",
     "blueprint/evidence/ordinary-compactification-essentiality-correction.json": "db47fd10c94266a9d2942ded2c7292cac702097a1472d51076fdec4e60c9e8d3"
   },
   "reviewFiles": {
@@ -41110,5 +41475,83 @@
       "minimalLayoutRepairEvidence": "evidence/restored-stage-zero-properties.layout-transition.json",
       "unmetConstruction": "strip-gluing--stage-completed-correction"
     }
+  },
+  "graphDiscEndpoints": {
+    "date": "2026-12-05",
+    "baseMain": "37ffcde0ac3f92f4b3dc343e888ef588433d46b0",
+    "actions": [
+      "round-minimal-disc-charts--required-graph-regroupings",
+      "round-minimal-disc-charts--remaining-product-transports",
+      "round-minimal-disc-charts"
+    ],
+    "statusChanges": {
+      "round-minimal-disc-charts--required-graph-regroupings": "open -> proved",
+      "round-minimal-disc-charts--remaining-product-transports": "open -> proved",
+      "round-minimal-disc-charts": "open -> proved"
+    },
+    "statusUnchanged": {},
+    "addedActions": [],
+    "retiredActions": [],
+    "arrowsAdded": 0,
+    "arrowsRemoved": 0,
+    "previousRecords": "atomic/history/graph-disc-endpoints-before.json",
+    "evidence": "evidence/graph-disc-endpoints.json",
+    "verification": "All 35 additive Lean sources passed strict local checks at their exact final source, configuration, direct-import and five-output hashes. The exhaustive audit covers 478 declarations, including 304 private declarations and 93 explicitly required public heads, in 33 implementation origins. Recursive axioms are exactly propext, Classical.choice and Quot.sound. Independent mathematical, original-object, same-witness, manuscript and exact-scope source review passed. See evidence/graph-disc-endpoints.json.",
+    "scope": "Complete original native vertex/stage marked-disc endpoint charts, literal finite-product regroupings and prescribed Hamiltonian-image charts on the same OrdinaryStageFamily member. The existing imageMaslov is the source determinant transported by the actual inverse full relative-class equivalence; no independently defined target determinant is identified.",
+    "progressAccounting": "Two remaining endpoint construction gaps and their aggregate; not three independent mathematical gaps."
+  },
+  "admissibleContinuationData": {
+    "date": "2026-12-05",
+    "request": "User, 5 Dec 2026: Formalize anything else (to formalized state), update blueprint, commit and push.",
+    "actions": [
+      "continuation-data",
+      "continuation-analysis--common-weight",
+      "continuation-analysis--universal-onto",
+      "continuation-analysis--endpoint-compactness",
+      "cylindrical-continuation-energy--fixed-boundary-collar",
+      "cylindrical-continuation-energy--analytic-correction-bound"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "continuation-data is recorded as Formalized in JainFirst/Unconditional/ContinuationData: unconditional construction of one separable-Hilbert-parameterized admissible continuation family K_b joining every required ordered pair of retained endpoint data (universal compact pairs on Dart E → UnitSphere, cross-parameter/cross-stage ordinary-stage pairs retaining fixed round J₀ at t = 0, 1, ordinary-to-cylindrical physical and final-frame pairs in both directions, and moving-boundary cylindrical comparison pairs in both directions over actualSharedData and the constructed lowerBrane/upperBrane embeddings, with exact collars, shear straightening, planar confinement, guaranteed open free-region visit in sourceCore, linear curvature cost bounds, and compiled universal-surjectivity/end-window/ball-energy consumer bridges). All ten downstream consumers remain Open with notes on what they inherit; no arrow, node count, title, or frozen layout position changes.",
+    "arrowsAdded": 0,
+    "statusCountsBefore": {
+      "proved": 450,
+      "open": 99,
+      "conditional": 7
+    },
+    "reviewBasis": "Full-contract statement and same-witness referee report (research/agents/continuation_data/REFEREE.md, tracked copy blueprint/evidence/continuation-data-referee.md) and structured cryptographic receipt (blueprint/evidence/continuation-data.json).",
+    "verification": "Strict local Lean 4.36 builds (leanq.py build, -DwarningAsError=true) with matching current-SHA receipts for all eight additive modules under JainFirst/Unconditional/ContinuationData; zero missing transitive oleans; zero forbidden tokens; 39 enforced three-axiom #guard_msgs checks ([propext, Classical.choice, Quot.sound]) and one hypothesis-free acceptance example in Audit.lean.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/continuation-data-before.json",
+    "laneReceipt": {
+      "path": "blueprint/evidence/continuation-data.json",
+      "sha256": "45dd23ba2d72f575568a47e22ca5b75df98f4b0ff74e821acc56cf8081d1f1f4"
+    },
+    "refereeCopy": {
+      "path": "blueprint/evidence/continuation-data-referee.md",
+      "sha256": "1a3105d10cc1f0bc7a8c2509516f0710ef0e942a20bec297603bda6939036e84"
+    }
+  },
+  "stageUniformRightInverse": {
+    "date": "2026-12-04",
+    "request": "User, 5 Dec 2026: formalize some action (to formalized state), update blueprint, commit and push.",
+    "actions": [
+      "uniform-right-inverse--proper-stage",
+      "strip-gluing--stage-completed-correction"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "uniform-right-inverse--proper-stage is recorded as Formalized for the stages s ≠ ∅: for a member whose retained sections are regular and every matching broken pair, the derivative at the centre of the restored equation of the retained uniformly framed restored preglue has, for all large neck lengths, a right inverse with a bound fixed before the neck length. Together with the nonlinear estimate on the retained family, the inverse holds on the same retained restored preglue (retainedInverse_and_estimate). The base stage is not covered.",
+    "arrowsAdded": 1,
+    "statusCountsBefore": {
+      "proved": 451,
+      "open": 98,
+      "conditional": 7
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/inverse/referee/REPORT.md, tracked copy blueprint/evidence/stage-gluing-inverse-referee.md). Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for all modules under JainFirst/Unconditional/StageGluing/RightInverse/Retained; enforced three-axiom guards in MainAudit.lean, Audit.lean and each package audit.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/stage-uniform-right-inverse-before.json"
   }
 }
