@@ -1,0 +1,49 @@
+# Independent source, mathematical and full-contract review
+
+**PASS** for `mixed-regularity--smooth-completed-translation` at exactly the thirteen implementation source hashes in `implementation-source-map.json` (SHA256 `db01bf2ed877c265433905219ddbaf3dd1368b021e90987e921dbfe11444b7b4`). I read all thirteen source files, totalling 1614 lines, and the supporting original inverse, phase-kernel, recovery, energy, tube, selected-derivative and regularity APIs. I did not author or repair any of these thirteen sources. The Audit source is excluded from this source verdict.
+
+The original target in `initial_scope.json` asks for a joint smooth local translation action in the regional completed-zero charts of every retained regular physical section, with the original physical shifts. Its assumptions retain the same family `P`, original positive `StageWeight` delta, full chord paths and branes, selected section `C`, frame, tube, moving planes, named lift and named orbit. The live mathematical target agrees with this initial contract. I found no contract mismatch or mathematical repair to request.
+
+## The actual regular zero manifold and finite observations
+
+`RegularZeroCoordinates` constructs an open partial homeomorphism of the literal zero subtype of the supplied equation, rather than a replacement section. Its source is restricted to an ambient open neighborhood inside the supplied original region. The inverse is smooth on its target and has strict derivative equal to the original kernel inclusion at zero. The actual selected-section adapter supplies smoothness from the retained realized section, its actual derivative and Fredholm property, and the supplied regularity of that same derivative. It does not choose another frame, tube, weight or operator.
+
+`FiniteSeparatingObservations` uses the compact unit sphere of the actual finite-dimensional kernel to select finitely many separating tests. It proves injectivity by normalizing each nonzero vector, and obtains an actual continuous linear left inverse. `FiniteAveragedStripObservations` instantiates these tests with compactly supported interior averages of the original tube's continuous completed value reader. The normalized averaged-slice theorem separates every nonzero completed vector; no point-evaluation shortcut or nonzero orbit premise is used.
+
+`RegularZeroObservationCoordinates` composes that linear reader with the actual regular-zero parametrization. The reader fixes every vector in the original kernel, so this finite map has strict derivative the identity at zero. Finite-dimensional IFT constructs its coordinate homeomorphism. Restricting to the open set where the derivative is invertible proves smoothness of its inverse at every point of the resulting target, not merely at the center.
+
+These proofs include the zero-dimensional kernel. The compact unit sphere is then empty, a finite family of observations can be empty, and reconstruction and the identity continuous linear equivalence remain valid on the zero space. Neither a `Nontrivial` kernel instance nor a nonstationary center is assumed. A separate independent scoped reader corroborated these four analysis modules; I also read them in full.
+
+## Joint all-orders smoothness is constructed
+
+`SmoothBoundedObservationIntegral` first constructs integration as a continuous linear map from bounded continuous scalar functions to the real numbers for a finite source measure. Bounded smooth superposition then passes all orders of parameter smoothness through this integral. Its compact observation theorem treats the actual state reader linearly and places the shift only in the smooth observation kernel.
+
+`SmoothShiftObservationIntegral` puts all supports translated by shifts of absolute value below one into a single compact source set. It restricts the bounded background and completed value reader to that set, proves equality with the original raw integral by the support condition, and obtains joint C-infinity dependence in shift and ambient completed state. It differentiates neither the source variable of an arbitrary W1p state nor a Sobolev translation operator. The finite features are proper finite-dimensional spaces, as required by the bounded superposition theorem; the original background is only used as a bounded continuous parameter-independent reader.
+
+`NativeSelectedStageSmoothMoments` connects this analytic construction to the original physical tube. The globally smooth finite ambient tube coefficient is evaluated on the same compactified center/frame features and the same `fullBoundedValue` reader. The previously constructed phase kernel is smooth after its interior cutoff and has exactly the required compact source support. Its finite inverse agrees with the actual tube inverse near the entire original center. Tube injectivity then proves that the physical observation reads the given averaged linear functional on a genuine open completed-state window. All shifted observations are jointly smooth on the shift ball times the full original region. The change-of-variables identity uses the literal original `compactStripShift`, with the same positive-shift convention as the retained lift.
+
+The actual observation-data adapter constructs every one of these finite moments and takes a finite intersection of their open windows. In particular, its smooth moment field is proved from these constructions. The final theorem does not assume a desired smooth action, smooth chart homeomorphism, ambient W1p smooth shift or unknown-zero native-membership certificate.
+
+## Every regional zero has its actual native inverse
+
+`NativeSelectedStageSmoothNativeZero` applies the accepted full-region recovery theorem and original physical finite-energy theorem to each supplied regional zero. It constructs a `Strip` with map literally equal to that zero's original chart map. Smoothness is on the closed strip, the equation is the original equation on the open strip, both original branes are retained, and the complete original input/output chord paths are retained. The argument does not add smoothness, energy, nonstationarity or a smaller zero-region premise.
+
+The accepted actual weighted inverse has one open neighborhood in the original compact-map space, a continuous inverse for nearby actual same-ended native strips, and uniqueness against every zero in the full original retained region. The observation-data adapter uses precisely this inverse for the same selected section and weight. Original physical shifts preserve the native-strip predicate by the actual longitudinal-shift constructor. Thus the generic inverse and native-membership fields are discharged by proved actual data, rather than remaining premises of the selected-section wrapper.
+
+## Honest open domain and local laws
+
+`SmoothLocalActionFromObservations` changes the original regular-zero coordinates to the finite observation coordinates. It constructs the actual continuous physical shift lift through the native inverse on an open domain, then identifies this lift with the smooth finite moment formula. Both the input and lifted state are kept in the same original regional zero chart and observation window. The resulting action is jointly C-infinity in shift and finite kernel coordinates; its original ambient completed-state realization is also jointly C-infinity.
+
+`LocalActionFromPhysicalShift` defines the final domain exactly as the shift ball times an open base, intersected with the inverse image of that same base under the action. It proves this domain open, includes every zero-shift pair in the base, and proves identity. The physical readout is injective on the relevant coordinate set by the full-region actual inverse. This injectivity and the original physical shift laws prove inverse membership and inverse identity, and prove composition whenever the two successive shifts and the summed shift are in the declared domain. This is a genuine partial local action; an open base is not falsely claimed invariant under all small shifts.
+
+## Same named lift, same orbit, all regular centers
+
+The final `SelectedSmoothTranslationAt` is instantiated for exactly `C = selectedSection G phi P hw hs u`. Its `SmoothRegionalZeroAction` uses the literal original section map, original linearization, original region, original chart map and `compactStripShift`. On an open neighborhood of shift zero, full-region actual-inverse uniqueness identifies its center curve with exactly the already named `selectedShiftLift`. The accepted derivative of that same lift supplies exactly `selectedOrbit` as tangent. A derivative of one curve is used only for this final identification; it is not substituted for the preceding joint smooth-action construction.
+
+`selectedSection_smoothLocalTranslation` assumes only surjectivity of that same retained derivative in the original family/weight/strip context. `selectedMember_smoothLocalTranslation` takes the original `AllStripsRegular` property and covers every nonempty stage, every full chord pair and every strip, including stationary strips and zero-dimensional kernels. It does not reselect the family, weight, section, frame, lift or orbit.
+
+## Limits of this verdict
+
+This is an independent source, mathematical and full-contract verdict on the exact thirteen implementation files. It does not independently certify compilation, kernel acceptance, exhaustive axiom/origin inventories, artifact lineage, receipt/stdout freshness, package boundaries, blueprint acceptance, status changes, commit or push. No Lean process, cache mutation, canonical source edit, blueprint/build/layout edit or Git operation was performed for this review.
+
+The packet proves the requested smooth local translation action. It does not itself construct the next node's full covering family of smooth native sliced quotient charts, or claim compactification, correction existence, marked-domain/class attachment or full-proof completion.
