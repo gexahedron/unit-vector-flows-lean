@@ -14,8 +14,8 @@
   "activeNodeCount": 556,
   "activeEdgeCount": 1190,
   "statusCounts": {
-    "proved": 450,
-    "open": 99,
+    "proved": 451,
+    "open": 98,
     "conditional": 7
   },
   "partitionVerdicts": {
@@ -35833,9 +35833,10 @@
       ]
     },
     "cylindrical-continuation-energy--fixed-boundary-collar": {
-      "nodeSha256": "1e92efaee68fc836b1c8c4fe9379dbaa34606b5d20c17fdbd1d1e347a8f783db",
+      "nodeSha256": "a1c3af1d9b0b5730d3a2d477bd52a2a4e94e9742e49af538efbeb6adac313dcf",
       "reviewBasis": [
-        "integration-overrides/60-continuation-referee.json"
+        "integration-overrides/60-continuation-referee.json",
+        "admissibleContinuationData"
       ],
       "sourceChecks": [
         {
@@ -38031,10 +38032,11 @@
       ]
     },
     "cylindrical-continuation-energy--analytic-correction-bound": {
-      "nodeSha256": "0a8e7fd780d5bb92df7092f0c3f51d0e6ff171cf86f573479f5ad407fc18088b",
+      "nodeSha256": "40a60319bf655b25a6b68866b21ca15fde69e058a988e214196b9b5b166fc8eb",
       "reviewBasis": [
         "edge_b",
-        "integration-overrides/60-continuation-referee.json"
+        "integration-overrides/60-continuation-referee.json",
+        "admissibleContinuationData"
       ],
       "sourceChecks": [
         {
@@ -38194,36 +38196,146 @@
       ]
     },
     "continuation-data": {
-      "nodeSha256": "4b4acc386ef68a9fbb8b090671285bd1db231a96055e661ab74664240e2db579",
+      "nodeSha256": "38399c200073a27299b0999629b30a0f7fa356e051f044d820558814ee7f27c7",
       "reviewBasis": [
-        "integration-overrides/60-continuation-referee.json"
+        "integration-overrides/60-continuation-referee.json",
+        "admissibleContinuationData"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Floer/ContinuationCore.lean",
-          "declaration": "ContinuationData",
-          "line": 30,
-          "materialHypotheses": "Smooth H(s,t,x), smooth compatible J(s,t,x); endpoint equality/support restrictions not included."
+          "path": "JainFirst/Unconditional/ContinuationData/Interfaces.lean",
+          "declaration": "AdmissibleContinuationFamilies",
+          "line": 290,
+          "materialHypotheses": "Acceptance statement covering arbitrary compact pairs, cross-parameter/cross-stage OrdinaryStageFamily pairs retaining J₀, ordinary-to-cylindrical physical/final pairs, and both moving-boundary cylindrical comparison directions.",
+          "role": "proof"
         },
         {
-          "path": "JainFirst/Pairwise/HamiltonianImageContinuationData.lean",
-          "declaration": "cylindricalContinuationBetween",
-          "line": 146,
-          "materialHypotheses": "Same ambient form and two supplied endpoint StripData; native direction is Q positive input to P negative output."
+          "path": "JainFirst/Unconditional/ContinuationData/Main.lean",
+          "declaration": "admissibleContinuationFamilies",
+          "line": 25,
+          "materialHypotheses": "None (only finite graph G, φ).",
+          "role": "proof"
         },
         {
-          "path": "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
-          "declaration": "ContinuationData.ExactOnStripData",
-          "line": 44,
-          "materialHypotheses": "Literal H and J equality on the specified source interval, every t and target point."
+          "path": "JainFirst/Unconditional/ContinuationData/ScalarHilbert.lean",
+          "declaration": "contDiff_scalarHilbertMap_eval",
+          "line": 123,
+          "materialHypotheses": "Any real normed space X and compact K : Compacts X.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/ScalarHilbert.lean",
+          "declaration": "denseRange_scalarHilbertMap",
+          "line": 133,
+          "materialHypotheses": "Any real normed space X and compact K : Compacts X.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/PerturbationCore.lean",
+          "declaration": "exists_admissibleContinuationFamily",
+          "line": 303,
+          "materialHypotheses": "Nondegenerate form, smooth ambient embedding/local retraction, exact Iic 0 / Ici 1 collars of D₀, and smooth target cutoff χ_target with open support O_target ⊆ K_target compact.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/CompactPairs.lean",
+          "declaration": "cylindricalContinuationBetween_boundary_eq",
+          "line": 47,
+          "materialHypotheses": "Shared almost-complex structure J_fix at slice t.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/CompactPairs.lean",
+          "declaration": "exists_compactContinuationFamily",
+          "line": 91,
+          "materialHypotheses": "Any ordered pair (P_minus, P_plus) of StripData (sphereProductForm (Dart E)).",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/CompactPairs.lean",
+          "declaration": "ordinaryStage_compactContinuationFamily",
+          "line": 134,
+          "materialHypotheses": "Any two OrdinaryStageFamily members P₁, P₂ and stages s₁, s₂.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/CompactPairs.lean",
+          "declaration": "ordinaryToCylindrical_compactContinuationFamily",
+          "line": 159,
+          "materialHypotheses": "Any OrdinaryStageFamily member P, stage s, compatible (Jref, upper), height a_cyl, index i.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/CylindricalMoving.lean",
+          "declaration": "exists_cylindricalContinuationFamily",
+          "line": 473,
+          "materialHypotheses": "Any edge, compatible (Jref, upper), R ∈ (0, 1/8), window W, stage s, a_cyl, forward : Bool.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/CylindricalMoving.lean",
+          "declaration": "contDiff_movingProfile_stripParameter",
+          "line": 132,
+          "materialHypotheses": "Any NativeCylindricalTestWindow W and direction forward : Bool.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/CylindricalMoving.lean",
+          "declaration": "movingProfile_eq_shear",
+          "line": 148,
+          "materialHypotheses": "Exact identification with cylindricalTestComplexShear W.C W.H (movingBoundaryClock forward c).",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/CylindricalMoving.lean",
+          "declaration": "cylindricalFamily_lower_structure",
+          "line": 685,
+          "materialHypotheses": "Any CylindricalContinuationFamily K and parameter b : HilbertParameters.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/CylindricalMoving.lean",
+          "declaration": "cylindricalFamily_end_fibre_structure",
+          "line": 714,
+          "materialHypotheses": "Any CylindricalContinuationFamily K, parameter b, and selected end i : Fin 3.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/ConsumerFit.lean",
+          "declaration": "surjective_universal_compact",
+          "line": 420,
+          "materialHypotheses": "Any CompactContinuationFamily K, b₀, Fredholm L with interior CR tests and continuous frame.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/ConsumerFit.lean",
+          "declaration": "surjective_universal_cylindrical",
+          "line": 457,
+          "materialHypotheses": "Any CylindricalContinuationFamily K, b₀, Fredholm L with interior CR tests; free_region_visit supplies W_u automatically.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/ConsumerFit.lean",
+          "declaration": "escaping_end_window_of_admissible",
+          "line": 534,
+          "materialHypotheses": "Any AdmissibleContinuationFamily F and parameter sequence b : ι → HilbertParameters.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationData/ConsumerFit.lean",
+          "declaration": "uniform_energy_bound_on_ball_of_admissible",
+          "line": 580,
+          "materialHypotheses": "Any AdmissibleContinuationFamily F, compact C ⊆ M, and radius R_ball ≥ 0.",
+          "role": "proof"
         }
       ]
     },
     "continuation-analysis--common-weight": {
-      "nodeSha256": "884f96c0c36242bba0726c1eaa869ea6af562072411db78b71c65428acf7f008",
+      "nodeSha256": "671f2e4eb363f72eb2a075bdbfaf6f97a39f2feced6102cbb4b5fd6028f8bc12",
       "reviewBasis": [
         "integration-overrides/60-continuation-referee.json",
-        "selectedStageWeight"
+        "selectedStageWeight",
+        "admissibleContinuationData"
       ],
       "sourceChecks": [
         {
@@ -38310,9 +38422,10 @@
       ]
     },
     "continuation-analysis--universal-onto": {
-      "nodeSha256": "d699f6a73a4bf4eec341293d5106f26955434403e899ace14d8ec4ac8ff6bc69",
+      "nodeSha256": "d5c192316abccd87e90c6d1dbb3b542ab5e5389df8ccbf5d9b6ffc9aed2742fb",
       "reviewBasis": [
-        "integration-overrides/60-continuation-referee.json"
+        "integration-overrides/60-continuation-referee.json",
+        "admissibleContinuationData"
       ],
       "sourceChecks": [
         {
@@ -38324,10 +38437,11 @@
       ]
     },
     "continuation-analysis--endpoint-compactness": {
-      "nodeSha256": "486f2c36cb53404e5971ed90dde12793c181ecba9c9b6b06362439beeec13b7e",
+      "nodeSha256": "0c1e058dbe9dfae904cb55ca257bc25653f285295b3bb453c13015a37618b733",
       "reviewBasis": [
         "integration-overrides/60-continuation-referee.json",
-        "stageRegularMember"
+        "stageRegularMember",
+        "admissibleContinuationData"
       ],
       "sourceChecks": [
         {
@@ -40176,7 +40290,15 @@
     "JainFirst/Floer/GraphVertexDiscEndpointAssembly.lean": "be705d59473be3111a65db154b2fa4a95789aafd821b20bc23800a5b62cc71a9",
     "JainFirst/Floer/GraphVertexDiscEndpointBraneTangent.lean": "7d41a3ba01b3919d97e7dba0b455a4249a0907e7b5290ab33e8e92c17b6f08dc",
     "JainFirst/Floer/GraphVertexDiscEndpointCoverage.lean": "8d3922c598695cc3e0f0dbdda2e68ff548fece371674496e26fbb15ac7e05092",
-    "JainFirst/Floer/GraphVertexDiscEndpointFactors.lean": "2e6c7a37cec25d039c1577dae2398bd07175f6f50d648d75bc079baea965c771"
+    "JainFirst/Floer/GraphVertexDiscEndpointFactors.lean": "2e6c7a37cec25d039c1577dae2398bd07175f6f50d648d75bc079baea965c771",
+    "JainFirst/Unconditional/ContinuationData/ScalarHilbert.lean": "88eb88fed2629e83b35dcf067aae0a191a02b31a313c48f4d06ee163d05f867e",
+    "JainFirst/Unconditional/ContinuationData/PerturbationCore.lean": "e7f5a58a31cba75e14d560b46531cfbe4fe32df881076d8afbf1e17af60e23fe",
+    "JainFirst/Unconditional/ContinuationData/Interfaces.lean": "218eb1c06f62b374abb662cff90b215b6b0c505640f09e3b3568f40ef6f4f02e",
+    "JainFirst/Unconditional/ContinuationData/CompactPairs.lean": "f3a91f21ae04d16b36b97ed396ae9b53025d7b4520fd44218782e012e63c4c1f",
+    "JainFirst/Unconditional/ContinuationData/CylindricalMoving.lean": "0bcabd9739f982a35f35eb98d2a7ffadcfbd28cb79b0900f73ea148dcabf3412",
+    "JainFirst/Unconditional/ContinuationData/Main.lean": "410031d61f7c6d4286c675db03b89033a6944af253b6bdf435e31c16fd913375",
+    "JainFirst/Unconditional/ContinuationData/ConsumerFit.lean": "5d33c088877539c42390530f44ee813f5818eb43dfe010f302f6d5a0f5744a56",
+    "JainFirst/Unconditional/ContinuationData/Audit.lean": "ad0d4f2373014462b3f56357d351987faa570aa6a7c9cefaa1570eb77b3d9b5b"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -41254,5 +41376,38 @@
     "verification": "All 35 additive Lean sources passed strict local checks at their exact final source, configuration, direct-import and five-output hashes. The exhaustive audit covers 478 declarations, including 304 private declarations and 93 explicitly required public heads, in 33 implementation origins. Recursive axioms are exactly propext, Classical.choice and Quot.sound. Independent mathematical, original-object, same-witness, manuscript and exact-scope source review passed. See evidence/graph-disc-endpoints.json.",
     "scope": "Complete original native vertex/stage marked-disc endpoint charts, literal finite-product regroupings and prescribed Hamiltonian-image charts on the same OrdinaryStageFamily member. The existing imageMaslov is the source determinant transported by the actual inverse full relative-class equivalence; no independently defined target determinant is identified.",
     "progressAccounting": "Two remaining endpoint construction gaps and their aggregate; not three independent mathematical gaps."
+  },
+  "admissibleContinuationData": {
+    "date": "2026-12-05",
+    "request": "User, 5 Dec 2026: Formalize anything else (to formalized state), update blueprint, commit and push.",
+    "actions": [
+      "continuation-data",
+      "continuation-analysis--common-weight",
+      "continuation-analysis--universal-onto",
+      "continuation-analysis--endpoint-compactness",
+      "cylindrical-continuation-energy--fixed-boundary-collar",
+      "cylindrical-continuation-energy--analytic-correction-bound"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "continuation-data is recorded as Formalized in JainFirst/Unconditional/ContinuationData: unconditional construction of one separable-Hilbert-parameterized admissible continuation family K_b joining every required ordered pair of retained endpoint data (universal compact pairs on Dart E → UnitSphere, cross-parameter/cross-stage ordinary-stage pairs retaining fixed round J₀ at t = 0, 1, ordinary-to-cylindrical physical and final-frame pairs in both directions, and moving-boundary cylindrical comparison pairs in both directions over actualSharedData and the constructed lowerBrane/upperBrane embeddings, with exact collars, shear straightening, planar confinement, guaranteed open free-region visit in sourceCore, linear curvature cost bounds, and compiled universal-surjectivity/end-window/ball-energy consumer bridges). All ten downstream consumers remain Open with notes on what they inherit; no arrow, node count, title, or frozen layout position changes.",
+    "arrowsAdded": 0,
+    "statusCountsBefore": {
+      "proved": 450,
+      "open": 99,
+      "conditional": 7
+    },
+    "reviewBasis": "Full-contract statement and same-witness referee report (research/agents/continuation_data/REFEREE.md, tracked copy blueprint/evidence/continuation-data-referee.md) and structured cryptographic receipt (blueprint/evidence/continuation-data.json).",
+    "verification": "Strict local Lean 4.36 builds (leanq.py build, -DwarningAsError=true) with matching current-SHA receipts for all eight additive modules under JainFirst/Unconditional/ContinuationData; zero missing transitive oleans; zero forbidden tokens; 39 enforced three-axiom #guard_msgs checks ([propext, Classical.choice, Quot.sound]) and one hypothesis-free acceptance example in Audit.lean.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/continuation-data-before.json",
+    "laneReceipt": {
+      "path": "blueprint/evidence/continuation-data.json",
+      "sha256": "45dd23ba2d72f575568a47e22ca5b75df98f4b0ff74e821acc56cf8081d1f1f4"
+    },
+    "refereeCopy": {
+      "path": "blueprint/evidence/continuation-data-referee.md",
+      "sha256": "1a3105d10cc1f0bc7a8c2509516f0710ef0e942a20bec297603bda6939036e84"
+    }
   }
 }

@@ -1,0 +1,365 @@
+{
+  "sourceCommit": "0ec9060b51fceebebdf875fcdd6c2788d5206d7b",
+  "request": "User, 5 Dec 2026: Formalize anything else (to formalized state), update blueprint, commit and push.",
+  "decisions": {
+    "continuation-data": {
+      "action": "keep",
+      "reason": "Complete source audit: this precise action is required by continuation-regularity, cylindrical-continuation-energy--fixed-boundary-collar, capped-weights--continuation-broken-class, cylindrical-continuation-energy--analytic-correction-bound, continuation-analysis--common-weight, continuation-analysis--end-jets, continuation-analysis--sections, continuation-analysis--universal-onto, continuation-analysis--endpoint-compactness, continuation-analysis--parameter-data. Its hypotheses, source scope and same-witness input contract are reviewed in evidence/complete-source-audit.json."
+    },
+    "continuation-analysis--common-weight": {
+      "action": "keep",
+      "reason": "Complete source audit: this precise action is required by continuation-analysis--end-jets, continuation-analysis--sections, continuation-analysis--fredholm. Its hypotheses, source scope and same-witness input contract are reviewed in evidence/complete-source-audit.json."
+    },
+    "continuation-analysis--universal-onto": {
+      "action": "keep",
+      "reason": "Complete source audit: this precise action is required by continuation-regularity, continuation-analysis--parameter-regularity. Its hypotheses, source scope and same-witness input contract are reviewed in evidence/complete-source-audit.json."
+    },
+    "continuation-analysis--endpoint-compactness": {
+      "action": "keep",
+      "reason": "Complete source audit: this precise action is required by continuation-homotopies--parameter-compactification, continuation-maps--zero-dimensional-compactness, continuation-maps--one-dimensional-compactification. Its hypotheses, source scope and same-witness input contract are reviewed in evidence/complete-source-audit.json."
+    },
+    "cylindrical-continuation-energy--fixed-boundary-collar": {
+      "action": "keep",
+      "reason": "Complete source audit: this precise action is required by cylindrical-continuation-energy--endpoint-caps, cylindrical-continuation-energy--class-identification. Its hypotheses, source scope and same-witness input contract are reviewed in evidence/complete-source-audit.json."
+    },
+    "cylindrical-continuation-energy--analytic-correction-bound": {
+      "action": "keep",
+      "reason": "Complete source audit: this precise action is required by cylindrical-continuation-energy. Its hypotheses, source scope and same-witness input contract are reviewed in evidence/complete-source-audit.json."
+    }
+  },
+  "nodes": [
+    {
+      "id": "continuation-data",
+      "title": "Construct the admissible continuation family",
+      "statement": "Construct one admissible family K_b of native continuation data joining every required ordered pair of the retained endpoint data.",
+      "status": "open",
+      "needs": [
+        "ordinary-stage-data",
+        "cylindrical-test-curves--actual-brane-attachment",
+        "transverse-test-image--independent-data-interpolation"
+      ],
+      "files": [
+        "JainFirst/Floer/ContinuationCore.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationData.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationFiniteFamily.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Every member must retain exact H and J on its negative/positive collars, the original boundary tracks and all permitted perturbation/support restrictions. Native input is the positive end and output the negative end. Select the family and its eventual regular member jointly with the following actions; an arbitrary interpolation is only a baseline.",
+      "evidence": "Open full-product/support attachment. ContinuationCore:30/75 only defines data/solutions; interpolation Data:130/146 has exact H,J end identities Data:151/172 and EndWindows:44/213/220. It does not construct the required admissible regular family on all actual boundary geometries.",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "witnesses": {
+        "continuationData": "continuation-data"
+      }
+    },
+    {
+      "id": "continuation-analysis--common-weight",
+      "title": "Choose the continuation end weight",
+      "statement": "One retained positive weight is admissible for every actual end operator in each required endpoint family of K_b.",
+      "status": "open",
+      "needs": [
+        "continuation-data",
+        "ordinary-stage-data--chord-finiteness",
+        "cylindrical-test-curves--whole-cylindrical-chords-finite"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationTrineNativeSection.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Construct the gaps/nondegeneracy for the full actual endpoint operators. Choose the weight before the solution charts, retaining it over all supported perturbations and required neck lengths because their actual endpoints are fixed. Compact-end reference gaps apply only after an exact operator identification; no common-height substitution is allowed.",
+      "evidence": "Open actual-end spectral attachment. The trine section theorem takes δ≥0 as input and does not prove a spectral interval or identify arbitrary graph/cylindrical endpoint operators. Note, 4 Dec: where a required endpoint datum is the base stage P(∅) of a member of the class of ordinary-stage-data (the vertex product of the local datum, an endpoint of the edge comparison at s = ∅), nondegeneracy of its product chords and a realized product end gap above the weight are part of this action. mixed-regularity--selected-weight supplies admissibility at the stages s ≠ ∅ only; the unproved statement is BaseStageNativeAdmissible (JainFirst/Unconditional/SelectedWeight/Interfaces.lean) together with product nondegeneracy. The elementary product coercivity bound in the sup norm gives only the minimal local gap divided by √|V|, so a sharper product lemma is needed.",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "witnesses": {
+        "continuationData": "continuation-data",
+        "continuationWeight": "continuation-analysis--common-weight"
+      }
+    },
+    {
+      "id": "continuation-analysis--universal-onto",
+      "title": "Realize the permitted continuation variations",
+      "statement": "The full state-plus-admissible-perturbation derivative of the retained continuation section is surjective at every required zero.",
+      "status": "open",
+      "needs": [
+        "continuation-analysis--sections",
+        "continuation-analysis--fredholm",
+        "continuation-data"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageContinuationUniversal.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationFiniteDirections.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationFiniteFamily.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Identify the actual CR interior test operators and parameter derivative on the same spaces. Show the permitted perturbations realize the required source-supported Hamiltonian directions while preserving all endpoint, brane, lower-structure and support restrictions; arbitrary target vectors do not suffice.",
+      "evidence": "Open actual-family attachment to Universal:53. The source requires htest, exact frame, nonzero weight, coefficient regularity and hApprox for the same B and L. FiniteFamily:204 gives local finite directions after those premises.",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "witnesses": {
+        "continuationData": "continuation-data",
+        "continuationWeight": "continuation-analysis--common-weight",
+        "continuationSection": "continuation-analysis--sections"
+      }
+    },
+    {
+      "id": "continuation-analysis--endpoint-compactness",
+      "title": "Compactify the actual autonomous end pieces",
+      "statement": "The actual autonomous endpoint fibres that can occur as limits of the selected continuation family have the required native compactifications.",
+      "status": "open",
+      "needs": [
+        "continuation-data",
+        "ordinary-low-dimensional-compactification",
+        "cylindrical-window",
+        "cylindrical-test-curves--all-strip-fredholm",
+        "cylindrical-test-curves--all-strip-regularity",
+        "mixed-regularity--base-stage"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
+        "JainFirst/NativeInterface/V2/Boundary.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Identify each limiting end equation, brane, full chord carrier, index and weight with the identical selected endpoint. Ordinary S/P compactification supports only an end piece proved equal to that S/P datum. Supply remaining actual endpoint compactifications separately within this action. No statement here compactifies the central s-dependent continuation component.",
+      "evidence": "Open endpoint application. EndWindows:110/143/179 and228 retain the exact ordinary equation/energy on translated end windows, not a full end profile or its compactification. Update, 4–5 Dec (base stage): mixed-regularity is Formalized for the stages s ≠ ∅ only. Native regularity of the base stage P(∅) — where it is a regular endpoint of this action — is the new Open action mixed-regularity--base-stage (product nondegeneracy, product end gap above the retained weight, a product section chart with onto derivative), now an input here.",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "witnesses": {
+        "continuationData": "continuation-data"
+      }
+    },
+    {
+      "id": "cylindrical-continuation-energy--fixed-boundary-collar",
+      "title": "Collar the actual moving boundary to a fixed Lagrangian",
+      "statement": "Construct the required boundary collar in the full actual product so that the moving strip has the specified fixed Lagrangian boundary.",
+      "status": "open",
+      "needs": [
+        "continuation-data",
+        "continuation-analysis--parameter-data",
+        "cylindrical-test-curves--actual-brane-attachment",
+        "cylindrical-test-curves--complete-shear"
+      ],
+      "files": [
+        "JainFirst/Floer/ContinuationPlanarCollar.lean"
+      ],
+      "evidence": "Open actual application. The cited supporting declarations do not establish this selected-data construction; exact source hypotheses are recorded in evidence/complete-source-audit.json.",
+      "legacyId": "cylindrical-continuation-energy",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Construct the collar for the actual selected K and relative H_tau tracks; the original noncompact lower cylinder remains a coefficient support, not an unproved Lagrangian replacement.",
+      "witnesses": {
+        "continuationData": "continuation-data",
+        "continuationWeight": "continuation-analysis--common-weight",
+        "continuationSection": "continuation-analysis--sections",
+        "continuationMember": "continuation-regularity",
+        "homotopyData": "continuation-analysis--parameter-data"
+      }
+    },
+    {
+      "id": "cylindrical-continuation-energy--analytic-correction-bound",
+      "title": "Bound the same continuation analytic correction",
+      "statement": "For the same required full-product continuation family, the ordered Hamiltonian end-integral difference minus the integrated curvature is bounded above by one constant for every required neck length.",
+      "status": "open",
+      "needs": [
+        "continuation-data",
+        "continuation-analysis--parameter-data",
+        "cylindrical-window",
+        "continuation-energy-identity--end-limits",
+        "continuation-energy-identity--curvature-allowance"
+      ],
+      "files": [
+        "JainFirst/Floer/ContinuationEnds.lean",
+        "JainFirst/Floer/ContinuationFamilies.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationRoundTrip.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationPerturbCurvature.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Bound the same ordered Hamiltonian end-integral difference minus integrated curvature uniformly for every required neck length of H_tau and every selected perturbation. The literal round-trip estimate can support this only after exact-family attachment; a compact parameter estimate alone does not cover unbounded neck length.",
+      "evidence": "Open actual-family attachment. RoundTrip:150 gives uniform curvature cost ≤2B for the literal unperturbed interpolation at all R>1 with a global Hamiltonian-gap bound. Families:48/80 applies only to compact parameter sets and common support radius; neither establishes the final perturbed full-product family bound.",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "legacyId": "cylindrical-continuation-energy",
+      "witnesses": {
+        "continuationData": "continuation-data",
+        "continuationWeight": "continuation-analysis--common-weight",
+        "continuationSection": "continuation-analysis--sections",
+        "continuationMember": "continuation-regularity",
+        "homotopyData": "continuation-analysis--parameter-data"
+      }
+    }
+  ],
+  "references": {
+    "continuation-data": {
+      "references": [
+        "oh-regularity",
+        "r-cross",
+        "r-reverse"
+      ],
+      "context": "§3 · Construct the admissible continuation family",
+      "note": "Proved unconditionally over HilbertParameters for all compact fixed-boundary pairs (including all OrdinaryStageFamily pairs retaining J₀ at t = 0, 1 and all ordinary-to-cylindrical physical/final pairs) and both moving-boundary cylindrical comparison directions over actualSharedData, lowerBrane, and upperBrane, with compiled universal-surjectivity, escaping-end-window, and uniform ball-energy consumer bridges."
+    },
+    "continuation-analysis--common-weight": {
+      "references": [
+        "oh-regularity",
+        "r-cross",
+        "r-reverse"
+      ],
+      "context": "§3 · Choose the continuation end weight",
+      "note": "Supporting mathematical context; exact selected-data scope and source audit are recorded in the action and audit receipt."
+    },
+    "continuation-analysis--universal-onto": {
+      "references": [
+        "oh-regularity",
+        "r-cross",
+        "r-reverse"
+      ],
+      "context": "§3 · Realize the permitted continuation variations",
+      "note": "Supporting mathematical context; exact selected-data scope and source audit are recorded in the action and audit receipt."
+    },
+    "continuation-analysis--endpoint-compactness": {
+      "references": [
+        "oh-regularity",
+        "r-cross",
+        "r-reverse"
+      ],
+      "context": "§3 · Compactify the actual autonomous end pieces",
+      "note": "Supporting mathematical context; exact selected-data scope and source audit are recorded in the action and audit receipt."
+    },
+    "cylindrical-continuation-energy--fixed-boundary-collar": {
+      "references": [
+        "r-planar-collar",
+        "r-collar-variation",
+        "r-continue-energy"
+      ],
+      "context": "§3.1 · Uniform energy for cylindrical continuation"
+    },
+    "cylindrical-continuation-energy--analytic-correction-bound": {
+      "references": [
+        "r-planar-collar",
+        "r-collar-variation",
+        "r-continue-energy"
+      ],
+      "context": "§3.1 · Bound the same continuation analytic correction",
+      "note": "Supporting mathematical context; exact selected-data scope and source audit are recorded in the action and audit receipt."
+    }
+  },
+  "reviewRecords": {
+    "continuation-data": {
+      "nodeSha256": "4b4acc386ef68a9fbb8b090671285bd1db231a96055e661ab74664240e2db579",
+      "reviewBasis": [
+        "integration-overrides/60-continuation-referee.json"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Floer/ContinuationCore.lean",
+          "declaration": "ContinuationData",
+          "line": 30,
+          "materialHypotheses": "Smooth H(s,t,x), smooth compatible J(s,t,x); endpoint equality/support restrictions not included."
+        },
+        {
+          "path": "JainFirst/Pairwise/HamiltonianImageContinuationData.lean",
+          "declaration": "cylindricalContinuationBetween",
+          "line": 146,
+          "materialHypotheses": "Same ambient form and two supplied endpoint StripData; native direction is Q positive input to P negative output."
+        },
+        {
+          "path": "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
+          "declaration": "ContinuationData.ExactOnStripData",
+          "line": 44,
+          "materialHypotheses": "Literal H and J equality on the specified source interval, every t and target point."
+        }
+      ]
+    },
+    "continuation-analysis--common-weight": {
+      "nodeSha256": "884f96c0c36242bba0726c1eaa869ea6af562072411db78b71c65428acf7f008",
+      "reviewBasis": [
+        "integration-overrides/60-continuation-referee.json",
+        "selectedStageWeight"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/HamiltonianImageContinuationTrineNativeSection.lean",
+          "declaration": "exists_trineContinuation_nativeSpatialSection",
+          "line": 118,
+          "materialHypotheses": "Fixed trine/equator boundaries, exact H,J collars and supplied geometric hB; δ≥0 is supplied, not a spectral-gap conclusion."
+        }
+      ]
+    },
+    "continuation-analysis--universal-onto": {
+      "nodeSha256": "d699f6a73a4bf4eec341293d5106f26955434403e899ace14d8ec4ac8ff6bc69",
+      "reviewBasis": [
+        "integration-overrides/60-continuation-referee.json"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/HamiltonianImageContinuationUniversal.lean",
+          "declaration": "surjective_continuationWeightedUniversal_of_hamiltonianDirections",
+          "line": 53,
+          "materialHypotheses": "Supplied same L Fredholm, correct CR tests, continuous nonzero weight, coefficient regularity and approximation of actual supported Hamiltonian directions by the same B."
+        }
+      ]
+    },
+    "continuation-analysis--endpoint-compactness": {
+      "nodeSha256": "486f2c36cb53404e5971ed90dde12793c181ecba9c9b6b06362439beeec13b7e",
+      "reviewBasis": [
+        "integration-overrides/60-continuation-referee.json",
+        "stageRegularMember"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
+          "declaration": "eventually_cylindricalContinuationBetween_ordinary_window",
+          "line": 228,
+          "materialHypotheses": "Exact original interpolation; escaping source windows retain only the identified autonomous H,J equation and energy bound."
+        },
+        {
+          "path": "JainFirst/NativeInterface/V2/Boundary.lean",
+          "declaration": "StableExtractionAcceptance",
+          "line": 423,
+          "materialHypotheses": "Contract quantifies actual geometry configurations and FullConverges; no arbitrary continuation instantiation/extraction supplied."
+        }
+      ]
+    },
+    "cylindrical-continuation-energy--fixed-boundary-collar": {
+      "nodeSha256": "1e92efaee68fc836b1c8c4fe9379dbaa34606b5d20c17fdbd1d1e347a8f783db",
+      "reviewBasis": [
+        "integration-overrides/60-continuation-referee.json"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Floer/ContinuationPlanarCollar.lean",
+          "declaration": "ContinuationStrip.planar_collar_upper",
+          "line": 53,
+          "materialHypotheses": "Actual projected graph identity hgraph only supplies planar collar; no full-product fixed-boundary attachment."
+        }
+      ]
+    },
+    "cylindrical-continuation-energy--analytic-correction-bound": {
+      "nodeSha256": "0a8e7fd780d5bb92df7092f0c3f51d0e6ff171cf86f573479f5ad407fc18088b",
+      "reviewBasis": [
+        "edge_b",
+        "integration-overrides/60-continuation-referee.json"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Floer/ContinuationFamilies.lean",
+          "line": 48,
+          "declaration": "ContinuationData.exists_uniform_curvature_cost_bound",
+          "materialHypotheses": "Compact parameter set, common support radius and common compact target; not unbounded neck uniformity."
+        },
+        {
+          "path": "JainFirst/Pairwise/HamiltonianImageContinuationRoundTrip.lean",
+          "line": 150,
+          "declaration": "cylindricalContinuationRoundTrip_curvatureCost_le",
+          "materialHypotheses": "Literal unperturbed interpolation, all R>1 and global Hamiltonian-gap bound; actual perturbed full-product attachment remains Open."
+        }
+      ]
+    }
+  }
+}
