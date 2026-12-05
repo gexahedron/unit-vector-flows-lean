@@ -1,5 +1,7 @@
 # unit-vector-flows-lean
 
+Licensed under the [Apache License, Version 2.0](LICENSE).
+
 **WARNING: everything below is written by a sloppy AI, we sincerely apologize for this.**
 
 Lean formalization of *S²-flows on bridgeless graphs*.
