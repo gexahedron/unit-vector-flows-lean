@@ -11,11 +11,11 @@
   "verificationBoundary": "Source declarations, material hypotheses, inputs/consumers, selected witnesses and proof relevance reviewed. Recorded compiler evidence was not replaced by a fresh whole-project build. Imported compact-window jets retain their aggregate-only verification provenance.",
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
-  "activeNodeCount": 572,
-  "activeEdgeCount": 1246,
+  "activeNodeCount": 573,
+  "activeEdgeCount": 1249,
   "statusCounts": {
-    "proved": 466,
-    "open": 96,
+    "proved": 469,
+    "open": 94,
     "conditional": 10
   },
   "partitionVerdicts": {
@@ -393,7 +393,8 @@
     "cylindrical-test-curves--fixed-boundary-structures",
     "cylindrical-test-curves--end-escape-collar",
     "cylindrical-test-curves--false-end-residual-regularity",
-    "cylindrical-test-curves--image-end-residual-regularity"
+    "cylindrical-test-curves--image-end-residual-regularity",
+    "cylindrical-test-curves--false-end-round-seeds"
   ],
   "retiredActions": [
     "actual-plane-handle-exterior-topology--exterior-contractibility",
@@ -41840,11 +41841,12 @@
       ]
     },
     "cylindrical-test-curves--aligned-reference-cylinder": {
-      "nodeSha256": "3484c444e8b211b2f8b93bfbb1ce2862c3dc82a141556a63eed514e80984a3d9",
+      "nodeSha256": "49ad6b12b57be9e0b4336a86d8643a9fd9846a5b447991c884e12b08bc702e4e",
       "reviewBasis": [
         "cylindricalRegularityDecision",
         "cylindricalCrossRegularity",
-        "cylindricalEndRegularityDecision"
+        "cylindricalEndRegularityDecision",
+        "cylindricalRetypingDecision"
       ],
       "sourceChecks": [
         {
@@ -42086,53 +42088,112 @@
       ]
     },
     "cylindrical-test-curves--fixed-boundary-structures": {
-      "nodeSha256": "206f757fe6d8c06b6594f9e28f36b628572dd47014284225e062c33610669749",
+      "nodeSha256": "78bfd93fb433e130bccc4153465ee5e982a8c9b8b798d41785baf99cbe389c5c",
       "reviewBasis": [
-        "cylindricalEndRegularityDecision"
+        "cylindricalEndRegularityDecision",
+        "cylindricalBoundaryEscape"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/NativeCylindricalEndsSimultaneousImage.lean",
-          "declaration": "nativeTraceEdgeEndMap",
-          "line": 79,
-          "materialHypotheses": "Definition: the actual outgoing end map.",
-          "role": "statement"
+          "path": "JainFirst/Unconditional/CylindricalEndData/Boundary/Interfaces.lean",
+          "declaration": "boundaryUpper",
+          "line": 94,
+          "materialHypotheses": "Definition: J₀ at false indices, the push-forward of J₀ by Φ at true indices.",
+          "role": "proof"
         },
         {
-          "path": "JainFirst/Pairwise/NativeCylindricalEndReferenceData.lean",
-          "declaration": "nativeCylindricalEndReferenceData",
-          "line": 57,
-          "materialHypotheses": "Definition: the aligned Cayley reference path for arbitrary compatible boundary structures.",
-          "role": "statement"
+          "path": "JainFirst/Unconditional/CylindricalEndData/Boundary/Diffeomorph.lean",
+          "declaration": "endMapDiffeomorph",
+          "line": 111,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Boundary/Diffeomorph.lean",
+          "declaration": "nativeTraceEdgeEndDiffeomorph",
+          "line": 76,
+          "materialHypotheses": "Definition: the end map with its explicit inverse as a smooth diffeomorphism.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Boundary/Structures.lean",
+          "declaration": "boundaryCompatible",
+          "line": 72,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Boundary/Structures.lean",
+          "declaration": "manuscriptUpper_compatible",
+          "line": 104,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Boundary/Structures.lean",
+          "declaration": "manuscriptUpper_true_pullback",
+          "line": 97,
+          "materialHypotheses": "None.",
+          "role": "proof"
         }
       ]
     },
     "cylindrical-test-curves--end-escape-collar": {
-      "nodeSha256": "242d57b618d15b0b65aa53f1b0496e3ccc07fba76b26b119c1e1f9fc4c278fb4",
+      "nodeSha256": "28bb761481ab7c834733aff6bc791571ca5b998e6f8cb9894380c3152b12d60e",
       "reviewBasis": [
-        "cylindricalEndRegularityDecision"
+        "cylindricalEndRegularityDecision",
+        "cylindricalBoundaryEscape"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Unconditional/CylindricalEndData/Interfaces.lean",
-          "declaration": "EndCollar",
-          "line": 148,
-          "materialHypotheses": "Definition: a closed set whose interior contains every chord start of every end index.",
-          "role": "statement"
+          "path": "JainFirst/Unconditional/CylindricalEndData/Escape/Interfaces.lean",
+          "declaration": "EscapeNeighbourhood",
+          "line": 108,
+          "materialHypotheses": "Definition: every height with the compact end hypotheses; a neighbourhood of the chord starts all of whose collars escape.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Escape/Interfaces.lean",
+          "declaration": "EndVisits",
+          "line": 89,
+          "materialHypotheses": "Definition: an open nonempty set of interior points mapped to the permitted region with nonzero time derivative and local injectivity.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Escape/Neighbourhood.lean",
+          "declaration": "escapeNeighbourhood",
+          "line": 285,
+          "materialHypotheses": "None.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Escape/Neighbourhood.lean",
+          "declaration": "exists_endEscapeNeighbourhood_of_hamiltonian",
+          "line": 143,
+          "materialHypotheses": "A height with endpoint nondegeneracy and finite chords at every end index.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Escape/Main.lean",
+          "declaration": "retainedEscapeCollar",
+          "line": 48,
+          "materialHypotheses": "Non-vacuity corollary; re-invokes the selector.",
+          "role": "proof"
         },
         {
           "path": "JainFirst/Unconditional/CylindricalEndData/Collars.lean",
           "declaration": "smallCollars",
           "line": 48,
           "materialHypotheses": "None.",
-          "role": "statement"
+          "role": "proof"
         }
       ]
     },
     "cylindrical-test-curves--false-end-residual-regularity": {
-      "nodeSha256": "22177e0eb3be613a7320243b3d495847c42991f49df56b432d573acb1975b09a",
+      "nodeSha256": "1032c06223ebe84b50c5dae4eee610add37d822fb16845cf3594c34da00b3ea1",
       "reviewBasis": [
-        "cylindricalEndRegularityDecision"
+        "cylindricalEndRegularityDecision",
+        "cylindricalBoundaryEscape"
       ],
       "sourceChecks": [
         {
@@ -42169,6 +42230,42 @@
           "declaration": "nativeTraceEdgeEndMap",
           "line": 79,
           "materialHypotheses": "Definition: the actual outgoing end map.",
+          "role": "statement"
+        }
+      ]
+    },
+    "cylindrical-test-curves--false-end-round-seeds": {
+      "nodeSha256": "a913fcb6658cb3096e0808aad86010a3e411b458752701a1b2a7b8b86161313f",
+      "reviewBasis": [
+        "cylindricalBoundaryEscape"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Boundary/Interfaces.lean",
+          "declaration": "FalseSeedRound",
+          "line": 112,
+          "materialHypotheses": "Definition: every end map, height and stage; the false seed equals the round height datum.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Boundary/FalseSeed.lean",
+          "declaration": "falseSeedRound",
+          "line": 101,
+          "materialHypotheses": "None.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Boundary/FalseSeed.lean",
+          "declaration": "falseBaseCoefficientZero",
+          "line": 117,
+          "materialHypotheses": "None.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Boundary/FalseSeed.lean",
+          "declaration": "falseEndGenericAxes",
+          "line": 141,
+          "materialHypotheses": "Endpoint nondegeneracy of the false end seeds.",
           "role": "statement"
         }
       ]
@@ -43513,7 +43610,18 @@
     "JainFirst/Unconditional/CylindricalRegularity/Stationary/ConstantModel.lean": "52aa84b352ae1762bda8866477280d364d93a5db8c742abbf1c4e869a6d41a24",
     "JainFirst/Unconditional/CylindricalRegularity/Stationary/Realization.lean": "99cef228e98cb39bf262bdb7de848b6e6a69d808517a42db340b50688918395e",
     "JainFirst/Unconditional/CylindricalRegularity/Stationary/Audit.lean": "4e4cd29f49d40d387c0759c51c3e9ef0f1cebdca1b57a30be7d3272fcd101281",
-    "JainFirst/Pairwise/CobordismFixedBoundaryFamilyFramedEndWeights.lean": "c1bfccdba5eacb8c045172e7fb9e56645a703ccc6532050e34641e1b510f8f4e"
+    "JainFirst/Pairwise/CobordismFixedBoundaryFamilyFramedEndWeights.lean": "c1bfccdba5eacb8c045172e7fb9e56645a703ccc6532050e34641e1b510f8f4e",
+    "JainFirst/Unconditional/CylindricalEndData/Boundary/Interfaces.lean": "135f0a11cdecc38ae75bc5c40de3359a53846c66998e2283ad446d43c815c210",
+    "JainFirst/Unconditional/CylindricalEndData/Boundary/FalseSeed.lean": "b36d3ff8ba14cb2e444017224fb91c90b78a06e098a5f352b9bc10109adf1b38",
+    "JainFirst/Unconditional/CylindricalEndData/Boundary/Main.lean": "d07d6c8af31565e78bb37f3e690fc47719609465ce844597e041c3785d0e42d6",
+    "JainFirst/Unconditional/CylindricalEndData/Boundary/Audit.lean": "e1311620dc8d1ffacf066e5e924c229e8144b2188e73f27ab54b5aee9ca0abc9",
+    "JainFirst/Unconditional/CylindricalEndData/Boundary/Diffeomorph.lean": "417ceb47f6f9c78b3dbea5fca61f0b651925994859fd22d236baa35152b7be52",
+    "JainFirst/Unconditional/CylindricalEndData/Boundary/Structures.lean": "dac6de74a2fc41cfe45d156319211f606f56209724e8159e995a59dac9bdf6fc",
+    "JainFirst/Pairwise/NativeCylindricalEndAmbientMap.lean": "29b8d04106890ca6942d15d3cd352d446cb0ba6ce4a2b5b193a87f05506e35ba",
+    "JainFirst/Unconditional/CylindricalEndData/Escape/Interfaces.lean": "b2d6ff1eab477875aba93bc2b1a58c1a7b07300b6fbba284b213819214a18991",
+    "JainFirst/Unconditional/CylindricalEndData/Escape/Neighbourhood.lean": "5ddb0b0aad38ee953f9a65b8d85cd2df91e37c3554d26903110362b059cfe07f",
+    "JainFirst/Unconditional/CylindricalEndData/Escape/Main.lean": "dd52ed705d4094ccfe63c37f3a8523df5d57d71e25e99741aa911140b4c03f46",
+    "JainFirst/Unconditional/CylindricalEndData/Escape/Audit.lean": "7186de4def8fe6e044398673f833bdda8774b28a2da789937e2de38c46e52790"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -45089,5 +45197,49 @@
     "verification": "No Lean statement is recorded as proved by this change.",
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/cylindrical-end-regularity-decision-before.json"
+  },
+  "cylindricalBoundaryEscape": {
+    "date": "2026-12-05",
+    "request": "User goal, 5 Dec 2026: formalize anything else (to formalized state), update blueprint, commit and push; do not stop until all is formalized.",
+    "actions": [
+      "cylindrical-test-curves--fixed-boundary-structures",
+      "cylindrical-test-curves--end-escape-collar",
+      "cylindrical-test-curves--false-end-residual-regularity"
+    ],
+    "addedActions": [
+      "cylindrical-test-curves--false-end-round-seeds"
+    ],
+    "retiredActions": [],
+    "change": "cylindrical-test-curves--fixed-boundary-structures and cylindrical-test-curves--end-escape-collar are recorded as Formalized: the actual end map is a smooth diffeomorphism and the manuscript's boundary structures are compatible; at every height with the compact end hypotheses there is an escape neighbourhood of the chord starts all of whose collars give visits of the permitted region for every nonstationary strip of every member of every end family. The round false seeds become the separate Formalized action cylindrical-test-curves--false-end-round-seeds, an input of cylindrical-test-curves--false-end-residual-regularity.",
+    "arrowsAdded": 3,
+    "statusCountsBefore": {
+      "proved": 466,
+      "open": 96,
+      "conditional": 10
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/cylenddata/referee2/REPORT.md, tracked copy blueprint/evidence/cylindrical-boundary-escape-referee.md). Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the modules under JainFirst/Unconditional/CylindricalEndData/Boundary (6 modules) and JainFirst/Unconditional/CylindricalEndData/Escape (4 modules); enforced three-axiom guards in their Audit.lean files.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/cylindrical-boundary-escape-before.json"
+  },
+  "cylindricalRetypingDecision": {
+    "date": "2026-12-05",
+    "request": "User, 5 Dec 2026: \"Ask astra 6 to decide\" (design decisions for the regular end data of the cylinder; consult 023 follows consults 021 and 022), under the goal: formalize anything else (to formalized state), update blueprint, commit and push.",
+    "actions": [
+      "cylindrical-test-curves--aligned-reference-cylinder"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "Decision recorded as evidence, no status or arrow change: the cylinder sources get generalized declarations over a bundle of aligned end references while the seed declarations are preserved, and the Formalized cylindrical actions that are statements about the Cayley seed are to be restated for the families over the end family (rule and list in the decision). The restatement itself is not applied by this change.",
+    "arrowsAdded": 0,
+    "statusCountsBefore": {
+      "proved": 469,
+      "open": 94,
+      "conditional": 10
+    },
+    "reviewBasis": "Design decision by GPT Astra 6 (gpt-6-astra, read-only consult 023) on the project owner's delegation, on the audit of the Claude lane (research/agents/weight_actions/cylretyping/consult-023-reply.md, research/agents/weight_actions/cylretyping/AUDIT.md; tracked copy blueprint/evidence/cylindrical-retyping-decision.md). No statement is recorded as proved or reopened. Not a review by the original audit partitions.",
+    "verification": "No Lean statement is recorded as proved by this change.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/cylindrical-retyping-decision-before.json"
   }
 }
