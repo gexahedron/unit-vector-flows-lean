@@ -14,8 +14,8 @@
   "activeNodeCount": 557,
   "activeEdgeCount": 1184,
   "statusCounts": {
-    "proved": 425,
-    "open": 128,
+    "proved": 426,
+    "open": 127,
     "conditional": 4
   },
   "partitionVerdicts": {
@@ -27488,17 +27488,40 @@
       ]
     },
     "local-index-gluing--proper-stage": {
-      "nodeSha256": "e4004c8036fd6fab3dcda5fd440e36398e0fbb4d62c03a95d2fb3b4b50cc4c92",
+      "nodeSha256": "d634343897f06b7532cfd2ee07fca8d212bf40c786d2c18c37ab9dbf4c606716",
       "reviewBasis": [
-        "ordinary_a"
+        "evidence/selected-stage-relative-index.json",
+        "evidence/selected-stage-relative-index.referee.md"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/MixedStageRelativeCompatibleCoreSectionIndex.lean",
-          "declaration": "exists_mixedStageRelativeCompatibleCoreSectionIndex_eq_disc",
-          "line": 52,
-          "materialHypotheses": "Same-height, round ends, all-stage finite nondegenerate reference chords and sufficiently small before-core weight. Produces existential realized charts; does not attach their index to every retained P section.",
-          "role": "restricted support; actual P application Open"
+          "path": "JainFirst/Pairwise/NativeSelectedStageRelativeIndex.lean",
+          "declaration": "JainFirst.Pairwise.nativeSelectedStage_chart_index_sub_eq_maslov",
+          "line": 51,
+          "materialHypotheses": "Every OrdinaryStageFamily P, StageWeight P δ, stage s≠∅ and two actual strips with identical complete ordered chord ends.",
+          "reading": "Identify exactly the retained chart fderiv operators using their own HasFDerivAt witnesses. Apply the accepted selectedSection relative-index formula, without a new chart/index witness or smaller weight.",
+          "scope": "Exact-source strict local build and independent full-contract referee PASS."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageRelativeIndex.lean",
+          "declaration": "JainFirst.Pairwise.nativeSelectedStage_chart_index_sub_eq_disc",
+          "line": 72,
+          "materialHypotheses": "The same P, δ, actual full ordered ends and original class u−v.",
+          "reading": "One lower vertex class a and upper stage class b give both the original signed-class equality and the sum of their actual disc Maslov evaluations."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageFixedIndexEnergy.lean",
+          "declaration": "JainFirst.Pairwise.nativeSelectedStage_selectedSection_index_sub_eq_maslov",
+          "line": 77,
+          "materialHypotheses": "The identical arbitrary P and original StageWeight δ; selectedSection_fredholm for those retained sections and frames.",
+          "reading": "Previously accepted exact retained-linearization comparison; no existential compatible-core chart is substituted and no absolute reference-index normalization is assumed."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageRelativeIndexAudit.lean",
+          "declaration": "run_cmd actual-origin/exported-head/recursive Std3 audit",
+          "line": 14,
+          "materialHypotheses": "The actual direct public/import-all implementation owner, with source hashes and strict receipts bound in public evidence.",
+          "reading": "Checks both exported theorem heads and every one of the 8 originating declarations, including all private and generated declarations."
         }
       ]
     },
@@ -38508,7 +38531,12 @@
     "JainFirst/Floer/GraphVertexDiscNativeMarkedChart.lean": "345f3b81da50fbf90fd83b1ee5a587fe2d1c18495f4a394ce77b52f9d5d21a2b",
     "JainFirst/Floer/GraphVertexDiscNativeMarkedConstruction.lean": "97ff72424396b01b676bdbbf2746382633d03936ea5fdf90bddf2cbb588797e0",
     "JainFirst/Floer/GraphVertexDiscNativeMarkedCoverage.lean": "f531684b8fc985def784345a8dbcc4fb847d5145206b6ea0809f4e3ce943e97c",
-    "JainFirst/Floer/GraphVertexDiscPhysicalOrbit.lean": "67a9893f7089222ba000669d8fbf98b2da3f813f048a96d4f798b5ba919b828d"
+    "JainFirst/Floer/GraphVertexDiscPhysicalOrbit.lean": "67a9893f7089222ba000669d8fbf98b2da3f813f048a96d4f798b5ba919b828d",
+    "JainFirst/Pairwise/NativeSelectedStageRelativeIndex.lean": "308e196d16de02636a47e3c037837fba458b2245d84197accdd3c4b5022abeb2",
+    "JainFirst/Pairwise/NativeSelectedStageRelativeIndexAudit.lean": "e4138952a0e72db8bac8a7d99c64fed959367ae385996ec5a208d73a6671682b",
+    "JainFirst/Pairwise/MixedStageDiscClassDifference.lean": "b6a256b8e43a4262556ee8de01930f8d9ac29eb3af11ab25bb773c7b0ff688e2",
+    "blueprint/evidence/selected-stage-relative-index.json": "e1a513c80e5eb8af62d82d1b98c75cdd7955ab453868a5fd80b0ecc635bf8f3c",
+    "blueprint/evidence/selected-stage-relative-index.referee.md": "7962c1dbf597141c63ab0e1c5da52f34efd0cfe443f5a113e1b91f4bf54f08fc"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -38699,6 +38727,17 @@
       "arrowsRemoved": 1,
       "unchangedNodeGeometryAndOtherEdges": true,
       "previousRecords": "atomic/history/proper-stage-fixed-index-energy-before.json"
+    },
+    "local-index-gluing--proper-stage": {
+      "evidence": "evidence/selected-stage-relative-index.json",
+      "evidenceSHA256": "e1a513c80e5eb8af62d82d1b98c75cdd7955ab453868a5fd80b0ecc635bf8f3c",
+      "transition": "evidence/selected-stage-relative-index.blueprint-transition.json",
+      "transitionSHA256": "b4ee70a8289bdbaadec390c7b36baaf99ff65c5a10350b6fa5e458ebebee56c8",
+      "nodeSha256": "d634343897f06b7532cfd2ee07fca8d212bf40c786d2c18c37ab9dbf4c606716",
+      "beforeStatus": "open",
+      "afterStatus": "proved",
+      "unchangedStructureAndLayout": true,
+      "previousRecords": "atomic/history/selected-stage-relative-index-before.json"
     }
   },
   "paperNovelSupportingIntegration": {

@@ -36,6 +36,8 @@ The incoming uniform closed-strip small-energy estimate is proved for every memb
 
 Select one regular member inside the class and establish the remaining physical sections, operator/index applications, full isolated-strip finiteness and native quotient coverage. The same-ended fixed-index physical-energy equality for the retained selected sections is now Formalized at every original StageWeight. Prove P total-energy convergence and the parent fixed-index energy-bound application; regular-family selection, full isolated-strip finiteness and native quotient coverage remain separate.
 
+The same-ended relative-index attachment for the actual retained proper-stage section derivatives is now Formalized at every original StageWeight. It supplies the native Maslov evaluation of u−v, without an energy or regularity premise. Applying it to recovered sewn corrections to obtain absolute native index two, and excluding improper bubble faces, remain their separate actions; this does not establish a base-stage index statement.
+
 The complete local-height boundary potentials also vanish at the same inverse incident units and original common background. Construct the geometric local-height curved identity, then local square zero. Construct the actual P curved identity before using the already proved potential cancellation to conclude its geometric square. Keep any existing hSquare assumption explicit until those boundary/gluing arguments are complete.
 
 ## 5. Finish the selected cylindrical and continuation comparison

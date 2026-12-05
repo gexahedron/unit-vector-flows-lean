@@ -5543,8 +5543,8 @@
     {
       "id": "local-index-gluing--proper-stage",
       "title": "Attach proper-stage relative indices",
-      "statement": "For every component and same-ended reference strip of the selected P, the index difference of their retained full derivatives equals the Maslov evaluation of their original signed class difference.",
-      "status": "open",
+      "statement": "For every ordinary-stage member P, every δ with StageWeight(P, δ), every stage s ≠ ∅ and any two actual strips with the same full ordered chord ends, the index difference of the derivatives at zero of their retained selectedSection charts equals the actual determinant Maslov evaluation of their original signed class difference.",
+      "status": "proved",
       "needs": [
         "mixed-index",
         "disc-index",
@@ -5552,15 +5552,22 @@
         "mixed-regularity--selected-fredholm"
       ],
       "files": [
-        "JainFirst/Pairwise/MixedStageRelativeCompatibleCoreSectionIndex.lean",
-        "JainFirst/NativeInterface/V2/OrdinaryStripIndex.lean"
+        "JainFirst/Pairwise/NativeSelectedStageRelativeIndex.lean",
+        "JainFirst/Pairwise/NativeSelectedStageRelativeIndexAudit.lean",
+        "JainFirst/Pairwise/NativeSelectedStageFixedIndexEnergy.lean",
+        "JainFirst/Pairwise/MixedStageDiscClassDifference.lean"
       ],
-      "evidence": "Open actual P attachment. exists_mixedStageRelativeCompatibleCoreSectionIndex_eq_disc proves the relative formula for its own constructed charts under the exact height/reference hypotheses; OrdinaryStripIndex only gives positivity after actual realization.",
+      "evidence": "nativeSelectedStage_chart_index_sub_eq_maslov rewrites the actual retained chart derivatives by their own HasFDerivAt equalities and applies the already accepted retained-section relative-index theorem directly. nativeSelectedStage_chart_index_sub_eq_disc uses one pair of original lower/upper disc classes for both the literal signed-class decomposition and its Maslov evaluation, retaining all original labels and signs. Both new strict local implementation/audit builds passed. The exhaustive actual-origin/export/recursive Std3 audit covers all 8 implementation declarations, including all 5 private/generated-private declarations and both required exported theorem heads. Independent exact-source and same-witness mathematical review passed. See evidence/selected-stage-relative-index.json and evidence/selected-stage-relative-index.referee.md. This is the proper-stage relative-index attachment only; recovered index two, bubble-face exclusion, gluing and base-stage regularity retain their separate obligations.",
       "legacyId": "local-index-gluing",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
       "paperLabel": "§3",
-      "assumptions": "Retain the same selected P, original positive δ, complete chord paths, original classes and selected physical sections Cᵤ. Prove the required reference normalization for those same operators. Identify the constructed compatible-core charts with the retained sections or prove this equality directly; do not choose new sections as a substitute."
+      "assumptions": "Retain the supplied P, its original positive StageWeight δ, complete parametrized ordered end chords, original lower/upper branes and original classes. The sections are literally selectedSection G φ P hw hs u and its same-ended reference counterpart at v, on their unchanged moving-plane weight-δ domains. Each actual fderiv at zero is identified with that SAME retained linearization using its HasFDerivAt witness. There is no fresh chart, operator, frame, weight, energy premise, regularity premise, strip finiteness or assumed numerical index comparison. The signed difference has order u−v throughout. Nothing is asserted for P(∅), and a chordless final stage is vacuous.",
+      "witnesses": {
+        "family": "ordinary-stage-data",
+        "weight": "mixed-regularity--selected-weight",
+        "section": "mixed-regularity--selected-physical-section"
+      }
     },
     {
       "id": "local-index-gluing--proper-stage-marked-node",
@@ -23098,7 +23105,6 @@
           "path": "JainFirst/NativeInterface/V2/OrdinaryStripIndex.lean",
           "sourceSha256": "d46e2b4a1a0744d5422e905eaae3fdc148276876789751a51c920ab320abf5b5",
           "activeSupport": [
-            "local-index-gluing--proper-stage",
             "local-index-gluing--proper-stage-recovered-index-two",
             "cross-block-bubbles--nonstationary-residual-level"
           ],
@@ -23812,7 +23818,6 @@
           "path": "JainFirst/Pairwise/MixedStageRelativeCompatibleCoreSectionIndex.lean",
           "sourceSha256": "c21a3b1b8fbb15933ed1261d733eec3dfd9787322c2a7e2ea9d41cefb9134e82",
           "activeSupport": [
-            "local-index-gluing--proper-stage",
             "local-index-gluing--proper-stage-recovered-index-two",
             "mixed-index"
           ],
@@ -29693,6 +29698,28 @@
             "round-minimal-disc-charts--remaining-sliced-operators",
             "round-minimal-disc-charts--remaining-sliced-index",
             "round-minimal-disc-charts--remaining-slice-onto"
+          ]
+        }
+      ]
+    },
+    "selectedStageRelativeIndex": {
+      "current": true,
+      "evidence": "evidence/selected-stage-relative-index.json",
+      "source": "Two fresh strict local builds and exhaustive actual-origin/export/Std3 audit; independent retained-P/weight/section mathematical review.",
+      "scope": "Actual full retained derivative relative indices equal the original signed native determinant Maslov, for arbitrary P and StageWeight δ at nonempty stages.",
+      "records": [
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageRelativeIndex.lean",
+          "sourceSha256": "308e196d16de02636a47e3c037837fba458b2245d84197accdd3c4b5022abeb2",
+          "activeSupport": [
+            "local-index-gluing--proper-stage"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageRelativeIndexAudit.lean",
+          "sourceSha256": "e4138952a0e72db8bac8a7d99c64fed959367ae385996ec5a208d73a6671682b",
+          "activeSupport": [
+            "local-index-gluing--proper-stage"
           ]
         }
       ]
