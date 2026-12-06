@@ -50,18 +50,40 @@ full driver gate was incomplete. This attempt therefore supplies **zero owned
 strict-root and zero required affected-replay credit**, with no owned theorem
 failure reported.
 
-The current execution venue is the separately reviewed third hosted attempt,
+The third hosted attempt,
 [run 47628437713](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47628437713),
-using workflow commit `62dac78a75c869e796d968d148e361b376e3b507`, workflow tree
-`35848d54cfb68d3119541d06fc6fc51c55fd3dbb`, and immutable proof source commit
-`1cabafaff1e8a0c9833e419511dd08a774218a27`. It uses the same reviewed implementation
-fingerprint and pinned Lean 4.36.0 distribution. Both inherited modules named
-above now use isolated 10,000 MiB compiler caps; the builder and offline verifier
-require the same exact commands. Incremental cache generations remain confined
-to the same source/compiler epoch. This repair changes no Lean proof and weakens
-no strict compiler, source-replay, axiom or evidence-acceptance gate.
+used workflow commit `62dac78a75c869e796d968d148e361b376e3b507` and workflow tree
+`35848d54cfb68d3119541d06fc6fc51c55fd3dbb`. Its completed log exposed a cache
+restore-order bug: the original unsuffixed exact key was selected ahead of newer
+same-epoch generations, so the run began with 8,962 reused modules instead of
+the second run's 9,278-module checkpoint. It completed 451 fresh inherited
+project compilations and reached 9,413 of 11,608 modules, including 1,121 project
+modules. `StationaryStripRepresentatives` passed at the isolated 10,000 MiB cap;
+the next inherited resource failure was an interpreter `lean::memory_exception`
+in `JainFirst.Floer.V4.PairExistence.StationaryStripTrace`. The completed log
+contains no successful owned strict-root or affected source-replay invocation.
+The run saved a new same-epoch cache of 257,687,752 bytes and uploaded an explicitly
+invalid proof-evidence artifact because the full gate remained incomplete. These
+are historical log/cache observations, with **zero owned strict-root and zero
+required affected-replay credit**, not final proof acceptance or recovered local
+raw receipts.
 
-**Completion and acceptance of the third attempt remain pending at this
+The current execution venue is the separately reviewed fourth hosted attempt,
+[run 47630809739](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47630809739),
+using workflow commit `fdfc79d67a05101baa8ad48c4529ddfbae540e33`, workflow tree
+`db07ea3951506187bdd842d2efd9170fd24a2324`, and immutable proof source commit
+`1cabafaff1e8a0c9833e419511dd08a774218a27`. It uses the same reviewed implementation
+fingerprint and pinned Lean 4.36.0 distribution. The three inherited modules in
+the failure histories above now use isolated 10,000 MiB compiler caps; the builder
+and offline verifier require the same exact commands. Cache restoration now tries
+the exact source/compiler epoch's `-run-` generation prefix before the original
+unsuffixed fallback. The fourth run's actual selected cache and restored-module
+count have not yet been observed in its log at this refresh. Incremental cache
+generations remain confined to that exact epoch. This repair changes no Lean
+proof and weakens no strict compiler, source-replay, axiom or evidence-acceptance
+gate.
+
+**Completion and acceptance of the fourth attempt remain pending at this
 refresh.** Its required scope is eleven fresh strict roots and fourteen fresh
 recursive source replays, whose union contains twenty-one distinct modules.
 Every attempt clears those outputs and receipts before compilation. The new
