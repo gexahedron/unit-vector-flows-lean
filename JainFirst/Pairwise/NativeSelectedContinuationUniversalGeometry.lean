@@ -123,7 +123,10 @@ theorem continuationAmbientVertical_apply {z : Point} {x : E}
       (mfderiv I 𝓘(ℝ, A) i (S.tube (z, x))).comp
         (mfderiv 𝓘(ℝ, E) I (fun y ↦ S.tube (z, y)) x) :=
     hPartial.fderiv.symm.trans hComp
-  rw [hEq, ContinuousLinearMap.comp_apply, ← S.tube_frame_symm z x hx v]
+  exact (DFunLike.congr_fun hEq v).trans
+    (congrArg (fun w : TangentSpace I (S.tube (z, x)) ↦
+      (mfderiv I 𝓘(ℝ, A) i (S.tube (z, x)) w : A))
+      (S.tube_frame_symm z x hx v).symm)
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ A] [IsManifold I ∞ M] in
 /-- Exact horizontal derivative includes the genuine moving tube terms. -/
@@ -140,7 +143,8 @@ theorem continuationAmbientHorizontal_apply {z : Point} {x : E}
     ((S.contDiffOn_continuationAmbientTube i).contDiffAt
       (S.isOpen_continuationInteriorRegion.mem_nhds
         (show (z, x) ∈ S.continuationInteriorRegion from ⟨hz, hx⟩))).differentiableAt (by simp)
-  have hPartial := hAmbient.hasFDerivAt.comp z (hasFDerivAt_prodMk_left z x)
+  have hPartial := hAmbient.hasFDerivAt.comp z
+    (hasFDerivAt_prodMk_left (𝕜 := ℝ) z x)
   have hComp := mfderiv_comp z (i.contMDiff.mdifferentiableAt (by simp)) hTube
   rw [mfderiv_eq_fderiv] at hComp
   exact DFunLike.congr_fun (hPartial.fderiv.symm.trans hComp) v
