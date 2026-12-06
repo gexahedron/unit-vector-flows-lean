@@ -3,6 +3,7 @@ module
 public import JainFirst.Pairwise.NativeCylindricalIsolatedFiniteness
 public import JainFirst.Pairwise.NativeCylindricalRigidAligned
 public import JainFirst.Pairwise.NativeCylindricalZeroSelected
+public import JainFirst.Unconditional.CrossBlock.Energy.RetainedMemberEnergyIndex
 
 /-!
 # Original retained cylindrical isolated-count applications
@@ -12,7 +13,8 @@ family, datum, buffered window, stage, Hilbert parameters, full chord paths,
 positive weight and physical-family selection. Incoming covers exactly
 edge ∉ s, including the empty stage. The final applications prove the
 local native recovery premise from the same physical family certificate
-and the original Lagrangian embeddings.
+and the original Lagrangian embeddings, and derive the energy-index
+identity for that exact retained member and section selection.
 -/
 
 @[expose] public noncomputable section
@@ -201,8 +203,9 @@ theorem retainedData_incoming_isolatedStrip_finite_of_localRecovery (he : edge �
 
 /-- The complete original outgoing isolated-strip carrier is finite.
 The original section certificate and Lagrangian embeddings discharge all
-local native recovery assumptions; the remaining inputs are the original
-relative energy-index and regularity hypotheses and distinct full chords. -/
+local native recovery assumptions. The retained-member theorem supplies
+the energy-index identity for the same selection; the remaining inputs
+are original regularity, the selector margin and distinct full chords. -/
 theorem retainedData_outgoing_isolatedStrip_finite {r η : ℝ}
     (selection : MixedStageCobordismRelativeUniformFamilySelection RD
       (lowerEmbedding G φ edge (P (∅, false))
@@ -211,13 +214,6 @@ theorem retainedData_outgoing_isolatedStrip_finite {r η : ℝ}
       (lowerEmbedding_range G φ edge (P (∅, false))
         (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)))
       (upperEmbedding_range edge hR s) A r η)
-    (hEI : RelativeChainEnergyIndex RD
-      (lowerEmbedding G φ edge (P (∅, false))
-        (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)))
-      (upperEmbedding edge hR s)
-      (lowerEmbedding_range G φ edge (P (∅, false))
-        (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)))
-      (upperEmbedding_range edge hR s) selection)
     {δ : ℝ} (hReg : AllStripsRegular RD
       (lowerEmbedding G φ edge (P (∅, false))
         (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)))
@@ -228,6 +224,9 @@ theorem retainedData_outgoing_isolatedStrip_finite {r η : ℝ}
     (hηr : η ≤ r)
     {input output : HamiltonianChord A (L₀ (WB).outgoingProfile) L₁}
     (hEnds : input ≠ output) : Finite (IsolatedStrip input output) := by
+  have hEI :=
+    JainFirst.Unconditional.CrossBlock.RetainedMember.retainedData_outgoing_relativeChainEnergyIndex
+      hQ W s p b selection
   have hRecovery := NativeCylindricalZero.selectedLocalRecovery RD
     (lowerEmbedding G φ edge (P (∅, false))
       (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)))
@@ -245,8 +244,9 @@ theorem retainedData_outgoing_isolatedStrip_finite {r η : ℝ}
 
 /-- The complete original incoming isolated-strip carrier is finite.
 The original section certificate and Lagrangian embeddings discharge all
-local native recovery assumptions; the remaining inputs are the original
-relative energy-index and regularity hypotheses and distinct full chords. -/
+local native recovery assumptions. The retained-member theorem supplies
+the energy-index identity for the same selection; the remaining inputs
+are original regularity, the selector margin and distinct full chords. -/
 theorem retainedData_incoming_isolatedStrip_finite (he : edge ∉ s) {r η : ℝ}
     (selection : MixedStageCobordismRelativeUniformFamilySelection RD
       (lowerEmbedding G φ edge (P (∅, false))
@@ -255,13 +255,6 @@ theorem retainedData_incoming_isolatedStrip_finite (he : edge ∉ s) {r η : ℝ
       (lowerEmbedding_range G φ edge (P (∅, false))
         (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)))
       (upperEmbedding_range edge hR s) A r η)
-    (hEI : RelativeChainEnergyIndex RD
-      (lowerEmbedding G φ edge (P (∅, false))
-        (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)))
-      (upperEmbedding edge hR s)
-      (lowerEmbedding_range G φ edge (P (∅, false))
-        (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)))
-      (upperEmbedding_range edge hR s) selection)
     {δ : ℝ} (hReg : AllStripsRegular RD
       (lowerEmbedding G φ edge (P (∅, false))
         (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)))
@@ -272,6 +265,9 @@ theorem retainedData_incoming_isolatedStrip_finite (he : edge ∉ s) {r η : ℝ
     (hηr : η ≤ r)
     {input output : HamiltonianChord A (L₀ (WB).incomingProfile) L₁}
     (hEnds : input ≠ output) : Finite (IsolatedStrip input output) := by
+  have hEI :=
+    JainFirst.Unconditional.CrossBlock.RetainedMember.retainedData_incoming_relativeChainEnergyIndex
+      hQ W s p b he selection
   have hRecovery := NativeCylindricalZero.selectedLocalRecovery RD
     (lowerEmbedding G φ edge (P (∅, false))
       (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)))
