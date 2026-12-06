@@ -147,8 +147,8 @@ theorem zero_weak (hδ : 0 ≤ δ) (b : StripW1p δ Planes 4) (hb : b ∈ region
   have hWeak := SpatialStripTube.spatialSection_zero_isWeakCauchyRiemannOn
     (E := E) (H := H) (M := M) (Z := Jets) (I := I) (δ := δ) (planes := Planes) C.S
     C.background C.U C.U_open C.principal C.zerothResidual
-    C.principal_smooth C.zerothResidual_smooth hδ C.background_mem hBase b hb.1 hz
-  exact hWeak
+    C.principal_smooth C.zerothResidual_smooth hδ C.background_mem hBase b hb.1
+  exact hWeak hz
 
 include u F h₀ h₁ in
 /-- Every small completed zero has the literal original smooth map,
