@@ -6,12 +6,14 @@ public import JainFirst.Pairwise.NativeTrineRegionalContinuity
 import all JainFirst.Pairwise.NativeTrineRegionalContinuity
 public import JainFirst.Pairwise.NativeTrineRegionalContinuityFamily
 import all JainFirst.Pairwise.NativeTrineRegionalContinuityFamily
+public import JainFirst.Pairwise.NativeTrineRegionalContinuityLocal
+import all JainFirst.Pairwise.NativeTrineRegionalContinuityLocal
 import Lean
 
 /-! Exhaustive actual-origin and exported-API audit for original-regional-zero
-full-square continuity. Every declaration originating in the three implementation
+full-square continuity. Every declaration originating in the four implementation
 modules, including private and generated declarations, must use only the standard
-three recursive axioms. The seventeen required public heads (thirteen theorems and
+three recursive axioms. The eighteen required public heads (fourteen theorems and
 four definitions) have exact owners and kernel kinds checked.
 This audit grants no compiler acceptance until it is actually executed. -/
 
@@ -50,16 +52,18 @@ run_cmd do
       (`JainFirst.Pairwise.TrineAmbient.TrineHeightGluingSplicedSourceData.continuous_regionalZero_nativeStrip_map_on_ray, "theorem"),
       (`JainFirst.Pairwise.TrineAmbient.TrineHeightGluingSplicedSourceData.continuous_regionalZero_recovery_map_on_ray, "theorem"),
       (`JainFirst.Pairwise.TrineAmbient.TrineHeightGluingSplicedSourceData.continuous_regionalZero_recovery_on_ray, "theorem"),
-      (`JainFirst.Pairwise.TrineAmbient.TrineHeightGluingSplicedSourceData.continuous_regionalZero_quotient_on_ray, "theorem")])
+      (`JainFirst.Pairwise.TrineAmbient.TrineHeightGluingSplicedSourceData.continuous_regionalZero_quotient_on_ray, "theorem")]),
+    (`JainFirst.Pairwise.NativeTrineRegionalContinuityLocal, #[
+      (`JainFirst.Pairwise.TrineAmbient.TrineHeightGluingSplicedSourceData.continuous_regionalZero_physicalMap_on_ray_of_local_coordinates, "theorem")])
 ]
 
-  unless expected.size == 3 do
-    throwError "Regional trine continuity audit must check three implementation owners"
-  unless expected.foldl (fun (count : Nat) entry ↦ count + entry.2.size) 0 == 17 do
-    throwError "Regional trine continuity audit must check seventeen required public heads"
+  unless expected.size == 4 do
+    throwError "Regional trine continuity audit must check four implementation owners"
+  unless expected.foldl (fun (count : Nat) entry ↦ count + entry.2.size) 0 == 18 do
+    throwError "Regional trine continuity audit must check eighteen required public heads"
   unless expected.foldl (fun (count : Nat) entry ↦
-      count + (entry.2.filter (fun requirement ↦ requirement.2 == "theorem")).size) 0 == 13 do
-    throwError "Regional trine continuity audit must check thirteen public theorems"
+      count + (entry.2.filter (fun requirement ↦ requirement.2 == "theorem")).size) 0 == 14 do
+    throwError "Regional trine continuity audit must check fourteen public theorems"
   unless expected.foldl (fun (count : Nat) entry ↦
       count + (entry.2.filter (fun requirement ↦ requirement.2 == "definition")).size) 0 == 4 do
     throwError "Regional trine continuity audit must check four public definitions"
