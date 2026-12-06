@@ -14965,7 +14965,7 @@
       "id": "cylindrical-test-curves--diagonal-split-transfer",
       "title": "Transfer end regularity to the diagonal strips of the members",
       "statement": "For the retained height a, the retained end family Q and the retained admissible families F(p, s) on the buffered window over the member baselines A(p, s) of cylindrical-test-curves--aligned-reference-cylinder: there is one cap β > 0, chosen after the families and before the parameters, such that for every weight 0 < δ < β and every parameter p whose end equations are regular at δ — every nonstationary strip of Q(p) at each end index endIndex edge s k of every stage, between the vertex brane and the end brane, regular at δ in a realized chart — every nonstationary equal-end strip of every member F(p, s)(b), for every b, is regular at δ in a realized chart with the literal lower graph brane and the upper brane, for the outgoing profile at every stage and the incoming profile at the proper stages (edge ∉ s).",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "end-blocks--constant-projection",
         "cylindrical-test-curves--perturbation-end-readback",
@@ -14976,23 +14976,10 @@
         "cylindrical-test-curves--end-frame-transport"
       ],
       "files": [
-        "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",
-        "JainFirst/Pairwise/NativeCylindricalAdmissibleEndGeometry.lean",
-        "JainFirst/Pairwise/NativeCylindricalAdmissibleReadback.lean",
-        "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Interfaces.lean",
-        "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Packages.lean",
-        "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Assembly.lean",
-        "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Main.lean",
-        "JainFirst/Unconditional/CylindricalRegularity/Diagonal/MainAudit.lean",
-        "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Fredholm/Generic.lean",
-        "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Fredholm/Seed.lean",
-        "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Fredholm/Audit.lean",
-        "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Correspondence/Fibre.lean",
-        "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Correspondence/EndStrip.lean",
-        "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Correspondence/Main.lean",
-        "JainFirst/Unconditional/CylindricalRegularity/Diagonal/Correspondence/Audit.lean"
+        "JainFirst/Pairwise/NativeCylindricalRetainedDiagonalTransfer.lean",
+        "JainFirst/Pairwise/NativeCylindricalRetainedDiagonalTransferAudit.lean"
       ],
-      "evidence": "Not proved for the members of the end family; the general split and the end transport are proved (update of 5 Dec below). Lean shape: DiagonalTransfer (JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean). Starting points: incoming_constant_projection and outgoing_constant_projection (NativeCylindricalAdmissibleEndGeometry.lean), at_end_neighborhood (NativeCylindricalAdmissibleReadback.lean), the strip homeomorphisms of the end counts and the scalar-strip inverses. A carrier homeomorphism alone does not give derivative surjectivity. Decision and survey: blueprint/evidence/cylindrical-regularity-decision.md. Update, 5 Dec (split proved in general form; members not closed): the two generic parts are the proved actions cylindrical-test-curves--same-fibre-split and cylindrical-test-curves--end-frame-transport. Over the Cayley seed families the implication is proved: diagonalTransfer (JainFirst/Unconditional/CylindricalRegularity/Diagonal/Main.lean:100) proves DiagonalTransfer (JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean:351) with no further hypothesis — one cap β > 0 after the seed families such that, for 0 < δ < β, regularity at δ of the Cayley end equations (EndDataRegular, a hypothesis of the implication, not proved for the Cayley paths) gives realized-chart regularity of every diagonal strip of every seed member, for every b, both profiles — from the seed joint Fredholm window (Fredholm.seedJointFredholm, Diagonal/Fredholm/Seed.lean:215) and the seed correspondence (Correspondence.seedCorrespondence, Diagonal/Correspondence/Main.lean:115). The seed families are not the retained datum of the full proof. For the members of the end family: memberDiagonalTransfer_of_jointFredholm (Diagonal/Main.lean:108) proves MemberDiagonalTransfer (Diagonal/Interfaces.lean:448) from MemberJointFredholm (Interfaces.lean:462) alone, the Fredholm part of the re-typed cylindrical-test-curves--all-strip-fredholm stated for every family over the member baselines memberSharedData; for one choice of families the joint Fredholm window of those families suffices (endsDiagonalTransfer_of_fredholm_correspondence with Correspondence.endsCorrespondence_of_hamiltonian; of the end family only EndFamily.sameHamiltonian is used, not EndMembers, the collar or the visits). The member correspondence is proved (Correspondence.memberCorrespondence, Correspondence/Main.lean:121). Not proved: the joint Fredholm window over (p, b) of the retained families, and that the retained families of cylindrical-test-curves--aligned-reference-cylinder lie on the buffered window over the baselines memberSharedData (or are proved equal to them). The cap of the transfer is the minimum of the joint window and the planar cap of the three crossings (exists_crossing_planarCap, Diagonal/Packages.lean:96). Strict local builds with receipts; enforced three-axiom guards; independent statement referee with its own compiled check: blueprint/evidence/cylindrical-diagonal-split-referee.md (research/agents/cyl_end_data/diagonal/referee/dgref_Check.lean: 37 enforced three-axiom guards, unfolded restatements and an independent re-assembly of the seed and member forms). Decision: blueprint/evidence/cylindrical-retyping-decision.md.",
+      "evidence": "retainedDiagonalTransfer proves the original transfer for the SAME retained end family and cylindrical members. retainedBaseline_eq_memberSharedData and retainedEndFamily_data identify the literal baseline and datum used by the existing diagonal assembly. The raw arbitrary-parameter uniform theorem is applied at the joint parameter (p,b) while retaining its conclusion for EVERY certified product frame; a one-frame certificate is not used as a substitute. Its finite-stage window is combined with the original planar cap and the same-fibre split and Hamiltonian-aware end transport/correspondence. One positive cap precedes the parameters and weight; for every weight below it, the original same-weight end-regularity hypothesis gives realized-chart regularity of all nonstationary equal-end strips of every retained member. Outgoing covers every stage; incoming covers exactly edge absent, including the empty stage. Full original chord paths, lower graph brane, upper brane, Q(p), F(p,s)(b) and delta are retained. Exact-source strict checks, exhaustive actual-origin/public-kind/recursive Std3 audit and independent full-contract source review are recorded in evidence/retained-diagonal-transfer.json and evidence/retained-diagonal-transfer.referee.md.",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -34978,6 +34965,28 @@
           "sourceSha256": "e30167169386a1f87effca8cd2a1570ff7f160172e91f968b339272222354f5a",
           "activeSupport": [],
           "role": "Exhaustive recursive-axiom audit."
+        }
+      ]
+    },
+    "retainedCylindricalDiagonalTransfer": {
+      "current": true,
+      "evidence": "evidence/retained-diagonal-transfer.json",
+      "source": "Exact-source strict implementation/audit bindings, exhaustive actual-origin/public-kind/Std3 audit and independent full-contract source review.",
+      "scope": "The full retained-family diagonal transfer, with one cap before all parameters and weight, every certified product frame, exact baseline/member data and full original chord carriers. The original end-regularity implication hypothesis is retained; no regular parameter is selected by this action.",
+      "records": [
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalRetainedDiagonalTransfer.lean",
+          "sourceSha256": "c8140fd58044e9f5326393b7f30c42fa63f107335aa1b4d5de8b295547ace65f",
+          "activeSupport": [
+            "cylindrical-test-curves--diagonal-split-transfer"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalRetainedDiagonalTransferAudit.lean",
+          "sourceSha256": "f21b3ddd3fd2aa4639b2dea27c28b013e5abfbd316b0b303d61265ad8084fadc",
+          "activeSupport": [
+            "cylindrical-test-curves--diagonal-split-transfer"
+          ]
         }
       ]
     }

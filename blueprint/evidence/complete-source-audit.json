@@ -14,8 +14,8 @@
   "activeNodeCount": 607,
   "activeEdgeCount": 1392,
   "statusCounts": {
-    "proved": 487,
-    "open": 115,
+    "proved": 488,
+    "open": 114,
     "conditional": 5
   },
   "partitionVerdicts": {
@@ -41941,25 +41941,78 @@
       ]
     },
     "cylindrical-test-curves--diagonal-split-transfer": {
-      "nodeSha256": "332bff79b1370da24a991c662bf8266811b48cbad0763d6e22f87e6125df28d1",
+      "nodeSha256": "5533537f8306f05ce9e2633146510fca9899954a36b9d1059c8451f321ee9853",
       "reviewBasis": [
-        "cylindricalRegularityDecision",
-        "cylindricalDiagonalSplit"
+        "evidence/retained-diagonal-transfer.json",
+        "evidence/retained-diagonal-transfer.referee.md"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",
-          "declaration": "DiagonalTransfer",
-          "line": 351,
-          "materialHypotheses": "Definition: for the retained height and families, a cap below which end-data regularity gives realized-chart regularity of the diagonal strips of residually many members.",
-          "role": "statement"
+          "path": "JainFirst/Pairwise/NativeCylindricalRetainedDiagonalTransfer.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalRetainedDiagonal.retained_productFrame_window",
+          "line": 324,
+          "declarationKind": "theorem",
+          "requiredKind": "theorem",
+          "materialHypotheses": "Original retained height, end family, buffered window, actual fixed end data, protection and transversality.",
+          "reading": "Retains the stronger raw uniform theorem for every certified product frame at the joint parameter (p,b), before the parameters, strip and weight.",
+          "scope": "Exact originating exported API; strict source-bound check and independent full-contract source review PASS."
         },
         {
-          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleEndGeometry.lean",
-          "declaration": "outgoing_constant_projection",
-          "line": 120,
-          "materialHypotheses": "A strip of a member for the outgoing profile.",
-          "role": "statement"
+          "path": "JainFirst/Pairwise/NativeCylindricalRetainedDiagonalTransfer.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalRetainedDiagonal.retainedEndFamily",
+          "line": 268,
+          "declarationKind": "definition",
+          "requiredKind": "definition",
+          "materialHypotheses": "The same retained admissible family and the proved literal baseline equality.",
+          "reading": "Transports the same retained family along that equality without selecting another family or datum.",
+          "scope": "Exact originating exported API; strict source-bound check and independent full-contract source review PASS."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalRetainedDiagonalTransfer.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalRetainedDiagonal.retained_endsJointFredholm",
+          "line": 362,
+          "declarationKind": "theorem",
+          "requiredKind": "theorem",
+          "materialHypotheses": "Exactly the original retained family; outgoing at all stages and incoming whenever the edge is absent, including the empty stage.",
+          "reading": "A finite-stage minimum provides the actual joint all-product-frame Fredholm window required by the existing diagonal split assembly.",
+          "scope": "Exact originating exported API; strict source-bound check and independent full-contract source review PASS."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalRetainedDiagonalTransfer.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalRetainedDiagonal.retainedBaseline_eq_memberSharedData",
+          "line": 217,
+          "declarationKind": "theorem",
+          "requiredKind": "theorem",
+          "materialHypotheses": "Original retained height, end family and aligned member construction on the same buffered window; no regularity or selection premise.",
+          "reading": "Identifies the literal aligned member baseline with the exact memberSharedData used by the existing diagonal theorem.",
+          "scope": "Exact originating exported API; strict source-bound check and independent full-contract source review PASS."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalRetainedDiagonalTransfer.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalRetainedDiagonal.retainedDiagonalTransfer",
+          "line": 375,
+          "declarationKind": "theorem",
+          "requiredKind": "theorem",
+          "materialHypotheses": "Same retained families, full original end chords and branes; 0<delta<beta and original end equations regular at that same delta, as in the original implication.",
+          "reading": "Combines the constructed joint window with the original planar cap, same-fibre split and Hamiltonian-aware end transport/correspondence to give realized-chart regularity of every required nonstationary equal-end strip.",
+          "scope": "Exact originating exported API; strict source-bound check and independent full-contract source review PASS."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalRetainedDiagonalTransfer.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalRetainedDiagonal.retainedEndFamily_data",
+          "line": 316,
+          "declarationKind": "theorem",
+          "requiredKind": "theorem",
+          "materialHypotheses": "The original retained parameters p, stage s and member b.",
+          "reading": "The transported family has exactly the original retained member datum, keeping the complete physical equation and operator.",
+          "scope": "Exact originating exported API; strict source-bound check and independent full-contract source review PASS."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalRetainedDiagonalTransferAudit.lean",
+          "declaration": "run_cmd actual-origin/exported-API/kind/recursive Std3 audit",
+          "line": 14,
+          "materialHypotheses": "Exactly the pinned implementation owners; fresh strict source/receipt/stdout and current direct-source/three-part artifact bindings.",
+          "reading": "All 67 actual originating declarations, including every private/generated declaration, and all 6 required public heads of their exact source-declared kinds."
         }
       ]
     },
@@ -45160,7 +45213,11 @@
     "JainFirst/Pairwise/NativeCylindricalRigidFinitenessLiteral.lean": "eff0a10063895b035a9f5ac213c56da3dccda0a9c18a73c79eff945819e8bb51",
     "JainFirst/Pairwise/NativeCylindricalRigidAligned.lean": "99549868a177d233c5a969b8455c0e1b545622496c2916652480ae420fbc2c5f",
     "JainFirst/Pairwise/NativeCylindricalRigidIsolationAudit.lean": "6b10d4aeb5b43ee3ef704f5beb6dc828c31daa076aa43e9451fdb0cb78766a2c",
-    "JainFirst/Pairwise/NativeCylindricalRigidAudit.lean": "e30167169386a1f87effca8cd2a1570ff7f160172e91f968b339272222354f5a"
+    "JainFirst/Pairwise/NativeCylindricalRigidAudit.lean": "e30167169386a1f87effca8cd2a1570ff7f160172e91f968b339272222354f5a",
+    "JainFirst/Pairwise/NativeCylindricalRetainedDiagonalTransfer.lean": "c8140fd58044e9f5326393b7f30c42fa63f107335aa1b4d5de8b295547ace65f",
+    "JainFirst/Pairwise/NativeCylindricalRetainedDiagonalTransferAudit.lean": "f21b3ddd3fd2aa4639b2dea27c28b013e5abfbd316b0b303d61265ad8084fadc",
+    "blueprint/evidence/retained-diagonal-transfer.json": "590e54fe9c91736ef320c541bb91e70520e448d93c3f1bcde165c016b92892b8",
+    "blueprint/evidence/retained-diagonal-transfer.referee.md": "72628ffe85df5ba8f2f9498f14b4498d2de6a7f711523d6a8e45cabb2b5d57c6"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -45490,6 +45547,17 @@
       "afterStatus": "proved",
       "unchangedStructureAndLayout": true,
       "previousRecords": "atomic/history/native-base-stage-regularity-before.json"
+    },
+    "cylindrical-test-curves--diagonal-split-transfer": {
+      "evidence": "evidence/retained-diagonal-transfer.json",
+      "evidenceSHA256": "590e54fe9c91736ef320c541bb91e70520e448d93c3f1bcde165c016b92892b8",
+      "transition": "evidence/retained-diagonal-transfer.blueprint-transition.json",
+      "transitionSHA256": "e57bf633087b0fadfe53e77630567ce112da3bbe7f9b60e32a1de0f91d25975b",
+      "nodeSha256": "5533537f8306f05ce9e2633146510fca9899954a36b9d1059c8451f321ee9853",
+      "beforeStatus": "open",
+      "afterStatus": "proved",
+      "unchangedStructureAndLayout": true,
+      "previousRecords": "atomic/history/retained-diagonal-transfer-before.json"
     }
   },
   "paperNovelSupportingIntegration": {
