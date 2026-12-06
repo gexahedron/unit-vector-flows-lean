@@ -1,0 +1,84 @@
+name: Independent coherent broken-collar artifact review
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: coherent-broken-collar-independent-review-6f8b
+  cancel-in-progress: false
+
+jobs:
+  independent-review:
+    if: github.head_ref == 'codex/coherent-broken-collar-review-20261206-6f8b' && github.event.pull_request.head.repo.full_name == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out the exact reviewed automation head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: automation
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Parse all reviewed Python before preparation
+        run: |
+          python3 - <<'PYTHON'
+          import ast, pathlib
+          root = pathlib.Path('automation/review/coherent-broken-collar-checker')
+          for name in ('check_archive.py', 'prepare_inputs.py'):
+              ast.parse((root / name).read_bytes(), filename=name)
+          print('Reviewed Python sources parsed successfully')
+          PYTHON
+      - name: Prepare exact source checkouts and authenticated builtin foundation
+        run: |
+          python3 -u automation/review/coherent-broken-collar-checker/prepare_inputs.py \
+            --pin automation/review/coherent-broken-collar-checker/pin.json \
+            --work checker-work
+      - name: Independently verify the exact completed proof artifact
+        env:
+          COLLAR_REVIEW_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          python3 -u automation/review/coherent-broken-collar-checker/check_archive.py \
+            --pin automation/review/coherent-broken-collar-checker/pin.json \
+            --project checker-work/project \
+            --packages checker-work/packages \
+            --toolchain checker-work/compiler/lean-4.36.0-linux \
+            --evidence-dir checker-work/evidence \
+            --report-dir checker-work/reports 2>&1 | tee checker-work/checker-console.log
+      - name: Record acceptance identities for separate action review
+        run: |
+          python3 - <<'PYTHON'
+          import hashlib, json, pathlib
+          root = pathlib.Path('checker-work/reports')
+          path = root / 'acceptance-result.json'
+          report = json.loads(path.read_text())
+          assert report['status'] == 'accepted-exact-scoped-artifact'
+          summary = {k: v for k, v in report.items() if k != 'source_replay_validation'}
+          summary['acceptance_result_sha256'] = hashlib.sha256(path.read_bytes()).hexdigest()
+          summary['acceptance_result_bytes'] = path.stat().st_size
+          print('INDEPENDENT_COLLAR_ACCEPTANCE_SUMMARY ' + json.dumps(summary, sort_keys=True))
+          PYTHON
+      - name: Preserve independently accepted reports
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: coherent-broken-collar-independent-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: checker-work/reports/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Preserve review diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: coherent-broken-collar-review-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            checker-work/input-preparation.json
+            checker-work/checker-console.log
+          if-no-files-found: ignore
+          retention-days: 14
