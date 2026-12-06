@@ -85,7 +85,47 @@ The blueprint README defines a Conditional node as an executed, checked deductio
 | Coherent physical jets | All spatial chart jets along every cofinal filter, with branch-specific common thresholds | Produce and attach that same coherent family |
 | Coherent total energy | Exact energy addition after the same family's eventual signed-class identity | Coherent-family construction and actual class-addition input |
 
-The manuscript uses the usual physical smoothness, finite-energy and broken-component conclusions in its gluing discussion. The implementation supplies the corresponding original-object implications without changing the proof's equation, boundary data or coefficient convention. No mathematical discrepancy requiring a manuscript amendment was found for this contribution. Exact energy still requires the separate signed-class argument, as recorded above.
+### Exact manuscript anchors and convention translation
+
+The reviewed manuscript is `paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex`, SHA-256 `9e1d137e40788577cf94349de9b970f2993d8bb96be147d10f05afaa45709453`. Its bytes at the reviewed proof commit `a4adcfec94032b03cd0cd2e8845700db9a2360d8` are identical to the latest reviewed metadata base `b973f8f2a501b7cb88a6c1b61d5e3e28ec6eb7e1`. These are the relevant stable LaTeX labels:
+
+| Manuscript anchor | Correspondence reviewed here |
+| --- | --- |
+| `sec:intersection`, the Hamiltonian-convention display before `eq:pair-square` | The physical equation is `u_s + J(u_t − X_H) = 0`, with the original Lagrangian edges and full asymptotic chords. |
+| `lem:local-clean-circle` | The same first-factor height flow, rotation through angle `−εt`, and the four constant nondegenerate chords for `0 < ε < π`. |
+| `eq:continuation-energy`, specialized to longitudinally independent data | The original energy/area/end-Hamiltonian identity used in exact energy addition. The middle chord contribution cancels when the original signed classes add. |
+| `sec:antipodal-vertex`, proof of `lem:vertex` | The original positive weighted strip charts and the passage from nearby equation zeros to physical finite-energy strips. The new regional-zero implications supply this kind of original-object analytic recovery. |
+| `eq:pair-square` and the finite-boundary discussion following `eq:finite-strip-count` | The eventual destination of coherent gluing. The regional package supplies supporting analytic implications, while the coherent family, collars and full boundary calculation remain separate construction work. |
+
+There is a convention translation, rather than a sign discrepancy. The paper uses `ι_X ω = −dH` and `H_paper = ε(u₁)_x`. The native library uses `ω(X_H,v) = dH(v)`; the latter sign is explicit in `JainFirst/Native/CompactnessEnergy.lean`, immediately before `curvature`, and used in `energyDensity_eq_area_add_exterior_sub_curvature`. Correspondingly, `firstSphereHeightHamiltonian` in `JainFirst/Pairwise/TrineEndpointHessian.lean` is `−ε * sphereCoordinate 0`, so `H_native = −H_paper`.
+
+The equality of the physical vector fields is supported by existing Lean declarations, not just by this sign calculation. `firstSphereHeight_vectorField` in `JainFirst/Pairwise/TrineHeightChords.lean` identifies the actual native field with `(sphereRotationAction (soThreeEquiv ℝ ![−ε,0,0]) p.1, (0,0))`. In the same file, `heightGenerator_apply` gives the ambient first-factor velocity `(0, εz, −εy)`. The explicitly defined `firstAxisRotation` is `(x, y cos(εt) + z sin(εt), z cos(εt) − y sin(εt))`, and the private theorem `piHeightFlow_coordinates` proves that the actual chord flow has these coordinates; the other two factors are fixed. This is precisely the rotation through `−εt` appearing in the proof of `lem:local-clean-circle`. The native `Strip.equation` in `JainFirst/Floer/StripCore.lean` is the same physical equation `u_s + J(u_t − X_H) = 0` with that field.
+
+The native type also names its ends differently: `Strip D input output` has `input` at positive infinity and `output` at negative infinity, as stated and enforced by `Strip.atInput` and `Strip.atOutput` in `StripCore.lean`. Thus the manuscript's `x₊` corresponds to native `input`, and `x₋` to native `output`. The existing theorem `trineNativeClassArea_eq_energy_sub_hamiltonian` in `JainFirst/Pairwise/TrineNativeClassArea.lean` gives
+
+\[
+\operatorname{Area}=E-\bigl(H_{\mathrm{native}}(\mathrm{input})-H_{\mathrm{native}}(\mathrm{output})\bigr).
+\]
+
+After the stated substitution this becomes
+
+\[
+E=\operatorname{Area}-H_{\mathrm{paper}}(x_+)+H_{\mathrm{paper}}(x_-),
+\]
+
+the stationary-in-`s` specialization of `eq:continuation-energy`. Therefore the signs and end labels used by the new energy proof agree with the manuscript under the existing native convention. The review concerns this contribution's local physical equation, endpoint maps and energy identity; it is not a full-paper certification.
+
+The following existing native sources were read at the same proof commit and independently checked unchanged at the metadata base above:
+
+| Existing native source | SHA-256 |
+| --- | --- |
+| `JainFirst/Pairwise/TrineEndpointHessian.lean` | `42bf58675cb25e1569351634a6271063cb640ae7db646a8ca049ddc14c82ff54` |
+| `JainFirst/Pairwise/TrineHeightChords.lean` | `c83bd4a30d75a233d5389ca1965133866472948e739594ede6c0bad1dffe9d4f` |
+| `JainFirst/Floer/StripCore.lean` | `02334ef0142cf7d7355080aa10bc31cb69a382b2f0ba86961f65f84803debc56` |
+| `JainFirst/Pairwise/TrineNativeClassArea.lean` | `9f8aa07d756afa844e296d83179c09b9d34fd011ecd1909c7852cdda414dce6e` |
+| `JainFirst/Native/CompactnessEnergy.lean` | `cc2006327dd08d99706554ab414c07fc12e9eae16ecf2883fa70a822630209dc` |
+
+The new Newton and regional-zero records are analytic support for the paper's gluing applications; the manuscript does not state these implementation interfaces as separate theorems. No mathematical discrepancy requiring a manuscript amendment was found for this contribution. Exact energy still requires the separate signed-class argument, as recorded above.
 
 An earlier scouting candidate was rejected as duplicate: the proper-stage isolated-orbit-to-index-one theorem already exists in `NativeSelectedStageIsolatedIndex.lean`. This package does not claim or reimplement that action, and it does not interfere with Quadradot's base-stage bridge.
 
