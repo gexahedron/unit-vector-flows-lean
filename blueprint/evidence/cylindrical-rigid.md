@@ -1,18 +1,15 @@
 # The complete original cylindrical rigid quotient
 
+> **Publication recovery notice.** The mathematical argument and review below are preserved from the pre-outage verification. Its machine-evidence paragraphs refer to the original certificate with SHA-256 `9bde2a5d176f5f6bdca40160efe799814bdb836d602a7dcced780be30a6d1349`, whose bytes and full compiled-artifact manifest were lost. The [current recovery certificate](cylindrical-rigid.json) is a new record: it binds preserved historical strict receipts and fresh source/configuration/pin checks, and claims no new proof compilation or recovery of the missing compiled outputs. Read the [recovery boundary](cylindrical-rigid-recovery.md) and [independent recovery review](cylindrical-rigid/recovery/referee.md). The [unmodified original report](cylindrical-rigid/recovery/historical-report.md) remains preserved byte-for-byte.
+
 **Lane:** `e351f`, 6 December 2026. **Action:**
 `cross-block-equation--rigid-finiteness`.
 
-**Verification is pending.** All eleven new roots have passed fresh strict
-checks. The comprehensive nine-origin audit checks 191 declarations,
-including 137 private/generated declarations, and all 28 required public
-heads (27 theorems and one definition); its recursive axioms are exactly
-`propext`, `Classical.choice` and `Quot.sound`. Three of the four auxiliary
-strict gates have passed. The existing `NodeSummaryAudit`, its remaining
-inherited dependencies, final-main reconciliation and the full current-closure
-certificate are still pending.
-The blueprint action remains Open. This report grants no complete-package
-verification or status credit before the exact-source gate passes.
+**Verification is complete for the exact eleven new sources.** Fresh strict
+checks and the comprehensive actual-origin audit passed. The
+[verification certificate](cylindrical-rigid.json) records the source, compiler,
+import, configuration, log and output bindings and distinguishes inherited
+reuse from fresh compilation.
 
 This contribution formalizes the index-one compactness and finiteness deduction
 for the **entire original full-index-one translation quotient**, then applies it to the
@@ -22,12 +19,11 @@ chord paths, physical-section selection and original positive weight are
 retained. In particular, the incoming application includes both crossing
 fibres and every off-diagonal strip between distinct chords.
 
-After successful verification, the selected-data application is to receive
-**Conditional** status, with exactly two
+The selected-data application is **Conditional**, with exactly two
 unfinished incoming actions: the relative chain energy--index identity
 and all-strip regularity for that same selection. It does not assert an
 unconditional Jain theorem. The strict compilation and recursive axiom
-certificate will be added after all eleven exact-source checks pass. The independent
+checks are recorded in [the verification certificate](cylindrical-rigid.json). The independent
 mathematical and original-consumer review is in
 [the referee report](cylindrical-rigid-referee.md).
 
@@ -177,4 +173,8 @@ quotient work, aligned-member sources, continuation, disc smoothing,
 ordinary conservation and coherent-collar work are preserved. The
 blueprint update changes only this action's evidence and Conditional
 status, retains its mathematical statement and prerequisite arrows, and
-reuses the frozen graph positions. No manuscript file is changed.
+reuses the frozen graph positions. The two existing current source-library
+entries for `BubbleCostSphere.lean` are bound to its certified replacement
+hash; each retains the previous hash and a separate link to the current
+verification, with its original action scope and historical evidence
+preserved. No manuscript file is changed.
