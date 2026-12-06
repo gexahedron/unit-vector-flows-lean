@@ -171,7 +171,8 @@ def finite_number(value):
 
 def checked_receipt_budget(name, q, node, is_strict):
     """Independently verify the embedded failed invocation before admitting 10000."""
-    baseline = memory_mib(name)
+    # is_strict comes from the independently hash-verified exact eleven targets.
+    baseline = 10000 if is_strict else memory_mib(name)
     if 'memoryRetry' not in q:
         return baseline, None
     require(not is_strict and node['root'] == REPO and baseline in (4096, 6144)

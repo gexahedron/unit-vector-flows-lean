@@ -55,11 +55,16 @@ jobs:
             /workspace/scratch/33b22a72589c/build/logs
             /workspace/scratch/33b22a72589c/build/ci-cache-pin.json
           key: base-conservation-v1-linux-x64-1cabafaff1e8a0c9833e419511dd08a774218a27-db7f559d05795e7a-run-${{ github.run_id }}-attempt-${{ github.run_attempt }}
-          # Prefer the newest same-epoch run generation; legacy key is fallback only.
+          # Restore the observed fifth-run checkpoint within this exact epoch.
           # The full source-DAG marker is revalidated before any receipt reuse.
           restore-keys: |
-            base-conservation-v1-linux-x64-1cabafaff1e8a0c9833e419511dd08a774218a27-db7f559d05795e7a-run-
-            base-conservation-v1-linux-x64-1cabafaff1e8a0c9833e419511dd08a774218a27-db7f559d05795e7a
+            base-conservation-v1-linux-x64-1cabafaff1e8a0c9833e419511dd08a774218a27-db7f559d05795e7a-run-47634734963-attempt-1
+
+      - name: Require the explicit fifth-run checkpoint
+        env:
+          CONSERVATION_RESTORED_CACHE_KEY: ${{ steps.project-cache.outputs.cache-matched-key }}
+        run: |
+          test "$CONSERVATION_RESTORED_CACHE_KEY" = 'base-conservation-v1-linux-x64-1cabafaff1e8a0c9833e419511dd08a774218a27-db7f559d05795e7a-run-47634734963-attempt-1'
 
       - name: Run the sole bounded CI queue and all eleven fresh strict checks
         id: validation

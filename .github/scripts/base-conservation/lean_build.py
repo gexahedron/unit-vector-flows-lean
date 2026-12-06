@@ -49,15 +49,17 @@ MAX_RETRY_LOG_BYTES=4096
 
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 COMPILER_SHA=sha(LEAN)
-# Observed expensive inherited compilations run without a second private worker.
+# The exact owned strict targets share an isolated 10000 MiB initial budget.
+# Existing inherited isolation and per-module caps remain unchanged.
 # Each receipt records the memory cap used by its exact compiler command.
-ISOLATED_MODULES={'JainFirst.DiscRotatingFredholm',
+ISOLATED_MODULES=OWNED_STRICT_MODULES | {'JainFirst.DiscRotatingFredholm',
                   'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripTrace'}
 
 def module_memory_mib(module):
+    if module in OWNED_STRICT_MODULES:return 10000
     if module in {'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',

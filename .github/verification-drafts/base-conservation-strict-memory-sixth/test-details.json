@@ -1,0 +1,654 @@
+[
+  {
+    "events": [],
+    "exit_code": 0,
+    "log": "Linked 0 immutable pinned external cache artifacts\nBuild 0 modules; reuse 1 cached modules; jobs 2\nTarget priority: JainFirst.SyntheticA\n",
+    "memory_retries": {},
+    "synthetic_only": true
+  },
+  {
+    "dual_policy_rejection_cases": [
+      "tampered first receipt bytes",
+      "tampered first log hash",
+      "non-memory diagnostic with recomputed hashes",
+      "memory log tail with an additional diagnostic",
+      "successful first invocation",
+      "boolean first exit status",
+      "nested retry",
+      "first strictness changed",
+      "first producer changed",
+      "first package options changed",
+      "environment changed",
+      "first source drift",
+      "changed recursive source certificate",
+      "missing recursive certificate",
+      "nonzero admission workers",
+      "insufficient admission memory",
+      "admission after retry start",
+      "second retry number",
+      "unreviewed retry budget",
+      "noninteger retry budget",
+      "noninteger baseline budget",
+      "unreviewed command memory",
+      "history path escape"
+    ],
+    "synthetic_only": true
+  },
+  {
+    "events": [
+      [
+        "submit",
+        "JainFirst.SyntheticA",
+        "baseline"
+      ],
+      [
+        "submit",
+        "JainFirst.SyntheticB",
+        "baseline"
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticA",
+        4096
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticB",
+        4096
+      ],
+      [
+        "submit",
+        "JainFirst.SyntheticA",
+        "retry"
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticA",
+        10000
+      ],
+      [
+        "submit",
+        "JainFirst.SyntheticC",
+        "baseline"
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticC",
+        4096
+      ]
+    ],
+    "exit_code": 0,
+    "log": "Linked 0 immutable pinned external cache artifacts\nBuild 3 modules; reuse 0 cached modules; jobs 2\nTarget priority: JainFirst.SyntheticA, JainFirst.SyntheticB, JainFirst.SyntheticC\nFAILED JainFirst.SyntheticA\nlibc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)\n\nMEMORY_RETRY_REQUEST {\"baseline_memory_mib\": 4096, \"failed_log_sha256\": \"48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a\", \"failed_receipt_sha256\": \"b3f944bc6585f0891630c9e5f2f758ecbe0526a9326353dfcfd7fe2c6ff10c90\", \"history\": {\"log\": {\"path\": \"/tmp/tmph4ttr5ij/build/receipts/history/JainFirst.SyntheticA.b3f944bc6585f0891630c9e5f2f758ecbe0526a9326353dfcfd7fe2c6ff10c90.log\", \"sha256\": \"48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a\"}, \"receipt\": {\"path\": \"/tmp/tmph4ttr5ij/build/receipts/history/JainFirst.SyntheticA.b3f944bc6585f0891630c9e5f2f758ecbe0526a9326353dfcfd7fe2c6ff10c90.json\", \"sha256\": \"b3f944bc6585f0891630c9e5f2f758ecbe0526a9326353dfcfd7fe2c6ff10c90\"}}, \"module\": \"JainFirst.SyntheticA\", \"requested_unix_time\": 1796555731.4511383, \"retry_memory_mib\": 10000, \"status\": \"requested\"}\n[1/3] JainFirst.SyntheticB\nMEMORY_RETRY_START {\"admission\": {\"available_memory_mib\": 14000, \"other_workers\": 0, \"unix_time\": 1796555731.4531949}, \"memory_mib\": 10000, \"module\": \"JainFirst.SyntheticA\"}\n[2/3] JainFirst.SyntheticA\nMEMORY_RETRY_RESULT {\"module\": \"JainFirst.SyntheticA\", \"status\": \"succeeded\"}\n[3/3] JainFirst.SyntheticC\n",
+    "memory_retries": {
+      "JainFirst.SyntheticA": {
+        "admission": {
+          "available_memory_mib": 14000,
+          "other_workers": 0,
+          "unix_time": 1796555731.4531949
+        },
+        "baseline_memory_mib": 4096,
+        "failed_log_sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a",
+        "failed_receipt_sha256": "b3f944bc6585f0891630c9e5f2f758ecbe0526a9326353dfcfd7fe2c6ff10c90",
+        "history": {
+          "log": {
+            "path": "/tmp/tmph4ttr5ij/build/receipts/history/JainFirst.SyntheticA.b3f944bc6585f0891630c9e5f2f758ecbe0526a9326353dfcfd7fe2c6ff10c90.log",
+            "sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a"
+          },
+          "receipt": {
+            "path": "/tmp/tmph4ttr5ij/build/receipts/history/JainFirst.SyntheticA.b3f944bc6585f0891630c9e5f2f758ecbe0526a9326353dfcfd7fe2c6ff10c90.json",
+            "sha256": "b3f944bc6585f0891630c9e5f2f758ecbe0526a9326353dfcfd7fe2c6ff10c90"
+          }
+        },
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "receipt_sha256": "c0075df907780a0a049584b6a2aae1363b31b993ad2596ea6088c5173627062e",
+        "requested_unix_time": 1796555731.4511383,
+        "retry_memory_mib": 10000,
+        "status": "succeeded"
+      }
+    },
+    "synthetic_only": true
+  },
+  {
+    "events": [
+      [
+        "submit",
+        "JainFirst.SyntheticA",
+        "baseline"
+      ],
+      [
+        "submit",
+        "JainFirst.SyntheticB",
+        "baseline"
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticA",
+        4096
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticB",
+        4096
+      ],
+      [
+        "submit",
+        "JainFirst.SyntheticA",
+        "retry"
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticA",
+        10000
+      ]
+    ],
+    "exit_code": 1,
+    "log": "Linked 0 immutable pinned external cache artifacts\nBuild 3 modules; reuse 0 cached modules; jobs 2\nTarget priority: JainFirst.SyntheticA, JainFirst.SyntheticB, JainFirst.SyntheticC\nFAILED JainFirst.SyntheticA\nlibc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)\n\nMEMORY_RETRY_REQUEST {\"baseline_memory_mib\": 4096, \"failed_log_sha256\": \"48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a\", \"failed_receipt_sha256\": \"0fa755782a1987a99b0f0592a4119b1739f26f41493cb0ee79fbf11532ee3f66\", \"history\": {\"log\": {\"path\": \"/tmp/tmpwewy6q8b/build/receipts/history/JainFirst.SyntheticA.0fa755782a1987a99b0f0592a4119b1739f26f41493cb0ee79fbf11532ee3f66.log\", \"sha256\": \"48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a\"}, \"receipt\": {\"path\": \"/tmp/tmpwewy6q8b/build/receipts/history/JainFirst.SyntheticA.0fa755782a1987a99b0f0592a4119b1739f26f41493cb0ee79fbf11532ee3f66.json\", \"sha256\": \"0fa755782a1987a99b0f0592a4119b1739f26f41493cb0ee79fbf11532ee3f66\"}}, \"module\": \"JainFirst.SyntheticA\", \"requested_unix_time\": 1796555731.473956, \"retry_memory_mib\": 10000, \"status\": \"requested\"}\n[1/3] JainFirst.SyntheticB\nMEMORY_RETRY_START {\"admission\": {\"available_memory_mib\": 14000, \"other_workers\": 0, \"unix_time\": 1796555731.4754534}, \"memory_mib\": 10000, \"module\": \"JainFirst.SyntheticA\"}\nFAILED JainFirst.SyntheticA\nlibc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)\n\nMEMORY_RETRY_RESULT {\"module\": \"JainFirst.SyntheticA\", \"status\": \"failed\"}\n",
+    "memory_retries": {
+      "JainFirst.SyntheticA": {
+        "admission": {
+          "available_memory_mib": 14000,
+          "other_workers": 0,
+          "unix_time": 1796555731.4754534
+        },
+        "baseline_memory_mib": 4096,
+        "error": "libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)\n",
+        "failed_log_sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a",
+        "failed_receipt_sha256": "0fa755782a1987a99b0f0592a4119b1739f26f41493cb0ee79fbf11532ee3f66",
+        "history": {
+          "log": {
+            "path": "/tmp/tmpwewy6q8b/build/receipts/history/JainFirst.SyntheticA.0fa755782a1987a99b0f0592a4119b1739f26f41493cb0ee79fbf11532ee3f66.log",
+            "sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a"
+          },
+          "receipt": {
+            "path": "/tmp/tmpwewy6q8b/build/receipts/history/JainFirst.SyntheticA.0fa755782a1987a99b0f0592a4119b1739f26f41493cb0ee79fbf11532ee3f66.json",
+            "sha256": "0fa755782a1987a99b0f0592a4119b1739f26f41493cb0ee79fbf11532ee3f66"
+          }
+        },
+        "requested_unix_time": 1796555731.473956,
+        "retry_memory_mib": 10000,
+        "status": "failed"
+      }
+    },
+    "synthetic_only": true
+  },
+  {
+    "events": [
+      [
+        "submit",
+        "JainFirst.SyntheticA",
+        "baseline"
+      ],
+      [
+        "submit",
+        "JainFirst.SyntheticB",
+        "baseline"
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticA",
+        4096
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticB",
+        4096
+      ]
+    ],
+    "exit_code": 1,
+    "log": "Linked 0 immutable pinned external cache artifacts\nBuild 3 modules; reuse 0 cached modules; jobs 2\nTarget priority: JainFirst.SyntheticA, JainFirst.SyntheticB, JainFirst.SyntheticC\nFAILED JainFirst.SyntheticA\nlibc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)\n\nMEMORY_RETRY_REQUEST {\"baseline_memory_mib\": 4096, \"failed_log_sha256\": \"48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a\", \"failed_receipt_sha256\": \"effdde994c963d88bbe0f434db03d16975d806b500137aaf704b72f8986e4c47\", \"history\": {\"log\": {\"path\": \"/tmp/tmpy2cuyuv7/build/receipts/history/JainFirst.SyntheticA.effdde994c963d88bbe0f434db03d16975d806b500137aaf704b72f8986e4c47.log\", \"sha256\": \"48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a\"}, \"receipt\": {\"path\": \"/tmp/tmpy2cuyuv7/build/receipts/history/JainFirst.SyntheticA.effdde994c963d88bbe0f434db03d16975d806b500137aaf704b72f8986e4c47.json\", \"sha256\": \"effdde994c963d88bbe0f434db03d16975d806b500137aaf704b72f8986e4c47\"}}, \"module\": \"JainFirst.SyntheticA\", \"requested_unix_time\": 1796555731.4972966, \"retry_memory_mib\": 10000, \"status\": \"requested\"}\n[1/3] JainFirst.SyntheticB\nMEMORY_RETRY_FATAL JainFirst.SyntheticA: Inputs/compiler/environment changed while draining workers\nBlocked: ['JainFirst.SyntheticA', 'JainFirst.SyntheticC']\n",
+    "memory_retries": {
+      "JainFirst.SyntheticA": {
+        "baseline_memory_mib": 4096,
+        "error": "Inputs/compiler/environment changed while draining workers",
+        "failed_log_sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a",
+        "failed_receipt_sha256": "effdde994c963d88bbe0f434db03d16975d806b500137aaf704b72f8986e4c47",
+        "history": {
+          "log": {
+            "path": "/tmp/tmpy2cuyuv7/build/receipts/history/JainFirst.SyntheticA.effdde994c963d88bbe0f434db03d16975d806b500137aaf704b72f8986e4c47.log",
+            "sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a"
+          },
+          "receipt": {
+            "path": "/tmp/tmpy2cuyuv7/build/receipts/history/JainFirst.SyntheticA.effdde994c963d88bbe0f434db03d16975d806b500137aaf704b72f8986e4c47.json",
+            "sha256": "effdde994c963d88bbe0f434db03d16975d806b500137aaf704b72f8986e4c47"
+          }
+        },
+        "requested_unix_time": 1796555731.4972966,
+        "retry_memory_mib": 10000,
+        "status": "admission-failed"
+      }
+    },
+    "synthetic_only": true
+  },
+  {
+    "events": [
+      [
+        "submit",
+        "JainFirst.SyntheticA",
+        "baseline"
+      ],
+      [
+        "submit",
+        "JainFirst.SyntheticB",
+        "baseline"
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticA",
+        4096
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticB",
+        4096
+      ]
+    ],
+    "exit_code": 1,
+    "log": "Linked 0 immutable pinned external cache artifacts\nBuild 3 modules; reuse 0 cached modules; jobs 2\nTarget priority: JainFirst.SyntheticA, JainFirst.SyntheticB, JainFirst.SyntheticC\nFAILED JainFirst.SyntheticA\nlibc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)\n\nMEMORY_RETRY_REQUEST {\"baseline_memory_mib\": 4096, \"failed_log_sha256\": \"48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a\", \"failed_receipt_sha256\": \"37a71b44dec3f4b63f06a3811bb2d74813b4bd5de3d1a2d6c37f0f133668d3ed\", \"history\": {\"log\": {\"path\": \"/tmp/tmpk4aaq_rg/build/receipts/history/JainFirst.SyntheticA.37a71b44dec3f4b63f06a3811bb2d74813b4bd5de3d1a2d6c37f0f133668d3ed.log\", \"sha256\": \"48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a\"}, \"receipt\": {\"path\": \"/tmp/tmpk4aaq_rg/build/receipts/history/JainFirst.SyntheticA.37a71b44dec3f4b63f06a3811bb2d74813b4bd5de3d1a2d6c37f0f133668d3ed.json\", \"sha256\": \"37a71b44dec3f4b63f06a3811bb2d74813b4bd5de3d1a2d6c37f0f133668d3ed\"}}, \"module\": \"JainFirst.SyntheticA\", \"requested_unix_time\": 1796555731.534616, \"retry_memory_mib\": 10000, \"status\": \"requested\"}\n[1/3] JainFirst.SyntheticB\nMEMORY_RETRY_FATAL JainFirst.SyntheticA: Isolated retry needs at least 12048 MiB available\nBlocked: ['JainFirst.SyntheticA', 'JainFirst.SyntheticC']\n",
+    "memory_retries": {
+      "JainFirst.SyntheticA": {
+        "baseline_memory_mib": 4096,
+        "error": "Isolated retry needs at least 12048 MiB available",
+        "failed_log_sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a",
+        "failed_receipt_sha256": "37a71b44dec3f4b63f06a3811bb2d74813b4bd5de3d1a2d6c37f0f133668d3ed",
+        "history": {
+          "log": {
+            "path": "/tmp/tmpk4aaq_rg/build/receipts/history/JainFirst.SyntheticA.37a71b44dec3f4b63f06a3811bb2d74813b4bd5de3d1a2d6c37f0f133668d3ed.log",
+            "sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a"
+          },
+          "receipt": {
+            "path": "/tmp/tmpk4aaq_rg/build/receipts/history/JainFirst.SyntheticA.37a71b44dec3f4b63f06a3811bb2d74813b4bd5de3d1a2d6c37f0f133668d3ed.json",
+            "sha256": "37a71b44dec3f4b63f06a3811bb2d74813b4bd5de3d1a2d6c37f0f133668d3ed"
+          }
+        },
+        "requested_unix_time": 1796555731.534616,
+        "retry_memory_mib": 10000,
+        "status": "admission-failed"
+      }
+    },
+    "synthetic_only": true
+  },
+  {
+    "events": [
+      [
+        "submit",
+        "JainFirst.SyntheticA",
+        "baseline"
+      ],
+      [
+        "submit",
+        "JainFirst.SyntheticB",
+        "baseline"
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticA",
+        4096
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticB",
+        4096
+      ]
+    ],
+    "exit_code": 1,
+    "log": "Linked 0 immutable pinned external cache artifacts\nBuild 3 modules; reuse 0 cached modules; jobs 2\nTarget priority: JainFirst.SyntheticA, JainFirst.SyntheticB, JainFirst.SyntheticC\nFAILED JainFirst.SyntheticA\nlibc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)\n\nMEMORY_RETRY_REQUEST {\"baseline_memory_mib\": 4096, \"failed_log_sha256\": \"48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a\", \"failed_receipt_sha256\": \"1ee8516c6313d85389511d165ee355a9979ad1eee81f537a97b26e7ec79d6111\", \"history\": {\"log\": {\"path\": \"/tmp/tmpsl79zy3y/build/receipts/history/JainFirst.SyntheticA.1ee8516c6313d85389511d165ee355a9979ad1eee81f537a97b26e7ec79d6111.log\", \"sha256\": \"48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a\"}, \"receipt\": {\"path\": \"/tmp/tmpsl79zy3y/build/receipts/history/JainFirst.SyntheticA.1ee8516c6313d85389511d165ee355a9979ad1eee81f537a97b26e7ec79d6111.json\", \"sha256\": \"1ee8516c6313d85389511d165ee355a9979ad1eee81f537a97b26e7ec79d6111\"}}, \"module\": \"JainFirst.SyntheticA\", \"requested_unix_time\": 1796555731.5555892, \"retry_memory_mib\": 10000, \"status\": \"requested\"}\nFAILED JainFirst.SyntheticB\nsynthetic elaboration failure\n\nNO_MEMORY_RETRY JainFirst.SyntheticB: Not the exact observed memory diagnostic\n",
+    "memory_retries": {
+      "JainFirst.SyntheticA": {
+        "baseline_memory_mib": 4096,
+        "failed_log_sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a",
+        "failed_receipt_sha256": "1ee8516c6313d85389511d165ee355a9979ad1eee81f537a97b26e7ec79d6111",
+        "history": {
+          "log": {
+            "path": "/tmp/tmpsl79zy3y/build/receipts/history/JainFirst.SyntheticA.1ee8516c6313d85389511d165ee355a9979ad1eee81f537a97b26e7ec79d6111.log",
+            "sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a"
+          },
+          "receipt": {
+            "path": "/tmp/tmpsl79zy3y/build/receipts/history/JainFirst.SyntheticA.1ee8516c6313d85389511d165ee355a9979ad1eee81f537a97b26e7ec79d6111.json",
+            "sha256": "1ee8516c6313d85389511d165ee355a9979ad1eee81f537a97b26e7ec79d6111"
+          }
+        },
+        "requested_unix_time": 1796555731.5555892,
+        "retry_memory_mib": 10000,
+        "status": "cancelled-after-fatal-failure"
+      }
+    },
+    "synthetic_only": true
+  },
+  {
+    "events": [
+      [
+        "submit",
+        "JainFirst.SyntheticA",
+        "baseline"
+      ],
+      [
+        "submit",
+        "JainFirst.SyntheticB",
+        "baseline"
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticA",
+        4096
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticB",
+        4096
+      ],
+      [
+        "submit",
+        "JainFirst.SyntheticA",
+        "retry"
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticA",
+        10000
+      ],
+      [
+        "submit",
+        "JainFirst.SyntheticC",
+        "baseline"
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticC",
+        4096
+      ]
+    ],
+    "exit_code": 0,
+    "log": "Linked 0 immutable pinned external cache artifacts\nBuild 3 modules; reuse 0 cached modules; jobs 2\nTarget priority: JainFirst.SyntheticA, JainFirst.SyntheticB, JainFirst.SyntheticC\nFAILED JainFirst.SyntheticA\nlibc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)\n\nMEMORY_RETRY_REQUEST {\"baseline_memory_mib\": 4096, \"failed_log_sha256\": \"48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a\", \"failed_receipt_sha256\": \"93e887a29e663f2e651865caf25a3765d47d121de23bffec42a746e32479196a\", \"history\": {\"log\": {\"path\": \"/tmp/tmpf5_p1r72/build/receipts/history/JainFirst.SyntheticA.93e887a29e663f2e651865caf25a3765d47d121de23bffec42a746e32479196a.log\", \"sha256\": \"48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a\"}, \"receipt\": {\"path\": \"/tmp/tmpf5_p1r72/build/receipts/history/JainFirst.SyntheticA.93e887a29e663f2e651865caf25a3765d47d121de23bffec42a746e32479196a.json\", \"sha256\": \"93e887a29e663f2e651865caf25a3765d47d121de23bffec42a746e32479196a\"}}, \"module\": \"JainFirst.SyntheticA\", \"requested_unix_time\": 1796555731.5807958, \"retry_memory_mib\": 10000, \"status\": \"requested\"}\n[1/3] JainFirst.SyntheticB\nMEMORY_RETRY_START {\"admission\": {\"available_memory_mib\": 14000, \"other_workers\": 0, \"unix_time\": 1796555731.583552}, \"memory_mib\": 10000, \"module\": \"JainFirst.SyntheticA\"}\n[2/3] JainFirst.SyntheticA\nMEMORY_RETRY_RESULT {\"module\": \"JainFirst.SyntheticA\", \"status\": \"succeeded\"}\n[3/3] JainFirst.SyntheticC\n",
+    "memory_retries": {
+      "JainFirst.SyntheticA": {
+        "admission": {
+          "available_memory_mib": 14000,
+          "other_workers": 0,
+          "unix_time": 1796555731.583552
+        },
+        "baseline_memory_mib": 4096,
+        "failed_log_sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a",
+        "failed_receipt_sha256": "93e887a29e663f2e651865caf25a3765d47d121de23bffec42a746e32479196a",
+        "history": {
+          "log": {
+            "path": "/tmp/tmpf5_p1r72/build/receipts/history/JainFirst.SyntheticA.93e887a29e663f2e651865caf25a3765d47d121de23bffec42a746e32479196a.log",
+            "sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a"
+          },
+          "receipt": {
+            "path": "/tmp/tmpf5_p1r72/build/receipts/history/JainFirst.SyntheticA.93e887a29e663f2e651865caf25a3765d47d121de23bffec42a746e32479196a.json",
+            "sha256": "93e887a29e663f2e651865caf25a3765d47d121de23bffec42a746e32479196a"
+          }
+        },
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "receipt_sha256": "2b49fa96b985c6e9ab1ee2de7887a21da6e79d6ef52ddaeeb94cc321a983b237",
+        "requested_unix_time": 1796555731.5807958,
+        "retry_memory_mib": 10000,
+        "status": "succeeded"
+      }
+    },
+    "synthetic_only": true
+  },
+  {
+    "events": [
+      [
+        "submit",
+        "JainFirst.SyntheticA",
+        "baseline"
+      ],
+      [
+        "submit",
+        "JainFirst.SyntheticB",
+        "baseline"
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticA",
+        4096
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticB",
+        4096
+      ],
+      [
+        "submit",
+        "JainFirst.SyntheticA",
+        "retry"
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticA",
+        10000
+      ]
+    ],
+    "exit_code": 1,
+    "log": "Linked 0 immutable pinned external cache artifacts\nBuild 3 modules; reuse 0 cached modules; jobs 2\nTarget priority: JainFirst.SyntheticA, JainFirst.SyntheticB, JainFirst.SyntheticC\nFAILED JainFirst.SyntheticA\nlibc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)\n\nMEMORY_RETRY_REQUEST {\"baseline_memory_mib\": 4096, \"failed_log_sha256\": \"48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a\", \"failed_receipt_sha256\": \"ed56cae2127c5f926ed939ea05a254938f9a3e2d09160a434d4a93269973f0f3\", \"history\": {\"log\": {\"path\": \"/tmp/tmpeyvxeo33/build/receipts/history/JainFirst.SyntheticA.ed56cae2127c5f926ed939ea05a254938f9a3e2d09160a434d4a93269973f0f3.log\", \"sha256\": \"48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a\"}, \"receipt\": {\"path\": \"/tmp/tmpeyvxeo33/build/receipts/history/JainFirst.SyntheticA.ed56cae2127c5f926ed939ea05a254938f9a3e2d09160a434d4a93269973f0f3.json\", \"sha256\": \"ed56cae2127c5f926ed939ea05a254938f9a3e2d09160a434d4a93269973f0f3\"}}, \"module\": \"JainFirst.SyntheticA\", \"requested_unix_time\": 1796555731.6048899, \"retry_memory_mib\": 10000, \"status\": \"requested\"}\n[1/3] JainFirst.SyntheticB\nMEMORY_RETRY_START {\"admission\": {\"available_memory_mib\": 14000, \"other_workers\": 0, \"unix_time\": 1796555731.6070125}, \"memory_mib\": 10000, \"module\": \"JainFirst.SyntheticA\"}\nFAILED JainFirst.SyntheticA\nlibc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)\n\nMEMORY_RETRY_RESULT {\"module\": \"JainFirst.SyntheticA\", \"status\": \"failed\"}\n",
+    "memory_retries": {
+      "JainFirst.SyntheticA": {
+        "admission": {
+          "available_memory_mib": 14000,
+          "other_workers": 0,
+          "unix_time": 1796555731.6070125
+        },
+        "baseline_memory_mib": 4096,
+        "error": "libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)\n",
+        "failed_log_sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a",
+        "failed_receipt_sha256": "ed56cae2127c5f926ed939ea05a254938f9a3e2d09160a434d4a93269973f0f3",
+        "history": {
+          "log": {
+            "path": "/tmp/tmpeyvxeo33/build/receipts/history/JainFirst.SyntheticA.ed56cae2127c5f926ed939ea05a254938f9a3e2d09160a434d4a93269973f0f3.log",
+            "sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a"
+          },
+          "receipt": {
+            "path": "/tmp/tmpeyvxeo33/build/receipts/history/JainFirst.SyntheticA.ed56cae2127c5f926ed939ea05a254938f9a3e2d09160a434d4a93269973f0f3.json",
+            "sha256": "ed56cae2127c5f926ed939ea05a254938f9a3e2d09160a434d4a93269973f0f3"
+          }
+        },
+        "requested_unix_time": 1796555731.6048899,
+        "retry_memory_mib": 10000,
+        "status": "failed"
+      }
+    },
+    "synthetic_only": true
+  },
+  {
+    "events": [
+      [
+        "submit",
+        "JainFirst.SyntheticA",
+        "baseline"
+      ],
+      [
+        "submit",
+        "JainFirst.SyntheticB",
+        "baseline"
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticA",
+        4096
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticB",
+        4096
+      ],
+      [
+        "submit",
+        "JainFirst.SyntheticA",
+        "retry"
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticA",
+        10000
+      ],
+      [
+        "submit",
+        "JainFirst.SyntheticB",
+        "retry"
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticB",
+        10000
+      ],
+      [
+        "submit",
+        "JainFirst.SyntheticC",
+        "baseline"
+      ],
+      [
+        "compile",
+        "JainFirst.SyntheticC",
+        4096
+      ]
+    ],
+    "exit_code": 0,
+    "log": "Linked 0 immutable pinned external cache artifacts\nBuild 3 modules; reuse 0 cached modules; jobs 2\nTarget priority: JainFirst.SyntheticA, JainFirst.SyntheticB, JainFirst.SyntheticC\nFAILED JainFirst.SyntheticA\nlibc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)\n\nMEMORY_RETRY_REQUEST {\"baseline_memory_mib\": 4096, \"failed_log_sha256\": \"48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a\", \"failed_receipt_sha256\": \"32e596bf9e08512348887d341c5ffed6b82f7101886c7ef287be8b0e5f9b3755\", \"history\": {\"log\": {\"path\": \"/tmp/tmpah8ufo73/build/receipts/history/JainFirst.SyntheticA.32e596bf9e08512348887d341c5ffed6b82f7101886c7ef287be8b0e5f9b3755.log\", \"sha256\": \"48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a\"}, \"receipt\": {\"path\": \"/tmp/tmpah8ufo73/build/receipts/history/JainFirst.SyntheticA.32e596bf9e08512348887d341c5ffed6b82f7101886c7ef287be8b0e5f9b3755.json\", \"sha256\": \"32e596bf9e08512348887d341c5ffed6b82f7101886c7ef287be8b0e5f9b3755\"}}, \"module\": \"JainFirst.SyntheticA\", \"requested_unix_time\": 1796555731.6281471, \"retry_memory_mib\": 10000, \"status\": \"requested\"}\nFAILED JainFirst.SyntheticB\nlibc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)\n\nMEMORY_RETRY_REQUEST {\"baseline_memory_mib\": 4096, \"failed_log_sha256\": \"48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a\", \"failed_receipt_sha256\": \"5d407549d9bc69ec4e7931c92f75674f3929647838f73a407acc75b4f0d54792\", \"history\": {\"log\": {\"path\": \"/tmp/tmpah8ufo73/build/receipts/history/JainFirst.SyntheticB.5d407549d9bc69ec4e7931c92f75674f3929647838f73a407acc75b4f0d54792.log\", \"sha256\": \"48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a\"}, \"receipt\": {\"path\": \"/tmp/tmpah8ufo73/build/receipts/history/JainFirst.SyntheticB.5d407549d9bc69ec4e7931c92f75674f3929647838f73a407acc75b4f0d54792.json\", \"sha256\": \"5d407549d9bc69ec4e7931c92f75674f3929647838f73a407acc75b4f0d54792\"}}, \"module\": \"JainFirst.SyntheticB\", \"requested_unix_time\": 1796555731.6288967, \"retry_memory_mib\": 10000, \"status\": \"requested\"}\nMEMORY_RETRY_START {\"admission\": {\"available_memory_mib\": 14000, \"other_workers\": 0, \"unix_time\": 1796555731.6293125}, \"memory_mib\": 10000, \"module\": \"JainFirst.SyntheticA\"}\n[1/3] JainFirst.SyntheticA\nMEMORY_RETRY_RESULT {\"module\": \"JainFirst.SyntheticA\", \"status\": \"succeeded\"}\nMEMORY_RETRY_START {\"admission\": {\"available_memory_mib\": 14000, \"other_workers\": 0, \"unix_time\": 1796555731.6309955}, \"memory_mib\": 10000, \"module\": \"JainFirst.SyntheticB\"}\n[2/3] JainFirst.SyntheticB\nMEMORY_RETRY_RESULT {\"module\": \"JainFirst.SyntheticB\", \"status\": \"succeeded\"}\n[3/3] JainFirst.SyntheticC\n",
+    "memory_retries": {
+      "JainFirst.SyntheticA": {
+        "admission": {
+          "available_memory_mib": 14000,
+          "other_workers": 0,
+          "unix_time": 1796555731.6293125
+        },
+        "baseline_memory_mib": 4096,
+        "failed_log_sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a",
+        "failed_receipt_sha256": "32e596bf9e08512348887d341c5ffed6b82f7101886c7ef287be8b0e5f9b3755",
+        "history": {
+          "log": {
+            "path": "/tmp/tmpah8ufo73/build/receipts/history/JainFirst.SyntheticA.32e596bf9e08512348887d341c5ffed6b82f7101886c7ef287be8b0e5f9b3755.log",
+            "sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a"
+          },
+          "receipt": {
+            "path": "/tmp/tmpah8ufo73/build/receipts/history/JainFirst.SyntheticA.32e596bf9e08512348887d341c5ffed6b82f7101886c7ef287be8b0e5f9b3755.json",
+            "sha256": "32e596bf9e08512348887d341c5ffed6b82f7101886c7ef287be8b0e5f9b3755"
+          }
+        },
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "receipt_sha256": "4d2f264d9db220636b2f5d3f757edde861ced56d25e72b54e28b3584d6bb79c3",
+        "requested_unix_time": 1796555731.6281471,
+        "retry_memory_mib": 10000,
+        "status": "succeeded"
+      },
+      "JainFirst.SyntheticB": {
+        "admission": {
+          "available_memory_mib": 14000,
+          "other_workers": 0,
+          "unix_time": 1796555731.6309955
+        },
+        "baseline_memory_mib": 4096,
+        "failed_log_sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a",
+        "failed_receipt_sha256": "5d407549d9bc69ec4e7931c92f75674f3929647838f73a407acc75b4f0d54792",
+        "history": {
+          "log": {
+            "path": "/tmp/tmpah8ufo73/build/receipts/history/JainFirst.SyntheticB.5d407549d9bc69ec4e7931c92f75674f3929647838f73a407acc75b4f0d54792.log",
+            "sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a"
+          },
+          "receipt": {
+            "path": "/tmp/tmpah8ufo73/build/receipts/history/JainFirst.SyntheticB.5d407549d9bc69ec4e7931c92f75674f3929647838f73a407acc75b4f0d54792.json",
+            "sha256": "5d407549d9bc69ec4e7931c92f75674f3929647838f73a407acc75b4f0d54792"
+          }
+        },
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "receipt_sha256": "ca1509865635f64a2348bcda748f59f1d0b50429c22b41e2df4cc4e329abd9dc",
+        "requested_unix_time": 1796555731.6288967,
+        "retry_memory_mib": 10000,
+        "status": "succeeded"
+      }
+    },
+    "synthetic_only": true
+  },
+  {
+    "events": [],
+    "exit_code": 1,
+    "log": "Linked 0 immutable pinned external cache artifacts\nBuild 1 modules; reuse 0 cached modules; jobs 2\nTarget priority: JainFirst.Pairwise.NativeBaseStageLimitingFredholm\nInsufficient available memory for isolated JainFirst.Pairwise.NativeBaseStageLimitingFredholm: need 12048 MiB\nBlocked: ['JainFirst.Pairwise.NativeBaseStageLimitingFredholm']\n",
+    "memory_retries": {},
+    "synthetic_only": true
+  },
+  {
+    "events": [
+      [
+        "submit",
+        "JainFirst.Pairwise.NativeBaseStageLimitingFredholm",
+        "baseline"
+      ],
+      [
+        "compile",
+        "JainFirst.Pairwise.NativeBaseStageLimitingFredholm",
+        10000
+      ]
+    ],
+    "exit_code": 0,
+    "log": "Linked 0 immutable pinned external cache artifacts\nBuild 1 modules; reuse 0 cached modules; jobs 2\nTarget priority: JainFirst.Pairwise.NativeBaseStageLimitingFredholm\n[1/1] JainFirst.Pairwise.NativeBaseStageLimitingFredholm\n",
+    "memory_retries": {},
+    "synthetic_only": true
+  },
+  {
+    "events": [
+      [
+        "submit",
+        "JainFirst.AInitialWorker",
+        "baseline"
+      ],
+      [
+        "submit",
+        "JainFirst.BInitialWorker",
+        "baseline"
+      ],
+      [
+        "compile",
+        "JainFirst.AInitialWorker",
+        4096
+      ],
+      [
+        "compile",
+        "JainFirst.BInitialWorker",
+        4096
+      ],
+      [
+        "submit",
+        "JainFirst.Pairwise.NativeBaseStageLimitingFredholm",
+        "baseline"
+      ],
+      [
+        "compile",
+        "JainFirst.Pairwise.NativeBaseStageLimitingFredholm",
+        10000
+      ],
+      [
+        "submit",
+        "JainFirst.ZLaterWorker",
+        "baseline"
+      ],
+      [
+        "compile",
+        "JainFirst.ZLaterWorker",
+        4096
+      ]
+    ],
+    "exit_code": 0,
+    "log": "Linked 0 immutable pinned external cache artifacts\nBuild 4 modules; reuse 0 cached modules; jobs 2\nTarget priority: JainFirst.AInitialWorker, JainFirst.BInitialWorker, JainFirst.Pairwise.NativeBaseStageLimitingFredholm, JainFirst.ZLaterWorker\n[1/4] JainFirst.AInitialWorker\n[2/4] JainFirst.BInitialWorker\n[3/4] JainFirst.Pairwise.NativeBaseStageLimitingFredholm\n[4/4] JainFirst.ZLaterWorker\n",
+    "memory_retries": {},
+    "synthetic_only": true
+  },
+  {
+    "events": [
+      [
+        "submit",
+        "JainFirst.Pairwise.NativeBaseStageLimitingFredholm",
+        "baseline"
+      ],
+      [
+        "compile",
+        "JainFirst.Pairwise.NativeBaseStageLimitingFredholm",
+        10000
+      ]
+    ],
+    "exit_code": 1,
+    "log": "Linked 0 immutable pinned external cache artifacts\nBuild 1 modules; reuse 0 cached modules; jobs 2\nTarget priority: JainFirst.Pairwise.NativeBaseStageLimitingFredholm\nFAILED JainFirst.Pairwise.NativeBaseStageLimitingFredholm\nlibc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)\n\nNO_MEMORY_RETRY JainFirst.Pairwise.NativeBaseStageLimitingFredholm: Owned strict targets are never automatically retried\n",
+    "memory_retries": {},
+    "synthetic_only": true
+  }
+]
