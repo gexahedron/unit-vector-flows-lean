@@ -17,7 +17,7 @@ subsequence is eventually constant and the entire index-one carrier is
 finite.
 
 There is no energy cutoff, finite subcarrier, prescribed finite cover,
-compactness premise, isolation premise, or alternate section family. The
+moduli/quotient compactness premise, isolation premise, or alternate section family. The
 remaining hypotheses are the upstream energy--index identity, regularity,
 compact confinement and the geometric data for the same selected cylinder.
 The literal product specialization derives the bubble cost from the factor

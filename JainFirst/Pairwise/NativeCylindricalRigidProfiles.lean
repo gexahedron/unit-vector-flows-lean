@@ -111,7 +111,7 @@ theorem chainIndex_le_source_of_energy_le
   have hReal : (0 : ℝ) ≤ ((m[u] - Σm[c] : ℤ) : ℝ) := by
     have hId := hEI u c
     have hNonneg : 0 ≤ Real.pi * ((m[u] - Σm[c] : ℤ) : ℝ) := by linarith
-    exact nonneg_of_mul_nonneg_left hNonneg Real.pi_pos
+    exact nonneg_of_mul_nonneg_right hNonneg Real.pi_pos
   have hInt : (0 : ℤ) ≤ m[u] - Σm[c] := by exact_mod_cast hReal
   omega
 

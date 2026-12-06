@@ -11,11 +11,11 @@ public import JainFirst.Unconditional.CylindricalAlignedMembers.Chords
 /-!
 # Rigid finiteness on every original retained cylindrical member
 
-The complete outgoing carrier and the complete proper-stage incoming
-carrier of `retainedData hQ W p s b` have finite index-one translation
-quotients.  The original retained end family, height, buffered test window,
-stage, both Hilbert parameters, full labels and selected section family
-are unchanged.
+The complete outgoing carrier of `retainedData hQ W p s b` has a finite
+index-one translation quotient.  The complete incoming carrier also has a
+finite quotient whenever `edge ∉ s`, including `s = ∅`.  The original
+retained end family, height, buffered test window, stage, both Hilbert
+parameters, full labels and selected section family are unchanged.
 
 The actual member supplies zero Hamiltonian and compact confinement.  The
 original graph factors supply closed Lagrangian embeddings and even
@@ -129,15 +129,19 @@ private theorem retainedData_rigid_finite_of_profile
     intro i o u x hx
     obtain ⟨q, rfl⟩ := hx
     exact ⟨⟨hConfined u q, mem_univ _⟩, mem_univ _⟩
-  have hPL : range (movedLowerEmbedding G φ edge (P (∅, false))) = Lower :=
-    movedLowerParam_range G φ edge (P (∅, false))
-  have hQL : range (remainingEmbedding edge s) = Rest := remainingParam_range edge s
+  have hPL : range (movedLowerEmbedding G φ edge (P (∅, false))) = Lower := by
+    simpa only [movedLowerEmbedding, SmoothEmbedding.coe_ofIsSmoothEmbedding] using
+      movedLowerParam_range G φ edge (P (∅, false))
+  have hQL : range (remainingEmbedding edge s) = Rest := by
+    simpa only [remainingEmbedding, SmoothEmbedding.coe_ofIsSmoothEmbedding] using
+      remainingParam_range edge s
   have hClosedP := movedLowerEmbedding_range_isClosed G φ edge (P (∅, false))
   have hClosedQ := remainingEmbedding_range_isClosed edge s
   have hLagP := (movedLowerParam_isLagrangian G φ edge (P (∅, false))).isLagrangianMap
   have hCost : FrozenBubbleCost RD A (L₀ profile) L₁ := by
     have h := frozenBubbleCost_literal RD hR (Fact.out (p := R < 1 / 8)) hprofile
-      (movedLowerEmbedding G φ edge (P (∅, false))) hClosedP hLagP
+      (movedLowerEmbedding G φ edge (P (∅, false))) hClosedP
+      (by simpa only [movedLowerEmbedding, SmoothEmbedding.coe_ofIsSmoothEmbedding] using hLagP)
       (remainingEmbedding edge s)
       (movedLower_factorEvenPeriods G φ edge (P (∅, false)))
       (remaining_factorEvenPeriods edge s) A
@@ -202,10 +206,11 @@ theorem retainedData_outgoing_indexOneQuotient_finite {r η : ℝ}
   exact retained_outgoing_tangent_isCompl G φ edge hR WB hRef upper hUpper a
     (retained_seed_endpoints hQ) s x y hxy
 
-/-- The complete proper-stage incoming member, including both crossing
-fibres and their off-diagonal strips, has a finite entire native index-one
-quotient for distinct complete original chords.  The same selected family
-and retained regularity weight are used; no diagonal restriction is made. -/
+/-- For every stage satisfying `edge ∉ s`, including `s = ∅`, the complete
+incoming member has a finite entire native index-one quotient for distinct
+complete original chords.  This includes both crossing fibres and their
+off-diagonal strips.  The same selected family and retained regularity
+weight are used; no diagonal restriction is made. -/
 theorem retainedData_incoming_indexOneQuotient_finite (he : edge ∉ s) {r η : ℝ}
     (selection : MixedStageCobordismRelativeUniformFamilySelection RD
       (lowerEmbedding G φ edge (P (∅, false))

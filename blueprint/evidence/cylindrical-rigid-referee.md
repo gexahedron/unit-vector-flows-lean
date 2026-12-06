@@ -112,16 +112,18 @@ All four auxiliary checks remain pending in this source-review draft. They are s
 
 The table is the exact current source-review snapshot. It must be refreshed after any compiler-driven source change before this report can support publication.
 
+This review includes the corrected `nonneg_of_mul_nonneg_right` application with `Real.pi_pos` in `Profiles`, the compactness comment in `Finiteness`, and `Aligned`'s explicit `SmoothEmbedding.coe_ofIsSmoothEmbedding` rewrites and clarified incoming condition `edge ∉ s` (including `s = ∅`); the rewrites match the existing FactorContracts bridge and retain the same embeddings and theorem statements.
+
 | Source | SHA256 |
 | --- | --- |
 | `JainFirst/Pairwise/NativeCylindricalRigidConcentration.lean` | `687c203437c132a3ce6c5b82bc51870ab773c731b81488d157963004fb4b57ee` |
-| `JainFirst/Pairwise/NativeCylindricalRigidProfiles.lean` | `a5e460afd4c9b30e30084585304a0672ec74f9dd1330b353a61b73429296e262` |
+| `JainFirst/Pairwise/NativeCylindricalRigidProfiles.lean` | `867a903f8bd3fa56b9606922e1b9eed8ae0e4e1b54c97458e8bee506f37173f1` |
 | `JainFirst/Pairwise/NativeCylindricalRigidProfilesLiteral.lean` | `f4676e0ee2ad63909432942ae1b55c0df8cd1bc4bd9e694cba19fdb269f8d0ab` |
 | `JainFirst/Pairwise/NativeCylindricalRigidNecks.lean` | `f868a9707e8bb86b61ec8b2b8646795b7c2a2260498af90f84020f96a8920deb` |
 | `JainFirst/Pairwise/NativeCylindricalRigidConvergence.lean` | `ebfb36f366d480dc576c2570dd3ba96c6d74c18f4dc450d3182214fa164cf627` |
 | `JainFirst/Pairwise/NativeCylindricalRigidIsolation.lean` | `db35cfe5e9fb18cf90228bdddb0400f2ce0344d366580da855ec03113f021a07` |
-| `JainFirst/Pairwise/NativeCylindricalRigidFiniteness.lean` | `c3849d474a0c9be48636ab1ba497dc0e35215bc50ef4c709a64c4e7d8e64b17f` |
+| `JainFirst/Pairwise/NativeCylindricalRigidFiniteness.lean` | `6b1bf8ea9b1dd9777942059ae5dec0034e1a5b0c34902170157944fe6a75aba8` |
 | `JainFirst/Pairwise/NativeCylindricalRigidFinitenessLiteral.lean` | `eff0a10063895b035a9f5ac213c56da3dccda0a9c18a73c79eff945819e8bb51` |
-| `JainFirst/Pairwise/NativeCylindricalRigidAligned.lean` | `1c25ecb0d12ffa4fef4f7094fac528e5e6f6b4a0dee756700c4cf4ac74a6a0f3` |
+| `JainFirst/Pairwise/NativeCylindricalRigidAligned.lean` | `96cce3e5b3cfc785abe8ec33016401f714252a2fa1050764f21e0e51330431b7` |
 | `JainFirst/Pairwise/NativeCylindricalRigidIsolationAudit.lean` | `6b10d4aeb5b43ee3ef704f5beb6dc828c31daa076aa43e9451fdb0cb78766a2c` |
 | `JainFirst/Pairwise/NativeCylindricalRigidAudit.lean` | `e30167169386a1f87effca8cd2a1570ff7f160172e91f968b339272222354f5a` |
