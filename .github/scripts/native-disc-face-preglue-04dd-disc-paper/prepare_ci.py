@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare the exact three paper disc pregluing roots on one disposable hosted runner."""
+"""Prepare the exact five paper disc pregluing roots on one disposable hosted runner."""
 import json
 import os
 from pathlib import Path
@@ -20,7 +20,7 @@ def main():
             'Refuse existing mirrored workspace/toolchain paths')
     proof = Path(os.environ['GITHUB_WORKSPACE']) / 'proof'
     head = subprocess.check_output(['git', '-C', str(proof), 'rev-parse', 'HEAD'], text=True).strip()
-    require(head == SOURCE_HEAD, 'The separate proof checkout must be the exact published three-root paper disc pregluing head')
+    require(head == SOURCE_HEAD, 'The separate proof checkout must be the exact published five-root paper disc pregluing head')
     subprocess.run(['sudo', 'install', '-d', '-o', str(os.getuid()), '-g', str(os.getgid()),
                     str(BASE), str(TOOLCHAIN.parent), str(SESSION)], check=True)
     identity = {'run_id': os.environ['GITHUB_RUN_ID'],

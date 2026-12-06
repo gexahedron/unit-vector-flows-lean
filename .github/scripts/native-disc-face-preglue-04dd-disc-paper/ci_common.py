@@ -39,15 +39,15 @@ def guard(prepared=True):
     require(len(SOURCE_HEAD)==40 and all(c in '0123456789abcdef' for c in SOURCE_HEAD),'Pin exact immutable proof source before publication')
     require(subprocess.check_output(['git','-C',str(SCRIPTS.parents[2]),'rev-parse','HEAD'],text=True).strip()
             ==event['pull_request']['head']['sha'],'Helper checkout is not the event exact head')
-    require(len(SPEC['targets'])==len(set(SPEC['targets']))==3
-            and set(SPEC['files'])=={m.replace('.','/')+'.lean' for m in SPEC['targets']},'The three fresh targets changed')
+    require(len(SPEC['targets'])==len(set(SPEC['targets']))==5
+            and set(SPEC['files'])=={m.replace('.','/')+'.lean' for m in SPEC['targets']},'The five fresh targets changed')
     require(len(SPEC['audits'])==1 and len({a['audit_module'] for a in SPEC['audits']})==1,'The one audit root changed')
     origins=[m for a in SPEC['audits'] for m in a['required_heads']]
-    require(len(origins)==len(set(origins))==2 and set(SPEC['targets'])==set(origins)|{a['audit_module'] for a in SPEC['audits']},'Implementation origin coverage changed')
+    require(len(origins)==len(set(origins))==4 and set(SPEC['targets'])==set(origins)|{a['audit_module'] for a in SPEC['audits']},'Implementation origin coverage changed')
     heads=[(name,kind) for a in SPEC['audits'] for h in a['required_heads'].values() for name,kind in h.items()]
-    require(len(heads)==len({name for name,_ in heads})==28,'Required public inventory changed')
+    require(len(heads)==len({name for name,_ in heads})==58,'Required public inventory changed')
     require({kind:sum(k==kind for _,k in heads) for kind in {k for _,k in heads}}
-            =={'definition':5,'theorem':23},'Required declaration kinds changed')
+            =={'definition':10,'theorem':48},'Required declaration kinds changed')
 
     if prepared:
         require(SESSION.is_dir() and not SESSION.is_symlink(),'Missing private session identity directory')

@@ -1,4 +1,4 @@
-"""Validate the immutable two-origin paper disc pregluing Lean audit format.
+"""Validate the immutable four-origin paper disc pregluing Lean audit format.
 
 This module is pure. Its caller binds the exact input log to a successful strict
 receipt and pins the audit source bytes. Every declaration row includes its
@@ -49,8 +49,8 @@ def integer_counts(value, fields):
 
 def validate_log(text, spec):
     expected = spec["required_heads"]
-    require(isinstance(expected, dict) and len(expected) == 2,
-            "The pinned audit must have exactly two implementation origins")
+    require(isinstance(expected, dict) and len(expected) == 4,
+            "The pinned audit must have exactly four implementation origins")
     required_owners = {}
     for owner, required in expected.items():
         require(isinstance(owner, str) and owner and isinstance(required, dict) and required,
@@ -59,7 +59,7 @@ def validate_log(text, spec):
             require(isinstance(name, str) and name and name not in required_owners
                     and kind in REQUIRED_KINDS, "Invalid or repeated required public declaration")
             required_owners[name] = owner
-    require(len(required_owners) == 28, "The pinned audit must require exactly 28 public heads")
+    require(len(required_owners) == 58, "The pinned audit must require exactly 58 public heads")
     markers = {
         "record": spec["audit_record_prefix"] + " ",
         "origin": spec["audit_origin_prefix"] + " ",
@@ -140,6 +140,6 @@ def validate_log(text, spec):
         "required_theorems": sum(row["required_theorems"] for row in origin_results),
         "required_definitions": sum(row["required_definitions"] for row in origin_results),
         "required_inductives": sum(row["required_inductives"] for row in origin_results),
-        "kind_validation": "Exact pinned Lean audit checks actual owner, export visibility and ConstantInfo kind; every declaration row reports its actual kind, including OrdinaryFaceFibre as defnInfo",
+        "kind_validation": "Exact pinned Lean audit checks actual owner, export visibility and ConstantInfo kind; every declaration row reports its actual kind, including OrdinaryFaceFibre and TrineFaceFibre as defnInfo",
         "allowed_recursive_axioms": sorted(ALLOWED_AXIOMS),
     }

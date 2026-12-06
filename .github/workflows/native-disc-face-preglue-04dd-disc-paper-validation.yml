@@ -45,7 +45,7 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
               output.write('source_commit=' + spec['source_commit'] + '\n')
           PY
-      - name: Check out the exact published three-root paper proof source
+      - name: Check out the exact published five-root paper proof source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ steps.proof-source.outputs.source_commit }}
@@ -62,12 +62,12 @@ jobs:
         run: python3 -u automation/.github/scripts/native-disc-face-preglue-04dd-disc-paper/fetch_checkpoint.py
       - name: Bootstrap exact official external caches
         run: python3 -u automation/.github/scripts/native-disc-face-preglue-04dd-disc-paper/bootstrap_external.py
-      - name: Verify actual imports and compile all three paper roots freshly
+      - name: Verify actual imports and compile all five paper roots freshly
         id: validation
         run: |
           set -o pipefail
           timeout --signal=TERM --kill-after=30s 300m python3 -u automation/.github/scripts/native-disc-face-preglue-04dd-disc-paper/run_validation.py 2>&1 | tee /workspace/scratch/33b22a72589c/build/ci-console.log
-      - name: Preserve exact compiler evidence and the two-origin exhaustive paper audit
+      - name: Preserve exact compiler evidence and the four-origin exhaustive paper audit
         if: always()
         run: python3 automation/.github/scripts/native-disc-face-preglue-04dd-disc-paper/package_evidence.py
       - name: Upload this run's independent review candidate
