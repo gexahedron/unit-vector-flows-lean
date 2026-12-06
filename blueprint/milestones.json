@@ -9780,7 +9780,7 @@
       "id": "cylindrical-test-curves--diagonal-regularity",
       "title": "Regularize diagonal strips",
       "statement": "For the retained weight and the families F(p*, s) built over the selected end paths Q(p*), every nonstationary equal-end strip of every member — every outgoing strip and the same-fibre incoming strips — is regular for every member selection.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "cylindrical-test-curves--end-data-regularity",
         "cylindrical-test-curves--diagonal-split-transfer",
@@ -9791,9 +9791,10 @@
       "files": [
         "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",
         "JainFirst/Unconditional/CylindricalRegularity/Assembly.lean",
-        "JainFirst/Pairwise/NativeCylindricalAdmissibleFreeRegion.lean"
+        "JainFirst/Pairwise/NativeCylindricalAdmissibleFreeRegion.lean",
+        "JainFirst/Pairwise/NativeCylindricalSelectedDiagonalRegularity.lean"
       ],
-      "evidence": "Not proved. These strips have constant planar projection at a crossing on the lower test graph, and every member is frozen on both test graphs and on every end fibre (NativeCylindricalAdmissibleFreeRegion.lean, Family.frozen), so no choice of b changes their equation: their regularity is that of the isolated-end equations. Lean shapes: DiagonalRegularity and diagonalRegularity_of_endData (EndDataRegularity, DiagonalTransfer and SelectionConjugacy give it; JainFirst/Unconditional/CylindricalRegularity/Assembly.lean). Decision and survey: blueprint/evidence/cylindrical-regularity-decision.md. Update, 5 Dec (end tuple): cylindrical-test-curves--end-data-regularity is Formalized in ∀-form (every weight with both end weight properties); this action applies it at the retained weight of cylindrical-test-curves--end-family-weight-cap, now a direct input, with the one p* that the final assembly chooses in its residual set.",
+      "evidence": "At the retained weight and the already selected regular end tuple, selectedDiagonalRegularity uses exact diagonal transfer and chart conjugacy on the original members. Every outgoing and required incoming nonstationary equal-planar-end strip is regular for every certified selection compatible with that weight. A second theorem gives the same conclusion on one residual end-parameter set without changing the weight or families. Final all-strip member selection and moving-boundary comparisons remain separate. See evidence/cylindrical-selected-diagonal-regularity.json.",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
