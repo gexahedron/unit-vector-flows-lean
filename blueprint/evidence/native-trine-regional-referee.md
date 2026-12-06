@@ -2,7 +2,7 @@
 
 ## Verdict and verification boundary
 
-**Mathematical/source review: PASS for the eleven implementation sources listed below. Kernel acceptance of this package is pending.** This report does not claim that any implementation or audit has completed a strict Lean run, and does not authorize a blueprint status promotion by itself. The accompanying exhaustive audit must execute successfully against these actual sources and their verified dependency closure before compiler acceptance is recorded.
+**Mathematical/source review: PASS for the eleven corrected implementation sources listed below. Kernel acceptance of the complete package is pending.** The first hosted attempt produced eight successful owned strict checks but failed on a missing definition-exposing import in the jet module; that partial diagnostic evidence and the minimal repair are recorded below. The entire corrected twelve-target package, including the exhaustive audit, must complete a fresh strict run against its verified dependency closure before package acceptance is recorded. This report does not authorize a blueprint status promotion by itself.
 
 The reviewer did not author the eleven implementations. The review covers the original-object contracts, retained witnesses, removal of the old inverse-bound restriction, pointwise and finite-family quantifiers, energy signs, and correspondence with the manuscript and current coherent-gluing actions. The reviewer independently prepared `NativeTrineRegionalFamilyAudit.lean` after inspecting all required public declarations.
 
@@ -23,7 +23,7 @@ The original `TrineHeightGluingInverseFamily I` remains a parameter that fixes t
 5. **Finite original energy is derived.** Positive `δ` turns the weighted completed value and longitudinal derivative into unweighted L² data. The fixed alignment maps preserve these estimates. On the two outer regions the literal splice equals the corresponding shifted component tube; reference subtraction controls the original ambient longitudinal derivative. Smoothness controls the compact neck. The original equation then converts this into integrability of the original physical density. There is no supplied energy premise.
 6. **Recovery is literal.** `nativeStrip` uses the already supplied compactified physical map as its `map` field. The `Strip` fields are filled by the endpoint, boundary, equation, smoothness and finite-energy results. Any other native strip with this same literal map equals that recovery. No smaller region or later neck is imposed on the pointwise construction.
 
-The strict positivity of the original weight is essential in the energy step. The weaker nonnegative-weight assumptions used for traces and physical value estimates do not silently substitute for it.
+The strict positivity of the original weight is essential in the energy step. The current `smooth` and `physicalMap_equation` declarations also require `0 < δ`, as does their regional-support lemma. The weaker nonnegative-weight assumptions used for the weak equation, traces and physical value estimates do not silently substitute for those hypotheses.
 
 ## Newton construction with a separate inverse bound
 
@@ -87,7 +87,7 @@ The blueprint README defines a Conditional node as an executed, checked deductio
 
 ### Exact manuscript anchors and convention translation
 
-The reviewed manuscript is `paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex`, SHA-256 `9e1d137e40788577cf94349de9b970f2993d8bb96be147d10f05afaa45709453`. Its bytes at the reviewed proof commit `a4adcfec94032b03cd0cd2e8845700db9a2360d8` are identical to the latest reviewed metadata base `b973f8f2a501b7cb88a6c1b61d5e3e28ec6eb7e1`. These are the relevant stable LaTeX labels:
+The reviewed manuscript is `paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex`, SHA-256 `9e1d137e40788577cf94349de9b970f2993d8bb96be147d10f05afaa45709453`. Its bytes at the corrected proof commit `e9d12aaa4fbbfe8aa7a3df3a023ee52034ec92ec` are identical to both the initially reviewed source `a4adcfec94032b03cd0cd2e8845700db9a2360d8` and the reviewed metadata base `b973f8f2a501b7cb88a6c1b61d5e3e28ec6eb7e1`. These are the relevant stable LaTeX labels:
 
 | Manuscript anchor | Correspondence reviewed here |
 | --- | --- |
@@ -137,9 +137,19 @@ For every implementation origin, the audit enumerates all declarations, includin
 
 The source of this audit is not proof that it has executed. Total declaration counts, private counts, successful strict compiler commands, complete output-artifact identities and dependency-cache provenance must be recorded only from the actual completed validation run.
 
+## First hosted attempt and import visibility repair
+
+The reviewer independently authenticated GitHub run `47646986731`, job `146074066575`, as **completed with failure**. The first artifact is `15987809311`, with size `15051398` bytes and SHA-256 `48117d5d8a45b6ce343c07f720f4d88b32b9aa29ae7432b80b10a27c0ed49d45`; the provider digest and the locally downloaded ZIP agree. Its manifest records `candidate_complete: false`. All 4,320 archived file identities were checked against the manifest.
+
+At the initial source `a4adcfec94032b03cd0cd2e8845700db9a2360d8`, the eight successful owned modules were `NativeTrineRegionalZeroData`, `NativeTrineRegionalZeroSmooth`, `NativeTrineRegionalZeroEnergy`, `NativeTrineRegionalZeroRecovery`, `NativeTrineRegionalZeroNewton`, `NativeTrineRegionalFamilyValues`, `NativeTrineRegionalFamilyNonstationary` and `NativeTrineRegionalFamilyEnergy`. For each, the direct receipt, exact source hash, current-run identity, strict `-j1 -M10000 -DwarningAsError=true` command, stable input/source-replay snapshots, log hash and all six output hashes were checked. These are partial diagnostic results, not full package or dependency-closure acceptance. The audit, uniform-jet consumer and finite-family consumer had not compiled.
+
+The jet module failed at its `MapsTo` conversion: a hypothesis `x ∈ complexStrip` could not be used as `e x ∈ Floer.closedStrip`, because Lean reported that the definition of `complexStrip` was not exposed. The existing declaration is in `JainFirst/StripCompactnessRescaling.lean`: `complexStrip = {z | z.im ∈ Icc 0 1}`. Under `Complex.equivRealProdCLM` this is the same predicate as the real closed strip. The existing analogue `TrineGluingCompactNativeValues.lean` explicitly imports-all that origin and uses the identical `fun _ hz ↦ hz` conversion.
+
+The corrected source adds exactly `import all JainFirst.StripCompactnessRescaling` to the header of `NativeTrineRegionalFamilyJets.lean`. The reviewer checked the immutable old/new source bytes: every theorem statement, hypothesis and proof body is unchanged, and the other eleven owned sources are unchanged. This exposes an existing definition needed by the proof; it adds no mathematical premise or axiom. The module was already in the transitive dependency closure, but the jet source bytes and direct import list changed. Therefore the corrected source receives new recursive source certificates and a fresh strict run of all twelve owned targets. No successful-candidate preservation or blueprint status promotion is justified by the first attempt.
+
 ## Reviewed source snapshot
 
-The following SHA-256 digests bind this source review to published proof commit `a4adcfec94032b03cd0cd2e8845700db9a2360d8` ([draft PR #20](https://github.com/gexahedron/unit-vector-flows-lean/pull/20)). The reviewer independently checked that all twelve current source files are byte-for-byte identical to that commit and that all twelve report hashes already match. The published `exists_uniformJetNeck` proof uses an explicitly parenthesized `Eventually.and` application; this syntax refinement was re-reviewed and was already included in the hash snapshot. Its two eventual propositions, their conjunction and all theorem statements are unchanged. Any later change to a listed source requires a corresponding review update. This snapshot does not constitute a compiler receipt.
+The following SHA-256 digests bind this source review to corrected published proof commit `e9d12aaa4fbbfe8aa7a3df3a023ee52034ec92ec` ([draft PR #20](https://github.com/gexahedron/unit-vector-flows-lean/pull/20)). The reviewer independently checked that all twelve current source files are byte-for-byte identical to that commit and that all twelve report hashes match. The only owned-source difference from the initial source is the one-line import visibility repair described above. The published `exists_uniformJetNeck` proof retains its previously reviewed explicitly parenthesized `Eventually.and` application, with the same two eventual propositions and conjunction. Any later change to a listed source requires a corresponding review update. This snapshot does not constitute a successful package compiler receipt.
 
 | Source in `JainFirst/Pairwise/` | SHA-256 |
 | --- | --- |
@@ -149,7 +159,7 @@ The following SHA-256 digests bind this source review to published proof commit 
 | `NativeTrineRegionalZeroRecovery.lean` | `0bf8a7fb2fb4d30d59863573c6388c46c6bf4fc85ae840d5eaf7b4ffad5ab23c` |
 | `NativeTrineRegionalZeroNewton.lean` | `69ef4cef75c934683fdfc43ab4fd626dbf3a5364428d1ea0f68d752a6852d3e9` |
 | `NativeTrineRegionalFamilyValues.lean` | `038121c90b5522238fd27edf12876f8d87bf9b1bd3f641ec1c88ac061ed245ba` |
-| `NativeTrineRegionalFamilyJets.lean` | `e5cf4ebe3537ee3962c98cfd3f87f399f06717852d3c7587b50aa0a3cf70ac03` |
+| `NativeTrineRegionalFamilyJets.lean` | `f97759ab0c67570bba8d84b00f4bc319378aafd7f582c0c6d24c9b36bcf41d40` |
 | `NativeTrineRegionalFamilyUniform.lean` | `23a446091d7f32584b1b4c82d75b6f2f5fdb2ca0f021673766aeabcd8a14c07a` |
 | `NativeTrineRegionalFamilyNonstationary.lean` | `a3ee30480b929b95912f130ab204c8d426edddd4459e939bec6604593dd7996b` |
 | `NativeTrineRegionalFamilyEnergy.lean` | `c6bd91ba5cdfebf365f902e5d5928103a098f31bcd2e8eb010bbbf680bb857bb` |
