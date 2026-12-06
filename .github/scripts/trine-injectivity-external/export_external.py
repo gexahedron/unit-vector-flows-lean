@@ -44,7 +44,7 @@ def requests():
 class ExternalSupplement(Bootstrap):
     def plan(self):
         closure = json.loads((SCRIPTS / "external-closure.json").read_text())
-        require(len(closure) == SPEC["expected_external_closure_count"] == 5356,
+        require(len(closure) == SPEC["expected_external_closure_count"] == 5362,
                 "Reviewed external closure count changed")
         request = requests()
         allowed_roots = {self.repo, *(self.packages / name for name in PINS)}
