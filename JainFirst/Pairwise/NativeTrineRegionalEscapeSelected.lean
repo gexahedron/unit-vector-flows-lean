@@ -40,7 +40,7 @@ nonstationarity threshold and all quotient representatives. Full carrier
 finiteness follows from that original packet, not an additional premise. -/
 theorem originalLocalPacket_regionalFamily_exists_neck_quotient_outside_compacts
     {ε : ℝ} (hε : 0 < ε) (hπ : ε < Real.pi) {rate δ : ℝ}
-    (F : TrineKleinHilbertHeightFamily ε) (a : HilbertParameters)
+    (F : TrineKleinHilbertHeightFamily ε) (a : JainFirst.Analysis.HilbertParameters)
     (hPacket : OriginalLocalPacket ε hε hπ rate δ F a)
     (A : TrineRegionalFamilyData (F.data a) δ) (hδ : 0 < δ)
     (N : ℝ) (hN : A.neck ≤ N)
@@ -64,7 +64,7 @@ give both eventual nonstationarity and compact escape past any requested
 neck, with no free finiteness or native-recovery hypothesis. -/
 theorem originalLocalPacket_regionalFamily_exists_neck_recoveredStrip_outside_compacts
     {ε : ℝ} (hε : 0 < ε) (hπ : ε < Real.pi) {rate δ : ℝ}
-    (F : TrineKleinHilbertHeightFamily ε) (a : HilbertParameters)
+    (F : TrineKleinHilbertHeightFamily ε) (a : JainFirst.Analysis.HilbertParameters)
     (hPacket : OriginalLocalPacket ε hε hπ rate δ F a)
     (A : TrineRegionalFamilyData (F.data a) δ) (hδ : 0 < δ) (N₀ : ℝ)
     (K : ∀ input output : HamiltonianChord (F.data a) globalTrine globalEquators,
