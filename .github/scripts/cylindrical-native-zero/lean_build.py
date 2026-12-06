@@ -67,7 +67,7 @@ OWNED_ROOT_RESOURCE_MODULES=frozenset({
 # their original budget. All previously selected 526 retain their 10000 recipe.
 # Sorted compact JSON list plus newline SHA256:
 # a1ca38c57f3eb247618fe0f4d0fc022589f4d8e11f2fcfd51f2280568b66bccf
-PENDING_INHERITED_RESOURCE_SOURCE='efd6b20db23e8b13fd60e6e9fdbe1fd06a82ef54'
+PENDING_INHERITED_RESOURCE_SOURCE='11248a73024068183c228d8436dbe1ff88c0328b'
 PENDING_INHERITED_RESOURCE_MODULES=frozenset({
     'JainFirst.ChosenSquareWeights',
     'JainFirst.DeterminantSquareMap',
