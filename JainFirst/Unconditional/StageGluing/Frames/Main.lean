@@ -4,6 +4,7 @@ public import JainFirst.Unconditional.StageGluing.Frames.Neck.Main
 public import JainFirst.Unconditional.StageGluing.Frames.Transport.Main
 public import JainFirst.Unconditional.StageGluing.Frames.Sections.Retained
 public import JainFirst.Unconditional.StageGluing.Frames.Retained
+public import JainFirst.Unconditional.StageGluing.Frames.NeckContinuity.Main
 
 /-!
 # Uniformly framed restored preglues (action `strip-gluing--stage-uniform-frames`)
@@ -20,7 +21,10 @@ The family is retained as the definition `retainedFrames G φ hw u v : RetainedF
 family of the literal preglues (`PreglueFrameFamily`: jet bound; off the window `|s| ≤ 1` the
 translated transport of `u` or `v` times a constant alignment; convergence to the identity on the
 window), a tube radius and the restored preglues. Later actions (the uniform right inverse, the
-correction) are stated for this one family.
+correction) are stated for this one family. It is chosen from the neck-continuous existence theorem
+`NeckContinuity.existsNeckContinuousRetainedFrames` (`Frames/NeckContinuity/Main.lean`) through
+`NeckContinuity.retainedFramesOf`: a selected witness of the same structure, not claimed equal to an
+earlier choice. Its continuity in the neck length is `retainedFrames_neckContinuous`.
 
 Consequences recorded here: `nonlinearEstimatesProperStage` (the nonlinear remainder estimate in
 the consumer's order of choices, now with no hypothesis) and `retainedFrames_remainderEstimate`
@@ -86,7 +90,10 @@ theorem nonempty_retainedFrames {V E : Type} [Fintype V] [Fintype E] [DecidableE
     (Sections.retainedFramedCoefficientSections G φ) hw u v
 
 /-- **The retained family.** One chosen uniformly framed family of restored preglues of the broken
-pair `(u, v)`; the uniform right inverse and the correction are stated for it. -/
+pair `(u, v)`; the uniform right inverse and the correction are stated for it. It is selected from
+the neck-continuous existence theorem `NeckContinuity.existsNeckContinuousRetainedFrames`: a selected
+witness of the structure `RetainedFrames`, not claimed equal to an earlier choice; its continuity in
+the neck length is `retainedFrames_neckContinuous`. -/
 def retainedFrames {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
     (G : Graph V E) (φ : ∀ v, Fin 3 ≃ G.Incident v)
     {axes₀ : Dart E → Vec3} {ε : ℝ} {F : TrineAmbient.TrineKleinHilbertHeightFamily ε}
@@ -95,7 +102,21 @@ def retainedFrames {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
     {input middle output : mixedStageChord G (P.data s) s}
     (u : Strip (P.data s) middle output) (v : Strip (P.data s) input middle) :
     RetainedFrames G φ hw u v :=
-  Classical.choice (nonempty_retainedFrames G φ hw u v)
+  NeckContinuity.retainedFramesOf G φ (NeckContinuity.existsNeckContinuousRetainedFrames G φ) hw u v
+
+/-- **The retained family is continuous in the neck length** (`NeckContinuity.NeckContinuousFrames`):
+on its whole neck ray, the literal preglue and the spliced transport matrices are continuous for the
+compact-open topology on the compactified square, both alignments are continuous, and the true first
+jets converge uniformly on the closed strip at every neck length. -/
+theorem retainedFrames_neckContinuous {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
+    (G : Graph V E) (φ : ∀ v, Fin 3 ≃ G.Incident v)
+    {axes₀ : Dart E → Vec3} {ε : ℝ} {F : TrineAmbient.TrineKleinHilbertHeightFamily ε}
+    {aL : HilbertParameters} {P : OrdinaryStageFamily G φ axes₀ F aL} {δ : ℝ}
+    (hw : StageWeight G φ P δ) {s : Finset E}
+    {input middle output : mixedStageChord G (P.data s) s}
+    (u : Strip (P.data s) middle output) (v : Strip (P.data s) input middle) :
+    NeckContinuity.NeckContinuousFrames (retainedFrames G φ hw u v) :=
+  NeckContinuity.retainedFramesOf_neckContinuous G φ _ hw u v
 
 /-- **The nonlinear remainder estimate on the retained family**: one source radius and one constant
 for every neck length from the start of the family on. -/
