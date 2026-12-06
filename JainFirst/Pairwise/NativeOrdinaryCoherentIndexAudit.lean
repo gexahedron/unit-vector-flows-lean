@@ -3,14 +3,20 @@ module
 public import JainFirst.Pairwise.NativeOrdinaryCoherentIndexClass
 public import JainFirst.Pairwise.NativeOrdinaryCoherentIndex
 public import JainFirst.Pairwise.NativeOrdinaryCoherentIndexCarrier
+public import JainFirst.Pairwise.NativeOrdinaryCoherentIndexProjection
+public import JainFirst.Pairwise.NativeOrdinaryCoherentIndexPacket
+public import JainFirst.Pairwise.NativeOrdinaryCoherentIndexApplication
 import all JainFirst.Pairwise.NativeOrdinaryCoherentIndexClass
 import all JainFirst.Pairwise.NativeOrdinaryCoherentIndex
 import all JainFirst.Pairwise.NativeOrdinaryCoherentIndexCarrier
+import all JainFirst.Pairwise.NativeOrdinaryCoherentIndexProjection
+import all JainFirst.Pairwise.NativeOrdinaryCoherentIndexPacket
+import all JainFirst.Pairwise.NativeOrdinaryCoherentIndexApplication
 import Lean
 
 /-! Exhaustive actual-origin audit of the ordinary coherent-family index
-consumer. Three implementation origins, all private/generated declarations,
-and all fifteen public heads (one definition and fourteen theorems) are
+consumer. Six implementation origins, all private/generated declarations,
+and all twenty-six public heads (one definition and twenty-five theorems) are
 checked; only the standard three recursive axioms are admitted. -/
 
 open Lean Elab Command
@@ -22,7 +28,10 @@ run_cmd do
   let owners : Array Name := #[
     `JainFirst.Pairwise.NativeOrdinaryCoherentIndexClass,
     `JainFirst.Pairwise.NativeOrdinaryCoherentIndex,
-    `JainFirst.Pairwise.NativeOrdinaryCoherentIndexCarrier]
+    `JainFirst.Pairwise.NativeOrdinaryCoherentIndexCarrier,
+    `JainFirst.Pairwise.NativeOrdinaryCoherentIndexProjection,
+    `JainFirst.Pairwise.NativeOrdinaryCoherentIndexPacket,
+    `JainFirst.Pairwise.NativeOrdinaryCoherentIndexApplication]
   let required : Array (Name × Name × String) := #[
     (`JainFirst.Pairwise.NativeOrdinaryCoherentIndex.retainedIndex, `JainFirst.Pairwise.NativeOrdinaryCoherentIndexClass, "definition"),
     (`JainFirst.Pairwise.NativeOrdinaryCoherentIndex.retainedIndex_base, `JainFirst.Pairwise.NativeOrdinaryCoherentIndexClass, "theorem"),
@@ -38,13 +47,24 @@ run_cmd do
     (`JainFirst.Pairwise.NativeOrdinaryCoherentIndex.retainedIndex_eq_one_of_isolated, `JainFirst.Pairwise.NativeOrdinaryCoherentIndexCarrier, "theorem"),
     (`JainFirst.Pairwise.NativeOrdinaryCoherentIndex.carrier_component_indices_one, `JainFirst.Pairwise.NativeOrdinaryCoherentIndexCarrier, "theorem"),
     (`JainFirst.Pairwise.NativeOrdinaryCoherentIndex.exists_allStageIndexTwoNeck_of_originalLocalPacket, `JainFirst.Pairwise.NativeOrdinaryCoherentIndexCarrier, "theorem"),
-    (`JainFirst.Pairwise.NativeOrdinaryCoherentIndex.exists_allStageFullDerivativeIndexTwoNeck_of_originalLocalPacket, `JainFirst.Pairwise.NativeOrdinaryCoherentIndexCarrier, "theorem")]
-  unless owners.size == 3 do
-    throwError "Ordinary coherent-index audit must include exactly three implementation owners"
-  unless required.size == 15 do
-    throwError "Ordinary coherent-index audit must require exactly fifteen public heads"
-  unless (required.filter (fun row ↦ row.2.2 == "theorem")).size == 14 do
-    throwError "Ordinary coherent-index audit must require exactly fourteen public theorems"
+    (`JainFirst.Pairwise.NativeOrdinaryCoherentIndex.exists_allStageFullDerivativeIndexTwoNeck_of_originalLocalPacket, `JainFirst.Pairwise.NativeOrdinaryCoherentIndexCarrier, "theorem"),
+    (`JainFirst.Pairwise.NativeOrdinaryCoherentIndex.localBaseStrip_polygonClass_add, `JainFirst.Pairwise.NativeOrdinaryCoherentIndexProjection, "theorem"),
+    (`JainFirst.Pairwise.NativeOrdinaryCoherentIndex.stationary_nativeIndex_eq_zero_of_finiteChain, `JainFirst.Pairwise.NativeOrdinaryCoherentIndexPacket, "theorem"),
+    (`JainFirst.Pairwise.NativeOrdinaryCoherentIndex.retainedProductChoice_nativeIndices_of_packet, `JainFirst.Pairwise.NativeOrdinaryCoherentIndexPacket, "theorem"),
+    (`JainFirst.Pairwise.NativeOrdinaryCoherentIndex.base_index_add_of_packet, `JainFirst.Pairwise.NativeOrdinaryCoherentIndexPacket, "theorem"),
+    (`JainFirst.Pairwise.NativeOrdinaryCoherentIndex.retainedIndex_add_of_packet, `JainFirst.Pairwise.NativeOrdinaryCoherentIndexPacket, "theorem"),
+    (`JainFirst.Pairwise.NativeOrdinaryCoherentIndex.exists_packetIndexTwoNeck, `JainFirst.Pairwise.NativeOrdinaryCoherentIndexPacket, "theorem"),
+    (`JainFirst.Pairwise.NativeOrdinaryCoherentIndex.exists_packetFullDerivativeIndexTwoNeck, `JainFirst.Pairwise.NativeOrdinaryCoherentIndexPacket, "theorem"),
+    (`JainFirst.Pairwise.NativeOrdinaryCoherentIndex.exists_coherentFullDerivativeIndexTwoNeck, `JainFirst.Pairwise.NativeOrdinaryCoherentIndexApplication, "theorem"),
+    (`JainFirst.Pairwise.NativeOrdinaryCoherentIndex.exists_coherentFullDerivativeIndexTwoOpenRay, `JainFirst.Pairwise.NativeOrdinaryCoherentIndexApplication, "theorem"),
+    (`JainFirst.Pairwise.NativeOrdinaryCoherentIndex.constructedCoherent_exists_fullDerivativeIndexTwoNeck, `JainFirst.Pairwise.NativeOrdinaryCoherentIndexApplication, "theorem"),
+    (`JainFirst.Pairwise.NativeOrdinaryCoherentIndex.exists_coherentFamily_with_continuity_and_fullDerivativeIndexTwo, `JainFirst.Pairwise.NativeOrdinaryCoherentIndexApplication, "theorem")]
+  unless owners.size == 6 do
+    throwError "Ordinary coherent-index audit must include exactly six implementation owners"
+  unless required.size == 26 do
+    throwError "Ordinary coherent-index audit must require exactly twenty-six public heads"
+  unless (required.filter (fun row ↦ row.2.2 == "theorem")).size == 25 do
+    throwError "Ordinary coherent-index audit must require exactly twenty-five public theorems"
   unless (required.filter (fun row ↦ row.2.2 == "definition")).size == 1 do
     throwError "Ordinary coherent-index audit must require exactly one public definition"
   let kindOf : ConstantInfo → String := fun info ↦ match info with

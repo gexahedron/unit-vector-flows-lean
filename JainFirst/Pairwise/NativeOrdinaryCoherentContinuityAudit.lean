@@ -4,21 +4,23 @@ public import JainFirst.Pairwise.NativeOrdinaryCoherentContinuityTube
 public import JainFirst.Pairwise.NativeOrdinaryCoherentContinuityValues
 public import JainFirst.Pairwise.NativeOrdinaryCoherentContinuity
 public import JainFirst.Pairwise.NativeOrdinaryCoherentContinuityFamily
+public import JainFirst.Pairwise.NativeOrdinaryCoherentContinuityApplication
 import all JainFirst.Pairwise.NativeOrdinaryCoherentContinuityTube
 import all JainFirst.Pairwise.NativeOrdinaryCoherentContinuityValues
 import all JainFirst.Pairwise.NativeOrdinaryCoherentContinuity
 import all JainFirst.Pairwise.NativeOrdinaryCoherentContinuityFamily
+import all JainFirst.Pairwise.NativeOrdinaryCoherentContinuityApplication
 import Lean
 
 /-!
 # Exhaustive original ordinary coherent continuity audit
 
-All four implementation origins, including every private and generated
+All five implementation origins, including every private and generated
 declaration, are checked recursively for only the standard three axioms.
-The twenty required public heads have their literal origin, export status
-and declaration kind checked (fifteen theorems and five definitions).
-This audit checks the supplied-family physical readout; it does not assert
-that an unattached coherent family satisfies its coordinate-continuity premise.
+The twenty-three required public heads have their literal origin, export
+status and declaration kind checked (eighteen theorems and five definitions).
+The actual coherent-family application uses its literal general projection
+and the published continuity of its unchanged original gauge coordinates.
 -/
 
 open Lean Elab Command
@@ -31,7 +33,8 @@ run_cmd do
     `JainFirst.Pairwise.NativeOrdinaryCoherentContinuityTube,
     `JainFirst.Pairwise.NativeOrdinaryCoherentContinuityValues,
     `JainFirst.Pairwise.NativeOrdinaryCoherentContinuity,
-    `JainFirst.Pairwise.NativeOrdinaryCoherentContinuityFamily]
+    `JainFirst.Pairwise.NativeOrdinaryCoherentContinuityFamily,
+    `JainFirst.Pairwise.NativeOrdinaryCoherentContinuityApplication]
   let required : Array (Name × Name × String) := #[
     (`JainFirst.Pairwise.NativeOrdinaryCoherentContinuity.restored_compactTube_eq_neckCore, `JainFirst.Pairwise.NativeOrdinaryCoherentContinuityTube, "theorem"),
     (`JainFirst.Pairwise.NativeOrdinaryCoherentContinuity.continuous_twisted_compactTube, `JainFirst.Pairwise.NativeOrdinaryCoherentContinuityTube, "theorem"),
@@ -52,13 +55,16 @@ run_cmd do
     (`JainFirst.Pairwise.NativeOrdinaryCoherentContinuity.continuous_pairNativeStrip_on_ray, `JainFirst.Pairwise.NativeOrdinaryCoherentContinuityFamily, "theorem"),
     (`JainFirst.Pairwise.NativeOrdinaryCoherentContinuity.continuous_pairQuotient_on_ray, `JainFirst.Pairwise.NativeOrdinaryCoherentContinuityFamily, "theorem"),
     (`JainFirst.Pairwise.NativeOrdinaryCoherentContinuity.continuous_stageNativeStrip_map_on_ray, `JainFirst.Pairwise.NativeOrdinaryCoherentContinuityFamily, "theorem"),
-    (`JainFirst.Pairwise.NativeOrdinaryCoherentContinuity.continuous_stageNativeStrip_map_on_open_ray, `JainFirst.Pairwise.NativeOrdinaryCoherentContinuityFamily, "theorem")]
-  unless owners.size == 4 do
-    throwError "Ordinary coherent continuity audit must include exactly four implementation owners"
-  unless required.size == 20 do
-    throwError "Ordinary coherent continuity audit must require exactly twenty public heads"
-  unless (required.filter (fun row ↦ row.2.2 == "theorem")).size == 15 do
-    throwError "Ordinary coherent continuity audit must require exactly fifteen public theorems"
+    (`JainFirst.Pairwise.NativeOrdinaryCoherentContinuity.continuous_stageNativeStrip_map_on_open_ray, `JainFirst.Pairwise.NativeOrdinaryCoherentContinuityFamily, "theorem"),
+    (`JainFirst.Unconditional.StageCoherentCorrections.StageCoherentCorrectionFamily.continuous_nativeStrip_map_on_ray, `JainFirst.Pairwise.NativeOrdinaryCoherentContinuityApplication, "theorem"),
+    (`JainFirst.Unconditional.StageCoherentCorrections.StageCoherentCorrectionFamily.continuous_nativeStrip_map_on_open_ray, `JainFirst.Pairwise.NativeOrdinaryCoherentContinuityApplication, "theorem"),
+    (`JainFirst.Unconditional.StageCoherentCorrections.StageCoherentCorrectionFamily.continuous_nativeStrip_map, `JainFirst.Pairwise.NativeOrdinaryCoherentContinuityApplication, "theorem")]
+  unless owners.size == 5 do
+    throwError "Ordinary coherent continuity audit must include exactly five implementation owners"
+  unless required.size == 23 do
+    throwError "Ordinary coherent continuity audit must require exactly twenty-three public heads"
+  unless (required.filter (fun row ↦ row.2.2 == "theorem")).size == 18 do
+    throwError "Ordinary coherent continuity audit must require exactly eighteen public theorems"
   unless (required.filter (fun row ↦ row.2.2 == "definition")).size == 5 do
     throwError "Ordinary coherent continuity audit must require exactly five public definitions"
   let kindOf : ConstantInfo → String := fun info ↦ match info with
