@@ -1,14 +1,15 @@
 # Independent review: native base limiting conservation
 
-## Review status and source identity
+## Current review status and recovery venue (6 December 2026)
 
 This is an independent mathematical and contract review of the ten implementation
-modules listed below. The reviewed source snapshot is the working tree at
+modules listed below. The original reviewed source snapshot was the working tree at
 repository HEAD `77275f4a670fddb5b57da39456b305905dbfb332`, including upstream
-main `3b57380`. The later upstream updates are coordination-only; the reviewed
-ten implementation sources and the scoped Core omissions described below are
-unchanged. The ten-source fingerprint, rather than HEAD alone, identifies the
-reviewed implementations.
+main `3b57380`. The reviewed ten implementation sources and the scoped Core
+omissions described below are unchanged. The ten-source fingerprint, rather than
+HEAD alone, identifies the reviewed implementations; its unique table and aggregate
+below are preserved without alteration. This recovery refresh does not repeat the
+completed mathematical review of those unchanged sources.
 
 **Source-review conclusion:** no mathematical or same-witness contract blocker
 was found in this snapshot. The code constructs the missing base-stage energy and
@@ -16,13 +17,74 @@ integral-class conservation and combines it with the existing proper-stage
 consumer, at one initially selected datum and weight. It also constructs the
 original ordered profiles to which that consumer applies.
 
-**Verification condition:** eight of the eleven required production strict roots
-are now accepted, and twelve of the fourteen required fresh-source modules have
-completed. The reviewer read the live runtime checkpoint at Unix time
+**Current verification condition:** the original scratch workspace was reset.
+Its local toolchain, compiler outputs, raw strict receipts and live runtime are
+unavailable in the recovered workspace. The eight-root/twelve-module checkpoint
+and receipt identities recorded below are historical observations from before
+that reset. This refresh does not claim that those missing raw receipts were
+recovered, that their local outputs were revalidated, or that a current local
+compiler queue exists. The published proof sources remain available.
+
+The earlier hosted diagnostic attempt,
+[run 47597719407](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47597719407),
+failed before any of the eleven owned strict roots or fourteen required source
+replays completed. It supplies diagnostic and inherited-progress provenance,
+with **zero owned strict-root credit**. Its original diagnostic-only and donor
+contracts remain historical and are not upgraded into final proof acceptance.
+
+The replacement execution venue is the separately reviewed hosted attempt
+[run 47626776705](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47626776705),
+using workflow commit `01e4e9fd5f08aa170db4424e6555bc35afc1d424` and immutable proof
+source commit `1cabafaff1e8a0c9833e419511dd08a774218a27`. It uses the same reviewed
+implementation fingerprint and pinned Lean 4.36.0 distribution. The repair raises
+the inherited `TorusAlgebraBaseChange` memory cap to 10,000 MiB with isolated
+scheduling and preserves incremental cache generations within the same exact
+source/compiler epoch. It does not change any Lean proof or weaken a compiler,
+source-replay or axiom gate.
+
+**Completion and acceptance of that replacement attempt remain pending at this
+refresh.** Its required scope is eleven fresh strict roots and fourteen fresh
+recursive source replays, whose union contains twenty-one distinct modules.
+Every attempt clears those outputs and receipts before compilation. The new
+separate candidate format must preserve all six outputs for each of those
+twenty-one modules, the full 11,608-module source/configuration DAG and artifact
+inventory, all 3,316 project receipts and logs, and the 8,292 pinned external-cache
+module inventories. These numbers specify the gate; they report no newly passed
+checks. The actual audit must still cover ten implementation origins, all their
+declarations including private/generated declarations, the exact thirty-five
+required public heads and declaration kinds, and only the three permitted axioms
+`propext`, `Classical.choice` and `Quot.sound` recursively.
+
+The memory/cache repair and complete candidate exporter/offline verifier have
+received independent code review. A candidate pass still has `accepted = false`.
+Final acceptance additionally requires authenticating the actual provider run,
+job, artifact and complete ZIP digest; comparing packaged helpers with the
+workflow commit; running the independent offline verification with those external
+identities; and comparing the complete source/configuration DAG with the final
+proof checkout. The two claimed actions remain Open in this refresh, and the
+conditional recommendation below remains subject to those gates.
+
+Upstream main `e66e6124eb23df3d5abc396c71b841340928ff83`, compared with `3b57380`,
+adds `NativeBaseStageQuotientFredholm.lean` from `4f4c1dc` and changes coordination
+prose. It changes no existing Lean proof, configuration or graph contract.
+The new module constructs a certified Fredholm completed physical section for
+every actual base strip at the retained weight. Its observed-quotient and
+chart-coverage results explicitly assume surjectivity of that exact certified
+section. It does not discharge that onto premise or identify that section with
+this review's indexed base chart. The corresponding onto transfer and native
+quotient/index attachment therefore remain separate open work; no credit for
+them is inferred from this conservation review.
+
+## Historical local verification observations (before the workspace reset)
+
+At the last recorded local checkpoint, eight of the eleven required production
+strict roots had been accepted, and twelve of the fourteen required fresh-source
+modules had completed. The reviewer read the then-active runtime checkpoint at Unix time
 `1796524197.0252762`: it records those counts, the 11,608-module closure and
-`failed = false`. The two new strict passes are an actual fresh Selection replay
-and the corrected Core theorem. The three remaining strict roots, completion of
-all fourteen fresh-source checks, and the final evidence gates remain pending.
+`failed = false`. The two newly observed strict passes were an actual fresh
+Selection replay and the corrected Core theorem. The three remaining strict
+roots, completion of all fourteen fresh-source checks, and the final evidence
+gates were still pending at that historical checkpoint.
 
 The earlier dependency-ordered validation in runtime session `90981` confirmed
 six unaffected strict roots after the frame-choice merge: IndexLocal, Index,
@@ -40,59 +102,61 @@ completion of the remaining checks.
 
 A subsequent replay attempt briefly reinstated Selection using its unchanged
 pre-frame receipt: a direct-input cache shortcut failed to require fresh checks
-after transitive frame-source changes. That seventh current-pass credit was
-withdrawn. The six unaffected strict roots listed here retain their current
-credit. The runtime correction forces fourteen transitively affected modules to be
-checked afresh and adds recursive source-DAG certificates; the invalidation
-correction is separately reviewed by `claims_audit`. This review does not count
+after transitive frame-source changes. That seventh purported current-pass credit
+was withdrawn. The six unaffected strict roots retained their credit in that
+historical runtime. The runtime correction forced fourteen transitively affected
+modules to be checked afresh and added recursive source-DAG certificates; the
+invalidation correction was separately reviewed by `claims_audit`. This review does not count
 the withdrawn shortcut result as a new strict pass. Selection's historical
-36.677-second receipt is now superseded by the genuine 112.819-second fresh
-compiler receipt below, rather than reinstated. Core also has a new successful
-strict receipt for its corrected source.
+36.677-second receipt was superseded at that checkpoint by the genuine
+112.819-second fresh compiler receipt below, rather than reinstated. Core also
+had a new successful strict receipt for its corrected source.
 
-| Implementation | Strict result at this checkpoint | Accepted elapsed seconds |
+| Implementation | Historical strict result before reset | Observed elapsed seconds |
 | --- | --- | --- |
-| `NativeBaseStageLimitingIndexLocal.lean` | Current pass after dependency validation | 6.475 |
-| `NativeBaseStageLimitingIndex.lean` | Current pass after dependency validation | 8.267 |
-| `NativeBaseStageLimitingFredholm.lean` | Current pass after dependency validation | 49.611 |
-| `NativeBaseStageLimitingSection.lean` | Current pass after dependency validation | 18.629 |
-| `NativeBaseStageLimitingSelection.lean` | Current fresh compiler pass with recursive source certificate | 112.819 |
-| `NativeBaseStageLimitingProfiles.lean` | Current pass after dependency validation | 31.836 |
-| `NativeBaseStageLimitingConservation.lean` | Current pass after dependency validation | 289.741 |
-| `NativeAllStageLowDimConservation.lean` | Current fresh compiler pass with recursive source certificate | 128.412 |
-| `NativeBaseStageLimitingEnergyBound.lean` | Pending | — |
-| `NativeAllStageLowDimConservationSelection.lean` | Pending | — |
-| `NativeBaseStageLimitingAudit.lean` | Pending | — |
+| `NativeBaseStageLimitingIndexLocal.lean` | Historical pass after dependency validation | 6.475 |
+| `NativeBaseStageLimitingIndex.lean` | Historical pass after dependency validation | 8.267 |
+| `NativeBaseStageLimitingFredholm.lean` | Historical pass after dependency validation | 49.611 |
+| `NativeBaseStageLimitingSection.lean` | Historical pass after dependency validation | 18.629 |
+| `NativeBaseStageLimitingSelection.lean` | Historical fresh compiler pass with recursive source certificate | 112.819 |
+| `NativeBaseStageLimitingProfiles.lean` | Historical pass after dependency validation | 31.836 |
+| `NativeBaseStageLimitingConservation.lean` | Historical pass after dependency validation | 289.741 |
+| `NativeAllStageLowDimConservation.lean` | Historical fresh compiler pass with recursive source certificate | 128.412 |
+| `NativeBaseStageLimitingEnergyBound.lean` | Pending at the historical checkpoint | — |
+| `NativeAllStageLowDimConservationSelection.lean` | Pending at the historical checkpoint | — |
+| `NativeBaseStageLimitingAudit.lean` | Pending at the historical checkpoint | — |
 
-The two new receipt files under `build/receipts/` have these exact identities:
+The two fresh compiler receipts were observed under `build/receipts/` with these
+exact historical identities:
 
-| Module | Receipt SHA-256 | Recursive source-DAG certificate | Source modules |
+| Module | Historical receipt SHA-256 | Recursive source-DAG certificate | Source modules |
 | --- | --- | --- | --- |
 | `JainFirst.Pairwise.NativeBaseStageLimitingSelection` | `e85308184e1b73f946cfee93dbf42c6a7d0fe913a1e4a3f1cbe63187063e67d0` | `48e128647df33e4e4d97282648de11258ba7bde50e699e9e5af3942f598bd2b4` | 10,725 |
 | `JainFirst.Pairwise.NativeAllStageLowDimConservation` | `166f80ce5e91d65891a8e4772ac2455bacf39ca881820169f0c72952e1d934d0` | `d24642897b0ecd04fc1cdf7ec5591b5723029e2eea0b3de7a7434c99c7cb65d2` | 10,967 |
 
-For both new receipts, the reviewer independently rehashed every recorded direct
+For both then-new receipts, the reviewer independently rehashed every recorded direct
 source, configuration and imported artifact, all six outputs, the compiler
-binary and the empty log. The receipts record Lean 4.36.0 with
+binary and the empty log. The receipts recorded Lean 4.36.0 with
 `warningAsError=true`, exit code zero, identical stable before/after input maps,
 and `sourceReplay.kind = "fresh-compiler"` with `strictInvocation = true`.
-Their recursive source-DAG certificate records agree before and after each
-invocation. These checks confirm the actual new receipts and their direct
-inputs; the runtime's recursive dependency validation supplies closure acceptance.
-The six retained passes above likewise have successful strict receipts with
-stable inputs, six outputs and empty logs; the historical snapshot and subsequent
-runtime validation retain their credit. All ten implementation hashes were
-recomputed at this refresh and still match the fingerprint below.
+Their recursive source-DAG certificate records agreed before and after each
+invocation. Those checks confirmed the actual receipts and their direct inputs
+in that workspace; the runtime's recursive dependency validation supplied closure
+acceptance at that time. The six retained passes above likewise had successful
+strict receipts with stable inputs, six outputs and empty logs, supported by the
+historical snapshot and subsequent runtime validation. All ten implementation
+hashes were recomputed at that earlier refresh and matched the fingerprint below.
 
-Only the two extraction implementations `NativeBaseStageLimitingEnergyBound.lean`
+At that checkpoint, only the two extraction implementations `NativeBaseStageLimitingEnergyBound.lean`
 and `NativeAllStageLowDimConservationSelection.lean`, together with the exhaustive
-actual-origin, export, declaration-kind and recursive-axiom audit, remain pending
+actual-origin, export, declaration-kind and recursive-axiom audit, remained pending
 among the eleven required strict obligations. The final all-eleven and all-fourteen
-gates are not complete, and this report does not replace their receipts. Any
+gates had not completed. This preserved historical account does not replace raw
+receipts or reduce the replacement run's complete verification obligations. Any
 source change requires a renewed fingerprint and review of the change; the
 promotion recommendation below remains conditional on successful strict checks
 of all the exact accepted sources and validation of their current imported
-closure. No action status is changed at this partial checkpoint.
+closure. No action status was changed at that partial checkpoint.
 
 Relative to the immediately preceding ten-source fingerprint
 `14d22a8e3e451d18ea4dfb05ffd15c660ceaf5b316a75faeb30807a5847452da`, only
@@ -115,7 +179,7 @@ completeness of each actual `StripW1p` factor from its definition as a closed
 submodule, and omit an unused `[DecidableEq E]` assumption. The original product
 derivative, energy/class contracts and scope conclusions below are unchanged.
 
-This HEAD also preserves the upstream `e7343bf`/`74d386b` base completed-section
+The reviewed source snapshot also preserved the upstream `e7343bf`/`74d386b` base completed-section
 surjectivity, pointwise all-stage correction and six recovery conclusions, the
 general-family APIs, and the `8691c2a` selection of neck-continuous retained
 frames. Their relevant interfaces are reviewed below for compatibility with the
@@ -548,8 +612,10 @@ strength of this chain alone.
 
 ## Conditional action recommendation
 
-After a fresh strict build of the exact accepted sources and successful
-exhaustive declaration/origin/export/recursive-axiom checks, promote exactly:
+After the replacement hosted run supplies a fresh strict build of the exact
+reviewed sources, all fourteen recursive source replays, and successful exhaustive
+declaration/origin/export/recursive-axiom checks, and after the provider, offline
+evidence and final-checkout equivalence gates above pass, promote exactly:
 
 | Action | Recommended status change | Reason |
 | --- | --- | --- |
