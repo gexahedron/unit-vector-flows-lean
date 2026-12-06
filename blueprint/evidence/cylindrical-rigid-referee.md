@@ -114,12 +114,14 @@ The table is the exact current source-review snapshot. It must be refreshed afte
 
 This review includes the corrected `nonneg_of_mul_nonneg_right` application with `Real.pi_pos` in `Profiles`, the compactness comment in `Finiteness`, and `Aligned`'s explicit `SmoothEmbedding.coe_ofIsSmoothEmbedding` rewrites and clarified incoming condition `edge ∉ s` (including `s = ∅`); the rewrites match the existing FactorContracts bridge and retain the same embeddings and theorem statements.
 
+The `Necks` review also covers explicit `chordStart`/`chordFinish` endpoint forms and a direct public import of the existing `Strip.longitudinalWindowMass` owner, with no theorem statement changes.
+
 | Source | SHA256 |
 | --- | --- |
 | `JainFirst/Pairwise/NativeCylindricalRigidConcentration.lean` | `687c203437c132a3ce6c5b82bc51870ab773c731b81488d157963004fb4b57ee` |
 | `JainFirst/Pairwise/NativeCylindricalRigidProfiles.lean` | `867a903f8bd3fa56b9606922e1b9eed8ae0e4e1b54c97458e8bee506f37173f1` |
 | `JainFirst/Pairwise/NativeCylindricalRigidProfilesLiteral.lean` | `f4676e0ee2ad63909432942ae1b55c0df8cd1bc4bd9e694cba19fdb269f8d0ab` |
-| `JainFirst/Pairwise/NativeCylindricalRigidNecks.lean` | `f868a9707e8bb86b61ec8b2b8646795b7c2a2260498af90f84020f96a8920deb` |
+| `JainFirst/Pairwise/NativeCylindricalRigidNecks.lean` | `b20ce0c63b35a10d30a5e9e28f6efb314e07dbd06eeb4c8dfeb04d072240b6c8` |
 | `JainFirst/Pairwise/NativeCylindricalRigidConvergence.lean` | `ebfb36f366d480dc576c2570dd3ba96c6d74c18f4dc450d3182214fa164cf627` |
 | `JainFirst/Pairwise/NativeCylindricalRigidIsolation.lean` | `db35cfe5e9fb18cf90228bdddb0400f2ce0344d366580da855ec03113f021a07` |
 | `JainFirst/Pairwise/NativeCylindricalRigidFiniteness.lean` | `6b1bf8ea9b1dd9777942059ae5dec0034e1a5b0c34902170157944fe6a75aba8` |

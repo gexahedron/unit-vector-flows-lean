@@ -3,9 +3,10 @@
 **Lane:** `e351f`, 6 December 2026. **Action:**
 `cross-block-equation--rigid-finiteness`.
 
-**Verification is pending.** This is a source-reviewed draft. Isolation and
-its focused audit have passed fresh strict checks; the remaining new roots
-and comprehensive audit are waiting behind the inherited analytic build.
+**Verification is pending.** This is a source-reviewed draft. Isolation,
+its focused audit, and the complete exterior-neck module have passed fresh
+strict checks; the remaining new roots and comprehensive audit are waiting
+behind the inherited analytic build.
 The blueprint action remains Open. This report grants no complete-package
 verification or status credit before the exact-source gate passes.
 

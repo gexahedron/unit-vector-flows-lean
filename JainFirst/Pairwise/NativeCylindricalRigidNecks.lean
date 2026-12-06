@@ -3,6 +3,7 @@ module
 public import JainFirst.Unconditional.CrossBlock.Compactness.Necks
 public import JainFirst.Floer.StripNeckConnectedConfinement
 public import JainFirst.Floer.StripEndTopology
+public import JainFirst.NativeStripSeparatedWindows
 import all JainFirst.Floer.StripCore
 import Mathlib.Topology.Order.IntermediateValue
 
@@ -95,10 +96,14 @@ theorem confined_compact_slice_width
   intro ε hε
   filter_upwards [hWidth ε hε] with n hn s hs t
   rcases param_cases s with rfl | rfl | ⟨x, rfl⟩
-  · rw [(u n).atOutput, (u n).atOutput,
+  · change dist ((u n).map (chordStart, t))
+      ((u n).map (chordStart, chordStart)) < ε
+    rw [(u n).atOutput, (u n).atOutput,
       Native.Gluing.chord_constant_of_zeroHamiltonian P hH output t, dist_self]
     exact hε
-  · rw [(u n).atInput, (u n).atInput,
+  · change dist ((u n).map (chordFinish, t))
+      ((u n).map (chordFinish, chordStart)) < ε
+    rw [(u n).atInput, (u n).atInput,
       Native.Gluing.chord_constant_of_zeroHamiltonian P hH input t, dist_self]
     exact hε
   have ht := hn x (hS n x hs) (t : ℝ) t.property
