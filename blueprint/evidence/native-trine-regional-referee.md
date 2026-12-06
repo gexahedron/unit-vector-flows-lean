@@ -2,7 +2,7 @@
 
 ## Verdict and verification boundary
 
-**Mathematical/source review: PASS for the eleven corrected implementation sources listed below. Kernel acceptance of the complete package is pending.** The first hosted attempt produced eight successful owned strict checks but failed on a missing definition-exposing import in the jet module; that partial diagnostic evidence and the minimal repair are recorded below. The entire corrected twelve-target package, including the exhaustive audit, must complete a fresh strict run against its verified dependency closure before package acceptance is recorded. This report does not authorize a blueprint status promotion by itself.
+**Mathematical/source review and strict Lean acceptance: PASS for the eleven corrected implementations and their exhaustive audit at source `e9d12aaa4fbbfe8aa7a3df3a023ee52034ec92ec`.** All twelve owned targets completed fresh strict compilation in [run 47652669708](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47652669708). The independent review authenticated the provider and checked the actual archive, complete source/dependency evidence, all 72 owned compiled output parts, and the executed 314-declaration audit. The first attempt failed after eight partial successes; its diagnostic history and the minimal import repair remain recorded below. The exact accepted scope and inherited dependency basis are detailed in this report and the [compiler receipt](native-trine-regional.json). This supporting-result acceptance does not authorize a blueprint status promotion by itself.
 
 The reviewer did not author the eleven implementations. The review covers the original-object contracts, retained witnesses, removal of the old inverse-bound restriction, pointwise and finite-family quantifiers, energy signs, and correspondence with the manuscript and current coherent-gluing actions. The reviewer independently prepared `NativeTrineRegionalFamilyAudit.lean` after inspecting all required public declarations.
 
@@ -135,7 +135,7 @@ An earlier scouting candidate was rejected as duplicate: the proper-stage isolat
 
 For every implementation origin, the audit enumerates all declarations, including private and generated declarations. It recursively checks their axioms against `propext`, `Classical.choice` and `Quot.sound` only. It rejects missing or empty origins, duplicate owners or heads, wrong kinds, wrong originating modules and any additional axiom. It emits per-declaration JSON and per-origin summaries for independent counting.
 
-The source of this audit is not proof that it has executed. Total declaration counts, private counts, successful strict compiler commands, complete output-artifact identities and dependency-cache provenance must be recorded only from the actual completed validation run.
+The audit executed successfully in the corrected hosted run. Its actual log contains 314 distinct declarations from the eleven implementation origins, including 195 private declarations, and all 42 required public heads with their specified kinds and actual owners. The independent archive review checked every emitted row and all per-origin totals, as detailed below; these counts come from the executed audit, not a source-level estimate.
 
 ## First hosted attempt and import visibility repair
 
@@ -147,9 +147,59 @@ The jet module failed at its `MapsTo` conversion: a hypothesis `x ∈ complexStr
 
 The corrected source adds exactly `import all JainFirst.StripCompactnessRescaling` to the header of `NativeTrineRegionalFamilyJets.lean`. The reviewer checked the immutable old/new source bytes: every theorem statement, hypothesis and proof body is unchanged, and the other eleven owned sources are unchanged. This exposes an existing definition needed by the proof; it adds no mathematical premise or axiom. The module was already in the transitive dependency closure, but the jet source bytes and direct import list changed. Therefore the corrected source receives new recursive source certificates and a fresh strict run of all twelve owned targets. No successful-candidate preservation or blueprint status promotion is justified by the first attempt.
 
+## Corrected hosted run and independent acceptance
+
+The reviewer independently read the completed GitHub run, job, artifact list and synthetic merge through the GitHub connector, then verified the downloaded artifact without executing the producer's packaging script. The separately maintained [full archive verifier](native-trine-regional/review/verify_regional_candidate.py) returned `packet-pass-provider-success-authenticated`; its exact result is retained in [independent-acceptance.json](native-trine-regional/review/independent-acceptance.json).
+
+| Binding | Accepted identity |
+| --- | --- |
+| Immutable proof source | `e9d12aaa4fbbfe8aa7a3df3a023ee52034ec92ec` |
+| Published validation helper head | `93a2d269e8bb55239977b7371119dc4915fc6327` |
+| Actual synthetic workflow commit | `5d1912c5f8583a1c9c3ec951473f87306e153aff` |
+| Workflow / run / attempt / job | `442953340` / `47652669708` / `1` / `146092007168` |
+| Artifact | `15991225710`, `trine-regional-zero-evidence-47652669708-1` |
+| Artifact ZIP bytes | `16995603` |
+| Artifact ZIP SHA-256 | `8f6b675b15f68b333e93b75153de25c9b09a48fe246c8a48f63e943d8d5cf6db` |
+| Independent full archive verifier SHA-256 | `c24351c560242815982f62653475c8e16cb89a91dd8a800f00e3b6d2afc79c67` |
+
+The provider records show successful completion of the job and every listed step, including strict validation, packaging, upload and checkpoint save. The provider artifact size and digest match the actual downloaded ZIP. All 4,743 archived file entries match the exhaustive manifest. Each of the twelve owned receipts belongs to this run, records exit code zero with `-j1 -M10000 -DwarningAsError=true`, retains equal before/after source and import snapshots, and records fresh strict source replay. The actual bytes of all 72 owned output parts were checked: `.olean`, `.olean.private`, `.olean.server`, `.ir`, `.ilean` and `.ir.sig` for each target.
+
+The accepted source graph has 10,151 modules: 1,905 project modules and 8,246 pinned external modules. Every project source/import record was compared with the immutable Git source, every successful project receipt/log and its direct dependency input/output fingerprints were verified, and the recursive source certificates were independently reconstructed. The changed-source replay set is exactly the twelve owned targets. Among the final project receipts, 157 record invocations in this run and 1,748 are inherited exact receipts with verified dependency bindings. The 8,246 external modules use the recorded official pinned caches. These inherited artifacts are an explicit acceptance basis, not a claim that every dependency was freshly compiled in this run.
+
+The compiler is the recorded official Lean 4.36.0 binary, SHA-256 `db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00`, from the archive with SHA-256 `2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb`. Preparation, compiler/configuration identity, exact package revisions, bootstrap source/configuration stability, external output inventories and replay policy/results are retained with the original evidence.
+
+### Executed audit totals
+
+Every emitted declaration row has recursive axioms contained in `propext`, `Classical.choice` and `Quot.sound`. The required public inventory is exactly 34 theorems, five definitions and three structures; generated declarations are also included in the exhaustive origin enumeration.
+
+| Actual implementation origin | All declarations | Private declarations | Required public heads |
+| --- | ---: | ---: | ---: |
+| `NativeTrineRegionalZeroData` | 74 | 37 | 9 |
+| `NativeTrineRegionalZeroSmooth` | 16 | 13 | 2 |
+| `NativeTrineRegionalZeroEnergy` | 22 | 20 | 1 |
+| `NativeTrineRegionalZeroRecovery` | 17 | 9 | 4 |
+| `NativeTrineRegionalZeroNewton` | 34 | 33 | 1 |
+| `NativeTrineRegionalFamilyValues` | 23 | 17 | 6 |
+| `NativeTrineRegionalFamilyJets` | 22 | 18 | 2 |
+| `NativeTrineRegionalFamilyUniform` | 20 | 17 | 2 |
+| `NativeTrineRegionalFamilyNonstationary` | 21 | 17 | 4 |
+| `NativeTrineRegionalFamilyEnergy` | 11 | 9 | 2 |
+| `NativeTrineRegionalFamilyFinite` | 54 | 5 | 9 |
+| **Total** | **314** | **195** | **42** |
+
+The actual declaration rows and origin summaries are retained as [declarations.jsonl](native-trine-regional/audit/declarations.jsonl) and [origins.json](native-trine-regional/audit/origins.json). All twelve direct receipts and raw logs are retained plainly under `native-trine-regional/owned/`.
+
+### Durable evidence and integration boundary
+
+The [durable evidence index](native-trine-regional/index.json) preserves every one of the original ZIP's 4,671 nonbinary entries, totaling 72,453,064 original bytes. This includes all project receipts/logs/history, complete source/configuration/import and external-output inventories, replay certificates, bootstrap provenance and the original manifest. The deterministic compressed metadata is 18,345,451 bytes, split into eighteen ordered parts of at most 1 MiB. Its combined SHA-256 is `0feaa288fd51b4d172720d9f01a9d47dde29bb478adcecdbe41ca775c846a146`; the part manifest records every part's size and digest.
+
+The standalone retained verifier passed after authenticating the individual parts, the reassembled gzip and the exact complete metadata inventory. A separate read-only review also compared all 4,671 decoded metadata entries byte-for-byte with the original accepted ZIP. The 72 compiled binaries, totaling 12,144,744 bytes, are omitted from this durable metadata packet; their complete digests and sizes remain recorded, and their actual bytes were checked during full archive acceptance. A later retained-metadata check does not rehash omitted binaries or rerun Lean. The preserved provider records and complete evidence bytes keep the acceptance review inspectable after the hosted artifact expires.
+
+The independent [integration closure report](native-trine-regional/review/integration-closure.json) compares the accepted source with public integration `b1b603c41d58ba75fa5b45b5b4edaea5c7b485dc`, tree `e1224b7d4db2f2373e81cf2961aa3ec08cf83670`. All 10,151 reachable source modules, root configurations and package/compiler identities are unchanged. The full source-graph SHA-256 is `123355d8e573f62fe587a067f39af7b403b469c0201fe59cbe54b6de6668298f`. The seventeen additive upstream Lean files are outside this closure, and no preexisting Lean source changed or disappeared. This carries the accepted source basis through the parallel integration without claiming new compilation of those unrelated additions.
+
 ## Reviewed source snapshot
 
-The following SHA-256 digests bind this source review to corrected published proof commit `e9d12aaa4fbbfe8aa7a3df3a023ee52034ec92ec` ([draft PR #20](https://github.com/gexahedron/unit-vector-flows-lean/pull/20)). The reviewer independently checked that all twelve current source files are byte-for-byte identical to that commit and that all twelve report hashes match. The only owned-source difference from the initial source is the one-line import visibility repair described above. The published `exists_uniformJetNeck` proof retains its previously reviewed explicitly parenthesized `Eventually.and` application, with the same two eventual propositions and conjunction. Any later change to a listed source requires a corresponding review update. This snapshot does not constitute a successful package compiler receipt.
+The following SHA-256 digests bind this source review to corrected published proof commit `e9d12aaa4fbbfe8aa7a3df3a023ee52034ec92ec` ([draft PR #20](https://github.com/gexahedron/unit-vector-flows-lean/pull/20)). The reviewer independently checked that all twelve current source files are byte-for-byte identical to that commit and that all twelve report hashes match. The only owned-source difference from the initial source is the one-line import visibility repair described above. The published `exists_uniformJetNeck` proof retains its previously reviewed explicitly parenthesized `Eventually.and` application, with the same two eventual propositions and conjunction. Any later change to a listed source requires a corresponding review update. The successful compiler receipt is separately bound to these exact bytes and to the actual compiled artifacts; the source hash table alone is not the acceptance evidence.
 
 | Source in `JainFirst/Pairwise/` | SHA-256 |
 | --- | --- |
