@@ -2,7 +2,7 @@
 
 ## Current acceptance boundary
 
-This contribution constructs explicit trial maps from the original marked disc and full Hamiltonian chord. Independent mathematical source review passed. Strict Lean 4.36 checks have passed for the domain algebra, its exterior estimate, and the fixed-cutoff/side-coordinate module. The physical-map module encountered a resource kill without a Lean diagnostic; the remaining implementation checks and exhaustive audit are pending. The exact current source hashes and observed root checks are in `native-disc-face-preglue.json`. **The broad `face-pregluing` action remains Open.**
+This contribution constructs explicit trial maps from the original marked disc and full Hamiltonian chord. Independent mathematical source review passed. Strict Lean 4.36 checks have passed for the domain algebra, its exterior estimate, and the fixed-cutoff/side-coordinate module. An initial physical-map check was resource-killed during import paging. A bounded diagnostic subsequently isolated ordinary elaboration issues, which were repaired and independently reviewed; fresh checks of the physical-map chain and exhaustive audit are pending. The exact current source hashes and observed root checks are in `native-disc-face-preglue.json`. **The broad `face-pregluing` action remains Open.**
 
 The seven implementation modules and audit are additive. No other contributor's proof source, selected family, blueprint status, dependency arrow, frozen position, or manuscript is changed.
 
@@ -41,3 +41,7 @@ The original-fibre construction is a substantive geometric producer, but the com
 The root-authored Cutoff, Map and Fibre proofs were independently reviewed by `/root/same_family_applications` and `/root/coordination_audit`; the Domain/DomainEstimates/Convergence proofs were reviewed independently by the root and coordination reviewer; Compactification was reviewed independently by the root and domain reviewer. The seven-origin audit was authored by the domain agent and independently source-reviewed by the root.
 
 The audit requires all91 source-declared public heads, checks their actual owners, exports and declared kinds (18 definitions,72 theorems,1 inductive), and independently inventories EVERY originating declaration, including private/generated declarations. Recursive axioms must be among `propext`, `Classical.choice`, and `Quot.sound`. The91 figure is a source inventory, not an executed declaration count. Compiler execution and exact-artifact review remain mandatory before reporting audit acceptance.
+
+## Compiler-guided source repair
+
+The bounded Map diagnostic completed its import phase and checked all declarations. Its reported elaboration issues were repaired by exposing the exact image-membership goals, removing unused finite-dimensional/boundaryless/compact-target instances from pure disc lemmas, and passing the same original form-nondegeneracy proof explicitly to inverse-flow rewrites. The matching pure Fibre facts received the same scoped omission and inverse-flow repair. Independent comparison against the first published source passed; the maps, disc representatives, marks, classes and 91-head inventory are unchanged. The repaired exact sources still require their own successful strict root receipts.

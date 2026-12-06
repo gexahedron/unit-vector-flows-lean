@@ -58,12 +58,14 @@ def fibreRepresentative (a : MaslovTwoEvaluationFiber J μ (sideChordPoint x upp
     MarkedDisc J 1 a.1.val :=
   Quotient.out a.2.val
 
+omit [FiniteDimensional ℝ E] [BoundarylessManifold I M] [CompactSpace M] in
 /-- The chosen representative belongs to the original marked conformal quotient. -/
 theorem fibreRepresentative_quotient
     (a : MaslovTwoEvaluationFiber J μ (sideChordPoint x upper)) :
     (Quotient.mk _ (fibreRepresentative a) : DiscModuli J 1 a.1.val) = a.2.val :=
   Quotient.out_eq a.2.val
 
+omit [FiniteDimensional ℝ E] [BoundarylessManifold I M] [CompactSpace M] in
 /-- Its original mark evaluates at the original full chord endpoint. -/
 theorem fibreRepresentative_at_node
     (a : MaslovTwoEvaluationFiber J μ (sideChordPoint x upper)) :
@@ -83,18 +85,21 @@ def fibreDisc (a : MaslovTwoEvaluationFiber J μ (sideChordPoint x upper)) :
   mark := (fibreRepresentative a).mark 0
   at_node := fibreRepresentative_at_node a
 
+omit [FiniteDimensional ℝ E] [BoundarylessManifold I M] [CompactSpace M] in
 /-- The inserted disc is the same holomorphic disc for the original target structure. -/
 theorem fibreDisc_holomorphic
     (a : MaslovTwoEvaluationFiber J μ (sideChordPoint x upper)) :
     (fibreDisc a).disc.IsHolomorphic J :=
   (fibreRepresentative a).map.property
 
+omit [FiniteDimensional ℝ E] [BoundarylessManifold I M] [CompactSpace M] in
 /-- The inserted disc has exactly the original integral relative disc class. -/
 theorem fibreDisc_class
     (a : MaslovTwoEvaluationFiber J μ (sideChordPoint x upper)) :
     (fibreDisc a).disc.relClass = a.1.val :=
   (fibreRepresentative a).class_eq
 
+omit [FiniteDimensional ℝ E] [BoundarylessManifold I M] [CompactSpace M] in
 /-- Its original Maslov label evaluates to two. -/
 theorem fibreDisc_maslov
     (a : MaslovTwoEvaluationFiber J μ (sideChordPoint x upper)) :
@@ -170,7 +175,7 @@ theorem fibrePreglue_reverseFlow (hω : form.IsNondegenerate)
     chordFlow A p.2 (sideTime upper) (stripMap (fibrePreglue hω a node hε) p) =
       (fibreRepresentative a).map.val
         (((fibreRepresentative a).mark 0 : ℂ) * discCoordinate upper node ε p) := by
-  rw [fibrePreglue_stripMap hω a node hε hp, physicalMap_reverseFlow]
+  rw [fibrePreglue_stripMap hω a node hε hp, physicalMap_reverseFlow hω]
   rfl
 
 /-- Every closed upper-half-plane core point is an actual point of the

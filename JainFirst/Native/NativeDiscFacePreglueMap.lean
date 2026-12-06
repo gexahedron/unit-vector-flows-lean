@@ -65,6 +65,7 @@ anchored at the boundary where the disc is attached. -/
 def physicalMap (d : AttachedDisc x upper) (node ε : ℝ) (p : ℝ × ℝ) : M :=
   chordFlow A (sideTime upper) p.2 (markedDiscMap d node ε p)
 
+omit [FiniteDimensional ℝ E] [BoundarylessManifold I M] [CompactSpace M] in
 theorem markedDiscMap_smooth (d : AttachedDisc x upper) (node : ℝ) {ε : ℝ}
     (hε : 0 < ε) :
     ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞ (markedDiscMap d node ε) closedStrip := by
@@ -75,23 +76,28 @@ theorem markedDiscMap_smooth (d : AttachedDisc x upper) (node : ℝ) {ε : ℝ}
     contDiffOn_const.mul (discCoordinate_contDiffOn upper node hε)
   exact d.disc.smooth.comp hc.contMDiffOn (by
     intro p hp
+    change (d.mark : ℂ) * discCoordinate upper node ε p ∈ closedDisc
     rw [closedDisc, mem_closedBall_zero_iff, norm_mul, hm, one_mul]
     exact discCoordinate_norm_le_one upper node hε hp)
 
+omit [FiniteDimensional ℝ E] [BoundarylessManifold I M] [CompactSpace M] in
 theorem markedDiscMap_attached_boundary (d : AttachedDisc x upper) (node s : ℝ) {ε : ℝ}
     (hε : 0 < ε) :
     markedDiscMap d node ε (s, sideTime upper) ∈ sideBrane L₀ L₁ upper := by
   apply d.disc.boundary
+  change (d.mark : ℂ) * discCoordinate upper node ε (s, sideTime upper) ∈ discBoundary
   rw [discBoundary, mem_sphere_zero_iff_norm, norm_mul,
     show ‖(d.mark : ℂ)‖ = 1 by simpa only [discBoundary, mem_sphere_zero_iff_norm] using d.mark.property]
   simpa only [sideTime, one_mul] using discCoordinate_attach_norm upper node s hε
 
+omit [FiniteDimensional ℝ E] [BoundarylessManifold I M] [CompactSpace M] in
 theorem markedDiscMap_opposite_boundary (d : AttachedDisc x upper) (node ε s : ℝ) :
     markedDiscMap d node ε (s, if upper then 0 else 1) = x.val (sideEndpoint upper) := by
   unfold markedDiscMap
   rw [discCoordinate_opposite_edge, mul_one]
   exact d.at_node
 
+omit [FiniteDimensional ℝ E] [BoundarylessManifold I M] [CompactSpace M] in
 theorem markedDiscMap_eq_node_of_far (d : AttachedDisc x upper) (node ε : ℝ)
     {p : ℝ × ℝ} (hp : 1 / 4 ≤ |p.1 - node|) :
     markedDiscMap d node ε p = x.val (sideEndpoint upper) := by
@@ -168,7 +174,7 @@ theorem physicalMap_rescaled_core (hω : form.IsNondegenerate) (d : AttachedDisc
     chordFlow A (rescaledPoint upper node ε z).2 (sideTime upper)
       (physicalMap d node ε (rescaledPoint upper node ε z)) =
         d.disc ((d.mark : ℂ) * standardCayley z) := by
-  rw [physicalMap_reverseFlow]
+  rw [physicalMap_reverseFlow hω]
   unfold markedDiscMap
   rw [discCoordinate_rescaled_core upper node hε z hcore]
 
