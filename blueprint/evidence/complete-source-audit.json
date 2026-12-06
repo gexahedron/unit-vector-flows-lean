@@ -12,11 +12,11 @@
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
   "activeNodeCount": 608,
-  "activeEdgeCount": 1404,
+  "activeEdgeCount": 1407,
   "statusCounts": {
-    "proved": 501,
-    "open": 103,
-    "conditional": 4
+    "proved": 503,
+    "open": 102,
+    "conditional": 3
   },
   "partitionVerdicts": {
     "foundations": {
@@ -36496,171 +36496,69 @@
       ]
     },
     "cross-block-bubbles--relative-chain-energy-index": {
-      "nodeSha256": "ac91a32623c3b3afab792a9fa93fd41336ef241272b26f60924887bfbc582e3a",
+      "nodeSha256": "7e2324c649c45d6b63356d3f77d8c2db913362288ec4f82ed9b79e812d722507",
       "reviewBasis": [
         "edge_b",
         "nativePaperFrontier",
-        "cylindricalRetyping"
+        "cylindricalRetyping",
+        "cylindricalChainEnergyIndex"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Unconditional/CrossBlock/Interface.lean",
-          "declaration": "RelativeChainEnergyIndex",
-          "line": 119,
-          "materialHypotheses": "Every actual source strip and nonempty finite same-ended matched chain, under one physical selection."
+          "path": "JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberEnergyIndex.lean",
+          "declaration": "retainedData_outgoing_relativeChainEnergyIndex",
+          "line": 88,
+          "materialHypotheses": "The retained data (EndMembers, the test window, R < 1/8) and a selection on the outgoing profile of the member. Every stage.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberEnergyIndex.lean",
+          "declaration": "retainedData_incoming_relativeChainEnergyIndex",
+          "line": 116,
+          "materialHypotheses": "The retained data, edge ∉ s, and a selection on the incoming profile of the member.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberEnergyIndexCore.lean",
+          "declaration": "retainedData_relativeChainEnergyIndex_of_profile",
+          "line": 225,
+          "materialHypotheses": "A smooth test profile, the two factor calibrations on the original factor branes, the tangent transversality of the two literal embeddings, and a selection.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberEnergyIndexCore.lean",
+          "declaration": "relativeChainEnergyIndex_of_range_eq",
+          "line": 74,
+          "materialHypotheses": "Two pairs of labels of the same two embeddings, each with its range equalities, and the identity for every selection on the first pair.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberEnergyIndexCore.lean",
+          "declaration": "relativeChainEnergyIndex_weightedIndex",
+          "line": 108,
+          "materialHypotheses": "The identity for the selection, a strip, a matched chain, and certified weighted sections of the strip and of every level.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberEnergyIndexSelected.lean",
+          "declaration": "selectedStageEnergyIndex",
+          "line": 103,
+          "materialHypotheses": "Retained selection windows, a stage and a Hilbert parameter.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberEnergyIndexSelected.lean",
+          "declaration": "select_originalPacket_regularCylindricalMembers_energyIndex",
+          "line": 116,
+          "materialHypotheses": "The hypotheses of the closing theorem of the all-strip regularity selection, unchanged.",
+          "role": "proof"
         },
         {
           "path": "JainFirst/Unconditional/CrossBlock/Energy/FactorReductionFinal.lean",
           "declaration": "relativeChainEnergyIndex_of_factors'",
           "line": 99,
-          "materialHypotheses": "R in(0,1/8); smooth profile; closed Lagrangian P,Q, Q nonempty; original tangent-plane sections; zeroH A; full transverse chords; actual LowerFactorMaslovArea and RestFactorMaslovArea; same selection."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalFactorAbsolute.lean",
-          "declaration": "JainFirst.Pairwise.NativeCylindricalFactor.area_eq_pi_winding_of_double_lifts",
-          "line": 81,
-          "sourceSha256": "59166542330c30af41676b3f2ff59e57f3f35a882ed95835cce67acf84aed86a",
-          "materialHypotheses": "Fix the SAME selected zero-H cylindrical datum A, its literal full lower/upper analytic embeddings and complete finite transverse chord carrier, with one original positive δ in the carrier-wide interval. For each actual source/profile v retain its own physical section Cᵥ, HasFDerivAt Cᵥ.sectionMap Cᵥ.linearization 0 and actual Fredholm index m(v); these same operators are used throughout. Quantify over every nonempty finite matched chain, stationary levels allowed, with both full original exterior chord equalities and exact intermediate chord matching. Derive the closed source-minus-chain class, telescoping determinant/chord corrections and full-product area/Maslov normalization. Do not assume source/chain class conservation, an index budget, an arbitrary grading, regularity/onto-ness, or a compact/trine/continuation index substitution."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalFactorAudit.lean",
-          "declaration": "run_cmd exhaustive actual-origin/export/kind/recursive-axiom audit",
-          "line": 1,
-          "sourceSha256": "421b9e5754457de6ef2045691e8867ed61b8a2d008b5e8269aa614f8cf233958",
-          "materialHypotheses": "Fix the SAME selected zero-H cylindrical datum A, its literal full lower/upper analytic embeddings and complete finite transverse chord carrier, with one original positive δ in the carrier-wide interval. For each actual source/profile v retain its own physical section Cᵥ, HasFDerivAt Cᵥ.sectionMap Cᵥ.linearization 0 and actual Fredholm index m(v); these same operators are used throughout. Quantify over every nonempty finite matched chain, stationary levels allowed, with both full original exterior chord equalities and exact intermediate chord matching. Derive the closed source-minus-chain class, telescoping determinant/chord corrections and full-product area/Maslov normalization. Do not assume source/chain class conservation, an index budget, an arbitrary grading, regularity/onto-ness, or a compact/trine/continuation index substitution."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalFactorContracts.lean",
-          "declaration": "JainFirst.Pairwise.NativeCylindricalFactor.remaining_existingFactorEvenPeriods",
-          "line": 70,
-          "sourceSha256": "6fbe4f2f59329e7f494ea987134588606e841004e3aab140b25e6fc296f621b0",
-          "materialHypotheses": "Fix the SAME selected zero-H cylindrical datum A, its literal full lower/upper analytic embeddings and complete finite transverse chord carrier, with one original positive δ in the carrier-wide interval. For each actual source/profile v retain its own physical section Cᵥ, HasFDerivAt Cᵥ.sectionMap Cᵥ.linearization 0 and actual Fredholm index m(v); these same operators are used throughout. Quantify over every nonempty finite matched chain, stationary levels allowed, with both full original exterior chord equalities and exact intermediate chord matching. Derive the closed source-minus-chain class, telescoping determinant/chord corrections and full-product area/Maslov normalization. Do not assume source/chain class conservation, an index budget, an arbitrary grading, regularity/onto-ness, or a compact/trine/continuation index substitution."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalFactorContractsAudit.lean",
-          "declaration": "run_cmd exhaustive actual-origin/export/kind/recursive-axiom audit",
-          "line": 1,
-          "sourceSha256": "bd184c6d28889a2bc7e420cc04eed670796437c518684561ca4818fcf19e4a60",
-          "materialHypotheses": "Fix the SAME selected zero-H cylindrical datum A, its literal full lower/upper analytic embeddings and complete finite transverse chord carrier, with one original positive δ in the carrier-wide interval. For each actual source/profile v retain its own physical section Cᵥ, HasFDerivAt Cᵥ.sectionMap Cᵥ.linearization 0 and actual Fredholm index m(v); these same operators are used throughout. Quantify over every nonempty finite matched chain, stationary levels allowed, with both full original exterior chord equalities and exact intermediate chord matching. Derive the closed source-minus-chain class, telescoping determinant/chord corrections and full-product area/Maslov normalization. Do not assume source/chain class conservation, an index budget, an arbitrary grading, regularity/onto-ness, or a compact/trine/continuation index substitution."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalFactorCoordinateInverse.lean",
-          "declaration": "JainFirst.Pairwise.NativeCylindricalFactor.continuous_edgeInverseDeterminantFibreEquiv",
-          "line": 110,
-          "sourceSha256": "cd7d7aa558f342b70365136bf36dd55c5cfdd83a87935e9cdd6c4529b5f5973f",
-          "materialHypotheses": "Fix the SAME selected zero-H cylindrical datum A, its literal full lower/upper analytic embeddings and complete finite transverse chord carrier, with one original positive δ in the carrier-wide interval. For each actual source/profile v retain its own physical section Cᵥ, HasFDerivAt Cᵥ.sectionMap Cᵥ.linearization 0 and actual Fredholm index m(v); these same operators are used throughout. Quantify over every nonempty finite matched chain, stationary levels allowed, with both full original exterior chord equalities and exact intermediate chord matching. Derive the closed source-minus-chain class, telescoping determinant/chord corrections and full-product area/Maslov normalization. Do not assume source/chain class conservation, an index budget, an arbitrary grading, regularity/onto-ness, or a compact/trine/continuation index substitution."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalFactorCoordinates.lean",
-          "declaration": "JainFirst.Pairwise.NativeCylindricalFactor.edgeDeterminantRegrouping",
-          "line": 184,
-          "sourceSha256": "0184b595048d61149fe5ea06740dc69998148d1ce59d16ecbfc1538e01a4861a",
-          "materialHypotheses": "Fix the SAME selected zero-H cylindrical datum A, its literal full lower/upper analytic embeddings and complete finite transverse chord carrier, with one original positive δ in the carrier-wide interval. For each actual source/profile v retain its own physical section Cᵥ, HasFDerivAt Cᵥ.sectionMap Cᵥ.linearization 0 and actual Fredholm index m(v); these same operators are used throughout. Quantify over every nonempty finite matched chain, stationary levels allowed, with both full original exterior chord equalities and exact intermediate chord matching. Derive the closed source-minus-chain class, telescoping determinant/chord corrections and full-product area/Maslov normalization. Do not assume source/chain class conservation, an index budget, an arbitrary grading, regularity/onto-ness, or a compact/trine/continuation index substitution."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalFactorDiscArea.lean",
-          "declaration": "JainFirst.Pairwise.NativeCylindricalFactor.factor_disc_area_eq",
-          "line": 60,
-          "sourceSha256": "02a21bec67ebd3ba41efd954e3cee1dc3fdc35abbb92263349905d1bd1cbf085",
-          "materialHypotheses": "Fix the SAME selected zero-H cylindrical datum A, its literal full lower/upper analytic embeddings and complete finite transverse chord carrier, with one original positive δ in the carrier-wide interval. For each actual source/profile v retain its own physical section Cᵥ, HasFDerivAt Cᵥ.sectionMap Cᵥ.linearization 0 and actual Fredholm index m(v); these same operators are used throughout. Quantify over every nonempty finite matched chain, stationary levels allowed, with both full original exterior chord equalities and exact intermediate chord matching. Derive the closed source-minus-chain class, telescoping determinant/chord corrections and full-product area/Maslov normalization. Do not assume source/chain class conservation, an index budget, an arbitrary grading, regularity/onto-ness, or a compact/trine/continuation index substitution."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalFactorLower.lean",
-          "declaration": "JainFirst.Pairwise.NativeCylindricalFactor.movedLower_factorMaslovArea",
-          "line": 165,
-          "sourceSha256": "c03f803e67a127484e98283b76591103985b4f259c7952bf304aaac134a2e860",
-          "materialHypotheses": "Fix the SAME selected zero-H cylindrical datum A, its literal full lower/upper analytic embeddings and complete finite transverse chord carrier, with one original positive δ in the carrier-wide interval. For each actual source/profile v retain its own physical section Cᵥ, HasFDerivAt Cᵥ.sectionMap Cᵥ.linearization 0 and actual Fredholm index m(v); these same operators are used throughout. Quantify over every nonempty finite matched chain, stationary levels allowed, with both full original exterior chord equalities and exact intermediate chord matching. Derive the closed source-minus-chain class, telescoping determinant/chord corrections and full-product area/Maslov normalization. Do not assume source/chain class conservation, an index budget, an arbitrary grading, regularity/onto-ness, or a compact/trine/continuation index substitution."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalFactorLowerPeriods.lean",
-          "declaration": "JainFirst.Pairwise.NativeCylindricalFactor.movedLower_factorEvenPeriods",
-          "line": 72,
-          "sourceSha256": "722f89453bfd36dd5d56b676a503793a9dfcd67ec9ddf2ea31051673c1c958c4",
-          "materialHypotheses": "Fix the SAME selected zero-H cylindrical datum A, its literal full lower/upper analytic embeddings and complete finite transverse chord carrier, with one original positive δ in the carrier-wide interval. For each actual source/profile v retain its own physical section Cᵥ, HasFDerivAt Cᵥ.sectionMap Cᵥ.linearization 0 and actual Fredholm index m(v); these same operators are used throughout. Quantify over every nonempty finite matched chain, stationary levels allowed, with both full original exterior chord equalities and exact intermediate chord matching. Derive the closed source-minus-chain class, telescoping determinant/chord corrections and full-product area/Maslov normalization. Do not assume source/chain class conservation, an index budget, an arbitrary grading, regularity/onto-ness, or a compact/trine/continuation index substitution."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalFactorLowerTopology.lean",
-          "declaration": "JainFirst.Pairwise.NativeCylindricalFactor.embeddedTrineProduct_relative_double_lifts",
-          "line": 42,
-          "sourceSha256": "85ab09c94181aac2af29e0537ebeae8d140293f9c0e40e2595d8f3ec951ce388",
-          "materialHypotheses": "Fix the SAME selected zero-H cylindrical datum A, its literal full lower/upper analytic embeddings and complete finite transverse chord carrier, with one original positive δ in the carrier-wide interval. For each actual source/profile v retain its own physical section Cᵥ, HasFDerivAt Cᵥ.sectionMap Cᵥ.linearization 0 and actual Fredholm index m(v); these same operators are used throughout. Quantify over every nonempty finite matched chain, stationary levels allowed, with both full original exterior chord equalities and exact intermediate chord matching. Derive the closed source-minus-chain class, telescoping determinant/chord corrections and full-product area/Maslov normalization. Do not assume source/chain class conservation, an index budget, an arbitrary grading, regularity/onto-ness, or a compact/trine/continuation index substitution."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalFactorPeriods.lean",
-          "declaration": "JainFirst.Pairwise.NativeCylindricalFactor.exists_even_area_character",
-          "line": 89,
-          "sourceSha256": "39a39160854dd5d87f57c1802a13b52bc9a5b4bbf40a23243c6b6b6a4ea95e24",
-          "materialHypotheses": "Fix the SAME selected zero-H cylindrical datum A, its literal full lower/upper analytic embeddings and complete finite transverse chord carrier, with one original positive δ in the carrier-wide interval. For each actual source/profile v retain its own physical section Cᵥ, HasFDerivAt Cᵥ.sectionMap Cᵥ.linearization 0 and actual Fredholm index m(v); these same operators are used throughout. Quantify over every nonempty finite matched chain, stationary levels allowed, with both full original exterior chord equalities and exact intermediate chord matching. Derive the closed source-minus-chain class, telescoping determinant/chord corrections and full-product area/Maslov normalization. Do not assume source/chain class conservation, an index budget, an arbitrary grading, regularity/onto-ness, or a compact/trine/continuation index substitution."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalFactorRemaining.lean",
-          "declaration": "JainFirst.Pairwise.NativeCylindricalFactor.remaining_factorMaslovArea",
-          "line": 42,
-          "sourceSha256": "f9a8d4cdd095e6053bb59695c62e6f54e162b97ff66b12291d401eb635a88adf",
-          "materialHypotheses": "Fix the SAME selected zero-H cylindrical datum A, its literal full lower/upper analytic embeddings and complete finite transverse chord carrier, with one original positive δ in the carrier-wide interval. For each actual source/profile v retain its own physical section Cᵥ, HasFDerivAt Cᵥ.sectionMap Cᵥ.linearization 0 and actual Fredholm index m(v); these same operators are used throughout. Quantify over every nonempty finite matched chain, stationary levels allowed, with both full original exterior chord equalities and exact intermediate chord matching. Derive the closed source-minus-chain class, telescoping determinant/chord corrections and full-product area/Maslov normalization. Do not assume source/chain class conservation, an index budget, an arbitrary grading, regularity/onto-ness, or a compact/trine/continuation index substitution."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalFactorRemainingArea.lean",
-          "declaration": "JainFirst.Pairwise.NativeCylindricalFactor.remainingStageSlice_area",
-          "line": 46,
-          "sourceSha256": "8b49d1af45fcb70fe1e2d07d91923fe43543e77a5bdfeb12dac59e17107b9b46",
-          "materialHypotheses": "Fix the SAME selected zero-H cylindrical datum A, its literal full lower/upper analytic embeddings and complete finite transverse chord carrier, with one original positive δ in the carrier-wide interval. For each actual source/profile v retain its own physical section Cᵥ, HasFDerivAt Cᵥ.sectionMap Cᵥ.linearization 0 and actual Fredholm index m(v); these same operators are used throughout. Quantify over every nonempty finite matched chain, stationary levels allowed, with both full original exterior chord equalities and exact intermediate chord matching. Derive the closed source-minus-chain class, telescoping determinant/chord corrections and full-product area/Maslov normalization. Do not assume source/chain class conservation, an index budget, an arbitrary grading, regularity/onto-ness, or a compact/trine/continuation index substitution."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalFactorRemainingAudit.lean",
-          "declaration": "run_cmd exhaustive actual-origin/export/kind/recursive-axiom audit",
-          "line": 1,
-          "sourceSha256": "7a295ca329da0afd715e2fdb24ad7b4cc2a2ed2f531e5bdf0b50e1f932547314",
-          "materialHypotheses": "Fix the SAME selected zero-H cylindrical datum A, its literal full lower/upper analytic embeddings and complete finite transverse chord carrier, with one original positive δ in the carrier-wide interval. For each actual source/profile v retain its own physical section Cᵥ, HasFDerivAt Cᵥ.sectionMap Cᵥ.linearization 0 and actual Fredholm index m(v); these same operators are used throughout. Quantify over every nonempty finite matched chain, stationary levels allowed, with both full original exterior chord equalities and exact intermediate chord matching. Derive the closed source-minus-chain class, telescoping determinant/chord corrections and full-product area/Maslov normalization. Do not assume source/chain class conservation, an index budget, an arbitrary grading, regularity/onto-ness, or a compact/trine/continuation index substitution."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalFactorRemainingGeometry.lean",
-          "declaration": "JainFirst.Pairwise.NativeCylindricalFactor.remainingStageSlicePairMap",
-          "line": 182,
-          "sourceSha256": "b44b78a591440c3171573d5d38ba7ae418bd4ccc872c711f1e8369168ce78616",
-          "materialHypotheses": "Fix the SAME selected zero-H cylindrical datum A, its literal full lower/upper analytic embeddings and complete finite transverse chord carrier, with one original positive δ in the carrier-wide interval. For each actual source/profile v retain its own physical section Cᵥ, HasFDerivAt Cᵥ.sectionMap Cᵥ.linearization 0 and actual Fredholm index m(v); these same operators are used throughout. Quantify over every nonempty finite matched chain, stationary levels allowed, with both full original exterior chord equalities and exact intermediate chord matching. Derive the closed source-minus-chain class, telescoping determinant/chord corrections and full-product area/Maslov normalization. Do not assume source/chain class conservation, an index budget, an arbitrary grading, regularity/onto-ness, or a compact/trine/continuation index substitution."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalFactorRemainingPeriods.lean",
-          "declaration": "JainFirst.Pairwise.NativeCylindricalFactor.remaining_factorEvenPeriods",
-          "line": 76,
-          "sourceSha256": "01e4297997d76d08dafdab1346769691f9e6e152c9f017ff975ea467e77f4021",
-          "materialHypotheses": "Fix the SAME selected zero-H cylindrical datum A, its literal full lower/upper analytic embeddings and complete finite transverse chord carrier, with one original positive δ in the carrier-wide interval. For each actual source/profile v retain its own physical section Cᵥ, HasFDerivAt Cᵥ.sectionMap Cᵥ.linearization 0 and actual Fredholm index m(v); these same operators are used throughout. Quantify over every nonempty finite matched chain, stationary levels allowed, with both full original exterior chord equalities and exact intermediate chord matching. Derive the closed source-minus-chain class, telescoping determinant/chord corrections and full-product area/Maslov normalization. Do not assume source/chain class conservation, an index budget, an arbitrary grading, regularity/onto-ness, or a compact/trine/continuation index substitution."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalFactorRemainingTangents.lean",
-          "declaration": "JainFirst.Pairwise.NativeCylindricalFactor.remainingStage_nativeTangent_map",
-          "line": 133,
-          "sourceSha256": "a4e372fec0e26c1b7b5807831fc324477eefb2d94b57951eb19086313baf768a",
-          "materialHypotheses": "Fix the SAME selected zero-H cylindrical datum A, its literal full lower/upper analytic embeddings and complete finite transverse chord carrier, with one original positive δ in the carrier-wide interval. For each actual source/profile v retain its own physical section Cᵥ, HasFDerivAt Cᵥ.sectionMap Cᵥ.linearization 0 and actual Fredholm index m(v); these same operators are used throughout. Quantify over every nonempty finite matched chain, stationary levels allowed, with both full original exterior chord equalities and exact intermediate chord matching. Derive the closed source-minus-chain class, telescoping determinant/chord corrections and full-product area/Maslov normalization. Do not assume source/chain class conservation, an index budget, an arbitrary grading, regularity/onto-ness, or a compact/trine/continuation index substitution."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalFactorRemainingWinding.lean",
-          "declaration": "JainFirst.Pairwise.NativeCylindricalFactor.remainingStageSlice_maslov",
-          "line": 101,
-          "sourceSha256": "556382293650d5ed3a2659c3545f60510602ac8ceca3765e6b6007bc8ea8af2e",
-          "materialHypotheses": "Fix the SAME selected zero-H cylindrical datum A, its literal full lower/upper analytic embeddings and complete finite transverse chord carrier, with one original positive δ in the carrier-wide interval. For each actual source/profile v retain its own physical section Cᵥ, HasFDerivAt Cᵥ.sectionMap Cᵥ.linearization 0 and actual Fredholm index m(v); these same operators are used throughout. Quantify over every nonempty finite matched chain, stationary levels allowed, with both full original exterior chord equalities and exact intermediate chord matching. Derive the closed source-minus-chain class, telescoping determinant/chord corrections and full-product area/Maslov normalization. Do not assume source/chain class conservation, an index budget, an arbitrary grading, regularity/onto-ness, or a compact/trine/continuation index substitution."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalFactorTransport.lean",
-          "declaration": "JainFirst.Pairwise.NativeCylindricalFactor.factorArea_transport",
-          "line": 66,
-          "sourceSha256": "7a8a5fe53bc4424f01b9d380d5db4affdc3c914d5f84101a1776a876b401cece",
-          "materialHypotheses": "Fix the SAME selected zero-H cylindrical datum A, its literal full lower/upper analytic embeddings and complete finite transverse chord carrier, with one original positive δ in the carrier-wide interval. For each actual source/profile v retain its own physical section Cᵥ, HasFDerivAt Cᵥ.sectionMap Cᵥ.linearization 0 and actual Fredholm index m(v); these same operators are used throughout. Quantify over every nonempty finite matched chain, stationary levels allowed, with both full original exterior chord equalities and exact intermediate chord matching. Derive the closed source-minus-chain class, telescoping determinant/chord corrections and full-product area/Maslov normalization. Do not assume source/chain class conservation, an index budget, an arbitrary grading, regularity/onto-ness, or a compact/trine/continuation index substitution."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalFactorTrine.lean",
-          "declaration": "JainFirst.Pairwise.NativeCylindricalFactor.trineProduct_factorMaslovArea",
-          "line": 105,
-          "sourceSha256": "ae5b93962cb8be61b9dbb028ef6bdee04e58466023f152f7cb41b404d36c1c87",
-          "materialHypotheses": "Fix the SAME selected zero-H cylindrical datum A, its literal full lower/upper analytic embeddings and complete finite transverse chord carrier, with one original positive δ in the carrier-wide interval. For each actual source/profile v retain its own physical section Cᵥ, HasFDerivAt Cᵥ.sectionMap Cᵥ.linearization 0 and actual Fredholm index m(v); these same operators are used throughout. Quantify over every nonempty finite matched chain, stationary levels allowed, with both full original exterior chord equalities and exact intermediate chord matching. Derive the closed source-minus-chain class, telescoping determinant/chord corrections and full-product area/Maslov normalization. Do not assume source/chain class conservation, an index budget, an arbitrary grading, regularity/onto-ness, or a compact/trine/continuation index substitution."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCylindricalFactorWinding.lean",
-          "declaration": "JainFirst.Pairwise.NativeCylindricalFactor.inverseBundleSection_winding",
-          "line": 62,
-          "sourceSha256": "a9a4a6c010d968b012a7fe39c4bf40790c6b0587eb72d414caeafc41335b3348",
-          "materialHypotheses": "Fix the SAME selected zero-H cylindrical datum A, its literal full lower/upper analytic embeddings and complete finite transverse chord carrier, with one original positive δ in the carrier-wide interval. For each actual source/profile v retain its own physical section Cᵥ, HasFDerivAt Cᵥ.sectionMap Cᵥ.linearization 0 and actual Fredholm index m(v); these same operators are used throughout. Quantify over every nonempty finite matched chain, stationary levels allowed, with both full original exterior chord equalities and exact intermediate chord matching. Derive the closed source-minus-chain class, telescoping determinant/chord corrections and full-product area/Maslov normalization. Do not assume source/chain class conservation, an index budget, an arbitrary grading, regularity/onto-ness, or a compact/trine/continuation index substitution."
+          "materialHypotheses": "The literal product cylinder: R < 1/8, closed Lagrangian factor branes with nonempty remaining brane, sections carrying the tangent planes, zero Hamiltonian, Lagrangian embeddings, tangent transversality at chord points, and the two factor calibrations.",
+          "role": "proof"
         }
       ]
     },
@@ -36734,9 +36632,10 @@
       ]
     },
     "cross-block-bubbles--residual-chain-index": {
-      "nodeSha256": "cf660a9d7db0fb410ca2493d6fed18a07e5bb16e56e4aa90b1eb36fff6c2e584",
+      "nodeSha256": "31a2a54bc80dd332150d2519396cabce38aaf92362d67b66f89babf74abfd49f",
       "reviewBasis": [
-        "edge_b"
+        "edge_b",
+        "cylindricalChainEnergyIndex"
       ],
       "sourceChecks": [
         {
@@ -40179,13 +40078,14 @@
       ]
     },
     "cross-block-equation--rigid-finiteness": {
-      "nodeSha256": "ff1e1eea21bde2cffaff65ff95148f7d08c59328f48ca08c67f054726f0ee0f8",
+      "nodeSha256": "6e54ee54dff04a687073f8fdbf8de247dbf738005b6d9aaea87ed19a33a60656",
       "reviewBasis": [
         "integration-overrides/70-rigid-cross-block.json",
         "cylindricalRetyping",
         "evidence/cylindrical-rigid.json",
         "evidence/cylindrical-rigid-referee.md",
-        "evidence/cylindrical-rigid-recovery.md"
+        "evidence/cylindrical-rigid-recovery.md",
+        "cylindricalChainEnergyIndex"
       ],
       "sourceChecks": [
         {
@@ -40271,6 +40171,20 @@
           "line": 215,
           "declaration": "retainedData_incoming_indexOneQuotient_finite",
           "materialHypotheses": "Original same datum, section family, weight and full endpoints; the deduction retains the same-selection RelativeChainEnergyIndex and AllStripsRegular. Literal retained-member applications supply the actual geometry and window; incoming requires exactly edge notin s."
+        },
+        {
+          "path": "JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFiniteness.lean",
+          "declaration": "select_originalPacket_regularCylindricalMembers_rigidFinite",
+          "line": 144,
+          "materialHypotheses": "The hypotheses of the closing theorem of the all-strip regularity selection, unchanged.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFiniteness.lean",
+          "declaration": "selectedStageRigidFinite",
+          "line": 124,
+          "materialHypotheses": "Retained selection windows, a stage, a Hilbert parameter and SelectedStageParameterRegular.",
+          "role": "proof"
         }
       ]
     },
@@ -45614,7 +45528,14 @@
     "JainFirst/Pairwise/NativeTrinePhysicalPhaseSlicesGraph.lean": "5d91af1b049797b89d48143168fb131f825d1319d6877d0a37ec6ce4b819cb30",
     "JainFirst/Pairwise/NativeTrinePhysicalPhaseSlicesPhysical.lean": "1d6b36f36afaff87f8a8ed0ae0d347d3d1b4718639b6547f360d462c4ff1f177",
     "JainFirst/Pairwise/NativeTrinePhysicalPhaseSlicesIndependence.lean": "3ffa0a7a15f709afab4464efcfde119b70f3bd5c6558762f049c4b73a8a5f68b",
-    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSlices.lean": "0b82c2423d44887620bebefb9c9ef7749eff8bb862c763dfb36f8b15494397d6"
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSlices.lean": "0b82c2423d44887620bebefb9c9ef7749eff8bb862c763dfb36f8b15494397d6",
+    "JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberEnergyIndexCore.lean": "814059c6f63679aaa4d5cbda657330b8d36774a040f84ee7be0869122496ee41",
+    "JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberEnergyIndex.lean": "7fe62098e678bbb9e65987eca190c2f53b768656376c67afc4902d83209ca55e",
+    "JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberEnergyIndexSelected.lean": "4ba0714b7c2449d3c898eb0a646cce645178de56f052009266548cfbde3c8211",
+    "JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberEnergyIndexAudit.lean": "cade75115542ea1f9633a5c3d3e38bef7acbad4763df1e45a3ff20149496144a",
+    "JainFirst/Pairwise/CobordismFixedBoundaryCarriers.lean": "8cd5dde15c7bbe427c139b4c25412b662b172c59bfbba37f1c14a08152422797",
+    "JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFiniteness.lean": "053f27fc2a735e62fd518334efd9cd5495514de075ec2397c06fab4cfba0c78a",
+    "JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFinitenessAudit.lean": "e7e342ed5d8f9eeca836f6720a37aa58f65ced5541493cdc9aca81de730e98fd"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -48048,5 +47969,27 @@
     ],
     "verification": "blueprint/evidence/local-trine-physical-phase-slices.json",
     "change": "Open to Formalized; no graph or layout changes."
+  },
+  "cylindricalChainEnergyIndex": {
+    "date": "2026-12-06",
+    "request": "Owner, 6 Dec 2026: \"Formalize some action (to formalized state) (checking of course that we formalize what is needed for the full formalization of the proof), update blueprint, commit and push.\"",
+    "actions": [
+      "cross-block-bubbles--relative-chain-energy-index",
+      "cross-block-equation--rigid-finiteness",
+      "cross-block-bubbles--residual-chain-index"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "cross-block-bubbles--relative-chain-energy-index is restated as the statement that is proved — the chain energy–index identity on every retained cylindrical member, on the outgoing profile at every stage and on the incoming profile at the stages with edge ∉ s, for every selection — and is recorded as Formalized. It gets arrows from the four proved actions whose theorems its proof applies directly: cylindrical-test-curves--aligned-reference-cylinder, cylindrical-test-curves--actual-brane-attachment, cylindrical-window--hamiltonian and cylindrical-test-curves--label-transversality, and loses the arrow from cylindrical-test-curves--member-chords-finite, which neither the statement nor its proof uses. cross-block-equation--rigid-finiteness, whose two remaining analytic inputs are now Formalized for the same selections, is closed by its unconditional assembly at the selected members and is recorded as Formalized (it was Conditional).",
+    "arrowsAdded": 3,
+    "statusCountsBefore": {
+      "proved": 501,
+      "open": 103,
+      "conditional": 4
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check, in two parts, one per action (research/agents/weight_actions/cylenergyindex/referee/REPORT.md, tracked copy blueprint/evidence/cylindrical-chain-energy-index-referee.md). For cross-block-equation--rigid-finiteness the earlier review of its implementation (evidence/cylindrical-rigid-referee.md) stands; the new review covers the assembly at the selected members. Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the four implementation modules and the two audit modules; the audit modules enforce the three standard axioms for the twelve public theorems. The closure of NativeCylindricalRigidAligned was compiled on the same machine on the same day by strict leanq builds.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/cylindrical-chain-energy-index-before.json"
   }
 }
