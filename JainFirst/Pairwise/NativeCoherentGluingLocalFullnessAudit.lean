@@ -15,8 +15,8 @@ import Lean
 
 Every declaration originating in the four implementation modules, including
 private and generated declarations, is checked recursively against the
-standard three axioms. The sixteen required public heads have their actual
-owners, visibility and declaration kinds checked: fourteen theorems and two
+standard three axioms. The seventeen required public heads have their actual
+owners, visibility and declaration kinds checked: fifteen theorems and two
 definitions. The same-origin check prevents an imported substitute from
 satisfying an expected public head.
 
@@ -54,7 +54,8 @@ run_cmd do
       (`JainFirst.Unconditional.TrineCoherentCorrections.TrineCoherentCorrectionFamily.localFullnessQuotient, "definition"),
       (`JainFirst.Unconditional.TrineCoherentCorrections.TrineCoherentCorrectionFamily.continuous_localFullnessQuotient, "theorem"),
       (`JainFirst.Unconditional.TrineCoherentCorrections.TrineCoherentCorrectionFamily.localFullness_of_nativeQuotientData, "theorem"),
-      (`JainFirst.Unconditional.TrineCoherentCorrections.TrineCoherentCorrectionFamily.localFullness_of_originalPacket, "theorem")]),
+      (`JainFirst.Unconditional.TrineCoherentCorrections.TrineCoherentCorrectionFamily.localFullness_of_originalPacket, "theorem"),
+      (`JainFirst.Unconditional.TrineCoherentCorrections.TrineCoherentCorrectionFamily.localFullness_of_originalPacket_pairClass, "theorem")]),
     (`JainFirst.Pairwise.NativeCoherentGluingLocalFullnessStage, #[
       (`JainFirst.Pairwise.NativeCoherentGluingLocalFullness.selectedStage_exists_realCoordinate_of_index_two, "theorem"),
       (`JainFirst.Pairwise.NativeCoherentGluingLocalFullness.stageNativeQuotientRay, "definition"),
@@ -63,11 +64,11 @@ run_cmd do
 
   unless expected.size == 4 do
     throwError "Native local-fullness audit must check four implementation owners"
-  unless expected.foldl (fun (count : Nat) entry ↦ count + entry.2.size) 0 == 16 do
-    throwError "Native local-fullness audit must check sixteen required public heads"
+  unless expected.foldl (fun (count : Nat) entry ↦ count + entry.2.size) 0 == 17 do
+    throwError "Native local-fullness audit must check seventeen required public heads"
   unless expected.foldl (fun (count : Nat) entry ↦ count +
-      (entry.2.filter (fun requirement ↦ requirement.2 == "theorem")).size) 0 == 14 do
-    throwError "Native local-fullness audit must require fourteen public theorems"
+      (entry.2.filter (fun requirement ↦ requirement.2 == "theorem")).size) 0 == 15 do
+    throwError "Native local-fullness audit must require fifteen public theorems"
   unless expected.foldl (fun (count : Nat) entry ↦ count +
       (entry.2.filter (fun requirement ↦ requirement.2 == "definition")).size) 0 == 2 do
     throwError "Native local-fullness audit must require two public definitions"

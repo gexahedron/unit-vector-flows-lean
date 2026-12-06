@@ -49,6 +49,18 @@ theorem exists_realCoordinate_of_full_index_two
     (hIndex : (fderiv ℝ c.sectionMap z.val).index = 2) :
     ∃ e : OpenPartialHomeomorph (StripModuli input output) ℝ,
       c.quotientChart ⟨z, hZero⟩ ∈ e.source ∧ e (c.quotientChart ⟨z, hZero⟩) = 0 := by
+  letI : NormedAddCommGroup c.slice.ker := by
+    let N := c.slice.ker.normedAddCommGroup
+    have htop : (inferInstance : TopologicalSpace c.slice.ker) =
+        N.toMetricSpace.toUniformSpace.toTopologicalSpace := by rfl
+    exact
+      { toNorm := N.toNorm
+        toAddCommGroup := c.slice.ker.addCommGroup
+        toMetricSpace := N.toMetricSpace.replaceTopology htop
+        dist_eq := N.dist_eq }
+  letI : NormedSpace ℝ c.slice.ker :=
+    { __ := c.slice.ker.module
+      norm_smul_le a x := norm_smul_le a (x.val : StripW1p δ c.planes 4) }
   let : CompleteSpace (StripW1p δ c.planes 4) := Submodule.topologicalClosure.completeSpace _
   let : CompleteSpace c.slice.ker := c.slice.isClosed_ker.completeSpace_coe
   let f : c.slice.ker → StripLp (E := E) 4 := fun x ↦ c.sectionMap x.val
@@ -88,7 +100,7 @@ theorem exists_realCoordinate_of_full_index_two
 when its compactified map is literally that strip's map. -/
 theorem quotient_zero_eq_stripPoint
     (c : StripChart A input output 4 δ) (hReal : c.Realized A input output lower upper)
-    (g : Strip A input output) (hn : g.Nonstationary)
+    (g : Strip input output) (hn : g.Nonstationary)
     (hMap : c.map 0 = g.map) (h0 : (0 : StripW1p δ c.planes 4) ∈ c.region)
     (hZero : c.sectionMap 0 = 0) :
     c.quotientChart ⟨0, hZero⟩ = stripPoint A input output ⟨g, hn⟩ := by
@@ -104,7 +116,7 @@ theorem quotient_zero_eq_stripPoint
 index-two section, at the same weight and with the same full end chords. -/
 theorem exists_realCoordinate_at_strip_of_full_index_two
     (c : StripChart A input output 4 δ) (hReal : c.Realized A input output lower upper)
-    (g : Strip A input output) (hn : g.Nonstationary)
+    (g : Strip input output) (hn : g.Nonstationary)
     (hMap : c.map 0 = g.map) (h0 : (0 : StripW1p δ c.planes 4) ∈ c.region)
     (hZero : c.sectionMap 0 = 0) (hIndex : (fderiv ℝ c.sectionMap 0).index = 2) :
     ∃ e : OpenPartialHomeomorph (StripModuli input output) ℝ,

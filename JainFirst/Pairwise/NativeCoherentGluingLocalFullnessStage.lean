@@ -63,7 +63,7 @@ theorem selectedStage_exists_realCoordinate_of_index_two
     {aL : HilbertParameters} (P : OrdinaryStageFamily G φ axes F aL)
     {δ : ℝ} (hw : StageWeight G φ P δ) (hRegular : AllStripsRegular G φ P hw)
     {stage : Finset E} (hs : stage ≠ ∅) {i o : mixedStageChord G (P.data stage) stage}
-    (u : Strip (P.data stage) i o) (hn : u.Nonstationary)
+    (u : Strip i o) (hn : u.Nonstationary)
     (hIndex : (selectedSection G φ P hw hs u).linearization.index = 2) :
     ∃ e : OpenPartialHomeomorph (StripModuli i o) ℝ,
       stripPoint (P.data stage) i o ⟨u, hn⟩ ∈ e.source ∧

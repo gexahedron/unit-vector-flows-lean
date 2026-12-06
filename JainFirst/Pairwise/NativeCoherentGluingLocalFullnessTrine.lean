@@ -243,4 +243,49 @@ theorem localFullness_of_originalPacket
     (C.continuous_localFullnessQuotient hδ' b hN hn hMap) hInjective ℓ
     curve.coordinate curve.point_mem_coordinate_source hV
 
+/-- The class-addition ancestor supplies the exact spatial index witness
+needed by local fullness. The displayed cap is the already retained witness
+of the original before-datum native index theorem; it is definitionally the
+cap exported by the coherent-index producer. Its inequality must come from
+that one original selection, not from a new choice after `F`, `a`, or `δ`.
+
+This consumer invokes the existing native-index theorem at the same actual
+recovery and the same original two representatives. It neither transfers
+the index from an unrelated section nor assumes that an arbitrary full
+section realization comes with a native quotient chart. -/
+theorem localFullness_of_originalPacket_pairClass
+    {ε : ℝ} (hε : 0 < ε) (hπ : ε < Real.pi)
+    {F : TrineKleinHilbertHeightFamily ε} {a : JainFirst.Analysis.HilbertParameters}
+    (hPacket : OriginalLocalPacket ε hε hπ rate δ F a)
+    (hCap : δ < Classical.choose
+      (exists_trineHeight_family_uniform_gluingNativeIndex ε hε hπ))
+    {A : TrineHeightSourceGluingFiniteFamilyData (F.data a) δ rate} {hδ : 0 ≤ δ}
+    {Csl : ∀ b, TrinePhysicalTwoPhaseSlices (A.branches b).inverse (A.source_data b) hδ}
+    (C : TrineCoherentCorrectionFamily A hδ Csl)
+    (hδ' : 0 < δ) (b : TrineHeightBrokenConfigurations (F.data a))
+    {N : ℝ} (hN : C.neck ≤ N)
+    (hn : ∀ ℓ : Ioi N,
+      ((C.regionalZero b ℓ (hN.trans ℓ.property.le)).nativeStrip hδ').Nonstationary)
+    (hMap : Continuous (fun ℓ : Ioi N ↦
+      (C.regionalZero b ℓ (hN.trans ℓ.property.le)).physicalMap))
+    (hInjective : Injective (C.localFullnessQuotient hδ' b hN hn))
+    (hClass : ∀ ℓ : Ioi N,
+      ((C.regionalZero b ℓ (hN.trans ℓ.property.le)).nativeStrip hδ').polygonClass =
+        (A.branches b).left.representative.polygonClass +
+          (A.branches b).right.representative.polygonClass)
+    (ℓ : Ioi N) {V : Set (Ioi N)} (hV : V ∈ 𝓝 ℓ) :
+    C.localFullnessQuotient hδ' b hN hn '' V ∈
+      𝓝 (C.localFullnessQuotient hδ' b hN hn ℓ) := by
+  refine C.localFullness_of_originalPacket hε hπ hPacket hδ' b hN hn hMap
+    hInjective ?_ ℓ hV
+  intro r
+  obtain ⟨_, _, _, hRegular, _, hAdd, _⟩ := hPacket
+  obtain ⟨native⟩ := (Classical.choose_spec
+    (exists_trineHeight_family_uniform_gluingNativeIndex ε hε hπ)).2
+      (F.data a) (F.height a) (F.roundEnds a) δ hδ' hCap hRegular hAdd
+      (A.branches b).left (A.branches b).right
+      ((C.regionalZero b r (hN.trans r.property.le)).nativeStrip hδ')
+      (hn r) (hClass r)
+  exact ⟨native.transport, native.certified, native.index_two⟩
+
 end JainFirst.Unconditional.TrineCoherentCorrections.TrineCoherentCorrectionFamily
