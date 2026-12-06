@@ -8,15 +8,25 @@ public import JainFirst.Pairwise.NativeCoherentGluingLocalFullnessTrine
 import all JainFirst.Pairwise.NativeCoherentGluingLocalFullnessTrine
 public import JainFirst.Pairwise.NativeCoherentGluingLocalFullnessStage
 import all JainFirst.Pairwise.NativeCoherentGluingLocalFullnessStage
+public import JainFirst.Native.StripChartKernelBoundRealCoordinate
+import all JainFirst.Native.StripChartKernelBoundRealCoordinate
+public import JainFirst.Pairwise.NativeBaseStageLocalFullnessKernel
+import all JainFirst.Pairwise.NativeBaseStageLocalFullnessKernel
+public import JainFirst.Pairwise.NativeBaseStageLocalFullnessProduct
+import all JainFirst.Pairwise.NativeBaseStageLocalFullnessProduct
+public import JainFirst.Pairwise.NativeCoherentGluingLocalFullnessBase
+import all JainFirst.Pairwise.NativeCoherentGluingLocalFullnessBase
+public import JainFirst.Pairwise.NativeCoherentGluingLocalFullnessAllStages
+import all JainFirst.Pairwise.NativeCoherentGluingLocalFullnessAllStages
 import Lean
 
 /-!
 # Exhaustive audit of native local fullness
 
-Every declaration originating in the four implementation modules, including
+Every declaration originating in the nine implementation modules, including
 private and generated declarations, is checked recursively against the
-standard three axioms. The seventeen required public heads have their actual
-owners, visibility and declaration kinds checked: fifteen theorems and two
+standard three axioms. The twenty-eight required public heads have their actual
+owners, visibility and declaration kinds checked: twenty-five theorems and three
 definitions. The same-origin check prevents an imported substitute from
 satisfying an expected public head.
 
@@ -60,18 +70,34 @@ run_cmd do
       (`JainFirst.Pairwise.NativeCoherentGluingLocalFullness.selectedStage_exists_realCoordinate_of_index_two, "theorem"),
       (`JainFirst.Pairwise.NativeCoherentGluingLocalFullness.stageNativeQuotientRay, "definition"),
       (`JainFirst.Pairwise.NativeCoherentGluingLocalFullness.stageCorrection_proper_localFullness, "theorem"),
-      (`JainFirst.Pairwise.NativeCoherentGluingLocalFullness.stageCorrection_proper_isOpenEmbedding, "theorem")])]
+      (`JainFirst.Pairwise.NativeCoherentGluingLocalFullness.stageCorrection_proper_isOpenEmbedding, "theorem")]),
+    (`JainFirst.Native.StripChartKernelBoundRealCoordinate, #[
+      (`JainFirst.Analysis.NativeCurveLocalFullness.not_isolated_of_continuous_injective_ray, "theorem"),
+      (`JainFirst.NativeInterface.V2.StripChart.isolated_of_full_index_one, "theorem"),
+      (`JainFirst.NativeInterface.V2.StripChart.full_index_two_of_kernel_le_two_of_not_isolated, "theorem"),
+      (`JainFirst.NativeInterface.V2.StripChart.exists_realCoordinate_at_strip_of_kernel_le_two_of_not_isolated, "theorem")]),
+    (`JainFirst.Pairwise.NativeBaseStageLocalFullnessKernel, #[
+      (`JainFirst.Pairwise.NativeBaseStageLocalFullness.exists_originalBaseKernelInjection_to_activeFactors, "theorem")]),
+    (`JainFirst.Pairwise.NativeBaseStageLocalFullnessProduct, #[
+      (`JainFirst.Pairwise.NativeBaseStageLocalFullness.baseExterior_ker_finrank_le_two_of_retained_index_two, "theorem")]),
+    (`JainFirst.Pairwise.NativeCoherentGluingLocalFullnessBase, #[
+      (`JainFirst.Pairwise.NativeBaseStageLocalFullness.baseStage_exists_realCoordinate_of_retained_index_two, "theorem")]),
+    (`JainFirst.Pairwise.NativeCoherentGluingLocalFullnessAllStages, #[
+      (`JainFirst.Pairwise.NativeCoherentGluingLocalFullness.stageRecoveredFullIndexTwo, "definition"),
+      (`JainFirst.Pairwise.NativeCoherentGluingLocalFullness.stageCorrection_allStages_exists_realCoordinate, "theorem"),
+      (`JainFirst.Pairwise.NativeCoherentGluingLocalFullness.stageCorrection_allStages_localFullness, "theorem"),
+      (`JainFirst.Pairwise.NativeCoherentGluingLocalFullness.stageCorrection_allStages_isOpenEmbedding, "theorem")])]
 
-  unless expected.size == 4 do
-    throwError "Native local-fullness audit must check four implementation owners"
-  unless expected.foldl (fun (count : Nat) entry ↦ count + entry.2.size) 0 == 17 do
-    throwError "Native local-fullness audit must check seventeen required public heads"
+  unless expected.size == 9 do
+    throwError "Native local-fullness audit must check nine implementation owners"
+  unless expected.foldl (fun (count : Nat) entry ↦ count + entry.2.size) 0 == 28 do
+    throwError "Native local-fullness audit must check twenty-eight required public heads"
   unless expected.foldl (fun (count : Nat) entry ↦ count +
-      (entry.2.filter (fun requirement ↦ requirement.2 == "theorem")).size) 0 == 15 do
-    throwError "Native local-fullness audit must require fifteen public theorems"
+      (entry.2.filter (fun requirement ↦ requirement.2 == "theorem")).size) 0 == 25 do
+    throwError "Native local-fullness audit must require twenty-five public theorems"
   unless expected.foldl (fun (count : Nat) entry ↦ count +
-      (entry.2.filter (fun requirement ↦ requirement.2 == "definition")).size) 0 == 2 do
-    throwError "Native local-fullness audit must require two public definitions"
+      (entry.2.filter (fun requirement ↦ requirement.2 == "definition")).size) 0 == 3 do
+    throwError "Native local-fullness audit must require three public definitions"
   unless expected.foldl (fun (count : Nat) entry ↦ count +
       (entry.2.filter (fun requirement ↦ requirement.2 == "inductive")).size) 0 == 0 do
     throwError "Native local-fullness audit must require no public structures"

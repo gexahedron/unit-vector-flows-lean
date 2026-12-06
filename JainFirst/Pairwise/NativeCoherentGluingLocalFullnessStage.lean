@@ -15,11 +15,10 @@ section; it is not transferred between independently selected charts.
 Index two gives a real coordinate, and continuity plus injectivity of the
 literal correction family's native quotient map gives local fullness.
 
-The all-stage application additionally requires the base-stage chart/index
-attachment. The published base quotient-coverage theorem alone erases
-the relation to the retained product section, so it does not supply that
-attachment. No claim about the full all-stage blueprint action follows
-from the proper-stage theorem alone.
+The companion `NativeCoherentGluingLocalFullnessAllStages` combines this
+proper-stage result with the base-stage kernel comparison. The latter
+retains the original product index and bounds the actual native kernel,
+so it does not assume equality of independently selected chart indices.
 -/
 
 @[expose] public noncomputable section
