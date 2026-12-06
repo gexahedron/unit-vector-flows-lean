@@ -85,8 +85,8 @@ theorem markedDiscMap_attached_boundary (d : AttachedDisc x upper) (node s : ℝ
     (hε : 0 < ε) :
     markedDiscMap d node ε (s, sideTime upper) ∈ sideBrane L₀ L₁ upper := by
   apply d.disc.boundary
-  change (d.mark : ℂ) * discCoordinate upper node ε (s, sideTime upper) ∈ discBoundary
-  rw [discBoundary, mem_sphere_zero_iff_norm, norm_mul,
+  change (d.mark : ℂ) * discCoordinate upper node ε (s, sideTime upper) ∈ sphere (0 : ℂ) 1
+  rw [mem_sphere_zero_iff_norm, norm_mul,
     show ‖(d.mark : ℂ)‖ = 1 by simpa only [discBoundary, mem_sphere_zero_iff_norm] using d.mark.property]
   simpa only [sideTime, one_mul] using discCoordinate_attach_norm upper node s hε
 

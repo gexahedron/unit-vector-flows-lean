@@ -43,6 +43,7 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {form : SmoothTwoForm I M} {A : StripData form} {L₀ L₁ : Set M}
   {x : HamiltonianChord A L₀ L₁} {upper : Bool}
 
+omit [FiniteDimensional ℝ E] [BoundarylessManifold I M] [CompactSpace M] in
 /-- The marked-disc insertion has the original attaching point as its exact
 uniform negative-end limit. -/
 theorem markedDiscMap_tendsto_atBot (d : AttachedDisc x upper) (node ε : ℝ) :
@@ -58,6 +59,7 @@ theorem markedDiscMap_tendsto_atBot (d : AttachedDisc x upper) (node ε : ℝ) :
   rw [markedDiscMap_eq_node_of_far d node ε hfar, dist_self]
   exact hη
 
+omit [FiniteDimensional ℝ E] [BoundarylessManifold I M] [CompactSpace M] in
 /-- The same attaching point is the exact uniform positive-end limit. -/
 theorem markedDiscMap_tendsto_atTop (d : AttachedDisc x upper) (node ε : ℝ) :
     TendstoUniformlyOn (fun s t ↦ markedDiscMap d node ε (s, t))

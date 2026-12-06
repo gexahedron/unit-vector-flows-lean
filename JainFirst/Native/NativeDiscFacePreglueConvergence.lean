@@ -81,6 +81,7 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {form : SmoothTwoForm I M} {A : StripData form} {L₀ L₁ : Set M}
   {x : HamiltonianChord A L₀ L₁} {upper : Bool}
 
+omit [FiniteDimensional ℝ E] [BoundarylessManifold I M] [CompactSpace M] in
 /-- The same original marked disc converges uniformly to its original
 attaching point on every region separated from the insertion node. -/
 theorem markedDiscMap_tendstoUniformlyOn (d : AttachedDisc x upper) (node : ℝ)
