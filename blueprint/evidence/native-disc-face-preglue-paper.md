@@ -130,13 +130,20 @@ does not provide that acceptance.
 
 The ordinary and retained-trine sources have independent full-contract
 reviews. The two added full-carrier adapters have independent root and
-sibling reviews. The combined expanded audit is being independently
-reviewed. The isolated verification helper under `04dd-disc-paper` must
+sibling reviews. The combined expanded audit has passed independent review. The isolated verification helper under `04dd-disc-paper` must
 pin the combined immutable source and freshly compile all five roots.
 It preserves the authenticated checkpoint's compiler/source/import/output
 and recursive replay guards. The earlier three-root run at
-`7e422bf6bc05703b8f57d2dc6367355d00a7695f` is historical validation of that
-earlier inventory and cannot certify the two added roots or expanded audit.
+`7e422bf6bc05703b8f57d2dc6367355d00a7695f`
+([run 47715807500](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47715807500))
+failed at the ordinary adapter before either remaining root was reached.
+It found ambiguous `Pairwise`/`closedStrip` names and elaboration of an
+additive Maslov homomorphism as a function with a dependent domain. The
+repair qualifies the original namespaces and explicitly applies that same
+original homomorphism. It changes no mathematical statement, input or
+required declaration head. Thirty-four prerequisite modules passed and
+were exported separately; no paper root was accepted by this attempt.
+A new combined five-root run is required.
 
 ## Raw construction and downstream obligations
 

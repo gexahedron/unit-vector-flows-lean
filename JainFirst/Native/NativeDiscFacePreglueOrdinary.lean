@@ -28,7 +28,8 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.NativeDiscFacePreglue
 
-open Floer Floer.V4 Pairwise
+open Floer Floer.V4
+open _root_.JainFirst.Pairwise
 open JainFirst.Unconditional.OrdinaryStage
 
 set_option autoImplicit false
@@ -43,8 +44,8 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
 def ordinaryFaceMaslov (s : Finset E) (upper : Bool) :
     DiscClass (sideBrane G.vertexConstraint (edgeStage s) upper) → ℤ := by
   cases upper
-  · exact mixedStageDiscMaslov G φ none
-  · exact mixedStageDiscMaslov G φ (some s)
+  · exact fun A ↦ mixedStageDiscMaslov G φ none A
+  · exact fun A ↦ mixedStageDiscMaslov G φ (some s) A
 
 variable {axes : Dart E → Vec3} {εL : ℝ}
   {F : TrineAmbient.TrineKleinHilbertHeightFamily εL}
@@ -89,7 +90,7 @@ insertion of this same marked representative through the same datum's flow. -/
 theorem ordinaryPreglue_stripMap (a : OrdinaryFaceFibre G φ P s x upper)
     (node : ℝ) {ε : ℝ} (hε : 0 < ε) :
     EqOn (stripMap (ordinaryPreglue a node hε))
-      (physicalMap (fibreDisc a) node ε) closedStrip :=
+      (physicalMap (fibreDisc a) node ε) Floer.closedStrip :=
   fibrePreglue_stripMap (sphereProductForm_isSymplectic (Dart E)).isNondegenerate a node hε
 
 /-- The actual native-square construction retains smooth physical boundaries,
@@ -97,7 +98,7 @@ both full original ends, and both original branes, at every positive scale. -/
 theorem ordinaryPreglue_geometry (a : OrdinaryFaceFibre G φ P s x upper)
     (node : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ContMDiffOn 𝓘(ℝ, ℝ × ℝ) (sphereProductModel (Dart E)) ∞
-        (stripMap (ordinaryPreglue a node hε)) closedStrip ∧
+        (stripMap (ordinaryPreglue a node hε)) Floer.closedStrip ∧
       (∀ t : ChordInterval, ordinaryPreglue a node hε (chordStart, t) = x.val t) ∧
       (∀ t : ChordInterval, ordinaryPreglue a node hε (chordFinish, t) = x.val t) ∧
       (∀ r : ChordInterval, ordinaryPreglue a node hε (r, chordStart) ∈ G.vertexConstraint) ∧
