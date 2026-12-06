@@ -35,7 +35,7 @@ set_option maxHeartbeats 2400000
 
 local instance indexTwoRealCoordinateExponent : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
-variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {form : SmoothTwoForm I M} {A : PairData (form := form)} {L₀ L₁ : Set M}
@@ -44,12 +44,13 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpac
 /-- Full index two on the literal realized chart gives a real coordinate
 at any of its sliced zeros, including a nonzero original centre. -/
 theorem exists_realCoordinate_of_full_index_two
+    [CompleteSpace E]
     (c : StripChart A input output 4 δ) (hReal : c.Realized A input output lower upper)
     (z : c.slice.ker) (hz : z.val ∈ c.region) (hZero : c.sectionMap z.val = 0)
     (hIndex : (fderiv ℝ c.sectionMap z.val).index = 2) :
     ∃ e : OpenPartialHomeomorph (StripModuli input output) ℝ,
       c.quotientChart ⟨z, hZero⟩ ∈ e.source ∧ e (c.quotientChart ⟨z, hZero⟩) = 0 := by
-  letI : NormedAddCommGroup c.slice.ker := by
+  let : NormedAddCommGroup c.slice.ker := by
     let N := c.slice.ker.normedAddCommGroup
     have htop : (inferInstance : TopologicalSpace c.slice.ker) =
         N.toMetricSpace.toUniformSpace.toTopologicalSpace := by rfl
@@ -58,7 +59,7 @@ theorem exists_realCoordinate_of_full_index_two
         toAddCommGroup := c.slice.ker.addCommGroup
         toMetricSpace := N.toMetricSpace.replaceTopology htop
         dist_eq := N.dist_eq }
-  letI : NormedSpace ℝ c.slice.ker :=
+  let : NormedSpace ℝ c.slice.ker :=
     { __ := c.slice.ker.module
       norm_smul_le a x := norm_smul_le a (x.val : StripW1p δ c.planes 4) }
   let : CompleteSpace (StripW1p δ c.planes 4) := Submodule.topologicalClosure.completeSpace _
@@ -115,6 +116,7 @@ theorem quotient_zero_eq_stripPoint
 /-- Real coordinates for the actual native strip represented by the same
 index-two section, at the same weight and with the same full end chords. -/
 theorem exists_realCoordinate_at_strip_of_full_index_two
+    [CompleteSpace E]
     (c : StripChart A input output 4 δ) (hReal : c.Realized A input output lower upper)
     (g : Strip input output) (hn : g.Nonstationary)
     (hMap : c.map 0 = g.map) (h0 : (0 : StripW1p δ c.planes 4) ∈ c.region)
