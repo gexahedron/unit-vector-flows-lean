@@ -17,7 +17,7 @@ new inverse bound and no smaller radius are hypotheses.
 public noncomputable section
 
 open Filter Function Manifold Metric Set TauCeti
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold Matrix.Norms.Operator Topology
 
 namespace JainFirst.Pairwise.TrineAmbient
 
@@ -186,7 +186,7 @@ theorem TrineHeightGluingSplicedSourceData.continuousOn_splicedCompactTube
           feature p ∈ I.neighbourhood ∧
           Φ (feature p, p.2.2) ∈ ball (0 : Fibre) I.chart_radius ∧
           read p = chordFlowChartTube D ψ ((p.2.1.2 : ℝ), Φ (feature p, p.2.2)) := by
-        have hzClosed : z p ∈ closedStrip := p.2.1.2.property
+        have hzClosed : z p ∈ Floer.closedStrip := p.2.1.2.property
         have hm := (C p.1).middle (z p) hzClosed (hzLong p hp.2) p.2.2 hp.1.2.2
         have hParam : stripParameter (a p).toReal = p.2.1.1 := by
           apply stripEndHomeomorph.symm.injective
