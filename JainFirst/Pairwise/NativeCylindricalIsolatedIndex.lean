@@ -58,7 +58,7 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   (selection : MixedStageCobordismRelativeUniformFamilySelection D j₀ j₁ hRange₀ hRange₁ A r η)
 
 local notation "family[" u "]" => family D j₀ j₁ hRange₀ hRange₁ selection u
-local notation "planes[" u "]" => cobordismFixedBoundaryTracePlanes j₀ j₁ u.map
+local notation "planes[" u "]" => cobordismFixedBoundaryTracePlanes j₀ j₁ (Floer.Strip.map u)
   (family[u]).frame.frame (lower_mem_range D j₀ hRange₀ u) (upper_mem_range D j₁ hRange₁ u)
 local notation "m[" u "]" => levelIndex D j₀ j₁ hRange₀ hRange₁ selection u
 
