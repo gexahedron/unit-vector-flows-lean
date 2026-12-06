@@ -55,13 +55,12 @@ local instance allStageLocalFullnessManifold : IsManifold (sphereProductModel D)
   let : ∀ _ : D, IsManifold (𝓡 2) ∞ UnitSphere := fun _ ↦ h
   exact TauCeti.instIsManifoldPi (I := fun _ : D ↦ 𝓡 2) (M := fun _ : D ↦ UnitSphere)
 
-variable {axes : D → Vec3} {ε : ℝ} {F : TrineKleinHilbertHeightFamily ε}
-  {aL : HilbertParameters} {P : OrdinaryStageFamily G φ axes F aL}
-  {δ : ℝ} {hw : StageWeight G φ P δ}
-
 /-- The native strip topology is induced by its compactified map, so
 the original map-continuity input passes to the exact translation quotient. -/
 private theorem continuous_stageNativeQuotientRay
+    {axes : D → Vec3} {ε : ℝ} {F : TrineKleinHilbertHeightFamily ε}
+    {aL : HilbertParameters} {P : OrdinaryStageFamily G φ axes F aL}
+    {δ : ℝ} {hw : StageWeight G φ P δ}
     (C : StageCorrectionFamily P hw) (b : AllStageBrokenConfigurations G φ P)
     (N : ℝ) (hN : C.threshold ≤ N)
     (hNon : ∀ r : Ioi N, (C.nativeStrip b r.val (hN.trans r.property.le)).Nonstationary)
@@ -78,6 +77,9 @@ private theorem continuous_stageNativeQuotientRay
 The proper and base summands use their respective original operators;
 the supplied base product family is fixed before the carrier and neck. -/
 def stageRecoveredFullIndexTwo
+    {axes : D → Vec3} {ε : ℝ} {F : TrineKleinHilbertHeightFamily ε}
+    {aL : HilbertParameters} {P : OrdinaryStageFamily G φ axes F aL}
+    {δ : ℝ} {hw : StageWeight G φ P δ}
     (Qbase : ∀ (i o : mixedStageChord G (P.data ∅) ∅)
       (u : JainFirst.Floer.Strip (P.data ∅) i o),
       RetainedBaseProductChoice G φ F aL P δ i o u)
@@ -94,6 +96,9 @@ def stageRecoveredFullIndexTwo
 stage including the base, has a real coordinate in the original native
 quotient. The cap and packet are the ones retained by initial selection. -/
 theorem stageCorrection_allStages_exists_realCoordinate
+    {axes : D → Vec3} {ε : ℝ} {F : TrineKleinHilbertHeightFamily ε}
+    {aL : HilbertParameters} {P : OrdinaryStageFamily G φ axes F aL}
+    {δ : ℝ} {hw : StageWeight G φ P δ}
     {rate cap : ℝ}
     (hPacket : OriginalLocalPacket ε P.local_pos P.local_lt_pi rate δ F aL)
     (hCap : BaseModelWeightCap G φ ε cap) (hδcap : δ < cap)
@@ -128,6 +133,9 @@ theorem stageCorrection_allStages_exists_realCoordinate
 in the later open neck ray has a neighborhood image in the original
 native quotient. This includes every base-stage broken configuration. -/
 theorem stageCorrection_allStages_localFullness
+    {axes : D → Vec3} {ε : ℝ} {F : TrineKleinHilbertHeightFamily ε}
+    {aL : HilbertParameters} {P : OrdinaryStageFamily G φ axes F aL}
+    {δ : ℝ} {hw : StageWeight G φ P δ}
     {rate cap : ℝ}
     (hPacket : OriginalLocalPacket ε P.local_pos P.local_lt_pi rate δ F aL)
     (hCap : BaseModelWeightCap G φ ε cap) (hδcap : δ < cap)
@@ -154,6 +162,9 @@ theorem stageCorrection_allStages_localFullness
 open neck ray for every member of the complete original carrier. This
 asserts local fullness without a compactification or global collar claim. -/
 theorem stageCorrection_allStages_isOpenEmbedding
+    {axes : D → Vec3} {ε : ℝ} {F : TrineKleinHilbertHeightFamily ε}
+    {aL : HilbertParameters} {P : OrdinaryStageFamily G φ axes F aL}
+    {δ : ℝ} {hw : StageWeight G φ P δ}
     {rate cap : ℝ}
     (hPacket : OriginalLocalPacket ε P.local_pos P.local_lt_pi rate δ F aL)
     (hCap : BaseModelWeightCap G φ ε cap) (hδcap : δ < cap)
