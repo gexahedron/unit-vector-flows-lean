@@ -199,7 +199,7 @@ theorem exists_collarFamily
           (A.branches b).left.representative.polygonClass +
             (A.branches b).right.representative.polygonClass) :
     Nonempty (CollarFamily C hδ') := by
-  letI : Finite (TrineHeightBrokenConfigurations (F.data a)) :=
+  let : Finite (TrineHeightBrokenConfigurations (F.data a)) :=
     finite_brokenConfigurations_of_originalLocalPacket ε hε hπ F a hPacket
   obtain ⟨N₀, hN₀, hNon⟩ := (C.toRegionalFamily hRate).exists_nonstationaryNeck hδ'
   obtain ⟨N₁, _hN₁, hEnergy⟩ := (C.toRegionalFamily hRate).exists_energyNeck_of_class

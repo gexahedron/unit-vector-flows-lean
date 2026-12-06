@@ -12,22 +12,24 @@ public import JainFirst.Pairwise.NativeTrineCoherentCollarSelected
 import all JainFirst.Pairwise.NativeTrineCoherentCollarSelected
 public import JainFirst.Pairwise.NativeOrdinaryCoherentCollarSelected
 import all JainFirst.Pairwise.NativeOrdinaryCoherentCollarSelected
+public import JainFirst.Pairwise.NativeCoherentBrokenCollarInitialSelection
+import all JainFirst.Pairwise.NativeCoherentBrokenCollarInitialSelection
 import Lean
 
 /-!
 # Exhaustive audit of the original coherent broken collars
 
-Every declaration originating in the six implementation modules, including
+Every declaration originating in the seven implementation modules, including
 private and generated declarations, is checked recursively against the
-standard three axioms. The forty-seven required public heads have their
-actual owners, visibility and kernel declaration kinds checked: thirty-four
-theorems, ten definitions and three structure inductives. An imported
+standard three axioms. The fifty-two required public heads have their
+actual owners, visibility and kernel declaration kinds checked: thirty-eight
+theorems, ten definitions and four structure inductives. An imported
 substitute cannot satisfy a required public head.
 
 The scope includes exact reciprocal neck parametrization, the same-family
 ordinary and local-S consumers, restriction to a common later neck, the
 actual selected local-S collar construction and the literal ordinary
-coherent producer attachment. The stronger native compactification
+coherent producer attachment and one original joint initial selection. The stronger native compactification
 obligations retain their separate status. Compiler/source/output acceptance is recorded
 separately; this audit source alone grants no proof status.
 -/
@@ -100,21 +102,27 @@ run_cmd do
     (`JainFirst.Pairwise.NativeOrdinaryCoherentCollarSelected, #[
       (`JainFirst.Pairwise.NativeOrdinaryCoherentCollar.coherent_toGeneral_nativeStrip, "theorem"),
       (`JainFirst.Pairwise.NativeOrdinaryCoherentCollar.exists_collarFamily_of_coherent, "theorem"),
-      (`JainFirst.Pairwise.NativeOrdinaryCoherentCollar.exists_coherentCollars_on_originalStageFamily, "theorem")])]
+      (`JainFirst.Pairwise.NativeOrdinaryCoherentCollar.exists_coherentCollars_on_originalStageFamily, "theorem")]),
+    (`JainFirst.Pairwise.NativeCoherentBrokenCollarInitialSelection, #[
+      (`JainFirst.Pairwise.NativeCoherentBrokenCollarInitialSelection.OriginalTrineCollarSelection, "inductive"),
+      (`JainFirst.Pairwise.NativeCoherentBrokenCollarInitialSelection.selectedWeightOrder_with_originalCoherentTrineCollars, "theorem"),
+      (`JainFirst.Pairwise.NativeCoherentBrokenCollarInitialSelection.OriginalTrineCollarSelection.exists_common_on_regularStageFamily, "theorem"),
+      (`JainFirst.Pairwise.NativeCoherentBrokenCollarInitialSelection.OriginalTrineCollarSelection.exists_common_on_regularMember, "theorem"),
+      (`JainFirst.Pairwise.NativeCoherentBrokenCollarInitialSelection.exists_selectedCommonCollars, "theorem")])]
 
-  unless expected.size == 6 do
-    throwError "Native coherent-broken-collar audit must check six implementation owners"
-  unless expected.foldl (fun (count : Nat) entry ↦ count + entry.2.size) 0 == 47 do
-    throwError "Native coherent-broken-collar audit must check forty-seven required public heads"
+  unless expected.size == 7 do
+    throwError "Native coherent-broken-collar audit must check seven implementation owners"
+  unless expected.foldl (fun (count : Nat) entry ↦ count + entry.2.size) 0 == 52 do
+    throwError "Native coherent-broken-collar audit must check fifty-two required public heads"
   unless expected.foldl (fun (count : Nat) entry ↦ count +
-      (entry.2.filter (fun requirement ↦ requirement.2 == "theorem")).size) 0 == 34 do
-    throwError "Native coherent-broken-collar audit must require thirty-four public theorems"
+      (entry.2.filter (fun requirement ↦ requirement.2 == "theorem")).size) 0 == 38 do
+    throwError "Native coherent-broken-collar audit must require thirty-eight public theorems"
   unless expected.foldl (fun (count : Nat) entry ↦ count +
       (entry.2.filter (fun requirement ↦ requirement.2 == "definition")).size) 0 == 10 do
     throwError "Native coherent-broken-collar audit must require ten public definitions"
   unless expected.foldl (fun (count : Nat) entry ↦ count +
-      (entry.2.filter (fun requirement ↦ requirement.2 == "inductive")).size) 0 == 3 do
-    throwError "Native coherent-broken-collar audit must require three public structures"
+      (entry.2.filter (fun requirement ↦ requirement.2 == "inductive")).size) 0 == 4 do
+    throwError "Native coherent-broken-collar audit must require four public structures"
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut seenOwners : Array Name := #[]
   let mut seenRequired : Array Name := #[]

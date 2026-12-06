@@ -72,7 +72,7 @@ theorem exists_collarFamily_of_originalLocalPacket
     {Csl : ∀ b, TrinePhysicalTwoPhaseSlices (A.branches b).inverse (A.source_data b) hδ}
     (C : TrineCoherentCorrectionFamily A hδ Csl) (hδ' : 0 < δ) (hRate : 0 < rate) :
     Nonempty (CollarFamily C hδ') := by
-  letI : Finite (TrineHeightBrokenConfigurations (F.data a)) :=
+  let : Finite (TrineHeightBrokenConfigurations (F.data a)) :=
     finite_brokenConfigurations_of_originalLocalPacket ε hε hπ F a hPacket
   apply exists_collarFamily hε hπ hPacket hCap C hδ' hRate
   · intro b

@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeOrdinaryPhasePositionPoint
 public import JainFirst.Analysis.StripShiftIntegral
+public import JainFirst.Floer.StripParameterTopology
 public import TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension
 import all JainFirst.Pairwise.MixedStageCompatibleCoreSpatialCoefficientDomain
 import all JainFirst.Native.BlockF2ClosedCore
@@ -53,6 +54,7 @@ local notation "phys" => stripMap u.map
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
+omit [Fintype V] [DecidableEq E] in
 /-- A smooth physical observation agrees with the exact finite-coordinate
 inverse near the entire original strip. Its source support is interior. -/
 theorem exists_ordinarySpatialAveragedKernel
@@ -136,15 +138,19 @@ theorem exists_ordinarySpatialFixedTestKernel
       (∀ z y, z ∉ tsupport β → K (z, y) = 0) ∧
       (∀ z y, ‖y - ι (phys z)‖ < ρ / 2 →
         K (z, y) = β z * ℓ (Q (χ z, y - ι (phys z)))) ∧
-      let m₀ : C(Point, P) := ⟨phys, SpatialStripTube.continuous_stripMap u.map⟩
+      let m₀ : C(Point, P) := ⟨phys, u.map.continuous.comp
+        ((Floer.continuous_stripParameter.comp continuous_fst).prodMk
+          (continuous_projIcc.comp continuous_snd))⟩
       let F := fun (r : ℝ) (m : C(Point, P)) ↦ stripShiftIntegral K (1, 0) (ι ∘ m) r
       F 0 m₀ = 0 ∧ HasDerivAt (fun r ↦ F r m₀) 1 0 ∧ Continuous (uncurry F) ∧
       Continuous (fun p : ℝ × C(Point, P) ↦ deriv (fun r ↦ F r p.2) p.1) ∧
       (∀ a m, DifferentiableAt ℝ (fun r ↦ F r m) a) := by
-  obtain ⟨K, hK, hKS, hKQ⟩ := exists_ordinarySpatialAveragedKernel G φ axes u T β hβ hβS ℓ hρ U hU hFeat Q hQ
+  obtain ⟨K, hK, hKS, hKQ⟩ := exists_ordinarySpatialAveragedKernel G axes u T β hβ hβS ℓ hρ U hU hFeat Q hQ
   let e : Point := (1, 0)
   let c : Point → Amb := ι ∘ phys
-  let m₀ : C(Point, P) := ⟨phys, SpatialStripTube.continuous_stripMap u.map⟩
+  let m₀ : C(Point, P) := ⟨phys, u.map.continuous.comp
+    ((Floer.continuous_stripParameter.comp continuous_fst).prodMk
+      (continuous_projIcc.comp continuous_snd))⟩
   let v (m : C(Point, P)) : Point → Amb := ι ∘ m
   let F (r : ℝ) (m : C(Point, P)) := stripShiftIntegral K e (v m) r
   have hc : ContDiffOn ℝ ∞ c closedStrip :=
