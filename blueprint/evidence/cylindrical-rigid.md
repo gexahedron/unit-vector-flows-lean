@@ -4,9 +4,9 @@
 `cross-block-equation--rigid-finiteness`.
 
 **Verification is pending.** This is a source-reviewed draft. Isolation,
-its focused audit, and the complete exterior-neck module have passed fresh
-strict checks; the remaining new roots and comprehensive audit are waiting
-behind the inherited analytic build.
+its focused audit, complete exterior-neck control, and whole-strip convergence
+have passed fresh strict checks; the remaining new roots and comprehensive
+audit are waiting behind the inherited analytic build.
 The blueprint action remains Open. This report grants no complete-package
 verification or status credit before the exact-source gate passes.
 

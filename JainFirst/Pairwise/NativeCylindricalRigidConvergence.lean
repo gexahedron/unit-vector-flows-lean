@@ -264,7 +264,9 @@ theorem singleProfile_tendsto_quotient
     shiftNativeStrip P input output (c n) ⟨u n, hu n⟩
   have hw : Tendsto w atTop (𝓝 ⟨v, hv⟩) := by
     rw [tendsto_subtype_rng]
-    exact hStrip
+    rw [(IsInducing.induced (fun q : Strip P input output ↦ q.map)).tendsto_nhds_iff]
+    simpa only [Function.comp_def, w, shiftNativeStrip_map,
+      Strip.longitudinalShift_map] using hMap
   have hq := ((isQuotientMap_stripPoint P input output).continuous.tendsto ⟨v, hv⟩).comp hw
   simpa only [Function.comp_def, w, stripPoint_shiftNativeStrip] using hq
 

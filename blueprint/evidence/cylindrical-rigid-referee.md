@@ -116,13 +116,15 @@ This review includes the corrected `nonneg_of_mul_nonneg_right` application with
 
 The `Necks` review also covers explicit `chordStart`/`chordFinish` endpoint forms and a direct public import of the existing `Strip.longitudinalWindowMass` owner, with no theorem statement changes.
 
+The `paper_gap_scout` subagent independently reviewed the corrected final `hw` block in `Convergence`. It first removes the nonstationarity subtype with `tendsto_subtype_rng`, then uses the original topology induced by `Strip.map`. The public `shiftNativeStrip_map` and `Strip.longitudinalShift_map` equalities identify both map sequences with the same `compactStripShift (c n) (u n).map`, so the proof uses the existing `hMap` without unfolding hidden wrappers, changing the topology, or choosing new centres or a new limit. The subsequent continuous projection and shift-invariance equality concern the unchanged original quotient. No theorem statement or import changed; the complete-package verification gates above remain pending and unchanged.
+
 | Source | SHA256 |
 | --- | --- |
 | `JainFirst/Pairwise/NativeCylindricalRigidConcentration.lean` | `687c203437c132a3ce6c5b82bc51870ab773c731b81488d157963004fb4b57ee` |
 | `JainFirst/Pairwise/NativeCylindricalRigidProfiles.lean` | `867a903f8bd3fa56b9606922e1b9eed8ae0e4e1b54c97458e8bee506f37173f1` |
 | `JainFirst/Pairwise/NativeCylindricalRigidProfilesLiteral.lean` | `f4676e0ee2ad63909432942ae1b55c0df8cd1bc4bd9e694cba19fdb269f8d0ab` |
 | `JainFirst/Pairwise/NativeCylindricalRigidNecks.lean` | `b20ce0c63b35a10d30a5e9e28f6efb314e07dbd06eeb4c8dfeb04d072240b6c8` |
-| `JainFirst/Pairwise/NativeCylindricalRigidConvergence.lean` | `ebfb36f366d480dc576c2570dd3ba96c6d74c18f4dc450d3182214fa164cf627` |
+| `JainFirst/Pairwise/NativeCylindricalRigidConvergence.lean` | `8ef6ca3bf5e770f097dbf9e17845106a82bf23034fa99d46f5711663e1806070` |
 | `JainFirst/Pairwise/NativeCylindricalRigidIsolation.lean` | `db35cfe5e9fb18cf90228bdddb0400f2ce0344d366580da855ec03113f021a07` |
 | `JainFirst/Pairwise/NativeCylindricalRigidFiniteness.lean` | `6b1bf8ea9b1dd9777942059ae5dec0034e1a5b0c34902170157944fe6a75aba8` |
 | `JainFirst/Pairwise/NativeCylindricalRigidFinitenessLiteral.lean` | `eff0a10063895b035a9f5ac213c56da3dccda0a9c18a73c79eff945819e8bb51` |
