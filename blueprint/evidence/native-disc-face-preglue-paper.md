@@ -1,152 +1,155 @@
-# Disc-face pregluing at the original ordinary and trine inputs
+# Actual marked-disc pregluing on the original paper carriers
 
-**Status: source reviewed; strict compilation and execution of the paper audit are pending.**
-The original `face-pregluing` action remains **Open**. This report records two
-concrete paper bindings of the explicit geometric construction; it does not
-close the complete required-face pregluing action or assert the Floer equation for the
-trial maps.
+**Status: the full-carrier source is published for independent review and strict compilation.**
+The `face-pregluing` action remains **Open** until the combined five-root run,
+executed exhaustive audit and complete contract review are accepted. No
+downstream analytic action is closed by this report.
 
-The reviewed source consists of three new roots:
+The generic construction has already passed exact-source strict verification
+and independent artifact review; it was merged by [PR #46](https://github.com/gexahedron/unit-vector-flows-lean/pull/46)
+at `5bbd270d15f4296aaee5da176d3b9e7206e350a2`.
+Its accepted mathematical source is
+`cf710d3af9bc60c29540c1d7a9389e6eb9c5884b`.
+See [generic acceptance](native-disc-face-preglue-accepted.json).
 
-| Source | Role | Required public heads |
+## Five roots and four original input carriers
+
+| Source | Original input and construction | Required public heads |
 | --- | --- | ---: |
-| [NativeDiscFacePreglueOrdinary.lean](../../JainFirst/Native/NativeDiscFacePreglueOrdinary.lean) | Every stage of the same original ordinary family, with its complete original disc fibres | 9: 3 definitions, 6 theorems |
-| [NativeDiscFacePreglueTrine.lean](../../JainFirst/Native/NativeDiscFacePreglueTrine.lean) | The retained original disc, node and principal strip of an actual trine critical configuration | 19: 2 definitions, 17 theorems |
-| [NativeDiscFacePregluePaperAudit.lean](../../JainFirst/Native/NativeDiscFacePregluePaperAudit.lean) | Exhaustive actual-origin and recursive axiom audit of the two adapters | 2 implementation origins, 28 required public heads |
+| [NativeDiscFacePreglueOrdinary.lean](../../JainFirst/Native/NativeDiscFacePreglueOrdinary.lean) | Complete original vertex/stage fibres of the same ordinary family, at every stage including the empty stage | 9: 3 definitions, 6 theorems |
+| [NativeDiscFacePreglueTrine.lean](../../JainFirst/Native/NativeDiscFacePreglueTrine.lean) | Literal retained disc, mark, node and principal strip of an actual conserved trine critical configuration | 19: 2 definitions, 17 theorems |
+| [NativeDiscFacePreglueFaces.lean](../../JainFirst/Native/NativeDiscFacePreglueFaces.lean) | Complete native stationary-bubble face sum with both original ordered ends | 18: 3 definitions, 15 theorems |
+| [NativeDiscFacePreglueTrineFibre.lean](../../JainFirst/Native/NativeDiscFacePreglueTrineFibre.lean) | Complete endpoint fibres of the same selected trine datum, without a critical-configuration premise | 12: 2 definitions, 10 theorems |
+| [NativeDiscFacePregluePaperAudit.lean](../../JainFirst/Native/NativeDiscFacePregluePaperAudit.lean) | Exhaustive actual-origin and recursive axiom audit of all four adapters | 4 origins, 58 required public heads |
 
-The 28-head count is a source inventory: five definitions and 23 theorems.
-It is not a successful compiler or audit result. The accompanying
-[JSON inventory](native-disc-face-preglue-paper.json) binds the reviewed source
-bytes, exact public names and kinds, assumptions and pending validation.
+The 58-head inventory contains ten definitions and 48 theorems. This is a
+source inventory, not an executed compiler result. The accompanying
+[JSON record](native-disc-face-preglue-paper.json) gives every required name,
+kind and exact source SHA-256.
 
-## The ordinary binding uses the full original fibres
+## Full original ordinary-stage fibres
 
-The input is the existing `OrdinaryStageFamily G φ axes F aL`, a stage
-`s : Finset E`, an original `mixedStageChord G (P.data s) s`, a physical side,
-and an element of its Maslov-two evaluation fibre. The stage is unrestricted;
-the protected empty stage is included.
+The input is the existing `OrdinaryStageFamily G φ axes F aL`, an unrestricted
+stage `s : Finset E`, an original `mixedStageChord G (P.data s) s`, a physical
+side and an element of its complete Maslov-two evaluation fibre. Both
+`ordinaryFaceFibre_lower` and `ordinaryFaceFibre_upper` identify this fibre
+literally with the existing vertex or stage endpoint fibre. The original
+determinant Maslov character acts on the entire relative disc class. The
+protected empty stage is included.
 
-`mixedStageChord` is the actual Hamiltonian chord for `P.data s` between
-`G.vertexConstraint` and `edgeStage s`. The new `ordinaryFaceMaslov` uses the
-existing determinant Maslov character on the selected side. The two
-`ordinaryFaceFibre_lower` and `ordinaryFaceFibre_upper` identities identify
-`OrdinaryFaceFibre` literally with the existing vertex and stage evaluation
-fibres at the original chord endpoints. No smaller class carrier or additional
-disc-existence premise is substituted for those fibres.
+The existing `OrdinaryNativePotentials.boundaryStructure_eq_round` identifies
+the round product structure with the boundary-frozen structure of this same
+`P.data s`. Nondegeneracy follows from the actual product symplectic form.
+The generic representative is fixed once for the supplied quotient fibre,
+before the node and scale. The original datum supplies the physical flow.
 
-The existing
-`OrdinaryNativePotentials.boundaryStructure_eq_round` theorem identifies the
-round product structure with the frozen boundary structure of this same
-`P.data s` at times 0 and 1. Consequently
-`ordinaryFibreDisc_physicalHolomorphic` concerns the actual datum used by the
-construction, including at the empty stage. Nondegeneracy comes from
-`sphereProductForm_isSymplectic (Dart E)`.
+At every positive scale the resulting native-square map is continuous; its
+physical strip restriction is the explicit insertion and is smooth on the
+closed strip. Both compactified end edges carry the whole original chord.
+The lower and upper edges lie on the original branes, including corners.
+The inserted representative keeps its full original class and Maslov value
+two. No equality with a separately selected representative is asserted.
 
-The generic fibre construction selects one marked representative of the
-supplied quotient element before the node and scale are supplied.
-`ordinaryPreglue` then uses that fixed representative and the original
-Hamiltonian flow at every positive scale. Its finite-strip readback is the
-explicit `physicalMap`; its physical restriction is smooth through the closed
-strip, both compactified end edges carry the entire original chord, and the
-two boundary edges lie on the original lower and upper branes, including
-corners. The inserted representative has the original full relative disc
-class and its original Maslov value two.
+## The complete native stationary-bubble carrier
 
-This ordinary adapter starts from a quotient fibre element. Equality with a
-previously selected representative is not asserted. The trine adapter below
-instead consumes its retained representative directly.
+The input is the existing
+`Floer.V2.StationaryBubbleAt D J μ X Y input output`. It contains the full
+sum of the lower and upper original Maslov-two endpoint fibres, together
+with the original equality `input = output`. No face-classification theorem,
+smaller subclass, preglued map or analytic certificate is an input.
 
-## The trine binding keeps the retained critical configuration
+`stationaryBubbleSide` and `stationaryBubbleDisc` only expose that original
+summand and its previously fixed representative. The lower and upper disc,
+mark and quotient identities retain the original fibre element.
+`stationaryBubblePreglue` uses `D.pairData X Y`; its two summand formulas are
+definitionally the generic fibre construction.
 
-The input is `TrineHeightCriticalDiscConfiguration u` for the original
-sequence `u : ℕ → Strip D input output`. This is the existing conserved
-critical configuration with its own profile, physical disc, boundary side,
-marked attachment and original class. The adapter does not replace that
-input by an abstract preglued map.
+The map has the original output chord on the negative end and the original
+input chord on the positive end, using precisely the equality already
+stored in the input. Both original branes, physical smoothness and finite
+strip readback follow for that same map. Outside the fixed insertion region
+it is exactly the original chord strip. The original inverse pair flow
+reads back the same marked disc, and the rescaled core is exactly that
+disc evaluated on the standard Cayley coordinate.
 
-`trineAttachedDisc` sets its disc to the literal `C.disc.val`, its mark to
-`1`, and its node condition to the original `C.marked_node`. It uses `C.upper`
-and the longitudinal coordinate `C.profile.point.re`. The attachment theorem
-refers to `C.profile.principalStrip` at the original profile point. The
-disc is holomorphic for the original boundary-frozen structure of `D`.
-Its original integral minimal class and the original native Maslov value two
-are retained. No quotient representative or new disc is chosen in this
-adapter.
+## All selected trine endpoint fibres
 
-The original principal strip is stationary. Applying
-`stationaryStrip_endpoints` to that exact strip proves `output = input`, so
-the new compactified map has the original output chord at its negative end
-and the original input chord at its positive end. The construction uses
-`isSymplectic_trineProductForm.isNondegenerate`; it does not add a
-nondegeneracy assumption to the configuration.
+`TrineFaceFibre F a x upper` is the complete original Maslov-two endpoint
+fibre for any chord of the same selected `F.data a`, on either physical
+side. It uses `trineNativeBoundaryMaslov` on the full relative class.
+The lower and upper identifications are literal equalities.
 
-For every positive insertion scale, `trinePreglue` has the same physical
-readback, smoothness and original boundary labels as the generic construction.
-For a point `p` in the closed physical strip satisfying
-`1 / 4 ≤ |p.1 - C.profile.point.re|`, its strip map is exactly the strip map
-of the retained `C.profile.principalStrip`.
+`trineHeightBoundaryFreeze_eq_round (F.data a) (F.roundBoundary a) upper`
+identifies those complete round fibres with the actual boundary-frozen
+fibres of the same datum. No critical sequence or conserved critical
+configuration is needed. Nondegeneracy is derived from the actual trine
+product symplectic form.
 
-The inverse flow reads back the same retained disc at every physical strip
-point. On a valid rescaled core, with `z.im ≥ 0` and `‖ε * z‖ ≤ 1 / 8`,
-the readback is exactly `C.disc.val (standardCayley z)`. Membership of the
-rescaled point in the original closed strip is proved by the generic domain
-construction. The upper insertion coordinate reverses both real coordinates,
-as required by the holomorphic upper-half-plane orientation.
+A single representative is fixed before the node and scale. The resulting
+map uses the original Hamiltonian flow and preserves physical smoothness,
+both full chord ends, both branes and the original inserted class. Its
+exterior is exactly the original chord strip; its inverse-flow readback and
+rescaled core recover the same fixed marked representative.
 
-The class and Maslov statements here concern the inserted original disc.
-They do not yet compute the relative polygon class of the smoothed square.
+## The retained trine critical configuration is used directly
 
-## Audit contract and independent review
+When the original input is a
+`TrineHeightCriticalDiscConfiguration u`, the direct adapter retains
+`C.disc.val`, mark `1`, side `C.upper`, node `C.profile.point.re` and
+`C.profile.principalStrip`. There is no new quotient representative.
+The attachment comes from the original marked-node equality; the original
+integral class and native Maslov value two are preserved.
 
-The paper audit directly publicly imports and directly imports all declarations
-from both adapter modules. Its explicit table includes `OrdinaryFaceFibre` as
-a definition (`defnInfo`), despite its `abbrev` source syntax. It checks all
-28 required heads for the actual module owner, export visibility and
-`ConstantInfo` kind. Independently of that table, it inventories every
-declaration originating in each adapter, including private and generated
-declarations, and recursively checks their axioms against `propext`,
-`Classical.choice` and `Quot.sound`.
+Stationarity of that same retained principal strip proves `output = input`.
+The resulting map has both original ordered ends. For a physical point
+`p` with `1 / 4 ≤ |p.1 - C.profile.point.re|`, its strip map is exactly
+the retained principal strip. The original inverse flow recovers the
+same disc everywhere on the closed strip. On the valid rescaled core,
+with `z.im ≥ 0` and `‖ε * z‖ ≤ 1 / 8`, it recovers exactly
+`C.disc.val (standardCayley z)`. The upper insertion coordinate preserves
+the holomorphic upper-half-plane orientation.
 
-The audit emits per-declaration records, a summary for each of the two origins,
-and one aggregate summary. These records must come from an accepted strict
-compiler run and be bound to that run's exact source and log hashes before
-they can support acceptance.
+All disc-class statements concern the inserted original disc. The
+relative polygon class of the smoothed square is a separate surgery
+calculation.
 
-The root and coordination reviewer independently reviewed the trine binding;
-the coordination reviewer independently reviewed the paper audit. The domain
-agent independently checked the ordinary binding against the original chord,
-Maslov and round-boundary APIs. These reviews found the intended mathematical
-contracts and witness identities preserved. Lean elaboration, warning-free
-strict compilation, exact-artifact review and execution of the paper audit
-remain pending for all three roots.
+## Strict verification and independent review
 
-## Source base and isolated validation
+The expanded audit directly publicly imports and directly imports all
+declarations from each of the four implementation modules. The explicit
+table checks 58 required heads for their actual owner, public visibility
+and `ConstantInfo` kind, including both fibre abbreviations as definitions.
+An independent inventory covers every declaration originating in these
+modules, including private and generated declarations, and recursively
+permits only `propext`, `Classical.choice` and `Quot.sound`.
 
-A read-only source comparison against the published generic revision
-`d580d86da894dca20ac996f9ce4d1792ffd6d668` found no additional upstream source
-requirement. In the three-root source-import inventory, the only changed
-existing dependencies were the ongoing generic `Map` and `Compactification`
-repairs; the three paper roots are new. Every non-disc dependency present on
-`main` at `866f7bd2365e60bfd1fead1ea54019b719e80189` matched the local source.
-The intended paper base is the settled generic revision
-`cf710d3af9bc60c29540c1d7a9389e6eb9c5884b`, containing those repairs. This comparison is source-review evidence; hosted acceptance uses
-the actual Lean import parser and recursive source-bound receipt checks.
+Per-declaration records, four origin summaries and the aggregate summary
+must be bound to an accepted strict compiler run and its exact source,
+import closure, output artifacts and audit-log hashes. Source review alone
+does not provide that acceptance.
 
-A separate hosted helper is being prepared under the exclusive
-`04dd-disc-paper` identity. It will freshly compile these three roots and
-validate the two-origin, 28-head audit. Its proof revision remains disabled
-until the exact paper source is published and pinned. It reuses the already
-authenticated 2,539-module checkpoint only through the preserved
-compiler/source/import/output and recursive replay guards. A local estimate
-of missing prerequisites is a resource-planning snapshot and grants no proof
-acceptance.
+The ordinary and retained-trine sources have independent full-contract
+reviews. The two added full-carrier adapters have independent root and
+sibling reviews. The combined expanded audit is being independently
+reviewed. The isolated verification helper under `04dd-disc-paper` must
+pin the combined immutable source and freshly compile all five roots.
+It preserves the authenticated checkpoint's compiler/source/import/output
+and recursive replay guards. The earlier three-root run at
+`7e422bf6bc05703b8f57d2dc6367355d00a7695f` is historical validation of that
+earlier inventory and cannot certify the two added roots or expanded audit.
 
-## Remaining mathematical obligations
+## Raw construction and downstream obligations
 
-These adapters supply actual geometric trial maps at the original paper
-inputs. Weighted-section and native-gauge membership, quantitative weighted
-residual estimates, the smoothing class and energy calculation, nonlinear
-correction, the complete coherent face family, collar/exhaustion properties,
-and full-building convergence remain separate obligations. No blueprint
-status, equation, residual, collar or `FullConverges` claim is changed by this
-report.
+The raw action asks for actual pregluings at the required marked minimal-disc
+boundary configurations. The full native carrier, every original ordinary
+stage and all selected trine endpoint fibres are now covered in the source;
+the direct retained-disc adapter also preserves an already selected
+critical configuration. Its acceptance is pending strict compilation,
+the executed audit and complete blueprint contract/prerequisite review.
+
+Weighted-section and native-gauge membership, quantitative weighted
+residual estimates, smoothing class and energy, nonlinear correction,
+coherence needed by corrected families, collars, exhaustion and
+full-building convergence remain separate mathematical obligations.
+Their statuses are unchanged. They should not be mistaken for additional
+premises already supplied by these raw trial maps.

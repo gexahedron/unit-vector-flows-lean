@@ -2,22 +2,26 @@ module
 
 public import JainFirst.Native.NativeDiscFacePreglueOrdinary
 public import JainFirst.Native.NativeDiscFacePreglueTrine
+public import JainFirst.Native.NativeDiscFacePreglueFaces
+public import JainFirst.Native.NativeDiscFacePreglueTrineFibre
 import all JainFirst.Native.NativeDiscFacePreglueOrdinary
 import all JainFirst.Native.NativeDiscFacePreglueTrine
+import all JainFirst.Native.NativeDiscFacePreglueFaces
+import all JainFirst.Native.NativeDiscFacePreglueTrineFibre
 import Lean
 
 /-!
-Exhaustive actual-origin and recursive axiom audit for the two paper-bound
-minimal-disc pregluing adapters. The ordinary adapter uses the original
-vertex/stage evaluation fibres of the same ordinary family; the trine adapter
-uses the retained original disc of the actual critical configuration directly.
+Exhaustive actual-origin and recursive axiom audit for four paper-bound
+minimal-disc pregluing adapters: the complete original ordinary-stage
+fibres, the retained trine critical configuration, the actual native
+stationary-bubble face carrier, and the complete selected trine fibres.
 
-The explicit table checks all 28 manually named public heads: five definitions
-(including the `OrdinaryFaceFibre` abbreviation) and 23 theorems. Every actual-
-origin private/generated declaration is checked recursively against Std3 as
-well. This is separate from the seven-origin generic implementation audit.
-No weighted residual, class surgery, correction, collar or full-building
-convergence assertion is certified by these paper adapters.
+The explicit table checks all 58 manually named public heads: ten definitions
+(including the OrdinaryFaceFibre and TrineFaceFibre abbreviations) and 48
+theorems. Every actual-origin private/generated declaration is checked
+recursively against Std3 as well. This is separate from the seven-origin
+generic implementation audit. No weighted residual, class surgery,
+correction, collar or full-building convergence assertion is certified.
 -/
 
 open Lean Elab Command
@@ -56,15 +60,47 @@ run_cmd do
       (`JainFirst.NativeDiscFacePreglue.trinePreglue_atUpper, "theorem"),
       (`JainFirst.NativeDiscFacePreglue.trinePreglue_eq_principal_of_far, "theorem"),
       (`JainFirst.NativeDiscFacePreglue.trinePreglue_reverseFlow, "theorem"),
-      (`JainFirst.NativeDiscFacePreglue.trinePreglue_rescaled_core, "theorem")])]
-  unless scopes.size == 2 do
-    throwError "Paper disc pregluing audit must check two implementation origins"
+      (`JainFirst.NativeDiscFacePreglue.trinePreglue_rescaled_core, "theorem")]),
+    (`JainFirst.Native.NativeDiscFacePreglueFaces, #[
+      (`JainFirst.NativeDiscFacePreglue.stationaryBubbleSide, "definition"),
+      (`JainFirst.NativeDiscFacePreglue.stationaryBubbleDisc, "definition"),
+      (`JainFirst.NativeDiscFacePreglue.stationaryBubblePreglue, "definition"),
+      (`JainFirst.NativeDiscFacePreglue.stationaryBubbleDisc_lower, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.stationaryBubbleDisc_upper, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.stationaryBubbleDisc_lower_original, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.stationaryBubbleDisc_upper_original, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.stationaryBubblePreglue_lower, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.stationaryBubblePreglue_upper, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.stationaryBubblePreglue_stripMap, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.stationaryBubblePreglue_smooth, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.stationaryBubblePreglue_atOutput, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.stationaryBubblePreglue_atInput, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.stationaryBubblePreglue_atLower, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.stationaryBubblePreglue_atUpper, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.stationaryBubblePreglue_eq_chord_of_far, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.stationaryBubblePreglue_reverseFlow, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.stationaryBubblePreglue_rescaled_core, "theorem")]),
+    (`JainFirst.Native.NativeDiscFacePreglueTrineFibre, #[
+      (`JainFirst.NativeDiscFacePreglue.TrineFaceFibre, "definition"),
+      (`JainFirst.NativeDiscFacePreglue.trineFibrePreglue, "definition"),
+      (`JainFirst.NativeDiscFacePreglue.trineFaceFibre_lower, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.trineFaceFibre_upper, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.trineFaceFibre_eq_frozen, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.trineFibreDisc_physicalHolomorphic, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.trineFibrePreglue_stripMap, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.trineFibrePreglue_geometry, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.trineFibrePreglue_discClass, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.trineFibrePreglue_eq_chord_of_far, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.trineFibrePreglue_reverseFlow, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.trineFibrePreglue_rescaled_core, "theorem")])]
+  unless scopes.size == 4 do
+    throwError "Paper disc pregluing audit must check four implementation origins"
   let definitionCount := scopes.foldl (fun n scope ↦
     n + (scope.2.filter (fun head ↦ head.2 == "definition")).size) 0
   let theoremCount := scopes.foldl (fun n scope ↦
     n + (scope.2.filter (fun head ↦ head.2 == "theorem")).size) 0
-  unless definitionCount == 5 && theoremCount == 23 do
-    throwError "Paper disc pregluing audit must require five definitions and 23 theorems"
+  unless definitionCount == 10 && theoremCount == 48 do
+    throwError "Paper disc pregluing audit must require ten definitions and 48 theorems"
   let kindOf : ConstantInfo → String := fun info ↦
     match info with
     | .axiomInfo _ => "axiom"
@@ -139,8 +175,8 @@ run_cmd do
       ("private", toJson originPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"NATIVE_DISC_FACE_PREGLUE_PAPER_ORIGIN {originSummary.compress}"
-  unless checkedPublic.size == 28 do
-    throwError "Paper disc pregluing audit must check 28 distinct public declaration heads"
+  unless checkedPublic.size == 58 do
+    throwError "Paper disc pregluing audit must check 58 distinct public declaration heads"
   let summary := Json.mkObj [
     ("origins", toJson checkedOwners.size),
     ("declarations", toJson declarationCount),
