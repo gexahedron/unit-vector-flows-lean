@@ -11,11 +11,11 @@
   "verificationBoundary": "Source declarations, material hypotheses, inputs/consumers, selected witnesses and proof relevance reviewed. Recorded compiler evidence was not replaced by a fresh whole-project build. Imported compact-window jets retain their aggregate-only verification provenance.",
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
-  "activeNodeCount": 586,
-  "activeEdgeCount": 1312,
+  "activeNodeCount": 607,
+  "activeEdgeCount": 1392,
   "statusCounts": {
-    "proved": 498,
-    "open": 84,
+    "proved": 487,
+    "open": 116,
     "conditional": 4
   },
   "partitionVerdicts": {
@@ -408,7 +408,40 @@
     "mixed-regularity--hamiltonian-chart-transfer",
     "mixed-regularity--base-completed-sections",
     "uniform-right-inverse--base-stage",
-    "strip-gluing--base-pair-correction"
+    "strip-gluing--base-pair-correction",
+    "strip-gluing--stage-neck-continuous-frames",
+    "gluing-smoothness--stage-twisted-equation-continuity",
+    "gluing-uniqueness--stage-phase-slices",
+    "strip-compactness--isolated-index-one",
+    "uniform-right-inverse--stage-phase-slice",
+    "strip-gluing--stage-coherent-corrections",
+    "strip-gluing--stage-coherent-smooth-recovery",
+    "strip-gluing--stage-coherent-physical-equation",
+    "strip-gluing--stage-coherent-finite-energy",
+    "strip-gluing--stage-coherent-class-addition",
+    "gluing-convergence--stage-coherent-total-energy",
+    "gluing-convergence--stage-coherent-physical-jets",
+    "strip-gluing--stage-coherent-nonstationarity",
+    "local-index-gluing--base-stage",
+    "local-index-gluing--stage-coherent-recovered-index-two",
+    "gluing-smoothness--stage-coherent-native-continuity",
+    "gluing-smoothness--trine-equation-continuity",
+    "gluing-uniqueness--trine-phase-slices",
+    "uniform-right-inverse--trine-phase-slice",
+    "strip-gluing--trine-coherent-corrections",
+    "strip-gluing--trine-coherent-physical-equation",
+    "strip-gluing--trine-coherent-smooth-recovery",
+    "strip-gluing--trine-coherent-finite-energy",
+    "strip-gluing--trine-coherent-class-addition",
+    "gluing-convergence--trine-coherent-total-energy",
+    "gluing-convergence--trine-coherent-physical-jets",
+    "strip-gluing--trine-coherent-nonstationarity",
+    "local-index-gluing--trine-coherent-recovered-index-two",
+    "collar-coverage--trine-coherent-compact-escape",
+    "gluing-smoothness--trine-coherent-native-continuity",
+    "gluing-uniqueness--local-fullness",
+    "gluing-uniqueness--trine-injectivity",
+    "gluing-uniqueness--trine-local-fullness"
   ],
   "retiredActions": [
     "actual-plane-handle-exterior-topology--exterior-contractibility",
@@ -429,7 +462,19 @@
     "generic-strip-data",
     "strip-zero-recovery",
     "strip-zero-recovery--native-implies-zero",
-    "cylindrical-test-curves--actual-ambient-extension"
+    "cylindrical-test-curves--actual-ambient-extension",
+    "gluing-convergence--proper-stage-total-energy",
+    "gluing-convergence--proper-stage-physical-jets",
+    "local-index-gluing--proper-stage-recovered-index-two",
+    "strip-gluing--native-finite-energy",
+    "glued-solution",
+    "glued-solution--weak-cr",
+    "gluing-convergence--trine-exact-recovery-energy-addition",
+    "gluing-convergence--trine-exact-recovery-jets",
+    "collar-coverage--trine-exact-recovery-compact-escape",
+    "collar-coverage--trine-exact-recovery-real-coordinate",
+    "local-index-gluing--trine-exact-recovery-index-two",
+    "nonlinear-estimates--corrected-right-inverse"
   ],
   "preservedSnapshot": "atomic/history/complete-source-audit-before/snapshot.json",
   "originalAudit": {
@@ -27037,20 +27082,21 @@
       ]
     },
     "uniform-right-inverse--proper-stage": {
-      "nodeSha256": "7b6000610865a2a2c438326b69e3fd0d00384450ee4fe599a69b939af7bc6d14",
+      "nodeSha256": "7604880fa70cd9975cd9886e5788d240c07e92614dbdc51468938d38f352cc66",
       "reviewBasis": [
         "compactness_gluing",
         "stageNonlinearRemainder",
         "stageUniformFrames",
         "orderedPrincipalLevels",
         "stageUniformRightInverse",
-        "baseStageCorrection"
+        "baseStageCorrection",
+        "neckContinuousFrames"
       ],
       "sourceChecks": [
         {
           "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Interfaces.lean",
           "declaration": "RetainedUniformRightInverse",
-          "line": 118,
+          "line": 119,
           "materialHypotheses": "Definition: member, StageWeight, AllStripsRegular, stage s ≠ ∅, pair; a bound M; for all large R and every proof that R is past the start of the family, HasRightInverseLE of the retained restored preglue.",
           "role": "proof"
         },
@@ -27141,7 +27187,7 @@
         {
           "path": "JainFirst/Unconditional/StageGluing/Frames/Main.lean",
           "declaration": "retainedFrames",
-          "line": 90,
+          "line": 97,
           "materialHypotheses": "StageWeight and a matching broken pair.",
           "role": "proof"
         },
@@ -27234,132 +27280,6 @@
         }
       ]
     },
-    "nonlinear-estimates--corrected-right-inverse": {
-      "nodeSha256": "acd875350a00ee90b227e60a71c8a0b3d09f885f65adfd1ae869766a088ea512",
-      "reviewBasis": [
-        "compactness_gluing"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/TrineHeightGluingRegular.lean",
-          "declaration": "TrineHeightGluingInverseFamily.eventually_regularCorrections",
-          "line": 132,
-          "materialHypotheses": "Same I, δ≥0, positive rate, arbitrary K,ρ; every eventual C has explicit Neumann correctedRightInverse, bound2*I.inverse_bound and same range.",
-          "sourceSha256": "f288ed10f8c58f1403461d4b93cd0fc2b5d06f1bd0867dbb9e13eb1bce1c066a"
-        },
-        {
-          "path": "JainFirst/Pairwise/TrineHeightGluingRegular.lean",
-          "declaration": "correctedLinearization",
-          "line": 64,
-          "materialHypotheses": "Derivative of same restored-offset section at same C.correction.",
-          "sourceSha256": "f288ed10f8c58f1403461d4b93cd0fc2b5d06f1bd0867dbb9e13eb1bce1c066a"
-        }
-      ]
-    },
-    "glued-solution": {
-      "nodeSha256": "8245d885548484676d2345795565887e82312746c9db648c04e8fb6fb6587d41",
-      "reviewBasis": [
-        "evidence/restored-trine-smooth-recovery.json",
-        "evidence/restored-trine-smooth-recovery.referee.md",
-        "nativeRecoveryIndex"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/NativeRestoredTrineBackground.lean",
-          "declaration": "JainFirst.Pairwise.NativeRestoredGluing.middleBackground_smooth",
-          "line": 31,
-          "materialHypotheses": "Original trine datum, positive weight, original components, splice chart, moving planes and inverse family; final consumer retains the exact correction packet and offset.",
-          "reading": "The exact clipped middle and assembled retained background are smooth on the whole closed strip, without changing either component or transport.",
-          "scope": "Strict build and independent full-contract referee PASS."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeRestoredTrineBackground.lean",
-          "declaration": "JainFirst.Pairwise.NativeRestoredGluing.retainedBackground_smooth",
-          "line": 81,
-          "materialHypotheses": "Original trine datum, positive weight, original components, splice chart, moving planes and inverse family; final consumer retains the exact correction packet and offset.",
-          "reading": "The exact clipped middle and assembled retained background are smooth on the whole closed strip, without changing either component or transport.",
-          "scope": "Strict build and independent full-contract referee PASS."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeRestoredTrineBackground.lean",
-          "declaration": "JainFirst.Pairwise.NativeRestoredGluing.wholeBackground_smooth",
-          "line": 56,
-          "materialHypotheses": "Original trine datum, positive weight, original components, splice chart, moving planes and inverse family; final consumer retains the exact correction packet and offset.",
-          "reading": "The exact clipped middle and assembled retained background are smooth on the whole closed strip, without changing either component or transport.",
-          "scope": "Strict build and independent full-contract referee PASS."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeRestoredTrineGeometry.lean",
-          "declaration": "JainFirst.Pairwise.NativeRestoredGluing.boundaryEmbedding_range",
-          "line": 76,
-          "materialHypotheses": "Original trine datum, positive weight, original components, splice chart, moving planes and inverse family; final consumer retains the exact correction packet and offset.",
-          "reading": "The original trine datum and genuine original two branes supply the actual ambient geometry, embeddings, Lagrangian identities, dimensions and support ranges.",
-          "scope": "Strict build and independent full-contract referee PASS."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeRestoredTrineGeometry.lean",
-          "declaration": "JainFirst.Pairwise.NativeRestoredGluing.boundaryEmbedding_lagrangian",
-          "line": 64,
-          "materialHypotheses": "Original trine datum, positive weight, original components, splice chart, moving planes and inverse family; final consumer retains the exact correction packet and offset.",
-          "reading": "The original trine datum and genuine original two branes supply the actual ambient geometry, embeddings, Lagrangian identities, dimensions and support ranges.",
-          "scope": "Strict build and independent full-contract referee PASS."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeRestoredTrineGeometry.lean",
-          "declaration": "JainFirst.Pairwise.NativeRestoredGluing.ambientGeometry",
-          "line": 33,
-          "materialHypotheses": "Original trine datum, positive weight, original components, splice chart, moving planes and inverse family; final consumer retains the exact correction packet and offset.",
-          "reading": "The original trine datum and genuine original two branes supply the actual ambient geometry, embeddings, Lagrangian identities, dimensions and support ranges.",
-          "scope": "Strict build and independent full-contract referee PASS."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeRestoredTrineGeometry.lean",
-          "declaration": "JainFirst.Pairwise.NativeRestoredGluing.boundaryEmbedding",
-          "line": 54,
-          "materialHypotheses": "Original trine datum, positive weight, original components, splice chart, moving planes and inverse family; final consumer retains the exact correction packet and offset.",
-          "reading": "The original trine datum and genuine original two branes supply the actual ambient geometry, embeddings, Lagrangian identities, dimensions and support ranges.",
-          "scope": "Strict build and independent full-contract referee PASS."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeRestoredTrineGeometry.lean",
-          "declaration": "JainFirst.Pairwise.NativeRestoredGluing.boundary_half_dimension",
-          "line": 72,
-          "materialHypotheses": "Original trine datum, positive weight, original components, splice chart, moving planes and inverse family; final consumer retains the exact correction packet and offset.",
-          "reading": "The original trine datum and genuine original two branes supply the actual ambient geometry, embeddings, Lagrangian identities, dimensions and support ranges.",
-          "scope": "Strict build and independent full-contract referee PASS."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeRestoredTrinePhysical.lean",
-          "declaration": "JainFirst.Pairwise.NativeRestoredGluing.physical_weak_bootstrap",
-          "line": 37,
-          "materialHypotheses": "Original trine datum, positive weight, original components, splice chart, moving planes and inverse family; final consumer retains the exact correction packet and offset.",
-          "reading": "The checked interior and both physical boundary bootstraps consume the true weak equation and whole-radius coefficient/trace identities; no unknown smoothness or represented-core premise.",
-          "scope": "Strict build and independent full-contract referee PASS."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeRestoredTrineCorrection.lean",
-          "declaration": "JainFirst.Pairwise.NativeRestoredGluing.correction_smooth",
-          "line": 83,
-          "materialHypotheses": "Original trine datum, positive weight, original components, splice chart, moving planes and inverse family; final consumer retains the exact correction packet and offset.",
-          "reading": "The same correction packet discharges every bootstrap input from its retained coefficients, region, moving traces and restored weak equation. The literal original physical map is the conclusion.",
-          "scope": "Strict build and independent full-contract referee PASS."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeRestoredTrineAudit.lean",
-          "declaration": "run_cmd actual-origin/exported-API/recursive Std3 audit",
-          "line": 22,
-          "materialHypotheses": "Four direct public/import-all implementation owners; exact source and strict receipt/stdout bindings in the public evidence.",
-          "reading": "All 61 actual originating declarations and all ten required public APIs, including private and generated declarations."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeTrineCorrectionRecovery.lean",
-          "declaration": "nativeStrip",
-          "line": 67,
-          "sourceSha256": "ac4aa2bfedf76d8e7a210f3d3cdd411685bd5f68df2c855d6769c7db3dd7baa0",
-          "materialHypotheses": "Every retained local-S correction packet now has a constructed native Strip with exactly its original physicalMap. Original smoothness, the physical equation, full chord and brane boundaries and original physical finite energy fill its fields, using the same datum, positive weight, inverse family, offset, moving planes, tube radius and correction. There is no supplied native-strip or exact-map recovery premise. This assembly supplies the actual representative needed by the already proved smooth-recovery action; global uniqueness, neck smoothness and collars remain separate."
-        }
-      ]
-    },
     "glued-solution--weak-zero": {
       "nodeSha256": "0e07c192b9933498c5aa0ec6655d1e52e85927c8cda319c3ff45741675b5ca1e",
       "reviewBasis": [
@@ -27382,21 +27302,6 @@
         }
       ]
     },
-    "glued-solution--weak-cr": {
-      "nodeSha256": "bce491bdfef157d6839f464116bcb3b8158cc1561bd1c661a640d5c8644a5339",
-      "reviewBasis": [
-        "compactness_gluing"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/TrineHeightGluingCorrection.lean",
-          "declaration": "TrineHeightGluingCorrectionData.weak_equation",
-          "line": 94,
-          "materialHypotheses": "Actual completed correction read through tube.fullBoundedValue solves IsWeakCauchyRiemannOn4 for same G and -F on closed complex strip.",
-          "sourceSha256": "9ff40ced1376817bc8920f710f78595e8e4579a67a94df70801eb854afcbdca7"
-        }
-      ]
-    },
     "glued-solution--correction-exponential": {
       "nodeSha256": "7699093e78e47635873cc67696219161cb4b529f405b794b7f24b24c67295cf8",
       "reviewBasis": [
@@ -27413,9 +27318,10 @@
       ]
     },
     "gluing-uniqueness": {
-      "nodeSha256": "a504fded51e4cb837729a0e282e1efbf94dc66eb0c693129af71d3ae493f6ff6",
+      "nodeSha256": "94fb80c18ba5a8bf263b70f549cc9b8a8896bbb88c1301e2b8baa78a5d08eb14",
       "reviewBasis": [
-        "compactness_gluing"
+        "compactness_gluing",
+        "gluingCoherenceDecision"
       ],
       "sourceChecks": [
         {
@@ -27457,24 +27363,32 @@
       ]
     },
     "gluing-smoothness--proper-stage-spliced-source-identifications": {
-      "nodeSha256": "6f5b14f39f3be6161b2f3bf63049ab7fbb9bc055917b66c3cf46ea76f64bf197",
+      "nodeSha256": "bad1726eec976cde8730919f312032789bd6095cd1c0aaaa51df696a1d39b56c",
       "reviewBasis": [
-        "compactness_gluing"
+        "compactness_gluing",
+        "gluingCoherenceDecision"
       ],
       "sourceChecks": [
         {
           "path": "JainFirst/NativeInterface/V2/Gluing.lean",
           "declaration": "NativeEndGluingAcceptance",
           "line": 36,
-          "materialHypotheses": "Original Geometry D, labels, full ends, relative class, branes, Sobolev exponent, weight/gap and FullBuilding; includes actual native collar, FullConverges coverage/equivalence and uniform frame norm realization.",
-          "sourceSha256": "d15617822744ce82ebb844f997c410d56e612d4b02d896a969156b150fe91dd0"
+          "materialHypotheses": "The native end-gluing interface of a required pair (the consumer).",
+          "role": "proof"
         },
         {
-          "path": "JainFirst/Pairwise/TrineHeightGluingSplicedSource.lean",
-          "declaration": "TrineHeightGluingInverseFamily.exists_splicedSourceData",
-          "line": 58,
-          "materialHypotheses": "Only original trine I and prescribed-height/round-end datum, not arbitrary selected P.",
-          "sourceSha256": "05208653a9ee94512f9184fd2e1e39f1327a175c34d5a54f617babbeac45fa17"
+          "path": "JainFirst/Pairwise/TrineSpatialGluingGaugeFamilyContinuous.lean",
+          "declaration": "projectionContinuousWeightedSourceGaugeFamily",
+          "line": 65,
+          "materialHypotheses": "A parameter family of planes with continuous smooth idempotent projector profiles and derivatives; a base parameter.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/Interfaces.lean",
+          "declaration": "NeckContinuousFrames",
+          "line": 103,
+          "materialHypotheses": "One retained framed family of one broken pair.",
+          "role": "proof"
         }
       ]
     },
@@ -27490,69 +27404,6 @@
           "line": 224,
           "materialHypotheses": "δ≥0,rate>0, arbitrary cofinal length filter, every actual C; compact S⊂closedStrip; shifts -length for L,+length for R; native recovery not assumed.",
           "sourceSha256": "3544f4d7452c4cbda91c1d85725b226d991689bbd28bbb0568457ed0a8741297"
-        }
-      ]
-    },
-    "gluing-convergence--trine-exact-recovery-energy-addition": {
-      "nodeSha256": "a4ca70cfadcc8a4097170d30ec19566ebd56284ed1acd7b950a7a1d30ce18dee",
-      "reviewBasis": [
-        "compactness_gluing",
-        "nativeRecoveryIndex"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/TrineHeightGluingNativeIndex.lean",
-          "declaration": "TrineHeightIsolatedPairSplice.eventually_recovery_energy_eq_add",
-          "line": 44,
-          "materialHypotheses": "Literal first-height D,0<ε<π,δ≥0, same splice/I; every eventual C and supplied Strip g with g.map=C.physicalMap; exact sum of original quotient energies.",
-          "sourceSha256": "7416786e47b3e858bc1a5cc347cb5b1fdd7a0fd2b100c1868467bf640c32a06b"
-        },
-        {
-          "path": "JainFirst/Pairwise/TrineGluingCompactBroken.lean",
-          "declaration": "eventually_recovered_sequence_energy_eq_add",
-          "line": 65,
-          "materialHypotheses": "Same exact g along arbitrary cofinal filter; first-height class-energy identity, not assumed energy convergence.",
-          "sourceSha256": "4c67a7bf56b2bb75c05040a87a46a473348a8c7e276a1b4423b4e67df68f5d89"
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeTrineCorrectionInvariants.lean",
-          "declaration": "eventually_nativeStrip_energy_eq_add",
-          "line": 86,
-          "sourceSha256": "f16d793c275c55f47630b891e06cdab5cd9c9dd6ae6185991d59bd0c4156ea2a",
-          "materialHypotheses": "The exact original physical-energy addition is now instantiated on actual constructed native strips. For every original correction C its nativeStrip has literally C.physicalMap, and the whole finite family retains these same packets and its original quotient-energy sum. This removes the previously separate supplied-g and map-equality premises from the application, without changing its local-S scope."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeTrineCorrectionFinite.lean",
-          "declaration": "recoveredStrip_native",
-          "line": 82,
-          "sourceSha256": "3fe4fc203d6543285680fa6ed42ee3732d53060c638a619fdd64032a683fb3bd",
-          "materialHypotheses": "The exact original physical-energy addition is now instantiated on actual constructed native strips. For every original correction C its nativeStrip has literally C.physicalMap, and the whole finite family retains these same packets and its original quotient-energy sum. This removes the previously separate supplied-g and map-equality premises from the application, without changing its local-S scope."
-        }
-      ]
-    },
-    "gluing-convergence--proper-stage-total-energy": {
-      "nodeSha256": "a0aac496a2dca3cdda3e92617facf3684fd284492d8be108eae8c2d6a8d092cc",
-      "reviewBasis": [
-        "compactness_gluing",
-        "nativeRecoveryIndex",
-        "nativeStageProfileGluing",
-        "nativeChainIndex",
-        "stageRecoveryApplications"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Unconditional/StageGluing/Recovery/Interfaces.lean",
-          "declaration": "ProperStageTotalEnergy",
-          "line": 229,
-          "materialHypotheses": "The hypotheses of StageCompletedCorrection; the per-family predicate TotalEnergyAt of allStageCorrectionFamily.",
-          "role": "proof"
-        },
-        {
-          "path": "JainFirst/Unconditional/StageGluing/Recovery/Main.lean",
-          "declaration": "properStageTotalEnergy",
-          "line": 103,
-          "materialHypotheses": "None.",
-          "role": "proof"
         }
       ]
     },
@@ -27572,10 +27423,11 @@
       ]
     },
     "collar-coverage--broken-collar": {
-      "nodeSha256": "d38c0b18bf2b7d9bc6a913c6b87c7ca142cb593084ce6e2e30807baef822aec9",
+      "nodeSha256": "90758b68e91af6c2d8e7b1f3d39ac1c1d67b6e300e687318a428ca82e5700070",
       "reviewBasis": [
         "compactness_gluing",
-        "integration-overrides/30-collar-referee.json"
+        "integration-overrides/30-collar-referee.json",
+        "gluingCoherenceDecision"
       ],
       "sourceChecks": [
         {
@@ -27651,73 +27503,6 @@
           "line": 439,
           "materialHypotheses": "Original full-carrier topology must agree with defined FullConverges; no alternate convergence relation.",
           "sourceSha256": "4b8fcb16ac5810dc7268a292c74d9c5b1bc3a218db57e9a91b9b92336eadd5d8"
-        }
-      ]
-    },
-    "collar-coverage--trine-exact-recovery-compact-escape": {
-      "nodeSha256": "6ff360b2170965e14f84cd6ab8e0254addd57ef74dccea437437f05d13d3e2a2",
-      "reviewBasis": [
-        "compactness_gluing",
-        "nativeRecoveryIndex"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/TrineHeightGluingPropernessFinite.lean",
-          "declaration": "TrineHeightGluingFiniteFamilyData.eventually_recovery_outside_compacts",
-          "line": 35,
-          "materialHypotheses": "Fixed finite original broken carrier A,δ≥0,rate>0,compact K for every original quotient; one threshold across all b and all supplied exact native g; nonstationarity is derived.",
-          "sourceSha256": "14af35c613a3c9b332bdf1d1a767098605d85301f852068191553e0aeb51b099"
-        },
-        {
-          "path": "JainFirst/Pairwise/TrineHeightGluingPropernessFinite.lean",
-          "declaration": "exists_neck_recovery_outside_compacts",
-          "line": 59,
-          "materialHypotheses": "Common later threshold retains every original A correction literally.",
-          "sourceSha256": "14af35c613a3c9b332bdf1d1a767098605d85301f852068191553e0aeb51b099"
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeTrineCorrectionFinite.lean",
-          "declaration": "exists_neck_recoveredStrip_outside_compacts",
-          "line": 115,
-          "sourceSha256": "3fe4fc203d6543285680fa6ed42ee3732d53060c638a619fdd64032a683fb3bd",
-          "materialHypotheses": "The compact-escape theorem now concerns the actual recoveredStrip family on the complete original finite broken-pair carrier. One later common neck threshold avoids each prescribed original quotient compact set while preserving A, its representatives and all correction packets. No continuous proper neck map, injectivity, boundary coverage or collar is constructed."
-        }
-      ]
-    },
-    "collar-coverage--trine-exact-recovery-real-coordinate": {
-      "nodeSha256": "c311707699c4dd8b8172028c6423dcba863051654586b54f2b42fb2e48f12734",
-      "reviewBasis": [
-        "compactness_gluing",
-        "nativeRecoveryIndex"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/TrineHeightGluingNativeCurve.lean",
-          "declaration": "TrineHeightNativeGluingFiniteFamilyData.withNativeCurves",
-          "line": 72,
-          "materialHypotheses": "Supplied accepted A with original native-recovery implication; retains A literally and attaches curve data to each supplied exact native g.",
-          "sourceSha256": "8bb997e82497c8a125548256d557f80f0a80a775100863c91b134f34301d98d6"
-        },
-        {
-          "path": "JainFirst/Pairwise/TrineSpatialGluingNativeCurve.lean",
-          "declaration": "TrineSpatialGluingNativeQuotientData.exists_curveData",
-          "line": 96,
-          "materialHypotheses": "Exact supplied realized Q, sliced Fredholm/surjective operator and one-dimensional kernel; constructed curve packet has quotient=Q.",
-          "sourceSha256": "c9b4eb133c39adb925d3ec29d2ecb5e2d9312e3396f211aa7e601be6ad5e9902"
-        },
-        {
-          "path": "JainFirst/Pairwise/TrineSpatialGluingNativeCurve.lean",
-          "declaration": "TrineSpatialGluingNativeCurveData.coordinate",
-          "line": 122,
-          "materialHypotheses": "OpenPartialHomeomorph of original StripModuli with R; source contains original strip point and maps it to0.",
-          "sourceSha256": "c9b4eb133c39adb925d3ec29d2ecb5e2d9312e3396f211aa7e601be6ad5e9902"
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeTrineCorrectionFinite.lean",
-          "declaration": "recoveredStrip_curve",
-          "line": 105,
-          "sourceSha256": "3fe4fc203d6543285680fa6ed42ee3732d53060c638a619fdd64032a683fb3bd",
-          "materialHypotheses": "The exact real-coordinate conclusion now applies to the actual recoveredStrip of every original finite-family correction, retaining its original native index, phase and quotient witnesses. The native map is constructed from that same A.corrections packet, without an external recovery. This is a local coordinate at each strip and does not construct a continuous or smooth gluing map in the neck parameter."
         }
       ]
     },
@@ -28622,66 +28407,6 @@
         }
       ]
     },
-    "local-index-gluing--trine-exact-recovery-index-two": {
-      "nodeSha256": "66bdba046e4fd9993629eeb87d7d16b1d1aef69648c159643833048a3d3557bc",
-      "reviewBasis": [
-        "ordinary_a",
-        "nativeRecoveryIndex"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/TrineHeightGluingNativeIndex.lean",
-          "declaration": "exists_trineHeight_family_uniform_recoveryNativeIndex",
-          "line": 91,
-          "materialHypotheses": "0<epsilon<pi; before-D cap; exact height/round ends; all-strip regularity; genuine finite-chain additivity; same isolated L,R,S,I and original positive delta/rate. Every supplied genuine Strip g with g.map=C.physicalMap at eventual neck; no existence of g.",
-          "role": "proof"
-        },
-        {
-          "path": "JainFirst/Pairwise/TrineSpatialGluingNativeIndex.lean",
-          "declaration": "TrineSpatialGluingNativeIndexData.exists_fullRealization",
-          "line": 155,
-          "materialHypotheses": "The SAME supplied native g and its certified index-two data yield actual full SectionRealized chart of index2. Does not identify an old splice derivative or produce a collar.",
-          "role": "proof"
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeTrineCorrectionInvariants.lean",
-          "declaration": "exists_trineHeight_family_uniform_nativeCorrectionIndex",
-          "line": 102,
-          "sourceSha256": "f16d793c275c55f47630b891e06cdab5cd9c9dd6ae6185991d59bd0c4156ea2a",
-          "materialHypotheses": "The actual constructed local-S native strips now supply the exact native-recovery input to the full retained native section/index theorem. The same before-datum cap, original positive weight, regularity and index-additivity witnesses are retained. The whole accepted source family uses the same F, parameters, rate, finite A and correction packets. No equality with the old splice derivative or globally coherent neck chart is inferred."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeTrineCorrectionFinite.lean",
-          "declaration": "recoveredStrip_native",
-          "line": 82,
-          "sourceSha256": "3fe4fc203d6543285680fa6ed42ee3732d53060c638a619fdd64032a683fb3bd",
-          "materialHypotheses": "The actual constructed local-S native strips now supply the exact native-recovery input to the full retained native section/index theorem. The same before-datum cap, original positive weight, regularity and index-additivity witnesses are retained. The whole accepted source family uses the same F, parameters, rate, finite A and correction packets. No equality with the old splice derivative or globally coherent neck chart is inferred."
-        }
-      ]
-    },
-    "local-index-gluing--proper-stage-recovered-index-two": {
-      "nodeSha256": "43c580eb5bac9778e652d1ad23c8c44b807260f606efeb5f7c882b7abb76048c",
-      "reviewBasis": [
-        "ordinary_a",
-        "nativeChainIndex"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/MixedStageRelativeCompatibleCoreSectionIndex.lean",
-          "declaration": "exists_mixedStageRelativeCompatibleCoreSectionIndex_eq_disc",
-          "line": 52,
-          "materialHypotheses": "This older head supplies a generic constructed-chart relative-index foundation. The current NativeSelectedStageChainFredholmRecovered source applies the genuine cross-ended identity to the literal retainedCorrection and its own regional zero, using the proved original polygon-class sum; it derives actual component-index addition and index two under the unchanged original AllStripsRegular premise. No complete all-stage correction family or global collar is inferred.",
-          "role": "generic foundation; actual retained pairwise index-two application supplied by the new source"
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeSelectedStageChainFredholmRecovered.lean",
-          "declaration": "JainFirst.Pairwise.NativeSelectedStageChainFredholm.eventually_originalRetainedCorrection_index_two",
-          "line": 125,
-          "sourceSha256": "3d42b5daf92293ab57e51a713749f8fb0670bde96224900d4e8a8411cb08cbc1",
-          "materialHypotheses": "Use the same P, original StageWeight, proper stage, matching complete input/middle/output chords, actual retained component indices one and the original all-strip regularity. Retain exactly the existing retainedCorrection choice, its correction function, inverse, radius and threshold. Uniformity here is for the fixed broken pair; the complete all-stage common family remains a separate construction."
-        }
-      ]
-    },
     "mixed-index": {
       "nodeSha256": "086b5676fdf89d3b02e0c363604cd407ed95cf0ddf67870d22f8b7bfcab2ab3d",
       "reviewBasis": [
@@ -29491,77 +29216,6 @@
           "line": 63,
           "sourceSha256": "3fe4fc203d6543285680fa6ed42ee3732d53060c638a619fdd64032a683fb3bd",
           "materialHypotheses": "The original native coefficient identity is instantiated on the constructed literal nativeStrip and on the entire same finite family. Character multiplication follows from the unchanged integral-class addition, retaining original datum, ordered ends, characters, weight and correction packets; no independently supplied native recovery is needed."
-        }
-      ]
-    },
-    "strip-gluing--native-finite-energy": {
-      "nodeSha256": "d8993893ad987a9e71042f72e293cb0fa942abbd6db86f7a1a73b7f97d84d831",
-      "reviewBasis": [
-        "evidence/restored-trine-energy.json",
-        "evidence/restored-trine-energy.referee.md",
-        "nativeRecoveryIndex"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/NativeRestoredTrineEnergyBasics.lean",
-          "declaration": "JainFirst.Pairwise.NativeRestoredEnergy.memLp_longitudinal_of_exterior_comparison",
-          "line": 137,
-          "materialHypotheses": "Original trine datum, positive weight, original components, splice chart, moving planes and inverse family; final consumer retains the exact correction packet and offset.",
-          "reading": "Original positive growing raw jets give L² coordinates/velocity with only interior smoothness. Actual native reference strips give original ambient L²; two true exterior comparisons and compact-neck smoothness suffice.",
-          "scope": "Strict build and independent full-contract referee PASS."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeRestoredTrineEnergyBasics.lean",
-          "declaration": "JainFirst.Pairwise.NativeRestoredEnergy.completed_open_value_and_velocity_memLp_two",
-          "line": 59,
-          "materialHypotheses": "Original trine datum, positive weight, original components, splice chart, moving planes and inverse family; final consumer retains the exact correction packet and offset.",
-          "reading": "Original positive growing raw jets give L² coordinates/velocity with only interior smoothness. Actual native reference strips give original ambient L²; two true exterior comparisons and compact-neck smoothness suffice.",
-          "scope": "Strict build and independent full-contract referee PASS."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeRestoredTrineEnergyBasics.lean",
-          "declaration": "JainFirst.Pairwise.NativeRestoredEnergy.trine_native_longitudinal_memLp_two",
-          "line": 124,
-          "materialHypotheses": "Original trine datum, positive weight, original components, splice chart, moving planes and inverse family; final consumer retains the exact correction packet and offset.",
-          "reading": "Original positive growing raw jets give L² coordinates/velocity with only interior smoothness. Actual native reference strips give original ambient L²; two true exterior comparisons and compact-neck smoothness suffice.",
-          "scope": "Strict build and independent full-contract referee PASS."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeRestoredTrineExteriorEnergy.lean",
-          "declaration": "JainFirst.Pairwise.NativeRestoredEnergy.component_shifted_ambient_longitudinal_memLp_two",
-          "line": 141,
-          "materialHypotheses": "Original trine datum, positive weight, original components, splice chart, moving planes and inverse family; final consumer retains the exact correction packet and offset.",
-          "reading": "The exact unrestricted original component formula is reference-subtracted at the same native shifted component, with its bounded true feature jet and original finite energy.",
-          "scope": "Strict build and independent full-contract referee PASS."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeRestoredTrineEnergy.lean",
-          "declaration": "JainFirst.Pairwise.NativeRestoredEnergy.correction_finiteEnergy",
-          "line": 86,
-          "materialHypotheses": "Original trine datum, positive weight, original components, splice chart, moving planes and inverse family; final consumer retains the exact correction packet and offset.",
-          "reading": "The same original retained correction, full-radius literal tube, original offset equation and exact exterior splice identities yield IntegrableOn of the original physical stripDensity.",
-          "scope": "Strict build and independent full-contract referee PASS."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeRestoredTrineEnergyAudit.lean",
-          "declaration": "run_cmd actual-origin/exported-API/recursive Std3 audit",
-          "line": 17,
-          "materialHypotheses": "Three direct public/import-all implementation owners; exact source and strict receipt/stdout bindings in the public evidence.",
-          "reading": "All 75 actual originating declarations and all five required public theorem APIs, including private and generated declarations."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeTrineCorrectionRecovery.lean",
-          "declaration": "nativeStrip",
-          "line": 67,
-          "sourceSha256": "ac4aa2bfedf76d8e7a210f3d3cdd411685bd5f68df2c855d6769c7db3dd7baa0",
-          "materialHypotheses": "The checked original physical-energy proof is now used to construct the energy field of every original local-S correction nativeStrip. Its map is literally C.physicalMap at the original positive weight, without a separately supplied recovery or energy premise. The finite-family construction preserves the whole original carrier and all selected correction packets."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeTrineCorrectionFinite.lean",
-          "declaration": "recoveredStrip",
-          "line": 38,
-          "sourceSha256": "3fe4fc203d6543285680fa6ed42ee3732d53060c638a619fdd64032a683fb3bd",
-          "materialHypotheses": "The checked original physical-energy proof is now used to construct the energy field of every original local-S correction nativeStrip. Its map is literally C.physicalMap at the original positive weight, without a separately supplied recovery or energy premise. The finite-family construction preserves the whole original carrier and all selected correction packets."
         }
       ]
     },
@@ -38417,7 +38071,7 @@
       ]
     },
     "strip-gluing--stage-completed-correction": {
-      "nodeSha256": "256ee2b28fd8f8ae3b1af5f8b4204d1c5199979d990e141cdc6aa655f2737410",
+      "nodeSha256": "d757a5af6cedf062b9eb990993fcb0fb7647952d03629f466e039058f788a28c",
       "reviewBasis": [
         "ordinary_b",
         "stageNonlinearRemainder",
@@ -38428,7 +38082,8 @@
         "nativeStageProfileGluing",
         "nativeChainIndex",
         "nativePaperFrontier",
-        "baseStageCorrection"
+        "baseStageCorrection",
+        "neckContinuousFrames"
       ],
       "sourceChecks": [
         {
@@ -38490,12 +38145,13 @@
       ]
     },
     "strip-gluing--stage-smooth-recovery": {
-      "nodeSha256": "6c6a7bea64c529d8fa4861e68b965f8dc62d498ee2ce26c486675bfd36a28fec",
+      "nodeSha256": "d3af9f919f56b8af158205d13697db41760256eab1641da937d5ba5384038c8f",
       "reviewBasis": [
         "evidence/restored-stage-recovery.json",
         "evidence/restored-stage-recovery.referee.md",
         "nativeRecoveryIndex",
-        "stageRecoveryApplications"
+        "stageRecoveryApplications",
+        "neckContinuousFrames"
       ],
       "sourceChecks": [
         {
@@ -38515,12 +38171,13 @@
       ]
     },
     "strip-gluing--stage-finite-energy": {
-      "nodeSha256": "7a1524c2d0052b2574989d0965ac4f7592928f7c45e446bd0854962da77ade00",
+      "nodeSha256": "e8f7e16ee40fb95eee0f5ca77f1e5b0b108c6ac997cc061aeb6e37bc628777de",
       "reviewBasis": [
         "evidence/restored-stage-recovery.json",
         "evidence/restored-stage-recovery.referee.md",
         "nativeRecoveryIndex",
-        "stageRecoveryApplications"
+        "stageRecoveryApplications",
+        "neckContinuousFrames"
       ],
       "sourceChecks": [
         {
@@ -38540,13 +38197,14 @@
       ]
     },
     "strip-gluing--stage-class-addition": {
-      "nodeSha256": "aa9d5832098b0ee34ec45b6702d7de41e6af51e47a87ba7cbf7e6b584797f1d8",
+      "nodeSha256": "6c0c916e4a60e56cbf278da5cdfcc4bb258fd8e1e34e7a83f7b86562cd516fb9",
       "reviewBasis": [
         "compactness_gluing",
         "ordinary_b",
         "nativeRecoveryIndex",
         "nativeStageProfileGluing",
-        "stageRecoveryApplications"
+        "stageRecoveryApplications",
+        "neckContinuousFrames"
       ],
       "sourceChecks": [
         {
@@ -38566,12 +38224,13 @@
       ]
     },
     "preglue-error--proper-stage": {
-      "nodeSha256": "ba48b4374ee5fc2555c9d639557c327ffd1e0d02c087275f73c99ac56751c9cf",
+      "nodeSha256": "c5cb8add3058780b400656a52c1ae7861f9d3cf4d7970c968426c283234f980d",
       "reviewBasis": [
         "paperAnalyticAttachments",
         "independent-exact-source-mathematical-review",
         "stageNonlinearRemainder",
-        "stageUniformFrames"
+        "stageUniformFrames",
+        "neckContinuousFrames"
       ],
       "sourceChecks": [
         {
@@ -38613,12 +38272,13 @@
       ]
     },
     "nonlinear-estimates--proper-stage": {
-      "nodeSha256": "7a5bb824ae0ac79e29cdd4558035d93e04611cae6ab218966ff08c2421c9dacb",
+      "nodeSha256": "845b1ace4a25a2676c771c00d22e12e574806c0362f095de1c7a8e2a6be8ba60",
       "reviewBasis": [
         "ordinary_b",
         "stageNonlinearRemainder",
         "stageUniformFrames",
-        "baseStageCorrection"
+        "baseStageCorrection",
+        "neckContinuousFrames"
       ],
       "sourceChecks": [
         {
@@ -39085,12 +38745,13 @@
       ]
     },
     "strip-gluing--stage-physical-equation": {
-      "nodeSha256": "e864aa693876b255ba8229a55c91ac2f297910a354bdb8205f893f8c21930fdb",
+      "nodeSha256": "a93d5bb72432960344c622a83d0929ff6218074b28ec793fc040b06020eab6ce",
       "reviewBasis": [
         "evidence/restored-stage-recovery.json",
         "evidence/restored-stage-recovery.referee.md",
         "nativeRecoveryIndex",
-        "stageRecoveryApplications"
+        "stageRecoveryApplications",
+        "neckContinuousFrames"
       ],
       "sourceChecks": [
         {
@@ -39109,62 +38770,11 @@
         }
       ]
     },
-    "gluing-convergence--trine-exact-recovery-jets": {
-      "nodeSha256": "61e698ad7e6fc7d6b24a9ca8f3673a5cbf2effb38b5ae1fd81ecae902de11849",
-      "reviewBasis": [
-        "compactness_gluing",
-        "nativeRecoveryIndex"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/TrineGluingCompactUniform.lean",
-          "line": 55,
-          "declaration": "TrineHeightGluingInverseFamily.eventually_shifted_recovered_jets",
-          "materialHypotheses": "Keep the same original D,L,R,I, nonnegative δ, positive rate and actual correction packets C. Supply genuine native strips g with g.map=C.physicalMap on the full compactified square. The neck tends to +∞ along any cofinal indexing filter. For each fixed limiting-component chart, compact window in that chart, derivative order and tolerance, the eventual neck threshold is uniform over all C and exact g; it is not one threshold for all windows/orders. No native recovery existence is asserted."
-        },
-        {
-          "path": "JainFirst/Pairwise/TrineGluingCompactUniform.lean",
-          "line": 115,
-          "declaration": "TrineHeightGluingInverseFamily.tendstoUniformlyOn_shifted_recovered_jets_filter",
-          "materialHypotheses": "Fixed component chart, compact window, derivative order and tolerance before the threshold; exact supplied native recoveries."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeTrineCorrectionConvergence.lean",
-          "declaration": "stripBrokenConverges_nativeCorrections",
-          "line": 113,
-          "sourceSha256": "d01ac116c9edba3520444827d1b2234da9a64067293bccc75fed8250b194e970",
-          "materialHypotheses": "The original all-spatial-derivative convergence on every compact closed-strip window is now instantiated on the actual nativeStrip of each retained local-S correction, along arbitrary cofinal neck filters and under the same two shifts. The original finite family needs no supplied native recovery. The resulting broken convergence is StripBrokenConverges, not FullConverges or a boundary collar, and no coherent smooth choice of neck corrections is asserted."
-        }
-      ]
-    },
-    "gluing-convergence--proper-stage-physical-jets": {
-      "nodeSha256": "58afa3933da1a78cdea19e52d9157e17a3109d68b1e393189530c4feb4ec05ae",
-      "reviewBasis": [
-        "compactness_gluing",
-        "nativeStageProfileGluing",
-        "stageRecoveryApplications"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Unconditional/StageGluing/Recovery/Interfaces.lean",
-          "declaration": "ProperStagePhysicalJets",
-          "line": 242,
-          "materialHypotheses": "The hypotheses of StageCompletedCorrection; the per-family predicate PhysicalJetsAt of allStageCorrectionFamily.",
-          "role": "proof"
-        },
-        {
-          "path": "JainFirst/Unconditional/StageGluing/Recovery/Main.lean",
-          "declaration": "properStagePhysicalJets",
-          "line": 110,
-          "materialHypotheses": "None.",
-          "role": "proof"
-        }
-      ]
-    },
     "collar-coverage--parameter-full-convergence": {
-      "nodeSha256": "b3a5d08bba4e0651ecb6ee16594eff5b164ac67664da7a219ebf87e0b30ce102",
+      "nodeSha256": "af4005dfeda445ef9235af2d63c02851d3308f668b703578c5d713fef64f37c5",
       "reviewBasis": [
-        "compactness_gluing"
+        "compactness_gluing",
+        "gluingCoherenceDecision"
       ],
       "sourceChecks": [
         {
@@ -41658,10 +41268,11 @@
       ]
     },
     "strip-gluing--stage-uniform-frames": {
-      "nodeSha256": "096fb5f474f5b3b6bd68c62ad5a42826128f7e727492ee2bdb8e0dae87e9fba9",
+      "nodeSha256": "c871552b46bf475a5a1b6900a87c6482fa62dfeceb10779f52336559336f9209",
       "reviewBasis": [
         "stageNonlinearRemainder",
-        "stageUniformFrames"
+        "stageUniformFrames",
+        "neckContinuousFrames"
       ],
       "sourceChecks": [
         {
@@ -41681,49 +41292,49 @@
         {
           "path": "JainFirst/Unconditional/StageGluing/Frames/Main.lean",
           "declaration": "framedRestoredPreglueExists",
-          "line": 70,
+          "line": 74,
           "materialHypotheses": "None.",
           "role": "proof"
         },
         {
           "path": "JainFirst/Unconditional/StageGluing/Frames/Main.lean",
           "declaration": "retainedFrames",
-          "line": 90,
+          "line": 97,
           "materialHypotheses": "StageWeight and a matching broken pair.",
           "role": "proof"
         },
         {
           "path": "JainFirst/Unconditional/StageGluing/Frames/Main.lean",
           "declaration": "nonempty_retainedFrames",
-          "line": 77,
+          "line": 81,
           "materialHypotheses": "StageWeight and a matching broken pair.",
           "role": "proof"
         },
         {
           "path": "JainFirst/Unconditional/StageGluing/Frames/Main.lean",
           "declaration": "uniformPreglueFrames",
-          "line": 56,
+          "line": 60,
           "materialHypotheses": "None.",
           "role": "proof"
         },
         {
           "path": "JainFirst/Unconditional/StageGluing/Frames/Main.lean",
           "declaration": "uniformPreglueJets",
-          "line": 63,
+          "line": 67,
           "materialHypotheses": "None.",
           "role": "proof"
         },
         {
           "path": "JainFirst/Unconditional/StageGluing/Frames/Main.lean",
           "declaration": "retainedFrames_remainderEstimate",
-          "line": 102,
+          "line": 123,
           "materialHypotheses": "StageWeight and a matching broken pair.",
           "role": "proof"
         },
         {
           "path": "JainFirst/Unconditional/StageGluing/Frames/Main.lean",
           "declaration": "nonlinearEstimatesProperStage",
-          "line": 117,
+          "line": 138,
           "materialHypotheses": "None.",
           "role": "proof"
         },
@@ -41849,10 +41460,11 @@
       ]
     },
     "strip-gluing--stage-pair-correction": {
-      "nodeSha256": "f08c2ecfacb02cef8bada6fd5f6f54098553a829eaf95a91e4d4271928bbd148",
+      "nodeSha256": "f8fd7e8a647aba7ac7393bb5a5d984610ef2b0ec33e43fdf2e57f2a08c22784a",
       "reviewBasis": [
         "stagePairCorrection",
-        "baseStageCorrection"
+        "baseStageCorrection",
+        "neckContinuousFrames"
       ],
       "sourceChecks": [
         {
@@ -43110,9 +42722,10 @@
       ]
     },
     "uniform-right-inverse--base-stage": {
-      "nodeSha256": "bf2a03cc75d488ad7fe0576e7593f99e653f7206d18bdcf59351b7bf85642da1",
+      "nodeSha256": "6bd643e80bc88070a97a2d725f3d320fd0966ba2fe3bd6dc8ad3944dbf49cfc1",
       "reviewBasis": [
-        "baseStageCorrection"
+        "baseStageCorrection",
+        "neckContinuousFrames"
       ],
       "sourceChecks": [
         {
@@ -43160,9 +42773,10 @@
       ]
     },
     "strip-gluing--base-pair-correction": {
-      "nodeSha256": "863b2819fe3a243d9a7bf6f985416bac47b57299789b877ae8928c68eb1be9ff",
+      "nodeSha256": "71e04582b5b42075967f847d40517ce0ba12ae9fc39a683dc36e7fdfd1711c80",
       "reviewBasis": [
-        "baseStageCorrection"
+        "baseStageCorrection",
+        "neckContinuousFrames"
       ],
       "sourceChecks": [
         {
@@ -43212,6 +42826,691 @@
           "declaration": "baseErrorForEvery",
           "line": 131,
           "materialHypotheses": "None.",
+          "role": "statement"
+        }
+      ]
+    },
+    "strip-gluing--stage-neck-continuous-frames": {
+      "nodeSha256": "99c136f98fb64355d4788e661f9b59567867030c248e26ec8b6267c28476bcf3",
+      "reviewBasis": [
+        "gluingCoherenceDecision",
+        "neckContinuousFrames"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/Interfaces.lean",
+          "declaration": "NeckContinuousFrames",
+          "line": 103,
+          "materialHypotheses": "One retained framed family W of one broken pair; continuity on the whole neck ray of the preglue, the transport matrices and both alignments, and uniform convergence of the first jets on the closed strip.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/Interfaces.lean",
+          "declaration": "ExistsNeckContinuousRetainedFrames",
+          "line": 125,
+          "materialHypotheses": "Graph data; every member, every weight, every stage, every chord triple and every matching pair.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/Main.lean",
+          "declaration": "existsNeckContinuousRetainedFrames",
+          "line": 39,
+          "materialHypotheses": "Graph data only.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/Retained.lean",
+          "declaration": "retainedFramesOf_neckContinuous",
+          "line": 55,
+          "materialHypotheses": "A proof of the existence statement; the family chosen from it is neck-continuous.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Frames/Main.lean",
+          "declaration": "retainedFrames",
+          "line": 97,
+          "materialHypotheses": "The selected retained family: retainedFramesOf of the neck-continuous existence theorem.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Frames/Main.lean",
+          "declaration": "retainedFrames_neckContinuous",
+          "line": 111,
+          "materialHypotheses": "Graph data, a member, a weight and a pair.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/Spliced.lean",
+          "declaration": "existsSplicedFormulaFamily",
+          "line": 46,
+          "materialHypotheses": "Graph data only (package N2).",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/PreglueContinuous.lean",
+          "declaration": "originalConstructionContinuous",
+          "line": 138,
+          "materialHypotheses": "Graph data only; every ray of literal preglues (package N3).",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/Matrices.lean",
+          "declaration": "splicedMatricesContinuous",
+          "line": 74,
+          "materialHypotheses": "Graph data only; families with the spliced formula (package N4).",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/Jets.lean",
+          "declaration": "splicedJetsContinuous",
+          "line": 518,
+          "materialHypotheses": "Graph data only; families with the spliced formula (package N5).",
+          "role": "proof"
+        }
+      ]
+    },
+    "gluing-smoothness--stage-twisted-equation-continuity": {
+      "nodeSha256": "3b23098020290bce1a10b85fef8136e30b9419eb61cd60339267aa21bf5607ff",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Frames/Retained.lean",
+          "declaration": "RetainedFrames",
+          "line": 53,
+          "materialHypotheses": "One retained framed family of one broken pair; its restored completed equation at every neck past its start.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/TrineHeightGluingParameterLinearizationInverse.lean",
+          "declaration": "continuousOn_parameterRightInverse_ambient",
+          "line": 86,
+          "materialHypotheses": "Local-S template: continuity of the parameter right inverses read through fixed ambient readers.",
+          "role": "statement"
+        }
+      ]
+    },
+    "gluing-uniqueness--stage-phase-slices": {
+      "nodeSha256": "0ce053d982121d0b14a9b60f5098a6a9a9333d46d2204dcf6ecdcf839c47ff47",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageNativeSlice.lean",
+          "declaration": "exists_selectedStage_nativeForwardSlice",
+          "line": 57,
+          "materialHypotheses": "One nonstationary selected strip of a stage s ≠ ∅ at the retained weight; its forward phase-zero slice.",
+          "role": "statement"
+        }
+      ]
+    },
+    "strip-compactness--isolated-index-one": {
+      "nodeSha256": "da15eb2ea3b1aebf7694e17471ab132f517b7dd03cd7d04f980123891917d4e3",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageRepresentedQuotient.lean",
+          "declaration": "exists_selectedStage_representedQuotient",
+          "line": 75,
+          "materialHypotheses": "A nonstationary actual strip of a stage s ≠ ∅ of the selected family; its represented phase-zero carrier.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedSection/ConsumerFit.lean",
+          "declaration": "selectedSection_fredholm",
+          "line": 128,
+          "materialHypotheses": "A member, a weight, a stage s ≠ ∅ and an actual strip; the retained selected section.",
+          "role": "statement"
+        }
+      ]
+    },
+    "uniform-right-inverse--stage-phase-slice": {
+      "nodeSha256": "82e2c225545dba20244fea50c51d780d8364e0e82cb6e9f7e22609cf4fbb6994",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Main.lean",
+          "declaration": "retainedUniformRightInverse",
+          "line": 58,
+          "materialHypotheses": "A member whose retained sections are regular, a stage s ≠ ∅ and a matching broken pair; a bound fixed before the neck length.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/BaseCorrection/Main.lean",
+          "declaration": "baseRetainedRightInverse",
+          "line": 93,
+          "materialHypotheses": "The original local packet at δ, a base model cap above δ, a member and a base broken pair.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Comparison/Main.lean",
+          "declaration": "exteriorComparison",
+          "line": 231,
+          "materialHypotheses": "The retained family of a proper-stage pair; the exterior patches and the translated exterior models.",
+          "role": "statement"
+        }
+      ]
+    },
+    "strip-gluing--stage-coherent-corrections": {
+      "nodeSha256": "46f1dee86e04573d602545292d6fab57e0fcb05ff368ef96dcc7243df2982a0a",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Correction/Interfaces.lean",
+          "declaration": "IsCorrection",
+          "line": 63,
+          "materialHypotheses": "A restored preglue, constants, a right inverse and a zero; the correction clause.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
+          "declaration": "StageCorrectionFamily",
+          "line": 185,
+          "materialHypotheses": "The complete carrier of a member with its weight; common constants and threshold, right inverses and zeros with the correction clause, no retained-correction field.",
+          "role": "statement"
+        }
+      ]
+    },
+    "strip-gluing--stage-coherent-smooth-recovery": {
+      "nodeSha256": "fc9a559158cc35cb83d20c8d9f21bed86026edd5cd5b2e8fbd793cec954222f8",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
+          "declaration": "General.smoothRecoveryAt",
+          "line": 475,
+          "materialHypotheses": "Every general correction family of the complete carrier of a member with its weight.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Recovery/Pointwise.lean",
+          "declaration": "isCorrection_nativeStrip",
+          "line": 108,
+          "materialHypotheses": "Every retained framed family, every neck past its start and every zero with the correction clause.",
+          "role": "statement"
+        }
+      ]
+    },
+    "strip-gluing--stage-coherent-physical-equation": {
+      "nodeSha256": "4bc4979db187e2c19a1eba845265fbf543be3564c31fdcbf62daded2663bb857",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
+          "declaration": "General.physicalEquationAt",
+          "line": 479,
+          "materialHypotheses": "Every general correction family of the complete carrier of a member with its weight.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Recovery/Pointwise.lean",
+          "declaration": "isCorrection_physicalEquation",
+          "line": 75,
+          "materialHypotheses": "Every retained framed family, every neck past its start and every zero with the correction clause.",
+          "role": "statement"
+        }
+      ]
+    },
+    "strip-gluing--stage-coherent-finite-energy": {
+      "nodeSha256": "18a5186ee492b080c698c1e007fc21c6fdc9d3b4db04064bb1228e7598cabfaa",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
+          "declaration": "General.finiteEnergyAt",
+          "line": 483,
+          "materialHypotheses": "Every general correction family of the complete carrier of a member with its weight.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Recovery/Pointwise.lean",
+          "declaration": "isCorrection_finiteEnergy",
+          "line": 91,
+          "materialHypotheses": "Every retained framed family, every neck past its start and every zero with the correction clause.",
+          "role": "statement"
+        }
+      ]
+    },
+    "strip-gluing--stage-coherent-class-addition": {
+      "nodeSha256": "1685af270e04def9697e8cf7a70431c29ed5e88ed16845a375d6a16ee9f47d77",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Recovery/GeneralInvariants.lean",
+          "declaration": "General.classAdditionAt",
+          "line": 241,
+          "materialHypotheses": "Every general correction family whose carrier is finite.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStagePreglueClass.lean",
+          "declaration": "eventually_retainedFrames_nativeStrip_class_add_allStage",
+          "line": 211,
+          "materialHypotheses": "Every retained framed family of any stage; every regional zero past a neck.",
+          "role": "statement"
+        }
+      ]
+    },
+    "gluing-convergence--stage-coherent-total-energy": {
+      "nodeSha256": "39c8b94f39c50d8b3d1fc2e8b23fc8cb6e1c96bb206984d9e1657299696404be",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Recovery/GeneralInvariants.lean",
+          "declaration": "General.totalEnergyAt",
+          "line": 247,
+          "materialHypotheses": "Every general correction family whose carrier is finite.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStagePreglueEnergy.lean",
+          "declaration": "eventually_retainedFrames_nativeStrip_energy_add_allStage",
+          "line": 70,
+          "materialHypotheses": "Every retained framed family of any stage; every regional zero past a neck.",
+          "role": "statement"
+        }
+      ]
+    },
+    "gluing-convergence--stage-coherent-physical-jets": {
+      "nodeSha256": "358294ddb4c53e9ef4d1c24b5e92dd0c3d64478be1e9340d7c2fdfa07720b7ea",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
+          "declaration": "General.physicalJetsAt",
+          "line": 487,
+          "materialHypotheses": "Every general correction family of the complete carrier of a member with its weight.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Recovery/Jets.lean",
+          "declaration": "Recovery.physicalJetsAt",
+          "line": 215,
+          "materialHypotheses": "The retained all-stage correction family.",
+          "role": "statement"
+        }
+      ]
+    },
+    "strip-gluing--stage-coherent-nonstationarity": {
+      "nodeSha256": "87a2ce0e261b100295a2007b3fc45fb7c818df37f9f3413168a8874dd9bb9f2c",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Recovery/GeneralInvariants.lean",
+          "declaration": "StageCorrectionFamily.exists_nonstationaryNeck",
+          "line": 174,
+          "materialHypotheses": "Every general correction family whose carrier is finite.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStagePreglueEnergy.lean",
+          "declaration": "eventually_retainedFrames_nativeStrip_nonstationary_allStage",
+          "line": 86,
+          "materialHypotheses": "Every retained framed family of any stage with a nonstationary component; every regional zero past a neck.",
+          "role": "statement"
+        }
+      ]
+    },
+    "local-index-gluing--base-stage": {
+      "nodeSha256": "702e65b6353c357ec40fee4d02fe6680e660eaea20f993622f9d35d39a2a4af7",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStageSectionRealized.lean",
+          "declaration": "baseProductSectionChart",
+          "line": 56,
+          "materialHypotheses": "The original local charts and radii of the vertex factors; the base product section chart.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageChainFredholm.lean",
+          "declaration": "selectedSection_index_sub_sum_eq_maslov",
+          "line": 64,
+          "materialHypotheses": "A proper stage; the retained selected sections of a source strip and a matched chain.",
+          "role": "statement"
+        }
+      ]
+    },
+    "local-index-gluing--stage-coherent-recovered-index-two": {
+      "nodeSha256": "e0c93823ebbe7a3e03dde0218d0c6f5e8ec06c4a3b2f0cf144d5b4ab13d20477",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageChainFredholmRecovered.lean",
+          "declaration": "eventually_retainedFrames_nativeStrip_index_two",
+          "line": 100,
+          "materialHypotheses": "A proper stage, two index-one components and any retained framed family; every regional zero past a neck.",
+          "role": "statement"
+        }
+      ]
+    },
+    "gluing-smoothness--stage-coherent-native-continuity": {
+      "nodeSha256": "77a54e19da5733c1ec34b2f80ab776980ba5ea022a7be11f8a3f77e559d547ef",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
+          "declaration": "PairCorrectionFamily.nativeStrip",
+          "line": 116,
+          "materialHypotheses": "One retained framed family with constants, threshold, right inverses and zeros with the correction clause; the native strip of each zero.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/Interfaces.lean",
+          "declaration": "NeckContinuousFrames",
+          "line": 103,
+          "materialHypotheses": "One retained framed family of one broken pair.",
+          "role": "statement"
+        }
+      ]
+    },
+    "gluing-smoothness--trine-equation-continuity": {
+      "nodeSha256": "cbc3af781a7cce6f8abb202adb81ea63a4538fbfde3217bb671dab340771e7ec",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/TrineHeightGluingSplicedSource.lean",
+          "declaration": "TrineHeightGluingInverseFamily.exists_splicedSourceData",
+          "line": 58,
+          "materialHypotheses": "The original inverse family of a matching isolated pair; the full chord-spliced planes.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/TrineHeightGluingParameterLinearizationInverse.lean",
+          "declaration": "exists_continuous_parameterRightInverse_ray",
+          "line": 158,
+          "materialHypotheses": "Spliced source data on a produced ray; parameter right inverses with the original inverse bound.",
+          "role": "statement"
+        }
+      ]
+    },
+    "gluing-uniqueness--trine-phase-slices": {
+      "nodeSha256": "d66d1e6992f57653bc80c52b74303bcc5c8138b4f5587b847153a1956ae40483",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/TrineHeightGluingSliceRegularity.lean",
+          "declaration": "TrineHeightGluingInverseFamily.eventually_zero_locallyUniqueInRange",
+          "line": 185,
+          "materialHypotheses": "The original inverse family of a matching isolated pair; local uniqueness in the range of its inverses.",
+          "role": "statement"
+        }
+      ]
+    },
+    "uniform-right-inverse--trine-phase-slice": {
+      "nodeSha256": "9ef1f5ef42593761d78ad3fabeb1004c234b1c1b84fc6e99475bb5a17f40888f",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/TrineHeightGluingSliceRegularity.lean",
+          "declaration": "TrineHeightGluingInverseFamily.eventually_smoothSliceInverse",
+          "line": 134,
+          "materialHypotheses": "The original inverse family of a matching isolated pair; smooth inverses on the Newton ranges of its chosen inverses at the corrections.",
+          "role": "statement"
+        }
+      ]
+    },
+    "strip-gluing--trine-coherent-corrections": {
+      "nodeSha256": "b83d52e6f222ac04726ec927b351e659b3aa0203f7579e83f545b0a457bf8568",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/TrineHeightGluingCorrection.lean",
+          "declaration": "TrineHeightGluingCorrectionData",
+          "line": 69,
+          "materialHypotheses": "The original inverse family, rate, offset constant, radius and neck; a corrected tube with all witnesses of the original completed equation.",
+          "role": "statement"
+        }
+      ]
+    },
+    "strip-gluing--trine-coherent-physical-equation": {
+      "nodeSha256": "fe3e4a9a61dd25efcae6a7c942f8ec9cb7e195c112222abc99579b4f4b54089e",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/TrineHeightGluingCorrection.lean",
+          "declaration": "TrineHeightGluingCorrectionData",
+          "line": 69,
+          "materialHypotheses": "Earlier correction packets of the original inverse family; their weak equation field.",
+          "role": "statement"
+        }
+      ]
+    },
+    "strip-gluing--trine-coherent-smooth-recovery": {
+      "nodeSha256": "6404919706054dd892964ffcbdc66917220e8e834a4ad26bed17b78ed0a168ed",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeTrineCorrectionRecovery.lean",
+          "declaration": "TrineHeightGluingCorrectionData.exists_nativeStrip",
+          "line": 86,
+          "materialHypotheses": "Every correction packet of the original inverse family at a positive weight.",
+          "role": "statement"
+        }
+      ]
+    },
+    "strip-gluing--trine-coherent-finite-energy": {
+      "nodeSha256": "98c2bb82f44d5ee396965b360cb3ad983bce3dc19fcb59e9d64f52d23113af59",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeRestoredTrineEnergy.lean",
+          "declaration": "correction_finiteEnergy",
+          "line": 86,
+          "materialHypotheses": "Every correction packet of the original inverse family at a positive weight.",
+          "role": "statement"
+        }
+      ]
+    },
+    "strip-gluing--trine-coherent-class-addition": {
+      "nodeSha256": "56c155ed817e060d3fefbdd5cdd88106913159370513b182b24e24bb80328a90",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeTrineCorrectionInvariants.lean",
+          "declaration": "TrineHeightIsolatedPairSplice.eventually_nativeStrip_class_eq_add",
+          "line": 58,
+          "materialHypotheses": "Every correction packet of the original inverse family past a neck.",
+          "role": "statement"
+        }
+      ]
+    },
+    "gluing-convergence--trine-coherent-total-energy": {
+      "nodeSha256": "3aebad408c2f425bd4b562bba0278d7416d435a4c56c7a59007534e27e7a6905",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeTrineCorrectionInvariants.lean",
+          "declaration": "TrineHeightIsolatedPairSplice.eventually_nativeStrip_energy_eq_add",
+          "line": 86,
+          "materialHypotheses": "The literal first-height Hamiltonian with 0 < ε < π; every correction packet past a neck.",
+          "role": "statement"
+        }
+      ]
+    },
+    "gluing-convergence--trine-coherent-physical-jets": {
+      "nodeSha256": "c9fb72cca6af19b18e5647b078f5c200906aa62eafa17a38047cdfad5fe647ff",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeTrineCorrectionConvergence.lean",
+          "declaration": "TrineHeightGluingInverseFamily.tendstoUniformlyOn_shifted_correction_jets_filter",
+          "line": 85,
+          "materialHypotheses": "Every correction packet of the original inverse family, along any cofinal neck filter.",
+          "role": "statement"
+        }
+      ]
+    },
+    "strip-gluing--trine-coherent-nonstationarity": {
+      "nodeSha256": "d796fbddfee337e9cd7a9aec676051cd08b1d9a2d3d884f650da2f0ab0dc6e3e",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeTrineCorrectionInvariants.lean",
+          "declaration": "TrineHeightGluingInverseFamily.eventually_nativeStrip_nonstationary",
+          "line": 45,
+          "materialHypotheses": "Every correction packet of the original inverse family at a positive weight and rate.",
+          "role": "statement"
+        }
+      ]
+    },
+    "local-index-gluing--trine-coherent-recovered-index-two": {
+      "nodeSha256": "863e17c406986330773a08b8814ce6f8c103b416e32e4b5c17f0514571cf5272",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/TrineHeightGluingNativeIndex.lean",
+          "declaration": "exists_trineHeight_family_uniform_recoveryNativeIndex",
+          "line": 91,
+          "materialHypotheses": "The original cap chosen before the datum, the accepted F, a, δ, rate with δ < min(β, κ); every packet and every exact native recovery.",
+          "role": "statement"
+        }
+      ]
+    },
+    "collar-coverage--trine-coherent-compact-escape": {
+      "nodeSha256": "f0ff6eb78817bab576b490f56866f7ce80dba5b5d21e574bdd29da9e91ba2dc1",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeTrineCorrectionFinite.lean",
+          "declaration": "TrineHeightNativeGluingFiniteFamilyData.exists_neck_recoveredStrip_outside_compacts",
+          "line": 115,
+          "materialHypotheses": "The earlier finite family of the original carrier; arbitrary compact subsets of the quotients.",
+          "role": "statement"
+        }
+      ]
+    },
+    "gluing-smoothness--trine-coherent-native-continuity": {
+      "nodeSha256": "3fcd0d83e7792073854b9338ce9606efcb3277d22dea5a09c98b51c7be089398",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/TrineHeightGluingSplicedSource.lean",
+          "declaration": "TrineHeightGluingSplicedSourceData.continuous_ambient",
+          "line": 95,
+          "materialHypotheses": "Spliced source data on a produced ray; continuity through the fixed ambient readers.",
+          "role": "statement"
+        }
+      ]
+    },
+    "gluing-uniqueness--local-fullness": {
+      "nodeSha256": "a7a0cb2feb1220a9ed4909d80af69ec726e7276acc7f3e1c04c7319d0198b368",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/NativeInterface/V2/Gluing.lean",
+          "declaration": "NativeEndGluingAcceptance",
+          "line": 36,
+          "materialHypotheses": "The native end-gluing interface of a required pair: a homeomorphism of a punctured interval onto an open subset of the native quotient, realized by native maps.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageNativeSlice.lean",
+          "declaration": "exists_selectedStage_nativeForwardSlice",
+          "line": 57,
+          "materialHypotheses": "One nonstationary selected strip of a stage s ≠ ∅ at the retained weight.",
+          "role": "statement"
+        }
+      ]
+    },
+    "gluing-uniqueness--trine-injectivity": {
+      "nodeSha256": "576988e1d323a562a2889c9bd225304d82414f04fce84f038602d22222fb393e",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/NativeInterface/V2/Gluing.lean",
+          "declaration": "NativeEndGluingAcceptance",
+          "line": 36,
+          "materialHypotheses": "The native end-gluing interface of a required pair (the consumer).",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/TrineHeightGluingSliceRegularity.lean",
+          "declaration": "TrineHeightGluingInverseFamily.eventually_zero_locallyUniqueInRange",
+          "line": 185,
+          "materialHypotheses": "The original inverse family of a matching isolated pair; local uniqueness in the range of its inverses.",
+          "role": "statement"
+        }
+      ]
+    },
+    "gluing-uniqueness--trine-local-fullness": {
+      "nodeSha256": "bc48f58a216a698b002fed0da1795df3abbf4b47889c1579442c69e752740bf3",
+      "reviewBasis": [
+        "gluingCoherenceDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/NativeInterface/V2/Gluing.lean",
+          "declaration": "NativeEndGluingAcceptance",
+          "line": 36,
+          "materialHypotheses": "The native end-gluing interface of a required pair: a homeomorphism of a punctured interval onto an open subset of the native quotient, realized by native maps.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/TrineHeightGluingNativeCurve.lean",
+          "declaration": "exists_trineHeight_family_uniform_gluingNativeCurve",
+          "line": 35,
+          "materialHypotheses": "The original cap chosen before the datum; the earlier correction packets and their native curves.",
           "role": "statement"
         }
       ]
@@ -44234,8 +44533,8 @@
     "JainFirst/Unconditional/StageGluing/Frames/Assembly.lean": "be9a05f8b3b2478da244052f7167a86784f3134a711da3618279b9e7dec16634",
     "JainFirst/Unconditional/StageGluing/Frames/AssemblyAudit.lean": "cb0895e1427ed3a7adf0ae7aff98aa9406b6cde23d6bd11b1394d0e9cb8a76ca",
     "JainFirst/Unconditional/StageGluing/Frames/Retained.lean": "41d60f042da5a93e7bfdaf3b21dd6f63e94407b2b79ed4a95b3836eb22c4ddc9",
-    "JainFirst/Unconditional/StageGluing/Frames/Main.lean": "e0eb47bd2181dc74e650ddf6e619e9ff4c4d49fb615f8a3ae300e610304c8457",
-    "JainFirst/Unconditional/StageGluing/Frames/MainAudit.lean": "f62fcb6e74fabbd8f5eff245007efff1cc74d91ddeaa742df65694b3fb37225e",
+    "JainFirst/Unconditional/StageGluing/Frames/Main.lean": "665987b43591ee590c68a9d51a52a036e90d656b35d6b3894537a3f22660c655",
+    "JainFirst/Unconditional/StageGluing/Frames/MainAudit.lean": "84b1f86badd416479c37973726dca57023cf899af653957a559d316e218d0d60",
     "JainFirst/Unconditional/StageGluing/Frames/Neck/Main.lean": "222039d02fc2c20d587d2d9a76f44c35ee2397c951254a763db26195c9a21ac8",
     "JainFirst/Unconditional/StageGluing/Frames/Neck/HeightMain.lean": "b60f860a3c802724530d4bac80a96a9336f83ee83f5c3c2fdd02a6d7c007aa36",
     "JainFirst/Unconditional/StageGluing/Frames/Neck/BaseMain.lean": "7e7e2433fd2538cb781bd5508b712c581fb232383f56da772b98b6e2c4b7550b",
@@ -44280,7 +44579,7 @@
     "JainFirst/Pairwise/NativeGraphSelectedBreakWeights.lean": "edf0ec5a304373102f23c2c7727274e452464fe625f5580d320811ce5e2e9f22",
     "JainFirst/Floer/NativeStripSelectedProfiles.lean": "0c225e242108d0d4de91b139af6849fc279d83ada8682faa193f296e4da6acf8",
     "JainFirst/Pairwise/OrdinaryStageBaseEndNondegenerate.lean": "4c714a308e984fd412849dfae868a36371953473e2dcd78fc2811e4854d4d3f4",
-    "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Interfaces.lean": "9cd6795eb6370d3421cf77bb41920c8888911d92670dfbae8a552ae9363d3e93",
+    "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Interfaces.lean": "fcc5269075d43a48ecf3aa8dce3abd6604293cda97a48d5858cce17beebc9610",
     "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Assembly.lean": "03106e10db5c5bd22a22083938ef35c3770e33d46de61e6ecdb306513f18f6c2",
     "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Audit.lean": "49e7c347c23eafaa93cd7925a5cdb21b85c4503962baecfdb2d61caba0947f61",
     "JainFirst/Pairwise/NativeRestoredTrineEnergyBasics.lean": "dcb51e38f55be3bd1f5308b6ada507aa3215c68e1e3662f8686be717bbd25139",
@@ -44766,7 +45065,28 @@
     "JainFirst/Pairwise/HamiltonianImageContinuationParameterFredholmAudit.lean": "71bba5aab5ac4807029a2210330a9e4d203965b3e5fcfb52b99559ef3834c781",
     "JainFirst/Native/GluingNodalMatchingNormAudit.lean": "bade2e13b12905d24e3a84c02f579ac52d9cd8e985befccb1fb660fa1def840a",
     "JainFirst/Pairwise/HamiltonianImageContinuationChartEnergyAudit.lean": "443e5db0e36ee64e994a71c6a5e52339d84ad7086152136483401d3fc1362a0b",
-    "JainFirst/ParametricTransversality.lean": "46c99686fd35cbecdd6feacafe5c731c8ae62f0d02f50d73a20eb54d6348b952"
+    "JainFirst/ParametricTransversality.lean": "46c99686fd35cbecdd6feacafe5c731c8ae62f0d02f50d73a20eb54d6348b952",
+    "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/Interfaces.lean": "39a6b77e7a0b930d0c8de54d3c96a3b5f1dd0533901edc723e4ac3fb1c02594a",
+    "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/Main.lean": "b09772b1a915aefe3a2a48686c333629cabe1821b894c24bca7681c48a9a6a24",
+    "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/Assembly.lean": "833a83331aba2d675e932d127c537ccf7b199a3d390c8018033921ecd6b81d00",
+    "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/Retained.lean": "ac4f3a955171dd90d6b8861e25932d12503e02cb2fe5a70c5502fb5efbcfeb61",
+    "JainFirst/Pairwise/TrineHeightGluingParameterLinearizationInverse.lean": "165328496e072c2339a2c5977a4278d26e77337a09baa8abc686a3ff2eeaf4df",
+    "JainFirst/Unconditional/StageGluing/Recovery/General.lean": "ad00d85307dce3293e85a75bdcf3b6410685fd1d2acbcb3cb5064eb6d565c430",
+    "JainFirst/Unconditional/StageGluing/Recovery/GeneralInvariants.lean": "570e16c291cf276f140363c62ba04f0716c7b59af7bbf1771ccdeb4c2b015c95",
+    "JainFirst/Pairwise/TrineHeightGluingSliceRegularity.lean": "353e918c92e58996abb81b403260c3081ef646fd6c995652a55aef36f7001185",
+    "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/Packages.lean": "a118a325bcf670bc77d24beafa8efce408b7953d6fc236efb565d82894f2a8c7",
+    "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/Spliced.lean": "cd885b1655911eaf644630c34963c2136d5efa6d02f34203f5a98d02d2bc4eba",
+    "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/PreglueSmooth.lean": "38534ec7bf125ab5a4b9750f754523595cebaaa76511ae254ea24a99c8895a5d",
+    "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/PreglueContinuous.lean": "536a9cd5d1a6e0b28e8d592b869c4c15b16cdd41de878c49a26b0ab6c08ef411",
+    "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/Matrices.lean": "4f4dfb07946edb0a46518646f9429bc72e3939c4a4c3337e5492c9bb038b4da8",
+    "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/FixedJets.lean": "14db6a3f8a067cf9eca504881ee84f40c8aa2f1e5c14d2ed3591d2563a41219e",
+    "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/Jets.lean": "6c838214093f118eb220de9ca1f7bc98ae0a6fae73de6e2cff7ab5a857ca69ba",
+    "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/InterfacesAudit.lean": "f2145d74c3578413eb0562990a63c5a24b5887b5e1cc4af0536895e69546edb9",
+    "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/N12Audit.lean": "d91848f08ad43b339034311de79bcdaae23413cbee669dca3f68803c1b717934",
+    "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/N3Audit.lean": "4c79207136174d9fd760f60e28992af9c515251696653638ce2f395da3ca0739",
+    "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/N5Audit.lean": "464dee3d6290b7f60e395f5ad88aa446901cc4236d4132c50a85ed55b3970bf8",
+    "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/AssemblyAudit.lean": "521fa004188c61c509277d9a8dfc517a13ce673c29a4d95ea7305a3c63cf4293",
+    "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/MainAudit.lean": "ad234a647b582e6101ac182c2ed05776214e8da5980d98cb8250ecf85a5bcba2"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -46802,5 +47122,107 @@
     "strictChecks": 9,
     "requiredPublicTheorems": 10,
     "originDeclarations": 38
+  },
+  "gluingCoherenceDecision": {
+    "date": "2026-12-06",
+    "request": "Owner, 6 Dec 2026: \"Yes, apply\" (both parts of the decision of consult 024 on neck-continuous gluing data: the re-choice of the retained frames, and the recording rule for the blueprint).",
+    "actions": [
+      "gluing-smoothness--proper-stage-spliced-source-identifications",
+      "gluing-uniqueness",
+      "collar-coverage--broken-collar",
+      "collar-coverage--parameter-full-convergence"
+    ],
+    "addedActions": [
+      "strip-gluing--stage-neck-continuous-frames",
+      "gluing-smoothness--stage-twisted-equation-continuity",
+      "gluing-uniqueness--stage-phase-slices",
+      "strip-compactness--isolated-index-one",
+      "uniform-right-inverse--stage-phase-slice",
+      "strip-gluing--stage-coherent-corrections",
+      "strip-gluing--stage-coherent-smooth-recovery",
+      "strip-gluing--stage-coherent-physical-equation",
+      "strip-gluing--stage-coherent-finite-energy",
+      "strip-gluing--stage-coherent-class-addition",
+      "gluing-convergence--stage-coherent-total-energy",
+      "gluing-convergence--stage-coherent-physical-jets",
+      "strip-gluing--stage-coherent-nonstationarity",
+      "local-index-gluing--base-stage",
+      "local-index-gluing--stage-coherent-recovered-index-two",
+      "gluing-smoothness--stage-coherent-native-continuity",
+      "gluing-smoothness--trine-equation-continuity",
+      "gluing-uniqueness--trine-phase-slices",
+      "uniform-right-inverse--trine-phase-slice",
+      "strip-gluing--trine-coherent-corrections",
+      "strip-gluing--trine-coherent-physical-equation",
+      "strip-gluing--trine-coherent-smooth-recovery",
+      "strip-gluing--trine-coherent-finite-energy",
+      "strip-gluing--trine-coherent-class-addition",
+      "gluing-convergence--trine-coherent-total-energy",
+      "gluing-convergence--trine-coherent-physical-jets",
+      "strip-gluing--trine-coherent-nonstationarity",
+      "local-index-gluing--trine-coherent-recovered-index-two",
+      "collar-coverage--trine-coherent-compact-escape",
+      "gluing-smoothness--trine-coherent-native-continuity",
+      "gluing-uniqueness--local-fullness",
+      "gluing-uniqueness--trine-injectivity",
+      "gluing-uniqueness--trine-local-fullness"
+    ],
+    "retiredActions": [
+      "gluing-convergence--proper-stage-total-energy",
+      "gluing-convergence--proper-stage-physical-jets",
+      "local-index-gluing--proper-stage-recovered-index-two",
+      "strip-gluing--native-finite-energy",
+      "glued-solution",
+      "glued-solution--weak-cr",
+      "gluing-convergence--trine-exact-recovery-energy-addition",
+      "gluing-convergence--trine-exact-recovery-jets",
+      "collar-coverage--trine-exact-recovery-compact-escape",
+      "collar-coverage--trine-exact-recovery-real-coordinate",
+      "local-index-gluing--trine-exact-recovery-index-two",
+      "nonlinear-estimates--corrected-right-inverse"
+    ],
+    "change": "Recording rule of consult 024 applied, structure and statements only (every added action is Open, no status promoted): new strip-gluing--stage-neck-continuous-frames; gluing-smoothness--proper-stage-spliced-source-identifications restated with the per-neck fibre isometries (inputs strip-gluing--stage-neck-continuous-frames, strip-compactness, ordinary-stage-data--chord-finiteness; strip-gluing--stage-completed-correction removed); new construction chains and coherent applications for the ordinary stages P (gluing-smoothness--stage-twisted-equation-continuity, gluing-uniqueness--stage-phase-slices, uniform-right-inverse--stage-phase-slice, strip-gluing--stage-coherent-corrections, gluing-smoothness--stage-coherent-native-continuity; strip-gluing--stage-coherent-smooth-recovery, strip-gluing--stage-coherent-physical-equation, strip-gluing--stage-coherent-finite-energy, strip-gluing--stage-coherent-class-addition, gluing-convergence--stage-coherent-total-energy, gluing-convergence--stage-coherent-physical-jets, strip-gluing--stage-coherent-nonstationarity, local-index-gluing--stage-coherent-recovered-index-two) and for the local trine datum S (gluing-smoothness--trine-equation-continuity, gluing-uniqueness--trine-phase-slices, uniform-right-inverse--trine-phase-slice, strip-gluing--trine-coherent-corrections, gluing-smoothness--trine-coherent-native-continuity; strip-gluing--trine-coherent-smooth-recovery, strip-gluing--trine-coherent-physical-equation, strip-gluing--trine-coherent-finite-energy, strip-gluing--trine-coherent-class-addition, gluing-convergence--trine-coherent-total-energy, gluing-convergence--trine-coherent-physical-jets, strip-gluing--trine-coherent-nonstationarity, local-index-gluing--trine-coherent-recovered-index-two, collar-coverage--trine-coherent-compact-escape); gluing-uniqueness restated as injectivity alone; new gluing-uniqueness--local-fullness; collar-coverage--broken-collar and collar-coverage--parameter-full-convergence rewired to the coherent applications (same-witness sentence added to collar-coverage--broken-collar); no pair-square action touched. New Open local-index-gluing--base-stage, strip-compactness--isolated-index-one, gluing-uniqueness--trine-injectivity, gluing-uniqueness--trine-local-fullness; gluing-uniqueness and gluing-uniqueness--local-fullness concern the ordinary stages only. Preserved outside the active graph (records, statements and proofs unchanged): gluing-convergence--proper-stage-total-energy, gluing-convergence--proper-stage-physical-jets, local-index-gluing--proper-stage-recovered-index-two, strip-gluing--native-finite-energy, glued-solution, glued-solution--weak-cr, gluing-convergence--trine-exact-recovery-energy-addition, gluing-convergence--trine-exact-recovery-jets, collar-coverage--trine-exact-recovery-compact-escape, collar-coverage--trine-exact-recovery-real-coordinate, local-index-gluing--trine-exact-recovery-index-two, nonlinear-estimates--corrected-right-inverse.",
+    "arrowsAdded": 80,
+    "statusCountsBefore": {
+      "proved": 498,
+      "open": 84,
+      "conditional": 4
+    },
+    "reviewBasis": "Design decision of consult 024 by GPT Astra 6 (gpt-6-astra, read-only) on the project owner's delegation, approved by the owner on 6 Dec 2026 (\"Yes, apply\"), on the surveys of the Claude stage-gluing lane (uniqueness survey gls; neck-continuity plan); tracked copy blueprint/evidence/gluing-coherence-decision.md. Draft by agent bcd; statement referee chref (research/agents/weight_actions/coherent/referee/REPORT.md), every required change applied (H1-H4, M1-M12, L1, L2). No statement is recorded as proved. Not a review by the original audit partitions.",
+    "verification": "No Lean statement is recorded as proved by this change; every added action is Open and no status is promoted. Every cited declaration was located with the engine's declaration finder (bcd/validate.py). The neck-continuity sources JainFirst/Unconditional/StageGluing/Frames/NeckContinuity (cited by strip-gluing--stage-neck-continuous-frames) are committed in the same publication as this record change, together with the re-choice of retainedFrames (JainFirst/Unconditional/StageGluing/Frames/Main.lean and its audit), and are fingerprinted as committed; their strict builds, the complete rebuild of the reverse closure of Frames/Main.lean and their receipts are recorded by the next record change of the same publication (neckContinuousFrames). The general recovery families (JainFirst/Unconditional/StageGluing/Recovery/General.lean, GeneralInvariants.lean) are on main since c1a8ab4.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/gluing-coherence-decision-before.json"
+  },
+  "neckContinuousFrames": {
+    "date": "2026-12-06",
+    "request": "Owner, 6 Dec 2026: \"Yes, apply\" (both parts of the decision of consult 024 on neck-continuous gluing data: the re-choice of the retained frames, and the recording rule for the blueprint).",
+    "actions": [
+      "strip-gluing--stage-neck-continuous-frames",
+      "strip-gluing--stage-uniform-frames",
+      "uniform-right-inverse--proper-stage",
+      "uniform-right-inverse--base-stage",
+      "strip-gluing--stage-pair-correction",
+      "strip-gluing--base-pair-correction",
+      "strip-gluing--stage-completed-correction",
+      "strip-gluing--stage-smooth-recovery",
+      "strip-gluing--stage-physical-equation",
+      "strip-gluing--stage-finite-energy",
+      "strip-gluing--stage-class-addition",
+      "nonlinear-estimates--proper-stage",
+      "preglue-error--proper-stage"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "strip-gluing--stage-neck-continuous-frames is recorded as Formalized: retainedFrames (Frames/Main.lean) is re-chosen from the neck-continuous existence theorem existsNeckContinuousRetainedFrames (Frames/NeckContinuity/Main.lean), and retainedFrames_neckContinuous states the neck continuity of the selected family; statement, assumptions, evidence and files are those of the neck-continuity referee ncref, inputs unchanged (strip-gluing--stage-uniform-frames, strip-gluing--stage-preglue, mixed-regularity--selected-weight). Evidence sentences, statuses unchanged: the tailored sentence on strip-gluing--stage-uniform-frames; the consult's sentence on uniform-right-inverse--proper-stage, uniform-right-inverse--base-stage, strip-gluing--stage-pair-correction, strip-gluing--base-pair-correction, strip-gluing--stage-completed-correction, strip-gluing--stage-smooth-recovery, strip-gluing--stage-physical-equation, strip-gluing--stage-finite-energy, strip-gluing--stage-class-addition (with the sentence on the retained corrections for strip-gluing--stage-pair-correction, strip-gluing--stage-completed-correction, strip-gluing--stage-smooth-recovery, strip-gluing--stage-physical-equation, strip-gluing--stage-finite-energy, strip-gluing--stage-class-addition); the remainder-estimate sentence on nonlinear-estimates--proper-stage, preglue-error--proper-stage. Skipped (archived by gluingCoherenceDecision): gluing-convergence--proper-stage-total-energy, gluing-convergence--proper-stage-physical-jets, local-index-gluing--proper-stage-recovered-index-two.",
+    "arrowsAdded": 0,
+    "statusCountsBefore": {
+      "proved": 486,
+      "open": 117,
+      "conditional": 4
+    },
+    "reviewBasis": "Statement referee ncref with its own compiled check (research/agents/stage_gluing/neck_continuity/referee/ncref_Check.lean: strict, exit 0, 26 enforced guards), report research/agents/weight_actions/neckcontinuity/referee/REPORT.md (tracked copy blueprint/evidence/neck-continuous-frames-referee.md); decision of consult 024 (Q1) by GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026 (tracked copy blueprint/evidence/gluing-coherence-decision.md). Draft by agent bcd. Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds with matching receipts (implementer) of the 18 modules of JainFirst/Unconditional/StageGluing/Frames/NeckContinuity (six of them audits: InterfacesAudit, N12Audit, N3Audit, N5Audit, AssemblyAudit, MainAudit) and of JainFirst/Unconditional/StageGluing/Frames/Main.lean with its audit Frames/MainAudit.lean (seven audit modules in all; enforced three-axiom guards, among them existsNeckContinuousRetainedFrames, the four packages and retainedFrames_neckContinuous, and the definitional pin retainedFrames = retainedFramesOf of the existence theorem), all with exit 0 and empty logs. Complete rebuild of the reverse closure of Frames/Main.lean, recomputed right before the rebuild: 66 modules (inventory research/agents/stage_gluing/neck_continuity/rebuild_list.txt, log research/agents/stage_gluing/neck_continuity/rebuild.log; with Frames/Main.lean itself the 67 modules counted by the neck-continuity referee), all with exit 0; one of them (NativeSelectedStageChainFredholmAudit) first stopped on a missing build output of an unrelated module (NativeSelectedStageChainFredholmConcentration), which was built, and passed on the resumed run. The referee ncref checked the statements with its own strict module (26 enforced guards). The evidence sentences on the other records change no statement, input or status.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/neck-continuous-frames-before.json"
   }
 }
