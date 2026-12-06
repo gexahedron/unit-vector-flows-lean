@@ -142,7 +142,7 @@ theorem exists_nativeStrip_nonstationaryNeck_of_originalLocalPacket
     (C : TrineCoherentCorrectionFamily A hδ'.le Csl) :
     ∃ N : ℝ, ∃ hN : C.neck ≤ N, ∀ b ℓ (hℓ : N ≤ ℓ),
       (C.nativeStrip hδ' b ℓ (hN.trans hℓ)).Nonstationary := by
-  letI : Finite (TrineHeightBrokenConfigurations (F.data a)) :=
+  let : Finite (TrineHeightBrokenConfigurations (F.data a)) :=
     finite_brokenConfigurations_of_originalLocalPacket ε hε hπ F a hPacket
   exact C.exists_nonstationaryNeck hrate hδ'
 
@@ -184,7 +184,7 @@ theorem exists_uniformJetNeck_of_originalLocalPacket
         (iteratedFDerivWithin ℝ (kR b)
           (extChartAt I₃ (xR b) ∘ stripMap (A.branches b).right.representative.map)
           Floer.closedStrip z) < εR b) := by
-  letI : Finite (TrineHeightBrokenConfigurations (F.data a)) :=
+  let : Finite (TrineHeightBrokenConfigurations (F.data a)) :=
     finite_brokenConfigurations_of_originalLocalPacket ε hε hπ F a hPacket
   exact C.exists_uniformJetNeck hrate hδ'
     xL xR SL SR hSL hSR hSubL hSubR kL kR εL εR hεL hεR
