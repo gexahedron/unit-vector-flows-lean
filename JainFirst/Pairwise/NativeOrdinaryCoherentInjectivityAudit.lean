@@ -18,15 +18,18 @@ public import JainFirst.Pairwise.NativeOrdinaryCoherentInjectivity
 import all JainFirst.Pairwise.NativeOrdinaryCoherentInjectivity
 public import JainFirst.Pairwise.NativeOrdinaryCoherentInjectivityFamily
 import all JainFirst.Pairwise.NativeOrdinaryCoherentInjectivityFamily
+public import JainFirst.Pairwise.NativeOrdinaryCoherentInjectivityApplication
+import all JainFirst.Pairwise.NativeOrdinaryCoherentInjectivityApplication
 import Lean
 
 /-! Exhaustive actual-origin and exported-API audit for ordinary neck injectivity.
-All declarations of the nine implementation origins, including the unchanged
-finite-window prerequisite, are checked recursively against the standard
-three axioms. The 32 required public heads comprise 29 theorems and three
-definitions. Supplied-family slice membership remains explicit: this audit
-does not construct the separate coherent family, certify an unattached
-blueprint action, or assert continuity of the set-theoretic neck readout. -/
+All declarations of the ten implementation origins, including the unchanged
+finite-window prerequisite and the actual coherent-family application, are
+checked recursively against the standard three axioms. The 34 required public
+heads comprise 31 theorems and three definitions. The application derives
+slice membership from the producer's literal inverse ranges, with the original
+source threshold, phase family and corrections fixed. This audit grants no
+automatic blueprint status or continuity of the set-theoretic neck readout. -/
 
 open Lean Elab Command
 
@@ -84,15 +87,18 @@ run_cmd do
       (`JainFirst.Unconditional.StageGluing.Recovery.StageCorrectionFamily.hasPhysicalSlices_of_inverse_range, "theorem"),
       (`JainFirst.Unconditional.StageGluing.Recovery.StageCorrectionFamily.exists_recoveredQuotient_neck_injective_of_physicalSlices, "theorem"),
       (`JainFirst.Unconditional.StageGluing.Recovery.StageCorrectionFamily.exists_recoveredQuotient_neck_injective_of_originalLocalPacket, "theorem"),
-      (`JainFirst.Unconditional.StageGluing.Recovery.StageCorrectionFamily.exists_calibrated_nativeNeck_readout_of_physicalSlices, "theorem")])]
+      (`JainFirst.Unconditional.StageGluing.Recovery.StageCorrectionFamily.exists_calibrated_nativeNeck_readout_of_physicalSlices, "theorem")]),
+    (`JainFirst.Pairwise.NativeOrdinaryCoherentInjectivityApplication, #[
+      (`JainFirst.Unconditional.StageCoherentCorrections.StageCoherentCorrectionFamily.hasPhysicalSlices, "theorem"),
+      (`JainFirst.Unconditional.StageCoherentCorrections.StageCoherentCorrectionFamily.exists_recoveredQuotient_neck_injective, "theorem")])]
 
-  unless expected.size == 9 do
-    throwError "Ordinary injectivity audit must check nine implementation owners"
-  unless expected.foldl (fun (count : Nat) entry ↦ count + entry.2.size) 0 == 32 do
-    throwError "Ordinary injectivity audit must check 32 required public heads"
+  unless expected.size == 10 do
+    throwError "Ordinary injectivity audit must check ten implementation owners"
+  unless expected.foldl (fun (count : Nat) entry ↦ count + entry.2.size) 0 == 34 do
+    throwError "Ordinary injectivity audit must check 34 required public heads"
   unless expected.foldl (fun (count : Nat) entry ↦ count +
-      (entry.2.filter (fun requirement ↦ requirement.2 == "theorem")).size) 0 == 29 do
-    throwError "Ordinary injectivity audit must require 29 public theorems"
+      (entry.2.filter (fun requirement ↦ requirement.2 == "theorem")).size) 0 == 31 do
+    throwError "Ordinary injectivity audit must require 31 public theorems"
   unless expected.foldl (fun (count : Nat) entry ↦ count +
       (entry.2.filter (fun requirement ↦ requirement.2 == "definition")).size) 0 == 3 do
     throwError "Ordinary injectivity audit must require three public definitions"

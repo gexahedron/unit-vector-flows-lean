@@ -7,11 +7,13 @@ action. The claim is published in `blueprint/coordination.md` at commit
 `8caa488aae1e724a9285d077f83d4e8c52517569`. No other contributor's action or
 implementation is claimed.
 
-The initial source package proves supplied-family implications. Independent
-mathematical and manuscript review of the phase equations, pair theorem and
-complete-carrier theorem passed on 6 December 2026. Strict compiler acceptance
-is pending. The separately owned ordinary coherent-family producer is not yet
-attached. **The blueprint action remains Open.**
+The source package now includes an application to the published ordinary
+coherent-family producer at commit
+`bdbf664a9277424ff3720dadd6349fb0d7652449`. Independent mathematical and
+manuscript review of the phase equations, pair theorem, complete-carrier
+theorem and literal producer attachment passed on 6 December 2026.
+Strict compiler acceptance of the complete chain is pending.
+**The blueprint action remains Open until that check succeeds.**
 
 ## Mathematical argument
 
@@ -49,11 +51,13 @@ claimed for that readout.
 
 ## Producer attachment
 
-The actual coherent family C must supply its literal projection
-`C.toGeneral : StageCorrectionFamily P hw`, together with its original
-`AllStageTwistedSourceThreshold` T and `AllStagePhysicalPhaseSlices` A.
-The source threshold must be at most the projected family's threshold, and the
-range of each actual inverse must lie in A's original slice at that same neck.
+The published `StageCoherentCorrectionFamily S C` supplies its literal
+projection `K.toGeneral : StageCorrectionFamily P hw`, with the original
+source threshold S and physical phase family C fixed as parameters.
+`start_le_toGeneral_threshold` places the family on that original ray, and
+`range_inverse_le_slice` places every actual inverse range in C's original
+slice at the same neck. The projection preserves thresholds, inverses and
+corrections by `rfl`.
 
 `IsCorrection` already puts the correction in that inverse range. The new
 `hasPhysicalSlices_of_inverse_range` lemmas derive the exact slice membership.
@@ -61,15 +65,22 @@ The packet consumer obtains finiteness of the complete carrier from
 `finite_allStageBrokenConfigurations` at the same original packet, P, weight,
 and regularity witness. No injectivity or calibrated readout is an input.
 
-The old pointwise `allStageCorrectionFamily` is not identified with C. Until
-the actual producer projection and inverse-range attachment are published and
-strictly checked, this package does not close `gluing-uniqueness`.
+The new `NativeOrdinaryCoherentInjectivityApplication` consumes those exact
+published fields. Its `hasPhysicalSlices` theorem derives the original slice
+membership. Its `exists_recoveredQuotient_neck_injective` theorem requires
+only the same original packet and ordinary regularity beyond the supplied K,
+and returns one common later ray, nonstationarity of those exact recoveries,
+and injectivity of the original native quotient for every member of the
+complete carrier. No source threshold, phase family or correction family is
+selected again. The old pointwise `allStageCorrectionFamily` is not identified
+with K. Strict checking of this application remains mandatory before closing
+`gluing-uniqueness`.
 
 ## Implementation and audit scope
 
-The package has nine implementation origins, including the unchanged generic
+The package has ten implementation origins, including the unchanged generic
 `JainFirst.Floer.StripFiniteWindowSeparation` prerequisite from PR #34. That
-generic theorem retains its original ownership. The eight new origins are:
+generic theorem retains its original ownership. The nine new origins are:
 
 - `NativeOrdinaryCoherentPhaseEquations`
 - `NativeOrdinaryPhasePositionPoint`
@@ -79,12 +90,13 @@ generic theorem retains its original ownership. The eight new origins are:
 - `NativeOrdinaryTranslationAlignment`
 - `NativeOrdinaryCoherentInjectivity`
 - `NativeOrdinaryCoherentInjectivityFamily`
+- `NativeOrdinaryCoherentInjectivityApplication`
 
-All eight are under `JainFirst/Pairwise/`. The exhaustive audit
+All nine are under `JainFirst/Pairwise/`. The exhaustive audit
 `NativeOrdinaryCoherentInjectivityAudit` imports every implementation publicly
 and with `import all`, enumerates every actual originating declaration,
 including private and generated declarations, and checks recursive axioms.
-Its 32 explicitly required public heads comprise 29 theorems and three
+Its 34 explicitly required public heads comprise 31 theorems and three
 definitions. The permitted axioms are `propext`, `Classical.choice`, and
 `Quot.sound` only. Source inspection is not compiler acceptance.
 
