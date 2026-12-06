@@ -14,8 +14,8 @@
   "activeNodeCount": 608,
   "activeEdgeCount": 1404,
   "statusCounts": {
-    "proved": 498,
-    "open": 106,
+    "proved": 500,
+    "open": 104,
     "conditional": 4
   },
   "partitionVerdicts": {
@@ -43195,24 +43195,31 @@
       ]
     },
     "strip-compactness--isolated-index-one": {
-      "nodeSha256": "da15eb2ea3b1aebf7694e17471ab132f517b7dd03cd7d04f980123891917d4e3",
+      "nodeSha256": "7968004c634809d3a7a2321e69014bdaff4f131e56a9fe054021d0f591c9cbe2",
       "reviewBasis": [
-        "gluingCoherenceDecision"
+        "ordinaryIsolatedIndexOneAllStages"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/NativeSelectedStageRepresentedQuotient.lean",
-          "declaration": "exists_selectedStage_representedQuotient",
-          "line": 75,
-          "materialHypotheses": "A nonstationary actual strip of a stage s ≠ ∅ of the selected family; its represented phase-zero carrier.",
-          "role": "statement"
+          "path": "JainFirst/Pairwise/NativeStageIsolatedIndexAllStages.lean",
+          "declaration": "ordinaryStage_isolated_fullIndex_one",
+          "line": 42,
+          "sourceSha256": "cbf1ff8ec78fcd709513441ca2e904445a035f24b35013dc94fe897859875e72",
+          "materialHypotheses": "One statement for the same retained member and weight. At empty stage use the exact named base chart; at nonempty stages use the retained selected sections."
         },
         {
-          "path": "JainFirst/Unconditional/SelectedSection/ConsumerFit.lean",
-          "declaration": "selectedSection_fredholm",
-          "line": 128,
-          "materialHypotheses": "A member, a weight, a stage s ≠ ∅ and an actual strip; the retained selected section.",
-          "role": "statement"
+          "path": "JainFirst/Pairwise/NativeBaseStageOriginalPacketIsolatedIndex.lean",
+          "declaration": "RetainedBaseProductChoice.isolated_index_one_of_originalLocalPacket",
+          "line": 34,
+          "sourceSha256": "a2db92231a123eee2d5ddd20fb7a8bc6b99f734a6076616ad3fe9a87542374f7",
+          "materialHypotheses": "Project actual fields of an arbitrary supplied original local packet at its unchanged positive weight."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageIsolatedIndex.lean",
+          "declaration": "selectedStage_index_one_of_isolated",
+          "line": 66,
+          "sourceSha256": "880f445f22674920ee0792e5c13e39ca6ea5bfa7ff6b62633761c09a32d3f83d",
+          "materialHypotheses": "Previously checked proper-stage theorem for the exact retained section and original native quotient."
         }
       ]
     },
@@ -43495,24 +43502,145 @@
       ]
     },
     "gluing-smoothness--trine-equation-continuity": {
-      "nodeSha256": "cbc3af781a7cce6f8abb202adb81ea63a4538fbfde3217bb671dab340771e7ec",
+      "nodeSha256": "a064a9b16ca09a322e652124afb7e9c0424d72a07b5640c11522005f10cb1d62",
       "reviewBasis": [
-        "gluingCoherenceDecision"
+        "evidence/trine-restored-equation.json",
+        "evidence/trine-restored-equation.referee.md",
+        "blueprint/evidence/trine-restored-equation.need-review.json"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/TrineHeightGluingSplicedSource.lean",
-          "declaration": "TrineHeightGluingInverseFamily.exists_splicedSourceData",
-          "line": 58,
-          "materialHypotheses": "The original inverse family of a matching isolated pair; the full chord-spliced planes.",
-          "role": "statement"
+          "path": "JainFirst/Pairwise/NativeTrineRestoredEquationModel.lean",
+          "line": 61,
+          "materialHypotheses": "Applied at the original retained data of the node; exact source declaration:\ntheorem continuousOn_equation (background : A → Point →ᵇ Z) (value : A → X →L[ℝ] Values)\n    (rawDs rawDt rawD0 : A → X →L[ℝ] Target) (offset : A → Target)\n    (G H : Z × V → V →L[ℝ] V) (U : Set Z) (r : ℝ)\n    (hU : IsOpen U)\n    (hG : ContDiffOn ℝ ∞ G (U ×ˢ ball (0 : V) r))\n    (hH : ContDiffOn ℝ ∞ H (U ×ˢ ball (0 : V) r))\n    (J : Set A) (K : Set X)\n    (hbackground : ContinuousOn background J) (hvalue : ContinuousOn value J)\n    (hDs : ContinuousOn rawDs J) (hDt : ContinuousOn rawDt J)\n    (hD0 : ContinuousOn rawD0 J) (hoffset : ContinuousOn offset J)\n    (hDomain : ∀ a ∈ J, ∀ x ∈ K,\n      spatialGluingParameterPair (background a) (value a x) ∈\n        boundedCompositionDomain (U ×ˢ ball (0 : V) r)) :\n    ContinuousOn (fun p : A × X ↦\n      equation background value rawDs rawDt rawD0 offset G H U r\n        hG.continuousOn hH.continuousOn p.1 p.2) (J ×ˢ K)",
+          "reading": "Joint parameter/state continuity of that model under its stated local bounds.",
+          "declaration": "JainFirst.Pairwise.NativeTrineRestoredEquation.continuousOn_equation",
+          "declarationKind": "theorem",
+          "requiredKind": "theorem"
         },
         {
-          "path": "JainFirst/Pairwise/TrineHeightGluingParameterLinearizationInverse.lean",
-          "declaration": "exists_continuous_parameterRightInverse_ray",
-          "line": 158,
-          "materialHypotheses": "Spliced source data on a produced ray; parameter right inverses with the original inverse bound.",
-          "role": "statement"
+          "path": "JainFirst/Pairwise/NativeTrineRestoredEquationModel.lean",
+          "line": 107,
+          "materialHypotheses": "Applied at the original retained data of the node; exact source declaration:\ntheorem equation_ae (background : A → Point →ᵇ Z) (value : A → X →L[ℝ] Values)\n    (rawDs rawDt rawD0 : A → X →L[ℝ] Target) (offset : A → Target)\n    (G H : Z × V → V →L[ℝ] V) (U : Set Z) (r : ℝ)\n    (hG : ContinuousOn G (U ×ˢ ball (0 : V) r))\n    (hH : ContinuousOn H (U ×ˢ ball (0 : V) r)) (a : A) (x : X)\n    (hDomain : spatialGluingParameterPair (background a) (value a x) ∈\n      boundedCompositionDomain (U ×ˢ ball (0 : V) r)) :\n    equation background value rawDs rawDt rawD0 offset G H U r hG hH a x =ᵐ[μ]\n      fun z ↦ offset a z + rawDs a x z +\n        G (background a z, value a x z) (rawDt a x z) +\n        H (background a z, value a x z) (rawD0 a x z)",
+          "reading": "Almost-everywhere identification with the physical restored-offset expression.",
+          "declaration": "JainFirst.Pairwise.NativeTrineRestoredEquation.equation_ae",
+          "declarationKind": "theorem",
+          "requiredKind": "theorem"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrineRestoredEquationModel.lean",
+          "line": 45,
+          "materialHypotheses": "Applied at the original retained data of the node; exact source declaration:\ndef equation (background : A → Point →ᵇ Z) (value : A → X →L[ℝ] Values)\n    (rawDs rawDt rawD0 : A → X →L[ℝ] Target) (offset : A → Target)\n    (G H : Z × V → V →L[ℝ] V) (U : Set Z) (r : ℝ)\n    (hG : ContinuousOn G (U ×ˢ ball (0 : V) r))\n    (hH : ContinuousOn H (U ×ˢ ball (0 : V) r)) (a : A) (x : X) : Target",
+          "reading": "Completed restored-equation model, including its nonzero offset.",
+          "declaration": "JainFirst.Pairwise.NativeTrineRestoredEquation.equation",
+          "declarationKind": "definition",
+          "requiredKind": "definition"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrineRestoredEquationModel.lean",
+          "line": 136,
+          "materialHypotheses": "Applied at the original retained data of the node; exact source declaration:\ntheorem exists_local_common_ball {Y₁ Y₂ : Type}\n    [NormedAddCommGroup Y₁] [NormedSpace ℝ Y₁]\n    [NormedAddCommGroup Y₂] [NormedSpace ℝ Y₂]\n    (f : A → X →L[ℝ] Y₁) (g : A → X →L[ℝ] Y₂)\n    (hf : Continuous f) (hg : Continuous g) (a₀ : A)\n    {r₁ r₂ : ℝ} (hr₁ : 0 < r₁) (hr₂ : 0 < r₂) :\n    ∃ J : Set A, IsOpen J ∧ a₀ ∈ J ∧ ∃ ρ > (0 : ℝ),\n      ∀ a ∈ J, ∀ x ∈ closedBall (0 : X) ρ,\n        ‖f a x‖ < r₁ ∧ ‖g a x‖ < r₂",
+          "reading": "One positive closed source ball and parameter neighbourhood in the valid coordinate region.",
+          "declaration": "JainFirst.Pairwise.NativeTrineRestoredEquation.exists_local_common_ball",
+          "declarationKind": "theorem",
+          "requiredKind": "theorem"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrineRestoredEquationReadout.lean",
+          "line": 58,
+          "materialHypotheses": "Applied at the original retained data of the node; exact source declaration:\ndef valueReader (T₀ : SpatialStripTube I (M",
+          "reading": "Value-slot reader of the same original source gauge.",
+          "declaration": "JainFirst.Pairwise.NativeTrineRestoredEquation.valueReader",
+          "declarationKind": "definition",
+          "requiredKind": "definition"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrineRestoredEquationReadout.lean",
+          "line": 48,
+          "materialHypotheses": "Applied at the original retained data of the node; exact source declaration:\ntheorem rawReader_eq (hδ : 0 ≤ δ) (a : G.neighborhood) :\n    rawReader G (δ",
+          "reading": "Literal original source-gauge jet identity.",
+          "declaration": "JainFirst.Pairwise.NativeTrineRestoredEquation.rawReader_eq",
+          "declarationKind": "theorem",
+          "requiredKind": "theorem"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrineRestoredEquationReadout.lean",
+          "line": 42,
+          "materialHypotheses": "Applied at the original retained data of the node; exact source declaration:\ntheorem continuous_rawReader : Continuous (rawReader G (δ",
+          "reading": "Continuity of that retained source-gauge jet reader.",
+          "declaration": "JainFirst.Pairwise.NativeTrineRestoredEquation.continuous_rawReader",
+          "declarationKind": "theorem",
+          "requiredKind": "theorem"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrineRestoredEquationReadout.lean",
+          "line": 68,
+          "materialHypotheses": "Applied at the original retained data of the node; exact source declaration:\ntheorem valueReader_ae (hδ : 0 ≤ δ) (a : G.neighborhood)\n    (T : SpatialStripTube I (M",
+          "reading": "Almost-everywhere original-gauge value readback.",
+          "declaration": "JainFirst.Pairwise.NativeTrineRestoredEquation.valueReader_ae",
+          "declarationKind": "theorem",
+          "requiredKind": "theorem"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrineRestoredEquationReadout.lean",
+          "line": 62,
+          "materialHypotheses": "Applied at the original retained data of the node; exact source declaration:\ntheorem continuous_valueReader : Continuous (valueReader G T₀)",
+          "reading": "Continuity of that retained value-slot reader.",
+          "declaration": "JainFirst.Pairwise.NativeTrineRestoredEquation.continuous_valueReader",
+          "declarationKind": "theorem",
+          "requiredKind": "theorem"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrineRestoredEquationReadout.lean",
+          "line": 38,
+          "materialHypotheses": "Applied at the original retained data of the node; exact source declaration:\ndef rawReader (a : G.neighborhood) : X →L[ℝ] Lp Jet 4 μ",
+          "reading": "Full weighted jet reader of the same retained source gauge.",
+          "declaration": "JainFirst.Pairwise.NativeTrineRestoredEquation.rawReader",
+          "declarationKind": "definition",
+          "requiredKind": "definition"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrineRestoredEquation.lean",
+          "line": 93,
+          "materialHypotheses": "Applied at the original retained data of the node; exact source declaration:\ndef restoredEquation (hδ : 0 ≤ δ) (a : Ici S.neck) (b : (S.gauges a).neighborhood)\n    (C : Packet (b.val : ℝ)) (e : Y) (x : StripW1p δ (Planes a) 4) : Y",
+          "reading": "Original completed restored-offset section after the same retained source equivalence.",
+          "declaration": "JainFirst.Pairwise.NativeTrineRestoredEquation.restoredEquation",
+          "declarationKind": "definition",
+          "requiredKind": "definition"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrineRestoredEquation.lean",
+          "line": 515,
+          "materialHypotheses": "Applied at the original retained data of the node; exact source declaration:\ntheorem exists_finite_continuous_restoredEquation_ray\n    {rate : ℝ} (A : TrineHeightGluingFiniteFamilyData D δ rate)\n    [Finite (TrineHeightBrokenConfigurations D)]\n    (S : ∀ b : TrineHeightBrokenConfigurations D,\n      TrineHeightGluingSplicedSourceData (A.branches b).inverse)\n    (hδ : 0 ≤ δ)\n    (ε : ℝ) (hε : 0 < ε) (hπ : ε < Real.pi)\n    (hH : ∀ t p, D.hamiltonian (t,p) = firstSphereHeightHamiltonian ε p)\n    (hRound : ∀ k : Bool × Bool, ∃ U₀ : Set P, IsOpen U₀ ∧\n      globalArcEndPoint k.1 k.2 ∈ U₀ ∧ ∀ t ∈ Icc (0 : ℝ) 1, ∀ p ∈ U₀,\n        ∀ w : TangentSpace I₃ p,\n          D.complexStructure.tangentEndomorphism (t,p) w = triangleProductStructure p w) :\n    ∃ N : ℝ, ∃ ρ > (0 : ℝ),\n      (∀ b : TrineHeightBrokenConfigurations D, (S b).neck ≤ N) ∧\n      ∀ (b : TrineHeightBrokenConfigurations D) (a : Ici (S b).neck),\n        N ≤ (a : ℝ) → LocalEquationContinuity (S b) hδ ρ a",
+          "reading": "Fix one common positive source radius and later threshold before the complete finite carrier and every base neck.",
+          "declaration": "JainFirst.Pairwise.NativeTrineRestoredEquation.exists_finite_continuous_restoredEquation_ray",
+          "declarationKind": "theorem",
+          "requiredKind": "theorem"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrineRestoredEquation.lean",
+          "line": 358,
+          "materialHypotheses": "Applied at the original retained data of the node; exact source declaration:\ndef LocalEquationContinuity (hδ : 0 ≤ δ) (ρ : ℝ) (a : Ici S.neck) : Prop",
+          "reading": "The single fixed-ball pointwise continuity property of that actual original equation.",
+          "declaration": "JainFirst.Pairwise.NativeTrineRestoredEquation.LocalEquationContinuity",
+          "declarationKind": "definition",
+          "requiredKind": "definition"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrineRestoredEquation.lean",
+          "line": 375,
+          "materialHypotheses": "Applied at the original retained data of the node; exact source declaration:\ntheorem exists_continuous_restoredEquation_ray\n    (ε : ℝ) (hε : 0 < ε) (hπ : ε < Real.pi)\n    (hH : ∀ t p, D.hamiltonian (t,p) = firstSphereHeightHamiltonian ε p)\n    (hRound : ∀ k : Bool × Bool, ∃ U₀ : Set P, IsOpen U₀ ∧\n      globalArcEndPoint k.1 k.2 ∈ U₀ ∧ ∀ t ∈ Icc (0 : ℝ) 1, ∀ p ∈ U₀,\n        ∀ w : TangentSpace I₃ p,\n          D.complexStructure.tangentEndomorphism (t,p) w = triangleProductStructure p w) :\n    ∃ N ≥ S.neck, ∃ ρ > (0 : ℝ),\n      ∀ a : Ici S.neck, N ≤ (a : ℝ) → LocalEquationContinuity S hδ ρ a",
+          "reading": "Fix a positive source radius and later threshold before every base neck for one original branch and every actual packet and offset representative.",
+          "declaration": "JainFirst.Pairwise.NativeTrineRestoredEquation.exists_continuous_restoredEquation_ray",
+          "declarationKind": "theorem",
+          "requiredKind": "theorem"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrineRestoredEquationAudit.lean",
+          "declaration": "run_cmd actual-origin/private/export/kind/recursive-Std3 audit",
+          "line": 18,
+          "materialHypotheses": "Exactly the pinned current implementation owners and required exported public heads.",
+          "reading": "Exhaustive actual-origin enumeration, including all private/generated declarations; current raw strict receipt and stdout are source-bound."
         }
       ]
     },
@@ -45451,6 +45579,19 @@
     "JainFirst/Pairwise/NativeCylindricalSelectedComparisonGeometry.lean": "ca802d8db98f18cd6d9ec50fa2b15f64a66bb734b6e761cc65ca019fb65f80d9",
     "JainFirst/Pairwise/NativeCylindricalSelectedComparisonInterfaces.lean": "6df641c2353325d739861307e74fe43942ee0f5fde4265eba38e0a28381c3aeb",
     "JainFirst/Pairwise/NativeCylindricalSelectedComparisonRetained.lean": "7eed2f27f1733fca73bd6f406ac403fdb69a6d0be820817672b06fb1c9739242",
+    "JainFirst/Pairwise/NativeTrineRestoredEquationModel.lean": "526a66fb91f15933025fec3fcf9cf5d23795c0fff7f1656110c8b9505709625e",
+    "JainFirst/Pairwise/NativeTrineRestoredEquationReadout.lean": "81aca139eb4e2f96091b5cee47308fca954ed223fb3c759e4830d56a3239b83c",
+    "JainFirst/Pairwise/NativeTrineRestoredEquation.lean": "cf0c703553e4fb89d221c9c89be43126802f9523f44827aa29e6a21052fe58ef",
+    "JainFirst/Pairwise/NativeTrineRestoredEquationAudit.lean": "68e9950d81f5f85cfc41e06422e654576f79f9fa93e0e6d54b5d82dd9c4b0f54",
+    "blueprint/evidence/trine-restored-equation.json": "aec6da53c79d5227b79af6b91d32072b386fb0954660101f57dfac3040e51a24",
+    "blueprint/evidence/trine-restored-equation.referee.md": "de2c82a42f5bf6f4f9f1a71c0de79664468327c238ce370f5581f7113729102b",
+    "blueprint/evidence/trine-restored-equation.need-review.json": "73c2c293d703153a5b14e23b4e9215351b178d5f0f49f34594eb2de53af0cfc6",
+    "JainFirst/Pairwise/NativeBaseStagePacketLocalIsolation.lean": "b94fabcc702d9fcef0765aabf15cc155acb53c42d619d19fad624c556dd16a9c",
+    "JainFirst/Unconditional/PSS/NaryIsolatedActiveFactor.lean": "e4a1b2ed4fb422f5e8ed3796e7aed88c69437de521e9f2b605668053e8460722",
+    "JainFirst/Pairwise/NativeBaseStageIsolatedFactors.lean": "7dccd85a8ce04e429630b5c6e7231526c9146c95e112ccc2c7d7df32e7f8ecd5",
+    "JainFirst/Pairwise/NativeBaseStagePacketIsolatedProductIndex.lean": "5de5758e0c8f4a0245a8aeab62456ff80b551088762416f7e717bd34f09884ca",
+    "JainFirst/Pairwise/NativeBaseStageOriginalPacketIsolatedIndex.lean": "a2db92231a123eee2d5ddd20fb7a8bc6b99f734a6076616ad3fe9a87542374f7",
+    "JainFirst/Pairwise/NativeStageIsolatedIndexAllStages.lean": "cbf1ff8ec78fcd709513441ca2e904445a035f24b35013dc94fe897859875e72",
     "JainFirst/Floer/CompactControlledSquareHomotopy.lean": "93d0de8bc9fd47b1179ef840bdebc9acf0f839fadcd0a8e38cfbe8490feeb3ff",
     "JainFirst/Floer/CompactControlledEmbeddedRetracts.lean": "36d21c4f229f7d7f6f3e83f48c835d6c5d14d08022f93fdc22e9a5db3825dfab",
     "JainFirst/Floer/CompactControlledAudit.lean": "7432178439c34bf1f8be32e2150fed20dcfeb251d07a0d2ca4e0d87a7a1e8e0a",
@@ -45809,6 +45950,17 @@
       "afterStatus": "proved",
       "unchangedStructureAndLayout": true,
       "previousRecords": "atomic/history/retained-diagonal-transfer-before.json"
+    },
+    "gluing-smoothness--trine-equation-continuity": {
+      "evidence": "evidence/trine-restored-equation.json",
+      "evidenceSHA256": "aec6da53c79d5227b79af6b91d32072b386fb0954660101f57dfac3040e51a24",
+      "transition": "evidence/trine-restored-equation.blueprint-transition.json",
+      "transitionSHA256": "a26dcf449fe245a8e70cec713a21270b13572b587ca0f259a8422328debe6e0e",
+      "nodeSha256": "a064a9b16ca09a322e652124afb7e9c0424d72a07b5640c11522005f10cb1d62",
+      "beforeStatus": "open",
+      "afterStatus": "proved",
+      "unchangedStructureAndLayout": true,
+      "previousRecords": "atomic/history/trine-restored-equation-before.json"
     }
   },
   "paperNovelSupportingIntegration": {
@@ -47849,6 +48001,13 @@
     ],
     "paperCorrection": "Separate geometric area from energy for auxiliary Hamiltonian perturbations, add the bounded-ball curvature allowance, and retain uniform long-neck curvature as an explicit downstream obligation.",
     "verificationBoundary": "Fresh strict checks of the six new roots with stable exact inputs; reconciled historical dependency receipts and separately identified inherited builds. No fresh clean build of every project/dependency module is claimed."
+  },
+  "ordinaryIsolatedIndexOneAllStages": {
+    "actions": [
+      "strip-compactness--isolated-index-one"
+    ],
+    "verification": "blueprint/evidence/ordinary-isolated-index-one-all-stages.json",
+    "change": "Open to Formalized; no graph or layout changes."
   },
   "nativeCylindricalBrokenWeights": {
     "date": "2026-12-06",
