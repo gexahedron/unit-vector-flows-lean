@@ -99,6 +99,8 @@ run_cmd do
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut seenOwners : Array Name := #[]
   let mut seenRequired : Array Name := #[]
+  let mut allNames : Array Name := #[]
+  let mut allAxioms : Array Name := #[]
   for entry in expected do
     let owner := entry.1
     let required := entry.2
@@ -141,12 +143,17 @@ run_cmd do
           throwError m!"Wrong ordinary injectivity declaration kind for {name}: expected {expectedKind}, got {kindOf info}"
     let mut observedAxioms : Array Name := #[]
     for name in names do
+      if allNames.contains name then
+        throwError m!"Ordinary injectivity actual-origin declaration counted twice: {name}"
+      allNames := allNames.push name
       let axioms ← collectAxioms name
       for axiomName in axioms do
         unless allowed.contains axiomName do
           throwError m!"Unexpected recursive ordinary injectivity axiom in {name}: {axiomName}"
         unless observedAxioms.contains axiomName do
           observedAxioms := observedAxioms.push axiomName
+        unless allAxioms.contains axiomName do
+          allAxioms := allAxioms.push axiomName
       let requiredKind := (required.find? (fun requirement ↦ requirement.1 == name)).map Prod.snd
       let row := Json.mkObj [
         ("name", toJson name.toString),
@@ -154,7 +161,6 @@ run_cmd do
         ("kind", toJson (kindOf (fullEnv.find? name).get!)),
         ("private", toJson (isPrivateName name)),
         ("required_public", toJson requiredKind.isSome),
-        ("required_kind", toJson requiredKind),
         ("axioms", toJson (axioms.map Name.toString))]
       logInfo m!"NATIVE_ORDINARY_INJECTIVITY_AXIOMS {row.compress}"
     let summary := Json.mkObj [
@@ -164,6 +170,16 @@ run_cmd do
       ("required_public", toJson required.size),
       ("required_theorems", toJson ((required.filter (fun requirement ↦ requirement.2 == "theorem")).size)),
       ("required_definitions", toJson ((required.filter (fun requirement ↦ requirement.2 == "definition")).size)),
-      ("required_inductives", toJson ((required.filter (fun requirement ↦ requirement.2 == "inductive")).size)),
       ("distinct_axioms", toJson ((observedAxioms.qsort Name.quickLt).map Name.toString))]
     logInfo m!"NATIVE_ORDINARY_INJECTIVITY_ORIGIN {summary.compress}"
+  let summary := Json.mkObj [
+    ("modules", toJson expected.size),
+    ("declarations", toJson allNames.size),
+    ("private", toJson ((allNames.filter isPrivateName).size)),
+    ("required_public", toJson seenRequired.size),
+    ("required_theorems", toJson (expected.foldl (fun (n : Nat) entry ↦ n +
+      (entry.2.filter (fun requirement ↦ requirement.2 == "theorem")).size) 0)),
+    ("required_definitions", toJson (expected.foldl (fun (n : Nat) entry ↦ n +
+      (entry.2.filter (fun requirement ↦ requirement.2 == "definition")).size) 0)),
+    ("distinct_axioms", toJson ((allAxioms.qsort Name.quickLt).map Name.toString))]
+  logInfo m!"NATIVE_ORDINARY_INJECTIVITY_TOTAL {summary.compress}"
