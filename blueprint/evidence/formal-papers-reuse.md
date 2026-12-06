@@ -2,6 +2,10 @@
 
 Google DeepMind's [formal-papers / PaperLib](https://github.com/google-deepmind/formal-papers/tree/642cfe616ff9cac7357068d0bb3f4043ef4a7be6) has useful proof components for this project. The integrations reuse exact triple-chart transition laws and two-sided Newton residual estimates. They apply to the existing quotient coordinates and to the same retained native correction data. A systematic comparison covers all 108 remaining actions in the recorded blueprint snapshot. Supporting estimates do not close the native collar, coverage, compactification or final graph-theorem obligations.
 
+## Follow-up from the external candidate audit
+
+The [6 December follow-up](formal-papers-reuse/followup-20261206.md) corrects the earlier search omissions and adds three useful supporting steps: Fredholm/index attachment for the literal finite Hamiltonian derivative, a quantified inverse on the native disc-node constraint with its neck-splice application, and original continuation-energy convergence on compact interior regions for the same retained chart limit. These reuse the already pinned TauCeti/native APIs; the Schur and analytic PaperLib suggestions exposed the missing attachments. General Lyapunov–Schmidt reduction is genuinely broader, but the selected regular-family route already has the necessary parameter-preserving universal charts. The follow-up gives exact consumer and hypothesis comparisons, including Sard and both Maslov APIs. Supporting steps are accepted for proof savings without claiming that they close a whole action.
+
 ## Implemented and checked
 
 ### Quotient-chart transitions
@@ -21,7 +25,7 @@ For the same supplied charts `S`, `T`, `U`, the exact composed-transition domain
 
 Use the adapter by importing `JainFirst.Analysis.RegularQuotientTransitionCocycle`. This is a local chart identity: smooth transition maps, collar construction, global coverage and geometric overlap compatibility remain separate inputs. In particular it does not discharge `collar-coverage--collar-coherence`.
 
-All five targeted strict builds passed. The [verification receipt](formal-papers-reuse.json) binds the source hashes, build receipts and recursive axiom inventory. The [independent review](formal-papers-reuse/referee.md) accepts the mathematical scope and domain restrictions. Builds cover the three new sources and two unchanged prerequisite modules; this is a scoped check, not a fresh whole-project compilation. No blueprint records, positions, generated blueprint views, manuscript, dependency pins or frozen umbrella imports are changed.
+All five targeted strict builds passed. The [verification receipt](formal-papers-reuse.json) binds the source hashes, build receipts and recursive axiom inventory. The [independent review](formal-papers-reuse/referee.md) accepts the mathematical scope and domain restrictions. Builds cover the three new sources and two unchanged prerequisite modules; this is a scoped check, not a fresh whole-project compilation. The initial transition contribution changed no blueprint records, positions, generated blueprint views, manuscript, dependency pins or frozen umbrella imports.
 
 The concurrently landed [NativeSelectedStageObservedCocycle.lean](../../JainFirst/Pairwise/NativeSelectedStageObservedCocycle.lean) applies the imported source identity to actual observed strip charts, combining it with their existing smooth-overlap theorem. It preserves the same weight and full chords and proves smooth composition and equality on the exact triple overlap. This contribution arrived in `3b2dd8d`; it is source-reviewed in the campaign and is outside the new Newton build scope.
 

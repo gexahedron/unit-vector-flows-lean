@@ -55,11 +55,13 @@ def retainedAllStageIndex {stage : Finset E}
     exact baseIndex G φ P S u
   · exact (fderiv ℝ (selectedSection G φ P hw hs u).chart.sectionMap 0).index
 
+omit [DecidableEq V] in
 @[simp] theorem retainedAllStageIndex_base
     {input output : mixedStageChord G (P.data ∅) ∅} (u : Strip (P.data ∅) input output) :
     retainedAllStageIndex G φ P hw S u = baseIndex G φ P S u := by
   simp [retainedAllStageIndex]
 
+omit [DecidableEq V] in
 /-- On every original proper stage this index is definitionally the
 previous retained nonlinear section's index; no chart is replaced. -/
 theorem retainedAllStageIndex_proper {stage : Finset E} (hs : stage ≠ ∅)

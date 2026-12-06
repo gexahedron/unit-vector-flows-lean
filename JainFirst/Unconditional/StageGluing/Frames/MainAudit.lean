@@ -49,6 +49,14 @@ open JainFirst.Unconditional.StageGluing.Nonlinear
 #guard_msgs (whitespace := lax) in
 #print axioms retainedFrames
 
+/-- info: 'JainFirst.Unconditional.StageGluing.Frames.retainedFrames_neckContinuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms retainedFrames_neckContinuous
+
+/-- info: 'JainFirst.Unconditional.StageGluing.Frames.NeckContinuity.existsNeckContinuousRetainedFrames' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms NeckContinuity.existsNeckContinuousRetainedFrames
+
 /-- info: 'JainFirst.Unconditional.StageGluing.Frames.retainedFrames_remainderEstimate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms retainedFrames_remainderEstimate
@@ -68,5 +76,21 @@ example {V E : Type} [Fintype V] [Fintype E] [DecidableEq E] (G : JainFirst.Grap
 example {V E : Type} [Fintype V] [Fintype E] [DecidableEq E] (G : JainFirst.Graph V E)
     (φ : ∀ v, Fin 3 ≃ G.Incident v) : NonlinearEstimatesProperStage G φ :=
   nonlinearEstimatesProperStage G φ
+
+/-- The definitional pin of the retained family: it is the neck-continuous choice. -/
+example {V E : Type} [Fintype V] [Fintype E] [DecidableEq E] (G : JainFirst.Graph V E)
+    (φ : ∀ v, Fin 3 ≃ G.Incident v)
+    {axes₀ : Dart E → JainFirst.Vec3} {ε : ℝ}
+    {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε}
+    {aL : JainFirst.Analysis.HilbertParameters}
+    {P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G φ axes₀ F aL} {δ : ℝ}
+    (hw : JainFirst.Unconditional.SelectedWeight.StageWeight G φ P δ) {s : Finset E}
+    {input middle output : JainFirst.Pairwise.mixedStageChord G (P.data s) s}
+    (u : JainFirst.Floer.Strip (P.data s) middle output)
+    (v : JainFirst.Floer.Strip (P.data s) input middle) :
+    retainedFrames G φ hw u v =
+      NeckContinuity.retainedFramesOf G φ (NeckContinuity.existsNeckContinuousRetainedFrames G φ)
+        hw u v :=
+  rfl
 
 end JainFirst.Unconditional.StageGluing.Frames

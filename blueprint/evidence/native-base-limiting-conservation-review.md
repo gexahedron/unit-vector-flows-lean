@@ -3,9 +3,10 @@
 ## Review status and source identity
 
 This is an independent mathematical and contract review of the ten implementation
-modules listed below. The reviewed source snapshot was read on 2026-12-05, with
-repository HEAD `2bf713ae97f6f4c0df713f35d669bbfa902c80ca`. The ten-source
-fingerprint, rather than HEAD alone, identifies the reviewed implementations.
+modules listed below. The reviewed source snapshot is repository HEAD
+`65cef68952af749d71d5565b51740b56b3a61291`, including upstream main `68a0696`.
+The ten-source fingerprint, rather than HEAD alone, identifies the reviewed
+implementations.
 
 **Source-review conclusion:** no mathematical or same-witness contract blocker
 was found in this snapshot. The code constructs the missing base-stage energy and
@@ -13,32 +14,56 @@ integral-class conservation and combines it with the existing proper-stage
 consumer, at one initially selected datum and weight. It also constructs the
 original ordered profiles to which that consumer applies.
 
-**Verification condition:** six of this contribution's ten implementations have
-production strict passes at this review checkpoint. The reviewer inspected the
-six module receipts:
+**Verification condition:** the reviewer inspected seven production strict pass
+receipts obtained before the upstream frame-choice merge. Actual dependency-ordered
+validation in runtime session `90981`, over the merged 11,608-module closure,
+now confirms six of those strict roots as current: IndexLocal, Index, Fredholm,
+Section, Profiles and Conservation. Selection alone has changed ancestors among
+the seven prior passes and requires replay. The earlier source-graph preflight
+`frame-update-invalidation-preflight.json` predicted this scope but was
+not itself receipt validation; the current six-pass credit is from the actual
+runtime validation. The reviewer inspected the immutable runtime snapshot
+`frame-update-admission-65cef689.json`, SHA-256
+`aa1f6f6d699a747ad9d1fb08dbca8c1df1c46f45f3bddcf3d70c3e64213772af`:
+it records those exact six `strict_roots_done`, 11,608 total modules, 10,988
+accepted modules at that checkpoint, and `failed = false`. It is evidence of
+partial current acceptance, not completion of the remaining strict roots or audit.
 
-| Implementation | Strict result | Elapsed seconds |
+| Implementation | Strict result at this checkpoint | Original elapsed seconds |
 | --- | --- | --- |
-| `NativeBaseStageLimitingIndexLocal.lean` | Pass | 6.475 |
-| `NativeBaseStageLimitingIndex.lean` | Pass | 8.267 |
-| `NativeBaseStageLimitingFredholm.lean` | Pass | 49.611 |
-| `NativeBaseStageLimitingSection.lean` | Pass | 18.629 |
-| `NativeBaseStageLimitingSelection.lean` | Pass | 36.677 |
-| `NativeBaseStageLimitingProfiles.lean` | Pass | 31.836 |
+| `NativeBaseStageLimitingIndexLocal.lean` | Current pass after dependency validation | 6.475 |
+| `NativeBaseStageLimitingIndex.lean` | Current pass after dependency validation | 8.267 |
+| `NativeBaseStageLimitingFredholm.lean` | Current pass after dependency validation | 49.611 |
+| `NativeBaseStageLimitingSection.lean` | Current pass after dependency validation | 18.629 |
+| `NativeBaseStageLimitingSelection.lean` | Historical pass; replay pending | 36.677 |
+| `NativeBaseStageLimitingProfiles.lean` | Current pass after dependency validation | 31.836 |
+| `NativeBaseStageLimitingConservation.lean` | Current pass after dependency validation | 289.741 |
 
 Each source hash matches the corresponding row below. Each receipt records Lean
 4.36.0 with `warningAsError=true`, exit code zero, identical stable
 source/import/configuration inputs before and after the check, six output
-artifacts, and an empty log. The other four implementation modules and the
-exhaustive actual-origin, export, declaration-kind and recursive-axiom audit
-remain pending. This report does not replace the strict receipts. Any source
-change requires a renewed fingerprint and review of the change; the promotion
+artifacts, and an empty log. The validation above checks the current inputs for
+the six accepted roots; it does not extend Selection's historical receipt to
+replacement dependencies. In addition to Selection's replay, the changed
+`NativeAllStageLowDimConservation.lean` awaits a strict rerun; the two extraction
+implementations `NativeBaseStageLimitingEnergyBound.lean` and
+`NativeAllStageLowDimConservationSelection.lean`, together with the exhaustive
+actual-origin, export, declaration-kind and recursive-axiom audit, also remain
+pending. This report does not replace the strict receipts. Any source change
+requires a renewed fingerprint and review of the change; the promotion
 recommendation below is conditional on successful strict checks of all the exact
-accepted sources.
+accepted sources and validation of their current imported closure.
 
-Relative to the preceding review at `7f2a88d`, only Index and Section have changed;
-the other eight implementation hashes are unchanged. Index omits five unused
-section `[DecidableEq V]` assumptions and uses `simpa [hIndex]` to simplify the
+Relative to the immediately preceding ten-source fingerprint
+`273710a2f45896ea37effe11e40ba21c50c1f2abfacfdf9e0f7aa036669d17ca`, only
+`NativeAllStageLowDimConservation.lean` has changed: two scoped
+`omit [DecidableEq V] in` commands remove unused section assumptions from
+`retainedAllStageIndex_base` and `retainedAllStageIndex_proper`. The other nine
+implementation hashes are unchanged. These changes add no premise and alter no
+proof expression or witness.
+
+Earlier compiler fixes in Index omit five unused
+section `[DecidableEq V]` assumptions and use `simpa [hIndex]` to simplify the
 singleton relative-chain formula in `base_fixedIndex_energy_eq`. Section omits
 two unused `[DecidableEq V]` assumptions. These changes add no premise and
 preserve the actual source, index, section and selected witnesses. The earlier
@@ -48,11 +73,12 @@ submodule, and omit an unused `[DecidableEq E]` assumption. The original product
 derivative, energy/class contracts and scope conclusions below are unchanged.
 
 This HEAD also preserves the upstream `e7343bf`/`74d386b` base completed-section
-surjectivity, all-stage correction and six recovery applications. Their relevant
-interfaces are reviewed below for compatibility with the same original selection.
-They are accepted upstream results, separate from the pending checks of this
-contribution; this report does not re-audit their implementation or reset their
-statuses.
+surjectivity, pointwise all-stage correction and six recovery conclusions, the
+general-family APIs, and the `8691c2a` selection of neck-continuous retained
+frames. Their relevant interfaces are reviewed below for compatibility with the
+same original selection. These are accepted upstream results, separate from the
+pending checks of this contribution. The current active graph and historical
+proof credit are preserved; retired recovery action records are not restored.
 
 Only this review file is written by the independent reviewer. No Lean source,
 paper, action status, dependency or layout is modified here.
@@ -93,6 +119,61 @@ positive concentration cost `χ`. Its single conclusion returns:
 Energy and class are therefore conclusions for one common constructed limit.
 Neither conclusion, absence of concentration, a bubble certificate, nor a
 replacement family of profiles is supplied as a new hypothesis.
+
+### Which base index the conservation and compactification contracts require
+
+The two unchanged action records in `blueprint/milestones.json` ask for
+conservation on the required index-one/index-two sequences of the same original
+ordinary family. Neither record specifies a pre-existing selected base chart or
+an index of an independently chosen onto chart. Their preceding evidence
+explicitly left base limiting accounting open because the proper-stage theorem
+has `stage ≠ ∅`. The dated compactification evidence likewise says that no base
+index had yet been retained. These historical checkpoints do not fix a competing
+base index against which the new theorem silently compares its integer.
+
+`NativeBaseStageSectionRealized.baseProductSectionChart` is a constructor
+parameterized by the local charts, their positive normalization radii and the
+full chords. It is not a canonical chart already selected for every base strip.
+The earlier `baseStage_nativeRegular_all_of_localPacket` and
+`StageRegularity.BaseStageNativeRegular` return existential realized onto charts.
+The strengthened initial selector preserves that existential conclusion; it
+does not identify its witnesses with the indexed charts.
+
+The present product realization proof is also made with that exact constructor:
+`exists_product_native_indexedSection` defines
+`C := baseProductSectionChart G φ δ datum input output c r hr i o`, with the
+local charts and centres supplied by the retained index witnesses. It proves
+the actual derivative formula and its Fredholm index. `selectedBaseSection`
+retains a realized chart, its actual centre, and the proved index equality.
+`retainedAllStageIndex_base_actual` therefore identifies the sequence hypothesis
+with an actual full original graph-section derivative at the original weight.
+It does not assume equality or index equivalence with a separately selected
+onto chart, and its structure does not store such an identification.
+
+The native compactification interface does not already impose a different
+specific base-chart index. `FloerGeometry` in `Floer/GeometricCounts.lean` has
+data, expansion and degree fields, but no selected analytic index field.
+`FloerGeometry.OneDimensionalPolygons` in `Floer/PolygonGluing.lean` is defined
+by interval neighbourhoods in the original class-fibre quotient.
+`NativeInterface.V2.CompactificationAcceptance` and
+`CompactificationFibreAcceptance` in `NativeInterface/V2/Boundary.lean` consume
+that topological stratum. Their `ParametrizedConverges` energy and class clauses
+refer to the actual maps and classes; they do not name `baseProductSectionChart`
+or a pre-existing base derivative index.
+
+Consequently, the present actual-index conservation theorem supplies the two
+analytic actions at their stated fixed-index scope without a chart-equivalence
+assumption. It does **not** show that every point of the native topological
+one-dimensional stratum has this retained index two. Attaching the actual native
+geometry and quotient strata to these selected charts remains part of the open
+native-quotient/compactification work. Likewise, the new
+`local-index-gluing--base-stage` record requires its same-chart relative
+determinant-Maslov identity, and `strip-compactness--isolated-index-one` requires
+the index-one conclusion for the prescribed realized base charts. This review
+does not promote either record or claim that chart independence, an onto bridge,
+or an isolation/index bridge has been proved by the conservation modules.
+Neither new action by itself is assumed to supply every later native-stratum
+attachment.
 
 ## Mathematical and witness review
 
@@ -257,10 +338,12 @@ both conservation conclusions. No user-prescribed energy cutoff is needed.
 ## Compatibility with the merged base correction and recovery
 
 The upstream contribution in `e7343bf` and `74d386b`, retained through main
-`4631cc4` at this review HEAD, fits the initial selection used here. The general
+`68a0696` at this review HEAD, fits the initial selection used here. The general
 recovery-family APIs published in `c1a8ab4` and documented by coordination commit
-`fda3bd2` are also available. The following checks concern the public contracts
-needed for that compatibility.
+`fda3bd2` are also available. The selected frame witness changes in `8691c2a`;
+its precise continuity and choice scope are recorded below. The following checks
+concern the public contracts needed for compatibility, not a new audit of the
+upstream implementation.
 
 `BaseSectionOnto` in `BaseCorrection/InterfacesBase.lean` consumes the original
 `OriginalLocalPacket εL hε hπ rate δ F aL`, a
@@ -287,14 +370,17 @@ order-of-choices selector is unnecessary.
 
 `Recovery.AllStageCorrectionFamily` retains one common set of constants and one
 threshold over the original carrier `AllStageBrokenConfigurations G φ P`,
-including the base. Its preglues use the original `retainedFrames`; the `proper`
-field preserves the previously selected proper-stage inverses and corrections
-literally. Its recovery theorems provide smooth maps, the original physical
+including the base. Its preglues use the current selected `retainedFrames`; the
+`proper` field preserves the current revision's selected proper-stage inverses
+and corrections literally. It does not identify those choices with witnesses
+from an earlier revision. Its recovery theorems provide smooth maps, the original physical
 equation, finite energy, eventual class addition, total-energy addition and
-convergence, and physical-jet convergence for that same family. The action names
-for total energy and physical jets retain the historical `proper-stage` text,
-but their reviewed `TotalEnergyAt` and `PhysicalJetsAt` contracts quantify over
-the all-stage carrier.
+convergence, and physical-jet convergence for that same family. The reviewed
+`TotalEnergyAt` and `PhysicalJetsAt` contracts quantify over the all-stage carrier.
+Their earlier active action names contained historical `proper-stage` text;
+those two records are among the upstream retirements in `8691c2a`. Their Lean
+conclusions and historical evidence are preserved, while the active coherent
+recovery applications remain distinct obligations.
 
 The correction in this structure is a pointwise choice for each neck length
 `R`; its interfaces impose no continuity in `R`. Physical-jet convergence along
@@ -339,12 +425,36 @@ packet, member, weight and all-strip regularity. At the individual-zero level,
 `isCorrection_nativeStrip`.
 
 These general interfaces and their invariant theorems are currently available;
-they do not construct neck continuity or coherent collars. A later coherent
-family can use these contracts over the same retained datum, positive weight
-and frames without being identified with the pointwise selected
-`AllStageCorrectionFamily`. No such choice identification or completed coherent
-collar construction is assumed in this review or in the limiting-conservation
-proof.
+they do not prove continuity of the supplied correction zeros or construct
+coherent collars. A later coherent family can use these contracts over the same
+retained datum, positive weight and current frames without being identified with
+the pointwise selected `AllStageCorrectionFamily`. No such choice identification
+or completed coherent collar construction is assumed in this review or in the
+limiting-conservation proof.
+
+At `8691c2a`, `Frames.retainedFrames` is selected through
+`NeckContinuity.retainedFramesOf` from
+`NeckContinuity.existsNeckContinuousRetainedFrames`.
+`Frames.retainedFrames_neckContinuous` proves `NeckContinuousFrames` for that
+exact current object, for every original member and `StageWeight`, every stage
+including the base, and every matching pair. The literal preglue and transport
+matrices are continuous in the compact-open topology on the compactified square;
+the two alignments are continuous; and, at every base neck, the true first strip
+jets converge uniformly on the whole closed strip as the neck approaches that
+base neck within the ray. This does not assert global uniform continuity over
+the unbounded neck ray. No cap, member or weight is reselected for this theorem.
+The change is a new choice across
+revisions, with no equality to the earlier frame witness asserted.
+
+These are ambient continuity clauses. As stated explicitly in
+`Frames/NeckContinuity/Interfaces.lean`, they do not prove continuity of the
+literal chart-coordinate trace planes, whose model fibre reads the moving
+sphere chart. They also do not prove continuity of restored tubes, radii,
+coefficient sections, offsets or regions, nor of right inverses or correction
+zeros. The twisted source identifications and one coherent correction family
+over the current frames remain separate. Existing pointwise correction and
+recovery results are interpreted after rebuilding against this current frame
+choice; continuity of those pointwise choices is not inferred.
 
 These upstream energy/class statements apply to the generated gluing family.
 Our conservation statements apply to the arbitrary original fixed-index source
@@ -355,7 +465,14 @@ the same ambient data and weight while serving their distinct consumers.
 
 Exact retained exterior surjectivity and the complete common pointwise correction family,
 with these recovery applications, must now be described as available upstream.
-The present contribution neither earns their status credit nor reopens them.
+The present contribution neither earns their proof credit nor restores retired
+records. Upstream `8691c2a` makes an approved structural and geometry update:
+33 active records are added and 12 retired, a net increase of 21. At the merged
+main baseline the graph has 607 actions and 1,392 arrows, with 487 Formalized,
+116 Open and 4 Conditional actions. `strip-gluing--stage-neck-continuous-frames`
+is already Formalized; the coherent correction and collar actions are not
+closed by that theorem or by this contribution. Preserve this current active
+graph, the archived proof history and the current approved frozen geometry.
 The remaining caveat is the absence, in these ten modules, of a separate onto or
 isolation bridge for our particular indexed base chart. Full compactification
 topology, collar coverage/coherence and the geometric weighted-square and final
@@ -396,7 +513,8 @@ exhaustive declaration/origin/export/recursive-axiom checks, promote exactly:
 | `class-stabilization` | Open to Formalized | The same final selection now carries eventual conservation of the original integral class, including the genuine optional boundary disc. |
 
 Keep the original statements and their low-dimensional, same-family scope. Keep
-the existing action dependencies and frozen graph positions. The
+the existing action dependencies and the approved frozen graph positions of the
+current integration baseline, including the `8691c2a` structural update. The
 `ordered-levels` action's recorded proper-stage statement should not be
 silently broadened: the new all-stage producer uses the existing general
 bounded-energy `memberOrderedLevels` library theorem together with the new base
@@ -409,7 +527,13 @@ this proof, because that chart is not its index witness. Do not promote ordinary
 low-dimensional compactification, native quotient coverage or isolation,
 collars, weighted square, joint base counts or the final theorem from this
 contribution. Preserve the accepted upstream exact-exterior, completed-correction
-and recovery statuses described above. This report changes no status.
+and frame conclusions, the current active recovery records, and historical
+proof credit described above. Do not restore retired records. The dated
+compactification evidence describing no retained base index and missing base
+energy/class accounting is a historical checkpoint: after the stated gates
+pass, the current two prerequisite records supersede those particular gap
+descriptions, while native configuration attachment and full compactification
+remain open. This report changes no status.
 
 ## Reproducible ten-source fingerprint
 
@@ -428,12 +552,12 @@ normalized.
 | 5 | `JainFirst/Pairwise/NativeBaseStageLimitingSelection.lean` | `dcf6a3b142bed8eba9f37fbc82a52ffb57f5f4bdb15bf3101d7f4c476ee86500` |
 | 6 | `JainFirst/Pairwise/NativeBaseStageLimitingProfiles.lean` | `a9ef547e7e288c9cd2a1515040475dc83254256ae72ed90f069c1bf4d32006c9` |
 | 7 | `JainFirst/Pairwise/NativeBaseStageLimitingConservation.lean` | `f65b71bb6f5c27031f820cbcc27e88ed318c98d302e5fc9f65bb898153fa41ac` |
-| 8 | `JainFirst/Pairwise/NativeAllStageLowDimConservation.lean` | `1206a841489a3d003938852abeac070520913aacfe1c33165e28262c6fa554c7` |
+| 8 | `JainFirst/Pairwise/NativeAllStageLowDimConservation.lean` | `7d2b5e71c021939f7c2eba4f6152d0e68a5ee5c23bdd982c71901fd925a87337` |
 | 9 | `JainFirst/Pairwise/NativeBaseStageLimitingEnergyBound.lean` | `27699af5a7dbbeff13ad31c7e0edb7f5cfe9b3b23aee2c81b020d8bfb594cf85` |
 | 10 | `JainFirst/Pairwise/NativeAllStageLowDimConservationSelection.lean` | `ddcb79452cdc81267c9965609ae2fb605a8c6e2b9dccea1a37f07ea1607efe60` |
 
 Aggregate digest:
-`273710a2f45896ea37effe11e40ba21c50c1f2abfacfdf9e0f7aa036669d17ca`.
+`14d22a8e3e451d18ea4dfb05ffd15c660ceaf5b316a75faeb30807a5847452da`.
 
 Reproduce from the repository root with Python:
 

@@ -729,6 +729,26 @@
       ]
     },
     {
+      "id": "uniform-right-inverse--stage-phase-slice",
+      "title": "Invert the ordinary-stage derivatives on the two-phase slices",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "gluing-uniqueness--stage-phase-slices",
+        "strip-gluing--stage-completed-correction",
+        "strip-compactness--isolated-index-one"
+      ]
+    },
+    {
+      "id": "uniform-right-inverse--trine-phase-slice",
+      "title": "Invert the local-S derivatives on the two-phase slices",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "gluing-uniqueness--trine-phase-slices",
+        "uniform-right-inverse--prescribed-height",
+        "native-isolated-index-one"
+      ]
+    },
+    {
       "id": "uniform-right-inverse--base-stage",
       "title": "Invert base-stage face operators",
       "group": "Nonlinear gluing",
@@ -768,25 +788,6 @@
       ]
     },
     {
-      "id": "nonlinear-estimates--corrected-right-inverse",
-      "title": "Invert the corrected completed derivative",
-      "group": "Nonlinear gluing",
-      "needs": [
-        "nonlinear-estimates--physical-coefficients",
-        "uniform-right-inverse--prescribed-height",
-        "glued-solution--weak-zero"
-      ]
-    },
-    {
-      "id": "glued-solution",
-      "title": "Recover a smooth physical correction",
-      "group": "Nonlinear gluing",
-      "needs": [
-        "glued-solution--weak-zero",
-        "glued-solution--weak-cr"
-      ]
-    },
-    {
       "id": "glued-solution--weak-zero",
       "title": "Solve the actual restored weak equation",
       "group": "Nonlinear gluing",
@@ -798,12 +799,33 @@
       ]
     },
     {
-      "id": "glued-solution--weak-cr",
-      "title": "Derive the physical weak CR equation",
+      "id": "strip-gluing--trine-coherent-corrections",
+      "title": "Select one neck-continuous family of local-S corrections",
       "group": "Nonlinear gluing",
       "needs": [
-        "glued-solution--weak-zero",
+        "gluing-smoothness--trine-equation-continuity",
+        "uniform-right-inverse--trine-phase-slice",
+        "nonlinear-estimates--physical-coefficients",
+        "preglue-error--physical-offset",
+        "preglue-error"
+      ]
+    },
+    {
+      "id": "strip-gluing--trine-coherent-physical-equation",
+      "title": "Derive the physical weak equation of the coherent local-S corrections",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "strip-gluing--trine-coherent-corrections",
         "nonlinear-estimates--physical-coefficients"
+      ]
+    },
+    {
+      "id": "strip-gluing--trine-coherent-smooth-recovery",
+      "title": "Recover smooth coherent local-S corrections",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "strip-gluing--trine-coherent-corrections",
+        "strip-gluing--trine-coherent-physical-equation"
       ]
     },
     {
@@ -817,14 +839,66 @@
     },
     {
       "id": "gluing-uniqueness",
-      "title": "Prove translation-quotient gluing uniqueness",
+      "title": "Prove injectivity of the coherent ordinary-stage gluing in the neck length",
       "group": "Nonlinear gluing",
       "needs": [
-        "glued-solution",
-        "strip-gluing--native-finite-energy",
-        "strip-gluing--stage-smooth-recovery",
-        "strip-gluing--stage-finite-energy",
-        "strip-gluing--stage-physical-equation"
+        "strip-gluing--stage-coherent-corrections",
+        "gluing-uniqueness--stage-phase-slices",
+        "strip-gluing--stage-coherent-smooth-recovery",
+        "strip-gluing--stage-coherent-nonstationarity",
+        "gluing-convergence--stage-coherent-physical-jets"
+      ]
+    },
+    {
+      "id": "gluing-uniqueness--trine-injectivity",
+      "title": "Prove injectivity of the coherent local-S gluing in the neck length",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "strip-gluing--trine-coherent-corrections",
+        "gluing-uniqueness--trine-phase-slices",
+        "strip-gluing--trine-coherent-smooth-recovery",
+        "strip-gluing--trine-coherent-nonstationarity",
+        "gluing-convergence--trine-coherent-physical-jets"
+      ]
+    },
+    {
+      "id": "gluing-uniqueness--stage-phase-slices",
+      "title": "Construct the physical two-phase slices of the ordinary stages",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "strip-gluing--stage-neck-continuous-frames",
+        "gluing-smoothness--proper-stage-spliced-source-identifications"
+      ]
+    },
+    {
+      "id": "gluing-uniqueness--local-fullness",
+      "title": "Make the coherent ordinary-stage gluing locally full in the native quotient",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "gluing-uniqueness",
+        "gluing-smoothness--stage-coherent-native-continuity",
+        "local-index-gluing--stage-coherent-recovered-index-two",
+        "strip-compactness--isolated-index-one",
+        "mixed-regularity--native-quotient-coverage"
+      ]
+    },
+    {
+      "id": "gluing-uniqueness--trine-local-fullness",
+      "title": "Make the coherent local-S gluing locally full in the native quotient",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "gluing-uniqueness--trine-injectivity",
+        "gluing-smoothness--trine-coherent-native-continuity",
+        "local-index-gluing--trine-coherent-recovered-index-two",
+        "varying-vertex-data--native-quotient-coverage"
+      ]
+    },
+    {
+      "id": "gluing-uniqueness--trine-phase-slices",
+      "title": "Construct the physical two-phase slices of the local trine datum",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "gluing-smoothness--trine-spliced-source-identifications"
       ]
     },
     {
@@ -839,11 +913,51 @@
       ]
     },
     {
-      "id": "gluing-smoothness--proper-stage-spliced-source-identifications",
-      "title": "Identify the proper-stage moving full splice sources",
+      "id": "gluing-smoothness--trine-equation-continuity",
+      "title": "Prove parameter continuity of the local-S restored equation",
       "group": "Nonlinear gluing",
       "needs": [
-        "strip-gluing--stage-completed-correction"
+        "gluing-smoothness--trine-spliced-source-identifications"
+      ]
+    },
+    {
+      "id": "gluing-smoothness--trine-coherent-native-continuity",
+      "title": "Prove continuity of the coherent local-S physical maps",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "strip-gluing--trine-coherent-corrections",
+        "gluing-smoothness--trine-spliced-source-identifications",
+        "strip-gluing--trine-coherent-smooth-recovery"
+      ]
+    },
+    {
+      "id": "gluing-smoothness--proper-stage-spliced-source-identifications",
+      "title": "Identify the twisted moving splice sources at every stage",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "strip-gluing--stage-neck-continuous-frames",
+        "strip-compactness",
+        "ordinary-stage-data--chord-finiteness"
+      ]
+    },
+    {
+      "id": "gluing-smoothness--stage-twisted-equation-continuity",
+      "title": "Prove parameter continuity of the twisted restored equation",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "strip-gluing--stage-neck-continuous-frames",
+        "gluing-smoothness--proper-stage-spliced-source-identifications"
+      ]
+    },
+    {
+      "id": "gluing-smoothness--stage-coherent-native-continuity",
+      "title": "Prove continuity of the coherent ordinary-stage physical maps",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "strip-gluing--stage-coherent-corrections",
+        "strip-gluing--stage-neck-continuous-frames",
+        "gluing-smoothness--proper-stage-spliced-source-identifications",
+        "strip-gluing--stage-coherent-smooth-recovery"
       ]
     },
     {
@@ -855,24 +969,26 @@
       ]
     },
     {
-      "id": "gluing-convergence--trine-exact-recovery-energy-addition",
-      "title": "Add energies of exact local-S recoveries",
+      "id": "gluing-convergence--trine-coherent-total-energy",
+      "title": "Add the energies of the coherent local-S recoveries",
       "group": "Nonlinear gluing",
       "needs": [
-        "strip-gluing--trine-class-addition",
+        "strip-gluing--trine-coherent-corrections",
+        "strip-gluing--trine-coherent-smooth-recovery",
+        "strip-gluing--trine-coherent-class-addition",
         "round-height-data"
       ]
     },
     {
-      "id": "gluing-convergence--proper-stage-total-energy",
-      "title": "Converge selected-stage total energies",
+      "id": "gluing-convergence--stage-coherent-total-energy",
+      "title": "Add the total energies of the coherent ordinary-stage recoveries",
       "group": "Nonlinear gluing",
       "needs": [
-        "strip-gluing--stage-smooth-recovery",
-        "strip-gluing--stage-finite-energy",
-        "strip-gluing--stage-class-addition",
-        "strip-gluing--stage-physical-equation",
-        "strip-gluing--stage-completed-correction"
+        "strip-gluing--stage-coherent-smooth-recovery",
+        "strip-gluing--stage-coherent-finite-energy",
+        "strip-gluing--stage-coherent-class-addition",
+        "strip-gluing--stage-coherent-physical-equation",
+        "strip-gluing--stage-coherent-corrections"
       ]
     },
     {
@@ -893,21 +1009,26 @@
         "gluing-uniqueness",
         "gluing-smoothness--trine-spliced-source-identifications",
         "gluing-smoothness--proper-stage-spliced-source-identifications",
-        "nonlinear-estimates--corrected-right-inverse",
-        "gluing-convergence--trine-exact-recovery-energy-addition",
-        "gluing-convergence--proper-stage-total-energy",
-        "gluing-convergence--closed-window-c0",
-        "collar-coverage--trine-exact-recovery-real-coordinate",
-        "local-index-gluing--proper-stage-recovered-index-two",
-        "collar-coverage--trine-exact-recovery-compact-escape",
-        "glued-solution",
-        "strip-gluing--native-finite-energy",
-        "strip-gluing--stage-smooth-recovery",
-        "strip-gluing--stage-finite-energy",
         "mixed-regularity--native-quotient-coverage",
-        "gluing-convergence--trine-exact-recovery-jets",
-        "gluing-convergence--proper-stage-physical-jets",
-        "strip-gluing--stage-physical-equation"
+        "gluing-uniqueness--local-fullness",
+        "gluing-uniqueness--trine-injectivity",
+        "gluing-uniqueness--trine-local-fullness",
+        "strip-gluing--stage-coherent-smooth-recovery",
+        "strip-gluing--stage-coherent-physical-equation",
+        "strip-gluing--stage-coherent-finite-energy",
+        "gluing-convergence--stage-coherent-total-energy",
+        "gluing-convergence--stage-coherent-physical-jets",
+        "local-index-gluing--stage-coherent-recovered-index-two",
+        "gluing-smoothness--stage-coherent-native-continuity",
+        "strip-gluing--stage-coherent-nonstationarity",
+        "strip-gluing--trine-coherent-smooth-recovery",
+        "strip-gluing--trine-coherent-finite-energy",
+        "gluing-convergence--trine-coherent-total-energy",
+        "gluing-convergence--trine-coherent-physical-jets",
+        "local-index-gluing--trine-coherent-recovered-index-two",
+        "gluing-smoothness--trine-coherent-native-continuity",
+        "strip-gluing--trine-coherent-nonstationarity",
+        "collar-coverage--trine-coherent-compact-escape"
       ]
     },
     {
@@ -938,22 +1059,14 @@
       ]
     },
     {
-      "id": "collar-coverage--trine-exact-recovery-compact-escape",
-      "title": "Make exact local-S recoveries escape compact quotients",
+      "id": "collar-coverage--trine-coherent-compact-escape",
+      "title": "Make the coherent local-S recoveries escape compact quotients",
       "group": "Nonlinear gluing",
       "needs": [
+        "strip-gluing--trine-coherent-corrections",
+        "strip-gluing--trine-coherent-nonstationarity",
         "gluing-convergence--closed-window-c0",
         "varying-vertex-data--selected-whole-fibres"
-      ]
-    },
-    {
-      "id": "collar-coverage--trine-exact-recovery-real-coordinate",
-      "title": "Give exact local-S recoveries real quotient coordinates",
-      "group": "Nonlinear gluing",
-      "needs": [
-        "local-index-gluing--trine-exact-recovery-index-two",
-        "varying-vertex-data--same-weight-all-strip-onto",
-        "varying-vertex-data--native-quotient-coverage"
       ]
     },
     {
@@ -1057,22 +1170,34 @@
       ]
     },
     {
-      "id": "local-index-gluing--trine-exact-recovery-index-two",
-      "title": "Compute the local-S native index after exact recovery",
+      "id": "local-index-gluing--base-stage",
+      "title": "Attach base-stage relative indices",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "strip-gluing--trine-class-addition",
+        "mixed-regularity--base-stage",
+        "mixed-regularity--selected-weight"
+      ]
+    },
+    {
+      "id": "local-index-gluing--trine-coherent-recovered-index-two",
+      "title": "Compute the native index of the coherent local-S recoveries",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "strip-gluing--trine-coherent-corrections",
+        "strip-gluing--trine-coherent-class-addition",
         "varying-vertex-data--same-weight-all-strip-onto",
         "height-orientation-grading--fredholm"
       ]
     },
     {
-      "id": "local-index-gluing--proper-stage-recovered-index-two",
-      "title": "Compute the recovered proper-stage native index",
+      "id": "local-index-gluing--stage-coherent-recovered-index-two",
+      "title": "Compute the index of the coherent ordinary-stage recoveries",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "strip-gluing--stage-pair-correction",
+        "strip-gluing--stage-coherent-corrections",
+        "strip-gluing--stage-coherent-smooth-recovery",
         "local-index-gluing--proper-stage",
+        "local-index-gluing--base-stage",
         "native-labelled-square"
       ]
     },
@@ -1310,6 +1435,17 @@
       ]
     },
     {
+      "id": "strip-compactness--isolated-index-one",
+      "title": "Derive index one from isolation at every stage",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "mixed-regularity",
+        "mixed-regularity--selected-fredholm",
+        "mixed-regularity--selected-represented-quotient",
+        "mixed-regularity--base-stage"
+      ]
+    },
+    {
       "id": "strip-gluing",
       "title": "Identify ordinary compactified boundary ends",
       "group": "Ordinary strips and minimal discs",
@@ -1331,6 +1467,24 @@
       "needs": []
     },
     {
+      "id": "strip-gluing--trine-coherent-class-addition",
+      "title": "Add the classes of the coherent local-S corrections",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "strip-gluing--trine-coherent-corrections",
+        "strip-gluing--trine-coherent-smooth-recovery"
+      ]
+    },
+    {
+      "id": "strip-gluing--trine-coherent-nonstationarity",
+      "title": "Make the coherent local-S recoveries nonstationary",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "strip-gluing--trine-coherent-corrections",
+        "strip-gluing--trine-coherent-smooth-recovery"
+      ]
+    },
+    {
       "id": "strip-gluing--trine-native-weight-product",
       "title": "Multiply the original native coefficients",
       "group": "Ordinary strips and minimal discs",
@@ -1339,11 +1493,12 @@
       ]
     },
     {
-      "id": "strip-gluing--native-finite-energy",
-      "title": "Prove recovered native finite energy",
+      "id": "strip-gluing--trine-coherent-finite-energy",
+      "title": "Prove finite energy of the coherent local-S corrections",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "glued-solution"
+        "strip-gluing--trine-coherent-corrections",
+        "strip-gluing--trine-coherent-smooth-recovery"
       ]
     },
     {
@@ -4796,11 +4951,30 @@
       ]
     },
     {
+      "id": "strip-gluing--stage-coherent-corrections",
+      "title": "Select one neck-continuous family of ordinary-stage corrections",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "gluing-smoothness--stage-twisted-equation-continuity",
+        "uniform-right-inverse--stage-phase-slice",
+        "nonlinear-estimates--proper-stage",
+        "preglue-error--proper-stage"
+      ]
+    },
+    {
       "id": "strip-gluing--stage-smooth-recovery",
       "title": "Recover a smooth selected-stage correction",
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "strip-gluing--stage-completed-correction"
+      ]
+    },
+    {
+      "id": "strip-gluing--stage-coherent-smooth-recovery",
+      "title": "Recover smooth coherent ordinary-stage corrections",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "strip-gluing--stage-coherent-corrections"
       ]
     },
     {
@@ -4814,6 +4988,16 @@
       ]
     },
     {
+      "id": "strip-gluing--stage-coherent-finite-energy",
+      "title": "Prove finite energy of the coherent ordinary-stage corrections",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "strip-gluing--stage-coherent-smooth-recovery",
+        "strip-gluing--stage-coherent-corrections",
+        "strip-gluing--stage-coherent-physical-equation"
+      ]
+    },
+    {
       "id": "strip-gluing--stage-class-addition",
       "title": "Add the selected-stage correction classes",
       "group": "Ordinary strips and minimal discs",
@@ -4824,6 +5008,28 @@
         "native-labelled-square",
         "strip-gluing--stage-physical-equation",
         "strip-gluing--stage-completed-correction"
+      ]
+    },
+    {
+      "id": "strip-gluing--stage-coherent-class-addition",
+      "title": "Add the classes of the coherent ordinary-stage corrections",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "strip-gluing--stage-coherent-smooth-recovery",
+        "strip-gluing--stage-coherent-finite-energy",
+        "signed-classes",
+        "native-labelled-square",
+        "strip-gluing--stage-coherent-physical-equation",
+        "strip-gluing--stage-coherent-corrections"
+      ]
+    },
+    {
+      "id": "strip-gluing--stage-coherent-nonstationarity",
+      "title": "Make the coherent ordinary-stage recoveries nonstationary",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "strip-gluing--stage-coherent-corrections",
+        "strip-gluing--stage-coherent-smooth-recovery"
       ]
     },
     {
@@ -4850,6 +5056,16 @@
       "needs": [
         "strip-gluing--stage-preglue",
         "preglue-error--proper-stage",
+        "mixed-regularity--selected-weight"
+      ]
+    },
+    {
+      "id": "strip-gluing--stage-neck-continuous-frames",
+      "title": "Make the selected retained frames continuous in the neck length",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "strip-gluing--stage-uniform-frames",
+        "strip-gluing--stage-preglue",
         "mixed-regularity--selected-weight"
       ]
     },
@@ -5005,22 +5221,33 @@
       ]
     },
     {
-      "id": "gluing-convergence--trine-exact-recovery-jets",
-      "title": "Converge exact trine recovery jets",
+      "id": "strip-gluing--stage-coherent-physical-equation",
+      "title": "Prove the physical equation of the coherent ordinary-stage corrections",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "strip-gluing--stage-coherent-corrections",
+        "strip-gluing--stage-coherent-smooth-recovery"
+      ]
+    },
+    {
+      "id": "gluing-convergence--trine-coherent-physical-jets",
+      "title": "Converge the physical jets of the coherent local-S recoveries",
       "group": "Nonlinear gluing",
       "needs": [
+        "strip-gluing--trine-coherent-corrections",
+        "strip-gluing--trine-coherent-smooth-recovery",
         "gluing-convergence--closed-window-c0"
       ]
     },
     {
-      "id": "gluing-convergence--proper-stage-physical-jets",
-      "title": "Converge selected-stage physical jets",
+      "id": "gluing-convergence--stage-coherent-physical-jets",
+      "title": "Converge the physical jets of the coherent ordinary-stage recoveries",
       "group": "Nonlinear gluing",
       "needs": [
-        "strip-gluing--stage-smooth-recovery",
-        "strip-gluing--stage-physical-equation",
-        "strip-gluing--stage-finite-energy",
-        "strip-gluing--stage-completed-correction"
+        "strip-gluing--stage-coherent-smooth-recovery",
+        "strip-gluing--stage-coherent-physical-equation",
+        "strip-gluing--stage-coherent-finite-energy",
+        "strip-gluing--stage-coherent-corrections"
       ]
     },
     {
@@ -5030,10 +5257,10 @@
       "needs": [
         "collar-coverage--broken-collar",
         "collar-coverage--disc-collar",
-        "gluing-convergence--trine-exact-recovery-jets",
-        "gluing-convergence--proper-stage-physical-jets",
-        "gluing-convergence--trine-exact-recovery-energy-addition",
-        "gluing-convergence--proper-stage-total-energy"
+        "gluing-convergence--trine-coherent-physical-jets",
+        "gluing-convergence--stage-coherent-physical-jets",
+        "gluing-convergence--trine-coherent-total-energy",
+        "gluing-convergence--stage-coherent-total-energy"
       ]
     },
     {

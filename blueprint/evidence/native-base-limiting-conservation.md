@@ -5,7 +5,7 @@ Pull request: [#12](https://github.com/gexahedron/unit-vector-flows-lean/pull/12
 
 **Verification is pending.** This report describes the implemented proof and its independently reviewed mathematical contract. Strict Lean compilation and the exhaustive actual-origin audit must pass before the two action statuses change. The implementation is published as a draft checkpoint.
 
-The [six-source compiler checkpoint](native-base-limiting-conservation/checkpoint.json) preserves the successful strict receipts and logs while verification continues. It grants no action-status or exhaustive-audit credit; the complete eleven-source gate remains required.
+The [historical six-source compiler checkpoint](native-base-limiting-conservation/checkpoint.json) preserves the successful receipts and logs from published revision `11ccc4d`, before the retained-frame update `8691c2a`. It grants no current-input, exhaustive-audit or action-status credit; the complete eleven-source gate against the merged dependency versions remains required.
 
 ## The gap addressed
 
@@ -58,6 +58,8 @@ The inputs and outputs in this identity are complete Hamiltonian chord paths. Th
 is the theorem `selectedBaseSection_index` for the newly retained actual base section. Thus the index in the energy and concentration proofs belongs to a realized geometric section.
 
 The exact indexed chart is not separately asserted to have surjective derivative. The positivity needed here is already proved using the original local regularity. Existing base native regularity is preserved by the joint selector. This contribution does not separately prove surjectivity or an isolation/index-one bridge for its exact `selectedBaseSection`.
+
+The construction itself uses the existing `baseProductSectionChart` constructor with the retained local charts and radii. That name is parameterized by those inputs; it is not a separately selected canonical base chart. The conservation contracts do not require identification with another base-chart choice. Identifying the required topological native strata with this retained index remains part of the open quotient, chart and compactification work. In particular, this contribution does not close `local-index-gluing--base-stage` or `strip-compactness--isolated-index-one`, and it assumes no equality with an earlier existential onto chart.
 
 ## The original global profiles and the index-two disc
 
@@ -113,11 +115,13 @@ The merged [base correction](base-stage-correction-referee.md) and [recovery app
 
 Their hypothesis-form constructors, `BaseCorrection.stageCompletedCorrection` and `Recovery.allStageCorrectionFamily`, consume the same original packet, `BaseModelWeightCap`, original weight below that cap, member `P` and `StageWeight` retained by the stronger limiting-index selector. The required `AllStripsRegular` follows from the existing `RetainedRegular` input through `surjective_selectedSection_of_retainedRegular` on the same `P` and weight. Apply those constructors directly to the retained witnesses; an additional order-of-choices selection is unnecessary.
 
-The upstream family retains its actual broken-pair carrier, original frames, literal proper-stage corrections and one base choice. Its energy and class-addition theorems concern the generated gluing strips. The present contribution concerns arbitrary original fixed-index sequences and their actual ordered extractions; it does not select or replace a correction family, source sequence or principal profile.
+The upstream family retains its actual broken-pair carrier, the current selected `retainedFrames`, literal proper-stage corrections within the current revision, and one base choice. Its energy and class-addition theorems concern the generated gluing strips. The present contribution takes an arbitrary original fixed-index source sequence. Its producer constructs the ordered profiles; its selected-profile conservation consumer retains the supplied source sequence and profiles. These limiting constructions are independent of the choice of a correction family.
 
-That accepted correction family is a pointwise choice of zeros, without a neck-continuity conclusion. The [current collar design decision](../coordination.md) calls for a coherent family over the same retained frames; its choices need not be the pointwise `AllStageCorrectionFamily` choices. The limiting-sequence theorem here does not identify those families or impose the latter structure's `proper` field on a future collar.
+Upstream `8691c2a` now chooses `retainedFrames` through `NeckContinuity.retainedFramesOf` from `existsNeckContinuousRetainedFrames`. The theorem `retainedFrames_neckContinuous` proves ambient preglue, transport-matrix, alignment and true first-jet continuity for that exact selected family, at the same member and original weight. This is a new choice across revisions, with no equality to the earlier selected frames asserted. Within the current revision, the correction and recovery constructors use these same current frames. Continuity of the literal chart-coordinate trace planes and of the correction zeros remains separate, as does construction of a coherent collar family.
 
-The upstream [general-family interface](../../JainFirst/Unconditional/StageGluing/Recovery/General.lean) now supplies `PairCorrectionFamily` and `StageCorrectionFamily`. `AllStageCorrectionFamily.toGeneral` forgets `proper` while retaining the literal inverses, corrections and native strips. The [general recovery invariants](../../JainFirst/Unconditional/StageGluing/Recovery/GeneralInvariants.lean), including `General.recoveryProperties`, apply to the supplied general family with the stated finite-carrier input. Downstream gluing invariants can therefore consume their actual chosen zeros. These interfaces impose no neck-continuity conclusion; constructing a coherent collar family remains separate.
+That accepted correction family is a pointwise choice of zeros, without a continuity theorem for those correction zeros. The [current collar design decision](../coordination.md) calls for a coherent family over the same retained frames; its choices need not be the pointwise `AllStageCorrectionFamily` choices. The limiting-sequence theorem here does not identify those families or impose the latter structure's `proper` field on a future collar.
+
+The upstream [general-family interface](../../JainFirst/Unconditional/StageGluing/Recovery/General.lean) now supplies `PairCorrectionFamily` and `StageCorrectionFamily`. `AllStageCorrectionFamily.toGeneral` forgets `proper` while retaining the literal inverses, corrections and native strips. The [general recovery invariants](../../JainFirst/Unconditional/StageGluing/Recovery/GeneralInvariants.lean), including `General.recoveryProperties`, apply to the supplied general family with the stated finite-carrier input. Downstream gluing invariants can therefore consume their actual chosen zeros. These interfaces do not assert continuity of the supplied correction zeros; constructing a coherent collar family remains separate.
 
 ## Verification and action scope
 
@@ -125,7 +129,7 @@ The contribution consists of ten additive implementation modules and one exhaust
 
 The independent [mathematical and source review](native-base-limiting-conservation-review.md) records the exact source fingerprint, paper fit and consumer boundaries. Strict compilation, exact source/import/configuration/artifact receipts and the resulting declaration totals will be attached before acceptance.
 
-After those gates pass, exactly `energy-equality` and `class-stabilization` are eligible for promotion. Their statements, assumptions and existing mathematical prerequisites remain unchanged. The frozen graph geometry is preserved.
+After those gates pass, exactly `energy-equality` and `class-stabilization` are eligible for promotion. Their statements, assumptions and existing mathematical prerequisites remain unchanged. The approved frozen graph geometry at the current integration baseline is preserved, including the upstream `8691c2a` restructuring. Current active records and historical proof credit are retained; retired action records are not reactivated.
 
 The result does not construct the full compactified moduli spaces, actual broken or disc collar coverage, collar coherence, the geometric weighted square identity, or the final common finite-count witness. Those actions remain separate. The completed upstream exterior-surjectivity, correction-family and recovery results retain their own proof credit. The full Jain theorem remains open.
 
