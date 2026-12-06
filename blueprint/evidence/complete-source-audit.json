@@ -12,11 +12,11 @@
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
   "activeNodeCount": 608,
-  "activeEdgeCount": 1407,
+  "activeEdgeCount": 1408,
   "statusCounts": {
-    "proved": 504,
-    "open": 101,
-    "conditional": 3
+    "proved": 513,
+    "open": 94,
+    "conditional": 1
   },
   "partitionVerdicts": {
     "foundations": {
@@ -36365,28 +36365,106 @@
       ]
     },
     "end-blocks": {
-      "nodeSha256": "a8f59dc6807a51aea3181d3229565826d27abfb515c3ba05d8af6469abd4cc32",
+      "nodeSha256": "7e5a914dfc1b6ae65983061c8de77d3da1461bae8f93a3e07cd6e5d0dfb2ed37",
       "reviewBasis": [
         "Independent mathematical, original-object, same-witness, exact-node and manuscript scope review in evidence/admissible-cylindrical-family.json; source, direct imports, configuration and all five outputs strictly checked.",
         "cylindricalRegularityDecision",
-        "cylindricalEndTupleRegularity"
+        "cylindricalEndTupleRegularity",
+        "evidence/cylindrical-isolated-index.json",
+        "evidence/cylindrical-isolated-index-referee.md",
+        "cylindricalEndBlocks"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleEndCounts.lean",
-          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissibleEnds.outgoingWeightedCount_eq",
-          "line": 156,
-          "sourceSha256": "5f067d6bd05bace2f20d3305e38b26acf477b8c7fc6e1b947fd19c04276fa988",
-          "materialHypotheses": "Fix the original edge, stage, trace radius, full-dart compatible reference and upper structures, and the same initially chosen test window W. Construct and retain one ActualFamily F; subsequent parameters, full chord paths and native strips vary in that same F. No regular parameter is selected. Finiteness of the original compact isolated carrier; a common ambient labelled evaluation and character.",
-          "reading": "The whole finite original outgoing count equals the geometrically restricted compact-end count; ambient finiteness is transferred."
+          "path": "JainFirst/Unconditional/CylindricalEndBlocks/IsolatedBridge.lean",
+          "declaration": "JainFirst.Unconditional.CylindricalEndBlocks.selected_regular_endBlocks_isolated",
+          "line": 470,
+          "materialHypotheses": "Exact parameter list of `select_originalPacket_regularCylindricalMembers_rigidFinite` (EndCollar, CollarEscapes, GenericHeightAxes, 0 < ε < π, nonempty open endAllowed/allowed); zero extra regularity, finiteness, energy–index, or local-recovery hypotheses; single call via `selected_regular_endBlocks` preserving `(β, rate, δ, F, aL, pStar, S, bStar)`.",
+          "role": "proof"
         },
         {
-          "path": "JainFirst/Pairwise/NativeCylindricalAdmissibleEndCounts.lean",
-          "declaration": "JainFirst.Pairwise.NativeCylindricalAdmissibleEnds.incomingWeightedCount_eq",
-          "line": 260,
-          "sourceSha256": "5f067d6bd05bace2f20d3305e38b26acf477b8c7fc6e1b947fd19c04276fa988",
-          "materialHypotheses": "Fix the original edge, stage, trace radius, full-dart compatible reference and upper structures, and the same initially chosen test window W. Construct and retain one ActualFamily F; subsequent parameters, full chord paths and native strips vary in that same F. No regular parameter is selected. The corresponding original incoming compact carrier is finite.",
-          "reading": "Both actual incoming diagonal carriers retain their original quotient topology and common-evaluation weights."
+          "path": "JainFirst/Unconditional/CylindricalEndBlocks/IsolatedBridge.lean",
+          "declaration": "JainFirst.Unconditional.CylindricalEndBlocks.selectedStageIsolatedFinite_all",
+          "line": 393,
+          "materialHypotheses": "SelectedStageParameterRegular and SelectedStageRigidFinite on `S`, `s`, `b`; proves `Finite (IsolatedStrip i o)` for all `(i, o)` including `i = o` and incoming cross-block pairs on ambient and all isolated ends.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndBlocks/Main.lean",
+          "declaration": "JainFirst.Unconditional.CylindricalEndBlocks.selected_regular_endBlocks",
+          "line": 1677,
+          "materialHypotheses": "Exact parameter list of `select_originalPacket_regularCylindricalMembers_rigidFinite`; single selector call yielding unconditional `indexOneQuotient` finiteness (all pairs incl. `i = o`), outgoing & incoming 3-form differentials, `b`-independent strip gauges, `(A)=(B)=(C)` round index equality, and pinned non-vacuous diagonal Fredholm index splits at `δ`.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndBlocks/Main.lean",
+          "declaration": "JainFirst.Unconditional.CylindricalEndBlocks.incoming_isolated_triangular_stageCounts",
+          "line": 866,
+          "materialHypotheses": "`edge ∉ s` (incl. `s = ∅`), end and cross isolated finiteness; exports literal paper-restriction, `nativeTraceEndModuliEvaluation`, and literal `StageCounts.differential` (`stageExponent G φ`) upper-triangular identifications plus zero `(inr y, inl x)` matrix entry.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndBlocks/Main.lean",
+          "declaration": "JainFirst.Unconditional.CylindricalEndBlocks.outgoing_isolated_block_identification",
+          "line": 771,
+          "materialHypotheses": "Outgoing end isolated finiteness at `(insert edge s, true)`; exports literal paper-restriction equality and `nativeTraceEndModuliEvaluation` diagonal-unit isomorphism.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndBlocks/FullIndex.lean",
+          "declaration": "JainFirst.Unconditional.CylindricalEndBlocks.outgoingFullModuli_indexOneQuotient_iff",
+          "line": 713,
+          "materialHypotheses": "Arbitrary `p, s, b, sel`; discharges predicate match `hP` unconditionally against intrinsic `outgoingEndIndexOneQuotient`.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndBlocks/FullIndex.lean",
+          "declaration": "JainFirst.Unconditional.CylindricalEndBlocks.incomingFullModuli_indexOneQuotient_iff",
+          "line": 943,
+          "materialHypotheses": "Arbitrary `p, s, edge ∉ s, b, i : Fin 2, sel`; discharges predicate matches `hAnti`/`hTorus` unconditionally against intrinsic `incomingEndIndexOneQuotient`.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndBlocks/SelfParity.lean",
+          "declaration": "JainFirst.Unconditional.CylindricalEndBlocks.retainedData_selfStrip_levelIndex_even",
+          "line": 362,
+          "materialHypotheses": "Arbitrary retained member, profile, and transversal endpoint tangent hypotheses; proves `Even (levelIndex sel u)` for every self-strip `u : Strip A x x` via 2-level `chainIndex_eq_maslov` and `retainedData_discMaslov_even`.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndBlocks/ChartIndex.lean",
+          "declaration": "JainFirst.Unconditional.CylindricalEndBlocks.levelIndex_eq_zeroWeight_section_index",
+          "line": 551,
+          "materialHypotheses": "Zero Hamiltonian, certified ambient frame, compact tube, and zero-weight section data; proves `(A) = (B)` via `zeroWeight_frame_index_eq`.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndBlocks/IndexSplit.lean",
+          "declaration": "JainFirst.Unconditional.CylindricalEndBlocks.sameFibre_section_index_eq",
+          "line": 248,
+          "materialHypotheses": "Zero Hamiltonian, negative crossing derivative `m < 0`, `0 ≤ δ < -arctan m`, product-near-fibre structure; proves `IsFredholm ↔`, `Surjective ↔`, and `C.linearization.index = Dc.linearization.index` (`(B) = (C)`).",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndBlocks/Characters.lean",
+          "declaration": "JainFirst.Unconditional.CylindricalEndBlocks.incomingTorus_weight_eq_stageExponent",
+          "line": 1320,
+          "materialHypotheses": "`edge ∉ s`; proves multiplicative conjugation of `retainedMovingWeight` to `stageExponent G φ s` via `b`-independent `incomingTorusGraphGauge`.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndBlocks/Characters.lean",
+          "declaration": "JainFirst.Unconditional.CylindricalEndBlocks.incomingAnti_weight_eq_stageExponent",
+          "line": 1341,
+          "materialHypotheses": "`edge ∉ s`; proves multiplicative conjugation of `retainedMovingWeight` to `stageExponent G φ (insert edge s)` via `b`-independent `incomingAntiGraphGauge`.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndBlocks/Carriers.lean",
+          "declaration": "JainFirst.Unconditional.CylindricalEndBlocks.incoming_anti_to_torus_isEmpty",
+          "line": 621,
+          "materialHypotheses": "`edge ∉ s`; proves no incoming strip runs from antidiagonal input (`i = 1`) to torus output (`i = 0`).",
+          "role": "proof"
         }
       ]
     },
@@ -36461,9 +36539,10 @@
       ]
     },
     "cross-block-bubbles": {
-      "nodeSha256": "d7e1ba79e2e31066a233e76727362525ce0070f5b8737978370260d301b18088",
+      "nodeSha256": "bda82839ecb0f69fa8f4475facbcd32a197c9dc2132f66ea44e2c1d8128beffe",
       "reviewBasis": [
-        "edge_b"
+        "edge_b",
+        "retainedCylindricalProfileMass"
       ],
       "sourceChecks": [
         {
@@ -36477,6 +36556,12 @@
           "declaration": "crossBlock_exclusion_literal",
           "line": 117,
           "materialHypotheses": "Literal zero-H cylinder; closed Lagrangian factor embeddings; nonempty Q; finite transverse full chords; both factor calibrations and even periods; compact all-strip window; regularity remains premise."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalProfileMassSelected.lean",
+          "sourceSha256": "c4647448f1e35945e043bd3e72c7ee6707b2425fdddca7f0f176862f82a060b9",
+          "declaration": "select_originalPacket_regularCylindricalMembers_noConcentration",
+          "materialHypotheses": "Same original datum, full chords and physical selections. Actual energy–index identity and mass are supplied; final selected exclusion uses the one original selector. Only the coefficient corollaries retain their actual supplied-profile/regularity premises."
         }
       ]
     },
@@ -36548,10 +36633,11 @@
       ]
     },
     "cross-block-bubbles--profile-bubble-mass": {
-      "nodeSha256": "a8d4b302916566fdddfed76af11d0bcc45bc17377beac2285080807a559bfa2f",
+      "nodeSha256": "3e03611fed714e6470a25602063c61d2361411ca3be24c8601544dbf424de5fe",
       "reviewBasis": [
         "edge_b",
-        "nativePaperFrontier"
+        "nativePaperFrontier",
+        "retainedCylindricalProfileMass"
       ],
       "sourceChecks": [
         {
@@ -36613,14 +36699,21 @@
           "line": 76,
           "sourceSha256": "01e4297997d76d08dafdab1346769691f9e6e152c9f017ff975ea467e77f4021",
           "materialHypotheses": "For actual full-index-two fixed-ended source sequences of the SAME selected A and original weight window, derive their common original energy from the relative identity using the one-member chain. Produce one common original strict subsequence carrying a nonempty finite chain of actual native profiles, with the original exterior and full intermediate chords, compact-window convergence and original-density compact-mass readback. Derive the +2π bound from the actual confined local sphere/disc cost, nonnegative original density and disjoint profile-core footprints plus a source ball about concentration. Each profile keeps its own actual physical operator from the SAME carrier-wide selection and the original positive δ. Do not assume a numerical mass/bubble-cost certificate, regularity/onto-ness, index signs/budgets, source-class conservation, no-neck/energy equality, a complete bubble list or a recursive tree."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalProfileMassUnconditional.lean",
+          "sourceSha256": "1789922da0932879c50f8c19a871bc6b47839e969666648e93f51a55e542b130",
+          "declaration": "retainedData_outgoing_retainedChain; retainedData_incoming_retainedChain",
+          "materialHypotheses": "Same original datum, full chords and physical selections. Actual energy–index identity and mass are supplied; final selected exclusion uses the one original selector. Only the coefficient corollaries retain their actual supplied-profile/regularity premises."
         }
       ]
     },
     "cross-block-bubbles--residual-chain-index": {
-      "nodeSha256": "31a2a54bc80dd332150d2519396cabce38aaf92362d67b66f89babf74abfd49f",
+      "nodeSha256": "80f3ff8c055b3c51d71a2f4d5a6117864ac4e8b7605faca002af528683f588f5",
       "reviewBasis": [
         "edge_b",
-        "cylindricalChainEnergyIndex"
+        "cylindricalChainEnergyIndex",
+        "retainedCylindricalProfileMass"
       ],
       "sourceChecks": [
         {
@@ -36628,6 +36721,12 @@
           "declaration": "exists_chain_index_nonpos_of_concentration",
           "line": 174,
           "materialHypotheses": "hEI+hMass for same selection, same-ended sequence all full indices2, original-density concentration; returns same mass witness with budget and nonpositive total index."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalProfileMassUnconditional.lean",
+          "sourceSha256": "1789922da0932879c50f8c19a871bc6b47839e969666648e93f51a55e542b130",
+          "declaration": "retainedData_outgoing_retainedChain_indexNonpos; retainedData_incoming_retainedChain_indexNonpos",
+          "materialHypotheses": "Same original datum, full chords and physical selections. Actual energy–index identity and mass are supplied; final selected exclusion uses the one original selector. Only the coefficient corollaries retain their actual supplied-profile/regularity premises."
         }
       ]
     },
@@ -36688,11 +36787,12 @@
       ]
     },
     "cross-block-equation--broken-end-weights": {
-      "nodeSha256": "c8a7a5ae145ad8009b50ce2f51ae4e320b869b1184b808146c09963c04a5816d",
+      "nodeSha256": "bd005fea39a7881080edd4c1694861de159b64f3894f36a54f561b11feb93c35",
       "reviewBasis": [
         "edge_b",
         "evidence/native-cylindrical-broken-weights.json",
-        "evidence/2026-12-06-native-cylindrical-broken-weights-review.md"
+        "evidence/2026-12-06-native-cylindrical-broken-weights-review.md",
+        "retainedCylindricalProfileMass"
       ],
       "sourceChecks": [
         {
@@ -36760,6 +36860,12 @@
           "declaration": "retained_crossIncoming_original_weights",
           "line": 130,
           "materialHypotheses": "Literal retained member, original base-height Hamiltonian time-one image, original circulation and two supplied selected profiles. Same three analytic propositions and profile/order/mass inputs; no arbitrary evaluation, class conservation or weight law premise. Actual compactified-boundary construction and coverage are not concluded."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalProfileMassWeights.lean",
+          "sourceSha256": "ec573614ef71cde716ddf856c57a1b18f8f767941e40bf7dfd71b838fe209297",
+          "declaration": "retained_crossIncoming_original_exponents_of_energyIndex; retained_crossIncoming_original_weights_of_energyIndex",
+          "materialHypotheses": "Same original datum, full chords and physical selections. Actual energy–index identity and mass are supplied; final selected exclusion uses the one original selector. Only the coefficient corollaries retain their actual supplied-profile/regularity premises."
         }
       ]
     },
@@ -39793,25 +39899,52 @@
       ]
     },
     "continuation-analysis--sections": {
-      "nodeSha256": "806e425b9b91fa06d8002863761358d6ef291eaf58a306c463596f2201ade8a0",
+      "nodeSha256": "e3f42ea2916569995501b1a876f5fff9bb6eb813c3c99f95839587f57fc06dfe",
       "reviewBasis": [
-        "integration-overrides/60-continuation-referee.json",
-        "cylindricalFamilyFredholm",
-        "continuationCommonWeightAndEndJets",
-        "cylindricalRetyping"
+        "nativeContinuationSections"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/HamiltonianImageContinuationWeightedSection.lean",
-          "declaration": "spatialSection_realized_of_continuationCoefficients",
-          "line": 59,
-          "materialHypotheses": "Fixed boundary sets, supplied tube S centered at actual u, bounded smooth finite-feature coefficients and exact hG/hF identities. No arbitrary-family tube or atlas is constructed."
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationSectionCompactCases.lean",
+          "declaration": "exists_fixedPairNativeSection_of_actualEmbeddings",
+          "line": 78,
+          "sourceSha256": "d96103a11be76a7c39d5fe63d0b9904779204facd7650756c49b2e89600cdda3",
+          "materialHypotheses": "Fixed compact continuation on the actual given labelled branes and original whole chords."
         },
         {
-          "path": "JainFirst/Pairwise/HamiltonianImageContinuationTrineParameterSection.lean",
-          "declaration": "exists_trineContinuation_nativeParameterSection",
-          "line": 179,
-          "materialHypotheses": "Fixed trine/equator application, exact H,J end collars, δ≥0 and geometric first-jet bound; supported finite Hamiltonian directions."
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationSectionCompactCases.lean",
+          "declaration": "exists_retainedOrdinaryFixedPairNativeSection",
+          "line": 160,
+          "sourceSha256": "d96103a11be76a7c39d5fe63d0b9904779204facd7650756c49b2e89600cdda3",
+          "materialHypotheses": "All stages including the empty stage, at the same ordinary-family end weight."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationSectionCompactCases.lean",
+          "declaration": "exists_compactTraceEndPhysicalNativeSection",
+          "line": 185,
+          "sourceSha256": "d96103a11be76a7c39d5fe63d0b9904779204facd7650756c49b2e89600cdda3",
+          "materialHypotheses": "Compact end in its original physical pair."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationSectionCompactCases.lean",
+          "declaration": "exists_compactTraceEndFinalNativeSection",
+          "line": 204,
+          "sourceSha256": "d96103a11be76a7c39d5fe63d0b9904779204facd7650756c49b2e89600cdda3",
+          "materialHypotheses": "Compact end in its actual fixed final-time frame."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationSectionBaseline.lean",
+          "declaration": "exists_baseline_nativeContinuationSection",
+          "line": 55,
+          "sourceSha256": "7b81339e009db1c03a32736590c98ea3c08f5f3f187e471fa641491dff67b260",
+          "materialHypotheses": "Both baseline cylindrical moving lower tracks with the actual fixed upper brane."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationSectionSelectedCap.lean",
+          "declaration": "selected_nativeContinuationSection_of_originalPacketWeight",
+          "line": 61,
+          "sourceSha256": "bc8af8c317a084636dbc7b2cd87123214743e45c4a49f5051e88a854317fe954",
+          "materialHypotheses": "Both selected moving tracks at the very same original packet weight, with the original retained end jets discharged."
         }
       ]
     },
@@ -40063,14 +40196,16 @@
       ]
     },
     "cross-block-equation--rigid-finiteness": {
-      "nodeSha256": "6e54ee54dff04a687073f8fdbf8de247dbf738005b6d9aaea87ed19a33a60656",
+      "nodeSha256": "d1b97e34894b5905af469ee73f2148955b9147211673cc3a87721ac63edec994",
       "reviewBasis": [
         "integration-overrides/70-rigid-cross-block.json",
         "cylindricalRetyping",
         "evidence/cylindrical-rigid.json",
         "evidence/cylindrical-rigid-referee.md",
         "evidence/cylindrical-rigid-recovery.md",
-        "cylindricalChainEnergyIndex"
+        "cylindricalChainEnergyIndex",
+        "evidence/cylindrical-isolated-index.json",
+        "evidence/cylindrical-isolated-index-referee.md"
       ],
       "sourceChecks": [
         {
@@ -40170,6 +40305,46 @@
           "line": 124,
           "materialHypotheses": "Retained selection windows, a stage, a Hilbert parameter and SelectedStageParameterRegular.",
           "role": "proof"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalZeroSelected.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalZero.selectedLocalRecovery",
+          "line": 61,
+          "sourceSha256": "23d5cce976a48a16e3bf7fa3adc5c89f17e0cd3ded1a81cef9929e4521b9925e",
+          "materialHypotheses": "Original zero-H datum, actual lower/upper Lagrangian embeddings, the same physical-family selection and positive delta. Every nonstationary centre and every certified section are retained.",
+          "reading": "All zeros on one genuine open original neighbourhood recover as native strips with literal map C.S.map b; no supplied energy or native recovery premise."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalZeroSelected.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalZero.selected_index_one_of_isolated",
+          "line": 76,
+          "sourceSha256": "23d5cce976a48a16e3bf7fa3adc5c89f17e0cd3ded1a81cef9929e4521b9925e",
+          "materialHypotheses": "Same zero-H/Lagrangian data and positive delta; original LevelRegular, nonstationary centre and isolated native orbit. No relative energy-index or eta <= r premise.",
+          "reading": "The original selected full Fredholm index is one."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalIsolatedFinitenessAligned.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalIsolated.isolated_set_eq_indexOneQuotient",
+          "line": 74,
+          "sourceSha256": "12c76c07591a86d3fb37dccf22461c78ee1e429d8cd60b24c91abd4954fb89ed",
+          "materialHypotheses": "Original zero-H datum, actual Lagrangian embeddings, original AllStripsRegular at delta and selector eta <= r. No premise that the full chords are distinct.",
+          "reading": "Equality of the complete original isolated and full-index-one quotient carriers, including identical full-chord pairs; equality alone supplies no finiteness for those self-pairs."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalIsolatedFinitenessAligned.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalIsolated.retainedData_outgoing_isolatedStrip_finite",
+          "line": 209,
+          "sourceSha256": "12c76c07591a86d3fb37dccf22461c78ee1e429d8cd60b24c91abd4954fb89ed",
+          "materialHypotheses": "Same literal retained outgoing member, section selection, original AllStripsRegular, eta <= r and distinct complete chords. Every stage. RelativeChainEnergyIndex is derived for this exact selection, not supplied.",
+          "reading": "Finiteness of the entire IsolatedStrip fibre, with same-selection energy-index and geometric recovery derived; no energy-index, local-recovery, compactness or finite-carrier premise."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalIsolatedFinitenessAligned.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalIsolated.retainedData_incoming_isolatedStrip_finite",
+          "line": 250,
+          "sourceSha256": "12c76c07591a86d3fb37dccf22461c78ee1e429d8cd60b24c91abd4954fb89ed",
+          "materialHypotheses": "Same literal retained incoming member, section selection and original regularity/selector witnesses, distinct complete chords, plus exactly edge notin s, including the empty stage. RelativeChainEnergyIndex is derived for this exact selection.",
+          "reading": "Finiteness of the entire original incoming isolated fibre with energy-index and local recovery derived from the original data."
         }
       ]
     },
@@ -43057,39 +43232,32 @@
       ]
     },
     "gluing-smoothness--stage-twisted-equation-continuity": {
-      "nodeSha256": "3b23098020290bce1a10b85fef8136e30b9419eb61cd60339267aa21bf5607ff",
+      "nodeSha256": "42bd202a29818da5480c3a252f7a4e0f9e18ae6343a676e1b43945a892dc0733",
       "reviewBasis": [
-        "gluingCoherenceDecision"
+        "nativeOrdinaryTwistedEquation"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Unconditional/StageGluing/Frames/Retained.lean",
-          "declaration": "RetainedFrames",
-          "line": 53,
-          "materialHypotheses": "One retained framed family of one broken pair; its restored completed equation at every neck past its start.",
-          "role": "statement"
-        },
-        {
-          "path": "JainFirst/Pairwise/TrineHeightGluingParameterLinearizationInverse.lean",
-          "declaration": "continuousOn_parameterRightInverse_ambient",
-          "line": 86,
-          "materialHypotheses": "Local-S template: continuity of the parameter right inverses read through fixed ambient readers.",
-          "role": "statement"
+          "path": "JainFirst/Pairwise/NativeOrdinaryTwistedEquationContinuity.lean",
+          "declaration": "exists_uniformC1_allStagePulledRestoredEquation_on_ray",
+          "line": 281,
+          "sourceSha256": "e93c240428d5f8e90e4e30d2c2bea9ce43be9d9cae438d5a9895774bf23e7687",
+          "materialHypotheses": "The supplied original all-stage twisted-source threshold/gauges, same ordinary-stage member and common StageWeight, and an arbitrary point of the complete original carrier and base neck. No sliced inverse, coherent family or independent choice of chart is assumed."
         }
       ]
     },
     "gluing-uniqueness--stage-phase-slices": {
-      "nodeSha256": "0ce053d982121d0b14a9b60f5098a6a9a9333d46d2204dcf6ecdcf839c47ff47",
+      "nodeSha256": "8afda908cfc1d28d9315664660020999a6b399e0605669b9520b665817e099a9",
       "reviewBasis": [
-        "gluingCoherenceDecision"
+        "nativeOrdinaryPhysicalPhaseSlices"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/NativeSelectedStageNativeSlice.lean",
-          "declaration": "exists_selectedStage_nativeForwardSlice",
-          "line": 57,
-          "materialHypotheses": "One nonstationary selected strip of a stage s ≠ ∅ at the retained weight; its forward phase-zero slice.",
-          "role": "statement"
+          "path": "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesAllStages.lean",
+          "declaration": "nonempty_allStagePhysicalPhaseSlices",
+          "line": 166,
+          "sourceSha256": "36fadc754998fb1dbf1a54fe95e696cb6317ac451097b5ae801957c6208fa9eb",
+          "materialHypotheses": "The original ordinary-stage member and full finite carrier, at the same StageWeight, and its already selected all-stage twisted source threshold and retained gauge. No state-chart reselection, reduced radius or assumption of derivative transversality."
         }
       ]
     },
@@ -43559,49 +43727,46 @@
       ]
     },
     "uniform-right-inverse--trine-phase-slice": {
-      "nodeSha256": "9ef1f5ef42593761d78ad3fabeb1004c234b1c1b84fc6e99475bb5a17f40888f",
+      "nodeSha256": "c2a8eabd0dacccbb134a3020f61cbaaca7e2cb3e8f8d89087dd5c714fff14ca9",
       "reviewBasis": [
-        "gluingCoherenceDecision"
+        "nativeTrinePhysicalSlicedInverse"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/TrineHeightGluingSliceRegularity.lean",
-          "declaration": "TrineHeightGluingInverseFamily.eventually_smoothSliceInverse",
-          "line": 134,
-          "materialHypotheses": "The original inverse family of a matching isolated pair; smooth inverses on the Newton ranges of its chosen inverses at the corrections.",
-          "role": "statement"
+          "path": "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseSelected.lean",
+          "declaration": "exists_trinePhysicalSliceInverse_on_selectedOriginalLocalPacket",
+          "line": 33,
+          "sourceSha256": "294019bd55c9cbe6db00689bd3fb75d7ba802521f528f514ee27de76c12e551d",
+          "materialHypotheses": "One common bound and finite-carrier threshold on the original selected packet family, with exact original source, retained δ < κ, and literal physical slices."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseCoherentAdapter.lean",
+          "declaration": "HasUniformOriginalTrinePhysicalSliceInverse.uniformSliceIsomorphism",
+          "line": 73,
+          "sourceSha256": "ab36025eb5a7da16e0b5b2722bb2c6910a8fc404f984391e47c8b25c192e1155",
+          "materialHypotheses": "Genuine continuous linear isomorphism onto the original L4 target on the literal subtype, including the inverse norm."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseCoherentAdapter.lean",
+          "declaration": "HasUniformOriginalTrinePhysicalSliceInverse.atOriginalPackets",
+          "line": 85,
+          "sourceSha256": "ab36025eb5a7da16e0b5b2722bb2c6910a8fc404f984391e47c8b25c192e1155",
+          "materialHypotheses": "Specialization reads A.corrections at every original indexed packet, not any replacement chart."
         }
       ]
     },
     "strip-gluing--trine-coherent-corrections": {
-      "nodeSha256": "8a55eea4719e4b888b44fc2a5e06f9c111482406a9492f29da7d1cf3e2d342b8",
+      "nodeSha256": "6a132373254a305af6aee3e0aac2dd7a8c0bf60fb7e5621775ecdb7ea614d730",
       "reviewBasis": [
-        "gluingCoherenceDecision",
-        "nativeTrineRegionalZeroSupportingResults"
+        "nativeTrinePhysicalSlicedInverse"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/TrineHeightGluingCorrection.lean",
-          "declaration": "TrineHeightGluingCorrectionData",
-          "line": 69,
-          "materialHypotheses": "The original inverse family, rate, offset constant, radius and neck; a corrected tube with all witnesses of the original completed equation.",
-          "role": "statement"
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeTrineRegionalZeroData.lean",
-          "declaration": "TrineRegionalZeroData",
-          "line": 73,
-          "sourceSha256": "6ba4458332a5d96970d1ceb6b0ba7545915a4bac7ce65e5bc9845bcf6454dd7e",
-          "materialHypotheses": "Same original I fixes the geometry, tube region and coefficients; literal weighted centre offset, exact completed zero and state are supplied. No inverse, inverse bound, weak equation, native strip or energy field is supplied.",
-          "role": "supporting implication; full coherent-family action remains Open"
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeTrineRegionalZeroNewton.lean",
-          "declaration": "TrineHeightGluingInverseFamily.exists_regionalZero_newton_radius",
-          "line": 70,
-          "sourceSha256": "69ef4cef75c934683fdfc43ab4fd626dbf3a5364428d1ea0f68d752a6852d3e9",
-          "materialHypotheses": "Original nonnegative weight; arbitrary M ≥ 0; exact supplied right inverse Q with norm ≤ M; same original offset e and true Newton smallness. Radius is uniform in neck/packet/Q/e for the fixed branch. No old inverse-bound relation or coherent-family existence.",
-          "role": "supporting implication; full coherent-family action remains Open"
+          "path": "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseCoherentAdapter.lean",
+          "declaration": "exists_trineCoherentCorrectionFamily_on_selectedOriginalLocalPacket",
+          "line": 92,
+          "sourceSha256": "ab36025eb5a7da16e0b5b2722bb2c6910a8fc404f984391e47c8b25c192e1155",
+          "materialHypotheses": "Applies the published coherent producer to the very same original packet and physical phase slices using the now-verified uniform inverse."
         }
       ]
     },
@@ -43820,9 +43985,10 @@
       ]
     },
     "collar-coverage--trine-coherent-compact-escape": {
-      "nodeSha256": "f0ff6eb78817bab576b490f56866f7ce80dba5b5d21e574bdd29da9e91ba2dc1",
+      "nodeSha256": "08be2c6a831d0b53f2d0e05616ecc6228257491f54c56443d38afed86eeaa8bd",
       "reviewBasis": [
-        "gluingCoherenceDecision"
+        "gluingCoherenceDecision",
+        "nativeTrineRegionalEscapeSupportingResults"
       ],
       "sourceChecks": [
         {
@@ -43831,6 +43997,38 @@
           "line": 115,
           "materialHypotheses": "The earlier finite family of the original carrier; arbitrary compact subsets of the quotients.",
           "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrineRegionalSeparation.lean",
+          "declaration": "TrineHeightGluingInverseFamily.exists_eventually_regionalZero_physicalMap_two_separations",
+          "line": 88,
+          "sourceSha256": "8aebade35f6ccb8cacb53b87fca998e1e8ddf795166462ff58bed64452ad991d",
+          "materialHypotheses": "Both original nonstationary components, the same regional zeros on the retained tube, and a common norm envelope tending to zero; no bound relative to the old inverse.",
+          "role": "supporting implication; full coherent-family action remains Open"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrineRegionalEscape.lean",
+          "declaration": "TrineHeightGluingInverseFamily.eventually_regionalZero_recovery_outside_compact",
+          "line": 95,
+          "sourceSha256": "8fef1a50e0c7e308f734199dc5fbcc75f64e695ae67913bc4b6f2fd81ff12955",
+          "materialHypotheses": "Any literal native recovery of the same original regional zero and arbitrary compact subsets of the original unbroken translation quotient; the original datum, positive weight, full chords, two component maps and opposing shifts are unchanged.",
+          "role": "supporting implication; full coherent-family action remains Open"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrineRegionalEscapeFinite.lean",
+          "declaration": "TrineRegionalFamilyData.exists_neck_quotient_outside_compacts",
+          "line": 56,
+          "sourceSha256": "f91afa92d69f244d54973252a8444056bdb2f151ca1fd126cb272eec59e00d6f",
+          "materialHypotheses": "The same supplied regional family A, complete finite broken-pair carrier, arbitrary prescribed compact sets, and a supplied nonstationarity threshold; only a later common ray is taken, preserving all quotient representatives.",
+          "role": "supporting implication; full coherent-family action remains Open"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrineRegionalEscapeSelected.lean",
+          "declaration": "originalLocalPacket_regionalFamily_exists_neck_quotient_outside_compacts",
+          "line": 41,
+          "sourceSha256": "b7df0cb99b2d50ed25112da86a11e15e4d22e9409641d505ab8244be344242f9",
+          "materialHypotheses": "The same OriginalLocalPacket for F.data a derives complete-carrier finiteness using the actual four-full-chord equivalence; the same A, original weight and supplied nonstationarity threshold are retained without a new selector or a free finiteness hypothesis.",
+          "role": "supporting implication; full coherent-family action remains Open"
         }
       ]
     },
@@ -45651,7 +45849,127 @@
     "JainFirst/Pairwise/NativeTrineRegionalZeroRecovery.lean": "0bf8a7fb2fb4d30d59863573c6388c46c6bf4fc85ae840d5eaf7b4ffad5ab23c",
     "JainFirst/Pairwise/NativeTrineRegionalZeroSmooth.lean": "e376b20383e849f51be09bf769764e8ea7570ca91982e0985bb838117f251104",
     "blueprint/evidence/native-trine-regional-referee.md": "6611fa19f971744c854b3677ddbcec59a59743ad732c3c0dae3bb6ab759e7b84",
-    "blueprint/evidence/native-trine-regional.json": "0912244754738df45ad5befd9eacbf0726bad4cfe286c642500c9c76f2ef9598"
+    "blueprint/evidence/native-trine-regional.json": "0912244754738df45ad5befd9eacbf0726bad4cfe286c642500c9c76f2ef9598",
+    "JainFirst/Pairwise/NativeOrdinaryTwistedEquationBackground.lean": "4954fd572f271543eb3eb7c84e264cbbe70cdff626e27c93240301caf59afaf6",
+    "JainFirst/Pairwise/NativeOrdinaryTwistedEquationBanach.lean": "4968ceb68eedee1f286bbd62be3474591f76af836efe6dc6a9c4da2daf06301c",
+    "JainFirst/Pairwise/NativeOrdinaryTwistedEquationCoefficients.lean": "2e644225405a32dd9db4dee989ab1a0fcf5b44991d3a717c14df90579eb4183a",
+    "JainFirst/Pairwise/NativeOrdinaryTwistedEquationContinuity.lean": "e93c240428d5f8e90e4e30d2c2bea9ce43be9d9cae438d5a9895774bf23e7687",
+    "JainFirst/Pairwise/NativeOrdinaryTwistedEquationGeometry.lean": "179240dfb0b6ed4cba316ec037dbb040a31942aa83aa8d05e076318771b39d9f",
+    "JainFirst/Pairwise/NativeOrdinaryTwistedEquationLiteral.lean": "5f614811c4805804dc3c4da9e8eae594638dc640582f75ec80d53c29ff20890d",
+    "JainFirst/Pairwise/NativeOrdinaryTwistedEquationOffset.lean": "ef4bef994886f80e5503f12df36312257992d8486749dac354a8ebda7ff541d1",
+    "JainFirst/Pairwise/NativeOrdinaryTwistedEquationReadout.lean": "844884f3c0a84751a4e924aa6b8ac244f0c37e9d21c717f0039530f6ba13be73",
+    "JainFirst/Pairwise/NativeOrdinaryTwistedSpliceSourceConsumerRay.lean": "65924747bf7da5dcfc4078b59ebea784c93b8272a38c6b5b1ae594ddcca6e8eb",
+    "JainFirst/Pairwise/NativeOrdinaryTwistedSpliceSourceConsumers.lean": "fad70563571ac43d5c50b45e67fa862cd591559577f81be20ff3b9069b6abeb1",
+    "JainFirst/Analysis/UniformBanachParameter.lean": "0a53505bd8e0136ef615c27460f6c22c033f18e49268381e28c42b0b28420f2e",
+    "JainFirst/Unconditional/TrineCoherentCorrections/Interfaces.lean": "afe1d32c9acbec2a8fe69bc6f385f347a08ac34602ffaf552a680a9e7b57501f",
+    "JainFirst/Unconditional/TrineCoherentCorrections/Newton.lean": "326861f8d2bb80dbe6d3ce306a32afea82a963bffda0f55b72b0c9817907f378",
+    "JainFirst/Unconditional/TrineCoherentCorrections/PacketOffset.lean": "07aaa220035fa2c48c2adead6061ba2afdb170d5741851280854876a7918eae7",
+    "JainFirst/Unconditional/TrineCoherentCorrections/Existence.lean": "c079994a344c7159ebf2ff8e63f905b24356b7337cdc57fbc9d9d8ce43f51c1a",
+    "JainFirst/Unconditional/TrineCoherentCorrections/Continuity.lean": "623e76b3582eeb4ef17aa7a5fab23f7f4eb60a651c96311a926199bafa46d577",
+    "JainFirst/Unconditional/TrineCoherentCorrections/Main.lean": "14002783be8dec52f7fedd60cdfe7f5fac47cb1432b5ae295f82025374ad2c3d",
+    "JainFirst/Unconditional/TrineCoherentCorrections/Audit.lean": "779c1306955d01daa89501b7c72e050adc6cf767dc6b913cb97cfaef56ede8b9",
+    "JainFirst/Unconditional/TrineCoherentCorrections/Regional.lean": "6d92a77108f6ae14d1eb45a73a04771a95253bb4910fc9a71d38e273fab3b336",
+    "JainFirst/Unconditional/TrineCoherentCorrections/RegionalAudit.lean": "3993b8f8c0ad17920bf150b88008c0f60c4d3a941a046a13810cf1cf5411876c",
+    "JainFirst/Floer/ConfinedMapEnergy.lean": "5dd366164a8e8ac2c2a53f99cf61f843ec95cb2de8034b089b5b63d08c50200f",
+    "JainFirst/Pairwise/NativeCylindricalIsolatedFiniteness.lean": "b2b5045d5c1e2166f6f2ab318287247ebe64ab54e79dac0949328985ed8d4732",
+    "JainFirst/Pairwise/NativeCylindricalIsolatedFinitenessAligned.lean": "12c76c07591a86d3fb37dccf22461c78ee1e429d8cd60b24c91abd4954fb89ed",
+    "JainFirst/Pairwise/NativeCylindricalIsolatedIndex.lean": "d293db879d8f2ade6f6cd818269d03a5e2675d04fc0262d5b7a9ee66a1fafb36",
+    "JainFirst/Pairwise/NativeCylindricalIsolatedIndexAudit.lean": "face9dc66157dfd85b823b464abebd7c8982c6598910a1b332e58fbf67b62067",
+    "JainFirst/Pairwise/NativeCylindricalIsolatedIndexSlice.lean": "260bb15245fb3a194458d8e4aa9abef6859292352e1fcc91900c7bb7966851d6",
+    "JainFirst/Pairwise/NativeCylindricalZeroEnergy.lean": "23b5ebc4fed71958a51d7d652d1638b811e297f617bfd7edc77362071bbad265",
+    "JainFirst/Pairwise/NativeCylindricalZeroEnergyReference.lean": "9fdd4bec656bdb55d657d2c22ed90f273bdec89ffea8b8e49e9fd6b733eb03ff",
+    "JainFirst/Pairwise/NativeCylindricalZeroGeometry.lean": "dd4d3042ef2524d256ff8f5592facb0ae0a387c259aea6a5dcfd2dc887ae0d0d",
+    "JainFirst/Pairwise/NativeCylindricalZeroGeometryCoefficients.lean": "425b0c366f5e5865efecd0d826af1c04b2d4daa4619f974859ccaa57a605557c",
+    "JainFirst/Pairwise/NativeCylindricalZeroRecovery.lean": "a7b3954eec351ddb5bb803854005d486561f12d1faa8ad49c8c91b5c73a74790",
+    "JainFirst/Pairwise/NativeCylindricalZeroRegularity.lean": "b751388e05b42359c81961d7741d11e93b9a0d9853805489a48b7902f9d002bf",
+    "JainFirst/Pairwise/NativeCylindricalZeroSelected.lean": "23d5cce976a48a16e3bf7fa3adc5c89f17e0cd3ded1a81cef9929e4521b9925e",
+    "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlices.lean": "a793072208ecb70464d08988de372aa2c63bc95bc51fdc53b4d655c10ddf8b8d",
+    "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesAllStages.lean": "36fadc754998fb1dbf1a54fe95e696cb6317ac451097b5ae801957c6208fa9eb",
+    "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesAmbient.lean": "9b24050f15b2d96b8b6de17558df931187dd6017350d5f40a9cf598ce4e18e25",
+    "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesCharts.lean": "f15852ef1cbac7551bff1c0277994e90d7e6ad100bb3869a560d3829bd2d26bd",
+    "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesComponentFrames.lean": "f397ba22fd886631fa9115b983e6c3d8e368fd9ee29a2aa770eb5206f3aeaa80",
+    "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesComponentTests.lean": "9a8a91405b19b376aa5c63b2c271c9a59001a8a6f68e4d9bb176500173322d3f",
+    "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesMatrices.lean": "d4f7c2616a02e3df4858b8cf84e6cf075e9eabe00b850ed0ad4db9a499ecab48",
+    "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesPhaseMap.lean": "17f13bf60ee966ca2f8fff2e678c8c3225d3be0e135fd32d05a81a315210b6dc",
+    "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesPhysical.lean": "c606b4ddb8213e50f4749b8891dd95d0d8b1422c1ca3ad1911b9032384a92ac7",
+    "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesRetained.lean": "3a4a735cb8243c4acf5fcd56d46164fdd20628a7bc6ab794b3d0842867ea5c03",
+    "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesTest.lean": "68420278acd84dcc31d47245431f00ca8dae0d9ef0f538a767e9b30e06711c15",
+    "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesTube.lean": "493a9879513d5b11b2a9b960da33e9e7d6ec50a9034650da36fe8803fbd06b2e",
+    "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesUnion.lean": "37071c8f24da1af4b35dbf545a0e55d750ce0fb808ae26f96d8e0aae929ee649",
+    "JainFirst/Pairwise/NativeTrineRegionalSeparation.lean": "8aebade35f6ccb8cacb53b87fca998e1e8ddf795166462ff58bed64452ad991d",
+    "JainFirst/Pairwise/NativeTrineRegionalEscape.lean": "8fef1a50e0c7e308f734199dc5fbcc75f64e695ae67913bc4b6f2fd81ff12955",
+    "JainFirst/Pairwise/NativeTrineRegionalEscapeFinite.lean": "f91afa92d69f244d54973252a8444056bdb2f151ca1fd126cb272eec59e00d6f",
+    "JainFirst/Pairwise/NativeTrineRegionalEscapeSelected.lean": "b7df0cb99b2d50ed25112da86a11e15e4d22e9409641d505ab8244be344242f9",
+    "JainFirst/Pairwise/NativeTrineRegionalEscapeAudit.lean": "43b9e2ef9a144a0b8126fe282d2b230fa19b43b2c1e693abf9d9ef2d6e0e62dc",
+    "JainFirst/Unconditional/CylindricalEndBlocks/Carriers.lean": "dc618e6e1054640b67b46792d37156b6019df7e71d12998f872d3bf41b1f961c",
+    "JainFirst/Unconditional/CylindricalEndBlocks/IndexSplit.lean": "f22c8e2d04bbd9d8674a45f8b466d4dda4637526c7b96a8658228ca34a2a174b",
+    "JainFirst/Unconditional/CylindricalEndBlocks/Characters.lean": "3aa6b3e3dc9690ae08127979000cac28b6d4a2bc9f987af24dfbd09ffbb7894d",
+    "JainFirst/Unconditional/CylindricalEndBlocks/SelfParity.lean": "6cd642a8d20ddd7c037699341cb589b4cdf38b341392f087924d1f8fe882f0ca",
+    "JainFirst/Unconditional/CylindricalEndBlocks/ChartIndex.lean": "4805d4a8d3463eb7edff60abe4df3f84495cf2bb3c983bf242b37337796ef78d",
+    "JainFirst/Unconditional/CylindricalEndBlocks/FullIndex.lean": "f2d9613d0b29db419435bb9f7f695c379324af26f4189c2732b0e1530c9e6117",
+    "JainFirst/Unconditional/CylindricalEndBlocks/Main.lean": "f8a0e614eb061ffaa2bff258f4acef763ebf820a3b3cc689a8b9e658808fbf7c",
+    "JainFirst/Unconditional/CylindricalEndBlocks/IsolatedBridge.lean": "f152d6663c34c0252496b3f8134444585f7783405d0fccab5331217ed8950e17",
+    "JainFirst/Unconditional/CylindricalEndBlocks/Audit.lean": "fb8d6a57d9f193b7bfc89129e23cd25f2a13a79de54aa77c02e5c527451f9242",
+    "JainFirst/Pairwise/NativeCylindricalProfileMass.lean": "d49a1d9da0478685088fe566a6c19d0faf2a18dfdaa234369ee1330d3695c530",
+    "JainFirst/Pairwise/NativeCylindricalProfileMassWeights.lean": "ec573614ef71cde716ddf856c57a1b18f8f767941e40bf7dfd71b838fe209297",
+    "JainFirst/Pairwise/NativeCylindricalProfileMassAudit.lean": "a59bd4aad4392a39a102242a95bc0fbd4fcd14490495dcbaf78cdb8c15ad0c3e",
+    "JainFirst/Pairwise/NativeCylindricalProfileMassUnconditional.lean": "1789922da0932879c50f8c19a871bc6b47839e969666648e93f51a55e542b130",
+    "JainFirst/Pairwise/NativeCylindricalProfileMassSelected.lean": "c4647448f1e35945e043bd3e72c7ee6707b2425fdddca7f0f176862f82a060b9",
+    "JainFirst/Pairwise/NativeCylindricalProfileMassSelectedAudit.lean": "f8158ef3cd622b89333f0f3fca985030a6539ea2f8c4f1b8444298ea6880a681",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionGauge.lean": "32acc636890412127193fcc086ebcb4bc5f7987a5eccce0a61b3143afacafe7d",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionRetainTube.lean": "932c7e9d381b462255ce8d6cfd2168456480db220d79630bd77fc24c798c4c7e",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionTube.lean": "2eb9af44c1445be8bfbe8f78871cbaa7a024d1aff71d771cce519d42689a1a21",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionCore.lean": "d1b5a04b96e70f379bff887fad724c26b9f7367e4e867dc62f69ec5977e2ae20",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionHamiltonian.lean": "5fe703d43237e948dbf92f1c75e8382245fa573d28216509ec2b497cf2731c78",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionCoefficients.lean": "3721632355ad97d85af365833a7f89c29d5fae15cda96126ebced0402632b9f3",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionReadout.lean": "a932d20d9151e43dae7ab31d1693efda00b4a429b0abd75c21278db736f8b0be",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionBackground.lean": "89226ec17d61e4f121b60d5b8e1d4d1e63a5eda543bde7712140ba41922c008d",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionNativeZero.lean": "77b6a06742b6d6ce67382cfcd1aa86722c188c93a4ceb2dc8ef1c05fa4c841d0",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionClockBound.lean": "b4fb2d4827e476c8c1913396de566c0aa7d45ef6052f50a4039d321545b9b416",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionFrameBound.lean": "03d7b3d4143d04db17ce3f825017fa83f029c1980187950a10f9ce215597c563",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionFrameConstruct.lean": "ef6c0afc9333ed547a392291733023d80320ce339cdff3a9c461ed7ebf8f22e3",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionCompact.lean": "725bd4299f21a75cee4b5777eaf213fb777ec973d5e82f5fafd5a56f0521e362",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionCompactCases.lean": "d96103a11be76a7c39d5fe63d0b9904779204facd7650756c49b2e89600cdda3",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionMovingFrame.lean": "d164f7c6d8775db174b4d2a1d988d897612e198218ce607cdd9228d9b6cf02c8",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionMovingFeature.lean": "2b21c0a753855334fb1f1962ebe25fcb537af157e5561fe5e7674d169a84013c",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionTangents.lean": "ef259fb001a2b8771868e8070e96597917507dbab6ba9fb96d14df95fa586ec4",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionTraceWitness.lean": "d239f804377cfe06844dfb6607e44d72634fc33ac01e6dfe3cee741a9364c250",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionMoving.lean": "74b0922b7e4f04b9f55fcf5be5abaaba6eb303e59cde1254f1e7b187dbebda92",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionSelectedTangents.lean": "20e708d3576e100d3aa67752e052149ef3f9758c83730ae09c1c0793f96ba43c",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionSelected.lean": "409c2b0da041ab1c6ee9176e79905bb289162678f559dfef07975e130a94d480",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionBaseline.lean": "7b81339e009db1c03a32736590c98ea3c08f5f3f187e471fa641491dff67b260",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionSelectedEndJetsCore.lean": "7149c8e16777b10e2bca00569d61d2e84558a83d38d2170f0c8c80119cb47e6b",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionSelectedEndJets.lean": "a81f5ca96f13a792ae7ce050235c8e1c7a3e0a65f1517b6d3fb9e4834c536780",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionSelectedCap.lean": "bc8af8c317a084636dbc7b2cd87123214743e45c4a49f5051e88a854317fe954",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionAudit.lean": "86323acff430f1d985fc2b62e0ebbae1abdaf0aea0224048fa8f0f9f0d10b152",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseAudit.lean": "ed0ee638e06688c9ff3176874687b6066e25ebbce331233c35be13de219f4219",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseCoherentAdapter.lean": "ab36025eb5a7da16e0b5b2722bb2c6910a8fc404f984391e47c8b25c192e1155",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseSelected.lean": "294019bd55c9cbe6db00689bd3fb75d7ba802521f528f514ee27de76c12e551d",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseFinite.lean": "ece29b10110e7028008f570c0f2760312b93eb7f7fda69665b7ded1951472b1a",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInversePhysicalAssembly.lean": "5f9b3a0f66e3c4ead4264b82b162870a418e21a36dfb71842beb08e8a57afb93",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInversePhysicalKernel.lean": "42951c77a96fd685f4f233dd90ed287ceb39db7a159943436a3baa71508c265c",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInversePhysicalPatch.lean": "21748b267db7aea3d059229064736dc1be1fd6e943ed83ff40c13996074ee84c",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInversePhysicalCompare.lean": "95d7abcc65f12d2735dc6f9768c2400c390f98cdb05471d7b2cd7da19f7928e9",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseTargetCutoff.lean": "4830eb5da5b6b93cbfd22a1ac023130cb3607afc8f60068546304964737b33fa",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseReverseDefect.lean": "1227282f23aef33bb5eecc544f2f43e2fcc133068e0ff63011e616ad01a8e78d",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseKernelCut.lean": "3248cd018821130126067dd0bed7d422f850c614edbe24259e52522666023292",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseSlopePath.lean": "0b0605534efe1e5ceeab82ef77fba3bd7e3554227d6ea8b3d7562bce107f3a0f",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseFredholmPatch.lean": "f9180fcfde8f2034a740e6f6216977985edb8a525ea4adac8939396adea64bcb",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseSlopeGap.lean": "05f304eb48c797e8824ce7bb70015eea96cc1308816fce8f99921490068eff86",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseSlopeCut.lean": "8cfb50ed83e0a76f0c0f59f34948116787cd26a7cbdb092bbd09c35c74be230a",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseDirectionalIndex.lean": "4f646297f7a36dfd4dba8bb20264f4ed4957f64aaed74bf7fe8f2560d7a60f3e",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseDirectionalOrbit.lean": "5d58fb3c060c08f4ac507f03e64ac670c8885cea218a97792f98a1d66f9591ac",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInversePhysicalColumns.lean": "552f181c74391abfedc417839d8ae2ec81dce22363e5bc14fad396d73bb905e5",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInversePhysicalColumnAlgebra.lean": "f0c09d6b48919c75925ef2cf3acd8c6ddfe6dbd439c488a11d5e628456a9bada",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInversePhysicalColumnResidual.lean": "24c3a8b8faaa7f7bf3ee0baef44abc2465aff98b868ecc9a097aeb745c3a3c60",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseIntegratedResponse.lean": "e4662466e1355b017b6488c2928721b8eee0dfcabcfc43d7a1910f5b7db6a93c",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInversePatchedProbe.lean": "f983310bbd833221bb1dc9696b3309afdd56e8c47553a59fbaf2ba3fd39ac5a7",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseQuantitativeWindow.lean": "d26f22907736a545e8dbf72e7f6586d776534cace43a2958ae6555643d1bf74b",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseSlicedAlgebra.lean": "b513a38b2381742a8dce5b5d9cecb0840aea7965fde4692d1005579ed0eb5300",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseQuantitativeSplit.lean": "93f3a74105eb73514c8e6b8b100c644c8e66da328c798cd521a893721ea4b22f",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInversePhaseBound.lean": "a4cdaec2368b324980ab57a384f548ad11c8510b9c101ec377a7b8f27f57f175",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseMiddleWitness.lean": "206e8c95cf263892c273ffd9b28da72489578dbfafd8603993ee14c69352ffe3",
+    "JainFirst/Pairwise/NativeTrinePhysicalPhaseSliceInverseOriginalSelector.lean": "6df8cf2e6bee7b0a539357ddc5b0437f1b86152a477c3f231e8374a1c982b7d9"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -45720,7 +46038,14 @@
     "evidence/graph-disc-regularity/reviews/graph-disc-integration-review.md": "57f528d976fad7690922e1ea125a8ad4e7b66913c6f3420d0be3d41554619c69",
     "evidence/cylindrical-aligned-members-referee.md": "f87d60356bd99f75c5a5da972345603f6f3c89df156d81d78c70f8e28fdd4bb9",
     "evidence/native-trine-regional-referee.md": "6611fa19f971744c854b3677ddbcec59a59743ad732c3c0dae3bb6ab759e7b84",
-    "evidence/native-trine-regional.json": "0912244754738df45ad5befd9eacbf0726bad4cfe286c642500c9c76f2ef9598"
+    "evidence/native-trine-regional.json": "0912244754738df45ad5befd9eacbf0726bad4cfe286c642500c9c76f2ef9598",
+    "evidence/cylindrical-isolated-index-referee.md": "828560d0f628ff4279cf03f82229248c93f3bc387a9b8609f8db429598c8ace0",
+    "evidence/native-trine-regional-escape.md": "6412cc5c2765b61ed6556b1a82ecb501e90a9b0cf1c3087f50e90fac90b2d009",
+    "evidence/native-trine-regional-escape.json": "363d2b15e7d4aa2fcc85eab2c4aa084f186f43ac7c6d5d3fd0c5341742c32b1b",
+    "evidence/native-trine-regional-escape/accepted-artifact-review.json": "d46ec484ba162110541fbbf2427be03ba31fe9888910755ee8b0e12dba6b7b15",
+    "evidence/native-trine-regional-escape/independent-artifact-acceptance.json": "8b02e51f5cbcf9246917eb21964f23b171a5009dd139fd17941c24cc0ed0690d",
+    "evidence/native-trine-regional-escape/reviews/final-artifact-acceptance.md": "b29333bf78fe84a6cb2d79d32d13d5b529e92160a6629e2c77dc9d369026d4b7",
+    "evidence/native-trine-regional-escape/verify_candidate.py": "bd949fd7d3c2160a64932dc0a3543e0b73dc960fdc9d9aa85a92d0ddb6a895fe"
   },
   "newLocalKernelVerification": false,
   "leanSourcesChangedByAudit": false,
@@ -48136,5 +48461,311 @@
     "compilerEvidence": "blueprint/evidence/native-trine-regional.json",
     "independentAcceptanceSha256": "7fdd2b44b826ba126dcc766a96e019d2563d877e5c2b76753b10357af8c3c0fd",
     "compilerRun": 47652669708
+  },
+  "nativeOrdinaryTwistedEquation": {
+    "actions": [
+      "gluing-smoothness--stage-twisted-equation-continuity"
+    ],
+    "verification": "blueprint/evidence/native-ordinary-twisted-equation.json",
+    "change": "Open to Formalized; no graph or layout changes."
+  },
+  "trineCoherentCorrections": {
+    "date": "2026-12-06",
+    "request": "Owner, 6 Dec 2026: \"Formalize some action (to formalized state) (checking of course that we formalize what is needed for the full formalization of the proof), update blueprint, commit and push.\"",
+    "actions": [
+      "strip-gluing--trine-coherent-corrections"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "strip-gluing--trine-coherent-corrections changes status from Open to Conditional. Its whole statement is compiled under one premise, the conclusion of its one unfinished input uniform-right-inverse--trine-phase-slice read at the original packets, and the action is recorded as Conditional on that input. It is NOT recorded as Formalized: the input is Open. Its title, statement, group and five arrows do not change; its evidence, files, assumptions, reference note and source checks are updated.",
+    "arrowsAdded": 0,
+    "statusCountsBefore": {
+      "proved": 505,
+      "open": 100,
+      "conditional": 3
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/trinecoherent/referee/REPORT.md, tracked copy blueprint/evidence/trine-coherent-corrections-referee.md): Conditional is justified, Formalized is not, no blocking finding; its two required text changes and its optional wordings are applied. Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the nine new modules; the two audit modules enforce the three standard axioms for 70 theorems; the referee's own check (13 enforced axiom guards) compiled on the same machine on the same day.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/trine-coherent-corrections-before.json"
+  },
+  "cylindricalIsolatedIndex": {
+    "date": "2026-12-06",
+    "integratedMain": "90e1dd7debe39099c351af2f51ca5a3165b06950",
+    "proofCommit": "11248a73024068183c228d8436dbe1ff88c0328b",
+    "actions": [
+      "cross-block-equation--rigid-finiteness",
+      "end-blocks"
+    ],
+    "statusChanges": {},
+    "addedActions": [],
+    "retiredActions": [],
+    "arrowsAdded": 0,
+    "arrowsRemoved": 0,
+    "previousRecords": "atomic/history/cylindrical-isolated-index-before-90e1dd7debe3-1361884cae80.json",
+    "previousRecordsSha256": "c79a6a8368ad8f2945ffef0e1bfa2932c40a0fdced47293be178a04800fbf002",
+    "verification": "evidence/cylindrical-isolated-index.json",
+    "verificationSha256": "1361884cae80627e2941743ae5f1a495bd5d8ed7c0142a7a1d45b90f895c92a3",
+    "referee": "evidence/cylindrical-isolated-index-referee.md",
+    "refereeSha256": "828560d0f628ff4279cf03f82229248c93f3bc387a9b8609f8db429598c8ace0",
+    "integration": "evidence/cylindrical-isolated-index-integration.json",
+    "sourceSha256": {
+      "JainFirst/Floer/ConfinedMapEnergy.lean": "5dd366164a8e8ac2c2a53f99cf61f843ec95cb2de8034b089b5b63d08c50200f",
+      "JainFirst/Pairwise/NativeCylindricalIsolatedFiniteness.lean": "b2b5045d5c1e2166f6f2ab318287247ebe64ab54e79dac0949328985ed8d4732",
+      "JainFirst/Pairwise/NativeCylindricalIsolatedFinitenessAligned.lean": "12c76c07591a86d3fb37dccf22461c78ee1e429d8cd60b24c91abd4954fb89ed",
+      "JainFirst/Pairwise/NativeCylindricalIsolatedIndex.lean": "d293db879d8f2ade6f6cd818269d03a5e2675d04fc0262d5b7a9ee66a1fafb36",
+      "JainFirst/Pairwise/NativeCylindricalIsolatedIndexAudit.lean": "face9dc66157dfd85b823b464abebd7c8982c6598910a1b332e58fbf67b62067",
+      "JainFirst/Pairwise/NativeCylindricalIsolatedIndexSlice.lean": "260bb15245fb3a194458d8e4aa9abef6859292352e1fcc91900c7bb7966851d6",
+      "JainFirst/Pairwise/NativeCylindricalZeroEnergy.lean": "23b5ebc4fed71958a51d7d652d1638b811e297f617bfd7edc77362071bbad265",
+      "JainFirst/Pairwise/NativeCylindricalZeroEnergyReference.lean": "9fdd4bec656bdb55d657d2c22ed90f273bdec89ffea8b8e49e9fd6b733eb03ff",
+      "JainFirst/Pairwise/NativeCylindricalZeroGeometry.lean": "dd4d3042ef2524d256ff8f5592facb0ae0a387c259aea6a5dcfd2dc887ae0d0d",
+      "JainFirst/Pairwise/NativeCylindricalZeroGeometryCoefficients.lean": "425b0c366f5e5865efecd0d826af1c04b2d4daa4619f974859ccaa57a605557c",
+      "JainFirst/Pairwise/NativeCylindricalZeroRecovery.lean": "a7b3954eec351ddb5bb803854005d486561f12d1faa8ad49c8c91b5c73a74790",
+      "JainFirst/Pairwise/NativeCylindricalZeroRegularity.lean": "b751388e05b42359c81961d7741d11e93b9a0d9853805489a48b7902f9d002bf",
+      "JainFirst/Pairwise/NativeCylindricalZeroSelected.lean": "23d5cce976a48a16e3bf7fa3adc5c89f17e0cd3ded1a81cef9929e4521b9925e"
+    },
+    "existingTransposeSourceReference": {
+      "path": "JainFirst/Pairwise/NativeCylindricalDiagonalCounts.lean",
+      "sourceSha256": "00f3ec842b85cec16110dc8577edea55625856b1c8616f4d26da9e80b2dfa8e4",
+      "newOwnedCompilationClaim": false
+    },
+    "strictRootInventory": [
+      "JainFirst.Floer.ConfinedMapEnergy",
+      "JainFirst.Pairwise.NativeCylindricalIsolatedFiniteness",
+      "JainFirst.Pairwise.NativeCylindricalIsolatedFinitenessAligned",
+      "JainFirst.Pairwise.NativeCylindricalIsolatedIndex",
+      "JainFirst.Pairwise.NativeCylindricalIsolatedIndexAudit",
+      "JainFirst.Pairwise.NativeCylindricalIsolatedIndexSlice",
+      "JainFirst.Pairwise.NativeCylindricalZeroEnergy",
+      "JainFirst.Pairwise.NativeCylindricalZeroEnergyReference",
+      "JainFirst.Pairwise.NativeCylindricalZeroGeometry",
+      "JainFirst.Pairwise.NativeCylindricalZeroGeometryCoefficients",
+      "JainFirst.Pairwise.NativeCylindricalZeroRecovery",
+      "JainFirst.Pairwise.NativeCylindricalZeroRegularity",
+      "JainFirst.Pairwise.NativeCylindricalZeroSelected"
+    ],
+    "strictReceiptBindings": {
+      "JainFirst.Floer.ConfinedMapEnergy": "071e1cc83f41564f09bd9f4d9c57fc805ad18860f1b9fb63c9ff43d6a77eeb3c",
+      "JainFirst.Pairwise.NativeCylindricalZeroEnergyReference": "9d7bc4f0437f3846b9bd7ebedbb85f9e55114915a7bf1342f8b833fcfe2fc322",
+      "JainFirst.Pairwise.NativeCylindricalZeroGeometry": "60b7958e6f570d7c1f9b80b303bf32f1fa22af2a9b483c34b5b37f25e168e5fd",
+      "JainFirst.Pairwise.NativeCylindricalZeroGeometryCoefficients": "258e27107666c12bf8d8870d95fc88b76b83aed9cd553df43bbe0219870ce094",
+      "JainFirst.Pairwise.NativeCylindricalZeroEnergy": "a30b750f871318a6986a4d94783582aca1c3e73d463ce49cc501a7462e446bcf",
+      "JainFirst.Pairwise.NativeCylindricalZeroRegularity": "02d2168d2cd1f539dde4c220fe0e28ac364147e9bc28b401366dbbf9cf175734",
+      "JainFirst.Pairwise.NativeCylindricalZeroRecovery": "d15b3a59b2972159b0501bf9b13e42fade14d1ba79b421046f24836146d947f2",
+      "JainFirst.Pairwise.NativeCylindricalIsolatedIndexSlice": "e023b2466b85fbdf0f24145c920f36f1f0a206131b1472395b0c21a6fc223e55",
+      "JainFirst.Pairwise.NativeCylindricalIsolatedIndex": "12e7f06e8b0c9e459516afb3cf8b4be6eea91ff0ab2855cdbd5c22e7469c2a6c",
+      "JainFirst.Pairwise.NativeCylindricalIsolatedFiniteness": "2758b917a9646fb7ecd7b326a1d066ac89e0ac84fb6fb430b3610bba58d60642",
+      "JainFirst.Pairwise.NativeCylindricalZeroSelected": "facf56fee8b6665c1ad1d5e9cf17f3def8db6e2bcd6e04983f5f892afe49255d",
+      "JainFirst.Pairwise.NativeCylindricalIsolatedFinitenessAligned": "fc0b840adc227ddf9932e444e3a9ef971e8580d8151e2e5addc584d80aeac25f",
+      "JainFirst.Pairwise.NativeCylindricalIsolatedIndexAudit": "244ba771a9af5aba42a2cba4ece6957ab6363d90d9ef02fe3c72e5d49defc198"
+    },
+    "observedOriginAudit": {
+      "implementationOrigins": 12,
+      "requiredPublicHeads": 51,
+      "requiredTheorems": 46,
+      "requiredDefinitions": 5,
+      "observedDeclarations": 294,
+      "observedPrivateDeclarations": 175,
+      "observedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "inventory": "cylindrical-isolated-index/axiom-inventory.json",
+      "inventorySha256": "eb1dea4ca2ed831916f9baa4ec7c185ff3576f6156687da6d04796ac3bc3fcdd"
+    },
+    "graphBefore": {
+      "activeActions": 608,
+      "dependencyArrows": 1407,
+      "statusCounts": {
+        "conditional": 3,
+        "open": 101,
+        "proved": 504
+      }
+    },
+    "graphAfter": {
+      "activeActions": 608,
+      "dependencyArrows": 1407,
+      "statusCounts": {
+        "conditional": 3,
+        "open": 101,
+        "proved": 504
+      }
+    },
+    "beforeNodeDigests": {
+      "cross-block-equation--rigid-finiteness": "6e54ee54dff04a687073f8fdbf8de247dbf738005b6d9aaea87ed19a33a60656",
+      "end-blocks": "a8f59dc6807a51aea3181d3229565826d27abfb515c3ba05d8af6469abd4cc32"
+    },
+    "afterNodeDigests": {
+      "cross-block-equation--rigid-finiteness": "d1b97e34894b5905af469ee73f2148955b9147211673cc3a87721ac63edec994",
+      "end-blocks": "0e9bbc54e65fa048b9383ebeabca9cab0fa5fc28b8414d92c964174a5d5a451c"
+    },
+    "frozenGeometryBefore": {
+      "blueprint/frozen_layout.json": "8951a1ba3d4b57dc5f6679c940d9cd6f895a8d345f87674cdee04a36a4469897",
+      "blueprint/layout_areas.json": "0745b98d826cbf0d094b0ea5c9770854d487d2bfdcfae96bcf03e033932e7b51",
+      "blueprint/frozen.lock.json": "1d6dfc39b503a15aa10989514c074ab7c1695ce1f33ae1324a0591d7ad04fe33"
+    },
+    "frozenGeometryAfter": {
+      "blueprint/frozen_layout.json": "8951a1ba3d4b57dc5f6679c940d9cd6f895a8d345f87674cdee04a36a4469897",
+      "blueprint/layout_areas.json": "0745b98d826cbf0d094b0ea5c9770854d487d2bfdcfae96bcf03e033932e7b51",
+      "blueprint/frozen.lock.json": "1d6dfc39b503a15aa10989514c074ab7c1695ce1f33ae1324a0591d7ad04fe33"
+    },
+    "statementsAssumptionsStatusesNeedsConditionalOnAndSelectedWitnessesUnchanged": true,
+    "allOtherCurrentMainNodeAndContractRecordsPreserved": true,
+    "globalSummaryCountsUnchanged": true,
+    "scope": "Same-certified-section all-zero recovery and complete isolated/index-one carrier identification; distinct-full-chord isolated finiteness with the original arbitrary-member regularity/selector hypotheses. Both final retained heads derive energy-index for the exact original selection from the upstream universal retained-member theorem; intermediate recovery-based APIs retain their explicit energy-index input. No full-chord self-pair finiteness, downstream comparison analysis or identification with independently selected ordinary-stage complexes, full matrix or index-two boundary assertion. The separate comparison-family construction, chain energy-index identity and same-selected-member rigid finiteness are already Formalized upstream.",
+    "reviewedAlignedEnergyIndexSourceSha256": "12c76c07591a86d3fb37dccf22461c78ee1e429d8cd60b24c91abd4954fb89ed",
+    "upstreamRegularityContributionsPreserved": [
+      "cylindrical-test-curves--stationary-regularity",
+      "cylindrical-test-curves--cross-regularity",
+      "cylindrical-test-curves--end-family-weight-cap",
+      "cylindrical-test-curves--diagonal-regularity",
+      "cylindrical-test-curves--all-strip-regularity"
+    ],
+    "upstreamComparisonFamilyConstructionPreserved": "cylindrical-test-curves--selected-comparison-endpoints",
+    "upstreamEnergyIndexContributionPreserved": "cross-block-bubbles--relative-chain-energy-index",
+    "upstreamSelectedRigidFinitenessStatusPreserved": "proved",
+    "preservedUpstreamContextSha256": {
+      "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex": "9e1d137e40788577cf94349de9b970f2993d8bb96be147d10f05afaa45709453",
+      "paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf": "28f261d9140a6423e9d7c4e8dc761cad17a16a0e8ba769239fe9fa10a16f52e6",
+      "blueprint/math-references.json": "0972e1aad16541cdb2be9c7b64e95a138c7d0099725ebd3178a5bfceede60951",
+      "blueprint/atomic/history/cylindrical-chain-energy-index-before.json": "b490bd7a208624930ca557be1772d5269026880cd7be3c1244f9657f7e198c17",
+      "blueprint/atomic/history/selected-cylindrical-comparisons-before.json": "45cbba057b659351a488948a877ff59768692268706747f2c37c6558245e1a21",
+      "blueprint/evidence/cylindrical-chain-energy-index-referee.md": "0f69d925225d43104cb6e10066478f3a6942b9b11eb4a7fa3d7f6c330bf9831a",
+      "blueprint/evidence/native-base-stage-shared-relative-index.json": "b490438703766c10b90f25e42e25a917264bb7235d39b4b7406687a7ac48efc9",
+      "blueprint/evidence/selected-cylindrical-comparisons.json": "e53300f5b11baddda29b2d321706d887ef5e9c433509e2ea94d006a57180010a",
+      "blueprint/evidence/selected-cylindrical-comparisons.md": "234d3b7eec13419cec9a2c84fad0889c314df31a0515b7a0164e5d358acaba9c",
+      "blueprint/evidence/selected-cylindrical-comparisons.referee.md": "90065747167456dc1f502279a327eed7f208d2cbad0e16146081dad4fccf12c1",
+      "blueprint/evidence/selected-cylindrical-comparisons/Audit.compiler.log.gz": "9d1b8d2ac57734d517bdba78ca5d6ca4c58039d3c70508795d495862c89118e4",
+      "blueprint/evidence/selected-cylindrical-comparisons/Audit.receipt.json.gz": "23821c2084e42c30059d6620785735f96d1c2981bae3e86a846d059c17195a5b",
+      "blueprint/evidence/selected-cylindrical-comparisons/Boundary.compiler.log.gz": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "blueprint/evidence/selected-cylindrical-comparisons/Boundary.receipt.json.gz": "a7988e061f884f188b7772dd77af990f822a94399d3fafed066a8bfe135cd970",
+      "blueprint/evidence/selected-cylindrical-comparisons/Construction.compiler.log.gz": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "blueprint/evidence/selected-cylindrical-comparisons/Construction.receipt.json.gz": "df173abbcd2423143213ccd05925c4d01983a7d580f138de8969fb7d5f0b8f3f",
+      "blueprint/evidence/selected-cylindrical-comparisons/Geometry.compiler.log.gz": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "blueprint/evidence/selected-cylindrical-comparisons/Geometry.receipt.json.gz": "30026d915947652a1765c43890f2c24bac552eb2a6cbf08351bc6f408f6a63f1",
+      "blueprint/evidence/selected-cylindrical-comparisons/Interfaces.compiler.log.gz": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "blueprint/evidence/selected-cylindrical-comparisons/Interfaces.receipt.json.gz": "d20a8c82180662e61cd94ed1d5d291e75e90d86a0e53c7041442f4ee7913b637",
+      "blueprint/evidence/selected-cylindrical-comparisons/Retained.compiler.log.gz": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "blueprint/evidence/selected-cylindrical-comparisons/Retained.receipt.json.gz": "864d83decc4c20ad7b3dbdd854aed06c1a8a48d530a9456c396584e1a2a1f361",
+      "blueprint/evidence/selected-cylindrical-comparisons/axiom-inventory.json.gz": "92751ba10969b4da698c1b992cebe5f5112bc1cb0375588efe40fb313828753b",
+      "blueprint/evidence/selected-cylindrical-comparisons/blueprint-preservation.json": "b13262d27d4745d6ca72cddb97f0e4bdacefed03afabed199516677553670a3c",
+      "blueprint/evidence/selected-cylindrical-comparisons/blueprint-transition.json": "dcbc914870048c20473c507e3735558c8e86bbf81c1c59741d60f3c83a4858b7",
+      "blueprint/evidence/selected-cylindrical-comparisons/collector.py.gz": "5c286a5640a8fe22a4328b942fcfa3bd825e080b42a5a0e36fb63d4c8b26e5c5",
+      "blueprint/evidence/selected-cylindrical-comparisons/direct-root-inputs-snapshot.json": "9fe188d20ec98c743122d987a1c7ae321164a478857b8c01ad00eefb5f3b204f",
+      "blueprint/evidence/selected-cylindrical-comparisons/final-reconciliation.log.gz": "56b85202eb3f14e0e71daefab3e1b85e3b8c81168b4a71efa24b6f8476e5b975",
+      "blueprint/evidence/selected-cylindrical-comparisons/manuscript-build.py": "b0d22c768c08074afddf8665c85559a205f45395eb487857eb31b69e91adf034",
+      "blueprint/evidence/selected-cylindrical-comparisons/manuscript-font-dependencies.json.gz": "a57617b1b7a6a75b4115a949f1326c08e7368fcbb7cf2913ef1bab56f58e529f",
+      "blueprint/evidence/selected-cylindrical-comparisons/manuscript-labels.json": "2256d47206bf919aac319f0da5c79d24f36d531662e1d17b515db5383948697f",
+      "blueprint/evidence/selected-cylindrical-comparisons/manuscript-pdflatex-log.txt": "4a3765dc1234a08402d2dab3c852603571e23347ebfad2057612f785bbb0da21",
+      "blueprint/evidence/selected-cylindrical-comparisons/manuscript-reference-audit.json": "945f7364d3a89af65187cfe73c3b41e135a1b5eae80982fd4bbf2cf77a1d8529",
+      "blueprint/evidence/selected-cylindrical-comparisons/manuscript-validation.json": "7247dc8f43089d862e98e205802866b1121933a71f93ca7a906a2c3a4917fcc9",
+      "blueprint/evidence/selected-cylindrical-comparisons/producer-provenance-snapshot.json.gz": "a2b8ceb2956a97d34838fe8a6a196a1ead05531e7ec0f6357561f56af52ae16f",
+      "blueprint/evidence/selected-cylindrical-comparisons/producer-receipts-snapshot.jsonl.gz": "5938fe38a307804db47a67b05aa32d71846efda69b46ffcadf290de2c6bdb123",
+      "blueprint/evidence/selected-cylindrical-comparisons/review-acceptance.json": "c7349d074d6fd94f74fa3d490305749c3a279fc3f429f80d7c43e2c3a7158138",
+      "blueprint/evidence/selected-cylindrical-comparisons/review-producer-receipts-final.jsonl.gz": "0aea1253044e3d9ab487c63d936f5fd9ff5589eec71cc98547aa6ba1a18fcd85",
+      "blueprint/evidence/selected-cylindrical-comparisons/review-provenance-final.json.gz": "f9e91f796b883e92e7c7d872d0bf2899b8cecf156db47322a00f960e803e3e86",
+      "blueprint/evidence/selected-cylindrical-comparisons/review-provenance.py": "ffde2241a546c620d3fa0c5c77171a57647c5fb8a77c5b33320602a19233bbd9",
+      "blueprint/evidence/selected-cylindrical-comparisons/runtime.json.gz": "a534c35a7504e219fbd0cc5d9b76fc34afe0389a6937d87a98eeebdea8475eb1",
+      "blueprint/evidence/selected-cylindrical-comparisons/validator.py.gz": "863923fa350102847ba7d2038f8bc4e13c26fee160efe0f914055435e43fe58e"
+    },
+    "rendererBoundary": "This metadata integration script does not run blueprint/build.py or certify renderer regeneration; root performs the ordinary rebuild separately.",
+    "ownPendingRefereeReplacement": {
+      "path": "blueprint/evidence/cylindrical-isolated-index-referee.md",
+      "pinnedDraftCommit": "c79ad9269dc5d5778aa4d46356610a11cb35c988",
+      "beforeSha256": "827bd60fb9c76a5fef92adc17290c524c09231a0eef723efc5ba53f902b8fbd0",
+      "afterSha256": "828560d0f628ff4279cf03f82229248c93f3bc387a9b8609f8db429598c8ace0",
+      "entireHistoricalTextPreservedIn": "atomic/history/cylindrical-isolated-index-before-90e1dd7debe3-1361884cae80.json"
+    }
+  },
+  "nativeOrdinaryPhysicalPhaseSlices": {
+    "actions": [
+      "gluing-uniqueness--stage-phase-slices"
+    ],
+    "verification": "blueprint/evidence/native-ordinary-physical-phase-slices.json",
+    "change": "Open to Formalized; no graph or layout changes."
+  },
+  "nativeTrineRegionalEscapeSupportingResults": {
+    "date": "2026-12-06",
+    "actions": [
+      "collar-coverage--trine-coherent-compact-escape"
+    ],
+    "proofSourceCommit": "606d2ee896863f8fd3dd06431d2fc5ab3e766b1f",
+    "change": "Accepted supplied-family compact-escape support only. The full coherent-family action remains Open; no mathematical contract, prerequisite, status or frozen layout changes.",
+    "verification": "blueprint/evidence/native-trine-regional-escape.md",
+    "compilerEvidence": "blueprint/evidence/native-trine-regional-escape.json",
+    "compilerRun": 47674423862,
+    "independentAcceptanceSha256": "8b02e51f5cbcf9246917eb21964f23b171a5009dd139fd17941c24cc0ed0690d",
+    "artifactReviewSha256": "d46ec484ba162110541fbbf2427be03ba31fe9888910755ee8b0e12dba6b7b15",
+    "providerArchiveSha256": "79dd67680b567164b3fdabcd89d6a8b957c9bdb2f892f3aada8e3ecc4a633755",
+    "verificationBoundary": "Five original compact-escape roots freshly strict with recursive current-source bindings, exact provider archive and separate independent final review. Coherent C construction and its literal attachment remain separate."
+  },
+  "cylindricalEndBlocks": {
+    "date": "2026-12-06",
+    "request": "Formalize the diagonal-block identification action `end-blocks` on the exact selected regular cylindrical tuple, update blueprint evidence, rebuild blueprint/index.html, commit and push.",
+    "actions": [
+      "end-blocks"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "Promote `end-blocks` from Open to Formalized via 9 purely additive modules under `JainFirst/Unconditional/CylindricalEndBlocks/`, unconditionally identifying every diagonal block of the single selected regular cylindrical weighted complex `retainedData hQ T pStar s (bStar s)` with its isolated-end Floer complex on `Q.data pStar (endIndex edge s k)` (`k = 0` outgoing `(insert edge s, true)` at every stage `s`; `k = 1, 2` incoming torus `(s, false)` and antidiagonal `(insert edge s, false)` at every proper stage `edge ∉ s`, including `s = ∅`) on BOTH literal native `IsolatedStrip` / `StageCounts.differential` AND `indexOneQuotient`, for ALL ordered chord pairs including self-loops `i = o` and incoming cross-block pairs `torus → anti`. Statements, assumptions, input arrows, existing Lean modules, and frozen layout positions are unchanged.",
+    "arrowsAdded": 0,
+    "statusCountsBefore": {
+      "proved": 506,
+      "open": 98,
+      "conditional": 4
+    },
+    "reviewBasis": [
+      "Strict local leanq.py builds (-j 1 -M8192 -DwarningAsError=true, 0 missing dependency artifacts, 0 module(s) to build)",
+      "Enforced #guard_msgs #print axioms audit of 149 declarations (125/125 public theorems + 24 public defs; 29 remaining auxiliary public defs transitively covered), all strictly within [propext, Classical.choice, Quot.sound]",
+      "100% .ilean export check (224/224 non-private declarations exported across 8 implementation modules; 0 silent omissions)",
+      "Independent adversarial mathematical & full-contract referee report (PASS WITH MINOR NOTES, recording N1–N8)"
+    ],
+    "verification": "9 additive Lean modules compiled strictly via leanq.py on leanprover/lean4:v4.36.0 (-j 1 -M8192 -DwarningAsError=true, total 891.2 s), plus sequential strict leanq.py builds of CobordismFixedBoundaryRetainedProductSections and the 12 newly merged 25cdf60d isolated-carrier modules. `build_missing.py --list JainFirst.Unconditional.CylindricalEndBlocks.Audit` reports `0 module(s) to build`. 149 enforced `#guard_msgs (whitespace := lax) in #print axioms` guards cover 125/125 public theorems and 24 public defs (143 `[propext, Classical.choice, Quot.sound]`, 6 `[propext, Quot.sound]`); all 29 remaining auxiliary public defs are transitively covered; 0 banned tokens (`sorry`, `admit`, custom `axiom`, `native_decide`, `unsafe`, `implemented_by`, `extern`, `partial`, `haveI`, `letI`); 46/46 unique module-prefixed `local instance`s; joint import with `NativeCylindricalIsolatedFinitenessAligned`, `NativeCylindricalSelectedAllStripRegularity`, `NativeCylindricalBrokenCharacters`, `NativeCylindricalRigidAligned`, `EdgeReplacement`, and `GraphEndpoint`.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/cyl-end-blocks-before.json",
+    "laneReceipts": {
+      "end-blocks": {
+        "path": "blueprint/evidence/cylindrical-end-blocks.json",
+        "sha256": "b4d71ec6c9d2a0e325fb953a3f57034ebcdf6f7d73e0702ff3c8f3c17aafd695"
+      }
+    },
+    "refereeCopy": {
+      "path": "blueprint/evidence/cylindrical-end-blocks-referee.md",
+      "sha256": "28a5dba14f20d163c690e2704ec607655728d77b69fd3502cd000423c91ad71a"
+    }
+  },
+  "retainedCylindricalProfileMass": {
+    "date": "2026-12-06",
+    "evidence": "evidence/retained-cylindrical-profile-mass.json",
+    "actions": [
+      "cross-block-bubbles--profile-bubble-mass",
+      "cross-block-bubbles--residual-chain-index",
+      "cross-block-bubbles"
+    ],
+    "actionStatus": "proved",
+    "supportingAction": "cross-block-equation--broken-end-weights",
+    "supportingActionStatusUnchanged": true,
+    "statementsAndAssumptionsUnchanged": true,
+    "addedDependency": [
+      "cylindrical-test-curves--member-chords-finite",
+      "cross-block-bubbles--profile-bubble-mass"
+    ],
+    "existingPositionsAndRoutesUnchanged": true
+  },
+  "nativeContinuationSections": {
+    "actions": [
+      "continuation-analysis--sections"
+    ],
+    "verification": "blueprint/evidence/native-continuation-sections.json",
+    "change": "Open to Formalized; no graph or layout changes."
+  },
+  "nativeTrinePhysicalSlicedInverse": {
+    "actions": [
+      "uniform-right-inverse--trine-phase-slice",
+      "strip-gluing--trine-coherent-corrections"
+    ],
+    "verification": "blueprint/evidence/native-trine-physical-sliced-inverse.json",
+    "change": "Original physical sliced inverse Open to Formalized; exact original coherent correction premise discharged, Conditional to Formalized. No graph or layout changes."
   }
 }
