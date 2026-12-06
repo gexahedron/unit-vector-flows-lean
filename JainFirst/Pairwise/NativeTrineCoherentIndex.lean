@@ -50,6 +50,8 @@ variable {ε : ℝ} {hε : 0 < ε} {hπ : ε < Real.pi} {rate δ : ℝ}
   {Csl : ∀ b, TrinePhysicalTwoPhaseSlices (A.branches b).inverse (A.source_data b) hδ}
   (C : TrineCoherentCorrectionFamily A hδ Csl)
 
+include hPacket hCap
+
 /-- At any neck where the same recovery has its original component class
 sum, its actual full native section has index two at the retained weight.
 The energy identity supplies nonstationarity internally. -/
