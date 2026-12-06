@@ -56,7 +56,7 @@ theorem exists_nonstationaryNeck_of_originalLocalPacket
     (hrate : 0 < rate) (hδ : 0 < δ) :
     ∃ N : ℝ, ∃ hN : C.neck ≤ N, ∀ b ℓ (hℓ : N ≤ ℓ),
       ((C.toRegionalFamily hrate).recoveredStrip hδ b ℓ (hN.trans hℓ)).Nonstationary := by
-  letI : Finite (TrineHeightBrokenConfigurations (F.data a)) :=
+  let : Finite (TrineHeightBrokenConfigurations (F.data a)) :=
     finite_brokenConfigurations_of_originalLocalPacket ε hε hπ F a hPacket
   exact (C.toRegionalFamily hrate).exists_nonstationaryNeck hδ
 
