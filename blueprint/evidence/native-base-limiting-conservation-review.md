@@ -32,17 +32,36 @@ replays completed. It supplies diagnostic and inherited-progress provenance,
 with **zero owned strict-root credit**. Its original diagnostic-only and donor
 contracts remain historical and are not upgraded into final proof acceptance.
 
-The replacement execution venue is the separately reviewed hosted attempt
+The second hosted attempt,
 [run 47626776705](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47626776705),
-using workflow commit `01e4e9fd5f08aa170db4424e6555bc35afc1d424` and immutable proof
-source commit `1cabafaff1e8a0c9833e419511dd08a774218a27`. It uses the same reviewed
-implementation fingerprint and pinned Lean 4.36.0 distribution. The repair raises
-the inherited `TorusAlgebraBaseChange` memory cap to 10,000 MiB with isolated
-scheduling and preserves incremental cache generations within the same exact
-source/compiler epoch. It does not change any Lean proof or weaken a compiler,
-source-replay or axiom gate.
+used workflow commit `01e4e9fd5f08aa170db4424e6555bc35afc1d424`. The inherited
+`TorusAlgebraBaseChange` module passed with the repaired isolated 10,000 MiB cap.
+The run then failed in the inherited
+`JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives` module with an
+interpreter `lean::memory_exception`. The completed job log reports 8,962
+initially reused modules and 316 successful fresh inherited project compilations,
+reaching 9,278 of 11,608 modules: 8,292 external modules and 986 project modules.
+It contains no successful owned strict-root or affected source-replay invocation.
+These are historical scheduler/log observations, not final proof acceptance;
+the run's raw replay-status file and compiler receipts were not downloaded for
+this refresh. The same-epoch incremental cache was saved, and all three artifacts
+were uploaded. The proof-evidence artifact was explicitly invalid because the
+full driver gate was incomplete. This attempt therefore supplies **zero owned
+strict-root and zero required affected-replay credit**, with no owned theorem
+failure reported.
 
-**Completion and acceptance of that replacement attempt remain pending at this
+The current execution venue is the separately reviewed third hosted attempt,
+[run 47628437713](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47628437713),
+using workflow commit `62dac78a75c869e796d968d148e361b376e3b507`, workflow tree
+`35848d54cfb68d3119541d06fc6fc51c55fd3dbb`, and immutable proof source commit
+`1cabafaff1e8a0c9833e419511dd08a774218a27`. It uses the same reviewed implementation
+fingerprint and pinned Lean 4.36.0 distribution. Both inherited modules named
+above now use isolated 10,000 MiB compiler caps; the builder and offline verifier
+require the same exact commands. Incremental cache generations remain confined
+to the same source/compiler epoch. This repair changes no Lean proof and weakens
+no strict compiler, source-replay, axiom or evidence-acceptance gate.
+
+**Completion and acceptance of the third attempt remain pending at this
 refresh.** Its required scope is eleven fresh strict roots and fourteen fresh
 recursive source replays, whose union contains twenty-one distinct modules.
 Every attempt clears those outputs and receipts before compilation. The new
@@ -64,7 +83,7 @@ identities; and comparing the complete source/configuration DAG with the final
 proof checkout. The two claimed actions remain Open in this refresh, and the
 conditional recommendation below remains subject to those gates.
 
-Upstream main `e66e6124eb23df3d5abc396c71b841340928ff83`, compared with `3b57380`,
+The preceding upstream checkpoint `e66e6124eb23df3d5abc396c71b841340928ff83`, compared with `3b57380`,
 adds `NativeBaseStageQuotientFredholm.lean` from `4f4c1dc` and changes coordination
 prose. It changes no existing Lean proof, configuration or graph contract.
 The new module constructs a certified Fredholm completed physical section for
@@ -74,6 +93,39 @@ section. It does not discharge that onto premise or identify that section with
 this review's indexed base chart. The corresponding onto transfer and native
 quotient/index attachment therefore remain separate open work; no credit for
 them is inferred from this conservation review.
+
+### Compatibility with the merged cylindrical rigid-finiteness contribution
+
+The subsequent upstream review covers main
+`5b22be650b712f289e7d4d5f4cc0df45227412f2`, including PR #15, and its clean merge
+into proof HEAD `c828908e6c8e7cbfc2a6c656d47bf2eaa2bb3766`. Relative to the
+preceding checkpoint, that contribution adds eleven production
+`NativeCylindricalRigid*` modules. Its only edit to an existing production Lean
+module is in `JainFirst/Unconditional/CrossBlock/Mass/BubbleCostSphere.lean`:
+the import of `Unconditional.Extraction.BubbleEnergy.SelectedBubbles` is replaced
+by `Native.BlockC2SphereDegree`, without changing a proof body. That edited module
+is outside the entire recorded 11,608-module conservation closure. All 3,316
+project source hashes and all three root configuration hashes in that recorded
+DAG still match the merged proof checkout. This check compares source/configuration
+bytes; it does not recover the lost local compiler outputs or grant a new strict
+pass.
+
+The complete records and reviewed hashes of `energy-equality`,
+`class-stabilization` and `mixed-regularity--selected-weight` are unchanged. The
+upstream graph retains 607 nodes and 1,392 prerequisite arrows. Its one changed
+action, `cross-block-equation--rigid-finiteness`, is now Conditional on the original
+same-selection relative energy-index identity and all-strip regularity. The
+current totals are therefore 487 Formalized, 115 Open and 5 Conditional. Preserve
+that contributor's conditional proof credit, hypotheses and recovery-evidence
+limits; this review does not broaden them.
+
+The manuscript, frozen graph geometry, template, blueprint builder and root
+configuration are unchanged by this upstream delta. The existing conservation
+metadata integrator passes its new-upstream baseline check, and all fifteen
+documentation replacement anchors remain uniquely available. Its counts are
+derived from the integration baseline; no integration-helper change is required.
+The conservation status changes remain subject to the pending hosted and final
+acceptance gates above.
 
 ## Historical local verification observations (before the workspace reset)
 

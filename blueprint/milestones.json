@@ -14367,7 +14367,7 @@
       "id": "cross-block-equation--rigid-finiteness",
       "title": "Make the actual rigid cross-block quotient finite",
       "statement": "For each ordered pair of distinct original cross-block chords of the same selected zero-H cylindrical datum A, the entire full-index-one native strip carrier modulo longitudinal translation is finite.",
-      "status": "open",
+      "status": "conditional",
       "needs": [
         "cylindrical-test-curves--all-strip-fredholm",
         "cylindrical-test-curves--all-strip-regularity",
@@ -14381,14 +14381,35 @@
         "JainFirst/Unconditional/CrossBlock/Interface.lean",
         "JainFirst/Unconditional/CrossBlock/TotalIndex.lean",
         "JainFirst/Unconditional/CrossBlock/Compactness/MassClosed.lean",
-        "JainFirst/NativeInterface/V2/Boundary.lean"
+        "JainFirst/NativeInterface/V2/Boundary.lean",
+        "JainFirst/Pairwise/NativeCylindricalRigidConcentration.lean",
+        "JainFirst/Pairwise/NativeCylindricalRigidProfiles.lean",
+        "JainFirst/Pairwise/NativeCylindricalRigidProfilesLiteral.lean",
+        "JainFirst/Pairwise/NativeCylindricalRigidNecks.lean",
+        "JainFirst/Pairwise/NativeCylindricalRigidConvergence.lean",
+        "JainFirst/Pairwise/NativeCylindricalRigidIsolation.lean",
+        "JainFirst/Pairwise/NativeCylindricalRigidFiniteness.lean",
+        "JainFirst/Pairwise/NativeCylindricalRigidFinitenessLiteral.lean",
+        "JainFirst/Pairwise/NativeCylindricalRigidAligned.lean",
+        "JainFirst/Pairwise/NativeCylindricalRigidIsolationAudit.lean",
+        "JainFirst/Pairwise/NativeCylindricalRigidAudit.lean"
       ],
       "assumptions": "Keep the same full original A, lower/upper analytic branes, physical-family selection, full ordered chord paths and one original positive δ from the common admissible window. Count the whole full-index-one quotient, across all realized classes, with no energy cutoff or fresh selector. Use RelativeChainEnergyIndex to derive equal physical energy for same-ended index-one strips (or an empty fibre), the actual common compact window, and the same operators for regularity/isolation. This action must prove the index-one compactness/no-bubble application and the actual quotient isolation needed for finiteness. The exact index-two concentration theorem and index-two ProfileBubbleMass do not discharge that index-one application. Generator-carrier finiteness alone is not strip-quotient finiteness.",
-      "evidence": "Open same-A rigid-finiteness construction. TotalIndex.energy_eq_of_levelIndex_eq:132 gives equality of original energy for any same-ended equal-index pair, including index one. Interface.levelIndex:97 and AllStripsRegular:144 fix the physical selection/weight. MassClosed.exists_retained_chain_two_pi_literal_of_window:154 explicitly assumes source index two at181–184, so it is only supporting geometry, not an index-one theorem. Boundary.finite_rigid_of_finiteRealizedClasses:535 illustrates whole-carrier finiteness requirements and does not construct this cylindrical quotient. Update, 5 Dec (consult 023): the finite chord carrier of the selected datum A*_s is cylindrical-test-curves--member-chords-finite (not the seed cylindrical-test-curves--whole-cylindrical-chords-finite).",
+      "evidence": "The NativeCylindricalRigid chain constructs the index-one no-concentration argument, one complete original same-ended profile, convergence on the entire compactified strip, actual quotient isolation, and finiteness of the entire full-index-one translation quotient across all realized classes. indexOneQuotient_finite_of_window and indexOneQuotient_finite_literal_of_window are applied by retainedData_outgoing_indexOneQuotient_finite at every stage and retainedData_incoming_indexOneQuotient_finite under exactly edge notin s, including the empty stage. The same datum, full chords, embeddings, physical selection and original positive weight are retained; all geometric/window/factor-cost inputs are supplied by the literal retained-member construction. The only unfinished incoming analytic actions are the same-selection relative energy-index identity and all-strip regularity. Strict acceptance of all eleven roots and four auxiliary roots is preserved in exact historical receipts/logs. The recovery certificate separates those compiler results from fresh source/config/pin and integration checks; the lost full transitive artifact manifest is not claimed recovered. See evidence/cylindrical-rigid.json, cylindrical-rigid.md, cylindrical-rigid-referee.md and cylindrical-rigid-recovery.md. No finite-realized-class premise, energy cutoff, all-isolated-orbit finiteness or unconditional geometric count is introduced.",
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1",
-      "legacyId": "cross-block-equation"
+      "legacyId": "cross-block-equation",
+      "conditionalOn": [
+        {
+          "node": "cross-block-bubbles--relative-chain-energy-index",
+          "hypothesis": "RelativeChainEnergyIndex for the same selected physical family, full original datum and endpoints, using its full native Fredholm indices and physical energies."
+        },
+        {
+          "node": "cylindrical-test-curves--all-strip-regularity",
+          "hypothesis": "AllStripsRegular for that same selected member and certified section family at the original positive weight delta; the original selector supplies eta <= r."
+        }
+      ]
     }
   ]
 }

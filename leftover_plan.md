@@ -1,6 +1,6 @@
 # Remaining work on the manuscript proof
 
-The [current blueprint](blueprint/index.html) has **586 actions and 1,312 arrows: 487 Formalized, 116 Open and 4 Conditional**. These counts describe the selected proof route, not a percentage of mathematical completion. The full Jain theorem remains Open.
+The [current blueprint](blueprint/index.html) has **607 actions and 1,392 arrows: 487 Formalized, 115 Open and 5 Conditional**. These counts describe the selected proof route, not a percentage of mathematical completion. The full Jain theorem remains Open.
 
 The [first-disc and cylindrical-factor contribution](blueprint/evidence/native-paper-frontier.md) closes five proper-stage actions: actual minimal-disc extraction, the full punctured compactified body, marked attachment, rectangular neck control, and conservation of the original integral class. The same source coefficient follows by evaluating the existing character. It also proves complete energy and class conservation for every supplied original proper-stage index-one/index-two ordered selection, constructs both actual cylindrical factor area–Maslov calibrations and even area periods, and advances the original-weight base inverse. Its [verification](blueprint/evidence/native-paper-frontier.json) covers 56 fresh strict sources, seven exhaustive audits, 596 originating declarations and 165 required exported heads.
 
@@ -48,7 +48,9 @@ The four literal factor interfaces are now proved in [NativeCylindricalFactorCon
 
 Attach the existing chain-index and relative-area deductions to the same actual selected member, branes, tangent sections, full native operators and weight. Construct the retained matched native profile chain and its original-energy `+2π` budget with those same choices. Use exactly that chain in the nonpositive- and positive-index arguments. The completed factor inputs do not alone prove either full cross-block action.
 
-Finish rigid cross-block finiteness, the index-two boundary classification, broken-end weights and the weighted off-diagonal identity. Then identify the diagonal end complexes and the actual triangular complex with the original selected endpoint data.
+The [original cylindrical rigid-finiteness deduction](blueprint/evidence/cylindrical-rigid.md) is now checked. It derives the index-one no-bubble application, the unique original same-ended profile, whole compactified-map convergence, quotient isolation and finiteness of the entire full-index-one carrier, including its actual retained outgoing and edge-not-yet-replaced incoming applications. This action is Conditional only on the same-selection relative energy–index identity and all-strip regularity. Instantiate those two inputs at the original final weight; do not redo the finiteness construction or use the index-two mass interface at index one.
+
+Finish the index-two boundary classification, broken-end weights and the weighted off-diagonal identity. Then identify the diagonal end complexes and the actual triangular complex with the original selected endpoint data. Their older topologically isolated-strip adapters also need the cylindrical isolated-to-index-one converse. The [referee handoff](blueprint/evidence/cylindrical-rigid-referee.md) identifies a local same-section native-zero recovery and forward-slice route; its cylindrical readout and finite-energy attachments remain unproved.
 
 ## 6. Complete continuation and the final common-choice assembly
 

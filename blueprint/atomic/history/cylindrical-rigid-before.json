@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-06",
+  "node": {
+    "id": "cross-block-equation--rigid-finiteness",
+    "title": "Make the actual rigid cross-block quotient finite",
+    "statement": "For each ordered pair of distinct original cross-block chords of the same selected zero-H cylindrical datum A, the entire full-index-one native strip carrier modulo longitudinal translation is finite.",
+    "status": "open",
+    "needs": [
+      "cylindrical-test-curves--all-strip-fredholm",
+      "cylindrical-test-curves--all-strip-regularity",
+      "cylindrical-window",
+      "cross-block-bubbles--relative-chain-energy-index",
+      "degree-energy-bound--compact-stage-class-area",
+      "trace-maslov--image-even-integers",
+      "cylindrical-test-curves--member-chords-finite"
+    ],
+    "files": [
+      "JainFirst/Unconditional/CrossBlock/Interface.lean",
+      "JainFirst/Unconditional/CrossBlock/TotalIndex.lean",
+      "JainFirst/Unconditional/CrossBlock/Compactness/MassClosed.lean",
+      "JainFirst/NativeInterface/V2/Boundary.lean"
+    ],
+    "assumptions": "Keep the same full original A, lower/upper analytic branes, physical-family selection, full ordered chord paths and one original positive δ from the common admissible window. Count the whole full-index-one quotient, across all realized classes, with no energy cutoff or fresh selector. Use RelativeChainEnergyIndex to derive equal physical energy for same-ended index-one strips (or an empty fibre), the actual common compact window, and the same operators for regularity/isolation. This action must prove the index-one compactness/no-bubble application and the actual quotient isolation needed for finiteness. The exact index-two concentration theorem and index-two ProfileBubbleMass do not discharge that index-one application. Generator-carrier finiteness alone is not strip-quotient finiteness.",
+    "evidence": "Open same-A rigid-finiteness construction. TotalIndex.energy_eq_of_levelIndex_eq:132 gives equality of original energy for any same-ended equal-index pair, including index one. Interface.levelIndex:97 and AllStripsRegular:144 fix the physical selection/weight. MassClosed.exists_retained_chain_two_pi_literal_of_window:154 explicitly assumes source index two at181–184, so it is only supporting geometry, not an index-one theorem. Boundary.finite_rigid_of_finiteRealizedClasses:535 illustrates whole-carrier finiteness requirements and does not construct this cylindrical quotient. Update, 5 Dec (consult 023): the finite chord carrier of the selected datum A*_s is cylindrical-test-curves--member-chords-finite (not the seed cylindrical-test-curves--whole-cylindrical-chords-finite).",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "legacyId": "cross-block-equation"
+  },
+  "statusCounts": {
+    "proved": 487,
+    "open": 116,
+    "conditional": 4
+  },
+  "milestonesSha256": "53d5a90321d3aec4088ddef26900a2604514bc55d2d1fd158200fbef407b1d66",
+  "reviewedContracts": {
+    "reviewedMain": "4e8264cca65434eb5a4bcfe2cc8c58fe1772544c",
+    "action": "cross-block-equation--rigid-finiteness",
+    "contracts": {
+      "cross-block-equation--rigid-finiteness": {
+        "id": "cross-block-equation--rigid-finiteness",
+        "statement": "For each ordered pair of distinct original cross-block chords of the same selected zero-H cylindrical datum A, the entire full-index-one native strip carrier modulo longitudinal translation is finite.",
+        "assumptions": "Keep the same full original A, lower/upper analytic branes, physical-family selection, full ordered chord paths and one original positive δ from the common admissible window. Count the whole full-index-one quotient, across all realized classes, with no energy cutoff or fresh selector. Use RelativeChainEnergyIndex to derive equal physical energy for same-ended index-one strips (or an empty fibre), the actual common compact window, and the same operators for regularity/isolation. This action must prove the index-one compactness/no-bubble application and the actual quotient isolation needed for finiteness. The exact index-two concentration theorem and index-two ProfileBubbleMass do not discharge that index-one application. Generator-carrier finiteness alone is not strip-quotient finiteness.",
+        "needs": [
+          "cylindrical-test-curves--all-strip-fredholm",
+          "cylindrical-test-curves--all-strip-regularity",
+          "cylindrical-window",
+          "cross-block-bubbles--relative-chain-energy-index",
+          "degree-energy-bound--compact-stage-class-area",
+          "trace-maslov--image-even-integers",
+          "cylindrical-test-curves--member-chords-finite"
+        ]
+      },
+      "cylindrical-test-curves--all-strip-fredholm": {
+        "id": "cylindrical-test-curves--all-strip-fredholm",
+        "statement": "For the retained height a, the retained end family Q and the retained admissible families F(p, s) of cylindrical-test-curves--aligned-reference-cylinder: for every stage s and each required profile — the outgoing profile at every stage, the incoming profile at the proper stages (edge ∉ s) — there is one analytic window (r, η), 0 < η ≤ r, chosen after the families and before the parameters (p, b) and the strip, such that for every p and every b every strip of F(p, s)(b) in the complete chord carrier of that profile has its native frame, tube and zero-weight reference section with Fredholm derivative and, at every weight 0 ≤ δ < η, a native weighted section with the same symbol, a Fredholm derivative of the reference index and, for nonstationary strips, the physical translation slice.",
+        "assumptions": "Joint statement over (p, b) (consult 023): the arbitrary-parameter uniform engine exists_cobordismFixedBoundary_family_uniform_actualWeightedFredholm is applied to the family (p, b) ↦ F(p, s)(b) with baseline A(0, s), the one closed frozen set K(s) of cylindrical-test-curves--member-frozen-neighbourhoods, which avoids the chord points by cylindrical-test-curves--member-chord-protection, the finite chord carriers of the baseline A(0, s) (cylindrical-test-curves--whole-cylindrical-chords-finite; every member has the same chord paths, chordEquivOfHamiltonian) and the label transversality (cylindrical-test-curves--label-transversality); no end spectral gap enters the windows; the theorem for the seed families over A(0, s) does not give uniformity in p. The families are fixed for all p and s before any weight; the window depends only on the families, s and the profile. This action selects no weight and states no cap: the combined positive cap below these windows for all stages, profiles and (p, b) is cylindrical-test-curves--end-family-weight-cap, not inferred from caps chosen separately for each p. The strips are the ordinary strips of the members: fixed lower boundary on the test-curve graph times P′, fixed upper boundary V, zero Hamiltonian (cylindrical-window--hamiltonian), full carriers including cross-incoming and end-fibre strips; they are the strips of cylindrical-test-curves--all-strip-regularity, the cross-block actions and the autonomous cylindrical end pieces of continuation-analysis--endpoint-compactness. Not part of this action: the moving-boundary comparison strips of continuation-data item (3) (continuation-analysis--fredholm) and the homotopy strips of continuation-analysis--parameter-data (continuation-analysis--parameter-fredholm); joining the selected member A*_s = F(p*, s)(b*_s) is cylindrical-test-curves--selected-comparison-endpoints. Same retained height a, collar U, end family Q, constructed data A(p, s) and admissible families F(p, s) of cylindrical-test-curves--aligned-reference-cylinder for all parameters (p, b); nothing is re-selected, and no height selector is invoked again. Selection order (consults 021–023): height a; collar U; end family Q(p) and families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s; every downstream action uses A*_s = F(p*, s)(b*_s).",
+        "needs": [
+          "cylindrical-test-curves--actual-brane-attachment",
+          "cylindrical-test-curves--admissible-perturbations",
+          "cylindrical-test-curves--whole-cylindrical-chords-finite",
+          "cylindrical-test-curves--aligned-reference-cylinder",
+          "cylindrical-test-curves--member-frozen-neighbourhoods",
+          "cylindrical-test-curves--member-chord-protection",
+          "cylindrical-window--hamiltonian",
+          "cylindrical-test-curves--label-transversality"
+        ]
+      },
+      "cylindrical-test-curves--all-strip-regularity": {
+        "id": "cylindrical-test-curves--all-strip-regularity",
+        "statement": "At the retained witnesses (height a, selected end paths Q(p*), families F(p*, s), retained weight δ and member selections), select for every stage s one parameter b*_s such that every strip of the member A*_s = F(p*, s)(b*_s) — for the outgoing profile, and for the incoming profile at the proper stages (edge ∉ s) — is regular in the sense of the cross-block actions: surjective certified weighted linearization of the member selection.",
+        "assumptions": "Finite graph and incidence data, 0 < R < 1/8, the fixed edge, the reference structure and the upper boundary structures, the buffered test window, the one retained common height a with its endpoint nondegeneracy and finite chord carriers, and the actual end branes. Selection order (consult 021): height a; end family Q(p) and cylindrical families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s for each stage. Every downstream action uses the same Q(p*), families, weight and A*_s = F(p*, s)(b*_s). The strips of a member fall into three classes: cross (the two chords lie over different planar points), stationary, and nonstationary equal-end (diagonal); each class is regular for residually many b, and a residual subset of the complete parameter space is dense, so b*_s exists in every ball. Different stages have independent parameter spaces. b* = 0 is not available from genericity. This action is the selection and assembly only; the analytic content is in the three class actions.",
+        "needs": [
+          "cylindrical-test-curves--cross-regularity",
+          "cylindrical-test-curves--stationary-regularity",
+          "cylindrical-test-curves--diagonal-regularity"
+        ]
+      },
+      "cylindrical-window": {
+        "id": "cylindrical-window",
+        "statement": "For every parameter p of the retained end family, every stage s and every Hilbert parameter b, every strip of the member F(p, s)(b) over both test graphs and every intermediate moving graph, and every moving-test-curve continuation formed within one family F(p, s), lies in the one common rectangle commonWindow WB, where WB = bufferedWindow W, of radii WB.C + 2 and WB.H.",
+        "assumptions": "The rectangle is chosen from the test window before any end parameter, family parameter, strip or interpolation parameter. Same retained height a, collar U, end family Q, constructed data A(p, s) and admissible families F(p, s) of cylindrical-test-curves--aligned-reference-cylinder for all parameters (p, b); nothing is re-selected, and no height selector is invoked again. Selection order (consults 021–023): height a; collar U; end family Q(p) and families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s; every downstream action uses A*_s = F(p*, s)(b*_s). Independently selected comparison data and regular continuation moduli are separate actions. Window convention: W is the initial trace window and WB = bufferedWindow W is the retained family window. The common rectangle is commonWindow WB (equivalently horizontal radius W.C + 3 and vertical radius W.H + 1). The earlier raw-W bound is corrected to agree with the existing buffered family and its boundary profiles.",
+        "needs": [
+          "uniform-strip-window",
+          "moving-strip-window",
+          "cylindrical-window--end-bounds",
+          "cylindrical-window--boundary-tails",
+          "cylindrical-window--complex-structure",
+          "cylindrical-window--hamiltonian"
+        ]
+      },
+      "cross-block-bubbles--relative-chain-energy-index": {
+        "id": "cross-block-bubbles--relative-chain-energy-index",
+        "statement": "The original source energy minus the total matched-chain energy equals π times their full native index difference.",
+        "assumptions": "Fix the SAME selected zero-H cylindrical datum A, its literal full lower/upper analytic embeddings and complete finite transverse chord carrier, with one original positive δ in the carrier-wide interval. For each actual source/profile v retain its own physical section Cᵥ, HasFDerivAt Cᵥ.sectionMap Cᵥ.linearization 0 and actual Fredholm index m(v); these same operators are used throughout. Quantify over every nonempty finite matched chain, stationary levels allowed, with both full original exterior chord equalities and exact intermediate chord matching. Derive the closed source-minus-chain class, telescoping determinant/chord corrections and full-product area/Maslov normalization. Do not assume source/chain class conservation, an index budget, an arbitrary grading, regularity/onto-ness, or a compact/trine/continuation index substitution.",
+        "needs": [
+          "cylindrical-test-curves--all-strip-fredholm",
+          "native-labelled-square",
+          "trace-maslov",
+          "degree-energy-bound--vertex-maslov-degree",
+          "degree-energy-bound--stage-maslov-degree",
+          "degree-energy-bound--compact-stage-class-area",
+          "cylindrical-test-curves--member-chords-finite"
+        ]
+      },
+      "degree-energy-bound--compact-stage-class-area": {
+        "id": "degree-energy-bound--compact-stage-class-area",
+        "statement": "Every closed class in a nonempty finite labelled family of actual compact graph stages has area 2π times its existing native total degree.",
+        "assumptions": "Literal actual compact stage supports, original product form and complete zero boundary; no holomorphic representative or normalization premise.",
+        "needs": [
+          "integral-stage-degrees",
+          "labelled-evaluation",
+          "native-class-area"
+        ]
+      },
+      "trace-maslov--image-even-integers": {
+        "id": "trace-maslov--image-even-integers",
+        "statement": "The image of the geometric complete-trace Maslov character is exactly the even integers.",
+        "assumptions": null,
+        "needs": [
+          "trace-maslov--hemisphere-index",
+          "actual-trace-relative-h2",
+          "actual-trace-incoming-area--standard-pair-isomorphism"
+        ]
+      },
+      "cylindrical-test-curves--member-chords-finite": {
+        "id": "cylindrical-test-curves--member-chords-finite",
+        "statement": "At the retained height a, for every parameter p of the retained end family, every stage s and every Hilbert parameter b, the complete outgoing chord carrier of the member F(p, s)(b) between the lower label of the outgoing profile and the upper label of s is finite, and at every proper stage (edge ∉ s) so is its complete incoming carrier.",
+        "assumptions": "Same retained height a, collar U, end family Q, constructed data A(p, s) and admissible families F(p, s) of cylindrical-test-curves--aligned-reference-cylinder for all parameters (p, b); nothing is re-selected, and no height selector is invoked again. Selection order (consults 021–023): height a; collar U; end family Q(p) and families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s; every downstream action uses A*_s = F(p*, s)(b*_s). The labels are those of cylindrical-test-curves--actual-brane-attachment (built from the height flow and the trace, the same for every member); the zero Hamiltonian of the members is cylindrical-window--hamiltonian. No finiteness of strips is asserted.",
+        "needs": [
+          "cylindrical-test-curves--whole-cylindrical-chords-finite",
+          "cylindrical-test-curves--aligned-reference-cylinder",
+          "cylindrical-window--hamiltonian",
+          "cylindrical-test-curves--actual-brane-attachment"
+        ]
+      }
+    },
+    "sha256": {
+      "cross-block-equation--rigid-finiteness": "100ed27ee3b5e86f998edf4e649b36bbdaa6a2e9f79b141a4d2219b44044a304",
+      "cylindrical-test-curves--all-strip-fredholm": "ae2c33660a8bdfdaf1e77c3c1fb174bf2e7d26a659eeb03436a72095cc7fcc61",
+      "cylindrical-test-curves--all-strip-regularity": "eb927fb77530b2614e97e566a5c845b0d032b522b839368e09f8bdc97ea86188",
+      "cylindrical-window": "d665768ea7495615db53d550bf7ed38f666a76df1e3c6ab22061e5421cfb0cb0",
+      "cross-block-bubbles--relative-chain-energy-index": "da0a824351044ccb09d7465c59fe73d3ffdb4707961278447186890ae68200bc",
+      "degree-energy-bound--compact-stage-class-area": "ffff508b40ba23dae8127f1cfcb2125c60fcc044445fcf330ab8137bcc1241f9",
+      "trace-maslov--image-even-integers": "7cdc392e5e8e166023ae80aba64cdf842570ae4c59710c56af4f0412001196cc",
+      "cylindrical-test-curves--member-chords-finite": "4d3f451a43f8936b4f18df2e51eb080c9632ec74da528a7324c382732dec9448"
+    },
+    "upstreamStatuses": {
+      "cylindrical-test-curves--all-strip-fredholm": "proved",
+      "cylindrical-test-curves--all-strip-regularity": "open",
+      "cylindrical-window": "proved",
+      "cross-block-bubbles--relative-chain-energy-index": "open",
+      "degree-energy-bound--compact-stage-class-area": "proved",
+      "trace-maslov--image-even-integers": "proved",
+      "cylindrical-test-curves--member-chords-finite": "proved"
+    },
+    "serialization": "UTF-8 JSON; sorted keys; compact separators; ensure_ascii=False"
+  },
+  "geometrySha256": {
+    "frozen.json": "ba560af8e6782047748344388da10c398d5f7b8a82b5239ee95155c4eda995fc",
+    "frozen_layout.json": "fd7829719de6076985dbdbcd14b36383e8e46d6a68d4426a31a9476c62aeeeec",
+    "frozen.lock.json": "59df4e8864ad1bc3152e73efe1ecdbfd00678166da680289c44a828080d705ac",
+    "layout_areas.json": "777d7f927dfc0361393ddcc0b5cb3ef2b3c6821b21054a0550c5ceac6fb51b71",
+    "template.html": "5e4d630d35a42ec982a07b3d14617a7b4cd11e3e8f127070c2bf4872fc60ae51"
+  }
+}
