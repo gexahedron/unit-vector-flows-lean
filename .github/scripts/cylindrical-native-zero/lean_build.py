@@ -42,21 +42,23 @@ _SOURCE_REPLAY_AFFECTED = set()
 
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 COMPILER_SHA=sha(LEAN)
-# Observed expensive inherited compilations run without a second private worker.
+# Observed expensive compilations run without a second private worker.
 # Each receipt records the memory cap used by its exact compiler command.
 ISOLATED_MODULES={'JainFirst.DiscRotatingFredholm',
                   'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripTrace',
-                  'JainFirst.Pairwise.MixedStageCobordismRelativeActualPhase'}
+                  'JainFirst.Pairwise.MixedStageCobordismRelativeActualPhase',
+                  'JainFirst.Pairwise.NativeCylindricalIsolatedIndexSlice'}
 
 def module_memory_mib(module):
     if module in {'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripTrace',
-                  'JainFirst.Pairwise.MixedStageCobordismRelativeActualPhase'}:return 10000
+                  'JainFirst.Pairwise.MixedStageCobordismRelativeActualPhase',
+                  'JainFirst.Pairwise.NativeCylindricalIsolatedIndexSlice'}:return 10000
     return 6144 if module=='JainFirst.DiscRotatingFredholm' else 4096
 
 def package_options(module,node):
