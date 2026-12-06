@@ -46,9 +46,9 @@ local notation "Features" => RoundGraphSpatialFeature E
 local notation "Point" => (ℝ × ℝ)
 local notation "Square" => (ChordInterval × ChordInterval)
 local notation "ι" => sphereProductInclusion D
-local notation "m" => MixedStageCompatibleCoreMap.ofStrip G u
-local notation "feat" => mixedStageCompatibleCoreSpatialFeatures G axes m T
-local notation "χ" => mixedStageCompatibleCoreSpatialFeatureMap G axes m T
+local notation "coreMap" => MixedStageCompatibleCoreMap.ofStrip G u
+local notation "feat" => mixedStageCompatibleCoreSpatialFeatures G axes coreMap T
+local notation "χ" => mixedStageCompatibleCoreSpatialFeatureMap G axes coreMap T
 local notation "phys" => stripMap u.map
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
@@ -72,7 +72,7 @@ theorem exists_ordinarySpatialAveragedKernel
             y - ι (stripMap u.map z))) := by
   let m := MixedStageCompatibleCoreMap.ofStrip G u
   let feature := mixedStageCompatibleCoreSpatialFeatures G axes m T
-  let χ := mixedStageCompatibleCoreSpatialFeatureMap G axes m T
+  let featureMap := mixedStageCompatibleCoreSpatialFeatureMap G axes m T
   let K₀ := range feature ×ˢ closedBall (0 : Ambient) (ρ / 2)
   let : ProperSpace Ambient := FiniteDimensional.proper ℝ Ambient
   let : ProperSpace (Features × Ambient) := FiniteDimensional.proper ℝ (Features × Ambient)
@@ -83,7 +83,7 @@ theorem exists_ordinarySpatialAveragedKernel
   obtain ⟨Q',hQ',_,_,_,hEq⟩ :=
     hQ.exists_contDiff_eventuallyEq_on_isCompact hK₀ (hU.prod isOpen_ball) hKU
   let c : Point → Ambient := ι ∘ stripMap u.map
-  let R (p : Point × Ambient) := (χ p.1,p.2 - c p.1)
+  let R (p : Point × Ambient) := (featureMap p.1,p.2 - c p.1)
   let K (p : Point × Ambient) := β p.1 • ℓ (Q' (R p))
   have hc : ContDiffOn ℝ ∞ c Floer.closedStrip :=
     ((sphereProductInclusion_contMDiff D).comp_contMDiffOn u.smooth).contDiffOn
@@ -130,7 +130,7 @@ theorem exists_ordinarySpatialFixedTestKernel
     (hQ₀ : ∀ p : Square, Q (feat p, 0) = 0)
     (hRecover : ∀ (p : Square) (y : P), ‖ι y - ι (u.map p)‖ < ρ →
       let x := Q (feat p, ι y - ι (u.map p))
-      x ∈ ball (0 : Fibre) S.radius ∧ mixedStageCompatibleCoreSpatialCompactTube G φ axes m T (p, x) = y) :
+      x ∈ ball (0 : Fibre) S.radius ∧ mixedStageCompatibleCoreSpatialCompactTube G φ axes coreMap T (p, x) = y) :
     ∃ K : Point × Amb → ℝ,
       ContDiff ℝ ∞ K ∧
       (∀ z y, z ∉ tsupport β → K (z, y) = 0) ∧

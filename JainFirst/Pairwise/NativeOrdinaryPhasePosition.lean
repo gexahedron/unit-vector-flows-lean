@@ -222,12 +222,12 @@ theorem exists_original_test_unique_small_shift
   obtain ⟨H,V,hV,hmV,hAgree,hF₀,hD₀,hFC,hDC⟩ :=
     exists_original_test_kernel G φ axes u T hδ K chart e hr hSource hGraph hNorm
   let F (a : ℝ) (m : C(Point,P)) := stripShiftIntegral H (1,0) (ι ∘ m) a
-  let m₀ := shiftedPhysicalMap 0 u.map
+  let centreMap := shiftedPhysicalMap 0 u.map
   obtain ⟨ε₀,hε₀,U₀,hU₀,hmU₀,root,_,_,hRoot⟩ :=
     exists_continuous_unique_small_shift F hFC hDC hF₀ (by rw [hD₀.deriv]; norm_num)
   have hOpen : IsOpen ((fun p : ℝ × C(Point,P) ↦ physicalShift p.1 p.2) ⁻¹' V) :=
     hV.preimage continuous_physicalShift
-  have hmOpen : ((0 : ℝ),m₀) ∈
+  have hmOpen : ((0 : ℝ),centreMap) ∈
       (fun p : ℝ × C(Point,P) ↦ physicalShift p.1 p.2) ⁻¹' V := by simpa using hmV
   obtain ⟨R,hR,W,hW,hRW⟩ := mem_nhds_prod_iff.1 (hOpen.mem_nhds hmOpen)
   obtain ⟨ρ,hρ,hρR⟩ := Metric.mem_nhds_iff.1 hR
