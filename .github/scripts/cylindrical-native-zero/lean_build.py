@@ -42,6 +42,23 @@ _SOURCE_REPLAY_AFFECTED = set()
 
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 COMPILER_SHA=sha(LEAN)
+# This exact owned set is forced fresh by run_validation.py on every job.
+# Its common budget is precautionary: not every owned root failed at 4096 MiB.
+# Binding the literal set to the source spec preserves inherited cache recipes.
+OWNED_ROOT_RESOURCE_MODULES=frozenset({
+    'JainFirst.Floer.ConfinedMapEnergy',
+    'JainFirst.Pairwise.NativeCylindricalIsolatedFiniteness',
+    'JainFirst.Pairwise.NativeCylindricalIsolatedFinitenessAligned',
+    'JainFirst.Pairwise.NativeCylindricalIsolatedIndex',
+    'JainFirst.Pairwise.NativeCylindricalIsolatedIndexAudit',
+    'JainFirst.Pairwise.NativeCylindricalIsolatedIndexSlice',
+    'JainFirst.Pairwise.NativeCylindricalZeroEnergy',
+    'JainFirst.Pairwise.NativeCylindricalZeroEnergyReference',
+    'JainFirst.Pairwise.NativeCylindricalZeroGeometry',
+    'JainFirst.Pairwise.NativeCylindricalZeroGeometryCoefficients',
+    'JainFirst.Pairwise.NativeCylindricalZeroRecovery',
+    'JainFirst.Pairwise.NativeCylindricalZeroRegularity',
+    'JainFirst.Pairwise.NativeCylindricalZeroSelected'})
 # Observed expensive compilations run without a second private worker.
 # Each receipt records the memory cap used by its exact compiler command.
 ISOLATED_MODULES={'JainFirst.DiscRotatingFredholm',
@@ -51,16 +68,19 @@ ISOLATED_MODULES={'JainFirst.DiscRotatingFredholm',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripTrace',
                   'JainFirst.Pairwise.MixedStageCobordismRelativeActualPhase',
                   'JainFirst.Pairwise.NativeCylindricalIsolatedIndexSlice',
-                  'JainFirst.Pairwise.CobordismFixedBoundaryWeightedKernel'}
+                  'JainFirst.Pairwise.CobordismFixedBoundaryWeightedKernel',
+                  'JainFirst.Pairwise.MixedStageCobordismRelativeDeterminantCore'} | OWNED_ROOT_RESOURCE_MODULES
 
 def module_memory_mib(module):
+    if module in OWNED_ROOT_RESOURCE_MODULES:return 10000
     if module in {'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripTrace',
                   'JainFirst.Pairwise.MixedStageCobordismRelativeActualPhase',
                   'JainFirst.Pairwise.NativeCylindricalIsolatedIndexSlice',
-                  'JainFirst.Pairwise.CobordismFixedBoundaryWeightedKernel'}:return 10000
+                  'JainFirst.Pairwise.CobordismFixedBoundaryWeightedKernel',
+                  'JainFirst.Pairwise.MixedStageCobordismRelativeDeterminantCore'}:return 10000
     return 6144 if module=='JainFirst.DiscRotatingFredholm' else 4096
 
 def package_options(module,node):

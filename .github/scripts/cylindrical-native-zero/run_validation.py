@@ -13,7 +13,10 @@ def main():
         require(old==expected or our_cache,'Restored cache is not a recognized source/compiler epoch')
     sys.path.insert(0,str(BUILD))
     import lean_build as B
-    targets=SPEC['targets'];nodes=B.closure(targets)
+    targets=SPEC['targets']
+    require(len(targets)==13 and set(targets)==B.OWNED_ROOT_RESOURCE_MODULES,
+      'The precautionary isolated resource profile must bind exactly the unchanged thirteen owned roots')
+    nodes=B.closure(targets)
     B.configure_source_replay(nodes)
     owned_before={p:sha(REPO/p) for p in SPEC['files']}
     # Every owned source is compiled freshly in this job. Preserve inherited
