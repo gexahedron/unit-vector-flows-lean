@@ -70,6 +70,7 @@ private theorem memLp_and_eLpNorm_le_on_sourceCore
 
 variable [NormedSpace ℝ V] [Fact (1 ≤ p)]
 
+omit [NormedSpace ℝ V] [Fact (1 ≤ p)] in
 private theorem norm_toLp_le_on_sourceCore
     (hΩ : closure sourceCore ⊆ (Ω : Set ℂ))
     {f : ℂ → V} (hf : ContinuousOn f Ω)

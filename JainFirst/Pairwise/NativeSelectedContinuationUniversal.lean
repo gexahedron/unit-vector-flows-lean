@@ -97,7 +97,7 @@ theorem surjective_nativeContinuation_derivative
   let e (z : ℂ) : Point × E := (ρ z, 0)
   have he : ContDiff ℝ ∞ e := ρ.contDiff.prodMk contDiff_const
   have heD : MapsTo e (Ω : Set ℂ) S.continuationInteriorRegion :=
-    fun z hz ↦ ⟨hz, mem_ball_self S.radius_pos⟩
+    fun _ hz ↦ ⟨hz, mem_ball_self S.radius_pos⟩
   obtain ⟨hPrincipal, hZeroth⟩ := S.contDiffOn_continuationCoefficients i (F.data a₀) hω
   have hJcr : ContDiffOn ℝ ∞ Jcr Ω := hPrincipal.comp he.contDiffOn heD
   have hFactor : ContDiffOn ℝ ∞ (fiberHadamardFactor Z) S.continuationInteriorRegion :=
@@ -131,7 +131,7 @@ theorem surjective_nativeContinuation_derivative
     apply surjective_continuationWeightedUniversal_of_hamiltonianDirections
       (p := 4) (q := ENNReal.ofReal (4 / 3)) Lc Bc hLc hConnected
       (hJcr.of_le (by simp)) (hScr.of_le (by simp)) hJsq
-      (continuousOn_nativeContinuationWeight δ) (fun z _ ↦ Real.exp_ne_zero _)
+      (continuousOn_nativeContinuationWeight δ) (fun _ _ ↦ Real.exp_ne_zero _)
       (by norm_num) (by norm_num) hq ENNReal.ofReal_ne_top
       (nativeContinuationState_interiorTest S (F.data a₀) L hL)
       hω u (fun z ↦ S.frame 0 (ρ z)) hframe hW hWne hWΩ

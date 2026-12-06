@@ -50,6 +50,7 @@ variable (S : SpatialStripTube I (M := M) δ planes)
 /-- The interior region is the original tube radius, without shrinking it. -/
 def continuationInteriorRegion : Set (Point × E) := openStrip ×ˢ ball 0 S.radius
 
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem isOpen_continuationInteriorRegion : IsOpen S.continuationInteriorRegion :=
   (isOpen_Ioo.preimage continuous_snd).prod isOpen_ball
 
@@ -70,38 +71,47 @@ def continuationAmbientHorizontal (p : Point × E) : Point →L[ℝ] A :=
 def continuationAmbientReadback (p : Point × E) : A →L[ℝ] E :=
   cobordismFixedBoundary_smoothLeftInverse (S.continuationAmbientVertical i p)
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ A] [IsManifold I ∞ M] in
 theorem contDiffOn_continuationAmbientTube :
     ContDiffOn ℝ ∞ (S.continuationAmbientTube i) S.continuationInteriorRegion :=
   (i.contMDiff.comp_contMDiffOn S.tube_smooth).contDiffOn.mono
     (prod_mono (fun _ hz ↦ Ioo_subset_Icc_self hz) subset_rfl)
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ A] [IsManifold I ∞ M] in
 theorem contDiffOn_continuationAmbientVertical :
     ContDiffOn ℝ ∞ (S.continuationAmbientVertical i) S.continuationInteriorRegion :=
   ((S.contDiffOn_continuationAmbientTube i).fderiv_of_isOpen
     S.isOpen_continuationInteriorRegion (by simp)).clm_comp contDiffOn_const
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ A] [IsManifold I ∞ M] in
 theorem contDiffOn_continuationAmbientHorizontal :
     ContDiffOn ℝ ∞ (S.continuationAmbientHorizontal i) S.continuationInteriorRegion :=
   ((S.contDiffOn_continuationAmbientTube i).fderiv_of_isOpen
     S.isOpen_continuationInteriorRegion (by simp)).clm_comp contDiffOn_const
 
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem continuationTube_mdifferentiableAt {z : Point} {x : E}
     (hz : z ∈ openStrip) (hx : x ∈ ball 0 S.radius) :
     MDifferentiableAt 𝓘(ℝ, Point × E) I S.tube (z, x) := by
   have hOpen : IsOpen (openStrip ×ˢ ball (0 : E) S.radius) :=
     (isOpen_Ioo.preimage continuous_snd).prod isOpen_ball
-  have hSmooth := S.tube_smooth.mono
-    (prod_mono (fun _ hz ↦ Ioo_subset_Icc_self hz) (subset_rfl : ball (0 : E) S.radius ⊆ _))
+  have hStrip : openStrip ⊆ closedStrip := fun _ hz ↦ Ioo_subset_Icc_self hz
+  have hSmooth : ContMDiffOn 𝓘(ℝ, Point × E) I ∞ S.tube
+      (openStrip ×ˢ ball 0 S.radius) :=
+    S.tube_smooth.mono (prod_mono hStrip subset_rfl)
   exact ((hSmooth (z, x) ⟨hz, hx⟩).contMDiffAt (hOpen.mem_nhds ⟨hz, hx⟩)).mdifferentiableAt
     (by simp)
 
 /-- Exact ambient vertical derivative in the original fibre frame. -/
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ A] [IsManifold I ∞ M] in
 theorem continuationAmbientVertical_apply {z : Point} {x : E}
     (hz : z ∈ openStrip) (hx : x ∈ ball 0 S.radius) (v : E) :
     S.continuationAmbientVertical i (z, x) v =
       mfderiv I 𝓘(ℝ, A) i (S.tube (z, x)) ((S.tube_frame z x hx).symm v) := by
+  have hInsert : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, Point × E) ∞ (fun y : E ↦ (z, y)) :=
+    (contDiff_const.prodMk contDiff_id).contMDiff
   have hTube := (S.continuationTube_mdifferentiableAt hz hx).comp x
-    ((contDiff_const.prodMk contDiff_id).contMDiff.mdifferentiableAt (by simp))
+    (hInsert.mdifferentiableAt (by simp))
   have hAmbient := ((S.contDiffOn_continuationAmbientTube i).contDiffAt
     (S.isOpen_continuationInteriorRegion.mem_nhds ⟨hz, hx⟩)).differentiableAt (by simp)
   have hPartial := hAmbient.hasFDerivAt.comp x (hasFDerivAt_prodMk_right z x)
@@ -114,13 +124,16 @@ theorem continuationAmbientVertical_apply {z : Point} {x : E}
   rw [hEq, ContinuousLinearMap.comp_apply, ← S.tube_frame_symm z x hx v]
 
 /-- Exact horizontal derivative includes the genuine moving tube terms. -/
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ A] [IsManifold I ∞ M] in
 theorem continuationAmbientHorizontal_apply {z : Point} {x : E}
     (hz : z ∈ openStrip) (hx : x ∈ ball 0 S.radius) (v : Point) :
     S.continuationAmbientHorizontal i (z, x) v =
       mfderiv I 𝓘(ℝ, A) i (S.tube (z, x))
         (mfderiv 𝓘(ℝ, Point) I (fun w ↦ S.tube (w, x)) z v) := by
+  have hInsert : ContMDiff 𝓘(ℝ, Point) 𝓘(ℝ, Point × E) ∞ (fun w : Point ↦ (w, x)) :=
+    (contDiff_id.prodMk contDiff_const).contMDiff
   have hTube := (S.continuationTube_mdifferentiableAt hz hx).comp z
-    ((contDiff_id.prodMk contDiff_const).contMDiff.mdifferentiableAt (by simp))
+    (hInsert.mdifferentiableAt (by simp))
   have hAmbient := ((S.contDiffOn_continuationAmbientTube i).contDiffAt
     (S.isOpen_continuationInteriorRegion.mem_nhds ⟨hz, hx⟩)).differentiableAt (by simp)
   have hPartial := hAmbient.hasFDerivAt.comp z (hasFDerivAt_prodMk_left z x)
@@ -128,6 +141,7 @@ theorem continuationAmbientHorizontal_apply {z : Point} {x : E}
   rw [mfderiv_eq_fderiv] at hComp
   exact DFunLike.congr_fun (hPartial.fderiv.symm.trans hComp) v
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ A] [IsManifold I ∞ M] in
 theorem injective_continuationAmbientVertical {z : Point} {x : E}
     (hz : z ∈ openStrip) (hx : x ∈ ball 0 S.radius) :
     Injective (S.continuationAmbientVertical i (z, x)) := by
@@ -137,14 +151,16 @@ theorem injective_continuationAmbientVertical {z : Point} {x : E}
   exact (S.tube_frame z x hx).symm.injective
     (i.isSmoothEmbedding.isImmersion.mfderiv_injective (by simp) (S.tube (z, x)) h)
 
+omit [IsManifold I ∞ M] in
 theorem contDiffOn_continuationAmbientReadback :
     ContDiffOn ℝ ∞ (S.continuationAmbientReadback i) S.continuationInteriorRegion :=
   contDiffOn_cobordismFixedBoundary_smoothLeftInverse.comp
     (S.contDiffOn_continuationAmbientVertical i)
-    (fun p hp ↦ S.injective_continuationAmbientVertical i hp.1 hp.2)
+    (fun _ hp ↦ S.injective_continuationAmbientVertical i hp.1 hp.2)
 
 /-- Reading a physical tangent vector with the Gram inverse gives the literal
 original frame. -/
+omit [IsManifold I ∞ M] in
 theorem continuationAmbientReadback_apply {z : Point} {x : E}
     (hz : z ∈ openStrip) (hx : x ∈ ball 0 S.radius)
     (v : TangentSpace I (S.tube (z, x))) :
@@ -160,6 +176,7 @@ variable (D : ContinuationData form)
 
 /-- The actual continuation principal squares to minus identity at every
 point of the original displacement region, before any regularity hypothesis. -/
+omit [FiniteDimensional ℝ E] in
 theorem continuationPrincipalInFrame_square {z : Point} {x : E}
     (hx : x ∈ ball 0 S.radius) :
     (S.continuationPrincipalInFrame D z x).comp (S.continuationPrincipalInFrame D z x) =
@@ -169,8 +186,13 @@ theorem continuationPrincipalInFrame_square {z : Point} {x : E}
   intro v
   simp only [continuationPrincipalInFrame, dite_eq_left hx, ContinuousLinearMap.comp_apply,
     ContinuousLinearEquiv.coe_coe,
-    ContinuousLinearEquiv.symm_apply_apply, ContMDiffAlmostComplexStructureFamily.tangentEndomorphism_apply_apply,
-    map_neg, ContinuousLinearEquiv.apply_symm_apply, neg_apply, ContinuousLinearMap.id_apply]
+    ContinuousLinearEquiv.symm_apply_apply, neg_apply, ContinuousLinearMap.id_apply]
+  have hJ := D.complexStructure.tangentEndomorphism_apply_apply
+    (z, S.tube (z, x)) ((S.tube_frame z x hx).symm v)
+  calc
+    _ = S.tube_frame z x hx (-((S.tube_frame z x hx).symm v)) :=
+      congrArg (fun w : TangentSpace I (S.tube (z, x)) ↦ S.tube_frame z x hx w) hJ
+    _ = -v := by rw [map_neg, ContinuousLinearEquiv.apply_symm_apply]
 
 private theorem continuationCoefficients_ambient_formula
     (normalize : A → M) {U : Set A} (hU : IsOpen U)
@@ -191,14 +213,17 @@ private theorem continuationCoefficients_ambient_formula
   dsimp only
   let e := S.tube_frame z x hx
   let y := S.tube (z, x)
-  let di := mfderiv I 𝓘(ℝ, A) i y
+  let di : E →L[ℝ] A := mfderiv I 𝓘(ℝ, A) i y
   have hJ (v : TangentSpace I y) :
       continuationSpatialAmbientStructure i normalize D.complexStructure (z, i y) (di v) =
         di (D.complexStructure.tangentEndomorphism (z, y) v) :=
     continuationSpatialAmbientStructure_apply_inclusion i normalize D.complexStructure
       hU i.contMDiff hN hdom hleft z y v
-  have hX := continuationSpatialAmbientHamiltonian_apply_inclusion (form := form)
-    i normalize D.hamiltonian hleft z y
+  have hX : continuationSpatialAmbientHamiltonian (form := form)
+      i normalize D.hamiltonian (z, i y) =
+        di (form.hamiltonianVectorField (fun q ↦ D.hamiltonian (z, q)) y) :=
+    continuationSpatialAmbientHamiltonian_apply_inclusion (form := form)
+      i normalize D.hamiltonian hleft z y
   constructor
   · apply ContinuousLinearMap.ext
     intro v
@@ -220,6 +245,7 @@ private theorem continuationCoefficients_ambient_formula
 /-- Smoothness of the literal original principal and zeroth continuation
 coefficients. The ambient retraction is constructed from the inclusion;
 no extra regularity, comparison operator or new physical tube is assumed. -/
+include i in
 theorem contDiffOn_continuationCoefficients [I.Boundaryless]
     (hω : form.IsNondegenerate) :
     ContDiffOn ℝ ∞ (fun p : Point × E ↦ S.continuationPrincipalInFrame D p.1 p.2)
@@ -236,7 +262,7 @@ theorem contDiffOn_continuationCoefficients [I.Boundaryless]
   have hd : ContDiffOn ℝ ∞ d S.continuationInteriorRegion :=
     contDiffOn_fst.prodMk (S.contDiffOn_continuationAmbientTube i)
   have hdU : MapsTo d S.continuationInteriorRegion (univ ×ˢ U) :=
-    fun p _ ↦ ⟨mem_univ _, hdom (mem_univ _)⟩
+    fun _ _ ↦ ⟨mem_univ _, hdom (mem_univ _)⟩
   have hJ : ContDiffOn ℝ ∞ (fun p ↦ J (d p)) S.continuationInteriorRegion :=
     (contDiffOn_continuationSpatialAmbientStructure i normalize D.complexStructure hU i.contMDiff hN).comp hd hdU
   have hX : ContDiffOn ℝ ∞ (fun p ↦ XH (d p)) S.continuationInteriorRegion :=
@@ -249,22 +275,37 @@ theorem contDiffOn_continuationCoefficients [I.Boundaryless]
       (contDiffOn_const (c := ((1, 0) : Point)))).add
       (hJ.clm_apply (((S.contDiffOn_continuationAmbientHorizontal i).clm_apply
         (contDiffOn_const (c := ((0, 1) : Point)))).sub hX)))
-  refine ⟨hP.congr (fun p hp ↦ ?_), hZ.congr (fun p hp ↦ ?_)⟩
+  refine ⟨hP.congr (fun _ hp ↦ ?_), hZ.congr (fun _ hp ↦ ?_)⟩
   · exact (S.continuationCoefficients_ambient_formula i D normalize hU hN hdom hleft hp.1 hp.2).1
   · exact (S.continuationCoefficients_ambient_formula i D normalize hU hN hdom hleft hp.1 hp.2).2
 
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem continuation_frame_zero_eq {z : Point} (hz : z ∈ openStrip) :
     (S.frame 0 z : E ≃L[ℝ] E) = S.tube_frame z 0 (mem_ball_self S.radius_pos) := by
+  classical
   have hclosed : z ∈ closedStrip := Ioo_subset_Icc_self hz
-  rw [S.frame_eq_tubeFrame S.zero_mem_region hclosed]
-  simp only [map_zero, zero_apply]
+  let F (q : E) : E ≃L[ℝ] E :=
+    if h : q ∈ ball 0 S.radius then S.tube_frame z q h else ContinuousLinearEquiv.refl ℝ E
+  have hF (q : E) (hq : q ∈ ball 0 S.radius) :
+      F q = (S.tube_frame z q hq : E ≃L[ℝ] E) := by
+    simp only [F, dite_eq_left hq]
+  have hValue : S.value 0 ⟨z, hclosed⟩ = (0 : E) := by
+    simp only [map_zero, zero_apply]
+  calc
+    (S.frame 0 z : E ≃L[ℝ] E) = F (S.value 0 ⟨z, hclosed⟩) :=
+      (S.frame_eq_tubeFrame S.zero_mem_region hclosed).trans
+        (hF _ (S.value_ball S.zero_mem_region _)).symm
+    _ = F 0 := congrArg F hValue
+    _ = _ := hF 0 (mem_ball_self S.radius_pos)
 
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem continuation_stripMap_zero_eq (z : Point) :
     stripMap (S.map 0) z = S.tube (z, 0) :=
   (S.map_zero (stripParameter z.1, chordParameter z.2)).trans (S.compactTube_pullback z 0)
 
 /-- The original inverse frame, at the same original center, preserves
 continuity of intrinsic tangent fields on the complex interior strip. -/
+include i in
 theorem continuousOn_frame_zero_complex
     (v : (z : ℂ) → TangentSpace I (stripMap (S.map 0) (Complex.equivRealProdCLM z)))
     (hv : ContinuousOn (fun z ↦
@@ -274,21 +315,24 @@ theorem continuousOn_frame_zero_complex
   let e (z : ℂ) : Point × E := (ρ z, 0)
   have he : ContDiff ℝ ∞ e := ρ.contDiff.prodMk contDiff_const
   have heD : MapsTo e (Ω : Set ℂ) S.continuationInteriorRegion :=
-    fun z hz ↦ ⟨hz, mem_ball_self S.radius_pos⟩
+    fun _ hz ↦ ⟨hz, mem_ball_self S.radius_pos⟩
   have hRead : ContinuousOn (fun z ↦ S.continuationAmbientReadback i (e z)) Ω :=
     (S.contDiffOn_continuationAmbientReadback i).continuousOn.comp he.continuous.continuousOn heD
   have hAmbient : ContinuousOn (fun z ↦
-      mfderiv I 𝓘(ℝ, A) i (stripMap (S.map 0) (ρ z)) (v z)) Ω := by
-    have h := (i.contMDiff.contMDiff_mvfderiv_apply (m := ∞) (by simp)).continuous.comp_continuousOn hv
-    refine h.congr fun z _ ↦ ?_
-    exact (mvfderiv_apply_eq_mfderiv_apply i (stripMap (S.map 0) (ρ z)) (v z)).symm
+      mvfderiv I i (stripMap (S.map 0) (ρ z)) (v z)) Ω :=
+    (i.contMDiff.contMDiff_mvfderiv_apply (m := ∞) (by simp)).continuous.comp_continuousOn hv
   refine (hRead.clm_apply hAmbient).congr fun z hz ↦ ?_
-  have h := S.continuationAmbientReadback_apply i (z := ρ z) hz (mem_ball_self S.radius_pos) (v z)
-  rw [S.continuation_frame_zero_eq hz]
-  change S.tube_frame (ρ z) 0 _ (v z) =
-    S.continuationAmbientReadback i (ρ z, 0)
-      (mfderiv I 𝓘(ℝ, A) i (stripMap (S.map 0) (ρ z)) (v z))
-  rw [S.continuation_stripMap_zero_eq]
-  exact h.symm
+  let read (p : M) : A := mvfderiv I i p (show E from v z)
+  have hPoint : read (stripMap (S.map 0) (ρ z)) = read (S.tube (ρ z, 0)) :=
+    congrArg read (S.continuation_stripMap_zero_eq (ρ z))
+  have hFrame : S.frame 0 (ρ z) (v z) =
+      S.tube_frame (ρ z) 0 (mem_ball_self S.radius_pos) (v z) :=
+    DFunLike.congr_fun (S.continuation_frame_zero_eq hz) (show E from v z)
+  have hPhysical : S.continuationAmbientReadback i (ρ z, 0) (read (S.tube (ρ z, 0))) =
+      S.tube_frame (ρ z) 0 (mem_ball_self S.radius_pos) (v z) := by
+    simpa only [read, mvfderiv_apply_eq_mfderiv_apply] using
+      S.continuationAmbientReadback_apply i (z := ρ z) hz (mem_ball_self S.radius_pos) (v z)
+  exact hFrame.trans (hPhysical.symm.trans
+    (congrArg (S.continuationAmbientReadback i (ρ z, 0)) hPoint).symm)
 
 end JainFirst.NativeInterface.V2.SpatialStripTube

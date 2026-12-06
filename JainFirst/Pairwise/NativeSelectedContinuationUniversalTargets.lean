@@ -63,6 +63,7 @@ variable {D₀ : ContinuationData σ} {Pminus Pplus : StripData σ} {Ktarget : S
 /-- Every retained native derivative on the actual compact sphere product
 is onto once its own state block is Fredholm.  Interior Hamiltonian
 directions are already admissible everywhere in this compact target. -/
+include F a₀ u S hMap hState hParam hFred in
 theorem surjective_fixedSphereProduct_nativeContinuation_derivative :
     Surjective (L.coprod B) := by
   exact surjective_nativeContinuation_derivative
@@ -72,6 +73,7 @@ theorem surjective_fixedSphereProduct_nativeContinuation_derivative :
 
 /-- Surjectivity of the literal derivative of the same compact native
 section, at its original parameter and weight. -/
+include F a₀ u S hMap hState hParam hFred in
 theorem surjective_fixedSphereProduct_nativeContinuation_fderiv
     (Ψ : StripW1p δ planes 4 × Λ → Y)
     (hDeriv : HasFDerivAt Ψ (L.coprod B) (0, a₀)) :
@@ -145,6 +147,7 @@ variable {input : HamiltonianChord A
 /-- Universal surjectivity for the original selected moving-boundary
 comparison, including its whole planar and round target and full end
 paths.  The required free region is the one proved by this same family. -/
+include K a₀ u S hMap hState hParam hFred in
 theorem surjective_selected_nativeContinuation_derivative :
     Surjective (L.coprod B) := by
   obtain ⟨W_u, hW, hWne, hWcore, hVisit⟩ := K.free_region_visit a₀ u
@@ -158,6 +161,7 @@ theorem surjective_selected_nativeContinuation_derivative :
 /-- The literal full derivative of the unchanged selected native section
 is onto, in either comparison direction, conditional only on the same
 state block's separate Fredholm predecessor and its exported readouts. -/
+include K a₀ u S hMap hState hParam hFred in
 theorem surjective_selected_nativeContinuation_fderiv
     (Ψ : StripW1p δ planes 4 × Λ → Y)
     (hDeriv : HasFDerivAt Ψ (L.coprod B) (0, a₀)) :
