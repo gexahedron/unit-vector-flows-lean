@@ -34,8 +34,32 @@ The six-property consumer retains the existing pointwise smoothness, physical eq
 
 Relevant stable manuscript anchors are the Hamiltonian convention preceding `eq:pair-square`, the rigid-strip and boundary discussion at `eq:pair-square`, `eq:relative-index-area`, and the longitudinally independent specialization of `eq:continuation-energy`. Native `input` is the positive end and native `output` the negative end; paper `x → y` is native `Strip A y x`. Existing count adapters transpose matrices with the same physical strips and weights. Native scalar Hamiltonians use `ω(X_K,v) = dK(v)`, so `K_native = -H_paper`; the original energy identity then has the manuscript's endpoint signs. Neither convention requires a new map, reflection or class negation here. No manuscript amendment is indicated by this scoped contribution.
 
-## Missing coherent attachment and acceptance boundary
+## Initial coherent-attachment boundary (superseded by the addendum below)
 
 The source quantifies over an arbitrary supplied `StageCorrectionFamily`; it does not construct Claude's coherent family or use its literal projection. A remote check at main `65e172507b0eb0e15d32a96ff3b8cc3aae52e180` found no published `JainFirst/Unconditional/StageCoherentCorrections/` directory. The actual producer's `C.toGeneral : StageCorrectionFamily P hw`, preserving its exact zeros, original retained frames and threshold, remains required before these consumers can close any of the seven claimed coherent application actions. No action should become Formalized on this source alone, and no existing pointwise family may be substituted for `C`.
 
 The audit source requires the five public theorem heads to have the intended implementation origin, export visibility and theorem kind. It enumerates declarations by their actual originating module, including private/generated declarations, and rejects recursive axioms other than `propext`, `Classical.choice` and `Quot.sound`. These are reviewed intended checks, not observed compiler results. No declaration-inventory count, executed axiom result, strict build receipt or actual-artifact acceptance is claimed here. Exact-source compilation and successful audit execution must be recorded separately; any source change requires hash reconciliation and renewed review of the affected statement or proof.
+
+
+## Addendum: literal coherent-family attachment after producer publication
+
+Reviewer: `/root`, independently of the application/audit author `/root/coordination_audit`. Date: 6 December 2026. Producer publication: `bdbf664`, incorporated from main `16be80dda7175c1d62968ef70a924deaa8bc5aae`.
+
+**Current disposition: the seven applications now have an explicit, independently source-reviewed attachment to the published coherent family. Strict compilation and executed audits remain pending; all seven action statuses stay Open.**
+
+| Exact reviewed source | SHA-256 |
+| --- | --- |
+| `JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean` | `802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf` |
+| `JainFirst/Pairwise/NativeOrdinaryCoherentApplicationsAudit.lean` | `d2e714b3855221c71d80b2ec6869050fdc551e59a2c1a6f8461b3403e38f9b46` |
+| `JainFirst/Unconditional/StageCoherentCorrections/General.lean` | `f61c5ff53e127fb3b56e8fee182da4a72546a23b17bbf0b7f934f5cb846de85f` |
+| `JainFirst/Unconditional/StageCoherentCorrections/Main.lean` | `b32522fe4a50e59efae3c1e154e70a738c99f6dbf979a96cdf4bda706b696194` |
+
+The published projection `K.toGeneral` is definitionally `K.family`. The producer's threshold, inverse and correction readouts are `rfl`; no equality of independently selected corrections is assumed. The new `nativeStrip` definition is the existing recovery of that projection, and `nativeStrip_map` is definitionally the entire restored chart applied to `K.family.correction`, retaining its original offset, planes, full ends and retained frames.
+
+The four direct consumers `smoothRecovery`, `physicalEquation`, `finiteEnergy` and `physicalJets` apply the existing universal general-family results to this exact projection. `exists_invariantNeck` derives complete-carrier finiteness from the original local packet and proper-stage regularity, then retains ONE threshold for nonstationarity, signed integral class addition and exact original energy addition. The three named application heads read those consequences. `totalEnergy` also retains the existing limit along every cofinal filter, and `physicalJets` retains every whole diverging sequence and every spatial derivative order on the original shifted compact chart windows. It does not assert neck differentiability or smoothness at the compactified infinite endpoints.
+
+`exists_applications` invokes the coherent producer ONCE over the supplied original source identifications `S` and phase slices `C`. It requires exactly the producer's original local packet, retained regularity, base-model weight cap and inequality `δ < cap`; every conclusion then refers to the same resulting `K`. The consumers of a supplied `K` introduce no new weight-cap, frame, slice, correction or finiteness premise. The complete original carrier includes the protected empty stage.
+
+The application audit requires one public definition and twelve public theorems with their exact originating module and declared kind. Its exhaustive actual-origin scan includes private and generated declarations and recursively permits only `propext`, `Classical.choice` and `Quot.sound`. This is source review of the audit, not a report of execution. The original preparatory audit and this application audit must both pass against exact source-bound artifacts before any action status is promoted.
+
+The manuscript convention review above remains applicable. The source change attaches existing analytic theorems to the actual coherent producer; it does not alter the paper's mathematics, and no manuscript edit is required by this attachment.
