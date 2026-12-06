@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Independent, read-only archive validation. Never imports or runs a proof builder.
+"""Independent, read-only archive validation. Never executes a builder entrypoint.
 
-The pin file is separately reviewable. The default pinned failed run cannot pass.
+Selected reviewed pure header, recipe and audit functions are extracted by AST.
+Their enclosing modules are never imported and no compiler entrypoint is run.
+The pin file is separately reviewable. An incomplete or failed run cannot pass.
 Only successful complete validation writes acceptance reports. Downloaded evidence
 and extraction remain unaccepted inputs. Official external binary caches are an
 explicit inherited foundation, not a claim of independent kernel replay.
@@ -395,7 +397,13 @@ def validate_evidence(provider, pin, run, job, strict, artifact, root, project, 
         if isinstance(assignment, ast.Assign) and len(assignment.targets) == 1 and isinstance(assignment.targets[0], ast.Name):
             name = assignment.targets[0].id
             if name in static_names:
-                env[name] = ast.literal_eval(assignment.value)
+                if name == "MAX_RETRY_RECEIPT_BYTES":
+                    expected_expression = ast.parse("4*1024*1024", mode="eval").body
+                    require(ast.dump(assignment.value) == ast.dump(expected_expression),
+                            "Changed maximum retry-receipt bound expression")
+                    env[name] = 4 * 1024 * 1024
+                else:
+                    env[name] = ast.literal_eval(assignment.value)
             if name == "INHERITED_PR31_STRICT_MODULES":
                 require(isinstance(assignment.value, ast.Call) and
                         isinstance(assignment.value.func, ast.Name) and assignment.value.func.id == "frozenset" and
