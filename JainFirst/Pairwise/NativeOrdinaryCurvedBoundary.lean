@@ -119,11 +119,11 @@ def stripCoefficient {input output : Chord} (u : IsolatedStrip input output) : K
 /-- The lower coefficient uses the existing coefficient image of the
 original background brane on the same full disc class. -/
 def lowerCoefficient (input : Chord) (d : LowerDisc G φ P input) : K :=
-  (((unitBranes G φ f none).evaluate d.1.val).toMul : K)
+  (Additive.toMul (α := Kˣ) ((unitBranes G φ f none).evaluate d.1.val) : K)
 
 /-- The upper coefficient retains the original stage label and class. -/
 def upperCoefficient (input : Chord) (d : UpperDisc G φ P input) : K :=
-  (((unitBranes G φ f (some stage)).evaluate d.1.val).toMul : K)
+  (Additive.toMul (α := Kˣ) ((unitBranes G φ f (some stage)).evaluate d.1.val) : K)
 
 /-- Weights on the actual finite list are component products and disc
 brane evaluations, not a separately supplied weighting. -/
@@ -149,11 +149,11 @@ theorem boundaryWeight_eq_evaluateClass {input output : Chord}
     simp [map_add, stripWeight, Pi.add_apply, zpow_add, Finset.prod_mul_distrib]
   · cases d with
     | inl d =>
-        change (((unitBranes G φ f none).evaluate d.1.val).toMul : K) = _
+        change (Additive.toMul (α := Kˣ) ((unitBranes G φ f none).evaluate d.1.val) : K) = _
         rw [unitBranes_vertex_weight G φ stage f d.1.val]
         rfl
     | inr d =>
-        change (((unitBranes G φ f (some stage)).evaluate d.1.val).toMul : K) = _
+        change (Additive.toMul (α := Kˣ) ((unitBranes G φ f (some stage)).evaluate d.1.val) : K) = _
         rw [unitBranes_stage_weight G φ stage f d.1.val]
         rfl
 

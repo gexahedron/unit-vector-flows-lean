@@ -56,6 +56,7 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
 
 local instance ordinaryDiscFaceExponent : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
+include C w hd in
 /-- The marked value of the actual first disc is the physical endpoint
 of the same complete original Hamiltonian chord. Stationarity refers to
 the strip coordinate and does not assume that the chord is time-constant. -/

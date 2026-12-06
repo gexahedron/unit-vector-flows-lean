@@ -349,11 +349,13 @@ variable {ε : ℝ} {hε : 0 < ε} {hπ : ε < Real.pi} {rate δ : ℝ}
   (F : TrineKleinHilbertHeightFamily ε) (a : JainFirst.Analysis.HilbertParameters)
   (hPacket : OriginalLocalPacket ε hε hπ rate δ F a)
 
+include hPacket in
 /-- Positivity is already a clause of this same packet's regularity
 acceptance; no new weight or additional bound is selected. -/
 private theorem originalPacket_weight_pos : 0 < δ :=
   (Classical.choose_spec hPacket).1.2.1
 
+include hPacket in
 /-- The supplied original packet gives finiteness of the entire physical
 broken-pair carrier, using the actual four-chord equivalence. -/
 theorem originalPacket_brokenConfigurations_finite :
@@ -390,6 +392,7 @@ theorem originalPacket_exists_commonNeck_regionalCoefficients (start : ℝ) :
   exact exists_commonNeck_regionalCoefficients L R S I
     (originalPacket_weight_pos F a hPacket).le start
 
+include hPacket in
 /-- Same original datum, weight, packet, whole carrier and literal
 supplied recoveries: one later neck gives all native coefficient products.
 The retained coherent family may be restricted to this neck; no new

@@ -48,6 +48,7 @@ def trinePrincipalNode : ↥(if upper then globalEquators else globalTrine) :=
     (trinePrincipalNode C w d hd : TrineProduct) =
       C.principalStrip.map (stripParameter C.point.re, chordParameter C.point.im) := rfl
 
+include C w hd in
 /-- Critical physical energy gives the native determinant Maslov two
 for this same disc, without a supplied index or a substitute component. -/
 theorem trineFirstDisc_maslov_two : trineNativeBoundaryMaslov upper d.val.relClass = 2 := by
@@ -79,8 +80,9 @@ theorem trineFirstDisc_source_coefficient
     ∀ᶠ n in atTop,
       nativeStripWeight lambda (nativeLabelStrip (u (C.subsequence (w.sub n)))) =
         nativeStripWeight lambda (nativeLabelStrip C.principalStrip) *
-          ((NativeHeightTrine.boundaryBranes lambda upper).evaluate
-            (trineFirstDiscFibre C w d hd).1.val).toMul := by
+          Additive.toMul (α := Kˣ)
+            ((NativeHeightTrine.boundaryBranes lambda upper).evaluate
+              (trineFirstDiscFibre C w d hd).1.val) := by
   have hStationary : SplitProduct.StationaryStrip D (nativeLabelStrip C.principalStrip) :=
     C.principalStrip_stationary
   filter_upwards [C.physicalFirstDisc_source_nativeWeight lambda ε hH hε hπ w d hd]
@@ -105,8 +107,9 @@ theorem exists_trineFirstDisc_coefficient
       ∀ᶠ n in atTop,
         nativeStripWeight lambda (nativeLabelStrip (u (C.subsequence (w.sub n)))) =
           nativeStripWeight lambda (nativeLabelStrip C.principalStrip) *
-            ((NativeHeightTrine.boundaryBranes lambda upper).evaluate
-              (trineFirstDiscFibre C w d hd).1.val).toMul := by
+            Additive.toMul (α := Kˣ)
+              ((NativeHeightTrine.boundaryBranes lambda upper).evaluate
+                (trineFirstDiscFibre C w d hd).1.val) := by
   obtain ⟨upper, w, _, d, hd, _, _, _⟩ := C.exists_physicalFirstDisc_maslovTwo
   exact ⟨upper, w, d, hd, trineFirstDisc_source_coefficient C w d hd lambda ε hH hε hπ⟩
 
