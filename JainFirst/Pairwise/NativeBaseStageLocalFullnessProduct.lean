@@ -27,7 +27,7 @@ original retained product, without identifying two unrelated charts.
 @[expose] public noncomputable section
 
 open Function Manifold Set TauCeti
-open scoped BigOperators BoundedContinuousFunction ContDiff ENNReal Manifold
+open scoped BigOperators BoundedContinuousFunction ContDiff ENNReal Manifold Matrix.Norms.Operator
 
 namespace JainFirst.Pairwise.NativeBaseStageLocalFullness
 
@@ -71,7 +71,7 @@ theorem baseExterior_ker_finrank_le_two_of_retained_index_two
     {i o : Chord} (u : Strip H i o)
     (Q : RetainedBaseProductChoice G φ F aL P δ i o u)
     (hIndex : (fderiv ℝ Q.chart.sectionMap Q.center).index = 2)
-    (axes' : Dart E → Vec3) (hH : H.hamiltonian = (mixedStageRoundData axes').hamiltonian)
+    (axes' : Dart E → Vec3) (hH : (P.data ∅).hamiltonian = (mixedStageRoundData axes').hamiltonian)
     (C : CompletedPhysicalSection G φ axes' u δ) :
     Module.finrank ℝ C.linearization.ker ≤ 2 := by
   classical
@@ -180,7 +180,7 @@ theorem baseExterior_ker_finrank_le_two_of_retained_index_two
     rw [hsrc]
     exact hFD v
   let inclusion := sphereProductInclusion (Dart E)
-  let J := roundSpatialAmbientStructure (Dart E) H.complexStructure
+  let J := roundSpatialAmbientStructure (Dart E) (P.data ∅).complexStructure
   let X := fun p : ℝ × (Dart E → Vec3) ↦ spatialAmbientHeightField (Dart E) axes' p.2
   have hD₀ : fderiv ℝ C.chart.sectionMap 0 = C.linearization := C.hasFDerivAt.fderiv
   let core := {k : StripW1p δ C.planes 4 | k.val ∈ stripCore δ C.planes 4}
@@ -188,14 +188,14 @@ theorem baseExterior_ker_finrank_le_two_of_retained_index_two
   unfold SpatialTubeRealTube at hO3
   obtain ⟨R₂,-,-,-,hId⟩ := hO3 H i o C.tube C.background C.domain C.domain_open
     (mixedStageCompatibleCoreSpatialPrincipal G φ axes' (MixedStageCompatibleCoreMap.ofStrip G u)
-      H.complexStructure)
+      (P.data ∅).complexStructure)
     (mixedStageCompatibleCoreSpatialZerothResidual G φ axes' (MixedStageCompatibleCoreMap.ofStrip G u)
-      H.complexStructure)
+      (P.data ∅).complexStructure)
     C.principal_smooth C.residual_smooth
   obtain ⟨B,hB,hTransport⟩ := exists_reverse_physicalCore_derivative_value H inclusion
     (sphereProductInclusion_contMDiff (Dart E)) (norm_mvfderiv_sphereProductInclusion (Dart E))
-    J (roundSpatialAmbientStructure_apply_inclusion (Dart E) H.complexStructure)
-    (contDiffAt_roundSpatialAmbientStructure_inclusion H.complexStructure)
+    J (roundSpatialAmbientStructure_apply_inclusion (Dart E) (P.data ∅).complexStructure)
+    (contDiffAt_roundSpatialAmbientStructure_inclusion (P.data ∅).complexStructure)
     X (spatialAmbientHeightField_baseHamiltonian G φ P axes' hH)
     (fun _ _ ↦ ((spatialAmbientHeightField (Dart E) axes').contDiff.comp contDiff_snd).contDiffAt)
     (graphBranes G φ Floer.V2.Label.vertex) (nativeStageBrane ∅)
