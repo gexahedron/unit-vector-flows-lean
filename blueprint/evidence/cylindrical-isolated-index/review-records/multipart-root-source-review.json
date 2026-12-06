@@ -1,0 +1,24 @@
+{
+  "schema": "gexahedron.cylindrical-multipart-root-source-review/v1",
+  "status": "passed",
+  "reviewer": "/root",
+  "date": "2026-12-06",
+  "reviewedFiles": {
+    "package_cylindrical_multipart.py": "0102bed4268834ca796d5f2cf03b8602bdeb469b769f1a326638e367bfa2928a",
+    "reconstruct_cylindrical_file.py": "94ab482cb2c36d98e3f99fb553f3bc7bfc67b9a05873099d0357f710733a51e9",
+    "cylindrical-multipart-transport-recipe.md": "578fc09dcd25f9461689d3287c65c983b2bbd0607699fb5ac30f3547229adbc8"
+  },
+  "scope": "Read complete adapter, standalone reconstruction helper and recipe. No execution result is inferred. Frozen assembler/stager/integrator unchanged.",
+  "explicitTargets": [
+    "hosted-evidence.zip",
+    "raw-hosted/ci-bootstrap/external-artifacts.json"
+  ],
+  "acceptedDesign": [
+    "New disjoint outside stage; original files and original producer records stay unchanged.",
+    "Every part has ordered index, offset, byte count and hash; finished parts must reconstruct original size and SHA256.",
+    "Outer wrapper converts precisely two unavailable live locators to explicit logical-original plus manifest representations, retaining original data hashes.",
+    "Physical version-two inventory and logical reconstruction map are separate; historical wrapper/inventory keep original reference bases.",
+    "Original candidate, strict receipts, compiler, sources, audit and proof identities do not change; inverse-wrapper comparison guards unrelated fields.",
+    "Final integration requires root approval of the actual final wrapper hash after inspecting produced parts and complete physical inventory."
+  ]
+}
