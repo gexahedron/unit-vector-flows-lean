@@ -17,7 +17,7 @@ BASELINE_DAG='e9ac5bb44689935cf4003877ed00ab420ff7f910f30d0d664395ba8b71161d9d'
 HEAD_BRANCH='codex/ordinary-coherent-injectivity-validation-20261206-da69'
 BASE_BRANCH='main'
 # Final origin/public inventory is pinned before publication.
-EXPECTED_PUBLIC_HEADS = 32
+EXPECTED_PUBLIC_HEADS = 34
 
 def require(ok,msg):
     if not ok:raise RuntimeError(msg)
@@ -40,11 +40,11 @@ def guard(prepared=True):
     require(len(SOURCE_HEAD)==40 and all(c in '0123456789abcdef' for c in SOURCE_HEAD),'Pin exact immutable proof source before publication')
     require(subprocess.check_output(['git','-C',str(SCRIPTS.parents[2]),'rev-parse','HEAD'],text=True).strip()
             ==event['pull_request']['head']['sha'],'Helper checkout is not the event exact head')
-    require(len(SPEC['targets'])==len(set(SPEC['targets']))==10
-            and set(SPEC['files'])=={m.replace('.','/')+'.lean' for m in SPEC['targets']},'The ten fresh targets changed')
+    require(len(SPEC['targets'])==len(set(SPEC['targets']))==11
+            and set(SPEC['files'])=={m.replace('.','/')+'.lean' for m in SPEC['targets']},'The eleven fresh targets changed')
     require(len(SPEC['audits'])==1 and len({a['audit_module'] for a in SPEC['audits']})==1,'The single exhaustive audit root changed')
     origins=[m for a in SPEC['audits'] for m in a['required_heads']]
-    require(len(origins)==len(set(origins))==9 and set(SPEC['targets'])==set(origins)|{a['audit_module'] for a in SPEC['audits']},'Implementation origin coverage changed')
+    require(len(origins)==len(set(origins))==10 and set(SPEC['targets'])==set(origins)|{a['audit_module'] for a in SPEC['audits']},'Implementation origin coverage changed')
     require(isinstance(EXPECTED_PUBLIC_HEADS, int) and EXPECTED_PUBLIC_HEADS > 0, 'Pin the final public inventory before publication')
     require(sum(len(h) for a in SPEC['audits'] for h in a['required_heads'].values())==EXPECTED_PUBLIC_HEADS,'Required public inventory changed')
 
