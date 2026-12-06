@@ -1,0 +1,76 @@
+module
+
+import all JainFirst.Floer.CompactControlledAudit
+import all JainFirst.Floer.ConfinedFiniteStripAudit
+import all JainFirst.Pairwise.NativeCylindricalBrokenAudit
+import all JainFirst.BoundaryBootstrapChainRule
+import all JainFirst.BoundaryBootstrapFreeze
+import all JainFirst.BoundaryBootstrapGreen
+import all JainFirst.BoundaryBootstrapIntegrationByParts
+import all JainFirst.BoundaryBootstrapOdd
+import all JainFirst.BoundaryBootstrapProducts
+import all JainFirst.BoundaryBootstrapSupport
+import all JainFirst.BoundaryBootstrapTangential
+import all JainFirst.BoundaryBootstrapTwisted
+import all JainFirst.CohomologyScalarExtension
+import all JainFirst.CompactnessG3bWeakTestField
+import all JainFirst.DiscSplitGauge
+import all JainFirst.EquatorAreaSymmetry
+import all JainFirst.Floer.MinimalDiscSimplicityConformalSection
+import all JainFirst.Floer.V4.PairExistence.RoundGraphBoundaryAdaptedChart
+import all JainFirst.J0RiemannSphereIntegration
+import all JainFirst.Native.BlockF2FibreFieldBounds
+import all JainFirst.Native.BlockF2TraceBound
+import all JainFirst.Pairwise.CobordismFixedBoundaryUniformWeightIndex
+import all JainFirst.Pairwise.CobordismFixedBoundaryUniformWeightSlice
+import all JainFirst.RoundAreaNormalization
+import all JainFirst.StableDiscThreshold
+import all JainFirst.StripCompactnessConcentration
+import all JainFirst.StripEndsbEstimate
+import all JainFirst.TrineAreaPrimitive
+import all JainFirst.TrineExactSequence
+import all JainFirst.UniformEllipticDivergence
+import all JainFirst.UniformEllipticLaplace
+import Lean
+
+open Lean Elab Command
+
+run_cmd do
+  let env ← getEnv
+  let modules := env.header.moduleNames.map Name.toString
+  let report := Json.mkObj [
+    ("method", toJson "Actual Lean Environment.header.moduleNames with module-system import all of three compiled audit roots plus their 28 explicitly recorded private project source-compilation imports; Lean is imported at ordinary exported level"),
+    ("roots", toJson #["JainFirst.Floer.CompactControlledAudit",
+      "JainFirst.Floer.ConfinedFiniteStripAudit",
+      "JainFirst.Pairwise.NativeCylindricalBrokenAudit"]),
+    ("private_compilation_imports", toJson #["JainFirst.BoundaryBootstrapChainRule",
+      "JainFirst.BoundaryBootstrapFreeze",
+      "JainFirst.BoundaryBootstrapGreen",
+      "JainFirst.BoundaryBootstrapIntegrationByParts",
+      "JainFirst.BoundaryBootstrapOdd",
+      "JainFirst.BoundaryBootstrapProducts",
+      "JainFirst.BoundaryBootstrapSupport",
+      "JainFirst.BoundaryBootstrapTangential",
+      "JainFirst.BoundaryBootstrapTwisted",
+      "JainFirst.CohomologyScalarExtension",
+      "JainFirst.CompactnessG3bWeakTestField",
+      "JainFirst.DiscSplitGauge",
+      "JainFirst.EquatorAreaSymmetry",
+      "JainFirst.Floer.MinimalDiscSimplicityConformalSection",
+      "JainFirst.Floer.V4.PairExistence.RoundGraphBoundaryAdaptedChart",
+      "JainFirst.J0RiemannSphereIntegration",
+      "JainFirst.Native.BlockF2FibreFieldBounds",
+      "JainFirst.Native.BlockF2TraceBound",
+      "JainFirst.Pairwise.CobordismFixedBoundaryUniformWeightIndex",
+      "JainFirst.Pairwise.CobordismFixedBoundaryUniformWeightSlice",
+      "JainFirst.RoundAreaNormalization",
+      "JainFirst.StableDiscThreshold",
+      "JainFirst.StripCompactnessConcentration",
+      "JainFirst.StripEndsbEstimate",
+      "JainFirst.TrineAreaPrimitive",
+      "JainFirst.TrineExactSequence",
+      "JainFirst.UniformEllipticDivergence",
+      "JainFirst.UniformEllipticLaplace"]),
+    ("modules", toJson modules)]
+  liftIO <| IO.FS.writeFile "/workspace/scratch/9171561f449d/exact-module-closure-complete.json"
+    (report.compress ++ "\n")
