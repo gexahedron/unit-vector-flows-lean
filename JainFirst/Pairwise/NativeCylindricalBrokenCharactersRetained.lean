@@ -39,7 +39,8 @@ open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Analysis
   JainFirst.Unconditional.CrossBlock JainFirst.Unconditional.CrossBlock.Confined
 
 set_option autoImplicit false
-set_option maxErrors 1
+set_option Elab.async false
+set_option maxErrors 100
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 4200000
 set_option synthInstance.maxHeartbeats 195000
@@ -64,10 +65,11 @@ local notation "IT" => 𝓘(ℝ, (ℝ × ℝ) × ℝ)
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
 local notation "P" => originalHeightData hRef upper hUpper a (∅, false)
 local notation "A" => retainedData hQ W p s b
-local notation "L₀" => cobordismFixedBoundaryLower (WB).incomingProfile
+local notation "L₀" => cobordismFixedBoundaryLower (NativeCylindricalTestWindow.incomingProfile WB)
   (compactSupport edge (originalMovedLower G hRef upper hUpper a))
 local notation "L₁" => cobordismFixedBoundaryUpper hR (remainingStage edge s)
-local notation "hprofile" => contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)
+local notation "hprofile" => contDiff_cylindricalTestProfile
+  (NativeCylindricalTestWindow.H WB) (-(NativeCylindricalTestWindow.C WB) - 2)
 local notation "j₀" => lowerEmbedding G φ edge P hprofile
 local notation "j₁" => upperEmbedding edge hR s
 local notation "hRange₀" => lowerEmbedding_range G φ edge P hprofile
@@ -76,9 +78,9 @@ local notation "ambient" => cobordismFixedBoundary_fullAmbientInclusion RD
 local notation "moved" => chordTimeOneHomeomorph P (sphereProductForm_isSymplectic (Dart E))
 local notation "movedHomotopy" => chordTimeOneHomotopic P (sphereProductForm_isSymplectic (Dart E))
 local notation "originalExponent" => Characters.movingExponent G φ edge moved movedHomotopy hR
-  (Fact.out (p := R < 1 / 8)) s (WB).incomingProfile
+  (Fact.out (p := R < 1 / 8)) s (NativeCylindricalTestWindow.incomingProfile WB)
 local notation "originalWeight" => Characters.movingWeight G φ edge moved movedHomotopy hR
-  (Fact.out (p := R < 1 / 8)) s (WB).incomingProfile
+  (Fact.out (p := R < 1 / 8)) s (NativeCylindricalTestWindow.incomingProfile WB)
 
 local instance : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=
   cylindricalTraceSmoothAtlas hR (Fact.out (p := R < 1 / 8))
@@ -89,8 +91,17 @@ local instance : IsManifold IT ∞ (cylindricalTrace hR) :=
 local instance retainedOriginalWeightExponent : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
 variable {r η : ℝ}
-  (selection : MixedStageCobordismRelativeUniformFamilySelection RD
-    j₀ j₁ hRange₀ hRange₁ A r η)
+  (selection : MixedStageCobordismRelativeUniformFamilySelection (RemainingDart edge)
+    (lowerEmbedding G φ edge (originalHeightData hRef upper hUpper a (∅, false))
+      (contDiff_cylindricalTestProfile
+        (NativeCylindricalTestWindow.H (NativeCylindricalAdmissible.bufferedWindow W))
+        (-(NativeCylindricalTestWindow.C (NativeCylindricalAdmissible.bufferedWindow W)) - 2)))
+    (upperEmbedding edge hR s)
+    (lowerEmbedding_range G φ edge (originalHeightData hRef upper hUpper a (∅, false))
+      (contDiff_cylindricalTestProfile
+        (NativeCylindricalTestWindow.H (NativeCylindricalAdmissible.bufferedWindow W))
+        (-(NativeCylindricalTestWindow.C (NativeCylindricalAdmissible.bufferedWindow W)) - 2)))
+    (upperEmbedding_range edge hR s) (retainedData hQ W p s b) r η)
 
 /-- Every original integer edge exponent is conserved on the original
 selected sequence, with the original inverse sign and one fixed common

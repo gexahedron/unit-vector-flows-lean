@@ -3,19 +3,19 @@
 **Date:** 6 December 2026. **Lane:** `9171`,
 `cross-block-equation--broken-end-weights`.
 
-**Review status:** source and mathematical contract review covers the
-compact-controlled homotopy, the two confined finite sewing modules, the
-five cylindrical consumers, and the six original-character modules described
-below. The author/reviewer table records the independent reviews. The compact
-homotopy/retraction and confined sewing modules, their two audits, and the
-five common-character construction modules (background, trace, upper,
-remaining, and the global labelled evaluation), and the cylindrical neck,
-class-conservation, no-concentration and quotient-weight consumers have
-passed strict checks: **15 of the 18 new Lean sources are accepted**.
-The two retained consumers and the native audit remain pending.
-Complete-package compiler receipts, final origin inventories and final source fingerprints
-are **pending**. This document does not certify a complete successful build
-or authorize a blueprint status change.
+**Review status:** all **18 new Lean sources** have passed strict checks:
+15 implementation modules and three exhaustive audits. Independent source
+and mathematical reviews cover the compact-controlled homotopies, confined
+finite sewing, five cylindrical consumers and six original-character
+modules described below. The audits enumerate **335 actual-origin
+declarations**, including **182 private declarations**, and check **89
+explicit exported heads**, with only the three standard axioms in the
+recursive union. The final current-artifact closure postflight also passed:
+all 1,520 project modules in the explicitly described verification environment
+have current strict receipts, with no source, configuration, import or
+output mismatch. The verification section records its exact scope.
+The original broad broken-end action remains open for its unmet boundary
+attachment.
 
 | Source family | Author | Independent source/mathematical reviewers |
 | --- | --- | --- |
@@ -25,6 +25,12 @@ or authorize a blueprint status change.
 | `NativeCylindricalBrokenCharactersTrace`, `CharactersUpper`, `Characters` | `paper_scout` | `action_scout`, root |
 | `NativeCylindricalBrokenCharactersBackground`, `CharactersRemaining` | `action_scout` | `paper_scout`; root also read the background construction |
 | `NativeCylindricalBrokenCharactersRetained` | root | `paper_scout`, `action_scout` |
+
+The audit programs also received separate independent mechanical reviews:
+`paper_scout` checked the compact and native audits authored by
+`action_scout`; `action_scout` checked the confined sewing audit authored by
+`paper_scout`. Final accepted-source reviews are bound to the source hashes
+listed below.
 
 The upstream rigid-lane proof in
 `Pairwise/NativeCylindricalRigidNecks.lean`, published in
@@ -81,8 +87,8 @@ missing noncompact selected-cylinder class argument, constructs a common
 evaluation with the original upper and lower characters, and supplies its
 named quotient-weight consumer on the literal retained member. A full claim
 about every boundary point still needs its attachment to the actual
-compactified boundary, as distinguished below. All contributions receive
-compiler credit only after their actual checks succeed.
+compactified boundary, as distinguished below. The successful strict
+source checks and their exact scope are recorded in the verification section.
 
 ## Exact source coverage
 
@@ -161,7 +167,7 @@ original retained finite-chord theorem discharge the other geometric
 hypotheses. The condition `edge ∉ s` is explicit in the incoming application.
 No new geometric certificate is assumed by this retained consumer.
 
-## Exact analytic hypotheses remaining
+## Exact analytic inputs and their current status
 
 The retained application fixes one
 `MixedStageCobordismRelativeUniformFamilySelection` for the actual datum,
@@ -180,26 +186,41 @@ tubes and full physical derivatives. It explicitly consumes:
 These are propositions about the same retained selection, not invitations
 to choose a new regular family or shrink an already retained weight.
 
-A read-only comparison with refreshed upstream `25c6a09` identifies a
-concrete route to discharge regularity during the initial selection.
-`Aligned.retainedStationaryActualRegularity` and
-`NativeCylindricalRetainedDiagonal.retainedDiagonalTransfer` provide
-uniform caps; the diagonal transfer additionally consumes regularity of
-the original compact ends. `Aligned.retainedCrossActualRegularity` supplies
-actual cross-strip regularity on a residual set of the original perturbation
-parameter. The retained diagonal datum agrees with `retainedData` by
-`retainedEndFamily_data`, so these interfaces use the same literal data and
-brane embeddings. The strip-class partition and
-`Conjugacy.levelRegular_of_actualStripStateRegular` can transfer the three
-classes to `AllStripsRegular` for the same selected physical family and
-the same weight. That upstream assembly must include the stationary and
-diagonal caps **before** choosing the weight, select a parameter with regular
-ends, and retain the member parameter in the cross-regular residual set.
-The current joint-cap assembly does not yet include both additional caps;
-finite, nondegenerate end chords alone do not assert end regularity. This
-package quantifies over already supplied parameters and weight, so it
-retains `AllStripsRegular` explicitly. No parameter is reselected, no retained
-weight is shrunk, and none of the three analytic premises is removed here.
+A read-only comparison with refreshed upstream `719ab20` records completed
+regularity progress by Quadradot and the aligned-regularity lane. In
+`NativeCylindricalSelectedAllStripRegularity`,
+`exists_completeAllStripPickingCap` combines the end/diagonal cap with the
+stationary/cross cap **before** any weight or parameter is chosen.
+`select_originalPacket_and_regularCylindricalMembers` calls the original
+packet selector once, retains its weight, selects one regular end parameter
+`pStar`, constructs the actual certified selection windows `S`, and selects
+one member parameter `bStar s` per stage. At each required incoming stage it
+intersects the outgoing and incoming residual sets before choosing that
+parameter, so both profiles use the same member. The theorem consumes the
+original `EndCollar`, `CollarEscapes`, generic-axis and positive-packet-size
+hypotheses, and permits prescribed nonempty open parameter sets. These
+consumers specialize to the original product reference structure and
+`manuscriptUpper`.
+
+The interface with the present proof is exact. If `hAll` is the selector's
+final conclusion and `he : edge ∉ s`, then `(hAll s).2 he` is precisely the
+incoming `AllStripsRegular` needed here, with `p = pStar`,
+`b = bStar s`, `selection = S.inSelect s he (bStar s)`, the corresponding
+`S.inRadius` and `S.inLimit`, and the same retained `δ`. The outgoing
+counterpart is `(hAll s).1` at that same `bStar s`. No frame, tube, strip,
+profile, parameter or weight is replaced. Thus this regularity input is
+already available from upstream for the selected manuscript instance; it
+is not an additional open analytic gap in that application. The
+energy-index and bubble-mass inputs, supplied profile/order/complement-mass
+data and actual boundary attachment remain explicit in this package.
+
+This upstream all-strip selection is credited to its own completed lane,
+not to the new broken-weight proofs. Our generic retained consumer is more
+general in its reference and upper structures and quantifies over already
+supplied parameters and weight, so its Lean API still takes all three
+analytic propositions. It does not assert regularity for arbitrary
+parameters, shrink an already retained weight or reselect a supplied
+member. No upstream implementation is duplicated or promoted by this report.
 
 `RelativeChainEnergyIndex` supplies the source energy bound. It also proves
 the invariance of the selected full index under the actual longitudinal
@@ -245,7 +266,10 @@ energy or index theorem or a status claim for another lane.
 ## Comparison with the manuscript
 
 The reviewed manuscript is
-`paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex`, revision R45.
+`paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex`, revision R45,
+including the selected-comparison correction merged from upstream
+`7fbca3568661301acba89839e61e4260128845fc`. Its current SHA-256 is
+`9e1d137e40788577cf94349de9b970f2993d8bb96be147d10f05afaa45709453`.
 The labelled evaluation discussion near lines 630–712 fixes one evaluation
 on degree-two mapping-cone chains modulo boundaries, retains the complete
 parametrized strip ends, and derives sewing and reparametrization identities.
@@ -272,13 +296,49 @@ the native endpoint order throughout. They do not claim a matrix boundary
 attachment, and no strip or weight reversal has been used to hide a
 convention change.
 
-I found no contradiction between this proof and the paper requiring a
+This lane's fixed zero-Hamiltonian strip proof requires no further
 manuscript correction. The manuscript's short statement that a Maslov-two
 bubble leaves an index-zero strip is implemented by the existing formal
 finite principal-chain energy/index argument, rather than by assuming a
 single principal strip in advance. This is a more explicit realization of
 the exclusion step; the present review does not identify a mathematical
 counterexample to the manuscript wording.
+
+The upstream selected-comparison lane did correct the separate comparison
+paragraph near lines 1323–1353. Its earlier energy-equals-area assertion
+needed a curvature allowance once auxiliary Hamiltonian perturbations are
+introduced. We preserve that correction and the regenerated PDF; they are
+upstream work, not a manuscript change authored by this package. The
+new paragraph keeps the original entire almost complex structure, both
+endpoint equations and the original test curves, while allowing an interior
+source perturbation supported in one enlarged compact target window. This
+matches `NativeCylindricalSelectedComparison.exists_retained_families`
+and `retained_family_curvature_bound_on_ball`: for the same retained member,
+they construct both comparison directions and bound the absolute curvature
+on a fixed bounded auxiliary-parameter ball. The ordinary zero-Hamiltonian
+strip still uses the tight `window (WB.C + 2) WB.H`; the auxiliary comparison
+uses `window (WB.C + 3) (WB.H + 1)`. Our class and weight statements apply to
+the former original strip datum and do not silently become statements about
+the perturbed continuation equation. The comparison family also does not
+change our coefficient normalization or supply the missing compactified
+boundary attachment.
+
+The signs in the corrected paragraph agree with the manuscript's declared
+convention. It uses `ι_XH ω = -dH`, whereas TauCeti's
+`SmoothTwoForm.IsNondegenerate.eval₂_hamiltonianVectorField` states
+`ω(X_K, v) = dK(v)`. Thus the same vector field and equation use
+`K_native = -H_paper`. The native
+`ContinuationStrip.density_eq_area_add_derivative_sub_curvature` and
+`ContinuationStrip.energy_eq_of_area_limit` have a minus-curvature term;
+the corresponding paper identity has a plus-curvature term. The absolute
+curvature allowance is unchanged by this scalar translation. This is a
+source-convention check, not a new compiled translation theorem. The
+upstream [comparison evidence](selected-cylindrical-comparisons.md) and
+[independent referee](selected-cylindrical-comparisons.referee.md) record the
+same distinction. A uniform total allowance as the two transition regions
+separate remains explicit in the corrected manuscript. The fixed-family
+curvature theorem alone does not construct that long-neck homotopy, its
+regularity, its compactification or its boundary count.
 
 ## Original coefficient attachment and remaining boundary scope
 
@@ -359,9 +419,8 @@ and preservation of selected witnesses. It explicitly forbids closing an
 unmet geometric construction with a narrower implication. On the reviewed
 scope, keep `cross-block-equation--broken-end-weights` open and record this
 package as substantial supporting evidence. The original coefficient
-construction has passed strict checks; the actual retained selected-sequence
-consumers still require their pending checks. Even after those checks, the boundary
-attachment is a separate unmet obligation.
+construction and actual retained selected-sequence consumers have passed
+strict checks. The boundary attachment remains a separate unmet obligation.
 
 A separate action for **original retained cylindrical selected class
 conservation** is justified if it is included as a genuine prerequisite of
@@ -373,20 +432,123 @@ confinement, closed labels, finite chords, energy bound and empty
 concentration should not be listed as new assumptions, because the retained
 consumer constructs or derives them. This is a paper-specific cylindrical
 attachment, not a new node for a generic homotopy or homomorphism rule.
-Its status could be `Conditional` only after the actual strict validation
-and origin audits succeed. This is a recommendation for a future structural
-refinement, not a change made by this package. The current frozen graph
-requires separately authorized structural refreezing; this session preserves
+The relevant source checks and origin audits have now passed. A future
+`Conditional` status would describe the explicit analytic and profile
+inputs, with regularity available upstream at the selected manuscript
+witness. This is a recommendation for a future structural
+refinement, not a change made by this package. Adding that node would require
+a structural blueprint revision and a new freeze; this session preserves
 its node set and records supporting evidence on the existing action. No
 metadata or layout change is made by this report.
 
-## Verification to complete
+## Verification
 
-The final evidence must bind the exact changed sources, pinned Lean and
-Lake configuration, current direct-import artifacts and successful strict
-outputs. The three exhaustive audits must enumerate the actual originating
-implementation declarations, including private and generated declarations,
-and recursively allow only `propext`, `Classical.choice` and `Quot.sound`.
-The completed source fingerprints and actual audit counts will be recorded
-after the corresponding builds, not inferred from source inspection.
+All 18 new sources passed the pinned `leanprover/lean4:v4.36.0` compiler
+with `-DwarningAsError=true`, one compiler thread and the shared limit of
+two concurrent compiler processes. Each successful receipt records
+`exit_code = 0`, `inputs_unchanged = true`, matching source/configuration
+and direct-import bindings before and after the check, and hashes for all
+six output parts: `.olean`, `.olean.private`, `.olean.server`, `.ilean`,
+`.ir` and `.ir.sig`. All 18 current source hashes have been independently
+compared with both accepted receipt snapshots.
 
+The three audit logs give the following actual results. The native audit
+also distinguishes 34 required definition/abbreviation heads and 50
+required theorem heads; with the other audits this is 34 definitions and
+55 theorems among the 89 required exported heads.
+
+| Audit | Implementation origins | Actual-origin declarations | Private declarations | Required exported heads |
+| --- | ---: | ---: | ---: | ---: |
+| `CompactControlledAudit` | 2 | 25 | 22 | 3 |
+| `ConfinedFiniteStripAudit` | 2 | 10 | 8 | 2 |
+| `NativeCylindricalBrokenAudit` | 11 | 300 | 152 | 84 |
+| **Total** | **15** | **335** | **182** | **89** |
+
+“Private” is the exact `isPrivateName` count, not a combined count of
+private and generated declarations. Every generated declaration belonging
+to an implementation origin is included in the complete inventory,
+regardless of its visibility. The 89 heads are the required named public
+APIs; additional generated nonprivate declarations are also included in
+the total of 335. Each required head is checked for its actual
+origin, public visibility and theorem/definition kind; each implementation
+is both a direct public import and a direct import-all of its audit.
+Every inventoried declaration is recursively restricted to
+`propext`, `Classical.choice` and `Quot.sound`, and the actual union in all
+three logs is exactly those three axioms. The mechanical review also
+checked the pinned `Lean.collectAxioms` implementation: it switches to
+the private checked-kernel environment, the same map used by the inventory.
+Private names cannot silently disappear through public-view lookup.
+
+The final current-artifact closure postflight passed. Its inventory comes
+from an actual Lean `Environment.header.moduleNames`: the helper uses
+module-system `import all` for the three compiled audit roots and explicitly
+imports 28 private project source-compilation inputs listed in the closure
+file. Ordinary exported imports, and even the three audit import-all
+declarations alone, do not expose all private source-compilation ancestors.
+The recorded environment therefore includes those declared inputs; it is
+not a synthetic union represented as the closure of three ordinary imports.
+
+That environment contains 10,154 modules, including exactly 1,520 project
+modules with fresh strict receipts matching their current sources,
+configuration, direct-import parts and outputs. All 4,293 recorded project
+import edges are present. All 9,120 project artifact parts, and all 60,924
+parts across the complete environment, are present; all 18 owned roots and
+their 108 parts match the accepted checks. The exporter reports no missing
+sources, missing parts or postflight mismatches. The independent report
+check reconciled the inventory with the actual-environment module list and
+recomputed its module, edge and artifact-part counts. Mathlib and TauCeti
+artifacts were restored from official caches for the exact pinned revisions;
+this evidence does not claim their fresh source compilation.
+
+The [high-level certificate](native-cylindrical-broken-weights.json),
+[verification summary](native-cylindrical-broken-weights/summary.json),
+[exact module closure](native-cylindrical-broken-weights/exact-module-closure.json),
+[compressed import inventory](native-cylindrical-broken-weights/exact-import-inventory.jsonl.gz)
+and [18 raw strict receipts and logs](native-cylindrical-broken-weights/owned-strict-checks/)
+record the machine-readable scope. These checks cover this contribution
+and the listed dependency closure, not every unrelated module in the
+repository. Kernel acceptance preserves the explicit mathematical inputs;
+it does not assert that every conditional input has already been
+constructed by this package.
+
+| Final evidence file | SHA-256 |
+| --- | --- |
+| `summary.json` | `b9f86554d9e39f4e58be6e71379dbf538ee352587c4e75e0ba2831407f129fc4` |
+| `exact-module-closure.json` | `e474a91944e73af30a7df35428b83dc2771773b8ce7dcf26d6ec9847f4bbc165` |
+| `exact-import-inventory.jsonl.gz` | `a98c813941ea0d96ee3c81cd7a1f1313f1ff947de717550dda2780424b555944` |
+
+### Pinned compiler and configuration
+
+| Input | SHA-256 |
+| --- | --- |
+| Lean executable | `db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00` |
+| `lean-toolchain` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
+| `lakefile.toml` | `112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d` |
+| `lake-manifest.json` | `540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10` |
+
+### Frozen accepted source fingerprints
+
+The author/reviewer table and all final accepted-source reviews above
+refer to these exact bytes. The high-level certificate binds this final
+report separately, avoiding a circular hash reference.
+
+| Source | SHA-256 |
+| --- | --- |
+| `JainFirst/Floer/CompactControlledAudit.lean` | `7432178439c34bf1f8be32e2150fed20dcfeb251d07a0d2ca4e0d87a7a1e8e0a` |
+| `JainFirst/Floer/CompactControlledEmbeddedRetracts.lean` | `36d21c4f229f7d7f6f3e83f48c835d6c5d14d08022f93fdc22e9a5db3825dfab` |
+| `JainFirst/Floer/CompactControlledSquareHomotopy.lean` | `93d0de8bc9fd47b1179ef840bdebc9acf0f839fadcd0a8e38cfbe8490feeb3ff` |
+| `JainFirst/Floer/ConfinedFiniteStripAudit.lean` | `35e0749029c6ab7b927674c181c8942481ef7b0b5afbeb425dffde12cf916064` |
+| `JainFirst/Floer/ConfinedFiniteStripPhysicalSewnClass.lean` | `4220036d9530423dda739290d7333ffb6e0e856bf3c116c108f408ba8ea031ac` |
+| `JainFirst/Floer/ConfinedFiniteStripSewnClass.lean` | `acc7ef863c69fb2c8399214697b2b0e6790921be026a7885eee1f85845de9b56` |
+| `JainFirst/Pairwise/NativeCylindricalBrokenAudit.lean` | `9cd74664362137738b7ac51731f41d08db2337b7a6bbf11a6dd85a719d5bc878` |
+| `JainFirst/Pairwise/NativeCylindricalBrokenCharacters.lean` | `ad3515b7d02fbc7c460c67d2eb1160b7f5f35c25d50443cb9720d13777f6f98c` |
+| `JainFirst/Pairwise/NativeCylindricalBrokenCharactersBackground.lean` | `7d0a739353f98b2177c3ee1c28ad63b2a8162d551104f523dc214276a5304504` |
+| `JainFirst/Pairwise/NativeCylindricalBrokenCharactersRemaining.lean` | `02f22ee17df20c80def7edaa1de3d84463269dab614bcd4893ea9259c9f51278` |
+| `JainFirst/Pairwise/NativeCylindricalBrokenCharactersRetained.lean` | `a9c2e83546ca604694e9508b637fc916e1b7a707d568f39b487560f66774b192` |
+| `JainFirst/Pairwise/NativeCylindricalBrokenCharactersTrace.lean` | `c79722aa3879a80bf67c17c9870c0ba346ccd009e0fcb946fbf2038ae5d619a5` |
+| `JainFirst/Pairwise/NativeCylindricalBrokenCharactersUpper.lean` | `711f5255799296b77139a822c0d16f0c806bf25c8c949f7883e02f0098d0271a` |
+| `JainFirst/Pairwise/NativeCylindricalBrokenClasses.lean` | `607b89418e697841821c85d5a18892fce166621d155aa435d50d35b9669fd8a7` |
+| `JainFirst/Pairwise/NativeCylindricalBrokenNecks.lean` | `33a926513ce6faed9375dffcb5f0231873f02f1a58a5ab80dbbae6a100fe6933` |
+| `JainFirst/Pairwise/NativeCylindricalBrokenNoConcentration.lean` | `6455833c6b20d8bd6acfcf19488ca2052f429ccc51d3a22326b1e5e126ad5e6a` |
+| `JainFirst/Pairwise/NativeCylindricalBrokenRetained.lean` | `f60d87c3b230d4af408ef5648e2807b541ed350333f4c9823008033bb80755f1` |
+| `JainFirst/Pairwise/NativeCylindricalBrokenWeights.lean` | `4a3b435971cca2e05935b217f81ab3b0256bfa74bbc7261b1eae619eca11aa1c` |

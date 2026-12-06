@@ -35,7 +35,8 @@ open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Analysis
   JainFirst.Unconditional.CrossBlock JainFirst.Unconditional.CrossBlock.Confined
 
 set_option autoImplicit false
-set_option maxErrors 1
+set_option Elab.async false
+set_option maxErrors 100
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 4200000
 set_option synthInstance.maxHeartbeats 195000
@@ -73,10 +74,11 @@ local notation "IT" => 𝓘(ℝ, (ℝ × ℝ) × ℝ)
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
 local notation "P" => originalHeightData hRef upper hUpper a (∅, false)
 local notation "A" => retainedData hQ W p s b
-local notation "L₀" => cobordismFixedBoundaryLower (WB).incomingProfile
+local notation "L₀" => cobordismFixedBoundaryLower (NativeCylindricalTestWindow.incomingProfile WB)
   (compactSupport edge (originalMovedLower G hRef upper hUpper a))
 local notation "L₁" => cobordismFixedBoundaryUpper hR (remainingStage edge s)
-local notation "hprofile" => contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)
+local notation "hprofile" => contDiff_cylindricalTestProfile
+  (NativeCylindricalTestWindow.H WB) (-(NativeCylindricalTestWindow.C WB) - 2)
 local notation "j₀" => lowerEmbedding G φ edge P hprofile
 local notation "j₁" => upperEmbedding edge hR s
 local notation "hRange₀" => lowerEmbedding_range G φ edge P hprofile
@@ -102,8 +104,17 @@ theorem retained_incoming_range_subset
     (retainedFamily hQ W p s) b _ _ u q, mem_univ _⟩, mem_univ _⟩
 
 variable {r η : ℝ}
-  (selection : MixedStageCobordismRelativeUniformFamilySelection RD
-    j₀ j₁ hRange₀ hRange₁ A r η)
+  (selection : MixedStageCobordismRelativeUniformFamilySelection (RemainingDart edge)
+    (lowerEmbedding G φ edge (originalHeightData hRef upper hUpper a (∅, false))
+      (contDiff_cylindricalTestProfile
+        (NativeCylindricalTestWindow.H (NativeCylindricalAdmissible.bufferedWindow W))
+        (-(NativeCylindricalTestWindow.C (NativeCylindricalAdmissible.bufferedWindow W)) - 2)))
+    (upperEmbedding edge hR s)
+    (lowerEmbedding_range G φ edge (originalHeightData hRef upper hUpper a (∅, false))
+      (contDiff_cylindricalTestProfile
+        (NativeCylindricalTestWindow.H (NativeCylindricalAdmissible.bufferedWindow W))
+        (-(NativeCylindricalTestWindow.C (NativeCylindricalAdmissible.bufferedWindow W)) - 2)))
+    (upperEmbedding_range edge hR s) (retainedData hQ W p s b) r η)
 
 /-- The original selected sequence has the sum of its original limiting
 classes.  Actual retained-member geometry discharges all confinement,
@@ -121,12 +132,12 @@ theorem retained_crossIncoming_polygonClass {δ : ℝ} (he : edge ∉ s)
     (hSmall : ∀ ε > (0 : ℝ), ∃ T > (0 : ℝ), ∀ᶠ n in atTop, ∀ x : ℝ,
       (∀ i, T ≤ |x - c i n|) → (u n).longitudinalWindowMass x 2 < ε) :
     ∀ᶠ n in atTop, (u n).polygonClass = ∑ i, (profiles i).strip.polygonClass := by
-  have hC₀ : IsClosed L₀ := by
-    rw [← hRange₀]
-    exact (lowerEmbedding_isProperMap G φ edge P hprofile).isClosedMap.isClosed_range
-  have hC₁ : IsClosed L₁ := by
-    rw [← hRange₁]
-    exact (upperEmbedding_isProperMap edge hR s).isClosedMap.isClosed_range
+  have hC₀ : IsClosed L₀ :=
+    Eq.mp (congrArg IsClosed hRange₀)
+      (lowerEmbedding_isProperMap G φ edge P hprofile).isClosedMap.isClosed_range
+  have hC₁ : IsClosed L₁ :=
+    Eq.mp (congrArg IsClosed hRange₁)
+      (upperEmbedding_isProperMap edge hR s).isClosedMap.isClosed_range
   exact crossBlock_selected_polygonClass RD j₀ j₁ hRange₀ hRange₁ selection
     (retainedData_hamiltonian_zero hQ W s p b)
     (lowerEmbedding_isLagrangian G φ edge P hprofile)
@@ -162,12 +173,12 @@ theorem retained_crossIncoming_two_level_weight {δ : ℝ} (he : edge ∉ s)
           (profiles 0).output ⟨(profiles 0).strip, hp 0⟩).polygonClass)) *
         character (Multiplicative.ofAdd (eval (NativeInterface.V2.stripPoint A (profiles 1).input
           (profiles 1).output ⟨(profiles 1).strip, hp 1⟩).polygonClass)) := by
-  have hC₀ : IsClosed L₀ := by
-    rw [← hRange₀]
-    exact (lowerEmbedding_isProperMap G φ edge P hprofile).isClosedMap.isClosed_range
-  have hC₁ : IsClosed L₁ := by
-    rw [← hRange₁]
-    exact (upperEmbedding_isProperMap edge hR s).isClosedMap.isClosed_range
+  have hC₀ : IsClosed L₀ :=
+    Eq.mp (congrArg IsClosed hRange₀)
+      (lowerEmbedding_isProperMap G φ edge P hprofile).isClosedMap.isClosed_range
+  have hC₁ : IsClosed L₁ :=
+    Eq.mp (congrArg IsClosed hRange₁)
+      (upperEmbedding_isProperMap edge hR s).isClosedMap.isClosed_range
   exact crossIncoming_two_level_quotient_weight RD j₀ j₁ hRange₀ hRange₁ selection WB
     (retainedData_hamiltonian_zero hQ W s p b)
     (lowerEmbedding_isLagrangian G φ edge P hprofile)
