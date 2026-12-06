@@ -38,12 +38,15 @@ def guard(prepared=True):
     require(len(SOURCE_HEAD)==40 and all(c in '0123456789abcdef' for c in SOURCE_HEAD),'Pin exact immutable proof source before publication')
     require(subprocess.check_output(['git','-C',str(SCRIPTS.parents[2]),'rev-parse','HEAD'],text=True).strip()
             ==event['pull_request']['head']['sha'],'Helper checkout is not the event exact head')
-    require(len(SPEC['targets'])==len(set(SPEC['targets']))==9
-            and set(SPEC['files'])=={m.replace('.','/')+'.lean' for m in SPEC['targets']},'The nine fresh targets changed')
+    require(len(SPEC['targets'])==len(set(SPEC['targets']))==13
+            and set(SPEC['files'])=={m.replace('.','/')+'.lean' for m in SPEC['targets']},'The thirteen fresh targets changed')
     require(len(SPEC['audits'])==2 and len({a['audit_module'] for a in SPEC['audits']})==2,'The two audit roots changed')
     origins=[m for a in SPEC['audits'] for m in a['required_heads']]
-    require(len(origins)==len(set(origins))==7 and set(SPEC['targets'])==set(origins)|{a['audit_module'] for a in SPEC['audits']},'Implementation origin coverage changed')
-    require(sum(len(h) for a in SPEC['audits'] for h in a['required_heads'].values())==35,'Required public inventory changed')
+    require(len(origins)==len(set(origins))==11 and set(SPEC['targets'])==set(origins)|{a['audit_module'] for a in SPEC['audits']},'Implementation origin coverage changed')
+    heads=[(n,k) for a in SPEC['audits'] for h in a['required_heads'].values() for n,k in h.items()]
+    require(len(heads)==len({n for n,_ in heads})==49
+            and sum(k=='theorem' for _,k in heads)==43
+            and sum(k=='definition' for _,k in heads)==6,'Required public inventory or kinds changed')
 
     if prepared:
         marker=json.loads((BASE/'.ordinary-coherent-ci-owned.json').read_text())
