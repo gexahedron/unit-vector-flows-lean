@@ -31,7 +31,7 @@ open Floer
 set_option autoImplicit false
 
 /-- The two original map-shift conventions have opposite signs. -/
-theorem shiftedPhysicalMap_compactStripShift {M : Type*} [MetricSpace M]
+theorem shiftedPhysicalMap_compactStripShift {M : Type} [MetricSpace M]
     (a b : ℝ) (m : C(ChordInterval × ChordInterval, M)) :
     shiftedPhysicalMap a (compactStripShift b m) = shiftedPhysicalMap (a - b) m := by
   ext z
@@ -46,7 +46,7 @@ theorem shiftedPhysicalMap_compactStripShift {M : Type*} [MetricSpace M]
 
 /-- A literal translating equality transports every physical observation,
 including the retained component phases, at its exact relative shift. -/
-theorem shiftedPhysicalMap_eq_of_translation {M : Type*} [MetricSpace M]
+theorem shiftedPhysicalMap_eq_of_translation {M : Type} [MetricSpace M]
     {u v : C(ChordInterval × ChordInterval, M)} {b : ℝ}
     (h : u = compactStripShift b v) (a : ℝ) :
     shiftedPhysicalMap a u = shiftedPhysicalMap (a - b) v := by
