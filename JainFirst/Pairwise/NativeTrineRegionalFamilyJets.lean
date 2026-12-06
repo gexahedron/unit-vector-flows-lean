@@ -3,6 +3,7 @@ module
 public import JainFirst.Pairwise.NativeTrineRegionalFamilyValues
 public import JainFirst.Pairwise.NativeTrineRegionalZeroRecovery
 public import JainFirst.Pairwise.TrineGluingCompactConvergence
+import all JainFirst.StripCompactnessRescaling
 
 /-!
 # All physical chart jets of the supplied regional-zero recoveries
