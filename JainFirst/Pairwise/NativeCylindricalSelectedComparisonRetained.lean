@@ -213,6 +213,6 @@ theorem retained_family_curvature_bound_on_ball {forward : Bool}
   obtain ⟨B₀, B₁, hB₀, hB₁, hCurv⟩ := retained_family_curvature_bound hQ W K
   refine ⟨B₀ + B₁ * r, add_nonneg hB₀ (mul_nonneg hB₁ hr), ?_⟩
   intro c hc input output u
-  exact (hCurv c u).trans (add_le_add_left (mul_le_mul_of_nonneg_left hc hB₁) B₀)
+  exact (hCurv c u).trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left hc hB₁))
 
 end JainFirst.Pairwise.NativeCylindricalSelectedComparison
