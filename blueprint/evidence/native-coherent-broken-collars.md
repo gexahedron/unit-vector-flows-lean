@@ -31,19 +31,19 @@ All implementation paths are under `JainFirst/Pairwise/`.
 
 ## Exact upstream sources
 
-The contribution consumes existing owner sources unchanged:
+The contribution consumes the existing owner sources at the following pins. They are unchanged except for the explicitly recorded two-binder consumer repair below:
 
 | Producer | Source pin |
 | --- | --- |
 | Native local fullness, PR #30 | `ca8d5df4d1721b60f72f2759145c83729928078b`, with the owner's all-stage binder repair from `1b176899008d295609fba86092ae6dcac749e21d` |
 | Same-C full-map continuity, PR #26 | `3ef4622c4de235583424cc1261a04d03568de9b0` |
 | Same-C class/recovery, PR #29 | `e781e6667f412a7474743dbaa3c296ea4f3e39ef` |
-| Same-C neck injectivity, PR #34 | `9bc44a90f509cc75b8a0791387a075a8322f3c57` |
+| Same-C neck injectivity, PR #34 | `9bc44a90f509cc75b8a0791387a075a8322f3c57`, with the narrow consumer-only phase-helper repair at `0a8113e31e32846fa6d24ef3ae97c01cdceff618` |
 | Ordinary continuity/index, PR #35 | `2af0946dcad300c3b0d07c6f44fa0e3446d24e5b`, with the owner's index-readback proof repair from `9848dfb4319c99311c4b874f213f0d81ad2bf342` |
 | Ordinary neck injectivity, PR #37 | `ccf378a5bdb1727ff7e5a669ef31d92dfe20b084`, with the owner's kernel repair from `5c2d622fab390cc72384b419fe9453d6c0b587fd` |
 | Actual ordinary coherent producer, main | `bdbf664a9277424ff3720dadd6349fb0d7652449` |
 
-The dependency manifest records each consumed file's provider blob and SHA-256. These files retain their original ownership. Unused copies of the upstream audit and continuity-local module are excluded from this publication.
+The dependency manifest records each consumed file's provider blob and SHA-256. For the one consumer-repaired phase-equation file it also records the original owner commit, blob and SHA-256 separately. These files retain their original ownership; no owner branch is changed. Unused copies of the upstream audit and continuity-local module are excluded from this publication.
 
 ## Paper and action contract
 
@@ -64,3 +64,7 @@ The first hosted run, `47709749735`, checked immutable source `19a3e8a4a53ca42bc
 The next exact-source run must freshly check all eight owned roots and the extended seven-origin / 52-head audit. Its changed-source replay must cover the upstream kernel repair and all descendants. The temporary initial-selection draft passed an independent complete source/quantifier review before integration; it has not yet been compiler accepted.
 
 Before that run, two owner-published dependency repairs were adopted unchanged. PR #35 replaces two dependent-conditional simplification proofs by explicit case splits, with identical public statements. PR #30 moves the original implicit section binders directly onto five all-stage declarations, preserving their order, hypotheses and proof bodies. Its preceding strict run emitted synthetic `declaration uses sorry` diagnostics despite having no literal sorry in that file; the direct binders must still pass the strict compiler and exhaustive audit. Neither repair weakens a guard or grants proof status. All eight owned sources remain byte-identical to `c6feb96d69abb2177149bbe725bf342983e5c569`.
+
+The second hosted run, `47712137182`, checked immutable source `1426f78660b6eb688c1ad1184878f7fb07bf0de0`. The generic, local-S and ordinary collar implementations passed fresh strict compilation, and the repaired all-stage local-fullness dependency passed. The run stopped in the consumed PR #34 phase-equation module: two generic helper binders used `M : Type*` although both imported shift APIs require `M : Type`. No owner repair had been published at inspection. The independently reviewed consumer repair at `0a8113e31e32846fa6d24ef3ae97c01cdceff618` deletes exactly those two asterisks; every equation, proof body and actual native application is unchanged. Its exact source blob is `428de9b5eba705eb7601116269e010e4361b8cc9` and SHA-256 is `430f13bf6d33d019af409a15a09bd9147893e4175af4aa1b5f6a2bff806767dc`.
+
+The second run saved a new receipt-linked dependency checkpoint. It supplies progress and diagnostics, not acceptance. All eight owned source hashes remain unchanged. The next run must still freshly compile all eight owned roots and the complete seven-origin / 52-head audit, replaying the changed phase helper and its descendants. No proof status or manuscript change follows from this elaboration repair alone.
