@@ -69,7 +69,7 @@ local instance isolatedSliceFibreComplete : CompleteSpace E :=
 
 local notation "State" => StripW1p δ planes 4
 local notation "Maps" => C(ChordInterval × ChordInterval, M)
-local notation "Native" => {v : Strip A input output // v.Nonstationary}
+local notation "Native" => {v : Strip A input output // Floer.Strip.Nonstationary v}
 local notation "Point" => ℝ × ℝ
 local notation "ν" => (MeasureTheory.volume.restrict openStrip : MeasureTheory.Measure Point)
 
