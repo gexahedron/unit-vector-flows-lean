@@ -3,7 +3,9 @@ name: Transfer existing Lean checkpoint in bounded parts
 on:
   pull_request:
     branches: [main]
-    types: [opened, synchronize, reopened]
+    types: [opened]
+    # The owned checkpoint transfer already completed in run 47695420066.
+    # Synchronizing this helper PR must not transfer that checkpoint again.
 
 permissions:
   contents: read
@@ -95,3 +97,4 @@ jobs:
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
+
