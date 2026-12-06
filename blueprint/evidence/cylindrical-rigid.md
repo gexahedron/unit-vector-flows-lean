@@ -3,15 +3,14 @@
 **Lane:** `e351f`, 6 December 2026. **Action:**
 `cross-block-equation--rigid-finiteness`.
 
-**Verification is pending.** This is a source-reviewed draft. Isolation,
-its focused audit, complete exterior-neck control, whole-strip convergence,
-index-one no concentration, the single-profile theorem, its literal
-cylindrical specialization, whole-quotient finiteness, and literal finiteness
-have passed fresh strict checks: nine of
-the eleven new roots. The corrected sphere-cost module and its existing
-mass and cylindrical compactness audits have also passed three of the four
-auxiliary strict gates.
-The remaining roots and comprehensive audit are still being checked.
+**Verification is pending.** All eleven new roots have passed fresh strict
+checks. The comprehensive nine-origin audit checks 191 declarations,
+including 137 private/generated declarations, and all 28 required public
+heads (27 theorems and one definition); its recursive axioms are exactly
+`propext`, `Classical.choice` and `Quot.sound`. Three of the four auxiliary
+strict gates have passed. The existing `NodeSummaryAudit`, its remaining
+inherited dependencies, final-main reconciliation and the full current-closure
+certificate are still pending.
 The blueprint action remains Open. This report grants no complete-package
 verification or status credit before the exact-source gate passes.
 
