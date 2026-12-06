@@ -67,9 +67,8 @@ theorem isolated_set_eq_indexOneQuotient_of_localRecovery
   ext q
   constructor
   · intro hq
-    obtain ⟨u, hu⟩ := Quotient.exists_rep q
+    obtain ⟨u, hu⟩ := (isQuotientMap_stripPoint A input output).surjective q
     have hIso : IsOpen ({stripPoint A input output u} : Set (Floer.StripModuli input output)) := by
-      change IsOpen ({(Quotient.mk _ u : Floer.StripModuli input output)} : Set _)
       rw [hu]
       exact hq
     exact ⟨u.val, u.property,
