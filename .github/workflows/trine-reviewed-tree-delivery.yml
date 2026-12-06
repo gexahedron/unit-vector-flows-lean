@@ -1,0 +1,86 @@
+name: Deliver reviewed trine continuity tree (never merge this PR)
+run-name: Deliver exact accepted trine tree 6e1072ef
+
+on:
+  pull_request:
+    types: [labeled]
+    branches: [codex/base-conservation-verification-20261206-33b22]
+
+permissions: {}
+
+concurrency:
+  group: trine-continuity-reviewed-delivery-ecb52
+  cancel-in-progress: false
+
+jobs:
+  deliver:
+    if: >-
+      github.repository == 'gexahedron/unit-vector-flows-lean' &&
+      github.event.action == 'labeled' &&
+      github.event.label.name == 'documentation' &&
+      github.head_ref == 'codex/trine-publication-staging-20261206-ecb52' &&
+      github.base_ref == 'codex/base-conservation-verification-20261206-33b22' &&
+      github.event.pull_request.head.repo.full_name == 'gexahedron/unit-vector-flows-lean' &&
+      github.event.pull_request.base.repo.full_name == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out the isolated delivery helper
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: .github
+          sparse-checkout-cone-mode: true
+          submodules: false
+          lfs: false
+
+      - name: Prepare the original logical independent-report location
+        shell: bash
+        run: |
+          test ! -L /workspace
+          test ! -L /workspace/scratch
+          test ! -e /workspace/scratch/ecb52ac89d85
+          test ! -L /workspace/scratch/ecb52ac89d85
+          sudo install -d -o "$(id -u)" -g "$(id -g)" /workspace/scratch/ecb52ac89d85/reviews
+
+      - name: Verify the frozen scripts and deliver only the exact reviewed PR26 commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          root = Path(os.environ['GITHUB_WORKSPACE']) / '.github/scripts/trine-continuity-delivery'
+          expected = {
+              'reconstruct_delivery.py': '52ac1b7fe7a30342e1486847c1cad1443a58cfbf77ca0b94589625bcf9a8f1d0',
+              'apply_reviewed_stage.py': '25ba12f88aebdc7947101193557ff31db86b8f17aa6ee362ef27a4cbfd90472f',
+              'pre_push_guard.py': '064d059b448c74fa57e385a6a5ce61460c58ae35a0764c6f59798f2e88c9cb2a',
+              'deliver_tree.py': '49cd7b9498f4cbe482326a62142c0df8fbbd4f78bc9269db348c614beccfe001',
+          }
+          for name, digest in expected.items():
+              path = root / name
+              if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                  raise RuntimeError('Frozen delivery source differs: ' + name)
+          subprocess.run([sys.executable, str(root / 'deliver_tree.py')], check=True)
+          PY
+
+      - name: Retain the delivery receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: trine-reviewed-tree-delivery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/trine-continuity-delivery-receipt.json
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 9
