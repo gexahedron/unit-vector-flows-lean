@@ -11,6 +11,7 @@ import base64
 import collections
 import datetime
 import hashlib
+import io
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -21,6 +22,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+import zipfile
 
 REPO = "gexahedron/unit-vector-flows-lean"
 HELPER_BRANCH = "codex/blueprint-build-helper-20261206-04dd"
@@ -272,6 +274,57 @@ def api(method, path, payload=None):
                            + " HTTP " + str(error.code)) from None
 
 
+def verify_artifact_transport(artifact_id, provider, files):
+    """Authenticate the actual ZIP bytes independently of the download action."""
+    expected_size = provider["size_in_bytes"]
+    require(type(expected_size) is int and 0 < expected_size <= 160 * 1024 * 1024,
+            "Artifact transport size exceeds the four-output bound")
+    token = os.environ.get("GH_TOKEN", "")
+    require(token, "Artifact authentication requires the scoped GitHub token")
+    request = urllib.request.Request(
+        "https://api.github.com/repos/" + REPO + "/actions/artifacts/" + artifact_id + "/zip",
+        headers={"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json",
+                 "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "jain-blueprint-build-publish-04dd"})
+    try:
+        with urllib.request.build_opener(NoRedirect()).open(request, timeout=60):
+            raise RuntimeError("Expected the authenticated GitHub artifact redirect")
+    except urllib.error.HTTPError as error:
+        require(error.code == 302, "Artifact endpoint returned an unexpected status")
+        location = error.headers.get("Location", "")
+    target = urllib.parse.urlsplit(location)
+    require(target.scheme == "https" and target.hostname and not target.username and not target.password,
+            "Unsafe signed artifact transport URL")
+    # This fresh storage request has no GitHub Authorization header.
+    content = bytearray()
+    checksum = hashlib.sha256()
+    with urllib.request.urlopen(location, timeout=60) as response:
+        while True:
+            block = response.read(1024 * 1024)
+            if not block:
+                break
+            require(len(content) + len(block) <= expected_size, "Artifact exceeded its exact provider size")
+            content.extend(block)
+            checksum.update(block)
+    require(len(content) == expected_size and "sha256:" + checksum.hexdigest() == provider["digest"],
+            "Actual downloaded ZIP differs from the provider digest/size")
+    with zipfile.ZipFile(io.BytesIO(content)) as archive:
+        members = archive.infolist()
+        require(len(members) == 5 and {item.filename for item in members} == set(files),
+                "ZIP must contain exactly the five expected regular files")
+        for member in members:
+            name = member.filename
+            path = PurePosixPath(name)
+            require(not path.is_absolute() and str(path) == name and ".." not in path.parts
+                    and "\0" not in name and "\\" not in name
+                    and not member.is_dir() and not member.flag_bits & 1
+                    and stat.S_IFMT(member.external_attr >> 16) in (0, stat.S_IFREG),
+                    "Unsafe artifact ZIP member")
+            require(member.file_size == len(files[name]), "ZIP member size differs from the output")
+            with archive.open(member) as reader:
+                actual = reader.read(len(files[name]) + 1)
+            require(actual == files[name], "ZIP member differs from the downloaded output or receipt: " + name)
+
+
 def target_head():
     row = api("GET", "/git/ref/heads/" + urllib.parse.quote(TARGET_BRANCH, safe="/"))
     require(row["ref"] == "refs/heads/" + TARGET_BRANCH
@@ -311,6 +364,7 @@ def publish(directory):
             and artifact["workflow_run"]["head_sha"] == identity["helper_commit"]
             and artifact["workflow_run"]["head_branch"] == HELPER_BRANCH,
             "Downloaded artifact has another provider identity")
+    verify_artifact_transport(artifact_id, artifact, files)
     require(TARGET_BRANCH != "main" and TARGET_BRANCH != HELPER_BRANCH, "Refusing a protected publication target")
     require(target_head() == spec["target_commit"], "Target branch moved before publication")
     parent = api("GET", "/git/commits/" + spec["target_commit"])
