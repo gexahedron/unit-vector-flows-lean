@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 
 from ci_common import BASE, REPO, BUILD, SOURCE_HEAD, BINARY_SHA, SCRIPTS, PARTS
@@ -10,6 +11,26 @@ from ci_common import guard, require, sha, write_json, check_sources, builder, s
 
 MAX_DONOR_BYTES = 768 * 1024 * 1024
 MAX_METADATA_BYTES = 96 * 1024 * 1024
+
+
+def retry_diagnostic_evidence(checkpoint):
+    """Keep first failures even when a pending/failed retry prevents completion."""
+    ledger = checkpoint.get('memory_retries', {})
+    require(isinstance(ledger, dict), 'Invalid memory retry ledger')
+    histories = []
+    for name, row in sorted(ledger.items()):
+        require(re.fullmatch(r'JainFirst\.[A-Za-z_0-9.]+', name), 'Invalid retry diagnostic module')
+        receipt_hash, log_hash = row['failed_receipt_sha256'], row['failed_log_sha256']
+        require(re.fullmatch(r'[0-9a-f]{64}', receipt_hash) and re.fullmatch(r'[0-9a-f]{64}', log_hash),
+                'Invalid retry diagnostic fingerprint')
+        stem = name + '.' + receipt_hash
+        expected = {
+            'receipt': {'path': str(BUILD / 'receipts/history' / (stem + '.json')), 'sha256': receipt_hash},
+            'log': {'path': str(BUILD / 'receipts/history' / (stem + '.log')), 'sha256': log_hash}}
+        require(row['history'] == expected, 'Retry diagnostic history paths differ')
+        histories += [(Path(value['path']), 'retry-history/' + Path(value['path']).name, value['sha256'])
+                      for value in expected.values()]
+    return set(ledger), histories
 
 
 def main():
@@ -61,9 +82,15 @@ def main():
     excluded = set(request['excluded_own_strict_modules']) | set(request['excluded_forced_local_modules'])
     require(set(spec['targets']) == set(request['excluded_own_strict_modules']), 'Owned-target request mismatch')
     require(request['requested_count'] == len(request['requested_modules']) == 590, 'Wrong frozen donor bound')
-    for name in sorted(excluded):
+    checkpoint_path = BUILD / 'replay-status.json'
+    retry_modules, retry_histories = retry_diagnostic_evidence(
+        json.loads(checkpoint_path.read_text()) if checkpoint_path.is_file() else {})
+    for path, relative, digest in retry_histories:
+        copy(path, diagnostics, relative, 'metadata', digest)
+    for name in sorted(excluded | retry_modules):
         for folder, suffix in [('receipts', '.json'), ('logs', '.log')]:
             path = BUILD / folder / (name + suffix)
+            require(name not in retry_modules or path.is_file(), 'Missing current memory retry diagnostic: ' + str(path))
             if path.is_file():
                 copy(path, diagnostics, f'diagnostic-only/{folder}/{name}{suffix}', 'metadata')
     try:
@@ -96,7 +123,7 @@ def main():
                     'Donor direct inputs changed')
             require(q['compilerDistribution']['lean_binary_sha256'] == BINARY_SHA, 'Donor compiler mismatch')
             require(q['cwd'] == str(REPO) and len(q['artifacts']) == 6, 'Donor cwd/output mismatch')
-            command = [str(b.LEAN), '-j1', '-M' + str(b.module_memory_mib(name))]
+            command = [str(b.LEAN), '-j1', '-M' + str(b.receipt_memory_mib(name, node, q))]
             command += b.package_options(name, node)
             if q.get('warningAsError'):
                 command += ['-DwarningAsError=true']

@@ -8,6 +8,7 @@ helper with that workflow commit before running it. A pass verifies the recorded
 compilation evidence; it does not independently replay inherited proof kernels.
 """
 import argparse
+import base64
 import hashlib
 import json
 import math
@@ -30,6 +31,11 @@ MAX_BYTES = 512 * 1024 * 1024
 MAX_MEMBERS = 100000
 EXPECTED_COUNTS = {'closure': 11608, 'project': 3316, 'external': 8292,
                    'strict': 11, 'source_replay': 14, 'forced_fresh': 21}
+MEMORY_FAILURE_LOG = (b"libc++abi: terminating due to uncaught exception of type lean::memory_exception: "
+                      b"excessive memory consumption detected at 'interpreter' "
+                      b"(potential solution: increase memory consumption threshold)")
+MAX_RETRY_RECEIPT_BYTES = 4 * 1024 * 1024
+MAX_RETRY_LOG_BYTES = 4096
 
 
 def require(ok, message):
@@ -163,6 +169,85 @@ def finite_number(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
+def checked_receipt_budget(name, q, node, is_strict):
+    """Independently verify the embedded failed invocation before admitting 10000."""
+    baseline = memory_mib(name)
+    if 'memoryRetry' not in q:
+        return baseline, None
+    require(not is_strict and node['root'] == REPO and baseline in (4096, 6144)
+            and 'verificationKind' not in q,
+            'Only inherited project baseline invocations may have one retry')
+    envelope = q['memoryRetry']
+    require(envelope['schema'] == 'gexahedron.lean-memory-retry/v1'
+            and type(envelope['retry_number']) is int and envelope['retry_number'] == 1
+            and type(envelope['baseline_memory_mib']) is int and envelope['baseline_memory_mib'] == baseline
+            and type(envelope['retry_memory_mib']) is int and envelope['retry_memory_mib'] == 10000,
+            'Unreviewed memory retry policy')
+    encoded = (envelope['failed_receipt_b64'], envelope['failed_log_b64'])
+    limits = (MAX_RETRY_RECEIPT_BYTES, MAX_RETRY_LOG_BYTES)
+    require(all(isinstance(value, str) and len(value) <= 4 * ((limit + 2) // 3)
+                for value, limit in zip(encoded, limits)), 'Embedded failure exceeds its fixed bound')
+    raw, log = (base64.b64decode(value, validate=True) for value in encoded)
+    require(len(raw) <= limits[0] and len(log) <= limits[1]
+            and hashlib.sha256(raw).hexdigest() == envelope['failed_receipt_sha256']
+            and hashlib.sha256(log).hexdigest() == envelope['failed_log_sha256'], 'Embedded failed-byte hash differs')
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            require(key not in result, 'Duplicate embedded receipt JSON key')
+            result[key] = value
+        return result
+    def invalid(value):
+        raise ValueError('Non-finite embedded receipt JSON value')
+    first = json.loads(raw, object_pairs_hook=unique, parse_constant=invalid)
+    require(first['module'] == name and 'memoryRetry' not in first and 'verificationKind' not in first
+            and type(first['exit_code']) is int and first['exit_code'] != 0 and first['stable'] is True,
+            'First invocation is not a direct stable baseline failure')
+    require(log.strip() == MEMORY_FAILURE_LOG and first['log_sha256'] == envelope['failed_log_sha256'],
+            'First failure is not the exact observed Lean memory exception')
+    paths = artifact_paths(node['output'])
+    expected = [LEAN, '-j1', '-M' + str(baseline), *node['package_options'],
+                '-o', paths['.olean'], '-i', paths['.ilean'], node['source']]
+    require(first['command'] == expected and q['command'] == expected[:2] + ['-M10000'] + expected[3:]
+            and first['warningAsError'] is False, 'Memory retry changed the compiler recipe')
+    for key in ('cwd', 'warningAsError', 'packageOptions', 'packageConfiguration', 'compilerDistribution', 'environment_sha256'):
+        require(first[key] == q[key], 'Memory retry changed ' + key)
+    require(isinstance(first['environment_sha256'], str)
+            and re.fullmatch(r'[0-9a-f]{64}', first['environment_sha256']), 'Missing exact environment fingerprint')
+    require(first['source_and_imports_before'] == first['source_and_imports_after']
+            == q['source_and_imports_before'] == q['source_and_imports_after'], 'Inputs changed between memory attempts')
+    require(envelope['failed_ci'] == first['ciExecution'] and envelope['retry_ci'] == q['ciExecution']
+            and all(first['ciExecution'][k] == q['ciExecution'][k] for k in (
+                'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_SHA', 'CONSERVATION_CI_WORKFLOW_SHA')),
+            'Memory attempts have different actual CI producers')
+    start, finish = first['ciExecution']['started_unix_time'], first['ciExecution']['finished_unix_time']
+    retry_start, retry_finish = q['ciExecution']['started_unix_time'], q['ciExecution']['finished_unix_time']
+    admission = envelope['admission']
+    require(all(finite_number(value) for value in (start, finish, retry_start, retry_finish, admission['unix_time']))
+            and 0 < start <= finish <= admission['unix_time'] <= retry_start <= retry_finish
+            and type(admission['other_workers']) is int and admission['other_workers'] == 0
+            and type(admission['available_memory_mib']) is int and admission['available_memory_mib'] >= 12048,
+            'Memory retry was not admitted once, in isolation, above its resource bound')
+    stem = BASE + '/build/receipts/history/' + name + '.' + envelope['failed_receipt_sha256']
+    require(envelope['history'] == {
+        'receipt': {'path': stem + '.json', 'sha256': envelope['failed_receipt_sha256']},
+        'log': {'path': stem + '.log', 'sha256': envelope['failed_log_sha256']}}, 'Failed history identity differs')
+    require(('sourceReplay' in first) == ('sourceReplay' in q), 'Recursive replay evidence was dropped or invented')
+    if 'sourceReplay' in q:
+        old, new = first['sourceReplay'], q['sourceReplay']
+        require(old['kind'] == 'fresh-compiler' and old['strictInvocation'] is False
+                and old['before'] == old['after'] == new['before'] == new['after']
+                and new['kind'] == old['kind'] and new['strictInvocation'] is False
+                and old['started_unix_time'] == start and finite_number(old['finished_unix_time'])
+                and finish <= old['finished_unix_time'] <= admission['unix_time']
+                and new['started_unix_time'] == retry_start and finite_number(new['finished_unix_time'])
+                and retry_finish <= new['finished_unix_time'],
+                'First recursive source replay is unstable or changed')
+    return 10000, {'module': name, 'baseline_memory_mib': baseline, 'retry_memory_mib': 10000,
+                   'failed_receipt_sha256': envelope['failed_receipt_sha256'],
+                   'failed_log_sha256': envelope['failed_log_sha256']}
+
+
 def check_receipt(name, q, dag, inventory, strict, forced, certificates, run, identity):
     node = dag['modules'][name]
     require(q['module'] == name and not q.get('verificationKind'), 'Not a direct compiler receipt: ' + name)
@@ -180,7 +265,8 @@ def check_receipt(name, q, dag, inventory, strict, forced, certificates, run, id
             'Receipt package settings differ: ' + name)
     require(q['cwd'] == node['root'] == REPO, 'Unexpected project compiler working directory: ' + name)
     is_strict = name in strict
-    command = [LEAN, '-j1', '-M' + str(memory_mib(name)), *options]
+    budget, retry = checked_receipt_budget(name, q, node, is_strict)
+    command = [LEAN, '-j1', '-M' + str(budget), *options]
     if is_strict:
         command.append('-DwarningAsError=true')
     paths = artifact_paths(node['output'])
@@ -198,6 +284,9 @@ def check_receipt(name, q, dag, inventory, strict, forced, certificates, run, id
         require(all(ci[key] == identity[key] for key in identity)
                 and run['started_unix_time'] <= start <= finish <= run['finished_unix_time'],
                 'Forced module is not fresh in the authenticated run: ' + name)
+        if retry is not None:
+            require(run['started_unix_time'] <= q['memoryRetry']['failed_ci']['started_unix_time'],
+                    'Forced module first memory attempt predates the authenticated run: ' + name)
     if name in certificates:
         replay = q['sourceReplay']
         require(replay['kind'] == 'fresh-compiler' and replay['strictInvocation'] is is_strict
@@ -206,6 +295,7 @@ def check_receipt(name, q, dag, inventory, strict, forced, certificates, run, id
         require(replay['started_unix_time'] == start and finite_number(replay['finished_unix_time'])
                 and finish <= replay['finished_unix_time'] <= run['finished_unix_time'],
                 'Invalid recursive replay time window: ' + name)
+    return retry
 
 
 def audit_summary(log, source, targets):
@@ -374,7 +464,7 @@ def verify(root, run_id, run_attempt, workflow_commit):
     for path, digest in configs.items():
         require(snapshot[path] == digest, 'Bootstrap configuration differs')
     certificates = replay_certificates(dag, order, affected)
-    replay_rows = []
+    replay_rows, memory_retries = [], []
     for name in order:
         node, row = modules[name], inventory[name]
         require(re.fullmatch(r'[A-Za-z_][A-Za-z_0-9.]*', name)
@@ -397,7 +487,9 @@ def verify(root, run_id, run_attempt, workflow_commit):
             q = read(row['receipt'])
             require(files[row['receipt']]['sha256'] == row['receipt_sha256']
                     and files[row['log']]['sha256'] == q['log_sha256'], 'Raw receipt/log fingerprint differs')
-            check_receipt(name, q, dag, inventory, strict, forced, certificates, run, identity)
+            retry = check_receipt(name, q, dag, inventory, strict, forced, certificates, run, identity)
+            if retry is not None:
+                memory_retries.append(retry)
             if name in affected:
                 replay_rows.append({'module': name, 'receipt': BASE + '/build/receipts/' + name + '.json',
                                     'receipt_sha256': row['receipt_sha256'], 'certificate': certificates[name]})
@@ -428,6 +520,7 @@ def verify(root, run_id, run_attempt, workflow_commit):
             'proof_source_commit': SOURCE_HEAD, 'source_dag_sha256': dag_sha,
             'implementation_digest': IMPLEMENTATION_DIGEST, 'counts': EXPECTED_COUNTS,
             'audit_summary': audit['SUMMARY'][0], 'required_public_kinds_checked_in_frozen_lean_audit': len(required),
+            'memory_retries': memory_retries,
             'total_artifact_bytes': manifest['total_artifact_bytes']}
 
 
