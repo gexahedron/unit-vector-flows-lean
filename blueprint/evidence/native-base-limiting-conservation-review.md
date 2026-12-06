@@ -271,9 +271,9 @@ claims remain separate. The current scope below supersedes any broader reading
 of the historical remaining-attachment caveats. No manuscript correction or
 conservation source/fingerprint change is indicated by these additions.
 
-### Current compatibility: native Maslov and proper-stage quotient coverage
+### Historical compatibility checkpoint: native Maslov and proper-stage quotient coverage
 
-The current upstream baseline is
+The upstream baseline at this checkpoint was
 `19b9519df9f6eda78c67d20b1b043022a3a378d1`, merged into proof HEAD
 `a120a81e2384bec4c911821273b1e823741b1632`. Relative to `9fc06f4`, it adds eleven
 Lean modules and extends `NativeCylindricalJointCapAssembly.lean`. None of those
@@ -287,7 +287,7 @@ fingerprint below are unchanged.
 
 The exact records and reviewed hashes of `energy-equality`,
 `class-stabilization` and `mixed-regularity--selected-weight` remain unchanged
-in the active graph, catalogue and source audit. The upstream graph now has
+in the active graph, catalogue and source audit. The upstream graph then had
 608 actions and 1,404 prerequisite arrows: 489 Formalized, 114 Open and
 5 Conditional. It credits the retained cylindrical diagonal transfer and the
 proper-stage native quotient coverage, and adds a separate Open base-stage
@@ -360,12 +360,12 @@ centre theorem restricts exactly the retained section, keeps one chosen phase
 slice, constructs nearby-zero orbit vectors, regular sliced coordinates and
 smooth phase fixing. The upstream action
 `mixed-regularity--native-quotient-coverage` is consequently Formalized for
-`stage ≠ ∅`. The newly split
-`mixed-regularity--base-native-quotient-coverage` remains Open with the same
-family and weight. That action asks for the realized-chart interface at the
-base stage, including the full nearby-zero slice/index clauses. An
-`ObservedNativeQuotientAt` chart is an available constituent, but its existence
-alone is not the closing theorem in that stronger interface. No smooth
+`stage ≠ ∅`. At this checkpoint the newly split
+`mixed-regularity--base-native-quotient-coverage` was Open with the same
+family and weight. Its requested realized-chart interface includes the full
+nearby-zero slice/index clauses. An `ObservedNativeQuotientAt` chart alone
+did not close that stronger interface; the later full construction is credited
+in the latest checkpoint below. No smooth
 transition atlas between centres is added as an extra obligation: the
 consumer coverage interfaces use the original topological quotient charts.
 
@@ -375,11 +375,13 @@ cap, together with the existing joint Fredholm windows, false/image end-weight
 properties, planar inverses and seed-reference continuation package. The
 retained diagonal transfer is separately Formalized for the literal retained
 families, conditional on the original end-regularity premise and under its
-uniform cap. The whole `cylindrical-test-curves--end-family-weight-cap` action
-still has its member continuation final-frame/rate and family-window
-attachment; member end-spectral realizations themselves are no longer a
-missing constituent. These upstream contributions keep their own proof credit
-and evidence boundaries.
+uniform cap. At this checkpoint the whole
+`cylindrical-test-curves--end-family-weight-cap` action still required the
+member final-frame/rate and full window assembly; member end-spectral
+realizations were already available. The latest checkpoint below records the
+completed cap and the distinct continuation-homotopy scope that it does not
+claim. These upstream contributions keep their own proof credit and evidence
+boundaries.
 
 The compositions in this subsection are source-checked interface comparisons.
 This review adds no compiled corollary, adopts no new compiler receipt and
@@ -388,7 +390,7 @@ run and its provider, offline and final-checkout acceptance remain pending as
 described above. No conservation hypothesis, fingerprint, paper passage or
 other contributor's lane is changed by this compatibility refresh.
 
-### Latest compatibility checkpoint: main `25c6a09`
+### Compatibility checkpoint: main `25c6a09`
 
 Reviewed main `25c6a09df9f53d61788f7c3042b6f4b88a4789dc` is merged at proof HEAD
 `3446f763d09d4c937a1514164f627f11d0fe1819`. Earlier compatibility checkpoints
@@ -412,6 +414,83 @@ and matching centres. It constructs none of those changes or equations for
 the prescribed base charts and has no current consumer outside its own file.
 The remaining base obligation is that concrete chart/change/equation
 attachment. This checkpoint adds no compiler credit or status promotion.
+
+### Latest compatibility checkpoint: base coverage and the cylindrical weight cap
+
+Reviewed main `f96b15250e07d95df2c95f76db7aa7f511c15c0d` is merged at proof HEAD
+`11986ed92f5686adc6f5546f5d5c7e50232a3bfa`. Relative to `25c6a09`, eleven Lean
+modules are added and no existing Lean source changes. None of the additions
+occurs in the recorded 11,608-module conservation DAG or its import list. All
+3,316 project source hashes and three root configuration hashes match, and
+the external dependency pins are unchanged. The exact three reviewed action
+contracts and their catalogue/audit copies, implementation and audit sources,
+and unique fingerprint are unchanged. The current-main integration baseline
+and all fifteen documentation anchors pass. The manuscript, protected frozen
+records and geometry, builder and template are unchanged by this delta.
+
+The graph retains 608 actions and 1,404 arrows, now with 493 Formalized,
+110 Open and 5 Conditional. Upstream promotes only
+`mixed-regularity--base-native-quotient-coverage` and
+`cylindrical-test-curves--end-family-weight-cap`, preserving both original
+contracts and prerequisite lists. Both are now Formalized; the earlier Open
+descriptions above record their historical checkpoints.
+
+**Base realized native quotient coverage is available at our original weight.**
+`NativeBaseStage.baseStage_realizedNativeQuotients_of_originalLocalPacket`
+constructs a `StripChart.Realized` covering every original base quotient point,
+for every complete base chord pair and every ordinary member, from the supplied
+`OriginalLocalPacket`, `BaseModelWeightCap` and `δ < cap`. The ambient end jets
+and a rate above the existing `δ` are derived from that packet. The proof uses
+the certified completed section's established onto/Fredholm properties,
+constructs the same-phase native embedding and nearby shift orbits, and supplies
+the full realized-chart clauses, including the sliced derivative/index data at
+nearby zeros. No extra ambient-rate cap, index or isolation premise, smaller
+weight, or second packet selection is imposed. Our
+`selectedWeightOrder_with_originalPacket_limitingIndex` already returns its
+packet and base-cap hypotheses, so this producer applies directly to the same
+`F`, `aL`, `δ` and every `P` retained by that selector.
+
+**The full retained-member weight cap is available before selection.**
+`NativeCylindricalCommonWeightPicker.exists_completeCylindricalWeightCap`
+combines both end-weight properties, all joint ordinary member windows, the
+three buffered planar inverse bounds, compact physical/final-frame spectral
+realizations with the same gaps, compact member rates, and the actual cylindrical
+member endpoint spectra/rates for both required profiles. It also retains the
+every-certified-product-frame bound, conditional diagonal transfer and the
+existing seed-reference continuation package. The compact and cylindrical
+member rate transports keep the original witness rates while restricting
+neighbourhoods inside the common protected sets.
+
+For compatibility with conservation, first obtain this positive cap `β` for
+the fixed cylindrical height, collar and literal families. Pass that `β` to
+`selectedWeightOrder_with_originalPacket_limitingIndex`, then apply the cap's
+universal conclusion to the returned literal `δ`, `F` and `aL`. This preserves
+our `LocalIndexSystem`, base cap and every other field of that one original
+selection while adding `OriginalPacketCylindricalWeight`. Invoking a second
+packet picker is unnecessary. With the stated `CollarEscapes` hypothesis,
+`endTuple_and_diagonal_residual_of_originalPacketWeight` also gives one residual
+set of end parameters carrying the end-tuple regularity and both diagonal
+transfer conclusions at this same weight.
+
+The remaining base index attachment concerns the exact prescribed realized
+product-chart derivative and any comparison with the certified completed
+section or our `selectedBaseSection`. These additions supply no such local
+section change or commuting equation; `local-index-gluing--base-stage` and
+`strip-compactness--isolated-index-one` remain Open at this checkpoint. Generic
+base quotient coverage and certified-section onto are no longer missing
+ingredients. Separately, the cylindrical cap does not construct continuation
+homotopies with the selected-member endpoint values or establish windows and
+estimates for those moving-boundary/homotopy equations. Its ordinary member
+windows and endpoint rates must not be described as still unproved. The active
+selected-comparison and diagonal-assembly claims, and the remaining final
+all-strip member selection, retain their separate owners and scope.
+
+The two same-selection compositions above are source-checked interfaces, not
+new compiled corollaries. Their upstream proofs retain their own evidence and
+credit; this review adopts no new compiler outputs. Our two conservation
+actions remain Open pending the existing fifth hosted run and all final
+acceptance gates. No conservation source, hypothesis, fingerprint, paper passage
+or verification pin changes in this compatibility refresh.
 
 ## Historical local verification observations (before the workspace reset)
 

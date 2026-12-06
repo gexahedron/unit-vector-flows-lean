@@ -14,8 +14,8 @@
   "activeNodeCount": 608,
   "activeEdgeCount": 1404,
   "statusCounts": {
-    "proved": 491,
-    "open": 112,
+    "proved": 493,
+    "open": 110,
     "conditional": 5
   },
   "partitionVerdicts": {
@@ -41904,30 +41904,31 @@
       ]
     },
     "cylindrical-test-curves--end-family-weight-cap": {
-      "nodeSha256": "b2eb4168b49dbf452e25f44da23a4fc3e515aca7ec537cd95eba787b42647f98",
+      "nodeSha256": "5361e516c2a4db3ee4d60a4ce6416335490f4a2c80f8f0b695d3ec2e42cfdd21",
       "reviewBasis": [
-        "cylindricalRegularityDecision",
-        "cylindricalEndRegularityDecision",
-        "cylindricalFalseEndRegularity",
-        "cylindricalRetyping",
-        "cylindricalImageEndRegularity",
-        "cylindricalEndTupleRegularity",
-        "cylindricalDiagonalSplit"
+        "retainedCylindricalMemberWeightCap"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Unconditional/CylindricalFredholm/Main.lean",
-          "declaration": "familyCountCap",
-          "line": 77,
-          "materialHypotheses": "None.",
-          "role": "statement"
+          "path": "JainFirst/Pairwise/NativeCylindricalMemberRateTransport.lean",
+          "declaration": "exists_uniformRate_cylindricalMembers",
+          "line": 317,
+          "sourceSha256": "765f3d16476229b02da43d2e94a553006a0bdbcef61c5b47dc15ae50ad77ef9a",
+          "materialHypotheses": "Preserve the actual coefficient germs, physical chord/frame and same end rates on every literal cylindrical member."
         },
         {
-          "path": "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",
-          "declaration": "Capped",
-          "line": 124,
-          "materialHypotheses": "Definition: a positive cap below which the property holds.",
-          "role": "statement"
+          "path": "JainFirst/Pairwise/NativeCylindricalMemberCapAssembly.lean",
+          "declaration": "exists_jointRetainedCap_with_memberSpectralRates",
+          "line": 229,
+          "sourceSha256": "3d4286bbdf606312364d3283fa5b7569be6fedc2e864952ece4ca63efb11d026",
+          "materialHypotheses": "One cap for every compact end member and every outgoing/required incoming cylindrical member, after the fixed collar and before any parameters or weight, combining genuine member spectra and rates, native Fredholm windows, all three planar gaps, both end-weight bounds and the proved continuation cap."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalCommonWeightPicker.lean",
+          "declaration": "exists_completeCylindricalWeightCap",
+          "line": 122,
+          "sourceSha256": "47f24fc935199a9b0659336044bf0963e40009ee26669e8e7e32ceaa2962775a",
+          "materialHypotheses": "Retain the same end members and weight through the original packet selector and intersect the certified frame and diagonal-transfer bounds before selection."
         }
       ]
     },
@@ -43678,24 +43679,46 @@
       ]
     },
     "mixed-regularity--base-native-quotient-coverage": {
-      "nodeSha256": "84a5fcc39c828dbf08fe72f82057d438e9dd27124c33e20866e2e1eac9712223",
+      "nodeSha256": "e7c845a209147f3aff155ece282c5abd0871c9529fb3b9e611a8d41c77e04a27",
       "reviewBasis": [
-        "properStageNativeQuotientCoverage"
+        "nativeRecoveryIndex",
+        "nativeBaseStageRealizedQuotientCoverage"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/NativeInterface/V2/Strips.lean",
-          "declaration": "StripChart.Realized",
-          "line": 123,
-          "materialHypotheses": "Definition (the form of the statement): a realized section; native representatives of the zeros on the slice with the chart maps; the quotient chart on the zeros on the slice inside the region, sending each to the class of its strip; at every zero the translation vector with nonvanishing slice, the sliced surjectivity and the index drop by one.",
-          "role": "statement"
+          "path": "JainFirst/Unconditional/StageGluing/BaseCorrection/Onto/Base.lean",
+          "declaration": "baseSectionOnto",
+          "line": 140,
+          "sourceSha256": "584277f6f3d938c909e3e40a1dc1aafc5b850e3bb020d45363289f1310554f58",
+          "materialHypotheses": "Surjectivity of the literal completed physical section for every original base strip under the packet and model cap."
         },
         {
-          "path": "JainFirst/Unconditional/StageGluing/BaseCorrection/InterfacesBase.lean",
-          "declaration": "BaseSectionOnto",
-          "line": 79,
-          "materialHypotheses": "Definition (an input): under the original local packet at δ and a base model cap above δ, the linearization of every completed physical section with certified tails of every base strip is onto.",
-          "role": "statement"
+          "path": "JainFirst/Pairwise/NativeBaseStageNearbyShiftOrbits.lean",
+          "declaration": "exists_completedPhysicalSection_nearbyShiftOrbits",
+          "line": 70,
+          "sourceSha256": "5279e26f874f17f1fe90278c83746f6151fd8908517a0e708c189494d3066bc8",
+          "materialHypotheses": "Raw physical shift jets at every nearby zero with nonzero value of the same slice."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStageRealizedQuotient.lean",
+          "declaration": "exists_baseStage_realizedSlice_of_endJets",
+          "line": 61,
+          "sourceSha256": "0df46b017b3e6e5b063fc59d66927a6c37250076928e219007b2bba83232b52b",
+          "materialHypotheses": "Construct the realized original native quotient chart from the certified physical section at the unchanged weight."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStagePacketAmbientEndJets.lean",
+          "declaration": "baseStage_ambientQuotientEndJets_of_originalLocalPacket",
+          "line": 204,
+          "sourceSha256": "960c5d36b8c8439b3c6fd5220719ec54bad3fcd82d1897aa393abebf3b0e7d95",
+          "materialHypotheses": "Per-chord-pair ambient jets above the original analysis weight directly from the accepted local packet, without adding a uniform graph-level cap."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStageOriginalPacketQuotient.lean",
+          "declaration": "baseStage_realizedNativeQuotients_of_originalLocalPacket",
+          "line": 68,
+          "sourceSha256": "87c96ec2ce02a33039041b7ec9d0540e9c21101031f400c70248ea83c19a1368",
+          "materialHypotheses": "Cover every native quotient point of every base chord pair of the supplied ordinary-stage member at the supplied original packet weight without imposing further hypotheses."
         }
       ]
     }
@@ -45301,7 +45324,14 @@
     "JainFirst/Unconditional/CylindricalRegularity/Aligned/Stationary.lean": "cf904c67cc41ec73ddb5d1364d0ff256b6b9494ae19ffc1f3fcfdd22f5f75612",
     "JainFirst/Unconditional/CylindricalRegularity/Aligned/Main.lean": "414009868bdfd07c40444bc4531d096c1e87c6cfde8e125a679d7f2b70c640e6",
     "JainFirst/Unconditional/CylindricalRegularity/Aligned/Audit.lean": "4ffb49d6e2ad6f444d3d6c00ce5bce26dece453ae1726fc5d4336161c1bf2c8c",
-    "JainFirst/Unconditional/CylindricalRegularity/Aligned/Cross.lean": "1c8521313411f73c5d5a67995cbb48b8cdd6ef07a89fa3995572a695fac8cf00"
+    "JainFirst/Unconditional/CylindricalRegularity/Aligned/Cross.lean": "1c8521313411f73c5d5a67995cbb48b8cdd6ef07a89fa3995572a695fac8cf00",
+    "JainFirst/Pairwise/NativeBaseStageNearbyShiftOrbits.lean": "5279e26f874f17f1fe90278c83746f6151fd8908517a0e708c189494d3066bc8",
+    "JainFirst/Pairwise/NativeBaseStageRealizedQuotient.lean": "0df46b017b3e6e5b063fc59d66927a6c37250076928e219007b2bba83232b52b",
+    "JainFirst/Pairwise/NativeBaseStagePacketAmbientEndJets.lean": "960c5d36b8c8439b3c6fd5220719ec54bad3fcd82d1897aa393abebf3b0e7d95",
+    "JainFirst/Pairwise/NativeBaseStageOriginalPacketQuotient.lean": "87c96ec2ce02a33039041b7ec9d0540e9c21101031f400c70248ea83c19a1368",
+    "JainFirst/Pairwise/NativeCylindricalMemberRateTransport.lean": "765f3d16476229b02da43d2e94a553006a0bdbcef61c5b47dc15ae50ad77ef9a",
+    "JainFirst/Pairwise/NativeCylindricalMemberCapAssembly.lean": "3d4286bbdf606312364d3283fa5b7569be6fedc2e864952ece4ca63efb11d026",
+    "JainFirst/Pairwise/NativeCylindricalCommonWeightPicker.lean": "47f24fc935199a9b0659336044bf0963e40009ee26669e8e7e32ceaa2962775a"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -47601,5 +47631,19 @@
       "path": "blueprint/evidence/cylindrical-aligned-regularity-referee.md",
       "sha256": "fc3f0026ff96e0b1080cdb1eeb90877d518a953ecff5c354a0bbf55e9d98c782"
     }
+  },
+  "nativeBaseStageRealizedQuotientCoverage": {
+    "actions": [
+      "mixed-regularity--base-native-quotient-coverage"
+    ],
+    "verification": "evidence/native-base-stage-realized-quotient-coverage.json",
+    "change": "Open to Formalized; no graph or layout changes."
+  },
+  "retainedCylindricalMemberWeightCap": {
+    "actions": [
+      "cylindrical-test-curves--end-family-weight-cap"
+    ],
+    "verification": "blueprint/evidence/cylindrical-retained-member-weight-cap.json",
+    "change": "Open to Formalized; no graph or layout changes."
   }
 }
