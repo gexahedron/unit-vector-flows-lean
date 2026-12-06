@@ -71,6 +71,7 @@ theorem retainedAllStageIndex_proper {stage : Finset E} (hs : stage ≠ ∅)
       (fderiv ℝ (selectedSection G φ P hw hs u).chart.sectionMap 0).index := by
   simp [retainedAllStageIndex, hs]
 
+omit [DecidableEq V] in
 /-- The base branch is also the index of its same actual native section,
 with the original full compactified map and realized geometric residual. -/
 theorem retainedAllStageIndex_base_actual

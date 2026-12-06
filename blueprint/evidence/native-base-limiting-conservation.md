@@ -129,6 +129,8 @@ The contribution consists of ten additive implementation modules and one exhaust
 
 The independent [mathematical and source review](native-base-limiting-conservation-review.md) records the exact source fingerprint, paper fit and consumer boundaries. Strict compilation, exact source/import/configuration/artifact receipts and the resulting declaration totals will be attached before acceptance.
 
+The acceptance gate also requires fresh local compiler runs for every module transitively affected by the retained-frame, retained-interface and all-stage-core source changes. Each such run binds the complete recursive source graph, configurations and compiler before and after compilation. Equality of an intermediate artifact's bytes is insufficient: a changed transitive definition can otherwise leave a stale descendant receipt apparently reusable. The policy, all affected receipts and logs, and the verifier are retained with the final evidence.
+
 After those gates pass, exactly `energy-equality` and `class-stabilization` are eligible for promotion. Their statements, assumptions and existing mathematical prerequisites remain unchanged. The approved frozen graph geometry at the current integration baseline is preserved, including the upstream `8691c2a` restructuring. Current active records and historical proof credit are retained; retired action records are not reactivated.
 
 The result does not construct the full compactified moduli spaces, actual broken or disc collar coverage, collar coherence, the geometric weighted square identity, or the final common finite-count witness. Those actions remain separate. The completed upstream exterior-surjectivity, correction-family and recovery results retain their own proof credit. The full Jain theorem remains open.

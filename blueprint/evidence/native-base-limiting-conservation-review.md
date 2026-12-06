@@ -3,9 +3,10 @@
 ## Review status and source identity
 
 This is an independent mathematical and contract review of the ten implementation
-modules listed below. The reviewed source snapshot is repository HEAD
-`65cef68952af749d71d5565b51740b56b3a61291`, including upstream main `68a0696`.
-The ten-source fingerprint, rather than HEAD alone, identifies the reviewed
+modules listed below. The reviewed source snapshot is the working tree at
+repository HEAD `f5a67bd29b15cc421dfa8f810cea4987dcf0d854`, including upstream
+main `68a0696` and the additional scoped Core omission described below. The
+ten-source fingerprint, rather than HEAD alone, identifies the reviewed
 implementations.
 
 **Source-review conclusion:** no mathematical or same-witness contract blocker
@@ -28,6 +29,16 @@ runtime validation. The reviewer inspected the immutable runtime snapshot
 it records those exact six `strict_roots_done`, 11,608 total modules, 10,988
 accepted modules at that checkpoint, and `failed = false`. It is evidence of
 partial current acceptance, not completion of the remaining strict roots or audit.
+
+A subsequent replay attempt briefly reinstated Selection using its unchanged
+pre-frame receipt: a direct-input cache shortcut failed to require fresh checks
+after transitive frame-source changes. That seventh current-pass credit was
+withdrawn. The six unaffected strict roots listed here retain their current
+credit. The runtime correction forces 14 transitively affected modules to be
+checked afresh and adds recursive source-DAG certificates; the invalidation
+correction is separately reviewed by `claims_audit`. This review does not count
+the withdrawn shortcut result as a new strict pass. Selection, corrected Core,
+the two extraction implementations and the exhaustive audit remain pending.
 
 | Implementation | Strict result at this checkpoint | Original elapsed seconds |
 | --- | --- | --- |
@@ -55,12 +66,15 @@ recommendation below is conditional on successful strict checks of all the exact
 accepted sources and validation of their current imported closure.
 
 Relative to the immediately preceding ten-source fingerprint
-`273710a2f45896ea37effe11e40ba21c50c1f2abfacfdf9e0f7aa036669d17ca`, only
-`NativeAllStageLowDimConservation.lean` has changed: two scoped
-`omit [DecidableEq V] in` commands remove unused section assumptions from
-`retainedAllStageIndex_base` and `retainedAllStageIndex_proper`. The other nine
-implementation hashes are unchanged. These changes add no premise and alter no
-proof expression or witness.
+`14d22a8e3e451d18ea4dfb05ffd15c660ceaf5b316a75faeb30807a5847452da`, only
+`NativeAllStageLowDimConservation.lean` has changed: a third scoped
+`omit [DecidableEq V] in` now precedes `retainedAllStageIndex_base_actual`.
+The earlier two scoped omissions on `retainedAllStageIndex_base` and
+`retainedAllStageIndex_proper` removed the inherited use of that section
+assumption, so the actual-base identity's unused assumption was exposed on
+retry. The other nine implementation hashes are unchanged. These omissions
+add no premise and alter no proof expression or witness; the completed
+mathematical and consumer-contract review is unchanged.
 
 Earlier compiler fixes in Index omit five unused
 section `[DecidableEq V]` assumptions and use `simpa [hIndex]` to simplify the
@@ -552,12 +566,12 @@ normalized.
 | 5 | `JainFirst/Pairwise/NativeBaseStageLimitingSelection.lean` | `dcf6a3b142bed8eba9f37fbc82a52ffb57f5f4bdb15bf3101d7f4c476ee86500` |
 | 6 | `JainFirst/Pairwise/NativeBaseStageLimitingProfiles.lean` | `a9ef547e7e288c9cd2a1515040475dc83254256ae72ed90f069c1bf4d32006c9` |
 | 7 | `JainFirst/Pairwise/NativeBaseStageLimitingConservation.lean` | `f65b71bb6f5c27031f820cbcc27e88ed318c98d302e5fc9f65bb898153fa41ac` |
-| 8 | `JainFirst/Pairwise/NativeAllStageLowDimConservation.lean` | `7d2b5e71c021939f7c2eba4f6152d0e68a5ee5c23bdd982c71901fd925a87337` |
+| 8 | `JainFirst/Pairwise/NativeAllStageLowDimConservation.lean` | `ece3e2777ad57fa250356a33fde1632289d336c872db43c6b37fb85a48544643` |
 | 9 | `JainFirst/Pairwise/NativeBaseStageLimitingEnergyBound.lean` | `27699af5a7dbbeff13ad31c7e0edb7f5cfe9b3b23aee2c81b020d8bfb594cf85` |
 | 10 | `JainFirst/Pairwise/NativeAllStageLowDimConservationSelection.lean` | `ddcb79452cdc81267c9965609ae2fb605a8c6e2b9dccea1a37f07ea1607efe60` |
 
 Aggregate digest:
-`14d22a8e3e451d18ea4dfb05ffd15c660ceaf5b316a75faeb30807a5847452da`.
+`f04732fe70046d9fe18e126d1044e2930eceb9e45acf3662b14b73562f229a0a`.
 
 Reproduce from the repository root with Python:
 
