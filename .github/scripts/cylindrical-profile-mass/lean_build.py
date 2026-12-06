@@ -58,7 +58,9 @@ OWNED_ROOT_RESOURCE_MODULES=frozenset({
 # in run47651980138; its next invocation is explicitly isolated at10000 MiB.
 # Eleven additional inherited cases already failed4096/passed10000 in base
 # run47634734963. Exact source/receipt/log evidence is in resource-evidence.json.
-# These twelve observed inherited cases are distinct from the six owned roots.
+# These fifteen observed inherited cases are distinct from the six owned roots.
+# Three further CobordismFixedBoundary dependencies hit the same limit in
+# run47654496793; their next invocations are explicitly isolated at10000 MiB.
 # Each receipt records the memory cap used by its exact compiler command.
 ISOLATED_MODULES={'JainFirst.DiscRotatingFredholm',
                   'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
@@ -66,6 +68,9 @@ ISOLATED_MODULES={'JainFirst.DiscRotatingFredholm',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripTrace',
                   'JainFirst.Pairwise.NativeCylindricalOriginalEndSplitData',
+                  'JainFirst.Pairwise.CobordismFixedBoundaryCertifiedAmbientFrame',
+                  'JainFirst.Pairwise.CobordismFixedBoundaryCommonEndJets',
+                  'JainFirst.Pairwise.CobordismFixedBoundaryCoefficientTail',
                   'JainFirst.Floer.RoundTrineDiscEndpointAcceptance',
                   'JainFirst.Native.CompactDiscTrineRange',
                   'JainFirst.Pairwise.TrineHeightTailC1',
@@ -89,6 +94,9 @@ def module_memory_mib(module):
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripTrace',
                   'JainFirst.Pairwise.NativeCylindricalOriginalEndSplitData',
+                  'JainFirst.Pairwise.CobordismFixedBoundaryCertifiedAmbientFrame',
+                  'JainFirst.Pairwise.CobordismFixedBoundaryCommonEndJets',
+                  'JainFirst.Pairwise.CobordismFixedBoundaryCoefficientTail',
                   'JainFirst.Floer.RoundTrineDiscEndpointAcceptance',
                   'JainFirst.Native.CompactDiscTrineRange',
                   'JainFirst.Pairwise.TrineHeightTailC1',
