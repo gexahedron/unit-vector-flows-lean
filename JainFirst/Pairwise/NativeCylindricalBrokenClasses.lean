@@ -123,8 +123,17 @@ theorem exists_selected_finite_class_subsequence
   have hChR (i : Fin (N + 1)) : chords i.succ = (p i).input := rfl
   have hChOut : chords 0 = output := rfl
   have hChIn : chords (Fin.last (N + 1)) = input := (hChR (Fin.last N)).trans hIn
-  let u (i : Fin (N + 1)) : Strip P (chords i.succ) (chords i.castSucc) :=
-    (p i).strip.withEqualEnds (hChR i).symm (hChL i).symm
+  let u (i : Fin (N + 1)) : Strip P (chords i.succ) (chords i.castSucc) := {
+    map := (p i).strip.map
+    atOutput := fun t ↦ ((p i).strip.atOutput t).trans
+      (congrArg (fun g : HamiltonianChord P L₀ L₁ ↦ g.val t) (hChL i).symm)
+    atInput := fun t ↦ ((p i).strip.atInput t).trans
+      (congrArg (fun g : HamiltonianChord P L₀ L₁ ↦ g.val t) (hChR i).symm)
+    atLower := (p i).strip.atLower
+    atUpper := (p i).strip.atUpper
+    smooth := (p i).strip.smooth
+    equation := (p i).strip.equation
+    finiteEnergy := (p i).strip.finiteEnergy }
   let K' : Set M := K ∪ ⋃ i, range (p i).strip.map
   have hK' : IsCompact K' := hK.union (isCompact_iUnion fun i ↦
     isCompact_range (p i).strip.map.continuous)
@@ -144,8 +153,7 @@ theorem exists_selected_finite_class_subsequence
     retracts hK' hC₀ hC₁ (w ∘ σ) hwK' chords hChOut hChIn u huK'
     center R hR hRtop (fun i n ↦ (hGap i n).le) hBody' hPhysL hPhysR hPhysM'
   refine ⟨σ, hσ, ?_⟩
-  have hC (i : Fin (N + 1)) : (u i).polygonClass = (p i).strip.polygonClass :=
-    (u i).polygonClass_eq_of_map_eq (p i).strip rfl
+  have hC (i : Fin (N + 1)) : (u i).polygonClass = (p i).strip.polygonClass := rfl
   simpa only [hC, Function.comp_apply] using hClass
 
 /-- The original selected sequence eventually has exactly the sum of its

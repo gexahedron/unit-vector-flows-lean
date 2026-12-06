@@ -131,10 +131,10 @@ theorem retained_crossIncoming_original_weights {δ : ℝ} (he : edge ∉ s)
     {K : Type} [Field K] (f : E → Kˣ) :
     ∃ (hn : ∀ n, (u n).Nonstationary)
       (hp : ∀ i, (profiles i).strip.Nonstationary), ∀ᶠ n in atTop,
-      originalWeight f (stripPoint A input output ⟨u n, hn n⟩).polygonClass =
-        originalWeight f (stripPoint A (profiles 0).input (profiles 0).output
+      originalWeight f (NativeInterface.V2.stripPoint A input output ⟨u n, hn n⟩).polygonClass =
+        originalWeight f (NativeInterface.V2.stripPoint A (profiles 0).input (profiles 0).output
           ⟨(profiles 0).strip, hp 0⟩).polygonClass *
-        originalWeight f (stripPoint A (profiles 1).input (profiles 1).output
+        originalWeight f (NativeInterface.V2.stripPoint A (profiles 1).input (profiles 1).output
           ⟨(profiles 1).strip, hp 1⟩).polygonClass :=
   retained_crossIncoming_two_level_weight hQ W s p b selection he hEI hMass hReg
     hCross u hTwo hCost profiles hOrder hSmall originalExponent (Characters.circulationCharacter f)

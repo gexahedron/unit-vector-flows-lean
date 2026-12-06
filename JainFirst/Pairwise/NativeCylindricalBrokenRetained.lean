@@ -157,10 +157,10 @@ theorem retained_crossIncoming_two_level_weight {δ : ℝ} (he : edge ∉ s)
     (character : Multiplicative Z →* C) :
     ∃ (hn : ∀ n, (u n).Nonstationary)
       (hp : ∀ i, (profiles i).strip.Nonstationary), ∀ᶠ n in atTop,
-      character (Multiplicative.ofAdd (eval (stripPoint A input output ⟨u n, hn n⟩).polygonClass)) =
-        character (Multiplicative.ofAdd (eval (stripPoint A (profiles 0).input
+      character (Multiplicative.ofAdd (eval (NativeInterface.V2.stripPoint A input output ⟨u n, hn n⟩).polygonClass)) =
+        character (Multiplicative.ofAdd (eval (NativeInterface.V2.stripPoint A (profiles 0).input
           (profiles 0).output ⟨(profiles 0).strip, hp 0⟩).polygonClass)) *
-        character (Multiplicative.ofAdd (eval (stripPoint A (profiles 1).input
+        character (Multiplicative.ofAdd (eval (NativeInterface.V2.stripPoint A (profiles 1).input
           (profiles 1).output ⟨(profiles 1).strip, hp 1⟩).polygonClass)) := by
   have hC₀ : IsClosed L₀ := by
     rw [← hRange₀]

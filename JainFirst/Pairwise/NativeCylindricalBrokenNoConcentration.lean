@@ -32,10 +32,10 @@ set_option maxHeartbeats 3200000
 set_option synthInstance.maxHeartbeats 195000
 
 variable (D : Type) [Fintype D]
-local notation "Target" => CobordismFixedBoundaryAmbient (D → UnitSphere)
-local notation "Model" => (ModelWithCorners.prod
+local notation "Target" D:max => CobordismFixedBoundaryAmbient (D → UnitSphere)
+local notation "Model" D:max => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))
-local notation "form" => (nativeLiftedCollarForm.prod (sphereProductForm D))
+local notation "form" D:max => (nativeLiftedCollarForm.prod (sphereProductForm D))
 
 local instance brokenConcentrationExponent : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
@@ -46,10 +46,10 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁} [I₁.Boundaryless]
   [TopologicalSpace N₀] [ChartedSpace H₀ N₀] [IsManifold I₀ ∞ N₀]
   [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [IsManifold I₁ ∞ N₁]
-  (j₀ : SmoothEmbedding I₀ Model ∞ N₀ Target)
-  (j₁ : SmoothEmbedding I₁ Model ∞ N₁ Target)
-  {L₀ L₁ : Set Target} (hRange₀ : range j₀ = L₀) (hRange₁ : range j₁ = L₁)
-  {A : StripData form} {r η : ℝ}
+  (j₀ : SmoothEmbedding I₀ (Model D) ∞ N₀ (Target D))
+  (j₁ : SmoothEmbedding I₁ (Model D) ∞ N₁ (Target D))
+  {L₀ L₁ : Set (Target D)} (hRange₀ : range j₀ = L₀) (hRange₁ : range j₁ = L₁)
+  {A : StripData (form D)} {r η : ℝ}
   (selection : MixedStageCobordismRelativeUniformFamilySelection D j₀ j₁ hRange₀ hRange₁ A r η)
   {input output : HamiltonianChord A L₀ L₁}
 
@@ -63,7 +63,7 @@ theorem selected_profile_concentration_empty {δ : ℝ}
     (hReg : AllStripsRegular D j₀ j₁ hRange₀ hRange₁ selection δ)
     (hEnds : input ≠ output) (u : ℕ → Strip A input output)
     (hTwo : ∀ n, levelIndex D j₀ j₁ hRange₀ hRange₁ selection (u n) = 2)
-    {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] {e : Target → W}
+    {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] {e : Target D → W}
     {c : ℕ → ℝ} {χ : ℝ} (hχ : 0 < χ)
     (p : ConfinedSelectedStripProfile e u c χ) : p.concentration = ∅ := by
   by_contra hZ
@@ -87,7 +87,7 @@ theorem crossIncoming_profile_concentration_empty {δ R : ℝ} {hR : 0 < R}
     (hReg : AllStripsRegular D j₀ j₁ hRange₀ hRange₁ selection δ)
     (hCross : CrossIncomingEnds T input output) (u : ℕ → Strip A input output)
     (hTwo : ∀ n, levelIndex D j₀ j₁ hRange₀ hRange₁ selection (u n) = 2)
-    {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] {e : Target → W}
+    {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] {e : Target D → W}
     {c : ℕ → ℝ} {χ : ℝ} (hχ : 0 < χ)
     (p : ConfinedSelectedStripProfile e u c χ) : p.concentration = ∅ :=
   selected_profile_concentration_empty D j₀ j₁ hRange₀ hRange₁ selection

@@ -9,9 +9,11 @@ five cylindrical consumers, and the six original-character modules described
 below. The author/reviewer table records the independent reviews. The compact
 homotopy/retraction and confined sewing modules, their two audits, and the
 five common-character construction modules (background, trace, upper,
-remaining, and the global labelled evaluation), and the cylindrical neck
-consumer have passed strict checks. Complete-package
-compiler receipts, final origin inventories and final source fingerprints
+remaining, and the global labelled evaluation), and the cylindrical neck,
+class-conservation, no-concentration and quotient-weight consumers have
+passed strict checks: **15 of the 18 new Lean sources are accepted**.
+The two retained consumers and the native audit remain pending.
+Complete-package compiler receipts, final origin inventories and final source fingerprints
 are **pending**. This document does not certify a complete successful build
 or authorize a blueprint status change.
 
@@ -132,9 +134,12 @@ proof applies the upstream rigid-lane estimates to the entire left exterior
 tail and the entire right exterior tail, and derives uniform estimates on
 each complete internal neck. Convergence
 of a single slice alone is not used as a substitute for these estimates.
-The matching theorem identifies full chords; changing endpoint equality
-proofs through `withEqualEnds` leaves each profile map and its class
-unchanged.
+The matching theorem identifies full chords. The local sewing strip is
+constructed by copying the original profile's map, lower and upper sides,
+smoothness, equation and finite-energy fields, and transporting only its
+two endpoint proofs along those derived full-chord equalities. Its
+`polygonClass` is definitionally the original profile class; the final
+readback is `rfl`.
 
 The subsequent contradiction argument starts with an arbitrary subsequence
 on which class equality fails. `ConfinedSelectedStripProfile.subsequence`
@@ -174,6 +179,28 @@ tubes and full physical derivatives. It explicitly consumes:
 
 These are propositions about the same retained selection, not invitations
 to choose a new regular family or shrink an already retained weight.
+
+A read-only comparison with refreshed upstream `25c6a09` identifies a
+concrete route to discharge regularity during the initial selection.
+`Aligned.retainedStationaryActualRegularity` and
+`NativeCylindricalRetainedDiagonal.retainedDiagonalTransfer` provide
+uniform caps; the diagonal transfer additionally consumes regularity of
+the original compact ends. `Aligned.retainedCrossActualRegularity` supplies
+actual cross-strip regularity on a residual set of the original perturbation
+parameter. The retained diagonal datum agrees with `retainedData` by
+`retainedEndFamily_data`, so these interfaces use the same literal data and
+brane embeddings. The strip-class partition and
+`Conjugacy.levelRegular_of_actualStripStateRegular` can transfer the three
+classes to `AllStripsRegular` for the same selected physical family and
+the same weight. That upstream assembly must include the stationary and
+diagonal caps **before** choosing the weight, select a parameter with regular
+ends, and retain the member parameter in the cross-regular residual set.
+The current joint-cap assembly does not yet include both additional caps;
+finite, nondegenerate end chords alone do not assert end regularity. This
+package quantifies over already supplied parameters and weight, so it
+retains `AllStripsRegular` explicitly. No parameter is reselected, no retained
+weight is shrunk, and none of the three analytic premises is removed here.
+
 `RelativeChainEnergyIndex` supplies the source energy bound. It also proves
 the invariance of the selected full index under the actual longitudinal
 shifts. Thus the no-concentration proof applies the existing index-two
@@ -195,6 +222,25 @@ points of those same profiles. The theorem does not prove that every
 compactified boundary point has exactly two profiles, nor that each
 component has full index one. Those are separate boundary/extraction and
 index-attachment obligations.
+
+There is a precise **unimplemented downstream handoff** for that index
+attachment. In `Unconditional/CrossBlock/Energy/PairArea.lean`, `pairArea`
+is a linear map on exactly these original Bool-labelled classes and
+`strip_energy_eq_pairArea` reads back the physical energy. Its tangent
+transversality input is already available for the literal retained member
+from `retained_incoming_tangent_isCompl`, as used in
+`NativeCylindricalRigidAligned`. Applying that existing area map to the class
+sum gives energy conservation; matching the original full ends and applying
+`RelativeChainEnergyIndex` then gives total chain index two. Regularity and
+nonstationarity give positive level indices, and the existing
+`StripCompactness.index_two_components` gives one index-two level or two
+index-one levels when there are no bubble components. An actual boundary
+attachment must still establish at least two essential levels. The existing
+`NativeCylindricalRigidProfiles.chainIndex_le_source_of_energy_le` already
+provides a one-sided index budget sufficient for the two-level numerical
+conclusion once those levels are supplied; the new class theorem is not
+necessary for that older route. This report records a handoff, not a new
+energy or index theorem or a status claim for another lane.
 
 ## Comparison with the manuscript
 
