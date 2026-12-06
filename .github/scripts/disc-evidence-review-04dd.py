@@ -248,7 +248,12 @@ def audit_rows(log, spec):
     require(set(summaries[0]) == set(summary)
             and all(type(summaries[0][key]) is int for key in summary if key != "distinct_axioms"),
             "Invalid aggregate count fields")
-    require(summaries[0] == summary, "Aggregate summary differs from all declaration rows")
+    raw_axioms = summaries[0]["distinct_axioms"]
+    require(isinstance(raw_axioms, list) and all(isinstance(a, str) for a in raw_axioms)
+            and len(raw_axioms) == len(set(raw_axioms)) and set(raw_axioms) <= STD3,
+            "Invalid aggregate recursive axiom array")
+    normalized_summary = {**summaries[0], "distinct_axioms": sorted(raw_axioms)}
+    require(normalized_summary == summary, "Aggregate summary differs from all declaration rows")
     return origin_results, summary
 
 
@@ -325,6 +330,26 @@ def main():
                 "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb",
             "Compiler preparation binding differs")
     require(load_json("ci-cache-pin.json") == spec["restore_marker"], "Inherited checkpoint marker differs")
+    session = load_json("ci-session.json")
+    require(session["run_id"] == str(RUN) and session["run_attempt"] == str(ATTEMPT)
+            and session["source_commit"] == PROOF and session["helper_branch"] == PRODUCER_BRANCH
+            and session["logical_base"] == BASE, "Private producer session identity differs")
+    adoption = load_json("checkpoint-adoption.json")
+    pin = spec["checkpoint"]
+    require(adoption["schema"] == "jain-" + STEM + "-checkpoint-transport/v1"
+            and all(adoption[key] == pin[key] for key in
+                    ("archive_sha256", "inventory_sha256", "tar_sha256", "uncompressed_bytes"))
+            and adoption["files_verified"] == pin["file_count"]
+            and adoption["total_regular_members"] == pin["file_count"] + 1
+            and adoption["appended_inventory_sha256"] == pin["inventory_sha256"],
+            "Inherited checkpoint transport record differs")
+    inherited_provider = adoption["provider"]
+    require(inherited_provider["id"] == pin["artifact_id"]
+            and inherited_provider["size_in_bytes"] == pin["archive_bytes"]
+            and inherited_provider["digest"] == "sha256:" + pin["archive_sha256"]
+            and inherited_provider["workflow_run"]["id"] == pin["run_id"]
+            and inherited_provider["workflow_run"]["head_sha"] == pin["head_sha"],
+            "Retained inherited provider binding differs")
     closure = load_json("current-closure.json")
     parsed = load_json("exact-import-closure.json")
     require(parsed["compiler_sha256"] == COMPILER
@@ -343,6 +368,14 @@ def main():
                 file_hash("ci-bootstrap/external-artifacts.json"), "Inherited external foundation differs")
     config = {LOGICAL_REPO + "/" + p: h for p, h in spec["configuration_files"].items()}
     package_manifest = load_json("proof-source/lake-manifest.json")
+    require(bootstrap["repository"]["head"] == PROOF
+            and bootstrap["ci"]["GITHUB_RUN_ID"] == str(RUN)
+            and bootstrap["ci"]["GITHUB_RUN_ATTEMPT"] == str(ATTEMPT)
+            and bootstrap["ci"]["GITHUB_SHA"] == workflow_commit
+            and set(bootstrap["packages"]) == {p["name"] for p in package_manifest["packages"]}
+            and all(bootstrap["packages"][p["name"]]["revision"] ==
+                    bootstrap["packages"][p["name"]]["head"] == p["rev"]
+                    for p in package_manifest["packages"]), "External package/source identity differs")
     roots = {LOGICAL_REPO} | {LOGICAL_REPO + "/.lake/packages/" + p["name"]
                                for p in package_manifest["packages"]}
     project = {m for m, n in closure.items() if n["root"] == LOGICAL_REPO}
@@ -490,6 +523,9 @@ def main():
         receipt = receipts[module]
         node = closure[module]
         output, source = node["output"], node["source"]
+        require(parsed["modules"][module]["source_sha256"] ==
+                spec["files"][module.replace(".", "/") + ".lean"],
+                "Fresh root receipt is bound to another source: " + module)
         command = [LEAN, "-j1", "-M10000", "-DwarningAsError=true",
                    "-o", output, "-i", output[:-len(".olean")] + ".ilean", source]
         require(receipt["command"] == command and receipt["cwd"] == LOGICAL_REPO
