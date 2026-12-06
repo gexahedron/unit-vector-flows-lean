@@ -100,7 +100,7 @@ private theorem regional_dist_compactValues_le_dist_readers
       regional_compactValues_eq_fullBoundedValue_finite T₁ hy,
       hfClosed (show (s, (t : ℝ)) ∈ Floer.closedStrip from t.property),
       hgClosed (show (s, (t : ℝ)) ∈ Floer.closedStrip from t.property)]
-    simpa only [dist_eq_norm, BoundedContinuousFunction.sub_apply] using
+    simpa only [dist_eq_norm, sub_apply] using
       (f - g).norm_coe_le_norm (s, (t : ℝ))
   exact (ContinuousMap.dist_le dist_nonneg).2
     (fun z ↦ closure_minimal hRange hK (he z))
