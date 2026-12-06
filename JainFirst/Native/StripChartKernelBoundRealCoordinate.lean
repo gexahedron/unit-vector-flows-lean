@@ -120,8 +120,9 @@ theorem full_index_two_of_kernel_le_two_of_not_isolated
     (hBound : Module.finrank ℝ (fderiv ℝ c.sectionMap b.val.val).ker ≤ 2)
     (hNonisolated : ¬ IsOpen ({c.quotientChart b} : Set (StripModuli input output))) :
     (fderiv ℝ c.sectionMap b.val.val).index = 2 := by
-  let D := fderiv ℝ c.sectionMap b.val.val
-  let L := D.comp c.slice.ker.subtypeL
+  let D : StripW1p δ c.planes 4 →L[ℝ] StripLp (E := E) 4 :=
+    fderiv ℝ c.sectionMap b.val.val
+  let L : c.slice.ker →L[ℝ] StripLp (E := E) 4 := D.comp c.slice.ker.subtypeL
   have hbRegion : b.val.val ∈ c.region := by rwa [hReal.2.2.1] at hb
   obtain ⟨_, _, _, hSurj, hSlice⟩ := hReal.2.2.2.2 b.val.val hbRegion b.property
   obtain ⟨_, _, _, _, _, hSliceIndex, _⟩ := hSlice
@@ -130,7 +131,8 @@ theorem full_index_two_of_kernel_le_two_of_not_isolated
     obtain ⟨x, hx⟩ := hSurj y
     exact ⟨x.val, hx⟩
   have hFullDim : D.index = (Module.finrank ℝ D.ker : ℤ) := D.index_of_surjective hFullSurj
-  have hSliceDim : L.index = (Module.finrank ℝ L.ker : ℤ) := L.index_of_surjective hSurj
+  have hSliceSurj : Surjective L := hSurj
+  have hSliceDim := ContinuousLinearMap.index_of_surjective L hSliceSurj
   change L.index = D.index - 1 at hSliceIndex
   change Module.finrank ℝ D.ker ≤ 2 at hBound
   change D.index = 2
