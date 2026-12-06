@@ -68,6 +68,33 @@ theorem exists_recoveredQuotient_neck_injective {rate : ℝ}
   exact K.toGeneral.exists_recoveredQuotient_neck_injective_of_originalLocalPacket
     hpacket hreg S C K.start_le_toGeneral_threshold K.range_inverse_le_slice
 
+/-- The same injective native quotient ray can start beyond any prescribed
+neck, including a threshold selected by another application of this family.
+Only the domain is restricted; every correction and recovery remains fixed. -/
+theorem exists_recoveredQuotient_neck_injective_above (N₀ : ℝ) {rate : ℝ}
+    (hpacket : NativeBaseStage.OriginalLocalPacket ε P.local_pos P.local_lt_pi rate δ F aL)
+    (hreg : AllStripsRegular G φ P hw) :
+    ∃ N : ℝ, N₀ ≤ N ∧ ∃ hN : K.toGeneral.threshold ≤ N,
+      ∃ hn : ∀ (b : AllStageBrokenConfigurations G φ P) (R : ℝ) (hR : N ≤ R),
+        (K.toGeneral.nativeStrip b R (hN.trans hR)).Nonstationary,
+        ∀ b, Function.Injective (fun R : Ici N ↦
+          K.toGeneral.quotient b R.val (hN.trans R.property) (hn b R.val R.property)) := by
+  obtain ⟨N, hN, hn, hInjective⟩ :=
+    K.exists_recoveredQuotient_neck_injective hpacket hreg
+  let M := max N N₀
+  have hNM : N ≤ M := le_max_left _ _
+  have hM : K.toGeneral.threshold ≤ M := hN.trans hNM
+  have hnM : ∀ (b : AllStageBrokenConfigurations G φ P) (R : ℝ) (hR : M ≤ R),
+      (K.toGeneral.nativeStrip b R (hM.trans hR)).Nonstationary := by
+    intro b R hR
+    exact hn b R (hNM.trans hR)
+  refine ⟨M, le_max_right _ _, hM, hnM, ?_⟩
+  intro b R R' hEq
+  apply Subtype.ext
+  have hNeck : (⟨R.val, hNM.trans R.property⟩ : Ici N) =
+      ⟨R'.val, hNM.trans R'.property⟩ := hInjective b hEq
+  exact congrArg Subtype.val hNeck
+
 end StageCoherentCorrectionFamily
 
 end JainFirst.Unconditional.StageCoherentCorrections

@@ -25,8 +25,8 @@ import Lean
 /-! Exhaustive actual-origin and exported-API audit for ordinary neck injectivity.
 All declarations of the ten implementation origins, including the unchanged
 finite-window prerequisite and the actual coherent-family application, are
-checked recursively against the standard three axioms. The 34 required public
-heads comprise 31 theorems and three definitions. The application derives
+checked recursively against the standard three axioms. The 35 required public
+heads comprise 32 theorems and three definitions. The application derives
 slice membership from the producer's literal inverse ranges, with the original
 source threshold, phase family and corrections fixed. This audit grants no
 automatic blueprint status or continuity of the set-theoretic neck readout. -/
@@ -90,15 +90,16 @@ run_cmd do
       (`JainFirst.Unconditional.StageGluing.Recovery.StageCorrectionFamily.exists_calibrated_nativeNeck_readout_of_physicalSlices, "theorem")]),
     (`JainFirst.Pairwise.NativeOrdinaryCoherentInjectivityApplication, #[
       (`JainFirst.Unconditional.StageCoherentCorrections.StageCoherentCorrectionFamily.hasPhysicalSlices, "theorem"),
-      (`JainFirst.Unconditional.StageCoherentCorrections.StageCoherentCorrectionFamily.exists_recoveredQuotient_neck_injective, "theorem")])]
+      (`JainFirst.Unconditional.StageCoherentCorrections.StageCoherentCorrectionFamily.exists_recoveredQuotient_neck_injective, "theorem"),
+      (`JainFirst.Unconditional.StageCoherentCorrections.StageCoherentCorrectionFamily.exists_recoveredQuotient_neck_injective_above, "theorem")])]
 
   unless expected.size == 10 do
     throwError "Ordinary injectivity audit must check ten implementation owners"
-  unless expected.foldl (fun (count : Nat) entry ↦ count + entry.2.size) 0 == 34 do
-    throwError "Ordinary injectivity audit must check 34 required public heads"
+  unless expected.foldl (fun (count : Nat) entry ↦ count + entry.2.size) 0 == 35 do
+    throwError "Ordinary injectivity audit must check 35 required public heads"
   unless expected.foldl (fun (count : Nat) entry ↦ count +
-      (entry.2.filter (fun requirement ↦ requirement.2 == "theorem")).size) 0 == 31 do
-    throwError "Ordinary injectivity audit must require 31 public theorems"
+      (entry.2.filter (fun requirement ↦ requirement.2 == "theorem")).size) 0 == 32 do
+    throwError "Ordinary injectivity audit must require 32 public theorems"
   unless expected.foldl (fun (count : Nat) entry ↦ count +
       (entry.2.filter (fun requirement ↦ requirement.2 == "definition")).size) 0 == 3 do
     throwError "Ordinary injectivity audit must require three public definitions"

@@ -73,7 +73,11 @@ and returns one common later ray, nonstationarity of those exact recoveries,
 and injectivity of the original native quotient for every member of the
 complete carrier. No source threshold, phase family or correction family is
 selected again. The old pointwise `allStageCorrectionFamily` is not identified
-with K. Strict checking of this application remains mandatory before closing
+with K. The companion `exists_recoveredQuotient_neck_injective_above` permits any
+prescribed lower neck, including a threshold selected by another application
+of the same family. It restricts the identical native maps to the maximum of
+the two lower bounds, making the node's threshold requirement explicit.
+Strict checking of this application remains mandatory before closing
 `gluing-uniqueness`.
 
 ## Implementation and audit scope
@@ -96,7 +100,7 @@ All nine are under `JainFirst/Pairwise/`. The exhaustive audit
 `NativeOrdinaryCoherentInjectivityAudit` imports every implementation publicly
 and with `import all`, enumerates every actual originating declaration,
 including private and generated declarations, and checks recursive axioms.
-Its 34 explicitly required public heads comprise 31 theorems and three
+Its 35 explicitly required public heads comprise 32 theorems and three
 definitions. The permitted axioms are `propext`, `Classical.choice`, and
 `Quot.sound` only. Source inspection is not compiler acceptance.
 
