@@ -168,6 +168,7 @@ theorem continuationPrincipalInFrame_square {z : Point} {x : E}
   apply ContinuousLinearMap.ext
   intro v
   simp only [continuationPrincipalInFrame, dite_eq_left hx, ContinuousLinearMap.comp_apply,
+    ContinuousLinearEquiv.coe_coe,
     ContinuousLinearEquiv.symm_apply_apply, ContMDiffAlmostComplexStructureFamily.tangentEndomorphism_apply_apply,
     map_neg, ContinuousLinearEquiv.apply_symm_apply, neg_apply, ContinuousLinearMap.id_apply]
 
@@ -201,7 +202,8 @@ private theorem continuationCoefficients_ambient_formula
   constructor
   · apply ContinuousLinearMap.ext
     intro v
-    simp only [continuationPrincipalInFrame, dite_eq_left hx, ContinuousLinearMap.comp_apply]
+    simp only [continuationPrincipalInFrame, dite_eq_left hx, ContinuousLinearMap.comp_apply,
+      ContinuousLinearEquiv.coe_coe]
     rw [S.continuationAmbientVertical_apply i hz hx v]
     change e (D.complexStructure.tangentEndomorphism (z, y) (e.symm v)) =
       S.continuationAmbientReadback i (z, x)
