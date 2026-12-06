@@ -16,12 +16,12 @@ No auxiliary parameter operator or new perturbation family is selected.
 
 @[expose] public noncomputable section
 
-open Bundle Filter Function Manifold MeasureTheory Metric Set TauCeti Topology
+open Bundle Filter Function Manifold MeasureTheory Metric Set TauCeti TopologicalSpace Topology
 open scoped ContDiff ENNReal Manifold
 
 namespace JainFirst.Pairwise.NativeSelectedContinuationUniversal
 
-open Floer Unconditional.ContinuationData
+open Analysis Floer Unconditional.ContinuationData
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -77,7 +77,7 @@ private theorem norm_toLp_le_on_sourceCore
     {M : ℝ} (hM : 0 ≤ M) (hbound : ∀ z ∈ closure sourceCore, ‖f z‖ ≤ M)
     (hmem : MemLp f p (volume.restrict Ω)) :
     ‖hmem.toLp f‖ ≤ (volume (closure sourceCore)).toReal ^ p.toReal⁻¹ * M := by
-  have hle := (memLp_and_eLpNorm_le_on_sourceCore hΩ hf hzero hbound).2
+  have hle := (memLp_and_eLpNorm_le_on_sourceCore (p := p) hΩ hf hzero hbound).2
   have hvol : volume (closure sourceCore) < ⊤ := isCompact_closure_sourceCore.measure_lt_top
   have hpow : (volume (closure sourceCore)) ^ p.toReal⁻¹ ≠ ⊤ :=
     (ENNReal.rpow_lt_top_of_nonneg (inv_nonneg.mpr ENNReal.toReal_nonneg) hvol.ne).ne

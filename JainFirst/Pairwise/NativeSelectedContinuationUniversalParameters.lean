@@ -25,7 +25,7 @@ open scoped ContDiff ENNReal Manifold
 
 namespace JainFirst.Pairwise.NativeSelectedContinuationUniversal
 
-open Floer NativeInterface.V2 Native.StripAnalysis UREG
+open Analysis Floer NativeInterface.V2 Native.StripAnalysis UREG
   Unconditional.ContinuationData
 
 set_option autoImplicit false
