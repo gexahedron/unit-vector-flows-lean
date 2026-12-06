@@ -125,14 +125,8 @@ theorem actualUpperDegrees_remaining_diagonal
     actualUpperDegrees edge hR hsmall s B f =
       2 * remainingDiagonalDegree edge hR s f hf hs B := by
   rw [actualUpperDegrees_remaining edge hR hsmall s B f hf]
-  change ((if h : f ∈ s then
-      (2 : ℤ) • (GraphCoefficients.stageDiagonalDegree s f h).hom else
-      (GraphCoefficients.stagePoleDegree s f h false false).hom +
-      (GraphCoefficients.stagePoleDegree s f h false true).hom +
-      (GraphCoefficients.stagePoleDegree s f h true false).hom +
-      (GraphCoefficients.stagePoleDegree s f h true true).hom)
-    (TopPair.singularHomologyMap (upperRemainingPair edge hR s) Zₘ 2 B)) = _
-  rw [dif_pos hs]
+  erw [GraphCoefficients.stageDegrees, ModuleCat.ofHom_apply,
+    LinearMap.pi_apply, dite_eq_left hs]
   change 2 * GraphCoefficients.stageDiagonalDegree s f hs
     (TopPair.singularHomologyMap (upperRemainingPair edge hR s) Zₘ 2 B) = _
   exact congrArg (fun z : ℤ ↦ 2 * z)
@@ -149,14 +143,8 @@ theorem actualUpperDegrees_remaining_poles
       remainingPoleDegree edge hR s f hf hs true false B +
       remainingPoleDegree edge hR s f hf hs true true B := by
   rw [actualUpperDegrees_remaining edge hR hsmall s B f hf]
-  change ((if h : f ∈ s then
-      (2 : ℤ) • (GraphCoefficients.stageDiagonalDegree s f h).hom else
-      (GraphCoefficients.stagePoleDegree s f h false false).hom +
-      (GraphCoefficients.stagePoleDegree s f h false true).hom +
-      (GraphCoefficients.stagePoleDegree s f h true false).hom +
-      (GraphCoefficients.stagePoleDegree s f h true true).hom)
-    (TopPair.singularHomologyMap (upperRemainingPair edge hR s) Zₘ 2 B)) = _
-  rw [dif_neg hs]
+  erw [GraphCoefficients.stageDegrees, ModuleCat.ofHom_apply,
+    LinearMap.pi_apply, dite_eq_right hs]
   have hp (b k : Bool) : GraphCoefficients.stagePoleDegree s f hs b k
       (TopPair.singularHomologyMap (upperRemainingPair edge hR s) Zₘ 2 B) =
       remainingPoleDegree edge hR s f hf hs b k B :=

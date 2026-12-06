@@ -27,11 +27,12 @@ namespace JainFirst.Pairwise.NativeCylindricalBroken.Characters
 open GraphTrace NativeCylindricalReindex NativeCylindricalGraph
 
 set_option autoImplicit false
+set_option maxErrors 1
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
 
 local notation "Zₘ" => ModuleCat.of ℤ ℤ
-local notation "H₂" => ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj Zₘ)
+local notation "H₂" => Functor.obj (singularHomologyFunctor _ 2) Zₘ
 
 variable {E : Type} [Fintype E] [DecidableEq E] (edge : E)
 
@@ -65,9 +66,9 @@ def commonBackground : CohomologyTwo (ModuleCat.of ℤ (E → ℤ))
     (GraphCoefficients.background (E := E))
 
 /-- The complete original integral sphere character in the edge-first ambient. -/
-def cylindricalAmbientDegrees : H₂.obj (TopCat.of (CylindricalTarget edge)) ⟶
+def cylindricalAmbientDegrees : (H₂).obj (TopCat.of (CylindricalTarget edge)) ⟶
     ModuleCat.of ℤ (E → ℤ) :=
-  H₂.map (TopCat.ofHom (originalFullProjection edge)) ≫ GraphCoefficients.ambientDegrees
+  (H₂).map (TopCat.ofHom (originalFullProjection edge)) ≫ GraphCoefficients.ambientDegrees
 
 theorem commonBackground_kronecker :
     (TopCat.of (CylindricalTarget edge)).singularKronecker ℤ 2 (commonBackground edge) =
@@ -86,6 +87,7 @@ abbrev actualUpperPair : TopPair.{0} :=
 def upperTraceProjection : actualUpperPair edge hR s ⟶ cylindricalTracePair hR :=
   TopPair.ofSubsetMap (TopCat.ofHom ContinuousMap.fst) (fun _ hz ↦ hz.1)
 
+omit [Fintype E] in
 @[simp] theorem upperTraceProjection_fst :
     TopPair.Hom.fst (upperTraceProjection edge hR s) =
       TopCat.ofHom (ContinuousMap.fst : C(CylindricalTarget edge, ℂ × (UnitSphere × UnitSphere))) := by
@@ -96,7 +98,7 @@ omit edge in
 private def originalStageAnchor : GraphCoefficients.Ambient E :=
   GraphCoefficients.stageAssembly s (fun _ ↦ (NativeTorusWeights.nativePole false, 1, 1))
 
-omit edge in
+omit edge [Fintype E] [DecidableEq E] in
 private theorem originalStageAnchor_mem : originalStageAnchor s ∈ edgeStage s :=
   GraphCoefficients.stageAssembly_mem s _
 
@@ -104,9 +106,10 @@ private theorem originalStageAnchor_mem : originalStageAnchor s ∈ edgeStage s 
 selected pair by a fixed point of its original stage. Its selected component
 is discarded by the remaining-edge character below. -/
 def upperRemainingAssembly : C(CylindricalTarget edge, GraphCoefficients.Ambient E) :=
+  let anchor := GraphCoefficients.stageAssembly s
+    (fun _ ↦ (NativeTorusWeights.nativePole false, 1, 1))
   (assembleC edge).comp
-    ⟨fun z ↦ (((originalStageAnchor s) (edge, false),
-      (originalStageAnchor s) (edge, true)), z.2), by fun_prop⟩
+    ⟨fun z ↦ ((anchor (edge, false), anchor (edge, true)), z.2), by fun_prop⟩
 
 theorem upperRemainingAssembly_mem (z : CylindricalTarget edge)
     (hz : z ∈ cobordismFixedBoundaryUpper hR (remainingStage edge s)) :
@@ -115,10 +118,11 @@ theorem upperRemainingAssembly_mem (z : CylindricalTarget edge)
   by_cases hf : f = edge
   · subst f
     have ha := originalStageAnchor_mem s edge
+    dsimp only [originalStageAnchor] at ha
     by_cases he : edge ∈ s
     · simpa only [he, ite_true, upperRemainingAssembly, ContinuousMap.comp_apply,
         ContinuousMap.coe_mk, assembleC, assemble_selected_false, assemble_selected_true] using ha
-    · rw [if_neg he] at ha ⊢
+    · rw [ite_eq_right he] at ha ⊢
       intro b
       cases b
       · simpa only [upperRemainingAssembly, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
@@ -143,9 +147,15 @@ def upperRemainingPair : actualUpperPair edge hR s ⟶ GraphCoefficients.stagePa
 /-- Original selected trace degree and original remaining stage degrees,
 assembled before choosing a field or a circulation. -/
 def actualUpperDegrees : (actualUpperPair edge hR s).singularHomology Zₘ 2 ⟶
-    ModuleCat.of ℤ (E → ℤ) :=
-  ModuleCat.ofHom (LinearMap.pi fun f ↦ if f = edge then
-    (cylindricalTraceHalfMaslov hR hsmall).toIntLinearMap.comp
+    ModuleCat.of ℤ (E → ℤ) := by
+  let traceLinear : ↥((cylindricalTracePair hR).singularHomology Zₘ 2) →ₗ[ℤ] ℤ :=
+    { toFun := cylindricalTraceHalfMaslov hR hsmall
+      map_add' := (cylindricalTraceHalfMaslov hR hsmall).map_add
+      map_smul' z B := by
+        simpa only [Int.cast_id, RingHom.id_apply] using
+          map_intCast_smul (cylindricalTraceHalfMaslov hR hsmall) ℤ ℤ z B }
+  exact ModuleCat.ofHom (LinearMap.pi fun f ↦ if f = edge then
+    traceLinear.comp
       (TopPair.singularHomologyMap (upperTraceProjection edge hR s) Zₘ 2).hom
     else (LinearMap.proj f).comp ((GraphCoefficients.stageDegrees s).hom.comp
       (TopPair.singularHomologyMap (upperRemainingPair edge hR s) Zₘ 2).hom))
@@ -167,17 +177,17 @@ omit hR hsmall s in
 private theorem originalFullProjection_selected_degree
     (a : IntegralSecondHomology (CylindricalTarget edge)) (b : Bool) :
     GraphCoefficients.dartDegree (edge, b)
-      (H₂.map (TopCat.ofHom (originalFullProjection edge)) a) =
+      ((H₂).map (TopCat.ofHom (originalFullProjection edge)) a) =
       traceSphereDegree (if b then 1 else 0)
-        (H₂.map (TopCat.ofHom (ContinuousMap.fst :
+        ((H₂).map (TopCat.ofHom (ContinuousMap.fst :
           C(CylindricalTarget edge, ℂ × (UnitSphere × UnitSphere)))) a) := by
-  change ((H₂.map (TopCat.ofHom (originalFullProjection edge)) ≫
-    H₂.map (TopCat.ofHom (ContinuousMap.eval (edge, b)))) ≫ sphereTwoHomologyIso.hom) a =
-    ((H₂.map (TopCat.ofHom (ContinuousMap.fst :
+  change (((H₂).map (TopCat.ofHom (originalFullProjection edge)) ≫
+    (H₂).map (TopCat.ofHom (ContinuousMap.eval (edge, b)))) ≫ sphereTwoHomologyIso.hom) a =
+    (((H₂).map (TopCat.ofHom (ContinuousMap.fst :
       C(CylindricalTarget edge, ℂ × (UnitSphere × UnitSphere)))) ≫
-      H₂.map (TopCat.ofHom (traceSphereCoordinate (if b then 1 else 0)))) ≫
+      (H₂).map (TopCat.ofHom (traceSphereCoordinate (if b then 1 else 0)))) ≫
       sphereTwoHomologyIso.hom) a
-  rw [← Functor.map_comp, ← Functor.map_comp]
+  rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp]
   have hm : TopCat.ofHom (originalFullProjection edge) ≫
       TopCat.ofHom (ContinuousMap.eval (edge, b)) =
       TopCat.ofHom (ContinuousMap.fst : C(CylindricalTarget edge, ℂ × (UnitSphere × UnitSphere))) ≫
@@ -194,14 +204,14 @@ private theorem upperRemainingAssembly_degree
     (a : IntegralSecondHomology (CylindricalTarget edge))
     (f : E) (hf : f ≠ edge) (b : Bool) :
     GraphCoefficients.dartDegree (f, b)
-      (H₂.map (TopCat.ofHom (upperRemainingAssembly edge s)) a) =
+      ((H₂).map (TopCat.ofHom (upperRemainingAssembly edge s)) a) =
       GraphCoefficients.dartDegree (f, b)
-        (H₂.map (TopCat.ofHom (originalFullProjection edge)) a) := by
-  change ((H₂.map (TopCat.ofHom (upperRemainingAssembly edge s)) ≫
-    H₂.map (TopCat.ofHom (ContinuousMap.eval (f, b)))) ≫ sphereTwoHomologyIso.hom) a =
-    ((H₂.map (TopCat.ofHom (originalFullProjection edge)) ≫
-      H₂.map (TopCat.ofHom (ContinuousMap.eval (f, b)))) ≫ sphereTwoHomologyIso.hom) a
-  rw [← Functor.map_comp, ← Functor.map_comp]
+        ((H₂).map (TopCat.ofHom (originalFullProjection edge)) a) := by
+  change (((H₂).map (TopCat.ofHom (upperRemainingAssembly edge s)) ≫
+    (H₂).map (TopCat.ofHom (ContinuousMap.eval (f, b)))) ≫ sphereTwoHomologyIso.hom) a =
+    (((H₂).map (TopCat.ofHom (originalFullProjection edge)) ≫
+      (H₂).map (TopCat.ofHom (ContinuousMap.eval (f, b)))) ≫ sphereTwoHomologyIso.hom) a
+  rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp]
   have hm : TopCat.ofHom (upperRemainingAssembly edge s) ≫
       TopCat.ofHom (ContinuousMap.eval (f, b)) =
       TopCat.ofHom (originalFullProjection edge) ≫ TopCat.ofHom (ContinuousMap.eval (f, b)) := by
@@ -222,27 +232,29 @@ theorem actualUpperDegrees_absolute :
     rw [ModuleCat.comp_apply, actualUpperDegrees_selected]
     have hπ := ConcreteCategory.congr_hom
       (TopPair.singularHomologyπ_naturality (upperTraceProjection edge hR s) Zₘ 2) a
-    rw [← hπ, traceHalfMaslov_absolute, traceAmbientDegree_apply]
+    simp only [ConcreteCategory.comp_apply] at hπ
+    erw [← hπ, traceHalfMaslov_absolute, traceAmbientDegree_apply]
     change _ = GraphCoefficients.ambientDegrees
-      (H₂.map (TopCat.ofHom (originalFullProjection edge)) a) edge
-    rw [GraphCoefficients.ambientDegrees_apply, originalFullProjection_selected_degree edge a false,
+      ((H₂).map (TopCat.ofHom (originalFullProjection edge)) a) edge
+    erw [GraphCoefficients.ambientDegrees_apply, originalFullProjection_selected_degree edge a false,
       originalFullProjection_selected_degree edge a true, upperTraceProjection_fst]
     rfl
   · rw [ModuleCat.comp_apply, actualUpperDegrees_remaining edge hR hsmall s _ f hf]
     have hπ := ConcreteCategory.congr_hom
       (TopPair.singularHomologyπ_naturality (upperRemainingPair edge hR s) Zₘ 2) a
-    rw [← hπ]
+    simp only [ConcreteCategory.comp_apply] at hπ
+    erw [← hπ]
     have ha := congrFun (ConcreteCategory.congr_hom
       (GraphCoefficients.stageDegrees_absolute s)
-      (H₂.map (TopPair.Hom.fst (upperRemainingPair edge hR s)) a)) f
+      ((H₂).map (TopPair.Hom.fst (upperRemainingPair edge hR s)) a)) f
     change GraphCoefficients.stageDegrees s
       ((GraphCoefficients.stagePair s).singularHomologyπ Zₘ 2
-        (H₂.map (TopPair.Hom.fst (upperRemainingPair edge hR s)) a)) f = _ at ha
-    rw [ha]
+        ((H₂).map (TopPair.Hom.fst (upperRemainingPair edge hR s)) a)) f = _ at ha
+    erw [ha]
     change GraphCoefficients.ambientDegrees
-      (H₂.map (TopPair.Hom.fst (upperRemainingPair edge hR s)) a) f =
-      GraphCoefficients.ambientDegrees (H₂.map (TopCat.ofHom (originalFullProjection edge)) a) f
-    rw [upperRemainingPair_fst, GraphCoefficients.ambientDegrees_apply,
+      ((H₂).map (TopPair.Hom.fst (upperRemainingPair edge hR s)) a) f =
+      GraphCoefficients.ambientDegrees ((H₂).map (TopCat.ofHom (originalFullProjection edge)) a) f
+    erw [upperRemainingPair_fst, GraphCoefficients.ambientDegrees_apply,
       GraphCoefficients.ambientDegrees_apply, upperRemainingAssembly_degree edge s a f hf false,
       upperRemainingAssembly_degree edge s a f hf true]
 
@@ -250,14 +262,18 @@ theorem actualUpperDegrees_absolute :
 over the SAME graph background used by the transported lower cylinder. -/
 def actualUpperBrane : BackgroundBrane (actualUpperPair edge hR s)
     (ModuleCat.of ℤ (E → ℤ)) (commonBackground edge) :=
-  backgroundBraneOfCharacter _ _ (cylindricalAmbient_homologyOne_zero (RemainingDart edge))
+  backgroundBraneOfCharacter (actualUpperPair edge hR s) (ModuleCat.of ℤ (E → ℤ))
+    (cylindricalAmbient_homologyOne_zero (RemainingDart edge))
     (commonBackground edge) (actualUpperDegrees edge hR hsmall s)
     ((actualUpperDegrees_absolute edge hR hsmall s).trans (commonBackground_kronecker edge).symm)
 
 theorem actualUpperBrane_evaluate
     (B : ↥((actualUpperPair edge hR s).singularHomology Zₘ 2)) :
     (actualUpperBrane edge hR hsmall s).evaluate B = actualUpperDegrees edge hR hsmall s B :=
-  backgroundBraneOfCharacter_evaluate _ _ _ _ _ _ B
+  backgroundBraneOfCharacter_evaluate (actualUpperPair edge hR s) (ModuleCat.of ℤ (E → ℤ))
+    (cylindricalAmbient_homologyOne_zero (RemainingDart edge))
+    (commonBackground edge) (actualUpperDegrees edge hR hsmall s)
+    ((actualUpperDegrees_absolute edge hR hsmall s).trans (commonBackground_kronecker edge).symm) B
 
 end JainFirst.Pairwise.NativeCylindricalBroken.Characters
 

@@ -30,6 +30,7 @@ namespace JainFirst.Pairwise.NativeCylindricalBroken.Characters
 open Floer GraphTrace NativeCylindricalReindex NativeCylindricalGraph CoefficientTransport
 
 set_option autoImplicit false
+set_option maxErrors 1
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
 
@@ -81,7 +82,7 @@ theorem commonLowerAssembly_background :
     TopCat.singularCohomologyMap (TopPair.Hom.fst (commonLowerAssembly G edge h)) 2
       (GraphCoefficients.cylinderBackground (E := E)) = commonBackground edge := by
   rw [commonLowerAssembly_fst, GraphCoefficients.cylinderBackground]
-  rw [← ModuleCat.comp_apply, ← TopCat.singularCohomologyMap_comp]
+  erw [← ModuleCat.comp_apply, ← TopCat.singularCohomologyMap_comp]
   rfl
 
 /-- This is the pullback of the already fixed lower image-cylinder lift,
@@ -201,17 +202,23 @@ theorem movingEvaluation_absolute
     movingEvaluation G φ edge h H hR hsmall s σ
       (PolygonClass.absolute (X := TopCat.of (CylindricalTarget edge))
         (movingLabels G edge h hR s σ) a) = cylindricalAmbientDegrees edge a := by
-  have hm := polygonClass_map_absolute (movingLabels G edge h hR s σ)
+  have hm := polygonClass_map_absolute
+    (X := TopCat.of (CylindricalTarget edge)) (Y := TopCat.of (CylindricalTarget edge))
+    (movingLabels G edge h hR s σ)
     (commonLabels G edge h hR s) (𝟙 (TopCat.of (CylindricalTarget edge))) id
     (movingLabels_mapsTo G edge h hR s σ)
-  rw [Functor.map_id, Category.id_comp] at hm
+  rw [CategoryTheory.Functor.map_id, Category.id_comp] at hm
   have ha := ConcreteCategory.congr_hom hm a
   change movingClassMap G edge h hR s σ
-    (PolygonClass.absolute (movingLabels G edge h hR s σ) a) =
-      PolygonClass.absolute (commonLabels G edge h hR s) a at ha
+    (PolygonClass.absolute (X := TopCat.of (CylindricalTarget edge))
+      (movingLabels G edge h hR s σ) a) =
+      PolygonClass.absolute (X := TopCat.of (CylindricalTarget edge))
+        (commonLabels G edge h hR s) a at ha
   change cylindricalPolygonDegrees G φ edge h H hR hsmall s
-    (movingClassMap G edge h hR s σ (PolygonClass.absolute _ a)) = _
-  rw [ha, cylindricalPolygonDegrees_absolute]
+    (movingClassMap G edge h hR s σ
+      (PolygonClass.absolute (X := TopCat.of (CylindricalTarget edge))
+        (movingLabels G edge h hR s σ) a)) = _
+  erw [ha, cylindricalPolygonDegrees_absolute]
 
 /-- Exact character readback on every labelled disc after restriction;
 this is induced by the actual identity/inclusion map of pairs. -/
@@ -229,14 +236,27 @@ theorem movingEvaluation_disc (j : Bool)
             (𝟙 (TopCat.of (CylindricalTarget edge))) id
             (movingLabels_mapsTo G edge h hR s σ) j) Zₘ 2 B) := by
   have hm := ConcreteCategory.congr_hom
-    (PolygonClass.map_disc (movingLabels G edge h hR s σ) (commonLabels G edge h hR s)
+    (PolygonClass.map_disc
+      (X := TopCat.of (CylindricalTarget edge)) (Y := TopCat.of (CylindricalTarget edge))
+      (movingLabels G edge h hR s σ) (commonLabels G edge h hR s)
       (𝟙 (TopCat.of (CylindricalTarget edge))) id
       (movingLabels_mapsTo G edge h hR s σ) j) B
-  change movingClassMap G edge h hR s σ (PolygonClass.disc _ j B) =
-    PolygonClass.disc _ j _ at hm
+  change movingClassMap G edge h hR s σ
+    (PolygonClass.disc (X := TopCat.of (CylindricalTarget edge))
+      (movingLabels G edge h hR s σ) j B) =
+    PolygonClass.disc (X := TopCat.of (CylindricalTarget edge))
+      (commonLabels G edge h hR s) j
+      (TopPair.singularHomologyMap
+        (PolygonClass.labelPairMap (X := TopCat.of (CylindricalTarget edge))
+          (Y := TopCat.of (CylindricalTarget edge))
+          (movingLabels G edge h hR s σ) (commonLabels G edge h hR s)
+          (𝟙 (TopCat.of (CylindricalTarget edge))) id
+          (movingLabels_mapsTo G edge h hR s σ) j) Zₘ 2 B) at hm
   change cylindricalPolygonDegrees G φ edge h H hR hsmall s
-    (movingClassMap G edge h hR s σ (PolygonClass.disc _ j B)) = _
-  rw [hm, cylindricalPolygonDegrees, PolygonClass.evaluate_disc]
+    (movingClassMap G edge h hR s σ
+      (PolygonClass.disc (X := TopCat.of (CylindricalTarget edge))
+        (movingLabels G edge h hR s σ) j B)) = _
+  erw [hm, cylindricalPolygonDegrees, PolygonClass.evaluate_disc]
 
 /-- The moving problem uses the complete original upper trace character,
 with no test-curve-dependent replacement or normalization. -/
@@ -245,12 +265,14 @@ theorem movingEvaluation_upper_disc
     movingEvaluation G φ edge h H hR hsmall s σ
       (PolygonClass.disc (X := TopCat.of (CylindricalTarget edge))
         (movingLabels G edge h hR s σ) true B) = actualUpperDegrees edge hR hsmall s B := by
-  have hi : PolygonClass.labelPairMap (movingLabels G edge h hR s σ)
+  have hi : PolygonClass.labelPairMap
+      (X := TopCat.of (CylindricalTarget edge)) (Y := TopCat.of (CylindricalTarget edge))
+      (movingLabels G edge h hR s σ)
       (commonLabels G edge h hR s) (𝟙 (TopCat.of (CylindricalTarget edge))) id
       (movingLabels_mapsTo G edge h hR s σ) true = 𝟙 (actualUpperPair edge hR s) := by
     change TopPair.ofSubsetMap (𝟙 (TopCat.of (CylindricalTarget edge))) _ = _
     exact TopPair.ofSubsetMap_id _
-  rw [movingEvaluation_disc, hi, TopPair.singularHomologyMap_id]
+  erw [movingEvaluation_disc, hi, TopPair.singularHomologyMap_id]
   exact actualUpperBrane_evaluate edge hR hsmall s B
 
 /-- The manuscript's original inverse-circulation sign is fixed here. -/

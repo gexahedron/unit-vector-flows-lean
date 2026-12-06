@@ -8,7 +8,9 @@ compact-controlled homotopy, the two confined finite sewing modules, the
 five cylindrical consumers, and the six original-character modules described
 below. The author/reviewer table records the independent reviews. The compact
 homotopy/retraction and confined sewing modules, their two audits, and the
-character-background helper have passed strict checks. Complete-package
+five common-character construction modules (background, trace, upper,
+remaining, and the global labelled evaluation), and the cylindrical neck
+consumer have passed strict checks. Complete-package
 compiler receipts, final origin inventories and final source fingerprints
 are **pending**. This document does not certify a complete successful build
 or authorize a blueprint status change.
@@ -311,8 +313,8 @@ and preservation of selected witnesses. It explicitly forbids closing an
 unmet geometric construction with a narrower implication. On the reviewed
 scope, keep `cross-block-equation--broken-end-weights` open and record this
 package as substantial supporting evidence. The original coefficient
-construction and actual retained selected-sequence theorem still require
-their pending strict checks; even after those checks, the boundary
+construction has passed strict checks; the actual retained selected-sequence
+consumers still require their pending checks. Even after those checks, the boundary
 attachment is a separate unmet obligation.
 
 A separate action for **original retained cylindrical selected class
