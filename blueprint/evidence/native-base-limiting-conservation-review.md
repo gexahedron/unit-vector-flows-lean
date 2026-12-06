@@ -94,40 +94,76 @@ replay-status file and artifact contents were not downloaded or adopted for this
 refresh. These are historical failure and progress observations, not proof
 acceptance or recovered local compiler receipts.
 
-The current execution venue is the activated fifth hosted attempt,
+The fifth hosted attempt,
 [run 47634734963](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47634734963)
 and [job 146035145022](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47634734963/job/146035145022),
-using reviewed workflow commit `49d72d46b34dda176691b6569e4bd24773d4335f`, workflow
+used reviewed workflow commit `49d72d46b34dda176691b6569e4bd24773d4335f`, workflow
 tree `68c0422932199ae7df6699c711b542ba22e5fc4f`, and immutable proof source commit
-`1cabafaff1e8a0c9833e419511dd08a774218a27`. It uses the same reviewed implementation
-fingerprint and pinned Lean 4.36.0 distribution. The bounded retry code was
-previously published as an unactivated draft and is now activated in this run;
-the draft's historical non-activation record is not a claim about this current
-execution.
+`1cabafaff1e8a0c9833e419511dd08a774218a27`. It completed with failure using the
+same reviewed implementation fingerprint and pinned Lean 4.36.0 distribution.
+The bounded retry code, previously published as an unactivated draft, was
+activated in this run.
 
-The reviewed retry permits one isolated 10,000 MiB attempt for an inherited
+The reviewed retry permitted one isolated 10,000 MiB attempt for an inherited
 project module with an unchanged 4,096 or 6,144 MiB baseline only after its exact
-observed memory diagnostic and failed direct-compiler receipt. It drains the
-queue, rechecks unchanged inputs and requires the recorded resource admission;
-it preserves the original failed receipt and log bytes in the retry evidence.
-Owned strict roots, external modules and modules already at 10,000 MiB do not
+observed memory diagnostic and failed direct-compiler receipt. It drained the
+queue, rechecked unchanged inputs and required the recorded resource admission;
+it preserved the original failed receipt and log bytes in the retry evidence.
+Owned strict roots, external modules and modules already at 10,000 MiB could not
 enter this path. Independent code/package review, fifteen synthetic tests and
-twenty-three tamper variants checked by both receipt policies support this
+twenty-three tamper variants checked by both receipt policies supported this
 resource-control change. Those synthetic checks supply no Lean proof credit.
 The full source/compiler epoch, strictness, fresh-output, recursive-replay, axiom
-and evidence-acceptance gates remain unchanged.
+and evidence-acceptance gates were unchanged.
 
-The fifth run's actual restored cache, restored-module count and eventual result
-have not yet been observed at this refresh. Its workflow retains the ordered
-generation-prefix/legacy restore inputs; the fourth run's contrary restore
-observation remains unresolved. A separate workflow-only contingency naming
-the exact fourth-run cache checkpoint is being prepared; it is not part of this
-active fifth run. No successful cache-order repair or final proof acceptance is
-inferred from activation.
+The completed fifth-run log again shows the original legacy cache restored,
+with 8,962 initially reused modules despite the ordered generation-prefix
+restore inputs. It records 939 distinct successful fresh inherited project
+compilations, reaching 9,901 modules: 1,609 project and 8,292 pinned external.
+All sixteen eligible inherited memory retries succeeded at 10,000 MiB, each
+with the other workers drained. The first owned strict target,
+`JainFirst.Pairwise.NativeBaseStageLimitingFredholm`, then failed at its initial
+4,096 MiB budget. The owned-target policy correctly refused an automatic retry.
+The completed log reports **zero successful owned strict roots and zero
+required affected replays**. The incomplete proof candidate was rejected,
+and the run saved a fifth-generation checkpoint of 368,979,699 bytes. The
+cache-selection discrepancy remains unresolved by this log.
 
-**Completion and acceptance of the fifth attempt remain pending at this
-refresh.** This opening execution history supersedes run-status references in
-the earlier mathematical compatibility checkpoints below. Its required scope
+The provider-log summary has SHA-256
+`59373815b014fe1ae051dee5d2b0086ac068a7e9a9da1c73b8c2a9bcf7e03551`.
+The subsequently authenticated diagnostics artifact `15984775926`, ZIP SHA-256
+`edbcc51bcb9c40100752b4c53e2ff60ea7154cfab40090d201475face2e358a8`, supplies the
+actual failed owned invocation. Its preserved
+[raw receipt and log](native-base-limiting-conservation/hosted-fifth-failure/manifest.json)
+record `-j1 -M4096 -DwarningAsError=true`, stable source/import snapshots and
+exit code `-6`; the complete 196-byte log contains only the exact interpreter
+`lean::memory_exception` diagnostic. The failed receipt's SHA-256 is
+`0647e1aef5011a72ef46e7f4ea289df01e52a99daca2f335b1581e8af5fe322b`.
+This is preserved failed-run evidence, with no successful-compiler or
+action-status credit and no recovery claim for the lost local strict receipts.
+
+The current execution is the activated sixth hosted attempt,
+[run 47643328669](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47643328669),
+observed in progress at workflow commit
+`5319684cbfc11e3a63c612e1a8a5dd19be8e2807` and workflow tree
+`85ffb582b8caa471ab3e13b25f9e9ac27d99b7fb`. Its independently reviewed
+resource-only repair gives exactly the eleven owned strict targets an initial
+isolated 10,000 MiB command, retaining warning-as-error compilation and the
+prohibition on automatic owned retries. Its restore policy names the exact
+fifth-generation checkpoint and requires its actual matched key before the
+compiler queue starts. The actual sixth-run restored count and final result
+have not yet been observed at this refresh.
+
+Twenty-three synthetic tests and the independent reviewer's rerun passed for
+the unchanged published repair. They check the resource and evidence policies,
+not Lean proof acceptance. The inherited retry policy, proof sources,
+source/compiler epoch, all twenty-one fresh modules, fourteen recursive
+certificates and exhaustive audit gates remain unchanged. No successful owned
+compilation, full candidate or final acceptance is inferred from activation.
+
+**Final conservation verification remains incomplete.** This opening execution
+history supersedes run-status references in the earlier mathematical
+compatibility checkpoints below. The required scope
 is eleven fresh strict roots and fourteen fresh
 recursive source replays, whose union contains twenty-one distinct modules.
 Every attempt clears those outputs and receipts before compilation. The new
@@ -140,8 +176,9 @@ declarations including private/generated declarations, the exact thirty-five
 required public heads and declaration kinds, and only the three permitted axioms
 `propext`, `Classical.choice` and `Quot.sound` recursively.
 
-The memory/cache repair and complete candidate exporter/offline verifier have
-received independent code review. A candidate pass still has `accepted = false`.
+The published inherited-retry policy, sixth-run resource repair and complete
+candidate exporter/offline verifier have received independent code review.
+A candidate pass still has `accepted = false`.
 Final acceptance additionally requires authenticating the actual provider run,
 job, artifact and complete ZIP digest; comparing packaged helpers with the
 workflow commit; running the independent offline verification with those external
@@ -415,7 +452,7 @@ the prescribed base charts and has no current consumer outside its own file.
 The remaining base obligation is that concrete chart/change/equation
 attachment. This checkpoint adds no compiler credit or status promotion.
 
-### Latest compatibility checkpoint: base coverage and the cylindrical weight cap
+### Compatibility checkpoint: base coverage and the cylindrical weight cap
 
 Reviewed main `f96b15250e07d95df2c95f76db7aa7f511c15c0d` is merged at proof HEAD
 `11986ed92f5686adc6f5546f5d5c7e50232a3bfa`. Relative to `25c6a09`, eleven Lean
@@ -481,16 +518,76 @@ base quotient coverage and certified-section onto are no longer missing
 ingredients. Separately, the cylindrical cap does not construct continuation
 homotopies with the selected-member endpoint values or establish windows and
 estimates for those moving-boundary/homotopy equations. Its ordinary member
-windows and endpoint rates must not be described as still unproved. The active
-selected-comparison and diagonal-assembly claims, and the remaining final
-all-strip member selection, retain their separate owners and scope.
+windows and endpoint rates must not be described as still unproved. At this
+checkpoint, selected comparisons, diagonal assembly and final all-strip member
+selection retained their separate owners and scope. The next checkpoint records
+completion of the latter two; selected comparisons remain separate.
 
 The two same-selection compositions above are source-checked interfaces, not
 new compiled corollaries. Their upstream proofs retain their own evidence and
 credit; this review adopts no new compiler outputs. Our two conservation
-actions remain Open pending the existing fifth hosted run and all final
+actions remain Open pending completion of hosted verification and all final
 acceptance gates. No conservation source, hypothesis, fingerprint, paper passage
 or verification pin changes in this compatibility refresh.
+
+### Latest compatibility checkpoint: the common regular cylindrical members
+
+Reviewed main `fff67f1ca5adb1ce92f6a83aee3b0dda0ef3145c` is merged at proof HEAD
+`d6072724aa8b82db4d13701974f47688f3ba0bd4`. Its two Lean additions are outside
+the conservation DAG and import list; no existing Lean source changes. All
+3,316 project source hashes, three configurations and external pins remain
+compatible with the recorded 11,608-module closure. The three conservation
+action contracts and catalogue/audit copies, unique fingerprint, protected
+frozen files, geometry and paper are unchanged. The current-main baseline
+and all fifteen integration anchors pass. No whole-source-audit replay or
+new compiler acceptance is claimed by this compatibility check.
+
+The graph still has 608 actions and 1,404 arrows: 496 Formalized, 108 Open and
+4 Conditional. Upstream proves `cylindrical-test-curves--diagonal-regularity`
+and `--all-strip-regularity` with their original contracts and inputs. It also
+discharges the sole all-strip-regularity condition of
+`cross-block-bubbles--positive-residual-chain-index`, preserving its original
+statement, assumptions and prerequisite list. That action is now Formalized;
+its previous conditional certificate remains historical evidence.
+
+`NativeCylindricalSelectedDiagonalRegularity.selectedDiagonalRegularity`
+transfers the realized diagonal result to every certified member selection
+whose window contains the supplied weight, at the same supplied regular end
+parameter. It changes neither that parameter nor the weight and covers the
+outgoing profile at every stage and incoming when `edge ∉ s`.
+
+For joint compatibility with our limiting-index system, the initial bound must
+now come from `exists_completeAllStripPickingCap`: the minimum of the completed
+end/diagonal cap and the stationary/cross cap. Pass this bound to our one
+`selectedWeightOrder_with_originalPacket_limitingIndex` invocation. The cap's
+universal conclusion then supplies `OriginalPacketCylindricalWeight`,
+`RetainedStationaryRegularAt` and cross regularity for every end parameter at
+the literal returned `F`, `aL` and `δ`, while preserving our local index system
+and base cap. An arbitrary weight previously selected only below the older
+common cap is not thereby proved to satisfy this stronger bound.
+
+Under the stated `EndCollar` and `CollarEscapes` hypotheses,
+use `selectedDiagonalRegularity_residual` and residual density to choose the
+regular end tuple `pStar` in any prescribed nonempty open set. Then
+`selectionWindows_of_jointWindowWeight` supplies the actual selections `S`
+at that same `pStar` and `δ`, before cylindrical parameters are chosen.
+`select_regularMembers_at_retainedWeight` takes these fixed witnesses and
+selects one `bStar s` per stage in its prescribed nonempty open set. It
+intersects the two profile residual sets first when incoming is required, so
+both profiles use the same member. If `pStar` and `S` are already supplied,
+this fixed-witness theorem retains them under its explicit regularity premises;
+it asserts no equality with a separately selected end tuple. No second packet
+selector or later weight shrink is used in this composition.
+
+The resulting `CrossBlock.AllStripsRegular` has exactly the selection and weight
+arguments of the existing `chainIndex_pos`. It supplies that theorem's formerly
+conditional regularity premise for the same native matched chain with distinct
+exterior chords; stationary levels remain present with nonnegative indices.
+This does not settle selected-member comparison homotopies, their analytic
+windows, gluing or compactification, or the prescribed base-chart index
+comparison. These are source-checked compositions, not additional compiled
+corollaries. The conservation verification gates and sixth-run workflow pins
+remain unchanged; no conservation action is promoted here.
 
 ## Historical local verification observations (before the workspace reset)
 

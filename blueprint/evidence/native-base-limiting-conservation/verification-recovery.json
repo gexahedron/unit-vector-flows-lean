@@ -7,7 +7,7 @@
     "synthetic_checks": "tools/archive-synthetic-checks.json",
     "synthetic_checks_sha256": "f70ca736169e09a2f566b6db84844de2974b3bdabf776a08dccb04b184dc2573"
   },
-  "cache_priority_repair": "Generation-first restore ordering did not select the newer checkpoint in the fourth completed run; it again restored 8962 legacy modules. Cause is unestablished. Current fifth run retains that reviewed workflow; a separate exact-key contingency is independently reviewed but not active.",
+  "cache_priority_repair": "The fourth and fifth completed runs again restored 8962 legacy modules despite generation-first restore ordering; the cause remains unestablished. The sixth run requires only the exact saved fifth-run checkpoint and passed its pre-compiler cache-matched-key equality guard. The restored/validated module count remains unobserved until its completed log.",
   "claimed_actions": [
     "energy-equality",
     "class-stabilization"
@@ -18,9 +18,58 @@
   },
   "date": "2026-12-06",
   "helpers_sha256": {
-    "accept_conservation_evidence.py": "9c1d89e7b6c8c53e5d07d5b1eb13f7faf1e2af79024fc5516e08c61b78d9f8f4",
+    "accept_conservation_evidence.py": "3c5f4968f005f9fa6cea88510bbd31c93750f11e563b9b5067a5ae335651c2a7",
     "archive_conservation_evidence.py": "706140bfa513d51786dd69ae5b4d5212e59441ce7bc0643f1d5a0127c29aaf54",
     "integrate_conservation.py": "e0da60824aec5b935b82bbf31cce96219ce063f4870b919cd20635d65a0b373f"
+  },
+  "historical_fifth_hosted_attempt": {
+    "accepted_closure_from_log": 9901,
+    "all_retries_isolated": true,
+    "candidate_manifest": "invalid; incomplete driver rejected",
+    "conclusion": "failure",
+    "credit": "Historical failed execution only; no successful compiler or action-status credit.",
+    "diagnostics_artifact_id": 15984775926,
+    "diagnostics_zip_bytes": 5902754,
+    "diagnostics_zip_sha256": "edbcc51bcb9c40100752b4c53e2ff60ea7154cfab40090d201475face2e358a8",
+    "durable_failed_invocation_manifest": "hosted-fifth-failure/manifest.json",
+    "durable_failed_invocation_manifest_sha256": "9d5342dc172d828821120ec451c2dc2fab7b2a16032064dfcdc96463e77aa5b5",
+    "failed_exit_code": -6,
+    "failed_log_sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a",
+    "failed_memory_mib": 4096,
+    "failed_receipt_sha256": "0647e1aef5011a72ef46e7f4ea289df01e52a99daca2f335b1581e8af5fe322b",
+    "failed_warning_as_error": true,
+    "failure_kind": "exact interpreter memory exception",
+    "failure_module": "JainFirst.Pairwise.NativeBaseStageLimitingFredholm",
+    "fresh_affected_complete_from_log": 0,
+    "fresh_project_compilations": 939,
+    "fresh_union_complete_from_log": 0,
+    "incremental_cache_bytes": 368979699,
+    "incremental_cache_key": "base-conservation-v1-linux-x64-1cabafaff1e8a0c9833e419511dd08a774218a27-db7f559d05795e7a-run-47634734963-attempt-1",
+    "incremental_cache_saved": true,
+    "inherited_memory_retries_requested": 16,
+    "inherited_memory_retries_started": 16,
+    "inherited_memory_retries_succeeded": 16,
+    "job_id": 146035145022,
+    "job_log_sha256": "adaac5516eb7232e1513927e0c2804b51daec0d89fcf86ff82dfbf9190994999",
+    "owned_automatic_retry_refused": true,
+    "owned_strict_complete_from_log": 0,
+    "pinned_external_modules": 8292,
+    "project_compilations_from_log": 1609,
+    "restored_modules_from_log": 8962,
+    "retry_available_memory_mib_range": [
+      13959,
+      14764
+    ],
+    "retry_events_sha256": "a62a76466a82e41533d5d8293ea50ce4c00fc0340059113aeb57efa9df82662f",
+    "run_attempt": 1,
+    "run_id": 47634734963,
+    "source_and_imports_unchanged": true,
+    "summary_sha256": "59373815b014fe1ae051dee5d2b0086ac068a7e9a9da1c73b8c2a9bcf7e03551",
+    "uncompleted_from_replay_status": {
+      "failed": 1,
+      "pending": 1706
+    },
+    "workflow_commit": "49d72d46b34dda176691b6569e4bd24773d4335f"
   },
   "historical_first_hosted_attempt": {
     "conclusion": "failure",
@@ -95,7 +144,7 @@
     "accepted": false,
     "activated": false,
     "patch_sha256": "3c81dfa7dd4d4213777b7fcd4a53df65a106199b342ed2ae2366fa439ad1283d",
-    "scope": "Independently reviewed exact fourth-cache key and pre-compiler cache-matched-key equality guard; unique primary/save keys and all verification gates retained. Current fifth workflow is unchanged.",
+    "scope": "Historical independently reviewed fourth-cache-key contingency; it was not activated. The sixth activation below instead binds the later fifth-run checkpoint with an independently reviewed pre-compiler equality guard.",
     "workflow_sha256": "4d740d168b1f34a8b0c3b8203358ec90417446e791f3c35619c0e4aeb90d2998"
   },
   "memory_retry_activation": {
@@ -106,8 +155,9 @@
     "archive_sha256": "c3a303d3593d25f6ea8c2bf852f3fdcba2795b8393af77b2ddddd23063aa17da",
     "branch": "codex/base-conservation-memory-retry-draft-20261206-33b22",
     "commit": "49d72d46b34dda176691b6569e4bd24773d4335f",
+    "continued_unchanged_in_run_id": 47643328669,
     "dual_policy_tamper_cases": 23,
-    "independent_review": "Code, all15 synthetic tests with23 dual-validator tamper cases, and exact durable package independently approved. Activated only after two observed eligible inherited memory exceptions in the fourth run. No proof acceptance or source change.",
+    "independent_review": "Code, all 15 synthetic tests with 23 dual-validator tamper cases, and exact durable package independently approved. Activated in the fifth run only after two observed eligible inherited memory exceptions in the fourth. All 16 inherited retries in the fifth succeeded. The sixth run retains this inherited retry policy unchanged; owned automatic retries remain forbidden. No proof acceptance or source change.",
     "patch_sha256": "2fea461a2ba94c9f808b6cdb37eeda4ba338e46853b24b9954daba5a99942bec",
     "synthetic_tests": 15,
     "tree": "68c0422932199ae7df6699c711b542ba22e5fc4f"
@@ -120,30 +170,64 @@
     "actual_audit_implementation_origins": 10,
     "actual_audit_required_public": 35,
     "completion_observed": false,
-    "job_id": 146035145022,
-    "observed_stage": "fifth run compiler step active after successful setup/cache restore; complete result and restored count pending",
+    "job_id": 146062459998,
+    "observed_stage": "sixth run compiler step active after successful bootstrap, restore and exact fifth-cache matched-key guard; restored/validated count, strict results and full acceptance pending",
     "required_affected_replays": 14,
     "required_closure": 11608,
     "required_fresh_union": 21,
     "required_strict_targets": 11,
     "run_attempt": 1,
-    "run_id": 47634734963,
-    "run_url": "https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47634734963",
-    "workflow_commit": "49d72d46b34dda176691b6569e4bd24773d4335f",
-    "workflow_tree": "68c0422932199ae7df6699c711b542ba22e5fc4f"
+    "run_id": 47643328669,
+    "run_url": "https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47643328669",
+    "workflow_commit": "5319684cbfc11e3a63c612e1a8a5dd19be8e2807",
+    "workflow_tree": "85ffb582b8caa471ab3e13b25f9e9ac27d99b7fb"
   },
   "schema": "gexahedron.base-conservation-recovery-checkpoint/v1",
-  "source_report_sha256": "5f1189ebe8a910cdd91307addfabbf9e0e007ba108e80ddc2c943f49593ebdab",
-  "source_review_sha256": "7e6384f0f5258182123b6b2d69ca19dbcca3d11e37790dfbe6224a0bd987e1a0",
+  "sixth_strict_memory_and_cache_activation": {
+    "accepted": false,
+    "activated": true,
+    "activated_run_id": 47643328669,
+    "active_runtime_files_sha256": {
+      ".github/scripts/base-conservation/lean_build.py": "615524195fad1968ce0b2dad1f3a0082cc1c5ba030547827de6ce39033c689a8",
+      ".github/scripts/base-conservation/verify_candidate_evidence.py": "4d6840fcac13edacf1751aa33e23d75b29c3a25457350abd3ad5e6fd5189c527",
+      ".github/workflows/base-conservation-validation.yml": "6551b420b78b10edf8a7501ad09f6932d696fed6978f2b5ddf614c36b358235a"
+    },
+    "actual_matched_key_guard_passed": true,
+    "exact_restore_key": "base-conservation-v1-linux-x64-1cabafaff1e8a0c9833e419511dd08a774218a27-db7f559d05795e7a-run-47634734963-attempt-1",
+    "forced_fresh_union_unchanged": 21,
+    "guard_pass_observed_utc": "2026-12-06 11:25:41 UTC",
+    "independent_rerun_passed": true,
+    "inherited_retry_policy_unchanged": true,
+    "lean_jobs": 1,
+    "legacy_or_prefix_fallback_permitted": false,
+    "minimum_available_memory_mib": 12048,
+    "other_module_budgets_unchanged": 11597,
+    "other_ten_active_helpers_unchanged": true,
+    "owned_automatic_retry_permitted": false,
+    "owned_initial_isolated_modules": 11,
+    "owned_memory_mib": 10000,
+    "patch_sha256": "2549adb4e024d7f32408f3df4029c417b7f251289f76cfeea5eb3ead70c3c59d",
+    "recursive_source_certificates_unchanged": 14,
+    "restored_validated_module_count_observed": false,
+    "review_directory_at_workflow_commit": ".github/verification-drafts/base-conservation-strict-memory-sixth",
+    "source_epoch_and_contracts_unchanged": true,
+    "synthetic_compiler_credit": false,
+    "synthetic_tests": 23,
+    "warning_as_error": true,
+    "workflow_commit": "5319684cbfc11e3a63c612e1a8a5dd19be8e2807",
+    "workflow_tree": "85ffb582b8caa471ab3e13b25f9e9ac27d99b7fb"
+  },
+  "source_report_sha256": "fd7f655a6ef2808cab1355c3b1b91af86b317f020bfccb8de8ff59b7f0cf3b2b",
+  "source_review_sha256": "36348e1e5840d4ea64436c21dfe33a04c82df6739c0fbc4568d974dfe81967b0",
   "status": "verification-pending",
-  "upstream_at_checkpoint": "f96b15250e07d95df2c95f76db7aa7f511c15c0d",
+  "upstream_at_checkpoint": "fff67f1ca5adb1ce92f6a83aee3b0dda0ef3145c",
   "upstream_compatibility": {
-    "additional_results": "The original packet and base cap already retained here directly supply the new realized base quotient coverage, with ambient end jets derived at the same weight. The complete cylindrical cap supplies actual compact physical/final spectra at the same gap, original rates, cylindrical member spectra/rates, every-certified-frame windows, end properties, planar bounds and seed continuation package. The prescribed chart/index comparison and selected-member endpoint continuation homotopies with their equation windows remain separate.",
+    "additional_results": "The original packet and base cap directly supply realized base quotient coverage at the same weight. The complete cylindrical cap supplies actual spectra/rates, every-certified-frame windows, end properties, planar bounds and seed continuation. The stronger initial all-strip picking cap additionally supplies stationary and cross regularity at the literal selected packet/weight, then residual end selection and a common regular member for both required profiles at each stage. The prescribed chart/index comparison and selected-member endpoint continuation homotopies with their equation windows remain separate.",
     "existing_modified_lean_outside_closure": "JainFirst/Unconditional/CrossBlock/Mass/BubbleCostSphere.lean",
     "graph_edges": 1404,
     "graph_nodes": 608,
     "integration_doc_anchors_matching": 15,
-    "latest_delta": "Eleven additive Lean modules and no existing Lean edits relative to reviewed main25c6a09; all outside the conservation source/import DAG. Base realized native quotient coverage and the full retained cylindrical member weight cap are now Formalized under their unchanged original contracts. Protected paper/frozen geometry, source/configuration closure, three conservation contracts and fifteen integration anchors match.",
+    "latest_delta": "Two additive Lean modules and no existing Lean edits relative to reviewed main f96b152; both outside the conservation source/import DAG. Selected cylindrical diagonal and all-strip regularity are now Formalized under their original contracts. Positive-residual-chain-index is Formalized with its discharged conditionalOn removed and original statement/assumptions/needs preserved. Protected paper/frozen geometry, source/configuration closure, three conservation contracts and fifteen integration anchors match.",
     "new_frozen_geometry_preserved": true,
     "our_three_contracts_unchanged": true,
     "paper_and_frozen_geometry_unchanged": true,
@@ -156,14 +240,15 @@
     "root_configurations_matching": 3,
     "source_checked_compositions": [
       "Apply baseStage_realizedNativeQuotients_of_originalLocalPacket directly to our retained original packet/base-model cap; no extra rate-cap hypothesis or second selection.",
-      "Obtain beta from exists_completeCylindricalWeightCap before invoking our limiting-index selector; pass beta as its arbitrary positive cap and apply the universal cap theorem to its literal delta,F,aL. Retain the LocalIndexSystem/base cap and add OriginalPacketCylindricalWeight without reselection.",
+      "Obtain beta from exists_completeAllStripPickingCap before invoking our limiting-index selector; pass beta as its arbitrary positive cap and apply the universal theorem to its literal delta,F,aL. Retain the LocalIndexSystem/base cap and add cylindrical weight, stationary and every-end-parameter cross regularity. An older delta below only the earlier common cap is not automatically upgraded.",
+      "With the stated nonempty-open end-parameter and CollarEscapes hypotheses, use selectedDiagonalRegularity_residual to choose pStar, selectionWindows_of_jointWindowWeight to obtain its S, and select_regularMembers_at_retainedWeight to choose one bStar(s) in each prescribed nonempty stage-parameter open set, regular for both required outgoing/incoming profiles. The fixed-witness version retains an already supplied p,S subject to its explicit premises.",
       "The same-packet certified CompletedPhysicalSection onto and native Maslov assembly through S.relative_energy remain available. No additional cross-lane compiled corollary or proof credit is claimed."
     ],
     "statuses_before_our_integration": {
-      "conditional": 5,
-      "open": 110,
-      "proved": 493
+      "conditional": 4,
+      "open": 108,
+      "proved": 496
     },
-    "upstream": "f96b15250e07d95df2c95f76db7aa7f511c15c0d"
+    "upstream": "fff67f1ca5adb1ce92f6a83aee3b0dda0ef3145c"
   }
 }
