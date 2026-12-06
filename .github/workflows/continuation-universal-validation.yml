@@ -67,6 +67,13 @@ jobs:
         run: |
           set -o pipefail
           timeout --signal=TERM --kill-after=30s 300m python3 -u automation/.github/scripts/continuation-universal/run_validation.py 2>&1 | tee /workspace/scratch/33b22a72589c/build/ci-console.log
+      - name: Diagnose independent strict roots after primary failure
+        if: failure() && steps.validation.outcome == 'failure'
+        env:
+          CONTINUATION_PRIMARY_OUTCOME: ${{ steps.validation.outcome }}
+        run: |
+          set -o pipefail
+          timeout --signal=TERM --kill-after=30s 20m python3 -u automation/.github/scripts/continuation-universal/diagnose_failed_roots.py 2>&1 | tee /workspace/scratch/33b22a72589c/build/diagnostic-console.log
       - name: Preserve exact compiler evidence and the exhaustive origin audit
         if: always()
         run: python3 automation/.github/scripts/continuation-universal/package_evidence.py

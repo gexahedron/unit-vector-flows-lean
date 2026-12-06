@@ -3,11 +3,14 @@ import json, os, pathlib, shutil, sys
 from ci_common import BASE, BUILD, SPEC, SOURCE_HEAD, BINARY_SHA, REPO, SCRIPTS, guard, sha, write_json
 
 def main():
-    guard();out=BASE/'continuation-universal-evidence';out.mkdir(exist_ok=True)
-    for name in ['continuation-universal-acceptance-candidate.json','current-closure.json','transitive-source-replay-policy.json','replay-status.json','ci-prepare.json','ci-cache-pin.json','ci-console.log','audit-summary.json','checkpoint-adoption.json','exact-import-closure.json']:
+    guard()
+    from diagnose_failed_roots import restore_main_state
+    restore_main_state()
+    out=BASE/'continuation-universal-evidence';out.mkdir(exist_ok=True)
+    for name in ['continuation-universal-acceptance-candidate.json','current-closure.json','transitive-source-replay-policy.json','replay-status.json','ci-prepare.json','ci-cache-pin.json','ci-console.log','diagnostic-console.log','audit-summary.json','checkpoint-adoption.json','exact-import-closure.json']:
         p=BUILD/name
         if p.is_file():shutil.copy2(p,out/name)
-    for name in ['receipts','logs','ci-bootstrap']:
+    for name in ['receipts','logs','ci-bootstrap','diagnostics']:
         p=BUILD/name
         if p.is_dir():shutil.copytree(p,out/name,dirs_exist_ok=True)
     sys.path.insert(0,str(BUILD));import lean_build as B
