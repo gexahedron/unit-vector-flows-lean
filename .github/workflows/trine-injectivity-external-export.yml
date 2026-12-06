@@ -21,9 +21,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      CONSERVATION_CI_BASE: ${{ runner.temp }}/jain-trine-external-60ff
-      CONSERVATION_CI_SHARED_REPO: ${{ runner.temp }}/jain-trine-external-60ff/unit-vector-flows-lean
-      CONSERVATION_CI_TOOLCHAIN: ${{ runner.temp }}/jain-trine-external-60ff/toolchain/lean-4.36.0-linux
       CONSERVATION_CI_DISABLE_PEER_REUSE: '1'
       CONSERVATION_CI_WORKFLOW_SHA: ${{ github.workflow_sha }}
     steps:
@@ -45,6 +42,10 @@ jobs:
         run: python3 automation/.github/scripts/trine-injectivity-external/prepare_ci.py
       - name: Fetch exact official caches and export only the requested modules
         id: export
+        env:
+          CONSERVATION_CI_BASE: ${{ runner.temp }}/jain-trine-external-60ff
+          CONSERVATION_CI_SHARED_REPO: ${{ runner.temp }}/jain-trine-external-60ff/unit-vector-flows-lean
+          CONSERVATION_CI_TOOLCHAIN: ${{ runner.temp }}/jain-trine-external-60ff/toolchain/lean-4.36.0-linux
         run: python3 -u automation/.github/scripts/trine-injectivity-external/export_external.py
       - name: Upload source and provider-bound export metadata
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
