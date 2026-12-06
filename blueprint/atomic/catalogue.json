@@ -22840,7 +22840,7 @@
       "id": "cross-block-equation--rigid-finiteness",
       "title": "Make the actual rigid cross-block quotient finite",
       "statement": "For each ordered pair of distinct original cross-block chords of the same selected zero-H cylindrical datum A, the entire full-index-one native strip carrier modulo longitudinal translation is finite.",
-      "status": "open",
+      "status": "conditional",
       "needs": [
         "cylindrical-test-curves--all-strip-fredholm",
         "cylindrical-test-curves--all-strip-regularity",
@@ -22854,14 +22854,35 @@
         "JainFirst/Unconditional/CrossBlock/Interface.lean",
         "JainFirst/Unconditional/CrossBlock/TotalIndex.lean",
         "JainFirst/Unconditional/CrossBlock/Compactness/MassClosed.lean",
-        "JainFirst/NativeInterface/V2/Boundary.lean"
+        "JainFirst/NativeInterface/V2/Boundary.lean",
+        "JainFirst/Pairwise/NativeCylindricalRigidConcentration.lean",
+        "JainFirst/Pairwise/NativeCylindricalRigidProfiles.lean",
+        "JainFirst/Pairwise/NativeCylindricalRigidProfilesLiteral.lean",
+        "JainFirst/Pairwise/NativeCylindricalRigidNecks.lean",
+        "JainFirst/Pairwise/NativeCylindricalRigidConvergence.lean",
+        "JainFirst/Pairwise/NativeCylindricalRigidIsolation.lean",
+        "JainFirst/Pairwise/NativeCylindricalRigidFiniteness.lean",
+        "JainFirst/Pairwise/NativeCylindricalRigidFinitenessLiteral.lean",
+        "JainFirst/Pairwise/NativeCylindricalRigidAligned.lean",
+        "JainFirst/Pairwise/NativeCylindricalRigidIsolationAudit.lean",
+        "JainFirst/Pairwise/NativeCylindricalRigidAudit.lean"
       ],
       "assumptions": "Keep the same full original A, lower/upper analytic branes, physical-family selection, full ordered chord paths and one original positive δ from the common admissible window. Count the whole full-index-one quotient, across all realized classes, with no energy cutoff or fresh selector. Use RelativeChainEnergyIndex to derive equal physical energy for same-ended index-one strips (or an empty fibre), the actual common compact window, and the same operators for regularity/isolation. This action must prove the index-one compactness/no-bubble application and the actual quotient isolation needed for finiteness. The exact index-two concentration theorem and index-two ProfileBubbleMass do not discharge that index-one application. Generator-carrier finiteness alone is not strip-quotient finiteness.",
-      "evidence": "Open same-A rigid-finiteness construction. TotalIndex.energy_eq_of_levelIndex_eq:132 gives equality of original energy for any same-ended equal-index pair, including index one. Interface.levelIndex:97 and AllStripsRegular:144 fix the physical selection/weight. MassClosed.exists_retained_chain_two_pi_literal_of_window:154 explicitly assumes source index two at181–184, so it is only supporting geometry, not an index-one theorem. Boundary.finite_rigid_of_finiteRealizedClasses:535 illustrates whole-carrier finiteness requirements and does not construct this cylindrical quotient. Update, 5 Dec (consult 023): the finite chord carrier of the selected datum A*_s is cylindrical-test-curves--member-chords-finite (not the seed cylindrical-test-curves--whole-cylindrical-chords-finite).",
+      "evidence": "The NativeCylindricalRigid chain constructs the index-one no-concentration argument, one complete original same-ended profile, convergence on the entire compactified strip, actual quotient isolation, and finiteness of the entire full-index-one translation quotient across all realized classes. indexOneQuotient_finite_of_window and indexOneQuotient_finite_literal_of_window are applied by retainedData_outgoing_indexOneQuotient_finite at every stage and retainedData_incoming_indexOneQuotient_finite under exactly edge notin s, including the empty stage. The same datum, full chords, embeddings, physical selection and original positive weight are retained; all geometric/window/factor-cost inputs are supplied by the literal retained-member construction. The only unfinished incoming analytic actions are the same-selection relative energy-index identity and all-strip regularity. Strict acceptance of all eleven roots and four auxiliary roots is preserved in exact historical receipts/logs. The recovery certificate separates those compiler results from fresh source/config/pin and integration checks; the lost full transitive artifact manifest is not claimed recovered. See evidence/cylindrical-rigid.json, cylindrical-rigid.md, cylindrical-rigid-referee.md and cylindrical-rigid-recovery.md. No finite-realized-class premise, energy cutoff, all-isolated-orbit finiteness or unconditional geometric count is introduced.",
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1",
-      "legacyId": "cross-block-equation"
+      "legacyId": "cross-block-equation",
+      "conditionalOn": [
+        {
+          "node": "cross-block-bubbles--relative-chain-energy-index",
+          "hypothesis": "RelativeChainEnergyIndex for the same selected physical family, full original datum and endpoints, using its full native Fredholm indices and physical energies."
+        },
+        {
+          "node": "cylindrical-test-curves--all-strip-regularity",
+          "hypothesis": "AllStripsRegular for that same selected member and certified section family at the original positive weight delta; the original selector supplies eta <= r."
+        }
+      ]
     }
   ],
   "sourceEvidence": {
@@ -23968,11 +23989,16 @@
         },
         {
           "path": "JainFirst/Unconditional/CrossBlock/Mass/BubbleCostSphere.lean",
-          "sourceSha256": "1a359530be1ee4a355dc9c96c95ef8d411d1297b2dad0535001942b85531a82d",
+          "sourceSha256": "8f141606c97c1cd27ad7a8790ea4346a52513bf2abd43eb0c514712c00ae69e8",
           "activeSupport": [
             "cross-block-bubbles--profile-bubble-mass"
           ],
-          "scope": "Supporting theorem at explicit hypotheses; actual action remains Open."
+          "scope": "Supporting theorem at explicit hypotheses; actual action remains Open.",
+          "sourceUpdate": {
+            "previousSourceSha256": "1a359530be1ee4a355dc9c96c95ef8d411d1297b2dad0535001942b85531a82d",
+            "verification": "evidence/cylindrical-rigid.json",
+            "reason": "Only the public SelectedBubbles import is replaced by public Native.BlockC2SphereDegree; theorem statements and proof bodies are unchanged. Current-source verification is separate from this packet's historical proof evidence."
+          }
         },
         {
           "path": "JainFirst/Unconditional/CrossBlock/Mass/BubbleCostUpper.lean",
@@ -28781,11 +28807,16 @@
         },
         {
           "path": "JainFirst/Unconditional/CrossBlock/Mass/BubbleCostSphere.lean",
-          "sourceSha256": "1a359530be1ee4a355dc9c96c95ef8d411d1297b2dad0535001942b85531a82d",
+          "sourceSha256": "8f141606c97c1cd27ad7a8790ea4346a52513bf2abd43eb0c514712c00ae69e8",
           "activeSupport": [
             "cross-block-bubbles--profile-bubble-mass"
           ],
-          "role": "Source support at the exact recorded per-action scope; Open applications remain unproved."
+          "role": "Source support at the exact recorded per-action scope; Open applications remain unproved.",
+          "sourceUpdate": {
+            "previousSourceSha256": "1a359530be1ee4a355dc9c96c95ef8d411d1297b2dad0535001942b85531a82d",
+            "verification": "evidence/cylindrical-rigid.json",
+            "reason": "Only the public SelectedBubbles import is replaced by public Native.BlockC2SphereDegree; theorem statements and proof bodies are unchanged. Current-source verification is separate from this packet's historical proof evidence."
+          }
         },
         {
           "path": "JainFirst/Unconditional/CrossBlock/Mass/BubbleCostUpper.lean",
@@ -34855,6 +34886,98 @@
           "path": "JainFirst/Pairwise/HamiltonianImageContinuationChartEnergyAudit.lean",
           "sourceSha256": "443e5db0e36ee64e994a71c6a5e52339d84ad7086152136483401d3fc1362a0b",
           "activeSupport": []
+        }
+      ]
+    },
+    "cylindricalRigidFiniteness": {
+      "current": true,
+      "evidence": "evidence/cylindrical-rigid.json",
+      "source": "Eleven exact historical strict root records, four auxiliary strict records, exhaustive nine-origin audit; fresh recovery source/config/pin and integration checks are distinguished from compiler replay.",
+      "scope": "Original retained outgoing members at every stage and incoming members under exactly edge notin s, with the same full datum, full endpoints, physical-family selection and original positive weight. Two analytic inputs remain explicit.",
+      "records": [
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalRigidConcentration.lean",
+          "sourceSha256": "687c203437c132a3ce6c5b82bc51870ab773c731b81488d157963004fb4b57ee",
+          "activeSupport": [
+            "cross-block-equation--rigid-finiteness"
+          ],
+          "role": "Checked deduction for the whole original full-index-one quotient at the two explicit analytic inputs."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalRigidProfiles.lean",
+          "sourceSha256": "97b1aba772cd30ec646eb4e4ea267eaf1cfb7d2161bd5c147f916e4b37fc5226",
+          "activeSupport": [
+            "cross-block-equation--rigid-finiteness"
+          ],
+          "role": "Checked deduction for the whole original full-index-one quotient at the two explicit analytic inputs."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalRigidProfilesLiteral.lean",
+          "sourceSha256": "f4676e0ee2ad63909432942ae1b55c0df8cd1bc4bd9e694cba19fdb269f8d0ab",
+          "activeSupport": [
+            "cross-block-equation--rigid-finiteness"
+          ],
+          "role": "Checked deduction for the whole original full-index-one quotient at the two explicit analytic inputs."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalRigidNecks.lean",
+          "sourceSha256": "b20ce0c63b35a10d30a5e9e28f6efb314e07dbd06eeb4c8dfeb04d072240b6c8",
+          "activeSupport": [
+            "cross-block-equation--rigid-finiteness"
+          ],
+          "role": "Checked deduction for the whole original full-index-one quotient at the two explicit analytic inputs."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalRigidConvergence.lean",
+          "sourceSha256": "8ef6ca3bf5e770f097dbf9e17845106a82bf23034fa99d46f5711663e1806070",
+          "activeSupport": [
+            "cross-block-equation--rigid-finiteness"
+          ],
+          "role": "Checked deduction for the whole original full-index-one quotient at the two explicit analytic inputs."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalRigidIsolation.lean",
+          "sourceSha256": "db35cfe5e9fb18cf90228bdddb0400f2ce0344d366580da855ec03113f021a07",
+          "activeSupport": [
+            "cross-block-equation--rigid-finiteness"
+          ],
+          "role": "Checked deduction for the whole original full-index-one quotient at the two explicit analytic inputs."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalRigidFiniteness.lean",
+          "sourceSha256": "24712a4fcb73104792589ad310fdbad839ab031bb2309d4105d5275d52a4a76e",
+          "activeSupport": [
+            "cross-block-equation--rigid-finiteness"
+          ],
+          "role": "Checked deduction for the whole original full-index-one quotient at the two explicit analytic inputs."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalRigidFinitenessLiteral.lean",
+          "sourceSha256": "eff0a10063895b035a9f5ac213c56da3dccda0a9c18a73c79eff945819e8bb51",
+          "activeSupport": [
+            "cross-block-equation--rigid-finiteness"
+          ],
+          "role": "Checked deduction for the whole original full-index-one quotient at the two explicit analytic inputs."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalRigidAligned.lean",
+          "sourceSha256": "99549868a177d233c5a969b8455c0e1b545622496c2916652480ae420fbc2c5f",
+          "activeSupport": [
+            "cross-block-equation--rigid-finiteness"
+          ],
+          "role": "Checked deduction for the whole original full-index-one quotient at the two explicit analytic inputs."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalRigidIsolationAudit.lean",
+          "sourceSha256": "6b10d4aeb5b43ee3ef704f5beb6dc828c31daa076aa43e9451fdb0cb78766a2c",
+          "activeSupport": [],
+          "role": "Exhaustive recursive-axiom audit."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalRigidAudit.lean",
+          "sourceSha256": "e30167169386a1f87effca8cd2a1570ff7f160172e91f968b339272222354f5a",
+          "activeSupport": [],
+          "role": "Exhaustive recursive-axiom audit."
         }
       ]
     }

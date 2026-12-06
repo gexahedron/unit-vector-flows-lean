@@ -1,7 +1,7 @@
 module
 
 public import JainFirst.Unconditional.CrossBlock.Mass.BubbleCostLower
-public import JainFirst.Unconditional.Extraction.BubbleEnergy.SelectedBubbles
+public import JainFirst.Native.BlockC2SphereDegree
 public import JainFirst.J0TriangleSphereArea
 public import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
 import all JainFirst.J0TriangleSphereArea
