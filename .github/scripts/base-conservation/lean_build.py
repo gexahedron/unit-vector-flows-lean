@@ -45,12 +45,14 @@ COMPILER_SHA=sha(LEAN)
 ISOLATED_MODULES={'JainFirst.DiscRotatingFredholm',
                   'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
-                  'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives'}
+                  'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
+                  'JainFirst.Floer.V4.PairExistence.StationaryStripTrace'}
 
 def module_memory_mib(module):
     if module in {'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
-                  'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives'}:return 10000
+                  'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
+                  'JainFirst.Floer.V4.PairExistence.StationaryStripTrace'}:return 10000
     return 6144 if module=='JainFirst.DiscRotatingFredholm' else 4096
 
 def package_options(module,node):

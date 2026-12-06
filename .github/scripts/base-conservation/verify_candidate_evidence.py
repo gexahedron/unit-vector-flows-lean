@@ -102,7 +102,8 @@ def artifact_paths(output):
 def memory_mib(name):
     if name in {'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                 'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
-                'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives'}:
+                'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
+                'JainFirst.Floer.V4.PairExistence.StationaryStripTrace'}:
         return 10000
     return 6144 if name == 'JainFirst.DiscRotatingFredholm' else 4096
 
