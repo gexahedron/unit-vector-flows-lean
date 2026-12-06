@@ -159,9 +159,12 @@ family problem, is a different interface and should not be confused with
 
 The contribution adds eleven `NativeCylindricalRigid*` modules, including
 two audit modules. One separately announced dependency
-cleanup removes the unused `SelectedBubbles` import from the existing
-`CrossBlock/Mass/BubbleCostSphere.lean`; its declarations and proof bodies
-are unchanged. That cleanup has an additional acceptance gate: fresh
+cleanup replaces the broad `SelectedBubbles` public import in the existing
+`CrossBlock/Mass/BubbleCostSphere.lean` with the precise public orientation
+and degree owner, `JainFirst.Native.BlockC2SphereDegree`. Its declarations,
+proof bodies and other imports are unchanged. The initial deletion-only
+attempt failed strict checking because the orientation was then private;
+that attempt supplies no accepted evidence. The replacement has an additional acceptance gate: fresh
 strict checks of the changed module, its existing mass and P9 audits,
 and `NodeSummaryAudit`, covering the affected reverse-import consumers
 together with the new rigid audit. The original cross-block energy/index

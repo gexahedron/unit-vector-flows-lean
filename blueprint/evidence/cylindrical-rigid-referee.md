@@ -84,15 +84,18 @@ Inherited dependencies may use separately recorded exact source/config/import/ou
 
 ### Announced inherited-import exception: machine checks pending
 
-There is one explicitly coordinated exception to the otherwise additive eleven-source contribution. In the existing `JainFirst/Unconditional/CrossBlock/Mass/BubbleCostSphere.lean`, the change removes exactly this line:
+There is one explicitly coordinated exception to the otherwise additive eleven-source contribution. In the existing `JainFirst/Unconditional/CrossBlock/Mass/BubbleCostSphere.lean`, the current change makes exactly this public-import replacement:
 
-```lean
-public import JainFirst.Unconditional.Extraction.BubbleEnergy.SelectedBubbles
+```diff
+-public import JainFirst.Unconditional.Extraction.BubbleEnergy.SelectedBubbles
++public import JainFirst.Native.BlockC2SphereDegree
 ```
 
-The saved pre-edit file agrees with the repository version inspected for this review. Removing that one line reproduces the complete edited file byte for byte; every declaration, theorem statement, proof body, and other import is unchanged. The `frontier_review` subagent independently checked the full sphere-cost proof and its retained dependencies. The positivity used by `four_pi_le_sphere_area` is `JainFirst.Unconditional.CrossBlock.holomorphicSphere_area_pos`, available through `BubbleCostLower` and `BubbleCostUpper` from `Mass.AreaPositivity`. The normalized cycle and integral comparison lemmas have their retained `J0TriangleSphereArea` imports, including the direct import-all access to private lemmas. The degree and integral normalization have the retained direct `Native.BlockC2SphereDegree` import-all. The lower-label geometry and planar contraction also retain their own imports. No theorem from `SelectedBubbles` is used by these proof bodies. This removes an unrelated selected-polygon extraction dependency without changing the sphere-cost argument or adding a mathematical premise.
+The initial deletion-only version failed strict compilation: exported theorem statements use `riemannSphereOrientation`, whose existing import-all access was private after removal of the broad public import. Lean identified `JainFirst.Native.BlockC2SphereDegree` as the required public owner. The failed deletion receives no proof credit. Its correction retains the narrow public owner together with the existing import-all, rather than reinstating the selected-polygon extraction dependency.
 
-The removed import was public, so proof-body review alone does not establish that all downstream re-exports remain sufficient. The reviewed inventory identifies 15 affected modules, including the changed owner. The identifier scan is preparatory evidence only. Acceptance requires successful current compiler receipts for that entire reverse-consumer closure, recomputed against the current repository, and these four fresh strict auxiliary roots:
+The `frontier_review` subagent independently checked the replacement against the saved original source: changing this one line reproduces the entire current file byte for byte, so every declaration, theorem statement, proof body, and other import is unchanged. `Native.BlockC2SphereDegree` publicly defines the same `riemannSphereOrientation`, degree, and integral normalization used by these statements and proofs. Positivity still comes from `JainFirst.Unconditional.CrossBlock.holomorphicSphere_area_pos` through `BubbleCostLower`, `BubbleCostUpper`, and `Mass.AreaPositivity`. The normalized cycle and integral comparisons retain their `J0TriangleSphereArea` imports, including the private lemmas accessed by import-all; the lower-label geometry and planar contraction retain their own imports. This correction supplies the required public visibility without changing the sphere-cost argument or adding a mathematical premise. Its strict retry is still pending.
+
+Because the replacement changes public re-exports, proof-body review alone does not establish that all downstream imports remain sufficient. The reviewed inventory identifies 15 affected modules, including the changed owner. The identifier scan is preparatory evidence only. Acceptance requires successful current compiler receipts for that entire reverse-consumer closure, recomputed against the current repository, and these four fresh strict auxiliary roots:
 
 | Auxiliary strict root | Purpose |
 | --- | --- |
@@ -105,8 +108,9 @@ All four auxiliary checks remain pending in this source-review draft. They are s
 
 | Inherited source state | SHA256 |
 | --- | --- |
-| `BubbleCostSphere.lean`, before the one-line removal | `1a359530be1ee4a355dc9c96c95ef8d411d1297b2dad0535001942b85531a82d` |
-| `BubbleCostSphere.lean`, reviewed after the one-line removal | `560d0eac0905261fcc46ed142e8765233ee5b8eb91b99a512d73a73994aadb7c` |
+| `BubbleCostSphere.lean`, original broad public import | `1a359530be1ee4a355dc9c96c95ef8d411d1297b2dad0535001942b85531a82d` |
+| `BubbleCostSphere.lean`, rejected deletion-only attempt | `560d0eac0905261fcc46ed142e8765233ee5b8eb91b99a512d73a73994aadb7c` |
+| `BubbleCostSphere.lean`, reviewed narrow public-import replacement | `8f141606c97c1cd27ad7a8790ea4346a52513bf2abd43eb0c514712c00ae69e8` |
 
 ## Reviewed source snapshot
 
