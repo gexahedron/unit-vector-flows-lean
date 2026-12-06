@@ -3,6 +3,7 @@ module
 public import JainFirst.Pairwise.NativeSelectedContinuationUniversalTests
 public import JainFirst.Unconditional.ContinuationData.PerturbationCore
 import all JainFirst.Pairwise.HamiltonianImageContinuationVariation
+import all JainFirst.StripComplexRealization
 
 /-!
 # The actual parameter derivative of the retained continuation family

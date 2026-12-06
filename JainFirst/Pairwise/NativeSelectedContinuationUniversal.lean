@@ -5,6 +5,8 @@ public import JainFirst.Pairwise.NativeSelectedContinuationUniversalParameters
 public import JainFirst.Pairwise.NativeSelectedContinuationUniversalDirections
 public import JainFirst.Pairwise.HamiltonianImageContinuationUniversal
 public import JainFirst.Analysis.LocalHadamardFactor
+import all JainFirst.Native.StripAnalysis.WeightedComplexTests
+import all JainFirst.StripComplexRealization
 
 /-!
 # Universal surjectivity of the original continuation derivative

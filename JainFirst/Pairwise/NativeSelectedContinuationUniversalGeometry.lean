@@ -4,6 +4,7 @@ public import JainFirst.Pairwise.HamiltonianImageContinuationAmbientCoefficients
 public import JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain
 public import JainFirst.Pairwise.CobordismFixedBoundaryGlobalReadout
 public import JainFirst.Native.StripAnalysis.WeightedComplexTests
+import all JainFirst.StripComplexRealization
 import all JainFirst.Floer.V4.PairExistence.SpatialStripTube
 import all JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain
 

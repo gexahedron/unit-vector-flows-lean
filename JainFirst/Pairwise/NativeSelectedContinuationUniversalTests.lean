@@ -4,6 +4,7 @@ public import JainFirst.Native.StripAnalysis.WeightedComplexTests
 public import JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain
 import all JainFirst.Floer.StripDomain
 import all JainFirst.Native.BlockC2Geometry
+import all JainFirst.StripComplexRealization
 
 /-!
 # Interior tests for the original continuation state derivative
@@ -70,6 +71,7 @@ theorem surjective_coprod_of_complexTarget
   obtain ⟨x, hx⟩ := h (nativeComplexStripLpEquiv p y)
   refine ⟨x, (nativeComplexStripLpEquiv p).injective ?_⟩
   simpa only [ContinuousLinearMap.coprod_apply, ContinuousLinearMap.comp_apply,
+    LinearIsometry.coe_toContinuousLinearMap, LinearIsometryEquiv.coe_toLinearIsometry,
     map_add] using hx
 
 end TargetTransport
