@@ -15,8 +15,8 @@
   "activeEdgeCount": 1407,
   "statusCounts": {
     "proved": 505,
-    "open": 100,
-    "conditional": 3
+    "open": 99,
+    "conditional": 4
   },
   "partitionVerdicts": {
     "foundations": {
@@ -43643,10 +43643,11 @@
       ]
     },
     "strip-gluing--trine-coherent-corrections": {
-      "nodeSha256": "8a55eea4719e4b888b44fc2a5e06f9c111482406a9492f29da7d1cf3e2d342b8",
+      "nodeSha256": "229af94e00cef9b10a1e9e8bc46be0c4957b444581aba5b3ea8ab8deddd4befe",
       "reviewBasis": [
         "gluingCoherenceDecision",
-        "nativeTrineRegionalZeroSupportingResults"
+        "nativeTrineRegionalZeroSupportingResults",
+        "trineCoherentCorrections"
       ],
       "sourceChecks": [
         {
@@ -43654,7 +43655,7 @@
           "declaration": "TrineHeightGluingCorrectionData",
           "line": 69,
           "materialHypotheses": "The original inverse family, rate, offset constant, radius and neck; a corrected tube with all witnesses of the original completed equation.",
-          "role": "statement"
+          "role": "earlier local-S corrections, for comparison; not the coherent family"
         },
         {
           "path": "JainFirst/Pairwise/NativeTrineRegionalZeroData.lean",
@@ -43662,7 +43663,7 @@
           "line": 73,
           "sourceSha256": "6ba4458332a5d96970d1ceb6b0ba7545915a4bac7ce65e5bc9845bcf6454dd7e",
           "materialHypotheses": "Same original I fixes the geometry, tube region and coefficients; literal weighted centre offset, exact completed zero and state are supplied. No inverse, inverse bound, weak equation, native strip or energy field is supplied.",
-          "role": "supporting implication; full coherent-family action remains Open"
+          "role": "supporting implication of the regional-zero lane; not part of the conditional proof of the family"
         },
         {
           "path": "JainFirst/Pairwise/NativeTrineRegionalZeroNewton.lean",
@@ -43670,7 +43671,63 @@
           "line": 70,
           "sourceSha256": "69ef4cef75c934683fdfc43ab4fd626dbf3a5364428d1ea0f68d752a6852d3e9",
           "materialHypotheses": "Original nonnegative weight; arbitrary M ≥ 0; exact supplied right inverse Q with norm ≤ M; same original offset e and true Newton smallness. Radius is uniform in neck/packet/Q/e for the fixed branch. No old inverse-bound relation or coherent-family existence.",
-          "role": "supporting implication; full coherent-family action remains Open"
+          "role": "supporting implication of the regional-zero lane; not part of the conditional proof of the family"
+        },
+        {
+          "path": "JainFirst/Unconditional/TrineCoherentCorrections/Interfaces.lean",
+          "declaration": "TrineCoherentCorrectionFamily",
+          "line": 271,
+          "materialHypotheses": "The original finite family A with its source data, 0 ≤ δ and a choice Csl of the two-phase slices of every member. Every clause of the statement is a field; packets and offsets are those of A.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/TrineCoherentCorrections/Interfaces.lean",
+          "declaration": "UniformSliceInverseAtOriginalPackets",
+          "line": 183,
+          "materialHypotheses": "The premise: one M > 0 and one N′; at every member and every ℓ past N′ and the original neck, a right inverse of the centre derivative of the original packet with range in the slice and norm at most M, and injectivity of that derivative on the slice.",
+          "role": "conditional premise; the conclusion of the open input, read at the original packets"
+        },
+        {
+          "path": "JainFirst/Unconditional/TrineCoherentCorrections/Interfaces.lean",
+          "declaration": "UniformSliceIsomorphism",
+          "line": 156,
+          "materialHypotheses": "The literal recorded statement of the input, for every original tube packet; implies the premise.",
+          "role": "conditional premise, literal form"
+        },
+        {
+          "path": "JainFirst/Unconditional/TrineCoherentCorrections/Main.lean",
+          "declaration": "exists_trineCoherentCorrectionFamily_of_originalPackets",
+          "line": 78,
+          "materialHypotheses": "Finite carrier, the original finite family A, 0 ≤ δ, 0 < rate, 0 < ε < π, the height Hamiltonian and the round ends of the datum, the slices Csl, and the premise.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/TrineCoherentCorrections/Main.lean",
+          "declaration": "exists_trineCoherentCorrectionFamily_of_originalLocalPacket",
+          "line": 166,
+          "materialHypotheses": "The witnesses rate > 0, δ > 0, F, a and OriginalLocalPacket of the one original selector, any original finite family A of that datum, the slices Csl, and the premise.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/TrineCoherentCorrections/Newton.lean",
+          "declaration": "continuousAt_symm_sliceZero",
+          "line": 65,
+          "materialHypotheses": "Moving spaces identified with one fixed space, uniform Newton constants, slice functionals pulled back to the fixed space continuous and onto at the base parameter, joint continuity of the equation at one point. No continuity of the derivatives, of the right inverses or of the slices.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/TrineCoherentCorrections/Newton.lean",
+          "declaration": "norm_sub_le_of_sliceZero",
+          "line": 32,
+          "materialHypotheses": "A right inverse of norm at most B, the quadratic remainder estimate on the ball, 4BCr ≤ 1, a zero and a point, both in the ball and in the range of the inverse.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/TrineCoherentCorrections/Regional.lean",
+          "declaration": "toRegionalFamily",
+          "line": 72,
+          "materialHypotheses": "The family C and 0 < rate. The same packets, offsets, zeros and branch geometry; no new choice.",
+          "role": "adapter to the regional-zero interface; proves no application action"
         }
       ]
     },
@@ -45732,6 +45789,15 @@
     "JainFirst/Pairwise/NativeOrdinaryTwistedSpliceSourceConsumerRay.lean": "65924747bf7da5dcfc4078b59ebea784c93b8272a38c6b5b1ae594ddcca6e8eb",
     "JainFirst/Pairwise/NativeOrdinaryTwistedSpliceSourceConsumers.lean": "fad70563571ac43d5c50b45e67fa862cd591559577f81be20ff3b9069b6abeb1",
     "JainFirst/Analysis/UniformBanachParameter.lean": "0a53505bd8e0136ef615c27460f6c22c033f18e49268381e28c42b0b28420f2e",
+    "JainFirst/Unconditional/TrineCoherentCorrections/Interfaces.lean": "afe1d32c9acbec2a8fe69bc6f385f347a08ac34602ffaf552a680a9e7b57501f",
+    "JainFirst/Unconditional/TrineCoherentCorrections/Newton.lean": "326861f8d2bb80dbe6d3ce306a32afea82a963bffda0f55b72b0c9817907f378",
+    "JainFirst/Unconditional/TrineCoherentCorrections/PacketOffset.lean": "07aaa220035fa2c48c2adead6061ba2afdb170d5741851280854876a7918eae7",
+    "JainFirst/Unconditional/TrineCoherentCorrections/Existence.lean": "c079994a344c7159ebf2ff8e63f905b24356b7337cdc57fbc9d9d8ce43f51c1a",
+    "JainFirst/Unconditional/TrineCoherentCorrections/Continuity.lean": "623e76b3582eeb4ef17aa7a5fab23f7f4eb60a651c96311a926199bafa46d577",
+    "JainFirst/Unconditional/TrineCoherentCorrections/Main.lean": "14002783be8dec52f7fedd60cdfe7f5fac47cb1432b5ae295f82025374ad2c3d",
+    "JainFirst/Unconditional/TrineCoherentCorrections/Audit.lean": "779c1306955d01daa89501b7c72e050adc6cf767dc6b913cb97cfaef56ede8b9",
+    "JainFirst/Unconditional/TrineCoherentCorrections/Regional.lean": "6d92a77108f6ae14d1eb45a73a04771a95253bb4910fc9a71d38e273fab3b336",
+    "JainFirst/Unconditional/TrineCoherentCorrections/RegionalAudit.lean": "3993b8f8c0ad17920bf150b88008c0f60c4d3a941a046a13810cf1cf5411876c",
     "JainFirst/Floer/ConfinedMapEnergy.lean": "5dd366164a8e8ac2c2a53f99cf61f843ec95cb2de8034b089b5b63d08c50200f",
     "JainFirst/Pairwise/NativeCylindricalIsolatedFiniteness.lean": "b2b5045d5c1e2166f6f2ab318287247ebe64ab54e79dac0949328985ed8d4732",
     "JainFirst/Pairwise/NativeCylindricalIsolatedFinitenessAligned.lean": "12c76c07591a86d3fb37dccf22461c78ee1e429d8cd60b24c91abd4954fb89ed",
@@ -48237,6 +48303,26 @@
     ],
     "verification": "blueprint/evidence/native-ordinary-twisted-equation.json",
     "change": "Open to Formalized; no graph or layout changes."
+  },
+  "trineCoherentCorrections": {
+    "date": "2026-12-06",
+    "request": "Owner, 6 Dec 2026: \"Formalize some action (to formalized state) (checking of course that we formalize what is needed for the full formalization of the proof), update blueprint, commit and push.\"",
+    "actions": [
+      "strip-gluing--trine-coherent-corrections"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "strip-gluing--trine-coherent-corrections changes status from Open to Conditional. Its whole statement is compiled under one premise, the conclusion of its one unfinished input uniform-right-inverse--trine-phase-slice read at the original packets, and the action is recorded as Conditional on that input. It is NOT recorded as Formalized: the input is Open. Its title, statement, group and five arrows do not change; its evidence, files, assumptions, reference note and source checks are updated.",
+    "arrowsAdded": 0,
+    "statusCountsBefore": {
+      "proved": 505,
+      "open": 100,
+      "conditional": 3
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/trinecoherent/referee/REPORT.md, tracked copy blueprint/evidence/trine-coherent-corrections-referee.md): Conditional is justified, Formalized is not, no blocking finding; its two required text changes and its optional wordings are applied. Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the nine new modules; the two audit modules enforce the three standard axioms for 70 theorems; the referee's own check (13 enforced axiom guards) compiled on the same machine on the same day.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/trine-coherent-corrections-before.json"
   },
   "cylindricalIsolatedIndex": {
     "date": "2026-12-06",
