@@ -63,7 +63,7 @@ private theorem regional_fullBoundedValue_eqOn_closedStrip
     (T : SpatialStripTube I₃ (M := P) δ planes)
     (x : StripW1p δ planes 4) (f : Point →ᵇ Fibre)
     (hf : (T.fullBoundedValue x : Point → Fibre) =ᵐ[μ] (f : Point → Fibre)) :
-    EqOn (T.fullBoundedValue x : Point → Fibre) (f : Point → Fibre) closedStrip := by
+    EqOn (T.fullBoundedValue x : Point → Fibre) (f : Point → Fibre) Floer.closedStrip := by
   have hOpen : EqOn (T.fullBoundedValue x : Point → Fibre)
       (f : Point → Fibre) openStrip :=
     Measure.eqOn_open_of_ae_eq hf (isOpen_Ioo.preimage continuous_snd)
@@ -98,8 +98,8 @@ private theorem regional_dist_compactValues_le_dist_readers
       (T₁.compactValues y (stripParameter s, t)) ≤ dist f g
     rw [regional_compactValues_eq_fullBoundedValue_finite T₀ hx,
       regional_compactValues_eq_fullBoundedValue_finite T₁ hy,
-      hfClosed (show (s, (t : ℝ)) ∈ closedStrip from t.property),
-      hgClosed (show (s, (t : ℝ)) ∈ closedStrip from t.property)]
+      hfClosed (show (s, (t : ℝ)) ∈ Floer.closedStrip from t.property),
+      hgClosed (show (s, (t : ℝ)) ∈ Floer.closedStrip from t.property)]
     simpa only [dist_eq_norm, BoundedContinuousFunction.sub_apply] using
       (f - g).norm_coe_le_norm (s, (t : ℝ))
   exact (ContinuousMap.dist_le dist_nonneg).2
