@@ -1,0 +1,41 @@
+name: Inspect pinned project checkpoint metadata
+
+on:
+  pull_request:
+    branches:
+      - codex/base-conservation-verification-20261206-33b22
+    types: [opened]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: jain-checkpoint-metadata-b7639-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  inspect-checkpoint-metadata:
+    if: github.head_ref == 'codex/trine-coherent-invariants-verification-20261206-b7639' && github.event.pull_request.head.repo.full_name == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out this exact metadata reader
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: automation
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Authenticate original artifact bytes and inspect only metadata
+        env:
+          JAIN_READ_TOKEN: ${{ github.token }}
+        run: python3 automation/.github/scripts/checkpoint-metadata-b7639/read_metadata.py
+      - name: Publish small provider-bound metadata for independent review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jain-project-checkpoint-metadata-b7639-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/jain-checkpoint-metadata-b7639/output/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
