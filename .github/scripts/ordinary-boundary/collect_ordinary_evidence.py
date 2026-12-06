@@ -5,7 +5,7 @@ This utility never imports the central builder, resolves missing cache entries,
 compiles Lean, or changes the build queue.  The default and --validate-only modes
 are read-only.  --write requires every guard below, stages a content-addressed
 bundle outside git, rechecks all observed files, and publishes the manifest last.
-Only the 19 named targets receive fresh strict-compilation credit; inherited
+Only the 23 named targets receive fresh strict-compilation credit; inherited
 closure information is an explicitly unverified planning inventory.
 """
 
@@ -25,8 +25,12 @@ import sys
 import tempfile
 
 
-SCHEMA = "gexahedron.ordinary-boundary-coefficients.evidence/v1"
+SCHEMA = "gexahedron.ordinary-boundary-coefficients.evidence/v2"
 PREFIX = "JainFirst.Pairwise."
+SPECIFICATION_FINALIZED = True  # Source/audit contract frozen; compilation is still a separate gate.
+EXTENSION_REQUIRED_PUBLIC_COUNT = 53
+TARGET_COUNT, ORIGIN_COUNT, AUDIT_COUNT = 23, 18, 4
+REQUIRED_PUBLIC_COUNT = 117 + EXTENSION_REQUIRED_PUBLIC_COUNT
 TARGET_SUFFIXES = (
     "NativeOrdinaryBrokenBoundaryAudit",
     "NativeOrdinaryBrokenBoundaryFaces",
@@ -47,6 +51,10 @@ TARGET_SUFFIXES = (
     "NativeOrdinaryDiscBoundaryGraph",
     "NativeOrdinaryDiscBoundaryMonomials",
     "NativeOrdinaryDiscBoundaryTrine",
+    "NativeOrdinaryBrokenBoundaryAllStageWeights",
+    "NativeOrdinaryCurvedLocalBoundary",
+    "NativeOrdinaryCurvedLocalEndpoint",
+    "NativeOrdinaryCurvedExtensionsAudit",
 )
 EXPECTED_TARGETS = tuple(PREFIX + name for name in TARGET_SUFFIXES)
 ALLOWED_AXIOMS = frozenset(("propext", "Classical.choice", "Quot.sound"))
@@ -85,6 +93,16 @@ AUDITS = {
             "NativeOrdinaryCurvedBoundary",
             "NativeOrdinaryCurvedConvention",
             "NativeOrdinaryCurvedEndpoint",
+        )),
+    },
+    PREFIX + "NativeOrdinaryCurvedExtensionsAudit": {
+        "marker": "ORDINARY_CURVED_EXTENSIONS",
+        "required": EXTENSION_REQUIRED_PUBLIC_COUNT,
+        "summary": True,
+        "owners": tuple(PREFIX + name for name in (
+            "NativeOrdinaryBrokenBoundaryAllStageWeights",
+            "NativeOrdinaryCurvedLocalBoundary",
+            "NativeOrdinaryCurvedLocalEndpoint",
         )),
     },
 }
@@ -335,9 +353,9 @@ class Collector:
     def environment(self):
         target_list = self.files.text(self.build / "new-targets.txt").splitlines()
         targets = [name.strip() for name in target_list if name.strip()]
-        require(len(targets) == 19 and len(set(targets)) == 19 and
+        require(len(targets) == 23 and len(set(targets)) == 23 and
                 set(targets) == set(EXPECTED_TARGETS),
-                "new-targets.txt must contain exactly the 19 reviewed target modules")
+                "new-targets.txt must contain exactly the 23 reviewed target modules")
         self.release = self.files.text(self.repo / "lean-toolchain").strip().split(":")[-1]
         self.compiler_sha256 = self.files.sha(self.lean)
         dependencies = []
@@ -485,7 +503,7 @@ class Collector:
             else:
                 summaries.append(item)
         require(set(origins) == set(specification["owners"]),
-                "Audit log does not summarize exactly its five implementation origins")
+                "Audit log does not summarize exactly its specified implementation origins")
         require(len({row["name"] for row in rows}) == len(rows),
                 "Repeated actual-origin declaration in audit log")
         observed_axioms = sorted({axiom for row in rows for axiom in row["axioms"]})
@@ -538,7 +556,7 @@ class Collector:
             path = self.build / "closure.json"
         nodes = self.files.json(path)
         require(isinstance(nodes, dict) and set(EXPECTED_TARGETS) <= set(nodes),
-                "Planning closure does not include all 19 targets")
+                "Planning closure does not include all 23 targets")
         visited, pending = set(), list(EXPECTED_TARGETS)
         while pending:
             module = pending.pop()
@@ -555,7 +573,7 @@ class Collector:
             "inventory_total_modules": len(nodes), "target_reachable_modules": len(visited),
             "target_reachable_module_names_sha256": digest(canonical(sorted(visited))),
             "target_reachable_by_source_root": dict(sorted(groups.items())),
-            "fresh_strict_targets": 19, "remaining_inherited_modules": len(visited) - 19,
+            "fresh_strict_targets": 23, "remaining_inherited_modules": len(visited) - 23,
             "entire_closure_freshly_compiled": False,
             "entire_closure_current_sources_or_artifacts_verified_by_this_collector": False,
             "scope": "Counts and hashes describe the existing planning import-graph snapshot. "
@@ -564,6 +582,7 @@ class Collector:
         }
 
     def validate(self):
+        require(SPECIFICATION_FINALIZED, "V2 specification is not frozen; no source validation is permitted")
         self.environment_result = self.environment()
         for module in EXPECTED_TARGETS:
             try:
@@ -577,22 +596,22 @@ class Collector:
                 self.audit_results[module] = self.audit(module)
             except (GuardError, KeyError, TypeError, UnicodeError) as exc:
                 self.errors.append({"module": module, "reason": "Audit: " + str(exc)})
-        if len(self.audit_results) == 3:
+        if len(self.audit_results) == AUDIT_COUNT:
             origins = [origin["module"] for audit in self.audit_results.values()
                        for origin in audit["origins"]]
             rows = [row for audit in self.audit_results.values() for row in audit["declaration_inventory"]]
             heads = [row["name"] for row in rows if row["required_public"]]
-            require(len(origins) == len(set(origins)) == 15,
-                    "Combined audits must cover exactly 15 distinct implementation origins")
-            require(len(heads) == len(set(heads)) == 117,
-                    "Combined audits must cover exactly 117 distinct required exported heads")
+            require(len(origins) == len(set(origins)) == 18,
+                    "Combined audits must cover exactly 18 distinct implementation origins")
+            require(len(heads) == len(set(heads)) == REQUIRED_PUBLIC_COUNT,
+                    f"Combined audits must cover exactly {REQUIRED_PUBLIC_COUNT} distinct required exported heads")
             require(len(rows) == len({row["name"] for row in rows}),
-                    "Actual-origin declarations overlap across the three audits")
+                    "Actual-origin declarations overlap across the four audits")
             require(set(origins) == set(EXPECTED_TARGETS) - set(AUDITS) -
                     {PREFIX + "NativeOrdinaryCurvedPackage"},
-                    "Implementation origins do not exactly cover the 15 implementation targets")
+                    "Implementation origins do not exactly cover the 18 implementation targets")
         if not self.errors:
-            require(len(self.targets) == 19 and len(self.audit_results) == 3,
+            require(len(self.targets) == 23 and len(self.audit_results) == AUDIT_COUNT,
                     "Incomplete target or audit collection")
             self.closure = self.planning_closure()
             self.repository_head = self.git(self.repo, "rev-parse", "HEAD")[0]
@@ -608,7 +627,7 @@ class Collector:
                     f"Dependency identity changed during validation: {entry['name']}")
 
     def status(self, status):
-        return {"status": status, "expected_fresh_targets": 19,
+        return {"status": status, "expected_fresh_targets": 23,
                 "validated_fresh_targets": len(self.targets),
                 "validated_audits": len(self.audit_results),
                 "pending_targets": [module for module in EXPECTED_TARGETS if module not in self.targets],
@@ -617,19 +636,46 @@ class Collector:
     @staticmethod
     def mathematical_scope():
         return {
-            "claim": "Conditional paper-proximal reduction on the same original native objects",
+            "claim": "Conditional paper-proximal reduction on the same original native objects, "
+                "including all-stage correction coefficients and the local geometric base reduction",
             "fixed_data_and_hypotheses": "The same OrdinaryStageFamily P, StageWeight G φ P δ "
                 "(hw), RetainedRegular G φ P hw (hRegular), and OriginalLocalPacket "
                 "(hPacket) are supplied. They are hypotheses, not constructed by this package. "
-                "For arbitrary characteristic-two fields the same units f must satisfy vertex "
-                "conservation; the generic graph endpoint uses the already constructed "
-                "GenericCirculation.circulation G hb and its conservation theorem.",
+                "The local reduction retains exactly the same F, local parameter and δ. "
+                "P.final_zero is conditional on FinalDisjoint G and is used on the existing "
+                "contradiction route, not as an unconditional regularity/finiteness assertion "
+                "for a nonempty zero-Hamiltonian intersection.",
+            "coefficient_hypotheses": "Over an arbitrary characteristic-two field, the same "
+                "units f must satisfy vertex conservation and the refined endpoint requires "
+                "VertexCoefficientSymmetries G φ f explicitly. Only for the already constructed "
+                "GenericCirculation.circulation G hb are conservation and the coefficient "
+                "automorphisms derived here. No automorphism is asserted for arbitrary units or fields.",
+            "all_stage_coefficient_hypotheses": "For each supplied assignment W of retained "
+                "frames on the complete original all-stage broken-pair carrier, the general "
+                "per-zero attachment uses the original OriginalLocalPacket and its separately "
+                "stated AllStripsRegular G φ P hw premise. The latter concerns all proper-stage "
+                "strips and is not identified with the endpoint's RetainedRegular premise. "
+                "These hypotheses prove the whole carrier finite. One common later neck is "
+                "chosen before every supplied numerical bound, right inverse, zero, IsCorrection "
+                "clause, coefficient monoid/field and unit assignment. The literal native recovery "
+                "and its original quotient are retained. No AllStageCorrectionFamily or proper "
+                "field, new zero choice, characteristic-two, finite-subcarrier, class-equality "
+                "or weight-equality premise is required. The retained-family corollaries specialize "
+                "this theorem; only the named allStageCorrectionFamily specialization additionally "
+                "retains its original BaseModelWeightCap and δ < cap.",
             "canonical_counts": "counts stage := originalPacket_retainedRegular_stageCounts "
                 "G φ P hw hRegular hPacket stage, with datum definitionally P.data stage; "
                 "full native chord and isolated-strip carriers and the original exponents are retained.",
             "three_additional_conditional_geometric_inputs": [
-                {"name": "hbase", "statement": "(counts ∅).matrixOver f = 0",
-                 "meaning": "Zero of the actual canonical base-stage count matrix."},
+                {"name": "hlocal", "statement": "NativeOrdinaryCurvedLocal.DiagonalCompactification F aL δ",
+                 "meaning": "Four diagonal classwise compactification families, one for each "
+                    "of the four full local chord labels, each ranging over all original integral "
+                    "polygon classes. The interiors are the original native quotient class "
+                    "subtypes with inherited topology and actual certified physical index two "
+                    "at the retained δ. Boundaries contain every matching isolated-strip pair "
+                    "and both entire frozen physical Maslov-two evaluation fibres at the actual "
+                    "chord endpoints. The geometric predicate is independent of coefficient "
+                    "units and contains no matrix or count identity."},
                 {"name": "hcompact", "statement": "∀ stage : Finset E, ∀ hs : stage ≠ ∅, "
                     "BoundaryCompactification G φ P hw hs",
                  "meaning": "For every pair of original full native chords and every integral "
@@ -644,19 +690,38 @@ class Collector:
                     "((counts stage).differentialOver f)",
                  "meaning": "Adjacent-stage comparison for the actual same-family differentials."},
             ],
+            "baseline_endpoint_preserved": "The original 19-source endpoint still accepts "
+                "hbase, hcompact and hcompare. The refined endpoint derives exactly that same "
+                "canonical hbase from hlocal and the stated coefficient symmetries; it does "
+                "not change the original theorem or substitute another family.",
             "proved_reductions": [
                 "The actual boundary-class character gives the original broken-product and disc coefficients.",
                 "Classwise compact-one-manifold boundary parity implies the actual curved matrix identity; "
                 "the original potential cancellation and vertex conservation imply its square is zero.",
                 "The paper matrix is defined by direct counts in its negative-end/positive-end convention "
                 "and proved to be the native matrix transpose, with the same maps, classes and coefficients.",
-                "The finite-count graph endpoint follows from the three additional inputs. "
-                "Base nonemptiness and the final-stage Hamiltonian condition are derived from the same P.",
+                "The refined generic finite-count graph endpoint follows from hlocal, hcompact "
+                "and hcompare for the supplied common data, with no separate base-zero or local "
+                "matrix-square premise. Base nonemptiness and the conditional final-stage "
+                "Hamiltonian condition are derived from the same P.",
                 "Original broken correction strips and extracted minimal discs have their actual "
                 "boundary faces, integral labels, and scalar coefficients identified.",
+                "For each assignment of retained frames, every supplied correction beyond one "
+                "common neck has its literal original quotient class and exponent equal to the "
+                "component sums, and its unit/field coefficient equal to the component product, "
+                "including the empty stage. No proper-family condition or zero selection is used; "
+                "the named all-stage correction family is a specialization.",
+                "The packet's N=0 finite-chain identity compares every supplied certified actual "
+                "index realization of one local physical orbit at the same δ. No favourable "
+                "integer, different weight, arbitrary transport realization or extra cap is assumed.",
+                "Existing complete-fibre native support makes off-diagonal local matrix-square "
+                "entries zero. One-manifold parity on the four complete diagonal classwise "
+                "boundary families gives the original local curved identity. Original physical "
+                "potentials give square zero; explicit semilinear symmetry gives zero on every "
+                "whole local fibre and, by the existing product transfer, the same base matrix.",
             ],
             "not_established": [
-                "Construction of hbase, hcompact, or hcompare for the supplied data.",
+                "Construction of hlocal, hcompact, or hcompare for the supplied data.",
                 "An exhaustive geometric boundary/collar or inverse-smoothing theorem.",
                 "Existence or construction of the supplied P, hw, hRegular, and hPacket from this package.",
                 "An unconditional proof of the Jain conjecture.",
@@ -670,7 +735,7 @@ class Collector:
         }
 
     def publish(self):
-        require(not self.errors and len(self.targets) == 19 and len(self.audit_results) == 3,
+        require(not self.errors and len(self.targets) == 23 and len(self.audit_results) == AUDIT_COUNT,
                 "Refusing to publish incomplete evidence")
         payload = {}
         target_entries = []
@@ -701,9 +766,9 @@ class Collector:
             "payload": inventory, "environment": self.environment_result,
             "planning_closure": self.closure,
         }))
-        evidence_root = self.repo / "blueprint/evidence/ordinary-boundary-coefficients"
+        evidence_root = self.repo / "blueprint/evidence/ordinary-boundary-coefficients-v2"
         destination = evidence_root / fingerprint
-        manifest_path = self.repo / "blueprint/evidence/ordinary-boundary-coefficients.json"
+        manifest_path = self.repo / "blueprint/evidence/ordinary-boundary-coefficients-v2.json"
         require(not evidence_root.is_symlink() and not manifest_path.is_symlink(),
                 "Refusing to publish through an evidence symlink")
         if manifest_path.exists():
@@ -719,9 +784,9 @@ class Collector:
                 "an assertion that the working tree equals the recorded HEAD.",
             "snapshot_directory": destination.relative_to(self.repo).as_posix(),
             "snapshot_fingerprint": fingerprint,
-            "fresh_strict_target_count": 19, "audit_module_count": 3,
-            "implementation_origin_count": 15, "required_public_head_count": 117,
-            "targetCount": 19, "originCount": 15, "requiredPublicCount": 117,
+            "fresh_strict_target_count": 23, "audit_module_count": AUDIT_COUNT,
+            "implementation_origin_count": 18, "required_public_head_count": REQUIRED_PUBLIC_COUNT,
+            "targetCount": 23, "originCount": 18, "requiredPublicCount": REQUIRED_PUBLIC_COUNT,
             "declarationCount": sum(entry["declarations"] for entry in audit_entries),
             "privateCount": sum(entry["private"] for entry in audit_entries),
             "required_public_heads_by_audit": {AUDITS[module]["marker"]: AUDITS[module]["required"]
@@ -732,15 +797,15 @@ class Collector:
             "observed_recursive_axioms": sorted({axiom for entry in audit_entries
                                                  for axiom in entry["distinct_axioms"]}),
             "guard": {
-                "all_19_fresh_strict_receipts_accepted": True,
-                "all_19_exit_codes_zero": True, "warning_as_error_for_all_19": True,
+                "all_23_fresh_strict_receipts_accepted": True,
+                "all_23_exit_codes_zero": True, "warning_as_error_for_all_23": True,
                 "all_before_after_snapshots_equal": True,
                 "all_current_source_configuration_and_source_resolved_direct_import_hashes_match": True,
                 "all_six_source_resolved_direct_import_artifacts_required": True,
                 "all_six_own_output_artifacts_match": True,
                 "all_current_log_hashes_match": True,
-                "all_three_audit_logs_parsed_and_cross_checked": True,
-                "all_15_origins_and_117_required_heads_distinct": True,
+                "all_four_audit_logs_parsed_and_cross_checked": True,
+                "all_18_origins_and_all_required_heads_distinct": True,
                 "all_observed_files_rehashed_before_publication": True,
             },
             "environment": self.environment_result, "planning_closure": self.closure,
@@ -790,7 +855,7 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--validate-only", action="store_true", help="Read-only validation (the default)")
     modes.add_argument("--write", action="store_true", help="Publish only after every guard passes")
-    parser.add_argument("--base", type=Path, default=Path(__file__).absolute().parent.parent)
+    parser.add_argument("--base", type=Path, default=(Path(__file__).absolute().parents[2] if Path(__file__).parent.name == "v2" else Path(__file__).absolute().parents[1]))
     parser.add_argument("--shared-repo", type=Path,
                         default=Path("/workspace/scratch/5fb2342231f8/unit-vector-flows-lean"))
     parser.add_argument("--toolchain", type=Path,

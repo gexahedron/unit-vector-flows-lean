@@ -62,7 +62,7 @@ def main():
     require(actual_head == head, 'Worktree HEAD does not equal the provider commit')
     scripts = repo / '.github/scripts/ordinary-boundary'
     expected = json.loads((scripts / 'expected-sources.json').read_text())
-    require(expected.get('schema') == 'ordinary-ci-frozen-sources/v1' and len(expected['files']) == 22,
+    require(expected.get('schema') == 'ordinary-ci-frozen-sources/v2' and len(expected['files']) == 26,
             'Unexpected frozen source/config inventory')
     current = {name: sha(repo / name) for name in expected['files']}
     require(current == expected['files'], 'Source or configuration differs from reviewed input hashes')
@@ -79,7 +79,7 @@ def main():
     subprocess.run(['tar', '--zstd', '-xf', str(archive), '-C', str(toolchain.parent)], check=True)
     require(sha(toolchain / 'bin/lean') == BINARY_SHA, 'Installed compiler binary hash mismatch')
     archive.unlink()
-    report = {'schema': 'ordinary-ci-preparation/v1', 'repository_head': actual_head,
+    report = {'schema': 'ordinary-ci-preparation/v2', 'repository_head': actual_head,
               'prepared_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
               'source_base_commit': expected['base_commit'], 'source_hashes': current,
               'disk_preflight': capacity, 'free_after_toolchain': shutil.disk_usage(base).free,

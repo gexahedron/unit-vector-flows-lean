@@ -729,6 +729,19 @@
       ]
     },
     {
+      "id": "uniform-right-inverse--base-stage",
+      "title": "Invert base-stage face operators",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "mixed-regularity--base-completed-sections",
+        "strip-gluing--stage-preglue",
+        "preglue-error--proper-stage",
+        "strip-gluing--stage-uniform-frames",
+        "mixed-regularity--selected-weight",
+        "mixed-regularity--base-stage"
+      ]
+    },
+    {
       "id": "uniform-right-inverse--prescribed-height",
       "title": "Invert the original-weight splice derivative",
       "group": "Nonlinear gluing",
@@ -852,13 +865,14 @@
     },
     {
       "id": "gluing-convergence--proper-stage-total-energy",
-      "title": "Converge proper-stage total energies",
+      "title": "Converge selected-stage total energies",
       "group": "Nonlinear gluing",
       "needs": [
         "strip-gluing--stage-smooth-recovery",
         "strip-gluing--stage-finite-energy",
         "strip-gluing--stage-class-addition",
-        "strip-gluing--stage-physical-equation"
+        "strip-gluing--stage-physical-equation",
+        "strip-gluing--stage-completed-correction"
       ]
     },
     {
@@ -1411,6 +1425,23 @@
         "ordinary-stage-data",
         "mixed-regularity--selected-weight",
         "varying-vertex-data"
+      ]
+    },
+    {
+      "id": "mixed-regularity--hamiltonian-chart-transfer",
+      "title": "Transfer onto-ness between charts with a Hamiltonian term",
+      "group": "Ordinary strips and minimal discs",
+      "needs": []
+    },
+    {
+      "id": "mixed-regularity--base-completed-sections",
+      "title": "Prove the completed base sections onto",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "mixed-regularity--hamiltonian-chart-transfer",
+        "mixed-regularity--base-stage",
+        "mixed-regularity--selected-weight",
+        "mixed-regularity--selected-physical-section"
       ]
     },
     {
@@ -3414,25 +3445,26 @@
     },
     {
       "id": "cylindrical-test-curves--end-data-regularity",
-      "title": "Select the regular end tuple",
+      "title": "Regularize the whole end tuple residually",
       "group": "Replacing one edge",
       "needs": [
         "cylindrical-test-curves--end-perturbations",
-        "cylindrical-test-curves--end-family-weight-cap",
         "cylindrical-test-curves--false-end-residual-regularity",
         "cylindrical-test-curves--image-end-residual-regularity"
       ]
     },
     {
       "id": "cylindrical-test-curves--diagonal-split-transfer",
-      "title": "Split the diagonal linearization",
+      "title": "Transfer end regularity to the diagonal strips of the members",
       "group": "Replacing one edge",
       "needs": [
         "end-blocks--constant-projection",
         "cylindrical-test-curves--perturbation-end-readback",
         "cylindrical-test-curves--actual-brane-attachment",
         "cylindrical-test-curves--all-strip-fredholm",
-        "cylindrical-test-curves--aligned-reference-cylinder"
+        "cylindrical-test-curves--aligned-reference-cylinder",
+        "cylindrical-test-curves--same-fibre-split",
+        "cylindrical-test-curves--end-frame-transport"
       ]
     },
     {
@@ -3440,6 +3472,23 @@
       "title": "Transfer regularity between charts",
       "group": "Replacing one edge",
       "needs": []
+    },
+    {
+      "id": "cylindrical-test-curves--same-fibre-split",
+      "title": "Split the linearization of a strip lying in one fibre",
+      "group": "Replacing one edge",
+      "needs": [
+        "cylindrical-test-curves--selection-conjugacy"
+      ]
+    },
+    {
+      "id": "cylindrical-test-curves--end-frame-transport",
+      "title": "Transfer end regularity to the compact final frame",
+      "group": "Replacing one edge",
+      "needs": [
+        "transverse-test-image--zero-h-final-frame",
+        "cylindrical-test-curves--compact-end-branes"
+      ]
     },
     {
       "id": "cylindrical-test-curves--cross-regularity",
@@ -3478,7 +3527,8 @@
         "cylindrical-test-curves--end-data-regularity",
         "cylindrical-test-curves--diagonal-split-transfer",
         "cylindrical-test-curves--selection-conjugacy",
-        "cylindrical-test-curves--aligned-reference-cylinder"
+        "cylindrical-test-curves--aligned-reference-cylinder",
+        "cylindrical-test-curves--end-family-weight-cap"
       ]
     },
     {
@@ -4004,7 +4054,8 @@
         "lower-cylinder-weight--fibre-restriction",
         "cylindrical-test-curves--all-strip-regularity",
         "cylindrical-test-curves--end-data-regularity",
-        "cylindrical-test-curves--diagonal-split-transfer"
+        "cylindrical-test-curves--diagonal-split-transfer",
+        "cylindrical-test-curves--end-family-weight-cap"
       ]
     },
     {
@@ -4737,9 +4788,11 @@
         "strip-compactness",
         "ordinary-stage-data--chord-finiteness",
         "preglue-error--proper-stage",
-        "nonlinear-estimates--proper-stage",
         "strip-gluing--stage-uniform-frames",
-        "strip-gluing--stage-pair-correction"
+        "strip-gluing--stage-pair-correction",
+        "strip-gluing--base-pair-correction",
+        "mixed-regularity--selected-weight",
+        "mixed-regularity--base-stage"
       ]
     },
     {
@@ -4769,7 +4822,8 @@
         "strip-gluing--stage-finite-energy",
         "signed-classes",
         "native-labelled-square",
-        "strip-gluing--stage-physical-equation"
+        "strip-gluing--stage-physical-equation",
+        "strip-gluing--stage-completed-correction"
       ]
     },
     {
@@ -4809,6 +4863,19 @@
         "uniform-right-inverse--proper-stage",
         "nonlinear-estimates--proper-stage",
         "mixed-regularity"
+      ]
+    },
+    {
+      "id": "strip-gluing--base-pair-correction",
+      "title": "Correct the preglue of one base broken pair",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "uniform-right-inverse--base-stage",
+        "preglue-error--proper-stage",
+        "strip-gluing--stage-uniform-frames",
+        "nonlinear-estimates--proper-stage",
+        "mixed-regularity--base-stage",
+        "mixed-regularity--selected-weight"
       ]
     },
     {
@@ -4952,7 +5019,8 @@
       "needs": [
         "strip-gluing--stage-smooth-recovery",
         "strip-gluing--stage-physical-equation",
-        "strip-gluing--stage-finite-energy"
+        "strip-gluing--stage-finite-energy",
+        "strip-gluing--stage-completed-correction"
       ]
     },
     {

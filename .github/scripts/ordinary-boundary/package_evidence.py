@@ -93,7 +93,7 @@ def main():
     closure = read(closure_path, {})
     copy(closure_path, 'planning/current-closure.json')
     copy(build / 'new-targets.txt', 'planning/new-targets.txt')
-    source_inventory = {'schema': 'ordinary-ci-project-source-inventory/v1', 'repository_head': head,
+    source_inventory = {'schema': 'ordinary-ci-project-source-inventory/v2', 'repository_head': head,
                         'closure_sha256': sha(closure_path) if closure_path.is_file() else None, 'modules': {}}
     for name, node in closure.items():
         if Path(node['root']) == repo:
@@ -114,14 +114,14 @@ def main():
         for source in sorted(bootstrap_dir.rglob('*')):
             if source.is_file() and source.suffix in {'.json', '.log', '.txt'}:
                 copy(source, 'provenance/bootstrap/' + source.relative_to(bootstrap_dir).as_posix())
-    manifest_path = repo / 'blueprint/evidence/ordinary-boundary-coefficients.json'
+    manifest_path = repo / 'blueprint/evidence/ordinary-boundary-coefficients-v2.json'
     manifest = read(manifest_path, {})
-    archive_manifest = 'repo/blueprint/evidence/ordinary-boundary-coefficients.json'
+    archive_manifest = 'repo/blueprint/evidence/ordinary-boundary-coefficients-v2.json'
     copy(manifest_path, archive_manifest)
     snapshot = manifest.get('snapshot_directory')
     if snapshot:
         relative = Path(snapshot)
-        if relative.is_absolute() or '..' in relative.parts or not relative.is_relative_to('blueprint/evidence/ordinary-boundary-coefficients'):
+        if relative.is_absolute() or '..' in relative.parts or not relative.is_relative_to('blueprint/evidence/ordinary-boundary-coefficients-v2'):
             errors.append('Unexpected collector snapshot path')
         elif (repo / relative).is_dir():
             for source in sorted((repo / relative).rglob('*')):
@@ -131,15 +131,15 @@ def main():
     if build_exit.get('exit_code') != 0: errors.append('Required build did not complete successfully')
     if collector_exit.get('exit_code') != 0: errors.append('Strict collector did not complete successfully')
     if manifest.get('status') != 'verified': errors.append('No verified collector manifest')
-    if len(raw_receipts) != 19 or len(raw_logs) != 19 or artifact_count != 114:
-        errors.append('Incomplete 19-receipt/log/114-artifact inventory')
+    if len(raw_receipts) != 23 or len(raw_logs) != 23 or artifact_count != 138:
+        errors.append('Incomplete 23-receipt/log/138-artifact inventory')
     for target in manifest.get('targets', []):
         name = target['module']
         if raw_receipts.get(name) != target['raw_receipt_sha256'] or raw_logs.get(name) != target['raw_log_sha256']:
             errors.append('Raw receipt/log differs from collector binding: ' + name)
     prepare = read(build / 'ci-prepare.json', {})
     provenance = {
-        'schema': 'gexahedron.ordinary-ci-run/v1', 'status': 'incomplete' if errors else 'verified', 'errors': errors,
+        'schema': 'gexahedron.ordinary-ci-run/v2', 'status': 'incomplete' if errors else 'verified', 'errors': errors,
         'github': {key: os.environ.get(env) for key, env in [
             ('repository', 'GITHUB_REPOSITORY'), ('head_sha', 'GITHUB_SHA'), ('workflow_sha', 'ORDINARY_CI_WORKFLOW_SHA'),
             ('workflow_ref', 'ORDINARY_CI_WORKFLOW_REF'), ('run_id', 'GITHUB_RUN_ID'), ('run_attempt', 'GITHUB_RUN_ATTEMPT'),
@@ -164,7 +164,7 @@ def main():
     (out / 'provenance.json').write_text(json.dumps(provenance, indent=2, sort_keys=True) + '\n')
     files = {path.relative_to(out).as_posix(): {'sha256': sha(path), 'bytes': path.stat().st_size}
              for path in sorted(out.rglob('*')) if path.is_file() and path.name not in {'inventory.json', 'SHA256SUMS'}}
-    inventory = {'schema': 'gexahedron.ordinary-ci-artifact-inventory/v1', 'files': files}
+    inventory = {'schema': 'gexahedron.ordinary-ci-artifact-inventory/v2', 'files': files}
     (out / 'inventory.json').write_text(json.dumps(inventory, indent=2, sort_keys=True) + '\n')
     checksums = {name: row['sha256'] for name, row in files.items()}
     checksums['inventory.json'] = sha(out / 'inventory.json')

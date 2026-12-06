@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the normal bounded project build, then the unchanged strict collector."""
+"""Run the normal bounded project build, then the independently reviewed v2 strict collector."""
 import datetime
 import json
 import os
@@ -38,7 +38,7 @@ def main():
     # Bootstrap's exit and complete external inventory are the gate; it must
     # finish successfully before this entry point is scheduled by the workflow.
     targets = (build / 'new-targets.txt').read_text().split()
-    if len(set(targets)) != 19 or len(targets) != 19: raise RuntimeError('Expected exactly 19 strict targets')
+    if len(set(targets)) != 23 or len(targets) != 23: raise RuntimeError('Expected exactly 23 strict targets')
     command = ['timeout', '--signal=INT', '--kill-after=30s', '330m', sys.executable, '-u',
                str(build / 'lean_build.py'), '--jobs', '3', '--strict', *targets]
     code = phase('build', command, base, repo)

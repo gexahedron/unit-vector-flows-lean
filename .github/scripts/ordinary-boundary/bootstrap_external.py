@@ -37,6 +37,8 @@ TARGETS = {
         "CurvedEndpoint", "CurvedPackage", "CurvedParity", "DiscBoundaryAudit",
         "DiscBoundaryCore", "DiscBoundaryFaces", "DiscBoundaryGraph",
         "DiscBoundaryMonomials", "DiscBoundaryTrine",
+        "BrokenBoundaryAllStageWeights", "CurvedLocalBoundary",
+        "CurvedLocalEndpoint", "CurvedExtensionsAudit",
     )
 }
 TOOLCHAIN = "leanprover/lean4:v4.36.0"
@@ -221,7 +223,7 @@ class Bootstrap:
     def plan(self):
         target_path = self.build / "new-targets.txt"
         targets = target_path.read_text().split()
-        require(len(targets) == 19 and set(targets) == TARGETS, "Unexpected strict target inventory")
+        require(len(targets) == 23 and set(targets) == TARGETS, "Unexpected strict target inventory")
         builder = self.build / "lean_build.py"
         self.record["builder_sha256"] = sha(builder)
         self.record["target_inventory_sha256"] = sha(target_path)
