@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeBaseStageSectionRealized
 public import JainFirst.Pairwise.NativeBaseStageProductDerivative
+public import JainFirst.Pairwise.NativeBaseStageRetainedProductChoice
 public import JainFirst.Unconditional.StageRegularity.Interfaces
 import all JainFirst.Pairwise.OrdinaryStageBaseTubularChart
 import all JainFirst.Unconditional.PSS.NarySplitStrips
@@ -112,14 +113,9 @@ theorem baseStage_nativeRegular_all_of_localPacket
         HasFDerivAt C.sectionMap (fderiv ℝ C.sectionMap b) b ∧
         Surjective (fderiv ℝ C.sectionMap b) := by
   classical
-  choose c hc b hb hm hz hd hs using fun v ↦
-    exists_local_exactCentre_regularSection P.local_pos P.local_lt_pi F aL hAcc hOff
-      (localBaseChord G φ F aL P v i) (localBaseChord G φ F aL P v o)
-      (localBaseStrip G φ F aL P v u)
-  exact exists_product_native_regularSection G φ δ hAcc.2.1 (fun _ : V ↦ F.data aL)
-    (fun v ↦ localBaseChord G φ F aL P v i) (fun v ↦ localBaseChord G φ F aL P v o)
-    c hc b hb hz hd hs (P.data ∅) P.base i o u
-    (fun v ↦ (hm v).trans (localBaseStrip_map G φ F aL P v u))
+  let Q := retainedBaseProductChoice G φ F aL P hAcc hOff i o u
+  obtain ⟨hReal, hb, hMap, hz, hFD, hO⟩ := Q.spec
+  exact ⟨Q.chart, hReal, Q.center, hb, hMap, hz, hFD, hO⟩
 
 /-- Compiled fit to the original base-stage native-regularity predicate;
 the theorem above additionally includes every stationary strip. -/
