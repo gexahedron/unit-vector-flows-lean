@@ -4833,16 +4833,29 @@
       "id": "gluing-uniqueness--stage-phase-slices",
       "title": "Construct the physical two-phase slices of the ordinary stages",
       "statement": "For every member b of the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included), with representatives u (middle chord to output) and v (input to middle chord), there are, fixed before the neck length, two physical phases — for u a smooth covector field β_u along u, supported in a compact subset of the open strip with ∫β_u(∂_s u) = 1, defining through the tubular coordinates of u a continuous phase Φ_u on strip maps near u, and likewise β_v and Φ_v for v — and a neck N, past the start of the retained framed family of the pair and past the neck of gluing-smoothness--proper-stage-spliced-source-identifications, such that for every R ≥ N there are two continuous linear functionals λ^u_R and λ^v_R on the weight-δ source W^{1,4}_δ(P_R) of the restored chart of that family at R with: for every state x in its coordinate region, the phase Φ_u of the physical map of x, translated back by the shift with which u enters the literal preglue at neck length R (strip-gluing--stage-preglue), equals λ^u_R(x), and the phase Φ_v of that map, translated back by the shift of v, equals λ^v_R(x); λ^u_R and λ^v_R are linearly independent, so that their common kernel K_R (the two-phase slice at R) is a closed subspace of codimension two; and at every base neck a ≥ N the functionals λ^u_R ∘ U_R ∘ g♯_{a,R} and λ^v_R ∘ U_R ∘ g♯_{a,R} on the fixed source W^{1,4}_δ(Θ_a⁻¹P_a) — U_R applying the twist Θ_R of gluing-smoothness--proper-stage-spliced-source-identifications pointwise and g♯_{a,R} its gauges at a — depend continuously on R near a in the dual norm.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "strip-gluing--stage-neck-continuous-frames",
         "gluing-smoothness--proper-stage-spliced-source-identifications"
       ],
       "files": [
         "JainFirst/Pairwise/NativeSelectedStageNativeSlice.lean",
-        "JainFirst/NativeInterface/V2/Gluing.lean"
+        "JainFirst/NativeInterface/V2/Gluing.lean",
+        "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlices.lean",
+        "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesAllStages.lean",
+        "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesAmbient.lean",
+        "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesCharts.lean",
+        "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesComponentFrames.lean",
+        "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesComponentTests.lean",
+        "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesMatrices.lean",
+        "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesPhaseMap.lean",
+        "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesPhysical.lean",
+        "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesRetained.lean",
+        "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesTest.lean",
+        "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesTube.lean",
+        "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesUnion.lean"
       ],
-      "evidence": "Not proved. The one-strip phase-zero slice exists for every nonstationary selected strip (exists_selectedStage_nativeForwardSlice at NativeSelectedStageNativeSlice.lean:57), and its small phase-zero zeros map continuously and injectively to the translation quotient (mixed-regularity--native-quotient-coverage, evidence). The two-component slice at the moving neck, its compatibility with the restored-chart coordinates and its continuity in R in the twisted coordinates are new. Manuscript: the physical phase construction, paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex around line 2793. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+      "evidence": "Formalized for the same retained charts, common weight, and original complete carrier, including the base. Compact smooth covectors normalized on the physical component translation fields are chosen before neck length. The fixed inverse charts cover the union of the full retained tube radii, giving the literal physical pullback on each original region. The paired phase readout has closed codimension-two kernel and varies continuously in dual norm under the same published twisted weighted gauges. The resulting literal slice is the domain for the ordinary sliced inverse and coherent corrections. Neither derivative transversality nor a right inverse of the strip derivative is claimed. See evidence/native-ordinary-physical-phase-slices.json.",
       "group": "Nonlinear gluing",
       "paper": "foundations",
       "paperLabel": "Analytic foundations",
