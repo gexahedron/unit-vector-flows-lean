@@ -1,0 +1,201 @@
+{
+  "action": "cylindrical-test-curves--end-family-weight-cap",
+  "publicationBase": "e26ed3b68c28d5b17f6b6f32f59379294fecdf13",
+  "contract": "Produce one cap β > 0 such that every weight in (0, β) is admissible for every end datum Q(p) and for every member F(p, s)(b) of the associated cylindrical families, over all parameters (p, b): below the end spectral gaps, inside the uniform Fredholm windows below the continuation cap, below the planar cap of the three literal crossings of the buffered test window (the planar gaps −arctan m of the three crossing slopes), not above the cap ε(a) of cylindrical-test-curves--false-end-weight-cap and not above the cap ε(a, U) of cylindrical-test-curves--image-end-weight-cap at the retained collar U, so that the retained weight has the false-end weight property and the image-end weight property for the retained end family.",
+  "assumptions": "Finite graph and incidence data, 0 < R < 1/8, the fixed edge, the reference structure and the upper boundary structures, the buffered test window, the one retained common height a with its endpoint nondegeneracy and finite chord carriers, and the actual end branes. Selection order (consults 021, 022): height a; one collar U inside the escape neighbourhood; end family Q(p) over U and cylindrical families F(p, s); one weight cap for all (p, b), taken after the collar, since the cap ε(a, U) of cylindrical-test-curves--image-end-weight-cap depends on it; the retained weight δ; the regular end tuple p*; then b*_s for each stage. Every downstream action uses the same Q(p*), families, weight and A*_s = F(p*, s)(b*_s). The cap is produced before any regular selection. The retained cylindrical weight δ is fixed once in (0, β) here, before p* and b*_s; a weight that is already retained is never shrunk without proof.",
+  "sourceChecks": [
+    {
+      "path": "JainFirst/Pairwise/NativeCylindricalMemberRateTransport.lean",
+      "declaration": "exists_uniformRate_cylindricalMembers",
+      "line": 317,
+      "sourceSha256": "765f3d16476229b02da43d2e94a553006a0bdbcef61c5b47dc15ae50ad77ef9a",
+      "materialHypotheses": "Preserve the actual coefficient germs, physical chord/frame and same end rates on every literal cylindrical member."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeCylindricalMemberCapAssembly.lean",
+      "declaration": "exists_jointRetainedCap_with_memberSpectralRates",
+      "line": 229,
+      "sourceSha256": "3d4286bbdf606312364d3283fa5b7569be6fedc2e864952ece4ca63efb11d026",
+      "materialHypotheses": "One cap for every compact end member and every outgoing/required incoming cylindrical member, after the fixed collar and before any parameters or weight, combining genuine member spectra and rates, native Fredholm windows, all three planar gaps, both end-weight bounds and the proved continuation cap."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeCylindricalCommonWeightPicker.lean",
+      "declaration": "exists_completeCylindricalWeightCap",
+      "line": 122,
+      "sourceSha256": "47f24fc935199a9b0659336044bf0963e40009ee26669e8e7e32ceaa2962775a",
+      "materialHypotheses": "Retain the same end members and weight through the original packet selector and intersect the certified frame and diagonal-transfer bounds before selection."
+    }
+  ],
+  "strictChecks": {
+    "JainFirst/Pairwise/NativeCylindricalMemberRateTransport.lean": {
+      "sourceSha256": "765f3d16476229b02da43d2e94a553006a0bdbcef61c5b47dc15ae50ad77ef9a",
+      "logSha256": "39993afa122de70ab31654fed1e4d9eef34009dc54cf441eb797be15216254b1",
+      "compiler": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "verification": "Direct production-root Lean check with -DwarningAsError=true, LEAN_NUM_THREADS=1, isolated outputs, no Lake build; STRICT_EXIT=0.",
+      "configuration": {
+        "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+        "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
+        "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10"
+      },
+      "directImports": {
+        "JainFirst.NativeInterface.V2.Strips": {
+          "sourceSha256": "bc064ab1bd1f6c58aa83509d145fd857c97dc85dd0a2322deef5f023dfaf72b1",
+          "oleanSha256": "e1a398675be6110e1d50d4bf971cc8a2729df44ca961bf129e2afbbe06ef43ac",
+          "olean.privateSha256": "f9fb605caadb608213a460ec2e5e18c01a33f18b4586c0481cfe023736fcb963",
+          "olean.serverSha256": "ed4a48e061386b4bcdd85d16ac5adb33caaf5ce7f542f4081458fead02fe1f57"
+        },
+        "JainFirst.Unconditional.ContinuationWeight.ZeroHEndRates": {
+          "sourceSha256": "56e654f67572fe4bc4b2adea911f701d935fab078488981c2ab157217f6609c1",
+          "oleanSha256": "b2ae1e0866a177f1cccceecc4fa711633de87ba52af3b18f10f48a27d6a83200",
+          "olean.privateSha256": "d07ac7d722ab7764bdac4989f8007f88ada9cdd54565bea783b22fada63b8437",
+          "olean.serverSha256": "4163bf9e37b759b122ead9d390f7aea95a35f6b5cc8e7baed1a7673889cf2a3d"
+        },
+        "JainFirst.Unconditional.CylindricalAlignedMembers.EndSupport": {
+          "sourceSha256": "30b22769153c4d8fb1da5213a681280839e8b146d10cdff5fd6f429bb3bd520c",
+          "oleanSha256": "d521f335b748a77ceda890410dd124896b4b0af4ae13e6728eb5e566edb408fe",
+          "olean.privateSha256": "0024489f9699a3c8d1733d442b718f96393bd415e19eeb5f51827e3847288089",
+          "olean.serverSha256": "0721e9ed9103af5c34e685f6e15f82de42ae05da900ef5ce62ffc144b9efd179"
+        },
+        "JainFirst.Unconditional.CylindricalAlignedMembers.Protection": {
+          "sourceSha256": "f3f2510f42af6064f98558dcdefec40e034afd3592beb7dad271cfdb1ac5fad4",
+          "oleanSha256": "e849fc83bc78c0028e3b3619c11a8158a9c06f988f0e0295b2a5547c22ddce54",
+          "olean.privateSha256": "2100d2c841f2d8378f5bb4cd6671b978f6aa4211b040701b47374d6c2d5a20ee",
+          "olean.serverSha256": "67efc58d81c1efc16e8dce04e9eef6c9ebc31c351597b9e7106db71d37a483fe"
+        },
+        "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Chart": {
+          "sourceSha256": "3087e604290be4e38cd7a02c81e840269e7a7a9ecfc6a47151052c3396441ad3",
+          "oleanSha256": "f722a229e6ea1e2e58f6cffefd671ec96445518b6c8cc6086f69c687aa7cec3b",
+          "olean.privateSha256": "f269b523842daa8cc14952268011997fd25a3d9f6b12364e6c06acbfb7047a18",
+          "olean.serverSha256": "15d2cca2d009c66a6dd0a5084d00d747d4d554b19fd4ce34b43c7859b82839cb"
+        }
+      },
+      "guardedAxioms": {
+        "JainFirst.Pairwise.NativeCylindricalMemberRateTransport.exists_uniformRate_of_common_frozen_neighborhood": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JainFirst.Pairwise.NativeCylindricalMemberRateTransport.exists_uniformRate_finalEndMembers": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JainFirst.Pairwise.NativeCylindricalMemberRateTransport.exists_uniformRate_cylindricalMembers": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "artifacts": {
+        "JainFirst/Pairwise/NativeCylindricalMemberRateTransport.ilean": "190f2a858d9131c2a2ef8ade701d52a8755787347b470ea03a39ade10eca1196",
+        "JainFirst/Pairwise/NativeCylindricalMemberRateTransport.ir": "121f2a8e84d3bb71570ee5717acd18b456044e05781dd1b06e0c9371a7937096",
+        "JainFirst/Pairwise/NativeCylindricalMemberRateTransport.ir.sig": "5009a179b9ce4884d4a14b40836b5a95c9dfbb78d09d8de5ad995c3b6d8deaf2",
+        "JainFirst/Pairwise/NativeCylindricalMemberRateTransport.olean": "d0dcf21f90eb8197379dae2330b81b9697aa49ed3f7becc6dc9ea064d986e082",
+        "JainFirst/Pairwise/NativeCylindricalMemberRateTransport.olean.private": "ea438467428857e272fc55472243a487bb2de958375890fc72a989b668ad6bbd",
+        "JainFirst/Pairwise/NativeCylindricalMemberRateTransport.olean.server": "7c2f0ece1bf9a99c6c40accdede744d75a4ab9a184c7abc41a32b2a77930bef2"
+      }
+    },
+    "JainFirst/Pairwise/NativeCylindricalMemberCapAssembly.lean": {
+      "sourceSha256": "3d4286bbdf606312364d3283fa5b7569be6fedc2e864952ece4ca63efb11d026",
+      "logSha256": "983a8cd651a5931c8089e1e50eea83a9085f8e078fa7fb78982c03dabdf1692f",
+      "compiler": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "verification": "Direct production-root Lean check with -DwarningAsError=true, LEAN_NUM_THREADS=1, isolated merged import root and outputs, no Lake build; STRICT_EXIT=0.",
+      "configuration": {
+        "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+        "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
+        "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10"
+      },
+      "directImports": {
+        "JainFirst.Pairwise.NativeCylindricalJointCapAssembly": {
+          "sourceSha256": "3c535e63d95014cc865f01c3733cba7f522325c079ed5f768cff91d156cc1e7f",
+          "oleanSha256": "e8f89ed08aa0358bf260e1d0ef3d3ff4613940dd8a052cf868295b14ebadd442",
+          "olean.privateSha256": "0416f6ed9ed66e0aa4e8f7b21d2c4b20f887f6d73132ca88118666f8612079c4",
+          "olean.serverSha256": "c95f1625fc234f23f386e37ad47656619821a9d84a920c0dd3eaa89d37124eea"
+        },
+        "JainFirst.Pairwise.NativeCylindricalMemberRateTransport": {
+          "sourceSha256": "765f3d16476229b02da43d2e94a553006a0bdbcef61c5b47dc15ae50ad77ef9a",
+          "oleanSha256": "d0dcf21f90eb8197379dae2330b81b9697aa49ed3f7becc6dc9ea064d986e082",
+          "olean.privateSha256": "ea438467428857e272fc55472243a487bb2de958375890fc72a989b668ad6bbd",
+          "olean.serverSha256": "7c2f0ece1bf9a99c6c40accdede744d75a4ab9a184c7abc41a32b2a77930bef2"
+        }
+      },
+      "guardedAxioms": {
+        "JainFirst.Pairwise.NativeCylindricalMemberCapAssembly.exists_jointRetainedCap_with_memberSpectralRates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "artifacts": {
+        "JainFirst/Pairwise/NativeCylindricalMemberCapAssembly.ilean": "b6b332d4bac39562e5067e8fc8a0d52407e6850b64ba341c75500a3f581b9535",
+        "JainFirst/Pairwise/NativeCylindricalMemberCapAssembly.ir": "b3253698d025a31134a3bf5ae7a57b89a1b3ae7f23f57fb0c7fb3bba43c14efb",
+        "JainFirst/Pairwise/NativeCylindricalMemberCapAssembly.ir.sig": "45deb2177c8f2ddf0321e34dd4cc2071a531e0b9d9f50144b7b999e906f9c2fb",
+        "JainFirst/Pairwise/NativeCylindricalMemberCapAssembly.olean": "9d6f4a27c7368a7eb35cfb82e936d3f412d131ff121ba5ba92948b13f9c0709d",
+        "JainFirst/Pairwise/NativeCylindricalMemberCapAssembly.olean.private": "dfb72879ed21bbcd383ff942b65be6575e3ff18ac0fb35c6f1bc1788f6c4d085",
+        "JainFirst/Pairwise/NativeCylindricalMemberCapAssembly.olean.server": "c62cd255d25b31854c663e21e5194132a61f4247e8c5f612a4229f2db2b69c7a"
+      }
+    },
+    "JainFirst/Pairwise/NativeCylindricalCommonWeightPicker.lean": {
+      "sourceSha256": "47f24fc935199a9b0659336044bf0963e40009ee26669e8e7e32ceaa2962775a",
+      "logSha256": "1043b2db7dd37cdefdbbb19eeb427ab90e9d855e0727153fb4ea5f7e0ce99703",
+      "compiler": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "verification": "Direct production-root Lean check with -DwarningAsError=true, LEAN_NUM_THREADS=1, isolated merged import root and outputs, no Lake build; STRICT_EXIT=0.",
+      "configuration": {
+        "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+        "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
+        "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10"
+      },
+      "directImports": {
+        "JainFirst.Pairwise.NativeCylindricalMemberCapAssembly": {
+          "sourceSha256": "3d4286bbdf606312364d3283fa5b7569be6fedc2e864952ece4ca63efb11d026",
+          "oleanSha256": "9d6f4a27c7368a7eb35cfb82e936d3f412d131ff121ba5ba92948b13f9c0709d",
+          "olean.privateSha256": "dfb72879ed21bbcd383ff942b65be6575e3ff18ac0fb35c6f1bc1788f6c4d085",
+          "olean.serverSha256": "c62cd255d25b31854c663e21e5194132a61f4247e8c5f612a4229f2db2b69c7a"
+        },
+        "JainFirst.Pairwise.NativeCylindricalRetainedDiagonalTransfer": {
+          "sourceSha256": "c8140fd58044e9f5326393b7f30c42fa63f107335aa1b4d5de8b295547ace65f",
+          "oleanSha256": "41173b0176d25d5603e4d7c5d5236556e0e752ff09596252b8a5ff059a5efdd3",
+          "olean.privateSha256": "b2a46c1e962622ed4796e72cdb83e2906d95f88c53cd812c7f534adb6022c9f5",
+          "olean.serverSha256": "7ad4a9e010ba7980ebd141c400714888c6737bc4640d9a6b29f63b1ce4594b3b"
+        },
+        "JainFirst.Pairwise.NativeBaseStageOriginalPacket": {
+          "sourceSha256": "674fe0ad85658ab8b12b67d7693b9e03aed41072aada08c3867ae1c08f5c4247",
+          "oleanSha256": "0f510ab9e5a20fa8cb19150b24a420bc03c13e6cae9a3339e358952f73735512",
+          "olean.privateSha256": "fda8c100267b7344322182b59c5e4dcfd373452e01324343a5dac50aa8804870",
+          "olean.serverSha256": "664c83cbfe68e8e49eb96c842981caa9e5a0371e734683f041eb3c773728a78b"
+        },
+        "JainFirst.Unconditional.OrdinaryStage.Selection": {
+          "sourceSha256": "69083e0ef8557b0800690f5b71f2f94b1559fce56ebf533801f67f6786fa8d50",
+          "oleanSha256": "80e05976053874a706957689f384431b46a1cde7ee5d3fdfebfff99da6d63b36",
+          "olean.privateSha256": "f627238c3469efe53cea91ad7db72d0d47f913ec9cdc049f3896ba0240066ecd",
+          "olean.serverSha256": "599cf272fa6c3ba33e3ba9d8d10cb018a2bb2d67daf6c7665666209abe4b2cb4"
+        }
+      },
+      "guardedAxioms": {
+        "JainFirst.Pairwise.NativeCylindricalCommonWeightPicker.exists_completeCylindricalWeightCap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JainFirst.Pairwise.NativeCylindricalCommonWeightPicker.select_originalPacket_at_completeCylindricalWeight": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JainFirst.Pairwise.NativeCylindricalCommonWeightPicker.endTuple_and_diagonal_residual_of_originalPacketWeight": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "artifacts": {
+        "JainFirst/Pairwise/NativeCylindricalCommonWeightPicker.ilean": "9539d6d00da8a0a607b654f6e1aad7cb71e832047e7b7bfc77ea0c38d41015ce",
+        "JainFirst/Pairwise/NativeCylindricalCommonWeightPicker.ir": "d554d79bb38b39600da080121775ee7481e42124762d183c81f712b967272a38",
+        "JainFirst/Pairwise/NativeCylindricalCommonWeightPicker.ir.sig": "bb7939a63eb81aee39f067f2fb18af1810d2098f306c079f5656279b1a00b21a",
+        "JainFirst/Pairwise/NativeCylindricalCommonWeightPicker.olean": "c8820e337081ca23b1bebf85d3e34621e9551378f2f6b96c4197dfca04c1fc22",
+        "JainFirst/Pairwise/NativeCylindricalCommonWeightPicker.olean.private": "9e1a07039e7b0477778ed3c7684c009794e6e4793d5b4d3ab12c6f6ae602aa1c",
+        "JainFirst/Pairwise/NativeCylindricalCommonWeightPicker.olean.server": "58d6c36e67bddc16951e8821255bc2ce636af81ee810a313ffc48e919c43a579"
+      }
+    }
+  }
+}
