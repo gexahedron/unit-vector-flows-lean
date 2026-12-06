@@ -5,6 +5,9 @@ public import JainFirst.Pairwise.NativeCylindricalZeroEnergyReference
 public import JainFirst.Floer.ConfinedMapEnergy
 public import JainFirst.NativePairedCompletedZeroEnergyReadout
 import all JainFirst.Pairwise.CobordismFixedBoundarySpatialBackground
+import all JainFirst.Pairwise.CobordismFixedBoundaryRetraction
+import all JainFirst.Floer.StripCore
+import all JainFirst.Native.BlockF2ClosedCore
 
 /-!
 # Original finite energy of locally recovered cylindrical zeros
@@ -68,7 +71,20 @@ local notation "Features" => CobordismFixedBoundaryFeatures E W
 local notation "Jets" => CobordismFixedBoundarySpatialJets E W
 local notation "χ" => cobordismFixedBoundary_physicalFeatures i u.map F.matrix
 
-include u F in
+local instance zeroEnergyFeaturesAddGroup : NormedAddCommGroup Features := by
+  unfold CobordismFixedBoundaryFeatures
+  infer_instance
+local instance zeroEnergyFeaturesSpace : NormedSpace ℝ Features := by
+  unfold CobordismFixedBoundaryFeatures
+  infer_instance
+local instance zeroEnergyJetsAddGroup : NormedAddCommGroup Jets := by
+  unfold CobordismFixedBoundarySpatialJets
+  infer_instance
+local instance zeroEnergyJetsSpace : NormedSpace ℝ Jets := by
+  unfold CobordismFixedBoundarySpatialJets
+  infer_instance
+
+include u F C in
 private theorem feature_velocity_bound (w : Point) (hw : w ∈ openStrip) :
     ‖fderiv ℝ χ w (1, 0)‖ ≤ ‖C.background‖ := by
   have h := congrArg (fun a : Jets ↦ a.2) (C.background_exact w (Ioo_subset_Icc_self hw))
@@ -83,6 +99,10 @@ include u F in
 private theorem centre_readback :
     EqOn (i ∘ stripMap u.map) (fun w ↦ T.smoothReadout (χ w, (0 : E))) closedStrip := by
   intro w _
+  change i (u.map (stripParameter w.1, chordParameter w.2)) =
+    T.smoothReadout
+      (cobordismFixedBoundaryFeature i u.map F.matrix (stripParameter w.1, chordParameter w.2),
+        (0 : E))
   simpa only [T.center_eq] using
     T.exact_readout (stripParameter w.1, chordParameter w.2) 0 (mem_ball_self T.radius_pos)
 

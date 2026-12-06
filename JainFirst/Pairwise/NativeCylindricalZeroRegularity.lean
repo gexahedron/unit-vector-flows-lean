@@ -130,21 +130,25 @@ theorem finite_boundaries (hδ : 0 ≤ δ) (b : StripW1p δ Planes 4) (hb : b �
       _ = _ := (mfderiv_comp_apply x₁ (i.contMDiff.mdifferentiableAt (by simp))
         (j₁.contMDiff.mdifferentiableAt (by simp)) a₁).symm
 
+set_option backward.isDefEq.respectTransparency true in
 include u F h₀ h₁ in
 /-- An arbitrary zero of the unchanged completed equation supplies the
 weak CR predicate needed by the actual boundary bootstrap. -/
 theorem zero_weak (hδ : 0 ≤ δ) (b : StripW1p δ Planes 4) (hb : b ∈ region C)
     (hz : C.sectionMap b = 0) :
-    IsWeakCauchyRiemannOn 4 JainFirst.Native.StripAnalysis.complexClosedStrip
-      (fun z x ↦ C.principal (C.background (z.re,z.im),x))
-      (fun z x ↦ -C.zerothResidual (C.background (z.re,z.im),x))
-      (fun z ↦ C.S.fullBoundedValue b (z.re,z.im)) := by
+    IsWeakCauchyRiemannOn (V := E) 4 JainFirst.Native.StripAnalysis.complexClosedStrip
+      (fun (z : ℂ) (x : E) ↦ C.principal (C.background (z.re,z.im),x))
+      (fun (z : ℂ) (x : E) ↦ -C.zerothResidual (C.background (z.re,z.im),x))
+      (fun z : ℂ ↦ C.S.fullBoundedValue b (z.re,z.im)) := by
+  unfold CobordismFixedBoundarySpatialSectionData.sectionMap at hz
   have hBase (w : Point) (hw : w ∈ closedStrip) : C.zerothResidual (C.background w,0) = 0 := by
     rw [C.zerothResidual_eq]
     exact C.baseResidual_zero w hw
-  exact C.S.spatialSection_zero_isWeakCauchyRiemannOn
+  have hWeak := SpatialStripTube.spatialSection_zero_isWeakCauchyRiemannOn
+    (E := E) (H := H) (M := M) (Z := Jets) (I := I) (δ := δ) (planes := Planes) C.S
     C.background C.U C.U_open C.principal C.zerothResidual
     C.principal_smooth C.zerothResidual_smooth hδ C.background_mem hBase b hb.1 hz
+  exact hWeak
 
 include u F h₀ h₁ in
 /-- Every small completed zero has the literal original smooth map,
@@ -160,9 +164,12 @@ theorem zero_regular (hZero : ∀ t y, A.hamiltonian (t,y) = 0) (hδ : 0 ≤ δ)
       ContMDiffOn 𝓘(ℝ, Point) I ∞ (stripMap (C.S.map b)) closedStrip ∧
       (b.val : Point → E × E × E) =ᵐ[ν] stripJet δ (C.S.fullBoundedValue b : Point → E) ∧
       b ∈ C.S.core ∧ (∀ w ∈ openStrip, stripResidual A (C.S.map b) w = 0) := by
+  have hProj : MapsTo (Prod.fst : Point × E → Point)
+      (closedStrip ×ˢ ball (0 : E) (radius C)) closedStrip :=
+    fun q hq ↦ hq.1
   have hFeature : ContDiffOn ℝ ∞ (fun q : Point × E ↦ (C.background q.1,q.2))
       (closedStrip ×ˢ ball (0 : E) (radius C)) :=
-    ((background_smooth u F C).comp contDiff_fst.contDiffOn (fun _ hq ↦ hq.1)).prodMk
+    ((background_smooth u F C).comp contDiff_fst.contDiffOn hProj).prodMk
       contDiff_snd.contDiffOn
   have hDom (q : Point × E) (hq : q ∈ closedStrip ×ˢ ball (0 : E) (radius C)) :
       (C.background q.1,q.2) ∈ C.U ×ˢ ball (0 : E) C.S.radius :=
