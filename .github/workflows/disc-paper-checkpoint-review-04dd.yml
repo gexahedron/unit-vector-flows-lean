@@ -1,0 +1,34 @@
+name: Inspect pinned paper checkpoint
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize]
+    paths:
+      - '.github/workflows/disc-paper-checkpoint-review-04dd.yml'
+      - '.github/scripts/disc-paper-checkpoint-review-04dd.py'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: disc-paper-checkpoint-review-04dd-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  inspect-checkpoint:
+    if: github.head_ref == 'codex/disc-evidence-review-20261206-04dd' && github.event.pull_request.head.repo.full_name == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out the exact reviewed inspection head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Authenticate and inspect the fixed failed-run checkpoint without extraction
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u .github/scripts/disc-paper-checkpoint-review-04dd.py
