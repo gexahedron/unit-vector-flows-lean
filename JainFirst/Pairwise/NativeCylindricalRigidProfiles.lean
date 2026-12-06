@@ -259,6 +259,10 @@ theorem exists_single_selected_profile_index_one_of_window
       filter_upwards [hSmallR] with n hn s hs
       apply hn s
       intro i
-      simpa only [Subsingleton.elim i (0 : Fin 1)] using hs
+      have hi : i = (0 : Fin (0 + 1)) := by
+        apply Fin.ext
+        have hiBound := i.isLt
+        omega
+      simpa only [hi] using hs
 
 end JainFirst.Pairwise.NativeCylindricalRigid

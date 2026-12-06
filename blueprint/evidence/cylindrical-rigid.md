@@ -4,9 +4,11 @@
 `cross-block-equation--rigid-finiteness`.
 
 **Verification is pending.** This is a source-reviewed draft. Isolation,
-its focused audit, complete exterior-neck control, and whole-strip convergence
-have passed fresh strict checks; the remaining new roots and comprehensive
-audit are waiting behind the inherited analytic build.
+its focused audit, complete exterior-neck control, whole-strip convergence,
+and index-one no concentration have passed fresh strict checks: five of
+the eleven new roots. The corrected sphere-cost module and its existing
+mass audit have also passed two of the four auxiliary strict gates.
+The remaining roots and comprehensive audit are still being checked.
 The blueprint action remains Open. This report grants no complete-package
 verification or status credit before the exact-source gate passes.
 
