@@ -145,6 +145,13 @@ required declaration head. Thirty-four prerequisite modules passed and
 were exported separately; no paper root was accepted by this attempt.
 A new combined five-root run is required.
 
+Source review also simplified the Boolean case split in
+`trineNode_sideCoordinate` after the retained boundary-point rewrite.
+It removes an unnecessary branch equality from the `simp` arguments and
+changes no statement or required public head. This is preventive source
+cleanup: the initial run never reached Trine, so no Trine compiler
+diagnostic or acceptance is claimed.
+
 ## Raw construction and downstream obligations
 
 The raw action asks for actual pregluings at the required marked minimal-disc

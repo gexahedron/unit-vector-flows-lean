@@ -92,7 +92,7 @@ theorem trineNode_sideCoordinate (C : TrineHeightCriticalDiscConfiguration u) :
     sideCoordinate C.upper C.profile.point.re
       (C.profile.point.re, C.profile.point.im) = 0 := by
   rw [C.boundary_point]
-  cases h : C.upper <;> simp [sideCoordinate, h]
+  cases C.upper <;> simp [sideCoordinate]
 
 /-- Stationarity of the retained original principal strip identifies its
 original output chord with its original input chord. -/
