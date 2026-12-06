@@ -42,7 +42,8 @@ local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
 namespace TrineCoherentCorrectionFamily
 
-variable {ε δ rate : ℝ} {F : TrineKleinHilbertHeightFamily ε} {a : HilbertParameters}
+variable {ε δ rate : ℝ} {F : TrineKleinHilbertHeightFamily ε}
+  {a : JainFirst.Analysis.HilbertParameters}
   {A : TrineHeightSourceGluingFiniteFamilyData (F.data a) δ rate} {hδ₀ : 0 ≤ δ}
   {Csl : ∀ b, TrinePhysicalTwoPhaseSlices (A.branches b).inverse (A.source_data b) hδ₀}
   (C : TrineCoherentCorrectionFamily A hδ₀ Csl)
