@@ -67,7 +67,11 @@ theorem retainedIndex_base
     {input output : BaseChord} (u : Strip (P.data ∅) input output) :
     retainedIndex G φ F aL P hw Q u =
       (fderiv ℝ (Q input output u).chart.sectionMap (Q input output u).center).index := by
-  simp only [retainedIndex, dif_pos rfl]
+  unfold retainedIndex
+  split
+  · rfl
+  · rename_i h
+    exact (h rfl).elim
 
 /-- The nonempty-stage readout uses exactly the original selected section
 at the original positive stage weight. -/
@@ -78,7 +82,11 @@ theorem retainedIndex_proper
     (u : Strip (P.data stage) input output) :
     retainedIndex G φ F aL P hw Q u =
       (selectedSection G φ P hw hs u).linearization.index := by
-  simp only [retainedIndex, dif_neg hs]
+  unfold retainedIndex
+  split
+  · rename_i h
+    exact (hs h).elim
+  · rfl
 
 /-- At the base, the original signed class identity annihilates the
 source-minus-two-component Maslov defect.  The registered relative law

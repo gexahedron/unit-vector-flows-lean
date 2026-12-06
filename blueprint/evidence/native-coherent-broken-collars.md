@@ -35,11 +35,11 @@ The contribution consumes existing owner sources unchanged:
 
 | Producer | Source pin |
 | --- | --- |
-| Native local fullness, PR #30 | `ca8d5df4d1721b60f72f2759145c83729928078b` |
+| Native local fullness, PR #30 | `ca8d5df4d1721b60f72f2759145c83729928078b`, with the owner's all-stage binder repair from `1b176899008d295609fba86092ae6dcac749e21d` |
 | Same-C full-map continuity, PR #26 | `3ef4622c4de235583424cc1261a04d03568de9b0` |
 | Same-C class/recovery, PR #29 | `e781e6667f412a7474743dbaa3c296ea4f3e39ef` |
 | Same-C neck injectivity, PR #34 | `9bc44a90f509cc75b8a0791387a075a8322f3c57` |
-| Ordinary continuity/index, PR #35 | `2af0946dcad300c3b0d07c6f44fa0e3446d24e5b` |
+| Ordinary continuity/index, PR #35 | `2af0946dcad300c3b0d07c6f44fa0e3446d24e5b`, with the owner's index-readback proof repair from `9848dfb4319c99311c4b874f213f0d81ad2bf342` |
 | Ordinary neck injectivity, PR #37 | `ccf378a5bdb1727ff7e5a669ef31d92dfe20b084`, with the owner's kernel repair from `5c2d622fab390cc72384b419fe9453d6c0b587fd` |
 | Actual ordinary coherent producer, main | `bdbf664a9277424ff3720dadd6349fb0d7652449` |
 
@@ -62,3 +62,5 @@ The exhaustive audit must run under the pinned compiler and source/import/artifa
 The first hosted run, `47709749735`, checked immutable source `19a3e8a4a53ca42bc465516757c8a5fb011653cf`. The generic collar implementation passed fresh strict compilation. The queue stopped at the pinned style linter's rejection of a proof-local `letI` in the local-S collar file. This revision changes that declaration and its identical selected-consumer counterpart to `let`, retaining the exact finite-instance proofs. Independent review also approves the PR #37 owner's published import/continuity elaboration repair, copied byte-for-byte; it changes no mathematical conclusion. The failed run supplies a verified dependency checkpoint and diagnostics, not acceptance of the full construction.
 
 The next exact-source run must freshly check all eight owned roots and the extended seven-origin / 52-head audit. Its changed-source replay must cover the upstream kernel repair and all descendants. The temporary initial-selection draft passed an independent complete source/quantifier review before integration; it has not yet been compiler accepted.
+
+Before that run, two owner-published dependency repairs were adopted unchanged. PR #35 replaces two dependent-conditional simplification proofs by explicit case splits, with identical public statements. PR #30 moves the original implicit section binders directly onto five all-stage declarations, preserving their order, hypotheses and proof bodies. Its preceding strict run emitted synthetic `declaration uses sorry` diagnostics despite having no literal sorry in that file; the direct binders must still pass the strict compiler and exhaustive audit. Neither repair weakens a guard or grants proof status. All eight owned sources remain byte-identical to `c6feb96d69abb2177149bbe725bf342983e5c569`.
