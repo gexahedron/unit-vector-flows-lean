@@ -2,7 +2,6 @@ module
 
 public import JainFirst.Pairwise.CobordismFixedBoundaryAmbientFrame
 public import JainFirst.Native.StripAnalysis.SquareIntegrable
-public import JainFirst.NativePairedCompletedZeroEnergyReadout
 import all JainFirst.NativeInterface.V2.StripSpaces
 import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
 

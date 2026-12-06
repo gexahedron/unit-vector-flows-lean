@@ -3,6 +3,7 @@ module
 public import JainFirst.Pairwise.NativeCylindricalZeroGeometry
 public import JainFirst.Pairwise.NativeCylindricalZeroEnergyReference
 public import JainFirst.Floer.ConfinedMapEnergy
+public import JainFirst.NativePairedCompletedZeroEnergyReadout
 import all JainFirst.Pairwise.CobordismFixedBoundarySpatialBackground
 
 /-!
