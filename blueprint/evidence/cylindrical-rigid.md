@@ -11,7 +11,7 @@ verification or status credit before the exact-source gate passes.
 
 This contribution formalizes the index-one compactness and finiteness deduction
 for the **entire original full-index-one translation quotient**, then applies it to the
-literal outgoing and proper-stage incoming members
+literal outgoing members and incoming members before the chosen edge is replaced
 `retainedData hQ W p s b`. The same datum, boundary embeddings, full ordered
 chord paths, physical-section selection and original positive weight are
 retained. In particular, the incoming application includes both crossing
@@ -116,8 +116,9 @@ selection does not itself imply this numerical relation, so the
 application keeps the original witness explicit. Neither `δ` nor the
 section family is shrunk or replaced.
 
-The incoming theorem requires the original proper-stage condition
-`edge ∉ s`. The outgoing theorem applies at every original stage. Both
+The incoming theorem requires exactly `edge ∉ s`, so it includes the base
+stage `s = ∅` and every later stage before that chosen edge is replaced.
+The outgoing theorem applies at every original stage. Both
 use the actual buffered window `WB := bufferedWindow W`, preserving the
 common-rectangle convention already corrected by the aligned-member
 contribution.
@@ -155,8 +156,15 @@ family problem, is a different interface and should not be confused with
 
 ## Scope and parallel work
 
-All Lean changes are new `NativeCylindricalRigid*` modules. Existing
-cross-block energy/index sources, regularity selectors, Quadradot's
+The contribution adds eleven `NativeCylindricalRigid*` modules, including
+two audit modules. One separately announced dependency
+cleanup removes the unused `SelectedBubbles` import from the existing
+`CrossBlock/Mass/BubbleCostSphere.lean`; its declarations and proof bodies
+are unchanged. That cleanup has an additional acceptance gate: fresh
+strict checks of the changed module, its existing mass and P9 audits,
+and `NodeSummaryAudit`, covering the affected reverse-import consumers
+together with the new rigid audit. The original cross-block energy/index
+sources, regularity selectors, Quadradot's
 quotient work, aligned-member sources, continuation, disc smoothing,
 ordinary conservation and coherent-collar work are preserved. The
 blueprint update changes only this action's evidence and Conditional

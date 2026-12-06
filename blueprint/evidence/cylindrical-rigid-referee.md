@@ -9,7 +9,7 @@
 
 The reviewed construction matches the unchanged action: for every ordered pair of distinct complete original chords of the selected zero-Hamiltonian cylindrical datum, the entire full-index-one native strip carrier modulo longitudinal translation is finite. The new `indexOneQuotient` is a subset of the original `Floer.StripModuli` defined by existence of an actual nonstationary full-index-one representative. It contains every such original orbit and has no energy cutoff, class restriction, finite cover, chosen finite subcarrier, or replacement topology.
 
-The strongest public applications are `retainedData_outgoing_indexOneQuotient_finite` and `retainedData_incoming_indexOneQuotient_finite`. They use the literal original `retainedData hQ W p s b`, its original embeddings and complete chord carriers, the supplied physical-family selection, and the same positive weight. The incoming theorem assumes the original proper-stage condition `edge ∉ s` and includes both crossing fibres and all their cross-fibre strips. The outgoing theorem applies at every original stage.
+The strongest public applications are `retainedData_outgoing_indexOneQuotient_finite` and `retainedData_incoming_indexOneQuotient_finite`. They use the literal original `retainedData hQ W p s b`, its original embeddings and complete chord carriers, the supplied physical-family selection, and the same positive weight. The incoming theorem assumes exactly `edge ∉ s`, including `s = ∅` and every stage before that chosen edge is replaced. It includes both crossing fibres and all their cross-fibre strips. The outgoing theorem applies at every original stage.
 
 The appropriate scope of status credit, once the machine gate passes, is **Conditional** on the existing actions `cross-block-bubbles--relative-chain-energy-index` and `cylindrical-test-curves--all-strip-regularity`, applied to the same selection and datum. This is a complete deduction of the present finiteness action from those retained inputs. It does not instantiate the unfinished simultaneous regular/EI member selection, prove the weighted index-two boundary, construct the final off-diagonal matrix, or establish an unconditional Jain theorem.
 
@@ -78,9 +78,35 @@ Once these attachments are proved, combining this converse with the present inde
 
 The comprehensive `NativeCylindricalRigidAudit` requires nine implementation owners as direct public imports and direct import-all imports. It checks all 28 required public heads (27 theorems and one carrier definition) for export visibility, exact origin, nonprivate status, and declaration kind. It enumerates every declaration originating in those modules, including private and generated declarations, and recursively permits only `propext`, `Classical.choice`, and `Quot.sound`. The focused isolation audit separately passed on its current source: 12 originating declarations, 8 private/generated declarations, and 3 required public theorem heads, with only those three standard axioms.
 
-Acceptance of this source review requires `cylindrical-rigid.json` to record `validation.complete = true` for the exact eleven source hashes below, with fresh strict checks of all eleven new roots and the actual current compiler binary hash. Until that gate succeeds, no complete-package verification or status promotion is certified by this report.
+Acceptance of this source review requires `cylindrical-rigid.json` to record `validation.complete = true` for the exact eleven source hashes below, with fresh strict checks of all eleven new roots and the actual current compiler binary hash. The announced inherited-import exception below additionally requires `upstreamImportCleanup.complete = true`, its exact post-edit source hash, four separate fresh strict auxiliary checks, and current successful receipts for its complete affected reverse-consumer closure. Until all these gates succeed, no complete-package verification or status promotion is certified by this report.
 
 Inherited dependencies may use separately recorded exact source/config/import/output/log cache receipts. Historical receipts that recorded the same pinned compiler executable path but no historical compiler binary hash are tagged `legacy-compiler-path-exact-input-reuse`. Their evidence is not upgraded to binary-hash provenance. This report does not claim that every inherited dependency was freshly rebuilt or kernel-rechecked during this lane.
+
+### Announced inherited-import exception: machine checks pending
+
+There is one explicitly coordinated exception to the otherwise additive eleven-source contribution. In the existing `JainFirst/Unconditional/CrossBlock/Mass/BubbleCostSphere.lean`, the change removes exactly this line:
+
+```lean
+public import JainFirst.Unconditional.Extraction.BubbleEnergy.SelectedBubbles
+```
+
+The saved pre-edit file agrees with the repository version inspected for this review. Removing that one line reproduces the complete edited file byte for byte; every declaration, theorem statement, proof body, and other import is unchanged. The `frontier_review` subagent independently checked the full sphere-cost proof and its retained dependencies. The positivity used by `four_pi_le_sphere_area` is `JainFirst.Unconditional.CrossBlock.holomorphicSphere_area_pos`, available through `BubbleCostLower` and `BubbleCostUpper` from `Mass.AreaPositivity`. The normalized cycle and integral comparison lemmas have their retained `J0TriangleSphereArea` imports, including the direct import-all access to private lemmas. The degree and integral normalization have the retained direct `Native.BlockC2SphereDegree` import-all. The lower-label geometry and planar contraction also retain their own imports. No theorem from `SelectedBubbles` is used by these proof bodies. This removes an unrelated selected-polygon extraction dependency without changing the sphere-cost argument or adding a mathematical premise.
+
+The removed import was public, so proof-body review alone does not establish that all downstream re-exports remain sufficient. The reviewed inventory identifies 15 affected modules, including the changed owner. The identifier scan is preparatory evidence only. Acceptance requires successful current compiler receipts for that entire reverse-consumer closure, recomputed against the current repository, and these four fresh strict auxiliary roots:
+
+| Auxiliary strict root | Purpose |
+| --- | --- |
+| `JainFirst.Unconditional.CrossBlock.Mass.BubbleCostSphere` | Check the changed import context against all unchanged sphere-cost proofs. |
+| `JainFirst.Unconditional.CrossBlock.Mass.Audit` | Check the existing mass/bubble-cost consumer and its audit. |
+| `JainFirst.Unconditional.CrossBlock.Compactness.AuditP9` | Check the existing confined compactness consumer and its audit. |
+| `JainFirst.Unconditional.CrossBlock.NodeSummaryAudit` | Check the downstream cross-block summary interface and its audit. |
+
+All four auxiliary checks remain pending in this source-review draft. They are separate from the eleven new strict roots and from the nine implementation owners, 28 required public heads, and originating-declaration totals of `NativeCylindricalRigidAudit`. The inherited source hash belongs in the separate `upstreamImportCleanup` certificate record; the primary eleven-file source snapshot below is unchanged.
+
+| Inherited source state | SHA256 |
+| --- | --- |
+| `BubbleCostSphere.lean`, before the one-line removal | `1a359530be1ee4a355dc9c96c95ef8d411d1297b2dad0535001942b85531a82d` |
+| `BubbleCostSphere.lean`, reviewed after the one-line removal | `560d0eac0905261fcc46ed142e8765233ee5b8eb91b99a512d73a73994aadb7c` |
 
 ## Reviewed source snapshot
 

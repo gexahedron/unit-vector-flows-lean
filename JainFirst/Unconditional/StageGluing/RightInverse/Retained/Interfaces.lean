@@ -22,7 +22,8 @@ stated for that one object (not `∃ B`, unlike `RightInverse.UniformRightInvers
 
 ## What is known about the retained family
 
-`retainedFrames` is a `Classical.choice`; only its record fields are available: axes `W.axes` with
+`retainedFrames` is a selected witness (chosen from the neck-continuous existence theorem); only its
+record fields and `retainedFrames_neckContinuous` are available: axes `W.axes` with
 the stage Hamiltonian, certified transports `W.left`, `W.right` of the two straightened strips, the
 spliced transport family `W.frames` (jet bound; exactly `W.left(· + R) · leftAlign R` on `s ≤ -1`
 and `W.right(· - R) · rightAlign R` on `s ≥ 1`; `leftAlign R → Euᵀ`; `C⁰`-convergence to the identity
