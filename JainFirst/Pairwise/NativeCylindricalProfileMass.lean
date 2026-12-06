@@ -165,13 +165,17 @@ private theorem retainedData_retainedChain_of_profile
 section Outgoing
 
 variable {r η : ℝ}
-  (selection : MixedStageCobordismRelativeUniformFamilySelection RD
-      (lowerEmbedding G φ edge (P (∅, false))
-        (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)))
+  (selection : MixedStageCobordismRelativeUniformFamilySelection (RemainingDart edge)
+      (lowerEmbedding G φ edge (originalHeightData hRef upper hUpper a (∅, false))
+        (contDiff_cylindricalTestProfile
+          (NativeCylindricalTestWindow.H (NativeCylindricalAdmissible.bufferedWindow W))
+          (NativeCylindricalTestWindow.C (NativeCylindricalAdmissible.bufferedWindow W) + 1)))
       (upperEmbedding edge hR s)
-      (lowerEmbedding_range G φ edge (P (∅, false))
-        (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)))
-      (upperEmbedding_range edge hR s) A r η)
+      (lowerEmbedding_range G φ edge (originalHeightData hRef upper hUpper a (∅, false))
+        (contDiff_cylindricalTestProfile
+          (NativeCylindricalTestWindow.H (NativeCylindricalAdmissible.bufferedWindow W))
+          (NativeCylindricalTestWindow.C (NativeCylindricalAdmissible.bufferedWindow W) + 1)))
+      (upperEmbedding_range edge hR s) (retainedData hQ W p s b) r η)
 
 /-- A concentrating original full-index-two outgoing sequence retains
 one strict subsequence and one finite matched native profile chain, with
@@ -233,13 +237,17 @@ end Outgoing
 section Incoming
 
 variable {r η : ℝ}
-  (selection : MixedStageCobordismRelativeUniformFamilySelection RD
-      (lowerEmbedding G φ edge (P (∅, false))
-        (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)))
+  (selection : MixedStageCobordismRelativeUniformFamilySelection (RemainingDart edge)
+      (lowerEmbedding G φ edge (originalHeightData hRef upper hUpper a (∅, false))
+        (contDiff_cylindricalTestProfile
+          (NativeCylindricalTestWindow.H (NativeCylindricalAdmissible.bufferedWindow W))
+          (-(NativeCylindricalTestWindow.C (NativeCylindricalAdmissible.bufferedWindow W)) - 2)))
       (upperEmbedding edge hR s)
-      (lowerEmbedding_range G φ edge (P (∅, false))
-        (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)))
-      (upperEmbedding_range edge hR s) A r η)
+      (lowerEmbedding_range G φ edge (originalHeightData hRef upper hUpper a (∅, false))
+        (contDiff_cylindricalTestProfile
+          (NativeCylindricalTestWindow.H (NativeCylindricalAdmissible.bufferedWindow W))
+          (-(NativeCylindricalTestWindow.C (NativeCylindricalAdmissible.bufferedWindow W)) - 2)))
+      (upperEmbedding_range edge hR s) (retainedData hQ W p s b) r η)
 
 /-- A concentrating original full-index-two incoming sequence retains
 one strict subsequence and one finite matched native profile chain, with

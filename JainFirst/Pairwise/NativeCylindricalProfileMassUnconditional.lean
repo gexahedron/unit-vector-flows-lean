@@ -82,7 +82,17 @@ local notation "hRange₀" => lowerEmbedding_range G φ edge (P (∅, false)) hp
 local notation "hRange₁" => upperEmbedding_range edge hR s
 
 variable {r η : ℝ}
-  (selection : MixedStageCobordismRelativeUniformFamilySelection RD j₀ j₁ hRange₀ hRange₁ A r η)
+  (selection : MixedStageCobordismRelativeUniformFamilySelection (RemainingDart edge)
+    (lowerEmbedding G φ edge (originalHeightData hRef upper hUpper a (∅, false))
+      (contDiff_cylindricalTestProfile
+        (NativeCylindricalTestWindow.H (NativeCylindricalAdmissible.bufferedWindow W))
+        (NativeCylindricalTestWindow.C (NativeCylindricalAdmissible.bufferedWindow W) + 1)))
+    (upperEmbedding edge hR s)
+    (lowerEmbedding_range G φ edge (originalHeightData hRef upper hUpper a (∅, false))
+      (contDiff_cylindricalTestProfile
+        (NativeCylindricalTestWindow.H (NativeCylindricalAdmissible.bufferedWindow W))
+        (NativeCylindricalTestWindow.C (NativeCylindricalAdmissible.bufferedWindow W) + 1)))
+    (upperEmbedding_range edge hR s) (retainedData hQ W p s b) r η)
 
 /-- The original outgoing concentrating sequence has an actual retained
 profile chain and its `2π` energy budget. The energy–index identity is the
@@ -138,7 +148,17 @@ local notation "hRange₀" => lowerEmbedding_range G φ edge (P (∅, false)) hp
 local notation "hRange₁" => upperEmbedding_range edge hR s
 
 variable {r η : ℝ}
-  (selection : MixedStageCobordismRelativeUniformFamilySelection RD j₀ j₁ hRange₀ hRange₁ A r η)
+  (selection : MixedStageCobordismRelativeUniformFamilySelection (RemainingDart edge)
+    (lowerEmbedding G φ edge (originalHeightData hRef upper hUpper a (∅, false))
+      (contDiff_cylindricalTestProfile
+        (NativeCylindricalTestWindow.H (NativeCylindricalAdmissible.bufferedWindow W))
+        (-(NativeCylindricalTestWindow.C (NativeCylindricalAdmissible.bufferedWindow W)) - 2)))
+    (upperEmbedding edge hR s)
+    (lowerEmbedding_range G φ edge (originalHeightData hRef upper hUpper a (∅, false))
+      (contDiff_cylindricalTestProfile
+        (NativeCylindricalTestWindow.H (NativeCylindricalAdmissible.bufferedWindow W))
+        (-(NativeCylindricalTestWindow.C (NativeCylindricalAdmissible.bufferedWindow W)) - 2)))
+    (upperEmbedding_range edge hR s) (retainedData hQ W p s b) r η)
 
 /-- The original incoming concentrating sequence has an actual retained
 profile chain and its `2π` energy budget. The energy–index identity is the
