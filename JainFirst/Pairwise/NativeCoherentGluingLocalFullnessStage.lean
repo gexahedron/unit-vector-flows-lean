@@ -81,7 +81,8 @@ theorem selectedStage_exists_realCoordinate_of_index_two
   have hFull : (fderiv ℝ c.sectionMap 0).index = 2 := by
     rw [hc]
     change (fderiv ℝ C.chart.sectionMap 0).index = 2
-    rw [C.hasFDerivAt.fderiv]
+    have hDerivative : HasFDerivAt C.chart.sectionMap C.linearization 0 := C.hasFDerivAt
+    rw [hDerivative.fderiv]
     exact hIndex
   exact c.exists_realCoordinate_at_strip_of_full_index_two hReal u hn hMap h0 hZero hFull
 
