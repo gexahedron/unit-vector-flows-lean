@@ -81,8 +81,10 @@ local notation "WB" => NativeCylindricalAdmissible.bufferedWindow T
 local notation "RD" => RemainingDart edge
 local notation "P₀" => originalHeightData hRef Up hUp a (∅, false)
 local notation "Lower" => compactSupport edge (originalMovedLower G hRef Up hUp a)
-local notation "L₀" => cobordismFixedBoundaryLower (WB).incomingProfile Lower
-local notation "hprofile" => contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)
+local notation "L₀" => cobordismFixedBoundaryLower
+  (NativeCylindricalTestWindow.incomingProfile WB) Lower
+local notation "hprofile" => contDiff_cylindricalTestProfile
+  (NativeCylindricalTestWindow.H WB) (-(NativeCylindricalTestWindow.C WB) - 2)
 local notation "j₀" => lowerEmbedding G φ edge P₀ hprofile
 local notation "hRange₀" => lowerEmbedding_range G φ edge P₀ hprofile
 local notation "ambient" => cobordismFixedBoundary_fullAmbientInclusion RD

@@ -74,8 +74,10 @@ local instance unconditionalProfileMassTraceManifold : IsManifold IT ∞ (cylind
 
 section Outgoing
 
-local notation "L₀" => cobordismFixedBoundaryLower (WB).outgoingProfile Lower
-local notation "hprofile" => contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)
+local notation "L₀" => cobordismFixedBoundaryLower
+  (NativeCylindricalTestWindow.outgoingProfile WB) Lower
+local notation "hprofile" => contDiff_cylindricalTestProfile
+  (NativeCylindricalTestWindow.H WB) (NativeCylindricalTestWindow.C WB + 1)
 local notation "j₀" => lowerEmbedding G φ edge (P (∅, false)) hprofile
 local notation "j₁" => upperEmbedding edge hR s
 local notation "hRange₀" => lowerEmbedding_range G φ edge (P (∅, false)) hprofile
@@ -140,8 +142,10 @@ end Outgoing
 
 section Incoming
 
-local notation "L₀" => cobordismFixedBoundaryLower (WB).incomingProfile Lower
-local notation "hprofile" => contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)
+local notation "L₀" => cobordismFixedBoundaryLower
+  (NativeCylindricalTestWindow.incomingProfile WB) Lower
+local notation "hprofile" => contDiff_cylindricalTestProfile
+  (NativeCylindricalTestWindow.H WB) (-(NativeCylindricalTestWindow.C WB) - 2)
 local notation "j₀" => lowerEmbedding G φ edge (P (∅, false)) hprofile
 local notation "j₁" => upperEmbedding edge hR s
 local notation "hRange₀" => lowerEmbedding_range G φ edge (P (∅, false)) hprofile
