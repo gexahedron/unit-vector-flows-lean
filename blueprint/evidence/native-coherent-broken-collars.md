@@ -31,19 +31,19 @@ All implementation paths are under `JainFirst/Pairwise/`.
 
 ## Exact upstream sources
 
-The contribution consumes the existing owner sources at the following pins. They are unchanged except for the explicitly recorded two-binder consumer repair below:
+The contribution consumes the existing owner sources at the following pins. They are unchanged except for the explicitly recorded consumer repairs below:
 
 | Producer | Source pin |
 | --- | --- |
 | Native local fullness, PR #30 | `ca8d5df4d1721b60f72f2759145c83729928078b`, with the owner's all-stage binder repair from `1b176899008d295609fba86092ae6dcac749e21d` |
 | Same-C full-map continuity, PR #26 | `3ef4622c4de235583424cc1261a04d03568de9b0` |
 | Same-C class/recovery, PR #29 | `e781e6667f412a7474743dbaa3c296ea4f3e39ef` |
-| Same-C neck injectivity, PR #34 | `9bc44a90f509cc75b8a0791387a075a8322f3c57`, with the narrow consumer-only phase-helper repair at `0a8113e31e32846fa6d24ef3ae97c01cdceff618` |
+| Same-C neck injectivity, PR #34 | `9bc44a90f509cc75b8a0791387a075a8322f3c57`, with the consumer-only phase-helper repair at `0a8113e31e32846fa6d24ef3ae97c01cdceff618` and literal-map continuity dependency repair at `38b093478e3bc058140ad98a8bf7f83c6cba29a8` |
 | Ordinary continuity/index, PR #35 | `2af0946dcad300c3b0d07c6f44fa0e3446d24e5b`, with the owner's index-readback proof repair from `9848dfb4319c99311c4b874f213f0d81ad2bf342` |
 | Ordinary neck injectivity, PR #37 | `ccf378a5bdb1727ff7e5a669ef31d92dfe20b084`, with the owner's kernel repair from `5c2d622fab390cc72384b419fe9453d6c0b587fd` |
 | Actual ordinary coherent producer, main | `bdbf664a9277424ff3720dadd6349fb0d7652449` |
 
-The dependency manifest records each consumed file's provider blob and SHA-256. For the one consumer-repaired phase-equation file it also records the original owner commit, blob and SHA-256 separately. These files retain their original ownership; no owner branch is changed. Unused copies of the upstream audit and continuity-local module are excluded from this publication.
+The dependency manifest records each consumed file's provider blob and SHA-256. For the two consumer-repaired phase files it also records the original owner commit, blob and SHA-256 separately. These files retain their original ownership; no owner branch is changed. Unused copies of the upstream audit and continuity-local module are excluded from this publication.
 
 ## Paper and action contract
 
@@ -68,3 +68,7 @@ Before that run, two owner-published dependency repairs were adopted unchanged. 
 The second hosted run, `47712137182`, checked immutable source `1426f78660b6eb688c1ad1184878f7fb07bf0de0`. The generic, local-S and ordinary collar implementations passed fresh strict compilation, and the repaired all-stage local-fullness dependency passed. The run stopped in the consumed PR #34 phase-equation module: two generic helper binders used `M : Type*` although both imported shift APIs require `M : Type`. No owner repair had been published at inspection. The independently reviewed consumer repair at `0a8113e31e32846fa6d24ef3ae97c01cdceff618` deletes exactly those two asterisks; every equation, proof body and actual native application is unchanged. Its exact source blob is `428de9b5eba705eb7601116269e010e4361b8cc9` and SHA-256 is `430f13bf6d33d019af409a15a09bd9147893e4175af4aa1b5f6a2bff806767dc`.
 
 The second run saved a new receipt-linked dependency checkpoint. It supplies progress and diagnostics, not acceptance. All eight owned source hashes remain unchanged. The next run must still freshly compile all eight owned roots and the complete seven-origin / 52-head audit, replaying the changed phase helper and its descendants. No proof status or manuscript change follows from this elaboration repair alone.
+
+The third hosted run, `47716582757`, checked immutable source `bb252e8ee0eb0778ab08a66387ef4aa6f0b6467c`. The phase-equation universe repair and native recovery compiled, as did the three basic owned collar roots. The remaining queue stopped in the consumed trine phase-position kernel, whose two continuous-map proof fields referenced an unavailable `SpatialStripTube.continuous_stripMap` declaration. The independently reviewed repair at `38b093478e3bc058140ad98a8bf7f83c6cba29a8` directly imports public strip-parameter topology and supplies the same literal composition of `u.map.continuous` with the two coordinate parameters already used by the ordinary kernel repair. The actual physical map, supplied test, kernel equations and all other proof code remain unchanged. Exact repaired blob: `bd34fb4963d381e3fd6e94b37423c94f3fad6d18`; SHA-256: `c660c1736a75de46c0aecb58e2e932d188bb29f62b273736bf6b3fbbdb7bcc5c`.
+
+This failed run saved another checkpoint for the same verification lane. The next run still requires all eight owned roots and the complete audit freshly, with every source/import/replay/receipt guard retained. Both consumer repairs preserve the original owner provenance and do not modify any owner branch. Full compiler acceptance remains pending.
