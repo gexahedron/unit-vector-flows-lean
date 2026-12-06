@@ -38,9 +38,9 @@ variable {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E]
 
 local notation "BaseChord" => mixedStageChord G (P.data ∅) ∅
 
+omit [DecidableEq V] in
 /-- Literal base polygon-class addition projects to the same addition at
 each original vertex factor, including stationary local factors. -/
-omit [DecidableEq V] in
 theorem localBaseStrip_polygonClass_add
     {input middle output : BaseChord}
     (left : Strip (P.data ∅) middle output)
