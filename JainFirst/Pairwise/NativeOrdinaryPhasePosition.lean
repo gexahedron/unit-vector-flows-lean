@@ -78,6 +78,7 @@ local notation "ι" => sphereProductInclusion (Dart E)
 local notation "m₀" => MixedStageCompatibleCoreMap.ofStrip G u
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
+omit [Fintype V] [DecidableEq E] in
 /-- Observing a fixed compact test support defines an open physical-map
 neighbourhood. No control outside that support is assumed. -/
 theorem isOpen_test_neighbourhood (K : InteriorPhaseTest Fibre) (ρ : ℝ) :
