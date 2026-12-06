@@ -28,7 +28,6 @@ open scoped BoundedContinuousFunction ContDiff ENNReal Manifold
 namespace JainFirst.Pairwise.NativeCylindricalZero
 
 open Floer Floer.V4 NativeInterface.V2 JainFirst.NativePairedCompletedZero
-open JainFirst.Native.Slice.Block (uniqueDiffOn_closedStrip)
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -68,6 +67,10 @@ local notation "Features" => CobordismFixedBoundaryFeatures E W
 local notation "Jets" => CobordismFixedBoundarySpatialJets E W
 local notation "χ" => cobordismFixedBoundary_physicalFeatures i u.map F.matrix
 
+section LocalRegion
+
+variable {u F}
+
 /-- A radius lying within both original tube domains. -/
 def radius : ℝ := min C.S.radius T.radius
 
@@ -100,14 +103,24 @@ theorem value_mem_geometric {b : StripW1p δ planes 4} (hb : b ∈ region C) (w 
     C.S.fullBoundedValue b w ∈ ball (0 : E) T.radius :=
   ball_subset_ball (radius_le_geometric C) (value_mem_radius C hb w)
 
+end LocalRegion
+
 include u F in
 /-- The retained finite jets are smooth on the entire physical closed strip. -/
 theorem background_smooth : ContDiffOn ℝ ∞ (C.background : Point → Jets) closedStrip := by
   have hχ : ContDiffOn ℝ ∞ χ closedStrip :=
     contDiffOn_cobordismFixedBoundary_physicalFeatures i u.map F u.smooth
+  have hClosed : UniqueDiffOn ℝ closedStrip := by
+    rw [show closedStrip = (univ : Set ℝ) ×ˢ Icc (0 : ℝ) 1 from
+      Set.ext (fun z ↦ by simp [closedStrip])]
+    exact uniqueDiffOn_univ.prod uniqueDiffOn_Icc_zero_one
   have hd : ContDiffOn ℝ ∞ (fderivWithin ℝ χ closedStrip) closedStrip :=
-    hχ.fderivWithin (m := ∞) uniqueDiffOn_closedStrip (by simp)
+    hχ.fderivWithin (m := ∞) hClosed (by simp)
   exact (hχ.prodMk hd).congr C.background_exact
+
+section Ambient
+
+variable {u F}
 
 /-- The original ambient retraction and compatible structure, with its
 actual zero Hamiltonian field. -/
@@ -133,6 +146,8 @@ def ambientGeometry (hZero : ∀ t x, A.hamiltonian (t,x) = 0) :
     intro t x
     rw [show (fun y ↦ A.hamiltonian (t,y)) = fun _ ↦ 0 from funext (hZero t),
       SmoothTwoForm.hamiltonianVectorField_const, Pi.zero_apply, map_zero]
+
+end Ambient
 
 include u F in
 /-- The actual spatial tube and geometric tube agree literally. -/
