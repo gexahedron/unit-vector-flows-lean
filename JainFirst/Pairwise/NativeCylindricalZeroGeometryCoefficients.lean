@@ -194,8 +194,15 @@ theorem residual_eq_pair (hZero : ∀ t y, A.hamiltonian (t,y) = 0)
   rw [show (fun y ↦ A.hamiltonian (w.2,y)) = fun _ ↦ 0 from funext (hZero w.2),
     SmoothTwoForm.hamiltonianVectorField_const, Pi.zero_apply, sub_zero,
     horizontal_eq_tube u F C w hw x hxS hxT (1,0),
-    horizontal_eq_tube u F C w hw x hxS hxT (0,1), complex_eq_tube u F C, ← map_add]
-  exact read_eq_tube u F C w x hxS hxT _
+    horizontal_eq_tube u F C w hw x hxS hxT (0,1), complex_eq_tube u F C]
+  let vs : TangentSpace I (C.S.tube (w,x)) :=
+    mfderiv 𝓘(ℝ, Point) I (fun z ↦ C.S.tube (z,x)) w (1,0)
+  let vt : TangentSpace I (C.S.tube (w,x)) :=
+    A.complexStructure.tangentEndomorphism (w.2,C.S.tube (w,x))
+      (mfderiv 𝓘(ℝ, Point) I (fun z ↦ C.S.tube (z,x)) w (0,1))
+  exact (congrArg (cobordismFixedBoundary_globalReadout Λ (χ w,x))
+    ((dι (C.S.tube (w,x))).map_add vs vt).symm).trans
+      (read_eq_tube u F C w x hxS hxT (vs + vt))
 
 include u F in
 /-- Both completed coefficients agree with the literal original physical

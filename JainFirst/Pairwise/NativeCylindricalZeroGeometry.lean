@@ -90,6 +90,7 @@ theorem region_open : IsOpen (region C) :=
 
 theorem zero_mem_region : (0 : StripW1p δ planes 4) ∈ region C := by
   refine ⟨C.S.zero_mem_region, ?_⟩
+  change ‖C.S.fullBoundedValue 0‖ < radius C
   simpa only [map_zero, norm_zero] using radius_pos C
 
 theorem region_subset : region C ⊆ C.S.region := inter_subset_left
