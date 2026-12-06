@@ -19,10 +19,10 @@ def main():
     nodes=B.closure(targets)
     project_modules={m for m,n in nodes.items() if n['root']==REPO}
     require(SOURCE_HEAD==B.PENDING_INHERITED_RESOURCE_SOURCE and
-      len(B.PENDING_INHERITED_RESOURCE_MODULES)==526 and
+      len(B.PENDING_INHERITED_RESOURCE_MODULES)==643 and
       B.PENDING_INHERITED_RESOURCE_MODULES<=project_modules and
       not B.PENDING_INHERITED_RESOURCE_MODULES.intersection(targets),
-      'The precautionary inherited profile must bind exactly the reviewed 526 project modules at the pinned source, with no owned-root overlap')
+      'The precautionary inherited profile must bind exactly the reviewed 643 project modules at the pinned source, with no owned-root overlap')
     B.configure_source_replay(nodes)
     owned_before={p:sha(REPO/p) for p in SPEC['files']}
     # Every owned source is compiled freshly in this job. Preserve inherited
