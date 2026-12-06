@@ -149,6 +149,75 @@ derived from the integration baseline; no integration-helper change is required.
 The conservation status changes remain subject to the pending hosted and final
 acceptance gates above.
 
+### Compatibility with the added index and joint-cap formulas
+
+The next reviewed upstream checkpoint is
+`9fc06f4be5705c571a337aa42af89cadc12f5294`, merged into proof HEAD
+`88a5199431d8e7c602e3ca46dd4d80585f472c7e`. Relative to `5b22be6`, it adds the
+three modules below, two scoped evidence JSON files and coordination updates.
+It changes no existing Lean source, root configuration, manuscript, graph
+contract, source-audit record or frozen geometry. None of the three new module
+names occurs in the conservation DAG or its import list. All 3,316 recorded
+project source hashes and three root configuration hashes still match this
+checkout; the external dependencies retain the same manifest pins. The original
+three reviewed action records, 607-node/1,392-arrow graph and 487/115/5 status
+totals are unchanged. The metadata integration baseline and all fifteen
+documentation anchors remain valid. These are source/contract compatibility
+checks, not a new local compiler replay or acceptance of the pending hosted run.
+
+`Native.StripObservedIsolatedIndex` proves that an open chart at an isolated
+point, centred at zero in a real normed vector-space model, has zero model
+dimension. Its `index_eq_one_of_isolated_phase_kernel_chart` then proves
+`D.index = 1`, given Fredholmness and surjectivity of `D`, a normalized translation
+vector `orbit` with `D orbit = 0`, and a genuine open partial homeomorphism from
+a supplied topological carrier into the exact kernel of
+`D.comp slice.ker.subtypeL`. It constructs
+the dimension/index deduction from those data; it does not construct the native
+quotient chart or prove surjectivity of the derivative supplied to it.
+
+This distinction matters for the actual `strip-compactness--isolated-index-one`
+consumer. Its proper-stage theorem `selectedStage_index_one_of_isolated` was
+already available for the same retained section under its onto hypothesis. The
+remaining empty-stage conclusion names the derivative of the realized base
+product chart from `mixed-regularity--base-stage`. The earlier certified-section
+quotient producer still assumes onto for its exact `CompletedPhysicalSection`.
+Combining that producer with the new generic theorem would identify the index
+of that certified section; it does not identify it with the prescribed realized
+base product chart or this contribution's `selectedBaseSection`. Thus the
+remaining obligation is the exact base chart/onto/quotient attachment and its
+required index comparison, not the generic isolated-chart dimension argument.
+No such comparison is silently added as a conservation hypothesis.
+
+`Pairwise.NativeBaseStageRelativeIndexAttachment` proves the exact normalized
+product derivative's index sum and the corresponding finite-profile index
+deficit, assuming that each supplied local operator is onto and has a
+finite-dimensional kernel. Its `baseProductSectionChart_index` applies that sum
+to the literal `baseProductSectionChart` constructor at the matching normalized
+centre, with the supplied local derivative identities; it does not construct
+those local onto hypotheses. These are proved analytic
+constituents of `local-index-gluing--base-stage`; they do not supply the local
+native relative Maslov identification for the literal source-minus-matched-chain
+closed class or compare an independently selected chart with our retained local
+index witnesses. Our existing product Fredholm/index theorem needs local
+Fredholmness, without an onto premise, so the new result is not a replacement
+that removes an assumption from this conservation proof.
+
+`Pairwise.NativeCylindricalJointCapAssembly` combines the retained two-parameter
+Fredholm windows, both `EndTupleWeight` properties and three buffered planar gap
+inverses under one positive cap chosen before the weight and both parameters.
+Its selector form preserves an arbitrary supplied `Acceptance δ` without later
+shrinking the selected weight. The continuation specialization adds the proved
+package for the original seed references; it does not transport that package to
+every `Q.data p` or complete the full retained-member spectral/continuation
+attachment required by `cylindrical-test-curves--end-family-weight-cap`.
+
+The upstream evidence records strict checks and standard-three axiom guards for
+these additions; their compiler outputs are not adopted by this review. Their
+proof credit and the active Quadradot base/index/cap and cylindrical native-zero
+claims remain separate. The qualified remaining-attachment caveats in this
+review therefore stand with the narrower meaning above. No manuscript correction
+or conservation source/fingerprint change is indicated by these additions.
+
 ## Historical local verification observations (before the workspace reset)
 
 At the last recorded local checkpoint, eight of the eleven required production
