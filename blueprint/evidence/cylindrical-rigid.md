@@ -5,10 +5,12 @@
 
 **Verification is pending.** This is a source-reviewed draft. Isolation,
 its focused audit, complete exterior-neck control, whole-strip convergence,
-index-one no concentration, the single-profile theorem, and its literal
-cylindrical specialization have passed fresh strict checks: seven of
+index-one no concentration, the single-profile theorem, its literal
+cylindrical specialization, whole-quotient finiteness, and literal finiteness
+have passed fresh strict checks: nine of
 the eleven new roots. The corrected sphere-cost module and its existing
-mass audit have also passed two of the four auxiliary strict gates.
+mass and cylindrical compactness audits have also passed three of the four
+auxiliary strict gates.
 The remaining roots and comprehensive audit are still being checked.
 The blueprint action remains Open. This report grants no complete-package
 verification or status credit before the exact-source gate passes.

@@ -130,6 +130,7 @@ private theorem retainedData_rigid_finite_of_profile
     obtain ⟨q, rfl⟩ := hx
     exact ⟨⟨hConfined u q, mem_univ _⟩, mem_univ _⟩
   have hPL : range (movedLowerEmbedding G φ edge (P (∅, false))) = Lower := by
+    rw [originalMovedLower_eq_finalLower G hRef upper hUpper a (∅, false)]
     simpa only [movedLowerEmbedding, SmoothEmbedding.coe_ofIsSmoothEmbedding] using
       movedLowerParam_range G φ edge (P (∅, false))
   have hQL : range (remainingEmbedding edge s) = Rest := by
