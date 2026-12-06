@@ -50,7 +50,8 @@ ISOLATED_MODULES={'JainFirst.DiscRotatingFredholm',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripTrace',
                   'JainFirst.Pairwise.MixedStageCobordismRelativeActualPhase',
-                  'JainFirst.Pairwise.NativeCylindricalIsolatedIndexSlice'}
+                  'JainFirst.Pairwise.NativeCylindricalIsolatedIndexSlice',
+                  'JainFirst.Pairwise.CobordismFixedBoundaryWeightedKernel'}
 
 def module_memory_mib(module):
     if module in {'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
@@ -58,7 +59,8 @@ def module_memory_mib(module):
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripTrace',
                   'JainFirst.Pairwise.MixedStageCobordismRelativeActualPhase',
-                  'JainFirst.Pairwise.NativeCylindricalIsolatedIndexSlice'}:return 10000
+                  'JainFirst.Pairwise.NativeCylindricalIsolatedIndexSlice',
+                  'JainFirst.Pairwise.CobordismFixedBoundaryWeightedKernel'}:return 10000
     return 6144 if module=='JainFirst.DiscRotatingFredholm' else 4096
 
 def package_options(module,node):
