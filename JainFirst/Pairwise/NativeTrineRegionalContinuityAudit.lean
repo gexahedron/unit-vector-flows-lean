@@ -8,12 +8,17 @@ public import JainFirst.Pairwise.NativeTrineRegionalContinuityFamily
 import all JainFirst.Pairwise.NativeTrineRegionalContinuityFamily
 public import JainFirst.Pairwise.NativeTrineRegionalContinuityLocal
 import all JainFirst.Pairwise.NativeTrineRegionalContinuityLocal
+public import JainFirst.Pairwise.NativeTrineCoherentEscape
+import all JainFirst.Pairwise.NativeTrineCoherentEscape
+public import JainFirst.Pairwise.NativeTrineCoherentContinuity
+import all JainFirst.Pairwise.NativeTrineCoherentContinuity
 import Lean
 
 /-! Exhaustive actual-origin and exported-API audit for original-regional-zero
-full-square continuity. Every declaration originating in the four implementation
+full-square continuity and its same-coherent-family geometric attachments.
+Every declaration originating in the six implementation
 modules, including private and generated declarations, must use only the standard
-three recursive axioms. The eighteen required public heads (fourteen theorems and
+three recursive axioms. The twenty-four required public heads (twenty theorems and
 four definitions) have exact owners and kernel kinds checked.
 This audit grants no compiler acceptance until it is actually executed. -/
 
@@ -54,16 +59,24 @@ run_cmd do
       (`JainFirst.Pairwise.TrineAmbient.TrineHeightGluingSplicedSourceData.continuous_regionalZero_recovery_on_ray, "theorem"),
       (`JainFirst.Pairwise.TrineAmbient.TrineHeightGluingSplicedSourceData.continuous_regionalZero_quotient_on_ray, "theorem")]),
     (`JainFirst.Pairwise.NativeTrineRegionalContinuityLocal, #[
-      (`JainFirst.Pairwise.TrineAmbient.TrineHeightGluingSplicedSourceData.continuous_regionalZero_physicalMap_on_ray_of_local_coordinates, "theorem")])
+      (`JainFirst.Pairwise.TrineAmbient.TrineHeightGluingSplicedSourceData.continuous_regionalZero_physicalMap_on_ray_of_local_coordinates, "theorem")]),
+    (`JainFirst.Pairwise.NativeTrineCoherentEscape, #[
+      (`JainFirst.Unconditional.TrineCoherentCorrections.TrineCoherentCorrectionFamily.exists_nonstationaryNeck_of_originalLocalPacket, "theorem"),
+      (`JainFirst.Unconditional.TrineCoherentCorrections.TrineCoherentCorrectionFamily.exists_neck_quotient_outside_compacts_of_originalLocalPacket, "theorem")]),
+    (`JainFirst.Pairwise.NativeTrineCoherentContinuity, #[
+      (`JainFirst.Unconditional.TrineCoherentCorrections.TrineCoherentCorrectionFamily.continuous_regionalSourceCoordinates, "theorem"),
+      (`JainFirst.Unconditional.TrineCoherentCorrections.TrineCoherentCorrectionFamily.continuous_physicalMap, "theorem"),
+      (`JainFirst.Unconditional.TrineCoherentCorrections.TrineCoherentCorrectionFamily.continuous_recoveredStrip, "theorem"),
+      (`JainFirst.Unconditional.TrineCoherentCorrections.TrineCoherentCorrectionFamily.continuous_quotient, "theorem")])
 ]
 
-  unless expected.size == 4 do
-    throwError "Regional trine continuity audit must check four implementation owners"
-  unless expected.foldl (fun (count : Nat) entry ↦ count + entry.2.size) 0 == 18 do
-    throwError "Regional trine continuity audit must check eighteen required public heads"
+  unless expected.size == 6 do
+    throwError "Regional trine continuity audit must check six implementation owners"
+  unless expected.foldl (fun (count : Nat) entry ↦ count + entry.2.size) 0 == 24 do
+    throwError "Regional trine continuity audit must check twenty-four required public heads"
   unless expected.foldl (fun (count : Nat) entry ↦
-      count + (entry.2.filter (fun requirement ↦ requirement.2 == "theorem")).size) 0 == 14 do
-    throwError "Regional trine continuity audit must check fourteen public theorems"
+      count + (entry.2.filter (fun requirement ↦ requirement.2 == "theorem")).size) 0 == 20 do
+    throwError "Regional trine continuity audit must check twenty public theorems"
   unless expected.foldl (fun (count : Nat) entry ↦
       count + (entry.2.filter (fun requirement ↦ requirement.2 == "definition")).size) 0 == 4 do
     throwError "Regional trine continuity audit must check four public definitions"
