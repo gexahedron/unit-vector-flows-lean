@@ -224,10 +224,10 @@ theorem retainedData_outgoing_isolatedStrip_finite {r η : ℝ}
     (hηr : η ≤ r)
     {input output : HamiltonianChord A (L₀ (WB).outgoingProfile) L₁}
     (hEnds : input ≠ output) : Finite (IsolatedStrip input output) := by
-  have hEI :=
+  have hEI : RelativeChainEnergyIndex RD _ _ _ _ selection :=
     JainFirst.Unconditional.CrossBlock.RetainedMember.retainedData_outgoing_relativeChainEnergyIndex
       hQ W s p b selection
-  have hRecovery := NativeCylindricalZero.selectedLocalRecovery RD
+  have hRecovery : SelectedLocalRecovery RD _ _ _ _ selection δ := NativeCylindricalZero.selectedLocalRecovery RD
     (lowerEmbedding G φ edge (P (∅, false))
       (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)))
     (upperEmbedding edge hR s)
@@ -265,10 +265,10 @@ theorem retainedData_incoming_isolatedStrip_finite (he : edge ∉ s) {r η : ℝ
     (hηr : η ≤ r)
     {input output : HamiltonianChord A (L₀ (WB).incomingProfile) L₁}
     (hEnds : input ≠ output) : Finite (IsolatedStrip input output) := by
-  have hEI :=
+  have hEI : RelativeChainEnergyIndex RD _ _ _ _ selection :=
     JainFirst.Unconditional.CrossBlock.RetainedMember.retainedData_incoming_relativeChainEnergyIndex
       hQ W s p b he selection
-  have hRecovery := NativeCylindricalZero.selectedLocalRecovery RD
+  have hRecovery : SelectedLocalRecovery RD _ _ _ _ selection δ := NativeCylindricalZero.selectedLocalRecovery RD
     (lowerEmbedding G φ edge (P (∅, false))
       (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)))
     (upperEmbedding edge hR s)
