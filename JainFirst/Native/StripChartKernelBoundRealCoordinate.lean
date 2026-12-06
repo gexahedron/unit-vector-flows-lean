@@ -11,9 +11,9 @@ import all TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
 # A native real coordinate from a two-dimensional kernel bound
 
 A continuous injective neck curve has no isolated image points. On an
-actual realized native strip chart, the translation slice has one less
-index than the full derivative. A full kernel bound of two therefore
-leaves only full index one or two. Index one would make the actual
+actual realized native strip chart, the normalized translation vector is
+a nonzero full-kernel vector. A full kernel bound of two therefore leaves
+only full index one or two. Index one would make the actual
 quotient point isolated, so the neck curve forces index two.
 
 This uses only an upper bound on the actual native kernel. It does not
@@ -122,18 +122,24 @@ theorem full_index_two_of_kernel_le_two_of_not_isolated
     (fderiv ℝ c.sectionMap b.val.val).index = 2 := by
   let D : StripW1p δ c.planes 4 →L[ℝ] StripLp (E := E) 4 :=
     fderiv ℝ c.sectionMap b.val.val
-  let L : c.slice.ker →L[ℝ] StripLp (E := E) 4 := D.comp c.slice.ker.subtypeL
   have hbRegion : b.val.val ∈ c.region := by rwa [hReal.2.2.1] at hb
   obtain ⟨_, _, _, hSurj, hSlice⟩ := hReal.2.2.2.2 b.val.val hbRegion b.property
-  obtain ⟨_, _, _, _, _, hSliceIndex, _⟩ := hSlice
+  obtain ⟨hNorm, hKernel, _, hFred, _, _, _⟩ := hSlice
   have hFullSurj : Surjective D := by
     intro y
     obtain ⟨x, hx⟩ := hSurj y
     exact ⟨x.val, hx⟩
-  have hFullDim : D.index = (Module.finrank ℝ D.ker : ℤ) := D.index_of_surjective hFullSurj
-  have hSliceSurj : Surjective L := hSurj
-  have hSliceDim := ContinuousLinearMap.index_of_surjective L hSliceSurj
-  change L.index = D.index - 1 at hSliceIndex
+  let : FiniteDimensional ℝ D.ker := hFred.finite_ker
+  have hKerNe : D.ker ≠ ⊥ := by
+    intro hBot
+    have hInjective : Injective D := LinearMap.ker_eq_bot.1 hBot
+    have hOrbitZero := hInjective (hKernel.trans (map_zero D).symm)
+    have hBad : (0 : ℝ) = 1 := by
+      simpa only [hOrbitZero, map_zero] using hNorm
+    exact zero_ne_one hBad
+  have hLower : 1 ≤ Module.finrank ℝ D.ker :=
+    (Submodule.one_le_finrank_iff (R := ℝ) (S := D.ker)).2 hKerNe
+  have hFullDim := ContinuousLinearMap.index_of_surjective D hFullSurj
   change Module.finrank ℝ D.ker ≤ 2 at hBound
   change D.index = 2
   by_contra hTwo
