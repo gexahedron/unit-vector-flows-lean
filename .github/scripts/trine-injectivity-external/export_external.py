@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export only the 130 requested external modules from the exact official cache.
+"""Export only the 135 requested external modules from the exact official cache.
 
 The established official-cache bootstrap implementation is retained byte-for-byte.
 Only its plan provider is specialized to this already pinned external-source closure.
@@ -26,9 +26,9 @@ MAX_PARTS = 8
 def requests():
     request = json.loads((SCRIPTS / "requested-artifacts.json").read_text())
     modules = request["modules"]
-    require(len(modules) == SPEC["expected_module_count"] == 130
-            and len({row["module"] for row in modules}) == 130,
-            "Expected exactly 130 distinct requested modules")
+    require(len(modules) == SPEC["expected_module_count"] == 135
+            and len({row["module"] for row in modules}) == 135,
+            "Expected exactly 135 distinct requested modules")
     require(sorted(row["module"] for row in modules) == SPEC["targets"],
             "Requested module inventory changed")
     for row in modules:
@@ -77,7 +77,7 @@ class ExternalSupplement(Bootstrap):
         self.record.update(
             plan_kind="Frozen external-only source closure; no Lean project planner or proof compiler",
             closure_sha256=SPEC["external_closure_sha256"], closure_count=len(self.nodes),
-            request_sha256=SPEC["requested_artifacts_sha256"], requested_module_count=130)
+            request_sha256=SPEC["requested_artifacts_sha256"], requested_module_count=135)
 
 
 def export(task):
@@ -147,7 +147,7 @@ def export(task):
             file_records.append({"part": part, "path": str(relative),
                                  "sha256": recorded["sha256"], "bytes": size})
             part_bytes += size
-    require(len(exported) == 130 and len(file_records) == 780, "Wrong exact export inventory")
+    require(len(exported) == 135 and len(file_records) == 810, "Wrong exact export inventory")
     write_json(metadata / "external-artifacts.json", exported)
     write_json(metadata / "direct-checkpoint-comparison.json", {
         "status": "matched", "modules": 17, "parts": 102, "observed_sha256": observed_direct})
@@ -170,7 +170,7 @@ def export(task):
         "bootstrap_provenance_sha256": sha(metadata / "provenance.json"),
         "source_config_before_sha256": sha(metadata / "source-config-before.json"),
         "source_config_after_sha256": sha(metadata / "source-config-after.json"),
-        "module_count": 130, "artifact_part_count": 780, "known_direct_parts_matched": 102,
+        "module_count": 135, "artifact_part_count": 810, "known_direct_parts_matched": 102,
         "upload_part_count": part + 1, "maximum_upload_part_raw_bytes": MAX_PART_BYTES,
         "part_files": file_records,
         "ci": task.record["ci"], "external_proof_build_fallback": False,
@@ -186,7 +186,7 @@ def export(task):
     guard()
     with Path(os.environ["GITHUB_OUTPUT"]).open("a") as stream:
         stream.write(f"part_count={part + 1}\n")
-    print(f"Exported 130 modules / 780 exact parts in {part + 1} bounded artifacts", flush=True)
+    print(f"Exported 135 modules / 810 exact parts in {part + 1} bounded artifacts", flush=True)
 
 
 def main():
