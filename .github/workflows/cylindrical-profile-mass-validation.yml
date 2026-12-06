@@ -40,7 +40,7 @@ jobs:
           spec = json.loads(pathlib.Path('automation/.github/scripts/cylindrical-profile-mass/expected-sources.json').read_text())
           assert len(spec['source_commit']) == 40 and all(c in '0123456789abcdef' for c in spec['source_commit'])
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
-              output.write('spec=' + json.dumps({'source_commit': spec['source_commit']}, separators=(',', ':')) + '\n')
+              output.write('spec=' + json.dumps({'source_commit': spec['source_commit'], 'checkpoint_key': spec['checkpoint']['key']}, separators=(',', ':')) + '\n')
           PYTHON
       - name: Check out the exact published proof source
         id: proof-checkout
@@ -65,19 +65,20 @@ jobs:
             /workspace/scratch/33b22a72589c/build/receipts
             /workspace/scratch/33b22a72589c/build/logs
             /workspace/scratch/33b22a72589c/build/ci-cache-pin.json
-          key: base-conservation-v1-linux-x64-1cabafaff1e8a0c9833e419511dd08a774218a27-db7f559d05795e7a-run-47634734963-attempt-1
+          key: ${{ fromJSON(steps.proof-source.outputs.spec).checkpoint_key }}
           fail-on-cache-miss: true
       - name: Require the exact requested checkpoint key
         env:
           RESTORED_PROJECT_CACHE_KEY: ${{ steps.project-cache.outputs.cache-matched-key }}
+          EXPECTED_PROJECT_CACHE_KEY: ${{ fromJSON(steps.proof-source.outputs.spec).checkpoint_key }}
         run: |
           python3 - <<'PYTHON'
           import os
-          expected = 'base-conservation-v1-linux-x64-1cabafaff1e8a0c9833e419511dd08a774218a27-db7f559d05795e7a-run-47634734963-attempt-1'
+          expected = os.environ['EXPECTED_PROJECT_CACHE_KEY']
           if os.environ.get('RESTORED_PROJECT_CACHE_KEY') != expected:
-              raise SystemExit('Refusing a checkpoint other than the exact requested completed base run')
+              raise SystemExit('Refusing a checkpoint other than the exact configured completed producer run')
           PYTHON
-      - name: Check all three exact owned targets freshly and strictly
+      - name: Check all six exact owned targets freshly and strictly
         id: validation
         run: |
           set -o pipefail

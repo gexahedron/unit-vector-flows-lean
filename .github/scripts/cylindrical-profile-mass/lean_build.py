@@ -45,14 +45,38 @@ COMPILER_SHA=sha(LEAN)
 # This exact owned set is forced fresh by run_validation.py on every job.
 # Its common budget is precautionary: not every owned root failed at 4096 MiB.
 # Binding the literal set to the source spec preserves inherited cache recipes.
-OWNED_ROOT_RESOURCE_MODULES=frozenset({'JainFirst.Pairwise.NativeCylindricalProfileMassAudit', 'JainFirst.Pairwise.NativeCylindricalProfileMassWeights', 'JainFirst.Pairwise.NativeCylindricalProfileMass'})
+OWNED_ROOT_RESOURCE_MODULES=frozenset({
+    'JainFirst.Pairwise.NativeCylindricalProfileMass',
+    'JainFirst.Pairwise.NativeCylindricalProfileMassWeights',
+    'JainFirst.Pairwise.NativeCylindricalProfileMassAudit',
+    'JainFirst.Pairwise.NativeCylindricalProfileMassUnconditional',
+    'JainFirst.Pairwise.NativeCylindricalProfileMassSelected',
+    'JainFirst.Pairwise.NativeCylindricalProfileMassSelectedAudit',
+})
 # Observed expensive compilations run without a second private worker.
+# NativeCylindricalOriginalEndSplitData hit Lean memory_exception at 4096 MiB
+# in run47651980138; its next invocation is explicitly isolated at10000 MiB.
+# Eleven additional inherited cases already failed4096/passed10000 in base
+# run47634734963. Exact source/receipt/log evidence is in resource-evidence.json.
+# These twelve observed inherited cases are distinct from the six owned roots.
 # Each receipt records the memory cap used by its exact compiler command.
 ISOLATED_MODULES={'JainFirst.DiscRotatingFredholm',
                   'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripTrace',
+                  'JainFirst.Pairwise.NativeCylindricalOriginalEndSplitData',
+                  'JainFirst.Floer.RoundTrineDiscEndpointAcceptance',
+                  'JainFirst.Native.CompactDiscTrineRange',
+                  'JainFirst.Pairwise.TrineHeightTailC1',
+                  'JainFirst.Pairwise.TrineKleinHilbertFamily',
+                  'JainFirst.Pairwise.TrineSpatialCenteredRegularity',
+                  'JainFirst.Pairwise.TrineSpatialCompatiblePrincipal',
+                  'JainFirst.Pairwise.TrineSpatialSectionHeightFredholm',
+                  'JainFirst.Pairwise.TrineSpatialSectionHeightGauge',
+                  'JainFirst.PaperFaithful.Pearl2.TrineMaslovTwoMarkedInverse',
+                  'JainFirst.PaperFaithful.Pearl2.TrineMaslovTwoWeakChart',
+                  'JainFirst.Unconditional.OrdinaryStage.Interfaces',
                   'JainFirst.Pairwise.MixedStageCobordismRelativeActualPhase',
                   'JainFirst.Pairwise.NativeCylindricalIsolatedIndexSlice',
                   'JainFirst.Pairwise.CobordismFixedBoundaryWeightedKernel',
@@ -64,6 +88,18 @@ def module_memory_mib(module):
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripTrace',
+                  'JainFirst.Pairwise.NativeCylindricalOriginalEndSplitData',
+                  'JainFirst.Floer.RoundTrineDiscEndpointAcceptance',
+                  'JainFirst.Native.CompactDiscTrineRange',
+                  'JainFirst.Pairwise.TrineHeightTailC1',
+                  'JainFirst.Pairwise.TrineKleinHilbertFamily',
+                  'JainFirst.Pairwise.TrineSpatialCenteredRegularity',
+                  'JainFirst.Pairwise.TrineSpatialCompatiblePrincipal',
+                  'JainFirst.Pairwise.TrineSpatialSectionHeightFredholm',
+                  'JainFirst.Pairwise.TrineSpatialSectionHeightGauge',
+                  'JainFirst.PaperFaithful.Pearl2.TrineMaslovTwoMarkedInverse',
+                  'JainFirst.PaperFaithful.Pearl2.TrineMaslovTwoWeakChart',
+                  'JainFirst.Unconditional.OrdinaryStage.Interfaces',
                   'JainFirst.Pairwise.MixedStageCobordismRelativeActualPhase',
                   'JainFirst.Pairwise.NativeCylindricalIsolatedIndexSlice',
                   'JainFirst.Pairwise.CobordismFixedBoundaryWeightedKernel',
