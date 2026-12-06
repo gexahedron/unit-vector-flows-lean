@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One bounded isolated build. CI diagnostics never replace the local final gate."""
+"""One bounded isolated build. Complete CI evidence needs separate authenticated review."""
 import json
 import os
 import re

@@ -149,4 +149,13 @@ def main():
 
 
 if __name__ == '__main__':
-    raise SystemExit(main())
+    # Keep both historical artifact contracts unchanged. The new, separately
+    # named candidate has a complete hosted gate and its own fail-closed format.
+    legacy_code = 1
+    try:
+        legacy_code = main()
+    except Exception as error:
+        print(json.dumps({'legacy_packaging_error': str(error)}))
+    from package_candidate_evidence import main as package_candidate
+    candidate_code = package_candidate()
+    raise SystemExit(max(legacy_code, candidate_code))

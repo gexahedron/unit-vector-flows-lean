@@ -41,12 +41,14 @@ _SOURCE_REPLAY_AFFECTED = set()
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 COMPILER_SHA=sha(LEAN)
 # Observed expensive inherited compilations run without a second private worker.
-# This changes scheduling only; their recorded compiler commands stay unchanged.
+# Each receipt records the memory cap used by its exact compiler command.
 ISOLATED_MODULES={'JainFirst.DiscRotatingFredholm',
-                  'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision'}
+                  'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
+                  'JainFirst.Floer.Cards.TorusAlgebraBaseChange'}
 
 def module_memory_mib(module):
-    if module=='JainFirst.Floer.BoundaryScaleLowerPatchClassExcision':return 10000
+    if module in {'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
+                  'JainFirst.Floer.Cards.TorusAlgebraBaseChange'}:return 10000
     return 6144 if module=='JainFirst.DiscRotatingFredholm' else 4096
 
 def package_options(module,node):
@@ -297,6 +299,14 @@ def local_receipt_current(module,node,strict):
         if q.get('artifacts')!={str(p):sha(p) for p in artifacts}:return False
         if q.get('compilerDistribution',{}).get('lean_binary_sha256',COMPILER_SHA)!=COMPILER_SHA:return False
         if 'compilerDistribution' not in q and q.get('command',[None])[0]!=str(LEAN):return False
+        if node['root']==REPO:
+            # Same-source cache generations still require the exact current
+            # compiler recipe; a valid hash inventory alone is insufficient.
+            if not isinstance(q.get('warningAsError'),bool):return False
+            expected=[str(LEAN),'-j1','-M'+str(module_memory_mib(module))]+package_options(module,node)
+            if q['warningAsError']:expected+=['-DwarningAsError=true']
+            expected+=['-o',str(node['output']),'-i',str(node['output'].with_suffix('.ilean')),str(node['source'])]
+            if q.get('command')!=expected or q.get('cwd')!=str(REPO):return False
         if node['root']!=REPO:
             if q.get('packageOptions')!=package_options(module,node):return False
             if q.get('packageConfiguration')!=package_configuration(node):return False

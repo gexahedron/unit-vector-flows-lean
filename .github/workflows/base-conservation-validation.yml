@@ -45,7 +45,7 @@ jobs:
       - name: Bootstrap exact public external caches
         run: python3 -u automation/.github/scripts/base-conservation/bootstrap_external.py
 
-      - name: Restore this exact source epoch only
+      - name: Restore progress within this exact source and compiler epoch
         id: project-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
@@ -54,7 +54,11 @@ jobs:
             /workspace/scratch/33b22a72589c/build/receipts
             /workspace/scratch/33b22a72589c/build/logs
             /workspace/scratch/33b22a72589c/build/ci-cache-pin.json
-          key: base-conservation-v1-linux-x64-1cabafaff1e8a0c9833e419511dd08a774218a27-db7f559d05795e7a
+          key: base-conservation-v1-linux-x64-1cabafaff1e8a0c9833e419511dd08a774218a27-db7f559d05795e7a-run-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          # Includes the original unsuffixed checkpoint and later generations.
+          # The full source-DAG marker is revalidated before any receipt reuse.
+          restore-keys: |
+            base-conservation-v1-linux-x64-1cabafaff1e8a0c9833e419511dd08a774218a27-db7f559d05795e7a
 
       - name: Run the sole bounded CI queue and all eleven fresh strict checks
         id: validation
@@ -86,7 +90,17 @@ jobs:
           retention-days: 14
           compression-level: 3
 
-      - name: Save progress only under the same immutable source key
+      - name: Upload complete candidate proof evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: conservation-proof-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /workspace/scratch/33b22a72589c/ci-proof-evidence/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 3
+
+      - name: Save a new checkpoint within the same source and compiler epoch
         if: always() && steps.validation.outcome != 'skipped' && steps.project-cache.outputs.cache-hit != 'true'
         continue-on-error: true
         timeout-minutes: 5
@@ -97,4 +111,4 @@ jobs:
             /workspace/scratch/33b22a72589c/build/receipts
             /workspace/scratch/33b22a72589c/build/logs
             /workspace/scratch/33b22a72589c/build/ci-cache-pin.json
-          key: base-conservation-v1-linux-x64-1cabafaff1e8a0c9833e419511dd08a774218a27-db7f559d05795e7a
+          key: base-conservation-v1-linux-x64-1cabafaff1e8a0c9833e419511dd08a774218a27-db7f559d05795e7a-run-${{ github.run_id }}-attempt-${{ github.run_attempt }}
