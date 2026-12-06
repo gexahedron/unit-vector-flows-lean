@@ -146,11 +146,11 @@ def stripCoefficient {input output : Bool × Bool} (q : Rigid F a input output) 
 
 /-- The lower physical brane evaluation on the actual relative disc class. -/
 def lowerCoefficient (input : Bool × Bool) (d : LowerDisc F a input) : K :=
-  (((NativeHeightTrine.boundaryBranes lambda false).evaluate d.1.val).toMul : K)
+  (Additive.toMul (α := Kˣ) ((NativeHeightTrine.boundaryBranes lambda false).evaluate d.1.val) : K)
 
 /-- The upper physical brane evaluation on the actual relative disc class. -/
 def upperCoefficient (input : Bool × Bool) (d : UpperDisc F a input) : K :=
-  (((NativeHeightTrine.boundaryBranes lambda true).evaluate d.1.val).toMul : K)
+  (Additive.toMul (α := Kˣ) ((NativeHeightTrine.boundaryBranes lambda true).evaluate d.1.val) : K)
 
 /-- Products on broken pairs and the original brane weights on disc faces. -/
 def boundaryWeight {input output : Bool × Bool} (b : Boundary F a input output) : K :=
@@ -171,13 +171,13 @@ theorem boundaryWeight_eq_evaluateClass {input output : Bool × Bool}
     rw [nativePolygonWeight_add, Units.val_mul]
   · cases d with
     | inl d =>
-        change (((NativeHeightTrine.boundaryBranes lambda false).evaluate d.1.val).toMul : K) =
+        change (Additive.toMul (α := Kˣ) ((NativeHeightTrine.boundaryBranes lambda false).evaluate d.1.val) : K) =
           (nativePolygonWeight lambda (PolygonClass.disc (X := TopCat.of TrineProduct)
             nativeLabels false (trinePhysicalDiscClassToNative false d.1.val)) : K)
         rw [NativeHeightTrine.boundaryBranes_evaluate, trineNativeBoundaryWeight,
           trineGlobalClassToNative_disc]
     | inr d =>
-        change (((NativeHeightTrine.boundaryBranes lambda true).evaluate d.1.val).toMul : K) =
+        change (Additive.toMul (α := Kˣ) ((NativeHeightTrine.boundaryBranes lambda true).evaluate d.1.val) : K) =
           (nativePolygonWeight lambda (PolygonClass.disc (X := TopCat.of TrineProduct)
             nativeLabels true (trinePhysicalDiscClassToNative true d.1.val)) : K)
         rw [NativeHeightTrine.boundaryBranes_evaluate, trineNativeBoundaryWeight,
@@ -215,6 +215,7 @@ theorem sum_upperCoefficient (input : Bool × Bool) :
       upperPotential F a lambda input := rfl
 
 omit [Field K] in
+include hPacket in
 /-- The same packet compares actual certified indices on any two representatives
 of one physical translation orbit, even with different certified transports. -/
 theorem retainedIndex_eq_of_same_orbit
@@ -252,6 +253,7 @@ def HasRetainedIndexTwo (δ : ℝ) {input output : Bool × Bool}
     TrineSpatialSectionHasIndex u.val T δ 2
 
 omit [Field K] in
+include hPacket in
 /-- Every certified actual index realization reads the same predicate.
 Thus neither a representative nor a transport can select a favourable integer. -/
 theorem hasRetainedIndexTwo_mk_iff {input output : Bool × Bool}

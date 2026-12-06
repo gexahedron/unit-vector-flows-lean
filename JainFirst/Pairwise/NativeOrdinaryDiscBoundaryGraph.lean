@@ -115,6 +115,7 @@ def principalNode : ↥(if upper then edgeStage stage else G.vertexConstraint) :
     (principalNode G φ P C w d hd : Ambient E) =
       C.principalStrip.map (stripParameter C.point.re, chordParameter C.point.im) := rfl
 
+include C w hd in
 /-- The Maslov-two calibration applies to this very physical witness,
 not to a newly selected representative of its class. -/
 theorem firstDisc_maslov_two : boundaryMaslov G φ stage upper d.val.relClass = 2 := by
@@ -143,8 +144,9 @@ theorem firstDisc_source_coefficient {K : Type} [Field K] (f : E → Kˣ) :
     ∀ᶠ n in atTop,
       stageStripWeight G φ f (u (C.subsequence (w.sub n))) =
         stageStripWeight G φ f C.principalStrip *
-          ((boundaryBrane G φ stage f upper).evaluate
-            (firstDiscFibre G φ P C w d hd).1.val).toMul := by
+          Additive.toMul (α := Kˣ)
+            ((boundaryBrane G φ stage f upper).evaluate
+              (firstDiscFibre G φ P C w d hd).1.val) := by
   filter_upwards [C.physicalFirstDisc_source_nativeWeight G φ P f w d hd] with n hn
   rw [stageStripWeight_stationary G φ f C.principalStrip C.principalStrip_stationary,
     one_mul, firstDiscFibre_class, boundaryBrane_evaluate]
@@ -174,8 +176,9 @@ theorem selected_indexTwo_disc_coefficient
         ∀ᶠ n in atTop,
           stageStripWeight G φ f (u (C.subsequence (w.sub n))) =
             stageStripWeight G φ f C.principalStrip *
-              ((boundaryBrane G φ stage f upper).evaluate
-                (firstDiscFibre G φ P C w d hd).1.val).toMul := by
+              Additive.toMul (α := Kˣ)
+                ((boundaryBrane G φ stage f upper).evaluate
+                  (firstDiscFibre G φ P C w d hd).1.val) := by
   obtain ⟨C, hσ, hc, hp⟩ := criticalBoundaryProfile_of_selected G φ P hw hRegular hs
     u hk hχ p hLevels hConcentration
   obtain ⟨upper, w, _, d, hd, _, _, _⟩ := C.exists_physicalFirstDisc φ
