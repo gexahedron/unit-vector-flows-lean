@@ -135,15 +135,15 @@ theorem exists_HamiltonianDirection_mem_closure_range
   let g (z : ℂ) : V := κ z • frame z (continuationHamiltonianDirection D₀ u K (ρ z))
   have hparam_cont (b : Λ) : ContinuousOn (param b) Ω :=
     hκ.smul (hframe _ (((continuous_continuationHamiltonianDirection hω D₀ u
-      (F.perturbation b) hu).comp ρ.continuous).continuousOn))
+      (F.perturbation b) hu).comp (ρ).continuous).continuousOn))
   have hg_cont : ContinuousOn g Ω :=
     hκ.smul (hframe _ (((continuous_continuationHamiltonianDirection hω D₀ u K hu).comp
-      ρ.continuous).continuousOn))
+      (ρ).continuous).continuousOn))
   have hg_zero : ∀ z, z ∉ closure sourceCore → g z = 0 := by
     intro z hz
     have hnot : ρ z ∉ ρ '' W := by
       rintro ⟨z', hz', heq⟩
-      exact hz (subset_closure (hWsub (ρ.injective heq ▸ hz')))
+      exact hz (subset_closure (hWsub ((ρ).injective heq ▸ hz')))
     have hfun : (fun x : M ↦ K (ρ z, x)) = fun _ ↦ 0 := by
       funext x
       exact image_eq_zero_of_notMem_tsupport fun h ↦ hnot (hKW h).1
@@ -178,7 +178,7 @@ theorem exists_HamiltonianDirection_mem_closure_range
       dsimp only [diff, param]
       rw [(hzero (b n) z).1 hz, map_zero, smul_zero, hg_zero z hz, sub_zero]
     have hparam_mem : MemLp (param (b n)) p (volume.restrict Ω) :=
-      (Lp.memLp (B (b n))).congr (hB (b n))
+      (memLp_congr_ae (hB (b n))).1 (Lp.memLp (B (b n)))
     have hdiff_mem : MemLp diff p (volume.restrict Ω) := hparam_mem.sub hg_mem
     have hEq : B (b n) - y = hdiff_mem.toLp diff := by
       rw [Lp.ext_iff]

@@ -102,8 +102,8 @@ private theorem continuationTube_mdifferentiableAt {z : Point} {x : E}
   exact ((hSmooth (z, x) ⟨hz, hx⟩).contMDiffAt (hOpen.mem_nhds ⟨hz, hx⟩)).mdifferentiableAt
     (by simp)
 
-/-- Exact ambient vertical derivative in the original fibre frame. -/
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ A] [IsManifold I ∞ M] in
+/-- Exact ambient vertical derivative in the original fibre frame. -/
 theorem continuationAmbientVertical_apply {z : Point} {x : E}
     (hz : z ∈ openStrip) (hx : x ∈ ball 0 S.radius) (v : E) :
     S.continuationAmbientVertical i (z, x) v =
@@ -112,8 +112,10 @@ theorem continuationAmbientVertical_apply {z : Point} {x : E}
     (contDiff_const.prodMk contDiff_id).contMDiff
   have hTube := (S.continuationTube_mdifferentiableAt hz hx).comp x
     (hInsert.mdifferentiableAt (by simp))
-  have hAmbient := ((S.contDiffOn_continuationAmbientTube i).contDiffAt
-    (S.isOpen_continuationInteriorRegion.mem_nhds ⟨hz, hx⟩)).differentiableAt (by simp)
+  have hAmbient : DifferentiableAt ℝ (S.continuationAmbientTube i) (z, x) :=
+    ((S.contDiffOn_continuationAmbientTube i).contDiffAt
+      (S.isOpen_continuationInteriorRegion.mem_nhds
+        (show (z, x) ∈ S.continuationInteriorRegion from ⟨hz, hx⟩))).differentiableAt (by simp)
   have hPartial := hAmbient.hasFDerivAt.comp x (hasFDerivAt_prodMk_right z x)
   have hComp := mfderiv_comp x (i.contMDiff.mdifferentiableAt (by simp)) hTube
   rw [mfderiv_eq_fderiv] at hComp
@@ -123,8 +125,8 @@ theorem continuationAmbientVertical_apply {z : Point} {x : E}
     hPartial.fderiv.symm.trans hComp
   rw [hEq, ContinuousLinearMap.comp_apply, ← S.tube_frame_symm z x hx v]
 
-/-- Exact horizontal derivative includes the genuine moving tube terms. -/
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ A] [IsManifold I ∞ M] in
+/-- Exact horizontal derivative includes the genuine moving tube terms. -/
 theorem continuationAmbientHorizontal_apply {z : Point} {x : E}
     (hz : z ∈ openStrip) (hx : x ∈ ball 0 S.radius) (v : Point) :
     S.continuationAmbientHorizontal i (z, x) v =
@@ -134,8 +136,10 @@ theorem continuationAmbientHorizontal_apply {z : Point} {x : E}
     (contDiff_id.prodMk contDiff_const).contMDiff
   have hTube := (S.continuationTube_mdifferentiableAt hz hx).comp z
     (hInsert.mdifferentiableAt (by simp))
-  have hAmbient := ((S.contDiffOn_continuationAmbientTube i).contDiffAt
-    (S.isOpen_continuationInteriorRegion.mem_nhds ⟨hz, hx⟩)).differentiableAt (by simp)
+  have hAmbient : DifferentiableAt ℝ (S.continuationAmbientTube i) (z, x) :=
+    ((S.contDiffOn_continuationAmbientTube i).contDiffAt
+      (S.isOpen_continuationInteriorRegion.mem_nhds
+        (show (z, x) ∈ S.continuationInteriorRegion from ⟨hz, hx⟩))).differentiableAt (by simp)
   have hPartial := hAmbient.hasFDerivAt.comp z (hasFDerivAt_prodMk_left z x)
   have hComp := mfderiv_comp z (i.contMDiff.mdifferentiableAt (by simp)) hTube
   rw [mfderiv_eq_fderiv] at hComp
@@ -158,9 +162,9 @@ theorem contDiffOn_continuationAmbientReadback :
     (S.contDiffOn_continuationAmbientVertical i)
     (fun _ hp ↦ S.injective_continuationAmbientVertical i hp.1 hp.2)
 
+omit [IsManifold I ∞ M] in
 /-- Reading a physical tangent vector with the Gram inverse gives the literal
 original frame. -/
-omit [IsManifold I ∞ M] in
 theorem continuationAmbientReadback_apply {z : Point} {x : E}
     (hz : z ∈ openStrip) (hx : x ∈ ball 0 S.radius)
     (v : TangentSpace I (S.tube (z, x))) :
@@ -174,9 +178,9 @@ theorem continuationAmbientReadback_apply {z : Point} {x : E}
 
 variable (D : ContinuationData form)
 
+omit [FiniteDimensional ℝ E] in
 /-- The actual continuation principal squares to minus identity at every
 point of the original displacement region, before any regularity hypothesis. -/
-omit [FiniteDimensional ℝ E] in
 theorem continuationPrincipalInFrame_square {z : Point} {x : E}
     (hx : x ∈ ball 0 S.radius) :
     (S.continuationPrincipalInFrame D z x).comp (S.continuationPrincipalInFrame D z x) =
@@ -233,19 +237,22 @@ private theorem continuationCoefficients_ambient_formula
     change e (D.complexStructure.tangentEndomorphism (z, y) (e.symm v)) =
       S.continuationAmbientReadback i (z, x)
         (continuationSpatialAmbientStructure i normalize D.complexStructure (z, i y) (di (e.symm v)))
-    rw [hJ, S.continuationAmbientReadback_apply i hz hx]
+    rw [hJ]
+    exact (S.continuationAmbientReadback_apply i hz hx
+      (D.complexStructure.tangentEndomorphism (z, y) (e.symm v))).symm
   · simp only [continuationZerothResidualInFrame, dite_eq_left hx]
     rw [S.continuationAmbientHorizontal_apply i hz hx (1, 0),
       S.continuationAmbientHorizontal_apply i hz hx (0, 1)]
     change e _ = S.continuationAmbientReadback i (z, x)
       (di _ + continuationSpatialAmbientStructure i normalize D.complexStructure (z, i y)
         (di _ - continuationSpatialAmbientHamiltonian (form := form) i normalize D.hamiltonian (z, i y)))
-    rw [hX, ← map_sub, hJ, ← map_add, S.continuationAmbientReadback_apply i hz hx]
+    rw [hX, ← map_sub, hJ, ← map_add]
+    exact (S.continuationAmbientReadback_apply i hz hx _).symm
 
+include i in
 /-- Smoothness of the literal original principal and zeroth continuation
 coefficients. The ambient retraction is constructed from the inclusion;
 no extra regularity, comparison operator or new physical tube is assumed. -/
-include i in
 theorem contDiffOn_continuationCoefficients [I.Boundaryless]
     (hω : form.IsNondegenerate) :
     ContDiffOn ℝ ∞ (fun p : Point × E ↦ S.continuationPrincipalInFrame D p.1 p.2)
@@ -289,8 +296,8 @@ private theorem continuation_frame_zero_eq {z : Point} (hz : z ∈ openStrip) :
   have hF (q : E) (hq : q ∈ ball 0 S.radius) :
       F q = (S.tube_frame z q hq : E ≃L[ℝ] E) := by
     simp only [F, dite_eq_left hq]
-  have hValue : S.value 0 ⟨z, hclosed⟩ = (0 : E) := by
-    simp only [map_zero, zero_apply]
+  have hValue : S.value 0 ⟨z, hclosed⟩ = (0 : E) :=
+    DFunLike.congr_fun (_root_.map_zero S.value) ⟨z, hclosed⟩
   calc
     (S.frame 0 z : E ≃L[ℝ] E) = F (S.value 0 ⟨z, hclosed⟩) :=
       (S.frame_eq_tubeFrame S.zero_mem_region hclosed).trans
@@ -303,9 +310,9 @@ private theorem continuation_stripMap_zero_eq (z : Point) :
     stripMap (S.map 0) z = S.tube (z, 0) :=
   (S.map_zero (stripParameter z.1, chordParameter z.2)).trans (S.compactTube_pullback z 0)
 
+include i in
 /-- The original inverse frame, at the same original center, preserves
 continuity of intrinsic tangent fields on the complex interior strip. -/
-include i in
 theorem continuousOn_frame_zero_complex
     (v : (z : ℂ) → TangentSpace I (stripMap (S.map 0) (Complex.equivRealProdCLM z)))
     (hv : ContinuousOn (fun z ↦

@@ -41,7 +41,7 @@ local notation "ν" => (volume.restrict (Ω : Set ℂ) : Measure ℂ)
 local notation "ρ" => Complex.equivRealProdCLM
 
 variable {E H M V : Type}
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -83,6 +83,7 @@ def framedHamiltonianParameterLinear
         r • (fun x ↦ F.perturbation b (w, x)) :=
       funext fun x ↦ F.perturbation_smul r b (w, x)
     rw [hfun, form.hamiltonianVectorField_const_smul, map_smul, map_smul]
+    simp only [RingHom.id_apply]
 
 /-- The original family estimate makes each physical parameter evaluation a
 bounded linear map on the unchanged Hilbert parameter space. -/
@@ -171,5 +172,6 @@ theorem nativeParameter_readout
   filter_upwards [nativeComplex_readout (B a) (hB a),
     ae_restrict_mem openComplexStrip.isOpen.measurableSet] with z hActual hz
   rw [hActual, fderiv_framedResidual_apply F u frame hframe a₀ a z hz]
+  simp only [Complex.equivRealProdCLM_apply]
 
 end JainFirst.Pairwise.NativeSelectedContinuationUniversal

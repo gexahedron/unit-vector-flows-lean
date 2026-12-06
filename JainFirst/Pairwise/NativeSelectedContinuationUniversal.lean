@@ -95,7 +95,7 @@ theorem surjective_nativeContinuation_derivative
   let Scr (z : ℂ) := fderiv ℝ (S.continuationZerothResidualInFrame (F.data a₀) (ρ z)) 0
   let Z (p : Point × E) := S.continuationZerothResidualInFrame (F.data a₀) p.1 p.2
   let e (z : ℂ) : Point × E := (ρ z, 0)
-  have he : ContDiff ℝ ∞ e := ρ.contDiff.prodMk contDiff_const
+  have he : ContDiff ℝ ∞ e := (ρ).contDiff.prodMk contDiff_const
   have heD : MapsTo e (Ω : Set ℂ) S.continuationInteriorRegion :=
     fun _ hz ↦ ⟨hz, mem_ball_self S.radius_pos⟩
   obtain ⟨hPrincipal, hZeroth⟩ := S.contDiffOn_continuationCoefficients i (F.data a₀) hω
