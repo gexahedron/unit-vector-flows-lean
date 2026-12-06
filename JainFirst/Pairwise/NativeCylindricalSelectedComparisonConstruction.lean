@@ -196,7 +196,7 @@ theorem exists_family
       (fun _ p hp ↦ hUp p hp)
       (fun z p hp v ↦ hPlanarJ b z p v (by
         intro hsmall
-        exact hp ⟨by linarith [hsmall.1], by linarith [hsmall.2]⟩))
+        exact hp (interior_subset (tight_window_subset_interior_confinement W hsmall))))
       (fun z p hp ↦ by rw [hExtX b z p hp, map_zero])
   · -- `free_region_visit`
     intro b input output u

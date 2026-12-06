@@ -22,6 +22,7 @@ namespace JainFirst.Pairwise.NativeCylindricalSelectedComparison
 
 open JainFirst.Analysis JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise
   JainFirst.Pairwise.GraphTrace JainFirst.Pairwise.CylindricalGraphBraneAttachment
+  JainFirst.Pairwise.NativeCylindricalGraph
   JainFirst.Pairwise.NativeCylindricalOriginalEnds JainFirst.Pairwise.NativeCylindricalReindex
   JainFirst.Pairwise.NativeFloerConfinement JainFirst.Unconditional.ContinuationData
 

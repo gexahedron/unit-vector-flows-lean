@@ -7629,7 +7629,7 @@
       "id": "mixed-regularity--base-native-quotient-coverage",
       "title": "Cover the base-stage native quotients",
       "statement": "For every local packet (F, aL) and weight δ under the hypotheses of mixed-regularity--base-completed-sections (the original local packet holds at δ and a base model cap lies above δ), every axes a and every member P of the class of ordinary-stage-data: for every pair of product chords i, o of the base datum P(∅) and every point q of the native translation quotient of the nonstationary strips of P(∅) between i and o, there is a slice chart at the exponent 4 and the weight δ that is realized for P(∅) with the vertex brane and the empty-stage brane and whose quotient chart has q in its target: the zeros on the slice are represented by nonstationary native strips of P(∅) between i and o whose maps are the chart maps, the quotient chart is a homeomorphism from them onto an open subset of the native quotient, and at every zero the slice does not vanish on the weighted jet of the longitudinal derivative of the map and the derivative of the section restricted to the slice is onto and Fredholm with index one less than the index of the full derivative.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "mixed-regularity--base-completed-sections",
         "mixed-regularity--base-stage",
@@ -7637,9 +7637,14 @@
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Strips.lean",
-        "JainFirst/Unconditional/StageGluing/BaseCorrection/InterfacesBase.lean"
+        "JainFirst/Unconditional/StageGluing/BaseCorrection/InterfacesBase.lean",
+        "JainFirst/Unconditional/StageGluing/BaseCorrection/Onto/Base.lean",
+        "JainFirst/Pairwise/NativeBaseStageNearbyShiftOrbits.lean",
+        "JainFirst/Pairwise/NativeBaseStageRealizedQuotient.lean",
+        "JainFirst/Pairwise/NativeBaseStagePacketAmbientEndJets.lean",
+        "JainFirst/Pairwise/NativeBaseStageOriginalPacketQuotient.lean"
       ],
-      "evidence": "Not formalized. Before 6 Dec 2026 this obligation was part of mixed-regularity--native-quotient-coverage without being named; that action is now proved for the stages s ≠ ∅ only, and its proof does not apply at the base stage: it uses selectedSection and the zero recovery, energy, represented quotient and smooth translation of the stages s ≠ ∅. Available for the base stage: the completed physical sections of every base strip are onto (mixed-regularity--base-completed-sections) and the base datum is regular (mixed-regularity--base-stage). Lean on main that this lane did not review and this record does not count as a proof: JainFirst/Pairwise/NativeBaseStageQuotientFredholm.lean (another lane, 6 Dec) constructs a Fredholm completed physical section with certified frame for every base strip at a weight below the base model cap and derives an observed quotient chart around every base quotient point from the onto-ness of that section and the end jets of the base chords; its chart is the finite-dimensional observed chart of JainFirst/Pairwise/NativeSelectedStageTransitionData.lean, not the realized slice chart of this statement.",
+      "evidence": "The original local packet already yields ambient end jets at an adequate rate for each base chord pair. The certified completed physical section is onto and Fredholm at the unchanged original weight. The actual realized slice includes a native quotient homeomorphism, raw longitudinal jets throughout the nearby zero set, nonvanishing of the fixed slice on those jets, and the Fredholm index drop. The quotient theorem applies to each member and all base chord pairs and quotient points; there is no gluing-pair or extra rate-cap hypothesis. See evidence/native-base-stage-realized-quotient-coverage.json for strict source checks.",
       "legacyId": "mixed-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
