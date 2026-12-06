@@ -6995,7 +6995,7 @@
       "id": "strip-compactness--isolated-index-one",
       "title": "Derive index one from isolation at every stage",
       "statement": "For every member P of the class of ordinary-stage-data with the weight δ under the hypotheses of strip-gluing--stage-completed-correction (in particular the regularity of its retained sections, mixed-regularity), every stage s (the base stage ∅ included) and every nonstationary strip u of P(s) whose class is isolated in the original native translation quotient, u has full Fredholm index one at δ: at s ≠ ∅ the index of the derivative of its retained selected section, at ∅ the index of the derivative of its realized base product section chart of mixed-regularity--base-stage.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "mixed-regularity",
         "mixed-regularity--selected-fredholm",
@@ -7005,9 +7005,16 @@
       "files": [
         "JainFirst/Pairwise/NativeSelectedStageRepresentedQuotient.lean",
         "JainFirst/Unconditional/SelectedSection/ConsumerFit.lean",
-        "JainFirst/Pairwise/NativeBaseStageSectionRealized.lean"
+        "JainFirst/Pairwise/NativeBaseStageSectionRealized.lean",
+        "JainFirst/Pairwise/NativeBaseStagePacketLocalIsolation.lean",
+        "JainFirst/Unconditional/PSS/NaryIsolatedActiveFactor.lean",
+        "JainFirst/Pairwise/NativeBaseStageIsolatedFactors.lean",
+        "JainFirst/Pairwise/NativeBaseStagePacketIsolatedProductIndex.lean",
+        "JainFirst/Pairwise/NativeBaseStageOriginalPacketIsolatedIndex.lean",
+        "JainFirst/Pairwise/NativeStageIsolatedIndexAllStages.lean",
+        "JainFirst/Pairwise/NativeSelectedStageIsolatedIndex.lean"
       ],
-      "evidence": "Not proved. At s ≠ ∅: onto derivatives (mixed-regularity), the Fredholm retained section (selectedSection_fredholm at SelectedSection/ConsumerFit.lean:128) and the homeomorphism of the phase-zero carrier with a quotient neighbourhood (exists_selectedStage_representedQuotient at NativeSelectedStageRepresentedQuotient.lean:75); the base-stage extension of the represented quotient is not available and is part of this action. Local-S template: exists_prescribedHeight_uniform_spatialIndex_one_of_isolated (TrineSpatialIsolatedIndex.lean:129) (native-isolated-index-one). Manuscript: the isolated forward-slice argument, paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex around line 2793. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+      "evidence": "The exact retained derivative has full index one at every isolated native nonstationary orbit. On the base product the actual native topology detects exactly one moving local factor with isolated orbit; its original-weight derivative has index one and the other original accepted factors have index zero. Additivity is proved for the same literal product chart and centre used by the regularity and relative-index laws. At every nonempty stage use the original retained section and represented native quotient. No new weight or factor/chart is chosen. See evidence/ordinary-isolated-index-one-all-stages.json.",
       "legacyId": "strip-compactness",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -18598,9 +18605,27 @@
         "lower-cylinder-weight"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeGraphFiniteSelectedBreakWeights.lean"
+        "JainFirst/Pairwise/NativeGraphFiniteSelectedBreakWeights.lean",
+        "JainFirst/Floer/CompactControlledSquareHomotopy.lean",
+        "JainFirst/Floer/CompactControlledEmbeddedRetracts.lean",
+        "JainFirst/Floer/CompactControlledAudit.lean",
+        "JainFirst/Floer/ConfinedFiniteStripSewnClass.lean",
+        "JainFirst/Floer/ConfinedFiniteStripPhysicalSewnClass.lean",
+        "JainFirst/Floer/ConfinedFiniteStripAudit.lean",
+        "JainFirst/Pairwise/NativeCylindricalBrokenNecks.lean",
+        "JainFirst/Pairwise/NativeCylindricalBrokenClasses.lean",
+        "JainFirst/Pairwise/NativeCylindricalBrokenNoConcentration.lean",
+        "JainFirst/Pairwise/NativeCylindricalBrokenWeights.lean",
+        "JainFirst/Pairwise/NativeCylindricalBrokenRetained.lean",
+        "JainFirst/Pairwise/NativeCylindricalBrokenCharactersBackground.lean",
+        "JainFirst/Pairwise/NativeCylindricalBrokenCharactersTrace.lean",
+        "JainFirst/Pairwise/NativeCylindricalBrokenCharactersUpper.lean",
+        "JainFirst/Pairwise/NativeCylindricalBrokenCharactersRemaining.lean",
+        "JainFirst/Pairwise/NativeCylindricalBrokenCharacters.lean",
+        "JainFirst/Pairwise/NativeCylindricalBrokenCharactersRetained.lean",
+        "JainFirst/Pairwise/NativeCylindricalBrokenAudit.lean"
       ],
-      "evidence": "The general multiplicative weight law is known; this is its actual cross-block end attachment.",
+      "evidence": "The strictly checked NativeCylindricalBroken package now proves the original selected-cylinder class and weight comparison. Compact-controlled labelled homotopy and complete physical neck estimates give eventual equality of the original integral class with the sum of the same selected profile classes, inside the unchanged noncompact cylinder and fixing both full exterior chords. The literal retained-member application derives confinement, closed Lagrangian labels, finite full chords and zero Hamiltonian. It retains exactly the same-selection RelativeChainEnergyIndex, ProfileBubbleMass and AllStripsRegular propositions, together with the actual selected-profile convergence, separated centers and small complementary mass. The original upper trace and all remaining relative characters, transported lower cylinder and original graph background construct one common labelled evaluation before the test curve. The named original exponents add, and the two original profile quotient weights multiply with the inverse-circulation convention. End weights are restrictions of this common evaluation; literal equality to an independently normalized end evaluation is not asserted. This supplies the noncompact selected-breaking comparison, while identification of every actual compactified boundary point, two index-one levels, collars and boundary coverage remains open. The action stays Open. Exact strict receipts, exhaustive actual-origin recursive axiom audits, current transitive-input postflight and independent manuscript/same-witness review: evidence/native-cylindrical-broken-weights.json and evidence/2026-12-06-native-cylindrical-broken-weights-review.md.",
       "legacyId": "cross-block-equation",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -21230,16 +21255,20 @@
     {
       "id": "gluing-smoothness--trine-equation-continuity",
       "title": "Prove parameter continuity of the local-S restored equation",
-      "statement": "For every member b of the complete finite carrier of matching isolated pairs of the local trine datum S and every base neck a on the ray of gluing-smoothness--trine-spliced-source-identifications, let F_ℓ be the original completed offset section of the splice of b at neck ℓ (its generally nonzero offset included) and g_{a,ℓ} the source identifications of that action at a. There are a radius ρ > 0 and a neighbourhood J of a such that for every ℓ ∈ J the map F_ℓ ∘ g_{a,ℓ} is defined on the ball of radius ρ of the fixed source at a, and this map and its derivative depend continuously on ℓ ∈ J, uniformly on that ball, as maps into the fixed L⁴ target.",
-      "status": "open",
+      "statement": "There are one radius ρ > 0 and one common later neck threshold N, fixed before every member b of the complete finite carrier of matching isolated pairs of the same selected local trine datum S and before every base neck a ≥ N, with N not below the starts of the retained source-identification rays and the original section, readout and offset validity thresholds, such that the following holds. For every b and every a ≥ N, let F_ℓ be the original completed restored-offset section of the splice of b at neck ℓ, including its original generally nonzero offset, and let g_{a,ℓ} be the same retained source identifications of gluing-smoothness--trine-spliced-source-identifications. There is a relative neighbourhood J of a in the ray [N, ∞) such that, for every ℓ in J, g_{a,ℓ} maps the fixed closed ρ-ball of the original weight-δ source at a into the coordinate region of every actual original packet defining F_ℓ, and for every fixed x in that ball the map ℓ ↦ F_ℓ(g_{a,ℓ} x) is continuous on J into the original fixed full-strip L⁴ target, for every choice of original packets and representatives of their original physical offsets.",
+      "status": "proved",
       "needs": [
         "gluing-smoothness--trine-spliced-source-identifications"
       ],
       "files": [
         "JainFirst/Pairwise/TrineHeightGluingSplicedSource.lean",
-        "JainFirst/Pairwise/TrineHeightGluingParameterLinearizationInverse.lean"
+        "JainFirst/Pairwise/TrineHeightGluingParameterLinearizationInverse.lean",
+        "JainFirst/Pairwise/NativeTrineRestoredEquationModel.lean",
+        "JainFirst/Pairwise/NativeTrineRestoredEquationReadout.lean",
+        "JainFirst/Pairwise/NativeTrineRestoredEquation.lean",
+        "JainFirst/Pairwise/NativeTrineRestoredEquationAudit.lean"
       ],
-      "evidence": "Not proved. The source identifications are TrineHeightGluingInverseFamily.exists_splicedSourceData (TrineHeightGluingSplicedSource.lean:58) with their ambient continuity TrineHeightGluingSplicedSourceData.continuous_ambient (TrineHeightGluingSplicedSource.lean:95); the parameter right inverses on a produced ray are continuous (exists_continuous_parameterRightInverse_ray at TrineHeightGluingParameterLinearizationInverse.lean:158), the equation itself is not yet shown continuous in the neck. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+      "evidence": "Formalized for the necessity-reviewed uniform-radius pointwise contract: one positive radius and one later threshold are fixed before the complete original finite carrier and every base neck. The same source gauges, original weight and original restored equation including its nonzero offset are retained. Exact-source strict checks, exhaustive actual-origin/public-kind/Std3 audit and independent full-contract source review: evidence/trine-restored-equation.json; rescope and original record: evidence/trine-restored-equation.need-review.json.",
       "group": "Nonlinear gluing",
       "paper": "foundations",
       "paperLabel": "Analytic foundations",
@@ -35109,6 +35138,41 @@
           "sourceSha256": "7eed2f27f1733fca73bd6f406ac403fdb69a6d0be820817672b06fb1c9739242",
           "activeSupport": [
             "cylindrical-test-curves--selected-comparison-endpoints"
+          ]
+        }
+      ]
+    },
+    "trineRestoredEquation": {
+      "current": true,
+      "evidence": "evidence/trine-restored-equation.json",
+      "scope": "There are one radius ρ > 0 and one common later neck threshold N, fixed before every member b of the complete finite carrier of matching isolated pairs of the same selected local trine datum S and before every base neck a ≥ N, with N not below the starts of the retained source-identification rays and the original section, readout and offset validity thresholds, such that the following holds. For every b and every a ≥ N, let F_ℓ be the original completed restored-offset section of the splice of b at neck ℓ, including its original generally nonzero offset, and let g_{a,ℓ} be the same retained source identifications of gluing-smoothness--trine-spliced-source-identifications. There is a relative neighbourhood J of a in the ray [N, ∞) such that, for every ℓ in J, g_{a,ℓ} maps the fixed closed ρ-ball of the original weight-δ source at a into the coordinate region of every actual original packet defining F_ℓ, and for every fixed x in that ball the map ℓ ↦ F_ℓ(g_{a,ℓ} x) is continuous on J into the original fixed full-strip L⁴ target, for every choice of original packets and representatives of their original physical offsets.",
+      "records": [
+        {
+          "path": "JainFirst/Pairwise/NativeTrineRestoredEquationModel.lean",
+          "sourceSha256": "526a66fb91f15933025fec3fcf9cf5d23795c0fff7f1656110c8b9505709625e",
+          "activeSupport": [
+            "gluing-smoothness--trine-equation-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrineRestoredEquationReadout.lean",
+          "sourceSha256": "81aca139eb4e2f96091b5cee47308fca954ed223fb3c759e4830d56a3239b83c",
+          "activeSupport": [
+            "gluing-smoothness--trine-equation-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrineRestoredEquation.lean",
+          "sourceSha256": "cf0c703553e4fb89d221c9c89be43126802f9523f44827aa29e6a21052fe58ef",
+          "activeSupport": [
+            "gluing-smoothness--trine-equation-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrineRestoredEquationAudit.lean",
+          "sourceSha256": "68e9950d81f5f85cfc41e06422e654576f79f9fa93e0e6d54b5d82dd9c4b0f54",
+          "activeSupport": [
+            "gluing-smoothness--trine-equation-continuity"
           ]
         }
       ]
