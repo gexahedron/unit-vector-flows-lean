@@ -113,11 +113,27 @@ theorem surjective_nativeContinuation_derivative
       ContinuousOn (fun z ↦ S.frame 0 (ρ z) (v z)) Ω := by
     intro v hv
     apply S.continuousOn_frame_zero_complex i v
-    simpa only [hMap] using hv
+    have hCenter :
+        (fun z : ℂ ↦ (⟨stripMap (S.map 0) (ρ z), (v z : E)⟩ : TangentBundle I M)) =
+          (fun z : ℂ ↦ (⟨stripMap u.map (ρ z), (v z : E)⟩ : TangentBundle I M)) := by
+      funext z
+      exact congrArg (fun m : M ↦ (⟨m, (v z : E)⟩ : TangentBundle I M))
+        (congrArg (fun m : C(Square, M) ↦ stripMap m (ρ z)) hMap)
+    exact (congrArg (fun f : ℂ → TangentBundle I M ↦ ContinuousOn f Ω) hCenter).mpr hv
   have hParam (a : Λ) : Bc a =ᵐ[ν] fun z ↦ Real.exp (δ * |z.re|) •
       S.frame 0 (ρ z) (continuationHamiltonianDirection D₀ u.map (F.perturbation a) (ρ z)) := by
     exact nativeParameter_readout F u.map (S.frame 0) hframe δ a₀ B
-      (fun a ↦ by simpa only [hMap] using hB a) a
+      (fun b ↦ by
+        filter_upwards [hB b] with w hw
+        have hResidual :
+            (fun a : Λ ↦ (S.frame 0 w : E ≃L[ℝ] E)
+              (continuationNativeResidual (F.data a) (S.map 0) w : E)) =
+              (fun a : Λ ↦ (S.frame 0 w : E ≃L[ℝ] E)
+                (continuationNativeResidual (F.data a) u.map w : E)) :=
+          congrArg (fun m : C(Square, M) ↦ fun a : Λ ↦
+            (S.frame 0 w : E ≃L[ℝ] E) (continuationNativeResidual (F.data a) m w : E)) hMap
+        exact hw.trans (congrArg
+          (fun r : Λ → E ↦ Real.exp (δ * |w.1|) • fderiv ℝ r a₀ b) hResidual)) a
   have hLc : Lc.IsFredholm := c.isFredholm.comp hFred
   have hConnected : IsPreconnected (Ω : Set ℂ) :=
     ((convex_Ioo (0 : ℝ) 1).linear_preimage Complex.imCLM.toLinearMap).isPreconnected
