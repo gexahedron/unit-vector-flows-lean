@@ -51,7 +51,7 @@ run_cmd do
       (`JainFirst.Unconditional.TrineCoherentCorrections.TrineCoherentCorrectionFamily.exists_nonstationaryNeck, "theorem"),
       (`JainFirst.Unconditional.TrineCoherentCorrections.TrineCoherentCorrectionFamily.physicalJets, "theorem"),
       (`JainFirst.Unconditional.TrineCoherentCorrections.TrineCoherentCorrectionFamily.exists_uniformJetNeck, "theorem"),
-      (`JainFirst.Unconditional.TrineCoherentCorrections.TrineCoherentCorrectionFamily.exists_nonstationaryNeck_of_originalLocalPacket, "theorem"),
+      (`JainFirst.Unconditional.TrineCoherentCorrections.TrineCoherentCorrectionFamily.exists_nativeStrip_nonstationaryNeck_of_originalLocalPacket, "theorem"),
       (`JainFirst.Unconditional.TrineCoherentCorrections.TrineCoherentCorrectionFamily.exists_uniformJetNeck_of_originalLocalPacket, "theorem")])]
 
   unless expected.size == 2 do

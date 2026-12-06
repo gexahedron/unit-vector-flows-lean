@@ -132,7 +132,7 @@ open JainFirst.Pairwise.NativeBaseStage
 /-- At the original selected datum, the supplied coherent family has one
 nonstationary ray over its complete carrier. Carrier finiteness is derived
 from the original packet, without an additional finiteness hypothesis. -/
-theorem exists_nonstationaryNeck_of_originalLocalPacket
+theorem exists_nativeStrip_nonstationaryNeck_of_originalLocalPacket
     (ε : ℝ) (hε : 0 < ε) (hπ : ε < Real.pi) {rate δ : ℝ}
     (hrate : 0 < rate) (hδ' : 0 < δ)
     (F : TrineKleinHilbertHeightFamily ε) (a : HilbertParameters)
