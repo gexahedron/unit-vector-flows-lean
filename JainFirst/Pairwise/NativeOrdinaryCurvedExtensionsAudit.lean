@@ -1,19 +1,22 @@
 module
 
 public import JainFirst.Pairwise.NativeOrdinaryBrokenBoundaryAllStageWeights
+public import JainFirst.Pairwise.NativeOrdinaryBrokenBoundaryLocalWeights
 public import JainFirst.Pairwise.NativeOrdinaryCurvedLocalBoundary
 public import JainFirst.Pairwise.NativeOrdinaryCurvedLocalEndpoint
 import all JainFirst.Pairwise.NativeOrdinaryBrokenBoundaryAllStageWeights
+import all JainFirst.Pairwise.NativeOrdinaryBrokenBoundaryLocalWeights
 import all JainFirst.Pairwise.NativeOrdinaryCurvedLocalBoundary
 import all JainFirst.Pairwise.NativeOrdinaryCurvedLocalEndpoint
 import Lean
 
 /-! Exhaustive actual-origin, exported-head, declaration-kind and recursive
 standard-axiom audit of every supplied all-stage correction's quotient
-coefficients, the four original local diagonal boundary compactification
+coefficients, every original local regional state's coefficients,
+the four original local diagonal boundary compactification
 families, and their application
 to the same ordinary-family graph endpoint. All private and generated
-declarations from these three implementation origins are inventoried. -/
+declarations from these four implementation origins are inventoried. -/
 
 open Lean Elab Command
 
@@ -36,6 +39,51 @@ run_cmd do
       (`JainFirst.Unconditional.StageGluing.Recovery.AllStageCorrectionFamily.exists_quotientStageWeightNeck,
         "theorem"),
       (`JainFirst.Unconditional.StageGluing.Recovery.allStageCorrectionFamily_exists_quotientStageWeightNeck,
+        "theorem")]),
+    (`JainFirst.Pairwise.NativeOrdinaryBrokenBoundaryLocalWeights, #[
+      (`JainFirst.Pairwise.NativeOrdinaryLocalWeights.TubeData,
+        "definition"),
+      (`JainFirst.Pairwise.NativeOrdinaryLocalWeights.State,
+        "definition"),
+      (`JainFirst.Pairwise.NativeOrdinaryLocalWeights.regionalMap,
+        "definition"),
+      (`JainFirst.Pairwise.NativeOrdinaryLocalWeights.regionalClass,
+        "definition"),
+      (`JainFirst.Pairwise.NativeOrdinaryLocalWeights.nativeRegionalClass,
+        "definition"),
+      (`JainFirst.Pairwise.NativeOrdinaryLocalWeights.regionalMap_at_output,
+        "theorem"),
+      (`JainFirst.Pairwise.NativeOrdinaryLocalWeights.regionalMap_at_input,
+        "theorem"),
+      (`JainFirst.Pairwise.NativeOrdinaryLocalWeights.regionalMap_trace,
+        "theorem"),
+      (`JainFirst.Pairwise.NativeOrdinaryLocalWeights.regionalMap_boundary,
+        "theorem"),
+      (`JainFirst.Pairwise.NativeOrdinaryLocalWeights.nativeRegionalClass_eq_map,
+        "theorem"),
+      (`JainFirst.Pairwise.NativeOrdinaryLocalWeights.exists_relative_zero_homotopy,
+        "theorem"),
+      (`JainFirst.Pairwise.NativeOrdinaryLocalWeights.regionalClass_eq_zero,
+        "theorem"),
+      (`JainFirst.Pairwise.NativeOrdinaryLocalWeights.recoveryClass_eq_regionalClass,
+        "theorem"),
+      (`JainFirst.Pairwise.NativeOrdinaryLocalWeights.recoveryWeight_eq_regionalWeight,
+        "theorem"),
+      (`JainFirst.Pairwise.NativeOrdinaryLocalWeights.eventually_regionalClass_eq_add,
+        "theorem"),
+      (`JainFirst.Pairwise.NativeOrdinaryLocalWeights.eventually_regionalCoefficients,
+        "theorem"),
+      (`JainFirst.Pairwise.NativeOrdinaryLocalWeights.eventually_recoveryCoefficients,
+        "theorem"),
+      (`JainFirst.Pairwise.NativeOrdinaryLocalWeights.exists_commonNeck_regionalCoefficients,
+        "theorem"),
+      (`JainFirst.Pairwise.NativeOrdinaryLocalWeights.exists_commonNeck_recoveryCoefficients,
+        "theorem"),
+      (`JainFirst.Pairwise.NativeOrdinaryLocalWeights.originalPacket_brokenConfigurations_finite,
+        "theorem"),
+      (`JainFirst.Pairwise.NativeOrdinaryLocalWeights.originalPacket_exists_commonNeck_regionalCoefficients,
+        "theorem"),
+      (`JainFirst.Pairwise.NativeOrdinaryLocalWeights.originalPacket_exists_commonNeck_recoveryCoefficients,
         "theorem")]),
     (`JainFirst.Pairwise.NativeOrdinaryCurvedLocalBoundary, #[
       (`JainFirst.Pairwise.NativeOrdinaryCurvedLocal.chord,
@@ -131,8 +179,8 @@ run_cmd do
         "theorem"),
       (`JainFirst.Pairwise.NativeOrdinaryCurvedLocal.unitFlow_of_generic_local_compactifications,
         "theorem")])]
-  unless owners.size == 3 do
-    throwError "Ordinary curved-extensions audit requires exactly three implementation origins"
+  unless owners.size == 4 do
+    throwError "Ordinary curved-extensions audit requires exactly four implementation origins"
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let kind : ConstantInfo → String
     | .axiomInfo _ => "axiom"
@@ -203,8 +251,8 @@ run_cmd do
       ("private", toJson countPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"ORDINARY_CURVED_EXTENSIONS_ORIGIN {summary.compress}"
-  unless seenRequired.size == 53 do
-    throwError "Ordinary curved-extensions audit must check fifty-three explicit public heads"
+  unless seenRequired.size == 75 do
+    throwError "Ordinary curved-extensions audit must check seventy-five explicit public heads"
   let summary := Json.mkObj [
     ("origins", toJson owners.size),
     ("declarations", toJson total),

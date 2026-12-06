@@ -5,7 +5,7 @@ This utility never imports the central builder, resolves missing cache entries,
 compiles Lean, or changes the build queue.  The default and --validate-only modes
 are read-only.  --write requires every guard below, stages a content-addressed
 bundle outside git, rechecks all observed files, and publishes the manifest last.
-Only the 23 named targets receive fresh strict-compilation credit; inherited
+Only the 24 named targets receive fresh strict-compilation credit; inherited
 closure information is an explicitly unverified planning inventory.
 """
 
@@ -25,11 +25,11 @@ import sys
 import tempfile
 
 
-SCHEMA = "gexahedron.ordinary-boundary-coefficients.evidence/v2"
+SCHEMA = "gexahedron.ordinary-boundary-coefficients.evidence/v3"
 PREFIX = "JainFirst.Pairwise."
-SPECIFICATION_FINALIZED = True  # Source/audit contract frozen; compilation is still a separate gate.
-EXTENSION_REQUIRED_PUBLIC_COUNT = 53
-TARGET_COUNT, ORIGIN_COUNT, AUDIT_COUNT = 23, 18, 4
+SPECIFICATION_FINALIZED = True  # Exact source/audit contract frozen; strict evidence remains a separate mandatory gate.
+EXTENSION_REQUIRED_PUBLIC_COUNT = 75
+TARGET_COUNT, ORIGIN_COUNT, AUDIT_COUNT = 24, 19, 4
 REQUIRED_PUBLIC_COUNT = 117 + EXTENSION_REQUIRED_PUBLIC_COUNT
 TARGET_SUFFIXES = (
     "NativeOrdinaryBrokenBoundaryAudit",
@@ -52,6 +52,7 @@ TARGET_SUFFIXES = (
     "NativeOrdinaryDiscBoundaryMonomials",
     "NativeOrdinaryDiscBoundaryTrine",
     "NativeOrdinaryBrokenBoundaryAllStageWeights",
+    "NativeOrdinaryBrokenBoundaryLocalWeights",
     "NativeOrdinaryCurvedLocalBoundary",
     "NativeOrdinaryCurvedLocalEndpoint",
     "NativeOrdinaryCurvedExtensionsAudit",
@@ -101,6 +102,7 @@ AUDITS = {
         "summary": True,
         "owners": tuple(PREFIX + name for name in (
             "NativeOrdinaryBrokenBoundaryAllStageWeights",
+            "NativeOrdinaryBrokenBoundaryLocalWeights",
             "NativeOrdinaryCurvedLocalBoundary",
             "NativeOrdinaryCurvedLocalEndpoint",
         )),
@@ -353,9 +355,9 @@ class Collector:
     def environment(self):
         target_list = self.files.text(self.build / "new-targets.txt").splitlines()
         targets = [name.strip() for name in target_list if name.strip()]
-        require(len(targets) == 23 and len(set(targets)) == 23 and
+        require(len(targets) == 24 and len(set(targets)) == 24 and
                 set(targets) == set(EXPECTED_TARGETS),
-                "new-targets.txt must contain exactly the 23 reviewed target modules")
+                "new-targets.txt must contain exactly the 24 reviewed target modules")
         self.release = self.files.text(self.repo / "lean-toolchain").strip().split(":")[-1]
         self.compiler_sha256 = self.files.sha(self.lean)
         dependencies = []
@@ -556,7 +558,7 @@ class Collector:
             path = self.build / "closure.json"
         nodes = self.files.json(path)
         require(isinstance(nodes, dict) and set(EXPECTED_TARGETS) <= set(nodes),
-                "Planning closure does not include all 23 targets")
+                "Planning closure does not include all 24 targets")
         visited, pending = set(), list(EXPECTED_TARGETS)
         while pending:
             module = pending.pop()
@@ -573,7 +575,7 @@ class Collector:
             "inventory_total_modules": len(nodes), "target_reachable_modules": len(visited),
             "target_reachable_module_names_sha256": digest(canonical(sorted(visited))),
             "target_reachable_by_source_root": dict(sorted(groups.items())),
-            "fresh_strict_targets": 23, "remaining_inherited_modules": len(visited) - 23,
+            "fresh_strict_targets": 24, "remaining_inherited_modules": len(visited) - 24,
             "entire_closure_freshly_compiled": False,
             "entire_closure_current_sources_or_artifacts_verified_by_this_collector": False,
             "scope": "Counts and hashes describe the existing planning import-graph snapshot. "
@@ -582,7 +584,7 @@ class Collector:
         }
 
     def validate(self):
-        require(SPECIFICATION_FINALIZED, "V2 specification is not frozen; no source validation is permitted")
+        require(SPECIFICATION_FINALIZED, "V3 specification is not frozen; no source validation is permitted")
         self.environment_result = self.environment()
         for module in EXPECTED_TARGETS:
             try:
@@ -601,17 +603,17 @@ class Collector:
                        for origin in audit["origins"]]
             rows = [row for audit in self.audit_results.values() for row in audit["declaration_inventory"]]
             heads = [row["name"] for row in rows if row["required_public"]]
-            require(len(origins) == len(set(origins)) == 18,
-                    "Combined audits must cover exactly 18 distinct implementation origins")
+            require(len(origins) == len(set(origins)) == 19,
+                    "Combined audits must cover exactly 19 distinct implementation origins")
             require(len(heads) == len(set(heads)) == REQUIRED_PUBLIC_COUNT,
                     f"Combined audits must cover exactly {REQUIRED_PUBLIC_COUNT} distinct required exported heads")
             require(len(rows) == len({row["name"] for row in rows}),
                     "Actual-origin declarations overlap across the four audits")
             require(set(origins) == set(EXPECTED_TARGETS) - set(AUDITS) -
                     {PREFIX + "NativeOrdinaryCurvedPackage"},
-                    "Implementation origins do not exactly cover the 18 implementation targets")
+                    "Implementation origins do not exactly cover the 19 implementation targets")
         if not self.errors:
-            require(len(self.targets) == 23 and len(self.audit_results) == AUDIT_COUNT,
+            require(len(self.targets) == 24 and len(self.audit_results) == AUDIT_COUNT,
                     "Incomplete target or audit collection")
             self.closure = self.planning_closure()
             self.repository_head = self.git(self.repo, "rev-parse", "HEAD")[0]
@@ -627,7 +629,7 @@ class Collector:
                     f"Dependency identity changed during validation: {entry['name']}")
 
     def status(self, status):
-        return {"status": status, "expected_fresh_targets": 23,
+        return {"status": status, "expected_fresh_targets": 24,
                 "validated_fresh_targets": len(self.targets),
                 "validated_audits": len(self.audit_results),
                 "pending_targets": [module for module in EXPECTED_TARGETS if module not in self.targets],
@@ -690,6 +692,25 @@ class Collector:
                     "((counts stage).differentialOver f)",
                  "meaning": "Adjacent-stage comparison for the actual same-family differentials."},
             ],
+            "local_coefficient_scope": "For the same local datum D, matching original isolated "
+                "quotient points, retained component data, splice S, inverse family I and "
+                "unchanged weight delta >= 0, every regional state of every actual nonlinear "
+                "tube with I's original geometric projections has the literal zero-state "
+                "preglue class. A radial homotopy fixes both full chord paths and preserves "
+                "both complete compact brane edges. The original preglue comparison gives "
+                "the component class sum and original native quotient-weight product. The "
+                "proof reads no inverse norm bound or norm-by-offset estimate and imposes "
+                "no bound relation between the supplied state and I.inverse_bound. The same "
+                "OriginalLocalPacket proves finiteness of the entire physical broken-pair "
+                "carrier and supplies positivity of the same delta from its actual "
+                "PairRegularityAcceptance, so the final same-packet wrappers add no weight "
+                "premise. One common neck lies above the supplied start and precedes every "
+                "tube, regional state, coefficient field and unit assignment. An exact "
+                "native recovery is supplied only by a Strip of the same D/full endpoints "
+                "and equality with this literal physical map. Its class or coefficient "
+                "identity is not assumed. The original before-datum cap remains with its "
+                "selection, and is neither replaced nor strengthened. Coherent corrections, "
+                "native recovery, nonstationarity, collars and boundary coverage are not constructed.",
             "baseline_endpoint_preserved": "The original 19-source endpoint still accepts "
                 "hbase, hcompact and hcompare. The refined endpoint derives exactly that same "
                 "canonical hbase from hlocal and the stated coefficient symmetries; it does "
@@ -711,6 +732,12 @@ class Collector:
                 "component sums, and its unit/field coefficient equal to the component product, "
                 "including the empty stage. No proper-family condition or zero selection is used; "
                 "the named all-stage correction family is a specialization.",
+                "For each original local splice and every regional state in its actual "
+                "nonlinear tube, the full-end and labelled-edge relative homotopy gives "
+                "the original class sum and native coefficient product after one common "
+                "whole-carrier neck. An exact same-map recovery inherits that identity. "
+                "No old correction, inverse-bound comparison, equation or class-equality "
+                "premise is used for this homotopy readout.",
                 "The packet's N=0 finite-chain identity compares every supplied certified actual "
                 "index realization of one local physical orbit at the same δ. No favourable "
                 "integer, different weight, arbitrary transport realization or extra cap is assumed.",
@@ -735,7 +762,7 @@ class Collector:
         }
 
     def publish(self):
-        require(not self.errors and len(self.targets) == 23 and len(self.audit_results) == AUDIT_COUNT,
+        require(not self.errors and len(self.targets) == 24 and len(self.audit_results) == AUDIT_COUNT,
                 "Refusing to publish incomplete evidence")
         payload = {}
         target_entries = []
@@ -766,9 +793,9 @@ class Collector:
             "payload": inventory, "environment": self.environment_result,
             "planning_closure": self.closure,
         }))
-        evidence_root = self.repo / "blueprint/evidence/ordinary-boundary-coefficients-v2"
+        evidence_root = self.repo / "blueprint/evidence/ordinary-boundary-coefficients-v3"
         destination = evidence_root / fingerprint
-        manifest_path = self.repo / "blueprint/evidence/ordinary-boundary-coefficients-v2.json"
+        manifest_path = self.repo / "blueprint/evidence/ordinary-boundary-coefficients-v3.json"
         require(not evidence_root.is_symlink() and not manifest_path.is_symlink(),
                 "Refusing to publish through an evidence symlink")
         if manifest_path.exists():
@@ -784,9 +811,9 @@ class Collector:
                 "an assertion that the working tree equals the recorded HEAD.",
             "snapshot_directory": destination.relative_to(self.repo).as_posix(),
             "snapshot_fingerprint": fingerprint,
-            "fresh_strict_target_count": 23, "audit_module_count": AUDIT_COUNT,
-            "implementation_origin_count": 18, "required_public_head_count": REQUIRED_PUBLIC_COUNT,
-            "targetCount": 23, "originCount": 18, "requiredPublicCount": REQUIRED_PUBLIC_COUNT,
+            "fresh_strict_target_count": 24, "audit_module_count": AUDIT_COUNT,
+            "implementation_origin_count": 19, "required_public_head_count": REQUIRED_PUBLIC_COUNT,
+            "targetCount": 24, "originCount": 19, "requiredPublicCount": REQUIRED_PUBLIC_COUNT,
             "declarationCount": sum(entry["declarations"] for entry in audit_entries),
             "privateCount": sum(entry["private"] for entry in audit_entries),
             "required_public_heads_by_audit": {AUDITS[module]["marker"]: AUDITS[module]["required"]
@@ -797,15 +824,15 @@ class Collector:
             "observed_recursive_axioms": sorted({axiom for entry in audit_entries
                                                  for axiom in entry["distinct_axioms"]}),
             "guard": {
-                "all_23_fresh_strict_receipts_accepted": True,
-                "all_23_exit_codes_zero": True, "warning_as_error_for_all_23": True,
+                "all_24_fresh_strict_receipts_accepted": True,
+                "all_24_exit_codes_zero": True, "warning_as_error_for_all_24": True,
                 "all_before_after_snapshots_equal": True,
                 "all_current_source_configuration_and_source_resolved_direct_import_hashes_match": True,
                 "all_six_source_resolved_direct_import_artifacts_required": True,
                 "all_six_own_output_artifacts_match": True,
                 "all_current_log_hashes_match": True,
                 "all_four_audit_logs_parsed_and_cross_checked": True,
-                "all_18_origins_and_all_required_heads_distinct": True,
+                "all_19_origins_and_all_required_heads_distinct": True,
                 "all_observed_files_rehashed_before_publication": True,
             },
             "environment": self.environment_result, "planning_closure": self.closure,
@@ -855,7 +882,7 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--validate-only", action="store_true", help="Read-only validation (the default)")
     modes.add_argument("--write", action="store_true", help="Publish only after every guard passes")
-    parser.add_argument("--base", type=Path, default=(Path(__file__).absolute().parents[2] if Path(__file__).parent.name == "v2" else Path(__file__).absolute().parents[1]))
+    parser.add_argument("--base", type=Path, default=(Path(__file__).absolute().parents[2] if Path(__file__).parent.name == "v3" else Path(__file__).absolute().parents[1]))
     parser.add_argument("--shared-repo", type=Path,
                         default=Path("/workspace/scratch/5fb2342231f8/unit-vector-flows-lean"))
     parser.add_argument("--toolchain", type=Path,

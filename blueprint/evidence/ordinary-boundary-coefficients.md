@@ -79,6 +79,36 @@ retains the base-model cap and `AllStripsRegular` hypotheses. No comparison
 between independently chosen families, class equality or coefficient equality
 is assumed.
 
+## Local coefficients for the coherent family's regional corrections
+
+`NativeOrdinaryBrokenBoundaryLocalWeights` treats every supplied state in the
+coordinate region of the original local nonlinear tube. Its radial homotopy
+fixes both complete original chord paths and preserves both complete compact
+brane edges, including their corners. Every such state therefore has the
+original relative class of the literal zero-state preglue. The proved geometric
+preglue comparison gives the sum of the two original component classes at every
+sufficiently large neck.
+
+Evaluating the same native character gives the product of the original two
+quotient coefficients. The neck precedes the nonlinear tube, regional state,
+coefficient field and units. The complete `TrineHeightBrokenConfigurations`
+carrier is retained in the common-neck statements; the same `OriginalLocalPacket`
+supplies its finiteness. Its original regularity acceptance also supplies the
+weight's positivity for the same-packet specialization.
+
+The original inverse-family record supplies the retained geometry, moving
+planes, alignments and tube. The proof does not constrain the inverse bound of
+the supplied correction or require the older `CorrectionData.norm_by_offset`
+estimate. A coherent correction family may therefore use its own larger
+two-phase slice-inverse bound while keeping this geometry.
+
+For a supplied native recovery `g`, the attachment premise is the literal
+equality `g.map = regionalMap I Z x`. The class and coefficient identities are
+then derived from that same map. The recovery itself, its equation,
+nonstationarity, output quotient and attachment to every actual compactified
+boundary remain separate geometric obligations. No replacement correction,
+representative, weight, cap or coefficient character is selected here.
+
 ## The actual attached disc and its coefficient
 
 `NativeOrdinaryDiscBoundaryCore` inserts the literal supplied physical disc,
@@ -257,7 +287,8 @@ use the same deliberate distinction. No manuscript edit is required.
 The new conditional endpoint gives a more precise target for compactification
 work. Its full original boundary list and coefficient evaluation are fixed in
 advance. Constructing the actual one-manifold topology with that exact boundary
-still requires smooth dependence on the neck parameter, uniqueness in the
+still requires a coherent choice of corrections with the required continuity
+in the neck parameter, uniqueness in the
 original translation quotient, disc-face smoothing, compatible boundary collars,
 complete boundary coverage and coherent attachment. The new all-stage completed
 correction and pointwise recovery supply ingredients for that construction;
@@ -266,9 +297,19 @@ they do not supply the compactification itself.
 The three claimed actions—`pair-square--boundary-weight-identity`,
 `pair-square--disc-boundary-weight`, and `pair-square--curved-identity`—remain
 Open. After strict verification, supporting evidence will be attached to these
-existing records without changing their full statements, dependencies or frozen
-layout. This contribution does not complete the downstream square-zero or
-graph-target actions.
+existing records. A separate, explicitly claimed prerequisite repair will align
+the boundary-weight route with the coherent correction families and preserve
+unused pointwise-family records outside the active graph. Every surviving frozen
+position will be retained. This contribution does not complete the downstream
+square-zero or graph-target actions.
+
+The published `retainedFrames` is now selected from the neck-continuous existence
+theorem. Its structure and theorem signatures are unchanged, while its selected
+witness has changed. The arbitrary-frame coefficient adapter applies to this
+new selection directly. The current validation must rebuild affected consumers;
+no equality with the earlier frame choice or reuse of its stale receipts is
+assumed. The continuity of these frames does not itself construct a coherent
+correction family.
 
 ## Compatibility with the newer quotient coverage
 
@@ -296,7 +337,15 @@ complete original carriers, retained weights and corrections, actual disc/node
 identity, class signs, and the absence of an assumed target coefficient or
 matrix-square equation. The all-stage application, local diagonal reduction,
 generic-field symmetry and product-transfer identification also received
-independent source review. The planned combined verification covers 23 strict
-targets, 18 implementation origins, four exhaustive recursive audits and 170
-required public heads. Those numbers describe the verification scope; they are
-not a claim that the pending compiler and audit runs have succeeded.
+independent source review. The local regional-state adapter received independent
+full-boundary, class, coefficient and same-map recovery review, including its
+compatibility with the larger inverse bound of the coherent family.
+
+The planned combined verification covers 24 strict targets, 19 implementation
+origins and four exhaustive recursive audits. The expanded audit fixes the exact
+required public-head inventory. These describe the verification scope; they are
+not a claim that the pending compiler and audit runs have succeeded. Two CI
+snapshots stopped when an inherited excision theorem exceeded the
+compiler's memory allowance. Completed dependency progress was saved. The next
+snapshot gives that one inherited module a larger, exclusive compiler allowance;
+all new targets still require fresh strict checks and exhaustive audits.

@@ -13,6 +13,7 @@ ARCHIVE_SHA = '2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb'
 ARCHIVE_BYTES = 607649028
 BINARY_SHA = 'db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00'
 BRANCH = 'refs/heads/codex/verify-ordinary-boundary-20261205-cbf0'
+SPECIFICATION_FINALIZED = True  # Source/audit contract frozen; exact27 immutable input hashes remain mandatory below.
 
 
 def sha(path):
@@ -27,6 +28,7 @@ def require(condition, message):
 
 
 def main():
+    require(SPECIFICATION_FINALIZED, 'V3 source/audit specification is pending; no runner preparation is permitted')
     require(os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('RUNNER_OS') == 'Linux'
             and os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted',
             'This setup may run only on a GitHub-hosted Linux runner')
@@ -62,7 +64,7 @@ def main():
     require(actual_head == head, 'Worktree HEAD does not equal the provider commit')
     scripts = repo / '.github/scripts/ordinary-boundary'
     expected = json.loads((scripts / 'expected-sources.json').read_text())
-    require(expected.get('schema') == 'ordinary-ci-frozen-sources/v2' and len(expected['files']) == 26,
+    require(expected.get('schema') == 'ordinary-ci-frozen-sources/v3' and len(expected['files']) == 27,
             'Unexpected frozen source/config inventory')
     current = {name: sha(repo / name) for name in expected['files']}
     require(current == expected['files'], 'Source or configuration differs from reviewed input hashes')
@@ -79,7 +81,7 @@ def main():
     subprocess.run(['tar', '--zstd', '-xf', str(archive), '-C', str(toolchain.parent)], check=True)
     require(sha(toolchain / 'bin/lean') == BINARY_SHA, 'Installed compiler binary hash mismatch')
     archive.unlink()
-    report = {'schema': 'ordinary-ci-preparation/v2', 'repository_head': actual_head,
+    report = {'schema': 'ordinary-ci-preparation/v3', 'repository_head': actual_head,
               'prepared_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
               'source_base_commit': expected['base_commit'], 'source_hashes': current,
               'disk_preflight': capacity, 'free_after_toolchain': shutil.disk_usage(base).free,

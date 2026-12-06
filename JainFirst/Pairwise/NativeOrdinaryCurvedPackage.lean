@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeOrdinaryCurvedLocalEndpoint
 public import JainFirst.Pairwise.NativeOrdinaryBrokenBoundaryAllStageWeights
+public import JainFirst.Pairwise.NativeOrdinaryBrokenBoundaryLocalWeights
 public import JainFirst.Pairwise.NativeOrdinaryBrokenBoundaryFaces
 public import JainFirst.Pairwise.NativeOrdinaryDiscBoundaryFaces
 public import JainFirst.Pairwise.NativeOrdinaryDiscBoundaryMonomials
@@ -19,6 +20,12 @@ graph endpoint fixes the supplied common analytic data and requires the four loc
 diagonal classwise compactification families, the proper-stage compactifications,
 and adjacent-stage comparisons. The manuscript's end convention is related to the
 native matrix by its proved transpose identification.
+
+Local regional states are handled through a radial homotopy in their original
+nonlinear tube, fixing both full chords and preserving both brane boundaries.
+Under the stated region and weight hypotheses, at a common later neck every supplied native
+recovery of that exact map has the two original component coefficients' product;
+the readout does not constrain the inverse bound of the supplied correction.
 
 No compactification, smoothing collar, or unconditional graph theorem is
 constructed by this package. The four companion audit modules check all

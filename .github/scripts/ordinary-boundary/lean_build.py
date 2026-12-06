@@ -23,6 +23,34 @@ ENV['LEAN_SRC_PATH'] = os.pathsep.join(str(p) for p in ROOTS)
 ENV['MATHLIB_CACHE_DIR'] = str(BASE/'build/mathlib-cache')
 CONFIGS = [REPO/p for p in ['lean-toolchain','lake-manifest.json','lakefile.toml']]
 
+# CI1 exhausted the normal kernel memory limit in this inherited module.
+# Its larger allowance is exclusive: all other compiler children must finish
+# before it starts, and no other compiler is admitted until it has finished.
+EXCLUSIVE_COMPILER_MEMORY_MIB = {
+    'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision': 10000,
+}
+EXCLUSIVE_COMPILER_RESERVE_MIB = 2048
+
+def compiler_memory_mib(module):
+    return EXCLUSIVE_COMPILER_MEMORY_MIB.get(module, 5000)
+
+def compiler_admission(ready, active, capacity, available_mib):
+    """Pure admission policy; return selected modules and any resource blocker."""
+    active = tuple(active)
+    if any(module in EXCLUSIVE_COMPILER_MEMORY_MIB for module in active):
+        return [], None
+    exclusive = next((module for module in ready
+                      if module in EXCLUSIVE_COMPILER_MEMORY_MIB), None)
+    if exclusive is not None:
+        if active or capacity < 1:
+            return [], None
+        required = compiler_memory_mib(exclusive) + EXCLUSIVE_COMPILER_RESERVE_MIB
+        if available_mib is None or available_mib < required:
+            return [], (f'{exclusive} requires {required} MiB available before its '
+                        f'exclusive compile; observed {available_mib} MiB')
+        return [exclusive], None
+    return ready[:max(0, capacity - len(active))], None
+
 _HASH_CACHE = {}
 def sha(path):
     stat = path.stat()
@@ -183,7 +211,7 @@ def build_one(module,node,strict):
     for part in outputs(out):
         part.unlink(missing_ok=True)
     before=snapshot(node)
-    command=[str(LEAN),'-j1','-M5000']
+    command=[str(LEAN),'-j1',f'-M{compiler_memory_mib(module)}']
     if strict:command+=['-DwarningAsError=true']
     command += ['-o',str(out),'-i',str(out.with_suffix('.ilean')),str(src)]
     start=time.monotonic()
@@ -282,14 +310,25 @@ def run(targets,jobs,strict_roots,plan=False,wait_external=False):
                     elsewhere=foreign_running()
                 elsewhere=foreign_running()
                 available_jobs=min(jobs,max(2,8-len(elsewhere)))
+                available_mib=None
                 for line in pathlib.Path('/proc/meminfo').read_text().splitlines():
                     if line.startswith('MemAvailable:'):
                         available_mib=int(line.split()[1])//1024
                         available_jobs=min(available_jobs,1 if available_mib<2048 else 2 if available_mib<3072 else jobs)
                         break
                 ready=sorted((m for m in pending if m not in elsewhere and (not wait_external or nodes[m]['root']==REPO) and all(d not in nodes or d in done for d in nodes[m]['imports'])),key=lambda m:(m not in priorities,m))
-                while ready and len(running)<available_jobs:
-                    m=ready.pop(0);pending.remove(m)
+                admitted,blocked=compiler_admission(ready,running.values(),available_jobs,available_mib)
+                if blocked:
+                    failed=True
+                    print('Blocked:',blocked,flush=True)
+                    record_status()
+                    return 1
+                for m in admitted:
+                    if m in EXCLUSIVE_COMPILER_MEMORY_MIB:
+                        print(f'Exclusive compile {m}: -M{compiler_memory_mib(m)}; '
+                              f'{available_mib} MiB available; '
+                              f'{EXCLUSIVE_COMPILER_RESERVE_MIB} MiB reserved headroom',flush=True)
+                    pending.remove(m)
                     running[pool.submit(build_one,m,nodes[m],m in strict_roots)]=m
             record_status()
             if not running:
