@@ -14624,7 +14624,7 @@
       "id": "cylindrical-test-curves--all-strip-regularity",
       "title": "Select one fully regular cylindrical member",
       "statement": "At the retained witnesses (height a, selected end paths Q(p*), families F(p*, s), retained weight δ and member selections), select for every stage s one parameter b*_s such that every strip of the member A*_s = F(p*, s)(b*_s) — for the outgoing profile, and for the incoming profile at the proper stages (edge ∉ s) — is regular in the sense of the cross-block actions: surjective certified weighted linearization of the member selection.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "cylindrical-test-curves--cross-regularity",
         "cylindrical-test-curves--stationary-regularity",
@@ -14635,9 +14635,10 @@
         "JainFirst/Pairwise/NativeCylindricalAdmissibleUniversal.lean",
         "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",
         "JainFirst/Unconditional/CylindricalRegularity/Assembly.lean",
-        "JainFirst/Unconditional/CylindricalRegularity/Aligned/Main.lean"
+        "JainFirst/Unconditional/CylindricalRegularity/Aligned/Main.lean",
+        "JainFirst/Pairwise/NativeCylindricalSelectedAllStripRegularity.lean"
       ],
-      "evidence": "No accepted full-family genericity construction is supplied by the end/split packets. Update, 4–5 Dec (mixed-regularity): mixed-regularity is Formalized for the strips of the stages s ≠ ∅ of the selected member (mixedRegularityAll, JainFirst/Unconditional/StageRegularity). This action is about strips of the cylindrical datum; what it takes from mixed-regularity is to be fixed by its lane. Because this action is on the continuation route, where the base stage P(∅) is an endpoint, the new Open action mixed-regularity--base-stage is added as an input (statement referee of mixed-regularity). The actual initially buffered supported family now supplies the original protected full chord paths and cross-incoming active visits. For a supplied native spatial chart at the same family member and original strip, Fredholmness of its own linearization gives surjectivity of the genuine joint derivative. Global Fredholm attachment, diagonal regularity and a single regular-parameter selector are still required; this action remains open. Exact source, hypotheses, strict checks and independent reviews: evidence/admissible-cylindrical-family.json. Update, 5 Dec (survey of the Claude lane and consult 021): restated as the selection of one member from the three class actions cylindrical-test-curves--cross-regularity, cylindrical-test-curves--stationary-regularity and cylindrical-test-curves--diagonal-regularity. Compiled over the Cayley references: the closing shape AllStripRegularity, the partition of the strips and the assembly allStripRegularity_of_packages, with the consumer fits exists_regular_member and residual_regular_of_windows (JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean, Assembly.lean; statements and implications between packages only). mixed-regularity and mixed-regularity--base-stage are no longer inputs: they concern stage branes of the class of ordinary-stage-data and the local product at the base stage, not the isolated-end equations of the cylinder; their uses in the continuation comparison are unchanged. Decision and survey: blueprint/evidence/cylindrical-regularity-decision.md. Update, 6 Dec 2026 (aligned stationary and cross regularity): two of the three class inputs (cylindrical-test-curves--stationary-regularity and cylindrical-test-curves--cross-regularity) are now Formalized on the literal retained two-parameter families retainedFamily hQ W p s / retainedData hQ W p s b; retained_stationary_and_cross_cap, retained_allStripsRegular_of_diagonal, and exists_retained_regular_member_of_diagonal (JainFirst/Unconditional/CylindricalRegularity/Aligned/Main.lean) verify direct consumer assembly into CrossBlock.AllStripsRegular for both profiles simultaneously at any proper stage edge ∉ s (and outgoing at every stage), including live 7-module compatibility with NativeCylindricalRetainedDiagonalTransfer. This action stays Open until cylindrical-test-curves--diagonal-regularity (and its input cylindrical-test-curves--end-family-weight-cap) is closed.",
+      "evidence": "The original bounded packet selector is invoked once below a cap combining the verified end/diagonal weight bound with the stationary and cross bounds. At the same retained weight, select one regular end tuple, use the actual joint member windows, and intersect the required profile residual sets. One cylindrical parameter per stage makes all stationary, cross, and same-end nonstationary strips regular in the certified weighted linearization, for outgoing at all stages and incoming when required. Selected moving comparisons and gluing are separate. See evidence/cylindrical-selected-all-strip-regularity.json.",
       "legacyId": "cylindrical-test-curves",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -21513,7 +21514,7 @@
       "id": "cross-block-bubbles--positive-residual-chain-index",
       "title": "Translation makes the residual chain index positive",
       "statement": "The total actual full Fredholm index of that regular residual chain is positive.",
-      "status": "conditional",
+      "status": "proved",
       "needs": [
         "cross-block-bubbles--nonstationary-residual-level",
         "cylindrical-test-curves--all-strip-regularity"
@@ -21526,18 +21527,12 @@
         "JainFirst/Unconditional/CrossBlock/MatchedChain.lean",
         "JainFirst/Unconditional/CrossBlock/AssemblyAudit.lean"
       ],
-      "evidence": "CONDITIONAL implication, strictly compiled with a three-axiom audit: chainIndex_pos_of_levels. A matched chain between distinct exterior chords, every level of which has an onto certified weighted derivative at one weight (LevelRegular, the same selected section, frame, tube and index as its reference), has Σm(vᵢ)>0: each level index is its kernel dimension, and the forced nonstationary level has the nonzero physical translation jet in that same kernel (MixedStageCobordismRelativeUniformWeightCertificate.physicalSlice). Stationary levels are kept. chainIndex_pos is the corollary from AllStripsRegular. Regularity is the conclusion of the open cylindrical-test-curves--all-strip-regularity and is a hypothesis. Recorded named-check evidence and its limits are in evidence/cross-block-conditional-assembly.json.",
+      "evidence": "The strictly checked chainIndex_pos now applies to the actual selected full-strip regularity. It uses that same selection, physical datum, original positive weight and exact native matched chain with distinct exterior chords. All level indices are nonnegative; the forced nonstationary level has the actual nonzero translation jet in its kernel. The old conditional certificate, including its standard-three axiom audit, is preserved in evidence/cross-block-conditional-assembly.json. The discharged regularity premise is bound to the exact selected member in evidence/cylindrical-selected-all-strip-regularity.json.",
       "legacyId": "cross-block-bubbles",
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1",
-      "assumptions": "Every level of that SAME retained chain, stationary levels included, has an onto Fredholm derivative of its original physical section at the SAME A and δ. Each full index is its kernel dimension and hence nonnegative. The forced nonstationary level has the actual nonzero physical translation jet in THAT same weighted derivative kernel, with the original certified tail margin, so one full index and the finite total are positive. No trine-only phase chart, stationary-index-zero theorem or level deletion is substituted.",
-      "conditionalOn": [
-        {
-          "node": "cylindrical-test-curves--all-strip-regularity",
-          "hypothesis": "All levels of that same chain are regular at the same original positive weight."
-        }
-      ]
+      "assumptions": "Every level of that SAME retained chain, stationary levels included, has an onto Fredholm derivative of its original physical section at the SAME A and δ. Each full index is its kernel dimension and hence nonnegative. The forced nonstationary level has the actual nonzero physical translation jet in THAT same weighted derivative kernel, with the original certified tail margin, so one full index and the finite total are positive. No trine-only phase chart, stationary-index-zero theorem or level deletion is substituted."
     },
     {
       "id": "mixed-regularity--selected-weight",
