@@ -10,8 +10,9 @@ public import JainFirst.Pairwise.NativeOrdinaryDiscBoundaryTrine
 /-!
 # Original ordinary boundary coefficients and the graph endpoint
 
-Supplied correction zeros on retained frames have the original component class
-sum and coefficient product. Extracted minimal discs retain their actual boundary
+Beyond a common later neck, supplied correction zeros on retained frames have the
+original component class sum and coefficient product under the stated packet and
+regularity hypotheses. Extracted minimal discs retain their actual boundary
 labels and weights. The proper-stage curved identity and generic-field base vanishing
 follow from genuine classwise compact one-manifold compactifications. The refined
 graph endpoint fixes the supplied common analytic data and requires the four local
