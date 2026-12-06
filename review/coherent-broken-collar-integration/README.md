@@ -40,11 +40,16 @@ bytes and the current main blueprint. Source integration is a separate preceding
 operation. This preparer never copies or overwrites a Lean source, configuration,
 source manifest or another owner's work. It rejects a mismatch.
 
-The operator must fetch and pin current main immediately before preview. The
-script binds the checkout HEAD and separately supplied target node to that exact
-base commit. It has no network access and cannot independently know whether a
-remote branch has advanced. If main changes before the intended publication,
-refresh the checkout and repeat preview and independent acceptance.
+The operator must fetch and pin current main immediately before preparing the
+integration checkout. The baseCommit is the clean committed source-integration
+candidate: it contains the accepted source bytes and the unchanged current-main
+blueprint. It need not be the raw main SHA, since main may not yet contain the
+accepted source contribution. Source integration and its comparison against
+current main are separate preceding checks. The script binds the checkout HEAD
+to this candidate and checks the separately observed latest-main action JSON
+against its target record. It has no network access and cannot independently
+know whether a remote branch has advanced. If main changes before the intended
+publication, refresh the candidate and repeat preview and independent acceptance.
 
 Required input artifacts:
 
@@ -82,7 +87,7 @@ only proposal.json in the requested review directory.
 ```sh
 python3 "$COLLAR_PREPARER" preview \
   --checkout "$COLLAR_CHECKOUT" \
-  --base-commit "$COLLAR_MAIN_SHA" \
+  --base-commit "$COLLAR_INTEGRATION_BASE_SHA" \
   --proof-commit "$COLLAR_ACCEPTED_PROOF_SHA" \
   --node "$COLLAR_LATEST_NODE_JSON" \
   --receipt "$COLLAR_CHECKER_REPORT" \
@@ -98,8 +103,11 @@ all 24 already have status proved. This is recomputed from the selected checkout
 
 The preview includes the proposed full action, source-review contract, all direct
 input statements/statuses/digests, original metadata hashes, complete tracked-file
-baseline, preserved frozen hashes and six known replacement hashes. The seventh
-replacement is the independent action acceptance, which does not yet exist.
+baseline, preserved frozen hashes and the proposed replacement hashes. It also
+binds the old/new aggregate status counts and original review-file registry.
+The source-audit draft already registers the known accepted-receipt hash.
+The independent action acceptance does not yet exist, so its one registry hash
+is deliberately absent from the draft. This avoids an acceptance/hash cycle.
 
 ## Separate independent acceptance
 
@@ -124,12 +132,14 @@ create an acceptance without doing that review.
 
 Use the identical checkout, source/evidence inputs and pins. The script recomputes
 the preview and requires byte-for-byte equality with the reviewed proposal before
-it writes staged files.
+it writes staged files. Only then does it add the exact independent action-review
+hash to the source audit. The transaction binds this one permitted late addition
+and the resulting final source-audit bytes.
 
 ```sh
 python3 "$COLLAR_PREPARER" stage \
   --checkout "$COLLAR_CHECKOUT" \
-  --base-commit "$COLLAR_MAIN_SHA" \
+  --base-commit "$COLLAR_INTEGRATION_BASE_SHA" \
   --proof-commit "$COLLAR_ACCEPTED_PROOF_SHA" \
   --node "$COLLAR_LATEST_NODE_JSON" \
   --receipt "$COLLAR_CHECKER_REPORT" \
@@ -145,8 +155,10 @@ The exact seven staged paths are:
 1. blueprint/milestones.json: only the target's four permitted fields.
 2. blueprint/atomic/catalogue.json: identical target action.
 3. The canonical source audit named by milestones.meta.sourceAudit, confined to
-   the checkout's blueprint directory: only the target contract plus new owned
-   source hashes; existing fingerprints cannot be overwritten.
+   the checkout's blueprint directory: the target contract, new owned source
+   hashes, statusCounts recomputed from the changed milestones and exactly two
+   new reviewFiles fingerprints for the accepted receipt and independent action
+   review; existing fingerprints cannot be overwritten.
 4. A new accepted-result copy under blueprint/evidence/.
 5. A new independent action-review copy under blueprint/evidence/.
 6. A new full accepted project-source inventory under blueprint/evidence/.
@@ -188,7 +200,10 @@ python3 "$COLLAR_PREPARER" verify-final \
   --transaction "$COLLAR_STAGE_DIR/transaction.json"
 ```
 
-This mode is read-only. It checks every staged byte hash, both canonical action
+This mode is read-only. It reconstructs the exact reviewed source-audit draft by
+removing only the late independent action-review hash, and checks its preview
+hash. It verifies the complete old-plus-two-entry reviewFiles registry and
+recomputed statusCounts. It checks every staged byte hash, both canonical action
 mirrors, every unrelated node/metadata/audit contract, the original source registry,
 all original tracked files outside the exact allowed changes, pre-existing
 untracked files, the full accepted source/configuration inventory and frozen

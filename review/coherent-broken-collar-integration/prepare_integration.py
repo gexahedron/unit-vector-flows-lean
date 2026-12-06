@@ -462,7 +462,7 @@ def prepare(args):
     require(root.is_dir() and HEX40.fullmatch(args.base_commit) and HEX40.fullmatch(args.proof_commit),
             "Existing checkout and full immutable source/base pins required")
     require(git(root, "rev-parse", "HEAD").decode().strip() == args.base_commit,
-            "Checkout HEAD differs from separately reviewed latest-main integration base")
+            "Checkout HEAD differs from the clean committed source-integration base")
     require(not git(root, "status", "--porcelain", "--untracked-files=no").strip(),
             "Use a clean isolated checkout; do not stage over existing tracked edits")
     tree = tracked_tree(root, args.base_commit)
@@ -538,6 +538,18 @@ def prepare(args):
         changed_docs.append(result)
     changed_audit = copy.deepcopy(audit)
     changed_audit["activeContracts"][ACTION] = new_contract
+    new_counts = dict(Counter(n["status"] for n in changed_docs[0]["nodes"]))
+    changed_audit["statusCounts"] = new_counts
+    receipt_review_key = destinations["receipt"].removeprefix("blueprint/")
+    action_review_key = destinations["review"].removeprefix("blueprint/")
+    old_review_files = copy.deepcopy(audit["reviewFiles"])
+    require(isinstance(old_review_files, dict) and
+            receipt_review_key not in old_review_files and action_review_key not in old_review_files,
+            "Do not replace an existing review-file fingerprint")
+    known_review_additions = {receipt_review_key: sha(receipt_raw)}
+    changed_audit["reviewFiles"] = {**old_review_files, **known_review_additions}
+    # The action-review hash is unavailable until a reviewer accepts this draft.
+    # Stage adds exactly that one hash; the preview cannot contain its own acceptance.
     added_hashes = {}
     for name, digest in OWNED.items():
         previous = changed_audit["sourceSha256"].get(name)
@@ -552,7 +564,14 @@ def prepare(args):
         "originalMilestonesSha256": sha(milestones_raw), "originalCatalogueSha256": sha(catalogue_raw),
         "originalSourceAuditSha256": sha(audit_raw), "acceptedResultSha256": sha(receipt_raw),
         "projectSourceInventorySha256": sha(inventory_raw),
-        "scope": "Only this action's status, evidence, file citations and conditionalOn may change.",
+        "originalStatusCounts": audit["statusCounts"], "proposedStatusCounts": new_counts,
+        "originalReviewFiles": old_review_files,
+        "reviewFileAdditionsBeforeActionAcceptance": known_review_additions,
+        "lateActionReviewFile": action_review_key,
+        "scope": (
+            "Only this action's status, evidence, file citations and conditionalOn change. "
+            "The source audit also records the exact derived statusCounts and two new review-file hashes."
+        ),
     }
     updates = {
         MILESTONES: metadata_bytes(changed_docs[0]), CATALOGUE: metadata_bytes(changed_docs[1]),
@@ -586,9 +605,14 @@ def prepare(args):
         "unrelatedSourceContractsDigest": object_digest(
             {k: v for k, v in audit["activeContracts"].items() if k != ACTION}),
         "originalSourceAuditOtherFieldsDigest": object_digest(
-            {k: v for k, v in audit.items() if k not in {"activeContracts", "sourceSha256"}}),
+            {k: v for k, v in audit.items()
+             if k not in {"activeContracts", "sourceSha256", "statusCounts", "reviewFiles"}}),
         "originalSourceHashes": audit["sourceSha256"],
-        "expectedReplacementSha256": {name: sha(raw) for name, raw in updates.items()},
+        "originalStatusCounts": audit["statusCounts"], "proposedStatusCounts": new_counts,
+        "originalReviewFiles": old_review_files,
+        "reviewFileAdditionsBeforeActionAcceptance": known_review_additions,
+        "sourceAuditLateReviewFile": action_review_key,
+        "previewReplacementSha256": {name: sha(raw) for name, raw in updates.items()},
         "baselineTracked": tree, "baselineUntrackedSha256": untracked,
         "builderBlob": BUILD_BLOB, "requiredRebuildCommand": ["python3", "blueprint/build.py"],
         "allowedRenderedFiles": sorted(RENDERED),
@@ -647,12 +671,24 @@ def preview_or_stage(args):
     review_raw = read_regular(args.independent_acceptance)
     check_action_review(review_raw, plan, supplied_proposal)
     updates[plan["destinations"]["review"]] = review_raw
+    draft_audit = unique_json(updates[plan["sourceAuditPath"]])
+    late_key = plan["sourceAuditLateReviewFile"]
+    require(late_key == plan["destinations"]["review"].removeprefix("blueprint/") and
+            late_key not in draft_audit["reviewFiles"], "Unexpected late source-audit change")
+    draft_audit["reviewFiles"][late_key] = sha(review_raw)
+    updates[plan["sourceAuditPath"]] = metadata_bytes(draft_audit)
+    late_update = {
+        "reviewFile": late_key, "sha256": sha(review_raw),
+        "draftAuditSha256": plan["previewReplacementSha256"][plan["sourceAuditPath"]],
+        "finalAuditSha256": sha(updates[plan["sourceAuditPath"]]),
+    }
     require(set(updates) == {MILESTONES, CATALOGUE, plan["sourceAuditPath"], *plan["destinations"].values()},
             "Transaction escaped its exact seven-file metadata/evidence scope")
     transaction = {
         "schema": "coherent-broken-collar-staged-transaction/v2", "state": "staged-not-applied",
         "proposalSha256": sha(proposal_raw), "independentActionAcceptanceSha256": sha(review_raw),
         "plan": plan, "stagedSha256": {name: sha(raw) for name, raw in updates.items()},
+        "lateSourceAuditUpdate": late_update,
         "requiredNextSteps": [
             "Review the staged diff and all acceptance records.",
             "Apply only these seven files in an isolated checkout at baseCommit.",
@@ -684,13 +720,31 @@ def verify_final(args):
     expected = transaction["stagedSha256"]
     require(set(expected) == {MILESTONES, CATALOGUE, plan["sourceAuditPath"], *plan["destinations"].values()},
             "Staged scope changed")
-    require({k: v for k, v in expected.items() if k != plan["destinations"]["review"]} ==
-            plan["expectedReplacementSha256"], "Replacement hashes changed")
+    late_paths = {plan["destinations"]["review"], plan["sourceAuditPath"]}
+    require({k: v for k, v in expected.items() if k not in late_paths} ==
+            {k: v for k, v in plan["previewReplacementSha256"].items()
+             if k != plan["sourceAuditPath"]}, "Reviewed replacement hashes changed")
     for name, digest in expected.items():
         require(sha(read_repo(root, name)) == digest, "Applied metadata differs from approved staging: " + name)
     review_raw = read_repo(root, plan["destinations"]["review"])
     require(sha(review_raw) == transaction["independentActionAcceptanceSha256"], "Action acceptance changed")
     check_action_review(review_raw, plan, json_bytes(plan))
+    late_key = plan["sourceAuditLateReviewFile"]
+    require(late_key == plan["destinations"]["review"].removeprefix("blueprint/"),
+            "Late review registration escaped the accepted review file")
+    final_audit = unique_json(read_repo(root, plan["sourceAuditPath"]))
+    require(final_audit["reviewFiles"].get(late_key) == sha(review_raw),
+            "Final source audit does not register the exact independent action acceptance")
+    draft_audit = copy.deepcopy(final_audit)
+    del draft_audit["reviewFiles"][late_key]
+    require(sha(metadata_bytes(draft_audit)) ==
+            plan["previewReplacementSha256"][plan["sourceAuditPath"]],
+            "Final source audit differs from the reviewed draft beyond the one late hash")
+    require(transaction["lateSourceAuditUpdate"] == {
+        "reviewFile": late_key, "sha256": sha(review_raw),
+        "draftAuditSha256": plan["previewReplacementSha256"][plan["sourceAuditPath"]],
+        "finalAuditSha256": expected[plan["sourceAuditPath"]],
+    }, "Late source-audit derivation changed")
     current_head = git(root, "rev-parse", "HEAD").decode().strip()
     current_tree = tracked_tree(root, current_head)
     baseline = plan["baselineTracked"]
@@ -717,8 +771,16 @@ def verify_final(args):
             "Unrelated node records or metadata changed")
     require(object_digest({k: v for k, v in audit["activeContracts"].items() if k != ACTION}) ==
             plan["unrelatedSourceContractsDigest"] and
-            object_digest({k: v for k, v in audit.items() if k not in {"activeContracts", "sourceSha256"}}) ==
+            object_digest({k: v for k, v in audit.items()
+                           if k not in {"activeContracts", "sourceSha256", "statusCounts", "reviewFiles"}}) ==
             plan["originalSourceAuditOtherFieldsDigest"], "Unrelated source-audit contract or history changed")
+    require(audit["statusCounts"] == plan["proposedStatusCounts"] ==
+            dict(Counter(n["status"] for n in milestones["nodes"])),
+            "Source-audit status counts do not equal the actual changed milestones")
+    require(audit["reviewFiles"] == {
+        **plan["originalReviewFiles"], **plan["reviewFileAdditionsBeforeActionAcceptance"],
+        late_key: sha(review_raw),
+    }, "Review-file registry changed beyond the two exact new evidence hashes")
     require(audit["sourceSha256"] == {**plan["originalSourceHashes"], **plan["sourceHashAdditions"]},
             "Unreviewed source-registry change")
     check_registered_sources(root, milestones, catalogue, audit)
