@@ -14,8 +14,8 @@
   "activeNodeCount": 608,
   "activeEdgeCount": 1404,
   "statusCounts": {
-    "proved": 489,
-    "open": 114,
+    "proved": 491,
+    "open": 112,
     "conditional": 5
   },
   "partitionVerdicts": {
@@ -35356,10 +35356,11 @@
       ]
     },
     "cylindrical-test-curves--all-strip-regularity": {
-      "nodeSha256": "d9a553123454335f7a05859a973fd345e4707d1cf6125cab21112e4a0ecbf306",
+      "nodeSha256": "ce3baf0b574145efe8313de643a75a9194e752db351da3e9d68f7b10654820a3",
       "reviewBasis": [
         "Independent mathematical, original-object, same-witness, exact-node and manuscript scope review in evidence/admissible-cylindrical-family.json; source, direct imports, configuration and all five outputs strictly checked.",
-        "cylindricalRegularityDecision"
+        "cylindricalRegularityDecision",
+        "cylindricalAlignedRegularityPromotion20261206"
       ],
       "sourceChecks": [
         {
@@ -42110,98 +42111,86 @@
       ]
     },
     "cylindrical-test-curves--cross-regularity": {
-      "nodeSha256": "21f74cb09d659624fff36578e110af9ade0a9644aec906ac6a334733043e9d97",
+      "nodeSha256": "0d7b02bd8abb4c894ed0acc81eb417a6e88760141d6988673649a2b233e72e8d",
       "reviewBasis": [
         "cylindricalRegularityDecision",
         "cylindricalCrossRegularity",
-        "cylindricalRetyping"
+        "cylindricalRetyping",
+        "cylindricalAlignedRegularityPromotion20261206"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Unconditional/CylindricalRegularity/Main.lean",
-          "declaration": "residual_cross_levelRegular",
-          "line": 66,
-          "materialHypotheses": "Zero-Hamiltonian baseline, admissible family on the buffered window, literal boundary embeddings, finitely many baseline incoming chords, an atlas in one window for every strip of every member, a member selection, a weight inside both windows.",
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Aligned/Interfaces.lean",
+          "declaration": "physicalSections_of_uniformStripFamily",
+          "line": 64,
+          "materialHypotheses": "Direct projection MixedStageCobordismRelativeUniformStripFamily → MixedStageCobordismFamilyPhysicalSections at the exact same strip, frame, tube, rate r, and weight window η.",
           "role": "proof"
         },
         {
-          "path": "JainFirst/Unconditional/CylindricalRegularity/Main.lean",
-          "declaration": "crossRegularity",
-          "line": 116,
-          "materialHypotheses": "None (instance over the Cayley seed references).",
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Aligned/Cross.lean",
+          "declaration": "retained_outgoing_samePlanarEnd",
+          "line": 90,
+          "materialHypotheses": "EndMembers hQ, W; every outgoing strip of retainedData hQ W p s b has equal planar ends via NativeCylindricalAlignedEnds.outgoing_constant_projection.",
           "role": "proof"
         },
         {
-          "path": "JainFirst/Unconditional/CylindricalRegularity/Cross/Main.lean",
-          "declaration": "residual_cross_of_atlas",
-          "line": 96,
-          "materialHypotheses": "Zero-Hamiltonian baseline, admissible family on the buffered window, literal boundary embeddings, finitely many baseline incoming chords, an atlas in one window for every strip of every member.",
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Aligned/Cross.lean",
+          "declaration": "retained_incoming_cross_actual_of_window",
+          "line": 143,
+          "materialHypotheses": "EndMembers hQ, W, proper stage edge ∉ s, JointCountWindow (r, η) with 0 < r, η ≤ r, 0 < δ < η; selection-independent residual b via Cross.residual_cross_of_atlas and retainedData_incoming_chords_finite.",
           "role": "proof"
         },
         {
-          "path": "JainFirst/Unconditional/CylindricalRegularity/Cross/Classification.lean",
-          "declaration": "samePlanarEnd_of_outgoing",
-          "line": 109,
-          "materialHypotheses": "The complex structure of the member acts as multiplication by i on the planar projection over the exterior region.",
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Aligned/Cross.lean",
+          "declaration": "retainedCrossRegularAt_of_jointWindows",
+          "line": 269,
+          "materialHypotheses": "Exact-weight closing theorem: EndMembers hQ, W, 0 < δ, proper-stage incoming JointCountWindows containing δ; CrossBlock.LevelRegular for every p (in particular p*) and every member selection with δ < η.",
           "role": "proof"
         },
         {
-          "path": "JainFirst/Unconditional/CylindricalRegularity/Cross/Atlas.lean",
-          "declaration": "incoming_physicalSections",
-          "line": 73,
-          "materialHypotheses": "The retained height with its end transversality and finite carriers, a proper stage, a family over the Cayley seed references.",
-          "role": "proof"
-        },
-        {
-          "path": "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",
-          "declaration": "CrossActualRegularity",
-          "line": 298,
-          "materialHypotheses": "Definition: for the retained height and families, a cap below which residually many parameters make every cross strip regular in a realized chart.",
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Aligned/Cross.lean",
+          "declaration": "retainedCrossRegularity",
+          "line": 294,
+          "materialHypotheses": "Uniform-cap closing theorem: EndMembers hQ, W, EndCollar hU; single cap β > 0 of joint_count_cap preceding δ, p*, selections, and b.",
           "role": "proof"
         }
       ]
     },
     "cylindrical-test-curves--stationary-regularity": {
-      "nodeSha256": "6b40cf0cc159247e4d71344c342c601d79300c8e207c230daf33899dc187a901",
+      "nodeSha256": "9dd14478f235137c6ad9d5fb36d8de01df4c116561810f76e65940931e79ccaa",
       "reviewBasis": [
         "cylindricalRegularityDecision",
         "cylindricalCrossRegularity",
-        "cylindricalRetyping"
+        "cylindricalRetyping",
+        "cylindricalAlignedRegularityPromotion20261206"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Unconditional/CylindricalRegularity/StationaryMain.lean",
-          "declaration": "family_stationary_levelRegular",
-          "line": 69,
-          "materialHypotheses": "Zero-Hamiltonian baseline, admissible family, embedded Lagrangian sides with given ranges, finitely many baseline chords, transverse intersections, baseline chords outside the closure of the free region; a member selection; a weight below the cap and inside the window.",
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Aligned/Stationary.lean",
+          "declaration": "retained_outgoing_stationary_actual_cap",
+          "line": 100,
+          "materialHypotheses": "EndMembers hQ, NativeCylindricalTestWindow W, EndCollar hU; applies Stationary.exists_stationaryRegular_cap to (p, b) ↦ retainedData hQ W p s b over A₀ s and frozenSet hQ W s.",
           "role": "proof"
         },
         {
-          "path": "JainFirst/Unconditional/CylindricalRegularity/StationaryMain.lean",
-          "declaration": "stationaryRegularity",
-          "line": 118,
-          "materialHypotheses": "None (instance over the Cayley seed references).",
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Aligned/Stationary.lean",
+          "declaration": "retained_incoming_stationary_actual_cap",
+          "line": 166,
+          "materialHypotheses": "EndMembers hQ, NativeCylindricalTestWindow W, EndCollar hU, proper stage edge ∉ s; applies Stationary.exists_stationaryRegular_cap to (p, b) ↦ retainedData hQ W p s b over A₀ s and frozenSet hQ W s.",
           "role": "proof"
         },
         {
-          "path": "JainFirst/Unconditional/CylindricalRegularity/Stationary/Main.lean",
-          "declaration": "family_stationary_cap",
-          "line": 81,
-          "materialHypotheses": "Zero-Hamiltonian baseline, admissible family, embedded Lagrangian sides with given ranges, finitely many baseline chords, transverse intersections, baseline chords outside the closure of the free region.",
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Aligned/Stationary.lean",
+          "declaration": "retainedStationaryActualRegularity",
+          "line": 231,
+          "materialHypotheses": "EndMembers hQ, W, EndCollar hU; finite minimum over all stages and proper stages yields one (p, b)-uniform cap β > 0 before δ, p, b.",
           "role": "proof"
         },
         {
-          "path": "JainFirst/Unconditional/CylindricalRegularity/Stationary/Family.lean",
-          "declaration": "exists_stationaryRegular_cap",
-          "line": 83,
-          "materialHypotheses": "A zero-Hamiltonian family over any parameter type with the hypotheses of the family Fredholm theorem.",
-          "role": "proof"
-        },
-        {
-          "path": "JainFirst/Unconditional/CylindricalRegularity/Interfaces.lean",
-          "declaration": "StationaryActualRegularity",
-          "line": 303,
-          "materialHypotheses": "Definition: the realized-chart regularity of the stationary class, cap form.",
+          "path": "JainFirst/Unconditional/CylindricalRegularity/Aligned/Stationary.lean",
+          "declaration": "retainedStationaryRegularity",
+          "line": 275,
+          "materialHypotheses": "EndMembers hQ, W, EndCollar hU; full blueprint statement RetainedStationaryRegularity hQ W (CrossBlock.LevelRegular for every 0 < δ < β, p, b, and member selection with δ < η).",
           "role": "proof"
         }
       ]
@@ -45307,7 +45296,12 @@
     "JainFirst/Pairwise/NativeSelectedStageNativeQuotientCoverageAudit.lean": "b2ca8a91d7e31f5bd2cf9bd98b7e451d33fcfb3d8bce9cc1d0609716ea2d3d74",
     "JainFirst/Native/StripQuotientChartAssembly.lean": "5e02da8a786b7aedea32dbabb65701bbd1eea938e6995200acfe34a52ed57608",
     "JainFirst/Native/StripCenterRegularNeighborhood.lean": "0c729bb1bde1152ecfaff31fbb9c8da7c6f85b98d7aea8fc939b6fd4f9013d63",
-    "JainFirst/NativeInterface/V2/StripSectionChartRestriction.lean": "2c0d74c98b0bf06551d92d116398dba3f7ed9a2c3620ea17592f61b7b7d69110"
+    "JainFirst/NativeInterface/V2/StripSectionChartRestriction.lean": "2c0d74c98b0bf06551d92d116398dba3f7ed9a2c3620ea17592f61b7b7d69110",
+    "JainFirst/Unconditional/CylindricalRegularity/Aligned/Interfaces.lean": "aec5780d15451f83a55b5305abaafd19cca441bcaf14174ed9c0e1fb4a7c71ab",
+    "JainFirst/Unconditional/CylindricalRegularity/Aligned/Stationary.lean": "cf904c67cc41ec73ddb5d1364d0ff256b6b9494ae19ffc1f3fcfdd22f5f75612",
+    "JainFirst/Unconditional/CylindricalRegularity/Aligned/Main.lean": "414009868bdfd07c40444bc4531d096c1e87c6cfde8e125a679d7f2b70c640e6",
+    "JainFirst/Unconditional/CylindricalRegularity/Aligned/Audit.lean": "4ffb49d6e2ad6f444d3d6c00ce5bce26dece453ae1726fc5d4336161c1bf2c8c",
+    "JainFirst/Unconditional/CylindricalRegularity/Aligned/Cross.lean": "1c8521313411f73c5d5a67995cbb48b8cdd6ef07a89fa3995572a695fac8cf00"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -47571,5 +47565,41 @@
     "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the seven implementation modules and the audit module; the audit module enforces the three standard axioms for the twelve public heads.",
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/proper-stage-native-quotient-coverage-before.json"
+  },
+  "cylindricalAlignedRegularityPromotion20261206": {
+    "date": "2026-12-06",
+    "request": "Promote cylindrical-test-curves--stationary-regularity and cylindrical-test-curves--cross-regularity to Formalized on the literal retained two-parameter families retainedFamily hQ W p s / retainedData hQ W p s b, preserving all existing seed formalizations, node statements, assumptions, arrows, and frozen positions; keep cylindrical-test-curves--all-strip-regularity Open with honest consumer-fit evidence.",
+    "actions": [
+      "cylindrical-test-curves--stationary-regularity",
+      "cylindrical-test-curves--cross-regularity",
+      "cylindrical-test-curves--all-strip-regularity"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "Formalized stationary regularity (retainedStationaryRegularity, one (p, b)-uniform cap β > 0 preceding δ, p*, selections, and b) and cross regularity (retainedCrossRegularAt_of_jointWindows at the exact retained JointCountWindow weight δ with zero extra cap, plus unconditional retainedCrossRegularity via joint_count_cap) for the literal retained two-parameter cylindrical families under JainFirst/Unconditional/CylindricalRegularity/Aligned/. All five additive modules passed strict leanq builds (-DwarningAsError=true, 0 missing dependency artifacts, matching current-SHA receipts), 22 enforced standard-three axiom guards (all 21 public theorems + physicalSections_of_uniformStripFamily, with all 9 statement definitions in Interfaces.lean transitively and independently verified standard-3), 7-module joint-import / end-to-end non-vacuity check, and independent full-contract referee review.",
+    "arrowsAdded": 0,
+    "statusCountsBefore": {
+      "proved": 489,
+      "open": 114,
+      "conditional": 5
+    },
+    "reviewBasis": "Strict leanq builds (-DwarningAsError=true, Lean v4.36.0) for all 5 additive modules under JainFirst/Unconditional/CylindricalRegularity/Aligned/, 22 enforced #guard_msgs standard-3 axiom guards in Aligned/Audit.lean (covering 21/21 public theorems and physicalSections_of_uniformStripFamily, plus transitive and independent verification of all 9 statement definitions in Interfaces.lean), joint-import check with CylindricalRegularity.Main, StationaryMain, CylindricalAlignedMembers.Fredholm, and NativeCylindricalRetainedDiagonalTransfer, and independent full-contract & same-witness referee audit (PASS WITH MINOR NOTES for both actions).",
+    "verification": "Strict leanq builds (exit 0, -DwarningAsError=true, zero missing dependency artifacts, build_missing.py --list = 0 module(s) to build) on all 5 additive modules; 22/22 enforced standard-three axiom guards ([propext, Classical.choice, Quot.sound]) in JainFirst/Unconditional/CylindricalRegularity/Aligned/Audit.lean; independent full-contract, same-witness, and live 7-module end-to-end non-vacuity referee review.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/cyl-aligned-regularity-before.json",
+    "laneReceipts": {
+      "cylindrical-test-curves--stationary-regularity": {
+        "path": "blueprint/evidence/cylindrical-aligned-stationary-regularity.json",
+        "sha256": "af54ed2ed0d37bc6fc2e1b2a2850c2ce746cd60af6d80a7be69e82ff6d28ffe8"
+      },
+      "cylindrical-test-curves--cross-regularity": {
+        "path": "blueprint/evidence/cylindrical-aligned-cross-regularity.json",
+        "sha256": "dfb27083cf2d9345f257f371291e9ce00f3d1aff25433167b07c48233a2938e5"
+      }
+    },
+    "refereeCopy": {
+      "path": "blueprint/evidence/cylindrical-aligned-regularity-referee.md",
+      "sha256": "fc3f0026ff96e0b1080cdb1eeb90877d518a953ecff5c354a0bbf55e9d98c782"
+    }
   }
 }

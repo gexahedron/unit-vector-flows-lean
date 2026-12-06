@@ -68,23 +68,67 @@ are historical log/cache observations, with **zero owned strict-root and zero
 required affected-replay credit**, not final proof acceptance or recovered local
 raw receipts.
 
-The current execution venue is the separately reviewed fourth hosted attempt,
+The fourth hosted attempt,
 [run 47630809739](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47630809739),
-using workflow commit `fdfc79d67a05101baa8ad48c4529ddfbae540e33`, workflow tree
-`db07ea3951506187bdd842d2efd9170fd24a2324`, and immutable proof source commit
-`1cabafaff1e8a0c9833e419511dd08a774218a27`. It uses the same reviewed implementation
-fingerprint and pinned Lean 4.36.0 distribution. The three inherited modules in
-the failure histories above now use isolated 10,000 MiB compiler caps; the builder
-and offline verifier require the same exact commands. Cache restoration now tries
-the exact source/compiler epoch's `-run-` generation prefix before the original
-unsuffixed fallback. The fourth run's actual selected cache and restored-module
-count have not yet been observed in its log at this refresh. Incremental cache
-generations remain confined to that exact epoch. This repair changes no Lean
-proof and weakens no strict compiler, source-replay, axiom or evidence-acceptance
-gate.
+used workflow commit `fdfc79d67a05101baa8ad48c4529ddfbae540e33` and workflow tree
+`db07ea3951506187bdd842d2efd9170fd24a2324`. Its completed provider log again reports
+restoration of the original unsuffixed legacy cache and 8,962 initially reused
+modules, despite the visible restore inputs listing the same-epoch `-run-`
+generation prefix first. Thus the intended generation priority did not restore
+the previous 9,413-module checkpoint; the discrepancy's root cause is not
+established by that log. The run completed 586 fresh inherited project modules
+and reached 9,548 of 11,608 modules, including 1,256 project modules. All three
+previously isolated modules passed. Two inherited modules then failed with the
+exact interpreter `lean::memory_exception` diagnostic:
+`JainFirst.Pairwise.TrineKleinHilbertFamily` and
+`JainFirst.PaperFaithful.Pearl2.TrineMaslovTwoMarkedInverse`.
 
-**Completion and acceptance of the fourth attempt remain pending at this
-refresh.** Its required scope is eleven fresh strict roots and fourteen fresh
+The fourth run saved a same-epoch checkpoint of 290,125,059 bytes and uploaded an
+explicitly invalid proof-evidence artifact because the full driver gate remained
+incomplete. Its completed log contains no successful owned strict-root or
+required affected-replay invocation, so it supplies **zero owned strict-root and
+zero required affected-replay credit**. The recovered provider-log summary has
+SHA-256 `203183e90cf354af29d89c20edfad5959ab818b0c18b927e2a4064dedd792af7`;
+its bundled raw provider records and log match their recorded hashes. The run's
+replay-status file and artifact contents were not downloaded or adopted for this
+refresh. These are historical failure and progress observations, not proof
+acceptance or recovered local compiler receipts.
+
+The current execution venue is the activated fifth hosted attempt,
+[run 47634734963](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47634734963)
+and [job 146035145022](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47634734963/job/146035145022),
+using reviewed workflow commit `49d72d46b34dda176691b6569e4bd24773d4335f`, workflow
+tree `68c0422932199ae7df6699c711b542ba22e5fc4f`, and immutable proof source commit
+`1cabafaff1e8a0c9833e419511dd08a774218a27`. It uses the same reviewed implementation
+fingerprint and pinned Lean 4.36.0 distribution. The bounded retry code was
+previously published as an unactivated draft and is now activated in this run;
+the draft's historical non-activation record is not a claim about this current
+execution.
+
+The reviewed retry permits one isolated 10,000 MiB attempt for an inherited
+project module with an unchanged 4,096 or 6,144 MiB baseline only after its exact
+observed memory diagnostic and failed direct-compiler receipt. It drains the
+queue, rechecks unchanged inputs and requires the recorded resource admission;
+it preserves the original failed receipt and log bytes in the retry evidence.
+Owned strict roots, external modules and modules already at 10,000 MiB do not
+enter this path. Independent code/package review, fifteen synthetic tests and
+twenty-three tamper variants checked by both receipt policies support this
+resource-control change. Those synthetic checks supply no Lean proof credit.
+The full source/compiler epoch, strictness, fresh-output, recursive-replay, axiom
+and evidence-acceptance gates remain unchanged.
+
+The fifth run's actual restored cache, restored-module count and eventual result
+have not yet been observed at this refresh. Its workflow retains the ordered
+generation-prefix/legacy restore inputs; the fourth run's contrary restore
+observation remains unresolved. A separate workflow-only contingency naming
+the exact fourth-run cache checkpoint is being prepared; it is not part of this
+active fifth run. No successful cache-order repair or final proof acceptance is
+inferred from activation.
+
+**Completion and acceptance of the fifth attempt remain pending at this
+refresh.** This opening execution history supersedes run-status references in
+the earlier mathematical compatibility checkpoints below. Its required scope
+is eleven fresh strict roots and fourteen fresh
 recursive source replays, whose union contains twenty-one distinct modules.
 Every attempt clears those outputs and receipts before compilation. The new
 separate candidate format must preserve all six outputs for each of those
@@ -343,6 +387,31 @@ claims no additional status credit for them. The fourth hosted conservation
 run and its provider, offline and final-checkout acceptance remain pending as
 described above. No conservation hypothesis, fingerprint, paper passage or
 other contributor's lane is changed by this compatibility refresh.
+
+### Latest compatibility checkpoint: main `25c6a09`
+
+Reviewed main `25c6a09df9f53d61788f7c3042b6f4b88a4789dc` is merged at proof HEAD
+`3446f763d09d4c937a1514164f627f11d0fe1819`. Earlier compatibility checkpoints
+retain their dated scope. All 3,316 project source hashes in the recorded
+11,608-module conservation DAG still match; external dependency pins and all
+three root configurations are unchanged. The six added Lean modules lie
+outside that DAG and its import list; no existing Lean source changes. The
+three reviewed action contracts, implementation/audit sources, unique
+fingerprint and fifteen integration anchors remain unchanged or valid. The
+integration baseline check passes. Frozen records, lock, layout, layout areas,
+manuscript, builder and template are unchanged relative to `19b9519`.
+
+The graph has 608 actions and 1,404 arrows: 491 Formalized, 112 Open and
+5 Conditional. Preserve the newly Formalized retained-family stationary and
+cross regularity; their all-strip consumer receives evidence and remains Open.
+
+`Analysis.index_eq_of_local_section_morphism` now supplies abstract derivative
+index transport from an actual local commuting section equation, a source
+change with invertible derivative, a fixed bounded linear target isomorphism
+and matching centres. It constructs none of those changes or equations for
+the prescribed base charts and has no current consumer outside its own file.
+The remaining base obligation is that concrete chart/change/equation
+attachment. This checkpoint adds no compiler credit or status promotion.
 
 ## Historical local verification observations (before the workspace reset)
 

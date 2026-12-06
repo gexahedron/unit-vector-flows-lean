@@ -27,8 +27,8 @@ import zipfile
 
 REPOSITORY = 'gexahedron/unit-vector-flows-lean'
 REPOSITORY_ID = 1477884363
-WORKFLOW_COMMIT = 'fdfc79d67a05101baa8ad48c4529ddfbae540e33'
-WORKFLOW_TREE = 'db07ea3951506187bdd842d2efd9170fd24a2324'
+WORKFLOW_COMMIT = '49d72d46b34dda176691b6569e4bd24773d4335f'
+WORKFLOW_TREE = '68c0422932199ae7df6699c711b542ba22e5fc4f'
 WORKFLOW_PATH = '.github/workflows/base-conservation-validation.yml'
 BRANCH = 'codex/base-conservation-verification-20261206-33b22'
 HELPER_PREFIX = '.github/scripts/base-conservation/'
