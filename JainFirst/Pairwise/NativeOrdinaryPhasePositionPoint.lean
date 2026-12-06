@@ -47,9 +47,10 @@ local notation "phys" => stripMap u.map
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
-variable (S : SpatialStripTube Iₛ (M := P) δ
-  (mixedStageCompatibleCoreSpatialPlanes G φ axes m T))
-  (hTube : S.compactTube = mixedStageCompatibleCoreSpatialCompactTube G φ axes m T)
+variable (S : SpatialStripTube (sphereProductModel (Dart E)) (M := Dart E → UnitSphere) δ
+  (mixedStageCompatibleCoreSpatialPlanes G φ axes (MixedStageCompatibleCoreMap.ofStrip G u) T))
+  (hTube : S.compactTube = mixedStageCompatibleCoreSpatialCompactTube G φ axes
+    (MixedStageCompatibleCoreMap.ofStrip G u) T)
 
 private theorem ordinarySpatialTube_frame_zero {z : Point} (hz : z ∈ closedStrip) :
     (S.frame 0 z : Fibre ≃L[ℝ] Fibre) = S.tube_frame z 0 (mem_ball_self S.radius_pos) := by

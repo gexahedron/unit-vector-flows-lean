@@ -112,9 +112,10 @@ theorem exists_ordinarySpatialAveragedKernel
     rw [(hEq _ hPoint).self_of_nhds]
 
 
-variable (S : SpatialStripTube Iₛ (M := P) δ
-  (mixedStageCompatibleCoreSpatialPlanes G φ axes m T))
-  (hTube : S.compactTube = mixedStageCompatibleCoreSpatialCompactTube G φ axes m T)
+variable (S : SpatialStripTube (sphereProductModel (Dart E)) (M := Dart E → UnitSphere) δ
+  (mixedStageCompatibleCoreSpatialPlanes G φ axes (MixedStageCompatibleCoreMap.ofStrip G u) T))
+  (hTube : S.compactTube = mixedStageCompatibleCoreSpatialCompactTube G φ axes
+    (MixedStageCompatibleCoreMap.ofStrip G u) T)
 
 include hTube in
 /-- The supplied compact test has a globally smooth scalar realization whose shift
