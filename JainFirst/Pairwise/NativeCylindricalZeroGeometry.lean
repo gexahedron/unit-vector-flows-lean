@@ -100,6 +100,7 @@ theorem value_mem_geometric {b : StripW1p δ planes 4} (hb : b ∈ region C) (w 
     C.S.fullBoundedValue b w ∈ ball (0 : E) T.radius :=
   ball_subset_ball (radius_le_geometric C) (value_mem_radius C hb w)
 
+include u F in
 /-- The retained finite jets are smooth on the entire physical closed strip. -/
 theorem background_smooth : ContDiffOn ℝ ∞ (C.background : Point → Jets) closedStrip := by
   have hχ : ContDiffOn ℝ ∞ χ closedStrip :=
@@ -139,6 +140,7 @@ theorem tube_eq (w : Point) (x : E) :
     C.S.tube (w,x) = T.tube ((stripParameter w.1,chordParameter w.2),x) := by
   rw [← C.S.compactTube_pullback, C.compactTube_eq]
 
+include u F in
 /-- The finite formula reads the same physical tube on the retained
 geometric displacement ball. -/
 theorem readout_eq_tube (w : Point) (x : E) (hx : x ∈ ball (0 : E) T.radius) :
@@ -146,6 +148,7 @@ theorem readout_eq_tube (w : Point) (x : E) (hx : x ∈ ball (0 : E) T.radius) :
   rw [tube_eq u F C]
   exact (T.exact_readout _ x hx).symm
 
+include u F in
 /-- The exact finite ambient readout of every state in the original local
 region, including its genuine vertical left inverse. -/
 def physicalReadout (hZero : ∀ t x, A.hamiltonian (t,x) = 0)

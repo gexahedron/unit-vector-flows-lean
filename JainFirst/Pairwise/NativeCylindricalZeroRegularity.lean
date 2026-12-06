@@ -73,6 +73,7 @@ local instance zeroRegularityFeatureFinite : FiniteDimensional ℝ (Point →L[�
 local instance zeroRegularityJetsProper : ProperSpace Jets :=
   FiniteDimensional.proper ℝ Jets
 
+include u F h₀ h₁ in
 /-- Actual moving-plane traces pass through the original nonlinear tube
 to both literal brane embeddings. This holds before imposing the equation. -/
 theorem finite_boundaries (hδ : 0 ≤ δ) (b : StripW1p δ Planes 4) (hb : b ∈ region C)
@@ -129,6 +130,7 @@ theorem finite_boundaries (hδ : 0 ≤ δ) (b : StripW1p δ Planes 4) (hb : b �
       _ = _ := (mfderiv_comp_apply x₁ (i.contMDiff.mdifferentiableAt (by simp))
         (j₁.contMDiff.mdifferentiableAt (by simp)) a₁).symm
 
+include u F h₀ h₁ in
 /-- An arbitrary zero of the unchanged completed equation supplies the
 weak CR predicate needed by the actual boundary bootstrap. -/
 theorem zero_weak (hδ : 0 ≤ δ) (b : StripW1p δ Planes 4) (hb : b ∈ region C)
@@ -144,6 +146,7 @@ theorem zero_weak (hδ : 0 ≤ δ) (b : StripW1p δ Planes 4) (hb : b ∈ region
     C.background C.U C.U_open C.principal C.zerothResidual
     C.principal_smooth C.zerothResidual_smooth hδ C.background_mem hBase b hb.1 hz
 
+include u F h₀ h₁ in
 /-- Every small completed zero has the literal original smooth map,
 original raw weighted jet and original pointwise equation. -/
 theorem zero_regular (hZero : ∀ t y, A.hamiltonian (t,y) = 0) (hδ : 0 ≤ δ)
@@ -198,6 +201,7 @@ private theorem compact_boundary_of_finite
     ⟨lt_of_le_of_ne s.property.1 (Ne.symm hs₀),lt_of_le_of_ne s.property.2 hs₁⟩
   simpa only [stripParameter_finiteStripParameter s hsI] using hfinite (finiteStripParameter s)
 
+include u F h₀ h₁ in
 /-- Both boundary supports hold on their entire original compactified
 edges; the corner values follow from the complete unchanged chord paths. -/
 theorem full_boundaries (hRange₀ : range j₀ = L₀) (hRange₁ : range j₁ = L₁)

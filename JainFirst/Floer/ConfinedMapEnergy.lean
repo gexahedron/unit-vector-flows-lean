@@ -45,6 +45,7 @@ variable {E H M W : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "Point" => (ℝ × ℝ)
 local notation "Square" => (ChordInterval × ChordInterval)
 
+include normalize hO hNormalize hImage hLeft in
 /-- Bound the actual geometric density on a specified compact image.
 The input is a map satisfying the equation, with no energy assumption. -/
 theorem exists_stripDensity_bound_on_compact {K : Set M} (hK : IsCompact K) :
@@ -104,6 +105,7 @@ theorem exists_stripDensity_bound_on_compact {K : Set M} (hK : IsCompact K) :
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hJs (norm_nonneg _)) hC.le
     _ = (C * D') * ‖s‖ ^ 2 := by ring
 
+include normalize hO hNormalize hImage hLeft in
 /-- A compactified solution with square-integrable actual ambient
 longitudinal derivative has finite original geometric energy. Neither
 the target nor its entire ambient image is required to be compact. -/

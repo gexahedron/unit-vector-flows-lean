@@ -67,6 +67,7 @@ local notation "Features" => CobordismFixedBoundaryFeatures E W
 local notation "Jets" => CobordismFixedBoundarySpatialJets E W
 local notation "χ" => cobordismFixedBoundary_physicalFeatures i u.map F.matrix
 
+include u F in
 private theorem feature_velocity_bound (w : Point) (hw : w ∈ openStrip) :
     ‖fderiv ℝ χ w (1, 0)‖ ≤ ‖C.background‖ := by
   have h := congrArg (fun a : Jets ↦ a.2) (C.background_exact w (Ioo_subset_Icc_self hw))
@@ -77,6 +78,7 @@ private theorem feature_velocity_bound (w : Point) (hw : w ∈ openStrip) :
     simpa [Prod.norm_def] using ((C.background w).2).le_opNorm ((1, 0) : Point)
   exact he.trans ((norm_snd_le (C.background w)).trans (C.background.norm_coe_le_norm w))
 
+include u F in
 private theorem centre_readback :
     EqOn (i ∘ stripMap u.map) (fun w ↦ T.smoothReadout (χ w, (0 : E))) closedStrip := by
   intro w _

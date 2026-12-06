@@ -68,11 +68,13 @@ local notation "Λ" => T.smoothReadout
 local notation "J" => spatialAmbientStructure i C.normalize A.complexStructure
 local notation "dι" => mfderiv I 𝓘(ℝ, W) i
 
+include u F in
 theorem valueFeature_eq (w : Point) (hw : w ∈ closedStrip) (x : E) :
     cobordismFixedBoundary_valueFeature (C.background w,x) = (χ w,x) := by
   rw [cobordismFixedBoundary_valueFeature, C.background_exact w hw]
   rfl
 
+include u F in
 theorem timedValue_eq (w : Point) (hw : w ∈ closedStrip)
     (x : E) (hx : x ∈ ball (0 : E) T.radius) :
     cobordismFixedBoundary_timedValue Λ (C.background w,x) =
@@ -82,6 +84,7 @@ theorem timedValue_eq (w : Point) (hw : w ∈ closedStrip)
     C.background_exact w hw]
   exact Prod.ext (congrArg Subtype.val (projIcc_of_mem zero_le_one hw)) rfl
 
+include u F in
 /-- The literal finite vertical derivative is the original spatial
 frame inverse, followed by the actual ambient inclusion derivative. -/
 theorem vertical_eq_tube (w : Point) (x : E)
@@ -105,6 +108,7 @@ theorem vertical_eq_tube (w : Point) (x : E)
   exact (DFunLike.congr_fun hf.fderiv.symm v).trans
     ((DFunLike.congr_fun he.fderiv_eq v).trans hm)
 
+include u F in
 /-- The geometric left inverse reads precisely the retained native
 frame, on every tangent vector at the same displaced point. -/
 theorem read_eq_tube (w : Point) (x : E)
@@ -119,6 +123,7 @@ theorem read_eq_tube (w : Point) (x : E)
   rw [← h]
   exact cobordismFixedBoundary_globalReadout_left (T.readout_deriv_injective _ x hxT) (e v)
 
+include u F in
 /-- The feature derivative holding the coordinate fixed is exactly the
 horizontal derivative of the same original physical tube. -/
 theorem horizontal_eq_tube (w : Point) (hw : w ∈ openStrip) (x : E)
@@ -159,6 +164,7 @@ private theorem complex_eq_tube (w : Point) (x : E) (v : TangentSpace I (C.S.tub
     C.O_open i.contMDiff C.normalize_smooth
     (fun y _ ↦ C.ambientInclusion (mem_range_self y)) C.normalize_left w.2 _ v
 
+include u F in
 theorem principal_eq_pair (w : Point) (hw : w ∈ closedStrip)
     (x : E) (hx : x ∈ ball (0 : E) (radius C)) :
     C.principal (C.background w,x) = C.S.pairPrincipalInFrame A w x := by
@@ -175,6 +181,7 @@ theorem principal_eq_pair (w : Point) (hw : w ∈ closedStrip)
     read_eq_tube u F C w x hxS hxT]
   rfl
 
+include u F in
 theorem residual_eq_pair (hZero : ∀ t y, A.hamiltonian (t,y) = 0)
     (w : Point) (hw : w ∈ openStrip) (x : E) (hx : x ∈ ball (0 : E) (radius C)) :
     C.zerothResidual (C.background w,x) = C.S.pairZerothResidualInFrame A w x := by
@@ -190,6 +197,7 @@ theorem residual_eq_pair (hZero : ∀ t y, A.hamiltonian (t,y) = 0)
     horizontal_eq_tube u F C w hw x hxS hxT (0,1), complex_eq_tube u F C, ← map_add]
   exact read_eq_tube u F C w x hxS hxT _
 
+include u F in
 /-- Both completed coefficients agree with the literal original physical
 equation at every point of the same retained local fibre ball. -/
 theorem coefficients (hZero : ∀ t y, A.hamiltonian (t,y) = 0)
