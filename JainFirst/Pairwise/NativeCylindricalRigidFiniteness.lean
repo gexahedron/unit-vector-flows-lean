@@ -46,7 +46,7 @@ local notation "Xₘ" D:max => CobordismFixedBoundaryAmbient (D → UnitSphere)
 local notation "Iₘ" D:max => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))
 local notation "nativeForm" D:max => (GraphTrace.nativeLiftedCollarForm.prod (sphereProductForm D))
-local notation "hω" D:max => (SmoothTwoForm.IsSymplectic.prod cylindricalTraceAmbientForm_isSymplectic
+local notation "hω" D:max => (SmoothTwoForm.IsSymplectic.prod GraphTrace.cylindricalTraceAmbientForm_isSymplectic
   (sphereProductForm_isSymplectic D))
 
 local instance cylindricalRigidFinitenessExponent : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩

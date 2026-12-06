@@ -118,7 +118,9 @@ The table is the exact current source-review snapshot. It must be refreshed afte
 
 This review includes the corrected `nonneg_of_mul_nonneg_right` application with `Real.pi_pos` in `Profiles`, the compactness comment in `Finiteness`, and `Aligned`'s explicit `SmoothEmbedding.coe_ofIsSmoothEmbedding` rewrites and clarified incoming condition `edge ∉ s` (including `s = ∅`); the rewrites match the existing FactorContracts bridge and retain the same embeddings and theorem statements.
 
-The `frontier_review` subagent independently reviewed the final `Profiles` correction, which proves `i = 0` for the existing `i : Fin (0 + 1)` using `Fin.ext`, `i.isLt`, and `omega`, then rewrites the same residual-window condition with that equality. It replaces the failed singleton-instance search with a local finite-index proof; the chosen centre, profile, theorem statements, imports, and hypotheses are unchanged. Its strict retry remains pending, and the preserved failed attempt receives no proof credit.
+The `frontier_review` subagent independently reviewed the final `Profiles` correction, which proves `i = 0` for the existing `i : Fin (0 + 1)` using `Fin.ext`, `i.isLt`, and `omega`, then rewrites the same residual-window condition with that equality. It replaces the failed singleton-instance search with a local finite-index proof; the chosen centre, profile, theorem statements, imports, and hypotheses are unchanged. The corrected `Profiles` source passed its fresh strict retry in 149.286 seconds, and `ProfilesLiteral` passed in 62.579 seconds. The same reviewer independently checked both successful strict receipts, stable input snapshots, current source/configuration/compiler hashes, all six current output hashes, and bound empty logs. The preserved failed attempt receives no proof credit; complete-package acceptance remains pending.
+
+The `frontier_review` subagent independently checked the one-name qualification in `Finiteness`'s local `hω` notation: `GraphTrace.cylindricalTraceAmbientForm_isSymplectic`. Its public owner is `NativeCylindricalTraceArea`, already reachable through an entirely public import chain. The correction resolves the declared namespace of the same native product symplectic witness; imports, theorem statements, hypotheses, the native form, and quotation-precheck settings are unchanged. The fresh strict retry remains pending, and the failed unqualified attempt receives no proof credit.
 
 The `Necks` review also covers explicit `chordStart`/`chordFinish` endpoint forms and a direct public import of the existing `Strip.longitudinalWindowMass` owner, with no theorem statement changes.
 
@@ -132,7 +134,7 @@ The `paper_gap_scout` subagent independently reviewed the corrected final `hw` b
 | `JainFirst/Pairwise/NativeCylindricalRigidNecks.lean` | `b20ce0c63b35a10d30a5e9e28f6efb314e07dbd06eeb4c8dfeb04d072240b6c8` |
 | `JainFirst/Pairwise/NativeCylindricalRigidConvergence.lean` | `8ef6ca3bf5e770f097dbf9e17845106a82bf23034fa99d46f5711663e1806070` |
 | `JainFirst/Pairwise/NativeCylindricalRigidIsolation.lean` | `db35cfe5e9fb18cf90228bdddb0400f2ce0344d366580da855ec03113f021a07` |
-| `JainFirst/Pairwise/NativeCylindricalRigidFiniteness.lean` | `6b1bf8ea9b1dd9777942059ae5dec0034e1a5b0c34902170157944fe6a75aba8` |
+| `JainFirst/Pairwise/NativeCylindricalRigidFiniteness.lean` | `24712a4fcb73104792589ad310fdbad839ab031bb2309d4105d5275d52a4a76e` |
 | `JainFirst/Pairwise/NativeCylindricalRigidFinitenessLiteral.lean` | `eff0a10063895b035a9f5ac213c56da3dccda0a9c18a73c79eff945819e8bb51` |
 | `JainFirst/Pairwise/NativeCylindricalRigidAligned.lean` | `96cce3e5b3cfc785abe8ec33016401f714252a2fa1050764f21e0e51330431b7` |
 | `JainFirst/Pairwise/NativeCylindricalRigidIsolationAudit.lean` | `6b10d4aeb5b43ee3ef704f5beb6dc828c31daa076aa43e9451fdb0cb78766a2c` |

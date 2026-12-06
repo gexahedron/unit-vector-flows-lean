@@ -5,7 +5,8 @@
 
 **Verification is pending.** This is a source-reviewed draft. Isolation,
 its focused audit, complete exterior-neck control, whole-strip convergence,
-and index-one no concentration have passed fresh strict checks: five of
+index-one no concentration, the single-profile theorem, and its literal
+cylindrical specialization have passed fresh strict checks: seven of
 the eleven new roots. The corrected sphere-cost module and its existing
 mass audit have also passed two of the four auxiliary strict gates.
 The remaining roots and comprehensive audit are still being checked.
