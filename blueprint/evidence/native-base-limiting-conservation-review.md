@@ -111,10 +111,12 @@ prose. It changes no existing Lean proof, configuration or graph contract.
 The new module constructs a certified Fredholm completed physical section for
 every actual base strip at the retained weight. Its observed-quotient and
 chart-coverage results explicitly assume surjectivity of that exact certified
-section. It does not discharge that onto premise or identify that section with
-this review's indexed base chart. The corresponding onto transfer and native
-quotient/index attachment therefore remain separate open work; no credit for
-them is inferred from this conservation review.
+section. That explicit parameter is not an outstanding surjectivity theorem:
+the existing `BaseCorrection.Onto.baseSectionOnto` supplies it for every such
+certified section under the same original-packet and base-cap hypotheses, as
+spelled out in the current compatibility review below. This composition does
+not identify that section with this review's indexed base chart. The required
+comparison of those chart derivatives remains separate from conservation.
 
 ### Compatibility with the merged cylindrical rigid-finiteness contribution
 
@@ -137,7 +139,7 @@ The complete records and reviewed hashes of `energy-equality`,
 upstream graph retains 607 nodes and 1,392 prerequisite arrows. Its one changed
 action, `cross-block-equation--rigid-finiteness`, is now Conditional on the original
 same-selection relative energy-index identity and all-strip regularity. The
-current totals are therefore 487 Formalized, 115 Open and 5 Conditional. Preserve
+totals at that checkpoint were 487 Formalized, 115 Open and 5 Conditional. Preserve
 that contributor's conditional proof credit, hypotheses and recovery-evidence
 limits; this review does not broaden them.
 
@@ -149,7 +151,7 @@ derived from the integration baseline; no integration-helper change is required.
 The conservation status changes remain subject to the pending hosted and final
 acceptance gates above.
 
-### Compatibility with the added index and joint-cap formulas
+### Historical compatibility checkpoint: index and joint-cap formulas
 
 The next reviewed upstream checkpoint is
 `9fc06f4be5705c571a337aa42af89cadc12f5294`, merged into proof HEAD
@@ -164,6 +166,8 @@ three reviewed action records, 607-node/1,392-arrow graph and 487/115/5 status
 totals are unchanged. The metadata integration baseline and all fifteen
 documentation anchors remain valid. These are source/contract compatibility
 checks, not a new local compiler replay or acceptance of the pending hosted run.
+The statements below describe those modules at that checkpoint; the current
+composition and remaining scope are updated in the following subsection.
 
 `Native.StripObservedIsolatedIndex` proves that an open chart at an isolated
 point, centred at zero in a real normed vector-space model, has zero model
@@ -180,12 +184,15 @@ consumer. Its proper-stage theorem `selectedStage_index_one_of_isolated` was
 already available for the same retained section under its onto hypothesis. The
 remaining empty-stage conclusion names the derivative of the realized base
 product chart from `mixed-regularity--base-stage`. The earlier certified-section
-quotient producer still assumes onto for its exact `CompletedPhysicalSection`.
-Combining that producer with the new generic theorem would identify the index
+quotient producer has an onto parameter for its exact `CompletedPhysicalSection`,
+discharged by the existing same-packet certified-section onto theorem. Combining
+those APIs with the generic isolated-chart theorem gives the route to the index
 of that certified section; it does not identify it with the prescribed realized
-base product chart or this contribution's `selectedBaseSection`. Thus the
-remaining obligation is the exact base chart/onto/quotient attachment and its
-required index comparison, not the generic isolated-chart dimension argument.
+base product chart or this contribution's `selectedBaseSection`. The remaining
+consumer obligation is the prescribed base-chart/index attachment, including
+any comparison with that certified section or a direct construction on the
+prescribed chart. It is not a missing certified-section onto theorem or a
+missing generic isolated-chart dimension argument.
 No such comparison is silently added as a conservation hypothesis.
 
 `Pairwise.NativeBaseStageRelativeIndexAttachment` proves the exact normalized
@@ -195,10 +202,11 @@ finite-dimensional kernel. Its `baseProductSectionChart_index` applies that sum
 to the literal `baseProductSectionChart` constructor at the matching normalized
 centre, with the supplied local derivative identities; it does not construct
 those local onto hypotheses. These are proved analytic
-constituents of `local-index-gluing--base-stage`; they do not supply the local
-native relative Maslov identification for the literal source-minus-matched-chain
-closed class or compare an independently selected chart with our retained local
-index witnesses. Our existing product Fredholm/index theorem needs local
+constituents of `local-index-gluing--base-stage`. That module alone did not
+supply a native relative Maslov formula or compare an independently selected
+chart with our retained local index witnesses; the later energy-to-Maslov
+formula and its composition with our local system are recorded below.
+Our existing product Fredholm/index theorem needs local
 Fredholmness, without an onto premise, so the new result is not a replacement
 that removes an assumption from this conservation proof.
 
@@ -209,14 +217,132 @@ Its selector form preserves an arbitrary supplied `Acceptance δ` without later
 shrinking the selected weight. The continuation specialization adds the proved
 package for the original seed references; it does not transport that package to
 every `Q.data p` or complete the full retained-member spectral/continuation
-attachment required by `cylindrical-test-curves--end-family-weight-cap`.
+attachment required by `cylindrical-test-curves--end-family-weight-cap` at this
+checkpoint. The subsequent member spectral addition is recorded below.
 
 The upstream evidence records strict checks and standard-three axiom guards for
 these additions; their compiler outputs are not adopted by this review. Their
 proof credit and the active Quadradot base/index/cap and cylindrical native-zero
-claims remain separate. The qualified remaining-attachment caveats in this
-review therefore stand with the narrower meaning above. No manuscript correction
-or conservation source/fingerprint change is indicated by these additions.
+claims remain separate. The current scope below supersedes any broader reading
+of the historical remaining-attachment caveats. No manuscript correction or
+conservation source/fingerprint change is indicated by these additions.
+
+### Current compatibility: native Maslov and proper-stage quotient coverage
+
+The current upstream baseline is
+`19b9519df9f6eda78c67d20b1b043022a3a378d1`, merged into proof HEAD
+`a120a81e2384bec4c911821273b1e823741b1632`. Relative to `9fc06f4`, it adds eleven
+Lean modules and extends `NativeCylindricalJointCapAssembly.lean`. None of those
+new or edited modules occurs in the recorded conservation source DAG or its
+import list. All 3,316 project source hashes and all three root configuration
+hashes still match the immutable hosted-CI source epoch. The 8,292 external
+modules remain bound to the unchanged manifest and bootstrap pins; this check
+does not claim a new local replay of their compiler outputs. The paper is
+unchanged. The ten implementation sources, exhaustive audit source and unique
+fingerprint below are unchanged.
+
+The exact records and reviewed hashes of `energy-equality`,
+`class-stabilization` and `mixed-regularity--selected-weight` remain unchanged
+in the active graph, catalogue and source audit. The upstream graph now has
+608 actions and 1,404 prerequisite arrows: 489 Formalized, 114 Open and
+5 Conditional. It credits the retained cylindrical diagonal transfer and the
+proper-stage native quotient coverage, and adds a separate Open base-stage
+coverage action. Its updated frozen records, geometry, layout areas and lock
+are the protected integration baseline; the earlier 607-node geometry is not
+restored. All 608 active contract hashes and 1,596 source-audit hashes match
+the current files. The unchanged conservation integrator passes its baseline
+check against this main commit, and all fifteen documentation anchors remain
+unique. These read-only checks require no helper, status or graph edit.
+
+**Certified completed base sections already have onto derivatives.**
+`BaseCorrection.Onto.baseSectionOnto`, whose full scope is recorded in
+`coordination.md`, applies to every original base strip and every
+`CompletedPhysicalSection` with certified tails, at the same `OriginalLocalPacket`
+and positive weight below `BaseModelWeightCap`. It includes stationary strips
+and requires neither a broken pair nor `AllStripsRegular`. The constructor
+`exists_baseStage_quotientFredholmSection` supplies such a certified section
+and Fredholmness for an arbitrary base strip; `base_height` supplies the exact
+Hamiltonian equality needed by the onto theorem. Thus the `hOnto` parameter of
+the existing observed-quotient producer is filled by these APIs for the same
+section. The conservation selector already retains that original packet and
+base cap. The producer's separate end-jet, rate and nonstationarity hypotheses
+remain as stated; the presence of its `hOnto` parameter is not evidence that
+certified-section surjectivity remains unproved.
+
+This gives the existing observed-quotient construction for that certified
+section, and the generic isolated phase-kernel chart theorem applies to its
+own derivative once those stated inputs are supplied. It does not, by itself,
+compare that derivative with the prescribed realized base-product chart or
+with this contribution's `selectedBaseSection`. The precise outstanding
+`strip-compactness--isolated-index-one` attachment is to the base-product
+derivative named by that consumer, through a proved comparison or a direct
+construction for that chart. No missing certified-section onto theorem is
+being assigned to that remaining work.
+
+**The native Maslov identity now composes with the retained local indices.**
+`NativeBaseStageRelativeEnergyMaslov.nativeBaseMaslov_eq_sum_localIndexDefect`
+proves that the native determinant Maslov number of the literal original
+source-minus-matched-chain closed class equals the sum of local index deficits,
+from the corresponding literal local energy identities. For our
+`S : LocalIndexSystem (F.data aL) δ`, its `hLocalEnergy` is precisely
+`S.relative_energy` applied to `localBaseStrip` of the source and each chain
+member; `congrArg (localBaseChord ...)` supplies every full chord match. Taking
+`sourceIndex v := S.index (localBaseStrip ... v source)` and the corresponding
+profile indices therefore gives
+
+\[
+\mu_{\mathrm{native}}(\text{source-minus-chain})
+= \operatorname{baseIndex}(\text{source})
+  - \sum_i \operatorname{baseIndex}(u_i).
+\]
+
+The finite-sum rearrangement is the one already used by the base energy
+deficit proof. The same initial local-index cap already includes `κR` from
+`exists_trineHeight_family_uniform_relativeChain_energy_index`; no later
+weight reduction or new packet is needed. Together with
+`selectedBaseSection_index`, this identifies the deficit of our retained
+indexed sections with that native Maslov integer. A native Maslov link is
+therefore available for those witnesses. What remains for
+`local-index-gluing--base-stage` is its exact derivative/chart assembly with
+the realized base-product witnesses prescribed throughout its consumers,
+including any required comparison with the separately supplied onto charts.
+The new identity does not assert such a chart comparison.
+
+**Proper-stage native coverage is now credited at its full realized-chart
+scope.** `selectedMember_nativeQuotientCoverage` constructs an actual
+`StripChart.Realized` covering every original proper-stage native quotient
+point under the supplied `StageWeight` and `AllStripsRegular`. Its stronger
+centre theorem restricts exactly the retained section, keeps one chosen phase
+slice, constructs nearby-zero orbit vectors, regular sliced coordinates and
+smooth phase fixing. The upstream action
+`mixed-regularity--native-quotient-coverage` is consequently Formalized for
+`stage ≠ ∅`. The newly split
+`mixed-regularity--base-native-quotient-coverage` remains Open with the same
+family and weight. That action asks for the realized-chart interface at the
+base stage, including the full nearby-zero slice/index clauses. An
+`ObservedNativeQuotientAt` chart is an available constituent, but its existence
+alone is not the closing theorem in that stronger interface. No smooth
+transition atlas between centres is added as an extra obligation: the
+consumer coverage interfaces use the original topological quotient charts.
+
+The extended `NativeCylindricalJointCapAssembly` now includes actual physical
+end-spectral realizations of every compact end-family member under one common
+cap, together with the existing joint Fredholm windows, false/image end-weight
+properties, planar inverses and seed-reference continuation package. The
+retained diagonal transfer is separately Formalized for the literal retained
+families, conditional on the original end-regularity premise and under its
+uniform cap. The whole `cylindrical-test-curves--end-family-weight-cap` action
+still has its member continuation final-frame/rate and family-window
+attachment; member end-spectral realizations themselves are no longer a
+missing constituent. These upstream contributions keep their own proof credit
+and evidence boundaries.
+
+The compositions in this subsection are source-checked interface comparisons.
+This review adds no compiled corollary, adopts no new compiler receipt and
+claims no additional status credit for them. The fourth hosted conservation
+run and its provider, offline and final-checkout acceptance remain pending as
+described above. No conservation hypothesis, fingerprint, paper passage or
+other contributor's lane is changed by this compatibility refresh.
 
 ## Historical local verification observations (before the workspace reset)
 

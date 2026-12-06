@@ -4,6 +4,7 @@ public import JainFirst.Unconditional.CylindricalAlignedMembers.Fredholm
 public import JainFirst.Unconditional.CylindricalEndData.Selection.Main
 public import JainFirst.Unconditional.CylindricalRegularity.Diagonal.Packages
 public import JainFirst.Unconditional.ContinuationWeight.Main
+public import JainFirst.Unconditional.CylindricalEndData.Gaps.Main
 
 /-!
 # One original weight for the retained cylindrical end family
@@ -12,7 +13,8 @@ This attaches three existing cap producers to the very same retained height,
 collar, end family and cylindrical families: the two-parameter ordinary
 Fredholm windows, both compact end-weight properties, and the three literal
 buffered planar slope inverses. The external continuation cap is an input:
-this module does not claim that a continuation theorem for a seed has already
+this module also retains the physical-end spectral realizations of all end-family
+members. It does not claim that a continuation theorem for a seed has already
 been transported to every member of the retained end family.
 
 Every cap is chosen before the weight, the end parameter, and the cylindrical
@@ -77,6 +79,16 @@ def BufferedPlanarWeight (δ : ℝ) : Prop :=
     (incomingPlanarSlopePlanes (deriv (NativeCylindricalAdmissible.bufferedWindow W).incomingProfile (NativeCylindricalAdmissible.bufferedWindow W).torusCrossing)) 4).IsInvertible ∧
   (stripConstantPrincipal scalarStripComplexStructure δ
     (incomingPlanarSlopePlanes (deriv (NativeCylindricalAdmissible.bufferedWindow W).incomingProfile (NativeCylindricalAdmissible.bufferedWindow W).antidiagonalCrossing)) 4).IsInvertible
+
+/-- Physical end-spectral realizations of the literal compact end members,
+uniform over `p` and the whole chord carrier. -/
+def MemberSpectralWeight (δ : ℝ) : Prop :=
+  ∀ p : HilbertParameters, ∃ gap : ∀ i : Finset E × Bool,
+      nativeTraceEndFamilyChord G hR (Fact.out (p := R < 1 / 8)) edge (Q.data p i) i → ℝ,
+    ∀ i g, JainFirst.NativeInterface.AdmissibleWeight δ (gap i g) ∧
+      EndSpectralRealization (Q.data p i) (graphBranes G φ Floer.V2.Label.vertex)
+        (nativeTraceEndStageBrane hR (Fact.out (p := R < 1 / 8)) edge i)
+        (chordFlow (Q.data p i) 0) g (gap i g)
 
 /-- Combine the actual retained-family Fredholm cap, the false/image end
 caps at the same collar, and the three buffered planar gap caps, below a
@@ -146,6 +158,62 @@ theorem exists_jointRetainedCap_with_seedContinuation
   obtain ⟨hEnd, hWindow, hPlanar, hδC⟩ := hCap δ hδ hδβ
   exact ⟨hEnd, hWindow, hPlanar, hCont δ hδ hδC⟩
 
+/-- Attach the proved physical member-gap producer to the same cap without
+changing the end family or the height. Gaps are assigned to the full member
+chords; only the weight is initially chosen below their common positive cap. -/
+theorem exists_jointRetainedCap_with_memberSpectral
+    (hU : EndCollar G edge (Native.Slice.Block.productStructure_compatible (Dart E))
+      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR a U)
+    (continuationCap : ℝ) (hContinuationCap : 0 < continuationCap) :
+    ∃ β > (0 : ℝ), β ≤ continuationCap ∧
+      ∀ δ : ℝ, 0 < δ → δ < β →
+        EndTupleWeight G φ edge hR a U Q δ ∧
+        JointWindowWeight hQ W δ ∧ BufferedPlanarWeight W δ ∧
+        MemberSpectralWeight (G := G) (φ := φ) (edge := edge) (hR := hR) (Q := Q) δ ∧
+        δ < continuationCap := by
+  obtain ⟨βA, hβA, hβAC, hAssembly⟩ :=
+    exists_jointRetainedCap hQ W hU continuationCap hContinuationCap
+  obtain ⟨βS, hβS, hSpectral⟩ :=
+    Unconditional.CylindricalEndData.Gaps.memberEndGaps_uniform G φ edge
+      (Native.Slice.Block.productStructure_compatible (Dart E))
+      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR a
+      (retained_seed_endpoints hQ) (retained_seed_chords_finite hQ) U hU Q hQ
+  refine ⟨min βA βS, lt_min hβA hβS, (min_le_left _ _).trans hβAC,
+    fun δ hδ hδβ ↦ ?_⟩
+  have hδA : δ < βA := hδβ.trans_le (min_le_left _ _)
+  have hδS : δ < βS := hδβ.trans_le (min_le_right _ _)
+  obtain ⟨hEnd, hWindow, hPlanar, hδC⟩ := hAssembly δ hδ hδA
+  refine ⟨hEnd, hWindow, hPlanar, ?_, hδC⟩
+  intro p
+  obtain ⟨gap, hgap⟩ := hSpectral p
+  exact ⟨gap, fun i g ↦ ⟨Unconditional.ContinuationWeight.admissibleWeight_mono
+    hδ hδS.le (hgap i g).1, (hgap i g).2⟩⟩
+
+/-- One cap simultaneously retains the actual member physical-end spectra,
+the joint ordinary windows, both end-weight properties, the three planar
+inverse bounds, and the proved seed-reference continuation package. -/
+theorem exists_jointRetainedCap_with_memberSpectral_seedContinuation
+    (hU : EndCollar G edge (Native.Slice.Block.productStructure_compatible (Dart E))
+      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR a U)
+    (ordinaryAxes : Dart E → Vec3) (hAxes : GenericHeightAxes G φ ordinaryAxes)
+    {ε : ℝ} (hε : 0 < ε) (hπ : ε < Real.pi) :
+    ∃ β > (0 : ℝ), ∀ δ : ℝ, 0 < δ → δ < β →
+      EndTupleWeight G φ edge hR a U Q δ ∧
+      JointWindowWeight hQ W δ ∧ BufferedPlanarWeight W δ ∧
+      MemberSpectralWeight (G := G) (φ := φ) (edge := edge) (hR := hR) (Q := Q) δ ∧
+      ∀ (F : TrineAmbient.TrineKleinHilbertHeightFamily ε) (aL : HilbertParameters),
+        Unconditional.ContinuationWeight.ContinuationFamilyEndpointsFixed G φ
+          (a := ordinaryAxes) (F := F) (aL := aL) edge
+          (Native.Slice.Block.productStructure_compatible (Dart E))
+          (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR W a δ := by
+  obtain ⟨βC, hβC, hCont⟩ :=
+    exists_jointRetainedCap_with_seedContinuation hQ W hU ordinaryAxes hAxes hε hπ
+  obtain ⟨β, hβ, _, hCap⟩ :=
+    exists_jointRetainedCap_with_memberSpectral hQ W hU βC hβC
+  refine ⟨β, hβ, fun δ hδ hδβ ↦ ?_⟩
+  obtain ⟨hEnd, hWindow, hPlanar, hSpectral, hδC⟩ := hCap δ hδ hδβ
+  exact ⟨hEnd, hWindow, hPlanar, hSpectral, (hCont δ hδ hδC).2.2.2⟩
+
 end JainFirst.Pairwise.NativeCylindricalJointCapAssembly
 
 /-- info: 'JainFirst.Pairwise.NativeCylindricalJointCapAssembly.exists_jointRetainedCap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -159,3 +227,11 @@ end JainFirst.Pairwise.NativeCylindricalJointCapAssembly
 /-- info: 'JainFirst.Pairwise.NativeCylindricalJointCapAssembly.exists_jointRetainedCap_with_seedContinuation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Pairwise.NativeCylindricalJointCapAssembly.exists_jointRetainedCap_with_seedContinuation
+
+/-- info: 'JainFirst.Pairwise.NativeCylindricalJointCapAssembly.exists_jointRetainedCap_with_memberSpectral' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeCylindricalJointCapAssembly.exists_jointRetainedCap_with_memberSpectral
+
+/-- info: 'JainFirst.Pairwise.NativeCylindricalJointCapAssembly.exists_jointRetainedCap_with_memberSpectral_seedContinuation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Pairwise.NativeCylindricalJointCapAssembly.exists_jointRetainedCap_with_memberSpectral_seedContinuation
