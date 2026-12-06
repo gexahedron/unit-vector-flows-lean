@@ -1,0 +1,42 @@
+name: Reverify original native local-fullness evidence
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - .codex/native-local-fullness-recovery-e553/phase1-request.json
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: native-local-fullness-recovery-phase1-e553
+  cancel-in-progress: false
+
+jobs:
+  reverify-original-evidence:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.event.pull_request.head.ref == 'codex/local-fullness-hosted-recovery-20261207-e553' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out the exact reviewed recovery head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: automation
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Reverify original evidence and create isolated output
+        id: recover
+        env:
+          JAIN_RECOVERY_GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I automation/.codex/native-local-fullness-recovery-e553/recover_phase1.py
+      - name: Preserve the independently reverified evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: native-local-fullness-recovery-phase1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.recover.outputs.evidence-path }}/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6
