@@ -37,8 +37,9 @@ local notation "Xₘ" D:max => CobordismFixedBoundaryAmbient (D → UnitSphere)
 local notation "Iₘ" D:max => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))
 local notation "nativeForm" D:max => (GraphTrace.nativeLiftedCollarForm.prod (sphereProductForm D))
-local notation "hσ" => (SmoothTwoForm.IsSymplectic.prod
-  GraphTrace.cylindricalTraceAmbientForm_isSymplectic (sphereProductForm_isSymplectic D)).isNondegenerate
+local notation "hσ" => SmoothTwoForm.IsSymplectic.isNondegenerate
+  (SmoothTwoForm.IsSymplectic.prod
+    GraphTrace.cylindricalTraceAmbientForm_isSymplectic (sphereProductForm_isSymplectic D))
 
 local instance zeroSelectedExponent : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
@@ -59,8 +60,8 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
 has its original smooth finite-energy native strip, at the same weight. -/
 theorem selectedLocalRecovery
     (hZero : ∀ t x, A.hamiltonian (t,x) = 0)
-    (hLag₀ : hσ.IsLagrangianEmbedding I₀ (j₀ : N₀ → (Xₘ D)))
-    (hLag₁ : hσ.IsLagrangianEmbedding I₁ (j₁ : N₁ → (Xₘ D)))
+    (hLag₀ : (hσ).IsLagrangianEmbedding I₀ (j₀ : N₀ → (Xₘ D)))
+    (hLag₁ : (hσ).IsLagrangianEmbedding I₁ (j₁ : N₁ → (Xₘ D)))
     {δ : ℝ} (hδ : 0 < δ) :
     SelectedLocalRecovery D j₀ j₁ hRange₀ hRange₁ selection δ := by
   intro input output u hn C hC
@@ -74,8 +75,8 @@ theorem selectedLocalRecovery
 native recovery premise discharged geometrically. -/
 theorem selected_index_one_of_isolated
     (hZero : ∀ t x, A.hamiltonian (t,x) = 0)
-    (hLag₀ : hσ.IsLagrangianEmbedding I₀ (j₀ : N₀ → (Xₘ D)))
-    (hLag₁ : hσ.IsLagrangianEmbedding I₁ (j₁ : N₁ → (Xₘ D)))
+    (hLag₀ : (hσ).IsLagrangianEmbedding I₀ (j₀ : N₀ → (Xₘ D)))
+    (hLag₁ : (hσ).IsLagrangianEmbedding I₁ (j₁ : N₁ → (Xₘ D)))
     {δ : ℝ} (hδ : 0 < δ)
     {input output : HamiltonianChord A L₀ L₁}
     (u : Strip A input output) (hn : u.Nonstationary)
@@ -91,8 +92,8 @@ theorem selected_index_one_of_isolated
 rigid strips are exactly the isolated points of the native quotient. -/
 theorem selected_isolated_iff_index_one
     (hZero : ∀ t x, A.hamiltonian (t,x) = 0)
-    (hLag₀ : hσ.IsLagrangianEmbedding I₀ (j₀ : N₀ → (Xₘ D)))
-    (hLag₁ : hσ.IsLagrangianEmbedding I₁ (j₁ : N₁ → (Xₘ D)))
+    (hLag₀ : (hσ).IsLagrangianEmbedding I₀ (j₀ : N₀ → (Xₘ D)))
+    (hLag₁ : (hσ).IsLagrangianEmbedding I₁ (j₁ : N₁ → (Xₘ D)))
     (hηr : η ≤ r) {δ : ℝ}
     (hReg : AllStripsRegular D j₀ j₁ hRange₀ hRange₁ selection δ)
     {input output : HamiltonianChord A L₀ L₁}
