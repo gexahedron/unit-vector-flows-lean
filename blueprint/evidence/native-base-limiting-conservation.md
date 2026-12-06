@@ -5,6 +5,8 @@ Pull request: [#12](https://github.com/gexahedron/unit-vector-flows-lean/pull/12
 
 **Verification is pending.** This report describes the implemented proof and its independently reviewed mathematical contract. Strict Lean compilation and the exhaustive actual-origin audit must pass before the two action statuses change. The implementation is published as a draft checkpoint.
 
+The [six-source compiler checkpoint](native-base-limiting-conservation/checkpoint.json) preserves the successful strict receipts and logs while verification continues. It grants no action-status or exhaustive-audit credit; the complete eleven-source gate remains required.
+
 ## The gap addressed
 
 The existing proper-stage theorem conserves original energy and the full signed integral class for required index-one and index-two sequences, but it explicitly assumes `stage ≠ ∅`. The compactification consumer also includes the original base datum `P.data ∅`. Consequently, the existing `energy-equality` and `class-stabilization` actions cannot be closed by the proper-stage result alone.
@@ -113,7 +115,9 @@ Their hypothesis-form constructors, `BaseCorrection.stageCompletedCorrection` an
 
 The upstream family retains its actual broken-pair carrier, original frames, literal proper-stage corrections and one base choice. Its energy and class-addition theorems concern the generated gluing strips. The present contribution concerns arbitrary original fixed-index sequences and their actual ordered extractions; it does not select or replace a correction family, source sequence or principal profile.
 
-That accepted correction family is a pointwise choice of zeros, without a neck-continuity conclusion. The [current collar design decision](../coordination.md) calls for a coherent family over the same retained frames; its choices need not be the pointwise `AllStageCorrectionFamily` choices. The limiting-sequence theorem here does not identify those families or impose the latter structure's `proper` field on a future collar. Downstream gluing invariants should use the existing every-zero statements, or the announced general family interface when available, on their actual chosen corrections.
+That accepted correction family is a pointwise choice of zeros, without a neck-continuity conclusion. The [current collar design decision](../coordination.md) calls for a coherent family over the same retained frames; its choices need not be the pointwise `AllStageCorrectionFamily` choices. The limiting-sequence theorem here does not identify those families or impose the latter structure's `proper` field on a future collar.
+
+The upstream [general-family interface](../../JainFirst/Unconditional/StageGluing/Recovery/General.lean) now supplies `PairCorrectionFamily` and `StageCorrectionFamily`. `AllStageCorrectionFamily.toGeneral` forgets `proper` while retaining the literal inverses, corrections and native strips. The [general recovery invariants](../../JainFirst/Unconditional/StageGluing/Recovery/GeneralInvariants.lean), including `General.recoveryProperties`, apply to the supplied general family with the stated finite-carrier input. Downstream gluing invariants can therefore consume their actual chosen zeros. These interfaces impose no neck-continuity conclusion; constructing a coherent collar family remains separate.
 
 ## Verification and action scope
 

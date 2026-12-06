@@ -4,7 +4,7 @@
 
 This is an independent mathematical and contract review of the ten implementation
 modules listed below. The reviewed source snapshot was read on 2026-12-05, with
-repository HEAD `2ffeb386c0382072aa82fc31c0abebb6986723fc`. The ten-source
+repository HEAD `2bf713ae97f6f4c0df713f35d669bbfa902c80ca`. The ten-source
 fingerprint, rather than HEAD alone, identifies the reviewed implementations.
 
 **Source-review conclusion:** no mathematical or same-witness contract blocker
@@ -13,9 +13,9 @@ integral-class conservation and combines it with the existing proper-stage
 consumer, at one initially selected datum and weight. It also constructs the
 original ordered profiles to which that consumer applies.
 
-**Verification condition:** five of this contribution's ten implementations have
+**Verification condition:** six of this contribution's ten implementations have
 production strict passes at this review checkpoint. The reviewer inspected the
-five module receipts:
+six module receipts:
 
 | Implementation | Strict result | Elapsed seconds |
 | --- | --- | --- |
@@ -24,11 +24,12 @@ five module receipts:
 | `NativeBaseStageLimitingFredholm.lean` | Pass | 49.611 |
 | `NativeBaseStageLimitingSection.lean` | Pass | 18.629 |
 | `NativeBaseStageLimitingSelection.lean` | Pass | 36.677 |
+| `NativeBaseStageLimitingProfiles.lean` | Pass | 31.836 |
 
 Each source hash matches the corresponding row below. Each receipt records Lean
 4.36.0 with `warningAsError=true`, exit code zero, identical stable
 source/import/configuration inputs before and after the check, six output
-artifacts, and an empty log. The other five implementation modules and the
+artifacts, and an empty log. The other four implementation modules and the
 exhaustive actual-origin, export, declaration-kind and recursive-axiom audit
 remain pending. This report does not replace the strict receipts. Any source
 change requires a renewed fingerprint and review of the change; the promotion
@@ -256,8 +257,10 @@ both conservation conclusions. No user-prescribed energy cutoff is needed.
 ## Compatibility with the merged base correction and recovery
 
 The upstream contribution in `e7343bf` and `74d386b`, retained through main
-`b1c3bf1` at this review HEAD, fits the initial selection used here. The following
-checks concern the public contracts needed for that compatibility.
+`4631cc4` at this review HEAD, fits the initial selection used here. The general
+recovery-family APIs published in `c1a8ab4` and documented by coordination commit
+`fda3bd2` are also available. The following checks concern the public contracts
+needed for that compatibility.
 
 `BaseSectionOnto` in `BaseCorrection/InterfacesBase.lean` consumes the original
 `OriginalLocalPacket εL hε hπ rate δ F aL`, a
@@ -297,11 +300,51 @@ The correction in this structure is a pointwise choice for each neck length
 `R`; its interfaces impose no continuity in `R`. Physical-jet convergence along
 cofinal neck sequences does not assert continuous neck dependence. In addition,
 the `proper` field pins the existing proper-stage choices separately at each
-neck length. No identification of this pointwise family with a future coherent
-collar family is asserted. Compatibility for that future construction concerns
-the retained datum, positive weight and frames, together with the applicable
-per-zero recovery contracts; it does not require the continuous family to be
-this exact `AllStageCorrectionFamily` value.
+neck length. The current general interfaces in `Recovery/General.lean` remove
+that choice restriction:
+
+- `Recovery.PairCorrectionFamily W` supplies the common correction bounds and
+  a corrected zero for every sufficiently large neck for one retained framed
+  pair `W`, at any stage including the base.
+- `Recovery.StageCorrectionFamily P hw` supplies the common bounds and corrected
+  zeros over the entire original all-stage broken carrier. It has neither a
+  `proper` field nor an `hreg` parameter. `StageCorrectionFamily.toPair` restricts
+  to one carrier member; `exists_ofPairs` assembles supplied pair families over
+  a finite carrier, retaining their zeros and inverses after a common threshold.
+- `Recovery.AllStageCorrectionFamily.toGeneral` forgets the old `proper` field.
+  The `General.*_toGeneral` equivalences identify the old recovery predicates
+  with the general predicates for precisely this forgotten value. They assert
+  no equality between an independently supplied general family and the old
+  selected family.
+
+`Recovery/GeneralInvariants.lean` supplies the invariant conclusions for arbitrary
+families of these types. For a pair family `C`, the relevant results are
+`C.eventually_polygonClass_add`, `C.eventually_energy_add`, `C.tendsto_energy`
+and `C.eventually_nonstationary` (the last requires a nonstationary component).
+For `S : StageCorrectionFamily P hw` and
+`hFin : Finite (AllStageBrokenConfigurations G φ P)`,
+`S.exists_invariantNeck hFin` supplies one later neck with nonstationarity,
+original class addition and exact original energy addition for every member.
+The projections include `S.eventually_classAddition hFin`,
+`S.exists_energyNeck hFin` and `S.exists_nonstationaryNeck hFin`.
+`S.tendsto_energy` holds for each member along cofinal neck lengths.
+`S.quotient` uses a proof of nonstationarity, and `S.exists_quotientNeck hFin`
+retains the original quotient-point class and energy sums.
+`General.recoveryProperties S hFin` bundles the six recovery conclusions.
+Here `hFin` is supplied by the existing
+`finite_allStageBrokenConfigurations G φ hPacket P hw hreg` at the retained
+packet, member, weight and all-strip regularity. At the individual-zero level,
+`Recovery/Pointwise.lean` already supplies `isCorrection_smooth`,
+`isCorrection_physicalEquation`, `isCorrection_finiteEnergy` and
+`isCorrection_nativeStrip`.
+
+These general interfaces and their invariant theorems are currently available;
+they do not construct neck continuity or coherent collars. A later coherent
+family can use these contracts over the same retained datum, positive weight
+and frames without being identified with the pointwise selected
+`AllStageCorrectionFamily`. No such choice identification or completed coherent
+collar construction is assumed in this review or in the limiting-conservation
+proof.
 
 These upstream energy/class statements apply to the generated gluing family.
 Our conservation statements apply to the arbitrary original fixed-index source
