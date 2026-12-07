@@ -62,3 +62,9 @@ The `preparation/` directories preserve the independently reviewed one-action pu
 At this checkpoint, equation job `146920592195` has completed successfully, while selection job `146920591674` is still compiling and the original breaking run is queued. Preserve helper PR 96 unchanged until that original queued run has begun. Publication acceptance must use a freshly authenticated completed run, independent artifact and original-contract review, a current-main compatibility review, and the repository's required fresh publication CI.
 
 The cached equation fallback constants are frozen preparation. The preferred final export will use the completed selection producer after its actual job and artifact identities are known and independently reviewed. A dependency checkpoint never grants proof acceptance.
+
+## Preserved equation execution archive
+
+The [equation archive](archives/equation/README.md) now preserves the exact 7,014,421-byte producer ZIP as 27 verified binary parts, together with its pinned manifest, historical source provenance, and the repository's unchanged reconstruction helper. Its SHA256 is `60777d0dc86b43152459c857f9cd73e7b52215af8244e666cea69ea6efb62708`. The logical `evidence.zip` is reconstructed from the parts; it is not a directly stored ZIP file.
+
+This preservation does not change the pending acceptance state. See the archive README for the original run/job/artifact identities and the exact reconstruction command.
