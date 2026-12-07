@@ -1,0 +1,107 @@
+module
+
+public import JainFirst.Unconditional.DiscRightInverse.Nodal
+
+/-!
+# Uniform evaluation bounds as the boundary node moves
+
+The realization of a retained physical section already contains a two-sided,
+uniform comparison between its frame and the model tangent norm. At the
+centre of that same section this bounds `frameInverse` on the entire closed
+strip. Combining this with the completed tube's bounded value reader bounds
+the actual node evaluation in a fixed brane chart, independently of the
+longitudinal node coordinate.
+
+For a stationary face strip, its section, tube and brane-chart centre stay
+fixed while the node varies. `exists_faceNodeEvaluation_uniform_bound`
+therefore provides one bound before that node is chosen. It is an estimate
+for the retained physical evaluation, with no supplied frame-bound premise.
+-/
+
+@[expose] public noncomputable section
+
+open Function Manifold Set TauCeti
+open scoped ContDiff ENNReal Manifold Topology
+
+namespace JainFirst.Unconditional.DiscRightInverse
+
+open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise
+open JainFirst.NativeInterface.V2 JainFirst.Analysis
+open JainFirst.Unconditional.OrdinaryStage JainFirst.Unconditional.SelectedWeight
+open JainFirst.Unconditional.SelectedSection
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 180000
+set_option synthInstance.maxSize 512
+
+variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
+  (G : Graph V E) (φ : ∀ v, Fin 3 ≃ G.Incident v)
+
+local notation "Pt" => (Dart E → UnitSphere)
+local notation "Iₛ" => sphereProductModel (Dart E)
+local notation "σ" => sphereProductForm (Dart E)
+
+section PhysicalSection
+
+variable {axes : Dart E → Vec3} {A : StripData σ} {stage : Finset E}
+  {i o : mixedStageChord G A stage} {u : Strip A i o} {δ : ℝ}
+
+/-- The inverse frame of a retained physical section at its centre has one
+operator-norm bound on the whole closed strip. The bound is derived from
+that section's actual `SectionRealized` witness. -/
+theorem exists_frameInverse_uniform_bound
+    (C : CompletedPhysicalSection G φ axes u δ) :
+    ∃ K : ℝ, 0 < K ∧ ∀ w ∈ Floer.closedStrip, ‖frameInverse G φ C w‖ ≤ K := by
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, K, hK, hframe⟩ := C.realized
+  refine ⟨K, hK, ?_⟩
+  intro w hw
+  refine ContinuousLinearMap.opNorm_le_bound _ hK.le fun x ↦ ?_
+  change ‖tangentSpaceCastModel Iₛ (stripMap (C.chart.map 0) w)
+    ((C.chart.frame 0 w).symm x)‖ ≤ K * ‖x‖
+  simpa only [ContinuousLinearEquiv.apply_symm_apply] using
+    (hframe 0 C.tube.zero_mem_region w hw ((C.chart.frame 0 w).symm x)).2
+
+/-- In a fixed brane chart, the actual completed physical evaluation is
+uniformly bounded over every possible point of the closed strip. -/
+theorem exists_nodeEvaluation_uniform_bound
+    (C : CompletedPhysicalSection G φ axes u δ) (B : BraneData Iₛ Pt) (y : B.carrier) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ (w : ℝ × ℝ) (hw : w ∈ Floer.closedStrip),
+      ‖nodeEvaluation G φ C B y w hw‖ ≤ K := by
+  obtain ⟨K, hK, hframe⟩ := exists_frameInverse_uniform_bound G φ C
+  refine ⟨‖braneChartReading B y‖ * (K * ‖C.tube.value‖),
+    mul_nonneg (norm_nonneg _) (mul_nonneg hK.le (norm_nonneg _)), ?_⟩
+  intro w hw
+  exact (norm_nodeEvaluation_le G φ C B y w hw).trans
+    (mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_right (hframe w hw) (norm_nonneg _)) (norm_nonneg _))
+
+end PhysicalSection
+
+section OrdinaryFace
+
+variable [DecidableEq V] {axes : Dart E → Vec3} {εL : ℝ}
+  {F : TrineAmbient.TrineKleinHilbertHeightFamily εL} {aL : HilbertParameters}
+
+/-- The node evaluation of the retained stationary face section, in the
+fixed brane chart at `y`, has one norm bound before its longitudinal node
+coordinate is chosen. The full physical datum and retained section are
+unchanged as the node moves. -/
+theorem exists_faceNodeEvaluation_uniform_bound
+    (P : OrdinaryStageFamily G φ axes F aL) {δ : ℝ} (hw : StageWeight G φ P δ)
+    {s : Finset E} (hs : s ≠ ∅) (z : mixedStageChord G (P.data s) s)
+    (upper : Bool) (y : (faceBrane G φ s upper).carrier) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ s₀ : ℝ,
+      ‖faceNodeEvaluation G φ P hw hs z s₀ upper y‖ ≤ K := by
+  obtain ⟨K, hK, hbound⟩ := exists_nodeEvaluation_uniform_bound G φ
+    (faceStripSection G φ P hw hs z) (faceBrane G φ s upper) y
+  refine ⟨K, hK, ?_⟩
+  intro s₀
+  cases upper with
+  | false => exact hbound (s₀, 0) (lowerPoint_mem s₀)
+  | true => exact hbound (s₀, 1) (upperPoint_mem s₀)
+
+end OrdinaryFace
+
+end JainFirst.Unconditional.DiscRightInverse

@@ -6,15 +6,19 @@ public import JainFirst.Unconditional.DiscAlignedPreglue.Class
 public import JainFirst.Unconditional.DiscAlignedPreglue.Index
 public import JainFirst.Unconditional.DiscAlignedPreglue.UniformIndex
 public import JainFirst.Unconditional.DiscAlignedPreglue.Selection
+public import JainFirst.Unconditional.DiscAlignedPreglue.NodeBounds
+public import JainFirst.Unconditional.DiscAlignedPreglue.UniformNodal
 import all JainFirst.Unconditional.DiscAlignedPreglue.Geometry
 import all JainFirst.Unconditional.DiscAlignedPreglue.Residual
 import all JainFirst.Unconditional.DiscAlignedPreglue.Class
 import all JainFirst.Unconditional.DiscAlignedPreglue.Index
 import all JainFirst.Unconditional.DiscAlignedPreglue.UniformIndex
 import all JainFirst.Unconditional.DiscAlignedPreglue.Selection
+import all JainFirst.Unconditional.DiscAlignedPreglue.NodeBounds
+import all JainFirst.Unconditional.DiscAlignedPreglue.UniformNodal
 import Lean
 
-/-! Exhaustive actual-origin, public-head, declaration-kind and recursive standard-three-axiom audit of the aligned physical disc-preglue construction. -/
+/-! Exhaustive actual-origin, public-head, declaration-kind and recursive standard-three-axiom audit of the aligned physical disc-preglue construction and uniform nodal-point estimates. -/
 
 open Lean Elab Command
 
@@ -62,9 +66,17 @@ run_cmd do
       `JainFirst.Unconditional.DiscAlignedPreglue.selectedPreglue,
       `JainFirst.Unconditional.DiscAlignedPreglue.selectedPreglue_eq,
       `JainFirst.Unconditional.DiscAlignedPreglue.exists_selectedResidualControl,
-      `JainFirst.Unconditional.DiscAlignedPreglue.exists_selectedNodalInverse])]
-  unless owners.size == 6 do
-    throwError "Aligned disc audit must check all six implementation origins"
+      `JainFirst.Unconditional.DiscAlignedPreglue.exists_selectedNodalInverse]),
+    (`JainFirst.Unconditional.DiscAlignedPreglue.NodeBounds, #[
+      `JainFirst.Unconditional.DiscRightInverse.exists_frameInverse_uniform_bound,
+      `JainFirst.Unconditional.DiscRightInverse.exists_nodeEvaluation_uniform_bound,
+      `JainFirst.Unconditional.DiscRightInverse.exists_faceNodeEvaluation_uniform_bound]),
+    (`JainFirst.Unconditional.DiscAlignedPreglue.UniformNodal, #[
+      `JainFirst.Unconditional.DiscRightInverse.exists_uniform_nodalInverseData,
+      `JainFirst.Unconditional.DiscRightInverse.DiscFaceChart.exists_nodalFaceInverse_uniform_node,
+      `JainFirst.Unconditional.DiscAlignedPreglue.exists_selectedNodalInverse_uniform_node])]
+  unless owners.size == 8 do
+    throwError "Aligned disc audit must check all eight implementation origins"
   let requiredDefinitions : Array Name := #[
     `JainFirst.Unconditional.DiscRightInverse.DiscFaceChart.attachedDisc,
     `JainFirst.Unconditional.DiscRightInverse.DiscFaceChart.alignedPreglue,
@@ -135,8 +147,8 @@ run_cmd do
       ("private", toJson countPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"ALIGNED_DISC_ORIGIN {summary.compress}"
-  unless seenRequired.size == 34 do
-    throwError "Aligned disc audit must check exactly 34 explicit public heads"
+  unless seenRequired.size == 40 do
+    throwError "Aligned disc audit must check exactly 40 explicit public heads"
   let summary := Json.mkObj [
     ("origins", toJson owners.size),
     ("declarations", toJson total),
