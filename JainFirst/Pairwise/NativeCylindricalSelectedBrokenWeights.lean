@@ -92,7 +92,7 @@ local notation "moved" => chordTimeOneHomeomorph P₀ (sphereProductForm_isSympl
 local notation "movedHomotopy" => chordTimeOneHomotopic P₀ (sphereProductForm_isSymplectic (Dart E))
 local notation "originalExponent" s:max => Characters.movingExponent G φ edge moved movedHomotopy hR
   (Fact.out (p := R < 1 / 8)) s (NativeCylindricalTestWindow.incomingProfile WB)
-local notation "originalWeight" s:max => Characters.movingWeight G φ edge moved movedHomotopy hR
+local notation:max "originalWeight" s:max => Characters.movingWeight G φ edge moved movedHomotopy hR
   (Fact.out (p := R < 1 / 8)) s (NativeCylindricalTestWindow.incomingProfile WB)
 
 /-- The original class law at every prescribed two-level cross-incoming
