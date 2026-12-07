@@ -366,6 +366,7 @@ class ClosureReview:
         need(self.snap == evidence.json("ci-bootstrap/source-config-after.json")
              and all(is_hash(v) for v in self.snap.values()), "Bootstrap source/configuration snapshot changed")
         self.validate_graph()
+        self.validate_initial_large_memory_plan()
 
     def configuration(self, root):
         if root == REPO:
@@ -508,8 +509,34 @@ class ClosureReview:
                 *(["-DwarningAsError=true"] if strict else []), "-o", n["output"], "-i",
                 n["output"][:-len(".olean")] + ".ilean", n["source"]]
 
+    def validate_initial_large_memory_plan(self):
+        p = self.spec["initial_large_memory_plan"]
+        need(p["schema"] == "ordinary-coherent-cold-project-memory/v1"
+             and p["source_commit"] == self.freeze["proof_commit"]
+             and p["checkpoint_artifact_id"] == self.spec["checkpoint"]["artifact_id"]
+             and p["initial_memory_mib"] == 10000 and p["minimum_available_mib"] == 12048,
+             "Frozen initial memory plan identity or budget differs")
+        record = self.e.json("initial-large-memory-plan-check.json")
+        names = record["inherited_success_modules"]
+        need(isinstance(names, list) and all(isinstance(m, str) for m in names)
+             and names == sorted(set(names))
+             and len(names) == p["inherited_success_count"] == self.spec["checkpoint"]["module_count"]
+             and compact_digest(names) == p["inherited_success_names_sha256"],
+             "Frozen inherited successful inventory differs")
+        need(record == {"schema": "ordinary-coherent-cold-memory-admission/v1",
+                        "source_commit": self.freeze["proof_commit"],
+                        "plan_sha256": compact_digest(p), "inherited_success_modules": names},
+             "Initial memory plan check is not bound to the frozen plan")
+        self.initial_large_memory = set(p["module_source_sha256"])
+        need(self.initial_large_memory == set(self.project) - set(names) - self.targets
+             and not self.initial_large_memory & (set(names) | self.targets),
+             "Initial memory override touches inherited success or an owned root")
+        need(p["module_source_sha256"] == {
+            m: self.parsed["modules"][m]["source_sha256"] for m in sorted(self.initial_large_memory)},
+             "Initial memory plan source bytes differ")
+
     def memory(self, module, q):
-        baseline = (10000 if module in self.targets or module in BIG_MEMORY else
+        baseline = (10000 if module in self.targets or module in BIG_MEMORY or module in self.initial_large_memory else
                     6144 if module == "JainFirst.DiscRotatingFredholm" else 4096)
         if "memoryRetry" not in q:
             return baseline
