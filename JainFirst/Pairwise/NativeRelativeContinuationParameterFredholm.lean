@@ -52,12 +52,13 @@ variable (D : Λ → ContinuationData form) (param₀ : Λ)
   (hG : ContDiffOn ℝ ∞ G (univ ×ˢ (U ×ˢ ball (0 : E) S.radius)))
   (hF : ContDiffOn ℝ ∞ F (univ ×ˢ (U ×ˢ ball (0 : E) S.radius)))
   (hBg : background ∈ boundedCompositionDomain U)
-  (hGnative : ∀ a z, z ∈ openStrip → ∀ x ∈ ball (0 : E) S.radius,
+  (V : Set Λ) (hV : V ∈ 𝓝 param₀)
+  (hGnative : ∀ a ∈ V, ∀ z, z ∈ openStrip → ∀ x ∈ ball (0 : E) S.radius,
     G (a, background z, x) = S.continuationPrincipalInFrame (D a) z x)
-  (hFnative : ∀ a z, z ∈ openStrip → ∀ x ∈ ball (0 : E) S.radius,
+  (hFnative : ∀ a ∈ V, ∀ z, z ∈ openStrip → ∀ x ∈ ball (0 : E) S.radius,
     F (a, background z, x) = S.continuationZerothResidualInFrame (D a) z x)
 
-variable (V : Set Λ) (hV : V ∈ 𝓝 param₀) (R : ℝ)
+variable (R : ℝ)
   (hfreeze : ∀ a ∈ V, ∀ z ∈ openStrip, R ≤ |z.1| → ∀ x ∈ ball (0 : E) S.radius,
     F (a, background z, x) = F (param₀, background z, x))
 
@@ -74,7 +75,7 @@ theorem nativeRelativeContinuation_geometricDerivative_isFredholm
       (0, param₀)).IsFredholm := by
   obtain ⟨_, B, hB, _⟩ :=
     S.nativeRelativeContinuation_section_jointAtCenter D param₀ u hMap background U hU
-      G F hG hF hBg hGnative hFnative V hV R hfreeze
+      G F hG hF hBg V hV hGnative hFnative R hfreeze
   rw [hB.fderiv]
   exact hL.coprod_of_finiteDimensional B
 
@@ -94,7 +95,7 @@ theorem nativeRelativeContinuation_geometricDerivative_index
       (Module.finrank ℝ Λ : ℤ) := by
   obtain ⟨_, B, hB, _⟩ :=
     S.nativeRelativeContinuation_section_jointAtCenter D param₀ u hMap background U hU
-      G F hG hF hBg hGnative hFnative V hV R hfreeze
+      G F hG hF hBg V hV hGnative hFnative R hfreeze
   rw [hB.fderiv]
   have := hL.finite_ker
   have := hL.finite_coker

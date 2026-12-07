@@ -48,13 +48,14 @@ variable (D : Λ → ContinuationData form) (param₀ : Λ)
   (hG : ContDiffOn ℝ ∞ G (univ ×ˢ (U ×ˢ ball (0 : E) S.radius)))
   (hF : ContDiffOn ℝ ∞ F (univ ×ˢ (U ×ˢ ball (0 : E) S.radius)))
   (hBg : background ∈ boundedCompositionDomain U)
-  (hGnative : ∀ a z, z ∈ openStrip → ∀ x ∈ ball (0 : E) S.radius,
+  (V : Set Λ) (hV : V ∈ 𝓝 param₀)
+  (hGnative : ∀ a ∈ V, ∀ z, z ∈ openStrip → ∀ x ∈ ball (0 : E) S.radius,
     G (a, background z, x) = S.continuationPrincipalInFrame (D a) z x)
-  (hFnative : ∀ a z, z ∈ openStrip → ∀ x ∈ ball (0 : E) S.radius,
+  (hFnative : ∀ a ∈ V, ∀ z, z ∈ openStrip → ∀ x ∈ ball (0 : E) S.radius,
     F (a, background z, x) = S.continuationZerothResidualInFrame (D a) z x)
 
 omit [ProperSpace E] [ProperSpace Z] in
-include u hMap hF hBg hFnative in
+include u hMap hF hBg hV hFnative in
 private theorem nativeRelativeContinuation_centerCoefficient_zero :
     ∀ z ∈ closedStrip, F (param₀, background z, 0) = 0 := by
   have hzero : EqOn (fun z ↦ F (param₀, background z, 0)) (fun _ ↦ 0) openStrip := by
@@ -63,7 +64,7 @@ private theorem nativeRelativeContinuation_centerCoefficient_zero :
     have hres : continuationNativeResidual (D param₀) (S.map 0) z = 0 := by
       rw [hMap]
       exact u.equation z hz
-    rw [hFnative param₀ z hz 0 (mem_ball_self S.radius_pos),
+    rw [hFnative param₀ (mem_of_mem_nhds hV) z hz 0 (mem_ball_self S.radius_pos),
       S.continuationZerothResidualInFrame_eq_framed_origin (D param₀) hz, hres, _root_.map_zero]
   have hc : ContinuousOn (fun z ↦ F (param₀, background z, 0)) closedStrip :=
     hF.continuousOn.comp
@@ -72,7 +73,7 @@ private theorem nativeRelativeContinuation_centerCoefficient_zero :
   exact hzero.of_subset_closure hc continuousOn_const
     (fun _ hz ↦ Ioo_subset_Icc_self hz) closedStrip_subset_closure
 
-variable (V : Set Λ) (hV : V ∈ 𝓝 param₀) (R : ℝ)
+variable (R : ℝ)
   (hfreeze : ∀ a ∈ V, ∀ z ∈ openStrip, R ≤ |z.1| → ∀ x ∈ ball (0 : E) S.radius,
     F (a, background z, x) = F (param₀, background z, x))
 
@@ -109,13 +110,13 @@ theorem nativeRelativeContinuation_section_realizes :
     have hx (z : Point) (hz : z ∈ openStrip) : ξ z ∈ ball 0 S.radius :=
       S.value_smooth ξ b hξ hjet ⟨z, Ioo_subset_Icc_self hz⟩ ▸
         S.value_ball hb' ⟨z, Ioo_subset_Icc_self hz⟩
-    have hzero := S.nativeRelativeContinuation_centerCoefficient_zero D param₀ u hMap background U F hF hBg hFnative
+    have hzero := S.nativeRelativeContinuation_centerCoefficient_zero D param₀ u hMap background U F hF hBg V hV hFnative
     have hAE := S.spatialRelativeSection_smoothCore background U hU param₀ G F hG hF
       R hBg hzero ξ b hb' a hξ hjet
       (fun z hz hfar ↦ hfreeze a ha z hz hfar (ξ z) (hx z hz))
     filter_upwards [hAE, ae_restrict_mem (isOpen_Ioo.preimage continuous_snd).measurableSet] with z hFormula hz
     have hNative := S.frame_continuationResidual_eq_coefficients (D a) hb ξ hξ hjet hz
-    rw [hGnative a z hz (ξ z) (hx z hz), hFnative a z hz (ξ z) (hx z hz)] at hFormula
+    rw [hGnative a ha z hz (ξ z) (hx z hz), hFnative a ha z hz (ξ z) (hx z hz)] at hFormula
     exact hFormula.trans (congrArg (Real.exp (δ * |z.1|) • ·) hNative.symm)
   · obtain ⟨dParam, hd, he⟩ :=
       S.spatialRelativeSection_parameter_at_center_uncut_of_eventuallyEq background U hU param₀ G F hG hF R hBg
@@ -124,12 +125,13 @@ theorem nativeRelativeContinuation_section_realizes :
           exact hfreeze a ha z hz hfar 0 (mem_ball_self S.radius_pos))
     refine ⟨dParam, hd, fun a ↦ ?_⟩
     filter_upwards [he a, ae_restrict_mem (isOpen_Ioo.preimage continuous_snd).measurableSet] with z h hz
-    have heq : (fun a' ↦ F (a', background z, 0)) =
+    have heq : (fun a' ↦ F (a', background z, 0)) =ᶠ[𝓝 param₀]
         (fun a' ↦ (S.frame 0 z : E ≃L[ℝ] E)
-          (continuationNativeResidual (D a') (S.map 0) z)) :=
-      funext fun a' ↦ (hFnative a' z hz 0 (mem_ball_self S.radius_pos)).trans
+          (continuationNativeResidual (D a') (S.map 0) z)) := by
+      filter_upwards [hV] with a' ha'
+      exact (hFnative a' ha' z hz 0 (mem_ball_self S.radius_pos)).trans
         (S.continuationZerothResidualInFrame_eq_framed_origin (D a') hz)
-    rwa [heq] at h
+    rwa [heq.fderiv_eq] at h
 
 
 include u hMap hBg hGnative hFnative hV hfreeze in
@@ -148,7 +150,7 @@ theorem nativeRelativeContinuation_section_jointAtCenter :
   let Ψ := S.spatialRelativeSection background U hU param₀ G F hG hF R
   obtain ⟨hSmooth, hL, hCore, _, B, hB, hBformula⟩ :=
     S.nativeRelativeContinuation_section_realizes D param₀ u hMap background U hU G F hG hF
-      hBg hGnative hFnative V hV R hfreeze
+      hBg V hV hGnative hFnative R hfreeze
   let center : W × Λ := (0, param₀)
   have hc : center ∈ S.region ×ˢ (univ : Set Λ) := ⟨S.zero_mem_region, mem_univ _⟩
   have hd : HasFDerivAt Ψ (fderiv ℝ Ψ center) center :=
