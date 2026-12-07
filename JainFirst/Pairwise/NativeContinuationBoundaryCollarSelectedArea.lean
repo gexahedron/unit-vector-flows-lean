@@ -47,8 +47,10 @@ theorem integral_abs_deriv_movingBoundaryClock_le_one
     cases forward
     · change |deriv (fun t : ℝ ↦ 1 - Real.smoothTransition t) r| = _
       have hd := (hasDerivAt_const r (1 : ℝ)).sub
-        (((Real.smoothTransition.contDiff (n := 1)).differentiable le_rfl r).hasDerivAt)
-      rw [hd.deriv]
+        (((Real.smoothTransition.contDiff (n := 1)).differentiable (by simp) r).hasDerivAt)
+      have hderiv : deriv (fun t : ℝ ↦ 1 - Real.smoothTransition t) r =
+          0 - deriv Real.smoothTransition r := hd.deriv
+      rw [hderiv]
       simp only [zero_sub, abs_neg]
     · rfl
   simp only [habs]
@@ -104,11 +106,13 @@ theorem selectedCollarArea_eq_fullArea (r₀ r₁ : ℝ) :
         (fun r ↦ movingBoundaryClock forward (stripParameter r))
         (fun r ↦ stripMap u.map (r, 0)) r₀ r₁ := by
   have heq : (fun q : ℝ × ℝ ↦ selectedCollar u (stripParameter q.1, q.2)) =
-      physicalCollar W.outgoingProfile W.incomingProfile (movingBoundaryClock forward) u := by
+      collar W.outgoingProfile W.incomingProfile
+        (fun r ↦ movingBoundaryClock forward (stripParameter r))
+        (fun r ↦ stripMap u.map (r, 0)) := by
     funext q
     exact (physicalCollar_eq_native W.outgoingProfile W.incomingProfile
       (movingBoundaryClock forward) u q).symm
-  simp only [selectedCollarArea, fullArea, heq, physicalCollar]
+  simp only [selectedCollarArea, fullArea, heq]
 
 end SelectedArea
 
@@ -158,6 +162,7 @@ theorem exists_uniform_selectedCollar_area_bound
   · apply hbound
     have hw := K.uniform_confinement b u (stripParameter r, chordStart)
     have hreal : |(u.map (stripParameter r, chordStart)).1.1.re| ≤ W.C + 3 := hw.1
-    simpa only [stripMap, chordParameter, projIcc_left] using (abs_le.mp hreal)
+    simpa only [Set.mem_Icc, stripMap, chordParameter, projIcc_left, chordStart] using
+      (abs_le.mp hreal)
 
 end JainFirst.Pairwise.NativeContinuationBoundaryCollar
