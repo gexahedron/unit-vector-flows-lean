@@ -31,8 +31,6 @@ variable {E H N : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-local notation "IA" =>
-  ((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod I
 local notation "A" => CobordismFixedBoundaryAmbient N
 
 variable {form : SmoothTwoForm
@@ -117,7 +115,7 @@ theorem continuous_nativeCollar {σ₀ σ₁ : ℝ → ℝ}
 boundary, not just of the planar projection. -/
 theorem contMDiff_nativeLowerBoundary
     (u : ContinuationStrip D lower upper input output) :
-    ContMDiff 𝓘(ℝ) IA ∞ (fun s : ℝ ↦ stripMap u.map (s, 0)) := by
+    ContMDiff 𝓘(ℝ) (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod I) ∞ (fun s : ℝ ↦ stripMap u.map (s, 0)) := by
   let line (s : ℝ) : ℝ × ℝ := (s, 0)
   have hline : MapsTo line univ closedStrip := fun _ _ ↦ by simp [line]
   have hs : ContMDiff 𝓘(ℝ) 𝓘(ℝ, ℝ × ℝ) ∞ line :=
@@ -129,7 +127,7 @@ theorem contMDiff_physicalCollar {σ₀ σ₁ : ℝ → ℝ}
     {clock : ChordInterval → ℝ}
     (hclock : ContDiff ℝ ∞ (fun s ↦ clock (stripParameter s)))
     (u : ContinuationStrip D lower upper input output) :
-    ContMDiff 𝓘(ℝ, ℝ × ℝ) IA ∞ (physicalCollar σ₀ σ₁ clock u) :=
+    ContMDiff 𝓘(ℝ, ℝ × ℝ) (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod I) ∞ (physicalCollar σ₀ σ₁ clock u) :=
   contMDiff_collar h₀ h₁ hclock (contMDiff_nativeLowerBoundary u)
 
 end JainFirst.Pairwise.NativeContinuationBoundaryCollar
