@@ -4,6 +4,7 @@ public import JainFirst.Pairwise.NativeSelectedContinuationRegularityBranes
 public import JainFirst.Pairwise.NativeSelectedContinuationFredholmCompactCases
 public import JainFirst.Pairwise.NativeSelectedContinuationRegularitySelection
 public import JainFirst.Pairwise.NativeSelectedContinuationSectionCompactCases
+import all JainFirst.Floer.V4.PairExistence.GraphLagrangians
 import all JainFirst.NativeInterface.V2.Strips
 
 /-! Global regular selection for the complete original ordinary-stage families,
@@ -105,8 +106,8 @@ theorem residual_retainedOrdinaryFamily_regular
     (P₁ P₂ : OrdinaryStageFamily G φ axes F aL) (s : Finset E)
     (K : CompactContinuationFamily (P₁.data s) (P₂.data s)) :
     ∀ᶠ b in residual Λ, OrdinaryFamilyRegular G φ P₁ P₂ s K δ b := by
-  let _ : Finite (mixedStageChord G (P₂.data s) s) := chordFiniteness G φ axes F aL P₂ s
-  let _ : Finite (mixedStageChord G (P₁.data s) s) := chordFiniteness G φ axes F aL P₁ s
+  let _ : Finite (mixedStageChord G (P₂.data s) s) := chordFiniteness G φ _ F aL P₂ s
+  let _ : Finite (mixedStageChord G (P₁.data s) s) := chordFiniteness G φ _ F aL P₁ s
   apply eventually_countable_forall.2
   intro input
   apply eventually_countable_forall.2

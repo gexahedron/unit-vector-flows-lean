@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeSelectedContinuationRegularityIncoming
 public import JainFirst.Pairwise.NativeCylindricalCommonWeightPicker
+import all JainFirst.Floer.V4.PairExistence.GraphLagrangians
 import all JainFirst.Unconditional.ContinuationEndJets.CompactContinuation
 
 /-!
