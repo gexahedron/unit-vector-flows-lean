@@ -107,10 +107,10 @@ theorem selectedData_lower_structure (T : ℝ) (c : Λ)
     (s_len r y : ℝ) (x : Compact)
     (v : TangentSpace Iedge
       ((cobordismFixedPlanarParam
-        (PlanarGraphContinuation.height WB.outgoingProfile WB.incomingProfile r) y,
+        (PlanarGraphContinuation.height (WB).outgoingProfile (WB).incomingProfile r) y,
           x.1), x.2)) :
     let q := ((cobordismFixedPlanarParam
-      (PlanarGraphContinuation.height WB.outgoingProfile WB.incomingProfile r) y,
+      (PlanarGraphContinuation.height (WB).outgoingProfile (WB).incomingProfile r) y,
         x.1), x.2)
     (((selectedData hQ W Kfirst Ksecond bfirst bsecond T c).complexStructure.tangentEndomorphism
       ((s_len, 0), q) v).1.1 = Complex.I * v.1.1) ∧
@@ -153,7 +153,7 @@ theorem selectedData_end_neighborhood_structure (T : ℝ) (c : Λ)
 datum; the central structure has no added splitting premise. -/
 theorem selectedData_exterior_split (T : ℝ) (c : Λ) (z : ℝ × ℝ)
     (x : Medge) (v : TangentSpace Iedge x)
-    (hx : x.1.1 ∉ NativeFloerConfinement.window (WB.C + 2) WB.H) :
+    (hx : x.1.1 ∉ NativeFloerConfinement.window ((WB).C + 2) (WB).H) :
     mvfderiv Iedge (NativeCylindricalEdgeFirst.planarProjection RD) x
       ((selectedData hQ W Kfirst Ksecond bfirst bsecond T c).complexStructure.tangentEndomorphism
         (z, x) v) =
