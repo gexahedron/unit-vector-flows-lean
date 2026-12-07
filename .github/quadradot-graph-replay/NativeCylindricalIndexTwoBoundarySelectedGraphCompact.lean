@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeCylindricalIndexTwoBoundarySelectedGraphSignedWitness
 public import JainFirst.Pairwise.NativeCylindricalIndexTwoBoundarySelectedSignedCompact
+public import JainFirst.Pairwise.NativeCylindricalIndexTwoBoundaryGradientConcentration
 public import JainFirst.Pairwise.NativeCylindricalProfileMassUnconditional
 public import JainFirst.Pairwise.NativeCylindricalProfileMassSelected
 public import JainFirst.Pairwise.NativeCylindricalBrokenRetained
@@ -27,6 +28,7 @@ open JainFirst.Analysis
   JainFirst.Pairwise.NativeCylindricalBroken
   JainFirst.Unconditional.CrossBlock
   JainFirst.Unconditional.CrossBlock.Confined
+  StripCompactness
   JainFirst.Unconditional.CrossBlock.RetainedMember JainFirst.Floer JainFirst.Floer.V4 JainFirst.NativeInterface.V2
   JainFirst.Pairwise.GraphTrace
   JainFirst.Pairwise.NativeBaseStage
@@ -90,6 +92,11 @@ def SelectedIncomingCompactification {p : HilbertParameters} {δ : ℝ}
     (S : RetainedSelectionWindows hQ T p δ) (s : Finset E) (b : HilbertParameters) : Prop :=
   ∀ (hs : edge ∉ s) {input output : HamiltonianChord (retainedData hQ T p s b) L₀ (L₁ s)},
     input ≠ output →
+      (∀ u : ℕ → Strip (retainedData hQ T p s b) input output,
+        (∀ n, levelIndex RD j₀ (j₁ s) hRange₀ (hRange₁ s) (S.inSelect s hs b) (u n) = 2) →
+          ∃ C : ℝ, ∀ n z, z ∈ complexStrip →
+            ‖fderivWithin ℝ (cobordismFixedBoundary_fullAmbientInclusion RD ∘ (u n).complexMap)
+              complexStrip z‖ ≤ C) ∧
       SelectedCylindricalIndexTwoCompactificationAt RD j₀ (j₁ s) hRange₀ (hRange₁ s)
         (S.inSelect s hs b) input output
 
@@ -124,18 +131,29 @@ theorem selectedIncomingCompactification_of_signed {p : HilbertParameters} {δ :
       (movedLower_factorEvenPeriods G φ edge (P₀))
       (remaining_factorEvenPeriods edge s) A
     simpa only [hPL, hQL] using h
-  exact compactification_of_selectedSignedPhysicalEnds RD j₀ (j₁ s) hRange₀ (hRange₁ s) selection
-    (retainedData_incoming_relativeChainEnergyIndex hQ T s p b hs selection)
-    (retainedData_incoming_profileBubbleMass hQ T s p b selection hs) hCost
-    (isCompact_nativeCompactWindow RD WB)
-    (fun z ↦ retained_incoming_range_subset hQ T s p b z)
-    (retainedData_incoming_chords_finite hQ T s p b hs) hC₀ hC₁
-    (retainedData_hamiltonian_zero hQ T s p b) (S.inLimit_le s hs) (hReg.2 hs)
-    (lowerEmbedding_isLagrangian G φ edge P₀ hprofile)
-    (upperEmbedding_isLagrangian edge hR s)
-    (fun _ x y hx hy ↦ retained_incoming_tangent_isCompl G φ edge hR WB hRef Up hUp a
-      (retained_seed_endpoints hQ) s hs x y (hx.trans hy.symm))
-    (hSigned hs) hEnds
+  refine ⟨?_, ?_⟩
+  · intro u hTwo
+    exact selected_indexTwo_uniform_physical_gradient RD j₀ (j₁ s) hRange₀ (hRange₁ s)
+      selection
+      (retainedData_incoming_relativeChainEnergyIndex hQ T s p b hs selection)
+      (retainedData_incoming_profileBubbleMass hQ T s p b selection hs) (hReg.2 hs)
+      (lowerEmbedding_isLagrangian G φ edge P₀ hprofile)
+      (upperEmbedding_isLagrangian edge hR s) hC₀ hC₁
+      (retainedData_hamiltonian_zero hQ T s p b)
+      (isCompact_nativeCompactWindow RD WB) hEnds u hTwo
+      (fun n ↦ retained_incoming_range_subset hQ T s p b (u n))
+  · exact compactification_of_selectedSignedPhysicalEnds RD j₀ (j₁ s) hRange₀ (hRange₁ s) selection
+      (retainedData_incoming_relativeChainEnergyIndex hQ T s p b hs selection)
+      (retainedData_incoming_profileBubbleMass hQ T s p b selection hs) hCost
+      (isCompact_nativeCompactWindow RD WB)
+      (fun z ↦ retained_incoming_range_subset hQ T s p b z)
+      (retainedData_incoming_chords_finite hQ T s p b hs) hC₀ hC₁
+      (retainedData_hamiltonian_zero hQ T s p b) (S.inLimit_le s hs) (hReg.2 hs)
+      (lowerEmbedding_isLagrangian G φ edge P₀ hprofile)
+      (upperEmbedding_isLagrangian edge hR s)
+      (fun _ x y hx hy ↦ retained_incoming_tangent_isCompl G φ edge hR WB hRef Up hUp a
+        (retained_seed_endpoints hQ) s hs x y (hx.trans hy.symm))
+      (hSigned hs) hEnds
 
 /-- Original selection plus compactification of the actual selected incoming
 index-two moduli. Neither the original packet nor any member is chosen again. -/

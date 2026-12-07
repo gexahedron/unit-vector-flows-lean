@@ -1,9 +1,9 @@
 from pathlib import Path
-import concurrent.futures as cf, hashlib, json, os, subprocess, sys, time, zipfile
+import concurrent.futures as cf, hashlib, json, os, shutil, subprocess, sys, time, zipfile
 t=Path(__file__).parent
 repo=t/'proof-source'
 base=t/'authenticated-project-parts'
-out=t/'fresh-project-parts'
+out=base  # Lean resolves each root module to exactly one package directory.
 logs=t/'strict-logs'
 out.mkdir(exist_ok=True)
 logs.mkdir(exist_ok=True)
@@ -54,6 +54,13 @@ for mod in sorted(external):
    lines=dict((name,h) for h,name in (r.split(None,1) for r in proof.read_text().splitlines()))
    fresh=t/'fresh-external'/part
    if lines.get(part+'.lean')==sha(src) and all(sha(Path(str(fresh)+s))==lines.get(str(fresh)+s) for s in suffixes):
+    for suffix in suffixes:
+     source=Path(str(fresh)+suffix)
+     target=Path(str(fs)+suffix)
+     if sha(target)!=sha(source):
+      tmp=target.with_name(target.name+'.fresh-tmp')
+      shutil.copyfile(source,tmp)
+      tmp.replace(target)
     verified+=1
     continue
   diff.append((mod,'no historical inventory'));continue
@@ -68,10 +75,11 @@ for mod in sorted(external):
 print('EXTERNAL',verified,'missing',len(missing),'diff',len(diff),flush=True)
 if missing or diff: sys.exit(3)
 env=os.environ.copy()
-env['LEAN_PATH']=os.pathsep.join(map(str,[out,base,t/'fresh-external',*[packages/d/'.lake/build/lib/lean' for d in pkg_dirs]]))
+env['LEAN_PATH']=os.pathsep.join(map(str,[out,*[packages/d/'.lake/build/lib/lean' for d in pkg_dirs]]))
 modules=[m for m in order if m.startswith('JainFirst.') and m not in retained]
 done=needed-set(modules)
 def compile(m):
+ assert m not in retained
  part=m.replace('.','/')
  f=repo/(part+'.lean')
  d=out/part
