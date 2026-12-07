@@ -1,16 +1,20 @@
 module
 
 public import JainFirst.Pairwise.NativeRelativeContinuationMovingCurvature
-public import JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeGeometry
+public import JainFirst.Pairwise.NativeRelativeContinuationMovingTracks
+public import JainFirst.Pairwise.NativeCylindricalSelectedComparisonBoundary
+public import JainFirst.Pairwise.NativeContinuationConfinement
 public import JainFirst.Pairwise.NativeCylindricalSelectedComparisonRetained
+import all JainFirst.Floer.ContinuationCore
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
 /-!
 # Analytic correction for the original selected moving continuation family
 
-The compact target window is derived from the native confinement theorem for
-the literal selected relative homotopy. The endpoint Hamiltonians are those
+The compact target window is derived directly from the native confinement
+theorem and the literal selected relative homotopy's original boundary,
+structure and Hamiltonian support readbacks. The endpoint Hamiltonians are those
 of the same retained cylindrical member; their integrals vanish by its
 proved zero-Hamiltonian readback. Consequently the ordered end-integral
 difference minus the integrated curvature has one bound for all necks and
@@ -32,6 +36,8 @@ open JainFirst.Analysis JainFirst.Floer
   JainFirst.Pairwise.NativeCylindricalOriginalEnds
   JainFirst.Pairwise.CylindricalGraphBraneAttachment
   JainFirst.Pairwise.NativeCylindricalSelectedComparison
+  JainFirst.Pairwise.NativeContinuationConfinement
+  JainFirst.Pairwise.NativePlanarBarrier
   JainFirst.Unconditional.CylindricalEndData
   JainFirst.Unconditional.CylindricalAlignedMembers
 
@@ -78,6 +84,91 @@ variable {forward : Bool}
     (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) (!forward))
   (bfirst bsecond : Λ)
 
+omit [Fintype V] [Fact (R < 1 / 8)] in
+private theorem analytic_lowerTrack_window_bounds {T : ℝ} (hT : 0 ≤ T)
+    {R_w B_w : ℝ} (hRw : WB.C + 2 ≤ R_w) (hBw : WB.H ≤ B_w) :
+    ∀ (d : ChordInterval) (x : Medge),
+      x ∈ lowerTrack G edge hRef upper hUpper WB a forward T d →
+      |(NativeCylindricalEdgeFirst.planarProjection RD x).im| ≤ B_w ∧
+        (R_w < |(NativeCylindricalEdgeFirst.planarProjection RD x).re| →
+          (NativeCylindricalEdgeFirst.planarProjection RD x).im ∈
+            ({WB.H, -WB.H, 0, 8 * R * GraphTrace.horizontalTraceRotation.im,
+              -4 * R * GraphTrace.horizontalTraceRotation.im} : Finset ℝ)) := by
+  intro d x hx
+  rcases hx with ⟨⟨y, hy⟩, _⟩
+  have hre : (NativeCylindricalEdgeFirst.planarProjection RD x).re = y := by
+    change x.1.1.re = y
+    rw [← hy]
+    rfl
+  have him : (NativeCylindricalEdgeFirst.planarProjection RD x).im =
+      profile WB forward T d y := by
+    change x.1.1.im = _
+    rw [← hy]
+    rfl
+  rw [hre, him]
+  refine ⟨(profile_bound WB forward hT d y).trans hBw, fun hgt ↦ ?_⟩
+  have hgt' : WB.C + 2 < |y| := hRw.trans_lt hgt
+  rcases lt_abs.1 hgt' with hpos | hneg
+  · rw [(profile_horizontal_tails WB forward T d).2 y hpos.le]
+    simp
+  · rw [(profile_horizontal_tails WB forward T d).1 y (by linarith)]
+    simp
+
+/-- Attach the existing native barrier theorem directly to the same full
+moving solution. This local proof needs no free-region visit or compactification. -/
+private theorem analytic_translatedData_uniform_confinement
+    {T : ℝ} (hT : 0 ≤ T) (c : Λ × Λ)
+    {input output : HamiltonianChord A
+      (movingLowerTrack G edge hRef upper hUpper WB a forward chordStart)
+      (upperBrane edge hR s).support}
+    (u : ContinuationStrip
+      (translatedData Kfirst.family Ksecond.family bfirst bsecond T c)
+      (lowerTrack G edge hRef upper hUpper WB a forward T)
+      (fun _ ↦ (upperBrane edge hR s).support) input.val output.val) :
+    ∀ q : ChordInterval × ChordInterval,
+      NativeCylindricalEdgeFirst.planarProjection RD (u.map q) ∈
+        cylindricalConfinementWindow WB := by
+  have : Fact (Module.finrank ℝ Vec3 = 2 + 1) := ⟨by simp [Vec3]⟩
+  have : IsManifold (𝓡 2) ω UnitSphere :=
+    EuclideanSpace.instIsManifoldSphere (n := 2) (E := Vec3)
+  have hSphere : IsManifold (𝓡 2) ∞ UnitSphere :=
+    IsManifold.of_le (I := 𝓡 2) (M := UnitSphere) (m := ∞) (n := ω) le_top
+  have : ∀ _ : RD, IsManifold (𝓡 2) ∞ UnitSphere := fun _ ↦ hSphere
+  have hStructure :
+      (translatedData Kfirst.family Ksecond.family bfirst bsecond T c).complexStructure =
+        (Kfirst.family.data bfirst).complexStructure :=
+    (translatedData_sameComplexStructure Kfirst.family Ksecond.family
+      bfirst bsecond T c).trans (Kfirst.family.sameComplexStructure bfirst).symm
+  have hZero : ∀ (z : ℝ × ℝ) (x : Medge),
+      x ∈ closure ((cylindricalCompactPerturbationRegion edge WB)ᶜ) →
+      (NativeCylindricalEdgeFirst.edgeForm RD).hamiltonianVectorField
+        (fun y ↦ (translatedData Kfirst.family Ksecond.family bfirst bsecond T c).hamiltonian
+          (z, y)) x = 0 := by
+    rintro ⟨r, t⟩ x hx
+    apply data_zero_X_of_perturbations Kfirst.family Ksecond.family
+      (shiftedParameter bfirst T c.1) (shiftedParameter bsecond T c.2)
+      (retainedData_hamiltonian_zero hQ W s p b)
+    · exact Kfirst.family.hamiltonianVectorField_perturbation_zero _ _ _ (Or.inr hx)
+    · exact Ksecond.family.hamiltonianVectorField_perturbation_zero _ _ _ (Or.inr hx)
+  obtain ⟨hCh, _, hUp⟩ := boundary_window_bounds G edge hRef upper hUpper hR
+    WB s a forward A (retainedData_hamiltonian_zero hQ W s p b)
+    (R_w := WB.C + 3) (B_w := WB.H + 1) (by linarith) (by linarith)
+  apply native_continuation_mem_window (NativeCylindricalEdgeFirst.planarProjection RD) u
+    (WB.C + 3) (WB.H + 1)
+    {WB.H, -WB.H, 0, 8 * R * GraphTrace.horizontalTraceRotation.im,
+      -4 * R * GraphTrace.horizontalTraceRotation.im}
+    (hCh chordStart (Or.inl rfl) input)
+    (hCh chordStart (Or.inl rfl) output)
+    (analytic_lowerTrack_window_bounds W hT (by linarith) (by linarith))
+    (fun _ x hx ↦ hUp x hx)
+  · intro z x hx v
+    rw [hStructure]
+    apply Kfirst.planar_split_J bfirst z x v
+    intro hsmall
+    exact hx (interior_subset (tight_window_subset_interior_confinement WB hsmall))
+  · intro z x hx
+    rw [hZero z x (subset_closure hx), map_zero]
+
 /-- The original selected full-product moving solutions satisfy the
 all-neck affine curvature bound, with their confinement derived. -/
 theorem exists_selected_translatedData_curvature_cost_bound :
@@ -98,7 +189,7 @@ theorem exists_selected_translatedData_curvature_cost_bound :
   refine ⟨B₀, B₁, hB₀, hB₁, fun T hT c input output u ↦ ?_⟩
   apply hcost T hT c (stripMap u.map) u.continuous_stripMap
   intro z _
-  exact translatedData_uniform_confinement hQ W Kfirst Ksecond bfirst bsecond hT c u
+  exact analytic_translatedData_uniform_confinement hQ W Kfirst Ksecond bfirst bsecond hT c u
     (stripParameter z.1, chordParameter z.2)
 
 /-- One constant bounds the actual ordered end-integral correction for
