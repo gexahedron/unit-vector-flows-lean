@@ -70,7 +70,7 @@ variable
 local C^n seminorm on each compact coordinate set. -/
 theorem translatedData_left_uniform_jets
     (c : Λ × Λ) (φ : X → R2 × M) {C : Set X} (hC : IsCompact C)
-    (hφ : ∀ w ∈ C, ContMDiffAt 𝓘(ℝ, X) (S.prod I) ∞ φ w) (n : ℕ) :
+    (hφ : ∀ w ∈ C, ContMDiffAt 𝓘(ℝ, X) ((S).prod I) ∞ φ w) (n : ℕ) :
     ∀ ε > (0 : ℝ), ∀ᶠ T : ℝ in atTop, ∀ w ∈ C,
       ‖iteratedFDeriv ℝ n
         (fun v ↦ (translatedData Kplus Kminus bplus bminus T c).hamiltonian
@@ -105,7 +105,7 @@ theorem translatedData_left_uniform_jets
 local C^n seminorm on each compact coordinate set. -/
 theorem translatedData_right_uniform_jets
     (c : Λ × Λ) (φ : X → R2 × M) {C : Set X} (hC : IsCompact C)
-    (hφ : ∀ w ∈ C, ContMDiffAt 𝓘(ℝ, X) (S.prod I) ∞ φ w) (n : ℕ) :
+    (hφ : ∀ w ∈ C, ContMDiffAt 𝓘(ℝ, X) ((S).prod I) ∞ φ w) (n : ℕ) :
     ∀ ε > (0 : ℝ), ∀ᶠ T : ℝ in atTop, ∀ w ∈ C,
       ‖iteratedFDeriv ℝ n
         (fun v ↦ (translatedData Kplus Kminus bplus bminus T c).hamiltonian

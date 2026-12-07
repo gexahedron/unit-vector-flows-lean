@@ -43,7 +43,7 @@ variable {E H M X : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 formula, with exactly the original Hamiltonian and parameter. -/
 theorem relativeData_iteratedFDeriv_difference
     (F : ℝ → ContinuationData form) (c : Λ) (φ : X → R2 × M)
-    {w : X} (hφ : ContMDiffAt 𝓘(ℝ, X) (S.prod I) ∞ φ w)
+    {w : X} (hφ : ContMDiffAt 𝓘(ℝ, X) ((S).prod I) ∞ φ w)
     (n : ℕ) (T : ℝ) :
     iteratedFDeriv ℝ n
       (fun v ↦ (relativeData Q F T c).hamiltonian (φ v) -
@@ -66,7 +66,7 @@ theorem relativeData_iteratedFDeriv_difference
 /-- The actual local Hamiltonian difference tends to zero to every order. -/
 theorem relativeData_iteratedFDeriv_difference_tendsto_zero
     (F : ℝ → ContinuationData form) (c : Λ) (φ : X → R2 × M)
-    {w : X} (hφ : ContMDiffAt 𝓘(ℝ, X) (S.prod I) ∞ φ w) (n : ℕ) :
+    {w : X} (hφ : ContMDiffAt 𝓘(ℝ, X) ((S).prod I) ∞ φ w) (n : ℕ) :
     Tendsto (fun T : ℝ ↦ iteratedFDeriv ℝ n
       (fun v ↦ (relativeData Q F T c).hamiltonian (φ v) -
         (F T).hamiltonian (φ v)) w) atTop (𝓝 0) := by
@@ -80,7 +80,7 @@ smoothness of the supplied chart/readout at that set is required. -/
 theorem relativeData_uniform_iteratedFDeriv_difference
     (F : ℝ → ContinuationData form) (c : Λ) (φ : X → R2 × M)
     {C : Set X} (hC : IsCompact C)
-    (hφ : ∀ w ∈ C, ContMDiffAt 𝓘(ℝ, X) (S.prod I) ∞ φ w) (n : ℕ) :
+    (hφ : ∀ w ∈ C, ContMDiffAt 𝓘(ℝ, X) ((S).prod I) ∞ φ w) (n : ℕ) :
     ∀ ε > (0 : ℝ), ∀ᶠ T : ℝ in atTop, ∀ w ∈ C,
       ‖iteratedFDeriv ℝ n
         (fun v ↦ (relativeData Q F T c).hamiltonian (φ v) -
