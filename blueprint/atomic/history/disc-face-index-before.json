@@ -1,0 +1,107 @@
+{
+  "sourceCommit": "9a7a442a8bf51f12ae37f84322c1d2e98b1ecc03",
+  "request": "Owner, 7 Dec 2026: \"Formalize some action (to formalized state) (checking of course that we formalize what is needed for the full formalization of the proof), update blueprint, commit and push.\" and, after the first action of the day, \"Yes, next one\".",
+  "decisions": {
+    "local-index-gluing--disc-face-index": {
+      "action": "keep",
+      "reason": "Complete source audit: this precise action is required by collar-coverage--disc-collar. Its hypotheses, source scope and same-witness input contract are reviewed in evidence/complete-source-audit.json."
+    }
+  },
+  "nodes": [
+    {
+      "id": "local-index-gluing--disc-face-index",
+      "title": "Compute the minimal-disc smoothing index",
+      "statement": "Every genuine native smoothing at a required stationary-main Maslov-two disc face has retained full strip Fredholm index two.",
+      "status": "open",
+      "needs": [
+        "round-minimal-disc-charts",
+        "mixed-regularity--stationary-index-zero",
+        "local-index-gluing--proper-stage"
+      ],
+      "files": [
+        "JainFirst/NativeInterface/V2/Analysis.lean",
+        "JainFirst/NativeInterface/V2/Strips.lean",
+        "JainFirst/NativeInterface/V2/Boundary.lean",
+        "JainFirst/Floer/RoundDiscEndpointChart.lean",
+        "JainFirst/DiscRiemannRoch.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/Interfaces.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/Main.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/ClassIndexTwo.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/Audit.lean"
+      ],
+      "evidence": "Open actual native smoothing-index attachment. StripIndexRealization fixes full versus quotient indices; StationaryOperatorRegularity fixes stationary full index0; DiscEndpointChart fixes raw n+2, one-marked n and endpoint rank. Their matching/smoothing bookkeeping gives full index2, but the cited contracts do not prove the required gluing theorem. Update, 5 Dec (survey, tracked in blueprint/evidence/stage-gluing-correction-referee.md; not refereed): not closable now. No Lean object exists for a genuine native smoothing supplied by the correction family (face-pregluing, face-pregluing--disc-residual and face-pregluing--disc-corrections are Open and define nothing), and the one fact the index needs about a smoothing — its original class is the stationary class plus the attached disc class — is concluded by no action. No gluing theorem is needed for the index itself: with that class identity, the relative index formula of local-index-gluing--proper-stage and the retained index zero of the stationary strip (mixed-regularity--stationary-index-zero) give retained index two for P(s), s ≠ ∅ (proved as an implication; see the update of 5 Dec below). Lean shapes (JainFirst/Unconditional/DiscFaceIndex/Interfaces.lean): StationaryRetainedIndexZero, LowerDiscFaceClassIndexTwo and UpperDiscFaceClassIndexTwo are proved; DiscFaceIndexFor for the genuine family and its missing inputs LowerDiscFaceSmoothingClass, UpperDiscFaceSmoothingClass are not. The route uses local-index-gluing--proper-stage, mixed-regularity--stationary-index-zero and a class-addition action for disc-face corrections, which does not exist yet; disc-index and strip-fredholm enter only through local-index-gluing--proper-stage. The Open capped-weights--proper-stage-controls states the same class identity for compactness sequences at proper-stage first-disc faces, not for the smoothings of a correction family. The base stage has no retained section. This covers the stages P(s), s ≠ ∅ only. For Q = S the same bookkeeping would use the trine-height relative and chain index theorems, whose weights are chosen by separate existential statements; whether the accepted S weight lies below them is unchecked. Update, 5 Dec (implication proved): for P(s), s ≠ ∅, a strip with the ends of a chord z whose original class is the class of the stationary strip at z plus the disc class of an element of the Maslov-two evaluation fibre on the vertex brane at z(0) or on the stage brane at z(1) (only its class, of Maslov number two, is used) has retained index two (lowerDiscFaceClassIndexTwo, upperDiscFaceClassIndexTwo, JainFirst/Unconditional/DiscFaceIndex/Main.lean), from the relative index formula of local-index-gluing--proper-stage and the retained index zero of the stationary strip (mixed-regularity--stationary-index-zero). No strip with such a class is supplied by any proved action: this action still needs the genuine smoothing family of the correction and the class of each smoothing (Lean shapes LowerDiscFaceSmoothingClass, UpperDiscFaceSmoothingClass; with them discFaceIndexFor_of_lowerSmoothingClass and discFaceIndexFor_of_upperSmoothingClass give the statement for the family).",
+      "legacyId": "local-index-gluing",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "assumptions": "Use the same Q=S or selected P(s), original complete end chords, datum, admissible positive weight and retained physical full derivative. The stationary main has its same-Q realized full index zero (for P(s), s ≠ ∅: mixed-regularity--stationary-index-zero). The actual disc has Maslov two; its original raw derivative has index n+2 and its normalized one-marked slice has index n, with endpoint evaluation onto. Quantify over genuine smoothings supplied by the same correction family; do not assert their existence here, substitute a new operator, or subtract translation from the stationary main."
+    }
+  ],
+  "references": {
+    "local-index-gluing--disc-face-index": {
+      "references": [
+        "r-local-index-gluing"
+      ],
+      "context": "§3 · Local index additivity at broken and bubbled curves"
+    }
+  },
+  "reviewRecords": {
+    "local-index-gluing--disc-face-index": {
+      "nodeSha256": "fc233dcba4113f1ff10675448ad9d6111165504770f6270d8ddce3955b4f7d68",
+      "reviewBasis": [
+        "integration-overrides/10-disc-index-referee.json",
+        "ordinary_a",
+        "stagePairCorrection",
+        "stationaryIndexZero"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/NativeInterface/V2/Analysis.lean",
+          "declaration": "StripIndexRealization",
+          "line": 111,
+          "fact": "Nonstationary sliced index=full index−1; normalized actual translation orbit.",
+          "materialHypotheses": "Nonstationary sliced index=full index−1; normalized actual translation orbit."
+        },
+        {
+          "path": "JainFirst/NativeInterface/V2/Analysis.lean",
+          "declaration": "StationaryOperatorRegularity",
+          "line": 119,
+          "fact": "Stationary full operator is Fredholm, onto, index0; no translation removal.",
+          "materialHypotheses": "Stationary full operator is Fredholm, onto, index0; no translation removal."
+        },
+        {
+          "path": "JainFirst/Floer/RoundDiscEndpointChart.lean",
+          "declaration": "DiscEndpointChart",
+          "line": 27,
+          "clauses": [
+            67,
+            81,
+            84,
+            87,
+            88,
+            89,
+            91,
+            93,
+            94
+          ],
+          "fact": "One mark normalized at1; two normalized kernel orbit directions; fixed derivative raw index n+2; its exact slice restriction index n and onto; evaluation onto on sliced kernel.",
+          "materialHypotheses": "One mark normalized at1; two normalized kernel orbit directions; fixed derivative raw index n+2; its exact slice restriction index n and onto; evaluation onto on sliced kernel."
+        },
+        {
+          "path": "JainFirst/NativeInterface/V2/Boundary.lean",
+          "declaration": "RepresentsStationaryBubble",
+          "line": 474,
+          "fact": "The actual retained disc faces have stationary main maps and one-marked native Maslov2 fibres.",
+          "materialHypotheses": "The actual retained disc faces have stationary main maps and one-marked native Maslov2 fibres."
+        },
+        {
+          "path": "JainFirst/NativeInterface/V2/Boundary.lean",
+          "declaration": "FaceRealization",
+          "line": 491,
+          "fact": "The disc branch requires RepresentsStationaryBubble for the same actual full building.",
+          "materialHypotheses": "The disc branch requires RepresentsStationaryBubble for the same actual full building."
+        }
+      ]
+    }
+  }
+}
