@@ -1,0 +1,808 @@
+{
+  "schema": "jain-04dd-accepted-metadata-edits/v1",
+  "state": "PREPARED_ONLY_NOT_APPLIED",
+  "base": "65bd7c5d26217427f29923b83d240a89d9b38039",
+  "gates": {
+    "face_acceptance": null,
+    "ordinary_acceptance": null,
+    "face_contract_review": null,
+    "ordinary_contract_review": null
+  },
+  "patches": [
+    {
+      "id": "strip-gluing--stage-coherent-physical-equation",
+      "basis": "ordinaryCoherentApplications04dd",
+      "expected_before": {
+        "id": "strip-gluing--stage-coherent-physical-equation",
+        "title": "Prove the physical equation of the coherent ordinary-stage corrections",
+        "statement": "Let C be the coherent correction family of strip-gluing--stage-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included) and every R ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,R} of the restored-offset completed equation of the retained framed restored preglue of the two representatives of b at R, with the correction clause. For every member b and every R ≥ N, the literal restored-offset map of x_{b,R} satisfies the original Hamiltonian-perturbed Cauchy–Riemann equation of P(s) at every point of the open strip.",
+        "status": "open",
+        "needs": [
+          "strip-gluing--stage-coherent-corrections",
+          "strip-gluing--stage-coherent-smooth-recovery"
+        ],
+        "files": [
+          "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
+          "JainFirst/Unconditional/StageGluing/Recovery/Pointwise.lean"
+        ],
+        "evidence": "Not proved for C. Every zero with the correction clause of every retained framed restored preglue has this property whatever the constants (isCorrection_physicalEquation at StageGluing/Recovery/Pointwise.lean:75). The general family structure without the retained-correction field, StageCorrectionFamily (StageGluing/Recovery/General.lean:185), of which the published family is the instance AllStageCorrectionFamily.toGeneral (StageGluing/Recovery/General.lean:337), is on main since c1a8ab4; once C is constructed as an instance of it (with its slice and continuity data), General.physicalEquationAt (StageGluing/Recovery/General.lean:479) applies to it. The action stays Open until that application to C is made and checked. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+        "legacyId": "strip-gluing",
+        "group": "Ordinary strips and minimal discs",
+        "paper": "s3",
+        "paperLabel": "§3",
+        "assumptions": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The zeros are those of the one coherent family C of strip-gluing--stage-coherent-corrections, selected once before any of its properties is proved; a later neck restricts this same family. The conclusion concerns the exact zeros of C and their literal maps and is obtained by applying the recovery results to them; nothing is inherited from the published pointwise family allStageCorrectionFamily, whose statements and proofs stay as they are. Retain the restored nonzero physical offset, the full original end paths, the moving trace planes and the literal physical map of each zero; no different native solution is selected."
+      },
+      "set": {
+        "status": "proved",
+        "files": [
+          "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "JainFirst/Pairwise/NativeOrdinaryCoherentRecovery.lean",
+          "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
+          "JainFirst/Unconditional/StageGluing/Recovery/Pointwise.lean"
+        ],
+        "evidence": "The literal restored-offset maps of the same supplied K satisfy the original stripResidual equation at every point of openStrip for every complete original carrier element and every neck at or above K's threshold. The literal native recovery of the same once-selected K.toGeneral is used throughout, with original P, StageWeight, retained frames, restored offset, exact zeros, ordered full chords and complete carrier including the empty stage. No replacement correction family or recovery is selected. The same original packet and regularity discharge carrier finiteness where needed; exists_applications uses one coherent K under the producer's original hypotheses. Exact strict implementation/audit acceptance and independent contract review: {ORDINARY_ACCEPTANCE_PATH}."
+      },
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentApplications.physicalEquation",
+          "materialHypotheses": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The zeros are those of the one coherent family C of strip-gluing--stage-coherent-corrections, selected once before any of its properties is proved; a later neck restricts this same family. The conclusion concerns the exact zeros of C and their literal maps and is obtained by applying the recovery results to them; nothing is inherited from the published pointwise family allStageCorrectionFamily, whose statements and proofs stay as they are. Retain the restored nonzero physical offset, the full original end paths, the moving trace planes and the literal physical map of each zero; no different native solution is selected.",
+          "role": "complete original selected-family conclusion",
+          "sourceSha256": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentApplications.nativeStrip_map",
+          "materialHypotheses": "The same original coherent family K, carrier element and neck; literal equality of the full compactified native map to K.family's restored-offset correction.",
+          "role": "same selected physical map",
+          "sourceSha256": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentApplications.exists_applications",
+          "materialHypotheses": "Exactly the original packet, regularity, retained common cap and weight/slice cap hypotheses of the published coherent-family producer; one K is selected before all seven properties.",
+          "role": "single producer family application",
+          "sourceSha256": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf"
+        }
+      ],
+      "mathReferenceNote": "The literal restored-offset maps of the same supplied K satisfy the original stripResidual equation at every point of openStrip for every complete original carrier element and every neck at or above K's threshold. The literal native recovery of the same once-selected K.toGeneral is used throughout, with original P, StageWeight, retained frames, restored offset, exact zeros, ordered full chords and complete carrier including the empty stage. No replacement correction family or recovery is selected."
+    },
+    {
+      "id": "strip-gluing--stage-coherent-smooth-recovery",
+      "basis": "ordinaryCoherentApplications04dd",
+      "expected_before": {
+        "id": "strip-gluing--stage-coherent-smooth-recovery",
+        "title": "Recover smooth coherent ordinary-stage corrections",
+        "statement": "Let C be the coherent correction family of strip-gluing--stage-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included) and every R ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,R} of the restored-offset completed equation of the retained framed restored preglue of the two representatives of b at R, with the correction clause. For every member b and every R ≥ N, the zero x_{b,R} has a smooth physical representative: a native strip of P(s) between the input and output chords of b whose map is exactly the literal restored-offset map g_{b,R} of x_{b,R}, and that map is smooth on the closed strip.",
+        "status": "open",
+        "needs": [
+          "strip-gluing--stage-coherent-corrections"
+        ],
+        "files": [
+          "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
+          "JainFirst/Unconditional/StageGluing/Recovery/Pointwise.lean"
+        ],
+        "evidence": "Not proved for C. Every zero with the correction clause of every retained framed restored preglue, at every stage and every neck length past the start of its family, has this property whatever the constants (isCorrection_smooth at StageGluing/Recovery/Pointwise.lean:58, isCorrection_nativeStrip at StageGluing/Recovery/Pointwise.lean:108). The general family structure without the retained-correction field, StageCorrectionFamily (StageGluing/Recovery/General.lean:185), of which the published family is the instance AllStageCorrectionFamily.toGeneral (StageGluing/Recovery/General.lean:337), is on main since c1a8ab4; once C is constructed as an instance of it (with its slice and continuity data), General.smoothRecoveryAt (StageGluing/Recovery/General.lean:475) applies to it. The action stays Open until that application to C is made and checked. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+        "legacyId": "strip-gluing",
+        "group": "Ordinary strips and minimal discs",
+        "paper": "s3",
+        "paperLabel": "§3",
+        "assumptions": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The zeros are those of the one coherent family C of strip-gluing--stage-coherent-corrections, selected once before any of its properties is proved; a later neck restricts this same family. The conclusion concerns the exact zeros of C and their literal maps and is obtained by applying the recovery results to them; nothing is inherited from the published pointwise family allStageCorrectionFamily, whose statements and proofs stay as they are."
+      },
+      "set": {
+        "status": "proved",
+        "files": [
+          "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "JainFirst/Pairwise/NativeOrdinaryCoherentRecovery.lean",
+          "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
+          "JainFirst/Unconditional/StageGluing/Recovery/Pointwise.lean"
+        ],
+        "evidence": "The named nativeStrip is exactly K.toGeneral.nativeStrip, with full compactified map rfl to K.family's original restored chart applied to its exact zero, and that physical map is smooth on closedStrip. The literal native recovery of the same once-selected K.toGeneral is used throughout, with original P, StageWeight, retained frames, restored offset, exact zeros, ordered full chords and complete carrier including the empty stage. No replacement correction family or recovery is selected. The same original packet and regularity discharge carrier finiteness where needed; exists_applications uses one coherent K under the producer's original hypotheses. Exact strict implementation/audit acceptance and independent contract review: {ORDINARY_ACCEPTANCE_PATH}."
+      },
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentApplications.smoothRecovery",
+          "materialHypotheses": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The zeros are those of the one coherent family C of strip-gluing--stage-coherent-corrections, selected once before any of its properties is proved; a later neck restricts this same family. The conclusion concerns the exact zeros of C and their literal maps and is obtained by applying the recovery results to them; nothing is inherited from the published pointwise family allStageCorrectionFamily, whose statements and proofs stay as they are.",
+          "role": "complete original selected-family conclusion",
+          "sourceSha256": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentApplications.nativeStrip_map",
+          "materialHypotheses": "The same original coherent family K, carrier element and neck; literal equality of the full compactified native map to K.family's restored-offset correction.",
+          "role": "same selected physical map",
+          "sourceSha256": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentApplications.exists_applications",
+          "materialHypotheses": "Exactly the original packet, regularity, retained common cap and weight/slice cap hypotheses of the published coherent-family producer; one K is selected before all seven properties.",
+          "role": "single producer family application",
+          "sourceSha256": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf"
+        }
+      ],
+      "mathReferenceNote": "The named nativeStrip is exactly K.toGeneral.nativeStrip, with full compactified map rfl to K.family's original restored chart applied to its exact zero, and that physical map is smooth on closedStrip. The literal native recovery of the same once-selected K.toGeneral is used throughout, with original P, StageWeight, retained frames, restored offset, exact zeros, ordered full chords and complete carrier including the empty stage. No replacement correction family or recovery is selected."
+    },
+    {
+      "id": "strip-gluing--stage-coherent-finite-energy",
+      "basis": "ordinaryCoherentApplications04dd",
+      "expected_before": {
+        "id": "strip-gluing--stage-coherent-finite-energy",
+        "title": "Prove finite energy of the coherent ordinary-stage corrections",
+        "statement": "Let C be the coherent correction family of strip-gluing--stage-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included) and every R ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,R} of the restored-offset completed equation of the retained framed restored preglue of the two representatives of b at R, with the correction clause. For every member b and every R ≥ N, the original energy density of P(s) of the literal restored-offset map of x_{b,R} is integrable on the open strip: the recovered correction has finite original energy.",
+        "status": "open",
+        "needs": [
+          "strip-gluing--stage-coherent-smooth-recovery",
+          "strip-gluing--stage-coherent-corrections",
+          "strip-gluing--stage-coherent-physical-equation"
+        ],
+        "files": [
+          "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
+          "JainFirst/Unconditional/StageGluing/Recovery/Pointwise.lean"
+        ],
+        "evidence": "Not proved for C. Every zero with the correction clause of every retained framed restored preglue has this property whatever the constants (isCorrection_finiteEnergy at StageGluing/Recovery/Pointwise.lean:91). The general family structure without the retained-correction field, StageCorrectionFamily (StageGluing/Recovery/General.lean:185), of which the published family is the instance AllStageCorrectionFamily.toGeneral (StageGluing/Recovery/General.lean:337), is on main since c1a8ab4; once C is constructed as an instance of it (with its slice and continuity data), General.finiteEnergyAt (StageGluing/Recovery/General.lean:483) applies to it. The action stays Open until that application to C is made and checked. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+        "legacyId": "strip-gluing",
+        "group": "Ordinary strips and minimal discs",
+        "paper": "s3",
+        "paperLabel": "§3",
+        "assumptions": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The zeros are those of the one coherent family C of strip-gluing--stage-coherent-corrections, selected once before any of its properties is proved; a later neck restricts this same family. The conclusion concerns the exact zeros of C and their literal maps and is obtained by applying the recovery results to them; nothing is inherited from the published pointwise family allStageCorrectionFamily, whose statements and proofs stay as they are."
+      },
+      "set": {
+        "status": "proved",
+        "files": [
+          "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "JainFirst/Pairwise/NativeOrdinaryCoherentRecovery.lean",
+          "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
+          "JainFirst/Unconditional/StageGluing/Recovery/Pointwise.lean"
+        ],
+        "evidence": "The original stripDensity of the literal same-K restored-offset map is IntegrableOn openStrip at every member and neck, with the original datum and positive weight retained. The literal native recovery of the same once-selected K.toGeneral is used throughout, with original P, StageWeight, retained frames, restored offset, exact zeros, ordered full chords and complete carrier including the empty stage. No replacement correction family or recovery is selected. The same original packet and regularity discharge carrier finiteness where needed; exists_applications uses one coherent K under the producer's original hypotheses. Exact strict implementation/audit acceptance and independent contract review: {ORDINARY_ACCEPTANCE_PATH}."
+      },
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentApplications.finiteEnergy",
+          "materialHypotheses": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The zeros are those of the one coherent family C of strip-gluing--stage-coherent-corrections, selected once before any of its properties is proved; a later neck restricts this same family. The conclusion concerns the exact zeros of C and their literal maps and is obtained by applying the recovery results to them; nothing is inherited from the published pointwise family allStageCorrectionFamily, whose statements and proofs stay as they are.",
+          "role": "complete original selected-family conclusion",
+          "sourceSha256": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentApplications.nativeStrip_map",
+          "materialHypotheses": "The same original coherent family K, carrier element and neck; literal equality of the full compactified native map to K.family's restored-offset correction.",
+          "role": "same selected physical map",
+          "sourceSha256": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentApplications.exists_applications",
+          "materialHypotheses": "Exactly the original packet, regularity, retained common cap and weight/slice cap hypotheses of the published coherent-family producer; one K is selected before all seven properties.",
+          "role": "single producer family application",
+          "sourceSha256": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf"
+        }
+      ],
+      "mathReferenceNote": "The original stripDensity of the literal same-K restored-offset map is IntegrableOn openStrip at every member and neck, with the original datum and positive weight retained. The literal native recovery of the same once-selected K.toGeneral is used throughout, with original P, StageWeight, retained frames, restored offset, exact zeros, ordered full chords and complete carrier including the empty stage. No replacement correction family or recovery is selected."
+    },
+    {
+      "id": "strip-gluing--stage-coherent-nonstationarity",
+      "basis": "ordinaryCoherentApplications04dd",
+      "expected_before": {
+        "id": "strip-gluing--stage-coherent-nonstationarity",
+        "title": "Make the coherent ordinary-stage recoveries nonstationary",
+        "statement": "Let C be the coherent correction family of strip-gluing--stage-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included) and every R ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,R} of the restored-offset completed equation of the retained framed restored preglue of the two representatives of b at R, with the correction clause. There is a neck N′ ≥ N, common to the complete finite carrier, such that for every member b and every R ≥ N′ the native recovery of x_{b,R} is nonstationary (not invariant under translation of the strip).",
+        "status": "open",
+        "needs": [
+          "strip-gluing--stage-coherent-corrections",
+          "strip-gluing--stage-coherent-smooth-recovery"
+        ],
+        "files": [
+          "JainFirst/Unconditional/StageGluing/Recovery/GeneralInvariants.lean",
+          "JainFirst/Pairwise/NativeBaseStagePreglueEnergy.lean"
+        ],
+        "evidence": "Not proved for C. Every regional zero of every retained framed family at every stage with a moving component is eventually nonstationary (eventually_retainedFrames_nativeStrip_nonstationary_allStage at NativeBaseStagePreglueEnergy.lean:86); the representatives of the carrier are nonstationary. The general family structure without the retained-correction field, StageCorrectionFamily (StageGluing/Recovery/General.lean:185), of which the published family is the instance AllStageCorrectionFamily.toGeneral (StageGluing/Recovery/General.lean:337), is on main since c1a8ab4; once C is constructed as an instance of it (with its slice and continuity data), StageCorrectionFamily.exists_nonstationaryNeck (StageGluing/Recovery/GeneralInvariants.lean:174) applies to it. The action stays Open until that application to C is made and checked. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+        "legacyId": "strip-gluing",
+        "group": "Ordinary strips and minimal discs",
+        "paper": "s3",
+        "paperLabel": "§3",
+        "assumptions": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The zeros are those of the one coherent family C of strip-gluing--stage-coherent-corrections, selected once before any of its properties is proved; a later neck restricts this same family. The conclusion concerns the exact zeros of C and their literal maps and is obtained by applying the recovery results to them; nothing is inherited from the published pointwise family allStageCorrectionFamily, whose statements and proofs stay as they are."
+      },
+      "set": {
+        "status": "proved",
+        "files": [
+          "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "JainFirst/Pairwise/NativeOrdinaryCoherentRecovery.lean",
+          "JainFirst/Unconditional/StageGluing/Recovery/GeneralInvariants.lean",
+          "JainFirst/Pairwise/NativeBaseStagePreglueEnergy.lean"
+        ],
+        "evidence": "The original packet and proper-stage regularity derive complete-carrier finiteness, including the empty stage. One common later neck gives nonstationarity for the exact same recovered maps. The literal native recovery of the same once-selected K.toGeneral is used throughout, with original P, StageWeight, retained frames, restored offset, exact zeros, ordered full chords and complete carrier including the empty stage. No replacement correction family or recovery is selected. The same original packet and regularity discharge carrier finiteness where needed; exists_applications uses one coherent K under the producer's original hypotheses. Exact strict implementation/audit acceptance and independent contract review: {ORDINARY_ACCEPTANCE_PATH}."
+      },
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentApplications.nonstationarity",
+          "materialHypotheses": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The zeros are those of the one coherent family C of strip-gluing--stage-coherent-corrections, selected once before any of its properties is proved; a later neck restricts this same family. The conclusion concerns the exact zeros of C and their literal maps and is obtained by applying the recovery results to them; nothing is inherited from the published pointwise family allStageCorrectionFamily, whose statements and proofs stay as they are.",
+          "role": "complete original selected-family conclusion",
+          "sourceSha256": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentApplications.nativeStrip_map",
+          "materialHypotheses": "The same original coherent family K, carrier element and neck; literal equality of the full compactified native map to K.family's restored-offset correction.",
+          "role": "same selected physical map",
+          "sourceSha256": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentApplications.exists_applications",
+          "materialHypotheses": "Exactly the original packet, regularity, retained common cap and weight/slice cap hypotheses of the published coherent-family producer; one K is selected before all seven properties.",
+          "role": "single producer family application",
+          "sourceSha256": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf"
+        }
+      ],
+      "mathReferenceNote": "The original packet and proper-stage regularity derive complete-carrier finiteness, including the empty stage. One common later neck gives nonstationarity for the exact same recovered maps. The literal native recovery of the same once-selected K.toGeneral is used throughout, with original P, StageWeight, retained frames, restored offset, exact zeros, ordered full chords and complete carrier including the empty stage. No replacement correction family or recovery is selected."
+    },
+    {
+      "id": "strip-gluing--stage-coherent-class-addition",
+      "basis": "ordinaryCoherentApplications04dd",
+      "expected_before": {
+        "id": "strip-gluing--stage-coherent-class-addition",
+        "title": "Add the classes of the coherent ordinary-stage corrections",
+        "statement": "Let C be the coherent correction family of strip-gluing--stage-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included) and every R ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,R} of the restored-offset completed equation of the retained framed restored preglue of the two representatives of b at R, with the correction clause. There is a neck N′ ≥ N, common to the complete finite carrier, such that for every member b and every R ≥ N′ the original integral class of the native recovery of x_{b,R} equals the sum of the original classes of the two components of b (its representatives, from the middle chord to the output and from the input to the middle chord).",
+        "status": "open",
+        "needs": [
+          "strip-gluing--stage-coherent-smooth-recovery",
+          "strip-gluing--stage-coherent-finite-energy",
+          "signed-classes",
+          "native-labelled-square",
+          "strip-gluing--stage-coherent-physical-equation",
+          "strip-gluing--stage-coherent-corrections"
+        ],
+        "files": [
+          "JainFirst/Unconditional/StageGluing/Recovery/GeneralInvariants.lean",
+          "JainFirst/Pairwise/NativeBaseStagePreglueClass.lean"
+        ],
+        "evidence": "Not proved for C. Every regional zero of every retained framed family at every stage, past a neck of that family, has the sum of the two original classes (eventually_retainedFrames_nativeStrip_class_add_allStage at NativeBaseStagePreglueClass.lean:211). The general family structure without the retained-correction field, StageCorrectionFamily (StageGluing/Recovery/General.lean:185), of which the published family is the instance AllStageCorrectionFamily.toGeneral (StageGluing/Recovery/General.lean:337), is on main since c1a8ab4; once C is constructed as an instance of it (with its slice and continuity data), General.classAdditionAt (StageGluing/Recovery/GeneralInvariants.lean:241) (with the finiteness of the carrier) applies to it. The action stays Open until that application to C is made and checked. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+        "legacyId": "strip-gluing",
+        "group": "Ordinary strips and minimal discs",
+        "paper": "s3",
+        "paperLabel": "§3",
+        "assumptions": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The zeros are those of the one coherent family C of strip-gluing--stage-coherent-corrections, selected once before any of its properties is proved; a later neck restricts this same family. The conclusion concerns the exact zeros of C and their literal maps and is obtained by applying the recovery results to them; nothing is inherited from the published pointwise family allStageCorrectionFamily, whose statements and proofs stay as they are. The later neck N′ is stated existentially: it comes from the finiteness of the carrier; it is common to the whole carrier and no uniformity beyond it is claimed. By the decision of consult 024 this class addition, not that of strip-gluing--stage-class-addition, is to feed pair-square--boundary-weight-identity; that rewiring is left to the lane of that action (owner's decision)."
+      },
+      "set": {
+        "status": "proved",
+        "files": [
+          "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "JainFirst/Pairwise/NativeOrdinaryCoherentRecovery.lean",
+          "JainFirst/Unconditional/StageGluing/Recovery/GeneralInvariants.lean",
+          "JainFirst/Pairwise/NativeBaseStagePreglueClass.lean"
+        ],
+        "evidence": "One common later neck gives addition of the original signed integral polygonClass of the two original fixed representatives for the exact same K recoveries, on the complete carrier including the empty stage. The literal native recovery of the same once-selected K.toGeneral is used throughout, with original P, StageWeight, retained frames, restored offset, exact zeros, ordered full chords and complete carrier including the empty stage. No replacement correction family or recovery is selected. The same original packet and regularity discharge carrier finiteness where needed; exists_applications uses one coherent K under the producer's original hypotheses. Exact strict implementation/audit acceptance and independent contract review: {ORDINARY_ACCEPTANCE_PATH}."
+      },
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentApplications.classAddition",
+          "materialHypotheses": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The zeros are those of the one coherent family C of strip-gluing--stage-coherent-corrections, selected once before any of its properties is proved; a later neck restricts this same family. The conclusion concerns the exact zeros of C and their literal maps and is obtained by applying the recovery results to them; nothing is inherited from the published pointwise family allStageCorrectionFamily, whose statements and proofs stay as they are. The later neck N′ is stated existentially: it comes from the finiteness of the carrier; it is common to the whole carrier and no uniformity beyond it is claimed. By the decision of consult 024 this class addition, not that of strip-gluing--stage-class-addition, is to feed pair-square--boundary-weight-identity; that rewiring is left to the lane of that action (owner's decision).",
+          "role": "complete original selected-family conclusion",
+          "sourceSha256": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentApplications.nativeStrip_map",
+          "materialHypotheses": "The same original coherent family K, carrier element and neck; literal equality of the full compactified native map to K.family's restored-offset correction.",
+          "role": "same selected physical map",
+          "sourceSha256": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentApplications.exists_applications",
+          "materialHypotheses": "Exactly the original packet, regularity, retained common cap and weight/slice cap hypotheses of the published coherent-family producer; one K is selected before all seven properties.",
+          "role": "single producer family application",
+          "sourceSha256": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf"
+        }
+      ],
+      "mathReferenceNote": "One common later neck gives addition of the original signed integral polygonClass of the two original fixed representatives for the exact same K recoveries, on the complete carrier including the empty stage. The literal native recovery of the same once-selected K.toGeneral is used throughout, with original P, StageWeight, retained frames, restored offset, exact zeros, ordered full chords and complete carrier including the empty stage. No replacement correction family or recovery is selected."
+    },
+    {
+      "id": "gluing-convergence--stage-coherent-total-energy",
+      "basis": "ordinaryCoherentApplications04dd",
+      "expected_before": {
+        "id": "gluing-convergence--stage-coherent-total-energy",
+        "title": "Add the total energies of the coherent ordinary-stage recoveries",
+        "statement": "Let C be the coherent correction family of strip-gluing--stage-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included) and every R ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,R} of the restored-offset completed equation of the retained framed restored preglue of the two representatives of b at R, with the correction clause. There is a neck N′ ≥ N, common to the complete finite carrier, such that for every member b and every R ≥ N′ the original total energy of the native recovery of x_{b,R} equals the sum of the original energies of the two components of b; and for every member these energies converge to that sum as R tends to infinity.",
+        "status": "open",
+        "needs": [
+          "strip-gluing--stage-coherent-smooth-recovery",
+          "strip-gluing--stage-coherent-finite-energy",
+          "strip-gluing--stage-coherent-class-addition",
+          "strip-gluing--stage-coherent-physical-equation",
+          "strip-gluing--stage-coherent-corrections"
+        ],
+        "files": [
+          "JainFirst/Unconditional/StageGluing/Recovery/GeneralInvariants.lean",
+          "JainFirst/Pairwise/NativeBaseStagePreglueEnergy.lean"
+        ],
+        "evidence": "Not proved for C. Every regional zero of every retained framed family at every stage, past a neck of that family, has exactly the sum of the two original energies (eventually_retainedFrames_nativeStrip_energy_add_allStage at NativeBaseStagePreglueEnergy.lean:70). The general family structure without the retained-correction field, StageCorrectionFamily (StageGluing/Recovery/General.lean:185), of which the published family is the instance AllStageCorrectionFamily.toGeneral (StageGluing/Recovery/General.lean:337), is on main since c1a8ab4; once C is constructed as an instance of it (with its slice and continuity data), General.totalEnergyAt (StageGluing/Recovery/GeneralInvariants.lean:247) (with the finiteness of the carrier) applies to it. The action stays Open until that application to C is made and checked. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+        "group": "Nonlinear gluing",
+        "paper": "foundations",
+        "paperLabel": "Analytic foundations",
+        "legacyId": "gluing-convergence",
+        "assumptions": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The zeros are those of the one coherent family C of strip-gluing--stage-coherent-corrections, selected once before any of its properties is proved; a later neck restricts this same family. The conclusion concerns the exact zeros of C and their literal maps and is obtained by applying the recovery results to them; nothing is inherited from the published pointwise family allStageCorrectionFamily, whose statements and proofs stay as they are. Past N′ the total energy equals the sum exactly, so the limit is that of an eventually constant function. This is only the total-energy clause, not all derivative or energy-measure convergence."
+      },
+      "set": {
+        "status": "proved",
+        "files": [
+          "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "JainFirst/Pairwise/NativeOrdinaryCoherentRecovery.lean",
+          "JainFirst/Unconditional/StageGluing/Recovery/GeneralInvariants.lean",
+          "JainFirst/Pairwise/NativeBaseStagePreglueEnergy.lean"
+        ],
+        "evidence": "One common later neck gives exact addition of the original total energies for the exact same recoveries, together with convergence to that sum along every cofinal filter of neck lengths. The literal native recovery of the same once-selected K.toGeneral is used throughout, with original P, StageWeight, retained frames, restored offset, exact zeros, ordered full chords and complete carrier including the empty stage. No replacement correction family or recovery is selected. The same original packet and regularity discharge carrier finiteness where needed; exists_applications uses one coherent K under the producer's original hypotheses. Exact strict implementation/audit acceptance and independent contract review: {ORDINARY_ACCEPTANCE_PATH}."
+      },
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentApplications.totalEnergy",
+          "materialHypotheses": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The zeros are those of the one coherent family C of strip-gluing--stage-coherent-corrections, selected once before any of its properties is proved; a later neck restricts this same family. The conclusion concerns the exact zeros of C and their literal maps and is obtained by applying the recovery results to them; nothing is inherited from the published pointwise family allStageCorrectionFamily, whose statements and proofs stay as they are. Past N′ the total energy equals the sum exactly, so the limit is that of an eventually constant function. This is only the total-energy clause, not all derivative or energy-measure convergence.",
+          "role": "complete original selected-family conclusion",
+          "sourceSha256": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentApplications.nativeStrip_map",
+          "materialHypotheses": "The same original coherent family K, carrier element and neck; literal equality of the full compactified native map to K.family's restored-offset correction.",
+          "role": "same selected physical map",
+          "sourceSha256": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentApplications.exists_applications",
+          "materialHypotheses": "Exactly the original packet, regularity, retained common cap and weight/slice cap hypotheses of the published coherent-family producer; one K is selected before all seven properties.",
+          "role": "single producer family application",
+          "sourceSha256": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf"
+        }
+      ],
+      "mathReferenceNote": "One common later neck gives exact addition of the original total energies for the exact same recoveries, together with convergence to that sum along every cofinal filter of neck lengths. The literal native recovery of the same once-selected K.toGeneral is used throughout, with original P, StageWeight, retained frames, restored offset, exact zeros, ordered full chords and complete carrier including the empty stage. No replacement correction family or recovery is selected."
+    },
+    {
+      "id": "gluing-convergence--stage-coherent-physical-jets",
+      "basis": "ordinaryCoherentApplications04dd",
+      "expected_before": {
+        "id": "gluing-convergence--stage-coherent-physical-jets",
+        "title": "Converge the physical jets of the coherent ordinary-stage recoveries",
+        "statement": "Let C be the coherent correction family of strip-gluing--stage-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included) and every R ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,R} of the restored-offset completed equation of the retained framed restored preglue of the two representatives of b at R, with the correction clause. For every member b and every sequence of neck lengths Rₙ ≥ N tending to infinity, along the whole sequence the native recoveries of x_{b,Rₙ}, translated by −Rₙ, converge to the left component of b (from the middle chord to the output) and, translated by +Rₙ, to its right component (from the input to the middle chord), in every physical chart derivative: for every order k and the chart of the sphere product at any point, the k-th derivatives within the closed strip converge uniformly on every compact subset of the closed strip that the component maps into the chart domain.",
+        "status": "open",
+        "needs": [
+          "strip-gluing--stage-coherent-smooth-recovery",
+          "strip-gluing--stage-coherent-physical-equation",
+          "strip-gluing--stage-coherent-finite-energy",
+          "strip-gluing--stage-coherent-corrections"
+        ],
+        "files": [
+          "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
+          "JainFirst/Unconditional/StageGluing/Recovery/Jets.lean"
+        ],
+        "evidence": "Not proved for C. The convergence uses only that the zeros are zeros of the retained restored equations in their coordinate regions with norms tending to zero (Recovery.physicalJetsAt at StageGluing/Recovery/Jets.lean:215). The general family structure without the retained-correction field, StageCorrectionFamily (StageGluing/Recovery/General.lean:185), of which the published family is the instance AllStageCorrectionFamily.toGeneral (StageGluing/Recovery/General.lean:337), is on main since c1a8ab4; once C is constructed as an instance of it (with its slice and continuity data), General.physicalJetsAt (StageGluing/Recovery/General.lean:487) applies to it. The action stays Open until that application to C is made and checked. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+        "group": "Nonlinear gluing",
+        "paper": "foundations",
+        "paperLabel": "Analytic foundations",
+        "legacyId": "gluing-convergence",
+        "assumptions": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The zeros are those of the one coherent family C of strip-gluing--stage-coherent-corrections, selected once before any of its properties is proved; a later neck restricts this same family. The conclusion concerns the exact zeros of C and their literal maps and is obtained by applying the recovery results to them; nothing is inherited from the published pointwise family allStageCorrectionFamily, whose statements and proofs stay as they are. Retain the original two components and shifts; the convergence holds along every sequence of neck lengths from N on tending to infinity, with the same zeros of C, without a new recovery or a subsequence."
+      },
+      "set": {
+        "status": "proved",
+        "files": [
+          "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "JainFirst/Pairwise/NativeOrdinaryCoherentRecovery.lean",
+          "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
+          "JainFirst/Unconditional/StageGluing/Recovery/Jets.lean"
+        ],
+        "evidence": "Every whole diverging neck sequence gives convergence of all physical chart derivatives within closedStrip on every permitted compact chart window, after the original -R left and +R right shifts, with no subsequence or neck derivative claim. The literal native recovery of the same once-selected K.toGeneral is used throughout, with original P, StageWeight, retained frames, restored offset, exact zeros, ordered full chords and complete carrier including the empty stage. No replacement correction family or recovery is selected. The same original packet and regularity discharge carrier finiteness where needed; exists_applications uses one coherent K under the producer's original hypotheses. Exact strict implementation/audit acceptance and independent contract review: {ORDINARY_ACCEPTANCE_PATH}."
+      },
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentApplications.physicalJets",
+          "materialHypotheses": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The zeros are those of the one coherent family C of strip-gluing--stage-coherent-corrections, selected once before any of its properties is proved; a later neck restricts this same family. The conclusion concerns the exact zeros of C and their literal maps and is obtained by applying the recovery results to them; nothing is inherited from the published pointwise family allStageCorrectionFamily, whose statements and proofs stay as they are. Retain the original two components and shifts; the convergence holds along every sequence of neck lengths from N on tending to infinity, with the same zeros of C, without a new recovery or a subsequence.",
+          "role": "complete original selected-family conclusion",
+          "sourceSha256": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentApplications.nativeStrip_map",
+          "materialHypotheses": "The same original coherent family K, carrier element and neck; literal equality of the full compactified native map to K.family's restored-offset correction.",
+          "role": "same selected physical map",
+          "sourceSha256": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentApplications.exists_applications",
+          "materialHypotheses": "Exactly the original packet, regularity, retained common cap and weight/slice cap hypotheses of the published coherent-family producer; one K is selected before all seven properties.",
+          "role": "single producer family application",
+          "sourceSha256": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf"
+        }
+      ],
+      "mathReferenceNote": "Every whole diverging neck sequence gives convergence of all physical chart derivatives within closedStrip on every permitted compact chart window, after the original -R left and +R right shifts, with no subsequence or neck derivative claim. The literal native recovery of the same once-selected K.toGeneral is used throughout, with original P, StageWeight, retained frames, restored offset, exact zeros, ordered full chords and complete carrier including the empty stage. No replacement correction family or recovery is selected."
+    },
+    {
+      "id": "face-pregluing",
+      "basis": "nativeDiscFacePreglue04dd",
+      "expected_before": {
+        "id": "face-pregluing",
+        "title": "Preglue minimal-disc boundary faces",
+        "statement": "Construct actual pregluings for the required marked minimal-disc boundary configurations.",
+        "status": "open",
+        "needs": [
+          "face-list",
+          "round-minimal-disc-charts"
+        ],
+        "files": [
+          "JainFirst/NativeInterface/V2/Gluing.lean"
+        ],
+        "evidence": "Critical-disc limiting geometry is proved; it is not a nodal pregluing construction.",
+        "legacyId": "face-pregluing",
+        "group": "Nonlinear gluing",
+        "paper": "foundations",
+        "paperLabel": "Analytic foundations",
+        "assumptions": "Q is the fixed local trine datum S or an ordinary stage P(s), with its original datum, positive weight, full carriers and chosen corrections."
+      },
+      "set": {
+        "status": "proved",
+        "needs": [
+          "round-minimal-disc-charts"
+        ],
+        "files": [
+          "JainFirst/Native/NativeDiscFacePreglueFaces.lean",
+          "JainFirst/Native/NativeDiscFacePreglueOrdinary.lean",
+          "JainFirst/Native/NativeDiscFacePreglueTrineFibre.lean",
+          "JainFirst/Native/NativeDiscFacePreglueTrine.lean",
+          "JainFirst/Native/NativeDiscFacePreglueDomain.lean",
+          "JainFirst/Native/NativeDiscFacePreglueDomainEstimates.lean",
+          "JainFirst/Native/NativeDiscFacePreglueCutoff.lean",
+          "JainFirst/Native/NativeDiscFacePreglueMap.lean",
+          "JainFirst/Native/NativeDiscFacePreglueCompactification.lean",
+          "JainFirst/Native/NativeDiscFacePreglueFibre.lean",
+          "JainFirst/Native/NativeDiscFacePreglueConvergence.lean"
+        ],
+        "evidence": "The explicit cutoff-Cayley insertion, original marked-disc representative and original Hamiltonian flow construct a continuous compactified native-square map at every positive scale for the complete original StationaryBubbleAt carrier, on either side. The same map is smooth on the closed strip, has the original full input/output chords and both original branes, is exactly the original chord outside the insertion region, and reads back the same disc on its rescaled core. The adapters cover every original ordinary stage including the empty stage and every endpoint fibre of the same selected local trine datum; the direct critical-configuration adapter retains an already selected disc without reselection. Face classification is not a premise of this universal construction. Weighted residuals, nonlinear correction, class surgery, collars and full-building convergence remain separate actions. Exact generic and paper-bound acceptance plus complete raw-contract review: {GENERIC_ACCEPTANCE_PATH}; {PAPER_ACCEPTANCE_PATH}."
+      },
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Native/NativeDiscFacePreglueFaces.lean",
+          "declaration": "JainFirst.NativeDiscFacePreglue.stationaryBubblePreglue",
+          "materialHypotheses": "The complete original StationaryBubbleAt D J μ X Y input output, either full original endpoint fibre, its own equality input = output, the original marked representative and flow, and every positive scale.",
+          "role": "actual complete-carrier raw construction",
+          "sourceSha256": "07d59ad56aa0f7cb660a2a3da1677816a1da844eec60489f3ff4351d63af983a"
+        },
+        {
+          "path": "JainFirst/Native/NativeDiscFacePreglueFaces.lean",
+          "declaration": "JainFirst.NativeDiscFacePreglue.stationaryBubbleDisc_lower_original",
+          "materialHypotheses": "The same original lower-fibre summand and its fixed marked quotient representative; canonical Boolean-label transport changes no disc.",
+          "role": "actual complete-carrier raw construction",
+          "sourceSha256": "07d59ad56aa0f7cb660a2a3da1677816a1da844eec60489f3ff4351d63af983a"
+        },
+        {
+          "path": "JainFirst/Native/NativeDiscFacePreglueFaces.lean",
+          "declaration": "JainFirst.NativeDiscFacePreglue.stationaryBubbleDisc_upper_original",
+          "materialHypotheses": "The same original upper-fibre summand and its fixed marked quotient representative; canonical Boolean-label transport changes no disc.",
+          "role": "actual complete-carrier raw construction",
+          "sourceSha256": "07d59ad56aa0f7cb660a2a3da1677816a1da844eec60489f3ff4351d63af983a"
+        },
+        {
+          "path": "JainFirst/Native/NativeDiscFacePreglueFaces.lean",
+          "declaration": "JainFirst.NativeDiscFacePreglue.stationaryBubblePreglue_atInput",
+          "materialHypotheses": "The original input chord at every transverse time, using exactly the equality stored in the original face.",
+          "role": "actual complete-carrier raw construction",
+          "sourceSha256": "07d59ad56aa0f7cb660a2a3da1677816a1da844eec60489f3ff4351d63af983a"
+        },
+        {
+          "path": "JainFirst/Native/NativeDiscFacePreglueOrdinary.lean",
+          "declaration": "JainFirst.NativeDiscFacePreglue.ordinaryPreglue_geometry",
+          "materialHypotheses": "The same original ordinary family P and arbitrary s, including the empty stage, the full original side fibre and same P.data s; nondegeneracy is derived.",
+          "role": "actual complete-carrier raw construction",
+          "sourceSha256": "cee0391c6b98aa0e321e7339a95b54d5542a036ec3b0f0ae76872a429259ec77"
+        },
+        {
+          "path": "JainFirst/Native/NativeDiscFacePreglueTrineFibre.lean",
+          "declaration": "JainFirst.NativeDiscFacePreglue.trineFaceFibre_eq_frozen",
+          "materialHypotheses": "The same selected local trine family F.data a on either physical side, original full determinant Maslov character and its actual frozen/round structure equality.",
+          "role": "actual complete-carrier raw construction",
+          "sourceSha256": "708b859eea3f084dabef65a992ff3e75eb208832505cfe6adbee597619b429c2"
+        },
+        {
+          "path": "JainFirst/Native/NativeDiscFacePreglueTrineFibre.lean",
+          "declaration": "JainFirst.NativeDiscFacePreglue.trineFibrePreglue_geometry",
+          "materialHypotheses": "Every original selected trine endpoint-fibre member, without a critical-sequence premise; original datum/flow/full chord/brane labels retained.",
+          "role": "actual complete-carrier raw construction",
+          "sourceSha256": "708b859eea3f084dabef65a992ff3e75eb208832505cfe6adbee597619b429c2"
+        },
+        {
+          "path": "JainFirst/Native/NativeDiscFacePreglueTrine.lean",
+          "declaration": "JainFirst.NativeDiscFacePreglue.trinePreglue_eq_principal_of_far",
+          "materialHypotheses": "An already supplied original critical configuration retains its literal disc, mark, side, node and principal strip without quotient reselection.",
+          "role": "actual complete-carrier raw construction",
+          "sourceSha256": "e8d30f3545cdad2856b6032bbdc6777120883bebf2045f46a639fe3bfe3f2634"
+        },
+        {
+          "path": "JainFirst/Native/NativeDiscFacePreglueFibre.lean",
+          "declaration": "JainFirst.NativeDiscFacePreglue.fibrePreglue_rescaled_core",
+          "materialHypotheses": "The same fixed original quotient representative and original inverse Hamiltonian flow; the valid rescaled core reads exactly its marked Cayley disc.",
+          "role": "actual complete-carrier raw construction",
+          "sourceSha256": "375594b841c0e47409ed7fd153e1f7fb603a406f2590399837e3e98b60d9df4a"
+        },
+        {
+          "path": "JainFirst/Native/NativeDiscFacePreglueCompactification.lean",
+          "declaration": "JainFirst.NativeDiscFacePreglue.compactifiedMap_smooth",
+          "materialHypotheses": "The same compactified map has the explicit physical restriction smooth up to both original boundaries; exact whole original chord ends are in its companion readouts.",
+          "role": "actual complete-carrier raw construction",
+          "sourceSha256": "fc8333f7ab5d41474afa3205c6905731b3bac5910435a5f7da5867461ced3ab2"
+        }
+      ],
+      "mathReferenceNote": "The actual raw maps cover the complete original native stationary-bubble carrier, every ordinary stage including the empty stage, and both full selected local-trine fibres. Original discs, marks, ordered full chords, branes and original Hamiltonian flows are retained. No weighted residual, corrected strip, class surgery, collar or full-building convergence is inferred."
+    }
+  ],
+  "source_hashes": {
+    "JainFirst/Native/NativeDiscFacePreglueDomain.lean": "abcabe0955a4ae16dcaf4919d3734b02a31b9cf6aa5b8a46e7a941ef7b843ccc",
+    "JainFirst/Native/NativeDiscFacePreglueDomainEstimates.lean": "f41836e4e504e8b4a510d9640ec10a326efd7a7681c2975ab88301b140e74c5b",
+    "JainFirst/Native/NativeDiscFacePreglueCutoff.lean": "b95cbb76c7dd613d6899cfc25611e653459564e4963e2f5ff0fbb36669d3581d",
+    "JainFirst/Native/NativeDiscFacePreglueMap.lean": "8c66d88fa26dad2af235e7916d9004f4944d4b15b4b3f362a15319d4b7e81f75",
+    "JainFirst/Native/NativeDiscFacePreglueCompactification.lean": "fc8333f7ab5d41474afa3205c6905731b3bac5910435a5f7da5867461ced3ab2",
+    "JainFirst/Native/NativeDiscFacePreglueFibre.lean": "375594b841c0e47409ed7fd153e1f7fb603a406f2590399837e3e98b60d9df4a",
+    "JainFirst/Native/NativeDiscFacePreglueConvergence.lean": "873190b33cd2d3fa0722646984f0920344d9f3d8fe3862c5bc0a375c46977715",
+    "JainFirst/Native/NativeDiscFacePreglueAudit.lean": "a6dea027f89e4163e94bfbffa1d3046c7b1fc8cdcc1c9bc52f6b29dcaf0e330f",
+    "JainFirst/Native/NativeDiscFacePreglueOrdinary.lean": "cee0391c6b98aa0e321e7339a95b54d5542a036ec3b0f0ae76872a429259ec77",
+    "JainFirst/Native/NativeDiscFacePreglueTrine.lean": "e8d30f3545cdad2856b6032bbdc6777120883bebf2045f46a639fe3bfe3f2634",
+    "JainFirst/Native/NativeDiscFacePregluePaperAudit.lean": "f0bc26780103d87e6b742c458bccb761874d638f96f2e49c610a06b5eff950aa",
+    "JainFirst/Native/NativeDiscFacePreglueFaces.lean": "07d59ad56aa0f7cb660a2a3da1677816a1da844eec60489f3ff4351d63af983a",
+    "JainFirst/Native/NativeDiscFacePreglueTrineFibre.lean": "708b859eea3f084dabef65a992ff3e75eb208832505cfe6adbee597619b429c2",
+    "JainFirst/Pairwise/NativeOrdinaryCoherentRecovery.lean": "c998dd3374891f7d3408a440d47452ecb4bc00ac4c4f93e099fa8780a94d33b4",
+    "JainFirst/Pairwise/NativeOrdinaryCoherentRecoveryAudit.lean": "fbd5753a77e72d811d05aed4d782592288763bcb9655e0e6653923dedc86c325",
+    "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf",
+    "JainFirst/Pairwise/NativeOrdinaryCoherentApplicationsAudit.lean": "d2e714b3855221c71d80b2ec6869050fdc551e59a2c1a6f8461b3403e38f9b46"
+  },
+  "proof_pins": {
+    "ordinary": "2c92468f8d495f3c9d3c7d73e2ec4715d07bcd1c",
+    "paper": "a1605d5dd391ea0340fd0f830a7bee8591174c8c",
+    "generic": "cf710d3af9bc60c29540c1d7a9389e6eb9c5884b"
+  },
+  "edge": {
+    "source": "face-list",
+    "target": "face-pregluing",
+    "layout_id": "edge112",
+    "title": "face-list->face-pregluing",
+    "decision_reason_before": "Required by the precise action(s): face-pregluing, strip-gluing",
+    "decision_reason_after": "Required by the precise action(s): strip-gluing"
+  },
+  "contributionKeys": {
+    "ordinary": "ordinaryCoherentApplications04dd",
+    "face": "nativeDiscFacePreglue04dd"
+  },
+  "implementation_support_records": [
+    {
+      "path": "JainFirst/Native/NativeDiscFacePreglueDomain.lean",
+      "sourceSha256": "abcabe0955a4ae16dcaf4919d3734b02a31b9cf6aa5b8a46e7a941ef7b843ccc",
+      "current": true,
+      "activeSupport": [
+        "face-pregluing"
+      ],
+      "disposition": "active-support",
+      "role": "Actual same-disc raw native pregluing and complete original ordinary/local-trine carrier attachment."
+    },
+    {
+      "path": "JainFirst/Native/NativeDiscFacePreglueDomainEstimates.lean",
+      "sourceSha256": "f41836e4e504e8b4a510d9640ec10a326efd7a7681c2975ab88301b140e74c5b",
+      "current": true,
+      "activeSupport": [
+        "face-pregluing"
+      ],
+      "disposition": "active-support",
+      "role": "Actual same-disc raw native pregluing and complete original ordinary/local-trine carrier attachment."
+    },
+    {
+      "path": "JainFirst/Native/NativeDiscFacePreglueCutoff.lean",
+      "sourceSha256": "b95cbb76c7dd613d6899cfc25611e653459564e4963e2f5ff0fbb36669d3581d",
+      "current": true,
+      "activeSupport": [
+        "face-pregluing"
+      ],
+      "disposition": "active-support",
+      "role": "Actual same-disc raw native pregluing and complete original ordinary/local-trine carrier attachment."
+    },
+    {
+      "path": "JainFirst/Native/NativeDiscFacePreglueMap.lean",
+      "sourceSha256": "8c66d88fa26dad2af235e7916d9004f4944d4b15b4b3f362a15319d4b7e81f75",
+      "current": true,
+      "activeSupport": [
+        "face-pregluing"
+      ],
+      "disposition": "active-support",
+      "role": "Actual same-disc raw native pregluing and complete original ordinary/local-trine carrier attachment."
+    },
+    {
+      "path": "JainFirst/Native/NativeDiscFacePreglueCompactification.lean",
+      "sourceSha256": "fc8333f7ab5d41474afa3205c6905731b3bac5910435a5f7da5867461ced3ab2",
+      "current": true,
+      "activeSupport": [
+        "face-pregluing"
+      ],
+      "disposition": "active-support",
+      "role": "Actual same-disc raw native pregluing and complete original ordinary/local-trine carrier attachment."
+    },
+    {
+      "path": "JainFirst/Native/NativeDiscFacePreglueFibre.lean",
+      "sourceSha256": "375594b841c0e47409ed7fd153e1f7fb603a406f2590399837e3e98b60d9df4a",
+      "current": true,
+      "activeSupport": [
+        "face-pregluing"
+      ],
+      "disposition": "active-support",
+      "role": "Actual same-disc raw native pregluing and complete original ordinary/local-trine carrier attachment."
+    },
+    {
+      "path": "JainFirst/Native/NativeDiscFacePreglueConvergence.lean",
+      "sourceSha256": "873190b33cd2d3fa0722646984f0920344d9f3d8fe3862c5bc0a375c46977715",
+      "current": true,
+      "activeSupport": [
+        "face-pregluing"
+      ],
+      "disposition": "active-support",
+      "role": "Actual same-disc raw native pregluing and complete original ordinary/local-trine carrier attachment."
+    },
+    {
+      "path": "JainFirst/Native/NativeDiscFacePreglueAudit.lean",
+      "sourceSha256": "a6dea027f89e4163e94bfbffa1d3046c7b1fc8cdcc1c9bc52f6b29dcaf0e330f",
+      "current": true,
+      "activeSupport": [],
+      "disposition": "evidence-history-only",
+      "role": "Exhaustive actual-origin/public-kind/recursive Std3 audit; no independent mathematical action."
+    },
+    {
+      "path": "JainFirst/Native/NativeDiscFacePreglueOrdinary.lean",
+      "sourceSha256": "cee0391c6b98aa0e321e7339a95b54d5542a036ec3b0f0ae76872a429259ec77",
+      "current": true,
+      "activeSupport": [
+        "face-pregluing"
+      ],
+      "disposition": "active-support",
+      "role": "Actual same-disc raw native pregluing and complete original ordinary/local-trine carrier attachment."
+    },
+    {
+      "path": "JainFirst/Native/NativeDiscFacePreglueTrine.lean",
+      "sourceSha256": "e8d30f3545cdad2856b6032bbdc6777120883bebf2045f46a639fe3bfe3f2634",
+      "current": true,
+      "activeSupport": [
+        "face-pregluing"
+      ],
+      "disposition": "active-support",
+      "role": "Actual same-disc raw native pregluing and complete original ordinary/local-trine carrier attachment."
+    },
+    {
+      "path": "JainFirst/Native/NativeDiscFacePregluePaperAudit.lean",
+      "sourceSha256": "f0bc26780103d87e6b742c458bccb761874d638f96f2e49c610a06b5eff950aa",
+      "current": true,
+      "activeSupport": [],
+      "disposition": "evidence-history-only",
+      "role": "Exhaustive actual-origin/public-kind/recursive Std3 audit; no independent mathematical action."
+    },
+    {
+      "path": "JainFirst/Native/NativeDiscFacePreglueFaces.lean",
+      "sourceSha256": "07d59ad56aa0f7cb660a2a3da1677816a1da844eec60489f3ff4351d63af983a",
+      "current": true,
+      "activeSupport": [
+        "face-pregluing"
+      ],
+      "disposition": "active-support",
+      "role": "Actual same-disc raw native pregluing and complete original ordinary/local-trine carrier attachment."
+    },
+    {
+      "path": "JainFirst/Native/NativeDiscFacePreglueTrineFibre.lean",
+      "sourceSha256": "708b859eea3f084dabef65a992ff3e75eb208832505cfe6adbee597619b429c2",
+      "current": true,
+      "activeSupport": [
+        "face-pregluing"
+      ],
+      "disposition": "active-support",
+      "role": "Actual same-disc raw native pregluing and complete original ordinary/local-trine carrier attachment."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeOrdinaryCoherentRecovery.lean",
+      "sourceSha256": "c998dd3374891f7d3408a440d47452ecb4bc00ac4c4f93e099fa8780a94d33b4",
+      "current": true,
+      "activeSupport": [
+        "strip-gluing--stage-coherent-physical-equation",
+        "strip-gluing--stage-coherent-smooth-recovery",
+        "strip-gluing--stage-coherent-finite-energy",
+        "strip-gluing--stage-coherent-nonstationarity",
+        "strip-gluing--stage-coherent-class-addition",
+        "gluing-convergence--stage-coherent-total-energy",
+        "gluing-convergence--stage-coherent-physical-jets"
+      ],
+      "disposition": "active-support",
+      "role": "Same original coherent family, literal physical recovery and complete original carrier."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeOrdinaryCoherentRecoveryAudit.lean",
+      "sourceSha256": "fbd5753a77e72d811d05aed4d782592288763bcb9655e0e6653923dedc86c325",
+      "current": true,
+      "activeSupport": [],
+      "disposition": "evidence-history-only",
+      "role": "Exhaustive actual-origin/public-kind/recursive Std3 audit; no independent mathematical action."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+      "sourceSha256": "802b9e10351c34aa0a488949ea536f818778fc08f82f24f717fc666fb9ce3adf",
+      "current": true,
+      "activeSupport": [
+        "strip-gluing--stage-coherent-physical-equation",
+        "strip-gluing--stage-coherent-smooth-recovery",
+        "strip-gluing--stage-coherent-finite-energy",
+        "strip-gluing--stage-coherent-nonstationarity",
+        "strip-gluing--stage-coherent-class-addition",
+        "gluing-convergence--stage-coherent-total-energy",
+        "gluing-convergence--stage-coherent-physical-jets"
+      ],
+      "disposition": "active-support",
+      "role": "Same original coherent family, literal physical recovery and complete original carrier."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeOrdinaryCoherentApplicationsAudit.lean",
+      "sourceSha256": "d2e714b3855221c71d80b2ec6869050fdc551e59a2c1a6f8461b3403e38f9b46",
+      "current": true,
+      "activeSupport": [],
+      "disposition": "evidence-history-only",
+      "role": "Exhaustive actual-origin/public-kind/recursive Std3 audit; no independent mathematical action."
+    }
+  ],
+  "group_policy": {
+    "face_acceptance": null,
+    "ordinary_acceptance": null,
+    "face_contract_review": null,
+    "ordinary_contract_review": null,
+    "configuration_enabled": false,
+    "group_policy": "Each group is independent. Apply face only after its own exact generic+paper kernel/audit/artifact/full-contract acceptance; apply seven ordinary nodes only after their own exact four-root/two-audit/full-contract acceptance. If both are accepted, build once.",
+    "required": "The selected group's reviewed immutable evidence and source roots must be present on the fresh target; current-main conflict and compatibility checks precede that group's mutation."
+  },
+  "independent_groups": {
+    "face": {
+      "actions": [
+        "face-pregluing"
+      ],
+      "source_commit": "a1605d5dd391ea0340fd0f830a7bee8591174c8c",
+      "expected_root_count": 5,
+      "expected_origin_count": 4,
+      "expected_public_heads": 62,
+      "edge_removal": true
+    },
+    "ordinary": {
+      "actions": [
+        "strip-gluing--stage-coherent-physical-equation",
+        "strip-gluing--stage-coherent-smooth-recovery",
+        "strip-gluing--stage-coherent-finite-energy",
+        "strip-gluing--stage-coherent-nonstationarity",
+        "strip-gluing--stage-coherent-class-addition",
+        "gluing-convergence--stage-coherent-total-energy",
+        "gluing-convergence--stage-coherent-physical-jets"
+      ],
+      "source_commit": "2c92468f8d495f3c9d3c7d73e2ec4715d07bcd1c",
+      "expected_root_count": 4,
+      "expected_origin_count": 2,
+      "expected_public_heads": 18,
+      "edge_removal": false
+    }
+  },
+  "history_paths": {
+    "face": "blueprint/atomic/history/disc-preglue-04dd-before.json",
+    "ordinary": "blueprint/atomic/history/ordinary-coherent-04dd-before.json"
+  },
+  "generic_acceptance": {
+    "path": "blueprint/evidence/native-disc-face-preglue-accepted.json",
+    "sha256": "bcbeb363a185b45103ce32fd1ba28ec7818e41f27c493ab2956a61b0a55722d1",
+    "proof_source_commit": "cf710d3af9bc60c29540c1d7a9389e6eb9c5884b"
+  },
+  "latest_reviewed_main": "ae0d13e1ac292796e55c08a8de2a16f7009a35e2",
+  "current_accepted_evidence": {
+    "face": null,
+    "ordinary": null
+  },
+  "actual_metadata_target": null
+}
