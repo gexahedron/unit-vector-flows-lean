@@ -107,17 +107,13 @@ section CompactSelected
 
 variable {E : Type} [Fintype E]
 
-local notation "Mₛ" => (Dart E → UnitSphere)
-local notation "Iₛ" => sphereProductModel (Dart E)
-local notation "σₛ" => sphereProductForm (Dart E)
-
-variable {A B : StripData σₛ}
+variable {A B : StripData (sphereProductForm (Dart E))}
 
 /-- The exact supplied selected compact members determine one whole
 relative family. The original families and parameters remain explicit. -/
 def selectedCompactRoundTrip (Qf : CompactContinuationFamily (E := E) A B)
     (Qr : CompactContinuationFamily (E := E) B A) (bf br : HilbertParameters) :
-    SmoothFamily σₛ :=
+    SmoothFamily (sphereProductForm (Dart E)) :=
   compactRoundTrip A (Qf.family.data bf) (Qr.family.data br)
 
 /-- Literal original identity face, independent of any relation between
@@ -169,8 +165,8 @@ theorem selectedCompactRoundTrip_middle (Qf : CompactContinuationFamily (E := E)
 theorem selectedCompactRoundTrip_jointSmooth_hamiltonian
     (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br : HilbertParameters) :
-    ContMDiff ((P).prod Iₛ) 𝓘(ℝ) ∞
-      (fun q : (ℝ × R2) × Mₛ ↦
+    ContMDiff ((P).prod (sphereProductModel (Dart E))) 𝓘(ℝ) ∞
+      (fun q : (ℝ × R2) × (Dart E → UnitSphere) ↦
         ((selectedCompactRoundTrip Qf Qr bf br).data q.1.1).hamiltonian (q.1.2, q.2)) :=
   (selectedCompactRoundTrip Qf Qr bf br).jointSmooth_hamiltonian
 
@@ -178,12 +174,12 @@ theorem selectedCompactRoundTrip_jointSmooth_hamiltonian
 theorem selectedCompactRoundTrip_jointSmooth_structure
     (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br : HilbertParameters) :
-    ContMDiff ((P).prod Iₛ)
-      ((Iₛ).prod 𝓘(ℝ, (Dart E → EuclideanSpace ℝ (Fin 2)) →L[ℝ]
+    ContMDiff ((P).prod (sphereProductModel (Dart E)))
+      (((sphereProductModel (Dart E))).prod 𝓘(ℝ, (Dart E → EuclideanSpace ℝ (Fin 2)) →L[ℝ]
         (Dart E → EuclideanSpace ℝ (Fin 2)))) ∞
-      (fun q : (ℝ × R2) × Mₛ ↦ TotalSpace.mk'
+      (fun q : (ℝ × R2) × (Dart E → UnitSphere) ↦ TotalSpace.mk'
         ((Dart E → EuclideanSpace ℝ (Fin 2)) →L[ℝ] (Dart E → EuclideanSpace ℝ (Fin 2)))
-        (E := fun x : Mₛ ↦ TangentSpace Iₛ x →L[ℝ] TangentSpace Iₛ x) q.2
+        (E := fun x : (Dart E → UnitSphere) ↦ TangentSpace (sphereProductModel (Dart E)) x →L[ℝ] TangentSpace (sphereProductModel (Dart E)) x) q.2
         (((selectedCompactRoundTrip Qf Qr bf br).data q.1.1).complexStructure.tangentEndomorphism
           (q.1.2, q.2))) :=
   (selectedCompactRoundTrip Qf Qr bf br).jointSmooth_structure
@@ -192,10 +188,10 @@ theorem selectedCompactRoundTrip_jointSmooth_structure
 length and every pair of supplied selected parameters. -/
 theorem selectedCompactRoundTrip_lower_boundary
     (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
-    (bf br : HilbertParameters) (J : SmoothAlmostComplexStructure Iₛ Mₛ)
+    (bf br : HilbertParameters) (J : SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dart E → UnitSphere))
     (hA : ∀ x, A.complexStructure.tangentEndomorphism (0, x) = J.toEndomorphism x)
     (hB : ∀ x, B.complexStructure.tangentEndomorphism (0, x) = J.toEndomorphism x)
-    (R s : ℝ) (x : Mₛ) :
+    (R s : ℝ) (x : (Dart E → UnitSphere)) :
     ((selectedCompactRoundTrip Qf Qr bf br).data R).complexStructure.tangentEndomorphism
       ((s, 0), x) = J.toEndomorphism x :=
   compactRoundTrip_boundary A (Qf.family.data bf) (Qr.family.data br) 0 J hA
@@ -206,10 +202,10 @@ theorem selectedCompactRoundTrip_lower_boundary
 length and every pair of supplied selected parameters. -/
 theorem selectedCompactRoundTrip_upper_boundary
     (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
-    (bf br : HilbertParameters) (J : SmoothAlmostComplexStructure Iₛ Mₛ)
+    (bf br : HilbertParameters) (J : SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dart E → UnitSphere))
     (hA : ∀ x, A.complexStructure.tangentEndomorphism (1, x) = J.toEndomorphism x)
     (hB : ∀ x, B.complexStructure.tangentEndomorphism (1, x) = J.toEndomorphism x)
-    (R s : ℝ) (x : Mₛ) :
+    (R s : ℝ) (x : (Dart E → UnitSphere)) :
     ((selectedCompactRoundTrip Qf Qr bf br).data R).complexStructure.tangentEndomorphism
       ((s, 1), x) = J.toEndomorphism x :=
   compactRoundTrip_boundary A (Qf.family.data bf) (Qr.family.data br) 1 J hA
