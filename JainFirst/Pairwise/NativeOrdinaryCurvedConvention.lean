@@ -78,7 +78,7 @@ theorem paperCountMatrix_square_eq_diagonal_of_compactification [CharP K 2]
       Matrix.diagonal (fun input : Chord ↦
         lowerPotential G φ P f input + upperPotential G φ P f input) := by
   let _ : DecidableEq Chord := Classical.decEq _
-  letI : Fintype Chord := (C).chords
+  let _ : Fintype Chord := (C).chords
   rw [paperCountMatrix_eq_transpose, ← Matrix.transpose_mul,
     matrix_square_eq_diagonal_of_compactification G φ P hw hRegular hs f hcompact,
     Matrix.diagonal_transpose]
@@ -90,7 +90,7 @@ theorem paperCountMatrix_square_eq_zero_of_compactification [CharP K 2]
     (hcompact : BoundaryCompactification G φ P hw hs) :
     letI : Fintype Chord := (C).chords
     paperCountMatrix G φ P hw hRegular hs f * paperCountMatrix G φ P hw hRegular hs f = 0 := by
-  letI : Fintype Chord := (C).chords
+  let _ : Fintype Chord := (C).chords
   rw [paperCountMatrix_eq_transpose, ← Matrix.transpose_mul,
     matrix_square_eq_zero_of_compactification G φ P hw hRegular hs f hflow hcompact,
     Matrix.transpose_zero]
@@ -107,7 +107,7 @@ theorem paperDifferential_square_eq_zero_of_compactification [CharP K 2]
     (hcompact : BoundaryCompactification G φ P hw hs) :
     (paperDifferential G φ P hw hRegular hs f).comp
       (paperDifferential G φ P hw hRegular hs f) = 0 := by
-  letI : Fintype Chord := (C).chords
+  let _ : Fintype Chord := (C).chords
   change (paperCountMatrix G φ P hw hRegular hs f).mulVecLin.comp
     (paperCountMatrix G φ P hw hRegular hs f).mulVecLin = 0
   rw [← Matrix.mulVecLin_mul,
