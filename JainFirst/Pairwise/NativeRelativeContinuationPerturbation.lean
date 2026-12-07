@@ -158,7 +158,6 @@ theorem relativeData_exactOnStripData (F : ℝ → ContinuationData form)
       intro h
       rcases hB s hs with hleft | hright
       · have := h.1.1
-        norm_num at this ⊢
         linarith
       · have := h.1.2
         norm_num at this ⊢
