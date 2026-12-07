@@ -37,7 +37,7 @@
     "-Dtrace.profiler=true",
     "-Dtrace.profiler.threshold=1000"
   ],
-  "proof_source_commit": "1b4cf9e44e37720dbe0f6657d5b8a067679529bd",
+  "proof_source_commit": "54ce3384e31724ea978b53ad27bb91598b5cc5a6",
   "published_project_closure_files_matched": 1461,
   "resource_adjustments": [
     {
@@ -69,6 +69,13 @@
       "new_memory_mib": 10000,
       "proof_source_changed": false,
       "reason": "After two observed4096MiB failures in native family constructors, the remaining compact dependencies receive the same isolated budget to avoid repeated setup-only rounds. No prior failure of these two modules is asserted."
+    },
+    {
+      "isolation": "Only runs after the strict queue has exited; requires at least12048MiB available.",
+      "module": "AllNeckContractCheck",
+      "new_memory_mib": 10000,
+      "proof_source_changed": false,
+      "reason": "The standalone consumer imports the complete final closure and receives the same isolated budget as the owned roots. No prior consumer resource failure is claimed."
     }
   ],
   "scope": "All six owned roots and the complete 33-public-head actual-origin/recursive-Std3 audit are freshly compiled with warnings as errors, together with all new dependencies. Exact inherited source/configuration/import/output receipt guards and actual Lean import header parsing remain enabled. This creates reviewable evidence, not blueprint acceptance.",

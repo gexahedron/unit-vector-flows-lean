@@ -32,8 +32,10 @@ def main():
         paths += B.outputs(nodes[module]['output'])
     before = {str(p): sha(p) for p in paths}
     stem = out / 'AllNeckContractCheck'
-    command = [str(TOOLCHAIN / 'bin/lean'), '-j1', '-M4096', '-DwarningAsError=true',
+    command = [str(TOOLCHAIN / 'bin/lean'), '-j1', '-M10000', '-DwarningAsError=true',
                '-R', str(SCRIPTS), '-o', str(stem) + '.olean', '-i', str(stem) + '.ilean', str(source)]
+    available_mib = B.memory_available_mib()
+    require(available_mib >= 12048, 'Need 12048 MiB available for the isolated 10000 MiB consumer')
     start = time.time()
     with (out / 'compiler.log').open('wb') as log:
         proc = subprocess.Popen(command, cwd=SCRIPTS, env=B.ENV, stdout=subprocess.PIPE,
@@ -61,6 +63,7 @@ def main():
     record = {'purpose': spec['purpose'], 'source_sha256': sha(source), 'command': command,
               'cwd': str(SCRIPTS), 'exit_code': code, 'warningAsError': True,
               'elapsed_seconds': round(time.time() - start, 3), 'compiler_sha256': BINARY_SHA,
+              'memory_mib': 10000, 'available_mib_before': available_mib,
               'before': before, 'after': after, 'inputs_unchanged': before == after,
               'observed_axioms': observed, 'axiom_check_passed': axiom_check,
               'artifacts': {str(p): sha(p) for p in artifacts if p.is_file()},
