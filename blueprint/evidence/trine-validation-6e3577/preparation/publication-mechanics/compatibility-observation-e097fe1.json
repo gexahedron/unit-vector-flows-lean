@@ -1,0 +1,39 @@
+{
+  "schema": "trine-static-promotion-observation/v1",
+  "baselineCommit": "e097fe1a06337aacb53f999801ffe114b7fec07a",
+  "scope": "Static source compatibility observation only. Neither compiler receipt nor accepted promotion evidence.",
+  "priorUnchangedInheritedSourceClaimEndsAt": "0dfccf8",
+  "changedInheritedSource": {
+    "path": "JainFirst/Floer/UnaryStripExpandedEvaluation.lean",
+    "gitBlobSha": "0b48e4d746c78f208261d84e3ed5be4b8c92ec9d",
+    "patch": "@@ -161,10 +161,7 @@ theorem expandedUnaryStripValue_eq (d : PolygonDomain 1) (s : ℝ) (t : ChordInt\n     exact sub_pos.mpr (inv_lt_one_of_one_lt₀ (by linarith [Real.exp_pos (-Real.pi * s)]))\n   change expandedUnaryStripValue (d, (stripParameter s, t)) = expandPoint d z\n   rw [expandPoint, Fin.sum_univ_two, hArg₀, hArg₁, hz]\n-  change _ = d.puncture 0 * rawCayleyPoint q * Complex.exp\n-    ((((rotationAngle d - ((firstArgument q).arg + (secondArgument q).arg) /\n-      (1 + 1 : ℝ)) : ℝ) : ℂ) * I)\n-  norm_num [expandedUnaryStripValue, q]\n+  norm_num [expandedUnaryStripValue, q, rotationAngle]\n \n /-- All compactified values lie in the closed disc, including both asymptotes. -/\n theorem expandedUnaryStripValue_mem (d : PolygonDomain 1) (z : Square) :",
+    "statementChanged": false
+  },
+  "targetModule": "JainFirst.Floer.UnaryStripExpandedEvaluation",
+  "staticImportTrace": {
+    "equation": {
+      "root": "JainFirst.Unconditional.NativeTrineEquationPassage.Check",
+      "proofSourceCommit": "e0c3591d69ed3b004d06b60526d035153b4f7655",
+      "targetReached": false,
+      "visited": 1322,
+      "missing": []
+    },
+    "selection": {
+      "root": "JainFirst.Unconditional.NativeTrineCompactnessSelection.Check",
+      "proofSourceCommit": "49007d9d917813ecb02bab076f95806765472c1f",
+      "targetReached": false,
+      "visited": 3641,
+      "missing": []
+    },
+    "breaking": {
+      "root": "JainFirst.Unconditional.NativeTrineIndexTwoBreaking.Check",
+      "proofSourceCommit": "4fe6c4d17317153836fca57d25b9fa157101e94f",
+      "executionSourceCommit": "46f2574f762ab1a9e8383428955e9bc66b640f3f",
+      "targetReached": false,
+      "visited": 3643,
+      "missing": []
+    }
+  },
+  "actualCompilerImportReceiptsReviewed": false,
+  "interpretation": "The changed declaration was not in any of the three traced project import closures. Runtime all-source census or blueprint citation inventory membership alone does not establish a compiler dependency. Required final publication CI remains necessary."
+}

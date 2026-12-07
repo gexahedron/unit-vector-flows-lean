@@ -1,6 +1,6 @@
 # Trine validation records — session 6e3577
 
-These records preserve the completed independent source/control reviews and the exact offline evidence checkers. **Fresh Lean execution and actual artifact acceptance are still pending.** This branch does not promote a mathematical action.
+These records preserve the completed independent source/control reviews and the exact offline evidence checkers. **Equation-passage fresh Lean execution and its exhaustive audit have passed; full independent artifact acceptance and mathematical publication are still pending.** This branch does not promote a mathematical action.
 
 ## Immutable proof sources
 
@@ -54,3 +54,11 @@ An integrity/audit pass must be combined with the independent mathematical and o
 ## Manuscript correspondence
 
 The [paper correspondence report](reviews/trine-three-packages-paper-correspondence.md) maps all three exact pins to Section 3 and the common-weight/native-chart portion of Lemma 5.6. It records the genuine concentration-free selected-profile prerequisites and the remaining disc-boundary, gluing and count arguments. It also documents the endpoint dictionary: paper `x` at negative infinity is Lean `output`, while paper `y` at positive infinity is Lean `input`. The scoped analytic statements are consistent; no manuscript amendment is indicated. This source comparison is not compiler or acceptance evidence.
+
+## Reviewed publication preparation
+
+The `preparation/` directories preserve the independently reviewed one-action publication mechanics, byte-preserving baseline materializer, and equation-cache export fallback. These are preparation records, not active workflows or acceptance decisions. They make no mathematical source or status change. Pending acceptance templates remain pending. The exporter is stored below this evidence directory and has not been installed in `.github/workflows` by this records commit.
+
+At this checkpoint, equation job `146920592195` has completed successfully, while selection job `146920591674` is still compiling and the original breaking run is queued. Preserve helper PR 96 unchanged until that original queued run has begun. Publication acceptance must use a freshly authenticated completed run, independent artifact and original-contract review, a current-main compatibility review, and the repository's required fresh publication CI.
+
+The cached equation fallback constants are frozen preparation. The preferred final export will use the completed selection producer after its actual job and artifact identities are known and independently reviewed. A dependency checkpoint never grants proof acceptance.

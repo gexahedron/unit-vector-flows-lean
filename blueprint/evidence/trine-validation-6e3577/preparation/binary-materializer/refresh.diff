@@ -1,0 +1,22 @@
+--- frozen-refresh-f2679c45.py
++++ binary-refresh-e082cc62.py
+@@ -1,7 +1,8 @@
+ #!/usr/bin/env python3
+-"""Refresh an isolated blueprint baseline from an authenticated small Git delta."""
++"""Refresh an isolated blueprint baseline from authenticated text/binary bytes."""
+ from pathlib import Path, PurePosixPath
+ import argparse, hashlib, json, shutil, subprocess, time, re
++from payload_bytes import decode_verified_payload
+ OUTPUTS=('blueprint/index.html','blueprint/dependency_graph.svg','blueprint/archived.html','blueprint/bundled.html')
+ def sha(b): return hashlib.sha256(b).hexdigest()
+ def blob(b): return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+@@ -74,7 +75,8 @@
+     assert {r['path'] for r in payload}==set(wanted) and len(payload)==len(wanted)
+     changed=[]
+     for row in payload:
+-        name=row['path'];data=row['content'].encode();assert blob(data)==expected[name]==wanted[name]['gitBlobSha'],name
++        name=row['path'];assert expected[name]==wanted[name]['gitBlobSha'],name
++        data=decode_verified_payload(row,expected[name])
+         dst=path(new,name);dst.parent.mkdir(parents=True,exist_ok=True);dst.write_bytes(data)
+         record={'bytes':len(data),'sha256':sha(data),'gitBlobSha':blob(data),'copiedFrom':'GitHub immutable '+delta['targetCommit']+':'+name}
+         if name not in OUTPUTS:records[name]=record

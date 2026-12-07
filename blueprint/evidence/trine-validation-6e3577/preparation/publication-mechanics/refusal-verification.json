@@ -1,0 +1,59 @@
+{
+  "baseline": "/tmp/trine_blueprint_e097fe1_6e3577",
+  "passed": 8,
+  "protectedBaselineFilesUnchanged": {
+    "blueprint/atomic/catalogue.json": "acf868f89794faaff14fd9c5896354c2709d14257a1fcdb87c22e68834a5f591",
+    "blueprint/evidence/complete-source-audit.json": "b133cd601af26e289b14b4fde176157111aa83c1c4e565a49de1448c0ce24c7e",
+    "blueprint/frozen.json": "5ee4427ebb855d3c2c96fd0bcfaffa159d4ca39ecf47f3036338f044105d48f9",
+    "blueprint/frozen.lock.json": "15f4cf2f9e4043439b047d670c0610fb63388be27fec186c021fac5731978490",
+    "blueprint/frozen_layout.json": "4cef5e3451d9fd82ab9c1d725e899651fd0ef7de40c4f91a69e7934370240759",
+    "blueprint/index.html": "37bd0dbf2a0bc804c141c8958ecd03451e1d9e5f0852e007c016e197b6719d04",
+    "blueprint/milestones.json": "355587ec7a576a04ba9ab0e49f111e4b8c2c983d1242dd93c4676f90a81ea005"
+  },
+  "registrySha256": "c73d82eae9a0065f518c8c04ffa752a6e54c6bbf2af8356696ca48145a66091e",
+  "scope": "Refusal and pure staged-inventory checks only; no accepted promotion path executed.",
+  "scriptSha256": "39adbd12de0693c4da47278081982d1ab866cbe8c899fe95b58a60f062f6a479",
+  "tests": [
+    {
+      "case": "missing",
+      "exitCode": 1,
+      "message": "REFUSED: Independent acceptance report is required",
+      "result": "PASS"
+    },
+    {
+      "case": "pending",
+      "exitCode": 1,
+      "message": "REFUSED: Independent acceptance is absent or not ACCEPTED",
+      "result": "PASS"
+    },
+    {
+      "case": "header-only",
+      "exitCode": 1,
+      "message": "REFUSED: Required acceptance evidence reference is missing: compilerReceipt",
+      "result": "PASS"
+    },
+    {
+      "case": "wrong-executed-pin",
+      "exitCode": 1,
+      "message": "REFUSED: Acceptance execution-source/action mismatch",
+      "result": "PASS"
+    },
+    {
+      "case": "external-acceptance-hash-mismatch",
+      "message": "REFUSED: Acceptance differs from externally supplied review hash",
+      "result": "PASS"
+    },
+    {
+      "case": "exact-staged-file-census",
+      "result": "PASS"
+    },
+    {
+      "case": "reject-extra-file-and-python-bytecode",
+      "result": "PASS"
+    },
+    {
+      "case": "reject-staged-symlink",
+      "result": "PASS"
+    }
+  ]
+}
