@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionTails
 public import JainFirst.Pairwise.NativeSelectedContinuationSectionGauge
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
@@ -157,6 +158,23 @@ theorem continuous_sectionGaugeClock (forward : Bool) (T₀ T : ℝ) :
     (((continuous_compactClock forward T).comp continuous_fst).sub
       ((continuous_compactClock forward T₀).comp continuous_fst))
 
+/-- Successive chart changes use the same original clock differences. -/
+theorem sectionGaugeClock_add (forward : Bool) (T₀ T₁ T₂ : ℝ) (q : Square) :
+    sectionGaugeClock forward T₁ T₂ q + sectionGaugeClock forward T₀ T₁ q =
+      sectionGaugeClock forward T₀ T₂ q := by
+  dsimp only [sectionGaugeClock]
+  ring
+
+/-- In a neighborhood of one finite neck the entire chart change is zero
+on the common physical tails, for every point of the closed time interval. -/
+theorem sectionGaugeClock_local_tails (forward : Bool) (T₀ : ℝ) {T s : ℝ}
+    (hT : T ∈ Ioo (T₀ - 1) (T₀ + 1))
+    (hs : s ∈ sourceTails (|T₀| + 2)) (t : ChordInterval) :
+    sectionGaugeClock forward T₀ T (stripParameter s, t) = 0 := by
+  have h₀ : T₀ ∈ Ioo (T₀ - 1) (T₀ + 1) := by constructor <;> linarith
+  rw [sectionGaugeClock, moving_compactClock_local_tails forward T₀ hT hs,
+    moving_compactClock_local_tails forward T₀ h₀ hs, sub_self, mul_zero]
+
 theorem contDiff_sectionGaugeClock_parameter (forward : Bool) (T₀ : ℝ) (q : Square) :
     ContDiff ℝ ∞ (fun T : ℝ ↦ sectionGaugeClock forward T₀ T q) :=
   contDiff_const.mul ((contDiff_compactClock_parameter forward q.1).sub contDiff_const)
@@ -234,12 +252,33 @@ omit [Fintype D] in
     sectionGaugeMotion W forward T₀ T (chordFinish, t) x = x := by
   simp [sectionGaugeMotion]
 
-/-- Every sphere coordinate is retained pointwise. -/
 omit [Fintype D] in
+/-- Every sphere coordinate is retained pointwise. -/
 theorem sectionGaugeMotion_sphere_factors (T₀ T : ℝ) (q : Square) (x : Target) :
     (sectionGaugeMotion W forward T₀ T q x).1.2 = x.1.2 ∧
       (sectionGaugeMotion W forward T₀ T q x).2 = x.2 :=
   ⟨rfl, rfl⟩
+
+omit [Fintype D] in
+/-- The pointwise chart changes compose on the identical physical target. -/
+theorem sectionGaugeMotion_comp (T₀ T₁ T₂ : ℝ) (q : Square) (x : Target) :
+    sectionGaugeMotion W forward T₁ T₂ q (sectionGaugeMotion W forward T₀ T₁ q x) =
+      sectionGaugeMotion W forward T₀ T₂ q x := by
+  unfold sectionGaugeMotion
+  rw [planarGaugeMotion_add, sectionGaugeClock_add]
+
+omit [Fintype D] in
+theorem sectionGaugeMotion_inverse (T₀ T : ℝ) (q : Square) (x : Target) :
+    sectionGaugeMotion W forward T T₀ q (sectionGaugeMotion W forward T₀ T q x) = x := by
+  rw [sectionGaugeMotion_comp, sectionGaugeMotion_reference]
+
+omit [Fintype D] in
+theorem sectionGaugeMotion_local_tails (T₀ : ℝ) {T s : ℝ}
+    (hT : T ∈ Ioo (T₀ - 1) (T₀ + 1))
+    (hs : s ∈ sourceTails (|T₀| + 2)) (t : ChordInterval) (x : Target) :
+    sectionGaugeMotion W forward T₀ T (stripParameter s, t) x = x := by
+  rw [sectionGaugeMotion, sectionGaugeClock_local_tails forward T₀ hT hs,
+    planarGaugeMotion_zero]
 
 /-- Joint parameter/target smoothness of the literal pointwise chart change. -/
 theorem contMDiff_sectionGaugeMotion_parameter (T₀ : ℝ) (q : Square) :
@@ -249,9 +288,9 @@ theorem contMDiff_sectionGaugeMotion_parameter (T₀ : ℝ) (q : Square) :
     ((((contDiff_sectionGaugeClock_parameter forward T₀ q).contMDiff).comp
       contMDiff_fst).prodMk contMDiff_snd)
 
+omit [Fintype D] in
 /-- The same original lower graph at the reference neck is transported to
 the actual graph at the new neck, without replacing the graph or labels. -/
-omit [Fintype D] in
 theorem sectionGaugeMotion_lower_iff
     (T₀ T : ℝ) (c : ChordInterval) (x : Target)
     (K : Set ((UnitSphere × UnitSphere) × (D → UnitSphere))) :
@@ -286,9 +325,9 @@ theorem sectionGaugeMotion_lower_iff
       (congrArg (cylindricalTestComplexShear W.C W.H
         (compactClock forward T c - compactClock forward T₀ c)) ha)⟩, hx⟩
 
+omit [Fintype D] in
 /-- The actual planar boundary velocity in the original coordinates. It includes
 the clock derivative even at neck zero. All sphere velocities are zero. -/
-omit [Fintype D] in
 theorem hasDerivAt_sectionGaugeMotion_im
     (T₀ T s : ℝ) (t : ChordInterval) (x : Target) :
     HasDerivAt
@@ -331,6 +370,24 @@ theorem sectionGaugePhysicalMap_lower_iff (T₀ T : ℝ) (u : C(Square, Target))
         cobordismFixedBoundaryLower (profile W forward T c) K ↔
       u (c, chordStart) ∈ cobordismFixedBoundaryLower (profile W forward T₀ c) K :=
   sectionGaugeMotion_lower_iff W forward T₀ T c _ K
+
+/-- The full compactified physical maps obey the same chart cocycle law. -/
+theorem sectionGaugePhysicalMap_comp (T₀ T₁ T₂ : ℝ) (u : C(Square, Target)) :
+    sectionGaugePhysicalMap W forward T₁ T₂ (sectionGaugePhysicalMap W forward T₀ T₁ u) =
+      sectionGaugePhysicalMap W forward T₀ T₂ u := by
+  ext q
+  exact sectionGaugeMotion_comp W forward T₀ T₁ T₂ q (u q)
+
+theorem sectionGaugePhysicalMap_inverse (T₀ T : ℝ) (u : C(Square, Target)) :
+    sectionGaugePhysicalMap W forward T T₀ (sectionGaugePhysicalMap W forward T₀ T u) = u := by
+  rw [sectionGaugePhysicalMap_comp, sectionGaugePhysicalMap_reference]
+
+theorem sectionGaugePhysicalMap_local_tails (T₀ : ℝ) {T s : ℝ}
+    (hT : T ∈ Ioo (T₀ - 1) (T₀ + 1))
+    (hs : s ∈ sourceTails (|T₀| + 2)) (t : ChordInterval) (u : C(Square, Target)) :
+    sectionGaugePhysicalMap W forward T₀ T u (stripParameter s, t) =
+      u (stripParameter s, t) :=
+  sectionGaugeMotion_local_tails W forward T₀ hT hs t _
 
 /-- The canonical same-map chart change is jointly smooth in the neck and
 both original strip coordinates whenever the original physical map is smooth.

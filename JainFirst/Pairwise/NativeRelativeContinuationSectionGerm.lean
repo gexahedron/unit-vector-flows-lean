@@ -65,7 +65,7 @@ theorem spatialRelativeSection_parameter_at_center_uncut_of_eventuallyEq
   · rw [relativeWindowCutoff_eq_one h, mul_one]
   · have hzero :
         fderiv ℝ (fun param : Λ ↦ F (param, background z, 0)) rParam = 0 := by
-      rw [(hfreeze z hzS h).fderiv_eq, fderiv_const]
+      rw [(hfreeze z hzS h).fderiv_eq, fderiv_const_apply]
     rw [hzero]
     simp
 
