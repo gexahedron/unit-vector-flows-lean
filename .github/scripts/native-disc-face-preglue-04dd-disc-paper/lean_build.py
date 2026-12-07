@@ -121,6 +121,14 @@ def retry_ci_times(q):
                   and 0<start<=finish,'Invalid retry invocation times')
     return start,finish
 
+def memory_failure_diagnostic(node,log):
+    """Exact resource messages only; kernel failures must name this source."""
+    if type(log) is not bytes or len(log)>MAX_RETRY_LOG_BYTES:return False
+    diagnostic=log.strip()
+    kernel_prefix=re.escape(str(node['source']).encode('utf-8'))
+    kernel_suffix=rb':[1-9][0-9]*:(?:0|[1-9][0-9]*): error: \(kernel\) excessive memory consumption detected'
+    return diagnostic==MEMORY_FAILURE_LOG or re.fullmatch(kernel_prefix+kernel_suffix,diagnostic) is not None
+
 def validate_memory_failure(module,node,q,log):
     """Only a direct, stable inherited baseline memory exception is eligible."""
     baseline=module_memory_mib(module)
@@ -130,7 +138,7 @@ def validate_memory_failure(module,node,q,log):
                   'Indirect, nested, or wrong-module memory failure')
     retry_require(type(q['exit_code']) is int and q['exit_code']!=0 and q['stable'] is True,
                   'Not a stable failed compiler invocation')
-    retry_require(type(log) is bytes and len(log)<=MAX_RETRY_LOG_BYTES and log.strip()==MEMORY_FAILURE_LOG
+    retry_require(memory_failure_diagnostic(node,log)
                   and hashlib.sha256(log).hexdigest()==q['log_sha256'],'Not the exact observed memory diagnostic')
     retry_require(q['compilerDistribution']=={'release':'v4.36.0','lean_binary_sha256':COMPILER_SHA}
                   and q['cwd']==str(REPO) and q['warningAsError'] is False
