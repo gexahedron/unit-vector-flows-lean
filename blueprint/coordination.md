@@ -1,5 +1,7 @@
 ## Current coordination after the complete source audit
 
+Active Quadradot bubble-free native chain-convergence lane (7 Dec): CLAIMED exactly `ordinary-low-dimensional-compactification--chain-native-convergence`. Convert the original ordered closed-strip jets, energies and classes of a bubble-free breaking sequence to full native convergence to those SAME filled strip levels. This is the forward direction needed for the broken-collar assembly. Additive sources under `JainFirst/Unconditional/NativeStripChainConvergence/` only. No claim on unary geometry, disc faces, chain extraction or index-two compactification.
+
 Completed Quadradot broken-collar parameter-limit lane: RELEASED `collar-coverage--broken-collar-parameter-limit`. Full native convergence forces the parameter of each same original collar to tend to zero. [Acceptance](evidence/native-breaking-face-parameter-limit.json).
 
 Completed Quadradot breaking-face assembly lane: RELEASED `collar-coverage`. The actual original ordinary and local-S collars cover nearby native strip classes past each specified neck. [Acceptance](evidence/native-breaking-face-coverage.json).
