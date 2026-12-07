@@ -23,7 +23,7 @@ namespace JainFirst.Floer
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
-variable {M : Type*} [MetricSpace M]
+variable {M : Type} [MetricSpace M]
 
 /-- Uniform scalar readback at the original positive end, on the full
 transverse interval (and its clamped extension). -/

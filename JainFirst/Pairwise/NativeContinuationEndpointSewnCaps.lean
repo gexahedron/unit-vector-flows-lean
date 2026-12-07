@@ -48,7 +48,7 @@ theorem endpointSewnParameter_mem_Icc (t : ℝ) :
   simp [endpointSewnParameter, Real.smoothTransition.zero_of_nonpos (by norm_num : (-1 : ℝ) ≤ 0)]
 
 @[simp] theorem endpointSewnParameter_one : endpointSewnParameter 1 = 1 := by
-  simp [endpointSewnParameter, Real.smoothTransition.one_of_one_le (by norm_num : (1 : ℝ) ≤ 2)]
+  norm_num [endpointSewnParameter, Real.smoothTransition.one_of_one_le (by norm_num : (1 : ℝ) ≤ 2)]
 
 variable {ι : Type} [Fintype ι] {R : ℝ} {hR : 0 < R}
   (W : NativeCylindricalTestWindow hR)
@@ -110,7 +110,7 @@ theorem endpointSewnPath_parameter (e : ℝ) (v : ℝ → M) (t : ℝ) :
       dsimp only [endpointSewnParameter]
       rw [hz]
       ring
-    rw [endpointSewnPath, if_pos hp, he, hz]
+    rw [endpointSewnPath, ite_eq_left hp, he, hz]
   · have ho : Real.smoothTransition (2 * t) = 1 :=
       Real.smoothTransition.one_of_one_le (by linarith)
     have hpos : 0 < Real.smoothTransition (2 * t - 1) :=
@@ -124,7 +124,7 @@ theorem endpointSewnPath_parameter (e : ℝ) (v : ℝ → M) (t : ℝ) :
       dsimp only [endpointSewnParameter]
       rw [ho]
       ring
-    rw [endpointSewnPath, if_neg hp, he, ho]
+    rw [endpointSewnPath, ite_eq_right hp, he, ho]
     simp [endpointShearedPath]
 
 omit [Fintype ι] in
@@ -169,7 +169,7 @@ theorem endpointSewnPath_lower_eq_graphBand (e : ℝ) (v : ℝ → M) {t : ℝ}
       ((cobordismFixedPlanarParam
         (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (2 * t * e))
         (v 0).1.1.re, (v 0).1.2), (v 0).2) := by
-  rw [endpointSewnPath, if_pos ht]
+  rw [endpointSewnPath, ite_eq_left ht]
   exact endpointShearedPath_eq_graphBand W e (2 * t) (v 0) hv
 
 /-- Literal radial chart caps are constant throughout their lower
@@ -203,7 +203,7 @@ theorem endpointSewnCap_centre (e : ℝ) {cap : Point → M} {x : M} {v : ℝ �
 omit [Fintype ι] in
 @[simp] theorem endpointSewnCap_upper (e : ℝ) (cap : Point → M) (r : ℝ) :
     endpointSewnCap W e cap (r, 1) = cap (r, 1) := by
-  simp [endpointSewnCap, endpointShearedPath,
+  norm_num [endpointSewnCap, endpointShearedPath,
     Real.smoothTransition.one_of_one_le (by norm_num : (1 : ℝ) ≤ 2)]
 
 omit [Fintype ι] in
@@ -225,7 +225,11 @@ theorem endpointSewnCap_lower_mem (e : ℝ) {cap : Point → M}
     ((cap (r, 0)).1.2, (cap (r, 0)).2) ∈ L
   constructor
   · refine ⟨(cap (r, 0)).1.1.re, ?_⟩
-    simp only [zero_mul, PlanarGraphContinuation.height, add_zero]
+    have hheight : PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (0 * e) =
+        W.outgoingProfile := by
+      funext x
+      simp only [PlanarGraphContinuation.height, zero_mul, add_zero]
+    rw [hheight]
   · exact (hcap r).2
 
 /-- The full geometric cap contract for the literal sewn paths, with the
@@ -243,7 +247,7 @@ The lower plateau is discharged automatically for literal chart caps below. -/
 theorem sewnEndpointCapAtPaths_of_radial (e : ℝ) {cap : Point → M} {x : M}
     {endPath slice : ℝ → M}
     (L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))) (U : Set M)
-    (hcap : RadialEndpointCapAt (I := I) cap x slice
+    (hcap : RadialEndpointCapAt («I» := I) cap x slice
       (cobordismFixedBoundaryLower
         (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile e) L) U)
     (hflat : ∀ r t, t ≤ 0 → cap (r, t) = cap (r, 0))
@@ -266,7 +270,7 @@ theorem sewnEndpointCapAtPaths_stripChartCap
     (e : ℝ) (ψ : PartialDiffeomorph I 𝓘(ℝ, F) M F ∞)
     (v : Point → M) (a : ℝ) {x : M} {endPath : ℝ → M}
     (L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))) (U : Set M)
-    (hcap : RadialEndpointCapAt (I := I) (stripChartCap ψ v a) x (fun t ↦ v (a, t))
+    (hcap : RadialEndpointCapAt («I» := I) (stripChartCap ψ v a) x (fun t ↦ v (a, t))
       (cobordismFixedBoundaryLower
         (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile e) L) U)
     (hend : ∀ t, endPath t = x) :

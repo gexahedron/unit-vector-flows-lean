@@ -66,11 +66,11 @@ structure FullProductEndpointCaps where
   positive_tendsto : Tendsto positiveCut atTop atTop
   cuts : ∀ k, negativeCut k ≤ 0 ∧ 1 ≤ positiveCut k ∧ negativeCut k < positiveCut k
   negative_raw : ∀ k,
-    RadialEndpointCapAt (I := I) (stripChartCap ψminus (stripMap u.map) (negativeCut k))
+    RadialEndpointCapAt («I» := I) (stripChartCap ψminus (stripMap u.map) (negativeCut k))
       (output chordStart) (fun t ↦ stripMap u.map (negativeCut k, t))
       (lower chordStart) (upper chordStart)
   positive_raw : ∀ k,
-    RadialEndpointCapAt (I := I) (stripChartCap ψplus (stripMap u.map) (positiveCut k))
+    RadialEndpointCapAt («I» := I) (stripChartCap ψplus (stripMap u.map) (positiveCut k))
       (input chordStart) (fun t ↦ stripMap u.map (positiveCut k, t))
       (lower chordFinish) (upper chordFinish)
   negative_sheared : ∀ k,

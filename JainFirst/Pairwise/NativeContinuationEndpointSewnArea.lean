@@ -3,6 +3,7 @@ module
 public import JainFirst.Pairwise.NativeContinuationEndpointSewnCaps
 public import JainFirst.Pairwise.NativeContinuationEndpointAreaApplication
 public import JainFirst.StripEnergyClassFinalArea
+import all JainFirst.StripRelativeClassSmooth
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
 
@@ -203,7 +204,7 @@ theorem tendsto_area_endpointSewnCap_atInput
     (hend : ∀ t, u (chordFinish, t) = x)
     {a : ℕ → ℝ} (ha : Tendsto a atTop atTop)
     {caps : ℕ → Point → M} {L₀ L₁ : Set M}
-    (hcaps : ∀ k, RadialEndpointCapAt (I := I) (caps k) x
+    (hcaps : ∀ k, RadialEndpointCapAt («I» := I) (caps k) x
       (fun t ↦ stripMap u (a k, t)) L₀ L₁)
     (hflat : ∀ k r t, t ≤ 0 → caps k (r, t) = caps k (r, 0))
     (harea : Tendsto (fun k ↦ ∫ z in unitSquare,
@@ -237,7 +238,7 @@ theorem tendsto_area_endpointSewnCap_atOutput
     (hend : ∀ t, u (chordStart, t) = x)
     {a : ℕ → ℝ} (ha : Tendsto a atTop atBot)
     {caps : ℕ → Point → M} {L₀ L₁ : Set M}
-    (hcaps : ∀ k, RadialEndpointCapAt (I := I) (caps k) x
+    (hcaps : ∀ k, RadialEndpointCapAt («I» := I) (caps k) x
       (fun t ↦ stripMap u (a k, t)) L₀ L₁)
     (hflat : ∀ k r t, t ≤ 0 → caps k (r, t) = caps k (r, 0))
     (harea : Tendsto (fun k ↦ ∫ z in unitSquare,

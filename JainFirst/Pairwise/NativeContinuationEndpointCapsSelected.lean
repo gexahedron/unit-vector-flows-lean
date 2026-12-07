@@ -50,7 +50,7 @@ variable
     (Dart E → UnitSphere))
   (hUp : ∀ i, (sphereProductForm (Dart E)).Compatible (Up i))
   (WB : NativeCylindricalTestWindow hR) (s : Finset E)
-  {Datum : StripData (NativeCylindricalEdgeFirst.edgeForm RD)} {forward : Bool}
+  {Datum : StripData (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge))} {forward : Bool}
   (K : Family G φ edge hRef Up hUp hR WB s axes Datum forward)
   (input : HamiltonianChord Datum
     (movingLowerTrack G edge hRef Up hUp WB axes forward chordFinish)

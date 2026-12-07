@@ -45,7 +45,7 @@ theorem tendsto_area_endpointShearedCap_atInput
     (u : C(Square, M)) {x : M} (hend : ∀ t, u (chordFinish, t) = x)
     {a : ℕ → ℝ} (ha : Tendsto a atTop atTop)
     {caps : ℕ → Point → M} {L₀ L₁ : Set M}
-    (hcaps : ∀ k, RadialEndpointCapAt (I := I) (caps k) x
+    (hcaps : ∀ k, RadialEndpointCapAt («I» := I) (caps k) x
       (fun t ↦ stripMap u (a k, t)) L₀ L₁)
     (harea : Tendsto (fun k ↦ ∫ z in unitSquare,
       planeAreaDensity (edgeForm D).val (caps k) z) atTop (𝓝 0))
@@ -86,7 +86,7 @@ theorem tendsto_area_endpointShearedCap_atOutput
     (u : C(Square, M)) {x : M} (hend : ∀ t, u (chordStart, t) = x)
     {a : ℕ → ℝ} (ha : Tendsto a atTop atBot)
     {caps : ℕ → Point → M} {L₀ L₁ : Set M}
-    (hcaps : ∀ k, RadialEndpointCapAt (I := I) (caps k) x
+    (hcaps : ∀ k, RadialEndpointCapAt («I» := I) (caps k) x
       (fun t ↦ stripMap u (a k, t)) L₀ L₁)
     (harea : Tendsto (fun k ↦ ∫ z in unitSquare,
       planeAreaDensity (edgeForm D).val (caps k) z) atTop (𝓝 0))

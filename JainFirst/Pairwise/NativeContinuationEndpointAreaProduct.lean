@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeContinuationEndpointCapsShear
 public import JainFirst.Pairwise.NativeContinuationEndpointAreaBound
+import all JainFirst.StripRelativeClassSmooth
 
 /-!
 # Area density of the actual full-product endpoint cap
@@ -78,6 +79,7 @@ private theorem complex_planeAreaDensity {f : Point → ℂ}
       (Complex.imCLM.comp (fderiv ℝ f z)) z :=
     Complex.imCLM.hasFDerivAt.comp z (hf z).hasFDerivAt
   rw [PlanarGraphContinuation.areaDensity, (hr.prodMk hi).fderiv]
+  rw [planeAreaDensity, ← SmoothBundleForm.eval₂_apply]
   change stdComplexSymplecticForm.constSmooth.eval₂ (f z)
       (mfderiv P 𝓘(ℝ, ℂ) f z (1, 0))
       (mfderiv P 𝓘(ℝ, ℂ) f z (0, 1)) = _
@@ -98,6 +100,7 @@ private theorem planeAreaDensity_edgeForm {cap : Point → M}
   have ht := ((hcap.snd).mdifferentiable (by simp)) z
   have hplan : Differentiable ℝ (fun q ↦ (cap q).1.1) :=
     (contMDiff_iff_contDiff.mp hcap.fst.fst).differentiable (by simp)
+  rw [planeAreaDensity, ← SmoothBundleForm.eval₂_apply]
   change (edgeForm D).eval₂ (cap z)
       (mfderiv P I (fun q ↦ (((cap q).1.1, (cap q).1.2), (cap q).2)) z (1, 0))
       (mfderiv P I (fun q ↦ (((cap q).1.1, (cap q).1.2), (cap q).2)) z (0, 1)) = _
@@ -105,6 +108,7 @@ private theorem planeAreaDensity_edgeForm {cap : Point → M}
   unfold edgeForm
   rw [SmoothTwoForm.eval₂_prod]
   simp only [ContinuousLinearMap.prod_apply, Manifold.tangentSpaceProdEquiv_apply]
+  rw [SmoothBundleForm.eval₂_apply (sphereProductForm D)]
   change nativeLiftedCollarForm.eval₂ (cap z).1
       (mfderiv P (𝓘(ℝ, ℂ).prod ((𝓡 2).prod (𝓡 2)))
         (fun q ↦ ((cap q).1.1, (cap q).1.2)) z (1, 0))
@@ -115,12 +119,16 @@ private theorem planeAreaDensity_edgeForm {cap : Point → M}
   unfold nativeLiftedCollarForm
   rw [SmoothTwoForm.eval₂_prod]
   simp only [ContinuousLinearMap.prod_apply, Manifold.tangentSpaceProdEquiv_apply]
+  rw [SmoothBundleForm.eval₂_apply stdComplexSymplecticForm.constSmooth,
+    SmoothBundleForm.eval₂_apply (sphereAreaForm.prod sphereAreaForm)]
   change planeAreaDensity stdComplexSymplecticForm.constSmooth.val
       (fun q ↦ (cap q).1.1) z +
       planeAreaDensity (sphereAreaForm.prod sphereAreaForm).val (fun q ↦ (cap q).1.2) z +
       planeAreaDensity (sphereProductForm D).val (fun q ↦ (cap q).2) z = _
-  rw [complex_planeAreaDensity hplan]
-  rfl
+  exact congrArg (fun a : ℝ ↦ a +
+    planeAreaDensity (sphereAreaForm.prod sphereAreaForm).val (fun q ↦ (cap q).1.2) z +
+    planeAreaDensity (sphereProductForm D).val (fun q ↦ (cap q).2) z)
+    (complex_planeAreaDensity hplan z)
 
 /-- The original product form changes by exactly the planar cap correction;
 all compact sphere contributions cancel literally. -/
@@ -160,8 +168,9 @@ theorem integral_planeAreaDensity_endpointShearedCap (r : ℝ) {cap : Point → 
       W.outgoingProfile W.incomingProfile Real.smoothTransition r (endpointCapPlane cap))
     rw [← endpointCapPlane_endpointShearedCap]
     exact (contDiff_endpointCapPlane (contMDiff_endpointShearedCap W r hcap)).of_le (by simp)
-  have hc : Continuous (planeAreaDensity (edgeForm D).val cap) :=
-    ((edgeForm D).isSmoothForm.of_le (by simp)).continuous_apply_mfderiv
+  have hc : Continuous (planeAreaDensity (edgeForm D).val cap) := by
+    simpa only [planeAreaDensity] using
+      ((edgeForm D).isSmoothForm.of_le (by simp)).continuous_apply_mfderiv
       (hcap.of_le (by simp)) (1, 0) (0, 1)
   have hn : IntegrableOn (planeAreaDensity (edgeForm D).val cap)
       (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) :=
@@ -183,7 +192,10 @@ theorem integral_planeAreaDensity_endpointShearedCap (r : ℝ) {cap : Point → 
     (contDiff_cylindricalTestProfile W.H (W.C + 1)).of_le (by simp)
   have h₁ : ContDiff ℝ 1 W.incomingProfile :=
     (contDiff_cylindricalTestProfile W.H (-W.C - 2)).of_le (by simp)
-  rw [heq, integral_sub (hn.add hgi) hfi, integral_add hn hgi]
+  rw [heq]
+  have hsub := integral_sub (hn.add hgi) hfi
+  simp only [Pi.add_apply] at hsub
+  rw [hsub, integral_add hn hgi]
   have harea := PlanarGraphContinuation.integral_areaDensity_endpointCapShear
     (e := r) h₀ h₁ (Real.smoothTransition.contDiff (n := 1)) hf
   change (∫ z in Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1,
