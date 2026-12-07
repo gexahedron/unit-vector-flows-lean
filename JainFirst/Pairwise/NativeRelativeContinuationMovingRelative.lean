@@ -188,7 +188,23 @@ theorem translatedData_jointSmooth_hamiltonian :
     ((hm.prodMk ((hs.sub hT).prodMk_space ht)).prodMk contMDiff_snd)
   have hbase := A.hamiltonian.contMDiff.comp (ht.prodMk contMDiff_snd)
   have hgate := contDiff_gate.contMDiff.comp hT
-  simpa only [translatedData, data_hamiltonian] using hbase.sub (hgate.mul (hP.add hM))
+  have heq :
+      (fun q : ((ℝ × (Λ × Λ)) × R2) × M ↦
+        (translatedData Kplus Kminus bplus bminus q.1.1.1 q.1.1.2).hamiltonian
+          (q.1.2, q.2)) =
+      (fun q : ((ℝ × (Λ × Λ)) × R2) × M ↦
+        A.hamiltonian (q.1.2.2, q.2) - gate q.1.1.1 *
+          (Kplus.perturbation (shiftedParameter bplus q.1.1.1 q.1.1.2.1)
+              ((q.1.2.1 + q.1.1.1, q.1.2.2), q.2) +
+            Kminus.perturbation (shiftedParameter bminus q.1.1.1 q.1.1.2.2)
+              ((q.1.2.1 - q.1.1.1, q.1.2.2), q.2))) := by
+    funext q
+    rcases q with ⟨⟨⟨T, c⟩, ⟨s, t⟩⟩, x⟩
+    exact data_hamiltonian Kplus Kminus
+      (shiftedParameter bplus T c.1) (shiftedParameter bminus T c.2) T s t x
+  rw [heq]
+  simpa only [Function.comp_apply, Pi.mul_apply, Pi.add_apply] using
+    hbase.sub (hgate.mul (hP.add hM))
 
 /-- The exact left-window error is a decaying original direction. -/
 theorem translatedData_left_error (c : Λ × Λ) {T r : ℝ}
@@ -227,8 +243,9 @@ theorem translatedData_left_limit (c : Λ × Λ) (r t : ℝ) (x : M) :
         (Kplus.data bplus).hamiltonian ((r, t), x)) =ᶠ[atTop]
       fun T : ℝ ↦ -(relativeScale T * Kplus.perturbation c.1 ((r, t), x)) := by
     filter_upwards [eventually_ge_atTop (max 1 r)] with T hT
-    exact translatedData_left_error Kplus Kminus bplus bminus c
-      ((le_max_left _ _).trans hT) (by have := (le_max_right 1 r).trans hT; linarith) t x
+    have hT1 : 1 ≤ T := (le_max_left _ _).trans hT
+    have hrT : r ≤ T := (le_max_right _ _).trans hT
+    exact translatedData_left_error Kplus Kminus bplus bminus c hT1 (by linarith) t x
   exact ((by simpa only [zero_mul, neg_zero] using
     (tendsto_relativeScale_zero.mul_const (Kplus.perturbation c.1 ((r, t), x))).neg) :
       Tendsto (fun T : ℝ ↦ -(relativeScale T * Kplus.perturbation c.1 ((r, t), x)))
@@ -243,9 +260,9 @@ theorem translatedData_right_limit (c : Λ × Λ) (r t : ℝ) (x : M) :
         (Kminus.data bminus).hamiltonian ((r, t), x)) =ᶠ[atTop]
       fun T : ℝ ↦ -(relativeScale T * Kminus.perturbation c.2 ((r, t), x)) := by
     filter_upwards [eventually_ge_atTop (max 1 (1 - r))] with T hT
-    exact translatedData_right_error Kplus Kminus bplus bminus c
-      ((le_max_left _ _).trans hT)
-      (by have := (le_max_right 1 (1-r)).trans hT; linarith) t x
+    have hT1 : 1 ≤ T := (le_max_left _ _).trans hT
+    have hrT : 1 - r ≤ T := (le_max_right _ _).trans hT
+    exact translatedData_right_error Kplus Kminus bplus bminus c hT1 (by linarith) t x
   exact ((by simpa only [zero_mul, neg_zero] using
     (tendsto_relativeScale_zero.mul_const (Kminus.perturbation c.2 ((r, t), x))).neg) :
       Tendsto (fun T : ℝ ↦ -(relativeScale T * Kminus.perturbation c.2 ((r, t), x)))

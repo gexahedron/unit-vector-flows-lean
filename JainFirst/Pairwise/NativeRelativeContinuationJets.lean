@@ -56,9 +56,9 @@ theorem relativeData_iteratedFDeriv_difference
         (F T).hamiltonian (φ v)) =
       (-relativeScale T) • (fun v ↦ Q.perturbation c (φ v)) := by
     funext v
-    rcases φ v with ⟨z, x⟩
-    rw [relativeData_hamiltonian]
     simp only [Pi.smul_apply, smul_eq_mul]
+    rcases hq : φ v with ⟨z, x⟩
+    rw [relativeData_hamiltonian]
     ring
   rw [heq]
   exact iteratedFDeriv_const_smul_apply (hf.of_le (by simp))
@@ -71,7 +71,7 @@ theorem relativeData_iteratedFDeriv_difference_tendsto_zero
       (fun v ↦ (relativeData Q F T c).hamiltonian (φ v) -
         (F T).hamiltonian (φ v)) w) atTop (𝓝 0) := by
   simp_rw [relativeData_iteratedFDeriv_difference Q F c φ hφ n]
-  simpa only [neg_smul] using
+  simpa only [neg_smul, neg_zero] using
     (tendsto_relativeScale_smul_zero
       (iteratedFDeriv ℝ n (fun v ↦ Q.perturbation c (φ v)) w)).neg
 
@@ -90,7 +90,7 @@ theorem relativeData_uniform_iteratedFDeriv_difference
     intro w hw
     have hf : ContDiffAt ℝ ∞ (fun v ↦ Q.perturbation c (φ v)) w :=
       ((Q.perturbation c).contMDiff.contMDiffAt.comp w (hφ w hw)).contDiffAt
-    exact (hf.differentiableAt_iteratedFDeriv (by simp)).continuousAt.continuousWithinAt
+    exact (hf.differentiableAt_iteratedFDeriv (m := n) (by simp)).continuousAt.continuousWithinAt
   obtain ⟨B, hB⟩ := hC.exists_bound_of_continuousOn hc
   let Bplus : ℝ := max B 0 + 1
   have hBB : B ≤ Bplus := (le_max_left B 0).trans (le_add_of_nonneg_right zero_le_one)
