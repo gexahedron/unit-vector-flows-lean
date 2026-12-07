@@ -14,8 +14,8 @@
   "activeNodeCount": 609,
   "activeEdgeCount": 1416,
   "statusCounts": {
-    "proved": 541,
-    "open": 64,
+    "proved": 542,
+    "open": 63,
     "conditional": 4
   },
   "partitionVerdicts": {
@@ -31307,25 +31307,202 @@
       ]
     },
     "continuation-regularity": {
-      "nodeSha256": "0fda50e9308534170f7ac4b488be770799da505f684e5f311a23d5ea2d9f2f9f",
+      "nodeSha256": "ece1f0a3ffd337d299aa14420ac9bc934f2bbf4b334aeb57510ce8f06759c845",
       "reviewBasis": [
-        "foundations",
-        "integration-overrides/60-continuation-referee.json",
-        "ordinary_b",
-        "cylindricalFamilyFredholm"
+        "nativeContinuationRegularity"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Floer/ContinuationCore.lean",
-          "declaration": "ContinuationData / ContinuationStrip",
-          "line": 30,
-          "materialHypotheses": "Continuation structures and Hamiltonians depend on the longitudinal source coordinate; these are not autonomous ordinary Strip equations."
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityPaper.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.exists_oneParameter_for_paperContinuations_mem_ball",
+          "line": 150,
+          "sourceSha256": "ea41dbd118f49144389421bf086fd2a7de0f87168e071e2b0fcfaaf15bfa15db",
+          "materialHypotheses": "Given the retained finite graph/boundary/end family hQ and W, ordinary axes F aL and OriginalPacketCylindricalWeight at the original positive delta, a countable collection of already fixed PaperContinuation values, centre and strictly positive radius: one identical auxiliary c in the ball works for every problem, full endpoint pair and native solution. End/member parameters and each K are fixed before c. No assumed global regular member, countable atlas, new weight, energy or index cutoff.",
+          "role": "final same-family selector"
         },
         {
-          "path": "JainFirst/Pairwise/EdgeReplacement.lean",
-          "declaration": "ChainRetract",
-          "line": 18,
-          "materialHypotheses": "Same endpoint differentials d,d′; i,p are actual linear maps and must satisfy the two chain identities plus homotopy."
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityPaper.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.PaperContinuation",
+          "line": 63,
+          "sourceSha256": "ea41dbd118f49144389421bf086fd2a7de0f87168e071e2b0fcfaaf15bfa15db",
+          "materialHypotheses": "Nine stored actual-family cases: ordinary, original compact physical/final, both original incoming comparisons, distinct-parameter Q.data pminus/pplus compact members, both selected incoming comparisons, and both selected moving directions over retainedData hQ W p s b with edge not in s. Families and full boundary geometry are retained.",
+          "role": "complete required paper-case inventory"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityPaper.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_paperContinuation_regular",
+          "line": 105,
+          "sourceSha256": "ea41dbd118f49144389421bf086fd2a7de0f87168e071e2b0fcfaaf15bfa15db",
+          "materialHypotheses": "Uses the same OriginalPacketCylindricalWeight hQ W ordinaryAxes F aL delta and case-specific proved geometric attachments. Spectral rates, end jets, permitted visits, native chart coverage, countability and full chord finiteness are discharged before the final common-parameter argument.",
+          "role": "discharge generic analytic inputs"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.RetainedNativeChart",
+          "line": 47,
+          "sourceSha256": "a890351859b165d005e9bb197bccbdf182eb96ca280d88a68dff553f7907d507",
+          "materialHypotheses": "Parameters are the original admissible family, weight, full input/output maps, lower/upper tracks and literal BraneData. The record retains the physical weighted residual, full ends and sides, tangent readouts, smooth section, Fredholm centre operator, joint onto derivative, open native/state domains and exact parameter/whole-map zero-homeomorphism readback. This is a contract; concrete constructors below produce it.",
+          "role": "same physical operator and chart contract"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.NativeRegularAt",
+          "line": 106,
+          "sourceSha256": "a890351859b165d005e9bb197bccbdf182eb96ca280d88a68dff553f7907d507",
+          "materialHypotheses": "At (c,u.map), retain an actual chart C and state x with state-domain and smooth-core membership, exact whole-map equality and section zero. The literal fixed-c state derivative is onto and Fredholm with index equal to C.stateLinearization.index. The tube core lies in its smooth open region. No derivative transport through a merely continuous zero homeomorphism.",
+          "role": "actual off-centre derivative witness"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityGlobal.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.nativeCarrier_secondCountable",
+          "line": 57,
+          "sourceSha256": "a7d40101a5a098bc6c3964896f7bc8723ba17845d8ddc8d01bf6629b5b8ccf0a",
+          "materialHypotheses": "The native carrier is the actual subtype of HilbertParameters times continuous maps of the compactified square. The ambient topological hypotheses yield second countability by subtype inheritance. No independently assumed countable atlas is introduced at the paper interface.",
+          "role": "derived native countability"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityGlobal.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_nativeRegularParameters",
+          "line": 99,
+          "sourceSha256": "a7d40101a5a098bc6c3964896f7bc8723ba17845d8ddc8d01bf6629b5b8ccf0a",
+          "materialHypotheses": "Local native neighbourhood and residual-good-parameter data cover every point of the actual native carrier. Second countability yields a countable subcover and countable residual intersection. This generic coverage premise is supplied by the concrete retained chart constructors in the final assembly.",
+          "role": "global coverage of every native solution"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularitySelection.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.RetainedNativeChart.exists_localRegularParameters",
+          "line": 51,
+          "sourceSha256": "4a021af3073623785f558d1d41aa6bdc5d4a865d7cc719766ed17983a9948775",
+          "materialHypotheses": "An actual retained chart supplies the literal smooth section and Fredholm centre operator. Derivative continuity and Fredholm small-perturbation stability shrink the state neighbourhood while preserving its original index; the exact native readback and core_of_native identify represented solutions. The chart centre may differ from the selected solution.",
+          "role": "smooth state derivative and index stability"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularitySelection.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_nativeRegularAt_of_retainedCharts",
+          "line": 136,
+          "sourceSha256": "4a021af3073623785f558d1d41aa6bdc5d4a865d7cc719766ed17983a9948775",
+          "materialHypotheses": "Requires actual retained-chart coverage for every native solution; derives residual NativeRegularAt through the local section argument and native second-countable globalization. Coverage is constructed geometrically by the later compact/moving attachments and is not an extra final theorem hypothesis.",
+          "role": "same-chart native globalization"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityLocal.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.exists_nativeLocalRegularParameters",
+          "line": 78,
+          "sourceSha256": "7c738d079915f24be6132788c33a77469ecffc656ca2ebff4bcd1da2b90318be",
+          "materialHypotheses": "The generic smooth Fredholm section and jointly surjective derivative satisfy the existing parametric Sard-Smale hypotheses. The zero homeomorphism must preserve the parameter and whole native map. This supplies local residual regularity; it alone does not close global regular selection.",
+          "role": "reduce to established Sard-Smale"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityCompact.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.exists_actualCompactContinuation_regularChart",
+          "line": 70,
+          "sourceSha256": "3a948759c6b41eace86d22b74ce3fa8799675bae13eba76dc34ae431adc5ae7f",
+          "materialHypotheses": "Generic compact geometric constructor: requires the symplectic form, both Lagrangian smooth embeddings, the stored admissible family, full input/output chords and centre native solution; admissible weights at both ends for the same delta; both EndSpectralRealization witnesses; centre full end jets and full end jets for every parameter/native solution in this fibre. It constructs one original physical section/boundary tuple and actual retained chart through the proved Fredholm/universal readouts. Later retained/selected case attachments discharge these spectral, weight and jet premises. The compact free-region condition is automatic.",
+          "role": "actual compact geometric producer"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityMoving.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.exists_actualMovingContinuation_retainedRegularChart",
+          "line": 95,
+          "sourceSha256": "2f101b817606c406e01e4a3ea1124243ca355022ecc00193748ca6b4e534d02d",
+          "materialHypotheses": "Generic prescribed-moving constructor: requires the exact planar-gauge lower/support and fixed-upper identities, Lagrangian embeddings along both gauge tracks, zero Hamiltonians at both ends, full input/output chords and centre native solution, admissible weights for the same delta and both actual end spectral realizations, centre and all-parameter full end jets. Also requires a nonempty open Vfree contained in sourceCore and the centre solution visiting the permitted target region there. It retains one original section and complete boundary tuple. The later selected-moving/original-packet attachment proves these geometry, spectral, weight, jet and permitted-visit inputs for the literal stored family.",
+          "role": "actual prescribed moving geometry"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityBranes.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_braneCompactContinuation_regular",
+          "line": 148,
+          "sourceSha256": "6b3d2326c35b99b446a2a444ab8b0e95aac94f69d10290386cc0ae27caa972e7",
+          "materialHypotheses": "Generic named-brane wrapper: requires boundaryless smooth carriers and both Lagrangian embeddings, an admissible compact family, literal support equalities, complete chords, admissible weights for the same delta at both ends, both actual EndSpectralRealization witnesses, and full end jets for every parameter/native solution in the fibre. Dependent transports preserve the entire chord/native map. Later ordinary, retained-compact and selected-member attachments discharge these inputs rather than assuming them at the final paper interface.",
+          "role": "named branes to native carriers"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityOrdinary.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedOrdinaryFamily_regular",
+          "line": 103,
+          "sourceSha256": "5209223f576a0940b0b19ec1474cfe2fde3fbc709486822068565e30ffc123f3",
+          "materialHypotheses": "Uses the original ordinary common weight and actual ordinary stage families, including the empty stage. Existing chord finiteness, spectral and end-jet results discharge the compact wrapper inputs for all complete input/output chords of the stored K.",
+          "role": "all ordinary full endpoint fibres"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityCompactCases.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_compactTraceEndPhysical_regular",
+          "line": 58,
+          "sourceSha256": "bbfb23e147bce61574e1097846c0e30b23f59bebf11b013991cfe0b3504197a3",
+          "materialHypotheses": "Generic fixed physical-brane wrapper with arbitrary Pminus/Pplus and their stored CompactContinuationFamily. Its full chords have the vertex and TraceEnd boundary pair; it requires admissible weights for the same delta at both ends, both EndSpectralRealization witnesses, and all-parameter full end jets. It proves residual regularity on this pair. Later CompactEnds/selected case attachments instantiate the actual retained end data and discharge these premises.",
+          "role": "physical compact endpoints"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityCompactCases.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_compactTraceEndFinal_regular",
+          "line": 85,
+          "sourceSha256": "bbfb23e147bce61574e1097846c0e30b23f59bebf11b013991cfe0b3504197a3",
+          "materialHypotheses": "Generic fixed final-frame-brane wrapper with arbitrary Pminus/Pplus and a retained datum A determining chordFinalLowerBrane A Vertex. Requires the complete endpoint chords on that actual final lower/TraceEnd pair, admissible weights for the same delta at both ends, both actual EndSpectralRealization witnesses and all-parameter full end jets. The later retained final-case attachment instantiates A and discharge the inputs; this wrapper itself does not assert that arbitrary end data are already the original packet.",
+          "role": "actual final-frame endpoints"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityCompactEnds.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedCompactPhysicalFamily_regular",
+          "line": 148,
+          "sourceSha256": "b06bacb1a75dbd992e3cd76a44a1e25df889d60cf1b4a44217554b1b561a5eeb",
+          "materialHypotheses": "Original cylindrical packet weight and hQ supply spectrum, all-parameter end jets and finiteness of the complete original chord carriers. Residual regularity holds for every native solution of the stored physical compact family.",
+          "role": "retained physical family coverage"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityCompactEnds.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedCompactFinalFamily_regular",
+          "line": 162,
+          "sourceSha256": "b06bacb1a75dbd992e3cd76a44a1e25df889d60cf1b4a44217554b1b561a5eeb",
+          "materialHypotheses": "The same retained packet, weight and hQ discharge the actual final-frame spectral/jet/finite-chord inputs. All full native endpoint fibres of the stored final compact family are covered.",
+          "role": "retained final family coverage"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityIncoming.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedOrdinaryToIncomingFamily_regular",
+          "line": 157,
+          "sourceSha256": "b9641824523868841f19a169ce0256d8662bfaba937c1c7e6aaeb815b616ae44",
+          "materialHypotheses": "Original ordinary and cylindrical weight data, hQ, full chord paths and the exact incoming upper/stage-brane identification give residual regularity in this stored direction, preserving the shared boundary pair.",
+          "role": "ordinary to original incoming"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityIncoming.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedIncomingToOrdinaryFamily_regular",
+          "line": 172,
+          "sourceSha256": "b9641824523868841f19a169ce0256d8662bfaba937c1c7e6aaeb815b616ae44",
+          "materialHypotheses": "The reverse stored compact family retains the same original ordinary/cylindrical weights and complete endpoint paths. Boundary casts preserve the full native map and are not an independent endpoint choice.",
+          "role": "original incoming to ordinary"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityCompactSelected.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_SelectedCompactFamilyRegular",
+          "line": 155,
+          "sourceSha256": "55900a495ee3192e256fa9bce271d2d5b95503b4885012c0869c90bfec39216a",
+          "materialHypotheses": "OriginalPacketCylindricalWeight and hQ W supply spectral rates, end jets and full chord finiteness for the actual Q.data pminus i and Q.data pplus i. The two fixed parameters may differ. Seed Q(0) is not substituted for these selected members.",
+          "role": "actual selected compact members"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityCompactSelected.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_OrdinaryToSelectedIncomingFamilyRegular",
+          "line": 292,
+          "sourceSha256": "55900a495ee3192e256fa9bce271d2d5b95503b4885012c0869c90bfec39216a",
+          "materialHypotheses": "The original packet weight covers both ordinary data and the actual selected Q.data p (s,false). It retains literal shared boundary identifications, full original chords and the stored family K.",
+          "role": "ordinary to actual selected incoming"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityCompactSelected.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_SelectedIncomingToOrdinaryFamilyRegular",
+          "line": 314,
+          "sourceSha256": "55900a495ee3192e256fa9bce271d2d5b95503b4885012c0869c90bfec39216a",
+          "materialHypotheses": "The reversed actual selected incoming comparison uses the same fixed p, ordinary family, full endpoints and positive original weight. It does not reselect the cylindrical datum or the continuation family.",
+          "role": "actual selected incoming to ordinary"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityMovingSelected.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_SelectedMovingFamilyRegular",
+          "line": 423,
+          "sourceSha256": "ba661dcb6f63a298ad33a1ee433303ad59ec448e7591df366adf4ecc6928dc5f",
+          "materialHypotheses": "For edge not in s and the literal stored selected comparison family over retainedData hQ W p s b, the original packet weight supplies actual end spectra/rates, all-parameter jets and full finite chords; proved geometry supplies permitted free-region visits. The same p,b, direction, weight and selected complex structure remain fixed.",
+          "role": "both prescribed selected moving directions"
         }
       ]
     },
@@ -47133,7 +47310,22 @@
     "blueprint/evidence/draft-pr29-recovered/pr27-artifact-qualification.json": "12a2f5c3d5c4b585464a0dd63dd175db546b544179bd32d2b0869387c617b9ce",
     "blueprint/evidence/draft-pr29-recovered/pr29-artifact-qualification.json": "5197c0127adee9b60d9e4bfeb0b155e94e6cc35f585ab10e6597560b70bbdd81",
     "blueprint/evidence/draft-pr29-recovered/draft-evidence-check.py": "6c5f621a6127f24ef4c3d9078e7ef5fab7d396b8eaa7638d03722f813ffc5fb5",
-    "blueprint/evidence/draft-pr29-recovered.json": "2a087ea449ac49b9b8dbf6892200782e7b16c8c5a6452d59491c8cfcb925cb5d"
+    "blueprint/evidence/draft-pr29-recovered.json": "2a087ea449ac49b9b8dbf6892200782e7b16c8c5a6452d59491c8cfcb925cb5d",
+    "JainFirst/Pairwise/NativeSelectedContinuationRegularityLocal.lean": "7c738d079915f24be6132788c33a77469ecffc656ca2ebff4bcd1da2b90318be",
+    "JainFirst/Pairwise/NativeSelectedContinuationRegularityGlobal.lean": "a7d40101a5a098bc6c3964896f7bc8723ba17845d8ddc8d01bf6629b5b8ccf0a",
+    "JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean": "a890351859b165d005e9bb197bccbdf182eb96ca280d88a68dff553f7907d507",
+    "JainFirst/Pairwise/NativeSelectedContinuationRegularitySelection.lean": "4a021af3073623785f558d1d41aa6bdc5d4a865d7cc719766ed17983a9948775",
+    "JainFirst/Pairwise/NativeSelectedContinuationRegularityCompact.lean": "3a948759c6b41eace86d22b74ce3fa8799675bae13eba76dc34ae431adc5ae7f",
+    "JainFirst/Pairwise/NativeSelectedContinuationRegularityMoving.lean": "2f101b817606c406e01e4a3ea1124243ca355022ecc00193748ca6b4e534d02d",
+    "JainFirst/Pairwise/NativeSelectedContinuationRegularityBranes.lean": "6b3d2326c35b99b446a2a444ab8b0e95aac94f69d10290386cc0ae27caa972e7",
+    "JainFirst/Pairwise/NativeSelectedContinuationRegularityOrdinary.lean": "5209223f576a0940b0b19ec1474cfe2fde3fbc709486822068565e30ffc123f3",
+    "JainFirst/Pairwise/NativeSelectedContinuationRegularityCompactCases.lean": "bbfb23e147bce61574e1097846c0e30b23f59bebf11b013991cfe0b3504197a3",
+    "JainFirst/Pairwise/NativeSelectedContinuationRegularityMovingSelected.lean": "ba661dcb6f63a298ad33a1ee433303ad59ec448e7591df366adf4ecc6928dc5f",
+    "JainFirst/Pairwise/NativeSelectedContinuationRegularityCompactEnds.lean": "b06bacb1a75dbd992e3cd76a44a1e25df889d60cf1b4a44217554b1b561a5eeb",
+    "JainFirst/Pairwise/NativeSelectedContinuationRegularityIncoming.lean": "b9641824523868841f19a169ce0256d8662bfaba937c1c7e6aaeb815b616ae44",
+    "JainFirst/Pairwise/NativeSelectedContinuationRegularityCompactSelected.lean": "55900a495ee3192e256fa9bce271d2d5b95503b4885012c0869c90bfec39216a",
+    "JainFirst/Pairwise/NativeSelectedContinuationRegularityPaper.lean": "ea41dbd118f49144389421bf086fd2a7de0f87168e071e2b0fcfaaf15bfa15db",
+    "JainFirst/Pairwise/NativeSelectedContinuationRegularityAudit.lean": "ef8a7b455a75aa532e9eac2aa75cb733626e895047b6ab370ce5d8e4c99a3e08"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -50696,5 +50888,136 @@
     "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the thirteen new modules; the two audit modules enforce the three standard axioms for all 183 public declarations (159 + 24); the referee's own check (17 enforced axiom guards and an exhaustive scan of all 375 constants of the ten first modules, definitional pins of the operators and evaluations, flat restatements, the interface example for the published splice theorem) compiled on the same machine on the same day. The 51 prerequisite modules published without a local artifact were built locally with the same strict builder before the lane's modules.",
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/disc-nodal-inverse-before.json"
+  },
+  "nativeContinuationRegularity": {
+    "date": "2026-12-07",
+    "actions": [
+      "continuation-regularity"
+    ],
+    "statusChanges": {
+      "continuation-regularity": "open -> proved"
+    },
+    "proofSourceCommit": "96be1686e4efc73778bd77c122d1d2a6cccbaabd",
+    "verification": "blueprint/evidence/native-continuation-regularity.json",
+    "consumer": "blueprint/evidence/native-continuation-regularity-consumer.md",
+    "statementsInputsWitnessesUnchanged": true,
+    "addedActions": [],
+    "retiredActions": [],
+    "arrowsAdded": 0,
+    "arrowsRemoved": 0,
+    "statusCountsBefore": {
+      "proved": 541,
+      "open": 64,
+      "conditional": 4
+    },
+    "statusCountsAfter": {
+      "proved": 542,
+      "open": 63,
+      "conditional": 4
+    },
+    "allCompiledProjectSourcesMatchIntegration": 3020,
+    "nativeActionAcceptanceSha256": "497070530f1eeea283e952b351dce8795a70596e4d9cd9356cc810cd0eb26a48",
+    "integrationSourceConfigManifestSha256": "1a2bb8eb5931e6ee42406de009065be367fa98b4f3275c6d44c93b131da988c1",
+    "originAudit": {
+      "allowed_recursive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_module": "JainFirst.Pairwise.NativeSelectedContinuationRegularityAudit",
+      "declarations": 662,
+      "origins": [
+        {
+          "declarations": 44,
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationRegularityBranes",
+          "private": 24,
+          "required_public": 2
+        },
+        {
+          "declarations": 28,
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationRegularityCompact",
+          "private": 25,
+          "required_public": 1
+        },
+        {
+          "declarations": 38,
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationRegularityCompactCases",
+          "private": 35,
+          "required_public": 2
+        },
+        {
+          "declarations": 54,
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationRegularityCompactEnds",
+          "private": 31,
+          "required_public": 7
+        },
+        {
+          "declarations": 83,
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationRegularityCompactSelected",
+          "private": 59,
+          "required_public": 8
+        },
+        {
+          "declarations": 65,
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationRegularityData",
+          "private": 9,
+          "required_public": 2
+        },
+        {
+          "declarations": 11,
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationRegularityGlobal",
+          "private": 5,
+          "required_public": 6
+        },
+        {
+          "declarations": 50,
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationRegularityIncoming",
+          "private": 28,
+          "required_public": 6
+        },
+        {
+          "declarations": 2,
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationRegularityLocal",
+          "private": 0,
+          "required_public": 2
+        },
+        {
+          "declarations": 51,
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationRegularityMoving",
+          "private": 36,
+          "required_public": 1
+        },
+        {
+          "declarations": 84,
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationRegularityMovingSelected",
+          "private": 43,
+          "required_public": 10
+        },
+        {
+          "declarations": 47,
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationRegularityOrdinary",
+          "private": 29,
+          "required_public": 5
+        },
+        {
+          "declarations": 96,
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationRegularityPaper",
+          "private": 21,
+          "required_public": 5
+        },
+        {
+          "declarations": 9,
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationRegularitySelection",
+          "private": 5,
+          "required_public": 3
+        }
+      ],
+      "private": 350,
+      "required_definitions": 14,
+      "required_inductives": 2,
+      "required_public": 60,
+      "required_theorems": 44,
+      "schema": "continuation-regularity-actual-origin-audit/v2"
+    }
   }
 }
