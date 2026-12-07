@@ -64,7 +64,6 @@ theorem postcomposeContinuationGauge_frame_eq_of_identity
   simpa only [ContinuousLinearEquiv.symm_symm] using
     congrArg (fun e : E ≃L[ℝ] E ↦ e.symm) hsymm
 
-omit [IsManifold I ∞ M] in
 /-- A source-neighbourhood identity fixes the complete physical zeroth
 coefficient, including both source derivatives of the tubular map. -/
 theorem postcomposeContinuationGauge_zeroth_eq_of_eventually_identity

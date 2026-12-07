@@ -110,6 +110,17 @@ local notation "ModelOf(" e ")" => sphereProductModel (Dart e)
 local notation "FibreOf(" e ")" => (Dart e → EuclideanSpace ℝ (Fin 2))
 local notation "TargetLpOf(" e ")" => StripLp (E := FibreOf(e)) 4
 
+private instance compactSectionManifold (Edge : Type) [Fintype Edge] :
+    IsManifold (sphereProductModel (Dart Edge)) ∞ (Dart Edge → UnitSphere) := by
+  let : Fact (Module.finrank ℝ Vec3 = 2 + 1) := ⟨by simp [Vec3]⟩
+  let : IsManifold (𝓡 2) ω UnitSphere :=
+    EuclideanSpace.instIsManifoldSphere (n := 2) (E := Vec3)
+  let hSphere : IsManifold (𝓡 2) ∞ UnitSphere :=
+    IsManifold.of_le (I := 𝓡 2) (M := UnitSphere) (m := ∞) (n := ω) le_top
+  let : ∀ _ : Dart Edge, IsManifold (𝓡 2) ∞ UnitSphere := fun _ ↦ hSphere
+  exact TauCeti.instIsManifoldPi
+    (I := fun _ : Dart Edge ↦ 𝓡 2) (M := fun _ : Dart Edge ↦ UnitSphere)
+
 variable {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [ProperSpace Z]
   {A B : StripData (sphereProductForm (Dart Edge))}
   (Qf : CompactContinuationFamily (E := Edge) A B)
