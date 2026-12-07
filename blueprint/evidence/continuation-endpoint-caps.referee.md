@@ -1,5 +1,7 @@
 # Continuation endpoint caps: independent source, contract and manuscript review
 
+**Final acceptance, 2026-12-07:** the final section of this report supersedes every earlier pending-kernel statement, provisional inventory and pending source-hash note. All eighteen exact roots now have independently accepted fresh strict compilation and an exhaustive seventeen-origin, ninety-seven-public-head audit. The original two broad blueprint actions remain **Open** with supporting results; their actual producer/collar/common-window/relative-class attachments remain unfinished. Earlier review sections are retained as history.
+
 **Review history:** the original fourteen-module review below is retained verbatim as the earlier review. The final addendum records the subsequent three-module sewn-cap implementation, expanded audit inventory and first hosted run. Its updated source-level scope supersedes the earlier description of the direct repair as unimplemented; strict acceptance of the expanded packet remains pending.
 
 **Source-review verdict: accepted for the stated gauge-straightened cap constructions and their area results.** The selected comparison application and universal same-endpoint exact-tail family application retain the original data and prove the displayed geometric and area conclusions. They do not yet attach those caps to the literal sewn collar of PR71.
@@ -326,3 +328,50 @@ The exhaustive audit now covers **seventeen implementation origins and ninety-se
 The first hosted run, [47796981470](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47796981470), checked the earlier fifteen-source pin `86537a1a0f26486206e6f927d30fdcc4fe6d694d` using helper `23136dcc9fc8bd475e1d49899639f6d0375ead41`. GitHub reported completed failure. The reviewer independently queried the provider, authenticated evidence artifact `16050566027` (24,261,997 bytes; SHA256 `f40d1629c1ef12a6f581987cc64c05eb06039156d5a3676d3efb529aa9e9b312`), and recomputed every one of its 7,563 manifest-file hashes with no mismatch. The exact twenty-seven source/configuration/dependency hashes and all six actual target artifacts, logs, stable input snapshots and fresh strict receipts were verified for **AreaPlanar, AreaCorrection and CapsShear**. This is limited per-module execution evidence; the exhaustive audit and aggregate packet were not accepted. The archive correctly has `candidate_complete=false` and no acceptance-candidate file.
 
 Two concrete blockers were reported: unused `Boundaryless` section-instance inclusion in Caps and unresolved implicit smoothness/clock parameters in AreaBound. The fixes add the exact instance omissions and explicit parameters; the identical smoothness inference pattern in AreaProduct was also made explicit. They preserve the intended mathematics. The expanded source packet, including the three sewn modules and updated Audit, awaits the next immutable hosted run. No local compiler was run by this reviewer.
+
+## Final strict acceptance: 2026-12-07
+
+The complete expanded contribution is now **accepted for its stated endpoint-cap and native-area scope** at immutable proof commit `3f8e92f3e27edf3357334fc02b6495330cfaf463`, tree `2ccfe5879ba28a0c4a7f5e284d1a1aa693184233`. This supersedes the earlier pending execution notes, the earlier fifteen-root scope, and the historical description of the direct sewn repair as unimplemented. It does not close either original broad blueprint action.
+
+The independently fetched provider reports completed success for [run 47827148250](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47827148250), job `146656298764`, attempt `1`, using reviewed helper `bf30ba2383dc7f624148f861c7e22d18ffd1a4ff`. Evidence artifact `16063079146` is exactly **28,759,326 bytes**, SHA256 `f8a80062f13b929021a910f91897cf85af5b16954428e514ee984695500e6492`. The actual archive, not only the workflow status, was reviewed independently.
+
+All **7,710 manifest entries**, **33 source/configuration/dependency pins**, **18 exact helper files**, and **11,160 actual import-module records** reconcile. All **18 owned roots** have fresh strict successful receipts from this run, with unchanged compiler inputs and the verified Lean binary SHA256 `db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00`. All **108 original owned output byte strings** match their receipts. The reviewer independently reconstructed every owned recursive source/configuration/compiler DAG and, separately, all **31 affected project-module replay certificates**. The official external caches and thirteen exact-source inherited project receipts within that affected boundary remain an explicitly identified foundation; no fresh rebuild of all dependencies is claimed.
+
+The actual origin audit covers **522 unique declarations**: 323 definitions, 184 theorems, five inductives, five constructors and five recursors. It records **290 private-name flags** and **238 exported flags**, with six names counted in both flags; these are not a partition. The **97 required public heads** consist of **71 theorems, 21 definitions and five inductives**. All required owners, kinds, public exports, level parameters, pretty-printed elaborated types and matching type fingerprints reconcile with the actual originating records. The pretty-printer can elide proof or implicit subexpressions (`⋯`), so the rendering is not a complete serialization of the underlying type expression. Fingerprints serve as consistency checks; exact source bytes and compiled artifacts are retained. No originating axiom declaration occurs. The recursive axiom union over every originating declaration, including private and generated declarations, is exactly `propext`, `Classical.choice` and `Quot.sound`.
+
+The strict audit log SHA256 is `e53a15f775e95503357a0470fd83eb2b4e8f9ad91a02def01617b6befdffe5f0`; the original audit-summary SHA256 is `f1778ff6c56d67d2afaedf24ba7adaa9c252e3804443a2bb3f62a8c27be60682`. `/root` independently reviewed the Audit source and actual records in addition to this reviewer's implementation and evidence checks. Its complementary review digest is `a8134b467cbd2f703346394ad4b6e691ec84bd4434563360ba75cfa47631c60b`.
+
+The frozen independent acceptance JSON has SHA256 `7df4466180eadca34c38f40137f9258fc8e2add6df23ea9a365d57f02d9c3cde`; its full report has SHA256 `cf0e4171581fe967bc2eb9506d53bfbb42750f6653646ba867a6478fba6da1b9`. Acceptance was issued only after completed provider success, complete actual-byte/receipt/import/audit reconciliation, and the independent replay-boundary check. Earlier failed aggregates were not accepted.
+
+Evidence preservation uses the separately reviewed streaming packager SHA256 `0734a43d9dddc0e63bf78b925709e7d95333c0af59dc43688af1e6da0bd1eb97`, replacing the preserved `6e8df6d56ddc88859740c9dfd8193cbe8d588f7a0d89bb28fb209df376344cd4` implementation after local execution/resource failures. Acceptance, source, provider, receipt and audit validation blocks remain byte-identical. The reviewer independently checked the storage-only diff and reran twelve canonical boundary tests, twelve rejection cases, an actual failed-archive rejection, and byte-for-byte reconstruction of all 108 owned outputs plus the largest metadata entry. This storage revision changes no proof, hosted gate, mathematical verdict or Open-action residual.
+
+### Accepted mathematical scope and preserved residuals
+
+The accepted contribution includes the exact full-product gauge endpoint paths and caps; the full native two-form area identity; vanishing sheared cap areas; selected comparison applications; generic same-endpoint exact-tail family applications; the smooth sewn-cap formula with its single explicit transverse reparametrization; its native half-sewing area identity; and the selected sewn-comparison adapter with actual finite-cut clocks. The original datum, packet weight, endpoints, cap charts and raw cap sequences are retained. The generic chart/allowance quantifiers precede varying family or solution parameters as stated in the elaborated types. A sufficiently late cut index may still depend on the solution and neck. The original-packet weight and other displayed assumptions remain hypotheses.
+
+Both `cylindrical-continuation-energy--endpoint-caps` and `cylindrical-continuation-energy--endpoint-area-bound` retain **Open** status with supporting accepted results. Remaining steps are the exact application to the separate relative-homotopy producer; the sewn same-endpoint family adapter; literal identification with the separate collared-square construction; a finite sewn window using the same transverse parameter; and the required smooth or piecewise-smooth chain and relative-class comparison. Later class, Maslov, continuation-energy and full-conjecture conclusions remain separate. Earlier references to unpublished peer modules describe the historical review state; their later availability or merge does not itself supply these attachments. No manuscript correction is justified by the reviewed distinction between gauge straightening and literal collar sewing.
+
+### Final accepted source hashes
+
+Each suffix denotes `JainFirst/Pairwise/NativeContinuationEndpoint<suffix>.lean` at the accepted proof commit. All eighteen sources are compiled roots. Audit helper declarations are outside the seventeen mathematical implementation origins.
+
+| Suffix | SHA256 |
+|---|---|
+| `AreaPlanar` | `2607040e8b52d9fe40bd879b5564b689c2e947431bd00bd18799f767717acf0e` |
+| `AreaCorrection` | `1eb00489933de3a86bf382e8e2d1cd8b22ecf59bdbf0dec061581e0b50ad823f` |
+| `AreaBound` | `c1dd14dc4de14bb2fe38101a7c8aa1d756ee0ea1c6aa2409f06d54757fe259ff` |
+| `Caps` | `f663a9b04fbb4b7b6d640606f1c372dec5051c9148ef1276862c7b9ee06f546a` |
+| `CapsShear` | `ddd1293019fc32bebf4adba93890b1d2b912151aab981dfd6f673ac5e307a060` |
+| `CapsSelected` | `4caffd1d0f792107e3e4932b6db3316106358c3199892c2e85ee6f08cc4a0750` |
+| `AreaProduct` | `2897e382dbda7a2dc6614a7b6a1e757009fabb79441fdd2f01695158b4205d5f` |
+| `AreaVanishing` | `42fba237f0709d87fe3814fcbcd936449b1c2c9ff5d487327a3955e45c626560` |
+| `CapsApplication` | `55a8fac3f37413ae69215182b20ca7fa9e7943cecaf351417bb884cba4214e9e` |
+| `CapsFamily` | `8f951f15bf6d3c21ff9e54ac47ee8c373bef6aef6acff1f99b01e9854db28cfa` |
+| `CapsFamilyApplication` | `aaad1dee82ade257bb4ce51cf448d735fe34de6d823f9fcfd801550ed7324a1e` |
+| `AreaApplication` | `6bcd3f502374603916ae105f18d0738905eda4d87145313cee84b280851d8b3c` |
+| `AreaFamily` | `c0c5169c787f413215463369c0675224c185fcc2eb0fca47d1d5ab231c37a7dc` |
+| `AreaSelected` | `9e6f48a83199d3a8bd24112be2429a5ccc7980aba8dbe07307ce45bccfb62b20` |
+| `SewnCaps` | `1a7f93c67ea8eb99f27a531d4749b0a736f7f01dd4ec9ce70be1ce196ba4331b` |
+| `SewnArea` | `6ce11d3599915ce569d656005290c12512f9a26b4adcb1dc6c3b358f860faeea` |
+| `SewnSelected` | `825d51d8d60e7cb82f1d0bc70c83a531ea825f8627e419ddfb910e25f2cdbe48` |
+| `CapsAudit` | `5ffa7c45e4d3410720051bba30e93a34042bad8d3d71ff2fb92d24a7d99256d5` |
