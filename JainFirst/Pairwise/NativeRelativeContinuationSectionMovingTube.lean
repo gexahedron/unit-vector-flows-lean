@@ -40,11 +40,11 @@ local notation "Square" => ChordInterval × ChordInterval
 local notation "R²" => EuclideanSpace ℝ (Fin 2)
 
 variable {D : Type} [Fintype D]
-local notation "Target" => CobordismFixedBoundaryAmbient (D → UnitSphere)
-local notation "I" => (ModelWithCorners.prod
+local notation "Target(" D ")" => CobordismFixedBoundaryAmbient (D → UnitSphere)
+local notation "Model(" D ")" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
     (sphereProductModel D))
-local notation "Fibre" => ((ℂ × (R² × R²)) × (D → R²))
+local notation "Fibre(" D ")" => ((ℂ × (R² × R²)) × (D → R²))
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
@@ -53,7 +53,7 @@ variable {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR) (forward : 
 /-- The actual parameter-relative boundary shear as a compactified tube gauge.
 It acts on the original physical target and leaves the source coordinates fixed. -/
 def relativeContinuationTubeGauge (T₀ T : ℝ) :
-    ContinuationTubeGauge I (M := Target) where
+    ContinuationTubeGauge Model(D) (M := Target(D)) where
   action := fun q ↦ planarGaugeDiffeomorph W (sectionGaugeClock forward T₀ T q)
   jointContinuous := (contMDiff_planarGaugeMotion W).continuous.comp
     (((continuous_sectionGaugeClock forward T₀ T).comp continuous_fst).prodMk continuous_snd)
@@ -64,24 +64,24 @@ def relativeContinuationTubeGauge (T₀ T : ℝ) :
       (contDiffOn_sectionGaugeClock_spatial forward T₀).comp
         (contDiff_const.prodMk contDiff_id).contDiffOn
         (fun _ hz ↦ ⟨mem_univ _, hz⟩)
-    have hτ : ContMDiffOn ((𝓘(ℝ, Point)).prod I) 𝓘(ℝ) ∞
-        (fun p : Point × Target ↦ sectionGaugeClock forward T₀ T
+    have hτ : ContMDiffOn ((𝓘(ℝ, Point)).prod Model(D)) 𝓘(ℝ) ∞
+        (fun p : Point × Target(D) ↦ sectionGaugeClock forward T₀ T
           (stripParameter p.1.1, chordParameter p.1.2))
         (closedStrip ×ˢ univ) :=
       hclock.contMDiffOn.comp contMDiff_fst.contMDiffOn (fun _ hz ↦ hz.1)
     exact (contMDiff_planarGaugeMotion W).comp_contMDiffOn
       (hτ.prodMk contMDiff_snd.contMDiffOn)
 
-@[simp] theorem relativeContinuationTubeGauge_action (T₀ T : ℝ) (q : Square) (x : Target) :
+@[simp] theorem relativeContinuationTubeGauge_action (T₀ T : ℝ) (q : Square) (x : Target(D)) :
     (relativeContinuationTubeGauge W forward T₀ T).action q x =
       sectionGaugeMotion W forward T₀ T q x := rfl
 
-variable {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre}
-  (S : SpatialStripTube I (M := Target) δ planes)
+variable {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre(D)}
+  (S : SpatialStripTube Model(D) (M := Target(D)) δ planes)
 
 /-- Transport a fixed completed weighted tube by the actual relative clock.
 The inverse frame is the chain rule furnished by `postcomposeContinuationGauge`. -/
-def relativeMovingTube (T₀ T : ℝ) : SpatialStripTube I (M := Target) δ planes :=
+def relativeMovingTube (T₀ T : ℝ) : SpatialStripTube Model(D) (M := Target(D)) δ planes :=
   S.postcomposeContinuationGauge (relativeContinuationTubeGauge W forward T₀ T)
 
 @[simp] theorem relativeMovingTube_value (T₀ T : ℝ) :
@@ -99,7 +99,7 @@ def relativeMovingTube (T₀ T : ℝ) : SpatialStripTube I (M := Target) δ plan
 @[simp] theorem relativeMovingTube_region (T₀ T : ℝ) :
     (relativeMovingTube W forward S T₀ T).region = S.region := rfl
 
-@[simp] theorem relativeMovingTube_compactTube (T₀ T : ℝ) (q : Square) (x : Fibre) :
+@[simp] theorem relativeMovingTube_compactTube (T₀ T : ℝ) (q : Square) (x : Fibre(D)) :
     (relativeMovingTube W forward S T₀ T).compactTube (q, x) =
       sectionGaugeMotion W forward T₀ T q (S.compactTube (q, x)) := rfl
 
@@ -163,7 +163,7 @@ theorem relativeMovingTube_local_tails (T₀ : ℝ) {T s : ℝ}
 jointly smooth in the neck and both original strip coordinates. -/
 theorem relativeMovingTube_jointSmooth_core (T₀ : ℝ)
     {b : StripW1p δ planes 4} (hb : b ∈ S.core) :
-    ContMDiffOn 𝓘(ℝ, ℝ × Point) I ∞
+    ContMDiffOn 𝓘(ℝ, ℝ × Point) Model(D) ∞
       (fun p : ℝ × Point ↦ stripMap ((relativeMovingTube W forward S T₀ p.1).map b) p.2)
       (univ ×ˢ closedStrip) := by
   simpa only [relativeMovingTube_map] using

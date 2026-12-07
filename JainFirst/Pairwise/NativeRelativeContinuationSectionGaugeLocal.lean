@@ -3,6 +3,7 @@ module
 public import JainFirst.Pairwise.NativeSelectedContinuationSectionTube
 public import JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain
 import all JainFirst.Floer.V4.PairExistence.SpatialStripTube
+import all Mathlib.Geometry.Manifold.IsManifold.Basic
 
 /-!
 # Local identity of an actual source-dependent tube gauge
@@ -48,11 +49,17 @@ theorem postcomposeContinuationGauge_frame_eq_of_identity
       (fun y : E ↦ S.tube (z, y)) := by
     funext y
     exact hidentity (S.tube (z, y))
+  have hfibreDeriv :
+      (mfderiv 𝓘(ℝ, E) I (fun y : E ↦ (S.postcomposeContinuationGauge g).tube (z, y)) x :
+        E →L[ℝ] E) =
+      mfderiv 𝓘(ℝ, E) I (fun y : E ↦ S.tube (z, y)) x :=
+    mfderiv_congr hfibre
   have hsymm : ((S.postcomposeContinuationGauge g).tube_frame z x hx).symm =
       (S.tube_frame z x hx).symm := by
     apply ContinuousLinearEquiv.ext
     funext v
-    rw [(S.postcomposeContinuationGauge g).tube_frame_symm, S.tube_frame_symm, hfibre]
+    exact ((S.postcomposeContinuationGauge g).tube_frame_symm z x hx v).trans
+      ((DFunLike.congr_fun hfibreDeriv v).trans (S.tube_frame_symm z x hx v).symm)
   simpa only [ContinuousLinearEquiv.symm_symm] using
     congrArg (fun e : E ≃L[ℝ] E ↦ e.symm) hsymm
 
@@ -74,9 +81,28 @@ theorem postcomposeContinuationGauge_zeroth_eq_of_eventually_identity
         (fun w : Point ↦ S.tube (w, x)) := by
       filter_upwards [hidentity] with w hw
       exact hw (S.tube (w, x))
-    have hpoint := hheld.self_of_nhds
+    have hpoint : (S.postcomposeContinuationGauge g).tube (z, x) = S.tube (z, x) :=
+      hheld.self_of_nhds
+    have hderiv :
+        (mfderiv 𝓘(ℝ, Point) I
+          (fun w : Point ↦ (S.postcomposeContinuationGauge g).tube (w, x)) z :
+          Point →L[ℝ] E) =
+        mfderiv 𝓘(ℝ, Point) I (fun w : Point ↦ S.tube (w, x)) z := by
+      apply ContinuousLinearMap.ext
+      intro v
+      exact DFunLike.congr_fun
+        (hheld.mfderiv_eq (I := 𝓘(ℝ, Point)) (I' := I)) v
+    let Q (d : Point →L[ℝ] E) (y : M) : E :=
+      d (1, 0) + D.complexStructure.tangentEndomorphism (z, y)
+        (d (0, 1) - form.hamiltonianVectorField (fun p ↦ D.hamiltonian (z, p)) y)
+    have hQ :
+        Q (mfderiv 𝓘(ℝ, Point) I
+          (fun w : Point ↦ (S.postcomposeContinuationGauge g).tube (w, x)) z)
+          ((S.postcomposeContinuationGauge g).tube (z, x)) =
+        Q (mfderiv 𝓘(ℝ, Point) I (fun w : Point ↦ S.tube (w, x)) z) (S.tube (z, x)) :=
+      congrArg₂ Q hderiv hpoint
     simp only [continuationZerothResidualInFrame, hradius, dite_eq_left hx]
-    rw [hframe, hheld.mfderiv_eq, hpoint]
+    exact congrArg₂ (fun (frame : E ≃L[ℝ] E) (v : E) ↦ frame v) hframe hQ
   · simp only [continuationZerothResidualInFrame, hradius, dite_eq_right hx]
 
 end JainFirst.NativeInterface.V2.SpatialStripTube

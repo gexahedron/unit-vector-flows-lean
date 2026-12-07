@@ -208,4 +208,3 @@ theorem nativeRelativeContinuation_gaugeSection_jointAtCenter :
   · rwa [← ContinuousLinearMap.coprod_comp_inl_inr (fderiv ℝ Ψ center), hAeq, hBeq] at hd
 
 end JainFirst.NativeInterface.V2.SpatialStripTube
-

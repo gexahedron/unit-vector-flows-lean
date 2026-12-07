@@ -53,39 +53,39 @@ theorem movingNeckNeighborhood_mem_nhds (p₀ : Parameter) :
 
 variable {Index : Type} [Fintype Index]
 local notation "R²" => EuclideanSpace ℝ (Fin 2)
-local notation "Target" => CobordismFixedBoundaryAmbient (Index → UnitSphere)
-local notation "I" => (ModelWithCorners.prod
+local notation "TargetOf(" e ")" => CobordismFixedBoundaryAmbient (e → UnitSphere)
+local notation "ModelOf(" e ")" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
-    (sphereProductModel Index))
-local notation "Fibre" => ((ℂ × (R² × R²)) × (Index → R²))
-local notation "Y" => StripLp (E := Fibre) 4
+    (sphereProductModel e))
+local notation "FibreOf(" e ")" => ((ℂ × (R² × R²)) × (e → R²))
+local notation "TargetLpOf(" e ")" => StripLp (E := FibreOf(e)) 4
 
 variable {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR) (forward : Bool)
   {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [ProperSpace Z]
-  {form : SmoothTwoForm I Target} {A : StripData form} {O K : Set Target}
+  {form : SmoothTwoForm ModelOf(Index) TargetOf(Index)} {A : StripData form} {O K : Set TargetOf(Index)}
   (Kplus Kminus : AdmissibleContinuationFamily
     (ContinuationData.ofStripData A) A A O K)
   (bplus bminus : Λ)
-  {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre}
-  (S : SpatialStripTube I (M := Target) δ planes) (p₀ : Parameter)
-  {lower upper : ChordInterval → Set Target}
-  {input output : C(ChordInterval, Target)}
+  {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ FibreOf(Index)}
+  (S : SpatialStripTube ModelOf(Index) (M := TargetOf(Index)) δ planes) (p₀ : Parameter)
+  {lower upper : ChordInterval → Set TargetOf(Index)}
+  {input output : C(ChordInterval, TargetOf(Index))}
   (u : ContinuationStrip
     (translatedData Kplus Kminus bplus bminus p₀.1 p₀.2) lower upper input output)
   (hMap : S.map 0 = u.map)
   (background : Point →ᵇ Z) (U : Set Z) (hU : IsOpen U)
-  (G : Parameter × (Z × Fibre) → Fibre →L[ℝ] Fibre)
-  (F : Parameter × (Z × Fibre) → Fibre)
-  (hG : ContDiffOn ℝ ∞ G (univ ×ˢ (U ×ˢ ball (0 : Fibre) S.radius)))
-  (hF : ContDiffOn ℝ ∞ F (univ ×ˢ (U ×ˢ ball (0 : Fibre) S.radius)))
+  (G : Parameter × (Z × FibreOf(Index)) → FibreOf(Index) →L[ℝ] FibreOf(Index))
+  (F : Parameter × (Z × FibreOf(Index)) → FibreOf(Index))
+  (hG : ContDiffOn ℝ ∞ G (univ ×ˢ (U ×ˢ ball (0 : FibreOf(Index)) S.radius)))
+  (hF : ContDiffOn ℝ ∞ F (univ ×ˢ (U ×ˢ ball (0 : FibreOf(Index)) S.radius)))
   (hBg : background ∈ boundedCompositionDomain U)
   (hGnative : ∀ p ∈ movingNeckNeighborhood p₀.1,
-    ∀ z ∈ openStrip, ∀ x ∈ ball (0 : Fibre) S.radius,
+    ∀ z ∈ openStrip, ∀ x ∈ ball (0 : FibreOf(Index)) S.radius,
       G (p, background z, x) =
         (relativeMovingTube W forward S p₀.1 p.1).continuationPrincipalInFrame
           (translatedData Kplus Kminus bplus bminus p.1 p.2) z x)
   (hFnative : ∀ p ∈ movingNeckNeighborhood p₀.1,
-    ∀ z ∈ openStrip, ∀ x ∈ ball (0 : Fibre) S.radius,
+    ∀ z ∈ openStrip, ∀ x ∈ ball (0 : FibreOf(Index)) S.radius,
       F (p, background z, x) =
         (relativeMovingTube W forward S p₀.1 p.1).continuationZerothResidualInFrame
           (translatedData Kplus Kminus bplus bminus p.1 p.2) z x)
@@ -97,7 +97,7 @@ include hFnative in
 and local native readback, simultaneously at all displaced states. -/
 theorem moving_coefficient_freeze :
     ∀ p ∈ movingNeckNeighborhood p₀.1, ∀ z ∈ openStrip,
-      |p₀.1| + 3 ≤ |z.1| → ∀ x ∈ ball (0 : Fibre) S.radius,
+      |p₀.1| + 3 ≤ |z.1| → ∀ x ∈ ball (0 : FibreOf(Index)) S.radius,
       F (p, background z, x) = F (p₀, background z, x) := by
   intro p hp z hz hfar x hx
   have hp₀ : p₀ ∈ movingNeckNeighborhood p₀.1 :=
@@ -117,18 +117,18 @@ theorem moving_section_realizes :
     ContDiffOn ℝ ∞ Ψ (S.region ×ˢ (univ : Set Parameter)) ∧
     HasFDerivAt (fun b ↦ Ψ (b, p₀)) L 0 ∧
     (∀ b ∈ S.core, ∀ p ∈ movingNeckNeighborhood p₀.1,
-      ContMDiffOn 𝓘(ℝ, Point) I ∞ (stripMap ((relativeMovingTube W forward S p₀.1 p.1).map b)) closedStrip ∧
+      ContMDiffOn 𝓘(ℝ, Point) ModelOf(Index) ∞ (stripMap ((relativeMovingTube W forward S p₀.1 p.1).map b)) closedStrip ∧
       Ψ (b, p) =ᵐ[ν] fun z ↦ Real.exp (δ * |z.1|) • (relativeMovingTube W forward S p₀.1 p.1).frame b z
         (continuationNativeResidual
           (translatedData Kplus Kminus bplus bminus p.1 p.2)
           ((relativeMovingTube W forward S p₀.1 p.1).map b) z)) ∧
     (∀ b : State, L b =ᵐ[ν] fun z ↦
       (b.val z).2.1 + G (p₀, background z, 0) (b.val z).2.2 +
-        fderiv ℝ (fun x : Fibre ↦ F (p₀, background z, x)) 0 (b.val z).1) ∧
-    (∃ dParam : Parameter →L[ℝ] Y,
+        fderiv ℝ (fun x : FibreOf(Index) ↦ F (p₀, background z, x)) 0 (b.val z).1) ∧
+    (∃ dParam : Parameter →L[ℝ] TargetLpOf(Index),
       HasFDerivAt (fun p ↦ Ψ (0, p)) dParam p₀ ∧
       ∀ p : Parameter, dParam p =ᵐ[ν] fun z ↦ Real.exp (δ * |z.1|) •
-        fderiv ℝ (fun q ↦ ((relativeMovingTube W forward S p₀.1 q.1).frame 0 z : Fibre ≃L[ℝ] Fibre)
+        fderiv ℝ (fun q ↦ ((relativeMovingTube W forward S p₀.1 q.1).frame 0 z : FibreOf(Index) ≃L[ℝ] FibreOf(Index))
           (continuationNativeResidual
             (translatedData Kplus Kminus bplus bminus q.1 q.2)
             ((relativeMovingTube W forward S p₀.1 q.1).map 0) z)) p₀ p) := by
@@ -166,11 +166,11 @@ theorem moving_stateDerivative_native :
   intro b
   filter_upwards [hState b,
     ae_restrict_mem (isOpen_Ioo.preimage continuous_snd).measurableSet] with z hFormula hz
-  have hFnear : (fun x ↦ F (p₀, background z, x)) =ᶠ[𝓝 (0 : Fibre)]
+  have hFnear : (fun x ↦ F (p₀, background z, x)) =ᶠ[𝓝 (0 : FibreOf(Index))]
       (relativeMovingTube W forward S p₀.1 p₀.1).continuationZerothResidualInFrame
         (translatedData Kplus Kminus bplus bminus p₀.1 p₀.2) z := by
     filter_upwards [isOpen_ball.mem_nhds
-      (mem_ball_self S.radius_pos : (0 : Fibre) ∈ ball 0 S.radius)] with x hx
+      (mem_ball_self S.radius_pos : (0 : FibreOf(Index)) ∈ ball 0 S.radius)] with x hx
     exact hFnative p₀ hp₀ z hz x hx
   rwa [hGnative p₀ hp₀ z hz 0 (mem_ball_self S.radius_pos), hFnear.fderiv_eq] at hFormula
 
@@ -182,10 +182,10 @@ theorem moving_section_jointAtCenter :
     let L := S.spatialLinearization background U hU (fun x ↦ G (p₀, x))
       (fun x ↦ F (p₀, x)) (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)
     Ψ (0, p₀) = 0 ∧
-    ∃ Bparam : Parameter →L[ℝ] Y,
+    ∃ Bparam : Parameter →L[ℝ] TargetLpOf(Index),
       HasFDerivAt Ψ (L.coprod Bparam) (0, p₀) ∧
       ∀ p : Parameter, Bparam p =ᵐ[ν] fun z ↦ Real.exp (δ * |z.1|) •
-        fderiv ℝ (fun q ↦ ((relativeMovingTube W forward S p₀.1 q.1).frame 0 z : Fibre ≃L[ℝ] Fibre)
+        fderiv ℝ (fun q ↦ ((relativeMovingTube W forward S p₀.1 q.1).frame 0 z : FibreOf(Index) ≃L[ℝ] FibreOf(Index))
           (continuationNativeResidual
             (translatedData Kplus Kminus bplus bminus q.1 q.2)
             ((relativeMovingTube W forward S p₀.1 q.1).map 0) z)) p₀ p := by
@@ -211,12 +211,12 @@ theorem moving_geometric_hasFDerivAt :
     let Ψ := S.spatialRelativeSection background U hU p₀ G F hG hF (|p₀.1| + 3)
     let L := S.spatialLinearization background U hU (fun x ↦ G (p₀, x))
       (fun x ↦ F (p₀, x)) (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)
-    ∃ Bparam : Parameter →L[ℝ] Y,
+    ∃ Bparam : Parameter →L[ℝ] TargetLpOf(Index),
       HasFDerivAt Ψ (L.coprod Bparam) (0, p₀) ∧
       HasFDerivAt (fun q : State × ℝ ↦ Ψ (q.1, (q.2, p₀.2)))
         (L.coprod (Bparam.comp (ContinuousLinearMap.inl ℝ ℝ Perturbation))) (0, p₀.1) ∧
       ∀ r : ℝ, Bparam (r, 0) =ᵐ[ν] fun z ↦ Real.exp (δ * |z.1|) •
-        fderiv ℝ (fun q ↦ ((relativeMovingTube W forward S p₀.1 q.1).frame 0 z : Fibre ≃L[ℝ] Fibre)
+        fderiv ℝ (fun q ↦ ((relativeMovingTube W forward S p₀.1 q.1).frame 0 z : FibreOf(Index) ≃L[ℝ] FibreOf(Index))
           (continuationNativeResidual
             (translatedData Kplus Kminus bplus bminus q.1 q.2)
             ((relativeMovingTube W forward S p₀.1 q.1).map 0) z)) p₀ (r, 0) := by
@@ -283,5 +283,3 @@ theorem moving_geometricDerivative_index
         (Bparam.comp (ContinuousLinearMap.inl ℝ ℝ Perturbation))
 
 end JainFirst.Pairwise.NativeRelativeContinuationSection
-
-

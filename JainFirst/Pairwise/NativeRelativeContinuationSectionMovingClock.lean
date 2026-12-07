@@ -4,6 +4,7 @@ public import JainFirst.Pairwise.NativeRelativeContinuationSectionTails
 public import JainFirst.Pairwise.NativeSelectedContinuationSectionGauge
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import all Mathlib.Basic.Real.Basic
 import all JainFirst.Floer.StripDomain
 
 /-!

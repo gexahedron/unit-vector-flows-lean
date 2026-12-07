@@ -35,11 +35,11 @@ local notation "R²" => EuclideanSpace ℝ (Fin 2)
 local notation "Λ" => HilbertParameters
 
 variable {D : Type} [Fintype D]
-local notation "Target" => CobordismFixedBoundaryAmbient (D → UnitSphere)
-local notation "I" => (ModelWithCorners.prod
+local notation "Target(" D ")" => CobordismFixedBoundaryAmbient (D → UnitSphere)
+local notation "Model(" D ")" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
     (sphereProductModel D))
-local notation "Fibre" => ((ℂ × (R² × R²)) × (D → R²))
+local notation "Fibre(" D ")" => ((ℂ × (R² × R²)) × (D → R²))
 
 variable {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR) (forward : Bool)
 
@@ -48,7 +48,7 @@ of every point beyond the enlarged local tail, for every target point. -/
 theorem relativeContinuationTubeGauge_eventually_identity (T₀ : ℝ) {T : ℝ}
     (hT : T ∈ Ioo (T₀ - 1) (T₀ + 1)) (z : Point)
     (hfar : |T₀| + 3 ≤ |z.1|) :
-    ∀ᶠ w : Point in 𝓝 z, ∀ y : Target,
+    ∀ᶠ w : Point in 𝓝 z, ∀ y : Target(D),
       (relativeContinuationTubeGauge W forward T₀ T).action
         (stripParameter w.1, chordParameter w.2) y = y := by
   have hN : {w : Point | |T₀| + 2 < |w.1|} ∈ 𝓝 z :=
@@ -58,9 +58,9 @@ theorem relativeContinuationTubeGauge_eventually_identity (T₀ : ℝ) {T : ℝ}
   exact sectionGaugeMotion_local_tails W forward T₀ hT
     (mem_sourceTails_of_le_abs (le_of_lt hw)) (chordParameter w.2) y
 
-variable {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre}
-  (S : SpatialStripTube I (M := Target) δ planes)
-  {form : SmoothTwoForm I Target} {A : StripData form} {O K : Set Target}
+variable {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre(D)}
+  (S : SpatialStripTube Model(D) (M := Target(D)) δ planes)
+  {form : SmoothTwoForm Model(D) Target(D)} {A : StripData form} {O K : Set Target(D)}
   (Kplus Kminus : AdmissibleContinuationFamily
     (ContinuationData.ofStripData A) A A O K)
   (bplus bminus : Λ)
@@ -71,7 +71,7 @@ The estimate includes every nearby neck, every original relative parameter,
 every displaced state and both genuine source derivatives of the gauge. -/
 theorem moving_gaugeZeroth_local_tails (T₀ : ℝ) {T : ℝ}
     (hT : T ∈ Ioo (T₀ - 1) (T₀ + 1)) (c₀ c : Λ × Λ)
-    (z : Point) (hfar : |T₀| + 3 ≤ |z.1|) (x : Fibre) :
+    (z : Point) (hfar : |T₀| + 3 ≤ |z.1|) (x : Fibre(D)) :
     (relativeMovingTube W forward S T₀ T).continuationZerothResidualInFrame
         (translatedData Kplus Kminus bplus bminus T c) z x =
       (relativeMovingTube W forward S T₀ T₀).continuationZerothResidualInFrame

@@ -104,34 +104,34 @@ theorem mem_sourceTails_of_le_abs {R s : ℝ} (h : R ≤ |s|) :
     linarith
 
 variable {Edge : Type} [Fintype Edge]
-local notation "Target" => Dart Edge → UnitSphere
-local notation "I" => sphereProductModel (Dart Edge)
-local notation "Fibre" => Dart Edge → EuclideanSpace ℝ (Fin 2)
-local notation "Y" => StripLp (E := Fibre) 4
+local notation "TargetOf(" e ")" => (Dart e → UnitSphere)
+local notation "ModelOf(" e ")" => sphereProductModel (Dart e)
+local notation "FibreOf(" e ")" => (Dart e → EuclideanSpace ℝ (Fin 2))
+local notation "TargetLpOf(" e ")" => StripLp (E := FibreOf(e)) 4
 
 variable {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [ProperSpace Z]
   {A B : StripData (sphereProductForm (Dart Edge))}
   (Qf : CompactContinuationFamily (E := Edge) A B)
   (Qr : CompactContinuationFamily (E := Edge) B A) (bf br : Λ)
-  {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre}
-  (S : SpatialStripTube I (M := Target) δ planes) (p₀ : Parameter)
-  {lower upper : ChordInterval → Set Target}
-  {input output : C(ChordInterval, Target)}
+  {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ FibreOf(Edge)}
+  (S : SpatialStripTube ModelOf(Edge) (M := TargetOf(Edge)) δ planes) (p₀ : Parameter)
+  {lower upper : ChordInterval → Set TargetOf(Edge)}
+  {input output : C(ChordInterval, TargetOf(Edge))}
   (u : ContinuationStrip
     (selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2) lower upper input output)
   (hMap : S.map 0 = u.map)
   (background : Point →ᵇ Z) (U : Set Z) (hU : IsOpen U)
-  (G : Parameter × (Z × Fibre) → Fibre →L[ℝ] Fibre)
-  (F : Parameter × (Z × Fibre) → Fibre)
-  (hG : ContDiffOn ℝ ∞ G (univ ×ˢ (U ×ˢ ball (0 : Fibre) S.radius)))
-  (hF : ContDiffOn ℝ ∞ F (univ ×ˢ (U ×ˢ ball (0 : Fibre) S.radius)))
+  (G : Parameter × (Z × FibreOf(Edge)) → FibreOf(Edge) →L[ℝ] FibreOf(Edge))
+  (F : Parameter × (Z × FibreOf(Edge)) → FibreOf(Edge))
+  (hG : ContDiffOn ℝ ∞ G (univ ×ˢ (U ×ˢ ball (0 : FibreOf(Edge)) S.radius)))
+  (hF : ContDiffOn ℝ ∞ F (univ ×ˢ (U ×ˢ ball (0 : FibreOf(Edge)) S.radius)))
   (hBg : background ∈ boundedCompositionDomain U)
   (hGnative : ∀ p ∈ compactNeckNeighborhood p₀.1,
-    ∀ z ∈ openStrip, ∀ x ∈ ball (0 : Fibre) S.radius,
+    ∀ z ∈ openStrip, ∀ x ∈ ball (0 : FibreOf(Edge)) S.radius,
       G (p, background z, x) = S.continuationPrincipalInFrame
         (selectedCompactRelativeData Qf Qr bf br p.1 p.2) z x)
   (hFnative : ∀ p ∈ compactNeckNeighborhood p₀.1,
-    ∀ z ∈ openStrip, ∀ x ∈ ball (0 : Fibre) S.radius,
+    ∀ z ∈ openStrip, ∀ x ∈ ball (0 : FibreOf(Edge)) S.radius,
       F (p, background z, x) = S.continuationZerothResidualInFrame
         (selectedCompactRelativeData Qf Qr bf br p.1 p.2) z x)
 
@@ -142,7 +142,7 @@ include hFnative in
 and local native readback, simultaneously at all displaced states. -/
 theorem compact_coefficient_freeze :
     ∀ p ∈ compactNeckNeighborhood p₀.1, ∀ z ∈ openStrip,
-      |p₀.1| + 2 ≤ |z.1| → ∀ x ∈ ball (0 : Fibre) S.radius,
+      |p₀.1| + 2 ≤ |z.1| → ∀ x ∈ ball (0 : FibreOf(Edge)) S.radius,
       F (p, background z, x) = F (p₀, background z, x) := by
   intro p hp z hz hfar x hx
   have hp₀ : p₀ ∈ compactNeckNeighborhood p₀.1 :=
@@ -164,17 +164,17 @@ theorem compact_section_realizes :
     ContDiffOn ℝ ∞ Ψ (S.region ×ˢ (univ : Set Parameter)) ∧
     HasFDerivAt (fun b ↦ Ψ (b, p₀)) L 0 ∧
     (∀ b ∈ S.core, ∀ p ∈ compactNeckNeighborhood p₀.1,
-      ContMDiffOn 𝓘(ℝ, Point) I ∞ (stripMap (S.map b)) closedStrip ∧
+      ContMDiffOn 𝓘(ℝ, Point) ModelOf(Edge) ∞ (stripMap (S.map b)) closedStrip ∧
       Ψ (b, p) =ᵐ[ν] fun z ↦ Real.exp (δ * |z.1|) • S.frame b z
         (continuationNativeResidual
           (selectedCompactRelativeData Qf Qr bf br p.1 p.2) (S.map b) z)) ∧
     (∀ b : W, L b =ᵐ[ν] fun z ↦
       (b.val z).2.1 + G (p₀, background z, 0) (b.val z).2.2 +
-        fderiv ℝ (fun x : Fibre ↦ F (p₀, background z, x)) 0 (b.val z).1) ∧
-    (∃ dParam : Parameter →L[ℝ] Y,
+        fderiv ℝ (fun x : FibreOf(Edge) ↦ F (p₀, background z, x)) 0 (b.val z).1) ∧
+    (∃ dParam : Parameter →L[ℝ] TargetLpOf(Edge),
       HasFDerivAt (fun p ↦ Ψ (0, p)) dParam p₀ ∧
       ∀ p : Parameter, dParam p =ᵐ[ν] fun z ↦ Real.exp (δ * |z.1|) •
-        fderiv ℝ (fun q ↦ (S.frame 0 z : Fibre ≃L[ℝ] Fibre)
+        fderiv ℝ (fun q ↦ (S.frame 0 z : FibreOf(Edge) ≃L[ℝ] FibreOf(Edge))
           (continuationNativeResidual
             (selectedCompactRelativeData Qf Qr bf br q.1 q.2) (S.map 0) z)) p₀ p) := by
   exact S.nativeRelativeContinuation_section_realizes
@@ -204,11 +204,11 @@ theorem compact_stateDerivative_native :
   intro b
   filter_upwards [hState b,
     ae_restrict_mem (isOpen_Ioo.preimage continuous_snd).measurableSet] with z hFormula hz
-  have hFnear : (fun x ↦ F (p₀, background z, x)) =ᶠ[𝓝 (0 : Fibre)]
+  have hFnear : (fun x ↦ F (p₀, background z, x)) =ᶠ[𝓝 (0 : FibreOf(Edge))]
       S.continuationZerothResidualInFrame
         (selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2) z := by
     filter_upwards [isOpen_ball.mem_nhds
-      (mem_ball_self S.radius_pos : (0 : Fibre) ∈ ball 0 S.radius)] with x hx
+      (mem_ball_self S.radius_pos : (0 : FibreOf(Edge)) ∈ ball 0 S.radius)] with x hx
     exact hFnative p₀ hp₀ z hz x hx
   rwa [hGnative p₀ hp₀ z hz 0 (mem_ball_self S.radius_pos), hFnear.fderiv_eq] at hFormula
 
@@ -220,10 +220,10 @@ theorem compact_section_jointAtCenter :
     let L := S.spatialLinearization background U hU (fun x ↦ G (p₀, x))
       (fun x ↦ F (p₀, x)) (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)
     Ψ (0, p₀) = 0 ∧
-    ∃ Bparam : Parameter →L[ℝ] Y,
+    ∃ Bparam : Parameter →L[ℝ] TargetLpOf(Edge),
       HasFDerivAt Ψ (L.coprod Bparam) (0, p₀) ∧
       ∀ p : Parameter, Bparam p =ᵐ[ν] fun z ↦ Real.exp (δ * |z.1|) •
-        fderiv ℝ (fun q ↦ (S.frame 0 z : Fibre ≃L[ℝ] Fibre)
+        fderiv ℝ (fun q ↦ (S.frame 0 z : FibreOf(Edge) ≃L[ℝ] FibreOf(Edge))
           (continuationNativeResidual
             (selectedCompactRelativeData Qf Qr bf br q.1 q.2) (S.map 0) z)) p₀ p := by
   exact S.nativeRelativeContinuation_section_jointAtCenter
@@ -241,12 +241,12 @@ theorem compact_geometric_hasFDerivAt :
     let Ψ := S.spatialRelativeSection background U hU p₀ G F hG hF (|p₀.1| + 2)
     let L := S.spatialLinearization background U hU (fun x ↦ G (p₀, x))
       (fun x ↦ F (p₀, x)) (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)
-    ∃ Bparam : Parameter →L[ℝ] Y,
+    ∃ Bparam : Parameter →L[ℝ] TargetLpOf(Edge),
       HasFDerivAt Ψ (L.coprod Bparam) (0, p₀) ∧
       HasFDerivAt (fun q : W × ℝ ↦ Ψ (q.1, (q.2, p₀.2)))
         (L.coprod (Bparam.comp (ContinuousLinearMap.inl ℝ ℝ Λ))) (0, p₀.1) ∧
       ∀ r : ℝ, Bparam (r, 0) =ᵐ[ν] fun z ↦ Real.exp (δ * |z.1|) •
-        fderiv ℝ (fun q ↦ (S.frame 0 z : Fibre ≃L[ℝ] Fibre)
+        fderiv ℝ (fun q ↦ (S.frame 0 z : FibreOf(Edge) ≃L[ℝ] FibreOf(Edge))
           (continuationNativeResidual
             (selectedCompactRelativeData Qf Qr bf br q.1 q.2) (S.map 0) z)) p₀ (r, 0) := by
   let Ψ := S.spatialRelativeSection background U hU p₀ G F hG hF (|p₀.1| + 2)
@@ -312,4 +312,3 @@ theorem compact_geometricDerivative_index
         (Bparam.comp (ContinuousLinearMap.inl ℝ ℝ Λ))
 
 end JainFirst.Pairwise.NativeRelativeContinuationSection
-

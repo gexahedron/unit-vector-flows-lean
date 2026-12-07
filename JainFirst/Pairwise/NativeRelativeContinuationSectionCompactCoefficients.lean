@@ -277,9 +277,9 @@ end Coefficients
 section Compact
 
 variable {Edge : Type} [Fintype Edge]
-local notation "Target" => Dart Edge → UnitSphere
-local notation "I" => sphereProductModel (Dart Edge)
-local notation "Fibre" => Dart Edge → EuclideanSpace ℝ (Fin 2)
+local notation "TargetOf(" e ")" => (Dart e → UnitSphere)
+local notation "ModelOf(" e ")" => sphereProductModel (Dart e)
+local notation "FibreOf(" e ")" => (Dart e → EuclideanSpace ℝ (Fin 2))
 local notation "Parameter" => ℝ × HilbertParameters
 
 variable {X A : Type}
@@ -288,8 +288,8 @@ variable {X A : Type}
   {Dminus Dmiddle : StripData (sphereProductForm (Dart Edge))}
   (Qf : CompactContinuationFamily (E := Edge) Dminus Dmiddle)
   (Qr : CompactContinuationFamily (E := Edge) Dmiddle Dminus) (bf br : HilbertParameters)
-  {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre}
-  (S : SpatialStripTube I (M := Target) δ planes) (T₀ : ℝ)
+  {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ FibreOf(Edge)}
+  (S : SpatialStripTube ModelOf(Edge) (M := TargetOf(Edge)) δ planes) (T₀ : ℝ)
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
@@ -300,28 +300,28 @@ open-domain and proper-feature-space hypotheses remain the caller's retained
 chart data. All displaced points use the original radius; the first-jet
 background and weight are fixed. -/
 theorem compact_coefficients_of_retained_readout
-    (i : Target → A) (normalize : A → Target) {O : Set A}
-    (hO : IsOpen O) (hi : ContMDiff I 𝓘(ℝ, A) ∞ i)
-    (hN : ContMDiffOn 𝓘(ℝ, A) I ∞ normalize O)
+    (i : TargetOf(Edge) → A) (normalize : A → TargetOf(Edge)) {O : Set A}
+    (hO : IsOpen O) (hi : ContMDiff ModelOf(Edge) 𝓘(ℝ, A) ∞ i)
+    (hN : ContMDiffOn 𝓘(ℝ, A) ModelOf(Edge) ∞ normalize O)
     (hiO : MapsTo i univ O) (hleft : LeftInverse normalize i)
-    (readout : X × Fibre → A) (hr : ContDiff ℝ ∞ readout)
+    (readout : X × FibreOf(Edge) → A) (hr : ContDiff ℝ ∞ readout)
     (clock : X → Point) (hc : ContDiff ℝ ∞ clock)
     (χ : Point → X) (hχ : ContDiffOn ℝ ∞ χ closedStrip)
     (hClock : ∀ z ∈ closedStrip, clock (χ z) = (continuationBoundedLength (|T₀| + 2) z.1, z.2))
-    (hRead : ∀ z ∈ closedStrip, ∀ x ∈ ball (0 : Fibre) S.radius,
+    (hRead : ∀ z ∈ closedStrip, ∀ x ∈ ball (0 : FibreOf(Edge)) S.radius,
       readout (χ z, x) = i (S.tube (z, x)))
     (background : Point →ᵇ Jet(X)) (U : Set Jet(X))
     (hBg : background ∈ boundedCompositionDomain U)
     (hJet : ∀ z ∈ closedStrip, background z = (χ z, fderivWithin ℝ χ closedStrip z))
-    (hDomain : U ×ˢ ball (0 : Fibre) S.radius ⊆ domain readout O) :
-    ∃ (G : Parameter × (Jet(X) × Fibre) → Fibre →L[ℝ] Fibre)
-      (F : Parameter × (Jet(X) × Fibre) → Fibre),
-      ContDiffOn ℝ ∞ G (univ ×ˢ (U ×ˢ ball (0 : Fibre) S.radius)) ∧
-      ContDiffOn ℝ ∞ F (univ ×ˢ (U ×ˢ ball (0 : Fibre) S.radius)) ∧
-      (∀ p ∈ compactNeckNeighborhood T₀, ∀ z ∈ openStrip, ∀ x ∈ ball (0 : Fibre) S.radius,
+    (hDomain : U ×ˢ ball (0 : FibreOf(Edge)) S.radius ⊆ domain readout O) :
+    ∃ (G : Parameter × (Jet(X) × FibreOf(Edge)) → FibreOf(Edge) →L[ℝ] FibreOf(Edge))
+      (F : Parameter × (Jet(X) × FibreOf(Edge)) → FibreOf(Edge)),
+      ContDiffOn ℝ ∞ G (univ ×ˢ (U ×ˢ ball (0 : FibreOf(Edge)) S.radius)) ∧
+      ContDiffOn ℝ ∞ F (univ ×ˢ (U ×ˢ ball (0 : FibreOf(Edge)) S.radius)) ∧
+      (∀ p ∈ compactNeckNeighborhood T₀, ∀ z ∈ openStrip, ∀ x ∈ ball (0 : FibreOf(Edge)) S.radius,
         G (p, background z, x) = S.continuationPrincipalInFrame
           (selectedCompactRelativeData Qf Qr bf br p.1 p.2) z x) ∧
-      (∀ p ∈ compactNeckNeighborhood T₀, ∀ z ∈ openStrip, ∀ x ∈ ball (0 : Fibre) S.radius,
+      (∀ p ∈ compactNeckNeighborhood T₀, ∀ z ∈ openStrip, ∀ x ∈ ball (0 : FibreOf(Edge)) S.radius,
         F (p, background z, x) = S.continuationZerothResidualInFrame
           (selectedCompactRelativeData Qf Qr bf br p.1 p.2) z x) := by
   let D (p : Parameter) := selectedCompactRelativeData Qf Qr bf br p.1 p.2
@@ -338,7 +338,7 @@ theorem compact_coefficients_of_retained_readout
   let F := Coefficients.parameterZeroth readout clock J XH
   obtain ⟨hG, hF⟩ := Coefficients.contDiffOn_parameterCoefficients readout clock hr hc hJ hXH
   have hCoeffs (p : Parameter) (hp : p ∈ compactNeckNeighborhood T₀)
-      (z : Point) (hz : z ∈ openStrip) (x : Fibre) (hx : x ∈ ball 0 S.radius) :
+      (z : Point) (hz : z ∈ openStrip) (x : FibreOf(Edge)) (hx : x ∈ ball 0 S.radius) :
       G (p, background z, x) = S.continuationPrincipalInFrame (D p) z x ∧
         F (p, background z, x) = S.continuationZerothResidualInFrame (D p) z x := by
     have hzC := Ioo_subset_Icc_self hz
@@ -347,7 +347,7 @@ theorem compact_coefficients_of_retained_readout
       change Injective (vertical readout ((background z).1, x)) at h
       simpa only [hJet z hzC] using h
     have hTail := compact_exact_local_tails Qf Qr bf br T₀ hp p.2
-    have hCap (w : Point) (y : Target) :
+    have hCap (w : Point) (y : TargetOf(Edge)) :
         (D p).hamiltonian ((continuationBoundedLength (|T₀| + 2) w.1, w.2), y) =
             (D p).hamiltonian (w, y) ∧
           (D p).complexStructure.tangentEndomorphism
