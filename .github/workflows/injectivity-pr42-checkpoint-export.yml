@@ -1,0 +1,105 @@
+name: Export exact accepted PR42 checkpoint for injectivity
+
+on:
+  pull_request:
+    branches: [main]
+    types: [reopened, synchronize]
+    paths:
+      - '.github/workflows/injectivity-pr42-checkpoint-export.yml'
+      - '.github/scripts/injectivity-pr42-export/**'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: injectivity-pr42-export-20261207
+  cancel-in-progress: false
+
+jobs:
+  export-accepted-checkpoint:
+    if: github.event.pull_request.number == 42 && github.head_ref == 'codex/coherent-broken-collar-verification-20261206-6f8b' && github.event.pull_request.head.repo.full_name == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      INJECTIVITY_EXPORT_WORKFLOW_SHA: ${{ github.workflow_sha }}
+      INJECTIVITY_EXPORT_WORKFLOW_REF: ${{ github.workflow_ref }}
+    steps:
+      - name: Check out this exact export-only helper head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: automation
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Check out the unchanged accepted independent checker
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 047c185c07ad8076ae0526b41e5d76c6af664906
+          path: checker
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Require that the exact original PR42 cache still exists
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            /workspace/scratch/33b22a72589c/unit-vector-flows-lean/.lake/build/lib/lean
+            /workspace/scratch/33b22a72589c/build/receipts
+            /workspace/scratch/33b22a72589c/build/logs
+            /workspace/scratch/33b22a72589c/build/ci-cache-pin.json
+          key: coherent-broken-collar-v1-linux-x64-6f8b-run-47761472850-attempt-1
+          lookup-only: true
+          fail-on-cache-miss: true
+      - name: Prepare source-only validation inputs without running Lean or Lake
+        run: python3 automation/.github/scripts/injectivity-pr42-export/export_checkpoint.py prepare
+      - name: Repeat the unchanged complete accepted evidence validation
+        env:
+          CHECKPOINT_READ_TOKEN: ${{ github.token }}
+        run: |
+          python3 -u checker/review/coherent-broken-collar-checker/check_archive.py \
+            --pin checker/review/coherent-broken-collar-checker/pin.json \
+            --project "$RUNNER_TEMP/injectivity-pr42-export-20261207/review/project" \
+            --packages "$RUNNER_TEMP/injectivity-pr42-export-20261207/review/packages" \
+            --toolchain "$RUNNER_TEMP/injectivity-pr42-export-20261207/review/compiler/lean-4.36.0-linux" \
+            --evidence-dir "$RUNNER_TEMP/injectivity-pr42-export-20261207/evidence" \
+            --report-dir "$RUNNER_TEMP/injectivity-pr42-export-20261207/reports" \
+            --token-env CHECKPOINT_READ_TOKEN
+      - name: Restore only the exact accepted PR42 cache key
+        id: restore
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            /workspace/scratch/33b22a72589c/unit-vector-flows-lean/.lake/build/lib/lean
+            /workspace/scratch/33b22a72589c/build/receipts
+            /workspace/scratch/33b22a72589c/build/logs
+            /workspace/scratch/33b22a72589c/build/ci-cache-pin.json
+          key: coherent-broken-collar-v1-linux-x64-6f8b-run-47761472850-attempt-1
+          fail-on-cache-miss: true
+      - name: Verify every project output and package the exact legacy transport
+        id: package
+        env:
+          MATCHED_CACHE_KEY: ${{ steps.restore.outputs.cache-matched-key }}
+        run: python3 -u automation/.github/scripts/injectivity-pr42-export/export_checkpoint.py package
+      - name: Upload the immutable transport archive and complete byte inventory
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: injectivity-pr42-project-checkpoint-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/injectivity-pr42-export-20261207/transport/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Record the new immutable transport provider identity
+        env:
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+          ARCHIVE_SHA256: ${{ steps.package.outputs.archive-sha256 }}
+          INVENTORY_SHA256: ${{ steps.package.outputs.inventory-sha256 }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          row = {k: os.environ[k] for k in ['ARTIFACT_ID', 'ARTIFACT_DIGEST', 'ARCHIVE_SHA256', 'INVENTORY_SHA256']}
+          assert row['ARTIFACT_ID'].isdigit()
+          assert all(re.fullmatch(r'(?:sha256:)?[0-9a-f]{64}', row[k]) for k in ['ARTIFACT_DIGEST', 'ARCHIVE_SHA256', 'INVENTORY_SHA256'])
+          print('INJECTIVITY_PR42_TRANSPORT_PROVIDER ' + json.dumps(row, sort_keys=True))
+          PY
