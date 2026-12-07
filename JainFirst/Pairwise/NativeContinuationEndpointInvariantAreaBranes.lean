@@ -32,12 +32,12 @@ set_option maxHeartbeats 4200000
 section NativePair
 
 variable (D : Type) [Fintype D]
-local notation "M" => CobordismFixedBoundaryAmbient (D → UnitSphere)
-local notation "I" => (ModelWithCorners.prod
+local notation "Xₘ" D:max => CobordismFixedBoundaryAmbient (D → UnitSphere)
+local notation "Iₘ" D:max => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
     (sphereProductModel D))
-local notation "σ" => (nativeLiftedCollarForm.prod (sphereProductForm D))
-local notation "hω" => (SmoothTwoForm.IsSymplectic.prod
+local notation "nativeForm" D:max => (nativeLiftedCollarForm.prod (sphereProductForm D))
+local notation "hω" D:max => (SmoothTwoForm.IsSymplectic.prod
   cylindricalTraceAmbientForm_isSymplectic (sphereProductForm_isSymplectic D))
 
 variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
@@ -47,16 +47,17 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁} [I₁.Boundaryless]
   [TopologicalSpace N₀] [ChartedSpace H₀ N₀] [IsManifold I₀ ∞ N₀]
   [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [IsManifold I₁ ∞ N₁]
-  (j₀ : SmoothEmbedding I₀ I ∞ N₀ M) (j₁ : SmoothEmbedding I₁ I ∞ N₁ M)
-  {L₀ L₁ : Set M} (hRange₀ : range j₀ = L₀) (hRange₁ : range j₁ = L₁)
-  (hL₀ : (hω).isNondegenerate.IsLagrangianEmbedding I₀ j₀)
-  (hL₁ : (hω).isNondegenerate.IsLagrangianEmbedding I₁ j₁)
+  (j₀ : SmoothEmbedding I₀ (Iₘ D) ∞ N₀ (Xₘ D))
+  (j₁ : SmoothEmbedding I₁ (Iₘ D) ∞ N₁ (Xₘ D))
+  {L₀ L₁ : Set (Xₘ D)} (hRange₀ : range j₀ = L₀) (hRange₁ : range j₁ = L₁)
+  (hL₀ : (hω D).isNondegenerate.IsLagrangianEmbedding I₀ j₀)
+  (hL₁ : (hω D).isNondegenerate.IsLagrangianEmbedding I₁ j₁)
 
 /-- The established native pair area evaluates the actual capped chain.
 Its support atlases and vanishing pullbacks are derived from the embeddings. -/
-theorem pairArea_polygonClass_eq (C : SmoothCappedWindow I (stripLabels L₀ L₁)) :
+theorem pairArea_polygonClass_eq (C : SmoothCappedWindow (Iₘ D) (stripLabels L₀ L₁)) :
     pairArea D j₀ j₁ hRange₀ hRange₁ hL₀ hL₁ C.polygonClass =
-      (integrationIntCochain (σ).val).hom C.ambientChain := by
+      (integrationIntCochain (nativeForm D).val).hom C.ambientChain := by
   letI (j : Fin 2) : ChartedSpace (pairBrane D j₀ j₁ j).chartSpace
       (nativeTwoLabels L₀ L₁ j) := pairLabelCharts D j₀ j₁ hRange₀ hRange₁ j
   haveI (j : Fin 2) : IsManifold (pairBrane D j₀ j₁ j).model ∞
@@ -64,7 +65,7 @@ theorem pairArea_polygonClass_eq (C : SmoothCappedWindow I (stripLabels L₀ L�
   haveI (j : Fin 2) : SigmaCompactSpace (nativeTwoLabels L₀ L₁ j) :=
     pairLabel_sigmaCompact D j₀ j₁ hRange₀ hRange₁ j
   exact C.nativeClassAreaFamily_polygonClass_eq
-    (fun j ↦ (pairBrane D j₀ j₁ j).model) (σ) (nativeForm_closed D)
+    (fun j ↦ (pairBrane D j₀ j₁ j).model) (nativeForm D) (nativeForm_closed D)
     (pairLabel_isSmoothEmbedding D j₀ j₁ hRange₀ hRange₁)
     (pairLabel_pullback_zero D j₀ j₁ hRange₀ hRange₁ hL₀ hL₁)
 
@@ -103,7 +104,7 @@ local notation "P" => originalHeightData hRef upper hUpper axes (∅, false)
 local notation "hprofile" => contDiff_cylindricalTestProfile W.H (W.C + 1)
 local notation "L₀" => cobordismFixedBoundaryLower W.outgoingProfile
   (compactSupport edge (originalMovedLower G hRef upper hUpper axes))
-local notation "L₁" => (upperBrane edge hR s).support
+local notation "L₁" => NativeInterface.V2.BraneData.support (upperBrane edge hR s)
 
 local instance : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=
   cylindricalTraceSmoothAtlas hR (Fact.out (p := R < 1 / 8))
