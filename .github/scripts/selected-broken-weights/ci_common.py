@@ -49,7 +49,7 @@ def guard(prepared=True):
     require(isinstance(EXPECTED_PUBLIC_HEADS, int) and EXPECTED_PUBLIC_HEADS > 0, 'Pin the final public inventory before publication')
     require(sum(len(h) for a in SPEC['audits'] for h in a['required_heads'].values())==EXPECTED_PUBLIC_HEADS,'Required public inventory changed')
 
-    require(SPEC.get('dependency_source_commit') == '1c1cb3cd63b218271c4cdc4b299d16948b1b5c6b', 'Pinned inherited entry dependency source pin differs')
+    require(SPEC.get('dependency_source_commit') == '9f7d01f222d062c9c1b00f3b84a7e595852b970e', 'Pinned inherited entry dependency source pin differs')
     require(len(SPEC.get('dependency_files', {})) == 5, 'Pinned inherited entry dependency file inventory differs')
     require(not set(SPEC['dependency_files']) & set(SPEC['files']), 'Dependency and owned-root source sets overlap')
 
