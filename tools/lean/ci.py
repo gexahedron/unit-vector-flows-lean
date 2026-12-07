@@ -111,7 +111,14 @@ def plan(repo: Path, base=None, roots=(), contribution=None, all_modules=False) 
                 # Deleting/renaming an import can break an otherwise unchanged consumer.
                 all_modules = True
     if all_modules:
+        # The umbrella intentionally omits additive and historical modules. A
+        # configuration change or deleted import must also check their unchanged
+        # consumers, not merely the umbrella's existing dependency closure.
+        tracked = output(["git", "ls-files", "-z", "--", "JainFirst.lean", "JainFirst"], repo).split("\0")
         requested = ["JainFirst"] + requested
+        requested.extend(path[:-5].replace("/", ".") for path in tracked
+                         if path.endswith(".lean") and (repo / path).is_file()
+                         and MODULE.fullmatch(path[:-5].replace("/", ".")))
     if any(not isinstance(m, str) for m in requested):
         raise ValueError("Module names must be strings")
     requested = sorted(set(requested))
@@ -356,6 +363,8 @@ def restore(repo: Path, state: Path, archive: Path, expected_sha=None) -> None:
         if metadata["schema"] != SCHEMA or metadata["identity"] != current:
             raise ValueError("Checkpoint toolchain/platform/configuration mismatch")
         expected = metadata["files_sha256"]
+        if not isinstance(expected, dict) or "checkpoint.json" in expected:
+            raise ValueError("Invalid checkpoint file inventory")
         if set(names) != set(expected) | {"checkpoint.json"}:
             raise ValueError("Archive inventory mismatch")
         allowed_cache = f"cache/{abi_key(current)}/"
@@ -366,14 +375,16 @@ def restore(repo: Path, state: Path, archive: Path, expected_sha=None) -> None:
             for m in members:
                 name = PurePosixPath(m.name)
                 if (not m.isfile() or name.is_absolute() or ".." in name.parts or
-                        "\\" in m.name or not (m.name == "checkpoint.json" or
+                        name.as_posix() != m.name or "\\" in m.name or not (m.name == "checkpoint.json" or
                         m.name.startswith(allowed_cache) or m.name.startswith("runs/"))):
                     raise ValueError(f"Disallowed archive member: {m.name}")
                 if m.name == "checkpoint.json":
                     continue
                 p = stage.joinpath(*name.parts)
                 p.parent.mkdir(parents=True, exist_ok=True)
-                with tar.extractfile(m) as source, p.open("wb") as target:
+                # Exclusive creation also rejects filesystem-specific aliases,
+                # before any authenticated cache/progress destination is changed.
+                with tar.extractfile(m) as source, p.open("xb") as target:
                     shutil.copyfileobj(source, target)
                 if digest(p) != expected[m.name]:
                     raise ValueError(f"Checkpoint member checksum mismatch: {m.name}")
@@ -476,7 +487,14 @@ def main(argv=None) -> int:
     return 0
 
 
+def terminate_cli(signum, _frame):
+    # Let run_logged clean up its child process group and build write failure
+    # progress, including when a fresh-check driver owns another compiler group.
+    raise SystemExit(128 + signum)
+
+
 if __name__ == "__main__":
+    signal.signal(signal.SIGTERM, terminate_cli)
     try:
         sys.exit(main())
     except (ValueError, KeyError, OSError, tarfile.TarError, subprocess.CalledProcessError) as error:

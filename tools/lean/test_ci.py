@@ -6,10 +6,12 @@ import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
@@ -74,11 +76,35 @@ class Fixture(unittest.TestCase):
         self.assertTrue(ci.plan(self.repo, base="HEAD")["whole_project"])
         self.git("checkout", "--", "JainFirst/Base.lean")
         (self.repo / "lakefile.toml").write_text("changed")
-        self.assertEqual(ci.plan(self.repo, base="HEAD")["roots"], ["JainFirst"])
+        self.assertEqual(ci.plan(self.repo, base="HEAD")["roots"], ["JainFirst", "JainFirst.Base"])
 
     def test_rename_checks_unchanged_consumers_of_old_module(self):
         self.git("mv", "JainFirst/Base.lean", "JainFirst/Renamed.lean")
         self.assertTrue(ci.plan(self.repo, base="HEAD")["whole_project"])
+
+    def test_whole_project_includes_unchanged_nonumbrella_modules(self):
+        dependency = self.repo / "JainFirst/HiddenDependency.lean"
+        consumer = self.repo / "JainFirst/HiddenConsumer.lean"
+        dependency.write_text("def hiddenValue : Nat := 7\n")
+        consumer.write_text("import JainFirst.HiddenDependency\n")
+        self.git("add", "JainFirst/HiddenDependency.lean", "JainFirst/HiddenConsumer.lean")
+        self.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                 "commit", "-qm", "independent modules outside the umbrella")
+        # An explicitly requested new/untracked root remains part of --all.
+        explicit = self.repo / "JainFirst/ExplicitNew.lean"
+        explicit.write_text("def explicitValue : Nat := 1\n")
+        value = ci.plan(self.repo, roots=["JainFirst.ExplicitNew"], all_modules=True)
+        self.assertEqual(value["roots"], ["JainFirst", "JainFirst.Base",
+            "JainFirst.ExplicitNew", "JainFirst.HiddenConsumer", "JainFirst.HiddenDependency"])
+        (self.repo / "lakefile.toml").write_text("changed\n")
+        configured = ci.plan(self.repo, base="HEAD")
+        self.assertIn("JainFirst.HiddenConsumer", configured["roots"])
+        self.git("checkout", "--", "lakefile.toml")
+        dependency.unlink()
+        deleted = ci.plan(self.repo, base="HEAD")
+        self.assertTrue(deleted["whole_project"])
+        self.assertIn("JainFirst.HiddenConsumer", deleted["roots"])
+        self.assertNotIn("JainFirst.HiddenDependency", deleted["roots"])
 
     def test_source_edit_invalidates_a_plan(self):
         value = ci.plan(self.repo, roots=["JainFirst.Base"])
@@ -141,6 +167,39 @@ class Fixture(unittest.TestCase):
             ci.restore(self.repo, self.state, archive)
         self.assertFalse((self.state / name).exists())
 
+    def test_noncanonical_members_do_not_overwrite_authenticated_staging(self):
+        prefix = f"cache/{ci.abi_key(self.ident)}/artifacts/"
+        for canonical, alias in [(prefix + "item", prefix + "./item"),
+                                 ("runs/one/summary.json", "runs//one/summary.json")]:
+            with self.subTest(alias=alias):
+                archive = self.root / "aliases.tar.gz"
+                payloads = [(canonical, b"first"), (alias, b"second")]
+                metadata = {"schema": ci.SCHEMA, "identity": self.ident,
+                            "files_sha256": {name: hashlib.sha256(data).hexdigest()
+                                             for name, data in payloads}}
+                with tarfile.open(archive, "w:gz") as tar:
+                    for name, data in [("checkpoint.json", json.dumps(metadata).encode()),
+                                       *payloads]:
+                        member = tarfile.TarInfo(name)
+                        member.size = len(data)
+                        tar.addfile(member, io.BytesIO(data))
+                with self.assertRaisesRegex(ValueError, "Disallowed"):
+                    ci.restore(self.repo, self.state, archive, ci.digest(archive))
+                self.assertFalse((self.state / canonical).exists())
+
+    def test_reserved_metadata_cannot_be_a_payload_member(self):
+        archive = self.root / "reserved.tar.gz"
+        metadata = {"schema": ci.SCHEMA, "identity": self.ident,
+                    "files_sha256": {"checkpoint.json": "0" * 64}}
+        with tarfile.open(archive, "w:gz") as tar:
+            data = json.dumps(metadata).encode()
+            member = tarfile.TarInfo("checkpoint.json")
+            member.size = len(data)
+            tar.addfile(member, io.BytesIO(data))
+        with self.assertRaisesRegex(ValueError, "Invalid checkpoint file inventory"):
+            ci.restore(self.repo, self.state, archive, ci.digest(archive))
+        self.assertFalse((self.state / "checkpoint.json").exists())
+
     def test_checkpoint_retains_latest_run_without_copying_old_outputs(self):
         ci.write_json(self.state / "runs/100/summary.json", {"status": "failed"})
         ci.write_json(self.state / "runs/200/summary.json", {"status": "passed"})
@@ -150,6 +209,48 @@ class Fixture(unittest.TestCase):
             self.assertIn("runs/200/summary.json", tar.getnames())
             self.assertNotIn("runs/100/summary.json", tar.getnames())
         self.assertTrue((self.state / "runs/100/summary.json").exists())
+
+    def test_sigterm_cleans_nested_audit_and_compiler_process_groups(self):
+        driver = self.root / "driver.py"
+        driver.write_text(
+            "import importlib.util,os,pathlib,signal,subprocess,sys\n"
+            "script,root,role=sys.argv[1:]\n"
+            "spec=importlib.util.spec_from_file_location('ci_driver',script)\n"
+            "ci=importlib.util.module_from_spec(spec);spec.loader.exec_module(ci)\n"
+            "signal.signal(signal.SIGTERM,getattr(ci,'terminate_cli',signal.SIG_DFL))\n"
+            "root=pathlib.Path(root);(root/(role+'.pid')).write_text(str(os.getpid()))\n"
+            "if role=='outer':\n"
+            " command=[sys.executable,__file__,script,str(root),'audit']\n"
+            "else:\n"
+            " command=[sys.executable,'-c',\"import os,pathlib,time; pathlib.Path(\"+"
+            "repr(str(root/'compiler.pid'))+\").write_text(str(os.getpid())); time.sleep(60)\"]\n"
+            "sys.exit(ci.run_logged(command,root,os.environ.copy(),root/(role+'.log')))\n")
+        process = subprocess.Popen([sys.executable, str(driver), str(SCRIPT), str(self.root), "outer"],
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                   start_new_session=True)
+        try:
+            deadline = time.monotonic() + 5
+            while not (self.root / "compiler.pid").exists() and time.monotonic() < deadline:
+                self.assertIsNone(process.poll(), "Nested audit driver exited before its compiler started")
+                time.sleep(0.01)
+            self.assertTrue((self.root / "compiler.pid").exists())
+            process.terminate()
+            self.assertEqual(process.wait(timeout=10), 143)
+            for role in ("audit", "compiler"):
+                pid = int((self.root / (role + ".pid")).read_text())
+                with self.assertRaises(ProcessLookupError):
+                    os.kill(pid, 0)
+        finally:
+            for role in ("compiler", "audit", "outer"):
+                marker = self.root / (role + ".pid")
+                if marker.exists():
+                    try:
+                        os.killpg(int(marker.read_text()), signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+            if process.poll() is None:
+                process.kill()
+            process.wait(timeout=5)
 
     def test_worker_gate_serializes_compilers(self):
         executable = self.root / "compiler"
