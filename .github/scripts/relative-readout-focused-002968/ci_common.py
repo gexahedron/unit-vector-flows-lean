@@ -7,7 +7,7 @@ import subprocess
 
 SCRIPTS = pathlib.Path(__file__).resolve().parent
 SPEC = json.loads((SCRIPTS / 'expected-sources.json').read_text())
-SOURCE_HEAD = 'e32d736400572813916f868c33f96934c3c654a7'
+SOURCE_HEAD = '07c2d8a488c250651245b54e13851938d886dcd3'
 # Original receipts and recursive certificates bind these literal paths.
 # They are used only inside a fresh, disposable GitHub-hosted runner.
 BASE = pathlib.Path('/workspace/scratch/33b22a72589c')
@@ -30,7 +30,7 @@ EXPECTED_TARGETS = [
     'JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReadout',
     'JainFirst.Pairwise.NativeRelativeContinuationSectionReadoutAudit',
 ]
-EXPECTED_AUDIT_SHA256 = '172eb28c2f3b160eb88006b486535b4718c6320d85f67cb8d09dff0217900cb6'
+EXPECTED_AUDIT_SHA256 = '4c880440b11a3d15b9c2becf14cb213b064c83194bcb6491def34cdcb993a165'
 EXPECTED_PREREQUISITE_SHA256 = '9b4f8b8bea2e4584cd744185fe1ffd6d54afae681101aaa15a3ee44f416ad790'
 
 
