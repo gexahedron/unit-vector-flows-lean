@@ -14,8 +14,8 @@
   "activeNodeCount": 608,
   "activeEdgeCount": 1408,
   "statusCounts": {
-    "proved": 527,
-    "open": 76,
+    "proved": 528,
+    "open": 75,
     "conditional": 5
   },
   "partitionVerdicts": {
@@ -40106,17 +40106,124 @@
       ]
     },
     "continuation-analysis--universal-onto": {
-      "nodeSha256": "d5c192316abccd87e90c6d1dbb3b542ab5e5389df8ccbf5d9b6ffc9aed2742fb",
+      "nodeSha256": "14bc5e5eee1fb23c3d61149eb938ddf2243879ac79c6387ff32b53e861307f71",
       "reviewBasis": [
-        "integration-overrides/60-continuation-referee.json",
-        "admissibleContinuationData"
+        "nativeContinuationUniversal",
+        "blueprint/evidence/native-continuation-universal-contract-review.json",
+        "blueprint/evidence/native-continuation-universal-referee.md"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/HamiltonianImageContinuationUniversal.lean",
-          "declaration": "surjective_continuationWeightedUniversal_of_hamiltonianDirections",
-          "line": 53,
-          "materialHypotheses": "Supplied same L Fredholm, correct CR tests, continuous nonzero weight, coefficient regularity and approximation of actual supported Hamiltonian directions by the same B."
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationUniversalTests.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationUniversal.nativeContinuationState_interiorTest",
+          "line": 94,
+          "sourceSha256": "4ea828fdfebf5bad061ce52550be477c91e40fcf3451eb05dc6efd0292896fb8",
+          "materialHypotheses": "Construct actual compact-interior test lifts in the same weighted StripW1p completion with the same delta and planes; use the exact exported principal and zeroth-derivative readout of L. No htest or test-existence premise."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationUniversalGeometry.lean",
+          "declaration": "JainFirst.NativeInterface.V2.SpatialStripTube.contDiffOn_continuationCoefficients",
+          "line": 260,
+          "sourceSha256": "1baf2799a94a7943979cfbc666fd92630a4ae770547f7004ab1157667150475c",
+          "materialHypotheses": "Smoothness of the actual principal and zeroth residual coefficients on the original tube domain, using a smooth ambient embedding and a constructed retraction. The zeroth coefficient retains all horizontal tube terms and the original Hamiltonian."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationUniversalGeometry.lean",
+          "declaration": "JainFirst.NativeInterface.V2.SpatialStripTube.continuousOn_frame_zero_complex",
+          "line": 320,
+          "sourceSha256": "1baf2799a94a7943979cfbc666fd92630a4ae770547f7004ab1157667150475c",
+          "materialHypotheses": "Continuity of the actual frame at the native centre on continuous intrinsic tangent fields, obtained through the exact ambient readback. No hframe is assumed by the final theorem."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationUniversalParameters.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationUniversal.framedResidual_hasFDerivAt",
+          "line": 118,
+          "sourceSha256": "c3698c551076985bedb26bd6a5baf627052dccb3d9cdb2d26f878a02992dbde0",
+          "materialHypotheses": "The affine residual identity gives the literal Frechet derivative at every original parameter, with the original physical map and frame fixed."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationUniversalParameters.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationUniversal.nativeParameter_readout",
+          "line": 158,
+          "sourceSha256": "c3698c551076985bedb26bd6a5baf627052dccb3d9cdb2d26f878a02992dbde0",
+          "materialHypotheses": "Transport the actual native parameter block B to complex coordinates and identify its AE values with the original weighted supported Hamiltonian variation."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationUniversalDirections.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationUniversal.exists_HamiltonianDirection_mem_closure_range",
+          "line": 109,
+          "sourceSha256": "1e573d4b77de38b6e11dbe62de0e79104e09aae6ffc287c83ec5e28307f114b0",
+          "materialHypotheses": "For the actual B with its physical AE readout, convert the original family dense_directions property into Lp convergence using common compact support and a bounded continuous weight. Every allowed compact source-supported Hamiltonian direction is in closure(range B); no hApprox conclusion is assumed."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationUniversal.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationUniversal.surjective_nativeContinuation_fderiv",
+          "line": 170,
+          "sourceSha256": "b4a64aa09a8790cc2cd7e24176bc4fdda05aa5c644fb3a3e48637ebafd98ebe2",
+          "materialHypotheses": "Use the exported HasFDerivAt identity to conclude surjectivity of fderiv of the retained nonlinear section Psi at (0,a0)."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationUniversalTargets.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationUniversal.surjective_fixedSphereProduct_nativeContinuation_fderiv",
+          "line": 75,
+          "sourceSha256": "5d5d64595313d8651d45628cb28ad8d7c9346e27d142d3f7a0d233ea7faea2d4",
+          "materialHypotheses": "Conclude surjectivity of the literal derivative of the same compact native section from its exported derivative identity."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationUniversalTargets.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalSelectedComparison.surjective_selected_nativeContinuation_fderiv",
+          "line": 161,
+          "sourceSha256": "5d5d64595313d8651d45628cb28ad8d7c9346e27d142d3f7a0d233ea7faea2d4",
+          "materialHypotheses": "Conclude surjectivity of the literal derivative of the same selected moving-boundary section, retaining its family, selected endpoint datum, weight, planes and full paths."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationUniversalReadout.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationUniversal.nativeState_readout_of_coefficients",
+          "line": 49,
+          "sourceSha256": "1f4bbe5f4aeaba9a69327a37df69c3d64a823e4a720eca46d1f0fa2ee1c25b21",
+          "materialHypotheses": "Derive the exact exported native state AE formula from C.stateLinearization_ae and the same principal/zeroth coefficient identities on the original radius ball. No readout hypothesis is added."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationUniversalReadout.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationUniversal.nativeParameter_readout_of_coefficients",
+          "line": 68,
+          "sourceSha256": "1f4bbe5f4aeaba9a69327a37df69c3d64a823e4a720eca46d1f0fa2ee1c25b21",
+          "materialHypotheses": "Identify the existing B with the physical parameter derivative of the same Psi using C.section_eq, the existing section realization theorem and uniqueness after composing the supplied full derivative with the parameter inclusion. No parameter operator is replaced."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationUniversalActual.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationUniversal.FixedPairUniversalWitness",
+          "line": 92,
+          "sourceSha256": "be48240431d2f43732c23279c4371350f8191c6ead60a04bbb355f65c69a9786",
+          "materialHypotheses": "One existential tuple retains all eleven facts of FixedPairFredholmWitness, including full endpoints, original brane and trace conditions, smoothness, state/full derivatives, the same coefficient witness and fixed-state Fredholmness, then adds surjectivity of its own coprod and literal full derivative."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationUniversalActual.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationUniversal.fixedPairUniversalWitness_of_fredholm",
+          "line": 122,
+          "sourceSha256": "be48240431d2f43732c23279c4371350f8191c6ead60a04bbb355f65c69a9786",
+          "materialHypotheses": "Consume exactly one FixedPairFredholmWitness for the actual native strip and the same compact family with free region univ. Derive both readouts from its C and same-L Fredholmness from its own state derivative, then retain all original facts with both universal-surjectivity conclusions."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationUniversalActual.lean",
+          "declaration": "JainFirst.Pairwise.NativeSelectedContinuationUniversal.exists_retainedOrdinaryFixedPairUniversal",
+          "line": 161,
+          "sourceSha256": "be48240431d2f43732c23279c4371350f8191c6ead60a04bbb355f65c69a9786",
+          "materialHypotheses": "Call the proved retained ordinary fixed-pair Fredholm producer exactly once, including the empty-stage case, and upgrade its exact tuple at the original common weight, parameter, family and full chords."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationUniversalActual.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_baseline_nativeContinuation_universal",
+          "line": 441,
+          "sourceSha256": "be48240431d2f43732c23279c4371350f8191c6ead60a04bbb355f65c69a9786",
+          "materialHypotheses": "Derive spectra and full-end jets from the unchanged original ContinuationCommonWeightAt assumptions, then use the private rich-geometry bridge once. baselineAsSelectedFamily preserves both K.family and K.lower_slice_smooth definitionally. The public tuple explicitly retains every full chord path, original moving/fixed boundary membership, both canonical tangent readbacks, smoothness, the exact derivatives and coefficient record, state Fredholmness and both onto conclusions, for either comparison direction."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationUniversalActual.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalSelectedComparison.selected_nativeContinuation_universal_of_originalPacketWeight",
+          "line": 514,
+          "sourceSha256": "be48240431d2f43732c23279c4371350f8191c6ead60a04bbb355f65c69a9786",
+          "materialHypotheses": "Derive spectra and full-end jets at the unchanged OriginalPacketCylindricalWeight and retainedData hQ W p s b, then construct one rich moving chart and prove same-chart Fredholmness and universal surjectivity. The public tuple retains all full end paths, original nonlinear lower/upper membership, canonical lowerBrane/upperBrane tangent-frame equivalences and smoothness alongside every former conclusion. The selected datum, buffered window, parameter, weight and both directions are unchanged; no hFred, hState, hParam or boundary premise is added."
         }
       ]
     },
@@ -46647,7 +46754,16 @@
     "JainFirst/Pairwise/NativeOrdinaryCoherentIndexCarrier.lean": "d355f3f870471a45304c053471ec5d5405657319feb21b6da527c37b2b595762",
     "JainFirst/Pairwise/NativeOrdinaryCoherentIndexClass.lean": "8a3714d6880c2a75203649c29bb7855870e053c69eaf41a08f45659ff6443ff0",
     "JainFirst/Pairwise/NativeOrdinaryCoherentIndexPacket.lean": "225e1e6e37dca8e0e10fe8be7e0f48558c061e31c32298bdaa8d4edeaa01ff4a",
-    "JainFirst/Pairwise/NativeOrdinaryCoherentIndexProjection.lean": "641ab54a56c0774d06b8a6a0741c2d590e7f88511f977552b7ae018289778662"
+    "JainFirst/Pairwise/NativeOrdinaryCoherentIndexProjection.lean": "641ab54a56c0774d06b8a6a0741c2d590e7f88511f977552b7ae018289778662",
+    "JainFirst/Pairwise/NativeSelectedContinuationUniversal.lean": "b4a64aa09a8790cc2cd7e24176bc4fdda05aa5c644fb3a3e48637ebafd98ebe2",
+    "JainFirst/Pairwise/NativeSelectedContinuationUniversalActual.lean": "be48240431d2f43732c23279c4371350f8191c6ead60a04bbb355f65c69a9786",
+    "JainFirst/Pairwise/NativeSelectedContinuationUniversalAudit.lean": "6b442d339303694095b6d4aa59bfc51b625b00722bd592bfa4a48fbe3297d416",
+    "JainFirst/Pairwise/NativeSelectedContinuationUniversalDirections.lean": "1e573d4b77de38b6e11dbe62de0e79104e09aae6ffc287c83ec5e28307f114b0",
+    "JainFirst/Pairwise/NativeSelectedContinuationUniversalGeometry.lean": "1baf2799a94a7943979cfbc666fd92630a4ae770547f7004ab1157667150475c",
+    "JainFirst/Pairwise/NativeSelectedContinuationUniversalParameters.lean": "c3698c551076985bedb26bd6a5baf627052dccb3d9cdb2d26f878a02992dbde0",
+    "JainFirst/Pairwise/NativeSelectedContinuationUniversalReadout.lean": "1f4bbe5f4aeaba9a69327a37df69c3d64a823e4a720eca46d1f0fa2ee1c25b21",
+    "JainFirst/Pairwise/NativeSelectedContinuationUniversalTargets.lean": "5d5d64595313d8651d45628cb28ad8d7c9346e27d142d3f7a0d233ea7faea2d4",
+    "JainFirst/Pairwise/NativeSelectedContinuationUniversalTests.lean": "4ea828fdfebf5bad061ce52550be477c91e40fcf3451eb05dc6efd0292896fb8"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -49948,5 +50064,75 @@
         ]
       }
     ]
+  },
+  "nativeContinuationUniversal": {
+    "date": "2026-12-06",
+    "actions": [
+      "continuation-analysis--universal-onto"
+    ],
+    "statusChanges": {
+      "continuation-analysis--universal-onto": "open -> proved"
+    },
+    "proofSourceCommit": "c524d49de3d941a8c874ba062a84927b11e8fcb1",
+    "integrationHead": "b0f339f76505a1d010eba3765df331543da84a0d",
+    "previousRecords": "atomic/history/native-continuation-universal-before.json",
+    "verification": "blueprint/evidence/native-continuation-universal-build.json",
+    "contractReview": "blueprint/evidence/native-continuation-universal-contract-review.json",
+    "referee": "blueprint/evidence/native-continuation-universal-referee.md",
+    "dischargedGeometricInputs": [
+      {
+        "node": "continuation-analysis--fredholm",
+        "status": "proved",
+        "statement": "At every actual solution for K_b, the derivative in the state variable at fixed b of its retained original continuation section is Fredholm.",
+        "witnesses": {
+          "continuationData": "continuation-data",
+          "continuationWeight": "continuation-analysis--common-weight",
+          "continuationSection": "continuation-analysis--sections"
+        },
+        "nodeSha256": "5abf7bba018664f66aec547921d899a702a2816867d3c675bec2a9e157cc966d",
+        "evidencePath": "blueprint/evidence/native-continuation-fredholm.json",
+        "evidenceSha256": "bfd9b556e488a3033b18e8773e1c6713135287211cff1912413c747d3cc506f6",
+        "publicationCommit": "ae0d13e1ac292796e55c08a8de2a16f7009a35e2",
+        "attachment": "Compact Actual consumers preserve every fact of one original FixedPairFredholmWitness and identify the same L through its state derivative. The moving consumers retain one exists_planarGauge_nativeContinuationSection_withGeometry tuple and apply the proved actualMovingRetainedChart_isFredholm to that same S/C/L and geometry; they do not consume the weaker boundary-erasing moving existential wrappers. Readout identifies the literal original L and B from the same coefficient record. All upstream action/evidence pins are unchanged."
+      }
+    ],
+    "statementsInputsWitnessesUnchanged": true,
+    "addedActions": [],
+    "retiredActions": [],
+    "arrowsAdded": 0,
+    "arrowsRemoved": 0,
+    "frozenGraphFilesUnchanged": [
+      "blueprint/frozen.json",
+      "blueprint/frozen.lock.json",
+      "blueprint/frozen_layout.json",
+      "blueprint/layout_areas.json"
+    ],
+    "statusCountsBefore": {
+      "proved": 527,
+      "open": 76,
+      "conditional": 5
+    },
+    "allCompiledProjectSourcesMatchIntegration": 2980,
+    "rootConfigurationSha256": {
+      "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",
+      "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
+      "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    "originAudit": {
+      "declarations": 241,
+      "distinct_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "origins": 8,
+      "private": 128,
+      "required_public": 42
+    },
+    "statusCountsAfter": {
+      "proved": 528,
+      "open": 75,
+      "conditional": 5
+    }
   }
 }

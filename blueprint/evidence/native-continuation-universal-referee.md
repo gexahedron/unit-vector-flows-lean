@@ -2,30 +2,7 @@
 
 ## Review status
 
-This is a source-level mathematical and contract review of the attachment for
-`continuation-analysis--universal-onto`. The original seven-module deduction passed fresh
-strict compilation in run 47724082823 at source efa821b2ab5f7b64b61968f8f7fca73724c2719b;
-its audit enumerated 135 originating declarations, including 84 private declarations, and
-checked all 35 required public heads with only the three standard axioms.
-
-The same-section Fredholm predecessor is proved on main. Run10 subsequently passed all nine
-strict roots and the expanded audit for the earlier Readout/Actual attachment. A later
-mathematical contract review found that its moving endpoint conclusions omitted the original
-nonlinear boundary membership and tangent-plane identifications. That successful compilation
-therefore supplies historical evidence for its weaker statements, without closing the full
-original action.
-
-Run11 then checked the boundary-strengthened source but failed at a local proof-name
-collision in Actual. Seven unchanged implementations passed freshly; the exhaustive Audit
-was not reached. The two-identifier correction preserves every strengthened theorem contract.
-
-The corrected Actual source is frozen at
-`be48240431d2f43732c23279c4371350f8191c6ead60a04bbb355f65c69a9786`.
-Independent source reviews by `downstream_interface_review` and root **pass**. The same rich
-chart retains the original boundary facts alongside Fredholmness and surjectivity.
-**Fresh Run12 strict compilation of all nine roots, the exhaustive eight-origin/42-public-head
-audit, and final independent evidence/publication acceptance remain pending.** The original
-action remains Open; no final expected-review pin has been created.
+The source-level mathematical and original-section contract review passes. The exact nine-root strict build and exhaustive actual-origin audit have now passed independent artifact/receipt review; the accepted sources also match every project dependency and root configuration in this integration checkout. The compact endpoints retain one proved Fredholm witness; the moving endpoints construct one original chart and apply the proved Fredholm theorem to that same chart. Original moving boundary membership and both tangent-plane pullbacks remain in the returned tuple with the same section and operators, so the claimed universal-surjectivity action is Formalized. See [the independent build report](native-continuation-universal-build.json) and [the guarded integration report](native-continuation-universal-integration.json).
 
 The `paper_frontier` reviewer checked the generic surjectivity assembly, the physical parameter
 identification, the supported approximation argument, the existing section exporters, and the
@@ -37,8 +14,7 @@ in the contract-review JSON. The boundary correction and its initial review reco
 by `moving_boundary_attachment`; `downstream_interface_review` and root independently reviewed
 the frozen corrected source. Root maintains the Run11 compiler history and current source-pin
 update. Compiler and final document/publication acceptance are separate from the source approvals.
-Compiler fixes must preserve the contracts reviewed here; fill the acceptance section below
-from actual completed receipts before publication.
+The accepted sources preserve the contracts reviewed here; the completed independent evidence and integration guards are recorded below.
 
 ## Exact statement and predecessor inputs
 
@@ -299,17 +275,13 @@ The contract JSON preserves the exact root outcomes and guarded checkpoint ident
 failed run supplies diagnostic evidence and reusable verified progress, without granting
 acceptance to the corrected source or changing the original action.
 
-## Acceptance evidence to complete before publication
+## Accepted verification evidence
 
-- Independent source review of frozen strengthened Actual by `downstream_interface_review`
-  and root: **PASS**; source review supplies no kernel acceptance.
-- Fresh Run12 strict compilation of the exact strengthened nine-source package: **pending**.
-- Current import/source hash stability and complete retained build receipts: **pending**.
-- Fresh exhaustive eight-origin/42-public-head recursive-axiom audit, including every
-  originating private/generated declaration: **pending**.
-- Final independent document/publication and immutable hosted evidence review: **pending**.
-- Final expected-review pin and owned action promotion: **not performed**.
+- Exact proof source: c524d49de3d941a8c874ba062a84927b11e8fcb1.
+- All nine roots passed fresh strict compiler invocations with warnings treated as errors.
+- The exhaustive audit enumerates 241 actual-origin declarations (128 private declarations), in eight implementation origins, and guards all 42 required exported heads. Only propext, Classical.choice and Quot.sound occur recursively.
+- The independent build report authenticates the completed hosted artifact, the compiler recipe, every recursive project receipt and all six artifact parts for each fresh strict root.
+- All 2980 compiled project source files and the three root configurations match the exact integration checkout. Unrelated latest-main additions are permitted.
+- The ordinary blueprint builder validates the action/source audit, references, dependency graph and frozen layout. The integration report records its actual result and byte-preservation guards.
 
-The pending entries must be replaced with actual results and evidence references. Any
-substantive compiler-driven or mathematical contract change requires renewed source review;
-acceptance must not be inferred from this review or from historical Run10 success.
+The same-state Fredholm and native weak-zero chart actions were proved separately upstream. This contribution attaches the former to the literal original universal derivative. Regular-member selection, geometric index, compactification, gluing and the full Jain theorem retain their separate obligations. Historical failed runs remain failed and are not relabelled as successful.
