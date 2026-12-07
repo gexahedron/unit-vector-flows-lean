@@ -74,9 +74,10 @@ theorem data_eq_of_agreesAt {D D' : ContinuationData form}
     exact (h q.1).1 q.2
   · apply ContMDiffAlmostComplexStructureFamily.ext
     rintro ⟨z, x⟩ v
-    simpa only [ContMDiffAlmostComplexStructureFamily.tangentEndomorphism] using
-      congrArg (fun L : TangentSpace I x →L[ℝ] TangentSpace I x ↦ L v)
-        ((h z).2 x)
+    rw [← ContMDiffAlmostComplexStructureFamily.tangentEndomorphism_apply,
+      ← ContMDiffAlmostComplexStructureFamily.tangentEndomorphism_apply]
+    exact congrArg (fun L : TangentSpace I x →L[ℝ] TangentSpace I x ↦ L v)
+      ((h z).2 x)
 
 variable [FiniteDimensional ℝ E]
 
@@ -248,3 +249,4 @@ theorem compactRoundTrip_reverse_window (A B : StripData form)
   simpa only [add_sub_cancel_right] using h
 
 end JainFirst.Pairwise.NativeRelativeContinuation
+
