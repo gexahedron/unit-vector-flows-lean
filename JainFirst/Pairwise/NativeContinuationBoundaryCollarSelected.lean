@@ -143,8 +143,9 @@ theorem selectedCollar_eq_native (q : ChordInterval × ℝ) :
       nativeCollar W.outgoingProfile W.incomingProfile
         (movingBoundaryClock forward) u q := rfl
 
-/-- All full-product components of the actual selected collar are smooth in
-physical coordinates, including its seam and fixed side. -/
+/-- All full-product components of the actual selected band are smooth in
+physical coordinates up to each side. This does not assert smoothness of the
+adjoined square across its joining seam. -/
 theorem contMDiff_selectedCollar :
     ContMDiff 𝓘(ℝ, ℝ × ℝ)
       (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod
