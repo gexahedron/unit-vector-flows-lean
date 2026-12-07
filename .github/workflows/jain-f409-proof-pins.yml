@@ -1,0 +1,170 @@
+name: Validate immutable Jain proof pins f409
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/jain-f409-proof-pins.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: jain-f409-proof-pins-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.head_ref == 'codex/validate-jain-proof-pins-20261207-f409' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      JAIN_PROOF_SHA: ${{ matrix.proof_sha }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - proof: retained-unary-geometry
+            proof_sha: de7626954913f5e1b8acac6e6accdc97696fa660
+          - proof: base-index-two-breaking
+            proof_sha: e2d082bae9ead9f9f339f0741acf6aa52d20fe11
+    name: ${{ matrix.proof }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.proof_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record actual executed workflow and immutable proof source
+        id: control
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONTROL_SHA: ${{ github.workflow_sha }}
+          SOURCE_SHA: ${{ matrix.proof_sha }}
+          CONTROL_PATH: .github/workflows/jain-f409-proof-pins.yml
+        shell: bash
+        run: |
+          mkdir -p .lean-ci/evidence-f409
+          gh api "repos/${GITHUB_REPOSITORY}/contents/${CONTROL_PATH}?ref=${CONTROL_SHA}" > .lean-ci/workflow-content-response.json
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+          control_sha = os.environ['CONTROL_SHA']
+          source_sha = os.environ['SOURCE_SHA']
+          if not re.fullmatch(r'[0-9a-f]{40}', control_sha):
+              raise SystemExit('Missing or invalid actual workflow SHA')
+          head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          if head != source_sha:
+              raise SystemExit('Checkout is not the immutable proof pin')
+          validator = Path('ci/lean/validate_jain_f409.py').read_bytes()
+          validator_sha256 = hashlib.sha256(validator).hexdigest()
+          if validator_sha256 != 'aad8b746ebaf012f4f4fcc3e589cce6720835d444605e4246a37ad49f31291f5':
+              raise SystemExit('Validation wrapper differs from the independently reviewed source')
+          driver = Path('tools/lean/ci.py').read_bytes()
+          driver_blob = hashlib.sha1(b'blob ' + str(len(driver)).encode() + b'\0' + driver).hexdigest()
+          if driver_blob != '55c8876f993cbe6f9e2cff80b95c30e3c0c565dd':
+              raise SystemExit('Common driver differs from the reviewed pre-PR95 source')
+          response = json.loads(Path('.lean-ci/workflow-content-response.json').read_text())
+          if response['path'] != os.environ['CONTROL_PATH'] or response['encoding'] != 'base64':
+              raise SystemExit('Workflow response does not identify the expected file')
+          content = base64.b64decode(response['content'].replace('\n', ''), validate=True)
+          blob = hashlib.sha1(b'blob ' + str(len(content)).encode() + b'\0' + content).hexdigest()
+          if blob != response['sha']:
+              raise SystemExit('Executed-workflow blob identity mismatch')
+          evidence = Path('.lean-ci/evidence-f409')
+          (evidence / 'executed-workflow.yml').write_bytes(content)
+          identity = {
+              'repository': os.environ['GITHUB_REPOSITORY'],
+              'control_path': os.environ['CONTROL_PATH'],
+              'control_commit': control_sha,
+              'control_blob_sha': blob,
+              'control_sha256': hashlib.sha256(content).hexdigest(),
+              'source_commit': head,
+              'validator_sha256': validator_sha256,
+              'common_driver_blob_sha1': driver_blob,
+              'requested_source_commit': source_sha,
+              'event_commit': os.environ['GITHUB_SHA'],
+              'workflow_ref': os.environ['GITHUB_WORKFLOW_REF'],
+              'run_id': os.environ['GITHUB_RUN_ID'],
+              'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'acceptance': 'identity-only-no-proof-acceptance',
+          }
+          (evidence / 'executed-workflow-identity.json').write_text(json.dumps(identity, indent=2, sort_keys=True) + '\n')
+          print(json.dumps(identity, sort_keys=True))
+          PY
+      - name: Test build controls and private namespace isolation
+        run: |
+          python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
+          python3 ci/lean/validate_jain_f409.py self-test
+      - name: Reserve space on this disposable hosted runner
+        if: runner.environment == 'github-hosted'
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          python3 ci/lean/validate_jain_f409.py space --minimum-gib 24
+      - name: Install pinned compiler
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Compute common ABI key
+        id: key
+        run: echo "value=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Restore compatible incremental progress
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.key.outputs.value }}-${{ matrix.proof_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            lean-v1-${{ steps.key.outputs.value }}-${{ matrix.proof_sha }}-
+            lean-v1-${{ steps.key.outputs.value }}-
+      - name: Fetch and authenticate reviewed attempt-one checkpoint
+        if: steps.cache.outputs.cache-matched-key == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ci/lean/validate_jain_f409.py fetch
+      - name: Restore exact dependency sources and official mathlib cache
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+          python3 ci/lean/validate_jain_f409.py space --minimum-gib 8
+      - name: Plan exactly one reviewed contribution
+        id: plan
+        run: python3 ci/lean/validate_jain_f409.py plan --base origin/main
+      - name: Incremental dependency build with common tooling
+        run: python3 tools/lean/ci.py build --plan .lean-ci/plan.json --jobs 1 --memory-mib 8192
+      - name: Fresh owned roots, exhaustive audit, and independent contract check
+        shell: bash
+        run: |
+          set -o pipefail
+          lake env python3 ci/lean/validate_jain_f409.py fresh --memory-mib 8192 2>&1 | tee .lean-ci/fresh-f409.log
+      - name: Preserve incremental progress
+        if: always() && steps.key.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.key.outputs.value }}-${{ matrix.proof_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Export owned evidence and complete identity inventories
+        if: always() && steps.plan.outcome == 'success'
+        run: python3 ci/lean/validate_jain_f409.py export
+      - name: Upload source-pinned proof evidence
+        if: always() && steps.control.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: jain-f409-evidence-${{ matrix.proof_sha }}-${{ github.run_attempt }}
+          path: .lean-ci/evidence-f409
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: error
