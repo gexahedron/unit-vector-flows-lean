@@ -2296,15 +2296,24 @@
       "id": "face-pregluing",
       "title": "Preglue minimal-disc boundary faces",
       "statement": "Construct actual pregluings for the required marked minimal-disc boundary configurations.",
-      "status": "open",
+      "status": "proved",
       "needs": [
-        "face-list",
         "round-minimal-disc-charts"
       ],
       "files": [
-        "JainFirst/NativeInterface/V2/Gluing.lean"
+        "JainFirst/Native/NativeDiscFacePreglueFaces.lean",
+        "JainFirst/Native/NativeDiscFacePreglueOrdinary.lean",
+        "JainFirst/Native/NativeDiscFacePreglueTrineFibre.lean",
+        "JainFirst/Native/NativeDiscFacePreglueTrine.lean",
+        "JainFirst/Native/NativeDiscFacePreglueDomain.lean",
+        "JainFirst/Native/NativeDiscFacePreglueDomainEstimates.lean",
+        "JainFirst/Native/NativeDiscFacePreglueCutoff.lean",
+        "JainFirst/Native/NativeDiscFacePreglueMap.lean",
+        "JainFirst/Native/NativeDiscFacePreglueCompactification.lean",
+        "JainFirst/Native/NativeDiscFacePreglueFibre.lean",
+        "JainFirst/Native/NativeDiscFacePreglueConvergence.lean"
       ],
-      "evidence": "Critical-disc limiting geometry is proved; it is not a nodal pregluing construction.",
+      "evidence": "The explicit cutoff-Cayley insertion, original marked-disc representative and original Hamiltonian flow construct a continuous compactified native-square map at every positive scale for the complete original StationaryBubbleAt carrier, on either side. The same map is smooth on the closed strip, has the original full input/output chords and both original branes, is exactly the original chord outside the insertion region, and reads back the same disc on its rescaled core. The adapters cover every original ordinary stage including the empty stage and every endpoint fibre of the same selected local trine datum; the direct critical-configuration adapter retains an already selected disc without reselection. Face classification is not a premise of this universal construction. Weighted residuals, nonlinear correction, class surgery, collars and full-building convergence remain separate actions. Exact generic and paper-bound acceptance plus complete raw-contract review: evidence/native-disc-face-preglue-accepted.json; evidence/native-disc-face-preglue-paper-accepted.json.",
       "legacyId": "face-pregluing",
       "group": "Nonlinear gluing",
       "paper": "foundations",
@@ -2794,7 +2803,7 @@
       "id": "gluing-uniqueness--local-fullness",
       "title": "Make the coherent ordinary-stage gluing locally full in the native quotient",
       "statement": "For every ordinary-stage member P with its coherent correction family C (strip-gluing--stage-coherent-corrections) and every member b of the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included), with N_b the neck of gluing-uniqueness and g_{b,r} the native recovery of x_{b,r} (strip-gluing--stage-coherent-smooth-recovery): for every R > N_b and every open interval J ⊂ (N_b, ∞) containing R, the classes of g_{b,r}, r ∈ J, contain a neighbourhood of the class of g_{b,R} in the original native translation quotient of nonstationary strips of P(s) between the outer chords of b.",
-      "status": "open",
+      "status": "conditional",
       "needs": [
         "gluing-uniqueness",
         "gluing-smoothness--stage-coherent-native-continuity",
@@ -2804,37 +2813,73 @@
         "mixed-regularity--base-native-quotient-coverage"
       ],
       "files": [
-        "JainFirst/NativeInterface/V2/Gluing.lean",
-        "JainFirst/Pairwise/NativeSelectedStageNativeSlice.lean"
+        "JainFirst/Analysis/NativeCurveLocalFullness.lean",
+        "JainFirst/Native/StripChartIndexTwoRealCoordinate.lean",
+        "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessStage.lean",
+        "JainFirst/Native/StripChartKernelBoundRealCoordinate.lean",
+        "JainFirst/Pairwise/NativeBaseStageLocalFullnessKernel.lean",
+        "JainFirst/Pairwise/NativeBaseStageLocalFullnessProduct.lean",
+        "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessBase.lean",
+        "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessAllStages.lean",
+        "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessAudit.lean"
       ],
-      "evidence": "Not proved. Route (consult 024, Q3): the native quotient charts are one-dimensional at the index-two coherent recoveries; continuity and injectivity, expressed in those charts, give local openness by the one-dimensional form of invariance of domain. For one selected strip the small phase-zero zeros map continuously and injectively into the translation quotient (mixed-regularity--native-quotient-coverage, evidence; exists_selectedStage_nativeForwardSlice at NativeSelectedStageNativeSlice.lean:57). The consumer interface is NativeEndGluingAcceptance (NativeInterface/V2/Gluing.lean:36): a homeomorphism from a punctured parameter interval onto an open subset of the native quotient. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md. Update, 6 Dec (native quotient coverage): mixed-regularity--native-quotient-coverage is Formalized for the stages s ≠ ∅ only; the coverage of the native quotients of the base stage ∅ is the separate Open action mixed-regularity--base-native-quotient-coverage, now a direct input of this action. The forward slice cited above (exists_selectedStage_nativeForwardSlice) belonged to the earlier evidence of mixed-regularity--native-quotient-coverage and is not part of its restated proof. The restated action gives, at every nonstationary strip u of a stage s ≠ ∅, a realized chart whose quotient chart is a homeomorphism from the zeros on the slice onto an open neighbourhood of the class of u, and regular-zero coordinates of those zeros at u in the kernel of the sliced derivative, which is onto, so that its dimension is its index, the index of the full derivative minus one.",
+      "evidence": "The complete-carrier deduction is stageCorrection_allStages_localFullness and stageCorrection_allStages_isOpenEmbedding in NativeCoherentGluingLocalFullnessAllStages.lean. They consume the same StageCorrectionFamily, literal physical-map continuity, quotient injectivity and stageRecoveredFullIndexTwo on one later open ray. That definition matches the original retained selected-section derivative at proper stages and the exact fixed Qbase product derivative and centre at the base stage; it does not erase the base witness. The same original OriginalLocalPacket, universal BaseModelWeightCap and retained inequality δ < cap are inherited from the initial selection and the completed-correction hypotheses. No datum, weight, frame, zero, recovery, original full chord or base product family is reselected. At proper stages, the realized quotient chart restricts the exact selectedSection. At the base stage, exists_originalBaseKernelInjection_to_activeFactors and baseExterior_ker_finrank_le_two_of_retained_index_two inject the actual CompletedPhysicalSection kernel into the moving-factor kernel product and bound its dimension by the original retained product index two. Moving comparisons retain their exact factor indices; stationary comparisons use the existing weight-zero constant inverse only for kernel elimination. The native quotient chart restricts this actual completed section. Its actual normalized translation vector has slice value one and lies in the full kernel, proving that kernel has dimension at least one; full Fredholmness and surjectivity identify the index with its dimension. Nonisolation of the same continuous injective neck curve excludes full index one by the same actual-chart isolation theorem, so the actual native chart has full index two and a real coordinate. The real intermediate value theorem then gives neighbourhood images and an open embedding. No arbitrary chart-index invariance is assumed. Choose the existential injectivity neck once past C, nonstationarity and the common recovered-index threshold, restricting the same family. All ordinary stages and the entire original broken-configuration carrier are included; endpoint fullness and global collar coverage are separate. Conditional on the linked prerequisites still unfinished at publication and listed in conditionalOn. The six ordinary incoming dependencies are unchanged. Exact ten-root strict compilation, twenty-eight-head exhaustive audit and original-object/cap review evidence: evidence/native-coherent-local-fullness.json. Readable scope and proof review: evidence/native-coherent-local-fullness.md.",
       "group": "Nonlinear gluing",
       "paper": "foundations",
       "paperLabel": "Analytic foundations",
       "legacyId": "gluing-uniqueness",
-      "assumptions": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The one coherent family C, its exact native recoveries and the ray of gluing-uniqueness; the representatives have index one (strip-compactness--isolated-index-one), so local-index-gluing--stage-coherent-recovered-index-two applies to every member. The open ray (N_b, ∞) is used: an injective half-ray generally has no open image at its finite endpoint, and no fullness at the endpoint is claimed. Native quotient charts: mixed-regularity--native-quotient-coverage. Local fullness does not give the coverage of every sequence converging to the broken face (collar-coverage), the equivalence of the collar parameter with full convergence, the Sobolev realization or the coherence of overlapping collars, which stay separate actions on the same collars. The local trine datum is the separate action gluing-uniqueness--trine-local-fullness."
+      "assumptions": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The one coherent family C, its exact native recoveries and the ray of gluing-uniqueness; the representatives have index one (strip-compactness--isolated-index-one), so local-index-gluing--stage-coherent-recovered-index-two applies to every member. The open ray (N_b, ∞) is used: an injective half-ray generally has no open image at its finite endpoint, and no fullness at the endpoint is claimed. Native quotient charts: mixed-regularity--native-quotient-coverage. Local fullness does not give the coverage of every sequence converging to the broken face (collar-coverage), the equivalence of the collar parameter with full convergence, the Sobolev realization or the coherence of overlapping collars, which stay separate actions on the same collars. The local trine datum is the separate action gluing-uniqueness--trine-local-fullness.",
+      "conditionalOn": [
+        {
+          "node": "gluing-uniqueness",
+          "hypothesis": "Injectivity of the literal native quotient map of this same C on the chosen later open neck ray, with its exact nonstationary recoveries. Choose its existential neck once past the common recovered-index threshold; restrict the same family."
+        },
+        {
+          "node": "gluing-smoothness--stage-coherent-native-continuity",
+          "hypothesis": "Continuity of the literal compactified maps of these same C.nativeStrip recoveries in the original compact-open topology. The private same-C continuity adapter passes this exact hypothesis through the induced strip topology, nonstationary subtype and native quotient projection."
+        },
+        {
+          "node": "local-index-gluing--stage-coherent-recovered-index-two",
+          "hypothesis": "Full index two at the original weight for every recovery on that same ray: the exact retained selectedSection linearization at each proper stage, and the derivative at the retained centre of the original Qbase product chart at the base stage. The supplied Qbase family is fixed before the complete carrier and neck vary; index-one representatives are supplied by the already proved isolated-index-one action."
+        }
+      ]
     },
     {
       "id": "gluing-uniqueness--trine-local-fullness",
       "title": "Make the coherent local-S gluing locally full in the native quotient",
       "statement": "For the fixed local trine datum S with its coherent local-S correction family C (strip-gluing--trine-coherent-corrections) and every member b of the complete finite carrier of matching isolated pairs of S, with N_b the neck of gluing-uniqueness--trine-injectivity and g_{b,r} the native recovery of x_{b,r} (strip-gluing--trine-coherent-smooth-recovery): for every ℓ > N_b and every open interval J ⊂ (N_b, ∞) containing ℓ, the classes of g_{b,r}, r ∈ J, contain a neighbourhood of the class of g_{b,ℓ} in the original native translation quotient of nonstationary strips of S between the outer chords of b.",
-      "status": "open",
+      "status": "conditional",
       "needs": [
         "gluing-uniqueness--trine-injectivity",
         "gluing-smoothness--trine-coherent-native-continuity",
-        "local-index-gluing--trine-coherent-recovered-index-two",
+        "strip-gluing--trine-coherent-class-addition",
         "varying-vertex-data--native-quotient-coverage"
       ],
       "files": [
-        "JainFirst/NativeInterface/V2/Gluing.lean",
-        "JainFirst/Pairwise/TrineHeightGluingNativeCurve.lean"
+        "JainFirst/Analysis/NativeCurveLocalFullness.lean",
+        "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessTrine.lean",
+        "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessAudit.lean"
       ],
-      "evidence": "Not proved. Route (consult 024, Q3): the selected native quotient charts (varying-vertex-data--native-quotient-coverage) are one-dimensional at the index-two coherent recoveries (local-index-gluing--trine-coherent-recovered-index-two); continuity and injectivity, expressed in those charts, give local openness by the one-dimensional form of invariance of domain. Template for the earlier packets (preserved outside the active graph with collar-coverage--trine-exact-recovery-real-coordinate): exists_trineHeight_family_uniform_gluingNativeCurve (TrineHeightGluingNativeCurve.lean:35). The consumer interface is NativeEndGluingAcceptance (NativeInterface/V2/Gluing.lean:36). Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+      "evidence": "The same-C deduction is localFullness_of_originalPacket_pairClass in NativeCoherentGluingLocalFullnessTrine.lean. It consumes the original local packet, the cap inequality retained by that original before-datum selection, physical-map continuity, quotient injectivity and the coherent integral class-addition conclusion on one open neck ray. The existing theorem exists_trineHeight_family_uniform_gluingNativeIndex is applied directly to that same packet, cap, actual regionalZero/nativeStrip and original left/right branch representatives. It returns the certified spatial index-two witness; its exact spatial tube then supplies the native real coordinate, and the one-dimensional intermediate value theorem proves neighbourhood images. This does not infer a spatial chart from the erased arbitrary full-section index-two output. The direct dependency on that output is replaced by the actual class-addition input; the recovered-index action itself, its scope, owner and collar consumer are unchanged. The displayed cap is definitionally coherentNativeIndexCap of the initial coherent-index selection; its inequality is retained from that selection, not inferred from OriginalLocalPacket alone and not chosen again after F, a or δ. Choose the existential injectivity neck once past the common class-addition and nonstationarity thresholds; C, its native recoveries, full chords and weight are unchanged. Conditional exactly on the linked prerequisites still unfinished at publication and listed in conditionalOn. The ordinary all-stage case, endpoint fullness and global collar coverage remain separate. Exact strict-source, audit, cap-identity and original-object review evidence: evidence/native-coherent-local-fullness.json. Readable scope and proof review: evidence/native-coherent-local-fullness.md.",
       "group": "Nonlinear gluing",
       "paper": "foundations",
       "paperLabel": "Analytic foundations",
       "legacyId": "gluing-uniqueness",
-      "assumptions": "Same fixed selected local trine datum S = F.data a with its original positive weight δ and rate, the original before-datum cap κ with the proof δ < κ from the one original selection (retained, not replaced by a newly assumed bound or a second datum selector), the original fixed inverse family I, splice, chart, moving planes and alignments, and the complete finite carrier of matching isolated pairs, with the source identifications of gluing-smoothness--trine-spliced-source-identifications (fixed ambient readers; the local-S planes use fixed charts and need no twist). The one coherent family C (with the original cap proof δ < κ), its exact native recoveries and the ray of gluing-uniqueness--trine-injectivity. The open ray (N_b, ∞) is used and no fullness at the endpoint is claimed. Local fullness does not give the coverage of every sequence converging to the broken face, the equivalence of the collar parameter with full convergence, the Sobolev realization or the coherence of overlapping collars."
+      "assumptions": "Same fixed selected local trine datum S = F.data a with its original positive weight δ and rate, the original before-datum cap κ with the proof δ < κ from the one original selection (retained, not replaced by a newly assumed bound or a second datum selector), the original fixed inverse family I, splice, chart, moving planes and alignments, and the complete finite carrier of matching isolated pairs, with the source identifications of gluing-smoothness--trine-spliced-source-identifications (fixed ambient readers; the local-S planes use fixed charts and need no twist). The one coherent family C (with the original cap proof δ < κ), its exact native recoveries and the ray of gluing-uniqueness--trine-injectivity. The open ray (N_b, ∞) is used and no fullness at the endpoint is claimed. Local fullness does not give the coverage of every sequence converging to the broken face, the equivalence of the collar parameter with full convergence, the Sobolev realization or the coherence of overlapping collars.",
+      "conditionalOn": [
+        {
+          "node": "gluing-uniqueness--trine-injectivity",
+          "hypothesis": "Injectivity of the literal native quotient map of this same C on an admissible open neck ray, with the original nonstationary recoveries. Choose its existential threshold once past the common class-addition threshold; only restrict the same family."
+        },
+        {
+          "node": "gluing-smoothness--trine-coherent-native-continuity",
+          "hypothesis": "Continuity of the literal physical maps of the same regional zeros on that ray in the original compact-open topology; the theorem passes this to the original native translation quotient."
+        },
+        {
+          "node": "strip-gluing--trine-coherent-class-addition",
+          "hypothesis": "For each native recovery of this same C on the chosen ray, its integral polygon class equals the sum of the two original branch representatives. The existing native-index theorem at the same original packet and already retained before-datum cap constructs the certified spatial index-two witness from this class equality."
+        }
+      ]
     },
     {
       "id": "gluing-uniqueness--trine-phase-slices",
@@ -2935,21 +2980,33 @@
       "id": "gluing-smoothness--trine-coherent-native-continuity",
       "title": "Prove continuity of the coherent local-S physical maps",
       "statement": "Let C be the coherent local-S correction family of strip-gluing--trine-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of matching isolated pairs of the local trine datum S and every neck ℓ ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,ℓ} of the original completed offset section of the splice of b at ℓ, with the correction clause. For every member b, the literal physical maps of the zeros x_{b,ℓ} (the maps of the native recoveries of strip-gluing--trine-coherent-smooth-recovery) depend continuously on ℓ ≥ N as maps of the compactified square, for the compact-open topology, that is uniformly on the compactified square.",
-      "status": "open",
+      "status": "conditional",
       "needs": [
         "strip-gluing--trine-coherent-corrections",
         "gluing-smoothness--trine-spliced-source-identifications",
         "strip-gluing--trine-coherent-smooth-recovery"
       ],
       "files": [
-        "JainFirst/Pairwise/TrineHeightGluingSplicedSource.lean"
+        "JainFirst/Pairwise/TrineHeightGluingSplicedSource.lean",
+        "JainFirst/Pairwise/NativeTrineRegionalContinuityTube.lean",
+        "JainFirst/Pairwise/NativeTrineRegionalContinuity.lean",
+        "JainFirst/Pairwise/NativeTrineRegionalContinuityFamily.lean",
+        "JainFirst/Pairwise/NativeTrineRegionalContinuityLocal.lean",
+        "JainFirst/Pairwise/NativeTrineCoherentContinuity.lean",
+        "JainFirst/Pairwise/NativeTrineRegionalContinuityAudit.lean"
       ],
-      "evidence": "Not proved. It combines the continuity of the zeros of C in the fixed source coordinates (strip-gluing--trine-coherent-corrections) with the source identifications and their fixed ambient readers (TrineHeightGluingSplicedSourceData.continuous_ambient at TrineHeightGluingSplicedSource.lean:95). Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+      "evidence": "Accepted literal coherent-family application, 6 Dec 2026: the bridge obtains the required fixed-source coordinate continuity directly from C.continuous_carried by the original continuous subtype inclusion. It applies the regional full-square consumer to C.regionalZero, retaining the exact original packet, offset and selected correction, and proves continuity of the literal (originalPacket ...).tube.map (C.correction ...) on the entire compactified square. The same native recoveries are continuous, and their original quotient classes are continuous under supplied nonstationarity witnesses. The tube theorem retains its entire original radius; the generic local consumer also allows smaller actual open coordinate neighborhoods. No new coordinate-continuity, smooth-recovery, PDE or inverse-estimate premise is added by the intrinsic bridge. The same coherent producer and its sliced inverse are already Proved on main. Exact source, statement review and compiler evidence: evidence/native-trine-regional-continuity.md and evidence/native-trine-regional-continuity.json. `gluing-smoothness--trine-coherent-native-continuity` is Conditional only on `strip-gluing--trine-coherent-smooth-recovery` at latest-main pin 3f3bee042dd773171e6d99017050640a7c739b89. Existing needs and every adjacent action are unchanged. The clause records the separately owned application input, not a new analytic premise. Earlier review history: Not proved. It combines the continuity of the zeros of C in the fixed source coordinates (strip-gluing--trine-coherent-corrections) with the source identifications and their fixed ambient readers (TrineHeightGluingSplicedSourceData.continuous_ambient at TrineHeightGluingSplicedSource.lean:95). Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
       "group": "Nonlinear gluing",
       "paper": "foundations",
       "paperLabel": "Analytic foundations",
       "legacyId": "gluing-smoothness",
-      "assumptions": "Same fixed selected local trine datum S = F.data a with its original positive weight δ and rate, the original before-datum cap κ with the proof δ < κ from the one original selection (retained, not replaced by a newly assumed bound or a second datum selector), the original fixed inverse family I, splice, chart, moving planes and alignments, and the complete finite carrier of matching isolated pairs, with the source identifications of gluing-smoothness--trine-spliced-source-identifications (fixed ambient readers; the local-S planes use fixed charts and need no twist). The packets are those of the one coherent family C of strip-gluing--trine-coherent-corrections, selected once; a later neck restricts this same family. The conclusion is obtained by applying the local all-packet result to the packets of C; the field native_recovery of an earlier finite family is not inherited. The continuity is that of the original physical maps in the original compact-open topology."
+      "assumptions": "Same fixed selected local trine datum S = F.data a with its original positive weight δ and rate, the original before-datum cap κ with the proof δ < κ from the one original selection (retained, not replaced by a newly assumed bound or a second datum selector), the original fixed inverse family I, splice, chart, moving planes and alignments, and the complete finite carrier of matching isolated pairs, with the source identifications of gluing-smoothness--trine-spliced-source-identifications (fixed ambient readers; the local-S planes use fixed charts and need no twist). The packets are those of the one coherent family C of strip-gluing--trine-coherent-corrections, selected once; a later neck restricts this same family. The conclusion is obtained by applying the local all-packet result to the packets of C; the field native_recovery of an earlier finite family is not inherited. The continuity is that of the original physical maps in the original compact-open topology.",
+      "conditionalOn": [
+        {
+          "node": "strip-gluing--trine-coherent-smooth-recovery",
+          "hypothesis": "The smooth native recoveries of the same once-selected coherent family C, supplied by strip-gluing--trine-coherent-smooth-recovery, have their entire compactified-square maps equal to C's literal restored-offset physical maps. The original packets, corrections, offsets, full chord endpoints, weight and ray are retained; no recovery with a different physical map is substituted."
+        }
+      ]
     },
     {
       "id": "gluing-smoothness--proper-stage-spliced-source-identifications",
@@ -3016,7 +3073,7 @@
       "id": "gluing-smoothness--stage-coherent-native-continuity",
       "title": "Prove continuity of the coherent ordinary-stage physical maps",
       "statement": "Let C be the coherent correction family of strip-gluing--stage-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included) and every R ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,R} of the restored-offset completed equation of the retained framed restored preglue of the two representatives of b at R, with the correction clause. For every member b, the literal physical maps g_{b,R} of the zeros x_{b,R} (the maps of the native recoveries of strip-gluing--stage-coherent-smooth-recovery) depend continuously on R ≥ N as maps of the compactified square, for the compact-open topology, that is uniformly on the compactified square.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "strip-gluing--stage-coherent-corrections",
         "strip-gluing--stage-neck-continuous-frames",
@@ -3025,9 +3082,15 @@
       ],
       "files": [
         "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
-        "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/Interfaces.lean"
+        "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/Interfaces.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentContinuityTube.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentContinuityValues.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentContinuity.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentContinuityFamily.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentContinuityApplication.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentContinuityAudit.lean"
       ],
-      "evidence": "Not proved. It combines the continuity of the twisted zeros (strip-gluing--stage-coherent-corrections), the twisted source identifications (gluing-smoothness--proper-stage-spliced-source-identifications) and the neck continuity of the selected frames (strip-gluing--stage-neck-continuous-frames). The native recovery of a zero of a general family has literally the map of the restored chart at that zero (PairCorrectionFamily.nativeStrip at StageGluing/Recovery/General.lean:116). Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+      "evidence": "The actual published StageCoherentCorrectionFamily has continuous literal native maps on its original closed neck ray into continuous maps of the full compactified square, with the compact-open topology. continuous_nativeStrip_map in NativeOrdinaryCoherentContinuityApplication.lean applies the original retained-gauge coordinate continuity of K to the geometric recovery theorem; the closed- and open-ray corollaries restrict this same K. The complete carrier includes the base stage. No physical-map continuity premise, new gauge, or new family is introduced. Strict run 47737457994 at proof commit 1d3523cb444d772d524f7ac821d1b3bde323a6bc was accepted in blueprint/evidence/ordinary-coherent-20261206-d525/acceptance.json: 13 roots, 11 implementation origins, 49 required public heads (43 theorems and 6 definitions), with exact origins/kinds and exhaustive recursive standard-three axiom checks, including private/generated declarations. Run: https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47737457994. Every recorded prerequisite is proved in the integration checkout. The original statement, assumptions, full prerequisite list and frozen diagram are retained.",
       "group": "Nonlinear gluing",
       "paper": "foundations",
       "paperLabel": "Analytic foundations",
@@ -3079,7 +3142,7 @@
       "id": "gluing-convergence--stage-coherent-total-energy",
       "title": "Add the total energies of the coherent ordinary-stage recoveries",
       "statement": "Let C be the coherent correction family of strip-gluing--stage-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included) and every R ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,R} of the restored-offset completed equation of the retained framed restored preglue of the two representatives of b at R, with the correction clause. There is a neck N′ ≥ N, common to the complete finite carrier, such that for every member b and every R ≥ N′ the original total energy of the native recovery of x_{b,R} equals the sum of the original energies of the two components of b; and for every member these energies converge to that sum as R tends to infinity.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "strip-gluing--stage-coherent-smooth-recovery",
         "strip-gluing--stage-coherent-finite-energy",
@@ -3088,10 +3151,12 @@
         "strip-gluing--stage-coherent-corrections"
       ],
       "files": [
+        "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentRecovery.lean",
         "JainFirst/Unconditional/StageGluing/Recovery/GeneralInvariants.lean",
         "JainFirst/Pairwise/NativeBaseStagePreglueEnergy.lean"
       ],
-      "evidence": "Not proved for C. Every regional zero of every retained framed family at every stage, past a neck of that family, has exactly the sum of the two original energies (eventually_retainedFrames_nativeStrip_energy_add_allStage at NativeBaseStagePreglueEnergy.lean:70). The general family structure without the retained-correction field, StageCorrectionFamily (StageGluing/Recovery/General.lean:185), of which the published family is the instance AllStageCorrectionFamily.toGeneral (StageGluing/Recovery/General.lean:337), is on main since c1a8ab4; once C is constructed as an instance of it (with its slice and continuity data), General.totalEnergyAt (StageGluing/Recovery/GeneralInvariants.lean:247) (with the finiteness of the carrier) applies to it. The action stays Open until that application to C is made and checked. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+      "evidence": "One common later neck gives exact addition of the original total energies for the exact same recoveries, together with convergence to that sum along every cofinal filter of neck lengths. The literal native recovery of the same once-selected K.toGeneral is used throughout, with original P, StageWeight, retained frames, restored offset, exact zeros, ordered full chords and complete carrier including the empty stage. No replacement correction family or recovery is selected. The same original packet and regularity discharge carrier finiteness where needed; exists_applications uses one coherent K under the producer's original hypotheses. Exact strict implementation/audit acceptance and independent contract review: evidence/ordinary-coherent-applications-accepted.json.",
       "group": "Nonlinear gluing",
       "paper": "foundations",
       "paperLabel": "Analytic foundations",
@@ -3123,7 +3188,7 @@
       "id": "collar-coverage--broken-collar",
       "title": "Construct broken-strip quotient collars",
       "statement": "For every required pair Q and every contributing broken pair in its full original carrier, construct coherent homeomorphic collars in the original native translation quotient, realized by the exact physical maps of the one coherent correction family of Q (strip-gluing--stage-coherent-corrections for an ordinary stage P(s), strip-gluing--trine-coherent-corrections for S).",
-      "status": "open",
+      "status": "conditional",
       "needs": [
         "gluing-uniqueness",
         "gluing-smoothness--trine-spliced-source-identifications",
@@ -3151,14 +3216,72 @@
         "mixed-regularity--base-native-quotient-coverage"
       ],
       "files": [
-        "JainFirst/NativeInterface/V2/Gluing.lean"
+        "JainFirst/NativeInterface/V2/Gluing.lean",
+        "JainFirst/Pairwise/NativeCoherentBrokenCollar.lean",
+        "JainFirst/Pairwise/NativeCoherentBrokenCollarAssembly.lean",
+        "JainFirst/Pairwise/NativeCoherentBrokenCollarAudit.lean",
+        "JainFirst/Pairwise/NativeCoherentBrokenCollarInitialSelection.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentCollar.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentCollarSelected.lean",
+        "JainFirst/Pairwise/NativeTrineCoherentCollar.lean",
+        "JainFirst/Pairwise/NativeTrineCoherentCollarSelected.lean"
       ],
-      "evidence": "Open construction of coherent native correction choices and a homeomorphism from a punctured parameter interval onto an open subset of the original native quotient for each required broken pair. It must retain the actual original maps, full endpoints, classes and selected witnesses. Sequence coverage is the separate collar-coverage action; equivalence with FullConverges and the original Sobolev realization are separate actions on these same collars. The original realization supplies the identical-frame instance of the native norm-comparison clauses. The pointwise exact-recovery and C0 source-identification theorems do not construct coherent packets, injectivity, openness or a collar. Local-S reapplication boundary: TrineKleinHilbertHeightNativeGluing.lean:87-100 chooses κ before the compatible datum through the original min(β,κ) selection and uses the resulting δ<κ proof. TrineHeightGluingNativeIndex.lean:91-124 requires that proof together with the same actual all-strip regularity and chain additivity, and its eventual conclusion quantifies over every actual packet C and every exact native recovery. Therefore a coherent-packet construction at the same F,a,δ,rate must retain/export the original selection cap proof and explicitly reinstantiate the all-C regular/index, energy, class/weight, nonstationarity and compact-escape ancestors for its actual packets, then repack the complete original carrier at a common later threshold while retaining all existing fields and coefficient-uniform bounds. Same selected values alone neither transfer old A.native_recovery nor imply δ<κ. The original cap is not replaced by a newly assumed bound or a second datum selector; if its proof is not exposed by the retained interface, that retention/repacking step remains Open. The S cap is not a P attachment, and none of these conditional consequences supplies the still-required actual native recovery. No new premise, collar weakening or Green credit is introduced. Update, 6 Dec 2026 (decision of consult 024, Q3): the recovery, index and convergence inputs are the applications to the coherent correction families (strip-gluing--stage-coherent-corrections, strip-gluing--trine-coherent-corrections), with the continuity of their physical maps (gluing-smoothness--stage-coherent-native-continuity, gluing-smoothness--trine-coherent-native-continuity), their nonstationarity (strip-gluing--stage-coherent-nonstationarity, strip-gluing--trine-coherent-nonstationarity), injectivity (gluing-uniqueness, gluing-uniqueness--trine-injectivity) and local fullness (gluing-uniqueness--local-fullness, gluing-uniqueness--trine-local-fullness). Preserved outside the active graph: the published pointwise applications left without an active consumer, the earlier local-S real-coordinate and index attachments and the corrected Neumann right inverse of the earlier local-S packets. The boundary weights of these collars must also be those of the same C: the decision rewires pair-square--boundary-weight-identity to the coherent class and weight applications (strip-gluing--stage-coherent-class-addition and a coherent local-S native weight product, to be added with that rewiring); that action belongs to another lane and is not edited by this change, so its current inputs strip-gluing--stage-class-addition and strip-gluing--trine-native-weight-product, which concern the published pointwise families, remain until then (owner's decision, 6 Dec 2026). Update, 6 Dec (native quotient coverage): mixed-regularity--native-quotient-coverage is Formalized for the stages s ≠ ∅ only; the coverage of the native quotients of the base stage ∅ is the separate Open action mixed-regularity--base-native-quotient-coverage, now a direct input of this action.",
+      "evidence": "Accepted exact-source coherent broken-collar construction at 4f7368f19dd0fb0f637d6dfeeb7795edbfab1a3f. The end-to-end exists_selectedCommonCollars theorem makes one original local selection below all before-datum caps, retains its original packet, positive delta, rate, pairGap, pairAcceptance, offCenter, physical slices, sliced inverse and coherent trine family, and obtains an actual regular ordinary member and its coherent family at the same F, a and delta. The original rate remains in that retained selection and packet; the ordinary StageCorrectionFamily is not separately indexed by a rate. The named normalized base product and its relative-index registration are retained literally. Over the complete original trine and all-stage ordinary carriers, including the empty base, one common positive later neck gives a homeomorphism from Ioo 0 (1/N) onto an open subset of the original full-chord native translation quotient. The forward map is the exact native recovery at R=1/t of those same coherent families, with original class and exact energy addition. Restrictions to any later common neck retain the same corrections and maps. No supplied collar, continuity, injectivity, index, class, energy or initial-provenance conclusion is added to the final existence theorem. Exact compiler acceptance records eight fresh strict roots and forty-eight output parts, and the exhaustive actual-origin audit records seven implementation origins and fifty-two required public heads (thirty-eight theorems, ten definitions and four structures), with only the standard three recursive axioms. The full consumed project source and configuration inventory is checked against this checkout; official external caches and inherited project receipt/output linkage retain the explicit acceptance report's trust boundary. Application status remains Conditional on every unfinished direct route input listed in conditionalOn; these are preserved graph prerequisites, not new supplied geometric conclusions in the Lean end-to-end theorem. All twenty-four incoming arrows are preserved, including the physical jet and compact-escape route inputs. This punctured-collar contribution does not promote sequence coverage, FullConverges equivalence, the original Sobolev realization, overlap coherence, disc collars, full NativeEndGluingAcceptance, boundary weights, compactification or the final graph theorem. The original statement, assumptions and selected witnesses are unchanged. Compiler run 47761472850, attempt 1; evidence evidence/native-coherent-broken-collars-4f7368f19dd0.accepted.json; independent action review evidence/native-coherent-broken-collars-4f7368f19dd0.action-review.json; original action history atomic/history/native-coherent-broken-collars-4f7368f19dd0-before.json.",
       "legacyId": "collar-coverage",
       "group": "Nonlinear gluing",
       "paper": "foundations",
       "paperLabel": "Analytic foundations",
-      "assumptions": "Q ranges over the fixed selected local trine datum S=F.data a and every required ordinary stage P(s), with its original D,H,J, boundary labels and complete parametrized end chords. Retain the same F,a, positive original δ and rate, original component representatives/maps, branch data L,R,I, alignments, B, splice construction and complete finite broken-pair carrier. One common later neck threshold and all bounds are fixed before the varying neck and all coefficient characters. The coherent correction families are those constructed and selected once by strip-gluing--stage-coherent-corrections (every P(s)) and strip-gluing--trine-coherent-corrections (S), without reselecting F,a,δ,rate or the original component maps; no continuity upgrade of arbitrary pointwise choices is assumed, and no identification with an earlier pointwise family (the published allStageCorrectionFamily or the earlier finite local-S family A) is made. For the local-S native-index attachment, retain the original before-datum cap and the proof δ<κ from the one original selected construction; same F,a,δ,rate or δ>0 alone does not establish that inequality. A changed coherent packet family must be repackaged by reapplying the actual all-C ancestor theorems with their retained hypotheses and proofs at a common later threshold, not by inheriting the old A.native_recovery field. Retaining/exporting the original cap proof and performing those applications are construction work, not new supplied conclusions. The collar construction selects the coherent correction family C (strip-gluing--stage-coherent-corrections for P(s), strip-gluing--trine-coherent-corrections for S); it does not quantify over an arbitrary previously retained pointwise family while using different maps in its proof. From that selection on, the collars, classes, weights, convergence, overlap maps and boundary identities all use the same C, its exact physical maps and restrictions of its thresholds."
+      "assumptions": "Q ranges over the fixed selected local trine datum S=F.data a and every required ordinary stage P(s), with its original D,H,J, boundary labels and complete parametrized end chords. Retain the same F,a, positive original δ and rate, original component representatives/maps, branch data L,R,I, alignments, B, splice construction and complete finite broken-pair carrier. One common later neck threshold and all bounds are fixed before the varying neck and all coefficient characters. The coherent correction families are those constructed and selected once by strip-gluing--stage-coherent-corrections (every P(s)) and strip-gluing--trine-coherent-corrections (S), without reselecting F,a,δ,rate or the original component maps; no continuity upgrade of arbitrary pointwise choices is assumed, and no identification with an earlier pointwise family (the published allStageCorrectionFamily or the earlier finite local-S family A) is made. For the local-S native-index attachment, retain the original before-datum cap and the proof δ<κ from the one original selected construction; same F,a,δ,rate or δ>0 alone does not establish that inequality. A changed coherent packet family must be repackaged by reapplying the actual all-C ancestor theorems with their retained hypotheses and proofs at a common later threshold, not by inheriting the old A.native_recovery field. Retaining/exporting the original cap proof and performing those applications are construction work, not new supplied conclusions. The collar construction selects the coherent correction family C (strip-gluing--stage-coherent-corrections for P(s), strip-gluing--trine-coherent-corrections for S); it does not quantify over an arbitrary previously retained pointwise family while using different maps in its proof. From that selection on, the collars, classes, weights, convergence, overlap maps and boundary identities all use the same C, its exact physical maps and restrictions of its thresholds.",
+      "conditionalOn": [
+        {
+          "node": "gluing-uniqueness",
+          "hypothesis": "On one common later neck for the complete original AllStageBrokenConfigurations carrier, the native quotient ray of the same ordinary coherent family C is injective in neck length, including the empty base stage, with the original full outer chords."
+        },
+        {
+          "node": "gluing-uniqueness--local-fullness",
+          "hypothesis": "For every ordinary member b, the same native quotient ray of C is locally full in the original quotient topology at every sufficiently large neck, using the actual full derivative index two and the exact retained base/proper native quotient charts."
+        },
+        {
+          "node": "gluing-uniqueness--trine-injectivity",
+          "hypothesis": "On one common later neck for the complete original TrineHeightBrokenConfigurations carrier, the original quotient ray of the same retained coherent trine family is injective in neck length."
+        },
+        {
+          "node": "gluing-uniqueness--trine-local-fullness",
+          "hypothesis": "For every original trine broken pair, the native quotient ray of the same retained coherent family is locally full on its common tail, at the retained original weight and native-index cap."
+        },
+        {
+          "node": "strip-gluing--trine-coherent-smooth-recovery",
+          "hypothesis": "Every original regional zero of the same coherent trine family has its smooth native recovery with full map equal to its literal restored-offset original packet map, retaining full chords, boundaries, offsets and correction."
+        },
+        {
+          "node": "strip-gluing--trine-coherent-finite-energy",
+          "hypothesis": "The exact native recoveries of the same coherent trine family have finite energy for the original local-S datum."
+        },
+        {
+          "node": "gluing-convergence--trine-coherent-total-energy",
+          "hypothesis": "At a later neck common to the complete original trine carrier, each same-C native recovery has energy equal to the sum of its original isolated component energies."
+        },
+        {
+          "node": "gluing-convergence--trine-coherent-physical-jets",
+          "hypothesis": "The physical jets of the exact native recoveries of the same coherent trine family converge to its original component maps in the stated shifted coordinates, retaining the original datum, correction family and weight."
+        },
+        {
+          "node": "local-index-gluing--trine-coherent-recovered-index-two",
+          "hypothesis": "The exact coherent trine native recoveries have original full native index two after applying the genuine native-index theorem at the retained initial before-datum cap and the same original regularity and chain-additivity fields."
+        },
+        {
+          "node": "gluing-smoothness--trine-coherent-native-continuity",
+          "hypothesis": "The full compactified-square physical maps of the same coherent trine family vary continuously along the original neck ray; the native recovered maps are literally those physical maps."
+        },
+        {
+          "node": "strip-gluing--trine-coherent-nonstationarity",
+          "hypothesis": "There is one later neck common to the complete original trine broken-pair carrier beyond which the exact native recoveries of the same coherent family are nonstationary."
+        },
+        {
+          "node": "collar-coverage--trine-coherent-compact-escape",
+          "hypothesis": "For arbitrary compact subsets of the original full-chord native quotients, the exact recoveries of the same coherent trine family lie outside them at one later common neck, beyond the retained nonstationarity threshold."
+        }
+      ]
     },
     {
       "id": "collar-coverage--disc-collar",
@@ -3221,7 +3344,7 @@
       "id": "collar-coverage--trine-coherent-compact-escape",
       "title": "Make the coherent local-S recoveries escape compact quotients",
       "statement": "Let C be the coherent local-S correction family of strip-gluing--trine-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of matching isolated pairs of the local trine datum S and every neck ℓ ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,ℓ} of the original completed offset section of the splice of b at ℓ, with the correction clause. For every pair of chords and every compact subset K of the original unbroken native quotient of nonstationary strips of S between them, there is a neck N′, past the neck of strip-gluing--trine-coherent-nonstationarity and common to the complete finite carrier, such that for every member b with these outer chords and every ℓ ≥ N′ the class of the native recovery of x_{b,ℓ} lies outside K.",
-      "status": "open",
+      "status": "conditional",
       "needs": [
         "strip-gluing--trine-coherent-corrections",
         "strip-gluing--trine-coherent-nonstationarity",
@@ -3234,14 +3357,22 @@
         "JainFirst/Pairwise/NativeTrineRegionalEscape.lean",
         "JainFirst/Pairwise/NativeTrineRegionalEscapeFinite.lean",
         "JainFirst/Pairwise/NativeTrineRegionalEscapeSelected.lean",
-        "JainFirst/Pairwise/NativeTrineRegionalEscapeAudit.lean"
+        "JainFirst/Pairwise/NativeTrineRegionalEscapeAudit.lean",
+        "JainFirst/Pairwise/NativeTrineCoherentEscape.lean",
+        "JainFirst/Pairwise/NativeTrineRegionalContinuityAudit.lean"
       ],
-      "evidence": "Not proved for C. For the earlier finite family one later common neck avoids each prescribed compact set (TrineHeightNativeGluingFiniteFamilyData.exists_neck_recoveredStrip_outside_compacts at NativeTrineCorrectionFinite.lean:115), from the shifted C0 convergence (gluing-convergence--closed-window-c0) and the finiteness of the isolated fibres (varying-vertex-data--selected-whole-fibres). The slice inverses of C generally have a bound M larger than the original inverse bound of I, so the packets of C are in general not correction packets of I and the all-packet theorem does not apply to them literally: it is re-applied to the packets of C (by an additive generalization over the inverse bound that keeps the splice, chart, moving planes and alignments of I, or by re-proof), and that re-application is the content of this action. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md. Supporting result, 6 Dec 2026: the independently accepted original regional-zero proof derives two separated physical windows under any common correction-norm envelope tending to zero and excludes every compact subset of the original unbroken native translation quotient. The complete-carrier theorem preserves the same supplied regional family A, every zero, full chord pair, original positive weight and supplied nonstationarity threshold, restricting only to one later common neck. originalLocalPacket_regionalFamily_exists_neck_quotient_outside_compacts discharges carrier finiteness from the same OriginalLocalPacket and its actual four-chord equivalence, with no second datum or correction selection and no comparison with the old inverse bound. This supplies the inverse-independent compact-escape implication. The coherent C has not been constructed or literally identified with A by this result; the complete stated action remains Open. Supporting source, mathematical review and strict compiler evidence: evidence/native-trine-regional-escape.md and evidence/native-trine-regional-escape.json.",
+      "evidence": "Accepted literal coherent-family application, 6 Dec 2026: the bridge applies the regional compact-escape theorem to C.toRegionalFamily, whose packet, offset, correction, branch geometry and neck are the original selected ones by definitional equality. For the same OriginalLocalPacket, original positive weight and rate, every member of the complete broken-pair carrier and arbitrary compact sets in the original full-chord native quotients are covered. The theorem preserves the supplied nonstationarity threshold and witnesses and only takes a later common neck. A companion derives a common nonstationarity threshold from C and the original packet without changing that adjacent action's status. No comparison with the old inverse bound or new family selection is required. The same coherent producer and its sliced inverse are already Proved on main. This consumer proof does not claim injectivity, fullness, properness or a collar. Exact source, statement review and compiler evidence: evidence/native-trine-regional-continuity.md and evidence/native-trine-regional-continuity.json. `collar-coverage--trine-coherent-compact-escape` is Conditional only on `strip-gluing--trine-coherent-nonstationarity` at latest-main pin 3f3bee042dd773171e6d99017050640a7c739b89. Existing needs and every adjacent action are unchanged. The clause records the separately owned application input, not a new analytic premise. Earlier review history: Not proved for C. For the earlier finite family one later common neck avoids each prescribed compact set (TrineHeightNativeGluingFiniteFamilyData.exists_neck_recoveredStrip_outside_compacts at NativeTrineCorrectionFinite.lean:115), from the shifted C0 convergence (gluing-convergence--closed-window-c0) and the finiteness of the isolated fibres (varying-vertex-data--selected-whole-fibres). The slice inverses of C generally have a bound M larger than the original inverse bound of I, so the packets of C are in general not correction packets of I and the all-packet theorem does not apply to them literally: it is re-applied to the packets of C (by an additive generalization over the inverse bound that keeps the splice, chart, moving planes and alignments of I, or by re-proof), and that re-application is the content of this action. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md. Supporting result, 6 Dec 2026: the independently accepted original regional-zero proof derives two separated physical windows under any common correction-norm envelope tending to zero and excludes every compact subset of the original unbroken native translation quotient. The complete-carrier theorem preserves the same supplied regional family A, every zero, full chord pair, original positive weight and supplied nonstationarity threshold, restricting only to one later common neck. originalLocalPacket_regionalFamily_exists_neck_quotient_outside_compacts discharges carrier finiteness from the same OriginalLocalPacket and its actual four-chord equivalence, with no second datum or correction selection and no comparison with the old inverse bound. This supplies the inverse-independent compact-escape implication. The coherent C has not been constructed or literally identified with A by this result; the complete stated action remains Open. Supporting source, mathematical review and strict compiler evidence: evidence/native-trine-regional-escape.md and evidence/native-trine-regional-escape.json.",
       "group": "Nonlinear gluing",
       "paper": "foundations",
       "paperLabel": "Analytic foundations",
       "legacyId": "collar-coverage",
-      "assumptions": "Same fixed selected local trine datum S = F.data a with its original positive weight δ and rate, the original before-datum cap κ with the proof δ < κ from the one original selection (retained, not replaced by a newly assumed bound or a second datum selector), the original fixed inverse family I, splice, chart, moving planes and alignments, and the complete finite carrier of matching isolated pairs, with the source identifications of gluing-smoothness--trine-spliced-source-identifications (fixed ambient readers; the local-S planes use fixed charts and need no twist). The packets are those of the one coherent family C of strip-gluing--trine-coherent-corrections, selected once; a later neck restricts this same family. The conclusion is obtained by applying the local all-packet result to the packets of C; the field native_recovery of an earlier finite family is not inherited. Positive rate and nonnegative original weight; the compact sets are arbitrary compact subsets of the original quotient spaces. Nonstationarity past the neck of strip-gluing--trine-coherent-nonstationarity is that action, not a conclusion here. No properness, injectivity or collar is concluded."
+      "assumptions": "Same fixed selected local trine datum S = F.data a with its original positive weight δ and rate, the original before-datum cap κ with the proof δ < κ from the one original selection (retained, not replaced by a newly assumed bound or a second datum selector), the original fixed inverse family I, splice, chart, moving planes and alignments, and the complete finite carrier of matching isolated pairs, with the source identifications of gluing-smoothness--trine-spliced-source-identifications (fixed ambient readers; the local-S planes use fixed charts and need no twist). The packets are those of the one coherent family C of strip-gluing--trine-coherent-corrections, selected once; a later neck restricts this same family. The conclusion is obtained by applying the local all-packet result to the packets of C; the field native_recovery of an earlier finite family is not inherited. Positive rate and nonnegative original weight; the compact sets are arbitrary compact subsets of the original quotient spaces. Nonstationarity past the neck of strip-gluing--trine-coherent-nonstationarity is that action, not a conclusion here. No properness, injectivity or collar is concluded.",
+      "conditionalOn": [
+        {
+          "node": "strip-gluing--trine-coherent-nonstationarity",
+          "hypothesis": "The common nonstationarity threshold and pointwise nonstationarity witnesses for the native recoveries of the same once-selected coherent family C, as specified by strip-gluing--trine-coherent-nonstationarity. Compact escape starts beyond that supplied threshold and retains its exact witnesses, original datum, packets, zeros, weight, full chord pairs and native quotient."
+        }
+      ]
     },
     {
       "id": "ordinary-index-two-bubble-control",
@@ -3455,11 +3586,14 @@
       "id": "local-index-gluing--disc-face-index",
       "title": "Compute the minimal-disc smoothing index",
       "statement": "Every genuine native smoothing at a required stationary-main Maslov-two disc face has retained full strip Fredholm index two.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "round-minimal-disc-charts",
         "mixed-regularity--stationary-index-zero",
-        "local-index-gluing--proper-stage"
+        "local-index-gluing--proper-stage",
+        "face-pregluing",
+        "capped-weights--proper-stage-controls",
+        "local-index-gluing--base-stage"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Analysis.lean",
@@ -3470,14 +3604,33 @@
         "JainFirst/Unconditional/DiscFaceIndex/Interfaces.lean",
         "JainFirst/Unconditional/DiscFaceIndex/Main.lean",
         "JainFirst/Unconditional/DiscFaceIndex/ClassIndexTwo.lean",
-        "JainFirst/Unconditional/DiscFaceIndex/Audit.lean"
+        "JainFirst/Unconditional/DiscFaceIndex/Audit.lean",
+        "JainFirst/Unconditional/DiscClassSurgery/Controls.lean",
+        "JainFirst/Unconditional/DiscClassSurgery/General.lean",
+        "JainFirst/Unconditional/DiscClassSurgery/Uniform.lean",
+        "JainFirst/Unconditional/DiscClassSurgery/Ordinary.lean",
+        "JainFirst/Unconditional/DiscClassSurgery/Trine.lean",
+        "JainFirst/Unconditional/DiscClassSurgery/Audit.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/SmoothingSelectedIndex.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/SmoothingBaseIndex.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/SmoothingTrineIndex.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/SmoothingOrdinary.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/SmoothingTrine.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/Smoothing.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/SmoothingAudit.lean",
+        "JainFirst/Floer/NativeStripBoundaryDiscMainComponent.lean",
+        "JainFirst/Floer/NativeStripUpperDiscMainComponent.lean",
+        "JainFirst/Native/NativeDiscFacePreglueOrdinary.lean",
+        "JainFirst/Native/NativeDiscFacePreglueTrineFibre.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentIndexClass.lean",
+        "JainFirst/Pairwise/NativeBaseStageRelativeInitialOrdinarySelection.lean"
       ],
-      "evidence": "Open actual native smoothing-index attachment. StripIndexRealization fixes full versus quotient indices; StationaryOperatorRegularity fixes stationary full index0; DiscEndpointChart fixes raw n+2, one-marked n and endpoint rank. Their matching/smoothing bookkeeping gives full index2, but the cited contracts do not prove the required gluing theorem. Update, 5 Dec (survey, tracked in blueprint/evidence/stage-gluing-correction-referee.md; not refereed): not closable now. No Lean object exists for a genuine native smoothing supplied by the correction family (face-pregluing, face-pregluing--disc-residual and face-pregluing--disc-corrections are Open and define nothing), and the one fact the index needs about a smoothing — its original class is the stationary class plus the attached disc class — is concluded by no action. No gluing theorem is needed for the index itself: with that class identity, the relative index formula of local-index-gluing--proper-stage and the retained index zero of the stationary strip (mixed-regularity--stationary-index-zero) give retained index two for P(s), s ≠ ∅ (proved as an implication; see the update of 5 Dec below). Lean shapes (JainFirst/Unconditional/DiscFaceIndex/Interfaces.lean): StationaryRetainedIndexZero, LowerDiscFaceClassIndexTwo and UpperDiscFaceClassIndexTwo are proved; DiscFaceIndexFor for the genuine family and its missing inputs LowerDiscFaceSmoothingClass, UpperDiscFaceSmoothingClass are not. The route uses local-index-gluing--proper-stage, mixed-regularity--stationary-index-zero and a class-addition action for disc-face corrections, which does not exist yet; disc-index and strip-fredholm enter only through local-index-gluing--proper-stage. The Open capped-weights--proper-stage-controls states the same class identity for compactness sequences at proper-stage first-disc faces, not for the smoothings of a correction family. The base stage has no retained section. This covers the stages P(s), s ≠ ∅ only. For Q = S the same bookkeeping would use the trine-height relative and chain index theorems, whose weights are chosen by separate existential statements; whether the accepted S weight lies below them is unchecked. Update, 5 Dec (implication proved): for P(s), s ≠ ∅, a strip with the ends of a chord z whose original class is the class of the stationary strip at z plus the disc class of an element of the Maslov-two evaluation fibre on the vertex brane at z(0) or on the stage brane at z(1) (only its class, of Maslov number two, is used) has retained index two (lowerDiscFaceClassIndexTwo, upperDiscFaceClassIndexTwo, JainFirst/Unconditional/DiscFaceIndex/Main.lean), from the relative index formula of local-index-gluing--proper-stage and the retained index zero of the stationary strip (mixed-regularity--stationary-index-zero). No strip with such a class is supplied by any proved action: this action still needs the genuine smoothing family of the correction and the class of each smoothing (Lean shapes LowerDiscFaceSmoothingClass, UpperDiscFaceSmoothingClass; with them discFaceIndexFor_of_lowerSmoothingClass and discFaceIndexFor_of_upperSmoothingClass give the statement for the family).",
+      "evidence": "Formalized, strictly compiled with a three-axiom audit. A genuine native smoothing of a disc face at a node and a scale ε is a native strip with both full ends the chord of the face whose compactified map is within distance r, at every point of the compact square, of the published fibre preglue of that face (face-pregluing) at that node and scale: IsOrdinaryDiscFaceSmoothing (JainFirst/Unconditional/DiscFaceIndex/SmoothingOrdinary.lean:73) for a stage face, IsTrineDiscFaceSmoothing (JainFirst/Unconditional/DiscFaceIndex/SmoothingTrine.lean:54) for a face of the local trine datum. Existence of smoothings is not asserted. Whole scope at the one selection: selectedWeightOrder_discFaceSmoothing_indexTwo (JainFirst/Unconditional/DiscFaceIndex/Smoothing.lean:59), for generic height axes and 0 < εL < π, gives the data of the published initial ordinary weight selection (selectedWeightOrder_with_originalPacket_and_registeredBaseRelativeIndices (JainFirst/Pairwise/NativeBaseStageRelativeInitialOrdinarySelection.lean:52) of local-index-gluing--base-stage: the cap, the weight δ, the local trine datum S = F.data aL with its original local packet and local relative chain law, StageWeight for every member P, and for every P the one retained base product choice Q P with its registered relative evidence) and, on those same data, for every face of S and of every stage s of every member P (the empty stage included), both sides, every chord, every element of the Maslov-two evaluation fibre and every node: constants ε₁ > 0 and r > 0, chosen before the scale and the strip, such that every genuine smoothing of size < r at a scale ε < ε₁ has retained full index two. The index objects are the retained ones. Stage s ≠ ∅: the index of the derivative at zero of (selectedSection G φ P hw hs g).chart.sectionMap, as in local-index-gluing--proper-stage and mixed-regularity--stationary-index-zero. Stage ∅: the index of the derivative of the retained base product chart (Q z z g).chart.sectionMap at its centre, as in local-index-gluing--base-stage; retainedIndex (JainFirst/Pairwise/NativeOrdinaryCoherentIndexClass.lean:54) reads both. S: TrineNativeIndexTwo (JainFirst/Unconditional/DiscFaceIndex/SmoothingTrineIndex.lean:73) — there is a certified product transport T with TrineSpatialSectionHasIndex g T δ 2, and every certified realization of g at δ has index 2. Proper stages need no selection: ordinaryDiscFaceSmoothingIndexTwo (JainFirst/Unconditional/DiscFaceIndex/SmoothingOrdinary.lean:108) holds for every member P, every δ with StageWeight, every stage s ≠ ∅, every chord, side, fibre element and node, with no other hypothesis (sequence form: ordinarySmoothing_eventually_index_eq_two (JainFirst/Unconditional/DiscFaceIndex/SmoothingOrdinary.lean:91)). Base stage: baseDiscFaceSmoothingIndexTwo (JainFirst/Unconditional/DiscFaceIndex/SmoothingOrdinary.lean:213) for every choice Q of retained base product charts with RetainedBaseRelativeEvidence; every stage at once on the same Q: ordinaryDiscFaceSmoothingRetainedIndexTwo (JainFirst/Unconditional/DiscFaceIndex/SmoothingOrdinary.lean:175). S: trineDiscFaceSmoothingIndexTwo (JainFirst/Unconditional/DiscFaceIndex/SmoothingTrine.lean:85) for 0 < εL < π, the pair regularity acceptance of S at δ (a field of the original local packet) and the local relative chain law of S at δ. The class. For a general strip datum, eventually_lowerDisc_class_of_close (JainFirst/Unconditional/DiscClassSurgery/General.lean:93) and eventually_upperDisc_class_of_close (JainFirst/Unconditional/DiscClassSurgery/General.lean:143) prove that native strips whose sup-distance to the preglues compactifiedMap hω d node (hε n) tends to zero along scales ε n → 0 eventually have polygonClass = (chordStationaryStrip A x).polygonClass + the lower/upper native disc label class of d.disc.relClass. The proof verifies the four controls of the published excision theorems eventually_actualStrip_lowerDisc_class_eq_main_add_disc (JainFirst/Floer/NativeStripBoundaryDiscMainComponent.lean:119) and eventually_actualStrip_upperDisc_class_eq_main_add_disc (JainFirst/Floer/NativeStripUpperDiscMainComponent.lean:115) (capped-weights--proper-stage-controls) with centre the node and scale ε n: rescaled locally uniform convergence to the disc (tendstoLocallyUniformlyOn_rescaled (JainFirst/Unconditional/DiscClassSurgery/Controls.lean:241), from discCoordinate_rescaled_core and the uniform continuity of the flow), the node value (chordStationaryStrip_node (JainFirst/Unconditional/DiscClassSurgery/Controls.lean:304)), convergence to the stationary strip away from the node (eventually_dist_chord_lt_of_away (JainFirst/Unconditional/DiscClassSurgery/Controls.lean:312)), and the neck control (exists_neck_control (JainFirst/Unconditional/DiscClassSurgery/Controls.lean:439), from discCoordinate_norm_sub_one_le). None of the four is a hypothesis. The disc is the same attached disc rotated so that its mark is 1 (rotatedDisc (JainFirst/Unconditional/DiscClassSurgery/Controls.lean:174)), holomorphic for the same frozen structure and of the same relative class (rotatedDisc_relClass (JainFirst/Unconditional/DiscClassSurgery/Controls.lean:193)). The neighbourhood forms (exists_lowerDisc_class_nhd (JainFirst/Unconditional/DiscClassSurgery/General.lean:192)) follow by a sequential argument; for the class identity exists_lowerDisc_class_nhd_uniform (JainFirst/Unconditional/DiscClassSurgery/Uniform.lean:111) makes ε₁ and r independent of the node by longitudinal translation. Ordinary stages, every stage with the empty one (exists_ordinaryLowerSmoothing_class_nhd (JainFirst/Unconditional/DiscClassSurgery/Ordinary.lean:137), exists_ordinaryUpperSmoothing_class_nhd (JainFirst/Unconditional/DiscClassSurgery/Ordinary.lean:155)): the structural hypotheses are discharged by capStageBrane_geometry and exists_stageSquareNeighborhoodRetracts, holomorphicity by ordinaryFibreDisc_physicalHolomorphic, and the class has the shape consumed by the index theorems, PolygonClass.disc (stripLabels G.vertexConstraint (edgeStage s)) side a.1.val. Trine (exists_trineSmoothing_class_nhd (JainFirst/Unconditional/DiscClassSurgery/Trine.lean:111)): the class (trineNativeBoundaryClosedClass side b.1.val).val, with exists_trineSquareNeighborhoodRetracts, trineArcBrane_lagrangian, trineArcBrane_support, isSymplectic_trineProductForm and trineFibreDisc_physicalHolomorphic. From the class to the index. s ≠ ∅: lowerDiscFaceClassIndexTwo (JainFirst/Unconditional/DiscFaceIndex/Main.lean:52) and upperDiscFaceClassIndexTwo (JainFirst/Unconditional/DiscFaceIndex/Main.lean:57) (5 Dec; relative index formula of local-index-gluing--proper-stage and the retained index zero of the stationary strip). ∅: on the same Q, the index of the stationary strip is zero (baseStage_stationary_index_eq_zero (JainFirst/Unconditional/DiscFaceIndex/SmoothingBaseIndex.lean:70), from base_index_add_of_polygonClass_add, a corollary of the base relative law, and the zero class of the stationary strip), and the relative law of Q against the one-component chain [stationary strip] gives index(g) − 0 = the determinant Maslov number of the disc class (baseStage_index_sub_stationary_eq_maslov (JainFirst/Unconditional/DiscFaceIndex/SmoothingBaseIndex.lean:85)), which is 2 on the Maslov-two fibre. S (trineFace_nativeIndexTwo_of_class (JainFirst/Unconditional/DiscFaceIndex/SmoothingTrineIndex.lean:154)): the local relative chain law on the chain [g, g] gives E(g) = π·n for every certified realization of index n, the energy of a same-ended strip is the area of its class, and the area of the stationary class plus a Maslov-two disc class is 2π; a realization exists by trineHeight_actualIndex_of_pairAcceptance (JainFirst/Pairwise/NativeBaseStagePacketLocalFredholm.lean:168). For P(s), s ≠ ∅, and for ∅ the full index of the stationary strip is proved to be zero (mixed-regularity--stationary-index-zero; baseStage_stationary_index_eq_zero from the base relative law) and used, not assumed; for S the route does not pass through the stationary strip (the same relative law gives its index zero, LocalRelativeChainEnergyIndexAt.stationary_nativeIndex_eq_zero). No translation is subtracted: all indices are full indices. Not claimed: existence of smoothings, the corrections of face-pregluing--disc-corrections, collars. A correction lane uses the theorem by proving that its strips are native strips with both full ends the chord of the face, that they correct the same fibre preglue (same node, scale and representative), and that they are within r of it at scales below ε₁ (C⁰-smallness of its corrections). Thirteen new additive modules, strict local builds with receipts, 81 enforced three-axiom guards covering every public declaration (48 in DiscClassSurgery/Audit.lean, 33 in SmoothingAudit.lean); independent statement referee with its own compiled check (evidence/disc-face-index-referee.md).",
       "legacyId": "local-index-gluing",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
       "paperLabel": "§3",
-      "assumptions": "Use the same Q=S or selected P(s), original complete end chords, datum, admissible positive weight and retained physical full derivative. The stationary main has its same-Q realized full index zero (for P(s), s ≠ ∅: mixed-regularity--stationary-index-zero). The actual disc has Maslov two; its original raw derivative has index n+2 and its normalized one-marked slice has index n, with endpoint evaluation onto. Quantify over genuine smoothings supplied by the same correction family; do not assert their existence here, substitute a new operator, or subtract translation from the stationary main."
+      "assumptions": "Use the same Q=S or selected P(s), original complete end chords, datum, admissible positive weight and retained physical full derivative. The stationary main has its same-Q realized full index zero (for P(s), s ≠ ∅: mixed-regularity--stationary-index-zero). The actual disc has Maslov two; its original raw derivative has index n+2 and its normalized one-marked slice has index n, with endpoint evaluation onto. Quantify over genuine smoothings supplied by the same correction family; do not assert their existence here, substitute a new operator, or subtract translation from the stationary main. In the Lean a genuine smoothing of a face (a chord z of Q, a side, an element a of the Maslov-two evaluation fibre) at a node and a scale ε > 0 is a native strip of the same Q with both full ends the chord z whose map on the compactified square is within sup-distance r of the published fibre preglue of that face at that node and scale (ordinaryPreglue a node hε, trineFibrePreglue b node hε of face-pregluing: the compactified insertion of the one fixed representative fibreDisc of the fibre element). ε₁ > 0 and r > 0 are chosen per face and node, before the scale and the strip; for the class identity Uniform.lean shows that they can be taken independent of the node, while the index theorems are stated per node. A correction family built on another adapter of face-pregluing reaches the same conclusion only through the general class theorems of DiscClassSurgery/General.lean. At the base stage the index is that of the retained base product chart of a choice Q with RetainedBaseRelativeEvidence (local-index-gluing--base-stage). For Q = S the weight δ carries the original pair regularity acceptance of S (a field of its original local packet) and the local relative-chain law LocalRelativeChainEnergyIndexAt (F.data aL) δ; the latter holds at every δ below the cap κ(εL) of exists_trineHeight_family_uniform_relativeChain_energy_index, chosen before the datum, which the published initial ordinary weight selection of local-index-gluing--base-stage includes. A lane whose selection of S does not include that cap must prove δ < κ(εL) before using the S part."
     },
     {
       "id": "local-index-gluing--proper-stage",
@@ -3583,7 +3736,7 @@
       "id": "local-index-gluing--stage-coherent-recovered-index-two",
       "title": "Compute the index of the coherent ordinary-stage recoveries",
       "statement": "Let C be the coherent correction family of strip-gluing--stage-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included) and every R ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,R} of the restored-offset completed equation of the retained framed restored preglue of the two representatives of b at R, with the correction clause. There is a neck N′ ≥ N, common to the complete finite carrier, such that for every member b whose two representatives have Fredholm index one and every R ≥ N′, the native recovery of x_{b,R} (strip-gluing--stage-coherent-smooth-recovery) has full Fredholm index two at the original weight δ: at a stage s ≠ ∅ the index of the derivative of the retained selected section at that strip on the unchanged moving-plane weight-δ domain, the indices of the representatives being those of their retained selected sections; at the base stage ∅ the index at weight δ of the derivative at that strip of the realized base product section chart of mixed-regularity--base-stage, the indices of the representatives being those of their realized base product section charts.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "strip-gluing--stage-coherent-corrections",
         "strip-gluing--stage-coherent-smooth-recovery",
@@ -3593,9 +3746,16 @@
       ],
       "files": [
         "JainFirst/Pairwise/NativeSelectedStageChainFredholmRecovered.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/General.lean"
+        "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentIndexClass.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentIndex.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentIndexCarrier.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentIndexProjection.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentIndexPacket.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentIndexApplication.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentIndexAudit.lean"
       ],
-      "evidence": "Not proved for C. At s ≠ ∅ the supplied-zero precursor of the published theorem applies to every regional zero of every retained framed family (eventually_retainedFrames_nativeStrip_index_two at NativeSelectedStageChainFredholmRecovered.lean:100), from the class addition of that zero and the relative index identity of local-index-gluing--proper-stage; the final retained-choice statement (local-index-gluing--proper-stage-recovered-index-two, preserved outside the active graph) does not transfer to C. At the base stage the relative index identity is the separate Open action local-index-gluing--base-stage (local-index-gluing--proper-stage says nothing for P(∅)); with it and the class addition of the zero, the base analogue of the supplied-zero derivation is part of this application. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+      "evidence": "exists_coherentFullDerivativeIndexTwoNeck in NativeOrdinaryCoherentIndexApplication.lean gives one common later neck for the literal supplied K.toGeneral over the complete carrier. It computes the actual selected-section derivative index at proper stages and the actual retained realized product-section derivative index at the base, at the same original weight. NativeOrdinaryCoherentIndexPacket.lean derives the needed special-case class-addition index identity from the existing packet, projecting original graph class addition to each literal vertex factor and deriving stationary-factor index zero. There is no new hRelative, weight cap, class-conservation, index-law or regularity premise beyond the original completed-correction inputs. The joint theorem exists_coherentFamily_with_continuity_and_fullDerivativeIndexTwo selects one K with the published constructor and proves both consumers for that same K. Strict run 47737457994 at proof commit 1d3523cb444d772d524f7ac821d1b3bde323a6bc was accepted in blueprint/evidence/ordinary-coherent-20261206-d525/acceptance.json: 13 roots, 11 implementation origins, 49 required public heads (43 theorems and 6 definitions), with exact origins/kinds and exhaustive recursive standard-three axiom checks, including private/generated declarations. Run: https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47737457994. Every recorded prerequisite is proved in the integration checkout. The original statement, assumptions, full prerequisite list and frozen diagram are retained.",
       "legacyId": "local-index-gluing",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -12943,7 +13103,7 @@
       "id": "strip-gluing--stage-coherent-corrections",
       "title": "Select one neck-continuous family of ordinary-stage corrections",
       "statement": "There is one choice, made once — the coherent correction family C of P — of a rate κ > 0, a bound M > 0, a constant C₀ ≥ 0, a radius r > 0 and a neck threshold N, common to the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included) and past the start of the retained framed family of every member, and, for every member b and every R ≥ N, of the right inverse Q_{b,R} of uniform-right-inverse--stage-phase-slice (range in the two-phase slice, norm at most M) and of a zero x_{b,R} of the restored-offset completed equation of the retained framed restored preglue of the representatives of b at R, such that: the closed ball of radius r of the weight-δ source lies in the coordinate region of its tube, x_{b,R} lies in that ball and in the range of Q_{b,R}, ‖x_{b,R}‖ ≤ C₀e^{−κR}, and x_{b,R} is the only zero of the equation in that ball and that range; and for every member b and every base neck a ≥ N, the points (g♯_{a,R})⁻¹Θ_R⁻¹x_{b,R} of the fixed source W^{1,4}_δ(Θ_a⁻¹P_a), with the twists Θ_R and gauges g♯_{a,R} of gluing-smoothness--proper-stage-spliced-source-identifications, depend continuously on R near a.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "gluing-smoothness--stage-twisted-equation-continuity",
         "uniform-right-inverse--stage-phase-slice",
@@ -12953,14 +13113,24 @@
       "files": [
         "JainFirst/Unconditional/StageGluing/Correction/Interfaces.lean",
         "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/Family.lean"
+        "JainFirst/Unconditional/StageGluing/Recovery/Family.lean",
+        "JainFirst/Unconditional/StageCoherentCorrections/Interfaces.lean",
+        "JainFirst/Unconditional/StageCoherentCorrections/EquationContinuity.lean",
+        "JainFirst/Unconditional/StageCoherentCorrections/PairNewton.lean",
+        "JainFirst/Unconditional/StageCoherentCorrections/Continuity.lean",
+        "JainFirst/Unconditional/StageCoherentCorrections/Main.lean",
+        "JainFirst/Unconditional/StageCoherentCorrections/Audit.lean",
+        "JainFirst/Unconditional/StageCoherentCorrections/General.lean",
+        "JainFirst/Unconditional/StageCoherentCorrections/GeneralAudit.lean",
+        "JainFirst/Unconditional/TrineCoherentCorrections/Newton.lean",
+        "JainFirst/Unconditional/StageGluing/Frames/Sections/Radius.lean"
       ],
-      "evidence": "Not proved. Route (consult 024, Q3): Newton zeros in the two-phase slices with the slice inverses of uniform-right-inverse--stage-phase-slice, the uniform nonlinear remainder estimate (nonlinear-estimates--proper-stage) and the exponentially small preglue error (preglue-error--proper-stage); continuity in R from the parameter continuity of the twisted equation (gluing-smoothness--stage-twisted-equation-continuity) by the contraction argument with a continuous parameter. The correction clause is IsCorrection (StageGluing/Correction/Interfaces.lean:63). The general family structure without the retained-correction field, StageCorrectionFamily (StageGluing/Recovery/General.lean:185), of which the published family is the instance AllStageCorrectionFamily.toGeneral (StageGluing/Recovery/General.lean:337), is on main since c1a8ab4; once C is constructed as an instance of it (with its slice and continuity data), the recovery theorems proved for every general family apply to it (General.smoothRecoveryAt at StageGluing/Recovery/General.lean:475 and the others). AllStageCorrectionFamily (StageGluing/Recovery/Family.lean:95) cannot be used: its retained-correction field pins the per-neck corrections of strip-gluing--stage-pair-correction. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+      "evidence": "Formalized, strictly compiled with a three-axiom audit: nonempty_stageCoherentCorrectionFamily (JainFirst/Unconditional/StageCoherentCorrections/Main.lean:116) gives Nonempty (StageCoherentCorrectionFamily S C) for the member P with its weight, under exactly the hypotheses of the published slice-inverse theorem nonempty_allStagePhaseSliceInverse (JainFirst/Pairwise/NativeOrdinaryStagePhaseSliceInverseAllStages.lean:115) of uniform-right-inverse--stage-phase-slice (the original local packet, the regularity of the retained sections, the base model weight cap with δ below it), for every common source threshold S of gluing-smoothness--proper-stage-spliced-source-identifications and every choice C of the two-phase slices of gluing-uniqueness--stage-phase-slices over S. The structure StageCoherentCorrectionFamily (JainFirst/Unconditional/StageCoherentCorrections/Interfaces.lean:146) has one field for every clause of the statement. Its field family is a general correction family (StageCorrectionFamily (JainFirst/Unconditional/StageGluing/Recovery/General.lean:185)): one rate κ > 0, bound M > 0, constant C₀ ≥ 0, radius r > 0 and threshold N for the complete carrier (every stage, ∅ included), N past the start of every retained framed family, and for every member b and R ≥ N a right inverse Q_{b,R} and a zero x_{b,R} with the correction clause IsCorrection for the literal restored-offset completed equation of the retained restored preglue at R: the closed ball of radius r lies in the coordinate region, Q is a right inverse of the derivative at the centre with ‖Q‖ ≤ M, x lies in the ball, the region and the range of Q, the equation vanishes at x, ‖x‖ ≤ C₀e^{−κR}, and x is the only zero in that ball and that range. The fields source_start_le and slice_neck_le put N past the start of the common ray of the twists and gauges and past the neck of the slices; inverse_range says that the range of Q_{b,R} is equal to the two-phase slice at R; continuous_carried says that for every member b and every base neck a ≥ N the points (g♯_{a,R})⁻¹Θ_R⁻¹x_{b,R} of the fixed twisted source at a are continuous in R on the gauge neighbourhood of a intersected with R ≥ N (carry (JainFirst/Unconditional/StageCoherentCorrections/Interfaces.lean:78); carry_apply (JainFirst/Unconditional/StageCoherentCorrections/Interfaces.lean:85) identifies the carrying map with the published source identification Θ_R g♯_{a,R} Θ_a⁻¹ applied after Θ_a). The same selected data are used throughout: the retained frames are allStageRetainedFrames (by definition retainedFrames of the member's two representatives), the equation is the section of the native chart of their restored preglue, and the slices, twists and gauges are those of C and S. S and C exist in the published Lean only as Nonempty (nonempty_allStageTwistedSourceThreshold (JainFirst/Pairwise/NativeOrdinaryTwistedSpliceSourceAssembly.lean:192), nonempty_allStagePhysicalPhaseSlices (JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesAllStages.lean:166)), so they are explicit parameters of the family; exists_slices_stageCoherentCorrectionFamily (JainFirst/Unconditional/StageCoherentCorrections/Main.lean:127) gives ∃ S C under the same hypotheses. The right inverses are those of the published theorem (right inverse of the same derivative, range equal to the same slice, norm at most the common bound); such an inverse is unique (inverse_unique (JainFirst/Unconditional/StageCoherentCorrections/Interfaces.lean:244)). Proof. Newton step, per member: the radius and constant of retainedFrames_remainderEstimate (JainFirst/Unconditional/StageGluing/Frames/Main.lean:123) (nonlinear-estimates--proper-stage on the uniform frames), the error bound of preglue-error--proper-stage at every stage (exists_member_error (JainFirst/Unconditional/StageCoherentCorrections/PairNewton.lean:77): correctionRate_spec at s ≠ ∅ and baseCorrectionRate_spec at ∅, the bound for every restored preglue as published with strip-gluing--stage-pair-correction and strip-gluing--base-pair-correction, ancestors through strip-gluing--stage-completed-correction), and exists_zero_of_remainderEstimateAt (JainFirst/Unconditional/StageGluing/Nonlinear/ConsumerFit.lean:46) with the slice inverse as Q (nonempty_coherentMember (JainFirst/Unconditional/StageCoherentCorrections/PairNewton.lean:146)). The members are assembled by StageCorrectionFamily.exists_ofPairs, which keeps their inverses and zeros literally, and restricted to a later threshold past the neck of the slices. Continuity in R is the contraction argument with a continuous parameter: norm_sub_le_of_sliceZero (JainFirst/Unconditional/TrineCoherentCorrections/Newton.lean:32) and continuousAt_symm_sliceZero (JainFirst/Unconditional/TrineCoherentCorrections/Newton.lean:65), with the phase map pulled back to the fixed source (phaseMap_dual_continuous and phaseMap_surjective of the slices), the readers of the gauges, and the joint continuity of the twisted equation at the carried zero. It is proved at the base point of every gauge (base_carried_continuousAt (JainFirst/Unconditional/StageCoherentCorrections/Continuity.lean:311)) and carried to the other points of a gauge neighbourhood through the reading of the zeros in the fixed ambient jet space (continuousOn_ambientZero (JainFirst/Unconditional/StageCoherentCorrections/Continuity.lean:377)). Joint continuity at the zero: the published theorem of gluing-smoothness--stage-twisted-equation-continuity (exists_uniformC1_allStagePulledRestoredEquation (JainFirst/Pairwise/NativeOrdinaryTwistedEquationContinuity.lean:257)) gives continuity on a ball whose radius depends on the base neck. Here its published ingredients (ordinaryRestoredEquation_eq_banach (JainFirst/Pairwise/NativeOrdinaryTwistedEquationLiteral.lean:72), contDiffOn_restoredBanachEquation, continuousOn_ordinaryRestoredParameter) are run on a cylinder whose fibre radius is uniform along the ray (exists_uniformCylinder (JainFirst/Unconditional/StageCoherentCorrections/EquationContinuity.lean:91), from exists_uniformFrameConstants (JainFirst/Unconditional/StageGluing/Frames/Sections/Radius.lean:159) of strip-gluing--stage-uniform-frames): continuousAt_pulledRestoredEquation (JainFirst/Unconditional/StageCoherentCorrections/EquationContinuity.lean:220) gives joint continuity at every state whose bounded value has sup norm below that radius and whose literal state lies in the uniform region ball of the remainder estimate. The Newton radius of each member is chosen below these bounds, with the uniform value constant exists_uniform_spatialStripTube_value_norm (norm_gaugedTwistedValue_base_le (JainFirst/Unconditional/StageCoherentCorrections/EquationContinuity.lean:259)), so every zero x_{b,a}, carried to the fixed source at its own base neck a (where the gauge is the identity), is such a state; continuity at the other points of a gauge neighbourhood is obtained through the fixed raw-jet reading. Not used and not claimed: continuity in R of the slice inverses, of the derivatives, of the slices or of the untwisted chart coordinates. C is not the published pointwise family (AllStageCorrectionFamily) and no equality with the retained per-neck corrections of strip-gluing--stage-pair-correction is asserted. Restriction: StageCoherentCorrectionFamily.later (JainFirst/Unconditional/StageCoherentCorrections/Interfaces.lean:276) gives, for every later threshold, a coherent family with literally the same inverses and zeros, and the recovery theorems proved for every general family (JainFirst/Unconditional/StageGluing/Recovery/General.lean) apply to the field family. For the coherent application lanes, toGeneral (JainFirst/Unconditional/StageCoherentCorrections/General.lean:68) names the literal general-family projection, with the threshold past the source start, the containment of the inverse ranges in the slices and the continuity of the same zeros read through the original retained twisted source gauge; this is an adapter with no new choice and proves none of the applications. Eight new additive modules (the six of the family and the adapter General.lean with GeneralAudit.lean), strict local builds with receipts, 80 enforced three-axiom guards (64 in Audit.lean, 16 in GeneralAudit.lean, covering every theorem of the seven other modules; six further guards inside EquationContinuity.lean, PairNewton.lean, Continuity.lean and Main.lean); independent statement referee with its own compiled check (blueprint/evidence/stage-coherent-corrections-referee.md). The design is the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json; evidence/gluing-coherence-decision.md).",
       "legacyId": "strip-gluing",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
       "paperLabel": "§3",
-      "assumptions": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The twists and gauges of gluing-smoothness--proper-stage-spliced-source-identifications. C is selected once, before any of its properties is proved; a later threshold restricts this same family. C is not an all-stage correction family of strip-gluing--stage-completed-correction: it does not carry the retained per-neck corrections of strip-gluing--stage-pair-correction at s ≠ ∅, no equality with them is asserted or needed, and the published pointwise family stays as it is. Every coherent application, the injectivity and the local fullness of the gluing and the broken-strip collars use this same C, its exact zeros x_{b,R}, their literal physical maps g_{b,R} (the maps of the restored charts at x_{b,R}) and restrictions of its threshold; no property is obtained by re-selecting it, and no continuity is inferred from the per-neck choices of another family. The continuity argument concerns the slice inverses and their zeros in the twisted coordinates (the slice inverse read as U_R⁻¹Q_{b,R}V_R and carried by the gauges of gluing-smoothness--proper-stage-spliced-source-identifications); the continuity of the slice inverses is a step of the proof, not a separate conclusion, and the consumers use only that of the zeros."
+      "assumptions": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The twists and gauges of gluing-smoothness--proper-stage-spliced-source-identifications. C is selected once, before any of its properties is proved; a later threshold restricts this same family. C is not an all-stage correction family of strip-gluing--stage-completed-correction: it does not carry the retained per-neck corrections of strip-gluing--stage-pair-correction at s ≠ ∅, no equality with them is asserted or needed, and the published pointwise family stays as it is. Every coherent application, the injectivity and the local fullness of the gluing and the broken-strip collars use this same C, its exact zeros x_{b,R}, their literal physical maps g_{b,R} (the maps of the restored charts at x_{b,R}) and restrictions of its threshold; no property is obtained by re-selecting it, and no continuity is inferred from the per-neck choices of another family. The continuity argument concerns the slice inverses and their zeros in the twisted coordinates (the slice inverse read as U_R⁻¹Q_{b,R}V_R and carried by the gauges of gluing-smoothness--proper-stage-spliced-source-identifications); the continuity of the slice inverses is a step of the proof, not a separate conclusion, and the consumers use only that of the zeros. In the Lean the common source threshold S (AllStageTwistedSourceThreshold) and the two-phase slices C (AllStagePhysicalPhaseSlices) are parameters of the family, because their published existence theorems give them only as Nonempty; every consumer must use the same S and C as the family it consumes. The hypotheses are those of the published input theorems at the same P and weight: the original local packet, the regularity of the retained sections, and the base model weight cap with δ below it."
     },
     {
       "id": "strip-gluing--stage-smooth-recovery",
@@ -12992,15 +13162,17 @@
       "id": "strip-gluing--stage-coherent-smooth-recovery",
       "title": "Recover smooth coherent ordinary-stage corrections",
       "statement": "Let C be the coherent correction family of strip-gluing--stage-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included) and every R ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,R} of the restored-offset completed equation of the retained framed restored preglue of the two representatives of b at R, with the correction clause. For every member b and every R ≥ N, the zero x_{b,R} has a smooth physical representative: a native strip of P(s) between the input and output chords of b whose map is exactly the literal restored-offset map g_{b,R} of x_{b,R}, and that map is smooth on the closed strip.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "strip-gluing--stage-coherent-corrections"
       ],
       "files": [
+        "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentRecovery.lean",
         "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
         "JainFirst/Unconditional/StageGluing/Recovery/Pointwise.lean"
       ],
-      "evidence": "Not proved for C. Every zero with the correction clause of every retained framed restored preglue, at every stage and every neck length past the start of its family, has this property whatever the constants (isCorrection_smooth at StageGluing/Recovery/Pointwise.lean:58, isCorrection_nativeStrip at StageGluing/Recovery/Pointwise.lean:108). The general family structure without the retained-correction field, StageCorrectionFamily (StageGluing/Recovery/General.lean:185), of which the published family is the instance AllStageCorrectionFamily.toGeneral (StageGluing/Recovery/General.lean:337), is on main since c1a8ab4; once C is constructed as an instance of it (with its slice and continuity data), General.smoothRecoveryAt (StageGluing/Recovery/General.lean:475) applies to it. The action stays Open until that application to C is made and checked. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+      "evidence": "The named nativeStrip is exactly K.toGeneral.nativeStrip, with full compactified map rfl to K.family's original restored chart applied to its exact zero, and that physical map is smooth on closedStrip. The literal native recovery of the same once-selected K.toGeneral is used throughout, with original P, StageWeight, retained frames, restored offset, exact zeros, ordered full chords and complete carrier including the empty stage. No replacement correction family or recovery is selected. The same original packet and regularity discharge carrier finiteness where needed; exists_applications uses one coherent K under the producer's original hypotheses. Exact strict implementation/audit acceptance and independent contract review: evidence/ordinary-coherent-applications-accepted.json.",
       "legacyId": "strip-gluing",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -13041,17 +13213,19 @@
       "id": "strip-gluing--stage-coherent-finite-energy",
       "title": "Prove finite energy of the coherent ordinary-stage corrections",
       "statement": "Let C be the coherent correction family of strip-gluing--stage-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included) and every R ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,R} of the restored-offset completed equation of the retained framed restored preglue of the two representatives of b at R, with the correction clause. For every member b and every R ≥ N, the original energy density of P(s) of the literal restored-offset map of x_{b,R} is integrable on the open strip: the recovered correction has finite original energy.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "strip-gluing--stage-coherent-smooth-recovery",
         "strip-gluing--stage-coherent-corrections",
         "strip-gluing--stage-coherent-physical-equation"
       ],
       "files": [
+        "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentRecovery.lean",
         "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
         "JainFirst/Unconditional/StageGluing/Recovery/Pointwise.lean"
       ],
-      "evidence": "Not proved for C. Every zero with the correction clause of every retained framed restored preglue has this property whatever the constants (isCorrection_finiteEnergy at StageGluing/Recovery/Pointwise.lean:91). The general family structure without the retained-correction field, StageCorrectionFamily (StageGluing/Recovery/General.lean:185), of which the published family is the instance AllStageCorrectionFamily.toGeneral (StageGluing/Recovery/General.lean:337), is on main since c1a8ab4; once C is constructed as an instance of it (with its slice and continuity data), General.finiteEnergyAt (StageGluing/Recovery/General.lean:483) applies to it. The action stays Open until that application to C is made and checked. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+      "evidence": "The original stripDensity of the literal same-K restored-offset map is IntegrableOn openStrip at every member and neck, with the original datum and positive weight retained. The literal native recovery of the same once-selected K.toGeneral is used throughout, with original P, StageWeight, retained frames, restored offset, exact zeros, ordered full chords and complete carrier including the empty stage. No replacement correction family or recovery is selected. The same original packet and regularity discharge carrier finiteness where needed; exists_applications uses one coherent K under the producer's original hypotheses. Exact strict implementation/audit acceptance and independent contract review: evidence/ordinary-coherent-applications-accepted.json.",
       "legacyId": "strip-gluing",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -13095,7 +13269,7 @@
       "id": "strip-gluing--stage-coherent-class-addition",
       "title": "Add the classes of the coherent ordinary-stage corrections",
       "statement": "Let C be the coherent correction family of strip-gluing--stage-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included) and every R ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,R} of the restored-offset completed equation of the retained framed restored preglue of the two representatives of b at R, with the correction clause. There is a neck N′ ≥ N, common to the complete finite carrier, such that for every member b and every R ≥ N′ the original integral class of the native recovery of x_{b,R} equals the sum of the original classes of the two components of b (its representatives, from the middle chord to the output and from the input to the middle chord).",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "strip-gluing--stage-coherent-smooth-recovery",
         "strip-gluing--stage-coherent-finite-energy",
@@ -13105,10 +13279,12 @@
         "strip-gluing--stage-coherent-corrections"
       ],
       "files": [
+        "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentRecovery.lean",
         "JainFirst/Unconditional/StageGluing/Recovery/GeneralInvariants.lean",
         "JainFirst/Pairwise/NativeBaseStagePreglueClass.lean"
       ],
-      "evidence": "Not proved for C. Every regional zero of every retained framed family at every stage, past a neck of that family, has the sum of the two original classes (eventually_retainedFrames_nativeStrip_class_add_allStage at NativeBaseStagePreglueClass.lean:211). The general family structure without the retained-correction field, StageCorrectionFamily (StageGluing/Recovery/General.lean:185), of which the published family is the instance AllStageCorrectionFamily.toGeneral (StageGluing/Recovery/General.lean:337), is on main since c1a8ab4; once C is constructed as an instance of it (with its slice and continuity data), General.classAdditionAt (StageGluing/Recovery/GeneralInvariants.lean:241) (with the finiteness of the carrier) applies to it. The action stays Open until that application to C is made and checked. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+      "evidence": "One common later neck gives addition of the original signed integral polygonClass of the two original fixed representatives for the exact same K recoveries, on the complete carrier including the empty stage. The literal native recovery of the same once-selected K.toGeneral is used throughout, with original P, StageWeight, retained frames, restored offset, exact zeros, ordered full chords and complete carrier including the empty stage. No replacement correction family or recovery is selected. The same original packet and regularity discharge carrier finiteness where needed; exists_applications uses one coherent K under the producer's original hypotheses. Exact strict implementation/audit acceptance and independent contract review: evidence/ordinary-coherent-applications-accepted.json.",
       "legacyId": "strip-gluing",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -13119,16 +13295,18 @@
       "id": "strip-gluing--stage-coherent-nonstationarity",
       "title": "Make the coherent ordinary-stage recoveries nonstationary",
       "statement": "Let C be the coherent correction family of strip-gluing--stage-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included) and every R ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,R} of the restored-offset completed equation of the retained framed restored preglue of the two representatives of b at R, with the correction clause. There is a neck N′ ≥ N, common to the complete finite carrier, such that for every member b and every R ≥ N′ the native recovery of x_{b,R} is nonstationary (not invariant under translation of the strip).",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "strip-gluing--stage-coherent-corrections",
         "strip-gluing--stage-coherent-smooth-recovery"
       ],
       "files": [
+        "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentRecovery.lean",
         "JainFirst/Unconditional/StageGluing/Recovery/GeneralInvariants.lean",
         "JainFirst/Pairwise/NativeBaseStagePreglueEnergy.lean"
       ],
-      "evidence": "Not proved for C. Every regional zero of every retained framed family at every stage with a moving component is eventually nonstationary (eventually_retainedFrames_nativeStrip_nonstationary_allStage at NativeBaseStagePreglueEnergy.lean:86); the representatives of the carrier are nonstationary. The general family structure without the retained-correction field, StageCorrectionFamily (StageGluing/Recovery/General.lean:185), of which the published family is the instance AllStageCorrectionFamily.toGeneral (StageGluing/Recovery/General.lean:337), is on main since c1a8ab4; once C is constructed as an instance of it (with its slice and continuity data), StageCorrectionFamily.exists_nonstationaryNeck (StageGluing/Recovery/GeneralInvariants.lean:174) applies to it. The action stays Open until that application to C is made and checked. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+      "evidence": "The original packet and proper-stage regularity derive complete-carrier finiteness, including the empty stage. One common later neck gives nonstationarity for the exact same recovered maps. The literal native recovery of the same once-selected K.toGeneral is used throughout, with original P, StageWeight, retained frames, restored offset, exact zeros, ordered full chords and complete carrier including the empty stage. No replacement correction family or recovery is selected. The same original packet and regularity discharge carrier finiteness where needed; exists_applications uses one coherent K under the producer's original hypotheses. Exact strict implementation/audit acceptance and independent contract review: evidence/ordinary-coherent-applications-accepted.json.",
       "legacyId": "strip-gluing",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -13615,12 +13793,21 @@
       "needs": [
         "face-pregluing"
       ],
-      "assumptions": "Use the same Q=S or P(s), original positive weight, full boundary labels and end paths, actual marked disc and strip maps, and complete required finite face carrier. Choose the common residual control before the varying gluing parameter.",
-      "evidence": "Open actual disc residual estimate. The proved trine two-strip exponential preglue-error theorem has no disc component and cannot supply this conclusion.",
+      "assumptions": "Use the same Q=S or P(s), original positive weight, full boundary labels and end paths, actual marked disc and strip maps, and complete required finite face carrier. Choose the common residual control before the varying gluing parameter. In the Lean the weighted target norm is the datum's own: the metric |v|²_t = ω(v, J_t v), the weight exp(δ|s|) for any δ ≥ 0 (in particular the original positive weight), exponent 4 on the open strip. The scale ranges over 0 < ε ≤ 1. The constant does not depend on the node nor on δ; the weight contributes the factor exp(δ(|node| + 1/4)). For the trine datum S = F.data a the common constant over the complete carrier uses the bounds 0 < εL < π of the local scale (carried by every ordinary family over the same F as local_pos and local_lt_pi). For a general StationaryBubbleAt carrier, which is not one of the required carriers of Q, the two fixed-boundary-structure identities are hypotheses, and its common constant also assumes the carrier finite ([Finite (StationaryBubbleAt …)]).",
+      "evidence": "Formalized, strictly compiled with a three-axiom audit. For a strip datum A on a compact boundaryless manifold modelled on a finite-dimensional space, with nondegenerate form, a chord x of A, a side, and an attached disc d holomorphic for the structure of A frozen at the side time, JainFirst.Unconditional.DiscResidual.exists_residualControl (JainFirst/Unconditional/DiscResidual/Main.lean:334) gives one constant C, chosen before the node and the scale, with ResidualControl A upper (the published preglues compactifiedMap hω d node hε of face-pregluing) C. The structure ResidualControl (JainFirst/Unconditional/DiscResidual/Main.lean:275) has one clause for each part of the statement. `support`: the original residual stripResidual A of the preglue is zero at every point of the open strip with ‖ζ‖ ≥ 1/4 (ζ the side coordinate at the node), in particular for |s − node| ≥ 1/4. `pointwise`: for every node, every 0 < ε ≤ 1 and every point of the open strip, residualNorm ≤ C · profile ε ζ, where profile ε ζ = ε·im ζ/(re ζ² + (im ζ + ε)²) + ε for ‖ζ‖ < 1/4 and 0 otherwise (profile (JainFirst/Unconditional/DiscResidual/Profile.lean:45)). `weightedL4`: for every node, 0 < ε ≤ 1 and δ ≥ 0, the integral over the open strip of (exp(δ|s|)·residualNorm)⁴ is at most (C·K·exp(δ(|node| + 1/4)))⁴·ε², K = (8π² + 4)^{1/4}. `weightedL4Norm` and `tendsto`: its fourth root is at most C·K·exp(δ(|node| + 1/4))·√ε and tends to 0 as ε → 0⁺. `stripLp`: for 0 < ε ≤ 1, δ ≥ 0 and B ≥ 0, every a.e.-strongly measurable F-valued function f with ‖f z‖ ≤ B·exp(δ|z.1|)·residualNorm z almost everywhere has a representative g in the native weighted target StripLp (E := F) 4, g = f a.e., of norm at most B·C·K·exp(δ(|node| + 1/4))·√ε. The weighted L⁴ clause is a lower integral of a function not proved measurable; the pointwise clause supplies a measurable majorant with the same bound (referee check, measurable_majorant), so the outer L⁴ norm also tends to zero. The norm: residualNorm (JainFirst/Unconditional/DiscResidual/Tame.lean:52) is the norm of stripResidual A m z in the datum's own metric |v|²_t = ω(v, J_t v) at the strip time t of the point (tameNormSq (JainFirst/Unconditional/DiscResidual/Tame.lean:43)); it is positive definite (tameNormSq_eq_zero_iff (JainFirst/Unconditional/DiscResidual/Tame.lean:72), from StripData.tame). No chart, frame or auxiliary metric is chosen. For a frame field bounded by this metric, exists_stripLp_frame_residual (JainFirst/Unconditional/DiscResidual/Main.lean:183) gives the framed weighted residual z ↦ exp(δ|z.1|) • Φ z (stripResidual A m z) in StripLp 4 with the same bound (its measurability is a hypothesis there). Same objects: the map is the published compactifiedMap of face-pregluing (same disc representative, mark, node, scale, flow of the same datum), and the residual is the native stripResidual (JainFirst/NativeInterface/V2/Strips.lean:38) of the same datum with its time-dependent structure and Hamiltonian; stripResidual_compactifiedMap_eq (JainFirst/Unconditional/DiscResidual/Pointwise.lean:162) computes it at every point of the open strip as dφ_t(∂_s v) + J_t(dφ_t(∂_t v)) with v the inserted marked disc and φ_t the flow from the side time. Proof. On the core ‖ζ‖ < 1/8 the insertion is holomorphic (fderiv_discCoordinate_core_cauchyRiemann (JainFirst/Unconditional/DiscResidual/Coordinate.lean:261)) and the disc is holomorphic for the structure frozen at the side time t₀, so the residual is the flow defect dφ_t ξ + J_t dφ_t(J_{t₀} ξ) of ξ = ∂_s v (flowDefect (JainFirst/Unconditional/DiscResidual/Flow.lean:113)), which vanishes at t = t₀ (flowDefect_self (JainFirst/Unconditional/DiscResidual/Flow.lean:155)). Its squared metric norm is smooth on TM × ℝ, nonnegative for every real t (the datum and its flow are defined for all t) and zero at t₀ ∈ {0,1}, so t₀ is a minimum on ℝ and its first t-derivative vanishes there; Taylor's formula with the second derivative bounded on the compact set of the disc's unit tangent vectors gives ≤ K‖a‖²(t − t₀)² (exists_disc_flowDefect_bound (JainFirst/Unconditional/DiscResidual/Flow.lean:312)). With ‖∂_s w‖ = 2ε/(re ζ² + (im ζ + ε)²) (norm_fderiv_discCoordinate_core (JainFirst/Unconditional/DiscResidual/Coordinate.lean:270)) and |t − t₀| = im ζ this is the first term of the profile. On the transition region 1/8 ≤ ‖ζ‖ < 1/4 the derivative of the insertion is at most c·ε (exists_fderiv_discCoordinate_transition_bound (JainFirst/Unconditional/DiscResidual/Coordinate.lean:303)) and the transported norm is bounded by compactness (exists_disc_flowTransport_bound (JainFirst/Unconditional/DiscResidual/Flow.lean:335)). Only tame, invariant and the nondegeneracy of the form are used; closedness of the form and symplecticity of the flow are not. The L⁴ bound of the profile is lintegral_profile_pow_four_le (JainFirst/Unconditional/DiscResidual/Profile.lean:243): profile⁴ is at most 8 times a product of two Cauchy kernels plus 8ε⁴ on the band |s − node| < 1/4 (area 1/2). Required carriers. Ordinary stages: exists_residualControl_ordinaryPreglue (JainFirst/Unconditional/DiscResidual/Faces.lean:153) for every fibre element of every stage P(s), the empty stage included, both sides, with no hypothesis (holomorphicity by ordinaryFibreDisc_physicalHolomorphic); exists_common_residualControl_ordinaryPreglue (JainFirst/Unconditional/DiscResidual/Faces.lean:190) gives ONE constant for the complete face carrier of a stage (all chords, both sides, all fibre elements), which is finite by finite_ordinaryFaceCarrier (JainFirst/Unconditional/DiscResidual/Faces.lean:178) (published chord finiteness and fibre finiteness). Trine datum: exists_residualControl_trineFibrePreglue (JainFirst/Unconditional/DiscResidual/Faces.lean:208) for every fibre element with no hypothesis; exists_common_residualControl_trineFibrePreglue_of_scale (JainFirst/Unconditional/DiscResidual/Faces.lean:253) gives one constant for the complete carrier at every local scale 0 < εL < π (the bounds every ordinary family carries as local_pos and local_lt_pi; the chord finiteness is the published prescribedHeightChordEquiv); exists_trinePreglue_residual_le (JainFirst/Unconditional/DiscResidual/Faces.lean:282) for the retained disc of every critical configuration. General carrier: exists_residualControl_stationaryBubblePreglue (JainFirst/Unconditional/DiscResidual/Faces.lean:110) for every StationaryBubbleAt face under the two fixed-boundary-structure identities (the structure of the pair datum frozen at 0 and at 1 is the boundary structure of the two labels), with one constant for a carrier assumed finite ([Finite] is a hypothesis there, exists_common_residualControl_stationaryBubblePreglue (JainFirst/Unconditional/DiscResidual/Faces.lean:128)). Common control before the scale: in every theorem the constant is in the ∃ before the node and ε; exists_common_residualControl (JainFirst/Unconditional/DiscResidual/Main.lean:343) gives one constant for every finite family of holomorphic attached discs of one datum. Not claimed: the uniform right inverse, the nonlinear remainder estimate, the correction, a chart at the preglue. A consumer that measures the residual in a chart frame must prove that its frame is bounded by the datum's metric on the insertion region: the frames of a native strip chart (StripSectionChart.SectionRealized) are compared only with the model identification tangentSpaceCastModel, and the comparison of that identification with the datum's metric along the preglue is not proved here (it depends on the charts of M). Given that frame bound, `stripLp` bounds the chart's weighted section in StripLp 4; for a realized chart at a core point whose map is the preglue, measurability follows from the chart's own a.e. section identity. Nine new additive modules, strict local builds with receipts, enforced three-axiom guards for all 105 theorems of Tame, Flow, Pointwise, Main and Faces (Audit.lean) and all 73 theorems of Coordinate and Profile (AuditPlane.lean); independent statement referee with its own compiled check (evidence/disc-residual-referee.md).",
       "files": [
-        "JainFirst/NativeInterface/V2/Gluing.lean"
+        "JainFirst/Unconditional/DiscResidual/Tame.lean",
+        "JainFirst/Unconditional/DiscResidual/Flow.lean",
+        "JainFirst/Unconditional/DiscResidual/Coordinate.lean",
+        "JainFirst/Unconditional/DiscResidual/Profile.lean",
+        "JainFirst/Unconditional/DiscResidual/Pointwise.lean",
+        "JainFirst/Unconditional/DiscResidual/Main.lean",
+        "JainFirst/Unconditional/DiscResidual/Faces.lean",
+        "JainFirst/Unconditional/DiscResidual/Audit.lean",
+        "JainFirst/Unconditional/DiscResidual/AuditPlane.lean",
+        "JainFirst/NativeInterface/V2/Strips.lean"
       ],
-      "status": "open"
+      "status": "proved"
     },
     {
       "legacyId": "strip-gluing",
@@ -13654,16 +13841,18 @@
       "id": "strip-gluing--stage-coherent-physical-equation",
       "title": "Prove the physical equation of the coherent ordinary-stage corrections",
       "statement": "Let C be the coherent correction family of strip-gluing--stage-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included) and every R ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,R} of the restored-offset completed equation of the retained framed restored preglue of the two representatives of b at R, with the correction clause. For every member b and every R ≥ N, the literal restored-offset map of x_{b,R} satisfies the original Hamiltonian-perturbed Cauchy–Riemann equation of P(s) at every point of the open strip.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "strip-gluing--stage-coherent-corrections",
         "strip-gluing--stage-coherent-smooth-recovery"
       ],
       "files": [
+        "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentRecovery.lean",
         "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
         "JainFirst/Unconditional/StageGluing/Recovery/Pointwise.lean"
       ],
-      "evidence": "Not proved for C. Every zero with the correction clause of every retained framed restored preglue has this property whatever the constants (isCorrection_physicalEquation at StageGluing/Recovery/Pointwise.lean:75). The general family structure without the retained-correction field, StageCorrectionFamily (StageGluing/Recovery/General.lean:185), of which the published family is the instance AllStageCorrectionFamily.toGeneral (StageGluing/Recovery/General.lean:337), is on main since c1a8ab4; once C is constructed as an instance of it (with its slice and continuity data), General.physicalEquationAt (StageGluing/Recovery/General.lean:479) applies to it. The action stays Open until that application to C is made and checked. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+      "evidence": "The literal restored-offset maps of the same supplied K satisfy the original stripResidual equation at every point of openStrip for every complete original carrier element and every neck at or above K's threshold. The literal native recovery of the same once-selected K.toGeneral is used throughout, with original P, StageWeight, retained frames, restored offset, exact zeros, ordered full chords and complete carrier including the empty stage. No replacement correction family or recovery is selected. The same original packet and regularity discharge carrier finiteness where needed; exists_applications uses one coherent K under the producer's original hypotheses. Exact strict implementation/audit acceptance and independent contract review: evidence/ordinary-coherent-applications-accepted.json.",
       "legacyId": "strip-gluing",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -13698,7 +13887,7 @@
       "id": "gluing-convergence--stage-coherent-physical-jets",
       "title": "Converge the physical jets of the coherent ordinary-stage recoveries",
       "statement": "Let C be the coherent correction family of strip-gluing--stage-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included) and every R ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,R} of the restored-offset completed equation of the retained framed restored preglue of the two representatives of b at R, with the correction clause. For every member b and every sequence of neck lengths Rₙ ≥ N tending to infinity, along the whole sequence the native recoveries of x_{b,Rₙ}, translated by −Rₙ, converge to the left component of b (from the middle chord to the output) and, translated by +Rₙ, to its right component (from the input to the middle chord), in every physical chart derivative: for every order k and the chart of the sphere product at any point, the k-th derivatives within the closed strip converge uniformly on every compact subset of the closed strip that the component maps into the chart domain.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "strip-gluing--stage-coherent-smooth-recovery",
         "strip-gluing--stage-coherent-physical-equation",
@@ -13706,10 +13895,12 @@
         "strip-gluing--stage-coherent-corrections"
       ],
       "files": [
+        "JainFirst/Pairwise/NativeOrdinaryCoherentApplications.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentRecovery.lean",
         "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
         "JainFirst/Unconditional/StageGluing/Recovery/Jets.lean"
       ],
-      "evidence": "Not proved for C. The convergence uses only that the zeros are zeros of the retained restored equations in their coordinate regions with norms tending to zero (Recovery.physicalJetsAt at StageGluing/Recovery/Jets.lean:215). The general family structure without the retained-correction field, StageCorrectionFamily (StageGluing/Recovery/General.lean:185), of which the published family is the instance AllStageCorrectionFamily.toGeneral (StageGluing/Recovery/General.lean:337), is on main since c1a8ab4; once C is constructed as an instance of it (with its slice and continuity data), General.physicalJetsAt (StageGluing/Recovery/General.lean:487) applies to it. The action stays Open until that application to C is made and checked. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+      "evidence": "Every whole diverging neck sequence gives convergence of all physical chart derivatives within closedStrip on every permitted compact chart window, after the original -R left and +R right shifts, with no subsequence or neck derivative claim. The literal native recovery of the same once-selected K.toGeneral is used throughout, with original P, StageWeight, retained frames, restored offset, exact zeros, ordered full chords and complete carrier including the empty stage. No replacement correction family or recovery is selected. The same original packet and regularity discharge carrier finiteness where needed; exists_applications uses one coherent K under the producer's original hypotheses. Exact strict implementation/audit acceptance and independent contract review: evidence/ordinary-coherent-applications-accepted.json.",
       "group": "Nonlinear gluing",
       "paper": "foundations",
       "paperLabel": "Analytic foundations",
@@ -14278,18 +14469,46 @@
       "id": "continuation-analysis--native-local-zeros",
       "title": "Identify the native continuation zero charts",
       "statement": "Near every actual pair (b,u) in K_b, the original family of native continuation solutions is homeomorphic to the zero set of its retained joint nonlinear section, preserving b and the literal physical map.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "continuation-analysis--sections",
-        "continuation-analysis--end-jets"
+        "continuation-analysis--end-jets",
+        "continuation-analysis--fredholm"
       ],
       "files": [
         "JainFirst/Floer/ContinuationCore.lean",
         "JainFirst/Pairwise/HamiltonianImageContinuationNativeWeightedTube.lean",
-        "JainFirst/Pairwise/HamiltonianImageContinuationLocalRegularity.lean"
+        "JainFirst/Pairwise/HamiltonianImageContinuationLocalRegularity.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsAnchoredLongitudinal.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsAudit.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsCompactActual.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsCompactAttachment.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsEnergy.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsFeatureBound.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsFixedBoundary.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsFixedRegion.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsHomeomorph.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsInterior.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsMovingActual.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsMovingAttachment.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsMovingJet.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsMovingReadout.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsMovingRegion.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsMovingTrack.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsNativeRecovery.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsPhysicalReadout.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsReconstruction.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsRelativeFactor.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsRelativeTopology.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedRecovery.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsTrackAdapted.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsTrackBootstrap.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsTrackForcing.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsWeakTrack.lean"
       ],
       "assumptions": "Retain the same physical tubes, moving boundary tracks, original endpoints and weight. Prove native-to-weighted coverage and smooth finite-energy native recovery jointly with the allowed family parameters in the topology used for compactness. Restrict these same family-preserving charts to the relative H_(tau,c) when parameter-sections is constructed. Do not quotient a genuinely s-dependent equation by translation or restrict the full carrier to a supplied compact chart set.",
-      "evidence": "Open complete native chart identification. Smooth-core residual equality alone does not identify every nearby native solution. LocalRegularity:39 isolates zeros inside a supplied Banach chart; LocalCounts:29 counts only inside a supplied compact chart region.",
+      "evidence": "Lean identifies the original compact and prescribed moving native solutions with the retained weighted joint zero sets, preserving the literal parameter, physical strip, full chords and weight. Both directions include smooth finite-energy recovery; the same-state Fredholm input supplies closed range and finite kernel. No translation quotient, parameter restriction, compactness or gluing claim. See evidence/native-continuation-zero-charts.json.",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -14304,7 +14523,7 @@
       "id": "continuation-analysis--fredholm",
       "title": "Prove the full continuation derivative Fredholm",
       "statement": "At every actual solution for K_b, the derivative in the state variable at fixed b of its retained original continuation section is Fredholm.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "continuation-analysis--sections",
         "continuation-analysis--common-weight",
@@ -14312,10 +14531,96 @@
       ],
       "files": [
         "JainFirst/Pairwise/HamiltonianImageContinuationWeightedSection.lean",
-        "JainFirst/Pairwise/HamiltonianImageContinuationUniversal.lean"
+        "JainFirst/Pairwise/HamiltonianImageContinuationUniversal.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmActualEndFrame.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmAngularDefect.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmAudit.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmBaselineMoving.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCertifiedFrame.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCertifiedMovingFrame.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmChartData.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmClockTail.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmClosedWidth.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCoefficientTail.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCommonDecayRate.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactActual.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactBranes.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactCases.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactChart.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactCoreModel.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactCylindrical.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactEndAttachment.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactEndGeometry.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactExistence.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactFeatureJet.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactFlowFrame.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactFlowGerm.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactFrozenCancellation.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactIncoming.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactNormalizedPlanes.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactOneEnd.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactOneEndFeature.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactOneEndFinalize.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactSpectral.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactWeightProjection.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompletedFredholm.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCovariantCutoff.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCovariantDerivative.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmCovariantLocalPatch.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmEndCovarianceWidth.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmEndSymbolTransfer.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmExactLimitCoefficients.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmExactPhysicalEndAttachment.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmExactTimeReference.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmFrozenFeatureJetSmooth.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmFrozenFrameGauge.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmFrozenPrincipalGauge.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmFrozenReadout.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmFrozenReadoutGauge.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmFrozenVariational.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmFullChordJet.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmFullChordLinear.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmLiteralOperator.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmMovingActual.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmMovingChart.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmMovingClockJet.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmMovingEndGeometry.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmMovingEndTrace.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmMovingExistence.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmMovingFeatureJet.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmMovingFrameFullChord.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmMovingOneEnd.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmMovingRawCentre.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmMovingSpectra.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmNormalizedEndAttachment.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmPointwiseCore.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmPointwisePrincipal.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmPointwiseTrace.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmPrincipalClosed.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmProjectedSphereJet.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmSelectedMoving.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmShiftFrame.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmShiftPatch.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmSignedEnd.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmSignedGlobal.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmSignedPhysicalInverse.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmSignedReference.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmSignedTailActualDefect.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmSignedTailFrame.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmSpectralReadout.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmSphereFrameJet.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmTimeJetBound.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmTraceEndpointReadout.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmTraceFullChord.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmTracePair.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmWeight.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmZeroHEndAttachment.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmZeroHFrozenGauge.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmZeroHFrozenPrincipal.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationFredholmZeroHNormalized.lean"
       ],
       "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Use the same weighted completion, physical boundary tangent paths and full s-dependent coefficients. This state derivative is distinct from the universal derivative including perturbation parameters and supplies the operator whose index is used later; the geometric index formula is the separate actual-index-attachment action.",
-      "evidence": "Open actual full continuation Fredholm application. Universal:53 and FiniteFamily:204 assume L.IsFredholm; neither constructs it. The ordinary same-height and zero-H cylindrical strip theorems do not apply to arbitrary K_b. Update, 5 Dec: continuation-analysis--common-weight and continuation-analysis--end-jets are now Formalized, supplying the retained common weight δ, realized endpoint spectral gaps (including base stage ∅ and noncompact edge-first actualSharedData ends), and weighted exponential tail decay / tail L^p integrability above δ (ConsumerFit.lean). Proving the full s-dependent state derivative Fredholm over the realized continuation section remains with continuation-analysis--sections and this action.",
+      "evidence": "Lean proves the literal original fixed-parameter state derivative Fredholm for the actual compact fixed-brane and prescribed moving continuation chart families, at the same retained weight and full chords, with exact physical boundary traces and signed end operators. Numerical index and universal surjectivity are separate. See evidence/native-continuation-fredholm.json.",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -14330,19 +14635,26 @@
       "id": "continuation-analysis--universal-onto",
       "title": "Realize the permitted continuation variations",
       "statement": "The full state-plus-admissible-perturbation derivative of the retained continuation section is surjective at every required zero.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "continuation-analysis--sections",
         "continuation-analysis--fredholm",
         "continuation-data"
       ],
       "files": [
-        "JainFirst/Pairwise/HamiltonianImageContinuationUniversal.lean",
-        "JainFirst/Pairwise/HamiltonianImageContinuationFiniteDirections.lean",
-        "JainFirst/Pairwise/HamiltonianImageContinuationFiniteFamily.lean"
+        "JainFirst/Pairwise/NativeSelectedContinuationUniversal.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationUniversalActual.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationUniversalAudit.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationUniversalDirections.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationUniversalGeometry.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationUniversalParameters.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationUniversalReadout.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationUniversalTargets.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationUniversalTests.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationUniversal.lean"
       ],
       "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Identify the actual CR interior test operators and parameter derivative on the same spaces. Show the permitted perturbations realize the required source-supported Hamiltonian directions while preserving all endpoint, brane, lower-structure and support restrictions; arbitrary target vectors do not suffice.",
-      "evidence": "Open actual-family attachment to Universal:53. The source requires htest, exact frame, nonzero weight, coefficient regularity and hApprox for the same B and L. FiniteFamily:204 gives local finite directions after those premises. Update, 5 Dec: continuation-data is now Formalized (JainFirst/Unconditional/ContinuationData). ConsumerFit.lean supplies hilbertParameterMap, surjective_universal_compact, and surjective_universal_cylindrical, discharging hApprox of surjective_continuationWeightedUniversal_of_hamiltonianDirections (including automatic open free-region visit W_u ⊆ sourceCore for cylindrical strips via free_region_visit). Realizing the concrete Fredholm state linearization L with interior CR tests and frame remains with continuation-analysis--sections, continuation-analysis--fredholm, and this action.",
+      "evidence": "The original native continuation derivative is universally onto at the retained zero centre for every actual native pair (a0,u). The eight implementation sources prove the actual weighted interior tests, intrinsic coefficient regularity and square identity, continuity of the same frame, literal Hilbert-parameter derivative, and common-support approximation in the closure of the actual B range. Concrete consumers retain compact sphere products and both baseline/selected moving comparisons with the original K.family, full chords, tracks, positive weight and tangent planes. Readout derives the two physical block formulas from the retained coefficient record. For compact pairs, Actual consumes one proved Fredholm witness and retains all its facts. For moving comparisons, it selects one original geometric tuple and applies actualMovingRetainedChart_isFredholm to that same tuple; the result retains original nonlinear boundary membership, both tangent-plane pullbacks, full ends and section smoothness. The same section, L and B remain throughout; derivative uniqueness identifies the existing parameter block. Its concrete conclusions have no additional Fredholm, test, regularity or target-surjectivity premise. This action does not supply regular-member selection, geometric index, compactification or gluing. Exact nine-root strict acceptance and exhaustive eight-origin/42-public-head standard-axiom audit: blueprint/evidence/native-continuation-universal-build.json. Independent full-contract and paper review: native-continuation-universal-contract-review.json and native-continuation-universal-referee.md.",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
