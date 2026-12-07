@@ -85,7 +85,7 @@ converges to the SAME original B in every local C^n seminorm. -/
 theorem selectedCompactRelativeData_uniform_middle_jets
     (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
     (bf br c : Λ) (φ : X → R2 × Mₛ) {C : Set X} (hC : IsCompact C)
-    (hφ : ∀ w ∈ C, ContMDiffAt 𝓘(ℝ, X) (S.prod Iₛ) ∞ φ w) (n : ℕ) :
+    (hφ : ∀ w ∈ C, ContMDiffAt 𝓘(ℝ, X) ((S).prod Iₛ) ∞ φ w) (n : ℕ) :
     ∀ ε > (0 : ℝ), ∀ᶠ T : ℝ in atTop, ∀ w ∈ C,
       ‖iteratedFDeriv ℝ n
         (fun v ↦ (selectedCompactRelativeData Qf Qr bf br T c).hamiltonian (φ v) -
