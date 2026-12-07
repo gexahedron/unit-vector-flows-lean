@@ -50,7 +50,6 @@ open JainFirst.Analysis JainFirst.Floer JainFirst.Floer.V4 JainFirst.NativeInter
 set_option autoImplicit false
 set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 8500000
 set_option maxRecDepth 4096
 set_option maxSynthPendingDepth 16

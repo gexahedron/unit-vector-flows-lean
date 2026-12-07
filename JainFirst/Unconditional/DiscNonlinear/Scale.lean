@@ -19,7 +19,7 @@ for both edges, every node and `0 < ε ≤ 1`. The corresponding conformal densi
 is `a⁻²`; its fourth-power target integrand is bounded by the ordinary target
 integrand.
 
-The derivative in the original unscaled source frame is exactly `2 / ε` at
+The longitudinal derivative in the original unscaled source frame is exactly `2 / ε` at
 the attaching node and has no bound uniform in `ε`. This rules out directly
 applying a theorem whose premise is a uniformly bounded raw first jet. It
 does not rule out a nonlinear estimate obtained by additional cancellations.
@@ -246,7 +246,7 @@ theorem conformal_fourthPower_le {ε : ℝ} (hε : 0 < ε) (ζ : ℂ) (r : ℝ) 
   have hsq : scaleFactor ε ζ ^ 2 ≤ 1 := by nlinarith
   exact mul_le_of_le_one_left (by positivity) hsq
 
-/-- The derivative at the original attaching node is exactly `2 / ε` in
+/-- The longitudinal derivative at the original attaching node is exactly `2 / ε` in
 the original physical source coordinate, on either boundary. -/
 theorem norm_fderiv_discCoordinate_at_node (upper : Bool) (node : ℝ) {ε : ℝ}
     (hε : 0 < ε) :
