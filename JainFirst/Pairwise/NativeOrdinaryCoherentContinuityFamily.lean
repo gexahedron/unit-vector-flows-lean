@@ -46,26 +46,29 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   (W : RetainedFrames G φ hw u v) (hW : NeckContinuousFrames W)
   (C : PairCorrectionFamily W)
 
-local notation "i" hN:max => neckRayInclusion G φ W (C.frames_start_le.trans hN)
-local notation "A" hN:max a:max => retainedTwistedSourceGauge G φ W hW (i hN a)
-
 /-- Pull back the original gauge neighborhood to a later ray of the same family. -/
 def pairSourceNeighborhood {N : ℝ} (hN : C.threshold ≤ N) (a : Ici N) : Set (Ici N) :=
-  i hN ⁻¹' (A hN a).neighborhood
+  neckRayInclusion G φ W (C.frames_start_le.trans hN) ⁻¹'
+    (retainedTwistedSourceGauge G φ W hW
+      (neckRayInclusion G φ W (C.frames_start_le.trans hN) a)).neighborhood
 
 theorem isOpen_pairSourceNeighborhood {N : ℝ} (hN : C.threshold ≤ N) (a : Ici N) :
     IsOpen (pairSourceNeighborhood φ W hW C hN a) :=
-  (A hN a).isOpen_neighborhood.preimage
+  (retainedTwistedSourceGauge G φ W hW
+    (neckRayInclusion G φ W (C.frames_start_le.trans hN) a)).isOpen_neighborhood.preimage
     (continuous_neckRayInclusion G φ W (C.frames_start_le.trans hN))
 
 theorem mem_pairSourceNeighborhood {N : ℝ} (hN : C.threshold ≤ N) (a : Ici N) :
     a ∈ pairSourceNeighborhood φ W hW C hN a :=
-  (A hN a).base_mem
+  (retainedTwistedSourceGauge G φ W hW
+    (neckRayInclusion G φ W (C.frames_start_le.trans hN) a)).base_mem
 
 /-- The literal original source parameter, with no new gauge choice. -/
 def pairSourceParameter {N : ℝ} (hN : C.threshold ≤ N) (a : Ici N) :
-    pairSourceNeighborhood φ W hW C hN a → (A hN a).neighborhood :=
-  fun r ↦ ⟨i hN r.val, r.property⟩
+    pairSourceNeighborhood φ W hW C hN a →
+      (retainedTwistedSourceGauge G φ W hW
+        (neckRayInclusion G φ W (C.frames_start_le.trans hN) a)).neighborhood :=
+  fun r ↦ ⟨neckRayInclusion G φ W (C.frames_start_le.trans hN) r.val, r.property⟩
 
 theorem continuous_pairSourceParameter {N : ℝ} (hN : C.threshold ≤ N) (a : Ici N) :
     Continuous (pairSourceParameter φ W hW C hN a) :=
@@ -75,8 +78,12 @@ theorem continuous_pairSourceParameter {N : ℝ} (hN : C.threshold ≤ N) (a : I
 /-- The exact zero in the fixed twisted source at the base neck. -/
 def pairSourceCoordinates {N : ℝ} (hN : C.threshold ≤ N) (a : Ici N) :
     pairSourceNeighborhood φ W hW C hN a →
-      StripW1p δ (twistedPlanes W (i hN a)) 4 :=
-  fun r ↦ readCorrection W (i hN a) (A hN a) C
+      StripW1p δ (twistedPlanes W
+        (neckRayInclusion G φ W (C.frames_start_le.trans hN) a)) 4 :=
+  fun r ↦ readCorrection W
+    (neckRayInclusion G φ W (C.frames_start_le.trans hN) a)
+    (retainedTwistedSourceGauge G φ W hW
+      (neckRayInclusion G φ W (C.frames_start_le.trans hN) a)) C
     (pairSourceParameter φ W hW C hN a r) (hN.trans r.val.property)
 
 /-- A precise local source-coordinate condition, requiring only continuity
@@ -109,12 +116,16 @@ theorem continuous_pairNativeStrip_map_on_ray
   let includeU : U → pairSourceNeighborhood φ W hW C hN a :=
     fun r ↦ ⟨r.val, hU r.property⟩
   have hInclude : Continuous includeU := continuous_subtype_val.subtype_mk _
-  let parameter : U → (A hN a).neighborhood :=
+  let parameter : U → (retainedTwistedSourceGauge G φ W hW
+      (neckRayInclusion G φ W (C.frames_start_le.trans hN) a)).neighborhood :=
     pairSourceParameter φ W hW C hN a ∘ includeU
   have hParameter : Continuous parameter :=
     (continuous_pairSourceParameter φ W hW C hN a).comp hInclude
   have hLocal : Continuous (fun r : U ↦ (C.nativeStrip r.val.val (hN.trans r.val.property)).map) :=
-    continuous_pairNativeStrip_map_of_fixedSource φ W (i hN a) (A hN a) hW C
+    continuous_pairNativeStrip_map_of_fixedSource φ W
+      (neckRayInclusion G φ W (C.frames_start_le.trans hN) a)
+      (retainedTwistedSourceGauge G φ W hW
+        (neckRayInclusion G φ W (C.frames_start_le.trans hN) a)) hW C
       parameter hParameter (fun r ↦ hN.trans r.val.property) hLocalCoordinates
   have hOn : ContinuousOn (fun r : Ici N ↦ (C.nativeStrip r.val (hN.trans r.property)).map) U :=
     continuousOn_iff_continuous_domRestrict.2 hLocal
