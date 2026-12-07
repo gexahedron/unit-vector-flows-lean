@@ -152,7 +152,7 @@ theorem residual_retainedIncomingToOrdinaryPhysical_regular
 
 variable {U : Set (Dart E → UnitSphere)} {Q : Unconditional.CylindricalEndData.EndFamily hRef upper hUpper aC U}
   (hQ : Unconditional.CylindricalEndData.EndMembers G φ edge hRef upper hUpper hR aC U Q)
-
+include hQ
 /-- Complete original endpoint carriers, in the forward compact direction. -/
 theorem residual_retainedOrdinaryToIncomingFamily_regular
     (K : CompactContinuationFamily A B) :

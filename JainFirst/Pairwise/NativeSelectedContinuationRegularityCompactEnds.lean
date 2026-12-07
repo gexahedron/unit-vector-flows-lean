@@ -142,7 +142,7 @@ theorem retainedCompactPhysical_chords_finite
 
 variable {U : Set (Dart E → UnitSphere)} {Q : Unconditional.CylindricalEndData.EndFamily hRef upper hUpper aC U}
   (hQ : Unconditional.CylindricalEndData.EndMembers G φ edge hRef upper hUpper hR aC U Q)
-
+include hQ
 /-- Every full endpoint pair of the physical compact family is regular for
 a residual set of the original parameters. -/
 theorem residual_retainedCompactPhysicalFamily_regular

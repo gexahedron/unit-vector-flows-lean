@@ -321,7 +321,7 @@ theorem selectedMoving_input_chords_finite (he : edge ∉ s) (forward : Bool) :
       (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordFinish)
       (upperBrane edge hR s).support) := by
   have hProfile : NativeCylindricalSelectedComparison.movingProfile WB forward chordFinish =
-      if forward then WB.incomingProfile else WB.outgoingProfile := by
+      if forward then (WB).incomingProfile else (WB).outgoingProfile := by
     rw [NativeCylindricalSelectedComparison.movingProfile,
       NativeCylindricalSelectedComparison.movingBoundaryClock_chordFinish]
     cases forward <;> funext x <;> simp [PlanarGraphContinuation.height]
@@ -343,7 +343,7 @@ theorem selectedMoving_output_chords_finite (he : edge ∉ s) (forward : Bool) :
       (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
       (upperBrane edge hR s).support) := by
   have hProfile : NativeCylindricalSelectedComparison.movingProfile WB forward chordStart =
-      if forward then WB.outgoingProfile else WB.incomingProfile := by
+      if forward then (WB).outgoingProfile else (WB).incomingProfile := by
     rw [NativeCylindricalSelectedComparison.movingProfile,
       NativeCylindricalSelectedComparison.movingBoundaryClock_chordStart]
     cases forward <;> funext x <;> simp [PlanarGraphContinuation.height]
@@ -383,10 +383,10 @@ theorem selectedMoving_residualAllChords_of_originalPacketWeight
             hRef Up hUp WB forward)
           (regularityMovingUpperBrane (edge := edge) WB s forward)
           input.val output.val (c,u.map) := by
-  letI : Finite (HamiltonianChord Datum
+  let _ : Finite (HamiltonianChord Datum
       (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordFinish)
       (upperBrane edge hR s).support) := selectedMoving_input_chords_finite hQ W s p b he forward
-  letI : Finite (HamiltonianChord Datum
+  let _ : Finite (HamiltonianChord Datum
       (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
       (upperBrane edge hR s).support) := selectedMoving_output_chords_finite hQ W s p b he forward
   apply eventually_countable_forall.mpr
