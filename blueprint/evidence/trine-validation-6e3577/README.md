@@ -68,3 +68,9 @@ The cached equation fallback constants are frozen preparation. The preferred fin
 The [equation archive](archives/equation/README.md) now preserves the exact 7,014,421-byte producer ZIP as 27 verified binary parts, together with its pinned manifest, historical source provenance, and the repository's unchanged reconstruction helper. Its SHA256 is `60777d0dc86b43152459c857f9cd73e7b52215af8244e666cea69ea6efb62708`. The logical `evidence.zip` is reconstructed from the parts; it is not a directly stored ZIP file.
 
 This preservation does not change the pending acceptance state. See the archive README for the original run/job/artifact identities and the exact reconstruction command.
+
+## Publication warming and exact-text transport preparation
+
+The reviewed `preparation/publication-warm/` template and control, independent review, and historical verification receipts are preserved here. They are **PREPARED_NOT_EXECUTED**: all 27 real execution pins remain unresolved. These files are evidence-directory records, not installed workflows.
+
+The `preparation/text-transport/` directory preserves the frozen Python delta producer, pure JavaScript SHA256 and receiver helpers, and bounded verification records. Its [backup notes](preparation/text-transport/BACKUP-NOTES.md) explain relocated review references and the exact external fixture required for reproduction. The small saved delta is test-only; no baseline or mathematical source is changed by this backup.
