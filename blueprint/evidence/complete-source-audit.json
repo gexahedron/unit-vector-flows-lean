@@ -15,8 +15,8 @@
   "activeEdgeCount": 1408,
   "statusCounts": {
     "proved": 529,
-    "open": 74,
-    "conditional": 5
+    "open": 73,
+    "conditional": 6
   },
   "partitionVerdicts": {
     "foundations": {
@@ -27473,12 +27473,14 @@
       ]
     },
     "collar-coverage--broken-collar": {
-      "nodeSha256": "4900e134d3926fc02db8a6361ec8fcf611fd058e83fbe91be3523978d19bc5c6",
+      "nodeSha256": "60e00b24e17a71345012697acaf14607656e0dc4bd4aa2bde2b63aa074fade4d",
       "reviewBasis": [
         "compactness_gluing",
         "integration-overrides/30-collar-referee.json",
         "gluingCoherenceDecision",
-        "properStageNativeQuotientCoverage"
+        "properStageNativeQuotientCoverage",
+        "evidence/native-coherent-broken-collars-4f7368f19dd0.accepted.json",
+        "evidence/native-coherent-broken-collars-4f7368f19dd0.action-review.json"
       ],
       "sourceChecks": [
         {
@@ -27501,6 +27503,76 @@
           "line": 51,
           "materialHypotheses": "Literal supplied A retained; separate parameter ray only; no continuity upgrade of arbitrary corrections.",
           "sourceSha256": "1ec0ae4b91bc990d98d81055d1b34ccb21f80fc855dcb77ab11a1db5808216c9"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCoherentBrokenCollarInitialSelection.lean",
+          "declaration": "JainFirst.Pairwise.NativeCoherentBrokenCollarInitialSelection.exists_selectedCommonCollars",
+          "line": 240,
+          "materialHypotheses": "Finite graph/indexing instances; Nonempty E; generic height axes; epsilon in (0, pi). Constructs the entire initial packet, both actual coherent families and a common collar. No supplied packet, cap inequality, regular member, continuity, injectivity, index, openness or collar premise.",
+          "sourceSha256": "0461cd1c43b8bc0d5d185f1fb959ebf23aee7e8819e31ca744f20a005dd1ba80"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCoherentBrokenCollarInitialSelection.lean",
+          "declaration": "JainFirst.Pairwise.NativeCoherentBrokenCollarInitialSelection.selectedWeightOrder_with_originalCoherentTrineCollars",
+          "line": 91,
+          "materialHypotheses": "Generic axes and epsilon in (0, pi); all caps chosen before the sole original physical selector, with its complete output retained by the arbitrary-packet hook.",
+          "sourceSha256": "0461cd1c43b8bc0d5d185f1fb959ebf23aee7e8819e31ca744f20a005dd1ba80"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCoherentBrokenCollarAssembly.lean",
+          "declaration": "JainFirst.Pairwise.NativeCoherentBrokenCollarAssembly.CommonCollarFamily",
+          "line": 51,
+          "materialHypotheses": "Both actual coherent families share F, a and delta in their types. The original rate and cap certificates remain in the retained initial T and packet. A common positive neck is shared by the exact ordinary and trine collars.",
+          "sourceSha256": "552d01202398a033675faf3cf76f88ec4722a6915e3421da0379f316361c7e65"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCoherentBrokenCollarAssembly.lean",
+          "declaration": "JainFirst.Pairwise.NativeCoherentBrokenCollarAssembly.commonOf",
+          "line": 61,
+          "materialHypotheses": "Supplied actual collars of those same families; restricts both to the maximum neck with literal native-map equality.",
+          "sourceSha256": "552d01202398a033675faf3cf76f88ec4722a6915e3421da0379f316361c7e65"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentCollar.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentCollar.CollarFamily",
+          "line": 71,
+          "materialHypotheses": "Fixed actual StageCorrectionFamily P hw; complete AllStageBrokenConfigurations, original quotient open image/homeomorphism, full native map readback, class and energy sums.",
+          "sourceSha256": "1626d4b04631bc982cba93738748bc7c1944503352744a9633dee247456a4be3"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrineCoherentCollar.lean",
+          "declaration": "JainFirst.Pairwise.NativeTrineCoherentCollar.CollarFamily",
+          "line": 59,
+          "materialHypotheses": "Fixed actual coherent trine family and original positive delta; complete TrineHeightBrokenConfigurations, original quotient open image/homeomorphism, literal recovery and class/energy sums.",
+          "sourceSha256": "022bd0d7f9b01d81e2ac8573e085d3293f6a3023a52c052ac63897f10ed5c761"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentCollarSelected.lean",
+          "declaration": "JainFirst.Pairwise.NativeOrdinaryCoherentCollar.exists_collarFamily_of_coherent",
+          "line": 87,
+          "materialHypotheses": "Actual supplied coherent ordinary K and original retained packet/relative/base/Q/regularity data; derives all geometric collar inputs from the same K.",
+          "sourceSha256": "2905a7c841561767380b7e474eefdfccbc4eed692661b044a619fe73d178dd80"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTrineCoherentCollarSelected.lean",
+          "declaration": "JainFirst.Pairwise.NativeTrineCoherentCollar.exists_collarFamily_of_originalLocalPacket",
+          "line": 65,
+          "materialHypotheses": "Actual supplied coherent trine C and original packet/native cap/positive delta/rate; derives continuity, quotient injectivity and class for that C.",
+          "sourceSha256": "02f99b57a78e52f94478dccda85eb36e59e11636fd02ec21dfef22e381d4f615"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCoherentBrokenCollar.lean",
+          "declaration": "JainFirst.Analysis.NativeCoherentBrokenCollar.reciprocalNeckHomeomorph",
+          "line": 31,
+          "materialHypotheses": "Positive common neck N; exact reciprocal homeomorphism Ioo 0 (1/N) ≃ Ioi N.",
+          "sourceSha256": "850719616e92e9505f51a92a7cf1b10aeaea8840e56a54ff6fefe292a2caab0f"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCoherentBrokenCollar.lean",
+          "declaration": "JainFirst.Analysis.NativeCoherentBrokenCollar.collarOfOpenEmbedding",
+          "line": 64,
+          "materialHypotheses": "Open embedding of the actual original quotient ray; gives a homeomorphism from the punctured interval onto its range.",
+          "sourceSha256": "850719616e92e9505f51a92a7cf1b10aeaea8840e56a54ff6fefe292a2caab0f"
         }
       ]
     },
@@ -46844,7 +46916,15 @@
     "JainFirst/Unconditional/DiscResidual/Main.lean": "3538805b7d093c3d4c7d72b444dfd6affa3f61d39b4b3765bdfbe153e807dd44",
     "JainFirst/Unconditional/DiscResidual/Faces.lean": "9144f9bae75de67124fa8d2d15a19823b86404f80f1b107d37fbc7fc2a58f90d",
     "JainFirst/Unconditional/DiscResidual/Audit.lean": "bb6f9ca0e35a296943982785188e664fdcd9410a8d43bc333842ed523d66dde5",
-    "JainFirst/Unconditional/DiscResidual/AuditPlane.lean": "583ff705b44edd6ff4ec6352efd1c3a684b80a84634651668fc82789f0b74976"
+    "JainFirst/Unconditional/DiscResidual/AuditPlane.lean": "583ff705b44edd6ff4ec6352efd1c3a684b80a84634651668fc82789f0b74976",
+    "JainFirst/Pairwise/NativeCoherentBrokenCollar.lean": "850719616e92e9505f51a92a7cf1b10aeaea8840e56a54ff6fefe292a2caab0f",
+    "JainFirst/Pairwise/NativeCoherentBrokenCollarAssembly.lean": "552d01202398a033675faf3cf76f88ec4722a6915e3421da0379f316361c7e65",
+    "JainFirst/Pairwise/NativeCoherentBrokenCollarAudit.lean": "85485051fb6ef0a1b34508400944f672989145ba6c49978a0af1a0226a176f39",
+    "JainFirst/Pairwise/NativeCoherentBrokenCollarInitialSelection.lean": "0461cd1c43b8bc0d5d185f1fb959ebf23aee7e8819e31ca744f20a005dd1ba80",
+    "JainFirst/Pairwise/NativeOrdinaryCoherentCollar.lean": "1626d4b04631bc982cba93738748bc7c1944503352744a9633dee247456a4be3",
+    "JainFirst/Pairwise/NativeOrdinaryCoherentCollarSelected.lean": "2905a7c841561767380b7e474eefdfccbc4eed692661b044a619fe73d178dd80",
+    "JainFirst/Pairwise/NativeTrineCoherentCollar.lean": "022bd0d7f9b01d81e2ac8573e085d3293f6a3023a52c052ac63897f10ed5c761",
+    "JainFirst/Pairwise/NativeTrineCoherentCollarSelected.lean": "02f99b57a78e52f94478dccda85eb36e59e11636fd02ec21dfef22e381d4f615"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -46930,7 +47010,9 @@
     "evidence/native-trine-regional-continuity/verify_candidate.py": "7ea5b087a9bf75eb10d8cb1c28a017079886ce41662d195fca84f1e4dbe4b02c",
     "evidence/native-disc-face-preglue-paper-accepted.json": "9fb5f03abc59f3833e7010c54db7fcc480c2f42da17056a80904a006a3782496",
     "evidence/native-disc-face-preglue-accepted.json": "bcbeb363a185b45103ce32fd1ba28ec7818e41f27c493ab2956a61b0a55722d1",
-    "evidence/ordinary-coherent-applications-accepted.json": "3517a3761fae30a786fef8580e7209630245f8ab6c1d38e854a7e06ab546414b"
+    "evidence/ordinary-coherent-applications-accepted.json": "3517a3761fae30a786fef8580e7209630245f8ab6c1d38e854a7e06ab546414b",
+    "evidence/native-coherent-broken-collars-4f7368f19dd0.accepted.json": "b907b90013a5a4c549270f12576ccbd7da40319ee834eddfb3a20e4e82eb2002",
+    "evidence/native-coherent-broken-collars-4f7368f19dd0.action-review.json": "2c56088b1a708c687e1043eeb5812409de93939cdb2980c585892eede3463406"
   },
   "newLocalKernelVerification": false,
   "leanSourcesChangedByAudit": false,
