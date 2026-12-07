@@ -307,8 +307,14 @@ to vanish, without a geometric boundary assumption or a truncated fibre. -/
 theorem matrix_square_offDiagonal_eq_zero [CharP K 2] (output input : Bool × Bool)
     (hne : output ≠ input) :
     (countMatrix F a hPacket lambda * countMatrix F a hPacket lambda) output input = 0 := by
-  letI := rigidFintype F a hPacket
-  obtain ⟨_, _, _, _, _, _, _, _, _, _, hParity, _⟩ := hPacket
+  let _ := rigidFintype F a hPacket
+  have hParity :
+      ∀ (input output : HamiltonianChord (F.data a)
+          (nativeLabels false) (nativeLabels true)), IsolatedStrip input output →
+        trineHeightChordDegree ε hε hπ (F.height a) (nativeLabelChordEquiv.symm input) =
+          trineHeightChordDegree ε hε hπ (F.height a) (nativeLabelChordEquiv.symm output) + 1 := by
+    obtain ⟨_, _, _, _, _, _, _, _, _, _, hParity, _⟩ := hPacket
+    exact hParity
   have hSupport (y x : Bool × Bool) (h : y ≠ (!x.1, x.2)) :
       countMatrix F a hPacket lambda y x = 0 :=
     nativeHeightFiniteMatrix_support ε (F.data a) (F.height a) (F.antipode a)
@@ -327,10 +333,11 @@ theorem matrix_square_eq_diagonal_of_compactification [CharP K 2]
     (hcompact : DiagonalCompactification F a δ) :
     countMatrix F a hPacket lambda * countMatrix F a hPacket lambda =
       Matrix.diagonal (fun input ↦ lowerPotential F a lambda input + upperPotential F a lambda input) := by
-  letI := rigidFintype F a hPacket
+  let _ := rigidFintype F a hPacket
   ext output input
   by_cases h : input = output
   · subst output
+    let _ : Decidable (input = input) := Classical.propDecidable _
     have hz : (∑ b : Boundary F a input input, boundaryWeight F a lambda b) = 0 := by
       simp_rw [boundaryWeight_eq_evaluateClass]
       exact NativeOrdinaryCurvedParity.sum_eq_zero_of_compactification
@@ -340,9 +347,11 @@ theorem matrix_square_eq_diagonal_of_compactification [CharP K 2]
       (Rigid F a) (LowerDisc F a) (UpperDisc F a) (stripCoefficient F a lambda)
       (lowerCoefficient F a lambda) (upperCoefficient F a lambda) input input hz
     rw [Matrix.diagonal_apply_eq]
-    simpa only [ite_eq_left rfl] using he
+    rw [ite_eq_left (rfl : input = input)] at he
+    simpa only [matrix_eq_original F a hPacket lambda, sum_lowerCoefficient,
+      sum_upperCoefficient] using he
   · rw [matrix_square_offDiagonal_eq_zero F a hPacket lambda output input (Ne.symm h)]
-    simp [Matrix.diagonal, h, Ne.symm h]
+    simp [Matrix.diagonal, Ne.symm h]
 
 /-- The existing full physical potentials cancel for the same reciprocal
 circulation units, so the actual local native matrix squares to zero. -/
@@ -355,7 +364,9 @@ theorem matrix_square_eq_zero_of_compactification [CharP K 2]
     funext input
     exact NativeHeightTrine.selectedBoundaryPotentials_cancel F a lambda hflow
       (lowerPoint F a input) (upperPoint F a input)
-  rw [hpot, Matrix.diagonal_zero]
+  rw [hpot]
+  change Matrix.diagonal (fun _ : Bool × Bool => (0 : K)) = 0
+  exact Matrix.diagonal_zero
 
 /-- The established native semilinear cancellation now gives zero on every
 whole local fibre. Its field automorphism remains an explicit hypothesis. -/
@@ -367,8 +378,14 @@ theorem count_eq_zero_of_compactification [CharP K 2]
     (input output : HamiltonianChord (F.data a) (nativeLabels false) (nativeLabels true)) :
     letI := rigidFintype F a hPacket
     (∑ q : IsolatedStrip input output, (nativeModuliWeight lambda q.val : K)) = 0 := by
-  letI := rigidFintype F a hPacket
-  obtain ⟨_, _, _, _, _, _, _, _, _, _, hParity, _⟩ := hPacket
+  let _ := rigidFintype F a hPacket
+  have hParity :
+      ∀ (input output : HamiltonianChord (F.data a)
+          (nativeLabels false) (nativeLabels true)), IsolatedStrip input output →
+        trineHeightChordDegree ε hε hπ (F.height a) (nativeLabelChordEquiv.symm input) =
+          trineHeightChordDegree ε hε hπ (F.height a) (nativeLabelChordEquiv.symm output) + 1 := by
+    obtain ⟨_, _, _, _, _, _, _, _, _, _, hParity, _⟩ := hPacket
+    exact hParity
   exact nativeHeightFinite_count_eq_zero ε (F.data a) (F.height a) (F.antipode a) (F.swap a)
     hε hπ hParity lambda σ hσ
     (matrix_square_eq_zero_of_compactification F a hPacket lambda hflow hcompact) input output
