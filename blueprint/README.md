@@ -6,7 +6,7 @@ Each active node states one self-contained mathematical action, with its own sta
 
 Formalized means the full stated theorem has its recorded proof evidence, including any explicitly stated generic hypotheses. Open means the construction or selected-data application has not been established. Conditional means a checked deduction still needs the geometric inputs linked by its `conditionalOn` arrows. Those inputs and their statuses appear in the node details; a conditional action cannot have no inputs or only formalized premise inputs.
 
-The [complete source audit](evidence/complete-source-audit.md) reviewed all 536 previously active actions and their inputs and consumers after pulling main through `65f9f04`. The current graph contains 616 actions and 1448 arrows: 554 Formalized, 59 Open and 3 Conditional. Exact hypotheses, source declarations, selected witnesses and final dispositions are recorded for every action. Thirteen unnecessary or superseded records remain preserved outside the active proof. This was a source/dependency audit, not a fresh whole-project Lean replay. Earlier contribution paragraphs retain their original checkpoint counts and scopes.
+The [complete source audit](evidence/complete-source-audit.md) reviewed all 536 previously active actions and their inputs and consumers after pulling main through `65f9f04`. The current graph contains 616 actions and 1448 arrows: 557 Formalized, 56 Open and 3 Conditional. Exact hypotheses, source declarations, selected witnesses and final dispositions are recorded for every action. Thirteen unnecessary or superseded records remain preserved outside the active proof. This was a source/dependency audit, not a fresh whole-project Lean replay. Earlier contribution paragraphs retain their original checkpoint counts and scopes.
 
 <!-- BEGIN actual-continuation-endpoint-attachments-19401 -->
 ## Actual continuation caps and endpoint area corrections
@@ -226,3 +226,7 @@ The [recovered PR27 proof package](evidence/draft-pr27-recovered.json) formalize
 The [recovered PR29 proof package](evidence/draft-pr29-recovered.json) formalizes the original three coherent class, exact-energy and full-index actions with the original retained cap. Original statements, hypotheses, selected witnesses and dependency arrows are preserved. Current graph: 609 actions and 1416 arrows: 541 Formalized, 64 Open and 4 Conditional.
 
 The [retained native continuation regular selector](evidence/draft-pr57-recovered.json) formalizes one common regular auxiliary parameter for the same required paper continuation families and every full native solution. Original endpoints, tracks, positive weight, chart/state derivative and selected witnesses remain fixed; no energy or index cutoff is imposed. Relative homotopy regularity, geometric energy/index attachment, compactification, gluing and count identities retain their separate obligations. Current graph: 609 actions and 1416 arrows: 542 Formalized, 63 Open and 4 Conditional.
+
+## Local-S broken-strip slice closeness
+
+The original local-S weighted tube accepts every sufficiently late strip in an actual broken-pair sequence after adjustment of translation and neck. The original two phases vanish and only the physical values are required small. [Strict verification](evidence/native-trine-retained-slice-closeness.json).
