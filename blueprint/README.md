@@ -6,7 +6,7 @@ Each active node states one self-contained mathematical action, with its own sta
 
 Formalized means the full stated theorem has its recorded proof evidence, including any explicitly stated generic hypotheses. Open means the construction or selected-data application has not been established. Conditional means a checked deduction still needs the geometric inputs linked by its `conditionalOn` arrows. Those inputs and their statuses appear in the node details; a conditional action cannot have no inputs or only formalized premise inputs.
 
-The [complete source audit](evidence/complete-source-audit.md) reviewed all 536 previously active actions and their inputs and consumers after pulling main through `65f9f04`. The current graph contains 791 actions and 2312 arrows: 558 Formalized, 230 Open and 3 Conditional. Exact hypotheses, source declarations, selected witnesses and final dispositions are recorded for every action. Thirteen unnecessary or superseded records remain preserved outside the active proof. This was a source/dependency audit, not a fresh whole-project Lean replay. Earlier contribution paragraphs retain their original checkpoint counts and scopes.
+The [complete source audit](evidence/complete-source-audit.md) reviewed all 536 previously active actions and their inputs and consumers after pulling main through `65f9f04`. The current graph contains 791 actions and 2312 arrows: 559 Formalized, 229 Open and 3 Conditional. Exact hypotheses, source declarations, selected witnesses and final dispositions are recorded for every action. Thirteen unnecessary or superseded records remain preserved outside the active proof. This was a source/dependency audit, not a fresh whole-project Lean replay. Earlier contribution paragraphs retain their original checkpoint counts and scopes.
 
 <!-- BEGIN actual-continuation-endpoint-attachments-19401 -->
 ## Actual continuation caps and endpoint area corrections
@@ -230,3 +230,7 @@ The [retained native continuation regular selector](evidence/draft-pr57-recovere
 ## Local-S broken-strip slice closeness
 
 The original local-S weighted tube accepts every sufficiently late strip in an actual broken-pair sequence after adjustment of translation and neck. The original two phases vanish and only the physical values are required small. [Strict verification](evidence/native-trine-retained-slice-closeness.json).
+
+## Ordinary broken-strip slice closeness
+
+For the original selected packet, every sufficiently late strip of an ordinary breaking sequence is read into the exact retained weighted source and two-phase slice. The empty stage uses the original accepted packet already retained by the common-collar construction; nonempty stages only need StageWeight. [Strict verification](evidence/native-ordinary-retained-slice-closeness.json).
