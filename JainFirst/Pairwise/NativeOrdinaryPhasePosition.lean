@@ -177,7 +177,7 @@ theorem exists_original_test_kernel
     have hRead : chart (w,e.symm x) = (w,m w) := by
       rw [hGraph w hw (e.symm x) hsmall,e.apply_symm_apply]
       exact congrArg (fun y : P ↦ (w,y)) he
-    rw [sub_zero]
+    rw [Prod.mk_zero_zero, sub_zero]
     refine ⟨hRead ▸ chart.map_source (hSource w hw (e.symm x) hsmall),?_⟩
     have hInv : (chart.symm (w,m w)).2 = e.symm x :=
       congrArg Prod.snd ((congrArg (fun y ↦ chart.symm y) hRead).symm.trans
