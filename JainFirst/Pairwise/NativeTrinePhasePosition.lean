@@ -49,8 +49,10 @@ def physicalShift (a : ℝ) (m : C(Point, P)) : C(Point, P) :=
     physicalShift a m z = m (z - (a, 0)) := rfl
 
 @[simp] theorem physicalShift_zero (m : C(Point, P)) : physicalShift 0 m = m := by
-  ext z
-  simp [physicalShift]
+  apply ContinuousMap.ext
+  intro z
+  change m (z - (0 : Point)) = m z
+  rw [sub_zero]
 
 /-- Physical translation is jointly continuous for compact-open maps. -/
 theorem continuous_physicalShift :
@@ -61,14 +63,15 @@ theorem continuous_physicalShift :
 
 @[simp] theorem physicalShift_shiftedPhysicalMap (a b : ℝ) (m : C(Square, P)) :
     physicalShift a (shiftedPhysicalMap b m) = shiftedPhysicalMap (a + b) m := by
-  ext z
+  apply ContinuousMap.ext
+  intro z
   change stripMap m ((z - (a, 0)) - (b, 0)) = stripMap m (z - (a + b, 0))
   congr 1
   ext <;> simp only [Prod.fst_sub, Prod.snd_sub] <;> ring
 
 variable {D : StripData trineProductForm}
   {input output : HamiltonianChord D globalTrine globalEquators}
-  {q : IsolatedStrip input output} {δ r : ℝ}
+  {q : Floer.SplitProduct.IsolatedStrip input output} {δ r : ℝ}
   {A : TrineHeightIsolatedGluingData q δ}
 
 namespace OriginalComponentPhase
@@ -142,7 +145,7 @@ theorem exists_retained_phase_kernel (hr : 0 < r) :
   have hV : IsOpen V := K.isOpen_support_neighbourhood (ρ / 2)
   have hm₀ : shiftedPhysicalMap 0 A.representative.map ∈ V := by
     intro w _
-    change ‖ι (stripMap A.representative.map (w - (0, 0))) -
+    change ‖ι (stripMap A.representative.map (w - (0 : Point))) -
       ι (stripMap A.representative.map w)‖ < ρ / 2
     simpa using half_pos hρ
   have hCoordinate (m : C(Point, P)) (hm : m ∈ V) (w : Point)
@@ -194,8 +197,11 @@ theorem exists_retained_phase_kernel (hr : 0 < r) :
   have hCentre : (⟨stripMap A.representative.map,
       SpatialStripTube.continuous_stripMap A.representative.map⟩ : C(Point, P)) =
         shiftedPhysicalMap 0 A.representative.map := by
-    ext w
-    simp [shiftedPhysicalMap]
+    apply ContinuousMap.ext
+    intro w
+    change stripMap A.representative.map w =
+      stripMap A.representative.map (w - (0 : Point))
+    rw [sub_zero]
   refine ⟨H, V, hV, hm₀, hAgree, ?_⟩
   simpa only [hCentre] using And.intro hF₀ (And.intro hD₀ (And.intro hFC hDC))
 

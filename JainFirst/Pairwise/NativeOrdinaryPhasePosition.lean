@@ -39,8 +39,10 @@ def physicalShift {P : Type*} [TopologicalSpace P] (a : ℝ) (m : C(Point, P)) :
 
 @[simp] theorem physicalShift_zero {P : Type*} [TopologicalSpace P]
     (m : C(Point, P)) : physicalShift 0 m = m := by
-  ext z
-  simp [physicalShift]
+  apply ContinuousMap.ext
+  intro z
+  change m (z - (0 : Point)) = m z
+  rw [sub_zero]
 
 /-- Physical translation is jointly continuous for compact-open maps. -/
 theorem continuous_physicalShift {P : Type*} [TopologicalSpace P] :
@@ -49,7 +51,7 @@ theorem continuous_physicalShift {P : Type*} [TopologicalSpace P] :
   exact continuous_eval.comp (continuous_fst.snd.prodMk
     (continuous_snd.sub (continuous_fst.fst.prodMk continuous_const)))
 
-@[simp] theorem physicalShift_shiftedPhysicalMap {P : Type*} [MetricSpace P]
+@[simp] theorem physicalShift_shiftedPhysicalMap {P : Type} [MetricSpace P]
     (a b : ℝ) (m : C(Square, P)) :
     physicalShift a (shiftedPhysicalMap b m) = shiftedPhysicalMap (a + b) m := by
   ext z
@@ -78,6 +80,7 @@ local notation "ι" => sphereProductInclusion (Dart E)
 local notation "m₀" => MixedStageCompatibleCoreMap.ofStrip G u
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
+omit [Fintype V] [DecidableEq E] in
 /-- Observing a fixed compact test support defines an open physical-map
 neighbourhood. No control outside that support is assumed. -/
 theorem isOpen_test_neighbourhood (K : InteriorPhaseTest Fibre) (ρ : ℝ) :
@@ -152,7 +155,7 @@ theorem exists_original_test_kernel
   have hV : IsOpen V := isOpen_test_neighbourhood G u K (ρ / 2)
   have hm₀ : shiftedPhysicalMap 0 u.map ∈ V := by
     intro w _
-    change ‖ι (stripMap u.map (w - (0,0))) - ι (stripMap u.map w)‖ < ρ / 2
+    change ‖ι (stripMap u.map (w - (0 : Point))) - ι (stripMap u.map w)‖ < ρ / 2
     simpa using half_pos hρ
   have hCoordinate (m : C(Point,P)) (hm : m ∈ V) (w : Point)
       (hw : w ∈ tsupport K.cutoff) :
@@ -195,8 +198,10 @@ theorem exists_original_test_kernel
         (fun w hw ↦ hHS w (ι (m w)) hw)
   have hCentre : (⟨stripMap u.map,SpatialStripTube.continuous_stripMap u.map⟩ : C(Point,P)) =
       shiftedPhysicalMap 0 u.map := by
-    ext w
-    simp [shiftedPhysicalMap]
+    apply ContinuousMap.ext
+    intro w
+    change stripMap u.map w = stripMap u.map (w - (0 : Point))
+    rw [sub_zero]
   refine ⟨H,V,hV,hm₀,hAgree,?_⟩
   simpa only [hCentre] using And.intro hF₀ (And.intro hD₀ (And.intro hFC hDC))
 
