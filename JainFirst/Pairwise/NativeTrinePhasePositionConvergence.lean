@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeTrinePhasePosition
 public import JainFirst.Pairwise.NativeTrineRegionalFamilyValues
+import all JainFirst.Floer.V4.PairExistence.StationaryStripTube
 
 /-!
 # Physical compact-open limits at the retained component positions
@@ -81,9 +82,9 @@ theorem TrineHeightGluingInverseFamily.tendsto_shifted_regionalZero_physicalMaps
     intro z hz
     have h := hi (closedStripValuePoint z).val ⟨z, hz, rfl⟩
     have hCentre := physicalMap_clamped_shift L.representative.map z 0
-    simp only [sub_zero] at hCentre
+    simp only [Prod.mk_zero_zero, sub_zero] at hCentre
     simpa only [shiftedPhysicalMap, ContinuousMap.coe_mk, physicalMap_clamped_shift,
-      sub_zero, hCentre] using h
+      Prod.mk_zero_zero, sub_zero, hCentre] using h
   · apply ContinuousMap.tendsto_iff_forall_isCompact_tendstoUniformlyOn.2
     intro S hS
     apply Metric.tendstoUniformlyOn_iff.2
@@ -92,11 +93,11 @@ theorem TrineHeightGluingInverseFamily.tendsto_shifted_regionalZero_physicalMaps
     intro z hz
     have h := hi (closedStripValuePoint z).val ⟨z, hz, rfl⟩
     have hCentre := physicalMap_clamped_shift R.representative.map z 0
-    simp only [sub_zero] at hCentre
+    simp only [Prod.mk_zero_zero, sub_zero] at hCentre
     have hPlus : (length i, 0) = -((-(length i), 0) : Point) := by ext <;> simp
     rw [hPlus, ← sub_eq_add_neg] at h
     simpa only [shiftedPhysicalMap, ContinuousMap.coe_mk, physicalMap_clamped_shift,
-      sub_zero, hCentre] using h
+      Prod.mk_zero_zero, sub_zero, hCentre] using h
 
 /-- The compact-open convergence is uniform over all original regional zeros
 satisfying the same norm envelope. In particular it applies to the actual

@@ -5,6 +5,8 @@ public import JainFirst.Pairwise.NativeTrinePhasePositionConvergence
 public import JainFirst.Pairwise.NativeTrineRegionalTranslationAlignment
 public import JainFirst.Unconditional.TrineCoherentCorrections.Regional
 
+import all JainFirst.Floer.StripTopologyCore
+
 /-!
 # Neck injectivity for the original coherent local-trine family
 
@@ -89,9 +91,11 @@ theorem exists_physicalMap_neck_injective (hrate : 0 < rate)
   let m := (C.regionalZero b k (hN.trans hk)).physicalMap
   have hZeros := C.physicalPhase_equations_of_translation b ℓ (hN.trans hℓ) m a hEq
   have hLeftZero : (Csl b).left.phase (physicalShift 0 (shiftedPhysicalMap k m)) = 0 := by
-    simpa only [physicalShift_zero] using (C.left_physicalPhase_equation b k (hN.trans hk)).2
+    simpa only [physicalShift_zero, m, regionalZero_physicalMap] using
+      (C.left_physicalPhase_equation b k (hN.trans hk)).2
   have hRightZero : (Csl b).right.phase (physicalShift 0 (shiftedPhysicalMap (-k) m)) = 0 := by
-    simpa only [physicalShift_zero] using (C.right_physicalPhase_equation b k (hN.trans hk)).2
+    simpa only [physicalShift_zero, m, regionalZero_physicalMap] using
+      (C.right_physicalPhase_equation b k (hN.trans hk)).2
   have hLeftShift : physicalShift (ℓ - k - a) (shiftedPhysicalMap k m) =
       shiftedPhysicalMap (ℓ - a) m := by
     rw [physicalShift_shiftedPhysicalMap]
