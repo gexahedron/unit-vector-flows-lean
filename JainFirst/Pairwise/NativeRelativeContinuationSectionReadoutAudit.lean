@@ -29,8 +29,8 @@ run_cmd do
     (`JainFirst.Pairwise.NativeRelativeContinuationSectionCompactReadout, #[
       (`JainFirst.Pairwise.NativeRelativeContinuationSection.CompactReadoutFeature, "definition"),
       (`JainFirst.Pairwise.NativeRelativeContinuationSection.CompactReadoutJet, "definition"),
-      (`JainFirst.Pairwise.NativeRelativeContinuationSection.compactReadoutFeatureFinite, "definition"),
-      (`JainFirst.Pairwise.NativeRelativeContinuationSection.compactReadoutJetProper, "definition"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.compactReadoutFeatureFinite, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.compactReadoutJetProper, "theorem"),
       (`JainFirst.Pairwise.NativeRelativeContinuationSection.exists_continuationBoundedLength_firstJetBound_at, "theorem"),
       (`JainFirst.Pairwise.NativeRelativeContinuationSection.FixedSphereProductReadout, "inductive"),
       (`JainFirst.Pairwise.NativeRelativeContinuationSection.exists_fixedSphereProductReadout, "theorem")]),
