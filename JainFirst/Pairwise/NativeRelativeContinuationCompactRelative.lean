@@ -5,7 +5,7 @@ public import JainFirst.Pairwise.NativeRelativeContinuationWindows
 import Mathlib.Tactic.Linarith
 
 /-!
-# A relative admissible family at the same selected compact members
+# A smooth relative family at the same selected compact members
 
 The original forward family supplies the same Hilbert parameter directions.
 The original selected forward and reverse members are the fixed broken faces.
@@ -34,17 +34,13 @@ local notation "Λ" => HilbertParameters
 
 variable {E : Type} [Fintype E]
 
-local notation "Mₛ" => (Dart E → UnitSphere)
-local notation "Iₛ" => sphereProductModel (Dart E)
-local notation "σₛ" => sphereProductForm (Dart E)
-
-variable {A B : StripData σₛ}
+variable {A B : StripData (sphereProductForm (Dart E))}
 
 /-- One explicit relative family at exactly the two supplied selected
 members, using the original forward family's permitted Hilbert directions. -/
 def selectedCompactRelativeData (Qf : CompactContinuationFamily (E := E) A B)
     (Qr : CompactContinuationFamily (E := E) B A) (bf br : Λ) (T : ℝ) (c : Λ) :
-    ContinuationData σₛ :=
+    ContinuationData (sphereProductForm (Dart E)) :=
   relativeData Qf.family (selectedCompactRoundTrip Qf Qr bf br).data T c
 
 theorem selectedCompactRelativeData_identity
@@ -76,8 +72,8 @@ theorem selectedCompactRelativeData_ends
 theorem selectedCompactRelativeData_jointSmooth_hamiltonian
     (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br : Λ) :
-    ContMDiff ((𝓘(ℝ, ℝ × Λ).prod S).prod Iₛ) 𝓘(ℝ) ∞
-      (fun q : ((ℝ × Λ) × R2) × Mₛ ↦
+    ContMDiff ((𝓘(ℝ, ℝ × Λ).prod S).prod (sphereProductModel (Dart E))) 𝓘(ℝ) ∞
+      (fun q : ((ℝ × Λ) × R2) × (Dart E → UnitSphere) ↦
         (selectedCompactRelativeData Qf Qr bf br q.1.1.1 q.1.1.2).hamiltonian (q.1.2, q.2)) :=
   relativeData_jointSmooth_hamiltonian Qf.family _
     (selectedCompactRoundTrip_jointSmooth_hamiltonian Qf Qr bf br)
@@ -85,39 +81,39 @@ theorem selectedCompactRelativeData_jointSmooth_hamiltonian
 theorem selectedCompactRelativeData_jointSmooth_structure
     (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br : Λ) :
-    ContMDiff ((𝓘(ℝ, ℝ × Λ).prod S).prod Iₛ)
-      ((Iₛ).prod 𝓘(ℝ, (Dart E → EuclideanSpace ℝ (Fin 2)) →L[ℝ]
+    ContMDiff ((𝓘(ℝ, ℝ × Λ).prod S).prod (sphereProductModel (Dart E)))
+      (((sphereProductModel (Dart E))).prod 𝓘(ℝ, (Dart E → EuclideanSpace ℝ (Fin 2)) →L[ℝ]
         (Dart E → EuclideanSpace ℝ (Fin 2)))) ∞
-      (fun q : ((ℝ × Λ) × R2) × Mₛ ↦ TotalSpace.mk'
+      (fun q : ((ℝ × Λ) × R2) × (Dart E → UnitSphere) ↦ TotalSpace.mk'
         ((Dart E → EuclideanSpace ℝ (Fin 2)) →L[ℝ] (Dart E → EuclideanSpace ℝ (Fin 2)))
-        (E := fun x : Mₛ ↦ TangentSpace Iₛ x →L[ℝ] TangentSpace Iₛ x) q.2
+        (E := fun x : (Dart E → UnitSphere) ↦ TangentSpace (sphereProductModel (Dart E)) x →L[ℝ] TangentSpace (sphereProductModel (Dart E)) x) q.2
         ((selectedCompactRelativeData Qf Qr bf br q.1.1.1 q.1.1.2).complexStructure.tangentEndomorphism
           (q.1.2, q.2))) := by
-  have hparam : ContMDiff ((𝓘(ℝ, ℝ × Λ).prod S).prod Iₛ) 𝓘(ℝ, ℝ × Λ) ∞
-      (fun q : ((ℝ × Λ) × R2) × Mₛ ↦ q.1.1) :=
+  have hparam : ContMDiff ((𝓘(ℝ, ℝ × Λ).prod S).prod (sphereProductModel (Dart E))) 𝓘(ℝ, ℝ × Λ) ∞
+      (fun q : ((ℝ × Λ) × R2) × (Dart E → UnitSphere) ↦ q.1.1) :=
     contMDiff_fst.fst
-  have hT : ContMDiff ((𝓘(ℝ, ℝ × Λ).prod S).prod Iₛ) 𝓘(ℝ) ∞
-      (fun q : ((ℝ × Λ) × R2) × Mₛ ↦ q.1.1.1) :=
+  have hT : ContMDiff ((𝓘(ℝ, ℝ × Λ).prod S).prod (sphereProductModel (Dart E))) 𝓘(ℝ) ∞
+      (fun q : ((ℝ × Λ) × R2) × (Dart E → UnitSphere) ↦ q.1.1.1) :=
     contDiff_fst.contMDiff.comp hparam
   exact (selectedCompactRoundTrip_jointSmooth_structure Qf Qr bf br).comp
     ((hT.prodMk contMDiff_fst.snd).prodMk contMDiff_snd)
 
 theorem selectedCompactRelativeData_lower_boundary
     (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
-    (bf br c : Λ) (J : SmoothAlmostComplexStructure Iₛ Mₛ)
+    (bf br c : Λ) (J : SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dart E → UnitSphere))
     (hA : ∀ x, A.complexStructure.tangentEndomorphism (0, x) = J.toEndomorphism x)
     (hB : ∀ x, B.complexStructure.tangentEndomorphism (0, x) = J.toEndomorphism x)
-    (T s : ℝ) (x : Mₛ) :
+    (T s : ℝ) (x : (Dart E → UnitSphere)) :
     (selectedCompactRelativeData Qf Qr bf br T c).complexStructure.tangentEndomorphism
       ((s, 0), x) = J.toEndomorphism x :=
   selectedCompactRoundTrip_lower_boundary Qf Qr bf br J hA hB T s x
 
 theorem selectedCompactRelativeData_upper_boundary
     (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
-    (bf br c : Λ) (J : SmoothAlmostComplexStructure Iₛ Mₛ)
+    (bf br c : Λ) (J : SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dart E → UnitSphere))
     (hA : ∀ x, A.complexStructure.tangentEndomorphism (1, x) = J.toEndomorphism x)
     (hB : ∀ x, B.complexStructure.tangentEndomorphism (1, x) = J.toEndomorphism x)
-    (T s : ℝ) (x : Mₛ) :
+    (T s : ℝ) (x : (Dart E → UnitSphere)) :
     (selectedCompactRelativeData Qf Qr bf br T c).complexStructure.tangentEndomorphism
       ((s, 1), x) = J.toEndomorphism x :=
   selectedCompactRoundTrip_upper_boundary Qf Qr bf br J hA hB T s x
@@ -148,7 +144,7 @@ theorem selectedCompactRelativeData_reverse_window
 theorem selectedCompactRelativeData_middle_structure
     (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br c : Λ) {T s : ℝ} (hT : 1 ≤ T) (hs : s ∈ Icc (1 - T) T)
-    (t : ℝ) (x : Mₛ) :
+    (t : ℝ) (x : (Dart E → UnitSphere)) :
     (selectedCompactRelativeData Qf Qr bf br T c).complexStructure.tangentEndomorphism
       ((s, t), x) = B.complexStructure.tangentEndomorphism (t, x) :=
   (selectedCompactRoundTrip_middle Qf Qr bf br hT).complexStructure s hs t x
@@ -157,7 +153,7 @@ theorem selectedCompactRelativeData_middle_structure
 the central limit. In particular it creates no persistent third datum. -/
 theorem selectedCompactRelativeData_middle_hamiltonian_tendsto
     (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
-    (bf br c : Λ) (s t : ℝ) (x : Mₛ) :
+    (bf br c : Λ) (s t : ℝ) (x : (Dart E → UnitSphere)) :
     Tendsto (fun T : ℝ ↦
       (selectedCompactRelativeData Qf Qr bf br T c).hamiltonian ((s, t), x))
       atTop (𝓝 (B.hamiltonian (t, x))) := by
