@@ -1,8 +1,44 @@
-# Independent source review: ordinary coherent recovery applications
+# Ordinary coherent recovery applications: accepted source and independent reviews
+
+## Current acceptance
+
+**Accepted mathematical source:** `2c92468f8d495f3c9d3c7d73e2ec4715d07bcd1c`.
+The [strict producer run](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47729378929), job `146335005646`,
+compiled all four owned roots freshly using helper `d471a4074c055bb77aab17dddc78c9823566fbca`.
+The separate [artifact inspection](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47742741513), job
+`146377515402`, authenticated the exact source, actual import closure,
+compiler receipts and output artifacts, and both executed origin audits.
+The durable [acceptance record](ordinary-coherent-applications-accepted.json)
+contains the exact producer, inspector, source, archive and audit bindings.
+
+The two audits checked all eighteen required public heads: one definition
+and seventeen theorems. They also enumerated every declaration actually
+originating in the two implementation modules, including private and generated
+ones, and allowed only `propext`, `Classical.choice` and `Quot.sound`
+recursively. The executed audits reported twenty originating declarations: six in
+recovery and fourteen in applications, with no private declarations. The
+independent inspector verified 3,504 project receipt bindings, 120 recursive
+source replay certificates and all twenty-four exported root artifact parts.
+The 8,295 official external modules remain the explicitly recorded inherited
+foundation; the inspector does not independently recompile those foundations.
+
+The complete recorded contracts for the seven applications are established
+for the same original coherent family, including the empty stage. One later
+neck simultaneously gives nonstationarity, full signed class addition and
+exact original energy addition. The physical-jet statement retains all spatial
+derivative orders and every whole diverging neck sequence. The original
+packet, regularity and producer hypotheses are unchanged. Blueprint status
+publication is recorded separately from this source and artifact acceptance.
+
+The reviews below preserve the mathematical reasoning and its chronology.
+Their historical pending dispositions are superseded by this acceptance.
+
+## Initial preparatory review (historical)
+
 
 Reviewer: `/root/coordination_audit`, independently of the proof author. Date: 6 December 2026. Local source base: `d068e729b2e6285cbcbeded93191172b1f0c8b0f`.
 
-**Disposition: source-level mathematical and scope review passed for the five preparatory theorem heads below. Compiler and audit execution remain pending. No coherent-family construction or application-action closure is certified.**
+**Historical disposition at the initial preparatory review: source-level mathematical and scope review passed for the five preparatory heads. Compilation, audit execution and attachment to the coherent producer had not yet been accepted. The later attachment review and current acceptance above supersede this boundary.**
 
 ## Exact reviewed sources
 
@@ -38,14 +74,14 @@ Relevant stable manuscript anchors are the Hamiltonian convention preceding `eq:
 
 The source quantifies over an arbitrary supplied `StageCorrectionFamily`; it does not construct Claude's coherent family or use its literal projection. A remote check at main `65e172507b0eb0e15d32a96ff3b8cc3aae52e180` found no published `JainFirst/Unconditional/StageCoherentCorrections/` directory. The actual producer's `C.toGeneral : StageCorrectionFamily P hw`, preserving its exact zeros, original retained frames and threshold, remains required before these consumers can close any of the seven claimed coherent application actions. No action should become Formalized on this source alone, and no existing pointwise family may be substituted for `C`.
 
-The audit source requires the five public theorem heads to have the intended implementation origin, export visibility and theorem kind. It enumerates declarations by their actual originating module, including private/generated declarations, and rejects recursive axioms other than `propext`, `Classical.choice` and `Quot.sound`. These are reviewed intended checks, not observed compiler results. No declaration-inventory count, executed axiom result, strict build receipt or actual-artifact acceptance is claimed here. Exact-source compilation and successful audit execution must be recorded separately; any source change requires hash reconciliation and renewed review of the affected statement or proof.
+The audit source requires the five public theorem heads to have the intended implementation origin, export visibility and theorem kind. It enumerates declarations by their actual originating module, including private/generated declarations, and rejects recursive axioms other than `propext`, `Classical.choice` and `Quot.sound`. At this historical review those were intended checks, not yet observed compiler results. Exact-source compilation and actual audit execution are now recorded in the acceptance above; this paragraph preserves the boundary of the original source review. Any mathematical source change still requires hash reconciliation and renewed review of the affected statement or proof.
 
 
-## Addendum: literal coherent-family attachment after producer publication
+## Coherent-family attachment review after producer publication (historical)
 
 Reviewer: `/root`, independently of the application/audit author `/root/coordination_audit`. Date: 6 December 2026. Producer publication: `bdbf664`, incorporated from main `16be80dda7175c1d62968ef70a924deaa8bc5aae`.
 
-**Current disposition: the seven applications now have an explicit, independently source-reviewed attachment to the published coherent family. Strict compilation and executed audits remain pending; all seven action statuses stay Open.**
+**Historical disposition at this attachment review: all seven applications had an explicit, independently source-reviewed attachment to the published coherent family; strict compilation and executed audit acceptance were still pending. Current acceptance is recorded above.**
 
 | Exact reviewed source | SHA-256 |
 | --- | --- |
@@ -60,6 +96,6 @@ The four direct consumers `smoothRecovery`, `physicalEquation`, `finiteEnergy` a
 
 `exists_applications` invokes the coherent producer ONCE over the supplied original source identifications `S` and phase slices `C`. It requires exactly the producer's original local packet, retained regularity, base-model weight cap and inequality `δ < cap`; every conclusion then refers to the same resulting `K`. The consumers of a supplied `K` introduce no new weight-cap, frame, slice, correction or finiteness premise. The complete original carrier includes the protected empty stage.
 
-The application audit requires one public definition and twelve public theorems with their exact originating module and declared kind. Its exhaustive actual-origin scan includes private and generated declarations and recursively permits only `propext`, `Classical.choice` and `Quot.sound`. This is source review of the audit, not a report of execution. The original preparatory audit and this application audit must both pass against exact source-bound artifacts before any action status is promoted.
+The application audit requires one public definition and twelve public theorems with their exact originating module and declared kind. Its exhaustive actual-origin scan includes private and generated declarations and recursively permits only `propext`, `Classical.choice` and `Quot.sound`. This paragraph records the historical source review of the audit. The current acceptance above separately records successful execution of both audits against the exact source-bound artifacts.
 
 The manuscript convention review above remains applicable. The source change attaches existing analytic theorems to the actual coherent producer; it does not alter the paper's mathematics, and no manuscript edit is required by this attachment.
