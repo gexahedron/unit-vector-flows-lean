@@ -73,6 +73,7 @@ theorem allStage_square_of_compactifications
 /-- Construct the existing final finite-count witness on the actual
 canonical all-stage carriers.  Only the three remaining geometric
 conclusions are supplied; the other endpoint fields are derived. -/
+set_option pp.rawOnError true in
 def finiteCountWitness_of_compactifications
     (hflow : ∀ v, ∑ i : Fin 3, (f (φ v i).val.1 : K) = 0)
     (hbase : (counts ∅).matrixOver f = 0)
