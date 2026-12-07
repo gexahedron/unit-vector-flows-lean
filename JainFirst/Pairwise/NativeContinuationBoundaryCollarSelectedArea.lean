@@ -47,7 +47,7 @@ theorem integral_abs_deriv_movingBoundaryClock_le_one
     cases forward
     · change |deriv (fun t : ℝ ↦ 1 - Real.smoothTransition t) r| = _
       have hd := (hasDerivAt_const r (1 : ℝ)).sub
-        ((Real.smoothTransition.contDiff.differentiable (by simp) r).hasDerivAt)
+        (((Real.smoothTransition.contDiff (n := 1)).differentiable le_rfl r).hasDerivAt)
       rw [hd.deriv]
       simp only [zero_sub, abs_neg]
     · rfl
