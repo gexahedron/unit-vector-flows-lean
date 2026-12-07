@@ -182,4 +182,30 @@ theorem continuous_relativeCollar (hT : 0 ≤ T) : Continuous (relativeCollar u)
     (continuous_relativeCompactClock forward hT)
     (u.map.continuous.comp (continuous_id.prodMk continuous_const))
 
+
+/-- The actual translated-family band is the native collar of the same u. -/
+theorem relativeCollar_eq_native (q : ChordInterval × ℝ) :
+    relativeCollar u q =
+      nativeCollar W.outgoingProfile W.incomingProfile
+        (compactClock forward T) u q := rfl
+
+/-- Smoothness is established at every physical finite-neck strip point,
+without imposing smoothness at the compactified asymptotic ends. -/
+theorem contMDiff_relativeCollar :
+    ContMDiff 𝓘(ℝ, ℝ × ℝ)
+      (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod
+        (sphereProductModel (RemainingDart edge))) ∞
+      (fun q : ℝ × ℝ ↦ relativeCollar u (stripParameter q.1, q.2)) := by
+  have heq : (fun q : ℝ × ℝ ↦ relativeCollar u (stripParameter q.1, q.2)) =
+      physicalCollar W.outgoingProfile W.incomingProfile (compactClock forward T) u := by
+    funext q
+    exact (physicalCollar_eq_native W.outgoingProfile W.incomingProfile
+      (compactClock forward T) u q).symm
+  rw [heq]
+  exact contMDiff_physicalCollar
+    (contDiff_cylindricalTestProfile W.H (W.C + 1))
+    (contDiff_cylindricalTestProfile W.H (-W.C - 2))
+    ((contDiff_compactClock_stripParameter forward).comp
+      (contDiff_const.prodMk contDiff_id)) u
+
 end JainFirst.Pairwise.NativeContinuationBoundaryCollar
