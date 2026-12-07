@@ -1,0 +1,341 @@
+{
+  "accepted_artifact_created": false,
+  "adapter": "RecordedProvider supplies captured JSON and exact checkpoint log bytes; decoded connector blob is re-enveloped in REST base64 only after independent Git blob/SHA256 checks",
+  "adapter_source_sha256": "e8eae9550981e525be9a2ead188ad47dd1a8f4c062e4a05dbc15743b1145dd90",
+  "artifact_downloaded_by_regression": false,
+  "checker_bytes": 61143,
+  "checker_path": "/tmp/jain-6f8b55c30de1/review/checker-immutable-provider/check_archive.py",
+  "checker_sha256": "5e1c2fa47fa77b3acd74ed24326f1ff4d8672d3c5989012d7c85d32db053a02e",
+  "fixture_sha256": {
+    "checkpoint-jobs.json": "d0934aa07df02f5f0f07016058304676e2c6b08d9c54aff50b5bc5aaacf313a7",
+    "checkpoint-provider-job.log": "b31505f152bf147a7a264adc76c1931371e5742bed2ce5d9310d898441a94a55",
+    "checkpoint-run.json": "718d9754a83fb039a5a66591cf495e063d010c3c84e22cfd1672aa441b123daf",
+    "checkpoint-spec-blob.decoded": "e6b2f8e9007df4bae99def54febb0d8f6675da0260efbdc678367914e793ab0f",
+    "checkpoint-workflow-commit.json": "cb8bc0659f73e38b25e1024a28d58704534e5c9ff115c49cdd2cef5805ef3ce4",
+    "expected-sources.json": "5a21cc4b65364a4327219d9b05e8b03b21137fdf991afb941222f3e6e57717a0",
+    "pin.json": "53a8b7654595355ba0d6115f8c8e988acfc3d497754c9e1de5d11f111f2a9023",
+    "producer-run.json": "947a533d2a1804fab0d37b1aaac8a6768041e9c94cd7414326428dd0e782e8da",
+    "provider-00.json": "ff00c8ba8abc5d6ba18e7609985c74b19693baa716f21ea7f69080756261e224",
+    "provider-01.json": "e8320df36bfec6d513da6d7b6a1c2a7bfc1fed6599e15130da81467750f1fcd2",
+    "provider-02.json": "9afbc844928d78afb71900a11345c700592a795766d2fdc4eb139b2eda9a848b",
+    "provider-03.json": "71d9ead4bbb4c191f2ff2b3f02a3f82f47dc82367c7477d6e2841967aafcbb4d",
+    "provider-04.json": "f9f7fbdcad996b561b657568764532da643f44fb421b56e59b74fce15d883fc1",
+    "provider-05.json": "6c5a9df8721b13a1a0c0100664a77a788e153ebb08c50fffd00893888a710f55",
+    "provider-06.json": "674daf8a55470dbcf9581bc02c2ad886018c08bc18ff923b4b6a137c4d0c7655",
+    "provider-07.json": "703fc687670a0ec98acfca6c5de591e88a373773eb49f0539c0beb640f5a3ceb",
+    "provider-08.json": "f9e4c953bdda942be27a4832bf3025f437ab5eaf1359be1029e8ef589afdbdac",
+    "provider-index.json": "c27520779152a343aab601298c8eea0ba70e9b44122b4e66346855b02b37fe47",
+    "tree-traces.json": "4e92976094c36f89c3816464b36f8edefcdd1174b5a1568496eb6dc4ffe40d70"
+  },
+  "full_acceptance": false,
+  "main_called": false,
+  "negative_cases": 31,
+  "original_checker_unchanged": true,
+  "original_validation_functions_called_without_rewriting": true,
+  "positive_cases": 2,
+  "proof_or_checker_modified": false,
+  "results": [
+    {
+      "case": "actual_checkpoint_with_advanced_mutable_pr_summary_head",
+      "expected": "return transport binding while preserving failed producer status",
+      "function": "validate_checkpoint",
+      "immutable_run_head": "fc66ef28a2fd14cc6e824a62fa20da0b93613b3a",
+      "mutable_pr_summary_head": "e68f40ffe0c4a57662312bc16f14c859d636c32b",
+      "provider_calls": [
+        [
+          "get",
+          "/actions/runs/47752955748"
+        ],
+        [
+          "get",
+          "/actions/runs/47752955748/attempts/1/jobs?per_page=100"
+        ],
+        [
+          "get",
+          "/git/commits/fc66ef28a2fd14cc6e824a62fa20da0b93613b3a"
+        ],
+        [
+          "get",
+          "/git/trees/fbe3a1cce37b2e65664991ca82002b79465ed4a4"
+        ],
+        [
+          "get",
+          "/git/trees/4aec0abe496794e87be5d36047f487dd5f426fde"
+        ],
+        [
+          "get",
+          "/git/trees/51776907797ab41ad6c61c27caf58fc44fdb791f"
+        ],
+        [
+          "get",
+          "/git/trees/9d4c948c9a8578b78dc4fad8e257ac31586a2de3"
+        ],
+        [
+          "get",
+          "/git/blobs/1ed32a2a45b501f59289fbd4d2c16cbd1b1bb7ed"
+        ],
+        [
+          "request",
+          "/actions/jobs/146409796146/logs"
+        ],
+        [
+          "get",
+          "/git/commits/07ad64d112127c21ba4f314e6222d679b5df0fcc"
+        ],
+        [
+          "get",
+          "/git/trees/ab24a32b4c27ba685aea7ba36dee73602c3299f2"
+        ],
+        [
+          "get",
+          "/git/trees/f6cf8de2d1feeaf91871db3b3403b2ccc80252f0"
+        ]
+      ],
+      "result": "PASS"
+    },
+    {
+      "case": "actual_successful_producer_metadata",
+      "expected": "return metadata binding only",
+      "function": "validate_provider",
+      "provider_calls": [
+        [
+          "get",
+          "/actions/runs/47761472850"
+        ],
+        [
+          "get",
+          "/actions/runs/47761472850/attempts/1/jobs?per_page=100"
+        ],
+        [
+          "get",
+          "/actions/runs/47761472850/artifacts?per_page=100"
+        ]
+      ],
+      "result": "PASS"
+    },
+    {
+      "case": "checkpoint_wrong_immutable_run_head",
+      "expected": "reject",
+      "function": "validate_checkpoint",
+      "rejection": "Checkpoint provider run identity differs",
+      "result": "PASS"
+    },
+    {
+      "case": "checkpoint_wrong_immutable_job_head",
+      "expected": "reject",
+      "function": "validate_checkpoint",
+      "rejection": "Checkpoint job/run/attempt differs",
+      "result": "PASS"
+    },
+    {
+      "case": "checkpoint_wrong_run_repository",
+      "expected": "reject",
+      "function": "validate_checkpoint",
+      "rejection": "Checkpoint provider run identity differs",
+      "result": "PASS"
+    },
+    {
+      "case": "checkpoint_wrong_run_head_repository",
+      "expected": "reject",
+      "function": "validate_checkpoint",
+      "rejection": "Checkpoint provider run identity differs",
+      "result": "PASS"
+    },
+    {
+      "case": "checkpoint_wrong_run_branch",
+      "expected": "reject",
+      "function": "validate_checkpoint",
+      "rejection": "Checkpoint provider run identity differs",
+      "result": "PASS"
+    },
+    {
+      "case": "checkpoint_wrong_pr_number",
+      "expected": "reject",
+      "function": "validate_checkpoint",
+      "rejection": "Checkpoint is not scoped to this same owned verification PR",
+      "result": "PASS"
+    },
+    {
+      "case": "checkpoint_wrong_pr_head_ref",
+      "expected": "reject",
+      "function": "validate_checkpoint",
+      "rejection": "Checkpoint is not scoped to this same owned verification PR",
+      "result": "PASS"
+    },
+    {
+      "case": "checkpoint_wrong_pr_base_ref",
+      "expected": "reject",
+      "function": "validate_checkpoint",
+      "rejection": "Checkpoint is not scoped to this same owned verification PR",
+      "result": "PASS"
+    },
+    {
+      "case": "checkpoint_wrong_pr_head_repository",
+      "expected": "reject",
+      "function": "validate_checkpoint",
+      "rejection": "Checkpoint is not scoped to this same owned verification PR",
+      "result": "PASS"
+    },
+    {
+      "case": "checkpoint_wrong_pr_base_repository",
+      "expected": "reject",
+      "function": "validate_checkpoint",
+      "rejection": "Checkpoint is not scoped to this same owned verification PR",
+      "result": "PASS"
+    },
+    {
+      "case": "checkpoint_wrong_workflow_merge_parent",
+      "expected": "reject",
+      "function": "validate_checkpoint",
+      "rejection": "Checkpoint runtime workflow is not its immutable validation head or PR merge",
+      "result": "PASS"
+    },
+    {
+      "case": "checkpoint_wrong_workflow_commit_sha",
+      "expected": "reject",
+      "function": "validate_checkpoint",
+      "rejection": "Checkpoint runtime workflow is not its immutable validation head or PR merge",
+      "result": "PASS"
+    },
+    {
+      "case": "checkpoint_wrong_workflow_blob",
+      "expected": "reject",
+      "function": "validate_checkpoint",
+      "rejection": "Checkpoint executed merge workflow differs from reviewed workflow",
+      "result": "PASS"
+    },
+    {
+      "case": "checkpoint_wrong_stamp_blob",
+      "expected": "reject",
+      "function": "validate_checkpoint",
+      "rejection": "Checkpoint producer used a different unreviewed stamp implementation",
+      "result": "PASS"
+    },
+    {
+      "case": "checkpoint_multiple_runtime_workflow_shas",
+      "expected": "reject",
+      "function": "validate_checkpoint",
+      "rejection": "Checkpoint job log does not bind one runtime workflow SHA",
+      "result": "PASS"
+    },
+    {
+      "case": "checkpoint_failed_stamp",
+      "expected": "reject",
+      "function": "validate_checkpoint",
+      "rejection": "Checkpoint stamp and subsequent exact-key save were not successful",
+      "result": "PASS"
+    },
+    {
+      "case": "checkpoint_failed_save",
+      "expected": "reject",
+      "function": "validate_checkpoint",
+      "rejection": "Checkpoint stamp and subsequent exact-key save were not successful",
+      "result": "PASS"
+    },
+    {
+      "case": "checkpoint_stamp_after_save",
+      "expected": "reject",
+      "function": "validate_checkpoint",
+      "rejection": "Checkpoint stamp and subsequent exact-key save were not successful",
+      "result": "PASS"
+    },
+    {
+      "case": "checkpoint_wrong_saved_key",
+      "expected": "reject",
+      "function": "validate_checkpoint",
+      "rejection": "Authenticated producer log does not record the exact selected cache save",
+      "result": "PASS"
+    },
+    {
+      "case": "producer_wrong_immutable_run_head",
+      "expected": "reject",
+      "function": "validate_provider",
+      "rejection": "Provider run identity differs",
+      "result": "PASS"
+    },
+    {
+      "case": "producer_wrong_immutable_job_head",
+      "expected": "reject",
+      "function": "validate_provider",
+      "rejection": "Provider job/run/attempt/completion differs",
+      "result": "PASS"
+    },
+    {
+      "case": "producer_wrong_immutable_artifact_head",
+      "expected": "reject",
+      "function": "validate_provider",
+      "rejection": "Artifact provider identity, expiration or digest differs",
+      "result": "PASS"
+    },
+    {
+      "case": "producer_wrong_run_repository",
+      "expected": "reject",
+      "function": "validate_provider",
+      "rejection": "Provider run identity differs",
+      "result": "PASS"
+    },
+    {
+      "case": "producer_wrong_run_repository_name",
+      "expected": "reject",
+      "function": "validate_provider",
+      "rejection": "Provider run identity differs",
+      "result": "PASS"
+    },
+    {
+      "case": "producer_wrong_run_head_repository",
+      "expected": "reject",
+      "function": "validate_provider",
+      "rejection": "Provider run identity differs",
+      "result": "PASS"
+    },
+    {
+      "case": "producer_wrong_run_branch",
+      "expected": "reject",
+      "function": "validate_provider",
+      "rejection": "Provider run identity differs",
+      "result": "PASS"
+    },
+    {
+      "case": "producer_wrong_pr_number",
+      "expected": "reject",
+      "function": "validate_provider",
+      "rejection": "Provider PR binding differs",
+      "result": "PASS"
+    },
+    {
+      "case": "producer_wrong_pr_head_ref",
+      "expected": "reject",
+      "function": "validate_provider",
+      "rejection": "Provider PR binding differs",
+      "result": "PASS"
+    },
+    {
+      "case": "producer_wrong_pr_base_ref",
+      "expected": "reject",
+      "function": "validate_provider",
+      "rejection": "Provider PR binding differs",
+      "result": "PASS"
+    },
+    {
+      "case": "producer_wrong_pr_head_repository",
+      "expected": "reject",
+      "function": "validate_provider",
+      "rejection": "Provider PR binding differs",
+      "result": "PASS"
+    },
+    {
+      "case": "producer_wrong_pr_base_repository",
+      "expected": "reject",
+      "function": "validate_provider",
+      "rejection": "Provider PR binding differs",
+      "result": "PASS"
+    }
+  ],
+  "scope": "Recorded-provider transport and identity regression only; no archive acceptance",
+  "status": "PASS",
+  "validate_evidence_called": false,
+  "validation_function_source_sha256": {
+    "validate_checkpoint": "4e359a90e837f26a6c327081115a51a2dbd907e2aee8427659810795558da1d9",
+    "validate_provider": "fa0f91684da78d24b5411353554e4b96f2e714b5e40b64a3f26a25d23aa097ba"
+  }
+}
