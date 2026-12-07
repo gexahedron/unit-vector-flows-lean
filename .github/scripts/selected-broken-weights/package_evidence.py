@@ -1,12 +1,26 @@
 """Preserve complete new-target evidence plus the exact inherited receipt boundary."""
-import json, os, pathlib, shutil, sys
+import argparse, json, os, pathlib, shutil, sys
 from ci_common import BASE, BUILD, SPEC, SOURCE_HEAD, BINARY_SHA, REPO, SCRIPTS, guard, sha, write_json
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--primary-failure',action='store_true',
+                        help='Export a separate diagnostic snapshot before the independent diagnostic loop')
+    args=parser.parse_args()
     guard()
-    from diagnose_failed_roots import restore_main_state
-    restore_main_state()
-    out=BASE/'selected-broken-weights-evidence';out.mkdir(exist_ok=True)
+    if args.primary_failure:
+        if os.environ.get('SELECTED_BROKEN_WEIGHTS_PRIMARY_OUTCOME')!='failure':
+            raise RuntimeError('Primary-failure evidence requires the recorded primary validation failure')
+        if (BUILD/'selected-broken-weights-acceptance-candidate.json').exists():
+            raise RuntimeError('Primary-failure evidence cannot contain an acceptance candidate')
+        out=BASE/'selected-broken-weights-primary-failure-evidence'
+        if out.exists() or out.is_symlink():
+            raise RuntimeError('Primary-failure evidence directory must be fresh and owned')
+        out.mkdir()
+    else:
+        from diagnose_failed_roots import restore_main_state
+        restore_main_state()
+        out=BASE/'selected-broken-weights-evidence';out.mkdir(exist_ok=True)
     for name in ['selected-broken-weights-acceptance-candidate.json','current-closure.json','transitive-source-replay-policy.json','replay-status.json','ci-prepare.json','ci-cache-pin.json','ci-console.log','diagnostic-console.log','audit-summary.json','checkpoint-adoption.json','exact-import-closure.json']:
         p=BUILD/name
         if p.is_file():shutil.copy2(p,out/name)
@@ -33,7 +47,14 @@ def main():
         for m in SPEC['targets']:
             require_all=B.outputs(out/'target-artifacts'/pathlib.Path(*m.split('.')).with_suffix('.olean'))
             if not all(p.is_file() for p in require_all):raise RuntimeError('Accepted target output export is incomplete: '+m)
+    if args.primary_failure and (out/'selected-broken-weights-acceptance-candidate.json').exists():
+        raise RuntimeError('Acceptance evidence appeared during primary-failure packaging')
     inventory={str(p.relative_to(out)):{'bytes':p.stat().st_size,'sha256':sha(p)} for p in out.rglob('*') if p.is_file()}
-    write_json(out/'manifest.json',{'schema':'selected-broken-weights-evidence/v1','source_commit':SOURCE_HEAD,'compiler_sha256':BINARY_SHA,'run_id':os.environ['GITHUB_RUN_ID'],'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],'candidate_complete':(out/'selected-broken-weights-acceptance-candidate.json').is_file(),'files':inventory,'scope':'New target six-part artifacts and all per-project compiler receipts/logs. External caches are separately identified as inherited. Independent provider/source/receipt review remains required.'})
+    manifest={'schema':'selected-broken-weights-evidence/v1','source_commit':SOURCE_HEAD,'compiler_sha256':BINARY_SHA,'run_id':os.environ['GITHUB_RUN_ID'],'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],'candidate_complete':(out/'selected-broken-weights-acceptance-candidate.json').is_file(),'files':inventory,'scope':'New target six-part artifacts and all per-project compiler receipts/logs. External caches are separately identified as inherited. Independent provider/source/receipt review remains required.'}
+    if args.primary_failure:
+        manifest.update(schema='selected-broken-weights-primary-failure-evidence/v1',
+                        candidate_complete=False,acceptance_eligible=False,
+                        scope='Primary compilation failure snapshot for diagnostics only. This partial artifact grants no proof acceptance or action status. The independent diagnostic loop, final evidence and checkpoint remain separate.')
+    write_json(out/'manifest.json',manifest)
 
 if __name__=='__main__':main()

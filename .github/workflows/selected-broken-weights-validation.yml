@@ -67,6 +67,21 @@ jobs:
         run: |
           set -o pipefail
           timeout --signal=TERM --kill-after=30s 300m python3 -u automation/.github/scripts/selected-broken-weights/run_validation.py 2>&1 | tee /workspace/scratch/33b22a72589c/build/ci-console.log
+      - name: Preserve the primary compilation failure for immediate diagnosis
+        id: primary_failure_evidence
+        if: failure() && steps.validation.outcome == 'failure'
+        env:
+          SELECTED_BROKEN_WEIGHTS_PRIMARY_OUTCOME: ${{ steps.validation.outcome }}
+        run: python3 automation/.github/scripts/selected-broken-weights/package_evidence.py --primary-failure
+      - name: Upload the primary failure diagnostic snapshot
+        if: failure() && steps.validation.outcome == 'failure' && steps.primary_failure_evidence.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: selected-broken-weights-primary-failure-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /workspace/scratch/33b22a72589c/selected-broken-weights-primary-failure-evidence/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 3
       - name: Diagnose independent strict roots after primary failure
         if: failure() && steps.validation.outcome == 'failure'
         env:
