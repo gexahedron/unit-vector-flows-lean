@@ -1,0 +1,864 @@
+{
+  "action": "continuation-analysis--native-local-zeros",
+  "contract": "Near every actual pair (b,u) in K_b the original native family is homeomorphic to the zero set of its retained joint nonlinear section; the map preserves b and the literal physical map.",
+  "needs": [
+    "continuation-analysis--sections",
+    "continuation-analysis--end-jets",
+    "continuation-analysis--fredholm"
+  ],
+  "scope": {
+    "cases": [
+      "Original compact fixed branes",
+      "Original prescribed cylindrical moving lower brane, both directions"
+    ],
+    "sameState": "One section/tube selection supplies the original Ψ, L, positive retained weight, physical map and full chords. Its exact fixed-parameter L.IsFredholm supplies closed range and finite kernel, not surjectivity.",
+    "recovery": "Native-to-weighted coverage uses per-candidate end jets at the retained weight. Completed zeros recover genuine smooth finite-energy native strips; the homeomorphism maps every retained x to (b,S.map x) in compact-open topology.",
+    "excludes": [
+      "Translation quotient",
+      "Restriction to a supplied compact subset",
+      "New cap or weight selection",
+      "Parameter-submanifold restriction",
+      "Compactness or gluing claim"
+    ]
+  },
+  "sourceChecks": [
+    {
+      "path": "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsCompactActual.lean",
+      "line": 64,
+      "declaration": "JainFirst.Pairwise.NativeSelectedContinuationZeroCharts.exists_actualCompactContinuation_localZeroChart",
+      "sourceSha256": "1ce85eb94cb647757cdc370e27e0a24f5413076a636c21dd396eb112389ef896"
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsMovingActual.lean",
+      "line": 86,
+      "declaration": "JainFirst.Pairwise.NativeSelectedContinuationZeroCharts.exists_actualMovingContinuation_localZeroChart",
+      "sourceSha256": "817b04eeaf2652896b7aebdd396d33f038b1bddfcd9a8c586ede8b89db04dba7"
+    }
+  ],
+  "strictChecks": {
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsAnchoredLongitudinal.lean": {
+      "sourceSha256": "02f0d8a7a39ae8fda2b6a8f2de3332322748fe8b644c21d8440b298db7ffd14a",
+      "oleanSha256": "269c6a6feeeb97dd46de77028c6dd3fd7d4450b803cdf8abe7d902808ca13bf6",
+      "baseCommit": "f7128e911e1dc507d00019524f33ca50c7d1d16e",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.NativePairedCompletedZeroEnergyReadout",
+          "source_sha256": "e40efbed34ef31c17706ba78490fc14b76e8e1e580e4a0516e0be2564a5a0fae",
+          "olean_sha256": "9bcf6fe5fb432de1580027a4c495d7c403e3676b79a404a540bfa6fb7165a462"
+        },
+        {
+          "module": "JainFirst.Analysis.StripExponentialLp",
+          "source_sha256": "56d87642bdbeb512bc7c0b3fb82f4238e57fe0619896a50b99a0c04edaf6c316",
+          "olean_sha256": "bad533318df8654c8e026337f619aa57f2daa23de336d73fe956f9afe10677e1"
+        },
+        {
+          "module": "JainFirst.Native.StripAnalysis.StripLongitudinalJet",
+          "source_sha256": "54c8f8e5817c25f10000942b2e9c982818601665d6348e84c17ee50fa122310f",
+          "olean_sha256": "41ace97237f29bbd12d48ebc29f0bed18b4b87d42245b84e354ee534132d661e"
+        },
+        {
+          "module": "JainFirst.Floer.V4.PairExistence.RoundGraphSpatialBoundaryWeakChart",
+          "source_sha256": "4175d3fcbd0fc629c4c5ef0f2ff3c034c4bc4c201ec9772beded49433ae2bc4f",
+          "olean_sha256": "8584209e7d466f6c79a89599d4a1cf26647b3b3a0f8e0b7381a082669a145ed1"
+        },
+        {
+          "module": "JainFirst.Unconditional.ContinuationEndJets.ConsumerFit",
+          "source_sha256": "7da5186ce923767d58e5bafdc211bb2c8e748b4506d3ddbe47a46d53cdc12824",
+          "olean_sha256": "31d50469b47ee2aa477bffcf472aa1dedf3c7f3f052b3afc22858950c0bb1c8a"
+        },
+        {
+          "module": "JainFirst.Native.BlockF2ClosedCore",
+          "source_sha256": "cea92d018f3834abf8791ace1eaf150281712d0fff7e59c681c2e9061a429171",
+          "olean_sha256": "94aa8b65a07df5044cf96958e813f63ad49b189ba8c149fc9709b72cee2b8d73"
+        },
+        {
+          "module": "JainFirst.Native.BlockF2TraceBound",
+          "source_sha256": "b1a3fa15ce3a067247b460d5958815b426bcef0f378c5e0711a2c8657f0616a1",
+          "olean_sha256": "24d1513f4ceec37f40ca8d045cff1d2ab022cd60843fcb6c0355d8b11020c92e"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsAudit.lean": {
+      "sourceSha256": "e76d6c6536685c99c99382e0952a8f62bbceaecba7285299c2695169ff550db5",
+      "oleanSha256": "af4ad8fe5a5396d14a1ccbd9404c97a713b27554f7f83357c52f293e04964095",
+      "baseCommit": "f7128e911e1dc507d00019524f33ca50c7d1d16e",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsCompactAttachment",
+          "source_sha256": "5fc3cfa1012df3753bbdac284d80d87767ab8480fca3532b21c09cec09ca4b80",
+          "olean_sha256": "d11c8a0b0accf6a0e1244b81d37d464c48d79dfe43fcdcfd6e6e005a5effe64f"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsMovingAttachment",
+          "source_sha256": "46371ff71c4e86fe9e59c8b0fd729cd33dc1a27da4ab2d2c7272b2c4341ceb29",
+          "olean_sha256": "26822d442d7eb7f1120f267d425d573aedf87a6ed5a7a0f61d583c2763655153"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsCompactActual",
+          "source_sha256": "1ce85eb94cb647757cdc370e27e0a24f5413076a636c21dd396eb112389ef896",
+          "olean_sha256": "cbcdef52e2fe3f8eee7f8be2aae593bf799f518264424649f701694dbf4ea8de"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsMovingActual",
+          "source_sha256": "817b04eeaf2652896b7aebdd396d33f038b1bddfcd9a8c586ede8b89db04dba7",
+          "olean_sha256": "914e41f78fb2728e3512916d86184c396c001966037f631b49424b2602d46c72"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsCompactActual.lean": {
+      "sourceSha256": "1ce85eb94cb647757cdc370e27e0a24f5413076a636c21dd396eb112389ef896",
+      "oleanSha256": "cbcdef52e2fe3f8eee7f8be2aae593bf799f518264424649f701694dbf4ea8de",
+      "baseCommit": "f7128e911e1dc507d00019524f33ca50c7d1d16e",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsCompactAttachment",
+          "source_sha256": "5fc3cfa1012df3753bbdac284d80d87767ab8480fca3532b21c09cec09ca4b80",
+          "olean_sha256": "d11c8a0b0accf6a0e1244b81d37d464c48d79dfe43fcdcfd6e6e005a5effe64f"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationFredholmCompactActual",
+          "source_sha256": "81488c331a0eda17348b58d15f72c8577f7717a403f0f11cc85cac37b96f9106",
+          "olean_sha256": "6ef19f214bb4d227a75160c295dedda33b255fd6b5eef9839ea78b32f1a078d0"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsCompactAttachment.lean": {
+      "sourceSha256": "5fc3cfa1012df3753bbdac284d80d87767ab8480fca3532b21c09cec09ca4b80",
+      "oleanSha256": "d11c8a0b0accf6a0e1244b81d37d464c48d79dfe43fcdcfd6e6e005a5effe64f",
+      "baseCommit": "f7128e911e1dc507d00019524f33ca50c7d1d16e",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsSelectedHomeomorph",
+          "source_sha256": "c4a3d7b8aac0ec85c9a67e83160cd7e623444a64e86e578e2eaac4e7e4b6d0f8",
+          "olean_sha256": "d404efaa36bad1246d1ed8fd3c26a14ae2c7355271092c66e0cfc9b361fcc9dc"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsSelectedRecovery",
+          "source_sha256": "748a7c4eded81db244ae871bd7e1c3c1dc962e26588e9553a9d1017cff598cdb",
+          "olean_sha256": "466261a826d9155b99f2d09d36323f23dbe52fed7fa4161b73e6ca413ff160f7"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsFixedRegion",
+          "source_sha256": "97ee65148a629ac3ce11219bbcbffe05b39ae3da1bc60ea404a2078bdf7c4648",
+          "olean_sha256": "1da70bcc039c9f0e47e51262f3feab97f6670e50d79758c68ce3e07e4d08d104"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsFixedBoundary",
+          "source_sha256": "3d97198741bf37e91dbe2ef05d45408fe7658b111f9846fe6d598795e7dd3692",
+          "olean_sha256": "72e0c5ab93df60b3916c803e27c187b4e2e749e8778c34efe78f7aea2468f3d3"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsFeatureBound",
+          "source_sha256": "1949afd7dcc0e5a2f469d72dc542136e34f0ad73731aa00a3f732c46f13ef0b4",
+          "olean_sha256": "7d5ab141f26cbb0f0e118d31b8665496399170ab24b2b3f3afaf97049d52af88"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationFredholmCompactChart",
+          "source_sha256": "b4d879f73e180cc88f9053001baf37a4c7e28069ea67e758280c81e97a00e885",
+          "olean_sha256": "468676cfbade7d70f8fb4a446135fb8ccd7b51e93256278bca31c6e68795f4c3"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsEnergy.lean": {
+      "sourceSha256": "bfeb73c5567e2ac4e99620082aeb646c89616eacaa0e14664649de90f6d290b9",
+      "oleanSha256": "d1bf626145b218926da62c54173ccc337b82a5f3c5e2ba6379d36b1afe11c588",
+      "baseCommit": "f7128e911e1dc507d00019524f33ca50c7d1d16e",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Unconditional.CrossBlock.Compactness.DensityBound",
+          "source_sha256": "4c30ff6a94c79bdc48efd452be4d004a0ddefdf2c24ed5bfffb606304d438b2b",
+          "olean_sha256": "8d69ad50e1d912445cef7ea04fed23f9d44f6148fd99bd0f3fbba42694988a56"
+        },
+        {
+          "module": "JainFirst.Floer.StripDensityBeforeEnergy",
+          "source_sha256": "0e01cc7fd17490fadd48328274d234615303bf9b898550f20540fa291dfab6ad",
+          "olean_sha256": "fbb92f3bfab489e6a62e70ea5a14a4a4fa4fa59355d9485ece573a5555cf93f6"
+        },
+        {
+          "module": "JainFirst.Pairwise.HamiltonianImageContinuationAmbientCoefficients",
+          "source_sha256": "143e8642701d0127ea1d8e02de770f2679c64466dfdb46743ec7eb008644fc85",
+          "olean_sha256": "2369dab465b295c0972fe53969948ae3315e11249ddcff39a487ce59af96bef5"
+        },
+        {
+          "module": "JainFirst.Pairwise.HamiltonianImageContinuationWeightedClock",
+          "source_sha256": "7442a3e15d28ab4f32155cc22a0bc43a1753fff1aaa6e8563329f04947ebf8d1",
+          "olean_sha256": "7db805aa1af6aaa9fa8c249954122f80f00a775baa9d3a7286fcf3e8875e05a2"
+        },
+        {
+          "module": "JainFirst.Floer.ContinuationEnds",
+          "source_sha256": "2bf630a8705f44cdaf8b12663e8c94fd74747e56dacdd1d271943deb0de7a398",
+          "olean_sha256": "0fc614a1ca6a4c1d01a19db80970174bdaed481736214b520ec5dcdfa5e284f1"
+        },
+        {
+          "module": "Mathlib.MeasureTheory.Function.L2Space",
+          "source_sha256": "6e5fc93c9336e8c6f4f76d5338b972efb34e0f4db71f833adb370ec06b62877c",
+          "olean_sha256": "216197de77ededfc8663101a1a247a63e007105f08b306ca89a90bb6eb9c8a9d"
+        },
+        {
+          "module": "Mathlib.MeasureTheory.Integral.IntegrableOn",
+          "source_sha256": "ce534e83b09363ba6667d3c7fd08343d29bdda1758cd21fee9e413bb66384d16",
+          "olean_sha256": "bfbc623e17b051f3a5bf50e9139d87295dd966f03b7fe72d4061b735ed1a1170"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsFeatureBound.lean": {
+      "sourceSha256": "1949afd7dcc0e5a2f469d72dc542136e34f0ad73731aa00a3f732c46f13ef0b4",
+      "oleanSha256": "7d5ab141f26cbb0f0e118d31b8665496399170ab24b2b3f3afaf97049d52af88",
+      "baseCommit": "f7128e911e1dc507d00019524f33ca50c7d1d16e",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsSelectedRecovery",
+          "source_sha256": "748a7c4eded81db244ae871bd7e1c3c1dc962e26588e9553a9d1017cff598cdb",
+          "olean_sha256": "466261a826d9155b99f2d09d36323f23dbe52fed7fa4161b73e6ca413ff160f7"
+        },
+        {
+          "module": "JainFirst.Native.BlockF2TraceBound",
+          "source_sha256": "b1a3fa15ce3a067247b460d5958815b426bcef0f378c5e0711a2c8657f0616a1",
+          "olean_sha256": "24d1513f4ceec37f40ca8d045cff1d2ab022cd60843fcb6c0355d8b11020c92e"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsFixedBoundary.lean": {
+      "sourceSha256": "3d97198741bf37e91dbe2ef05d45408fe7658b111f9846fe6d598795e7dd3692",
+      "oleanSha256": "72e0c5ab93df60b3916c803e27c187b4e2e749e8778c34efe78f7aea2468f3d3",
+      "baseCommit": "f7128e911e1dc507d00019524f33ca50c7d1d16e",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsTrackBootstrap",
+          "source_sha256": "0cb5a196dc43bdadd8c4d80606023986fe43947d99a89d7a02cffd5db3593ec8",
+          "olean_sha256": "603adfea19228b48eac13f1c46a38502b859b1c06cc57a8d01b02896e56e57f8"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsFixedRegion.lean": {
+      "sourceSha256": "97ee65148a629ac3ce11219bbcbffe05b39ae3da1bc60ea404a2078bdf7c4648",
+      "oleanSha256": "1da70bcc039c9f0e47e51262f3feab97f6670e50d79758c68ce3e07e4d08d104",
+      "baseCommit": "2b5d207c782f24e8aba8c656e263586f2cc8fdfa",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsNativeRecovery",
+          "source_sha256": "d3d871258f1e58d1cf669bb4ba05f11ceb1c49dac1d607739d16819b93073555",
+          "olean_sha256": "2eb519afd7e69e8446d92499073c67001f00e288591fc5d44267144961de287d"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationSectionNativeZero",
+          "source_sha256": "77b6a06742b6d6ce67382cfcd1aa86722c188c93a4ceb2dc8ef1c05fa4c841d0",
+          "olean_sha256": "4444b0f451389dacc7d48cb6a47768acaece3ded1772a94f5195adbce6ce5ddd"
+        },
+        {
+          "module": "JainFirst.Floer.V4.PairExistence.SpatialStripMapTopology",
+          "source_sha256": "6bdbbd4866d3e6a330ef6224dbdf3d5142caa2a9349d5eec2f875d88689fd0d5",
+          "olean_sha256": "5ce5d98228a63e0a93107d838bf76602be1969b3c8170301203c91ce99c3dd95"
+        },
+        {
+          "module": "JainFirst.Floer.V4.PairExistence.StationaryStripTube",
+          "source_sha256": "16defc97aa0135ef6ab0aaf315ad331d1783c0f211bb60a172830d36d382fc20",
+          "olean_sha256": "623b01cdd26cd2aa70ff1ba428372ccbba7e3054015a7fda5b6774207a969cdc"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsHomeomorph.lean": {
+      "sourceSha256": "5d8b785b2ea620f9fe3104d4cdc58102da42e7aa14740567ba816db9bbbd9da0",
+      "oleanSha256": "ede9028763fcb706190b6ac89000425f0b4008b3de0fc2b37661c7e74a311799",
+      "baseCommit": "2b5d207c782f24e8aba8c656e263586f2cc8fdfa",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsRelativeFactor",
+          "source_sha256": "198ff95290e052c337c4850fb5e3c180170947929c583c51afba5a1e21e20085",
+          "olean_sha256": "9daa61f087a0a283aab727e0e256dd223695ba3c8b48c1a75720a21b40e20ba2"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsPhysicalReadout",
+          "source_sha256": "f5f54e5fa8be8bfac110d2d3b3b02d2d300fc7af03d47dba9f484055039d6121",
+          "olean_sha256": "dc1d41244ceb1be756004b2fb1be59d991ad735cdc6f76eb0c78165fc39b1041"
+        },
+        {
+          "module": "JainFirst.Unconditional.ContinuationData.PerturbationCore",
+          "source_sha256": "e7f5a58a31cba75e14d560b46531cfbe4fe32df881076d8afbf1e17af60e23fe",
+          "olean_sha256": "03fc677ce23fd68b294bd9748de5fef1605c4b7095c62d935fa3bb7f99a7fae7"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsInterior.lean": {
+      "sourceSha256": "3ee0f5c3f3d4b4bab474c62f4a11a1049f22131d29ba3056f607798e510e6e26",
+      "oleanSha256": "83a659466a31ea3a700b56ddb72d6afd45ff5c7dd9e2d48bb75dac0f21e9b29e",
+      "baseCommit": "dc55dd5ad441881146441cb10f66497a632da679",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationSectionNativeZero",
+          "source_sha256": "77b6a06742b6d6ce67382cfcd1aa86722c188c93a4ceb2dc8ef1c05fa4c841d0",
+          "olean_sha256": "4444b0f451389dacc7d48cb6a47768acaece3ded1772a94f5195adbce6ce5ddd"
+        },
+        {
+          "module": "JainFirst.Floer.V4.PairExistence.SpatialStripInteriorRegularity",
+          "source_sha256": "4fe207c3b6e7f4c38532e6ed97e2520236210f7d38ca9379434d7c2abae34ff1",
+          "olean_sha256": "ad42953f30a6ed274951ceba59506f548a4775b3f280ac72272a0903c3ebdec0"
+        },
+        {
+          "module": "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family",
+          "source_sha256": "704147fe31e770e62df67325cac48afc2793563f770cbaeb2fecf83e40135eb9",
+          "olean_sha256": "20cef7823398975bedbb708be1368b1f9f6a371867d8c54b4bcf90d2987375c3"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsMovingActual.lean": {
+      "sourceSha256": "817b04eeaf2652896b7aebdd396d33f038b1bddfcd9a8c586ede8b89db04dba7",
+      "oleanSha256": "914e41f78fb2728e3512916d86184c396c001966037f631b49424b2602d46c72",
+      "baseCommit": "f7128e911e1dc507d00019524f33ca50c7d1d16e",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsMovingAttachment",
+          "source_sha256": "46371ff71c4e86fe9e59c8b0fd729cd33dc1a27da4ab2d2c7272b2c4341ceb29",
+          "olean_sha256": "26822d442d7eb7f1120f267d425d573aedf87a6ed5a7a0f61d583c2763655153"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsMovingTrack",
+          "source_sha256": "fe8c3bf502f9ffb93d5153805dc514c9cb32c65cc22727fc3335b8c174e85826",
+          "olean_sha256": "7e50e8c732feafb71cdc033896c6892fde2e040d3895b981a702ba3dc6cecfed"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationFredholmMovingActual",
+          "source_sha256": "ab0e058fd989ac3bb067a607e34cda06981e1b97aeb31ce20308a1f58812e889",
+          "olean_sha256": "d25b3d661aa7ebead4d1e5039d7b33a9d469d30e41a6fa7493c226efc7dc01ec"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsMovingAttachment.lean": {
+      "sourceSha256": "46371ff71c4e86fe9e59c8b0fd729cd33dc1a27da4ab2d2c7272b2c4341ceb29",
+      "oleanSha256": "26822d442d7eb7f1120f267d425d573aedf87a6ed5a7a0f61d583c2763655153",
+      "baseCommit": "f7128e911e1dc507d00019524f33ca50c7d1d16e",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsSelectedHomeomorph",
+          "source_sha256": "c4a3d7b8aac0ec85c9a67e83160cd7e623444a64e86e578e2eaac4e7e4b6d0f8",
+          "olean_sha256": "d404efaa36bad1246d1ed8fd3c26a14ae2c7355271092c66e0cfc9b361fcc9dc"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsSelectedRecovery",
+          "source_sha256": "748a7c4eded81db244ae871bd7e1c3c1dc962e26588e9553a9d1017cff598cdb",
+          "olean_sha256": "466261a826d9155b99f2d09d36323f23dbe52fed7fa4161b73e6ca413ff160f7"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsMovingRegion",
+          "source_sha256": "b595a35ef2717f04094810bd8d600cb22ab139b01a6fc3585af8c6e36343aebd",
+          "olean_sha256": "0b4196bdacc6e8d7391feb743b47b8d1409f2013fa647fca09bad84b0014f635"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsMovingReadout",
+          "source_sha256": "cd417ea343b6b21922df5e0cc46d1b6af48bd9cd5210ea87e3f4a64d7cab2b49",
+          "olean_sha256": "8f670be7bbe37dfe94d1e32295614e0788ee8ce330838748d60ede37c34ee085"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsFixedBoundary",
+          "source_sha256": "3d97198741bf37e91dbe2ef05d45408fe7658b111f9846fe6d598795e7dd3692",
+          "olean_sha256": "72e0c5ab93df60b3916c803e27c187b4e2e749e8778c34efe78f7aea2468f3d3"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsFeatureBound",
+          "source_sha256": "1949afd7dcc0e5a2f469d72dc542136e34f0ad73731aa00a3f732c46f13ef0b4",
+          "olean_sha256": "7d5ab141f26cbb0f0e118d31b8665496399170ab24b2b3f3afaf97049d52af88"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationFredholmMovingChart",
+          "source_sha256": "591c9f6e2103f1dc30d63636fb43089bb4e66aa1847643fb82708211079237fc",
+          "olean_sha256": "8bf2cec294ecd15da689c8585cffa5d39b0fc0b1335bcdbfdde22d5c53f89633"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsMovingJet.lean": {
+      "sourceSha256": "1d8bba22a2c3c1fa34eb9acf85705a17c1d6c0e612e0a117807e32274a8e9413",
+      "oleanSha256": "ebe9b375676c3cb71b4781c20799f3724a806eb130c8272f42f51534bf471787",
+      "baseCommit": "dc55dd5ad441881146441cb10f66497a632da679",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsNativeRecovery",
+          "source_sha256": "d3d871258f1e58d1cf669bb4ba05f11ceb1c49dac1d607739d16819b93073555",
+          "olean_sha256": "2eb519afd7e69e8446d92499073c67001f00e288591fc5d44267144961de287d"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationSectionMovingFeature",
+          "source_sha256": "2b21c0a753855334fb1f1962ebe25fcb537af157e5561fe5e7674d169a84013c",
+          "olean_sha256": "80b18f96bc56a636c12f34abfe62ea2e379efc7e0799cef9684fec6fc71ffde8"
+        },
+        {
+          "module": "JainFirst.Analysis.CompactFiberFirstJetComposition",
+          "source_sha256": "6b16ed4072978bb0d882c02f7c669b521b9de76370530fd0b4aaba73b0739227",
+          "olean_sha256": "d4e80a18eb571dc1cc325897b417180ec9067a94ef90394ec7c943dbc8429085"
+        },
+        {
+          "module": "JainFirst.Native.StripAnalysis.StripLongitudinalJet",
+          "source_sha256": "54c8f8e5817c25f10000942b2e9c982818601665d6348e84c17ee50fa122310f",
+          "olean_sha256": "41ace97237f29bbd12d48ebc29f0bed18b4b87d42245b84e354ee534132d661e"
+        },
+        {
+          "module": "JainFirst.Native.BlockF2TraceBound",
+          "source_sha256": "b1a3fa15ce3a067247b460d5958815b426bcef0f378c5e0711a2c8657f0616a1",
+          "olean_sha256": "24d1513f4ceec37f40ca8d045cff1d2ab022cd60843fcb6c0355d8b11020c92e"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsMovingReadout.lean": {
+      "sourceSha256": "cd417ea343b6b21922df5e0cc46d1b6af48bd9cd5210ea87e3f4a64d7cab2b49",
+      "oleanSha256": "8f670be7bbe37dfe94d1e32295614e0788ee8ce330838748d60ede37c34ee085",
+      "baseCommit": "2b5d207c782f24e8aba8c656e263586f2cc8fdfa",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsPhysicalReadout",
+          "source_sha256": "f5f54e5fa8be8bfac110d2d3b3b02d2d300fc7af03d47dba9f484055039d6121",
+          "olean_sha256": "dc1d41244ceb1be756004b2fb1be59d991ad735cdc6f76eb0c78165fc39b1041"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationSectionReadout",
+          "source_sha256": "a932d20d9151e43dae7ab31d1693efda00b4a429b0abd75c21278db736f8b0be",
+          "olean_sha256": "d58544a3aed2979d789dde830d160b1d3987e979f3f1e5b569ab3898c1a6c7ad"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationSectionTube",
+          "source_sha256": "2eb9af44c1445be8bfbe8f78871cbaa7a024d1aff71d771cce519d42689a1a21",
+          "olean_sha256": "156b0ada40645809d25b07c64b98ae755fed9c01dd239514b5a6b7da671dd955"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsMovingRegion.lean": {
+      "sourceSha256": "b595a35ef2717f04094810bd8d600cb22ab139b01a6fc3585af8c6e36343aebd",
+      "oleanSha256": "0b4196bdacc6e8d7391feb743b47b8d1409f2013fa647fca09bad84b0014f635",
+      "baseCommit": "dc55dd5ad441881146441cb10f66497a632da679",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsMovingJet",
+          "source_sha256": "1d8bba22a2c3c1fa34eb9acf85705a17c1d6c0e612e0a117807e32274a8e9413",
+          "olean_sha256": "ebe9b375676c3cb71b4781c20799f3724a806eb130c8272f42f51534bf471787"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationSectionTube",
+          "source_sha256": "2eb9af44c1445be8bfbe8f78871cbaa7a024d1aff71d771cce519d42689a1a21",
+          "olean_sha256": "156b0ada40645809d25b07c64b98ae755fed9c01dd239514b5a6b7da671dd955"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationSectionNativeZero",
+          "source_sha256": "77b6a06742b6d6ce67382cfcd1aa86722c188c93a4ceb2dc8ef1c05fa4c841d0",
+          "olean_sha256": "4444b0f451389dacc7d48cb6a47768acaece3ded1772a94f5195adbce6ce5ddd"
+        },
+        {
+          "module": "JainFirst.Floer.V4.PairExistence.StationaryStripTube",
+          "source_sha256": "16defc97aa0135ef6ab0aaf315ad331d1783c0f211bb60a172830d36d382fc20",
+          "olean_sha256": "623b01cdd26cd2aa70ff1ba428372ccbba7e3054015a7fda5b6774207a969cdc"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsMovingTrack.lean": {
+      "sourceSha256": "fe8c3bf502f9ffb93d5153805dc514c9cb32c65cc22727fc3335b8c174e85826",
+      "oleanSha256": "7e50e8c732feafb71cdc033896c6892fde2e040d3895b981a702ba3dc6cecfed",
+      "baseCommit": "f7128e911e1dc507d00019524f33ca50c7d1d16e",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsTrackAdapted",
+          "source_sha256": "25244e5417386485626037bb1fa446a685c50fce9a812a1a8a9c2e8b26ab000e",
+          "olean_sha256": "a1d60ff10451905d92cc1f64a1bb30ed090892e4ea7c57e16bbd1db26cefccda"
+        },
+        {
+          "module": "JainFirst.Pairwise.CylindricalGraphBraneAttachment",
+          "source_sha256": "2ae18fe3812c799d2a5f452ce77ea88f4bb7ce94411aed044ec8810bfd9adb19",
+          "olean_sha256": "4a51f5b6d1533eb0f6796f5130be4932e654eeae814e7d53b028747261a2b9be"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeCylindricalSelectedComparisonInterfaces",
+          "source_sha256": "6df641c2353325d739861307e74fe43942ee0f5fde4265eba38e0a28381c3aeb",
+          "olean_sha256": "3f7ccfafe7b6e204df1a8a192690a385dda1dc58df19572afecf8331d1e5c14d"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationSectionSelectedTangents",
+          "source_sha256": "20e708d3576e100d3aa67752e052149ef3f9758c83730ae09c1c0793f96ba43c",
+          "olean_sha256": "48e03832217bab0e29f0da73393947e75d8285fd2d77abafabbacef5f162e829"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsNativeRecovery.lean": {
+      "sourceSha256": "d3d871258f1e58d1cf669bb4ba05f11ceb1c49dac1d607739d16819b93073555",
+      "oleanSha256": "2eb519afd7e69e8446d92499073c67001f00e288591fc5d44267144961de287d",
+      "baseCommit": "2b5d207c782f24e8aba8c656e263586f2cc8fdfa",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.CobordismFixedBoundaryNativeWeightedRecovery",
+          "source_sha256": "cb892997935a86464387662684e29679382709ab52f0ff5838f732ed9f9abc45",
+          "olean_sha256": "385b19a4df191ecf63b7349ead9c76cc84cb94446bff3096a98744abf139e841"
+        },
+        {
+          "module": "JainFirst.Unconditional.ContinuationEndJets.Interfaces",
+          "source_sha256": "1b92e2cce30a9082efa99a60f8a1802335a02ecc9f8009407c4fc1e0d6038ad8",
+          "olean_sha256": "dbb3bbc6a1edcb8b3f30a9274d86f14213e37f7265f0f1aa9b95eb5dbed95269"
+        },
+        {
+          "module": "JainFirst.Native.StripAnalysis.DifferenceDecay",
+          "source_sha256": "7fbbe3d7c0bc5baa3ef1bcd22394d53b137cacfb31c2081a73784d5260ce7f19",
+          "olean_sha256": "99a2c1ee4ea494b4ca25647f25eb5ccc1907f467603fcd0b63b6053f66fc90d2"
+        },
+        {
+          "module": "JainFirst.Pairwise.CobordismFixedBoundaryNativeStripReadout",
+          "source_sha256": "00a76a66b6a795790f6b472105d52f0ad90ec1a92906bf8b640f7b2ee239a5d2",
+          "olean_sha256": "97d1e234b0164659b33624ef621fa7c198357fdd5a02959c1933f08a669d33fb"
+        },
+        {
+          "module": "JainFirst.Pairwise.CobordismFixedBoundaryNativeTube",
+          "source_sha256": "5a5777076b6d13ce4ff788d11e827ab21ed33ae6dd45dca9b22d265b3b61d23b",
+          "olean_sha256": "530bea3e7289efc892b124e4cc60f83cb7a1384b30d0a86e36278b1cca45a916"
+        },
+        {
+          "module": "JainFirst.Floer.V4.PairExistence.SpatialStripDecayingState",
+          "source_sha256": "28d1e1b8b115911dd8616abafe6bb180542d5caca71ae98ed76a564856dc5844",
+          "olean_sha256": "0485100aedec2c4aeba009f4e4cbbc258c3ae74985e3869cfb468f8103630499"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsPhysicalReadout.lean": {
+      "sourceSha256": "f5f54e5fa8be8bfac110d2d3b3b02d2d300fc7af03d47dba9f484055039d6121",
+      "oleanSha256": "dc1d41244ceb1be756004b2fb1be59d991ad735cdc6f76eb0c78165fc39b1041",
+      "baseCommit": "45411051922cd98358d3cb5030dfd4ffd8bc87b6",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.CobordismFixedBoundaryTubeInverse",
+          "source_sha256": "8bec07c195dc451f9ea8eb142ad090bee069b4adfbcdddbbe344fc13c20d6e5b",
+          "olean_sha256": "7ed60fe382923dc37379f8ff409b2fff1831114d317774b0394ca006c66395d3"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationSectionTube",
+          "source_sha256": "2eb9af44c1445be8bfbe8f78871cbaa7a024d1aff71d771cce519d42689a1a21",
+          "olean_sha256": "156b0ada40645809d25b07c64b98ae755fed9c01dd239514b5a6b7da671dd955"
+        },
+        {
+          "module": "JainFirst.Floer.V4.PairExistence.SpatialStripMapTopology",
+          "source_sha256": "6bdbbd4866d3e6a330ef6224dbdf3d5142caa2a9349d5eec2f875d88689fd0d5",
+          "olean_sha256": "5ce5d98228a63e0a93107d838bf76602be1969b3c8170301203c91ce99c3dd95"
+        },
+        {
+          "module": "JainFirst.Floer.V4.PairExistence.SpatialStripTube",
+          "source_sha256": "4d3d9dc8686dd10add936f375756df464f1676b1bb9415f614706462e57e8828",
+          "olean_sha256": "e846334ed41e6f006fb23f2615da1794492f6d33c2a7fccf233978d7b242e80b"
+        },
+        {
+          "module": "JainFirst.Native.SliceStationaryStrips",
+          "source_sha256": "273d65efb235a6ad33c86287753c529c4e0984f9f29ef75a322a3679300de0e3",
+          "olean_sha256": "1fec35a24fd0c5418e15c79157baa1a678bdfbfb3eda63bd9488b4326f9c0d6f"
+        },
+        {
+          "module": "Mathlib.Topology.ContinuousMap.Compact",
+          "source_sha256": "3c193c0aa2ae316aa8dfbdd31c0b1849068a06f2974372f92103357231590a40",
+          "olean_sha256": "2446b400591e786e23331a937594705fa2df92dfa4c685068f40a34f84c7c777"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsReconstruction.lean": {
+      "sourceSha256": "6216f8598cfb42da442cc57cc5338c591b8197823282fa5de267767a4a2c2d7a",
+      "oleanSha256": "28f1bdcdeae0e5650759b21be4a0827e6ced59b4bdccc8e708444c0bbbbc1c86",
+      "baseCommit": "f7128e911e1dc507d00019524f33ca50c7d1d16e",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsEnergy",
+          "source_sha256": "bfeb73c5567e2ac4e99620082aeb646c89616eacaa0e14664649de90f6d290b9",
+          "olean_sha256": "d1bf626145b218926da62c54173ccc337b82a5f3c5e2ba6379d36b1afe11c588"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsAnchoredLongitudinal",
+          "source_sha256": "02f0d8a7a39ae8fda2b6a8f2de3332322748fe8b644c21d8440b298db7ffd14a",
+          "olean_sha256": "269c6a6feeeb97dd46de77028c6dd3fd7d4450b803cdf8abe7d902808ca13bf6"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationSectionNativeZero",
+          "source_sha256": "77b6a06742b6d6ce67382cfcd1aa86722c188c93a4ceb2dc8ef1c05fa4c841d0",
+          "olean_sha256": "4444b0f451389dacc7d48cb6a47768acaece3ded1772a94f5195adbce6ce5ddd"
+        },
+        {
+          "module": "JainFirst.Floer.V4.PairExistence.RoundGraphSpatialTubeValueSmooth",
+          "source_sha256": "de6dd39790f37f9147e1054249f26472924f5912d0d666b820b8b74e189ce490",
+          "olean_sha256": "2a29c8503c77858061ff1c5663564253e3fc8febfe2a8cf2667b0f19d09b7d2b"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsRelativeFactor.lean": {
+      "sourceSha256": "198ff95290e052c337c4850fb5e3c180170947929c583c51afba5a1e21e20085",
+      "oleanSha256": "9daa61f087a0a283aab727e0e256dd223695ba3c8b48c1a75720a21b40e20ba2",
+      "baseCommit": "45411051922cd98358d3cb5030dfd4ffd8bc87b6",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsRelativeTopology",
+          "source_sha256": "514f88c7a53d5408a2aa9217a9973d2267d68fe592acdd13046e4e6ba332339c",
+          "olean_sha256": "55c9dfd7f89bb08b55c9e0708a83d977a132ce12454147afa3cbbcd19f8c3b9a"
+        },
+        {
+          "module": "JainFirst.Native.SpatialRelativeSection",
+          "source_sha256": "362f13173037cb09e5f023d6ff1f4bc7755f1220327c80474230503ca2c310ec",
+          "olean_sha256": "94a87352bd0d5c8e721d944f741f5e1c1bd6980a9da9e9b438d0ea9cbc1a9d35"
+        },
+        {
+          "module": "JainFirst.Floer.V4.PairExistence.SpatialStripCoefficientOperator",
+          "source_sha256": "30ad0931257f680d8fa79379e199e5badc3ff58668fde03fc9486ffa6dff6db6",
+          "olean_sha256": "c43aae5331ecb226e6c19dfaa2cc2be41c27f8c80bf42944ce1da898aa86e3e1"
+        },
+        {
+          "module": "JainFirst.Native.SpatialRelativeSection",
+          "source_sha256": "362f13173037cb09e5f023d6ff1f4bc7755f1220327c80474230503ca2c310ec",
+          "olean_sha256": "94a87352bd0d5c8e721d944f741f5e1c1bd6980a9da9e9b438d0ea9cbc1a9d35"
+        },
+        {
+          "module": "JainFirst.Analysis.RelativeCoefficientSubtract",
+          "source_sha256": "bb39f6ce8be072b8de367ff7b89d30a52e944ba5b4c708ae6f28d7f3e37a0145",
+          "olean_sha256": "d3b47d689e60fc7ea13b46e41a1faecd5f9b9decf682a5acb87cbcc1c315c465"
+        },
+        {
+          "module": "JainFirst.Analysis.RelativeJetSection",
+          "source_sha256": "51b936ae3b9bf49116a603d36634a16e5e4758585aa2e546e89ce97d4033099e",
+          "olean_sha256": "01b5369fcbfcdf609a45ce4ed58bd07653e5eed1d6dc158d82fe6d5bd2951484"
+        },
+        {
+          "module": "JainFirst.Native.BlockF2ClosedCore",
+          "source_sha256": "cea92d018f3834abf8791ace1eaf150281712d0fff7e59c681c2e9061a429171",
+          "olean_sha256": "94aa8b65a07df5044cf96958e813f63ad49b189ba8c149fc9709b72cee2b8d73"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsRelativeTopology.lean": {
+      "sourceSha256": "514f88c7a53d5408a2aa9217a9973d2267d68fe592acdd13046e4e6ba332339c",
+      "oleanSha256": "55c9dfd7f89bb08b55c9e0708a83d977a132ce12454147afa3cbbcd19f8c3b9a",
+      "baseCommit": "45411051922cd98358d3cb5030dfd4ffd8bc87b6",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Analysis.FredholmValueEstimate",
+          "source_sha256": "d4cd58741520c11b6fdd1ed247384947dff6ecfae4c9be423272dc3999c56100",
+          "olean_sha256": "12e8765200d054662836177eb3d99fa1942d72a15a0ddfefe0c05dd139b5ed59"
+        },
+        {
+          "module": "Mathlib.Topology.MetricSpace.Isometry",
+          "source_sha256": "f5e16423b3cb980db14744de29395a56367a7897a9ae160f1a9855c45f973eee",
+          "olean_sha256": "2393f945cfdac884bed2ce3104513038e3f01231f5a34b1da9323d0ddd3ee9e7"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean": {
+      "sourceSha256": "c4a3d7b8aac0ec85c9a67e83160cd7e623444a64e86e578e2eaac4e7e4b6d0f8",
+      "oleanSha256": "d404efaa36bad1246d1ed8fd3c26a14ae2c7355271092c66e0cfc9b361fcc9dc",
+      "baseCommit": "f7128e911e1dc507d00019524f33ca50c7d1d16e",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsHomeomorph",
+          "source_sha256": "5d8b785b2ea620f9fe3104d4cdc58102da42e7aa14740567ba816db9bbbd9da0",
+          "olean_sha256": "ede9028763fcb706190b6ac89000425f0b4008b3de0fc2b37661c7e74a311799"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationFredholmChartData",
+          "source_sha256": "f122b2bf17040c47972693cb082cfd610c189967053097c26772369e68bfe8c5",
+          "olean_sha256": "e39eb7c33388dbec47daf5abe8872b95dd8906994c67f6ee11db7a89bea17fd2"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedRecovery.lean": {
+      "sourceSha256": "748a7c4eded81db244ae871bd7e1c3c1dc962e26588e9553a9d1017cff598cdb",
+      "oleanSha256": "466261a826d9155b99f2d09d36323f23dbe52fed7fa4161b73e6ca413ff160f7",
+      "baseCommit": "f7128e911e1dc507d00019524f33ca50c7d1d16e",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsInterior",
+          "source_sha256": "3ee0f5c3f3d4b4bab474c62f4a11a1049f22131d29ba3056f607798e510e6e26",
+          "olean_sha256": "83a659466a31ea3a700b56ddb72d6afd45ff5c7dd9e2d48bb75dac0f21e9b29e"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsReconstruction",
+          "source_sha256": "6216f8598cfb42da442cc57cc5338c591b8197823282fa5de267767a4a2c2d7a",
+          "olean_sha256": "28f1bdcdeae0e5650759b21be4a0827e6ced59b4bdccc8e708444c0bbbbc1c86"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationFredholmChartData",
+          "source_sha256": "f122b2bf17040c47972693cb082cfd610c189967053097c26772369e68bfe8c5",
+          "olean_sha256": "e39eb7c33388dbec47daf5abe8872b95dd8906994c67f6ee11db7a89bea17fd2"
+        },
+        {
+          "module": "JainFirst.Floer.StripParameterInverse",
+          "source_sha256": "dc5f9756aacafa2249e83736aa6df06aeb9b614687fe37a6a87057183b753e50",
+          "olean_sha256": "fed59c9af982987b0c2698cef8a9e341842389a794dec9d971a03727dd225a29"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsTrackAdapted.lean": {
+      "sourceSha256": "25244e5417386485626037bb1fa446a685c50fce9a812a1a8a9c2e8b26ab000e",
+      "oleanSha256": "a1d60ff10451905d92cc1f64a1bb30ed090892e4ea7c57e16bbd1db26cefccda",
+      "baseCommit": "f7128e911e1dc507d00019524f33ca50c7d1d16e",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationSectionGauge",
+          "source_sha256": "32acc636890412127193fcc086ebcb4bc5f7987a5eccce0a61b3143afacafe7d",
+          "olean_sha256": "7756baada90813745574f36c007719da257ccdf4395699a095e8a38f6a644f49"
+        },
+        {
+          "module": "JainFirst.Floer.V4.PairExistence.SpatialStripBoundarySource",
+          "source_sha256": "5a64287c6c6a9f73b255b814f9f6a9ce267b3ffc44e8c761665106c73be4c4c6",
+          "olean_sha256": "1df86452cb5435cce6421b9abce13c40ef13d7e6d1a002014726f48db6a5f36d"
+        },
+        {
+          "module": "TauCeti.Geometry.Manifold.Complex.TotallyReal.AdaptedChart",
+          "source_sha256": "4543c341751c59795ed57975c9110ec117321e17d34cd6e2c7f2af1cce358c97",
+          "olean_sha256": "581131d31480d119692cec31aebfe7eece004cf88b0ee5942b5e7e8862611d70"
+        },
+        {
+          "module": "TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph",
+          "source_sha256": "176daf62b17eb8fc4d9ad26fd1c8ccede16c3f94c1c86994e1abff91aa67dfcb",
+          "olean_sha256": "db399016d3f98475b96b3f7475e39e3c76c9104417f4fe7f1e7b737df7a1c51d"
+        },
+        {
+          "module": "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Prod",
+          "source_sha256": "606fb81a4ac80d96c2dac54cda4f200a0994bc0636992ecd627374338d537429",
+          "olean_sha256": "87e76d9e5b51c38424f7d24a816aad468f1407e42281477d99a4d8ae89b678f1"
+        },
+        {
+          "module": "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family",
+          "source_sha256": "704147fe31e770e62df67325cac48afc2793563f770cbaeb2fecf83e40135eb9",
+          "olean_sha256": "20cef7823398975bedbb708be1368b1f9f6a371867d8c54b4bcf90d2987375c3"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsTrackBootstrap.lean": {
+      "sourceSha256": "0cb5a196dc43bdadd8c4d80606023986fe43947d99a89d7a02cffd5db3593ec8",
+      "oleanSha256": "603adfea19228b48eac13f1c46a38502b859b1c06cc57a8d01b02896e56e57f8",
+      "baseCommit": "f7128e911e1dc507d00019524f33ca50c7d1d16e",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsTrackForcing",
+          "source_sha256": "a01f780fee47709360fe896105225ba6bc0cb59a78cbdd7f0da1a4f6b816060c",
+          "olean_sha256": "8d298c8e9de5d6e1b4e256ec7433309f17044c6e8961149fb67ad2f0c8d8e8b2"
+        },
+        {
+          "module": "JainFirst.Floer.V4.PairExistence.RoundGraphSpatialTubeValueSmooth",
+          "source_sha256": "de6dd39790f37f9147e1054249f26472924f5912d0d666b820b8b74e189ce490",
+          "olean_sha256": "2a29c8503c77858061ff1c5663564253e3fc8febfe2a8cf2667b0f19d09b7d2b"
+        },
+        {
+          "module": "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Chart",
+          "source_sha256": "3087e604290be4e38cd7a02c81e840269e7a7a9ecfc6a47151052c3396441ad3",
+          "olean_sha256": "f722a229e6ea1e2e58f6cffefd671ec96445518b6c8cc6086f69c687aa7cec3b"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsTrackForcing.lean": {
+      "sourceSha256": "a01f780fee47709360fe896105225ba6bc0cb59a78cbdd7f0da1a4f6b816060c",
+      "oleanSha256": "8d298c8e9de5d6e1b4e256ec7433309f17044c6e8961149fb67ad2f0c8d8e8b2",
+      "baseCommit": "f7128e911e1dc507d00019524f33ca50c7d1d16e",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsWeakTrack",
+          "source_sha256": "8b0c2a3c496b08d0c29a6027993a948891eb8c82baab97ecc01be9d1a35f0036",
+          "olean_sha256": "78c624957b0369955b6612d89b5bd7e3baa707bb61d6d92b2b20ab802425c788"
+        },
+        {
+          "module": "JainFirst.Pairwise.HamiltonianImageContinuationAmbientCoefficients",
+          "source_sha256": "143e8642701d0127ea1d8e02de770f2679c64466dfdb46743ec7eb008644fc85",
+          "olean_sha256": "2369dab465b295c0972fe53969948ae3315e11249ddcff39a487ce59af96bef5"
+        },
+        {
+          "module": "TauCeti.Geometry.Manifold.VectorBundle.Scalar",
+          "source_sha256": "7ea737fdcbb0b8385fb96775ce60638b030fe067996f16c9508ae1a1dcbd7cd0",
+          "olean_sha256": "74afc17b213328c65ee768d4942c902a8ba3ec9a6c41d3069dd8a426ca997a83"
+        }
+      ]
+    },
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsWeakTrack.lean": {
+      "sourceSha256": "8b0c2a3c496b08d0c29a6027993a948891eb8c82baab97ecc01be9d1a35f0036",
+      "oleanSha256": "78c624957b0369955b6612d89b5bd7e3baa707bb61d6d92b2b20ab802425c788",
+      "baseCommit": "f7128e911e1dc507d00019524f33ca50c7d1d16e",
+      "leanSha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "strictFlag": "-DwarningAsError=true",
+      "directImports": [
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsTrackAdapted",
+          "source_sha256": "25244e5417386485626037bb1fa446a685c50fce9a812a1a8a9c2e8b26ab000e",
+          "olean_sha256": "a1d60ff10451905d92cc1f64a1bb30ed090892e4ea7c57e16bbd1db26cefccda"
+        },
+        {
+          "module": "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsInterior",
+          "source_sha256": "3ee0f5c3f3d4b4bab474c62f4a11a1049f22131d29ba3056f607798e510e6e26",
+          "olean_sha256": "83a659466a31ea3a700b56ddb72d6afd45ff5c7dd9e2d48bb75dac0f21e9b29e"
+        },
+        {
+          "module": "JainFirst.Floer.V4.PairExistence.SpatialWeakBoundaryChain",
+          "source_sha256": "dba25f00d058c94374cc58621c6d990f33868351de2a9210f0d3b1874c877da1",
+          "olean_sha256": "b0b69d7d96983bfc5813caef09b344a21fcd8c824da6433bbce1e4445dd9c122"
+        },
+        {
+          "module": "JainFirst.Floer.V4.PairExistence.RoundGraphSpatialBoundaryWeakChart",
+          "source_sha256": "4175d3fcbd0fc629c4c5ef0f2ff3c034c4bc4c201ec9772beded49433ae2bc4f",
+          "olean_sha256": "8584209e7d466f6c79a89599d4a1cf26647b3b3a0f8e0b7381a082669a145ed1"
+        },
+        {
+          "module": "JainFirst.Floer.V4.PairExistence.SpatialStripFirstChainRule",
+          "source_sha256": "7551d4b64815ee2969835218a968936ee01463b489ec5f2eb5c577aeda375f4b",
+          "olean_sha256": "9bf44d3a29a52c4f376ce9c85cadeae99793f046ee8491163186ea0c0f86c048"
+        },
+        {
+          "module": "JainFirst.Native.BlockF2ClosedCore",
+          "source_sha256": "cea92d018f3834abf8791ace1eaf150281712d0fff7e59c681c2e9061a429171",
+          "olean_sha256": "94aa8b65a07df5044cf96958e813f63ad49b189ba8c149fc9709b72cee2b8d73"
+        }
+      ]
+    }
+  },
+  "axiomAudit": {
+    "path": "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsAudit.lean",
+    "exactAllowedAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "guards": 5
+  },
+  "blueprintContract": "Near every actual pair (b,u) in K_b, the original family of native continuation solutions is homeomorphic to the zero set of its retained joint nonlinear section, preserving b and the literal physical map.",
+  "publicationBase": "a43ab82490b5952edb1d04cc1c2b5e2eb00abaab"
+}
