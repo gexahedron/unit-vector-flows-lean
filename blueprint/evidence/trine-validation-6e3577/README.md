@@ -1,0 +1,52 @@
+# Trine validation records — session 6e3577
+
+These records preserve the completed independent source/control reviews and the exact offline evidence checkers. **Fresh Lean execution and actual artifact acceptance are still pending.** This branch does not promote a mathematical action.
+
+## Immutable proof sources
+
+| Action | Proof source |
+| --- | --- |
+| Local-S equation passage | `e0c3591d69ed3b004d06b60526d035153b4f7655` |
+| Common local-S compactness selection | `49007d9d917813ecb02bab076f95806765472c1f` |
+| Same-profile local-S index-two breaking | `46f2574f762ab1a9e8383428955e9bc66b640f3f` |
+
+The first two sources are checked by [run 47903016041](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47903016041), attempt 1, with reviewed workflow SHA256 `b299372b18c7348c60474a12a32e768a44e9e2e5d4f67001021fba3de9ec37b9`.
+
+The third source is queued in [run 47909630684](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47909630684), attempt 1, with reviewed workflow SHA256 `303901c3ae7b127a081c88b9a4f406b211e761b1d4020de21c178a16a017406f`. It descends from the exact retained-selection source and uses that fixed comparison base. The non-cancelling helper queue preserves the first run's progress before this one starts.
+
+[Helper PR #96](https://github.com/gexahedron/unit-vector-flows-lean/pull/96) is validation-only and must not be merged. Actual executed-workflow commits, event commits and checked-out proof commits have distinct roles; obtain them from authenticated run/job logs and GitHub records, not from an evidence archive.
+
+## Reproduction
+
+Run these commands from this directory. The 25 tests are synthetic rejection/consistency tests for the review tools, not Lean proof execution:
+
+```bash
+python3 -m unittest -v test_evidence_review.py test_breaking_evidence.py
+```
+
+After authenticating a completed run and successful exact matrix job, download its small source-pinned evidence artifact. Supply the artifact digest and actual executed-control identity independently in the context JSON. Do not download the multi-gigabyte dependency checkpoint for this review.
+
+```bash
+python3 review_trine_evidence.py equation-evidence.zip \
+  --profile equation-passage --context equation-context.json \
+  --upstream-sources upstream-reviewed-sources.json \
+  --output equation-evidence-review.json
+
+python3 review_trine_evidence.py selection-evidence.zip \
+  --profile compactness-selection --context selection-context.json \
+  --upstream-sources upstream-reviewed-sources.json \
+  --output selection-evidence-review.json
+
+python3 review_trine_breaking_evidence.py breaking-evidence.zip \
+  --profile index-two-breaking --context breaking-context.json \
+  --upstream-sources upstream-reviewed-sources.json \
+  --output breaking-evidence-review.json
+```
+
+The context keys are `repository`, `source_commit`, `run_id`, `run_attempt`, `run_status`, `run_conclusion`, `job_conclusion`, `artifact_sha256`, `control_commit`, `control_blob_sha`, `event_commit`, and `workflow_ref`. The source/control values must match the fixed reviewed profile. The run must be completed and that exact proof job successful.
+
+The upstream map has 2,313 independently reviewed entries and SHA256 `a008fbdb350df84efd7a9af3ae4568f22355b42356e1e4a76c8841ad5adb8343`. It supplements the fixed profiles without overriding them.
+
+The checkers verify all six fresh output parts, original source bytes, exact compiler/configuration, stable source and compiled-input inventories, actual owned-import freshness, complete actual-origin axiom census, public declarations, the expanded original-contract Check, and workflow/run/artifact identities. Recursive axioms must be confined to `propext`, `Classical.choice`, and `Quot.sound`.
+
+An integrity/audit pass must be combined with the independent mathematical and original-contract source reviews. Breaking also awaits acceptance of the common selection action. Publication will use separate clean one-action branches from current main, retaining these immutable validation identities and preserving peer changes and the frozen blueprint layout.
