@@ -10,13 +10,14 @@ def main():
     sys.path.insert(0,str(BUILD))
     import lean_build as B
     targets=SPEC['targets'];nodes=B.closure(targets)
-    B.configure_source_replay(nodes)
+    require(B.configure_source_replay(nodes)==set(SPEC['mandatory_source_replay']),
+            'Actual changed-source replay set differs from frozen37module scope')
     from verify_imports import verify_exact_imports
     verify_exact_imports(B,nodes)
     owned_before={p:sha(REPO/p) for p in SPEC['files']}
-    # Every owned source is compiled freshly in this job. Preserve inherited
-    # progress, and retain every original exact-source/child/output guard.
-    for m in targets:
+    # Every frozen mandatory source is compiled freshly in this job. Only the
+    # owned24 roots get strictwarning mode; all exact inherited guards remain.
+    for m in SPEC['mandatory_source_replay']:
         B.archive_receipt(m)
         rp=B.RECEIPTS/(m+'.json')
         if rp.exists():rp.unlink()
@@ -25,7 +26,19 @@ def main():
     start=time.time()
     code=B.run(targets,1,set(targets))
     require(code==0,'The strict queue failed; see retained compiler logs')
-    require(all(B.local_receipt_current(m,nodes[m],True) for m in targets),'A strict target has no current exact receipt')
+    require(all(B.local_receipt_current(m,nodes[m],m in targets) for m in SPEC['mandatory_source_replay']),
+            'A mandatory fresh module has no current exact receipt')
+    for m in SPEC['mandatory_source_replay']:
+        receipt=json.loads((B.RECEIPTS/(m+'.json')).read_text())
+        execution=receipt.get('ciExecution',{})
+        require(execution.get('GITHUB_RUN_ID')==os.environ['GITHUB_RUN_ID'] and
+                execution.get('GITHUB_RUN_ATTEMPT')==os.environ['GITHUB_RUN_ATTEMPT'],
+                'Mandatory fresh receipt belongs to another CI run/attempt: '+m)
+        replay=receipt.get('sourceReplay',{})
+        require(isinstance(replay.get('started_unix_time'),(int,float)) and
+                replay['started_unix_time']>=start and
+                execution.get('started_unix_time')==replay['started_unix_time'],
+                'Mandatory fresh receipt predates this queue: '+m)
     replay=B.validate_source_replay_closure(nodes,set(targets))
     # The original pinned ordinary audit reader accepts the actual Lean row schemas
     # unchanged. Source-pinned required-head identities are checked in addition.

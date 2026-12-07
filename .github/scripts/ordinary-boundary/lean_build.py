@@ -39,7 +39,8 @@ SOURCE_REPLAY_POLICY = BASE/'build/transitive-source-replay-policy.json'
 SOURCE_REPLAY_SCHEMA = 'recursive-source-dag-sha256-v1'
 _SOURCE_REPLAY_NODES = {}
 _SOURCE_REPLAY_AFFECTED = set()
-OWNED_STRICT_MODULES=set(json.loads((BASE/'build/expected-sources.json').read_text())['targets'])
+OWNED_SPEC=json.loads((BASE/'build/expected-sources.json').read_text())
+OWNED_STRICT_MODULES=set(OWNED_SPEC['targets'])
 MEMORY_RETRY_SCHEMA='gexahedron.lean-memory-retry/v1'
 MEMORY_RETRY_MIB=10000
 MEMORY_RETRY_AVAILABLE_MIB=12048
@@ -613,15 +614,29 @@ def build_one(module,node,strict,memory_retry=None):
     return True,''
 
 def cold_rebuild_admission(nodes,pending,strict_roots,affected):
-    """Only explicitly forced project replay may miss a verified warm receipt."""
-    allowed=set(strict_roots)|set(affected)
+    """Admit only qualified warm cache plus exact approved project replay."""
+    frontier=OWNED_SPEC['incremental_frontier']
+    mandatory=OWNED_SPEC['mandatory_source_replay']
+    if len(frontier)!=139 or len(mandatory)!=37 or set(affected)!=set(mandatory):
+        raise RuntimeError('Actual source-replay set differs from frozen mandatory37')
+    if set(strict_roots)!=OWNED_STRICT_MODULES or not set(strict_roots)<=set(mandatory):
+        raise RuntimeError('Fresh owned24 scope differs from the frozen source contract')
+    if set(frontier)&set(mandatory):
+        raise RuntimeError('Authorized frontier overlaps mandatory freshness')
+    for table in (frontier,mandatory):
+        for m,wanted in table.items():
+            if m not in nodes or nodes[m]['root']!=REPO or sha(nodes[m]['source'])!=wanted:
+                raise RuntimeError('Unpinned or changed incremental project source: '+m)
+    allowed=set(strict_roots)|set(affected)|set(frontier)
     unplanned=sorted(m for m in pending if nodes[m]['root']==REPO and m not in allowed)
     missing_external=sorted(m for m in pending if nodes[m]['root']!=REPO)
     if unplanned or missing_external:
-        raise RuntimeError('No cold dependency rebuild authorized; incompatible or missing inherited cache: '
+        raise RuntimeError('No cold dependency rebuild authorized outside the frozen frontier: '
                            +json.dumps({'project':unplanned,'external':missing_external},sort_keys=True))
     return {'allowed_fresh_project_modules':sorted(m for m in pending if nodes[m]['root']==REPO),
+            'authorized_frontier_sha256':frontier,'mandatory_source_replay_sha256':mandatory,
             'unplanned_project_modules':unplanned,'missing_external_modules':missing_external}
+
 
 def run(targets,jobs,strict_roots,plan=False):
     initial_memory_available=memory_available_mib()
@@ -657,9 +672,12 @@ def run(targets,jobs,strict_roots,plan=False):
     for m in nodes:validate_cached(m)
     pending-=done
     warm_scope=cold_rebuild_admission(nodes,pending,strict_roots,_SOURCE_REPLAY_AFFECTED)
+    reused_project=sum(nodes[m]['root']==REPO for m in done)
+    if reused_project<=3000:
+        raise RuntimeError('The bounded replay requires more than3000 qualified warm project modules')
     (BASE/'build/no-cold-rebuild-preflight.json').write_text(json.dumps({
         'schema':'ordinary-boundary-warm-replay-admission/v1',
-        'reused_modules':len(done),'pending_modules':len(pending),**warm_scope},indent=2)+'\n')
+        'reused_modules':len(done),'reused_project_modules':reused_project,'pending_modules':len(pending),**warm_scope},indent=2)+'\n')
     def ancestors(m,seen=None):
         if seen is None:seen=set()
         if m not in nodes or m in seen:return seen

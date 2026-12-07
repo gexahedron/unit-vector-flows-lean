@@ -47,6 +47,15 @@ def guard(prepared=True):
     require(isinstance(EXPECTED_PUBLIC_HEADS, int) and EXPECTED_PUBLIC_HEADS > 0, 'Pin the final public inventory before publication')
     require(sum(len(h) for a in SPEC['audits'] for h in a['required_heads'].values())==EXPECTED_PUBLIC_HEADS,'Required public inventory changed')
 
+    require(len(SPEC['incremental_frontier'])==139 and len(SPEC['mandatory_source_replay'])==37,
+            'The explicit139 frontier or mandatory37 replay inventory changed')
+    require(not (set(SPEC['incremental_frontier'])&set(SPEC['mandatory_source_replay'])) and
+            set(SPEC['targets'])<=set(SPEC['mandatory_source_replay']),
+            'Frontier/fresh owned scope overlap or omission')
+    require(all(m.startswith('JainFirst.') and len(h)==64 and all(c in '0123456789abcdef' for c in h)
+                for table in (SPEC['incremental_frontier'],SPEC['mandatory_source_replay'])
+                for m,h in table.items()),'Invalid frozen project source identity')
+
     if prepared:
         marker=json.loads((BASE/'.ordinary-boundary-ci-owned.json').read_text())
         require(marker['run_id']==os.environ['GITHUB_RUN_ID'] and marker['source_commit']==SOURCE_HEAD,'Workspace belongs to another job/source')
@@ -54,3 +63,6 @@ def guard(prepared=True):
         require(sha(TOOLCHAIN/'bin/lean')==BINARY_SHA,'Compiler identity changed')
         require({p:sha(REPO/p) for p in SPEC['files']}==SPEC['files'],'Exact target sources changed')
         require({p:sha(REPO/p) for p in SPEC['configuration_files']}==SPEC['configuration_files'],'Pinned root configuration changed')
+        for table in (SPEC['incremental_frontier'],SPEC['mandatory_source_replay']):
+            require({m:sha(REPO/(m.replace('.','/')+'.lean')) for m in table}==table,
+                    'Frozen frontier or mandatory replay source changed')
