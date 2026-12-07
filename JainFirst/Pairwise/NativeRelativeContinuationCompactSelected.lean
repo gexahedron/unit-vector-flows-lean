@@ -115,21 +115,21 @@ variable {A B : StripData σₛ}
 
 /-- The exact supplied selected compact members determine one whole
 relative family. The original families and parameters remain explicit. -/
-def selectedCompactRoundTrip (Qf : CompactContinuationFamily A B)
-    (Qr : CompactContinuationFamily B A) (bf br : HilbertParameters) :
+def selectedCompactRoundTrip (Qf : CompactContinuationFamily (E := E) A B)
+    (Qr : CompactContinuationFamily (E := E) B A) (bf br : HilbertParameters) :
     SmoothFamily σₛ :=
   compactRoundTrip A (Qf.family.data bf) (Qr.family.data br)
 
 /-- Literal original identity face, independent of any relation between
 the two selected Hilbert parameters. -/
-theorem selectedCompactRoundTrip_identity (Qf : CompactContinuationFamily A B)
-    (Qr : CompactContinuationFamily B A) (bf br : HilbertParameters) :
+theorem selectedCompactRoundTrip_identity (Qf : CompactContinuationFamily (E := E) A B)
+    (Qr : CompactContinuationFamily (E := E) B A) (bf br : HilbertParameters) :
     (selectedCompactRoundTrip Qf Qr bf br).data 0 = ContinuationData.ofStripData A :=
   compactRoundTrip_identity A (Qf.family.data bf) (Qr.family.data br) le_rfl
 
 /-- Both original endpoint collars persist at every nonnegative length. -/
-theorem selectedCompactRoundTrip_ends (Qf : CompactContinuationFamily A B)
-    (Qr : CompactContinuationFamily B A) (bf br : HilbertParameters)
+theorem selectedCompactRoundTrip_ends (Qf : CompactContinuationFamily (E := E) A B)
+    (Qr : CompactContinuationFamily (E := E) B A) (bf br : HilbertParameters)
     {R : ℝ} (hR : 0 ≤ R) :
     ((selectedCompactRoundTrip Qf Qr bf br).data R).ExactOnStripData A (Iic (-R)) ∧
     ((selectedCompactRoundTrip Qf Qr bf br).data R).ExactOnStripData A (Ici (R + 1)) :=
@@ -138,8 +138,8 @@ theorem selectedCompactRoundTrip_ends (Qf : CompactContinuationFamily A B)
 
 /-- The selected forward datum, with its original parameter, occupies the
 literal entering window. -/
-theorem selectedCompactRoundTrip_forward (Qf : CompactContinuationFamily A B)
-    (Qr : CompactContinuationFamily B A) (bf br : HilbertParameters)
+theorem selectedCompactRoundTrip_forward (Qf : CompactContinuationFamily (E := E) A B)
+    (Qr : CompactContinuationFamily (E := E) B A) (bf br : HilbertParameters)
     {R s : ℝ} (hR : 1 ≤ R) (hs : s ≤ R) (t : ℝ) :
     AgreesAt ((selectedCompactRoundTrip Qf Qr bf br).data R) (Qf.family.data bf)
       (s, t) (s + R, t) :=
@@ -148,8 +148,8 @@ theorem selectedCompactRoundTrip_forward (Qf : CompactContinuationFamily A B)
 
 /-- The selected returning datum, with its original parameter, occupies
 the literal leaving window. -/
-theorem selectedCompactRoundTrip_reverse (Qf : CompactContinuationFamily A B)
-    (Qr : CompactContinuationFamily B A) (bf br : HilbertParameters)
+theorem selectedCompactRoundTrip_reverse (Qf : CompactContinuationFamily (E := E) A B)
+    (Qr : CompactContinuationFamily (E := E) B A) (bf br : HilbertParameters)
     {R s : ℝ} (hR : 1 ≤ R) (hs : 1 - R ≤ s) (t : ℝ) :
     AgreesAt ((selectedCompactRoundTrip Qf Qr bf br).data R) (Qr.family.data br)
       (s, t) (s - R, t) :=
@@ -157,8 +157,8 @@ theorem selectedCompactRoundTrip_reverse (Qf : CompactContinuationFamily A B)
     (Qf.family.exact_positive bf) (Qr.family.exact_negative br) hR hs t
 
 /-- The complete central region is the same original middle endpoint. -/
-theorem selectedCompactRoundTrip_middle (Qf : CompactContinuationFamily A B)
-    (Qr : CompactContinuationFamily B A) (bf br : HilbertParameters)
+theorem selectedCompactRoundTrip_middle (Qf : CompactContinuationFamily (E := E) A B)
+    (Qr : CompactContinuationFamily (E := E) B A) (bf br : HilbertParameters)
     {R : ℝ} (hR : 1 ≤ R) :
     ((selectedCompactRoundTrip Qf Qr bf br).data R).ExactOnStripData B
       (Icc (1 - R) R) :=
@@ -167,7 +167,7 @@ theorem selectedCompactRoundTrip_middle (Qf : CompactContinuationFamily A B)
 
 /-- Joint smoothness includes the homotopy parameter and the whole target. -/
 theorem selectedCompactRoundTrip_jointSmooth_hamiltonian
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br : HilbertParameters) :
     ContMDiff ((P).prod Iₛ) 𝓘(ℝ) ∞
       (fun q : (ℝ × R2) × Mₛ ↦
@@ -176,7 +176,7 @@ theorem selectedCompactRoundTrip_jointSmooth_hamiltonian
 
 /-- The actual target endomorphism is jointly smooth at the same members. -/
 theorem selectedCompactRoundTrip_jointSmooth_structure
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br : HilbertParameters) :
     ContMDiff ((P).prod Iₛ)
       ((Iₛ).prod 𝓘(ℝ, (Dart E → EuclideanSpace ℝ (Fin 2)) →L[ℝ]
@@ -191,7 +191,7 @@ theorem selectedCompactRoundTrip_jointSmooth_structure
 /-- The original shared lower boundary structure is retained for every
 length and every pair of supplied selected parameters. -/
 theorem selectedCompactRoundTrip_lower_boundary
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br : HilbertParameters) (J : SmoothAlmostComplexStructure Iₛ Mₛ)
     (hA : ∀ x, A.complexStructure.tangentEndomorphism (0, x) = J.toEndomorphism x)
     (hB : ∀ x, B.complexStructure.tangentEndomorphism (0, x) = J.toEndomorphism x)
@@ -205,7 +205,7 @@ theorem selectedCompactRoundTrip_lower_boundary
 /-- The original shared upper boundary structure is retained for every
 length and every pair of supplied selected parameters. -/
 theorem selectedCompactRoundTrip_upper_boundary
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br : HilbertParameters) (J : SmoothAlmostComplexStructure Iₛ Mₛ)
     (hA : ∀ x, A.complexStructure.tangentEndomorphism (1, x) = J.toEndomorphism x)
     (hB : ∀ x, B.complexStructure.tangentEndomorphism (1, x) = J.toEndomorphism x)
@@ -219,7 +219,7 @@ theorem selectedCompactRoundTrip_upper_boundary
 /-- The entering translated windows recover precisely the original selected
 member, with one explicit threshold for the entire bounded window. -/
 theorem selectedCompactRoundTrip_forward_window
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br : HilbertParameters) (C : ℝ) {R : ℝ} (hR : max 1 (C + 1) ≤ R)
     {s : ℝ} (hs : s ∈ Icc (-C) C) (t : ℝ) :
     AgreesAt ((selectedCompactRoundTrip Qf Qr bf br).data R) (Qf.family.data bf)
@@ -230,7 +230,7 @@ theorem selectedCompactRoundTrip_forward_window
 /-- The leaving translated windows recover precisely the original selected
 reverse member at the same explicit bounded-window threshold. -/
 theorem selectedCompactRoundTrip_reverse_window
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br : HilbertParameters) (C : ℝ) {R : ℝ} (hR : max 1 (C + 1) ≤ R)
     {s : ℝ} (hs : s ∈ Icc (-C) C) (t : ℝ) :
     AgreesAt ((selectedCompactRoundTrip Qf Qr bf br).data R) (Qr.family.data br)
@@ -241,3 +241,4 @@ theorem selectedCompactRoundTrip_reverse_window
 end CompactSelected
 
 end JainFirst.Pairwise.NativeRelativeContinuation
+
