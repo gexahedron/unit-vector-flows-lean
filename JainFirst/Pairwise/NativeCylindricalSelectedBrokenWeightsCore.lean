@@ -115,11 +115,8 @@ theorem exists_polygonClass_eq_add_subsequence_of_stripBrokenConverges
     exact ⟨retracts⟩
   obtain ⟨retracts'⟩ := hR
   let chords : Fin 3 → HamiltonianChord A L₀ L₁ := ![output, middle, input]
-  let levels : ∀ i : Fin 2, Strip A (chords i.succ) (chords i.castSucc) := by
-    intro i
-    fin_cases i
-    · exact u
-    · exact v
+  let levels : ∀ i : Fin 2, Strip A (chords i.succ) (chords i.castSucc) :=
+    Fin.cases u (Fin.cases v (fun i ↦ Fin.elim0 i))
   let center : Fin 2 → ℕ → ℝ := ![a, b]
   have hOrder : ∀ i j : Fin 2, i < j →
       Tendsto (fun n ↦ center j n - center i n) atTop atTop := by
