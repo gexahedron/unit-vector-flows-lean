@@ -59,6 +59,20 @@ def guard(prepared=True):
     require(len(SPEC['shared_frontier'])==98 and set(SPEC['shared_frontier'])<=set(SPEC['incremental_frontier']) and
             all(h==SPEC['incremental_frontier'][m] for m,h in SPEC['shared_frontier'].items()),
             'Shared98 priority inventory differs from frozen139 source scope')
+    successful4k={'JainFirst.Floer.GraphStageDiscClass','JainFirst.Floer.GraphStageDiscSupport',
+                  'JainFirst.Pairwise.GraphStageDiscDegrees'}
+    require(set(SPEC['preserved_frontier_recipes'])==successful4k and
+            set(SPEC['resource_adjustments'])==set(SPEC['incremental_frontier'])-successful4k and
+            len(SPEC['resource_adjustments'])==136,
+            'Static remaining136 initial resource scope changed')
+    require(all(row['source_sha256']==SPEC['incremental_frontier'][module] and
+                row['initial_memory_mib']==10000 and row['minimum_available_mib']==12048 and
+                row['isolated'] is True
+                for module,row in SPEC['resource_adjustments'].items()) and
+            all(row['source_sha256']==SPEC['incremental_frontier'][module] and
+                row['initial_memory_mib']==4096
+                for module,row in SPEC['preserved_frontier_recipes'].items()),
+            'Source-pinned initial frontier or successful4GiB recipe changed')
     if prepared:
         marker=json.loads((BASE/'.ordinary-boundary-ci-owned.json').read_text())
         require(marker['run_id']==os.environ['GITHUB_RUN_ID'] and marker['source_commit']==SOURCE_HEAD,'Workspace belongs to another job/source')

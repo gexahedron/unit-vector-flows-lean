@@ -52,18 +52,19 @@ MAX_RETRY_LOG_BYTES=4096
 
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 COMPILER_SHA=sha(LEAN)
-# The exact owned strict targets share an isolated 10000 MiB initial budget.
-# Existing inherited isolation and per-module caps remain unchanged.
-# Each receipt records the memory cap used by its exact compiler command.
-ISOLATED_MODULES=OWNED_STRICT_MODULES | {'JainFirst.Floer.GraphStageDiscMarked','JainFirst.DiscRotatingFredholm',
+# The exact static source-pinned remaining frontier shares the initial isolated
+# 10000 MiB budget. Successful4096MiB recipes and all other caps stay fixed.
+# Each receipt records its exact compiler command; no automatic retry is admitted.
+FROZEN_FRONTIER_RESOURCE_MODULES=set(OWNED_SPEC['resource_adjustments'])
+ISOLATED_MODULES=OWNED_STRICT_MODULES | FROZEN_FRONTIER_RESOURCE_MODULES | {'JainFirst.DiscRotatingFredholm',
                   'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripTrace'}
 
 def module_memory_mib(module):
-    if module in OWNED_STRICT_MODULES:return 10000
-    if module in {'JainFirst.Floer.GraphStageDiscMarked','JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
+    if module in OWNED_STRICT_MODULES or module in FROZEN_FRONTIER_RESOURCE_MODULES:return 10000
+    if module in {'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripTrace'}:return 10000
