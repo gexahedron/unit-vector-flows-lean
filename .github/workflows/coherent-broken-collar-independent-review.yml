@@ -26,6 +26,75 @@ jobs:
           path: automation
           fetch-depth: 1
           persist-credentials: false
+      - name: Record the independent checker's own execution identity
+        env:
+          COLLAR_CHECKER_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          COLLAR_CHECKER_WORKFLOW_SHA: ${{ github.workflow_sha }}
+          COLLAR_CHECKER_EVENT_SHA: ${{ github.sha }}
+          COLLAR_CHECKER_WORKFLOW_REF: ${{ github.workflow_ref }}
+          COLLAR_CHECKER_REPOSITORY: ${{ github.repository }}
+          COLLAR_CHECKER_EVENT_NAME: ${{ github.event_name }}
+          COLLAR_CHECKER_HEAD_REF: ${{ github.head_ref }}
+          COLLAR_CHECKER_BASE_REF: ${{ github.base_ref }}
+          COLLAR_CHECKER_PR_NUMBER: ${{ github.event.pull_request.number }}
+          COLLAR_CHECKER_RUN_ID: ${{ github.run_id }}
+          COLLAR_CHECKER_RUN_ATTEMPT: ${{ github.run_attempt }}
+          COLLAR_CHECKER_JOB_KEY: ${{ github.job }}
+        run: |
+          python3 - <<'PYTHON'
+          import hashlib, json, os, pathlib, re, subprocess
+          def value(name):
+              return os.environ['COLLAR_CHECKER_' + name]
+          def require(condition, message):
+              if not condition:
+                  raise SystemExit(message)
+          def positive_integer(name):
+              raw = value(name)
+              require(re.fullmatch(r'[1-9][0-9]*', raw), 'Invalid numeric execution identity: ' + name)
+              return int(raw)
+          repository = value('REPOSITORY')
+          head = value('HEAD_SHA')
+          workflow = value('WORKFLOW_SHA')
+          event = value('EVENT_SHA')
+          workflow_path = '.github/workflows/coherent-broken-collar-independent-review.yml'
+          require(repository == 'gexahedron/unit-vector-flows-lean', 'Unexpected repository')
+          require(value('EVENT_NAME') == 'pull_request' and value('BASE_REF') == 'main', 'Unexpected event or base')
+          require(value('HEAD_REF') == 'codex/coherent-broken-collar-review-20261206-6f8b', 'Unexpected checker branch')
+          require(value('JOB_KEY') == 'independent-review', 'Unexpected checker job')
+          for sha in (head, workflow, event):
+              require(re.fullmatch(r'[0-9a-f]{40}', sha), 'Invalid execution commit')
+          require(value('WORKFLOW_REF').startswith(repository + '/' + workflow_path + '@refs/'), 'Unexpected workflow ref')
+          checkout = subprocess.check_output(['git', '-C', 'automation', 'rev-parse', 'HEAD'], text=True).strip()
+          require(checkout == head, 'Checker checkout does not match the event head')
+          paths = [
+              'review/coherent-broken-collar-checker/check_archive.py',
+              'review/coherent-broken-collar-checker/prepare_inputs.py',
+              'review/coherent-broken-collar-checker/pin.json',
+              workflow_path,
+          ]
+          sources = {}
+          for name in paths:
+              path = pathlib.Path('automation') / name
+              require(path.is_file() and not path.is_symlink(), 'Missing or linked reviewed source: ' + name)
+              data = path.read_bytes()
+              sources[name] = {'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data)}
+          record = {
+              'schema': 'coherent-broken-collar-checker-execution/v1',
+              'repository': repository, 'event_name': value('EVENT_NAME'),
+              'run_id': positive_integer('RUN_ID'), 'run_attempt': positive_integer('RUN_ATTEMPT'),
+              'pr_number': positive_integer('PR_NUMBER'), 'job_key': value('JOB_KEY'),
+              'head_ref': value('HEAD_REF'), 'base_ref': value('BASE_REF'),
+              'head_commit': head, 'checkout_commit': checkout, 'event_commit': event,
+              'workflow_commit': workflow, 'workflow_ref': value('WORKFLOW_REF'),
+              'workflow_path': workflow_path, 'head_sources': sources,
+              'scope': 'Checker execution provenance only. Producer identities are recorded separately by the acceptance report.'
+          }
+          data = (json.dumps(record, sort_keys=True, indent=2) + '\n').encode()
+          destination = pathlib.Path('checker-execution.json')
+          require(not destination.exists(), 'Refusing to overwrite an execution record')
+          destination.write_bytes(data)
+          print('INDEPENDENT_CHECKER_EXECUTION ' + json.dumps(record, sort_keys=True))
+          PYTHON
       - name: Parse all reviewed Python before preparation
         run: |
           python3 - <<'PYTHON'
@@ -78,6 +147,7 @@ jobs:
         with:
           name: coherent-broken-collar-review-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
+            checker-execution.json
             checker-work/input-preparation.json
             checker-work/checker-console.log
           if-no-files-found: ignore
