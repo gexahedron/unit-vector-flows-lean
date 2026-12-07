@@ -50,3 +50,7 @@ The upstream map has 2,313 independently reviewed entries and SHA256 `a008fbdb35
 The checkers verify all six fresh output parts, original source bytes, exact compiler/configuration, stable source and compiled-input inventories, actual owned-import freshness, complete actual-origin axiom census, public declarations, the expanded original-contract Check, and workflow/run/artifact identities. Recursive axioms must be confined to `propext`, `Classical.choice`, and `Quot.sound`.
 
 An integrity/audit pass must be combined with the independent mathematical and original-contract source reviews. Breaking also awaits acceptance of the common selection action. Publication will use separate clean one-action branches from current main, retaining these immutable validation identities and preserving peer changes and the frozen blueprint layout.
+
+## Manuscript correspondence
+
+The [paper correspondence report](reviews/trine-three-packages-paper-correspondence.md) maps all three exact pins to Section 3 and the common-weight/native-chart portion of Lemma 5.6. It records the genuine concentration-free selected-profile prerequisites and the remaining disc-boundary, gluing and count arguments. It also documents the endpoint dictionary: paper `x` at negative infinity is Lean `output`, while paper `y` at positive infinity is Lean `input`. The scoped analytic statements are consistent; no manuscript amendment is indicated. This source comparison is not compiler or acceptance evidence.
