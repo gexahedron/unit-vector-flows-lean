@@ -246,8 +246,12 @@ def validate_provider(provider, pin):
             run["path"] == ".github/workflows/coherent-broken-collar-validation.yml",
             "Provider run identity differs")
     prs = [p for p in run["pull_requests"] if p["number"] == pin["pr_number"]]
-    require(len(prs) == 1 and prs[0]["head"]["sha"] == pin["helper_commit"] and
-            prs[0]["head"]["ref"] == pin["head_branch"] and prs[0]["base"]["ref"] == "main",
+    # PR summaries follow the current PR head; immutable heads are bound by
+    # run.head_sha, job.head_sha, artifact identity and the executed workflow.
+    require(len(prs) == 1 and prs[0]["head"]["ref"] == pin["head_branch"] and
+            prs[0]["base"]["ref"] == "main" and
+            prs[0]["head"]["repo"]["id"] == REPOSITORY_ID and
+            prs[0]["base"]["repo"]["id"] == REPOSITORY_ID,
             "Provider PR binding differs")
     require(run["status"] == "completed" and run["conclusion"] == "success",
             "No acceptance: provider run is not successful and complete")
@@ -841,8 +845,12 @@ def validate_checkpoint(provider, pin, spec):
             run["status"] == "completed" and run["event"] == "pull_request",
             "Checkpoint provider run identity differs")
     prs = [p for p in run["pull_requests"] if p["number"] == pin["pr_number"]]
+    # The historical run and job retain their original head, while this PR
+    # summary can name a newer head of the same verification branch.
     require(len(prs) == 1 and prs[0]["head"]["ref"] == pin["head_branch"] and
-            prs[0]["head"]["sha"] == expected["helper_commit"] and prs[0]["base"]["ref"] == "main",
+            prs[0]["base"]["ref"] == "main" and
+            prs[0]["head"]["repo"]["id"] == REPOSITORY_ID and
+            prs[0]["base"]["repo"]["id"] == REPOSITORY_ID,
             "Checkpoint is not scoped to this same owned verification PR")
     jobs = provider.get("/actions/runs/" + str(expected["run_id"]) + "/attempts/" +
                         str(expected["run_attempt"]) + "/jobs?per_page=100")
@@ -873,8 +881,20 @@ def validate_checkpoint(provider, pin, spec):
     text = log.decode("utf-8")
     require("Cache saved with key: " + spec["restore_cache_key"] in text,
             "Authenticated producer log does not record the exact selected cache save")
+    observed_workflows = set(re.findall(r"\bCONSERVATION_CI_WORKFLOW_SHA:\s*([0-9a-f]{40})", text))
+    require(len(observed_workflows) == 1, "Checkpoint job log does not bind one runtime workflow SHA")
+    workflow_commit = next(iter(observed_workflows))
+    merge = provider.get("/git/commits/" + workflow_commit)
+    require(merge["sha"] == workflow_commit and
+            (workflow_commit == expected["helper_commit"] or
+             len(merge["parents"]) == 2 and merge["parents"][1]["sha"] == expected["helper_commit"]),
+            "Checkpoint runtime workflow is not its immutable validation head or PR merge")
+    require(provider_blob_at(provider, merge["tree"]["sha"], ".github/workflows/coherent-broken-collar-validation.yml") ==
+            pin["helper_blobs"]["helpers/workflow.yml"],
+            "Checkpoint executed merge workflow differs from reviewed workflow")
     return {"run_id": expected["run_id"], "run_attempt": expected["run_attempt"], "job_id": expected["job_id"],
             "helper_commit": expected["helper_commit"], "source_commit": expected["source_commit"],
+            "workflow_commit": workflow_commit,
             "cache_key": spec["restore_cache_key"], "job_log_sha256": sha_bytes(log),
             "producer_run_conclusion": run["conclusion"],
             "scope": "Transport only. A failed producer remains failed; every consumed receipt and recursive replay is checked again."}, log
