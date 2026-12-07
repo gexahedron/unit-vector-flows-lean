@@ -1,0 +1,80 @@
+name: C1c23a72 strict all-neck correction bound validation
+
+on:
+  push:
+    branches: [codex/c1c23a72-checkpoint-transport-20261207]
+    paths:
+      - '.github/workflows/c1c23a72-strict-validation.yml'
+      - '.github/scripts/c1c23a72-strict/**'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: c1c23a72-strict-validation
+  cancel-in-progress: false
+
+jobs:
+  strict-validation:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      CONSERVATION_CI_BASE: /workspace/scratch/33b22a72589c
+      CONSERVATION_CI_SHARED_REPO: /workspace/scratch/33b22a72589c/unit-vector-flows-lean
+      CONSERVATION_CI_TOOLCHAIN: /workspace/scratch/5fb2342231f8-bootstrap/toolchain/lean-4.36.0-linux
+      CONSERVATION_CI_DISABLE_PEER_REUSE: '1'
+      CONSERVATION_CI_WORKFLOW_SHA: ${{ github.workflow_sha }}
+    steps:
+      - name: Check out this exact helper head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          path: automation
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify helper syntax and read the immutable proof source pin
+        id: proof-source
+        run: |
+          python3 -m compileall -q automation/.github/scripts/c1c23a72-strict
+          python3 - <<'PY'
+          import json, os, pathlib, re
+          spec = json.loads(pathlib.Path('automation/.github/scripts/c1c23a72-strict/expected-sources.json').read_text())
+          assert re.fullmatch(r'[0-9a-f]{40}', spec['source_commit'])
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('source_commit=' + spec['source_commit'] + '\n')
+          PY
+      - name: Check out the exact published proof source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ steps.proof-source.outputs.source_commit }}
+          path: proof
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Prepare disposable source workspace and verified compiler
+        run: python3 automation/.github/scripts/c1c23a72-strict/prepare_ci.py
+      - name: Bind all changed-source descendants to fresh replay
+        run: python3 automation/.github/scripts/c1c23a72-strict/source_policy.py
+      - name: Authenticate the pinned inherited producer checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u automation/.github/scripts/c1c23a72-strict/fetch_checkpoint.py
+      - name: Bootstrap exact official external caches
+        run: python3 -u automation/.github/scripts/c1c23a72-strict/bootstrap_external.py
+      - name: Verify all actual imports and freshly compile the strict roots and exhaustive audit
+        run: |
+          set -o pipefail
+          timeout --signal=TERM --kill-after=30s 65m python3 -u automation/.github/scripts/c1c23a72-strict/run_validation.py 2>&1 | tee /workspace/scratch/33b22a72589c/build/ci-console.log
+      - name: Preserve source-bound compiler, audit, and inherited dependency evidence
+        if: always()
+        run: python3 automation/.github/scripts/c1c23a72-strict/package_evidence.py
+      - name: Upload this run's strict evidence, including compiler failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: c1c23a72-strict-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: strict-evidence/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 3
