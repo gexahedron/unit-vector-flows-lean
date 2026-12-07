@@ -1268,10 +1268,11 @@
       ]
     },
     "collar-coverage": {
-      "nodeSha256": "b13c7684f35a100ff076e5ff1091ce670733776dd9a4b11d828f3b6bfc102147",
+      "nodeSha256": "169963d9cab37052e374cf94da205d3df5e81594d6352a2e90733fa4ca41aec6",
       "reviewBasis": [
         "compactness_gluing",
-        "properStageNativeQuotientCoverage"
+        "properStageNativeQuotientCoverage",
+        "collarValueUniqueness"
       ],
       "sourceChecks": [
         {
@@ -20481,10 +20482,204 @@
           "role": "statement"
         }
       ]
+    },
+    "collar-coverage--stage-value-uniqueness": {
+      "nodeSha256": "d1ab8d4e12b2661c03c5f4896d8cafa402b4ef14976be83e67ef2966cf3d1706",
+      "reviewBasis": [
+        "collarValueUniqueness"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/CollarValueUniqueness/Stage.lean",
+          "declaration": "exists_valueUniqueness",
+          "line": 92,
+          "materialHypotheses": "A coherent ordinary-stage correction family and a member of the carrier. No other hypothesis; the state has the four clauses region, inverse range, zero, small values.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CollarValueUniqueness/Stage.lean",
+          "declaration": "exists_valueUniqueness_slice",
+          "line": 156,
+          "materialHypotheses": "The same with the two-phase slice in place of the inverse range.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CollarValueUniqueness/Stage.lean",
+          "declaration": "exists_valueUniqueness_tube",
+          "line": 181,
+          "materialHypotheses": "The same on the coefficient tube: the tube, its restored equation, the carried inverse and correction.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CollarValueUniqueness/Stage.lean",
+          "declaration": "exists_common_valueUniqueness",
+          "line": 201,
+          "materialHypotheses": "A coherent family and a finite carrier: one tolerance, one neck.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CollarValueUniqueness/Stage.lean",
+          "declaration": "exists_common_valueUniqueness_of_packet",
+          "line": 257,
+          "materialHypotheses": "The original local packet and regular retained sections: finiteness is derived.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CollarValueUniqueness/StageSupport.lean",
+          "declaration": "sectionMap_eq_equation",
+          "line": 203,
+          "materialHypotheses": "A restored preglue: the native chart's restored equation is the coefficient section's equation at the transported state.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CollarValueUniqueness/StageSupport.lean",
+          "declaration": "norm_le_of_zero_of_value",
+          "line": 225,
+          "materialHypotheses": "A restored preglue with Lipschitz bounds on a sub-ball, a right inverse with its bound, a zero in its range with small values: the a priori bound.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/Polygon/Close/SliceValueClose.lean",
+          "declaration": "norm_le_of_zero_mem_range",
+          "line": 72,
+          "materialHypotheses": "A right inverse with its bound, a zero in its range, a value-form remainder bound and smallness.",
+          "role": "statement"
+        }
+      ]
+    },
+    "collar-coverage--trine-value-uniqueness": {
+      "nodeSha256": "1ea5ac5be7cb3264ff26e064ca1d59324f8de4d6ae8666cb9a7376ea3d0521f2",
+      "reviewBasis": [
+        "collarValueUniqueness"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/CollarValueUniqueness/Trine.lean",
+          "declaration": "exists_valueUniqueness",
+          "line": 181,
+          "materialHypotheses": "A coherent local-S correction family with positive rate and a member of the carrier; the state has the four clauses region, inverse range, zero, small values.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CollarValueUniqueness/Trine.lean",
+          "declaration": "exists_sliceValueUniqueness",
+          "line": 223,
+          "materialHypotheses": "The same with the two-phase slice in place of the inverse range.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CollarValueUniqueness/Trine.lean",
+          "declaration": "exists_valueUniqueness_of_height",
+          "line": 198,
+          "materialHypotheses": "The height Hamiltonian and round-ends clauses of the datum in place of the positive rate.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CollarValueUniqueness/Trine.lean",
+          "declaration": "exists_valueUniqueness_uniform",
+          "line": 263,
+          "materialHypotheses": "A finite carrier and a positive rate: one tolerance, one neck.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CollarValueUniqueness/Trine.lean",
+          "declaration": "exists_valueUniqueness_uniform_of_originalLocalPacket",
+          "line": 348,
+          "materialHypotheses": "The original local packet and a coherent family of its datum. No other hypothesis.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CollarValueUniqueness/Trine.lean",
+          "declaration": "exists_stripCover_uniqueness_of_originalLocalPacket",
+          "line": 456,
+          "materialHypotheses": "The original local packet: for total families agreeing past the neck with the retained objects, the uniqueness hypothesis of the coverage reduction.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CollarValueUniqueness/TrineSupport.lean",
+          "declaration": "fibreLipschitz_packet",
+          "line": 149,
+          "materialHypotheses": "An inverse family, a nonnegative weight and a packet at a neck: the fibre Lipschitz bounds with the retained constant.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/Polygon/Close/SliceValueClose.lean",
+          "declaration": "norm_le_of_zero_mem_range",
+          "line": 72,
+          "materialHypotheses": "A right inverse with its bound, a zero in its range, a value-form remainder bound and smallness.",
+          "role": "statement"
+        }
+      ]
+    },
+    "collar-coverage--native-strip-convergence": {
+      "nodeSha256": "0fad5d65fab27000bf02db30c6c6bfe81a224fadedfe5933fbd241d8da20fb51",
+      "reviewBasis": [
+        "collarValueUniqueness"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean",
+          "declaration": "StripBrokenConverges",
+          "line": 57,
+          "materialHypotheses": "Definition (the form of the conclusion): centres and shifts tending to infinity, uniform convergence of the two translates on compact subsets of the closed strip, convergence of the energies.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/Gluing/M1Reduction.lean",
+          "declaration": "gluingAtFace_of_stripGluing",
+          "line": 112,
+          "materialHypotheses": "The published unary reduction: this reading is its hypothesis hdictRead (in moduli form).",
+          "role": "statement"
+        }
+      ]
+    },
+    "collar-coverage--stage-slice-closeness": {
+      "nodeSha256": "16a43bf6fcd124bbbceeeda0db53dcfc6900506d99db90180a5ad83e30d7368a",
+      "reviewBasis": [
+        "collarValueUniqueness"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean",
+          "declaration": "SliceCloseness",
+          "line": 75,
+          "materialHypotheses": "Definition (the form of the statement): for every broken-convergent sequence, tolerance and neck bound, eventually a larger neck, a translation and a state in the tube region and in the slice with small continuous values that solves the section and reproduces the strip.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/Gluing/SliceCoverage.lean",
+          "declaration": "stripCover_of_sliceCloseness",
+          "line": 139,
+          "materialHypotheses": "The consumer: from the slice inclusion, the uniqueness of small-valued sliced zeros and this closeness, every broken-convergent sequence is eventually a translate of a glued strip.",
+          "role": "statement"
+        }
+      ]
+    },
+    "collar-coverage--trine-slice-closeness": {
+      "nodeSha256": "1c015af5dd5f069c3ebd958b2db3aa46f405ab262097a50ba3a78a686c8bcd99",
+      "reviewBasis": [
+        "collarValueUniqueness"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean",
+          "declaration": "SliceCloseness",
+          "line": 75,
+          "materialHypotheses": "Definition (the form of the statement): for every broken-convergent sequence, tolerance and neck bound, eventually a larger neck, a translation and a state in the tube region and in the slice with small continuous values that solves the section and reproduces the strip.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/Gluing/SliceCoverage.lean",
+          "declaration": "stripCover_of_sliceCloseness",
+          "line": 139,
+          "materialHypotheses": "The consumer: from the slice inclusion, the uniqueness of small-valued sliced zeros and this closeness, every broken-convergent sequence is eventually a translate of a glued strip.",
+          "role": "statement"
+        }
+      ]
     }
   },
-  "activeEdgeCount": 1429,
-  "activeNodeCount": 611,
+  "activeEdgeCount": 1448,
+  "activeNodeCount": 616,
   "addedActions": [
     "capped-weights--continuation-broken-class",
     "capped-weights--proper-stage-body",
@@ -20591,7 +20786,12 @@
     "mixed-regularity--base-native-quotient-coverage",
     "uniform-right-inverse--disc-nodal-inverse",
     "uniform-right-inverse--base-disc-nodal-inverse",
-    "uniform-right-inverse--trine-disc-nodal-inverse"
+    "uniform-right-inverse--trine-disc-nodal-inverse",
+    "collar-coverage--stage-value-uniqueness",
+    "collar-coverage--trine-value-uniqueness",
+    "collar-coverage--native-strip-convergence",
+    "collar-coverage--stage-slice-closeness",
+    "collar-coverage--trine-slice-closeness"
   ],
   "admissibleContinuationData": {
     "date": "2026-12-05",
@@ -51246,7 +51446,22 @@
     "JainFirst/Unconditional/DiscRightInverse/TrineNodal.lean": "e2e1c26b5351690189a8d20c1a4a05b78d0e96cf2eb1357e922a3462232da81c",
     "JainFirst/Unconditional/DiscRightInverse/TrineStrip.lean": "3c06fb892f2d826822b67e4fba78f8929d4132dc89310ff70d4b3ca4d0afa4e3",
     "JainFirst/Unconditional/DiscRightInverse/TrineDisc.lean": "f737f461a750781fe9418b4a24097cd895d915b0c38a99e8bfec092c58b0162d",
-    "JainFirst/Unconditional/DiscRightInverse/EndpointChart.lean": "389b4f84f58e7ba8fbda2c374fdb5dad789f077e46d45143be0df5ae8aa222e8"
+    "JainFirst/Unconditional/DiscRightInverse/EndpointChart.lean": "389b4f84f58e7ba8fbda2c374fdb5dad789f077e46d45143be0df5ae8aa222e8",
+    "JainFirst/Unconditional/CollarValueUniqueness/Stage.lean": "a5e669cb2f569029b22216eb1f7391e7cf6623d6c8fd5ff06238940d2907c113",
+    "JainFirst/Unconditional/CollarValueUniqueness/StageSupport.lean": "11495ecce65d8f20fb8960b8a907b24b6ee18edd3f2eb0283cbc51b11cd11c37",
+    "JainFirst/Unconditional/CollarValueUniqueness/StageAudit.lean": "4653260ec884fa56db57cbacf462ffe7f2a211f813f058f089332ec32d7f2f6c",
+    "JainFirst/Unconditional/CollarValueUniqueness/Consumer.lean": "aa63f85897e14c8e370a5d3c9890fb9076e994d113b9a860bf7db16e5a6d63bc",
+    "JainFirst/Unconditional/CollarValueUniqueness/ConsumerAudit.lean": "50b5193a4034806f649e3e44b5aaa654b8dbf393ff7999648bdf374bb1c9c8f0",
+    "JainFirst/Unconditional/Polygon/Close/SliceValueClose.lean": "95d16a2120fb93e93ec103e9d81cf4adedf070d326854155cabde17235dcc893",
+    "JainFirst/Unconditional/Gluing/SliceCoverage.lean": "597b6bd505801b09c3f7c950e7dc71c66a8eeb9bc19b2f2a87d7ecd569f807ec",
+    "JainFirst/Unconditional/CollarValueUniqueness/Trine.lean": "895a1735da3ef7268d525b68cf7f026edc47e7ecac24a6564e1b0ecc08655db6",
+    "JainFirst/Unconditional/CollarValueUniqueness/TrineSupport.lean": "6150077714e1b32052fc765d07468aafa9b8d272ed54b47c2317da6f8c8abd48",
+    "JainFirst/Unconditional/CollarValueUniqueness/TrineAudit.lean": "bdda523d6a8f77df4cd47551a025cf50fbfbf8005856774fe8f5a3e1c028926b",
+    "JainFirst/Pairwise/TrineHeightGluingNonlinearNewton.lean": "e5eeb9000a2b5f82aa1588bb1b5cff40b826c945076b499fd19d7705cfdda0c6",
+    "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean": "162258584832ae0855ea43be7edf0a7c86d4561e50db00889efe5e4ebabfc55a",
+    "JainFirst/Unconditional/Gluing/M1Reduction.lean": "0788cf1fc3f3a062ab3dc976a9c67f4cd584323778bf0f337b6f2ddd04c58dbb",
+    "JainFirst/NativeInterface/V2/UnaryStripRealizationGeometry.lean": "e9f0d045cf92dd36030ffe3558115410ee1a735410446b68ba682d6c0a074818",
+    "JainFirst/Native/StripAnalysis/CoordinateJetControl.lean": "89b2cc93ecfa2f730161636a2aa8d3ac61bddc69c92143d3b228679f5a283885"
   },
   "stageCoherentCorrections": {
     "date": "2026-12-06",
@@ -51463,8 +51678,8 @@
     "previousRecords": "atomic/history/stationary-index-zero-before.json"
   },
   "statusCounts": {
-    "proved": 550,
-    "open": 60,
+    "proved": 552,
+    "open": 63,
     "conditional": 1
   },
   "trineCoherentCorrections": {
@@ -51574,5 +51789,31 @@
     "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the twelve new modules; the audit modules AuditPart2.lean and AuditCoherence.lean enforce the three standard axioms for all 218 public declarations of the ten other modules (213 + 5); the referee's own check (24 enforced axiom guards and an exhaustive scan of all 460 constants of the nine first modules, definitional pins of the operators, charts and branes, flat restatements, the interface examples for the published splice theorem) compiled on the same machine on the same day. The 52 prerequisite modules published without a local artifact (the trine and torus endpoint modules and their dependencies) were built locally with the same strict builder before the lane's modules.",
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/disc-nodal-inverse-base-trine-before.json"
+  },
+  "collarValueUniqueness": {
+    "date": "2026-12-07",
+    "request": "Owner, 7 Dec 2026: \"Formalize some action (to formalized state) (checking of course that we formalize what is needed for the full formalization of the proof), update blueprint, commit and push.\" and, after the fourth action of the day, \"Yes, next one\".",
+    "actions": [
+      "collar-coverage"
+    ],
+    "addedActions": [
+      "collar-coverage--stage-value-uniqueness",
+      "collar-coverage--trine-value-uniqueness",
+      "collar-coverage--native-strip-convergence",
+      "collar-coverage--stage-slice-closeness",
+      "collar-coverage--trine-slice-closeness"
+    ],
+    "retiredActions": [],
+    "change": "New actions collar-coverage--stage-value-uniqueness and collar-coverage--trine-value-uniqueness (both Formalized): past a later neck, a zero of the original restored / offset equation in the tube region and in the two-phase slice of the retained coherent correction family whose continuous values are below one tolerance is the family's own correction. The obligations that collar-coverage still has are recorded as three new Open actions, collar-coverage--native-strip-convergence, collar-coverage--stage-slice-closeness and collar-coverage--trine-slice-closeness. All five are inputs of collar-coverage, which stays Open with its title and statement unchanged, five arrows added and one sentence appended to its evidence.",
+    "arrowsAdded": 19,
+    "statusCountsBefore": {
+      "proved": 550,
+      "open": 60,
+      "conditional": 1
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/collarvalue/referee/REPORT.md, tracked copy blueprint/evidence/collar-value-uniqueness-referee.md; check receipt 2026-12-07T17:38:38+0100, exit 0, source sha256 03b122d1a067fb821128780a64dd45f22de19b102521a4c8c414eae72fb4316e): recording both new actions as Formalized is justified, the local-S one once the sentence on the rate is corrected (M1); no blocking finding; leaving collar-coverage Open is the honest record, with its remaining obligations as separate Open inputs (M2). Both are applied. After the report the referee's non-vacuity and total-family theorems were ported into the tracked modules Consumer.lean and ConsumerAudit.lean, which the referee did not review. Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the eight new modules; the audit modules enforce the three standard axioms for every public declaration (26 guards and an exhaustive inventory in StageAudit.lean, 43 in TrineAudit.lean, 34 public declarations and 9 generated auxiliaries, 20 in ConsumerAudit.lean); the referee's own check (explicit restatements, definitional pins of the equations, inverses and value readers, non-vacuity at the families' own corrections, both families fed to the published coverage reduction, axiom guards of the 21 closing theorems and an exhaustive scan of the four first modules) compiled on the same machine on the same day.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/collar-value-uniqueness-before.json"
   }
 }
