@@ -4,6 +4,7 @@ public import JainFirst.Pairwise.NativeSelectedStageLowDimConservationNoBubble
 public import JainFirst.Pairwise.NativeSelectedStageProfileNonempty
 public import JainFirst.Floer.NativeStripC0SmoothStageProfiles
 public import JainFirst.Floer.BrokenStrips
+import all JainFirst.StripCompactnessRescaling
 
 /-!
 # Breaking on the retained ordinary-stage profiles
@@ -157,7 +158,17 @@ theorem exists_retainedProfileBreaking
     · intro i
       change TendstoLocallyUniformlyOn
           (fun n (z : ℝ × ℝ) ↦ stripMap (u (σ n)).map (z.1 + c i n, z.2))
-          (stripMap (v i).map) atTop Floer.closedStrip ∧ _
+          (stripMap (v i).map) atTop Floer.closedStrip ∧
+        ∀ x (K : Set (ℝ × ℝ)), IsCompact K →
+          K ⊆ Floer.closedStrip ∩ (stripMap (v i).map) ⁻¹'
+            (extChartAt (sphereProductModel (Dart E)) x).source → ∀ k,
+          TendstoUniformlyOn
+            (fun n ↦ iteratedFDerivWithin ℝ k
+              (fun z : ℝ × ℝ ↦ extChartAt (sphereProductModel (Dart E)) x
+                (stripMap (u (σ n)).map (z.1 + c i n, z.2))) Floer.closedStrip)
+            (iteratedFDerivWithin ℝ k
+              (extChartAt (sphereProductModel (Dart E)) x ∘ stripMap (v i).map)
+              Floer.closedStrip) atTop K
       simp only [hMap]
       constructor
       · have hC : TendstoLocallyUniformlyOn
@@ -176,7 +187,12 @@ theorem exists_retainedProfileBreaking
             (stripMap (p i).strip.map) atTop Floer.closedStrip := by
           simpa only [Strip.complexMap, Function.comp_def, a,
             ContinuousLinearEquiv.apply_symm_apply] using hReal
-        simpa only [Strip.longitudinalShift_map, stripMap_compactStripShift] using hPhysical
+        have hShiftMap (n : ℕ) :
+            stripMap ((u (σ n)).longitudinalShift (c i n)).map =
+              (fun z : ℝ × ℝ ↦ stripMap (u (σ n)).map (z.1 + c i n, z.2)) := by
+          funext z
+          simp only [Strip.longitudinalShift_map, stripMap_compactStripShift]
+        simpa only [hShiftMap] using hPhysical
       · simpa only [Function.comp_def] using
           nativeStageSelectedProfile_smooth_convergence G φ (p i) (hZ i)
     · change Tendsto (fun n ↦ (u (σ n)).energy) atTop (𝓝 (∑ i, (v i).energy))
