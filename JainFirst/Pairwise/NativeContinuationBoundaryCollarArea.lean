@@ -111,7 +111,7 @@ theorem fullAreaDensity_eq_planar (ω : SmoothTwoForm I N)
     rw [mfderiv_prodMk (hp.prodMk hq) hr, mfderiv_prodMk hp hq,
       mfderiv_eq_fderiv]
     rfl
-  obtain ⟨hq0, hr0⟩ := collar_compact_derivative_zero σ₀ σ₁ clock boundary z
+  obtain ⟨hq0, hr0⟩ := collar_compact_derivative_zero (I := I) σ₀ σ₁ clock boundary z
   have heq : (fun w ↦ Complex.equivRealProdCLM (p w)) =
       PlanarGraphContinuation.collar σ₀ σ₁ clock
         (fun s ↦ (boundary s).1.1.re) := by
