@@ -269,8 +269,9 @@ theorem eventually_regionalCoefficients (hδ : 0 ≤ δ) :
       rw [nativeRegionalClass_eq_map, hClass Z x hx]
     _ = nativeStripWeight lambda (nativeLabelStrip L.representative) *
         nativeStripWeight lambda (nativeLabelStrip R.representative) := by
-      simp only [map_add, nativePolygonWeight_add, trineGluingNativeClassMap_polygonClass,
-        nativeStripWeight]
+      rw [map_add, nativePolygonWeight_add,
+        trineGluingNativeClassMap_polygonClass, trineGluingNativeClassMap_polygonClass]
+      rfl
     _ = trineModuliWeight lambda q₀.val * trineModuliWeight lambda q₁.val := by
       rw [L.trineModuliWeight_eq_representative lambda,
         R.trineModuliWeight_eq_representative lambda]
@@ -278,7 +279,7 @@ theorem eventually_regionalCoefficients (hδ : 0 ≤ δ) :
 /-- Every exact recovery of a supplied regional map has the original
 class sum and coefficient product. No recovery or coherent family is chosen. -/
 theorem eventually_recoveryCoefficients (hδ : 0 ≤ δ) :
-    ∀ᶠ ℓ : ℝ in atTop, ∀ (Z : TubeData I ℓ) (x : State I ℓ) (hx : x ∈ Z.tube.region)
+    ∀ᶠ ℓ : ℝ in atTop, ∀ (Z : TubeData I ℓ) (x : State I ℓ) (_hx : x ∈ Z.tube.region)
       (g : Strip D input output), g.map = regionalMap I Z x →
       g.polygonClass = L.representative.polygonClass + R.representative.polygonClass ∧
       ∀ (K : Type) [Field K] (lambda : Fin 3 → Kˣ),
@@ -326,7 +327,7 @@ theorem exists_commonNeck_recoveryCoefficients [Finite (TrineHeightBrokenConfigu
     (hδ : 0 ≤ δ) (start : ℝ) :
     ∃ N : ℝ, start ≤ N ∧
       ∀ (b : TrineHeightBrokenConfigurations D) (ℓ : ℝ), N ≤ ℓ →
-        ∀ (Z : TubeData (I b) ℓ) (x : State (I b) ℓ) (hx : x ∈ Z.tube.region)
+        ∀ (Z : TubeData (I b) ℓ) (x : State (I b) ℓ) (_hx : x ∈ Z.tube.region)
           (g : Strip D b.1 b.2.1), g.map = regionalMap (I b) Z x →
           g.polygonClass = (L b).representative.polygonClass + (R b).representative.polygonClass ∧
           ∀ (K : Type) [Field K] (lambda : Fin 3 → Kˣ),
@@ -374,11 +375,12 @@ variable
   (S : ∀ b, TrineHeightIsolatedPairSplice (L b) (R b))
   (I : ∀ b, TrineHeightGluingInverseFamily (L b) (R b) (S b).chart (S b).planes)
 
+include hPacket in
 /-- Same-packet common-neck readout for every regional state. The weight's
 positivity is read from this packet. All branch geometry and the requested
 start are supplied before the later neck. -/
 theorem originalPacket_exists_commonNeck_regionalCoefficients (start : ℝ) :
-    let hδ : 0 ≤ δ := (originalPacket_weight_pos F a hPacket).le
+    let hδ : 0 ≤ δ := ((Classical.choose_spec hPacket).1.2.1 : 0 < δ).le
     ∃ N : ℝ, start ≤ N ∧
       ∀ (b : TrineHeightBrokenConfigurations (F.data a)) (ℓ : ℝ), N ≤ ℓ →
         ∀ (Z : TubeData (I b) ℓ) (x : State (I b) ℓ) (hx : x ∈ Z.tube.region),
@@ -400,7 +402,7 @@ corrections, inverse bound, cap, or coefficient choice is selected. -/
 theorem originalPacket_exists_commonNeck_recoveryCoefficients (start : ℝ) :
     ∃ N : ℝ, start ≤ N ∧
       ∀ (b : TrineHeightBrokenConfigurations (F.data a)) (ℓ : ℝ), N ≤ ℓ →
-        ∀ (Z : TubeData (I b) ℓ) (x : State (I b) ℓ) (hx : x ∈ Z.tube.region)
+        ∀ (Z : TubeData (I b) ℓ) (x : State (I b) ℓ) (_hx : x ∈ Z.tube.region)
           (g : Strip (F.data a) b.1 b.2.1), g.map = regionalMap (I b) Z x →
           g.polygonClass = (L b).representative.polygonClass + (R b).representative.polygonClass ∧
           ∀ (K : Type) [Field K] (lambda : Fin 3 → Kˣ),
