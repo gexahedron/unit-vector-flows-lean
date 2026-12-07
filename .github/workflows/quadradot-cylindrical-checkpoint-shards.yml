@@ -1,0 +1,70 @@
+name: Repackage the verified cylindrical checkpoint
+
+on:
+  push:
+    branches:
+      - quadradot/cylindrical-checkpoint-shards-20261207
+    paths:
+      - .github/workflows/quadradot-cylindrical-checkpoint-shards.yml
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: quadradot-cylindrical-checkpoint-shards
+  cancel-in-progress: true
+
+jobs:
+  checkpoint-shards:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - name: Fetch and authenticate the exact successful predecessor archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/checkpoint"
+          cd "${RUNNER_TEMP}/checkpoint"
+          gh api --method GET repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16051018123/zip > upstream.zip
+          test "$(stat -c '%s' upstream.zip)" = 1080732064
+          printf '%s  %s\n' 2cc40a0bb7f1dc2a12eb8b1ed746bf70655e48a0979a219cd78a324cbdcc4510 upstream.zip | sha256sum --check
+          split --bytes=300M --numeric-suffixes=0 --suffix-length=2 upstream.zip artifact.part-
+          test "$(find . -maxdepth 1 -name 'artifact.part-*' | wc -l)" = 4
+          sha256sum artifact.part-* > SHA256SUMS
+      - name: Upload compatible archive part 00
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: selected-weight-checkpoint-16051018123-part-00
+          path: ${{ runner.temp }}/checkpoint/artifact.part-00
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload compatible archive part 01
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: selected-weight-checkpoint-16051018123-part-01
+          path: ${{ runner.temp }}/checkpoint/artifact.part-01
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload compatible archive part 02
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: selected-weight-checkpoint-16051018123-part-02
+          path: ${{ runner.temp }}/checkpoint/artifact.part-02
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload compatible archive part 03 and checksum list
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: selected-weight-checkpoint-16051018123-part-03
+          path: |
+            ${{ runner.temp }}/checkpoint/artifact.part-03
+            ${{ runner.temp }}/checkpoint/SHA256SUMS
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
