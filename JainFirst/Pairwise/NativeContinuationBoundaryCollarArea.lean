@@ -1,9 +1,11 @@
 module
 
-public import JainFirst.Pairwise.NativeContinuationBoundaryCollarCore
+public import JainFirst.Pairwise.NativeContinuationBoundaryCollar
 public import TauCeti.Geometry.Manifold.MFDeriv.Prod
 public import JainFirst.Floer.ContinuationPlanarCollar
 import all JainFirst.Pairwise.NativeContinuationBoundaryCollarCore
+import all JainFirst.Floer.ContinuationCore
+import all JainFirst.Floer.StripDomain
 
 /-!
 # The area of the same full-product continuation collar
@@ -147,6 +149,43 @@ theorem fullArea_eq_planar (ω : SmoothTwoForm I N)
         (fun s ↦ (boundary s).1.1.re) a b := by
   simp only [fullArea, fullAreaDensity_eq_planar ω h₀ h₁ hc hb,
     PlanarGraphContinuation.collarArea]
+
+/-- The complete native collar has the literal endpoint term minus the
+cutoff correction from the manuscript. -/
+theorem fullArea_eq_endpoint_correction (ω : SmoothTwoForm I N)
+    {σ₀ σ₁ clock : ℝ → ℝ}
+    (h₀ : ContDiff ℝ ∞ σ₀) (h₁ : ContDiff ℝ ∞ σ₁)
+    (hc : ContDiff ℝ ∞ clock)
+    {boundary : ℝ → CobordismFixedBoundaryAmbient N}
+    (hb : ContMDiff 𝓘(ℝ) IA ∞ boundary) (a b : ℝ) :
+    fullArea ω σ₀ σ₁ clock boundary a b =
+      clock b * PlanarGraphContinuation.primitive σ₀ σ₁ (boundary b).1.1.re -
+        clock a * PlanarGraphContinuation.primitive σ₀ σ₁ (boundary a).1.1.re -
+        PlanarGraphContinuation.correction σ₀ σ₁ clock
+          (fun s ↦ (boundary s).1.1.re) a b := by
+  have hx : ContDiff ℝ 1 (fun s ↦ (boundary s).1.1.re) :=
+    (Complex.reCLM.contDiff.comp
+      (contMDiff_iff_contDiff.mp (contMDiff_fst.comp (contMDiff_fst.comp hb)))).of_le
+        (by simp)
+  rw [fullArea_eq_planar ω h₀ h₁ hc hb]
+  exact PlanarGraphContinuation.collarArea_eq
+    (h₀.of_le (by simp)) (h₁.of_le (by simp)) (hc.of_le (by simp)) hx a b
+
+/-- The equality applies directly to the constructed band of the original
+native continuation solution and its original physical lower boundary. -/
+theorem physicalCollar_areaDensity (ω : SmoothTwoForm I N)
+    {D : ContinuationData (nativeLiftedCollarForm.prod ω)}
+    {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient N)}
+    {input output : C(ChordInterval, CobordismFixedBoundaryAmbient N)}
+    (u : ContinuationStrip D lower upper input output)
+    {σ₀ σ₁ : ℝ → ℝ} (h₀ : ContDiff ℝ ∞ σ₀) (h₁ : ContDiff ℝ ∞ σ₁)
+    {clock : ChordInterval → ℝ}
+    (hc : ContDiff ℝ ∞ (fun s ↦ clock (stripParameter s))) (z : ℝ × ℝ) :
+    fullAreaDensity ω (physicalCollar σ₀ σ₁ clock u) z =
+      PlanarGraphContinuation.areaDensity
+        (PlanarGraphContinuation.collar σ₀ σ₁ (fun s ↦ clock (stripParameter s))
+          (fun s ↦ (stripMap u.map (s, 0)).1.1.re)) z :=
+  fullAreaDensity_eq_planar ω h₀ h₁ hc (contMDiff_nativeLowerBoundary u) z
 
 /-- One allowance works on every finite cut and every neck length for the
 same full-product collar, with the original compact boundary unrestricted. -/
