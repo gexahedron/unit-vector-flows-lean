@@ -6,7 +6,21 @@ Each active node states one self-contained mathematical action, with its own sta
 
 Formalized means the full stated theorem has its recorded proof evidence, including any explicitly stated generic hypotheses. Open means the construction or selected-data application has not been established. Conditional means a checked deduction still needs the geometric inputs linked by its `conditionalOn` arrows. Those inputs and their statuses appear in the node details; a conditional action cannot have no inputs or only formalized premise inputs.
 
-The [complete source audit](evidence/complete-source-audit.md) reviewed all 536 previously active actions and their inputs and consumers after pulling main through `65f9f04`. The current graph contains 611 actions and 1429 arrows: 550 Formalized, 60 Open and 1 Conditional. Exact hypotheses, source declarations, selected witnesses and final dispositions are recorded for every action. Thirteen unnecessary or superseded records remain preserved outside the active proof. This was a source/dependency audit, not a fresh whole-project Lean replay. Earlier contribution paragraphs retain their original checkpoint counts and scopes.
+The [complete source audit](evidence/complete-source-audit.md) reviewed all 536 previously active actions and their inputs and consumers after pulling main through `65f9f04`. The current graph contains 616 actions and 1448 arrows: 552 Formalized, 61 Open and 3 Conditional. Exact hypotheses, source declarations, selected witnesses and final dispositions are recorded for every action. Thirteen unnecessary or superseded records remain preserved outside the active proof. This was a source/dependency audit, not a fresh whole-project Lean replay. Earlier contribution paragraphs retain their original checkpoint counts and scopes.
+
+<!-- BEGIN actual-continuation-endpoint-attachments-19401 -->
+## Actual continuation caps and endpoint area corrections
+
+The actual continuation endpoint contribution constructs the full-product caps for the same one-way strips and the literal relative family at every nonnegative neck and both independent parameters. It retains the original datum, packet weight, selected families and base parameters, complete chord paths, charts and cuts. A common transverse reparametrization attaches those caps to a globally smooth finite window of the actual collared strip. The signed smooth ambient chain has exactly those three physical pieces, labelled sides and complete seam cancellation.
+
+For that identical chain, evaluation of the integration cochain on it, minus the original finite strip area and actual lower-collar area, equals negative-cap area minus positive-cap area. This correction tends to zero; any positive allowance is fixed before the neck, both relative parameters and solution, while the later cut index may depend on the solution. The proof derives the finite-window change-of-variables identity and compact-rectangle integrability.
+
+The two original actions become **Conditional**: endpoint-caps on its existing fixed-boundary-collar selected-data application, and endpoint-area-bound on endpoint-caps. Their statements and all original arrows are unchanged. The constructions themselves require no supplied cap, seam, chain or area conclusion. The upstream selected-family application, whole-strip/cut-invariant class, invariant area evaluation, Maslov/index comparison and final continuation energy remain separate. No manuscript amendment is required.
+
+All thirteen owned roots (eleven implementations and two audits) pass fresh exact-source warning-as-error checks. The exhaustive actual-origin audits require 78 public heads (56 theorems, 20 definitions and two structures), include private/generated declarations and permit only `propext`, `Classical.choice` and `Quot.sound` recursively. Independent original-contract and executable/artifact reviews pass. The evidence distinguishes the fresh owned checks from the verified inherited dependency basis; this is a scoped acceptance.
+
+[Mathematical report](evidence/actual-continuation-endpoint-caps-19401.md) · [Exact acceptance](evidence/actual-continuation-endpoint-caps-19401/verification.json) · [Accepted proof source `ef9e339665de`](https://github.com/gexahedron/unit-vector-flows-lean/commit/ef9e339665dee67d3ce70daf437f0691c383873d).
+<!-- END actual-continuation-endpoint-attachments-19401 -->
 
 <!-- BEGIN db7a-selected-broken-weights -->
 ## Original cross-block broken weights and minimal-disc scale support
