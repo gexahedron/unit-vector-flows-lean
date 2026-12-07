@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Unconditional.DiscNonlinear.Scale
 public import JainFirst.Unconditional.DiscResidual.Pointwise
+import all JainFirst.Floer.V4.Cards.GeneratorsFlow
 
 /-!
 # Uniform rescaled first jets of the actual physical marked-disc preglue
@@ -63,12 +64,7 @@ theorem physicalHorizontalDerivative_eq_flowTransport (hω : form.IsNondegenerat
             (insertionDeriv d node ε z h)⟩ := by
   unfold physicalHorizontalDerivative
   rw [mfderiv_physicalMap hω d node hε hz h, mfderiv_markedDiscMap d node hε hz h]
-  change h.2 • chordVectorField A z.2 (physicalMap d node ε z) +
-      flowTransport A (sideTime upper) z.2
-        ⟨d.disc (insertionPoint d node ε z),
-          mfderivWithin 𝓘(ℝ, ℂ) I d.disc closedDisc (insertionPoint d node ε z)
-            (insertionDeriv d node ε z h)⟩ -
-      h.2 • chordVectorField A z.2 (physicalMap d node ε z) = _
+  dsimp only [physicalMap, markedDiscMap, insertionPoint, flowTransport]
   abel
 
 /-- One constant before the node and gluing scale controls the entire
@@ -160,8 +156,14 @@ theorem exists_scaled_compactified_firstJet_bound (hω : form.IsNondegenerate)
     Filter.mem_of_superset (closedStrip_mem_nhds hz)
       (fun p hp ↦ compactifiedMap_stripMap hω d node hε hp)
   have hMap := hEq.eq_of_nhds
-  have hDer := hEq.mfderiv_eq (I := 𝓘(ℝ, ℝ × ℝ)) (I' := I)
-  simpa only [stripTimeDerivative, hMap, hDer] using hBound node ε hε hε1 z hz
+  have hDer : ∀ v : ℝ × ℝ,
+      mfderiv 𝓘(ℝ, ℝ × ℝ) I (stripMap (compactifiedMap hω d node hε)) z v =
+        mfderiv 𝓘(ℝ, ℝ × ℝ) I (physicalMap d node ε) z v := fun v ↦ by
+    rw [hEq.mfderiv_eq (I := 𝓘(ℝ, ℝ × ℝ)) (I' := I)]
+    rfl
+  unfold stripTimeDerivative
+  rw [hDer, hDer, hMap]
+  exact hBound node ε hε hε1 z hz
 
 /-- A finite family of actual attached discs has one common physical bound.
 The original datum, full chord, side and disc of each member remain fixed;
@@ -177,7 +179,7 @@ theorem exists_common_scaled_physicalHorizontalDerivative_bound
           tameNorm (data i) z.2 (physicalMap (disc i) node ε z)
             (physicalHorizontalDerivative (disc i) node ε z h) ≤ C * ‖h‖ := by
   classical
-  letI : Fintype ι := Fintype.ofFinite ι
+  let : Fintype ι := Fintype.ofFinite ι
   choose C hC hBound using fun i ↦ exists_scaled_physicalHorizontalDerivative_bound hω (disc i)
   refine ⟨∑ i, C i, Finset.sum_nonneg (fun i _ ↦ hC i), ?_⟩
   intro i node ε hε hε1 z hz h
