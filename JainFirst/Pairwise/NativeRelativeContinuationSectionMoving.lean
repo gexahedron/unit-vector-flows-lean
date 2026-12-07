@@ -4,6 +4,8 @@ public import JainFirst.Pairwise.NativeRelativeContinuationSectionFamily
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingFreeze
 import all Mathlib.Basic.Real.Basic
 import all Mathlib.Basic.Complex.Basic
+import all TauCeti.MeasureTheory.Function.Lp.Operator.LpMultiplication
+import all JainFirst.Native.SpatialRelativeSection
 public import JainFirst.Pairwise.NativeRelativeContinuationParameterFredholm
 
 /-!
@@ -54,6 +56,36 @@ theorem movingNeckNeighborhood_mem_nhds (p₀ : Parameter) :
   change p₀.1 ∈ Ioo (p₀.1 - 1) (p₀.1 + 1)
   constructor <;> linarith
 
+private theorem fixedPerturbation_hasFDerivAt
+    {E Y C : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup C] [NormedSpace ℝ C]
+    (Ψ : E × (ℝ × C) → Y) (L : E →L[ℝ] Y) (B : (ℝ × C) →L[ℝ] Y)
+    (T : ℝ) (c : C) (hΨ : HasFDerivAt Ψ (L.coprod B) ((0 : E), (T, c))) :
+    HasFDerivAt (fun q : E × ℝ ↦ Ψ (q.1, (q.2, c)))
+      (L.coprod (B.comp (ContinuousLinearMap.inl ℝ ℝ C))) ((0 : E), T) := by
+  let ι : E × ℝ →L[ℝ] E × (ℝ × C) :=
+    (ContinuousLinearMap.fst ℝ E ℝ).prod
+      ((ContinuousLinearMap.inl ℝ ℝ C).comp (ContinuousLinearMap.snd ℝ E ℝ))
+  have hι₀ : HasFDerivAt
+      (fun q : E × ℝ ↦ ι q + ((0 : E), ((0 : ℝ), c))) ι ((0 : E), T) :=
+    (hasFDerivAt_add_const_iff (𝕜 := ℝ) (f := fun q : E × ℝ ↦ ι q)
+      (f' := ι) (x := ((0 : E), T)) ((0 : E), ((0 : ℝ), c))).2
+      (ι.hasFDerivAt (x := ((0 : E), T)))
+  have hι : HasFDerivAt (fun q : E × ℝ ↦ (q.1, (q.2, c))) ι ((0 : E), T) := by
+    simpa [ι] using hι₀
+  have he : (L.coprod B).comp ι =
+      L.coprod (B.comp (ContinuousLinearMap.inl ℝ ℝ C)) := by
+    apply ContinuousLinearMap.ext
+    intro q
+    simp [ι]
+  have h : HasFDerivAt (fun q : E × ℝ ↦ Ψ (q.1, (q.2, c)))
+      ((L.coprod B).comp ι) ((0 : E), T) :=
+    HasFDerivAt.comp (x := ((0 : E), T))
+      (f := fun q : E × ℝ ↦ (q.1, (q.2, c))) (f' := ι)
+      (g := Ψ) (g' := L.coprod B) hΨ hι
+  exact he ▸ h
+
 variable {Index : Type} [Fintype Index]
 local notation "R²" => EuclideanSpace ℝ (Fin 2)
 local notation "TargetOf(" e ")" => CobordismFixedBoundaryAmbient (e → UnitSphere)
@@ -62,6 +94,18 @@ local notation "ModelOf(" e ")" => (ModelWithCorners.prod
     (sphereProductModel e))
 local notation "FibreOf(" e ")" => ((ℂ × (R² × R²)) × (e → R²))
 local notation "TargetLpOf(" e ")" => StripLp (E := FibreOf(e)) 4
+
+-- Bind the existing restricted norm and product norm before elaboration
+-- expands the concrete weighted-state subtype; no structure is replaced.
+private local instance movingStateNormedSpace (index : Type) [Fintype index]
+    (weight : ℝ) (boundaryPlanes : Bool → ℝ → Submodule ℝ FibreOf(index)) :
+    NormedSpace ℝ (StripW1p weight boundaryPlanes 4) :=
+  Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p weight boundaryPlanes 4)
+
+private local instance movingStateParameterNormedSpace (index : Type) [Fintype index]
+    (weight : ℝ) (boundaryPlanes : Bool → ℝ → Submodule ℝ FibreOf(index)) :
+    NormedSpace ℝ ((StripW1p weight boundaryPlanes 4) × Parameter) :=
+  Prod.normedSpace
 
 variable {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR) (forward : Bool)
   {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [ProperSpace Z]
@@ -238,23 +282,8 @@ theorem moving_geometric_hasFDerivAt :
     moving_section_jointAtCenter W forward Kplus Kminus bplus bminus S p₀ u hMap background U hU G F hG hF
       hBg hGnative hFnative
   have hB' : HasFDerivAt Ψ (L.coprod Bparam) ((0 : State), p₀) := hB
-  let ι : State × ℝ →L[ℝ] State × Parameter :=
-    (ContinuousLinearMap.fst ℝ State ℝ).prod
-      ((ContinuousLinearMap.inl ℝ ℝ Perturbation).comp (ContinuousLinearMap.snd ℝ State ℝ))
-  have hι : HasFDerivAt (fun q : State × ℝ ↦ (q.1, (q.2, p₀.2)))
-      ι ((0 : State), p₀.1) := by
-    simpa [ι] using ((ι.hasFDerivAt (x := ((0 : State), p₀.1))).add_const
-      ((0 : State), ((0 : ℝ), p₀.2)))
-  have he : (L.coprod Bparam).comp ι =
-      L.coprod (Bparam.comp (ContinuousLinearMap.inl ℝ ℝ Perturbation)) := by
-    apply ContinuousLinearMap.ext
-    intro q
-    simp [ι]
   refine ⟨Bparam, hB', ?_, fun r ↦ hBformula (r, (0 : Perturbation))⟩
-  have h : HasFDerivAt (fun q : State × ℝ ↦ Ψ (q.1, (q.2, p₀.2)))
-      ((L.coprod Bparam).comp ι) ((0 : State), p₀.1) :=
-    hB'.comp ((0 : State), p₀.1) hι
-  exact he ▸ h
+  exact fixedPerturbation_hasFDerivAt Ψ L Bparam p₀.1 p₀.2 hB'
 
 include u hMap hBg hGnative hFnative in
 /-- The original selected moving section, restricted only by holding its
