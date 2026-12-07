@@ -158,7 +158,8 @@ def quotientIndexTwoInterior
     NativeOrdinaryCurved.IndexTwoClassInterior G φ P hw b.1.property b.2.1 b.2.2.1
       (NativeOrdinaryCurved.boundaryClass G φ P b.boundaryFace) :=
   ⟨A.quotient b R hR, A.quotient_boundaryFace_class b R hR,
-    ⟨⟨A.nativeStrip b R hR, A.nonstationary b R hR⟩, rfl,
+    ⟨⟨A.nativeStrip b R hR, A.nonstationary b R hR⟩,
+      by simp only [quotient, NativeInterface.V2.stripPoint],
       A.nativeStrip_index_two hRegular b R hR⟩⟩
 
 /-- Passing to the class-labelled interior preserves the very same
