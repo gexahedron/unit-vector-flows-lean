@@ -1,4 +1,4 @@
-"""Identity boundary for this independently owned weighted-section verification job."""
+"""Identity boundary for this independently owned hosted verification job."""
 import hashlib, json, os, pathlib, subprocess
 SCRIPTS=pathlib.Path(__file__).resolve().parent
 SPEC=json.loads((SCRIPTS/'expected-sources.json').read_text())
@@ -17,8 +17,8 @@ BASELINE_DAG='e9ac5bb44689935cf4003877ed00ab420ff7f910f30d0d664395ba8b71161d9d'
 HEAD_BRANCH='codex/continuation-section-validation-20261207-4c17'
 BASE_BRANCH='main'
 # Exact fresh implementation/audit targets and the exhaustive public API are pinned.
-EXPECTED_TARGETS = ["JainFirst.Pairwise.NativeRelativeContinuationSectionGerm","JainFirst.Pairwise.NativeRelativeContinuationSectionCore","JainFirst.Pairwise.NativeRelativeContinuationSectionTails","JainFirst.Pairwise.NativeRelativeContinuationParameterFredholm","JainFirst.Pairwise.NativeRelativeContinuationSectionAudit"]
-EXPECTED_AUDIT_SHA256 = "c59ebd6e2b4dbe544ba29e6b6f18cb6df1cdd633ecf7251876b180780e90a03c"
+EXPECTED_TARGETS = ["JainFirst.Pairwise.NativeRelativeContinuationSectionGerm","JainFirst.Pairwise.NativeRelativeContinuationSectionCore","JainFirst.Pairwise.NativeRelativeContinuationSectionTails","JainFirst.Pairwise.NativeRelativeContinuationParameterFredholm","JainFirst.Pairwise.NativeRelativeContinuationSectionMovingClock","JainFirst.Pairwise.NativeRelativeContinuationSectionCompact","JainFirst.Pairwise.NativeRelativeContinuationSectionFamily","JainFirst.Pairwise.NativeRelativeContinuationSectionGaugeLocal","JainFirst.Pairwise.NativeRelativeContinuationSectionMovingTube","JainFirst.Pairwise.NativeRelativeContinuationSectionMovingFreeze","JainFirst.Pairwise.NativeRelativeContinuationSectionMoving","JainFirst.Pairwise.NativeRelativeContinuationSectionAudit"]
+EXPECTED_AUDIT_SHA256 = "68efd9793edbb9bcec6322bec3aa1042c883358a9e5a6a12e5896cf197b819be"
 
 def require(ok,msg):
     if not ok:raise RuntimeError(msg)
@@ -45,14 +45,14 @@ def guard(prepared=True):
             and hashlib.sha256(json.dumps(SPEC['audits'], sort_keys=True,
                 separators=(',', ':'), ensure_ascii=True).encode()).hexdigest() == EXPECTED_AUDIT_SHA256,
             'The exact exhaustive origin/public-kind/Std3 audit inventory changed')
-    require(SPEC['targets'] == EXPECTED_TARGETS and len(set(EXPECTED_TARGETS)) == 5
+    require(SPEC['targets'] == EXPECTED_TARGETS and len(set(EXPECTED_TARGETS)) == 12
             and set(SPEC['files']) == {m.replace('.', '/') + '.lean' for m in EXPECTED_TARGETS},
-            'The four weighted-section implementation roots plus their fresh audit changed')
+            'The eleven weighted-section implementation roots plus their fresh audit changed')
     require(len(SPEC['audits']) == 1
             and SPEC['audits'][0]['audit_module'] == EXPECTED_TARGETS[-1]
             and set(SPEC['audits'][0]['required_heads']) == set(EXPECTED_TARGETS[:-1])
-            and sum(len(v) for v in SPEC['audits'][0]['required_heads'].values()) == 19,
-            'The exact four origins and 19 required public heads are mandatory')
+            and sum(len(v) for v in SPEC['audits'][0]['required_heads'].values()) == 102,
+            'The exact eleven origins and 102 required public heads are mandatory')
     require(not (BUILD/'relative-homotopy-diagnostic-result.json').exists(),
             'A full-audit run must not inherit an earlier diagnostic result')
 
