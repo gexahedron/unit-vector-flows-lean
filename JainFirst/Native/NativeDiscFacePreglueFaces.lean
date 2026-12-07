@@ -97,14 +97,16 @@ theorem stationaryBubbleSide_lower (h : input = output)
     (a : MaslovTwoEvaluationFiber (J X) (μ X)
       ⟨output.val chordStart, output.property.1⟩) :
     stationaryBubbleSide (stationaryBubbleOfData h (Sum.inl a) :
-      StationaryBubbleAt D J μ X Y input output) = false := rfl
+      StationaryBubbleAt D J μ X Y input output) = false := by
+  simp only [stationaryBubbleSide, stationaryBubbleData_ofData]
 
 /-- The exact original upper constructor has upper boundary label. -/
 theorem stationaryBubbleSide_upper (h : input = output)
     (a : MaslovTwoEvaluationFiber (J Y) (μ Y)
       ⟨output.val chordFinish, output.property.2.1⟩) :
     stationaryBubbleSide (stationaryBubbleOfData h (Sum.inr a) :
-      StationaryBubbleAt D J μ X Y input output) = true := rfl
+      StationaryBubbleAt D J μ X Y input output) = true := by
+  simp only [stationaryBubbleSide, stationaryBubbleData_ofData]
 
 /-- The lower selector is the existing original lower-fibre disc, with its proven label. -/
 theorem stationaryBubbleDisc_lower (h : input = output)
@@ -114,7 +116,8 @@ theorem stationaryBubbleDisc_lower (h : input = output)
       (stationaryBubbleSide_lower (D := D) (J := J) (μ := μ) h a))
       (stationaryBubbleDisc (stationaryBubbleOfData h (Sum.inl a) :
         StationaryBubbleAt D J μ X Y input output)) =
-          fibreDisc (x := output) (upper := false) a := rfl
+          fibreDisc (x := output) (upper := false) a := by
+  rfl
 
 /-- The upper selector is the existing original upper-fibre disc, with its proven label. -/
 theorem stationaryBubbleDisc_upper (h : input = output)
@@ -124,7 +127,8 @@ theorem stationaryBubbleDisc_upper (h : input = output)
       (stationaryBubbleSide_upper (D := D) (J := J) (μ := μ) h a))
       (stationaryBubbleDisc (stationaryBubbleOfData h (Sum.inr a) :
         StationaryBubbleAt D J μ X Y input output)) =
-          fibreDisc (x := output) (upper := true) a := rfl
+          fibreDisc (x := output) (upper := true) a := by
+  rfl
 
 /-- The lower disc, mark and quotient belong to the same original full fibre. -/
 theorem stationaryBubbleDisc_lower_original (h : input = output)
@@ -178,7 +182,8 @@ theorem stationaryBubblePreglue_lower (hω : form.IsNondegenerate)
     (node : ℝ) {ε : ℝ} (hε : 0 < ε) :
     stationaryBubblePreglue hω (stationaryBubbleOfData h (Sum.inl a) :
       StationaryBubbleAt D J μ X Y input output) node hε =
-        fibrePreglue (x := output) (upper := false) hω a node hε := rfl
+        fibrePreglue (x := output) (upper := false) hω a node hε := by
+  rfl
 
 /-- On the upper summand this is the same preglue already fixed for that fibre. -/
 theorem stationaryBubblePreglue_upper (hω : form.IsNondegenerate)
@@ -188,7 +193,8 @@ theorem stationaryBubblePreglue_upper (hω : form.IsNondegenerate)
     (node : ℝ) {ε : ℝ} (hε : 0 < ε) :
     stationaryBubblePreglue hω (stationaryBubbleOfData h (Sum.inr a) :
       StationaryBubbleAt D J μ X Y input output) node hε =
-        fibrePreglue (x := output) (upper := true) hω a node hε := rfl
+        fibrePreglue (x := output) (upper := true) hω a node hε := by
+  rfl
 
 /-- Exact physical readback of that same selected original marked disc. -/
 theorem stationaryBubblePreglue_stripMap (hω : form.IsNondegenerate)
