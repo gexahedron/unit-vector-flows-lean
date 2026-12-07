@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeRelativeContinuationCompactSelected
 public import JainFirst.Pairwise.NativeRelativeContinuationWindows
+import Mathlib.Tactic.Linarith
 
 /-!
 # A relative admissible family at the same selected compact members
