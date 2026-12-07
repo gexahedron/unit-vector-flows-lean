@@ -147,7 +147,14 @@ theorem exists_polygonClass_eq_add_subsequence_of_stripBrokenConverges
     (w := w ∘ C.subsequence) (fun n ↦ hEnergy (C.subsequence n))
     (fun n ↦ hWindow (w (C.subsequence n))) chords rfl rfl levels center hOrder hBody hSmall'
   refine ⟨C.subsequence ∘ τ, C.strictMono.comp hτ, ?_⟩
-  simpa only [Fin.sum_univ_two, levels, Function.comp_apply] using hClass
+  have hSum : (∑ i : Fin 2, (levels i).polygonClass) =
+      u.polygonClass + v.polygonClass := by
+    calc
+      (∑ i : Fin 2, (levels i).polygonClass) =
+          (levels 0).polygonClass + (levels 1).polygonClass :=
+        Fin.sum_univ_two (fun i : Fin 2 ↦ (levels i).polygonClass)
+      _ = u.polygonClass + v.polygonClass := rfl
+  exact hClass.mono fun _ hn ↦ hn.trans hSum
 
 /-- Every original full-index-two strip sufficiently far along a prescribed
 geometric breaking has exactly the sum of those two original relative
