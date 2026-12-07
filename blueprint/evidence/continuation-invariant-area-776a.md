@@ -17,13 +17,14 @@ evidence acceptance are in progress. Source review alone is not acceptance.
 The final machine-readable decision belongs in the adjacent
 `continuation-invariant-area-776a/verification.json`.
 
-The current checkpoint has four strict passes: the new intrinsic sides and
-generic area modules, and the existing label-chart and family-cap prerequisites.
-Five checks remain, including both native implementation modules, the full
-origin/axiom audit and the independent consumer. Shared-memory admission has
-paused the next compiler launch. The exact public status and resume boundary
-are recorded in `continuation-invariant-area-776a/progress-summary.json` and
-`continuation-invariant-area-776a/RESUME.md`; no final acceptance is claimed.
+Validation has resumed after the temporary build directory expired. The four
+historical strict passes remain recorded in `progress-summary.json`, but their
+unpublished output bodies are no longer available. They are not being treated
+as recovered executable evidence. The compatible dependency cache is being
+restored against the surviving exact byte inventories, and all nine required
+roots will be checked afresh. The owner has explicitly authorized publication
+of this contribution's build evidence. `continuation-invariant-area-776a/RESUME.md`
+records the current recovery and CI boundary; no final acceptance is claimed.
 
 ## Mathematical result
 

@@ -3,83 +3,101 @@
 PR: https://github.com/gexahedron/unit-vector-flows-lean/pull/89
 
 Frozen proof-source snapshot: `07a9cbcf72291dbee34c8fc7b265e45669e860f7`.
-The original class-identification action remains **Open**. Four strict checks
-passed; five checks remain. `progress-summary.json` records the exact public
-source/output hashes and the pending acceptance boundary.
+The original class-identification action remains **Open**. This contribution
+attaches invariant area to the same actual finite capped labelled chain; it
+does not identify the classes at different cuts or the original whole-strip
+class.
 
-## Completed work to retain
+## Recovery on 7 December 2026
 
-The intrinsic sides and generic invariant-area implementation passed strict
-Lean 4.36 compilation. The existing `EnergyArea.LabelCharts` and
-`CrossBlock.Energy.FamilyCaps` prerequisites also passed fresh strict checks.
-All four successful logs are empty. Do not restart these checks if their exact
-sources, compiler, configuration and six output parts remain unchanged.
+The owner explicitly authorized commit, push, merge, and publication of this
+contribution's build evidence. The previous publication-approval blocker is
+resolved. The temporary build directory expired before this resumption, so
+the four successful roots' output bodies and the complete unpublished progress
+archive are no longer available. Their historical source/output hashes remain
+in `progress-summary.json`; those records alone do not provide executable
+acceptance. The earlier archive must not be reconstructed from invented logs
+or represented as published.
 
-The current source and bounded manuscript review passes for the finite capped
-chain scope. The native Branes/Application sources are written and reviewed,
-but their strict checks are still pending. The exhaustive origin/axiom audit
-and independent sequence consumer have not yet executed.
+The exact dependency graph and two byte-verification inventories survived.
+A substantial shared cache also survived and is read-only to this contribution.
+Recovery authenticates each actual resolved input against those inventories
+and the accepted predecessor's durable evidence before reuse. Missing files
+are restored into isolated directories, preserving the source, compiler,
+platform, configuration and six-part artifact identities. No arbitrary cached
+output is copied over a current owned output.
 
-## Remaining compiler queue
+The source checkout has been restored at `/jain-work-776a7921609f/repo`, with
+private validation under `/jain-work-776a7921609f/validation`. These are current
+working paths, not a durability guarantee. The final accepted evidence will
+be published in the repository.
 
-Run the following in order using the existing serial harness and private
-dependency view:
+## Required fresh checks
 
-1. `JainFirst.Pairwise.NativeCylindricalIndexTwoBoundaryPairArea`
-2. `JainFirst.Pairwise.NativeContinuationEndpointInvariantAreaBranes`
-3. `JainFirst.Pairwise.NativeContinuationEndpointInvariantAreaApplication`
-4. `JainFirst.Pairwise.NativeContinuationEndpointInvariantAreaAudit`
-5. `referee/Check.lean` as `ContinuationInvariantAreaConsumer`
+All nine roots must have actual successful strict launches in the recovered
+environment. In dependency order, they comprise:
 
-In the preserved workspace, the next command is:
+1. `JainFirst.Pairwise.NativeContinuationEndpointInvariantAreaSides`
+2. `JainFirst.Pairwise.NativeContinuationEndpointInvariantArea`
+3. `JainFirst.Unconditional.Extraction.EnergyArea.LabelCharts`
+4. `JainFirst.Unconditional.CrossBlock.Energy.FamilyCaps`
+5. `JainFirst.Pairwise.NativeCylindricalIndexTwoBoundaryPairArea`
+6. `JainFirst.Pairwise.NativeContinuationEndpointInvariantAreaBranes`
+7. `JainFirst.Pairwise.NativeContinuationEndpointInvariantAreaApplication`
+8. `JainFirst.Pairwise.NativeContinuationEndpointInvariantAreaAudit`
+9. `referee/Check.lean` as `ContinuationInvariantAreaConsumer`.
 
-```sh
-python3 /jain-work-776a7921609f/validation/run_owned.py \
-  pair-area-resume-second \
-  JainFirst.Pairwise.NativeCylindricalIndexTwoBoundaryPairArea \
-  --min-available-mib 2000
-```
+The compiler is the pinned Lean 4.36 Linux binary. Fresh checks use
+`-DwarningAsError=true`, one Lean worker, an isolated output directory and the
+shared serial compiler lock. Source/configuration/import hashes must be stable
+before and after each actual launch. The full inherited closure, including
+the bytes selected by actual lookup precedence, must pass verification.
 
-The subsequent native modules use a 2,200 MiB admission budget. The preserved
-consumer driver uses 2,400 MiB. These are resource budgets; kernel checking,
-warnings-as-errors, the compiler and the proof statements are unchanged.
-The most recent admitted-input check matched all 51 direct inputs, then
-deferred before launching Lean because only 1,907 MiB were available. This was
-an operational deferral, not a source failure.
+The frozen proof-source checkout contains the reviewed older common driver.
+Use exactly one scoped namespace-seeding wrapper with that driver. Main's
+separate PR #95 now provides namespace seeding inside its common driver; do
+not combine that new seeder with the old wrapper. The independent integration
+review must bind any tooling difference to its exact bytes while retaining
+the unchanged proof-source and configuration checks.
 
-Use the shared compiler lock and preserve all peer dependency directories.
-Our own checkout is sparse and keeps all 2,903 sources in this contribution's
-project closure. Unused source copies and rendering assets were removed only
-from our isolated checkout, with exact retained-source hash checks. The
-on-disk workspace was also nearly full; do not duplicate a large cache.
+## GitHub Actions
+
+The previous head's run
+[47900938752](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47900938752)
+ended with `startup_failure`. The actual retry request returned HTTP 403:
+“This workflow run cannot be retried.” Repeating that unchanged request does
+not start a job. A substantive update to this existing PR requests a new CI
+run through its synchronize event.
+
+The initial producer
+[47882803768](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47882803768)
+was still running during this recovery check and has been preserved. It uses
+an earlier source snapshot; any later dependency checkpoint may be reused
+only after input verification, and its result cannot certify the current
+owned sources. The workflow's per-ref concurrency queue does not cancel that
+producer. Record the new run/attempt and its actual outcome when available.
 
 ## Evidence and acceptance
 
-The four-pass compiler-progress archive has 158 regular files: 24 actual Lean
-output parts and 134 source, log, hash and configuration records. Its length is
-11,690,026 bytes and its SHA-256 is
-`5479d124c7eafa1b92c8f86aea1a841ff1defb9f8e8f5937bc77a9322e4e621a`.
-The exact bytes are retained locally in 45 verified raw parts. A duplicated
-single-file reconstruction was removed to reclaim memory. Publication of the
-opaque archive is paused after automatic approval review requested explicit
-authorization for its logs/environment metadata. The readable summary and
-reviewed sources are published; this handoff does not claim that the complete
-binary archive is available on GitHub.
+The final packet requires the exact nine successful roots, all 54 fresh output
+parts, raw compiler logs, source and configuration bindings, actual input
+inventories, and an immutable source commit matching every checked source.
+The independent checker must inspect the real output bodies and the audit
+transcript, not infer success from a producer summary.
 
-The final packet builder still requires exactly nine successful strict roots,
-all 54 output parts and an immutable source commit matching every source.
-After the queue completes, run `referee/check_evidence.py` on the exact nine
-successful tags and independently reread the elaborated public statements.
-It must accept all sixteen required public heads, every declaration actually
-originating in the four implementation modules, only `propext`,
-`Classical.choice` and `Quot.sound`, and both independent consumer proofs.
+The audit must accept all sixteen required public heads, their declaration
+kinds and closed elaborated statements, every declaration actually originating
+in the four implementation modules, and only `propext`, `Classical.choice` and
+`Quot.sound` as recursive axioms. The independent consumer's two proofs must
+compile at the original selected-family hypotheses.
 
-Fetch current main again before integration. Use
-`integration/check_main_compatibility.py` for the baseline source/configuration
-check and `--require-owned-present` for the final published head and merged
-main. Do not infer compatibility merely from a mergeable PR.
+Fetch current main before integration. Preserve all concurrent claims and
+shared caches. Source/configuration compatibility, independent original-contract
+review and exact evidence acceptance remain separate gates. The manuscript
+review is bounded to the finite capped-chain area step; it does not certify
+the entire paper.
 
-The full class-identification action stays Open even after this area
-attachment is accepted. Equality of area values is not equality of labelled
-classes. The separate `next-construction.md` records the unproved and
-unclaimed same-chart, full-end-path cut-comparison construction.
+The broader action stays Open even after this area attachment is accepted.
+Equality of area values is not equality of labelled classes. The adjacent
+`next-construction.md` records the unproved and unclaimed same-chart,
+full-end-path cut-comparison construction.
