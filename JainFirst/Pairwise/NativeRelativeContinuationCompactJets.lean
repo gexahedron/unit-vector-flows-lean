@@ -35,11 +35,7 @@ local notation "Λ" => HilbertParameters
 
 variable {E : Type} [Fintype E]
 
-local notation "Mₛ" => (Dart E → UnitSphere)
-local notation "Iₛ" => sphereProductModel (Dart E)
-local notation "σₛ" => sphereProductForm (Dart E)
-
-variable {A B : StripData σₛ}
+variable {A B : StripData (sphereProductForm (Dart E))}
   {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 omit [Fintype E] [NormedSpace ℝ X] in
@@ -47,7 +43,7 @@ omit [Fintype E] [NormedSpace ℝ X] in
 slab at one common later neck. Continuity then gives a neighbourhood at each
 point, as required for equality of all derivative germs. -/
 private theorem compact_middle_source_germs
-    (φ : X → R2 × Mₛ) {C : Set X} (hC : IsCompact C)
+    (φ : X → R2 × (Dart E → UnitSphere)) {C : Set X} (hC : IsCompact C)
     (hφ : ∀ w ∈ C, ContinuousAt φ w) :
     ∀ᶠ T : ℝ in atTop, 1 ≤ T ∧ ∀ w ∈ C,
       ∀ᶠ v in 𝓝 w, (φ v).1.1 ∈ Icc (1 - T) T := by
@@ -70,8 +66,8 @@ omit [NormedSpace ℝ X] in
 /-- The selected baseline is the original middle Hamiltonian as a local
 germ, uniformly after one neck for each compact coordinate set. -/
 theorem selectedCompactRoundTrip_middle_hamiltonian_germs
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
-    (bf br : Λ) (φ : X → R2 × Mₛ) {C : Set X} (hC : IsCompact C)
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
+    (bf br : Λ) (φ : X → R2 × (Dart E → UnitSphere)) {C : Set X} (hC : IsCompact C)
     (hφ : ∀ w ∈ C, ContinuousAt φ w) :
     ∀ᶠ T : ℝ in atTop, ∀ w ∈ C,
       (fun v ↦ ((selectedCompactRoundTrip Qf Qr bf br).data T).hamiltonian (φ v))
@@ -85,9 +81,9 @@ theorem selectedCompactRoundTrip_middle_hamiltonian_germs
 /-- At fixed original relative parameter the actual middle Hamiltonian
 converges to the SAME original B in every local C^n seminorm. -/
 theorem selectedCompactRelativeData_uniform_middle_jets
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
-    (bf br c : Λ) (φ : X → R2 × Mₛ) {C : Set X} (hC : IsCompact C)
-    (hφ : ∀ w ∈ C, ContMDiffAt 𝓘(ℝ, X) ((S).prod Iₛ) ∞ φ w) (n : ℕ) :
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
+    (bf br c : Λ) (φ : X → R2 × (Dart E → UnitSphere)) {C : Set X} (hC : IsCompact C)
+    (hφ : ∀ w ∈ C, ContMDiffAt 𝓘(ℝ, X) ((S).prod (sphereProductModel (Dart E))) ∞ φ w) (n : ℕ) :
     ∀ ε > (0 : ℝ), ∀ᶠ T : ℝ in atTop, ∀ w ∈ C,
       ‖iteratedFDeriv ℝ n
         (fun v ↦ (selectedCompactRelativeData Qf Qr bf br T c).hamiltonian (φ v) -
@@ -116,11 +112,11 @@ theorem selectedCompactRelativeData_uniform_middle_jets
 target-bundle readout. Local equality makes this independent of how that
 readout is extended outside its chart. -/
 theorem selectedCompactRelativeData_middle_structure_jets
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
-    (bf br c : Λ) (φ : X → R2 × Mₛ) {C : Set X} (hC : IsCompact C)
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
+    (bf br c : Λ) (φ : X → R2 × (Dart E → UnitSphere)) {C : Set X} (hC : IsCompact C)
     (hφ : ∀ w ∈ C, ContinuousAt φ w)
     {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    (read : (q : R2 × Mₛ) → (TangentSpace Iₛ q.2 →L[ℝ] TangentSpace Iₛ q.2) → Y)
+    (read : (q : R2 × (Dart E → UnitSphere)) → (TangentSpace (sphereProductModel (Dart E)) q.2 →L[ℝ] TangentSpace (sphereProductModel (Dart E)) q.2) → Y)
     (n : ℕ) :
     ∀ᶠ T : ℝ in atTop, ∀ w ∈ C,
       iteratedFDeriv ℝ n
@@ -141,7 +137,9 @@ theorem selectedCompactRelativeData_middle_structure_jets
     filter_upwards [hT.2 w hw] with v hv
     have hJ := selectedCompactRelativeData_middle_structure Qf Qr bf br c hT.1 hv
       (φ v).1.2 (φ v).2
-    exact congrArg (read (φ v)) hJ
+    exact congrArg (read (φ v))
+      (hJ.trans (ofStripData_structure B (φ v).1 (φ v).2).symm)
   exact (heq.iteratedFDeriv ℝ n).eq_of_nhds
 
 end JainFirst.Pairwise.NativeRelativeContinuation
+
