@@ -112,9 +112,8 @@ def relativeMovingTube (T₀ T : ℝ) : SpatialStripTube I (M := Target) δ plan
 this is an equality on the entire compactified strip. -/
 theorem relativeMovingTube_map (T₀ T : ℝ) (b : StripW1p δ planes 4) :
     (relativeMovingTube W forward S T₀ T).map b =
-      sectionGaugePhysicalMap W forward T₀ T (S.map b) := by
-  ext q
-  rfl
+      sectionGaugePhysicalMap W forward T₀ T (S.map b) :=
+  ContinuousMap.ext fun _ ↦ rfl
 
 @[simp] theorem relativeMovingTube_map_reference (T : ℝ) (b : StripW1p δ planes 4) :
     (relativeMovingTube W forward S T T).map b = S.map b := by

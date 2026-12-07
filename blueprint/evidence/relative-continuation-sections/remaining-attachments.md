@@ -1,6 +1,14 @@
 # Remaining attachments for the original relative continuation sections
 
-Source investigation, 7 December 2026, session `4c1781d718b2`. This report distinguishes existing declarations from proposed extensions. It is not a compilation receipt, a completed implementation of those extensions, or an action claim. The current compact and moving section bridges retain explicit finite-coefficient and state-Fredholm inputs.
+Source investigation, 7 December 2026, session `4c1781d718b2`. This report distinguishes implemented source from proposed extensions. It is not a compilation receipt or an action claim. The generic compact and moving section bridges retain explicit finite-coefficient and state-Fredholm inputs; the new compact coefficient constructor below now derives the four coefficient inputs from retained finite native-chart witnesses, pending strict compiler acceptance.
+
+## Compact implementation checkpoint
+
+[SectionCompactCoefficients](../../../JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCoefficients.lean), published in source `6ec3df8318a7a030c37240efc21d085141375227`, implements `compact_coefficients_of_retained_readout`. It constructs G/F for the literal `selectedCompactRelativeData`, proves their joint smoothness, and proves both local native coefficient readbacks. Independent mathematical source review passed; exact-source compilation and the exhaustive declaration/axiom audit are pending.
+
+The theorem takes the retained smooth finite readout, source feature, true first-jet background, bounded clock, ambient inclusion/retraction, and injective open-range domain witness for the **same supplied S and its original radius**. It does not assume G/F smoothness or their native readbacks. Its generic ambient helpers implement item 1 below; its finite coefficient calculus permits parameter-dependent J with a parameter-independent physical readout. Local saturation is proved from the original family's exact tails, using radius `|T₀|+2`.
+
+The remaining compact work is to expose and attach these retained finite-chart witnesses from the actual original native-chart constructor, together with the original open-U/proper-feature facts. The new theorem does not construct those chart facts, choose a tube or radius, prove its state block Fredholm, or assemble native zero-chart coverage. Item 2's parameter-dependent physical readout and item 4's moving coefficient construction remain plans. No broader implementation is recorded here.
 
 ## Finding
 
@@ -28,15 +36,15 @@ This finding does not discharge the inputs for an arbitrary `SpatialStripTube S`
 
 The source facts in this table identify reusable interfaces. Acceptance of the newly added section modules remains subject to their separate strict build and exhaustive origin/axiom audit.
 
-## Proposed minimal interfaces
+## Implemented and proposed interfaces
 
-The items below are implementation plans, not declarations already proved.
+Item 1 and the compact coefficient implication in item 3 now have the source implementation described above, pending compiler acceptance. The moving readout/domain extensions and the actual native-chart witness attachment are still implementation plans.
 
 ### 1. General ambient fields for the original parameter type
 
-Generalize the ambient Hamiltonian construction from an `AdmissibleContinuationFamily` to `D : P → ContinuationData form`, supplying the existing joint smoothness of `(a,z,x) ↦ (D a).hamiltonian (z,x)`. The parameter type `P` can remain a normed real space; no finite-mode approximation or finite-dimensional restriction on the Hilbert factors is needed.
+The new `parameterAmbientHamiltonian` and `contDiffOn_parameterAmbientHamiltonian` generalize the ambient Hamiltonian construction from an `AdmissibleContinuationFamily` to `D : P → ContinuationData form`, supplying the existing joint smoothness of `(a,z,x) ↦ (D a).hamiltonian (z,x)`. The parameter type `P` remains a normed real space; no finite-mode approximation or finite-dimensional restriction on the Hilbert factors is needed.
 
-In parallel, generalize the ambient structure formula to
+The new `parameterAmbientStructure` and `contDiffOn_parameterAmbientStructure` use the ambient structure formula
 
 \[
 J_{\mathrm{amb}}(a,z,y)

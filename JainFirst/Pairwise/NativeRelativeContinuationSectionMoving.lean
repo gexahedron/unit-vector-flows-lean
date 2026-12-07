@@ -28,6 +28,7 @@ open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Topology
 namespace JainFirst.Pairwise.NativeRelativeContinuationSection
 
 open Floer Floer.V4 Analysis NativeInterface.V2 NativeRelativeContinuationMoving
+  Unconditional.ContinuationData
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

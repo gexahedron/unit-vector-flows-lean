@@ -70,7 +70,7 @@ end JainFirst.NativeInterface.V2.SpatialStripTube
 
 namespace JainFirst.Pairwise.NativeRelativeContinuationSection
 
-open Floer Analysis NativeInterface.V2 NativeRelativeContinuation
+open Floer Analysis NativeInterface.V2 NativeRelativeContinuation Unconditional.ContinuationData
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -95,7 +95,9 @@ theorem compactNeckNeighborhood_mem_nhds (p₀ : Parameter) :
 theorem mem_sourceTails_of_le_abs {R s : ℝ} (h : R ≤ |s|) :
     s ∈ sourceTails R := by
   by_cases hs : 0 ≤ s
-  · exact Or.inr (by simpa only [abs_of_nonneg hs] using h)
+  · apply Or.inr
+    change R ≤ s
+    simpa only [abs_of_nonneg hs] using h
   · apply Or.inl
     change s ≤ -R
     rw [abs_of_neg (lt_of_not_ge hs)] at h

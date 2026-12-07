@@ -4,6 +4,7 @@ public import JainFirst.Pairwise.NativeRelativeContinuationSectionTails
 public import JainFirst.Pairwise.NativeSelectedContinuationSectionGauge
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import all JainFirst.Floer.StripDomain
 
 /-!
 # The actual geometric neck direction and its boundary-preserving chart change
@@ -142,12 +143,16 @@ def sectionGaugeClock (forward : Bool) (T₀ T : ℝ) (q : Square) : ℝ :=
 @[simp] theorem sectionGaugeClock_chordStart (forward : Bool) (T₀ T : ℝ)
     (t : ChordInterval) :
     sectionGaugeClock forward T₀ T (chordStart, t) = 0 := by
-  simp [sectionGaugeClock, compactClock_chordStart]
+  change (1 - (t : ℝ)) *
+    (compactClock forward T chordStart - compactClock forward T₀ chordStart) = 0
+  rw [compactClock_chordStart, compactClock_chordStart, sub_self, mul_zero]
 
 @[simp] theorem sectionGaugeClock_chordFinish (forward : Bool) (T₀ T : ℝ)
     (t : ChordInterval) :
     sectionGaugeClock forward T₀ T (chordFinish, t) = 0 := by
-  simp [sectionGaugeClock, compactClock_chordFinish]
+  change (1 - (t : ℝ)) *
+    (compactClock forward T chordFinish - compactClock forward T₀ chordFinish) = 0
+  rw [compactClock_chordFinish, compactClock_chordFinish, sub_self, mul_zero]
 
 theorem continuous_sectionGaugeClock (forward : Bool) (T₀ T : ℝ) :
     Continuous (sectionGaugeClock forward T₀ T) :=
@@ -235,19 +240,19 @@ omit [Fintype D] in
 omit [Fintype D] in
 @[simp] theorem sectionGaugeMotion_upper (T₀ T : ℝ) (c : ChordInterval) (x : Target) :
     sectionGaugeMotion W forward T₀ T (c, chordFinish) x = x := by
-  simp [sectionGaugeMotion]
+  rw [sectionGaugeMotion, sectionGaugeClock_upper, planarGaugeMotion_zero]
 
 omit [Fintype D] in
 @[simp] theorem sectionGaugeMotion_chordStart
     (T₀ T : ℝ) (t : ChordInterval) (x : Target) :
     sectionGaugeMotion W forward T₀ T (chordStart, t) x = x := by
-  simp [sectionGaugeMotion]
+  rw [sectionGaugeMotion, sectionGaugeClock_chordStart, planarGaugeMotion_zero]
 
 omit [Fintype D] in
 @[simp] theorem sectionGaugeMotion_chordFinish
     (T₀ T : ℝ) (t : ChordInterval) (x : Target) :
     sectionGaugeMotion W forward T₀ T (chordFinish, t) x = x := by
-  simp [sectionGaugeMotion]
+  rw [sectionGaugeMotion, sectionGaugeClock_chordFinish, planarGaugeMotion_zero]
 
 omit [Fintype D] in
 /-- Every sphere coordinate is retained pointwise. -/
@@ -346,9 +351,8 @@ def sectionGaugePhysicalMap (T₀ T : ℝ) (u : C(Square, Target)) : C(Square, T
       ((continuous_sectionGaugeClock forward T₀ T).prodMk u.continuous)⟩
 
 @[simp] theorem sectionGaugePhysicalMap_reference (T : ℝ) (u : C(Square, Target)) :
-    sectionGaugePhysicalMap W forward T T u = u := by
-  ext q
-  exact sectionGaugeMotion_reference W forward T q (u q)
+    sectionGaugePhysicalMap W forward T T u = u :=
+  ContinuousMap.ext fun q ↦ sectionGaugeMotion_reference W forward T q (u q)
 
 theorem sectionGaugePhysicalMap_chords (T₀ T : ℝ) (u : C(Square, Target))
     (t : ChordInterval) :
@@ -371,9 +375,8 @@ theorem sectionGaugePhysicalMap_lower_iff (T₀ T : ℝ) (u : C(Square, Target))
 /-- The full compactified physical maps obey the same chart cocycle law. -/
 theorem sectionGaugePhysicalMap_comp (T₀ T₁ T₂ : ℝ) (u : C(Square, Target)) :
     sectionGaugePhysicalMap W forward T₁ T₂ (sectionGaugePhysicalMap W forward T₀ T₁ u) =
-      sectionGaugePhysicalMap W forward T₀ T₂ u := by
-  ext q
-  exact sectionGaugeMotion_comp W forward T₀ T₁ T₂ q (u q)
+      sectionGaugePhysicalMap W forward T₀ T₂ u :=
+  ContinuousMap.ext fun q ↦ sectionGaugeMotion_comp W forward T₀ T₁ T₂ q (u q)
 
 theorem sectionGaugePhysicalMap_inverse (T₀ T : ℝ) (u : C(Square, Target)) :
     sectionGaugePhysicalMap W forward T T₀ (sectionGaugePhysicalMap W forward T₀ T u) = u := by
