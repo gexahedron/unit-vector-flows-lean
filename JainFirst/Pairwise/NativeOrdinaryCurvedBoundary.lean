@@ -48,6 +48,8 @@ set_option maxHeartbeats 1800000
 set_option synthInstance.maxHeartbeats 180000
 set_option synthInstance.maxSize 512
 
+attribute [local instance] JainFirst.Pairwise.nativeSelectedStageFixedIndexEnergyExponentInst
+
 variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   (G : Graph V E) (φ : ∀ v, Fin 3 ≃ G.Incident v)
   {axes : Dart E → Vec3} {ε : ℝ}
@@ -60,10 +62,6 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
 local notation "Chord" => mixedStageChord G (P.data stage) stage
 local notation "C" => NativeRestoredStage.retainedRegular_properStageCounts
   G φ P hw hRegular stage hs
-
-local instance ordinaryCurvedChordFintype : Fintype Chord := C.chords
-local instance ordinaryCurvedRigidFintype (x y : Chord) : Fintype (IsolatedStrip x y) :=
-  C.rigid x y
 
 /-- The point on the original lower brane at the beginning of the full chord. -/
 def lowerPoint (x : Chord) : G.vertexConstraint := ⟨x.val chordStart, x.property.1⟩
@@ -150,18 +148,25 @@ theorem boundaryWeight_eq_evaluateClass {input output : Chord}
   · cases d with
     | inl d =>
         change (Additive.toMul (α := Kˣ) ((unitBranes G φ f none).evaluate d.1.val) : K) = _
-        rw [unitBranes_vertex_weight G φ stage f d.1.val]
-        rfl
+        have hEvaluate :
+            Additive.toMul (α := Kˣ) ((unitBranes G φ f none).evaluate d.1.val) =
+              stageVertexDiscUnitWeight G φ stage f d.1.val :=
+          unitBranes_vertex_weight G φ stage f d.1.val
+        exact congrArg (fun z : Kˣ ↦ (z : K)) hEvaluate
     | inr d =>
         change (Additive.toMul (α := Kˣ) ((unitBranes G φ f (some stage)).evaluate d.1.val) : K) = _
-        rw [unitBranes_stage_weight G φ stage f d.1.val]
-        rfl
+        have hEvaluate :
+            Additive.toMul (α := Kˣ) ((unitBranes G φ f (some stage)).evaluate d.1.val) =
+              stageUpperDiscUnitWeight G φ stage f d.1.val :=
+          unitBranes_stage_weight G φ stage f d.1.val
+        exact congrArg (fun z : Kˣ ↦ (z : K)) hEvaluate
 
 /-- The finite matrix used in the boundary algebra is literally the
 constructed original canonical stage matrix. -/
 theorem matrix_eq_original :
+    letI := (C).rigid
     NativeOrdinaryCurvedAlgebra.matrix (fun x y : Chord ↦ IsolatedStrip x y)
-      (stripCoefficient G φ P f) = C.matrixOver f := rfl
+      (stripCoefficient G φ P f) = (C).matrixOver f := rfl
 
 /-- Original lower potential at the actual chord endpoint. -/
 def lowerPotential (input : Chord) : K :=
@@ -187,8 +192,11 @@ theorem sum_upperCoefficient (input : Chord) :
 /-- The precise finite boundary sum on the original chord and strip
 carriers, with actual boundary potentials and full ordered end chords. -/
 theorem sum_boundaryWeight (input output : Chord) :
+    letI : DecidableEq Chord := Classical.decEq _
+    letI := (C).chords
+    letI := (C).rigid
     (∑ b : Boundary G φ P input output, boundaryWeight G φ P f b) =
-      (C.matrixOver f * C.matrixOver f) output input +
+      ((C).matrixOver f * (C).matrixOver f) output input +
         if input = output then
           lowerPotential G φ P f input + upperPotential G φ P f input
         else 0 :=
@@ -253,8 +261,13 @@ def BoundaryCompactification : Prop :=
 exact original canonical matrix under its honest compactification premise. -/
 theorem matrix_square_eq_diagonal_of_compactification [CharP K 2]
     (hcompact : BoundaryCompactification G φ P hw hs) :
-    C.matrixOver f * C.matrixOver f = Matrix.diagonal (fun input : Chord ↦
+    letI : DecidableEq Chord := Classical.decEq _
+    letI := (C).chords
+    (C).matrixOver f * (C).matrixOver f = Matrix.diagonal (fun input : Chord ↦
       lowerPotential G φ P f input + upperPotential G φ P f input) := by
+  let _ : DecidableEq Chord := Classical.decEq _
+  let _ := (C).chords
+  let _ := (C).rigid
   exact NativeOrdinaryCurvedParity.matrix_square_of_compactification
     (fun x y : Chord ↦ IsolatedStrip x y) (LowerDisc G φ P) (UpperDisc G φ P)
     (stripCoefficient G φ P f) (lowerCoefficient G φ P f) (upperCoefficient G φ P f)
@@ -266,14 +279,19 @@ curvature, after the actual compactification premise supplies parity. -/
 theorem matrix_square_eq_zero_of_compactification [CharP K 2]
     (hflow : ∀ v, ∑ i : Fin 3, (f (φ v i).val.1 : K) = 0)
     (hcompact : BoundaryCompactification G φ P hw hs) :
-    C.matrixOver f * C.matrixOver f = 0 := by
+    letI := (C).chords
+    (C).matrixOver f * (C).matrixOver f = 0 := by
+  let _ : DecidableEq Chord := Classical.decEq _
+  let _ := (C).chords
   rw [matrix_square_eq_diagonal_of_compactification G φ P hw hRegular hs f hcompact]
   have hpot : (fun input : Chord ↦
       lowerPotential G φ P f input + upperPotential G φ P f input) = 0 := by
     funext input
     exact OrdinaryNativePotentials.boundaryPotentials_cancel G φ axes F aL P stage f hflow
       (lowerPoint G φ P input) (upperPoint G φ P input)
-  rw [hpot, Matrix.diagonal_zero]
+  rw [hpot]
+  change Matrix.diagonal (fun _ : Chord ↦ (0 : K)) = 0
+  exact Matrix.diagonal_zero
 
 /-- The exact differential square field of the finite-count endpoint is
 derived from geometric compactification and the prescribed circulation;
@@ -281,8 +299,9 @@ no `hSquare` is an input. -/
 theorem differential_square_eq_zero_of_compactification [CharP K 2]
     (hflow : ∀ v, ∑ i : Fin 3, (f (φ v i).val.1 : K) = 0)
     (hcompact : BoundaryCompactification G φ P hw hs) :
-    (C.differentialOver f).comp (C.differentialOver f) = 0 := by
-  change (C.matrixOver f).mulVecLin.comp (C.matrixOver f).mulVecLin = 0
+    ((C).differentialOver f).comp ((C).differentialOver f) = 0 := by
+  let _ := (C).chords
+  change ((C).matrixOver f).mulVecLin.comp ((C).matrixOver f).mulVecLin = 0
   rw [← Matrix.mulVecLin_mul,
     matrix_square_eq_zero_of_compactification G φ P hw hRegular hs f hflow hcompact,
     Matrix.mulVecLin_zero]
