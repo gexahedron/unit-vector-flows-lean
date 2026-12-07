@@ -17,6 +17,14 @@ evidence acceptance are in progress. Source review alone is not acceptance.
 The final machine-readable decision belongs in the adjacent
 `continuation-invariant-area-776a/verification.json`.
 
+The current checkpoint has four strict passes: the new intrinsic sides and
+generic area modules, and the existing label-chart and family-cap prerequisites.
+Five checks remain, including both native implementation modules, the full
+origin/axiom audit and the independent consumer. Shared-memory admission has
+paused the next compiler launch. The exact public status and resume boundary
+are recorded in `continuation-invariant-area-776a/progress-summary.json` and
+`continuation-invariant-area-776a/RESUME.md`; no final acceptance is claimed.
+
 ## Mathematical result
 
 Let `C` be the existing `SmoothCappedWindow`, retaining the literal negative cap,
