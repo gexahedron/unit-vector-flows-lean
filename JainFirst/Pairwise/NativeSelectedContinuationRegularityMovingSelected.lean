@@ -131,18 +131,18 @@ theorem selectedMoving_retainedRegularChart_of_actualSpectra
       (contDiff_cylindricalTestProfile W.H (-W.C - 2)) δ)
     {forward : Bool} (K : Family G φ edge hRef Up hUp hR W s a Datum forward)
     (c : HilbertParameters)
-    {input : HamiltonianChord Datum (movingLowerTrack G edge hRef Up hUp W a forward chordFinish)
+    {input : HamiltonianChord Datum (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp W a forward chordFinish)
       (upperBrane edge hR s).support}
-    {output : HamiltonianChord Datum (movingLowerTrack G edge hRef Up hUp W a forward chordStart)
+    {output : HamiltonianChord Datum (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp W a forward chordStart)
       (upperBrane edge hR s).support}
-    (u : ContinuationStrip (K.family.data c) (movingLowerTrack G edge hRef Up hUp W a forward)
+    (u : ContinuationStrip (K.family.data c) (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp W a forward)
       (fun _ ↦ (upperBrane edge hR s).support) input.val output.val)
     (hAllEnd : ∀ c (v : ContinuationStrip (K.family.data c)
-      (movingLowerTrack G edge hRef Up hUp W a forward)
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp W a forward)
       (fun _ ↦ (upperBrane edge hR s).support) input.val output.val),
       ContinuationStripFullEndJets v δ) :
     ∃ C : RetainedNativeChart (Z := Jet) K.family δ
-      (movingLowerTrack G edge hRef Up hUp W a forward)
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp W a forward)
       (fun _ ↦ (upperBrane edge hR s).support)
       (regularityMovingLowerBrane (G := G) (φ := φ) (edge := edge) (a := a)
         hRef Up hUp W forward)
@@ -165,7 +165,7 @@ theorem selectedMoving_retainedRegularChart_of_actualSpectra
   have hEqL (t : ChordInterval) : lb t = lowerBrane G φ edge P (contDiff_movingProfile_at_boundary W forward t) :=
     gaugeImage_outgoingLower_eq_movingLower G φ edge P W forward σ₀ t
   have hEqH (t : ChordInterval) : ub t = high := gaugeImage_upper_eq_upper edge W forward s t
-  have hSuppL (t : ChordInterval) : (lb t).support = movingLowerTrack G edge hRef Up hUp W a forward t := by
+  have hSuppL (t : ChordInterval) : (lb t).support = NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp W a forward t := by
     rw [hEqL]
     exact lowerBrane_support G φ edge P (contDiff_movingProfile_at_boundary W forward t)
   have hSuppH (t : ChordInterval) : (ub t).support = range hi := by rw [hEqH]; rfl
@@ -262,14 +262,14 @@ theorem selectedMoving_retainedRegularChart_of_originalPacketWeight
     (he : edge ∉ s) {forward : Bool}
     (K : Family G φ edge hRef Up hUp hR WB s a Datum forward)
     (c : HilbertParameters)
-    {input : HamiltonianChord Datum (movingLowerTrack G edge hRef Up hUp WB a forward chordFinish)
+    {input : HamiltonianChord Datum (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordFinish)
       (upperBrane edge hR s).support}
-    {output : HamiltonianChord Datum (movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
+    {output : HamiltonianChord Datum (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
       (upperBrane edge hR s).support}
-    (u : ContinuationStrip (K.family.data c) (movingLowerTrack G edge hRef Up hUp WB a forward)
+    (u : ContinuationStrip (K.family.data c) (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward)
       (fun _ ↦ (upperBrane edge hR s).support) input.val output.val) :
     ∃ C : RetainedNativeChart (Z := Jet) K.family δ
-      (movingLowerTrack G edge hRef Up hUp WB a forward)
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward)
       (fun _ ↦ (upperBrane edge hR s).support)
       (regularityMovingLowerBrane (G := G) (φ := φ) (edge := edge) (a := a)
         hRef Up hUp WB forward)
@@ -277,7 +277,7 @@ theorem selectedMoving_retainedRegularChart_of_originalPacketWeight
       C.centreParameter = c ∧ C.centre.map = u.map := by
   obtain ⟨_,_,_,_,_,hOutgoing,hIncoming,_,_,_,_⟩ := hWeight
   have hAllEnd (d : HilbertParameters)
-      (v : ContinuationStrip (K.family.data d) (movingLowerTrack G edge hRef Up hUp WB a forward)
+      (v : ContinuationStrip (K.family.data d) (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward)
         (fun _ ↦ (upperBrane edge hR s).support) input.val output.val) :
       ContinuationStripFullEndJets v δ :=
     selectedContinuation_fullEndJets_of_retainedRates hQ W s p b
@@ -296,15 +296,15 @@ theorem selectedMoving_residualRegular_of_originalPacketWeight
     (hWeight : OriginalPacketCylindricalWeight hQ W ordinaryAxes F aL δ)
     (he : edge ∉ s) {forward : Bool}
     (K : Family G φ edge hRef Up hUp hR WB s a Datum forward)
-    (input : HamiltonianChord Datum (movingLowerTrack G edge hRef Up hUp WB a forward chordFinish)
+    (input : HamiltonianChord Datum (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordFinish)
       (upperBrane edge hR s).support)
-    (output : HamiltonianChord Datum (movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
+    (output : HamiltonianChord Datum (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
       (upperBrane edge hR s).support) :
     ∀ᶠ c in residual HilbertParameters,
-      ∀ u : ContinuationStrip (K.family.data c) (movingLowerTrack G edge hRef Up hUp WB a forward)
+      ∀ u : ContinuationStrip (K.family.data c) (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward)
         (fun _ ↦ (upperBrane edge hR s).support) input.val output.val,
         NativeRegularAt (Z := Jet) K.family δ
-          (movingLowerTrack G edge hRef Up hUp WB a forward)
+          (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward)
           (fun _ ↦ (upperBrane edge hR s).support)
           (regularityMovingLowerBrane (G := G) (φ := φ) (edge := edge) (a := a)
             hRef Up hUp WB forward)
@@ -318,7 +318,7 @@ theorem selectedMoving_residualRegular_of_originalPacketWeight
 from the same retained outgoing/incoming carriers, not assumed anew. -/
 theorem selectedMoving_input_chords_finite (he : edge ∉ s) (forward : Bool) :
     Finite (HamiltonianChord Datum
-      (movingLowerTrack G edge hRef Up hUp WB a forward chordFinish)
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordFinish)
       (upperBrane edge hR s).support) := by
   have hProfile : NativeCylindricalSelectedComparison.movingProfile WB forward chordFinish =
       if forward then WB.incomingProfile else WB.outgoingProfile := by
@@ -340,7 +340,7 @@ theorem selectedMoving_input_chords_finite (he : edge ∉ s) (forward : Bool) :
 retained member and full boundary labels. -/
 theorem selectedMoving_output_chords_finite (he : edge ∉ s) (forward : Bool) :
     Finite (HamiltonianChord Datum
-      (movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
       (upperBrane edge hR s).support) := by
   have hProfile : NativeCylindricalSelectedComparison.movingProfile WB forward chordStart =
       if forward then WB.outgoingProfile else WB.incomingProfile := by
@@ -369,25 +369,25 @@ theorem selectedMoving_residualAllChords_of_originalPacketWeight
     (K : Family G φ edge hRef Up hUp hR WB s a Datum forward) :
     ∀ᶠ c in residual HilbertParameters,
       ∀ (input : HamiltonianChord Datum
-        (movingLowerTrack G edge hRef Up hUp WB a forward chordFinish)
+        (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordFinish)
         (upperBrane edge hR s).support)
         (output : HamiltonianChord Datum
-        (movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
+        (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
         (upperBrane edge hR s).support)
-        (u : ContinuationStrip (K.family.data c) (movingLowerTrack G edge hRef Up hUp WB a forward)
+        (u : ContinuationStrip (K.family.data c) (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward)
           (fun _ ↦ (upperBrane edge hR s).support) input.val output.val),
         NativeRegularAt (Z := Jet) K.family δ
-          (movingLowerTrack G edge hRef Up hUp WB a forward)
+          (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward)
           (fun _ ↦ (upperBrane edge hR s).support)
           (regularityMovingLowerBrane (G := G) (φ := φ) (edge := edge) (a := a)
             hRef Up hUp WB forward)
           (regularityMovingUpperBrane (edge := edge) WB s forward)
           input.val output.val (c,u.map) := by
   letI : Finite (HamiltonianChord Datum
-      (movingLowerTrack G edge hRef Up hUp WB a forward chordFinish)
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordFinish)
       (upperBrane edge hR s).support) := selectedMoving_input_chords_finite hQ W s p b he forward
   letI : Finite (HamiltonianChord Datum
-      (movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
       (upperBrane edge hR s).support) := selectedMoving_output_chords_finite hQ W s p b he forward
   apply eventually_countable_forall.mpr
   intro input
@@ -402,16 +402,16 @@ def SelectedMovingFamilyRegular {forward : Bool}
     (K : Family G φ edge hRef Up hUp hR WB s a Datum forward)
     (δ : ℝ) (c : HilbertParameters) : Prop :=
   ∀ (input : HamiltonianChord Datum
-      (movingLowerTrack G edge hRef Up hUp WB a forward chordFinish)
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordFinish)
       (upperBrane edge hR s).support)
     (output : HamiltonianChord Datum
-      (movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
       (upperBrane edge hR s).support)
     (u : ContinuationStrip (K.family.data c)
-      (movingLowerTrack G edge hRef Up hUp WB a forward)
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward)
       (fun _ ↦ (upperBrane edge hR s).support) input.val output.val),
     NativeRegularAt (Z := Jet) K.family δ
-      (movingLowerTrack G edge hRef Up hUp WB a forward)
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward)
       (fun _ ↦ (upperBrane edge hR s).support)
       (regularityMovingLowerBrane (G := G) (φ := φ) (edge := edge) (a := a)
         hRef Up hUp WB forward)
