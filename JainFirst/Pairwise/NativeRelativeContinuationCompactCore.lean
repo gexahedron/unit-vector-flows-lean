@@ -78,10 +78,10 @@ def data (F : SmoothFamily form) (R : ℝ) : ContinuationData form where
     ⟨fun z ↦ (R, z), contMDiff_const.prodMk contMDiff_id⟩
   tame z x v hv := by
     simpa only [ContMDiffAlmostComplexStructureFamily.tangentEndomorphism,
-      ContMDiffAlmostComplexStructureFamily.comp_toEndomorphism_apply] using F.tame (R, z) x v hv
+      ContMDiffAlmostComplexStructureFamily.comp_toEndomorphism_apply, ContMDiffMap.coeFn_mk] using F.tame (R, z) x v hv
   invariant z x v w := by
     simpa only [ContMDiffAlmostComplexStructureFamily.tangentEndomorphism,
-      ContMDiffAlmostComplexStructureFamily.comp_toEndomorphism_apply] using F.invariant (R, z) x v w
+      ContMDiffAlmostComplexStructureFamily.comp_toEndomorphism_apply, ContMDiffMap.coeFn_mk] using F.invariant (R, z) x v w
 
 @[simp] theorem data_hamiltonian (F : SmoothFamily form) (R : ℝ) (z : R2) (x : M) :
     (F.data R).hamiltonian (z, x) = F.hamiltonian ((R, z), x) := rfl
@@ -90,7 +90,7 @@ def data (F : SmoothFamily form) (R : ℝ) : ContinuationData form where
     (F.data R).complexStructure.tangentEndomorphism (z, x) =
       F.complexStructure.tangentEndomorphism ((R, z), x) := by
   simp only [data, ContMDiffAlmostComplexStructureFamily.tangentEndomorphism,
-    ContMDiffAlmostComplexStructureFamily.comp_toEndomorphism_apply]
+    ContMDiffAlmostComplexStructureFamily.comp_toEndomorphism_apply, ContMDiffMap.coeFn_mk]
 
 theorem jointSmooth_hamiltonian (F : SmoothFamily form) :
     ContMDiff ((P).prod I) 𝓘(ℝ) ∞
@@ -111,14 +111,20 @@ def constant (D : ContinuationData form) : SmoothFamily form where
   complexStructure := D.complexStructure.comp ⟨Prod.snd, contMDiff_snd⟩
   tame q x v hv := by
     simpa only [ContMDiffAlmostComplexStructureFamily.tangentEndomorphism,
-      ContMDiffAlmostComplexStructureFamily.comp_toEndomorphism_apply] using D.tame q.2 x v hv
+      ContMDiffAlmostComplexStructureFamily.comp_toEndomorphism_apply, ContMDiffMap.coeFn_mk] using D.tame q.2 x v hv
   invariant q x v w := by
     simpa only [ContMDiffAlmostComplexStructureFamily.tangentEndomorphism,
-      ContMDiffAlmostComplexStructureFamily.comp_toEndomorphism_apply] using D.invariant q.2 x v w
+      ContMDiffAlmostComplexStructureFamily.comp_toEndomorphism_apply, ContMDiffMap.coeFn_mk] using D.invariant q.2 x v w
 
 theorem constant_agrees (D : ContinuationData form) (R : ℝ) (z : R2) :
-    AgreesAt ((constant D).data R) D z z :=
-  ⟨fun _ ↦ rfl, fun _ ↦ rfl⟩
+    AgreesAt ((constant D).data R) D z z := by
+  constructor
+  · intro x
+    rfl
+  · intro x
+    rw [data_structure]
+    simp only [constant, ContMDiffAlmostComplexStructureFamily.tangentEndomorphism,
+      ContMDiffAlmostComplexStructureFamily.comp_toEndomorphism_apply, ContMDiffMap.coeFn_mk]
 
 /-- Translate one supplied datum by the smooth original-coordinate map
 (s,t) ↦ (s + sign R,t). No map or end datum is reselected. -/
@@ -136,15 +142,21 @@ def translated (D : ContinuationData form) (sign : ℝ) : SmoothFamily form := b
       complexStructure := D.complexStructure.comp ⟨f, hf⟩
       tame q x v hv := by
         simpa only [ContMDiffAlmostComplexStructureFamily.tangentEndomorphism,
-          ContMDiffAlmostComplexStructureFamily.comp_toEndomorphism_apply] using D.tame (f q) x v hv
+          ContMDiffAlmostComplexStructureFamily.comp_toEndomorphism_apply, ContMDiffMap.coeFn_mk] using D.tame (f q) x v hv
       invariant q x v w := by
         simpa only [ContMDiffAlmostComplexStructureFamily.tangentEndomorphism,
-          ContMDiffAlmostComplexStructureFamily.comp_toEndomorphism_apply] using
+          ContMDiffAlmostComplexStructureFamily.comp_toEndomorphism_apply, ContMDiffMap.coeFn_mk] using
           D.invariant (f q) x v w }
 
 theorem translated_agrees (D : ContinuationData form) (sign R : ℝ) (z : R2) :
-    AgreesAt ((translated D sign).data R) D z (z.1 + sign * R, z.2) :=
-  ⟨fun _ ↦ rfl, fun _ ↦ rfl⟩
+    AgreesAt ((translated D sign).data R) D z (z.1 + sign * R, z.2) := by
+  constructor
+  · intro x
+    rfl
+  · intro x
+    rw [data_structure]
+    simp only [translated, ContMDiffAlmostComplexStructureFamily.tangentEndomorphism,
+      ContMDiffAlmostComplexStructureFamily.comp_toEndomorphism_apply, ContMDiffMap.coeFn_mk]
 
 theorem freeze_compatible (F : SmoothFamily form) (q : ℝ × R2) :
     form.Compatible (F.complexStructure.freezeSmooth q) := by
