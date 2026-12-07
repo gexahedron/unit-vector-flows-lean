@@ -74,7 +74,7 @@ variable {E H N : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- A common full-product area allowance for both actual clock orientations,
 all nonnegative necks and all original smooth boundary paths in the same
 horizontal window. The constant precedes every one of these choices. -/
-theorem exists_uniform_orientedRoundTrip_fullArea_bound (ω : SmoothTwoForm I N)
+theorem exists_uniform_orientedRoundTrip_fullArea_bound (form : SmoothTwoForm I N)
     {σ₀ σ₁ η : ℝ → ℝ}
     (h₀ : ContDiff ℝ ∞ σ₀) (h₁ : ContDiff ℝ ∞ σ₁)
     (hη : ContDiff ℝ ∞ η) (hmono : Monotone η)
@@ -85,7 +85,7 @@ theorem exists_uniform_orientedRoundTrip_fullArea_bound (ω : SmoothTwoForm I N)
         (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod I) ∞ boundary →
       ∀ {a b : ℝ}, a ≤ b →
       (∀ s ∈ Icc a b, (boundary s).1.1.re ∈ Icc (-R) R) →
-      |fullArea ω σ₀ σ₁ (orientedRoundTrip forward η T) boundary a b| ≤ B := by
+      |fullArea form σ₀ σ₁ (orientedRoundTrip forward η T) boundary a b| ≤ B := by
   obtain ⟨B, hB, hbound⟩ := exists_primitive_bound h₀.continuous h₁.continuous R
   refine ⟨4 * B, by positivity, fun forward T hT boundary hb a b hab hwindow ↦ ?_⟩
   have hx : ContDiff ℝ 1 (fun s ↦ (boundary s).1.1.re) :=
@@ -94,7 +94,7 @@ theorem exists_uniform_orientedRoundTrip_fullArea_bound (ω : SmoothTwoForm I N)
         (by simp)
   have hc := contDiff_orientedRoundTrip hη forward T
   have hη1 : ContDiff ℝ 1 η := hη.of_le (by simp)
-  rw [fullArea_eq_planar ω h₀ h₁ hc hb]
+  rw [fullArea_eq_planar form h₀ h₁ hc hb]
   apply (abs_collarArea_le (h₀.of_le (by simp)) (h₁.of_le (by simp))
     (hc.of_le (by simp)) hx hab hB.le
     (fun s _ ↦ ?_) (fun s hs ↦ hbound ((boundary s).1.1.re) (hwindow s hs))
