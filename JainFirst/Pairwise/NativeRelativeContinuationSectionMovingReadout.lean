@@ -3,6 +3,7 @@ module
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingTube
 public import JainFirst.Pairwise.NativeSelectedContinuationSectionReadout
 import all JainFirst.Floer.V4.PairExistence.CompactFiberDerivative
+import all JainFirst.Floer.V4.PairExistence.StationarySphereFrameNorm
 
 /-!
 # The retained finite readout under the actual relative boundary motion
@@ -69,7 +70,7 @@ theorem inclusion_mem_ambientSphereOpen (x : Target) :
     ⟨ne_zero_of_mem_unit_sphere x.1.2.1,
       ne_zero_of_mem_unit_sphere x.1.2.2,
       fun d ↦ ne_zero_of_mem_unit_sphere (x.2 d)⟩
-  simpa only [ambientSphereOpen, Set.mem_setOf_eq,
+  simpa only [ambientSphereOpen, Set.mem_ofPred_eq,
     cobordismFixedBoundary_fullAmbientInclusion, cobordismFixedBoundary_prodAmbient_apply,
     cobordismFixedBoundary_sphereInclusion, cobordismFixedBoundary_sphereProductInclusion,
     SmoothEmbedding.coe_ofIsSmoothEmbedding, sphereProductInclusion] using h

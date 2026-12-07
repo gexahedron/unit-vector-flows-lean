@@ -100,10 +100,10 @@ theorem exists_compactRelative_nativeContinuationSection
             (selectedCompactRelativeData Qf Qr bf br p.1 p.2) (C.tube.map b) z = 0) ∧
       (∀ b ∈ C.tube.region, ∀ p ∈ compactNeckNeighborhood p₀.1,
         Ψ (b, p) = 0 → ∀ᵐ z ∂ν, let ξ := C.tube.fullBoundedValue b z
-          coordinateWeakDerivative b z (1, 0) +
+          SpatialStripTube.coordinateWeakDerivative b z (1, 0) +
             C.tube.continuationPrincipalInFrame
               (selectedCompactRelativeData Qf Qr bf br p.1 p.2) z ξ
-                (coordinateWeakDerivative b z (0, 1)) +
+                (SpatialStripTube.coordinateWeakDerivative b z (0, 1)) +
             C.tube.continuationZerothResidualInFrame
               (selectedCompactRelativeData Qf Qr bf br p.1 p.2) z ξ = 0) := by
   obtain ⟨C⟩ := exists_fixedSphereProductReadout j₀ j₁ u hδ hEnd
