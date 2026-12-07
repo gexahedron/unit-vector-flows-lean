@@ -155,7 +155,7 @@ theorem contMDiff_collar {σ₀ σ₁ clock : ℝ → ℝ}
     ContMDiff 𝓘(ℝ, ℝ × ℝ) (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod I) ∞ (collar σ₀ σ₁ clock boundary) := by
   have hb' : ContMDiff 𝓘(ℝ, ℝ × ℝ) (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod I) ∞
       (fun q : ℝ × ℝ ↦ boundary q.1) :=
-    hb.comp contMDiff_fst
+    hb.comp (show ContDiff ℝ ∞ (fun q : ℝ × ℝ ↦ q.1) from contDiff_fst).contMDiff
   have hz : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℂ) ∞
       (fun q : ℝ × ℝ ↦ (boundary q.1).1.1) :=
     contMDiff_fst.comp (contMDiff_fst.comp hb')
