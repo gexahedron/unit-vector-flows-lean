@@ -73,10 +73,10 @@ theorem data_eq_of_agreesAt {D D' : ContinuationData form}
   · ext q
     exact (h q.1).1 q.2
   · apply ContMDiffAlmostComplexStructureFamily.ext
-    intro q v
+    rintro ⟨z, x⟩ v
     simpa only [ContMDiffAlmostComplexStructureFamily.tangentEndomorphism] using
-      congrArg (fun L : TangentSpace I q.2 →L[ℝ] TangentSpace I q.2 ↦ L v)
-        ((h q.1).2 q.2)
+      congrArg (fun L : TangentSpace I x →L[ℝ] TangentSpace I x ↦ L v)
+        ((h z).2 x)
 
 variable [FiniteDimensional ℝ E]
 
