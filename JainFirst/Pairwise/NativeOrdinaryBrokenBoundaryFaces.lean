@@ -5,6 +5,7 @@ public import JainFirst.Pairwise.NativeOrdinaryCurvedBoundary
 public import JainFirst.Pairwise.NativeSelectedStageChainFredholm
 public import JainFirst.Pairwise.NativeSelectedStageIsolatedIndex
 import all JainFirst.Pairwise.NativeRestoredStageCorrectionFinite
+import all JainFirst.Floer.StripTopologyCore
 
 /-!
 # Actual ordinary corrections in the original class-labelled interior
@@ -124,7 +125,13 @@ theorem nativeStrip_index_two
     rfl
   have hIndex := energy_sub_sum_eq_pi_mul_selectedSection_index_defect
     G φ P hw b.1.property (A.nativeStrip b R hR) inputs outputs pieces rfl hMatch rfl
-  simp only [Fin.sum_univ_two] at hIndex
+  change (A.nativeStrip b R hR).energy - (∑ i : Fin 2, (pieces i).energy) =
+      Real.pi *
+        (((selectedSection G φ P hw b.1.property (A.nativeStrip b R hR)).linearization.index -
+          ∑ i : Fin 2,
+            (selectedSection G φ P hw b.1.property (pieces i)).linearization.index : ℤ) : ℝ)
+    at hIndex
+  rw [Fin.sum_univ_two, Fin.sum_univ_two] at hIndex
   change (A.nativeStrip b R hR).energy -
       (b.leftRepresentative.val.energy + b.rightRepresentative.val.energy) = Real.pi *
       (((selectedSection G φ P hw b.1.property (A.nativeStrip b R hR)).linearization.index -
