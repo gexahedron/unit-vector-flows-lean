@@ -1,7 +1,7 @@
 module
 
 public import JainFirst.Pairwise.NativeRelativeContinuationCompact
-public import JainFirst.Unconditional.ContinuationData.CompactPairs
+public import JainFirst.Unconditional.ContinuationData.Interfaces
 import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
 
 /-!
