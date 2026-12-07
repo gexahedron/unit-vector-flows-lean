@@ -87,6 +87,7 @@ theorem nativeParameter_readout_of_coefficients
     ext b
     simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply,
       ContinuousLinearMap.coprod_apply, _root_.map_zero, zero_add]
+    exact Filter.EventuallyEq.rfl
   have hActual : HasFDerivAt (fun b : Λ ↦ Ψ (0, b)) B a₀ := by
     simpa only [hBlock, Function.comp_def] using hDeriv.comp a₀ hInsert
   have hSame : dParam = B := hParamDeriv.unique hActual
