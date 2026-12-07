@@ -94,7 +94,8 @@ theorem selectedRelative_diagonal_invariantArea_cuts
     (Ksecond : Family G φ edge hRef Up hUp hR WB s axes Datum (!forward))
     (bfirst bsecond : HilbertParameters)
     (input output : HamiltonianChord Datum
-      (movingLowerTrack G edge hRef Up hUp WB axes forward chordStart) FixedUpper) :
+      (NativeCylindricalSelectedComparison.movingLowerTrack
+        G edge hRef Up hUp WB axes forward chordStart) FixedUpper) :
     ∃ (n : ℕ) (ψminus ψplus : PartialDiffeomorph I 𝓘(ℝ, BoundaryCoordinates n)
       Target (BoundaryCoordinates n) ∞),
       ∀ (T : ℕ → ℝ) (hT : ∀ m, 0 ≤ T m)
