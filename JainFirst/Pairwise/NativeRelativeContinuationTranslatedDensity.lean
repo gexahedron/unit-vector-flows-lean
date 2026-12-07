@@ -66,8 +66,9 @@ theorem sourceTranslatedData_structure (D : ContinuationData form)
     (a : ℝ) (z : R2) (x : M) :
     (sourceTranslatedData D a).complexStructure.tangentEndomorphism (z, x) =
       D.complexStructure.tangentEndomorphism ((z.1 + a, z.2), x) := by
-  simpa only [sourceTranslatedData, mul_one] using
-    (SmoothFamily.translated_agrees D a 1 z).2 x
+  have h : AgreesAt ((SmoothFamily.translated D a).data 1) D z (z.1 + a, z.2) := by
+    simpa only [mul_one] using SmoothFamily.translated_agrees D a 1 z
+  exact h.2 x
 
 /-- Source translation does not alter the target derivative of a Hamiltonian. -/
 theorem sourceTranslatedData_direction (D : ContinuationData form) (a : ℝ)
@@ -85,6 +86,7 @@ source-target space, so it preserves compact support. -/
 def hamiltonianSourceShift (a : ℝ) : (R2 × M) ≃ₜ (R2 × M) :=
   (Homeomorph.addRight (a, (0 : ℝ))).prodCongr (Homeomorph.refl M)
 
+omit [IsManifold I ∞ M] in
 theorem shiftHamiltonian_eq_comp (K : ContinuationHamiltonian I M) (a : ℝ) :
     (shiftHamiltonian K a : R2 × M → ℝ) = K ∘ hamiltonianSourceShift (M := M) a := by
   funext q
@@ -92,12 +94,14 @@ theorem shiftHamiltonian_eq_comp (K : ContinuationHamiltonian I M) (a : ℝ) :
   change K ((s + a, t), x) = K ((s + a, t + 0), x)
   rw [add_zero]
 
+omit [IsManifold I ∞ M] in
 theorem shiftHamiltonian_hasCompactSupport (K : ContinuationHamiltonian I M)
     (hK : HasCompactSupport (K : R2 × M → ℝ)) (a : ℝ) :
     HasCompactSupport (shiftHamiltonian K a : R2 × M → ℝ) := by
   rw [shiftHamiltonian_eq_comp]
   exact hK.comp_homeomorph _
 
+omit [IsManifold I ∞ M] in
 theorem shiftHamiltonian_shift_neg (K : ContinuationHamiltonian I M) (a : ℝ) :
     shiftHamiltonian (shiftHamiltonian K a) (-a) = K := by
   ext q
@@ -136,12 +140,16 @@ theorem sourceTranslatedFrame_continuousOn
       (fun z ↦ (⟨stripMap u (ρ z), vp z⟩ : TangentBundle I M)) Ω := by
     have hc := hv.comp (continuous_id.sub continuous_const).continuousOn
       (show MapsTo (fun z : ℂ ↦ z - (a : ℂ)) (Ω : Set ℂ) (sourceTranslatedOpen a Ω) from
-        fun z hz ↦ by simpa only [sourceTranslatedOpen, mem_preimage, sub_add_cancel] using hz)
-    simpa only [stripMap_compactStripShift_complex, sub_add_cancel, vp] using hc
+        fun z hz ↦ by
+          change z - (a : ℂ) + (a : ℂ) ∈ (Ω : Set ℂ)
+          simpa only [sub_add_cancel] using hz)
+    simpa only [Function.comp_apply, Pi.sub_apply, id_eq,
+      stripMap_compactStripShift_complex, sub_add_cancel, vp] using hc
   have hf := (hframe vp hvp).comp (continuous_id.add continuous_const).continuousOn
     (show MapsTo (fun z : ℂ ↦ z + (a : ℂ)) (sourceTranslatedOpen a Ω) (Ω : Set ℂ) from
       fun _ hz ↦ hz)
-  simpa only [sourceTranslatedFrame, vp, add_sub_cancel_right] using hf
+  simpa only [Function.comp_apply, Pi.add_apply, id_eq,
+    sourceTranslatedFrame, vp, add_sub_cancel_right] using hf
 
 theorem sourceTranslatedFrame_direction
     {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -159,6 +167,7 @@ theorem sourceTranslatedFrame_direction
 
 /-- The whole topological support of a physical localized Hamiltonian is
 translated back to the original source core. -/
+omit [IsManifold I ∞ M] in
 theorem shiftHamiltonian_localized_support
     (K : ContinuationHamiltonian I M) (a : ℝ) {W : Set ℂ}
     (hK : tsupport (K : R2 × M → ℝ) ⊆ (ρ '' W) ×ˢ univ) :
@@ -174,7 +183,7 @@ theorem shiftHamiltonian_localized_support
   · change ((z - (a : ℂ)).re, (z - (a : ℂ)).im) = (s, t)
     have hre := congrArg Prod.fst heq
     have him := congrArg Prod.snd heq
-    simp only [Prod.fst, Prod.snd, add_zero] at hre him
+    simp only [add_zero] at hre him
     simp only [Complex.sub_re, Complex.sub_im, Complex.ofReal_re, Complex.ofReal_im, sub_zero]
     exact Prod.ext (by rw [hre, add_sub_cancel_right]) him
 
@@ -221,9 +230,11 @@ theorem sourceTranslated_dense_directions (D : ContinuationData form) (a : ℝ)
   filter_upwards [hb ε hε] with n hn
   intro z hz
   have hz' : z - (a : ℂ) ∈ sourceTranslatedOpen a Ω := by
-    simpa only [sourceTranslatedOpen, mem_preimage, sub_add_cancel] using hz
+    change z - (a : ℂ) + (a : ℂ) ∈ (Ω : Set ℂ)
+    simpa only [sub_add_cancel] using hz
   have h := hn (z - (a : ℂ)) hz'
-  simpa only [sourceTranslatedFrame_direction, sub_add_cancel, shiftHamiltonian_shift_neg] using h
+  simp only [sourceTranslatedFrame_direction, shiftHamiltonian_shift_neg] at h
+  exact (sub_add_cancel z (a : ℂ)) ▸ h
 
 /-- The original frame estimate also transfers to each translated source
 core. Its constant may depend on the fixed neck, actual datum and frame. -/
@@ -243,9 +254,11 @@ theorem sourceTranslated_frame_direction_bound (D : ContinuationData form) (a : 
     (sourceTranslatedFrame a u frame) (sourceTranslatedFrame_continuousOn a u frame hframe)
   refine ⟨C, hC, fun b z hz ↦ ?_⟩
   have hz' : z - (a : ℂ) ∈ sourceTranslatedOpen a Ω := by
-    simpa only [sourceTranslatedOpen, mem_preimage, sub_add_cancel] using hz
-  simpa only [sourceTranslatedFrame_direction, sub_add_cancel] using
-    (hb b (z - (a : ℂ))).2 hz'
+    change z - (a : ℂ) + (a : ℂ) ∈ (Ω : Set ℂ)
+    simpa only [sub_add_cancel] using hz
+  have h := (hb b (z - (a : ℂ))).2 hz'
+  rw [sourceTranslatedFrame_direction] at h
+  exact (sub_add_cancel z (a : ℂ)) ▸ h
 
 
 section MovingPair
