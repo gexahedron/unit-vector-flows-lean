@@ -5,6 +5,7 @@ public import JainFirst.Pairwise.NativeRelativeContinuationCompactCore
 public import JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeSupport
 public import JainFirst.Floer.CompactStripShift
 import Mathlib.Topology.Algebra.Support
+import Mathlib.Tactic.Ring
 import all JainFirst.Floer.StripDomain
 import all JainFirst.Pairwise.HamiltonianImageContinuationVariation
 
