@@ -31,8 +31,6 @@ variable {E H N : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-local notation "IA" =>
-  ((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod I
 local notation "A" => CobordismFixedBoundaryAmbient N
 
 variable {form : SmoothTwoForm
