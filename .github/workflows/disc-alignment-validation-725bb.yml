@@ -92,6 +92,101 @@ jobs:
             --proof-root "$DISC_ALIGNMENT_PROOF_ROOT" --work-root "$DISC_ALIGNMENT_WORK_ROOT" \
             2>&1 | tee "$DISC_ALIGNMENT_WORK_ROOT/build-console.log"
 
+      - name: Record direct sorry diagnostics from an isolated exact NodeBounds copy
+        id: nodebounds-diagnostic
+        if: always() && steps.prepare.outcome == 'success' && steps.validation.outcome == 'failure'
+        timeout-minutes: 15
+        run: |
+          python3 - <<'PYDIAG'
+          import hashlib, importlib.util, json, os, pathlib, subprocess, time, types
+          control = pathlib.Path('automation/tools/lean/disc-alignment-validation-725bb/verify_disc_alignment.py').absolute()
+          spec = importlib.util.spec_from_file_location('disc_alignment_diagnostic_control', control)
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          args = types.SimpleNamespace(plan=os.environ['DISC_ALIGNMENT_PLAN'],
+              proof_root=os.environ['DISC_ALIGNMENT_PROOF_ROOT'], work_root=os.environ['DISC_ALIGNMENT_WORK_ROOT'])
+          job = module.Verification(args)
+          job.load()
+          job.verify_sources()
+          source = job.repo / 'JainFirst/Unconditional/DiscAlignedPreglue/NodeBounds.lean'
+          source_bytes = source.read_bytes()
+          source_sha256 = hashlib.sha256(source_bytes).hexdigest()
+          module.require(source_sha256 == job.plan['source_sha256']['JainFirst/Unconditional/DiscAlignedPreglue/NodeBounds.lean'],
+              'Diagnostic original source differs from the exact published proof')
+          trailer = '\n/-!\nDIAGNOSTIC ONLY. Append to an exact copy of NodeBounds.lean, with the single\nadditional `import Lean` in that copy\'s import header. Keep warningAsError\nenabled. This trailer neither repairs nor accepts any declaration and defines\nno mathematical axiom or theorem. The original strict result remains decisive.\n-/\n\nopen Lean Elab Command\n\nrun_cmd do\n  let fullEnv := (← getEnv).setExporting false\n  let names : Array Name := #[\n    `JainFirst.Unconditional.DiscRightInverse.nodeBoundsExponentInst,\n    `JainFirst.Unconditional.DiscRightInverse.exists_frameInverse_uniform_bound,\n    `JainFirst.Unconditional.DiscRightInverse.exists_nodeEvaluation_uniform_bound,\n    `JainFirst.Unconditional.DiscRightInverse.exists_faceNodeEvaluation_uniform_bound,\n    `JainFirst.Unconditional.DiscRightInverse.frameInverse,\n    `JainFirst.Unconditional.DiscRightInverse.nodeEvaluation,\n    `JainFirst.Unconditional.DiscRightInverse.norm_nodeEvaluation_le,\n    `JainFirst.Unconditional.DiscRightInverse.pointValue,\n    `JainFirst.Unconditional.DiscRightInverse.norm_pointValue_le,\n    `JainFirst.Unconditional.SelectedSection.CompletedPhysicalSection,\n    `JainFirst.Unconditional.SelectedSection.CompletedPhysicalSection.realized,\n    `JainFirst.Unconditional.SelectedSection.CompletedPhysicalSection.chart,\n    `JainFirst.Unconditional.SelectedSection.CompletedPhysicalSection.tube,\n    `JainFirst.NativeInterface.V2.StripSectionChart.SectionRealized,\n    `JainFirst.NativeInterface.V2.SpatialStripTube.spatialSectionChart,\n    `JainFirst.NativeInterface.V2.SpatialStripTube.zero_mem_region,\n    `JainFirst.NativeInterface.V2.StripValueTube.zero_mem_region,\n    `ContinuousLinearMap.opNorm_le_bound,\n    `ContinuousLinearEquiv.apply_symm_apply]\n  logInfo "NODE_BOUNDS_DIAGNOSTIC_BEGIN: strict diagnostic only; no proof acceptance"\n  for name in names do\n    match fullEnv.find? name with\n    | none =>\n      let row := Json.mkObj [\n        ("declaration", toJson name.toString),\n        ("status", toJson "MISSING")]\n      logInfo m!"NODE_BOUNDS_DIAGNOSTIC {row.compress}"\n    | some info =>\n      let value? : Option Expr := match info with\n        | .defnInfo value => some value.value\n        | .thmInfo value => some value.value\n        | .opaqueInfo value => some value.value\n        | _ => none\n      let valueHasSorry := value?.map Expr.hasSorry\n      let row := Json.mkObj [\n        ("declaration", toJson name.toString),\n        ("status", toJson "FOUND"),\n        ("type_has_sorry", toJson info.type.hasSorry),\n        ("value_has_sorry", toJson valueHasSorry)]\n      logInfo m!"NODE_BOUNDS_DIAGNOSTIC {row.compress}"\n      if info.type.hasSorry then\n        withOptions (fun options =>\n            (options.setBool `pp.explicit true).setBool `pp.proofs true) do\n          logInfo m!"NODE_BOUNDS_CONTAMINATED_TYPE {name}: {info.type}"\n      let expressions : Array (String × Expr) := #[ ("type", info.type) ]\n      let expressions := match value? with\n        | none => expressions\n        | some value => expressions.push ("value", value)\n      for (part, expression) in expressions do\n        if expression.hasSorry then\n          liftTermElabM do\n            withoutExporting do\n              let count ← IO.mkRef (0 : Nat)\n              Meta.forEachSorryM expression fun term => do\n                let index ← count.get\n                count.set (index + 1)\n                if index < 8 then\n                  let type ← Meta.inferType term\n                  withOptions (fun options => options.setBool `pp.sorrySource true) do\n                    logInfo m!"NODE_BOUNDS_SORRY {name} {part} #{index}: synthetic={term.isSyntheticSorry}; term={term}; inferred_type={type}"\n              let total ← count.get\n              logInfo m!"NODE_BOUNDS_SORRY_COUNT {name} {part}: {total}; printed at most 8"\n      try\n        let axioms ← collectAxioms name\n        let row := Json.mkObj [\n          ("declaration", toJson name.toString),\n          ("axioms", toJson (axioms.map Name.toString))]\n        logInfo m!"NODE_BOUNDS_AXIOMS {row.compress}"\n      catch error =>\n        logInfo m!"NODE_BOUNDS_AXIOM_QUERY_ERROR {name}: {error.toMessageData}"\n  logInfo "NODE_BOUNDS_DIAGNOSTIC_END: no outputs from this copy may be adopted"\n\n/- Resolve the tangent-model cast using the same opens as the exact source;\nits fully qualified namespace is deliberately not guessed here. -/\n#print axioms tangentSpaceCastModel\n'.encode('utf-8')
+          module.require(hashlib.sha256(trailer).hexdigest() == 'a82330da50ce54dcb0ba319a8db3df6f208d7739afa8f2fa3e74d69aa5ba7ce1', 'Diagnostic trailer differs from reviewed bytes')
+          header = b'module\n'
+          module.require(source_bytes.startswith(header), 'Unexpected source module header')
+          probe_bytes = header + b'import Lean\n' + source_bytes[len(header):] + trailer
+          root = job.evidence / 'diagnostics/nodebounds'
+          root.mkdir(parents=True, exist_ok=False)
+          original = root / 'NodeBounds.original.lean'
+          probe = root / 'NodeBoundsDiagnostic.lean'
+          module.require(probe.stem not in {name.rsplit('.', 1)[-1] for name in job.required}, 'Diagnostic module name collides with an owned root')
+          module.atomic_bytes(original, source_bytes)
+          module.atomic_bytes(root / 'trailer.lean', trailer)
+          module.atomic_bytes(probe, probe_bytes)
+          command = [str(job.lean), *module.FLAGS, str(probe)]
+          module.require('-o' not in command and '-i' not in command, 'Diagnostic may not write proof output parts')
+          module.require(not any('TOKEN' in key for key in job.env), 'Diagnostic compiler environment contains a token')
+          normal_result = job.evidence / 'build-result.json'
+          normal_result_sha256 = module.sha(normal_result, force=True)
+          normal = module.read_json(normal_result)
+          module.require(normal['all_checks_passed'] is False, 'Diagnostic must follow an actual failed normal proof gate')
+          record = {
+              'schema': 'disc-alignment-nodebounds-diagnostic/v1',
+              'run_identity': job.identity, 'command': command, 'cwd': str(probe.parent),
+              'compiler_sha256': module.sha(job.lean, force=True),
+              'original_source': module.file_record(original), 'published_source_sha256': source_sha256,
+              'diagnostic_source': module.file_record(probe), 'diagnostic_module': probe.stem,
+              'trailer': module.file_record(root / 'trailer.lean'), 'added_header_imports': ['Lean'],
+              'construction': 'Original source bytes, with exactly import Lean added after module; exact reviewed trailer appended',
+              'LEAN_PATH': job.env['LEAN_PATH'], 'LEAN_NUM_THREADS': job.env['LEAN_NUM_THREADS'],
+              'compiler_environment_contains_token': False, 'warningAsError': True,
+              'normal_build_result_sha256': normal_result_sha256, 'original_normal_build_result': normal,
+              'diagnostic_outputs_adopted': 0, 'proof_acceptance': False,
+              'admission': module.resource_sample(job.work), 'started_unix': time.time(),
+              'scope': 'Diagnostic only. Original strict failure remains unchanged; no diagnostic output or result is proof acceptance.'}
+          receipt = root / 'diagnostic.json'
+          log = root / 'compiler.log'
+          module.write_json(receipt, record)
+          print('NODE_BOUNDS_DIAGNOSTIC_COMMAND ' + json.dumps(command), flush=True)
+          print('NODE_BOUNDS_DIAGNOSTIC_SOURCE ' + json.dumps(record['diagnostic_source']), flush=True)
+          try:
+              module.require(record['compiler_sha256'] == module.COMPILER, 'Diagnostic compiler identity differs')
+              module.require(record['admission']['available_memory_mib'] >= 8192 and
+                  record['admission']['disk_free_bytes'] >= 1024 ** 3, 'Diagnostic compiler reserve unavailable')
+              with log.open('xb') as output:
+                  result = subprocess.run(command, cwd=probe.parent, env=job.env,
+                      stdin=subprocess.DEVNULL, stdout=output, stderr=subprocess.STDOUT, timeout=600)
+              record['exit_code'] = result.returncode
+              record['compiler_result_observed'] = True
+          except subprocess.TimeoutExpired as error:
+              record['compiler_result_observed'] = False
+              record['timed_out'] = True
+              record['timeout_seconds'] = 600
+              record['operational_error'] = repr(error)
+          except BaseException as error:
+              record['compiler_result_observed'] = False
+              record['operational_error'] = repr(error)
+              raise
+          finally:
+              record['finished_unix'] = time.time()
+              record['post_run'] = module.resource_sample(job.work)
+              record['original_source_unchanged'] = module.sha(source, force=True) == source_sha256
+              record['normal_build_result_unchanged'] = module.sha(normal_result, force=True) == normal_result_sha256
+              if log.is_file():
+                  record['log'] = module.file_record(log)
+                  print(log.read_text(errors='replace'), flush=True)
+              module.write_json(receipt, record)
+              print('NODE_BOUNDS_DIAGNOSTIC_RESULT ' + json.dumps(record, sort_keys=True), flush=True)
+          job.verify_sources()
+          module.require(record['original_source_unchanged'] and record['normal_build_result_unchanged'],
+              'Diagnostic changed original proof source or normal failure result')
+          # A recorded diagnostic exit is informational. The preceding validation step
+          # remains failed, and export still uses only its original strict receipts.
+          PYDIAG
+
       - name: Preserve raw receipts, exact output parts and dependency progress
         id: export
         if: always() && steps.proof-source.outcome == 'success'
