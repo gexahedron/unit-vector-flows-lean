@@ -44,17 +44,14 @@ theorem hasDerivAt_clock_parameter (T s : ℝ) :
     HasDerivAt (fun r : ℝ ↦ clock r s)
       (deriv Real.smoothTransition (s + T) +
         deriv Real.smoothTransition (s - T)) T := by
-  have hp := (Real.smoothTransition.contDiff.differentiable (by simp) (s + T)).hasDerivAt.comp T
+  have hp := ((Real.smoothTransition.contDiff (n := 1)).differentiable (by simp) (s + T)).hasDerivAt.comp T
     ((hasDerivAt_id T).const_add s)
-  have hm := (Real.smoothTransition.contDiff.differentiable (by simp) (s - T)).hasDerivAt.comp T
+  have hm := ((Real.smoothTransition.contDiff (n := 1)).differentiable (by simp) (s - T)).hasDerivAt.comp T
     ((hasDerivAt_id T).const_sub s)
   have h := hp.sub hm
-  have hfun : ((Real.smoothTransition ∘ fun q : ℝ ↦ s + id q) -
-      Real.smoothTransition ∘ fun q : ℝ ↦ s - id q) =
-      fun q : ℝ ↦ clock q s := by
-    funext q
-    rfl
-  rw [hfun] at h
+  change HasDerivAt (fun q : ℝ ↦ clock q s)
+    (deriv Real.smoothTransition (s + T) * 1 -
+      deriv Real.smoothTransition (s - T) * (-1)) T at h
   simpa only [mul_one, mul_neg_one, sub_neg_eq_add] using h
 
 theorem deriv_clock_parameter (T s : ℝ) :
