@@ -73,7 +73,6 @@ theorem allStage_square_of_compactifications
 /-- Construct the existing final finite-count witness on the actual
 canonical all-stage carriers.  Only the three remaining geometric
 conclusions are supplied; the other endpoint fields are derived. -/
-set_option pp.rawOnError true in
 def finiteCountWitness_of_compactifications
     (hflow : ∀ v, ∑ i : Fin 3, (f (φ v i).val.1 : K) = 0)
     (hbase : (counts ∅).matrixOver f = 0)
@@ -89,9 +88,15 @@ def finiteCountWitness_of_compactifications
   baseZero := hbase
   replaceEdge := by
     intro stage e he
-    have hDecEq : (inferInstance : DecidableEq E) = Classical.decEq E :=
-      Subsingleton.elim _ _
-    simpa only [hDecEq] using hcompare stage e he
+    have hInsert : (insert e stage : Finset E) =
+        @Insert.insert E (Finset E)
+          (@Finset.instInsert E (fun a b : E ↦ Classical.propDecidable (a = b))) e stage := by
+      ext x
+      simp only [Finset.mem_insert]
+    exact Eq.mp
+      (congrArg (fun s : Finset E ↦ EdgeComparison ((counts s).differentialOver f)
+        ((counts stage).differentialOver f)) hInsert)
+      (hcompare stage e he)
   finalHamiltonian := P.final_zero
 
 /-- The resulting witness retains the original datum at every stage,
