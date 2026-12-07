@@ -17,7 +17,7 @@ BASELINE_DAG='e9ac5bb44689935cf4003877ed00ab420ff7f910f30d0d664395ba8b71161d9d'
 HEAD_BRANCH='codex/ordinary-coherent-injectivity-validation-20261206-da69'
 BASE_BRANCH='main'
 # Final origin/public inventory is pinned before publication.
-EXPECTED_PUBLIC_HEADS = 34
+EXPECTED_PUBLIC_HEADS = 35
 
 def require(ok,msg):
     if not ok:raise RuntimeError(msg)
