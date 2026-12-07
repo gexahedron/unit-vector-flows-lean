@@ -75,8 +75,10 @@ theorem relativeData_central_hamiltonian_limit
     (hF : ∀ᶠ T : ℝ in atTop, (F T).hamiltonian (z, x) = Hlimit) :
     Tendsto (fun T : ℝ ↦ (relativeData Q F T c).hamiltonian (z, x))
       atTop (𝓝 Hlimit) := by
-  have hb : Tendsto (fun T : ℝ ↦ (F T).hamiltonian (z, x)) atTop (𝓝 Hlimit) :=
-    tendsto_const_nhds.congr' hF.symm
+  have hb : Tendsto (fun T : ℝ ↦ (F T).hamiltonian (z, x)) atTop (𝓝 Hlimit) := by
+    apply tendsto_const_nhds.congr'
+    filter_upwards [hF] with T hT
+    exact hT.symm
   have hd := tendsto_relativeScale_zero.mul_const (Q.perturbation c (z, x))
   simpa only [relativeData_hamiltonian, zero_mul, sub_zero] using hb.sub hd
 
