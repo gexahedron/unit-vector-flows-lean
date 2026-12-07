@@ -47,19 +47,17 @@ local notation "Chord" => mixedStageChord G (P.data stage) stage
 local notation "C" => NativeRestoredStage.retainedRegular_properStageCounts
   G φ P hw hRegular stage hs
 
-local instance ordinaryPaperChordFintype : Fintype Chord := C.chords
-local instance ordinaryPaperRigidFintype (x y : Chord) : Fintype (IsolatedStrip x y) :=
-  C.rigid x y
-
 /-- Direct finite count of the manuscript's arrow `negative → positive`,
 with row `positive`, column `negative`, and unchanged native coefficients. -/
-def paperCountMatrix : Matrix Chord Chord K := fun positive negative ↦
-  ∑ q : IsolatedStrip positive negative, (stageModuliWeight G φ f q.val : K)
+def paperCountMatrix : Matrix Chord Chord K := by
+  letI := (C).rigid
+  exact fun positive negative ↦
+    ∑ q : IsolatedStrip positive negative, (stageModuliWeight G φ f q.val : K)
 
 /-- The directly defined paper count is the native matrix transpose,
 solely because the endpoints occupy opposite row/column positions. -/
 theorem paperCountMatrix_eq_transpose :
-    paperCountMatrix G φ P hw hRegular hs f = (C.matrixOver f).transpose := rfl
+    paperCountMatrix G φ P hw hRegular hs f = ((C).matrixOver f).transpose := rfl
 
 /-- Each original strip in a paper matrix entry has the claimed
 physical asymptotic ends, without reversing its source or class. -/
@@ -74,9 +72,13 @@ theorem paperCountMatrix_representative_ends
 manuscript convention, with the same lower and upper potentials. -/
 theorem paperCountMatrix_square_eq_diagonal_of_compactification [CharP K 2]
     (hcompact : BoundaryCompactification G φ P hw hs) :
+    letI : DecidableEq Chord := Classical.decEq _
+    letI := (C).chords
     paperCountMatrix G φ P hw hRegular hs f * paperCountMatrix G φ P hw hRegular hs f =
       Matrix.diagonal (fun input : Chord ↦
         lowerPotential G φ P f input + upperPotential G φ P f input) := by
+  let _ : DecidableEq Chord := Classical.decEq _
+  let _ := (C).chords
   rw [paperCountMatrix_eq_transpose, ← Matrix.transpose_mul,
     matrix_square_eq_diagonal_of_compactification G φ P hw hRegular hs f hcompact,
     Matrix.diagonal_transpose]
@@ -86,14 +88,17 @@ square zero, under exactly the original compactification premise. -/
 theorem paperCountMatrix_square_eq_zero_of_compactification [CharP K 2]
     (hflow : ∀ v, ∑ i : Fin 3, (f (φ v i).val.1 : K) = 0)
     (hcompact : BoundaryCompactification G φ P hw hs) :
+    letI := (C).chords
     paperCountMatrix G φ P hw hRegular hs f * paperCountMatrix G φ P hw hRegular hs f = 0 := by
+  let _ := (C).chords
   rw [paperCountMatrix_eq_transpose, ← Matrix.transpose_mul,
     matrix_square_eq_zero_of_compactification G φ P hw hRegular hs f hflow hcompact,
     Matrix.transpose_zero]
 
 /-- The paper's finite count as a linear differential. -/
-def paperDifferential : (Chord → K) →ₗ[K] (Chord → K) :=
-  (paperCountMatrix G φ P hw hRegular hs f).mulVecLin
+def paperDifferential : (Chord → K) →ₗ[K] (Chord → K) := by
+  letI := (C).chords
+  exact (paperCountMatrix G φ P hw hRegular hs f).mulVecLin
 
 /-- The paper differential squares to zero on the same full actual
 generator carrier, with no independently assumed square identity. -/
@@ -102,6 +107,7 @@ theorem paperDifferential_square_eq_zero_of_compactification [CharP K 2]
     (hcompact : BoundaryCompactification G φ P hw hs) :
     (paperDifferential G φ P hw hRegular hs f).comp
       (paperDifferential G φ P hw hRegular hs f) = 0 := by
+  let _ := (C).chords
   change (paperCountMatrix G φ P hw hRegular hs f).mulVecLin.comp
     (paperCountMatrix G φ P hw hRegular hs f).mulVecLin = 0
   rw [← Matrix.mulVecLin_mul,
