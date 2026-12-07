@@ -53,7 +53,7 @@ local notation "σ" => sphereProductForm (Dart E)
 
 section PhysicalSection
 
-variable {axes : Dart E → Vec3} {A : StripData σ} {stage : Finset E}
+variable {axes : Dart E → Vec3} {A : StripData (sphereProductForm (Dart E))} {stage : Finset E}
   {i o : mixedStageChord G A stage} {u : Strip A i o} {δ : ℝ}
 
 /-- The inverse frame of a retained physical section at its centre has one

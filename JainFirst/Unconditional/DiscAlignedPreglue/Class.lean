@@ -84,7 +84,7 @@ theorem exists_ordinaryAlignedLowerSmoothing_class_nhd_uniform
   have hC₁ : IsCompact (edgeStage s) := by
     rw [show edgeStage s = range B₁.embedding from hL₁]
     exact isCompact_range hV₁.2.1.isEmbedding.continuous
-  obtain ⟨ret⟩ := exists_stageSquareNeighborhoodRetracts G φ s
+  obtain ⟨ret⟩ := JainFirst.Pairwise.GraphCoefficients.exists_stageSquareNeighborhoodRetracts G φ s
   obtain ⟨ε₁, hε₁, r, hr, hclass⟩ :=
     exists_lowerDisc_class_nhd_uniform (IN := B₀.model) (j := B₀.embedding)
       ret hC₀ hC₁ hσ hV₀.2.1 hL₀ c.attachedDisc
@@ -125,7 +125,7 @@ theorem exists_ordinaryAlignedUpperSmoothing_class_nhd_uniform
   have hC₁ : IsCompact (edgeStage s) := by
     rw [show edgeStage s = range B₁.embedding from hL₁]
     exact isCompact_range hV₁.2.1.isEmbedding.continuous
-  obtain ⟨ret⟩ := exists_stageSquareNeighborhoodRetracts G φ s
+  obtain ⟨ret⟩ := JainFirst.Pairwise.GraphCoefficients.exists_stageSquareNeighborhoodRetracts G φ s
   obtain ⟨ε₁, hε₁, r, hr, hclass⟩ :=
     exists_upperDisc_class_nhd_uniform (IN := B₁.model) (j := B₁.embedding)
       ret hC₀ hC₁ hσ hV₁.2.1 hL₁ c.attachedDisc
