@@ -61,13 +61,11 @@ local notation "Compact" => NativeCylindricalReindex.Compact edge
 local notation "Icompact" => NativeCylindricalReindex.compactModel edge
 local notation "Iedge" => NativeCylindricalAdmissible.Model RD
 local notation "Medge" => CobordismFixedBoundaryAmbient (RD → UnitSphere)
-local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
-local notation "A" => retainedData hQ W p s b
 local notation "Λ" => HilbertParameters
 
 variable {forward : Bool}
-  (Kfirst : Family G φ edge hRef upper hUpper hR WB s a A forward)
-  (Ksecond : Family G φ edge hRef upper hUpper hR WB s a A (!forward))
+  (Kfirst : Family G φ edge hRef upper hUpper hR (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) forward)
+  (Ksecond : Family G φ edge hRef upper hUpper hR (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) (!forward))
   (bfirst bsecond : Λ)
 
 /-- Joint smoothness of the actual retained Hamiltonian in neck, relative
@@ -84,16 +82,16 @@ theorem selectedData_jointSmooth_hamiltonian :
 /-- Every original full native round-trip strip is confined in the same
 compact window, before the neck and relative parameter are chosen. -/
 theorem selectedData_uniform_confinement {T : ℝ} (hT : 0 ≤ T) (c : Λ)
-    {input output : HamiltonianChord A
-      (movingLowerTrack G edge hRef upper hUpper (WB) a forward chordStart)
+    {input output : HamiltonianChord (retainedData hQ W p s b)
+      (movingLowerTrack G edge hRef upper hUpper ((NativeCylindricalAdmissible.bufferedWindow W)) a forward chordStart)
       (upperBrane edge hR s).support}
     (u : ContinuationStrip
       (selectedData hQ W Kfirst Ksecond bfirst bsecond T c)
-      (lowerTrack G edge hRef upper hUpper (WB) a forward T)
+      (lowerTrack G edge hRef upper hUpper ((NativeCylindricalAdmissible.bufferedWindow W)) a forward T)
       (fun _ ↦ (upperBrane edge hR s).support) input.val output.val) :
     ∀ q : ChordInterval × ChordInterval,
       NativeCylindricalEdgeFirst.planarProjection RD (u.map q) ∈
-        cylindricalConfinementWindow (WB) := by
+        cylindricalConfinementWindow ((NativeCylindricalAdmissible.bufferedWindow W)) := by
   have : Fact (Module.finrank ℝ Vec3 = 2 + 1) := ⟨by simp [Vec3]⟩
   have : IsManifold (𝓡 2) ω UnitSphere :=
     EuclideanSpace.instIsManifoldSphere (n := 2) (E := Vec3)
@@ -101,14 +99,14 @@ theorem selectedData_uniform_confinement {T : ℝ} (hT : 0 ≤ T) (c : Λ)
     IsManifold.of_le (I := 𝓡 2) (M := UnitSphere) (m := ∞) (n := ω) le_top
   have : ∀ _ : RD, IsManifold (𝓡 2) ∞ UnitSphere := fun _ ↦ hSphere
   obtain ⟨hCh, _, hUp⟩ := boundary_window_bounds G edge hRef upper hUpper hR
-    (WB) s a forward A (retainedData_hamiltonian_zero hQ W s p b)
-    (R_w := (WB).C + 3) (B_w := (WB).H + 1) (by linarith) (by linarith)
+    ((NativeCylindricalAdmissible.bufferedWindow W)) s a forward (retainedData hQ W p s b) (retainedData_hamiltonian_zero hQ W s p b)
+    (R_w := ((NativeCylindricalAdmissible.bufferedWindow W)).C + 3) (B_w := ((NativeCylindricalAdmissible.bufferedWindow W)).H + 1) (by linarith) (by linarith)
   have hLow : ∀ (d : ChordInterval) (x : Medge),
-      x ∈ lowerTrack G edge hRef upper hUpper (WB) a forward T d →
-      |(NativeCylindricalEdgeFirst.planarProjection RD x).im| ≤ (WB).H + 1 ∧
-        ((WB).C + 3 < |(NativeCylindricalEdgeFirst.planarProjection RD x).re| →
+      x ∈ lowerTrack G edge hRef upper hUpper ((NativeCylindricalAdmissible.bufferedWindow W)) a forward T d →
+      |(NativeCylindricalEdgeFirst.planarProjection RD x).im| ≤ ((NativeCylindricalAdmissible.bufferedWindow W)).H + 1 ∧
+        (((NativeCylindricalAdmissible.bufferedWindow W)).C + 3 < |(NativeCylindricalEdgeFirst.planarProjection RD x).re| →
           (NativeCylindricalEdgeFirst.planarProjection RD x).im ∈
-            ({(WB).H, -(WB).H, 0, 8 * R * GraphTrace.horizontalTraceRotation.im,
+            ({((NativeCylindricalAdmissible.bufferedWindow W)).H, -((NativeCylindricalAdmissible.bufferedWindow W)).H, 0, 8 * R * GraphTrace.horizontalTraceRotation.im,
               -4 * R * GraphTrace.horizontalTraceRotation.im} : Finset ℝ)) := by
     intro d x hx
     rcases hx with ⟨⟨y, hy⟩, _⟩
@@ -117,21 +115,21 @@ theorem selectedData_uniform_confinement {T : ℝ} (hT : 0 ≤ T) (c : Λ)
       rw [← hy]
       rfl
     have him : (NativeCylindricalEdgeFirst.planarProjection RD x).im =
-        profile (WB) forward T d y := by
+        profile ((NativeCylindricalAdmissible.bufferedWindow W)) forward T d y := by
       change x.1.1.im = _
       rw [← hy]
       rfl
     rw [hre, him]
-    refine ⟨(profile_bound (WB) forward hT d y).trans (by linarith), fun hgt ↦ ?_⟩
-    have hgt' : (WB).C + 2 < |y| := by linarith
+    refine ⟨(profile_bound ((NativeCylindricalAdmissible.bufferedWindow W)) forward hT d y).trans (by linarith), fun hgt ↦ ?_⟩
+    have hgt' : ((NativeCylindricalAdmissible.bufferedWindow W)).C + 2 < |y| := by linarith
     rcases lt_abs.1 hgt' with hpos | hneg
-    · rw [(profile_horizontal_tails (WB) forward T d).2 y hpos.le]
+    · rw [(profile_horizontal_tails ((NativeCylindricalAdmissible.bufferedWindow W)) forward T d).2 y hpos.le]
       simp
-    · rw [(profile_horizontal_tails (WB) forward T d).1 y (by linarith)]
+    · rw [(profile_horizontal_tails ((NativeCylindricalAdmissible.bufferedWindow W)) forward T d).1 y (by linarith)]
       simp
   exact native_continuation_mem_window (NativeCylindricalEdgeFirst.planarProjection RD) u
-    ((WB).C + 3) ((WB).H + 1)
-    {(WB).H, -(WB).H, 0, 8 * R * GraphTrace.horizontalTraceRotation.im,
+    (((NativeCylindricalAdmissible.bufferedWindow W)).C + 3) (((NativeCylindricalAdmissible.bufferedWindow W)).H + 1)
+    {((NativeCylindricalAdmissible.bufferedWindow W)).H, -((NativeCylindricalAdmissible.bufferedWindow W)).H, 0, 8 * R * GraphTrace.horizontalTraceRotation.im,
       -4 * R * GraphTrace.horizontalTraceRotation.im}
     (hCh chordStart (Or.inl rfl) input)
     (hCh chordStart (Or.inl rfl) output)
@@ -140,7 +138,7 @@ theorem selectedData_uniform_confinement {T : ℝ} (hT : 0 ≤ T) (c : Λ)
       T c z x v (by
         intro hsmall
         exact hx (interior_subset
-          (tight_window_subset_interior_confinement (WB) hsmall))))
+          (tight_window_subset_interior_confinement ((NativeCylindricalAdmissible.bufferedWindow W)) hsmall))))
     (fun z x hx ↦ by
       rw [selectedData_exterior_zero_X hQ W Kfirst Ksecond bfirst bsecond T c z x hx,
         map_zero])
