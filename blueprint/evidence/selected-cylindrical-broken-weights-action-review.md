@@ -1,7 +1,5 @@
 # Prescribed broken weights: action review and boundary handoff
 
-Delivery scope: this tree contains the five weight sources only. The immutable joint acceptance describes the nine-source proof snapshot and is preserved as historical evidence. The [weight projection record](selected-cylindrical-broken-weights-projection.json) checks the 3,031 project sources reachable from these five roots. It does not claim that the four separate disc sources are present here or that this tree passed the complete joint verifier.
-
 ## Source and verification boundary
 
 Initial source/action review: `cd16bedc82c6adc1566bede64e8e80ce9182d708`.
@@ -172,7 +170,7 @@ In particular, this packet does not establish `FullConverges`,
 those predicates. It proves the previously missing original strip-class
 conservation needed in their actual boundary attachment.
 
-## Manuscript correspondence
+## Manuscript correspondence and secondary disc review
 
 The paper source is
 `paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex`.
@@ -187,3 +185,21 @@ then uses the weighted broken boundary for `d_U a + a d_W = 0`. The new theorem
 supplies the limiting class/weight step of that argument without claiming the
 remaining compactification or collar statements. No manuscript correction is
 required by this result.
+
+I also reviewed the other author's
+`JainFirst/Unconditional/DiscNonlinear/Scale.lean` and
+`JainFirst/Unconditional/DiscNonlinear/PhysicalJets.lean` independently. The
+positive smooth source factor, core denominator estimate, conformal
+fourth-power integrand identity, and composition with the original disc and
+Hamiltonian flow have the stated scope. The exact unscaled value `2/ε` is the
+longitudinal directional derivative. The physical estimates concern the open
+strip and fixed discs, or a finite family of fixed discs. They do not prove a
+uniform estimate over a continuous family of discs, a Sobolev equivalence, a
+nonlinear remainder estimate, an inverse, or a correction. The
+`nonlinear-estimates` action remains Open.
+
+The manuscript's regularity discussion uses a neighbourhood of a fixed strip
+`u` and a constant `C_{u,δ}`. It does not assert a uniform unscaled first-jet
+bound for a family of shrinking disc preglues. The explicit scale construction
+therefore addresses a formalization obligation rather than contradicting that
+fixed-chart statement.
