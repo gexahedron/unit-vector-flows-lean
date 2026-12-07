@@ -140,7 +140,8 @@
     "atomic/history/cyl-end-blocks-before.json": "aed260cfeb2a11f4ba7716c6bac48ec51d01c9a5d60aef5d4e8e0b1eaf1ccb03",
     "atomic/history/stage-coherent-corrections-before.json": "39b2a0c09f3efb4f52289437e817e40b9b4ce2d42b3379036abfeb444b5781cf",
     "atomic/history/native-continuation-universal-before.json": "5cca60f814cfd5a98ab82aa5dc976c4ce3a6f98185fcb75f32d88334478ecdf0",
-    "atomic/history/disc-residual-before.json": "1f74b03f4462dacd3fd2bdf33b40074a98c6bc3bca8365d56f81ae4db98b7ded"
+    "atomic/history/disc-residual-before.json": "1f74b03f4462dacd3fd2bdf33b40074a98c6bc3bca8365d56f81ae4db98b7ded",
+    "atomic/history/disc-face-index-before.json": "c1a11664f4ee2887073ab96ee44e451f26d54b474aa8003e7c1c8d057bca6648"
   },
   "policy": "One self-contained mathematical action per active node; retain only the chosen full-proof prerequisite closure. Preserve all old records, source references and formalizations outside the active diagram.",
   "counts": {
@@ -4837,6 +4838,50 @@
     "refereeCopy": {
       "path": "blueprint/evidence/disc-residual-referee.md",
       "sha256": "78a2a9ebf162953f8382ea4ea331562455f17a7ec5a5f91d98a59d8de88012b7"
+    }
+  },
+  "discFaceSmoothingIndex": {
+    "actions": [
+      "local-index-gluing--disc-face-index"
+    ],
+    "addedActions": [],
+    "statusChanges": {
+      "local-index-gluing--disc-face-index": "open -> proved"
+    },
+    "statusUnchanged": {},
+    "retiredActions": [],
+    "previousRecords": "atomic/history/disc-face-index-before.json",
+    "theorems": [
+      "JainFirst.Unconditional.DiscFaceIndex.selectedWeightOrder_discFaceSmoothing_indexTwo",
+      "JainFirst.Unconditional.DiscFaceIndex.ordinaryDiscFaceSmoothingIndexTwo",
+      "JainFirst.Unconditional.DiscFaceIndex.baseDiscFaceSmoothingIndexTwo",
+      "JainFirst.Unconditional.DiscFaceIndex.trineDiscFaceSmoothingIndexTwo",
+      "JainFirst.Unconditional.DiscClassSurgery.eventually_lowerDisc_class_of_close",
+      "JainFirst.Unconditional.DiscClassSurgery.eventually_upperDisc_class_of_close",
+      "JainFirst.Unconditional.DiscClassSurgery.exists_ordinaryLowerSmoothing_class_nhd",
+      "JainFirst.Unconditional.DiscClassSurgery.exists_ordinaryUpperSmoothing_class_nhd",
+      "JainFirst.Unconditional.DiscClassSurgery.exists_trineSmoothing_class_nhd"
+    ],
+    "sourceSha256": {
+      "JainFirst/Unconditional/DiscClassSurgery/Controls.lean": "ef04da2d9322fffbfbfac4a5269c4da68bc7f627d1016ddd2c9ec517cf2c9c76",
+      "JainFirst/Unconditional/DiscClassSurgery/General.lean": "7c20a39d4aedccea90ac479eaff7517117aaa0949697e82d8ce653379f3612ed",
+      "JainFirst/Unconditional/DiscClassSurgery/Uniform.lean": "2348f780b5dcd46cd5e3a651f9ef1a709a593374b230f9634ba8c99b348e8877",
+      "JainFirst/Unconditional/DiscClassSurgery/Ordinary.lean": "e71ae1962d0ebfd66fb32a2cc83be6eb7a4d48032cde6adfd444870f9b38bf2d",
+      "JainFirst/Unconditional/DiscClassSurgery/Trine.lean": "c8e35408bad3b31811b7b3351d6e490593dccaa25fb17abcc8f37c7c29b6fa05",
+      "JainFirst/Unconditional/DiscClassSurgery/Audit.lean": "103d25cdd1c0d18501b96b7142236b7f119fb2af9c4286bcf8c193f0bc2b94f6",
+      "JainFirst/Unconditional/DiscFaceIndex/SmoothingSelectedIndex.lean": "8aa834bb7a5d921ece449143ff9cc15e28acc29c0d2c3dade7e59918d3ee8bab",
+      "JainFirst/Unconditional/DiscFaceIndex/SmoothingBaseIndex.lean": "a6878672051c0d670882772aa711ff6afeb45c7c22fc8951a87d98612e1310e0",
+      "JainFirst/Unconditional/DiscFaceIndex/SmoothingTrineIndex.lean": "0e90bad2daebc8732b4cbffbe9c0b7573fbe9bfbb5b177394f11142efda7e7b1",
+      "JainFirst/Unconditional/DiscFaceIndex/SmoothingOrdinary.lean": "bf8e965f4b9466901318b5266fcf6e13ee8753e1dc95eccadb67d8d2cad28a97",
+      "JainFirst/Unconditional/DiscFaceIndex/SmoothingTrine.lean": "de157c8d7180938f27bf01e3f7d060bdd8728e8043ec801a7cc537c9a56c166f",
+      "JainFirst/Unconditional/DiscFaceIndex/Smoothing.lean": "7a2c43d6e4a7142d364314328a702afcca6395921be69e683c3728468ffc563c",
+      "JainFirst/Unconditional/DiscFaceIndex/SmoothingAudit.lean": "e0c4eacce9d80e5030656d76c61b9e4748e20401a80453303ed1b9758cf0e672"
+    },
+    "request": "Owner, 7 Dec 2026: \"Formalize some action (to formalized state) (checking of course that we formalize what is needed for the full formalization of the proof), update blueprint, commit and push.\" and, after the first action of the day, \"Yes, next one\".",
+    "scope": "local-index-gluing--disc-face-index changes status from Open to Formalized: a genuine native smoothing of a disc face is a native same-ended strip uniformly close to the published fibre preglue of the face, its original class is the stationary class plus the disc class by the published excision theorems, and its retained full index is two for Q = S and for every stage of every member, the empty stage included. Its title, statement and group do not change; three arrows from Formalized actions are added (face-pregluing, capped-weights--proper-stage-controls, local-index-gluing--base-stage); its evidence, files, assumptions and source checks are updated.",
+    "refereeCopy": {
+      "path": "blueprint/evidence/disc-face-index-referee.md",
+      "sha256": "8de9717010cffd8dc01f51a531cf4ca865c33338dd1a21ad3bf33b3c61563756"
     }
   }
 }
