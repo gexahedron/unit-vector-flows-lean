@@ -1,7 +1,7 @@
 module
 
 public import JainFirst.Pairwise.NativeRelativeContinuationMovingClock
-public import JainFirst.Unconditional.ContinuationData.CylindricalMoving
+public import JainFirst.Pairwise.NativeCylindricalSelectedComparisonGeometry
 
 /-!
 # Literal original tracks for both moving round trips
@@ -26,7 +26,7 @@ open JainFirst.Floer JainFirst.Floer.V4
   JainFirst.Pairwise.NativeCylindricalGraph
   JainFirst.Pairwise.NativeCylindricalReindex
   JainFirst.Pairwise.NativeCylindricalOriginalEnds
-  JainFirst.Unconditional.ContinuationData
+  JainFirst.Pairwise.NativeCylindricalSelectedComparison
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

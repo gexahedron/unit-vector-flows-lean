@@ -32,7 +32,6 @@ open JainFirst.Analysis JainFirst.Floer
   JainFirst.Pairwise.NativeRelativeContinuation
   JainFirst.Unconditional.CylindricalEndData
   JainFirst.Unconditional.CylindricalAlignedMembers
-  JainFirst.Unconditional.ContinuationData
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
