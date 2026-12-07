@@ -18,7 +18,9 @@ roots=sys.argv[1:] or g['roots']
 def ensure(mod):
  if mod.startswith('JainFirst.') and mod not in g['imports']:
   f=repo/(mod.replace('.','/')+'.lean')
-  p=subprocess.run([lean,'--run',t/'ImportHeaders.lean'],input=str(f)+'\n',text=True,capture_output=True,check=True)
+  if not f.is_file(): raise FileNotFoundError(f)
+  p=subprocess.run([lean,'--run',t/'ImportHeaders.lean'],input=str(f)+'\n',text=True,capture_output=True)
+  if p.returncode: raise RuntimeError(f'{mod} import-header parse failed: {p.stdout} {p.stderr}')
   result=json.loads(p.stdout)
   assert result['ok'],p.stdout
   g['imports'][mod]=result['imports']
