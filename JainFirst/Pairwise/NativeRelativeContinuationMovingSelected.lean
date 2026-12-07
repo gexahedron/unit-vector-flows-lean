@@ -62,13 +62,11 @@ local notation "Compact" => NativeCylindricalReindex.Compact edge
 local notation "Icompact" => NativeCylindricalReindex.compactModel edge
 local notation "Iedge" => NativeCylindricalAdmissible.Model RD
 local notation "Medge" => CobordismFixedBoundaryAmbient (RD → UnitSphere)
-local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
-local notation "A" => retainedData hQ W p s b
 local notation "Λ" => HilbertParameters
 
 variable {forward : Bool}
-  (Kfirst : Family G φ edge hRef upper hUpper hR WB s a A forward)
-  (Ksecond : Family G φ edge hRef upper hUpper hR WB s a A (!forward))
+  (Kfirst : Family G φ edge hRef upper hUpper hR (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) forward)
+  (Ksecond : Family G φ edge hRef upper hUpper hR (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) (!forward))
   (bfirst bsecond : Λ)
 
 /-- The relative homotopy uses the original first family for its permitted
@@ -86,7 +84,7 @@ theorem selectedData_sameComplexStructure (T : ℝ) (c : Λ) :
 
 theorem selectedData_zero (c : Λ) :
     selectedData hQ W Kfirst Ksecond bfirst bsecond 0 c =
-      ContinuationData.ofStripData A := by
+      ContinuationData.ofStripData (retainedData hQ W p s b) := by
   unfold selectedData
   rw [relativeData_eq_base_of_nonpos _ _ (T := 0) le_rfl, data_zero]
 
@@ -98,15 +96,15 @@ theorem selectedData_parameter_zero (T : ℝ) :
 /-- Both whole autonomous tails have the original Hamiltonian and structure,
 for every nonnegative neck and every relative parameter. -/
 theorem selectedData_exact_tails {T : ℝ} (hT : 0 ≤ T) (c : Λ) :
-    (selectedData hQ W Kfirst Ksecond bfirst bsecond T c).ExactOnStripData A
+    (selectedData hQ W Kfirst Ksecond bfirst bsecond T c).ExactOnStripData (retainedData hQ W p s b)
       (Iic (-T) ∪ Ici (T + 1)) := by
   apply relativeData_exactOnStripData Kfirst.family
-    (data Kfirst.family Ksecond.family bfirst bsecond) T c A _
+    (data Kfirst.family Ksecond.family bfirst bsecond) T c (retainedData hQ W p s b) _
     (data_exact_tails Kfirst.family Ksecond.family bfirst bsecond hT)
   intro r hr
   rcases hr with hr | hr
-  · exact Or.inl (by linarith)
-  · exact Or.inr (by linarith)
+  · exact Or.inl (by change r ≤ -T at hr; linarith)
+  · exact Or.inr (by change T + 1 ≤ r at hr; linarith)
 
 /-- The whole moving lower boundary has the original planar and full-dart
 structure readbacks at every intermediate graph, with no central split assumed. -/
@@ -114,10 +112,10 @@ theorem selectedData_lower_structure (T : ℝ) (c : Λ)
     (s_len r y : ℝ) (x : Compact)
     (v : TangentSpace Iedge
       ((cobordismFixedPlanarParam
-        (PlanarGraphContinuation.height (WB).outgoingProfile (WB).incomingProfile r) y,
+        (PlanarGraphContinuation.height ((NativeCylindricalAdmissible.bufferedWindow W)).outgoingProfile ((NativeCylindricalAdmissible.bufferedWindow W)).incomingProfile r) y,
           x.1), x.2)) :
     let q := ((cobordismFixedPlanarParam
-      (PlanarGraphContinuation.height (WB).outgoingProfile (WB).incomingProfile r) y,
+      (PlanarGraphContinuation.height ((NativeCylindricalAdmissible.bufferedWindow W)).outgoingProfile ((NativeCylindricalAdmissible.bufferedWindow W)).incomingProfile r) y,
         x.1), x.2)
     (((selectedData hQ W Kfirst Ksecond bfirst bsecond T c).complexStructure.tangentEndomorphism
       ((s_len, 0), q) v).1.1 = Complex.I * v.1.1) ∧
@@ -137,7 +135,7 @@ theorem selectedData_lower_structure (T : ℝ) (c : Λ)
 /-- All complete original end-neighbourhood structures survive unchanged. -/
 theorem selectedData_end_neighborhood_structure (T : ℝ) (c : Λ)
     (s_len : ℝ) (i : Fin 3) (t : ℝ)
-    {z : ℂ} (hz : z ∈ NativeCylindricalAdmissible.selectedEndNeighborhood WB i)
+    {z : ℂ} (hz : z ∈ NativeCylindricalAdmissible.selectedEndNeighborhood (NativeCylindricalAdmissible.bufferedWindow W) i)
     (x : Compact) (v : TangentSpace Iedge ((z, x.1), x.2)) :
     let P := memberFinalData (Q := Q) p (endIndex edge s i)
     let q := ((z, x.1), x.2)
@@ -160,7 +158,7 @@ theorem selectedData_end_neighborhood_structure (T : ℝ) (c : Λ)
 datum; the central structure has no added splitting premise. -/
 theorem selectedData_exterior_split (T : ℝ) (c : Λ) (z : ℝ × ℝ)
     (x : Medge) (v : TangentSpace Iedge x)
-    (hx : x.1.1 ∉ NativeFloerConfinement.window ((WB).C + 2) (WB).H) :
+    (hx : x.1.1 ∉ NativeFloerConfinement.window (((NativeCylindricalAdmissible.bufferedWindow W)).C + 2) ((NativeCylindricalAdmissible.bufferedWindow W)).H) :
     mvfderiv Iedge (NativeCylindricalEdgeFirst.planarProjection RD) x
       ((selectedData hQ W Kfirst Ksecond bfirst bsecond T c).complexStructure.tangentEndomorphism
         (z, x) v) =
@@ -172,7 +170,7 @@ theorem selectedData_exterior_split (T : ℝ) (c : Λ) (z : ℝ × ℝ)
 compact target support. The time and source arguments are unrestricted. -/
 theorem selectedData_hamiltonian_outside_target (T : ℝ) (c : Λ)
     (z : ℝ × ℝ) (x : Medge)
-    (hx : x ∉ cylindricalCompactPerturbationRegion edge WB) :
+    (hx : x ∉ cylindricalCompactPerturbationRegion edge (NativeCylindricalAdmissible.bufferedWindow W)) :
     (selectedData hQ W Kfirst Ksecond bfirst bsecond T c).hamiltonian (z, x) = 0 := by
   have hf (d : Λ) (w : ℝ × ℝ) : Kfirst.family.perturbation d (w, x) = 0 :=
     image_eq_zero_of_notMem_tsupport
@@ -190,19 +188,21 @@ window, so the common exterior equation is preserved for every parameter. -/
 theorem selectedData_exterior_zero_X (T : ℝ) (c : Λ) (z : ℝ × ℝ)
     (x : Medge)
     (hx : NativeCylindricalEdgeFirst.planarProjection RD x ∉
-      cylindricalConfinementWindow WB) :
+      cylindricalConfinementWindow (NativeCylindricalAdmissible.bufferedWindow W)) :
     (NativeCylindricalEdgeFirst.edgeForm RD).hamiltonianVectorField
       (fun y ↦ (selectedData hQ W Kfirst Ksecond bfirst bsecond T c).hamiltonian (z, y)) x = 0 := by
-  have htarget : x ∉ cylindricalCompactPerturbationRegion edge WB := hx
-  have hclosed : IsClosed (cylindricalCompactPerturbationRegion edge WB) :=
-    (isCompact_cylindricalCompactPerturbationRegion edge WB).isClosed
+  have htarget : x ∉ cylindricalCompactPerturbationRegion edge (NativeCylindricalAdmissible.bufferedWindow W) := hx
+  have hclosed : IsClosed (cylindricalCompactPerturbationRegion edge (NativeCylindricalAdmissible.bufferedWindow W)) :=
+    (isCompact_cylindricalCompactPerturbationRegion edge (NativeCylindricalAdmissible.bufferedWindow W)).isClosed
   have heq : (fun y ↦
       (selectedData hQ W Kfirst Ksecond bfirst bsecond T c).hamiltonian (z, y)) =ᶠ[𝓝 x]
       fun _ ↦ (0 : ℝ) :=
     Filter.eventually_of_mem (hclosed.isOpen_compl.mem_nhds htarget) fun y hy ↦
       selectedData_hamiltonian_outside_target hQ W Kfirst Ksecond bfirst bsecond T c z y hy
   rw [SmoothTwoForm.hamiltonianVectorField_def, heq.mvfderiv_eq]
-  simp
+  simpa only [SmoothTwoForm.hamiltonianVectorField_def, Pi.zero_apply] using
+    congrFun (SmoothTwoForm.hamiltonianVectorField_const
+      (NativeCylindricalEdgeFirst.edgeForm RD) 0) x
 
 /-- The same explicit later neck gives exact original entering coefficients
 on an entire prescribed translated compact source window. -/
@@ -254,3 +254,4 @@ theorem selectedData_right_window (c : Λ) (C : ℝ) {T r : ℝ}
         bfirst bsecond bsecond T (r + T) r t x)
 
 end JainFirst.Pairwise.NativeRelativeContinuationMoving
+

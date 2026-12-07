@@ -1,7 +1,7 @@
 module
 
 public import JainFirst.Pairwise.NativeRelativeContinuationCompact
-public import JainFirst.Unconditional.ContinuationData.CompactPairs
+public import JainFirst.Unconditional.ContinuationData.Interfaces
 import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
 
 /-!
@@ -34,7 +34,7 @@ set_option maxHeartbeats 1800000
 
 local notation "R2" => ℝ × ℝ
 local notation "S" => 𝓘(ℝ, R2)
-local notation "P" => 𝓘(ℝ).prod S
+local notation "P" => (ModelWithCorners.prod 𝓘(ℝ) S)
 
 section BoundaryStructure
 
@@ -73,7 +73,8 @@ theorem SmoothFamily.blend_structure_eq (F G : SmoothFamily form)
   have hJ : form.Compatible J := hFJ ▸ F.freeze_compatible (R, z)
   change (SmoothFamily.blendStructure F G a (R, z)).toEndomorphism x = _
   unfold SmoothFamily.blendStructure
-  rw [(F.freeze_compatible (R, z)).cayleyPath_congr hJ hJ.tames hFJ hGJ,
+  rw [(F.freeze_compatible (R, z)).cayleyPath_congr (G.freeze_compatible (R, z)).tames
+    hJ hJ.tames hFJ hGJ,
     SmoothTwoForm.Compatible.cayleyPath_self]
 
 /-- Every homotopy member retains a structure shared by the same original
@@ -89,13 +90,16 @@ theorem compactRoundTrip_boundary (A : StripData form) (Kf Kr : ContinuationData
       ((s, t), x) = J.toEndomorphism x := by
   apply SmoothFamily.blend_structure_eq _ _ _ _ R (s, t) J
   · intro y
-    exact hA y
+    exact ((SmoothFamily.constant_agrees (ContinuationData.ofStripData A) R (s, t)).2 y).trans
+      ((ofStripData_structure A (s, t) y).trans (hA y))
   · intro y
     apply SmoothFamily.blend_structure_eq _ _ _ _ R (s, t) J
     · intro w
-      exact hF (s + 1 * R) w
+      exact ((SmoothFamily.translated_agrees Kf 1 R (s, t)).2 w).trans
+        (hF (s + 1 * R) w)
     · intro w
-      exact hR (s + (-1) * R) w
+      exact ((SmoothFamily.translated_agrees Kr (-1) R (s, t)).2 w).trans
+        (hR (s + (-1) * R) w)
 
 end BoundaryStructure
 
@@ -165,7 +169,7 @@ theorem selectedCompactRoundTrip_middle (Qf : CompactContinuationFamily A B)
 theorem selectedCompactRoundTrip_jointSmooth_hamiltonian
     (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
     (bf br : HilbertParameters) :
-    ContMDiff (P.prod Iₛ) 𝓘(ℝ) ∞
+    ContMDiff ((P).prod Iₛ) 𝓘(ℝ) ∞
       (fun q : (ℝ × R2) × Mₛ ↦
         ((selectedCompactRoundTrip Qf Qr bf br).data q.1.1).hamiltonian (q.1.2, q.2)) :=
   (selectedCompactRoundTrip Qf Qr bf br).jointSmooth_hamiltonian
@@ -174,8 +178,8 @@ theorem selectedCompactRoundTrip_jointSmooth_hamiltonian
 theorem selectedCompactRoundTrip_jointSmooth_structure
     (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
     (bf br : HilbertParameters) :
-    ContMDiff (P.prod Iₛ)
-      (Iₛ.prod 𝓘(ℝ, (Dart E → EuclideanSpace ℝ (Fin 2)) →L[ℝ]
+    ContMDiff ((P).prod Iₛ)
+      ((Iₛ).prod 𝓘(ℝ, (Dart E → EuclideanSpace ℝ (Fin 2)) →L[ℝ]
         (Dart E → EuclideanSpace ℝ (Fin 2)))) ∞
       (fun q : (ℝ × R2) × Mₛ ↦ TotalSpace.mk'
         ((Dart E → EuclideanSpace ℝ (Fin 2)) →L[ℝ] (Dart E → EuclideanSpace ℝ (Fin 2)))

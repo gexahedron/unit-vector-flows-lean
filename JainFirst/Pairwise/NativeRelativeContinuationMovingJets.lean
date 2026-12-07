@@ -39,6 +39,7 @@ variable {E H M X : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup X] [NormedSpace ℝ X]
   {form : SmoothTwoForm I M} {A : StripData form} {O K : Set M}
 
+omit [NormedSpace ℝ X] in
 /-- A common neck puts a compact local readout strictly inside the source
 slab, with room for a neighbourhood at each point. -/
 private theorem translated_source_germs

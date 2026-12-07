@@ -115,6 +115,7 @@ run_cmd do
       (`JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily.blend_right, "theorem"),
       (`JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily.blend_agrees, "theorem")]),
     (`JainFirst.Pairwise.NativeRelativeContinuationCompact, #[
+      (`JainFirst.Pairwise.NativeRelativeContinuation.ofStripData_structure, "theorem"),
       (`JainFirst.Pairwise.NativeRelativeContinuation.agreesAt_of_exact, "theorem"),
       (`JainFirst.Pairwise.NativeRelativeContinuation.data_eq_of_agreesAt, "theorem"),
       (`JainFirst.Pairwise.NativeRelativeContinuation.compactSplice, "definition"),
@@ -402,7 +403,7 @@ run_cmd do
       ("private", toJson countPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"NATIVE_RELATIVE_CONTINUATION_ORIGIN {summary.compress}"
-  unless seenRequired.size == 259 do
+  unless seenRequired.size == 260 do
     throwError "Unexpected required public-head count"
   let summary := Json.mkObj [
     ("origins", toJson owners.size),

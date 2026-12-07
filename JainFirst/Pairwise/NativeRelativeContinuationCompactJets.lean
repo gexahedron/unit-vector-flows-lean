@@ -42,6 +42,7 @@ local notation "σₛ" => sphereProductForm (Dart E)
 variable {A B : StripData σₛ}
   {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
+omit [Fintype E] [NormedSpace ℝ X] in
 /-- A fixed compact coordinate set lies strictly inside the middle source
 slab at one common later neck. Continuity then gives a neighbourhood at each
 point, as required for equality of all derivative germs. -/
@@ -65,6 +66,7 @@ private theorem compact_middle_source_germs
   exact (((hφ w hw).fst.fst).eventually (isOpen_Ioo.mem_nhds hm)).mono
     (fun _ hv ↦ ⟨hv.1.le, hv.2.le⟩)
 
+omit [NormedSpace ℝ X] in
 /-- The selected baseline is the original middle Hamiltonian as a local
 germ, uniformly after one neck for each compact coordinate set. -/
 theorem selectedCompactRoundTrip_middle_hamiltonian_germs
@@ -85,7 +87,7 @@ converges to the SAME original B in every local C^n seminorm. -/
 theorem selectedCompactRelativeData_uniform_middle_jets
     (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
     (bf br c : Λ) (φ : X → R2 × Mₛ) {C : Set X} (hC : IsCompact C)
-    (hφ : ∀ w ∈ C, ContMDiffAt 𝓘(ℝ, X) (S.prod Iₛ) ∞ φ w) (n : ℕ) :
+    (hφ : ∀ w ∈ C, ContMDiffAt 𝓘(ℝ, X) ((S).prod Iₛ) ∞ φ w) (n : ℕ) :
     ∀ ε > (0 : ℝ), ∀ᶠ T : ℝ in atTop, ∀ w ∈ C,
       ‖iteratedFDeriv ℝ n
         (fun v ↦ (selectedCompactRelativeData Qf Qr bf br T c).hamiltonian (φ v) -

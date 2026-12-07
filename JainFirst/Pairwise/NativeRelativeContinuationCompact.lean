@@ -3,6 +3,7 @@ module
 public import JainFirst.Pairwise.NativeRelativeContinuationCompactCore
 public import JainFirst.Pairwise.HamiltonianImageContinuationEndWindows
 import Mathlib.Tactic.Linarith
+import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
 
 /-!
 # A relative round trip through two supplied continuation members
@@ -43,10 +44,19 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {form : SmoothTwoForm I M}
 
+/-- The autonomous native datum retains the whole original target structure. -/
+theorem ofStripData_structure (A : StripData form) (z : R2) (x : M) :
+    (ContinuationData.ofStripData A).complexStructure.tangentEndomorphism (z, x) =
+      A.complexStructure.tangentEndomorphism (z.2, x) := by
+  simp only [ContinuationData.ofStripData,
+    ContMDiffAlmostComplexStructureFamily.tangentEndomorphism,
+    ContMDiffAlmostComplexStructureFamily.comp_toEndomorphism_apply, ContMDiffMap.coeFn_mk]
+
 theorem agreesAt_of_exact {D : ContinuationData form} {A : StripData form}
     {U : Set ℝ} (h : D.ExactOnStripData A U) {s : ℝ} (hs : s ∈ U) (r t : ℝ) :
     AgreesAt D (ContinuationData.ofStripData A) (s, t) (r, t) :=
-  ⟨h.hamiltonian s hs t, h.complexStructure s hs t⟩
+  ⟨h.hamiltonian s hs t, fun x ↦
+    (h.complexStructure s hs t x).trans (ofStripData_structure A (r, t) x).symm⟩
 
 private theorem continuationData_ext {D D' : ContinuationData form}
     (hH : D.hamiltonian = D'.hamiltonian)
@@ -63,9 +73,11 @@ theorem data_eq_of_agreesAt {D D' : ContinuationData form}
   · ext q
     exact (h q.1).1 q.2
   · apply ContMDiffAlmostComplexStructureFamily.ext
-    intro q v
-    exact congrArg (fun L : TangentSpace I q.2 →L[ℝ] TangentSpace I q.2 ↦ L v)
-      ((h q.1).2 q.2)
+    rintro ⟨z, x⟩ v
+    rw [← ContMDiffAlmostComplexStructureFamily.tangentEndomorphism_apply,
+      ← ContMDiffAlmostComplexStructureFamily.tangentEndomorphism_apply]
+    exact congrArg (fun L : TangentSpace I x →L[ℝ] TangentSpace I x ↦ L v)
+      ((h z).2 x)
 
 variable [FiniteDimensional ℝ E]
 
@@ -161,7 +173,8 @@ theorem compactRoundTrip_middle (A B : StripData form) (Kf Kr : ContinuationData
       (agreesAt_of_exact hFp (show s + R ∈ Ici (1 : ℝ) by
         change 1 ≤ s + R
         linarith [hs.1]) s t)
-  exact ⟨fun s hs t ↦ (h s hs t).1, fun s hs t ↦ (h s hs t).2⟩
+  exact ⟨fun s hs t ↦ (h s hs t).1, fun s hs t x ↦
+    ((h s hs t).2 x).trans (ofStripData_structure B (s, t) x)⟩
 
 /-- Both original autonomous ends are retained for every nonnegative
 length, including the contraction from the identity. -/
@@ -200,8 +213,10 @@ theorem compactRoundTrip_ends (A : StripData form) (Kf Kr : ContinuationData for
           linarith) s t))
     exact SmoothFamily.blend_agrees _ _ _ _ _ R (s, t) (s, t)
       (SmoothFamily.constant_agrees _ R (s, t)) hSp
-  exact ⟨⟨fun s hs t ↦ (hLeft s hs t).1, fun s hs t ↦ (hLeft s hs t).2⟩,
-    ⟨fun s hs t ↦ (hRight s hs t).1, fun s hs t ↦ (hRight s hs t).2⟩⟩
+  exact ⟨⟨fun s hs t ↦ (hLeft s hs t).1, fun s hs t x ↦
+      ((hLeft s hs t).2 x).trans (ofStripData_structure A (s, t) x)⟩,
+    ⟨fun s hs t ↦ (hRight s hs t).1, fun s hs t x ↦
+      ((hRight s hs t).2 x).trans (ofStripData_structure A (s, t) x)⟩⟩
 
 /-- Every bounded entering window is eventually literally the same
 selected forward datum after the original translation. -/
@@ -234,3 +249,4 @@ theorem compactRoundTrip_reverse_window (A B : StripData form)
   simpa only [add_sub_cancel_right] using h
 
 end JainFirst.Pairwise.NativeRelativeContinuation
+
