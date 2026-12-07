@@ -4579,7 +4579,7 @@
       "assumptions": "Use the same D_Q as ordinary-low-dimensional-compactification--native-geometry, including the base stage. The disc is an actual native determinant-Maslov-two disc on a required boundary brane, hence nonconstant; an arbitrary function μ : DiscClass → ℤ is not allowed. An unnormalized marked representative must be attached at its actual mark, or normalized together with the map. Independence is equality in the published FullBuilding quotient, including the map, perturbation, labels, flags and class."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "ordinary-low-dimensional-compactification",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -4596,9 +4596,13 @@
         "JainFirst/Unconditional/Extraction/UnaryStability.lean",
         "JainFirst/Unconditional/EquationPassage/ConsumerFit.lean",
         "JainFirst/NativeInterface/V2/UnaryConfigurationFill.lean",
-        "JainFirst/NativeInterface/V2/UnaryConfigurationStripTopology.lean"
+        "JainFirst/NativeInterface/V2/UnaryConfigurationStripTopology.lean",
+        "JainFirst/Unconditional/NativeStripChainConvergence/CoordinateJets.lean",
+        "JainFirst/Unconditional/NativeStripChainConvergence/RelativeClass.lean",
+        "JainFirst/Unconditional/NativeStripChainConvergence/Main.lean",
+        "JainFirst/Unconditional/NativeStripChainConvergence/FullBuilding.lean"
       ],
-      "evidence": "Open. Formed with FullConverges and ParametrizedConverges (JainFirst/NativeInterface/V2/Boundary.lean), StripConvergesWithoutBubbles and BrokenStrip (JainFirst/Floer/BrokenStrips.lean) and stripChainBuilding (JainFirst/Unconditional/Extraction/StripChain.lean). Available: fullConverges_stripChain_of_stripJet (JainFirst/Unconditional/Extraction/StripChainExtraction.lean) reduces FullConverges to a strip chain to the strip-coordinate jets of each level (StripJetConverges of levelStripMap), energy convergence and the eventual configuration class, under UnaryStripData and UnaryComponentStable (the latter from unaryComponentStable_of_markedStripData, JainFirst/Unconditional/Extraction/UnaryStability.lean); levelStripMap_eqOn_shift (JainFirst/Unconditional/EquationPassage/ConsumerFit.lean) identifies the level map of a configuration with the shifted complex map of its strip; unaryConfigurationOfStrip (JainFirst/NativeInterface/V2/UnaryConfigurationFill.lean) fills a nonstationary strip as a configuration; unaryConfigurationStrip_readback (JainFirst/NativeInterface/V2/UnaryConfigurationStripTopology.lean) reads back energy, class (stripClassWithLabels) and map. Missing: the passage from the closed-strip chart jets, energies and polygon classes of StripConvergesWithoutBubbles to the three hypotheses of fullConverges_stripChain_of_stripJet (in particular the identification of Strip.polygonClass with the configuration class), and the separation of the centres from the ordered shifts.",
+      "evidence": "The fixed linear equivalence between the real and complex closed-strip coordinates transfers values and all target-chart derivatives on compact sets. The relative class map uses the ambient identity and the two genuine side labels, so the exact strip sum becomes the native configuration class sum. The given ordered shifts are the native level centres. The supplied strips are filled as the given levels, with exact map, energy and class readback, and the strip-jet convergence theorem gives FullConverges for the original sequence. The fullBuildingOfBrokenStrip theorem uses the original endpoint chords and positive length, without re-extracting a chain or selecting a new datum. No bubble cases or index assertions are included. Exact strict Lean verification: evidence/native-strip-chain-convergence.json.",
       "assumptions": "Generic in D, so it serves the native geometry of every required pair (ordinary-low-dimensional-compactification--native-geometry): S, P(s) for s ≠ ∅ and P(∅). With one level the limit is the one-component building of a configuration (an interior point), with two levels the two-level building of a broken pair. The shifts of StripConvergesWithoutBubbles are the centres of the level gauges levelGauge, unchanged, and the levels are those of b, not re-extracted. Only this direction: the converse for two-level chains is collar-coverage--native-strip-convergence, for one level ordinary-low-dimensional-compactification--boundary-interior-identity. Nothing is claimed about bubbles, minimal-disc buildings, indices or which chains occur."
     },
     {

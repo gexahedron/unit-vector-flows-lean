@@ -6,7 +6,7 @@ Each active node states one self-contained mathematical action, with its own sta
 
 Formalized means the full stated theorem has its recorded proof evidence, including any explicitly stated generic hypotheses. Open means the construction or selected-data application has not been established. Conditional means a checked deduction still needs the geometric inputs linked by its `conditionalOn` arrows. Those inputs and their statuses appear in the node details; a conditional action cannot have no inputs or only formalized premise inputs.
 
-The [complete source audit](evidence/complete-source-audit.md) reviewed all 536 previously active actions and their inputs and consumers after pulling main through `65f9f04`. The current graph contains 791 actions and 2312 arrows: 561 Formalized, 227 Open and 3 Conditional. Exact hypotheses, source declarations, selected witnesses and final dispositions are recorded for every action. Thirteen unnecessary or superseded records remain preserved outside the active proof. This was a source/dependency audit, not a fresh whole-project Lean replay. Earlier contribution paragraphs retain their original checkpoint counts and scopes.
+The [complete source audit](evidence/complete-source-audit.md) reviewed all 536 previously active actions and their inputs and consumers after pulling main through `65f9f04`. The current graph contains 791 actions and 2312 arrows: 562 Formalized, 226 Open and 3 Conditional. Exact hypotheses, source declarations, selected witnesses and final dispositions are recorded for every action. Thirteen unnecessary or superseded records remain preserved outside the active proof. This was a source/dependency audit, not a fresh whole-project Lean replay. Earlier contribution paragraphs retain their original checkpoint counts and scopes.
 
 <!-- BEGIN actual-continuation-endpoint-attachments-19401 -->
 ## Actual continuation caps and endpoint area corrections
@@ -242,3 +242,7 @@ For the original selected ordinary and local-S families, every sufficiently late
 ## The parameter at a native breaking face
 
 For the original ordinary and local-S collars, a sequence of collar parameters with full native convergence to its broken face tends to zero. Quantitative coverage and injectivity of the same collar suffice. [Strict verification](evidence/native-breaking-face-parameter-limit.json).
+
+## Native convergence to the original bubble-free strip chain
+
+The exact native full building of the given strip chain is the limit of the original bubble-free breaking sequence. The proof uses the supplied translations and actual filled levels, with the original energies and integral classes. [Strict verification](evidence/native-strip-chain-convergence.json).
