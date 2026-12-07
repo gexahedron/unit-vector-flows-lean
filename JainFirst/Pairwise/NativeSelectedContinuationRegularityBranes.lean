@@ -137,7 +137,9 @@ theorem exists_braneCompactContinuation_regularChart
       ContinuationGlobalClosedStripJets, v'] using hAllEnd a v'
   have hChart := exists_actualCompactContinuation_regularChart hω family a₀ j₀ j₁
     hLow' hHigh' input' output' u' hWeightPlus hWeightMinus hSpecPlus' hSpecMinus' hEnd' hAllEnd'
-  simpa only [hLowRange,hHighRange,hLowBrane,hHighBrane] using hChart
+  dsimp only [input', output', u'] at hChart
+  rw [hLowRange, hHighRange, hLowBrane, hHighBrane] at hChart
+  exact hChart
 
 
 /-- Global regularity for all native solutions with the displayed original
