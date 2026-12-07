@@ -55,7 +55,7 @@
     "scope": "Per-module receipt and full changed-source replay guards remain mandatory on restoration.",
     "source_commit": "01ed7abdc2985578f1b890f5457abeb20e519337"
   },
-  "review_boundary": "Independent reviews passed for executable adaptation at 685b654 and exact source pins at 07b7a545 and 358e2797. This one-line proof repair and new source pin require independent review before updating the triggering helper branch. No proof acceptance is claimed.",
+  "review_boundary": "Independent reviews passed for executable adaptation at 685b654 and exact source pins through 9c004cb2. This source pin and the compiler-confirmed unused-assumption removal require independent review before updating the triggering helper branch. No proof acceptance is claimed.",
   "source_file_inventory": {
     ".github/scripts/continuation-regularity/ImportHeaders.lean": {
       "git_blob": "a20c008414aa7fd4429d9e2bba4bf0f56b90c8c3",
@@ -114,12 +114,12 @@
       "sha256": "f35de9beaef2cc97fb65a0dd6b5a09330e6fb1793125035e01dbde725d557600"
     }
   },
-  "proof_source_commit": "aed3bbac2a072849e8d8e45419b9d5b55958d769",
-  "validation_source_union_commit": "037da5941d5e328ae0293ed11981860e66d348e3",
-  "validation_source_union_tree": "a87db4112d1d057b17992a9c1d11958ee48ed94b",
+  "proof_source_commit": "0f53934e51f98001b945f469cbe5ea6aef9bdd59",
+  "validation_source_union_commit": "9e1349f607aadcacd87750fa1f57b35d36e5173f",
+  "validation_source_union_tree": "ee86f7c2a6fae1d72b069107dbc8908f75c1ce76",
   "dependency_source_commit": "32eb0c811b2ddaf3abd924318d4231ed5cc285e0",
   "source_union": {
-    "parent": "aed3bbac2a072849e8d8e45419b9d5b55958d769",
+    "parent": "0f53934e51f98001b945f469cbe5ea6aef9bdd59",
     "added_files": {
       "JainFirst/Pairwise/NativeRelativeContinuationAudit.lean": {
         "git_blob": "a09a9e8ba0a534331c536f90fdc9477431a6527f",
@@ -222,9 +222,10 @@
   },
   "current_repair": {
     "changed_source_files": [
-      "JainFirst/Pairwise/NativeContinuationBoundaryCollarCore.lean"
+      "JainFirst/Pairwise/NativeContinuationBoundaryCollarCore.lean",
+      "JainFirst/Pairwise/NativeContinuationBoundaryCollarArea.lean"
     ],
-    "scope": "Replace the product-model projection proof with ContDiff for the exact flat source followed by contMDiff. One proof line changes; all theorem statements, 84 public names/kinds and verification gates remain unchanged."
+    "scope": "Remove the compiler-confirmed unused IsManifold instance from the generic smoothness section, strengthening contMDiff_collar. Locally omit that same unused instance for collar_compact_derivative_zero, whose exact imported derivative lemma needs only ChartedSpace. All form/solution hypotheses, constructions, 84 public names/kinds and strict warning/audit gates remain unchanged. Supply the remaining-factor model explicitly at the derivative lemma call after omitting the unused instance."
   },
   "previous_validations": [
     {
@@ -244,6 +245,15 @@
       "evidence_artifact_id": 16048922036,
       "evidence_archive_sha256": "083b52ce15acbf2efaf7a492d64029ce539b9c024c64d89caa6399828e49ffa3",
       "result": "NativeContinuationBoundaryCollarCore failed one flat/product model projection elaboration; all dependent owned roots were blocked. No acceptance candidate."
+    },
+    {
+      "helper_commit": "9c004cb2ed8f698359a8751002b17a41be9a0c26",
+      "source_commit": "037da5941d5e328ae0293ed11981860e66d348e3",
+      "run_id": 47797734890,
+      "conclusion": "failure",
+      "evidence_artifact_id": 16050416230,
+      "evidence_archive_sha256": "6ce2dbe994b758bc7ab16111a37e8091237046c07992a8c5a5002e79dbaa6950",
+      "result": "NativeContinuationBoundaryCollarCore proofs elaborated but the strict unused-section-variable warning gate rejected an unused IsManifold assumption; all dependent owned roots were blocked. No acceptance candidate."
     }
   ]
 }
