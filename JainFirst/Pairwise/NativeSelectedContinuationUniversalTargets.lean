@@ -39,19 +39,17 @@ section Compact
 
 variable {D : Type} [Fintype D]
 
-local notation "Target" => (D → UnitSphere)
-local notation "I" => sphereProductModel D
-local notation "Fibre" => (D → EuclideanSpace ℝ (Fin 2))
-local notation "Y" => StripLp (E := Fibre) 4
-local notation "σ" => sphereProductForm D
-
-variable {D₀ : ContinuationData σ} {Pminus Pplus : StripData σ} {Ktarget : Set Target}
+variable {D₀ : ContinuationData (sphereProductForm D)}
+  {Pminus Pplus : StripData (sphereProductForm D)} {Ktarget : Set (D → UnitSphere)}
   (F : AdmissibleContinuationFamily D₀ Pminus Pplus univ Ktarget) (a₀ : Λ)
-  {lower upper : ChordInterval → Set Target} {input output : C(ChordInterval, Target)}
+  {lower upper : ChordInterval → Set (D → UnitSphere)}
+  {input output : C(ChordInterval, D → UnitSphere)}
   (u : ContinuationStrip (F.data a₀) lower upper input output)
-  {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre}
-  (S : SpatialStripTube I (M := Target) δ planes) (hMap : S.map 0 = u.map)
-  (L : StripW1p δ planes 4 →L[ℝ] Y) (B : Λ →L[ℝ] Y)
+  {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ (D → EuclideanSpace ℝ (Fin 2))}
+  (S : SpatialStripTube (sphereProductModel D) (M := D → UnitSphere) δ planes)
+  (hMap : S.map 0 = u.map)
+  (L : StripW1p δ planes 4 →L[ℝ] StripLp (E := D → EuclideanSpace ℝ (Fin 2)) 4)
+  (B : Λ →L[ℝ] StripLp (E := D → EuclideanSpace ℝ (Fin 2)) 4)
   (hState : ∀ b : StripW1p δ planes 4, L b =ᵐ[μ] fun z ↦
     (b.val z).2.1 + S.continuationPrincipalInFrame (F.data a₀) z 0 (b.val z).2.2 +
       fderiv ℝ (S.continuationZerothResidualInFrame (F.data a₀) z) 0 (b.val z).1)
@@ -75,7 +73,7 @@ include F a₀ u S hMap hState hParam hFred in
 /-- Surjectivity of the literal derivative of the same compact native
 section, at its original parameter and weight. -/
 theorem surjective_fixedSphereProduct_nativeContinuation_fderiv
-    (Ψ : StripW1p δ planes 4 × Λ → Y)
+    (Ψ : StripW1p δ planes 4 × Λ → StripLp (E := D → EuclideanSpace ℝ (Fin 2)) 4)
     (hDeriv : HasFDerivAt Ψ (L.coprod B) (0, a₀)) :
     Surjective (fderiv ℝ Ψ (0, a₀)) := by
   rw [hDeriv.fderiv]
@@ -106,14 +104,6 @@ local notation "μ" => (volume.restrict Floer.openStrip : Measure Point)
 variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   {G : Graph V E} {φ : ∀ v, Fin 3 ≃ G.Incident v} {edge : E}
 
-local notation "RD" => RemainingDart edge
-local notation "Target" => CobordismFixedBoundaryAmbient (RD → UnitSphere)
-local notation "I" => (ModelWithCorners.prod
-  (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
-    (sphereProductModel RD))
-local notation "Fibre" => ((ℂ × (R² × R²)) × (RD → R²))
-local notation "Y" => StripLp (E := Fibre) 4
-
 variable {Jref : SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
   {hRef : (sphereProductForm (Dart E)).Compatible Jref}
   {upper : Finset E × Bool → SmoothAlmostComplexStructure (sphereProductModel (Dart E))
@@ -121,7 +111,7 @@ variable {Jref : SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dar
   {hUpper : ∀ i, (sphereProductForm (Dart E)).Compatible (upper i)}
   {R : ℝ} {hR : 0 < R} [Fact (R < 1 / 8)] {W : NativeCylindricalTestWindow hR}
   {s : Finset E} {axes : Dart E → Vec3}
-  {A : StripData (NativeCylindricalEdgeFirst.edgeForm RD)} {forward : Bool}
+  {A : StripData (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge))} {forward : Bool}
   (K : Family G φ edge hRef upper hUpper hR W s axes A forward) (a₀ : Λ)
 
 variable {input : HamiltonianChord A
@@ -133,9 +123,15 @@ variable {input : HamiltonianChord A
   (u : ContinuationStrip (K.family.data a₀)
     (movingLowerTrack G edge hRef upper hUpper W axes forward)
     (fun _ ↦ (upperBrane edge hR s).support) input.val output.val)
-  {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre}
-  (S : SpatialStripTube I (M := Target) δ planes) (hMap : S.map 0 = u.map)
-  (L : StripW1p δ planes 4 →L[ℝ] Y) (B : Λ →L[ℝ] Y)
+  {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ ((ℂ × (R² × R²)) × (RemainingDart edge → R²))}
+  (S : SpatialStripTube
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel (RemainingDart edge)))
+    (M := CobordismFixedBoundaryAmbient (RemainingDart edge → UnitSphere)) δ planes)
+  (hMap : S.map 0 = u.map)
+  (L : StripW1p δ planes 4 →L[ℝ] StripLp (E := (ℂ × (R² × R²)) × (RemainingDart edge → R²)) 4)
+  (B : Λ →L[ℝ] StripLp (E := (ℂ × (R² × R²)) × (RemainingDart edge → R²)) 4)
   (hState : ∀ b : StripW1p δ planes 4, L b =ᵐ[μ] fun z ↦
     (b.val z).2.1 + S.continuationPrincipalInFrame (K.family.data a₀) z 0 (b.val z).2.2 +
       fderiv ℝ (S.continuationZerothResidualInFrame (K.family.data a₀) z) 0 (b.val z).1)
@@ -151,11 +147,11 @@ paths.  The required free region is the one proved by this same family. -/
 theorem surjective_selected_nativeContinuation_derivative :
     Surjective (L.coprod B) := by
   obtain ⟨W_u, hW, hWne, hWcore, hVisit⟩ := K.free_region_visit a₀ u
-  have hω : (NativeCylindricalEdgeFirst.edgeForm RD).IsNondegenerate :=
+  have hω : (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge)).IsNondegenerate :=
     (SmoothTwoForm.IsSymplectic.prod cylindricalTraceAmbientForm_isSymplectic
-      (sphereProductForm_isSymplectic RD)).isNondegenerate
+      (sphereProductForm_isSymplectic (RemainingDart edge))).isNondegenerate
   exact surjective_nativeContinuation_derivative
-    (cobordismFixedBoundary_fullAmbientInclusion RD) hω K.family a₀ u S hMap L B
+    (cobordismFixedBoundary_fullAmbientInclusion (RemainingDart edge)) hω K.family a₀ u S hMap L B
     hState hParam hFred hW hWne hWcore hVisit
 
 include K a₀ u S hMap hState hParam hFred in
@@ -163,7 +159,8 @@ include K a₀ u S hMap hState hParam hFred in
 is onto, in either comparison direction, conditional only on the same
 state block's separate Fredholm predecessor and its exported readouts. -/
 theorem surjective_selected_nativeContinuation_fderiv
-    (Ψ : StripW1p δ planes 4 × Λ → Y)
+    (Ψ : StripW1p δ planes 4 × Λ →
+      StripLp (E := (ℂ × (R² × R²)) × (RemainingDart edge → R²)) 4)
     (hDeriv : HasFDerivAt Ψ (L.coprod B) (0, a₀)) :
     Surjective (fderiv ℝ Ψ (0, a₀)) := by
   rw [hDeriv.fderiv]
