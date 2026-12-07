@@ -85,7 +85,9 @@ private theorem complex_planeAreaDensity {f : Point → ℂ}
       (mfderiv P 𝓘(ℝ, ℂ) f z (0, 1)) = _
   rw [mfderiv_eq_fderiv, SymplecticForm.constSmooth_apply]
   simp only [stdComplexSymplecticForm_apply, ContinuousLinearMap.prod_apply,
-    ContinuousLinearMap.comp_apply, Complex.reCLM_apply, Complex.imCLM_apply]
+    ContinuousLinearMap.comp_apply, Complex.reCLM_apply, Complex.imCLM_apply,
+    ContinuousLinearEquiv.coe_coe, NormedSpace.fromTangentSpace_apply,
+    NormedSpace.fromTangentSpace_symm_apply]
 
 omit W in
 private theorem planeAreaDensity_edgeForm {cap : Point → M}
@@ -107,7 +109,7 @@ private theorem planeAreaDensity_edgeForm {cap : Point → M}
   rw [mfderiv_prodMk hc.fst ht]
   unfold edgeForm
   rw [SmoothTwoForm.eval₂_prod]
-  simp only [ContinuousLinearMap.prod_apply, Manifold.tangentSpaceProdEquiv_apply]
+  simp only [Manifold.tangentSpaceProdEquiv_apply]
   rw [SmoothBundleForm.eval₂_apply (sphereProductForm D)]
   change nativeLiftedCollarForm.eval₂ (cap z).1
       (mfderiv P (𝓘(ℝ, ℂ).prod ((𝓡 2).prod (𝓡 2)))
@@ -118,7 +120,7 @@ private theorem planeAreaDensity_edgeForm {cap : Point → M}
   rw [mfderiv_prodMk hp hs]
   unfold nativeLiftedCollarForm
   rw [SmoothTwoForm.eval₂_prod]
-  simp only [ContinuousLinearMap.prod_apply, Manifold.tangentSpaceProdEquiv_apply]
+  simp only [Manifold.tangentSpaceProdEquiv_apply]
   rw [SmoothBundleForm.eval₂_apply stdComplexSymplecticForm.constSmooth,
     SmoothBundleForm.eval₂_apply (sphereAreaForm.prod sphereAreaForm)]
   change planeAreaDensity stdComplexSymplecticForm.constSmooth.val
@@ -168,10 +170,12 @@ theorem integral_planeAreaDensity_endpointShearedCap (r : ℝ) {cap : Point → 
       W.outgoingProfile W.incomingProfile Real.smoothTransition r (endpointCapPlane cap))
     rw [← endpointCapPlane_endpointShearedCap]
     exact (contDiff_endpointCapPlane (contMDiff_endpointShearedCap W r hcap)).of_le (by simp)
-  have hc : Continuous (planeAreaDensity (edgeForm D).val cap) := by
-    simpa only [planeAreaDensity] using
-      ((edgeForm D).isSmoothForm.of_le (by simp)).continuous_apply_mfderiv
-      (hcap.of_le (by simp)) (1, 0) (0, 1)
+  have hco (ω : SmoothTwoForm I M) :
+      ContinuousOn (planeAreaDensity ω.val cap) univ :=
+    (ω.isSmoothForm.of_le (by simp)).continuousOn_apply_mfderiv isOpen_univ
+      ((hcap.of_le (by simp)).contMDiffOn) (1, 0) (0, 1)
+  have hc : Continuous (planeAreaDensity (edgeForm D).val cap) :=
+    continuousOn_univ.mp (hco (edgeForm D))
   have hn : IntegrableOn (planeAreaDensity (edgeForm D).val cap)
       (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) :=
     hc.continuousOn.integrableOn_compact (isCompact_Icc.prod isCompact_Icc)

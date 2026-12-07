@@ -99,8 +99,11 @@ theorem sameEndpointCapCharts_of_actualRates {δ : ℝ}
     Wn Wp (hdataMinus p) (hdataPlus p)
     (fun t ↦ (Native.Gluing.chord_constant_of_zeroHamiltonian Datum hZero output t).trans hpn.symm)
     (fun t ↦ (Native.Gluing.chord_constant_of_zeroHamiltonian Datum hZero input t).trans hpp.symm)
-    (hlowerMinus p) (hlowerPlus p) (hlowerMinusEnd p) (hlowerPlusEnd p)
-    (hupper p) cutMinus cutPlus
+    (by simpa only [BraneData.support] using hlowerMinus p)
+    (by simpa only [BraneData.support] using hlowerPlus p)
+    (by simpa only [BraneData.support] using hlowerMinusEnd p)
+    (by simpa only [BraneData.support] using hlowerPlusEnd p)
+    (by simpa only [BraneData.support] using hupper p) cutMinus cutPlus
 
 end OriginalBrane
 

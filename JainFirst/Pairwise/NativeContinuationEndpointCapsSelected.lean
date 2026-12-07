@@ -3,6 +3,7 @@ module
 public import JainFirst.Pairwise.NativeContinuationEndpointCaps
 public import JainFirst.Pairwise.NativeSelectedContinuationSectionSelectedEndJets
 public import JainFirst.Pairwise.NativeCylindricalCommonWeightPicker
+import all JainFirst.Pairwise.ContinuationChartCaps
 
 /-!
 # Endpoint charts for the original selected cylindrical continuation
@@ -97,11 +98,13 @@ theorem selectedContinuation_endpointCapCharts_of_actualRates {δ : ℝ}
   have hdataMinus (c : HilbertParameters) : ∀ᶠ r in atBot,
       (K.family.data c).AgreesOnSlice Datum r := by
     filter_upwards [eventually_le_atBot (0 : ℝ)] with r hr
+    unfold ContinuationData.AgreesOnSlice
     exact ⟨(K.family.exact_negative c).hamiltonian r hr,
       (K.family.exact_negative c).complexStructure r hr⟩
   have hdataPlus (c : HilbertParameters) : ∀ᶠ r in atTop,
       (K.family.data c).AgreesOnSlice Datum r := by
     filter_upwards [eventually_ge_atTop (1 : ℝ)] with r hr
+    unfold ContinuationData.AgreesOnSlice
     exact ⟨(K.family.exact_positive c).hamiltonian r hr,
       (K.family.exact_positive c).complexStructure r hr⟩
   have hinput (t : ChordInterval) : input.val t = input.val chordStart :=
@@ -129,9 +132,9 @@ theorem selectedContinuation_endpointCapCharts_of_actualRates {δ : ℝ}
       (fun t ↦ (houtput t).trans hpn.symm)
       (fun t ↦ (hinput t).trans hpp.symm) _ _ hNegEq hPosEq (fun _ ↦ rfl) 0 1
     · filter_upwards [eventually_le_atBot (0 : ℝ)] with r hr
-      simpa only [ite_true] using K.lower_negative_collar (stripParameter r) (Or.inr ⟨r, hr, rfl⟩)
+      simpa only [ite_true, BraneData.support] using K.lower_negative_collar (stripParameter r) (Or.inr ⟨r, hr, rfl⟩)
     · filter_upwards [eventually_ge_atTop (1 : ℝ)] with r hr
-      simpa only [ite_true] using K.lower_positive_collar (stripParameter r) (Or.inr ⟨r, hr, rfl⟩)
+      simpa only [ite_true, BraneData.support] using K.lower_positive_collar (stripParameter r) (Or.inr ⟨r, hr, rfl⟩)
   | false =>
     have hPosEq : movingLowerTrack G edge hRef Up hUp WB axes false chordFinish = Lout.support := by
       simpa only [Bool.false_eq_true, ite_false] using K.lower_positive_collar chordFinish (Or.inl rfl)
@@ -152,10 +155,10 @@ theorem selectedContinuation_endpointCapCharts_of_actualRates {δ : ℝ}
       (fun t ↦ (houtput t).trans hpn.symm)
       (fun t ↦ (hinput t).trans hpp.symm) _ _ hNegEq hPosEq (fun _ ↦ rfl) 0 1
     · filter_upwards [eventually_le_atBot (0 : ℝ)] with r hr
-      simpa only [Bool.false_eq_true, ite_false] using
+      simpa only [Bool.false_eq_true, ite_false, BraneData.support] using
         K.lower_negative_collar (stripParameter r) (Or.inr ⟨r, hr, rfl⟩)
     · filter_upwards [eventually_ge_atTop (1 : ℝ)] with r hr
-      simpa only [Bool.false_eq_true, ite_false] using
+      simpa only [Bool.false_eq_true, ite_false, BraneData.support] using
         K.lower_positive_collar (stripParameter r) (Or.inr ⟨r, hr, rfl⟩)
 
 end ActualFamily
