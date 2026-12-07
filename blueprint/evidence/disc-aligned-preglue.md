@@ -80,8 +80,11 @@ scale-dependent inverse for the actual preglued operator.
 
 ## Correspondence with the paper
 
-The current `paper/v2_simplified_main` argument uses unparametrized one-marked minimal
-discs. It does not prescribe `Quotient.out` or another parametrized representative.
+The current [paper's fixed-boundary Floer discussion](../../paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex)
+defines `n_B(p; J_L)` using unparametrized minimal discs with one boundary marked point
+mapped to `p`. The subsequent equation `eq:pair-square` uses the Maslov-two boundary
+disc contributions to the one-dimensional strip boundary. This argument does not
+prescribe `Quotient.out` or another parametrized representative.
 Choosing one representative/chart before both pregluing and inversion agrees with those
 quantifiers. No mathematical statement in the manuscript needs to be changed for this
 construction.
@@ -101,6 +104,12 @@ uniform inverse for the actual inserted operator, completed nonlinear remainder
 estimates, existence of native corrections, and disc collars and coverage remain
 separate obligations. A theorem about all supplied native strips in a neighbourhood
 does not assert that a correcting strip exists.
+
+Before the splice estimates, the completed nonlinear section at the literal inserted
+map must itself be constructed. The [next-construction handoff](disc-aligned-preglue/next-construction.md)
+identifies existing geometric-core, transport, first-jet and coefficient-section
+constructors that can be reused, and states their remaining disc-specific obligations.
+It does not assume a scale-uniform background bound or an inserted right inverse.
 
 ## Verification
 

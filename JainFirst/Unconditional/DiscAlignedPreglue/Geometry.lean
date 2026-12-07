@@ -174,6 +174,7 @@ theorem alignedPreglue_rescaled_core (hω : form.IsNondegenerate)
     (rescaledPoint_mem_closedStrip upper node hε hz hcore)]
   rw [physicalMap_rescaled_core hω c.attachedDisc node hε z hcore,
     c.attachedDisc_mark_eq_one, one_mul]
+  rfl
 
 /-- The inserted core is the zero section of the SAME analytic chart whose
 linearization and marked-evaluation lift are used in the nodal inverse. -/
