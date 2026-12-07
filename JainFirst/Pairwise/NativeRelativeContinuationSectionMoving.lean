@@ -164,7 +164,10 @@ theorem moving_section_realizes :
     let L : State →L[ℝ] TargetLpOf(Index) := S.spatialLinearization background U hU (fun x ↦ G (p₀, x))
       (fun x ↦ F (p₀, x)) (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)
     @ContDiffOn ℝ _ (State × Parameter) _
-      (movingStateParameterNormedSpace Index δ planes) TargetLpOf(Index) _ _ (∞ : ℕ∞ω)
+      (by
+        letI : NormedSpace ℝ State :=
+          Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p δ planes 4)
+        exact Prod.normedSpace) TargetLpOf(Index) _ _ (∞ : ℕ∞ω)
       Ψ (S.region ×ˢ (univ : Set Parameter)) ∧
     HasFDerivAt (fun b : State ↦ Ψ (b, p₀)) L (0 : State) ∧
     (∀ b ∈ S.core, ∀ p ∈ movingNeckNeighborhood p₀.1,
