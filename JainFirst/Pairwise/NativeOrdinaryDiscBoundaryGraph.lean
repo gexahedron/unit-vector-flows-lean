@@ -42,7 +42,7 @@ set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 512
 
-variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
+variable {V E : Type} [Fintype V] [Fintype E] [instDecidableEqE : DecidableEq E]
   (G : Graph V E) (φ : ∀ v, Fin 3 ≃ G.Incident v)
 
 local instance ordinaryDiscBoundaryExponent : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
@@ -66,6 +66,7 @@ def boundaryMaslov (stage : Finset E) (upper : Bool)
   · exact mixedStageDiscMaslov G φ none B
   · exact mixedStageDiscMaslov G φ (some stage) B
 
+include instDecidableEqE in
 /-- Evaluation by the already fixed graph brane equals the exponent of
 the literal boundary-disc insertion, for every full integral class. -/
 theorem boundaryBrane_evaluate {K : Type} [Field K]
@@ -148,9 +149,17 @@ theorem firstDisc_source_coefficient {K : Type} [Field K] (f : E → Kˣ) :
             ((boundaryBrane G φ stage f upper).evaluate
               (firstDiscFibre G φ P C w d hd).1.val) := by
   filter_upwards [C.physicalFirstDisc_source_nativeWeight G φ P f w d hd] with n hn
-  rw [stageStripWeight_stationary G φ f C.principalStrip C.principalStrip_stationary,
-    one_mul, firstDiscFibre_class, boundaryBrane_evaluate]
-  exact hn
+  have hEvaluate :
+      Additive.toMul (α := Kˣ)
+        ((boundaryBrane G φ stage f upper).evaluate
+          (firstDiscFibre G φ P C w d hd).1.val) =
+        stripWeight f
+          (stageExponent G φ stage (stageBoundaryDiscClass G stage upper d.val.relClass)) :=
+    boundaryBrane_evaluate G φ stage f upper d.val.relClass
+  exact hn.trans
+    ((congrArg₂ (fun a b : Kˣ ↦ a * b)
+      (stageStripWeight_stationary G φ f C.principalStrip C.principalStrip_stationary)
+      hEvaluate).trans (one_mul _)).symm
 
 /-- A concentrating original index-two selection constructs the same
 physical disc, marked native fibre element and exact coefficient identity,
