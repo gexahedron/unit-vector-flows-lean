@@ -3,6 +3,8 @@ module
 public import JainFirst.Pairwise.NativeOrdinaryCoherentInjectivity
 public import JainFirst.Unconditional.StageGluing.Recovery.GeneralInvariants
 
+import all JainFirst.Floer.StripTopologyCore
+
 /-!
 # One injective quotient ray on the complete ordinary carrier
 

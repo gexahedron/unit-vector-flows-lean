@@ -158,6 +158,7 @@ theorem exists_allStageFullDerivativeIndexTwoNeck_of_originalLocalPacket
   | inl b =>
       simpa only [retainedIndex_proper G φ F aL P hw Q b.1.property] using hIndex
   | inr b =>
-      simpa only [retainedIndex_base] using hIndex
+      simpa only [retainedIndex_base, AllStageBrokenConfigurations.input,
+        AllStageBrokenConfigurations.output] using hIndex
 
 end JainFirst.Pairwise.NativeOrdinaryCoherentIndex
