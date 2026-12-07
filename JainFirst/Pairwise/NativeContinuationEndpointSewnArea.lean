@@ -100,6 +100,7 @@ theorem integral_planeAreaDensity_half_sewing {S L C : Point → M}
   rw [← integral_add hli hci, integral_cap_square_radial_outer hs, hsum]
   apply intervalIntegral.integral_congr
   intro r _
+  dsimp only
   have hsr : Continuous (fun t : ℝ ↦ planeAreaDensity form.val S (r, t)) :=
     hs.comp (continuous_const.prodMk continuous_id)
   have hlr : Continuous (fun t : ℝ ↦ planeAreaDensity form.val L (r, t)) :=
