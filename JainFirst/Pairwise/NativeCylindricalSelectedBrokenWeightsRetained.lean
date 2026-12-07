@@ -3,6 +3,7 @@ module
 public import JainFirst.Pairwise.NativeCylindricalSelectedBrokenWeightsCore
 public import JainFirst.Pairwise.NativeCylindricalBrokenCharactersRetained
 public import JainFirst.Pairwise.NativeCylindricalProfileMassUnconditional
+import all JainFirst.Floer.StripTopologyCore
 
 /-!
 # Original cylindrical classes and weights at prescribed geometric breakings
