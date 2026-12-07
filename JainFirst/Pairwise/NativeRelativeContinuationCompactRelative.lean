@@ -42,27 +42,27 @@ variable {A B : StripData σₛ}
 
 /-- One explicit relative family at exactly the two supplied selected
 members, using the original forward family's permitted Hilbert directions. -/
-def selectedCompactRelativeData (Qf : CompactContinuationFamily A B)
-    (Qr : CompactContinuationFamily B A) (bf br : Λ) (T : ℝ) (c : Λ) :
+def selectedCompactRelativeData (Qf : CompactContinuationFamily (E := E) A B)
+    (Qr : CompactContinuationFamily (E := E) B A) (bf br : Λ) (T : ℝ) (c : Λ) :
     ContinuationData σₛ :=
   relativeData Qf.family (selectedCompactRoundTrip Qf Qr bf br).data T c
 
 theorem selectedCompactRelativeData_identity
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br c : Λ) :
     selectedCompactRelativeData Qf Qr bf br 0 c = ContinuationData.ofStripData A := by
   rw [selectedCompactRelativeData, relativeData_eq_base_of_nonpos _ _ le_rfl]
   exact selectedCompactRoundTrip_identity Qf Qr bf br
 
 theorem selectedCompactRelativeData_parameter_zero
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br : Λ) (T : ℝ) :
     selectedCompactRelativeData Qf Qr bf br T 0 =
       (selectedCompactRoundTrip Qf Qr bf br).data T :=
   relativeData_parameter_zero Qf.family _ T
 
 theorem selectedCompactRelativeData_ends
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br c : Λ) {T : ℝ} (hT : 0 ≤ T) :
     (selectedCompactRelativeData Qf Qr bf br T c).ExactOnStripData A (Iic (-T)) ∧
     (selectedCompactRelativeData Qf Qr bf br T c).ExactOnStripData A (Ici (T + 1)) := by
@@ -74,7 +74,7 @@ theorem selectedCompactRelativeData_ends
       (fun s hs ↦ Or.inr (by change T + 1 ≤ s at hs; linarith))
 
 theorem selectedCompactRelativeData_jointSmooth_hamiltonian
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br : Λ) :
     ContMDiff ((𝓘(ℝ, ℝ × Λ).prod S).prod Iₛ) 𝓘(ℝ) ∞
       (fun q : ((ℝ × Λ) × R2) × Mₛ ↦
@@ -83,7 +83,7 @@ theorem selectedCompactRelativeData_jointSmooth_hamiltonian
     (selectedCompactRoundTrip_jointSmooth_hamiltonian Qf Qr bf br)
 
 theorem selectedCompactRelativeData_jointSmooth_structure
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br : Λ) :
     ContMDiff ((𝓘(ℝ, ℝ × Λ).prod S).prod Iₛ)
       ((Iₛ).prod 𝓘(ℝ, (Dart E → EuclideanSpace ℝ (Fin 2)) →L[ℝ]
@@ -103,7 +103,7 @@ theorem selectedCompactRelativeData_jointSmooth_structure
     ((hT.prodMk contMDiff_fst.snd).prodMk contMDiff_snd)
 
 theorem selectedCompactRelativeData_lower_boundary
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br c : Λ) (J : SmoothAlmostComplexStructure Iₛ Mₛ)
     (hA : ∀ x, A.complexStructure.tangentEndomorphism (0, x) = J.toEndomorphism x)
     (hB : ∀ x, B.complexStructure.tangentEndomorphism (0, x) = J.toEndomorphism x)
@@ -113,7 +113,7 @@ theorem selectedCompactRelativeData_lower_boundary
   selectedCompactRoundTrip_lower_boundary Qf Qr bf br J hA hB T s x
 
 theorem selectedCompactRelativeData_upper_boundary
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br c : Λ) (J : SmoothAlmostComplexStructure Iₛ Mₛ)
     (hA : ∀ x, A.complexStructure.tangentEndomorphism (1, x) = J.toEndomorphism x)
     (hB : ∀ x, B.complexStructure.tangentEndomorphism (1, x) = J.toEndomorphism x)
@@ -125,7 +125,7 @@ theorem selectedCompactRelativeData_upper_boundary
 /-- The extra relative parameter leaves every bounded entering window
 literally equal to the original selected forward member at large neck. -/
 theorem selectedCompactRelativeData_forward_window
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br c : Λ) (C : ℝ) {T : ℝ} (hT : max 1 (C + 1) ≤ T)
     {s : ℝ} (hs : s ∈ Icc (-C) C) (t : ℝ) :
     AgreesAt (selectedCompactRelativeData Qf Qr bf br T c) (Qf.family.data bf)
@@ -136,7 +136,7 @@ theorem selectedCompactRelativeData_forward_window
 /-- The extra relative parameter leaves every bounded leaving window
 literally equal to the original selected reverse member at large neck. -/
 theorem selectedCompactRelativeData_reverse_window
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br c : Λ) (C : ℝ) {T : ℝ} (hT : max 1 (C + 1) ≤ T)
     {s : ℝ} (hs : s ∈ Icc (-C) C) (t : ℝ) :
     AgreesAt (selectedCompactRelativeData Qf Qr bf br T c) (Qr.family.data br)
@@ -146,7 +146,7 @@ theorem selectedCompactRelativeData_reverse_window
 
 /-- The central target structure is exactly the original middle structure. -/
 theorem selectedCompactRelativeData_middle_structure
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br c : Λ) {T s : ℝ} (hT : 1 ≤ T) (hs : s ∈ Icc (1 - T) T)
     (t : ℝ) (x : Mₛ) :
     (selectedCompactRelativeData Qf Qr bf br T c).complexStructure.tangentEndomorphism
@@ -156,7 +156,7 @@ theorem selectedCompactRelativeData_middle_structure
 /-- A fixed relative parameter leaves the original middle Hamiltonian in
 the central limit. In particular it creates no persistent third datum. -/
 theorem selectedCompactRelativeData_middle_hamiltonian_tendsto
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br c : Λ) (s t : ℝ) (x : Mₛ) :
     Tendsto (fun T : ℝ ↦
       (selectedCompactRelativeData Qf Qr bf br T c).hamiltonian ((s, t), x))
@@ -178,3 +178,4 @@ theorem selectedCompactRelativeData_middle_hamiltonian_tendsto
   simpa only [zero_add, sub_add_cancel] using hd.add hb
 
 end JainFirst.Pairwise.NativeRelativeContinuation
+
