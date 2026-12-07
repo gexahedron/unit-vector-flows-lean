@@ -32,6 +32,6 @@ def main():
       'checkpoint_immutable_source':producer,'changed_from_checkpoint_sources':producer_changed,
       'original_foundation_source':original,'changed_from_original_foundation':original_changed,
       'explicit_mandatory_source_replay':sorted(SPEC['mandatory_source_replay']),
-      'scope':'Every source changed from the baseline OR original4f foundation OR latest restored producer, plus all frozen37 mandatory seeds and every descendant, requires a fresh recursive source certificate even if intermediate compiled artifact bytes match. All24 owned targets are forced fresh.'})
+      'scope':'Every source changed from the baseline OR original4f foundation OR latest restored producer, plus all frozen40 mandatory seeds and every descendant, requires a fresh recursive source certificate even if intermediate compiled artifact bytes match. All24 owned targets are forced fresh.'})
 
 if __name__=='__main__':main()

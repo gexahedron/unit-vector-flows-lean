@@ -47,8 +47,8 @@ def guard(prepared=True):
     require(isinstance(EXPECTED_PUBLIC_HEADS, int) and EXPECTED_PUBLIC_HEADS > 0, 'Pin the final public inventory before publication')
     require(sum(len(h) for a in SPEC['audits'] for h in a['required_heads'].values())==EXPECTED_PUBLIC_HEADS,'Required public inventory changed')
 
-    require(len(SPEC['incremental_frontier'])==139 and len(SPEC['mandatory_source_replay'])==37,
-            'The explicit139 frontier or mandatory37 replay inventory changed')
+    require(len(SPEC['incremental_frontier'])==139 and len(SPEC['mandatory_source_replay'])==40,
+            'The explicit139 frontier or mandatory40 replay inventory changed')
     require(not (set(SPEC['incremental_frontier'])&set(SPEC['mandatory_source_replay'])) and
             set(SPEC['targets'])<=set(SPEC['mandatory_source_replay']),
             'Frontier/fresh owned scope overlap or omission')
@@ -59,6 +59,18 @@ def guard(prepared=True):
     require(len(SPEC['shared_frontier'])==98 and set(SPEC['shared_frontier'])<=set(SPEC['incremental_frontier']) and
             all(h==SPEC['incremental_frontier'][m] for m,h in SPEC['shared_frontier'].items()),
             'Shared98 priority inventory differs from frozen139 source scope')
+    replay=SPEC['replay_authorization']
+    require(len(replay['original_mandatory_source_replay'])==37 and
+            len(replay['additional_named_sources'])==3 and
+            set(SPEC['mandatory_source_replay'])==set(replay['original_mandatory_source_replay'])|set(replay['additional_named_sources']) and
+            replay['additional_named_sources']==SPEC['graph_identity']['additional_named_project_sources'] and
+            all(SPEC['mandatory_source_replay'][m]==h for m,h in replay['additional_named_sources'].items()),
+            'Old37 freshness or exact3 named Main additions changed')
+    require(set(SPEC['fresh_resource_adjustments'])==set(SPEC['mandatory_source_replay']) and
+            all(row['source_sha256']==SPEC['mandatory_source_replay'][module] and
+                row['initial_memory_mib']==10000 and row['minimum_available_mib']==12048 and row['isolated'] is True
+                for module,row in SPEC['fresh_resource_adjustments'].items()),
+            'Static40 source-pinned fresh support resource scope changed')
     successful4k={'JainFirst.Floer.GraphStageDiscClass','JainFirst.Floer.GraphStageDiscSupport',
                   'JainFirst.Pairwise.GraphStageDiscDegrees'}
     require(set(SPEC['preserved_frontier_recipes'])==successful4k and

@@ -14,8 +14,9 @@ actual index-two native quotients. The local reduction needs the four diagonal
 chord pairs; native support already handles the off-diagonal matrix entries.
 The construction of those compactifications remains an open geometric obligation.
 
-**Verification is in progress. This working report grants no blueprint status
-credit until the strict implementation checks and exhaustive audits finish.**
+**Source-only supporting scope. All three original broad actions remain Open.
+Strict compiler/audit success and complete artifact qualification do not by
+themselves close the missing actual whole boundary/end-interface assembly.**
 
 ## Complete counts and the same correction family
 
@@ -349,3 +350,35 @@ snapshots stopped when an inherited excision theorem exceeded the
 compiler's memory allowance. Completed dependency progress was saved. The next
 snapshot gives that one inherited module a larger, exclusive compiler allowance;
 all new targets still require fresh strict checks and exhaustive audits.
+
+
+## Independent original-contract scope and source-only integration
+
+The existing independent original/current-contract review accepts the stated
+same-packet/full-carrier supporting mathematics at its written hypotheses. It
+finds all three original actions partial, with no mathematical status credit:
+
+- `pair-square--boundary-weight-identity` still needs every actual required Q
+  broken boundary and coefficient readout identified with the same retained
+  regional/native recoveries, or a universal actual-end class/weight bridge.
+- `pair-square--disc-boundary-weight` still needs the universal actual-Q
+  disc-boundary attachment to those same retained critical selections and
+  descriptors, including the original local and base packet cases.
+- `pair-square--curved-identity` still needs the actual-end classwise parity
+  and class/weight-preserving full-boundary equivalence assembled from the
+  original parent interfaces, including the base/proper carrier and original
+  scalar-potential readouts. Its geometric compactification premise is a
+  legitimate expected input; the missing whole interface assembly is the issue.
+
+The exact source09 LocalWeights elaboration repair is independently bound to
+the accepted a9/current-main proof and retains its OriginalLocalPacket premise.
+This source-only integration preserves all original statements, assumptions,
+selected witnesses, dependency lists, statuses and frozen geometry. The existing
+one-action manifest selects the twenty implementation roots and four audits;
+its action label grants no acceptance. Current-main named retained base-product
+selection and deliberate precise sphere public import are preserved. Their
+two inherited source bytes differ from the source09 producer context, so a
+source09 green run cannot alone qualify the current merged source epoch. The
+actual current packet/full qualification and Root publication release remain
+required; no kernel, blueprint build, commit or push was performed by this
+private preparation.

@@ -56,14 +56,15 @@ COMPILER_SHA=sha(LEAN)
 # 10000 MiB budget. Successful4096MiB recipes and all other caps stay fixed.
 # Each receipt records its exact compiler command; no automatic retry is admitted.
 FROZEN_FRONTIER_RESOURCE_MODULES=set(OWNED_SPEC['resource_adjustments'])
-ISOLATED_MODULES=OWNED_STRICT_MODULES | FROZEN_FRONTIER_RESOURCE_MODULES | {'JainFirst.DiscRotatingFredholm',
+FROZEN_FRESH_RESOURCE_MODULES=set(OWNED_SPEC['fresh_resource_adjustments'])
+ISOLATED_MODULES=OWNED_STRICT_MODULES | FROZEN_FRONTIER_RESOURCE_MODULES | FROZEN_FRESH_RESOURCE_MODULES | {'JainFirst.DiscRotatingFredholm',
                   'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripTrace'}
 
 def module_memory_mib(module):
-    if module in OWNED_STRICT_MODULES or module in FROZEN_FRONTIER_RESOURCE_MODULES:return 10000
+    if module in OWNED_STRICT_MODULES or module in FROZEN_FRONTIER_RESOURCE_MODULES or module in FROZEN_FRESH_RESOURCE_MODULES:return 10000
     if module in {'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
@@ -618,8 +619,15 @@ def cold_rebuild_admission(nodes,pending,strict_roots,affected):
     """Admit only qualified warm cache plus exact approved project replay."""
     frontier=OWNED_SPEC['incremental_frontier']
     mandatory=OWNED_SPEC['mandatory_source_replay']
-    if len(frontier)!=139 or len(mandatory)!=37 or set(affected)!=set(mandatory):
-        raise RuntimeError('Actual source-replay set differs from frozen mandatory37')
+    identity=OWNED_SPEC['graph_identity']
+    edges={m:nodes[m]['imports'] for m in sorted(nodes)}
+    project_count=sum(node['root']==REPO for node in nodes.values())
+    if (len(nodes)!=identity['locatable_modules'] or project_count!=identity['project_modules'] or
+        len(nodes)-project_count!=identity['external_modules'] or
+        hashlib.sha256(json.dumps(edges,sort_keys=True,separators=(',',':')).encode()).hexdigest()!=identity['import_graph_sha256']):
+        raise RuntimeError('Actual merged import graph differs from exact reviewed identity')
+    if len(frontier)!=139 or len(mandatory)!=40 or set(affected)!=set(mandatory):
+        raise RuntimeError('Actual source-replay set differs from frozen mandatory40')
     if set(strict_roots)!=OWNED_STRICT_MODULES or not set(strict_roots)<=set(mandatory):
         raise RuntimeError('Fresh owned24 scope differs from the frozen source contract')
     if set(frontier)&set(mandatory):

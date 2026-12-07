@@ -89,7 +89,7 @@ theorem quotient_stageExponent_add
     stageModuliExponent G φ (A.quotient b R hR) =
       stageIsolatedExponent G φ b.2.2.2.2.1 +
         stageIsolatedExponent G φ b.2.2.2.2.2 := by
-  unfold stageModuliExponent stageIsolatedExponent
+  unfold stageIsolatedExponent stageModuliExponent
   rw [A.quotient_polygonClass_add b R hR, map_add]
 
 /-- The same exponent identity holds before any field specialization,

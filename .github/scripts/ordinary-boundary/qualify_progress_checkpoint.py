@@ -32,8 +32,8 @@ def qualify_provider():
     pin, transfer = SPEC['checkpoint_qualification'], SPEC['checkpoint']
     require(pin['kind'] == 'successful-per-module-progress-from-failed-owned-validation',
             'Wrong checkpoint qualification mode')
-    require(pin['source_commit'] == SPEC['source_commit'] == SPEC['restore_marker']['source_commit'],
-            'The partial producer source differs from the intended immutable source')
+    require(pin['source_commit'] == SPEC['restore_marker']['source_commit'],
+            'The partial producer source differs from its authentic immutable marker')
     run = api(f"actions/runs/{pin['run_id']}/attempts/{pin['run_attempt']}")
     require(run['id'] == transfer['run_id'] == pin['run_id'] and
             run['run_attempt'] == pin['run_attempt'] == 1 and
@@ -188,7 +188,7 @@ def verify_restored():
         'schema':'ordinary-boundary-restored-raw-progress/v1','successful_raw_modules':len(accepted),
         'new_successful_modules':sorted(latest),'failed_module_excluded':pin['validation_failure_module'],
         'marker_preserved':SPEC['restore_marker'],'new_proof_acceptance':False,
-        'scope':'Physical transport and raw successful receipt/log/six-map checks only. The unchanged actual-import/recursive/source/config/compiler/recipe/output guards decide reuse; all37 mandatory modules are cleared and freshly checked.'})
+        'scope':'Physical transport and raw successful receipt/log/six-map checks only. The unchanged actual-import/recursive/source/config/compiler/recipe/output guards decide reuse; all40 mandatory modules are cleared and freshly checked.'})
     print('Restored raw successful module progress checked; failed module excluded; all consumer guards remain required.')
 
 

@@ -875,9 +875,10 @@ use index-one strips. In a one-parameter homotopy, the parameter adds
 one to the expected dimension: its counts use index-minus-one strips,
 and its boundary identity uses index-zero strips. The zero-dimensional
 moduli spaces are finite, and the compactified one-dimensional spaces
-give finite boundary identities. The moving-boundary
-comparison below uses the unperturbed equation; an explicit planar
-collar gives its energy bound uniformly in the neck length.
+give finite boundary identities. For the moving-boundary comparison
+below, an explicit planar collar bounds the geometric area uniformly
+in the neck length. The permitted auxiliary Hamiltonians contribute
+the separate uniform curvature allowance described there.
 
 \paragraph{Minimal discs and point constraints.}
 A Maslov-two disc has area $2\pi$ and is simple. Its moduli space
@@ -1238,11 +1239,24 @@ It remains to verify $D^2=0$.
 Its diagonal blocks satisfy $d_U^2=d_W^2=0$.
 For a cross-block entry, compactify the one-dimensional moduli
 space of ordinary index-two strips with the prescribed ends.
-Equation~\eqref{eq:fixed-index-energy} bounds their energy. A Maslov-two bubble would leave an
-index-zero strip. Regularity excludes a nonconstant such strip,
-since translation would give a nonzero kernel in Fredholm index
-zero; a constant strip cannot join generators in different end
-fibres. Sphere bubbling leaves negative index and is also excluded.
+Equation~\eqref{eq:fixed-index-energy} gives a common source energy $E_0$.
+If bubbling occurs, retain a nonempty finite matched chain of strip
+profiles $v_1,\ldots,v_k$ with the prescribed exterior generators;
+stationary levels may be kept. Every nonconstant disc or sphere bubble
+costs at least $2\pi$. The original-energy bound and the chain form of
+\eqref{eq:relative-index-area}, with cancellation at matched intermediate
+generators, therefore give
+\[
+ 2\pi\le E_0-\sum_{i=1}^k E(v_i)
+ =\pi\left(2-\sum_{i=1}^k\operatorname{ind}D_{v_i}\right).
+\]
+Thus the total strip index is nonpositive. Regularity makes every level
+index nonnegative, and translation gives a nonzero kernel vector at every
+nonconstant level, making its index positive. At least one level is
+nonconstant: matching a chain of constant strips would equate the exterior
+generators, which lie in different end fibres. The total index of this
+same chain is therefore positive, a contradiction excluding both disc
+and sphere bubbling.
 Thus this compactification has only broken-strip boundary points,
 whose weighted count says $d_Ua+ad_W=0$. This proves $D^2=0$.
 The diagonal identities use only the fixed disc data on the
@@ -1323,11 +1337,87 @@ $\pi$; the exact contractible graph $\gamma_0$ contributes no
 relative area or Maslov index. Equation~\eqref{eq:closed-labelled-area} shows that all
 collared strips of a prescribed index and with the same ends
 have the same area. Subtracting the collar area, whose absolute
-value is at most $4B$, gives a common upper bound for $E(u)$.
-The original equation has zero Hamiltonian, so this energy is
-its area. The bound holds throughout each comparison and the whole
-homotopy, including arbitrarily long necks. There are finitely many
-end pairs and comparison problems, so one bound suffices for all of them.
+value is at most $4B$, gives a common upper bound for the geometric area of $u$.
+For the unperturbed comparison equation, the Hamiltonian is zero
+and energy equals area. To regularize the comparisons while retaining
+the selected endpoint equations, allow auxiliary Hamiltonians supported
+in an interior source window and one enlarged compact target window.
+They vanish on both endpoint collars and near the two time boundaries;
+the entire selected almost complex structure is retained, including its
+possibly nonsplit central region. Only its exterior planar splitting is
+used for confinement. The enlarged target window is fixed before the
+auxiliary parameters, without changing either test curve or endpoint.
+For these perturbed equations, the continuation energy identity is
+\[
+ E(u)=\operatorname{Area}(u)
+       +\int_{\mathbb R\times(0,1)}\kappa_H(s,t,u(s,t))\,ds\,dt,
+\]
+where $\kappa_H=\partial_sH$ in this convention; the end terms vanish
+because both endpoint Hamiltonians are zero. The absolute curvature
+integral is bounded by $B_0+B_1\lVert b\rVert$ on the common target
+window. Thus a fixed bounded ball of auxiliary Hilbert parameters gives
+one curvature allowance, which is added to the geometric area bound.
+\paragraph{Uniform curvature along the relative homotopies.}
+Fix the two selected comparison parameters $b_+$ and $b_-$, and
+write $P^\pm_b$ for their original auxiliary Hamiltonian families.
+Choose smooth functions $g,\alpha$ on the neck parameter with
+\[
+\begin{gathered}
+ 0\le g(T),\alpha(T)\le1,\qquad g(0)=\alpha(0)=0,\\
+ g(T)=1\ (T\ge1),\qquad \alpha(T)\longrightarrow0
+ \quad(T\to\infty).
+\end{gathered}
+\]
+One may take $g(T)=\beta(T)$ and $\alpha(T)=\beta(T)e^{-T}$,
+where $\beta$ is a smooth transition from zero to one on $[0,1]$
+that is positive for $T>0$. Thus both multipliers are positive
+at every positive finite neck.
+The relative moving comparison uses
+\[
+\begin{aligned}
+ H_{T,c}(s,t,p)=g(T)\bigl(&P^+_{b_++\alpha(T)c_+}(s+T,t,p)\\
+                      +&P^-_{b_-+\alpha(T)c_-}(s-T,t,p)\bigr).
+\end{aligned}
+\]
+The selected members $b_\pm$ remain fixed throughout. At $T=0$
+this Hamiltonian is zero; as $T\to\infty$, the relative additions
+vanish and the two translated limits recover those same selected
+comparisons.
+
+When computing $\partial_sH_{T,c}$, the neck parameter is fixed,
+so neither $g'(T)$ nor $\alpha'(T)$ occurs. For any corresponding
+strip $u$, the translated maps $(r,t)\mapsto u(r\mp T,t)$ remain
+in the same compact confinement window. Translation invariance of
+the strip measure, the triangle inequality and the original
+admissible-family estimates therefore give
+\[
+ \int_{\mathbb R\times(0,1)}
+   |\kappa_{H_{T,c}}(s,t,u(s,t))|\,ds\,dt
+ \le \sum_{\epsilon\in\{+,-\}}
+   \bigl(B_{0,\epsilon}
+       +B_{1,\epsilon}(\|b_\epsilon\|+\|c_\epsilon\|)\bigr).
+\]
+This estimate does not require the two translated supports to be
+disjoint. It holds at zero neck and throughout their overlap,
+as well as for arbitrarily long necks. Bounding the two relative
+parameter norms thus gives one constant before the neck length,
+the strip or its full endpoint paths are chosen. The endpoint
+Hamiltonians are still zero, so this also bounds the analytic
+correction in the energy identity.
+
+For compact fixed-boundary comparisons, first form the round trip
+through the two already selected members. For $0\le T\le1$ it is
+a compact smooth family stationary outside one common longitudinal
+interval. For $T\ge1$, its Hamiltonian is locally one
+of the two translated selected Hamiltonians; their overlap is
+the original middle datum. The same translation argument bounds
+its total curvature. The additional relative Hamiltonian has
+coefficient $\alpha(T)\le1$, so its original affine curvature
+estimate remains uniform. The fixed endpoint Hamiltonians have
+bounded integrals on the compact target. Adding these analytic
+allowances to the geometric area bounds gives the required
+energy bounds. There are finitely many comparison problems,
+so their maximum is one common allowance.
 
 Count these ordinary moving-boundary continuation strips in both
 directions. In the index-one moduli proving the chain-map identity,

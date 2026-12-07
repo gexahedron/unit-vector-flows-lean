@@ -1,0 +1,38 @@
+diff --git a/JainFirst/Pairwise/NativeOrdinaryCoherentInjectivityFamily.lean b/JainFirst/Pairwise/NativeOrdinaryCoherentInjectivityFamily.lean
+index b7c59170..80ddc0de 100644
+--- a/JainFirst/Pairwise/NativeOrdinaryCoherentInjectivityFamily.lean
++++ b/JainFirst/Pairwise/NativeOrdinaryCoherentInjectivityFamily.lean
+@@ -78,7 +78,7 @@ theorem exists_uniform_physicalMap_neck_injective_of_physicalSlices
+           compactStripShift a (C.nativeStrip b k (hN.trans hk)).map →
+         ℓ = k ∧ a = 0 := by
+   classical
+-  letI : Finite (AllStageBrokenConfigurations G φ P) := hFin
++  let : Finite (AllStageBrokenConfigurations G φ P) := hFin
+   have hPair (b : AllStageBrokenConfigurations G φ P) :=
+     (C.toPair b).exists_physicalMap_neck_injective_of_physicalSlices (S b) (hSlice b)
+       b.left.property b.right.property
+@@ -134,7 +134,7 @@ theorem exists_calibrated_nativeNeck_readout_of_physicalSlices
+     C.exists_recoveredQuotient_neck_injective_of_physicalSlices S hSlice hFin
+   let f (b : AllStageBrokenConfigurations G φ P) (R : Ici N) : StripModuli b.input b.output :=
+     C.quotient b R.val (hN.trans R.property) (hn b R.val R.property)
+-  letI : Nonempty (Ici N) := ⟨⟨N, le_rfl⟩⟩
++  let : Nonempty (Ici N) := ⟨⟨N, le_rfl⟩⟩
+   refine ⟨N, hN, hn, fun b q ↦ (Function.invFun (f b) q).val, ?_⟩
+   intro b R
+   exact congrArg Subtype.val (Function.leftInverse_invFun (hInjective b) R)
+diff --git a/JainFirst/Pairwise/NativeOrdinaryPhasePositionConvergence.lean b/JainFirst/Pairwise/NativeOrdinaryPhasePositionConvergence.lean
+index 7b657fec..12f85ad3 100644
+--- a/JainFirst/Pairwise/NativeOrdinaryPhasePositionConvergence.lean
++++ b/JainFirst/Pairwise/NativeOrdinaryPhasePositionConvergence.lean
+@@ -92,9 +92,9 @@ theorem tendsto_shifted_native_physicalMaps
+     have hza := ha (mem_image_of_mem _ hz)
+     have hStrip := (closedStripValuePoint z).property
+     have hLeftPoint : (closedStripValuePoint z).val - (length i, 0) ∈ Floer.closedStrip := by
+-      simpa only [Floer.closedStrip, mem_setOf_eq, Prod.snd_sub, sub_zero] using hStrip
++      simpa only [Floer.closedStrip, mem_ofPred_eq, Prod.snd_sub, sub_zero] using hStrip
+     have hRightPoint : (closedStripValuePoint z).val + (length i, 0) ∈ Floer.closedStrip := by
+-      simpa only [Floer.closedStrip, mem_setOf_eq, Prod.snd_add, add_zero] using hStrip
++      simpa only [Floer.closedStrip, mem_ofPred_eq, Prod.snd_add, add_zero] using hStrip
+     have hLeftPos : ((closedStripValuePoint z).val - (length i, 0)).1 ≤ -1 := by
+       change z.1 - length i ≤ -1
+       linarith [(abs_le.1 hza).2]

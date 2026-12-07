@@ -3,6 +3,13 @@
 - Always access Google Drive through the browser, including Docs, Sheets and Slides.
 - Never use Google Drive skills or connector tools.
 
+## Lean build cache and handoffs
+
+- Use the common build/checkpoint tooling described in docs/build-cache.md in an isolated checkout. Check for a compatible Linux checkpoint before starting a large dependency rebuild.
+- Keep independent contributions in separate PRs, with one action and explicit implementation/audit roots in a uniquely named ci/lean/contributions JSON manifest.
+- Preserve the source commit, CI run/attempt, checkpoint URL and remaining failing root in handoffs. Successful dependency progress from a failed run may be reused after input verification.
+- Cache hits and compiler receipts do not grant mathematical acceptance. Keep the existing fresh owned-root checks, exhaustive axiom audits and independent original-contract/evidence review.
+
 ## Blueprint header
 
 - Keep the main blueprint header limited to the project title, status legend, proof-area navigation and zoom/fit controls.
