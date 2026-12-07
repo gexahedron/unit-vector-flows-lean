@@ -57,6 +57,7 @@ theorem complex_areaDensity {p : ℝ × ℝ → ℂ} {z : ℝ × ℝ}
         (fun q ↦ Complex.equivRealProdCLM (p q)) z := by
   have hd := Complex.equivRealProdCLM.toContinuousLinearMap.hasFDerivAt.comp z hp.hasFDerivAt
   rw [PlanarGraphContinuation.areaDensity, hd.fderiv]
+  simp only [stdComplexSymplecticForm_apply, ContinuousLinearMap.comp_apply]
   rfl
 
 /-- Every sphere coordinate is constant in the collar direction. This is
@@ -119,8 +120,8 @@ theorem fullAreaDensity_eq_planar (ω : SmoothTwoForm I N)
   have hp' : DifferentiableAt ℝ p z := mdifferentiableAt_iff_differentiableAt.mp hp
   change fullAreaDensity ω F z = _
   rw [fullAreaDensity, hd, hd]
-  simp only [SmoothTwoForm.eval₂_prod, nativeLiftedCollarForm,
-    Manifold.tangentSpaceProdEquiv_apply]
+  rw [SmoothTwoForm.eval₂_prod, SmoothTwoForm.eval₂_prod]
+  simp only [Manifold.tangentSpaceProdEquiv_apply]
   change stdComplexSymplecticForm.constSmooth.eval₂ (p z)
       (fderiv ℝ p z (1, 0)) (fderiv ℝ p z (0, 1)) +
       (sphereAreaForm.prod sphereAreaForm).eval₂ (q z)
