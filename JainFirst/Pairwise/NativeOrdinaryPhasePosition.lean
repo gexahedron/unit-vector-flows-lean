@@ -107,7 +107,9 @@ theorem isOpen_test_neighbourhood (K : InteriorPhaseTest Fibre) (ρ : ℝ) :
     generalized_tube_lemma isCompact_singleton isCompact_univ (isOpen_Iio.preimage hF) hSub
   refine Filter.mem_of_superset (hU.mem_nhds (hmU (mem_singleton m))) ?_
   intro f hf w hw
-  exact hProd ⟨hf, hBV (mem_univ (⟨w, hw⟩ : B))⟩
+  have hMem : (f, (⟨w, hw⟩ : B)) ∈ U ×ˢ V :=
+    ⟨hf, hBV (mem_univ (⟨w, hw⟩ : B))⟩
+  exact hProd hMem
 
 /-- A supplied physical chart test has a locally agreeing smooth shift
 kernel. The normalization is exactly that of its supplied component test. -/
@@ -176,8 +178,10 @@ theorem exists_original_test_kernel
       exact congrArg (fun y : P ↦ (w,y)) he
     rw [sub_zero]
     refine ⟨hRead ▸ chart.map_source (hSource w hw (e.symm x) hsmall),?_⟩
-    exact congrArg Prod.snd ((congrArg (fun y ↦ chart.symm y) hRead).symm.trans
-      (chart.left_inv (hSource w hw (e.symm x) hsmall)))
+    have hInv : (chart.symm (w,m w)).2 = e.symm x :=
+      congrArg Prod.snd ((congrArg (fun y ↦ chart.symm y) hRead).symm.trans
+        (chart.left_inv (hSource w hw (e.symm x) hsmall)))
+    simpa only [x, p, mixedStageCompatibleCoreSpatialFeatureMap, stripMap] using hInv
   have hAgree (m : C(Point,P)) (hm : m ∈ V) :
       m ∈ physicalPhaseDomain K chart 0 ∧
         physicalPhase K chart 0 (ContinuousLinearEquiv.refl ℝ Fibre) m =
@@ -192,6 +196,8 @@ theorem exists_original_test_kernel
       _ = ∫ w in tsupport K.cutoff, H (w,ι (m w)) := by
         apply setIntegral_congr_fun (isClosed_tsupport K.cutoff).measurableSet
         intro w hw
+        change K.cutoff w * K.covector ((chart.symm (w-(0,0),m w)).2) =
+          H (w,ι (m w))
         rw [(hCoordinate m hm w hw).2]
         exact (hHQ w (ι (m w)) (hm w hw)).symm
       _ = _ := setIntegral_eq_integral_of_forall_compl_eq_zero
@@ -242,10 +248,11 @@ theorem exists_original_test_unique_small_shift
   let U := U₀ ∩ W₀
   have hShiftV (m : C(Point,P)) (hm : m ∈ U) (a : ℝ) (ha : |a| ≤ ε) :
       physicalShift a m ∈ V := by
-    apply hRW
-    refine ⟨hρR ?_,hW₀W hm.2⟩
-    rw [mem_ball_zero_iff,Real.norm_eq_abs]
-    exact ha.trans_lt ((min_le_right _ _).trans_lt (half_lt_self hρ))
+    have hMem : (a,m) ∈ R ×ˢ W := by
+      refine ⟨hρR ?_,hW₀W hm.2⟩
+      rw [mem_ball_zero_iff,Real.norm_eq_abs]
+      exact ha.trans_lt ((min_le_right _ _).trans_lt (half_lt_self hρ))
+    exact hRW hMem
   have hIntegral (a : ℝ) (m : C(Point,P)) :
       stripShiftIntegral H (1,0) (ι ∘ physicalShift a m) 0 = F (-a) m := by
     simp only [stripShiftIntegral,zero_smul,add_zero,Function.comp_apply,physicalShift_apply,F]
