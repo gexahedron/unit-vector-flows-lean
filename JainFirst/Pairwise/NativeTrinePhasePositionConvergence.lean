@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeTrinePhasePosition
 public import JainFirst.Pairwise.NativeTrineRegionalFamilyValues
+import all JainFirst.Floer.V4.PairExistence.StationaryStripTube
 
 /-!
 # Physical compact-open limits at the retained component positions

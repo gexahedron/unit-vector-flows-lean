@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeOrdinaryTranslationAlignment
 public import JainFirst.Pairwise.NativeTrinePhysicalPhaseSlicesPhysical
+import all JainFirst.Floer.V4.PairExistence.StationaryStripTube
 
 /-!
 # Compact-open convergence at the original ordinary component positions
