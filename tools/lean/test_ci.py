@@ -144,6 +144,130 @@ class Fixture(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Sources changed"):
             ci.check_sources(self.repo, value)
 
+    def compiled(self, name, data=b"cached dependency"):
+        path = self.repo / ".lake/build/lib/lean" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+        return path
+
+    def test_fresh_namespace_excludes_all_owned_outputs_and_preserves_dependencies(self):
+        suffixes = (".olean", ".olean.private", ".olean.server", ".ilean", ".ir", ".trace", ".future-part")
+        original = {"JainFirst/Base" + s: self.compiled("JainFirst/Base" + s, b"owned cache")
+                    for s in suffixes}
+        inherited = {"JainFirst/Shared" + s: self.compiled("JainFirst/Shared" + s) for s in suffixes}
+        inherited["JainFirst/BaseExtra.olean"] = self.compiled("JainFirst/BaseExtra.olean")
+        inherited["JainFirst/Base/Child.olean"] = self.compiled("JainFirst/Base/Child.olean")
+        original["JainFirst.olean"] = self.compiled("JainFirst.olean", b"owned umbrella")
+        before = {name: ci.digest(path) for name, path in {**original, **inherited}.items()}
+        run = self.state / "runs/strict-test"
+        fresh = run / "strict"
+        with ci.fresh_project_namespace(self.repo, run, ["JainFirst.Base", "JainFirst"]) as borrowed:
+            self.assertEqual({str(Path(p).relative_to(fresh)) for p in borrowed}, set(inherited))
+            self.assertTrue(all(not (fresh / name).exists() for name in original))
+            self.assertTrue(all((fresh / name).read_bytes() == path.read_bytes()
+                                for name, path in inherited.items()))
+            (fresh / "JainFirst/Base.olean").write_bytes(b"fresh checked output")
+        self.assertEqual((fresh / "JainFirst/Base.olean").read_bytes(), b"fresh checked output")
+        self.assertTrue(all(not (fresh / name).exists() for name in inherited))
+        self.assertEqual(before, {name: ci.digest(path) for name, path in {**original, **inherited}.items()})
+        ci.write_json(run / "plan.json", ci.plan(self.repo, roots=["JainFirst.Base", "JainFirst"]))
+        archive = self.root / "fresh-checkpoint.tar.gz"
+        ci.pack(self.repo, self.state, archive)
+        with tarfile.open(archive, "r:gz") as tar:
+            names = tar.getnames()
+        self.assertIn("runs/strict-test/strict/JainFirst/Base.olean", names)
+        self.assertFalse(any("Shared." in name or "BaseExtra." in name for name in names))
+
+    def test_checkpoint_filters_borrowed_outputs_left_by_killed_strict_worker(self):
+        run = self.state / "runs/killed-strict"
+        private = run / "strict"
+        (private / "JainFirst/Base").mkdir(parents=True)
+        value = ci.plan(self.repo, roots=["JainFirst.Base", "JainFirst"])
+        ci.write_json(run / "plan.json", value)
+        ci.write_json(run / "summary.json", {"status": "interrupted-or-invalidated", "plan": value})
+        # Simulate SIGKILL during seeding, before provenance or finally cleanup.
+        for name in ("JainFirst/Base.olean", "JainFirst/Base.olean.private", "JainFirst.olean"):
+            (private / name).write_bytes(b"owned output")
+        for name in ("JainFirst/Shared.olean", "JainFirst/Shared.olean.server",
+                     "JainFirst/BaseExtra.olean", "JainFirst/Base/Child.olean"):
+            source = self.compiled(name)
+            os.link(source, private / name)
+        archive = self.root / "killed-checkpoint.tar.gz"
+        ci.pack(self.repo, self.state, archive)
+        with tarfile.open(archive, "r:gz") as tar:
+            strict_names = {n.removeprefix("runs/killed-strict/strict/") for n in tar.getnames()
+                            if n.startswith("runs/killed-strict/strict/")}
+        self.assertEqual(strict_names, {"JainFirst/Base.olean", "JainFirst/Base.olean.private", "JainFirst.olean"})
+        # Packaging is read-only: it does not delete crash evidence or cache files.
+        self.assertTrue((private / "JainFirst/Shared.olean").is_file())
+        self.assertTrue((self.repo / ".lake/build/lib/lean/JainFirst/Shared.olean").is_file())
+
+    def test_fresh_namespace_cleans_borrowed_files_on_failure(self):
+        source = self.compiled("JainFirst/Shared.olean")
+        run = self.state / "runs/failed-strict"
+        with self.assertRaisesRegex(RuntimeError, "compiler failed"):
+            with ci.fresh_project_namespace(self.repo, run, ["JainFirst.Base"]):
+                self.assertTrue((run / "strict/JainFirst/Shared.olean").is_file())
+                raise RuntimeError("compiler failed")
+        self.assertFalse((run / "strict/JainFirst/Shared.olean").exists())
+        self.assertEqual(source.read_bytes(), b"cached dependency")
+        # A repeated strict attempt may not inherit old owned outputs.
+        with self.assertRaises(FileExistsError):
+            with ci.fresh_project_namespace(self.repo, run, ["JainFirst.Base"]):
+                self.fail("A previous private namespace was reused")
+
+    def test_namespace_seed_cleans_a_link_if_hashing_fails(self):
+        source = self.compiled("JainFirst/Shared.olean")
+        run = self.state / "runs/hash-failure"
+        with patch.object(ci, "digest", side_effect=OSError("read failure")):
+            with self.assertRaisesRegex(OSError, "read failure"):
+                with ci.fresh_project_namespace(self.repo, run, ["JainFirst.Base"]):
+                    self.fail("A failing seed was accepted")
+        self.assertFalse((run / "strict/JainFirst/Shared.olean").exists())
+        self.assertEqual(source.read_bytes(), b"cached dependency")
+
+    def test_namespace_seed_copies_when_hardlinks_cross_filesystems(self):
+        source = self.compiled("JainFirst/Shared.olean")
+        run = self.state / "runs/cross-device"
+        with patch.object(ci.os, "link", side_effect=OSError(ci.errno.EXDEV, "different device")):
+            with ci.fresh_project_namespace(self.repo, run, ["JainFirst.Base"]):
+                target = run / "strict/JainFirst/Shared.olean"
+                self.assertEqual(target.read_bytes(), source.read_bytes())
+                self.assertNotEqual(target.stat().st_ino, source.stat().st_ino)
+        self.assertFalse(target.exists())
+
+    def test_dependency_snapshot_detects_companion_changes_and_additions(self):
+        main = self.compiled("JainFirst/Shared.olean")
+        companion = self.compiled("JainFirst/Shared.olean.private", b"private environment")
+        before = ci.dependency_artifacts(self.repo, [str(main)])
+        self.assertEqual(set(before), {str(main), str(companion)})
+        companion.write_bytes(b"changed private environment")
+        self.assertNotEqual(before, ci.dependency_artifacts(self.repo, [str(main)]))
+        companion.write_bytes(b"private environment")
+        self.compiled("JainFirst/Shared.olean.server", b"server environment")
+        self.assertNotEqual(before, ci.dependency_artifacts(self.repo, [str(main)]))
+
+    def test_strict_check_rejects_replaced_inherited_companion(self):
+        self.compiled("JainFirst/Base.olean", b"owned cache")
+        self.compiled("JainFirst/Shared.olean")
+        companion = self.compiled("JainFirst/Shared.olean.private", b"old private environment")
+        value = ci.plan(self.repo, roots=["JainFirst.Base"])
+        plan = self.state / "plan.json"
+        ci.write_json(plan, value)
+        run = self.state / "runs/replaced-input"
+
+        def compile_then_replace(*args):
+            self.assertFalse((run / "strict/JainFirst/Base.olean").exists())
+            replacement = companion.with_suffix(".replacement")
+            replacement.write_bytes(b"new private environment")
+            replacement.replace(companion)
+            return 0
+
+        with patch.object(ci, "_strict_check_seeded", side_effect=compile_then_replace):
+            self.assertEqual(ci.strict_check(self.repo, self.state, plan, run, 1000), 1)
+        self.assertFalse(json.loads((run / "strict-inherited.json").read_text())["inputs_stable"])
+        self.assertFalse((run / "strict/JainFirst/Shared.olean.private").exists())
+
     def test_roundtrip_shared_cache_and_progress(self):
         os.environ["JAIN_LEAN_CACHE"] = str(self.root / "shared")
         path = ci.cache_root(self.state) / ci.abi_key(self.ident) / "artifacts" / "sample"
@@ -318,8 +442,11 @@ class RealLean(unittest.TestCase):
             toolchain = SCRIPT.parents[2] / "lean-toolchain"
             (repo / "lean-toolchain").write_text(toolchain.read_text())
             (repo / "lakefile.toml").write_text('name = "cache_test"\n[[lean_lib]]\nname = "JainFirst"\n')
+            shared = repo / "JainFirst/Shared.lean"
+            shared.write_text("module\nnamespace JainFirst\n@[expose] public def sharedOffset : Nat := 0\nend JainFirst\n")
             base = repo / "JainFirst/Base.lean"
-            base.write_text("module\nnamespace JainFirst\n@[expose] public def value : Nat := 7\nend JainFirst\n")
+            base.write_text("module\npublic import JainFirst.Shared\nnamespace JainFirst\n"
+                            "@[expose] public def value : Nat := 7 + sharedOffset\nend JainFirst\n")
             result = repo / "JainFirst/Result.lean"
             result.write_text("module\npublic import JainFirst.Base\nnamespace JainFirst\n"
                               "public theorem value_positive : 0 < value := by decide\nend JainFirst\n")
@@ -380,6 +507,19 @@ class RealLean(unittest.TestCase):
             self.assertEqual(len(records), 3)
             self.assertTrue(all(r["status"] == "passed" and r["inputs_stable"] for r in records))
             self.assertTrue(all("-DwarningAsError=true" in r["command"] for r in records))
+            # Shared is deliberately absent from the owned manifest. Its actual
+            # namespace must remain visible after owned outputs create JainFirst.
+            run = Path(latest["run"])
+            inherited = json.loads((run / "strict-inherited.json").read_text())
+            self.assertTrue(inherited["inputs_stable"])
+            self.assertTrue(any(p.endswith("JainFirst/Shared.olean") for p in inherited["borrowed"]))
+            base_record = next(r for r in records if r["module"] == "JainFirst.Base")
+            for path in (repo / ".lake/build/lib/lean/JainFirst").glob("Shared.*"):
+                if path.is_file():
+                    private = run / "strict/JainFirst" / path.name
+                    self.assertIn(str(private), base_record["imports_sha256"])
+                    self.assertFalse(private.exists())
+            command("pack", str(root / "fresh-checkpoint.tar.gz"))
 
 
 if __name__ == "__main__":
