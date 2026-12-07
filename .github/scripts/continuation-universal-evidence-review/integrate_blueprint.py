@@ -544,8 +544,11 @@ def main(args):
         "of the actual B range. Concrete consumers retain compact sphere products and both baseline/"
         "selected moving comparisons with the original K.family, full chords, tracks, positive weight "
         "and tangent planes. Readout derives the two physical block formulas from the retained "
-        "coefficient record. Actual consumes each proved Fredholm witness once, preserving its section, "
-        "L, B and every original witness fact; derivative uniqueness identifies the same parameter "
+        "coefficient record. For compact pairs, Actual consumes one proved Fredholm witness and retains "
+        "all its facts. For moving comparisons, it selects one original geometric tuple and applies "
+        "actualMovingRetainedChart_isFredholm to that same tuple; the result retains original nonlinear "
+        "boundary membership, both tangent-plane pullbacks, full ends and section smoothness. The same "
+        "section, L and B remain throughout; derivative uniqueness identifies the existing parameter "
         "block. Its concrete conclusions have no additional Fredholm, test, regularity or target-"
         "surjectivity premise. This action does not supply regular-member selection, geometric index, "
         "compactification or gluing. "
@@ -566,7 +569,7 @@ def main(args):
     catalogue.setdefault("sourceEvidence", {})["nativeContinuationUniversal"] = {
         "current": True, "evidence": "evidence/native-continuation-universal-build.json",
         "source": "Nine fresh strict roots and independently checked exhaustive actual-origin audit.",
-        "scope": "The original compact and baseline/selected moving sections, attached to their proved same-witness Fredholm constructors.",
+        "scope": "The original compact and baseline/selected moving sections, with compact Fredholm witnesses retained and the proved moving Fredholm theorem applied to one original chart retaining full boundary geometry.",
         "records": [
             {"path": row["source"], "sourceSha256": row["source_sha256"],
              "activeSupport": [] if row["module"].endswith("Audit") else [ACTION],
@@ -608,8 +611,10 @@ def main(args):
     audit["nativeContinuationUniversal"] = copy.deepcopy(integration)
     references["nodes"][ACTION]["note"] = (
         "The exact original-section application is checked in native-continuation-universal-build.json "
-        "and its independent contract/referee reviews. The exact proved Fredholm predecessor is "
-        "consumed once, preserving its section and state/parameter blocks. Actual tests, frame/"
+        "and its independent contract/referee reviews. The compact upgrade retains one proved Fredholm "
+        "witness. Each moving upgrade selects one original geometric tuple and applies the proved "
+        "Fredholm theorem to that same tuple, retaining original boundary membership and both tangent-"
+        "plane pullbacks with the unchanged section and state/parameter blocks. Actual tests, frame/"
         "coefficients, permitted parameter derivative and supported-direction approximation are "
         "derived for the retained family; the recovered physical readouts identify those same blocks."
     )
@@ -671,8 +676,10 @@ def main(args):
         "The source-level mathematical and original-section contract review passes. The exact nine-root "
         "strict build and exhaustive actual-origin audit have now passed independent artifact/receipt "
         "review; the accepted sources also match every project dependency and root configuration in "
-        "this integration checkout. The actual endpoints consume the proved same-section Fredholm "
-        "witness and retain its exact operators, so the claimed universal-surjectivity action is "
+        "this integration checkout. The compact endpoints retain one proved Fredholm witness; the "
+        "moving endpoints construct one original chart and apply the proved Fredholm theorem to that "
+        "same chart. Original moving boundary membership and both tangent-plane pullbacks remain in "
+        "the returned tuple with the same section and operators, so the claimed universal-surjectivity action is "
         "Formalized. See [the independent build report](native-continuation-universal-build.json) and "
         "[the guarded integration report](native-continuation-universal-integration.json).\n\n"
     ) + old_referee[next_section:]
@@ -708,9 +715,11 @@ def main(args):
         "exactly continuation-analysis--universal-onto moves Open to Formalized after nine fresh "
         "strict roots, an exhaustive eight-origin/42-public-head standard-axiom audit and independent "
         "full-contract/manuscript/evidence review. The literal original derivative is onto at every "
-        "actual native solution centre, attached to the proved same-section Fredholm constructors. "
-        "Compact and both baseline/selected moving comparisons retain the original family, full chords, "
-        "weight, planes, tube and parameter. Quadradot's completed continuation-analysis--fredholm and "
+        "actual native solution centre. Compact upgrades retain one proved Fredholm witness; moving "
+        "upgrades select one original geometric tuple and apply the proved Fredholm theorem to that "
+        "same tuple, retaining original boundary membership and both tangent-plane pullbacks. Compact "
+        "and both baseline/selected moving comparisons retain the original family, full chords, weight, "
+        "planes, tube and parameter. Quadradot's completed continuation-analysis--fredholm and "
         "continuation-analysis--native-local-zeros records are preserved. No other ordinary/trine, "
         "coherent correction, collar, compactification, vertex/base-matrix, weight, regular selection "
         "or homotopy action is claimed. The owned universal-onto claim is released. See blueprint/evidence/"
