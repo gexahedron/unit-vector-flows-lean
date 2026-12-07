@@ -58,7 +58,7 @@ theorem selectedCompactRelativeData_curvature_cost_bound
   refine ⟨Bbase + B₀, B₁, add_nonneg hBbase hB₀, hB₁, fun T hT c v hv ↦ ?_⟩
   let D := (selectedCompactRoundTrip Qf Qr bf br).data T
   let K := Qf.family.perturbation c
-  let P := (Qf.family.data 0).withDirectionHamiltonian K
+  let P := (cylindricalContinuationBetween A B).withDirectionHamiltonian K
   have hcurv (z : R2) (x : (Dart E → UnitSphere)) :
       (selectedCompactRelativeData Qf Qr bf br T c).curvature z x =
         D.curvature z x - relativeScale T * P.curvature z x := by
@@ -80,16 +80,24 @@ theorem selectedCompactRelativeData_curvature_cost_bound
   have hI : IntegrableOn
       (fun z ↦ (selectedCompactRelativeData Qf Qr bf br T c).curvature z (v z))
       openStrip := by
-    simpa only [hcurv] using hIbase.sub (hIpert.const_mul (relativeScale T))
+    have heq : ((fun z ↦ D.curvature z (v z)) -
+        (fun z ↦ relativeScale T * P.curvature z (v z))) =
+        (fun z ↦ (selectedCompactRelativeData Qf Qr bf br T c).curvature z (v z)) := by
+      funext z
+      simp only [Pi.sub_apply, hcurv]
+    rw [← heq]
+    exact hIbase.sub (hIpert.const_mul (relativeScale T))
   have hle : (∫ z in openStrip,
       |(selectedCompactRelativeData Qf Qr bf br T c).curvature z (v z)|) ≤
       (∫ z in openStrip, |D.curvature z (v z)|) +
         ∫ z in openStrip, |P.curvature z (v z)| := by
     rw [← integral_add hIbase.abs hIpert.abs]
     exact integral_mono_ae hI.abs (hIbase.abs.add hIpert.abs) (Eventually.of_forall hbound)
-  have hb := hbase T hT v hv (fun _ _ ↦ mem_univ _)
-  have hp := hpert c v hv (fun _ _ ↦ mem_univ _)
-  exact hle.trans (by dsimp only [D, P, K, selectedCompactRoundTrip] at *; linarith)
+  have hb : (∫ z in openStrip, |D.curvature z (v z)|) ≤ Bbase := by
+    simpa only [D, selectedCompactRoundTrip] using hbase T hT v hv (fun _ _ ↦ mem_univ _)
+  have hp : (∫ z in openStrip, |P.curvature z (v z)|) ≤ B₀ + B₁ * ‖c‖ :=
+    hpert c v hv (fun _ _ ↦ mem_univ _)
+  exact hle.trans (by linarith only [hb, hp])
 
 /-- These are the literal endpoint Hamiltonians of the same selected
 relative datum at every nonnegative neck and every relative parameter. -/
