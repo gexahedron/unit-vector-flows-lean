@@ -1,9 +1,9 @@
 # Actual continuation boundary collar: contract and manuscript review
 
-**Status: mathematical source review; executable acceptance is pending.**
+**Status: exact constructor source accepted; the original selected-data action remains Open.**
 This record does not change a blueprint status. The reviewed implementation anchor is
-`0f53934e51f98001b945f469cbe5ea6aef9bdd59`.
-Compiler repairs and the final compiled artifacts require their own exact-source review.
+`6f91520121519abbf385ad5e33dcdc21fa4187da`.
+The final strict compiler and independent artifact reviews passed; their exact identities are recorded below.
 
 ## Original action
 
@@ -138,25 +138,30 @@ All declarations are in `JainFirst.Pairwise.NativeContinuationBoundaryCollar`.
 
 ## Acceptance and dependency boundary
 
-Independent mathematical reviewers examined the generic geometry, sewing,
-native area reduction, both orientations, and the actual selected/relative
-applications. The audit requires all 84 public heads (69 theorems and 15
-definitions), their exact owners and kernel kinds, and every actual-origin
-declaration, including private/generated declarations. Recursive axioms are
-restricted to `propext`, `Classical.choice`, and `Quot.sound`.
-The audit source itself does not establish that its compiled checks have passed.
+Strict run `47818700065` and the independent evidence consumer accepted all ten
+roots, all 145 originating declarations (including 9 private declarations), and
+the exact 84 required public heads: 69 theorems and 15 definitions. Recursive
+axioms are restricted to `propext`, `Classical.choice`, and `Quot.sound`.
+The actual compiler source is union `9ef05c01a9d3dcfee0b09093d1a284352b430094`;
+the implementation anchor is `6f91520121519abbf385ad5e33dcdc21fa4187da`.
+Source and both accepted independent reviews were merged in PR #71 at
+`17dbabc5ce77aa614104e1b8e6ead3d6988b6cfa`.
 
-The relative dependency is the exact source
-`32eb0c811b2ddaf3abd924318d4231ed5cc285e0` from PR #67.
-The [consumer artifact review](pr67-consumer-review-draft.json) and
-[contract addendum](pr67-consumer-contract-addendum.md) preserve two distinctions:
-accepted executable sources are separate from their owner's publication, and
-the paper's finite identity face $T=0$ is separate from the selected comparison
-maps at the broken $T\to\infty$ face. The older finite-comparison-face wording
-requires an explicit archived reconciliation by that owner.
+The exact relative-family sources were published through PR #79, and their
+reserved manuscript/evidence follow-up was published through PR #74 at
+`9265bf9141a8b74b397ac4162633703f6846ba26`. That publication is complete.
+The owning lane retained the original broader parameter-data action as Open:
+its extra finite selected-K faces have not been proved or removed. The actual
+inverse-family constructors have identity at zero neck and the same selected
+comparisons at the broken infinite-neck limits.
 
-The regular selected comparison action is separately unfinished. Even after all
-collar sources pass and the dependency sources are accepted and merged, the
-selected collar application remains Conditional on the unfinished same-witness
-parameter-data prerequisite until that selection is discharged. No status
-change may erase this dependency or independently reselect the data.
+The collar's original selected-data action likewise remains **Open**, preserving
+its original statement, assumptions, prerequisites and selected witnesses.
+The earlier reviewed Conditional proposal remains unapplied. A later change must
+identify the required original family with the exact constructor treated here,
+or attach the proved geometric machinery to the actual extended family. It must
+retain the same selected parameters and all required faces. Regular selection,
+endpoint caps, class/Maslov comparison and full energy remain separate.
+
+See [acceptance.json](acceptance.json), [the current status boundary](status-boundary.json)
+and [the current paper/contract readback](current-paper-scope-readback.json).
