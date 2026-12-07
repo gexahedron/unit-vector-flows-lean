@@ -49,10 +49,15 @@ assumption.
 The definition of `StageWeight` contains substantive spectral,
 Fredholm-section and decay information, but the cap theorem derives that
 information for the original family class. Every proper stage is either
-a height stage or the disjoint full stage with no chords. The quantifiers
-therefore cover **all** `s ≠ ∅`, including the full stage when it has
-chords. See [SelectedWeight/Interfaces.lean](../../../../JainFirst/Unconditional/SelectedWeight/Interfaces.lean)
-and `SelectedWeight.stage_trichotomy` in the main file.
+a height stage or satisfies `s = Finset.univ ∧ FinalDisjoint G`, by
+`SelectedWeight.stage_trichotomy`. The cap supplies the height-stage
+obligations. In the disjoint full-stage branch, `isEmpty_chords_final`
+makes the chord and face carriers empty, so assertions quantified over
+them are vacuous. These two branches cover **all** `s ≠ ∅`; a nonempty
+full stage with `¬ FinalDisjoint G` belongs to the height-stage branch.
+See [SelectedWeight/Interfaces.lean](../../../../JainFirst/Unconditional/SelectedWeight/Interfaces.lean),
+the trichotomy in the main file, and
+[OrdinaryStage/ChordFiniteness.lean](../../../../JainFirst/Unconditional/OrdinaryStage/ChordFiniteness.lean).
 
 ## Retaining the local selector's packet and weight
 

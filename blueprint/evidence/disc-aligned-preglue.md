@@ -23,6 +23,8 @@ whose map is fixed to `ordinaryPreglue`.
 ## Constructed objects and theorem scope
 
 All implementation files are in `JainFirst/Unconditional/DiscAlignedPreglue/`.
+Here a proper ordinary stage means `s ≠ ∅`. The geometry, residual and integral-class
+applications also cover the empty stage.
 
 | Source | Result |
 | --- | --- |

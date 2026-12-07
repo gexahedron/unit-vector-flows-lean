@@ -59,7 +59,20 @@ and the original definitions and their smoothing predicates are preserved.
   centre `0`, using `C.tube.zero_mem_region`; it does not supply a new
   frame-bound hypothesis. Composing with the actual bounded tube-value
   reader and the fixed `braneChartReading B y` gives one bound for the
-  actual physical node evaluation before the longitudinal node varies.
+  defined chart-reading composite for arbitrary fixed `B, y` and all
+  closed-strip points. Its intrinsic physical meaning additionally uses
+  the point and plane compatibility in the existing `nodeEvaluation_spec`.
+- At the actual retained face centre, `DiscFaceChart.centre_embedding_face`
+  places `c.evaluation.centre` over the original chord's side endpoint.
+  `stationarySection_endpoint_lower` / `stationarySection_endpoint_upper`
+  identify that endpoint with the retained section's value at every
+  longitudinal boundary node. Thus `lowerNodeEvaluation_spec` /
+  `upperNodeEvaluation_spec` apply at every node; their existing proofs
+  supply the valid brane, retained boundary-plane equality and completed
+  value-in-plane conditions. This establishes the physical interpretation
+  of the very composite bounded and used by `UniformNodal`, with no new
+  hypothesis. Sources: [Disc.lean](../../../../JainFirst/Unconditional/DiscRightInverse/Disc.lean)
+  and [NodeEvaluation.lean](../../../../JainFirst/Unconditional/DiscRightInverse/NodeEvaluation.lean).
 - `UniformNodal.lean` chooses the disc right inverse and its kernel
   evaluation lift from the retained disc chart's existing surjectivity,
   Fredholm and kernel-evaluation results, before any node is chosen.

@@ -20,6 +20,7 @@ import re
 import subprocess
 import sys
 import time
+import zipfile
 
 
 PREFIX = "JainFirst.Unconditional.DiscAlignedPreglue."
@@ -34,6 +35,17 @@ COMPILER_SHA = "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
 CONSUMER_THEOREMS = {"selected_base_residual", "selected_residual_and_original_nodal_chart",
                      "selectedPreglue_common_index_two",
                      "selected_residual_and_original_nodal_chart_uniform_node"}
+SECONDARY_PINS = {
+    "source_artifact_id": 16077455562, "source_run_id": 47851010606, "source_run_attempt": 1,
+    "producer_proof_source": "09dd1c3b5537a776a14473156fe50481cf152558",
+    "producer_workflow_head": "f76378b86899e4897f5c39d53628bb334b56ce33",
+    "transfer_artifact_id": 16083496547, "transfer_run_id": 47870275592,
+    "transfer_head": "9718a1461974adda2a091330a1ca8fd4c492f95e",
+    "original_zip_sha256": "9f924e08a2f208ad0923bda6c230116a5b7d8eaa8946b00b18295d5c499a7c9c",
+    "inventory_sha256": "cf1d7d2cb6c685b77a29e7eabf1d2f9614c5a3f513abc41f3d40a96edac9cd81",
+    "inner_archive_sha256": "98fd21d3afc44a60720189368e3fc1ac9cfc9652bdae5e5644c94856682eae3e",
+}
+SECONDARY_TRANSPORT_SHA = "0ef0c59b44836990d5cab46abc313f6a1e9fc38f6c8a48a5912c65116fd22434"
 
 
 class Gate:
@@ -83,7 +95,7 @@ class Gate:
         try:
             detail = action()
         except (OSError, ValueError, KeyError, IndexError, TypeError, RuntimeError,
-                subprocess.SubprocessError) as error:
+                subprocess.SubprocessError, zipfile.BadZipFile) as error:
             self.issue(label, error)
             detail = None
         return {"status": "PASS" if len(self.issues) == start else "PENDING",
@@ -232,6 +244,266 @@ class Gate:
                      log, "inconsistent audit totals/standard-three axiom inventory")
         return summary
 
+    def bound_json(self, record, expected):
+        self.require(pathlib.Path(record["path"]) == expected, expected,
+                     "unexpected retained metadata/report path")
+        self.require(self.sha(expected) == record["sha256"], expected,
+                     "retained metadata/report hash differs")
+        return self.read_json(expected)
+
+    def secondary_cache(self, primary):
+        """Authenticate the separately transported source; never call it fresh."""
+        path = self.build / "ordinary-boundary-checkpoint-installation.json"
+        installation = self.read_json(path)
+        self.require(installation["schema"] == "disc-aligned-preglue-ordinary-cache-installation/v1",
+                     path, "unexpected second installation schema")
+        for key, value in SECONDARY_PINS.items():
+            self.require(installation[key] == value, path, "second provenance pin differs: " + key)
+        self.require(installation["compiler_sha256"] == COMPILER_SHA and
+                     installation["all_reported_mismatches"] == 0 and
+                     installation["zero_owned_reuse"] is True and
+                     installation["zero_overwritten_outputs"] is True and
+                     installation["closed_current_project_inputs"] is True,
+                     path, "second installation acceptance assertions differ")
+        modules, selected = set(installation["modules"]), set(installation["selected_modules"])
+        excluded = set(installation["excluded_modules"])
+        self.require(len(modules) == len(installation["modules"]) == installation["saved_modules"] and
+                     len(selected) == len(installation["selected_modules"]) == 58 and
+                     modules.isdisjoint(excluded) and modules | excluded == selected and
+                     set(installation["module_records"]) == modules,
+                     path, "selected/adopted/excluded module accounting differs")
+        self.require(modules <= set(self.nodes) and modules.isdisjoint(primary) and
+                     all(m.startswith("JainFirst.") and not m.startswith(PREFIX) for m in selected),
+                     path, "second cache overlaps primary/owned modules or leaves the project closure")
+        self.require(installation["saved_parts"] ==
+                     installation["adopted_output_parts_locally_verified"] == 6 * len(modules),
+                     path, "second adopted six-part accounting differs")
+        raw = self.build / "ordinary-boundary-inherited"
+        self.require(pathlib.Path(installation["raw_receipt_directory"]) == raw / "receipts" and
+                     pathlib.Path(installation["raw_log_directory"]) == raw / "logs",
+                     path, "second raw receipt/log directories differ")
+        for module in modules:
+            self.require(not (self.build / "receipts" / (module + ".json")).exists(), module,
+                         "second inherited module also appears in fresh receipt accounting")
+
+        meta_dir = self.runtime / "ordinary-boundary-transport"
+        names = {"candidate-spec.json", "original-archive.json", "original-inventory.json",
+                 "producer-jobs.json", "producer-run.json", "provider.json", "selection.json",
+                 "transfer.json"}
+        self.require(set(installation["metadata"]) == names, path,
+                     "second retained metadata set is incomplete or unexpected")
+        metadata = {name: self.bound_json(installation["metadata"][name], meta_dir / name)
+                    for name in sorted(names)}
+        inventory, archive = metadata["original-inventory.json"], metadata["original-archive.json"]
+        transfer, provider = metadata["transfer.json"], metadata["provider.json"]
+        marker = inventory["producer_marker"]
+        self.require(pathlib.Path(installation["original_inventory_path"]) == meta_dir / "original-inventory.json"
+                     and self.sha(meta_dir / "original-inventory.json") == installation["inventory_sha256"],
+                     path, "second original inventory identity differs")
+        self.require(inventory["repository"] == "gexahedron/unit-vector-flows-lean" and
+                     inventory["schema"] == "jain-transferable-project-checkpoint/v1" and
+                     marker == archive["producer_marker"] and
+                     marker["compiler_sha256"] == COMPILER_SHA and
+                     marker["source_commit"] == installation["producer_proof_source"] and
+                     str(marker["run_id"]) == str(installation["source_run_id"]) and
+                     str(marker["run_attempt"]) == str(installation["source_run_attempt"]),
+                     path, "second original producer/source/compiler binding differs")
+        self.require(archive["inventory_sha256"] == transfer["original_inventory_sha256"] ==
+                     installation["inventory_sha256"] and
+                     archive["archive_sha256"] == transfer["original_inner_archive_sha256"] ==
+                     installation["inner_archive_sha256"] and
+                     len(inventory["files"]) == archive["files"] ==
+                     transfer["all_original_inventory_files_verified"] ==
+                     installation["original_inventory_files_verified_by_remote_transport"],
+                     path, "second original archive/inventory verification binding differs")
+        self.require(provider["id"] == transfer["artifact_id"] == installation["source_artifact_id"] and
+                     provider["digest"] == "sha256:" + installation["original_zip_sha256"] and
+                     transfer["original_zip_sha256"] == installation["original_zip_sha256"] and
+                     provider["size_in_bytes"] == transfer["original_zip_bytes"] and
+                     provider["workflow_run"]["id"] == transfer["producer_run_id"] == installation["source_run_id"] and
+                     provider["workflow_run"]["repository_id"] == 1477884363 and
+                     provider["workflow_run"]["head_sha"] == transfer["producer_workflow_head"] ==
+                     installation["producer_workflow_head"] and
+                     transfer["producer_proof_source"] == installation["producer_proof_source"] and
+                     inventory["export"]["head_sha"] == installation["producer_workflow_head"] and
+                     str(inventory["export"]["run_id"]) == str(installation["source_run_id"]) and
+                     str(archive["export_run_id"]) == str(installation["source_run_id"]),
+                     path, "second original provider/export identity differs")
+        run, jobs = metadata["producer-run.json"], metadata["producer-jobs.json"]
+        job = [j for j in jobs["jobs"] if j["id"] == transfer["producer_job_id"]]
+        self.require(run["id"] == installation["source_run_id"] and run["run_attempt"] == 1 and
+                     run["head_sha"] == installation["producer_workflow_head"] and
+                     run["repository"]["full_name"] == "gexahedron/unit-vector-flows-lean" and
+                     run["status"] == "completed" and run["conclusion"] == "failure" and
+                     jobs["total_count"] == len(jobs["jobs"]) and len(job) == 1,
+                     path, "second partial-progress producer run/job identity differs")
+        if len(job) == 1:
+            self.require(job[0]["run_id"] == installation["source_run_id"] and
+                         job[0]["name"] == "ordinary-boundary" and
+                         job[0]["status"] == "completed" and job[0]["conclusion"] == "failure",
+                         path, "second partial-progress producer job differs")
+            for name in ("Mark this run's successful per-module progress",
+                         "Export a transferable checkpoint for the next exact-source run",
+                         "Upload the authenticated checkpoint payload"):
+                steps = [s for s in job[0]["steps"] if s["name"] == name]
+                self.require(len(steps) == 1 and steps[0]["conclusion"] == "success", path,
+                             "second producer export step was not successful: " + name)
+
+        transport_provider = self.bound_json(installation["transfer_provider"],
+                                            self.runtime / "ordinary-selective-provider.json")
+        packet = self.workspace / "ordinary-selective-transport.zip"
+        packet_ref = installation["transport_zip"]
+        self.require(pathlib.Path(packet_ref["path"]) == packet and
+                     self.sha(packet) == packet_ref["sha256"] == SECONDARY_TRANSPORT_SHA and
+                     packet.stat().st_size == packet_ref["bytes"] == transport_provider["size_in_bytes"] and
+                     transport_provider["digest"] == "sha256:" + packet_ref["sha256"] and
+                     transport_provider["id"] == installation["transfer_artifact_id"] and
+                     transport_provider["workflow_run"]["id"] == installation["transfer_run_id"] and
+                     transport_provider["workflow_run"]["repository_id"] == 1477884363 and
+                     transport_provider["workflow_run"]["head_sha"] == installation["transfer_head"] and
+                     str(transfer["transport_run_id"]) == str(installation["transfer_run_id"]) and
+                     str(transfer["transport_attempt"]) == "1" and
+                     transfer["schema"] == "jain-selective-checkpoint-transport/v1",
+                     packet, "retained selective transport/provider identity differs")
+        # Authenticate the retained metadata against the provider-pinned packet without extraction.
+        with zipfile.ZipFile(packet) as zipped:
+            self.require(set(zipped.namelist()) == names | {"selected.tar.gz"} and
+                         len(zipped.namelist()) == len(names) + 1, packet,
+                         "selective packet entry set differs")
+            for name in sorted(names | {"selected.tar.gz"}):
+                digest = hashlib.sha256()
+                with zipped.open(name) as stream:
+                    for block in iter(lambda: stream.read(1024 * 1024), b""):
+                        digest.update(block)
+                expected = (transfer["selected_archive_sha256"] if name == "selected.tar.gz"
+                            else installation["metadata"][name]["sha256"])
+                self.require(digest.hexdigest() == expected, packet, "transport member differs: " + name)
+            self.require(zipped.getinfo("selected.tar.gz").file_size == transfer["selected_archive_bytes"],
+                         packet, "selected inner archive size differs")
+
+        candidates, selection = metadata["candidate-spec.json"], metadata["selection.json"]
+        self.require(set(candidates["modules"]) == set(selection["modules"]) == selected and
+                     transfer["selected_modules"] == len(selected) and
+                     transfer["selected_files"] == len(selection["files"]) ==
+                     installation["selected_original_files_locally_verified"] == 8 * len(selected),
+                     path, "second selected-file/module accounting differs")
+        expected_files = {}
+        for module in selected:
+            pin = candidates["modules"][module]
+            stem = "unit-vector-flows-lean/.lake/build/lib/lean/" + module.replace(".", "/")
+            self.require(set(pin["outputs"]) == {stem + suffix for suffix in PARTS}, module,
+                         "second candidate lacks the exact original six output paths")
+            receipt = "build/receipts/" + module + ".json"
+            self.require(inventory["accepted_modules"][module]["receipt"] == receipt, module,
+                         "second original accepted-module receipt path differs")
+            expected_files.update({receipt: pin["receipt_sha256"],
+                                   "build/logs/" + module + ".log": pin["log_sha256"], **pin["outputs"]})
+        self.require(set(expected_files) == set(selection["files"]), path,
+                     "second original selected path set differs")
+        for name, digest in expected_files.items():
+            self.require(selection["files"][name] == inventory["files"][name] and
+                         inventory["files"][name]["sha256"] == digest, name,
+                         "second selected bytes are not bound to the original inventory")
+
+        preflight = self.bound_json(installation["preflight"], self.runtime / "ordinary-boundary-preflight.json")
+        self.require(preflight["all_reported_mismatches"] == 0 and
+                     preflight["compiler_sha256"] == COMPILER_SHA and
+                     set(preflight["modules"]) == selected and preflight["metadata"] == installation["metadata"] and
+                     preflight["transport_zip"] == packet_ref and
+                     preflight["transfer_provider"] == installation["transfer_provider"] and
+                     preflight["selected_original_files_locally_verified"] == 8 * len(selected),
+                     path, "second authenticated preflight binding differs")
+        reports = installation["compatibility_reports"]
+        source_check = self.bound_json(reports["source"], self.runtime / "ordinary-boundary-source-check.json")
+        artifact_check = self.bound_json(reports["artifacts"], self.runtime / "ordinary-boundary-artifact-check.json")
+        self.require(set(source_check["modules"]) == set(artifact_check["modules"]) == modules and
+                     set(source_check["actual_import_records"]) == modules and
+                     source_check["source_config_mismatches"] == [] and
+                     source_check["actual_header_source_set_mismatches"] == [] and
+                     artifact_check["input_hash_mismatches"] == [] and
+                     artifact_check["project_edges_to_unavailable"] == [],
+                     path, "second compatibility reports are incomplete or report mismatches")
+        order = artifact_check["topological_install_order"]
+        self.require(len(order) == len(modules) and set(order) == modules, path,
+                     "second topological installation accounting differs")
+        earlier = set()
+        input_paths, artifact_paths, project_edges = set(), set(), 0
+        for module in order:
+            imports = self.nodes[module]["imports"]
+            self.require([r[0] for r in source_check["actual_import_records"][module]] == imports, module,
+                         "second recorded actual headers differ from the current closure")
+            self.require(all(d not in modules or d in earlier for d in imports), module,
+                         "second installation order is not topological")
+            earlier.add(module)
+            input_paths.update(self.expected_inputs(module))
+            parts = {p for d in imports if d in self.nodes for p in self.output_paths(d)}
+            artifact_paths.update(parts)
+            project_edges += sum(p.is_relative_to(self.build / "lib/lean") for p in parts)
+        self.verify_hashes(source_check["source_config_hashes"], "second cached source/config inputs",
+                           expected=input_paths - artifact_paths)
+        self.verify_hashes(artifact_check["artifact_input_hashes"], "second cached artifact inputs",
+                           expected=artifact_paths)
+        external = {str(self.repo / name): digest for name, digest in artifact_check["external_inputs"].items()}
+        self.verify_hashes(external, "second cached external inputs",
+                           expected={p for p in artifact_paths if not p.is_relative_to(self.build / "lib/lean")})
+        self.require(artifact_check["project_artifact_input_edges_checked"] == project_edges, path,
+                     "second project artifact-edge count differs")
+        return {"installation": installation, "files": inventory["files"], "modules": modules,
+                "producer": marker, "external_inputs": external,
+                "summary": {"installation_sha256": self.sha(path), "adopted_modules": len(modules),
+                            "selected_modules": len(selected), "excluded_modules": len(excluded),
+                            "source_artifact_id": installation["source_artifact_id"],
+                            "source_run_id": installation["source_run_id"],
+                            "producer_proof_source": installation["producer_proof_source"],
+                            "producer_workflow_head": installation["producer_workflow_head"],
+                            "transport_artifact_id": installation["transfer_artifact_id"],
+                            "original_inventory_files_verified_remotely": len(inventory["files"]),
+                            "selected_original_files_verified_locally": 8 * len(selected),
+                            "source_config_inputs": len(source_check["source_config_hashes"]),
+                            "artifact_inputs": len(artifact_check["artifact_input_hashes"]),
+                            "project_artifact_input_edges": project_edges,
+                            "external_artifact_inputs": len(external), "fresh_compilation": False}}
+
+    def secondary_receipt(self, module, source):
+        installation, files = source["installation"], source["files"]
+        raw = self.build / "ordinary-boundary-inherited"
+        record = installation["module_records"][module]
+        path, log = raw / "receipts" / (module + ".json"), raw / "logs" / (module + ".log")
+        for kind, current in (("receipt", path), ("log", log)):
+            logical = "build/" + ("receipts/" if kind == "receipt" else "logs/") + current.name
+            auth = files[logical]
+            self.require(pathlib.Path(record[kind]["path"]) == current and
+                         self.sha(current) == record[kind]["sha256"] == auth["sha256"] and
+                         current.stat().st_size == auth["bytes"], current,
+                         "second original receipt/log is not authenticated by its own inventory")
+        row = self.read_json(path)
+        self.require(row["module"] == module and row["exit_code"] == 0 and
+                     row["stable"] is True and row["all_six_artifacts"] is True and
+                     row["source_and_imports_before"] == row["source_and_imports_after"],
+                     path, "second inherited successful stable six-part receipt required")
+        self.require(row["compilerDistribution"]["lean_binary_sha256"] == COMPILER_SHA and
+                     row["ciExecution"]["GITHUB_RUN_ID"] == str(installation["source_run_id"]) and
+                     row["ciExecution"]["GITHUB_RUN_ATTEMPT"] == str(installation["source_run_attempt"]) and
+                     row["ciExecution"]["GITHUB_SHA"] == installation["producer_workflow_head"],
+                     path, "second original receipt compiler/producer differs")
+        self.verify_hashes(row["source_and_imports_after"], path, inherited=True,
+                           expected=self.expected_inputs(module))
+        outputs = self.output_paths(module)
+        self.verify_hashes(row["artifacts"], path, inherited=True, expected=outputs)
+        self.require(self.sha(log) == row["log_sha256"] and
+                     self.sha(self.source(module)) == record["source_sha256"], path,
+                     "second original transcript/source differs")
+        self.require(set(record["outputs"]) == set(PARTS), path,
+                     "second installation lacks an exact six-part output record")
+        for suffix, current in zip(PARTS, outputs):
+            auth = files["unit-vector-flows-lean/.lake/build/lib/lean/" + module.replace(".", "/") + suffix]
+            output = record["outputs"][suffix]
+            self.require(pathlib.Path(output["path"]) == current and
+                         self.sha(current) == output["sha256"] == auth["sha256"] and
+                         current.stat().st_size == output["bytes"] == auth["bytes"], current,
+                         "second output differs from original inventory/installation record")
+        return not row["warningAsError"]
+
     def provenance(self):
         installation = self.read_json(self.build / "checkpoint-installation.json")
         inventory_path = self.runtime / "latest-inventory.json"
@@ -262,10 +534,16 @@ class Gate:
         self.require(source_check["adopted_project_count"] == len(cached), "dependency provenance",
                      "source verification did not cover all adopted project modules")
         self.verify_hashes(source_check["source_config_hashes"], "cached source/config inputs")
+        secondary = self.secondary_cache(cached)
         project = sorted(m for m in self.nodes if m.startswith("JainFirst."))
         self.parse_headers(project)
         inherited_count = fresh_count = inherited_without_warning_gate = 0
+        secondary_count = secondary_without_warning_gate = 0
         for module in project:
+            if module in secondary["modules"]:
+                secondary_without_warning_gate += self.secondary_receipt(module, secondary)
+                secondary_count += 1
+                continue
             if (self.build / "receipts" / (module + ".json")).is_file():
                 self.fresh_receipt(module)
                 fresh_count += 1
@@ -295,6 +573,11 @@ class Gate:
         self.verify_hashes(external_inputs, "external inputs authenticated by inherited receipts")
         self.require(external_check["checked"] == external_check["expected"] == len(external_inputs),
                      "external inputs", "incomplete external artifact verification")
+        all_external_inputs = dict(external_inputs)
+        for path, digest in secondary["external_inputs"].items():
+            self.require(path not in all_external_inputs or all_external_inputs[path] == digest,
+                         path, "inherited sources disagree about an external input identity")
+            all_external_inputs[path] = digest
         external = [m for m in self.nodes if not m.startswith("JainFirst.") and m != CONSUMER]
         self.require(external_check["external_modules"] == len(external) and
                      external_check["required_output_parts"] == 6 * len(external),
@@ -319,11 +602,20 @@ class Gate:
                          package["tracked_sources_clean"] is True and not dirty,
                          directory, "package revision or tracked sources differ from pin")
         return {"project_modules": len(project), "fresh_project_receipts": fresh_count,
-                "inherited_project_receipts": inherited_count,
-                "inherited_without_warning_as_error": inherited_without_warning_gate,
-                "external_modules": len(external), "authenticated_direct_external_parts": len(external_inputs),
+                "inherited_project_receipts": inherited_count + secondary_count,
+                "inherited_without_warning_as_error": inherited_without_warning_gate + secondary_without_warning_gate,
+                "inherited_sources": {
+                    "primary": {"inherited_project_receipts": inherited_count,
+                                "inherited_without_warning_as_error": inherited_without_warning_gate,
+                                "installation_sha256": self.sha(self.build / "checkpoint-installation.json"),
+                                "inventory_sha256": installation["inventory_sha256"]},
+                    "ordinary_boundary": {**secondary["summary"],
+                                          "inherited_project_receipts": secondary_count,
+                                          "inherited_without_warning_as_error": secondary_without_warning_gate}},
+                "external_modules": len(external), "authenticated_direct_external_parts": len(all_external_inputs),
+                "primary_authenticated_direct_external_parts": len(external_inputs),
                 "original_cache_producer": producer,
-                "scope": "Recursive project receipt/source/import/output identities checked. Inherited project and pinned external package caches are reused, not freshly rebuilt. External transitive output presence is not by itself a source-build proof; pinned clean package/cache provenance and authenticated consumed inputs remain the stated trust boundary."}
+                "scope": "Recursive project receipt/source/import/output identities checked. The primary and ordinary-boundary inherited sources are authenticated and counted separately; neither is fresh compilation. The second original full archive was verified by the remote transport, while its selected bytes and retained transport packet were checked locally. External transitive output presence is not by itself a source-build proof; pinned clean package/cache provenance and authenticated consumed inputs remain the stated trust boundary."}
 
 
 def main():

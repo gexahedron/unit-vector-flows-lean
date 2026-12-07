@@ -4,9 +4,11 @@
 
 **PENDING.** The first run of `check_receipts.py` checked the current
 compiler, the actual Lean source headers and the `Geometry` receipt
-successfully. The other eight owned module receipts, final consumer
-receipt and audit transcript were absent. This is not packet acceptance.
-Run the checker again after the compiler queue and final consumer finish.
+successfully. At that time the other eight owned module receipts, final
+consumer receipt and audit transcript were absent. The checker now also
+supports the separately authenticated second inherited source described
+below. Full ten-target acceptance remains pending; run the complete checker
+after the compiler queue and final consumer finish.
 
 From the repository root:
 
@@ -61,12 +63,56 @@ revisions, clean tracked package sources and external split-file
 completeness. The installation was an authenticated transfer; this
 checker does not recopy or unpack its multi-gigabyte archive.
 
-The current transfer contains 2,792 inherited project modules. Its
+The original transfer contains 2,792 inherited project modules. Its
 recorded checks cover 69,720 project artifact input edges and 6,516
-direct external artifact inputs; the exact scope is checked again by
-the executable gate. Some original inherited receipts did not enable
-warning-as-error. The report counts those rather than relabelling them
-as new strict compilations.
+direct external artifact inputs. These original records remain unchanged.
+Some original inherited receipts did not enable warning-as-error. The
+report counts those rather than relabelling them as new strict compilations.
+
+## The second inherited source
+
+The ordinary-boundary source adds 58 inherited dependency modules, for
+2,850 inherited project modules in total. It has its own installation
+manifest, original inventory, unchanged raw receipts/logs, source and
+artifact compatibility reports, and per-module output records. Its
+provenance is distinct from the original transfer:
+
+| Identity | Exact value |
+| --- | --- |
+| Original checkpoint artifact | `16077455562` |
+| Original producer run | `47851010606`, attempt `1` |
+| Actual proof source | `09dd1c3b5537a776a14473156fe50481cf152558` |
+| Original workflow head | `f76378b86899e4897f5c39d53628bb334b56ce33` |
+| Selective transport artifact | `16083496547` |
+| Selective transport run | `47870275592` |
+
+The checker pins these identities and the provider digests. It binds the
+retained metadata to the bytes of `ordinary-selective-transport.zip`
+without extraction, checks the selected-file inventory against the full
+original inventory, and then checks each adopted receipt against that
+source's original inventory. The original producer run was partial
+progress with an overall failure status; only the selected successful
+per-module receipts are reused. The transport performs no proof compilation.
+
+The second source's complete expected current input set comprises 168
+source/configuration files and 960 distinct artifact inputs, including
+78 external parts. Its report records 1,584 project artifact input edges.
+All six outputs per module and each original receipt and transcript are
+rechecked. The installation order must respect internal dependencies;
+the complete project header/receipt traversal then checks its surrounding
+dependency closure. No owned module may be reused, the two inherited
+module sets must be disjoint, and second-source modules may not also
+appear in fresh receipt accounting. All 58 second-source receipts have
+`warningAsError = false`; this is reported explicitly and does not relax
+the strict fresh-target gates.
+
+Verification locations are also distinguished: the remote transport
+verified all 32,901 original inventory files, while the local installation
+verified the 464 selected files (58 receipts, 58 transcripts and 348 output
+parts). Local acceptance rechecks the retained transport packet and the
+adopted current files; it does not claim to have locally rehashed the
+untransferred original archive. The earlier, redundant metadata-only
+`ordinary-boundary-evidence.zip` is not an acceptance input.
 
 External package caches remain pinned cached inputs. Their complete
 transitive output presence is not presented as a fresh source build.
