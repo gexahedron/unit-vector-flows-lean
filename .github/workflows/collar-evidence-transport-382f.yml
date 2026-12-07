@@ -1,4 +1,4 @@
-name: Publish exact collar evidence blobs
+name: Publish exact collar metadata blobs
 
 on:
   push:
@@ -17,7 +17,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Verify the seven exact reviewed blobs and publish immutable objects
+      - name: Verify the four exact reviewed metadata blobs and publish immutable objects
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 tools/collar-evidence-transport-382f/publish.py
+        run: python3 tools/collar-evidence-transport-382f/publish_metadata.py
