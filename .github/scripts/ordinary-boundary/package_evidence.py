@@ -10,12 +10,12 @@ def main():
     for name in ['receipts','logs','ci-bootstrap']:
         p=BUILD/name
         if p.is_dir():shutil.copytree(p,out/name,dirs_exist_ok=True)
-    # Failure may precede external bootstrap. Copy only the explicit owned
+    # Failure may precede external bootstrap. Copy only the explicit owned/fresh
     # output paths; packaging must never resolve imports or start a build.
     def outputs(olean):
         return [olean,pathlib.Path(str(olean)+'.private'),pathlib.Path(str(olean)+'.server'),
                 olean.with_suffix('.ir'),olean.with_suffix('.ilean'),pathlib.Path(str(olean.with_suffix('.ir'))+'.sig')]
-    for m in SPEC['targets']:
+    for m in sorted(set(SPEC['targets'])|set(SPEC['mandatory_source_replay'])):
         olean=(REPO/'.lake/build/lib/lean'/pathlib.Path(*m.split('.'))).with_suffix('.olean')
         for p in outputs(olean):
             if p.is_file():
@@ -31,10 +31,10 @@ def main():
     for relative in list(SPEC['files'])+list(SPEC['configuration_files']):
         p=REPO/relative;q=out/'proof-source'/relative;q.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,q)
     if (out/'ordinary-boundary-acceptance-candidate.json').is_file():
-        for m in SPEC['targets']:
+        for m in sorted(set(SPEC['targets'])|set(SPEC['mandatory_source_replay'])):
             require_all=outputs(out/'target-artifacts'/pathlib.Path(*m.split('.')).with_suffix('.olean'))
             if not all(p.is_file() for p in require_all):raise RuntimeError('Accepted target output export is incomplete: '+m)
     inventory={str(p.relative_to(out)):{'bytes':p.stat().st_size,'sha256':sha(p)} for p in out.rglob('*') if p.is_file()}
-    write_json(out/'manifest.json',{'schema':'ordinary-boundary-evidence/v1','source_commit':SOURCE_HEAD,'compiler_sha256':BINARY_SHA,'run_id':os.environ['GITHUB_RUN_ID'],'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],'candidate_complete':(out/'ordinary-boundary-acceptance-candidate.json').is_file(),'files':inventory,'scope':'New target six-part artifacts and all per-project compiler receipts/logs. External caches are separately identified as inherited. Independent provider/source/receipt review remains required.'})
+    write_json(out/'manifest.json',{'schema':'ordinary-boundary-evidence/v1','source_commit':SOURCE_HEAD,'compiler_sha256':BINARY_SHA,'run_id':os.environ['GITHUB_RUN_ID'],'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],'candidate_complete':(out/'ordinary-boundary-acceptance-candidate.json').is_file(),'files':inventory,'scope':'Owned and mandatory-fresh six-part artifacts and all per-project compiler receipts/logs. External caches are separately identified as inherited. Independent provider/source/receipt review remains required.'})
 
 if __name__=='__main__':main()
