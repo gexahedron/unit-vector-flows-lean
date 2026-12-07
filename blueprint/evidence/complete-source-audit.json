@@ -3752,17 +3752,66 @@
       ]
     },
     "cylindrical-continuation-energy--fixed-boundary-collar": {
-      "nodeSha256": "a1c3af1d9b0b5730d3a2d477bd52a2a4e94e9742e49af538efbeb6adac313dcf",
+      "nodeSha256": "d8fe486f405cc685f946b820a2430ab8341e0d736d62d38245d0109d97ffa918",
       "reviewBasis": [
-        "integration-overrides/60-continuation-referee.json",
-        "admissibleContinuationData"
+        "nativeContinuationBoundaryCollar",
+        "continuation-boundary-collar/acceptance.json",
+        "continuation-boundary-collar/independent-statement-review.json"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Floer/ContinuationPlanarCollar.lean",
-          "declaration": "ContinuationStrip.planar_collar_upper",
-          "line": 53,
-          "materialHypotheses": "Actual projected graph identity hgraph only supplies planar collar; no full-product fixed-boundary attachment."
+          "path": "JainFirst/Pairwise/NativeContinuationBoundaryCollarCore.lean",
+          "declaration": "JainFirst.Pairwise.NativeContinuationBoundaryCollar.collar_one",
+          "line": 83,
+          "materialHypotheses": "The supplied boundary lies on its actual moving graph; the formula retains every compact coordinate."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeContinuationBoundaryCollar.lean",
+          "declaration": "JainFirst.Pairwise.NativeContinuationBoundaryCollar.nativeCollar_atInput",
+          "line": 97,
+          "materialHypotheses": "The same original native strip, full input/output chords and compactified clock; the complete added end segment is read back from that strip."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeContinuationBoundaryCollarSewing.lean",
+          "declaration": "JainFirst.Pairwise.NativeContinuationBoundaryCollar.exists_nativeCollaredSquare",
+          "line": 171,
+          "materialHypotheses": "The original strip and its graph/continuity data. The sewn square is continuous and retains the complete original strip and full chord paths on its upper half; seam smoothness is not asserted."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeContinuationBoundaryCollarSelected.lean",
+          "declaration": "JainFirst.Pairwise.NativeContinuationBoundaryCollar.selectedCollar_zero_mem_branes",
+          "line": 84,
+          "materialHypotheses": "The original selected comparison Family, parameter and direction, with its actual original branes and full endpoints."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeContinuationBoundaryCollarRelative.lean",
+          "declaration": "JainFirst.Pairwise.NativeContinuationBoundaryCollar.exists_relativeCollaredSquare",
+          "line": 215,
+          "materialHypotheses": "The literal translatedData Kfirst.family Ksecond.family bfirst bsecond T c, original full endpoints/tracks, and T >= 0. No selected member or parameter is reselected."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeContinuationBoundaryCollarArea.lean",
+          "declaration": "JainFirst.Pairwise.NativeContinuationBoundaryCollar.fullArea_eq_endpoint_correction",
+          "line": 169,
+          "materialHypotheses": "The actual product two-form, smooth graph profiles and clock, and a smooth C-infinity boundary. Compact collar-direction derivatives vanish; the finite-cut signed area equals the primitive endpoint/cutoff formula."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeContinuationBoundaryCollarBounds.lean",
+          "declaration": "JainFirst.Pairwise.NativeContinuationBoundaryCollar.exists_uniform_orientedRoundTrip_fullArea_bound",
+          "line": 79,
+          "materialHypotheses": "Smooth graph profiles and cutoff, and smooth boundaries confined to a fixed horizontal window. Both clock orientations have total variation at most two, uniformly in nonnegative neck length."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeContinuationBoundaryCollarSelectedArea.lean",
+          "declaration": "JainFirst.Pairwise.NativeContinuationBoundaryCollar.exists_uniform_selectedCollar_area_bound",
+          "line": 122,
+          "materialHypotheses": "The same actual selected comparison and native strip. Existing selected confinement discharges the window; one positive allowance precedes all original families, parameters, directions, full chords, strips and finite cuts."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeContinuationBoundaryCollarActualArea.lean",
+          "declaration": "JainFirst.Pairwise.NativeContinuationBoundaryCollar.exists_uniform_actualRelativeCollar_area_bound",
+          "line": 129,
+          "materialHypotheses": "The same literal translated relative family and native strip. Actual translatedData_uniform_confinement discharges the window; one positive allowance precedes both directions, every nonnegative neck, retained parameters and strips."
         }
       ]
     },
@@ -51461,7 +51510,17 @@
     "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean": "162258584832ae0855ea43be7edf0a7c86d4561e50db00889efe5e4ebabfc55a",
     "JainFirst/Unconditional/Gluing/M1Reduction.lean": "0788cf1fc3f3a062ab3dc976a9c67f4cd584323778bf0f337b6f2ddd04c58dbb",
     "JainFirst/NativeInterface/V2/UnaryStripRealizationGeometry.lean": "e9f0d045cf92dd36030ffe3558115410ee1a735410446b68ba682d6c0a074818",
-    "JainFirst/Native/StripAnalysis/CoordinateJetControl.lean": "89b2cc93ecfa2f730161636a2aa8d3ac61bddc69c92143d3b228679f5a283885"
+    "JainFirst/Native/StripAnalysis/CoordinateJetControl.lean": "89b2cc93ecfa2f730161636a2aa8d3ac61bddc69c92143d3b228679f5a283885",
+    "JainFirst/Pairwise/NativeContinuationBoundaryCollarCore.lean": "63696bbaf72f3614b5022af1d0e5cec234e690ad9a09195a506e9d9a55d2607a",
+    "JainFirst/Pairwise/NativeContinuationBoundaryCollar.lean": "b0fc2b7fe71ae74f966257690e741287fd0d59fcd25ad208222c2b673faa80bd",
+    "JainFirst/Pairwise/NativeContinuationBoundaryCollarSewing.lean": "caf7e075bb57aecf9c3b29358508c93f0f32af29bb0afd7f9a35a51dd4738d25",
+    "JainFirst/Pairwise/NativeContinuationBoundaryCollarSelected.lean": "8b609d3568110b7dd98b095bf4f6cea206aebb8e6384d4d252d5ebff9b52e273",
+    "JainFirst/Pairwise/NativeContinuationBoundaryCollarRelative.lean": "a1a3d3caa50b06ec9a0f2af360f29e7b489398f957ce1e36aaa834e8dba79390",
+    "JainFirst/Pairwise/NativeContinuationBoundaryCollarArea.lean": "2eae5f43e2fcb9a5d5c6ef68bf8cfe304944b7002b1193149489d20839e51275",
+    "JainFirst/Pairwise/NativeContinuationBoundaryCollarBounds.lean": "3fce5ac45307aa323caf1b8651f5e5d303414ab25225442f9f361082db19edc1",
+    "JainFirst/Pairwise/NativeContinuationBoundaryCollarSelectedArea.lean": "19f9706b70d4b9d8e116201799a038c21f307903faf1700970637fdf6dc3a1aa",
+    "JainFirst/Pairwise/NativeContinuationBoundaryCollarActualArea.lean": "f7c31087d7afb22dda5ef040a416328226042212f59e8d65f6d0bc8efe8719bc",
+    "JainFirst/Pairwise/NativeContinuationBoundaryCollarAudit.lean": "2c7d8982a88a2e1021cae07806896ee25d9cc89d8b2396247b2197bf8b94a042"
   },
   "stageCoherentCorrections": {
     "date": "2026-12-06",
@@ -51815,5 +51874,16 @@
     "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the eight new modules; the audit modules enforce the three standard axioms for every public declaration (26 guards and an exhaustive inventory in StageAudit.lean, 43 in TrineAudit.lean, 34 public declarations and 9 generated auxiliaries, 20 in ConsumerAudit.lean); the referee's own check (explicit restatements, definitional pins of the equations, inverses and value readers, non-vacuity at the families' own corrections, both families fed to the published coverage reduction, axiom guards of the 21 closing theorems and an exhaustive scan of the four first modules) compiled on the same machine on the same day.",
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/collar-value-uniqueness-before.json"
+  },
+  "nativeContinuationBoundaryCollar": {
+    "date": "2026-12-07",
+    "action": "cylindrical-continuation-energy--fixed-boundary-collar",
+    "status": "accepted exact constructor source; original selected-data action Open",
+    "proofSource": "6f91520121519abbf385ad5e33dcdc21fa4187da",
+    "compiledSourceUnion": "9ef05c01a9d3dcfee0b09093d1a284352b430094",
+    "sourceMerge": "17dbabc5ce77aa614104e1b8e6ead3d6988b6cfa",
+    "evidence": "continuation-boundary-collar/acceptance.json",
+    "originalAction": "continuation-boundary-collar/original-action.json",
+    "boundary": "Only owned source/evidence references change. The original statement, assumptions, needs, selected witnesses and Open status remain intact. The upstream broader finite-selected-map contract remains unmet; publication itself is complete."
   }
 }
