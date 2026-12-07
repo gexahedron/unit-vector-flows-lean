@@ -1,7 +1,6 @@
 module
 
 public import JainFirst.Pairwise.NativeSelectedContinuationFredholmChartData
-public import JainFirst.Pairwise.NativeSelectedContinuationZeroChartsReconstruction
 
 /-!
 # Regularity in the original continuation atlas
