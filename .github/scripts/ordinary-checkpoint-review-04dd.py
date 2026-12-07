@@ -271,7 +271,10 @@ def main():
             require(commit["sha"] == execution["workflow_commit"]
                     and {PRODUCER, execution["base_sha"]} <= {p["sha"] for p in commit["parents"]}
                     and github_bytes(PRODUCER_WORKFLOW, execution["workflow_sha"]) == producer_workflow,
-                    "Executed exporter workflow does not bind the exact helper")
+                    "Executed exporter workflow does not bind the exact helper: " +
+                    json.dumps({"workflow_commit": execution["workflow_commit"],
+                                "recorded_event_base_sha": execution["base_sha"],
+                                "actual_parent_shas": [p["sha"] for p in commit["parents"]]}, sort_keys=True))
             selected = {"build/ci-cache-pin.json"}
             receipt_modules = set()
             current_modules = []
