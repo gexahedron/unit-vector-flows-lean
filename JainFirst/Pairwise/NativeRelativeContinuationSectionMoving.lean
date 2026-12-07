@@ -3,6 +3,7 @@ module
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionFamily
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingFreeze
 import all Mathlib.Basic.Real.Basic
+import all Mathlib.Basic.Complex.Basic
 public import JainFirst.Pairwise.NativeRelativeContinuationParameterFredholm
 
 /-!
