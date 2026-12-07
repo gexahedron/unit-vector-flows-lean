@@ -30,6 +30,9 @@ OWN_BRANCH = "codex/ordinary-checkpoint-review-20261207-04dd"
 PRODUCER_BRANCH = "codex/native-ordinary-coherent-applications-validation-20261206-04dd"
 PRODUCER = "e198a644730efd0b3a67686c6d2a6861b3183d51"
 PROOF = "2c92468f8d495f3c9d3c7d73e2ec4715d07bcd1c"
+EXPORTER_WORKFLOW_COMMIT = "346adc658827779565f0b0fb9ad8fb8752d77a30"
+EXPORTER_MERGE_BASE = "381e14475b463ee02e645c7fdba773b275808149"
+EXPORTER_EVENT_BASE = "fda2e2836ca11bc08b3ba3e8fbfb747f57df47b3"
 RUN, ATTEMPT, ARTIFACT = 47711483761, 1, 16020285464
 ZIP_BYTES = 929508284
 TAR_BYTES = 900850179
@@ -267,14 +270,21 @@ def main():
                     and re.fullmatch(r"[0-9a-f]{40}", execution["workflow_commit"])
                     and execution["ref"] == "refs/pull/45/merge",
                     "Immutable exporter execution identity differs")
-            commit = api("git/commits/" + execution["workflow_commit"])
-            require(commit["sha"] == execution["workflow_commit"]
-                    and {PRODUCER, execution["base_sha"]} <= {p["sha"] for p in commit["parents"]}
+            # The event retained an earlier main tip; bind both historical tips exactly.
+            require(execution["workflow_commit"] == EXPORTER_WORKFLOW_COMMIT
+                    and execution["base_sha"] == EXPORTER_EVENT_BASE,
+                    "Pinned exporter workflow/event-base identity differs")
+            commit = api("git/commits/" + EXPORTER_WORKFLOW_COMMIT)
+            require(commit["sha"] == EXPORTER_WORKFLOW_COMMIT
+                    and [p["sha"] for p in commit["parents"]] == [EXPORTER_MERGE_BASE, PRODUCER]
                     and github_bytes(PRODUCER_WORKFLOW, execution["workflow_sha"]) == producer_workflow,
-                    "Executed exporter workflow does not bind the exact helper: " +
-                    json.dumps({"workflow_commit": execution["workflow_commit"],
-                                "recorded_event_base_sha": execution["base_sha"],
-                                "actual_parent_shas": [p["sha"] for p in commit["parents"]]}, sort_keys=True))
+                    "Executed exporter workflow does not bind its two exact parents and helper bytes")
+            ancestry = api("compare/" + EXPORTER_EVENT_BASE + "..." + EXPORTER_MERGE_BASE)
+            require(ancestry["status"] == "ahead" and ancestry["ahead_by"] == 2
+                    and ancestry["behind_by"] == 0 and ancestry["total_commits"] == 2
+                    and ancestry["base_commit"]["sha"] == EXPORTER_EVENT_BASE
+                    and ancestry["merge_base_commit"]["sha"] == EXPORTER_EVENT_BASE,
+                    "Recorded event base is not the pinned two-commit ancestor of the actual merge base")
             selected = {"build/ci-cache-pin.json"}
             receipt_modules = set()
             current_modules = []
@@ -388,6 +398,9 @@ def main():
     emit("CHECKPOINT_RESULT", {"status": "TRANSFER_VERIFIED", "mathematical_acceptance": False,
          "producer_run": RUN, "producer_helper": PRODUCER, "producer_proof": PROOF,
          "archive_metadata_sha256": sha(archive_raw), "exporter_sha256": sha(exporter),
+         "exporter_provenance": {"workflow_commit": EXPORTER_WORKFLOW_COMMIT,
+              "actual_merge_base_sha": EXPORTER_MERGE_BASE, "recorded_event_base_sha": EXPORTER_EVENT_BASE,
+              "event_base_to_merge_base_ahead_by": ancestry["ahead_by"]},
          "files_verified": len(files), "total_regular_members": len(files) + 1,
          "successful_receipts": len(receipt_modules), "bound_output_parts": 6 * len(receipt_modules),
          "current_producer_receipt_modules": sorted(current_modules),
