@@ -42,7 +42,7 @@ def main():
     write_json(METADATA / "provider-run.json", run)
     archive = BASE / "original-checkpoint.zip"
     with archive.open("xb") as output:
-        subprocess.run(["gh", "api", f"repos/gexahedron/unit-vector-flows-lean/actions/artifacts/{pin['artifact_id']}/zip"],
+        subprocess.run(["gh", "api", "--allow-escape-sequences", f"repos/gexahedron/unit-vector-flows-lean/actions/artifacts/{pin['artifact_id']}/zip"],
                        stdout=output, check=True)
     require(archive.stat().st_size == pin["archive_bytes"] and sha(archive) == pin["archive_sha256"],
             "Original checkpoint ZIP bytes differ")

@@ -62,7 +62,12 @@ jobs:
           pin, transfer = spec['checkpoint_qualification'], spec['checkpoint']
           prefix = 'repos/gexahedron/unit-vector-flows-lean/'
           def raw(path):
-              return subprocess.check_output(['gh', 'api', prefix + path])
+              # The immutable raw log is captured, never rendered. Its exact bytes
+              # are authenticated below; preserve terminal escapes for that hash.
+              command = ['gh', 'api']
+              if path.startswith('actions/jobs/') and path.endswith('/logs'):
+                  command.append('--allow-escape-sequences')
+              return subprocess.check_output(command + [prefix + path])
           def api(path):
               return json.loads(raw(path))
           def require(ok, message):
