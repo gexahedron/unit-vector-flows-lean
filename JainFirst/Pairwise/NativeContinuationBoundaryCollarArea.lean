@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeContinuationBoundaryCollar
 public import TauCeti.Geometry.Manifold.MFDeriv.Prod
+public import TauCeti.Geometry.Manifold.MFDeriv.Curve
 public import JainFirst.Floer.ContinuationPlanarCollar
 import all JainFirst.Pairwise.NativeContinuationBoundaryCollarCore
 import all JainFirst.Floer.ContinuationCore
@@ -64,6 +65,23 @@ theorem complex_areaDensity {p : ℝ × ℝ → ℂ} {z : ℝ × ℝ}
     stdComplexSymplecticForm_apply, ContinuousLinearMap.comp_apply]; rfl
 
 omit [IsManifold I ∞ N] in
+/-- The flat real-plane derivative of a one-coordinate map vanishes in
+the other direction, including the convention at nondifferentiable points. -/
+private theorem flat_fst_derivative_zero (x : ℝ → N) (z : ℝ × ℝ) :
+    mfderiv 𝓘(ℝ, ℝ × ℝ) I (fun q : ℝ × ℝ ↦ x q.1) z (0, 1) = 0 := by
+  by_cases hx : MDifferentiableAt 𝓘(ℝ) I x z.1
+  · exact TauCeti.Manifold.mfderiv_comp_fst_apply_zero_one hx
+  · have hcomp : ¬MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I
+        (fun q : ℝ × ℝ ↦ x q.1) z := by
+      intro hc
+      have hι : MDifferentiableAt 𝓘(ℝ) 𝓘(ℝ, ℝ × ℝ)
+          (fun s : ℝ ↦ (s, z.2)) z.1 :=
+        (differentiableAt_id.prodMk differentiableAt_const).mdifferentiableAt
+      exact hx (hc.comp_of_eq _ hι (Prod.mk.eta (p := z)))
+    rw [mfderiv_zero_of_not_mdifferentiableAt hcomp]
+    rfl
+
+omit [IsManifold I ∞ N] in
 /-- Every sphere coordinate is constant in the collar direction. This is
 proved for the actual manifold derivative, not imposed as area data. -/
 theorem collar_compact_derivative_zero
@@ -73,35 +91,9 @@ theorem collar_compact_derivative_zero
         (fun q ↦ (collar σ₀ σ₁ clock boundary q).1.2) z (0, 1) = 0 ∧
       mfderiv 𝓘(ℝ, ℝ × ℝ) I
         (fun q ↦ (collar σ₀ σ₁ clock boundary q).2) z (0, 1) = 0 := by
-  constructor
-  · have hd := TauCeti.mfderiv_comp_fst
-      (I := 𝓘(ℝ)) (J := 𝓘(ℝ)) (I'' := ((𝓡 2).prod (𝓡 2)))
-      (fun s : ℝ ↦ (boundary s).1.2) z
-    have hv : mfderiv ((𝓘(ℝ)).prod (𝓘(ℝ))) ((𝓡 2).prod (𝓡 2))
-        ((fun s : ℝ ↦ (boundary s).1.2) ∘ Prod.fst) z (0, 1) = 0 := by
-      calc
-        _ = mfderiv 𝓘(ℝ) ((𝓡 2).prod (𝓡 2))
-            (fun s : ℝ ↦ (boundary s).1.2) z.1 0 :=
-          congrArg (fun L :
-            TangentSpace ((𝓘(ℝ)).prod (𝓘(ℝ))) z →L[ℝ]
-              TangentSpace ((𝓡 2).prod (𝓡 2)) ((boundary z.1).1.2) ↦
-                L (0, 1)) hd
-        _ = 0 := map_zero _
-    simpa +instances only [collar, Function.comp_def, ← modelWithCornersSelf_prod,
-      chartedSpaceSelf_prod] using hv
-  · have hd := TauCeti.mfderiv_comp_fst
-      (I := 𝓘(ℝ)) (J := 𝓘(ℝ)) (I'' := I)
-      (fun s : ℝ ↦ (boundary s).2) z
-    have hv : mfderiv ((𝓘(ℝ)).prod (𝓘(ℝ))) I
-        ((fun s : ℝ ↦ (boundary s).2) ∘ Prod.fst) z (0, 1) = 0 := by
-      calc
-        _ = mfderiv 𝓘(ℝ) I (fun s : ℝ ↦ (boundary s).2) z.1 0 :=
-          congrArg (fun L :
-            TangentSpace ((𝓘(ℝ)).prod (𝓘(ℝ))) z →L[ℝ]
-              TangentSpace I ((boundary z.1).2) ↦ L (0, 1)) hd
-        _ = 0 := map_zero _
-    simpa +instances only [collar, Function.comp_def, ← modelWithCornersSelf_prod,
-      chartedSpaceSelf_prod] using hv
+  exact ⟨flat_fst_derivative_zero (I := ((𝓡 2).prod (𝓡 2)))
+      (fun s ↦ (boundary s).1.2) z,
+    flat_fst_derivative_zero (I := I) (fun s ↦ (boundary s).2) z⟩
 
 /-- Full native area is exactly planar area. No compact-factor area or
 unproved symplectic coordinate identification is supplied as a premise. -/
