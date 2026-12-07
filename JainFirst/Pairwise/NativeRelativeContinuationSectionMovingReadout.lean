@@ -63,13 +63,20 @@ theorem isOpen_ambientSphereOpen : IsOpen (ambientSphereOpen (D := D)) := by
     ((isOpen_ne_fun continuous_fst.snd.snd continuous_const).inter hlast)
 
 theorem inclusion_mem_ambientSphereOpen (x : Target) :
-    incl x ∈ ambientSphereOpen (D := D) :=
-  ⟨ne_zero_of_mem_unit_sphere x.1.2.1,
-    ne_zero_of_mem_unit_sphere x.1.2.2,
-    fun d ↦ ne_zero_of_mem_unit_sphere (x.2 d)⟩
+    incl x ∈ ambientSphereOpen (D := D) := by
+  have h : (x.1.2.1 : Vec3) ≠ 0 ∧ (x.1.2.2 : Vec3) ≠ 0 ∧
+      ∀ d, (x.2 d : Vec3) ≠ 0 :=
+    ⟨ne_zero_of_mem_unit_sphere x.1.2.1,
+      ne_zero_of_mem_unit_sphere x.1.2.2,
+      fun d ↦ ne_zero_of_mem_unit_sphere (x.2 d)⟩
+  simpa only [ambientSphereOpen, Set.mem_setOf_eq,
+    cobordismFixedBoundary_fullAmbientInclusion, cobordismFixedBoundary_prodAmbient_apply,
+    cobordismFixedBoundary_sphereInclusion, cobordismFixedBoundary_sphereProductInclusion,
+    SmoothEmbedding.coe_ofIsSmoothEmbedding, sphereProductInclusion] using h
 
 variable {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR)
 
+omit [Fintype D] in
 /-- Domain preservation holds for every shear time, not only bounded times. -/
 @[simp] theorem planarGaugeAmbientMotion_mem_ambientSphereOpen (t : ℝ) (y : Ambient) :
     planarGaugeAmbientMotion W t y ∈ ambientSphereOpen (D := D) ↔
@@ -215,6 +222,8 @@ def relativePhysicalReadout (forward : Bool) (T₀ : ℝ) (source : X → Point)
   shearReadout W
     (fun p : ℝ × X ↦ relativeFiniteClock forward T₀ (p.1, source p.2)) q
 
+omit [Fintype D] [NormedAddCommGroup X] [NormedSpace ℝ X]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] in
 /-- At the reference parameter the retained finite readout is literally
 the original one, at every feature and displacement. -/
 @[simp] theorem relativePhysicalReadout_reference (forward : Bool) (T : ℝ)
@@ -243,6 +252,7 @@ theorem domain_relativePhysicalReadout_eq (forward : Bool) (T₀ : ℝ)
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
+omit [NormedAddCommGroup X] [NormedSpace ℝ X] in
 /-- At every displaced state of the original ball, the finite readout is
 exactly the actual transported tube, including its whole original source. -/
 theorem relativePhysicalReadout_eq_tube

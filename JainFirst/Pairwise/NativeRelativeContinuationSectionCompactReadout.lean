@@ -88,9 +88,11 @@ theorem exists_continuationBoundedLength_firstJetBound_at
     ((contDiff_continuationBoundedLength R).comp contDiff_fst).contDiffOn
       (-(R + 1)) (R + 1) (-(R + 1)) 0 (R + 1) 0
   · intro z _ h
-    simpa only [zero_mul, add_zero] using continuationBoundedLength_left_const hR h
+    simpa only [Function.comp_apply, zero_mul, add_zero] using
+      continuationBoundedLength_left_const hR h
   · intro z _ h
-    simpa only [zero_mul, add_zero] using continuationBoundedLength_right_const hR h
+    simpa only [Function.comp_apply, zero_mul, add_zero] using
+      continuationBoundedLength_right_const hR h
 
 variable {D : Type} [Fintype D]
 local notation "Target" => (D → UnitSphere)

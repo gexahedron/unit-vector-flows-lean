@@ -125,7 +125,8 @@ include u hMap hBg hGnative hFnative hV hfreeze in
 /-- A zero in the full completed chart, without a smoothness hypothesis on
 its state, satisfies the actual continuation equation in the original
 coordinate frame and with its represented weak derivatives. The affine
-term is uncut, including the moving physical tube derivatives. -/
+term is uncut in the same fixed tube; the parameter dependence is that of
+the original continuation datum. -/
 theorem nativeRelativeContinuation_completed_zero_weakEquation
     {b : StripW1p δ planes 4} (hb : b ∈ S.region) (a : Λ) (ha : a ∈ V)
     (hZero : S.spatialRelativeSection background U hU param₀ G F hG hF R (b, a) = 0) :
