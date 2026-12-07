@@ -103,8 +103,8 @@ theorem selectedData_exact_tails {T : ℝ} (hT : 0 ≤ T) (c : Λ) :
     (data_exact_tails Kfirst.family Ksecond.family bfirst bsecond hT)
   intro r hr
   rcases hr with hr | hr
-  · exact Or.inl (by linarith)
-  · exact Or.inr (by linarith)
+  · exact Or.inl (by change r ≤ -T at hr; linarith)
+  · exact Or.inr (by change T + 1 ≤ r at hr; linarith)
 
 /-- The whole moving lower boundary has the original planar and full-dart
 structure readbacks at every intermediate graph, with no central split assumed. -/
