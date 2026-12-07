@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import errno
 import fcntl
 import hashlib
 import json
@@ -170,8 +171,84 @@ def run_logged(command, repo: Path, env: dict, log: Path) -> int:
             raise
 
 
+@contextlib.contextmanager
+def fresh_project_namespace(repo: Path, run: Path, roots):
+    """Borrow dependencies into a private namespace; exclude every owned output.
+
+    Lean resolves a top-level namespace in the first matching LEAN_PATH entry.
+    An empty JainFirst directory would therefore hide unchanged dependencies.
+    Hard links avoid copying the dependency closure; owned basename.* files are
+    never linked, so compiling an owned module cannot overwrite cached bytes.
+    """
+    built = repo / ".lake/build/lib/lean"
+    candidates = sorted([*(built / "JainFirst").rglob("*"), *built.glob("JainFirst.*")])
+    if not any(p.is_file() for p in candidates):
+        raise ValueError("Current Lake build has no JainFirst namespace")
+    fresh = run / "strict"
+    fresh.mkdir(parents=True, exist_ok=False)
+    owned = [Path(*m.split(".")) for m in roots]
+    borrowed = {}
+    created = []
+    try:
+        for source in candidates:
+            if not source.is_file():
+                continue
+            relative = source.relative_to(built)
+            if any(relative.parent == stem.parent and relative.name.startswith(stem.name + ".")
+                   for stem in owned):
+                continue
+            target = fresh / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            created.append(target)
+            try:
+                os.link(source.resolve(), target)
+            except OSError as error:
+                if error.errno != errno.EXDEV:
+                    raise
+                shutil.copy2(source, target)
+            borrowed[str(target)] = {"source": str(source), "sha256": digest(target)}
+        for stem in owned:
+            if any((fresh / stem.parent).glob(stem.name + ".*")):
+                raise ValueError(f"Cached owned output leaked into fresh namespace: {stem}")
+        yield borrowed
+    finally:
+        # Keep fresh owned outputs and their receipts; do not duplicate borrowed
+        # dependencies in checkpoints or retain links to mutable external files.
+        for target in created:
+            target.unlink(missing_ok=True)
+
+
+def dependency_artifacts(repo: Path, dependencies) -> dict:
+    """Include private/server/IR companions used alongside imported .olean files."""
+    paths = set()
+    for name in dependencies:
+        path = Path(name)
+        if not path.is_absolute():
+            path = repo / path
+        paths.add(path)
+        if path.suffix == ".olean":
+            paths.update(path.parent.glob(path.stem + ".*"))
+    return {str(p): digest(p) for p in sorted(paths) if p.is_file()}
+
+
 def strict_check(repo: Path, state: Path, plan_path: Path, run: Path, memory: int) -> int:
     """Invoked inside 'lake env'; fresh outputs never overwrite cached artifacts."""
+    value = json.loads(plan_path.read_text())
+    check_sources(repo, value)
+    with fresh_project_namespace(repo, run, value["roots"]) as borrowed:
+        provenance = {"owned_roots": value["roots"], "borrowed": borrowed,
+                      "inputs_stable": None, "acceptance": "dependency-progress-only"}
+        write_json(run / "strict-inherited.json", provenance)
+        code = _strict_check_seeded(repo, state, plan_path, run, memory)
+        stable = all(Path(v["source"]).is_file() and digest(Path(v["source"])) == v["sha256"]
+                     and Path(p).is_file() and digest(Path(p)) == v["sha256"]
+                     for p, v in borrowed.items())
+        provenance["inputs_stable"] = stable
+        write_json(run / "strict-inherited.json", provenance)
+        return code if stable else 1
+
+
+def _strict_check_seeded(repo: Path, state: Path, plan_path: Path, run: Path, memory: int) -> int:
     value = json.loads(plan_path.read_text())
     check_sources(repo, value)
     compiler = os.environ.get("JAIN_REAL_LEAN") or shutil.which("lean")
@@ -214,13 +291,13 @@ def strict_check(repo: Path, state: Path, plan_path: Path, run: Path, memory: in
                        "-o", str(destination.with_suffix(".olean")),
                        "-i", str(destination.with_suffix(".ilean")), str(source)]
             dependencies = output([compiler, "--deps", str(source)], repo, env).splitlines()
-            inputs = {p: digest(Path(p)) for p in dependencies if Path(p).is_file()}
+            inputs = dependency_artifacts(repo, dependencies)
             started = time.time()
             log = run / "logs" / (m + ".log")
             # Share the same admission budget with other checkouts' Lake workers.
             invocation = [env["LEAN"], *command[1:]]
             code = run_logged(invocation, repo, env, log)
-            stable = all(Path(p).is_file() and digest(Path(p)) == h for p, h in inputs.items())
+            stable = dependency_artifacts(repo, dependencies) == inputs
             stable = stable and digest(source) == value["source_sha256"][m]
             record = {
                 "module": m, "status": "passed" if code == 0 and stable else "failed",
@@ -317,10 +394,26 @@ def pack(repo: Path, state: Path, archive: Path) -> None:
     for parent in [cache_root(state) / abi_key(current), *latest]:
         if not parent.exists():
             continue
+        strict_owned = None
         for p in sorted(parent.rglob("*")):
             if p.is_symlink():
                 raise ValueError(f"Checkpoint contains a symlink: {p}")
             if p.is_file():
+                if parent in latest and p.relative_to(parent).parts[0] == "strict":
+                    # A killed strict worker may not reach its finally cleanup.
+                    # Only the run's planned owned outputs belong in the packet;
+                    # inherited dependencies are already in the incremental cache.
+                    if strict_owned is None:
+                        run_plan = json.loads((parent / "plan.json").read_text())
+                        roots = run_plan.get("roots")
+                        if (run_plan.get("schema") != SCHEMA or not isinstance(roots, list)
+                                or any(not isinstance(m, str) or not MODULE.fullmatch(m) for m in roots)):
+                            raise ValueError("Invalid strict-output ownership plan")
+                        strict_owned = [Path(*m.split(".")) for m in roots]
+                    relative = p.relative_to(parent / "strict")
+                    if not any(relative.parent == stem.parent and relative.name.startswith(stem.name + ".")
+                               for stem in strict_owned):
+                        continue
                 name = (Path("cache") / p.relative_to(cache_root(state))).as_posix() \
                     if parent not in latest else p.relative_to(state).as_posix()
                 files[name] = digest(p)
