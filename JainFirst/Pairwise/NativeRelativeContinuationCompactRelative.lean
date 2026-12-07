@@ -171,7 +171,7 @@ theorem selectedCompactRelativeData_middle_hamiltonian_tendsto
       atTop (𝓝 (B.hamiltonian (t, x))) :=
     tendsto_const_nhds.congr' he.symm
   have hd := relativeData_hamiltonian_difference_tendsto_zero Qf.family F c (s, t) x
-  simpa only [zero_add, sub_add_cancel] using hd.add hb
+  simpa only [selectedCompactRelativeData, F, zero_add, sub_add_cancel] using hd.add hb
 
 end JainFirst.Pairwise.NativeRelativeContinuation
 
