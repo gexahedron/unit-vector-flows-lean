@@ -24,7 +24,7 @@ REPO = Path(__file__).resolve().parents[2]
 STATE = REPO / ".lean-ci"
 EVIDENCE = STATE / "evidence-f409"
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
-COMMON_DRIVER_BLOB_SHA1 = "55c8876f993cbe6f9e2cff80b95c30e3c0c565dd"
+COMMON_DRIVER_BLOB_SHA1 = "e54aab6a61d786c96d0ea94301f92240e4296ae5"
 PIN = {
     "run": 47847686405,
     "attempt": 1,
@@ -59,13 +59,13 @@ def output(args) -> str:
 
 
 def common():
-    # The source pin uses the pre-PR95 driver. This wrapper owns its one namespace
-    # seeder; reject a newer driver instead of accidentally seeding twice.
+    # Use the reviewed common namespace exactly once. Receipt review runs inside
+    # its lifetime so cleanup cannot remove dependencies before they are hashed.
     driver = REPO / "tools/lean/ci.py"
     data = driver.read_bytes()
     blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
     if blob != COMMON_DRIVER_BLOB_SHA1:
-        raise ValueError("Common driver differs from the reviewed pre-PR95 pin")
+        raise ValueError("Common driver differs from the reviewed namespace-aware pin")
     spec = importlib.util.spec_from_file_location("jain_common_ci", driver)
     if spec is None or spec.loader is None:
         raise ValueError("Missing common build driver")
@@ -149,31 +149,6 @@ def fetch_checkpoint() -> None:
     ci.fetch(REPO, STATE, REPOSITORY, PIN["run"], allow_pr=True, attempt=PIN["attempt"])
 
 
-def seed_namespace(built: Path, fresh: Path, roots: list[str]) -> list[Path]:
-    """Hard-link inherited files; never link even one cached owned output."""
-    owned = [Path(*m.split(".")) for m in roots]
-    inherited = []
-    candidates = list((built / "JainFirst").rglob("*")) + list(built.glob("JainFirst.*"))
-    if not candidates:
-        raise ValueError("Current Lake build has no JainFirst namespace to seed")
-    for source in sorted(candidates):
-        if not source.is_file():
-            continue
-        rel = source.relative_to(built)
-        if any(rel.parent == stem.parent and rel.name.startswith(stem.name + ".") for stem in owned):
-            continue
-        target = fresh / rel
-        target.parent.mkdir(parents=True, exist_ok=True)
-        if target.exists() or target.is_symlink():
-            raise ValueError(f"Fresh namespace was not empty: {target}")
-        os.link(source.resolve(), target)
-        inherited.append(target)
-    for stem in owned:
-        if list((fresh / stem.parent).glob(stem.name + ".*")):
-            raise ValueError(f"Cached owned output leaked into fresh namespace: {stem}")
-    return inherited
-
-
 def source_inventory() -> dict[str, str]:
     paths = set()
     # Full source inventories overapproximate the recursive dependency closure.
@@ -196,10 +171,18 @@ def source_inventory() -> dict[str, str]:
 def compiled_inventory(search_paths: list[Path]) -> dict[str, str]:
     paths = set()
     for root in search_paths:
-        if root.is_dir():
-            paths.update(p for p in root.rglob("*") if p.is_file() and p.name.endswith(ARTIFACT_SUFFIXES))
+        if not root.is_dir():
+            continue
+        files = [p for p in root.rglob("*") if p.is_file()]
+        olean_stems = {(p.parent, p.stem) for p in files if p.suffix == ".olean"}
+        # Current common receipts include every imported basename.* companion,
+        # including Lake's trace/hash metadata. Bind all of those bytes as well.
+        for path in files:
+            companion = any((path.parent, path.name[:i]) in olean_stems
+                            for i, char in enumerate(path.name) if char == ".")
+            if companion or path.name.endswith(ARTIFACT_SUFFIXES):
+                paths.add(path)
     return {str(p): digest(p) for p in sorted(paths)}
-
 
 def shards(name: str, values: dict[str, str], source_commit: str) -> None:
     entries = sorted(values.items())
@@ -252,6 +235,27 @@ def review_receipts(records: list[dict], private: Path, run: Path, roots: list[s
     return details
 
 
+def strict_with_receipt_review(ci, value: dict, plan_path: Path, run: Path, memory: int) -> int:
+    # This is the pinned common strict_check orchestration, with our receipt
+    # review before its context closes. The common worker and seeder are unchanged.
+    with ci.fresh_project_namespace(REPO, run, value["roots"]) as borrowed:
+        provenance = {"owned_roots": value["roots"], "borrowed": borrowed,
+                      "inputs_stable": None, "acceptance": "dependency-progress-only"}
+        ci.write_json(run / "strict-inherited.json", provenance)
+        code = ci._strict_check_seeded(REPO, STATE, plan_path, run, memory)
+        stable = all(Path(v["source"]).is_file() and digest(Path(v["source"])) == v["sha256"]
+                     and Path(p).is_file() and digest(Path(p)) == v["sha256"]
+                     for p, v in borrowed.items())
+        provenance["inputs_stable"] = stable
+        ci.write_json(run / "strict-inherited.json", provenance)
+        records = json.loads((run / "strict-results.json").read_text())["records"]
+        companions = review_receipts(records, run / "strict", run, value["roots"])
+        write(EVIDENCE / "dependency-companions.json", {"source_commit": value["source_commit"],
+                                                      "required_output_parts": OUTPUT_SUFFIXES,
+                                                      "modules": companions})
+        return code if stable else 1
+
+
 def fresh_check(memory: int) -> int:
     ci = common()
     plan_path = STATE / "plan.json"
@@ -269,7 +273,6 @@ def fresh_check(memory: int) -> int:
     private = run / "strict"
     if private.exists():
         raise ValueError("Refusing to reuse a previous fresh-check directory")
-    private.mkdir()
     compiler = Path(output(["lean", "--print-prefix"])) / "bin/lean"
     search = [Path(p).resolve() for p in os.environ.get("LEAN_PATH", "").split(os.pathsep) if p]
     search.append(compiler.parent.parent / "lib/lean")
@@ -277,7 +280,6 @@ def fresh_check(memory: int) -> int:
     compiled_before = compiled_inventory(search)
     shards("source-inputs", source_before, value["source_commit"])
     shards("compiled-inputs", compiled_before, value["source_commit"])
-    inherited = []
     result = {"source_commit": value["source_commit"], "compiler_identity": ci.identity(REPO),
               "search_paths": list(map(str, search)), "memory_mib": memory,
               "required_roots": value["roots"], "started_unix": time.time(),
@@ -285,22 +287,17 @@ def fresh_check(memory: int) -> int:
     write(EVIDENCE / "fresh-summary.json", result)
     code = 1
     try:
-        inherited = seed_namespace(REPO / ".lake/build/lib/lean", private, value["roots"])
         # Single sequential compiler on this isolated runner; exact compiler and
         # -j1/-M limits are recorded by the unchanged common strict driver.
         os.environ["JAIN_REAL_LEAN"] = str(compiler)
         os.environ["LEAN"] = str(compiler)
-        code = ci.strict_check(REPO, STATE, plan_path, run, memory)
+        code = strict_with_receipt_review(ci, value, plan_path, run, memory)
         stable = (source_inventory() == source_before and compiled_inventory(search) == compiled_before
                   and ci.identity(REPO) == result["compiler_identity"])
         result["all_source_and_compiled_inputs_stable"] = stable
         if not stable:
             code = 1
         records = json.loads((run / "strict-results.json").read_text())["records"]
-        companions = review_receipts(records, private, run, value["roots"])
-        write(EVIDENCE / "dependency-companions.json", {"source_commit": value["source_commit"],
-                                                      "required_output_parts": OUTPUT_SUFFIXES,
-                                                      "modules": companions})
         if [r["module"] for r in records][-1:] != [m for m in value["roots"] if m.endswith(".Consumer")][-1:]:
             raise ValueError("Independent Consumer did not execute last")
         result["status"] = "fresh-compiler-pass-review-required" if code == 0 else "failed"
@@ -310,10 +307,6 @@ def fresh_check(memory: int) -> int:
         result.update(status="failed", error=str(error))
         raise
     finally:
-        # Remove only borrowed private links. Cached originals are never changed.
-        # Receipts preserve their exact hashes; the evidence contains owned outputs.
-        for path in inherited:
-            path.unlink()
         result.update(finished_unix=time.time(), exit_code=code)
         if result["status"] == "running":
             result["status"] = "interrupted-or-invalidated"
@@ -333,7 +326,7 @@ def export() -> None:
     if (STATE / "latest.json").is_file():
         latest = json.loads((STATE / "latest.json").read_text())
         run = Path(latest["run"])
-        for name in ["summary.json", "strict-results.json", "plan.json"]:
+        for name in ["summary.json", "strict-results.json", "strict-inherited.json", "plan.json"]:
             if (run / name).is_file():
                 shutil.copy2(run / name, EVIDENCE / ("run-" + name))
         if (run / "logs").is_dir():
@@ -373,20 +366,28 @@ def space(minimum_gib: int) -> None:
 
 
 def self_test() -> None:
+    ci = common()
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
-        built, fresh = root / "built", root / "fresh"
+        built, run = root / ".lake/build/lib/lean", root / "run"
+        fresh = run / "strict"
         leaf = built / "JainFirst/Example"
         leaf.mkdir(parents=True)
-        for name in ["Dependency.olean", "Owned.olean", "Owned.olean.private", "Owned.olean.server", "Owned.ilean", "Owned.ir", "Owned.olean.hash"]:
+        for name in ["Dependency.olean", "Dependency.olean.hash", "Dependency.trace",
+                     "Owned.olean", "Owned.olean.private", "Owned.olean.server", "Owned.ilean",
+                     "Owned.ir", "Owned.ir.sig", "Owned.olean.hash"]:
             (leaf / name).write_bytes(b"old-cache")
-        links = seed_namespace(built, fresh, ["JainFirst.Example.Owned"])
-        assert len(links) == 1 and links[0].read_bytes() == b"old-cache"
-        assert not list((fresh / "JainFirst/Example").glob("Owned.*"))
-        (fresh / "JainFirst/Example/Owned.olean").write_bytes(b"fresh-proof")
-        assert (leaf / "Owned.olean").read_bytes() == b"old-cache"
-        links[0].unlink()
-        assert (leaf / "Dependency.olean").read_bytes() == b"old-cache"
+        before = compiled_inventory([built])
+        assert str(leaf / "Dependency.olean.hash") in before
+        assert str(leaf / "Dependency.trace") in before
+        with ci.fresh_project_namespace(root, run, ["JainFirst.Example.Owned"]) as borrowed:
+            assert len(borrowed) == 3
+            assert not list((fresh / "JainFirst/Example").glob("Owned.*"))
+            (fresh / "JainFirst/Example/Owned.olean").write_bytes(b"fresh-proof")
+            assert (leaf / "Owned.olean").read_bytes() == b"old-cache"
+            assert all(Path(path).read_bytes() == b"old-cache" for path in borrowed)
+        assert not any(Path(path).exists() for path in borrowed)
+        assert compiled_inventory([built]) == before
         assert (fresh / "JainFirst/Example/Owned.olean").read_bytes() == b"fresh-proof"
     with tempfile.TemporaryDirectory() as directory:
         run = Path(directory) / "run"
