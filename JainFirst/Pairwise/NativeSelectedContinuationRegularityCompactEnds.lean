@@ -163,7 +163,7 @@ theorem residual_retainedCompactFinalFamily_regular
     (K : CompactContinuationFamily B B) :
     ∀ᶠ b in residual HilbertParameters,
       CompactFinalFamilyRegular G φ edge hRef upper hUpper hR aC i K δ b := by
-  let _ : Finite (nativeTraceEndFamilyChord G hR small edge A i) :=
+  let _ : Finite (HamiltonianChord A G.vertexConstraint (Y).support) :=
     retainedCompactPhysical_chords_finite G φ edge hRef upper hUpper hR aC i hQ
   let _ : Finite (HamiltonianChord B (chordFinalLower A G.vertexConstraint) (Y).support) :=
     Finite.of_equiv _ (chordFinalFrameChordEquiv A (σ))
