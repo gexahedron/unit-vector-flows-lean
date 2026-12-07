@@ -1,6 +1,6 @@
 module
 
-public import JainFirst.Pairwise.NativeContinuationBoundaryCollar
+public import JainFirst.Pairwise.NativeContinuationBoundaryCollarSewing
 public import JainFirst.Pairwise.NativeCylindricalSelectedComparisonInterfaces
 public import JainFirst.Pairwise.NativeSelectedContinuationSectionGauge
 import all JainFirst.Floer.ContinuationCore
@@ -160,5 +160,32 @@ theorem contMDiff_selectedCollar :
     (contDiff_cylindricalTestProfile W.H (W.C + 1))
     (contDiff_cylindricalTestProfile W.H (-W.C - 2))
     (contDiff_movingBoundaryClock_stripParameter forward) u
+
+
+/-- Adjoin this literal band to the entire original selected strip. The
+result has the original fixed lower brane, the unchanged upper brane,
+and both complete original end paths on its original half. -/
+theorem exists_selectedCollaredSquare :
+    ∃ v : C(ChordInterval × ChordInterval,
+        CobordismFixedBoundaryAmbient (RemainingDart edge → UnitSphere)),
+      (∀ d, v (d, chordStart) ∈
+        (lowerBrane G φ edge (originalHeightData hRef upper hUpper axes (∅, false))
+          (contDiff_cylindricalTestProfile W.H (W.C + 1))).support) ∧
+      (∀ d, v (d, chordFinish) ∈ (upperBrane edge hR s).support) ∧
+      (∀ d t, v (d, upperHalf t) = u.map (d, t)) ∧
+      (∀ d t, v (d, lowerHalf t) = selectedCollar u (d, (t : ℝ))) ∧
+      (∀ t, v (chordStart, upperHalf t) = output.val t) ∧
+      (∀ t, v (chordFinish, upperHalf t) = input.val t) := by
+  obtain ⟨v, hLower, hUpper, hOriginal, hCollar, hOutput, hInput⟩ :=
+    exists_nativeCollaredSquare
+      (contDiff_cylindricalTestProfile W.H (W.C + 1)).continuous
+      (contDiff_cylindricalTestProfile W.H (-W.C - 2)).continuous
+      (continuous_movingBoundaryClock forward) u
+      (compactSupport edge (originalMovedLower G hRef upper hUpper axes))
+      (fun _ ↦ rfl)
+  refine ⟨v, ?_, hUpper, hOriginal, hCollar, hOutput, hInput⟩
+  intro d
+  rw [lowerBrane_support]
+  exact hLower d
 
 end JainFirst.Pairwise.NativeContinuationBoundaryCollar
