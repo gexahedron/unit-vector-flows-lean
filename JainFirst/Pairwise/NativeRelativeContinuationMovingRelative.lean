@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeRelativeContinuationMovingData
 public import JainFirst.Pairwise.NativeRelativeContinuationPerturbation
+import Mathlib.Geometry.Manifold.Algebra.SMul
 
 /-!
 # Relative parameters on both selected moving comparison supports
@@ -153,24 +154,34 @@ theorem translatedData_jointSmooth_hamiltonian :
       (fun q : ((ℝ × (Λ × Λ)) × R2) × M ↦
         (translatedData Kplus Kminus bplus bminus q.1.1.1 q.1.1.2).hamiltonian
           (q.1.2, q.2)) := by
+  have hparam : ContMDiff ((𝓘(ℝ, ℝ × (Λ × Λ)).prod S).prod I)
+      𝓘(ℝ, ℝ × (Λ × Λ)) ∞
+      (fun q : ((ℝ × (Λ × Λ)) × R2) × M ↦ q.1.1) :=
+    contMDiff_fst.comp contMDiff_fst
+  have hc : ContMDiff ((𝓘(ℝ, ℝ × (Λ × Λ)).prod S).prod I) 𝓘(ℝ, Λ × Λ) ∞
+      (fun q : ((ℝ × (Λ × Λ)) × R2) × M ↦ q.1.1.2) :=
+    contDiff_snd.contMDiff.comp hparam
+  have hsource : ContMDiff ((𝓘(ℝ, ℝ × (Λ × Λ)).prod S).prod I) S ∞
+      (fun q : ((ℝ × (Λ × Λ)) × R2) × M ↦ q.1.2) :=
+    contMDiff_snd.comp contMDiff_fst
   have hT : ContMDiff ((𝓘(ℝ, ℝ × (Λ × Λ)).prod S).prod I) 𝓘(ℝ) ∞
       (fun q : ((ℝ × (Λ × Λ)) × R2) × M ↦ q.1.1.1) :=
-    contMDiff_fst.fst.fst
+    contDiff_fst.contMDiff.comp hparam
   have hs : ContMDiff ((𝓘(ℝ, ℝ × (Λ × Λ)).prod S).prod I) 𝓘(ℝ) ∞
       (fun q : ((ℝ × (Λ × Λ)) × R2) × M ↦ q.1.2.1) :=
-    contMDiff_fst.snd.fst
+    contDiff_fst.contMDiff.comp hsource
   have ht : ContMDiff ((𝓘(ℝ, ℝ × (Λ × Λ)).prod S).prod I) 𝓘(ℝ) ∞
       (fun q : ((ℝ × (Λ × Λ)) × R2) × M ↦ q.1.2.2) :=
-    contMDiff_fst.snd.snd
+    contDiff_snd.contMDiff.comp hsource
   have ha := contDiff_relativeScale.contMDiff.comp hT
   have hp : ContMDiff ((𝓘(ℝ, ℝ × (Λ × Λ)).prod S).prod I) 𝓘(ℝ, Λ) ∞
       (fun q : ((ℝ × (Λ × Λ)) × R2) × M ↦
         shiftedParameter bplus q.1.1.1 q.1.1.2.1) :=
-    contMDiff_const.add (ha.smul contMDiff_fst.fst.snd.fst)
+    contMDiff_const.add (ha.smul (contDiff_fst.contMDiff.comp hc))
   have hm : ContMDiff ((𝓘(ℝ, ℝ × (Λ × Λ)).prod S).prod I) 𝓘(ℝ, Λ) ∞
       (fun q : ((ℝ × (Λ × Λ)) × R2) × M ↦
         shiftedParameter bminus q.1.1.1 q.1.1.2.2) :=
-    contMDiff_const.add (ha.smul contMDiff_fst.fst.snd.snd)
+    contMDiff_const.add (ha.smul (contDiff_snd.contMDiff.comp hc))
   have hP := Kplus.jointSmooth_perturbation.comp
     ((hp.prodMk ((hs.add hT).prodMk_space ht)).prodMk contMDiff_snd)
   have hM := Kminus.jointSmooth_perturbation.comp
