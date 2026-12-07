@@ -4,8 +4,10 @@ public import JainFirst.Pairwise.NativeContinuationEndpointActualSewing
 public import JainFirst.Pairwise.NativeContinuationEndpointSewnArea
 public import JainFirst.Pairwise.NativeContinuationBoundaryCollarArea
 import all JainFirst.Pairwise.NativeContinuationBoundaryCollarCore
+import all JainFirst.Pairwise.NativeContinuationBoundaryCollarArea
 import all JainFirst.Floer.ContinuationCore
 import all JainFirst.Floer.StripDomain
+import all JainFirst.StripEnergyClass
 import all JainFirst.StripRelativeClassSmooth
 
 /-!

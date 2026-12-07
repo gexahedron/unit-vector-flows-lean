@@ -86,7 +86,7 @@ theorem actualCollaredSquare_eq_endpointSewnPath
     rw [adjoinedMap_eq_collar _ _ _ _ _ (by linarith),
       endpointSewnPath_lower_eq_graphBand W (clock c)
         (fun r ↦ u.map (c, chordParameter r)) ht (by simpa only [hzero] using hlabel.1)]
-    simp only [nativeCollar, collar, hzero]
+    simp only [nativeCollar, NativeContinuationBoundaryCollar.collar, hzero]
   · rw [adjoinedMap_eq_original W.outgoingProfile W.incomingProfile clock u L hlower
       _ (by linarith), endpointSewnPath, ite_eq_right ht]
     rfl
@@ -261,7 +261,7 @@ theorem actualSewnWindow_lower_mem (clock : ChordInterval → ℝ)
       Real.smoothTransition.zero_of_nonpos (by norm_num : (-1 : ℝ) ≤ 0)]
     rw [endpointShearedPath_eq_graphBand W (clock c) 0 (stripMap u.map (a + (b - a) * r, 0))
       (by simpa only [stripMap, hzero] using hlabel.1)]
-    simp only [nativeCollar, collar, stripMap, hzero, c]
+    simp only [nativeCollar, NativeContinuationBoundaryCollar.collar, stripMap, hzero, c]
   rw [heq]
   exact nativeCollar_zero_mem W.outgoingProfile W.incomingProfile clock u L hlower c
 
