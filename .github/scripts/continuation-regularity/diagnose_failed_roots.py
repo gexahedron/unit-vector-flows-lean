@@ -89,7 +89,13 @@ def main():
                         and not (receipt.get("exit_code") == 0 and receipt.get("stable") is True
                                  and receipt.get("all_six_artifacts") is True)):
                     result.add(module)
-        return result
+        # A baseline memory attempt may have failed before an exact guarded
+        # retry succeeded. Keep every failure marker in the saved provenance,
+        # but block diagnostics only while its current receipt is not valid.
+        # The unchanged validator checks the complete current inputs, outputs,
+        # compiler recipe, source replay, logs, and retry envelope if present.
+        return {module for module in result
+                if not B.local_receipt_current(module, nodes[module], module in SPEC["targets"])}
 
     try:
         verify_exact_imports(B, nodes)
