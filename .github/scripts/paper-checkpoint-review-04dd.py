@@ -30,6 +30,9 @@ OWN_BRANCH = "codex/paper-checkpoint-review-20261207-04dd-paper"
 PRODUCER_BRANCH = "codex/native-disc-face-preglue-paper-validation-20261206-04dd-disc-paper"
 PRODUCER = "a2ad8defdc0c2a886121f972edcf232a8890a0d4"
 PROOF = "a1605d5dd391ea0340fd0f830a7bee8591174c8c"
+EXPORTER_WORKFLOW_COMMIT = "95a40f8d3c66c66261ce9ec357a39dfd252e8b23"
+EXPORTER_MERGE_BASE = "65bd7c5d26217427f29923b83d240a89d9b38039"
+EXPORTER_EVENT_BASE = "f8f8ee6b8c3e0a8532ddc835149a2b9dfc7136b8"
 RUN, ATTEMPT, ARTIFACT = 47722802733, 1, 16020835389
 ZIP_BYTES = 924158285
 TAR_BYTES = 891213355
@@ -85,7 +88,9 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def api_request(path):
-    require(not path.startswith(("/", "http")) and ".." not in path, "Unsafe API path")
+    require(not path.startswith(("/", "http"))
+            and (".." not in path or path == "compare/" + EXPORTER_EVENT_BASE + "..." + EXPORTER_MERGE_BASE),
+            "Unsafe API path")
     return urllib.request.Request(API + path, headers={
         "Accept": "application/vnd.github+json",
         "Authorization": "Bearer " + os.environ["GH_TOKEN"],
@@ -267,14 +272,26 @@ def main():
                     and re.fullmatch(r"[0-9a-f]{40}", execution["workflow_commit"])
                     and execution["ref"] == "refs/pull/49/merge",
                     "Immutable exporter execution identity differs")
-            commit = api("git/commits/" + execution["workflow_commit"])
-            require(commit["sha"] == execution["workflow_commit"]
-                    and {PRODUCER, execution["base_sha"]} <= {p["sha"] for p in commit["parents"]}
+            # The event retained an earlier main tip; bind both historical tips exactly.
+            require(execution["workflow_commit"] == EXPORTER_WORKFLOW_COMMIT
+                    and execution["base_sha"] == EXPORTER_EVENT_BASE,
+                    "Pinned exporter workflow/event-base identity differs: " +
+                    json.dumps({"workflow_commit": execution["workflow_commit"],
+                                "recorded_event_base_sha": execution["base_sha"]}, sort_keys=True))
+            commit = api("git/commits/" + EXPORTER_WORKFLOW_COMMIT)
+            require(commit["sha"] == EXPORTER_WORKFLOW_COMMIT
+                    and [p["sha"] for p in commit["parents"]] == [EXPORTER_MERGE_BASE, PRODUCER]
                     and github_bytes(PRODUCER_WORKFLOW, execution["workflow_sha"]) == producer_workflow,
-                    "Executed exporter workflow does not bind the exact helper: " +
+                    "Executed exporter workflow does not bind its two exact parents and helper bytes: " +
                     json.dumps({"workflow_commit": execution["workflow_commit"],
                                 "recorded_event_base_sha": execution["base_sha"],
                                 "actual_parent_shas": [p["sha"] for p in commit["parents"]]}, sort_keys=True))
+            ancestry = api("compare/" + EXPORTER_EVENT_BASE + "..." + EXPORTER_MERGE_BASE)
+            require(ancestry["status"] == "ahead" and ancestry["ahead_by"] == 12
+                    and ancestry["behind_by"] == 0 and ancestry["total_commits"] == 12
+                    and ancestry["base_commit"]["sha"] == EXPORTER_EVENT_BASE
+                    and ancestry["merge_base_commit"]["sha"] == EXPORTER_EVENT_BASE,
+                    "Recorded event base is not the pinned twelve-commit ancestor of the actual merge base")
             selected = {"build/ci-cache-pin.json"}
             receipt_modules = set()
             current_modules = []
