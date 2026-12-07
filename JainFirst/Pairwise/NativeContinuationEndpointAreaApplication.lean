@@ -4,6 +4,7 @@ public import JainFirst.Pairwise.NativeContinuationEndpointAreaProduct
 public import JainFirst.Pairwise.NativeContinuationEndpointAreaVanishing
 public import JainFirst.Pairwise.NativeContinuationEndpointCapsApplication
 import all JainFirst.Floer.StripDomain
+import all JainFirst.StripRelativeClassSmooth
 
 /-!
 # Vanishing areas of the actual full-product endpoint caps
