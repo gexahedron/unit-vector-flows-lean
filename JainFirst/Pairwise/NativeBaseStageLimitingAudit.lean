@@ -20,11 +20,16 @@ public import JainFirst.Pairwise.NativeAllStageLowDimConservation
 import all JainFirst.Pairwise.NativeAllStageLowDimConservation
 public import JainFirst.Pairwise.NativeAllStageLowDimConservationSelection
 import all JainFirst.Pairwise.NativeAllStageLowDimConservationSelection
+public import JainFirst.Pairwise.NativeBaseStageLimitingRetainedIndex
+import all JainFirst.Pairwise.NativeBaseStageLimitingRetainedIndex
+public import JainFirst.Pairwise.NativeAllStageRetainedConservation
+import all JainFirst.Pairwise.NativeAllStageRetainedConservation
 import Lean
 
 /-! Exhaustive actual-origin, public-export, declaration-kind and recursive
 standard-three-axiom audit of the original base and all-stage limiting
-energy/class conservation construction. Every implementation declaration,
+energy/class conservation construction, including the same retained product
+index attachment. Every implementation declaration,
 including generated and private declarations, is audited. -/
 
 open Lean Elab Command
@@ -68,8 +73,20 @@ run_cmd do
     (`JainFirst.Pairwise.NativeAllStageLowDimConservation.allStage_lowDim_selected_conservation, `JainFirst.Pairwise.NativeAllStageLowDimConservation, "theorem"),
     (`JainFirst.Pairwise.NativeAllStageLowDimConservation.allStage_fixedIndex_uniform_energy_bound, `JainFirst.Pairwise.NativeAllStageLowDimConservationSelection, "theorem"),
     (`JainFirst.Pairwise.NativeAllStageLowDimConservation.allStage_orderedSelectedProfiles, `JainFirst.Pairwise.NativeAllStageLowDimConservationSelection, "theorem"),
-    (`JainFirst.Pairwise.NativeAllStageLowDimConservation.allStage_lowDim_conservation, `JainFirst.Pairwise.NativeAllStageLowDimConservationSelection, "theorem")]
-  unless required.size == 35 do
+    (`JainFirst.Pairwise.NativeAllStageLowDimConservation.allStage_lowDim_conservation, `JainFirst.Pairwise.NativeAllStageLowDimConservationSelection, "theorem"),
+    (`JainFirst.Pairwise.NativeBaseStageRelativeEnergyMaslov.LocalRelativeChainEnergyIndexAt.nativeIndex_unique, `JainFirst.Pairwise.NativeBaseStageLimitingRetainedIndex, "theorem"),
+    (`JainFirst.Pairwise.NativeBaseStageLimiting.LocalIndexSystem.index_eq_nativeIndex, `JainFirst.Pairwise.NativeBaseStageLimitingRetainedIndex, "theorem"),
+    (`JainFirst.Pairwise.NativeBaseStageLimiting.baseIndex_eq_retainedProductChoice_index, `JainFirst.Pairwise.NativeBaseStageLimitingRetainedIndex, "theorem"),
+    (`JainFirst.Pairwise.NativeBaseStageLimiting.baseIndex_eq_retainedProductChoice_index_of_originalLocalPacket, `JainFirst.Pairwise.NativeBaseStageLimitingRetainedIndex, "theorem"),
+    (`JainFirst.Pairwise.NativeBaseStageLimiting.selectedBaseSection_index_eq_retainedProductChoice_index, `JainFirst.Pairwise.NativeBaseStageLimitingRetainedIndex, "theorem"),
+    (`JainFirst.Pairwise.NativeAllStageRetainedConservation.requiredAllStageIndex, `JainFirst.Pairwise.NativeAllStageRetainedConservation, "definition"),
+    (`JainFirst.Pairwise.NativeAllStageRetainedConservation.requiredAllStageIndex_base, `JainFirst.Pairwise.NativeAllStageRetainedConservation, "theorem"),
+    (`JainFirst.Pairwise.NativeAllStageRetainedConservation.requiredAllStageIndex_proper, `JainFirst.Pairwise.NativeAllStageRetainedConservation, "theorem"),
+    (`JainFirst.Pairwise.NativeAllStageRetainedConservation.retainedAllStageIndex_eq_requiredAllStageIndex, `JainFirst.Pairwise.NativeAllStageRetainedConservation, "theorem"),
+    (`JainFirst.Pairwise.NativeAllStageRetainedConservation.allStage_lowDim_selected_conservation_of_requiredIndex, `JainFirst.Pairwise.NativeAllStageRetainedConservation, "theorem"),
+    (`JainFirst.Pairwise.NativeAllStageRetainedConservation.allStage_lowDim_conservation_of_requiredIndex, `JainFirst.Pairwise.NativeAllStageRetainedConservation, "theorem"),
+    (`JainFirst.Pairwise.NativeAllStageRetainedConservation.selectedWeightOrder_with_originalPacket_retainedIndex, `JainFirst.Pairwise.NativeAllStageRetainedConservation, "theorem")]
+  unless required.size == 47 do
     throwError "Base/all-stage conservation required-head count mismatch"
   let owners : Array Name := #[
     `JainFirst.Pairwise.NativeBaseStageLimitingConservation,
@@ -81,7 +98,9 @@ run_cmd do
     `JainFirst.Pairwise.NativeBaseStageLimitingSection,
     `JainFirst.Pairwise.NativeBaseStageLimitingSelection,
     `JainFirst.Pairwise.NativeAllStageLowDimConservation,
-    `JainFirst.Pairwise.NativeAllStageLowDimConservationSelection]
+    `JainFirst.Pairwise.NativeAllStageLowDimConservationSelection,
+    `JainFirst.Pairwise.NativeBaseStageLimitingRetainedIndex,
+    `JainFirst.Pairwise.NativeAllStageRetainedConservation]
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut seen : Array Name := #[]
   let mut observedAxioms : Array Name := #[]

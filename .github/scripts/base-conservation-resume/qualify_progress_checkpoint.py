@@ -54,7 +54,7 @@ def qualify_provider():
     steps = [{key:step[key] for key in ('name','status','conclusion')} for step in job['steps']]
     require(steps == pin['steps'], 'Actual prepare/qualification/download/export/upload steps differ')
     failed = [step['name'] for step in steps if step['conclusion'] == 'failure']
-    require(failed == ['Verify actual imports and compile all 24 roots freshly'],
+    require(failed == [pin['validation_step']],
             'Failure occurred outside the declared compiler validation step')
     head = api('git/commits/' + pin['head_sha'])
     require(head['sha'] == pin['head_sha'] and head['tree']['sha'] == pin['head_tree'] and
@@ -146,7 +146,7 @@ def verify_restored():
             inventory['logical_base']==str(BASE) and inventory['restored_cache_key']==pin['cache_key'],
             'Raw checkpoint inventory schema or logical identity differs')
     exported=inventory['export']
-    exporter='.github/scripts/ordinary-boundary/export_checkpoint.py'
+    exporter=pin['exporter_path']
     require(exported['run_id']==str(pin['run_id']) and exported['run_attempt']==str(pin['run_attempt']) and
             exported['workflow_commit']==pin['head_sha'] and exported['workflow_sha']==pin['head_sha'] and
             exported['head_sha']==pin['head_sha'] and exported['ref']=='refs/heads/'+pin['head_branch'] and

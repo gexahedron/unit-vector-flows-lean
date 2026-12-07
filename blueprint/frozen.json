@@ -692,7 +692,6 @@
       "title": "Preglue minimal-disc boundary faces",
       "group": "Nonlinear gluing",
       "needs": [
-        "face-list",
         "round-minimal-disc-charts"
       ]
     },
@@ -713,7 +712,46 @@
       "group": "Nonlinear gluing",
       "needs": [
         "face-pregluing",
-        "mixed-regularity"
+        "mixed-regularity",
+        "uniform-right-inverse--disc-nodal-inverse",
+        "uniform-right-inverse--base-disc-nodal-inverse",
+        "uniform-right-inverse--trine-disc-nodal-inverse"
+      ]
+    },
+    {
+      "id": "uniform-right-inverse--disc-nodal-inverse",
+      "title": "Invert the nodal limit operators of the minimal-disc faces",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "round-minimal-disc-charts",
+        "mixed-regularity--stationary-index-zero",
+        "mixed-regularity--selected-physical-section",
+        "face-pregluing--disc-residual"
+      ]
+    },
+    {
+      "id": "uniform-right-inverse--base-disc-nodal-inverse",
+      "title": "Invert the nodal limit operators of the base-stage minimal-disc faces",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "round-minimal-disc-charts",
+        "local-index-gluing--base-stage",
+        "local-index-gluing--disc-face-index",
+        "face-pregluing--disc-residual",
+        "uniform-right-inverse--disc-nodal-inverse"
+      ]
+    },
+    {
+      "id": "uniform-right-inverse--trine-disc-nodal-inverse",
+      "title": "Invert the nodal limit operators of the local-S minimal-disc faces",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "round-minimal-disc-charts",
+        "varying-vertex-data",
+        "local-index-gluing--base-stage",
+        "face-pregluing",
+        "face-pregluing--disc-residual",
+        "uniform-right-inverse--disc-nodal-inverse"
       ]
     },
     {
@@ -879,7 +917,8 @@
         "gluing-smoothness--stage-coherent-native-continuity",
         "local-index-gluing--stage-coherent-recovered-index-two",
         "strip-compactness--isolated-index-one",
-        "mixed-regularity--native-quotient-coverage"
+        "mixed-regularity--native-quotient-coverage",
+        "mixed-regularity--base-native-quotient-coverage"
       ]
     },
     {
@@ -889,7 +928,7 @@
       "needs": [
         "gluing-uniqueness--trine-injectivity",
         "gluing-smoothness--trine-coherent-native-continuity",
-        "local-index-gluing--trine-coherent-recovered-index-two",
+        "strip-gluing--trine-coherent-class-addition",
         "varying-vertex-data--native-quotient-coverage"
       ]
     },
@@ -998,7 +1037,8 @@
       "needs": [
         "collar-coverage--broken-collar",
         "strip-chart-coverage",
-        "mixed-regularity--native-quotient-coverage"
+        "mixed-regularity--native-quotient-coverage",
+        "mixed-regularity--base-native-quotient-coverage"
       ]
     },
     {
@@ -1028,7 +1068,8 @@
         "local-index-gluing--trine-coherent-recovered-index-two",
         "gluing-smoothness--trine-coherent-native-continuity",
         "strip-gluing--trine-coherent-nonstationarity",
-        "collar-coverage--trine-coherent-compact-escape"
+        "collar-coverage--trine-coherent-compact-escape",
+        "mixed-regularity--base-native-quotient-coverage"
       ]
     },
     {
@@ -1055,7 +1096,8 @@
       "needs": [
         "collar-coverage--broken-collar",
         "collar-coverage--disc-collar",
-        "mixed-regularity--native-quotient-coverage"
+        "mixed-regularity--native-quotient-coverage",
+        "mixed-regularity--base-native-quotient-coverage"
       ]
     },
     {
@@ -1125,7 +1167,8 @@
         "collar-coverage",
         "mixed-regularity--native-quotient-coverage",
         "equation-convergence--disc-window-data",
-        "equation-convergence--punctured-level-clauses"
+        "equation-convergence--punctured-level-clauses",
+        "mixed-regularity--base-native-quotient-coverage"
       ]
     },
     {
@@ -1135,7 +1178,8 @@
       "needs": [
         "ordinary-low-dimensional-compactification",
         "collar-coverage--collar-coherence",
-        "mixed-regularity--native-quotient-coverage"
+        "mixed-regularity--native-quotient-coverage",
+        "mixed-regularity--base-native-quotient-coverage"
       ]
     },
     {
@@ -1155,7 +1199,10 @@
       "needs": [
         "round-minimal-disc-charts",
         "mixed-regularity--stationary-index-zero",
-        "local-index-gluing--proper-stage"
+        "local-index-gluing--proper-stage",
+        "face-pregluing",
+        "capped-weights--proper-stage-controls",
+        "local-index-gluing--base-stage"
       ]
     },
     {
@@ -1601,14 +1648,27 @@
     },
     {
       "id": "mixed-regularity--native-quotient-coverage",
-      "title": "Cover the selected native quotients",
+      "title": "Cover the proper-stage native quotients",
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "mixed-regularity",
         "mixed-regularity--arbitrary-zero-recovery",
         "mixed-regularity--recovered-zero-energy",
         "mixed-regularity--selected-represented-quotient",
-        "mixed-regularity--smooth-completed-translation"
+        "mixed-regularity--smooth-completed-translation",
+        "mixed-regularity--selected-fredholm",
+        "mixed-regularity--selected-end-jets",
+        "mixed-regularity--selected-shift-derivative"
+      ]
+    },
+    {
+      "id": "mixed-regularity--base-native-quotient-coverage",
+      "title": "Cover the base-stage native quotients",
+      "group": "Ordinary strips and minimal discs",
+      "needs": [
+        "mixed-regularity--base-completed-sections",
+        "mixed-regularity--base-stage",
+        "mixed-regularity--selected-weight"
       ]
     },
     {
@@ -4273,7 +4333,10 @@
         "degree-energy-bound--vertex-maslov-degree",
         "degree-energy-bound--stage-maslov-degree",
         "degree-energy-bound--compact-stage-class-area",
-        "cylindrical-test-curves--member-chords-finite"
+        "cylindrical-test-curves--aligned-reference-cylinder",
+        "cylindrical-test-curves--actual-brane-attachment",
+        "cylindrical-window--hamiltonian",
+        "cylindrical-test-curves--label-transversality"
       ]
     },
     {
@@ -4284,7 +4347,8 @@
         "cross-block-bubbles--relative-chain-energy-index",
         "cylindrical-window",
         "cylindrical-test-curves--actual-brane-attachment",
-        "trace-maslov--image-even-integers"
+        "trace-maslov--image-even-integers",
+        "cylindrical-test-curves--member-chords-finite"
       ]
     },
     {
@@ -5438,7 +5502,8 @@
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "continuation-analysis--sections",
-        "continuation-analysis--end-jets"
+        "continuation-analysis--end-jets",
+        "continuation-analysis--fredholm"
       ]
     },
     {

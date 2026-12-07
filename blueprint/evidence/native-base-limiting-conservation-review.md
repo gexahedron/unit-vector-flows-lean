@@ -1,13 +1,15 @@
 # Independent review: native base limiting conservation
 
-## Review status and source identity
+## Current review status and recovery venue (6 December 2026)
 
 This is an independent mathematical and contract review of the ten implementation
-modules listed below. The reviewed source snapshot is the working tree at
-repository HEAD `f5a67bd29b15cc421dfa8f810cea4987dcf0d854`, including upstream
-main `68a0696` and the additional scoped Core omission described below. The
-ten-source fingerprint, rather than HEAD alone, identifies the reviewed
-implementations.
+modules listed below. The original reviewed source snapshot was the working tree at
+repository HEAD `77275f4a670fddb5b57da39456b305905dbfb332`, including upstream
+main `3b57380`. The reviewed ten implementation sources and the scoped Core
+omissions described below are unchanged. The ten-source fingerprint, rather than
+HEAD alone, identifies the reviewed implementations; its unique table and aggregate
+below are preserved without alteration. This recovery refresh does not repeat the
+completed mathematical review of those unchanged sources.
 
 **Source-review conclusion:** no mathematical or same-witness contract blocker
 was found in this snapshot. The code constructs the missing base-stage energy and
@@ -15,55 +17,823 @@ integral-class conservation and combines it with the existing proper-stage
 consumer, at one initially selected datum and weight. It also constructs the
 original ordered profiles to which that consumer applies.
 
-**Verification condition:** the reviewer inspected seven production strict pass
-receipts obtained before the upstream frame-choice merge. Actual dependency-ordered
-validation in runtime session `90981`, over the merged 11,608-module closure,
-now confirms six of those strict roots as current: IndexLocal, Index, Fredholm,
-Section, Profiles and Conservation. Selection alone has changed ancestors among
-the seven prior passes and requires replay. The earlier source-graph preflight
-`frame-update-invalidation-preflight.json` predicted this scope but was
-not itself receipt validation; the current six-pass credit is from the actual
-runtime validation. The reviewer inspected the immutable runtime snapshot
+**Current verification condition:** the original scratch workspace was reset.
+Its local toolchain, compiler outputs, raw strict receipts and live runtime are
+unavailable in the recovered workspace. The eight-root/twelve-module checkpoint
+and receipt identities recorded below are historical observations from before
+that reset. This refresh does not claim that those missing raw receipts were
+recovered, that their local outputs were revalidated, or that a current local
+compiler queue exists. The published proof sources remain available.
+
+The earlier hosted diagnostic attempt,
+[run 47597719407](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47597719407),
+failed before any of the eleven owned strict roots or fourteen required source
+replays completed. It supplies diagnostic and inherited-progress provenance,
+with **zero owned strict-root credit**. Its original diagnostic-only and donor
+contracts remain historical and are not upgraded into final proof acceptance.
+
+The second hosted attempt,
+[run 47626776705](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47626776705),
+used workflow commit `01e4e9fd5f08aa170db4424e6555bc35afc1d424`. The inherited
+`TorusAlgebraBaseChange` module passed with the repaired isolated 10,000 MiB cap.
+The run then failed in the inherited
+`JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives` module with an
+interpreter `lean::memory_exception`. The completed job log reports 8,962
+initially reused modules and 316 successful fresh inherited project compilations,
+reaching 9,278 of 11,608 modules: 8,292 external modules and 986 project modules.
+It contains no successful owned strict-root or affected source-replay invocation.
+These are historical scheduler/log observations, not final proof acceptance;
+the run's raw replay-status file and compiler receipts were not downloaded for
+this refresh. The same-epoch incremental cache was saved, and all three artifacts
+were uploaded. The proof-evidence artifact was explicitly invalid because the
+full driver gate was incomplete. This attempt therefore supplies **zero owned
+strict-root and zero required affected-replay credit**, with no owned theorem
+failure reported.
+
+The third hosted attempt,
+[run 47628437713](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47628437713),
+used workflow commit `62dac78a75c869e796d968d148e361b376e3b507` and workflow tree
+`35848d54cfb68d3119541d06fc6fc51c55fd3dbb`. Its completed log exposed a cache
+restore-order bug: the original unsuffixed exact key was selected ahead of newer
+same-epoch generations, so the run began with 8,962 reused modules instead of
+the second run's 9,278-module checkpoint. It completed 451 fresh inherited
+project compilations and reached 9,413 of 11,608 modules, including 1,121 project
+modules. `StationaryStripRepresentatives` passed at the isolated 10,000 MiB cap;
+the next inherited resource failure was an interpreter `lean::memory_exception`
+in `JainFirst.Floer.V4.PairExistence.StationaryStripTrace`. The completed log
+contains no successful owned strict-root or affected source-replay invocation.
+The run saved a new same-epoch cache of 257,687,752 bytes and uploaded an explicitly
+invalid proof-evidence artifact because the full gate remained incomplete. These
+are historical log/cache observations, with **zero owned strict-root and zero
+required affected-replay credit**, not final proof acceptance or recovered local
+raw receipts.
+
+The fourth hosted attempt,
+[run 47630809739](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47630809739),
+used workflow commit `fdfc79d67a05101baa8ad48c4529ddfbae540e33` and workflow tree
+`db07ea3951506187bdd842d2efd9170fd24a2324`. Its completed provider log again reports
+restoration of the original unsuffixed legacy cache and 8,962 initially reused
+modules, despite the visible restore inputs listing the same-epoch `-run-`
+generation prefix first. Thus the intended generation priority did not restore
+the previous 9,413-module checkpoint; the discrepancy's root cause is not
+established by that log. The run completed 586 fresh inherited project modules
+and reached 9,548 of 11,608 modules, including 1,256 project modules. All three
+previously isolated modules passed. Two inherited modules then failed with the
+exact interpreter `lean::memory_exception` diagnostic:
+`JainFirst.Pairwise.TrineKleinHilbertFamily` and
+`JainFirst.PaperFaithful.Pearl2.TrineMaslovTwoMarkedInverse`.
+
+The fourth run saved a same-epoch checkpoint of 290,125,059 bytes and uploaded an
+explicitly invalid proof-evidence artifact because the full driver gate remained
+incomplete. Its completed log contains no successful owned strict-root or
+required affected-replay invocation, so it supplies **zero owned strict-root and
+zero required affected-replay credit**. The recovered provider-log summary has
+SHA-256 `203183e90cf354af29d89c20edfad5959ab818b0c18b927e2a4064dedd792af7`;
+its bundled raw provider records and log match their recorded hashes. The run's
+replay-status file and artifact contents were not downloaded or adopted for this
+refresh. These are historical failure and progress observations, not proof
+acceptance or recovered local compiler receipts.
+
+The fifth hosted attempt,
+[run 47634734963](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47634734963)
+and [job 146035145022](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47634734963/job/146035145022),
+used reviewed workflow commit `49d72d46b34dda176691b6569e4bd24773d4335f`, workflow
+tree `68c0422932199ae7df6699c711b542ba22e5fc4f`, and immutable proof source commit
+`1cabafaff1e8a0c9833e419511dd08a774218a27`. It completed with failure using the
+same reviewed implementation fingerprint and pinned Lean 4.36.0 distribution.
+The bounded retry code, previously published as an unactivated draft, was
+activated in this run.
+
+The reviewed retry permitted one isolated 10,000 MiB attempt for an inherited
+project module with an unchanged 4,096 or 6,144 MiB baseline only after its exact
+observed memory diagnostic and failed direct-compiler receipt. It drained the
+queue, rechecked unchanged inputs and required the recorded resource admission;
+it preserved the original failed receipt and log bytes in the retry evidence.
+Owned strict roots, external modules and modules already at 10,000 MiB could not
+enter this path. Independent code/package review, fifteen synthetic tests and
+twenty-three tamper variants checked by both receipt policies supported this
+resource-control change. Those synthetic checks supply no Lean proof credit.
+The full source/compiler epoch, strictness, fresh-output, recursive-replay, axiom
+and evidence-acceptance gates were unchanged.
+
+The completed fifth-run log again shows the original legacy cache restored,
+with 8,962 initially reused modules despite the ordered generation-prefix
+restore inputs. It records 939 distinct successful fresh inherited project
+compilations, reaching 9,901 modules: 1,609 project and 8,292 pinned external.
+All sixteen eligible inherited memory retries succeeded at 10,000 MiB, each
+with the other workers drained. The first owned strict target,
+`JainFirst.Pairwise.NativeBaseStageLimitingFredholm`, then failed at its initial
+4,096 MiB budget. The owned-target policy correctly refused an automatic retry.
+The completed log reports **zero successful owned strict roots and zero
+required affected replays**. The incomplete proof candidate was rejected,
+and the run saved a fifth-generation checkpoint of 368,979,699 bytes. The
+cache-selection discrepancy remains unresolved by this log.
+
+The provider-log summary has SHA-256
+`59373815b014fe1ae051dee5d2b0086ac068a7e9a9da1c73b8c2a9bcf7e03551`.
+The subsequently authenticated diagnostics artifact `15984775926`, ZIP SHA-256
+`edbcc51bcb9c40100752b4c53e2ff60ea7154cfab40090d201475face2e358a8`, supplies the
+actual failed owned invocation. Its preserved
+[raw receipt and log](native-base-limiting-conservation/hosted-fifth-failure/manifest.json)
+record `-j1 -M4096 -DwarningAsError=true`, stable source/import snapshots and
+exit code `-6`; the complete 196-byte log contains only the exact interpreter
+`lean::memory_exception` diagnostic. The failed receipt's SHA-256 is
+`0647e1aef5011a72ef46e7f4ea289df01e52a99daca2f335b1581e8af5fe322b`.
+This is preserved failed-run evidence, with no successful-compiler or
+action-status credit and no recovery claim for the lost local strict receipts.
+
+The current execution is the activated sixth hosted attempt,
+[run 47643328669](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47643328669),
+observed in progress at workflow commit
+`5319684cbfc11e3a63c612e1a8a5dd19be8e2807` and workflow tree
+`85ffb582b8caa471ab3e13b25f9e9ac27d99b7fb`. Its independently reviewed
+resource-only repair gives exactly the eleven owned strict targets an initial
+isolated 10,000 MiB command, retaining warning-as-error compilation and the
+prohibition on automatic owned retries. Its restore policy names the exact
+fifth-generation checkpoint and requires its actual matched key before the
+compiler queue starts. The actual run passed that matched-key guard and entered
+compilation. Its restored/validated module count and final result have not yet
+been observed at this refresh. This run still compiles immutable proof source
+`1cabafaff1e8a0c9833e419511dd08a774218a27`, before the dependency change in
+upstream main `0646e09b9d3f3e460572095e3346bf4be375ceaf` reviewed below.
+
+Twenty-three synthetic tests and the independent reviewer's rerun passed for
+the unchanged published repair. They check the resource and evidence policies,
+not Lean proof acceptance. The inherited retry policy, proof sources,
+source/compiler epoch, all twenty-one fresh modules, fourteen recursive
+certificates and exhaustive audit gates remain unchanged. No successful owned
+compilation, full candidate or final acceptance is inferred from activation.
+
+**Final conservation verification remains incomplete.** This opening execution
+history supersedes run-status references in the earlier mathematical
+compatibility checkpoints below. For the active old-source attempt, the scope
+is eleven fresh strict roots and fourteen fresh
+recursive source replays, whose union contains twenty-one distinct modules.
+Every attempt clears those outputs and receipts before compilation. The new
+separate candidate format must preserve all six outputs for each of those
+twenty-one modules, the full 11,608-module source/configuration DAG and artifact
+inventory, all 3,316 project receipts and logs, and the 8,292 pinned external-cache
+module inventories. These numbers specify the gate; they report no newly passed
+checks. The actual audit must still cover ten implementation origins, all their
+declarations including private/generated declarations, the exact thirty-five
+required public heads and declaration kinds, and only the three permitted axioms
+`propext`, `Classical.choice` and `Quot.sound` recursively.
+
+Those old-source counts do not certify the newly merged checkout. The changed
+`NativeBaseStageRegularProduct` is inside that recorded dependency DAG, and its
+new import reaches `NativeBaseStageRetainedProductChoice`,
+`NativeBaseStageInitialProductModel` and `NativeBaseStageLocalSectionModel`.
+Final acceptance of current main requires a reconstructed current source DAG
+and fresh verification of its affected closure, with the strict roots, full
+provenance and exhaustive audit retained. Independent source reconstruction
+finds 11,611 modules: 3,319 project and 8,292 pinned external modules. The new
+ten-module migration cone combines with the preserved obligations to require
+twenty recursive replays and twenty-seven distinct fresh modules, including
+all twenty-one old obligations. These are source-analysis requirements, not
+successful compiler counts. The source-epoch transition is not activated at
+this checkpoint; a successful old-source candidate would not constitute
+current-checkout acceptance.
+
+The published inherited-retry policy, sixth-run resource repair and complete
+candidate exporter/offline verifier have received independent code review.
+A candidate pass still has `accepted = false`.
+Final acceptance additionally requires authenticating the actual provider run,
+job, artifact and complete ZIP digest; comparing packaged helpers with the
+workflow commit; running the independent offline verification with those external
+identities; and comparing the complete source/configuration DAG with the final
+proof checkout. The two claimed actions remain Open in this refresh, and the
+conditional recommendation below remains subject to those gates.
+
+The preceding upstream checkpoint `e66e6124eb23df3d5abc396c71b841340928ff83`, compared with `3b57380`,
+adds `NativeBaseStageQuotientFredholm.lean` from `4f4c1dc` and changes coordination
+prose. It changes no existing Lean proof, configuration or graph contract.
+The new module constructs a certified Fredholm completed physical section for
+every actual base strip at the retained weight. Its observed-quotient and
+chart-coverage results explicitly assume surjectivity of that exact certified
+section. That explicit parameter is not an outstanding surjectivity theorem:
+the existing `BaseCorrection.Onto.baseSectionOnto` supplies it for every such
+certified section under the same original-packet and base-cap hypotheses, as
+spelled out in the current compatibility review below. This composition does
+not identify that section with this review's indexed base chart. The required
+comparison of those chart derivatives remains separate from conservation.
+
+### Compatibility with the merged cylindrical rigid-finiteness contribution
+
+The subsequent upstream review covers main
+`5b22be650b712f289e7d4d5f4cc0df45227412f2`, including PR #15, and its clean merge
+into proof HEAD `c828908e6c8e7cbfc2a6c656d47bf2eaa2bb3766`. Relative to the
+preceding checkpoint, that contribution adds eleven production
+`NativeCylindricalRigid*` modules. Its only edit to an existing production Lean
+module is in `JainFirst/Unconditional/CrossBlock/Mass/BubbleCostSphere.lean`:
+the import of `Unconditional.Extraction.BubbleEnergy.SelectedBubbles` is replaced
+by `Native.BlockC2SphereDegree`, without changing a proof body. That edited module
+is outside the entire recorded 11,608-module conservation closure. All 3,316
+project source hashes and all three root configuration hashes in that recorded
+DAG still match the merged proof checkout. This check compares source/configuration
+bytes; it does not recover the lost local compiler outputs or grant a new strict
+pass.
+
+The complete records and reviewed hashes of `energy-equality`,
+`class-stabilization` and `mixed-regularity--selected-weight` are unchanged. The
+upstream graph retains 607 nodes and 1,392 prerequisite arrows. Its one changed
+action, `cross-block-equation--rigid-finiteness`, is now Conditional on the original
+same-selection relative energy-index identity and all-strip regularity. The
+totals at that checkpoint were 487 Formalized, 115 Open and 5 Conditional. Preserve
+that contributor's conditional proof credit, hypotheses and recovery-evidence
+limits; this review does not broaden them.
+
+The manuscript, frozen graph geometry, template, blueprint builder and root
+configuration are unchanged by this upstream delta. The existing conservation
+metadata integrator passes its new-upstream baseline check, and all fifteen
+documentation replacement anchors remain uniquely available. Its counts are
+derived from the integration baseline; no integration-helper change is required.
+The conservation status changes remain subject to the pending hosted and final
+acceptance gates above.
+
+### Historical compatibility checkpoint: index and joint-cap formulas
+
+The next reviewed upstream checkpoint is
+`9fc06f4be5705c571a337aa42af89cadc12f5294`, merged into proof HEAD
+`88a5199431d8e7c602e3ca46dd4d80585f472c7e`. Relative to `5b22be6`, it adds the
+three modules below, two scoped evidence JSON files and coordination updates.
+It changes no existing Lean source, root configuration, manuscript, graph
+contract, source-audit record or frozen geometry. None of the three new module
+names occurs in the conservation DAG or its import list. All 3,316 recorded
+project source hashes and three root configuration hashes still match this
+checkout; the external dependencies retain the same manifest pins. The original
+three reviewed action records, 607-node/1,392-arrow graph and 487/115/5 status
+totals are unchanged. The metadata integration baseline and all fifteen
+documentation anchors remain valid. These are source/contract compatibility
+checks, not a new local compiler replay or acceptance of the pending hosted run.
+The statements below describe those modules at that checkpoint; the current
+composition and remaining scope are updated in the following subsection.
+
+`Native.StripObservedIsolatedIndex` proves that an open chart at an isolated
+point, centred at zero in a real normed vector-space model, has zero model
+dimension. Its `index_eq_one_of_isolated_phase_kernel_chart` then proves
+`D.index = 1`, given Fredholmness and surjectivity of `D`, a normalized translation
+vector `orbit` with `D orbit = 0`, and a genuine open partial homeomorphism from
+a supplied topological carrier into the exact kernel of
+`D.comp slice.ker.subtypeL`. It constructs
+the dimension/index deduction from those data; it does not construct the native
+quotient chart or prove surjectivity of the derivative supplied to it.
+
+This distinction matters for the actual `strip-compactness--isolated-index-one`
+consumer. Its proper-stage theorem `selectedStage_index_one_of_isolated` was
+already available for the same retained section under its onto hypothesis. The
+remaining empty-stage conclusion names the derivative of the realized base
+product chart from `mixed-regularity--base-stage`. The earlier certified-section
+quotient producer has an onto parameter for its exact `CompletedPhysicalSection`,
+discharged by the existing same-packet certified-section onto theorem. Combining
+those APIs with the generic isolated-chart theorem gives the route to the index
+of that certified section; it does not identify it with the prescribed realized
+base product chart or this contribution's `selectedBaseSection`. The remaining
+consumer obligation is the prescribed base-chart/index attachment, including
+any comparison with that certified section or a direct construction on the
+prescribed chart. It is not a missing certified-section onto theorem or a
+missing generic isolated-chart dimension argument.
+No such comparison is silently added as a conservation hypothesis.
+
+`Pairwise.NativeBaseStageRelativeIndexAttachment` proves the exact normalized
+product derivative's index sum and the corresponding finite-profile index
+deficit, assuming that each supplied local operator is onto and has a
+finite-dimensional kernel. Its `baseProductSectionChart_index` applies that sum
+to the literal `baseProductSectionChart` constructor at the matching normalized
+centre, with the supplied local derivative identities; it does not construct
+those local onto hypotheses. These are proved analytic
+constituents of `local-index-gluing--base-stage`. That module alone did not
+supply a native relative Maslov formula or compare an independently selected
+chart with our retained local index witnesses; the later energy-to-Maslov
+formula and its composition with our local system are recorded below.
+Our existing product Fredholm/index theorem needs local
+Fredholmness, without an onto premise, so the new result is not a replacement
+that removes an assumption from this conservation proof.
+
+`Pairwise.NativeCylindricalJointCapAssembly` combines the retained two-parameter
+Fredholm windows, both `EndTupleWeight` properties and three buffered planar gap
+inverses under one positive cap chosen before the weight and both parameters.
+Its selector form preserves an arbitrary supplied `Acceptance δ` without later
+shrinking the selected weight. The continuation specialization adds the proved
+package for the original seed references; it does not transport that package to
+every `Q.data p` or complete the full retained-member spectral/continuation
+attachment required by `cylindrical-test-curves--end-family-weight-cap` at this
+checkpoint. The subsequent member spectral addition is recorded below.
+
+The upstream evidence records strict checks and standard-three axiom guards for
+these additions; their compiler outputs are not adopted by this review. Their
+proof credit and the active Quadradot base/index/cap and cylindrical native-zero
+claims remain separate. The current scope below supersedes any broader reading
+of the historical remaining-attachment caveats. No manuscript correction or
+conservation source/fingerprint change is indicated by these additions.
+
+### Historical compatibility checkpoint: native Maslov and proper-stage quotient coverage
+
+The upstream baseline at this checkpoint was
+`19b9519df9f6eda78c67d20b1b043022a3a378d1`, merged into proof HEAD
+`a120a81e2384bec4c911821273b1e823741b1632`. Relative to `9fc06f4`, it adds eleven
+Lean modules and extends `NativeCylindricalJointCapAssembly.lean`. None of those
+new or edited modules occurs in the recorded conservation source DAG or its
+import list. All 3,316 project source hashes and all three root configuration
+hashes still match the immutable hosted-CI source epoch. The 8,292 external
+modules remain bound to the unchanged manifest and bootstrap pins; this check
+does not claim a new local replay of their compiler outputs. The paper is
+unchanged. The ten implementation sources, exhaustive audit source and unique
+fingerprint below are unchanged.
+
+The exact records and reviewed hashes of `energy-equality`,
+`class-stabilization` and `mixed-regularity--selected-weight` remain unchanged
+in the active graph, catalogue and source audit. The upstream graph then had
+608 actions and 1,404 prerequisite arrows: 489 Formalized, 114 Open and
+5 Conditional. It credits the retained cylindrical diagonal transfer and the
+proper-stage native quotient coverage, and adds a separate Open base-stage
+coverage action. Its updated frozen records, geometry, layout areas and lock
+are the protected integration baseline; the earlier 607-node geometry is not
+restored. All 608 active contract hashes and 1,596 source-audit hashes match
+the current files. The unchanged conservation integrator passes its baseline
+check against this main commit, and all fifteen documentation anchors remain
+unique. These read-only checks require no helper, status or graph edit.
+
+**Certified completed base sections already have onto derivatives.**
+`BaseCorrection.Onto.baseSectionOnto`, whose full scope is recorded in
+`coordination.md`, applies to every original base strip and every
+`CompletedPhysicalSection` with certified tails, at the same `OriginalLocalPacket`
+and positive weight below `BaseModelWeightCap`. It includes stationary strips
+and requires neither a broken pair nor `AllStripsRegular`. The constructor
+`exists_baseStage_quotientFredholmSection` supplies such a certified section
+and Fredholmness for an arbitrary base strip; `base_height` supplies the exact
+Hamiltonian equality needed by the onto theorem. Thus the `hOnto` parameter of
+the existing observed-quotient producer is filled by these APIs for the same
+section. The conservation selector already retains that original packet and
+base cap. The producer's separate end-jet, rate and nonstationarity hypotheses
+remain as stated; the presence of its `hOnto` parameter is not evidence that
+certified-section surjectivity remains unproved.
+
+This gives the existing observed-quotient construction for that certified
+section, and the generic isolated phase-kernel chart theorem applies to its
+own derivative once those stated inputs are supplied. It does not, by itself,
+compare that derivative with the prescribed realized base-product chart or
+with this contribution's `selectedBaseSection`. The precise outstanding
+`strip-compactness--isolated-index-one` attachment is to the base-product
+derivative named by that consumer, through a proved comparison or a direct
+construction for that chart. No missing certified-section onto theorem is
+being assigned to that remaining work.
+
+**The native Maslov identity now composes with the retained local indices.**
+`NativeBaseStageRelativeEnergyMaslov.nativeBaseMaslov_eq_sum_localIndexDefect`
+proves that the native determinant Maslov number of the literal original
+source-minus-matched-chain closed class equals the sum of local index deficits,
+from the corresponding literal local energy identities. For our
+`S : LocalIndexSystem (F.data aL) δ`, its `hLocalEnergy` is precisely
+`S.relative_energy` applied to `localBaseStrip` of the source and each chain
+member; `congrArg (localBaseChord ...)` supplies every full chord match. Taking
+`sourceIndex v := S.index (localBaseStrip ... v source)` and the corresponding
+profile indices therefore gives
+
+\[
+\mu_{\mathrm{native}}(\text{source-minus-chain})
+= \operatorname{baseIndex}(\text{source})
+  - \sum_i \operatorname{baseIndex}(u_i).
+\]
+
+The finite-sum rearrangement is the one already used by the base energy
+deficit proof. The same initial local-index cap already includes `κR` from
+`exists_trineHeight_family_uniform_relativeChain_energy_index`; no later
+weight reduction or new packet is needed. Together with
+`selectedBaseSection_index`, this identifies the deficit of our retained
+indexed sections with that native Maslov integer. A native Maslov link is
+therefore available for those witnesses. What remains for
+`local-index-gluing--base-stage` is its exact derivative/chart assembly with
+the realized base-product witnesses prescribed throughout its consumers,
+including any required comparison with the separately supplied onto charts.
+The new identity does not assert such a chart comparison.
+
+**Proper-stage native coverage is now credited at its full realized-chart
+scope.** `selectedMember_nativeQuotientCoverage` constructs an actual
+`StripChart.Realized` covering every original proper-stage native quotient
+point under the supplied `StageWeight` and `AllStripsRegular`. Its stronger
+centre theorem restricts exactly the retained section, keeps one chosen phase
+slice, constructs nearby-zero orbit vectors, regular sliced coordinates and
+smooth phase fixing. The upstream action
+`mixed-regularity--native-quotient-coverage` is consequently Formalized for
+`stage ≠ ∅`. At this checkpoint the newly split
+`mixed-regularity--base-native-quotient-coverage` was Open with the same
+family and weight. Its requested realized-chart interface includes the full
+nearby-zero slice/index clauses. An `ObservedNativeQuotientAt` chart alone
+did not close that stronger interface; the later full construction is credited
+in the latest checkpoint below. No smooth
+transition atlas between centres is added as an extra obligation: the
+consumer coverage interfaces use the original topological quotient charts.
+
+The extended `NativeCylindricalJointCapAssembly` now includes actual physical
+end-spectral realizations of every compact end-family member under one common
+cap, together with the existing joint Fredholm windows, false/image end-weight
+properties, planar inverses and seed-reference continuation package. The
+retained diagonal transfer is separately Formalized for the literal retained
+families, conditional on the original end-regularity premise and under its
+uniform cap. At this checkpoint the whole
+`cylindrical-test-curves--end-family-weight-cap` action still required the
+member final-frame/rate and full window assembly; member end-spectral
+realizations were already available. The latest checkpoint below records the
+completed cap and the distinct continuation-homotopy scope that it does not
+claim. These upstream contributions keep their own proof credit and evidence
+boundaries.
+
+The compositions in this subsection are source-checked interface comparisons.
+This review adds no compiled corollary, adopts no new compiler receipt and
+claims no additional status credit for them. The fourth hosted conservation
+run and its provider, offline and final-checkout acceptance remain pending as
+described above. No conservation hypothesis, fingerprint, paper passage or
+other contributor's lane is changed by this compatibility refresh.
+
+### Compatibility checkpoint: main `25c6a09`
+
+Reviewed main `25c6a09df9f53d61788f7c3042b6f4b88a4789dc` is merged at proof HEAD
+`3446f763d09d4c937a1514164f627f11d0fe1819`. Earlier compatibility checkpoints
+retain their dated scope. All 3,316 project source hashes in the recorded
+11,608-module conservation DAG still match; external dependency pins and all
+three root configurations are unchanged. The six added Lean modules lie
+outside that DAG and its import list; no existing Lean source changes. The
+three reviewed action contracts, implementation/audit sources, unique
+fingerprint and fifteen integration anchors remain unchanged or valid. The
+integration baseline check passes. Frozen records, lock, layout, layout areas,
+manuscript, builder and template are unchanged relative to `19b9519`.
+
+The graph has 608 actions and 1,404 arrows: 491 Formalized, 112 Open and
+5 Conditional. Preserve the newly Formalized retained-family stationary and
+cross regularity; their all-strip consumer receives evidence and remains Open.
+
+`Analysis.index_eq_of_local_section_morphism` now supplies abstract derivative
+index transport from an actual local commuting section equation, a source
+change with invertible derivative, a fixed bounded linear target isomorphism
+and matching centres. It constructs none of those changes or equations for
+the prescribed base charts and has no current consumer outside its own file.
+The remaining base obligation is that concrete chart/change/equation
+attachment. This checkpoint adds no compiler credit or status promotion.
+
+### Compatibility checkpoint: base coverage and the cylindrical weight cap
+
+Reviewed main `f96b15250e07d95df2c95f76db7aa7f511c15c0d` is merged at proof HEAD
+`11986ed92f5686adc6f5546f5d5c7e50232a3bfa`. Relative to `25c6a09`, eleven Lean
+modules are added and no existing Lean source changes. None of the additions
+occurs in the recorded 11,608-module conservation DAG or its import list. All
+3,316 project source hashes and three root configuration hashes match, and
+the external dependency pins are unchanged. The exact three reviewed action
+contracts and their catalogue/audit copies, implementation and audit sources,
+and unique fingerprint are unchanged. The current-main integration baseline
+and all fifteen documentation anchors pass. The manuscript, protected frozen
+records and geometry, builder and template are unchanged by this delta.
+
+The graph retains 608 actions and 1,404 arrows, now with 493 Formalized,
+110 Open and 5 Conditional. Upstream promotes only
+`mixed-regularity--base-native-quotient-coverage` and
+`cylindrical-test-curves--end-family-weight-cap`, preserving both original
+contracts and prerequisite lists. Both are now Formalized; the earlier Open
+descriptions above record their historical checkpoints.
+
+**Base realized native quotient coverage is available at our original weight.**
+`NativeBaseStage.baseStage_realizedNativeQuotients_of_originalLocalPacket`
+constructs a `StripChart.Realized` covering every original base quotient point,
+for every complete base chord pair and every ordinary member, from the supplied
+`OriginalLocalPacket`, `BaseModelWeightCap` and `δ < cap`. The ambient end jets
+and a rate above the existing `δ` are derived from that packet. The proof uses
+the certified completed section's established onto/Fredholm properties,
+constructs the same-phase native embedding and nearby shift orbits, and supplies
+the full realized-chart clauses, including the sliced derivative/index data at
+nearby zeros. No extra ambient-rate cap, index or isolation premise, smaller
+weight, or second packet selection is imposed. Our
+`selectedWeightOrder_with_originalPacket_limitingIndex` already returns its
+packet and base-cap hypotheses, so this producer applies directly to the same
+`F`, `aL`, `δ` and every `P` retained by that selector.
+
+**The full retained-member weight cap is available before selection.**
+`NativeCylindricalCommonWeightPicker.exists_completeCylindricalWeightCap`
+combines both end-weight properties, all joint ordinary member windows, the
+three buffered planar inverse bounds, compact physical/final-frame spectral
+realizations with the same gaps, compact member rates, and the actual cylindrical
+member endpoint spectra/rates for both required profiles. It also retains the
+every-certified-product-frame bound, conditional diagonal transfer and the
+existing seed-reference continuation package. The compact and cylindrical
+member rate transports keep the original witness rates while restricting
+neighbourhoods inside the common protected sets.
+
+For compatibility with conservation, first obtain this positive cap `β` for
+the fixed cylindrical height, collar and literal families. Pass that `β` to
+`selectedWeightOrder_with_originalPacket_limitingIndex`, then apply the cap's
+universal conclusion to the returned literal `δ`, `F` and `aL`. This preserves
+our `LocalIndexSystem`, base cap and every other field of that one original
+selection while adding `OriginalPacketCylindricalWeight`. Invoking a second
+packet picker is unnecessary. With the stated `CollarEscapes` hypothesis,
+`endTuple_and_diagonal_residual_of_originalPacketWeight` also gives one residual
+set of end parameters carrying the end-tuple regularity and both diagonal
+transfer conclusions at this same weight.
+
+The remaining base index attachment concerns the exact prescribed realized
+product-chart derivative and any comparison with the certified completed
+section or our `selectedBaseSection`. These additions supply no such local
+section change or commuting equation; `local-index-gluing--base-stage` and
+`strip-compactness--isolated-index-one` remain Open at this checkpoint. Generic
+base quotient coverage and certified-section onto are no longer missing
+ingredients. Separately, the cylindrical cap does not construct continuation
+homotopies with the selected-member endpoint values or establish windows and
+estimates for those moving-boundary/homotopy equations. Its ordinary member
+windows and endpoint rates must not be described as still unproved. At this
+checkpoint, selected comparisons, diagonal assembly and final all-strip member
+selection retained their separate owners and scope. The next checkpoint records
+completion of the latter two; selected comparisons remain separate.
+
+The two same-selection compositions above are source-checked interfaces, not
+new compiled corollaries. Their upstream proofs retain their own evidence and
+credit; this review adopts no new compiler outputs. Our two conservation
+actions remain Open pending completion of hosted verification and all final
+acceptance gates. No conservation source, hypothesis, fingerprint, paper passage
+or verification pin changes in this compatibility refresh.
+
+### Historical compatibility checkpoint: the common regular cylindrical members
+
+Reviewed main `fff67f1ca5adb1ce92f6a83aee3b0dda0ef3145c` is merged at proof HEAD
+`d6072724aa8b82db4d13701974f47688f3ba0bd4`. Its two Lean additions are outside
+the conservation DAG and import list; no existing Lean source changes. All
+3,316 project source hashes, three configurations and external pins remain
+compatible with the recorded 11,608-module closure. The three conservation
+action contracts and catalogue/audit copies, unique fingerprint, protected
+frozen files, geometry and paper are unchanged. The current-main baseline
+and all fifteen integration anchors pass. No whole-source-audit replay or
+new compiler acceptance is claimed by this compatibility check.
+
+The graph still has 608 actions and 1,404 arrows: 496 Formalized, 108 Open and
+4 Conditional. Upstream proves `cylindrical-test-curves--diagonal-regularity`
+and `--all-strip-regularity` with their original contracts and inputs. It also
+discharges the sole all-strip-regularity condition of
+`cross-block-bubbles--positive-residual-chain-index`, preserving its original
+statement, assumptions and prerequisite list. That action is now Formalized;
+its previous conditional certificate remains historical evidence.
+
+`NativeCylindricalSelectedDiagonalRegularity.selectedDiagonalRegularity`
+transfers the realized diagonal result to every certified member selection
+whose window contains the supplied weight, at the same supplied regular end
+parameter. It changes neither that parameter nor the weight and covers the
+outgoing profile at every stage and incoming when `edge ∉ s`.
+
+For joint compatibility with our limiting-index system, the initial bound must
+now come from `exists_completeAllStripPickingCap`: the minimum of the completed
+end/diagonal cap and the stationary/cross cap. Pass this bound to our one
+`selectedWeightOrder_with_originalPacket_limitingIndex` invocation. The cap's
+universal conclusion then supplies `OriginalPacketCylindricalWeight`,
+`RetainedStationaryRegularAt` and cross regularity for every end parameter at
+the literal returned `F`, `aL` and `δ`, while preserving our local index system
+and base cap. An arbitrary weight previously selected only below the older
+common cap is not thereby proved to satisfy this stronger bound.
+
+Under the stated `EndCollar` and `CollarEscapes` hypotheses,
+use `selectedDiagonalRegularity_residual` and residual density to choose the
+regular end tuple `pStar` in any prescribed nonempty open set. Then
+`selectionWindows_of_jointWindowWeight` supplies the actual selections `S`
+at that same `pStar` and `δ`, before cylindrical parameters are chosen.
+`select_regularMembers_at_retainedWeight` takes these fixed witnesses and
+selects one `bStar s` per stage in its prescribed nonempty open set. It
+intersects the two profile residual sets first when incoming is required, so
+both profiles use the same member. If `pStar` and `S` are already supplied,
+this fixed-witness theorem retains them under its explicit regularity premises;
+it asserts no equality with a separately selected end tuple. No second packet
+selector or later weight shrink is used in this composition.
+
+The resulting `CrossBlock.AllStripsRegular` has exactly the selection and weight
+arguments of the existing `chainIndex_pos`. It supplies that theorem's formerly
+conditional regularity premise for the same native matched chain with distinct
+exterior chords; stationary levels remain present with nonnegative indices.
+At that checkpoint, this did not settle selected-member comparison homotopies,
+their analytic windows, gluing or compactification, or the prescribed base-chart
+index comparison. These were source-checked compositions, not additional compiled
+corollaries. The next checkpoint records the new shared-chart relative-index
+proof and its dependency change. No conservation action was promoted here.
+
+### Historical compatibility checkpoint: relative indices on the shared base chart
+
+Reviewed main `0646e09b9d3f3e460572095e3346bf4be375ceaf`, including Quadradot's
+`59c5006e3d9435ca70d1f62cca595a5034eecb77`, is merged at proof HEAD
+`5f985928090b937b06c2511e59cedcd958b00348`. The delta from `fff67f1` adds eleven
+Lean modules and changes one existing module, `NativeBaseStageRegularProduct`.
+The exact three conservation-related node records, ten implementations, audit
+source and unique fingerprint are unchanged. Root configurations, the manuscript
+and protected frozen records and geometry are preserved. The graph has 608
+actions and 1,404 arrows: 497 Formalized, 107 Open and 4 Conditional. Upstream
+promotes only `local-index-gluing--base-stage`, preserving its original statement,
+assumptions and prerequisites. Earlier Open descriptions of this action in this
+review record their historical checkpoints.
+
+**The original shared base chart now has its relative-index theorem.**
+`RetainedBaseProductChoice` retains the exact local charts, centres, derivatives,
+onto proofs, local models and product radii. Its `Q.chart` and `Q.center` are
+the literal normalized product fields on the original datum. The revised
+`baseStage_nativeRegular_all_of_localPacket` returns precisely these fields via
+`Q.spec`. `retainedProductChoice_fredholm_index` proves the product derivative's
+Fredholmness and index sum, and
+`retainedProductChoices_relativeIndices_of_originalLocalPacket` proves its
+source-minus-chain native determinant Maslov formula. The finite chain is
+nonempty, full adjacent and exterior chords match, and stationary factors are
+allowed. `RetainedBaseRelativeEvidence` registers regularity, Fredholmness and
+the relative law on this same supplied `Q`, without another chart slot.
+
+For moving factors, the retained canonical model and
+`localSectionInitialModel_moving_nativeIndex_of_pairAcceptance` identify the
+actual local derivative with a certified native-index witness. The local
+Fredholm construction uses the original pair's recorded end gap and decay,
+without a further small-weight selector. Stationary factors retain their
+accepted charts and index-zero clause; the universal relative-chain identity
+calibrates their certified native indices to zero. The closing
+`selectedWeightOrder_with_originalPacket_and_registeredBaseRelativeIndices`
+retains that universal identity by including its cap before the one original
+packet call. Its registration therefore adds no assumed graph index formula,
+class conservation or second datum choice.
+
+**Compatibility with our local index system requires the precise universal
+premise.** `LocalRelativeChainEnergyIndexAt` quantifies over arbitrary certified
+native-index witnesses. Our `S.relative_energy` only states the identities for
+the transports and indices chosen by `S`; these types must not be conflated.
+Our selector uses a relative cap internally but does not export the universal
+proposition. A compatible source-checked route is to obtain `κR` from
+`exists_trineHeight_family_uniform_relativeChain_energy_index` before our
+`selectedWeightOrder_with_originalPacket_limitingIndex`, and supply
+`min κR βOther` as its arbitrary positive cap. `βOther` can include the stronger
+all-strip picking cap of the preceding checkpoint. The returned `δ < κR`,
+`F.height` and `F.roundEnds` then give the universal identity at the literal
+returned `F`, `aL` and `δ`. Extract `hAcc` and `hOff` from that same packet and
+apply `registerInitialBaseProductChoiceRelativeEvidence` to its common `Q`.
+This uses one initial packet selection and retains our `LocalIndexSystem` and
+base cap; an arbitrary already-retained weight is not retroactively upgraded.
+
+There is a short numerical comparison available under that universal premise.
+For each literal local strip `w`, take source `w` with `S.transport` and `S.index`,
+and the one-element chain consisting of the same `w` with the certified witness
+from `NativeIndexAtRetainedFactor`. Zero energy difference and `Real.pi_ne_zero`
+force equality of these two local indices. Summing with
+`retainedProductChoice_fredholm_index` identifies the index of `Q.chart` with
+`baseIndex S`, and `selectedBaseSection_index` identifies the latter with our
+separately constructed section's index. This is an **uncompiled, source-checked
+corollary route only**. It is not equality of the charts or a new theorem or
+action credit of this contribution.
+
+The remaining quotient-isolation attachment is separate from the now-proved
+relative-index action. `RetainedBaseRelativeEvidence` contains no native quotient
+chart on the phase kernel of this exact `Q`; existing realized quotient coverage
+uses the certified completed physical section. An actual quotient chart for
+`Q`, or the needed comparison with that completed section, is still required by
+`strip-compactness--isolated-index-one`. Compactified buildings, coherent
+correction families, collar homeomorphisms and coverage, and selected-member
+continuation constructions remain separate. The active sixth run's old-source
+limitation is stated above; no new current-closure compiler acceptance or
+conservation status promotion is claimed.
+
+### Latest compatibility checkpoint: the actual selected comparison families
+
+Reviewed main `2c8f6d1d189934dcac21fb69b34c5e17905f79fd`, including the parallel
+selected-comparison contribution `7fbca356`, is merged at proof HEAD
+`bbf4fcfc869e9beac0fdfa0cfb561eb585661734`. Its six additive
+`NativeCylindricalSelectedComparison*` modules lie outside the current expanded
+conservation DAG and import list. No existing Lean module changes in this delta;
+the previously reviewed `NativeBaseStageRegularProduct` change remains the sole
+existing-source difference from the active sixth run. The three conservation
+node records, root configurations, implementation/audit sources and unique
+fingerprint are unchanged. Protected frozen records, graph positions and all
+fifteen integration anchors are preserved. The graph has 608 actions and 1,404
+arrows: 498 Formalized, 106 Open and 4 Conditional.
+
+Upstream promotes `cylindrical-test-curves--selected-comparison-endpoints` with
+an **explicit correction of its statement and assumptions**: the selected
+complex structure is retained globally, but its planar splitting is asserted
+only outside the tight window. The comparison confinement rectangle is enlarged
+to `window (WB.C + 3) (WB.H + 1)`, where `WB = bufferedWindow W`, equivalently
+`window (W.C + 4) (W.H + 2)`. This is the one fixed comparison window for the
+already retained buffered family, not a change of its test curves or endpoints.
+The earlier contract is preserved in the upstream evidence; this review does
+not describe the corrected contract as byte-identical to its predecessor.
+
+`NativeCylindricalSelectedComparison.exists_retained_families` constructs both
+directions at the literal `retainedData hQ W p s b` for every supplied original
+`p` and `b`. Consequently it applies directly to the already selected `pStar`
+and `bStar s` from the common regular-member construction. It invokes no height,
+packet or regular-parameter selector and imposes no new weight bound. Its actual
+`AdmissibleContinuationFamily` has both full endpoint collars equal to that
+selected datum, preserves its entire complex structure, and supplies the exact
+moving lower support, fixed upper support, smooth moving profile and cylindrical
+shear. Exterior splitting proves confinement; support and a tighter exterior
+barrier prove a nonempty open free-region visit in `sourceCore`. The family
+supplies localized Hamiltonian directions. The lower, open end-neighbourhood
+and exact end-fibre readbacks use the same end-family member and final frames.
+Interior end-neighbourhood readback concerns the complex structure: the
+auxiliary Hamiltonian need not vanish there inside the source core.
+
+`retained_family_curvature_bound` supplies nonnegative `B₀,B₁` for the supplied
+family before the auxiliary continuation parameter `c`, full chord pair and
+native solution, bounding the absolute curvature integral by
+`B₀ + B₁ * ‖c‖`. Its bounded-ball corollary gives one allowance for all such
+solutions with `‖c‖ ≤ r`. Confinement is proved by the family, not supplied as an
+extra solution hypothesis. This settles the actual selected comparison-family
+construction formerly listed as missing. It does not construct the weighted
+nonlinear continuation sections, identify their endpoint operators, prove the
+geometric area bound, or supply a uniform total curvature allowance for a
+homotopy with arbitrarily separating transition regions. In particular,
+`continuation-analysis--sections` and the remaining homotopy estimates retain
+their separate scope.
+
+**The upstream paper correction is preserved.** The manuscript now states
+`E = Area + integral(curvature)`, with `curvature = partial_s H` in its convention;
+both endpoint Hamiltonians vanish. Energy equals area for the unperturbed
+zero-Hamiltonian comparison, while the supported auxiliary perturbation requires
+the additional curvature allowance. The text retains the possibly nonsplit
+central complex structure, uses only exterior splitting for confinement, and
+explicitly distinguishes a bounded-parameter allowance from uniform control
+over arbitrarily long necks. The geometric area estimate remains a separate
+input to the total energy bound. This delta changes both manuscript files:
+TeX SHA-256 `9e1d137e40788577cf94349de9b970f2993d8bb96be147d10f05afaa45709453`;
+PDF SHA-256 `28f261d9140a6423e9d7c4e8dc761cad17a16a0e8ba769239fe9fa10a16f52e6`.
+The published manuscript references are updated accordingly. Earlier statements
+that the paper was unchanged concern their dated conservation checkpoints,
+not this parallel correction. No new conservation source or status change is
+made here, and current-source compiler acceptance remains pending.
+
+## Historical local verification observations (before the workspace reset)
+
+At the last recorded local checkpoint, eight of the eleven required production
+strict roots had been accepted, and twelve of the fourteen required fresh-source
+modules had completed. The reviewer read the then-active runtime checkpoint at Unix time
+`1796524197.0252762`: it records those counts, the 11,608-module closure and
+`failed = false`. The two newly observed strict passes were an actual fresh
+Selection replay and the corrected Core theorem. The three remaining strict
+roots, completion of all fourteen fresh-source checks, and the final evidence
+gates were still pending at that historical checkpoint.
+
+The earlier dependency-ordered validation in runtime session `90981` confirmed
+six unaffected strict roots after the frame-choice merge: IndexLocal, Index,
+Fredholm, Section, Profiles and Conservation. Selection alone had changed
+ancestors among the seven prior passes. The source-graph preflight
+`frame-update-invalidation-preflight.json` predicted this scope but was not
+itself receipt validation. The reviewer inspected the immutable historical
+runtime snapshot
 `frame-update-admission-65cef689.json`, SHA-256
 `aa1f6f6d699a747ad9d1fb08dbca8c1df1c46f45f3bddcf3d70c3e64213772af`:
-it records those exact six `strict_roots_done`, 11,608 total modules, 10,988
-accepted modules at that checkpoint, and `failed = false`. It is evidence of
-partial current acceptance, not completion of the remaining strict roots or audit.
+it records those six `strict_roots_done`, 11,608 total modules, 10,988 accepted
+modules at that earlier checkpoint, and `failed = false`. This remains a
+historical six-root checkpoint; it does not establish the two later passes or
+completion of the remaining checks.
 
 A subsequent replay attempt briefly reinstated Selection using its unchanged
 pre-frame receipt: a direct-input cache shortcut failed to require fresh checks
-after transitive frame-source changes. That seventh current-pass credit was
-withdrawn. The six unaffected strict roots listed here retain their current
-credit. The runtime correction forces 14 transitively affected modules to be
-checked afresh and adds recursive source-DAG certificates; the invalidation
-correction is separately reviewed by `claims_audit`. This review does not count
-the withdrawn shortcut result as a new strict pass. Selection, corrected Core,
-the two extraction implementations and the exhaustive audit remain pending.
+after transitive frame-source changes. That seventh purported current-pass credit
+was withdrawn. The six unaffected strict roots retained their credit in that
+historical runtime. The runtime correction forced fourteen transitively affected
+modules to be checked afresh and added recursive source-DAG certificates; the
+invalidation correction was separately reviewed by `claims_audit`. This review does not count
+the withdrawn shortcut result as a new strict pass. Selection's historical
+36.677-second receipt was superseded at that checkpoint by the genuine
+112.819-second fresh compiler receipt below, rather than reinstated. Core also
+had a new successful strict receipt for its corrected source.
 
-| Implementation | Strict result at this checkpoint | Original elapsed seconds |
+| Implementation | Historical strict result before reset | Observed elapsed seconds |
 | --- | --- | --- |
-| `NativeBaseStageLimitingIndexLocal.lean` | Current pass after dependency validation | 6.475 |
-| `NativeBaseStageLimitingIndex.lean` | Current pass after dependency validation | 8.267 |
-| `NativeBaseStageLimitingFredholm.lean` | Current pass after dependency validation | 49.611 |
-| `NativeBaseStageLimitingSection.lean` | Current pass after dependency validation | 18.629 |
-| `NativeBaseStageLimitingSelection.lean` | Historical pass; replay pending | 36.677 |
-| `NativeBaseStageLimitingProfiles.lean` | Current pass after dependency validation | 31.836 |
-| `NativeBaseStageLimitingConservation.lean` | Current pass after dependency validation | 289.741 |
+| `NativeBaseStageLimitingIndexLocal.lean` | Historical pass after dependency validation | 6.475 |
+| `NativeBaseStageLimitingIndex.lean` | Historical pass after dependency validation | 8.267 |
+| `NativeBaseStageLimitingFredholm.lean` | Historical pass after dependency validation | 49.611 |
+| `NativeBaseStageLimitingSection.lean` | Historical pass after dependency validation | 18.629 |
+| `NativeBaseStageLimitingSelection.lean` | Historical fresh compiler pass with recursive source certificate | 112.819 |
+| `NativeBaseStageLimitingProfiles.lean` | Historical pass after dependency validation | 31.836 |
+| `NativeBaseStageLimitingConservation.lean` | Historical pass after dependency validation | 289.741 |
+| `NativeAllStageLowDimConservation.lean` | Historical fresh compiler pass with recursive source certificate | 128.412 |
+| `NativeBaseStageLimitingEnergyBound.lean` | Pending at the historical checkpoint | — |
+| `NativeAllStageLowDimConservationSelection.lean` | Pending at the historical checkpoint | — |
+| `NativeBaseStageLimitingAudit.lean` | Pending at the historical checkpoint | — |
 
-Each source hash matches the corresponding row below. Each receipt records Lean
-4.36.0 with `warningAsError=true`, exit code zero, identical stable
-source/import/configuration inputs before and after the check, six output
-artifacts, and an empty log. The validation above checks the current inputs for
-the six accepted roots; it does not extend Selection's historical receipt to
-replacement dependencies. In addition to Selection's replay, the changed
-`NativeAllStageLowDimConservation.lean` awaits a strict rerun; the two extraction
-implementations `NativeBaseStageLimitingEnergyBound.lean` and
-`NativeAllStageLowDimConservationSelection.lean`, together with the exhaustive
-actual-origin, export, declaration-kind and recursive-axiom audit, also remain
-pending. This report does not replace the strict receipts. Any source change
-requires a renewed fingerprint and review of the change; the promotion
-recommendation below is conditional on successful strict checks of all the exact
-accepted sources and validation of their current imported closure.
+The two fresh compiler receipts were observed under `build/receipts/` with these
+exact historical identities:
+
+| Module | Historical receipt SHA-256 | Recursive source-DAG certificate | Source modules |
+| --- | --- | --- | --- |
+| `JainFirst.Pairwise.NativeBaseStageLimitingSelection` | `e85308184e1b73f946cfee93dbf42c6a7d0fe913a1e4a3f1cbe63187063e67d0` | `48e128647df33e4e4d97282648de11258ba7bde50e699e9e5af3942f598bd2b4` | 10,725 |
+| `JainFirst.Pairwise.NativeAllStageLowDimConservation` | `166f80ce5e91d65891a8e4772ac2455bacf39ca881820169f0c72952e1d934d0` | `d24642897b0ecd04fc1cdf7ec5591b5723029e2eea0b3de7a7434c99c7cb65d2` | 10,967 |
+
+For both then-new receipts, the reviewer independently rehashed every recorded direct
+source, configuration and imported artifact, all six outputs, the compiler
+binary and the empty log. The receipts recorded Lean 4.36.0 with
+`warningAsError=true`, exit code zero, identical stable before/after input maps,
+and `sourceReplay.kind = "fresh-compiler"` with `strictInvocation = true`.
+Their recursive source-DAG certificate records agreed before and after each
+invocation. Those checks confirmed the actual receipts and their direct inputs
+in that workspace; the runtime's recursive dependency validation supplied closure
+acceptance at that time. The six retained passes above likewise had successful
+strict receipts with stable inputs, six outputs and empty logs, supported by the
+historical snapshot and subsequent runtime validation. All ten implementation
+hashes were recomputed at that earlier refresh and matched the fingerprint below.
+
+At that checkpoint, only the two extraction implementations `NativeBaseStageLimitingEnergyBound.lean`
+and `NativeAllStageLowDimConservationSelection.lean`, together with the exhaustive
+actual-origin, export, declaration-kind and recursive-axiom audit, remained pending
+among the eleven required strict obligations. The final all-eleven and all-fourteen
+gates had not completed. This preserved historical account does not replace raw
+receipts or reduce the replacement run's complete verification obligations. Any
+source change requires a renewed fingerprint and review of the change; the
+promotion recommendation below remains conditional on successful strict checks
+of all the exact accepted sources and validation of their current imported
+closure. No action status was changed at that partial checkpoint.
 
 Relative to the immediately preceding ten-source fingerprint
 `14d22a8e3e451d18ea4dfb05ffd15c660ceaf5b316a75faeb30807a5847452da`, only
@@ -86,7 +856,7 @@ completeness of each actual `StripW1p` factor from its definition as a closed
 submodule, and omit an unused `[DecidableEq E]` assumption. The original product
 derivative, energy/class contracts and scope conclusions below are unchanged.
 
-This HEAD also preserves the upstream `e7343bf`/`74d386b` base completed-section
+The reviewed source snapshot also preserved the upstream `e7343bf`/`74d386b` base completed-section
 surjectivity, pointwise all-stage correction and six recovery conclusions, the
 general-family APIs, and the `8691c2a` selection of neck-continuous retained
 frames. Their relevant interfaces are reviewed below for compatibility with the
@@ -352,7 +1122,8 @@ both conservation conclusions. No user-prescribed energy cutoff is needed.
 ## Compatibility with the merged base correction and recovery
 
 The upstream contribution in `e7343bf` and `74d386b`, retained through main
-`68a0696` at this review HEAD, fits the initial selection used here. The general
+`68a0696` and the coordination-only updates through `3b57380`, fits the initial
+selection used here. The general
 recovery-family APIs published in `c1a8ab4` and documented by coordination commit
 `fda3bd2` are also available. The selected frame witness changes in `8691c2a`;
 its precise continuity and choice scope are recorded below. The following checks
@@ -518,8 +1289,10 @@ strength of this chain alone.
 
 ## Conditional action recommendation
 
-After a fresh strict build of the exact accepted sources and successful
-exhaustive declaration/origin/export/recursive-axiom checks, promote exactly:
+After the replacement hosted run supplies a fresh strict build of the exact
+reviewed sources, all fourteen recursive source replays, and successful exhaustive
+declaration/origin/export/recursive-axiom checks, and after the provider, offline
+evidence and final-checkout equivalence gates above pass, promote exactly:
 
 | Action | Recommended status change | Reason |
 | --- | --- | --- |
