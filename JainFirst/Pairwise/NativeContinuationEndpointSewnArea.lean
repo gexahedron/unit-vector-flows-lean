@@ -95,8 +95,9 @@ theorem integral_planeAreaDensity_half_sewing {S L C : Point → M}
   change (∫ z in T ×ˢ T, planeAreaDensity form.val S z) =
     (∫ z in T ×ˢ T, planeAreaDensity form.val L z) +
       (∫ z in T ×ˢ T, planeAreaDensity form.val C z)
-  rw [← integral_add hli hci, integral_cap_square_radial_outer hs,
-    integral_cap_square_radial_outer (hl.add hc)]
+  have hsum := integral_cap_square_radial_outer (hl.add hc)
+  simp only [Pi.add_apply] at hsum
+  rw [← integral_add hli hci, integral_cap_square_radial_outer hs, hsum]
   apply intervalIntegral.integral_congr
   intro r _
   have hsr : Continuous (fun t : ℝ ↦ planeAreaDensity form.val S (r, t)) :=

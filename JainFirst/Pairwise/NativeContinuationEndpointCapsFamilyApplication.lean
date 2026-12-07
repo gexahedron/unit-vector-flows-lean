@@ -129,9 +129,6 @@ theorem sameEndFullProductEndpointCaps_of_radial
   · intro k
     refine ⟨contMDiff_endpointShearedCap W _ (hrawMinus k).smooth, ?_, ?_, ?_, ?_⟩
     · intro t
-      change endpointShearedCap W endClock _ (0, t) =
-        endpointShearedPath W endClock (output (chordParameter (Real.smoothTransition t)))
-          (Real.smoothTransition t)
       rw [endpointShearedCap_zero W _ (hrawMinus k).centre,
         hMinus (chordParameter (Real.smoothTransition t))]
     · exact endpointShearedCap_one_eq_clockPullback W clock (stripMap u.map)
@@ -143,9 +140,6 @@ theorem sameEndFullProductEndpointCaps_of_radial
   · intro k
     refine ⟨contMDiff_endpointShearedCap W _ (hrawPlus k).smooth, ?_, ?_, ?_, ?_⟩
     · intro t
-      change endpointShearedCap W endClock _ (0, t) =
-        endpointShearedPath W endClock (input (chordParameter (Real.smoothTransition t)))
-          (Real.smoothTransition t)
       rw [endpointShearedCap_zero W _ (hrawPlus k).centre,
         hPlus (chordParameter (Real.smoothTransition t))]
     · exact endpointShearedCap_one_eq_clockPullback W clock (stripMap u.map)
