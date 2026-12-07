@@ -26,19 +26,19 @@ No change to that paragraph is justified by this review.
 ## Literal map and original data
 
 Write the original lower boundary as
-\[
+$$
  b(s)=(x(s)+i\sigma_{\rho(s)}(x(s)),q(s)),
  \qquad
  \sigma_r(x)=\sigma_0(x)+r(\sigma_1(x)-\sigma_0(x)),
-\]
-where \(q(s)\) includes both selected-edge sphere coordinates and every remaining
+$$
+where $q(s)$ includes both selected-edge sphere coordinates and every remaining
 sphere coordinate. The implementation uses
-\[
+$$
  C(s,t)=\bigl(x(s)+i\sigma_{t\rho(s)}(x(s)),q(s)\bigr).
-\]
+$$
 Thus every compact coordinate is unchanged. Membership of the original boundary
-in its actual moving graph proves \(C(s,1)=b(s)\), as equality of the complete
-ambient point. At \(t=0\), the same point belongs to the fixed graph times the
+in its actual moving graph proves $C(s,1)=b(s)$, as equality of the complete
+ambient point. At $t=0$, the same point belongs to the fixed graph times the
 same compact lower support. The selected and relative adapters identify that
 support with the already constructed lower brane.
 
@@ -80,35 +80,35 @@ representation obligations are established.
 
 The density is evaluated in the literal native product two-form, on actual
 manifold derivatives of this same map:
-\[
+$$
  \Omega_{C(s,t)}\bigl(dC(1,0),dC(0,1)\bigr).
-\]
+$$
 The compact components have zero derivative in the collar direction.
 The product-form evaluation therefore reduces to the planar determinant:
-\[
+$$
  C^*\Omega=x'(s)\rho(s)(\sigma_1-\sigma_0)(x(s))\,ds\wedge dt.
-\]
+$$
 This equality is proved; it is not supplied as area data.
 
 The general zero-transverse-derivative lemma works for charted spaces. In its
 area application, the entire band is proved smooth, so the cancellation does not
 rely on the convention assigning zero to a nonexistent derivative.
-The existing planar integration theorem has the required \(C^1\) hypotheses.
-On every ordered finite cut it gives, for \(F'=\sigma_1-\sigma_0\),
-\[
+The existing planar integration theorem has the required $C^1$ hypotheses.
+On every ordered finite cut it gives, for $F'=\sigma_1-\sigma_0$,
+$$
  \int_{[a,b]\times[0,1]}C^*\Omega
  =\rho(b)F(x(b))-\rho(a)F(x(a))
    -\int_a^b\rho'(s)F(x(s))\,ds.
-\]
+$$
 
-For a positive bound \(M\) on \(|F|\) in the common horizontal window, the
-endpoint terms contribute at most \(2M\). The selected one-way clocks have
-variation at most one, giving \(3M\). The relative clock
-\[
+For a positive bound $M$ on $|F|$ in the common horizontal window, the
+endpoint terms contribute at most $2M$. The selected one-way clocks have
+variation at most one, giving $3M$. The relative clock
+$$
  \rho_T(s)=\eta(s+T)-\eta(s-T)
-\]
-and its complement \(1-\rho_T\) both have variation at most two, giving \(4M\)
-for every \(T\ge0\). Treating both clocks is necessary for the two ordered
+$$
+and its complement $1-\rho_T$ both have variation at most two, giving $4M$
+for every $T\ge0$. Treating both clocks is necessary for the two ordered
 comparison directions.
 
 The actual selected and relative area theorems discharge the horizontal window
@@ -151,8 +151,8 @@ The relative dependency is the exact source
 The [consumer artifact review](pr67-consumer-review-draft.json) and
 [contract addendum](pr67-consumer-contract-addendum.md) preserve two distinctions:
 accepted executable sources are separate from their owner's publication, and
-the paper's finite identity face \(T=0\) is separate from the selected comparison
-maps at the broken \(T\to\infty\) face. The older finite-comparison-face wording
+the paper's finite identity face $T=0$ is separate from the selected comparison
+maps at the broken $T\to\infty$ face. The older finite-comparison-face wording
 requires an explicit archived reconciliation by that owner.
 
 The regular selected comparison action is separately unfinished. Even after all
