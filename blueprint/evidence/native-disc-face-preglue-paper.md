@@ -1,12 +1,32 @@
 # Actual marked-disc pregluing on the original paper carriers
 
-**Status: the full-carrier source is published for independent review and strict compilation.**
-The `face-pregluing` action remains **Open** until the combined five-root run,
-executed exhaustive audit and complete contract review are accepted. No
-downstream analytic action is closed by this report.
+**Status: exact-source strict compilation and independent evidence inspection accepted.**
 
-The generic construction has already passed exact-source strict verification
-and independent artifact review; it was merged by [PR #46](https://github.com/gexahedron/unit-vector-flows-lean/pull/46)
+The accepted mathematical source is `a1605d5dd391ea0340fd0f830a7bee8591174c8c`.
+The five-root strict run [47730155917](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47730155917), job
+`146337430547`, used reviewed helper `e16e4fad4414f3f4d5658ab8aa65749ffc03fa1c`.
+Independent success-artifact inspection
+[47733749284](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47733749284), job `146348855032`,
+checked artifact `16022850984` with SHA-256
+`b77d3b03ffbcef23cd61a9c5b4e1c61da4b242f9f2d5f785ad36aa8e66425085` and accepted the source, compiler,
+receipt/output and executed audit bindings.
+
+The executed paper audit covers **103 actual originating declarations**, including
+15 private declarations, across four implementation modules. Its required table
+contains **62 public heads: twelve definitions and 50 theorems**. Every originating
+private/generated declaration was checked recursively; only `propext`,
+`Classical.choice` and `Quot.sound` occur. The authoritative
+[accepted evidence](native-disc-face-preglue-paper-accepted.json) retains the exact
+identity, five root receipts, four origin records and successful inspection result.
+The [paper record](native-disc-face-preglue-paper.json) retains the mathematical
+bindings and historical attempts.
+
+**Blueprint disposition:** The full original-carrier `face-pregluing` contract is established. Blueprint status promotion is recorded separately after this documentation and unchanged proof-source integration.
+This record accepts only the raw geometric construction described below.
+Downstream analytic actions remain separate.
+
+The generic construction was accepted and merged by
+[PR #46](https://github.com/gexahedron/unit-vector-flows-lean/pull/46)
 at `5bbd270d15f4296aaee5da176d3b9e7206e350a2`.
 Its accepted mathematical source is
 `cf710d3af9bc60c29540c1d7a9389e6eb9c5884b`.
@@ -22,10 +42,9 @@ See [generic acceptance](native-disc-face-preglue-accepted.json).
 | [NativeDiscFacePreglueTrineFibre.lean](../../JainFirst/Native/NativeDiscFacePreglueTrineFibre.lean) | Complete endpoint fibres of the same selected trine datum, without a critical-configuration premise | 12: 2 definitions, 10 theorems |
 | [NativeDiscFacePregluePaperAudit.lean](../../JainFirst/Native/NativeDiscFacePregluePaperAudit.lean) | Exhaustive actual-origin and recursive axiom audit of all four adapters | 4 origins, 62 required public heads |
 
-The 62-head inventory contains twelve definitions and 50 theorems. This is a
-source inventory, not an executed compiler result. The accompanying
-[JSON record](native-disc-face-preglue-paper.json) gives every required name,
-kind and exact source SHA-256.
+The executed 62-head inventory contains twelve definitions and 50 theorems.
+The accompanying [JSON record](native-disc-face-preglue-paper.json) binds
+every required name, kind and exact source SHA-256 to the accepted run.
 
 ## Full original ordinary-stage fibres
 
@@ -121,77 +140,82 @@ calculation.
 
 ## Strict verification and independent review
 
-The expanded audit directly publicly imports and directly imports all
-declarations from each of the four implementation modules. The explicit
-table checks 62 required heads for their actual owner, public visibility
-and `ConstantInfo` kind, including both fibre abbreviations as definitions.
-An independent inventory covers every declaration originating in these
-modules, including private and generated declarations, and recursively
-permits only `propext`, `Classical.choice` and `Quot.sound`.
+The audit directly publicly imports and directly imports all declarations
+from each of the four implementation modules. Its explicit table checks
+all 62 required heads for actual owner, public visibility and
+`ConstantInfo` kind, including both fibre abbreviations as definitions.
+The actual-origin scan includes every private and generated declaration
+and recursively permits only `propext`, `Classical.choice` and `Quot.sound`.
 
-Per-declaration records, four origin summaries and the aggregate summary
-must be bound to an accepted strict compiler run and its exact source,
-import closure, output artifacts and audit-log hashes. Source review alone
-does not provide that acceptance.
+The independent inspector authenticated all 7,372 manifest files and bound
+the per-declaration records, four origin summaries and aggregate summary
+to the same exact source, import closure, compiler/configuration, 30 output
+parts and audit-log hashes. It checked 2,808 project receipt input bindings
+and ten recursively reconstructed source certificates. All five owned roots
+were freshly compiled with `-DwarningAsError=true`; the four implementation
+logs are empty. The audit-log SHA-256 is
+`2d25eb791cd953585376180c7d7df06ebfca46b92dfd1402ebb8c2bfba6cd261`.
 
-The ordinary and retained-trine sources have independent full-contract
-reviews. The two added full-carrier adapters have independent root and
-sibling reviews. The prior 58-head combined audit passed independent review; the 62-head
-inventory adds only the two exact carrier bridges and their two side lemmas.
-This repair and its expanded audit await independent source review and a
-fresh strict run. The isolated verification helper under `04dd-disc-paper` must
-pin the combined immutable source and freshly compile all five roots.
-It preserves the authenticated checkpoint's compiler/source/import/output
-and recursive replay guards. The earlier three-root run at
-`7e422bf6bc05703b8f57d2dc6367355d00a7695f`
-([run 47715807500](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47715807500))
-failed at the ordinary adapter before either remaining root was reached.
-It found ambiguous `Pairwise`/`closedStrip` names and elaboration of an
-additive Maslov homomorphism as a function with a dependent domain. The
-repair qualifies the original namespaces and explicitly applies that same
-original homomorphism. It changes no mathematical statement, input or
-required declaration head. Thirty-four prerequisite modules passed and
-were exported separately; no paper root was accepted by this attempt.
-A new combined five-root run is required.
+The inspected closure contains 11,100 modules, including 8,292 inherited
+external modules. The inspector does not independently recompile inherited
+project or official external foundations. Current-source, input/receipt and
+changed-descendant replay guards bind the accepted result; these boundaries
+are retained explicitly in the authoritative evidence record.
 
-Source review also simplified the Boolean case split in
-`trineNode_sideCoordinate` after the retained boundary-point rewrite.
-It removes an unnecessary branch equality from the `simp` arguments and
-changes no statement or required public head. This is preventive source
-cleanup: the initial run never reached Trine, so no Trine compiler
-diagnostic or acceptance is claimed.
+All four geometric adapters and the final 62-head audit received independent
+source/full-contract review. The Faces consumer repair retains the original
+non-exposed carrier through exact identity/construction bridges and canonical
+Boolean-index transport. Its public equalities use ordinary propositional
+proofs. The original owner, all old public heads and mathematical premises
+remain unchanged. No unsafe reducibility override or warning suppression
+was introduced.
 
-The next five-root attempt at
-`b3ce68823a326df31d95b6f30b58683eebecc198`
-([run 47718972594](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47718972594))
-completed the repaired Ordinary strict compilation and then stopped at
-Faces. The observed Faces errors concern projection and constructor
-elaboration for the non-exposed original `StationaryBubbleAt` definition.
-The owner was already imported with `import all`; public declaration
-headers still cannot unfold that owner's non-exposed body.
+## Historical attempts and resource recovery
 
-The consumer-only repair uses the two exact data bridges described above,
-with two private inverse proofs and two public side lemmas. It preserves
-the original face input, all geometric conclusions and all previous public
-heads. Only the dependent label equalities gain explicit canonical
-transport. The shared owner and the dependency replay policy are unchanged.
-No unsafe reducibility option or compiler-warning suppression is used.
-The observed Ordinary completion is not acceptance of the combined paper
-artifact; Faces and the remaining roots require a new exact-source run.
-The action and executed-audit acceptance remain pending.
+The failures below are historical. They are not the current acceptance
+disposition. Only the final run and its independently inspected evidence
+support the acceptance recorded at the top of this report.
+
+| Run | Immutable source | Observed outcome and response |
+| --- | --- | --- |
+| [47715807500](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47715807500) | `7e422bf6` | Ordinary stopped on namespace ambiguity and dependent Maslov-function elaboration; 34 prerequisites compiled, no paper root did. The repair qualified the original namespaces and explicitly applied the same homomorphisms. |
+| [47718972594](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47718972594) | `b3ce6882` | Ordinary compiled strictly; Faces stopped at the original carrier's module-transparency boundary. Exact consumer data bridges and canonical side-label transport repaired that boundary without changing the original owner. |
+| [47721409636](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47721409636) | `9f3a2563` | Ordinary compiled strictly; Faces stopped at six exported definitional-equality registrations. The same six statements received ordinary propositional proof bodies. |
+| [47722802733](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47722802733) | `a1605d5d` | 661 fresh modules compiled, including strict Ordinary, Faces and TrineFibre. An inherited prerequisite hit the sole source-bound kernel memory limit; Trine and PaperAudit were not reached. No mathematical source change followed this resource diagnostic. |
+| [47730155917](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47730155917) | `a1605d5dd391ea0340fd0f830a7bee8591174c8c` | All five roots compiled freshly with strict warnings; 38 modules compiled in total and all 23 bounded inherited-memory retries succeeded. The complete four-origin audit passed; independently inspected evidence supplies the current acceptance. |
+
+The retained-Trine Boolean proof cleanup was reviewed before its first
+compilation; it did not respond to an observed Trine error. It changed
+neither the statement nor the required declaration inventory.
+
+Before the final resumed run, inspector
+[47729803115](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47729803115),
+job `146336321379`, authenticated checkpoint artifact `16020835389`:
+26,497 inventoried files, 3,234 successful receipts and 19,404 output parts.
+The failed `RoundGraphRelativeRealizedStripChart` module was excluded.
+That inspection reported transfer integrity only, with mathematical
+acceptance explicitly false.
+
+The resumed helper admitted the exact kernel memory diagnostic only for
+the named inherited source. All owned-target exclusions, source/import
+snapshots, log hashes, compiler recipes, one-retry limits and strict
+success requirements were retained. Every restored module remained subject
+to current-source, actual-import, compiler/configuration, six-output and
+changed-descendant replay guards. These resource and transport checks did
+not replace the final strict result or its independent success inspection.
 
 ## Raw construction and downstream obligations
 
 The raw action asks for actual pregluings at the required marked minimal-disc
-boundary configurations. The full native carrier, every original ordinary
-stage and all selected trine endpoint fibres are now covered in the source;
-the direct retained-disc adapter also preserves an already selected
-critical configuration. Its acceptance is pending strict compilation,
-the executed audit and complete blueprint contract/prerequisite review.
+boundary configurations. The construction covers the full native carrier,
+every original ordinary stage and all selected trine endpoint fibres.
+The direct retained-disc adapter also preserves an already selected critical
+configuration. The blueprint disposition above records the separate complete
+contract/prerequisite review for this raw construction.
 
 Weighted-section and native-gauge membership, quantitative weighted
 residual estimates, smoothing class and energy, nonlinear correction,
 coherence needed by corrected families, collars, exhaustion and
 full-building convergence remain separate mathematical obligations.
-Their statuses are unchanged. They should not be mistaken for additional
-premises already supplied by these raw trial maps.
+Their statuses are unchanged. These raw trial maps do not supply those
+additional conclusions.
