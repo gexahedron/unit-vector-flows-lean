@@ -93,9 +93,10 @@ theorem postcomposeContinuationGauge_zeroth_eq_of_eventually_identity
       intro v
       exact DFunLike.congr_fun
         (hheld.mfderiv_eq (I := 𝓘(ℝ, Point)) (I' := I)) v
+    let J (y : M) : E →L[ℝ] E := D.complexStructure.tangentEndomorphism (z, y)
+    let X (y : M) : E := form.hamiltonianVectorField (fun p ↦ D.hamiltonian (z, p)) y
     let Q (d : Point →L[ℝ] E) (y : M) : E :=
-      d (1, 0) + (D.complexStructure.tangentEndomorphism (z, y) : E →L[ℝ] E)
-        (d (0, 1) - (form.hamiltonianVectorField (fun p ↦ D.hamiltonian (z, p)) y : E))
+      d (1, 0) + J y (d (0, 1) - X y)
     have hQ :
         Q (mfderiv 𝓘(ℝ, Point) I
           (fun w : Point ↦ (S.postcomposeContinuationGauge g).tube (w, x)) z)

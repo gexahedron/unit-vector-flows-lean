@@ -109,7 +109,7 @@ theorem contDiffOn_parameterAmbientHamiltonian [NormedAddCommGroup P] [NormedSpa
   have hMap : ContMDiff (𝓘(ℝ, P × Point).prod I) ((𝓘(ℝ, P).prod 𝓘(ℝ, Point)).prod I) ∞
       (id : (P × Point) × M → (P × Point) × M) :=
     (hClock.comp contMDiff_fst).prodMk contMDiff_snd
-  have hK : ContMDiff (𝓘(ℝ, P × Point).prod I) 𝓘(ℝ) (∞ + 1)
+  have hK : ContMDiff (𝓘(ℝ, P × Point).prod I) 𝓘(ℝ) ((∞ : ℕ∞ω) + 1)
       (Function.uncurry (fun (t : P × Point) (x : M) ↦ (D t.1).hamiltonian (t.2, x))) :=
     (hH.comp hMap).of_le (by simp)
   have hX : ContMDiff (𝓘(ℝ, P × Point).prod I) I.tangent ∞ X :=
@@ -324,9 +324,12 @@ theorem compact_coefficients_of_retained_readout
       (∀ p ∈ compactNeckNeighborhood T₀, ∀ z ∈ openStrip, ∀ x ∈ ball (0 : FibreOf(Edge)) S.radius,
         F (p, background z, x) = S.continuationZerothResidualInFrame
           (selectedCompactRelativeData Qf Qr bf br p.1 p.2) z x) := by
-  let D (p : Parameter) := selectedCompactRelativeData Qf Qr bf br p.1 p.2
-  let J := Coefficients.parameterAmbientStructure i normalize D
-  let XH := Coefficients.parameterAmbientHamiltonian i normalize D
+  let D : Parameter → ContinuationData (sphereProductForm (Dart Edge)) :=
+    fun p ↦ selectedCompactRelativeData Qf Qr bf br p.1 p.2
+  let J : (Parameter × Point) × A → A →L[ℝ] A :=
+    Coefficients.parameterAmbientStructure i normalize D
+  let XH : (Parameter × Point) × A → A :=
+    Coefficients.parameterAmbientHamiltonian i normalize D
   have hJ : ContDiffOn ℝ ∞ J (univ ×ˢ O) :=
     Coefficients.contDiffOn_parameterAmbientStructure i normalize D hO hi hN
       (selectedCompactRelativeData_jointSmooth_structure Qf Qr bf br)
@@ -334,26 +337,35 @@ theorem compact_coefficients_of_retained_readout
     Coefficients.contDiffOn_parameterAmbientHamiltonian i normalize D
       (sphereProductForm_isSymplectic (Dart Edge)).isNondegenerate hi hN
       (selectedCompactRelativeData_jointSmooth_hamiltonian Qf Qr bf br)
-  let G := Coefficients.parameterPrincipal readout clock J
-  let F := Coefficients.parameterZeroth readout clock J XH
+  let G : Parameter × (Jet(X) × FibreOf(Edge)) → FibreOf(Edge) →L[ℝ] FibreOf(Edge) :=
+    Coefficients.parameterPrincipal readout clock J
+  let F : Parameter × (Jet(X) × FibreOf(Edge)) → FibreOf(Edge) :=
+    Coefficients.parameterZeroth readout clock J XH
   obtain ⟨hG, hF⟩ := Coefficients.contDiffOn_parameterCoefficients readout clock hr hc hJ hXH
   have hCoeffs (p : Parameter) (hp : p ∈ compactNeckNeighborhood T₀)
       (z : Point) (hz : z ∈ openStrip) (x : FibreOf(Edge)) (hx : x ∈ ball 0 S.radius) :
       G (p, background z, x) = S.continuationPrincipalInFrame (D p) z x ∧
         F (p, background z, x) = S.continuationZerothResidualInFrame (D p) z x := by
-    have hzC := Ioo_subset_Icc_self hz
+    have hzC : z ∈ Floer.closedStrip := Ioo_subset_Icc_self hz
     have hI : Injective (vertical readout (χ z, x)) := by
-      have h := (hDomain ⟨hBg (subset_closure (mem_range_self z)), hx⟩).1
-      change Injective (vertical readout ((background z).1, x)) at h
+      have hBgz : background z ∈ U :=
+        hBg (show background z ∈ closure (range background) from
+          subset_closure (mem_range_self z))
+      have hProduct : (background z, x) ∈ U ×ˢ ball (0 : FibreOf(Edge)) S.radius :=
+        ⟨hBgz, hx⟩
+      have hDom : (background z, x) ∈ domain readout O := hDomain hProduct
+      have h : Injective (vertical readout ((background z).1, x)) := hDom.1
       simpa only [hJet z hzC] using h
-    have hTail := compact_exact_local_tails Qf Qr bf br T₀ hp p.2
+    have hTail : (D p).ExactOnStripData Dminus (sourceTails (|T₀| + 2)) :=
+      compact_exact_local_tails Qf Qr bf br T₀ hp p.2
     have hCap (w : Point) (y : TargetOf(Edge)) :
         (D p).hamiltonian ((continuationBoundedLength (|T₀| + 2) w.1, w.2), y) =
             (D p).hamiltonian (w, y) ∧
           (D p).complexStructure.tangentEndomorphism
             ((continuationBoundedLength (|T₀| + 2) w.1, w.2), y) =
             (D p).complexStructure.tangentEndomorphism (w, y) :=
-      (D p).coefficients_at_boundedLength (by positivity)
+      (D p).coefficients_at_boundedLength
+        (P := Dminus) (Q := Dminus) (R := |T₀| + 2) (by positivity)
         ⟨fun s hs ↦ hTail.hamiltonian s (Or.inl hs),
           fun s hs ↦ hTail.complexStructure s (Or.inl hs)⟩
         ⟨fun s hs ↦ hTail.hamiltonian s (Or.inr hs),
