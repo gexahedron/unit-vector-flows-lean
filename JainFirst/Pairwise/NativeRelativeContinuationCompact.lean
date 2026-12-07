@@ -36,7 +36,7 @@ set_option maxHeartbeats 1800000
 
 local notation "R2" => ℝ × ℝ
 local notation "S" => 𝓘(ℝ, R2)
-local notation "P" => 𝓘(ℝ).prod S
+local notation "P" => (𝓘(ℝ).prod S)
 
 variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
