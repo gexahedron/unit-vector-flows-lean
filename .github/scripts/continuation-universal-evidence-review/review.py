@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent review of a completed seven-root hosted evidence artifact.
+"""Independent review of a completed nine-root hosted evidence artifact.
 
 No compiler is started. Every project source, receipt, dependency binding, new
 output artifact and audit record is checked. Official external caches remain an
@@ -187,16 +187,16 @@ def main(args):
             return unique_json(archive.read(name))
         def sha(name):
             return manifest["files"][name]["sha256"]
-        require(manifest["candidate_complete"] is True, "No complete seven-root candidate")
+        require(manifest["candidate_complete"] is True, "No complete nine-root candidate")
         candidate = read("continuation-universal-acceptance-candidate.json")
         require(candidate["status"] == "strict-checks-complete-independent-review-required",
                 "Unexpected candidate status")
         spec = read("helpers/expected-sources.json")
         proof, targets = spec["source_commit"], spec["targets"]
         expected_targets = {"JainFirst.Pairwise.NativeSelectedContinuationUniversal" + suffix
-                            for suffix in ("", "Tests", "Geometry", "Parameters", "Directions", "Targets", "Audit")}
-        require(len(targets) == 7 and set(targets) == expected_targets and candidate["targets"] == targets,
-                "Exact seven-root inventory differs")
+                            for suffix in ("", "Tests", "Geometry", "Parameters", "Directions", "Targets", "Readout", "Actual", "Audit")}
+        require(len(targets) == 9 and set(targets) == expected_targets and candidate["targets"] == targets,
+                "Exact nine-root inventory differs")
         require(candidate["proof_source_commit"] == proof == manifest["source_commit"] == pin["proof_source_commit"],
                 "Proof source pins differ")
         require(str(run["id"]) == candidate["run_id"] == manifest["run_id"]
@@ -388,7 +388,9 @@ def main(args):
         audit_text = archive.read("logs/" + audit_module + ".log").decode()
         audit = parser.validate_log(audit_text, audit_spec)
         audit["audit_module"] = audit_module
-        require(audit["required_public"] == 35 and len(audit["origins"]) == 6, "Six-origin/35-head audit differs")
+        require(audit["required_public"] == 42 and len(audit["origins"]) == 8
+                and audit["required_theorems"] == 34 and audit["required_definitions"] == 8,
+                "Eight-origin/42-head audit or declaration kinds differ")
         require(read("audit-summary.json") == candidate["actual_origin_audit"] == [audit]
                 and candidate["audit_summary_sha256"] == sha("audit-summary.json"), "Audit summary differs")
         marker = audit_spec["audit_record_prefix"] + " "
@@ -411,8 +413,8 @@ def main(args):
                     "External bootstrap command/log binding differs: " + command["name"])
         classes = collections.Counter((str(row["ciExecution"]["GITHUB_RUN_ID"]), row["warningAsError"])
                                       for name, row in receipts.items() if name not in targets)
-        report = {"schema": "native-continuation-universal-independent-hosted-build/v1",
-            "status": "independently-reviewed-seven-root-strict-success", "proof_source_commit": proof,
+        report = {"schema": "native-continuation-universal-independent-hosted-build/v2",
+            "status": "independently-reviewed-nine-root-strict-success", "proof_source_commit": proof,
             "provider": {"repository": REPOSITORY, "run_id": run["id"], "run_attempt": run["run_attempt"],
                 "run_conclusion": run["conclusion"], "helper_commit": run["head_sha"],
                 "workflow_event_commit": candidate["workflow_commit"], "artifact_id": artifact["id"],
@@ -432,7 +434,7 @@ def main(args):
             "axiom_audit": {"summary": audit_summary, "origins": audit["origins"],
                 "required_heads": audit_spec["required_heads"], "all_originating_declarations": audit_rows,
                 "log_sha256": sha("logs/" + audit_module + ".log"),
-                "scope": "Compiled exact-origin enumeration includes all private/generated declarations; the pinned Lean audit checks kinds and visibility of all 35 required exported heads."},
+                "scope": "Compiled exact-origin enumeration includes all private/generated declarations; the pinned Lean audit checks kinds and visibility of all 42 required exported heads."},
             "foundation": {"project_modules": len(project), "external_modules": len(external),
                 "recursively_bound_project_receipts": len(receipts),
                 "project_sources_checked_against_immutable_git_tree": len(project),
@@ -447,7 +449,7 @@ def main(args):
                 "exact_import_inventory_sha256": sha("exact-import-closure.json"),
                 "source_configuration_before_sha256": sha("ci-bootstrap/source-config-before.json"),
                 "source_configuration_after_sha256": sha("ci-bootstrap/source-config-after.json"),
-                "scope": "Every project receipt is recursively bound to exact current source/configuration, compiler recipe, child outputs and compiler log. All seven owned roots are fresh warnings-as-errors invocations with all six exported artifacts independently hashed. Official pinned external caches remain inherited: their inventory and source/configuration provenance are checked, but their proof kernels were not independently replayed by this reviewer."}}
+                "scope": "Every project receipt is recursively bound to exact current source/configuration, compiler recipe, child outputs and compiler log. All nine owned roots are fresh warnings-as-errors invocations with all six exported artifacts independently hashed. Official pinned external caches remain inherited: their inventory and source/configuration provenance are checked, but their proof kernels were not independently replayed by this reviewer."}}
         preserve(archive, manifest, report, project, nodes, sources, outputs, args.output)
         print("CONTINUATION_EVIDENCE_REVIEW_SUCCESS " + json.dumps(
             {"source_commit": proof, "producer_run_id": run["id"], "targets": len(target_rows),
@@ -505,7 +507,7 @@ def preserve(archive, manifest, report, project, nodes, sources, outputs, destin
     put(durable_path, durable_raw)
     report["full_evidence"] = {"authenticated_artifact": report["provider"],
         "durable_repository_manifest": durable_path, "durable_manifest_sha256": sha_bytes(durable_raw),
-        "scope": "The repository-ready bundle retains all seven readable receipts/logs, exhaustive audit summary and rows, provider/preparation records, and exact recursive project receipts/logs in compressed form. The larger hosted artifact contains additional external/source inventories and follows the recorded provider expiration. No compiled dependency cache is copied."}
+        "scope": "The repository-ready bundle retains all nine readable receipts/logs, exhaustive audit summary and rows, provider/preparation records, and exact recursive project receipts/logs in compressed form. The larger hosted artifact contains additional external/source inventories and follows the recorded provider expiration. No compiled dependency cache is copied."}
     report_path = "blueprint/evidence/native-continuation-universal-build.json"
     put(report_path, pretty(report))
     (destination / "paths.json").write_text(json.dumps(sorted(files), indent=2) + "\n")

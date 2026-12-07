@@ -3,7 +3,7 @@
 
 This program never commits, pushes, fetches, changes a Git ref, or runs Lean. It
 requires a clean exact integration checkout and already independently accepted
-seven-root evidence. It changes only the named action and its review/rendering
+nine-root evidence. It changes only the named action and its review/rendering
 metadata, runs the repository's ordinary blueprint builder, and exports an
 explicit file list for separate human review and compare-and-swap publication.
 """
@@ -37,7 +37,7 @@ STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 COMPILER = "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
 MODULE_PREFIX = "JainFirst.Pairwise.NativeSelectedContinuationUniversal"
 TARGETS = {MODULE_PREFIX + suffix for suffix in
-           ("Tests", "Geometry", "Parameters", "Directions", "", "Targets", "Audit")}
+           ("Tests", "Geometry", "Parameters", "Directions", "", "Targets", "Readout", "Actual", "Audit")}
 FROZEN = {"blueprint/" + name for name in
           ("frozen.json", "frozen_layout.json", "layout_areas.json", "frozen.lock.json")}
 METADATA = {
@@ -95,6 +95,17 @@ EXPECTED_HEADS = json.loads(r'''{
     "JainFirst.Pairwise.NativeSelectedContinuationUniversal.nativeComplex_readout": "theorem",
     "JainFirst.Pairwise.NativeSelectedContinuationUniversal.nativeContinuationState_interiorTest": "theorem",
     "JainFirst.Pairwise.NativeSelectedContinuationUniversal.surjective_coprod_of_complexTarget": "theorem"
+  },
+  "JainFirst.Pairwise.NativeSelectedContinuationUniversalReadout": {
+    "JainFirst.Pairwise.NativeSelectedContinuationUniversal.nativeState_readout_of_coefficients": "theorem",
+    "JainFirst.Pairwise.NativeSelectedContinuationUniversal.nativeParameter_readout_of_coefficients": "theorem"
+  },
+  "JainFirst.Pairwise.NativeSelectedContinuationUniversalActual": {
+    "JainFirst.Pairwise.NativeSelectedContinuationUniversal.FixedPairUniversalWitness": "definition",
+    "JainFirst.Pairwise.NativeSelectedContinuationUniversal.fixedPairUniversalWitness_of_fredholm": "theorem",
+    "JainFirst.Pairwise.NativeSelectedContinuationUniversal.exists_retainedOrdinaryFixedPairUniversal": "theorem",
+    "JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_baseline_nativeContinuation_universal": "theorem",
+    "JainFirst.Pairwise.NativeCylindricalSelectedComparison.selected_nativeContinuation_universal_of_originalPacketWeight": "theorem"
   }
 }''')
 EXPECTED_ACTION = json.loads(r'''{
@@ -116,10 +127,10 @@ FREDHOLM_STATEMENT = (
     "At every actual solution for K_b, the derivative in the state variable at fixed b "
     "of its retained original continuation section is Fredholm."
 )
-FREDHOLM_HYPOTHESIS = (
-    "Fredholmness of the same original state derivative L at every required zero, "
-    "in the retained section, weight, moving tangent planes, full endpoints and admissible family."
-)
+FREDHOLM_EVIDENCE = "blueprint/evidence/native-continuation-fredholm.json"
+FREDHOLM_EVIDENCE_SHA256 = "bfd9b556e488a3033b18e8773e1c6713135287211cff1912413c747d3cc506f6"
+FREDHOLM_NODE_SHA256 = "5abf7bba018664f66aec547921d899a702a2816867d3c675bec2a9e157cc966d"
+FREDHOLM_PUBLICATION = "ae0d13e1ac292796e55c08a8de2a16f7009a35e2"
 
 def require(condition, message):
     if not condition:
@@ -200,9 +211,9 @@ def checked_bytes(root, relative, record):
 
 def verify_evidence(repo, evidence, expected_head):
     report = read_json(evidence, BUILD_REPORT)
-    require(report["schema"] == "native-continuation-universal-independent-hosted-build/v1"
-            and report["status"] == "independently-reviewed-seven-root-strict-success",
-            "Independent seven-root acceptance is absent")
+    require(report["schema"] == "native-continuation-universal-independent-hosted-build/v2"
+            and report["status"] == "independently-reviewed-nine-root-strict-success",
+            "Independent nine-root acceptance is absent")
     proof = report["proof_source_commit"]
     require(re.fullmatch(r"[0-9a-f]{40}", proof) is not None, "Invalid proof commit")
     require(report["provider"]["repository"] == "gexahedron/unit-vector-flows-lean"
@@ -244,8 +255,8 @@ def verify_evidence(repo, evidence, expected_head):
         checked_bytes(evidence, path, record)
 
     rows = report["targets"]
-    require(len(rows) == 7 and {row["module"] for row in rows} == TARGETS,
-            "Exact seven-root target inventory differs")
+    require(len(rows) == 9 and {row["module"] for row in rows} == TARGETS,
+            "Exact nine-root target inventory differs")
     for row in rows:
         path = module_path(row["module"])
         require(row["source"] == path and row["strict"] is True and row["exit_code"] == 0
@@ -274,7 +285,7 @@ def verify_evidence(repo, evidence, expected_head):
         require(len(row["six_part_artifacts"]) == 6, "Root lacks six checked artifact parts")
 
     audit = report["axiom_audit"]
-    require(audit["required_heads"] == EXPECTED_HEADS, "Required 35 exported heads differ")
+    require(audit["required_heads"] == EXPECTED_HEADS, "Required 42 exported heads differ")
     declarations = audit["all_originating_declarations"]
     require(len({row["name"] for row in declarations}) == len(declarations),
             "Duplicate originating declaration")
@@ -288,12 +299,12 @@ def verify_evidence(repo, evidence, expected_head):
                 "Required export is missing or private")
     summary = audit["summary"]
     derived = {
-        "origins": 6, "required_public": 35, "declarations": len(declarations),
+        "origins": 8, "required_public": 42, "declarations": len(declarations),
         "private": sum(row["private"] for row in declarations),
         "distinct_axioms": sorted({a for row in declarations for a in row["axioms"]}),
     }
     require(summary == derived, "Exhaustive audit totals differ")
-    require(len(audit["origins"]) == 6
+    require(len(audit["origins"]) == 8
             and {row["module"] for row in audit["origins"]} == set(EXPECTED_HEADS),
             "Origin inventory differs")
     for owner, heads in EXPECTED_HEADS.items():
@@ -372,10 +383,10 @@ def verify_evidence(repo, evidence, expected_head):
                 "Recursive source/config/import binding differs: " + name)
     return report, paths, foundation
 
-def review_basis(repo, review, old_action, builder):
-    require(review["schema"] == "native-continuation-universal-contract-review-v1"
+def review_basis(repo, review, old_action, builder, nodes, expected_head):
+    require(review["schema"] == "native-continuation-universal-contract-review-v2"
             and review["verdict"]["mathematicalContract"].startswith("PASS:")
-            and review["verdict"]["publicationStatusRecommendation"] == "conditional",
+            and review["verdict"]["publicationStatusRecommendation"] == "proved",
             "Independent mathematical contract review is absent")
     for field in ("id", "title", "statement", "needs", "witnesses"):
         require(old_action[field] == EXPECTED_ACTION[field] == review["action"][field],
@@ -383,16 +394,54 @@ def review_basis(repo, review, old_action, builder):
     require(review["action"]["reviewedStatus"] == "open"
             and review["action"]["reviewedNodeSha256"] == builder.reviewed_action_digest(old_action),
             "The original Open action differs from its reviewed record")
-    conditions = review["verdict"]["conditionalOn"]
-    require(conditions == [{"node": FREDHOLM, "hypothesis": FREDHOLM_HYPOTHESIS}],
-            "Conditional boundary is not exactly same-L Fredholm")
+    require(review["verdict"]["conditionalOn"] == []
+            and review["verdict"]["soleUnfinishedGeometricInput"] is None,
+            "The reviewed actual attachment retains an unfinished geometric premise")
+    discharged = review["verdict"]["dischargedGeometricInputs"]
+    require(len(discharged) == 1, "Expected exactly one discharged same-state Fredholm input")
+    predecessor = discharged[0]
+    expected_predecessor = {
+        "node": FREDHOLM, "status": "proved", "statement": FREDHOLM_STATEMENT,
+        "witnesses": EXPECTED_ACTION["witnesses"], "nodeSha256": FREDHOLM_NODE_SHA256,
+        "evidencePath": FREDHOLM_EVIDENCE, "evidenceSha256": FREDHOLM_EVIDENCE_SHA256,
+        "publicationCommit": FREDHOLM_PUBLICATION,
+    }
+    require({k: v for k, v in predecessor.items() if k != "attachment"} == expected_predecessor
+            and isinstance(predecessor["attachment"], str) and predecessor["attachment"],
+            "Reviewed same-state Fredholm discharge changed")
+    require(builder.reviewed_action_digest(nodes[FREDHOLM]) == FREDHOLM_NODE_SHA256
+            and sha(safe(repo, FREDHOLM_EVIDENCE).read_bytes()) == FREDHOLM_EVIDENCE_SHA256,
+            "The published Fredholm action or evidence differs from the reviewed predecessor")
+    subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor",
+                    FREDHOLM_PUBLICATION, expected_head], check=True)
+    attachment = review["predecessorAttachmentReview"]
+    require(attachment["publicationCommit"] == FREDHOLM_PUBLICATION
+            and attachment["verdict"].startswith("PASS"),
+            "Independent same-tuple attachment review is absent")
+    for key in ("status", "statement", "witnesses", "nodeSha256", "evidencePath", "evidenceSha256"):
+        require(attachment["sameStateFredholm"][key] == expected_predecessor[key],
+                "Same-state predecessor reviews disagree: " + key)
+    # This record guards the upstream-status narrative, not an added proof prerequisite.
+    zero_charts = attachment["nativeLocalZeros"]
+    require(zero_charts["status"] == nodes["continuation-analysis--native-local-zeros"]["status"] == "proved"
+            and zero_charts["nodeSha256"] == builder.reviewed_action_digest(
+                nodes["continuation-analysis--native-local-zeros"])
+            and zero_charts["evidencePath"] == "blueprint/evidence/native-continuation-zero-charts.json"
+            and zero_charts["evidenceSha256"] == sha(safe(repo, zero_charts["evidencePath"]).read_bytes()),
+            "The separately completed zero-chart record differs from the reviewed status narrative")
+    for key, suffix in (("newReadoutSourceSha256", "Readout"),
+                        ("newActualSourceSha256", "Actual"),
+                        ("expandedAuditSourceSha256", "Audit")):
+        path = module_path(MODULE_PREFIX + suffix)
+        require(attachment[key] == review["sourceSha256"][path] == sha(safe(repo, path).read_bytes()),
+                "Same-tuple attachment source differs: " + path)
     require(set(review["policySha256"]) == POLICIES, "Reviewed policy inventory differs")
     for path, digest in review["policySha256"].items():
         require(sha(safe(repo, path).read_bytes()) == digest, "Reviewed policy pin is stale: " + path)
     for path, digest in review["sourceSha256"].items():
         require(sha(safe(repo, path).read_bytes()) == digest, "Source review pin is stale: " + path)
     public = review["publicApiReview"]
-    require(len(public) == review["sourceDeclaredPublicApiCount"] == 35, "Public source review is incomplete")
+    require(len(public) == review["sourceDeclaredPublicApiCount"] == 42, "Public source review is incomplete")
     flat = {(owner, name, kind) for owner, heads in EXPECTED_HEADS.items() for name, kind in heads.items()}
     observed = set()
     for row in public:
@@ -404,7 +453,7 @@ def review_basis(repo, review, old_action, builder):
                 and re.search(r"\b(?:theorem|def)\s+" + re.escape(row["declaration"].split(".")[-1]) + r"\b",
                               lines[row["line"] - 1]) is not None, "Public review line is stale")
     require(observed == flat, "Source-reviewed public head inventory differs")
-    return conditions
+    return discharged
 
 def main(args):
     repo, evidence, output = (p.resolve() for p in (args.repo, args.evidence_output, args.output))
@@ -430,7 +479,7 @@ def main(args):
             "Duplicate graph action")
     require(ACTION in nodes and FREDHOLM in nodes and nodes[ACTION]["status"] == "open"
             and candidates[ACTION] == nodes[ACTION], "Original owned action is not the same Open record")
-    require(nodes[FREDHOLM]["status"] in {"open", "conditional"}
+    require(nodes[FREDHOLM]["status"] == "proved"
             and nodes[FREDHOLM]["statement"] == FREDHOLM_STATEMENT
             and nodes[FREDHOLM]["witnesses"] == EXPECTED_ACTION["witnesses"],
             "Same-L Fredholm status/scope changed; independent review is required")
@@ -452,7 +501,7 @@ def main(args):
     spec = importlib.util.spec_from_file_location("continuation_actual_blueprint_builder", repo / "blueprint/build.py")
     builder = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(builder)
-    conditions = review_basis(repo, review, old_action, builder)
+    discharged = review_basis(repo, review, old_action, builder, nodes, args.expected_head)
 
     coordination = safe(repo, "blueprint/coordination.md").read_text()
     paragraphs = coordination.split("\n\n")
@@ -471,11 +520,11 @@ def main(args):
     }
     history_raw = pretty(history)
     integration = {
-        "date": "2026-12-06", "actions": [ACTION], "statusChanges": {ACTION: "open -> conditional"},
+        "date": "2026-12-06", "actions": [ACTION], "statusChanges": {ACTION: "open -> proved"},
         "proofSourceCommit": report["proof_source_commit"], "integrationHead": args.expected_head,
         "previousRecords": "atomic/history/native-continuation-universal-before.json",
         "verification": BUILD_REPORT, "contractReview": CONTRACT_REVIEW, "referee": REFEREE,
-        "conditionalOn": copy.deepcopy(conditions), "statementsInputsWitnessesUnchanged": True,
+        "dischargedGeometricInputs": copy.deepcopy(discharged), "statementsInputsWitnessesUnchanged": True,
         "addedActions": [], "retiredActions": [], "arrowsAdded": 0, "arrowsRemoved": 0,
         "frozenGraphFilesUnchanged": sorted(FROZEN), "statusCountsBefore": before_counts,
         "allCompiledProjectSourcesMatchIntegration": len(foundation["project_modules"]),
@@ -483,22 +532,24 @@ def main(args):
         "originAudit": copy.deepcopy(report["axiom_audit"]["summary"]),
     }
     action = nodes[ACTION]
-    action["status"] = "conditional"
-    action["conditionalOn"] = copy.deepcopy(conditions)
+    action["status"] = "proved"
+    action.pop("conditionalOn", None)
     action["files"] = [module_path(name) for name in sorted(TARGETS)] + [
         "JainFirst/Pairwise/HamiltonianImageContinuationUniversal.lean"]
     action["evidence"] = (
         "The original native continuation derivative is universally onto at the retained zero centre "
-        "for every actual native pair (a0,u), conditional only on L.IsFredholm for that same original "
-        "state block. The seven NativeSelectedContinuationUniversal sources prove the actual weighted "
+        "for every actual native pair (a0,u). The eight implementation sources prove the actual weighted "
         "interior tests, intrinsic coefficient regularity and square identity, continuity of the same "
         "frame, literal Hilbert-parameter derivative, and common-support approximation in the closure "
         "of the actual B range. Concrete consumers retain compact sphere products and both baseline/"
         "selected moving comparisons with the original K.family, full chords, tracks, positive weight "
-        "and tangent planes. The section predecessor exports hMap, hState, hParam and hDeriv; no new "
-        "test, regularity or target-surjectivity premise remains. Separate native weak-zero recovery, "
-        "regular-member selection, geometric index, compactification and gluing are not asserted. "
-        "Exact seven-root strict acceptance and exhaustive six-origin/35-public-head standard-axiom "
+        "and tangent planes. Readout derives the two physical block formulas from the retained "
+        "coefficient record. Actual consumes each proved Fredholm witness once, preserving its section, "
+        "L, B and every original witness fact; derivative uniqueness identifies the same parameter "
+        "block. Its concrete conclusions have no additional Fredholm, test, regularity or target-"
+        "surjectivity premise. This action does not supply regular-member selection, geometric index, "
+        "compactification or gluing. "
+        "Exact nine-root strict acceptance and exhaustive eight-origin/42-public-head standard-axiom "
         "audit: blueprint/evidence/native-continuation-universal-build.json. Independent full-contract "
         "and paper review: native-continuation-universal-contract-review.json and "
         "native-continuation-universal-referee.md."
@@ -507,15 +558,15 @@ def main(args):
         if node["id"] == ACTION:
             catalogue["nodes"][index] = copy.deepcopy(action)
     after_counts = dict(collections.Counter(node["status"] for node in nodes.values()))
-    require(after_counts.get("proved", 0) == before_counts.get("proved", 0)
+    require(after_counts.get("proved", 0) == before_counts.get("proved", 0) + 1
             and after_counts.get("open", 0) == before_counts.get("open", 0) - 1
-            and after_counts.get("conditional", 0) == before_counts.get("conditional", 0) + 1,
+            and after_counts.get("conditional", 0) == before_counts.get("conditional", 0),
             "Unexpected status-count change")
     integration["statusCountsAfter"] = after_counts
     catalogue.setdefault("sourceEvidence", {})["nativeContinuationUniversal"] = {
         "current": True, "evidence": "evidence/native-continuation-universal-build.json",
-        "source": "Seven fresh strict roots and independently checked exhaustive actual-origin audit.",
-        "scope": "The original compact and selected moving sections, conditional on their exact same-L Fredholm input.",
+        "source": "Nine fresh strict roots and independently checked exhaustive actual-origin audit.",
+        "scope": "The original compact and baseline/selected moving sections, attached to their proved same-witness Fredholm constructors.",
         "records": [
             {"path": row["source"], "sourceSha256": row["source_sha256"],
              "activeSupport": [] if row["module"].endswith("Audit") else [ACTION],
@@ -531,6 +582,10 @@ def main(args):
         "nativeContinuationState_interiorTest", "framedResidual_hasFDerivAt", "nativeParameter_readout",
         "exists_HamiltonianDirection_mem_closure_range",
         "contDiffOn_continuationCoefficients", "continuousOn_frame_zero_complex",
+        "nativeState_readout_of_coefficients", "nativeParameter_readout_of_coefficients",
+        "FixedPairUniversalWitness", "fixedPairUniversalWitness_of_fredholm",
+        "exists_retainedOrdinaryFixedPairUniversal", "exists_baseline_nativeContinuation_universal",
+        "selected_nativeContinuation_universal_of_originalPacketWeight",
     }
     checks = [
         {"path": row["path"], "declaration": row["declaration"], "line": row["line"],
@@ -553,9 +608,10 @@ def main(args):
     audit["nativeContinuationUniversal"] = copy.deepcopy(integration)
     references["nodes"][ACTION]["note"] = (
         "The exact original-section application is checked in native-continuation-universal-build.json "
-        "and its independent contract/referee reviews. Only Fredholmness of the same original state "
-        "operator remains conditional; actual tests, frame/coefficients, permitted parameter derivative "
-        "and supported-direction approximation are derived for the retained family."
+        "and its independent contract/referee reviews. The exact proved Fredholm predecessor is "
+        "consumed once, preserving its section and state/parameter blocks. Actual tests, frame/"
+        "coefficients, permitted parameter derivative and supported-direction approximation are "
+        "derived for the retained family; the recovered physical readouts identify those same blocks."
     )
     manifest["preserved"]["atomic/history/native-continuation-universal-before.json"] = sha(history_raw)
     manifest["nativeContinuationUniversal"] = copy.deepcopy(integration)
@@ -570,41 +626,54 @@ def main(args):
         manifest["counts"][key] = value
 
     acceptance = {
-        "status": "independently-accepted-exact-seven-root-build",
+        "status": "independently-accepted-exact-nine-root-build",
         "proofSourceCommit": report["proof_source_commit"], "integrationHead": args.expected_head,
         "buildReport": BUILD_REPORT, "buildReportSha256": sha(safe(evidence, BUILD_REPORT).read_bytes()),
-        "strictRoots": 7, "originAudit": report["axiom_audit"]["summary"],
+        "strictRoots": 9, "originAudit": report["axiom_audit"]["summary"],
         "projectClosureSourcesMatched": len(foundation["project_modules"]),
         "rootConfigurationSha256": report["configuration_files"],
         "sameStateFredholmStatus": nodes[FREDHOLM]["status"],
-        "blueprintDisposition": "conditional", "conditionalOn": copy.deepcopy(conditions),
+        "blueprintDisposition": "proved", "conditionalOn": [],
+        "dischargedGeometricInputs": copy.deepcopy(discharged),
         "scope": "Fresh strict roots, exhaustive origin/export audit, independent artifact/receipt review, and exact integration source/configuration matching; pinned external kernels remain the recorded inherited foundation.",
     }
     review["finalAcceptance"] = acceptance
     review["verificationStatus"]["strictBuild"] = (
-        "PASS: all seven exact current roots passed fresh warnings-as-errors compiler invocations; "
+        "PASS: all nine exact current roots passed fresh warnings-as-errors compiler invocations; "
         "their receipts, six artifact parts and unchanged inputs were independently checked. See " + BUILD_REPORT)
     review["verificationStatus"]["compiledExhaustiveAudit"] = (
-        "PASS: exact six-origin/35-required-public-head audit, with recursive axioms restricted to "
+        "PASS: exact eight-origin/42-required-public-head audit, with recursive axioms restricted to "
         "propext, Classical.choice and Quot.sound; see the independent build report.")
     review["verificationStatus"]["metadataChangedByThisReview"] = False
     review["verificationStatus"]["separateBlueprintIntegration"] = INTEGRATION_REPORT
     review["independentReviewOfAuthoredComponents"]["verdict"] = (
         "PASS source-level independent mathematical review; the exact current sources also passed "
-        "the separate seven-root strict build and exhaustive audit recorded in " + BUILD_REPORT)
+        "the separate nine-root strict build and exhaustive audit recorded in " + BUILD_REPORT)
     review["auditSourceReview"]["status"] = (
         "PASS: the independently source-reviewed audit program also passed its exact strict execution; "
         "the separate build report records every originating declaration and required export.")
+    review["predecessorAttachmentReview"]["verdict"] = (
+        "PASS: the independent same-tuple attachment and original-action contract review is now "
+        "supported by the exact nine-root strict build and exhaustive audit in " + BUILD_REPORT
+        + "; all compiled project sources and the exact proved Fredholm predecessor match this "
+        "integration checkout. The previous pending source-review record is preserved in " + HISTORY)
+    regular_selection = [row for row in review["zeroCentreScopeReview"]["basis"]
+                         if row["action"] == "continuation-regularity"]
+    require(len(regular_selection) == 1, "Regular-selection scope review is absent or ambiguous")
+    regular_selection[0]["relationship"] = (
+        "Consumes both universal-onto and native-local-zeros. The zero-chart identification was "
+        "proved separately upstream; selecting one regular continuation member remains its own action.")
     start = old_referee.index("## Review status\n\n")
     next_section = old_referee.index("The " + chr(96) + "paper_frontier" + chr(96), start)
     summary = report["axiom_audit"]["summary"]
     current_referee = old_referee[:start] + (
         "## Review status\n\n"
-        "The source-level mathematical and original-section contract review passes. The exact seven-root "
+        "The source-level mathematical and original-section contract review passes. The exact nine-root "
         "strict build and exhaustive actual-origin audit have now passed independent artifact/receipt "
         "review; the accepted sources also match every project dependency and root configuration in "
-        "this integration checkout. The result remains Conditional on Fredholmness of the same original "
-        "state block. See [the independent build report](native-continuation-universal-build.json) and "
+        "this integration checkout. The actual endpoints consume the proved same-section Fredholm "
+        "witness and retain its exact operators, so the claimed universal-surjectivity action is "
+        "Formalized. See [the independent build report](native-continuation-universal-build.json) and "
         "[the guarded integration report](native-continuation-universal-integration.json).\n\n"
     ) + old_referee[next_section:]
     stale = ("Compiler fixes must preserve the contracts reviewed here; fill the acceptance section below\n"
@@ -618,31 +687,33 @@ def main(args):
     current_referee = current_referee.split(marker)[0] + (
         "## Accepted verification evidence\n\n"
         f"- Exact proof source: {report['proof_source_commit']}.\n"
-        "- All seven roots passed fresh strict compiler invocations with warnings treated as errors.\n"
+        "- All nine roots passed fresh strict compiler invocations with warnings treated as errors.\n"
         f"- The exhaustive audit enumerates {summary['declarations']} actual-origin declarations "
-        f"({summary['private']} private declarations), in six implementation origins, and guards all "
-        "35 required exported heads. Only propext, Classical.choice and Quot.sound occur recursively.\n"
+        f"({summary['private']} private declarations), in eight implementation origins, and guards all "
+        "42 required exported heads. Only propext, Classical.choice and Quot.sound occur recursively.\n"
         "- The independent build report authenticates the completed hosted artifact, the compiler "
-        "recipe, every recursive project receipt and all six new artifact parts.\n"
+        "recipe, every recursive project receipt and all six artifact parts for each fresh strict root.\n"
         f"- All {len(foundation['project_modules'])} compiled project source files and the three root "
         "configurations match the exact integration checkout. Unrelated latest-main additions are permitted.\n"
         "- The ordinary blueprint builder validates the action/source audit, references, dependency graph "
         "and frozen layout. The integration report records its actual result and byte-preservation guards.\n\n"
-        "The same-state Fredholm predecessor remains unfinished. Native weak-zero recovery, regular-member "
-        "selection, geometric index, compactification, gluing and the full Jain theorem retain their "
-        "separate obligations. Historical failed runs remain failed and are not relabelled as successful.\n"
+        "The same-state Fredholm and native weak-zero chart actions were proved separately upstream. "
+        "This contribution attaches the former to the literal original universal derivative. "
+        "Regular-member selection, geometric index, compactification, gluing and the full Jain theorem "
+        "retain their separate obligations. Historical failed runs remain failed and are not relabelled "
+        "as successful.\n"
     )
     new_coord = (
         "Completed Codex continuation universal-surjectivity lane (6 Dec, session 215c, PR #40): "
-        "exactly continuation-analysis--universal-onto moves Open to Conditional after seven fresh "
-        "strict roots, an exhaustive six-origin/35-public-head standard-axiom audit and independent "
+        "exactly continuation-analysis--universal-onto moves Open to Formalized after nine fresh "
+        "strict roots, an exhaustive eight-origin/42-public-head standard-axiom audit and independent "
         "full-contract/manuscript/evidence review. The literal original derivative is onto at every "
-        "actual native solution centre, conditional only on Fredholmness of that same state block. "
+        "actual native solution centre, attached to the proved same-section Fredholm constructors. "
         "Compact and both baseline/selected moving comparisons retain the original family, full chords, "
-        "weight, planes, tube and parameter. Quadradot retains continuation-analysis--fredholm and "
-        "continuation-analysis--native-local-zeros; neither is promoted here. No ordinary/trine, coherent "
-        "correction, collar, compactification, vertex/base-matrix, weight, regular selection or homotopy "
-        "claim is made. The owned universal-onto claim is released. See blueprint/evidence/"
+        "weight, planes, tube and parameter. Quadradot's completed continuation-analysis--fredholm and "
+        "continuation-analysis--native-local-zeros records are preserved. No other ordinary/trine, "
+        "coherent correction, collar, compactification, vertex/base-matrix, weight, regular selection "
+        "or homotopy action is claimed. The owned universal-onto claim is released. See blueprint/evidence/"
         "native-continuation-universal-build.json and native-continuation-universal-integration.json. "
         "All concurrent claims and frozen graph positions are preserved."
     )
@@ -727,7 +798,7 @@ def main(args):
     require(changed <= allowed and all(path in after for path in changed),
             "Unrelated, historical-rendered, or deleted file changed: " + repr(sorted(changed - allowed)))
     integration_result = {
-        "schema": "native-continuation-universal-guarded-integration/v1",
+        "schema": "native-continuation-universal-guarded-integration/v2",
         "status": "accepted-blueprint-integration-candidate",
         **integration,
         "builder": {"command": [sys.executable, "blueprint/build.py"], "exit_code": 0,
@@ -741,7 +812,7 @@ def main(args):
             path: {"before_sha256": before.get(path), "sha256": after[path]}
             for path in sorted(changed)
         },
-        "acceptanceBoundary": "Independent seven-root proof evidence is retained unchanged; this program only checks its source/configuration applicability and the single-action blueprint integration. No Lean replay, Git commit/push/ref update, or unconditional same-L Fredholm claim occurs.",
+        "acceptanceBoundary": "Independent nine-root proof evidence is retained unchanged; this program checks its source/configuration applicability, the exact already-proved same-state Fredholm predecessor and the single-action blueprint integration. It performs no Lean replay or Git commit/push/ref update and supplies no separate proof of Fredholmness or of the full Jain conjecture.",
     }
     put(repo, INTEGRATION_REPORT, pretty(integration_result))
     final = snapshot(repo)
@@ -764,7 +835,7 @@ def main(args):
         "integration_report": INTEGRATION_REPORT,
     }))
     print("CONTINUATION_BLUEPRINT_INTEGRATION_SUCCESS " + json.dumps({
-        "integration_head": args.expected_head, "action": ACTION, "status": "conditional",
+        "integration_head": args.expected_head, "action": ACTION, "status": "proved",
         "changed_paths": len(changed), "publish_paths": len(publish),
         "project_sources_checked": len(foundation["project_modules"]),
         "status_counts": after_counts,
