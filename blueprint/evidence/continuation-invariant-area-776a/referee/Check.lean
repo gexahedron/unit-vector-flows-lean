@@ -98,7 +98,7 @@ theorem selectedRelative_diagonal_invariantArea_cuts
         G edge hRef Up hUp WB axes forward chordStart) FixedUpper) :
     ∃ (n : ℕ) (ψminus ψplus : PartialDiffeomorph I 𝓘(ℝ, BoundaryCoordinates n)
       Target (BoundaryCoordinates n) ∞),
-      ∀ (T : ℕ → ℝ) (hT : ∀ m, 0 ≤ T m)
+      ∀ (T : ℕ → ℝ) (_hT : ∀ m, 0 ≤ T m)
         (c : ℕ → HilbertParameters × HilbertParameters)
         (u : ∀ m, ContinuationStrip
           (translatedData Kfirst.family Ksecond.family bfirst bsecond (T m) (c m))
