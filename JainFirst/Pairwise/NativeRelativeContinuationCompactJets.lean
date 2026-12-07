@@ -70,7 +70,7 @@ omit [NormedSpace ℝ X] in
 /-- The selected baseline is the original middle Hamiltonian as a local
 germ, uniformly after one neck for each compact coordinate set. -/
 theorem selectedCompactRoundTrip_middle_hamiltonian_germs
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br : Λ) (φ : X → R2 × Mₛ) {C : Set X} (hC : IsCompact C)
     (hφ : ∀ w ∈ C, ContinuousAt φ w) :
     ∀ᶠ T : ℝ in atTop, ∀ w ∈ C,
@@ -85,7 +85,7 @@ theorem selectedCompactRoundTrip_middle_hamiltonian_germs
 /-- At fixed original relative parameter the actual middle Hamiltonian
 converges to the SAME original B in every local C^n seminorm. -/
 theorem selectedCompactRelativeData_uniform_middle_jets
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br c : Λ) (φ : X → R2 × Mₛ) {C : Set X} (hC : IsCompact C)
     (hφ : ∀ w ∈ C, ContMDiffAt 𝓘(ℝ, X) ((S).prod Iₛ) ∞ φ w) (n : ℕ) :
     ∀ ε > (0 : ℝ), ∀ᶠ T : ℝ in atTop, ∀ w ∈ C,
@@ -116,7 +116,7 @@ theorem selectedCompactRelativeData_uniform_middle_jets
 target-bundle readout. Local equality makes this independent of how that
 readout is extended outside its chart. -/
 theorem selectedCompactRelativeData_middle_structure_jets
-    (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
+    (Qf : CompactContinuationFamily (E := E) A B) (Qr : CompactContinuationFamily (E := E) B A)
     (bf br c : Λ) (φ : X → R2 × Mₛ) {C : Set X} (hC : IsCompact C)
     (hφ : ∀ w ∈ C, ContinuousAt φ w)
     {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -145,3 +145,4 @@ theorem selectedCompactRelativeData_middle_structure_jets
   exact (heq.iteratedFDeriv ℝ n).eq_of_nhds
 
 end JainFirst.Pairwise.NativeRelativeContinuation
+
