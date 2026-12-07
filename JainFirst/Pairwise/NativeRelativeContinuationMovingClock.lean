@@ -67,25 +67,34 @@ theorem clock_mem_Icc {T : ℝ} (hT : 0 ≤ T) (s : ℝ) :
 translated by the original neck parameter. -/
 theorem clock_left {T s : ℝ} (hs : s ≤ T) :
     clock T s = Real.smoothTransition (s + T) := by
-  rw [clock_apply, Real.smoothTransition.zero_of_nonpos (by linarith), sub_zero]
+  have hz : Real.smoothTransition (s - T) = 0 :=
+    Real.smoothTransition.zero_of_nonpos (by linarith)
+  rw [clock_apply, hz, sub_zero]
 
 /-- On the whole leaving window the clock is the same reverse cutoff. -/
 theorem clock_right {T s : ℝ} (hs : 1 - T ≤ s) :
     clock T s = 1 - Real.smoothTransition (s - T) := by
-  rw [clock_apply, Real.smoothTransition.one_of_one_le (by linarith)]
+  have ho : Real.smoothTransition (s + T) = 1 :=
+    Real.smoothTransition.one_of_one_le (by linarith)
+  rw [clock_apply, ho]
 
 theorem clock_middle {T s : ℝ} (hs : s ∈ Icc (1 - T) T) :
     clock T s = 1 := by
-  rw [clock_left hs.2, Real.smoothTransition.one_of_one_le (by linarith [hs.1])]
+  have ho : Real.smoothTransition (s + T) = 1 :=
+    Real.smoothTransition.one_of_one_le (by linarith [hs.1])
+  rw [clock_left hs.2, ho]
 
 theorem clock_negative_tail {T s : ℝ} (hT : 0 ≤ T) (hs : s ≤ -T) :
     clock T s = 0 := by
-  rw [clock_left (by linarith), Real.smoothTransition.zero_of_nonpos (by linarith)]
+  have hz : Real.smoothTransition (s + T) = 0 :=
+    Real.smoothTransition.zero_of_nonpos (by linarith)
+  rw [clock_left (by linarith), hz]
 
 theorem clock_positive_tail {T s : ℝ} (hT : 0 ≤ T) (hs : T + 1 ≤ s) :
     clock T s = 0 := by
-  rw [clock_right (by linarith), Real.smoothTransition.one_of_one_le (by linarith),
-    sub_self]
+  have ho : Real.smoothTransition (s - T) = 1 :=
+    Real.smoothTransition.one_of_one_le (by linarith)
+  rw [clock_right (by linarith), ho, sub_self]
 
 /-- This bound uses one constant before all neck lengths and finite cuts. -/
 theorem clock_totalVariation_le_two (T : ℝ) {a b : ℝ} (hab : a ≤ b) :
