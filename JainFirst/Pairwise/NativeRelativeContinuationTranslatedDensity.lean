@@ -246,4 +246,166 @@ theorem sourceTranslated_frame_direction_bound (D : ContinuationData form) (a : 
   simpa only [sourceTranslatedFrame_direction, sub_add_cancel] using
     (hb b (z - (a : ℂ))).2 hz'
 
+
+section MovingPair
+
+variable {A : StripData form} {O Ktarget : Set M}
+  (Kplus Kminus : AdmissibleContinuationFamily
+    (ContinuationData.ofStripData A) A A O Ktarget)
+
+/-- The literal scalar Hamiltonian of a relative direction in the two-core
+family, including its original relative multiplier. -/
+def effectiveTranslatedPerturbation (T : ℝ) (c : Λ × Λ) : ContinuationHamiltonian I M :=
+  continuationHamiltonianCutoff ⟨fun _ ↦ relativeScale T, contMDiff_const⟩
+    (translatedPerturbation Kplus Kminus T c)
+
+theorem effectiveTranslatedPerturbation_direction
+    (D : ContinuationData form) (u : C(ChordInterval × ChordInterval, M))
+    (T : ℝ) (c : Λ × Λ) (z : R2) :
+    continuationHamiltonianDirection D u (effectiveTranslatedPerturbation Kplus Kminus T c) z =
+      relativeScale T • continuationHamiltonianDirection D u
+        (translatedPerturbation Kplus Kminus T c) z :=
+  continuationHamiltonianDirection_cutoff D u _ _ z
+
+theorem effectiveTranslatedPerturbation_left_range {T : ℝ} (hT : 0 < T) (b : Λ) :
+    ∃ c : Λ × Λ, effectiveTranslatedPerturbation Kplus Kminus T c =
+      shiftHamiltonian (Kplus.perturbation b) T := by
+  obtain ⟨c, hc⟩ := translatedPerturbation_left_range Kplus Kminus hT b
+  refine ⟨c, ?_⟩
+  ext q
+  exact hc q
+
+theorem effectiveTranslatedPerturbation_right_range {T : ℝ} (hT : 0 < T) (b : Λ) :
+    ∃ c : Λ × Λ, effectiveTranslatedPerturbation Kplus Kminus T c =
+      shiftHamiltonian (Kminus.perturbation b) (-T) := by
+  obtain ⟨c, hc⟩ := translatedPerturbation_right_range Kplus Kminus hT b
+  refine ⟨c, ?_⟩
+  ext q
+  exact hc q
+
+/-- On either genuinely visited translated core, the actual two-parameter
+family has all the required dense native residual directions. The original
+families and their selected members are never changed. -/
+theorem effectiveTranslatedPerturbation_dense_directions
+    (D : ContinuationData form) {T : ℝ} (hT : 0 < T) (left : Bool)
+    {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {Ω : Opens ℂ}
+    (hΩleft : ∀ z ∈ closure sourceCore, z - (T : ℂ) ∈ Ω)
+    (hΩright : ∀ z ∈ closure sourceCore, z + (T : ℂ) ∈ Ω)
+    {W : Set ℂ} (hW : IsOpen W)
+    (hWcore : ∀ z ∈ W, (if left then z + (T : ℂ) else z - (T : ℂ)) ∈ sourceCore)
+    (u : C(ChordInterval × ChordInterval, M))
+    (hU : ∀ z ∈ W, stripMap u (ρ z) ∈ O)
+    (frame : ∀ z : ℂ, TangentSpace I (stripMap u (ρ z)) ≃L[ℝ] V)
+    (hframe : ∀ v : (z : ℂ) → TangentSpace I (stripMap u (ρ z)),
+      ContinuousOn (fun z ↦ (⟨stripMap u (ρ z), v z⟩ : TangentBundle I M)) Ω →
+      ContinuousOn (fun z ↦ frame z (v z)) Ω)
+    (K : ContinuationHamiltonian I M)
+    (hK : HasCompactSupport (K : R2 × M → ℝ))
+    (hKW : tsupport (K : R2 × M → ℝ) ⊆ (ρ '' W) ×ˢ univ) :
+    ∃ c : ℕ → Λ × Λ, ∀ ε > (0 : ℝ), ∀ᶠ n in atTop, ∀ z ∈ (Ω : Set ℂ),
+      ‖frame z (continuationHamiltonianDirection D u
+          (effectiveTranslatedPerturbation Kplus Kminus T (c n)) (ρ z)) -
+        frame z (continuationHamiltonianDirection D u K (ρ z))‖ < ε := by
+  cases left with
+  | false =>
+    have hcore : ∀ z ∈ W, z - (T : ℂ) ∈ sourceCore := by
+      simpa only [Bool.false_eq_true, ite_false] using hWcore
+    obtain ⟨b, hb⟩ := sourceTranslated_dense_directions Kminus D T
+      hΩright hW hcore u hU frame hframe K hK hKW
+    choose c hc using fun n ↦ effectiveTranslatedPerturbation_right_range Kplus Kminus hT (b n)
+    refine ⟨c, fun ε hε ↦ ?_⟩
+    filter_upwards [hb ε hε] with n hn
+    intro z hz
+    rw [hc n]
+    exact hn z hz
+  | true =>
+    have hΩ : ∀ z ∈ closure sourceCore, z + ((-T : ℝ) : ℂ) ∈ Ω := by
+      simpa only [Complex.ofReal_neg, sub_eq_add_neg] using hΩleft
+    have hcore : ∀ z ∈ W, z - ((-T : ℝ) : ℂ) ∈ sourceCore := by
+      simpa only [ite_true, Complex.ofReal_neg, sub_neg_eq_add] using hWcore
+    obtain ⟨b, hb⟩ := sourceTranslated_dense_directions Kplus D (-T)
+      hΩ hW hcore u hU frame hframe K hK hKW
+    choose c hc using fun n ↦ effectiveTranslatedPerturbation_left_range Kplus Kminus hT (b n)
+    refine ⟨c, fun ε hε ↦ ?_⟩
+    filter_upwards [hb ε hε] with n hn
+    intro z hz
+    rw [hc n]
+    simpa only [neg_neg] using hn z hz
+
+/-- The actual two-core native direction is the sum of the two original
+translated directions with the prescribed neck gate. -/
+theorem translatedPerturbation_direction_split
+    (D : ContinuationData form) (u : C(ChordInterval × ChordInterval, M))
+    (T : ℝ) (c : Λ × Λ) (z : R2) :
+    continuationHamiltonianDirection D u (translatedPerturbation Kplus Kminus T c) z =
+      gate T •
+        (continuationHamiltonianDirection D u (shiftHamiltonian (Kplus.perturbation c.1) T) z +
+          continuationHamiltonianDirection D u (shiftHamiltonian (Kminus.perturbation c.2) (-T)) z) := by
+  have hp : MDifferentiableAt I 𝓘(ℝ)
+      (fun y ↦ shiftHamiltonian (Kplus.perturbation c.1) T (z, y)) (stripMap u z) :=
+    (((shiftHamiltonian (Kplus.perturbation c.1) T).contMDiff.comp
+      (contMDiff_const.prodMk contMDiff_id)).mdifferentiable (by simp)).mdifferentiableAt
+  have hm : MDifferentiableAt I 𝓘(ℝ)
+      (fun y ↦ shiftHamiltonian (Kminus.perturbation c.2) (-T) (z, y)) (stripMap u z) :=
+    (((shiftHamiltonian (Kminus.perturbation c.2) (-T)).contMDiff.comp
+      (contMDiff_const.prodMk contMDiff_id)).mdifferentiable (by simp)).mdifferentiableAt
+  unfold continuationHamiltonianDirection
+  change D.complexStructure.tangentEndomorphism (z, stripMap u z)
+    (form.hamiltonianVectorField
+      (gate T • ((fun y ↦ shiftHamiltonian (Kplus.perturbation c.1) T (z, y)) +
+        (fun y ↦ shiftHamiltonian (Kminus.perturbation c.2) (-T) (z, y))))
+      (stripMap u z)) = _
+  rw [form.hamiltonianVectorField_const_smul,
+    form.hamiltonianVectorField_add hp hm, map_smul, map_add]
+
+/-- At fixed neck the full independent relative parameter has a linear
+bound in every original continuous actual frame. -/
+theorem effectiveTranslatedPerturbation_frame_direction_bound
+    (D : ContinuationData form) (T : ℝ)
+    {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {Ω : Opens ℂ}
+    (hΩleft : ∀ z ∈ closure sourceCore, z - (T : ℂ) ∈ Ω)
+    (hΩright : ∀ z ∈ closure sourceCore, z + (T : ℂ) ∈ Ω)
+    (u : C(ChordInterval × ChordInterval, M))
+    (frame : ∀ z : ℂ, TangentSpace I (stripMap u (ρ z)) ≃L[ℝ] V)
+    (hframe : ∀ v : (z : ℂ) → TangentSpace I (stripMap u (ρ z)),
+      ContinuousOn (fun z ↦ (⟨stripMap u (ρ z), v z⟩ : TangentBundle I M)) Ω →
+      ContinuousOn (fun z ↦ frame z (v z)) Ω) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (c : Λ × Λ) (z : ℂ), z ∈ Ω →
+      ‖frame z (continuationHamiltonianDirection D u
+        (effectiveTranslatedPerturbation Kplus Kminus T c) (ρ z))‖ ≤ C * ‖c‖ := by
+  have hΩ : ∀ z ∈ closure sourceCore, z + ((-T : ℝ) : ℂ) ∈ Ω := by
+    simpa only [Complex.ofReal_neg, sub_eq_add_neg] using hΩleft
+  obtain ⟨Cp, hCp, hp⟩ := sourceTranslated_frame_direction_bound Kplus D (-T) hΩ u frame hframe
+  obtain ⟨Cm, hCm, hm⟩ := sourceTranslated_frame_direction_bound Kminus D T hΩright u frame hframe
+  let C := (|relativeScale T| * |gate T|) * (Cp + Cm)
+  refine ⟨C, mul_nonneg (mul_nonneg (abs_nonneg _) (abs_nonneg _))
+    (add_nonneg hCp hCm), fun c z hz ↦ ?_⟩
+  have hplus :
+      ‖frame z (continuationHamiltonianDirection D u
+        (shiftHamiltonian (Kplus.perturbation c.1) T) (ρ z))‖ ≤ Cp * ‖c‖ := by
+    have h := (hp c.1 z hz).trans (mul_le_mul_of_nonneg_left (norm_fst_le c) hCp)
+    simpa only [neg_neg] using h
+  have hminus :
+      ‖frame z (continuationHamiltonianDirection D u
+        (shiftHamiltonian (Kminus.perturbation c.2) (-T)) (ρ z))‖ ≤ Cm * ‖c‖ :=
+    (hm c.2 z hz).trans (mul_le_mul_of_nonneg_left (norm_snd_le c) hCm)
+  have hsum :
+      ‖frame z (continuationHamiltonianDirection D u
+          (shiftHamiltonian (Kplus.perturbation c.1) T) (ρ z)) +
+        frame z (continuationHamiltonianDirection D u
+          (shiftHamiltonian (Kminus.perturbation c.2) (-T)) (ρ z))‖ ≤
+        (Cp + Cm) * ‖c‖ := by
+    exact (norm_add_le _ _).trans (by simpa only [add_mul] using add_le_add hplus hminus)
+  rw [effectiveTranslatedPerturbation_direction, translatedPerturbation_direction_split,
+    map_smul, map_smul, map_add, norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs]
+  calc
+    |relativeScale T| * (|gate T| * ‖_‖) ≤
+        |relativeScale T| * (|gate T| * ((Cp + Cm) * ‖c‖)) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hsum (abs_nonneg _)) (abs_nonneg _)
+    _ = C * ‖c‖ := by dsimp only [C]; ring
+
+end MovingPair
+
 end JainFirst.Pairwise.NativeRelativeContinuation
