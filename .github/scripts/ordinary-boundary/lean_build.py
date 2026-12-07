@@ -688,7 +688,7 @@ def run(targets,jobs,strict_roots,plan=False):
     rank={}
     for k,target in enumerate(target_order):
         for m in ancestors(target):rank.setdefault(m,k)
-    def priority(m):return (rank.get(m,len(targets)),m)
+    def priority(m):return (m not in OWNED_SPEC['incremental_frontier'],rank.get(m,len(targets)),m)
     def job_limit():
         if retry_pending or retry_active:return len(running)
         available=memory_available_mib()
