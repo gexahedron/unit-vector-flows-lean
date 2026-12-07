@@ -24,9 +24,10 @@ open scoped BigOperators ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.NativeStageIndexTwoBreaking
 
-open Floer Floer.V4 Pairwise Pairwise.GraphCoefficients NativeInterface.V2
+open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise
+open JainFirst.Pairwise.GraphCoefficients JainFirst.NativeInterface.V2
 open OrdinaryStage OrderedLevels SelectedWeight SelectedSection StageRegularity
-open Pairwise.NativeSelectedStageQuotient
+open JainFirst.Pairwise.NativeSelectedStageQuotient
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

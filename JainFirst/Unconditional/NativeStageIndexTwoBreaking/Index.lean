@@ -67,7 +67,11 @@ private theorem positive_int_sum_two {N : ℕ} (index : Fin N → ℤ)
       simpa only [Fin.sum_univ_two] using hSum
     have hZero := hPositive (0 : Fin 2)
     have hOne := hPositive (1 : Fin 2)
-    fin_cases i <;> omega
+    fin_cases i
+    · change index 0 = 1
+      omega
+    · change index 1 = 1
+      omega
 
 variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   (G : Graph V E) (φ : ∀ v, Fin 3 ≃ G.Incident v)
