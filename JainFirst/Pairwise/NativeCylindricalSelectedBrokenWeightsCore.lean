@@ -28,6 +28,7 @@ namespace JainFirst.Pairwise.NativeCylindricalSelectedBrokenWeights
 
 open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise.GraphTrace
 open JainFirst.Unconditional.Gluing JainFirst.Unconditional.CrossBlock
+open JainFirst.Unconditional.CrossBlock.Confined
 open JainFirst.Pairwise.NativeCylindricalIndexTwoBoundary
 
 set_option autoImplicit false
