@@ -6,7 +6,7 @@ Each active node states one self-contained mathematical action, with its own sta
 
 Formalized means the full stated theorem has its recorded proof evidence, including any explicitly stated generic hypotheses. Open means the construction or selected-data application has not been established. Conditional means a checked deduction still needs the geometric inputs linked by its `conditionalOn` arrows. Those inputs and their statuses appear in the node details; a conditional action cannot have no inputs or only formalized premise inputs.
 
-The [complete source audit](evidence/complete-source-audit.md) reviewed all 536 previously active actions and their inputs and consumers after pulling main through `65f9f04`. The current graph contains 616 actions and 1448 arrows: 553 Formalized, 60 Open and 3 Conditional. Exact hypotheses, source declarations, selected witnesses and final dispositions are recorded for every action. Thirteen unnecessary or superseded records remain preserved outside the active proof. This was a source/dependency audit, not a fresh whole-project Lean replay. Earlier contribution paragraphs retain their original checkpoint counts and scopes.
+The [complete source audit](evidence/complete-source-audit.md) reviewed all 536 previously active actions and their inputs and consumers after pulling main through `65f9f04`. The current graph contains 616 actions and 1448 arrows: 554 Formalized, 59 Open and 3 Conditional. Exact hypotheses, source declarations, selected witnesses and final dispositions are recorded for every action. Thirteen unnecessary or superseded records remain preserved outside the active proof. This was a source/dependency audit, not a fresh whole-project Lean replay. Earlier contribution paragraphs retain their original checkpoint counts and scopes.
 
 <!-- BEGIN actual-continuation-endpoint-attachments-19401 -->
 ## Actual continuation caps and endpoint area corrections
@@ -21,6 +21,10 @@ All thirteen owned roots (eleven implementations and two audits) pass fresh exac
 
 [Mathematical report](evidence/actual-continuation-endpoint-caps-19401.md) · [Exact acceptance](evidence/actual-continuation-endpoint-caps-19401/verification.json) · [Accepted proof source `ef9e339665de`](https://github.com/gexahedron/unit-vector-flows-lean/commit/ef9e339665dee67d3ce70daf437f0691c383873d).
 <!-- END actual-continuation-endpoint-attachments-19401 -->
+
+## The actual weighted off-diagonal identity
+
+The original discrete strip weight extends to the original exact compactification and equals a product on each prescribed broken pair. Boundary parity holds separately in every weight fibre. Splitting the original finite intermediate chord carrier into its two literal blocks gives dᵁa + adᵂ = 0 for the same selected family. [Strict verification](evidence/native-cylindrical-weighted-off-diagonal-identity.json).
 
 ## The actual cross-block index-two boundary
 
