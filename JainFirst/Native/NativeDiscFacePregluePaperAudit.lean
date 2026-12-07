@@ -16,8 +16,8 @@ minimal-disc pregluing adapters: the complete original ordinary-stage
 fibres, the retained trine critical configuration, the actual native
 stationary-bubble face carrier, and the complete selected trine fibres.
 
-The explicit table checks all 58 manually named public heads: ten definitions
-(including the OrdinaryFaceFibre and TrineFaceFibre abbreviations) and 48
+The explicit table checks all 62 manually named public heads: twelve definitions
+(including the OrdinaryFaceFibre and TrineFaceFibre abbreviations) and 50
 theorems. Every actual-origin private/generated declaration is checked
 recursively against Std3 as well. This is separate from the seven-origin
 generic implementation audit. No weighted residual, class surgery,
@@ -62,9 +62,13 @@ run_cmd do
       (`JainFirst.NativeDiscFacePreglue.trinePreglue_reverseFlow, "theorem"),
       (`JainFirst.NativeDiscFacePreglue.trinePreglue_rescaled_core, "theorem")]),
     (`JainFirst.Native.NativeDiscFacePreglueFaces, #[
+      (`JainFirst.NativeDiscFacePreglue.stationaryBubbleData, "definition"),
+      (`JainFirst.NativeDiscFacePreglue.stationaryBubbleOfData, "definition"),
       (`JainFirst.NativeDiscFacePreglue.stationaryBubbleSide, "definition"),
       (`JainFirst.NativeDiscFacePreglue.stationaryBubbleDisc, "definition"),
       (`JainFirst.NativeDiscFacePreglue.stationaryBubblePreglue, "definition"),
+      (`JainFirst.NativeDiscFacePreglue.stationaryBubbleSide_lower, "theorem"),
+      (`JainFirst.NativeDiscFacePreglue.stationaryBubbleSide_upper, "theorem"),
       (`JainFirst.NativeDiscFacePreglue.stationaryBubbleDisc_lower, "theorem"),
       (`JainFirst.NativeDiscFacePreglue.stationaryBubbleDisc_upper, "theorem"),
       (`JainFirst.NativeDiscFacePreglue.stationaryBubbleDisc_lower_original, "theorem"),
@@ -99,8 +103,8 @@ run_cmd do
     n + (scope.2.filter (fun head ↦ head.2 == "definition")).size) 0
   let theoremCount := scopes.foldl (fun n scope ↦
     n + (scope.2.filter (fun head ↦ head.2 == "theorem")).size) 0
-  unless definitionCount == 10 && theoremCount == 48 do
-    throwError "Paper disc pregluing audit must require ten definitions and 48 theorems"
+  unless definitionCount == 12 && theoremCount == 50 do
+    throwError "Paper disc pregluing audit must require twelve definitions and 50 theorems"
   let kindOf : ConstantInfo → String := fun info ↦
     match info with
     | .axiomInfo _ => "axiom"
@@ -175,8 +179,8 @@ run_cmd do
       ("private", toJson originPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"NATIVE_DISC_FACE_PREGLUE_PAPER_ORIGIN {originSummary.compress}"
-  unless checkedPublic.size == 58 do
-    throwError "Paper disc pregluing audit must check 58 distinct public declaration heads"
+  unless checkedPublic.size == 62 do
+    throwError "Paper disc pregluing audit must check 62 distinct public declaration heads"
   let summary := Json.mkObj [
     ("origins", toJson checkedOwners.size),
     ("declarations", toJson declarationCount),

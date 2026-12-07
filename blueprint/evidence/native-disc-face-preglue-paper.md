@@ -18,11 +18,11 @@ See [generic acceptance](native-disc-face-preglue-accepted.json).
 | --- | --- | ---: |
 | [NativeDiscFacePreglueOrdinary.lean](../../JainFirst/Native/NativeDiscFacePreglueOrdinary.lean) | Complete original vertex/stage fibres of the same ordinary family, at every stage including the empty stage | 9: 3 definitions, 6 theorems |
 | [NativeDiscFacePreglueTrine.lean](../../JainFirst/Native/NativeDiscFacePreglueTrine.lean) | Literal retained disc, mark, node and principal strip of an actual conserved trine critical configuration | 19: 2 definitions, 17 theorems |
-| [NativeDiscFacePreglueFaces.lean](../../JainFirst/Native/NativeDiscFacePreglueFaces.lean) | Complete native stationary-bubble face sum with both original ordered ends | 18: 3 definitions, 15 theorems |
+| [NativeDiscFacePreglueFaces.lean](../../JainFirst/Native/NativeDiscFacePreglueFaces.lean) | Complete native stationary-bubble face sum with both original ordered ends | 22: 5 definitions, 17 theorems |
 | [NativeDiscFacePreglueTrineFibre.lean](../../JainFirst/Native/NativeDiscFacePreglueTrineFibre.lean) | Complete endpoint fibres of the same selected trine datum, without a critical-configuration premise | 12: 2 definitions, 10 theorems |
-| [NativeDiscFacePregluePaperAudit.lean](../../JainFirst/Native/NativeDiscFacePregluePaperAudit.lean) | Exhaustive actual-origin and recursive axiom audit of all four adapters | 4 origins, 58 required public heads |
+| [NativeDiscFacePregluePaperAudit.lean](../../JainFirst/Native/NativeDiscFacePregluePaperAudit.lean) | Exhaustive actual-origin and recursive axiom audit of all four adapters | 4 origins, 62 required public heads |
 
-The 58-head inventory contains ten definitions and 48 theorems. This is a
+The 62-head inventory contains twelve definitions and 50 theorems. This is a
 source inventory, not an executed compiler result. The accompanying
 [JSON record](native-disc-face-preglue-paper.json) gives every required name,
 kind and exact source SHA-256.
@@ -58,9 +58,15 @@ sum of the lower and upper original Maslov-two endpoint fibres, together
 with the original equality `input = output`. No face-classification theorem,
 smaller subclass, preglued map or analytic certificate is an input.
 
-`stationaryBubbleSide` and `stationaryBubbleDisc` only expose that original
-summand and its previously fixed representative. The lower and upper disc,
-mark and quotient identities retain the original fibre element.
+`stationaryBubbleData` and `stationaryBubbleOfData` are identity/construction
+bridges for that exact carrier and its literal subtype data. Private `rfl`
+proofs establish both round-trip identities. Their definition bodies remain
+non-exposed because the original carrier is non-exposed in its owner module.
+`stationaryBubbleSide` and `stationaryBubbleDisc` inspect this same original
+summand and its previously fixed representative. The two side lemmas prove
+the lower and upper Boolean labels. The disc and mark equalities use only
+the canonical transport along those label equalities; their values and the
+quotient identity retain the same original fibre element.
 `stationaryBubblePreglue` uses `D.pairData X Y`; its two summand formulas are
 definitionally the generic fibre construction.
 
@@ -117,7 +123,7 @@ calculation.
 
 The expanded audit directly publicly imports and directly imports all
 declarations from each of the four implementation modules. The explicit
-table checks 58 required heads for their actual owner, public visibility
+table checks 62 required heads for their actual owner, public visibility
 and `ConstantInfo` kind, including both fibre abbreviations as definitions.
 An independent inventory covers every declaration originating in these
 modules, including private and generated declarations, and recursively
@@ -130,7 +136,10 @@ does not provide that acceptance.
 
 The ordinary and retained-trine sources have independent full-contract
 reviews. The two added full-carrier adapters have independent root and
-sibling reviews. The combined expanded audit has passed independent review. The isolated verification helper under `04dd-disc-paper` must
+sibling reviews. The prior 58-head combined audit passed independent review; the 62-head
+inventory adds only the two exact carrier bridges and their two side lemmas.
+This repair and its expanded audit await independent source review and a
+fresh strict run. The isolated verification helper under `04dd-disc-paper` must
 pin the combined immutable source and freshly compile all five roots.
 It preserves the authenticated checkpoint's compiler/source/import/output
 and recursive replay guards. The earlier three-root run at
@@ -151,6 +160,25 @@ It removes an unnecessary branch equality from the `simp` arguments and
 changes no statement or required public head. This is preventive source
 cleanup: the initial run never reached Trine, so no Trine compiler
 diagnostic or acceptance is claimed.
+
+The next five-root attempt at
+`b3ce68823a326df31d95b6f30b58683eebecc198`
+([run 47718972594](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47718972594))
+completed the repaired Ordinary strict compilation and then stopped at
+Faces. The observed Faces errors concern projection and constructor
+elaboration for the non-exposed original `StationaryBubbleAt` definition.
+The owner was already imported with `import all`; public declaration
+headers still cannot unfold that owner's non-exposed body.
+
+The consumer-only repair uses the two exact data bridges described above,
+with two private inverse proofs and two public side lemmas. It preserves
+the original face input, all geometric conclusions and all previous public
+heads. Only the dependent label equalities gain explicit canonical
+transport. The shared owner and the dependency replay policy are unchanged.
+No unsafe reducibility option or compiler-warning suppression is used.
+The observed Ordinary completion is not acceptance of the combined paper
+artifact; Faces and the remaining roots require a new exact-source run.
+The action and executed-audit acceptance remain pending.
 
 ## Raw construction and downstream obligations
 

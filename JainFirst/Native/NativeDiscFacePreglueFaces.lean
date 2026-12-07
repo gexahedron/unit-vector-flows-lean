@@ -45,44 +45,98 @@ variable {E H M O : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {μ : ∀ a, DiscClass (L a) → ℤ}
   {X Y : O} {input output : D.Generators X Y}
 
+/-- Read the literal subtype data of the original native face.
+
+The original carrier is a non-exposed definition in its owning module. This
+identity bridge keeps its complete public data type available here without
+changing that carrier, choosing another face, or exposing its owner's body. -/
+@[no_expose] def stationaryBubbleData
+    (b : StationaryBubbleAt D J μ X Y input output) :
+    {_a : MaslovTwoEvaluationFiber (J X) (μ X)
+        ⟨output.val chordStart, output.property.1⟩ ⊕
+        MaslovTwoEvaluationFiber (J Y) (μ Y)
+        ⟨output.val chordFinish, output.property.2.1⟩ // input = output} := b
+
+/-- Construct the original carrier from exactly its supplied summand and equality. -/
+@[no_expose] def stationaryBubbleOfData (h : input = output)
+    (a : MaslovTwoEvaluationFiber (J X) (μ X)
+        ⟨output.val chordStart, output.property.1⟩ ⊕
+        MaslovTwoEvaluationFiber (J Y) (μ Y)
+        ⟨output.val chordFinish, output.property.2.1⟩) :
+    StationaryBubbleAt D J μ X Y input output := ⟨a, h⟩
+
+private theorem stationaryBubbleData_ofData (h : input = output)
+    (a : MaslovTwoEvaluationFiber (J X) (μ X)
+        ⟨output.val chordStart, output.property.1⟩ ⊕
+        MaslovTwoEvaluationFiber (J Y) (μ Y)
+        ⟨output.val chordFinish, output.property.2.1⟩) :
+    stationaryBubbleData (stationaryBubbleOfData h a) = ⟨a, h⟩ := rfl
+
+private theorem stationaryBubbleOfData_data
+    (b : StationaryBubbleAt D J μ X Y input output) :
+    stationaryBubbleOfData (stationaryBubbleData b).property
+      (stationaryBubbleData b).val = b := rfl
+
 /-- The actual labelled summand of the original native face. -/
 def stationaryBubbleSide (b : StationaryBubbleAt D J μ X Y input output) : Bool :=
-  match b.val with
+  match (stationaryBubbleData b).val with
   | .inl _ => false
   | .inr _ => true
 
 /-- Expose the same fixed marked representative of the original face summand. -/
 def stationaryBubbleDisc (b : StationaryBubbleAt D J μ X Y input output) :
     AttachedDisc output (stationaryBubbleSide b) :=
-  match b with
+  match stationaryBubbleData b with
   | ⟨.inl a, _⟩ => fibreDisc (x := output) (upper := false) a
   | ⟨.inr a, _⟩ => fibreDisc (x := output) (upper := true) a
 
-/-- The lower selector is literally the existing original lower-fibre disc. -/
+/-- The exact original lower constructor has lower boundary label. -/
+theorem stationaryBubbleSide_lower (h : input = output)
+    (a : MaslovTwoEvaluationFiber (J X) (μ X)
+      ⟨output.val chordStart, output.property.1⟩) :
+    stationaryBubbleSide (stationaryBubbleOfData h (Sum.inl a) :
+      StationaryBubbleAt D J μ X Y input output) = false := rfl
+
+/-- The exact original upper constructor has upper boundary label. -/
+theorem stationaryBubbleSide_upper (h : input = output)
+    (a : MaslovTwoEvaluationFiber (J Y) (μ Y)
+      ⟨output.val chordFinish, output.property.2.1⟩) :
+    stationaryBubbleSide (stationaryBubbleOfData h (Sum.inr a) :
+      StationaryBubbleAt D J μ X Y input output) = true := rfl
+
+/-- The lower selector is the existing original lower-fibre disc, with its proven label. -/
 theorem stationaryBubbleDisc_lower (h : input = output)
     (a : MaslovTwoEvaluationFiber (J X) (μ X)
       ⟨output.val chordStart, output.property.1⟩) :
-    stationaryBubbleDisc (⟨Sum.inl a, h⟩ :
-      StationaryBubbleAt D J μ X Y input output) =
-        fibreDisc (x := output) (upper := false) a := rfl
+    cast (congrArg (AttachedDisc output)
+      (stationaryBubbleSide_lower (D := D) (J := J) (μ := μ) h a))
+      (stationaryBubbleDisc (stationaryBubbleOfData h (Sum.inl a) :
+        StationaryBubbleAt D J μ X Y input output)) =
+          fibreDisc (x := output) (upper := false) a := rfl
 
-/-- The upper selector is literally the existing original upper-fibre disc. -/
+/-- The upper selector is the existing original upper-fibre disc, with its proven label. -/
 theorem stationaryBubbleDisc_upper (h : input = output)
     (a : MaslovTwoEvaluationFiber (J Y) (μ Y)
       ⟨output.val chordFinish, output.property.2.1⟩) :
-    stationaryBubbleDisc (⟨Sum.inr a, h⟩ :
-      StationaryBubbleAt D J μ X Y input output) =
-        fibreDisc (x := output) (upper := true) a := rfl
+    cast (congrArg (AttachedDisc output)
+      (stationaryBubbleSide_upper (D := D) (J := J) (μ := μ) h a))
+      (stationaryBubbleDisc (stationaryBubbleOfData h (Sum.inr a) :
+        StationaryBubbleAt D J μ X Y input output)) =
+          fibreDisc (x := output) (upper := true) a := rfl
 
 /-- The lower disc, mark and quotient belong to the same original full fibre. -/
 theorem stationaryBubbleDisc_lower_original (h : input = output)
     (a : MaslovTwoEvaluationFiber (J X) (μ X)
       ⟨output.val chordStart, output.property.1⟩) :
-    (stationaryBubbleDisc (⟨Sum.inl a, h⟩ :
-        StationaryBubbleAt D J μ X Y input output)).disc =
+    (cast (congrArg (AttachedDisc output)
+      (stationaryBubbleSide_lower (D := D) (J := J) (μ := μ) h a))
+      (stationaryBubbleDisc (stationaryBubbleOfData h (Sum.inl a) :
+        StationaryBubbleAt D J μ X Y input output))).disc =
       (fibreRepresentative (x := output) (upper := false) a).map.val ∧
-    (stationaryBubbleDisc (⟨Sum.inl a, h⟩ :
-        StationaryBubbleAt D J μ X Y input output)).mark =
+    (cast (congrArg (AttachedDisc output)
+      (stationaryBubbleSide_lower (D := D) (J := J) (μ := μ) h a))
+      (stationaryBubbleDisc (stationaryBubbleOfData h (Sum.inl a) :
+        StationaryBubbleAt D J μ X Y input output))).mark =
       (fibreRepresentative (x := output) (upper := false) a).mark 0 ∧
     (Quotient.mk _ (fibreRepresentative (x := output) (upper := false) a) :
       DiscModuli (J X) 1 a.1.val) = a.2.val :=
@@ -92,11 +146,15 @@ theorem stationaryBubbleDisc_lower_original (h : input = output)
 theorem stationaryBubbleDisc_upper_original (h : input = output)
     (a : MaslovTwoEvaluationFiber (J Y) (μ Y)
       ⟨output.val chordFinish, output.property.2.1⟩) :
-    (stationaryBubbleDisc (⟨Sum.inr a, h⟩ :
-        StationaryBubbleAt D J μ X Y input output)).disc =
+    (cast (congrArg (AttachedDisc output)
+      (stationaryBubbleSide_upper (D := D) (J := J) (μ := μ) h a))
+      (stationaryBubbleDisc (stationaryBubbleOfData h (Sum.inr a) :
+        StationaryBubbleAt D J μ X Y input output))).disc =
       (fibreRepresentative (x := output) (upper := true) a).map.val ∧
-    (stationaryBubbleDisc (⟨Sum.inr a, h⟩ :
-        StationaryBubbleAt D J μ X Y input output)).mark =
+    (cast (congrArg (AttachedDisc output)
+      (stationaryBubbleSide_upper (D := D) (J := J) (μ := μ) h a))
+      (stationaryBubbleDisc (stationaryBubbleOfData h (Sum.inr a) :
+        StationaryBubbleAt D J μ X Y input output))).mark =
       (fibreRepresentative (x := output) (upper := true) a).mark 0 ∧
     (Quotient.mk _ (fibreRepresentative (x := output) (upper := true) a) :
       DiscModuli (J Y) 1 a.1.val) = a.2.val :=
@@ -116,7 +174,7 @@ theorem stationaryBubblePreglue_lower (hω : form.IsNondegenerate)
     (a : MaslovTwoEvaluationFiber (J X) (μ X)
       ⟨output.val chordStart, output.property.1⟩)
     (node : ℝ) {ε : ℝ} (hε : 0 < ε) :
-    stationaryBubblePreglue hω (⟨Sum.inl a, h⟩ :
+    stationaryBubblePreglue hω (stationaryBubbleOfData h (Sum.inl a) :
       StationaryBubbleAt D J μ X Y input output) node hε =
         fibrePreglue (x := output) (upper := false) hω a node hε := rfl
 
@@ -126,7 +184,7 @@ theorem stationaryBubblePreglue_upper (hω : form.IsNondegenerate)
     (a : MaslovTwoEvaluationFiber (J Y) (μ Y)
       ⟨output.val chordFinish, output.property.2.1⟩)
     (node : ℝ) {ε : ℝ} (hε : 0 < ε) :
-    stationaryBubblePreglue hω (⟨Sum.inr a, h⟩ :
+    stationaryBubblePreglue hω (stationaryBubbleOfData h (Sum.inr a) :
       StationaryBubbleAt D J μ X Y input output) node hε =
         fibrePreglue (x := output) (upper := true) hω a node hε := rfl
 
