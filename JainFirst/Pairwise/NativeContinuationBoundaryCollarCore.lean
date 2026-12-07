@@ -26,7 +26,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1500000
 
-variable {P N : Type*}
+variable {P : Type*} {N : Type}
 
 /-- The full-product side band from the fixed graph to the literal moving
 boundary. All compact coordinates are those of the original boundary point. -/
@@ -52,7 +52,10 @@ def collar (σ₀ σ₁ : ℝ → ℝ) (clock : P → ℝ)
     collar σ₀ σ₁ clock boundary (c, 0) =
       ((cobordismFixedPlanarParam σ₀ (boundary c).1.1.re,
         (boundary c).1.2), (boundary c).2) := by
-  simp only [collar, zero_mul, PlanarGraphContinuation.height, zero_mul, add_zero]
+  have hheight : PlanarGraphContinuation.height σ₀ σ₁ 0 = σ₀ := by
+    funext x
+    simp only [PlanarGraphContinuation.height, zero_mul, add_zero]
+  simp only [collar, zero_mul, hheight]
 
 /-- At every intermediate parameter the whole point lies on the indicated
 interpolating graph times the same compact lower support. -/
@@ -141,8 +144,6 @@ variable {E H : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-local notation "IA" =>
-  ((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod I
 
 /-- Full physical smoothness on the uncompactified collar. It retains all
 sphere factors and does not posit smoothness at either compactified end. -/
@@ -150,9 +151,9 @@ theorem contMDiff_collar {σ₀ σ₁ clock : ℝ → ℝ}
     (h₀ : ContDiff ℝ ∞ σ₀) (h₁ : ContDiff ℝ ∞ σ₁)
     (hclock : ContDiff ℝ ∞ clock)
     {boundary : ℝ → CobordismFixedBoundaryAmbient N}
-    (hb : ContMDiff 𝓘(ℝ) IA ∞ boundary) :
-    ContMDiff 𝓘(ℝ, ℝ × ℝ) IA ∞ (collar σ₀ σ₁ clock boundary) := by
-  have hb' : ContMDiff 𝓘(ℝ, ℝ × ℝ) IA ∞
+    (hb : ContMDiff 𝓘(ℝ) (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod I) ∞ boundary) :
+    ContMDiff 𝓘(ℝ, ℝ × ℝ) (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod I) ∞ (collar σ₀ σ₁ clock boundary) := by
+  have hb' : ContMDiff 𝓘(ℝ, ℝ × ℝ) (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod I) ∞
       (fun q : ℝ × ℝ ↦ boundary q.1) :=
     hb.comp contMDiff_fst
   have hz : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℂ) ∞
