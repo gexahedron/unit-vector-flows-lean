@@ -12,6 +12,7 @@ public import JainFirst.Pairwise.NativeSelectedContinuationRegularityCompactCase
 public import JainFirst.Pairwise.NativeSelectedContinuationRegularityMovingSelected
 public import JainFirst.Pairwise.NativeSelectedContinuationRegularityCompactEnds
 public import JainFirst.Pairwise.NativeSelectedContinuationRegularityIncoming
+public import JainFirst.Pairwise.NativeSelectedContinuationRegularityCompactSelected
 public import JainFirst.Pairwise.NativeSelectedContinuationRegularityPaper
 import all JainFirst.Pairwise.NativeSelectedContinuationRegularityLocal
 import all JainFirst.Pairwise.NativeSelectedContinuationRegularityGlobal
@@ -25,6 +26,7 @@ import all JainFirst.Pairwise.NativeSelectedContinuationRegularityCompactCases
 import all JainFirst.Pairwise.NativeSelectedContinuationRegularityMovingSelected
 import all JainFirst.Pairwise.NativeSelectedContinuationRegularityCompactEnds
 import all JainFirst.Pairwise.NativeSelectedContinuationRegularityIncoming
+import all JainFirst.Pairwise.NativeSelectedContinuationRegularityCompactSelected
 import all JainFirst.Pairwise.NativeSelectedContinuationRegularityPaper
 import Lean
 
@@ -117,13 +119,22 @@ run_cmd do
       (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedIncomingToOrdinaryPhysical_regular, "theorem"),
       (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedOrdinaryToIncomingFamily_regular, "theorem"),
       (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedIncomingToOrdinaryFamily_regular, "theorem")]),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularityCompactSelected, #[
+      (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.selectedCompact_endJetsAt, "theorem"),
+      (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.selectedCompact_chords_finite, "theorem"),
+      (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.SelectedCompactFamilyRegular, "definition"),
+      (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_SelectedCompactFamilyRegular, "theorem"),
+      (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.OrdinaryToSelectedIncomingFamilyRegular, "definition"),
+      (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.SelectedIncomingToOrdinaryFamilyRegular, "definition"),
+      (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_OrdinaryToSelectedIncomingFamilyRegular, "theorem"),
+      (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_SelectedIncomingToOrdinaryFamilyRegular, "theorem")]),
     (`JainFirst.Pairwise.NativeSelectedContinuationRegularityPaper, #[
       (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.PaperContinuation, "inductive"),
       (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.PaperFamilyRegular, "definition"),
       (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_paperContinuation_regular, "theorem"),
       (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.exists_oneParameter_for_paperContinuations_mem_open, "theorem"),
       (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.exists_oneParameter_for_paperContinuations_mem_ball, "theorem")])]
-  unless owners.size == 13 do
+  unless owners.size == 14 do
     throwError "Unexpected continuation regularity origin count"
   let requiredStructures : Array Name := #[
     `JainFirst.Pairwise.NativeSelectedContinuationRegularity.RetainedNativeChart]
@@ -198,7 +209,7 @@ run_cmd do
       ("private", toJson countPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"CONTINUATION_REGULARITY_ORIGIN_SUMMARY {summary.compress}"
-  unless seenRequired.size == 52 do
+  unless seenRequired.size == 60 do
     throwError "Unexpected required public-head count"
   unless seenStructures.size == requiredStructures.size &&
       requiredStructures.all (fun name ↦ seenStructures.contains name) do
