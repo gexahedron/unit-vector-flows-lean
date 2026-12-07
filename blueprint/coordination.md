@@ -1,5 +1,7 @@
 ## Current coordination after the complete source audit
 
+Active Quadradot continuation end-window lane (7 Dec): CLAIMED exactly `continuation-analysis--end-window-passage`. Pass the actual shifted continuation solutions to the exact selected autonomous endpoint equations on escaping windows, keeping the original tracks, compact confinement and concentration set. Additive sources under `JainFirst/Unconditional/ContinuationEndWindowPassage/`; no reservation of general continuation small energy, moving-transition windows, chord ends or endpoint compactification.
+
 Completed Quadradot bubble-free native chain-convergence lane: RELEASED `ordinary-low-dimensional-compactification--chain-native-convergence`. The exact given bubble-free sequence fully converges to the same original strip chain with the supplied shifts and levels. [Acceptance](evidence/native-strip-chain-convergence.json).
 
 Completed Quadradot broken-collar parameter-limit lane: RELEASED `collar-coverage--broken-collar-parameter-limit`. Full native convergence forces the parameter of each same original collar to tend to zero. [Acceptance](evidence/native-breaking-face-parameter-limit.json).
