@@ -200,9 +200,9 @@ theorem sum_boundaryWeight (input output : Chord) :
         if input = output then
           lowerPotential G φ P f input + upperPotential G φ P f input
         else 0 := by
-  letI : DecidableEq Chord := Classical.decEq _
-  letI : Fintype Chord := (C).chords
-  letI : ∀ x y : Chord, Fintype (IsolatedStrip x y) := (C).rigid
+  let _ : DecidableEq Chord := Classical.decEq _
+  let _ : Fintype Chord := (C).chords
+  let _ : ∀ x y : Chord, Fintype (IsolatedStrip x y) := (C).rigid
   exact NativeOrdinaryCurvedAlgebra.sum_boundaryWeight (fun x y : Chord ↦ IsolatedStrip x y)
     (LowerDisc G φ P) (UpperDisc G φ P) (stripCoefficient G φ P f)
     (lowerCoefficient G φ P f) (upperCoefficient G φ P f) input output
@@ -269,8 +269,8 @@ theorem matrix_square_eq_diagonal_of_compactification [CharP K 2]
     (C).matrixOver f * (C).matrixOver f = Matrix.diagonal (fun input : Chord ↦
       lowerPotential G φ P f input + upperPotential G φ P f input) := by
   let _ : DecidableEq Chord := Classical.decEq _
-  letI : Fintype Chord := (C).chords
-  letI : ∀ x y : Chord, Fintype (IsolatedStrip x y) := (C).rigid
+  let _ : Fintype Chord := (C).chords
+  let _ : ∀ x y : Chord, Fintype (IsolatedStrip x y) := (C).rigid
   exact NativeOrdinaryCurvedParity.matrix_square_of_compactification
     (fun x y : Chord ↦ IsolatedStrip x y) (LowerDisc G φ P) (UpperDisc G φ P)
     (stripCoefficient G φ P f) (lowerCoefficient G φ P f) (upperCoefficient G φ P f)
@@ -285,7 +285,7 @@ theorem matrix_square_eq_zero_of_compactification [CharP K 2]
     letI : Fintype Chord := (C).chords
     (C).matrixOver f * (C).matrixOver f = 0 := by
   let _ : DecidableEq Chord := Classical.decEq _
-  letI : Fintype Chord := (C).chords
+  let _ : Fintype Chord := (C).chords
   rw [matrix_square_eq_diagonal_of_compactification G φ P hw hRegular hs f hcompact]
   have hpot : (fun input : Chord ↦
       lowerPotential G φ P f input + upperPotential G φ P f input) = 0 := by
@@ -303,7 +303,7 @@ theorem differential_square_eq_zero_of_compactification [CharP K 2]
     (hflow : ∀ v, ∑ i : Fin 3, (f (φ v i).val.1 : K) = 0)
     (hcompact : BoundaryCompactification G φ P hw hs) :
     ((C).differentialOver f).comp ((C).differentialOver f) = 0 := by
-  letI : Fintype Chord := (C).chords
+  let _ : Fintype Chord := (C).chords
   change ((C).matrixOver f).mulVecLin.comp ((C).matrixOver f).mulVecLin = 0
   rw [← Matrix.mulVecLin_mul,
     matrix_square_eq_zero_of_compactification G φ P hw hRegular hs f hflow hcompact,
