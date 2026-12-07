@@ -17,6 +17,8 @@ public import JainFirst.Pairwise.NativeRelativeContinuationCompactJets
 public import JainFirst.Pairwise.NativeRelativeContinuationMovingConfinement
 public import JainFirst.Pairwise.NativeRelativeContinuationMovingRelative
 public import JainFirst.Pairwise.NativeRelativeContinuationMovingJets
+public import JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeGeometry
+public import JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeSupport
 import all JainFirst.Pairwise.NativeRelativeContinuationScale
 import all JainFirst.Pairwise.NativeRelativeContinuationPerturbation
 import all JainFirst.Pairwise.NativeRelativeContinuationCompactCore
@@ -34,6 +36,8 @@ import all JainFirst.Pairwise.NativeRelativeContinuationCompactJets
 import all JainFirst.Pairwise.NativeRelativeContinuationMovingConfinement
 import all JainFirst.Pairwise.NativeRelativeContinuationMovingRelative
 import all JainFirst.Pairwise.NativeRelativeContinuationMovingJets
+import all JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeGeometry
+import all JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeSupport
 import Lean
 
 /-!
@@ -287,8 +291,27 @@ run_cmd do
       (`JainFirst.Pairwise.NativeRelativeContinuationMoving.data_zero_X_of_perturbations, "theorem")]),
     (`JainFirst.Pairwise.NativeRelativeContinuationMovingJets, #[
       (`JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData_left_uniform_jets, "theorem"),
-      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData_right_uniform_jets, "theorem")])]
-  unless owners.size == 17 do
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData_right_uniform_jets, "theorem")]),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeGeometry, #[
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.lowerTrack_window_bounds, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData_selected_structure, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData_selected_exterior_split, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData_selected_zero_X, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData_uniform_confinement, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData_free_region_visit, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData_one_core_visit, "theorem")]),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeSupport, #[
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedClosedSourceCore, "definition"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.isCompact_translatedClosedSourceCore, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.neckPerturbation_tsupport_subset, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.neckPerturbation_hasCompactSupport, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedPerturbation_tsupport_subset, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedPerturbation_hasCompactSupport, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData_tsupport_hamiltonian, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData_hasCompactSupport_hamiltonian, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedPerturbation_left_range, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedPerturbation_right_range, "theorem")])]
+  unless owners.size == 19 do
     throwError "Unexpected relative-continuation origin count"
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut seenOwners : Array Name := #[]
@@ -353,7 +376,7 @@ run_cmd do
       ("private", toJson countPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"NATIVE_RELATIVE_CONTINUATION_ORIGIN {summary.compress}"
-  unless seenRequired.size == 219 do
+  unless seenRequired.size == 236 do
     throwError "Unexpected required public-head count"
   let summary := Json.mkObj [
     ("origins", toJson owners.size),

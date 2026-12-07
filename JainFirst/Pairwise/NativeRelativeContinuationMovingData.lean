@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeRelativeContinuationMovingClock
 public import JainFirst.Unconditional.ContinuationData.PerturbationCore
+public import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Tactic.Ring
 import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
 import all JainFirst.Floer.ContinuationCore
@@ -38,7 +39,7 @@ local notation "Λ" => JainFirst.Analysis.HilbertParameters
 
 variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  [TopologicalSpace M] [ChartedSpace H M]
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {form : SmoothTwoForm I M}
 
 /-- Translate the original scalar Hamiltonian in the longitudinal variable,

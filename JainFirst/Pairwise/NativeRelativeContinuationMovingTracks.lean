@@ -43,7 +43,7 @@ def compactClock (forward : Bool) (T : ℝ) (c : ChordInterval) : ℝ :=
 theorem compactClock_stripParameter (forward : Bool) (T s : ℝ) :
     compactClock forward T (stripParameter s) =
       if forward then clock T s else 1 - clock T s := by
-  rw [compactClock, if_pos (stripParameter_val_mem_Ioo s),
+  rw [compactClock, ite_eq_left (stripParameter_val_mem_Ioo s),
     finiteStripParameter_stripParameter]
 
 theorem compactClock_chordStart (forward : Bool) (T : ℝ) :
@@ -51,14 +51,14 @@ theorem compactClock_chordStart (forward : Bool) (T : ℝ) :
   have hnot : (chordStart : ℝ) ∉ Ioo (0 : ℝ) 1 := by
     change (0 : ℝ) ∉ Ioo (0 : ℝ) 1
     simp
-  rw [compactClock, if_neg hnot]
+  rw [compactClock, ite_eq_right hnot]
 
 theorem compactClock_chordFinish (forward : Bool) (T : ℝ) :
     compactClock forward T chordFinish = if forward then 0 else 1 := by
   have hnot : (chordFinish : ℝ) ∉ Ioo (0 : ℝ) 1 := by
     change (1 : ℝ) ∉ Ioo (0 : ℝ) 1
     simp
-  rw [compactClock, if_neg hnot]
+  rw [compactClock, ite_eq_right hnot]
 
 theorem compactClock_zero (forward : Bool) (c : ChordInterval) :
     compactClock forward 0 c = if forward then 0 else 1 := by
@@ -86,7 +86,7 @@ theorem compactClock_right (forward : Bool) {T s : ℝ} (hs : 1 - T ≤ s) :
     compactClock forward T (stripParameter s) =
       movingBoundaryClock (!forward) (stripParameter (s - T)) := by
   rw [compactClock_stripParameter, clock_right hs, movingBoundaryClock_stripParameter]
-  cases forward <;> simp <;> ring
+  cases forward <;> simp
 
 theorem compactClock_middle (forward : Bool) {T s : ℝ}
     (hs : s ∈ Icc (1 - T) T) :
@@ -169,7 +169,9 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
 local notation "RD" => RemainingDart edge
 local notation "Medge" => CobordismFixedBoundaryAmbient (RD → UnitSphere)
 local notation "Iedge" =>
-  ((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel RD)
+  ModelWithCorners.prod
+    (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+    (sphereProductModel RD)
 
 /-- The actual full-product lower boundary label, with the original compact factor. -/
 def lowerTrack (forward : Bool) (T : ℝ) (c : ChordInterval) : Set Medge :=
@@ -199,36 +201,42 @@ theorem lowerSlice_isLagrangian (forward : Bool) (T : ℝ) (c : ChordInterval) :
       (lowerSlice G φ edge hRef upper hUpper W a forward T c).embedding :=
   lowerBrane_isLagrangian G φ edge _ (profile_smooth W forward T c)
 
+omit [Fintype V] in
 theorem lowerTrack_zero (forward : Bool) (c : ChordInterval) :
     lowerTrack G edge hRef upper hUpper W a forward 0 c =
       movingLowerTrack G edge hRef upper hUpper W a forward chordStart := by
   unfold lowerTrack movingLowerTrack profile movingProfile
   rw [compactClock_zero, movingBoundaryClock_chordStart]
 
+omit [Fintype V] in
 theorem lowerTrack_chordStart (forward : Bool) (T : ℝ) :
     lowerTrack G edge hRef upper hUpper W a forward T chordStart =
       movingLowerTrack G edge hRef upper hUpper W a forward chordStart := by
   unfold lowerTrack movingLowerTrack profile movingProfile
   rw [compactClock_chordStart, movingBoundaryClock_chordStart]
 
+omit [Fintype V] in
 theorem lowerTrack_chordFinish (forward : Bool) (T : ℝ) :
     lowerTrack G edge hRef upper hUpper W a forward T chordFinish =
       movingLowerTrack G edge hRef upper hUpper W a forward chordStart := by
   unfold lowerTrack movingLowerTrack profile movingProfile
   rw [compactClock_chordFinish, movingBoundaryClock_chordStart]
 
+omit [Fintype V] in
 theorem lowerTrack_left (forward : Bool) {T s : ℝ} (hs : s ≤ T) :
     lowerTrack G edge hRef upper hUpper W a forward T (stripParameter s) =
       movingLowerTrack G edge hRef upper hUpper W a forward (stripParameter (s + T)) := by
   unfold lowerTrack movingLowerTrack profile movingProfile
   rw [compactClock_left forward hs]
 
+omit [Fintype V] in
 theorem lowerTrack_right (forward : Bool) {T s : ℝ} (hs : 1 - T ≤ s) :
     lowerTrack G edge hRef upper hUpper W a forward T (stripParameter s) =
       movingLowerTrack G edge hRef upper hUpper W a (!forward) (stripParameter (s - T)) := by
   unfold lowerTrack movingLowerTrack profile movingProfile
   rw [compactClock_right forward hs]
 
+omit [Fintype V] in
 theorem lowerTrack_middle (forward : Bool) {T s : ℝ} (hs : s ∈ Icc (1 - T) T) :
     lowerTrack G edge hRef upper hUpper W a forward T (stripParameter s) =
       movingLowerTrack G edge hRef upper hUpper W a forward chordFinish := by

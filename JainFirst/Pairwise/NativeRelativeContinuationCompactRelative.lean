@@ -92,9 +92,15 @@ theorem selectedCompactRelativeData_jointSmooth_structure
         ((Dart E → EuclideanSpace ℝ (Fin 2)) →L[ℝ] (Dart E → EuclideanSpace ℝ (Fin 2)))
         (E := fun x : Mₛ ↦ TangentSpace Iₛ x →L[ℝ] TangentSpace Iₛ x) q.2
         ((selectedCompactRelativeData Qf Qr bf br q.1.1.1 q.1.1.2).complexStructure.tangentEndomorphism
-          (q.1.2, q.2))) :=
-  (selectedCompactRoundTrip_jointSmooth_structure Qf Qr bf br).comp
-    ((contMDiff_fst.fst.fst.prodMk contMDiff_fst.snd).prodMk contMDiff_snd)
+          (q.1.2, q.2))) := by
+  have hparam : ContMDiff ((𝓘(ℝ, ℝ × Λ).prod S).prod Iₛ) 𝓘(ℝ, ℝ × Λ) ∞
+      (fun q : ((ℝ × Λ) × R2) × Mₛ ↦ q.1.1) :=
+    contMDiff_fst.fst
+  have hT : ContMDiff ((𝓘(ℝ, ℝ × Λ).prod S).prod Iₛ) 𝓘(ℝ) ∞
+      (fun q : ((ℝ × Λ) × R2) × Mₛ ↦ q.1.1.1) :=
+    contDiff_fst.contMDiff.comp hparam
+  exact (selectedCompactRoundTrip_jointSmooth_structure Qf Qr bf br).comp
+    ((hT.prodMk contMDiff_fst.snd).prodMk contMDiff_snd)
 
 theorem selectedCompactRelativeData_lower_boundary
     (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
