@@ -1,0 +1,101 @@
+@Pairwise.NativeRelativeContinuationMoving.exists_selected_translatedData_analytic_correction_bound_on_ball : ∀
+  {V E : Type} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : Graph V E}
+  {φ : (v : V) → Fin 3 ≃ G.Incident v} {edge : E}
+  {Jref : SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dart E → ↑UnitSphere)}
+  {hRef : (sphereProductForm (Dart E)).Compatible Jref}
+  {upper : Finset E × Bool → SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dart E → ↑UnitSphere)}
+  {hUpper : ∀ (i : Finset E × Bool), (sphereProductForm (Dart E)).Compatible (upper i)} {R : ℝ} {hR : 0 < R}
+  [inst_3 : Fact (R < 1 / 8)] {a : Dart E → Vec3} {U : Set (Dart E → ↑UnitSphere)}
+  {Q : Unconditional.CylindricalEndData.EndFamily hRef upper hUpper a U}
+  (hQ : Unconditional.CylindricalEndData.EndMembers G φ edge hRef upper hUpper hR a U Q)
+  (W : Pairwise.NativeCylindricalTestWindow hR) {s : Finset E} {p b : ↥HilbertParameters} {forward : Bool}
+  (Kfirst :
+    Pairwise.NativeCylindricalSelectedComparison.Family G φ edge hRef upper hUpper hR
+      (Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+      (Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b) forward)
+  (Ksecond :
+    Pairwise.NativeCylindricalSelectedComparison.Family G φ edge hRef upper hUpper hR
+      (Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+      (Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b) !forward)
+  (bfirst bsecond : ↥HilbertParameters) {r : ℝ},
+  0 ≤ r →
+    ∃ B,
+      0 ≤ B ∧
+        ∀ T ≥ 0,
+          ∀ c ∈ closedBall 0 r,
+            ∀
+              {input output :
+                HamiltonianChord (Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b)
+                  (Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper
+                    (Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward chordStart)
+                  (Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support}
+              (u :
+                ContinuationStrip
+                  (Pairwise.NativeRelativeContinuationMoving.translatedData Kfirst.family Ksecond.family bfirst bsecond
+                    T c)
+                  (Pairwise.NativeRelativeContinuationMoving.lowerTrack G edge hRef upper hUpper
+                    (Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward T)
+                  (fun x => (Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support) ↑input ↑output),
+              continuationEndIntegral
+                      (fun t y => (Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b).hamiltonian (t, y))
+                      ↑input -
+                    continuationEndIntegral
+                      (fun t y => (Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b).hamiltonian (t, y))
+                      ↑output -
+                  ∫ (z : ℝ × ℝ) in openStrip,
+                    (Pairwise.NativeRelativeContinuationMoving.translatedData Kfirst.family Ksecond.family bfirst
+                          bsecond T c).curvature
+                      z (stripMap u.map z) ≤
+                B
+@Pairwise.NativeRelativeContinuationMoving.exists_selected_family_analytic_correction_bound_on_ball : ∀ {V E : Type}
+  [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : Graph V E} {φ : (v : V) → Fin 3 ≃ G.Incident v}
+  {edge : E} {Jref : SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dart E → ↑UnitSphere)}
+  {hRef : (sphereProductForm (Dart E)).Compatible Jref}
+  {upper : Finset E × Bool → SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dart E → ↑UnitSphere)}
+  {hUpper : ∀ (i : Finset E × Bool), (sphereProductForm (Dart E)).Compatible (upper i)} {R : ℝ} {hR : 0 < R}
+  [inst_3 : Fact (R < 1 / 8)] {a : Dart E → Vec3} {U : Set (Dart E → ↑UnitSphere)}
+  {Q : Unconditional.CylindricalEndData.EndFamily hRef upper hUpper a U}
+  (hQ : Unconditional.CylindricalEndData.EndMembers G φ edge hRef upper hUpper hR a U Q)
+  (W : Pairwise.NativeCylindricalTestWindow hR) {s : Finset E} {p b : ↥HilbertParameters} {forward : Bool}
+  (Kfirst :
+    Pairwise.NativeCylindricalSelectedComparison.Family G φ edge hRef upper hUpper hR
+      (Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+      (Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b) forward)
+  {r : ℝ},
+  0 ≤ r →
+    ∃ B,
+      0 ≤ B ∧
+        ∀ c ∈ closedBall 0 r,
+          ∀
+            {input :
+              HamiltonianChord (Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b)
+                (Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper
+                  (Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward chordFinish)
+                (Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support}
+            {output :
+              HamiltonianChord (Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b)
+                (Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper
+                  (Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward chordStart)
+                (Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support}
+            (u :
+              ContinuationStrip (Kfirst.family.data c)
+                (Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper
+                  (Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward)
+                (fun x => (Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support) ↑input ↑output),
+            continuationEndIntegral
+                    (fun t y => (Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b).hamiltonian (t, y))
+                    ↑input -
+                  continuationEndIntegral
+                    (fun t y => (Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b).hamiltonian (t, y))
+                    ↑output -
+                ∫ (z : ℝ × ℝ) in openStrip, (Kfirst.family.data c).curvature z (stripMap u.map z) ≤
+              B
+'JainFirst.Pairwise.NativeRelativeContinuationCurvature.selectedCompactRelativeData_exists_uniform_correction_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JainFirst.Pairwise.NativeRelativeContinuationMoving.exists_selected_translatedData_analytic_correction_bound_on_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JainFirst.Pairwise.NativeRelativeContinuationMoving.exists_selected_family_analytic_correction_bound_on_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
