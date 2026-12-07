@@ -55,7 +55,7 @@
     "scope": "Per-module receipt and full changed-source replay guards remain mandatory on restoration.",
     "source_commit": "01ed7abdc2985578f1b890f5457abeb20e519337"
   },
-  "review_boundary": "Independent reviews passed for executable adaptation at 685b654 and exact source pins through 9c004cb2. This source pin and the compiler-confirmed unused-assumption removal require independent review before updating the triggering helper branch. No proof acceptance is claimed.",
+  "review_boundary": "Independent reviews passed for executable adaptation at 685b654 and exact source pins through 2bdd152b. This repair bundle and new source pin require independent review before updating the triggering helper branch. No proof acceptance is claimed.",
   "source_file_inventory": {
     ".github/scripts/continuation-regularity/ImportHeaders.lean": {
       "git_blob": "a20c008414aa7fd4429d9e2bba4bf0f56b90c8c3",
@@ -114,12 +114,12 @@
       "sha256": "f35de9beaef2cc97fb65a0dd6b5a09330e6fb1793125035e01dbde725d557600"
     }
   },
-  "proof_source_commit": "0f53934e51f98001b945f469cbe5ea6aef9bdd59",
-  "validation_source_union_commit": "9e1349f607aadcacd87750fa1f57b35d36e5173f",
-  "validation_source_union_tree": "ee86f7c2a6fae1d72b069107dbc8908f75c1ce76",
+  "proof_source_commit": "ac5ae891675a773fdc23aac8650bb9e594b2b0ff",
+  "validation_source_union_commit": "cce546ba0ea971818f2dd83ca13f15a2a26f1a43",
+  "validation_source_union_tree": "69a711ae103dab0c0ae5c6388b9ad34f9d623bb2",
   "dependency_source_commit": "32eb0c811b2ddaf3abd924318d4231ed5cc285e0",
   "source_union": {
-    "parent": "0f53934e51f98001b945f469cbe5ea6aef9bdd59",
+    "parent": "ac5ae891675a773fdc23aac8650bb9e594b2b0ff",
     "added_files": {
       "JainFirst/Pairwise/NativeRelativeContinuationAudit.lean": {
         "git_blob": "a09a9e8ba0a534331c536f90fdc9477431a6527f",
@@ -222,10 +222,11 @@
   },
   "current_repair": {
     "changed_source_files": [
-      "JainFirst/Pairwise/NativeContinuationBoundaryCollarCore.lean",
-      "JainFirst/Pairwise/NativeContinuationBoundaryCollarArea.lean"
+      "JainFirst/Pairwise/NativeContinuationBoundaryCollarArea.lean",
+      "JainFirst/Pairwise/NativeContinuationBoundaryCollarBounds.lean",
+      "JainFirst/Pairwise/NativeContinuationBoundaryCollarSewing.lean"
     ],
-    "scope": "Remove the compiler-confirmed unused IsManifold instance from the generic smoothness section, strengthening contMDiff_collar. Locally omit that same unused instance for collar_compact_derivative_zero, whose exact imported derivative lemma needs only ChartedSpace. All form/solution hypotheses, constructions, 84 public names/kinds and strict warning/audit gates remain unchanged. Supply the remaining-factor model explicitly at the derivative lemma call after omitting the unused instance."
+    "scope": "Replace deprecated conditional equality aliases, rename the reserved form binder, and make derivative composition/model equalities explicit before evaluation. All mathematical constructions, theorem assumptions/conclusions, 84 public names/kinds and strict warning/audit gates remain unchanged."
   },
   "previous_validations": [
     {
@@ -254,6 +255,15 @@
       "evidence_artifact_id": 16050416230,
       "evidence_archive_sha256": "6ce2dbe994b758bc7ab16111a37e8091237046c07992a8c5a5002e79dbaa6950",
       "result": "NativeContinuationBoundaryCollarCore proofs elaborated but the strict unused-section-variable warning gate rejected an unused IsManifold assumption; all dependent owned roots were blocked. No acceptance candidate."
+    },
+    {
+      "helper_commit": "2bdd152bafafdeb0a6e7a3fb52c52b4f025c9ec9",
+      "source_commit": "9e1349f607aadcacd87750fa1f57b35d36e5173f",
+      "run_id": 47800230690,
+      "conclusion": "failure",
+      "evidence_artifact_id": 16051228362,
+      "evidence_archive_sha256": "4f44bb4662aa4834b89afad459ed59e303da7aade6d6da8acc82ac9cd9cdd8dc",
+      "result": "Core and Native passed fresh strict compilation. Sewing failed deprecated theorem aliases; independent Area compilation reported reserved form binders and derivative rewrite failures. Remaining dependent roots were blocked. No acceptance candidate."
     }
   ]
 }
