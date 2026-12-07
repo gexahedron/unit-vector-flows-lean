@@ -61,7 +61,7 @@ theorem complex_areaDensity {p : ℝ × ℝ → ℂ} {z : ℝ × ℝ}
       (Complex.equivRealProdCLM.toContinuousLinearMap.hasFDerivAt.comp z
         hp.hasFDerivAt).fderiv
   simp only [PlanarGraphContinuation.areaDensity, hd,
-    stdComplexSymplecticForm_apply, ContinuousLinearMap.comp_apply] <;> rfl
+    stdComplexSymplecticForm_apply, ContinuousLinearMap.comp_apply]; rfl
 
 omit [IsManifold I ∞ N] in
 /-- Every sphere coordinate is constant in the collar direction. This is
@@ -87,7 +87,8 @@ theorem collar_compact_derivative_zero
               TangentSpace ((𝓡 2).prod (𝓡 2)) ((boundary z.1).1.2) ↦
                 L (0, 1)) hd
         _ = 0 := map_zero _
-    simpa only [collar, Function.comp_def, ← modelWithCornersSelf_prod] using hv
+    simpa +instances only [collar, Function.comp_def, ← modelWithCornersSelf_prod,
+      chartedSpaceSelf_prod] using hv
   · have hd := TauCeti.mfderiv_comp_fst
       (I := 𝓘(ℝ)) (J := 𝓘(ℝ)) (I'' := I)
       (fun s : ℝ ↦ (boundary s).2) z
@@ -99,7 +100,8 @@ theorem collar_compact_derivative_zero
             TangentSpace ((𝓘(ℝ)).prod (𝓘(ℝ))) z →L[ℝ]
               TangentSpace I ((boundary z.1).2) ↦ L (0, 1)) hd
         _ = 0 := map_zero _
-    simpa only [collar, Function.comp_def, ← modelWithCornersSelf_prod] using hv
+    simpa +instances only [collar, Function.comp_def, ← modelWithCornersSelf_prod,
+      chartedSpaceSelf_prod] using hv
 
 /-- Full native area is exactly planar area. No compact-factor area or
 unproved symplectic coordinate identification is supplied as a premise. -/
