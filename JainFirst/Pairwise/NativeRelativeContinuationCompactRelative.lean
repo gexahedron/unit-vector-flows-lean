@@ -86,7 +86,7 @@ theorem selectedCompactRelativeData_jointSmooth_structure
     (Qf : CompactContinuationFamily A B) (Qr : CompactContinuationFamily B A)
     (bf br : Λ) :
     ContMDiff ((𝓘(ℝ, ℝ × Λ).prod S).prod Iₛ)
-      (Iₛ.prod 𝓘(ℝ, (Dart E → EuclideanSpace ℝ (Fin 2)) →L[ℝ]
+      ((Iₛ).prod 𝓘(ℝ, (Dart E → EuclideanSpace ℝ (Fin 2)) →L[ℝ]
         (Dart E → EuclideanSpace ℝ (Fin 2)))) ∞
       (fun q : ((ℝ × Λ) × R2) × Mₛ ↦ TotalSpace.mk'
         ((Dart E → EuclideanSpace ℝ (Fin 2)) →L[ℝ] (Dart E → EuclideanSpace ℝ (Fin 2)))
