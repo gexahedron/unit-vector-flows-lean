@@ -95,10 +95,6 @@ variable {hε : 0 < ε} {hπ : ε < Real.pi} {rate δ : ℝ}
   letI := hFinite
   exact Fintype.ofFinite _
 
-@[instance_reducible] def localCurvedRigidFintype
-    (input output : HamiltonianChord (F.data a) (nativeLabels false) (nativeLabels true)) :
-    Fintype (IsolatedStrip input output) := rigidFintype F a hPacket input output
-
 /-- The actual lower endpoint of the same full chord. -/
 def lowerPoint (input : Bool × Bool) : globalTrine :=
   ⟨(physicalChord F a input).val chordStart, (physicalChord F a input).property.1⟩
@@ -203,12 +199,12 @@ theorem boundaryWeight_eq_evaluateClass {input output : Bool × Bool}
 
 /-- The original native four-chord matrix on the whole packet's finite fibres. -/
 def countMatrix : Matrix (Bool × Bool) (Bool × Bool) K := by
-  letI := localCurvedRigidFintype F a hPacket
+  letI := rigidFintype F a hPacket
   exact nativeHeightFiniteMatrix ε (F.data a) (F.height a) lambda
 
 /-- The generic boundary algebra reads exactly the existing native count matrix. -/
 theorem matrix_eq_original :
-    letI := localCurvedRigidFintype F a hPacket
+    letI := rigidFintype F a hPacket
     NativeOrdinaryCurvedAlgebra.matrix (Rigid F a) (stripCoefficient F a lambda) =
       countMatrix F a hPacket lambda := rfl
 
@@ -311,7 +307,7 @@ to vanish, without a geometric boundary assumption or a truncated fibre. -/
 theorem matrix_square_offDiagonal_eq_zero [CharP K 2] (output input : Bool × Bool)
     (hne : output ≠ input) :
     (countMatrix F a hPacket lambda * countMatrix F a hPacket lambda) output input = 0 := by
-  letI := localCurvedRigidFintype F a hPacket
+  letI := rigidFintype F a hPacket
   obtain ⟨_, _, _, _, _, _, _, _, _, _, hParity, _⟩ := hPacket
   have hSupport (y x : Bool × Bool) (h : y ≠ (!x.1, x.2)) :
       countMatrix F a hPacket lambda y x = 0 :=
@@ -331,7 +327,7 @@ theorem matrix_square_eq_diagonal_of_compactification [CharP K 2]
     (hcompact : DiagonalCompactification F a δ) :
     countMatrix F a hPacket lambda * countMatrix F a hPacket lambda =
       Matrix.diagonal (fun input ↦ lowerPotential F a lambda input + upperPotential F a lambda input) := by
-  letI := localCurvedRigidFintype F a hPacket
+  letI := rigidFintype F a hPacket
   ext output input
   by_cases h : input = output
   · subst output
@@ -369,9 +365,9 @@ theorem count_eq_zero_of_compactification [CharP K 2]
     (hσ : ∀ i, Units.map σ.toMonoidHom (lambda i) = lambda (trineSwapIndex i))
     (hcompact : DiagonalCompactification F a δ)
     (input output : HamiltonianChord (F.data a) (nativeLabels false) (nativeLabels true)) :
-    letI := localCurvedRigidFintype F a hPacket
+    letI := rigidFintype F a hPacket
     (∑ q : IsolatedStrip input output, (nativeModuliWeight lambda q.val : K)) = 0 := by
-  letI := localCurvedRigidFintype F a hPacket
+  letI := rigidFintype F a hPacket
   obtain ⟨_, _, _, _, _, _, _, _, _, _, hParity, _⟩ := hPacket
   exact nativeHeightFinite_count_eq_zero ε (F.data a) (F.height a) (F.antipode a) (F.swap a)
     hε hπ hParity lambda σ hσ
