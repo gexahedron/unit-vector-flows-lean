@@ -19,6 +19,7 @@ public import JainFirst.Pairwise.NativeRelativeContinuationMovingRelative
 public import JainFirst.Pairwise.NativeRelativeContinuationMovingJets
 public import JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeGeometry
 public import JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeSupport
+public import JainFirst.Pairwise.NativeRelativeContinuationTranslatedDensity
 import all JainFirst.Pairwise.NativeRelativeContinuationScale
 import all JainFirst.Pairwise.NativeRelativeContinuationPerturbation
 import all JainFirst.Pairwise.NativeRelativeContinuationCompactCore
@@ -38,6 +39,7 @@ import all JainFirst.Pairwise.NativeRelativeContinuationMovingRelative
 import all JainFirst.Pairwise.NativeRelativeContinuationMovingJets
 import all JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeGeometry
 import all JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeSupport
+import all JainFirst.Pairwise.NativeRelativeContinuationTranslatedDensity
 import Lean
 
 /-!
@@ -310,8 +312,32 @@ run_cmd do
       (`JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData_tsupport_hamiltonian, "theorem"),
       (`JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData_hasCompactSupport_hamiltonian, "theorem"),
       (`JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedPerturbation_left_range, "theorem"),
-      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedPerturbation_right_range, "theorem")])]
-  unless owners.size == 19 do
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedPerturbation_right_range, "theorem")]),
+    (`JainFirst.Pairwise.NativeRelativeContinuationTranslatedDensity, #[
+      (`JainFirst.Pairwise.NativeRelativeContinuation.realProd_add_real, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuation.stripMap_compactStripShift_complex, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuation.sourceTranslatedData, "definition"),
+      (`JainFirst.Pairwise.NativeRelativeContinuation.sourceTranslatedData_structure, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuation.sourceTranslatedData_direction, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuation.hamiltonianSourceShift, "definition"),
+      (`JainFirst.Pairwise.NativeRelativeContinuation.shiftHamiltonian_eq_comp, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuation.shiftHamiltonian_hasCompactSupport, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuation.shiftHamiltonian_shift_neg, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuation.sourceTranslatedOpen, "definition"),
+      (`JainFirst.Pairwise.NativeRelativeContinuation.sourceTranslatedFrame, "definition"),
+      (`JainFirst.Pairwise.NativeRelativeContinuation.sourceTranslatedFrame_continuousOn, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuation.sourceTranslatedFrame_direction, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuation.shiftHamiltonian_localized_support, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuation.sourceTranslated_dense_directions, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuation.sourceTranslated_frame_direction_bound, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuation.effectiveTranslatedPerturbation, "definition"),
+      (`JainFirst.Pairwise.NativeRelativeContinuation.effectiveTranslatedPerturbation_direction, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuation.effectiveTranslatedPerturbation_left_range, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuation.effectiveTranslatedPerturbation_right_range, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuation.effectiveTranslatedPerturbation_dense_directions, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuation.translatedPerturbation_direction_split, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuation.effectiveTranslatedPerturbation_frame_direction_bound, "theorem")])]
+  unless owners.size == 20 do
     throwError "Unexpected relative-continuation origin count"
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut seenOwners : Array Name := #[]
@@ -376,7 +402,7 @@ run_cmd do
       ("private", toJson countPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"NATIVE_RELATIVE_CONTINUATION_ORIGIN {summary.compress}"
-  unless seenRequired.size == 236 do
+  unless seenRequired.size == 259 do
     throwError "Unexpected required public-head count"
   let summary := Json.mkObj [
     ("origins", toJson owners.size),

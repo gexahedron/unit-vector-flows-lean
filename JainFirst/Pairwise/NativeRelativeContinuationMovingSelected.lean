@@ -37,6 +37,13 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2400000
 
+
+local instance : Fact (Module.finrank ℝ Vec3 = 2 + 1) := ⟨by simp [Vec3]⟩
+local instance : IsManifold (𝓡 2) ω UnitSphere :=
+  EuclideanSpace.instIsManifoldSphere (n := 2) (E := Vec3)
+local instance : IsManifold (𝓡 2) ∞ UnitSphere :=
+  IsManifold.of_le (I := 𝓡 2) (M := UnitSphere) (m := ∞) (n := ω) le_top
+
 variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   {G : Graph V E} {φ : ∀ v, Fin 3 ≃ G.Incident v} {edge : E}
   {Jref : SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
