@@ -82,8 +82,7 @@ theorem original_action_on_arbitrary_retained_profiles
         (fderiv ℝ (selectedSection G φ P hw hs (b.level i)).chart.sectionMap 0).index = 2) ∧
       (b.length = 2 → ∀ i,
         (fderiv ℝ (selectedSection G φ P hw hs (b.level i)).chart.sectionMap 0).index = 1 ∧
-        IsOpen ({stripPoint (P.data stage) (b.chord i.succ) (b.chord i.castSucc)
-          ⟨b.level i, b.nonstationary i⟩} :
+        IsOpen ({(stripPoint (P.data stage) (b.chord i.succ) (b.chord i.castSucc) ⟨b.level i, b.nonstationary i⟩)} :
             Set (JainFirst.Floer.StripModuli (b.chord i.succ) (b.chord i.castSucc)))) := by
   obtain ⟨B, hCount, hSingle, hDouble⟩ :=
     exists_indexTwo_retained_breaking G φ P hw hRegular hs u hk hu p hLevels hZ
