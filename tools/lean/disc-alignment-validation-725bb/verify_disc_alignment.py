@@ -169,7 +169,7 @@ def download(url, destination, digest, size, token=None):
     """Never forward a GitHub token to the signed artifact storage redirect."""
     if token:
         try:
-            response = request(url, token, accept="application/zip", redirects=False)
+            response = request(url, token, accept="application/vnd.github+json", redirects=False)
         except urllib.error.HTTPError as error:
             require(error.code in (301, 302, 303, 307, 308), "Artifact download did not redirect")
             location = error.headers.get("Location", "")
