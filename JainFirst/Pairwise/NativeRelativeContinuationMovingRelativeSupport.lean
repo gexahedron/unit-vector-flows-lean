@@ -129,8 +129,7 @@ theorem translatedPerturbation_left_range {T : ℝ} (hT : 0 < T) (b : Λ) :
   rintro ⟨⟨s, t⟩, x⟩
   simp only [translatedPerturbation, neckPerturbation_apply,
     Kplus.perturbation_smul, Kminus.perturbation_zero, add_zero, shiftHamiltonian_apply]
-  field_simp
-  <;> ring
+  rw [← mul_assoc, ← mul_assoc, mul_inv_cancel₀ (mul_ne_zero ha hg), one_mul]
 
 /-- Every original leaving Hamiltonian direction is available independently. -/
 theorem translatedPerturbation_right_range {T : ℝ} (hT : 0 < T) (b : Λ) :
@@ -144,7 +143,6 @@ theorem translatedPerturbation_right_range {T : ℝ} (hT : 0 < T) (b : Λ) :
   simp only [translatedPerturbation, neckPerturbation_apply,
     Kplus.perturbation_zero, Kminus.perturbation_smul, zero_add, shiftHamiltonian_apply,
     sub_eq_add_neg]
-  field_simp
-  <;> ring
+  rw [← mul_assoc, ← mul_assoc, mul_inv_cancel₀ (mul_ne_zero ha hg), one_mul]
 
 end JainFirst.Pairwise.NativeRelativeContinuationMoving
