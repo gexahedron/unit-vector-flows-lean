@@ -11,9 +11,9 @@ def main():
         p=BUILD/name
         if p.is_dir():shutil.copytree(p,out/name,dirs_exist_ok=True)
     sys.path.insert(0,str(BUILD));import lean_build as B
-    nodes=B.closure(SPEC['targets'])
     for m in sorted(set(SPEC['targets'])|set(SPEC['source_epoch_replays'])):
-        for p in B.outputs(nodes[m]['output']):
+        output=REPO/'.lake/build/lib/lean'/pathlib.Path(*m.split('.')).with_suffix('.olean')
+        for p in B.outputs(output):
             if p.is_file():
                 q=out/'target-artifacts'/p.relative_to(B.REPO/'.lake/build/lib/lean');q.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,q)
     # Preserve the exact helper, owned proof and configuration bytes, as well as

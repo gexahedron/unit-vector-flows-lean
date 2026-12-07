@@ -65,7 +65,10 @@ jobs:
           pin, transfer = spec['checkpoint_qualification'], spec['checkpoint']
           prefix = 'repos/gexahedron/unit-vector-flows-lean/'
           def raw(path):
-              return subprocess.check_output(['gh', 'api', prefix + path])
+              command=['gh', 'api', prefix + path]
+              if path.endswith('/logs'):
+                  command.append('--allow-escape-sequences')
+              return subprocess.check_output(command)
           def api(path):
               return json.loads(raw(path))
           def require(ok, message):
