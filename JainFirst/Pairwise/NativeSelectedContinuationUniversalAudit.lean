@@ -4,12 +4,16 @@ public import JainFirst.Pairwise.NativeSelectedContinuationUniversal
 public import JainFirst.Pairwise.NativeSelectedContinuationUniversalDirections
 public import JainFirst.Pairwise.NativeSelectedContinuationUniversalGeometry
 public import JainFirst.Pairwise.NativeSelectedContinuationUniversalParameters
+public import JainFirst.Pairwise.NativeSelectedContinuationUniversalReadout
+public import JainFirst.Pairwise.NativeSelectedContinuationUniversalActual
 public import JainFirst.Pairwise.NativeSelectedContinuationUniversalTargets
 public import JainFirst.Pairwise.NativeSelectedContinuationUniversalTests
 import all JainFirst.Pairwise.NativeSelectedContinuationUniversal
 import all JainFirst.Pairwise.NativeSelectedContinuationUniversalDirections
 import all JainFirst.Pairwise.NativeSelectedContinuationUniversalGeometry
 import all JainFirst.Pairwise.NativeSelectedContinuationUniversalParameters
+import all JainFirst.Pairwise.NativeSelectedContinuationUniversalReadout
+import all JainFirst.Pairwise.NativeSelectedContinuationUniversalActual
 import all JainFirst.Pairwise.NativeSelectedContinuationUniversalTargets
 import all JainFirst.Pairwise.NativeSelectedContinuationUniversalTests
 import Lean
@@ -61,6 +65,15 @@ run_cmd do
       (`JainFirst.Pairwise.NativeSelectedContinuationUniversal.fderiv_framedResidual_apply, true),
       (`JainFirst.Pairwise.NativeSelectedContinuationUniversal.continuousOn_nativeContinuationWeight, true),
       (`JainFirst.Pairwise.NativeSelectedContinuationUniversal.nativeParameter_readout, true)]),
+    (`JainFirst.Pairwise.NativeSelectedContinuationUniversalReadout, #[
+      (`JainFirst.Pairwise.NativeSelectedContinuationUniversal.nativeState_readout_of_coefficients, true),
+      (`JainFirst.Pairwise.NativeSelectedContinuationUniversal.nativeParameter_readout_of_coefficients, true)]),
+    (`JainFirst.Pairwise.NativeSelectedContinuationUniversalActual, #[
+      (`JainFirst.Pairwise.NativeSelectedContinuationUniversal.FixedPairUniversalWitness, false),
+      (`JainFirst.Pairwise.NativeSelectedContinuationUniversal.fixedPairUniversalWitness_of_fredholm, true),
+      (`JainFirst.Pairwise.NativeSelectedContinuationUniversal.exists_retainedOrdinaryFixedPairUniversal, true),
+      (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_baseline_nativeContinuation_universal, true),
+      (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.selected_nativeContinuation_universal_of_originalPacketWeight, true)]),
     (`JainFirst.Pairwise.NativeSelectedContinuationUniversalTargets, #[
       (`JainFirst.Pairwise.NativeSelectedContinuationUniversal.surjective_fixedSphereProduct_nativeContinuation_derivative, true),
       (`JainFirst.Pairwise.NativeSelectedContinuationUniversal.surjective_fixedSphereProduct_nativeContinuation_fderiv, true),
@@ -70,7 +83,7 @@ run_cmd do
       (`JainFirst.Pairwise.NativeSelectedContinuationUniversal.nativeComplex_readout, true),
       (`JainFirst.Pairwise.NativeSelectedContinuationUniversal.surjective_coprod_of_complexTarget, true),
       (`JainFirst.Pairwise.NativeSelectedContinuationUniversal.nativeContinuationState_interiorTest, true)])]
-  unless owners.size == 6 do
+  unless owners.size == 8 do
     throwError "Unexpected continuation universal-surjectivity origin count"
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut seenOwners : Array Name := #[]
@@ -134,7 +147,7 @@ run_cmd do
       ("private", toJson countPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"NATIVE_CONTINUATION_UNIVERSAL_ORIGIN {summary.compress}"
-  unless seenRequired.size == 35 do
+  unless seenRequired.size == 42 do
     throwError "Unexpected required public-head count"
   let summary := Json.mkObj [
     ("origins", toJson owners.size),

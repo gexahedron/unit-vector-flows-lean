@@ -2,16 +2,23 @@
 
 ## Review status
 
-This is a source-level mathematical and contract review of the proposed attachment for
-`continuation-analysis--universal-onto`, prepared on 6 December 2026. The review passes at the
-source level. **Strict kernel acceptance of the new modules is pending the private builder.**
-This document alone is not evidence that the new Lean declarations have compiled, and it
-does not authorize a blueprint status change before the strict checks and axiom audit finish.
+This is a source-level mathematical and contract review of the attachment for
+`continuation-analysis--universal-onto`. The original seven-module deduction passed fresh
+strict compilation in run 47724082823 at source efa821b2ab5f7b64b61968f8f7fca73724c2719b;
+its audit enumerated 135 originating declarations, including 84 private declarations, and
+checked all 35 required public heads with only the three standard axioms.
+
+Current main now proves the same-section Fredholm predecessor. The new Readout and Actual
+modules attach that result to the original universal derivative without a separately supplied
+Fredholm or physical-readout premise. Their source-level review passes. **The complete
+nine-root strict build and expanded eight-origin/42-public-head audit remain pending.**
+This review alone does not authorize a blueprint status change before those checks finish.
 
 The `paper_frontier` reviewer checked the generic surjectivity assembly, the physical parameter
 identification, the supported approximation argument, the existing section exporters, and the
-manuscript. The `open_action_audit` reviewer independently checked the geometry module and
-the complete target-specialization module, including retention of the original tube and family.
+manuscript, and independently reviewed the new Actual module. The `open_action_audit` reviewer
+independently checked the geometry, original target-specialization, new Readout module and
+expanded audit. Root independently reviewed both new modules and their exact upstream APIs.
 Compiler fixes must preserve the contracts reviewed here; fill the acceptance section below
 from actual completed receipts before publication.
 
@@ -27,8 +34,9 @@ The original state operator `L` and parameter operator `B` are the two blocks in
 identity `HasFDerivAt Ψ (L.coprod B) (0, a₀)`. The hypotheses identifying their physical
 readouts are already conclusions of `continuation-analysis--sections`. They are not new
 regularity assumptions or assumptions of surjectivity. The separate analytic predecessor
-is **`L.IsFredholm` for this same `L`**. The theorem does not prove that predecessor and does
-not replace it with an ordinary, zero-Hamiltonian, trine, or separately selected operator.
+is **`L.IsFredholm` for this same `L`**. The generic theorem retains this explicit hypothesis.
+The new actual-chart attachment discharges it from the now formalized original Fredholm
+constructor, using its same section and the equality supplied by its state derivative.
 
 The native section is centered at the actual geometric strip `u`. This attachment concerns
 those actual solution centers. Recovery of arbitrary weak zeros of a completed nonlinear
@@ -55,6 +63,44 @@ reselected by the universal theorem. The target coordinate change is only the ex
 Lebesgue isometry from real strip coordinates to complex strip coordinates; both source
 factors and the physical operator are kept, and the conclusion is transferred back to the
 native target.
+
+## Attachment to the completed original Fredholm constructors
+
+`NativeSelectedContinuationUniversalReadout.lean` recovers the physical state formula from
+`ContinuationSectionCoefficients.stateLinearization_ae`. Its principal identity is evaluated
+at the same zero displacement. Its zeroth derivative follows from the native coefficient
+identity on the original radius ball, which gives equality of the two function germs there.
+No coefficient, radius, state operator or tube is replaced.
+
+For the parameter block, the same coefficient record identifies the nonlinear section with
+its original `spatialRelativeSection`. The existing physical realization theorem gives that
+section's parameter derivative. Composing the supplied full derivative with the inclusion
+`a ↦ (0,a)` and using uniqueness identifies this derivative with the **original `B`**.
+It is not a newly selected parameter map. The two recovered readouts are exactly the inputs
+of the already checked generic universal-surjectivity theorem.
+
+`NativeSelectedContinuationUniversalActual.lean` consumes each Fredholm witness once.
+Its compact predicate retains all eleven original fixed-pair witness facts inside the same
+existential tuple and appends surjectivity of both `L.coprod B` and `fderiv ℝ Ψ (0,a₀)`.
+The generic compact upgrade accepts the exact `FixedPairFredholmWitness` returned by the
+ordinary, compact physical/final, and ordinary/incoming constructors. Its native strip may
+have the original arbitrary lower/upper paths, so the upgrade requires no artificial change
+of strip merely to rewrite brane support expressions. The ordinary specialization applies
+`exists_retainedOrdinaryFixedPairFredholm` directly.
+
+The baseline application calls `exists_baseline_nativeContinuation_fredholm` once. The
+selected application calls `selected_nativeContinuation_fredholm_of_originalPacketWeight`
+once, with the original packet, retained datum, buffered window, parameter and weight.
+Each preserves that returned `planes,S,Ψ,L,B,C` tuple, obtains the same-family free visit,
+and applies the recovered readouts. Its literal fixed-state Fredholm conclusion becomes
+`L.IsFredholm` only through the supplied `HasFDerivAt` identity. Both comparison directions
+remain universally quantified, and the baseline family remains definitionally `K.family`.
+
+Thus the new actual endpoints have no additional Fredholm, regularity, interior-test or
+target-surjectivity premise. The original common-weight and endpoint inputs are exactly
+those of the existing proved constructors. After the nine-root compiler/audit acceptance,
+the correct action status is Formalized, with the same statement, three incoming arrows
+and selected-witness identifiers. The old conditional recommendation is historical.
 
 ## Coefficients and intrinsic frame are proved for the original tube
 
@@ -131,17 +177,17 @@ does exactly that. It requires no central planar splitting and changes neither t
 endpoint. It also introduces no new parameter family that would invalidate the existing
 curvature allowance. No manuscript correction is indicated by this attachment.
 
-This review does **not** close the continuation Fredholm proof, nonlinear weak-zero recovery,
-geometric index attachment, generic regular-member selection, compactification, or gluing.
-For the stated universal-onto conclusion at the original actual solution centers, the only
-remaining analytic predecessor beyond the already exported section/family data is Fredholmness
-of the same original state block.
+The same-section Fredholm theorem and nonlinear weak-zero recovery are now separately
+formalized upstream; this attachment consumes the former and does not alter either action.
+Geometric index attachment, generic regular-member selection, compactification and gluing
+retain their separate obligations. Acceptance of this action does not assert an unconditional
+formalization of the entire Jain theorem.
 
 ## Acceptance evidence to complete before publication
 
-- Strict compilation of the exact final new source files: **pending**.
+- Strict compilation of the exact final nine-source package: **pending**.
 - Import/source hash stability and complete retained build receipts: **pending**.
-- Axiom audit of the generic and actual-target endpoint theorems: **pending**.
+- Exhaustive eight-origin/42-public-head axiom audit, including actual Fredholm consumers: **pending**.
 - Final source review after any compiler-driven edits: **pending**.
 
 The pending entries must be replaced with actual results and evidence references; they must
