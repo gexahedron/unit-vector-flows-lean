@@ -32,10 +32,14 @@ def main():
             row.update(log_sha256=sha(log), log_bytes=log.stat().st_size)
             if row.get("current_run") and row.get("exit_code") != 0 and budget > 0:
                 raw = log.read_bytes()
-                tail = raw[-min(12000, budget):].decode(errors="replace")
-                budget -= len(tail.encode())
-                row["diagnostic_tail"] = tail
-                row["diagnostic_tail_truncated"] = len(raw) > len(tail.encode())
+                limit = min(12000, budget)
+                first = min(len(raw), (limit + 1) // 2)
+                last = min(len(raw) - first, limit - first)
+                row["diagnostic_head"] = raw[:first].decode(errors="ignore")
+                row["diagnostic_tail"] = raw[-last:].decode(errors="ignore") if last else ""
+                row["diagnostic_excerpt_bytes"] = first + last
+                row["diagnostic_excerpt_truncated"] = len(raw) > first + last
+                budget -= first + last
         summary["targets"].append(row)
         print("RELATIVE_HOMOTOPY_ROOT " + json.dumps(row, sort_keys=True), flush=True)
     audit = BUILD / "audit-summary.json"

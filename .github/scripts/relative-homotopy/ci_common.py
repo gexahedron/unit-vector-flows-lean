@@ -17,7 +17,7 @@ BASELINE_DAG='e9ac5bb44689935cf4003877ed00ab420ff7f910f30d0d664395ba8b71161d9d'
 HEAD_BRANCH='codex/relative-homotopy-validation-20261207-f785'
 BASE_BRANCH='main'
 # Exact early diagnostic targets are pinned; final action acceptance is impossible here.
-EXPECTED_TARGETS = ["JainFirst.Pairwise.NativeRelativeContinuationScale","JainFirst.Pairwise.NativeRelativeContinuationPerturbation","JainFirst.Pairwise.NativeRelativeContinuationCompactCore","JainFirst.Pairwise.NativeRelativeContinuationCompact","JainFirst.Pairwise.NativeRelativeContinuationCompactSelected","JainFirst.Pairwise.NativeRelativeContinuationWindows","JainFirst.Pairwise.NativeRelativeContinuationCompactRelative","JainFirst.Pairwise.NativeRelativeContinuationJets","JainFirst.Pairwise.NativeRelativeContinuationMovingClock","JainFirst.Pairwise.NativeRelativeContinuationMovingData","JainFirst.Pairwise.NativeRelativeContinuationMovingTracks","JainFirst.Pairwise.NativeRelativeContinuationMovingSelected"]
+EXPECTED_TARGETS = ["JainFirst.Pairwise.NativeRelativeContinuationScale","JainFirst.Pairwise.NativeRelativeContinuationPerturbation","JainFirst.Pairwise.NativeRelativeContinuationCompactCore","JainFirst.Pairwise.NativeRelativeContinuationCompact","JainFirst.Pairwise.NativeRelativeContinuationCompactSelected","JainFirst.Pairwise.NativeRelativeContinuationWindows","JainFirst.Pairwise.NativeRelativeContinuationCompactRelative","JainFirst.Pairwise.NativeRelativeContinuationJets","JainFirst.Pairwise.NativeRelativeContinuationMovingClock","JainFirst.Pairwise.NativeRelativeContinuationMovingData","JainFirst.Pairwise.NativeRelativeContinuationMovingTracks","JainFirst.Pairwise.NativeRelativeContinuationMovingSelected","JainFirst.Pairwise.NativeRelativeContinuationDensity","JainFirst.Pairwise.NativeRelativeContinuationCompactJets","JainFirst.Pairwise.NativeRelativeContinuationMovingConfinement","JainFirst.Pairwise.NativeRelativeContinuationMovingRelative","JainFirst.Pairwise.NativeRelativeContinuationMovingJets","JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeGeometry","JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeSupport"]
 
 def require(ok,msg):
     if not ok:raise RuntimeError(msg)
@@ -42,9 +42,9 @@ def guard(prepared=True):
             ==event['pull_request']['head']['sha'],'Helper checkout is not the event exact head')
     require(SPEC['validation_mode'] == 'diagnostic' and SPEC['audits'] == [],
             'This early helper must neither perform nor claim the final action audit')
-    require(SPEC['targets'] == EXPECTED_TARGETS and len(set(EXPECTED_TARGETS)) == 12
+    require(SPEC['targets'] == EXPECTED_TARGETS and len(set(EXPECTED_TARGETS)) == 19
             and set(SPEC['files']) == {m.replace('.', '/') + '.lean' for m in EXPECTED_TARGETS},
-            'The twelve exact fresh diagnostic targets changed')
+            'The nineteen exact fresh diagnostic targets changed')
     require(not (BUILD/'relative-homotopy-acceptance-candidate.json').exists(),
             'A diagnostic-only helper must never create an acceptance candidate')
 

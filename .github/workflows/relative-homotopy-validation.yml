@@ -56,6 +56,18 @@ jobs:
           persist-credentials: false
       - name: Prepare the disposable workspace and verified compiler
         run: python3 automation/.github/scripts/relative-homotopy/prepare_ci.py
+      - name: Pack bounded official Lean and Std recovery for local diagnostics
+        id: toolchain-recovery
+        timeout-minutes: 10
+        run: python3 -u automation/.github/scripts/relative-homotopy/export_toolchain_recovery.py
+      - name: Upload official builtin recovery without proof acceptance
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: relative-homotopy-official-toolchain-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /workspace/scratch/33b22a72589c/relative-homotopy-toolchain-recovery/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
       - name: Bind all changed-source descendants to fresh replay
         run: python3 automation/.github/scripts/relative-homotopy/source_policy.py
       - name: Download and authenticate the exact inherited proof artifact
