@@ -1,0 +1,433 @@
+name: Pinned disc alignment validation 725bb
+
+on:
+  pull_request:
+    branches: ['codex/disc-representative-alignment-20261207-725bb']
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/disc-alignment-validation-725bb.yml'
+      - 'tools/lean/disc-alignment-validation-725bb/**'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: disc-alignment-validation-725bb-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  disc-alignment-validation:
+    if: github.head_ref == 'codex/disc-alignment-validation-20261207-725bb' && github.event.pull_request.head.repo.full_name == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      DISC_ALIGNMENT_CONTROL_SHA: ${{ github.event.pull_request.head.sha }}
+      DISC_ALIGNMENT_WORKFLOW_SHA: ${{ github.workflow_sha }}
+      DISC_ALIGNMENT_WORKFLOW_REF: ${{ github.workflow_ref }}
+      DISC_ALIGNMENT_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      DISC_ALIGNMENT_PROOF_ROOT: ${{ github.workspace }}/proof
+      DISC_ALIGNMENT_WORK_ROOT: ${{ runner.temp }}/disc-alignment-validation-725bb
+      DISC_ALIGNMENT_PLAN: ${{ github.workspace }}/automation/tools/lean/disc-alignment-validation-725bb/validation-plan.json
+    steps:
+      - name: Check out this exact validation control head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: automation
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Read and validate the immutable proof source pin
+        id: proof-source
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess
+          plan = json.loads(pathlib.Path(os.environ['DISC_ALIGNMENT_PLAN']).read_text())
+          proof = '5774a9c352fc6365df21f7204a68d2b127c520c0'
+          if (plan['schema'] != 'disc-alignment-validation-plan/v1' or
+              plan['repository'] != os.environ['GITHUB_REPOSITORY'] or
+              plan['proof_commit'] != proof or
+              plan['helper_branch'] != os.environ['GITHUB_HEAD_REF'] or
+              plan['base_branch'] != os.environ['GITHUB_BASE_REF'] or
+              os.environ['DISC_ALIGNMENT_BASE_SHA'] != proof):
+              raise RuntimeError('This validation job does not match the reviewed fixed-source plan')
+          head = subprocess.check_output(['git', '-C', 'automation', 'rev-parse', 'HEAD'], text=True).strip()
+          if head != os.environ['DISC_ALIGNMENT_CONTROL_SHA']:
+              raise RuntimeError('The control checkout differs from the event head')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('source_commit=' + proof + '\n')
+          print('Pinned proof source:', proof)
+          print('Actual control head:', head)
+          print('Actual event/merge SHA:', os.environ['GITHUB_SHA'])
+          print('Actual workflow SHA:', os.environ['DISC_ALIGNMENT_WORKFLOW_SHA'])
+          PY
+
+      - name: Check out the exact published proof source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ steps.proof-source.outputs.source_commit }}
+          path: proof
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Reclaim allowed hosted tools, prepare the pinned compiler and authenticate dependency progress
+        id: prepare
+        timeout-minutes: 45
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 -u automation/tools/lean/disc-alignment-validation-725bb/verify_disc_alignment.py \
+            --phase prepare --plan "$DISC_ALIGNMENT_PLAN" \
+            --proof-root "$DISC_ALIGNMENT_PROOF_ROOT" --work-root "$DISC_ALIGNMENT_WORK_ROOT"
+
+      - name: Compile the eight implementation roots, exhaustive audit and actual referee freshly
+        id: validation
+        timeout-minutes: 165
+        run: |
+          set -o pipefail
+          python3 -u automation/tools/lean/disc-alignment-validation-725bb/verify_disc_alignment.py \
+            --phase build --plan "$DISC_ALIGNMENT_PLAN" \
+            --proof-root "$DISC_ALIGNMENT_PROOF_ROOT" --work-root "$DISC_ALIGNMENT_WORK_ROOT" \
+            2>&1 | tee "$DISC_ALIGNMENT_WORK_ROOT/build-console.log"
+
+      - name: Preserve raw receipts, exact output parts and dependency progress
+        id: export
+        if: always() && steps.proof-source.outcome == 'success'
+        timeout-minutes: 20
+        run: |
+          python3 -u automation/tools/lean/disc-alignment-validation-725bb/verify_disc_alignment.py \
+            --phase export --plan "$DISC_ALIGNMENT_PLAN" \
+            --proof-root "$DISC_ALIGNMENT_PROOF_ROOT" --work-root "$DISC_ALIGNMENT_WORK_ROOT"
+
+      - name: Upload the evidence index and honest validation status
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-index
+          path: |
+            ${{ runner.temp }}/disc-alignment-validation-725bb/export/index.json
+            ${{ runner.temp }}/disc-alignment-validation-725bb/export/status.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 001
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-001
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-001.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 002
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-002
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-002.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 003
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-003
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-003.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 004
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-004
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-004.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 005
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-005
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-005.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 006
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-006
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-006.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 007
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-007
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-007.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 008
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-008
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-008.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 009
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-009
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-009.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 010
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-010
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-010.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 011
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-011
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-011.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 012
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-012
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-012.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 013
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-013
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-013.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 014
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-014
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-014.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 015
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-015
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-015.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 016
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-016
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-016.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 017
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-017
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-017.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 018
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-018
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-018.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 019
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-019
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-019.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 020
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-020
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-020.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 021
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-021
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-021.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 022
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-022
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-022.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 023
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-023
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-023.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 024
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-024
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-024.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 025
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-025
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-025.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 026
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-026
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-026.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 027
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-027
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-027.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 028
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-028
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-028.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 029
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-029
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-029.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 030
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-030
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-030.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 031
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-031
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-031.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+
+      - name: Upload bounded evidence shard 032
+        if: always() && steps.proof-source.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disc-alignment-validation-${{ github.run_id }}-${{ github.run_attempt }}-shard-032
+          path: ${{ runner.temp }}/disc-alignment-validation-725bb/export/shard-032.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
