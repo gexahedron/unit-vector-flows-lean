@@ -34,15 +34,12 @@ variable {E H N : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-local notation "IP" => ((𝓡 2).prod (𝓡 2))
-local notation "IA" => ((𝓘(ℝ, ℂ)).prod IP).prod I
-
 /-- The area density in the original full ambient form. -/
 def fullAreaDensity (ω : SmoothTwoForm I N)
     (F : ℝ × ℝ → CobordismFixedBoundaryAmbient N) (z : ℝ × ℝ) : ℝ :=
   (nativeLiftedCollarForm.prod ω).eval₂ (F z)
-    (mfderiv 𝓘(ℝ, ℝ × ℝ) IA F z (1, 0))
-    (mfderiv 𝓘(ℝ, ℝ × ℝ) IA F z (0, 1))
+    (mfderiv 𝓘(ℝ, ℝ × ℝ) (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod I) F z (1, 0))
+    (mfderiv 𝓘(ℝ, ℝ × ℝ) (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod I) F z (0, 1))
 
 /-- The full-product collar area on a finite parameter rectangle. -/
 def fullArea (ω : SmoothTwoForm I N) (σ₀ σ₁ clock : ℝ → ℝ)
@@ -67,12 +64,12 @@ proved for the actual manifold derivative, not imposed as area data. -/
 theorem collar_compact_derivative_zero
     (σ₀ σ₁ clock : ℝ → ℝ)
     (boundary : ℝ → CobordismFixedBoundaryAmbient N) (z : ℝ × ℝ) :
-    mfderiv 𝓘(ℝ, ℝ × ℝ) IP
+    mfderiv 𝓘(ℝ, ℝ × ℝ) ((𝓡 2).prod (𝓡 2))
         (fun q ↦ (collar σ₀ σ₁ clock boundary q).1.2) z (0, 1) = 0 ∧
       mfderiv 𝓘(ℝ, ℝ × ℝ) I
         (fun q ↦ (collar σ₀ σ₁ clock boundary q).2) z (0, 1) = 0 := by
   constructor
-  · change mfderiv 𝓘(ℝ, ℝ × ℝ) IP
+  · change mfderiv 𝓘(ℝ, ℝ × ℝ) ((𝓡 2).prod (𝓡 2))
       ((fun s ↦ (boundary s).1.2) ∘ Prod.fst) z (0, 1) = 0
     rw [← modelWithCornersSelf_prod, TauCeti.mfderiv_comp_fst]
     exact map_zero _
@@ -88,7 +85,7 @@ theorem fullAreaDensity_eq_planar (ω : SmoothTwoForm I N)
     (h₀ : ContDiff ℝ ∞ σ₀) (h₁ : ContDiff ℝ ∞ σ₁)
     (hc : ContDiff ℝ ∞ clock)
     {boundary : ℝ → CobordismFixedBoundaryAmbient N}
-    (hb : ContMDiff 𝓘(ℝ) IA ∞ boundary) (z : ℝ × ℝ) :
+    (hb : ContMDiff 𝓘(ℝ) (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod I) ∞ boundary) (z : ℝ × ℝ) :
     fullAreaDensity ω (collar σ₀ σ₁ clock boundary) z =
       PlanarGraphContinuation.areaDensity
         (PlanarGraphContinuation.collar σ₀ σ₁ clock
@@ -97,19 +94,19 @@ theorem fullAreaDensity_eq_planar (ω : SmoothTwoForm I N)
   let p : ℝ × ℝ → ℂ := fun q ↦ (F q).1.1
   let q : ℝ × ℝ → UnitSphere × UnitSphere := fun w ↦ (F w).1.2
   let r : ℝ × ℝ → N := fun w ↦ (F w).2
-  have hF : ContMDiff 𝓘(ℝ, ℝ × ℝ) IA ∞ F :=
+  have hF : ContMDiff 𝓘(ℝ, ℝ × ℝ) (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod I) ∞ F :=
     contMDiff_collar h₀ h₁ hc hb
   have hp : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℂ) p z :=
     (contMDiff_fst.comp (contMDiff_fst.comp hF)).mdifferentiableAt (by simp)
-  have hq : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) IP q z :=
+  have hq : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) ((𝓡 2).prod (𝓡 2)) q z :=
     (contMDiff_snd.comp (contMDiff_fst.comp hF)).mdifferentiableAt (by simp)
   have hr : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I r z :=
     (contMDiff_snd.comp hF).mdifferentiableAt (by simp)
   have hd (v : ℝ × ℝ) :
-      mfderiv 𝓘(ℝ, ℝ × ℝ) IA F z v =
-        ((fderiv ℝ p z v, mfderiv 𝓘(ℝ, ℝ × ℝ) IP q z v),
+      mfderiv 𝓘(ℝ, ℝ × ℝ) (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod I) F z v =
+        ((fderiv ℝ p z v, mfderiv 𝓘(ℝ, ℝ × ℝ) ((𝓡 2).prod (𝓡 2)) q z v),
           mfderiv 𝓘(ℝ, ℝ × ℝ) I r z v) := by
-    change mfderiv 𝓘(ℝ, ℝ × ℝ) IA (fun w ↦ ((p w, q w), r w)) z v = _
+    change mfderiv 𝓘(ℝ, ℝ × ℝ) (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod I) (fun w ↦ ((p w, q w), r w)) z v = _
     rw [mfderiv_prodMk (hp.prodMk hq) hr, mfderiv_prodMk hp hq,
       mfderiv_eq_fderiv]
     rfl
@@ -127,8 +124,8 @@ theorem fullAreaDensity_eq_planar (ω : SmoothTwoForm I N)
   change stdComplexSymplecticForm.constSmooth.eval₂ (p z)
       (fderiv ℝ p z (1, 0)) (fderiv ℝ p z (0, 1)) +
       (sphereAreaForm.prod sphereAreaForm).eval₂ (q z)
-        (mfderiv 𝓘(ℝ, ℝ × ℝ) IP q z (1, 0))
-        (mfderiv 𝓘(ℝ, ℝ × ℝ) IP q z (0, 1)) +
+        (mfderiv 𝓘(ℝ, ℝ × ℝ) ((𝓡 2).prod (𝓡 2)) q z (1, 0))
+        (mfderiv 𝓘(ℝ, ℝ × ℝ) ((𝓡 2).prod (𝓡 2)) q z (0, 1)) +
       ω.eval₂ (r z)
         (mfderiv 𝓘(ℝ, ℝ × ℝ) I r z (1, 0))
         (mfderiv 𝓘(ℝ, ℝ × ℝ) I r z (0, 1)) = _
@@ -143,7 +140,7 @@ theorem fullArea_eq_planar (ω : SmoothTwoForm I N)
     (h₀ : ContDiff ℝ ∞ σ₀) (h₁ : ContDiff ℝ ∞ σ₁)
     (hc : ContDiff ℝ ∞ clock)
     {boundary : ℝ → CobordismFixedBoundaryAmbient N}
-    (hb : ContMDiff 𝓘(ℝ) IA ∞ boundary) (a b : ℝ) :
+    (hb : ContMDiff 𝓘(ℝ) (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod I) ∞ boundary) (a b : ℝ) :
     fullArea ω σ₀ σ₁ clock boundary a b =
       PlanarGraphContinuation.collarArea σ₀ σ₁ clock
         (fun s ↦ (boundary s).1.1.re) a b := by
@@ -157,7 +154,7 @@ theorem fullArea_eq_endpoint_correction (ω : SmoothTwoForm I N)
     (h₀ : ContDiff ℝ ∞ σ₀) (h₁ : ContDiff ℝ ∞ σ₁)
     (hc : ContDiff ℝ ∞ clock)
     {boundary : ℝ → CobordismFixedBoundaryAmbient N}
-    (hb : ContMDiff 𝓘(ℝ) IA ∞ boundary) (a b : ℝ) :
+    (hb : ContMDiff 𝓘(ℝ) (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod I) ∞ boundary) (a b : ℝ) :
     fullArea ω σ₀ σ₁ clock boundary a b =
       clock b * PlanarGraphContinuation.primitive σ₀ σ₁ (boundary b).1.1.re -
         clock a * PlanarGraphContinuation.primitive σ₀ σ₁ (boundary a).1.1.re -
@@ -196,7 +193,7 @@ theorem exists_uniform_fullArea_bound (ω : SmoothTwoForm I N)
     (hrange : ∀ s, η s ∈ Icc (0 : ℝ) 1) (R : ℝ) :
     ∃ B > (0 : ℝ), ∀ T ≥ 0,
       ∀ {boundary : ℝ → CobordismFixedBoundaryAmbient N},
-      ContMDiff 𝓘(ℝ) IA ∞ boundary →
+      ContMDiff 𝓘(ℝ) (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod I) ∞ boundary →
       ∀ {a b : ℝ}, a ≤ b →
       (∀ s ∈ Icc a b, (boundary s).1.1.re ∈ Icc (-R) R) →
       |fullArea ω σ₀ σ₁ (PlanarGraphContinuation.roundTrip η T) boundary a b| ≤ B := by
