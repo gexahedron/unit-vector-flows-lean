@@ -142,7 +142,7 @@ section Smooth
 
 variable {E H : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
+  [TopologicalSpace N] [ChartedSpace H N]
 
 
 /-- Full physical smoothness on the uncompactified collar. It retains all
