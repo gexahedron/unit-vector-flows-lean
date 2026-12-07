@@ -24,12 +24,14 @@ open scoped ContDiff ENNReal Manifold NNReal Topology
 
 namespace JainFirst.Unconditional.DiscAlignedPreglue
 
-open Floer Floer.V4 NativeInterface.V2 Pairwise NativeDiscFacePreglue
+open Floer Floer.V4 NativeInterface.V2 JainFirst.Pairwise NativeDiscFacePreglue
 open OrdinaryStage SelectedWeight DiscRightInverse DiscResidual
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1500000
+
+local instance selectedAlignedExponentInst : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
 variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
   (G : Graph V E) (φ : ∀ v, Fin 3 ≃ G.Incident v)
@@ -38,7 +40,8 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
   {aL : JainFirst.Analysis.HilbertParameters}
 
 local notation "J₀" => potentialProductStructure (Dart E)
-local notation "hω" => (sphereProductForm_isSymplectic (Dart E)).isNondegenerate
+local notation "hω" => SmoothTwoForm.IsSymplectic.isNondegenerate
+  (sphereProductForm_isSymplectic (Dart E))
 
 /-- Choose the actual chart once for each original face, including every empty-stage face.
 Neither a strip weight, a node position nor an insertion scale is an argument of this choice. -/

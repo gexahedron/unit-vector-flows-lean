@@ -24,7 +24,7 @@ open scoped ContDiff ENNReal Manifold Topology
 namespace JainFirst.Unconditional
 
 open Floer Floer.V4 NativeInterface.V2 NativeDiscFacePreglue
-open Pairwise OrdinaryStage DiscRightInverse DiscResidual
+open JainFirst.Pairwise OrdinaryStage DiscRightInverse DiscResidual
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -62,7 +62,8 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   {P : OrdinaryStageFamily G φ axes F aL}
 
 local notation "J₀" => potentialProductStructure (Dart E)
-local notation "hω" => (sphereProductForm_isSymplectic (Dart E)).isNondegenerate
+local notation "hω" => SmoothTwoForm.IsSymplectic.isNondegenerate
+  (sphereProductForm_isSymplectic (Dart E))
 
 /-- The literal chart disc, with its own holomorphicity, as input to the universal residual
 theorem.  The original full chord, side and datum are unchanged. -/

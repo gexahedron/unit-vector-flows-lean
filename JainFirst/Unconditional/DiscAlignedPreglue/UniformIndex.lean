@@ -59,7 +59,8 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   {aL : JainFirst.Analysis.HilbertParameters}
   {P : OrdinaryStageFamily G φ axes F aL}
 
-local notation "hσ" => sphereProductForm_isSymplectic (Dart E)
+local notation "hω" => SmoothTwoForm.IsSymplectic.isNondegenerate
+  (sphereProductForm_isSymplectic (Dart E))
 local notation "J₀" => potentialProductStructure (Dart E)
 
 /-- Once a chart is fixed at every face, one pair of positive thresholds
@@ -75,7 +76,7 @@ theorem exists_common_ordinaryAlignedSmoothing_index_nhd {δ : ℝ}
       ∀ (node ε : ℝ) (hε : 0 < ε), ε < ε₁ →
       ∀ g : Strip (P.data s) b.1 b.1,
       (∀ p : ChordInterval × ChordInterval,
-        dist (g.map p) ((chart b).alignedPreglue hσ.isNondegenerate node hε p) < r) →
+        dist (g.map p) ((chart b).alignedPreglue hω node hε p) < r) →
       (fderiv ℝ (selectedSection G φ P hw hs g).chart.sectionMap 0).index = 2 := by
   have := finite_ordinaryFaceCarrier (P := P) s
   have hex := fun b : OrdinaryFaceCarrier P s ↦

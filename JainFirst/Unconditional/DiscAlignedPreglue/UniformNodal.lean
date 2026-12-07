@@ -25,7 +25,7 @@ open scoped ContDiff ENNReal Manifold NNReal Topology
 
 namespace JainFirst.Unconditional
 
-open Floer Floer.V4 NativeInterface.V2 Pairwise NativeDiscFacePreglue
+open Floer Floer.V4 NativeInterface.V2 JainFirst.Pairwise NativeDiscFacePreglue
 open OrdinaryStage SelectedWeight DiscRightInverse DiscResidual
 
 set_option autoImplicit false
@@ -38,6 +38,8 @@ local instance uniformNodalSubmoduleNormedSpace
     {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (S : Submodule ℝ X) : NormedSpace ℝ S :=
   SubmoduleClass.toNormedSpace (𝕜 := ℝ) (R := ℝ) S
+
+local instance uniformNodalExponentInst : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
 section Abstract
 
@@ -85,7 +87,8 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
   {aL : JainFirst.Analysis.HilbertParameters}
 
 local notation "J₀" => potentialProductStructure (Dart E)
-local notation "hω" => (sphereProductForm_isSymplectic (Dart E)).isNondegenerate
+local notation "hω" => SmoothTwoForm.IsSymplectic.isNondegenerate
+  (sphereProductForm_isSymplectic (Dart E))
 
 /-- On every fixed original proper-stage chart, construct actual nodal inverses with one bound
 chosen before ALL real attaching nodes.  The component inverses and disc evaluation lift are
