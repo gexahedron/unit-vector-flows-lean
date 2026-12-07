@@ -90,7 +90,8 @@ theorem relativeData_uniform_iteratedFDeriv_difference
     intro w hw
     have hf : ContDiffAt ℝ ∞ (fun v ↦ Q.perturbation c (φ v)) w :=
       ((Q.perturbation c).contMDiff.contMDiffAt.comp w (hφ w hw)).contDiffAt
-    exact (hf.differentiableAt_iteratedFDeriv (m := n) (by simp)).continuousAt.continuousWithinAt
+    exact (hf.differentiableAt_iteratedFDeriv (m := n)
+      (ENat.natCast_lt_of_coe_top_le_withTop le_rfl n)).continuousAt.continuousWithinAt
   obtain ⟨B, hB⟩ := hC.exists_bound_of_continuousOn hc
   let Bplus : ℝ := max B 0 + 1
   have hBB : B ≤ Bplus := (le_max_left B 0).trans (le_add_of_nonneg_right zero_le_one)
