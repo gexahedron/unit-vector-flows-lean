@@ -1,0 +1,55 @@
+name: Continuation integration tree transport - NEVER MERGE
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize]
+    paths:
+      - .github/workflows/continuation-integration-tree-c61e.yml
+      - .github/scripts/continuation-integration-tree-c61e/**
+
+permissions: {}
+
+concurrency:
+  group: continuation-integration-tree-c61e-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  assemble-unreferenced-tree:
+    # Disabled template. Enable only after exact source, manifest, and payload review.
+    if: >-
+      ${{
+          github.repository == 'gexahedron/unit-vector-flows-lean' &&
+          github.event_name == 'pull_request' &&
+          github.head_ref == 'codex/continuation-integration-tree-20261207-c61e' &&
+          github.event.pull_request.head.repo.full_name == 'gexahedron/unit-vector-flows-lean' &&
+          github.event.pull_request.base.repo.full_name == 'gexahedron/unit-vector-flows-lean' &&
+          github.base_ref == 'main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the exact reviewed helper head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: gexahedron/unit-vector-flows-lean
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Validate payload and create only unreferenced blobs and a tree
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >-
+          python3 .github/scripts/continuation-integration-tree-c61e/assemble_tree.py
+          --manifest-sha256 3ad9e7406366ea2a4b1466ff9e44b2c8e07c3fc8b3460ad429e786bdc8928b3b
+      - name: Upload the small transport result
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: continuation-integration-tree-c61e-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/continuation-tree-result-c61e/tree-result.json
+          if-no-files-found: error
+          retention-days: 30
