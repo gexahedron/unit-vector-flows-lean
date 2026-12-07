@@ -3,7 +3,7 @@
 This module is pure: importing it never starts a compiler or touches a workspace.
 The caller binds its input bytes to the successful strict audit receipt.
 The compiled Lean audit checks exact originating public ConstantInfo kinds,
-including the four required inductive declaration heads.
+including the required inductive declaration heads.
 Every originating record emits its actual kind. This adapter independently checks
 the recorded kinds, complete inventory, public visibility, totals and recursive axioms.
 Endpoint-cap records additionally bind exported flags and elaborated public types.
