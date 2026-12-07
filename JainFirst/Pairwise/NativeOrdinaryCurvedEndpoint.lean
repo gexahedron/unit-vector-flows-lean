@@ -86,7 +86,11 @@ def finiteCountWitness_of_compactifications
     hflow hbase hcompact
   baseNonempty := JainFirst.Unconditional.OrdinaryStage.baseNonempty G φ axes F aL P
   baseZero := hbase
-  replaceEdge := hcompare
+  replaceEdge := by
+    intro stage e he
+    have hDecEq : (inferInstance : DecidableEq E) = Classical.decEq E :=
+      Subsingleton.elim _ _
+    simpa only [hDecEq] using hcompare stage e he
   finalHamiltonian := P.final_zero
 
 /-- The resulting witness retains the original datum at every stage,
