@@ -3,6 +3,8 @@ module
 public import JainFirst.Pairwise.NativeOrdinaryPhasePositionKernel
 public import JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlices
 public import JainFirst.Analysis.ContinuousShiftRoot
+public import Mathlib.Topology.CompactOpen
+public import Mathlib.Analysis.Normed.Group.Uniform
 import all JainFirst.Pairwise.MixedStageCompatibleCoreSpatialCoefficientDomain
 
 /-! Unique small physical positions for the original ordinary component
@@ -59,6 +61,24 @@ theorem continuous_physicalShift {P : Type*} [TopologicalSpace P] :
   congr 1
   ext <;> simp only [Prod.fst_sub, Prod.snd_sub] <;> ring
 
+/-- A compact-open subbasis proof for a strict norm bound on a compact support. -/
+private theorem isOpen_compact_norm_neighbourhood
+    {X Y Z : Type*} [TopologicalSpace X] [LocallyCompactSpace X]
+    [TopologicalSpace Y] [NormedAddCommGroup Z]
+    (i : Y → Z) (hi : Continuous i) (f : C(X, Y))
+    (S : Set X) (hS : IsCompact S) (ρ : ℝ) :
+    IsOpen {m : C(X, Y) | ∀ w ∈ S, ‖i (m w) - i (f w)‖ < ρ} := by
+  let H : C(X, Y) → C(X, X × Y) := fun m ↦
+    ⟨fun w ↦ (w, m w), continuous_id.prodMk m.continuous⟩
+  have hH : Continuous H := by
+    apply ContinuousMap.continuous_of_continuous_uncurry
+    exact continuous_snd.prodMk continuous_eval
+  let U : Set (X × Y) := {p | ‖i p.2 - i (f p.1)‖ < ρ}
+  have hF : Continuous (fun p : X × Y ↦ ‖i p.2 - i (f p.1)‖) :=
+    ((hi.comp continuous_snd).sub (hi.comp (f.continuous.comp continuous_fst))).norm
+  have hU : IsOpen U := isOpen_Iio.preimage hF
+  exact (ContinuousMap.isOpen_setOfPred_mapsTo hS hU).preimage hH
+
 section Component
 
 variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
@@ -86,30 +106,11 @@ neighbourhood. No control outside that support is assumed. -/
 theorem isOpen_test_neighbourhood (K : InteriorPhaseTest Fibre) (ρ : ℝ) :
     IsOpen {m : C(Point, P) | ∀ w ∈ tsupport K.cutoff,
       ‖ι (m w) - ι (stripMap u.map w)‖ < ρ} := by
-  let B := tsupport K.cutoff
-  let : CompactSpace B := isCompact_iff_compactSpace.1 K.compact.isCompact
-  let F : C(Point, P) × B → ℝ := fun p ↦
-    ‖ι (p.1 p.2.val) - ι (stripMap u.map p.2.val)‖
-  have hF : Continuous F :=
-    (((sphereProductInclusion_contMDiff (Dart E)).continuous.comp
-      (continuous_eval.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)))).sub
-      ((sphereProductInclusion_contMDiff (Dart E)).continuous.comp
-        ((SpatialStripTube.continuous_stripMap u.map).comp
-          (continuous_subtype_val.comp continuous_snd)))).norm
-  apply isOpen_iff_mem_nhds.2
-  intro m hm
-  have hSub : ({m} : Set C(Point, P)) ×ˢ (univ : Set B) ⊆ F ⁻¹' Iio ρ := by
-    rintro ⟨f,w⟩ ⟨hf,_⟩
-    have he : f = m := mem_singleton_iff.mp hf
-    subst f
-    exact hm w.val w.property
-  obtain ⟨U, V, hU, _, hmU, hBV, hProd⟩ :=
-    generalized_tube_lemma isCompact_singleton isCompact_univ (isOpen_Iio.preimage hF) hSub
-  refine Filter.mem_of_superset (hU.mem_nhds (hmU (mem_singleton m))) ?_
-  intro f hf w hw
-  have hMem : (f, (⟨w, hw⟩ : B)) ∈ U ×ˢ V :=
-    ⟨hf, hBV (mem_univ (⟨w, hw⟩ : B))⟩
-  exact hProd hMem
+  let f : C(Point, P) :=
+    ⟨stripMap u.map, SpatialStripTube.continuous_stripMap u.map⟩
+  exact isOpen_compact_norm_neighbourhood ι
+    (sphereProductInclusion_contMDiff (Dart E)).continuous f
+    (tsupport K.cutoff) K.compact.isCompact ρ
 
 /-- A supplied physical chart test has a locally agreeing smooth shift
 kernel. The normalization is exactly that of its supplied component test. -/

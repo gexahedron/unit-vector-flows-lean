@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Topology.CompactOpen
+public import Mathlib.Analysis.Normed.Group.Uniform
 public import JainFirst.Pairwise.NativeTrinePhasePositionKernel
 public import JainFirst.Pairwise.NativeTrinePhysicalPhaseSlices
 public import JainFirst.Analysis.ContinuousShiftRoot
@@ -69,6 +71,23 @@ theorem continuous_physicalShift :
   congr 1
   ext <;> simp only [Prod.fst_sub, Prod.snd_sub] <;> ring
 
+private theorem isOpen_compact_norm_neighbourhood
+    {X Y Z : Type*} [TopologicalSpace X] [LocallyCompactSpace X]
+    [TopologicalSpace Y] [NormedAddCommGroup Z]
+    (i : Y → Z) (hi : Continuous i) (f : C(X, Y))
+    (S : Set X) (hS : IsCompact S) (ρ : ℝ) :
+    IsOpen {m : C(X, Y) | ∀ w ∈ S, ‖i (m w) - i (f w)‖ < ρ} := by
+  let H : C(X, Y) → C(X, X × Y) := fun m ↦
+    ⟨fun w ↦ (w, m w), continuous_id.prodMk m.continuous⟩
+  have hH : Continuous H := by
+    apply ContinuousMap.continuous_of_continuous_uncurry
+    exact continuous_snd.prodMk continuous_eval
+  let U : Set (X × Y) := {p | ‖i p.2 - i (f p.1)‖ < ρ}
+  have hF : Continuous (fun p : X × Y ↦ ‖i p.2 - i (f p.1)‖) :=
+    ((hi.comp continuous_snd).sub (hi.comp (f.continuous.comp continuous_fst))).norm
+  have hU : IsOpen U := isOpen_Iio.preimage hF
+  exact (ContinuousMap.isOpen_setOfPred_mapsTo hS hU).preimage hH
+
 variable {D : StripData trineProductForm}
   {input output : HamiltonianChord D globalTrine globalEquators}
   {q : Floer.SplitProduct.IsolatedStrip input output} {δ r : ℝ}
@@ -83,30 +102,12 @@ topology. Only values on the original phase-test support are constrained. -/
 theorem isOpen_support_neighbourhood (ρ : ℝ) :
     IsOpen {m : C(Point, P) | ∀ w ∈ tsupport K.test.cutoff,
       ‖ι (m w) - ι (stripMap A.representative.map w)‖ < ρ} := by
-  let B := tsupport K.test.cutoff
-  let : CompactSpace B := isCompact_iff_compactSpace.1 K.test.compact.isCompact
-  let F : C(Point, P) × B → ℝ := fun p ↦
-    ‖ι (p.1 p.2.val) - ι (stripMap A.representative.map p.2.val)‖
-  have hF : Continuous F :=
-    ((contMDiff_trineSpatialInclusion.continuous.comp
-      (continuous_eval.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)))).sub
-      (contMDiff_trineSpatialInclusion.continuous.comp
-        ((SpatialStripTube.continuous_stripMap A.representative.map).comp
-          (continuous_subtype_val.comp continuous_snd)))).norm
-  apply isOpen_iff_mem_nhds.2
-  intro m hm
-  have hSub : ({m} : Set C(Point, P)) ×ˢ (univ : Set B) ⊆ F ⁻¹' Iio ρ := by
-    rintro ⟨f,w⟩ ⟨hf,_⟩
-    have he : f = m := mem_singleton_iff.mp hf
-    subst f
-    exact hm w.val w.property
-  obtain ⟨U, V, hU, _, hmU, hBV, hProd⟩ :=
-    generalized_tube_lemma isCompact_singleton isCompact_univ (isOpen_Iio.preimage hF) hSub
-  refine Filter.mem_of_superset (hU.mem_nhds (hmU (mem_singleton m))) ?_
-  intro f hf w hw
-  have hMem : (f, (⟨w, hw⟩ : B)) ∈ U ×ˢ V :=
-    ⟨hf, hBV (mem_univ (⟨w, hw⟩ : B))⟩
-  exact hProd hMem
+  let reference : C(Point, P) :=
+    ⟨stripMap A.representative.map,
+      SpatialStripTube.continuous_stripMap A.representative.map⟩
+  have hι : Continuous (ι : P → Amb) := contMDiff_trineSpatialInclusion.continuous
+  exact isOpen_compact_norm_neighbourhood (ι : P → Amb) hι reference
+    (tsupport K.test.cutoff) K.test.compact.isCompact ρ
 
 /-- The same retained physical phase agrees locally with a smooth compactly
 supported kernel whose translation derivative is normalized to one. The

@@ -55,7 +55,7 @@ private theorem physicalMap_clamped_shift {X : Type} [TopologicalSpace X]
 private theorem physicalMap_clamped {X : Type} [TopologicalSpace X]
     (m : C(Square, X)) (z : Point) :
     stripMap m (closedStripValuePoint z).val = stripMap m z := by
-  simpa only [sub_zero] using physicalMap_clamped_shift m z 0
+  simpa only [Prod.mk_zero_zero, sub_zero] using physicalMap_clamped_shift m z 0
 
 namespace PairCorrectionFamily
 
@@ -107,12 +107,12 @@ theorem tendsto_shifted_native_physicalMaps
     constructor
     · change dist (stripMap (C.nativeStrip (length i) (hNeck i)).map (z - (length i, 0)))
         (stripMap u.map (z - (0, 0))) < ε
-      simpa only [physicalMap_clamped_shift, physicalMap_clamped, sub_zero] using hLeft
+      simpa only [physicalMap_clamped_shift, physicalMap_clamped, Prod.mk_zero_zero, sub_zero] using hLeft
     · have hPlus : (length i, 0) = -((-(length i), 0) : Point) := by ext <;> simp
       rw [hPlus, ← sub_eq_add_neg] at hRight
       change dist (stripMap (C.nativeStrip (length i) (hNeck i)).map (z - (-(length i), 0)))
         (stripMap v.map (z - (0, 0))) < ε
-      simpa only [physicalMap_clamped_shift, physicalMap_clamped, sub_zero] using hRight
+      simpa only [physicalMap_clamped_shift, physicalMap_clamped, Prod.mk_zero_zero, sub_zero] using hRight
   constructor
   · apply ContinuousMap.tendsto_iff_forall_isCompact_tendstoUniformlyOn.2
     intro S hS
