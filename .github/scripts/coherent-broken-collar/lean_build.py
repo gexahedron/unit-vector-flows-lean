@@ -42,6 +42,40 @@ _SOURCE_REPLAY_AFFECTED = set()
 OWNED_STRICT_MODULES=set(json.loads((BASE/'build/expected-sources.json').read_text())['targets'])
 # Preserve the producer's exact ten public-root resource recipes after those roots become inherited.
 INHERITED_PR31_STRICT_MODULES=frozenset(['JainFirst.Analysis.NativeCurveLocalFullness', 'JainFirst.Native.StripChartIndexTwoRealCoordinate', 'JainFirst.Pairwise.NativeCoherentGluingLocalFullnessTrine', 'JainFirst.Pairwise.NativeCoherentGluingLocalFullnessStage', 'JainFirst.Native.StripChartKernelBoundRealCoordinate', 'JainFirst.Pairwise.NativeBaseStageLocalFullnessKernel', 'JainFirst.Pairwise.NativeBaseStageLocalFullnessProduct', 'JainFirst.Pairwise.NativeCoherentGluingLocalFullnessBase', 'JainFirst.Pairwise.NativeCoherentGluingLocalFullnessAllStages', 'JainFirst.Pairwise.NativeCoherentGluingLocalFullnessAudit'])
+# Fixed stronger recipes from the independently qualified ordinary37 producer.
+# No profile is inferred from arbitrary restored receipt contents.
+INHERITED_PR37_STRICT_MODULES=frozenset([
+    'JainFirst.Floer.StripFiniteWindowSeparation',
+    'JainFirst.Pairwise.NativeOrdinaryPhasePositionPoint',
+    'JainFirst.Pairwise.NativeOrdinaryPhasePositionKernel',
+    'JainFirst.Pairwise.NativeOrdinaryPhasePosition',
+    'JainFirst.Pairwise.NativeOrdinaryPhasePositionConvergence',
+    'JainFirst.Pairwise.NativeOrdinaryTranslationAlignment',
+    'JainFirst.Pairwise.NativeOrdinaryCoherentPhaseEquations',
+    'JainFirst.Pairwise.NativeOrdinaryCoherentInjectivity',
+    'JainFirst.Pairwise.NativeOrdinaryCoherentInjectivityFamily'])
+INHERITED_PR37_REGISTRY_PATH=BASE/'build/inherited-ordinary37.json'
+INHERITED_PR37_REGISTRY_SHA='92bcf5bbbf4e1bff7de6162da00f31cb364507fa1d15fca2d47273f0a53268f9'
+def require_registry(ok,msg):
+    if not ok:raise RuntimeError(msg)
+require_registry(hashlib.sha256(INHERITED_PR37_REGISTRY_PATH.read_bytes()).hexdigest()==INHERITED_PR37_REGISTRY_SHA,
+                 'The reviewed inherited37 registry bytes differ')
+INHERITED_PR37_REGISTRY=json.loads(INHERITED_PR37_REGISTRY_PATH.read_text())
+require_registry(json.loads((BASE/'build/expected-sources.json').read_text())['inherited_ordinary37_registry_sha256']==INHERITED_PR37_REGISTRY_SHA,
+                 'The caller specification and reviewed registry hash differ')
+require_registry(set(INHERITED_PR37_REGISTRY['modules'])==set(INHERITED_PR37_STRICT_MODULES),
+                 'The fixed inherited37 module inventory differs')
+require_registry(INHERITED_PR37_REGISTRY['producer']=={
+    'source_commit':'653507215f907fd3bca795e79e83d4c6719d45c5',
+    'helper_commit':'ef7f7cd697601be0dc69541ea4a6e9b239d5f9e6',
+    'run_id':47831765399,'run_attempt':1,'job_id':146672209824,
+    'workflow_commit':'db45eef9e4b543beb605d7b8b5eefef52127bf04',
+    'artifact_id':16065798754,
+    'artifact_zip_sha256':'beed4e8475250cd94d20dbe3fe106dd2b947abb90a978e8f38e5762658327631',
+    'independent_full_qualification_sha256':'cfac128cd08de9a641b4869b2d3757483c0b2ccc82c7d5f81a773397a8fb91e8',
+    'independent_final_acceptance_sha256':'d985b7b7216f5ab0c45081da056a6f01278025a360b0ea69320833a48657736c'},
+    'The inherited37 producer/qualification identity differs')
+
 MEMORY_RETRY_SCHEMA='gexahedron.lean-memory-retry/v1'
 MEMORY_RETRY_MIB=10000
 MEMORY_RETRY_AVAILABLE_MIB=12048
@@ -56,14 +90,14 @@ COMPILER_SHA=sha(LEAN)
 # The exact owned strict targets share an isolated 10000 MiB initial budget.
 # Existing inherited isolation and per-module caps remain unchanged.
 # Each receipt records the memory cap used by its exact compiler command.
-ISOLATED_MODULES=OWNED_STRICT_MODULES | INHERITED_PR31_STRICT_MODULES | {'JainFirst.DiscRotatingFredholm',
+ISOLATED_MODULES=OWNED_STRICT_MODULES | INHERITED_PR31_STRICT_MODULES | INHERITED_PR37_STRICT_MODULES | {'JainFirst.DiscRotatingFredholm',
                   'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripTrace'}
 
 def module_memory_mib(module):
-    if module in OWNED_STRICT_MODULES | INHERITED_PR31_STRICT_MODULES:return 10000
+    if module in OWNED_STRICT_MODULES | INHERITED_PR31_STRICT_MODULES | INHERITED_PR37_STRICT_MODULES:return 10000
     if module in {'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
@@ -480,12 +514,36 @@ def pinned_external(module,node):
     except (OSError,ValueError,KeyError):return False
 
 
+def inherited_pr37_receipt_current(module,node,q,receipt_path):
+    """The stronger dependency recipe is fixed by one qualified producer."""
+    if module not in INHERITED_PR37_STRICT_MODULES:return True
+    pin=INHERITED_PR37_REGISTRY['modules'][module]
+    if sha(receipt_path)!=pin['receipt_sha256']:return False
+    if q.get('module')!=module or q.get('exit_code')!=0 or q.get('stable') is not True:return False
+    if q.get('warningAsError') is not True or 'memoryRetry' in q or 'verificationKind' in q:return False
+    if q.get('command')!=pin['command'] or q.get('command')!=compiler_command(module,node,True,10000):return False
+    if q.get('cwd')!=pin['cwd'] or q.get('packageOptions')!=pin['packageOptions'] or q.get('packageConfiguration')!=pin['packageConfiguration']:return False
+    if q.get('compilerDistribution')!=pin['compilerDistribution']:return False
+    if q.get('source_and_imports_before')!=q.get('source_and_imports_after'):return False
+    current=q['source_and_imports_after']
+    if current.get(str(node['source']))!=pin['source_sha256']:return False
+    if hashlib.sha256(json.dumps(current,sort_keys=True,separators=(',',':')).encode()).hexdigest()!=pin['source_inputs_sha256']:return False
+    if q.get('artifacts')!=pin['artifacts'] or q.get('all_six_artifacts') is not True:return False
+    if q.get('log_sha256')!=pin['log_sha256'] or q.get('ciExecution')!=pin['ciExecution']:return False
+    ci=q['ciExecution']
+    if ci.get('GITHUB_RUN_ID')!='47831765399' or ci.get('GITHUB_RUN_ATTEMPT')!='1':return False
+    if ci.get('GITHUB_SHA')!='db45eef9e4b543beb605d7b8b5eefef52127bf04' or ci.get('CONSERVATION_CI_WORKFLOW_SHA')!='db45eef9e4b543beb605d7b8b5eefef52127bf04':return False
+    # The unchanged caller immediately checks actual current inputs, complete
+    # recursive source certificates, log bytes and every physical output part.
+    return True
+
 def local_receipt_current(module,node,strict):
     """Require exact inputs AND outputs. Call only once all dependencies are valid."""
     p=RECEIPTS/(module+'.json')
     if not p.exists():return False
     try:
         q=json.loads(p.read_text())
+        if not inherited_pr37_receipt_current(module,node,q,p):return False
         if q.get('exit_code')!=0 or not q.get('stable'):return False
         if strict and not q.get('warningAsError'):return False
         if not source_replay_receipt_current(module,node,q):return False
@@ -645,6 +703,14 @@ def run(targets,jobs,strict_roots,plan=False):
         return m in done
     for m in nodes:validate_cached(m)
     pending-=done
+    # This epoch replay may compile only its eight declared owned roots.
+    # Missing/incompatible warm dependencies are a hard stop, never a cold build.
+    unexpected=sorted(set(pending)-set(strict_roots))
+    (BASE/'build/warm-only-plan.json').write_text(json.dumps({
+        'schema':'coherent-collar-warm-only-replay/v1','total':len(nodes),
+        'reused':len(done),'fresh_owned':sorted(set(pending)&set(strict_roots)),
+        'unexpected_non_owned':unexpected},indent=2)+'\n')
+    if unexpected:raise RuntimeError('Warm-only collar replay rejects non-owned dependency rebuild: '+', '.join(unexpected))
     def ancestors(m,seen=None):
         if seen is None:seen=set()
         if m not in nodes or m in seen:return seen

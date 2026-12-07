@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   coherent-broken-collar:
-    if: github.head_ref == 'codex/coherent-broken-collar-verification-20261206-6f8b' && github.event.pull_request.head.repo.full_name == 'gexahedron/unit-vector-flows-lean' && github.event.pull_request.head.sha == 'e68f40ffe0c4a57662312bc16f14c859d636c32b'
+    if: github.head_ref == 'codex/coherent-broken-collar-verification-20261206-6f8b' && github.event.pull_request.head.repo.full_name == 'gexahedron/unit-vector-flows-lean' && github.event.pull_request.number == 42
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     env:
@@ -55,32 +55,16 @@ jobs:
         run: python3 automation/.github/scripts/coherent-broken-collar/prepare_ci.py
       - name: Bind all changed-source descendants to fresh replay
         run: python3 automation/.github/scripts/coherent-broken-collar/source_policy.py
+      - name: Qualify the exact successful ordinary37 checkpoint producer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 automation/.github/scripts/coherent-broken-collar/qualify_checkpoint.py
+      - name: Download and authenticate the exact current-epoch warm dependency artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u automation/.github/scripts/coherent-broken-collar/fetch_checkpoint.py
       - name: Bootstrap exact official external caches
         run: python3 -u automation/.github/scripts/coherent-broken-collar/bootstrap_external.py
-      - name: Import the immutable provider-pinned PR31 transport artifact
-        if: fromJSON(steps.proof-source.outputs.spec).restore_mode == 'artifact'
-        env:
-          CHECKPOINT_READ_TOKEN: ${{ github.token }}
-        run: python3 automation/.github/scripts/coherent-broken-collar/restore_checkpoint.py
-      - name: Restore per-module proof progress from this PR
-        if: fromJSON(steps.proof-source.outputs.spec).restore_mode == 'cache'
-        id: project-cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
-        with:
-          path: |
-            /workspace/scratch/33b22a72589c/unit-vector-flows-lean/.lake/build/lib/lean
-            /workspace/scratch/33b22a72589c/build/receipts
-            /workspace/scratch/33b22a72589c/build/logs
-            /workspace/scratch/33b22a72589c/build/ci-cache-pin.json
-          key: ${{ fromJSON(steps.proof-source.outputs.spec).restore_cache_key }}
-          fail-on-cache-miss: true
-      - name: Require the exact selected checkpoint
-        if: fromJSON(steps.proof-source.outputs.spec).restore_mode == 'cache'
-        env:
-          FULLNESS_RESTORED_CACHE_KEY: ${{ steps.project-cache.outputs.cache-matched-key }}
-          FULLNESS_EXPECTED_CACHE_KEY: ${{ fromJSON(steps.proof-source.outputs.spec).restore_cache_key }}
-        run: |
-          test "$FULLNESS_RESTORED_CACHE_KEY" = "$FULLNESS_EXPECTED_CACHE_KEY"
       - name: Check every exact owned target freshly and strictly
         id: validation
         run: |

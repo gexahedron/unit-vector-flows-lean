@@ -11,6 +11,8 @@ def main():
     import lean_build as B
     targets=SPEC['targets'];nodes=B.closure(targets)
     B.configure_source_replay(nodes)
+    from verify_imports import verify_exact_imports
+    verify_exact_imports(B,nodes)
     owned_before={p:sha(REPO/p) for p in SPEC['files']}
     # Every owned source is compiled freshly in this job. Preserve inherited
     # progress, and retain every original exact-source/child/output guard.

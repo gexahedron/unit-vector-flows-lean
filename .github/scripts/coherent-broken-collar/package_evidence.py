@@ -4,12 +4,15 @@ from ci_common import BASE, BUILD, SPEC, SOURCE_HEAD, BINARY_SHA, REPO, SCRIPTS,
 
 def main():
     guard();out=BASE/'coherent-broken-collar-evidence';out.mkdir(exist_ok=True)
-    for name in ['coherent-broken-collar-acceptance-candidate.json','current-closure.json','transitive-source-replay-policy.json','replay-status.json','ci-prepare.json','ci-cache-pin.json','ci-console.log','audit-summary.json','checkpoint-provider.json']:
+    for name in ['coherent-broken-collar-acceptance-candidate.json','current-closure.json','transitive-source-replay-policy.json','replay-status.json','ci-prepare.json','ci-cache-pin.json','ci-console.log','audit-summary.json','checkpoint-provider.json','checkpoint-adoption.json','transport-qualification.json','exact-import-closure.json','exact-import-parser.log','warm-only-plan.json']:
         p=BUILD/name
         if p.is_file():shutil.copy2(p,out/name)
-    for name in ['receipts','logs','ci-bootstrap']:
-        p=BUILD/name
-        if p.is_dir():shutil.copytree(p,out/name,dirs_exist_ok=True)
+    for name in ['receipts','logs','ci-bootstrap','checkpoint-metadata']:
+        p=(BASE/name if name=='checkpoint-metadata' else BUILD/name)
+        if p.is_dir():
+            for f in p.rglob('*'):
+                if f.is_file() and (name!='checkpoint-metadata' or f.suffix=='.json'):
+                    q=out/name/f.relative_to(p);q.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(f,q)
     sys.path.insert(0,str(BUILD));import lean_build as B
     nodes=B.closure(SPEC['targets'])
     for m in SPEC['targets']:
@@ -19,7 +22,7 @@ def main():
     # Preserve the exact helper, owned proof and configuration bytes, as well as
     # their hashes. The manifest covers every exported file, including failures.
     for p in SCRIPTS.iterdir():
-        if p.is_file() and p.suffix in {'.py','.json','.txt'}:
+        if p.is_file() and p.suffix in {'.py','.json','.txt','.lean'}:
             q=out/'helpers'/p.name;q.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,q)
     workflow=SCRIPTS.parents[1]/'workflows/coherent-broken-collar-validation.yml'
     if not workflow.is_file():raise RuntimeError('Exact workflow bytes are missing')

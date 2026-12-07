@@ -8,6 +8,8 @@ SOURCE_HEAD=SPEC['source_commit']
 BASE=pathlib.Path('/workspace/scratch/33b22a72589c')
 REPO=BASE/'unit-vector-flows-lean'
 BUILD=BASE/'build'
+METADATA=BASE/'checkpoint-metadata'
+CHECKPOINT=BASE
 TOOLCHAIN=pathlib.Path('/workspace/scratch/5fb2342231f8-bootstrap/toolchain/lean-4.36.0-linux')
 BINARY_SHA='db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00'
 BASELINE='1cabafaff1e8a0c9833e419511dd08a774218a27'
@@ -33,6 +35,10 @@ def guard(prepared=True):
     require(os.environ.get('GITHUB_REPOSITORY')=='gexahedron/unit-vector-flows-lean' and os.environ.get('GITHUB_EVENT_NAME')=='pull_request' and os.environ.get('GITHUB_HEAD_REF')==HEAD_BRANCH and os.environ.get('GITHUB_BASE_REF')==BASE_BRANCH,'Unexpected repository or validation-only pull request')
     event=json.loads(pathlib.Path(os.environ['GITHUB_EVENT_PATH']).read_text())
     require(event['pull_request']['head']['repo']['full_name']=='gexahedron/unit-vector-flows-lean','Only the same-repository owned validation branch is accepted')
+    require(event['number']==42 and event['pull_request']['number']==42,'Only the existing collar verification PR42 is accepted')
+    require(subprocess.check_output(['git','-C',str(SCRIPTS.parents[2]),'rev-parse','HEAD'],text=True).strip()==event['pull_request']['head']['sha'],'The helper checkout differs from the event exact head')
+    require(len(SPEC['targets'])==8 and len(set(SPEC['targets']))==8 and len(SPEC['required_heads'])==7,'The original eight-root/seven-origin scope changed')
+    require(sum(len(h) for h in SPEC['required_heads'].values())==52,'The original exhaustive52head inventory changed')
     require(len(SOURCE_HEAD)==40 and all(c in '0123456789abcdef' for c in SOURCE_HEAD),'Pin exact immutable proof source before publication')
     if prepared:
         marker=json.loads((BASE/'.coherent-broken-collar-ci-owned.json').read_text())
