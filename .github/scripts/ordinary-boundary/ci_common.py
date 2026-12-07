@@ -56,6 +56,9 @@ def guard(prepared=True):
                 for table in (SPEC['incremental_frontier'],SPEC['mandatory_source_replay'])
                 for m,h in table.items()),'Invalid frozen project source identity')
 
+    require(len(SPEC['shared_frontier'])==98 and set(SPEC['shared_frontier'])<=set(SPEC['incremental_frontier']) and
+            all(h==SPEC['incremental_frontier'][m] for m,h in SPEC['shared_frontier'].items()),
+            'Shared98 priority inventory differs from frozen139 source scope')
     if prepared:
         marker=json.loads((BASE/'.ordinary-boundary-ci-owned.json').read_text())
         require(marker['run_id']==os.environ['GITHUB_RUN_ID'] and marker['source_commit']==SOURCE_HEAD,'Workspace belongs to another job/source')

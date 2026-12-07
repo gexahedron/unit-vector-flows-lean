@@ -55,7 +55,7 @@ COMPILER_SHA=sha(LEAN)
 # The exact owned strict targets share an isolated 10000 MiB initial budget.
 # Existing inherited isolation and per-module caps remain unchanged.
 # Each receipt records the memory cap used by its exact compiler command.
-ISOLATED_MODULES=OWNED_STRICT_MODULES | {'JainFirst.DiscRotatingFredholm',
+ISOLATED_MODULES=OWNED_STRICT_MODULES | {'JainFirst.Floer.GraphStageDiscMarked','JainFirst.DiscRotatingFredholm',
                   'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
@@ -63,7 +63,7 @@ ISOLATED_MODULES=OWNED_STRICT_MODULES | {'JainFirst.DiscRotatingFredholm',
 
 def module_memory_mib(module):
     if module in OWNED_STRICT_MODULES:return 10000
-    if module in {'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
+    if module in {'JainFirst.Floer.GraphStageDiscMarked','JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripTrace'}:return 10000
@@ -688,7 +688,7 @@ def run(targets,jobs,strict_roots,plan=False):
     rank={}
     for k,target in enumerate(target_order):
         for m in ancestors(target):rank.setdefault(m,k)
-    def priority(m):return (m not in OWNED_SPEC['incremental_frontier'],rank.get(m,len(targets)),m)
+    def priority(m):return (m not in OWNED_SPEC['shared_frontier'],m not in OWNED_SPEC['incremental_frontier'],rank.get(m,len(targets)),m)
     def job_limit():
         if retry_pending or retry_active:return len(running)
         available=memory_available_mib()

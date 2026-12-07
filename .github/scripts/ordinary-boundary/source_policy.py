@@ -20,13 +20,18 @@ def changed_against(commit):
 def main():
     guard()
     producer=SPEC['restore_marker']['source_commit']
+    original=SPEC['original_pr42_foundation']['restore_marker']['source_commit']
     baseline_changed=changed_against(BASELINE)
+    original_changed=changed_against(original)
     producer_changed=changed_against(producer)
-    seeds=sorted(set(baseline_changed)|set(producer_changed)|set(SPEC['targets']))
+    seeds=sorted(set(baseline_changed)|set(original_changed)|set(producer_changed)|
+                 set(SPEC['targets'])|set(SPEC['mandatory_source_replay']))
     write_json(BUILD/'transitive-source-replay-policy.json',{
       'schema':'forced-transitive-source-replay-v1','seeds':seeds,
       'baseline_immutable_source':BASELINE,'changed_project_sources':baseline_changed,
       'checkpoint_immutable_source':producer,'changed_from_checkpoint_sources':producer_changed,
-      'scope':'Every source changed from the baseline OR exact restored producer, and every descendant, requires a fresh recursive source certificate even if intermediate compiled artifact bytes match. All24 owned targets are forced fresh.'})
+      'original_foundation_source':original,'changed_from_original_foundation':original_changed,
+      'explicit_mandatory_source_replay':sorted(SPEC['mandatory_source_replay']),
+      'scope':'Every source changed from the baseline OR original4f foundation OR latest restored producer, plus all frozen37 mandatory seeds and every descendant, requires a fresh recursive source certificate even if intermediate compiled artifact bytes match. All24 owned targets are forced fresh.'})
 
 if __name__=='__main__':main()

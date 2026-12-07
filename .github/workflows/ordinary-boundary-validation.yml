@@ -52,14 +52,15 @@ jobs:
         run: python3 automation/.github/scripts/ordinary-boundary/prepare_ci.py
       - name: Bind all changed-source descendants to fresh replay
         run: python3 automation/.github/scripts/ordinary-boundary/source_policy.py
-      - name: Qualify the exact successful export provider before downloading its bytes
+      - name: Requalify the original accepted PR42 foundation chain
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
           import hashlib, json, pathlib, re, subprocess
           spec = json.loads(pathlib.Path('automation/.github/scripts/ordinary-boundary/expected-sources.json').read_text())
-          pin, transfer = spec['checkpoint_qualification'], spec['checkpoint']
+          foundation = spec['original_pr42_foundation']
+          pin, transfer = foundation['checkpoint_qualification'], foundation['checkpoint']
           prefix = 'repos/gexahedron/unit-vector-flows-lean/'
           def raw(path):
               # The immutable raw log is captured, never rendered. Its exact bytes
@@ -153,7 +154,7 @@ jobs:
                   archive['files'] == transfer['file_count'] and archive['modules'] == transfer['module_count'] and
                   archive['uncompressed_bytes'] == transfer['uncompressed_bytes'] and
                   archive['export_run_id'] == str(pin['run_id']) and archive['restored_cache_key'] == pin['cache_key'] and
-                  archive['producer_marker'] == spec['restore_marker'], 'Observed inner transport metadata differs')
+                  archive['producer_marker'] == foundation['restore_marker'], 'Observed inner transport metadata differs')
           provider = records('INJECTIVITY_PR42_TRANSPORT_PROVIDER ')
           require(provider == {'ARCHIVE_SHA256': transfer['tar_sha256'],
                               'ARTIFACT_DIGEST': transfer['archive_sha256'],
@@ -176,10 +177,16 @@ jobs:
                   'The unchanged original evidence checker did not emit its exact accepted summary')
           print('Pinned PR42 transport provider, workflow, job, decoded log and inner inventory qualified; full bytes remain mandatory.')
           PY
+      - name: Qualify the exact failed-run progress producer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 automation/.github/scripts/ordinary-boundary/qualify_progress_checkpoint.py --provider
       - name: Download and authenticate the exact inherited proof artifact
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -u automation/.github/scripts/ordinary-boundary/fetch_checkpoint.py
+      - name: Require successful raw module progress after authenticated restore
+        run: python3 automation/.github/scripts/ordinary-boundary/qualify_progress_checkpoint.py --restored
       - name: Bootstrap exact official external caches
         run: python3 -u automation/.github/scripts/ordinary-boundary/bootstrap_external.py
       - name: Verify actual imports and compile all 24 roots freshly
