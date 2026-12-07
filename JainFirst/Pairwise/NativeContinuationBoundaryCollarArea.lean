@@ -59,6 +59,7 @@ theorem complex_areaDensity {p : ℝ × ℝ → ℂ} {z : ℝ × ℝ}
   simp only [stdComplexSymplecticForm_apply, ContinuousLinearMap.comp_apply]
   rfl
 
+omit [IsManifold I ∞ N] in
 /-- Every sphere coordinate is constant in the collar direction. This is
 proved for the actual manifold derivative, not imposed as area data. -/
 theorem collar_compact_derivative_zero
