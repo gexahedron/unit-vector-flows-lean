@@ -26,9 +26,10 @@ open scoped BigOperators ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.NativeStageIndexTwoBreaking
 
-open Floer Floer.V4 Pairwise Pairwise.GraphCoefficients
+open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise
+open JainFirst.Pairwise.GraphCoefficients
 open OrdinaryStage OrderedLevels
-open Pairwise.NativeSelectedStageLowDimConservation
+open JainFirst.Pairwise.NativeSelectedStageLowDimConservation
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -43,7 +44,7 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
 The actual strips, full ends, subsequence and centres remain visible. -/
 structure RetainedProfileBreaking
     {axes : Dart E → Vec3} {ε : ℝ}
-    {F : Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε}
+    {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε}
     {aL : JainFirst.Analysis.HilbertParameters}
     (P : OrdinaryStageFamily G φ axes F aL) {stage : Finset E}
     {input output : mixedStageChord G (P.data stage) stage}
@@ -68,14 +69,14 @@ structure RetainedProfileBreaking
     let f := fun n (z : ℝ × ℝ) ↦
       stripMap (u (σ n)).map (z.1 + c (Fin.cast length_eq i) n, z.2)
     let g := stripMap (chain.level i).map
-    TendstoLocallyUniformlyOn f g atTop closedStrip ∧
+    TendstoLocallyUniformlyOn f g atTop Floer.closedStrip ∧
       ∀ x (K : Set (ℝ × ℝ)), IsCompact K →
-        K ⊆ closedStrip ∩ g ⁻¹' (extChartAt (sphereProductModel (Dart E)) x).source → ∀ k,
+        K ⊆ Floer.closedStrip ∩ g ⁻¹' (extChartAt (sphereProductModel (Dart E)) x).source → ∀ k,
         TendstoUniformlyOn
           (fun n ↦ iteratedFDerivWithin ℝ k
-            (extChartAt (sphereProductModel (Dart E)) x ∘ f n) closedStrip)
+            (extChartAt (sphereProductModel (Dart E)) x ∘ f n) Floer.closedStrip)
           (iteratedFDerivWithin ℝ k
-            (extChartAt (sphereProductModel (Dart E)) x ∘ g) closedStrip) atTop K
+            (extChartAt (sphereProductModel (Dart E)) x ∘ g) Floer.closedStrip) atTop K
   /-- All source energy converges to the energy of these levels. -/
   energy_limit : Tendsto (fun n ↦ (u (σ n)).energy) atTop (𝓝 chain.energy)
   /-- The full original integral relative class is conserved. -/
@@ -85,7 +86,7 @@ structure RetainedProfileBreaking
 relation, without changing its subsequence or any component. -/
 theorem RetainedProfileBreaking.converges
     {axes : Dart E → Vec3} {ε : ℝ}
-    {F : Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε}
+    {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε}
     {aL : JainFirst.Analysis.HilbertParameters}
     {P : OrdinaryStageFamily G φ axes F aL} {stage : Finset E}
     {input output : mixedStageChord G (P.data stage) stage}
@@ -103,7 +104,7 @@ This construction applies to every ordinary stage, including the empty
 stage; no index or regularity premise is used in this geometric step. -/
 theorem exists_retainedProfileBreaking
     {axes : Dart E → Vec3} {ε : ℝ}
-    {F : Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε}
+    {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε}
     {aL : JainFirst.Analysis.HilbertParameters}
     (P : OrdinaryStageFamily G φ axes F aL) {stage : Finset E}
     {input output : mixedStageChord G (P.data stage) stage}
@@ -156,23 +157,23 @@ theorem exists_retainedProfileBreaking
     · intro i
       change TendstoLocallyUniformlyOn
           (fun n (z : ℝ × ℝ) ↦ stripMap (u (σ n)).map (z.1 + c i n, z.2))
-          (stripMap (v i).map) atTop closedStrip ∧ _
+          (stripMap (v i).map) atTop Floer.closedStrip ∧ _
       simp only [hMap]
       constructor
       · have hC : TendstoLocallyUniformlyOn
             (fun n ↦ ((u (σ n)).longitudinalShift (c i n)).complexMap)
-            (p i).strip.complexMap atTop complexStrip := by
+            (p i).strip.complexMap atTop JainFirst.StripCompactness.complexStrip := by
           simpa only [hZ i, Finset.coe_empty, sdiff_empty, Function.comp_apply]
             using (p i).convergence
         let a := Complex.equivRealProdCLM.symm
-        have hMaps : MapsTo a closedStrip complexStrip := by
+        have hMaps : MapsTo a Floer.closedStrip JainFirst.StripCompactness.complexStrip := by
           intro z hz
-          simpa only [complexStrip, mem_ofPred_eq, a,
+          simpa only [JainFirst.StripCompactness.complexStrip, mem_ofPred_eq, a,
             Complex.equivRealProdCLM_symm_apply_im] using hz
         have hReal := hC.comp a hMaps a.continuous.continuousOn
         have hPhysical : TendstoLocallyUniformlyOn
             (fun n ↦ stripMap ((u (σ n)).longitudinalShift (c i n)).map)
-            (stripMap (p i).strip.map) atTop closedStrip := by
+            (stripMap (p i).strip.map) atTop Floer.closedStrip := by
           simpa only [Strip.complexMap, Function.comp_def, a,
             ContinuousLinearEquiv.apply_symm_apply] using hReal
         simpa only [Strip.longitudinalShift_map, stripMap_compactStripShift] using hPhysical

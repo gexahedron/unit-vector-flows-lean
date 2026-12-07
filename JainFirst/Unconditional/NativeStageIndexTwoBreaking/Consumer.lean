@@ -69,14 +69,14 @@ theorem original_action_on_arbitrary_retained_profiles
       (∀ i, let f := fun n (z : ℝ × ℝ) ↦
           stripMap (u (σ n)).map (z.1 + c (Fin.cast hLength i) n, z.2)
         let g := stripMap (b.level i).map
-        TendstoLocallyUniformlyOn f g atTop closedStrip ∧
+        TendstoLocallyUniformlyOn f g atTop JainFirst.Floer.closedStrip ∧
         ∀ x (K : Set (ℝ × ℝ)), IsCompact K →
-          K ⊆ closedStrip ∩ g ⁻¹' (extChartAt (sphereProductModel (Dart E)) x).source → ∀ k,
+          K ⊆ JainFirst.Floer.closedStrip ∩ g ⁻¹' (extChartAt (sphereProductModel (Dart E)) x).source → ∀ k,
           TendstoUniformlyOn
             (fun n ↦ iteratedFDerivWithin ℝ k
-              (extChartAt (sphereProductModel (Dart E)) x ∘ f n) closedStrip)
+              (extChartAt (sphereProductModel (Dart E)) x ∘ f n) JainFirst.Floer.closedStrip)
             (iteratedFDerivWithin ℝ k
-              (extChartAt (sphereProductModel (Dart E)) x ∘ g) closedStrip) atTop K) ∧
+              (extChartAt (sphereProductModel (Dart E)) x ∘ g) JainFirst.Floer.closedStrip) atTop K) ∧
       (b.length = 1 ∨ b.length = 2) ∧
       (b.length = 1 → ∀ i,
         (fderiv ℝ (selectedSection G φ P hw hs (b.level i)).chart.sectionMap 0).index = 2) ∧
