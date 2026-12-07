@@ -80,7 +80,10 @@ env=os.environ.copy()
 env['LEAN_PATH']=os.pathsep.join(map(str,[out,*[packages/d/'.lake/build/lib/lean' for d in pkg_dirs]]))
 modules=[m for m in order if m.startswith('JainFirst.') and m not in retained]
 done=needed-set(modules)
-def compile(m):
+starting=int(os.environ.get('JAIN_REPLAY_BASE_MEMORY','3500'))
+larger=int(os.environ.get('JAIN_REPLAY_MEMORY_RETRY','6200'))
+assert 3000<=starting<larger<=10000
+def compile(m, memory=starting):
  assert m not in retained
  part=m.replace('.','/')
  f=repo/(part+'.lean')
@@ -99,12 +102,17 @@ def compile(m):
   previous=json.loads(receipt.read_text())
   if previous['inputs']==inputs and all(Path(k).is_file() and sha(Path(k))==v for k,v in previous['outputs'].items()):
    return True
- cmd=[str(lean),'-j1','-M3500','-DwarningAsError=true','-o',str(d)+'.olean','-i',str(d)+'.ilean',str(f)]
+ cmd=[str(lean),'-j1',f'-M{memory}','-DwarningAsError=true','-o',str(d)+'.olean','-i',str(d)+'.ilean',str(f)]
  beg=time.monotonic()
  with (logs/(m+'.log')).open('wb') as log:
   p=subprocess.run(cmd,cwd=repo,env=env,stdout=log,stderr=subprocess.STDOUT)
  if p.returncode:
-  print('FAIL',m,'seconds',round(time.monotonic()-beg,2),flush=True)
+  msg=(logs/(m+'.log')).read_text(errors='replace')
+  if memory==starting and ('memory consumption' in msg or 'memory_exception' in msg):
+   (logs/(m+'.memory-first.log')).write_text(msg)
+   print('DEFER memory',m,'seconds',round(time.monotonic()-beg,2),flush=True)
+   return 'memory'
+  print('FAIL',m,'memory',memory,'seconds',round(time.monotonic()-beg,2),flush=True)
   return False
  assert all(sha(Path(k))==v for k,v in inputs.items())
  outputs={str(d)+s:sha(Path(str(d)+s)) for s in suffixes}
@@ -112,18 +120,27 @@ def compile(m):
  print('PASS',m,'seconds',round(time.monotonic()-beg,2),flush=True)
  return True
 print('FRESH',len(modules),'retained in closure',len(retained & needed),flush=True)
-with cf.ThreadPoolExecutor(max_workers=2) as pool:
- running={}; failed=[]
- while modules or running:
+workers=int(os.environ.get('JAIN_REPLAY_JOBS','2'))
+assert 1<=workers<=4
+with cf.ThreadPoolExecutor(max_workers=workers) as pool:
+ running={}; failed=[]; deferred=[]
+ while modules or running or deferred:
+  if not running and deferred:
+   m=deferred.pop(0)
+   print('RETRY at larger threshold',m,larger,flush=True)
+   if compile(m,larger) is True:done.add(m)
+   else:failed.append(m)
+   continue
   for m in modules.copy():
-   if len(running)>=2:break
+   if len(running)>=workers or deferred:break
    if set(g['imports'][m])<=done:
     modules.remove(m);running[pool.submit(compile,m)]=m
   if not running:break
   fs,_=cf.wait(running,return_when=cf.FIRST_COMPLETED)
   for fut in fs:
-   m=running.pop(fut)
-   if fut.result():done.add(m)
+   m=running.pop(fut);result=fut.result()
+   if result is True:done.add(m)
+   elif result=='memory':deferred.append(m)
    else:failed.append(m)
  print('UNBUILT',modules,'FAILED',failed,flush=True)
  sys.exit(bool(modules or failed))

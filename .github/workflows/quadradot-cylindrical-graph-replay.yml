@@ -81,6 +81,9 @@ jobs:
           lake --no-build --try-cache build "${roots[@]}" >"$T/tauceti-ci.log" 2>&1 || { tail -100 "$T/tauceti-ci.log"; exit 1; }
           tail -20 "$T/tauceti-ci.log"
       - name: Check exact historical inputs and run the graph proofs with strict Lean
+        env:
+          JAIN_REPLAY_BASE_MEMORY: '5200'
+          JAIN_REPLAY_MEMORY_RETRY: '7200'
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/graph-replay"

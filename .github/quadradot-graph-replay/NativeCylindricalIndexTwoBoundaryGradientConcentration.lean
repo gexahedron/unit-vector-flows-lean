@@ -4,6 +4,7 @@ public import JainFirst.Pairwise.NativeCylindricalBrokenNoConcentration
 public import JainFirst.Pairwise.NativeCylindricalRigidConcentration
 public import JainFirst.Unconditional.CrossBlock.Compactness.Concentration
 public import JainFirst.NativeStripShiftDerivative
+import all JainFirst.StripCompactnessRescaling
 
 /-!
 The actual embedded physical gradient on both true edges. Any unbounded
@@ -55,8 +56,10 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
 
 
 local notation "inclusion" => cobordismFixedBoundary_fullAmbientInclusion D
+set_option quotPrecheck false in
 local notation "grad" v:max z:max => ‖fderivWithin ℝ (inclusion ∘ (v).complexMap) complexStrip z‖
 
+include hRange₀ hRange₁ in
 /-- Move a growing derivative into one fixed compact slice. Bounded-energy
 concentration compactness would give bounded gradients there if its finite
 bad set were empty, so an original-density concentration survives on a

@@ -58,9 +58,9 @@ local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
 local notation "P" => originalHeightData hRef upper hUpper a
 local notation "A₀" s:max => actualSharedData edge hRef upper hUpper s a
   (R * horizontalTraceRotation.im)
-local notation "L₀" profile:max => cobordismFixedBoundaryLower profile
+local notation "LowLabel" profile:max => cobordismFixedBoundaryLower profile
   (compactSupport edge (originalMovedLower G hRef upper hUpper a))
-local notation "L₁" s:max => cobordismFixedBoundaryUpper hR (remainingStage edge s)
+local notation "UpLabel" s:max => cobordismFixedBoundaryUpper hR (remainingStage edge s)
 
 local instance alignedStationaryChartedInst : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=
   cylindricalTraceSmoothAtlas hR (Fact.out (p := R < 1 / 8))
@@ -85,7 +85,7 @@ abbrev RetainedIncomingPhysicalEnds (s : Finset E) (p b : HilbertParameters) (δ
     (lowerEmbedding G φ edge (P (∅, false))
       (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)))
     (upperEmbedding edge hR s) (A := retainedData hQ W p s b)
-    (L₀ := L₀ (WB).incomingProfile) (L₁ := L₁ s) δ
+    (L₀ := LowLabel (WB).incomingProfile) (L₁ := UpLabel s) δ
 
 include hU in
 /-- Uniform in both parameters before selecting the graph member. -/
@@ -97,20 +97,20 @@ theorem retained_incoming_signedPhysical_cap (s : Finset E) (he : edge ∉ s) :
     contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)
   let j₀ := lowerEmbedding G φ edge (P (∅, false)) hprofile
   let j₁ := upperEmbedding edge hR s
-  have hRange₀ : range j₀ = L₀ (WB).incomingProfile :=
+  have hRange₀ : range j₀ = LowLabel (WB).incomingProfile :=
     lowerEmbedding_range G φ edge (P (∅, false)) hprofile
-  have hRange₁ : range j₁ = L₁ s := upperEmbedding_range edge hR s
+  have hRange₁ : range j₁ = UpLabel s := upperEmbedding_range edge hR s
   have hZeroA : ∀ t x, (A₀ s).hamiltonian (t, x) = 0 := fun t x ↦
     actualSharedData_hamiltonian edge hRef upper hUpper s a
       (R * horizontalTraceRotation.im) t x
-  have : Finite (HamiltonianChord (A₀ s) (L₀ (WB).incomingProfile) (L₁ s)) :=
+  have : Finite (HamiltonianChord (A₀ s) (LowLabel (WB).incomingProfile) (UpLabel s)) :=
     selectedHeight_incoming_finite G hRef upper hUpper edge WB
       (Fact.out (p := R < 1 / 8)) a (retained_seed_chords_finite hQ) s he
-  have hp0 (c : HamiltonianChord (A₀ s) (L₀ (WB).incomingProfile) (L₁ s)) :
+  have hp0 (c : HamiltonianChord (A₀ s) (LowLabel (WB).incomingProfile) (UpLabel s)) :
       ∃ x, j₀ x = c.val chordStart :=
     Set.mem_range.mp
       (mixedStageCobordismRelative_mem_range_of_eq (j₀ : _ → _) hRange₀ c.property.1)
-  have hq0 (c : HamiltonianChord (A₀ s) (L₀ (WB).incomingProfile) (L₁ s)) :
+  have hq0 (c : HamiltonianChord (A₀ s) (LowLabel (WB).incomingProfile) (UpLabel s)) :
       ∃ y, j₁ y = c.val chordStart := by
     obtain ⟨y, hy⟩ := Set.mem_range.mp
       (mixedStageCobordismRelative_mem_range_of_eq (j₁ : _ → _) hRange₁ c.property.2.1)
@@ -118,7 +118,7 @@ theorem retained_incoming_signedPhysical_cap (s : Finset E) (he : edge ∉ s) :
       (Native.Gluing.chord_constant_of_zeroHamiltonian (A₀ s) hZeroA c chordFinish)⟩
   choose x₀ hx₀ using hp0
   choose x₁ hx₁ using hq0
-  have hEndK (c : HamiltonianChord (A₀ s) (L₀ (WB).incomingProfile) (L₁ s))
+  have hEndK (c : HamiltonianChord (A₀ s) (LowLabel (WB).incomingProfile) (UpLabel s))
       (t : ℝ) (_ht : t ∈ Icc (0 : ℝ) 1) :
       (t, j₀ (x₀ c)) ∉ frozenSet hQ W s := by
     rw [hx₀ c]
@@ -146,9 +146,11 @@ theorem retained_incoming_signedPhysical_cap (s : Finset E) (he : edge ∉ s) :
   let c₀ := (seedChordEquiv hRef upper hUpper (retainedFamily hQ W p s) b _ _).symm c
   have hc : j₀ (x₀ c₀) = c.val chordStart := hx₀ c₀
   refine ⟨x₀ c₀, x₁ c₀, hc, (hx₁ c₀).trans ((hx₀ c₀).symm.trans hc), models c₀, ?_, ?_⟩
-  · simpa only [hc] using hModel c₀ (p, b)
+  · change lowerEmbedding G φ edge (P (∅, false)) hprofile (x₀ c₀) = c.val chordStart at hc
+    simpa only [familyEndWeightModel, hc] using hModel c₀ (p, b)
   · intro w hw
-    simpa only [hc] using hInv w (hw.trans_lt hδβ) c₀ (p, b)
+    change lowerEmbedding G φ edge (P (∅, false)) hprofile (x₀ c₀) = c.val chordStart at hc
+    simpa only [familyEndWeightModel, hc] using hInv w (hw.trans_lt hδβ) c₀ (p, b)
 
 include hU in
 /-- One cap across the finitely many incoming stages. -/
@@ -249,7 +251,7 @@ theorem select_originalPacket_and_regularCylindricalMembers_with_signedIncoming
   let β := min βA βI
   have hβ : 0 < β := lt_min hβA hβI
   obtain ⟨rate, hRate, δ, hδ, hδβ, F, aL, hPacket⟩ := originalLocalPacket_selector ε hε hπ β hβ
-  obtain ⟨hWeight, hStat, hCross⟩ := hCap δ hδ (hδβ.trans_le (min_le_left _ _)) F aL
+  obtain ⟨hWeight, hStat, hCross⟩ := hCap δ hδ (hδβ.trans_le (min_le_left βA βI)) F aL
   have hEndRes := selectedDiagonalRegularity_residual hQ T hU hEsc hδ hWeight
   obtain ⟨pStar, hpAllowed, hEnds, hDiagonal⟩ :=
     (dense_of_mem_residual hEndRes).inter_open_nonempty endAllowed hEndOpen hEndNe
@@ -257,10 +259,10 @@ theorem select_originalPacket_and_regularCylindricalMembers_with_signedIncoming
   obtain ⟨bStar, hbStar, hAll⟩ :=
     select_regularMembers_at_retainedWeight hQ T hδ hWeight pStar hEnds
       hStat (hCross pStar) S allowed hOpen hNe
-  exact ⟨β, hβ, rate, hRate, δ, hδ, hδβ, F, aL, hPacket, hWeight, hStat, hCross,
+  refine ⟨β, hβ, rate, hRate, δ, hδ, hδβ, F, aL, hPacket, hWeight, hStat, hCross,
     pStar, hpAllowed, hEnds, hDiagonal, S, bStar, hbStar, hAll, ?_⟩
   intro s hs
-  exact hInv δ (hδβ.trans_le (min_le_right _ _)) s hs pStar (bStar s)
+  exact hInv δ (hδβ.trans_le (min_le_right βA βI)) s hs pStar (bStar s)
 
 end JainFirst.Pairwise.NativeCylindricalIndexTwoBoundary
 
