@@ -1,94 +1,211 @@
-name: Ordinary boundary and local strict validation
+name: Pinned ordinary boundary coefficient verification
 
 on:
   push:
-    branches:
-      - codex/verify-ordinary-boundary-20261205-cbf0
+    branches: ['codex/verify-ordinary-boundary-20261205-cbf0']
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
-  group: ordinary-boundary-validation-${{ github.ref }}
+  group: ordinary-boundary-cbf0-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  strict-ordinary-boundary:
+  ordinary-boundary:
+    if: github.ref == 'refs/heads/codex/verify-ordinary-boundary-20261205-cbf0' && github.repository == 'gexahedron/unit-vector-flows-lean'
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     env:
-      ORDINARY_CI_DISABLE_PEER_REUSE: '1'
-      ORDINARY_CI_WORKFLOW_SHA: ${{ github.workflow_sha }}
-      ORDINARY_CI_WORKFLOW_REF: ${{ github.workflow_ref }}
+      CONSERVATION_CI_BASE: /workspace/scratch/33b22a72589c
+      CONSERVATION_CI_SHARED_REPO: /workspace/scratch/33b22a72589c/unit-vector-flows-lean
+      CONSERVATION_CI_TOOLCHAIN: /workspace/scratch/5fb2342231f8-bootstrap/toolchain/lean-4.36.0-linux
+      CONSERVATION_CI_DISABLE_PEER_REUSE: '1'
+      CONSERVATION_CI_WORKFLOW_SHA: ${{ github.workflow_sha }}
     steps:
-      - name: Set isolated runner paths
-        run: |
-          python3 - <<'PY'
-          import os
-          from pathlib import Path
-          base = Path(os.environ['RUNNER_TEMP']) / 'ordinary-cbf0'
-          values = {
-              'ORDINARY_CI_BASE': base,
-              'ORDINARY_CI_SHARED_REPO': base / 'unit-vector-flows-lean',
-              'ORDINARY_CI_TOOLCHAIN': base / 'toolchain/lean-4.36.0-linux',
-          }
-          with open(os.environ['GITHUB_ENV'], 'a') as output:
-              for name, value in values.items():
-                  output.write(f'{name}={value}\n')
-          PY
-
-      - name: Check out the exact CI commit
+      - name: Check out this exact helper head
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
-          persist-credentials: false
+          path: automation
           fetch-depth: 1
-
-      - name: Prepare isolated worktree and verified Lean distribution
-        run: python3 .github/scripts/ordinary-boundary/prepare_ci.py
-
-      - name: Fetch exact pinned external caches without proof rebuilding
-        id: external-bootstrap
-        run: python3 -u .github/scripts/ordinary-boundary/bootstrap_external.py
-
-      - name: Restore receipt-guarded inherited project progress
-        id: project-cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+          persist-credentials: false
+      - name: Read the immutable proof source pin
+        id: proof-source
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re
+          spec = json.loads(pathlib.Path('automation/.github/scripts/ordinary-boundary/expected-sources.json').read_text())
+          assert re.fullmatch(r'[0-9a-f]{40}', spec['source_commit'])
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('source_commit=' + spec['source_commit'] + '\n')
+          PY
+      - name: Check out the exact published 24-root proof source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          path: |
-            ${{ env.ORDINARY_CI_BASE }}/build/lib/lean
-            ${{ env.ORDINARY_CI_BASE }}/build/receipts
-            ${{ env.ORDINARY_CI_BASE }}/build/logs
-          key: ordinary-boundary-v1-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            ordinary-boundary-v1-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
-
-      - name: Build with at most three compilers and collect strict evidence
+          ref: ${{ steps.proof-source.outputs.source_commit }}
+          path: proof
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Prepare the disposable workspace and verified compiler
+        run: python3 automation/.github/scripts/ordinary-boundary/prepare_ci.py
+      - name: Bind all changed-source descendants to fresh replay
+        run: python3 automation/.github/scripts/ordinary-boundary/source_policy.py
+      - name: Qualify the exact successful export provider before downloading its bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, re, subprocess
+          spec = json.loads(pathlib.Path('automation/.github/scripts/ordinary-boundary/expected-sources.json').read_text())
+          pin, transfer = spec['checkpoint_qualification'], spec['checkpoint']
+          prefix = 'repos/gexahedron/unit-vector-flows-lean/'
+          def raw(path):
+              return subprocess.check_output(['gh', 'api', prefix + path])
+          def api(path):
+              return json.loads(raw(path))
+          def require(ok, message):
+              if not ok:
+                  raise RuntimeError(message)
+          run = api(f"actions/runs/{pin['run_id']}/attempts/{pin['run_attempt']}")
+          require(run['id'] == transfer['run_id'] == pin['run_id'] and
+                  run['run_attempt'] == pin['run_attempt'] == 1 and
+                  run['head_sha'] == transfer['head_sha'] == pin['head_sha'] and
+                  run['path'] == pin['workflow_path'] and
+                  run['head_branch'] == 'codex/coherent-broken-collar-verification-20261206-6f8b' and
+                  run['event'] == 'pull_request' and run['status'] == 'completed' and run['conclusion'] == 'success',
+                  'The immutable export run/attempt differs')
+          jobs = api(f"actions/runs/{pin['run_id']}/attempts/{pin['run_attempt']}/jobs?per_page=100")
+          require(jobs['total_count'] == len(jobs['jobs']), 'Export job list is truncated')
+          chosen = [j for j in jobs['jobs'] if j['id'] == pin['job_id']]
+          require(len(chosen) == 1, 'The exact export job is missing')
+          job = chosen[0]
+          require(job['run_id'] == pin['run_id'] and job['run_attempt'] == pin['run_attempt'] and
+                  job['head_sha'] == pin['head_sha'] and job['name'] == 'export-accepted-checkpoint' and
+                  job['status'] == 'completed' and job['conclusion'] == 'success', 'Export job identity differs')
+          for name in ['Repeat the unchanged complete accepted evidence validation',
+                       'Restore only the exact accepted PR42 cache key',
+                       'Verify every project output and package the exact legacy transport',
+                       'Upload the immutable transport archive and complete byte inventory',
+                       'Record the new immutable transport provider identity']:
+              steps = [s for s in job['steps'] if s['name'] == name]
+              require(len(steps) == 1 and steps[0]['status'] == 'completed' and
+                      steps[0]['conclusion'] == 'success', 'An export acceptance/transport step did not succeed')
+          head = api('git/commits/' + pin['head_sha'])
+          merge = api('git/commits/' + pin['workflow_commit'])
+          require(head['sha'] == pin['head_sha'] and head['tree']['sha'] == pin['head_tree'] and
+                  [p['sha'] for p in head['parents']] == [pin['original_helper_commit']],
+                  'The reviewed export source ancestry differs')
+          require(merge['sha'] == pin['workflow_commit'] and [p['sha'] for p in merge['parents']] ==
+                  [pin['workflow_base_parent'], pin['head_sha']], 'The executed export merge differs')
+          trees = {}
+          def blob_at(tree, path):
+              for index, part in enumerate(path.split('/')):
+                  if tree not in trees:
+                      trees[tree] = api('git/trees/' + tree)
+                  data = trees[tree]
+                  require(data.get('truncated') is False, 'Git tree is truncated')
+                  found = [e for e in data['tree'] if e['path'] == part]
+                  require(len(found) == 1, 'A reviewed export path is missing or ambiguous')
+                  entry = found[0]
+                  if index == len(path.split('/')) - 1:
+                      require(entry['type'] == 'blob' and entry['mode'] == '100644', 'Export source is not a regular blob')
+                      return entry['sha']
+                  require(entry['type'] == 'tree', 'Export path traverses a non-directory')
+                  tree = entry['sha']
+          for commit in (head, merge):
+              require(blob_at(commit['tree']['sha'], pin['workflow_path']) == pin['workflow_blob'] and
+                      blob_at(commit['tree']['sha'], pin['exporter_path']) == pin['exporter_blob'],
+                      'Executed export code differs from the independently reviewed bytes')
+          old = api(f"actions/runs/{pin['old_validation_run_id']}/attempts/1")
+          require(old['id'] == pin['old_validation_run_id'] and old['run_attempt'] == 1 and
+                  old['path'] == pin['old_validation_workflow_path'] and
+                  old['head_sha'] == pin['head_sha'] and old['status'] == 'completed' and
+                  old['conclusion'] == 'skipped', 'The old proof validator was not skipped')
+          log = raw(f"actions/jobs/{pin['job_id']}/logs").decode('utf-8')
+          encoded = log.encode('utf-8')
+          require(len(encoded) == pin['decoded_job_log_utf8_bytes'] and
+                  hashlib.sha256(encoded).hexdigest() == pin['decoded_job_log_sha256'],
+                  'Decoded immutable export job log differs')
+          observed = set(re.findall(r'INJECTIVITY_EXPORT_WORKFLOW_SHA:\s*([0-9a-f]{40})', log))
+          require(observed == {pin['workflow_commit']}, 'Actual exporter workflow binding differs')
+          def records(marker):
+              rows = []
+              for line in log.splitlines():
+                  if marker in line:
+                      try:
+                          rows.append(json.loads(line.split(marker, 1)[1]))
+                      except json.JSONDecodeError:
+                          pass
+              require(len(rows) == 1, 'Export diagnostic is missing or duplicated: ' + marker)
+              return rows[0]
+          archive = records('INJECTIVITY_PR42_CHECKPOINT_ARCHIVE ')
+          require(archive['schema'] == 'jain-project-checkpoint-archive/v1' and
+                  archive['archive_bytes'] == transfer['tar_bytes'] and
+                  archive['archive_sha256'] == transfer['tar_sha256'] and
+                  archive['inventory_sha256'] == transfer['inventory_sha256'] and
+                  archive['files'] == transfer['file_count'] and archive['modules'] == transfer['module_count'] and
+                  archive['uncompressed_bytes'] == transfer['uncompressed_bytes'] and
+                  archive['export_run_id'] == str(pin['run_id']) and archive['restored_cache_key'] == pin['cache_key'] and
+                  archive['producer_marker'] == spec['restore_marker'], 'Observed inner transport metadata differs')
+          provider = records('INJECTIVITY_PR42_TRANSPORT_PROVIDER ')
+          require(provider == {'ARCHIVE_SHA256': transfer['tar_sha256'],
+                              'ARTIFACT_DIGEST': transfer['archive_sha256'],
+                              'ARTIFACT_ID': str(transfer['artifact_id']),
+                              'INVENTORY_SHA256': transfer['inventory_sha256']}, 'Observed ZIP provider binding differs')
+          summaries = []
+          for line in log.splitlines():
+              if 'accepted-exact-scoped-artifact' in line:
+                  match = re.search(r'\{.*\}', line)
+                  if match:
+                      try:
+                          summaries.append(json.loads(match.group()))
+                      except json.JSONDecodeError:
+                          pass
+          require(summaries == [{'acceptance_result_sha256': pin['old_checker_acceptance_result_sha256'],
+                                'fresh_output_parts': 48, 'origins': 7, 'project_source_files': 3845,
+                                'required_public': 52, 'roots': 8, 'run_id': pin['original_run_id'],
+                                'source_commit': pin['original_source_commit'],
+                                'status': 'accepted-exact-scoped-artifact'}],
+                  'The unchanged original evidence checker did not emit its exact accepted summary')
+          print('Pinned PR42 transport provider, workflow, job, decoded log and inner inventory qualified; full bytes remain mandatory.')
+          PY
+      - name: Download and authenticate the exact inherited proof artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u automation/.github/scripts/ordinary-boundary/fetch_checkpoint.py
+      - name: Bootstrap exact official external caches
+        run: python3 -u automation/.github/scripts/ordinary-boundary/bootstrap_external.py
+      - name: Verify actual imports and compile all 24 roots freshly
         id: validation
-        run: python3 -u .github/scripts/ordinary-boundary/run_validation.py
-
-      - name: Package exact evidence and useful failure diagnostics
+        run: |
+          set -o pipefail
+          timeout --signal=TERM --kill-after=30s 300m python3 -u automation/.github/scripts/ordinary-boundary/run_validation.py 2>&1 | tee /workspace/scratch/33b22a72589c/build/ci-console.log
+      - name: Preserve exact compiler evidence and the exhaustive origin audit
         if: always()
-        run: python3 .github/scripts/ordinary-boundary/package_evidence.py
-
-      - name: Upload immutable validation evidence
+        run: python3 automation/.github/scripts/ordinary-boundary/package_evidence.py
+      - name: Upload this run's independent review candidate
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: ordinary-boundary-v3-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ env.ORDINARY_CI_BASE }}/ci-artifact/
+          name: ordinary-boundary-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /workspace/scratch/33b22a72589c/ordinary-boundary-evidence/
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 14
           compression-level: 3
-
-      - name: Save partial inherited progress for the next exact-input replay
+      - name: Mark this run's successful per-module progress
         if: always() && steps.validation.outcome != 'skipped'
-        continue-on-error: true
-        timeout-minutes: 5
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        run: python3 automation/.github/scripts/ordinary-boundary/stamp_cache.py
+      - name: Export a transferable checkpoint for the next exact-source run
+        if: always() && steps.validation.outcome != 'skipped'
+        run: python3 automation/.github/scripts/ordinary-boundary/export_checkpoint.py
+      - name: Upload the authenticated checkpoint payload
+        if: always() && steps.validation.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          path: |
-            ${{ env.ORDINARY_CI_BASE }}/build/lib/lean
-            ${{ env.ORDINARY_CI_BASE }}/build/receipts
-            ${{ env.ORDINARY_CI_BASE }}/build/logs
-          key: ordinary-boundary-v1-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ordinary-boundary-project-checkpoint-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /workspace/scratch/33b22a72589c/ordinary-boundary-checkpoint/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

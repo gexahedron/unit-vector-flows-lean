@@ -16,6 +16,8 @@ import subprocess
 import sys
 import time
 
+from ci_common import guard
+
 
 PINS = {
     "TauCeti": ("TauCetiProject/TauCeti", "aa3cfad1274c06cff25f2b58848498b3c3f68d0f"),
@@ -29,18 +31,7 @@ PINS = {
     "batteries": ("leanprover-community/batteries", "b4b25a3886a16daacaf6615c2eea7170a6e8f458"),
     "Cli": ("leanprover/lean4-cli", "50810f72af7618bee62fe9800dc26e806c188703"),
 }
-TARGETS = {
-    "JainFirst.Pairwise.NativeOrdinary" + suffix for suffix in (
-        "BrokenBoundaryAudit", "BrokenBoundaryFaces", "BrokenBoundaryWeights",
-        "CorrectionFamily", "CorrectionFamilyAllStageCounts", "CorrectionFamilyCounts",
-        "CurvedAlgebra", "CurvedAudit", "CurvedBoundary", "CurvedConvention",
-        "CurvedEndpoint", "CurvedPackage", "CurvedParity", "DiscBoundaryAudit",
-        "DiscBoundaryCore", "DiscBoundaryFaces", "DiscBoundaryGraph",
-        "DiscBoundaryMonomials", "DiscBoundaryTrine",
-        "BrokenBoundaryAllStageWeights", "BrokenBoundaryLocalWeights", "CurvedLocalBoundary",
-        "CurvedLocalEndpoint", "CurvedExtensionsAudit",
-    )
-}
+TARGETS = set(json.loads((Path(__file__).parent / 'expected-sources.json').read_text())['targets'])
 TOOLCHAIN = "leanprover/lean4:v4.36.0"
 CONFIG_NAMES = ("lean-toolchain", "lake-manifest.json", "lakefile.toml", "lakefile.lean")
 PARTS = (".olean", ".olean.private", ".olean.server", ".ir", ".ilean", ".ir.sig")
@@ -74,20 +65,21 @@ def write_json(path, value):
 
 class Bootstrap:
     def __init__(self):
+        guard()
         require(os.environ.get("GITHUB_ACTIONS") == "true",
                 "Run only in the dedicated, owned GitHub Actions job; local execution is disabled")
-        require(os.environ.get("ORDINARY_CI_BASE") and os.environ.get("ORDINARY_CI_TOOLCHAIN"),
-                "ORDINARY_CI_BASE and ORDINARY_CI_TOOLCHAIN must be explicitly set")
-        self.base = Path(os.environ["ORDINARY_CI_BASE"]).absolute()
+        require(os.environ.get("CONSERVATION_CI_BASE") and os.environ.get("CONSERVATION_CI_TOOLCHAIN"),
+                "CONSERVATION_CI_BASE and CONSERVATION_CI_TOOLCHAIN must be explicitly set")
+        self.base = Path(os.environ["CONSERVATION_CI_BASE"]).absolute()
         self.repo = self.base / "unit-vector-flows-lean"
         self.build = self.base / "build"
-        self.toolchain = Path(os.environ["ORDINARY_CI_TOOLCHAIN"]).absolute()
+        self.toolchain = Path(os.environ["CONSERVATION_CI_TOOLCHAIN"]).absolute()
         self.lake = self.toolchain / "bin/lake"
         self.packages = self.repo / ".lake/packages"
         self.record_dir = self.build / "ci-bootstrap"
         require(not self.repo.is_symlink() and self.repo.is_dir(),
-                "Expected a real repository worktree at ORDINARY_CI_BASE/unit-vector-flows-lean")
-        require(Path(os.environ.get("ORDINARY_CI_SHARED_REPO", str(self.repo))).absolute() == self.repo,
+                "Expected a real repository worktree at CONSERVATION_CI_BASE/unit-vector-flows-lean")
+        require(Path(os.environ.get("CONSERVATION_CI_SHARED_REPO", str(self.repo))).absolute() == self.repo,
                 "This bootstrap requires the root worktree to own its package checkouts")
         require(self.lake.is_file() and (self.toolchain / "bin/lean").is_file(),
                 "The pinned toolchain must be installed before bootstrap")
@@ -109,12 +101,12 @@ class Bootstrap:
             "GIT_TERMINAL_PROMPT": "0", "MATHLIB_NO_CACHE_ON_UPDATE": "1",
             "MATHLIB_CACHE_DIR": str(self.build / "mathlib-cache"),
             "MATHLIB_CACHE_PARALLEL_MAX": "8", "LAKE_CACHE_DIR": str(self.build / "lake-cache"),
-            "LAKE_RESTORE_ARTIFACTS": "true", "LEAN_NUM_THREADS": "3",
-            "ORDINARY_CI_SHARED_REPO": str(self.repo), "ORDINARY_CI_DISABLE_PEER_REUSE": "1",
+            "LAKE_RESTORE_ARTIFACTS": "true", "LEAN_NUM_THREADS": "2",
+            "CONSERVATION_CI_SHARED_REPO": str(self.repo), "CONSERVATION_CI_DISABLE_PEER_REUSE": "1",
         })
         self.commands = []
         self.record = {
-            "schema": "gexahedron.ordinary-ci-external-bootstrap/v1", "status": "running",
+            "schema": "gexahedron.base-conservation-ci-external-bootstrap/v1", "status": "running",
             "helper_sha256": sha(Path(__file__)), "commands": self.commands,
             "ci": {key: os.environ.get(key) for key in (
                 "GITHUB_REPOSITORY", "GITHUB_SHA", "GITHUB_WORKFLOW_REF",
@@ -223,7 +215,7 @@ class Bootstrap:
     def plan(self):
         target_path = self.build / "new-targets.txt"
         targets = target_path.read_text().split()
-        require(len(targets) == 24 and set(targets) == TARGETS, "Unexpected strict target inventory")
+        require(len(targets) == len(TARGETS) and set(targets) == TARGETS, "Unexpected ordinary coherent injectivity strict target inventory")
         builder = self.build / "lean_build.py"
         self.record["builder_sha256"] = sha(builder)
         self.record["target_inventory_sha256"] = sha(target_path)
@@ -238,8 +230,7 @@ class Bootstrap:
             require(root in allowed_roots and Path(node["source"]) ==
                     root.joinpath(*module.split(".")).with_suffix(".lean"),
                     f"Unrecognized planning source/root for {module}")
-            expected_output = (self.build / "lib/lean" if root == self.repo else
-                               self.build / "packages" / root.name / "lib/lean")
+            expected_output = root / ".lake/build/lib/lean"
             require(Path(node["output"]) == expected_output.joinpath(*module.split(".")).with_suffix(".olean"),
                     f"Unrecognized private output for {module}")
         (self.build / "current-closure.json").write_bytes(closure.read_bytes())
@@ -364,12 +355,8 @@ class Bootstrap:
             for suffix in PARTS:
                 source, destination = Path(str(stem) + suffix), Path(str(private_stem) + suffix)
                 parts[suffix] = {"path": str(source), "bytes": source.stat().st_size, "sha256": sha(source)}
-                destination.parent.mkdir(parents=True, exist_ok=True)
-                if destination.is_symlink():
-                    require(destination.resolve() == source.resolve(), f"Unexpected existing union link: {destination}")
-                else:
-                    require(not destination.exists(), f"Refusing to replace private union artifact: {destination}")
-                    destination.symlink_to(source)
+                require(destination == source, f"Unexpected CI package output path: {destination}")
+                require(source.is_file() and not source.is_symlink(), f"Cache artifact must be an owned regular file: {source}")
             inventory[module] = {"source_sha256": self.source_snapshot[node["source"]], "artifacts": parts}
         write_json(self.record_dir / "external-artifacts.json", inventory)
         self.record.update(status="ready", all_six_external_parts=True,
@@ -377,10 +364,11 @@ class Bootstrap:
                            sources_and_configurations_unchanged=True,
                            external_artifact_inventory_sha256=sha(self.record_dir / "external-artifacts.json"))
         self.save()
-        print(f"[bootstrap] ready: {len(inventory)} external modules; all six parts; private union symlinks only", flush=True)
+        print(f"[bootstrap] ready: {len(inventory)} external modules; all six parts; owned pinned external cache files only", flush=True)
 
 
 def main():
+    guard()
     task = None
     try:
         task = Bootstrap()
