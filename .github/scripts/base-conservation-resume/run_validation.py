@@ -40,6 +40,7 @@ def main():
     targets=SPEC['targets'];nodes=B.closure(targets)
     affected=B.configure_source_replay(nodes)
     required=set(SPEC['source_epoch_replays'])
+    require(set(affected)==set(SPEC['mandatory_source_replay']),'Actual sourceepoch replay differs from frozen41 union')
     require(required <= affected,'A preserved source-epoch replay obligation is missing')
     forced=set(targets)|affected
     require(len(set(targets)|required)==41 and len(targets)==13,'The original fresh scope changed')
@@ -65,7 +66,7 @@ def main():
     replay=B.validate_source_replay_closure(nodes,set(targets))
     for m in sorted(forced):
         q=json.loads((B.RECEIPTS/(m+'.json')).read_text());ci=q.get('ciExecution',{})
-        require(ci.get('GITHUB_RUN_ID')==os.environ['GITHUB_RUN_ID'] and ci.get('GITHUB_RUN_ATTEMPT')==os.environ['GITHUB_RUN_ATTEMPT'] and ci.get('started_unix_time',0)>=start,'Required fresh compiler invocation is not from this run: '+m)
+        require(ci.get('GITHUB_RUN_ID')==os.environ['GITHUB_RUN_ID'] and ci.get('GITHUB_RUN_ATTEMPT')==os.environ['GITHUB_RUN_ATTEMPT'] and ci.get('started_unix_time',0)>=start and q.get('sourceReplay',{}).get('started_unix_time',0)>=start and q.get('sourceReplay',{}).get('started_unix_time')==ci.get('started_unix_time'),'Required fresh compiler invocation is not from this run: '+m)
     audit=[audit_summary(B.LOGS/(targets[-1]+'.log'),targets)]
     write_json(BUILD/'audit-summary.json',audit)
     graph_after=source_snapshot();write_json(BUILD/'full-source-dag-after.json',graph_after)

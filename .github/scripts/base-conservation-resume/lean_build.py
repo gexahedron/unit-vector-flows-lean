@@ -8,7 +8,8 @@ if (os.environ.get('GITHUB_ACTIONS') != 'true' or
         os.environ.get('RUNNER_OS') != 'Linux' or
         os.environ.get('GITHUB_REPOSITORY') != 'gexahedron/unit-vector-flows-lean' or
         os.environ.get('GITHUB_EVENT_NAME') != 'push' or
-        os.environ.get('GITHUB_REF') != 'refs/heads/codex/base-conservation-verification-20261206-33b22'):
+        os.environ.get('GITHUB_REF') != 'refs/heads/codex/base-conservation-verification-20261206-33b22' or
+        os.environ.get('CONSERVATION_CI_WORKFLOW_SHA') != os.environ.get('GITHUB_SHA')):
     raise RuntimeError('Only the dedicated isolated GitHub-hosted CI job may run this port')
 
 BASE = pathlib.Path('/workspace/scratch/33b22a72589c')
@@ -38,7 +39,10 @@ SOURCE_REPLAY_POLICY = BASE/'build/transitive-source-replay-policy.json'
 SOURCE_REPLAY_SCHEMA = 'recursive-source-dag-sha256-v1'
 _SOURCE_REPLAY_NODES = {}
 _SOURCE_REPLAY_AFFECTED = set()
-OWNED_STRICT_MODULES=set(json.loads((BASE/'build/expected-sources.json').read_text())['targets'])
+OWNED_SPEC=json.loads((BASE/'build/expected-sources.json').read_text())
+OWNED_STRICT_MODULES=set(OWNED_SPEC['targets'])
+FROZEN_FRONTIER_RESOURCE_MODULES=set(OWNED_SPEC['resource_adjustments'])
+FROZEN_FRESH_RESOURCE_MODULES=set(OWNED_SPEC['fresh_resource_adjustments'])
 MEMORY_RETRY_SCHEMA='gexahedron.lean-memory-retry/v1'
 MEMORY_RETRY_MIB=10000
 MEMORY_RETRY_AVAILABLE_MIB=12048
@@ -50,17 +54,17 @@ MAX_RETRY_LOG_BYTES=4096
 
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 COMPILER_SHA=sha(LEAN)
-# The exact owned strict targets share an isolated 10000 MiB initial budget.
-# Existing inherited isolation and per-module caps remain unchanged.
-# Each receipt records the memory cap used by its exact compiler command.
-ISOLATED_MODULES=OWNED_STRICT_MODULES | {'JainFirst.DiscRotatingFredholm',
+# The static source-pinned remaining frontier and current-run-fresh support
+# share the initial isolated10000/12048 budget. Warm recipes stay unchanged.
+# Each receipt records its exact command; no automatic retry is admitted.
+ISOLATED_MODULES=OWNED_STRICT_MODULES | FROZEN_FRONTIER_RESOURCE_MODULES | FROZEN_FRESH_RESOURCE_MODULES | {'JainFirst.DiscRotatingFredholm',
                   'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripTrace'}
 
 def module_memory_mib(module):
-    if module in OWNED_STRICT_MODULES:return 10000
+    if module in OWNED_STRICT_MODULES or module in FROZEN_FRONTIER_RESOURCE_MODULES or module in FROZEN_FRESH_RESOURCE_MODULES:return 10000
     if module in {'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
@@ -611,6 +615,31 @@ def build_one(module,node,strict,memory_retry=None):
     if memory_retry is not None:receipt_memory_mib(module,node,receipt)
     return True,''
 
+def cold_rebuild_admission(nodes,pending,strict_roots,affected):
+    """Admit only qualified warm cache plus exact approved project replay."""
+    frontier=OWNED_SPEC['incremental_frontier']
+    mandatory=OWNED_SPEC['mandatory_source_replay']
+    if len(frontier)!=119 or len(mandatory)!=41 or set(affected)!=set(mandatory):
+        raise RuntimeError('Actual source-replay set differs from frozen mandatory41')
+    if set(strict_roots)!=OWNED_STRICT_MODULES or not set(strict_roots)<=set(mandatory):
+        raise RuntimeError('Fresh owned13 scope differs from the frozen source contract')
+    if set(frontier)&set(mandatory):
+        raise RuntimeError('Authorized frontier overlaps mandatory freshness')
+    for table in (frontier,mandatory):
+        for m,wanted in table.items():
+            if m not in nodes or nodes[m]['root']!=REPO or sha(nodes[m]['source'])!=wanted:
+                raise RuntimeError('Unpinned or changed incremental project source: '+m)
+    allowed=set(strict_roots)|set(affected)|set(frontier)
+    unplanned=sorted(m for m in pending if nodes[m]['root']==REPO and m not in allowed)
+    missing_external=sorted(m for m in pending if nodes[m]['root']!=REPO)
+    if unplanned or missing_external:
+        raise RuntimeError('No cold dependency rebuild authorized outside the frozen frontier: '
+                           +json.dumps({'project':unplanned,'external':missing_external},sort_keys=True))
+    return {'allowed_fresh_project_modules':sorted(m for m in pending if nodes[m]['root']==REPO),
+            'authorized_frontier_sha256':frontier,'mandatory_source_replay_sha256':mandatory,
+            'unplanned_project_modules':unplanned,'missing_external_modules':missing_external}
+
+
 def run(targets,jobs,strict_roots,plan=False):
     initial_memory_available=memory_available_mib()
     normal_slot_ceiling=min(jobs,max(0,(initial_memory_available-2048)//4096))
@@ -644,11 +673,13 @@ def run(targets,jobs,strict_roots,plan=False):
         return m in done
     for m in nodes:validate_cached(m)
     pending-=done
-    fresh_scope=json.loads((BASE/'build/fresh-scope.json').read_text())
-    permitted=set(fresh_scope['forced_fresh'])
-    unexpected={m for m in pending if not (m=='JainFirst' or m.startswith('JainFirst.')) or m not in permitted}
-    if unexpected:
-        raise RuntimeError('No cold dependency rebuild: checkpoint has incompatible inherited project modules: '+', '.join(sorted(unexpected)))
+    warm_scope=cold_rebuild_admission(nodes,pending,strict_roots,_SOURCE_REPLAY_AFFECTED)
+    reused_project=sum(nodes[m]['root']==REPO for m in done)
+    if reused_project<=3000:
+        raise RuntimeError('The bounded replay requires more than3000 qualified warm project modules')
+    (BASE/'build/no-cold-rebuild-preflight.json').write_text(json.dumps({
+        'schema':'base-conservation-warm-replay-admission/v1',
+        'reused_modules':len(done),'reused_project_modules':reused_project,'pending_modules':len(pending),**warm_scope},indent=2)+'\n')
     def ancestors(m,seen=None):
         if seen is None:seen=set()
         if m not in nodes or m in seen:return seen
@@ -659,7 +690,7 @@ def run(targets,jobs,strict_roots,plan=False):
     rank={}
     for k,target in enumerate(target_order):
         for m in ancestors(target):rank.setdefault(m,k)
-    def priority(m):return (rank.get(m,len(targets)),m)
+    def priority(m):return (m not in OWNED_SPEC['shared_frontier'],m not in OWNED_SPEC['incremental_frontier'],rank.get(m,len(targets)),m)
     def job_limit():
         if retry_pending or retry_active:return len(running)
         available=memory_available_mib()
@@ -753,26 +784,16 @@ def run(targets,jobs,strict_roots,plan=False):
                         print('MEMORY_RETRY_RESULT '+json.dumps({'module':m,'status':'succeeded'},sort_keys=True),flush=True)
                 else:
                     print(f'FAILED {m}\n{msg}',flush=True)
-                    # Fail immediately; do not retry or admit another compiler.
-                    failed=True
-                    continue
                     if was_retry or m in retry_attempted or failed:
                         failed=True
                         if was_retry:
                             retry_ledger[m].update(status='failed',error=msg)
                             print('MEMORY_RETRY_RESULT '+json.dumps({'module':m,'status':'failed'},sort_keys=True),flush=True)
                     else:
-                        try:
-                            request=memory_retry_request(m,nodes[m],m in strict_roots,queue_started)
-                            retry_pending[m]=request;pending.add(m)
-                            retry_ledger[m]={'status':'requested','requested_unix_time':time.time(),
-                                'baseline_memory_mib':request['baseline_memory_mib'],'retry_memory_mib':MEMORY_RETRY_MIB,
-                                'failed_receipt_sha256':request['failed_receipt_sha256'],
-                                'failed_log_sha256':request['failed_log_sha256'],'history':request['history']}
-                            print('MEMORY_RETRY_REQUEST '+json.dumps({'module':m,**retry_ledger[m]},sort_keys=True),flush=True)
-                        except Exception as error:
-                            print('NO_MEMORY_RETRY '+m+': '+str(error),flush=True)
-                            failed=True
+                        # Stop on the first compiler failure. Historical retry
+                        # receipt validation remains unchanged; no new retry is run.
+                        print('NO_AUTOMATIC_RETRY '+m+': stop-first-failure policy',flush=True)
+                        failed=True
             if failed:
                 for m in retry_pending:
                     if retry_ledger[m]['status']=='requested':retry_ledger[m]['status']='cancelled-after-fatal-failure'

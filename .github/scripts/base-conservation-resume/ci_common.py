@@ -46,6 +46,37 @@ def guard(prepared=True):
     require(isinstance(EXPECTED_PUBLIC_HEADS, int) and EXPECTED_PUBLIC_HEADS > 0, 'Pin the final public inventory before publication')
     require(sum(len(h) for a in SPEC['audits'] for h in a['required_heads'].values())==EXPECTED_PUBLIC_HEADS,'Required public inventory changed')
 
+    require(len(SPEC['incremental_frontier'])==119 and len(SPEC['mandatory_source_replay'])==41,
+            'The fixed119 frontier/41mandatory sourceepoch contract changed')
+    require(not set(SPEC['incremental_frontier'])&set(SPEC['mandatory_source_replay']),
+            'Frontier overlaps mandatory current-run fresh scope')
+    require(set(SPEC['mandatory_source_replay'])==set(SPEC['targets'])|set(SPEC['source_epoch_replays']),
+            'Original34 replay union13 fresh scope changed')
+    require(len(SPEC['shared_frontier'])==98 and set(SPEC['shared_frontier'])<=set(SPEC['incremental_frontier']) and
+            all(h==SPEC['incremental_frontier'][m] for m,h in SPEC['shared_frontier'].items()),
+            'Shared98 differs from frozen119 source scope')
+    require(all(len(h)==64 and all(c in '0123456789abcdef' for c in h)
+                for table in (SPEC['incremental_frontier'],SPEC['mandatory_source_replay']) for h in table.values()),
+            'Invalid frozen project source identity')
+    preserved={'JainFirst.Floer.GraphStageDiscClass','JainFirst.Floer.GraphStageDiscSupport','JainFirst.Pairwise.GraphStageDiscDegrees'}
+    require(set(SPEC['preserved_frontier_recipes'])==preserved and
+            set(SPEC['resource_adjustments'])==set(SPEC['incremental_frontier'])-preserved and
+            len(SPEC['resource_adjustments'])==116,'Static116 remaining frontier resource scope changed')
+    for module,profile in SPEC['resource_adjustments'].items():
+        require(profile['source_sha256']==SPEC['incremental_frontier'][module] and
+                profile['previous_initial_memory_mib'] in (4096,6144,10000) and
+                profile['initial_memory_mib']==10000 and profile['minimum_available_mib']==12048 and
+                profile['isolated'] is True,'Static frontier resource/source profile changed: '+module)
+    for module,profile in SPEC['preserved_frontier_recipes'].items():
+        require(profile['source_sha256']==SPEC['incremental_frontier'][module] and
+                profile['initial_memory_mib']==4096,'Successful4k recipe changed: '+module)
+    require(set(SPEC['fresh_resource_adjustments'])==set(SPEC['mandatory_source_replay']) and
+            len(SPEC['fresh_resource_adjustments'])==41,'Current-run-fresh41 resource scope changed')
+    require(all(row['source_sha256']==SPEC['mandatory_source_replay'][module] and
+                row['initial_memory_mib']==10000 and row['minimum_available_mib']==12048 and
+                row['isolated'] is True
+                for module,row in SPEC['fresh_resource_adjustments'].items()),
+            'Current-run-fresh support source/resource profile changed')
     if prepared:
         marker=json.loads((BASE/'.base-conservation-resume-ci-owned.json').read_text())
         require(marker['run_id']==os.environ['GITHUB_RUN_ID'] and marker['source_commit']==SOURCE_HEAD,'Workspace belongs to another job/source')

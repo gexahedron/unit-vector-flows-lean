@@ -55,14 +55,15 @@ jobs:
         run: python3 automation/.github/scripts/base-conservation-resume/prepare_ci.py
       - name: Bind all changed-source descendants to fresh replay
         run: python3 automation/.github/scripts/base-conservation-resume/source_policy.py
-      - name: Qualify the exact successful export provider before downloading its bytes
+      - name: Requalify the original accepted PR42 foundation chain
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
           import hashlib, json, pathlib, re, subprocess
           spec = json.loads(pathlib.Path('automation/.github/scripts/base-conservation-resume/expected-sources.json').read_text())
-          pin, transfer = spec['checkpoint_qualification'], spec['checkpoint']
+          foundation = spec['original_pr42_foundation']
+          pin, transfer = foundation['checkpoint_qualification'], foundation['checkpoint']
           prefix = 'repos/gexahedron/unit-vector-flows-lean/'
           def raw(path):
               command=['gh', 'api', prefix + path]
@@ -154,7 +155,7 @@ jobs:
                   archive['files'] == transfer['file_count'] and archive['modules'] == transfer['module_count'] and
                   archive['uncompressed_bytes'] == transfer['uncompressed_bytes'] and
                   archive['export_run_id'] == str(pin['run_id']) and archive['restored_cache_key'] == pin['cache_key'] and
-                  archive['producer_marker'] == spec['restore_marker'], 'Observed inner transport metadata differs')
+                  archive['producer_marker'] == foundation['restore_marker'], 'Observed inner transport metadata differs')
           provider = records('INJECTIVITY_PR42_TRANSPORT_PROVIDER ')
           require(provider == {'ARCHIVE_SHA256': transfer['tar_sha256'],
                               'ARTIFACT_DIGEST': transfer['archive_sha256'],
@@ -177,10 +178,16 @@ jobs:
                   'The unchanged original evidence checker did not emit its exact accepted summary')
           print('Pinned PR42 transport provider, workflow, job, decoded log and inner inventory qualified; full bytes remain mandatory.')
           PY
+      - name: Qualify the exact failed-run progress producer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 automation/.github/scripts/base-conservation-resume/qualify_progress_checkpoint.py --provider
       - name: Download and authenticate the exact inherited proof artifact
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -u automation/.github/scripts/base-conservation-resume/fetch_checkpoint.py
+      - name: Require successful raw module progress after authenticated restore
+        run: python3 automation/.github/scripts/base-conservation-resume/qualify_progress_checkpoint.py --restored
       - name: Bootstrap exact official external caches
         run: python3 -u automation/.github/scripts/base-conservation-resume/bootstrap_external.py
       - name: Verify actual imports and compile all thirteen roots and all preserved replays freshly
@@ -200,3 +207,18 @@ jobs:
           if-no-files-found: error
           retention-days: 14
           compression-level: 3
+      - name: Mark this run's successful per-module progress
+        if: always() && steps.validation.outcome != 'skipped'
+        run: python3 automation/.github/scripts/base-conservation-resume/stamp_cache.py
+      - name: Export a transferable checkpoint for the next exact-source run
+        if: always() && steps.validation.outcome != 'skipped'
+        run: python3 automation/.github/scripts/base-conservation-resume/export_checkpoint.py
+      - name: Upload the authenticated checkpoint payload
+        if: always() && steps.validation.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: base-conservation-project-checkpoint-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /workspace/scratch/33b22a72589c/base-conservation-checkpoint/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
