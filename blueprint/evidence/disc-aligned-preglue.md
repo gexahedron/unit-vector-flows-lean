@@ -32,7 +32,7 @@ All implementation files are in `JainFirst/Unconditional/DiscAlignedPreglue/`.
 | `Index.lean` | At each proper ordinary stage and the original `StageWeight`, such a native strip has full index two for the derivative of its actual retained `selectedSection`. |
 | `UniformIndex.lean` | After fixing the charts, one positive scale threshold and one positive distance threshold work over the complete finite proper-stage face carrier and every node position. Empty carriers are included. |
 | `Selection.lean` | `selectedChart` chooses each chart before weights, nodes and scales. `selectedPreglue` uses that exact disc. `exists_selectedNodalInverse` constructs the original proper-stage nodal inverse on the same chart and proves literal equality of the resulting physical preglue at every positive scale. |
-| `NodeBounds.lean` | The retained section's actual global frame comparison and completed value reader give a uniform bound on physical node evaluation over the whole closed strip. No frame or evaluation bound is added as a premise. |
+| `NodeBounds.lean` | The retained section's actual global frame comparison and completed value reader bound the defined node-evaluation composite throughout the closed strip. At the retained disc-chart centre, the existing compatibility theorems identify it with physical boundary-node evaluation. No frame or evaluation bound is added as a premise. |
 | `UniformNodal.lean` | Keeping the disc inverse and evaluation lift fixed gives one nodal-inverse bound before all real attaching nodes. One bound then serves the complete proper-stage face carrier before any node assignment, on the same selected charts and preglues. |
 
 The complete face carrier consists of every original full chord, both boundary sides,
@@ -65,6 +65,14 @@ Its proof uses the global frame comparison already contained in the actual secti
 These bound the physical node evaluation independently of its position. The disc
 inverse and the lift of marked evaluation are kept fixed while applying the nodal
 matching formula. Taking a finite maximum then covers every face simultaneously.
+
+The generic norm estimate bounds a chart-reading composite for any fixed brane-chart
+point. Its physical interpretation also requires the point and plane compatibility
+in the existing `nodeEvaluation_spec`. In the actual application, the retained
+disc chart's `centre_embedding` and the stationary strip's endpoint identities
+supply point compatibility at every longitudinal node; the lower and upper
+evaluation specifications provide the physical identification. The specialized
+theorem does not add these as new hypotheses.
 
 For fixed component inverses `Q`, `Q'`, disc evaluation `ev`, lift `K` and a proved
 uniform physical node-evaluation bound `B`, the resulting bound is

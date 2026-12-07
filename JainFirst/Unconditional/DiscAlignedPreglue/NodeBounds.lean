@@ -9,13 +9,19 @@ The realization of a retained physical section already contains a two-sided,
 uniform comparison between its frame and the model tangent norm. At the
 centre of that same section this bounds `frameInverse` on the entire closed
 strip. Combining this with the completed tube's bounded value reader bounds
-the actual node evaluation in a fixed brane chart, independently of the
-longitudinal node coordinate.
+the defined chart-reading composite `nodeEvaluation` for any fixed brane
+chart point, uniformly over the closed strip. Its interpretation as an
+intrinsic physical evaluation uses the existing `nodeEvaluation_spec`,
+including compatibility of the brane point and the strip value, and the
+boundary-plane clauses.
 
-For a stationary face strip, its section, tube and brane-chart centre stay
-fixed while the node varies. `exists_faceNodeEvaluation_uniform_bound`
-therefore provides one bound before that node is chosen. It is an estimate
-for the retained physical evaluation, with no supplied frame-bound premise.
+For a stationary face strip, its section, tube and retained disc-chart centre
+stay fixed while the node varies. The chart's `centre_embedding` and the
+stationary endpoint identities supply that point compatibility at every
+node. The existing `lowerNodeEvaluation_spec` and `upperNodeEvaluation_spec`
+then identify the bounded composite with the actual physical evaluation.
+`exists_faceNodeEvaluation_uniform_bound` provides one bound before the node
+is chosen, with no supplied frame-bound premise.
 -/
 
 @[expose] public noncomputable section
@@ -63,8 +69,10 @@ theorem exists_frameInverse_uniform_bound
   simpa only [ContinuousLinearEquiv.apply_symm_apply] using
     (hframe 0 C.tube.zero_mem_region w hw ((C.chart.frame 0 w).symm x)).2
 
-/-- In a fixed brane chart, the actual completed physical evaluation is
-uniformly bounded over every possible point of the closed strip. -/
+/-- For a fixed brane chart point, the defined chart-reading composite
+`nodeEvaluation` is uniformly bounded over the closed strip. Its intrinsic
+physical interpretation follows from `nodeEvaluation_spec` when the point
+and boundary-plane compatibility conditions hold. -/
 theorem exists_nodeEvaluation_uniform_bound
     (C : CompletedPhysicalSection G φ axes u δ) (B : BraneData Iₛ Pt) (y : B.carrier) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ (w : ℝ × ℝ) (hw : w ∈ Floer.closedStrip),
@@ -84,10 +92,12 @@ section OrdinaryFace
 variable [DecidableEq V] {axes : Dart E → Vec3} {εL : ℝ}
   {F : TrineAmbient.TrineKleinHilbertHeightFamily εL} {aL : HilbertParameters}
 
-/-- The node evaluation of the retained stationary face section, in the
-fixed brane chart at `y`, has one norm bound before its longitudinal node
-coordinate is chosen. The full physical datum and retained section are
-unchanged as the node moves. -/
+/-- For a fixed brane chart point `y`, the retained stationary section's
+`faceNodeEvaluation` has one norm bound before its longitudinal node is
+chosen. At the retained disc-chart centre, `centre_embedding` and the
+existing lower/upper evaluation specifications identify it with the actual
+physical node evaluation. The full datum and retained section stay fixed
+as the node moves. -/
 theorem exists_faceNodeEvaluation_uniform_bound
     (P : OrdinaryStageFamily G φ axes F aL) {δ : ℝ} (hw : StageWeight G φ P δ)
     {s : Finset E} (hs : s ≠ ∅) (z : mixedStageChord G (P.data s) s)
