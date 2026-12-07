@@ -88,7 +88,9 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def api_request(path):
-    require(not path.startswith(("/", "http")) and ".." not in path, "Unsafe API path")
+    require(not path.startswith(("/", "http"))
+            and (".." not in path or path == "compare/" + EXPORTER_EVENT_BASE + "..." + EXPORTER_MERGE_BASE),
+            "Unsafe API path")
     return urllib.request.Request(API + path, headers={
         "Accept": "application/vnd.github+json",
         "Authorization": "Bearer " + os.environ["GH_TOKEN"],
