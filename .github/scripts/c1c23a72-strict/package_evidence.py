@@ -13,7 +13,8 @@ def main():
     for name in ('relative-homotopy-acceptance-candidate.json', 'current-closure.json',
                  'transitive-source-replay-policy.json', 'replay-status.json', 'ci-prepare.json',
                  'ci-cache-pin.json', 'ci-console.log', 'audit-summary.json', 'checkpoint-adoption.json',
-                 'exact-import-closure.json', 'exact-import-parser.log', 'disk-preflight.json'):
+                 'exact-import-closure.json', 'exact-import-parser.log', 'disk-preflight.json',
+                 'primary-replay-status.json', 'independent-root-diagnostics.json'):
         path = BUILD / name
         if path.is_file():
             shutil.copyfile(path, out / name)

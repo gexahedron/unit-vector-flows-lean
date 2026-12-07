@@ -666,7 +666,7 @@ def run(targets,jobs,strict_roots,plan=False):
         seen.add(m)
         for d in nodes[m]['imports']:ancestors(d,seen)
         return seen
-    target_order=sorted(targets,key=lambda t:sum(m in pending and m.startswith('JainFirst.') for m in ancestors(t)))
+    target_order=list(targets)  # Keep the explicitly pinned compact-before-moving diagnostic order.
     rank={}
     for k,target in enumerate(target_order):
         for m in ancestors(target):rank.setdefault(m,k)

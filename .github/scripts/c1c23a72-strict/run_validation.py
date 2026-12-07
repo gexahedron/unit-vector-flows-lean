@@ -25,7 +25,41 @@ def main():
     start=time.time()
     strict=set(targets)|set(SPEC['strict_dependencies'])
     code=B.run(targets,2,strict)
-    require(code==0,'The strict queue failed; see retained compiler logs')
+    if code != 0:
+        # Preserve the primary failure, then check every still-independent root.
+        # A failed prerequisite is never bypassed or silently accepted.
+        primary_status=(BUILD/'replay-status.json').read_bytes()
+        (BUILD/'primary-replay-status.json').write_bytes(primary_status)
+        diagnostics=[]
+        def current_failures():
+            result=set()
+            for m in nodes:
+                path=B.RECEIPTS/(m+'.json')
+                if path.is_file():
+                    row=json.loads(path.read_text())
+                    if row.get('ciExecution',{}).get('GITHUB_RUN_ID')==os.environ['GITHUB_RUN_ID'] and row.get('exit_code')!=0:
+                        result.add(m)
+            return result
+        for target in targets:
+            if B.local_receipt_current(target,nodes[target],True):
+                diagnostics.append({'module':target,'status':'already-passed'})
+                continue
+            branch=B.closure([target])
+            blockers=sorted(set(branch)&current_failures())
+            if blockers:
+                diagnostics.append({'module':target,'status':'blocked-by-recorded-failure','blockers':blockers})
+                continue
+            print('INDEPENDENT_ROOT_DIAGNOSTIC '+target,flush=True)
+            result=B.run([target],2,strict&set(branch))
+            diagnostics.append({'module':target,'status':'passed' if result==0 else 'failed','exit_code':result})
+        B.configure_source_replay(nodes)
+        write_json(BUILD/'current-closure.json',{m:{k:str(v) if isinstance(v,pathlib.Path) else v for k,v in n.items()} for m,n in nodes.items()})
+        (BUILD/'replay-status.json').write_bytes(primary_status)
+        write_json(BUILD/'independent-root-diagnostics.json',{
+            'source_commit':SOURCE_HEAD,'primary_exit_code':code,'results':diagnostics,
+            'scope':'Diagnostic strict outcomes for roots independent of the primary failure. The overall strict gate remains failed.'})
+        guard()
+    require(code==0,'The strict queue failed; see retained primary and independent-root compiler logs')
     require(all(B.local_receipt_current(m,nodes[m],True) for m in targets),'A strict target has no current exact receipt')
     require(all(B.local_receipt_current(m,nodes[m],True) for m in SPEC['strict_dependencies']), 'A new dependency lacks its strict source-bound receipt')
     replay=B.validate_source_replay_closure(nodes,strict)
