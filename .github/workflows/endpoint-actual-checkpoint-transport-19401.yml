@@ -1,0 +1,136 @@
+name: Endpoint continuation checkpoint transport (never merge)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/endpoint-actual-checkpoint-transport-19401.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: endpoint-actual-checkpoint-transport-19401
+  cancel-in-progress: false
+
+jobs:
+  transfer:
+    if: github.event.pull_request.head.ref == 'codex/endpoint-actual-cache-transport-20261207-19401' && github.event.pull_request.head.repo.full_name == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Authenticate original ZIP and split unchanged bytes
+        shell: python
+        run: |
+          import hashlib, json, os, pathlib, shutil, subprocess, zipfile
+          root=pathlib.Path("transport")
+          root.mkdir()
+          repo="gexahedron/unit-vector-flows-lean"
+          aid=16065025729
+          rid=47827148250
+          head="bf30ba2383dc7f624148f861c7e22d18ffd1a4ff"
+          expected="190c9110ada76e7eb65814b6071170aa9acea31cfe1240bcca93e360d14fc0e8"
+          expected_bytes=1041862870
+
+          def api(path,dest):
+              with dest.open("wb") as out:
+                  subprocess.run(["gh","api",path],stdout=out,check=True)
+
+          api(f"repos/{repo}/actions/artifacts/{aid}",root/"provider.json")
+          api(f"repos/{repo}/actions/runs/{rid}",root/"producer-run.json")
+          p=json.loads((root/"provider.json").read_text())
+          r=json.loads((root/"producer-run.json").read_text())
+          assert p["id"]==aid and not p["expired"]
+          assert p["workflow_run"]["id"]==rid and p["workflow_run"]["head_sha"]==head
+          assert p["workflow_run"]["repository_id"]==1477884363
+          assert p["size_in_bytes"]==expected_bytes and p["digest"]=="sha256:"+expected
+          assert r["id"]==rid and r["head_sha"]==head and r["run_attempt"]==1
+          assert r["status"]=="completed" and r["conclusion"]=="success"
+          assert r["repository"]["full_name"]==repo
+          archive=root/"original.zip"
+          api(f"repos/{repo}/actions/artifacts/{aid}/zip",archive)
+
+          def sha(path):
+              h=hashlib.sha256()
+              with path.open("rb") as f:
+                  for b in iter(lambda:f.read(1024*1024),b""):h.update(b)
+              return h.hexdigest()
+          assert archive.stat().st_size==expected_bytes and sha(archive)==expected
+          # Inspect only bounded JSON metadata; execute and extract no archive contents.
+          with zipfile.ZipFile(archive) as z:
+              names=z.namelist()
+              assert len(names)==len(set(names))
+              for name in ["archive.json","inventory.json"]:
+                  assert name in names and z.getinfo(name).file_size<100_000_000
+                  (root/("original-"+name)).write_bytes(z.read(name))
+          inv=json.loads((root/"original-inventory.json").read_text())
+          meta=json.loads((root/"original-archive.json").read_text())
+          assert sha(root/"original-inventory.json")==meta["inventory_sha256"]
+          modules=inv["accepted_modules"]
+          roots=["JainFirst.Pairwise.NativeContinuationEndpointSewnSelected", "JainFirst.Pairwise.NativeContinuationBoundaryCollarRelative", "JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeGeometry"]
+          (root/"coverage.json").write_text(json.dumps({"accepted_module_count":len(modules),"requested_root_presence":{m:m in modules for m in roots},"scope":"Inventory presence only; current-source, transitive-import and receipt validation remain required."},indent=2)+"\n")
+          parts=[]
+          with archive.open("rb") as src:
+              for i in range(4):
+                  path=root/f"part-{i:02}.bin"
+                  remaining=256*1024*1024
+                  with path.open("wb") as out:
+                      while remaining:
+                          b=src.read(min(1024*1024,remaining))
+                          if not b:break
+                          out.write(b);remaining-=len(b)
+                  assert 0<path.stat().st_size<=256*1024*1024
+                  parts.append({"name":path.name,"bytes":path.stat().st_size,"sha256":sha(path)})
+              assert not src.read(1)
+          (root/"transfer.json").write_text(json.dumps({"schema":"jain-existing-checkpoint-byte-transfer/v1","artifact_id":aid,"producer_run_id":rid,"producer_head_sha":head,"original_sha256":expected,"original_bytes":expected_bytes,"parts":parts,"transport_run_id":os.environ["GITHUB_RUN_ID"],"transport_attempt":os.environ["GITHUB_RUN_ATTEMPT"],"scope":"Byte-preserving transport only. No source changes, compilation, receipt transformation, cache adoption or mathematical status promotion."},indent=2)+"\n")
+          archive.unlink()
+          print(json.dumps({"transport_complete":True,"parts":len(parts),"original_sha256":expected,"accepted_module_count":len(modules),"root_presence":{m:m in modules for m in roots}}))
+      - name: Upload original ZIP part 00
+        uses: actions/upload-artifact@v4
+        with:
+          name: endpoint-actual-checkpoint-part-00-${{ github.run_id }}-${{ github.run_attempt }}
+          path: transport/part-00.bin
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload original ZIP part 01
+        uses: actions/upload-artifact@v4
+        with:
+          name: endpoint-actual-checkpoint-part-01-${{ github.run_id }}-${{ github.run_attempt }}
+          path: transport/part-01.bin
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload original ZIP part 02
+        uses: actions/upload-artifact@v4
+        with:
+          name: endpoint-actual-checkpoint-part-02-${{ github.run_id }}-${{ github.run_attempt }}
+          path: transport/part-02.bin
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload original ZIP part 03
+        uses: actions/upload-artifact@v4
+        with:
+          name: endpoint-actual-checkpoint-part-03-${{ github.run_id }}-${{ github.run_attempt }}
+          path: transport/part-03.bin
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload original provider and transport metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: endpoint-actual-checkpoint-metadata-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            transport/provider.json
+            transport/producer-run.json
+            transport/original-archive.json
+            transport/original-inventory.json
+            transport/coverage.json
+            transport/transfer.json
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
