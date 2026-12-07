@@ -3073,7 +3073,7 @@
       "id": "gluing-smoothness--stage-coherent-native-continuity",
       "title": "Prove continuity of the coherent ordinary-stage physical maps",
       "statement": "Let C be the coherent correction family of strip-gluing--stage-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included) and every R ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,R} of the restored-offset completed equation of the retained framed restored preglue of the two representatives of b at R, with the correction clause. For every member b, the literal physical maps g_{b,R} of the zeros x_{b,R} (the maps of the native recoveries of strip-gluing--stage-coherent-smooth-recovery) depend continuously on R ≥ N as maps of the compactified square, for the compact-open topology, that is uniformly on the compactified square.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "strip-gluing--stage-coherent-corrections",
         "strip-gluing--stage-neck-continuous-frames",
@@ -3082,9 +3082,15 @@
       ],
       "files": [
         "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
-        "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/Interfaces.lean"
+        "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/Interfaces.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentContinuityTube.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentContinuityValues.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentContinuity.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentContinuityFamily.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentContinuityApplication.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentContinuityAudit.lean"
       ],
-      "evidence": "Not proved. It combines the continuity of the twisted zeros (strip-gluing--stage-coherent-corrections), the twisted source identifications (gluing-smoothness--proper-stage-spliced-source-identifications) and the neck continuity of the selected frames (strip-gluing--stage-neck-continuous-frames). The native recovery of a zero of a general family has literally the map of the restored chart at that zero (PairCorrectionFamily.nativeStrip at StageGluing/Recovery/General.lean:116). Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+      "evidence": "The actual published StageCoherentCorrectionFamily has continuous literal native maps on its original closed neck ray into continuous maps of the full compactified square, with the compact-open topology. continuous_nativeStrip_map in NativeOrdinaryCoherentContinuityApplication.lean applies the original retained-gauge coordinate continuity of K to the geometric recovery theorem; the closed- and open-ray corollaries restrict this same K. The complete carrier includes the base stage. No physical-map continuity premise, new gauge, or new family is introduced. Strict run 47737457994 at proof commit 1d3523cb444d772d524f7ac821d1b3bde323a6bc was accepted in blueprint/evidence/ordinary-coherent-20261206-d525/acceptance.json: 13 roots, 11 implementation origins, 49 required public heads (43 theorems and 6 definitions), with exact origins/kinds and exhaustive recursive standard-three axiom checks, including private/generated declarations. Run: https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47737457994. Every recorded prerequisite is proved in the integration checkout. The original statement, assumptions, full prerequisite list and frozen diagram are retained.",
       "group": "Nonlinear gluing",
       "paper": "foundations",
       "paperLabel": "Analytic foundations",
@@ -3650,7 +3656,7 @@
       "id": "local-index-gluing--stage-coherent-recovered-index-two",
       "title": "Compute the index of the coherent ordinary-stage recoveries",
       "statement": "Let C be the coherent correction family of strip-gluing--stage-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included) and every R ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,R} of the restored-offset completed equation of the retained framed restored preglue of the two representatives of b at R, with the correction clause. There is a neck N′ ≥ N, common to the complete finite carrier, such that for every member b whose two representatives have Fredholm index one and every R ≥ N′, the native recovery of x_{b,R} (strip-gluing--stage-coherent-smooth-recovery) has full Fredholm index two at the original weight δ: at a stage s ≠ ∅ the index of the derivative of the retained selected section at that strip on the unchanged moving-plane weight-δ domain, the indices of the representatives being those of their retained selected sections; at the base stage ∅ the index at weight δ of the derivative at that strip of the realized base product section chart of mixed-regularity--base-stage, the indices of the representatives being those of their realized base product section charts.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "strip-gluing--stage-coherent-corrections",
         "strip-gluing--stage-coherent-smooth-recovery",
@@ -3660,9 +3666,16 @@
       ],
       "files": [
         "JainFirst/Pairwise/NativeSelectedStageChainFredholmRecovered.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/General.lean"
+        "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentIndexClass.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentIndex.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentIndexCarrier.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentIndexProjection.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentIndexPacket.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentIndexApplication.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentIndexAudit.lean"
       ],
-      "evidence": "Not proved for C. At s ≠ ∅ the supplied-zero precursor of the published theorem applies to every regional zero of every retained framed family (eventually_retainedFrames_nativeStrip_index_two at NativeSelectedStageChainFredholmRecovered.lean:100), from the class addition of that zero and the relative index identity of local-index-gluing--proper-stage; the final retained-choice statement (local-index-gluing--proper-stage-recovered-index-two, preserved outside the active graph) does not transfer to C. At the base stage the relative index identity is the separate Open action local-index-gluing--base-stage (local-index-gluing--proper-stage says nothing for P(∅)); with it and the class addition of the zero, the base analogue of the supplied-zero derivation is part of this application. Recorded from the decision of consult 024 (GPT Astra 6 on the owner's delegation, approved by the owner on 6 Dec 2026; gluingCoherenceDecision in evidence/complete-source-audit.json). Decision, request and surveys: evidence/gluing-coherence-decision.md.",
+      "evidence": "exists_coherentFullDerivativeIndexTwoNeck in NativeOrdinaryCoherentIndexApplication.lean gives one common later neck for the literal supplied K.toGeneral over the complete carrier. It computes the actual selected-section derivative index at proper stages and the actual retained realized product-section derivative index at the base, at the same original weight. NativeOrdinaryCoherentIndexPacket.lean derives the needed special-case class-addition index identity from the existing packet, projecting original graph class addition to each literal vertex factor and deriving stationary-factor index zero. There is no new hRelative, weight cap, class-conservation, index-law or regularity premise beyond the original completed-correction inputs. The joint theorem exists_coherentFamily_with_continuity_and_fullDerivativeIndexTwo selects one K with the published constructor and proves both consumers for that same K. Strict run 47737457994 at proof commit 1d3523cb444d772d524f7ac821d1b3bde323a6bc was accepted in blueprint/evidence/ordinary-coherent-20261206-d525/acceptance.json: 13 roots, 11 implementation origins, 49 required public heads (43 theorems and 6 definitions), with exact origins/kinds and exhaustive recursive standard-three axiom checks, including private/generated declarations. Run: https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47737457994. Every recorded prerequisite is proved in the integration checkout. The original statement, assumptions, full prerequisite list and frozen diagram are retained.",
       "legacyId": "local-index-gluing",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
