@@ -34,6 +34,7 @@ open Floer Floer.V4 Analysis NativeInterface.V2 NativeRelativeContinuationMoving
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 4200000
+set_option pp.rawOnError true
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 local notation "Point" => ℝ × ℝ
@@ -117,8 +118,9 @@ theorem moving_section_realizes :
       S.spatialRelativeSection background U hU p₀ G F hG hF (|p₀.1| + 3)
     let L : State →L[ℝ] TargetLpOf(Index) := S.spatialLinearization background U hU (fun x ↦ G (p₀, x))
       (fun x ↦ F (p₀, x)) (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)
-    ContDiffOn ℝ ∞ Ψ (S.region ×ˢ (univ : Set Parameter)) ∧
-    HasFDerivAt (fun b ↦ Ψ (b, p₀)) L 0 ∧
+    ContDiffOn (E := State × Parameter) (F := TargetLpOf(Index)) ℝ (∞ : ℕ∞ω)
+      Ψ (S.region ×ˢ (univ : Set Parameter)) ∧
+    HasFDerivAt (fun b : State ↦ Ψ (b, p₀)) L (0 : State) ∧
     (∀ b ∈ S.core, ∀ p ∈ movingNeckNeighborhood p₀.1,
       ContMDiffOn 𝓘(ℝ, Point) ModelOf(Index) ∞ (stripMap ((relativeMovingTube (D := Index) W forward S p₀.1 p.1).map b)) Floer.closedStrip ∧
       Ψ (b, p) =ᵐ[ν] fun z ↦ Real.exp (δ * |z.1|) • (relativeMovingTube (D := Index) W forward S p₀.1 p.1).frame b z
@@ -129,7 +131,7 @@ theorem moving_section_realizes :
       (b.val z).2.1 + G (p₀, background z, 0) (b.val z).2.2 +
         fderiv ℝ (fun x : FibreOf(Index) ↦ F (p₀, background z, x)) 0 (b.val z).1) ∧
     (∃ dParam : Parameter →L[ℝ] TargetLpOf(Index),
-      HasFDerivAt (fun p ↦ Ψ (0, p)) dParam p₀ ∧
+      HasFDerivAt (fun p : Parameter ↦ Ψ ((0 : State), p)) dParam p₀ ∧
       ∀ p : Parameter, dParam p =ᵐ[ν] fun z ↦ Real.exp (δ * |z.1|) •
         fderiv ℝ (fun q : Parameter ↦ ((relativeMovingTube (D := Index) W forward S p₀.1 q.1).frame 0 z : FibreOf(Index) ≃L[ℝ] FibreOf(Index))
           (continuationNativeResidual
@@ -186,9 +188,9 @@ theorem moving_section_jointAtCenter :
       S.spatialRelativeSection background U hU p₀ G F hG hF (|p₀.1| + 3)
     let L : State →L[ℝ] TargetLpOf(Index) := S.spatialLinearization background U hU (fun x ↦ G (p₀, x))
       (fun x ↦ F (p₀, x)) (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)
-    Ψ (0, p₀) = 0 ∧
+    Ψ ((0 : State), p₀) = (0 : TargetLpOf(Index)) ∧
     ∃ Bparam : Parameter →L[ℝ] TargetLpOf(Index),
-      HasFDerivAt Ψ (L.coprod Bparam) (0, p₀) ∧
+      HasFDerivAt Ψ (L.coprod Bparam) ((0 : State), p₀) ∧
       ∀ p : Parameter, Bparam p =ᵐ[ν] fun z ↦ Real.exp (δ * |z.1|) •
         fderiv ℝ (fun q : Parameter ↦ ((relativeMovingTube (D := Index) W forward S p₀.1 q.1).frame 0 z : FibreOf(Index) ≃L[ℝ] FibreOf(Index))
           (continuationNativeResidual
@@ -218,14 +220,14 @@ theorem moving_geometric_hasFDerivAt :
     let L : State →L[ℝ] TargetLpOf(Index) := S.spatialLinearization background U hU (fun x ↦ G (p₀, x))
       (fun x ↦ F (p₀, x)) (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)
     ∃ Bparam : Parameter →L[ℝ] TargetLpOf(Index),
-      HasFDerivAt Ψ (L.coprod Bparam) (0, p₀) ∧
+      HasFDerivAt Ψ (L.coprod Bparam) ((0 : State), p₀) ∧
       HasFDerivAt (fun q : State × ℝ ↦ Ψ (q.1, (q.2, p₀.2)))
-        (L.coprod (Bparam.comp (ContinuousLinearMap.inl ℝ ℝ Perturbation))) (0, p₀.1) ∧
-      ∀ r : ℝ, Bparam (r, 0) =ᵐ[ν] fun z ↦ Real.exp (δ * |z.1|) •
+        (L.coprod (Bparam.comp (ContinuousLinearMap.inl ℝ ℝ Perturbation))) ((0 : State), p₀.1) ∧
+      ∀ r : ℝ, Bparam (r, (0 : Perturbation)) =ᵐ[ν] fun z ↦ Real.exp (δ * |z.1|) •
         fderiv ℝ (fun q : Parameter ↦ ((relativeMovingTube (D := Index) W forward S p₀.1 q.1).frame 0 z : FibreOf(Index) ≃L[ℝ] FibreOf(Index))
           (continuationNativeResidual
             (translatedData Kplus Kminus bplus bminus q.1 q.2)
-            ((relativeMovingTube (D := Index) W forward S p₀.1 q.1).map 0) z)) p₀ (r, 0) := by
+            ((relativeMovingTube (D := Index) W forward S p₀.1 q.1).map 0) z)) p₀ (r, (0 : Perturbation)) := by
   dsimp only
   let Ψ : State × Parameter → TargetLpOf(Index) :=
     S.spatialRelativeSection background U hU p₀ G F hG hF (|p₀.1| + 3)
@@ -234,20 +236,23 @@ theorem moving_geometric_hasFDerivAt :
   obtain ⟨_, Bparam, hB, hBformula⟩ :=
     moving_section_jointAtCenter W forward Kplus Kminus bplus bminus S p₀ u hMap background U hU G F hG hF
       hBg hGnative hFnative
-  have hB' : HasFDerivAt Ψ (L.coprod Bparam) (0, p₀) := hB
+  have hB' : HasFDerivAt Ψ (L.coprod Bparam) ((0 : State), p₀) := hB
   let ι : State × ℝ →L[ℝ] State × Parameter :=
     (ContinuousLinearMap.fst ℝ State ℝ).prod
       ((ContinuousLinearMap.inl ℝ ℝ Perturbation).comp (ContinuousLinearMap.snd ℝ State ℝ))
-  have hι : HasFDerivAt (fun q : State × ℝ ↦ (q.1, (q.2, p₀.2))) ι (0, p₀.1) := by
-    simpa [ι] using ((ι.hasFDerivAt (x := (0, p₀.1))).add_const ((0 : State), (0, p₀.2)))
+  have hι : HasFDerivAt (fun q : State × ℝ ↦ (q.1, (q.2, p₀.2)))
+      ι ((0 : State), p₀.1) := by
+    simpa [ι] using ((ι.hasFDerivAt (x := ((0 : State), p₀.1))).add_const
+      ((0 : State), ((0 : ℝ), p₀.2)))
   have he : (L.coprod Bparam).comp ι =
       L.coprod (Bparam.comp (ContinuousLinearMap.inl ℝ ℝ Perturbation)) := by
     apply ContinuousLinearMap.ext
     intro q
     simp [ι]
-  refine ⟨Bparam, hB', ?_, fun r ↦ hBformula (r,0)⟩
+  refine ⟨Bparam, hB', ?_, fun r ↦ hBformula (r, (0 : Perturbation))⟩
   have h : HasFDerivAt (fun q : State × ℝ ↦ Ψ (q.1, (q.2, p₀.2)))
-      ((L.coprod Bparam).comp ι) (0, p₀.1) := hB'.comp (0, p₀.1) hι
+      ((L.coprod Bparam).comp ι) ((0 : State), p₀.1) :=
+    hB'.comp ((0 : State), p₀.1) hι
   exact he ▸ h
 
 include u hMap hBg hGnative hFnative in
@@ -260,7 +265,7 @@ theorem moving_geometricDerivative_isFredholm
       (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)).IsFredholm) :
     let Ψ : State × Parameter → TargetLpOf(Index) :=
       S.spatialRelativeSection background U hU p₀ G F hG hF (|p₀.1| + 3)
-    (fderiv ℝ (fun q : State × ℝ ↦ Ψ (q.1, (q.2, p₀.2))) (0, p₀.1)).IsFredholm := by
+    (fderiv ℝ (fun q : State × ℝ ↦ Ψ (q.1, (q.2, p₀.2))) ((0 : State), p₀.1)).IsFredholm := by
   dsimp only
   obtain ⟨Bparam, _, hgeom, _⟩ :=
     moving_geometric_hasFDerivAt W forward Kplus Kminus bplus bminus S p₀ u hMap background U hU G F hG hF
@@ -281,7 +286,7 @@ theorem moving_geometricDerivative_index
       S.spatialRelativeSection background U hU p₀ G F hG hF (|p₀.1| + 3)
     let L : State →L[ℝ] TargetLpOf(Index) := S.spatialLinearization background U hU (fun x ↦ G (p₀, x))
       (fun x ↦ F (p₀, x)) (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)
-    (fderiv ℝ (fun q : State × ℝ ↦ Ψ (q.1, (q.2, p₀.2))) (0, p₀.1)).index =
+    (fderiv ℝ (fun q : State × ℝ ↦ Ψ (q.1, (q.2, p₀.2))) ((0 : State), p₀.1)).index =
       L.index + 1 := by
   dsimp only
   obtain ⟨Bparam, _, hgeom, _⟩ :=
