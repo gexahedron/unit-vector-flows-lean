@@ -93,7 +93,7 @@ theorem exists_recoveredQuotient_neck_injective_above (N₀ : ℝ) {rate : ℝ}
   apply Subtype.ext
   have hNeck : (⟨R.val, hNM.trans R.property⟩ : Ici N) =
       ⟨R'.val, hNM.trans R'.property⟩ := hInjective b hEq
-  exact congrArg Subtype.val hNeck
+  exact congrArg (fun r : Ici N ↦ r.val) hNeck
 
 end StageCoherentCorrectionFamily
 
