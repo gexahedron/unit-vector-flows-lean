@@ -157,7 +157,8 @@ theorem exists_recoveredQuotient_neck_injective_of_originalLocalPacket
           C.quotient b R.val (hN.trans R.property) (hn b R.val R.property)) := by
   exact C.exists_recoveredQuotient_neck_injective_of_physicalSlices A.member
     (C.hasPhysicalSlices_of_inverse_range T A hStart hRange)
-    (finite_allStageBrokenConfigurations G φ hpacket P hw hreg)
+    (JainFirst.Unconditional.StageGluing.BaseCorrection.finite_allStageBrokenConfigurations
+      G φ hpacket P hw hreg)
 
 end StageCorrectionFamily
 
