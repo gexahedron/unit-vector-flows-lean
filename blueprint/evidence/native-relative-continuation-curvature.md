@@ -13,9 +13,14 @@ The family sources are pinned to
 `32eb0c811b2ddaf3abd924318d4231ed5cc285e0`. They are consumed unchanged.
 That predecessor PR is a separate claimed lane and remains subject to its
 own acceptance. Strict checking of this estimate is not acceptance of the
-entire parameter-data action. The main blueprint action remains **Open**
-until the predecessor and this contribution are integrated into `main`
-and the exact combined sources have been accepted. No geometric area, cap,
+entire parameter-data action. The main blueprint action remains **Open**.
+Source integration and exact-constructor theorem acceptance alone do not
+close the original action: the unchanged predecessor contract still
+mentions additional finite selected `K` faces, while the constructed
+inverse families have the finite identity face and original selected
+broken faces. The same-family identification under that broader original
+contract must be resolved before promotion. No statement is silently
+narrowed here. No geometric area, cap,
 class, index, regularity,
 compactification, gluing or count-identity action is promoted here.
 
@@ -43,6 +48,10 @@ and on a prescribed radius for the relative parameter. They are chosen
 before the neck, the relative parameter inside that ball, and the strip.
 In particular, no compactness of an infinite-dimensional parameter ball is
 used, and the set of neck lengths is not replaced by a compact interval.
+The neck quantifier covers every nonnegative finite real length, including
+arbitrary unbounded sequences approaching the broken limit. Infinity is
+not introduced as a new `ContinuationStrip` datum; compactification and
+the analysis of the broken limit remain separate obligations.
 
 ## Mathematical argument
 
@@ -61,6 +70,14 @@ fixed translation `r`, translation invariance of the strip measure gives
 The shifted map remains in the same compact target window. This identity
 applies to arbitrary continuous confined maps; it does not assume the
 uniform energy conclusion that the larger argument is trying to prove.
+
+The original single-family allowance is the existing
+`AdmissibleContinuationFamily.curvature_bound`. Its construction in
+`JainFirst/Unconditional/ContinuationData/PerturbationCore.lean` proves that field
+from bounds for `scalarHilbertMap`, its first derivative and the fixed
+cutoffs. The compact and cylindrical family constructors already supply
+it. The new argument derives the bound for the assembled neck-dependent
+relative datum; no uniform estimate for that datum is an input hypothesis.
 
 ### Prescribed moving family
 
@@ -97,13 +114,20 @@ The estimate includes neck zero and overlapping transition supports. No
 separation assumption is made. On a closed ball of radius `r`, the bound
 is `B0+B1*r`, independent of the neck and of the map.
 
-The native attachment uses `translatedData_uniform_confinement` on the
-buffered window for the actual strip, with the original lower track,
-upper brane and full endpoint chords. The final statement does not assume
-confinement as a new hypothesis. The same retained endpoint Hamiltonian
-is proved to be zero, so both ordered endpoint integrals are zero. The
-bound for `- integral curvature` follows from the absolute-integral bound.
-Both starting directions are retained.
+The native attachment derives confinement directly from
+`native_continuation_mem_window` for the actual strip in the buffered
+window, with the original lower track, upper brane and full endpoint
+chords. The two private attachment lemmas derive the required boundary
+bounds from the original profile estimates and horizontal tails. They
+retain the original almost-complex structure and use its splitting only
+outside the tight rectangle. The Hamiltonian vector field vanishes outside
+the larger confinement window by the original perturbation support and
+the retained zero Hamiltonian.
+The final statement does not assume confinement as a new hypothesis, and
+the argument requires no free-region visit or compactification. The same
+retained endpoint Hamiltonian is proved to be zero, so both ordered
+endpoint integrals are zero. The bound for `- integral curvature` follows
+from the absolute-integral bound. Both starting directions are retained.
 
 ### Compact fixed-boundary family
 
