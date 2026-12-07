@@ -23,7 +23,7 @@ DATA = json.loads(r'''{
   "action": "collar-coverage--broken-collar",
   "owned": {
     "JainFirst/Pairwise/NativeCoherentBrokenCollar.lean": "850719616e92e9505f51a92a7cf1b10aeaea8840e56a54ff6fefe292a2caab0f",
-    "JainFirst/Pairwise/NativeCoherentBrokenCollarAssembly.lean": "b707f16cad4f6fe7bf7e87b98c9c73d5b51bfb1849287883adf2fa4e41daa5cb",
+    "JainFirst/Pairwise/NativeCoherentBrokenCollarAssembly.lean": "552d01202398a033675faf3cf76f88ec4722a6915e3421da0379f316361c7e65",
     "JainFirst/Pairwise/NativeCoherentBrokenCollarAudit.lean": "85485051fb6ef0a1b34508400944f672989145ba6c49978a0af1a0226a176f39",
     "JainFirst/Pairwise/NativeCoherentBrokenCollarInitialSelection.lean": "0461cd1c43b8bc0d5d185f1fb959ebf23aee7e8819e31ca744f20a005dd1ba80",
     "JainFirst/Pairwise/NativeOrdinaryCoherentCollar.lean": "1626d4b04631bc982cba93738748bc7c1944503352744a9633dee247456a4be3",

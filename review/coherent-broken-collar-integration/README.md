@@ -223,3 +223,22 @@ verification output and proposed Git diff. Publish a candidate only to a separat
 review branch after explicit review of that workflow. This preparer has no GitHub
 credentials, remote writes or automatic publication path. Root reviews the
 candidate diff before any later integration.
+
+## Reviewed owned-source identity revision
+
+The strict producer for proof `46d665db0003235fe1d1d91062c503644fc1e4ab`,
+run `47752955748`, reported unused automatically included `[DecidableEq V]`
+instances in the three common-collar readback theorems. The repaired Assembly
+source adds exactly three scoped `omit [DecidableEq V] in` commands. It removes
+only those unused theorem parameters; every conclusion, native map, proof body,
+selected witness and compiler setting is unchanged.
+
+This preparer revision changes exactly the Assembly source hash in `DATA.owned`,
+from `b707f16cad4f6fe7bf7e87b98c9c73d5b51bfb1849287883adf2fa4e41daa5cb`
+to `552d01202398a033675faf3cf76f88ec4722a6915e3421da0379f316361c7e65`.
+The other seven owned hashes, all source-check anchors, the 24 prerequisites,
+every receipt/inventory/action-review requirement and all executable logic are
+unchanged. This is an explicit reviewed source-identity update, not a bypass of
+validation. It grants no acceptance: all eight roots and the complete audit must
+still pass at the revised source pin, followed by independent artifact and action
+review. No preparer mode has been executed.
