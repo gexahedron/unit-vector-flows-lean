@@ -8,17 +8,31 @@ strict compilation in run 47724082823 at source efa821b2ab5f7b64b61968f8f7fca737
 its audit enumerated 135 originating declarations, including 84 private declarations, and
 checked all 35 required public heads with only the three standard axioms.
 
-Current main now proves the same-section Fredholm predecessor. The new Readout and Actual
-modules attach that result to the original universal derivative without a separately supplied
-Fredholm or physical-readout premise. Their source-level review passes. **The complete
-nine-root strict build and expanded eight-origin/42-public-head audit remain pending.**
-This review alone does not authorize a blueprint status change before those checks finish.
+The same-section Fredholm predecessor is proved on main. Run10 subsequently passed all nine
+strict roots and the expanded audit for the earlier Readout/Actual attachment. A later
+mathematical contract review found that its moving endpoint conclusions omitted the original
+nonlinear boundary membership and tangent-plane identifications. That successful compilation
+therefore supplies historical evidence for its weaker statements, without closing the full
+original action.
+
+The strengthened Actual source is frozen at
+`cab0eff8e03a975415e123bb6560169462fa39439afb9266f91b1d3f4fbfb039`.
+Its independent source reviews by `downstream_interface_review` and root **pass**. The repair
+retains the missing boundary facts in the same tuple used for Fredholmness and surjectivity.
+**Fresh Run11 strict compilation of all nine roots, the exhaustive eight-origin/42-public-head
+audit, and final independent evidence/publication acceptance remain pending.** The original
+action remains Open; no final expected-review pin has been created.
 
 The `paper_frontier` reviewer checked the generic surjectivity assembly, the physical parameter
 identification, the supported approximation argument, the existing section exporters, and the
-manuscript, and independently reviewed the new Actual module. The `open_action_audit` reviewer
-independently checked the geometry, original target-specialization, new Readout module and
-expanded audit. Root independently reviewed both new modules and their exact upstream APIs.
+manuscript, and independently reviewed the then-current Actual module. The `open_action_audit`
+reviewer checked the geometry, original target-specialization, Readout and expanded audit.
+Root also reviewed those earlier modules and their upstream APIs. Those earlier source reviews
+missed the moving-boundary output gap; their original records are retained as historical data
+in the contract-review JSON. The current correction and this document are authored by
+`moving_boundary_attachment`; `downstream_interface_review` and root independently reviewed
+the frozen corrected source. Compiler and final document/publication acceptance are separate
+from these completed source approvals.
 Compiler fixes must preserve the contracts reviewed here; fill the acceptance section below
 from actual completed receipts before publication.
 
@@ -35,8 +49,9 @@ identity `HasFDerivAt Ψ (L.coprod B) (0, a₀)`. The hypotheses identifying the
 readouts are already conclusions of `continuation-analysis--sections`. They are not new
 regularity assumptions or assumptions of surjectivity. The separate analytic predecessor
 is **`L.IsFredholm` for this same `L`**. The generic theorem retains this explicit hypothesis.
-The new actual-chart attachment discharges it from the now formalized original Fredholm
-constructor, using its same section and the equality supplied by its state derivative.
+The actual-chart attachment discharges it from the proved original Fredholm results: compact
+applications consume their rich witness, while moving applications retain the rich section
+geometry and apply the same-chart Fredholm theorem directly to that exact state operator.
 
 The native section is centered at the actual geometric strip `u`. This attachment concerns
 those actual solution centers. Recovery of arbitrary weak zeros of a completed nonlinear
@@ -48,8 +63,8 @@ from universal surjectivity here.
 | Actual problem | Existing section source | New universal consumer and retained data |
 | --- | --- | --- |
 | Fixed compact sphere products, including actual ordinary, physical end, and final-frame brane pairs | `NativeSelectedContinuationSectionCompact.lean` and `NativeSelectedContinuationSectionCompactCases.lean`; in particular `exists_fixedSphereProduct_nativeContinuationSection` and `exists_fixedPairNativeSection_of_actualEmbeddings` | `surjective_fixedSphereProduct_nativeContinuation_derivative` and `surjective_fixedSphereProduct_nativeContinuation_fderiv` use the genuine sphere-product inclusion and its symplectic form. The admissible family's target perturbation region is `univ`, so the original `sourceCore` supplies the free window automatically. |
-| Original baseline moving comparison in both directions | `NativeSelectedContinuationSectionBaseline.lean`, `exists_baseline_nativeContinuationSection` | Its existing `baselineAsSelectedFamily` has `family := K.family` definitionally. It merely forgets the baseline's stronger everywhere-split condition. The selected consumer therefore applies without choosing a new family, datum, chord, tube, weight, or operator. |
-| Moving comparison over the actual arbitrary selected datum `A`, including a nonsplit central region | `NativeSelectedContinuationSectionSelected.lean`, `exists_selected_nativeContinuationSection`, and the original-packet endpoint in `NativeSelectedContinuationSectionSelectedCap.lean` | `NativeCylindricalSelectedComparison.surjective_selected_nativeContinuation_derivative` and `surjective_selected_nativeContinuation_fderiv` use exactly `K.family`, `K.free_region_visit a₀ u`, and the full planar-and-round ambient inclusion. Both comparison directions are included through the unchanged `forward` parameter. |
+| Original baseline moving comparison in both directions | `NativeSelectedContinuationSectionBaseline.lean`, `exists_baseline_nativeContinuationSection` | `exists_baseline_nativeContinuation_universal` keeps the original common-weight/end-jet reduction and uses one rich geometry construction. `baselineAsSelectedFamily` copies both `K.family` and `K.lower_slice_smooth` definitionally. Its output retains the complete ends, original sides, canonical tangent readbacks and smoothness with the same Fredholm and onto operators. |
+| Moving comparison over the selected datum, including a nonsplit central region | `NativeSelectedContinuationSectionSelected.lean`, `exists_selected_nativeContinuationSection`, and the original-packet endpoint in `NativeSelectedContinuationSectionSelectedCap.lean` | The generic selected derivative consumers remain uniform in the supplied `A`. `selected_nativeContinuation_universal_of_originalPacketWeight` now retains one rich original-packet chart and its full boundary contract, using exactly `K.family`, its free-region visit and the full planar-and-round inclusion. The original retained datum, buffered window, weight, parameter and both `forward` values remain unchanged. |
 
 The physical readouts `hMap`, `hState`, `hParam`, and `hDeriv` match the exporter conclusions.
 In particular, the state readout contains the original `S.continuationPrincipalInFrame`, the
@@ -79,8 +94,8 @@ section's parameter derivative. Composing the supplied full derivative with the 
 It is not a newly selected parameter map. The two recovered readouts are exactly the inputs
 of the already checked generic universal-surjectivity theorem.
 
-`NativeSelectedContinuationUniversalActual.lean` consumes each Fredholm witness once.
-Its compact predicate retains all eleven original fixed-pair witness facts inside the same
+The compact route in `NativeSelectedContinuationUniversalActual.lean` consumes each rich
+Fredholm witness once. Its predicate retains all eleven original fixed-pair facts inside the same
 existential tuple and appends surjectivity of both `L.coprod B` and `fderiv ℝ Ψ (0,a₀)`.
 The generic compact upgrade accepts the exact `FixedPairFredholmWitness` returned by the
 ordinary, compact physical/final, and ordinary/incoming constructors. Its native strip may
@@ -88,19 +103,73 @@ have the original arbitrary lower/upper paths, so the upgrade requires no artifi
 of strip merely to rewrite brane support expressions. The ordinary specialization applies
 `exists_retainedOrdinaryFixedPairFredholm` directly.
 
-The baseline application calls `exists_baseline_nativeContinuation_fredholm` once. The
-selected application calls `selected_nativeContinuation_fredholm_of_originalPacketWeight`
-once, with the original packet, retained datum, buffered window, parameter and weight.
-Each preserves that returned `planes,S,Ψ,L,B,C` tuple, obtains the same-family free visit,
-and applies the recovered readouts. Its literal fixed-state Fredholm conclusion becomes
-`L.IsFredholm` only through the supplied `HasFDerivAt` identity. Both comparison directions
-remain universally quantified, and the baseline family remains definitionally `K.family`.
+The moving route retains the original baseline or selected-packet spectral and full-end-jet
+reduction, then invokes the private
+`selected_nativeContinuation_universal_withBoundary_of_actualSpectra` bridge. That bridge
+calls `exists_planarGauge_nativeContinuationSection_withGeometry` **once** and keeps its
+`planes,S,Ψ,L,B,C`, complete ends, side membership, tangent readbacks and section smoothness.
+It applies `actualMovingRetainedChart_isFredholm` to that exact geometry and coefficient
+record. The same family free-region visit and the same `C` readouts then establish both onto
+conclusions. The existing gauge-image equalities identify the retained tangent branes with the
+canonical `lowerBrane` using `K.lower_slice_smooth` and the original `upperBrane`.
 
-Thus the new actual endpoints have no additional Fredholm, regularity, interior-test or
-target-surjectivity premise. The original common-weight and endpoint inputs are exactly
-those of the existing proved constructors. After the nine-root compiler/audit acceptance,
-the correct action status is Formalized, with the same statement, three incoming arrows
-and selected-witness identifiers. The old conditional recommendation is historical.
+The weaker baseline and selected Fredholm existential wrappers are no longer called by these
+two endpoints. Their original common-weight and endpoint hypotheses are unchanged; no
+Fredholm, regularity, interior-test, boundary-identification or surjectivity premise is added.
+The source-reviewed result is eligible for Formalized status only after fresh acceptance of
+the strengthened nine-root package and final independent evidence review, with the same
+original statement, three incoming arrows and selected-witness identifiers. The current
+acceptance state is recorded in the review-status and acceptance-evidence sections.
+
+## Moving boundary-contract correction
+
+This is a mathematical contract correction, separate from the compiler-driven history.
+The earlier `SpatialStripTube` value can carry arbitrary planes: its fields do not identify
+an original nonlinear boundary track or brane. Likewise, the retained coefficient record
+binds the interior section and operators but does not encode those boundary identifications.
+Full ends can be recovered from the tube and centre-map equality, but this does not recover
+the missing side membership or tangent readbacks.
+
+The upstream rich moving producer already constructs all these geometric facts. The loss
+occurs when `exists_actualMovingContinuationSection_fredholm` uses them to prove Fredholmness
+and then returns a weaker existential predicate. The former Actual adapters inherited that
+weaker output. Earlier source reviews checked the retained operators and missed this loss.
+Run10 correctly checked those weaker statements; it cannot establish the omitted contract.
+
+Both corrected public moving endpoints explicitly retain:
+
+- The full original input and output chord paths for every represented state and every chord
+  parameter.
+- Original nonlinear moving lower and fixed upper membership for every state in `S.region`
+  and every real source slice.
+- The two exact canonical boundary tangent/frame equivalences for every state in `S.core`,
+  source slice and tangent vector.
+- Joint section smoothness on `S.region ×ˢ univ`, with the entire original Hilbert parameter
+  space.
+- All former fields: centre map and zero, state and joint derivatives, the same coefficient
+  witness, state Fredholmness, and surjectivity of both `L.coprod B` and the literal full
+  derivative.
+
+The repair changes only Actual. Its imports, the original hypotheses of both public moving
+theorems, and all public names and kinds are unchanged. The Compact and Ordinary sections are
+byte-identical to the prior source. Three private theorem helpers and two local trace
+instances support the strengthened outputs; the required inventory remains **42 public
+heads: 34 theorems and 8 definitions, in 8 implementation origins and 9 strict roots**.
+The generated/private declaration totals must be observed afresh by the exhaustive audit.
+
+| Public declaration in Actual | Current line |
+| --- | ---: |
+| `FixedPairUniversalWitness` | 92 |
+| `fixedPairUniversalWitness_of_fredholm` | 122 |
+| `exists_retainedOrdinaryFixedPairUniversal` | 161 |
+| `exists_baseline_nativeContinuation_universal` | 441 |
+| `selected_nativeContinuation_universal_of_originalPacketWeight` | 514 |
+
+The contract-review JSON records the previous review and source hashes, the strengthened
+Actual hash, all current public locations, and reviewed source pins for the rich moving
+producer, `SpatialStripTube`, and the canonical tangent normalization theorems. The source
+correction needs no paper amendment: it preserves facts that the upstream geometric
+construction already proves.
 
 ## Coefficients and intrinsic frame are proved for the original tube
 
@@ -183,12 +252,36 @@ Geometric index attachment, generic regular-member selection, compactification a
 retain their separate obligations. Acceptance of this action does not assert an unconditional
 formalization of the entire Jain theorem.
 
+## Historical Run10 evidence
+
+Run **47729059522**, attempt **1**, job **146333950284**, completed successfully at proof
+`931bafe6422541e49f0ee541c05cc836344d0cf3` with helper
+`c99db8c2d11a3cfd49901b6722f5abf71bc23fe6`. All **9 roots** were fresh strict invocations;
+**54 root artifact parts** and **7,265 manifest members** were verified. The exhaustive audit
+observed **8 origins, 234 declarations including 125 private, and 42 required public heads
+(34 theorems and 8 definitions)**, with only `propext`, `Classical.choice` and `Quot.sound`.
+
+The inspected evidence artifact is **16030206216**, **26,044,422 bytes**, SHA256
+`eb232f9a7d922c45f932910d2475b257241456ffbfbf2024ff4f2d16f2e876cc`.
+The compiled Actual source was
+`24a03235907144686faec124d2899d073e303b725a874551f13acdbcc2b6683b`, whose moving outputs
+omitted the boundary facts described above. These are historical compiler/audit results for
+that exact source. They supply no acceptance of strengthened Actual
+`cab0eff8e03a975415e123bb6560169462fa39439afb9266f91b1d3f4fbfb039`, no action promotion,
+and no final expected-review pin. Any checkpoint restoration remains subject to the existing
+source/import/configuration/receipt/output verification gates and fresh strict root checks.
+
 ## Acceptance evidence to complete before publication
 
-- Strict compilation of the exact final nine-source package: **pending**.
-- Import/source hash stability and complete retained build receipts: **pending**.
-- Exhaustive eight-origin/42-public-head axiom audit, including actual Fredholm consumers: **pending**.
-- Final source review after any compiler-driven edits: **pending**.
+- Independent source review of frozen strengthened Actual by `downstream_interface_review`
+  and root: **PASS**; source review supplies no kernel acceptance.
+- Fresh Run11 strict compilation of the exact strengthened nine-source package: **pending**.
+- Current import/source hash stability and complete retained build receipts: **pending**.
+- Fresh exhaustive eight-origin/42-public-head recursive-axiom audit, including every
+  originating private/generated declaration: **pending**.
+- Final independent document/publication and immutable hosted evidence review: **pending**.
+- Final expected-review pin and owned action promotion: **not performed**.
 
-The pending entries must be replaced with actual results and evidence references; they must
-not be inferred from this source review or from acceptance of earlier, different operators.
+The pending entries must be replaced with actual results and evidence references. Any
+substantive compiler-driven or mathematical contract change requires renewed source review;
+acceptance must not be inferred from this review or from historical Run10 success.
