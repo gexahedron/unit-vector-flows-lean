@@ -7,7 +7,7 @@ import subprocess
 
 SCRIPTS = pathlib.Path(__file__).resolve().parent
 SPEC = json.loads((SCRIPTS / 'expected-sources.json').read_text())
-SOURCE_HEAD = 'c9b8fdb0a48e5c48e7501fd3ae01e8916fbed664'
+SOURCE_HEAD = 'e32d736400572813916f868c33f96934c3c654a7'
 # Original receipts and recursive certificates bind these literal paths.
 # They are used only inside a fresh, disposable GitHub-hosted runner.
 BASE = pathlib.Path('/workspace/scratch/33b22a72589c')
