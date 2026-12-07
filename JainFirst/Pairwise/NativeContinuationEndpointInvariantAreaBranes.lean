@@ -58,11 +58,11 @@ Its support atlases and vanishing pullbacks are derived from the embeddings. -/
 theorem pairArea_polygonClass_eq (C : SmoothCappedWindow (Iₘ D) (stripLabels L₀ L₁)) :
     pairArea D j₀ j₁ hRange₀ hRange₁ hL₀ hL₁ C.polygonClass =
       (integrationIntCochain (nativeForm D).val).hom C.ambientChain := by
-  letI (j : Fin 2) : ChartedSpace (pairBrane D j₀ j₁ j).chartSpace
+  let (j : Fin 2) : ChartedSpace (pairBrane D j₀ j₁ j).chartSpace
       (nativeTwoLabels L₀ L₁ j) := pairLabelCharts D j₀ j₁ hRange₀ hRange₁ j
-  haveI (j : Fin 2) : IsManifold (pairBrane D j₀ j₁ j).model ∞
+  have (j : Fin 2) : IsManifold (pairBrane D j₀ j₁ j).model ∞
       (nativeTwoLabels L₀ L₁ j) := pairLabel_isManifold D j₀ j₁ hRange₀ hRange₁ j
-  haveI (j : Fin 2) : SigmaCompactSpace (nativeTwoLabels L₀ L₁ j) :=
+  have (j : Fin 2) : SigmaCompactSpace (nativeTwoLabels L₀ L₁ j) :=
     pairLabel_sigmaCompact D j₀ j₁ hRange₀ hRange₁ j
   exact C.nativeClassAreaFamily_polygonClass_eq
     (fun j ↦ (pairBrane D j₀ j₁ j).model) (nativeForm D) (nativeForm_closed D)
