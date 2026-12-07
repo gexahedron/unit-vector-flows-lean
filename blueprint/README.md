@@ -6,7 +6,7 @@ Each active node states one self-contained mathematical action, with its own sta
 
 Formalized means the full stated theorem has its recorded proof evidence, including any explicitly stated generic hypotheses. Open means the construction or selected-data application has not been established. Conditional means a checked deduction still needs the geometric inputs linked by its `conditionalOn` arrows. Those inputs and their statuses appear in the node details; a conditional action cannot have no inputs or only formalized premise inputs.
 
-The [complete source audit](evidence/complete-source-audit.md) reviewed all 536 previously active actions and their inputs and consumers after pulling main through `65f9f04`. The current graph contains 791 actions and 2312 arrows: 566 Formalized, 222 Open and 3 Conditional. Exact hypotheses, source declarations, selected witnesses and final dispositions are recorded for every action. Thirteen unnecessary or superseded records remain preserved outside the active proof. This was a source/dependency audit, not a fresh whole-project Lean replay. Earlier contribution paragraphs retain their original checkpoint counts and scopes.
+The [complete source audit](evidence/complete-source-audit.md) reviewed all 536 previously active actions and their inputs and consumers after pulling main through `65f9f04`. The current graph contains 791 actions and 2312 arrows: 567 Formalized, 221 Open and 3 Conditional. Exact hypotheses, source declarations, selected witnesses and final dispositions are recorded for every action. Thirteen unnecessary or superseded records remain preserved outside the active proof. This was a source/dependency audit, not a fresh whole-project Lean replay. Earlier contribution paragraphs retain their original checkpoint counts and scopes.
 
 <!-- BEGIN actual-continuation-endpoint-attachments-19401 -->
 ## Actual continuation caps and endpoint area corrections
@@ -254,3 +254,7 @@ The original shifted continuation sequence has one subsequence converging smooth
 ## Continuation small-energy derivative estimate
 
 For each retained compact or moving cylindrical comparison member, one positive threshold and one constant give the original closed-strip derivative bound (central windows and both exact ends). [Strict verification](evidence/native-continuation-small-energy.json).
+
+## Central continuation limits
+
+For the original fixed compact members and both moving cylindrical directions, small-energy windows off the given concentration points give locally uniform subsequences. Every such limit satisfies the original equation and tracks and converges in all within-chart jets of the real closed strip. [Strict verification](evidence/native-continuation-central-limits.json).
