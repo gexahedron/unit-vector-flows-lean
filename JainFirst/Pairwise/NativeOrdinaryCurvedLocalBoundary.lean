@@ -66,7 +66,7 @@ def chordEquiv (hε : 0 < ε) (hπ : ε < Real.pi) :
   nativeHeightFourChordEquiv ε (F.data a) (F.height a) hε hπ
 
 /-- A finite structure on the whole chord carrier, using its proved four-label equivalence. -/
-def chordFintype (hε : 0 < ε) (hπ : ε < Real.pi) :
+@[instance_reducible] def chordFintype (hε : 0 < ε) (hπ : ε < Real.pi) :
     Fintype (HamiltonianChord (F.data a) (nativeLabels false) (nativeLabels true)) :=
   Fintype.ofEquiv (Bool × Bool) (chordEquiv F a hε hπ)
 
@@ -86,14 +86,16 @@ variable {hε : 0 < ε} {hπ : ε < Real.pi} {rate δ : ℝ}
   (hPacket : OriginalLocalPacket ε hε hπ rate δ F a)
 
 /-- Finiteness of every complete native fibre is already in this same packet. -/
-def rigidFintype
+@[instance_reducible] def rigidFintype
     (input output : HamiltonianChord (F.data a) (nativeLabels false) (nativeLabels true)) :
     Fintype (IsolatedStrip input output) := by
-  obtain ⟨_, _, _, _, _, _, _, hFinite, _⟩ := hPacket
-  letI := hFinite input output
+  have hFinite : Finite (IsolatedStrip input output) := by
+    obtain ⟨_, _, _, _, _, _, _, hFinite, _⟩ := hPacket
+    exact hFinite input output
+  letI := hFinite
   exact Fintype.ofFinite _
 
-local instance localCurvedRigidFintype
+@[instance_reducible] def localCurvedRigidFintype
     (input output : HamiltonianChord (F.data a) (nativeLabels false) (nativeLabels true)) :
     Fintype (IsolatedStrip input output) := rigidFintype F a hPacket input output
 
@@ -174,21 +176,39 @@ theorem boundaryWeight_eq_evaluateClass {input output : Bool × Bool}
         change (Additive.toMul (α := Kˣ) ((NativeHeightTrine.boundaryBranes lambda false).evaluate d.1.val) : K) =
           (nativePolygonWeight lambda (PolygonClass.disc (X := TopCat.of TrineProduct)
             nativeLabels false (trinePhysicalDiscClassToNative false d.1.val)) : K)
-        rw [NativeHeightTrine.boundaryBranes_evaluate, trineNativeBoundaryWeight,
-          trineGlobalClassToNative_disc]
+        have hEvaluate :
+            Additive.toMul (α := Kˣ)
+              ((NativeHeightTrine.boundaryBranes lambda false).evaluate d.1.val) =
+              trineNativeBoundaryWeight lambda false d.1.val :=
+          NativeHeightTrine.boundaryBranes_evaluate lambda false d.1.val
+        have hClass : trineNativeBoundaryWeight lambda false d.1.val =
+            nativePolygonWeight lambda (PolygonClass.disc (X := TopCat.of TrineProduct)
+              nativeLabels false (trinePhysicalDiscClassToNative false d.1.val)) :=
+          congrArg (nativePolygonWeight lambda) (trineGlobalClassToNative_disc false d.1.val)
+        exact congrArg (fun z : Kˣ ↦ (z : K)) (hEvaluate.trans hClass)
     | inr d =>
         change (Additive.toMul (α := Kˣ) ((NativeHeightTrine.boundaryBranes lambda true).evaluate d.1.val) : K) =
           (nativePolygonWeight lambda (PolygonClass.disc (X := TopCat.of TrineProduct)
             nativeLabels true (trinePhysicalDiscClassToNative true d.1.val)) : K)
-        rw [NativeHeightTrine.boundaryBranes_evaluate, trineNativeBoundaryWeight,
-          trineGlobalClassToNative_disc]
+        have hEvaluate :
+            Additive.toMul (α := Kˣ)
+              ((NativeHeightTrine.boundaryBranes lambda true).evaluate d.1.val) =
+              trineNativeBoundaryWeight lambda true d.1.val :=
+          NativeHeightTrine.boundaryBranes_evaluate lambda true d.1.val
+        have hClass : trineNativeBoundaryWeight lambda true d.1.val =
+            nativePolygonWeight lambda (PolygonClass.disc (X := TopCat.of TrineProduct)
+              nativeLabels true (trinePhysicalDiscClassToNative true d.1.val)) :=
+          congrArg (nativePolygonWeight lambda) (trineGlobalClassToNative_disc true d.1.val)
+        exact congrArg (fun z : Kˣ ↦ (z : K)) (hEvaluate.trans hClass)
 
 /-- The original native four-chord matrix on the whole packet's finite fibres. -/
-def countMatrix : Matrix (Bool × Bool) (Bool × Bool) K :=
-  nativeHeightFiniteMatrix ε (F.data a) (F.height a) lambda
+def countMatrix : Matrix (Bool × Bool) (Bool × Bool) K := by
+  letI := localCurvedRigidFintype F a hPacket
+  exact nativeHeightFiniteMatrix ε (F.data a) (F.height a) lambda
 
 /-- The generic boundary algebra reads exactly the existing native count matrix. -/
 theorem matrix_eq_original :
+    letI := localCurvedRigidFintype F a hPacket
     NativeOrdinaryCurvedAlgebra.matrix (Rigid F a) (stripCoefficient F a lambda) =
       countMatrix F a hPacket lambda := rfl
 
@@ -238,7 +258,9 @@ theorem retainedIndex_eq_of_same_orbit
     (fun _ : Fin 1 ↦ input) (fun _ : Fin 1 ↦ output)
     (fun _ : Fin 1 ↦ v.val) (fun _ : Fin 1 ↦ S) (fun _ : Fin 1 ↦ n)
     (fun _ ↦ hS) (fun _ ↦ hn) rfl (fun i ↦ Fin.elim0 i) rfl (by
+      change u.val.polygonClass = ∑ _i : Fin 1, v.val.polygonClass
       simpa only [Fin.sum_univ_one] using hClass)
+  change m = ∑ _i : Fin 1, n at h
   simpa only [Fin.sum_univ_one] using h
 
 /-- Index two is certified by an actual spatial derivative at the retained
@@ -289,6 +311,7 @@ to vanish, without a geometric boundary assumption or a truncated fibre. -/
 theorem matrix_square_offDiagonal_eq_zero [CharP K 2] (output input : Bool × Bool)
     (hne : output ≠ input) :
     (countMatrix F a hPacket lambda * countMatrix F a hPacket lambda) output input = 0 := by
+  letI := localCurvedRigidFintype F a hPacket
   obtain ⟨_, _, _, _, _, _, _, _, _, _, hParity, _⟩ := hPacket
   have hSupport (y x : Bool × Bool) (h : y ≠ (!x.1, x.2)) :
       countMatrix F a hPacket lambda y x = 0 :=
@@ -308,6 +331,7 @@ theorem matrix_square_eq_diagonal_of_compactification [CharP K 2]
     (hcompact : DiagonalCompactification F a δ) :
     countMatrix F a hPacket lambda * countMatrix F a hPacket lambda =
       Matrix.diagonal (fun input ↦ lowerPotential F a lambda input + upperPotential F a lambda input) := by
+  letI := localCurvedRigidFintype F a hPacket
   ext output input
   by_cases h : input = output
   · subst output
@@ -320,7 +344,7 @@ theorem matrix_square_eq_diagonal_of_compactification [CharP K 2]
       (Rigid F a) (LowerDisc F a) (UpperDisc F a) (stripCoefficient F a lambda)
       (lowerCoefficient F a lambda) (upperCoefficient F a lambda) input input hz
     rw [Matrix.diagonal_apply_eq]
-    simpa only [if_pos rfl] using he
+    simpa only [ite_eq_left rfl] using he
   · rw [matrix_square_offDiagonal_eq_zero F a hPacket lambda output input (Ne.symm h)]
     simp [Matrix.diagonal, h, Ne.symm h]
 
@@ -345,7 +369,9 @@ theorem count_eq_zero_of_compactification [CharP K 2]
     (hσ : ∀ i, Units.map σ.toMonoidHom (lambda i) = lambda (trineSwapIndex i))
     (hcompact : DiagonalCompactification F a δ)
     (input output : HamiltonianChord (F.data a) (nativeLabels false) (nativeLabels true)) :
+    letI := localCurvedRigidFintype F a hPacket
     (∑ q : IsolatedStrip input output, (nativeModuliWeight lambda q.val : K)) = 0 := by
+  letI := localCurvedRigidFintype F a hPacket
   obtain ⟨_, _, _, _, _, _, _, _, _, _, hParity, _⟩ := hPacket
   exact nativeHeightFinite_count_eq_zero ε (F.data a) (F.height a) (F.antipode a) (F.swap a)
     hε hπ hParity lambda σ hσ
