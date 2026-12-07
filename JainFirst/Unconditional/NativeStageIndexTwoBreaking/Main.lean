@@ -122,6 +122,10 @@ theorem exists_indexTwo_retained_breaking
     refine ⟨hIndex, ?_⟩
     apply retainedRegular_selectedStage_isolated_of_index_one G φ P hw hRegular hs
       (B.chain.level i) (B.chain.nonstationary i)
-    rwa [← (selectedSection G φ P hw hs (B.chain.level i)).hasFDerivAt.fderiv]
+    have hDerivative :
+        fderiv ℝ (selectedSection G φ P hw hs (B.chain.level i)).chart.sectionMap 0 =
+          (selectedSection G φ P hw hs (B.chain.level i)).linearization :=
+      (selectedSection G φ P hw hs (B.chain.level i)).hasFDerivAt.fderiv
+    rwa [← hDerivative]
 
 end JainFirst.Unconditional.NativeStageIndexTwoBreaking
