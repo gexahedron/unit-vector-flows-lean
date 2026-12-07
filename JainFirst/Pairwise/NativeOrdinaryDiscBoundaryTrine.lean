@@ -85,11 +85,18 @@ theorem trineFirstDisc_source_coefficient
               (trineFirstDiscFibre C w d hd).1.val) := by
   have hStationary : SplitProduct.StationaryStrip D (nativeLabelStrip C.principalStrip) :=
     C.principalStrip_stationary
+  have hEvaluate :
+      Additive.toMul (α := Kˣ)
+          ((NativeHeightTrine.boundaryBranes lambda upper).evaluate
+            (trineFirstDiscFibre C w d hd).1.val) =
+        trineNativeBoundaryWeight lambda upper d.val.relClass :=
+    NativeHeightTrine.boundaryBranes_evaluate lambda upper d.val.relClass
   filter_upwards [C.physicalFirstDisc_source_nativeWeight lambda ε hH hε hπ w d hd]
     with n hn
-  rw [nativeStripWeight_stationary lambda _ hStationary, one_mul,
-    trineFirstDiscFibre_class, NativeHeightTrine.boundaryBranes_evaluate]
-  exact hn
+  exact hn.trans
+    ((congrArg₂ (fun a b : Kˣ ↦ a * b)
+      (nativeStripWeight_stationary lambda _ hStationary) hEvaluate).trans
+      (one_mul _)).symm
 
 /-- From the retained critical profile, construct a physical first disc
 and its native marked-fibre coefficient identity on the same subsequence. -/
