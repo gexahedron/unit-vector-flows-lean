@@ -259,6 +259,7 @@ theorem exists_packetFullDerivativeIndexTwoNeck
   | inl b =>
       simpa only [retainedIndex_proper G φ F aL P hw Q b.1.property] using h
   | inr b =>
-      simpa only [retainedIndex_base] using h
+      simpa only [retainedIndex_base, AllStageBrokenConfigurations.input,
+        AllStageBrokenConfigurations.output] using h
 
 end JainFirst.Pairwise.NativeOrdinaryCoherentIndex
