@@ -130,7 +130,8 @@ theorem integral_planeAreaDensity_half_sewing {S L C : Point → M}
         exact hdr (r, t) ht.1
       _ = ∫ t in (0 : ℝ)..1, planeAreaDensity form.val C (r, t) := by
         rw [intervalIntegral.integral_const_mul]
-        simpa [smul_eq_mul] using intervalIntegral.smul_integral_comp_mul_sub
+        simpa [smul_eq_mul, show (2 : ℝ) - 1 = 1 by norm_num] using
+          intervalIntegral.smul_integral_comp_mul_sub
           (f := fun t ↦ planeAreaDensity form.val C (r, t))
           (a := (1 / 2 : ℝ)) (b := (1 : ℝ)) 2 1
 
