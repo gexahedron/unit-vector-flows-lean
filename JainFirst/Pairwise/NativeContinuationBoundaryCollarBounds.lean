@@ -54,8 +54,10 @@ theorem abs_deriv_orientedRoundTrip {η : ℝ → ℝ} (hη : ContDiff ℝ 1 η)
   cases forward
   · have hd := (hasDerivAt_const s (1 : ℝ)).sub
       (((contDiff_roundTrip hη T).differentiable (by norm_num) s).hasDerivAt)
+    have hderiv : deriv (fun r : ℝ ↦ 1 - roundTrip η T r) s =
+        0 - deriv (roundTrip η T) s := hd.deriv
     change |deriv (fun r ↦ 1 - roundTrip η T r) s| = _
-    rw [hd.deriv]
+    rw [hderiv]
     simp only [zero_sub, abs_neg]
   · rfl
 
