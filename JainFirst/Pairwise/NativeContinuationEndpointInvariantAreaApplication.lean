@@ -117,7 +117,18 @@ theorem selectedContinuation_invariantAreaCorrection_of_originalPacketWeight
       ordinaryAxes F aL hWeight he K input output
   refine ⟨n, ψminus, ψplus, ?_⟩
   intro η hη c u
-  simpa only [fixedBoundaryArea_polygonClass_eq] using hCaps η hη c u
+  obtain ⟨caps, hSewn, hReadbacks, hArea, hLimit, N, hN⟩ := hCaps η hη c u
+  have hClass (k : ℕ) :=
+    fixedBoundaryArea_polygonClass_eq G φ edge hRef Up hUp WB s axes
+      (caps.cappedWindow WB (fun _ ↦ rfl) (fun _ ↦ rfl) hSewn k)
+  refine ⟨caps, hSewn, hReadbacks, ?_, ?_, N, ?_⟩
+  · intro k
+    rw [hClass k]
+    exact hArea k
+  · simpa only [hClass] using hLimit
+  · intro k hk
+    rw [hClass k]
+    exact hN k hk
 
 /-- The same invariant-area allowance applies to the actual original relative
 family, at every nonnegative neck and both independent relative parameters.
@@ -175,7 +186,23 @@ theorem selectedRelativeContinuation_invariantAreaCorrection_of_originalPacketWe
       ordinaryAxes F aL hWeight he Kfirst Ksecond bfirst bsecond input output
   refine ⟨n, ψminus, ψplus, ?_⟩
   intro η hη T hT c u
-  simpa only [fixedBoundaryArea_polygonClass_eq] using hCaps η hη T hT c u
+  dsimp only
+  let hPhysicalClock : ContDiff ℝ ∞
+      (fun r : ℝ ↦ compactClock forward T (stripParameter r)) :=
+    (contDiff_compactClock_stripParameter forward).comp
+      (contDiff_const.prodMk contDiff_id)
+  obtain ⟨caps, hSewn, hReadbacks, hArea, hLimit, N, hN⟩ := hCaps η hη T hT c u
+  have hClass (k : ℕ) :=
+    fixedBoundaryArea_polygonClass_eq G φ edge hRef Up hUp WB s axes
+      (caps.cappedWindow WB hPhysicalClock (fun _ ↦ rfl) (fun _ ↦ rfl) hSewn k)
+  refine ⟨caps, hSewn, hReadbacks, ?_, ?_, N, ?_⟩
+  · intro k
+    rw [hClass k]
+    exact hArea k
+  · simpa only [hClass] using hLimit
+  · intro k hk
+    rw [hClass k]
+    exact hN k hk
 
 end SelectedFamilies
 
