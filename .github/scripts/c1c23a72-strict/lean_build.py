@@ -58,7 +58,9 @@ COMPILER_SHA=sha(LEAN)
 HISTORICAL_ISOLATED_MODULES={"JainFirst.Pairwise.NativeSelectedContinuationUniversalTests","JainFirst.Pairwise.NativeSelectedContinuationUniversalGeometry","JainFirst.Pairwise.NativeSelectedContinuationUniversalParameters","JainFirst.Pairwise.NativeSelectedContinuationUniversalDirections","JainFirst.Pairwise.NativeSelectedContinuationUniversal","JainFirst.Pairwise.NativeSelectedContinuationUniversalTargets","JainFirst.Pairwise.NativeSelectedContinuationUniversalReadout","JainFirst.Pairwise.NativeSelectedContinuationUniversalActual","JainFirst.Pairwise.NativeSelectedContinuationUniversalAudit"}
 # Exact unchanged sources exceeded4096MiB in authenticated runs47798013237 and47801786709.
 RESOURCE_ISOLATED_MODULES={'JainFirst.Pairwise.NativeRelativeContinuationMovingTracks',
-                           'JainFirst.Pairwise.NativeRelativeContinuationCompactSelected'}
+                           'JainFirst.Pairwise.NativeRelativeContinuationCompactSelected',
+                           'JainFirst.Pairwise.NativeRelativeContinuationWindows',
+                           'JainFirst.Pairwise.NativeRelativeContinuationCompactRelative'}
 ISOLATED_MODULES=OWNED_STRICT_MODULES | HISTORICAL_ISOLATED_MODULES | RESOURCE_ISOLATED_MODULES | {'JainFirst.DiscRotatingFredholm',
                   'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
