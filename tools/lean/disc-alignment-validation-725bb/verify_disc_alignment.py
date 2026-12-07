@@ -37,7 +37,7 @@ import zipfile
 PARTS = (".olean", ".olean.private", ".olean.server", ".ir", ".ilean", ".ir.sig")
 CONFIGS = ("lean-toolchain", "lakefile.toml", "lake-manifest.json")
 FLAGS = ("-j1", "-M8192", "-DwarningAsError=true")
-PROOF = "64d5adaf062acb6841691afea91f43017d75f83a"
+PROOF = "fac58e099733804cbd72b1052fbdbdf966117798"
 COMPILER = "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 ROOT_PREFIX = "JainFirst.Unconditional.DiscAlignedPreglue."
