@@ -54,6 +54,7 @@ def smoothSquareSideCurve (f : Point → M) (t : ChordInterval)
     (hmem : ∀ r : ℝ, f (r, t) ∈ A) : ℝ → A :=
   fun r ↦ ⟨f (r, t), hmem r⟩
 
+omit [IsManifold I ∞ M] in
 /-- Smoothness is obtained from the actual embedding of the label. -/
 theorem contMDiff_smoothSquareSideCurve
     (hL : IsSmoothEmbedding I' I ∞ (Subtype.val : A → M))
@@ -157,6 +158,12 @@ theorem nativeClassUnrelabel_polygonClass_eq_ofSmoothChains :
     C.window_smooth.contMDiffOn C.windowSquare (fun _ ↦ rfl)
   have hplus := smoothChainInclusion_squareSmoothChain isOpen_univ (subset_univ _)
     C.positive_smooth.contMDiffOn C.positiveSquare (fun _ ↦ rfl)
+  change _ = simplexChain (C.negativeSquare.comp lowerTriangle) -
+    simplexChain (C.negativeSquare.comp upperTriangle) at hminus
+  change _ = simplexChain (C.windowSquare.comp lowerTriangle) -
+    simplexChain (C.windowSquare.comp upperTriangle) at hwindow
+  change _ = simplexChain (C.positiveSquare.comp lowerTriangle) -
+    simplexChain (C.positiveSquare.comp upperTriangle) at hplus
   rw [polygonClass, map_sub, map_add,
     nativeClassUnrelabel_signedSquare, nativeClassUnrelabel_signedSquare,
     nativeClassUnrelabel_signedSquare]
