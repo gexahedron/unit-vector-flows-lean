@@ -85,10 +85,12 @@ def stationaryBubbleSide (b : StationaryBubbleAt D J μ X Y input output) : Bool
 
 /-- Expose the same fixed marked representative of the original face summand. -/
 def stationaryBubbleDisc (b : StationaryBubbleAt D J μ X Y input output) :
-    AttachedDisc output (stationaryBubbleSide b) :=
-  match stationaryBubbleData b with
-  | ⟨.inl a, _⟩ => fibreDisc (x := output) (upper := false) a
-  | ⟨.inr a, _⟩ => fibreDisc (x := output) (upper := true) a
+    AttachedDisc output (stationaryBubbleSide b) := by
+  unfold stationaryBubbleSide
+  rcases stationaryBubbleData b with ⟨a, _⟩
+  cases a with
+  | inl a => exact fibreDisc (x := output) (upper := false) a
+  | inr a => exact fibreDisc (x := output) (upper := true) a
 
 /-- The exact original lower constructor has lower boundary label. -/
 theorem stationaryBubbleSide_lower (h : input = output)
