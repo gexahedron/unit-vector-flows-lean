@@ -5,6 +5,8 @@ public import JainFirst.Pairwise.NativeOrdinaryPhasePosition
 public import JainFirst.Pairwise.NativeOrdinaryPhasePositionConvergence
 public import JainFirst.Pairwise.NativeOrdinaryTranslationAlignment
 
+import all JainFirst.Floer.StripTopologyCore
+
 /-!
 # Neck injectivity from the original ordinary physical phases
 

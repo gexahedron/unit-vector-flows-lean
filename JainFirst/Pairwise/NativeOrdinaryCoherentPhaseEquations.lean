@@ -29,7 +29,7 @@ open Floer TrineAmbient.PhysicalPhaseSlices
 set_option autoImplicit false
 
 /-- The two original physical shift conventions have opposite signs. -/
-theorem shiftedPhysicalMap_compactStripShift {M : Type*} [MetricSpace M]
+theorem shiftedPhysicalMap_compactStripShift {M : Type} [MetricSpace M]
     (a b : ℝ) (m : C(ChordInterval × ChordInterval, M)) :
     shiftedPhysicalMap a (compactStripShift b m) = shiftedPhysicalMap (a - b) m := by
   ext z

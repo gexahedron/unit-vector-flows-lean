@@ -3,6 +3,8 @@ module
 public import JainFirst.Pairwise.NativeOrdinaryPhasePositionKernel
 public import JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlices
 public import JainFirst.Analysis.ContinuousShiftRoot
+public import Mathlib.Topology.CompactOpen
+public import Mathlib.Analysis.Normed.Group.Uniform
 import all JainFirst.Pairwise.MixedStageCompatibleCoreSpatialCoefficientDomain
 
 /-! Unique small physical positions for the original ordinary component
@@ -39,8 +41,10 @@ def physicalShift {P : Type*} [TopologicalSpace P] (a : ℝ) (m : C(Point, P)) :
 
 @[simp] theorem physicalShift_zero {P : Type*} [TopologicalSpace P]
     (m : C(Point, P)) : physicalShift 0 m = m := by
-  ext z
-  simp [physicalShift]
+  apply ContinuousMap.ext
+  intro z
+  change m (z - (0 : Point)) = m z
+  rw [sub_zero]
 
 /-- Physical translation is jointly continuous for compact-open maps. -/
 theorem continuous_physicalShift {P : Type*} [TopologicalSpace P] :
@@ -49,13 +53,31 @@ theorem continuous_physicalShift {P : Type*} [TopologicalSpace P] :
   exact continuous_eval.comp (continuous_fst.snd.prodMk
     (continuous_snd.sub (continuous_fst.fst.prodMk continuous_const)))
 
-@[simp] theorem physicalShift_shiftedPhysicalMap {P : Type*} [MetricSpace P]
+@[simp] theorem physicalShift_shiftedPhysicalMap {P : Type} [MetricSpace P]
     (a b : ℝ) (m : C(Square, P)) :
     physicalShift a (shiftedPhysicalMap b m) = shiftedPhysicalMap (a + b) m := by
   ext z
   change stripMap m ((z - (a, 0)) - (b, 0)) = stripMap m (z - (a + b, 0))
   congr 1
   ext <;> simp only [Prod.fst_sub, Prod.snd_sub] <;> ring
+
+/-- A compact-open subbasis proof for a strict norm bound on a compact support. -/
+private theorem isOpen_compact_norm_neighbourhood
+    {X Y Z : Type*} [TopologicalSpace X] [LocallyCompactSpace X]
+    [TopologicalSpace Y] [NormedAddCommGroup Z]
+    (i : Y → Z) (hi : Continuous i) (f : C(X, Y))
+    (S : Set X) (hS : IsCompact S) (ρ : ℝ) :
+    IsOpen {m : C(X, Y) | ∀ w ∈ S, ‖i (m w) - i (f w)‖ < ρ} := by
+  let H : C(X, Y) → C(X, X × Y) := fun m ↦
+    ⟨fun w ↦ (w, m w), continuous_id.prodMk m.continuous⟩
+  have hH : Continuous H := by
+    apply ContinuousMap.continuous_of_continuous_uncurry
+    exact continuous_snd.prodMk continuous_eval
+  let U : Set (X × Y) := {p | ‖i p.2 - i (f p.1)‖ < ρ}
+  have hF : Continuous (fun p : X × Y ↦ ‖i p.2 - i (f p.1)‖) :=
+    ((hi.comp continuous_snd).sub (hi.comp (f.continuous.comp continuous_fst))).norm
+  have hU : IsOpen U := isOpen_Iio.preimage hF
+  exact (ContinuousMap.isOpen_setOfPred_mapsTo hS hU).preimage hH
 
 section Component
 
@@ -84,28 +106,11 @@ neighbourhood. No control outside that support is assumed. -/
 theorem isOpen_test_neighbourhood (K : InteriorPhaseTest Fibre) (ρ : ℝ) :
     IsOpen {m : C(Point, P) | ∀ w ∈ tsupport K.cutoff,
       ‖ι (m w) - ι (stripMap u.map w)‖ < ρ} := by
-  let B := tsupport K.cutoff
-  let : CompactSpace B := isCompact_iff_compactSpace.1 K.compact.isCompact
-  let F : C(Point, P) × B → ℝ := fun p ↦
-    ‖ι (p.1 p.2.val) - ι (stripMap u.map p.2.val)‖
-  have hF : Continuous F :=
-    (((sphereProductInclusion_contMDiff (Dart E)).continuous.comp
-      (continuous_eval.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)))).sub
-      ((sphereProductInclusion_contMDiff (Dart E)).continuous.comp
-        ((SpatialStripTube.continuous_stripMap u.map).comp
-          (continuous_subtype_val.comp continuous_snd)))).norm
-  apply isOpen_iff_mem_nhds.2
-  intro m hm
-  have hSub : ({m} : Set C(Point, P)) ×ˢ (univ : Set B) ⊆ F ⁻¹' Iio ρ := by
-    rintro ⟨f,w⟩ ⟨hf,_⟩
-    have he : f = m := mem_singleton_iff.mp hf
-    subst f
-    exact hm w.val w.property
-  obtain ⟨U, V, hU, _, hmU, hBV, hProd⟩ :=
-    generalized_tube_lemma isCompact_singleton isCompact_univ (isOpen_Iio.preimage hF) hSub
-  refine Filter.mem_of_superset (hU.mem_nhds (hmU (mem_singleton m))) ?_
-  intro f hf w hw
-  exact hProd ⟨hf, hBV (mem_univ (⟨w, hw⟩ : B))⟩
+  let f : C(Point, P) :=
+    ⟨stripMap u.map, SpatialStripTube.continuous_stripMap u.map⟩
+  exact isOpen_compact_norm_neighbourhood ι
+    (sphereProductInclusion_contMDiff (Dart E)).continuous f
+    (tsupport K.cutoff) K.compact.isCompact ρ
 
 /-- A supplied physical chart test has a locally agreeing smooth shift
 kernel. The normalization is exactly that of its supplied component test. -/
@@ -153,7 +158,7 @@ theorem exists_original_test_kernel
   have hV : IsOpen V := isOpen_test_neighbourhood G u K (ρ / 2)
   have hm₀ : shiftedPhysicalMap 0 u.map ∈ V := by
     intro w _
-    change ‖ι (stripMap u.map (w - (0,0))) - ι (stripMap u.map w)‖ < ρ / 2
+    change ‖ι (stripMap u.map (w - (0 : Point))) - ι (stripMap u.map w)‖ < ρ / 2
     simpa using half_pos hρ
   have hCoordinate (m : C(Point,P)) (hm : m ∈ V) (w : Point)
       (hw : w ∈ tsupport K.cutoff) :
@@ -172,10 +177,12 @@ theorem exists_original_test_kernel
     have hRead : chart (w,e.symm x) = (w,m w) := by
       rw [hGraph w hw (e.symm x) hsmall,e.apply_symm_apply]
       exact congrArg (fun y : P ↦ (w,y)) he
-    rw [sub_zero]
+    rw [Prod.mk_zero_zero, sub_zero]
     refine ⟨hRead ▸ chart.map_source (hSource w hw (e.symm x) hsmall),?_⟩
-    exact congrArg Prod.snd ((congrArg (fun y ↦ chart.symm y) hRead).symm.trans
-      (chart.left_inv (hSource w hw (e.symm x) hsmall)))
+    have hInv : (chart.symm (w,m w)).2 = e.symm x :=
+      congrArg Prod.snd ((congrArg (fun y ↦ chart.symm y) hRead).symm.trans
+        (chart.left_inv (hSource w hw (e.symm x) hsmall)))
+    simpa only [x, p, mixedStageCompatibleCoreSpatialFeatureMap, stripMap] using hInv
   have hAgree (m : C(Point,P)) (hm : m ∈ V) :
       m ∈ physicalPhaseDomain K chart 0 ∧
         physicalPhase K chart 0 (ContinuousLinearEquiv.refl ℝ Fibre) m =
@@ -190,14 +197,18 @@ theorem exists_original_test_kernel
       _ = ∫ w in tsupport K.cutoff, H (w,ι (m w)) := by
         apply setIntegral_congr_fun (isClosed_tsupport K.cutoff).measurableSet
         intro w hw
+        change K.cutoff w * K.covector ((chart.symm (w-(0,0),m w)).2) =
+          H (w,ι (m w))
         rw [(hCoordinate m hm w hw).2]
         exact (hHQ w (ι (m w)) (hm w hw)).symm
       _ = _ := setIntegral_eq_integral_of_forall_compl_eq_zero
         (fun w hw ↦ hHS w (ι (m w)) hw)
   have hCentre : (⟨stripMap u.map,SpatialStripTube.continuous_stripMap u.map⟩ : C(Point,P)) =
       shiftedPhysicalMap 0 u.map := by
-    ext w
-    simp [shiftedPhysicalMap]
+    apply ContinuousMap.ext
+    intro w
+    change stripMap u.map w = stripMap u.map (w - (0 : Point))
+    rw [sub_zero]
   refine ⟨H,V,hV,hm₀,hAgree,?_⟩
   simpa only [hCentre] using And.intro hF₀ (And.intro hD₀ (And.intro hFC hDC))
 
@@ -238,10 +249,11 @@ theorem exists_original_test_unique_small_shift
   let U := U₀ ∩ W₀
   have hShiftV (m : C(Point,P)) (hm : m ∈ U) (a : ℝ) (ha : |a| ≤ ε) :
       physicalShift a m ∈ V := by
-    apply hRW
-    refine ⟨hρR ?_,hW₀W hm.2⟩
-    rw [mem_ball_zero_iff,Real.norm_eq_abs]
-    exact ha.trans_lt ((min_le_right _ _).trans_lt (half_lt_self hρ))
+    have hMem : (a,m) ∈ R ×ˢ W := by
+      refine ⟨hρR ?_,hW₀W hm.2⟩
+      rw [mem_ball_zero_iff,Real.norm_eq_abs]
+      exact ha.trans_lt ((min_le_right _ _).trans_lt (half_lt_self hρ))
+    exact hRW hMem
   have hIntegral (a : ℝ) (m : C(Point,P)) :
       stripShiftIntegral H (1,0) (ι ∘ physicalShift a m) 0 = F (-a) m := by
     simp only [stripShiftIntegral,zero_smul,add_zero,Function.comp_apply,physicalShift_apply,F]

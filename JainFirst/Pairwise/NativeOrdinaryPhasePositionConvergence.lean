@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeOrdinaryTranslationAlignment
 public import JainFirst.Pairwise.NativeTrinePhysicalPhaseSlicesPhysical
+import all JainFirst.Floer.V4.PairExistence.StationaryStripTube
 
 /-!
 # Compact-open convergence at the original ordinary component positions
@@ -55,7 +56,7 @@ private theorem physicalMap_clamped_shift {X : Type} [TopologicalSpace X]
 private theorem physicalMap_clamped {X : Type} [TopologicalSpace X]
     (m : C(Square, X)) (z : Point) :
     stripMap m (closedStripValuePoint z).val = stripMap m z := by
-  simpa only [sub_zero] using physicalMap_clamped_shift m z 0
+  simpa only [Prod.mk_zero_zero, sub_zero] using physicalMap_clamped_shift m z 0
 
 namespace PairCorrectionFamily
 
@@ -91,9 +92,9 @@ theorem tendsto_shifted_native_physicalMaps
     have hza := ha (mem_image_of_mem _ hz)
     have hStrip := (closedStripValuePoint z).property
     have hLeftPoint : (closedStripValuePoint z).val - (length i, 0) ∈ Floer.closedStrip := by
-      simpa only [Floer.closedStrip, mem_setOf_eq, Prod.snd_sub, sub_zero] using hStrip
+      simpa only [Floer.closedStrip, mem_ofPred_eq, Prod.snd_sub, sub_zero] using hStrip
     have hRightPoint : (closedStripValuePoint z).val + (length i, 0) ∈ Floer.closedStrip := by
-      simpa only [Floer.closedStrip, mem_setOf_eq, Prod.snd_add, add_zero] using hStrip
+      simpa only [Floer.closedStrip, mem_ofPred_eq, Prod.snd_add, add_zero] using hStrip
     have hLeftPos : ((closedStripValuePoint z).val - (length i, 0)).1 ≤ -1 := by
       change z.1 - length i ≤ -1
       linarith [(abs_le.1 hza).2]
@@ -107,12 +108,12 @@ theorem tendsto_shifted_native_physicalMaps
     constructor
     · change dist (stripMap (C.nativeStrip (length i) (hNeck i)).map (z - (length i, 0)))
         (stripMap u.map (z - (0, 0))) < ε
-      simpa only [physicalMap_clamped_shift, physicalMap_clamped, sub_zero] using hLeft
+      simpa only [physicalMap_clamped_shift, physicalMap_clamped, Prod.mk_zero_zero, sub_zero] using hLeft
     · have hPlus : (length i, 0) = -((-(length i), 0) : Point) := by ext <;> simp
       rw [hPlus, ← sub_eq_add_neg] at hRight
       change dist (stripMap (C.nativeStrip (length i) (hNeck i)).map (z - (-(length i), 0)))
         (stripMap v.map (z - (0, 0))) < ε
-      simpa only [physicalMap_clamped_shift, physicalMap_clamped, sub_zero] using hRight
+      simpa only [physicalMap_clamped_shift, physicalMap_clamped, Prod.mk_zero_zero, sub_zero] using hRight
   constructor
   · apply ContinuousMap.tendsto_iff_forall_isCompact_tendstoUniformlyOn.2
     intro S hS
