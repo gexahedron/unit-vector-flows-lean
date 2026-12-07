@@ -1,0 +1,79 @@
+name: Validate qualified BASE proof f409
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/jain-f409-base-qualified.yml'
+      - 'ci/base_qualified/**'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: jain-f409-base-qualified-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  base-qualified:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.head_ref == 'codex/validate-base-qualified-cache-20261207-f409' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.ref == 'main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    env:
+      F409_HELPER_ROOT: ${{ github.workspace }}/controls
+      F409_PROOF_CHECKOUT: ${{ github.workspace }}/proof
+      F409_SCOPE_SHA256: 089f6808ad6b1057a3a121e3ebdb926c6bf48abd63548360671c9c4b95850ceb
+      F409_CONTROL_MANIFEST_SHA256: bc18c0062aaf19c4cb0d7e2949f217005acf58bd46b4ecfaf32a3b32d8a921a5
+      CONSERVATION_CI_BASE: /workspace/scratch/33b22a72589c
+      CONSERVATION_CI_TOOLCHAIN: /workspace/scratch/5fb2342231f8-bootstrap/toolchain/lean-4.36.0-linux
+      CONSERVATION_CI_SHARED_REPO: /workspace/scratch/33b22a72589c/unit-vector-flows-lean
+    steps:
+      - name: Check out exact disposable helper head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: controls
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Check out immutable original-action proof
+        uses: actions/checkout@v4
+        with:
+          ref: ff2485348e2aee427a15a30665d4c000b6b720f0
+          path: proof
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check bounded control rejection cases
+        working-directory: controls/ci/base_qualified
+        run: python3 -m unittest -v test_controls
+      - name: Prepare exact logical paths and compiler
+        id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 controls/ci/base_qualified/prepare.py
+      - name: Restore exact pinned official external outputs
+        run: python3 /workspace/scratch/33b22a72589c/build/bootstrap_external.py
+      - name: Authenticate original raw checkpoint on hosted disk
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 /workspace/scratch/33b22a72589c/build/restore_raw.py
+      - name: Qualify full namespace and replay only frozen dependencies
+        run: python3 /workspace/scratch/33b22a72589c/build/qualify_namespace.py
+      - name: Freshly compile all owned roots, exhaustive Audit and Consumer
+        run: python3 /workspace/scratch/33b22a72589c/build/validate.py
+      - name: Preserve evidence and bounded progress after failure or success
+        if: always() && steps.prepare.outcome == 'success'
+        run: python3 /workspace/scratch/33b22a72589c/build/export_evidence.py
+      - name: Upload exact evidence for independent review
+        if: always() && steps.prepare.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: jain-f409-base-qualified-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /workspace/scratch/33b22a72589c/build/evidence-f409
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 14
