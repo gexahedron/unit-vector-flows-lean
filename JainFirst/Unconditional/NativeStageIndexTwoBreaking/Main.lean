@@ -103,8 +103,7 @@ theorem exists_indexTwo_retained_breaking
         (fderiv ℝ (selectedSection G φ P hw hs (B.chain.level i)).chart.sectionMap 0).index = 2) ∧
       (B.chain.length = 2 → ∀ i,
         (fderiv ℝ (selectedSection G φ P hw hs (B.chain.level i)).chart.sectionMap 0).index = 1 ∧
-        IsOpen ({stripPoint (P.data stage) (B.chain.chord i.succ) (B.chain.chord i.castSucc)
-          ⟨B.chain.level i, B.chain.nonstationary i⟩} :
+        IsOpen ({(stripPoint (P.data stage) (B.chain.chord i.succ) (B.chain.chord i.castSucc) ⟨B.chain.level i, B.chain.nonstationary i⟩)} :
             Set (Floer.StripModuli (B.chain.chord i.succ) (B.chain.chord i.castSucc)))) := by
   obtain ⟨hEnergy, hN, _, _, hCount, hSingle, hDouble⟩ :=
     profile_index_two_data G φ P hw hRegular hs u hk hu p hLevels hZ
