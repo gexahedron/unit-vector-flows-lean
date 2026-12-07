@@ -75,17 +75,20 @@ variable {CO : StageCorrectionFamily P hw}
   (KO : NativeOrdinaryCoherentCollar.CollarFamily CO)
   (KS : NativeTrineCoherentCollar.CollarFamily CS hδ')
 
+omit [DecidableEq V] in
 /-- Both complete carriers use exactly the same enlarged threshold. -/
 theorem commonOf_necks :
     (commonOf KO KS).ordinary.neck = max KO.neck KS.neck ∧
       (commonOf KO KS).trine.neck = max KO.neck KS.neck := ⟨rfl, rfl⟩
 
+omit [DecidableEq V] in
 /-- The simultaneous assembly retains the literal ordinary native map. -/
 theorem commonOf_ordinary_nativeStrip (b : AllStageBrokenConfigurations G φ P)
     (t : Ioo (0 : ℝ) (1 / max KO.neck KS.neck)) :
     (commonOf KO KS).ordinary.nativeStrip b t =
       KO.nativeStrip b (KO.restrictParameter (max KO.neck KS.neck) (le_max_left _ _) t) := rfl
 
+omit [DecidableEq V] in
 /-- The simultaneous assembly retains the literal local-S native map. -/
 theorem commonOf_trine_nativeStrip (b : TrineHeightBrokenConfigurations (F.data a))
     (t : Ioo (0 : ℝ) (1 / max KO.neck KS.neck)) :
