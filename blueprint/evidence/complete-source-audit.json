@@ -3161,19 +3161,21 @@
       ]
     },
     "cross-block-equation--broken-end-weights": {
-      "nodeSha256": "bd005fea39a7881080edd4c1694861de159b64f3894f36a54f561b11feb93c35",
+      "nodeSha256": "011bef09a85734a587f8875d84118b3250e2970d1ff587e3b25958e0111f22c9",
       "reviewBasis": [
         "edge_b",
         "evidence/native-cylindrical-broken-weights.json",
         "evidence/2026-12-06-native-cylindrical-broken-weights-review.md",
-        "retainedCylindricalProfileMass"
+        "retainedCylindricalProfileMass",
+        "evidence/selected-cylindrical-broken-weights.json",
+        "evidence/selected-cylindrical-broken-weights-action-review.md"
       ],
       "sourceChecks": [
         {
           "path": "JainFirst/Pairwise/NativeGraphFiniteSelectedBreakWeights.lean",
           "declaration": "actualStage_selected_finite_energy_and_unitMonomial",
           "line": 56,
-          "materialHypotheses": "Selected actual compact-stage finite chain weight law, not actual cylindrical cross-block boundary application; current action stays Open."
+          "materialHypotheses": "Selected actual compact-stage finite chain weight law, not actual cylindrical cross-block boundary application; supporting compact-stage result only."
         },
         {
           "path": "JainFirst/Floer/CompactControlledSquareHomotopy.lean",
@@ -3240,6 +3242,34 @@
           "sourceSha256": "ec573614ef71cde716ddf856c57a1b18f8f767941e40bf7dfd71b838fe209297",
           "declaration": "retained_crossIncoming_original_exponents_of_energyIndex; retained_crossIncoming_original_weights_of_energyIndex",
           "materialHypotheses": "Same original datum, full chords and physical selections. Actual energy–index identity and mass are supplied; final selected exclusion uses the one original selector. Only the coefficient corollaries retain their actual supplied-profile/regularity premises."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalSelectedBrokenWeightsCuts.lean",
+          "declaration": "exists_prescribed_finite_class_subsequence",
+          "line": 180,
+          "sourceSha256": "039a7ea61f7461aa4a1024434c9790a62938e0613f532a99bc186607d16b1758",
+          "materialHypotheses": "Same prescribed finite levels and full matched chords; zero Hamiltonian, symplectic form, isometric ambient immersion, a compact source image window with an energy bound, closed Lagrangian labels with discrete intersection and actual square neighborhood retractions. Compact-window physical convergence, ordered centers and complementary local mass yield growing physical cuts, complete necks and the original class identity on a further strict subsequence."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalSelectedBrokenWeightsCore.lean",
+          "declaration": "eventually_polygonClass_eq_add_of_stripBrokenConverges",
+          "line": 164,
+          "sourceSha256": "bc95a15c1d8ad08295f2176cc82de761083ae32b8bc77800ef9c5c7795e58458",
+          "materialHypotheses": "The class-free geometric breaking into the same prescribed nonstationary pair, original full-index-two sequence with distinct exterior chords, same selected physical family, original energy-index identity, mass and regularity. The generic geometry is a compact all-strip image window, zero Hamiltonian, closed Lagrangian labels, finite complete chords and literal tangent transversality. Derives profiles/center capture/small mass and eventual class equality on the whole sequence."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalSelectedBrokenWeightsRetained.lean",
+          "declaration": "retained_crossIncoming_original_weights_of_stripBrokenConverges",
+          "line": 163,
+          "sourceSha256": "619285d0a99131529022f2bcca91545fe09fe91ff92f27adce75aebde1480080",
+          "materialHypotheses": "The literal retained incoming member, stage edge notin s and same selection, full-index-two source with CrossIncomingEnds and the same prescribed nonstationary pair satisfying class-free StripBrokenConverges. Derives all original geometry, energy-index and mass inputs; regularity is the sole analytic premise and is supplied by the selected consumer. Original native quotient weights and inverse circulation are preserved."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalSelectedBrokenWeights.lean",
+          "declaration": "select_originalPacket_regularCylindricalMembers_brokenWeights",
+          "line": 162,
+          "sourceSha256": "e10831e86e544a96b03cee64b49ffe9c2670c4005bcf18ab1e58b202d5af7230",
+          "materialHypotheses": "Calls the original selector once and retains every witness. All required stages, original full chords, full-index-two source sequences, prescribed nonstationary geometric broken pairs and original coefficient characters are covered. No standalone hEI/hMass/hReg, profile, order, small-mass, class or coefficient premise."
         }
       ]
     },
@@ -12351,9 +12381,11 @@
       ]
     },
     "nonlinear-estimates": {
-      "nodeSha256": "6ff770fff35cf8a2fe60641d05a90c901c5b9b3cc7bf5e0c38de19a60b2d9985",
+      "nodeSha256": "d629000b5c59200ac470b56b487abe2d3d3f082665a41bc17792a5394c8193c7",
       "reviewBasis": [
-        "compactness_gluing"
+        "compactness_gluing",
+        "evidence/selected-cylindrical-broken-weights.json",
+        "evidence/selected-cylindrical-broken-weights-action-review.md"
       ],
       "sourceChecks": [
         {
@@ -12369,6 +12401,20 @@
           "line": 43,
           "materialHypotheses": "Only two matching trine strips, fixed splice data and eventual packets; not a marked-disc face residual.",
           "sourceSha256": "b3ff445ad02fd1b509a78728ef04a890f8c4508e1a14fc3801c64e734f2083d1"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscNonlinear/Scale.lean",
+          "declaration": "exists_scaleFactor_mul_fderiv_le",
+          "line": 211,
+          "sourceSha256": "627bf27ecc232023130c54df5c68ae6d1016a866bcdd7caffbd5f9c764ed6903",
+          "materialHypotheses": "The original insertion cutoff and coordinate; one constant before side, node and 0 < epsilon <= 1 on the closed strip. No uniform Sobolev or nonlinear remainder conclusion."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscNonlinear/PhysicalJets.lean",
+          "declaration": "exists_common_scaled_physicalHorizontalDerivative_bound",
+          "line": 171,
+          "sourceSha256": "dbf52cb0868a75be6941f2ccd7242a5201b00102060360ce497601a2a8823aaa",
+          "materialHypotheses": "Fixed compact boundaryless target with finite-dimensional model and a nondegenerate form; finite family of actual attached smooth discs, their own original data, full chords, sides and Hamiltonian flows, in the datum tame metric on the open strip. No continuous-moduli-family uniformity or completed nonlinear chart is assumed or asserted."
         }
       ]
     },
@@ -50964,7 +51010,16 @@
     "blueprint/evidence/selected-stage-zero-recovery.referee.md": "691dd3cd84890d69c5c267bfebf288c6c852256fff0fcb4e6e2a3b638d81c5c0",
     "blueprint/evidence/trine-restored-equation.json": "aec6da53c79d5227b79af6b91d32072b386fb0954660101f57dfac3040e51a24",
     "blueprint/evidence/trine-restored-equation.need-review.json": "73c2c293d703153a5b14e23b4e9215351b178d5f0f49f34594eb2de53af0cfc6",
-    "blueprint/evidence/trine-restored-equation.referee.md": "de2c82a42f5bf6f4f9f1a71c0de79664468327c238ce370f5581f7113729102b"
+    "blueprint/evidence/trine-restored-equation.referee.md": "de2c82a42f5bf6f4f9f1a71c0de79664468327c238ce370f5581f7113729102b",
+    "JainFirst/Pairwise/NativeCylindricalSelectedBrokenWeights.lean": "e10831e86e544a96b03cee64b49ffe9c2670c4005bcf18ab1e58b202d5af7230",
+    "JainFirst/Pairwise/NativeCylindricalSelectedBrokenWeightsAudit.lean": "e5c424c553f6b50f6e401e11915b48967aa1d4eb4795be1c8fd399a31acc7755",
+    "JainFirst/Pairwise/NativeCylindricalSelectedBrokenWeightsCore.lean": "bc95a15c1d8ad08295f2176cc82de761083ae32b8bc77800ef9c5c7795e58458",
+    "JainFirst/Pairwise/NativeCylindricalSelectedBrokenWeightsCuts.lean": "039a7ea61f7461aa4a1024434c9790a62938e0613f532a99bc186607d16b1758",
+    "JainFirst/Pairwise/NativeCylindricalSelectedBrokenWeightsRetained.lean": "619285d0a99131529022f2bcca91545fe09fe91ff92f27adce75aebde1480080",
+    "JainFirst/Unconditional/DiscNonlinear/PhysicalJets.lean": "dbf52cb0868a75be6941f2ccd7242a5201b00102060360ce497601a2a8823aaa",
+    "JainFirst/Unconditional/DiscNonlinear/PhysicalJetsAudit.lean": "dc22ff66c009cd04959773e2b03769d734b7da39543172d9678c0f6f510b7f23",
+    "JainFirst/Unconditional/DiscNonlinear/Scale.lean": "627bf27ecc232023130c54df5c68ae6d1016a866bcdd7caffbd5f9c764ed6903",
+    "JainFirst/Unconditional/DiscNonlinear/ScaleAudit.lean": "1f31c4fd79ec1d7b6637850774ccee9437bee28ea22d23a5cb8f53e581cec884"
   },
   "stageCoherentCorrections": {
     "date": "2026-12-06",
@@ -51181,8 +51236,8 @@
     "previousRecords": "atomic/history/stationary-index-zero-before.json"
   },
   "statusCounts": {
-    "proved": 544,
-    "open": 62,
+    "proved": 545,
+    "open": 61,
     "conditional": 3
   },
   "trineCoherentCorrections": {
@@ -51205,5 +51260,36 @@
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/trine-coherent-corrections-before.json"
   },
-  "verificationBoundary": "Source declarations, material hypotheses, inputs/consumers, selected witnesses and proof relevance reviewed. Recorded compiler evidence was not replaced by a fresh whole-project build. Imported compact-window jets retain their aggregate-only verification provenance."
+  "verificationBoundary": "Source declarations, material hypotheses, inputs/consumers, selected witnesses and proof relevance reviewed. Recorded compiler evidence was not replaced by a fresh whole-project build. Imported compact-window jets retain their aggregate-only verification provenance.",
+  "selectedCylindricalBrokenWeightsAndDiscScale": {
+    "date": "2026-12-07",
+    "actions": [
+      "cross-block-equation--broken-end-weights",
+      "nonlinear-estimates"
+    ],
+    "statusChanges": {
+      "cross-block-equation--broken-end-weights": "open -> proved"
+    },
+    "statusUnchanged": {
+      "nonlinear-estimates": "open"
+    },
+    "addedActions": [],
+    "retiredActions": [],
+    "arrowsAdded": 0,
+    "previousRecords": "atomic/history/selected-broken-weights-db7a-before.json",
+    "proofSourceCommit": "9f7d01f222d062c9c1b00f3b84a7e595852b970e",
+    "acceptance": "evidence/selected-cylindrical-broken-weights.json",
+    "sourceSha256": {
+      "JainFirst/Pairwise/NativeCylindricalSelectedBrokenWeights.lean": "e10831e86e544a96b03cee64b49ffe9c2670c4005bcf18ab1e58b202d5af7230",
+      "JainFirst/Pairwise/NativeCylindricalSelectedBrokenWeightsAudit.lean": "e5c424c553f6b50f6e401e11915b48967aa1d4eb4795be1c8fd399a31acc7755",
+      "JainFirst/Pairwise/NativeCylindricalSelectedBrokenWeightsCore.lean": "bc95a15c1d8ad08295f2176cc82de761083ae32b8bc77800ef9c5c7795e58458",
+      "JainFirst/Pairwise/NativeCylindricalSelectedBrokenWeightsCuts.lean": "039a7ea61f7461aa4a1024434c9790a62938e0613f532a99bc186607d16b1758",
+      "JainFirst/Pairwise/NativeCylindricalSelectedBrokenWeightsRetained.lean": "619285d0a99131529022f2bcca91545fe09fe91ff92f27adce75aebde1480080",
+      "JainFirst/Unconditional/DiscNonlinear/PhysicalJets.lean": "dbf52cb0868a75be6941f2ccd7242a5201b00102060360ce497601a2a8823aaa",
+      "JainFirst/Unconditional/DiscNonlinear/PhysicalJetsAudit.lean": "dc22ff66c009cd04959773e2b03769d734b7da39543172d9678c0f6f510b7f23",
+      "JainFirst/Unconditional/DiscNonlinear/Scale.lean": "627bf27ecc232023130c54df5c68ae6d1016a866bcdd7caffbd5f9c764ed6903",
+      "JainFirst/Unconditional/DiscNonlinear/ScaleAudit.lean": "1f31c4fd79ec1d7b6637850774ccee9437bee28ea22d23a5cb8f53e581cec884"
+    },
+    "scope": "Close the unchanged actual cross-block broken coefficient law; record explicit disc-scale and actual physical-jet support while preserving the full nonlinear remainder action as Open. Existing Lean sources, manuscript, node titles/statements/prerequisites and frozen layout are unchanged."
+  }
 }

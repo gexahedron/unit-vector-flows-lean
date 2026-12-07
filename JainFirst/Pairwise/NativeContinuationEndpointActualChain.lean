@@ -4,6 +4,7 @@ public import JainFirst.Floer.SignedSquareClassCore
 public import JainFirst.StripRelativeClassSmooth
 import all JainFirst.Floer.StripClassCore
 import all JainFirst.RelativeEvaluationCore
+import all JainFirst.StripRelativeClassSquareCore
 
 /-!
 # The relative chain of the actual capped finite window
@@ -154,6 +155,7 @@ def polygonClass : PolygonClass (TopCat.of M) L :=
     signedSquareClass L false true C.positiveSquare
       (fun s ↦ C.positive_lower s) (fun s ↦ C.positive_upper s)
 
+omit [IsManifold I ∞ M] in
 /-- This relative class is represented by the actual smooth ambient chain
 and the literal labelled boundary chains, rather than a new abstract witness. -/
 theorem polygonClass_eq_ofChains :
@@ -177,6 +179,7 @@ theorem polygonClass_eq_ofChains :
     PolygonClass.ofChains, map_sub, map_add]
   abel
 
+omit [IsManifold I ∞ M] in
 /-- Both internal full-path seams cancel. The only remaining ends are the
 positive and negative cap centres, with their original labelled corners. -/
 theorem polygonClass_boundary :
