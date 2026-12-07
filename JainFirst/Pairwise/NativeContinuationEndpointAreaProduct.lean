@@ -51,6 +51,7 @@ theorem differentiable_endpointCapPlane {cap : Point → M}
     (hcap : ContMDiff P I ∞ cap) : Differentiable ℝ (endpointCapPlane cap) :=
   (contDiff_endpointCapPlane hcap).differentiable (by simp)
 
+omit [Fintype D] in
 /-- Reassociation of the native target does not alter the planar shear. -/
 theorem endpointCapPlane_endpointShearedCap (r : ℝ) (cap : Point → M) :
     endpointCapPlane (endpointShearedCap W r cap) =
