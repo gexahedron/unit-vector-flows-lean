@@ -1,0 +1,88 @@
+name: Reproduce and publish reviewed blueprint metadata (04dd)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/blueprint-build-publish-04dd.yml'
+      - '.github/scripts/blueprint-build-publish-04dd.py'
+      - '.github/scripts/blueprint-build-publish-04dd.json'
+      - '.github/scripts/apply-accepted-metadata-04dd.cjs'
+
+permissions: {}
+
+concurrency:
+  group: blueprint-build-publish-04dd-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: >-
+      github.repository == 'gexahedron/unit-vector-flows-lean' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'codex/blueprint-build-helper-20261206-04dd'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - name: Check out the exact reviewed helper
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: helper
+          persist-credentials: false
+      - name: Validate the enabled exact publication pins
+        id: config
+        run: python3 helper/.github/scripts/blueprint-build-publish-04dd.py validate
+      - name: Check out the immutable integration snapshot
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ steps.config.outputs.target_commit }}
+          path: target
+          persist-credentials: false
+      - name: Check out the immutable reviewed metadata transform
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ steps.config.outputs.transform_commit }}
+          path: transform
+          persist-credentials: false
+      - name: Reproduce exact metadata and run the actual normal builder without a GitHub token
+        run: python3 helper/.github/scripts/blueprint-build-publish-04dd.py build --source target --transform transform --output generated
+      - name: Preserve only the reviewed outputs and same-run receipt
+        id: upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: blueprint-build-04dd-${{ github.run_id }}-${{ github.run_attempt }}
+          path: generated/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    if: >-
+      needs.build.result == 'success' &&
+      github.repository == 'gexahedron/unit-vector-flows-lean' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'codex/blueprint-build-helper-20261206-04dd'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Check out the same exact reviewed helper
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: helper
+          persist-credentials: false
+      - name: Authenticate this run's artifact and create only the isolated metadata ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+          BUILD_ARTIFACT_DIGEST: ${{ needs.build.outputs.artifact_digest }}
+        run: python3 helper/.github/scripts/blueprint-build-publish-04dd.py publish
