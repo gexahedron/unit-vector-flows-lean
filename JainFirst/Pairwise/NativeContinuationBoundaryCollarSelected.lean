@@ -1,6 +1,6 @@
 module
 
-public import JainFirst.Pairwise.NativeContinuationBoundaryCollarCore
+public import JainFirst.Pairwise.NativeContinuationBoundaryCollar
 public import JainFirst.Pairwise.NativeCylindricalSelectedComparisonInterfaces
 public import JainFirst.Pairwise.NativeSelectedContinuationSectionGauge
 import all JainFirst.Floer.ContinuationCore
@@ -135,5 +135,30 @@ theorem continuous_selectedCollar : Continuous (selectedCollar u) :=
     (contDiff_cylindricalTestProfile W.H (-W.C - 2)).continuous
     (continuous_movingBoundaryClock forward)
     (u.map.continuous.comp (continuous_id.prodMk continuous_const))
+
+
+/-- The selected band is definitionally the generic native collar of this u. -/
+theorem selectedCollar_eq_native (q : ChordInterval × ℝ) :
+    selectedCollar u q =
+      nativeCollar W.outgoingProfile W.incomingProfile
+        (movingBoundaryClock forward) u q := rfl
+
+/-- All full-product components of the actual selected collar are smooth in
+physical coordinates, including its seam and fixed side. -/
+theorem contMDiff_selectedCollar :
+    ContMDiff 𝓘(ℝ, ℝ × ℝ)
+      (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod
+        (sphereProductModel (RemainingDart edge))) ∞
+      (fun q : ℝ × ℝ ↦ selectedCollar u (stripParameter q.1, q.2)) := by
+  have heq : (fun q : ℝ × ℝ ↦ selectedCollar u (stripParameter q.1, q.2)) =
+      physicalCollar W.outgoingProfile W.incomingProfile (movingBoundaryClock forward) u := by
+    funext q
+    exact (physicalCollar_eq_native W.outgoingProfile W.incomingProfile
+      (movingBoundaryClock forward) u q).symm
+  rw [heq]
+  exact contMDiff_physicalCollar
+    (contDiff_cylindricalTestProfile W.H (W.C + 1))
+    (contDiff_cylindricalTestProfile W.H (-W.C - 2))
+    (contDiff_movingBoundaryClock_stripParameter forward) u
 
 end JainFirst.Pairwise.NativeContinuationBoundaryCollar
