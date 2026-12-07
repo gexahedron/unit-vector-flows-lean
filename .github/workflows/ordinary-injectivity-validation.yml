@@ -127,7 +127,10 @@ jobs:
                   old['path'] == pin['old_validation_workflow_path'] and
                   old['head_sha'] == pin['head_sha'] and old['status'] == 'completed' and
                   old['conclusion'] == 'skipped', 'The old proof validator was not skipped')
-          log = raw(f"actions/jobs/{pin['job_id']}/logs").decode('utf-8')
+          # Capture these authenticated bytes without rendering remote control sequences.
+          log = subprocess.check_output([
+              'gh', 'api', '--allow-escape-sequences',
+              prefix + f"actions/jobs/{pin['job_id']}/logs"]).decode('utf-8')
           encoded = log.encode('utf-8')
           require(len(encoded) == pin['decoded_job_log_utf8_bytes'] and
                   hashlib.sha256(encoded).hexdigest() == pin['decoded_job_log_sha256'],
