@@ -68,8 +68,12 @@ theorem exists_frameInverse_uniform_bound
   refine ContinuousLinearMap.opNorm_le_bound _ hK.le fun x ↦ ?_
   change ‖tangentSpaceCastModel Iₛ (stripMap (C.chart.map 0) w)
     ((C.chart.frame 0 w).symm x)‖ ≤ K * ‖x‖
-  simpa only [ContinuousLinearEquiv.apply_symm_apply] using
+  have h :=
     (hframe 0 C.tube.zero_mem_region w hw ((C.chart.frame 0 w).symm x)).2
+  change ‖tangentSpaceCastModel Iₛ (stripMap (C.chart.map 0) w)
+    ((C.chart.frame 0 w).symm x)‖ ≤
+      K * ‖C.chart.frame 0 w ((C.chart.frame 0 w).symm x)‖ at h
+  simpa only [ContinuousLinearEquiv.apply_symm_apply] using h
 
 /-- For a fixed brane chart point, the defined chart-reading composite
 `nodeEvaluation` is uniformly bounded over the closed strip. Its intrinsic
@@ -81,17 +85,19 @@ theorem exists_nodeEvaluation_uniform_bound
       ‖nodeEvaluation G φ C B y w hw‖ ≤ K := by
   obtain ⟨K, hK, hframe⟩ := exists_frameInverse_uniform_bound G φ C
   refine ⟨‖braneChartReading B y‖ * (K * ‖C.tube.value‖),
-    mul_nonneg (norm_nonneg _) (mul_nonneg hK.le (norm_nonneg _)), ?_⟩
+    mul_nonneg (braneChartReading B y).opNorm_nonneg
+      (mul_nonneg hK.le C.tube.value.opNorm_nonneg), ?_⟩
   intro w hw
   exact (norm_nodeEvaluation_le G φ C B y w hw).trans
     (mul_le_mul_of_nonneg_left
-      (mul_le_mul_of_nonneg_right (hframe w hw) (norm_nonneg _)) (norm_nonneg _))
+      (mul_le_mul_of_nonneg_right (hframe w hw) C.tube.value.opNorm_nonneg)
+      (braneChartReading B y).opNorm_nonneg)
 
 end PhysicalSection
 
 section OrdinaryFace
 
-variable [DecidableEq V] {axes : Dart E → Vec3} {εL : ℝ}
+variable {axes : Dart E → Vec3} {εL : ℝ}
   {F : TrineAmbient.TrineKleinHilbertHeightFamily εL} {aL : HilbertParameters}
 
 /-- For a fixed brane chart point `y`, the retained stationary section's
