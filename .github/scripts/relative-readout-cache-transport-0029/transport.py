@@ -19,6 +19,7 @@ import shutil
 import stat
 import subprocess
 import tarfile
+import time
 import zipfile
 
 HERE = Path(__file__).resolve().parent
@@ -128,6 +129,35 @@ def api(path):
     return json.loads(subprocess.check_output(["gh", "api", "repos/" + REPO + "/" + path], text=True))
 
 
+def download_checkpoint(archive):
+    """Retry only temporary transport failures; every success still needs its hash."""
+    command = ["gh", "api", "repos/" + REPO + "/actions/artifacts/"
+               + str(SPEC["artifact_id"]) + "/zip"]
+    for attempt in range(1, 5):
+        try:
+            with archive.open("wb") as output:
+                result = subprocess.run(command, stdout=output, stderr=subprocess.PIPE, timeout=300)
+            if result.returncode == 0:
+                return
+            error = result.stderr.decode("utf-8", errors="replace")
+            status = re.search(r"HTTP (\d{3})\b", error)
+            retryable = (status is not None and (status.group(1) in {"408", "429"}
+                         or status.group(1).startswith("5")))
+            retryable = retryable or (status is None and bool(re.search(
+                r"EOF|connection reset|TLS handshake timeout|i/o timeout|context deadline exceeded",
+                error, flags=re.IGNORECASE)))
+            reason = "HTTP " + status.group(1) if status else "transport failure"
+        except subprocess.TimeoutExpired:
+            retryable = True
+            reason = "300 second timeout"
+        require(retryable and attempt < 4,
+                "Original checkpoint download failed on attempt " + str(attempt) + ": " + reason)
+        archive.unlink(missing_ok=True)
+        print("Retrying original checkpoint download after " + reason
+              + "; completed attempt " + str(attempt), flush=True)
+        time.sleep(2 ** attempt)
+
+
 def verify_external_sources(proof, bindings, meta):
     """Check both package source files at the revisions in the pinned manifest."""
     packages = {p["name"]: p for p in json.loads((proof / "lake-manifest.json").read_text())["packages"]}
@@ -225,9 +255,7 @@ def main():
     write_json(meta / "producer-run.json", producer)
     shutil.copyfile(HERE / "selection.json", meta / "selection.json")
     archive = work / "original.zip"
-    with archive.open("xb") as output:
-        subprocess.run(["gh", "api", "repos/" + REPO + "/actions/artifacts/"
-                        + str(SPEC["artifact_id"]) + "/zip"], stdout=output, check=True)
+    download_checkpoint(archive)
     require(archive.stat().st_size == SPEC["provider_size_bytes"]
             and sha(archive) == SPEC["provider_sha256"], "Original ZIP bytes differ")
     zip_names = {"archive.json", "inventory.json", "project-checkpoint.tar.gz"}
