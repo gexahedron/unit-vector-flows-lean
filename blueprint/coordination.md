@@ -1,6 +1,6 @@
 ## Current coordination after the complete source audit
 
-Active Quadradot broken-collar parameter-limit lane (7 Dec): CLAIMED exactly `collar-coverage--broken-collar-parameter-limit`. Use the quantitative coverage and injectivity of the SAME original ordinary and local-S punctured collars to prove that fully convergent native collar sequences have reciprocal-neck parameters tending to zero. No change to the original weight/corrections and no assumption at the excluded far endpoint. No claim on downstream compactification or forward native convergence.
+Completed Quadradot broken-collar parameter-limit lane: RELEASED `collar-coverage--broken-collar-parameter-limit`. Full native convergence forces the parameter of each same original collar to tend to zero. [Acceptance](evidence/native-breaking-face-parameter-limit.json).
 
 Completed Quadradot breaking-face assembly lane: RELEASED `collar-coverage`. The actual original ordinary and local-S collars cover nearby native strip classes past each specified neck. [Acceptance](evidence/native-breaking-face-coverage.json).
 
