@@ -1,0 +1,77 @@
+name: Independent completed continuation evidence review
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/continuation-universal-evidence-review.yml'
+      - '.github/scripts/continuation-universal-evidence-review/**'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-universal-evidence-215c-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.head_ref == 'codex/continuation-universal-evidence-review-20261206-215c' && github.event.pull_request.head.repo.full_name == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out the exact reviewed verifier head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: reviewer
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Check Python syntax without running a compiler
+        run: |
+          python3 -m py_compile reviewer/.github/scripts/continuation-universal-evidence-review/review.py reviewer/.github/scripts/continuation-universal-evidence-review/prepare_review.py reviewer/.github/scripts/continuation-universal-evidence-review/emit_files.py
+      - name: Authenticate the pinned completed producer and download its small evidence artifact
+        id: producer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u reviewer/.github/scripts/continuation-universal-evidence-review/prepare_review.py
+      - name: Check out the immutable proof source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ steps.producer.outputs.proof_source_commit }}
+          path: proof
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Check out the immutable producer helper
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ steps.producer.outputs.producer_helper_commit }}
+          path: producer-helper
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Read the exact source-replay baseline
+        run: git -C proof fetch --depth=1 --no-tags origin 1cabafaff1e8a0c9833e419511dd08a774218a27
+      - name: Independently verify all bytes, sources, receipts and audit before preserving evidence
+        run: |
+          python3 -u reviewer/.github/scripts/continuation-universal-evidence-review/review.py \
+            --pin reviewer/.github/scripts/continuation-universal-evidence-review/expected-review.json \
+            --provider "$RUNNER_TEMP/continuation-universal-evidence-review/provider.json" \
+            --evidence "$RUNNER_TEMP/continuation-universal-evidence-review/evidence.zip" \
+            --repo proof --bundle producer-helper \
+            --output "$RUNNER_TEMP/continuation-universal-reviewed-output"
+      - name: Export bounded exact repository-ready files for independent root verification
+        run: |
+          python3 -u reviewer/.github/scripts/continuation-universal-evidence-review/emit_files.py \
+            --root "$RUNNER_TEMP/continuation-universal-reviewed-output" \
+            --paths "$RUNNER_TEMP/continuation-universal-reviewed-output/paths.json" \
+            --context "$RUNNER_TEMP/continuation-universal-reviewed-output/context.json"
+      - name: Preserve the small independently reviewed evidence bundle
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: continuation-universal-reviewed-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/continuation-universal-reviewed-output/blueprint/evidence/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 9
