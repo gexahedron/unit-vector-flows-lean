@@ -62,8 +62,7 @@ private theorem integral_planeAreaDensity_affine_transition_within
     form.val (F z) ![mfderivWithin P I F Ω z (1, 0),
       mfderivWithin P I F Ω z (0, 1)]
   have hd (r : ℝ) : HasDerivAt (fun x : ℝ ↦ a + (b - a) * x) (b - a) r := by
-    simpa only [mul_one] using
-      ((hasDerivAt_id r).const_mul (b - a)).const_add a
+    exact (hasDerivAt_const_mul (x := r) (b - a)).const_add a
   have hmono : StrictMonoOn (fun x : ℝ ↦ a + (b - a) * x) T := by
     intro x _ y _ hxy
     simpa only [add_comm] using

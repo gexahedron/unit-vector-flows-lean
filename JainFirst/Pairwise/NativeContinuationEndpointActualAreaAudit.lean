@@ -23,6 +23,7 @@ whole-strip class identification remains a separate action.
 open Lean Elab Command
 
 run_cmd do
+  IO.eprintln "ENDPOINT_AREA_AUDIT_PROGRESS imported"
   let env ← getEnv
   let fullEnv := env.setExporting false
   let publicEnv := env.setExporting true
@@ -123,15 +124,21 @@ run_cmd do
         ("type_fingerprint", toJson ((hash info.type).toNat)),
         ("type", toJson renderedType)]
       logInfo m!"ACTUAL_CONTINUATION_ENDPOINT_AREA_PUBLIC {row.compress}"
+  IO.eprintln "ENDPOINT_AREA_AUDIT_PROGRESS public_heads_checked"
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut allNames : Array Name := #[]
   let mut observedAxioms : Array Name := #[]
-  for owner in owners do
-    let names := (fullEnv.constants.fold (init := #[]) fun acc name _ ↦
+  -- Keep the exact actual-origin domain while scanning the full environment once.
+  let ownedNames := fullEnv.constants.fold (init := (#[] : Array (Name × Name)))
+    fun acc name _ ↦
       match fullEnv.getModuleIdxFor? name with
       | none => acc
       | some idx =>
-        if fullEnv.header.moduleNames[idx.toNat]! == owner then acc.push name else acc).qsort Name.quickLt
+        let owner := fullEnv.header.moduleNames[idx.toNat]!
+        if owners.contains owner then acc.push (owner, name) else acc
+  IO.eprintln s!"ENDPOINT_AREA_AUDIT_PROGRESS origins_enumerated {ownedNames.size}"
+  for owner in owners do
+    let names := ((ownedNames.filter (fun row ↦ row.1 == owner)).map Prod.snd).qsort Name.quickLt
     if names.isEmpty then
       throwError m!"Actual continuation endpoint-area actual-origin inventory is empty: {owner}"
     let mut moduleAxioms : Array Name := #[]
@@ -170,6 +177,7 @@ run_cmd do
       ("required_inductives", toJson ((moduleRequired.filter (fun row ↦ row.2.2 == "inductive")).size)),
       ("distinct_axioms", toJson ((moduleAxioms.qsort Name.quickLt).map Name.toString))]
     logInfo m!"ACTUAL_CONTINUATION_ENDPOINT_AREA_ORIGIN {summary.compress}"
+    IO.eprintln s!"ENDPOINT_AREA_AUDIT_PROGRESS owner_checked {owner}"
   let summary := Json.mkObj [
     ("modules", toJson owners.size),
     ("declarations", toJson allNames.size),
