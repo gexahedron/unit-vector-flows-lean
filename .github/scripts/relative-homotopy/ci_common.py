@@ -16,8 +16,9 @@ BASELINE='1cabafaff1e8a0c9833e419511dd08a774218a27'
 BASELINE_DAG='e9ac5bb44689935cf4003877ed00ab420ff7f910f30d0d664395ba8b71161d9d'
 HEAD_BRANCH='codex/relative-homotopy-validation-20261207-f785'
 BASE_BRANCH='main'
-# Exact early diagnostic targets are pinned; final action acceptance is impossible here.
-EXPECTED_TARGETS = ["JainFirst.Pairwise.NativeRelativeContinuationScale","JainFirst.Pairwise.NativeRelativeContinuationPerturbation","JainFirst.Pairwise.NativeRelativeContinuationCompactCore","JainFirst.Pairwise.NativeRelativeContinuationCompact","JainFirst.Pairwise.NativeRelativeContinuationCompactSelected","JainFirst.Pairwise.NativeRelativeContinuationWindows","JainFirst.Pairwise.NativeRelativeContinuationCompactRelative","JainFirst.Pairwise.NativeRelativeContinuationJets","JainFirst.Pairwise.NativeRelativeContinuationMovingClock","JainFirst.Pairwise.NativeRelativeContinuationMovingData","JainFirst.Pairwise.NativeRelativeContinuationMovingTracks","JainFirst.Pairwise.NativeRelativeContinuationMovingSelected","JainFirst.Pairwise.NativeRelativeContinuationDensity","JainFirst.Pairwise.NativeRelativeContinuationCompactJets","JainFirst.Pairwise.NativeRelativeContinuationMovingConfinement","JainFirst.Pairwise.NativeRelativeContinuationMovingRelative","JainFirst.Pairwise.NativeRelativeContinuationMovingJets","JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeGeometry","JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeSupport"]
+# Exact fresh implementation/audit targets and the exhaustive public API are pinned.
+EXPECTED_TARGETS = ["JainFirst.Pairwise.NativeRelativeContinuationScale","JainFirst.Pairwise.NativeRelativeContinuationPerturbation","JainFirst.Pairwise.NativeRelativeContinuationCompactCore","JainFirst.Pairwise.NativeRelativeContinuationCompact","JainFirst.Pairwise.NativeRelativeContinuationCompactSelected","JainFirst.Pairwise.NativeRelativeContinuationWindows","JainFirst.Pairwise.NativeRelativeContinuationCompactRelative","JainFirst.Pairwise.NativeRelativeContinuationJets","JainFirst.Pairwise.NativeRelativeContinuationMovingClock","JainFirst.Pairwise.NativeRelativeContinuationMovingData","JainFirst.Pairwise.NativeRelativeContinuationMovingTracks","JainFirst.Pairwise.NativeRelativeContinuationMovingSelected","JainFirst.Pairwise.NativeRelativeContinuationDensity","JainFirst.Pairwise.NativeRelativeContinuationCompactJets","JainFirst.Pairwise.NativeRelativeContinuationMovingConfinement","JainFirst.Pairwise.NativeRelativeContinuationMovingRelative","JainFirst.Pairwise.NativeRelativeContinuationMovingJets","JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeGeometry","JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeSupport","JainFirst.Pairwise.NativeRelativeContinuationTranslatedDensity","JainFirst.Pairwise.NativeRelativeContinuationAudit"]
+EXPECTED_AUDIT_SHA256 = "fdefe706b3e6f3ce70405f05074a4fc6f4406dfbf1f8fbb170e49476c04e0953"
 
 def require(ok,msg):
     if not ok:raise RuntimeError(msg)
@@ -40,13 +41,20 @@ def guard(prepared=True):
     require(len(SOURCE_HEAD)==40 and all(c in '0123456789abcdef' for c in SOURCE_HEAD),'Pin exact immutable proof source before publication')
     require(subprocess.check_output(['git','-C',str(SCRIPTS.parents[2]),'rev-parse','HEAD'],text=True).strip()
             ==event['pull_request']['head']['sha'],'Helper checkout is not the event exact head')
-    require(SPEC['validation_mode'] == 'diagnostic' and SPEC['audits'] == [],
-            'This early helper must neither perform nor claim the final action audit')
-    require(SPEC['targets'] == EXPECTED_TARGETS and len(set(EXPECTED_TARGETS)) == 19
+    require(SPEC['validation_mode'] == 'full-audit'
+            and hashlib.sha256(json.dumps(SPEC['audits'], sort_keys=True,
+                separators=(',', ':'), ensure_ascii=True).encode()).hexdigest() == EXPECTED_AUDIT_SHA256,
+            'The exact exhaustive origin/public-kind/Std3 audit inventory changed')
+    require(SPEC['targets'] == EXPECTED_TARGETS and len(set(EXPECTED_TARGETS)) == 21
             and set(SPEC['files']) == {m.replace('.', '/') + '.lean' for m in EXPECTED_TARGETS},
-            'The nineteen exact fresh diagnostic targets changed')
-    require(not (BUILD/'relative-homotopy-acceptance-candidate.json').exists(),
-            'A diagnostic-only helper must never create an acceptance candidate')
+            'The twenty implementation roots plus their fresh audit changed')
+    require(len(SPEC['audits']) == 1
+            and SPEC['audits'][0]['audit_module'] == EXPECTED_TARGETS[-1]
+            and set(SPEC['audits'][0]['required_heads']) == set(EXPECTED_TARGETS[:-1])
+            and sum(len(v) for v in SPEC['audits'][0]['required_heads'].values()) == 260,
+            'The exact twenty origins and 260 required public heads are mandatory')
+    require(not (BUILD/'relative-homotopy-diagnostic-result.json').exists(),
+            'A full-audit run must not inherit an earlier diagnostic result')
 
     if prepared:
         marker=json.loads((BASE/'.relative-homotopy-ci-owned.json').read_text())

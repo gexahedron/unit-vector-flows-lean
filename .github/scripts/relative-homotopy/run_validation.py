@@ -27,23 +27,28 @@ def main():
     require(code==0,'The strict queue failed; see retained compiler logs')
     require(all(B.local_receipt_current(m,nodes[m],True) for m in targets),'A strict target has no current exact receipt')
     replay=B.validate_source_replay_closure(nodes,set(targets))
-    guard()
-    require({p:sha(REPO/p) for p in SPEC['files']} == owned_before,
-            'Owned proof sources changed during diagnostic compilation')
-    require(SPEC['validation_mode'] == 'diagnostic' and SPEC['audits'] == [],
-            'This early compiler check must not perform or claim the final audit')
-    write_json(BUILD/'relative-homotopy-diagnostic-result.json', {
-      'schema': 'relative-homotopy-strict-diagnostic/v1',
-      'status': 'strict-diagnostic-compilation-complete-no-acceptance',
-      'proof_source_commit': SOURCE_HEAD, 'workflow_commit': os.environ['GITHUB_SHA'],
-      'workflow_sha': os.environ.get('GITHUB_WORKFLOW_SHA'),
-      'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
-      'compiler_sha256': BINARY_SHA, 'targets': targets,
-      'owned_source_sha256': owned_before, 'started_unix': start, 'finished_unix': time.time(),
-      'source_replay_validation': replay,
-      'target_receipts': {m:sha(B.RECEIPTS/(m+'.json')) for m in targets},
-      'audit_performed': False, 'acceptance_candidate_created': False,
-      'scope': 'Early fresh strict elaboration diagnostics only. Final exhaustive actual-origin/public-kind/Std3 audit, independent artifact review, mathematical contract review and blueprint acceptance remain separate.'})
+    from audit_evidence import validate_log
+    audit=[]
+    for audit_spec in SPEC['audits']:
+        audit_module=audit_spec['audit_module']
+        audit_log=B.LOGS/(audit_module+'.log')
+        audit_receipt=json.loads((B.RECEIPTS/(audit_module+'.json')).read_text())
+        require(sha(audit_log)==audit_receipt['log_sha256'],'Strict audit log differs from its compiler receipt')
+        summary=validate_log(audit_log.read_text(),audit_spec)
+        summary['audit_module']=audit_module
+        audit.append(summary)
+    write_json(BUILD/'audit-summary.json',audit)
+    guard();require({p:sha(REPO/p) for p in SPEC['files']}==owned_before,'Owned proof sources changed during validation')
+    write_json(BUILD/'relative-homotopy-acceptance-candidate.json',{
+      'schema':'relative-homotopy-hosted-candidate/v1','status':'strict-checks-complete-independent-review-required',
+      'proof_source_commit':SOURCE_HEAD,'workflow_commit':os.environ['GITHUB_SHA'],
+      'workflow_sha':os.environ.get('GITHUB_WORKFLOW_SHA'),'run_id':os.environ['GITHUB_RUN_ID'],
+      'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],'compiler_sha256':BINARY_SHA,
+      'targets':targets,'owned_source_sha256':owned_before,'started_unix':start,'finished_unix':time.time(),
+      'source_replay_validation':replay,'actual_origin_audit':audit,
+      'audit_summary_sha256':sha(BUILD/'audit-summary.json'),
+      'target_receipts':{m:sha(B.RECEIPTS/(m+'.json')) for m in targets},
+      'scope':'All listed owned roots freshly strict; unchanged inherited project receipts recursively validated; official pinned external caches are an inherited foundation. This candidate does not grant blueprint status automatically.'})
 
-if __name__ == '__main__':
-    main()
+if __name__=='__main__':main()
+

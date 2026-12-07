@@ -40,7 +40,7 @@ def validate_log(text, spec):
     require(expected_items, "At least one required exported declaration must be pinned")
     require(len({name for _, name, _ in expected_items}) == len(expected_items),
             "Required public heads are duplicated across origins")
-    require(all(kind in {"definition", "theorem"} for _, _, kind in expected_items),
+    require(all(kind in {"definition", "theorem", "inductive"} for _, _, kind in expected_items),
             "Unexpected public declaration kind")
     rows = {owner: [] for owner in expected}
     summaries = {}
@@ -121,5 +121,6 @@ def validate_log(text, spec):
         "required_public": len(expected_items),
         "required_theorems": sum(kind == "theorem" for _, _, kind in expected_items),
         "required_definitions": sum(kind == "definition" for _, _, kind in expected_items),
+        "required_inductives": sum(kind == "inductive" for _, _, kind in expected_items),
         "allowed_recursive_axioms": sorted(ALLOWED_AXIOMS),
     }
