@@ -1,0 +1,35 @@
+# Independent ordinary local-fullness original-contract review
+
+**PASS — the whole original action `gluing-uniqueness--local-fullness` follows. No mathematical issue found.** This reviews the accepted implication plus the exact new same-family injectivity application; it grants no new compiler or publication acceptance.
+
+Reviewed main: `f3407dc10bed3752031f2597d5a086facb45fb56`. Injectivity candidate: `653507215f907fd3bca795e79e83d4c6719d45c5`, checkout `/private/tmp/jain-draft-resume-pr37-20261207`. The nested node in the saved `original-current-node.json` equals the current node exactly. Computed source and evidence bindings are in `base-scope-review.json`.
+
+## Exact composition and threshold
+
+Fix the original ordinary member P, StageWeight, original local packet, AllStripsRegular, before-datum BaseModelWeightCap and retained delta<cap, source threshold S, physical slices A, and the ONE supplied coherent family K. Fix Qbase as a function of original base chords and actual strips **before** the broken-configuration carrier and neck vary.
+
+1. `NativeOrdinaryCoherentIndexApplication.lean:61–77` applies the accepted all-packet index producer to `K.toGeneral`, this fixed Qbase and the same original packet/regularity. It returns one `N_index` and index two for every original broken configuration and every neck at least `N_index`. At proper stages this is literally `selectedSection(... nativeStrip ...).linearization.index`; at the base it is literally `fderiv Qbase.chart.sectionMap Qbase.center`, with Qbase evaluated at that very recovery. No arbitrary chart-index transfer is needed.
+2. Candidate `NativeOrdinaryCoherentInjectivityApplication.lean:74–96` gives `exists_recoveredQuotient_neck_injective_above N_index`. It starts the same injectivity/nonstationarity ray at `max N_injective N_index`; it changes no zero, inverse, native recovery, weight, frame or Qbase. Its source at 60–69 obtains complete-carrier finiteness from the original packet and regularity, and uses K's original inverse-range theorem to obtain its existing physical slices (52–54).
+3. Restrict the injective map from `Ici N` to `Ioi N`. `stageNativeQuotientRay` (`NativeCoherentGluingLocalFullnessStage.lean:93–101`) is exactly that same map: `C.nativeStrip` with unchanged outer chords and the same native translation quotient. Different threshold proofs do not change dependent values.
+4. `K.continuous_nativeStrip_map_on_open_ray` (`NativeOrdinaryCoherentContinuityApplication.lean:76–82`) gives literal compactified-map continuity on this same later ray. The private accepted adapter (`AllStages.lean:60–74`) passes it through the induced strip topology, nonstationary subtype and native quotient projection. `K.toGeneral` is literally `K.family` (`StageCoherentCorrections/General.lean:68–92`), with the original selected source and phase data retained (94–119).
+5. The accepted `stageCorrection_allStages_localFullness` (`AllStages.lean:135–159`) now has every input, including `stageRecoveredFullIndexTwo` on this later ray. For the original R>N and open interval J inside that ray, take `V={r:Ioi N | r.val in J}`. This is a neighbourhood of R; its quotient image is exactly the original set of classes with neck in J. The theorem proves that set contains a neighbourhood. Its stronger open-embedding theorem at 164–187 is also available.
+
+The original injectivity threshold is existential and is chosen once past the index/nonstationary threshold, as the frozen node explicitly permits. The conclusion does not claim fullness at a finite endpoint or on a previously fixed earlier ray.
+
+## Base-stage challenge
+
+`AllStageBrokenConfigurations` (`BaseCorrection/InterfacesBase.lean:120–139`) is the sum of ALL nonempty stages and the full base carrier of three original chords and two entire isolated fibres. Its component representatives are fixed before neck (168–180). There is no restriction to a boundary-parity subcarrier.
+
+`stageRecoveredFullIndexTwo` (`AllStages.lean:79–93`) retains the exact fixed Qbase family. `RetainedBaseProductChoice` (`NativeBaseStageRetainedProductChoice.lean:38–77`) retains the original local charts, local centres and normalized product radius; chart and centre are constructed literally from those fields. They are not erased to a bare existential chart.
+
+The accepted base proof does NOT identify arbitrary chart indices. `NativeBaseStageLocalFullnessProduct.lean:69–239` constructs a kernel injection from the actual CompletedPhysicalSection into the product of active local-factor kernels. The moving-factor comparisons preserve the exact original factor indices (106–137), and the sum of those factor dimensions is two by the SAME Qbase product derivative index (225–236). Stationary factors are eliminated using their unweighted constant inverse and an injective weighted-to-zero readout (`Kernel.lean:44–95`); this does not change the original physical operator's weight. The actual native kernel consequently has dimension at most two.
+
+`NativeCoherentGluingLocalFullnessBase.lean:65–135` constructs the actual completed-section quotient chart at the SAME strip and original weight. Fredholmness and onto-ness use the retained base cap (82–96). The chart restricts the same completed section (112–133). Its normalized actual translation vector gives kernel dimension at least one; nonisolation of the same continuous injective open neck ray rules out index one (`StripChartKernelBoundRealCoordinate.lean:116–169`). Thus it obtains the native index-two real coordinate. Nonisolation is derived in `AllStages.lean:125–130`, not supplied as a new independent geometric assumption.
+
+The base cap is universal before local-family/parameter selection (`NativeBaseStageRetainedInverseWeight.lean:49–56`), and the accepted all-stage consumer requires the original retained delta<cap explicitly. No after-selection cap or weight is introduced.
+
+## Evidence and limits
+
+The supplied PR 38 independent artifact qualification is `qualified-compiler-evidence`, bound to this candidate and main. I read it and its independent adapter report; I did not rerun Lean, the qualifier, a build or a cache operation. The candidate contains the documented proof-only Family/Convergence repairs; I inspected their patch and the actual candidate application. I do not claim raw hash equality for those changed owned sources. The accepted fullness, base kernel/product and inspected main index/continuity sources are byte-identical in the supplied candidate checkout, with computed bindings saved separately.
+
+At the reviewed node, injectivity is the only Open incoming action; continuity, recovered-index-two, isolated-index-one and both native-quotient coverage actions are already Proved. Once PR 37's exact injectivity action has been accepted/published and the parent's source-epoch guard remains current, this original derived ordinary local-fullness action may be Formalized. This approval does not cover collars, global sequence coverage, FullConverges equivalence, Sobolev realization, overlaps or the final theorem.
