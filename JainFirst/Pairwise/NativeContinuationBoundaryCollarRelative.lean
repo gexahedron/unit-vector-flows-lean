@@ -208,4 +208,31 @@ theorem contMDiff_relativeCollar :
     ((contDiff_compactClock_stripParameter forward).comp
       (contDiff_const.prodMk contDiff_id)) u
 
+
+/-- The actual translated relative-family strip has an adjoined continuous
+square on the specified fixed lower brane at every nonnegative neck.
+The entire original strip and both full end paths are retained literally. -/
+theorem exists_relativeCollaredSquare (hT : 0 ≤ T) :
+    ∃ v : C(ChordInterval × ChordInterval,
+        CobordismFixedBoundaryAmbient (RemainingDart edge → UnitSphere)),
+      (∀ d, v (d, chordStart) ∈
+        (lowerBrane G φ edge (originalHeightData hRef upper hUpper axes (∅, false))
+          (contDiff_cylindricalTestProfile W.H (W.C + 1))).support) ∧
+      (∀ d, v (d, chordFinish) ∈ (upperBrane edge hR s).support) ∧
+      (∀ d t, v (d, upperHalf t) = u.map (d, t)) ∧
+      (∀ d t, v (d, lowerHalf t) = relativeCollar u (d, (t : ℝ))) ∧
+      (∀ t, v (chordStart, upperHalf t) = output.val t) ∧
+      (∀ t, v (chordFinish, upperHalf t) = input.val t) := by
+  obtain ⟨v, hLower, hUpper, hOriginal, hCollar, hOutput, hInput⟩ :=
+    exists_nativeCollaredSquare
+      (contDiff_cylindricalTestProfile W.H (W.C + 1)).continuous
+      (contDiff_cylindricalTestProfile W.H (-W.C - 2)).continuous
+      (continuous_relativeCompactClock forward hT) u
+      (compactSupport edge (originalMovedLower G hRef upper hUpper axes))
+      (fun _ ↦ rfl)
+  refine ⟨v, ?_, hUpper, hOriginal, hCollar, hOutput, hInput⟩
+  intro d
+  rw [lowerBrane_support]
+  exact hLower d
+
 end JainFirst.Pairwise.NativeContinuationBoundaryCollar
