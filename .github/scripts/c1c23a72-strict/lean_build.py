@@ -56,14 +56,16 @@ COMPILER_SHA=sha(LEAN)
 # The successful checkpoint used this exact 10000 MiB recipe for these roots.
 # Retain that explicit historical recipe while checking all other receipt fields.
 HISTORICAL_ISOLATED_MODULES={"JainFirst.Pairwise.NativeSelectedContinuationUniversalTests","JainFirst.Pairwise.NativeSelectedContinuationUniversalGeometry","JainFirst.Pairwise.NativeSelectedContinuationUniversalParameters","JainFirst.Pairwise.NativeSelectedContinuationUniversalDirections","JainFirst.Pairwise.NativeSelectedContinuationUniversal","JainFirst.Pairwise.NativeSelectedContinuationUniversalTargets","JainFirst.Pairwise.NativeSelectedContinuationUniversalReadout","JainFirst.Pairwise.NativeSelectedContinuationUniversalActual","JainFirst.Pairwise.NativeSelectedContinuationUniversalAudit"}
-ISOLATED_MODULES=OWNED_STRICT_MODULES | HISTORICAL_ISOLATED_MODULES | {'JainFirst.DiscRotatingFredholm',
+# Exact unchanged source exceeded4096MiB in authenticated run47798013237.
+RESOURCE_ISOLATED_MODULES={'JainFirst.Pairwise.NativeRelativeContinuationMovingTracks'}
+ISOLATED_MODULES=OWNED_STRICT_MODULES | HISTORICAL_ISOLATED_MODULES | RESOURCE_ISOLATED_MODULES | {'JainFirst.DiscRotatingFredholm',
                   'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripTrace'}
 
 def module_memory_mib(module):
-    if module in OWNED_STRICT_MODULES | HISTORICAL_ISOLATED_MODULES:return 10000
+    if module in OWNED_STRICT_MODULES | HISTORICAL_ISOLATED_MODULES | RESOURCE_ISOLATED_MODULES:return 10000
     if module in {'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',

@@ -66,6 +66,8 @@ jobs:
         run: |
           set -o pipefail
           timeout --signal=TERM --kill-after=30s 65m python3 -u automation/.github/scripts/c1c23a72-strict/run_validation.py 2>&1 | tee /workspace/scratch/33b22a72589c/build/ci-console.log
+      - name: Strictly check the independent all-neck consumer and axiom readback
+        run: python3 -u automation/.github/scripts/c1c23a72-strict/run_contract_probe.py
       - name: Preserve source-bound compiler, audit, and inherited dependency evidence
         if: always()
         run: python3 automation/.github/scripts/c1c23a72-strict/package_evidence.py

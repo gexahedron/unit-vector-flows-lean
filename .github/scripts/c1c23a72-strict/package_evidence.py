@@ -21,6 +21,8 @@ def main():
         path = BUILD / name
         if path.is_dir():
             shutil.copytree(path, out / name, dirs_exist_ok=True)
+    if (BUILD / 'contract-probe').is_dir():
+        shutil.copytree(BUILD / 'contract-probe', out / 'contract-probe', dirs_exist_ok=True)
     for module in SPEC['targets'] + SPEC['strict_dependencies']:
         for suffix in ('.olean', '.olean.private', '.olean.server', '.ilean', '.ir', '.ir.sig'):
             relative = module.replace('.', '/') + suffix
@@ -43,18 +45,22 @@ def main():
             target = out / 'proof-source' / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, target)
+    root_candidate = (out / 'relative-homotopy-acceptance-candidate.json').is_file()
+    probe_receipt = out / 'contract-probe/receipt.json'
+    probe_passed = probe_receipt.is_file() and json.loads(probe_receipt.read_text()).get('passed') is True
     inventory = {str(p.relative_to(out)): {'bytes': p.stat().st_size, 'sha256': sha(p)}
                  for p in out.rglob('*') if p.is_file()}
     write_json(out / 'manifest.json', {
         'schema': 'jain-c1c23a72-strict-evidence/v1', 'source_commit': SOURCE_HEAD,
         'helper_head': os.environ['GITHUB_SHA'], 'compiler_sha256': BINARY_SHA,
         'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
-        'candidate_complete': (out / 'relative-homotopy-acceptance-candidate.json').is_file(),
+        'candidate_complete': root_candidate and probe_passed,
+        'owned_root_candidate_complete': root_candidate, 'consumer_probe_passed': probe_passed,
         'files': inventory,
         'scope': 'Exact new source/artifact/receipt/log evidence and inherited dependency receipts. '
                  'External caches remain an inherited foundation. Independent source/provider/receipt review is required.'})
     print(json.dumps({'evidence_files': len(inventory),
-                      'candidate_complete': (out / 'relative-homotopy-acceptance-candidate.json').is_file()}))
+                      'candidate_complete': root_candidate and probe_passed, 'consumer_probe_passed': probe_passed}))
 
 
 if __name__ == '__main__':
