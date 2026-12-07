@@ -50,7 +50,7 @@ local instance ordinaryRegularFeatureJetProper : ProperSpace Jet := by
   let _ : FiniteDimensional ℝ (Point →L[ℝ] Feature) := ContinuousLinearMap.finiteDimensional
   exact FiniteDimensional.proper ℝ Jet
 
-variable {axes : D → Vec3} {ε : ℝ} {F : TrineAmbient.TrineKleinHilbertHeightFamily ε}
+variable {axes : Dart E → Vec3} {ε : ℝ} {F : TrineAmbient.TrineKleinHilbertHeightFamily ε}
   {aL : Λ} {δ : ℝ}
 
 /-- The good parameters are residual for all actual native solutions with

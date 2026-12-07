@@ -62,7 +62,8 @@ local notation "Point" => ℝ × ℝ
 local notation "Feature" => ℝ × CobordismFixedBoundaryFeatures Fibre Ambient
 local notation "Jet" => Feature × (Point →L[ℝ] Feature)
 
-variable {Q : EndFamily hRef Up hUp a U}
+variable {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E))
+  (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) a U}
 
 set_option synthInstance.maxHeartbeats 160000 in
 local instance compactSelectedRegularJetProper : ProperSpace Jet := by
@@ -172,7 +173,7 @@ theorem residual_SelectedCompactFamilyRegular
 
 section Incoming
 
-variable {ordinaryAxes : D → Vec3} {ε : ℝ} {F : TrineAmbient.TrineKleinHilbertHeightFamily ε}
+variable {ordinaryAxes : Dart E → Vec3} {ε : ℝ} {F : TrineAmbient.TrineKleinHilbertHeightFamily ε}
   {aL : Λ} (P : OrdinaryStageFamily G φ ordinaryAxes F aL) (s : Finset E) (p : Λ)
 
 local notation "A" => P.data s
