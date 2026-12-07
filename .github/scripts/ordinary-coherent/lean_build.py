@@ -39,7 +39,10 @@ SOURCE_REPLAY_POLICY = BASE/'build/transitive-source-replay-policy.json'
 SOURCE_REPLAY_SCHEMA = 'recursive-source-dag-sha256-v1'
 _SOURCE_REPLAY_NODES = {}
 _SOURCE_REPLAY_AFFECTED = set()
-OWNED_STRICT_MODULES=set(json.loads((BASE/'build/expected-sources.json').read_text())['targets'])
+RESOURCE_SPEC=json.loads((BASE/'build/expected-sources.json').read_text())
+OWNED_STRICT_MODULES=set(RESOURCE_SPEC['targets'])
+INITIAL_LARGE_MEMORY_PLAN=RESOURCE_SPEC['initial_large_memory_plan']
+INITIAL_LARGE_MEMORY_MODULES=set(INITIAL_LARGE_MEMORY_PLAN['module_source_sha256'])
 MEMORY_RETRY_SCHEMA='gexahedron.lean-memory-retry/v1'
 MEMORY_RETRY_MIB=10000
 MEMORY_RETRY_AVAILABLE_MIB=12048
@@ -54,14 +57,14 @@ COMPILER_SHA=sha(LEAN)
 # The exact owned strict targets share an isolated 10000 MiB initial budget.
 # Existing inherited isolation and per-module caps remain unchanged.
 # Each receipt records the memory cap used by its exact compiler command.
-ISOLATED_MODULES=OWNED_STRICT_MODULES | {'JainFirst.DiscRotatingFredholm',
+ISOLATED_MODULES=OWNED_STRICT_MODULES | INITIAL_LARGE_MEMORY_MODULES | {'JainFirst.DiscRotatingFredholm',
                   'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripTrace'}
 
 def module_memory_mib(module):
-    if module in OWNED_STRICT_MODULES:return 10000
+    if module in OWNED_STRICT_MODULES or module in INITIAL_LARGE_MEMORY_MODULES:return 10000
     if module in {'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
                   'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives',
@@ -318,6 +321,40 @@ def closure(targets):
         for d in nodes[m]['imports']:visit(d)
     for m in targets:visit(m)
     return nodes
+
+def validate_initial_large_memory_plan(nodes):
+    """Bind only the frozen cold non-owned set before deleting any old receipt."""
+    p=INITIAL_LARGE_MEMORY_PLAN
+    retry_require(p['schema']=='ordinary-coherent-cold-project-memory/v1'
+                  and p['source_commit']==RESOURCE_SPEC['source_commit']
+                  and p['checkpoint_artifact_id']==RESOURCE_SPEC['checkpoint']['artifact_id']
+                  and p['initial_memory_mib']==10000 and p['minimum_available_mib']==12048,
+                  'Unexpected initial memory plan identity or budget')
+    inherited=set()
+    for path in RECEIPTS.glob('JainFirst*.json'):
+        q=retry_json(path.read_bytes())
+        if q.get('exit_code')==0 and q.get('stable') is True and q.get('all_six_artifacts') is True:
+            retry_require(q['module']==path.stem,'Restored receipt module/path differs')
+            inherited.add(q['module'])
+    names=sorted(inherited)
+    names_hash=hashlib.sha256(json.dumps(names,separators=(',',':')).encode()).hexdigest()
+    project={m for m,n in nodes.items() if n['root']==REPO}
+    retry_require(len(names)==p['inherited_success_count']==RESOURCE_SPEC['checkpoint']['module_count']
+                  and names_hash==p['inherited_success_names_sha256'],
+                  'Frozen inherited successful receipt inventory differs')
+    retry_require(INITIAL_LARGE_MEMORY_MODULES==project-inherited-OWNED_STRICT_MODULES
+                  and not INITIAL_LARGE_MEMORY_MODULES & (inherited|OWNED_STRICT_MODULES),
+                  'Initial memory plan must be exactly cold non-owned project modules')
+    retry_require({m:sha(nodes[m]['source']) for m in sorted(INITIAL_LARGE_MEMORY_MODULES)}
+                  ==p['module_source_sha256'],'Frozen cold-module source bytes differ')
+    record={'schema':'ordinary-coherent-cold-memory-admission/v1',
+            'source_commit':RESOURCE_SPEC['source_commit'],
+            'plan_sha256':hashlib.sha256(json.dumps(p,sort_keys=True,separators=(',',':')).encode()).hexdigest(),
+            'inherited_success_modules':names}
+    (BASE/'build/initial-large-memory-plan-check.json').write_text(json.dumps(record,indent=2)+'\n')
+    print('INITIAL_LARGE_MEMORY_PLAN '+json.dumps({'cold_modules':len(INITIAL_LARGE_MEMORY_MODULES),
+          'inherited_successes':len(inherited),'memory_mib':10000,'minimum_available_mib':12048}),flush=True)
+
 
 def configure_source_replay(nodes):
     """Mark every descendant of a changed-source seed, regardless of artifact bytes.

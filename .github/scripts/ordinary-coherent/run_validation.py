@@ -10,6 +10,7 @@ def main():
     sys.path.insert(0,str(BUILD))
     import lean_build as B
     targets=SPEC['targets'];nodes=B.closure(targets)
+    B.validate_initial_large_memory_plan(nodes)
     B.configure_source_replay(nodes)
     from verify_imports import verify_exact_imports
     verify_exact_imports(B,nodes)

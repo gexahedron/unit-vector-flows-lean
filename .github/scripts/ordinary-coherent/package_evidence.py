@@ -4,7 +4,7 @@ from ci_common import BASE, BUILD, SPEC, SOURCE_HEAD, BINARY_SHA, REPO, SCRIPTS,
 
 def main():
     guard();out=BASE/'ordinary-coherent-evidence';out.mkdir(exist_ok=True)
-    for name in ['ordinary-coherent-acceptance-candidate.json','current-closure.json','transitive-source-replay-policy.json','replay-status.json','ci-prepare.json','ci-cache-pin.json','ci-console.log','audit-summary.json','checkpoint-adoption.json','exact-import-closure.json']:
+    for name in ['ordinary-coherent-acceptance-candidate.json','current-closure.json','transitive-source-replay-policy.json','replay-status.json','ci-prepare.json','ci-cache-pin.json','ci-console.log','audit-summary.json','checkpoint-adoption.json','exact-import-closure.json','initial-large-memory-plan-check.json']:
         p=BUILD/name
         if p.is_file():shutil.copy2(p,out/name)
     for name in ['receipts','logs','ci-bootstrap']:
