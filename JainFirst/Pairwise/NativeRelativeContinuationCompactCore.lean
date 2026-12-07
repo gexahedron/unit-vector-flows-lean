@@ -1,6 +1,9 @@
 module
 
 public import JainFirst.Pairwise.HamiltonianImageContinuationData
+import Mathlib.Geometry.Manifold.Algebra.Structures
+import Mathlib.Tactic.Abel
+import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import all JainFirst.Floer.ContinuationCore
 import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
 
@@ -195,7 +198,9 @@ theorem blend_left (F G : SmoothFamily form) (a : ℝ × R2 → ℝ)
   · intro x
     change (blendStructure F G a (R, z)).toEndomorphism x = _
     unfold blendStructure
-    rw [SmoothTwoForm.Compatible.cayleyPath_of_nonpos _ _ h]
+    rw [SmoothTwoForm.Compatible.cayleyPath_of_nonpos _ _ h,
+      ContMDiffAlmostComplexStructureFamily.freezeSmooth_toEndomorphism,
+      ContMDiffAlmostComplexStructureFamily.freeze_toEndomorphism_apply]
     rfl
 
 theorem blend_right (F G : SmoothFamily form) (a : ℝ × R2 → ℝ)
@@ -213,7 +218,9 @@ theorem blend_right (F G : SmoothFamily form) (a : ℝ × R2 → ℝ)
   · intro x
     change (blendStructure F G a (R, z)).toEndomorphism x = _
     unfold blendStructure
-    rw [SmoothTwoForm.Compatible.cayleyPath_of_one_le _ _ h]
+    rw [SmoothTwoForm.Compatible.cayleyPath_of_one_le _ _ h,
+      ContMDiffAlmostComplexStructureFamily.freezeSmooth_toEndomorphism,
+      ContMDiffAlmostComplexStructureFamily.freeze_toEndomorphism_apply]
     rfl
 
 /-- If the two original slices agree, the whole compatible interpolation
@@ -250,7 +257,9 @@ theorem blend_agrees (F G : SmoothFamily form) (a : ℝ × R2 → ℝ)
     unfold blendStructure
     rw [(F.freeze_compatible (R, z)).cayleyPath_congr
       (F.freeze_compatible (R, z)) (F.freeze_compatible (R, z)).tames
-      rfl hFG.symm, SmoothTwoForm.Compatible.cayleyPath_self]
+      rfl hFG.symm, SmoothTwoForm.Compatible.cayleyPath_self,
+      ContMDiffAlmostComplexStructureFamily.freezeSmooth_toEndomorphism,
+      ContMDiffAlmostComplexStructureFamily.freeze_toEndomorphism_apply]
     exact hF.2 x
 
 end SmoothFamily
