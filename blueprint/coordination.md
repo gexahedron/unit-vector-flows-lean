@@ -1,5 +1,7 @@
 ## Current coordination after the complete source audit
 
+Active Quadradot central continuation small-energy lane (7 Dec): CLAIMED exactly `continuation-maps--small-energy`. Prove the uniform relative-ball derivative estimate on every original selected fixed continuation member K, including the compact pair and prescribed moving cylindrical lower track, with the original native density and retained compact confinement. Use the already accepted end estimates on exact collars; the central nonautonomous equation and moving-boundary estimate must be derived, not assumed. Additive sources under `JainFirst/Unconditional/ContinuationCentralSmallEnergy/` only. No claim to central limit passage, endpoint compactification, relative homotopies, stronger uniformity over perturbation parameters, or other already-claimed actions.
+
 Completed Quadradot continuation end-window lane: RELEASED `continuation-analysis--end-window-passage`. A single subsequence satisfies C∞ convergence away from the same finite concentration set, the two original boundary conditions and the original compact or cylindrical endpoint equation. [Acceptance](evidence/native-continuation-end-window-passage.json).
 
 Completed Quadradot bubble-free native chain-convergence lane: RELEASED `ordinary-low-dimensional-compactification--chain-native-convergence`. The exact given bubble-free sequence fully converges to the same original strip chain with the supplied shifts and levels. [Acceptance](evidence/native-strip-chain-convergence.json).
