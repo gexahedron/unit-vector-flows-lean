@@ -73,7 +73,7 @@ local notation "A" => retainedData hQ W p s b
 /-- Every original full endpoint path has zero endpoint Hamiltonian
 integral at the literal retained cylindrical member. -/
 theorem retained_continuationEndIntegral_eq_zero (x : C(ChordInterval, Medge)) :
-    continuationEndIntegral (fun t y ↦ A.hamiltonian (t, y)) x = 0 := by
+    continuationEndIntegral (fun t y ↦ (retainedData hQ W p s b).hamiltonian (t, y)) x = 0 := by
   simp only [continuationEndIntegral, retainedData_hamiltonian_zero hQ W s p b]
   simp
 
@@ -86,13 +86,16 @@ variable {forward : Bool}
 
 omit [Fintype V] [Fact (R < 1 / 8)] in
 private theorem analytic_lowerTrack_window_bounds {T : ℝ} (hT : 0 ≤ T)
-    {R_w B_w : ℝ} (hRw : WB.C + 2 ≤ R_w) (hBw : WB.H ≤ B_w) :
+    {R_w B_w : ℝ} (hRw : (NativeCylindricalAdmissible.bufferedWindow W).C + 2 ≤ R_w)
+    (hBw : (NativeCylindricalAdmissible.bufferedWindow W).H ≤ B_w) :
     ∀ (d : ChordInterval) (x : Medge),
       x ∈ lowerTrack G edge hRef upper hUpper WB a forward T d →
       |(NativeCylindricalEdgeFirst.planarProjection RD x).im| ≤ B_w ∧
         (R_w < |(NativeCylindricalEdgeFirst.planarProjection RD x).re| →
           (NativeCylindricalEdgeFirst.planarProjection RD x).im ∈
-            ({WB.H, -WB.H, 0, 8 * R * GraphTrace.horizontalTraceRotation.im,
+            ({(NativeCylindricalAdmissible.bufferedWindow W).H,
+              -(NativeCylindricalAdmissible.bufferedWindow W).H,
+              0, 8 * R * GraphTrace.horizontalTraceRotation.im,
               -4 * R * GraphTrace.horizontalTraceRotation.im} : Finset ℝ)) := by
   intro d x hx
   rcases hx with ⟨⟨y, hy⟩, _⟩
@@ -107,7 +110,7 @@ private theorem analytic_lowerTrack_window_bounds {T : ℝ} (hT : 0 ≤ T)
     rfl
   rw [hre, him]
   refine ⟨(profile_bound WB forward hT d y).trans hBw, fun hgt ↦ ?_⟩
-  have hgt' : WB.C + 2 < |y| := hRw.trans_lt hgt
+  have hgt' : (NativeCylindricalAdmissible.bufferedWindow W).C + 2 < |y| := hRw.trans_lt hgt
   rcases lt_abs.1 hgt' with hpos | hneg
   · rw [(profile_horizontal_tails WB forward T d).2 y hpos.le]
     simp
@@ -152,10 +155,14 @@ private theorem analytic_translatedData_uniform_confinement
     · exact Ksecond.family.hamiltonianVectorField_perturbation_zero _ _ _ (Or.inr hx)
   obtain ⟨hCh, _, hUp⟩ := boundary_window_bounds G edge hRef upper hUpper hR
     WB s a forward A (retainedData_hamiltonian_zero hQ W s p b)
-    (R_w := WB.C + 3) (B_w := WB.H + 1) (by linarith) (by linarith)
+    (R_w := (NativeCylindricalAdmissible.bufferedWindow W).C + 3)
+    (B_w := (NativeCylindricalAdmissible.bufferedWindow W).H + 1) (by linarith) (by linarith)
   apply native_continuation_mem_window (NativeCylindricalEdgeFirst.planarProjection RD) u
-    (WB.C + 3) (WB.H + 1)
-    {WB.H, -WB.H, 0, 8 * R * GraphTrace.horizontalTraceRotation.im,
+    ((NativeCylindricalAdmissible.bufferedWindow W).C + 3)
+    ((NativeCylindricalAdmissible.bufferedWindow W).H + 1)
+    {(NativeCylindricalAdmissible.bufferedWindow W).H,
+      -(NativeCylindricalAdmissible.bufferedWindow W).H,
+      0, 8 * R * GraphTrace.horizontalTraceRotation.im,
       -4 * R * GraphTrace.horizontalTraceRotation.im}
     (hCh chordStart (Or.inl rfl) input)
     (hCh chordStart (Or.inl rfl) output)
@@ -206,8 +213,8 @@ theorem exists_selected_translatedData_analytic_correction_bound_on_ball
           (translatedData Kfirst.family Ksecond.family bfirst bsecond T c)
           (lowerTrack G edge hRef upper hUpper WB a forward T)
           (fun _ ↦ (upperBrane edge hR s).support) input.val output.val),
-        continuationEndIntegral (fun t y ↦ A.hamiltonian (t, y)) input.val -
-          continuationEndIntegral (fun t y ↦ A.hamiltonian (t, y)) output.val -
+        continuationEndIntegral (fun t y ↦ (retainedData hQ W p s b).hamiltonian (t, y)) input.val -
+          continuationEndIntegral (fun t y ↦ (retainedData hQ W p s b).hamiltonian (t, y)) output.val -
           (∫ z in openStrip,
             (translatedData Kfirst.family Ksecond.family bfirst bsecond T c).curvature z
               (stripMap u.map z)) ≤ B := by
@@ -235,8 +242,8 @@ theorem exists_selected_family_analytic_correction_bound_on_ball
         (u : ContinuationStrip (Kfirst.family.data c)
           (movingLowerTrack G edge hRef upper hUpper WB a forward)
           (fun _ ↦ (upperBrane edge hR s).support) input.val output.val),
-        continuationEndIntegral (fun t y ↦ A.hamiltonian (t, y)) input.val -
-          continuationEndIntegral (fun t y ↦ A.hamiltonian (t, y)) output.val -
+        continuationEndIntegral (fun t y ↦ (retainedData hQ W p s b).hamiltonian (t, y)) input.val -
+          continuationEndIntegral (fun t y ↦ (retainedData hQ W p s b).hamiltonian (t, y)) output.val -
           (∫ z in openStrip, (Kfirst.family.data c).curvature z (stripMap u.map z)) ≤ B := by
   obtain ⟨B, hB, hcost⟩ := retained_family_curvature_bound_on_ball hQ W Kfirst r hr
   refine ⟨B, hB, fun c hc input output u ↦ ?_⟩
