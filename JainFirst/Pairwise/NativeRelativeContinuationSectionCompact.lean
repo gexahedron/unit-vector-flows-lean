@@ -3,6 +3,7 @@ module
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionTails
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionCore
 public import JainFirst.Pairwise.NativeRelativeContinuationParameterFredholm
+import all Mathlib.Basic.Real.Basic
 import all JainFirst.Floer.V4.PairExistence.SpatialStripNonlinearSection
 
 /-!
@@ -138,6 +139,7 @@ variable {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [ProperSpace Z]
 local notation "W" => StripW1p δ planes 4
 
 include hFnative in
+omit [NormedSpace ℝ Z] [ProperSpace Z] in
 /-- The freezing obligation follows from the actual original family tails
 and local native readback, simultaneously at all displaced states. -/
 theorem compact_coefficient_freeze :
@@ -164,7 +166,7 @@ theorem compact_section_realizes :
     ContDiffOn ℝ ∞ Ψ (S.region ×ˢ (univ : Set Parameter)) ∧
     HasFDerivAt (fun b ↦ Ψ (b, p₀)) L 0 ∧
     (∀ b ∈ S.core, ∀ p ∈ compactNeckNeighborhood p₀.1,
-      ContMDiffOn 𝓘(ℝ, Point) ModelOf(Edge) ∞ (stripMap (S.map b)) closedStrip ∧
+      ContMDiffOn 𝓘(ℝ, Point) ModelOf(Edge) ∞ (stripMap (S.map b)) Floer.closedStrip ∧
       Ψ (b, p) =ᵐ[ν] fun z ↦ Real.exp (δ * |z.1|) • S.frame b z
         (continuationNativeResidual
           (selectedCompactRelativeData Qf Qr bf br p.1 p.2) (S.map b) z)) ∧
@@ -196,6 +198,7 @@ theorem compact_stateDerivative_native :
           (selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2) z 0 (b.val z).2.2 +
         fderiv ℝ (S.continuationZerothResidualInFrame
           (selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2) z) 0 (b.val z).1 := by
+  dsimp only
   obtain ⟨_, _, _, hState, _⟩ :=
     compact_section_realizes Qf Qr bf br S p₀ u hMap background U hU G F hG hF
       hBg hGnative hFnative
@@ -249,12 +252,14 @@ theorem compact_geometric_hasFDerivAt :
         fderiv ℝ (fun q ↦ (S.frame 0 z : FibreOf(Edge) ≃L[ℝ] FibreOf(Edge))
           (continuationNativeResidual
             (selectedCompactRelativeData Qf Qr bf br q.1 q.2) (S.map 0) z)) p₀ (r, 0) := by
+  dsimp only
   let Ψ := S.spatialRelativeSection background U hU p₀ G F hG hF (|p₀.1| + 2)
   let L := S.spatialLinearization background U hU (fun x ↦ G (p₀, x))
     (fun x ↦ F (p₀, x)) (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)
   obtain ⟨_, Bparam, hB, hBformula⟩ :=
     compact_section_jointAtCenter Qf Qr bf br S p₀ u hMap background U hU G F hG hF
       hBg hGnative hFnative
+  have hB' : HasFDerivAt Ψ (L.coprod Bparam) (0, p₀) := hB
   let ι : W × ℝ →L[ℝ] W × Parameter :=
     (ContinuousLinearMap.fst ℝ W ℝ).prod
       ((ContinuousLinearMap.inl ℝ ℝ Λ).comp (ContinuousLinearMap.snd ℝ W ℝ))
@@ -265,9 +270,10 @@ theorem compact_geometric_hasFDerivAt :
     apply ContinuousLinearMap.ext
     intro q
     simp [ι]
-  refine ⟨Bparam, hB, ?_, fun r ↦ hBformula (r,0)⟩
-  have h := hB.comp (0, p₀.1) hι
-  simpa only [Function.comp_def, he] using h
+  refine ⟨Bparam, hB', ?_, fun r ↦ hBformula (r,0)⟩
+  have h : HasFDerivAt (fun q : W × ℝ ↦ Ψ (q.1, (q.2, p₀.2)))
+      ((L.coprod Bparam).comp ι) (0, p₀.1) := hB'.comp (0, p₀.1) hι
+  exact he ▸ h
 
 include u hMap hBg hGnative hFnative in
 /-- The original selected compact section, restricted only by holding its
@@ -279,6 +285,7 @@ theorem compact_geometricDerivative_isFredholm
       (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)).IsFredholm) :
     let Ψ := S.spatialRelativeSection background U hU p₀ G F hG hF (|p₀.1| + 2)
     (fderiv ℝ (fun q : W × ℝ ↦ Ψ (q.1, (q.2, p₀.2))) (0, p₀.1)).IsFredholm := by
+  dsimp only
   obtain ⟨Bparam, _, hgeom, _⟩ :=
     compact_geometric_hasFDerivAt Qf Qr bf br S p₀ u hMap background U hU G F hG hF
       hBg hGnative hFnative
@@ -299,6 +306,7 @@ theorem compact_geometricDerivative_index
       (fun x ↦ F (p₀, x)) (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)
     (fderiv ℝ (fun q : W × ℝ ↦ Ψ (q.1, (q.2, p₀.2))) (0, p₀.1)).index =
       L.index + 1 := by
+  dsimp only
   obtain ⟨Bparam, _, hgeom, _⟩ :=
     compact_geometric_hasFDerivAt Qf Qr bf br S p₀ u hMap background U hU G F hG hF
       hBg hGnative hFnative

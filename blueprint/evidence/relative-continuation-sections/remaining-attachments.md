@@ -68,11 +68,11 @@ The first zero is essential: this is a source derivative at fixed parameter. Dif
 The desired exact witness is
 
 ```lean
-∀ a ∈ V, ∀ z ∈ closedStrip, ∀ x ∈ ball 0 S.radius,
+∀ a ∈ V, ∀ z ∈ JainFirst.Floer.closedStrip, ∀ x ∈ ball 0 S.radius,
   q (a, χ z, x) = i ((S.postcomposeContinuationGauge (g a)).tube (z, x))
 ```
 
-with `g` the identity gauge for the compact application. The fixed background is `(χ z, fderivWithin ℝ χ closedStrip z)`. Generalizing the private frame/readout proofs at each fixed `a` yields the two local native coefficient equalities expected by `SectionCore` or `SectionFamily`. No transformed `ContinuationData` is introduced.
+with `g` the identity gauge for the compact application. The fixed background is `(χ z, fderivWithin ℝ χ JainFirst.Floer.closedStrip z)`. Generalizing the private frame/readout proofs at each fixed `a` yields the two local native coefficient equalities expected by `SectionCore` or `SectionFamily`. No transformed `ContinuationData` is introduced.
 
 **Classification:** finite derivative and smooth-left-inverse glue, with an explicit same-tube witness. This is stronger evidence than simply assuming the desired G/F native readbacks, but it still must be constructed for the actual chart.
 
@@ -112,6 +112,12 @@ The necessary end-decay engine is already available:
 - The actual compact-end examples `exists_retainedCompactCylindricalPhysicalFredholm` and `exists_retainedCompactCylindricalFinalFredholm` in [CompactCylindrical](../../../JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactCylindrical.lean) assemble the corresponding retained compact end-jet and spectral witnesses.
 
 The proposed relative extension should apply these engines at the actual finite-neck cutoffs, using the new exact tails and actual reference-track equalities. It must retain the original rate witnesses, full endpoint chords, and the same inequality placing `δ` below both rates. It must not infer end decay from joint coefficient smoothness or choose a new weight. This is collar/rate attachment to an existing analytic theorem where the protected endpoint witnesses are available; it is not an unconditional assertion for arbitrary endpoint data.
+
+## Implementation notes from strict diagnostics
+
+When a local notation depends on a section variable, pass that variable as a notation argument in subsequent `variable` declarations. For example, use `local notation "TargetOf(" e ")" => (Dart e → UnitSphere)` and then `S : SpatialStripTube ... (M := TargetOf(Edge)) ...`. A minimal Lean 4.36 core-only probe verified that this parameterized form retains `Edge`; the zero-argument notation that captures `Edge` silently loses that section parameter in this declaration pattern. Parenthesizing the zero-argument notation or later including `Edge` does not repair it. The implementation uses the parameterized form for its target, fibre, model, and Lp notations.
+
+Qualify the source domain as `JainFirst.Floer.closedStrip` (or `Floer.closedStrip` with the enclosing namespace understood), including in `fderivWithin` and first-jet witnesses. Importing the actual relative-family modules also exposes the separate `JainFirst.Pairwise.closedStrip` from `Pairwise/ScalarMaximum.lean`; an unqualified name inside `Pairwise` can therefore resolve to that definition. The strict compiler caught this mismatch against the retained native-section API. Explicit qualification preserves the intended source and prevents the same failure in future readout attachments.
 
 ## State Fredholm and ownership boundary
 

@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionFamily
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingFreeze
+import all Mathlib.Basic.Real.Basic
 public import JainFirst.Pairwise.NativeRelativeContinuationParameterFredholm
 
 /-!
@@ -93,6 +94,7 @@ variable {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR) (forward : 
 local notation "State" => StripW1p δ planes 4
 
 include hFnative in
+omit [NormedSpace ℝ Z] [ProperSpace Z] in
 /-- The freezing obligation follows from the actual original family tails
 and local native readback, simultaneously at all displaced states. -/
 theorem moving_coefficient_freeze :
@@ -117,7 +119,7 @@ theorem moving_section_realizes :
     ContDiffOn ℝ ∞ Ψ (S.region ×ˢ (univ : Set Parameter)) ∧
     HasFDerivAt (fun b ↦ Ψ (b, p₀)) L 0 ∧
     (∀ b ∈ S.core, ∀ p ∈ movingNeckNeighborhood p₀.1,
-      ContMDiffOn 𝓘(ℝ, Point) ModelOf(Index) ∞ (stripMap ((relativeMovingTube W forward S p₀.1 p.1).map b)) closedStrip ∧
+      ContMDiffOn 𝓘(ℝ, Point) ModelOf(Index) ∞ (stripMap ((relativeMovingTube W forward S p₀.1 p.1).map b)) Floer.closedStrip ∧
       Ψ (b, p) =ᵐ[ν] fun z ↦ Real.exp (δ * |z.1|) • (relativeMovingTube W forward S p₀.1 p.1).frame b z
         (continuationNativeResidual
           (translatedData Kplus Kminus bplus bminus p.1 p.2)
@@ -158,6 +160,7 @@ theorem moving_stateDerivative_native :
           (translatedData Kplus Kminus bplus bminus p₀.1 p₀.2) z 0 (b.val z).2.2 +
         fderiv ℝ ((relativeMovingTube W forward S p₀.1 p₀.1).continuationZerothResidualInFrame
           (translatedData Kplus Kminus bplus bminus p₀.1 p₀.2) z) 0 (b.val z).1 := by
+  dsimp only
   obtain ⟨_, _, _, hState, _⟩ :=
     moving_section_realizes W forward Kplus Kminus bplus bminus S p₀ u hMap background U hU G F hG hF
       hBg hGnative hFnative
@@ -220,12 +223,14 @@ theorem moving_geometric_hasFDerivAt :
           (continuationNativeResidual
             (translatedData Kplus Kminus bplus bminus q.1 q.2)
             ((relativeMovingTube W forward S p₀.1 q.1).map 0) z)) p₀ (r, 0) := by
+  dsimp only
   let Ψ := S.spatialRelativeSection background U hU p₀ G F hG hF (|p₀.1| + 3)
   let L := S.spatialLinearization background U hU (fun x ↦ G (p₀, x))
     (fun x ↦ F (p₀, x)) (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)
   obtain ⟨_, Bparam, hB, hBformula⟩ :=
     moving_section_jointAtCenter W forward Kplus Kminus bplus bminus S p₀ u hMap background U hU G F hG hF
       hBg hGnative hFnative
+  have hB' : HasFDerivAt Ψ (L.coprod Bparam) (0, p₀) := hB
   let ι : State × ℝ →L[ℝ] State × Parameter :=
     (ContinuousLinearMap.fst ℝ State ℝ).prod
       ((ContinuousLinearMap.inl ℝ ℝ Perturbation).comp (ContinuousLinearMap.snd ℝ State ℝ))
@@ -236,9 +241,10 @@ theorem moving_geometric_hasFDerivAt :
     apply ContinuousLinearMap.ext
     intro q
     simp [ι]
-  refine ⟨Bparam, hB, ?_, fun r ↦ hBformula (r,0)⟩
-  have h := hB.comp (0, p₀.1) hι
-  simpa only [Function.comp_def, he] using h
+  refine ⟨Bparam, hB', ?_, fun r ↦ hBformula (r,0)⟩
+  have h : HasFDerivAt (fun q : State × ℝ ↦ Ψ (q.1, (q.2, p₀.2)))
+      ((L.coprod Bparam).comp ι) (0, p₀.1) := hB'.comp (0, p₀.1) hι
+  exact he ▸ h
 
 include u hMap hBg hGnative hFnative in
 /-- The original selected moving section, restricted only by holding its
@@ -250,6 +256,7 @@ theorem moving_geometricDerivative_isFredholm
       (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)).IsFredholm) :
     let Ψ := S.spatialRelativeSection background U hU p₀ G F hG hF (|p₀.1| + 3)
     (fderiv ℝ (fun q : State × ℝ ↦ Ψ (q.1, (q.2, p₀.2))) (0, p₀.1)).IsFredholm := by
+  dsimp only
   obtain ⟨Bparam, _, hgeom, _⟩ :=
     moving_geometric_hasFDerivAt W forward Kplus Kminus bplus bminus S p₀ u hMap background U hU G F hG hF
       hBg hGnative hFnative
@@ -270,6 +277,7 @@ theorem moving_geometricDerivative_index
       (fun x ↦ F (p₀, x)) (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)
     (fderiv ℝ (fun q : State × ℝ ↦ Ψ (q.1, (q.2, p₀.2))) (0, p₀.1)).index =
       L.index + 1 := by
+  dsimp only
   obtain ⟨Bparam, _, hgeom, _⟩ :=
     moving_geometric_hasFDerivAt W forward Kplus Kminus bplus bminus S p₀ u hMap background U hU G F hG hF
       hBg hGnative hFnative

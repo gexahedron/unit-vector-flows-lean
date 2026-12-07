@@ -200,9 +200,9 @@ theorem parameterCoefficients_match_native
     (hN : ContMDiffOn 𝓘(ℝ, A) I ∞ normalize O)
     (hiO : MapsTo i univ O) (hleft : LeftInverse normalize i)
     (D : P → ContinuationData form) (χ : Point → X)
-    (hχ : ContDiffOn ℝ ∞ χ closedStrip) (hr : ContDiff ℝ ∞ readout)
-    (R : ℝ) (hc : ∀ z ∈ closedStrip, clock (χ z) = (continuationBoundedLength R z.1, z.2))
-    (hRead : ∀ z ∈ closedStrip, ∀ x ∈ ball (0 : E) S.radius,
+    (hχ : ContDiffOn ℝ ∞ χ Floer.closedStrip) (hr : ContDiff ℝ ∞ readout)
+    (R : ℝ) (hc : ∀ z ∈ Floer.closedStrip, clock (χ z) = (continuationBoundedLength R z.1, z.2))
+    (hRead : ∀ z ∈ Floer.closedStrip, ∀ x ∈ ball (0 : E) S.radius,
       readout (χ z, x) = i (S.tube (z, x)))
     (a : P)
     (hCap : ∀ (z : Point) (x : M),
@@ -211,7 +211,7 @@ theorem parameterCoefficients_match_native
         (D a).complexStructure.tangentEndomorphism (z, x))
     {z : Point} (hz : z ∈ openStrip) {x : E} (hx : x ∈ ball 0 S.radius)
     (hI : Injective (vertical readout (χ z, x))) :
-    let p := ((χ z, fderivWithin ℝ χ closedStrip z), x)
+    let p := ((χ z, fderivWithin ℝ χ Floer.closedStrip z), x)
     parameterPrincipal readout clock (parameterAmbientStructure i normalize D) (a, p) =
         S.continuationPrincipalInFrame (D a) z x ∧
       parameterZeroth readout clock (parameterAmbientStructure i normalize D)
@@ -224,7 +224,7 @@ theorem parameterCoefficients_match_native
   let z' : Point := (continuationBoundedLength R z.1, z.2)
   let J := (D a).complexStructure.tangentEndomorphism (z, y)
   let XH := form.hamiltonianVectorField (fun p ↦ (D a).hamiltonian (z, p)) y
-  let p : Jet(X) × E := ((χ z, fderivWithin ℝ χ closedStrip z), x)
+  let p : Jet(X) × E := ((χ z, fderivWithin ℝ χ Floer.closedStrip z), x)
   let ag := parameterAmbientStructure i normalize D
   let af := parameterAmbientHamiltonian i normalize D
   have hzC := Ioo_subset_Icc_self hz
@@ -306,13 +306,13 @@ theorem compact_coefficients_of_retained_readout
     (hiO : MapsTo i univ O) (hleft : LeftInverse normalize i)
     (readout : X × FibreOf(Edge) → A) (hr : ContDiff ℝ ∞ readout)
     (clock : X → Point) (hc : ContDiff ℝ ∞ clock)
-    (χ : Point → X) (hχ : ContDiffOn ℝ ∞ χ closedStrip)
-    (hClock : ∀ z ∈ closedStrip, clock (χ z) = (continuationBoundedLength (|T₀| + 2) z.1, z.2))
-    (hRead : ∀ z ∈ closedStrip, ∀ x ∈ ball (0 : FibreOf(Edge)) S.radius,
+    (χ : Point → X) (hχ : ContDiffOn ℝ ∞ χ Floer.closedStrip)
+    (hClock : ∀ z ∈ Floer.closedStrip, clock (χ z) = (continuationBoundedLength (|T₀| + 2) z.1, z.2))
+    (hRead : ∀ z ∈ Floer.closedStrip, ∀ x ∈ ball (0 : FibreOf(Edge)) S.radius,
       readout (χ z, x) = i (S.tube (z, x)))
     (background : Point →ᵇ Jet(X)) (U : Set Jet(X))
     (hBg : background ∈ boundedCompositionDomain U)
-    (hJet : ∀ z ∈ closedStrip, background z = (χ z, fderivWithin ℝ χ closedStrip z))
+    (hJet : ∀ z ∈ Floer.closedStrip, background z = (χ z, fderivWithin ℝ χ Floer.closedStrip z))
     (hDomain : U ×ˢ ball (0 : FibreOf(Edge)) S.radius ⊆ domain readout O) :
     ∃ (G : Parameter × (Jet(X) × FibreOf(Edge)) → FibreOf(Edge) →L[ℝ] FibreOf(Edge))
       (F : Parameter × (Jet(X) × FibreOf(Edge)) → FibreOf(Edge)),

@@ -4,7 +4,6 @@ public import JainFirst.Pairwise.NativeRelativeContinuationSectionTails
 public import JainFirst.Pairwise.NativeSelectedContinuationSectionGauge
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-import all Mathlib.Basic.Real.Basic
 import all JainFirst.Floer.StripDomain
 
 /-!
@@ -87,7 +86,9 @@ theorem contDiff_compactClock_parameter (forward : Bool) (q : ChordInterval) :
     ContDiff ℝ ∞ (fun T : ℝ ↦ compactClock forward T q) := by
   have h : ContDiff ℝ ∞
       (fun T : ℝ ↦ clock T (finiteStripParameter (q : ℝ))) :=
-    contDiff_clock.comp (contDiff_id.prodMk contDiff_const)
+    contDiff_clock.comp
+      (f := fun T : ℝ ↦ (T, finiteStripParameter (q : ℝ)))
+      (contDiff_id.prodMk contDiff_const)
   by_cases hq : (q : ℝ) ∈ Ioo (0 : ℝ) 1
   · simp only [compactClock, ite_eq_left hq]
     cases forward
@@ -188,18 +189,20 @@ theorem contDiffOn_sectionGaugeClock_spatial (forward : Bool) (T₀ : ℝ) :
     ContDiffOn ℝ ∞
       (fun p : ℝ × (ℝ × ℝ) ↦ sectionGaugeClock forward T₀ p.1
         (stripParameter p.2.1, chordParameter p.2.2))
-      (univ ×ˢ closedStrip) := by
+      (univ ×ˢ JainFirst.Floer.closedStrip) := by
   have hnow : ContDiff ℝ ∞
       (fun p : ℝ × (ℝ × ℝ) ↦ compactClock forward p.1 (stripParameter p.2.1)) :=
     (contDiff_compactClock_stripParameter forward).comp
+      (f := fun p : ℝ × (ℝ × ℝ) ↦ (p.1, p.2.1))
       (contDiff_fst.prodMk contDiff_snd.fst)
   have href : ContDiff ℝ ∞
       (fun p : ℝ × (ℝ × ℝ) ↦ compactClock forward T₀ (stripParameter p.2.1)) :=
     (contDiff_compactClock_stripParameter forward).comp
+      (f := fun p : ℝ × (ℝ × ℝ) ↦ (T₀, p.2.1))
       (contDiff_const.prodMk contDiff_snd.fst)
   have ht : ContDiffOn ℝ ∞
       (fun p : ℝ × (ℝ × ℝ) ↦ (chordParameter p.2.2 : ℝ))
-      (univ ×ˢ closedStrip) :=
+      (univ ×ˢ JainFirst.Floer.closedStrip) :=
     contDiff_snd.snd.contDiffOn.congr
       (fun p hp ↦ congrArg Subtype.val (projIcc_of_mem zero_le_one hp.2))
   exact (contDiffOn_const.sub ht).mul (hnow.sub href).contDiffOn
@@ -394,11 +397,11 @@ theorem sectionGaugePhysicalMap_local_tails (T₀ : ℝ) {T s : ℝ}
 both original strip coordinates whenever the original physical map is smooth.
 This includes the source derivatives of the moving-boundary taper. -/
 theorem sectionGaugePhysicalMap_jointSmooth (T₀ : ℝ) (u : C(Square, Target))
-    (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞ (stripMap u) closedStrip) :
+    (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞ (stripMap u) JainFirst.Floer.closedStrip) :
     ContMDiffOn 𝓘(ℝ, ℝ × (ℝ × ℝ)) I ∞
       (fun p : ℝ × (ℝ × ℝ) ↦
         stripMap (sectionGaugePhysicalMap W forward T₀ p.1 u) p.2)
-      (univ ×ˢ closedStrip) :=
+      (univ ×ˢ JainFirst.Floer.closedStrip) :=
   (contMDiff_planarGaugeMotion W).comp_contMDiffOn
     ((contDiffOn_sectionGaugeClock_spatial forward T₀).contMDiffOn.prodMk
       (hu.comp contDiff_snd.contMDiff.contMDiffOn (fun _ hp ↦ hp.2)))

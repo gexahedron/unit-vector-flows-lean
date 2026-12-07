@@ -60,14 +60,14 @@ def relativeContinuationTubeGauge (T₀ T : ℝ) :
   physicalSmooth := by
     have hclock : ContDiffOn ℝ ∞
         (fun z : Point ↦ sectionGaugeClock forward T₀ T
-          (stripParameter z.1, chordParameter z.2)) closedStrip :=
+          (stripParameter z.1, chordParameter z.2)) JainFirst.Floer.closedStrip :=
       (contDiffOn_sectionGaugeClock_spatial forward T₀).comp
         (contDiff_const.prodMk contDiff_id).contDiffOn
         (fun _ hz ↦ ⟨mem_univ _, hz⟩)
     have hτ : ContMDiffOn ((𝓘(ℝ, Point)).prod Model(D)) 𝓘(ℝ) ∞
         (fun p : Point × Target(D) ↦ sectionGaugeClock forward T₀ T
           (stripParameter p.1.1, chordParameter p.1.2))
-        (closedStrip ×ˢ univ) :=
+        (JainFirst.Floer.closedStrip ×ˢ univ) :=
       hclock.contMDiffOn.comp contMDiff_fst.contMDiffOn (fun _ hz ↦ hz.1)
     exact (contMDiff_planarGaugeMotion W).comp_contMDiffOn
       (hτ.prodMk contMDiff_snd.contMDiffOn)
@@ -165,7 +165,7 @@ theorem relativeMovingTube_jointSmooth_core (T₀ : ℝ)
     {b : StripW1p δ planes 4} (hb : b ∈ S.core) :
     ContMDiffOn 𝓘(ℝ, ℝ × Point) Model(D) ∞
       (fun p : ℝ × Point ↦ stripMap ((relativeMovingTube W forward S T₀ p.1).map b) p.2)
-      (univ ×ˢ closedStrip) := by
+      (univ ×ˢ JainFirst.Floer.closedStrip) := by
   simpa only [relativeMovingTube_map] using
     sectionGaugePhysicalMap_jointSmooth W forward T₀ (S.map b) (S.map_smooth_on_core hb)
 

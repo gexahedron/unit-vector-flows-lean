@@ -38,6 +38,7 @@ local notation "Point" => ℝ × ℝ
 variable (S : SpatialStripTube I (M := M) δ planes)
   (g : ContinuationTubeGauge I (M := M))
 
+omit [IsManifold I ∞ M] in
 /-- Identity of the full fibre map at one source point also identifies
 its inverse vertical differential, in the original tangent coordinates. -/
 theorem postcomposeContinuationGauge_frame_eq_of_identity
@@ -63,6 +64,7 @@ theorem postcomposeContinuationGauge_frame_eq_of_identity
   simpa only [ContinuousLinearEquiv.symm_symm] using
     congrArg (fun e : E ≃L[ℝ] E ↦ e.symm) hsymm
 
+omit [IsManifold I ∞ M] in
 /-- A source-neighbourhood identity fixes the complete physical zeroth
 coefficient, including both source derivatives of the tubular map. -/
 theorem postcomposeContinuationGauge_zeroth_eq_of_eventually_identity
@@ -93,8 +95,8 @@ theorem postcomposeContinuationGauge_zeroth_eq_of_eventually_identity
       exact DFunLike.congr_fun
         (hheld.mfderiv_eq (I := 𝓘(ℝ, Point)) (I' := I)) v
     let Q (d : Point →L[ℝ] E) (y : M) : E :=
-      d (1, 0) + D.complexStructure.tangentEndomorphism (z, y)
-        (d (0, 1) - form.hamiltonianVectorField (fun p ↦ D.hamiltonian (z, p)) y)
+      d (1, 0) + (D.complexStructure.tangentEndomorphism (z, y) : E →L[ℝ] E)
+        (d (0, 1) - (form.hamiltonianVectorField (fun p ↦ D.hamiltonian (z, p)) y : E))
     have hQ :
         Q (mfderiv 𝓘(ℝ, Point) I
           (fun w : Point ↦ (S.postcomposeContinuationGauge g).tube (w, x)) z)
