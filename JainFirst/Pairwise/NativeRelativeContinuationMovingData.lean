@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeRelativeContinuationMovingClock
 public import JainFirst.Unconditional.ContinuationData.PerturbationCore
+public import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Tactic.Ring
 import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
 import all JainFirst.Floer.ContinuationCore
@@ -38,7 +39,7 @@ local notation "Λ" => JainFirst.Analysis.HilbertParameters
 
 variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  [TopologicalSpace M] [ChartedSpace H M]
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {form : SmoothTwoForm I M}
 
 /-- Translate the original scalar Hamiltonian in the longitudinal variable,
@@ -50,6 +51,7 @@ def shiftHamiltonian (P : ContinuationHamiltonian I M) (r : ℝ) :
   exact ⟨fun q ↦ P ((q.1.1 + r, q.1.2), q.2),
     P.contMDiff.comp ((hs.contMDiff.comp contMDiff_fst).prodMk contMDiff_snd)⟩
 
+omit [IsManifold I ∞ M] in
 @[simp] theorem shiftHamiltonian_apply (P : ContinuationHamiltonian I M)
     (r s t : ℝ) (x : M) :
     shiftHamiltonian P r ((s, t), x) = P ((s + r, t), x) := rfl
@@ -64,6 +66,7 @@ def neckPerturbation (Pplus Pminus : ContinuationHamiltonian I M) (T : ℝ) :
       ((shiftHamiltonian Pplus T).contMDiff.add
         (shiftHamiltonian Pminus (-T)).contMDiff)⟩
 
+omit [IsManifold I ∞ M] in
 @[simp] theorem neckPerturbation_apply
     (Pplus Pminus : ContinuationHamiltonian I M) (T s t : ℝ) (x : M) :
     neckPerturbation Pplus Pminus T ((s, t), x) =
@@ -71,6 +74,7 @@ def neckPerturbation (Pplus Pminus : ContinuationHamiltonian I M) (T : ℝ) :
   simp only [neckPerturbation, ContMDiffMap.coeFn_mk,
     shiftHamiltonian_apply, sub_eq_add_neg]
 
+omit [IsManifold I ∞ M] in
 /-- Joint smoothness includes the neck variable, before it is fixed. -/
 theorem jointSmooth_neckPerturbation
     (Pplus Pminus : ContinuationHamiltonian I M) :
@@ -252,10 +256,12 @@ theorem data_exact_tails
   · intro s hs t x
     rw [data_hamiltonian]
     rcases hs with hs | hs
-    · rw [perturbation_zero_negative Kplus bplus (by linarith),
+    · change s ≤ -T at hs
+      rw [perturbation_zero_negative Kplus bplus (by linarith),
         perturbation_zero_negative Kminus bminus (by linarith),
         add_zero, mul_zero, sub_zero]
-    · rw [perturbation_zero_positive Kplus bplus (by linarith),
+    · change T + 1 ≤ s at hs
+      rw [perturbation_zero_positive Kplus bplus (by linarith),
         perturbation_zero_positive Kminus bminus (by linarith),
         add_zero, mul_zero, sub_zero]
   · intro s _ t x
@@ -283,8 +289,11 @@ theorem jointSmooth_data_hamiltonian
     ContMDiff ((𝓘(ℝ).prod S).prod I) 𝓘(ℝ) ∞
       (fun q : (ℝ × R2) × M ↦
         (data Kplus Kminus bplus bminus q.1.1).hamiltonian (q.1.2, q.2)) := by
-  have hBase := (ContinuationData.ofStripData A).hamiltonian.contMDiff.comp
-    ((contMDiff_snd.comp contMDiff_fst).prodMk contMDiff_snd)
+  have hBase : ContMDiff ((𝓘(ℝ).prod S).prod I) 𝓘(ℝ) ∞
+      (fun q : (ℝ × R2) × M ↦
+        (ContinuationData.ofStripData A).hamiltonian (q.1.2, q.2)) :=
+    (ContinuationData.ofStripData A).hamiltonian.contMDiff.comp
+      ((contMDiff_snd.comp contMDiff_fst).prodMk contMDiff_snd)
   simpa only [data, ContinuationData.perturbHamiltonian_apply, one_smul] using
     hBase.sub (jointSmooth_neckPerturbation
       (Kplus.perturbation bplus) (Kminus.perturbation bminus))

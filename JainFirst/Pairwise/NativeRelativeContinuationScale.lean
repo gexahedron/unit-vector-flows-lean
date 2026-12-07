@@ -19,6 +19,8 @@ open scoped Topology ContDiff
 
 namespace JainFirst.Pairwise.NativeRelativeContinuation
 
+set_option backward.isDefEq.respectTransparency false
+
 /-- Flat at the identity face and exponentially decaying at the broken face. -/
 def relativeScale (T : ℝ) : ℝ :=
   Real.smoothTransition T * Real.exp (-T)
@@ -41,6 +43,7 @@ theorem relativeScale_pos {T : ℝ} (hT : 0 < T) : 0 < relativeScale T :=
 
 theorem relativeScale_le_exp (T : ℝ) :
     relativeScale T ≤ Real.exp (-T) := by
+  change Real.smoothTransition T * Real.exp (-T) ≤ Real.exp (-T)
   simpa only [one_mul] using mul_le_mul_of_nonneg_right
     (Real.smoothTransition.le_one T) (Real.exp_pos (-T)).le
 
@@ -73,6 +76,7 @@ theorem relativeScale_smul_surjective
     Function.Surjective (fun c : X ↦ relativeScale T • c) := by
   intro c
   refine ⟨(relativeScale T)⁻¹ • c, ?_⟩
+  change relativeScale T • ((relativeScale T)⁻¹ • c) = c
   rw [smul_smul, mul_inv_cancel₀ (relativeScale_pos hT).ne', one_smul]
 
 end JainFirst.Pairwise.NativeRelativeContinuation

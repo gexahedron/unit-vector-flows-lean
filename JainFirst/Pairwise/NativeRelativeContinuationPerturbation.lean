@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeRelativeContinuationScale
 public import JainFirst.Unconditional.ContinuationData.PerturbationCore
+import Mathlib.Geometry.Manifold.Algebra.Structures
 import all JainFirst.Floer.ContinuationCore
 import all JainFirst.Pairwise.HamiltonianImageContinuationVariation
 
@@ -173,17 +174,26 @@ theorem relativeData_jointSmooth_hamiltonian (F : ℝ → ContinuationData form)
     ContMDiff ((𝓘(ℝ, ℝ × Λ).prod S).prod I) 𝓘(ℝ) ∞
       (fun q : ((ℝ × Λ) × R2) × M ↦
         (relativeData Q F q.1.1.1 q.1.1.2).hamiltonian (q.1.2, q.2)) := by
+  have hparam : ContMDiff ((𝓘(ℝ, ℝ × Λ).prod S).prod I) 𝓘(ℝ, ℝ × Λ) ∞
+      (fun q : ((ℝ × Λ) × R2) × M ↦ q.1.1) :=
+    contMDiff_fst.fst
+  have hT : ContMDiff ((𝓘(ℝ, ℝ × Λ).prod S).prod I) 𝓘(ℝ) ∞
+      (fun q : ((ℝ × Λ) × R2) × M ↦ q.1.1.1) :=
+    contDiff_fst.contMDiff.comp hparam
+  have hc : ContMDiff ((𝓘(ℝ, ℝ × Λ).prod S).prod I) 𝓘(ℝ, Λ) ∞
+      (fun q : ((ℝ × Λ) × R2) × M ↦ q.1.1.2) :=
+    contDiff_snd.contMDiff.comp hparam
   have hbase : ContMDiff ((𝓘(ℝ, ℝ × Λ).prod S).prod I) 𝓘(ℝ) ∞
       (fun q : ((ℝ × Λ) × R2) × M ↦
         (F q.1.1.1).hamiltonian (q.1.2, q.2)) :=
-    hF.comp ((contMDiff_fst.fst.fst.prodMk contMDiff_fst.snd).prodMk contMDiff_snd)
+    hF.comp ((hT.prodMk contMDiff_fst.snd).prodMk contMDiff_snd)
   have hpert : ContMDiff ((𝓘(ℝ, ℝ × Λ).prod S).prod I) 𝓘(ℝ) ∞
       (fun q : ((ℝ × Λ) × R2) × M ↦ Q.perturbation q.1.1.2 (q.1.2, q.2)) :=
     Q.jointSmooth_perturbation.comp
-      ((contMDiff_fst.fst.snd.prodMk contMDiff_fst.snd).prodMk contMDiff_snd)
+      ((hc.prodMk contMDiff_fst.snd).prodMk contMDiff_snd)
   have hscale : ContMDiff ((𝓘(ℝ, ℝ × Λ).prod S).prod I) 𝓘(ℝ) ∞
       (fun q : ((ℝ × Λ) × R2) × M ↦ relativeScale q.1.1.1) :=
-    contDiff_relativeScale.contMDiff.comp contMDiff_fst.fst.fst
+    contDiff_relativeScale.contMDiff.comp hT
   exact hbase.sub (hscale.mul hpert)
 
 /-- This is the actual residual variation, with the original map unchanged. -/
