@@ -93,9 +93,16 @@ theorem relativeCollarArea_eq_fullArea (r₀ r₁ : ℝ) :
       collar W.outgoingProfile W.incomingProfile
         (orientedRoundTrip forward Real.smoothTransition T)
         (fun r ↦ stripMap u.map (r, 0)) := by
+    have hclock : (fun r : ℝ ↦ if forward then clock T r else 1 - clock T r) =
+        orientedRoundTrip forward Real.smoothTransition T := by
+      funext r
+      rfl
+    have hboundary : (fun r : ℝ ↦ u.map (stripParameter r, chordStart)) =
+        (fun r ↦ stripMap u.map (r, 0)) := by
+      funext r
+      simp only [stripMap, chordParameter, projIcc_left, chordStart]
     funext q
-    rw [relativeCollar_physical]
-    simp only [orientedRoundTrip, clock, stripMap, chordParameter, projIcc_left]
+    rw [relativeCollar_physical, hclock, hboundary]
   simp only [relativeCollarArea, fullArea, heq]
 
 end RelativeArea
@@ -155,7 +162,8 @@ theorem exists_uniform_actualRelativeCollar_area_bound :
   have hw := translatedData_uniform_confinement hQ W Kfirst Ksecond
     bfirst bsecond hT c u (stripParameter r, chordStart)
   have hx : |(u.map (stripParameter r, chordStart)).1.1.re| ≤ WB.C + 3 := hw.1
-  simpa only [stripMap, chordParameter, projIcc_left] using (abs_le.mp hx)
+  simpa only [Set.mem_Icc, stripMap, chordParameter, projIcc_left, chordStart] using
+    (abs_le.mp hx)
 
 end ActualArea
 
