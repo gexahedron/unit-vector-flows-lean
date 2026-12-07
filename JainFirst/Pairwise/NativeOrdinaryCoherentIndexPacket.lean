@@ -66,7 +66,9 @@ theorem stationary_nativeIndex_eq_zero_of_finiteChain
   have hTwo := hAdd input input u T n hCert hNative 1
     (fun _ ↦ input) (fun _ ↦ input) (fun _ ↦ u) (fun _ ↦ T) (fun _ ↦ n)
     (fun _ ↦ hCert) (fun _ ↦ hNative) rfl (fun _ ↦ rfl) rfl (by
-      simp only [Fin.sum_univ_two, hClass, add_zero])
+      change u.polygonClass = ∑ _ : Fin 2, u.polygonClass
+      simp only [hClass, Finset.sum_const_zero])
+  change n = ∑ _ : Fin 2, n at hTwo
   have hDouble : n = n + n := by simpa only [Fin.sum_univ_two] using hTwo
   omega
 
@@ -165,7 +167,10 @@ theorem base_index_add_of_packet
     have h := hAdd (cr k input) (cr k output) (bs k source) T
       (j input output source k) hCert hNative 1 inputs outputs pieces transports indices
       hCerts hNatives rfl hMatch rfl hClasses
-    simpa only [Fin.sum_univ_two] using h
+    change j input output source k = ∑ i : Fin 2, indices i at h
+    rw [Fin.sum_univ_two] at h
+    change j input output source k = j middle output u k + j input middle v k at h
+    exact h
   simp only [hIndex]
   rw [← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun k _ ↦ hFactor k
