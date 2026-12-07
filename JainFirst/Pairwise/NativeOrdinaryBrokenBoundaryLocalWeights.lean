@@ -361,7 +361,7 @@ broken-pair carrier, using the actual four-chord equivalence. -/
 theorem originalPacket_brokenConfigurations_finite :
     Finite (TrineHeightBrokenConfigurations (F.data a)) := by
   obtain ⟨_, _, _, _, _, _, hFinite, _⟩ := hPacket
-  letI : Finite (HamiltonianChord (F.data a) globalTrine globalEquators) :=
+  let : Finite (HamiltonianChord (F.data a) globalTrine globalEquators) :=
     Finite.of_equiv (Bool × Bool)
       (prescribedHeightChordEquiv (F.data a) ε (F.height a) hε hπ)
   exact trineHeightBrokenConfigurations_finite hFinite
@@ -388,7 +388,7 @@ theorem originalPacket_exists_commonNeck_regionalCoefficients (start : ℝ) :
             nativePolygonWeight lambda (nativeRegionalClass (I b) hδ Z x hx) =
               trineModuliWeight lambda b.2.2.2.1.val *
                 trineModuliWeight lambda b.2.2.2.2.val := by
-  letI := originalPacket_brokenConfigurations_finite F a hPacket
+  let := originalPacket_brokenConfigurations_finite F a hPacket
   exact exists_commonNeck_regionalCoefficients L R S I
     (originalPacket_weight_pos F a hPacket).le start
 
@@ -407,7 +407,7 @@ theorem originalPacket_exists_commonNeck_recoveryCoefficients (start : ℝ) :
             nativeStripWeight lambda (nativeLabelStrip g) =
               trineModuliWeight lambda b.2.2.2.1.val *
                 trineModuliWeight lambda b.2.2.2.2.val := by
-  letI := originalPacket_brokenConfigurations_finite F a hPacket
+  let := originalPacket_brokenConfigurations_finite F a hPacket
   exact exists_commonNeck_recoveryCoefficients L R S I
     (originalPacket_weight_pos F a hPacket).le start
 
