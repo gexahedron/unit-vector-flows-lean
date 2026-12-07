@@ -48,8 +48,8 @@ theorem base_fixedIndex_uniform_energy_bound {δ : ℝ}
       (u : Strip (P.data ∅) input output),
       baseIndex G φ P S u = k → u.energy ≤ B := by
   classical
-  letI : Finite Chord := finite_chords_base P
-  letI : Fintype Chord := Fintype.ofFinite Chord
+  let : Finite Chord := finite_chords_base P
+  let : Fintype Chord := Fintype.ofFinite Chord
   let reference (input output : Chord) : ℝ :=
     if h : ∃ u : Strip (P.data ∅) input output, baseIndex G φ P S u = k
     then (Classical.choose h).energy else 0
@@ -62,7 +62,7 @@ theorem base_fixedIndex_uniform_energy_bound {δ : ℝ}
       (hk : baseIndex G φ P S u = k) : u.energy = reference input output := by
     have h : ∃ v : Strip (P.data ∅) input output, baseIndex G φ P S v = k := ⟨u, hk⟩
     dsimp only [reference]
-    rw [dif_pos h]
+    rw [dite_eq_left h]
     exact base_fixedIndex_energy_eq G φ P S u (Classical.choose h)
       (hk.trans (Classical.choose_spec h).symm)
   refine ⟨∑ input, ∑ output, reference input output,
