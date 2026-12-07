@@ -1,0 +1,107 @@
+name: Verify the original graph-selected cylindrical boundary
+on:
+  push:
+    branches:
+      - quadradot/cylindrical-checkpoint-shards-20261207
+    paths:
+      - .github/workflows/quadradot-cylindrical-graph-replay.yml
+      - .github/quadradot-graph-replay/**
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: quadradot-cylindrical-graph-replay
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: .github/quadradot-graph-replay
+          sparse-checkout-cone-mode: true
+      - name: Prepare the official compiler and the exact published source
+        run: |
+          set -euxo pipefail
+          mkdir -p "$RUNNER_TEMP/graph-replay/proof-source"
+          cp "$GITHUB_WORKSPACE/.github/quadradot-graph-replay/"* "$RUNNER_TEMP/graph-replay/"
+          cd "$RUNNER_TEMP/graph-replay"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst |
+            tar --zstd -xf -
+          printf '%s  %s\n' db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00 lean-4.36.0-linux/bin/lean |
+            sha256sum --check
+          curl -fsSL --retry 3 https://codeload.github.com/gexahedron/unit-vector-flows-lean/tar.gz/85a4cf83d43b5f23fa464b4f6642cec7ba7cd6f2 |
+            tar -xz --strip-components=1 -C proof-source
+          printf '%s\n' "$PWD/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+          python checkout_pinned_packages.py
+          for f in NativeCylindricalIndexTwoBoundarySelectedGraphSignedWitness NativeCylindricalIndexTwoBoundarySelectedGraphCompact; do
+            test ! -e "proof-source/JainFirst/Pairwise/$f.lean"
+            cp "$f.lean" "proof-source/JainFirst/Pairwise/$f.lean"
+          done
+          printf '%s\n' "LAKE_CONFIG=$PWD/tauceti-cache.toml" "LAKE_CACHE_DIR=$PWD/lake-cache" "MATHLIB_CACHE_DIR=$PWD/mathlib-cache" >> "$GITHUB_ENV"
+      - name: Authenticate the prior checkpoint and restore its unchanged compiler outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/graph-replay"
+          gh api --method GET repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16050708934/zip > selected-broken-weights-evidence-47800117891.zip
+          gh api --method GET repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16051018123/zip > selected-broken-weights-project-checkpoint-47800117891.zip
+          python plan_selected_graph.py
+          python restore_authenticated_project_parts.py
+          df -h .
+      - name: Bootstrap authoritative Mathlib outputs for the exact closure
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/graph-replay"
+          mapfile -t roots < "$T/mathlib-frontier.txt"
+          cd "$T/proof-source/.lake/packages/mathlib"
+          lake exe cache get "${roots[@]}" >"$T/mathlib-ci.log" 2>&1 || { tail -100 "$T/mathlib-ci.log"; exit 1; }
+          tail -c 1200 "$T/mathlib-ci.log"
+          target="$T/fresh-external/Mathlib/Topology/Compactness/CountablyCompact"
+          mkdir -p "$(dirname "$target")"
+          LEAN_PATH=$(find "$T/proof-source/.lake/packages" -path '*/.lake/build/lib/lean' -type d | paste -sd:)
+          export LEAN_PATH
+          lean -j1 -M2500 -DwarningAsError=true -o "$target.olean" -i "$target.ilean" Mathlib/Topology/Compactness/CountablyCompact.lean
+          sha256sum Mathlib/Topology/Compactness/CountablyCompact.lean "$target".* >"$T/fresh-external-countably-compact.sha256"
+      - name: Bootstrap the pinned TauCeti public cache
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/graph-replay"
+          cd "$T/proof-source/.lake/packages/TauCeti"
+          lake cache get --mappings-only --service=tauceti-public --repo=TauCetiProject/TauCeti --rev=aa3cfad1274c06cff25f2b58848498b3c3f68d0f --toolchain=leanprover/lean4:v4.36.0
+          mapfile -t roots < <(sed -e '/^$/d' -e 's/^/+/' -e 's/$/:olean/' "$T/tauceti-frontier.txt")
+          lake --no-build --try-cache build "${roots[@]}" >"$T/tauceti-ci.log" 2>&1 || { tail -100 "$T/tauceti-ci.log"; exit 1; }
+          tail -20 "$T/tauceti-ci.log"
+      - name: Check exact historical inputs and run the graph proofs with strict Lean
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/graph-replay"
+          python audit_selected_reused_inputs.py
+          python - <<'PY'
+          import json
+          r=json.load(open('selected-replay-input-audit.json'))
+          assert not r['changed'] and not r['missing'], (r['changed'][:10],r['missing'][:10])
+          PY
+          python compile_selected_frontier.py \
+            JainFirst.Pairwise.NativeCylindricalIndexTwoBoundarySelectedGraphSignedWitness \
+            JainFirst.Pairwise.NativeCylindricalIndexTwoBoundarySelectedGraphCompact
+      - name: Preserve only compiler diagnostics and exact receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: strict-cylindrical-original-selection
+          path: |
+            ${{ runner.temp }}/graph-replay/selected-external-check.json
+            ${{ runner.temp }}/graph-replay/selected-replay-input-audit.json
+            ${{ runner.temp }}/graph-replay/strict-logs/
+            ${{ runner.temp }}/graph-replay/*-ci.log
+          if-no-files-found: warn
+          retention-days: 2
