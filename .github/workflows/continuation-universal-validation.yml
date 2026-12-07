@@ -45,7 +45,7 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
               output.write('source_commit=' + spec['source_commit'] + '\n')
           PY
-      - name: Check out the exact published seven-root proof source
+      - name: Check out the exact published nine-root proof source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ steps.proof-source.outputs.source_commit }}
@@ -62,7 +62,7 @@ jobs:
         run: python3 -u automation/.github/scripts/continuation-universal/fetch_checkpoint.py
       - name: Bootstrap exact official external caches
         run: python3 -u automation/.github/scripts/continuation-universal/bootstrap_external.py
-      - name: Verify actual imports and compile all seven roots freshly
+      - name: Verify actual imports and compile all nine roots freshly
         id: validation
         run: |
           set -o pipefail
