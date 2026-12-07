@@ -1,0 +1,150 @@
+{
+  "sourceCommit": "bfaa32ec6f260007168c25459c249ce1e0c5a4cf",
+  "nodes": {
+    "cylindrical-continuation-energy--endpoint-caps": {
+      "id": "cylindrical-continuation-energy--endpoint-caps",
+      "title": "Attach the actual endpoint caps in the full product",
+      "statement": "Construct the required endpoint caps for the same actual full-product continuation strip.",
+      "status": "open",
+      "needs": [
+        "cylindrical-continuation-energy--fixed-boundary-collar",
+        "cylindrical-test-curves--member-chords-finite"
+      ],
+      "files": [
+        "JainFirst/Floer/ContinuationEnds.lean",
+        "JainFirst/Pairwise/NativeContinuationEndpointCaps.lean",
+        "JainFirst/Pairwise/NativeContinuationEndpointCapsShear.lean",
+        "JainFirst/Pairwise/NativeContinuationEndpointCapsSelected.lean",
+        "JainFirst/Pairwise/NativeContinuationEndpointCapsApplication.lean",
+        "JainFirst/Pairwise/NativeContinuationEndpointCapsFamily.lean",
+        "JainFirst/Pairwise/NativeContinuationEndpointCapsFamilyApplication.lean",
+        "JainFirst/Pairwise/NativeContinuationEndpointSewnCaps.lean",
+        "JainFirst/Pairwise/NativeContinuationEndpointSewnSelected.lean"
+      ],
+      "evidence": "Accepted supporting construction: the unchanged original packet and positive weight supply full-product raw caps, their original charts and exhausting cuts. Selected gauge caps retain complete sheared endpoint paths and all sphere coordinates. Universal same-endpoint exact-tail gauge families fix charts before arbitrary family data and neck thresholds. The selected sewn-cap construction retains the actual cut clocks, complete original end maps, added lower band and unchanged upper cap, with one explicit transverse reparametrization on both radial edges. The original action remains Open: execute the exact PR71 collar and PR67 relative-homotopy producer readbacks, use the same reparametrization on the finite sewn window, and attach the required smooth/piecewise-smooth relative chain. See evidence/continuation-endpoint-caps-build.json and evidence/continuation-endpoint-caps.referee.md.",
+      "legacyId": "cylindrical-continuation-energy",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1"
+    },
+    "cylindrical-continuation-energy--endpoint-area-bound": {
+      "id": "cylindrical-continuation-energy--endpoint-area-bound",
+      "title": "Bound the actual endpoint corrections uniformly",
+      "statement": "The endpoint area corrections for the same actual full-product caps admit one uniform bound for the required family.",
+      "status": "open",
+      "needs": [
+        "cylindrical-continuation-energy--endpoint-caps",
+        "cylindrical-window"
+      ],
+      "files": [
+        "JainFirst/Floer/ContinuationEnds.lean",
+        "JainFirst/Pairwise/NativeContinuationEndpointAreaPlanar.lean",
+        "JainFirst/Pairwise/NativeContinuationEndpointAreaCorrection.lean",
+        "JainFirst/Pairwise/NativeContinuationEndpointAreaBound.lean",
+        "JainFirst/Pairwise/NativeContinuationEndpointAreaProduct.lean",
+        "JainFirst/Pairwise/NativeContinuationEndpointAreaVanishing.lean",
+        "JainFirst/Pairwise/NativeContinuationEndpointAreaApplication.lean",
+        "JainFirst/Pairwise/NativeContinuationEndpointAreaFamily.lean",
+        "JainFirst/Pairwise/NativeContinuationEndpointAreaSelected.lean",
+        "JainFirst/Pairwise/NativeContinuationEndpointSewnArea.lean",
+        "JainFirst/Pairwise/NativeContinuationEndpointSewnSelected.lean"
+      ],
+      "evidence": "Accepted supporting area results: the exact original product-form gauge identity reduces the correction to a radial-edge primitive difference, while all unchanged sphere contributions cancel. Original endpoint convergence makes the correction and both cap areas tend to zero. Any positive allowance precedes the arbitrary exact-tail gauge family and its neck/solution parameters; the later cut index may depend on the solution. The selected sewn comparison has a separate exact formula: raw cap area plus the primitive difference at its two lower corners, hence vanishing summed absolute sewn-cap areas and arbitrary positive allowance without new decay, confinement or area-bound hypotheses. The original action remains Open for the exact retained relative-family sewn attachment and common-reparametrization finite window/class comparison. No common cut location or uniform decay rate is asserted. See evidence/continuation-endpoint-caps-build.json and evidence/continuation-endpoint-caps.referee.md.",
+      "legacyId": "cylindrical-continuation-energy",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1"
+    }
+  },
+  "decisions": {
+    "cylindrical-continuation-energy--endpoint-caps": {
+      "action": "keep",
+      "reason": "Complete source audit: this precise action is required by cylindrical-continuation-energy--class-identification, cylindrical-continuation-energy--endpoint-area-bound. Its hypotheses, source scope and same-witness input contract are reviewed in evidence/complete-source-audit.json."
+    },
+    "cylindrical-continuation-energy--endpoint-area-bound": {
+      "action": "keep",
+      "reason": "Complete source audit: this precise action is required by cylindrical-continuation-energy. Its hypotheses, source scope and same-witness input contract are reviewed in evidence/complete-source-audit.json."
+    }
+  },
+  "mathReferences": {
+    "cylindrical-continuation-energy--endpoint-caps": {
+      "references": [
+        "r-planar-collar",
+        "r-collar-variation",
+        "r-continue-energy"
+      ],
+      "context": "§3.1 · Uniform energy for cylindrical continuation"
+    },
+    "cylindrical-continuation-energy--endpoint-area-bound": {
+      "references": [
+        "r-planar-collar",
+        "r-collar-variation",
+        "r-continue-energy"
+      ],
+      "context": "§3.1 · Uniform energy for cylindrical continuation"
+    }
+  },
+  "activeContracts": {
+    "cylindrical-continuation-energy--endpoint-caps": {
+      "nodeSha256": "733a47880c751700ad3bf7cb06e56bacdc626854f6326d482f0be1e15b94f9e6",
+      "reviewBasis": [
+        "edge_b",
+        "cylindricalRetyping",
+        "continuationEndpointCapsSupportingResults"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeContinuationEndpointCapsApplication.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalSelectedComparison.selectedContinuation_fullEndpointCaps_of_originalPacketWeight",
+          "line": 188,
+          "materialHypotheses": "Starts with the original selected packet weight and retained native comparison family; derives raw and gauge caps with the same full endpoints, charts and cuts. No separately supplied cap or rate premise."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeContinuationEndpointCapsFamilyApplication.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalSelectedComparison.selectedRoundTrip_fullEndpointCapCharts_of_originalPacketWeight",
+          "line": 241,
+          "materialHypotheses": "Supplies fixed original charts before arbitrary same-endpoint exact-tail family data, clocks and neck thresholds. Applications must still discharge their literal data/track/clock equations."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeContinuationEndpointSewnSelected.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalSelectedComparison.FullProductEndpointCaps.sewn_readbacks",
+          "line": 78,
+          "materialHypotheses": "Uses the already constructed original cap record and constant original end chords. Preserves its actual finite-cut clocks and complete end maps, with the same explicit endpointSewnParameter on both radial edges. Exact PR71/PR67 producer and common-window attachment remain open."
+        }
+      ]
+    },
+    "cylindrical-continuation-energy--endpoint-area-bound": {
+      "nodeSha256": "50c4c653c5a4224adc69be8a9c64be7c8b82097fe2a3e38650095cc7d69a23cb",
+      "reviewBasis": [
+        "edge_b",
+        "continuationEndpointCapsSupportingResults"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeContinuationEndpointAreaProduct.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalSelectedComparison.integral_planeAreaDensity_endpointShearedCap",
+          "line": 156,
+          "materialHypotheses": "Exact native full-product edgeForm area identity for a smooth raw cap and shear clock; every sphere coordinate is literally retained and the correction is a planar primitive difference."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeContinuationEndpointAreaFamily.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalSelectedComparison.smallSameEndFullProductCapCharts_of_caps",
+          "line": 135,
+          "materialHypotheses": "Starts from an already constructed SameEndFullProductCapCharts record and the original constant end chords; derives every positive area allowance before arbitrary family/neck/solution parameters. No common cut threshold or uniform rate is asserted."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeContinuationEndpointAreaSelected.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalSelectedComparison.selectedRoundTrip_smallEndpointCapCharts_of_originalPacketWeight",
+          "line": 96,
+          "materialHypotheses": "Instantiates the universal exact-tail gauge allowance at the unchanged original packet and weight; actual relative-family readbacks remain explicit in the quantified chart-family conclusion."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeContinuationEndpointSewnSelected.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalSelectedComparison.selectedContinuation_smallSewnEndpointCaps_of_originalPacketWeight",
+          "line": 182,
+          "materialHypotheses": "Constructs selected sewn caps and their arbitrarily small summed absolute full-product areas from the original packet, without extra cap-area or decay hypotheses. The separate exact PR71 collar, PR67 relative-family and common-window relative-chain attachment is still required."
+        }
+      ]
+    }
+  }
+}
