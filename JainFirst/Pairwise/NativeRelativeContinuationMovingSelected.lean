@@ -200,7 +200,9 @@ theorem selectedData_exterior_zero_X (T : ℝ) (c : Λ) (z : ℝ × ℝ)
     Filter.eventually_of_mem (hclosed.isOpen_compl.mem_nhds htarget) fun y hy ↦
       selectedData_hamiltonian_outside_target hQ W Kfirst Ksecond bfirst bsecond T c z y hy
   rw [SmoothTwoForm.hamiltonianVectorField_def, heq.mvfderiv_eq]
-  simp
+  simpa only [SmoothTwoForm.hamiltonianVectorField_def, Pi.zero_apply] using
+    congrFun (SmoothTwoForm.hamiltonianVectorField_const
+      (NativeCylindricalEdgeFirst.edgeForm RD) 0) x
 
 /-- The same explicit later neck gives exact original entering coefficients
 on an entire prescribed translated compact source window. -/
@@ -252,3 +254,4 @@ theorem selectedData_right_window (c : Λ) (C : ℝ) {T r : ℝ}
         bfirst bsecond bsecond T (r + T) r t x)
 
 end JainFirst.Pairwise.NativeRelativeContinuationMoving
+
