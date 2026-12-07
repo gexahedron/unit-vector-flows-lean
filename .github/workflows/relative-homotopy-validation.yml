@@ -69,6 +69,18 @@ jobs:
         run: |
           set -o pipefail
           timeout --signal=TERM --kill-after=30s 300m python3 -u automation/.github/scripts/relative-homotopy/run_validation.py 2>&1 | tee /workspace/scratch/33b22a72589c/build/ci-console.log
+      - name: Emit immediate bounded primary failure diagnostics
+        if: failure() && steps.validation.outcome == 'failure'
+        run: python3 -u automation/.github/scripts/relative-homotopy/emit_summary.py
+      - name: Upload early primary failure summary without acceptance
+        if: failure() && steps.validation.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: relative-homotopy-primary-failure-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /workspace/scratch/33b22a72589c/build/bounded-summary.json
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
       - name: Diagnose independent strict roots after primary failure
         if: failure() && steps.validation.outcome == 'failure'
         env:
