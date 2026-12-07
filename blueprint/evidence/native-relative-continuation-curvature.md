@@ -24,13 +24,36 @@ narrowed here. No geometric area, cap,
 class, index, regularity,
 compactification, gluing or count-identity action is promoted here.
 
-The final verification record must distinguish source checking,
-mathematical contract review, predecessor acceptance and main integration.
-Until that record and the matching strict compiler receipts are present,
-this note records the mathematical source review, not completed executable
-acceptance. The record must be read with the exact source hashes and
-compiler receipts; a cache transport or a successful unrelated root is not
-a proof receipt.
+Mathematical and executable reviews of the exact-constructor estimates
+are complete for proof source
+`54ce3384e31724ea978b53ad27bb91598b5cc5a6`, strict run `47806765541`,
+artifact `16052889251`. All six implementation modules and their exhaustive
+audit passed with warnings treated as errors. Independent review checked
+the seven exact source hashes, strict receipts and all 42 output parts;
+the actual-origin audit contains 79 declarations, including 41 private
+declarations and all 33 expected public heads, with only `propext`,
+`Classical.choice` and `Quot.sound` permitted recursively.
+
+An independent strict consumer also passed: it derives a single bound for
+arbitrary nonnegative neck sequences without bounding the sequence,
+bounded relative parameter sequences, varying full endpoint paths and
+the actual compact strips. Its complete moving signatures and three
+final-head axiom readbacks were checked, together with all 54 recorded
+input hashes and six output parts. This accepts the concrete theorem
+sources for additive integration. The separate original-action and
+same-family qualification above remains in force.
+
+The durable evidence folder contains the
+[verification decision](native-relative-continuation-curvature/verification.json),
+[independent mathematical and executable review](native-relative-continuation-curvature/referee-review.md),
+[reviewed source manifest](native-relative-continuation-curvature/reviewed-sources.json),
+raw strict receipts, the full declaration audit, and the independent
+consumer source and output. The
+[successful workflow](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47806765541)
+is pinned to the proof source above. Later evidence-only commits do not
+change these reviewed Lean sources. See the
+[evidence index](native-relative-continuation-curvature/README.md) for the
+compact bundle and the explicitly recorded inherited foundation.
 
 ## Original action
 
