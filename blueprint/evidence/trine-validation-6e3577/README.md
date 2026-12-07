@@ -74,3 +74,11 @@ This preservation does not change the pending acceptance state. See the archive 
 The reviewed `preparation/publication-warm/` template and control, independent review, and historical verification receipts are preserved here. They are **PREPARED_NOT_EXECUTED**: all 27 real execution pins remain unresolved. These files are evidence-directory records, not installed workflows.
 
 The `preparation/text-transport/` directory preserves the frozen Python delta producer, pure JavaScript SHA256 and receiver helpers, and bounded verification records. Its [backup notes](preparation/text-transport/BACKUP-NOTES.md) explain relocated review references and the exact external fixture required for reproduction. The small saved delta is test-only; no baseline or mathematical source is changed by this backup.
+
+## Fixed baseline and remaining proof frontier
+
+The `preparation/published-output-seed/` helper and its bounded fixture receipt are preserved alongside `preparation/baseline-ed7334d/`, which records its successful single normal-builder integration at fixed main `ed7334d047a4842a17edac0e66e03afd1fc0381c`. This materialization preserved the prior snapshots, frozen layout, all peer statuses and the three Open trine actions. It is a historical baseline, not a claim that main has stopped advancing.
+
+The `preparation/equation-publication/` records identify the exact source snapshot and verbatim raw receipts prepared for independent equation review. Their decisions remain pending; no accepted promotion was performed.
+
+The [follow-on frontier report](reviews/trine-follow-on-frontier-14d8688.md) uses later fixed main `14d8688c2dcaab23c9959b73172c99b2fc418b85`. It distinguishes accepted peer results, occupied actions, and the substantial unclaimed completed-disc-section construction. Its three-action acceptance scenario is explicitly counterfactual, and the minimal-disc branch remains necessary. Re-read coordination before any new reservation.

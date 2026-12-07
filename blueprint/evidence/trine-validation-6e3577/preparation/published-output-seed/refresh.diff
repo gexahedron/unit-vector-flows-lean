@@ -1,0 +1,29 @@
+--- frozen-binary-refresh-e082cc62.py
++++ published-output-refresh-3caee109.py
+@@ -3,6 +3,7 @@
+ from pathlib import Path, PurePosixPath
+ import argparse, hashlib, json, shutil, subprocess, time, re
+ from payload_bytes import decode_verified_payload
++from published_outputs import seed_unchanged_output
+ OUTPUTS=('blueprint/index.html','blueprint/dependency_graph.svg','blueprint/archived.html','blueprint/bundled.html')
+ def sha(b): return hashlib.sha256(b).hexdigest()
+ def blob(b): return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+@@ -38,6 +39,7 @@
+     oldmeta=old/'snapshot-provenance';oldmat=json.loads((oldmeta/'materialization.json').read_text())
+     assert oldmat['baseCommit']==delta['baseCommit'] and not oldmat['missing']
+     expected=json.loads((oldmeta/'expected-git-blobs.json').read_text())
++    prior_expected=dict(expected)
+     modes={}
+     if (oldmeta/'expected-git-modes.json').exists():modes=json.loads((oldmeta/'expected-git-modes.json').read_text())
+     else:
+@@ -69,7 +71,9 @@
+     # Preserve the old snapshot. Only independent copies enter the new baseline.
+     for name in guarded:
+         if name.startswith('snapshot-provenance/'):continue
+-        dst=path(new,name);dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(old/name,dst)
++        dst=path(new,name);dst.parent.mkdir(parents=True,exist_ok=True)
++        seeded=name in OUTPUTS and seed_unchanged_output(old,dst,name,prior_expected[name],expected[name],delta['baseCommit'])
++        if not seeded:shutil.copyfile(old/name,dst)
+     records={n:dict(r,copiedFrom=str(old/n)) for n,r in oldmat['files'].items()}
+     payload=json.loads(Path(opt.payload).read_text());wanted={r['path']:r for r in delta['files']+delta.get('extraInputs',[])}
+     assert {r['path'] for r in payload}==set(wanted) and len(payload)==len(wanted)
