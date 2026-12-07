@@ -117,7 +117,7 @@ theorem exists_isCorrection_quotientCoefficientsNeck
                 stageModuliWeight G φ f q =
                   stageModuliWeight G φ f (carrierLeftPoint b) *
                     stageModuliWeight G φ f (carrierRightPoint b)) := by
-  letI : Finite (AllStageBrokenConfigurations G φ P) :=
+  let _ : Finite (AllStageBrokenConfigurations G φ P) :=
     finite_allStageBrokenConfigurations G φ hPacket P hw hreg
   have hEach (b : AllStageBrokenConfigurations G φ P) :
       ∀ᶠ R : ℝ in atTop, (W b).frames.start ≤ R ∧

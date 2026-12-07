@@ -164,7 +164,7 @@ theorem boundaryWeight_eq_evaluateClass {input output : Chord}
 /-- The finite matrix used in the boundary algebra is literally the
 constructed original canonical stage matrix. -/
 theorem matrix_eq_original :
-    letI := (C).rigid
+    letI : ∀ x y : Chord, Fintype (IsolatedStrip x y) := (C).rigid
     NativeOrdinaryCurvedAlgebra.matrix (fun x y : Chord ↦ IsolatedStrip x y)
       (stripCoefficient G φ P f) = (C).matrixOver f := rfl
 
@@ -193,14 +193,17 @@ theorem sum_upperCoefficient (input : Chord) :
 carriers, with actual boundary potentials and full ordered end chords. -/
 theorem sum_boundaryWeight (input output : Chord) :
     letI : DecidableEq Chord := Classical.decEq _
-    letI := (C).chords
-    letI := (C).rigid
+    letI : Fintype Chord := (C).chords
+    letI : ∀ x y : Chord, Fintype (IsolatedStrip x y) := (C).rigid
     (∑ b : Boundary G φ P input output, boundaryWeight G φ P f b) =
       ((C).matrixOver f * (C).matrixOver f) output input +
         if input = output then
           lowerPotential G φ P f input + upperPotential G φ P f input
-        else 0 :=
-  NativeOrdinaryCurvedAlgebra.sum_boundaryWeight (fun x y : Chord ↦ IsolatedStrip x y)
+        else 0 := by
+  letI : DecidableEq Chord := Classical.decEq _
+  letI : Fintype Chord := (C).chords
+  letI : ∀ x y : Chord, Fintype (IsolatedStrip x y) := (C).rigid
+  exact NativeOrdinaryCurvedAlgebra.sum_boundaryWeight (fun x y : Chord ↦ IsolatedStrip x y)
     (LowerDisc G φ P) (UpperDisc G φ P) (stripCoefficient G φ P f)
     (lowerCoefficient G φ P f) (upperCoefficient G φ P f) input output
 
@@ -262,12 +265,12 @@ exact original canonical matrix under its honest compactification premise. -/
 theorem matrix_square_eq_diagonal_of_compactification [CharP K 2]
     (hcompact : BoundaryCompactification G φ P hw hs) :
     letI : DecidableEq Chord := Classical.decEq _
-    letI := (C).chords
+    letI : Fintype Chord := (C).chords
     (C).matrixOver f * (C).matrixOver f = Matrix.diagonal (fun input : Chord ↦
       lowerPotential G φ P f input + upperPotential G φ P f input) := by
   let _ : DecidableEq Chord := Classical.decEq _
-  let _ := (C).chords
-  let _ := (C).rigid
+  letI : Fintype Chord := (C).chords
+  letI : ∀ x y : Chord, Fintype (IsolatedStrip x y) := (C).rigid
   exact NativeOrdinaryCurvedParity.matrix_square_of_compactification
     (fun x y : Chord ↦ IsolatedStrip x y) (LowerDisc G φ P) (UpperDisc G φ P)
     (stripCoefficient G φ P f) (lowerCoefficient G φ P f) (upperCoefficient G φ P f)
@@ -279,10 +282,10 @@ curvature, after the actual compactification premise supplies parity. -/
 theorem matrix_square_eq_zero_of_compactification [CharP K 2]
     (hflow : ∀ v, ∑ i : Fin 3, (f (φ v i).val.1 : K) = 0)
     (hcompact : BoundaryCompactification G φ P hw hs) :
-    letI := (C).chords
+    letI : Fintype Chord := (C).chords
     (C).matrixOver f * (C).matrixOver f = 0 := by
   let _ : DecidableEq Chord := Classical.decEq _
-  let _ := (C).chords
+  letI : Fintype Chord := (C).chords
   rw [matrix_square_eq_diagonal_of_compactification G φ P hw hRegular hs f hcompact]
   have hpot : (fun input : Chord ↦
       lowerPotential G φ P f input + upperPotential G φ P f input) = 0 := by
@@ -300,7 +303,7 @@ theorem differential_square_eq_zero_of_compactification [CharP K 2]
     (hflow : ∀ v, ∑ i : Fin 3, (f (φ v i).val.1 : K) = 0)
     (hcompact : BoundaryCompactification G φ P hw hs) :
     ((C).differentialOver f).comp ((C).differentialOver f) = 0 := by
-  let _ := (C).chords
+  letI : Fintype Chord := (C).chords
   change ((C).matrixOver f).mulVecLin.comp ((C).matrixOver f).mulVecLin = 0
   rw [← Matrix.mulVecLin_mul,
     matrix_square_eq_zero_of_compactification G φ P hw hRegular hs f hflow hcompact,
