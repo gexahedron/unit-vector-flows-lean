@@ -1,0 +1,43 @@
+name: C1c23a72 exact checkpoint dependency transport
+
+on:
+  push:
+    branches: [codex/c1c23a72-checkpoint-transport-20261207]
+    paths:
+      - '.github/workflows/c1c23a72-checkpoint-transport.yml'
+      - '.github/scripts/c1c23a72-transport/**'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: c1c23a72-checkpoint-transport
+  cancel-in-progress: false
+
+jobs:
+  transport:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the exact helper source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify the transport script syntax
+        run: python3 -m py_compile .github/scripts/c1c23a72-transport/export.py
+      - name: Authenticate the pinned producer and export the exact requested dependency bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u .github/scripts/c1c23a72-transport/export.py
+      - name: Upload the bounded transport with original producer provenance
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: c1c23a72-checkpoint-dependencies-${{ github.run_id }}-${{ github.run_attempt }}
+          path: transport-artifact/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
