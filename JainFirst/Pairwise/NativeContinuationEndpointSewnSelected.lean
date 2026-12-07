@@ -89,7 +89,7 @@ theorem FullProductEndpointCaps.sewn_readbacks
     rw [hclock]
     refine sewnEndpointCapAtPaths_stripChartCap W
       (movingBoundaryClock forward chordStart) ψminus (stripMap u.map)
-      (caps.negativeCut k) L U ?_ ?_
+      (caps.negativeCut k) (x := output chordStart) L U ?_ ?_
     · simpa only [hLower chordStart, hUpper chordStart, movingProfile] using caps.negative_raw k
     · intro t
       exact (u.atOutput (chordParameter t)).trans (hMinus (chordParameter t))
@@ -100,7 +100,7 @@ theorem FullProductEndpointCaps.sewn_readbacks
     rw [hclock]
     refine sewnEndpointCapAtPaths_stripChartCap W
       (movingBoundaryClock forward chordFinish) ψplus (stripMap u.map)
-      (caps.positiveCut k) L U ?_ ?_
+      (caps.positiveCut k) (x := input chordStart) L U ?_ ?_
     · simpa only [hLower chordFinish, hUpper chordFinish, movingProfile] using caps.positive_raw k
     · intro t
       exact (u.atInput (chordParameter t)).trans (hPlus (chordParameter t))
