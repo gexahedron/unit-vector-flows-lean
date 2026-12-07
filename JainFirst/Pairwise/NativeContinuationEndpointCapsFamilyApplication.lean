@@ -59,11 +59,17 @@ theorem endpointShearedCap_one_eq_clockPullback
       endpointClockPullback W clock u (a, Real.smoothTransition t) := by
   simp only [endpointShearedCap, endpointClockPullback, hcap, hclock]
 
-variable {K : ContinuationData σ} {lower upper : ChordInterval → Set M}
-  {input output : C(ChordInterval, M)} (u : ContinuationStrip K lower upper input output)
-  (L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))) (U : Set M)
-  {n : ℕ} (ψminus ψplus : PartialDiffeomorph I 𝓘(ℝ, BoundaryCoordinates n)
-    M (BoundaryCoordinates n) ∞)
+variable {K : ContinuationData (NativeCylindricalEdgeFirst.edgeForm ι)}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {input output : C(ChordInterval, CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  (u : ContinuationStrip K lower upper input output)
+  (L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere)))
+  (U : Set (CobordismFixedBoundaryAmbient (ι → UnitSphere)))
+  {n : ℕ} (ψminus ψplus : PartialDiffeomorph
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel ι)) 𝓘(ℝ, BoundaryCoordinates n)
+    (CobordismFixedBoundaryAmbient (ι → UnitSphere)) (BoundaryCoordinates n) ∞)
   (clock : ℝ → ℝ) (cutMinus cutPlus : ℝ)
 
 /-- Caps at equal original end clocks. Both full original paths, both
@@ -97,10 +103,10 @@ structure SameEndFullProductEndpointCaps where
       (fun t ↦ endpointClockPullback W clock (stripMap u.map) (positiveCut k, t))
       (cobordismFixedBoundaryLower W.outgoingProfile L) U
   negative_raw_area : Tendsto (fun k ↦ ∫ z in unitSquare,
-    planeAreaDensity σ.val (stripChartCap ψminus (stripMap u.map) (negativeCut k)) z)
+    planeAreaDensity (σ).val (stripChartCap ψminus (stripMap u.map) (negativeCut k)) z)
     atTop (𝓝 0)
   positive_raw_area : Tendsto (fun k ↦ ∫ z in unitSquare,
-    planeAreaDensity σ.val (stripChartCap ψplus (stripMap u.map) (positiveCut k)) z)
+    planeAreaDensity (σ).val (stripChartCap ψplus (stripMap u.map) (positiveCut k)) z)
     atTop (𝓝 0)
 
 /-- The same original end charts cap every exact-tail clock, with no bound

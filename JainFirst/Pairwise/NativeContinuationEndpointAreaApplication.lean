@@ -125,11 +125,16 @@ theorem tendsto_area_endpointShearedCap_atOutput
 section BothEnds
 
 variable {forward : Bool} {K : ContinuationData (edgeForm D)}
-  {lower upper : ChordInterval → Set M} {input output : C(ChordInterval, M)}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {input output : C(ChordInterval, CobordismFixedBoundaryAmbient (D → UnitSphere))}
   {u : ContinuationStrip K lower upper input output}
-  {L : Set ((UnitSphere × UnitSphere) × (D → UnitSphere))} {U : Set M}
-  {n : ℕ} {ψminus ψplus : PartialDiffeomorph I 𝓘(ℝ, BoundaryCoordinates n)
-    M (BoundaryCoordinates n) ∞}
+  {L : Set ((UnitSphere × UnitSphere) × (D → UnitSphere))}
+  {U : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {n : ℕ} {ψminus ψplus : PartialDiffeomorph
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D)) 𝓘(ℝ, BoundaryCoordinates n)
+    (CobordismFixedBoundaryAmbient (D → UnitSphere)) (BoundaryCoordinates n) ∞}
 
 /-- The signed area of the actual negative pushed cap, retaining its original
 chart, original strip, and chosen cut. -/

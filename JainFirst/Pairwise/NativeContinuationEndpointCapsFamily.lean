@@ -86,8 +86,8 @@ theorem sameEndpointCapCharts_of_actualRates {δ : ℝ}
     (hZero : ∀ t x, Datum.hamiltonian (t, x) = 0)
     (hRates : ActualComparisonEndRates (G := G) (φ := φ) (edge := edge) (hR := hR)
       (a := axes) hRef Up hUp s Datum hp δ)
-    (input output : HamiltonianChord Datum LB.support UB.support) :
-    SameEndpointCapCharts Datum LB.support UB.support input.val output.val := by
+    (input output : HamiltonianChord Datum (LB).support (UB).support) :
+    SameEndpointCapCharts Datum (LB).support (UB).support input.val output.val := by
   obtain ⟨pp, qp, hpp, _, Wp, _⟩ := hRates input false
   obtain ⟨pn, qn, hpn, _, Wn, _⟩ := hRates output true
   refine ⟨_, Wn.ψ, Wp.ψ, ?_⟩
@@ -145,7 +145,8 @@ theorem selectedRoundTrip_endpointCapCharts_of_originalPacketWeight
   obtain ⟨_, _, _, _, _, hOutgoing, hIncoming, _, _, _, _⟩ := hWeight
   cases forward with
   | true =>
-    let hp := contDiff_cylindricalTestProfile WB.H (WB.C + 1)
+    let hp : ContDiff ℝ ∞ (WB).outgoingProfile :=
+      contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)
     let LB := lowerBrane G φ edge (originalHeightData hRef Up hUp axes (∅, false)) hp
     have hEq : movingLowerTrack G edge hRef Up hUp WB axes true chordStart = LB.support := by
       simpa only [ite_true] using K.lower_negative_collar chordStart (Or.inl rfl)
@@ -160,7 +161,8 @@ theorem selectedRoundTrip_endpointCapCharts_of_originalPacketWeight
       (fun g out ↦ ((hOutgoing s) p b g).2 out) input' output'
     simpa only [hEq] using hCaps
   | false =>
-    let hp := contDiff_cylindricalTestProfile WB.H (-WB.C - 2)
+    let hp : ContDiff ℝ ∞ (WB).incomingProfile :=
+      contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)
     let LB := lowerBrane G φ edge (originalHeightData hRef Up hUp axes (∅, false)) hp
     have hEq : movingLowerTrack G edge hRef Up hUp WB axes false chordStart = LB.support := by
       simpa only [Bool.false_eq_true, ite_false] using K.lower_negative_collar chordStart (Or.inl rfl)

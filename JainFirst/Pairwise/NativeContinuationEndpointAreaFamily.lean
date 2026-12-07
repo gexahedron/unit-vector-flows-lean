@@ -37,18 +37,24 @@ local notation "endClock" => movingBoundaryClock forward chordStart
 
 section BothEnds
 
-variable {K : ContinuationData σ} {lower upper : ChordInterval → Set M}
-  {input output : C(ChordInterval, M)} {u : ContinuationStrip K lower upper input output}
-  {L : Set ((UnitSphere × UnitSphere) × (D → UnitSphere))} {U : Set M}
-  {n : ℕ} {ψminus ψplus : PartialDiffeomorph I 𝓘(ℝ, BoundaryCoordinates n)
-    M (BoundaryCoordinates n) ∞}
+variable {K : ContinuationData (edgeForm D)}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {input output : C(ChordInterval, CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {u : ContinuationStrip K lower upper input output}
+  {L : Set ((UnitSphere × UnitSphere) × (D → UnitSphere))}
+  {U : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {n : ℕ} {ψminus ψplus : PartialDiffeomorph
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D)) 𝓘(ℝ, BoundaryCoordinates n)
+    (CobordismFixedBoundaryAmbient (D → UnitSphere)) (BoundaryCoordinates n) ∞}
   {clock : ℝ → ℝ} {cutMinus cutPlus : ℝ}
 
 /-- Signed area of the exact negative cap for the same-endpoint clock. -/
 def SameEndFullProductEndpointCaps.negativeArea
     (caps : SameEndFullProductEndpointCaps W forward u L U ψminus ψplus
       clock cutMinus cutPlus) (k : ℕ) : ℝ :=
-  ∫ z in unitSquare, planeAreaDensity σ.val
+  ∫ z in unitSquare, planeAreaDensity (σ).val
     (endpointShearedCap W endClock
       (stripChartCap ψminus (stripMap u.map) (caps.negativeCut k))) z
 
@@ -56,7 +62,7 @@ def SameEndFullProductEndpointCaps.negativeArea
 def SameEndFullProductEndpointCaps.positiveArea
     (caps : SameEndFullProductEndpointCaps W forward u L U ψminus ψplus
       clock cutMinus cutPlus) (k : ℕ) : ℝ :=
-  ∫ z in unitSquare, planeAreaDensity σ.val
+  ∫ z in unitSquare, planeAreaDensity (σ).val
     (endpointShearedCap W endClock
       (stripChartCap ψplus (stripMap u.map) (caps.positiveCut k))) z
 

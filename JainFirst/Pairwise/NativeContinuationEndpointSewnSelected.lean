@@ -40,12 +40,17 @@ local notation "I" => (ModelWithCorners.prod
     (sphereProductModel ι))
 local notation "σ" => NativeCylindricalEdgeFirst.edgeForm ι
 
-variable {forward : Bool} {K : ContinuationData σ}
-  {lower upper : ChordInterval → Set M} {input output : C(ChordInterval, M)}
+variable {forward : Bool} {K : ContinuationData (NativeCylindricalEdgeFirst.edgeForm ι)}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {input output : C(ChordInterval, CobordismFixedBoundaryAmbient (ι → UnitSphere))}
   {u : ContinuationStrip K lower upper input output}
-  {L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))} {U : Set M}
-  {n : ℕ} {ψminus ψplus : PartialDiffeomorph I 𝓘(ℝ, BoundaryCoordinates n)
-    M (BoundaryCoordinates n) ∞}
+  {L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))}
+  {U : Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {n : ℕ} {ψminus ψplus : PartialDiffeomorph
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel ι)) 𝓘(ℝ, BoundaryCoordinates n)
+    (CobordismFixedBoundaryAmbient (ι → UnitSphere)) (BoundaryCoordinates n) ∞}
 
 /-- The two complete sewn-path readbacks of the same original raw caps.
 Both original full end maps and both actual finite-cut slices are retained. -/
@@ -103,14 +108,14 @@ theorem FullProductEndpointCaps.sewn_readbacks
 /-- Full native area of the negative sewn cap on the original chosen cut. -/
 def FullProductEndpointCaps.negativeSewnArea
     (caps : FullProductEndpointCaps W forward u L U ψminus ψplus) (k : ℕ) : ℝ :=
-  ∫ z in unitSquare, planeAreaDensity σ.val
+  ∫ z in unitSquare, planeAreaDensity (σ).val
     (endpointSewnCap W (movingBoundaryClock forward chordStart)
       (stripChartCap ψminus (stripMap u.map) (caps.negativeCut k))) z
 
 /-- Full native area of the positive sewn cap on its original chosen cut. -/
 def FullProductEndpointCaps.positiveSewnArea
     (caps : FullProductEndpointCaps W forward u L U ψminus ψplus) (k : ℕ) : ℝ :=
-  ∫ z in unitSquare, planeAreaDensity σ.val
+  ∫ z in unitSquare, planeAreaDensity (σ).val
     (endpointSewnCap W (movingBoundaryClock forward chordFinish)
       (stripChartCap ψplus (stripMap u.map) (caps.positiveCut k))) z
 

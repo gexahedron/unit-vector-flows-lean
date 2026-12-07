@@ -170,9 +170,9 @@ theorem integral_planeAreaDensity_endpointShearedCap (r : ℝ) {cap : Point → 
       W.outgoingProfile W.incomingProfile Real.smoothTransition r (endpointCapPlane cap))
     rw [← endpointCapPlane_endpointShearedCap]
     exact (contDiff_endpointCapPlane (contMDiff_endpointShearedCap W r hcap)).of_le (by simp)
-  have hco (ω : SmoothTwoForm I M) :
-      ContinuousOn (planeAreaDensity ω.val cap) univ :=
-    (ω.isSmoothForm.of_le (by simp)).continuousOn_apply_mfderiv isOpen_univ
+  have hco (form : SmoothTwoForm I M) :
+      ContinuousOn (planeAreaDensity form.val cap) univ :=
+    (form.isSmoothForm.of_le (by simp)).continuousOn_apply_mfderiv isOpen_univ
       ((hcap.of_le (by simp)).contMDiffOn) (1, 0) (0, 1)
   have hc : Continuous (planeAreaDensity (edgeForm D).val cap) :=
     continuousOn_univ.mp (hco (edgeForm D))
