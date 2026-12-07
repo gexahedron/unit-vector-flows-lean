@@ -41,7 +41,7 @@ local notation "Cₘ" K:max X:max => SSet.chainComplex (smoothSingularSubcomplex
 
 variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [TopologicalSpace M] [ChartedSpace H M]
 
 section OneSide
 
@@ -54,7 +54,6 @@ def smoothSquareSideCurve (f : Point → M) (t : ChordInterval)
     (hmem : ∀ r : ℝ, f (r, t) ∈ A) : ℝ → A :=
   fun r ↦ ⟨f (r, t), hmem r⟩
 
-omit [IsManifold I ∞ M] in
 /-- Smoothness is obtained from the actual embedding of the label. -/
 theorem contMDiff_smoothSquareSideCurve
     (hL : IsSmoothEmbedding I' I ∞ (Subtype.val : A → M))
