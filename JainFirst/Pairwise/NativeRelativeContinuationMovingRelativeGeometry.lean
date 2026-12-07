@@ -73,6 +73,7 @@ variable {forward : Bool}
 
 local notation "ρ" => Complex.equivRealProdCLM
 
+omit [Fintype V] [Fact (R < 1 / 8)] in
 /-- Uniform boundary estimates for every literal round-trip lower graph. -/
 theorem lowerTrack_window_bounds {T : ℝ} (hT : 0 ≤ T)
     {R_w B_w : ℝ} (hRw : (WB).C + 2 ≤ R_w) (hBw : (WB).H ≤ B_w) :
