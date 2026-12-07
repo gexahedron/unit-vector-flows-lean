@@ -90,13 +90,16 @@ theorem compactRoundTrip_boundary (A : StripData form) (Kf Kr : ContinuationData
       ((s, t), x) = J.toEndomorphism x := by
   apply SmoothFamily.blend_structure_eq _ _ _ _ R (s, t) J
   · intro y
-    exact hA y
+    exact ((SmoothFamily.constant_agrees (ContinuationData.ofStripData A) R (s, t)).2 y).trans
+      ((ofStripData_structure A (s, t) y).trans (hA y))
   · intro y
     apply SmoothFamily.blend_structure_eq _ _ _ _ R (s, t) J
     · intro w
-      exact hF (s + 1 * R) w
+      exact ((SmoothFamily.translated_agrees Kf 1 R (s, t)).2 w).trans
+        (hF (s + 1 * R) w)
     · intro w
-      exact hR (s + (-1) * R) w
+      exact ((SmoothFamily.translated_agrees Kr (-1) R (s, t)).2 w).trans
+        (hR (s + (-1) * R) w)
 
 end BoundaryStructure
 
