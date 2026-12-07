@@ -92,9 +92,9 @@ theorem tendsto_shifted_native_physicalMaps
     have hza := ha (mem_image_of_mem _ hz)
     have hStrip := (closedStripValuePoint z).property
     have hLeftPoint : (closedStripValuePoint z).val - (length i, 0) ∈ Floer.closedStrip := by
-      simpa only [Floer.closedStrip, mem_setOf_eq, Prod.snd_sub, sub_zero] using hStrip
+      simpa only [Floer.closedStrip, mem_ofPred_eq, Prod.snd_sub, sub_zero] using hStrip
     have hRightPoint : (closedStripValuePoint z).val + (length i, 0) ∈ Floer.closedStrip := by
-      simpa only [Floer.closedStrip, mem_setOf_eq, Prod.snd_add, add_zero] using hStrip
+      simpa only [Floer.closedStrip, mem_ofPred_eq, Prod.snd_add, add_zero] using hStrip
     have hLeftPos : ((closedStripValuePoint z).val - (length i, 0)).1 ≤ -1 := by
       change z.1 - length i ≤ -1
       linarith [(abs_le.1 hza).2]

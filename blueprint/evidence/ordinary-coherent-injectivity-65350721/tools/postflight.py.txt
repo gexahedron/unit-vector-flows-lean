@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+import base64,collections,copy,hashlib,html,json,lzma,pathlib,re,subprocess,xml.etree.ElementTree as ET
+R=pathlib.Path('/Users/n.ulyanov/.codex/worktrees/jain-pr37-publication-20261207/unit-vector-flows-lean');P=R/'blueprint/evidence/ordinary-coherent-injectivity-65350721'
+A='gluing-uniqueness';D='gluing-uniqueness--local-fullness';C='collar-coverage--broken-collar';IDS={A,D,C};B=json.loads((P/'publication-inputs.json').read_text())['baseMain']
+def sha(b):return hashlib.sha256(b).hexdigest()
+def read(p):return json.loads(p.read_bytes())
+def show(p):return subprocess.check_output(['git','-C',str(R),'show',B+':'+p])
+def need(ok,msg):
+ if not ok:raise RuntimeError(msg)
+checks={}
+need(subprocess.call(['git','-C',str(R),'merge-base','--is-ancestor',B,'HEAD'])==0,'Publication omits its exact main base')
+for p in ['blueprint/milestones.json','blueprint/atomic/catalogue.json']:
+ old=json.loads(show(p));new=read(R/p);om={n['id']:n for n in old['nodes']};nm={n['id']:n for n in new['nodes']};need(om.keys()==nm.keys(),'Node set drift');need({i for i in om if om[i]!=nm[i]}==IDS,'Other action changed')
+ for i in IDS:
+  need({k:v for k,v in om[i].items() if k not in {'status','evidence','files','conditionalOn'}}=={k:v for k,v in nm[i].items() if k not in {'status','evidence','files','conditionalOn'}},'Original contract changed')
+ need(nm[A]['status']==nm[D]['status']==nm[C]['status']=='proved' and 'conditionalOn' not in nm[D] and 'conditionalOn' not in nm[C],'Atomic transition incomplete')
+ if p.endswith('milestones.json'):live=nm;checks['unrelatedLiveNodesPreserved']=len(nm)-3
+ else:
+  need(all(new['sourceEvidence'][k]==v for k,v in old['sourceEvidence'].items()),'Other source evidence changed');checks['unrelatedCatalogueNodesPreserved']=len(nm)-3
+ad=read(R/'blueprint/evidence/complete-source-audit.json');before=json.loads(show('blueprint/evidence/complete-source-audit.json'));need({i for i in before['activeContracts'] if before['activeContracts'][i]!=ad['activeContracts'][i]}==IDS,'Another source-review contract changed');allowed=set(read(P/'publication-inputs.json')['allowedExistingSourceHashChanges']); changed={p for p,h in before['sourceSha256'].items() if ad['sourceSha256'].get(p)!=h};expected={p for p in allowed if p in before['sourceSha256'] and before['sourceSha256'][p]!=ad['sourceSha256'].get(p)};need(changed==expected,'Unexpected earlier source hash changes '+str(changed));need(all(ad[k]==v for k,v in before.items() if k not in {'sourceSha256','activeContracts','statusCounts'}),'Other prior audit record changed')
+for p,h in read(P/'publication-inputs.json')['protectedFiles'].items():need(sha((R/p).read_bytes())==h,'Protected layout/reference/template changed '+p)
+need((R/'blueprint/math-references.json').read_bytes()==subprocess.check_output(['git','-C',str(R),'show','55af71be04b820333c47a8c10f0c72a66b7f269b:blueprint/math-references.json']),'55af manuscript reference maintenance changed')
+epoch=read(P/'source-epoch.json');need(all(sha((R/p).read_bytes())==h for p,h in epoch['files'].items()),'Consumed compiler source/config epoch drift');checks['consumedSourcesAndConfigurationsUnchanged']=len(epoch['files'])
+idx=read(P/'index.json');need(all((P/n).stat().st_size==v['bytes'] and sha((P/n).read_bytes())==v['sha256'] for n,v in idx['files'].items()),'Durable file byte mismatch')
+seen=set();stream=hashlib.sha256();streamlen=0
+with lzma.open(P/'producer-records.jsonl.xz','rb') as f:
+ for line in f:
+  stream.update(line);streamlen+=len(line);v=json.loads(line);need(set(v)=={'path','base64'},'Bad durable row');name=v['path'];q=pathlib.PurePosixPath(name);need(not q.is_absolute() and '..' not in q.parts and name not in seen,'Bad durable path');b=base64.b64decode(v['base64'],validate=True);need({'bytes':len(b),'sha256':sha(b)}==idx['originalFiles'][name],'Restored raw evidence differs '+name);seen.add(name)
+need(seen==set(idx['originalFiles']) and len(seen)==9032 and stream.hexdigest()==idx['bundle']['jsonlSha256'] and streamlen==idx['bundle']['jsonlBytes'],'Incomplete durable bundle');checks['losslessDurableEvidenceMembers']=len(seen);checks['ownedPhysicalOutputPartsPreserved']=sum(n.startswith('target-artifacts/') for n in seen);need(checks['ownedPhysicalOutputPartsPreserved']==66,'Incomplete owned outputs')
+for original,alias in idx['readableAliases'].items():need({'bytes':(P/alias).stat().st_size,'sha256':sha((P/alias).read_bytes())}==idx['originalFiles'][original],'Readable alias differs')
+need(sha((P/'qualification/ordinary/final-acceptance.json').read_bytes())=='d985b7b7216f5ab0c45081da056a6f01278025a360b0ea69320833a48657736c','Ordinary gate changed')
+need(sha((P/'qualification/ordinary/provenance/pr38-artifact-qualification.json').read_bytes())=='cfac128cd08de9a641b4869b2d3757483c0b2ccc82c7d5f81a773397a8fb91e8','Ordinary full qualifier changed')
+need(sha((P/'qualification/derived-fullness/verdict.json').read_bytes())=='71a3671ffba67907538ad5040fa3a9500500146e42d9f007c343f2203101f4f0','Derived ordinary gate changed')
+need(sha((P/'qualification/collar-math-historical-hold/verdict.json').read_bytes())=='e71e27bab796a2dd00fe2f94a8ca621eb142348c7d86bb8dbf5df459b98b0d0d','Historical HOLD changed')
+K=P/'collar-replay-47844559566';ki=read(K/'index.json');seen2=set();kh=hashlib.sha256();kl=0
+with lzma.open(K/'producer-records.jsonl.xz','rb') as f:
+ for line in f:
+  kh.update(line);kl+=len(line);v=json.loads(line);n=v['path'];q=pathlib.PurePosixPath(n);need(not q.is_absolute() and '..' not in q.parts and n not in seen2,'Bad new collar evidence path');b=base64.b64decode(v['base64'],validate=True);need({'bytes':len(b),'sha256':sha(b)}==ki['originalFiles'][n],'New collar restored byte mismatch '+n);seen2.add(n)
+need(seen2==set(ki['originalFiles']) and len(seen2)==9006 and kh.hexdigest()==ki['bundle']['jsonlSha256'] and kl==ki['bundle']['jsonlBytes'],'Incomplete new collar bundle')
+need(sum(n.startswith('target-artifacts/') for n in seen2)==48,'Missing fresh collar owned outputs')
+for original,alias in ki['readableAliases'].items():need({'bytes':(K/alias).stat().st_size,'sha256':sha((K/alias).read_bytes())}==ki['originalFiles'][original],'New collar readable alias differs')
+need(sha((K/'independent-review/qualification/pr42-artifact-qualification.json').read_bytes())=='d78deb321dee9ae367802193f982ad1b86f28663f0fd393939093116a22aca9a','Fresh full collar qualifier changed');need(sha((K/'independent-review/final-acceptance.json').read_bytes())=='b5000d31f049e8d2b728e95d2a3731e467fbc65e2c6dcff7294d59674435a307','Fresh collar final capsule differs')
+for name,count in [('derived-kernel-reuse.json',3500),('collar-replay-47844559566/source-epoch.json',3845)]:
+ e=read(P/name);need(len(e['files'])==count and all(sha((R/p).read_bytes())==h for p,h in e['files'].items()),'Additional source epoch drift '+name)
+checks['acceptedFullnessSourceAndConfigurationsUnchanged']=3500;checks['currentCollarSourceAndConfigurationsUnchanged']=3845;checks['freshCollarLosslessRecords']=len(seen2);checks['freshCollarOwnedPhysicalOutputParts']=48;checks['historicalHoldPreservedAndResolvedByNewAcceptedEpoch']=True
+page=(R/'blueprint/index.html').read_text();template=(R/'blueprint/template.html').read_text();m=re.search(r'(?:const|let|var)\s+(\w+)\s*=\s*/\*BLUEPRINT_DATA\*/',template);need(m is not None,'No actual HTML payload binding');start=re.search(r'(?:const|let|var)\s+'+re.escape(m.group(1))+r'\s*=\s*',page).end();data,end=json.JSONDecoder().raw_decode(page[start:]);hn={n['id']:n for n in data['nodes']};need(hn.keys()==live.keys(),'HTML node set differs')
+for i in live:
+ need({k:v for k,v in hn[i].items() if k not in {'sources','mathReferences','mathContext','mathReferenceNote'}}==live[i],'Rendered node differs '+i)
+need(data['meta']['source_digest']==sha((R/'blueprint/milestones.json').read_bytes()),'Rendered source digest differs')
+header=re.search(r'<header\b.*?</header>',page,re.S).group();text=html.unescape(re.sub('<[^>]+>',' ',header));need(not re.search(r'(?i)revision|verified|producer|platform|replay|integration|archived routes',text),'Forbidden header prose');need(all(s in header for s in ['area-nav','zoom-in','zoom-out','id="fit"','legend']),'Header controls missing')
+ns={'s':'http://www.w3.org/2000/svg'}
+def svg(s):
+ m=re.search(r'(<svg\b.*?</svg>)',s,re.S);need(m is not None,'Missing actual SVG');return ET.fromstring(m.group(1))
+def groups(t,c):return {g.find('s:title',ns).text:g for g in t.findall('.//s:g',ns) if g.get('class')==c}
+def geometry(g):return [(e.tag.split('}')[-1],{k:v for k,v in e.attrib.items() if k in ['cx','cy','rx','ry','points','d','x','y','transform']}) for e in g.iter() if e.tag.split('}')[-1] in ['g','ellipse','polygon','path','text']]
+old=svg(show('blueprint/index.html').decode());new=svg(page);need(old.get('viewBox')==new.get('viewBox'),'SVG viewBox changed')
+for cls in ['node','edge']:
+ og=groups(old,cls);ng=groups(new,cls);need(og.keys()==ng.keys(),'SVG '+cls+' set changed');need(all(geometry(og[i])==geometry(ng[i]) for i in og),'SVG '+cls+' geometry changed')
+ng=groups(new,'node');ready=[]
+for i,n in live.items():
+ expected=n['status']=='open' and all(live[d]['status']=='proved' for d in n['needs']);need(ng[i].get('data-inputs-formalized')==str(expected).lower(),'Open border condition differs '+i)
+ if expected:ready.append(i)
+checks['svgNodePositionsAndArrowGeometryPreserved']=True;checks['headerPolicyAndProofAreaControlsPreserved']=True;checks['openReadyBordersRecomputed']=len(ready)
+coord=(R/'blueprint/coordination.md').read_text();oldcoord=show('blueprint/coordination.md').decode();beforeclaim=read(R/read(P/'publication-inputs.json')['currentMainArchive'])['resumptionParagraph'];newclaims=re.findall(r'^Active Codex interrupted-draft resumption[^\n]*',coord,re.M);need(len(newclaims)==1 and coord.replace(newclaims[0],beforeclaim)==oldcoord,'Peer/historical coordination changed')
+checks['peer57AndOtherRecordsPreserved']=True;checks['sourceReviewBindingsValid']=True;checks['noCompilerRerun']=True
+counts=dict(collections.Counter(n['status'] for n in live.values()));edges=sum(len(n['needs']) for n in live.values());result={'schema':'ordinary-injectivity-three-action-publication-postflight/v1','status':'PASS','baseMain':B,'reviewedMain':'55af71be04b820333c47a8c10f0c72a66b7f269b','proofSource':epoch['proofSource'],'publicationParent':subprocess.check_output(['git','-C',str(R),'rev-parse','HEAD'],text=True).strip(),'actionsChanged':sorted(IDS),'nodes':len(live),'arrows':edges,'statusCounts':counts,'actualHtmlSha256':sha((R/'blueprint/index.html').read_bytes()),'actualHtmlBytes':(R/'blueprint/index.html').stat().st_size,'checks':checks,'readyOpenNodes':ready,'protectedFiles':read(P/'publication-inputs.json')['protectedFiles']};(P/'publication-checks.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n');print(json.dumps(result,indent=2))

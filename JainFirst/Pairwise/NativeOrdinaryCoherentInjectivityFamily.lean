@@ -78,7 +78,7 @@ theorem exists_uniform_physicalMap_neck_injective_of_physicalSlices
           compactStripShift a (C.nativeStrip b k (hN.trans hk)).map →
         ℓ = k ∧ a = 0 := by
   classical
-  letI : Finite (AllStageBrokenConfigurations G φ P) := hFin
+  let : Finite (AllStageBrokenConfigurations G φ P) := hFin
   have hPair (b : AllStageBrokenConfigurations G φ P) :=
     (C.toPair b).exists_physicalMap_neck_injective_of_physicalSlices (S b) (hSlice b)
       b.left.property b.right.property
@@ -134,7 +134,7 @@ theorem exists_calibrated_nativeNeck_readout_of_physicalSlices
     C.exists_recoveredQuotient_neck_injective_of_physicalSlices S hSlice hFin
   let f (b : AllStageBrokenConfigurations G φ P) (R : Ici N) : StripModuli b.input b.output :=
     C.quotient b R.val (hN.trans R.property) (hn b R.val R.property)
-  letI : Nonempty (Ici N) := ⟨⟨N, le_rfl⟩⟩
+  let : Nonempty (Ici N) := ⟨⟨N, le_rfl⟩⟩
   refine ⟨N, hN, hn, fun b q ↦ (Function.invFun (f b) q).val, ?_⟩
   intro b R
   exact congrArg Subtype.val (Function.leftInverse_invFun (hInjective b) R)
