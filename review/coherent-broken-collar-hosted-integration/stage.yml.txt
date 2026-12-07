@@ -1,0 +1,64 @@
+# REVIEW TEMPLATE ONLY. This .yml.txt file is not an executable GitHub workflow.
+# Do not install it or open a triggering PR before independent source/pin review.
+name: Coherent broken-collar hosted stage
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: coherent-broken-collar-hosted-stage-6f8b
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    if: github.head_ref == 'codex/coherent-broken-collar-hosted-stage-6f8b' && github.event.pull_request.head.repo.full_name == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Check out the exact reviewed automation head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: automation
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Parse the reviewed transport source
+        run: |
+          python3 - <<'PYTHON'
+          import ast, pathlib
+          p = pathlib.Path('automation/review/coherent-broken-collar-hosted-integration/hosted_integration.py')
+          ast.parse(p.read_bytes(), filename=str(p))
+          print('Transport Python parsed; no proof or acceptance was created')
+          PYTHON
+      - name: Apply independently accepted transaction and create a fresh review candidate
+        env:
+          COLLAR_INTEGRATION_TOKEN: ${{ github.token }}
+        run: |
+          python3 -u automation/review/coherent-broken-collar-hosted-integration/hosted_integration.py \
+            stage \
+            --pin automation/review/coherent-broken-collar-hosted-integration/stage-pin.json \
+            --work collar-integration-work
+      - name: Preserve verified candidate evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: coherent-broken-collar-integration-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: collar-integration-work/results/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Preserve failed transport diagnostics without acceptance
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: coherent-broken-collar-hosted-stage-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: collar-integration-work/results/
+          if-no-files-found: ignore
+          retention-days: 14
