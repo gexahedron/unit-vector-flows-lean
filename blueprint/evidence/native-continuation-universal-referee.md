@@ -15,11 +15,15 @@ nonlinear boundary membership and tangent-plane identifications. That successful
 therefore supplies historical evidence for its weaker statements, without closing the full
 original action.
 
-The strengthened Actual source is frozen at
-`cab0eff8e03a975415e123bb6560169462fa39439afb9266f91b1d3f4fbfb039`.
-Its independent source reviews by `downstream_interface_review` and root **pass**. The repair
-retains the missing boundary facts in the same tuple used for Fredholmness and surjectivity.
-**Fresh Run11 strict compilation of all nine roots, the exhaustive eight-origin/42-public-head
+Run11 then checked the boundary-strengthened source but failed at a local proof-name
+collision in Actual. Seven unchanged implementations passed freshly; the exhaustive Audit
+was not reached. The two-identifier correction preserves every strengthened theorem contract.
+
+The corrected Actual source is frozen at
+`be48240431d2f43732c23279c4371350f8191c6ead60a04bbb355f65c69a9786`.
+Independent source reviews by `downstream_interface_review` and root **pass**. The same rich
+chart retains the original boundary facts alongside Fredholmness and surjectivity.
+**Fresh Run12 strict compilation of all nine roots, the exhaustive eight-origin/42-public-head
 audit, and final independent evidence/publication acceptance remain pending.** The original
 action remains Open; no final expected-review pin has been created.
 
@@ -29,10 +33,10 @@ manuscript, and independently reviewed the then-current Actual module. The `open
 reviewer checked the geometry, original target-specialization, Readout and expanded audit.
 Root also reviewed those earlier modules and their upstream APIs. Those earlier source reviews
 missed the moving-boundary output gap; their original records are retained as historical data
-in the contract-review JSON. The current correction and this document are authored by
-`moving_boundary_attachment`; `downstream_interface_review` and root independently reviewed
-the frozen corrected source. Compiler and final document/publication acceptance are separate
-from these completed source approvals.
+in the contract-review JSON. The boundary correction and its initial review record were authored
+by `moving_boundary_attachment`; `downstream_interface_review` and root independently reviewed
+the frozen corrected source. Root maintains the Run11 compiler history and current source-pin
+update. Compiler and final document/publication acceptance are separate from the source approvals.
 Compiler fixes must preserve the contracts reviewed here; fill the acceptance section below
 from actual completed receipts before publication.
 
@@ -271,11 +275,35 @@ that exact source. They supply no acceptance of strengthened Actual
 and no final expected-review pin. Any checkpoint restoration remains subject to the existing
 source/import/configuration/receipt/output verification gates and fresh strict root checks.
 
+## Historical Run11 and the local proof-name repair
+
+Run **47754104889**, attempt **1**, job **146413433676**, completed with **failure** at
+proof `2c3c9a5d1dc76b45055e156f719c65801703d225`, helper
+`0043abdec4a92081c1ee1cba327afd78e232cfaa`. All **7,262 manifest members** were verified.
+Seven unchanged implementation roots passed fresh strict invocations with **42 verified output
+parts**. Actual failed at **401:32**: its locally obtained `hZero : Ψ (0,c) = 0` hid the original
+Hamiltonian-zero hypothesis required by `actualMovingRetainedChart_isFredholm`.
+
+The correction renames that obtained proof and its returned occurrence to `hSectionZero`
+(lines 395 and 412). The unchanged Fredholm call now uses the original Hamiltonian-zero input
+at line 277. Mechanical reversal reconstructs the preceding Actual source byte for byte.
+All statements, hypotheses, imports, public names/kinds, declaration lines and retained boundary
+facts remain unchanged. Independent reviews by `downstream_interface_review` and root pass.
+
+There is **no current-run Audit receipt**. The packaged Audit log matches Run10 exactly and
+receives no Run11 audit credit. All nine source and three configuration pins match the failed
+snapshot, and the complete before/after input snapshots are identical. The inspected artifact
+is **16031589134**, **25,485,176 bytes**, SHA256
+`e2c1703adaf7ae24e9765932b77c4910fb9b1ed784603db18b78891a62e99c4a`.
+The contract JSON preserves the exact root outcomes and guarded checkpoint identity. This
+failed run supplies diagnostic evidence and reusable verified progress, without granting
+acceptance to the corrected source or changing the original action.
+
 ## Acceptance evidence to complete before publication
 
 - Independent source review of frozen strengthened Actual by `downstream_interface_review`
   and root: **PASS**; source review supplies no kernel acceptance.
-- Fresh Run11 strict compilation of the exact strengthened nine-source package: **pending**.
+- Fresh Run12 strict compilation of the exact strengthened nine-source package: **pending**.
 - Current import/source hash stability and complete retained build receipts: **pending**.
 - Fresh exhaustive eight-origin/42-public-head recursive-axiom audit, including every
   originating private/generated declaration: **pending**.

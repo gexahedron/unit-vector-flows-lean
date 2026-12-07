@@ -392,7 +392,7 @@ private theorem selected_nativeContinuation_universal_withBoundary_of_actualSpec
   obtain ⟨_,hδ₀,hSpec₀⟩ := hRetained₀
   obtain ⟨_,hδ₁,hSpec₁⟩ := hRetained₁
   obtain ⟨planes, S, Ψ, L, B, hMap, hEnds, hSides, hSide₀, hSide₁,
-      hSmooth, hZero, hL, hDeriv, _, _, _, _, F, T, clock, Raw, hv₀, hv₁,
+      hSmooth, hSectionZero, hL, hDeriv, _, _, _, _, F, T, clock, Raw, hv₀, hv₁,
       C, hPlanes, hTube, hRadius, hFrame, hS, hSR, hComp, hc, hbg, hRead, hRotation⟩ :=
     exists_planarGauge_nativeContinuationSection_withGeometry W forward
       lo hi K₀ hlo hSymp.isNondegenerate K.family c u hδ₁.1.le hEnd
@@ -409,7 +409,7 @@ private theorem selected_nativeContinuation_universal_withBoundary_of_actualSpec
       (nativeParameter_readout_of_coefficients C u hMap B hDeriv)
       hFredL hW hWne hWcore hVisit
   refine ⟨planes, S, Ψ, L, B, hMap, hEnds, hSides, ?_, ?_, hSmooth,
-    hZero, hL, hDeriv, ⟨C⟩, ?_, ?_, hOnto⟩
+    hSectionZero, hL, hDeriv, ⟨C⟩, ?_, ?_, hOnto⟩
   · intro x hx q v
     rw [← gaugeImage_outgoingLower_eq_movingLower G φ edge P W forward σ₀ (stripParameter q)]
     exact hSide₀ x hx q v
