@@ -4,10 +4,24 @@ public import JainFirst.Pairwise.NativeRelativeContinuationSectionGerm
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionCore
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionTails
 public import JainFirst.Pairwise.NativeRelativeContinuationParameterFredholm
+public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingClock
+public import JainFirst.Pairwise.NativeRelativeContinuationSectionCompact
+public import JainFirst.Pairwise.NativeRelativeContinuationSectionFamily
+public import JainFirst.Pairwise.NativeRelativeContinuationSectionGaugeLocal
+public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingTube
+public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingFreeze
+public import JainFirst.Pairwise.NativeRelativeContinuationSectionMoving
 import all JainFirst.Pairwise.NativeRelativeContinuationSectionGerm
 import all JainFirst.Pairwise.NativeRelativeContinuationSectionCore
 import all JainFirst.Pairwise.NativeRelativeContinuationSectionTails
 import all JainFirst.Pairwise.NativeRelativeContinuationParameterFredholm
+import all JainFirst.Pairwise.NativeRelativeContinuationSectionMovingClock
+import all JainFirst.Pairwise.NativeRelativeContinuationSectionCompact
+import all JainFirst.Pairwise.NativeRelativeContinuationSectionFamily
+import all JainFirst.Pairwise.NativeRelativeContinuationSectionGaugeLocal
+import all JainFirst.Pairwise.NativeRelativeContinuationSectionMovingTube
+import all JainFirst.Pairwise.NativeRelativeContinuationSectionMovingFreeze
+import all JainFirst.Pairwise.NativeRelativeContinuationSectionMoving
 import Lean
 
 /-!
@@ -48,8 +62,98 @@ run_cmd do
       (`JainFirst.Pairwise.NativeRelativeContinuationSection.moving_profile_local_tails, "theorem")]),
     (`JainFirst.Pairwise.NativeRelativeContinuationParameterFredholm, #[
       (`JainFirst.NativeInterface.V2.SpatialStripTube.nativeRelativeContinuation_geometricDerivative_isFredholm, "theorem"),
-      (`JainFirst.NativeInterface.V2.SpatialStripTube.nativeRelativeContinuation_geometricDerivative_index, "theorem")])]
-  unless owners.size == 4 do
+      (`JainFirst.NativeInterface.V2.SpatialStripTube.nativeRelativeContinuation_geometricDerivative_index, "theorem")]),
+    (`JainFirst.Pairwise.NativeRelativeContinuationSectionMovingClock, #[
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.hasDerivAt_clock_parameter, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.deriv_clock_parameter, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.deriv_clock_parameter_zero, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.deriv_clock_parameter_zero_pos, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.hasDerivAt_compactClock_parameter, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.contDiff_compactClock_parameter, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.continuous_compactClock, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugeClock, "definition"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugeClock_reference, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugeClock_upper, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugeClock_chordStart, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugeClock_chordFinish, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.continuous_sectionGaugeClock, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugeClock_add, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugeClock_local_tails, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.contDiff_sectionGaugeClock_parameter, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.contDiffOn_sectionGaugeClock_spatial, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.hasDerivAt_sectionGaugeClock_parameter, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.deriv_sectionGaugeClock_parameter_zero, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugeMotion, "definition"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugeMotion_reference, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugeMotion_upper, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugeMotion_chordStart, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugeMotion_chordFinish, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugeMotion_sphere_factors, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugeMotion_comp, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugeMotion_inverse, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugeMotion_local_tails, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.contMDiff_sectionGaugeMotion_parameter, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugeMotion_lower_iff, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.hasDerivAt_sectionGaugeMotion_im, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugePhysicalMap, "definition"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugePhysicalMap_reference, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugePhysicalMap_chords, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugePhysicalMap_upper, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugePhysicalMap_lower_iff, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugePhysicalMap_comp, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugePhysicalMap_inverse, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugePhysicalMap_local_tails, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.sectionGaugePhysicalMap_jointSmooth, "theorem")]),
+    (`JainFirst.Pairwise.NativeRelativeContinuationSectionCompact, #[
+      (`JainFirst.NativeInterface.V2.SpatialStripTube.continuationZerothResidualInFrame_eq_of_exactData, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.compactNeckNeighborhood, "definition"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.compactNeckNeighborhood_mem_nhds, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.mem_sourceTails_of_le_abs, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.compact_coefficient_freeze, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.compact_section_realizes, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.compact_stateDerivative_native, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.compact_section_jointAtCenter, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.compact_geometric_hasFDerivAt, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.compact_geometricDerivative_isFredholm, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.compact_geometricDerivative_index, "theorem")]),
+    (`JainFirst.Pairwise.NativeRelativeContinuationSectionFamily, #[
+      (`JainFirst.NativeInterface.V2.SpatialStripTube.nativeRelativeContinuation_gaugeSection_realizes, "theorem"),
+      (`JainFirst.NativeInterface.V2.SpatialStripTube.nativeRelativeContinuation_gaugeSection_jointAtCenter, "theorem")]),
+    (`JainFirst.Pairwise.NativeRelativeContinuationSectionGaugeLocal, #[
+      (`JainFirst.NativeInterface.V2.SpatialStripTube.postcomposeContinuationGauge_frame_eq_of_identity, "theorem"),
+      (`JainFirst.NativeInterface.V2.SpatialStripTube.postcomposeContinuationGauge_zeroth_eq_of_eventually_identity, "theorem")]),
+    (`JainFirst.Pairwise.NativeRelativeContinuationSectionMovingTube, #[
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.relativeContinuationTubeGauge, "definition"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.relativeContinuationTubeGauge_action, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.relativeMovingTube, "definition"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.relativeMovingTube_value, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.relativeMovingTube_fullBoundedValue, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.relativeMovingTube_radius, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.relativeMovingTube_core, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.relativeMovingTube_region, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.relativeMovingTube_compactTube, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.relativeMovingTube_map_apply, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.relativeMovingTube_map, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.relativeMovingTube_map_reference, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.relativeMovingTube_chords, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.relativeMovingTube_upper, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.relativeMovingTube_lower_iff, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.relativeMovingTube_local_tails, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.relativeMovingTube_jointSmooth_core, "theorem")]),
+    (`JainFirst.Pairwise.NativeRelativeContinuationSectionMovingFreeze, #[
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.relativeContinuationTubeGauge_eventually_identity, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationMoving.moving_gaugeZeroth_local_tails, "theorem")]),
+    (`JainFirst.Pairwise.NativeRelativeContinuationSectionMoving, #[
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.movingNeckNeighborhood, "definition"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.movingNeckNeighborhood_mem_nhds, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.moving_coefficient_freeze, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.moving_section_realizes, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.moving_stateDerivative_native, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.moving_section_jointAtCenter, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.moving_geometric_hasFDerivAt, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.moving_geometricDerivative_isFredholm, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.moving_geometricDerivative_index, "theorem")])]
+  unless owners.size == 11 do
     throwError "Unexpected relative-section origin count"
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut seenOwners : Array Name := #[]
@@ -114,7 +218,7 @@ run_cmd do
       ("private", toJson countPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"NATIVE_RELATIVE_SECTION_ORIGIN {summary.compress}"
-  unless seenRequired.size == 19 do
+  unless seenRequired.size == 102 do
     throwError "Unexpected required public-head count"
   let summary := Json.mkObj [
     ("origins", toJson owners.size),

@@ -265,7 +265,7 @@ theorem compact_geometric_hasFDerivAt :
     simp [ι]
   refine ⟨Bparam, hB, ?_, fun r ↦ hBformula (r,0)⟩
   have h := hB.comp (0, p₀.1) hι
-  simpa only [he] using h
+  simpa only [Function.comp_def, he] using h
 
 include u hMap hBg hGnative hFnative in
 /-- The original selected compact section, restricted only by holding its
