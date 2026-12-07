@@ -185,7 +185,7 @@ theorem integral_planeAreaDensity_endpointShearedCap (r : ℝ) {cap : Point → 
     (contDiff_cylindricalTestProfile W.H (-W.C - 2)).of_le (by simp)
   rw [heq, integral_sub (hn.add hgi) hfi, integral_add hn hgi]
   have harea := PlanarGraphContinuation.integral_areaDensity_endpointCapShear
-    (e := r) h₀ h₁ (Real.smoothTransition.contDiff.of_le (by simp)) hf
+    (e := r) h₀ h₁ (Real.smoothTransition.contDiff (n := 1)) hf
   change (∫ z in Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1,
       planeAreaDensity (edgeForm D).val cap z) +
       (∫ z in Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1,

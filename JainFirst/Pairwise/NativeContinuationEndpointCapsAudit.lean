@@ -14,6 +14,9 @@ public import JainFirst.Pairwise.NativeContinuationEndpointCapsFamilyApplication
 public import JainFirst.Pairwise.NativeContinuationEndpointAreaApplication
 public import JainFirst.Pairwise.NativeContinuationEndpointAreaFamily
 public import JainFirst.Pairwise.NativeContinuationEndpointAreaSelected
+public import JainFirst.Pairwise.NativeContinuationEndpointSewnCaps
+public import JainFirst.Pairwise.NativeContinuationEndpointSewnArea
+public import JainFirst.Pairwise.NativeContinuationEndpointSewnSelected
 import all JainFirst.Pairwise.NativeContinuationEndpointAreaPlanar
 import all JainFirst.Pairwise.NativeContinuationEndpointAreaCorrection
 import all JainFirst.Pairwise.NativeContinuationEndpointAreaBound
@@ -28,6 +31,9 @@ import all JainFirst.Pairwise.NativeContinuationEndpointCapsFamilyApplication
 import all JainFirst.Pairwise.NativeContinuationEndpointAreaApplication
 import all JainFirst.Pairwise.NativeContinuationEndpointAreaFamily
 import all JainFirst.Pairwise.NativeContinuationEndpointAreaSelected
+import all JainFirst.Pairwise.NativeContinuationEndpointSewnCaps
+import all JainFirst.Pairwise.NativeContinuationEndpointSewnArea
+import all JainFirst.Pairwise.NativeContinuationEndpointSewnSelected
 import Lean
 
 /-!
@@ -65,7 +71,10 @@ run_cmd do
     `JainFirst.Pairwise.NativeContinuationEndpointCapsFamilyApplication,
     `JainFirst.Pairwise.NativeContinuationEndpointAreaApplication,
     `JainFirst.Pairwise.NativeContinuationEndpointAreaFamily,
-    `JainFirst.Pairwise.NativeContinuationEndpointAreaSelected]
+    `JainFirst.Pairwise.NativeContinuationEndpointAreaSelected,
+    `JainFirst.Pairwise.NativeContinuationEndpointSewnCaps,
+    `JainFirst.Pairwise.NativeContinuationEndpointSewnArea,
+    `JainFirst.Pairwise.NativeContinuationEndpointSewnSelected]
   let required : Array (Name × Name × String) := #[
     (`JainFirst.Floer.PlanarGraphContinuation.endpointCapShear,
       `JainFirst.Pairwise.NativeContinuationEndpointAreaPlanar, "definition"),
@@ -196,17 +205,81 @@ run_cmd do
     (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.selectedContinuation_smallEndpointCaps_of_originalPacketWeight,
       `JainFirst.Pairwise.NativeContinuationEndpointAreaSelected, "theorem"),
     (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.selectedRoundTrip_smallEndpointCapCharts_of_originalPacketWeight,
-      `JainFirst.Pairwise.NativeContinuationEndpointAreaSelected, "theorem")]
-  unless owners.size == 14 do
-    throwError "Continuation endpoint-cap audit must include exactly fourteen implementation owners"
-  unless required.size == 65 do
-    throwError "Continuation endpoint-cap audit must require exactly sixty-five public heads"
-  unless (required.filter (fun row ↦ row.2.2 == "theorem")).size == 46 do
-    throwError "Continuation endpoint-cap audit must require exactly forty-six public theorems"
-  unless (required.filter (fun row ↦ row.2.2 == "definition")).size == 15 do
-    throwError "Continuation endpoint-cap audit must require exactly fifteen public definitions"
-  unless (required.filter (fun row ↦ row.2.2 == "inductive")).size == 4 do
-    throwError "Continuation endpoint-cap audit must require exactly four public inductive heads"
+      `JainFirst.Pairwise.NativeContinuationEndpointAreaSelected, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.endpointSewnParameter,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnCaps, "definition"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.contDiff_endpointSewnParameter,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnCaps, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.endpointSewnParameter_mem_Icc,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnCaps, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.endpointSewnParameter_zero,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnCaps, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.endpointSewnParameter_one,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnCaps, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.endpointSewnPath,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnCaps, "definition"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.endpointSewnCap,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnCaps, "definition"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.endpointSewnCap_compact,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnCaps, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.contMDiff_endpointSewnCap,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnCaps, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.endpointSewnPath_parameter,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnCaps, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.endpointShearedPath_eq_graphBand,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnCaps, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.endpointSewnPath_lower_eq_graphBand,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnCaps, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.stripChartCap_lower_transverse_plateau,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnCaps, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.endpointSewnCap_attaching,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnCaps, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.endpointSewnCap_centre,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnCaps, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.endpointSewnCap_upper,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnCaps, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.endpointSewnCap_lower_mem,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnCaps, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.SewnEndpointCapAtPaths,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnCaps, "inductive"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.sewnEndpointCapAtPaths_of_radial,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnCaps, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.sewnEndpointCapAtPaths_stripChartCap,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnCaps, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.integral_planeAreaDensity_half_sewing,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnArea, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.planeAreaDensity_lower_edge_zero,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnArea, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.integral_planeAreaDensity_endpointSewnCap,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnArea, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.tendsto_area_endpointSewnCap_atInput,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnArea, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.tendsto_area_endpointSewnCap_atOutput,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnArea, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.FullProductEndpointCaps.SewnReadbacks,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnSelected, "definition"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.FullProductEndpointCaps.sewn_readbacks,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnSelected, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.FullProductEndpointCaps.negativeSewnArea,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnSelected, "definition"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.FullProductEndpointCaps.positiveSewnArea,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnSelected, "definition"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.FullProductEndpointCaps.sewn_area_tendsto,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnSelected, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.FullProductEndpointCaps.exists_small_sewn_area_cuts,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnSelected, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.selectedContinuation_smallSewnEndpointCaps_of_originalPacketWeight,
+      `JainFirst.Pairwise.NativeContinuationEndpointSewnSelected, "theorem")]
+  unless owners.size == 17 do
+    throwError "Continuation endpoint-cap audit must include exactly seventeen implementation owners"
+  unless required.size == 97 do
+    throwError "Continuation endpoint-cap audit must require exactly ninety-seven public heads"
+  unless (required.filter (fun row ↦ row.2.2 == "theorem")).size == 71 do
+    throwError "Continuation endpoint-cap audit must require exactly seventy-one public theorems"
+  unless (required.filter (fun row ↦ row.2.2 == "definition")).size == 21 do
+    throwError "Continuation endpoint-cap audit must require exactly twenty-one public definitions"
+  unless (required.filter (fun row ↦ row.2.2 == "inductive")).size == 5 do
+    throwError "Continuation endpoint-cap audit must require exactly five public inductive heads"
   let kindOf : ConstantInfo → String := fun info ↦ match info with
     | .axiomInfo _ => "axiom"
     | .defnInfo _ => "definition"

@@ -257,8 +257,10 @@ The second term then tends to zero by the original full strip's lower-edge
 endpoint convergence, and the first term is the already proved raw cap
 limit. This would give caps for the actual sewn geometry and the desired
 small correction without a cap-interior confinement premise. The formula,
-its attaching/centre readbacks, and its area identity are an **uncompiled
-proposed construction**, not theorems asserted by the present cap modules.
+its attaching/centre readbacks, and its area identity were the initial
+**uncompiled proposed construction**. The additive implementation described
+below now supplies source proofs of this construction; kernel acceptance is
+still pending and the external sewn-collar attachment remains separate.
 
 ## Final selected small-cap entry points
 
@@ -294,3 +296,41 @@ The original packet witness remains an explicit input to both selected
 entry points. This handoff neither reconstructs that witness nor changes its
 weight. Acceptance of the implementation itself is recorded separately by
 the strict Lean and actual-origin axiom audit, not by this integration note.
+
+
+## Additive sewn-cap implementation follow-through
+
+The proposed construction above is now implemented in three additive source
+files, outside the initial gauge-cap validation snapshot:
+
+| Source | Exact contribution |
+| --- | --- |
+| `JainFirst/Pairwise/NativeContinuationEndpointSewnCaps.lean` | `endpointSewnCap`, `endpointSewnPath` and `endpointSewnParameter`; global smoothness; equality of the lower branch with the literal full-product graph band; the native chart-cap lower transverse plateau; both full vertical readbacks at the same `R`; fixed lower and upper labels |
+| `JainFirst/Pairwise/NativeContinuationEndpointSewnArea.lean` | Native full-product half-sewing area identity, the raw-area-plus-lower-edge-primitive formula, and area tending to zero at each actual original end |
+| `JainFirst/Pairwise/NativeContinuationEndpointSewnSelected.lean` | Both sewn geometries and areas on the same retained `FullProductEndpointCaps` raw maps and cut sequences; the actual selected-packet small-area application in both comparison directions |
+
+The final new selected entry point is
+`selectedContinuation_smallSewnEndpointCaps_of_originalPacketWeight`.
+It retains the original packet weight, datum, comparison family and complete
+end maps. Its chart pair precedes the allowance `η > 0`, auxiliary parameter
+and every solution. Its `FullProductEndpointCaps.SewnReadbacks` attaching
+paths explicitly use `movingBoundaryClock forward (stripParameter cut)` at
+the actual retained cut; the proof obtains equality to the constant end
+clock from the same record's cut inequalities. The centre paths retain the
+original full compactified endpoint maps. Both sides use exactly
+`endpointSewnParameter`.
+
+The sewn geometry and selected adapter have passed independent mathematical
+source review. **Strict Lean compilation and exhaustive recursive-axiom
+acceptance of the three-file extension are pending.** This note is not a
+substitute for those checks.
+
+The additional source does not import or apply PR #71's `collaredSquare` or
+its selected/relative adapters. A final integration must still identify the
+independently defined sewn slice and full end path with that literal chosen
+collar, using the same `R` on the retained finite window. It must also attach
+the all-neck result to the actual PR #67 `translatedData` family without
+changing `Kfirst`, `Ksecond`, `bfirst`, `bsecond` or either full chord. The
+finite-window reparametrization, relative-chain construction and class/Maslov
+readbacks retain their own proof obligations. No broad endpoint, collar,
+class or continuation-energy action is promoted by this source follow-through.

@@ -1,5 +1,7 @@
 # Continuation endpoint caps: independent source, contract and manuscript review
 
+**Review history:** the original fourteen-module review below is retained verbatim as the earlier review. The final addendum records the subsequent three-module sewn-cap implementation, expanded audit inventory and first hosted run. Its updated source-level scope supersedes the earlier description of the direct repair as unimplemented; strict acceptance of the expanded packet remains pending.
+
 **Source-review verdict: accepted for the stated gauge-straightened cap constructions and their area results.** The selected comparison application and universal same-endpoint exact-tail family application retain the original data and prove the displayed geometric and area conclusions. They do not yet attach those caps to the literal sewn collar of PR71.
 
 **Strict kernel acceptance: pending.** This report records a mathematical/interface review, not a successful Lean execution or an axiom-audit receipt. The final source hashes and compiled inventory must be recorded only after the actual exact-source checks and compile-driven corrections.
@@ -301,3 +303,26 @@ JainFirst.Pairwise.NativeCylindricalSelectedComparison.selectedRoundTrip_smallEn
 ### Final source hashes
 
 Pending exact final-source compilation and reconciliation. The final table must contain all fourteen implementation files listed above and `NativeContinuationEndpointCapsAudit.lean`; no source hash is yet represented as a successful compiler acceptance pin.
+
+## Addendum: sewn-cap implementation and first hosted execution
+
+The direct repair described above now has source implementations in `NativeContinuationEndpointSewnCaps.lean`, `NativeContinuationEndpointSewnArea.lean` and `NativeContinuationEndpointSewnSelected.lean`. They were independently read in full. This addendum accepts their stated mathematical/interface scope at source-review level, **pending kernel execution**. It does not import or accept the unpublished PR71/relative-family dependencies and does not close either original broad action.
+
+The geometric file implements the displayed single smooth formula and explicit parameter `endpointSewnParameter`. Both centre and attaching readbacks use that same parameter. The lower branch is identified with the actual graph band including every compact factor, and literal original chart caps supply their lower transverse plateau. The selected adapter retains the original cap record, datum, weight, charts, cuts and full end maps. Its attaching paths display the actual finite-cut clock `movingBoundaryClock forward (stripParameter (caps.negativeCut k))` and its positive analogue; the equalities to the endpoint clocks are discharged from the existing cut inequalities.
+
+The native area proof splits the transverse integral into its two open halves. The lower half is an affine reparametrization of the existing sheared cap of the raw lower edge; the upper half is an affine reparametrization of the original cap. Public native density and interval substitution theorems establish the exact area identity. The seam is a null set; no smoothness assertion for the unsmoothed piecewise collar is introduced. The transverse-constant lower-edge map has zero full-form density, and the frozen shear theorem plus the fundamental theorem of calculus gives exactly
+
+\[
+\operatorname{Area}(S_C)=\operatorname{Area}(C)
+ +e\bigl(F(\Re C(1,0))-F(\Re C(0,0))\bigr).
+\]
+
+The original compactification and the retained radial edge identities make the correction tend to zero. The selected theorem proves vanishing summed absolute sewn-cap areas and an arbitrary positive allowance placed before the solution parameters; no new convergence premise, cap chart, rate witness, derivative bound or solution-independent cut threshold is assumed. The explicit `I` annotations on the radial-cap hypotheses and the density/integrability type annotations only fix elaboration to the intended model and maps.
+
+The integration obligation remains exact readback to PR71's `collaredSquare` with the same transverse reparametrization on the finite sewn window, followed by its required smooth/piecewise-smooth chain and relative-class comparison. The actual relative-homotopy producer and sewn same-endpoint family adapter also remain outside this selected-comparison wrapper. These are formalization obligations; no manuscript correction is justified.
+
+The exhaustive audit now covers **seventeen implementation origins and ninety-seven literal public heads: seventy-one theorems, twenty-one definitions and five inductive heads**. All eighteen sources, including Audit, are fresh strict roots of the next validation. The new origins contribute respectively twenty heads (sixteen theorems, three definitions, one inductive), five theorems, and seven heads (four theorems, three definitions). Every explicit source declaration was reconciled with the audit manifest without missing, extra or incorrectly classified entries. Actual-origin enumeration of private/generated declarations, public type/export/kind checks and the exact recursive axiom allowance are unchanged. Final acceptance must record all eighteen source hashes and observed compiled counts.
+
+The first hosted run, [47796981470](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47796981470), checked the earlier fifteen-source pin `86537a1a0f26486206e6f927d30fdcc4fe6d694d` using helper `23136dcc9fc8bd475e1d49899639f6d0375ead41`. GitHub reported completed failure. The reviewer independently queried the provider, authenticated evidence artifact `16050566027` (24,261,997 bytes; SHA256 `f40d1629c1ef12a6f581987cc64c05eb06039156d5a3676d3efb529aa9e9b312`), and recomputed every one of its 7,563 manifest-file hashes with no mismatch. The exact twenty-seven source/configuration/dependency hashes and all six actual target artifacts, logs, stable input snapshots and fresh strict receipts were verified for **AreaPlanar, AreaCorrection and CapsShear**. This is limited per-module execution evidence; the exhaustive audit and aggregate packet were not accepted. The archive correctly has `candidate_complete=false` and no acceptance-candidate file.
+
+Two concrete blockers were reported: unused `Boundaryless` section-instance inclusion in Caps and unresolved implicit smoothness/clock parameters in AreaBound. The fixes add the exact instance omissions and explicit parameters; the identical smoothness inference pattern in AreaProduct was also made explicit. They preserve the intended mathematics. The expanded source packet, including the three sewn modules and updated Audit, awaits the next immutable hosted run. No local compiler was run by this reviewer.

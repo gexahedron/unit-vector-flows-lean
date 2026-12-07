@@ -48,7 +48,7 @@ theorem abs_endpointCapAreaCorrection_le {σ₀ σ₁ : ℝ → ℝ} {e B : ℝ}
         _ = B * |deriv Real.smoothTransition t| := mul_comm _ _)
     (((Real.smoothTransition.contDiff.continuous_deriv (n := 1) le_rfl).abs.const_mul B).intervalIntegrable 0 1)
   have hTV : (∫ t in (0 : ℝ)..1, |deriv Real.smoothTransition t|) ≤ 1 :=
-    integral_abs_deriv_le_one (Real.smoothTransition.contDiff.of_le (by simp))
+    integral_abs_deriv_le_one (Real.smoothTransition.contDiff (n := 1))
       Real.smoothTransition.monotone
       (fun t ↦ ⟨Real.smoothTransition.nonneg t, Real.smoothTransition.le_one t⟩) 0 1
   have hi : |∫ t in (0 : ℝ)..1, deriv Real.smoothTransition t *
@@ -96,7 +96,7 @@ theorem tendsto_endpointCapAreaCorrection_zero {α : Type*} {l : Filter α}
   intro ε hε
   filter_upwards [hsmall (ε / 2) (half_pos hε)] with i hi
   rw [dist_zero_right, Real.norm_eq_abs]
-  have h := abs_endpointCapAreaCorrection_le (half_pos hε).le hi
+  have h := abs_endpointCapAreaCorrection_le (e := e i) (half_pos hε).le hi
   exact (h.trans (by simpa using
     mul_le_mul_of_nonneg_right (he i) (half_pos hε).le)).trans_lt (half_lt_self hε)
 

@@ -101,6 +101,7 @@ def ContinuationStrip.EndpointCapsAtCharts
       planeAreaDensity form.val (stripChartCap ψplus (stripMap u.map) (b k)) z)
       atTop (𝓝 0)
 
+omit [I.Boundaryless] in
 /-- On the original moving-boundary strip, the retained endpoint charts
 produce smooth labelled caps along two exhausting cut sequences. Every
 boundary readback and both vanishing-area limits concern those same caps.
@@ -189,6 +190,7 @@ theorem ContinuationStrip.exists_radialEndpointCaps
       (fun t ht ↦ ((hgood k).2.1 t ht).1) Wplus.hball
       (fun t ht ↦ ((hgood k).2.1 t ht).2) Wplus.hside₀ Wplus.hside₁ hlo (hi (b k))
 
+omit [I.Boundaryless] in
 /-- Retype the constructed caps by the literal original endpoint labels and
 the literal original full-chord values. -/
 theorem ContinuationStrip.endpointCapsAtCharts_of_witnesses
