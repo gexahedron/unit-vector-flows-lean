@@ -32,15 +32,8 @@ def gate (T : ℝ) : ℝ := Real.smoothTransition T
 theorem gate_eq_one {T : ℝ} (hT : 1 ≤ T) : gate T = 1 :=
   Real.smoothTransition.one_of_one_le hT
 
-theorem gate_mem_Icc (T : ℝ) : gate T ∈ Icc (0 : ℝ) 1 := by
-  refine ⟨?_, Real.smoothTransition.le_one T⟩
-  by_cases hT : T ≤ 0
-  · rw [gate, Real.smoothTransition.zero_of_nonpos hT]
-  · have h := Real.smoothTransition.monotone (le_of_not_ge hT)
-    have h0 : Real.smoothTransition 0 = 0 :=
-      Real.smoothTransition.zero_of_nonpos le_rfl
-    change 0 ≤ Real.smoothTransition T
-    rwa [h0] at h
+theorem gate_mem_Icc (T : ℝ) : gate T ∈ Icc (0 : ℝ) 1 :=
+  ⟨Real.smoothTransition.nonneg T, Real.smoothTransition.le_one T⟩
 
 theorem contDiff_gate : ContDiff ℝ ∞ gate :=
   Real.smoothTransition.contDiff

@@ -2,6 +2,8 @@ module
 
 public import JainFirst.Pairwise.NativeRelativeContinuationMovingClock
 public import JainFirst.Unconditional.ContinuationData.PerturbationCore
+import Mathlib.Tactic.Ring
+import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
 import all JainFirst.Floer.ContinuationCore
 import all JainFirst.Pairwise.HamiltonianImageContinuationVariation
 
@@ -107,6 +109,26 @@ theorem data_sameComplexStructure
     (data Kplus Kminus bplus bminus T).complexStructure =
       (ContinuationData.ofStripData A).complexStructure := rfl
 
+private theorem ofStripData_structure (A : StripData form) (s t : ℝ) (x : M) :
+    (ContinuationData.ofStripData A).complexStructure.tangentEndomorphism ((s, t), x) =
+      A.complexStructure.tangentEndomorphism (t, x) := by
+  ext v
+  simp only [ContinuationData.ofStripData,
+    ContMDiffAlmostComplexStructureFamily.tangentEndomorphism,
+    ContMDiffAlmostComplexStructureFamily.comp,
+    ContMDiffAlmostComplexStructureFamily.ofContMDiff,
+    ContMDiffSection.coeFn_mk, ContMDiffMap.coeFn_mk]
+
+/-- Every neck keeps the exact autonomous endomorphism at every target point. -/
+theorem data_structure
+    (Kplus Kminus : AdmissibleContinuationFamily
+      (ContinuationData.ofStripData A) A A O K)
+    (bplus bminus : Λ) (T s t : ℝ) (x : M) :
+    (data Kplus Kminus bplus bminus T).complexStructure.tangentEndomorphism ((s, t), x) =
+      A.complexStructure.tangentEndomorphism (t, x) := by
+  rw [data_sameComplexStructure]
+  exact ofStripData_structure A s t x
+
 theorem data_hamiltonian
     (Kplus Kminus : AdmissibleContinuationFamily
       (ContinuationData.ofStripData A) A A O K)
@@ -200,8 +222,8 @@ theorem data_structure_member
     (data Kplus Kminus bplus bminus T).complexStructure.tangentEndomorphism
         ((s, t), x) =
       (F.data b).complexStructure.tangentEndomorphism ((r, t), x) := by
-  rw [data_sameComplexStructure, F.sameComplexStructure]
-  rfl
+  rw [data_sameComplexStructure, F.sameComplexStructure,
+    ofStripData_structure, ofStripData_structure]
 
 /-- The overlap of the two comparison collars is the original autonomous
 datum, before any equation or solution has been considered. -/
@@ -216,9 +238,8 @@ theorem data_exact_middle
       perturbation_zero_positive Kplus bplus (by linarith [hs.1]),
       perturbation_zero_negative Kminus bminus (by linarith [hs.2]),
       add_zero, mul_zero, sub_zero]
-  · intro s hs t x
-    rw [data_sameComplexStructure]
-    exact (exactOnStripData_ofStripData A (Icc (1 - T) T)).complexStructure s hs t x
+  · intro s _ t x
+    exact data_structure Kplus Kminus bplus bminus T s t x
 
 /-- Both original autonomous tails are retained at every nonnegative neck. -/
 theorem data_exact_tails
@@ -237,9 +258,8 @@ theorem data_exact_tails
     · rw [perturbation_zero_positive Kplus bplus (by linarith),
         perturbation_zero_positive Kminus bminus (by linarith),
         add_zero, mul_zero, sub_zero]
-  · intro s hs t x
-    rw [data_sameComplexStructure]
-    exact (exactOnStripData_ofStripData A (Iic (-T) ∪ Ici (T + 1))).complexStructure s hs t x
+  · intro s _ t x
+    exact data_structure Kplus Kminus bplus bminus T s t x
 
 /-- The real selected Hamiltonians, including their sign, are recovered by
 the zero-Hamiltonian cylindrical specialization. -/
