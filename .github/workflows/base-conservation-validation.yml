@@ -1,19 +1,23 @@
-name: Pinned PR12 conservation verification
+name: Pinned PR12 exact conservation resumption
 
 on:
   push:
-    branches:
-      - codex/base-conservation-verification-20261206-33b22
+    branches: [codex/base-conservation-verification-20261206-33b22]
+    paths:
+      - '.github/workflows/base-conservation-validation.yml'
+      - '.github/scripts/base-conservation-resume/**'
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
-  group: base-conservation-f04732fe-${{ github.ref }}
+  group: base-conservation-resume-pr12-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  conservation:
+  base-conservation-resume:
+    if: github.ref == 'refs/heads/codex/base-conservation-verification-20261206-33b22' && github.repository == 'gexahedron/unit-vector-flows-lean'
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     env:
@@ -23,98 +27,173 @@ jobs:
       CONSERVATION_CI_DISABLE_PEER_REUSE: '1'
       CONSERVATION_CI_WORKFLOW_SHA: ${{ github.workflow_sha }}
     steps:
-      - name: Check out verification helpers
+      - name: Check out this exact helper head
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
           path: automation
           fetch-depth: 1
           persist-credentials: false
-
-      - name: Check out the immutable published proof source
+      - name: Read the immutable proof source pin
+        id: proof-source
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re
+          spec = json.loads(pathlib.Path('automation/.github/scripts/base-conservation-resume/expected-sources.json').read_text())
+          assert re.fullmatch(r'[0-9a-f]{40}', spec['source_commit'])
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('source_commit=' + spec['source_commit'] + '\n')
+          PY
+      - name: Check out the exact published thirteen-root proof source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 1cabafaff1e8a0c9833e419511dd08a774218a27
+          ref: ${{ steps.proof-source.outputs.source_commit }}
           path: proof
           fetch-depth: 1
           persist-credentials: false
-
-      - name: Prepare exact logical paths and verified Lean distribution
-        run: python3 automation/.github/scripts/base-conservation/prepare_ci.py
-
-      - name: Bootstrap exact public external caches
-        run: python3 -u automation/.github/scripts/base-conservation/bootstrap_external.py
-
-      - name: Restore progress within this exact source and compiler epoch
-        id: project-cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
-        with:
-          path: |
-            /workspace/scratch/33b22a72589c/unit-vector-flows-lean/.lake/build/lib/lean
-            /workspace/scratch/33b22a72589c/build/receipts
-            /workspace/scratch/33b22a72589c/build/logs
-            /workspace/scratch/33b22a72589c/build/ci-cache-pin.json
-          key: base-conservation-v1-linux-x64-1cabafaff1e8a0c9833e419511dd08a774218a27-db7f559d05795e7a-run-${{ github.run_id }}-attempt-${{ github.run_attempt }}
-          # Restore the observed fifth-run checkpoint within this exact epoch.
-          # The full source-DAG marker is revalidated before any receipt reuse.
-          restore-keys: |
-            base-conservation-v1-linux-x64-1cabafaff1e8a0c9833e419511dd08a774218a27-db7f559d05795e7a-run-47634734963-attempt-1
-
-      - name: Require the explicit fifth-run checkpoint
+      - name: Prepare the disposable workspace and verified compiler
+        run: python3 automation/.github/scripts/base-conservation-resume/prepare_ci.py
+      - name: Bind all changed-source descendants to fresh replay
+        run: python3 automation/.github/scripts/base-conservation-resume/source_policy.py
+      - name: Qualify the exact successful export provider before downloading its bytes
         env:
-          CONSERVATION_RESTORED_CACHE_KEY: ${{ steps.project-cache.outputs.cache-matched-key }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          test "$CONSERVATION_RESTORED_CACHE_KEY" = 'base-conservation-v1-linux-x64-1cabafaff1e8a0c9833e419511dd08a774218a27-db7f559d05795e7a-run-47634734963-attempt-1'
-
-      - name: Run the sole bounded CI queue and all eleven fresh strict checks
+          python3 - <<'PY'
+          import hashlib, json, pathlib, re, subprocess
+          spec = json.loads(pathlib.Path('automation/.github/scripts/base-conservation-resume/expected-sources.json').read_text())
+          pin, transfer = spec['checkpoint_qualification'], spec['checkpoint']
+          prefix = 'repos/gexahedron/unit-vector-flows-lean/'
+          def raw(path):
+              return subprocess.check_output(['gh', 'api', prefix + path])
+          def api(path):
+              return json.loads(raw(path))
+          def require(ok, message):
+              if not ok:
+                  raise RuntimeError(message)
+          run = api(f"actions/runs/{pin['run_id']}/attempts/{pin['run_attempt']}")
+          require(run['id'] == transfer['run_id'] == pin['run_id'] and
+                  run['run_attempt'] == pin['run_attempt'] == 1 and
+                  run['head_sha'] == transfer['head_sha'] == pin['head_sha'] and
+                  run['path'] == pin['workflow_path'] and
+                  run['head_branch'] == 'codex/coherent-broken-collar-verification-20261206-6f8b' and
+                  run['event'] == 'pull_request' and run['status'] == 'completed' and run['conclusion'] == 'success',
+                  'The immutable export run/attempt differs')
+          jobs = api(f"actions/runs/{pin['run_id']}/attempts/{pin['run_attempt']}/jobs?per_page=100")
+          require(jobs['total_count'] == len(jobs['jobs']), 'Export job list is truncated')
+          chosen = [j for j in jobs['jobs'] if j['id'] == pin['job_id']]
+          require(len(chosen) == 1, 'The exact export job is missing')
+          job = chosen[0]
+          require(job['run_id'] == pin['run_id'] and job['run_attempt'] == pin['run_attempt'] and
+                  job['head_sha'] == pin['head_sha'] and job['name'] == 'export-accepted-checkpoint' and
+                  job['status'] == 'completed' and job['conclusion'] == 'success', 'Export job identity differs')
+          for name in ['Repeat the unchanged complete accepted evidence validation',
+                       'Restore only the exact accepted PR42 cache key',
+                       'Verify every project output and package the exact legacy transport',
+                       'Upload the immutable transport archive and complete byte inventory',
+                       'Record the new immutable transport provider identity']:
+              steps = [s for s in job['steps'] if s['name'] == name]
+              require(len(steps) == 1 and steps[0]['status'] == 'completed' and
+                      steps[0]['conclusion'] == 'success', 'An export acceptance/transport step did not succeed')
+          head = api('git/commits/' + pin['head_sha'])
+          merge = api('git/commits/' + pin['workflow_commit'])
+          require(head['sha'] == pin['head_sha'] and head['tree']['sha'] == pin['head_tree'] and
+                  [p['sha'] for p in head['parents']] == [pin['original_helper_commit']],
+                  'The reviewed export source ancestry differs')
+          require(merge['sha'] == pin['workflow_commit'] and [p['sha'] for p in merge['parents']] ==
+                  [pin['workflow_base_parent'], pin['head_sha']], 'The executed export merge differs')
+          trees = {}
+          def blob_at(tree, path):
+              for index, part in enumerate(path.split('/')):
+                  if tree not in trees:
+                      trees[tree] = api('git/trees/' + tree)
+                  data = trees[tree]
+                  require(data.get('truncated') is False, 'Git tree is truncated')
+                  found = [e for e in data['tree'] if e['path'] == part]
+                  require(len(found) == 1, 'A reviewed export path is missing or ambiguous')
+                  entry = found[0]
+                  if index == len(path.split('/')) - 1:
+                      require(entry['type'] == 'blob' and entry['mode'] == '100644', 'Export source is not a regular blob')
+                      return entry['sha']
+                  require(entry['type'] == 'tree', 'Export path traverses a non-directory')
+                  tree = entry['sha']
+          for commit in (head, merge):
+              require(blob_at(commit['tree']['sha'], pin['workflow_path']) == pin['workflow_blob'] and
+                      blob_at(commit['tree']['sha'], pin['exporter_path']) == pin['exporter_blob'],
+                      'Executed export code differs from the independently reviewed bytes')
+          old = api(f"actions/runs/{pin['old_validation_run_id']}/attempts/1")
+          require(old['id'] == pin['old_validation_run_id'] and old['run_attempt'] == 1 and
+                  old['path'] == pin['old_validation_workflow_path'] and
+                  old['head_sha'] == pin['head_sha'] and old['status'] == 'completed' and
+                  old['conclusion'] == 'skipped', 'The old proof validator was not skipped')
+          log = raw(f"actions/jobs/{pin['job_id']}/logs").decode('utf-8')
+          encoded = log.encode('utf-8')
+          require(len(encoded) == pin['decoded_job_log_utf8_bytes'] and
+                  hashlib.sha256(encoded).hexdigest() == pin['decoded_job_log_sha256'],
+                  'Decoded immutable export job log differs')
+          observed = set(re.findall(r'INJECTIVITY_EXPORT_WORKFLOW_SHA:\s*([0-9a-f]{40})', log))
+          require(observed == {pin['workflow_commit']}, 'Actual exporter workflow binding differs')
+          def records(marker):
+              rows = []
+              for line in log.splitlines():
+                  if marker in line:
+                      try:
+                          rows.append(json.loads(line.split(marker, 1)[1]))
+                      except json.JSONDecodeError:
+                          pass
+              require(len(rows) == 1, 'Export diagnostic is missing or duplicated: ' + marker)
+              return rows[0]
+          archive = records('INJECTIVITY_PR42_CHECKPOINT_ARCHIVE ')
+          require(archive['schema'] == 'jain-project-checkpoint-archive/v1' and
+                  archive['archive_bytes'] == transfer['tar_bytes'] and
+                  archive['archive_sha256'] == transfer['tar_sha256'] and
+                  archive['inventory_sha256'] == transfer['inventory_sha256'] and
+                  archive['files'] == transfer['file_count'] and archive['modules'] == transfer['module_count'] and
+                  archive['uncompressed_bytes'] == transfer['uncompressed_bytes'] and
+                  archive['export_run_id'] == str(pin['run_id']) and archive['restored_cache_key'] == pin['cache_key'] and
+                  archive['producer_marker'] == spec['restore_marker'], 'Observed inner transport metadata differs')
+          provider = records('INJECTIVITY_PR42_TRANSPORT_PROVIDER ')
+          require(provider == {'ARCHIVE_SHA256': transfer['tar_sha256'],
+                              'ARTIFACT_DIGEST': transfer['archive_sha256'],
+                              'ARTIFACT_ID': str(transfer['artifact_id']),
+                              'INVENTORY_SHA256': transfer['inventory_sha256']}, 'Observed ZIP provider binding differs')
+          summaries = []
+          for line in log.splitlines():
+              if 'accepted-exact-scoped-artifact' in line:
+                  match = re.search(r'\{.*\}', line)
+                  if match:
+                      try:
+                          summaries.append(json.loads(match.group()))
+                      except json.JSONDecodeError:
+                          pass
+          require(summaries == [{'acceptance_result_sha256': pin['old_checker_acceptance_result_sha256'],
+                                'fresh_output_parts': 48, 'origins': 7, 'project_source_files': 3845,
+                                'required_public': 52, 'roots': 8, 'run_id': pin['original_run_id'],
+                                'source_commit': pin['original_source_commit'],
+                                'status': 'accepted-exact-scoped-artifact'}],
+                  'The unchanged original evidence checker did not emit its exact accepted summary')
+          print('Pinned PR42 transport provider, workflow, job, decoded log and inner inventory qualified; full bytes remain mandatory.')
+          PY
+      - name: Download and authenticate the exact inherited proof artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u automation/.github/scripts/base-conservation-resume/fetch_checkpoint.py
+      - name: Bootstrap exact official external caches
+        run: python3 -u automation/.github/scripts/base-conservation-resume/bootstrap_external.py
+      - name: Verify actual imports and compile all thirteen roots and all preserved replays freshly
         id: validation
         run: |
           set -o pipefail
-          timeout --signal=TERM --kill-after=30s 300m python3 -u automation/.github/scripts/base-conservation/run_validation.py 2>&1 | tee /workspace/scratch/33b22a72589c/build/ci-console.log
-
-      - name: Package bounded inherited candidates and separate diagnostics
+          timeout --signal=TERM --kill-after=30s 300m python3 -u automation/.github/scripts/base-conservation-resume/run_validation.py 2>&1 | tee /workspace/scratch/33b22a72589c/build/ci-console.log
+      - name: Preserve exact compiler evidence and the exhaustive origin audit
         if: always()
-        run: python3 automation/.github/scripts/base-conservation/package_evidence.py
-
-      - name: Upload separate diagnostic evidence
+        run: python3 automation/.github/scripts/base-conservation-resume/package_evidence.py
+      - name: Upload this run's independent review candidate
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: conservation-diagnostics-1cabafaff-${{ github.run_id }}-${{ github.run_attempt }}
-          path: /workspace/scratch/33b22a72589c/ci-diagnostics/
+          name: base-conservation-resume-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /workspace/scratch/33b22a72589c/base-conservation-resume-evidence/
           if-no-files-found: error
           retention-days: 14
           compression-level: 3
-
-      - name: Upload individually addressable inherited files
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: conservation-inherited-1cabafaff-${{ github.run_id }}-${{ github.run_attempt }}
-          path: /workspace/scratch/33b22a72589c/ci-donor/
-          if-no-files-found: error
-          retention-days: 14
-          compression-level: 3
-
-      - name: Upload complete candidate proof evidence
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: conservation-proof-evidence-${{ github.run_id }}-${{ github.run_attempt }}
-          path: /workspace/scratch/33b22a72589c/ci-proof-evidence/
-          if-no-files-found: error
-          retention-days: 14
-          compression-level: 3
-
-      - name: Save a new checkpoint within the same source and compiler epoch
-        if: always() && steps.validation.outcome != 'skipped' && steps.project-cache.outputs.cache-hit != 'true'
-        continue-on-error: true
-        timeout-minutes: 5
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
-        with:
-          path: |
-            /workspace/scratch/33b22a72589c/unit-vector-flows-lean/.lake/build/lib/lean
-            /workspace/scratch/33b22a72589c/build/receipts
-            /workspace/scratch/33b22a72589c/build/logs
-            /workspace/scratch/33b22a72589c/build/ci-cache-pin.json
-          key: base-conservation-v1-linux-x64-1cabafaff1e8a0c9833e419511dd08a774218a27-db7f559d05795e7a-run-${{ github.run_id }}-attempt-${{ github.run_attempt }}
