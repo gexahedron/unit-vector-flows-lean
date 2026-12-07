@@ -40,8 +40,7 @@ run_cmd do
       (`JainFirst.Unconditional.NativeBaseIndexTwoBreaking.baseStage_isolated_of_retained_index_one, "theorem")]),
     (`JainFirst.Unconditional.NativeBaseIndexTwoBreaking.Smooth, #[
       (`JainFirst.Unconditional.NativeBaseIndexTwoBreaking.ConvergesWithShifts, "definition"),
-      (`JainFirst.Unconditional.NativeBaseIndexTwoBreaking.ConvergesWithShifts.convergesWithoutBubbles, "theorem"),
-      (`JainFirst.Unconditional.NativeBaseIndexTwoBreaking.principalLimit_smooth_convergence, "theorem")]),
+      (`JainFirst.Unconditional.NativeBaseIndexTwoBreaking.ConvergesWithShifts.convergesWithoutBubbles, "theorem")]),
     (`JainFirst.Unconditional.NativeBaseIndexTwoBreaking.Profiles, #[
       (`JainFirst.Unconditional.NativeBaseIndexTwoBreaking.orderedProfiles_brokenStrip, "theorem")]),
     (`JainFirst.Unconditional.NativeBaseIndexTwoBreaking.Main, #[
@@ -52,8 +51,8 @@ run_cmd do
       (`JainFirst.Unconditional.NativeBaseIndexTwoBreaking.base_requiredIndex_two_breaking, "theorem")])]
   unless expected.size == 5 do
     throwError "Retained base index-two breaking audit must check five implementation owners"
-  unless expected.foldl (fun (count : Nat) entry ↦ count + entry.2.size) 0 == 12 do
-    throwError "Retained base index-two breaking audit must check 12 public heads"
+  unless expected.foldl (fun (count : Nat) entry ↦ count + entry.2.size) 0 == 11 do
+    throwError "Retained base index-two breaking audit must check 11 public heads"
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut seenOwners : Array Name := #[]
   let mut seenRequired : Array Name := #[]

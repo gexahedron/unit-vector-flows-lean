@@ -6,7 +6,7 @@ Each active node states one self-contained mathematical action, with its own sta
 
 Formalized means the full stated theorem has its recorded proof evidence, including any explicitly stated generic hypotheses. Open means the construction or selected-data application has not been established. Conditional means a checked deduction still needs the geometric inputs linked by its `conditionalOn` arrows. Those inputs and their statuses appear in the node details; a conditional action cannot have no inputs or only formalized premise inputs.
 
-The [complete source audit](evidence/complete-source-audit.md) reviewed all 536 previously active actions and their inputs and consumers after pulling main through `65f9f04`. The current graph contains 791 actions and 2312 arrows: 557 Formalized, 231 Open and 3 Conditional. Exact hypotheses, source declarations, selected witnesses and final dispositions are recorded for every action. Thirteen unnecessary or superseded records remain preserved outside the active proof. This was a source/dependency audit, not a fresh whole-project Lean replay. Earlier contribution paragraphs retain their original checkpoint counts and scopes.
+The [complete source audit](evidence/complete-source-audit.md) reviewed all 536 previously active actions and their inputs and consumers after pulling main through `65f9f04`. The current graph contains 791 actions and 2312 arrows: 565 Formalized, 223 Open and 3 Conditional. Exact hypotheses, source declarations, selected witnesses and final dispositions are recorded for every action. Thirteen unnecessary or superseded records remain preserved outside the active proof. This was a source/dependency audit, not a fresh whole-project Lean replay. Earlier contribution paragraphs retain their original checkpoint counts and scopes.
 
 <!-- BEGIN actual-continuation-endpoint-attachments-19401 -->
 ## Actual continuation caps and endpoint area corrections
@@ -230,3 +230,27 @@ The [retained native continuation regular selector](evidence/draft-pr57-recovere
 ## Local-S broken-strip slice closeness
 
 The original local-S weighted tube accepts every sufficiently late strip in an actual broken-pair sequence after adjustment of translation and neck. The original two phases vanish and only the physical values are required small. [Strict verification](evidence/native-trine-retained-slice-closeness.json).
+
+## Ordinary broken-strip slice closeness
+
+For the original selected packet, every sufficiently late strip of an ordinary breaking sequence is read into the exact retained weighted source and two-phase slice. The empty stage uses the original accepted packet already retained by the common-collar construction; nonempty stages only need StageWeight. [Strict verification](evidence/native-ordinary-retained-slice-closeness.json).
+
+## Native coverage near a breaking face
+
+For the original selected ordinary and local-S families, every sufficiently late strip in a sequence converging to a broken face belongs to that face’s original gluing collar, at arbitrarily large necks. [Strict verification](evidence/native-breaking-face-coverage.json).
+
+## The parameter at a native breaking face
+
+For the original ordinary and local-S collars, a sequence of collar parameters with full native convergence to its broken face tends to zero. Quantitative coverage and injectivity of the same collar suffice. [Strict verification](evidence/native-breaking-face-parameter-limit.json).
+
+## Native convergence to the original bubble-free strip chain
+
+The exact native full building of the given strip chain is the limit of the original bubble-free breaking sequence. The proof uses the supplied translations and actual filled levels, with the original energies and integral classes. [Strict verification](evidence/native-strip-chain-convergence.json).
+
+## Smooth limits on exact continuation end windows
+
+The original shifted continuation sequence has one subsequence converging smoothly up to both branes, outside the given finite concentration set. The compact and moving cylindrical endpoints retain their own equations and labels. [Strict verification](evidence/native-continuation-end-window-passage.json).
+
+## Continuation small-energy derivative estimate
+
+For each retained compact or moving cylindrical comparison member, one positive threshold and one constant give the original closed-strip derivative bound (central windows and both exact ends). [Strict verification](evidence/native-continuation-small-energy.json).
