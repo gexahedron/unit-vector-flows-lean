@@ -20,12 +20,12 @@ import tempfile
 import zipfile
 
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
-PROOF = "4de192e90a854c32f652008b43ccb5db56f8a55f"
-HELPER = "f16c68258bd88121377700dcb0f79bd3bf326d54"
-RUN = 47713617924
+PROOF = "4d52e0b5465c9c916bbbd2018d0d5cfd179fb6aa"
+HELPER = "bf70a46a6383fefcef35bc1adbee57b11ac3758c"
+RUN = 47731194617
 ATTEMPT = 1
-VERIFIER_SHA = "2af0c7273f5887a9e55d5a5bb26ac772a0ac3e4ba08740b27bd52cee83c726fb"
-FREEZE_SHA = "6f118e227feb3311c9747c02217855ea7018fd504fe29c08c0bf1eb91b302024"
+VERIFIER_SHA = "b0f58651549dcffd41b5bf9f7c8f8a43a5fb5e646a65102fc85ac4046a35a933"
+FREEZE_SHA = "d989a838f8eff2b9eb60af38df3cde6a78cb9440088add1f4410ac228cf0304e"
 PARTS = (".olean", ".olean.private", ".olean.server", ".ir", ".ilean", ".ir.sig")
 MAX_ZIP = 256 * 1024 * 1024
 MAX_FILE = 512 * 1024 * 1024
@@ -157,7 +157,7 @@ def validate_review(root):
          and run["repository"]["id"] == freeze["repository_id"],
          "Accepted review provider run differs")
     need(artifact["id"] == review["artifact_id"] and artifact["expired"] is False
-         and artifact["name"] == "ordinary-coherent-evidence-47713617924-1"
+         and artifact["name"] == "ordinary-coherent-evidence-47731194617-1"
          and artifact["workflow_run"]["id"] == RUN
          and artifact["workflow_run"]["head_sha"] == HELPER
          and artifact["workflow_run"]["repository_id"] == freeze["repository_id"]
