@@ -59,7 +59,7 @@ def validate_log(text, spec):
             require(isinstance(name, str) and name and name not in required_owners
                     and kind in REQUIRED_KINDS, "Invalid or repeated required public declaration")
             required_owners[name] = owner
-    require(len(required_owners) == 58, "The pinned audit must require exactly 58 public heads")
+    require(len(required_owners) == 62, "The pinned audit must require exactly 62 public heads")
     markers = {
         "record": spec["audit_record_prefix"] + " ",
         "origin": spec["audit_origin_prefix"] + " ",

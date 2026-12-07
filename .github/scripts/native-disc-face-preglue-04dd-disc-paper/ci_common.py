@@ -45,9 +45,9 @@ def guard(prepared=True):
     origins=[m for a in SPEC['audits'] for m in a['required_heads']]
     require(len(origins)==len(set(origins))==4 and set(SPEC['targets'])==set(origins)|{a['audit_module'] for a in SPEC['audits']},'Implementation origin coverage changed')
     heads=[(name,kind) for a in SPEC['audits'] for h in a['required_heads'].values() for name,kind in h.items()]
-    require(len(heads)==len({name for name,_ in heads})==58,'Required public inventory changed')
+    require(len(heads)==len({name for name,_ in heads})==62,'Required public inventory changed')
     require({kind:sum(k==kind for _,k in heads) for kind in {k for _,k in heads}}
-            =={'definition':10,'theorem':48},'Required declaration kinds changed')
+            =={'definition':12,'theorem':50},'Required declaration kinds changed')
 
     if prepared:
         require(SESSION.is_dir() and not SESSION.is_symlink(),'Missing private session identity directory')
