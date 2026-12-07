@@ -74,6 +74,19 @@ uniform physical node-evaluation bound `B`, the resulting bound is
  \max(\|Q\|,\|Q'\|).
 \]
 
+The underlying nodal right inverse sends a target pair `(η, η')` to
+
+\[
+ \bigl(Q\eta-K(\mathrm{ev}Q\eta-\mathrm{ev}'_{s_0}Q'\eta'),\;Q'\eta'\bigr).
+\]
+
+The lift lands in the disc operator's kernel and reads back under disc evaluation
+as the identity. Thus the correction imposes the actual node-matching condition
+without changing either equation value. Only the physical evaluation term varies
+with the node; `NodeBounds.lean` supplies its uniform bound. The original nodal
+constructor and its norm formula are reused, with no supplied right inverse or
+node-bound premise in the specialized ordinary-family theorem.
+
 The common class/index neighbourhood thresholds are also uniform in node position,
 by the original class-surgery theorem. None of these nodal estimates asserts a
 scale-dependent inverse for the actual preglued operator.
@@ -125,3 +138,8 @@ Independent mathematical source review found no change of the original datum, fu
 chords, branes, disc class, retained strip weight or analytic representative between
 the asserted clauses. Exact-source compiler and axiom-audit acceptance remains
 required before this draft is merged or any proof status is changed.
+
+The [selector-scope review](disc-aligned-preglue/referee/SelectorScope.md) identifies
+the existing producers of the original family, common admissible weight and retained
+stationary inverse. Their existence does not use the local selector's final
+matrix-square antecedent, and this contribution adds no such hypothesis.
