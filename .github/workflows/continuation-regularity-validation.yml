@@ -1,0 +1,103 @@
+name: Pinned continuation regular selection verification
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/continuation-regularity-validation.yml'
+      - '.github/scripts/continuation-regularity/**'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-regularity-c61e-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  continuation-regularity:
+    if: github.head_ref == 'codex/continuation-regularity-validation-20261207-c61e' && github.event.pull_request.head.repo.full_name == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      CONSERVATION_CI_BASE: /workspace/scratch/33b22a72589c
+      CONSERVATION_CI_SHARED_REPO: /workspace/scratch/33b22a72589c/unit-vector-flows-lean
+      CONSERVATION_CI_TOOLCHAIN: /workspace/scratch/5fb2342231f8-bootstrap/toolchain/lean-4.36.0-linux
+      CONSERVATION_CI_DISABLE_PEER_REUSE: '1'
+      CONSERVATION_CI_WORKFLOW_SHA: ${{ github.workflow_sha }}
+    steps:
+      - name: Check out this exact helper head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: automation
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Read the immutable proof source pin
+        id: proof-source
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re
+          spec = json.loads(pathlib.Path('automation/.github/scripts/continuation-regularity/expected-sources.json').read_text())
+          assert re.fullmatch(r'[0-9a-f]{40}', spec['source_commit'])
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('source_commit=' + spec['source_commit'] + '\n')
+          PY
+      - name: Check out the exact published fourteen-root proof source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ steps.proof-source.outputs.source_commit }}
+          path: proof
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Prepare the disposable workspace and verified compiler
+        run: python3 automation/.github/scripts/continuation-regularity/prepare_ci.py
+      - name: Bind all changed-source descendants to fresh replay
+        run: python3 automation/.github/scripts/continuation-regularity/source_policy.py
+      - name: Download and authenticate the exact inherited proof artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u automation/.github/scripts/continuation-regularity/fetch_checkpoint.py
+      - name: Bootstrap exact official external caches
+        run: python3 -u automation/.github/scripts/continuation-regularity/bootstrap_external.py
+      - name: Verify actual imports and compile all fourteen roots freshly
+        id: validation
+        run: |
+          set -o pipefail
+          timeout --signal=TERM --kill-after=30s 300m python3 -u automation/.github/scripts/continuation-regularity/run_validation.py 2>&1 | tee /workspace/scratch/33b22a72589c/build/ci-console.log
+      - name: Diagnose independent strict roots after primary failure
+        if: failure() && steps.validation.outcome == 'failure'
+        env:
+          CONTINUATION_PRIMARY_OUTCOME: ${{ steps.validation.outcome }}
+        run: |
+          set -o pipefail
+          timeout --signal=TERM --kill-after=30s 20m python3 -u automation/.github/scripts/continuation-regularity/diagnose_failed_roots.py 2>&1 | tee /workspace/scratch/33b22a72589c/build/diagnostic-console.log
+      - name: Preserve exact compiler evidence and the exhaustive origin audit
+        if: always()
+        run: python3 automation/.github/scripts/continuation-regularity/package_evidence.py
+      - name: Upload this run's independent review candidate
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: continuation-regularity-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /workspace/scratch/33b22a72589c/continuation-regularity-evidence/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 3
+      - name: Mark this run's successful per-module progress
+        if: always() && steps.validation.outcome != 'skipped'
+        run: python3 automation/.github/scripts/continuation-regularity/stamp_cache.py
+      - name: Export a transferable checkpoint for the next exact-source run
+        if: always() && steps.validation.outcome != 'skipped'
+        run: python3 automation/.github/scripts/continuation-regularity/export_checkpoint.py
+      - name: Upload the authenticated checkpoint payload
+        if: always() && steps.validation.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: continuation-regularity-project-checkpoint-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /workspace/scratch/33b22a72589c/continuation-regularity-checkpoint/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
