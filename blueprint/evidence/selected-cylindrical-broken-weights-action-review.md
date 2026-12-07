@@ -1,15 +1,24 @@
 # Prescribed broken weights: action review and boundary handoff
 
+Delivery scope: this tree contains the five weight sources only. The immutable joint acceptance describes the nine-source proof snapshot and is preserved as historical evidence. The [weight projection record](selected-cylindrical-broken-weights-projection.json) checks the 3,031 project sources reachable from these five roots. It does not claim that the four separate disc sources are present here or that this tree passed the complete joint verifier.
+
 ## Source and verification boundary
 
-Reviewed source commit: `cd16bedc82c6adc1566bede64e8e80ce9182d708`.
+Initial source/action review: `cd16bedc82c6adc1566bede64e8e80ce9182d708`.
+Final accepted proof source: `9f7d01f222d062c9c1b00f3b84a7e595852b970e`.
+The intervening namespace, dependent-elimination, finite-sum, private-unfolding
+and notation-precedence repairs preserve the intended mathematical statements
+and add no hypotheses. The final source and repairs received separate reviews.
 
-Verification status: **pending full strict acceptance**. The local strict check
-of `NativeCylindricalSelectedBrokenWeightsCuts.lean` passed with no warnings;
-this does not certify the complete packet. The conclusion below is conditional
-on fresh warning-as-error compilation, the exhaustive recursive-axiom audits,
-and source/configuration/import/output receipt acceptance for the complete
-packet. This review makes no blueprint status change.
+Verification status: **complete strict acceptance**. All nine owned sources
+passed fresh warning-as-error compilation in
+[run 47800117891](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47800117891).
+The exhaustive audits cover all six implementation origins and 43 required
+public heads, with only the three standard recursive axioms. The
+[acceptance packet](selected-cylindrical-broken-weights.json) records the
+independent source/configuration/import/output review and the root's separate
+executed-workflow and original-action/manuscript review. Final integration
+is also subject to unchanged imported-source and peer-preservation postflight.
 
 Review author: subagent `/root/open_action_audit`. I implemented the new
 `NativeCylindricalSelectedBrokenWeightsCuts.lean` and
@@ -28,7 +37,7 @@ The unchanged action `cross-block-equation--broken-end-weights` in
 > The actual labelled weight on every cross-block broken end equals the product
 > of its two component weights.
 
-**After complete strict acceptance, this coefficient action can close.** The
+**The unchanged coefficient action is now Formalized.** The
 new result covers every prescribed geometric cross-block breaking of the
 original selected data. It requires no limiting class identity or boundary
 coefficient identity as a premise. It is not limited to a separately supplied
@@ -163,7 +172,7 @@ In particular, this packet does not establish `FullConverges`,
 those predicates. It proves the previously missing original strip-class
 conservation needed in their actual boundary attachment.
 
-## Manuscript correspondence and secondary disc review
+## Manuscript correspondence
 
 The paper source is
 `paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex`.
@@ -178,21 +187,3 @@ then uses the weighted broken boundary for `d_U a + a d_W = 0`. The new theorem
 supplies the limiting class/weight step of that argument without claiming the
 remaining compactification or collar statements. No manuscript correction is
 required by this result.
-
-I also reviewed the other author's
-`JainFirst/Unconditional/DiscNonlinear/Scale.lean` and
-`JainFirst/Unconditional/DiscNonlinear/PhysicalJets.lean` independently. The
-positive smooth source factor, core denominator estimate, conformal
-fourth-power integrand identity, and composition with the original disc and
-Hamiltonian flow have the stated scope. The exact unscaled value `2/ε` is the
-longitudinal directional derivative. The physical estimates concern the open
-strip and fixed discs, or a finite family of fixed discs. They do not prove a
-uniform estimate over a continuous family of discs, a Sobolev equivalence, a
-nonlinear remainder estimate, an inverse, or a correction. The
-`nonlinear-estimates` action remains Open.
-
-The manuscript's regularity discussion uses a neighbourhood of a fixed strip
-`u` and a constant `C_{u,δ}`. It does not assert a uniform unscaled first-jet
-bound for a family of shrinking disc preglues. The explicit scale construction
-therefore addresses a formalization obligation rather than contradicting that
-fixed-chart statement.
