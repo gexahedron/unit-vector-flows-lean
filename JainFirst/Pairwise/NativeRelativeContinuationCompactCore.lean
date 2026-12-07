@@ -59,7 +59,7 @@ theorem AgreesAt.trans {D D' D'' : ContinuationData form} {z z' z'' : R2}
 /-- A family with joint smoothness in the retained homotopy parameter,
 the two original strip coordinates, and the original target point. -/
 structure SmoothFamily (form : SmoothTwoForm I M) where
-  hamiltonian : C^∞⟮P.prod I, (ℝ × R2) × M; 𝓘(ℝ), ℝ⟯
+  hamiltonian : C^∞⟮(P).prod I, (ℝ × R2) × M; 𝓘(ℝ), ℝ⟯
   complexStructure : ContMDiffAlmostComplexStructureFamily I M P (ℝ × R2) ⊤
   tame : ∀ (q : ℝ × R2) (x : M) (v : TangentSpace I x), v ≠ 0 →
     0 < form.eval₂ x v (complexStructure.tangentEndomorphism (q, x) v)
@@ -87,12 +87,12 @@ def data (F : SmoothFamily form) (R : ℝ) : ContinuationData form where
       F.complexStructure.tangentEndomorphism ((R, z), x) := rfl
 
 theorem jointSmooth_hamiltonian (F : SmoothFamily form) :
-    ContMDiff (P.prod I) 𝓘(ℝ) ∞
+    ContMDiff ((P).prod I) 𝓘(ℝ) ∞
       (fun q : (ℝ × R2) × M ↦ (F.data q.1.1).hamiltonian (q.1.2, q.2)) :=
   F.hamiltonian.contMDiff
 
 theorem jointSmooth_structure (F : SmoothFamily form) :
-    ContMDiff (P.prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
+    ContMDiff ((P).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun q : (ℝ × R2) × M ↦ TotalSpace.mk' (E →L[ℝ] E)
         (E := fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x) q.2
         ((F.data q.1.1).complexStructure.tangentEndomorphism (q.1.2, q.2))) :=
@@ -147,7 +147,7 @@ theorem freeze_compatible (F : SmoothFamily form) (q : ℝ × R2) :
     exact F.tame q x v hv
 
 theorem contMDiff_freeze (F : SmoothFamily form) :
-    ContMDiff (P.prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
+    ContMDiff ((P).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun q : (ℝ × R2) × M ↦ TotalSpace.mk' (E →L[ℝ] E)
         (E := fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x) q.2
         ((F.complexStructure.freezeSmooth q.1).toEndomorphism q.2)) := by
