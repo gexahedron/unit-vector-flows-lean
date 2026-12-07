@@ -1,0 +1,53 @@
+name: Accepted ordinary-coherent integration
+on:
+  push:
+    branches: [codex/stage-coherent-integration-runner-20261206-d525]
+    paths:
+      - .github/workflows/ordinary-coherent-accepted-integration.yml
+      - .github/scripts/ordinary-coherent-integration/**
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: ordinary-coherent-accepted-integration-20261206-d525
+  cancel-in-progress: false
+jobs:
+  prepare-and-publish-isolated-result:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/stage-coherent-integration-runner-20261206-d525'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Check out the exact integration helper head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          path: integration-source
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Check the reviewed runner bytes and Python syntax
+        env:
+          EXPECTED_RUNNER_SHA256: a773065d3da3dccc3fef9344a27f376df7f64b5b35dc646349cf35bdd3c299be
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, py_compile, sys
+          from pathlib import Path
+          path = Path('integration-source/.github/scripts/ordinary-coherent-integration/integrate.py')
+          if sys.flags.optimize or hashlib.sha256(path.read_bytes()).hexdigest() != os.environ['EXPECTED_RUNNER_SHA256']:
+              raise SystemExit('The exact reviewed runner bytes or Python validation mode differ')
+          py_compile.compile(str(path), doraise=True)
+          PY
+      - name: Reuse accepted evidence, rebuild the actual blueprint, and create only the isolated result branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ORDINARY_INTEGRATION_RUNNER_SHA256: a773065d3da3dccc3fef9344a27f376df7f64b5b35dc646349cf35bdd3c299be
+        run: python3 -u integration-source/.github/scripts/ordinary-coherent-integration/integrate.py
+      - name: Preserve integration provider, source-check, builder, and publication reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ordinary-coherent-integration-result-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ordinary-coherent-integration/public/
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 3
