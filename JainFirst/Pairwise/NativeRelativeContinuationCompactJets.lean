@@ -42,6 +42,7 @@ local notation "σₛ" => sphereProductForm (Dart E)
 variable {A B : StripData σₛ}
   {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
+omit [Fintype E] [NormedSpace ℝ X] in
 /-- A fixed compact coordinate set lies strictly inside the middle source
 slab at one common later neck. Continuity then gives a neighbourhood at each
 point, as required for equality of all derivative germs. -/
@@ -65,6 +66,7 @@ private theorem compact_middle_source_germs
   exact (((hφ w hw).fst.fst).eventually (isOpen_Ioo.mem_nhds hm)).mono
     (fun _ hv ↦ ⟨hv.1.le, hv.2.le⟩)
 
+omit [NormedSpace ℝ X] in
 /-- The selected baseline is the original middle Hamiltonian as a local
 germ, uniformly after one neck for each compact coordinate set. -/
 theorem selectedCompactRoundTrip_middle_hamiltonian_germs
