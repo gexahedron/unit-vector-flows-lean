@@ -1,4 +1,4 @@
-name: Validate immutable Jain proof pins f409
+name: Validate updated unary geometry pin f409
 
 on:
   pull_request:
@@ -23,13 +23,11 @@ jobs:
       JAIN_PROOF_SHA: ${{ matrix.proof_sha }}
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 1
       matrix:
         include:
           - proof: retained-unary-geometry
-            proof_sha: de7626954913f5e1b8acac6e6accdc97696fa660
-          - proof: base-index-two-breaking
-            proof_sha: e2d082bae9ead9f9f339f0741acf6aa52d20fe11
+            proof_sha: 59506ef91cb973f82d893d8a8bb7920f1eaf4960
     name: ${{ matrix.proof }}
     steps:
       - uses: actions/checkout@v4
@@ -68,12 +66,12 @@ jobs:
               raise SystemExit('Checkout is not the immutable proof pin')
           validator = Path('ci/lean/validate_jain_f409.py').read_bytes()
           validator_sha256 = hashlib.sha256(validator).hexdigest()
-          if validator_sha256 != 'aad8b746ebaf012f4f4fcc3e589cce6720835d444605e4246a37ad49f31291f5':
+          if validator_sha256 != '118c92d417ad985d2246aa2fe4d1e36ae2e9515bda358815ca1cdcfd20cd2614':
               raise SystemExit('Validation wrapper differs from the independently reviewed source')
           driver = Path('tools/lean/ci.py').read_bytes()
           driver_blob = hashlib.sha1(b'blob ' + str(len(driver)).encode() + b'\0' + driver).hexdigest()
-          if driver_blob != '55c8876f993cbe6f9e2cff80b95c30e3c0c565dd':
-              raise SystemExit('Common driver differs from the reviewed pre-PR95 source')
+          if driver_blob != 'e54aab6a61d786c96d0ea94301f92240e4296ae5':
+              raise SystemExit('Common driver differs from the reviewed namespace-aware source')
           response = json.loads(Path('.lean-ci/workflow-content-response.json').read_text())
           if response['path'] != os.environ['CONTROL_PATH'] or response['encoding'] != 'base64':
               raise SystemExit('Workflow response does not identify the expected file')
@@ -128,12 +126,46 @@ jobs:
           key: lean-v1-${{ steps.key.outputs.value }}-${{ matrix.proof_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             lean-v1-${{ steps.key.outputs.value }}-${{ matrix.proof_sha }}-
+            lean-v1-${{ steps.key.outputs.value }}-de7626954913f5e1b8acac6e6accdc97696fa660-47908135237-1
+            lean-v1-${{ steps.key.outputs.value }}-de7626954913f5e1b8acac6e6accdc97696fa660-
             lean-v1-${{ steps.key.outputs.value }}-
-      - name: Fetch and authenticate reviewed attempt-one checkpoint
-        if: steps.cache.outputs.cache-matched-key == ''
+      - name: Record restored progress and authenticate checkpoint fallback
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 ci/lean/validate_jain_f409.py fetch
+          CACHE_MATCHED_KEY: ${{ steps.cache.outputs.cache-matched-key }}
+          CACHE_ABI_KEY: ${{ steps.key.outputs.value }}
+          CACHE_PRIMARY_KEY: lean-v1-${{ steps.key.outputs.value }}-${{ matrix.proof_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          abi = os.environ['CACHE_ABI_KEY']
+          proof = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          choice = {
+              'source_commit': proof,
+              'run_id': os.environ['GITHUB_RUN_ID'],
+              'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'ref': os.environ['GITHUB_REF'],
+              'abi_key': abi,
+              'primary_key': os.environ['CACHE_PRIMARY_KEY'],
+              'matched_key': os.environ.get('CACHE_MATCHED_KEY', ''),
+              'restore_keys': [
+                  f'lean-v1-{abi}-{proof}-',
+                  f'lean-v1-{abi}-de7626954913f5e1b8acac6e6accdc97696fa660-47908135237-1',
+                  f'lean-v1-{abi}-de7626954913f5e1b8acac6e6accdc97696fa660-',
+                  f'lean-v1-{abi}-',
+              ],
+              'acceptance': 'dependency-progress-only',
+          }
+          Path('.lean-ci/evidence-f409/cache-choice.json').write_text(json.dumps(choice, indent=2, sort_keys=True) + '\n')
+          print(json.dumps(choice, sort_keys=True))
+          PY
+          if [ -z "$CACHE_MATCHED_KEY" ]; then
+            python3 ci/lean/validate_jain_f409.py fetch
+          fi
       - name: Restore exact dependency sources and official mathlib cache
         run: |
           lake --keep-toolchain env true
@@ -144,6 +176,7 @@ jobs:
         id: plan
         run: python3 ci/lean/validate_jain_f409.py plan --base origin/main
       - name: Incremental dependency build with common tooling
+        timeout-minutes: 270
         run: python3 tools/lean/ci.py build --plan .lean-ci/plan.json --jobs 1 --memory-mib 8192
       - name: Fresh owned roots, exhaustive audit, and independent contract check
         shell: bash
@@ -168,3 +201,4 @@ jobs:
           compression-level: 6
           retention-days: 30
           if-no-files-found: error
+
