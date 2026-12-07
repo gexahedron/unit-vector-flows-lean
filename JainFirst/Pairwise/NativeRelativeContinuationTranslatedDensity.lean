@@ -143,13 +143,24 @@ theorem sourceTranslatedFrame_continuousOn
         fun z hz ↦ by
           change z - (a : ℂ) + (a : ℂ) ∈ (Ω : Set ℂ)
           simpa only [sub_add_cancel] using hz)
-    simpa only [Function.comp_apply, Pi.sub_apply, id_eq,
-      stripMap_compactStripShift_complex, sub_add_cancel, vp] using hc
+    refine hc.congr ?_
+    intro z _
+    change (⟨stripMap u (ρ z), v (z - (a : ℂ))⟩ : TangentBundle I M) =
+      (⟨stripMap (compactStripShift a u) (ρ (z - (a : ℂ))), v (z - (a : ℂ))⟩ :
+        TangentBundle I M)
+    have hmap : stripMap (compactStripShift a u) (ρ (z - (a : ℂ))) =
+        stripMap u (ρ z) := by
+      rw [stripMap_compactStripShift_complex, sub_add_cancel]
+    exact congrArg (fun x : M ↦ (⟨x, v (z - (a : ℂ))⟩ : TangentBundle I M)) hmap.symm
   have hf := (hframe vp hvp).comp (continuous_id.add continuous_const).continuousOn
     (show MapsTo (fun z : ℂ ↦ z + (a : ℂ)) (sourceTranslatedOpen a Ω) (Ω : Set ℂ) from
       fun _ hz ↦ hz)
-  simpa only [Function.comp_apply, Pi.add_apply, id_eq,
-    sourceTranslatedFrame, vp, add_sub_cancel_right] using hf
+  refine hf.congr ?_
+  intro z _
+  change frame (z + (a : ℂ)) (v z) =
+    frame (z + (a : ℂ)) (v (z + (a : ℂ) - (a : ℂ)))
+  exact congrArg (fun w : ℂ ↦ frame (z + (a : ℂ)) (v w))
+    (add_sub_cancel_right z (a : ℂ)).symm
 
 theorem sourceTranslatedFrame_direction
     {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -165,9 +176,9 @@ theorem sourceTranslatedFrame_direction
   change frame (z + (a : ℂ)) _ = _
   rw [sourceTranslatedData_direction, realProd_add_real]
 
+omit [IsManifold I ∞ M] in
 /-- The whole topological support of a physical localized Hamiltonian is
 translated back to the original source core. -/
-omit [IsManifold I ∞ M] in
 theorem shiftHamiltonian_localized_support
     (K : ContinuationHamiltonian I M) (a : ℝ) {W : Set ℂ}
     (hK : tsupport (K : R2 × M → ℝ) ⊆ (ρ '' W) ×ˢ univ) :
@@ -231,6 +242,7 @@ theorem sourceTranslated_dense_directions (D : ContinuationData form) (a : ℝ)
   intro z hz
   have hz' : z - (a : ℂ) ∈ sourceTranslatedOpen a Ω := by
     change z - (a : ℂ) + (a : ℂ) ∈ (Ω : Set ℂ)
+    change z ∈ (Ω : Set ℂ) at hz
     simpa only [sub_add_cancel] using hz
   have h := hn (z - (a : ℂ)) hz'
   simp only [sourceTranslatedFrame_direction, shiftHamiltonian_shift_neg] at h
@@ -255,6 +267,7 @@ theorem sourceTranslated_frame_direction_bound (D : ContinuationData form) (a : 
   refine ⟨C, hC, fun b z hz ↦ ?_⟩
   have hz' : z - (a : ℂ) ∈ sourceTranslatedOpen a Ω := by
     change z - (a : ℂ) + (a : ℂ) ∈ (Ω : Set ℂ)
+    change z ∈ (Ω : Set ℂ) at hz
     simpa only [sub_add_cancel] using hz
   have h := (hb b (z - (a : ℂ))).2 hz'
   rw [sourceTranslatedFrame_direction] at h
@@ -423,3 +436,4 @@ theorem effectiveTranslatedPerturbation_frame_direction_bound
 end MovingPair
 
 end JainFirst.Pairwise.NativeRelativeContinuation
+
