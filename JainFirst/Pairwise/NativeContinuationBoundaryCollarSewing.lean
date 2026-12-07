@@ -54,7 +54,7 @@ theorem adjoinedMap_eq_collar (σ₀ σ₁ : ℝ → ℝ) (clock : ChordInterval
     (u : ContinuationStrip D lower upper input output)
     (q : ChordInterval × ℝ) (hq : q.2 ≤ 1) :
     adjoinedMap σ₀ σ₁ clock u q = nativeCollar σ₀ σ₁ clock u q :=
-  if_pos hq
+  ite_eq_left hq
 
 theorem adjoinedMap_eq_original (σ₀ σ₁ : ℝ → ℝ) (clock : ChordInterval → ℝ)
     (u : ContinuationStrip D lower upper input output)
@@ -71,7 +71,7 @@ theorem adjoinedMap_eq_original (σ₀ σ₁ : ℝ → ℝ) (clock : ChordInterv
     rw [adjoinedMap_eq_collar _ _ _ _ _ le_rfl]
     simpa only [originalReadout, sub_self, chordParameter, projIcc_left] using
       nativeCollar_one σ₀ σ₁ clock u K hlower c
-  · exact if_neg h
+  · exact ite_eq_right h
 
 theorem adjoinedMap_original (σ₀ σ₁ : ℝ → ℝ) (clock : ChordInterval → ℝ)
     (u : ContinuationStrip D lower upper input output)
