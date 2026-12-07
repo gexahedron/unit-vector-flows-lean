@@ -38,7 +38,7 @@ open NativeSelectedContinuationFredholm
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 10000000
-
+set_option synthInstance.maxHeartbeats 160000
 variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   (G : Graph V E) (φ : ∀ v, Fin 3 ≃ G.Incident v) (edge : E)
   {R : ℝ} {hR : 0 < R} [Fact (R < 1 / 8)]
