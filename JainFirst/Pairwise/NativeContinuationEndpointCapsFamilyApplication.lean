@@ -48,6 +48,7 @@ Its values at the two ends are not forced to be different. -/
 def endpointClockPullback (clock : ℝ → ℝ) (u : Point → M) (z : Point) : M :=
   endpointShearedPath W (clock z.1) (u z) z.2
 
+omit [Fintype ι] in
 /-- A constant tail makes the pushed cap attach to this exact clock's
 physical pullback, using the same original cut and transverse flattening. -/
 theorem endpointShearedCap_one_eq_clockPullback

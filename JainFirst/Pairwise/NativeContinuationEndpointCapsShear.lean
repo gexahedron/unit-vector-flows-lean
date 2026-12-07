@@ -62,6 +62,7 @@ theorem contMDiff_endpointShearedCap (r : ℝ) {cap : Point → M}
       contDiff_const).neg
   exact (contMDiff_planarGaugeMotion W).comp (hc.contMDiff.prodMk hcap)
 
+omit [Fintype D] in
 /-- The centre side is the flattened full endpoint path, without collapsing
 the planar segment introduced by the shear. -/
 theorem endpointShearedCap_zero (r : ℝ) {cap : Point → M} {x : M}
@@ -70,6 +71,7 @@ theorem endpointShearedCap_zero (r : ℝ) {cap : Point → M} {x : M}
       endpointShearedPath W r x (Real.smoothTransition t) := by
   simp only [endpointShearedCap, hcap]
 
+omit [Fintype D] in
 /-- The attaching side keeps the same transverse parametrization as the
 radial cap, including its endpoint flattening. -/
 theorem endpointShearedCap_one (r : ℝ) {cap : Point → M} {v : ℝ → M}
@@ -78,10 +80,12 @@ theorem endpointShearedCap_one (r : ℝ) {cap : Point → M} {v : ℝ → M}
       endpointShearedPath W r (v (Real.smoothTransition t)) (Real.smoothTransition t) := by
   simp only [endpointShearedCap, hcap]
 
+omit [Fintype D] in
 @[simp] theorem endpointShearedCap_upper (r : ℝ) (cap : Point → M) (s : ℝ) :
     endpointShearedCap W r cap (s, 1) = cap (s, 1) := by
   simp [endpointShearedCap, endpointShearedPath]
 
+omit [Fintype D] in
 /-- An original lower cap side is carried onto the same fixed outgoing
 graph used by the paper's boundary straightening. -/
 theorem endpointShearedCap_lower (forward : Bool) (c : ChordInterval)
@@ -98,6 +102,7 @@ theorem endpointShearedCap_lower (forward : Bool) (c : ChordInterval)
     rw [planarGaugeMotion_add, add_neg_cancel, planarGaugeMotion_zero]
   exact he.symm ▸ hcap s
 
+omit [Fintype D] in
 /-- A fixed upper cap side is unchanged pointwise. -/
 theorem endpointShearedCap_upper_mem (r : ℝ) {cap : Point → M} {U : Set M}
     (hcap : ∀ s, cap (s, 1) ∈ U) (s : ℝ) :
