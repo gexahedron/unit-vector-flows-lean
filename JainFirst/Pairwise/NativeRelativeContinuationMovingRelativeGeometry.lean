@@ -318,3 +318,4 @@ theorem translatedData_one_core_visit {T : ℝ} (hT : 0 ≤ T) (c : Λ × Λ)
     · exact fun w hw ↦ hMap w hw.1
 
 end JainFirst.Pairwise.NativeRelativeContinuationMoving
+
