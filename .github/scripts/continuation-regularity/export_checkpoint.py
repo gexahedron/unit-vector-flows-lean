@@ -190,10 +190,10 @@ def main():
     })
     # Expose immutable transport metadata in this exact provider job log.
     # This adds diagnostics only; archive construction and acceptance checks are unchanged.
-    print('ORDINARY_INJECTIVITY_CHECKPOINT_ARCHIVE ' + json.dumps(
+    print('CONTINUATION_REGULARITY_CHECKPOINT_ARCHIVE ' + json.dumps(
         json.loads((OUT / 'archive.json').read_text()),
         sort_keys=True, separators=(',', ':')), flush=True)
-    print('ORDINARY_INJECTIVITY_CHECKPOINT_MARKER ' + json.dumps(
+    print('CONTINUATION_REGULARITY_CHECKPOINT_MARKER ' + json.dumps(
         EXPECTED_MARKER, sort_keys=True, separators=(',', ':')), flush=True)
     print(json.dumps({'exported_modules': len(accepted), 'excluded_modules': len(excluded),
                       'bytes': total, 'archive_bytes': archive.stat().st_size}))

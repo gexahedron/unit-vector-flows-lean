@@ -93,9 +93,10 @@ def main():
 
     try:
         verify_exact_imports(B, nodes)
-        roots = ["JainFirst.Pairwise.NativeSelectedContinuationUniversal" + suffix
-                 for suffix in ("Directions", "Parameters", "Geometry", "Readout", "Actual")]
-        require(set(roots) <= set(SPEC["targets"]), "Diagnostic root inventory differs")
+        roots = list(SPEC["targets"])
+        require(len(roots) == len(set(roots)) == 15
+                and set(roots) == set(SPEC["targets"]),
+                "Regularity diagnostic root inventory differs")
         for module in roots:
             guard()
             closure = B.closure([module])
