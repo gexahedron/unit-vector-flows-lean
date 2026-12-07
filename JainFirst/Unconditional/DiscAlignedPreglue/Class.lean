@@ -3,6 +3,7 @@ module
 public import JainFirst.Unconditional.DiscAlignedPreglue.Geometry
 public import JainFirst.Unconditional.DiscRightInverse.Disc
 public import JainFirst.Unconditional.DiscClassSurgery.Uniform
+import all JainFirst.Pairwise.NativeGraphBoundaryDiscCapWeights
 
 /-!
 # Original integral classes near the chart-aligned disc preglues
@@ -47,6 +48,8 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
 
 local notation "𝔛" => TopCat.of (Dart E → UnitSphere)
 local notation "hσ" => sphereProductForm_isSymplectic (Dart E)
+local notation "hω" => SmoothTwoForm.IsSymplectic.isNondegenerate
+  (sphereProductForm_isSymplectic (Dart E))
 local notation "J₀" => potentialProductStructure (Dart E)
 
 /-- At every ordinary lower face, all native strips sufficiently close to the
@@ -60,13 +63,15 @@ theorem exists_ordinaryAlignedLowerSmoothing_class_nhd_uniform
     ∃ ε₁ > (0 : ℝ), ∃ r > (0 : ℝ), ∀ (node ε : ℝ) (hε : 0 < ε), ε < ε₁ →
       ∀ g : Strip (P.data s) z z,
       (∀ p : ChordInterval × ChordInterval,
-        dist (g.map p) (c.alignedPreglue hσ.isNondegenerate node hε p) < r) →
+        dist (g.map p) (c.alignedPreglue hω node hε p) < r) →
       g.polygonClass = (chordStationaryStrip (P.data s) z).polygonClass +
         PolygonClass.disc (X := 𝔛) (stripLabels G.vertexConstraint (edgeStage s)) false a.1.val := by
-  let B₀ := capStageBrane G φ s false
-  let B₁ := capStageBrane G φ s true
-  obtain ⟨hV₀, hB₀, hK₀, hL₀⟩ := capStageBrane_geometry G φ s false
-  obtain ⟨hV₁, hB₁, hK₁, hL₁⟩ := capStageBrane_geometry G φ s true
+  let B₀ := JainFirst.Pairwise.GraphCoefficients.capStageBrane G φ s false
+  let B₁ := JainFirst.Pairwise.GraphCoefficients.capStageBrane G φ s true
+  obtain ⟨hV₀, hB₀, hK₀, hL₀⟩ :=
+    JainFirst.Pairwise.GraphCoefficients.capStageBrane_geometry G φ s false
+  obtain ⟨hV₁, hB₁, hK₁, hL₁⟩ :=
+    JainFirst.Pairwise.GraphCoefficients.capStageBrane_geometry G φ s true
   let : B₀.model.Boundaryless := hB₀
   let : B₁.model.Boundaryless := hB₁
   let : CompactSpace B₀.carrier := hK₀
@@ -99,13 +104,15 @@ theorem exists_ordinaryAlignedUpperSmoothing_class_nhd_uniform
     ∃ ε₁ > (0 : ℝ), ∃ r > (0 : ℝ), ∀ (node ε : ℝ) (hε : 0 < ε), ε < ε₁ →
       ∀ g : Strip (P.data s) z z,
       (∀ p : ChordInterval × ChordInterval,
-        dist (g.map p) (c.alignedPreglue hσ.isNondegenerate node hε p) < r) →
+        dist (g.map p) (c.alignedPreglue hω node hε p) < r) →
       g.polygonClass = (chordStationaryStrip (P.data s) z).polygonClass +
         PolygonClass.disc (X := 𝔛) (stripLabels G.vertexConstraint (edgeStage s)) true a.1.val := by
-  let B₀ := capStageBrane G φ s false
-  let B₁ := capStageBrane G φ s true
-  obtain ⟨hV₀, hB₀, hK₀, hL₀⟩ := capStageBrane_geometry G φ s false
-  obtain ⟨hV₁, hB₁, hK₁, hL₁⟩ := capStageBrane_geometry G φ s true
+  let B₀ := JainFirst.Pairwise.GraphCoefficients.capStageBrane G φ s false
+  let B₁ := JainFirst.Pairwise.GraphCoefficients.capStageBrane G φ s true
+  obtain ⟨hV₀, hB₀, hK₀, hL₀⟩ :=
+    JainFirst.Pairwise.GraphCoefficients.capStageBrane_geometry G φ s false
+  obtain ⟨hV₁, hB₁, hK₁, hL₁⟩ :=
+    JainFirst.Pairwise.GraphCoefficients.capStageBrane_geometry G φ s true
   let : B₀.model.Boundaryless := hB₀
   let : B₁.model.Boundaryless := hB₁
   let : CompactSpace B₀.carrier := hK₀

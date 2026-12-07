@@ -44,7 +44,8 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   {aL : JainFirst.Analysis.HilbertParameters}
   {P : OrdinaryStageFamily G φ axes F aL}
 
-local notation "hσ" => sphereProductForm_isSymplectic (Dart E)
+local notation "hω" => SmoothTwoForm.IsSymplectic.isNondegenerate
+  (sphereProductForm_isSymplectic (Dart E))
 local notation "J₀" => potentialProductStructure (Dart E)
 
 /-- Every genuine native smoothing of the SAME chart-aligned preglue has
@@ -59,7 +60,7 @@ theorem exists_ordinaryAlignedSmoothing_index_nhd_uniform {δ : ℝ}
     ∃ ε₁ > (0 : ℝ), ∃ r > (0 : ℝ), ∀ (node ε : ℝ) (hε : 0 < ε), ε < ε₁ →
       ∀ g : Strip (P.data s) z z,
       (∀ p : ChordInterval × ChordInterval,
-        dist (g.map p) (c.alignedPreglue hσ.isNondegenerate node hε p) < r) →
+        dist (g.map p) (c.alignedPreglue hω node hε p) < r) →
       (fderiv ℝ (selectedSection G φ P hw hs g).chart.sectionMap 0).index = 2 := by
   cases upper
   · obtain ⟨ε₁, hε₁, r, hr, hclass⟩ :=

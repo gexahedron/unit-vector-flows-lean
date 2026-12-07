@@ -13,6 +13,7 @@ import argparse
 import base64
 import collections
 import contextlib
+import datetime
 import fcntl
 import gzip
 import hashlib
@@ -36,7 +37,7 @@ import zipfile
 PARTS = (".olean", ".olean.private", ".olean.server", ".ir", ".ilean", ".ir.sig")
 CONFIGS = ("lean-toolchain", "lakefile.toml", "lake-manifest.json")
 FLAGS = ("-j1", "-M8192", "-DwarningAsError=true")
-PROOF = "5774a9c352fc6365df21f7204a68d2b127c520c0"
+PROOF = "a92918c53768911d9836eca048474a344091b9ec"
 COMPILER = "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 ROOT_PREFIX = "JainFirst.Unconditional.DiscAlignedPreglue."
@@ -762,6 +763,355 @@ class Verification:
         shutil.rmtree(staged)
         write_json(root / "download-cleanup.json", cleanup)
 
+    def normalized_ci_input(self, original, identity):
+        """Map original CI paths in memory; never rewrite a retained receipt."""
+        old_output = identity["build_root"] + "/lib/lean/"
+        old_proof = identity["proof_root"] + "/"
+        if original.startswith(old_output):
+            relative = original[len(old_output):]
+            safe_relative(relative)
+            return str(self.output / relative)
+        require(original.startswith(old_proof), "Unexpected prior-CI input root: " + original)
+        relative = original[len(old_proof):]
+        safe_relative(relative)
+        return str(self.repo / relative)
+
+    def progress_members(self, index):
+        members = {}
+        for shard in index["shards"]:
+            safe_relative(shard["filename"])
+            require(shard["uncompressed_tar_bytes"] <= 48 * 1024 ** 2,
+                    "Prior-CI shard exceeds the reviewed uncompressed bound")
+            for name, row in shard["members"].items():
+                safe_relative(name)
+                require(name not in members and set(row) == {"bytes", "sha256"},
+                        "Duplicate or malformed prior-CI member inventory")
+                members[name] = row
+        return members
+
+    def progress_provider(self, pin, root):
+        """Qualify the original failed run without treating its status as acceptance."""
+        stem = "/actions/runs/" + str(pin["run_id"])
+        run_raw, run = self.github_json(stem + "/attempts/" + str(pin["run_attempt"]))
+        jobs_raw, jobs = self.github_json(stem + "/attempts/" + str(pin["run_attempt"]) + "/jobs?per_page=100")
+        artifacts_raw, artifacts = self.github_json(stem + "/artifacts?per_page=100")
+        require(run["id"] == pin["run_id"] and run["run_attempt"] == pin["run_attempt"] and
+                run["status"] == "completed" and run["conclusion"] == pin["producer_run_conclusion"] and
+                run["head_sha"] == pin["helper_commit"] and run["head_branch"] == pin["head_branch"] and
+                run["event"] == pin["event"] and run["path"] == self.plan["workflow_path"] and
+                run["repository"]["id"] == self.plan["repository_id"],
+                "Prior-CI original run/attempt/source identity differs")
+        require(jobs["total_count"] == len(jobs["jobs"]) and artifacts["total_count"] == len(artifacts["artifacts"]),
+                "Prior-CI provider response is incomplete")
+        selected = [j for j in jobs["jobs"] if j["id"] == pin["job_id"]]
+        require(len(selected) == 1, "Prior-CI original job is not uniquely identified")
+        job = selected[0]
+        require(job["run_id"] == pin["run_id"] and job["run_attempt"] == pin["run_attempt"] and
+                job["head_sha"] == pin["helper_commit"] and job["name"] == pin["job_name"] and
+                job["status"] == "completed" and job["conclusion"] == pin["producer_job_conclusion"],
+                "Prior-CI original job/attempt/honest conclusion differs")
+        by_id = {a["id"]: a for a in artifacts["artifacts"]}
+        require(len(by_id) == len(artifacts["artifacts"]), "Duplicate prior-CI provider artifact")
+        for expected in [pin["index_artifact"], *pin["shards"]]:
+            a = by_id[expected["artifact_id"]]
+            require(a["name"] == expected["artifact_name"] and not a["expired"] and
+                    a["size_in_bytes"] == expected["zip_bytes"] <= 49 * 1024 ** 2 and
+                    a["digest"] == "sha256:" + expected["zip_sha256"] and
+                    a["workflow_run"]["id"] == pin["run_id"] and
+                    a["workflow_run"]["head_sha"] == pin["helper_commit"] and
+                    a["workflow_run"]["repository_id"] == self.plan["repository_id"],
+                    "Prior-CI original artifact identity differs")
+        for name, raw in (("run.json", run_raw), ("jobs.json", jobs_raw), ("artifacts.json", artifacts_raw)):
+            atomic_bytes(root / name, raw)
+        return job
+
+    def progress_origin(self, pin, root, index):
+        members = self.progress_members(index)
+        for name in pin["retained_metadata"]:
+            path = root / "original" / name
+            require(path.is_file() and file_record(path) == {"path": str(path), **members[name]},
+                    "Retained prior-CI original metadata differs: " + name)
+        identity = read_json(root / "original/evidence/identity.json")
+        require(identity == index["run_identity"] and identity["schema"] == "disc-alignment-ci-identity/v1" and
+                identity["proof_commit"] == pin["proof_commit"] and
+                identity["helper_commit"] == pin["helper_commit"] and
+                identity["script_sha256"] == pin["script_sha256"] and identity["plan_sha256"] == pin["plan_sha256"] and
+                members["evidence/identity.json"]["sha256"] == pin["identity_sha256"],
+                "Prior-CI actual source/control identity differs")
+        ci = identity["ci"]
+        require(ci["GITHUB_REPOSITORY"] == REPOSITORY and str(ci["GITHUB_REPOSITORY_ID"]) == str(self.plan["repository_id"]) and
+                ci["GITHUB_RUN_ID"] == str(pin["run_id"]) and ci["GITHUB_RUN_ATTEMPT"] == str(pin["run_attempt"]) and
+                ci["GITHUB_JOB"] == pin["job_name"] and ci["GITHUB_EVENT_NAME"] == pin["event"] and
+                ci["DISC_ALIGNMENT_BASE_SHA"] == pin["proof_commit"] and
+                ci["DISC_ALIGNMENT_CONTROL_SHA"] == pin["helper_commit"] and
+                ci["GITHUB_SHA"] == ci["GITHUB_WORKFLOW_SHA"] == ci["DISC_ALIGNMENT_WORKFLOW_SHA"] == pin["workflow_sha"],
+                "Prior-CI run/attempt/job/workflow identity differs")
+        for path, digest in pin["control_sha256"].items():
+            require(sha(root / "original/evidence/controls" / path) == digest,
+                    "Prior-CI reviewed control bytes differ")
+        old_plan = read_json(root / "original/evidence/controls" / self.plan["control_directory"] / "validation-plan.json")
+        require(old_plan["proof_commit"] == pin["proof_commit"] and old_plan["repository"] == REPOSITORY and
+                old_plan["compiler"] == self.plan["compiler"] and old_plan["strict_policy"] == self.plan["strict_policy"] and
+                set(old_plan["roots"]) == set(self.plan["roots"]) and old_plan["consumer"] == self.plan["consumer"] and
+                old_plan["configuration_sha256"] == self.plan["configuration_sha256"],
+                "Prior-CI compiler/strict policy/configuration/required targets differ")
+        for name, digest in self.plan["configuration_sha256"].items():
+            require(sha(root / "original/evidence/proof-sources" / name) == digest == sha(self.repo / name),
+                    "Prior-CI and current project configurations differ")
+        compiler = read_json(root / "original/evidence/compiler.json")
+        require(compiler["release"] == self.plan["compiler"] and compiler["lean"]["sha256"] == COMPILER and
+                compiler["lean"]["path"] == identity["work_root"] + "/toolchain/lean-4.36.0-linux/bin/lean",
+                "Prior-CI actual compiler identity differs")
+        current_packages = read_json(self.evidence / "packages.json")
+        old_packages = read_json(root / "original/evidence/packages.json")
+        require(set(current_packages) == set(old_packages), "Prior-CI external package set differs")
+        for name, previous in old_packages.items():
+            current = current_packages[name]
+            require(all(previous[k] == current[k] for k in ("revision", "url", "tree", "head")) and
+                    {self.normalized_ci_input(p, identity): h for p, h in previous["configuration_sha256"].items()} ==
+                    current["configuration_sha256"], "Prior-CI package source/configuration pin differs")
+        workflow = (root / "original/evidence/executed-workflow.yml").read_bytes()
+        provider = read_json(root / "original/evidence/workflow-provider.json")
+        binding = read_json(root / "original/evidence/workflow-binding.json")
+        blob = hashlib.sha1(b"blob " + str(len(workflow)).encode() + b"\0" + workflow).hexdigest()
+        require(provider["encoding"] == "base64" and base64.b64decode(provider["content"]) == workflow and
+                provider["sha"] == blob == binding["git_blob_sha1"] and
+                binding["workflow_ref"] == pin["workflow_sha"] and binding["helper_commit"] == pin["helper_commit"] and
+                binding["helper_bytes_equal"] is True and binding["workflow_path"] == self.plan["workflow_path"] and
+                hashlib.sha256(workflow).hexdigest() == binding["sha256"] == pin["control_sha256"][self.plan["workflow_path"]] and
+                workflow == (root / "original/evidence/controls" / self.plan["workflow_path"]).read_bytes(),
+                "Prior-CI actually executed workflow bytes are not bound to its reviewed control")
+        prepared = read_json(root / "original/evidence/prepared.json")
+        require(prepared["complete"] is True and all(prepared[k] == members[v]["sha256"] for k, v in (
+                ("identity_sha256", "evidence/identity.json"), ("closure_sha256", "evidence/closure.json"),
+                ("external_inputs_sha256", "evidence/external-inputs.json"), ("restoration_sha256", "evidence/restoration.json"))),
+                "Prior-CI preparation hashes differ from the original index")
+        baseline = read_json(self.evidence / "restoration.json")
+        original_baseline = read_json(root / "original/evidence/restoration.json")
+        original_acceptance = read_json(root / "original/evidence/cache/ordinary/acceptance.json")
+        ordinary_pin = next(p for p in self.plan["checkpoints"] if p["name"] == "ordinary")
+        require(baseline["checkpoint"] == original_baseline["checkpoint"] == pin["baseline_checkpoint"] == "ordinary" and
+                set(baseline["modules"]) == set(original_baseline["modules"]) == set(original_acceptance["modules"]) and
+                original_acceptance["checkpoint"] == ordinary_pin and
+                original_baseline["acceptance"]["sha256"] == members["evidence/cache/ordinary/acceptance.json"]["sha256"],
+                "Prior-CI progress is not closed over the same explicit ordinary baseline")
+        return identity
+
+    def progress_receipt(self, module, pin, root, identity, members, stage=None, force=False):
+        """Check an unchanged successful original invocation against current actual inputs."""
+        q = read_json(root / "raw-receipts" / (module + ".json"))
+        attempt = read_json(root / "raw-attempts" / (module + ".json"))
+        log = root / "raw-logs" / (module + ".log")
+        old_stem = identity["build_root"] + "/lib/lean/" + module.replace(".", "/")
+        old_source = identity["proof_root"] + "/" + module.replace(".", "/") + ".lean"
+        old_lean = identity["work_root"] + "/toolchain/lean-4.36.0-linux/bin/lean"
+        old_lean_path = os.pathsep.join([identity["build_root"] + "/lib/lean", *[
+            identity["proof_root"] + "/.lake/packages/" + e["name"] + "/.lake/build/lib/lean"
+            for e in sorted(read_json(self.repo / "lake-manifest.json")["packages"], key=lambda e: e["name"])]])
+        attempt_id = "/".join([str(pin["run_id"]), str(pin["run_attempt"]), pin["job_name"], module, "1"])
+        require(module not in self.required and q["schema"] == "disc-alignment-ci-fresh/v1" and
+                q["module"] == module and q["run_identity"] == identity and q["attempt_id"] == attempt_id and
+                q["invocation_number"] == 1 and q["exit_code"] == q["lean_exit_code"] == 0 and
+                q["stable"] is True and q["all_six_artifacts"] is True and q["warningAsError"] is True and
+                q["compiler_sha256"] == COMPILER and
+                q["compilerDistribution"] == {"release": "v4.36.0", "lean_binary_sha256": COMPILER} and
+                q["launcher"] == {"kind": "direct fork/execve + wait4 under exclusive serial lock", "script_sha256": pin["script_sha256"]} and
+                q["compiler_environment_contains_token"] is False and q["LEAN_NUM_THREADS"] == "1" and
+                q["LEAN_PATH"] == old_lean_path and q["cwd"] == identity["proof_root"] and
+                q["command"] == [old_lean, *FLAGS, "-o", old_stem + ".olean", "-i", old_stem + ".ilean", old_source] and
+                q["import_records"] == self.nodes[module]["import_records"] and
+                q["source_and_imports_before"] == q["source_and_imports_after"] and
+                q["started_unix"] <= q["finished_unix"],
+                "Prior-CI receipt is not the pinned successful strict invocation: " + module)
+        attempt_keys = {"LEAN_NUM_THREADS", "LEAN_PATH", "admission", "attempt_id", "command", "compilerDistribution",
+                        "compiler_environment_contains_token", "compiler_sha256", "cwd", "import_records", "invocation_number",
+                        "launcher", "module", "run_identity", "schema", "source_and_imports_before", "started_unix", "warningAsError"}
+        require(set(attempt) == attempt_keys and all(q[k] == v for k, v in attempt.items()),
+                "Prior-CI pre-exec attempt differs from its actual successful receipt")
+        jobs = read_json(root / "jobs.json")
+        job = next(j for j in jobs["jobs"] if j["id"] == pin["job_id"])
+        stamp = lambda value: datetime.datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
+        require(stamp(job["started_at"]) <= q["started_unix"] <= q["finished_unix"] <= stamp(job["completed_at"]) + 1,
+                "Prior-CI invocation falls outside its original provider job")
+        for folder, original, extension in (("raw-receipts", "receipts", ".json"), ("raw-logs", "logs", ".log"),
+                                            ("raw-attempts", "attempts", ".json")):
+            path = root / folder / (module + extension)
+            expected = members["build/" + original + "/" + module + extension]
+            require(path.stat().st_size == expected["bytes"] and sha(path, force=force) == expected["sha256"],
+                    "Prior-CI original receipt/log/attempt bytes changed")
+        require(sha(log, force=force) == q["log_sha256"], "Prior-CI original compiler log differs")
+        mapped = {self.normalized_ci_input(p, identity): digest for p, digest in q["source_and_imports_after"].items()}
+        require(len(mapped) == len(q["source_and_imports_after"]) and
+                set(mapped) == {str(p) for p in self.input_paths(module)},
+                "Prior-CI input-key set differs from the current real parsed header")
+        selected = set(pin["modules"])
+        for current, digest in mapped.items():
+            path = Path(current)
+            actual = path
+            if stage is not None and path.is_relative_to(self.output):
+                relative = str(path.relative_to(self.output))
+                suffix = next(s for s in sorted(PARTS, key=len, reverse=True) if relative.endswith(s))
+                if relative[:-len(suffix)].replace("/", ".") in selected:
+                    actual = stage / relative
+            require(actual.is_file() and sha(actual, force=force) == digest,
+                    "Prior-CI current source/config/import artifact differs: " + current)
+        require(set(q["outputs"]) == {old_stem + suffix for suffix in PARTS},
+                "Prior-CI successful receipt lacks the exact six output paths")
+        for suffix, path in zip(PARTS, self.outputs(module)):
+            actual = stage / (module.replace(".", "/") + suffix) if stage is not None else path
+            expected = members["fresh-outputs/" + module.replace(".", "/") + suffix]
+            require(actual.is_file() and actual.stat().st_size == expected["bytes"] and
+                    sha(actual, force=force) == q["outputs"][old_stem + suffix] == expected["sha256"],
+                    "Prior-CI original/current six-part output bytes differ")
+        return {"entries": len(mapped), "sha256": hashlib.sha256(json.dumps(mapped, sort_keys=True, separators=(",", ":")).encode()).hexdigest()}
+
+    def restore_ci_progress(self):
+        pin = self.plan["dependency_progress"]
+        selected = set(pin["modules"])
+        baseline = read_json(self.evidence / "restoration.json")
+        baseline_modules = set(baseline["modules"])
+        project = {m for m in self.nodes if m.startswith("JainFirst.") or m in self.required}
+        require(pin["schema"] == "disc-alignment-ci-progress-pin/v1" and
+                len(selected) == len(pin["modules"]) == pin["expected_modules"] == 222 and
+                not selected & (baseline_modules | self.required) and
+                project == baseline_modules | selected | self.required and baseline["checkpoint"] == "ordinary",
+                "Prior-CI progress must be exactly the 222 disjoint non-owned dependencies")
+        root = self.evidence / "progress" / pin["name"]
+        root.mkdir(parents=True, exist_ok=False)
+        self.progress_provider(pin, root)
+        index_pin = pin["index_artifact"]
+        download("https://api.github.com/repos/" + REPOSITORY + "/actions/artifacts/" + str(index_pin["artifact_id"]) + "/zip",
+                 root / "index.zip", index_pin["zip_sha256"], index_pin["zip_bytes"], token=os.environ["GITHUB_TOKEN"])
+        with zipfile.ZipFile(root / "index.zip") as z:
+            require(set(z.namelist()) == {"index.json", "status.json"} and len(z.namelist()) == 2,
+                    "Prior-CI index ZIP has unexpected or duplicate members")
+            for name in z.namelist():
+                atomic_bytes(root / name, z.read(name))
+        require(sha(root / "index.json") == pin["index_json_sha256"], "Prior-CI original index JSON differs")
+        index = read_json(root / "index.json")
+        require(index["schema"] == "disc-alignment-ci-export/v1" and index["plan_sha256"] == pin["plan_sha256"] and
+                read_json(root / "status.json")["run_identity"] == index["run_identity"],
+                "Prior-CI index/status identity differs; status is not acceptance")
+        members = self.progress_members(index)
+        stage = self.work / "ci-progress-staging"
+        stage.mkdir(exist_ok=False)
+        wanted = {name: root / "original" / name for name in pin["retained_metadata"]}
+        for module in selected:
+            for source, folder, extension in (("receipts", "raw-receipts", ".json"), ("logs", "raw-logs", ".log"),
+                                               ("attempts", "raw-attempts", ".json")):
+                wanted["build/" + source + "/" + module + extension] = root / folder / (module + extension)
+            for suffix in PARTS:
+                wanted["fresh-outputs/" + module.replace(".", "/") + suffix] = stage / (module.replace(".", "/") + suffix)
+        require(set(wanted) <= set(members), "Prior-CI pinned members are missing")
+        needed = {s["filename"] for s in index["shards"] if set(s["members"]) & set(wanted)}
+        require(needed == {s["filename"] for s in pin["shards"]} and len(needed) == len(pin["shards"]),
+                "Prior-CI selected source shard inventory differs")
+        require(shutil.disk_usage(self.work).free >= sum(s["uncompressed_tar_bytes"] for s in pin["shards"]) + 2 * 1024 ** 3,
+                "Prior-CI bounded staging reserve is unavailable")
+        verified, saved = [], set()
+        for source_pin in pin["shards"]:
+            original = next(s for s in index["shards"] if s["filename"] == source_pin["filename"])
+            require(all(original[k] == source_pin[k] for k in ("filename", "bytes", "sha256", "uncompressed_tar_bytes")),
+                    "Prior-CI source shard hash/size differs from original index")
+            archive = self.work / "downloads" / (pin["name"] + "-" + source_pin["filename"] + ".zip")
+            download("https://api.github.com/repos/" + REPOSITORY + "/actions/artifacts/" + str(source_pin["artifact_id"]) + "/zip",
+                     archive, source_pin["zip_sha256"], source_pin["zip_bytes"], token=os.environ["GITHUB_TOKEN"])
+            seen = set()
+            with zipfile.ZipFile(archive) as z:
+                require(z.namelist() == [original["filename"]], "Unexpected prior-CI source ZIP members")
+                with z.open(original["filename"]) as compressed:
+                    hashed = HashingReader(compressed)
+                    with tarfile.open(fileobj=hashed, mode="r|gz") as tar:
+                        for member in tar:
+                            safe_relative(member.name)
+                            require(member.isfile() and member.name not in seen and member.name in original["members"],
+                                    "Unsafe, duplicate or uninventoried prior-CI tar member")
+                            expected = original["members"][member.name]
+                            require(member.size == expected["bytes"], "Prior-CI tar member size differs")
+                            destination = wanted.get(member.name)
+                            h, length = hashlib.sha256(), 0
+                            with contextlib.ExitStack() as stack:
+                                incoming = stack.enter_context(tar.extractfile(member))
+                                output = None
+                                if destination is not None:
+                                    require(member.name not in saved, "Prior-CI selected member repeated across shards")
+                                    destination.parent.mkdir(parents=True, exist_ok=True)
+                                    output = stack.enter_context(destination.open("xb"))
+                                for block in iter(lambda: incoming.read(1024 * 1024), b""):
+                                    length += len(block); h.update(block)
+                                    if output is not None:
+                                        output.write(block)
+                            require(expected == {"bytes": length, "sha256": h.hexdigest()}, "Prior-CI original member bytes differ")
+                            seen.add(member.name)
+                            if destination is not None:
+                                saved.add(member.name)
+                    while hashed.read(1024 * 1024):
+                        pass
+                    require(hashed.bytes == original["bytes"] and hashed.digest.hexdigest() == original["sha256"],
+                            "Prior-CI inner original shard bytes differ")
+            require(seen == set(original["members"]), "Prior-CI original shard inventory is incomplete")
+            verified.append({"source": source_pin, "original_members_verified": len(seen),
+                             "selected_members_verified": len(seen & set(wanted)), "zip_removed_after_verification": True})
+            archive.unlink()  # Only this job's redundant authenticated download; original provider artifact remains.
+        require(saved == set(wanted), "Prior-CI selected original-byte packet is incomplete")
+        identity = self.progress_origin(pin, root, index)
+        current_inputs = {m: self.progress_receipt(m, pin, root, identity, members, stage=stage) for m in sorted(selected)}
+        order, done = [], set(baseline_modules)
+        while selected - done:
+            ready = sorted(m for m in selected - done if all(not d.startswith("JainFirst.") or d in done
+                           for d in self.nodes[m]["imports"]))
+            require(bool(ready), "Prior-CI dependency graph is not closed over the ordinary baseline")
+            for module in ready:
+                for suffix, destination in zip(PARTS, self.outputs(module)):
+                    require(not destination.exists(), "Refusing to overwrite an existing project output with prior-CI progress")
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    os.replace(stage / (module.replace(".", "/") + suffix), destination)
+                require(self.progress_receipt(module, pin, root, identity, members) == current_inputs[module],
+                        "Prior-CI current input graph changed during ordered adoption")
+                done.add(module); order.append(module)
+        metadata_names = ["run.json", "jobs.json", "artifacts.json", "index.zip", "index.json", "status.json"] + [
+            "original/" + name for name in pin["retained_metadata"]]
+        write_json(root / "acceptance.json", {"schema": "disc-alignment-ci-progress-acceptance/v1",
+                   "source_pin": pin, "compiler_sha256": COMPILER, "original_run_identity": identity,
+                   "modules": order, "required_fresh": sorted(self.required), "zero_owned_reuse": True,
+                   "zero_output_overwrites": True, "baseline_restoration_sha256": sha(self.evidence / "restoration.json"),
+                   "current_inputs": current_inputs, "selected_original_files_verified": len(saved),
+                   "verified_shards": verified, "metadata": {name: file_record(root / name) for name in metadata_names},
+                   "scope": "Only these 222 actual successful strict dependency invocations are reused. The original failed run and its owned proofs are not accepted. Original receipts/logs/attempts are unchanged; original binary parts remain in their pinned provider shards."})
+        write_json(self.evidence / "progress-restoration.json", {"schema": "disc-alignment-ci-progress-restoration/v1",
+                   "source": pin["name"], "modules": sorted(selected), "acceptance": file_record(root / "acceptance.json"),
+                   "ordinary_restoration_sha256": sha(self.evidence / "restoration.json"),
+                   "separate_from_ordinary_checkpoint": True})
+        shutil.rmtree(stage)
+        print("RESTORED 222 exact-source prior-CI dependencies; all ten required targets remain fresh", flush=True)
+
+    def recheck_ci_progress(self):
+        pin = self.plan["dependency_progress"]
+        root = self.evidence / "progress" / pin["name"]
+        restoration = read_json(self.evidence / "progress-restoration.json")
+        acceptance = read_json(root / "acceptance.json")
+        require(restoration["schema"] == "disc-alignment-ci-progress-restoration/v1" and
+                restoration["source"] == pin["name"] and restoration["separate_from_ordinary_checkpoint"] is True and
+                restoration["ordinary_restoration_sha256"] == sha(self.evidence / "restoration.json") and
+                restoration["acceptance"] == file_record(root / "acceptance.json") and
+                acceptance["schema"] == "disc-alignment-ci-progress-acceptance/v1" and acceptance["source_pin"] == pin and
+                acceptance["zero_owned_reuse"] is True and acceptance["zero_output_overwrites"] is True and
+                set(restoration["modules"]) == set(acceptance["modules"]) == set(pin["modules"]) and
+                not set(pin["modules"]) & self.required, "Prior-CI restoration provenance changed")
+        for name, expected in acceptance["metadata"].items():
+            path = root / name
+            require(path.stat().st_size == expected["bytes"] and sha(path, force=True) == expected["sha256"],
+                    "Prior-CI original provenance bytes changed after adoption")
+        require(sha(root / "index.zip", force=True) == pin["index_artifact"]["zip_sha256"] and
+                sha(root / "index.json", force=True) == pin["index_json_sha256"], "Prior-CI pinned index identity changed")
+        index = read_json(root / "index.json")
+        identity = self.progress_origin(pin, root, index)
+        members = self.progress_members(index)
+        for module in pin["modules"]:
+            require(self.progress_receipt(module, pin, root, identity, members, force=True) == acceptance["current_inputs"][module],
+                    "Prior-CI actual source/config/import/six-output graph changed after adoption")
+        return set(pin["modules"])
+
     def prepare(self):
         self.initialize()
         self.toolchain()
@@ -769,6 +1119,7 @@ class Verification:
         self.closure()
         self.external_cache()
         self.restore_checkpoint()
+        self.restore_ci_progress()
         self.provenance()
         self.verify_sources()
         write_json(self.evidence / "prepared.json", {"schema": "disc-alignment-ci-prepared/v1",
@@ -776,6 +1127,7 @@ class Verification:
                     "closure_sha256": sha(self.evidence / "closure.json"),
                     "external_inputs_sha256": sha(self.evidence / "external-inputs.json"),
                     "restoration_sha256": sha(self.evidence / "restoration.json"),
+                    "progress_restoration_sha256": sha(self.evidence / "progress-restoration.json"),
                     "resources": resource_sample(self.work)})
         print("PREPARED: exact sources, compiler, external cache and inherited dependency inputs authenticated", flush=True)
 
@@ -792,6 +1144,8 @@ class Verification:
                     prepared["external_inputs_sha256"] == sha(self.evidence / "external-inputs.json") and
                     prepared["restoration_sha256"] == sha(self.evidence / "restoration.json"),
                     "Preparation state changed")
+            require(prepared["progress_restoration_sha256"] == sha(self.evidence / "progress-restoration.json"),
+                    "Prior-CI dependency progress changed after prepare")
         if (self.evidence / "closure.json").is_file():
             self.nodes = read_json(self.evidence / "closure.json")["nodes"]
         self.set_lean_path()
@@ -806,7 +1160,8 @@ class Verification:
         for suffix, path in zip(PARTS, self.outputs(module)):
             if path.is_file():
                 outputs[suffix] = {**file_record(path), "member": (
-                    "fresh-outputs/" + module.replace(".", "/") + suffix if kind != "inherited" else None)}
+                    "fresh-outputs/" + module.replace(".", "/") + suffix
+                    if kind not in {"inherited", "inherited_ci"} else None)}
         return {"kind": kind, "checkpoint": checkpoint,
                 "receipt": exported_record(receipt, rmember) if receipt else None,
                 "log": exported_record(log, lmember) if log and log.is_file() else None,
@@ -818,12 +1173,22 @@ class Verification:
         if (self.evidence / "restoration.json").is_file():
             restoration = read_json(self.evidence / "restoration.json")
             inherited, checkpoint = set(restoration["modules"]), restoration["checkpoint"]
+        progress, progress_name = set(), None
+        if (self.evidence / "progress-restoration.json").is_file():
+            restoration = read_json(self.evidence / "progress-restoration.json")
+            progress, progress_name = set(restoration["modules"]), restoration["source"]
+        require(not inherited & progress and not (inherited | progress) & self.required,
+                "Inherited provenance sets overlap each other or a required fresh target")
         modules = {}
         for module in sorted(m for m in self.nodes if m.startswith("JainFirst.") or m in self.required):
             if module in inherited:
                 root = self.evidence / "cache" / checkpoint
                 modules[module] = self.module_provenance(module, "inherited", root / "raw-receipts" / (module + ".json"),
                                                          root / "raw-logs" / (module + ".log"), checkpoint)
+            elif module in progress:
+                root = self.evidence / "progress" / progress_name
+                modules[module] = self.module_provenance(module, "inherited_ci", root / "raw-receipts" / (module + ".json"),
+                                                         root / "raw-logs" / (module + ".log"), progress_name)
             elif (self.receipts / (module + ".json")).is_file():
                 receipt = self.receipts / (module + ".json")
                 q = read_json(receipt)
@@ -986,7 +1351,8 @@ class Verification:
                 expected = inventory["files"]["unit-vector-flows-lean/.lake/build/lib/lean/" + module.replace(".", "/") + suffix]
                 require(sha(path, force=True) == expected["sha256"] and path.stat().st_size == expected["bytes"],
                         "Inherited output changed")
-        fresh = {m for m in self.nodes if m.startswith("JainFirst.") or m in self.required} - inherited
+        progress = self.recheck_ci_progress()
+        fresh = {m for m in self.nodes if m.startswith("JainFirst.") or m in self.required} - inherited - progress
         for module in sorted(fresh):
             self.fresh_current(module)
         require(self.required <= fresh and len(self.required) == 10, "All ten owned checks must be fresh")
@@ -994,6 +1360,7 @@ class Verification:
         write_json(self.evidence / "final-recheck.json", {"schema": "disc-alignment-ci-final-recheck/v1",
                     "all_checks_passed": True, "required_fresh": sorted(self.required),
                     "fresh_modules": sorted(fresh), "inherited_modules": sorted(inherited),
+                    "inherited_ci_modules": sorted(progress),
                     "external_modules": len(external), "finished_unix": time.time(),
                     "scope": "Producer-side exact checks; independent receiver acceptance remains required"})
 
@@ -1002,7 +1369,9 @@ class Verification:
         self.verify_sources()
         require(not list(self.receipts.glob("*.json")), "Build phase requires all fresh receipts absent at start")
         restoration = read_json(self.evidence / "restoration.json")
-        done = set(restoration["modules"])
+        progress = read_json(self.evidence / "progress-restoration.json")
+        done = set(restoration["modules"]) | set(progress["modules"])
+        require(not done & self.required, "A required target was incorrectly restored")
         pending = {m for m in self.nodes if m.startswith("JainFirst.") or m in self.required} - done
         failed, operational_error = [], None
         priority = set()
@@ -1085,7 +1454,7 @@ class Verification:
         if console.is_file():
             members["build-console.log"] = console
         for module, row in provenance["modules"].items():
-            if row["kind"] == "inherited":
+            if row["kind"] in {"inherited", "inherited_ci"}:
                 continue  # Its original pinned provider archive already retains those output bytes.
             for part in row["outputs"].values():
                 require(part["member"] is not None, "Missing fresh/partial output export member")
@@ -1140,7 +1509,7 @@ class Verification:
                            "uncompressed_tar_bytes": counted.bytes, "members": manifest})
         index = {"schema": "disc-alignment-ci-export/v1", "run_identity": self.identity,
                  "plan_sha256": sha(self.plan_path), "shards": shards, "status": status,
-                 "scope": "Every fresh or partial output and original raw receipt/log is preserved. Inherited binary bytes remain in their pinned original provider checkpoint. Each shard is uploaded as a separate artifact."}
+                 "scope": "Every current fresh or partial output and original raw receipt/log is preserved. Ordinary inherited and prior-CI inherited binary bytes remain in their separately pinned original provider artifacts. Each shard is uploaded as a separate artifact."}
         write_json(destination / "index.json", index)
         print("EXPORTED " + str(len(shards)) + " bounded original-byte shards; independent acceptance pending", flush=True)
 

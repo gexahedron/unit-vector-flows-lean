@@ -42,7 +42,8 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
   {aL : JainFirst.Analysis.HilbertParameters}
   (P : OrdinaryStageFamily G φ axes F aL)
 
-local notation "hω" => (sphereProductForm_isSymplectic (Dart E)).isNondegenerate
+local notation "hω" => SmoothTwoForm.IsSymplectic.isNondegenerate
+  (sphereProductForm_isSymplectic (Dart E))
 
 /-- The selected base-stage family has the actual residual estimate without
 a proper-stage hypothesis, a strip-weight input or a replacement face carrier. -/

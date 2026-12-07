@@ -42,6 +42,8 @@ set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 set_option synthInstance.maxSize 512
 
+local instance nodeBoundsExponentInst : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
+
 variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   (G : Graph V E) (φ : ∀ v, Fin 3 ≃ G.Incident v)
 
