@@ -1,0 +1,101 @@
+name: Pinned trine proof validation 6e3577
+
+on:
+  push:
+    branches:
+      - codex/trine-equation-passage-20261207-6e3577
+      - codex/trine-compactness-selection-20261207-6e3577
+    paths:
+      - 'JainFirst/**/*.lean'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'tools/lean/**'
+      - 'ci/lean/validate_trine_6e3577.py'
+      - 'ci/lean/contributions/*6e3577.json'
+      - '.github/workflows/trine-validation-6e3577.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: trine-6e3577-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test build controls and private namespace isolation
+        run: |
+          python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
+          python3 ci/lean/validate_trine_6e3577.py self-test
+      - name: Reserve space on this disposable hosted runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          python3 ci/lean/validate_trine_6e3577.py space --minimum-gib 24
+      - name: Install pinned compiler
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Compute common ABI key
+        id: key
+        run: echo "value=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Restore compatible incremental progress
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.key.outputs.value }}-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: |
+            lean-v1-${{ steps.key.outputs.value }}-
+      - name: Fetch and authenticate reviewed attempt-one checkpoint
+        if: steps.cache.outputs.cache-matched-key == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ci/lean/validate_trine_6e3577.py fetch
+      - name: Restore exact dependency sources and official mathlib cache
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+          python3 ci/lean/validate_trine_6e3577.py space --minimum-gib 8
+      - name: Plan exactly one reviewed contribution
+        id: plan
+        run: python3 ci/lean/validate_trine_6e3577.py plan --base origin/main
+      - name: Incremental dependency build with common tooling
+        run: python3 tools/lean/ci.py build --plan .lean-ci/plan.json --jobs 1 --memory-mib 8192
+      - name: Fresh owned roots, exhaustive audit, and independent contract check
+        shell: bash
+        run: |
+          set -o pipefail
+          lake env python3 ci/lean/validate_trine_6e3577.py fresh --memory-mib 8192 2>&1 | tee .lean-ci/fresh-6e3577.log
+      - name: Preserve incremental progress
+        if: always() && steps.key.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.key.outputs.value }}-${{ github.sha }}-${{ github.run_attempt }}
+      - name: Export owned evidence and complete identity inventories
+        if: always() && steps.plan.outcome == 'success'
+        run: python3 ci/lean/validate_trine_6e3577.py export
+      - name: Upload bounded proof evidence
+        if: always() && steps.plan.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: trine-6e3577-evidence-${{ github.sha }}-${{ github.run_attempt }}
+          path: .lean-ci/evidence-6e3577
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: error
