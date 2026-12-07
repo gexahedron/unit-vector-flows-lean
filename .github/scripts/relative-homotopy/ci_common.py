@@ -1,4 +1,4 @@
-"""Identity boundary for this independently owned hosted verification job."""
+"""Identity boundary for this independently owned weighted-section verification job."""
 import hashlib, json, os, pathlib, subprocess
 SCRIPTS=pathlib.Path(__file__).resolve().parent
 SPEC=json.loads((SCRIPTS/'expected-sources.json').read_text())
@@ -14,11 +14,11 @@ CHECKPOINT=BASE
 BINARY_SHA='db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00'
 BASELINE='1cabafaff1e8a0c9833e419511dd08a774218a27'
 BASELINE_DAG='e9ac5bb44689935cf4003877ed00ab420ff7f910f30d0d664395ba8b71161d9d'
-HEAD_BRANCH='codex/relative-homotopy-validation-20261207-f785'
+HEAD_BRANCH='codex/continuation-section-validation-20261207-4c17'
 BASE_BRANCH='main'
 # Exact fresh implementation/audit targets and the exhaustive public API are pinned.
-EXPECTED_TARGETS = ["JainFirst.Pairwise.NativeRelativeContinuationScale","JainFirst.Pairwise.NativeRelativeContinuationPerturbation","JainFirst.Pairwise.NativeRelativeContinuationCompactCore","JainFirst.Pairwise.NativeRelativeContinuationCompact","JainFirst.Pairwise.NativeRelativeContinuationCompactSelected","JainFirst.Pairwise.NativeRelativeContinuationWindows","JainFirst.Pairwise.NativeRelativeContinuationCompactRelative","JainFirst.Pairwise.NativeRelativeContinuationJets","JainFirst.Pairwise.NativeRelativeContinuationMovingClock","JainFirst.Pairwise.NativeRelativeContinuationMovingData","JainFirst.Pairwise.NativeRelativeContinuationMovingTracks","JainFirst.Pairwise.NativeRelativeContinuationMovingSelected","JainFirst.Pairwise.NativeRelativeContinuationDensity","JainFirst.Pairwise.NativeRelativeContinuationCompactJets","JainFirst.Pairwise.NativeRelativeContinuationMovingConfinement","JainFirst.Pairwise.NativeRelativeContinuationMovingRelative","JainFirst.Pairwise.NativeRelativeContinuationMovingJets","JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeGeometry","JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeSupport","JainFirst.Pairwise.NativeRelativeContinuationTranslatedDensity","JainFirst.Pairwise.NativeRelativeContinuationAudit"]
-EXPECTED_AUDIT_SHA256 = "fdefe706b3e6f3ce70405f05074a4fc6f4406dfbf1f8fbb170e49476c04e0953"
+EXPECTED_TARGETS = ["JainFirst.Pairwise.NativeRelativeContinuationSectionGerm","JainFirst.Pairwise.NativeRelativeContinuationSectionCore","JainFirst.Pairwise.NativeRelativeContinuationSectionTails","JainFirst.Pairwise.NativeRelativeContinuationParameterFredholm","JainFirst.Pairwise.NativeRelativeContinuationSectionAudit"]
+EXPECTED_AUDIT_SHA256 = "c59ebd6e2b4dbe544ba29e6b6f18cb6df1cdd633ecf7251876b180780e90a03c"
 
 def require(ok,msg):
     if not ok:raise RuntimeError(msg)
@@ -45,14 +45,14 @@ def guard(prepared=True):
             and hashlib.sha256(json.dumps(SPEC['audits'], sort_keys=True,
                 separators=(',', ':'), ensure_ascii=True).encode()).hexdigest() == EXPECTED_AUDIT_SHA256,
             'The exact exhaustive origin/public-kind/Std3 audit inventory changed')
-    require(SPEC['targets'] == EXPECTED_TARGETS and len(set(EXPECTED_TARGETS)) == 21
+    require(SPEC['targets'] == EXPECTED_TARGETS and len(set(EXPECTED_TARGETS)) == 5
             and set(SPEC['files']) == {m.replace('.', '/') + '.lean' for m in EXPECTED_TARGETS},
-            'The twenty implementation roots plus their fresh audit changed')
+            'The four weighted-section implementation roots plus their fresh audit changed')
     require(len(SPEC['audits']) == 1
             and SPEC['audits'][0]['audit_module'] == EXPECTED_TARGETS[-1]
             and set(SPEC['audits'][0]['required_heads']) == set(EXPECTED_TARGETS[:-1])
-            and sum(len(v) for v in SPEC['audits'][0]['required_heads'].values()) == 260,
-            'The exact twenty origins and 260 required public heads are mandatory')
+            and sum(len(v) for v in SPEC['audits'][0]['required_heads'].values()) == 19,
+            'The exact four origins and 19 required public heads are mandatory')
     require(not (BUILD/'relative-homotopy-diagnostic-result.json').exists(),
             'A full-audit run must not inherit an earlier diagnostic result')
 

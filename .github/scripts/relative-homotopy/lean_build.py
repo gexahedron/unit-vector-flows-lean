@@ -8,7 +8,7 @@ if (os.environ.get('GITHUB_ACTIONS') != 'true' or
         os.environ.get('RUNNER_OS') != 'Linux' or
         os.environ.get('GITHUB_REPOSITORY') != 'gexahedron/unit-vector-flows-lean' or
         os.environ.get('GITHUB_EVENT_NAME') != 'pull_request' or
-        os.environ.get('GITHUB_HEAD_REF') != 'codex/relative-homotopy-validation-20261207-f785' or
+        os.environ.get('GITHUB_HEAD_REF') != 'codex/continuation-section-validation-20261207-4c17' or
         os.environ.get('GITHUB_BASE_REF') != 'main'):
     raise RuntimeError('Only the dedicated isolated GitHub-hosted CI job may run this port')
 
@@ -57,6 +57,10 @@ COMPILER_SHA=sha(LEAN)
 # The successful checkpoint used this exact 10000 MiB recipe for these roots.
 # Retain that explicit historical recipe while checking all other receipt fields.
 HISTORICAL_ISOLATED_MODULES={"JainFirst.Pairwise.NativeSelectedContinuationUniversalTests","JainFirst.Pairwise.NativeSelectedContinuationUniversalGeometry","JainFirst.Pairwise.NativeSelectedContinuationUniversalParameters","JainFirst.Pairwise.NativeSelectedContinuationUniversalDirections","JainFirst.Pairwise.NativeSelectedContinuationUniversal","JainFirst.Pairwise.NativeSelectedContinuationUniversalTargets","JainFirst.Pairwise.NativeSelectedContinuationUniversalReadout","JainFirst.Pairwise.NativeSelectedContinuationUniversalActual","JainFirst.Pairwise.NativeSelectedContinuationUniversalAudit"}
+# Preserve the exact -M10000 recipes of the accepted producer's 21 relative roots.
+# This list is bound to helper 477ada46fa84f923711f74135258ea852715062c,
+# successful run 47782169343; all source/import/output/recipe guards remain active.
+HISTORICAL_ISOLATED_MODULES.update(["JainFirst.Pairwise.NativeRelativeContinuationScale","JainFirst.Pairwise.NativeRelativeContinuationPerturbation","JainFirst.Pairwise.NativeRelativeContinuationCompactCore","JainFirst.Pairwise.NativeRelativeContinuationCompact","JainFirst.Pairwise.NativeRelativeContinuationCompactSelected","JainFirst.Pairwise.NativeRelativeContinuationWindows","JainFirst.Pairwise.NativeRelativeContinuationCompactRelative","JainFirst.Pairwise.NativeRelativeContinuationJets","JainFirst.Pairwise.NativeRelativeContinuationMovingClock","JainFirst.Pairwise.NativeRelativeContinuationMovingData","JainFirst.Pairwise.NativeRelativeContinuationMovingTracks","JainFirst.Pairwise.NativeRelativeContinuationMovingSelected","JainFirst.Pairwise.NativeRelativeContinuationDensity","JainFirst.Pairwise.NativeRelativeContinuationCompactJets","JainFirst.Pairwise.NativeRelativeContinuationMovingConfinement","JainFirst.Pairwise.NativeRelativeContinuationMovingRelative","JainFirst.Pairwise.NativeRelativeContinuationMovingJets","JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeGeometry","JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeSupport","JainFirst.Pairwise.NativeRelativeContinuationTranslatedDensity","JainFirst.Pairwise.NativeRelativeContinuationAudit"])
 ISOLATED_MODULES=OWNED_STRICT_MODULES | HISTORICAL_ISOLATED_MODULES | {'JainFirst.DiscRotatingFredholm',
                   'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision',
                   'JainFirst.Floer.Cards.TorusAlgebraBaseChange',
