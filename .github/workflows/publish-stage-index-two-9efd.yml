@@ -1,0 +1,59 @@
+name: Publish reviewed stage index two evidence
+
+on:
+  push:
+    branches:
+      - codex/stage-index-two-validation-20261207-9efd
+    paths:
+      - '.github/stage-index-two-publication-9efd/**'
+      - '.github/workflows/publish-stage-index-two-9efd.yml'
+
+permissions: {}
+
+concurrency:
+  group: publish-stage-index-two-9efd
+  cancel-in-progress: false
+
+jobs:
+  publish-reviewed-snapshot:
+    if: >-
+      github.repository == 'gexahedron/unit-vector-flows-lean' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/codex/stage-index-two-validation-20261207-9efd'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out immutable helper transport
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: gexahedron/unit-vector-flows-lean
+          ref: ${{ github.sha }}
+          path: transport
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Validate bounded exact-byte snapshot
+        id: snapshot
+        shell: bash
+        run: |
+          python3 transport/.github/stage-index-two-publication-9efd/publish.py inspect \
+            --plan transport/.github/stage-index-two-publication-9efd/plan.json \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: Check out the pinned proof parent separately
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: gexahedron/unit-vector-flows-lean
+          ref: ${{ steps.snapshot.outputs.parent }}
+          path: publication
+          persist-credentials: true
+          fetch-depth: 1
+
+      - name: Verify the complete reviewed tree and publish one proof commit
+        shell: bash
+        run: |
+          python3 transport/.github/stage-index-two-publication-9efd/publish.py publish \
+            --plan transport/.github/stage-index-two-publication-9efd/plan.json \
+            --checkout publication

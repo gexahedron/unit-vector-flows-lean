@@ -1,0 +1,67 @@
+{
+  "result": "PASS",
+  "script_sha256": "4ac2f16740d309b5e85297bcc06735611e5e11b3df00b172ed6957fd4e367a1c",
+  "workflow_sha256": "677d09ef3fb16407f0a19fe6ab1d9b15b92abf20b1ee457a6da059b1ee58f621",
+  "plan_sha256": "84aaba2a70d1aa4f9db63a0872b8ac6e4897f803294f5d66502490c2ce21a6b6",
+  "checks": [
+    {
+      "case": "missing transport part",
+      "result": "PASS",
+      "rejection": "cannot read required regular transport file"
+    },
+    {
+      "case": "tampered transport part",
+      "result": "PASS",
+      "rejection": "part SHA256 mismatch"
+    },
+    {
+      "case": "aggregate compressed SHA mismatch",
+      "result": "PASS",
+      "rejection": "aggregate compressed SHA256 mismatch"
+    },
+    {
+      "case": "30 MB decoded bound",
+      "result": "PASS",
+      "rejection": "decoded file bytes is out of bounds"
+    },
+    {
+      "case": "path traversal in hash-valid payload",
+      "result": "PASS",
+      "rejection": "unsafe payload path component"
+    },
+    {
+      "case": "wrong complete tree on actual snapshot",
+      "result": "PASS",
+      "rejection": "complete Git tree differs from reviewed tree"
+    },
+    {
+      "case": "unchanged file in actual payload",
+      "result": "PASS",
+      "rejection": "staged changes differ from exact payload paths"
+    },
+    {
+      "case": "unplanned deletion",
+      "result": "PASS",
+      "rejection": "deletions or non-file changes forbidden"
+    },
+    {
+      "case": "whole-tree no-op",
+      "result": "PASS",
+      "rejection": "publication must change the parent tree"
+    },
+    {
+      "case": "wrong checkout parent",
+      "result": "PASS",
+      "rejection": "checkout HEAD differs from the pinned parent"
+    },
+    {
+      "case": "actual 67-file snapshot final exact tree dry-run",
+      "result": "PASS",
+      "tree": "e482c69e6cd71eb82c884648c4b42686b214788e",
+      "parent": "e14454ce0ad630dc5bf3210bc78e6f35a6c26834",
+      "decoded_bytes": 17086604,
+      "network": false,
+      "push": false
+    }
+  ]
+}
