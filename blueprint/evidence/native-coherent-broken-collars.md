@@ -18,7 +18,9 @@ The joint initial construction now retains all required certificates through one
 
 ## Current source identity and acceptance
 
-The latest completed producer remains unaccepted: run `47752955748` passed five owned roots freshly and strictly, then stopped at three unused-instance diagnostics in the common-collar assembly. The current owned revision removes only the unused `[DecidableEq V]` parameters from those three readback theorems with scoped `omit` commands. Seven owned files remain byte-identical to `c6feb96d69abb2177149bbe725bf342983e5c569`; the Assembly identity is updated explicitly in the source manifest, the next validator specification and the separately reviewed integration preparer. Earlier eight-unchanged statements below describe their historical revisions. All eight roots, the complete audit and independent artifact/action acceptance remain required.
+The exact producer for proof `4f7368f19dd0fb0f637d6dfeeb7795edbfab1a3f` has passed all eight owned roots freshly and strictly, including the end-to-end initial-selection theorem and exhaustive audit. Local authentication checked all 48 owned output parts, all 9,518 artifact manifest entries and all 200 actual-origin audit declarations. Independent artifact acceptance is complete in checker run `47775336729`, with the exact accepted result and full project/configuration inventory authenticated by root and the independent reviewer. Any blueprint application change still requires the separate concrete action review and preserves all original prerequisites; this document alone does not promote the action.
+
+Seven owned files remain byte-identical to `c6feb96d69abb2177149bbe725bf342983e5c569`. The Assembly contains only the reviewed scoped `omit` commands removing unused `[DecidableEq V]` parameters from three readback theorems; its remaining binders, conclusions, maps, proof bodies and selected witnesses are unchanged. The source manifest, producer specification and separately reviewed integration preparer bind the exact new Assembly hash. Earlier eight-unchanged statements below describe their historical revisions.
 
 ## Implementation
 
@@ -55,11 +57,11 @@ Independent full-contract review passes for the constructions, the initial selec
 
 The punctured-collar subaction is weaker than full `NativeEndGluingAcceptance`. This contribution does not prove nearby-sequence coverage, parameter-zero equivalence with FullConverges, the original Sobolev realization, overlap coherence, disc collars, compactification, boundary parity, or a differential-square identity.
 
-The complete blueprint action stays Open pending strict acceptance. The joint theorem explicitly retains both the trine native-index cap and the ordinary initial relative-index/base-cap certificates at the same original selection, and the final constructor produces that selection. It neither upgrades an arbitrary previously chosen packet nor identifies independently chosen packets. No node statement, status, dependency arrow, frozen graph position, paper text or other contributor's claim is changed by the proof publication.
+The complete blueprint action retains its original statement, assumptions and all 24 incoming prerequisites. Its application status is governed by the independently reviewed concrete transaction: it is Conditional while any direct prerequisite remains unfinished, and Formalized only after all direct prerequisites are Formalized. The joint theorem explicitly retains both the trine native-index cap and the ordinary initial relative-index/base-cap certificates at the same original selection, and the final constructor produces that selection. It neither upgrades an arbitrary previously chosen packet nor identifies independently chosen packets. The source-only proof publication changed no node statement, status, dependency arrow, frozen graph position, paper text or other contributor's claim. Any subsequent application transaction is restricted to this one action's status, evidence, file citations and conditional dependencies, with the original statement, assumptions, witnesses and arrows preserved.
 
 ## Validation state
 
-The mathematical source reviews have passed. Strict Lean acceptance of the full contribution is pending. The initial local generic compile exposed and repaired a dependent subtype elaboration issue; the subsequent compiler process was terminated with exit -9 by the runtime, without a Lean diagnostic. That is not successful validation.
+The mathematical source reviews and all eight fresh strict Lean checks have passed at proof `4f7368f19dd0fb0f637d6dfeeb7795edbfab1a3f`. The exact successful producer and independent artifact acceptance are recorded below; a separate concrete action review is required for any blueprint application change. The following development history is retained. The initial local generic compile exposed and repaired a dependent subtype elaboration issue; the subsequent compiler process was terminated with exit -9 by the runtime, without a Lean diagnostic. That historical local run was not successful validation.
 
 The exhaustive audit must run under the pinned compiler and source/import/artifact boundary before proof status is awarded. Only `propext`, `Classical.choice` and `Quot.sound` are allowed recursively. Exact inherited dependency provenance remains distinct from fresh owned-root compilation.
 
@@ -174,3 +176,56 @@ The independently reviewed owned repair at `de06ee4d1bc0370d8f452f3493121f294137
 Because this is an owned-source change, the manifest and next validator pin explicitly use the new Assembly hash, and the integration preparer receives a separately reviewed single-literal update of that same hash. Its other seven owned hashes, source-check anchors, all 24 original prerequisites, every accepted-inventory/action-review gate and all executable logic remain unchanged. The independent archive checker obtains the owned identities from the authenticated validator specification and needs no checker-code relaxation. The seven-origin / 52-head audit inventory and declaration kinds remain unchanged.
 
 The next verification restores this lane's authenticated run477529 checkpoint, bound to source46d665db and attempt1. Its stamp and exact-key save succeeded. A restored checkpoint remains transport, and five successful roots are not full acceptance. Every owned root must compile freshly and strictly at the revised pin, followed by the exhaustive audit and independent artifact/action acceptance. The action stays Open. The unrelated deprecated-alias and nonfatal `letI` advisories remain outside this repair, and no manuscript, other-owner source/status or frozen-graph change is made.
+
+## Thirteenth strict run: complete producer success
+
+Producer run `47761472850`, job `146436685934`, attempt 1, checked proof `4f7368f19dd0fb0f637d6dfeeb7795edbfab1a3f` with helper `e68f40ffe0c4a57662312bc16f14c859d636c32b`. The exact run, strict step, evidence packaging/upload and new own checkpoint stamp/save all completed successfully. Its actual workflow merge is `022d96e53a117b331741ac6f57df0f36f36dd1a5`.
+
+| Owned root | Fresh strict time | Result |
+|---|---:|---|
+| `NativeCoherentBrokenCollar` | 4.147 s | Passed; six output parts verified |
+| `NativeOrdinaryCoherentCollar` | 10.383 s | Passed; six output parts verified |
+| `NativeTrineCoherentCollar` | 14.190 s | Passed; six output parts verified |
+| `NativeTrineCoherentCollarSelected` | 10.080 s | Passed; six output parts verified |
+| `NativeOrdinaryCoherentCollarSelected` | 9.018 s | Passed; six output parts verified |
+| `NativeCoherentBrokenCollarAssembly` | 9.710 s | Passed; six output parts verified |
+| `NativeCoherentBrokenCollarInitialSelection` | 19.287 s | Passed; six output parts verified |
+| `NativeCoherentBrokenCollarAudit` | 16.531 s | Passed; six output parts and raw audit verified |
+
+Each receipt has `warningAsError=true`, exit zero, the exact owned source hash and current-run strict provenance. The seven implementation logs are empty. The audit log contains its expected exhaustive records and has SHA-256 `afb116560e93819c849338f29a4ca5cb7dcc8afe5273ce1f2e3324b608db7ec2`. The audit checked 200 actual-origin declarations across seven implementation modules, with exactly 52 required public declarations: 38 theorems, ten definitions and four structures/inductives. Every recursively collected axiom set is contained in `Classical.choice`, `Quot.sound` and `propext`.
+
+The current source/replay closure contains 12,145 completed modules and zero pending modules: 3,842 project modules and 8,303 external modules. Local review checked all current project receipts for success, stable source state and matching log hashes, as well as 212 replay receipt/certificate links. No current-run or current-closure failed receipt remains. The retained historical `NativeBaseStageLimitingEnergyBound` failure is outside the current closure. These counts do not claim a fresh recompilation of the entire dependency closure; the exact eight roots were compiled freshly, while official external caches and validated inherited project receipts retain their explicit trust boundary.
+
+Artifact `16038098420` has 29,000,774 bytes and SHA-256 `22abffb1739686a1629d981aa7066ab850f5e1879af9924ebdc2baf9ba639390`. All 9,518 manifest files and all 48 physical owned output parts were authenticated locally. The provider job log has SHA-256 `b01acb925b35d9ccb970e3f822e55b325a439e48b968f5227b620959bcb10496`; the local archive-verification record has SHA-256 `12c7bfd18e2d8e3cc0fe9a70987b3cd19925c9ef78df17ecdf506ae772ab9b61`. The new exact checkpoint key is `coherent-broken-collar-v1-linux-x64-6f8b-run-47761472850-attempt-1`, bound to this proof and attempt. A checkpoint remains transport, not independent proof acceptance.
+
+## Independent checker provider-binding correction
+
+Review-only PR #68 first ran checker `6cf3f66f8fd6fdc7c040024a52512ba5188d82a8555181c5f8c6db69368d3893` in run `47773071255`, job `146473809761`. It stopped before acceptance at the historical checkpoint PR-scope comparison. GitHub's embedded PR summary for checkpoint run `47752955748` now names PR42's current head `e68f40ffe0c4a57662312bc16f14c859d636c32b`, while that historical run and job both retain their exact original head `fc66ef28a2fd14cc6e824a62fa20da0b93613b3a`. No accepted reports were emitted from this first checker run.
+
+The independently source-reviewed correction at `df3e26469e167b1a76ff22a95f188c21261b7cf3`, checker SHA-256 `5e1c2fa47fa77b3acd74ed24326f1ff4d8672d3c5989012d7c85d32db053a02e`, replaces only the two mutable PR-summary head comparisons with exact PR number, branch, base and repository association. All immutable run/job/artifact head checks remain. Checkpoint validation additionally binds its authenticated log to workflow commit `07ad64d112127c21ba4f314e6222d679b5df0fcc`, the historical helper second parent and approved workflow blob `ebc7e0e8b6a714c0f2754fb1bbb3bb7eee49f027`. Every archive, source, configuration, receipt, recursive-replay, strict-root, output and axiom gate is unchanged. Independent source review and the captured-provider regression both passed: the unmodified validation functions accepted the two actual positive cases and rejected all 31 negative cases at their intended identity, scope, workflow and checkpoint-save guards. The complete independent rerun then succeeded as recorded below. The failed first checker run remains failed and emitted no accepted report.
+
+## Accepted independent artifact
+
+Independent checker run `47775336729`, job `146481144213`, attempt 1, completed successfully at review head `047c185c07ad8076ae0526b41e5d76c6af664906`. Its actual workflow merge is `7f89686944672712360fb4be1867df2cfe322512`, with the reviewed checker head as its second parent. Root and the independent reviewer fetched and authenticated that executed workflow, separately from the original proof producer's workflow. The checker code is exactly SHA-256 `5e1c2fa47fa77b3acd74ed24326f1ff4d8672d3c5989012d7c85d32db053a02e`; the unchanged preparation script is `af67809debc25bb7c5f312f07a6380368f4a412c81d7a6d4aa7de2f8462f4114`, the pin is `53a8b7654595355ba0d6115f8c8e988acfc3d497754c9e1de5d11f111f2a9023`, and the executed workflow is `1133e12d8f274cb624b4bbdfd53c37ddca9fa053227dbed4fd38d790d72c51fd`.
+
+The accepted reports artifact is `16040083405`: 369,665 bytes, SHA-256 `1e7635515f99dbf96c9ee17c767141d46bfe0a9bf16c947ea6ac819cbaea6886`. It contains exactly five files. Root and the independent reviewer checked its provider run/job/head/attempt, ZIP digest and size, safe exact member set, the actual checker log's acceptance summary, and every internal report hash link:
+
+| Accepted report member | Bytes | SHA-256 |
+|---|---:|---|
+| `acceptance-result.json` | 136,854 | `b907b90013a5a4c549270f12576ccbd7da40319ee834eddfb3a20e4e82eb2002` |
+| `authenticated-project-closure.json` | 931,128 | `cf2f3cbe735dbfc3505a0c76e0d9933c7c18f1ae3345a35b8d54ed62258f7345` |
+| `provider-records.json` | 98,513 | `18a80c102e6f5daf3a0254af3abfa8de9efa7e7e93b70b1de23d4ba8f146b989` |
+| `provider-job.log` | 150,548 | `b01acb925b35d9ccb970e3f822e55b325a439e48b968f5227b620959bcb10496` |
+| `checkpoint-provider-job.log` | 96,703 | `b31505f152bf147a7a264adc76c1931371e5742bed2ce5d9310d898441a94a55` |
+
+The accepted result has schema `coherent-broken-collar-independent-acceptance/v2` and status `accepted-exact-scoped-artifact`. It binds the original proof source `4f7368f19dd0fb0f637d6dfeeb7795edbfab1a3f`, producer helper `e68f40ffe0c4a57662312bc16f14c859d636c32b`, producer run `47761472850`, job `146436685934` and artifact `16038098420`. These producer identities are distinct from the independent checker's identities above.
+
+The complete authenticated inventory contains all 3,842 consumed project sources and three compiler/root configuration files, with zero mismatches. The full closure contains 12,145 source modules. The independent reviewer additionally cross-checked all 212 replay receipt/certificate rows, all eight current strict receipts, all 48 owned physical output hashes and the packaged 200-declaration audit against the actual producer archive. The independent artifact-review record has SHA-256 `c1913828a1795f09496377cc15f6c0725c0dc986a5417973510171c7713e6792`.
+
+The accepted trust boundary remains explicit: external binaries come from the exact pinned official caches, whose kernels were not independently replayed here. Inherited project binaries are bound through successful receipt/output hashes, authenticated source DAGs and recursively checked child-input linkage; archived binary bytes are physically checked for the eight owned roots. The original failed checkpoint is retained honestly as transport only. This acceptance concerns this exact scoped contribution and grants neither automatic blueprint promotion nor an unconditional proof of the Jain conjecture.
+
+## Application integration boundary
+
+The unchanged reviewed `ad16e7993a9a0459815fcab037dd6a18481c1798b553256e40d44417d8ba9fe2` preparer uses this actual accepted result, the full authenticated inventory, the exact source manifest and a separately observed current-main action. A separate independent review must accept the concrete proposal before staging. The staged receipt, full project inventory, original action history and action-review record use the stem `native-coherent-broken-collars-4f7368f19dd0`; the live action links its resulting evidence.
+
+The transaction preserves all 24 incoming prerequisites and the original statement, assumptions and selected witnesses. It names every unfinished direct input in `conditionalOn`; sequence coverage, FullConverges equivalence, the original Sobolev realization, overlaps, disc collars, boundary identities, compactification and the final graph theorem retain their separate obligations. Current-main additions and promotions are preserved, and normal `python3 blueprint/build.py` must reuse the frozen geometry. The separately reviewed paper correspondence and coverage handoff retain their original scope.
