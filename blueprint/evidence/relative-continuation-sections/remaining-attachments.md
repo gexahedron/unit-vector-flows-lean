@@ -1,0 +1,120 @@
+# Remaining attachments for the original relative continuation sections
+
+Source investigation, 7 December 2026, session `4c1781d718b2`. This report distinguishes existing declarations from proposed extensions. It is not a compilation receipt, a completed implementation of those extensions, or an action claim. The current compact and moving section bridges retain explicit finite-coefficient and state-Fredholm inputs.
+
+## Finding
+
+The original relative data already have the required joint Hamiltonian and almost-complex-structure smoothness. The next coefficient task is to expose the finite readout of the **same** physical tube and generalize the existing finite coefficient calculus to the geometric parameter. Its main ingredients are chain rules, the existing smooth left inverse, compact-range neighborhood selection, and exact-tail saturation. It does not require a new Hamiltonian-vector-field or Nemytskii theorem.
+
+This finding does not discharge the inputs for an arbitrary `SpatialStripTube S`. That structure does not package the compact finite readout and bounded feature jet used by the existing concrete constructors. A future result must retain a readout witness of the supplied `S`, or construct one tube together with that witness at the outset and use that one tube throughout. It must not replace an already fixed tube, shrink its radius silently, change its weight, or substitute another Fredholm witness.
+
+## Existing source facts
+
+| Obligation | Existing declaration and module | Exact scope |
+| --- | --- | --- |
+| Compact joint Hamiltonian | `selectedCompactRelativeData_jointSmooth_hamiltonian`, [CompactRelative](../../../JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean) | Smooth in the original neck, full relative Hilbert parameter, both source coordinates, and target. |
+| Compact joint structure | `selectedCompactRelativeData_jointSmooth_structure`, same module | Smooth bundle-valued tangent endomorphism of the actual selected round trip. The structure varies with neck; a parameter-independent structure cannot replace it. |
+| Moving joint Hamiltonian | `translatedData_jointSmooth_hamiltonian`, [MovingRelative](../../../JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) | Smooth in neck, both original Hilbert parameters, source, and target. |
+| Moving structure | `translatedData_sameComplexStructure`, same module | The actual translated datum has the original autonomous structure. Its physical framed coefficient still varies with the moving tube. |
+| Hamiltonian field smoothness | `contDiffOn_selectedContinuationAmbientHamiltonian`, [SectionHamiltonian](../../../JainFirst/Pairwise/NativeSelectedContinuationSectionHamiltonian.lean) | Uses the existing `SmoothTwoForm.IsNondegenerate.contMDiff_hamiltonianVectorField_uncurry` and smooth inclusion/retraction. Currently packaged for `AdmissibleContinuationFamily` and `HilbertParameters`. |
+| Ambient structure smoothness | `contDiffOn_continuationSpatialAmbientStructure` and `_apply_inclusion`, [AmbientCoefficients](../../../JainFirst/Pairwise/HamiltonianImageContinuationAmbientCoefficients.lean) | Proves the true ambient extension and its exact tangent-vector readback. Currently takes a structure family indexed by the source pair alone. |
+| Finite coefficient calculus | `contDiffOn_coefficients`, [SectionCoefficients](../../../JainFirst/Pairwise/NativeSelectedContinuationSectionCoefficients.lean) | Smooth principal and zeroth coefficients from a smooth finite readout, its derivatives, a smooth left inverse, and ambient fields. Currently the parameter type is `HilbertParameters`, the readout is parameter-independent, and `J` is parameter-independent. |
+| Exact native coefficient readback | `coefficients_match_native`, same module | Reads the same tube, including both horizontal source derivatives. Currently uses an admissible family with fixed structure and the source cap `1`. Its private `vertical_matches_frame`, `horizontal_matches_frame`, and `inverse_matches_frame` are the reusable geometric calculations. |
+| Arbitrary source cap | `ContinuationData.coefficients_at_boundedLength`, [WeightedClock](../../../JainFirst/Pairwise/HamiltonianImageContinuationWeightedClock.lean) | Already accepts any nonnegative radius and actual exact data on both exterior tails. It identifies H and J at the bounded source with the original H and J for every target. |
+| Compact bounded clock | `exists_continuationBoundedLength_compactification`, same module | Already works at arbitrary nonnegative radius. This is not a missing theorem. |
+| Bounded finite background | `exists_nativeContinuationJetBackground` and `exists_nativeContinuationCoefficientRadius`, [SectionBackground](../../../JainFirst/Pairwise/NativeSelectedContinuationSectionBackground.lean) | Construct a bounded feature-plus-first-jet reader with compact closure, then a positive common radius and open coefficient domain from the actual compact center image. |
+| Physical shear readout | `planarGaugeAmbientMotion`, `contDiff_planarGaugeAmbientMotion`, `injective_fderiv_planarGaugeAmbientMotion`, and `planarGaugeAmbientMotion_inclusion`, [SectionReadout](../../../JainFirst/Pairwise/NativeSelectedContinuationSectionReadout.lean) | The exact shear is smooth, its derivative is injective at every shear time, and it acts on the full included target while preserving the sphere factors. |
+| Exact local tails | `compact_exact_local_tails`, `moving_exact_local_tails`, and the clock-tail results, [SectionTails](../../../JainFirst/Pairwise/NativeRelativeContinuationSectionTails.lean) | One common source radius for a neighborhood of a finite reference neck and every original relative Hilbert parameter. No common radius for all unbounded necks is asserted. |
+
+The source facts in this table identify reusable interfaces. Acceptance of the newly added section modules remains subject to their separate strict build and exhaustive origin/axiom audit.
+
+## Proposed minimal interfaces
+
+The items below are implementation plans, not declarations already proved.
+
+### 1. General ambient fields for the original parameter type
+
+Generalize the ambient Hamiltonian construction from an `AdmissibleContinuationFamily` to `D : P → ContinuationData form`, supplying the existing joint smoothness of `(a,z,x) ↦ (D a).hamiltonian (z,x)`. The parameter type `P` can remain a normed real space; no finite-mode approximation or finite-dimensional restriction on the Hilbert factors is needed.
+
+In parallel, generalize the ambient structure formula to
+
+\[
+J_{\mathrm{amb}}(a,z,y)
+=d i_{\rho(y)}\circ J_{D(a)}(z,\rho(y))\circ d\rho_y.
+\]
+
+Its smoothness follows by the same bundle application argument as `contDiffOn_continuationSpatialAmbientStructure`, now using the actual joint structure field. The inclusion readback is the existing left-inverse argument at a fixed parameter. For compact data use the two `selectedCompactRelativeData_jointSmooth_*` theorems. For moving data use `translatedData_jointSmooth_hamiltonian` and its literal fixed-structure equality.
+
+**Classification:** finite-dimensional target/bundle chain-rule extension of established analytic results.
+
+### 2. Finite coefficient calculus with a parameter-dependent readout
+
+Use a readout `q : P × (X × E) → A` and a fixed source feature `χ : Point → X`. Its vertical derivative is the derivative in `E` with `a` and `χ` fixed. Its horizontal derivative at source direction `v` is
+
+\[
+Dq_{(a,\chi(z),x)}(0,D\chi_zv,0).
+\]
+
+The first zero is essential: this is a source derivative at fixed parameter. Differentiating the final coefficient with respect to the parameter then includes the parameter derivative of the complete physical readout. The principal and zeroth formulas are the existing `principal` and `zeroth` formulas with this readout and `Jamb(a,...)`.
+
+The desired exact witness is
+
+```lean
+∀ a ∈ V, ∀ z ∈ closedStrip, ∀ x ∈ ball 0 S.radius,
+  q (a, χ z, x) = i ((S.postcomposeContinuationGauge (g a)).tube (z, x))
+```
+
+with `g` the identity gauge for the compact application. The fixed background is `(χ z, fderivWithin ℝ χ closedStrip z)`. Generalizing the private frame/readout proofs at each fixed `a` yields the two local native coefficient equalities expected by `SectionCore` or `SectionFamily`. No transformed `ContinuationData` is introduced.
+
+**Classification:** finite derivative and smooth-left-inverse glue, with an explicit same-tube witness. This is stronger evidence than simply assuming the desired G/F native readbacks, but it still must be constructed for the actual chart.
+
+### 3. Compact attachment on one retained tube
+
+The body of `exists_fixedSphereProduct_nativeContinuationSection` in [SectionCompact](../../../JainFirst/Pairwise/NativeSelectedContinuationSectionCompact.lean) already builds a compact physical tube `T`, a finite feature `χ`, its compact first-jet background, a smooth readout `q`, and a weighted tube `S` that retains `T`. It proves the exact off-shell identity `q (χ z,x) = i (S.tube (z,x))`. Those witnesses are local proof data and are not returned by the published theorem's conclusion.
+
+A useful additive constructor should return those witnesses alongside that very `S`, rather than select a second tube by applying the theorem again. Replace the hardcoded bounded clock `1` by the local radius `|T₀|+2`. Use `compact_exact_local_tails` and `ContinuationData.coefficients_at_boundedLength` to prove that the capped source reads the original datum for all parameters in the retained neck neighborhood. Then apply the parameter-dependent ambient structure/Hamiltonian interfaces above. The tube and readout themselves are parameter-independent in this case.
+
+For a pre-existing supplied `S`, the needed hypothesis is the retained finite-readout/domain witness for that `S`; an existential chart around the same center does not identify it with `S`.
+
+**Classification:** compact-feature and saturation assembly using existing chart construction, with preservation obligations.
+
+### 4. Moving attachment with one fixed background and the actual relative clock
+
+Generalize `continuationPhysicalReadout` and `continuationPhysicalReadout_eq_tube` from [SectionReadout](../../../JainFirst/Pairwise/NativeSelectedContinuationSectionReadout.lean). Their current clock is the fixed selected comparison's `taperedGaugeClock`; the relative application needs the actual `sectionGaugeClock forward T₀ T` from [SectionMovingClock](../../../JainFirst/Pairwise/NativeRelativeContinuationSectionMovingClock.lean).
+
+Starting from a finite readout witness for the reference tube `S`, compose its ambient readout with `planarGaugeAmbientMotion` at that relative clock. Store a bounded source coordinate and the original finite reference feature in `χ`; compute the parameter-dependent relative clock in `q`. This keeps `χ`, its first-jet background, the state reader, and the weight fixed. Exact clock tails identify the clock evaluated at the bounded source with the actual physical clock throughout the local neck neighborhood. The source chain rule then retains both taper derivatives automatically. The actual gauge/tube equality is supplied by [SectionMovingTube](../../../JainFirst/Pairwise/NativeRelativeContinuationSectionMovingTube.lean).
+
+There is a further uniform-domain obligation. `SectionFamily` asks for smooth G/F on all parameters, although their physical readbacks are needed only on the local neighborhood `V`. One possible construction is a smooth bounded extension of the geometric neck outside `V`, equal to the original neck on `V`, followed by the compact-range tube lemma uniformly over its compact neck image. The shear depends on neck only, so this does not bound or truncate either Hilbert parameter. Existing `continuationBoundedLength` supplies the model for such an extension. This proposal has not been implemented or checked.
+
+The common radius/domain must be chosen before finalizing the reference tube, or already be part of the supplied same-tube witness. The existing pointwise injectivity of the shear derivative does not alone give a common coefficient-domain neighborhood for an arbitrary fixed `S.radius`. Changing the physical family inside `V`, shrinking an already retained radius, or replacing its state-Fredholm witness would require a separate explicit theorem and cannot be hidden in this construction.
+
+**Classification:** finite smooth composition plus a genuine uniform compact-domain argument, not a new PDE estimate.
+
+## End jets: arbitrary-cutoff reuse, not broken-face coefficient convergence
+
+The PR #67 modules [CompactJets](../../../JainFirst/Pairwise/NativeRelativeContinuationCompactJets.lean) and [MovingJets](../../../JainFirst/Pairwise/NativeRelativeContinuationMovingJets.lean) prove local coefficient-jet convergence toward the broken faces. They do **not** themselves establish `ContinuationStripFullEndJets` for solutions of the relative family.
+
+Existing actual-solution constructors still obtain the bounded frame/feature derivatives from `ContinuationStripFullEndJets u δ`. For example, `exists_fixedSphereProduct_nativeContinuationSection` uses `global_firstJet_bound_of_continuationStripFullEndJets`, and the moving constructor uses `exists_planarGauge_fullAmbientFrameBounded_of_actualEndJets` and `exists_planarGauge_movingFeature_firstJetBound`.
+
+The necessary end-decay engine is already available:
+
+- `exists_zeroHContinuation_endJets_of_witness` in [CompactContinuation](../../../JainFirst/Unconditional/ContinuationEndJets/CompactContinuation.lean) accepts an arbitrary collar cutoff `s₀`, exact endpoint data, actual boundary support equalities, the actual endpoint chord, and the retained rate witness.
+- `continuationGlobalClosedStripJets_of_twoEnds` in the same module combines the actual two end statements.
+- `selectedContinuation_fullEndJets_of_actualRates` in [SelectedEndJetsCore](../../../JainFirst/Pairwise/NativeSelectedContinuationSectionSelectedEndJetsCore.lean), and `selectedContinuation_fullEndJets_of_retainedRates` in [SelectedEndJets](../../../JainFirst/Pairwise/NativeSelectedContinuationSectionSelectedEndJets.lean), show the intended retained-rate assembly. Their current wrappers target the selected admissible family and its old collar positions.
+- The actual compact-end examples `exists_retainedCompactCylindricalPhysicalFredholm` and `exists_retainedCompactCylindricalFinalFredholm` in [CompactCylindrical](../../../JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactCylindrical.lean) assemble the corresponding retained compact end-jet and spectral witnesses.
+
+The proposed relative extension should apply these engines at the actual finite-neck cutoffs, using the new exact tails and actual reference-track equalities. It must retain the original rate witnesses, full endpoint chords, and the same inequality placing `δ` below both rates. It must not infer end decay from joint coefficient smoothness or choose a new weight. This is collar/rate attachment to an existing analytic theorem where the protected endpoint witnesses are available; it is not an unconditional assertion for arbitrary endpoint data.
+
+## State Fredholm and ownership boundary
+
+Producing G/F completes a coefficient input; it does not by itself prove `L.IsFredholm`, native zero-chart coverage, or the numerical geometric index. The subsequent state-Fredholm attachment must identify the established actual state operator with the identical `L`, frame, boundary planes, completion, and retained weight used here. The present `+1` theorem is only the finite real-neck extension of that same Fredholm operator, with the original Hilbert parameters fixed.
+
+According to the reviewed [coordination record](../../coordination.md):
+
+- Session `4c1781d718b2` owns only `continuation-analysis--parameter-sections` and `continuation-analysis--parameter-fredholm` for this work.
+- Session `f785` owns `continuation-analysis--parameter-data`; its PR #67 constructors and paper reconciliation are consumed, not edited here.
+- The original state-Fredholm and native-local-zeros work belongs to Quadradot's completed continuation lane. Its protected witnesses and interfaces should be reused. Quadradot's active cylindrical index-two-boundary and trine sliced-inverse lanes remain untouched.
+- The universal-onto lane `215c` is recorded completed; its sources remain read-only. Session `c61e` owns regular selection.
+- The fixed-boundary collar (`382f`), endpoint caps/area (`8a8b`), and completed correction-bound lane (`c1c23a72`) are separate from this coefficient investigation.
+
+No additional action, source prefix, or paper passage is reserved by this report. Future contributors should reread the live coordination record before starting an implementation.

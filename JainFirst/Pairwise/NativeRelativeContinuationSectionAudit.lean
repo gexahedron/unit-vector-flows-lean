@@ -11,6 +11,7 @@ public import JainFirst.Pairwise.NativeRelativeContinuationSectionGaugeLocal
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingTube
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingFreeze
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMoving
+public import JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCoefficients
 import all JainFirst.Pairwise.NativeRelativeContinuationSectionGerm
 import all JainFirst.Pairwise.NativeRelativeContinuationSectionCore
 import all JainFirst.Pairwise.NativeRelativeContinuationSectionTails
@@ -22,6 +23,7 @@ import all JainFirst.Pairwise.NativeRelativeContinuationSectionGaugeLocal
 import all JainFirst.Pairwise.NativeRelativeContinuationSectionMovingTube
 import all JainFirst.Pairwise.NativeRelativeContinuationSectionMovingFreeze
 import all JainFirst.Pairwise.NativeRelativeContinuationSectionMoving
+import all JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCoefficients
 import Lean
 
 /-!
@@ -152,8 +154,18 @@ run_cmd do
       (`JainFirst.Pairwise.NativeRelativeContinuationSection.moving_section_jointAtCenter, "theorem"),
       (`JainFirst.Pairwise.NativeRelativeContinuationSection.moving_geometric_hasFDerivAt, "theorem"),
       (`JainFirst.Pairwise.NativeRelativeContinuationSection.moving_geometricDerivative_isFredholm, "theorem"),
-      (`JainFirst.Pairwise.NativeRelativeContinuationSection.moving_geometricDerivative_index, "theorem")])]
-  unless owners.size == 11 do
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.moving_geometricDerivative_index, "theorem")]),
+    (`JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCoefficients, #[
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.parameterAmbientStructure, "definition"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.parameterAmbientHamiltonian, "definition"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.contDiffOn_parameterAmbientStructure, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.contDiffOn_parameterAmbientHamiltonian, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.parameterPrincipal, "definition"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.parameterZeroth, "definition"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.contDiffOn_parameterCoefficients, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.parameterCoefficients_match_native, "theorem"),
+      (`JainFirst.Pairwise.NativeRelativeContinuationSection.compact_coefficients_of_retained_readout, "theorem")])]
+  unless owners.size == 12 do
     throwError "Unexpected relative-section origin count"
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut seenOwners : Array Name := #[]
@@ -218,7 +230,7 @@ run_cmd do
       ("private", toJson countPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"NATIVE_RELATIVE_SECTION_ORIGIN {summary.compress}"
-  unless seenRequired.size == 102 do
+  unless seenRequired.size == 111 do
     throwError "Unexpected required public-head count"
   let summary := Json.mkObj [
     ("origins", toJson owners.size),

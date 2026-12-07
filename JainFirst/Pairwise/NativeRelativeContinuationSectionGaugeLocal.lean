@@ -51,7 +51,7 @@ theorem postcomposeContinuationGauge_frame_eq_of_identity
   have hsymm : ((S.postcomposeContinuationGauge g).tube_frame z x hx).symm =
       (S.tube_frame z x hx).symm := by
     apply ContinuousLinearEquiv.ext
-    intro v
+    funext v
     rw [(S.postcomposeContinuationGauge g).tube_frame_symm, S.tube_frame_symm, hfibre]
   simpa only [ContinuousLinearEquiv.symm_symm] using
     congrArg (fun e : E ≃L[ℝ] E ↦ e.symm) hsymm
@@ -66,6 +66,7 @@ theorem postcomposeContinuationGauge_zeroth_eq_of_eventually_identity
     (S.postcomposeContinuationGauge g).continuationZerothResidualInFrame D z x =
       S.continuationZerothResidualInFrame D z x := by
   classical
+  have hradius : (S.postcomposeContinuationGauge g).radius = S.radius := rfl
   by_cases hx : x ∈ ball 0 S.radius
   · have hframe := S.postcomposeContinuationGauge_frame_eq_of_identity g z
       hidentity.self_of_nhds x hx
@@ -74,8 +75,8 @@ theorem postcomposeContinuationGauge_zeroth_eq_of_eventually_identity
       filter_upwards [hidentity] with w hw
       exact hw (S.tube (w, x))
     have hpoint := hheld.self_of_nhds
-    simp only [continuationZerothResidualInFrame, dite_eq_left hx]
+    simp only [continuationZerothResidualInFrame, hradius, dite_eq_left hx]
     rw [hframe, hheld.mfderiv_eq, hpoint]
-  · simp only [continuationZerothResidualInFrame, dite_eq_right hx]
+  · simp only [continuationZerothResidualInFrame, hradius, dite_eq_right hx]
 
 end JainFirst.NativeInterface.V2.SpatialStripTube
