@@ -27,7 +27,7 @@ jobs:
           persist-credentials: false
       - name: Check the reviewed runner bytes and Python syntax
         env:
-          EXPECTED_RUNNER_SHA256: 50ef0d7d4adf591d36268aa42660c63accdd241a3ce3e0195909085c01e5771b
+          EXPECTED_RUNNER_SHA256: c24d9e0971752e428508a0249512c85a54d638ddea9d515d99e8c9c6c9eed8a5
         run: |
           python3 - <<'PY'
           import hashlib, os, py_compile, sys
@@ -40,7 +40,7 @@ jobs:
       - name: Reuse accepted evidence, rebuild the actual blueprint, and create only the isolated result branch
         env:
           GH_TOKEN: ${{ github.token }}
-          ORDINARY_INTEGRATION_RUNNER_SHA256: 50ef0d7d4adf591d36268aa42660c63accdd241a3ce3e0195909085c01e5771b
+          ORDINARY_INTEGRATION_RUNNER_SHA256: c24d9e0971752e428508a0249512c85a54d638ddea9d515d99e8c9c6c9eed8a5
         run: python3 -u integration-source/.github/scripts/ordinary-coherent-integration/integrate.py
       - name: Preserve integration provider, source-check, builder, and publication reports
         if: always()
