@@ -135,8 +135,10 @@ variable {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E)
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
 local notation "Datum" => retainedData hQ W p s b
 local notation "LowerFibre" => compactSupport edge (originalMovedLower G hRef Up hUp axes)
-local notation "FixedLower" => cobordismFixedBoundaryLower (WB).outgoingProfile LowerFibre
-local notation "FixedUpper" => (upperBrane edge hR s).support
+local notation "FixedLower" => cobordismFixedBoundaryLower
+  (NativeCylindricalTestWindow.outgoingProfile (WB)) LowerFibre
+local notation "FixedUpper" =>
+  NativeInterface.V2.BraneData.support (upperBrane edge hR s)
 
 /-- Original packet-weight data give an arbitrarily small actual endpoint
 correction for every selected comparison strip. The cap readbacks and the

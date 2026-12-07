@@ -9,6 +9,7 @@ import all JainFirst.Floer.ContinuationCore
 import all JainFirst.Floer.StripDomain
 import all JainFirst.StripEnergyClass
 import all JainFirst.StripRelativeClassSmooth
+import all Mathlib.Basic.Real.Basic
 
 /-!
 # Area of the literal common finite window
@@ -61,11 +62,12 @@ private theorem integral_planeAreaDensity_affine_transition_within
     form.val (F z) ![mfderivWithin P I F Ω z (1, 0),
       mfderivWithin P I F Ω z (0, 1)]
   have hd (r : ℝ) : HasDerivAt (fun x : ℝ ↦ a + (b - a) * x) (b - a) r := by
-    simpa only [zero_add, mul_one] using
-      (hasDerivAt_const r a).add ((hasDerivAt_id r).const_mul (b - a))
+    simpa only [mul_one] using
+      ((hasDerivAt_id r).const_mul (b - a)).const_add a
   have hmono : StrictMonoOn (fun x : ℝ ↦ a + (b - a) * x) T := by
     intro x _ y _ hxy
-    exact add_lt_add_left (mul_lt_mul_of_pos_left hxy (sub_pos.mpr hab)) a
+    simpa only [add_comm] using
+      add_lt_add_left (mul_lt_mul_of_pos_left hxy (sub_pos.mpr hab)) a
   have hc := setIntegral_image_prod
     (f := fun x : ℝ ↦ a + (b - a) * x) (h := χ)
     (f' := fun _ ↦ b - a) (h' := deriv χ) (A := T) (B := T)
@@ -91,7 +93,6 @@ private theorem integral_planeAreaDensity_affine_transition_within
     (fun w ↦ hΩ _ _) (hd z.1) (hasDerivAt_smoothTransition z.2),
     abs_of_nonneg (mul_nonneg (sub_nonneg.mpr hab.le)
       (deriv_smoothTransition_nonneg _))]
-  rfl
 
 /-- The affine finite window and the same transverse flattening preserve
 the full physical strip area. Closed-strip smoothness suffices. -/
@@ -190,9 +191,9 @@ theorem integral_planeAreaDensity_actualSewnWindow
     simp [actualSewnWindow, actualSewnPhysicalMap, C, endpointShearedPath,
       Real.smoothTransition.one_of_one_le (by linarith : 1 ≤ 2 * z.2)]
   have hstrip : ContMDiffOn P I ∞ (stripMap u.map) ((univ : Set ℝ) ×ˢ T) := by
-    have heq : ((univ : Set ℝ) ×ˢ T) = closedStrip := by
+    have heq : ((univ : Set ℝ) ×ˢ T) = Floer.closedStrip := by
       ext z
-      simp only [mem_prod, mem_univ, true_and, closedStrip, mem_setOf_eq]
+      simp only [mem_prod, mem_univ, true_and, Floer.closedStrip, mem_ofPred_eq]
     rw [heq]
     exact u.smooth
   have hLarea := integral_planeAreaDensity_affine_transition form hB hab
@@ -248,9 +249,17 @@ theorem integral_nativeArea_actualSewnWindow
     simpa only [Measure.prod_restrict, ← Measure.volume_eq_prod,
       intervalIntegral.integral_of_le hab.le, intervalIntegral.integral_of_le zero_le_one,
       ← integral_Icc_eq_integral_Ioc] using integral_prod ρ hip
+  have hphysical : NativeContinuationBoundaryCollar.physicalCollar
+      W.outgoingProfile W.incomingProfile clock u =
+      NativeContinuationBoundaryCollar.collar W.outgoingProfile W.incomingProfile
+        (fun s ↦ clock (stripParameter s)) (fun s ↦ stripMap u.map (s, 0)) := by
+    funext z
+    rfl
   change (∫ z in Icc a b ×ˢ T, ρ z) = _
   rw [hrect]
-  rfl
+  simp only [ρ, B, hphysical, NativeContinuationBoundaryCollar.fullArea,
+    NativeContinuationBoundaryCollar.fullAreaDensity, planeAreaDensity,
+    SmoothBundleForm.eval₂_apply]
 
 end ActualWindow
 

@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeContinuationEndpointActualChain
 public import JainFirst.Pairwise.NativeContinuationEndpointActualCaps
+import all JainFirst.Floer.StripClassCore
 
 /-!
 # Actual cap-window chains at the retained continuation cuts
@@ -68,7 +69,7 @@ def FullProductEndpointCaps.cappedWindow
     intro r
     have h := actualSewnWindow_upper_mem W (movingBoundaryClock forward) u
       (caps.negativeCut k) (caps.positiveCut k) r
-    simpa only [hUpper] using h
+    simpa only [hUpper, stripLabels] using h
   positive_lower := (hSewn.2 k).lower
   positive_upper := (hSewn.2 k).upper
   left_seam := (caps.actual_window_seams W hSewn k).1
@@ -115,7 +116,7 @@ def SameEndFullProductEndpointCaps.cappedWindow
   window_upper := by
     intro r
     have h := actualSewnWindow_upper_mem W clock u (caps.negativeCut k) (caps.positiveCut k) r
-    simpa only [hUpper] using h
+    simpa only [hUpper, stripLabels] using h
   positive_lower := (hSewn.2 k).lower
   positive_upper := (hSewn.2 k).upper
   left_seam := (caps.actual_window_seams W hSewn k).1
