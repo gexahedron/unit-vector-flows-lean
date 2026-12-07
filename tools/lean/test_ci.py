@@ -62,6 +62,38 @@ class Fixture(unittest.TestCase):
         self.git("add", "README.md")
         self.assertEqual(ci.plan(self.repo, base="HEAD")["roots"], [])
 
+    def test_diverged_base_ignores_incoming_sources_but_keeps_topic_and_local_edits(self):
+        common = self.git("rev-parse", "HEAD")
+        self.git("checkout", "-qb", "incoming-main")
+        (self.repo / "JainFirst/Incoming.lean").write_text("def incomingValue : Nat := 9\n")
+        (self.repo / "lakefile.toml").write_text("incoming configuration\n")
+        self.git("add", "JainFirst/Incoming.lean", "lakefile.toml")
+        self.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                 "commit", "-qm", "incoming main changes")
+        incoming = self.git("rev-parse", "HEAD")
+        self.git("checkout", "-qb", "topic", common)
+        (self.repo / "README.md").write_text("topic infrastructure only\n")
+        self.git("add", "README.md")
+        self.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                 "commit", "-qm", "topic metadata")
+        value = ci.plan(self.repo, base=incoming)
+        self.assertEqual(value["roots"], [])
+        self.assertFalse(value["whole_project"])
+        self.assertNotIn("JainFirst/Incoming.lean", value["changed_paths"])
+        self.assertNotIn("lakefile.toml", value["changed_paths"])
+        # Uncommitted and committed topic changes must still be checked.
+        (self.repo / "JainFirst/Base.lean").write_text("def exampleValue : Nat := 8\n")
+        self.assertEqual(ci.plan(self.repo, base=incoming)["roots"], ["JainFirst.Base"])
+        self.git("add", "JainFirst/Base.lean")
+        self.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                 "commit", "-qm", "topic source")
+        self.assertEqual(ci.plan(self.repo, base=incoming)["roots"], ["JainFirst.Base"])
+        (self.repo / "JainFirst/Base.lean").unlink()
+        self.assertTrue(ci.plan(self.repo, base=incoming)["whole_project"])
+        self.git("checkout", "--", "JainFirst/Base.lean")
+        (self.repo / "lakefile.toml").write_text("topic configuration\n")
+        self.assertTrue(ci.plan(self.repo, base=incoming)["whole_project"])
+
     def test_changed_module_is_included_even_if_manifest_omits_it(self):
         (self.repo / "JainFirst/Base.lean").write_text("def exampleValue : Nat := 8\n")
         (self.repo / "JainFirst/Audit.lean").write_text("import JainFirst.Base\n")

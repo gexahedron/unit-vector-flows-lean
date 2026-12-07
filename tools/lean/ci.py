@@ -86,10 +86,12 @@ def module_source(repo: Path, module: str) -> Path:
 
 
 def plan(repo: Path, base=None, roots=(), contribution=None, all_modules=False) -> dict:
-    changed = []
+    changed, comparison_base = [], None
     if base:
-        # Compare with the worktree too, so locally edited tracked files are covered.
-        changed = output(["git", "diff", "--no-renames", "--name-only", base, "--"], repo).splitlines()
+        # Incoming main changes are not topic deletions. Compare our common
+        # ancestor with the worktree so topic commits and local edits are covered.
+        comparison_base = output(["git", "merge-base", base, "HEAD"], repo)
+        changed = output(["git", "diff", "--no-renames", "--name-only", comparison_base, "--"], repo).splitlines()
     audits, action = [], None
     requested = list(roots)
     if contribution:
@@ -128,6 +130,7 @@ def plan(repo: Path, base=None, roots=(), contribution=None, all_modules=False) 
         raise ValueError("Supply --base, --module, --contribution, or explicit --all")
     return {
         "schema": SCHEMA, "action": action, "base": base,
+        "comparison_base": comparison_base,
         "source_commit": output(["git", "rev-parse", "HEAD"], repo),
         "roots": requested, "audits": audits, "whole_project": all_modules,
         "source_sha256": {m: digest(module_source(repo, m)) for m in requested},

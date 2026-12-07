@@ -76,6 +76,8 @@ jobs:
         run: |
           args=()
           if [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
+            # Match the planner's topic scope for manifest discovery as well.
+            BASE_SHA="$(git merge-base "$BASE_SHA" HEAD)"
             args+=(--base "$BASE_SHA")
           fi
           if [[ -n "$INPUT_MODULES" ]]; then
