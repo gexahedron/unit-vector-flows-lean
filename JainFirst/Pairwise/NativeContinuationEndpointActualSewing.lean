@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeContinuationEndpointSewnCaps
 public import JainFirst.Pairwise.NativeContinuationBoundaryCollarSewing
+import all JainFirst.Pairwise.NativeContinuationBoundaryCollarCore
 import all JainFirst.Floer.ContinuationCore
 import all JainFirst.Floer.StripDomain
 
@@ -44,9 +45,12 @@ local notation "I" => (ModelWithCorners.prod
 local notation "Point" => ℝ × ℝ
 local notation "Square" => ChordInterval × ChordInterval
 
-variable {form : SmoothTwoForm I M} {D : ContinuationData form}
-  {lower upper : ChordInterval → Set M}
-  {input output : C(ChordInterval, M)}
+variable {form : SmoothTwoForm
+    (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel ι))
+    (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {D : ContinuationData form}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {input output : C(ChordInterval, CobordismFixedBoundaryAmbient (ι → UnitSphere))}
 
 /-- The literal published added-band collar, with no new map choice. -/
 def actualCollaredSquare {clock : ChordInterval → ℝ} (hclock : Continuous clock)
@@ -84,7 +88,7 @@ theorem actualCollaredSquare_eq_endpointSewnPath
         (fun r ↦ u.map (c, chordParameter r)) ht (by simpa only [hzero] using hlabel.1)]
     simp only [nativeCollar, collar, hzero]
   · rw [adjoinedMap_eq_original W.outgoingProfile W.incomingProfile clock u L hlower
-      _ (by linarith), endpointSewnPath, if_neg ht]
+      _ (by linarith), endpointSewnPath, ite_eq_right ht]
     rfl
 
 /-- The cap's explicit flattening reads exactly the same chosen collar,
@@ -257,7 +261,7 @@ theorem actualSewnWindow_lower_mem (clock : ChordInterval → ℝ)
       Real.smoothTransition.zero_of_nonpos (by norm_num : (-1 : ℝ) ≤ 0)]
     rw [endpointShearedPath_eq_graphBand W (clock c) 0 (stripMap u.map (a + (b - a) * r, 0))
       (by simpa only [stripMap, hzero] using hlabel.1)]
-    rfl
+    simp only [nativeCollar, collar, stripMap, hzero, c]
   rw [heq]
   exact nativeCollar_zero_mem W.outgoingProfile W.incomingProfile clock u L hlower c
 
@@ -283,12 +287,12 @@ def actualSewnParameterHomotopy (q : ChordInterval × ChordInterval) : ChordInte
       nlinarith⟩
 
 theorem continuous_actualSewnParameterHomotopy : Continuous actualSewnParameterHomotopy := by
-  have hλ : Continuous (fun q : ChordInterval × ChordInterval ↦ (q.1 : ℝ)) :=
+  have htime : Continuous (fun q : ChordInterval × ChordInterval ↦ (q.1 : ℝ)) :=
     continuous_subtype_val.comp continuous_fst
   have ht : Continuous (fun q : ChordInterval × ChordInterval ↦ (q.2 : ℝ)) :=
     continuous_subtype_val.comp continuous_snd
-  exact (((continuous_const.sub hλ).mul ht).add
-    (hλ.mul (contDiff_endpointSewnParameter.continuous.comp ht))).subtype_mk _
+  exact (((continuous_const.sub htime).mul ht).add
+    (htime.mul (contDiff_endpointSewnParameter.continuous.comp ht))).subtype_mk _
 
 @[simp] theorem actualSewnParameterHomotopy_start (t : ChordInterval) :
     actualSewnParameterHomotopy (chordStart, t) = t := by

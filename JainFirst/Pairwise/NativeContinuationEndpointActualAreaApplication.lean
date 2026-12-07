@@ -52,12 +52,15 @@ local notation "I" => (ModelWithCorners.prod
 local notation "σ" => NativeCylindricalEdgeFirst.edgeForm ι
 
 variable {forward : Bool} {K : ContinuationData (NativeCylindricalEdgeFirst.edgeForm ι)}
-  {lower upper : ChordInterval → Set M}
-  {input output : C(ChordInterval, M)}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {input output : C(ChordInterval, CobordismFixedBoundaryAmbient (ι → UnitSphere))}
   {u : ContinuationStrip K lower upper input output}
-  {L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))} {U : Set M}
-  {n : ℕ} {ψminus ψplus : PartialDiffeomorph I 𝓘(ℝ, BoundaryCoordinates n)
-    M (BoundaryCoordinates n) ∞}
+  {L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))}
+  {U : Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {n : ℕ} {ψminus ψplus : PartialDiffeomorph
+    (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel ι))
+    𝓘(ℝ, BoundaryCoordinates n)
+    (CobordismFixedBoundaryAmbient (ι → UnitSphere)) (BoundaryCoordinates n) ∞}
 
 /-- The actual correction of the same one-way capped-window chain tends
 to zero on its original two exhausting cut sequences. -/
@@ -132,7 +135,7 @@ variable {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E)
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
 local notation "Datum" => retainedData hQ W p s b
 local notation "LowerFibre" => compactSupport edge (originalMovedLower G hRef Up hUp axes)
-local notation "FixedLower" => cobordismFixedBoundaryLower WB.outgoingProfile LowerFibre
+local notation "FixedLower" => cobordismFixedBoundaryLower (WB).outgoingProfile LowerFibre
 local notation "FixedUpper" => (upperBrane edge hR s).support
 
 /-- Original packet-weight data give an arbitrarily small actual endpoint

@@ -3,6 +3,7 @@ module
 public import JainFirst.Pairwise.NativeContinuationEndpointActualSewing
 public import JainFirst.Pairwise.NativeContinuationEndpointSewnArea
 public import JainFirst.Pairwise.NativeContinuationBoundaryCollarArea
+import all JainFirst.Pairwise.NativeContinuationBoundaryCollarCore
 import all JainFirst.Floer.ContinuationCore
 import all JainFirst.Floer.StripDomain
 import all JainFirst.StripRelativeClassSmooth
@@ -127,9 +128,12 @@ local notation "I" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
     (sphereProductModel ι))
 
-variable {form : SmoothTwoForm I M} {D : ContinuationData form}
-  {lower upper : ChordInterval → Set M}
-  {input output : C(ChordInterval, M)}
+variable {form : SmoothTwoForm
+    (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel ι))
+    (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {D : ContinuationData form}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {input output : C(ChordInterval, CobordismFixedBoundaryAmbient (ι → UnitSphere))}
 
 /-- Exact area of the same common finite window: the original physical
 strip rectangle plus the actual adjoined lower collar. Every compact

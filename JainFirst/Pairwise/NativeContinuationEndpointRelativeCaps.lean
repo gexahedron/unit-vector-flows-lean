@@ -4,6 +4,7 @@ public import JainFirst.Pairwise.NativeContinuationEndpointCapsFamilyApplication
 public import JainFirst.Pairwise.NativeRelativeContinuationMovingRelative
 public import JainFirst.Pairwise.NativeRelativeContinuationMovingTracks
 import all JainFirst.Floer.ContinuationCore
+import all JainFirst.Pairwise.ContinuationChartCaps
 import all JainFirst.Pairwise.NativeCylindricalSelectedComparisonGeometry
 import all JainFirst.Pairwise.NativeRelativeContinuationMovingTracks
 
@@ -42,7 +43,7 @@ namespace NativeRelativeContinuationMoving
 theorem compactClock_negative_tail (forward : Bool) {T r : ℝ}
     (hT : 0 ≤ T) (hr : r ≤ -T) :
     compactClock forward T (stripParameter r) =
-      movingBoundaryClock forward chordStart := by
+      NativeCylindricalSelectedComparison.movingBoundaryClock forward chordStart := by
   rw [compactClock_stripParameter, clock_negative_tail hT hr,
     movingBoundaryClock_chordStart]
   cases forward <;> norm_num
@@ -51,7 +52,7 @@ theorem compactClock_negative_tail (forward : Bool) {T r : ℝ}
 theorem compactClock_positive_tail (forward : Bool) {T r : ℝ}
     (hT : 0 ≤ T) (hr : T + 1 ≤ r) :
     compactClock forward T (stripParameter r) =
-      movingBoundaryClock forward chordStart := by
+      NativeCylindricalSelectedComparison.movingBoundaryClock forward chordStart := by
   rw [compactClock_stripParameter, clock_positive_tail hT hr,
     movingBoundaryClock_chordStart]
   cases forward <;> norm_num
@@ -126,21 +127,23 @@ theorem selectedRelativeContinuation_fullEndpointCaps_of_originalPacketWeight
     (fun _ ↦ -T) (fun _ ↦ T + 1) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ () u
   · intro _
     filter_upwards [eventually_le_atBot (-T)] with r hr
+    unfold ContinuationData.AgreesOnSlice
     exact ⟨hExact.hamiltonian r (Or.inl hr), hExact.complexStructure r (Or.inl hr)⟩
   · intro _
     filter_upwards [eventually_ge_atTop (T + 1)] with r hr
+    unfold ContinuationData.AgreesOnSlice
     exact ⟨hExact.hamiltonian r (Or.inr hr), hExact.complexStructure r (Or.inr hr)⟩
   · intro _
     filter_upwards [eventually_le_atBot (-T)] with r hr
     change cobordismFixedBoundaryLower
-        (PlanarGraphContinuation.height WB.outgoingProfile WB.incomingProfile
+        (PlanarGraphContinuation.height (WB).outgoingProfile (WB).incomingProfile
           (compactClock forward T (stripParameter r))) LowerFibre = _
     rw [compactClock_negative_tail forward hT hr]
     rfl
   · intro _
     filter_upwards [eventually_ge_atTop (T + 1)] with r hr
     change cobordismFixedBoundaryLower
-        (PlanarGraphContinuation.height WB.outgoingProfile WB.incomingProfile
+        (PlanarGraphContinuation.height (WB).outgoingProfile (WB).incomingProfile
           (compactClock forward T (stripParameter r))) LowerFibre = _
     rw [compactClock_positive_tail forward hT hr]
     rfl
