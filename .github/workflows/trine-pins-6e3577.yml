@@ -1,4 +1,4 @@
-name: Validate immutable trine proof pins 6e3577
+name: Validate immutable trine breaking pin 6e3577
 
 on:
   pull_request:
@@ -25,10 +25,8 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - proof: equation-passage
-            proof_sha: e0c3591d69ed3b004d06b60526d035153b4f7655
-          - proof: compactness-selection
-            proof_sha: 49007d9d917813ecb02bab076f95806765472c1f
+          - proof: index-two-breaking
+            proof_sha: 46f2574f762ab1a9e8383428955e9bc66b640f3f
     name: ${{ matrix.proof }}
     steps:
       - uses: actions/checkout@v4
@@ -94,11 +92,11 @@ jobs:
       - name: Test build controls and private namespace isolation
         run: |
           python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
-          python3 ci/lean/validate_trine_6e3577.py self-test
+          python3 ci/lean/validate_trine_breaking_6e3577.py self-test
       - name: Reserve space on this disposable hosted runner
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
-          python3 ci/lean/validate_trine_6e3577.py space --minimum-gib 24
+          python3 ci/lean/validate_trine_breaking_6e3577.py space --minimum-gib 24
       - name: Install pinned compiler
         run: |
           curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -116,28 +114,29 @@ jobs:
           key: lean-v1-${{ steps.key.outputs.value }}-${{ matrix.proof_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             lean-v1-${{ steps.key.outputs.value }}-${{ matrix.proof_sha }}-
+            lean-v1-${{ steps.key.outputs.value }}-49007d9d917813ecb02bab076f95806765472c1f-
             lean-v1-${{ steps.key.outputs.value }}-
       - name: Fetch and authenticate reviewed attempt-one checkpoint
         if: steps.cache.outputs.cache-matched-key == ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 ci/lean/validate_trine_6e3577.py fetch
+        run: python3 ci/lean/validate_trine_breaking_6e3577.py fetch
       - name: Restore exact dependency sources and official mathlib cache
         run: |
           lake --keep-toolchain env true
           lake exe cache get
           git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
-          python3 ci/lean/validate_trine_6e3577.py space --minimum-gib 8
+          python3 ci/lean/validate_trine_breaking_6e3577.py space --minimum-gib 8
       - name: Plan exactly one reviewed contribution
         id: plan
-        run: python3 ci/lean/validate_trine_6e3577.py plan --base origin/main
+        run: python3 ci/lean/validate_trine_breaking_6e3577.py plan --base 49007d9d917813ecb02bab076f95806765472c1f
       - name: Incremental dependency build with common tooling
         run: python3 tools/lean/ci.py build --plan .lean-ci/plan.json --jobs 1 --memory-mib 8192
       - name: Fresh owned roots, exhaustive audit, and independent contract check
         shell: bash
         run: |
           set -o pipefail
-          lake env python3 ci/lean/validate_trine_6e3577.py fresh --memory-mib 8192 2>&1 | tee .lean-ci/fresh-6e3577.log
+          lake env python3 ci/lean/validate_trine_breaking_6e3577.py fresh --memory-mib 8192 2>&1 | tee .lean-ci/fresh-6e3577.log
       - name: Preserve incremental progress
         if: always() && steps.key.outcome == 'success'
         uses: actions/cache/save@v4
@@ -146,7 +145,7 @@ jobs:
           key: lean-v1-${{ steps.key.outputs.value }}-${{ matrix.proof_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Export owned evidence and complete identity inventories
         if: always() && steps.plan.outcome == 'success'
-        run: python3 ci/lean/validate_trine_6e3577.py export
+        run: python3 ci/lean/validate_trine_breaking_6e3577.py export
       - name: Upload source-pinned proof evidence
         if: always() && steps.control.outcome == 'success'
         uses: actions/upload-artifact@v4
