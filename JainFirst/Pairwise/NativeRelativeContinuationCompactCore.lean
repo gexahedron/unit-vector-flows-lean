@@ -1,6 +1,9 @@
 module
 
 public import JainFirst.Pairwise.HamiltonianImageContinuationData
+import Mathlib.Geometry.Manifold.Algebra.Structures
+import Mathlib.Tactic.Abel
+import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import all JainFirst.Floer.ContinuationCore
 import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
 
