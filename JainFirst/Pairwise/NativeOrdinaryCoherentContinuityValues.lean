@@ -105,9 +105,11 @@ theorem dist_twistedCompactValues_le_dist_readers
     rintro _ ⟨⟨s, t⟩, rfl⟩
     change dist (Q₀ (T₀.compactValues x (stripParameter s, t)))
       (Q₁ (T₁.compactValues y (stripParameter s, t))) ≤ dist f g
-    rw [compactValues_finite T₀ hx, compactValues_finite T₁ hy,
-      hfClosed (show (s, (t : ℝ)) ∈ Floer.closedStrip from t.property),
-      hgClosed (show (s, (t : ℝ)) ∈ Floer.closedStrip from t.property)]
+    have hfPoint : Q₀ (T₀.fullBoundedValue x (s, (t : ℝ))) = f (s, (t : ℝ)) :=
+      hfClosed (show (s, (t : ℝ)) ∈ Floer.closedStrip from t.property)
+    have hgPoint : Q₁ (T₁.fullBoundedValue y (s, (t : ℝ))) = g (s, (t : ℝ)) :=
+      hgClosed (show (s, (t : ℝ)) ∈ Floer.closedStrip from t.property)
+    rw [compactValues_finite T₀ hx, compactValues_finite T₁ hy, hfPoint, hgPoint]
     simpa only [dist_eq_norm, sub_apply] using (f - g).norm_coe_le_norm (s, (t : ℝ))
   exact (ContinuousMap.dist_le dist_nonneg).2
     (fun z ↦ closure_minimal hRange hK (he z))
