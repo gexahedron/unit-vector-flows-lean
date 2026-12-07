@@ -1,0 +1,177 @@
+name: Recover pinned Jain checkpoint subset f409
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/jain-f409-checkpoint-recovery.yml'
+      - 'ci/recovery/recover_jain_f409.py'
+      - 'ci/recovery/jain_f409_request.json'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: jain-f409-checkpoint-recovery-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  recover:
+    if: >-
+      github.repository == 'gexahedron/unit-vector-flows-lean' &&
+      github.head_ref == 'codex/recover-base-checkpoint-20261207-f409' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    name: Recover authenticated dependency bytes only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/jain-f409-checkpoint-recovery.yml
+            /ci/recovery/recover_jain_f409.py
+            /ci/recovery/jain_f409_request.json
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify and partition the exact dependency checkpoint
+        id: recover
+        env:
+          GH_TOKEN: ${{ github.token }}
+          F409_RECOVERY_SCRIPT_SHA256: 'cb194ca20fe2edd67dabee6b563637f22a9031e883ec766e31ea1d141dd9ff68'
+          F409_RECOVERY_REQUEST_SHA256: '7f5acc52e8a7abfb0653c6a086fad482cc0bf6f4209cabdf267db0b1d0fd1e69'
+        run: python ci/recovery/recover_jain_f409.py
+      - name: Upload bounded recovery part 0000
+        if: steps.recover.outputs.chunk_0000 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: jain-f409-checkpoint-part-0000-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.recover.outputs.upload_dir }}/part-0000.bin
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Upload bounded recovery part 0001
+        if: steps.recover.outputs.chunk_0001 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: jain-f409-checkpoint-part-0001-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.recover.outputs.upload_dir }}/part-0001.bin
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Upload bounded recovery part 0002
+        if: steps.recover.outputs.chunk_0002 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: jain-f409-checkpoint-part-0002-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.recover.outputs.upload_dir }}/part-0002.bin
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Upload bounded recovery part 0003
+        if: steps.recover.outputs.chunk_0003 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: jain-f409-checkpoint-part-0003-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.recover.outputs.upload_dir }}/part-0003.bin
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Upload bounded recovery part 0004
+        if: steps.recover.outputs.chunk_0004 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: jain-f409-checkpoint-part-0004-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.recover.outputs.upload_dir }}/part-0004.bin
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Upload bounded recovery part 0005
+        if: steps.recover.outputs.chunk_0005 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: jain-f409-checkpoint-part-0005-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.recover.outputs.upload_dir }}/part-0005.bin
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Upload bounded recovery part 0006
+        if: steps.recover.outputs.chunk_0006 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: jain-f409-checkpoint-part-0006-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.recover.outputs.upload_dir }}/part-0006.bin
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Upload bounded recovery part 0007
+        if: steps.recover.outputs.chunk_0007 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: jain-f409-checkpoint-part-0007-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.recover.outputs.upload_dir }}/part-0007.bin
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Upload bounded recovery part 0008
+        if: steps.recover.outputs.chunk_0008 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: jain-f409-checkpoint-part-0008-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.recover.outputs.upload_dir }}/part-0008.bin
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Upload bounded recovery part 0009
+        if: steps.recover.outputs.chunk_0009 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: jain-f409-checkpoint-part-0009-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.recover.outputs.upload_dir }}/part-0009.bin
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Upload bounded recovery part 0010
+        if: steps.recover.outputs.chunk_0010 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: jain-f409-checkpoint-part-0010-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.recover.outputs.upload_dir }}/part-0010.bin
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Upload bounded recovery part 0011
+        if: steps.recover.outputs.chunk_0011 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: jain-f409-checkpoint-part-0011-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.recover.outputs.upload_dir }}/part-0011.bin
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Upload exact transport manifest after all parts
+        uses: actions/upload-artifact@v4
+        with:
+          name: jain-f409-checkpoint-manifest-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ steps.recover.outputs.upload_dir }}/transport-manifest.json
+            ${{ steps.recover.outputs.upload_dir }}/transport-manifest.sha256
+            ${{ steps.recover.outputs.upload_dir }}/selection.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Preserve failed recovery diagnosis
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jain-f409-checkpoint-failure-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/jain-f409-checkpoint-recovery-${{ github.run_id }}-${{ github.run_attempt }}/failure.json
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 14
