@@ -35,8 +35,11 @@ local notation "IA" =>
   ((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod I
 local notation "A" => CobordismFixedBoundaryAmbient N
 
-variable {form : SmoothTwoForm IA A} {D : ContinuationData form}
-  {lower upper : ChordInterval → Set A} {input output : C(ChordInterval, A)}
+variable {form : SmoothTwoForm
+    (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod I)
+    (CobordismFixedBoundaryAmbient N)} {D : ContinuationData form}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient N)}
+  {input output : C(ChordInterval, CobordismFixedBoundaryAmbient N)}
 
 /-- Read the original square above the adjoining seam. -/
 def originalReadout (u : ContinuationStrip D lower upper input output)
