@@ -32,6 +32,7 @@ HISTORY = "blueprint/atomic/history/native-continuation-universal-before.json"
 INTEGRATION_REPORT = "blueprint/evidence/native-continuation-universal-integration.json"
 BUILD_LOG = PREFIX + "/blueprint-build.log"
 CONFIGS = {"lean-toolchain", "lakefile.toml", "lake-manifest.json"}
+POLICIES = {"AGENTS.md", "blueprint/README.md", "blueprint/build.py"}
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 COMPILER = "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
 MODULE_PREFIX = "JainFirst.Pairwise.NativeSelectedContinuationUniversal"
@@ -385,6 +386,9 @@ def review_basis(repo, review, old_action, builder):
     conditions = review["verdict"]["conditionalOn"]
     require(conditions == [{"node": FREDHOLM, "hypothesis": FREDHOLM_HYPOTHESIS}],
             "Conditional boundary is not exactly same-L Fredholm")
+    require(set(review["policySha256"]) == POLICIES, "Reviewed policy inventory differs")
+    for path, digest in review["policySha256"].items():
+        require(sha(safe(repo, path).read_bytes()) == digest, "Reviewed policy pin is stale: " + path)
     for path, digest in review["sourceSha256"].items():
         require(sha(safe(repo, path).read_bytes()) == digest, "Source review pin is stale: " + path)
     public = review["publicApiReview"]
@@ -649,6 +653,11 @@ def main(args):
         new = f"{after_counts['proved']} Formalized, {after_counts['open']} Open and {after_counts['conditional']} Conditional"
         require(text.count(old) == 1, "Current count summary is absent/ambiguous: " + name)
         put(repo, name, text.replace(old, new).encode())
+    review["policySha256"] = {path: sha(safe(repo, path).read_bytes()) for path in sorted(POLICIES)}
+    review["verificationStatus"]["policyPins"] = (
+        "PASS: all three reviewed policy files matched before integration. Their pins were refreshed "
+        "after the exact count-only README edit; the prior review and policy hashes are preserved in "
+        "blueprint/atomic/history/native-continuation-universal-before.json. Policy wording is unchanged.")
     put(repo, HISTORY, history_raw)
     for path, value in (
         ("blueprint/milestones.json", milestones), ("blueprint/atomic/catalogue.json", catalogue),
