@@ -1,103 +1,104 @@
-# Resume the invariant-area attachment
+# Recovery and completed validation of the invariant-area attachment
 
 PR: https://github.com/gexahedron/unit-vector-flows-lean/pull/89
 
-Frozen proof-source snapshot: `07a9cbcf72291dbee34c8fc7b265e45669e860f7`.
+Accepted proof-source snapshot: `dff809c6783ff06ebd6902626c916cfdb4ba4b58`.
 The original class-identification action remains **Open**. This contribution
-attaches invariant area to the same actual finite capped labelled chain; it
-does not identify the classes at different cuts or the original whole-strip
-class.
+attaches invariant area to the same actual finite capped labelled chain.
+Comparing the classes at different cuts and identifying the whole-strip class
+remain separate geometric obligations.
 
-## Recovery on 7 December 2026
+## Completed recovery on 7 December 2026
 
-The owner explicitly authorized commit, push, merge, and publication of this
-contribution's build evidence. The previous publication-approval blocker is
-resolved. The temporary build directory expired before this resumption, so
-the four successful roots' output bodies and the complete unpublished progress
-archive are no longer available. Their historical source/output hashes remain
-in `progress-summary.json`; those records alone do not provide executable
-acceptance. The earlier archive must not be reconstructed from invented logs
-or represented as published.
+The owner authorized commit, push, merge and publication of this contribution's
+build evidence. The former temporary outputs and unpublished archive were lost.
+Their historical summaries remain in `progress-summary.json`; they were not
+used to claim fresh acceptance. All nine required roots have now passed actual
+new strict launches. The four initially successful roots also reproduced all
+24 historical output hashes, recorded in
+`integration/historical-output-reproduction.json`.
 
-The exact dependency graph and two byte-verification inventories survived.
-A substantial shared cache also survived and is read-only to this contribution.
-Recovery authenticates each actual resolved input against those inventories
-and the accepted predecessor's durable evidence before reuse. Missing files
-are restored into isolated directories, preserving the source, compiler,
-platform, configuration and six-part artifact identities. No arbitrary cached
-output is copied over a current owned output.
+The complete 11,185-module inherited closure was authenticated before and after
+the fresh runs: 8,290 external modules and 2,895 cached project modules,
+comprising 78,295 actual source and six-part artifact files. Native Lean lookup
+was probed against the private dependency view. The 2,895 project receipts
+remain inherited evidence: 38 historically strict and 2,857 historically
+ordinary. This contribution freshly compiled exactly nine roots.
 
-The source checkout has been restored at `/jain-work-776a7921609f/repo`, with
-private validation under `/jain-work-776a7921609f/validation`. These are current
-working paths, not a durability guarantee. The final accepted evidence will
-be published in the repository.
+## Accepted fresh checks
 
-## Required fresh checks
+The nine successful roots comprise the four `NativeContinuationEndpointInvariantArea*`
+implementation modules, their exhaustive audit, the independent `referee/Check.lean`
+consumer, and the required `LabelCharts`, `FamilyCaps` and native `PairArea`
+prerequisites. All used the pinned Lean 4.36 Linux compiler,
+`-DwarningAsError=true`, one Lean worker and the shared serial compiler lock.
+Actual sources, configuration, selected imports and six output bodies per root
+were checked against their receipts; owned outputs were absent before each
+fresh launch. Accepted outputs are actual regular files, not inherited links.
 
-All nine roots must have actual successful strict launches in the recovered
-environment. In dependency order, they comprise:
+The audit checked 145 declarations originating in the four implementation
+modules, including private and generated declarations, and all 16 required
+public heads. Its recursive axiom allowance is exactly `propext`,
+`Classical.choice` and `Quot.sound`. The independent consumer retains the
+original nonnegative-neck premise, full relative parameters, chart order and
+same cap witnesses; both consumer theorem axiom guards passed.
 
-1. `JainFirst.Pairwise.NativeContinuationEndpointInvariantAreaSides`
-2. `JainFirst.Pairwise.NativeContinuationEndpointInvariantArea`
-3. `JainFirst.Unconditional.Extraction.EnergyArea.LabelCharts`
-4. `JainFirst.Unconditional.CrossBlock.Energy.FamilyCaps`
-5. `JainFirst.Pairwise.NativeCylindricalIndexTwoBoundaryPairArea`
-6. `JainFirst.Pairwise.NativeContinuationEndpointInvariantAreaBranes`
-7. `JainFirst.Pairwise.NativeContinuationEndpointInvariantAreaApplication`
-8. `JainFirst.Pairwise.NativeContinuationEndpointInvariantAreaAudit`
-9. `referee/Check.lean` as `ContinuationInvariantAreaConsumer`.
+Five rejected attempts remain preserved as diagnostics: two Branes notation
+and style attempts, one unspecialized Application rewrite, and two consumer
+name/binder attempts. Repairs did not weaken a theorem statement, suppress a
+linter or relax an axiom guard. Only successful final bytes receive acceptance.
 
-The compiler is the pinned Lean 4.36 Linux binary. Fresh checks use
-`-DwarningAsError=true`, one Lean worker, an isolated output directory and the
-shared serial compiler lock. Source/configuration/import hashes must be stable
-before and after each actual launch. The full inherited closure, including
-the bytes selected by actual lookup precedence, must pass verification.
+The native runs retain the frozen common driver with exactly one private
+namespace-seeding wrapper. Integration preserves main's separate PR #95 common
+driver repair; the two seeders are never combined in one invocation.
 
-The frozen proof-source checkout contains the reviewed older common driver.
-Use exactly one scoped namespace-seeding wrapper with that driver. Main's
-separate PR #95 now provides namespace seeding inside its common driver; do
-not combine that new seeder with the old wrapper. The independent integration
-review must bind any tooling difference to its exact bytes while retaining
-the unchanged proof-source and configuration checks.
+## Durable evidence and independent decision
 
-## GitHub Actions
+`verification.json` binds the actual independent executable report, separate
+finite-scope mathematical verdict, archive index and archive manifest.
+`build-certificate/README.md` documents verification and extraction. The packet
+contains 6019 files, including all 54 fresh output bodies,
+unchanged raw compiler logs, receipts and the complete reviewed provenance.
+The compressed payload has 48423925 bytes in
+185 ordered raw parts. Storage verification preserves bytes and is
+distinct from rerunning Lean or independently deciding the theorem.
 
-The previous head's run
-[47900938752](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47900938752)
-ended with `startup_failure`. The actual retry request returned HTTP 403:
-“This workflow run cannot be retried.” Repeating that unchanged request does
-not start a job. A substantive update to this existing PR requests a new CI
-run through its synchronize event.
+No missing historical environment file was substituted under its old digest.
+The newly recovered environment and final closure have their own identities.
+The shared peer cache was treated as read-only; only isolated owned outputs
+were generated. Public evidence excludes credentials and expiring download
+responses.
+
+## GitHub Actions retry
+
+Run [47900938752](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47900938752)
+ended with `startup_failure`. The actual retry request returned HTTP403:
+“This workflow run cannot be retried.” Subsequent substantive source commits
+requested new CI through the PR synchronize event. The latest run in the
+time-stamped recovery record is
+[47921994113](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47921994113).
+See `integration/ci-recovery.json` for actual observations and attempt numbers.
+These observations do not claim a hosted CI success.
 
 The initial producer
 [47882803768](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47882803768)
-was still running during this recovery check and has been preserved. It uses
-an earlier source snapshot; any later dependency checkpoint may be reused
-only after input verification, and its result cannot certify the current
-owned sources. The workflow's per-ref concurrency queue does not cancel that
-producer. Record the new run/attempt and its actual outcome when available.
+was preserved. It uses an earlier source snapshot; any checkpoint from it
+requires input verification and cannot certify later owned source bytes.
 
-## Evidence and acceptance
+## Concurrent main and mathematical boundary
 
-The final packet requires the exact nine successful roots, all 54 fresh output
-parts, raw compiler logs, source and configuration bindings, actual input
-inventories, and an immutable source commit matching every checked source.
-The independent checker must inspect the real output bodies and the audit
-transcript, not infer success from a producer summary.
+The source-compatibility review at main
+`21baa53722310f32d37a7c39ab68879e1af6c5ad` preserves peer additions, their claims and
+the shared tooling repair. One exact unrelated proof-body edit in
+`UnaryStripExpandedEvaluation.lean` is absent from both the immutable import
+graph and the complete authenticated dependency closure. The original
+conservative rejection and the precise outside-closure review are both
+retained; no general source-compatibility exception is introduced.
 
-The audit must accept all sixteen required public heads, their declaration
-kinds and closed elaborated statements, every declaration actually originating
-in the four implementation modules, and only `propext`, `Classical.choice` and
-`Quot.sound` as recursive axioms. The independent consumer's two proofs must
-compile at the original selected-family hypotheses.
-
-Fetch current main before integration. Preserve all concurrent claims and
-shared caches. Source/configuration compatibility, independent original-contract
-review and exact evidence acceptance remain separate gates. The manuscript
-review is bounded to the finite capped-chain area step; it does not certify
-the entire paper.
-
-The broader action stays Open even after this area attachment is accepted.
-Equality of area values is not equality of labelled classes. The adjacent
-`next-construction.md` records the unproved and unclaimed same-chart,
-full-end-path cut-comparison construction.
+The manuscript review covers the finite capped-chain area step in §3.1 after
+`eq:planar-collar-area`. No manuscript change is needed for that bounded step.
+The later cut comparison, whole-strip class, Maslov/index, degree-area, final
+energy, compactification, gluing and count obligations remain separate.
+`next-construction.md` describes an unproved, unclaimed same-chart comparison
+retaining the full endpoint paths. Equality of area values does not establish
+equality of labelled classes, so the parent action remains Open.

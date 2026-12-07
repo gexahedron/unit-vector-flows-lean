@@ -12,19 +12,28 @@ at different cuts and identification with the original whole-strip collared
 class are separate geometric obligations. No Maslov/index or final energy
 identity is claimed here.
 
-Strict compilation, exhaustive origin/axiom auditing and independent executable
-evidence acceptance are in progress. Source review alone is not acceptance.
-The final machine-readable decision belongs in the adjacent
-`continuation-invariant-area-776a/verification.json`.
+All nine required roots passed fresh strict Lean compilation. The exhaustive
+audit covered 145 actual-origin declarations and all 16 required public
+heads (11 theorems and 5 definitions), permitting only `propext`,
+`Classical.choice` and `Quot.sound`. Both independent consumer proofs passed
+their separate axiom guards. The complete inherited dependency bodies and
+actual lookup precedence were rechecked after the successful runs.
 
-Validation has resumed after the temporary build directory expired. The four
-historical strict passes remain recorded in `progress-summary.json`, but their
-unpublished output bodies are no longer available. They are not being treated
-as recovered executable evidence. The compatible dependency cache is being
-restored against the surviving exact byte inventories, and all nine required
-roots will be checked afresh. The owner has explicitly authorized publication
-of this contribution's build evidence. `continuation-invariant-area-776a/RESUME.md`
-records the current recovery and CI boundary; no final acceptance is claimed.
+The separate executable checker and mathematical reviewer accepted this finite
+scope at proof-source commit `dff809c6783ff06ebd6902626c916cfdb4ba4b58`.
+The final machine-readable decision is
+[`verification.json`](continuation-invariant-area-776a/verification.json).
+The [build certificate](continuation-invariant-area-776a/build-certificate/README.md)
+preserves all 54 actual fresh output parts, raw logs, receipts, source bindings,
+complete authenticated inventories, failed-attempt diagnostics and independent
+reviews. It can be verified and extracted without this temporary workspace.
+
+The expired temporary outputs were checked afresh; historical summaries are
+not used as substitutes for missing bodies. Inherited dependencies are clearly
+separated from the nine fresh roots. The original GitHub run refused retry;
+new source commits requested fresh hosted CI, whose observed queue status is
+recorded separately in
+[`RESUME.md`](continuation-invariant-area-776a/RESUME.md).
 
 ## Mathematical result
 

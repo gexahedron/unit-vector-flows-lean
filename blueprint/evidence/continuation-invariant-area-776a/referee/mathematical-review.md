@@ -4,9 +4,11 @@ Reviewer: `gap_scout`, 7 December 2026. This review is independent of the
 source work in all four implementation roots. The separate `Check.lean`
 consumer is the reviewer's work.
 
-**Current verdict: mathematical source review passes for the stated
-finite-chain invariant-area scope; executable acceptance is pending.**
-No blueprint promotion or complete-class-identification claim is approved.
+**Current verdict: mathematical source review and all nine fresh strict
+native Lean checks pass for the stated finite-chain invariant-area scope.**
+The final independent evidence decision and its exact executable-report
+digest are recorded in `mathematical-acceptance.json`. The broader
+class-identification action remains Open.
 
 ## Reviewed source snapshot
 
@@ -14,14 +16,15 @@ No blueprint promotion or complete-class-identification claim is approved.
 | --- | --- |
 | `NativeContinuationEndpointInvariantAreaSides.lean` | `38af6559bdd1f4325f4a13bbc2b913a066dddd6e51d2c976a7768c827ad0db29` |
 | `NativeContinuationEndpointInvariantArea.lean` | `b5da33c59a265f88e2c35b7f788de19b5d04ddfb2bd1cfbd92007b53eb77753c` |
-| `NativeContinuationEndpointInvariantAreaBranes.lean` | `582e4b11bd186537aa7dfe9fe1b8a2fb868926271caa1632f2e9d146fd1e914b` |
-| `NativeContinuationEndpointInvariantAreaApplication.lean` | `9ea734179f965bea2e94b0afd5f61420d3333e583e1faa8278e7e2399695b673` |
+| `NativeContinuationEndpointInvariantAreaBranes.lean` | `5c3c2fbfd97c34241de1d6bf3c60beba885b34b9f58a2aebbf38a62500a87e63` |
+| `NativeContinuationEndpointInvariantAreaApplication.lean` | `09dc2b98faa614c97f36200709966541d9bdc5ea6847e004d68e1a3979275c56` |
 | `NativeContinuationEndpointInvariantAreaAudit.lean` | `87cf9b55b4344244bc4311240a93e7a4cc26ec5f48c3c8fc8a3f1a542823fa43` |
 
 The independent consumer `Check.lean` has SHA-256
-`e4340195b835b5cc2b90b18b9cc0bd1f412d6d64175e46698bc40430e738fc96`.
-Any elaboration repair must be checked and these bindings updated before
-the review is used as final source acceptance.
+`0270db680709ba28dfc2a5948e22664fcddc60ae2c00bfe02f955e9a45205cc9`.
+All listed source bytes match the published final proof-source commit
+`dff809c6783ff06ebd6902626c916cfdb4ba4b58`. The three fresh prerequisite
+sources are separately pinned by the executable review.
 
 The current side-chain snapshot includes independently reviewed
 elaboration repairs: the one-side construction takes its support set
@@ -30,6 +33,74 @@ side-chain module's general variable scope, and the three square-chain equalitie
 normalized to the existing signed lower/upper triangles. These changes
 preserve the six original side maps, their parametrizations and signs,
 and the exact capped ambient chain.
+
+Resumed review by `review_recovery`, 7 December 2026: the first actual native
+Branes check exposed hygienic capture of `D` inside unparameterized local
+notation and a projection-quotation precheck error. The repaired proof-source
+commit is `f30293bb24f69727c4a0d4f14d2295bbf060309e`. Its parameterized
+`Xₘ D`, `Iₘ D`, `nativeForm D` and `hω D` notation expands to the same
+ambient space, model and product form and follows the already compiled
+`LocalPairArea` source. The upper support is written with the explicit
+`NativeInterface.V2.BraneData.support` projection. These syntax repairs
+retain the intended theorem statements, hypotheses, native embeddings,
+representatives, signs, witnesses and full endpoint paths; they add no
+geometric assumption or linter/quotation bypass. The original source SHA-256
+`582e4b11bd186537aa7dfe9fe1b8a2fb868926271caa1632f2e9d146fd1e914b`
+and the failed native attempt's raw diagnostics are preserved separately.
+The final repaired Branes source and the actual public-type/axiom audit
+subsequently passed strict native compilation.
+
+The second actual Branes attempt reached three `style.haveILetI` diagnostics
+under `warningAsError=true`. The next proof-source commit,
+`857ba70dcf7c78aeaa2afb6b341bb7dae5a24bee`, changes only the proof-local
+`letI`/`haveI` keywords to `let`/`have` as requested by the compiler's linter.
+The same chart, manifold and sigma-compactness witnesses are supplied to the
+same area theorem. This changes proof-irrelevant inlining, not the theorem
+statement, geometric inputs or conclusions. No linter is disabled. The
+intermediate source SHA-256
+`249c073f840a2f8d3d9001c608aa175b29685fe49f685ae5c0f7f07dd7484c8c`
+and the second failed attempt's raw source and diagnostics are also retained.
+
+The first actual Application check showed that the unspecialized simplifier
+rule did not rewrite the native area term. Commit
+`82f0febfbc213c8517eb67b17fa8d53a3e7580e1` changes only the two proof bodies.
+Each proof retains the predecessor's exact cap record, `SewnReadbacks` proof,
+full sewn readbacks and cutoff `N`. It derives a local equality `hClass k`
+by applying the already checked native area theorem, with all original
+geometry parameters explicit, to that same `caps.cappedWindow`. The identity,
+limit and bound then follow by rewriting with this proved equality. The
+relative physical-clock smoothness proof is the same expression as in the
+statement. Neither statement nor any hypothesis, chart, cap, cut, parameter
+range or selected family changes. The failed original source SHA-256
+`9ea734179f965bea2e94b0afd5f61420d3333e583e1faa8278e7e2399695b673`
+is retained with its raw native diagnostics. The repaired Application proof
+and exhaustive audit subsequently passed fresh strict native compilation;
+their exact receipts are checked separately in `executable-review.json`.
+
+The first actual independent-consumer check found an ambiguous unqualified
+`movingLowerTrack` because two opened namespaces provide that name. Commit
+`ed1688fa419790b951eb6e8ffab4c2677a1a533e` qualifies that one input/output
+track as `NativeCylindricalSelectedComparison.movingLowerTrack`, exactly as
+in the original selected-relative theorem. All arguments, quantifiers,
+conclusions and proof bodies remain unchanged. The independent axiom guard
+correctly rejected the placeholder resulting from the failed elaboration;
+neither guard is removed or weakened. The failed source SHA-256
+`e4340195b835b5cc2b90b18b9cc0bd1f412d6d64175e46698bc40430e738fc96`
+and its raw diagnostics remain historical failed evidence. The final third
+consumer attempt satisfied both unchanged axiom guards and every strict
+compiler gate.
+
+The second consumer attempt elaborated both intended theorem heads with
+exactly the standard three axioms, but strict compilation rejected the
+unused name `hT` in its statement. Commit
+`dff809c6783ff06ebd6902626c916cfdb4ba4b58` changes only that bound name to
+`_hT`; the quantified hypothesis `∀ m, 0 ≤ T m` remains in place. The proof
+still introduces it as `hT` and supplies `hT m` to the original relative
+application. This is an alpha-renaming, not a change to the proposition or
+an omission of the nonnegative-neck condition. The linter and both axiom
+guards remain enabled. The second failed source SHA-256
+`bbe79874002934fbe8a89a0ba848a075cfae617b149add7c3e00a8dc441a78d2`
+and its raw diagnostic records are preserved without compiler-success credit.
 
 ## Mathematical conclusion actually established
 
@@ -133,7 +204,9 @@ This checks a practical consequence of the full quantifier order and
 uses the native fixed-brane area character on the literal capped class.
 It does not assert a common cut or rate across varying solutions. Its
 two theorem heads carry an independent enforced standard-three-axiom
-guard. Compilation of this consumer is pending.
+guard. The final actual consumer run `recovered-consumer-3` completed
+successfully with stable inputs and six fresh output bodies. Both theorem
+heads printed exactly `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Manuscript correspondence
 
@@ -175,10 +248,26 @@ packet-weight hypotheses remain unchanged.
 
 ## Executable and artifact gate
 
-All four implementation roots, the exhaustive audit and the independent
-consumer must pass fresh strict Lean compilation. The exhaustive audit
-must cover actual originating declarations, including private and
-generated ones, and restrict recursive axioms to `propext`,
-`Classical.choice` and `Quot.sound`. Exact source, direct-import and
-output bindings must be reviewed independently of producer summaries.
-These executable checks are pending as of this source review.
+All four implementation roots, three previously uncached prerequisites,
+the exhaustive audit and the independent consumer passed fresh strict
+native Lean compilation with warnings treated as errors. Each accepted
+root has six retained output bodies. Five failed earlier attempts remain
+separate diagnostic evidence and receive no compiler-success credit.
+
+The actual audit covered 145 originating declarations from all four
+implementation modules, including generated and private declarations.
+It checked the 16 required public heads: 11 theorems and 5 definitions.
+Every recursively encountered axiom belongs to `propext`,
+`Classical.choice` or `Quot.sound`. This reviewer read the 16 actual printed
+public types, including both selected-family applications and the native
+same-representative equality. The default pretty-printer elides some proof
+arguments and deep terms with `⋯`; this is not an unelided `pp.all`
+transcript. The audit checks that the actual serialized types are closed,
+and the exact source binding plus compiled independent consumer establish
+the full witness and eventual-bound correspondence.
+
+`executable-review.json` records the independent source, output, log,
+direct-import, native-launch, closure-mapping and receipt checks. The
+separate final mathematical acceptance binds that report's exact digest.
+This document states the bounded mathematical review; it does not turn
+inherited ordinary-cache records into fresh strict runs.

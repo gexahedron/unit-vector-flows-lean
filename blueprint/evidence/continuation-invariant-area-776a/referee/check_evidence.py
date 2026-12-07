@@ -13,6 +13,8 @@ import json
 from pathlib import Path
 import re
 
+from recovery_provenance import PREREQUISITES, load_recovery, check_run_method
+
 
 PARTS = ('.olean', '.olean.private', '.olean.server', '.ir', '.ilean', '.ir.sig')
 COMPILER = 'db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00'
@@ -104,9 +106,11 @@ def check_run(state, repo, tag, operational, authenticated):
     for path, expected in outputs.items():
         require(Path(path).is_file() and not Path(path).is_symlink(), f'{tag}: output is not fresh file')
         require(sha(path) == expected, f'{tag}: output byte mismatch: {path}')
-    for path, expected in row['outputs_sha256'].items():
-        absolute = str(Path(path) if Path(path).is_absolute() else run / path)
-        require(outputs.get(absolute) == expected, f'{tag}: strict/fresh output receipt mismatch')
+    native_outputs = {
+        str(Path(path) if Path(path).is_absolute() else run / path): expected
+        for path, expected in row['outputs_sha256'].items()
+    }
+    require(native_outputs == outputs, f'{tag}: strict/fresh six-part output receipts disagree')
     resolved_path = run / 'resolved-inputs-verification.json'
     resolved = read(resolved_path)
     require(resolved['status'] == 'passed' and not resolved['errors']
@@ -138,35 +142,53 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--state', type=Path, default=Path('/jain-work-776a7921609f/validation'))
     parser.add_argument('--repo', type=Path, default=Path('/jain-work-776a7921609f/repo'))
+    parser.add_argument('--recovery-inventory', type=Path,
+                        help='Final explicit recovered closure; historical inventories remain immutable')
+    parser.add_argument('--source-review', type=Path,
+                        help='Independent exact-source binding for the resumed checks')
+    parser.add_argument('--method-review', type=Path,
+                        help='Independent source review binding the recovered harness')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('tags', nargs='+')
     args = parser.parse_args()
     manuscript = args.repo / MANUSCRIPT
     require(sha(manuscript) == MANUSCRIPT_SHA256, 'boundedly reviewed manuscript snapshot changed')
     require(r'\label{eq:planar-collar-area}' in manuscript.read_text(), 'reviewed manuscript anchor absent')
-    closure_path = args.state / 'effective-closure-verification.json'
-    closure = read(closure_path)
-    require(closure['status'] == 'passed' and not closure['errors'], 'full inherited closure failed')
-    require(closure['external_modules'] == 8290 and closure['cached_project_modules'] == 2895
-            and closure['verified_module_count'] == 11185
-            and closure['actual_lookup_files_checked'] == 78295, 'unexpected inherited closure domain')
-    require(closure['authenticated_external_manifest_sha256'] == EXTERNAL
-            and sha(closure['authenticated_external_manifest']) == EXTERNAL, 'external inventory identity')
-    for name, key in [('dependency-verification.json', 'dependency_verification_sha256'),
-                      ('environment.json', 'environment_sha256'),
-                      ('dependency-closure.json', 'graph_sha256')]:
-        require(sha(args.state / name) == closure[key], 'changed inherited metadata: ' + name)
+    recovery = None
+    if args.recovery_inventory:
+        require(args.source_review is not None and args.method_review is not None,
+                'Recovery requires exact independent source and method reviews')
+        recovery = load_recovery(args.state, args.repo, args.recovery_inventory,
+                                 args.source_review, args.method_review)
+        closure_path = args.recovery_inventory
+        closure = recovery['closure']
+        graph = recovery['graph']
+    else:
+        closure_path = args.state / 'effective-closure-verification.json'
+        closure = read(closure_path)
+        require(closure['status'] == 'passed' and not closure['errors'], 'full inherited closure failed')
+        require(closure['external_modules'] == 8290 and closure['cached_project_modules'] == 2895
+                and closure['verified_module_count'] == 11185
+                and closure['actual_lookup_files_checked'] == 78295, 'unexpected inherited closure domain')
+        require(closure['authenticated_external_manifest_sha256'] == EXTERNAL
+                and sha(closure['authenticated_external_manifest']) == EXTERNAL, 'external inventory identity')
+        for name, key in [('dependency-verification.json', 'dependency_verification_sha256'),
+                          ('environment.json', 'environment_sha256'),
+                          ('dependency-closure.json', 'graph_sha256')]:
+            require(sha(args.state / name) == closure[key], 'changed inherited metadata: ' + name)
+        graph = read(args.state / 'dependency-closure.json')
     operational = [(p, read(p)) for p in (args.state / 'operational').glob('*.json')
                    if not p.name.startswith(('active-', 'completed-'))]
-    authenticated = {}
+    authenticated = {} if recovery is None else dict(recovery['authenticated'])
     def offer(path, digest):
         canonical = str(Path(path).resolve())
         require(canonical not in authenticated or authenticated[canonical] == digest,
                 'conflicting authenticated input digests: ' + canonical)
         authenticated[canonical] = digest
-    for inventory in (closure, read(args.state / 'dependency-verification.json')):
-        for path, digest in inventory['files_sha256'].items():
-            offer(path, digest)
+    if recovery is None:
+        for inventory in (closure, read(args.state / 'dependency-verification.json')):
+            for path, digest in inventory['files_sha256'].items():
+                offer(path, digest)
     for tag in args.tags:
         record = read(args.state / 'runs' / tag / 'fresh-artifacts.json')
         for path, digest in record['outputs_sha256'].items():
@@ -175,24 +197,28 @@ def main():
         offer(source, record['source_sha256'])
     # Standard runtime files remain an explicitly trusted distribution. Bind
     # their expected direct bytes to the accepted predecessor's strict receipts.
-    for path in Path('/tmp/jain-19401eb4c944/build/owned-receipts').glob('*.json'):
-        record = read(path)
-        require(record['strict_record']['compiler_sha256'] == COMPILER
-                and record['strict_record']['status'] == 'passed', 'runtime predecessor binding')
-        for alias, digest in record['six_part_input_hashes_after'].items():
-            if '/lean-4.36.0-linux/lib/lean/' in alias:
-                offer(alias, digest)
+    if recovery is None:
+        for path in Path('/tmp/jain-19401eb4c944/build/owned-receipts').glob('*.json'):
+            record = read(path)
+            require(record['strict_record']['compiler_sha256'] == COMPILER
+                    and record['strict_record']['status'] == 'passed', 'runtime predecessor binding')
+            for alias, digest in record['six_part_input_hashes_after'].items():
+                if '/lean-4.36.0-linux/lib/lean/' in alias:
+                    offer(alias, digest)
     checked, logs = {}, {}
     for tag in args.tags:
         row, log = check_run(args.state, args.repo, tag, operational, authenticated)
+        if recovery is not None:
+            check_run_method(args.state, row, recovery)
         require(row['module'] not in checked, 'duplicate admitted module')
         checked[row['module']] = row
         logs[row['module']] = log
     require(REQUIRED.issubset(checked), 'missing required fresh implementation/audit/consumer root')
-    graph = read(args.state / 'dependency-closure.json')
     uncached_project = {name for name in graph['nodes'] if name.startswith('JainFirst.')}
     uncached_project -= set(graph['cache_sources'])
     require(uncached_project.issubset(checked), 'missing fresh uncached project prerequisites')
+    require(uncached_project == set(PREREQUISITES)
+            and set(checked) == REQUIRED | set(PREREQUISITES), 'exact nine fresh-root domain changed')
     audit = logs[PREFIX + 'Audit']
     public = audit_rows(audit, 'CONTINUATION_INVARIANT_AREA_PUBLIC')
     declarations = audit_rows(audit, 'CONTINUATION_INVARIANT_AREA_AXIOMS')
@@ -227,7 +253,7 @@ def main():
         require(axioms.issubset(ALLOWED), 'consumer unexpected recursive axiom')
         consumer_axioms[name] = sorted(axioms)
     require(set(consumer_axioms) == CONSUMER_THEOREMS, 'consumer axiom transcript incomplete')
-    report = {'status': 'passed', 'reviewer': 'gap_scout', 'compiler_sha256': COMPILER,
+    report = {'status': 'passed', 'reviewer': 'review_recovery' if recovery else 'gap_scout', 'compiler_sha256': COMPILER,
               'checker_sha256': sha(__file__), 'scope': 'Independent fresh source/output/log/direct-input/receipt and audit checks; inherited complete byte pass reviewed, not repeated.',
               'accepted_mathematical_scope': 'Invariant-area evaluation of the same actual finite capped labelled chain and its original selected one-way/relative applications; existing family and packet-weight hypotheses retained.',
               'original_action': 'cylindrical-continuation-energy--class-identification',
@@ -243,8 +269,17 @@ def main():
               'inherited_modules': closure['verified_module_count'],
               'inherited_files': closure['actual_lookup_files_checked'],
               'fresh_uncached_prerequisites': sorted(uncached_project),
-              'runs': checked, 'audit_totals': total, 'audit_origins': origins,
+              'runs': checked, 'audit_totals': total, 'audit_origins': origins, 'public_heads': public,
               'consumer_axioms': consumer_axioms}
+    if recovery is not None:
+        report['recovery'] = {key: recovery[key] for key in
+            ('legacy_reports_sha256', 'prelaunch_closure_sha256', 'source_review_sha256',
+             'method_review_sha256', 'environment_sha256', 'inherited_strict_modules',
+             'inherited_ordinary_modules', 'historical_environment_status', 'authenticated_index_sha256')}
+        report['publication_support_files'] = recovery['publication_support_files']
+        report['scope'] = ('Independent fresh source/output/log/direct-input/receipt and audit checks; '
+                           'complete recovered module/path/expected-hash mapping and native lookup transcript checked; '
+                           'producer full inherited body recheck reviewed, not repeated by this checker.')
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
     print(json.dumps({'status': 'passed', 'fresh_roots': len(checked), 'audit': total,
