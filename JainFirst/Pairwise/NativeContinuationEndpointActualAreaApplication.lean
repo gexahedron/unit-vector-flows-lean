@@ -240,20 +240,17 @@ theorem selectedRelativeContinuation_endpointCorrection_of_originalPacketWeight
               (stripChartCap ψplus (stripMap u.map) (caps.positiveCut k)))
             FixedLower FixedUpper ∧
           (∀ k, (integrationIntCochain (σ).val).hom
-              (caps.cappedWindow WB hPhysicalClock (fun _ ↦ rfl) (fun _ ↦ rfl) hSewn k).
-                ambientChain -
+              (caps.cappedWindow WB hPhysicalClock (fun _ ↦ rfl) (fun _ ↦ rfl) hSewn k).ambientChain -
             actualStripAndCollarArea WB (compactClock forward T) u
               (caps.negativeCut k) (caps.positiveCut k) =
             caps.negativeSewnArea WB k - caps.positiveSewnArea WB k) ∧
           Tendsto (fun k ↦ (integrationIntCochain (σ).val).hom
-              (caps.cappedWindow WB hPhysicalClock (fun _ ↦ rfl) (fun _ ↦ rfl) hSewn k).
-                ambientChain -
+              (caps.cappedWindow WB hPhysicalClock (fun _ ↦ rfl) (fun _ ↦ rfl) hSewn k).ambientChain -
             actualStripAndCollarArea WB (compactClock forward T) u
               (caps.negativeCut k) (caps.positiveCut k)) atTop (𝓝 0) ∧
           ∃ N : ℕ, ∀ k ≥ N,
             |(integrationIntCochain (σ).val).hom
-                (caps.cappedWindow WB hPhysicalClock (fun _ ↦ rfl) (fun _ ↦ rfl) hSewn k).
-                  ambientChain -
+                (caps.cappedWindow WB hPhysicalClock (fun _ ↦ rfl) (fun _ ↦ rfl) hSewn k).ambientChain -
               actualStripAndCollarArea WB (compactClock forward T) u
                 (caps.negativeCut k) (caps.positiveCut k)| < η := by
   obtain ⟨n, ψminus, ψplus, hCaps⟩ :=

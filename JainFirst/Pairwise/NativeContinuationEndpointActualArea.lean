@@ -77,8 +77,8 @@ theorem FullProductEndpointCaps.chain_area_correction
       (contDiff_movingBoundaryClock_stripParameter forward) u L hLower
       (caps.cuts k).2.2
   rw [← hw]
-  exact (caps.cappedWindow W hLower hUpper hSewn k).
-    integrationIntCochain_ambientChain_sub_window (σ)
+  exact SmoothCappedWindow.integrationIntCochain_ambientChain_sub_window
+    (caps.cappedWindow W hLower hUpper hSewn k) (σ)
 
 /-- A bound for those same two cap areas bounds the actual correction to
 the original physical strip and its band. -/
@@ -114,8 +114,8 @@ theorem SameEndFullProductEndpointCaps.chain_area_correction
       actualStripAndCollarArea W clock u (caps.negativeCut k) (caps.positiveCut k) :=
     integral_nativeArea_actualSewnWindow W hPhysicalClock u L hLower (caps.cuts k).2.2
   rw [← hw]
-  exact (caps.cappedWindow W hPhysicalClock hLower hUpper hSewn k).
-    integrationIntCochain_ambientChain_sub_window (σ)
+  exact SmoothCappedWindow.integrationIntCochain_ambientChain_sub_window
+    (caps.cappedWindow W hPhysicalClock hLower hUpper hSewn k) (σ)
 
 /-- The exact relative chain correction is controlled by its two actual
 cap areas, with the original physical clock and original cut locations. -/
