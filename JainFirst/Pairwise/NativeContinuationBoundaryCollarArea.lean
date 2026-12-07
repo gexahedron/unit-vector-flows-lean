@@ -76,7 +76,7 @@ private theorem flat_fst_derivative_zero (x : ℝ → N) (z : ℝ × ℝ) :
       intro hc
       have hι : MDifferentiableAt 𝓘(ℝ) 𝓘(ℝ, ℝ × ℝ)
           (fun s : ℝ ↦ (s, z.2)) z.1 :=
-        (differentiableAt_id.prodMk differentiableAt_const).mdifferentiableAt
+        (differentiableAt_id.prodMk (differentiableAt_const z.2)).mdifferentiableAt
       exact hx (hc.comp_of_eq _ hι (Prod.mk.eta (p := z)))
     rw [mfderiv_zero_of_not_mdifferentiableAt hcomp]
     rfl
