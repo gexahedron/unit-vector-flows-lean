@@ -7,10 +7,21 @@ additive under `JainFirst/Pairwise/NativeRelativeContinuation*`. It preserves
 the separately owned continuation regular selection, universal derivative,
 cylindrical boundary, disc gluing and energy work.
 
-This document currently describes the source construction under verification.
-It is not an acceptance certificate. Strict compilation, the exhaustive
-actual-origin audit and independent evidence review are required before
-promoting the action.
+The exact additive source at 32eb0c811b2ddaf3abd924318d4231ed5cc285e0 has
+passed all 21 fresh strict roots in run 47782169343, attempt 1, its exhaustive
+20-origin / 538-declaration / 175-private / 260-public-head audit, and independent
+artifact and mathematical source review. It is accepted for source-only
+integration; the 21 Lean files reached main in 09787f1b. The reserved manuscript
+correction and durable successful evidence are published with the separate
+analytic-correction contribution. See
+[native-relative-continuation-curvature/parent-strict-run-47782169343](native-relative-continuation-curvature/parent-strict-run-47782169343/README.md)
+and the independent parent source review in that evidence area.
+
+The original parameter-data action remains Open. The actual inverse families
+have the finite identity face and the same selected comparisons at the broken
+end; no additional finite selected-K face has been proved or silently removed.
+The original version of this source-author note is preserved byte-for-byte in
+[parent-strict-run-47782169343/original-parent-contract.md](native-relative-continuation-curvature/parent-strict-run-47782169343/original-parent-contract.md).
 
 ## The retained choices
 
