@@ -66,10 +66,11 @@ def boundaryMaslov (stage : Finset E) (upper : Bool)
   · exact mixedStageDiscMaslov G φ none B
   · exact mixedStageDiscMaslov G φ (some stage) B
 
-include instDecidableEqE in
+omit instDecidableEqE in
 /-- Evaluation by the already fixed graph brane equals the exponent of
 the literal boundary-disc insertion, for every full integral class. -/
-theorem boundaryBrane_evaluate {K : Type} [Field K]
+theorem boundaryBrane_evaluate [DecidableEq E]
+    (G : Graph V E) (φ : ∀ v, Fin 3 ≃ G.Incident v) {K : Type} [Field K]
     (stage : Finset E) (f : E → Kˣ) (upper : Bool)
     (B : DiscClass (if upper then edgeStage stage else G.vertexConstraint)) :
     ((boundaryBrane G φ stage f upper).evaluate B).toMul =
