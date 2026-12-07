@@ -15,8 +15,8 @@
   "activeEdgeCount": 1409,
   "statusCounts": {
     "proved": 517,
-    "open": 88,
-    "conditional": 3
+    "open": 86,
+    "conditional": 5
   },
   "partitionVerdicts": {
     "foundations": {
@@ -44252,25 +44252,100 @@
       ]
     },
     "gluing-uniqueness--local-fullness": {
-      "nodeSha256": "da9cd887a12418b6a82e1ee36e9cdd5385f17d44182baf0816743530af63a100",
+      "nodeSha256": "ca405aace57af616a47ab247752fb50adad2600ca11da2958588470fdc61c208",
       "reviewBasis": [
         "gluingCoherenceDecision",
-        "properStageNativeQuotientCoverage"
+        "properStageNativeQuotientCoverage",
+        "nativeCoherentLocalFullness"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/NativeInterface/V2/Gluing.lean",
-          "declaration": "NativeEndGluingAcceptance",
-          "line": 36,
-          "materialHypotheses": "The native end-gluing interface of a required pair: a homeomorphism of a punctured interval onto an open subset of the native quotient, realized by native maps.",
-          "role": "statement"
+          "path": "JainFirst/Native/StripChartIndexTwoRealCoordinate.lean",
+          "declaration": "JainFirst.NativeInterface.V2.StripChart.exists_realCoordinate_of_full_index_two",
+          "line": 46,
+          "materialHypotheses": "A complete real model, a realized StripChart and index two of its literal full derivative at the supplied sliced zero, at the same weight. The actual index drop gives a one-dimensional sliced kernel and a real coordinate in that chart's original native quotient.",
+          "role": "same-section-native-coordinate",
+          "sourceSha256": "ea012b5880ea42bffb8a505886793b268494aa5d394d623f0f076420553d3fb6"
         },
         {
-          "path": "JainFirst/Pairwise/NativeSelectedStageNativeSlice.lean",
-          "declaration": "exists_selectedStage_nativeForwardSlice",
-          "line": 57,
-          "materialHypotheses": "One nonstationary selected strip of a stage s ≠ ∅ at the retained weight.",
-          "role": "statement"
+          "path": "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessStage.lean",
+          "declaration": "JainFirst.Pairwise.NativeCoherentGluingLocalFullness.selectedStage_exists_realCoordinate_of_index_two",
+          "line": 60,
+          "materialHypotheses": "stage ≠ ∅, same OrdinaryStageFamily and StageWeight, AllStripsRegular and index two of the exact selectedSection. Existing native quotient coverage retains this section by literal chart restriction.",
+          "role": "proper-stage-coordinate",
+          "sourceSha256": "0a395b1303f6fcfa88409b5abdf218da82e5e89bf367f6d7cd065378db48ee45"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStageLocalFullnessKernel.lean",
+          "declaration": "JainFirst.Pairwise.NativeBaseStageLocalFullness.exists_originalBaseKernelInjection_to_activeFactors",
+          "line": 110,
+          "materialHypotheses": "Original weighted source and derivative/value transport on a dense core, an injective residual transport, a finite active set of onto Fredholm factor operators, and for each inactive factor its original-weight constant principal model with invertibility at weight zero. Constructs an actual linear kernel injection into the product of active kernels; the active set may be empty.",
+          "role": "finite-active-kernel-injection",
+          "sourceSha256": "bcbd2c7f2b4147671b76af6e7b08c15825747b9f7540a02d2138de21763b34a1"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStageLocalFullnessProduct.lean",
+          "declaration": "JainFirst.Pairwise.NativeBaseStageLocalFullness.baseExterior_ker_finrank_le_two_of_retained_index_two",
+          "line": 69,
+          "materialHypotheses": "Same OriginalLocalPacket, original positive weight, actual base strip, exact RetainedBaseProductChoice Q and index two of fderiv Q.chart.sectionMap Q.center, and the actual CompletedPhysicalSection for that strip. Derives the full kernel-rank bound ≤ 2 using original moving-factor indices, stationary weight-zero kernel elimination and the reverse physical core. No isolation or new cap/index premise is assumed.",
+          "role": "original-product-to-actual-section-kernel-bound",
+          "sourceSha256": "90fa484c02d55dd9ccad79de582136abd8265fe9d73bdba1079281d91d081946"
+        },
+        {
+          "path": "JainFirst/Native/StripChartKernelBoundRealCoordinate.lean",
+          "declaration": "JainFirst.Analysis.NativeCurveLocalFullness.not_isolated_of_continuous_injective_ray",
+          "line": 34,
+          "materialHypotheses": "A continuous injective curve from an open real ray into any topological space; rules out an open singleton at every image point without a separation hypothesis.",
+          "role": "same-curve-nonisolation",
+          "sourceSha256": "8baed2f1fcf683dffc50f4a68ee28f29e1904e90c45c2e50873120910b9c55bb"
+        },
+        {
+          "path": "JainFirst/Native/StripChartKernelBoundRealCoordinate.lean",
+          "declaration": "JainFirst.NativeInterface.V2.StripChart.exists_realCoordinate_at_strip_of_kernel_le_two_of_not_isolated",
+          "line": 151,
+          "materialHypotheses": "A realized native quotient StripChart at the literal strip map, full kernel dimension at most two and nonisolation of that same quotient point. The actual normalized translation vector lies in the full kernel and has slice value one, so that kernel is nonzero; full Fredholmness gives finite dimension and one_le_finrank_iff gives dimension at least one. Full surjectivity identifies its index with that dimension; the same actual-chart isolation theorem excludes index one. This derives full index two and then its real coordinate without comparing unrelated charts.",
+          "role": "actual-native-index-from-kernel-bound",
+          "sourceSha256": "8baed2f1fcf683dffc50f4a68ee28f29e1904e90c45c2e50873120910b9c55bb"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessBase.lean",
+          "declaration": "JainFirst.Pairwise.NativeBaseStageLocalFullness.baseStage_exists_realCoordinate_of_retained_index_two",
+          "line": 65,
+          "materialHypotheses": "Same original packet, universal BaseModelWeightCap and retained δ < cap, exact base strip and original Q/index two, and nonisolation of its native quotient point. Packet-derived end jets construct the actual completed physical section; its quotient chart restricts this very section. The Product kernel bound, actual normalized translation vector, nonisolation and native coordinate theorem produce its real coordinate without a new weight selection or arbitrary index transport.",
+          "role": "base-native-coordinate-with-original-cap",
+          "sourceSha256": "fc9dee68ce1aabda6696053fa0b9bbf98fcc7e7ea7a9c550b7e5f7d8f626879f"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessAllStages.lean",
+          "declaration": "JainFirst.Pairwise.NativeCoherentGluingLocalFullness.stageRecoveredFullIndexTwo",
+          "line": 79,
+          "materialHypotheses": "One fixed Qbase family for all original base strips, the same StageCorrectionFamily C, complete AllStageBrokenConfigurations and neck. The proper/base match specifies exactly the selected-section linearization or original product-chart derivative/centre at the literal C.nativeStrip recovery.",
+          "role": "retained-all-stage-index-contract",
+          "sourceSha256": "884570a86a248333e6cad6279c9c22d841708e6a68b1e702430216b21976e3a6"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessAllStages.lean",
+          "declaration": "JainFirst.Pairwise.NativeCoherentGluingLocalFullness.stageCorrection_allStages_localFullness; JainFirst.Pairwise.NativeCoherentGluingLocalFullness.stageCorrection_allStages_isOpenEmbedding",
+          "line": 135,
+          "materialHypotheses": "Same original packet, base-model cap inequality, Qbase family, P, StageWeight, AllStripsRegular and C. Every original proper/base carrier member is allowed. Literal physical-map continuity, quotient injectivity, nonstationarity and exact stageRecoveredFullIndexTwo on one later open ray yield neighbourhood images and an open embedding. The private continuity adapter derives quotient continuity; no endpoint or global collar claim is made.",
+          "role": "conditional-full-ordinary-action",
+          "sourceSha256": "884570a86a248333e6cad6279c9c22d841708e6a68b1e702430216b21976e3a6"
+        },
+        {
+          "path": "JainFirst/Analysis/NativeCurveLocalFullness.lean",
+          "declaration": "JainFirst.Analysis.NativeCurveLocalFullness.subtype_image_mem_nhds_of_realCoordinate; JainFirst.Analysis.NativeCurveLocalFullness.isOpenEmbedding_of_realCoordinates",
+          "line": 78,
+          "materialHypotheses": "Continuous injective original neck map with an actual native real coordinate at each considered image point. Derives local openness and the open embedding without target separation or differentiability assumptions.",
+          "role": "topological-deduction",
+          "sourceSha256": "69f227b948aadd07ebd51cea770978b9ea679ce1a2810be09bbe29b3e203b244"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessAudit.lean",
+          "declaration": "run_cmd exhaustive actual-origin/public-head/kind/recursive-axiom audit",
+          "line": 39,
+          "materialHypotheses": "Nine exact implementation origins, all private/generated declarations, twenty-eight required exported heads (twenty-five theorems and three definitions); allowed recursive axioms are propext, Classical.choice and Quot.sound. Acceptance requires a successful exact-source compiler run for all ten final roots.",
+          "role": "audit",
+          "sourceSha256": "ab0ea38a66106d3ed834952d76543a0a4f86cb2d27d12d463cb334c3ea2519da"
         }
       ]
     },
@@ -44297,24 +44372,51 @@
       ]
     },
     "gluing-uniqueness--trine-local-fullness": {
-      "nodeSha256": "bc48f58a216a698b002fed0da1795df3abbf4b47889c1579442c69e752740bf3",
+      "nodeSha256": "7e2a514c1d07f376fb8e41c10817cb87826b91a258edd66c20b702c547d0b908",
       "reviewBasis": [
-        "gluingCoherenceDecision"
+        "gluingCoherenceDecision",
+        "nativeCoherentLocalFullness"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/NativeInterface/V2/Gluing.lean",
-          "declaration": "NativeEndGluingAcceptance",
-          "line": 36,
-          "materialHypotheses": "The native end-gluing interface of a required pair: a homeomorphism of a punctured interval onto an open subset of the native quotient, realized by native maps.",
-          "role": "statement"
+          "path": "JainFirst/Analysis/NativeCurveLocalFullness.lean",
+          "declaration": "JainFirst.Analysis.NativeCurveLocalFullness.subtype_image_mem_nhds_of_realCoordinate",
+          "line": 78,
+          "materialHypotheses": "A continuous injective map from an open subset of the real line; a real open partial homeomorphism on the original target at the image point. Derives neighbourhood images by strict monotonicity/antitonicity and the intermediate value theorem.",
+          "role": "topological-deduction",
+          "sourceSha256": "69f227b948aadd07ebd51cea770978b9ea679ce1a2810be09bbe29b3e203b244"
         },
         {
-          "path": "JainFirst/Pairwise/TrineHeightGluingNativeCurve.lean",
-          "declaration": "exists_trineHeight_family_uniform_gluingNativeCurve",
-          "line": 35,
-          "materialHypotheses": "The original cap chosen before the datum; the earlier correction packets and their native curves.",
-          "role": "statement"
+          "path": "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessTrine.lean",
+          "declaration": "JainFirst.Pairwise.TrineAmbient.TrineSpatialGluingNativeIndexData.exists_curveData_of_pairAcceptance",
+          "line": 54,
+          "materialHypotheses": "Original accepted local datum at positive retained weight, prescribed height Hamiltonian, actual certified native index-two data. Uses end decay to construct native coverage for the exact spatial tube in the index witness; no new weight cap or chart-index comparison.",
+          "role": "same-section-native-coordinate",
+          "sourceSha256": "b977d2857ae7e2ba96e24c603d5d10e174dcb5589b837d5b335fa997fc1f7244"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessTrine.lean",
+          "declaration": "JainFirst.Unconditional.TrineCoherentCorrections.TrineCoherentCorrectionFamily.localFullness_of_originalPacket_pairClass",
+          "line": 256,
+          "materialHypotheses": "Same coherent C and original packet, retained δ < Classical.choose (exists_trineHeight_family_uniform_gluingNativeIndex ε hε hπ), literal regional native recovery, one open ray, nonstationarity, physical-map continuity, quotient injectivity and the exact sum of the two original branch polygon classes. The proof derives the certified native spatial index witness directly from the existing theorem. No arbitrary chart-index comparison or stronger erased-index output is assumed.",
+          "role": "conditional-full-action",
+          "sourceSha256": "b977d2857ae7e2ba96e24c603d5d10e174dcb5589b837d5b335fa997fc1f7244"
+        },
+        {
+          "path": "JainFirst/Pairwise/TrineSpatialGluingNativeIndex.lean",
+          "sourceSha256": "5506d9c566dd051fdec7eb341612e3c13823e674efa1b7a94ed831d85303d3f6",
+          "declaration": "JainFirst.Pairwise.TrineAmbient.exists_trineHeight_family_uniform_gluingNativeIndex",
+          "line": 126,
+          "materialHypotheses": "Original before-datum cap, prescribed height and round ends, same positive retained weight below that cap, all-strip off-centre regularity, genuine finite-chain index additivity, same original isolated-pair representatives and exact recovered pair-class equality. Returns certified spatial native index data for that same strip.",
+          "role": "existing-native-index-construction"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessAudit.lean",
+          "declaration": "run_cmd exhaustive actual-origin/public-head/kind/recursive-axiom audit",
+          "line": 39,
+          "materialHypotheses": "Nine exact implementation origins, all private/generated declarations, twenty-eight required exported heads (twenty-five theorems and three definitions); allowed recursive axioms are propext, Classical.choice and Quot.sound. Acceptance requires a successful exact-source compiler run for all ten final roots.",
+          "role": "audit",
+          "sourceSha256": "ab0ea38a66106d3ed834952d76543a0a4f86cb2d27d12d463cb334c3ea2519da"
         }
       ]
     },
@@ -46333,7 +46435,26 @@
     "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsTrackAdapted.lean": "25244e5417386485626037bb1fa446a685c50fce9a812a1a8a9c2e8b26ab000e",
     "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsTrackBootstrap.lean": "0cb5a196dc43bdadd8c4d80606023986fe43947d99a89d7a02cffd5db3593ec8",
     "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsTrackForcing.lean": "a01f780fee47709360fe896105225ba6bc0cb59a78cbdd7f0da1a4f6b816060c",
-    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsWeakTrack.lean": "8b0c2a3c496b08d0c29a6027993a948891eb8c82baab97ecc01be9d1a35f0036"
+    "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsWeakTrack.lean": "8b0c2a3c496b08d0c29a6027993a948891eb8c82baab97ecc01be9d1a35f0036",
+    "JainFirst/Analysis/NativeCurveLocalFullness.lean": "69f227b948aadd07ebd51cea770978b9ea679ce1a2810be09bbe29b3e203b244",
+    "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessTrine.lean": "b977d2857ae7e2ba96e24c603d5d10e174dcb5589b837d5b335fa997fc1f7244",
+    "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessAudit.lean": "ab0ea38a66106d3ed834952d76543a0a4f86cb2d27d12d463cb334c3ea2519da",
+    "JainFirst/Native/StripChartIndexTwoRealCoordinate.lean": "ea012b5880ea42bffb8a505886793b268494aa5d394d623f0f076420553d3fb6",
+    "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessStage.lean": "0a395b1303f6fcfa88409b5abdf218da82e5e89bf367f6d7cd065378db48ee45",
+    "JainFirst/Pairwise/NativeBaseStageLocalFullnessKernel.lean": "bcbd2c7f2b4147671b76af6e7b08c15825747b9f7540a02d2138de21763b34a1",
+    "JainFirst/Pairwise/NativeBaseStageLocalFullnessProduct.lean": "90fa484c02d55dd9ccad79de582136abd8265fe9d73bdba1079281d91d081946",
+    "JainFirst/Native/StripChartKernelBoundRealCoordinate.lean": "8baed2f1fcf683dffc50f4a68ee28f29e1904e90c45c2e50873120910b9c55bb",
+    "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessBase.lean": "fc9dee68ce1aabda6696053fa0b9bbf98fcc7e7ea7a9c550b7e5f7d8f626879f",
+    "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessAllStages.lean": "884570a86a248333e6cad6279c9c22d841708e6a68b1e702430216b21976e3a6",
+    "blueprint/evidence/native-coherent-local-fullness.json": "7ff9de4eb1f6cc6f99444e6baf8f1e8e9a6931c390bcfc4ec1ab7e440b4a4296",
+    "blueprint/evidence/native-coherent-local-fullness-acceptance.json": "2c34376ffb4de8bce94f9def9064739cda3296ced100f4fb8cb06a929d82d1b4",
+    "blueprint/evidence/native-coherent-local-fullness-review.md": "aac401965bc937698acb122932d6b5bd46b3e9e7d3720539c09c69012b0227b9",
+    "blueprint/evidence/native-coherent-local-fullness-before.json": "cc20c0c68dcd57ce8dac4b59e4751744b680a0fa7d211ca7f7948110285a9d79",
+    "blueprint/evidence/native-coherent-local-fullness-layout-transition.json": "7a486396746ac5b945809a0818d1961e0eb6ba65b422338ac422cf18145e470a",
+    "blueprint/evidence/native-coherent-local-fullness.md": "41ce016a5fa2af9fbc50d01e04397aee7f75968eb104ca12b8e62e1a8852f32b",
+    "blueprint/evidence/native-coherent-local-fullness/accept_native_local_fullness_hosted.py": "7c4952562f2149a2fc945994847d39218ab76e1e4f3fa64614ee51b5fc645e12",
+    "blueprint/evidence/native-coherent-local-fullness/recovery_provider_archive.py": "2f149fca21fa741591a2790c17d2e13ceda47848206e05b0eea95723a06809c8",
+    "blueprint/evidence/native-coherent-local-fullness/independent-code-review.md": "bf75eec6de1ba56c3ed6ae6c7ba644ae47f9db1f3edbd802152e17100ae8b309"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -49235,5 +49356,165 @@
     ],
     "verification": "blueprint/evidence/native-continuation-zero-charts.json",
     "change": "Open to Formalized; exact original continuation data and weight preserved."
+  },
+  "nativeCoherentLocalFullness": {
+    "date": "2026-12-07",
+    "baseMain": "061a31d4d456b8d44fb4d56cb4e1cef3dcc6f8f0",
+    "proofSourceCommit": "1b176899008d295609fba86092ae6dcac749e21d",
+    "actions": [
+      "gluing-uniqueness--trine-local-fullness",
+      "gluing-uniqueness--local-fullness"
+    ],
+    "statusChanges": {
+      "gluing-uniqueness--trine-local-fullness": "open -> conditional",
+      "gluing-uniqueness--local-fullness": "open -> conditional"
+    },
+    "conditionalOn": {
+      "gluing-uniqueness--trine-local-fullness": [
+        {
+          "node": "gluing-uniqueness--trine-injectivity",
+          "hypothesis": "Injectivity of the literal native quotient map of this same C on an admissible open neck ray, with the original nonstationary recoveries. Choose its existential threshold once past the common class-addition threshold; only restrict the same family."
+        },
+        {
+          "node": "gluing-smoothness--trine-coherent-native-continuity",
+          "hypothesis": "Continuity of the literal physical maps of the same regional zeros on that ray in the original compact-open topology; the theorem passes this to the original native translation quotient."
+        },
+        {
+          "node": "strip-gluing--trine-coherent-class-addition",
+          "hypothesis": "For each native recovery of this same C on the chosen ray, its integral polygon class equals the sum of the two original branch representatives. The existing native-index theorem at the same original packet and already retained before-datum cap constructs the certified spatial index-two witness from this class equality."
+        }
+      ],
+      "gluing-uniqueness--local-fullness": [
+        {
+          "node": "gluing-uniqueness",
+          "hypothesis": "Injectivity of the literal native quotient map of this same C on the chosen later open neck ray, with its exact nonstationary recoveries. Choose its existential neck once past the common recovered-index threshold; restrict the same family."
+        },
+        {
+          "node": "gluing-smoothness--stage-coherent-native-continuity",
+          "hypothesis": "Continuity of the literal compactified maps of these same C.nativeStrip recoveries in the original compact-open topology. The private same-C continuity adapter passes this exact hypothesis through the induced strip topology, nonstationary subtype and native quotient projection."
+        },
+        {
+          "node": "local-index-gluing--stage-coherent-recovered-index-two",
+          "hypothesis": "Full index two at the original weight for every recovery on that same ray: the exact retained selectedSection linearization at each proper stage, and the derivative at the retained centre of the original Qbase product chart at the base stage. The supplied Qbase family is fixed before the complete carrier and neck vary; index-one representatives are supplied by the already proved isolated-index-one action."
+        }
+      ]
+    },
+    "theoremHypotheses": {
+      "gluing-uniqueness--trine-local-fullness": [
+        {
+          "node": "gluing-uniqueness--trine-injectivity",
+          "hypothesis": "Injectivity of the literal native quotient map of this same C on an admissible open neck ray, with the original nonstationary recoveries. Choose its existential threshold once past the common class-addition threshold; only restrict the same family."
+        },
+        {
+          "node": "gluing-smoothness--trine-coherent-native-continuity",
+          "hypothesis": "Continuity of the literal physical maps of the same regional zeros on that ray in the original compact-open topology; the theorem passes this to the original native translation quotient."
+        },
+        {
+          "node": "strip-gluing--trine-coherent-class-addition",
+          "hypothesis": "For each native recovery of this same C on the chosen ray, its integral polygon class equals the sum of the two original branch representatives. The existing native-index theorem at the same original packet and already retained before-datum cap constructs the certified spatial index-two witness from this class equality."
+        }
+      ],
+      "gluing-uniqueness--local-fullness": [
+        {
+          "node": "gluing-uniqueness",
+          "hypothesis": "Injectivity of the literal native quotient map of this same C on the chosen later open neck ray, with its exact nonstationary recoveries. Choose its existential neck once past the common recovered-index threshold; restrict the same family."
+        },
+        {
+          "node": "gluing-smoothness--stage-coherent-native-continuity",
+          "hypothesis": "Continuity of the literal compactified maps of these same C.nativeStrip recoveries in the original compact-open topology. The private same-C continuity adapter passes this exact hypothesis through the induced strip topology, nonstationary subtype and native quotient projection."
+        },
+        {
+          "node": "local-index-gluing--stage-coherent-recovered-index-two",
+          "hypothesis": "Full index two at the original weight for every recovery on that same ray: the exact retained selectedSection linearization at each proper stage, and the derivative at the retained centre of the original Qbase product chart at the base stage. The supplied Qbase family is fixed before the complete carrier and neck vary; index-one representatives are supplied by the already proved isolated-index-one action."
+        }
+      ]
+    },
+    "evidence": "evidence/native-coherent-local-fullness.json",
+    "independentAcceptance": "evidence/native-coherent-local-fullness-acceptance.json",
+    "independentAcceptanceSha256": "2c34376ffb4de8bce94f9def9064739cda3296ced100f4fb8cb06a929d82d1b4",
+    "compilerRun": "47711828853",
+    "providerArtifactSha256": "d8410e090a1ad30e6f1a103d90d0f4c33680ab330c4707eb2008451c6aa344ac",
+    "sourceSha256": {
+      "JainFirst/Analysis/NativeCurveLocalFullness.lean": "69f227b948aadd07ebd51cea770978b9ea679ce1a2810be09bbe29b3e203b244",
+      "JainFirst/Native/StripChartIndexTwoRealCoordinate.lean": "ea012b5880ea42bffb8a505886793b268494aa5d394d623f0f076420553d3fb6",
+      "JainFirst/Native/StripChartKernelBoundRealCoordinate.lean": "8baed2f1fcf683dffc50f4a68ee28f29e1904e90c45c2e50873120910b9c55bb",
+      "JainFirst/Pairwise/NativeBaseStageLocalFullnessKernel.lean": "bcbd2c7f2b4147671b76af6e7b08c15825747b9f7540a02d2138de21763b34a1",
+      "JainFirst/Pairwise/NativeBaseStageLocalFullnessProduct.lean": "90fa484c02d55dd9ccad79de582136abd8265fe9d73bdba1079281d91d081946",
+      "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessAllStages.lean": "884570a86a248333e6cad6279c9c22d841708e6a68b1e702430216b21976e3a6",
+      "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessAudit.lean": "ab0ea38a66106d3ed834952d76543a0a4f86cb2d27d12d463cb334c3ea2519da",
+      "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessBase.lean": "fc9dee68ce1aabda6696053fa0b9bbf98fcc7e7ea7a9c550b7e5f7d8f626879f",
+      "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessStage.lean": "0a395b1303f6fcfa88409b5abdf218da82e5e89bf367f6d7cd065378db48ee45",
+      "JainFirst/Pairwise/NativeCoherentGluingLocalFullnessTrine.lean": "b977d2857ae7e2ba96e24c603d5d10e174dcb5589b837d5b335fa997fc1f7244"
+    },
+    "validationCounts": {
+      "auditOrigins": 9,
+      "auditedOriginatingDeclarations": 122,
+      "auditedPrivateDeclarations": 63,
+      "auditedRequiredDefinitions": 3,
+      "auditedRequiredPublicHeads": 28,
+      "auditedRequiredTheorems": 25,
+      "boundedMemoryRetriesValidated": 405,
+      "changedReachableProjectSources": 74,
+      "externalPinnedFoundationArtifactParts": 49770,
+      "externalPinnedFoundationModules": 8295,
+      "freshProjectDependencies": 0,
+      "manifestFiles": 8422,
+      "ownedArtifactPartsRehashed": 60,
+      "ownedStrictFresh": 10,
+      "projectClosureModules": 3497,
+      "projectReceiptsValidated": 3497,
+      "projectSourceHeadersVerified": 3497,
+      "recursiveReplayCertificates": 85,
+      "reusedProjectDependencies": 3487
+    },
+    "sourceReview": "evidence/native-coherent-local-fullness-review.md",
+    "sourceReviewSha256": "aac401965bc937698acb122932d6b5bd46b3e9e7d3720539c09c69012b0227b9",
+    "readableEvidence": "evidence/native-coherent-local-fullness.md",
+    "readableEvidenceSha256": "41ce016a5fa2af9fbc50d01e04397aee7f75968eb104ca12b8e62e1a8852f32b",
+    "independentVerifier": "evidence/native-coherent-local-fullness/accept_native_local_fullness_hosted.py",
+    "independentVerifierSha256": "7c4952562f2149a2fc945994847d39218ab76e1e4f3fa64614ee51b5fc645e12",
+    "providerArchiveHelper": "evidence/native-coherent-local-fullness/recovery_provider_archive.py",
+    "providerArchiveHelperSha256": "2f149fca21fa741591a2790c17d2e13ceda47848206e05b0eea95723a06809c8",
+    "independentCodeReview": "evidence/native-coherent-local-fullness/independent-code-review.md",
+    "independentCodeReviewSha256": "bf75eec6de1ba56c3ed6ae6c7ba644ae47f9db1f3edbd802152e17100ae8b309",
+    "layoutTransition": "evidence/native-coherent-local-fullness-layout-transition.json",
+    "dependencyCorrection": {
+      "target": "gluing-uniqueness--trine-local-fullness",
+      "remove": "local-index-gluing--trine-coherent-recovered-index-two",
+      "add": "strip-gluing--trine-coherent-class-addition",
+      "ordinaryDependenciesUnchanged": true,
+      "recoveredIndexActionAndCollarConsumerPreserved": true
+    },
+    "mathReferenceNotes": {
+      "path": "blueprint/math-references.json",
+      "actions": [
+        "gluing-uniqueness--trine-local-fullness",
+        "gluing-uniqueness--local-fullness"
+      ],
+      "contextAndCitationIdsUnchanged": true
+    },
+    "reconstruction": {
+      "previousApplierSha256": "08ececfdf58e22f4c61c60d22b08e109a8d02bb64bb754ac19f306544ed528f6",
+      "previousApplierLost": true,
+      "currentApplierSha256": "90973b831808669237a22a11aff916d9a6a5d97a77ec1c19d508bad0b7aa5256",
+      "geometryHelperSha256": "ce3bdb385d0202a6519c6325d8eaa36be696d2a160edd65e702dea9089947f17",
+      "exactRecoveredPacket": {
+        "before.json": "98e643e8e9e9a0b2197be809199b8098fbe81b62229a0bd07783adaeda9bdc26",
+        "nodes.after-validation.json": "a9142673e9bd0b991be4b2e2e2c33808bbf71325f18e78c92c4ddd2bf7254fae"
+      },
+      "reviewedSourceAuditSha256": "f211ad0bc6c2821880610542b03aa044e088172e54844354db0a7692bf95ce31",
+      "reviewedPacketHashes": {
+        "before.json": "98e643e8e9e9a0b2197be809199b8098fbe81b62229a0bd07783adaeda9bdc26",
+        "nodes.after-validation.json": "a9142673e9bd0b991be4b2e2e2c33808bbf71325f18e78c92c4ddd2bf7254fae",
+        "source-audit.after-validation.json": "f211ad0bc6c2821880610542b03aa044e088172e54844354db0a7692bf95ce31",
+        "public-inventory.json": "0734f2b5d4cdde4e5558ad6c320e6f0f517ba934d291697c39ddef6d80eee762",
+        "stage_frozen_edge.py": "ce3bdb385d0202a6519c6325d8eaa36be696d2a160edd65e702dea9089947f17",
+        "patch-plan.json": "b35216b6ebcaa24aa4a3a16057c1a06d53660544b586d945887e12a9e46d1677",
+        "contract-review.md": "aac401965bc937698acb122932d6b5bd46b3e9e7d3720539c09c69012b0227b9",
+        "math-reference-notes.json": "890fc004f6375684d91193f3b1cd58ab99b2082fcb7c103fa58e36defbdc52ea",
+        "coordination.after-validation.txt": "25cac1f41df3bd10536ab17525f60c410cb8711357ede913c94fb4c276c02f0d"
+      }
+    },
+    "evidenceSha256": "7ff9de4eb1f6cc6f99444e6baf8f1e8e9a6931c390bcfc4ec1ab7e440b4a4296"
   }
 }

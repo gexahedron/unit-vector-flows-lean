@@ -8,7 +8,7 @@ An independently reviewed, read-only inspector then authenticated the exact expo
 
 The executed audit checked **128 actual originating declarations**, including four private declarations, across seven implementation modules. Its required table contains **91 public heads: 18 definitions, 72 theorems and one inductive**. Every originating private/generated declaration was checked recursively; only `propext`, `Classical.choice` and `Quot.sound` occur. Exact provider, source, receipt, output and audit identities are retained in [native-disc-face-preglue-accepted.json](native-disc-face-preglue-accepted.json).
 
-**The broader `face-pregluing` action remains Open at this revision.** The paper bindings are reviewed and published separately in PR #48; complete native-face and selected local-trine fibre adapters are being added and checked there. This is a distinction between accepted generic geometry and the remaining application coverage, not an assertion that the separately owned residual, correction or collar actions must be completed first.
+At the accepted generic-only revision recorded above, the broader `face-pregluing` action remained Open while the complete paper-carrier adapters were checked. Those adapters have since passed exact-source strict compilation and independent success-artifact inspection. The [accepted paper-carrier evidence](native-disc-face-preglue-paper.md) records the complete original native face carrier, every original ordinary stage, all selected trine endpoint fibres and the directly retained critical-disc configuration, together with the final full-contract and prerequisite disposition of the raw action. Residual estimates, nonlinear correction and collar actions retain their separate scopes.
 
 ## Explicit construction
 
