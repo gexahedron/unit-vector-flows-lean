@@ -12,10 +12,10 @@
   "originalNodeCount": 536,
   "originalEdgeCount": 1062,
   "activeNodeCount": 608,
-  "activeEdgeCount": 1408,
+  "activeEdgeCount": 1411,
   "statusCounts": {
-    "proved": 529,
-    "open": 73,
+    "proved": 530,
+    "open": 72,
     "conditional": 6
   },
   "partitionVerdicts": {
@@ -28326,12 +28326,13 @@
       ]
     },
     "local-index-gluing--disc-face-index": {
-      "nodeSha256": "fc233dcba4113f1ff10675448ad9d6111165504770f6270d8ddce3955b4f7d68",
+      "nodeSha256": "76dbf051e64ddbe6ed54757d02f827650ae86138905d2bde788a4000d8e25900",
       "reviewBasis": [
         "integration-overrides/10-disc-index-referee.json",
         "ordinary_a",
         "stagePairCorrection",
-        "stationaryIndexZero"
+        "stationaryIndexZero",
+        "discFaceSmoothingIndex"
       ],
       "sourceChecks": [
         {
@@ -28379,6 +28380,62 @@
           "line": 491,
           "fact": "The disc branch requires RepresentsStationaryBubble for the same actual full building.",
           "materialHypotheses": "The disc branch requires RepresentsStationaryBubble for the same actual full building."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFaceIndex/SmoothingOrdinary.lean",
+          "declaration": "IsOrdinaryDiscFaceSmoothing",
+          "line": 73,
+          "materialHypotheses": "A stage face (chord, side, fibre element), a node, a scale, a size and a native same-ended strip: sup-distance to the published fibre preglue below the size.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFaceIndex/Smoothing.lean",
+          "declaration": "selectedWeightOrder_discFaceSmoothing_indexTwo",
+          "line": 59,
+          "materialHypotheses": "Generic height axes; inside, 0 < εL < π. The data are those of the published initial ordinary weight selection; no other hypothesis.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFaceIndex/SmoothingOrdinary.lean",
+          "declaration": "ordinaryDiscFaceSmoothingIndexTwo",
+          "line": 108,
+          "materialHypotheses": "A member, StageWeight δ, a stage s ≠ ∅, a face, a node. No other hypothesis.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFaceIndex/SmoothingOrdinary.lean",
+          "declaration": "baseDiscFaceSmoothingIndexTwo",
+          "line": 213,
+          "materialHypotheses": "A choice of retained base product charts with registered relative evidence, a base-stage face, a node.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFaceIndex/SmoothingTrine.lean",
+          "declaration": "trineDiscFaceSmoothingIndexTwo",
+          "line": 85,
+          "materialHypotheses": "0 < εL < π, the pair regularity acceptance of S at δ, the local relative chain law of S at δ, a face of S, a node.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscClassSurgery/General.lean",
+          "declaration": "eventually_lowerDisc_class_of_close",
+          "line": 93,
+          "materialHypotheses": "The structural hypotheses of the published excision theorem (neighbourhood retracts, compact branes, symplectic form, Lagrangian embedding of the side brane), an attached disc holomorphic for the structure frozen at the side time, scales tending to zero, native strips whose sup-distance to the preglues tends to zero. No class, node, body or neck hypothesis.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscClassSurgery/Ordinary.lean",
+          "declaration": "exists_ordinaryLowerSmoothing_class_nhd",
+          "line": 137,
+          "materialHypotheses": "A member, any stage (the empty stage included), a chord, a lower fibre element, a node. No hypothesis.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscClassSurgery/Trine.lean",
+          "declaration": "exists_trineSmoothing_class_nhd",
+          "line": 111,
+          "materialHypotheses": "Any trine Klein–Hilbert height family F and parameter a (no bound on εL), a chord of F.data a, a side, a fibre element, a node. No hypothesis; the structural inputs are exists_trineSquareNeighborhoodRetracts, trineArcBrane_lagrangian, trineArcBrane_support, isSymplectic_trineProductForm and trineFibreDisc_physicalHolomorphic.",
+          "role": "proof"
         }
       ]
     },
@@ -46924,7 +46981,20 @@
     "JainFirst/Pairwise/NativeOrdinaryCoherentCollar.lean": "1626d4b04631bc982cba93738748bc7c1944503352744a9633dee247456a4be3",
     "JainFirst/Pairwise/NativeOrdinaryCoherentCollarSelected.lean": "2905a7c841561767380b7e474eefdfccbc4eed692661b044a619fe73d178dd80",
     "JainFirst/Pairwise/NativeTrineCoherentCollar.lean": "022bd0d7f9b01d81e2ac8573e085d3293f6a3023a52c052ac63897f10ed5c761",
-    "JainFirst/Pairwise/NativeTrineCoherentCollarSelected.lean": "02f99b57a78e52f94478dccda85eb36e59e11636fd02ec21dfef22e381d4f615"
+    "JainFirst/Pairwise/NativeTrineCoherentCollarSelected.lean": "02f99b57a78e52f94478dccda85eb36e59e11636fd02ec21dfef22e381d4f615",
+    "JainFirst/Unconditional/DiscClassSurgery/Controls.lean": "ef04da2d9322fffbfbfac4a5269c4da68bc7f627d1016ddd2c9ec517cf2c9c76",
+    "JainFirst/Unconditional/DiscClassSurgery/General.lean": "7c20a39d4aedccea90ac479eaff7517117aaa0949697e82d8ce653379f3612ed",
+    "JainFirst/Unconditional/DiscClassSurgery/Uniform.lean": "2348f780b5dcd46cd5e3a651f9ef1a709a593374b230f9634ba8c99b348e8877",
+    "JainFirst/Unconditional/DiscClassSurgery/Ordinary.lean": "e71ae1962d0ebfd66fb32a2cc83be6eb7a4d48032cde6adfd444870f9b38bf2d",
+    "JainFirst/Unconditional/DiscClassSurgery/Trine.lean": "c8e35408bad3b31811b7b3351d6e490593dccaa25fb17abcc8f37c7c29b6fa05",
+    "JainFirst/Unconditional/DiscClassSurgery/Audit.lean": "103d25cdd1c0d18501b96b7142236b7f119fb2af9c4286bcf8c193f0bc2b94f6",
+    "JainFirst/Unconditional/DiscFaceIndex/SmoothingSelectedIndex.lean": "8aa834bb7a5d921ece449143ff9cc15e28acc29c0d2c3dade7e59918d3ee8bab",
+    "JainFirst/Unconditional/DiscFaceIndex/SmoothingBaseIndex.lean": "a6878672051c0d670882772aa711ff6afeb45c7c22fc8951a87d98612e1310e0",
+    "JainFirst/Unconditional/DiscFaceIndex/SmoothingTrineIndex.lean": "0e90bad2daebc8732b4cbffbe9c0b7573fbe9bfbb5b177394f11142efda7e7b1",
+    "JainFirst/Unconditional/DiscFaceIndex/SmoothingOrdinary.lean": "bf8e965f4b9466901318b5266fcf6e13ee8753e1dc95eccadb67d8d2cad28a97",
+    "JainFirst/Unconditional/DiscFaceIndex/SmoothingTrine.lean": "de157c8d7180938f27bf01e3f7d060bdd8728e8043ec801a7cc537c9a56c166f",
+    "JainFirst/Unconditional/DiscFaceIndex/Smoothing.lean": "7a2c43d6e4a7142d364314328a702afcca6395921be69e683c3728468ffc563c",
+    "JainFirst/Unconditional/DiscFaceIndex/SmoothingAudit.lean": "e0c4eacce9d80e5030656d76c61b9e4748e20401a80453303ed1b9758cf0e672"
   },
   "reviewFiles": {
     "evidence/complete-source-audit/foundations/assigned.json": "0b5c50c8648b9c4fb8eaf09e57473bb20ec18892d3e3322f8bb651a9b606b421",
@@ -50317,5 +50387,25 @@
     "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the nine new modules; the two audit modules enforce the three standard axioms for 178 theorems (105 + 73); the referee's own check (52 enforced axiom guards, flat restatements of the closing theorems, the native-chart section bound) compiled on the same machine on the same day. The 75 prerequisite modules published without a local artifact (the preglue of face-pregluing and what the carrier adapters import) were built locally with the same strict builder before the lane's modules.",
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/disc-residual-before.json"
+  },
+  "discFaceSmoothingIndex": {
+    "date": "2026-12-07",
+    "request": "Owner, 7 Dec 2026: \"Formalize some action (to formalized state) (checking of course that we formalize what is needed for the full formalization of the proof), update blueprint, commit and push.\" and, after the first action of the day, \"Yes, next one\".",
+    "actions": [
+      "local-index-gluing--disc-face-index"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "local-index-gluing--disc-face-index changes status from Open to Formalized: a genuine native smoothing of a disc face is a native same-ended strip uniformly close to the published fibre preglue of the face, its original class is the stationary class plus the disc class by the published excision theorems, and its retained full index is two for Q = S and for every stage of every member, the empty stage included. Its title, statement and group do not change; three arrows from Formalized actions are added (face-pregluing, capped-weights--proper-stage-controls, local-index-gluing--base-stage); its evidence, files, assumptions and source checks are updated.",
+    "arrowsAdded": 3,
+    "statusCountsBefore": {
+      "proved": 529,
+      "open": 73,
+      "conditional": 6
+    },
+    "reviewBasis": "Statement referee of the Claude lane with its own compiled check (research/agents/weight_actions/discfaceindex/referee/REPORT.md, tracked copy blueprint/evidence/disc-face-index-referee.md; check receipt 2026-12-07T10:45:20+0100, exit 0, source sha256 b2dbe9cf2deef98c13b75d1cd0bfd893744c2777e9c4cc5cb073dffb8bb09c9f): Formalized is justified for the whole recorded scope once three arrows are added and four record texts are corrected (M1-M6), no Lean change, no blocking finding and no split; all six and the optional wording notes are applied. Not a review by the original audit partitions.",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the thirteen new modules; the two audit modules enforce the three standard axioms for all 81 public declarations (48 + 33); the referee's own check (29 enforced axiom guards, definitional pins of the smoothing notion and of the label classes, flat restatements of the closing theorems in the three scopes, an independent derivation of the whole scope) compiled on the same machine on the same day. The 36 prerequisite modules published without a local artifact were built locally with the same strict builder before the lane's modules.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/disc-face-index-before.json"
   }
 }
