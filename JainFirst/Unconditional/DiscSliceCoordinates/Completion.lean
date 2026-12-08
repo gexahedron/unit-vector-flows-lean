@@ -40,6 +40,7 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {lower upper : BraneData I M} {centre : C(Square, M)} {δ : ℝ}
   {side : Bool} {node ε : ℝ}
 
+omit [IsManifold I ∞ M] in
 /-- A fixed-row smooth inverse is needed only on sufficiently late
 tails.  Uniqueness in the unchanged tube identifies it with any
 already constructed original coordinate field, including its actual

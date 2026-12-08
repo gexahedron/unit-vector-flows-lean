@@ -21,7 +21,7 @@ the tube, the retained weight, or the completed source.
 public noncomputable section
 
 open Filter Function Manifold MeasureTheory Metric Set TauCeti
-open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Topology
+open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Matrix.Norms.Operator Topology
 
 namespace JainFirst.Unconditional.DiscSliceCoordinates
 
