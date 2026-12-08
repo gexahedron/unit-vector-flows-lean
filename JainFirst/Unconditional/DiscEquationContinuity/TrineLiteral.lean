@@ -48,9 +48,9 @@ local notation "Bkg" => ℝ × TrineSpatialJetFeatures
 local notation "ν" => ((volume : Measure Point).restrict Floer.openStrip)
 local notation "side" => j.2.1
 local notation "D" => DiscScaleFrames.trineFrames W hδ hεL hπ j.1 side j.2.2 node a₀
-local notation "X" => FaceConformalW1p side node a₀.val δ
+local notation "Source" => FaceConformalW1p side node a₀.val δ
   (W.trineMeasured j.1 side j.2.2 node a₀.val a₀.property).native.chart.planes
-local notation "Params" => RestoredBanachParameter X Bkg Fibre
+local notation "Params" => RestoredBanachParameter Source Bkg Fibre
 local notation "Pos" => Ioi (0 : ℝ)
 
 local instance : ProperSpace Fibre := FiniteDimensional.proper ℝ Fibre
@@ -59,19 +59,19 @@ local instance : ProperSpace Bkg := FiniteDimensional.proper ℝ Bkg
 /-- The actual local-S scale parameter for the restored Banach equation. -/
 def trineRestoredParameter (Y : Pos → Point →ᵇ Bkg) (O : Pos → StripLp (E := Fibre) 4)
     (a : (D).gauge.neighborhood) : Params := by
-  let vRead : X →L[ℝ] (Point →ᵇ Fibre) :=
+  let vRead : Source →L[ℝ] (Point →ᵇ Fibre) :=
     valueReader (E := Fibre)
       (Q := fun b : Pos ↦ W.trineMeasured j.1 side j.2.2 node b.val b.property)
       (a₀ := a₀) D a
-  let dsRead : X →L[ℝ] StripLp (E := Fibre) 4 :=
+  let dsRead : Source →L[ℝ] StripLp (E := Fibre) 4 :=
     dsReader (E := Fibre)
       (Q := fun b : Pos ↦ W.trineMeasured j.1 side j.2.2 node b.val b.property)
       (a₀ := a₀) D a
-  let dtRead : X →L[ℝ] StripLp (E := Fibre) 4 :=
+  let dtRead : Source →L[ℝ] StripLp (E := Fibre) 4 :=
     dtReader (E := Fibre)
       (Q := fun b : Pos ↦ W.trineMeasured j.1 side j.2.2 node b.val b.property)
       (a₀ := a₀) D a
-  let d0Read : X →L[ℝ] StripLp (E := Fibre) 4 :=
+  let d0Read : Source →L[ℝ] StripLp (E := Fibre) 4 :=
     d0Reader (E := Fibre)
       (Q := fun b : Pos ↦ W.trineMeasured j.1 side j.2.2 node b.val b.property)
       (a₀ := a₀) D a
@@ -96,20 +96,20 @@ theorem trineEquation_eq_banach
     (Y : Pos → Point →ᵇ Bkg) (O : Pos → StripLp (E := Fibre) 4)
     {U : Set Bkg} (hU : IsOpen U)
     (hCylinder : U ×ˢ ball (0 : Fibre) W.radius ⊆ trineFixedPhysicalDomain j)
-    (a : (D).gauge.neighborhood) (u : X)
+    (a : (D).gauge.neighborhood) (u : Source)
     (hY : ∀ z ∈ Floer.closedStrip,
       Y a.val z = trineActualScaledBackground W j node a.val.val a.val.property z)
     (hO : O a.val = trineFlatOffset W j node a.val.val a.val.property)
     (hu : (D).source a u ∈ (W.trineMeasured j.1 side j.2.2 node a.val.val a.val.property).region)
     (hDomain : (trineRestoredParameter W j node hδ hεL hπ a₀ Y O a,u) ∈
-      restoredParameterDomain (X := X) (Z := Bkg) (V := Fibre) U W.radius) :
+      restoredParameterDomain (X := Source) (Z := Bkg) (V := Fibre) U W.radius) :
     let g := trineFixedPhysicalPrincipal j
     let f := trineFixedPhysicalZeroth j
     let hg := (trineFixedCoefficients_contDiff j).1.mono hCylinder
     let hf := (trineFixedCoefficients_contDiff j).2.mono hCylinder
     let hh := contDiffOn_fiberHadamardFactor hU isOpen_ball (convex_ball (0 : Fibre) W.radius)
       (mem_ball_self W.radius_pos) hf
-    flatEquation D a u = restoredBanachEquation (X := X) (Z := Bkg) (V := Fibre)
+    flatEquation D a u = restoredBanachEquation (X := Source) (Z := Bkg) (V := Fibre)
       g (fiberHadamardFactor f) U W.radius
       hg.continuousOn hh.continuousOn
         (trineRestoredParameter W j node hδ hεL hπ a₀ Y O a,u) := by
@@ -133,7 +133,7 @@ theorem trineEquation_eq_banach
   have hValue := valueReader_eq D a u (Ioo_subset_Icc_self hz)
   have hBg := hY z (Ioo_subset_Icc_self hz)
   change flatEquation D a u z = _ at hez
-  change (restoredBanachEquation (X := X) (Z := Bkg) (V := Fibre)
+  change (restoredBanachEquation (X := Source) (Z := Bkg) (V := Fibre)
     g (fiberHadamardFactor f) U W.radius
     hg.continuousOn hh.continuousOn (p,u)) z =
       O a.val z + dsReader D a u z +

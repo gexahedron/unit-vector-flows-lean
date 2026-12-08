@@ -300,3 +300,15 @@ The private `Q a` notation has been renamed consistently to `SectionAt a`. Its e
 Both `restoredParameterDomain` applications and both `restoredBanachEquation` applications now explicitly supply `X := X₀`, `Z := Bkg` and `V := Fibre`. I checked these binder names and the definitions in `JainFirst/Pairwise/NativeOrdinaryTwistedEquationBanach.lean`. They select precisely the types already determined by the unchanged parameter and state. No hypothesis, domain, coefficient, reader, original centre, frame, norm, target or conclusion changes. Public declaration names, strict controls, axiom audit and heartbeat settings are unchanged.
 
 Source-contract review remains favorable. Compilation and exhaustive actual-origin audit are still separate required gates. This independent addendum does not review my own analogous trine explicit-type repair.
+
+## Independent ordinary closed-ball derivative review after run 48180290456
+
+Reviewed the Ordinary.lean repair against the exact source exported by run `48180290456`, attempt 1, corresponding to mathematical head `baaa01458d82bf5462be384573518f2f0a6db2e6`. The repaired source SHA-256 is `51a304b580f1084c83e2ff281c30ca2734feb7a17db92f113ae4fc1cdc10751f`. This is a source-contract review; the next compiler result remains pending.
+
+The two `fderiv` occurrences in `exists_ordinary_closed_uniformC1` now explicitly identify their domain as the original fixed completed source `X₀` and their codomain as `Lp Fibre 4 (faceConformalMeasure c.2.1 node a₀.val)`, given the private abbreviation `Y₀`. I checked this target against the `pulledEquation` definition in Readers.lean and the retained frame target in DiscScaleFrames/LocalChart.lean. It is the original target at the positive base scale, with its original conformal measure and norm. It is not replaced by a flat or scale-dependent target.
+
+The differentiated function is eta-expanded as `fun w : X₀ ↦ pulledEquation ... D a w` (and similarly at `a₁`), with the original fibre, actual `W.ordinaryMeasured` family, and base scale explicitly supplied. This is the identical transported equation. The private section notation is consistently renamed from `Q` to `SectionAt` solely to permit the generic named argument `(Q := ...)`. The notation expansion is unchanged.
+
+All closed-ball quantifiers, radii, neighborhoods, regional conditions, smoothness assertions, value bounds and derivative bounds are unchanged, as is the entire proof body. The shrinking radius remains `r/2`; the derivative remains the actual state Fréchet derivative, controlled in the operator norm of the original source and target. No new hypothesis, witness, public declaration, heartbeat setting or audit change is introduced. I mechanically reversed only this notation rename, private target abbreviation and the two explicit eta-expanded derivative terms; the result exactly matched the previous exported file bytes.
+
+The independent mathematical contract finding is favorable. The repair does not weaken the original equation-continuity action or its uniformity. This addendum does not review my own trine parser repair and does not claim successful compilation of this revision.

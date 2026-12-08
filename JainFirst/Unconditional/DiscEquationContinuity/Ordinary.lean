@@ -48,8 +48,9 @@ local notation "tag" => (⟨stage,c⟩ : RetainedOrdinaryDiscTag P)
 local notation "D" => (ordinaryFrames W hw stage c node a₀)
 local notation "A" => (D).gauge.neighborhood
 local notation "base" => (⟨a₀,(D).gauge.base_mem⟩ : A)
-local notation "Q" a:max => W.ordinaryMeasured stage c node (a : Pos).val (a : Pos).property
-local notation "X₀" => FaceConformalW1p c.2.1 node a₀.val δ (Q a₀).native.chart.planes
+local notation "SectionAt" a:max => W.ordinaryMeasured stage c node (a : Pos).val (a : Pos).property
+local notation "X₀" => FaceConformalW1p c.2.1 node a₀.val δ (SectionAt a₀).native.chart.planes
+local notation "Y₀" => Lp Fibre 4 (faceConformalMeasure c.2.1 node a₀.val)
 
 local instance : ProperSpace Bkg := by
   let : FiniteDimensional ℝ (Matrix (Fin 3) (Fin 3) ℝ) := Matrix.finiteDimensional
@@ -73,7 +74,7 @@ theorem exists_ordinary_flat_uniformC1 (hW : W.PhysicalDomains) :
     ∃ (ρ : ℝ) (_ : 0 < ρ) (N : Set A),
       IsOpen N ∧ base ∈ N ∧
       (∀ a ∈ N, ∀ v ∈ closedBall (0:X₀) ρ,
-        (D).source a v ∈ (Q a.val).region) ∧
+        (D).source a v ∈ (SectionAt a.val).region) ∧
       (∀ a ∈ N, ∀ v ∈ ball (0:X₀) ρ,
         ContDiffAt ℝ ∞ (flatEquation D a) v) ∧
       UniformStateC1On (flatEquation D) N ρ := by
@@ -113,7 +114,7 @@ theorem exists_ordinary_uniformC1 (hW : W.PhysicalDomains) :
     ∃ (ρ : ℝ) (_ : 0 < ρ) (N : Set A),
       IsOpen N ∧ base ∈ N ∧
       (∀ a ∈ N, ∀ v ∈ closedBall (0:X₀) ρ,
-        (D).source a v ∈ (Q a.val).region) ∧
+        (D).source a v ∈ (SectionAt a.val).region) ∧
       (∀ a ∈ N, ∀ v ∈ ball (0:X₀) ρ,
         ContDiffAt ℝ ∞ (pulledEquation D a) v) ∧
       UniformStateC1On (pulledEquation D) N ρ := by
@@ -135,12 +136,16 @@ theorem exists_ordinary_closed_uniformC1 (hW : W.PhysicalDomains) :
     ∃ (ρ : ℝ) (_ : 0 < ρ) (N : Set A),
       IsOpen N ∧ base ∈ N ∧
       (∀ a ∈ N, ∀ v ∈ closedBall (0:X₀) ρ,
-        (D).source a v ∈ (Q a.val).region ∧ ContDiffAt ℝ ∞ (pulledEquation D a) v) ∧
+        (D).source a v ∈ (SectionAt a.val).region ∧ ContDiffAt ℝ ∞ (pulledEquation D a) v) ∧
       ∀ a₁ ∈ N, ∀ e > (0:ℝ), ∀ᶠ a in 𝓝[N] a₁,
         ∀ v ∈ closedBall (0:X₀) ρ,
           dist (pulledEquation D a v) (pulledEquation D a₁ v) < e ∧
-          dist (fderiv ℝ (pulledEquation D a) v)
-            (fderiv ℝ (pulledEquation D a₁) v) < e := by
+          dist (fderiv ℝ (E := X₀) (F := Y₀)
+            (fun w : X₀ ↦ pulledEquation (E := Fibre)
+              (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a w) v)
+            (fderiv ℝ (E := X₀) (F := Y₀)
+              (fun w : X₀ ↦ pulledEquation (E := Fibre)
+                (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a₁ w) v) < e := by
   obtain ⟨r,hr,N,hN,hBase,hRegion,hSmooth,hC1⟩ :=
     exists_ordinary_uniformC1 W hw stage c node a₀ hW
   have hBall : closedBall (0:X₀) (r/2) ⊆ ball (0:X₀) r :=

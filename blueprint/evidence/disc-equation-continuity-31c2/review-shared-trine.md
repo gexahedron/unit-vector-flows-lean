@@ -283,3 +283,47 @@ and leave to the separate ordinary reviewer. Audit, the contribution manifest,
 workflow, exporter, common gates, and compiler configuration are byte-identical.
 Run `48178301904` subsequently failed before strict evidence was produced, so
 this addendum grants source-review coverage only, never compiler acceptance.
+
+## Explicit Banach model parameters — 2026-12-08 — source baaa0145
+
+I independently read the immutable TrineLiteral blob at
+`baaa01458d82bf5462be384573518f2f0a6db2e6` and compared it with
+`742ca4265502e8bf353f3b6602fc0a1cd6baf5d3`. The three changes explicitly
+provide `(X := X) (Z := Bkg) (V := Fibre)` at the original domain predicate
+and at the two original Banach equation applications. These are precisely
+the retained weighted source space, trine background feature space, and
+trine arc fibre already determined by the arguments. The domain, equation,
+physical coefficients, continuous readers, nonzero offset, and readback
+identity therefore remain definitionally the same.
+
+This addresses the run `48178301904` timeout while Lean attempted to infer
+the large dependent source space from a late argument. It does not raise a
+heartbeat limit, introduce a helper assumption, weaken the statement, or
+replace a source/target identification. The exact TrineLiteral SHA-256 is
+`594bbecd7a455fc25bac193d3976b8d48b96c122e90ab7d1e6169c60eba820cf`.
+
+The immutable source comparison again shows that the only other proof delta
+is in OrdinaryModel, reviewed separately. Audit, the contribution manifest,
+workflow, exporter, common build gates, and compiler configuration are
+unchanged. This is a source review of the designated new mathematical head;
+its own successful fresh compilation and exhaustive axiom evidence remain
+necessary before acceptance.
+
+## Trine source-notation repair — 2026-12-08
+
+The next TrineLiteral change after
+`baaa01458d82bf5462be384573518f2f0a6db2e6` consistently renames the private
+source-type notation `X` to `Source`. This prevents that notation from capturing
+the named-argument label in `(X := Source)`, which was the exact parser error
+reported by run `48180290456`. I independently compared every changed
+occurrence: the underlying `FaceConformalW1p` type, retained planes, fibre,
+base scale, parameter products, equations and all arguments are identical.
+Only the private spelling changes; no public declaration, assumption, proof
+body, heartbeat limit or audit scope is altered.
+
+The reviewed TrineLiteral SHA-256 is
+`9855083967b6e65fcbce3235f93b5edde7ab2e93f9c360fc2092993d2dd8918c`.
+Run `48180290456` did elaborate OrdinaryModel successfully but failed before
+fresh owned-root receipts. Its packet remains diagnostic evidence only. The
+corresponding Ordinary derivative elaboration repair is independently reviewed
+by the ordinary reviewer; I do not self-certify it here.
