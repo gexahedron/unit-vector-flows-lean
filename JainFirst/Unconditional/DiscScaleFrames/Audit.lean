@@ -1,13 +1,41 @@
 module
 
+public import JainFirst.Unconditional.DiscScaleFrames.CompactCoordinate
+import all JainFirst.Unconditional.DiscScaleFrames.CompactCoordinate
+public import JainFirst.Unconditional.DiscScaleFrames.LocalChart
+import all JainFirst.Unconditional.DiscScaleFrames.LocalChart
+public import JainFirst.Unconditional.DiscScaleFrames.Main
+import all JainFirst.Unconditional.DiscScaleFrames.Main
+public import JainFirst.Unconditional.DiscScaleFrames.OrdinaryFeatures
+import all JainFirst.Unconditional.DiscScaleFrames.OrdinaryFeatures
+public import JainFirst.Unconditional.DiscScaleFrames.OrdinaryProjection
+import all JainFirst.Unconditional.DiscScaleFrames.OrdinaryProjection
+public import JainFirst.Unconditional.DiscScaleFrames.OrdinaryProjectionSmooth
+import all JainFirst.Unconditional.DiscScaleFrames.OrdinaryProjectionSmooth
+public import JainFirst.Unconditional.DiscScaleFrames.OrdinarySourceGauge
+import all JainFirst.Unconditional.DiscScaleFrames.OrdinarySourceGauge
+public import JainFirst.Unconditional.DiscScaleFrames.PhysicalTubeOrdinary
+import all JainFirst.Unconditional.DiscScaleFrames.PhysicalTubeOrdinary
+public import JainFirst.Unconditional.DiscScaleFrames.PhysicalValues
+import all JainFirst.Unconditional.DiscScaleFrames.PhysicalValues
+public import JainFirst.Unconditional.DiscScaleFrames.SourceActual
+import all JainFirst.Unconditional.DiscScaleFrames.SourceActual
+public import JainFirst.Unconditional.DiscScaleFrames.SourceDiagonal
+import all JainFirst.Unconditional.DiscScaleFrames.SourceDiagonal
+public import JainFirst.Unconditional.DiscScaleFrames.SourceFamily
+import all JainFirst.Unconditional.DiscScaleFrames.SourceFamily
+public import JainFirst.Unconditional.DiscScaleFrames.SourceTransport
+import all JainFirst.Unconditional.DiscScaleFrames.SourceTransport
 public import JainFirst.Unconditional.DiscScaleFrames.TargetTransport
 import all JainFirst.Unconditional.DiscScaleFrames.TargetTransport
+public import JainFirst.Unconditional.DiscScaleFrames.TubeTrine
+import all JainFirst.Unconditional.DiscScaleFrames.TubeTrine
 import Lean
 
 /-! Exhaustive actual-origin and standard-three-axiom audit of every owned
 positive-scale disc-frame declaration, including private and generated heads.
 The explicit public API inventory is checked for origin, visibility and kind.
-This initial checkpoint covers target transport; it does not close the action.
+This remains compiler evidence; independent original-contract review is required.
 -/
 
 open Lean Elab Command
@@ -17,6 +45,122 @@ run_cmd do
   let fullEnv := env.setExporting false
   let publicEnv := env.setExporting true
   let scopes : Array (Name × Array (Name × String)) := #[
+    (`JainFirst.Unconditional.DiscScaleFrames.CompactCoordinate, #[
+      (`JainFirst.Unconditional.DiscScaleFrames.continuous_family_of_fixed_compact_tails, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.compactDiscCoordinate, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.compactDiscCoordinate_mem, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.compactDiscCoordinate_finite, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.compactDiscCoordinate_ends, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.compactDiscCoordinate_tails, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.continuous_compactDiscCoordinate, "theorem")]),
+    (`JainFirst.Unconditional.DiscScaleFrames.LocalChart, #[
+      (`JainFirst.Unconditional.DiscScaleFrames.DiscScaleFrameFamily, "inductive"),
+      (`JainFirst.Unconditional.DiscScaleFrames.DiscScaleFrameFamily.source, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.DiscScaleFrameFamily.target, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.DiscScaleFrameFamily.source_base, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.DiscScaleFrameFamily.target_base, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.DiscScaleFrameFamily.target_operator_bounds, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.DiscScaleFrameFamily.physicalValue_continuous, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.DiscScaleFrameFamily.boundary_trace_iff, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.DiscScaleFrameFamily.exists_local_window, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.DiscScaleFrameFamily.map_continuous, "theorem")]),
+    (`JainFirst.Unconditional.DiscScaleFrames.Main, #[
+      (`JainFirst.Unconditional.DiscScaleFrames.ordinaryFrames, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.ordinaryFrames_source_eq, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.trineFrames, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.trineFrames_source_eq, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.original_disc_scale_frames, "theorem")]),
+    (`JainFirst.Unconditional.DiscScaleFrames.OrdinaryFeatures, #[
+      (`JainFirst.Unconditional.DiscScaleFrames.jointPositiveScaleOrdinaryInsertion, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.contDiffOn_jointPositiveScaleOrdinaryInsertion, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.jointPositiveScaleOrdinaryFeatures, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.contDiffOn_jointPositiveScaleOrdinaryFeatures, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.jointPositiveScaleOrdinaryFeatures_eq_actual, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.jointPositiveScaleOrdinaryFeatures_eq_exterior, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.ordinaryPositiveScale_ambient_eq, "theorem")]),
+    (`JainFirst.Unconditional.DiscScaleFrames.OrdinaryProjection, #[
+      (`JainFirst.Unconditional.DiscScaleFrames.ordinaryPositiveScaleTraceLinear, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.ordinaryPositiveScaleTraceLinear_eq_actual, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.ordinaryPositiveScaleHilbertPlane, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.ordinaryPositiveScaleHilbertPlane_eq_actual, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.contDiffOn_ordinaryPositiveScaleTraceVector, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.contDiffOn_ordinaryPositiveScaleHilbertProjection, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.ordinaryPositiveScaleProjection, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.contDiffOn_ordinaryPositiveScaleProjection, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.ordinaryPositiveScaleProjection_fixed_iff, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.ordinaryPositiveScaleProjection_idempotent, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.ordinaryPositiveScaleProjection_eq_exterior, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.ordinaryPositiveScaleProjectionDs, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.contDiffOn_ordinaryPositiveScaleProjectionDs, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.ordinaryPositiveScaleProjectionDs_eq_deriv, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.ordinaryPositiveScaleProjectionDs_eq_zero_exterior, "theorem")]),
+    (`JainFirst.Unconditional.DiscScaleFrames.OrdinaryProjectionSmooth, #[
+      (`JainFirst.Unconditional.DiscScaleFrames.contDiffOn_starProjection_of_spanning, "theorem")]),
+    (`JainFirst.Unconditional.DiscScaleFrames.OrdinarySourceGauge, #[
+      (`JainFirst.Unconditional.DiscScaleFrames.exists_ordinaryPositiveScaleTraceBCF, "theorem"),
+      (`JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW.positiveScaleOrdinarySourcePlanes, "definition"),
+      (`JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW.exists_actual_positiveScaleOrdinarySourceGauge, "theorem")]),
+    (`JainFirst.Unconditional.DiscScaleFrames.PhysicalTubeOrdinary, #[
+      (`JainFirst.Unconditional.DiscScaleFrames.compactOrdinaryInsertion, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.continuous_compactOrdinaryInsertion, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.compactOrdinaryInsertion_mem, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.compactOrdinaryInsertion_finite, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.compactPositiveScaleOrdinaryFeatures, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.continuous_compactPositiveScaleOrdinaryFeatures, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.compactPositiveScaleOrdinaryFeatures_finite, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.compactPositiveScaleOrdinaryFeatures_eq_actual, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.continuous_ordinaryActual_compactTube, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.continuous_retainedOrdinary_compactTube, "theorem")]),
+    (`JainFirst.Unconditional.DiscScaleFrames.PhysicalValues, #[
+      (`JainFirst.Unconditional.DiscScaleFrames.sourceTransport_readValue, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.sourceTransport_physicalValue, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.sourceTransport_boundary_trace_iff, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.measuredValueReader, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.continuous_measuredValueReader, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.transportedPhysicalValue, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.transportedPhysicalValue_readback, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.transportedPhysicalValue_operator_difference, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.continuous_transportedPhysicalValue, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.continuous_transportedPhysicalValue_apply, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.dist_actual_compactValues_le_dist_physicalValues, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.continuous_transportedCompactValues, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.continuous_transportedMap_of_joint_compactTube, "theorem")]),
+    (`JainFirst.Unconditional.DiscScaleFrames.SourceActual, #[
+      (`JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW.actualOrdinarySourceGauge, "definition"),
+      (`JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW.actualOrdinarySourceGauge_exterior, "theorem"),
+      (`JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW.ordinarySourceMap, "definition"),
+      (`JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW.ordinarySourceMap_base, "theorem"),
+      (`JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW.continuous_ordinarySourceMap_reader, "theorem"),
+      (`JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW.exists_ordinarySourceMap_local_bound, "theorem"),
+      (`JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW.actualTrineSourceGauge, "definition"),
+      (`JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW.actualTrineSourceGauge_exterior, "theorem"),
+      (`JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW.trineSourceMap, "definition"),
+      (`JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW.trineSourceMap_base, "theorem"),
+      (`JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW.continuous_trineSourceMap_reader, "theorem"),
+      (`JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW.exists_trineSourceMap_local_bound, "theorem")]),
+    (`JainFirst.Unconditional.DiscScaleFrames.SourceDiagonal, #[
+      (`JainFirst.Unconditional.DiscScaleFrames.exists_continuous_sourceDiagonalProfiles, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.sourceDiagonalAmbient, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.sourceDiagonalInverseAmbient, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.continuous_sourceDiagonalAmbient, "theorem")]),
+    (`JainFirst.Unconditional.DiscScaleFrames.SourceFamily, #[
+      (`JainFirst.Unconditional.DiscScaleFrames.sourceFamilyForwardAmbient, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.sourceFamilyInverseAmbient, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.continuous_sourceFamilyAmbient, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.sourceFamilyMap, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.sourceFamilyMap_base, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.sourceFamilyMap_forwardAmbient, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.sourceFamilyMap_inverseAmbient, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.continuous_sourceFamilyMap_reader, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.norm_sourceFamilyMap_le_ambient, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.norm_sourceFamilyMap_inverse_le_ambient, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.exists_sourceFamilyMap_local_bound, "theorem")]),
+    (`JainFirst.Unconditional.DiscScaleFrames.SourceTransport, #[
+      (`JainFirst.Unconditional.DiscScaleFrames.sourceTransport, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.sourceTransport_native, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.sourceTransport_inverse_native, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.sourceTransport_base, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.sourceTransport_jet_ae, "theorem")]),
     (`JainFirst.Unconditional.DiscScaleFrames.TargetTransport, #[
       (`JainFirst.Unconditional.DiscScaleFrames.targetTransport, "definition"),
       (`JainFirst.Unconditional.DiscScaleFrames.targetTransport_flat_readback, "theorem"),
@@ -27,9 +171,15 @@ run_cmd do
       (`JainFirst.Unconditional.DiscScaleFrames.targetTransport_inverse_norm, "theorem"),
       (`JainFirst.Unconditional.DiscScaleFrames.targetTransport_operator_bounds, "theorem"),
       (`JainFirst.Unconditional.DiscScaleFrames.continuous_inverseTargetTransport_iff, "theorem"),
-      (`JainFirst.Unconditional.DiscScaleFrames.continuous_inverseTargetTransport_of_joint_centre_support, "theorem")])]
-  unless scopes.size == 1 do
-    throwError "Disc nonlinear scale audit must check one implementation origin"
+      (`JainFirst.Unconditional.DiscScaleFrames.continuous_inverseTargetTransport_of_joint_centre_support, "theorem")]),
+    (`JainFirst.Unconditional.DiscScaleFrames.TubeTrine, #[
+      (`JainFirst.Unconditional.DiscScaleFrames.compactTrineFeatures, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.continuous_compactTrineFeatures, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.compactTrineFeatures_eq_actual, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.continuous_actualTrineCompactTube, "theorem"),
+      (`JainFirst.Unconditional.DiscScaleFrames.continuous_retainedTrineCompactTube, "theorem")])]
+  unless scopes.size == 15 do
+    throwError "Disc nonlinear scale audit must check 15 implementation origins"
   let kindOf : ConstantInfo → String := fun info ↦
     match info with
     | .axiomInfo _ => "axiom"
@@ -104,8 +254,8 @@ run_cmd do
       ("private", toJson originPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"DISC_SCALE_FRAMES_ORIGIN {originSummary.compress}"
-  unless checkedPublic.size == 10 do
-    throwError "Disc nonlinear scale audit must check 10 distinct public declaration heads"
+  unless checkedPublic.size == 118 do
+    throwError "Disc nonlinear scale audit must check 118 distinct public declaration heads"
   let summary := Json.mkObj [
     ("origins", toJson checkedOwners.size),
     ("declarations", toJson declarationCount),

@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Unconditional.DiscNonlinear.CompletedFacePositiveScaleCompactTargetContinuity
+import all Mathlib.Data.Real.Basic
 
 /-!
 # Identifications of the original measured disc targets
@@ -55,14 +56,16 @@ theorem targetTransport_base (side : Bool) (node : ℝ) {ε₀ : ℝ}
     (hε₀ : 0 < ε₀) :
     targetTransport (E := E) side node hε₀ hε₀ =
       LinearIsometryEquiv.refl ℝ (Lp E 4 (faceConformalMeasure side node ε₀)) := by
-  ext u
+  apply LinearIsometryEquiv.ext
+  intro u
   exact (faceConformalLpIsometry side node hε₀).symm_apply_apply u
 
 theorem targetTransport_symm (side : Bool) (node : ℝ) {ε₀ ε : ℝ}
     (hε₀ : 0 < ε₀) (hε : 0 < ε) :
     (targetTransport (E := E) side node hε₀ hε).symm =
       targetTransport side node hε hε₀ := by
-  ext u
+  apply LinearIsometryEquiv.ext
+  intro u
   rfl
 
 /-- The identifications agree exactly on every positive-scale overlap;
@@ -72,7 +75,8 @@ theorem targetTransport_trans (side : Bool) (node : ℝ) {ε₀ ε₁ ε₂ : �
     (targetTransport (E := E) side node hε₀ hε₁).trans
         (targetTransport side node hε₁ hε₂) =
       targetTransport side node hε₀ hε₂ := by
-  ext u
+  apply LinearIsometryEquiv.ext
+  intro u
   change (faceConformalLpIsometry side node hε₂).symm
       (faceConformalLpIsometry side node hε₁
         ((faceConformalLpIsometry side node hε₁).symm
