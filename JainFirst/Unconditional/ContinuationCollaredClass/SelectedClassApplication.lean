@@ -1,6 +1,7 @@
 module
 
-public import JainFirst.Unconditional.ContinuationCollaredClass.CutIndependence
+public import JainFirst.Unconditional.ContinuationCollaredClass.ClassIdentification
+public import JainFirst.Unconditional.ContinuationCollaredClass.RetainedCharts
 
 /-!
 # Cut-independent classes for the original selected continuation maps
@@ -102,5 +103,58 @@ theorem selectedContinuation_cutIndependentCappedWindows_of_originalPacketWeight
   refine ⟨caps,hSewn,?_⟩
   exact caps.eventually_cappedWindow_class_eq WB (fun _ ↦ rfl) (fun _ ↦ rfl) hSewn
     Gminus Gplus hMinus hPlus
+
+/-- The actual original-packet construction identifies every late capped
+window with the SAME original unflattened collar and its two explicit full
+end-path correction chains. The endpoint geometry and cap records are
+selected once in their original quantifier order. -/
+theorem selectedContinuation_collaredClassIdentification_of_originalPacketWeight
+    (ordinaryAxes : Dart E → Vec3) {ε : ℝ} (F : TrineAmbient.TrineKleinHilbertHeightFamily ε)
+    (aL : HilbertParameters) {δ : ℝ}
+    (hWeight : OriginalPacketCylindricalWeight hQ W ordinaryAxes F aL δ)
+    (he : edge ∉ s) {forward : Bool}
+    (K : Family G φ edge hRef Up hUp hR WB s axes Datum forward)
+    (input : HamiltonianChord Datum
+      (movingLowerTrack G edge hRef Up hUp WB axes forward chordFinish)
+      (upperBrane edge hR s).support)
+    (output : HamiltonianChord Datum
+      (movingLowerTrack G edge hRef Up hUp WB axes forward chordStart)
+      (upperBrane edge hR s).support) :
+    ∃ (n : ℕ) (ψminus ψplus : PartialDiffeomorph I 𝓘(ℝ, BoundaryCoordinates n)
+      Target (BoundaryCoordinates n) ∞),
+      ∃ (_Gminus : CenteredBoundaryGeometry ψminus (output.val chordStart)
+          (movingLowerTrack G edge hRef Up hUp WB axes forward chordStart)
+          (upperBrane edge hR s).support)
+        (_Gplus : CenteredBoundaryGeometry ψplus (input.val chordStart)
+          (movingLowerTrack G edge hRef Up hUp WB axes forward chordFinish)
+          (upperBrane edge hR s).support),
+      ∀ (c : HilbertParameters)
+        (u : ContinuationStrip (K.family.data c)
+          (movingLowerTrack G edge hRef Up hUp WB axes forward)
+          (fun _ ↦ (upperBrane edge hR s).support) input.val output.val),
+        ∃ caps : FullProductEndpointCaps WB forward u LowerFibre
+          (upperBrane edge hR s).support ψminus ψplus,
+        ∃ hSewn : caps.SewnReadbacks WB,
+        ∃ N : ℕ, ∀ k ≥ N,
+          (caps.cappedWindow WB (fun _ ↦ rfl) (fun _ ↦ rfl) hSewn k).polygonClass =
+            actualCollaredClass WB (continuous_movingBoundaryClock forward) u
+              LowerFibre (upperBrane edge hR s).support (fun _ ↦ rfl) (fun _ ↦ rfl) +
+            actualCollarEndCorrection WB (continuous_movingBoundaryClock forward) u
+              LowerFibre (upperBrane edge hR s).support (fun _ ↦ rfl) (fun _ ↦ rfl) 1 -
+            actualCollarEndCorrection WB (continuous_movingBoundaryClock forward) u
+              LowerFibre (upperBrane edge hR s).support (fun _ ↦ rfl) (fun _ ↦ rfl) 0 := by
+  obtain ⟨n,ψminus,ψplus,⟨Gminus⟩,⟨Gplus⟩,hCaps⟩ :=
+    selectedContinuation_fullEndpointCapsWithGeometry_of_originalPacketWeight hQ W s p b
+      ordinaryAxes F aL hWeight he K input output
+  refine ⟨n,ψminus,ψplus,Gminus,Gplus,fun c u ↦ ?_⟩
+  obtain ⟨caps⟩ := hCaps c u
+  have hMinus := Native.Gluing.chord_constant_of_zeroHamiltonian Datum
+    (retainedData_hamiltonian_zero hQ W s p b) output
+  have hPlus := Native.Gluing.chord_constant_of_zeroHamiltonian Datum
+    (retainedData_hamiltonian_zero hQ W s p b) input
+  let hSewn := caps.sewn_readbacks WB hMinus hPlus (fun _ ↦ rfl) (fun _ ↦ rfl)
+  refine ⟨caps,hSewn,?_⟩
+  exact caps.eventually_cappedWindow_class_identification WB
+    (fun _ ↦ rfl) (fun _ ↦ rfl) hSewn Gminus Gplus hMinus hPlus
 
 end JainFirst.Pairwise.NativeCylindricalSelectedComparison

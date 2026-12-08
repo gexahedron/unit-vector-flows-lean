@@ -89,7 +89,7 @@ def joinSquareFamily (F G : C(P × Square, Y))
 theorem joinSquareFamily_left (F G : C(P × Square, Y))
     (hseam : ∀ p t, F (p, (1, t)) = G (p, (0, t))) (p : P) (t : ChordInterval) :
     joinSquareFamily F G hseam (p, (0, t)) = F (p, (0, t)) := by
-  simp [joinSquareFamily]
+  norm_num [joinSquareFamily]
 
 theorem joinSquareFamily_right (F G : C(P × Square, Y))
     (hseam : ∀ p t, F (p, (1, t)) = G (p, (0, t))) (p : P) (t : ChordInterval) :

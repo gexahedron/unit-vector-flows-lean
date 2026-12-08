@@ -20,7 +20,7 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationCollaredClass
 
-open Floer Floer.V4
+open Floer
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

@@ -90,8 +90,10 @@ def compactTailRadialFamily : C(CI × Square, M) where
 
 @[simp] theorem compactTailRadialFamily_one (s t : CI) :
     compactTailRadialFamily G F hsource hsmall (1,(s,t)) = F (s,t) := by
-  simp only [compactTailRadialFamily, ContinuousMap.coe_mk, compactTailBlend,
-    Set.Icc.coe_one, sub_self, zero_smul, zero_add, one_smul]
+  change ψ.symm ((1 - (1 : ℝ)) •
+    (Real.smoothTransition (s : ℝ) • ψ (F (1,t))) +
+    (1 : ℝ) • ψ (F (s,t))) = _
+  simp only [sub_self, zero_smul, zero_add, one_smul]
   exact ψ.left_inv (hsource s t)
 
 /-- Every intermediate cap fixes the original full attaching path. -/

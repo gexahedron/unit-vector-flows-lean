@@ -42,7 +42,9 @@ def physicalWindowCoordinate (a b : ℝ) : C(CI,CI) where
 
 @[simp] theorem physicalWindowCoordinate_one (a b : ℝ) :
     physicalWindowCoordinate a b 1 = stripParameter b := by
-  simp [physicalWindowCoordinate]
+  change stripParameter (a + (b - a) * (1 : ℝ)) = stripParameter b
+  apply congrArg stripParameter
+  ring
 
 /-- A physical negative clock plateau extends over its original compact
 endpoint.  The endpoint value is retained explicitly. -/

@@ -125,12 +125,13 @@ theorem actualSewnCompactTailFamily_finish (s t : CI) :
       actualCollaredSquare W hclock u L hLower
         (r s,chordParameter (endpointSewnParameter t))
   rw [actualCollaredSquare_flattened,endpointSewnPath_parameter,he]
-  congr 2
-  apply congrArg (fun z ↦ u.map (r s,z))
-  apply Subtype.ext
-  simp only [sewnRawInterval,ContinuousMap.coe_mk,chordParameter]
-  rw [projIcc_of_mem zero_le_one
-    ⟨Real.smoothTransition.nonneg _,Real.smoothTransition.le_one _⟩]
+  have hraw : sewnRawInterval t =
+      chordParameter (Real.smoothTransition (2 * (t : ℝ) - 1)) := by
+    apply Subtype.ext
+    simp only [sewnRawInterval,ContinuousMap.coe_mk,chordParameter]
+    rw [projIcc_of_mem zero_le_one
+      ⟨Real.smoothTransition.nonneg _,Real.smoothTransition.le_one _⟩]
+  rw [hraw]
 
 /-- The endpoint at τ=0 is the prescribed physical radial cap at its
 original attaching slice, with precisely the original sewing formula. -/
