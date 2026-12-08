@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Unconditional.DiscScaleFrames.SourceTransport
 public import JainFirst.Unconditional.DiscScaleFrames.SourceDiagonal
+import all Mathlib.Basic.Real.Basic
 
 /-!
 # Continuous actual measured source families and local inverse bounds
@@ -15,7 +16,7 @@ a uniform comparison at zero scale or an extra boundedness premise.
 
 @[expose] public noncomputable section
 
-open Filter Function Manifold MeasureTheory Set
+open Filter Function Manifold MeasureTheory Set TauCeti
 open scoped ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.DiscScaleFrames

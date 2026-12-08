@@ -4,6 +4,7 @@ public import JainFirst.Unconditional.DiscScaleFrames.SourceFamily
 public import JainFirst.Unconditional.DiscScaleFrames.TargetTransport
 public import JainFirst.Unconditional.DiscScaleFrames.PhysicalValues
 public import JainFirst.Unconditional.DiscNonlinear.CompletedFaceMeasuredPhysicalBall
+import all Mathlib.Basic.Real.Basic
 
 /-!
 # A retained positive-scale frame family and an actual common source ball

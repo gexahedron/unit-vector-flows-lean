@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Native.StripAnalysis.StripPlaneProjection
+import TauCeti.Analysis.InnerProductSpace.Adjoint
 
 /-!
 # Orthogonal projection from a jointly smooth finite spanning family

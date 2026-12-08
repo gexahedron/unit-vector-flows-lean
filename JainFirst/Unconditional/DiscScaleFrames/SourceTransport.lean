@@ -14,7 +14,7 @@ weight, nor physical section is selected again.
 
 @[expose] public noncomputable section
 
-open Function Manifold MeasureTheory Set
+open Function Manifold MeasureTheory Set TauCeti
 open scoped ContDiff ENNReal Manifold
 
 namespace JainFirst.Unconditional.DiscScaleFrames

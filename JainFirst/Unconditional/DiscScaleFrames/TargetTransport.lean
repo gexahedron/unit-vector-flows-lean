@@ -1,7 +1,7 @@
 module
 
 public import JainFirst.Unconditional.DiscNonlinear.CompletedFacePositiveScaleCompactTargetContinuity
-import all Mathlib.Data.Real.Basic
+import all Mathlib.Basic.Real.Basic
 
 /-!
 # Identifications of the original measured disc targets
@@ -103,12 +103,8 @@ theorem targetTransport_operator_bounds (side : Bool) (node : ℝ) {ε₀ ε : �
     ‖(targetTransport (E := E) side node hε₀ hε).toContinuousLinearEquiv.toContinuousLinearMap‖ ≤ 1 ∧
       ‖(targetTransport (E := E) side node hε₀ hε).symm.toContinuousLinearEquiv.toContinuousLinearMap‖ ≤ 1 := by
   constructor
-  · apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-    intro u
-    simpa only [one_mul] using le_of_eq (targetTransport_norm side node hε₀ hε u)
-  · apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-    intro u
-    simpa only [one_mul] using le_of_eq (targetTransport_inverse_norm side node hε₀ hε u)
+  · exact (targetTransport (E := E) side node hε₀ hε).toLinearIsometry.norm_toContinuousLinearMap_le
+  · exact (targetTransport (E := E) side node hε₀ hε).symm.toLinearIsometry.norm_toContinuousLinearMap_le
 
 /-- Continuity in the retained target trivialization is precisely
 continuity after the actual density reader.  The target states may vary

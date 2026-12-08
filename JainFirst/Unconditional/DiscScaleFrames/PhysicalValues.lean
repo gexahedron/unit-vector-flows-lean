@@ -4,6 +4,7 @@ public import JainFirst.Unconditional.DiscScaleFrames.SourceTransport
 public import JainFirst.Unconditional.DiscNonlinear.CompletedFaceActualGaugePhysicalValue
 public import JainFirst.Floer.V4.PairExistence.SpatialStripMapTopology
 import all JainFirst.Native.SliceStationaryStrips
+import all Mathlib.Basic.Real.Basic
 
 /-!
 # Continuous physical values of the same transported completed sources

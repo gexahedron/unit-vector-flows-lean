@@ -5,6 +5,7 @@ public import JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceConformalS
 public import JainFirst.Pairwise.TrineSpatialGluingGaugeJetOperators
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.Order.ProjIcc
+import all Mathlib.Basic.Real.Basic
 
 /-!
 # Norm-continuous conformal encodings at positive disc scales
@@ -102,7 +103,11 @@ theorem exists_continuous_sourceDiagonalProfiles (side : Bool) (node : ℝ) :
         B a z = faceJetDiagonal (faceSqrtFactor side node a.val z)⁻¹) := by
   let K := Icc (-(|node|+1)) (|node|+1) × Icc (0:ℝ) 1
   let i (q : αp × K) : ℝ × Pt := (q.1.val,(q.2.1.val,q.2.2.val))
-  have hi : Continuous i := by fun_prop
+  have hi : Continuous i := by
+    dsimp only [i,K]
+    exact (continuous_subtype_val.comp continuous_fst).prodMk
+      ((continuous_subtype_val.comp (continuous_fst.comp continuous_snd)).prodMk
+        (continuous_subtype_val.comp (continuous_snd.comp continuous_snd)))
   have hiM (q : αp × K) : i q ∈ positiveScaleClosedStrip :=
     ⟨q.1.property,q.2.2.property⟩
   let k (q : αp × K) := faceSqrtFactor side node q.1.val (q.2.1.val,q.2.2.val)
@@ -118,7 +123,8 @@ theorem exists_continuous_sourceDiagonalProfiles (side : Bool) (node : ℝ) :
     exact (hk.smul continuous_const).add ((hk.inv₀ hk₀).smul continuous_const)
   have hK (a : αp) (s y : ℝ) (hs : (1:ℝ)/4 ≤ |s-node|) :
       faceSqrtFactor side node a.val (s,y) = 1 := by
-    simp only [faceSqrtFactor,faceSourceFactor_eq_one_of_far side node a.val hs,Real.sqrt_one]
+    simp only [faceSqrtFactor,
+      faceSourceFactor_eq_one_of_far side node a.val (z := (s,y)) hs,Real.sqrt_one]
   obtain ⟨D,hDc,hDr⟩ := exists_continuous_boundedStripProfile node
     (fun (a : αp) z ↦ (faceJetDiagonal (faceSqrtFactor side node a.val z) : Op)) hD
     (fun a s t y hs ht ↦ by rw [hK a s y hs,hK a t y ht])

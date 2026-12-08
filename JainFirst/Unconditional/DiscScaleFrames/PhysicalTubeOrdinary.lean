@@ -5,6 +5,7 @@ public import JainFirst.Unconditional.DiscScaleFrames.OrdinaryFeatures
 public import JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW
 import all JainFirst.Pairwise.MixedStageCompatibleCoreSpatialTube
 import all JainFirst.Native.SliceStationaryStrips
+import all Mathlib.Basic.Real.Basic
 
 /-!
 # Joint continuity of the actual retained ordinary disc tubes
@@ -141,7 +142,8 @@ theorem compactPositiveScaleOrdinaryFeatures_eq_actual
     change jointPositiveScaleOrdinaryFeatures R node (ε.val,(s,t)) =
       mixedStageCompatibleCoreSpatialFeatures G Aₛ (ordinaryDiscFaceCore b node ε.property)
         (R.transport node ε.val ε.property) (stripParameter s,chordParameter (t : ℝ)) at h
-    rwa [projIcc_of_mem zero_le_one t.property] at h
+    have ht : chordParameter (t : ℝ) = t := projIcc_of_mem zero_le_one t.property
+    rwa [ht] at h
   exact congrFun hEq q
 
 /-- The original ordinary compact tube is continuous jointly in every
@@ -165,6 +167,9 @@ theorem continuous_ordinaryActual_compactTube
   intro d
   apply continuous_induced_rng.2
   refine ((continuous_apply d).comp hAmbient).congr fun p ↦ ?_
+  change mixedStageCompatibleCoreSpatialAmbient G φ Aₛ
+    (ordinaryDiscFaceCore b node ε₀.property)
+    (compactPositiveScaleOrdinaryFeatures R node (p.1,p.2.1),p.2.2) d = _
   rw [ordinaryPositiveScale_ambient_eq (b := b) node hH
     ε₀.val ε₀.property p.1.val p.1.property]
   rw [compactPositiveScaleOrdinaryFeatures_eq_actual R node hH]

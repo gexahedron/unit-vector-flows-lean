@@ -3,6 +3,7 @@ module
 public import JainFirst.Unconditional.DiscScaleFrames.SourceFamily
 public import JainFirst.Unconditional.DiscScaleFrames.OrdinarySourceGauge
 public import JainFirst.Unconditional.DiscNonlinear.CompletedTrineFacePositiveScaleSourceGaugeW
+import all Mathlib.Basic.Real.Basic
 
 /-!
 # Source scale frames on every original face of the same W

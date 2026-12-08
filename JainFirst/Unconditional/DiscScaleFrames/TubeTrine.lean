@@ -5,6 +5,7 @@ public import JainFirst.Unconditional.DiscNonlinear.CompletedTrineFacePositiveSc
 public import JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceUniformFibreCore
 public import JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW
 import all JainFirst.Native.SliceStationaryStrips
+import all Mathlib.Basic.Real.Basic
 
 /-!
 # Continuity of the literal retained local-S tube
@@ -58,7 +59,7 @@ theorem continuous_compactTrineFeatures : Continuous (compactTrineFeatures R nod
       R.fixedLift i (p.2.2,compactDiscCoordinate side node p.1 p.2)) :=
     (R.fixedLift_smooth i).continuousOn.comp_continuous hi
       (fun p ↦ ⟨p.2.2.property,compactDiscCoordinate_mem side node p.1 p.2⟩)
-  exact (nativeTrineFeatureReadout (x.val chordStart)).contDiff.continuous.comp
+  exact (nativeTrineFeatureReadout (x.val chordStart)).continuous.comp
     (ht.prodMk (continuous_pi hr))
 
 /-- The compact features coincide with the original retained matrices and
@@ -82,10 +83,13 @@ theorem compactTrineFeatures_eq_actual (hεL : 0 < εL) (hπ : εL < Real.pi)
     apply he.equalizer hc hr
     funext p
     obtain ⟨s,t⟩ := p
+    change compactTrineFeatures R node (ε,(stripParameter s,t)) =
+      (trineSpatialFeatures (TrineFace.preglue b node ε.property)
+        (R.transport node ε.val ε.property)) (stripParameter s,t)
     have ht : chordParameter (t : ℝ) = t := projIcc_of_mem zero_le_one t.property
     have h := jointPositiveScaleTrineFeatures_eq_actual R node hεL hπ
       ε.val ε.property (s,(t : ℝ)) t.property
-    simpa only [e,Prod.map_apply,id_eq,compactTrineFeatures,compactDiscCoordinate_finite,
+    simpa only [compactTrineFeatures,compactDiscCoordinate_finite,
       jointPositiveScaleTrineFeatures,trineSpatialResidualFeatureMap,ht] using h
   exact congrFun hEq q
 
@@ -126,7 +130,9 @@ theorem continuous_actualTrineCompactTube (hεL : 0 < εL) (hπ : εL < Real.pi)
     rw [hRead]
     exact trineSpatialInclusion_mem_ambientOpen _
   have hn := contMDiffOn_trineSpatialNormalize.continuousOn.comp_continuous hc hIn
-  exact hn.congr (fun p ↦ by rw [hRead,trineSpatialNormalize_inclusion])
+  exact hn.congr (fun p ↦ by
+    change trineSpatialNormalize (A p) = _
+    rw [hRead,trineSpatialNormalize_inclusion])
 
 end ActualTransport
 
