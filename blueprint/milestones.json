@@ -16629,7 +16629,7 @@
       "assumptions": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The zeros are those of the one coherent family C of strip-gluing--stage-coherent-corrections, selected once before any of its properties is proved; a later neck restricts this same family. The conclusion concerns the exact zeros of C and their literal maps and is obtained by applying the recovery results to them; nothing is inherited from the published pointwise family allStageCorrectionFamily, whose statements and proofs stay as they are. Retain the original two components and shifts; the convergence holds along every sequence of neck lengths from N on tending to infinity, with the same zeros of C, without a new recovery or a subsequence."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "collar-coverage",
       "group": "Nonlinear gluing",
       "paper": "foundations",
@@ -16643,19 +16643,23 @@
         "ordinary-low-dimensional-compactification--chain-native-convergence",
         "gluing-convergence--stage-coherent-physical-jets",
         "gluing-convergence--trine-coherent-physical-jets",
-        "gluing-convergence--stage-coherent-total-energy",
-        "gluing-convergence--trine-coherent-total-energy",
-        "strip-gluing--stage-coherent-class-addition",
-        "strip-gluing--trine-coherent-class-addition"
+        "collar-coverage--native-strip-convergence"
       ],
       "files": [
         "JainFirst/Unconditional/Extraction/UnaryStability.lean",
         "JainFirst/NativeInterface/V2/UnaryStripRealizationGeometry.lean",
         "JainFirst/Unconditional/Extraction/StripChainExtraction.lean",
-        "JainFirst/NativeInterface/V2/Boundary.lean"
+        "JainFirst/NativeInterface/V2/Boundary.lean",
+        "JainFirst/Unconditional/BrokenCollarFullConvergence/Generic.lean",
+        "JainFirst/Unconditional/BrokenCollarFullConvergence/Neck.lean",
+        "JainFirst/Unconditional/BrokenCollarFullConvergence/Stage.lean",
+        "JainFirst/Unconditional/BrokenCollarFullConvergence/Trine.lean",
+        "JainFirst/Unconditional/BrokenCollarFullConvergence/Consumer.lean",
+        "JainFirst/Unconditional/BrokenCollarFullConvergence/Audit.lean",
+        "JainFirst/Unconditional/BrokenCollarFullConvergence/AuditScan.lean"
       ],
-      "evidence": "Open. Apply the shared strip-chain/native-convergence bridge to the coherent physical jets, separating shifts, exact total energies and class additions. fullConverges_stripChain_of_stripJet in JainFirst/Unconditional/Extraction/StripChainExtraction.lean and unaryComponentStable_of_markedStripData in JainFirst/Unconditional/Extraction/UnaryStability.lean supply the generic machinery. The remaining application must use the actual native geometry of Q and identify the resulting two-level chain with its designated positiveFaceBuilding. Do not construct a second generic extraction bridge.",
-      "assumptions": "Q is the originally selected S or P(s), including the base stage. Use its native geometry and unary strip identification from ordinary-low-dimensional-compactification--native-geometry, the SAME chosen broken collar, coherent recoveries, full chords and component representatives. The target is the published positive face building of that very pair. This action proves only parameter tending to zero implies FullConverges."
+      "evidence": "Formalized on 8 Dec 2026 in JainFirst/Unconditional/BrokenCollarFullConvergence/. fullConverges_retained_stage (Stage.lean:277), fullConverges_retained_baseStage (Stage.lean:333) and fullConverges_retained_trine (Trine.lean:272): for every member of the complete carriers and every parameter sequence t_m → 0 of the collar, the fills (stageCollarConfiguration (Stage.lean:241), trineCollarConfiguration (Trine.lean:243)) of the recoveries at neck 1/t_m FullConverge to the published positive face building of the pair's isolated face, which is the class of the two-level strip chain of the orbit representatives. Generic forms for every configuration sequence whose native strip is the recovery: fullConverges_stage_collar (Stage.lean:90), fullConverges_trine_collar (Trine.lean:96); quotient forms for every represented sequence: nativeConv_stage_collar (Stage.lean:170), nativeConv_trine_collar (Trine.lean:175). Core: fullConverges_isolatedFace_of_chartJets (Generic.lean:219) applies the shared chain bridge fullConverges_stripChain_of_stripJet, with centres −R_m + α and R_m + β, to the coherent physical jets moved through fixed translations; values in the target come from the chartwise transfer with two-point charts; energy and class are the collar's exact addition fields. Fit with the published converse on the same objects: stage_collar_parameter_tendsto_iff_nativeConv (Consumer.lean:67) and trine_collar_parameter_tendsto_iff_nativeConv (Consumer.lean:124) (a fit check, not the consumer action). Builds: seven leanq receipts of 8 Dec 2026, all exit 0; check_receipts.py: all match. Audit.lean (32 guards) and AuditScan.lean (54 constants) find only propext, Classical.choice and Quot.sound. Independent statement review: referee bcfref with its own compiled check: evidence/broken-collar-full-convergence-referee.md.",
+      "assumptions": "Q is the originally selected S or P(s), every s including ∅, on the retained native geometry of ordinary-low-dimensional-compactification--native-geometry with its marked strip data and component stability. The collar is the chosen collar family of the one coherent correction family (the ordinary and trine fields of the selected common collar family); the theorems hold for every such collar. Its recoveries, full chords and component representatives are used unchanged, with the collar's own nonstationarity and exact energy and class addition. For S, the positivity of the original rate, retained by the original selection and required by the coherent physical-jet theorem, is a hypothesis. The target is the published positive face building of the isolated face of the pair's two isolated classes, for every mark and every J; its levels are the orbit representatives of the two classes, fixed translates of the designated representatives. The configurations representing the collar points are those whose native strip is the recovery (the fills at any mark included), and, in the quotient form, every represented sequence. This action proves only that the parameter tending to zero implies full convergence; the converse, arbitrary per-m reparametrized representatives and the disc collars are not part of it."
     },
     {
       "status": "proved",

@@ -22265,9 +22265,10 @@
       ]
     },
     "collar-coverage--broken-collar-full-convergence": {
-      "nodeSha256": "9908d82fc59777e2851fffdf50ba2e542b80e67e3b8707f79c3b468271bbf733",
+      "nodeSha256": "c5aedebcabc4ee06d150bc9ca84618c7c952c459398e339d5b27917b820f7a21",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprintSplit025",
+        "brokenCollarFullConvergence"
       ],
       "sourceChecks": [
         {
@@ -22283,6 +22284,41 @@
           "line": 406,
           "materialHypotheses": "Definition: the native full convergence that is the conclusion.",
           "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/BrokenCollarFullConvergence/Generic.lean",
+          "declaration": "fullConverges_isolatedFace_of_chartJets",
+          "line": 219,
+          "materialHypotheses": "Explicit strip data, compact target with two-point charts, isolated classes with representatives, chart jets of the two translates, energy and class of the sequence.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/BrokenCollarFullConvergence/Stage.lean",
+          "declaration": "fullConverges_retained_stage",
+          "line": 277,
+          "materialHypotheses": "A member of the all-stage carrier, a collar of the coherent family, a parameter sequence tending to zero.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/BrokenCollarFullConvergence/Stage.lean",
+          "declaration": "fullConverges_retained_baseStage",
+          "line": 333,
+          "materialHypotheses": "The same for the base stage.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/BrokenCollarFullConvergence/Trine.lean",
+          "declaration": "fullConverges_retained_trine",
+          "line": 272,
+          "materialHypotheses": "A member of the local carrier, its collar family, a positive original rate, a parameter sequence tending to zero.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/BrokenCollarFullConvergence/Stage.lean",
+          "declaration": "nativeConv_stage_collar",
+          "line": 170,
+          "materialHypotheses": "The representation hypothesis of the published converse and the parameter sequence tending to zero.",
+          "role": "proof"
         }
       ]
     },
@@ -28285,7 +28321,7 @@
       ]
     }
   },
-  "activeEdgeCount": 2320,
+  "activeEdgeCount": 2317,
   "activeNodeCount": 791,
   "actualContinuationEndpointAttachments19401": {
     "date": "2026-12-07",
@@ -59863,7 +59899,14 @@
     "JainFirst/Unconditional/DesignatedIndexTwoFaces/Classwise.lean": "619c74312a18c239b080b4f66ec9cc17deddbf7b7d2dd67c48b406e5422dcf06",
     "JainFirst/Unconditional/DesignatedIndexTwoFaces/Core.lean": "0a8e654085411e76bf94b9e49cd2f7b5c100b97866c3db90c6bcae9995efa284",
     "JainFirst/Unconditional/DesignatedIndexTwoFaces/RetainedStage.lean": "6cd4f9a895a4e60adc549244379807d8e7e88e3d3f18f68be8274785adb07293",
-    "JainFirst/Unconditional/DesignatedIndexTwoFaces/RetainedTrine.lean": "7b5017d25f690d69e30eb23858b5a175abac685d70ec59f56fe95d468b8075f7"
+    "JainFirst/Unconditional/DesignatedIndexTwoFaces/RetainedTrine.lean": "7b5017d25f690d69e30eb23858b5a175abac685d70ec59f56fe95d468b8075f7",
+    "JainFirst/Unconditional/BrokenCollarFullConvergence/Generic.lean": "f4a8877ff540557b22c211f321342b713848a1b989eac124ff223f3ae3942c09",
+    "JainFirst/Unconditional/BrokenCollarFullConvergence/Neck.lean": "f32b937016faa6c7059754c903fa939e429a995d86b03774aa001672bd5e75d3",
+    "JainFirst/Unconditional/BrokenCollarFullConvergence/Stage.lean": "15c16f8000f139c96a2fb2acbc075fe295caa3c1000f92bd66d7f2a2b5332965",
+    "JainFirst/Unconditional/BrokenCollarFullConvergence/Trine.lean": "b892dc5dae940cd66c32d80fa0bd16fd50c1e193b9eb7dcfb6c144108287fd18",
+    "JainFirst/Unconditional/BrokenCollarFullConvergence/Consumer.lean": "0befc32f935670eb53ef875c6626df3c3f41d99569c5eecc1dec84ea62a8dbe9",
+    "JainFirst/Unconditional/BrokenCollarFullConvergence/Audit.lean": "2a54058b0bdda7a4514cc595caefa258acf94fa23819047246e99e4f473f513b",
+    "JainFirst/Unconditional/BrokenCollarFullConvergence/AuditScan.lean": "ea4a3cc6ed790091dfb4e0e59312957e33ab2e943115b9bf446a43be4647b9a6"
   },
   "stageCoherentCorrections": {
     "date": "2026-12-06",
@@ -60080,8 +60123,8 @@
     "previousRecords": "atomic/history/stationary-index-zero-before.json"
   },
   "statusCounts": {
-    "proved": 578,
-    "open": 210,
+    "proved": 579,
+    "open": 209,
     "conditional": 3
   },
   "trineCoherentCorrections": {
@@ -60652,5 +60695,25 @@
     "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the nine new modules under JainFirst/Unconditional/DiscFaceBuildings/ (check_receipts.py: all match); no sorry, axiom, native_decide or unsafe; enforced axiom guards for every public declaration (Audit: 127 guards) and an exhaustive scan of every constant, private and generated included (AuditScan: 197 constants); only propext, Classical.choice and Quot.sound occur. The referee's compiled check passed.",
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/disc-face-buildings-before.json"
+  },
+  "brokenCollarFullConvergence": {
+    "date": "2026-12-08",
+    "request": "Owner, 8 Dec 2026 (standing goal): \"Formalize some more actions (to formalized state) (checking of course that we formalize what is needed for the full formalization of the proof), update blueprint, commit and push.\" The existing Open action collar-coverage--broken-collar-full-convergence is closed as it is recorded; no action is added and none is split. Arrows follow the proof (owner, 7 Dec 2026: \"blueprint should correspond to paper, to the proof, you must know need we arrow or not\").",
+    "actions": [
+      "collar-coverage--broken-collar-full-convergence"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "collar-coverage--broken-collar-full-convergence is Formalized: for every contributing broken pair of the complete carriers (all stages, the base stage, the local datum), every collar of the one coherent correction family and every parameter sequence tending to zero, the native configurations of the collar points FullConverge to the published positive face building of the pair. Inputs corrected to the proof: removed gluing-convergence--stage-coherent-total-energy, gluing-convergence--trine-coherent-total-energy, strip-gluing--stage-coherent-class-addition, strip-gluing--trine-coherent-class-addition (they enter only through the collar's exact energy and class fields); added collar-coverage--native-strip-convergence.",
+    "arrowsAdded": -3,
+    "statusCountsBefore": {
+      "proved": 578,
+      "open": 210,
+      "conditional": 3
+    },
+    "reviewBasis": "Independent statement referee bcfref with its own compiled check (research/agents/weight_actions/brokencollarfull/REFEREE-RECORD.md, tracked copy blueprint/evidence/broken-collar-full-convergence-referee.md).",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the seven new modules under JainFirst/Unconditional/BrokenCollarFullConvergence/ (check_receipts.py: all match); no sorry, axiom, native_decide or unsafe; enforced axiom guards for every public declaration (Audit: 32 guards) and an exhaustive scan (AuditScan: 54 constants); only propext, Classical.choice and Quot.sound occur. The referee's compiled check passed.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/broken-collar-full-convergence-before.json"
   }
 }
