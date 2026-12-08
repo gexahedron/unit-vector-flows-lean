@@ -78,6 +78,8 @@ The third scoped run, `48174137767`, compiled `ClosedDifference` and exposed a p
 
 The fourth scoped incremental run, `48177450542`, compiled `CappedMaslov` and exposed ambiguous short names in the two selected applications. The reviewer checked the exact qualification of `movingLowerTrack`, `movingBoundaryClock` and the endpoint clock lemma to `Pairwise.NativeCylindricalSelectedComparison`. These are the definitions in `NativeCylindricalSelectedComparisonGeometry.lean` used by the accepted PR #117 `SelectedClassApplication.lean` and `SelectedRelativeClassApplication.lean`, whose own namespace resolves these short names locally even though `Unconditional.ContinuationData` is also open. The full lower support, profile clock, original datum, native family, endpoint charts, selected base parameters and all independent comparison/relative choices are unchanged. Both refreshed selected-source hashes below bind only this name-resolution repair; the observed incremental success is still not a fresh strict or exhaustive-audit verdict.
 
+The fifth scoped incremental run, `48178970534`, compiled `SelectedApplication` and found that `SelectedRelativeApplication` could not unfold the non-exposed definition `ContinuationData.AgreesOnSlice`. The reviewer checked the sole added line, `import all JainFirst.Pairwise.ContinuationChartCaps`, against the identical direct import in the accepted PR #117 `SelectedRelativeClassApplication`. That definition is exactly the existing conjunction of literal Hamiltonian and almost-complex-structure agreement on a slice. The repair supplies its definition to the two existing tail proofs; it changes no theorem, hypothesis, exact tail datum or witness, and the import-all is not publicly re-exported. The updated relative-source hash below records this source-only repair, with strict compiler and audit acceptance still pending.
+
 ## Reviewed bytes
 
 Paths below are relative to `JainFirst/Unconditional/ContinuationCollaredMaslov/`. Changes to a theorem's statement, witness selection or proof argument require another source review. The consumer is separately authored review code and must itself be freshly compiled and included in the origin audit.
@@ -89,5 +91,5 @@ Paths below are relative to `JainFirst/Unconditional/ContinuationCollaredMaslov/
 | GeometricMaslov.lean | `2d9ae4c1a8f1edb5f9803e5297c6898469d45ab23d4ba31f3565ff425c38c127` |
 | CappedMaslov.lean | `a2fd0175c1582f4f06c7ea10331e7fdf02f4464a769936328d4f360cc9697c55` |
 | SelectedApplication.lean | `f29636f65c2699f358d6808264814b16f437371058947a89a31cbb20c0a295a6` |
-| SelectedRelativeApplication.lean | `1a43900947aa432d870e83c2d4b322ea4a5ed770cb28d2c15ab5374a1d195e8d` |
+| SelectedRelativeApplication.lean | `ada6004e16bec49e85868f25aacccbebee2ad702bcc9a6b542737d1a37685008` |
 | Consumer.lean | `5faf120a09f3db64b6362fa8cc7bcb6f6e36500341a1457fb222b85d3ed40b26` |

@@ -3,6 +3,7 @@ module
 public import JainFirst.Unconditional.ContinuationCollaredMaslov.NativeSections
 public import JainFirst.Unconditional.ContinuationCollaredMaslov.CappedMaslov
 public import JainFirst.Unconditional.ContinuationCollaredClass.SelectedRelativeClassApplication
+import all JainFirst.Pairwise.ContinuationChartCaps
 
 /-!
 # Geometric Maslov of the literal two-parameter relative continuation producer
