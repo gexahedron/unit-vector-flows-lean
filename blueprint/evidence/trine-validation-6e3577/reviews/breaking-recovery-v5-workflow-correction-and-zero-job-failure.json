@@ -1,0 +1,96 @@
+{
+  "schema": "trine-breaking-recovery-workflow-correction/v1",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "historical_source_review": {
+    "git_blob": "e5bf2b6ba7686cbff20ea96bbe2e2f9a7decbcda",
+    "sha256": "9c7e70a7add1bc0014414d002249050110f18e4d374c6b60f668ffb3cb80adba",
+    "bytes": 12179,
+    "retained_verbatim": true,
+    "correction": "The original static source review missed that runner.temp is unavailable in a job-level env expression."
+  },
+  "observed_failure": {
+    "run_id": 48016537646,
+    "attempt": 1,
+    "event": "push",
+    "head": "2277458f65d54814ed18e81a7eb51d2c8770a0ad",
+    "path": ".github/workflows/trine-breaking-recovery-6e3577.yml",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-08T08:06:57Z",
+    "updated_at": "2026-12-08T08:06:57Z",
+    "allocated_jobs": 0,
+    "artifacts": 0,
+    "helper_execution_observed": false,
+    "hosted_fixtures_executed": false,
+    "proof_build_executed": false
+  },
+  "source_defect": {
+    "path": ".github/workflows/trine-breaking-recovery-6e3577.yml",
+    "git_blob": "5cf6ca54a5bb3a0a21748d93b88773d538d0fb06",
+    "sha256": "0cdd31f39da348ff836f323c09b30ec2ad0bdfe3db1c18f245399d525461aa4a",
+    "location": "jobs.recover.env.HELPER_PATH",
+    "expression": "${{ runner.temp }}/trine-breaking-recovery-6e3577.py",
+    "rule": "The official context-availability table does not allow the runner context at jobs.<job_id>.env; runner context is available at step env/run instead.",
+    "documentation_url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#context-availability",
+    "documentation_retrieved_utc": "2026-12-08",
+    "exact_github_error_annotation_obtained": false,
+    "diagnosis_limit": "The expression is definitely invalid according to the primary documentation. Its causation of the immediate zero-job failure is an inference, not a quotation of an unavailable annotation."
+  },
+  "expression_context_review": {
+    "complete_occurrences_reviewed": 28,
+    "other_invalid_contexts_found": [],
+    "permitted_uses": [
+      "github in concurrency and job condition",
+      "github, steps and env-compatible expressions in steps",
+      "always() in step conditions",
+      "hyphenated step IDs and output fields"
+    ]
+  },
+  "proof_and_transport_logic_unchanged_by_planned_fix": true,
+  "acceptance": "none; no mathematical gate or actual evidence result is changed",
+  "observed_at_utc": "2026-12-08 08:12:48 UTC",
+  "decision": "PASS_V5_WORKFLOW_CORRECTION_SOURCE_ONLY",
+  "corrected_workflow": {
+    "version": "V5",
+    "path": ".github/workflows/trine-breaking-recovery-6e3577.yml",
+    "git_blob": "d7609d8ec8c7dfca2705dcd4b201d0d1421173a3",
+    "sha256": "5a5963bc672c69caa2f02a1d7cab621b7af276da4a550af7d4ad644113cba7dc",
+    "bytes": 8703,
+    "full_inverse_byte_equality_to_v4": true,
+    "diff": [
+      {
+        "oldLine": 24,
+        "newLine": 24,
+        "removed": [
+          "    env:",
+          "      HELPER_PATH: ${{ runner.temp }}/trine-breaking-recovery-6e3577.py"
+        ],
+        "added": []
+      },
+      {
+        "oldLine": 41,
+        "newLine": 39,
+        "removed": [],
+        "added": [
+          "          export HELPER_PATH=\"$RUNNER_TEMP/trine-breaking-recovery-6e3577.py\""
+        ]
+      },
+      {
+        "oldLine": 58,
+        "newLine": 57,
+        "removed": [],
+        "added": [
+          "          echo \"HELPER_PATH=$HELPER_PATH\" >> \"$GITHUB_ENV\""
+        ]
+      }
+    ]
+  },
+  "unchanged_helper": {
+    "git_blob": "d6dcfaba2231e265d3c69e93dc8a68b98118b05f",
+    "sha256": "3d7efa3aa9c12134cb2031e8b7569626927ac8b4848d29ab24a66114157777ee",
+    "bytes": 38208
+  },
+  "fix_reasoning": "The loader exports HELPER_PATH from RUNNER_TEMP only after a runner exists. It authenticates and writes the exact helper, then appends the same path to GITHUB_ENV for subsequent steps. No GitHub runner expression remains in job-level env. Every remaining GitHub expression was checked against its workflow-key context.",
+  "runtime_status": "V5 not executed at review; successful hosted fixtures and original fresh proof gates remain required.",
+  "launch_blockers": []
+}
