@@ -1,4 +1,4 @@
-name: Validate finite-sum trine breaking pin 6e3577
+name: Validate explicit singleton trine breaking pin 6e3577
 
 on:
   pull_request:
@@ -25,8 +25,8 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - proof: index-two-breaking-fin-sums
-            proof_sha: 08d95cca6762dd6a94581e6ebaefd9f46554eb04
+          - proof: index-two-breaking-explicit-singletons
+            proof_sha: 19550dd17312d6427708f82dd00ecc39daa98d1e
             driver: ci/lean/validate_trine_breaking_6e3577.py
             comparison_base: 890379ceab7bd9013f77a38ec42615c137fe38ae
     name: ${{ matrix.proof }}
@@ -116,6 +116,7 @@ jobs:
           key: lean-v1-${{ steps.key.outputs.value }}-${{ matrix.proof_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             lean-v1-${{ steps.key.outputs.value }}-${{ matrix.proof_sha }}-
+            lean-v1-${{ steps.key.outputs.value }}-08d95cca6762dd6a94581e6ebaefd9f46554eb04-
             lean-v1-${{ steps.key.outputs.value }}-74f9703d2f291f026bfd6a60dcfa5bf624df2700-
             lean-v1-${{ steps.key.outputs.value }}-890379ceab7bd9013f77a38ec42615c137fe38ae-
             lean-v1-${{ steps.key.outputs.value }}-49007d9d917813ecb02bab076f95806765472c1f-47903016041-2
