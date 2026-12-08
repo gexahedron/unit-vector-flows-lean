@@ -312,3 +312,15 @@ The differentiated function is eta-expanded as `fun w : X₀ ↦ pulledEquation 
 All closed-ball quantifiers, radii, neighborhoods, regional conditions, smoothness assertions, value bounds and derivative bounds are unchanged, as is the entire proof body. The shrinking radius remains `r/2`; the derivative remains the actual state Fréchet derivative, controlled in the operator norm of the original source and target. No new hypothesis, witness, public declaration, heartbeat setting or audit change is introduced. I mechanically reversed only this notation rename, private target abbreviation and the two explicit eta-expanded derivative terms; the result exactly matched the previous exported file bytes.
 
 The independent mathematical contract finding is favorable. The repair does not weaken the original equation-continuity action or its uniformity. This addendum does not review my own trine parser repair and does not claim successful compilation of this revision.
+
+## Exact published source binding at `2817737b`
+
+The preceding independent ordinary-source reviews are now bound to published source commit `2817737b05e53ce329d1b6d0672c6894d84675dd`, tree `33f5767ed18cf154729dd6f9c34f235aeb08ea4a`, whose parent is `baaa01458d82bf5462be384573518f2f0a6db2e6`. I read the actual Git blobs at this published commit and compared them byte-for-byte with the reviewed files. The review text through the preceding addendum is itself included in that commit.
+
+| Reviewed ordinary source | SHA-256 at the published head |
+|---|---|
+| `JainFirst/Unconditional/DiscEquationContinuity/OrdinaryBackground.lean` | `6a8d7f1ed13f5b97a7f27916f541f2115b321def0a369e7753afdeff6186802d` |
+| `JainFirst/Unconditional/DiscEquationContinuity/OrdinaryModel.lean` | `bcbeb06df5de2f9a1bd46c978863f40cc910b8fb42b2a6218bfacd5b144870bb` |
+| `JainFirst/Unconditional/DiscEquationContinuity/Ordinary.lean` | `51a304b580f1084c83e2ff281c30ca2734feb7a17db92f113ae4fc1cdc10751f` |
+
+The closed-ball derivative repair is exactly the `51a304b5…` source assessed above. No additional ordinary mathematical delta is hidden by the publication step. Compilation, exhaustive actual-origin audit, and final original-contract acceptance remain pending their own completed evidence; this binding is not a new Lean execution or an approval of my own trine source.

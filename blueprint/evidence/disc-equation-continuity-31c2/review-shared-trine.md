@@ -327,3 +327,48 @@ Run `48180290456` did elaborate OrdinaryModel successfully but failed before
 fresh owned-root receipts. Its packet remains diagnostic evidence only. The
 corresponding Ordinary derivative elaboration repair is independently reviewed
 by the ordinary reviewer; I do not self-certify it here.
+
+The immutable published source for this repair is
+`2817737b05e53ce329d1b6d0672c6894d84675dd`, tree
+`33f5767ed18cf154729dd6f9c34f235aeb08ea4a`, with parent
+`baaa01458d82bf5462be384573518f2f0a6db2e6`. I independently read that
+commit's TrineLiteral blob and verified the exact SHA-256 above. The only
+other proof delta is Ordinary.lean (SHA-256
+`51a304b580f1084c83e2ff281c30ca2734feb7a17db92f113ae4fc1cdc10751f`),
+covered by the separate ordinary reviewer. The full owned-source/control
+comparison confirms unchanged Audit, contribution manifest, exporter,
+workflow, common gates and compiler configuration. The complete shared/trine
+source review therefore applies to this exact published mathematical head;
+successful fresh compiler evidence is still a separate pending requirement.
+
+## Explicit trine equation and proof types — 2026-12-08
+
+After run `48183448389`, I independently reviewed TrineLiteral SHA-256
+`ea877a2f2b04407d5a3997248e656e4cb1f73d0610e854a7790166ea61b624a1`
+against source `2817737b05e53ce329d1b6d0672c6894d84675dd`. The run
+successfully elaborated Ordinary but still timed out at the trine equation
+identity. It failed before fresh owned-root evidence, so it remains diagnostic.
+
+The repair makes the existing model parameter/state pair, physical principal
+and zeroth coefficients, and their already derived smoothness proofs explicitly
+typed. The private `SectionAt` notation expands to exactly the original
+`W.trineMeasured` with the same carrier, side, node and positive scale. The
+literal equation and all value/jet readbacks now receive that family, fibre and
+base scale explicitly. I checked the named parameters against
+`NativeTrineRestoredEquation.equation_ae` and `trineFlatEquation_ae`; their
+explicit parameter, source, background and fibre spaces are identical to the
+previously inferred ones.
+
+The broad initial `dsimp only` is replaced by a typed `change` to the same
+let-bound equality. The smoothness terms remain proofs derived from the same
+coefficient theorem and cylinder inclusion, not additional premises. Both the
+original centre offset and the ordered s/t/zeroth jet terms remain in the full
+pointwise residual; the final almost-everywhere rewrite is unchanged in
+mathematical content. The private names avoid the demonstrated `Q` and `X`
+named-argument parser collisions.
+
+The local `diagnostics` option requests elaborator diagnostics for this theorem.
+It neither changes kernel checking nor raises a heartbeat limit. No public
+head, original hypothesis, mathematical conclusion or audit scope is changed.
+I found no concrete semantic or parser discrepancy in this source delta. Its
+successful exact-source fresh compilation and exhaustive audit remain required.
