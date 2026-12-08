@@ -5841,7 +5841,7 @@
       "assumptions": "Same P, weight δ, retained selected sections and realized base charts as every consumer; the representatives of the complete carrier are such strips. No index-additivity, energy or compactness premise."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "strip-gluing",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -5853,16 +5853,26 @@
         "collar-coverage--broken-collar",
         "ordinary-low-dimensional-compactification--native-geometry",
         "strip-gluing--stage-coherent-class-addition",
-        "strip-gluing--trine-coherent-class-addition"
+        "strip-gluing--trine-coherent-class-addition",
+        "collar-coverage--native-strip-convergence",
+        "ordinary-low-dimensional-compactification--chain-native-convergence"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/UnaryStripRealizationGeometry.lean",
         "JainFirst/NativeInterface/V2/Gluing.lean",
         "JainFirst/NativeInterface/Boundary.lean",
-        "JainFirst/Unconditional/Extraction/PositiveFaceBuildings.lean"
+        "JainFirst/Unconditional/Extraction/PositiveFaceBuildings.lean",
+        "JainFirst/Unconditional/BrokenEndAcceptance/Core.lean",
+        "JainFirst/Unconditional/BrokenEndAcceptance/FibreCollar.lean",
+        "JainFirst/Unconditional/BrokenEndAcceptance/Stage.lean",
+        "JainFirst/Unconditional/BrokenEndAcceptance/Trine.lean",
+        "JainFirst/Unconditional/BrokenEndAcceptance/Consumer.lean",
+        "JainFirst/Unconditional/BrokenEndAcceptance/Selected.lean",
+        "JainFirst/Unconditional/BrokenEndAcceptance/Audit.lean",
+        "JainFirst/Unconditional/BrokenEndAcceptance/AuditScan.lean"
       ],
-      "evidence": "Open. unaryConfigurationModuliHomeomorph is in JainFirst/NativeInterface/V2/UnaryStripRealizationGeometry.lean; OneDimensionalPolygons is defined in JainFirst/Floer/PolygonGluing.lean. Restrict the unary quotient homeomorphism to the class of the coherent recoveries and retain the interval neighbourhood supplied by the collar. The convergence, coverage, Sobolev and identity-frame clauses of NativeEndGluingAcceptance are supplied separately and are assembled by strip-gluing.",
-      "assumptions": "Use the original native geometry of Q and the SAME collar, parameter, coherent recovery and full chords. The class is positiveFace_class of the designated broken face. Any restriction of the collar past a class-addition threshold is made once in the chosen collar construction and shared by every consumer."
+      "evidence": "Formalized on 8 Dec 2026 in JainFirst/Unconditional/BrokenEndAcceptance/ (Core, FibreCollar, Stage, Trine, Selected; Consumer is a fit check whose convergence and coverage hypotheses belong to other actions). stage_brokenEndAcceptance (Stage.lean:280) (every member of AllStageBrokenConfigurations, every stage, ∅ included; base_brokenEndAcceptance (Stage.lean:318)), trine_brokenEndAcceptance (Trine.lean:285) and common_brokenEndAcceptance (Selected.lean:82) (on the chosen CommonCollarFamily at its common neck) hold with no hypothesis beyond the data. The class-fibre collar stageRetainedCollar (Stage.lean:222) / trineRetainedCollar (Trine.lean:234) (structure ClassFibreCollar (FibreCollar.lean:52)) on Stage.geometry G φ P b.stage / Trine.geometry F a has the collar's own interval Ioo 0 (1/K.neck). Its chart is a homeomorphism onto an open subset of OneDimensionalPolygons, with the native subspace topology, in the class (positiveFaceBuilding … isolatedFace …).class given by positiveFace_class of the designated face. At every t the point is the inverse quotient homeomorphism of the collar point (K.chart b t).val and passes back exactly to it. It is represented by a native configuration whose read-back strip is K.nativeStrip b t = C.nativeStrip b (1/t) (resp. the coherent recovery of CS). The class is derived from class_add and the classes of the face's rigid points (positiveBrokenClass_isolatedFace (Core.lean:323)); no collar, class, representative or threshold is supplied or re-chosen. Also used: collar-coverage--native-strip-convergence (designated face, transports, unaryPolygonStripPoint) and ordinary-low-dimensional-compactification--chain-native-convergence (unaryConfigurationOfStrip, stripClassIntoLabels_eq). acceptancePrefix (FibreCollar.lean:208) is a projection of the second conjunct of NativeEndGluingAcceptance with the retained fields as witnesses. Not part of this action: the first conjunct of that acceptance (except its class clause, available as moduliClass_chart) and its convergence, coverage, Sobolev and identity-frame clauses; they are assembled by strip-gluing. Builds: eight leanq receipts of 8 Dec 2026, exit 0; check_receipts.py: all match. Audit.lean (120 guards) and AuditScan.lean (174 constants) find only propext, Classical.choice and Quot.sound. Independent statement review: referee bearef with its own compiled check (applications to a proper-stage member on the selected collar, a base-stage member and the local datum; the native configuration equal by rfl to that of the published broken-collar full convergence; the composite with that convergence theorem): evidence/broken-end-acceptance-referee.md.",
+      "assumptions": "Use the original native geometry of Q and the SAME collar, parameter, coherent recovery and full chords. The class is positiveFace_class of the designated broken face. Any restriction of the collar past a class-addition threshold is made once in the chosen collar construction and shared by every consumer. Proved for every collar of the two coherent collar types, in particular the fields .ordinary and .trine of the chosen CommonCollarFamily, for every mark d and structures J. The native configuration at parameter t is the collar strip filled at d (unaryConfigurationOfStrip), literally the configuration stageCollarConfiguration / trineCollarConfiguration of collar-coverage--broken-collar-full-convergence. The class addition enters only through the collar's retained field class_add; no further threshold is taken."
     },
     {
       "status": "open",
@@ -16805,7 +16815,7 @@
       "assumptions": "Finite graph G with incidence enumeration φ; a member P of the class of ordinary-stage-data with its weight δ (StageWeight) under the hypotheses of strip-gluing--stage-completed-correction; the complete finite carrier of broken configurations of P (every stage s, the base stage ∅ included), each member b with its two fixed representatives u (middle chord to output) and v (input to middle chord); for each member the one retained framed family retainedFrames (strip-gluing--stage-uniform-frames, re-chosen once by strip-gluing--stage-neck-continuous-frames), whose restored preglue at neck R is K.family.preglue b R _ of every coherent family K. The coherent family K of strip-gluing--stage-coherent-corrections and its collars (collar-coverage--broken-collar); one frame for each collar point, the tube frame of the retained section at the actual corrected map — not the preglue — transported explicitly from strip to polygon coordinates; no replacement map, weight, norm or frame is selected. The second frame of NativeEndGluingAcceptance is this same frame (A = Id, frameJetChange = Id, C = 1), which is not part of this action."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "collar-coverage",
       "group": "Nonlinear gluing",
       "paper": "foundations",
@@ -16824,9 +16834,26 @@
         "JainFirst/Floer/V4/PolygonCharts/GraphPolygonChartGeometry.lean",
         "JainFirst/NativeInterface/PolygonValueTubeTransportSobolev.lean",
         "JainFirst/NativeInterface/V2/Sobolev.lean",
-        "JainFirst/Pairwise/TrineHeightGluingNonlinearTube.lean"
+        "JainFirst/Pairwise/TrineHeightGluingNonlinearTube.lean",
+        "JainFirst/Unconditional/StageCollarSobolev/UnaryAmbientTransport.lean",
+        "JainFirst/Unconditional/StageCollarSobolev/UnaryClosedCore.lean",
+        "JainFirst/Unconditional/StageCollarSobolev/UnaryCoreForward.lean",
+        "JainFirst/Unconditional/StageCollarSobolev/UnaryCoreReverse.lean",
+        "JainFirst/Unconditional/TrineCollarSobolev/ClosedFrame.lean",
+        "JainFirst/Unconditional/TrineCollarSobolev/ConfiguredRawState.lean",
+        "JainFirst/Unconditional/TrineCollarSobolev/ConfiguredTarget.lean",
+        "JainFirst/Unconditional/TrineCollarSobolev/Displacement.lean",
+        "JainFirst/Unconditional/TrineCollarSobolev/ExteriorCoordinates.lean",
+        "JainFirst/Unconditional/TrineCollarSobolev/FrameNorm.lean",
+        "JainFirst/Unconditional/TrineCollarSobolev/MiddleCoordinates.lean",
+        "JainFirst/Unconditional/TrineCollarSobolev/PacketBoundary.lean",
+        "JainFirst/Unconditional/TrineCollarSobolev/PacketRank.lean",
+        "JainFirst/Unconditional/TrineCollarSobolev/ParametricLocal.lean",
+        "JainFirst/Unconditional/TrineCollarSobolev/SelectedConfiguration.lean",
+        "JainFirst/Unconditional/TrineCollarSobolev/SelectedRealization.lean",
+        "JainFirst/Unconditional/TrineCollarSobolev/UnaryTarget.lean"
       ],
-      "evidence": "Open. Use the original packet tube and its actual frame at the correction, the retained admissible end gap, and SobolevRealization from JainFirst/NativeInterface/V2/Sobolev.lean. Establish the polygon-coordinate and norm identification as well as the realization clauses. The equality of the exponent and delta does not identify source norms. This is separate from the held local-S slice-closeness action.",
+      "evidence": "For each neck and original marked member of the chosen local-S collar, the actual native corrected map carries its original inverse tube frame and boundary trace planes at its original exponent, weighted rate and gap. The canonical unary coordinate is measure-preserving between its physical area and the actual real strip area, identifies the literal first-jet cores in both directions, and hence continuously and bijectively identifies the actual completed source spaces. The raw three-slot readback is for the same selected coherent correction. The norm bounds use the original pointwise scalar multiplier on the already formed jets; no datum, packet, rate, cap, representative, or correction is selected again. See evidence/native-trine-collar-sobolev-realization.json.",
       "assumptions": "The fixed local trine datum S = F.data a of the original selection with its original weight δ, rate and before-datum cap; the original finite family A (inverse family, splices, charts, moving planes, alignments); the complete finite carrier of matching isolated pairs of S, each member b with its two original component representatives; for each member and neck ℓ past the original neck the original packet originalPacket A b ℓ _ with its chord-flow spliced tube (trineTube), planes memberPlanes A b ℓ and original completed offset section (trineSec). The coherent local-S family of strip-gluing--trine-coherent-corrections and its collars; one frame per collar point, at the actual corrected map; no replacement map, weight, norm or frame. The second frame of NativeEndGluingAcceptance is this same frame and is not part of this action."
     },
     {
