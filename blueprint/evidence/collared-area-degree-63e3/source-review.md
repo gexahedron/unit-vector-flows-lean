@@ -203,3 +203,81 @@ Two helper binder corrections are explicit: `include hprofile` retains the alrea
 
 Parenthesizing `(Form).val` selects the intended physical product form. The `SmoothForm.coe_mpullback` bridge proves the rough-form version of the same original coordinate symplectic identity. The two `rw` to `erw` changes permit the intended definitional identifications between the physical labels and the existing moving-character labels. The actual lower support, complete original dart projection, inverse time-one graph character, integration pairing, and positive `2π` degree normalization are unchanged. No coefficient-cylinder area, replacement class, or new degree is introduced. I did not edit implementation or run Lean; the four repaired modules still require fresh compilation and exhaustive audit before acceptance.
 
+## Direct conditional-input arrow and final review bindings
+
+At source checkpoint `4a3ccb651065d39c2116f6577817efec6ba9548a`, I independently checked `validate_action_inputs`, `reviewed_action_digest`, `validate_source_review`, and the frozen graph checks in `blueprint/build.py`. The validator requires every `conditionalOn` target to occur directly in the action's `needs`, even when it is already an ancestor. This refines the earlier dependency recommendation: upon successful acceptance, remove the unused `cylindrical-continuation-energy--collared-maslov` input **and add** the direct `cylindrical-continuation-energy--fixed-boundary-collar` input. Retain the other five original inputs. The resulting six inputs are:
+
+```json
+[
+  "cylindrical-continuation-energy--class-identification",
+  "cylindrical-continuation-energy--fixed-boundary-collar",
+  "trace-maslov",
+  "degree-energy-bound--compact-stage-class-area",
+  "degree-energy-bound--vertex-maslov-degree",
+  "degree-energy-bound--stage-maslov-degree"
+]
+```
+
+**PASS for mathematical fidelity of this exact proposed prerequisite adjustment.** The added direct arrow records the identical inherited original-family representation condition quoted above; it introduces no additional condition, changes no selected witness, and proves no previously missing family constructor. The original action statement and assumptions remain verbatim. The status must remain Conditional on that exact condition after successful acceptance. The direct area proof still uses the actual trace calibration without depending on the separate whole-collared-class Maslov identification. The separate Maslov node remains untouched.
+
+The structural and visual records must reflect precisely these removed/new arrows. `fixed_graph` checks the frozen structure and exact edge inventory, so updating only the live `needs` array would be inconsistent. Preserve all node geometry and `layout_areas.json`; do not rerun layout as part of this adjustment. In the reviewed frozen layout, the new prerequisite already lies above the result (`cy = -3085.47` and `-2652.46`, respectively). An eventual publication still needs an exact before/after comparison of every node's geometry and all unaffected edges. This reviewer has not edited any active metadata or frozen files.
+
+For `evidence/complete-source-audit.json`, update only the affected `activeContracts` entry and related current source fingerprints. Its `nodeSha256` must be computed with `reviewed_action_digest` on the **final entire node**, after setting status, files, evidence, `needs`, and the copied `conditionalOn`. That digest excludes only the generated `sources`, `mathReferences`, `mathContext`, and `mathReferenceNote` fields; it includes the statement, assumptions, all evidence prose, and input contract. `reviewBasis` should cite this original-contract review and the eventual executable/certificate review records. `sourceChecks` should identify the actual lower and upper area calibrations, selected-pair original-degree vanishing, full-class difference theorem, and both selected ordinary/relative consumers, with their real declarations, current lines, and material hypotheses. In particular, retain the original-family representation premise, full ordered end paths and endpoint clocks, fixed trace radius, original packet/caps, and independent nonnegative relative necks including zero in those descriptions.
+
+The receipt's `sourceSha256` must cover every final `node.files` path and every `sourceChecks.path`. Bind all eight implementation roots and `Audit.lean` to their exact reviewed bytes, and bind the published review separately by its final file hash rather than a self-referential hash within this report. All nine implementation/audit digests at the checkpoint above match the latest corresponding digests already recorded in this review. The verbatim `original-action.json` SHA-256 is `58e5da834c7e1c45b6db66bc56900f346bff73ec8fc619b9eb742b69b63b9a52`; the reviewed `blueprint/build.py` SHA-256 is `fc093a10268a451ec0e5d98912535f4ea27e91b7c8b273bc45603151d57d8eb3`.
+
+Keep source review distinct from final execution evidence. Final acceptance must also bind the exact checked integration commit, PR head and actual base, run/attempt, archive SHA-256, verifier SHA-256 and result, nine fresh root receipts, and exhaustive eight-origin/28-public-head audit. Do not equate this local source checkpoint with the hosted checked commit without verifying matching source hashes. The atomic catalogue must mirror the final live node, as the existing preservation validator requires. No successful fresh build, exhaustive audit, archive-verification pass, or blueprint promotion is certified by this metadata review.
+
+## The separate Maslov action remains relevant to actual index attachment
+
+I reviewed the fresh main action records at `397705d` and PR123 at head `a549e8f2c32284b764b2d215a8ae4e3f42ffc31a`, including its `NativeSections`, `ClosedDifference`, `GeometricMaslov`, expanded `Consumer`, contract and independent source review. The dependency-pruning recommendation above must be combined with a review of the chosen index route: the area action is currently the Maslov action's only consumer, but the Maslov construction has a genuine independent use in the actual-index attachment.
+
+**Recommended mathematical route:** remove the unused Maslov-to-area arrow and, after coordination with the owners of the index and Maslov actions, record `cylindrical-continuation-energy--collared-maslov` as an input of `cylindrical-comparison--actual-index-attachment`. Do not preserve an unused area arrow for reachability, and do not infer that the Maslov action is obsolete solely from the direct area proof.
+
+The source-level interface is concrete. The existing theorem `JainFirst.Pairwise.exists_originalCollaredFixedLabelRelativeLoop` in `ContinuationActualIndex/RelativeActualCollaredTraceLoop.lean` explicitly takes a full-product `MixedStageCobordismRelativeSections` value `C` and its two native embedded-tangent readbacks. It identifies `C.maslov` of the literal closed signed square difference with the measured trace-loop degree. PR123's `originalCollaredNativeSections` and its `_lower`/`_upper` theorems construct precisely this geometric kind of data on the original lower height-flow brane and full upper trace product. Its extension-independence theorem and expanded consumer ensure that an analytically constructed section with those same tangent readbacks gives the same geometric character. Its closed-difference and cap consumers identify that character's argument with the original collared/sewn/capped class difference. This is a real mathematical interface, not an arrow invented to retain a node.
+
+The manuscript after `eq:planar-collar-area` uses exactly the relative identity `ind D_u - ind D_v = mu([collared u] - [collared v])`. The downstream fixed-index energy and chain-index nodes also need this geometric index attachment independently of the direct area-degree proof. The actual-index action remains responsible for the original fixed-parameter state operator, retained weight, the analytic gauge/frame comparison, and the identification of any inverse-gauged centre with the same original collared class. PR123 does not prove these analytic obligations, and neither a new dependency nor its source review closes them.
+
+One precision point belongs to the index owner: PR123 and the manuscript attach the intrinsic Maslov character to a **closed difference**, not an absolute integer to one open polygon class. An individual-operator index statement must retain a reference class or the appropriate endpoint normalization; otherwise it should be read and formalized as the displayed relative-index formula. This is not a manuscript defect and does not affect the area contribution's reviewed equal-end contract.
+
+A read-only graph calculation using the retrieved main records confirmed that removing only the area arrow makes exactly the Maslov node unreachable; adding the mathematically justified index-consumer arrow restores all 791 ancestors of `target` without a cycle. The Maslov node and index node lie in distinct frozen panels (`edge-energy` and `edge-comparison`), so this new cross-panel arrow does not violate the within-panel top-to-bottom rule while retaining their positions. Its eventual geometry, updated index-node source-review binding, and exact before/after preservation checks still need publication review. No active metadata, source implementation, or other agent's claim was edited by this reviewer.
+
+## Final preferred conditional representation: immediate class-identification input
+
+The agreed recommendation for eventual publication is to use the **immediate class-identification input** as the carrier of the unchanged inherited hypothesis. This supersedes the earlier recommendation to add a direct fixed-boundary-collar arrow. It matches the representation independently reviewed in PR123 and requires no redundant new area-node prerequisite.
+
+```json
+"conditionalOn": [
+  {
+    "node": "cylindrical-continuation-energy--class-identification",
+    "hypothesis": "The original selected-data application of the fixed-boundary-collar action: the required retained continuation members and relative homotopy tracks are represented by the same one-way family and the literal translatedData Kfirst.family Ksecond.family bfirst bsecond T c family for every nonnegative T, retaining the original datum, packet weight, full chord paths, boundary labels and both selected base parameters."
+  }
+]
+```
+
+**PASS for this exact representation.** Only the immediate carrier-node identifier differs from class identification's own condition. The hypothesis text is copied verbatim, so the mathematical prerequisite, original selected objects, and all quantifiers are unchanged. Class identification is already an immediate input and remains Conditional on that exact fixed-boundary-collar premise. This records the inherited condition through the theorem actually consumed, without asserting that the class-identification theorem or its selected-family application is unconditional.
+
+The area node's preferred five `needs` entries are its original `class-identification`, `trace-maslov`, `degree-energy-bound--compact-stage-class-area`, `degree-energy-bound--vertex-maslov-degree`, and `degree-energy-bound--stage-maslov-degree` inputs. Remove its unused collared-Maslov input; do not add a direct fixed-boundary-collar input. Retain the separately reviewed, owner-coordinated Maslov-to-actual-index arrow. The original area statement and assumptions remain verbatim, with eventual status Conditional only after successful final acceptance.
+
+I independently executed the unchanged `validate_action_inputs` on an in-memory copy of the metadata containing precisely this condition, the five area inputs, and the reviewed Maslov-to-index input. It passed. The same check confirmed byte-identical hypothesis text, unchanged area statement and assumptions, a Conditional immediate carrier, and the fixed-boundary-collar action retained as that carrier's ancestor. This checks the input schema only, not the full publication build or mathematical/executable acceptance. No metadata or proof files were written. Final source-review bindings must be computed from this preferred representation; the earlier six-input candidate must not be used for the final node digest.
+
+## Second compiler-diagnostic repairs: exact original maps and area functionals
+
+I independently reviewed the current `LowerDegree`, `UpperArea`, and `UpperDegree` diffs against `4a3ccb651065d39c2116f6577817efec6ba9548a`, including the final `UpperArea` change to the canonical `relativeArea` target followed by `simpa only [← hForm] using hadd`. I compared the instantiated character readbacks with their original declarations and the area target with `pairDiscArea`, `pairLabelRelativeArea`, `relativeArea`, and `relativeArea_add`.
+
+**PASS for mathematical fidelity of these exact source repairs.** The final area-degree statements, physical supports, original data and graph degrees, actual class arguments, fixed trace radius, and positive `2π` convention are unchanged.
+
+`LowerDegree` moves the `omit`/`include` wrappers before the documentation comments, removes the genuinely unused `Fintype V` helper input, unfolds the existing `lowerFactorForm`/`compactForm` product aliases, and explicitly reduces identity application in the homology contraction. Its typed `hdisc` is the pre-existing `movingEvaluation_disc` at the original time-one Hamiltonian homeomorphism, original homotopy, original profile, lower label, and same `B`. The locally named `inclusion` is exactly the original identity label-pair map; the subsequent assembly and image-cylinder projection still compose to the physical full-dart lower projection. Explicit arguments in the final calibration rewrite instantiate the same existing theorem. Apart from removing that unused helper instance, no mathematical hypothesis or conclusion changes.
+
+`UpperArea` applies each already derived homology-map equality through the corresponding actual trace or stage area functional, then composes it with the naturality equality in the required orientation. The final `change` unfolds the existing physical upper-label area using its same native atlas, unchanged full form and relabelled class `B₁`. Rewriting the form sum in `hadd` changes only its definitional presentation and dependent proof arguments. Both original factors remain present, and no integration functional or class is replaced.
+
+`UpperDegree` instantiates `movingEvaluation_upper_disc` explicitly at the same original graph data and `B`, obtaining the pre-existing `actualUpperDegrees`. It then uses the same trace/stage calibrations and selected-pair zero-degree result. The typed equality prevents broad unification through the homology implementation; it introduces no new degree or premise.
+
+| Reviewed module | SHA-256 |
+| --- | --- |
+| `LowerDegree.lean` | `5aba1d47c115d6026186964f0534cd1a29ec4f151fe289e6605f080cde86a8c6` |
+| `UpperArea.lean` | `c1d588576fce8809b89b8bda28b64181830504148d7c6489200e7cf80fa384b9` |
+| `UpperDegree.lean` | `8892f72b75fe6358e99721368b073590be5a1089a55a8b71a9a6a52e5b2a056e` |
+
+`UpperFrozenDegree.lean` remains byte-identical to the previously reviewed digest `ddc54a681be76c95ff8fe965591ee0a18665651c8a6d1f994563121a79932903`. This addendum is a source-fidelity review, not independent verification of any hosted or local compilation result. I made no implementation edits and ran no Lean process. The repaired roots, complete fresh build, exhaustive audit, and final archive acceptance remain separately required.
+

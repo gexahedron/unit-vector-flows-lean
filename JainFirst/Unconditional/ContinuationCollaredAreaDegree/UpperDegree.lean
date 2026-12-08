@@ -53,10 +53,16 @@ theorem pairDiscArea_upper_eq_two_pi_mul_originalDegree
         movingEvaluation G φ edge (chordTimeOneHomeomorph P hω)
           (chordTimeOneHomotopic P hω) hR (Fact.out (p := R < 1 / 8)) s profile
           (PolygonClass.disc (X := TopCat.of Target) (stripLabels L U) true B) e : ℤ) : ℝ) := by
-  erw [pairDiscArea_upper_eq_trace_add_originalStage edge G φ P hprofile hR s,
+  have hdisc : movingEvaluation G φ edge (chordTimeOneHomeomorph P hω)
+      (chordTimeOneHomotopic P hω) hR (Fact.out (p := R < 1 / 8)) s profile
+      (PolygonClass.disc (X := TopCat.of Target) (stripLabels L U) true B) =
+      actualUpperDegrees edge hR (Fact.out (p := R < 1 / 8)) s B :=
+    movingEvaluation_upper_disc G φ edge (chordTimeOneHomeomorph P hω)
+      (chordTimeOneHomotopic P hω) hR (Fact.out (p := R < 1 / 8)) s profile B
+  rw [pairDiscArea_upper_eq_trace_add_originalStage edge G φ P hprofile hR s B,
     cylindricalTraceRelativeArea_eq_two_pi_mul_halfMaslov,
     nativeStageSupportArea_eq_two_pi_mul_sum_stageDegrees,
-    movingEvaluation_upper_disc, actualUpperDegrees_sum]
+    hdisc, actualUpperDegrees_sum]
   push_cast
   ring
 

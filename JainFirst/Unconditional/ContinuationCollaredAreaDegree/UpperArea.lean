@@ -196,8 +196,8 @@ theorem pairDiscArea_upper_eq_trace_add_originalStage
     have hcomp := ConcreteCategory.congr_hom
       (congrArg (fun f ↦ TopPair.singularHomologyMap f Zₘ 2) hm) B
     simp only [TopPair.singularHomologyMap_comp, ModuleCat.comp_apply] at hcomp
-    rw [hcomp] at hh
-    exact hh.symm
+    exact hh.symm.trans
+      (congrArg (fun q ↦ cylindricalTraceRelativeArea hR hsmall q) hcomp)
   have hB : relativeArea hi IsEmbedding.subtypeVal b hb hvanB B₁ =
       nativeStageSupportArea s
         (TopPair.singularHomologyMap (upperRemainingPair edge hR s) Zₘ 2 B) := by
@@ -217,10 +217,11 @@ theorem pairDiscArea_upper_eq_trace_add_originalStage
     have hcomp := ConcreteCategory.congr_hom
       (congrArg (fun f ↦ TopPair.singularHomologyMap f Zₘ 2) hm) B
     simp only [TopPair.singularHomologyMap_comp, ModuleCat.comp_apply] at hcomp
-    rw [hcomp] at hh
-    exact hh.symm
+    exact hh.symm.trans (congrArg (fun q ↦ nativeStageSupportArea s q) hcomp)
   have hadd := relativeArea_add hi IsEmbedding.subtypeVal a b ha hb hvanA hvanB B₁
   rw [hA, hB] at hadd
-  simpa only [pairDiscArea, pairLabelRelativeArea, ← hForm] using hadd
+  change relativeArea hi IsEmbedding.subtypeVal (Form) (nativeForm_closed RD)
+    (pairLabel_pullback_zero RD j₀ j₁ hj₀ hj₁ hL₀ hL₁ 1) B₁ = _
+  simpa only [← hForm] using hadd
 
 end JainFirst.Unconditional.ContinuationCollaredAreaDegree

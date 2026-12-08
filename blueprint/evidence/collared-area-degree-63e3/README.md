@@ -7,7 +7,7 @@ The original action is preserved verbatim in `original-action.json`. The contrib
 
 The implemented consumers concern the literal original collared class differences and the independently late capped windows from the accepted class-identification construction. The original full chord paths, both labels, every remaining factor, original time-one Hamiltonian image, and fixed trace radius are retained. The stored coefficient exponent is the negative of the degree; the exponent corollary therefore has coefficient negative twice pi.
 
-This is an early source checkpoint. No mathematical acceptance, successful compilation, or blueprint promotion is claimed. Exact-source warning-as-error compilation, exhaustive origin/axiom audit, and independent original-contract and evidence review are required.
+This is a source checkpoint under validation. No mathematical acceptance of the complete contribution or blueprint promotion is claimed. Exact-source warning-as-error compilation of every owned root, the exhaustive origin/axiom audit, and independent original-contract and evidence review are required.
 
 ## Source checkpoint and verification
 
@@ -42,6 +42,21 @@ That failed run also published the compact diagnostic artifact
 Its inner `evidence.tar.gz` has SHA-256
 `3a93f4a051d564fa97cd56b2c3c04e74cf2f027dcb7def3186c411fd3631ce3e`.
 It is a failed-build diagnostic checkpoint, not acceptance evidence.
+
+The next scoped run, 48180773494 (attempt 1), checked source
+`4a3ccb651065d39c2116f6577817efec6ba9548a` in integration commit
+`42fbdd07bd05f494e06ef345c179769ab0ad22d8`. `UpperFrozenDegree` compiled
+successfully. `UpperArea` still needed explicit transport between equivalent
+homology presentations, and `LowerDegree` still needed helper-interface and
+typed-rewrite repairs. Those failures blocked the downstream roots and the
+complete fresh audit. The successful prerequisite progress was saved again.
+The ordinary cache lookup missed despite the correct compatible ABI prefix;
+the pinned main checkpoint fallback restored successfully.
+
+The same unchanged `UpperFrozenDegree` source also passed the local common
+fresh checker with warnings as errors, stable source/import snapshots, and
+all six emitted companions. This single-root result does not accept the
+remaining implementation or replace the required exhaustive audit.
 
 The first local attempts were killed before producing proof diagnostics.
 After the host restarted, the pinned Lean runtime and source-qualified
