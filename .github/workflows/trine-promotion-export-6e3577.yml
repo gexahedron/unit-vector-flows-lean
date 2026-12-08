@@ -1,0 +1,80 @@
+name: Prepare accepted trine equation publication 6e3577
+
+# Temporary read-only publication preparation. Never merge this helper branch.
+# Consumes independent acceptance; no new acceptance, compiler run, or GitHub writes.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+    paths:
+      - '.github/workflows/trine-promotion-export-6e3577.yml'
+      - 'tools/review/trine_promotion_export_6e3577.py'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: trine-promotion-export-6e3577-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  promotion:
+    if: github.head_ref == 'codex/trine-promotion-export-20261208-6e3577' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.repo.full_name == github.repository && github.event.pull_request.base.ref == 'main' && github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONOPTIMIZE: ''
+      PROMOTION_HELPER_SHA256: 'cd529e8c13cb1adfda7f1a1b147cb657e00491f65b0063984ecc506afc3fbf8a'
+    steps:
+      - name: Checkout the owned control head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: control
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/trine-promotion-export-6e3577.yml
+            /tools/review/trine_promotion_export_6e3577.py
+          persist-credentials: false
+      - name: Checkout the immutable main baseline
+        uses: actions/checkout@v4
+        with:
+          ref: 0459d9fc1e41b383bf0ac921a631e878813883a6
+          path: baseline
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Checkout the immutable equation source overlay
+        uses: actions/checkout@v4
+        with:
+          ref: e0c3591d69ed3b004d06b60526d035153b4f7655
+          path: proof-source
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            JainFirst
+            ci/lean/contributions
+            blueprint/evidence/trine-equation-passage-6e3577
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate accepted inputs, stage one action, and export exact bytes
+        id: produce
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B control/tools/review/trine_promotion_export_6e3577.py \
+            --control control --baseline baseline --proof proof-source --work preparation --report reports
+      - name: Upload bounded publication preparation and exact-byte export
+        if: success() && steps.produce.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: trine-6e3577-promotion-export-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: error
