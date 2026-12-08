@@ -1,0 +1,68 @@
+name: Trine breaking read-only review transport fixtures 6e3577
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+    paths:
+      - '.github/workflows/trine-breaking-transport-tests-6e3577.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trine-breaking-transport-tests-6e3577-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  transport-fixtures:
+    if: github.head_ref == 'codex/test-trine-breaking-review-transport-20261208-6e3577' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load the two exact reviewed public source objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import tempfile
+          specs = [{"path":"trine_breaking_evidence_review_6e3577.py","blob":"054b27609a357ffd6dfc3660502fcc1c6af0de4d","sha256":"c501d9e4307f95ca2b70eebd82e9717199abf84a18e285837491dfec4240e585","bytes":23974},{"path":"test_trine_breaking_review_transport.py","blob":"3754167d133a635177183af7d4a266ec019a1110","sha256":"e6af40e2acebbd00675393b533aab3dbc42e8e9d939559c3e22c89f32c99649f","bytes":7388}]
+          directory = Path(tempfile.mkdtemp(prefix="trine-review-fixtures-", dir=os.environ["RUNNER_TEMP"]))
+          for spec in specs:
+              relative = Path(spec["path"])
+              if relative.is_absolute() or ".." in relative.parts:
+                  raise SystemExit("Invalid fixed fixture path")
+              response = json.loads(subprocess.check_output(
+                  ["gh", "api", "repos/gexahedron/unit-vector-flows-lean/git/blobs/" + spec["blob"]],
+                  text=True))
+              if response["encoding"] != "base64" or response["sha"] != spec["blob"]:
+                  raise SystemExit("Unexpected source object")
+              data = base64.b64decode(response["content"].replace("\n", ""), validate=True)
+              actual_blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+              if (actual_blob != spec["blob"] or len(data) != spec["bytes"]
+                      or hashlib.sha256(data).hexdigest() != spec["sha256"]):
+                  raise SystemExit("Source bytes do not match reviewed pins")
+              target = directory / relative
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
+              print(json.dumps({"path": spec["path"], "git_blob": actual_blob,
+                                "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)},
+                               sort_keys=True))
+          with open(os.environ["GITHUB_ENV"], "a") as stream:
+              stream.write("REVIEW_DIR=" + str(directory) + "\n")
+          PY
+      - name: Run the offline transport fixtures without credentials
+        env:
+          GH_TOKEN: ''
+          GITHUB_TOKEN: ''
+        working-directory: ${{ env.REVIEW_DIR }}
+        run: python3 -m unittest -v test_trine_breaking_review_transport.py

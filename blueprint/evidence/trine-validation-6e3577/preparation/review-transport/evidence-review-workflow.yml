@@ -1,0 +1,68 @@
+name: Read-only original breaking evidence review 6e3577
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+    paths:
+      - '.github/workflows/trine-breaking-evidence-review-6e3577.yml'
+      - 'tools/review/trine_breaking_evidence_review_6e3577.py'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: trine-breaking-evidence-review-6e3577-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.head_ref == 'codex/trine-breaking-evidence-review-20261208-6e3577' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load the exact reviewed read-only launcher
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          export REVIEW_HELPER_PATH="$RUNNER_TEMP/trine-breaking-evidence-review-6e3577.py"
+          gh api repos/gexahedron/unit-vector-flows-lean/git/blobs/054b27609a357ffd6dfc3660502fcc1c6af0de4d > "$RUNNER_TEMP/trine-review-loader-response.json"
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          value = json.loads((Path(os.environ["RUNNER_TEMP"]) / "trine-review-loader-response.json").read_bytes())
+          if value["encoding"] != "base64" or value["sha"] != "054b27609a357ffd6dfc3660502fcc1c6af0de4d":
+              raise SystemExit("Unexpected read-only launcher Git object")
+          data = base64.b64decode(value["content"].replace("\n", ""), validate=True)
+          actual = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+          if len(data) != 23974 or actual != "054b27609a357ffd6dfc3660502fcc1c6af0de4d" or hashlib.sha256(data).hexdigest() != "c501d9e4307f95ca2b70eebd82e9717199abf84a18e285837491dfec4240e585":
+              raise SystemExit("Read-only launcher bytes differ from reviewed pins")
+          target = Path(os.environ["REVIEW_HELPER_PATH"])
+          with target.open("xb") as stream:
+              stream.write(data)
+          with Path(os.environ["GITHUB_ENV"]).open("a") as stream:
+              stream.write("REVIEW_HELPER_PATH=" + str(target) + "\n")
+          print(json.dumps({"launcher_git_blob": actual, "launcher_sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}, sort_keys=True))
+          PY
+      - name: Authenticate completed proof inputs and run the unchanged evidence checker
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEW_CONTROL_COMMIT: ${{ github.workflow_sha }}
+          REVIEW_HELPER_SHA256: c501d9e4307f95ca2b70eebd82e9717199abf84a18e285837491dfec4240e585
+        run: python3 "$REVIEW_HELPER_PATH"
+      - name: Upload exact checker report context and provenance
+        uses: actions/upload-artifact@v4
+        with:
+          name: trine-breaking-evidence-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/trine-breaking-evidence-review-output-6e3577
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 30
