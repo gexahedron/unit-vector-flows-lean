@@ -73,12 +73,12 @@ theorem original_action_expanded
         let f := fun n (z : ℝ × ℝ) ↦
           stripMap (u (σ n)).map (z.1 + c (Fin.cast hLength i) n, z.2)
         let g := stripMap (b.level i).map
-        TendstoLocallyUniformlyOn f g atTop closedStrip ∧
+        TendstoLocallyUniformlyOn f g atTop Floer.closedStrip ∧
           ∀ x (s : Set (ℝ × ℝ)), IsCompact s →
-            s ⊆ closedStrip ∩ g ⁻¹' (extChartAt I₃ x).source → ∀ k,
+            s ⊆ Floer.closedStrip ∩ g ⁻¹' (extChartAt I₃ x).source → ∀ k,
             TendstoUniformlyOn
-              (fun n ↦ iteratedFDerivWithin ℝ k (extChartAt I₃ x ∘ f n) closedStrip)
-              (iteratedFDerivWithin ℝ k (extChartAt I₃ x ∘ g) closedStrip) atTop s) ∧
+              (fun n ↦ iteratedFDerivWithin ℝ k (extChartAt I₃ x ∘ f n) Floer.closedStrip)
+              (iteratedFDerivWithin ℝ k (extChartAt I₃ x ∘ g) Floer.closedStrip) atTop s) ∧
       (∀ᶠ n in atTop, (u (σ n)).polygonClass = ∑ i, (b.level i).polygonClass) := by
   obtain ⟨B⟩ := exists_selectedBreaking K u hSourceIndex σ c p hσ hOrder hSmall hZ
   refine ⟨B.toBrokenStrip, rfl, B.transport, B.length_pos, B.length_le_two,

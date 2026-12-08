@@ -75,12 +75,12 @@ structure SelectedBreaking
   smooth_at_centres : ∀ i,
     let f := fun n (z : ℝ × ℝ) ↦ stripMap (u (σ n)).map (z.1 + c i n, z.2)
     let g := stripMap (level i).map
-    TendstoLocallyUniformlyOn f g atTop closedStrip ∧
+    TendstoLocallyUniformlyOn f g atTop Floer.closedStrip ∧
       ∀ x (s : Set (ℝ × ℝ)), IsCompact s →
-        s ⊆ closedStrip ∩ g ⁻¹' (extChartAt I₃ x).source → ∀ k,
+        s ⊆ Floer.closedStrip ∩ g ⁻¹' (extChartAt I₃ x).source → ∀ k,
         TendstoUniformlyOn
-          (fun n ↦ iteratedFDerivWithin ℝ k (extChartAt I₃ x ∘ f n) closedStrip)
-          (iteratedFDerivWithin ℝ k (extChartAt I₃ x ∘ g) closedStrip) atTop s
+          (fun n ↦ iteratedFDerivWithin ℝ k (extChartAt I₃ x ∘ f n) Floer.closedStrip)
+          (iteratedFDerivWithin ℝ k (extChartAt I₃ x ∘ g) Floer.closedStrip) atTop s
   source_energy : ∀ n, (u n).energy = (u 0).energy
   energy_sum : (∑ i, (level i).energy) = (u 0).energy
   class_conservation : ∀ᶠ n in atTop,
