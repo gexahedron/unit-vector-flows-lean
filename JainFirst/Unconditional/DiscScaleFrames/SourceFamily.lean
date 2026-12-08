@@ -54,6 +54,7 @@ def sourceFamilyInverseAmbient (a : G.neighborhood) :
   (sourceDiagonalAmbient side node a₀).comp
     ((G.inverseAmbient 4 a).comp (sourceDiagonalInverseAmbient side node a.val))
 
+omit [CompleteSpace E] in
 theorem continuous_sourceFamilyAmbient :
     Continuous (sourceFamilyForwardAmbient side node G) ∧
       Continuous (sourceFamilyInverseAmbient side node G) := by

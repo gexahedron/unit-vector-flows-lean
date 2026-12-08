@@ -7,6 +7,7 @@ public import JainFirst.Unconditional.DiscNonlinear.CompletedTrineFacePositiveSc
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 import all JainFirst.Pairwise.MixedStageCompatibleCoreSpatialTraceSpan
 import all JainFirst.Pairwise.MixedStageCompatibleCoreSpatialCoefficients
+import all Mathlib.Basic.Real.Basic
 
 /-!
 # Joint positive-scale projectors of the original ordinary boundary planes
@@ -57,6 +58,25 @@ local notation "F₀" => mixedStageCompatibleCoreSpatialAmbient G φ Aₛ m₀
 local notation "e" => roundGraphSpatialFibreHilbert (E := E)
 local notation "time" j:max => mixedStageCompatibleCoreSpatialTraceTime j
 
+/-- The literal fixed axis module used by the original native boundary
+trace. This transparent name keeps the imported private implementation
+out of the exported scale-family signatures. -/
+def ordinaryTraceAxisModule (j : Bool) : Submodule ℝ (D → Fin 3 → ℝ) :=
+  if j then mixedStageCompatibleAxisModule stage else graphCompatibleAxisModule G φ .vertex
+
+local notation "Axis" j:max => ordinaryTraceAxisModule (G := G) (φ := φ) (stage := stage) j
+
+/-- The actual native finite-generator readout, with its original centre,
+transport and boundary time. Its formula is the original trace linear map. -/
+def ordinaryNativeTraceLinear (axes' : D → Vec3)
+    (u : MixedStageCompatibleCoreMap G stage)
+    (T : StripProductTransport (u.straightened axes')) (j : Bool) (s : ℝ) :
+    Axis j →ₗ[ℝ] Fibre :=
+  let a := (mixedStageCompatibleCoreSpatialFeatureMap G axes' u T (s,time j), (0 : Fibre))
+  (mixedStageCompatibleCoreSpatialRead G φ axes' u a).toLinearMap.comp
+    ((graphAxisAmbientVelocity (mixedStageCompatibleCoreSpatialAmbient G φ axes' u a)).comp
+      (Axis j).subtype)
+
 private theorem ordinary_closedStrip_edge (j : Bool) (s : ℝ) :
     (s,time j) ∈ Floer.closedStrip := by
   cases j <;> simp [Floer.closedStrip, mixedStageCompatibleCoreSpatialTraceTime]
@@ -64,18 +84,18 @@ private theorem ordinary_closedStrip_edge (j : Bool) (s : ℝ) :
 /-- The native finite axis generator evaluated through the fixed reference
 ambient readout at the original scale-dependent features. -/
 def ordinaryPositiveScaleTraceLinear (j : Bool) (p : ℝ × ℝ) :
-    mixedSideAxisModule G φ (stage := stage) j →ₗ[ℝ] Fibre :=
+    Axis j →ₗ[ℝ] Fibre :=
   let a := (jointPositiveScaleOrdinaryFeatures R node (p.1,p.2,time j), (0 : Fibre))
   (mixedStageCompatibleCoreSpatialRead G φ Aₛ m₀ a).toLinearMap.comp
-    ((graphAxisAmbientVelocity (F₀ a)).comp (mixedSideAxisModule G φ (stage := stage) j).subtype)
+    ((graphAxisAmbientVelocity (F₀ a)).comp (Axis j).subtype)
 
 theorem ordinaryPositiveScaleTraceLinear_eq_actual
     (hH : (P.data stage).hamiltonian = (mixedStageRoundData Aₛ).hamiltonian)
     (j : Bool) (ε : ℝ) (hε : 0 < ε) (s : ℝ) :
     ordinaryPositiveScaleTraceLinear R node ε₀ hε₀ j (ε,s) =
-      mixedStageCompatibleCoreSpatialTraceLinear G φ Aₛ (ordinaryDiscFaceCore b node hε)
+      ordinaryNativeTraceLinear (G := G) (φ := φ) Aₛ (ordinaryDiscFaceCore b node hε)
         (R.transport node ε hε) j s := by
-  unfold ordinaryPositiveScaleTraceLinear mixedStageCompatibleCoreSpatialTraceLinear
+  unfold ordinaryPositiveScaleTraceLinear ordinaryNativeTraceLinear
   rw [jointPositiveScaleOrdinaryFeatures_eq_actual R node hH ε hε _
     (ordinary_closedStrip_edge j s)]
   simp only [mixedStageCompatibleCoreSpatialRead,
@@ -83,21 +103,29 @@ theorem ordinaryPositiveScaleTraceLinear_eq_actual
 
 /-- The fixed Hilbert readout of the actual finite-generator range. -/
 def ordinaryPositiveScaleHilbertPlane (j : Bool) (p : ℝ × ℝ) : Submodule ℝ Hilbert :=
-  (ordinaryPositiveScaleTraceLinear R node ε₀ hε₀ j p).range.map e.toLinearMap
+  (ordinaryPositiveScaleTraceLinear R node ε₀ hε₀ j p).range.map (e).toLinearMap
 
 theorem ordinaryPositiveScaleHilbertPlane_eq_actual
     (hH : (P.data stage).hamiltonian = (mixedStageRoundData Aₛ).hamiltonian)
     (j : Bool) (ε : ℝ) (hε : 0 < ε) (s : ℝ) :
     ordinaryPositiveScaleHilbertPlane R node ε₀ hε₀ j (ε,s) =
       (mixedStageCompatibleCoreSpatialPlanes G φ Aₛ (ordinaryDiscFaceCore b node hε)
-        (R.transport node ε hε) j s).map e.toLinearMap := by
+        (R.transport node ε hε) j s).map (e).toLinearMap := by
   unfold ordinaryPositiveScaleHilbertPlane
-  rw [ordinaryPositiveScaleTraceLinear_eq_actual R node ε₀ hε₀ hH j ε hε s,
-    mixedStageCompatibleCoreSpatialTraceLinear_range]
+  rw [ordinaryPositiveScaleTraceLinear_eq_actual R node ε₀ hε₀ hH j ε hε s]
+  have hr : (ordinaryNativeTraceLinear (G := G) (φ := φ) Aₛ
+      (ordinaryDiscFaceCore b node hε) (R.transport node ε hε) j s).range =
+        mixedStageCompatibleCoreSpatialPlanes G φ Aₛ (ordinaryDiscFaceCore b node hε)
+          (R.transport node ε hε) j s := by
+    change (mixedStageCompatibleCoreSpatialTraceLinear G φ Aₛ
+      (ordinaryDiscFaceCore b node hε) (R.transport node ε hε) j s).range = _
+    exact mixedStageCompatibleCoreSpatialTraceLinear_range G φ Aₛ
+      (ordinaryDiscFaceCore b node hε) (R.transport node ε hε) j s
+  rw [hr]
 
 theorem contDiffOn_ordinaryPositiveScaleTraceVector
     (hH : (P.data stage).hamiltonian = (mixedStageRoundData Aₛ).hamiltonian)
-    (j : Bool) (v : mixedSideAxisModule G φ (stage := stage) j) :
+    (j : Bool) (v : Axis j) :
     ContDiffOn ℝ ∞ (fun p ↦ ordinaryPositiveScaleTraceLinear R node ε₀ hε₀ j p v)
       positiveScaleEdge := by
   let i (p : ℝ × ℝ) : ℝ × (ℝ × ℝ) := (p.1,p.2,time j)
@@ -140,7 +168,7 @@ theorem contDiffOn_ordinaryPositiveScaleHilbertProjection
     ContDiffOn ℝ ∞ (fun p ↦ (ordinaryPositiveScaleHilbertPlane R node ε₀ hε₀ j p).starProjection)
       positiveScaleEdge := by
   classical
-  let A := mixedSideAxisModule G φ (stage := stage) j
+  let A := Axis j
   let basis := Module.finBasis ℝ A
   let Q := ordinaryPositiveScaleHilbertPlane R node ε₀ hε₀ j
   let q (p : ℝ × ℝ) (k : Fin (finrank ℝ A)) :=
@@ -149,15 +177,15 @@ theorem contDiffOn_ordinaryPositiveScaleHilbertProjection
       finrank ℝ (Q p) = finrank ℝ (mixedStageBoundaryBrane G φ stage j).modelSpace := by
     rw [show Q p = _ from ordinaryPositiveScaleHilbertPlane_eq_actual
       R node ε₀ hε₀ hH j p.1 hp.1 p.2]
-    rw [← (Submodule.equivMapOfInjective e.toLinearMap e.injective _).finrank_eq]
+    rw [← (Submodule.equivMapOfInjective (e).toLinearMap (e).injective _).finrank_eq]
     exact mixedStageCompatibleCoreSpatialPlanes_finrank G φ Aₛ
       (ordinaryDiscFaceCore b node hp.1) (R.transport node p.1 hp.1) j p.2
   apply contDiffOn_starProjection_of_spanning isOpen_positiveScaleEdge Q hRank q
   · intro k
-    exact e.contDiff.comp_contDiffOn
+    exact (e).contDiff.comp_contDiffOn
       (contDiffOn_ordinaryPositiveScaleTraceVector R node ε₀ hε₀ hH j (basis k))
   · intro p hp
-    let L := e.toLinearMap.comp (ordinaryPositiveScaleTraceLinear R node ε₀ hε₀ j p)
+    let L := (e).toLinearMap.comp (ordinaryPositiveScaleTraceLinear R node ε₀ hε₀ j p)
     have h := congrArg (Submodule.map L) basis.span_eq
     rw [Submodule.map_span, ← Set.range_comp', Submodule.map_top] at h
     change Submodule.span ℝ (range (q p)) = _ at h
@@ -166,8 +194,8 @@ theorem contDiffOn_ordinaryPositiveScaleHilbertProjection
 /-- Conjugate the canonical Hilbert projector back to the original native
 sup-norm model, retaining its exact range. -/
 def ordinaryPositiveScaleProjection (j : Bool) (p : ℝ × ℝ) : Endo :=
-  e.symm.toContinuousLinearMap.comp
-    ((ordinaryPositiveScaleHilbertPlane R node ε₀ hε₀ j p).starProjection.comp e.toContinuousLinearMap)
+  (e).symm.toContinuousLinearMap.comp
+    ((ordinaryPositiveScaleHilbertPlane R node ε₀ hε₀ j p).starProjection.comp (e).toContinuousLinearMap)
 
 theorem contDiffOn_ordinaryPositiveScaleProjection
     (hH : (P.data stage).hamiltonian = (mixedStageRoundData Aₛ).hamiltonian)
@@ -184,31 +212,31 @@ theorem ordinaryPositiveScaleProjection_fixed_iff
         (R.transport node ε hε) j s := by
   let U := ordinaryPositiveScaleHilbertPlane R node ε₀ hε₀ j (ε,s)
   have hU := ordinaryPositiveScaleHilbertPlane_eq_actual R node ε₀ hε₀ hH j ε hε s
-  change e.symm (U.starProjection (e v)) = v ↔ _
+  change (e).symm (U.starProjection (e v)) = v ↔ _
   constructor
   · intro hv
     have hEq : U.starProjection (e v) = e v :=
-      (e.apply_symm_apply _).symm.trans (congrArg e hv)
+      ((e).apply_symm_apply _).symm.trans (congrArg e hv)
     have hm : e v ∈ U := Submodule.starProjection_eq_self_iff.mp hEq
     rw [hU] at hm
     obtain ⟨w, hw, hew⟩ := hm
-    rwa [e.injective hew] at hw
+    rwa [(e).injective hew] at hw
   · intro hv
     have hm : e v ∈ U := by
       rw [hU]
       exact ⟨v,hv,rfl⟩
-    rw [Submodule.starProjection_eq_self_iff.mpr hm, e.symm_apply_apply]
+    rw [Submodule.starProjection_eq_self_iff.mpr hm, (e).symm_apply_apply]
 
 theorem ordinaryPositiveScaleProjection_idempotent
     (j : Bool) (p : ℝ × ℝ) :
-    let Π := ordinaryPositiveScaleProjection R node ε₀ hε₀ j p
-    Π * Π = Π := by
+    let proj := ordinaryPositiveScaleProjection R node ε₀ hε₀ j p
+    proj * proj = proj := by
   let U := ordinaryPositiveScaleHilbertPlane R node ε₀ hε₀ j p
   apply ContinuousLinearMap.ext
   intro v
-  change e.symm (U.starProjection (e (e.symm (U.starProjection (e v))))) =
-    e.symm (U.starProjection (e v))
-  rw [e.apply_symm_apply,
+  change (e).symm (U.starProjection (e ((e).symm (U.starProjection (e v))))) =
+    (e).symm (U.starProjection (e v))
+  rw [(e).apply_symm_apply,
     Submodule.starProjection_eq_self_iff.mpr (U.starProjection_apply_mem (e v))]
 
 /-- Outside the original insertion support, all positive scales have the

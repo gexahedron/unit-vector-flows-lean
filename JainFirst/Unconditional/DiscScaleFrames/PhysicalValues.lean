@@ -76,11 +76,14 @@ theorem sourceTransport_physicalValue
     Q.physicalValue (sourceTransport Q₀ Q g hδ v) z =
       g.forward.toFun z.val (Q₀.physicalValue v z) := by
   have h := sourceTransport_readValue Q₀ Q g hδ v z.property
+  change Q.readValue (sourceTransport Q₀ Q g hδ v) z.val =
+    g.forward.toFun z.val (Q₀.readValue v z.val) at h
   rw [Q.readValue_eq, Q₀.readValue_eq] at h
   have hz : closedStripValuePoint z.val = z :=
     Subtype.ext (closedStripValuePoint_coe z.property)
   simpa only [hz] using h
 
+omit [CompleteSpace E] in
 /-- Both boundary traces, and their converse constraints, are preserved
 by exactly the same physical gauge as the completed source transport. -/
 theorem sourceTransport_boundary_trace_iff
@@ -110,6 +113,7 @@ def measuredValueReader (a : G.neighborhood) : X₀ →L[ℝ] (Point →ᵇ E) :
     ((Q a₀).native.tube.fullBoundedValue.comp
       (Q a₀).sourceEquiv.symm.toContinuousLinearMap)
 
+omit [CompleteSpace E] in
 theorem continuous_measuredValueReader : Continuous (measuredValueReader Q a₀ G) :=
   (BoundedContinuousFunction.applyCLM.continuous.comp G.continuous_forward).clm_comp
     continuous_const
@@ -140,11 +144,15 @@ theorem transportedPhysicalValue_operator_difference (hδ : 0 ≤ δ)
     (a b : G.neighborhood) :
     ‖transportedPhysicalValue Q a₀ G hδ a - transportedPhysicalValue Q a₀ G hδ b‖ ≤
       ‖measuredValueReader Q a₀ G a - measuredValueReader Q a₀ G b‖ := by
-  apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+  refine ContinuousLinearMap.opNorm_le_bound
+    (transportedPhysicalValue Q a₀ G hδ a - transportedPhysicalValue Q a₀ G hδ b)
+    (ContinuousLinearMap.opNorm_nonneg
+      (measuredValueReader Q a₀ G a - measuredValueReader Q a₀ G b)) ?_
   intro v
   rw [← ZeroAtInftyContinuousMap.norm_toBCF_eq_norm]
   apply (BoundedContinuousFunction.norm_le
-    (mul_nonneg (norm_nonneg _) (norm_nonneg _))).2
+    (mul_nonneg (ContinuousLinearMap.opNorm_nonneg
+      (measuredValueReader Q a₀ G a - measuredValueReader Q a₀ G b)) (norm_nonneg v))).2
   intro z
   change ‖transportedPhysicalValue Q a₀ G hδ a v z -
       transportedPhysicalValue Q a₀ G hδ b v z‖ ≤ _
@@ -158,12 +166,16 @@ theorem continuous_transportedPhysicalValue (hδ : 0 ≤ δ) :
     Continuous (transportedPhysicalValue Q a₀ G hδ) := by
   apply continuous_iff_continuousAt.2
   intro a
-  apply tendsto_iff_dist_tendsto_zero.2
-  exact squeeze_zero (fun _ ↦ dist_nonneg)
-    (fun b ↦ by
-      simpa only [dist_eq_norm] using
-        transportedPhysicalValue_operator_difference Q a₀ G hδ b a)
-    (tendsto_iff_dist_tendsto_zero.1 (continuous_measuredValueReader Q a₀ G).continuousAt)
+  apply (Metric.continuousAt_iff'
+    (f := transportedPhysicalValue Q a₀ G hδ) (b := a)).2
+  intro r hr
+  have h := (Metric.continuousAt_iff'
+    (f := measuredValueReader Q a₀ G) (b := a)).1
+      (continuous_measuredValueReader Q a₀ G).continuousAt r hr
+  filter_upwards [h] with b hb
+  apply lt_of_le_of_lt _ hb
+  simpa only [dist_eq_norm] using
+    transportedPhysicalValue_operator_difference Q a₀ G hδ b a
 
 theorem continuous_transportedPhysicalValue_apply (hδ : 0 ≤ δ) :
     Continuous (fun p : G.neighborhood × X₀ ↦
@@ -201,7 +213,8 @@ theorem dist_actual_compactValues_le_dist_physicalValues
     have h₁ := T₁.compactValues_pullback v hv (s,(t : ℝ))
     rw [ht] at h₀ h₁
     rw [h₀,h₁]
-    simpa only [ZeroAtInftyContinuousMap.dist_toBCF_eq_dist] using
+    simpa only [ZeroAtInftyContinuousMap.toBCF_apply,
+      ZeroAtInftyContinuousMap.dist_toBCF_eq_dist] using
       BoundedContinuousFunction.dist_coe_le_dist
         (f := (T₀.value u).toBCF) (g := (T₁.value v).toBCF)
         (closedStripValuePoint (s,(t : ℝ)))

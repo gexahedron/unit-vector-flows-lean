@@ -1,0 +1,88 @@
+name: Disc scale frames scoped check (2b0b)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'JainFirst/Unconditional/DiscScaleFrames/**'
+      - 'ci/lean/contributions/disc-scale-continuous-frames-20261208-2b0b.json'
+      - 'tools/lean/disc_scale_frames_evidence_2b0b.py'
+      - '.github/workflows/disc-scale-frames-check-2b0b.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: disc-scale-frames-check-2b0b
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.event.pull_request.number == 119 && github.event.pull_request.head.ref == 'codex/disc-scale-frames-20261208-2b0b' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        id: toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Verify the unchanged common build gates
+        run: python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
+      - name: Compute the compatible native cache key
+        id: key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Plan the exact owned implementation and exhaustive audit roots
+        id: plan
+        run: python3 tools/lean/ci.py plan --base "$BASE_SHA" --contribution ci/lean/contributions/disc-scale-continuous-frames-20261208-2b0b.json
+      - name: Restore compatible incremental artifacts
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.key.outputs.key }}-${{ github.sha }}-disc-scale-fast-${{ github.run_attempt }}
+          restore-keys: |
+            lean-v1-${{ steps.key.outputs.key }}-
+      - name: Restore locked package sources and official mathlib cache
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Run existing incremental and fresh owned-root checks
+        id: build
+        timeout-minutes: 270
+        run: python3 tools/lean/ci.py build --plan .lean-ci/plan.json --fresh --jobs 1 --memory-mib 10000
+      - name: Package complete scoped compiler evidence
+        id: evidence
+        if: always() && steps.build.outcome != 'skipped'
+        run: python3 tools/lean/disc_scale_frames_evidence_2b0b.py --contribution ci/lean/contributions/disc-scale-continuous-frames-20261208-2b0b.json --output .disc-scale-frames-evidence-2b0b
+      - name: Publish small logs, receipts, hashes, and owned fresh outputs
+        if: always() && steps.evidence.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-scale-frames-check-2b0b-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .disc-scale-frames-evidence-2b0b/evidence.tar.gz
+            .disc-scale-frames-evidence-2b0b/evidence.sha256
+            .disc-scale-frames-evidence-2b0b/manifest.json
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Preserve incremental progress after publishing the small evidence
+        if: always() && steps.key.outcome == 'success' && steps.build.outcome != 'skipped'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.key.outputs.key }}-${{ github.sha }}-disc-scale-fast-${{ github.run_attempt }}

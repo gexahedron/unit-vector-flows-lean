@@ -6,6 +6,7 @@ public import JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW
 public import JainFirst.Pairwise.TrineSpatialGluingGaugeFamilyOperators
 import all JainFirst.Pairwise.TrineSpatialGluingGaugeFamilyContinuous
 import all JainFirst.Pairwise.TrineSpatialGluingGaugeFamilyProfiles
+import all Mathlib.Basic.Real.Basic
 
 /-!
 # Actual positive-scale source gauges for the ordinary rows of the fixed W
@@ -93,14 +94,14 @@ theorem exists_ordinaryPositiveScaleTraceBCF
   have hi : Continuous i := (continuous_subtype_val.comp continuous_fst).prodMk
     (continuous_subtype_val.comp continuous_snd)
   have hiM : ∀ q, i q ∈ positiveScaleEdge := fun q ↦ ⟨q.1.property,mem_univ _⟩
-  let Π (a : αp) (j : Bool) (s : ℝ) :=
+  let projector (a : αp) (j : Bool) (s : ℝ) :=
     ordinaryPositiveScaleProjection R node ε₀.val ε₀.property j (a.val,s)
   let D (a : αp) (j : Bool) (s : ℝ) :=
     ordinaryPositiveScaleProjectionDs R node ε₀.val ε₀.property j (a.val,s)
   have hP (j : Bool) := exists_continuous_boundedProfile_of_clamp
-    (fun a s ↦ Π a j s) hK
+    (fun a s ↦ projector a j s) hK
     ((contDiffOn_ordinaryPositiveScaleProjection R node _ _ hH j).continuousOn.comp_continuous hi hiM)
-    (fun a ↦ ordinary_fixedClamp_of_exterior node (Π a j)
+    (fun a ↦ ordinary_fixedClamp_of_exterior node (projector a j)
       (fun s t hs ht ↦ ordinaryPositiveScaleProjection_eq_exterior R node _ _ j
         a.val a.val s t hs.le ht.le))
   have hD (j : Bool) := exists_continuous_boundedProfile_of_clamp

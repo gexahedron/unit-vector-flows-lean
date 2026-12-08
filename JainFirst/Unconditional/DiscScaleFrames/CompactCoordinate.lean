@@ -3,7 +3,6 @@ module
 public import JainFirst.Unconditional.DiscNonlinear.CompletedFaceJointPositiveScaleCoordinate
 public import JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceCompactifiedCoordinate
 public import JainFirst.Floer.StripParameterInverse
-import all Mathlib.Basic.Real.Basic
 
 /-!
 # Joint continuity on the original compactified strip

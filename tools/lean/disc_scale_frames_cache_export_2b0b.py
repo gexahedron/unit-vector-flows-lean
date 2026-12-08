@@ -126,7 +126,63 @@ def regular(path: Path) -> None:
         raise ValueError(f"Expected a regular immutable cache file: {path}")
 
 
-def selected_files(cache: Path) -> list[Path]:
+def project_imports(source: str) -> list[str]:
+    """Read only Lean's import header, respecting nested block and line comments."""
+    depth = 0
+    result = []
+    for line in source.splitlines():
+        plain, position = [], 0
+        while position < len(line):
+            markers = [(line.find(token, position), token) for token in ("/-", "-/", "--")]
+            markers = [(p, token) for p, token in markers if p >= 0]
+            if not markers:
+                if depth == 0:
+                    plain.append(line[position:])
+                break
+            offset, token = min(markers)
+            if depth == 0:
+                plain.append(line[position:offset])
+            if token == "/-":
+                if depth == 0:
+                    plain.append(" ")
+                depth += 1
+            elif token == "-/" and depth:
+                depth -= 1
+                if depth == 0:
+                    plain.append(" ")
+            elif token == "--" and depth == 0:
+                break
+            position = offset + len(token)
+        text = "".join(plain).strip()
+        if not text or text in ("module", "prelude"):
+            continue
+        match = re.fullmatch(r"(?:public\s+|private\s+)?import\s+(?:all\s+)?(.+)", text)
+        if not match:
+            break
+        for module in match.group(1).split():
+            if module == "JainFirst" or module.startswith("JainFirst."):
+                if not ci.MODULE.fullmatch(module):
+                    raise ValueError(f"Unsupported project import syntax: {text}")
+                result.append(module)
+    return result
+
+
+def project_closure(repo: Path, contribution: Path) -> tuple[list[str], dict[str, str]]:
+    specification = json.loads(contribution.read_text())
+    roots = sorted(set(specification["roots"] + specification["audits"]))
+    remaining = list(roots)
+    hashes = {}
+    while remaining:
+        module = remaining.pop()
+        if module in hashes:
+            continue
+        path = ci.module_source(repo, module)
+        hashes[module] = ci.digest(path)
+        remaining.extend(project_imports(path.read_text()))
+    return roots, dict(sorted(hashes.items()))
+
+
+def selected_files(cache: Path, required_modules: set[str] | None = None) -> list[Path]:
     """Select complete native jain_first output recipes without interpreting Lean proofs."""
     recipes = cache / "outputs" / "jain_first"
     if not recipes.is_dir() or recipes.is_symlink():
@@ -146,6 +202,17 @@ def selected_files(cache: Path) -> list[Path]:
             raise ValueError(f"Native recipe lacks Lean outputs: {recipe.name}")
         if "m" in data and not isinstance(data["m"], bool):
             raise ValueError(f"Invalid module flag in recipe: {recipe.name}")
+        if required_modules is not None:
+            name = data.get("i")
+            if not isinstance(name, str) or not ARTIFACT.fullmatch(name) or not name.endswith(".ilean"):
+                raise ValueError(f"Native recipe lacks its module-identifying ilean: {recipe.name}")
+            ilean = cache / "artifacts" / name
+            regular(ilean)
+            module = json.loads(ilean.read_text()).get("module")
+            if not isinstance(module, str) or not ci.MODULE.fullmatch(module):
+                raise ValueError(f"Invalid project module in native ilean: {name}")
+            if module not in required_modules:
+                continue
         names = list(data["o"]) + [data[k] for k in ("i", "r", "rs", "c") if k in data]
         for name in names:
             if not isinstance(name, str) or not ARTIFACT.fullmatch(name):
@@ -180,7 +247,8 @@ def pack(args) -> None:
             or provenance["cache_key"] != args.matched_cache_key):
         raise ValueError("Restored cache does not match the reviewed producer or current ABI")
     source = args.cache_root.resolve() / abi
-    files = selected_files(source)
+    roots, source_hashes = project_closure(args.repo, args.contribution)
+    files = selected_files(source, set(source_hashes))
     limit = args.part_limit_mib * MIB
     # Reserve space for tar headers and ci.py's authenticated JSON inventory.
     budget = limit - 10 * MIB
@@ -207,6 +275,9 @@ def pack(args) -> None:
         "exporter_run_id": os.environ.get("GITHUB_RUN_ID"),
         "exporter_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
         "exporter_workflow_sha": os.environ.get("GITHUB_WORKFLOW_SHA"),
+        "contribution": args.contribution.relative_to(args.repo).as_posix(),
+        "contribution_sha256": ci.digest(args.contribution),
+        "requested_roots": roots, "project_source_closure_sha256": source_hashes,
         "selected_namespace": "jain_first", "selected_recipe_count": sum(p.suffix == ".json" for p in files),
         "selected_file_count": len(files), "selected_uncompressed_bytes": sum(p.stat().st_size for p in files),
         "part_limit_bytes": limit, "parts": [],
@@ -254,15 +325,18 @@ def main() -> None:
     p = sub.add_parser("pack")
     p.add_argument("--repo", type=Path, default=Path.cwd())
     p.add_argument("--cache-root", type=Path, required=True)
+    p.add_argument("--contribution", type=Path, required=True)
     p.add_argument("--provenance", type=Path, required=True)
     p.add_argument("--matched-cache-key", required=True)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--part-limit-mib", type=int, default=200)
     p.add_argument("--part-count-limit", type=int, default=32)
     args = parser.parse_args()
+    args.repo = args.repo.resolve()
     if args.command == "producer":
         producer(args)
     else:
+        args.contribution = args.contribution.resolve()
         pack(args)
 
 

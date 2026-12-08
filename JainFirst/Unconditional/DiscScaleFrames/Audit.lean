@@ -79,6 +79,8 @@ run_cmd do
       (`JainFirst.Unconditional.DiscScaleFrames.jointPositiveScaleOrdinaryFeatures_eq_exterior, "theorem"),
       (`JainFirst.Unconditional.DiscScaleFrames.ordinaryPositiveScale_ambient_eq, "theorem")]),
     (`JainFirst.Unconditional.DiscScaleFrames.OrdinaryProjection, #[
+      (`JainFirst.Unconditional.DiscScaleFrames.ordinaryTraceAxisModule, "definition"),
+      (`JainFirst.Unconditional.DiscScaleFrames.ordinaryNativeTraceLinear, "definition"),
       (`JainFirst.Unconditional.DiscScaleFrames.ordinaryPositiveScaleTraceLinear, "definition"),
       (`JainFirst.Unconditional.DiscScaleFrames.ordinaryPositiveScaleTraceLinear_eq_actual, "theorem"),
       (`JainFirst.Unconditional.DiscScaleFrames.ordinaryPositiveScaleHilbertPlane, "definition"),
@@ -254,8 +256,8 @@ run_cmd do
       ("private", toJson originPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"DISC_SCALE_FRAMES_ORIGIN {originSummary.compress}"
-  unless checkedPublic.size == 118 do
-    throwError "Disc nonlinear scale audit must check 118 distinct public declaration heads"
+  unless checkedPublic.size == 120 do
+    throwError "Disc nonlinear scale audit must check 120 distinct public declaration heads"
   let summary := Json.mkObj [
     ("origins", toJson checkedOwners.size),
     ("declarations", toJson declarationCount),

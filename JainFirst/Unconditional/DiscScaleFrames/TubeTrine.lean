@@ -5,7 +5,6 @@ public import JainFirst.Unconditional.DiscNonlinear.CompletedTrineFacePositiveSc
 public import JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceUniformFibreCore
 public import JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW
 import all JainFirst.Native.SliceStationaryStrips
-import all Mathlib.Basic.Real.Basic
 
 /-!
 # Continuity of the literal retained local-S tube

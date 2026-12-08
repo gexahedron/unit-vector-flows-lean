@@ -5,7 +5,6 @@ public import JainFirst.Unconditional.DiscScaleFrames.OrdinaryFeatures
 public import JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW
 import all JainFirst.Pairwise.MixedStageCompatibleCoreSpatialTube
 import all JainFirst.Native.SliceStationaryStrips
-import all Mathlib.Basic.Real.Basic
 
 /-!
 # Joint continuity of the actual retained ordinary disc tubes
