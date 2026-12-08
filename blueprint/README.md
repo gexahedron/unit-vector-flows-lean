@@ -6,7 +6,7 @@ Each active node states one self-contained mathematical action, with its own sta
 
 Formalized means the full stated theorem has its recorded proof evidence, including any explicitly stated generic hypotheses. Open means the construction or selected-data application has not been established. Conditional means a checked deduction still needs the geometric inputs linked by its `conditionalOn` arrows. Those inputs and their statuses appear in the node details; a conditional action cannot have no inputs or only formalized premise inputs.
 
-The [complete source audit](evidence/complete-source-audit.md) reviewed all 536 previously active actions and their inputs and consumers after pulling main through `65f9f04`. The current graph contains 791 actions and 2312 arrows: 568 Formalized, 220 Open and 3 Conditional. Exact hypotheses, source declarations, selected witnesses and final dispositions are recorded for every action. Thirteen unnecessary or superseded records remain preserved outside the active proof. This was a source/dependency audit, not a fresh whole-project Lean replay. Earlier contribution paragraphs retain their original checkpoint counts and scopes.
+The [complete source audit](evidence/complete-source-audit.md) reviewed all 536 previously active actions and their inputs and consumers after pulling main through `65f9f04`. The current graph contains 791 actions and 2312 arrows: 569 Formalized, 219 Open and 3 Conditional. Exact hypotheses, source declarations, selected witnesses and final dispositions are recorded for every action. Thirteen unnecessary or superseded records remain preserved outside the active proof. This was a source/dependency audit, not a fresh whole-project Lean replay. Earlier contribution paragraphs retain their original checkpoint counts and scopes.
 
 <!-- BEGIN actual-continuation-endpoint-attachments-19401 -->
 ## Actual continuation caps and endpoint area corrections
@@ -262,3 +262,7 @@ For the original fixed compact members and both moving cylindrical directions, s
 ## Ordered continuation levels
 
 For the required retained fixed problems, one subsequence has its original central limit and ordered escaping limits with the exact endpoint equations. Their original energies share the original total bound, every noncentral level pays a fixed positive cost, and escaping compact windows outside the family have vanishing energy. [Strict verification](evidence/native-ordered-continuation-levels.json).
+
+## Removable continuation punctures
+
+The actual retained limit maps extend over their finite interior and boundary punctures. Both native boundary tracks, the original equation, and the limiting map’s physical energy are preserved. The selected family is not re-extracted. [Strict verification](evidence/native-continuation-removable-punctures.json).
