@@ -1,0 +1,85 @@
+name: Integrate accepted equation and create Git objects 6e3577
+
+# Temporary owned draft helper. Never merge this branch.
+# It may POST only Git blobs, a tree, and an unreferenced commit after validation.
+# Root separately reviews and updates PR106; this controller never updates refs.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+    paths:
+      - '.github/workflows/trine-integrate-objects-6e3577.yml'
+      - 'tools/review/trine_integrate_objects_6e3577.py'
+
+permissions:
+  contents: write
+  actions: read
+  pull-requests: read
+
+concurrency:
+  group: trine-integrate-objects-6e3577-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  integrate:
+    if: github.head_ref == 'codex/trine-integrate-objects-20261208-6e3577' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.repo.full_name == github.repository && github.event.pull_request.base.ref == 'main' && github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONOPTIMIZE: ''
+      INTEGRATION_HELPER_SHA256: '0b32563466e9a6f3e448555b4752f3108168dabcc379d3078e39a58ba2c19516'
+    steps:
+      - name: Checkout the owned control head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: control
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/trine-integrate-objects-6e3577.yml
+            /tools/review/trine_integrate_objects_6e3577.py
+          persist-credentials: false
+      - name: Checkout the fixed current main
+        uses: actions/checkout@v4
+        with:
+          ref: 81c20ffbab2ef2faca69b4d6cd17bb6f7a586e4f
+          path: current
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Checkout the original five metadata inputs
+        uses: actions/checkout@v4
+        with:
+          ref: 0459d9fc1e41b383bf0ac921a631e878813883a6
+          path: old
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /blueprint/milestones.json
+            /blueprint/atomic/catalogue.json
+            /blueprint/evidence/complete-source-audit.json
+            /blueprint/index.html
+            /blueprint/dependency_graph.svg
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate accepted package, integrate current main, and create unreferenced objects
+        id: integrate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B control/tools/review/trine_integrate_objects_6e3577.py \
+            --control control --current current --old old --work integration-work --report reports
+      - name: Upload bounded integration and object-creation receipts
+        if: success() && steps.integrate.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: trine-6e3577-integration-objects-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: error
