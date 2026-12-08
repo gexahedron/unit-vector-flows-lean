@@ -281,3 +281,7 @@ I independently reviewed the current `LowerDegree`, `UpperArea`, and `UpperDegre
 
 `UpperFrozenDegree.lean` remains byte-identical to the previously reviewed digest `ddc54a681be76c95ff8fe965591ee0a18665651c8a6d1f994563121a79932903`. This addendum is a source-fidelity review, not independent verification of any hosted or local compilation result. I made no implementation edits and ran no Lean process. The repaired roots, complete fresh build, exhaustive audit, and final archive acceptance remain separately required.
 
+## Lower character evaluation: final explicit congruence repair
+
+I reviewed the sole implementation diff against `e8aae7bc404bfc16d28822fade5af48b49e32664`: the final `rw [he]` in `movingEvaluation_lower_disc_eq_original` is replaced by `congrArg` applying the original inverse time-one pair-map homology and then `GraphCoefficients.vertexDegrees G φ` to the same equality `he`. **PASS for mathematical fidelity.** The direction of `he` is unchanged, and the explicit evaluator is exactly the one exposed by the preceding original lower-brane and final-vertex readbacks. No theorem type, class, map, selected datum, degree, or sign changes. The reviewed `LowerDegree.lean` SHA-256 is `2762a19f140be423b9508f1c382dec807e1760d4167e041a885f562596f17dcd`. No Lean execution or fresh-build/audit acceptance is certified by this source-only review.
+

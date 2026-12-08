@@ -22,7 +22,7 @@ Eight implementation modules now supply 28 explicit public heads (25 theorems an
 
 The selected consumers retain the original packet, actual original height datum, full ordered chords, chart pair, and cap records. An explicit equality transport changes only the upper-support presentation from the analytic embedding range to its proved equal geometric set. It changes no cap map, path, clock, chart, or physical cut.
 
-The direct integration proof does not depend on the separate unmerged collared Maslov action. It establishes no analytic Fredholm-index or continuation-energy estimate. The existing original-family/packet construction prerequisites remain explicit inputs; this action does not claim their construction.
+The direct integration proof does not depend on the separate collared Maslov action. It establishes no analytic Fredholm-index or continuation-energy estimate. The inherited condition tying the paper's required homotopies to the same retained one-way and literal translated families remains explicit. The original packet and coherent retained families already have constructors; this action does not introduce a new packet-construction gap.
 
 Draft PR: https://github.com/gexahedron/unit-vector-flows-lean/pull/125
 
@@ -57,6 +57,25 @@ The same unchanged `UpperFrozenDegree` source also passed the local common
 fresh checker with warnings as errors, stable source/import snapshots, and
 all six emitted companions. This single-root result does not accept the
 remaining implementation or replace the required exhaustive audit.
+
+Scoped run 48186320842 (attempt 1) checked source
+`e8aae7bc404bfc16d28822fade5af48b49e32664` in integration commit
+`0979187a1a5ff5a726705339f0b3bdc24ed90cff`, against actual base
+`47c185c3510bb3d49fd08fabaada3b77acbc0270`. It restored the compatible
+previous scoped cache, compiled `UpperArea` and `UpperDegree`, and found
+one remaining `LowerDegree` rewrite error. The repair applies the original
+inverse-image homology map and vertex-degree functional explicitly to the
+already established equality; it changes no theorem contract. The failed
+run preserved its completed progress and compact diagnostic artifact
+16227799885. Its reported inner archive SHA-256 is
+`1274b51042f4df6b9d6c99db9e5fea7d64f4903195f8613d3f0275909ffbb906`.
+This remains failed-build diagnostic evidence.
+
+The unchanged `UpperArea` source also passed the local common fresh checker
+with warnings as errors, stable source/import snapshots, and all six emitted
+companions. All 33 previously missing prerequisites have passed the same
+strict local checks, and their exact receipts and output parts are saved.
+No downstream root or complete audit is accepted from these partial results.
 
 The first local attempts were killed before producing proof diagnostics.
 After the host restarted, the pinned Lean runtime and source-qualified

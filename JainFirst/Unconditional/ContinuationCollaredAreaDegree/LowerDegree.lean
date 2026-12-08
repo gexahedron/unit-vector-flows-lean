@@ -226,7 +226,10 @@ theorem movingEvaluation_lower_disc_eq_original
   have hhom := congrArg (fun f ↦ TopPair.singularHomologyMap f Zₘ 2) hmap
   have he := ConcreteCategory.congr_hom hhom B
   simp only [TopPair.singularHomologyMap_comp, ModuleCat.comp_apply] at he
-  rw [he]
+  exact congrArg (fun q ↦ GraphCoefficients.vertexDegrees G φ
+    (TopPair.singularHomologyMap
+      (CoefficientTransport.imagePairIso G.vertexConstraint
+        (chordTimeOneHomeomorph P hω)).inv Zₘ 2 q)) he
 
 /-- **The lower physical area equals `2π` times the sum of the already
 registered original graph degrees.** No degree is defined using area. -/
