@@ -123,7 +123,10 @@ theorem exists_local_window :
   have hNorm : Continuous (fun a : D.gauge.neighborhood ↦ ‖L a‖) :=
     Continuous.norm (f := L) hL
   have hU' : IsOpen U' := hU.inter (isOpen_lt hNorm continuous_const)
-  have hBase' : base ∈ U' := ⟨hBase,lt_add_one _⟩
+  have hBase' : base ∈ U' := by
+    refine ⟨hBase,?_⟩
+    change ‖L base‖ < ‖L base‖ + 1
+    exact lt_add_one (‖L base‖)
   let ρ := (D.radius/2)/(C+1)
   have hρ : 0 < ρ := div_pos (half_pos D.radius_pos) (by linarith)
   refine ⟨B,hB,ρ,hρ,U',hU',hBase',?_⟩
