@@ -31,17 +31,17 @@ CI_JOB = 147283506458
 CI_WORKFLOW = ".github/workflows/lean-ci.yml"
 ACCEPTANCE_SHA256 = "a86a5d4c44d3c7b6e1294964fbbde9253b2fd2b0dec921c749d57dbeb0cacafc"
 PINS = json.loads(r'''{
-  "currentCommit": "5dd875e0a1dd6e4b77ce7448c290ff82cf9e3731",
-  "currentTree": "bac9af3bf64e13137d7d61ee904399b8c33831c9",
+  "currentCommit": "ab21d12420f528cdf964a038b4bc7ddb8d399987",
+  "currentTree": "3b47b418d68289eef3a7d715753ee2fb19c1a08d",
   "mergeCommit": "cf7e84d63505a4b1bc027211b93d0f09cd8cf34e",
   "coordinationBefore": {
-    "gitBlobSha": "e7015fc108d6621b36e3c3708d726949498b9d3b",
-    "sha256": "ca4d9261ffcd8867860bd0274860ea22dfb4ffd49f9ff589faf1aff67701fc16",
-    "bytes": 278183
+    "gitBlobSha": "e8af70a01f4e65ae7e7e1a18f53eea15fae0eb97",
+    "sha256": "9f5c408624ce7ea979671017627d1649eae6147a8da3dfb47cdad3d51088b3e8",
+    "bytes": 278838
   },
   "coordinationAfter": {
-    "sha256": "253d0810c22ce0edf99aeb98f7601451c0e3505c14f385368466d56ccc4809d1",
-    "bytes": 277688
+    "sha256": "984eeb15853a08787651637f4fb4a6301a946b357b155a0922348c1d69d8319c",
+    "bytes": 278343
   },
   "finalReview": {
     "gitBlobSha": "0c6dc5a506bae5c44ccf197ae1e9f12e079f322e",
@@ -307,8 +307,14 @@ def check_publication():
             and run["status"] == "completed" and run["conclusion"] == "success"
             and run["head_sha"] == PUBLICATION_HEAD and run["head_branch"] == PUBLICATION_BRANCH
             and run["event"] == "pull_request" and run["path"] == CI_WORKFLOW
-            and any(p["number"] == 106 and p["head"]["sha"] == PUBLICATION_HEAD
-                    for p in run["pull_requests"]), "Exact final publication CI has not succeeded")
+            and run["repository"]["full_name"] == run["head_repository"]["full_name"] == REPO,
+            "Exact final publication CI has not succeeded")
+    # The exact merged PR is authenticated above. Its run association may be empty after merge.
+    associations = run["pull_requests"]
+    require(isinstance(associations, list) and
+            (not associations or any(p["number"] == 106 and p["head"]["sha"] == PUBLICATION_HEAD
+                                     for p in associations)),
+            "Final CI is associated with a different publication PR")
     jobs = api_get("/actions/runs/" + str(CI_RUN) + "/attempts/" + str(CI_ATTEMPT) + "/jobs?per_page=100")
     require(jobs["total_count"] == len(jobs["jobs"]) and jobs["total_count"] <= 100,
             "Incomplete final CI job census")
@@ -327,6 +333,18 @@ def check_publication():
         for component in binding["path"]:
             value = value[component]
         require(value == binding["expected"], "Final review binding differs")
+    checkout = next(binding["expected"] for binding in PINS["finalReviewBindings"]
+                    if binding["path"] == ["source", "logged_checkout_and_plan_commit"])
+    immutable_commits = {"loggedCheckout": checkout, "publicationHead": PUBLICATION_HEAD,
+                         "actualMerge": PINS["mergeCommit"]}
+    immutable_trees = {}
+    for role, commit_id in immutable_commits.items():
+        fixed = api_get("/git/commits/" + commit_id)
+        require(fixed["sha"] == commit_id and fixed_sha(fixed["tree"]["sha"]),
+                "Immutable final-publication commit differs")
+        immutable_trees[role] = fixed["tree"]["sha"]
+    require(len(set(immutable_trees.values())) == 1,
+            "Logged final-CI checkout, publication head, and actual merge trees differ")
     comparison = api_get("/compare/" + PINS["mergeCommit"] + "..." + PINS["currentCommit"])
     require(comparison["merge_base_commit"]["sha"] == PINS["mergeCommit"]
             and comparison["behind_by"] == 0
@@ -339,6 +357,8 @@ def check_publication():
             "runConclusion": run["conclusion"], "jobConclusion": job["conclusion"],
             "finalIndependentReview": PINS["finalReview"],
             "finalReviewBindings": PINS["finalReviewBindings"],
+            "runPullRequestAssociations": associations,
+            "immutablePublicationTrees": immutable_trees,
             "newCompilerExecution": False, "newAcceptanceCreated": False}
 
 def prepare_change(entries):
