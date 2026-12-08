@@ -85,17 +85,17 @@ theorem retained_joint_boundary_original_contract
   obtain ⟨r, hr, hrW, hOrdinary, hTrine⟩ :=
     exists_joint_boundary_coordinates W U
   refine ⟨r, hr, hrW, ?_, ?_, ?_, ?_⟩
-  · intro stage c node ε hε side s v hv
+  · intro stage c node ε hε side s Q v hv
     exact (hOrdinary stage c node ε hε side s).trace_iff v
       (mem_ball_zero_iff.mpr hv)
-  · intro j node ε hε side s v hv
+  · intro j node ε hε side s Q v hv
     exact (hTrine j.1 j.2.1 j.2.2 node ε hε side s).trace_iff v
       (mem_ball_zero_iff.mpr hv)
-  · intro stage c node ε hε side s read y hy hNear hRadius hRecover
+  · intro stage c node ε hε side s Q read y hy hNear hRadius hRecover
     obtain ⟨v, hv, _, hUnique⟩ :=
       (hOrdinary stage c node ε hε side s).inverse y hy hNear
     exact (hUnique (read y) hRadius hRecover).symm ▸ hv.1
-  · intro j node ε hε side s read y hy hNear hRadius hRecover
+  · intro j node ε hε side s Q read y hy hNear hRadius hRecover
     obtain ⟨v, hv, _, hUnique⟩ :=
       (hTrine j.1 j.2.1 j.2.2 node ε hε side s).inverse y hy hNear
     exact (hUnique (read y) hRadius hRecover).symm ▸ hv.1
