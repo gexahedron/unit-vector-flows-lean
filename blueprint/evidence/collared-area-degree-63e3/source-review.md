@@ -179,3 +179,27 @@ The initial static gaps were addressed before this verdict: the verifier source 
 
 This check intentionally does not rehash omitted external dependency bytes or prove that receipt contents are authentic independently of the hosted run. Its output correctly limits itself to byte and receipt/audit consistency and retains independent original-contract review as a separate requirement. No current evidence archive was available during this review; I did not execute the verifier, run Lean, or grant an artifact-verification pass. Further optional verifier work is paused until an actual archive is available.
 
+## First compiler-diagnostic repairs: upper modules
+
+I reviewed the uncommitted upper-module diff against `a0a51049bd3f368efd1567940d4c76704a4303a2` and the relevant saved hosted/local diagnostics. **PASS for original-statement and manuscript fidelity of these exact repairs.**
+
+`UpperArea` now uses `SmoothForm.coe_mpullback` to expose the rough forms of the same smooth pullbacks. The explicit `hi` type and pullback source models retain the original upper pair-label atlas. `ha_val.symm` and `hb_val.symm` have the required naturality orientation. The form sum is still the actual full-product form, and explicit unfolding of `pairDiscArea`/`pairLabelRelativeArea` still identifies the same physical relative integration. `UpperDegree` changes `rw` to `erw` for the intended definitional identifications; the existing degree and positive `2π` normalization are unchanged.
+
+`UpperFrozenDegree` qualifies categorical zero composition, replaces deprecated conditional rewrite names, and unfolds the existing local `anchor` in the two constant-coordinate goals. That anchor remains exactly the original `stageAssembly s` point used by `upperRemainingAssembly`. No new stage, selected point, graph degree, sign, radius, chart, endpoint, or theorem premise is introduced. The zero-degree proof still applies to every relative class.
+
+| Reviewed module | SHA-256 |
+| --- | --- |
+| `UpperArea.lean` | `1c6fae22784b6ec577cd1ab9c77700b220b3ec13b1b3dba2693c75d6c6c911c5` |
+| `UpperFrozenDegree.lean` | `ddc54a681be76c95ff8fe965591ee0a18665651c8a6d1f994563121a79932903` |
+| `UpperDegree.lean` | `8a10d27c0e229784c9c432e1cd5c73620e62142ce8983015e818328ffc8254eb` |
+
+The saved first hosted build and the saved pre-anchor local diagnostic failed; they are diagnostic evidence, not acceptance evidence. This review does not certify a later compiler result. Fresh owned-root outputs, exhaustive audit, and archive verification remain required. Lower-module repairs were still pending at this read and will require their own source review.
+
+## First compiler-diagnostic repairs: lower module
+
+I subsequently reviewed the exact `LowerDegree.lean` diff against `a0a51049bd3f368efd1567940d4c76704a4303a2`. **PASS for mathematical fidelity to the original action and manuscript.** The reviewed SHA-256 is `b9538c61212e3286d1c0575013e7dd8247e111dd810ebd26d0311bafed7afddc`.
+
+Two helper binder corrections are explicit: `include hprofile` retains the already intended smooth-profile input used to obtain continuity in `lowerGraphProjection_inclusion_homology`; `omit [Fintype V]` removes an unused finiteness input from the elementary support-membership lemma. The contraction helper's continuity requirement is now correctly represented in its Lean interface. This adds no assumption to the final area-degree theorem, which already carries that same smooth-profile hypothesis.
+
+Parenthesizing `(Form).val` selects the intended physical product form. The `SmoothForm.coe_mpullback` bridge proves the rough-form version of the same original coordinate symplectic identity. The two `rw` to `erw` changes permit the intended definitional identifications between the physical labels and the existing moving-character labels. The actual lower support, complete original dart projection, inverse time-one graph character, integration pairing, and positive `2π` degree normalization are unchanged. No coefficient-cylinder area, replacement class, or new degree is introduced. I did not edit implementation or run Lean; the four repaired modules still require fresh compilation and exhaustive audit before acceptance.
+

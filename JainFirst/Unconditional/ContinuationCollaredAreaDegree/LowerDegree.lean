@@ -70,6 +70,7 @@ def lowerGraphInclusion (profile : ℝ → ℝ) : C(Ambient, Target) :=
   (lowerInclusionMap RD profile).comp (coordinatesC edge)
 
 /-- The actual insertion retains the original moved-vertex support. -/
+omit [Fintype V] in
 theorem lowerGraphInclusion_mem (x : chordFinalLower P G.vertexConstraint) :
     lowerGraphInclusion edge profile x.val ∈ L := by
   refine ⟨⟨0, rfl⟩, ?_⟩
@@ -83,6 +84,7 @@ def lowerGraphInclusionPair :
 
 /-- The physical contraction of the graph makes this full-dart projection
 and insertion inverse on relative homology. -/
+include hprofile in
 theorem lowerGraphProjection_inclusion_homology :
     TopPair.singularHomologyMap (lowerGraphProjectionPair G edge P (profile := profile)) Zₘ 2 ≫
       TopPair.singularHomologyMap (lowerGraphInclusionPair G edge P (profile := profile)) Zₘ 2 =
@@ -112,13 +114,13 @@ theorem lowerGraphInclusion_smooth :
 
 /-- The fixed planar graph contributes zero to the pulled-back physical form. -/
 theorem lowerGraphInclusion_mpullback :
-    mpullback IG IA (lowerGraphInclusion edge profile) Form.val =
+    mpullback IG IA (lowerGraphInclusion edge profile) (Form).val =
       (sphereProductForm (Dart E)).val := by
-  change mpullback IG IA ((lowerInclusionMap RD profile) ∘ coordinates edge) Form.val = _
+  change mpullback IG IA ((lowerInclusionMap RD profile) ∘ coordinates edge) (Form).val = _
   rw [mpullback_comp ((contMDiff_coordinates edge).mdifferentiable (by simp))
     ((contMDiff_lowerInclusionMap RD profile).mdifferentiable (by simp)),
     mpullback_lowerInclusion_nativeForm]
-  exact congrArg Subtype.val (coordinates_mpullback edge)
+  simpa only [SmoothForm.coe_mpullback] using congrArg Subtype.val (coordinates_mpullback edge)
 
 variable {R : ℝ} (hR : 0 < R) [Fact (R < 1 / 8)] (s : Finset E)
 
@@ -198,7 +200,7 @@ theorem movingEvaluation_lower_disc_eq_original
       (PolygonClass.disc (X := TopCat.of Target) (stripLabels L U) false B) =
     (finalVertexImageBrane G φ P).evaluate
       (TopPair.singularHomologyMap (lowerGraphProjectionPair G edge P (profile := profile)) Zₘ 2 B) := by
-  rw [movingEvaluation_disc, commonLowerBrane_evaluate, finalVertexImageBrane_evaluate]
+  erw [movingEvaluation_disc, commonLowerBrane_evaluate, finalVertexImageBrane_evaluate]
   have hmap :
       PolygonClass.labelPairMap
         (X := TopCat.of Target) (Y := TopCat.of Target)
@@ -225,7 +227,7 @@ theorem pairDiscArea_lower_eq_two_pi_mul_originalDegree
         movingEvaluation G φ edge (chordTimeOneHomeomorph P hω)
           (chordTimeOneHomotopic P hω) hR (Fact.out (p := R < 1 / 8)) s profile
           (PolygonClass.disc (X := TopCat.of Target) (stripLabels L U) false B) e : ℤ) : ℝ) := by
-  rw [pairDiscArea_lower_eq_original G φ edge P hprofile hR s,
+  erw [pairDiscArea_lower_eq_original G φ edge P hprofile hR s,
     finalVertexSupportArea_eq_two_pi_mul_sum_imageBrane,
     movingEvaluation_lower_disc_eq_original G φ edge P hR s]
 

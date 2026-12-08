@@ -68,10 +68,10 @@ theorem upperRemainingPair_selected_degree_zero
         (upperRemainingAssembly edge s z) (edge, true)) =
           (anchor.val (edge, false), anchor.val (edge, true))
       simp only [upperRemainingAssembly, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
-        assembleC, assemble_selected_false, assemble_selected_true]
+        assembleC, assemble_selected_false, assemble_selected_true, anchor]
     have hd : TopPair.singularHomologyMap F Zₘ 2 ≫ stageDiagonalDegree s edge hs = 0 := by
       rw [stageDiagonalDegree, ← Category.assoc, ← TopPair.singularHomologyMap_comp,
-        hzero (stageDiagonalPairMap s edge hs) hc, zero_comp]
+        hzero (stageDiagonalPairMap s edge hs) hc, Limits.zero_comp]
     have hv : stageDiagonalDegree s edge hs (TopPair.singularHomologyMap F Zₘ 2 B) = 0 :=
       ConcreteCategory.congr_hom hd B
     erw [stageDegrees, ModuleCat.ofHom_apply, LinearMap.pi_apply, dite_eq_left hs]
@@ -85,11 +85,11 @@ theorem upperRemainingPair_selected_degree_zero
         (NativeTorusWeights.nativePole k, anchor.val (edge, b))
       cases b <;>
         simp only [upperRemainingAssembly, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
-          assembleC, assemble_selected_false, assemble_selected_true]
+          assembleC, assemble_selected_false, assemble_selected_true, anchor]
     have hp (b k : Bool) :
         TopPair.singularHomologyMap F Zₘ 2 ≫ stagePoleDegree s edge hs b k = 0 := by
       rw [stagePoleDegree, ← Category.assoc, ← TopPair.singularHomologyMap_comp,
-        hzero (stagePolePairMap s edge hs b k) (hc b k), zero_comp]
+        hzero (stagePolePairMap s edge hs b k) (hc b k), Limits.zero_comp]
     have hv (b k : Bool) :
         stagePoleDegree s edge hs b k (TopPair.singularHomologyMap F Zₘ 2 B) = 0 :=
       ConcreteCategory.congr_hom (hp b k) B
@@ -119,8 +119,8 @@ theorem actualUpperDegrees_sum (hsmall : R < 1 / 8)
       (if e = edge then d else 0) + q e := by
     by_cases h : e = edge
     · subst e
-      rw [actualUpperDegrees_selected, if_pos rfl, hq, add_zero]
-    · rw [actualUpperDegrees_remaining edge hR hsmall s B e h, if_neg h, zero_add]
+      rw [actualUpperDegrees_selected, ite_eq_left rfl, hq, add_zero]
+    · rw [actualUpperDegrees_remaining edge hR hsmall s B e h, ite_eq_right h, zero_add]
   calc
     _ = ∑ e : E, ((if e = edge then d else 0) + q e) :=
       Finset.sum_congr rfl fun e _ ↦ he e

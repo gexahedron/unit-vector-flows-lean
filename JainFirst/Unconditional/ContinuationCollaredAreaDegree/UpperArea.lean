@@ -73,8 +73,8 @@ theorem upperRemainingAssembly_mpullback (s : Finset E) :
   have hf : ContMDiff IA (compactModel edge) ∞ f :=
     contMDiff_const.prodMk contMDiff_snd
   have hform : mpullback (compactModel edge) IG (assemble edge)
-      (sphereProductForm (Dart E)).val = (compactForm edge).val :=
-    congrArg Subtype.val (assemble_mpullback edge)
+      (sphereProductForm (Dart E)).val = (compactForm edge).val := by
+    simpa only [SmoothForm.coe_mpullback] using congrArg Subtype.val (assemble_mpullback edge)
   change mpullback IA IG (assemble edge ∘ f) _ = _
   rw [mpullback_comp (hf.mdifferentiable (by simp))
     ((contMDiff_assemble edge).mdifferentiable (by simp)), hform]
@@ -125,7 +125,8 @@ theorem pairDiscArea_upper_eq_trace_add_originalStage
   have := nativeStageSupport_sigmaCompactSpace s
   have := (isClosed_cylindricalTrace hR (by linarith)).sigmaCompactSpace
   let i : nativeTwoLabels L U 1 → Target := Subtype.val
-  have hi := (pairLabel_isSmoothEmbedding RD j₀ j₁ hj₀ hj₁ 1).contMDiff
+  have hi : ContMDiff (pairBrane RD j₀ j₁ 1).model IA ∞ i :=
+    (pairLabel_isSmoothEmbedding RD j₀ j₁ hj₀ hj₁ 1).contMDiff
   let tr : nativeTwoLabels L U 1 → cylindricalTrace hR :=
     fun z ↦ ⟨z.val.1, z.property.1⟩
   let st : nativeTwoLabels L U 1 → edgeStage s :=
@@ -143,34 +144,37 @@ theorem pairDiscArea_upper_eq_trace_add_originalStage
   let b : SmoothTwoForm IA Target :=
     SmoothForm.mpullback (upperRemainingAssembly edge s)
       (upperRemainingAssembly_smooth edge s) (sphereProductForm (Dart E))
+  have ha_val : a.val = mpullback IA IT Prod.fst nativeLiftedCollarForm.val :=
+    SmoothForm.coe_mpullback Prod.fst contMDiff_fst nativeLiftedCollarForm
+  have hb_val : b.val = mpullback IA IG (upperRemainingAssembly edge s)
+      (sphereProductForm (Dart E)).val :=
+    SmoothForm.coe_mpullback (upperRemainingAssembly edge s)
+      (upperRemainingAssembly_smooth edge s) (sphereProductForm (Dart E))
   have ha : mextDeriv a.val = 0 := (SmoothForm.isClosed_def _).mp
     (cylindricalTraceAmbientForm_isSymplectic.isClosed.mpullback _ contMDiff_fst)
   have hb : mextDeriv b.val = 0 := (SmoothForm.isClosed_def _).mp
     ((sphereProductForm_isSymplectic (Dart E)).isClosed.mpullback _
       (upperRemainingAssembly_smooth edge s))
   have hvanA : mpullback (pairBrane RD j₀ j₁ 1).model IA i a.val = 0 := by
-    change mpullback _ IA i (mpullback IA IT Prod.fst nativeLiftedCollarForm.val) = 0
-    rw [← mpullback_comp (hi.mdifferentiable (by simp)) mdifferentiable_fst]
-    change mpullback _ IT ((Subtype.val : cylindricalTrace hR → _) ∘ tr) _ = 0
+    rw [ha_val, ← mpullback_comp (hi.mdifferentiable (by simp)) mdifferentiable_fst]
+    change mpullback (pairBrane RD j₀ j₁ 1).model IT
+      ((Subtype.val : cylindricalTrace hR → _) ∘ tr) _ = 0
     rw [mpullback_comp (htr.mdifferentiable (by simp))
       ((contMDiff_cylindricalTrace_inclusion hR hsmall).mdifferentiable (by simp)),
       cylindricalTrace_pullback_zero hR hsmall, mpullback_zero]
   have hvanB : mpullback (pairBrane RD j₀ j₁ 1).model IA i b.val = 0 := by
-    change mpullback _ IA i (mpullback IA IG (upperRemainingAssembly edge s)
-      (sphereProductForm (Dart E)).val) = 0
-    rw [← mpullback_comp (hi.mdifferentiable (by simp))
+    rw [hb_val, ← mpullback_comp (hi.mdifferentiable (by simp))
       ((upperRemainingAssembly_smooth edge s).mdifferentiable (by simp))]
-    change mpullback _ IG ((Subtype.val : edgeStage s → _) ∘ st) _ = 0
+    change mpullback (pairBrane RD j₀ j₁ 1).model IG
+      ((Subtype.val : edgeStage s → _) ∘ st) _ = 0
     rw [mpullback_comp (hst.mdifferentiable (by simp))
       ((support_inclusion_smooth s).mdifferentiable (by simp)),
       support_form_zero s, mpullback_zero]
   have hForm : Form = a + b := by
     apply Subtype.ext
-    change Form.val = a.val + b.val
-    change Form.val = mpullback IA IT Prod.fst nativeLiftedCollarForm.val +
-      mpullback IA IG (upperRemainingAssembly edge s) (sphereProductForm (Dart E)).val
-    rw [upperRemainingAssembly_mpullback edge s]
-    rfl
+    simp only [SmoothForm.add_toRoughForm, ha_val, hb_val,
+      upperRemainingAssembly_mpullback edge s, SmoothTwoForm.prod_def,
+      SmoothForm.coe_mpullback]
   let relabel := TopPair.ofSubsetMap (𝟙 (TopCat.of Target))
     (stripLabel_mapsTo_nativeTwoLabels RD true (L₀ := L) (L₁ := U))
   let B₁ := TopPair.singularHomologyMap relabel Zₘ 2 B
@@ -181,7 +185,7 @@ theorem pairDiscArea_upper_eq_trace_add_originalStage
       (contMDiff_cylindricalTrace_inclusion hR hsmall) IsEmbedding.subtypeVal
       contMDiff_fst htr (g := tr) rfl a ha hvanA
       nativeLiftedCollarForm cylindricalTraceAmbientForm_closed
-      (cylindricalTrace_pullback_zero hR hsmall) rfl
+      (cylindricalTrace_pullback_zero hR hsmall) ha_val.symm
     have hm : relabel ≫ continuousRelativePairMap hi IsEmbedding.subtypeVal
         (contMDiff_cylindricalTrace_inclusion hR hsmall) IsEmbedding.subtypeVal
         contMDiff_fst htr (g := tr) rfl = upperTraceProjection edge hR s :=
@@ -202,7 +206,7 @@ theorem pairDiscArea_upper_eq_trace_add_originalStage
       (upperRemainingAssembly_smooth edge s) hst (g := st) rfl b hb hvanB
       (sphereProductForm (Dart E))
       ((SmoothForm.isClosed_def _).mp (sphereProductForm_isSymplectic (Dart E)).isClosed)
-      (support_form_zero s) rfl
+      (support_form_zero s) hb_val.symm
     have hm : relabel ≫ continuousRelativePairMap hi IsEmbedding.subtypeVal
         (support_inclusion_smooth s) IsEmbedding.subtypeVal
         (upperRemainingAssembly_smooth edge s) hst (g := st) rfl = upperRemainingPair edge hR s :=
@@ -217,6 +221,6 @@ theorem pairDiscArea_upper_eq_trace_add_originalStage
     exact hh.symm
   have hadd := relativeArea_add hi IsEmbedding.subtypeVal a b ha hb hvanA hvanB B₁
   rw [hA, hB] at hadd
-  simpa only [← hForm] using hadd
+  simpa only [pairDiscArea, pairLabelRelativeArea, ← hForm] using hadd
 
 end JainFirst.Unconditional.ContinuationCollaredAreaDegree

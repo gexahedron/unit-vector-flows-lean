@@ -28,4 +28,25 @@ Draft PR: https://github.com/gexahedron/unit-vector-flows-lean/pull/125
 
 The first hosted check is Lean CI run 48173448269 at source head `9c7a78fb10967c0de79f907739d1f84b537ef4db`. A separate action-scoped workflow preserves the unchanged common build and fresh-check gates and uploads compact evidence before saving the large cache. It first restores compatible incremental progress from this branch or main. On a true cache miss it restores the verified successful main checkpoint from Lean CI run 48169698680, attempt 1, source `8dff0128950400292d98f16e584be93e058ac31e`. Lake verifies current inputs, and every owned implementation/audit root is still checked fresh.
 
-Local diagnostics were killed by the shared host before producing proof errors. They provide no compiler-success evidence. The node stays open until exact-source compilation, the exhaustive audit, and independent artifact/original-contract acceptance all succeed.
+The first scoped hosted build, run 48174797286 (attempt 1), checked source
+`508317482d3c53fca16e24ca534b28efa31eae28` in integration commit
+`a7642707be08f82a829bc25906c6b29a37cc0747` against actual base
+`43e2c2443fbcaa1687aa90c2cbce2b21adcad3a6`. It failed on Lean elaboration
+errors in the three leaf modules `LowerDegree`, `UpperArea`, and
+`UpperFrozenDegree`. The downstream roots and audit were not accepted.
+The completed prerequisite builds were preserved in the compatible
+incremental cache for subsequent runs.
+
+That failed run also published the compact diagnostic artifact
+`collared-area-degree-check-63e3-48174797286-1` (artifact 16225462768).
+Its inner `evidence.tar.gz` has SHA-256
+`3a93f4a051d564fa97cd56b2c3c04e74cf2f027dcb7def3186c411fd3631ce3e`.
+It is a failed-build diagnostic checkpoint, not acceptance evidence.
+
+The first local attempts were killed before producing proof diagnostics.
+After the host restarted, the pinned Lean runtime and source-qualified
+dependency cache were restored. Local diagnostics now run through the
+unchanged common checker with one worker; their source and import receipts
+are retained separately from the required final fresh build. The node
+stays open until exact-source compilation, the exhaustive audit, and
+independent artifact/original-contract acceptance all succeed.
