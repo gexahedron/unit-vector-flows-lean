@@ -6,6 +6,34 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 
 Lean formalization of *S²-flows on bridgeless graphs*.
 
+<!-- BEGIN actual-collared-class-c70e -->
+The actual collared continuation class is now identified for the same retained
+strip, full-product collar, endpoint charts, literal caps and exhausting cuts.
+Every sufficiently late capped window has the class of the original whole
+collared square plus the explicit positive-end correction minus the
+negative-end correction. These corrections cancel between strips with the
+same complete ordered ends and equal endpoint clock values, even when their
+interior continuation data and clocks differ.
+
+The concrete one-way and literal relative applications retain the original
+datum and packet weight, both independent parameters and every nonnegative
+neck, including zero. The original class-identification action becomes
+**Conditional** on exactly the selected-family prerequisite already recorded
+by endpoint-caps. Its statement and all three incoming arrows are unchanged.
+The original-family finite-face question remains open; this step does not
+require a paper amendment or establish the downstream index and area identities.
+
+All 16 implementation roots and the Audit passed fresh strict checks; the
+exhaustive audit covers 469 actual-origin declarations and 127 required public
+heads with only `propext`, `Classical.choice` and `Quot.sound`. Independent
+mathematical, executable and full-byte certificate reviews passed. The frozen
+proof commit also passed GitHub Lean CI.
+[Proof and scope](blueprint/evidence/collared-class-c70e.md) ·
+[Verification](blueprint/evidence/collared-class-c70e/verification.json) ·
+[Reproducible certificate](blueprint/evidence/collared-class-c70e/build-certificate/README.md) ·
+[PR #117](https://github.com/gexahedron/unit-vector-flows-lean/pull/117).
+<!-- END actual-collared-class-c70e -->
+
 <!-- BEGIN actual-continuation-endpoint-attachments-19401 -->
 The actual continuation endpoint contribution constructs the full-product caps for the same one-way strips and the literal relative family at every nonnegative neck and both independent parameters. It retains the original datum, packet weight, selected families and base parameters, complete chord paths, charts and cuts. A common transverse reparametrization attaches those caps to a globally smooth finite window of the actual collared strip. The signed smooth ambient chain has exactly those three physical pieces, labelled sides and complete seam cancellation.
 
@@ -150,7 +178,7 @@ The six witness fields remain stage, square, baseNonempty, baseZero, replaceEdge
 
 ## Blueprint and verification
 
-The displayed blueprint contains **791 atomic actions and 2321 arrows**, the full prerequisite closure of target: **581 Formalized, 207 Open and 3 Conditional**. The [complete source audit](blueprint/evidence/complete-source-audit.md) reviewed every one of the 536 previously active actions, repaired hypotheses and selected-data dependencies, and preserved 13 unnecessary or superseded actions outside the active graph. The original 208 bundled cards, 235 earlier archived records and all source files remain preserved. Every active statement and input list is bound to its source review. A proved implication with supplied native-recovery hypotheses is not native recovery existence. The audit followed the pull through `65f9f04`; it did not perform a fresh whole-project Lean replay. Earlier contribution paragraphs retain the counts and scopes at their recorded verification checkpoints.
+The displayed blueprint contains **791 atomic actions and 2325 arrows**, the full prerequisite closure of target: **595 Formalized, 193 Open and 3 Conditional**. The [complete source audit](blueprint/evidence/complete-source-audit.md) reviewed every one of the 536 previously active actions, repaired hypotheses and selected-data dependencies, and preserved 13 unnecessary or superseded actions outside the active graph. The original 208 bundled cards, 235 earlier archived records and all source files remain preserved. Every active statement and input list is bound to its source review. A proved implication with supplied native-recovery hypotheses is not native recovery existence. The audit followed the pull through `65f9f04`; it did not perform a fresh whole-project Lean replay. Earlier contribution paragraphs retain the counts and scopes at their recorded verification checkpoints.
 
 The preceding Formalization49 integration preserved GitHub through `61b30d2417465264995cbba23d56892df0d94870`. All 81 newly incoming Lean sources are preserved byte for byte; all 65 incoming implementation origins join the 55 new trine implementation origins in the exhaustive audit. Existing contributor sources remain unchanged. The delivered producer selected replay records exact source/import/toolchain fingerprints, artifact hashes and clean dependency pins.
 

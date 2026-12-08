@@ -8,10 +8,15 @@ Action: `cylindrical-continuation-energy--class-identification`.
 > boundary collar and endpoint caps.
 
 This contribution supplies the whole-strip class comparison missing from the
-PR #89 handoff. The source is saved in PR #117. **Full executable acceptance is
-pending; the blueprint action remains Open at this checkpoint.** The independent
-[original-contract review](collared-class-c70e/original-contract-review.md)
-describes the exact scope and the remaining upstream family prerequisite.
+PR #89 handoff. The exact proof source is `b14a17d1d2d8d0c93267080b0a2d1d783ad6c969`
+in [PR #117](https://github.com/gexahedron/unit-vector-flows-lean/pull/117).
+**The original action is accepted as Conditional**, with the original statement
+and all three prerequisites unchanged. Its condition is copied verbatim from
+endpoint-caps. The [verification record](collared-class-c70e/verification.json)
+binds the [independent mathematical review](collared-class-c70e/original-contract-review.md),
+the complete fresh build, the exhaustive audit and the independently extracted
+byte certificate. The exact frozen proof commit also passed
+[GitHub Lean CI](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48140773657).
 
 The implementation is additive under
 `JainFirst/Unconditional/ContinuationCollaredClass/`. It does not alter the
@@ -151,8 +156,8 @@ families. The published round-trip producer and the separately recorded
 finite selected-map face requirements have not been identified by this
 contribution. Once this exact same-object prerequisite is supplied, the
 generic and selected class constructions require no new internal class
-argument. The independent review recommends Conditional, rather than
-Formalized, only after complete executable acceptance.
+argument. The independent review accepts Conditional status on precisely that
+remaining prerequisite; the complete executable and artifact checks have passed.
 
 ## Correspondence with the paper
 
@@ -176,10 +181,32 @@ whose actual origin is one of those implementation modules, including
 private and generated declarations. Its recursive axiom allowance is exactly
 `propext`, `Classical.choice`, and `Quot.sound`.
 
-At this checkpoint the source inventory has 127 required public heads.
-Several low-level roots have passed strict warning-as-error compilation;
-this is partial progress and does not accept the complete contribution.
-Final acceptance requires fresh checks of every owned root, a successful
-exhaustive transcript, exact source and output provenance, and completion
-of the independent original-contract/evidence review. No placeholder,
-additional axiom, or weakened compiler gate is authorized by this report.
+All 16 implementation roots and the Audit passed a fresh warning-as-error
+check through the unchanged common `tools/lean/ci.py::_strict_check_seeded`
+driver. The private dependency view excluded every owned cached output. The
+fresh audit covered all 469 actual-origin declarations in the 16 implementation
+modules, including 253 private declarations, and 127 required public heads:
+92 theorems, 34 definitions and one structure. Only the standard three axioms
+occurred. The 16 implementation logs contain no warnings.
+
+Independent executable review checked all 102,375 frozen inputs, all 2,902
+project-source Git bindings, 528 actual import entries, both complete native
+lookup inventories, all raw receipts and logs, and all 102 fresh compiled
+output bodies. The before/after input inventories are identical. Compatible
+compiled dependencies were authenticated and reused; this does not assert
+a fresh rebuild of the entire repository and external dependency closure.
+
+The [portable certificate](collared-class-c70e/build-certificate/README.md)
+preserves the actual fresh bodies, source snapshots, raw records and reviews:
+5,958 regular files in 46 ordered parts. A separate verifier safely extracted
+every entry and compared all fresh bodies and original records to measurements
+made before packaging. The final acceptance links that independent review;
+the archive does not contain its own outer acceptance record.
+
+GitHub's unchanged Lean CI also completed successfully for the exact frozen
+proof commit (run 48140773657, attempt 1). The
+[API observation](collared-class-c70e/hosted-ci-observation.json) records the
+successful scoped-fresh-check step. This later observation is kept outside
+the immutable local certificate, whose raw records correctly describe their
+earlier observation time. No additional axiom, placeholder, compiler-gate
+change or manuscript amendment is part of this acceptance.
