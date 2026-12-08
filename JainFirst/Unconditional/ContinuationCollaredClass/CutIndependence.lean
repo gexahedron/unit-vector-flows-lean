@@ -125,7 +125,8 @@ theorem actual_cut_path_class_eq
   · simpa only [hUpper,stripLabels] using
       sewnRadialCutFamily_upper W u ψminus Gminus a hconfMinus endMinus hrawUpperMinus τ s
   · exact actualSewnWindow_lower_mem W clock u L hLower (a τ) (b τ) s
-  · simpa only [hUpper,stripLabels] using actualSewnWindow_upper_mem W clock u (a τ) (b τ) s
+  · change actualSewnWindow W clock u (a τ) (b τ) ((s : ℝ),1) ∈ U
+    simpa only [hUpper] using actualSewnWindow_upper_mem W clock u (a τ) (b τ) s
   · simpa only [hUpper,stripLabels] using
       sewnRadialCutFamily_upper W u ψplus Gplus b hconfPlus endPlus hrawUpperPlus τ s
   · exact ContinuousMap.ext fun q ↦ (hnStart (q.1,q.2)).symm
