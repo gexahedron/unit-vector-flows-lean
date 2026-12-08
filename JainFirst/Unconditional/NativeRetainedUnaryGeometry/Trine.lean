@@ -24,7 +24,8 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine
 
-open Floer Pairwise Pairwise.TrineAmbient NativeInterface.V2 Extraction
+open Floer _root_.JainFirst.Pairwise _root_.JainFirst.Pairwise.TrineAmbient
+open NativeInterface.V2 Extraction
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -44,7 +45,8 @@ def geometry : NativeInterface.Geometry (form := trineProductForm) L :=
 
 /-- The marked unary equations and expansions are the literal strip ones. -/
 theorem markedStripData : UnaryMarkedStripData (geometry F aL) :=
-  NativeRetainedUnaryGeometry.markedStripData _ _ _ _
+  NativeRetainedUnaryGeometry.markedStripData L (F.data aL)
+    triangleProductStructure triangleProductStructure_compatible
 
 /-- Closedness is inherited from the actual compact trine and equator embeddings. -/
 theorem label_closed (side : Bool) : IsClosed (L side) := by
@@ -57,12 +59,14 @@ def quotientHomeomorph
     (input output : HamiltonianChord (F.data aL) globalTrine globalEquators) :
     (geometry F aL).Moduli ![false, true]
       (unaryInputs (geometry F aL) false true input) output ≃ₜ StripModuli input output :=
-  NativeRetainedUnaryGeometry.quotientHomeomorph _ _ _ _ false true input output
+  NativeRetainedUnaryGeometry.quotientHomeomorph L (F.data aL)
+    triangleProductStructure triangleProductStructure_compatible false true input output
     (label_closed false) (label_closed true)
 
 /-- The full published native realization contract, for the retained local datum itself. -/
 theorem realization : UnaryStripRealization (geometry F aL) false true :=
-  NativeRetainedUnaryGeometry.realization _ _ _ _ false true
+  NativeRetainedUnaryGeometry.realization L (F.data aL)
+    triangleProductStructure triangleProductStructure_compatible false true
     (label_closed false) (label_closed true)
 
 /-- The actual round structure frozen on both physical boundary branes. -/
@@ -79,12 +83,21 @@ theorem upper_structure (x : TrineProduct) :
       (boundaryStructure true).toEndomorphism x :=
   F.roundBoundary aL true x
 
-/-- The original determinant Maslov function, with its original physical side label. -/
+private theorem label_eq_nativeBoundary (side : Bool) :
+    L side = (if side then globalEquators else globalTrine) := by
+  cases side <;> rfl
+
+/-- The original determinant Maslov function, with its original physical side label.
+The equality transport only identifies the two Boolean presentations of that label. -/
 def boundaryMaslov (side : Bool) (B : DiscClass (L side)) : ℤ :=
-  trineNativeBoundaryMaslov side B
+  trineNativeBoundaryMaslov side
+    (Eq.mp (congrArg (fun A : Set TrineProduct ↦ DiscClass A)
+      (label_eq_nativeBoundary side)) B)
 
 theorem boundaryMaslov_actual (side : Bool) (B : DiscClass (L side)) :
-    boundaryMaslov side B = trineNativeBoundaryMaslov side B := rfl
+    boundaryMaslov side B = trineNativeBoundaryMaslov side
+      (Eq.mp (congrArg (fun A : Set TrineProduct ↦ DiscClass A)
+        (label_eq_nativeBoundary side)) B) := rfl
 
 /-- The native trine restriction is the original relative Maslov homomorphism. -/
 theorem lower_maslov (B : DiscClass globalTrine) :
@@ -103,7 +116,8 @@ def toStrip (input output : HamiltonianChord (F.data aL) globalTrine globalEquat
     (u : (geometry F aL).Configurations ![false, true]
       (unaryInputs (geometry F aL) false true input) output) :
     {v : Floer.Strip (F.data aL) input output // v.Nonstationary} :=
-  NativeRetainedUnaryGeometry.strip _ _ _ _ false true input output u
+  NativeRetainedUnaryGeometry.strip L (F.data aL)
+    triangleProductStructure triangleProductStructure_compatible false true input output u
 
 /-- Physical maps, energy and the full original integral class are retained together. -/
 theorem readback (input output : HamiltonianChord (F.data aL) globalTrine globalEquators)
@@ -115,10 +129,13 @@ theorem readback (input output : HamiltonianChord (F.data aL) globalTrine global
     (geometry F aL).configurationClass ![false, true]
       (unaryInputs (geometry F aL) false true input) output u = v.val.polygonClass ∧
     EqOn (stripMap v.val.map)
-      (u.val.2.solution.toFun ∘ UnaryStrip.unaryFullStripChart u.val.1) closedStrip := by
+      (u.val.2.solution.toFun ∘ UnaryStrip.unaryFullStripChart u.val.1) Floer.closedStrip := by
+  dsimp only [toStrip, NativeRetainedUnaryGeometry.strip]
   obtain ⟨hm, he, hc, hp⟩ := unaryConfigurationStrip_readback
     (geometry F aL) false true input output (markedStripData F aL false true) u
-  exact ⟨hm, he, hc.trans (class_transport F aL _).symm, hp⟩
+  exact ⟨hm, he, hc.trans (class_transport F aL
+    (unaryConfigurationStrip (geometry F aL) false true input output
+      (markedStripData F aL false true) u).val).symm, hp⟩
 
 /-- The named homeomorphism sends the configuration to this same readback strip. -/
 theorem quotientHomeomorph_apply
@@ -129,7 +146,8 @@ theorem quotientHomeomorph_apply
       (moduliPoint (geometry F aL) ![false, true]
         (unaryInputs (geometry F aL) false true input) output u) =
       stripPoint (F.data aL) input output (toStrip F aL input output u) :=
-  NativeRetainedUnaryGeometry.quotientHomeomorph_apply _ _ _ _ false true input output
+  NativeRetainedUnaryGeometry.quotientHomeomorph_apply L (F.data aL)
+    triangleProductStructure triangleProductStructure_compatible false true input output
     (label_closed false) (label_closed true) u
 
 /-- The same native realization supplies the extraction stability input. -/

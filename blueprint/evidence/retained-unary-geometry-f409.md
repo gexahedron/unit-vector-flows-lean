@@ -10,9 +10,15 @@ Construct the native unary realization of every original ordinary-stage datum `P
 
 The corrected-source compiler run `47948345235` passed the upstream unary evaluation repair, then reported that the existing `blockFloerGeometry` definition is not exposed for reduction in our exported chord types. Our `geometry` now constructs the identical four-field record explicitly. A private equality proves that it is the same published block geometry; the existing marked-data theorem is reused through that equality. This makes its pair datum literally the caller's original Q in the public interface.
 
-The quotient-homeomorphism application proof now unfolds the same underlying maps used by the accepted upstream proof. Stage and Trine reuse this Core theorem. All 43 public statements, the original data choices, Audit, Consumer, imports and upstream definitions are unchanged. The new private equality is included automatically by the exhaustive actual-origin audit.
+The quotient-homeomorphism application proof now unfolds the same underlying maps used by the accepted upstream proof. Stage and Trine reuse this Core theorem. That record-construction repair preserved all 43 public statements, original data choices, Audit, Consumer, imports and upstream definitions. The new private equality is included automatically by the exhaustive actual-origin audit.
 
 The next run `47951316641` cleared those construction errors and reported one ambiguous proof name: both imported namespaces expose `stripPoint`. The proof now unfolds the fully qualified original `JainFirst.NativeInterface.V2.stripPoint`. This is a one-line proof-name repair; every public statement and the other four owned modules remain unchanged.
+
+## Explicit original-stage and local attachments
+
+Run `47953021082` compiled Core and exposed the remaining Stage/Trine attachment errors. The wrappers now pass their literal original labels, datum, round structure and compatibility proof explicitly. The closedness lemma retains the already intended incidence ordering phi, and ambiguous namespace/domain names are qualified. The readback proof unfolds only its own wrappers and names the actual converted strip.
+
+The local native Maslov function uses a conditional Boolean label, while the strip labels use Boolean recursion. A proved equality of these two presentations transports the same full disc class into the original native function. This transport is explicit in the public readback and independently re-proved in the Consumer; it neither changes the physical brane nor chooses a new class or pairing. The 43 required public heads and their kinds, imports, Core and Audit are unchanged. These are recorded typing corrections, with no added mathematical premise or narrower conclusion. No linter is disabled.
 
 ## Verification boundary
 

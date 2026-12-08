@@ -25,7 +25,8 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.NativeRetainedUnaryGeometry.Consumer
 
-open Floer Pairwise Pairwise.TrineAmbient NativeInterface.V2 Extraction OrdinaryStage
+open Floer _root_.JainFirst.Pairwise _root_.JainFirst.Pairwise.TrineAmbient
+open NativeInterface.V2 Extraction OrdinaryStage
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -68,7 +69,7 @@ theorem stage_original_contract
          (unaryInputs (Stage.geometry G φ P s) none (some s) input) output u =
            mixedStagePairClassMap G s v.val.polygonClass ∧
        EqOn (stripMap v.val.map)
-         (u.val.2.solution.toFun ∘ UnaryStrip.unaryFullStripChart u.val.1) closedStrip) := by
+         (u.val.2.solution.toFun ∘ UnaryStrip.unaryFullStripChart u.val.1) Floer.closedStrip) := by
   refine ⟨Stage.pairData G φ P s, Stage.markedStripData G φ P s,
     Stage.realization G φ P s, ?_, ?_, ?_, ?_⟩
   · intro x
@@ -101,7 +102,7 @@ theorem base_original_readback
          (unaryInputs (Stage.geometry G φ P ∅) none (some ∅) input) output u =
            mixedStagePairClassMap G ∅ v.val.polygonClass ∧
        EqOn (stripMap v.val.map)
-         (u.val.2.solution.toFun ∘ UnaryStrip.unaryFullStripChart u.val.1) closedStrip) := by
+         (u.val.2.solution.toFun ∘ UnaryStrip.unaryFullStripChart u.val.1) Floer.closedStrip) := by
   obtain ⟨hPair, hMarked, hRealization, _, _, _, hReadback⟩ :=
     stage_original_contract G φ P ∅ input output u
   exact ⟨hPair, hMarked, hRealization, hReadback⟩
@@ -125,7 +126,11 @@ theorem trine_original_contract
         (F₀.data a₀).complexStructure.tangentEndomorphism (1, x) =
           (Trine.boundaryStructure true).toEndomorphism x) ∧
       (∀ (side : Bool) (B : DiscClass (stripLabels globalTrine globalEquators side)),
-        Trine.boundaryMaslov side B = trineNativeBoundaryMaslov side B) ∧
+        Trine.boundaryMaslov side B = trineNativeBoundaryMaslov side
+          (Eq.mp (congrArg (fun A : Set TrineProduct ↦ DiscClass A)
+            (show stripLabels globalTrine globalEquators side =
+              (if side then globalEquators else globalTrine) from by
+                cases side <;> rfl)) B)) ∧
       (let v := Trine.toStrip F₀ a₀ input output u
        Trine.quotientHomeomorph F₀ a₀ input output
          (moduliPoint (Trine.geometry F₀ a₀) ![false, true]
@@ -136,7 +141,7 @@ theorem trine_original_contract
        (Trine.geometry F₀ a₀).configurationClass ![false, true]
          (unaryInputs (Trine.geometry F₀ a₀) false true input) output u = v.val.polygonClass ∧
        EqOn (stripMap v.val.map)
-         (u.val.2.solution.toFun ∘ UnaryStrip.unaryFullStripChart u.val.1) closedStrip) := by
+         (u.val.2.solution.toFun ∘ UnaryStrip.unaryFullStripChart u.val.1) Floer.closedStrip) := by
   refine ⟨Trine.pairData F₀ a₀, Trine.markedStripData F₀ a₀,
     Trine.realization F₀ a₀, ?_, ?_, ?_⟩
   · intro x

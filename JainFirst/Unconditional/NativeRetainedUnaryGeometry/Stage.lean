@@ -25,7 +25,7 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage
 
-open Floer Pairwise NativeInterface.V2 Extraction OrdinaryStage
+open Floer _root_.JainFirst.Pairwise NativeInterface.V2 Extraction OrdinaryStage
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -49,8 +49,11 @@ def geometry : NativeInterface.Geometry
 
 /-- The genuine marked-data input of extraction, on all unary labels. -/
 theorem markedStripData : UnaryMarkedStripData (geometry G φ P s) :=
-  NativeRetainedUnaryGeometry.markedStripData _ _ _ _
+  NativeRetainedUnaryGeometry.markedStripData (mixedStageLabels G) (P.data s)
+    (V4.potentialProductStructure (Dart E))
+    (Native.Slice.Block.productStructure_compatible (Dart E))
 
+include φ in
 /-- All the original global labels are closed embedded compact branes. -/
 theorem label_closed (j : Option (Finset E)) : IsClosed (mixedStageLabels G j) := by
   rw [← mixedStageLabelBrane_support G φ j]
@@ -61,12 +64,16 @@ def quotientHomeomorph (input output : mixedStageChord G (P.data s) s) :
     (geometry G φ P s).Moduli ![none, some s]
       (unaryInputs (geometry G φ P s) none (some s) input) output ≃ₜ
       StripModuli input output :=
-  NativeRetainedUnaryGeometry.quotientHomeomorph _ _ _ _ none (some s) input output
+  NativeRetainedUnaryGeometry.quotientHomeomorph (mixedStageLabels G) (P.data s)
+    (V4.potentialProductStructure (Dart E))
+    (Native.Slice.Block.productStructure_compatible (Dart E)) none (some s) input output
     (label_closed G φ none) (label_closed G φ (some s))
 
 /-- The full published native realization contract is discharged for the retained stage. -/
 theorem realization : UnaryStripRealization (geometry G φ P s) none (some s) :=
-  NativeRetainedUnaryGeometry.realization _ _ _ _ none (some s)
+  NativeRetainedUnaryGeometry.realization (mixedStageLabels G) (P.data s)
+    (V4.potentialProductStructure (Dart E))
+    (Native.Slice.Block.productStructure_compatible (Dart E)) none (some s)
     (label_closed G φ none) (label_closed G φ (some s))
 
 /-- Fixed boundary structures on the actual global stage labels. -/
@@ -112,7 +119,9 @@ def toStrip (input output : mixedStageChord G (P.data s) s)
     (u : (geometry G φ P s).Configurations ![none, some s]
       (unaryInputs (geometry G φ P s) none (some s) input) output) :
     {v : Floer.Strip (P.data s) input output // v.Nonstationary} :=
-  NativeRetainedUnaryGeometry.strip _ _ _ _ none (some s) input output u
+  NativeRetainedUnaryGeometry.strip (mixedStageLabels G) (P.data s)
+    (V4.potentialProductStructure (Dart E))
+    (Native.Slice.Block.productStructure_compatible (Dart E)) none (some s) input output u
 
 /-- The physical representative, energy and original globally labelled integral class agree. -/
 theorem readback (input output : mixedStageChord G (P.data s) s)
@@ -125,10 +134,13 @@ theorem readback (input output : mixedStageChord G (P.data s) s)
       (unaryInputs (geometry G φ P s) none (some s) input) output u =
         mixedStagePairClassMap G s v.val.polygonClass ∧
     EqOn (stripMap v.val.map)
-      (u.val.2.solution.toFun ∘ UnaryStrip.unaryFullStripChart u.val.1) closedStrip := by
+      (u.val.2.solution.toFun ∘ UnaryStrip.unaryFullStripChart u.val.1) Floer.closedStrip := by
+  dsimp only [toStrip, NativeRetainedUnaryGeometry.strip]
   obtain ⟨hm, he, hc, hp⟩ := unaryConfigurationStrip_readback
     (geometry G φ P s) none (some s) input output (markedStripData G φ P s none (some s)) u
-  exact ⟨hm, he, hc.trans (class_transport G φ P s _).symm, hp⟩
+  exact ⟨hm, he, hc.trans (class_transport G φ P s
+    (unaryConfigurationStrip (geometry G φ P s) none (some s) input output
+      (markedStripData G φ P s none (some s)) u).val).symm, hp⟩
 
 /-- The named homeomorphism reads exactly this representative, with no quotient reselection. -/
 theorem quotientHomeomorph_apply (input output : mixedStageChord G (P.data s) s)
@@ -138,7 +150,9 @@ theorem quotientHomeomorph_apply (input output : mixedStageChord G (P.data s) s)
       (moduliPoint (geometry G φ P s) ![none, some s]
         (unaryInputs (geometry G φ P s) none (some s) input) output u) =
       stripPoint (P.data s) input output (toStrip G φ P s input output u) :=
-  NativeRetainedUnaryGeometry.quotientHomeomorph_apply _ _ _ _ none (some s) input output
+  NativeRetainedUnaryGeometry.quotientHomeomorph_apply (mixedStageLabels G) (P.data s)
+    (V4.potentialProductStructure (Dart E))
+    (Native.Slice.Block.productStructure_compatible (Dart E)) none (some s) input output
     (label_closed G φ none) (label_closed G φ (some s)) u
 
 /-- These same native components meet the published extraction stability input. -/
