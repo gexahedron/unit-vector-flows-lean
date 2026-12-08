@@ -1,15 +1,15 @@
-name: Integrate accepted equation and create Git objects 6e3577
+name: Release merged equation reservation 6e3577
 
-# Temporary owned draft helper. Never merge this branch.
-# It may POST only Git blobs, a tree, and an unreferenced commit after validation.
-# Root separately reviews and updates PR106; this controller never updates refs.
+# Temporary owned draft helper PR110. Never merge this branch.
+# Creates one unreferenced coordination blob, tree and commit after validation.
+# Root alone performs the final independent readback and leased publication.
 on:
   pull_request:
     types: [opened, synchronize, reopened]
     branches: [main]
     paths:
       - '.github/workflows/trine-integrate-objects-6e3577.yml'
-      - 'tools/review/trine_integrate_objects_6e3577.py'
+      - 'tools/review/trine_release_equation_claim_6e3577.py'
 
 permissions:
   contents: write
@@ -17,18 +17,18 @@ permissions:
   pull-requests: read
 
 concurrency:
-  group: trine-integrate-objects-6e3577-${{ github.ref }}
+  group: trine-release-equation-6e3577-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  integrate:
-    if: github.head_ref == 'codex/trine-integrate-objects-20261208-6e3577' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.repo.full_name == github.repository && github.event.pull_request.base.ref == 'main' && github.event.pull_request.draft
+  release-claim:
+    if: github.event.number == 110 && github.head_ref == 'codex/trine-integrate-objects-20261208-6e3577' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.repo.full_name == github.repository && github.event.pull_request.base.ref == 'main' && github.event.pull_request.draft
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 10
     env:
       PYTHONDONTWRITEBYTECODE: '1'
       PYTHONOPTIMIZE: ''
-      INTEGRATION_HELPER_SHA256: 'b4bc292c81d4131bbd9984baac7554909559e5be1fc64c3dea1000b326593f54'
+      CLAIM_RELEASE_HELPER_SHA256: '25e120d6c2e3e77acf92c3f2f06b61a781bd91d58017c0607036ef3ae5b6c08d'
     steps:
       - name: Checkout the owned control head
         uses: actions/checkout@v4
@@ -40,45 +40,23 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /.github/workflows/trine-integrate-objects-6e3577.yml
-            /tools/review/trine_integrate_objects_6e3577.py
-          persist-credentials: false
-      - name: Checkout the fixed current main
-        uses: actions/checkout@v4
-        with:
-          ref: b1631bbe48e8bef274b82973ca6bb51e2530d80b
-          path: current
-          fetch-depth: 1
-          persist-credentials: false
-      - name: Checkout the original five metadata inputs
-        uses: actions/checkout@v4
-        with:
-          ref: 0459d9fc1e41b383bf0ac921a631e878813883a6
-          path: old
-          fetch-depth: 1
-          filter: blob:none
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /blueprint/milestones.json
-            /blueprint/atomic/catalogue.json
-            /blueprint/evidence/complete-source-audit.json
-            /blueprint/index.html
-            /blueprint/dependency_graph.svg
+            /tools/review/trine_release_equation_claim_6e3577.py
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validate accepted package, integrate current main, and create unreferenced objects
-        id: integrate
+      - name: Authenticate merged publication and create exact reservation-release objects
+        id: release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 -B control/tools/review/trine_integrate_objects_6e3577.py \
-            --control control --current current --old old --work integration-work --report reports
-      - name: Upload bounded integration and object-creation receipts
-        if: success() && steps.integrate.outcome == 'success'
+          python3 -B control/tools/review/trine_release_equation_claim_6e3577.py \
+            --control control --report reports
+      - name: Upload bounded reservation-release receipt
+        if: success() && steps.release.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
-          name: trine-6e3577-integration-objects-${{ github.run_id }}-${{ github.run_attempt }}
+          name: trine-6e3577-claim-release-${{ github.run_id }}-${{ github.run_attempt }}
           path: reports
           compression-level: 6
           retention-days: 30
