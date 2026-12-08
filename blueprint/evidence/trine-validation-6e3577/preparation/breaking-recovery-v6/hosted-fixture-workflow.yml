@@ -1,0 +1,68 @@
+name: Trine breaking recovery evidence checker fixtures 6e3577
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+    paths:
+      - '.github/workflows/trine-breaking-review-tests-6e3577.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trine-breaking-review-tests-6e3577-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checker-fixtures:
+    if: github.head_ref == 'codex/test-trine-breaking-recovery-review-20261208-6e3577' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load the six exact reviewed public source objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import tempfile
+          specs = [{"path":"review_trine_evidence.py","blob":"ac761816a9a4167f7b99e4182bbc66177068579b","sha256":"bb2579da7b18a9607591b157ee6dbe03d0dc497a012c8899df792f3ca2b38a44","bytes":29299},{"path":"review_trine_breaking_evidence.py","blob":"f3f633ad12d2a19f378c29018ddba5ee99e292a3","sha256":"fb06a13997183c6103a4d1e7c0a41b8000f08d2c5f8affd4bc15ca3cd62e745c","bytes":29885},{"path":"review_trine_breaking_recovery_evidence.py","blob":"0c9ea7028061ea750ef982bc97d93a46fb7c4470","sha256":"a241697000ff44fb3c05c1e2d903fc8f67d3c3b4121053346bcee825602743c6","bytes":46198},{"path":"test_trine_breaking_recovery_evidence.py","blob":"45fac64af393c5b6912778c5ccb42a77118c8bcc","sha256":"55f59262bdb8b073517d651c5d2b6ca8530873f14329ce9d733c946903a50cf9","bytes":32219},{"path":"fixtures/recovery-supervisor.py","blob":"a6bb3120ae86aa7b26287742c4cdb8e1bd6ae2a0","sha256":"f215c3551cad31b3174f40c0250fc583eef3d67cc38df2a9839b8ea710e41a67","bytes":44693},{"path":"fixtures/recovery-workflow.yml","blob":"42f5e4875dd83f2a4477dba1d548ce2fd207d4ad","sha256":"026c12d6f1c577be90bebddea066110a8e60f2c80a50555dacc80d5844898787","bytes":8703}]
+          directory = Path(tempfile.mkdtemp(prefix="trine-review-fixtures-", dir=os.environ["RUNNER_TEMP"]))
+          for spec in specs:
+              relative = Path(spec["path"])
+              if relative.is_absolute() or ".." in relative.parts:
+                  raise SystemExit("Invalid fixed fixture path")
+              response = json.loads(subprocess.check_output(
+                  ["gh", "api", "repos/gexahedron/unit-vector-flows-lean/git/blobs/" + spec["blob"]],
+                  text=True))
+              if response["encoding"] != "base64" or response["sha"] != spec["blob"]:
+                  raise SystemExit("Unexpected source object")
+              data = base64.b64decode(response["content"].replace("\n", ""), validate=True)
+              actual_blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+              if (actual_blob != spec["blob"] or len(data) != spec["bytes"]
+                      or hashlib.sha256(data).hexdigest() != spec["sha256"]):
+                  raise SystemExit("Source bytes do not match reviewed pins")
+              target = directory / relative
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
+              print(json.dumps({"path": spec["path"], "git_blob": actual_blob,
+                                "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)},
+                               sort_keys=True))
+          with open(os.environ["GITHUB_ENV"], "a") as stream:
+              stream.write("REVIEW_DIR=" + str(directory) + "\n")
+          PY
+      - name: Run the synthetic evidence-boundary fixtures without credentials
+        env:
+          GH_TOKEN: ''
+          GITHUB_TOKEN: ''
+        working-directory: ${{ env.REVIEW_DIR }}
+        run: python3 -m unittest -v test_trine_breaking_recovery_evidence.py

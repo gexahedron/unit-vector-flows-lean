@@ -1,0 +1,486 @@
+{
+  "schema": "trine-breaking-recovery-process-baseline-independent-source-review/v1",
+  "decision": "PASS_STATIC_V6_SOURCE_FOR_BOUNDED_HOSTED_RETRY",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "observed_at_utc": "2026-12-08 08:28:03 UTC",
+  "candidate": {
+    "helper": {
+      "path": "ci/lean/trine_breaking_recovery_6e3577.py",
+      "git_blob": "a6bb3120ae86aa7b26287742c4cdb8e1bd6ae2a0",
+      "sha256": "f215c3551cad31b3174f40c0250fc583eef3d67cc38df2a9839b8ea710e41a67",
+      "bytes": 44693
+    },
+    "workflow": {
+      "path": ".github/workflows/trine-breaking-recovery-6e3577.yml",
+      "git_blob": "42f5e4875dd83f2a4477dba1d548ce2fd207d4ad",
+      "sha256": "026c12d6f1c577be90bebddea066110a8e60f2c80a50555dacc80d5844898787",
+      "bytes": 8703
+    }
+  },
+  "historical_reviews": {
+    "original_static": {
+      "git_blob": "e5bf2b6ba7686cbff20ea96bbe2e2f9a7decbcda",
+      "sha256": "9c7e70a7add1bc0014414d002249050110f18e4d374c6b60f668ffb3cb80adba"
+    },
+    "workflow_context_correction": {
+      "git_blob": "8a0845f2c54255f3557a1a769865bb9d795e9df1",
+      "sha256": "e7c09b98177c760d1e240136d68ab489ab5f170d4a0b2c352cac007770f95ae0"
+    },
+    "actual_v5_fixture_failure": {
+      "git_blob": "f28deb3b5109801cd4101f724ffdc9750b653447",
+      "sha256": "56bc51efeb5543ab7ed197b1c2a8b6e275631994f5c119d657c54f907f26c499",
+      "run_id": 48017415421,
+      "attempt": 1,
+      "job_id": 147309757757
+    },
+    "all_preserved_verbatim": true
+  },
+  "problem": "The first hosted process fixture failed on PermissionError reading a same-UID process environment. The log did not establish that process's ownership or state, so no unrelated/dead-process diagnosis is asserted.",
+  "scope_reasoning": [
+    "The supervisor captures exact same-UID PID/start-time identities before generating the new random tag or spawning its child. Those exact identities therefore cannot be descendants born from the new tagged child.",
+    "The baseline and phase tag are atomically persisted before Popen. A fast child may read the initial starting record; it validates same-job tag/source/phase identity and the captured baseline.",
+    "Later phase cleanup, the always quiescence step and checkpoint gates reuse the original persisted baseline, never a fresh baseline that could accidentally reclassify owned children.",
+    "On a denied environment read, the code rechecks identity and can exempt only a disappeared/no-longer-same-user task, an identity changed during the read, a non-writing dead state, or an exact pre-tag baseline identity.",
+    "A new stable live unreadable identity still raises. PID reuse with a different start time does not inherit baseline exclusion.",
+    "Readable exact-tag processes remain candidates regardless of baseline membership, and pidfd signalling still rechecks the actual PID/start-time identity.",
+    "UID fields come from /proc/PID/status instead of proc-directory ownership, retaining observation of nondumpable processes whose directory ownership may differ.",
+    "Diagnostics record PID/start-time/state/UID fields and classification only; environment contents and credential values are not emitted."
+  ],
+  "mechanical_verification": {
+    "full_inverse_helper_and_workflow_byte_equality": true,
+    "function_comparison": {
+      "unchanged": [
+        "digest",
+        "write",
+        "read",
+        "output",
+        "api",
+        "common",
+        "source_guard",
+        "env_identity",
+        "termination",
+        "signal_identity",
+        "initialization",
+        "same_job",
+        "phase",
+        "bootstrap",
+        "current_run",
+        "run_original_fresh",
+        "cleanup_recorded_links",
+        "require_quiescence",
+        "export",
+        "pack",
+        "final",
+        "main"
+      ],
+      "changed": [
+        "process_identity",
+        "tagged_processes",
+        "stop_tag",
+        "supervise",
+        "child",
+        "quiesce",
+        "checkpoint_gate",
+        "self_test"
+      ],
+      "added": [
+        "process_baseline",
+        "validate_baseline",
+        "phase_baseline",
+        "unreadable_process_reason"
+      ],
+      "removed": [],
+      "constant_prefix_identical": true
+    },
+    "helper_hunks": [
+      {
+        "oldLine": 136,
+        "newLine": 136,
+        "removed": [
+          "        if p.stat().st_uid != os.getuid():"
+        ],
+        "added": [
+          "        # Nondumpable tasks may have root-owned proc directories. The status UID",
+          "        # fields, not directory ownership, determine whether a task is ours.",
+          "        status = (p / \"status\").read_text()",
+          "        uid_line = next(line for line in status.splitlines() if line.startswith(\"Uid:\"))",
+          "        uids = [int(value) for value in uid_line.split()[1:]]",
+          "        if len(uids) != 4:",
+          "            raise ValueError(f\"Invalid process UID metadata for PID {pid}\")",
+          "        if os.getuid() not in uids:"
+        ]
+      },
+      {
+        "oldLine": 140,
+        "newLine": 147,
+        "removed": [
+          "        return {\"pid\": pid, \"start_ticks\": int(fields[19]), \"state\": fields[0]}"
+        ],
+        "added": [
+          "        return {\"pid\": pid, \"start_ticks\": int(fields[19]), \"state\": fields[0],",
+          "                \"uids\": uids}"
+        ]
+      },
+      {
+        "oldLine": 145,
+        "newLine": 153,
+        "removed": [
+          "def tagged_processes(tag):"
+        ],
+        "added": [
+          "def process_baseline():",
+          "    \"\"\"Snapshot identities before the new random tag can reach any child.\"\"\"",
+          "    identities = {}",
+          "    for directory in Path(\"/proc\").iterdir():",
+          "        if directory.name.isdigit():",
+          "            identity = process_identity(int(directory.name))",
+          "            if identity is not None:",
+          "                identities[str(identity[\"pid\"])] = identity[\"start_ticks\"]",
+          "    return {\"schema\": \"trine-process-baseline/v1\", \"uid\": os.getuid(),",
+          "            \"captured_monotonic\": time.monotonic(), \"identities\": identities}",
+          "",
+          "",
+          "def validate_baseline(baseline):",
+          "    if (baseline.get(\"schema\") != \"trine-process-baseline/v1\"",
+          "            or baseline.get(\"uid\") != os.getuid()",
+          "            or not isinstance(baseline.get(\"captured_monotonic\"), (int, float))",
+          "            or baseline[\"captured_monotonic\"] < 0",
+          "            or not isinstance(baseline.get(\"identities\"), dict)):",
+          "        raise ValueError(\"Invalid pre-tag process baseline\")",
+          "    for pid, start in baseline[\"identities\"].items():",
+          "        if (not isinstance(pid, str) or not pid.isdigit() or int(pid) <= 0",
+          "                or type(start) is not int or start < 0):",
+          "            raise ValueError(\"Invalid baseline PID/start-time identity\")",
+          "    return baseline",
+          "",
+          "",
+          "def phase_baseline(record):",
+          "    baseline = validate_baseline(record[\"process_baseline\"])",
+          "    if (record[\"schema\"] != \"trine-bounded-process/v2\"",
+          "            or baseline[\"captured_monotonic\"] > record[\"started_monotonic\"]):",
+          "        raise ValueError(\"Baseline was not recorded before the phase tag\")",
+          "    return baseline",
+          "",
+          "",
+          "def unreadable_process_reason(before, after, baseline):",
+          "    \"\"\"Classify a denied environ read without trusting PID alone.\"\"\"",
+          "    validate_baseline(baseline)",
+          "    if after is None:",
+          "        return \"gone-or-no-longer-same-user\"",
+          "    if (before[\"pid\"], before[\"start_ticks\"]) != (after[\"pid\"], after[\"start_ticks\"]):",
+          "        return \"identity-changed-during-read\"",
+          "    if after[\"state\"] in {\"Z\", \"X\", \"x\"}:",
+          "        return \"non-writing-dead-task\"",
+          "    if baseline[\"identities\"].get(str(after[\"pid\"])) == after[\"start_ticks\"]:",
+          "        return \"exact-pre-tag-baseline-identity\"",
+          "    raise RuntimeError(",
+          "        \"Cannot inspect new live same-user process \"",
+          "        f\"pid={after['pid']} start_ticks={after['start_ticks']} state={after['state']}\"",
+          "    )",
+          "",
+          "",
+          "def tagged_processes(tag, baseline, observations=None):"
+        ]
+      },
+      {
+        "oldLine": 148,
+        "newLine": 207,
+        "removed": [],
+        "added": [
+          "    validate_baseline(baseline)"
+        ]
+      },
+      {
+        "oldLine": 161,
+        "newLine": 221,
+        "removed": [
+          "        except PermissionError as error:",
+          "            # A same-user process we cannot inspect makes quiescence uncertain.",
+          "            raise RuntimeError(f\"Cannot inspect same-user process {pid}\") from error"
+        ],
+        "added": [
+          "        except PermissionError:",
+          "            after = process_identity(pid)",
+          "            diagnostic = {\"before\": before, \"after\": after}",
+          "            try:",
+          "                diagnostic[\"reason\"] = unreadable_process_reason(before, after, baseline)",
+          "            except RuntimeError:",
+          "                diagnostic[\"reason\"] = \"new-live-unreadable-refused\"",
+          "                raise",
+          "            finally:",
+          "                if observations is not None:",
+          "                    key = f\"{pid}:{before['start_ticks']}:{diagnostic['reason']}\"",
+          "                    observations[key] = diagnostic",
+          "            continue"
+        ]
+      },
+      {
+        "oldLine": 187,
+        "newLine": 257,
+        "removed": [
+          "def stop_tag(tag, grace=30.0, kill_grace=10.0):"
+        ],
+        "added": [
+          "def stop_tag(tag, baseline, grace=30.0, kill_grace=10.0, observations=None):"
+        ]
+      },
+      {
+        "oldLine": 193,
+        "newLine": 263,
+        "removed": [
+          "        current = tagged_processes(tag)"
+        ],
+        "added": [
+          "        current = tagged_processes(tag, baseline, observations)"
+        ]
+      },
+      {
+        "oldLine": 207,
+        "newLine": 277,
+        "removed": [
+          "        current = tagged_processes(tag)"
+        ],
+        "added": [
+          "        current = tagged_processes(tag, baseline, observations)"
+        ]
+      },
+      {
+        "oldLine": 218,
+        "newLine": 288,
+        "removed": [
+          "    if tagged_processes(tag):"
+        ],
+        "added": [
+          "    if tagged_processes(tag, baseline, observations):"
+        ]
+      },
+      {
+        "oldLine": 225,
+        "newLine": 295,
+        "removed": [],
+        "added": [
+          "    baseline = process_baseline()  # Must precede UUID generation and Popen."
+        ]
+      },
+      {
+        "oldLine": 231,
+        "newLine": 302,
+        "removed": [
+          "        \"schema\": \"trine-bounded-process/v1\", \"source_commit\": SOURCE,"
+        ],
+        "added": [
+          "        \"schema\": \"trine-bounded-process/v2\", \"source_commit\": SOURCE,"
+        ]
+      },
+      {
+        "oldLine": 236,
+        "newLine": 307,
+        "removed": [],
+        "added": [
+          "        \"process_baseline\": baseline, \"process_scan_observations\": {},"
+        ]
+      },
+      {
+        "oldLine": 257,
+        "newLine": 329,
+        "removed": [
+          "            orphaned = code == 0 and bool(tagged_processes(tag))"
+        ],
+        "added": [
+          "            orphaned = code == 0 and bool(tagged_processes(",
+          "                tag, baseline, record[\"process_scan_observations\"]))"
+        ]
+      },
+      {
+        "oldLine": 265,
+        "newLine": 338,
+        "removed": [
+          "            record[\"cleanup_signals\"] = stop_tag(tag, grace, kill_grace)"
+        ],
+        "added": [
+          "            record[\"cleanup_signals\"] = stop_tag(",
+          "                tag, baseline, grace, kill_grace, record[\"process_scan_observations\"])"
+        ]
+      },
+      {
+        "oldLine": 344,
+        "newLine": 418,
+        "removed": [],
+        "added": [
+          "    phase_baseline(record)"
+        ]
+      },
+      {
+        "oldLine": 584,
+        "newLine": 659,
+        "removed": [
+          "    result = {\"schema\": \"trine-quiescence/v1\", \"source_commit\": SOURCE,"
+        ],
+        "added": [
+          "    result = {\"schema\": \"trine-quiescence/v2\", \"source_commit\": SOURCE,"
+        ]
+      },
+      {
+        "oldLine": 596,
+        "newLine": 671,
+        "removed": [
+          "            result[\"phases\"][phase_name] = {\"tag\": record[\"tag\"],",
+          "                                           \"signals\": stop_tag(record[\"tag\"])}"
+        ],
+        "added": [
+          "            baseline = phase_baseline(record)",
+          "            receipt = {\"tag\": record[\"tag\"], \"process_baseline\": baseline,",
+          "                       \"process_scan_observations\": {}}",
+          "            result[\"phases\"][phase_name] = receipt",
+          "            receipt[\"signals\"] = stop_tag(",
+          "                record[\"tag\"], baseline, observations=receipt[\"process_scan_observations\"])"
+        ]
+      },
+      {
+        "oldLine": 600,
+        "newLine": 679,
+        "removed": [
+          "            if tagged_processes(record[\"tag\"]):"
+        ],
+        "added": [
+          "            if tagged_processes(record[\"tag\"], record[\"process_baseline\"],",
+          "                                record[\"process_scan_observations\"]):"
+        ]
+      },
+      {
+        "oldLine": 615,
+        "newLine": 695,
+        "removed": [
+          "    for phase_record in value[\"phases\"].values():",
+          "        if tagged_processes(phase_record[\"tag\"]):"
+        ],
+        "added": [
+          "    if value[\"schema\"] != \"trine-quiescence/v2\":",
+          "        raise ValueError(\"Checkpoint requires baseline-bound quiescence\")",
+          "    run, attempt = env_identity()",
+          "    for phase_name, phase_record in value[\"phases\"].items():",
+          "        if phase_name not in {\"incremental\", \"fresh\"}:",
+          "            raise ValueError(\"Unknown cleanup phase\")",
+          "        original = read(RECORDS / (phase_name + \".json\"))",
+          "        baseline = phase_baseline(original)",
+          "        if (original[\"source_commit\"] != SOURCE or original[\"run_id\"] != run",
+          "                or original[\"run_attempt\"] != attempt or original[\"phase\"] != phase_name",
+          "                or phase_record[\"tag\"] != original[\"tag\"]",
+          "                or phase_record[\"process_baseline\"] != baseline):",
+          "            raise ValueError(\"Checkpoint baseline differs from original phase registry\")",
+          "        if tagged_processes(phase_record[\"tag\"], baseline):"
+        ]
+      },
+      {
+        "oldLine": 701,
+        "newLine": 793,
+        "removed": [],
+        "added": [
+          "    # Deterministic negative fixtures exercise the actual denied-read classifier.",
+          "    # A real denied process is host-dependent, so no permission failure is faked",
+          "    # into a positive result: both unsafe cases below must raise.",
+          "    sample = {\"pid\": 123456, \"start_ticks\": 100, \"state\": \"S\",",
+          "              \"uids\": [os.getuid()] * 4}",
+          "    fixture_baseline = {\"schema\": \"trine-process-baseline/v1\", \"uid\": os.getuid(),",
+          "                        \"captured_monotonic\": 0.0, \"identities\": {\"123456\": 100}}",
+          "    if unreadable_process_reason(sample, sample, fixture_baseline) != \"exact-pre-tag-baseline-identity\":",
+          "        raise AssertionError(\"Exact pre-existing identity was not recognized\")",
+          "    checks.append(\"exact pre-tag unreadable identity is excluded\")",
+          "    new_identity = dict(sample, pid=123457)",
+          "    reused_identity = dict(sample, start_ticks=101)",
+          "    for identity in (new_identity, reused_identity):",
+          "        try:",
+          "            unreadable_process_reason(identity, identity, fixture_baseline)",
+          "        except RuntimeError:",
+          "            pass",
+          "        else:",
+          "            raise AssertionError(\"New or PID-reused live unreadable task was admitted\")",
+          "    checks.append(\"new live unreadable and baseline PID reuse both fail closed\")",
+          "    expected = [",
+          "        (None, \"gone-or-no-longer-same-user\"),",
+          "        (dict(sample, start_ticks=101), \"identity-changed-during-read\"),",
+          "        (dict(sample, state=\"Z\"), \"non-writing-dead-task\"),",
+          "        (dict(sample, state=\"X\"), \"non-writing-dead-task\"),",
+          "    ]",
+          "    for after, reason in expected:",
+          "        if unreadable_process_reason(sample, after, fixture_baseline) != reason:",
+          "            raise AssertionError(\"Denied-read identity recheck classification failed\")",
+          "    checks.append(\"gone reused zombie and dead denied-read rechecks classified\")"
+        ]
+      },
+      {
+        "oldLine": 723,
+        "newLine": 845,
+        "removed": [
+          "            if tagged_processes(record[\"tag\"]):"
+        ],
+        "added": [
+          "            if tagged_processes(record[\"tag\"], phase_baseline(record)):"
+        ]
+      },
+      {
+        "oldLine": 761,
+        "newLine": 883,
+        "removed": [
+          "                    or tagged_processes(record[\"tag\"])"
+        ],
+        "added": [
+          "                    or tagged_processes(record[\"tag\"], phase_baseline(record))"
+        ]
+      },
+      {
+        "oldLine": 798,
+        "newLine": 920,
+        "removed": [
+          "    result = {\"schema\": \"trine-recovery-self-tests/v1\", \"checks\": checks,"
+        ],
+        "added": [
+          "    result = {\"schema\": \"trine-recovery-self-tests/v2\", \"checks\": checks,"
+        ]
+      }
+    ],
+    "workflow_change": "Only three helper Git blob occurrences and one helper SHA256 occurrence change from corrected V5 workflow."
+  },
+  "schemas": {
+    "phase": "trine-bounded-process/v2",
+    "quiescence": "trine-quiescence/v2",
+    "self_tests": "trine-recovery-self-tests/v2",
+    "baseline": "trine-process-baseline/v1",
+    "unchanged": [
+      "identity",
+      "bootstrap",
+      "borrowed-links",
+      "final"
+    ]
+  },
+  "new_hosted_fixture_requirements": [
+    "Exact pre-tag unreadable identity is recognized.",
+    "A new live unreadable identity must raise.",
+    "Reusing a baseline PID with a different start time must raise.",
+    "Gone, changed-identity, zombie and dead rechecks use their exact classification."
+  ],
+  "existing_hosted_fixtures_retained": [
+    "PID/start-time mismatch does not signal an untagged sentinel.",
+    "Normal child finishes with no tagged writers.",
+    "Graceful stop unwinds before checkpoint admission.",
+    "Detached TERM-ignoring tagged child is killed while untagged sentinel remains.",
+    "Failed cleanup cannot admit a cache or portable checkpoint."
+  ],
+  "unchanged_proof_boundary": {
+    "source_commit": "46f2574f762ab1a9e8383428955e9bc66b640f3f",
+    "comparison_base": "49007d9d917813ecb02bab076f95806765472c1f",
+    "root_count": 5,
+    "strict_output_parts": 30,
+    "original_controller_and_contract_bytes_unchanged": true,
+    "check_last_and_complete_audit_retained": true,
+    "compile_seconds": 15300,
+    "dependency_seconds": 13500,
+    "contents_permission": "read",
+    "actions_permission": "read",
+    "git_object_ref_pr_or_blueprint_writes": false
+  },
+  "launch_blockers": [],
+  "runtime_status": "V6 source only. No local execution or successful V6 hosted fixture/compiler result has been observed at this review.",
+  "required_next_evidence": "Authenticate actual V6 helper/workflow/control, require all hosted fixtures and unchanged five fresh proof checks, and use the separately named additive evidence profile with V6 receipt validation. No proof acceptance or blueprint status change follows from this source review.",
+  "acceptance": "none"
+}
