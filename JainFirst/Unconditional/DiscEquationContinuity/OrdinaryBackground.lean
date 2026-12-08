@@ -49,8 +49,8 @@ local notation "Fibre" => (Dart E → EuclideanSpace ℝ (Fin 2))
 local notation "Bkg" => (RoundGraphSpatialJetFeatures E × ℝ)
 local notation "tag" => (⟨stage,c⟩ : RetainedOrdinaryDiscTag P)
 local notation "D" => (ordinaryFrames W hw stage c node a₀)
-local notation "A" => D.gauge.neighborhood
-local notation "base" => (⟨a₀,D.gauge.base_mem⟩ : A)
+local notation "A" => (D).gauge.neighborhood
+local notation "base" => (⟨a₀,(D).gauge.base_mem⟩ : A)
 local notation "Q" a:max => W.ordinaryMeasured stage c node (a : Pos).val (a : Pos).property
 
 /-- The literal original residual at zero, in its canonical common L4
@@ -69,8 +69,10 @@ theorem continuous_ordinaryFlatCentre_Icc (hW : W.PhysicalDomains)
     l u hl 1 one_pos
   have h' := (faceConformalLpIsometry (E := Fibre) c.2.1 node
     (one_pos : (0:ℝ)<1)).continuous.comp h
-  simpa only [ordinaryFlatCentre, LinearIsometryEquiv.trans_apply,
-    LinearIsometryEquiv.apply_symm_apply, Function.comp_apply] using h'
+  refine h'.congr ?_
+  intro a
+  exact (faceConformalLpIsometry (E := Fibre) c.2.1 node
+    (one_pos : (0:ℝ)<1)).apply_symm_apply _
 
 /-- Norm-continuous original background and offset on the unchanged
 retained gauge neighbourhood, with exact readback on an open window.
@@ -84,13 +86,14 @@ theorem exists_ordinary_local_coefficient_data (hW : W.PhysicalDomains) :
       ContDiffOn ℝ ∞ (ordinaryFixedPhysicalZeroth tag) (U ×ˢ ball (0:Fibre) W.radius) ∧
       Continuous β ∧ Continuous offset ∧ IsOpen N ∧ base ∈ N ∧
       (∀ a z, β a z ∈ K) ∧
-      (∀ a ∈ N, ∀ z ∈ closedStrip,
+      (∀ a ∈ N, ∀ z ∈ Floer.closedStrip,
         β a z = ordinaryActualScaledBackground W tag node a.val.val a.val.property z) ∧
       ∀ a ∈ N, offset a = ordinaryFlatCentre W stage c node a.val := by
+  have ha₀ : (0 : ℝ) < a₀.val := a₀.property
   let l := a₀.val / 2
   let u := 2 * a₀.val
   have hl : 0 < l := half_pos a₀.property
-  have hlu : l ≤ u := by dsimp only [l,u]; linarith [a₀.property]
+  have hlu : l ≤ u := by dsimp only [l,u]; linarith [ha₀]
   obtain ⟨U,K,Y,hU,hK,hKU,hDom,hY,hRange,hRead⟩ :=
     exists_ordinary_positiveScaleBackground_BCF W tag node hw hW l u hl
   let clip (a : A) : Icc l u := projIcc l u hlu a.val.val
@@ -107,7 +110,7 @@ theorem exists_ordinary_local_coefficient_data (hW : W.PhysicalDomains) :
   have hBase : base ∈ N := by
     change l < a₀.val ∧ a₀.val < u
     dsimp only [l,u]
-    constructor <;> linarith [a₀.property]
+    constructor <;> linarith [ha₀]
   have hClipEq (a : A) (ha : a ∈ N) : (clip a).val = a.val.val :=
     congrArg Subtype.val (projIcc_of_mem hlu ⟨ha.1.le,ha.2.le⟩)
   have hG : ContDiffOn ℝ ∞ (ordinaryFixedPhysicalPrincipal tag)

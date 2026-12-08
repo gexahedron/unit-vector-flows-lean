@@ -133,7 +133,7 @@ theorem exists_trineUniformC1 (hW : W.PhysicalDomains) :
 
 /-- Zero is not substituted for the genuine residual of the preglue. -/
 theorem trinePulledEquation_zero (a : (D).gauge.neighborhood) :
-    pulledEquation D a 0 = (D.target a).symm
+    pulledEquation D a 0 = ((D).target a).symm
       ((W.trineMeasured j.1 side j.2.2 node a.val.val a.val.property).equation 0) := by
   simp only [pulledEquation,map_zero]
 

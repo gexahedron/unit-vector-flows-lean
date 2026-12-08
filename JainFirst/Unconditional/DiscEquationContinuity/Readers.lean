@@ -11,6 +11,7 @@ namespace JainFirst.Unconditional.DiscEquationContinuity
 open Floer Floer.V4 NativeInterface.V2 DiscNonlinear DiscNonlinear.TrineFace DiscScaleFrames
 set_option autoImplicit false
 set_option Elab.async false
+set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1800000
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩

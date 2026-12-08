@@ -68,7 +68,7 @@ theorem continuous_trineFlatOffset_Icc
   have h := continuous_trineMeasured_centre_on_positive_Icc W j node hεL hπ hW
     l u hl 1 one_pos
   have h' := (faceConformalLpIsometry side node (one_pos : (0:ℝ)<1)).continuous.comp h
-  simpa only [trineFlatOffset, LinearIsometryEquiv.trans_apply,
+  simpa only [Function.comp_def, trineFlatOffset, LinearIsometryEquiv.trans_apply,
     LinearIsometryEquiv.apply_symm_apply] using h'
 
 /-- Exact flattened physical equation, with its literal centre value as
@@ -115,8 +115,9 @@ theorem exists_trineLocalCoefficientData
       ∀ a ∈ N, O a = trineFlatOffset W j node a.val a.property := by
   let l := a₀.val / 2
   let u := 2 * a₀.val
-  have hl : 0 < l := half_pos a₀.property
-  have hlu : l ≤ u := by dsimp only [l,u]; linarith [a₀.property]
+  have ha₀ : (0 : ℝ) < a₀.val := a₀.property
+  have hl : 0 < l := half_pos ha₀
+  have hlu : l ≤ u := by dsimp only [l,u]; linarith [ha₀]
   let clip : Ioi (0 : ℝ) → Icc l u := fun a ↦ projIcc l u hlu a.val
   have hClip : Continuous clip := continuous_projIcc.comp continuous_subtype_val
   obtain ⟨U,K,Y,hU,hK,hKU,hDomain,hY,hYK,hRead⟩ :=
@@ -131,7 +132,7 @@ theorem exists_trineLocalCoefficientData
   have hBase : a₀ ∈ N := by
     change l < a₀.val ∧ a₀.val < u
     dsimp only [l,u]
-    constructor <;> linarith [a₀.property]
+    constructor <;> linarith [ha₀]
   have hClipVal (a : Ioi (0 : ℝ)) (ha : a ∈ N) : (clip a).val = a.val := by
     exact congrArg Subtype.val (projIcc_of_mem hlu ⟨ha.1.le,ha.2.le⟩)
   refine ⟨U,K,Y ∘ clip,O ∘ clip,N,hU,hK,hKU,hDomain,hY.comp hClip,

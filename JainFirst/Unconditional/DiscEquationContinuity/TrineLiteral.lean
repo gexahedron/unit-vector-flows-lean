@@ -107,7 +107,7 @@ theorem trineEquation_eq_banach
     (fun p ↦ p.2.2.1.1) (fun p ↦ p.2.2.1.2.1) (fun p ↦ p.2.2.1.2.2)
     (fun p ↦ p.2.2.2) g (fiberHadamardFactor f) U W.radius
     hg.continuousOn hh.continuousOn p u hDomain
-  have he := trineFlatEquation_ae W j node hεL hπ hW a.val.property (D.source a) u hu
+  have he := trineFlatEquation_ae W j node hεL hπ hW a.val.property ((D).source a) u hu
   apply Lp.ext
   filter_upwards [he,hm,readers_ae D a u,Floer.openStrip_ae]
     with z hez hmz hjz hz

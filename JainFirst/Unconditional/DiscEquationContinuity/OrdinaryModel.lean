@@ -47,7 +47,7 @@ local notation "Fibre" => (Dart E → EuclideanSpace ℝ (Fin 2))
 local notation "Bkg" => (RoundGraphSpatialJetFeatures E × ℝ)
 local notation "tag" => (⟨stage,c⟩ : RetainedOrdinaryDiscTag P)
 local notation "D" => (ordinaryFrames W hw stage c node a₀)
-local notation "A" => D.gauge.neighborhood
+local notation "A" => (D).gauge.neighborhood
 local notation "Q" a:max => W.ordinaryMeasured stage c node (a : Pos).val (a : Pos).property
 local notation "X₀" => FaceConformalW1p c.2.1 node a₀.val δ (Q a₀).native.chart.planes
 local notation "Params" => RestoredBanachParameter X₀ Bkg Fibre
@@ -98,17 +98,17 @@ theorem ordinaryParameter_zero_mem
 /-- The literal original flattened equation, retaining its centre
 residual and using precisely the encoded measured jet slots. -/
 theorem ordinaryFlatEquation_ae (hW : W.PhysicalDomains)
-    (a : A) (v : X₀) (hv : D.source a v ∈ (Q a.val).region) :
+    (a : A) (v : X₀) (hv : (D).source a v ∈ (Q a.val).region) :
     flatEquation D a v =ᵐ[ν] fun z ↦
-      ordinaryFlatCentre W stage c node a.val z + ((D.source a v).val z).2.1 +
+      ordinaryFlatCentre W stage c node a.val z + (((D).source a v).val z).2.1 +
       ordinaryFixedPhysicalPrincipal tag
         (ordinaryActualScaledBackground W tag node a.val.val a.val.property z,
-          (Q a.val).readValue (D.source a v) z) ((D.source a v).val z).2.2 +
+          (Q a.val).readValue ((D).source a v) z) (((D).source a v).val z).2.2 +
       fiberHadamardFactor (ordinaryFixedPhysicalZeroth tag)
         (ordinaryActualScaledBackground W tag node a.val.val a.val.property z,
-          (Q a.val).readValue (D.source a v) z) ((D.source a v).val z).1 := by
+          (Q a.val).readValue ((D).source a v) z) (((D).source a v).val z).1 := by
   have he := ordinaryMeasured_equation_flatten_ae_fixed_factored
-    W tag node hw hW a.val.property (D.source a) v hv
+    W tag node hw hW a.val.property ((D).source a) v hv
   have h0 := ordinaryMeasured_centre_flatten_ae_fixed_scaledZ
     W tag node hw hW a.val.property
   filter_upwards [he,h0] with z hz h0z
@@ -126,10 +126,10 @@ theorem ordinaryFlatEquation_eq_model (hW : W.PhysicalDomains)
       (U ×ˢ ball (0:Fibre) W.radius))
     (β : A → Point →ᵇ Bkg) (offset : A → StripLp (E := Fibre) 4)
     (a : A)
-    (hβ : ∀ z ∈ closedStrip, β a z =
+    (hβ : ∀ z ∈ Floer.closedStrip, β a z =
       ordinaryActualScaledBackground W tag node a.val.val a.val.property z)
     (hOffset : offset a = ordinaryFlatCentre W stage c node a.val)
-    (v : X₀) (hv : D.source a v ∈ (Q a.val).region)
+    (v : X₀) (hv : (D).source a v ∈ (Q a.val).region)
     (hDomain : (ordinaryParameter W hw stage c node a₀ β offset a,v) ∈
       restoredParameterDomain U W.radius) :
     let hHad := contDiffOn_fiberHadamardFactor hU isOpen_ball

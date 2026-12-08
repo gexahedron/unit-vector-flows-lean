@@ -8,7 +8,7 @@ original smooth Banach model on an open parameter neighbourhood. -/
 open Filter Function MeasureTheory Metric Set TauCeti
 open scoped BoundedContinuousFunction ContDiff ENNReal Topology
 namespace JainFirst.Unconditional.DiscEquationContinuity
-open JainFirst.Analysis JainFirst.Floer.V4
+open JainFirst.Analysis JainFirst.Floer.V4 JainFirst.NativeInterface.V2
 open JainFirst.Pairwise.NativeOrdinaryTwistedSpliceSource
 set_option autoImplicit false
 set_option Elab.async false

@@ -46,8 +46,8 @@ local notation "Fibre" => (Dart E → EuclideanSpace ℝ (Fin 2))
 local notation "Bkg" => (RoundGraphSpatialJetFeatures E × ℝ)
 local notation "tag" => (⟨stage,c⟩ : RetainedOrdinaryDiscTag P)
 local notation "D" => (ordinaryFrames W hw stage c node a₀)
-local notation "A" => D.gauge.neighborhood
-local notation "base" => (⟨a₀,D.gauge.base_mem⟩ : A)
+local notation "A" => (D).gauge.neighborhood
+local notation "base" => (⟨a₀,(D).gauge.base_mem⟩ : A)
 local notation "Q" a:max => W.ordinaryMeasured stage c node (a : Pos).val (a : Pos).property
 local notation "X₀" => FaceConformalW1p c.2.1 node a₀.val δ (Q a₀).native.chart.planes
 
@@ -73,14 +73,14 @@ theorem exists_ordinary_flat_uniformC1 (hW : W.PhysicalDomains) :
     ∃ (ρ : ℝ) (_ : 0 < ρ) (N : Set A),
       IsOpen N ∧ base ∈ N ∧
       (∀ a ∈ N, ∀ v ∈ closedBall (0:X₀) ρ,
-        D.source a v ∈ (Q a.val).region) ∧
+        (D).source a v ∈ (Q a.val).region) ∧
       (∀ a ∈ N, ∀ v ∈ ball (0:X₀) ρ,
         ContDiffAt ℝ ∞ (flatEquation D a) v) ∧
       UniformStateC1On (flatEquation D) N ρ := by
   obtain ⟨U,K,β,offset,Nc,hU,hK,hKU,_hDom,hG,hZ,hβ,hOffset,hNc,hBasec,
     hRange,hRead,hOffRead⟩ :=
     exists_ordinary_local_coefficient_data W hw stage c node a₀ hW
-  obtain ⟨B,hB,ρ₀,hρ₀,Nr,hNr,hBaser,hWindow⟩ := D.exists_local_window
+  obtain ⟨B,hB,ρ₀,hρ₀,Nr,hNr,hBaser,hWindow⟩ := (D).exists_local_window
   let N₀ := Nc ∩ Nr
   have hN₀ : IsOpen N₀ := hNc.inter hNr
   have hBase : base ∈ N₀ := ⟨hBasec,hBaser⟩
@@ -113,7 +113,7 @@ theorem exists_ordinary_uniformC1 (hW : W.PhysicalDomains) :
     ∃ (ρ : ℝ) (_ : 0 < ρ) (N : Set A),
       IsOpen N ∧ base ∈ N ∧
       (∀ a ∈ N, ∀ v ∈ closedBall (0:X₀) ρ,
-        D.source a v ∈ (Q a.val).region) ∧
+        (D).source a v ∈ (Q a.val).region) ∧
       (∀ a ∈ N, ∀ v ∈ ball (0:X₀) ρ,
         ContDiffAt ℝ ∞ (pulledEquation D a) v) ∧
       UniformStateC1On (pulledEquation D) N ρ := by
@@ -135,7 +135,7 @@ theorem exists_ordinary_closed_uniformC1 (hW : W.PhysicalDomains) :
     ∃ (ρ : ℝ) (_ : 0 < ρ) (N : Set A),
       IsOpen N ∧ base ∈ N ∧
       (∀ a ∈ N, ∀ v ∈ closedBall (0:X₀) ρ,
-        D.source a v ∈ (Q a.val).region ∧ ContDiffAt ℝ ∞ (pulledEquation D a) v) ∧
+        (D).source a v ∈ (Q a.val).region ∧ ContDiffAt ℝ ∞ (pulledEquation D a) v) ∧
       ∀ a₁ ∈ N, ∀ e > (0:ℝ), ∀ᶠ a in 𝓝[N] a₁,
         ∀ v ∈ closedBall (0:X₀) ρ,
           dist (pulledEquation D a v) (pulledEquation D a₁ v) < e ∧
