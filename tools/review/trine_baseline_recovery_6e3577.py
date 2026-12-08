@@ -395,6 +395,7 @@ def main():
     out.mkdir()
     meta.mkdir()
     dump(out, "execution-identity.json", identity)
+    print("TRINE_BASELINE_IDENTITY=" + json.dumps(identity, sort_keys=True), flush=True)
     remote = {}
     for name, (path, digest) in REMOTE.items():
         data = fetch(f"https://raw.githubusercontent.com/{REPO}/{RECORDS}/{PREFIX}{path}", 2 * 1024**2)
@@ -468,7 +469,9 @@ def main():
     cat_rows = js((base / "blueprint/atomic/catalogue.json").read_bytes())["nodes"]
     catalogue = {n["id"]: n for n in cat_rows}
     require(len(nodes) == len(milestones["nodes"]) and len(catalogue) == len(cat_rows)
-            and nodes == catalogue, "Catalogue/node mismatch")
+            and set(nodes) <= set(catalogue) and
+            all(catalogue[key] == node for key, node in nodes.items()),
+            "Active catalogue/node mismatch")
     audit = js((base / "blueprint/evidence/complete-source-audit.json").read_bytes())
     for name, digest in audit["sourceSha256"].items():
         require(name in records and records[name]["sha256"] == digest, "Source-audit fingerprint mismatch")
@@ -487,7 +490,9 @@ def main():
         "completeTrackedByteAndModeInventoryVerified": True,
         "allPeerMetadataPreservedByteForByte": True,
         "frozenLayoutAndArchiveBytePreservation": {n: records[n]["sha256"] for n in FROZEN},
-        "nodes": len(nodes), "arrows": sum(len(n["needs"]) for n in nodes.values()),
+        "nodes": len(nodes), "catalogueNodes": len(catalogue),
+        "cataloguePreserveOnlyNodes": len(set(catalogue) - set(nodes)),
+        "arrows": sum(len(n["needs"]) for n in nodes.values()),
         "statusCounts": {s: sum(n["status"] == s for n in nodes.values())
                          for s in ("proved", "open", "conditional", "partial")},
         "claimedActionStatuses": {n: nodes[n]["status"] for n in claimed},
@@ -522,7 +527,7 @@ def main():
     require(len(complete_files) <= 40 and
             sum(safe(out, n).stat().st_size for n in complete_files) <= 32 * 1024**2,
             "Complete report artifact exceeds bound")
-    for marker, value in (("TRINE_BASELINE_IDENTITY", identity), ("TRINE_BASELINE_RECEIPT", receipt),
+    for marker, value in (("TRINE_BASELINE_RECEIPT", receipt),
                           ("TRINE_EQUATION_COMPATIBILITY", compatibility),
                           ("TRINE_BASELINE_REPORT_INVENTORY", inventory)):
         print(marker + "=" + json.dumps(value, sort_keys=True), flush=True)
