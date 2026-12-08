@@ -1,0 +1,78 @@
+{
+  "sourceCommit": "93fc22cee2bd2c25ac2cdd611907c85520f69a5b",
+  "request": "Owner, 8 Dec 2026 (standing goal): \"Formalize some more actions (to formalized state) (checking of course that we formalize what is needed for the full formalization of the proof), update blueprint, commit and push.\" The existing Open action strip-gluing--broken-end-acceptance is closed as it is recorded; no action is added and none is split. Arrows follow the proof (owner, 7 Dec 2026: \"blueprint should correspond to paper, to the proof, you must know need we arrow or not\").",
+  "decisions": {
+    "strip-gluing--broken-end-acceptance": {
+      "action": "keep",
+      "reason": "Split from strip-gluing on 7 Dec 2026 (owner's order after the survey of all Open actions; statement review by GPT Astra 6, consult 025): one obligation that the record of strip-gluing bundled, recorded as its own Open action. Basis: named in the parent's record."
+    }
+  },
+  "nodes": [
+    {
+      "status": "open",
+      "legacyId": "strip-gluing",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "id": "strip-gluing--broken-end-acceptance",
+      "title": "Realize the broken collars in their native class fibres",
+      "statement": "For every required pair Q and contributing broken pair b, transport the SAME chosen broken collar through unaryConfigurationModuliHomeomorph to a homeomorphism from its parameter interval onto an open subset of OneDimensionalPolygons in the class of b. At every parameter its native configuration is represented by the literal coherent recovery, and passage back to StripModuli gives exactly the original collar point.",
+      "needs": [
+        "collar-coverage--broken-collar",
+        "ordinary-low-dimensional-compactification--native-geometry",
+        "strip-gluing--stage-coherent-class-addition",
+        "strip-gluing--trine-coherent-class-addition"
+      ],
+      "files": [
+        "JainFirst/NativeInterface/V2/UnaryStripRealizationGeometry.lean",
+        "JainFirst/NativeInterface/V2/Gluing.lean",
+        "JainFirst/NativeInterface/Boundary.lean",
+        "JainFirst/Unconditional/Extraction/PositiveFaceBuildings.lean"
+      ],
+      "evidence": "Open. unaryConfigurationModuliHomeomorph is in JainFirst/NativeInterface/V2/UnaryStripRealizationGeometry.lean; OneDimensionalPolygons is defined in JainFirst/Floer/PolygonGluing.lean. Restrict the unary quotient homeomorphism to the class of the coherent recoveries and retain the interval neighbourhood supplied by the collar. The convergence, coverage, Sobolev and identity-frame clauses of NativeEndGluingAcceptance are supplied separately and are assembled by strip-gluing.",
+      "assumptions": "Use the original native geometry of Q and the SAME collar, parameter, coherent recovery and full chords. The class is positiveFace_class of the designated broken face. Any restriction of the collar past a class-addition threshold is made once in the chosen collar construction and shared by every consumer."
+    }
+  ],
+  "references": {
+    "strip-gluing--broken-end-acceptance": {
+      "references": [
+        "r-square",
+        "oh-gluing",
+        "ms-right-inverse"
+      ],
+      "context": "§3 · Boundary parity for ordinary mixed strips",
+      "note": "An input of the action \"Identify ordinary compactified boundary ends\" (strip-gluing); manuscript location: §3 (sec:intersection), paragraph of eq:pair-square, manuscript lines 785–795: the ends of a one-dimensional strip moduli space are broken strips and Maslov-two discs on either boundary, and gluing multiplies their weights; standard monotone Lagrangian Floer gluing (Oh93, Oh95)."
+    }
+  },
+  "reviewRecords": {
+    "strip-gluing--broken-end-acceptance": {
+      "nodeSha256": "8e583f1b5688c2942a00e45d0d3f7d87e27eec81e77b416c8f68fc5c102ff0de",
+      "reviewBasis": [
+        "blueprintSplit025"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/NativeInterface/V2/Gluing.lean",
+          "declaration": "NativeEndGluingAcceptance",
+          "line": 36,
+          "materialHypotheses": "Definition (the form of the statement): the native end acceptance at one face.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/NativeInterface/Boundary.lean",
+          "declaration": "EndGluingAcceptance",
+          "line": 79,
+          "materialHypotheses": "Definition: its first conjunct, the collar with recovery and uniqueness.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/Extraction/PositiveFaceBuildings.lean",
+          "declaration": "positiveFace_class",
+          "line": 185,
+          "materialHypotheses": "An input: the full class of the positive face building.",
+          "role": "statement"
+        }
+      ]
+    }
+  }
+}
