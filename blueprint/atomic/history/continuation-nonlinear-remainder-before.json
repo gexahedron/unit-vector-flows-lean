@@ -1,0 +1,68 @@
+{
+  "sourceCommit": "413e8e2bd5767d0e1021e160785c47700836b884",
+  "request": "Owner, 8 Dec 2026 (standing goal): \"Formalize some more actions (to formalized state) (checking of course that we formalize what is needed for the full formalization of the proof), update blueprint, commit and push.\" The existing Open action continuation-maps--breaking-nonlinear-remainder is closed as it is recorded; no action is added and none is split. Arrows follow the proof (owner, 7 Dec 2026: \"blueprint should correspond to paper, to the proof, you must know need we arrow or not\").",
+  "decisions": {
+    "continuation-maps--breaking-nonlinear-remainder": {
+      "action": "keep",
+      "reason": "Split from continuation-maps--boundary-gluing on 7 Dec 2026 (owner's order after the survey of all Open actions; statement review by GPT Astra 6, consult 025): one obligation that the record of continuation-maps--boundary-gluing bundled, recorded as its own Open action. Basis: analogy with nonlinear-estimates--proper-stage."
+    }
+  },
+  "nodes": [
+    {
+      "status": "open",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "id": "continuation-maps--breaking-nonlinear-remainder",
+      "title": "Bound the continuation nonlinear remainder",
+      "statement": "For each required selected K there are ρ>0 and C≥0 such that, for every allowed breaking b and sufficiently large R, the retained section F_b,R is defined on the closed source ball of radius ρ and its remainder N_b,R(x)=F_b,R(x)-F_b,R(0)-DF_b,R(0)x satisfies ‖N_b,R(x)-N_b,R(y)‖≤C(‖x‖+‖y‖)‖x-y‖ there. The constants are uniform over the finite retained breaking carrier and neck lengths.",
+      "needs": [
+        "continuation-maps--breaking-preglue",
+        "continuation-maps--breaking-uniform-frames",
+        "continuation-analysis--sections"
+      ],
+      "files": [
+        "JainFirst/Unconditional/StageGluing/Nonlinear/Interfaces.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean"
+      ],
+      "evidence": "Open. Template: FramedRemainderEstimate (JainFirst/Unconditional/StageGluing/Nonlinear/Interfaces.lean, action nonlinear-estimates--proper-stage) for autonomous stage data. Missing: the estimate for the s-dependent continuation coefficients and moving tracks.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. Norms and value readout are those of breaking-uniform-frames. This is a theorem for the actual retained tubes and physical coefficients, not for arbitrary nonlinear tubes controlled only by their centre first jets."
+    }
+  ],
+  "references": {
+    "continuation-maps--breaking-nonlinear-remainder": {
+      "references": [
+        "oh-regularity",
+        "r-cross",
+        "r-reverse"
+      ],
+      "context": "§3 · Recover the actual continuation breakings",
+      "note": "An input of the action \"Recover the actual continuation breakings\" (continuation-maps--boundary-gluing); manuscript location: standard: [MS12, Section 10.3], [Sa99, Section 3]; s2_flows_bridgeless_graphs.tex §3.1, lines 1427–1432."
+    }
+  },
+  "reviewRecords": {
+    "continuation-maps--breaking-nonlinear-remainder": {
+      "nodeSha256": "4d0db868bc5b609260b3f3c799fa18b4d6c2b186e1f8ba65fe2e142cd5702820",
+      "reviewBasis": [
+        "blueprintSplit025"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/StageGluing/Nonlinear/Interfaces.lean",
+          "declaration": "FramedRemainderEstimate",
+          "line": 173,
+          "materialHypotheses": "Template: the framed quadratic remainder estimate of the ordinary stages.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean",
+          "declaration": "RetainedNativeChart",
+          "line": 47,
+          "materialHypotheses": "Definition: the continuation section whose remainder is estimated.",
+          "role": "statement"
+        }
+      ]
+    }
+  }
+}
