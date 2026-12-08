@@ -4527,7 +4527,7 @@
       "paperLabel": "§3"
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "ordinary-low-dimensional-compactification",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -4548,13 +4548,18 @@
         "JainFirst/NativeInterface/V2/UnaryStripRealizationGeometry.lean",
         "JainFirst/NativeInterface/V2/SelectedGraphUnaryRealization.lean",
         "JainFirst/Pairwise/MixedStageDiscClassDifference.lean",
-        "JainFirst/Pairwise/TrineHeightCriticalDiscIndex.lean"
+        "JainFirst/Pairwise/TrineHeightCriticalDiscIndex.lean",
+        "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Audit.lean",
+        "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Consumer.lean",
+        "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Core.lean",
+        "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Stage.lean",
+        "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Trine.lean"
       ],
-      "evidence": "Open. FloerGeometry is defined in JainFirst/Floer/GeometricCounts.lean; UnaryMarkedStripData and unaryComponentStable_of_markedStripData are in JainFirst/Unconditional/Extraction/UnaryStability.lean, and unaryConfigurationModuliHomeomorph is in JainFirst/NativeInterface/V2/UnaryStripRealizationGeometry.lean. The remaining obligation is their common attachment to the exact retained Q and its labelled classes. In JainFirst/Pairwise/NativeSelectedStageBubbleClasses.lean, nativeSelectedStageBoundaryMaslov is definitionally mixedStageDiscMaslov G φ none on the lower side and mixedStageDiscMaslov G φ (some s) on the upper side. That identification is not a new Maslov theorem.",
+      "evidence": "Formalized by NativeRetainedUnaryGeometry.Core/Stage/Trine on the same retained Q. The stage construction covers every P.data s, including the empty stage, with the original mixedStageLabels, round boundary structures and native determinant Maslov functions. The local construction keeps F.data aL and its trine/equator supports. Marked-strip data, unary realization and component stability are proved; the named quotient homeomorphism preserves the original physical map, energy and full signed integral class. Stage class transport is the explicit mixedStagePairClassMap; local Maslov evaluation transports the same full class along equality of two Boolean label presentations. Auxiliary pair and higher-arity data and zero degree have only the freedom allowed by this original action. Exact proof f1fcd301b87de447b7443ea20cfeda11ec55df67 passed hosted run 47956577981, attempt 1: five fresh roots, exhaustive audit of 57 actual-origin declarations with 43 required public heads and four private declarations, and the three independent original-contract Consumer checks, using only propext, Classical.choice and Quot.sound. The exact original artifact and independent evidence/contract reviews are preserved under blueprint/evidence/retained-unary-geometry-f409/. The unchanged action is accepted; compactification, count assembly and the full conjecture remain separate obligations.",
       "assumptions": "Q is the same local datum S or stage P(s), including the empty stage, retained by the common initial selection and every downstream consumer. No cardinality of the auxiliary label type, choice of unused ordered-pair data, higher-arity perturbation, or parity is prescribed. If auxiliary data are needed to inhabit FloerGeometry, they have no mathematical obligation beyond the required unary realization. The same realization is used for extraction, collars, face buildings and counts; changes of label carrier require explicit class transport. Boundary Maslov compatibility is with the literal functions already published, not a separately calibrated index."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "ordinary-low-dimensional-compactification",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -4564,19 +4569,30 @@
       "statement": "For each required Q with its retained native realization D_Q and actual frozen structures and native Maslov functions, every stationary-bubble face f determines one FullBuilding b_f: for every unary root domain d and every nonpuncture boundary point q on the side of f, fill the stationary strip at its chord on d and attach a representative of f whose sole boundary mark has been normalized to 1, using node flags (q,1). These data form a valid parametrized building representing b_f, independent of d, q and the normalized representative; b_f realizes f and has class stationaryBubbleClass f.",
       "needs": [
         "ordinary-low-dimensional-compactification--native-geometry",
-        "round-minimal-disc-charts",
         "ordinary-stage-data--round-boundary-data",
-        "varying-vertex-data--round-time-boundary"
+        "varying-vertex-data--round-time-boundary",
+        "equation-convergence--physical-data"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Boundary.lean",
         "JainFirst/Floer/V2/Bubbling.lean",
         "JainFirst/Unconditional/Extraction/ComponentStability.lean",
         "JainFirst/Unconditional/Extraction/PositiveFaceBuildings.lean",
-        "JainFirst/Unconditional/Extraction/FaceAssembly.lean"
+        "JainFirst/Unconditional/Extraction/FaceAssembly.lean",
+        "JainFirst/Unconditional/DiscFaceBuildings/DiscStabilizer.lean",
+        "JainFirst/Unconditional/DiscFaceBuildings/Normalize.lean",
+        "JainFirst/Unconditional/DiscFaceBuildings/Data.lean",
+        "JainFirst/Unconditional/DiscFaceBuildings/Independence.lean",
+        "JainFirst/Unconditional/DiscFaceBuildings/Face.lean",
+        "JainFirst/Unconditional/DiscFaceBuildings/Main.lean",
+        "JainFirst/Unconditional/DiscFaceBuildings/ConsumerFit.lean",
+        "JainFirst/Unconditional/DiscFaceBuildings/Audit.lean",
+        "JainFirst/Unconditional/DiscFaceBuildings/AuditScan.lean",
+        "JainFirst/Unconditional/Extraction/StripGauge.lean",
+        "JainFirst/Unconditional/EquationData/Translation.lean"
       ],
-      "evidence": "Open. FullBuildingData.Valid, BuildingReparametrizes and FaceRealization are in JainFirst/NativeInterface/V2/Boundary.lean; StationaryBubbleAt and stationaryBubbleClass are in JainFirst/Floer/V2/Bubbling.lean. MarkedDisc in JainFirst/Floer/Disc.lean has a variable mark, so membership in its evaluation fibre does not imply evaluation at 1. finite_main_automorphisms_of_mark in JainFirst/Unconditional/Extraction/ComponentStability.lean supplies root stability. The required round-disc classification supplies nonconstancy. Still needed are the normalized stationary-disc realization and its independence under actual geometric reparametrization.",
-      "assumptions": "Use the same D_Q as ordinary-low-dimensional-compactification--native-geometry, including the base stage. The disc is an actual native determinant-Maslov-two disc on a required boundary brane, hence nonconstant; an arbitrary function μ : DiscClass → ℤ is not allowed. An unnormalized marked representative must be attached at its actual mark, or normalized together with the map. Independence is equality in the published FullBuilding quotient, including the map, perturbation, labels, flags and class."
+      "evidence": "Formalized on 8 Dec 2026 in JainFirst/Unconditional/DiscFaceBuildings/. stage_discFaceBuildings (Main.lean:92) (every stage), base_discFaceBuildings (Main.lean:113) (the base stage) and trine_discFaceBuildings (Main.lean:197), with no hypothesis beyond the data: for every stationary-bubble face f on either side, every unary domain d, every point q of the face's arc and every normalized representative v, the face data are a valid building and their quotient point is the single assignment stageDiscFaceBuilding (Main.lean:76) / trineDiscFaceBuilding (Main.lean:182), which realizes f by the published predicate and has the published stationary-bubble class. stage_discFaceBuilding_hstat (Main.lean:131) and trine_discFaceBuilding_hstat (Main.lean:218) give the stationary hypothesis of the published acceptance theorem in every positive arity. General layer: faceData_valid (Face.lean:197), faceData_reparametrizes (Face.lean:231) (one BuildingReparametrizes step between any two face data of the same face), faceData_mk_eq (Face.lean:251), faceData_mk_ofRep (Face.lean:261), discFaceBuilding_faceRealization (Face.lean:339), discFaceBuilding_class (Face.lean:357); discFaceData_valid (Data.lean:268) and discFaceData_reparametrizes (Independence.lean:156). The finite stabilizer of the disc vertex is new: eq_refl_of_disc_stabilizer (DiscStabilizer.lean:341) (a sphere automorphism preserving the closed disc, fixing 1 and the values of a continuous nonconstant disc map is the identity; no holomorphy is used) and finite_disc_automorphisms_of_mark_one (DiscStabilizer.lean:421); the root uses the published finite_main_automorphisms_of_mark. Results used: ordinary-low-dimensional-compactification--native-geometry, ordinary-stage-data--round-boundary-data, varying-vertex-data--round-time-boundary and equation-convergence--physical-data (levelGaugeInvariant); round-minimal-disc-charts is not used. Consumer fit: faceRepOut_spec identifies the reference representative with the normalized chosen representative of the published disc-face preglue, and faceData_gaugeClauses (ConsumerFit.lean:47) applies the gauge-clause theorem to the same face data. Builds: nine leanq receipts of 8 Dec 2026, all exit 0; check_receipts.py: all match. Audit.lean (127 guards) and AuditScan.lean (197 constants) find only propext, Classical.choice and Quot.sound. Independent statement review: referee dfbref with its own compiled check (stage, base stage and trine on both sides; the stabilizer theorem): evidence/disc-face-buildings-referee.md.",
+      "assumptions": "Use the same D_Q as ordinary-low-dimensional-compactification--native-geometry: the retained stage geometry for every member and every stage, the base stage included, and the retained geometry of the local trine datum, with their actual frozen boundary structures and native Maslov functions. A point q on the side of f is a point of the open boundary arc of the root domain at the strip time of f: the arc of time 0 for a disc on the first label at z(0), the arc of time 1 for a disc on the second label at z(1); the two arcs together are all nonpuncture boundary points, and points of the other arc are excluded even when the two labels coincide. The disc is an actual native determinant-Maslov-two disc on a required boundary brane, hence nonconstant: the native Maslov functions are additive, so a constant disc has Maslov number 0; an arbitrary function μ : DiscClass → ℤ is not allowed. A marked representative is normalized together with its map (mark 1, the same quotient point); a building with an unnormalized representative attached at its actual mark is not part of this action. Independence is equality in the published FullBuilding quotient through one reparametrization step (the strip translation on the root, the Möbius extension of the disc reparametrization fixing 1 on the disc), including the map, the perturbation, the labels, the flags, the energy and the class."
     },
     {
       "status": "proved",
@@ -4665,7 +4681,7 @@
       "assumptions": "Generic in the native geometry: for every native geometry D whose unary marked data on the labels (a, b) are the explicit strip data of its pair datum (the hypothesis of the published native strip of a configuration, unaryConfigurationStrip), every sequence u_m of unary configurations on (a, b), all real shifts c_m and every PhysicalFirstBubbleWitness w of the sequence m ↦ strip(u_m).longitudinalShift(c_m) whose component is a disc d. The witness source is exactly that sequence; any earlier selected subsequence has already been included in u_m. Keep w.sub, w.center, w.scale and d unchanged: k_n = w.sub n, σ_n = c_(k_n) + Re(w.center n), ε_n = π · w.scale n, t₀ = 1 on the upper side and 0 on the lower; no new subsequence and no disc automorphism is selected. The embedding parameter e of the witness is inducing (Topology.IsInducing e): the witness records the chart jets of the rescaled maps and the jets of e composed with them, not their convergence in M itself, and the clauses use the order-0 embedded jets through e to keep the rescaled maps inside the charts of the limit before the coordinate change. Every retained witness satisfies it: the SelectedDiscAlternative witness of the proper and base stages (energy-equality, class-stabilization) has e = sphereProductInclusion (Dart E), an isometry, and the local-S witness of ordinary-index-two-bubble-control--critical-disc-witness has e = trineSpatialInclusion; both are discharged. A retained witness on n ↦ (u (σ n)).longitudinalShift (c n) for the original strips u is used after the consumer identifies u ∘ σ with the converted strips of native configurations of the retained geometry and transports w along that equality, which changes none of w.sub, w.center, w.scale and d. The disc vertex is any vertex of any building whose component is a disc with literally the map of d and which has the node flag 1. The Cayley readout is the published (z − i)/(z + i), and the upper side uses the published minus sign. Only the map and smooth clauses at the disc vertex are proved here; the gauge clauses are ordinary-low-dimensional-compactification--disc-gauge-clauses, the equation clause is equation-convergence--disc-window-data, and the clauses at the root, the energy and the class belong to other actions. Constructing a native geometry for a required pair is ordinary-low-dimensional-compactification--native-geometry."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "ordinary-low-dimensional-compactification",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -4682,9 +4698,13 @@
         "JainFirst/Unconditional/EquationPassage/Gradient.lean",
         "JainFirst/Unconditional/EquationPassage/Members.lean",
         "JainFirst/Pairwise/OrdinaryStageSmallEnergy.lean",
-        "JainFirst/Unconditional/PuncturedLevels/MapClause.lean"
+        "JainFirst/Unconditional/PuncturedLevels/MapClause.lean",
+        "JainFirst/Unconditional/NativeTrineEquationPassage/Audit.lean",
+        "JainFirst/Unconditional/NativeTrineEquationPassage/Check.lean",
+        "JainFirst/Unconditional/NativeTrineEquationPassage/Consumer.lean",
+        "JainFirst/Unconditional/NativeTrineEquationPassage/Main.lean"
       ],
-      "evidence": "Open. PrincipalLimit and WindowEnergySmall are defined in JainFirst/Unconditional/EquationPassage/Interfaces.lean and equationPassageAt_of_smallEnergy is in JainFirst/Unconditional/EquationPassage/Upgrade.lean. The local estimate is already available as trineHeight_smallEnergy_complex_derivative in JainFirst/Pairwise/TrineHeightCriticalClassMeanValue.lean. The remaining fit is the principal-limit upgrade for the retained trine datum and original boundary branes; deriving a new small-energy theorem by embedding S in a graph base product is unnecessary.",
+      "evidence": "Independent original-contract, executed-artifact, and fixed-baseline compatibility reviews accept this complete original local-S equation-passage action. The constant-family independent-boundary estimate supplies a positive local energy threshold for the literal retained datum F.data aL; the existing upgrade gives the original equation, both original boundary conditions, smoothness, and all chart derivatives for the caller's same translated sequence and supplied locally uniform limit off Z, without another extraction or any retained-weight change. The unchanged frozen artifact checker authenticated four freshly compiled roots, their six output parts, the expanded consumer, and the exhaustive 13-declaration origin audit with all four required public theorems and only propext, Classical.choice, and Quot.sound. A separate successful standard CI run freshly compiled the identical six source files and repeated the audit. At fixed baseline 0459d9fc1e41b383bf0ac921a631e878813883a6 the normal blueprint builder succeeded, all 1319 inherited project sources and the three compiler/dependency configurations match, and peer, frozen, and archive records are preserved. Raw compiler and audit receipts and all prior reports are retained verbatim. Final publication CI remains required. This action does not establish removal of Z, global finite energy or ends, filled profiles, exclusion of concentration, the full compactification, or Jain's conjecture. Validated source e0c3591d69ed3b004d06b60526d035153b4f7655 (reviewed mathematical package e0c3591d69ed3b004d06b60526d035153b4f7655); producer run 47903016041, attempt 1. See blueprint/evidence/trine-equation-passage-6e3577/acceptance.json.",
       "assumptions": "Use the original S and weight from the common initial selection. This is the upgrade of a supplied limit on the same sequence; the selected-family producer already supplies the limit, so no additional extraction or independently selected subsequence is part of this action."
     },
     {
@@ -4801,7 +4821,7 @@
       "assumptions": "The base index is requiredAllStageIndex, identified with the derivative index of the exact shared retained base product chart. Use the actual profiles and centres retained by energy-equality and class-stabilization, whose bubble-free further restriction is id. memberOrderedLevels by itself is not a producer of filled ActualStageSelectedProfile records. No separate local-factor extraction and no new product chart or weight is selected."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "ordinary-low-dimensional-compactification",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -4825,9 +4845,13 @@
       "files": [
         "JainFirst/Floer/V2/Bubbling.lean",
         "JainFirst/Pairwise/NativeSelectedStageCompactnessAllStages.lean",
-        "JainFirst/Pairwise/GraphOrdinaryDiscPotential.lean"
+        "JainFirst/Pairwise/GraphOrdinaryDiscPotential.lean",
+        "JainFirst/Unconditional/DesignatedIndexTwoFaces/Classwise.lean",
+        "JainFirst/Unconditional/DesignatedIndexTwoFaces/Core.lean",
+        "JainFirst/Unconditional/DesignatedIndexTwoFaces/RetainedStage.lean",
+        "JainFirst/Unconditional/DesignatedIndexTwoFaces/RetainedTrine.lean"
       ],
-      "evidence": "Open. Transport the existing finite rigid fibres and full round boundary evaluation fibres through the retained unary and label identifications, then take the finite union over middle chords and the two sides. lowerFibre_finite and upperFibre_finite in JainFirst/Pairwise/GraphOrdinaryDiscPotential.lean already establish stage disc finiteness from the frozen structures and actual determinant classifications. Their proofs do not use potential cancellation, a characteristic-two coefficient field or a circulation. The actual-class classifications and round fibre actions are the mathematical dependencies.",
+      "evidence": "For the actual retained local trine datum and every ordinary stage including the empty stage, each fixed pair of full native chords has finite designated boundary faces in the canonical unary native geometry. The proof takes finite products of genuinely isolated nonstationary quotient points over the finite full middle chord family and adds the actual frozen lower and upper marked Maslov-two evaluation fibres only in the stationary case. This does not claim that these faces are limits or classify subsequential limits. See evidence/native-designated-index-two-faces.json.",
       "assumptions": "Q is S at its original local packet, or P(s) of the selected member at the retained weight, every stage s, ∅ included. In the native geometry of Q this is the finiteness of Floer.V2.StableEnds D_Q J μ ![l₀, l₁] (unaryInputs x) y, that is of Floer.V2.PositiveBroken (isolated points of D_Q.Moduli, read through unaryConfigurationModuliHomeomorph) and of Floer.V2.StationaryBubbles. Nothing is claimed about which faces are limits."
     },
     {
@@ -16609,7 +16633,7 @@
       "assumptions": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The zeros are those of the one coherent family C of strip-gluing--stage-coherent-corrections, selected once before any of its properties is proved; a later neck restricts this same family. The conclusion concerns the exact zeros of C and their literal maps and is obtained by applying the recovery results to them; nothing is inherited from the published pointwise family allStageCorrectionFamily, whose statements and proofs stay as they are. Retain the original two components and shifts; the convergence holds along every sequence of neck lengths from N on tending to infinity, with the same zeros of C, without a new recovery or a subsequence."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "collar-coverage",
       "group": "Nonlinear gluing",
       "paper": "foundations",
@@ -16623,19 +16647,23 @@
         "ordinary-low-dimensional-compactification--chain-native-convergence",
         "gluing-convergence--stage-coherent-physical-jets",
         "gluing-convergence--trine-coherent-physical-jets",
-        "gluing-convergence--stage-coherent-total-energy",
-        "gluing-convergence--trine-coherent-total-energy",
-        "strip-gluing--stage-coherent-class-addition",
-        "strip-gluing--trine-coherent-class-addition"
+        "collar-coverage--native-strip-convergence"
       ],
       "files": [
         "JainFirst/Unconditional/Extraction/UnaryStability.lean",
         "JainFirst/NativeInterface/V2/UnaryStripRealizationGeometry.lean",
         "JainFirst/Unconditional/Extraction/StripChainExtraction.lean",
-        "JainFirst/NativeInterface/V2/Boundary.lean"
+        "JainFirst/NativeInterface/V2/Boundary.lean",
+        "JainFirst/Unconditional/BrokenCollarFullConvergence/Generic.lean",
+        "JainFirst/Unconditional/BrokenCollarFullConvergence/Neck.lean",
+        "JainFirst/Unconditional/BrokenCollarFullConvergence/Stage.lean",
+        "JainFirst/Unconditional/BrokenCollarFullConvergence/Trine.lean",
+        "JainFirst/Unconditional/BrokenCollarFullConvergence/Consumer.lean",
+        "JainFirst/Unconditional/BrokenCollarFullConvergence/Audit.lean",
+        "JainFirst/Unconditional/BrokenCollarFullConvergence/AuditScan.lean"
       ],
-      "evidence": "Open. Apply the shared strip-chain/native-convergence bridge to the coherent physical jets, separating shifts, exact total energies and class additions. fullConverges_stripChain_of_stripJet in JainFirst/Unconditional/Extraction/StripChainExtraction.lean and unaryComponentStable_of_markedStripData in JainFirst/Unconditional/Extraction/UnaryStability.lean supply the generic machinery. The remaining application must use the actual native geometry of Q and identify the resulting two-level chain with its designated positiveFaceBuilding. Do not construct a second generic extraction bridge.",
-      "assumptions": "Q is the originally selected S or P(s), including the base stage. Use its native geometry and unary strip identification from ordinary-low-dimensional-compactification--native-geometry, the SAME chosen broken collar, coherent recoveries, full chords and component representatives. The target is the published positive face building of that very pair. This action proves only parameter tending to zero implies FullConverges."
+      "evidence": "Formalized on 8 Dec 2026 in JainFirst/Unconditional/BrokenCollarFullConvergence/. fullConverges_retained_stage (Stage.lean:277), fullConverges_retained_baseStage (Stage.lean:333) and fullConverges_retained_trine (Trine.lean:272): for every member of the complete carriers and every parameter sequence t_m → 0 of the collar, the fills (stageCollarConfiguration (Stage.lean:241), trineCollarConfiguration (Trine.lean:243)) of the recoveries at neck 1/t_m FullConverge to the published positive face building of the pair's isolated face, which is the class of the two-level strip chain of the orbit representatives. Generic forms for every configuration sequence whose native strip is the recovery: fullConverges_stage_collar (Stage.lean:90), fullConverges_trine_collar (Trine.lean:96); quotient forms for every represented sequence: nativeConv_stage_collar (Stage.lean:170), nativeConv_trine_collar (Trine.lean:175). Core: fullConverges_isolatedFace_of_chartJets (Generic.lean:219) applies the shared chain bridge fullConverges_stripChain_of_stripJet, with centres −R_m + α and R_m + β, to the coherent physical jets moved through fixed translations; values in the target come from the chartwise transfer with two-point charts; energy and class are the collar's exact addition fields. Fit with the published converse on the same objects: stage_collar_parameter_tendsto_iff_nativeConv (Consumer.lean:67) and trine_collar_parameter_tendsto_iff_nativeConv (Consumer.lean:124) (a fit check, not the consumer action). Builds: seven leanq receipts of 8 Dec 2026, all exit 0; check_receipts.py: all match. Audit.lean (32 guards) and AuditScan.lean (54 constants) find only propext, Classical.choice and Quot.sound. Independent statement review: referee bcfref with its own compiled check: evidence/broken-collar-full-convergence-referee.md.",
+      "assumptions": "Q is the originally selected S or P(s), every s including ∅, on the retained native geometry of ordinary-low-dimensional-compactification--native-geometry with its marked strip data and component stability. The collar is the chosen collar family of the one coherent correction family (the ordinary and trine fields of the selected common collar family); the theorems hold for every such collar. Its recoveries, full chords and component representatives are used unchanged, with the collar's own nonstationarity and exact energy and class addition. For S, the positivity of the original rate, retained by the original selection and required by the coherent physical-jet theorem, is a hypothesis. The target is the published positive face building of the isolated face of the pair's two isolated classes, for every mark and every J; its levels are the orbit representatives of the two classes, fixed translates of the designated representatives. The configurations representing the collar points are those whose native strip is the recovery (the fills at any mark included), and, in the quotient form, every represented sequence. This action proves only that the parameter tending to zero implies full convergence; the converse, arbitrary per-m reparametrized representatives and the disc collars are not part of it."
     },
     {
       "status": "proved",
@@ -17142,7 +17170,7 @@
       "assumptions": "Use the required selected comparison problems and retained data specified in continuation-analysis--end-window-passage. The central level is retained even when stationary. Extra stationary end levels are suppressed unless needed to carry concentration, and disappear after bubbling is excluded. No finite set Z may be padded with arbitrary nonconcentration points; all later matching and class accounting use this one selection."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "continuation-maps",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -17158,13 +17186,26 @@
       "files": [
         "JainFirst/Floer/ContinuationCore.lean",
         "JainFirst/Floer/StripCore.lean",
-        "JainFirst/Unconditional/OrderedLevels/Interfaces.lean"
+        "JainFirst/Unconditional/OrderedLevels/Interfaces.lean",
+        "JainFirst/Unconditional/ContinuationChordMatching/Generic.lean",
+        "JainFirst/Unconditional/ContinuationChordMatching/Matching.lean",
+        "JainFirst/Unconditional/ContinuationChordMatching/Neck.lean",
+        "JainFirst/Unconditional/ContinuationChordMatching/Complete.lean",
+        "JainFirst/Unconditional/ContinuationChordMatching/Chain.lean",
+        "JainFirst/Unconditional/ContinuationChordMatching/Compact.lean",
+        "JainFirst/Unconditional/ContinuationChordMatching/Cylindrical.lean",
+        "JainFirst/Unconditional/ContinuationChordMatching/Paper.lean",
+        "JainFirst/Unconditional/ContinuationChordMatching/Uniqueness.lean",
+        "JainFirst/Unconditional/ContinuationChordMatching/Energy.lean",
+        "JainFirst/Unconditional/ContinuationChordMatching/Producers.lean",
+        "JainFirst/Unconditional/ContinuationChordMatching/Audit.lean",
+        "JainFirst/Unconditional/ContinuationChordMatching/AuditScan.lean"
       ],
-      "evidence": "Open. The levels are ContinuationStrip (JainFirst/Floer/ContinuationCore.lean) and Strip (JainFirst/Floer/StripCore.lean) of the end data; the template is ordered-levels--chord-matching for autonomous selected profiles. Missing: matching for continuation chains (central level against end levels across the two collars).",
-      "assumptions": "Use the required selected comparison problems and retained data specified in continuation-analysis--end-window-passage. Complete the very same selected finite-energy levels of continuation-maps--ordered-levels; use their original full chords, not only chord endpoints."
+      "evidence": "Formalized on 8 Dec 2026 in JainFirst/Unconditional/ContinuationChordMatching/. paperLevelsMatch (Paper.lean:310) proves PaperLevelsMatch (Paper.lean:290) for all nine PaperContinuation constructors, with no hypothesis beyond the problem's parameters: at every member, for every bounded-energy sequence between complete chords and every witness of the ordered-levels output, there is a MatchedLevelChain (Chain.lean:113) for exactly those objects (CompactLevelsMatch (Compact.lean:204), CylindricalLevelsMatch (Cylindrical.lean:185)). In it the central level is completed to a native ContinuationStrip agreeing with the central limit off its punctures (CompletedCentralLevel (Chain.lean:97)) and every escaping level to a native Strip of its end datum agreeing with its recorded limit off its punctures (CompletedEscapingLevel (Chain.lean:70)); levels below the zero centre use the negative end datum and those above the positive one. Matched (Chain.lean:145): the −∞ chord of the lowest level is the original output chord, the +∞ chord of the highest is the original input chord, and consecutive levels have equal full chord paths. Generic theorem: exists_matchedLevelChain (Chain.lean:174). Completion reads the removal outcomes of continuation-maps--central-removable-singularities on the same objects through an in-lane adapter (limitLevel_of_removalOutcome (Complete.lean:77), stripOfAutonomous (Complete.lean:100), complete_central_level (Complete.lean:141), complete_escaping_level (Complete.lean:156)) into the chord-end statements of continuation-maps--central-level-chord-ends. Neck: eventually_slice_near_chord (Neck.lean:162) (far from all centres every slice is uniformly close to a complete chord of the end datum), proved by compactness from the vanishing escaping-window clause, the producers' escaping-limit theorems, Fatou on windows, the density readout, the chord-end statement of the end datum and zero-energy rigidity; matched_of_readings (Matching.lean:52) turns it into equalities of paths; discreteness is finiteness of the complete chords of each end datum. Class theorems: compactLevelsMatch (Compact.lean:223) and cylindricalLevelsMatch (Cylindrical.lean:207). Composition with the published producer statements, for the same witnesses (matchedFor_of_levelsMatch (Producers.lean:92)): ordinary_matchedOrderedLevelsFor (Producers.lean:104), selectedCompact_matchedOrderedLevelsFor (Producers.lean:115), ordinaryToSelectedIncoming_matchedOrderedLevelsFor (Producers.lean:129), selectedIncomingToOrdinary_matchedOrderedLevelsFor (Producers.lean:147), selectedMoving_matchedOrderedLevelsFor (Producers.lean:178), and through the member p = 0 and the published equality Q.data 0 i = Physical i: compactPhysical_matchedOrderedLevelsFor (Producers.lean:261), compactFinal_matchedOrderedLevelsFor (Producers.lean:276), ordinaryToIncoming_matchedOrderedLevelsFor (Producers.lean:290), incomingToOrdinary_matchedOrderedLevelsFor (Producers.lean:305). For later consumers: uniqueness of a completed level at its centre (completedEscaping_same (Uniqueness.lean:103)) and the level energies (energy_le (Energy.lean:129): the energies of the chain's levels sum to at most the bound, given the filled packets). The compositions through p = 0 and the uniqueness theorem were compiled by the referee and moved into the lane after its review; the energy lemmas were added then too and are covered by the builds and audits, not by the review. Builds: thirteen leanq receipts of 8 Dec 2026, all exit 0; check_receipts.py: all match. Audit.lean (81 guards, every public declaration) and AuditScan.lean (318 constants) find only propext, Classical.choice and Quot.sound. Independent statement review: referee clmref with its own compiled check (four constructors, four producer compositions, uniqueness): evidence/continuation-chord-matching-referee.md.",
+      "assumptions": "Use the required selected comparison problems and retained data specified in continuation-analysis--end-window-passage: every constructor of PaperContinuation and every member of its stored family. Complete the very same selected finite-energy levels of continuation-maps--ordered-levels and use their original full chords, not only chord endpoints. These are the same subsequence, the same centres, the same central limit with its punctures, and the escaping profiles of its energy budget, each identified by its recorded profile clause along that subsequence at its centre; a completed level at a centre is unique (equal strip maps off the punctures, equal full end chords), so any profile witness at that centre is the same level. The ordered-levels output is an existential statement, so the theorem is stated for every witness of it: a bounded-energy sequence between complete chords, the centre refinement, the central level, the vanishing escaping-window clause and the energy budget; no subsequence, centre, limit or puncture set is chosen here. Not part of this action: the total neck energy and the energy identity, the bubbles at the concentration points, equality of the concentration sets across different witnesses, and refinement of a matched chain under a further subsequence. Finite-neck H_τ belongs to continuation-homotopies--parameter-level-chord-matching."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "continuation-maps",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -17180,9 +17221,12 @@
       ],
       "files": [
         "JainFirst/Pairwise/HamiltonianImageContinuationConcentration.lean",
-        "JainFirst/Pairwise/HamiltonianImageContinuationRescaling.lean"
+        "JainFirst/Pairwise/HamiltonianImageContinuationRescaling.lean",
+        "JainFirst/Unconditional/ContinuationBubbles/CompactBubbleAllSitePaper.lean",
+        "JainFirst/Unconditional/ContinuationBubbles/ContinuationBubblePaperFamiliesCore.lean",
+        "JainFirst/Unconditional/ContinuationBubbles/CylindricalBubbleAllSitePaper.lean"
       ],
-      "evidence": "Open. exists_continuation_blowup_centers_of_concentrated_mass locates centres and continuationAffineRescaled_chart_limit_equation identifies the equation of a supplied limit. Actual bubble extraction, boundary removal and finite-tree accounting on the retained maps are still required.",
+      "evidence": "For every fixed required compact and moving cylindrical continuation member, the original retained sequence has one common strict original subsequence with the actual finite affine rescalings at all concentration sites, physically realized nonconstant frozen sphere or signed disc maps, and their native derivatives. Each bubble has its true original level or actual nearest packed ancestor and exact marked attachment value. All four native edge cases are discharged, including occupied intermediate scales, without assuming matching or vanishing residual annular energy. See evidence/actual-continuation-bubble-extraction.json.",
       "assumptions": "Use the required selected comparison problems and retained data specified in continuation-analysis--end-window-passage. Work in the same compact confinement set. Include concentration on the central K level and on exact autonomous end windows. Keep every selected level and use one common subsequence; a rescaled limit equation alone is not existence of a bubble."
     },
     {
@@ -18116,7 +18160,7 @@
       "id": "continuation-analysis--endpoint-compactness",
       "title": "Compactify the actual autonomous end pieces",
       "statement": "The actual autonomous endpoint fibres that can occur as limits of the selected continuation family have the required native compactifications.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "continuation-data",
         "cylindrical-window",
@@ -18131,10 +18175,17 @@
       ],
       "files": [
         "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
-        "JainFirst/NativeInterface/V2/Boundary.lean"
+        "JainFirst/NativeInterface/V2/Boundary.lean",
+        "JainFirst/Unconditional/ContinuationEndpointCompactness/FixedCompactOrdinary.lean",
+        "JainFirst/Unconditional/ContinuationEndpointCompactness/FixedCompactOrdinaryFinalPair.lean",
+        "JainFirst/Unconditional/ContinuationEndpointCompactness/FixedCompactSelected.lean",
+        "JainFirst/Unconditional/ContinuationEndpointCompactness/FixedCompactPaperPairs.lean",
+        "JainFirst/Unconditional/ContinuationEndpointCompactness/FixedCompactCompleted.lean",
+        "JainFirst/Unconditional/ContinuationEndpointCompactness/SelectedCylindrical.lean",
+        "JainFirst/Unconditional/ContinuationEndpointCompactness/CylindricalCompletedProfile.lean"
       ],
       "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Identify each limiting end equation, brane, full chord carrier, index and weight with the identical selected endpoint. Ordinary S/P compactification supports only an end piece proved equal to that S/P datum. Supply remaining actual endpoint compactifications separately within this action. No statement here compactifies the central s-dependent continuation component.",
-      "evidence": "Open endpoint application. EndWindows:110/143/179 and228 retain the exact ordinary equation/energy on translated end windows, not a full end profile or its compactification. Update, 4–5 Dec (base stage): mixed-regularity is Formalized for the stages s ≠ ∅ only. Native regularity of the base stage P(∅) — where it is a regular endpoint of this action — is the action mixed-regularity--base-stage (Formalized since) (product nondegeneracy, product end gap above the retained weight, a product section chart with onto derivative), now an input here. Update, 5 Dec: continuation-data is now Formalized (JainFirst/Unconditional/ContinuationData). escaping_end_window_of_admissible (ConsumerFit.lean) supplies exact ordinary end equations and window energy bounds for arbitrary parameter sequences b : ι → HilbertParameters, and uniform_confinement confines every cylindrical strip to window (W.C + 3) (W.H + 1). Extracting and compactifying the autonomous end profiles remains with this action. The required rigid autonomous endpoint fibres are attached by exact end-window passage and the shared limit-completion theorems, with their selected-fibre finiteness supplied by strip-compactness and end-blocks.",
+      "evidence": "The actual original compact and moving selected continuation members have compact finite native rigid endpoint fibres at both signed ends, on their same retained data and complete chord paths, with a common strict subsequence for any finite collection. Both exact fixed and selected compact comparisons, their true final-time transports, and the prescribed moving-cylinder direction are covered. The filled original escaping profile is attached to its own rigid fibre while preserving the original selector, shift, punctures and all chart jets. This is the required autonomous rigid stratum, not compactness of the principal or higher-index continuation strata. See evidence/native-continuation-autonomous-endpoint-compactness.json.",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",

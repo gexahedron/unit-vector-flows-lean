@@ -1,0 +1,87 @@
+{
+  "schema": "jain-first.single-action-before.v1",
+  "date": "2026-12-08",
+  "metadataBaseCommit": "9df401e25f9ed065e8298a6f724fd90acf98836d",
+  "action": "ordinary-low-dimensional-compactification--native-geometry",
+  "nodes": [
+    {
+      "status": "open",
+      "legacyId": "ordinary-low-dimensional-compactification",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "id": "ordinary-low-dimensional-compactification--native-geometry",
+      "title": "Identify retained strips with native unary configurations",
+      "statement": "For each required retained pair Q, construct a native unary realization D_Q with designated boundary labels whose pair datum is literally Q, whose unary marked data are the explicit strip data of their pair data (UnaryMarkedStripData), and whose label structures and Maslov functions are the actual frozen boundary structures and native determinant Maslov functions of Q; the resulting unaryConfigurationModuliHomeomorph identifies its native unary moduli with the original translation quotient of Q, preserving the original map, energy and integral class under the explicit boundary-label inclusion.",
+      "needs": [
+        "ordinary-stage-data",
+        "varying-vertex-data"
+      ],
+      "files": [
+        "JainFirst/Unconditional/EquationPassage/ConsumerFit.lean",
+        "JainFirst/Unconditional/EquationData/ConsumerFit.lean",
+        "JainFirst/Unconditional/DiscWindowData/ConsumerFit.lean",
+        "JainFirst/Floer/GeometricCounts.lean",
+        "JainFirst/Unconditional/Extraction/UnaryStability.lean",
+        "JainFirst/NativeInterface/V2/UnaryStripRealizationGeometry.lean",
+        "JainFirst/NativeInterface/V2/SelectedGraphUnaryRealization.lean",
+        "JainFirst/Pairwise/MixedStageDiscClassDifference.lean",
+        "JainFirst/Pairwise/TrineHeightCriticalDiscIndex.lean"
+      ],
+      "evidence": "Open. FloerGeometry is defined in JainFirst/Floer/GeometricCounts.lean; UnaryMarkedStripData and unaryComponentStable_of_markedStripData are in JainFirst/Unconditional/Extraction/UnaryStability.lean, and unaryConfigurationModuliHomeomorph is in JainFirst/NativeInterface/V2/UnaryStripRealizationGeometry.lean. The remaining obligation is their common attachment to the exact retained Q and its labelled classes. In JainFirst/Pairwise/NativeSelectedStageBubbleClasses.lean, nativeSelectedStageBoundaryMaslov is definitionally mixedStageDiscMaslov G φ none on the lower side and mixedStageDiscMaslov G φ (some s) on the upper side. That identification is not a new Maslov theorem.",
+      "assumptions": "Q is the same local datum S or stage P(s), including the empty stage, retained by the common initial selection and every downstream consumer. No cardinality of the auxiliary label type, choice of unused ordered-pair data, higher-arity perturbation, or parity is prescribed. If auxiliary data are needed to inhabit FloerGeometry, they have no mathematical obligation beyond the required unary realization. The same realization is used for extraction, collars, face buildings and counts; changes of label carrier require explicit class transport. Boundary Maslov compatibility is with the literal functions already published, not a separately calibrated index."
+    }
+  ],
+  "catalogueRecordIdentical": true,
+  "decision": {
+    "action": "keep",
+    "reason": "Split from ordinary-low-dimensional-compactification on 7 Dec 2026 (owner's order after the survey of all Open actions; statement review by GPT Astra 6, consult 025): one obligation that the record of ordinary-low-dimensional-compactification bundled, recorded as its own Open action. Basis: named in the parent's record."
+  },
+  "activeContract": {
+    "nodeSha256": "756ce6ef28317790517303625162df638079c6bc406d420c70c918b52c5d8ec7",
+    "reviewBasis": [
+      "blueprintSplit025"
+    ],
+    "sourceChecks": [
+      {
+        "path": "JainFirst/Floer/GeometricCounts.lean",
+        "declaration": "FloerGeometry",
+        "line": 29,
+        "materialHypotheses": "Definition (the constructed object): the native geometry structure of which D_Q is an instance.",
+        "role": "statement"
+      },
+      {
+        "path": "JainFirst/Unconditional/Extraction/UnaryStability.lean",
+        "declaration": "UnaryMarkedStripData",
+        "line": 159,
+        "materialHypotheses": "Definition (a required property): the unary marked data of D_Q are the explicit strip data of its pair data.",
+        "role": "statement"
+      },
+      {
+        "path": "JainFirst/NativeInterface/V2/UnaryStripRealizationGeometry.lean",
+        "declaration": "unaryConfigurationModuliHomeomorph",
+        "line": 75,
+        "materialHypotheses": "The consumer: with that property and closed branes it identifies the native moduli of D_Q with the strip quotients of Q.",
+        "role": "statement"
+      }
+    ]
+  },
+  "statusCounts": {
+    "proved": 572,
+    "open": 216,
+    "conditional": 3
+  },
+  "inputSha256": {
+    "blueprint/milestones.json": "63618305b38dd2d8cc4b54cce11bfe97b70305d61ef558e0030dd5bba125b09d",
+    "blueprint/atomic/catalogue.json": "dea28b9f1bf480bee21c037a12813f69c0c7cecfc42032a29f7cb6ac631e5d10",
+    "blueprint/atomic/decisions.json": "35b013b652eee68f8960e315b1957ef513c26f6c814409f2bc86c8459ccd85fb",
+    "blueprint/evidence/complete-source-audit.json": "c95509c2c2f940084e359a6acae44f546b2f8b76d52cad708aa15ed48f2d7507",
+    "blueprint/atomic/manifest.json": "a76c852422d57f579aacafe6812e2c249d8fcb4730de7bd95a662ac8d7492ece"
+  },
+  "frozenSha256": {
+    "blueprint/frozen.lock.json": "9cc1cc6a71b643bdc0309abd47f59e49a6f80bf1ed5e2f05356f37f9ffdb5ccf",
+    "blueprint/frozen.json": "5ca6014379ba11655196b3249025ddfc9665b984ac106206d634b5d29a3db457",
+    "blueprint/frozen_layout.json": "41dda04b4180e45e98db7b2908cfc894b4c2284ecbb71e0d9541c4e70b964f91",
+    "blueprint/layout_areas.json": "3335c4f8db7bdbb01fd60f3d2630a7a0b3ffa872005ee337baac9c58ca12b43a"
+  }
+}
