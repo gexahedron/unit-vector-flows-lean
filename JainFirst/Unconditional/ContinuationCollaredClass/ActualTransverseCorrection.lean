@@ -36,12 +36,12 @@ def retainedSewnInterval : C(ChordInterval, ChordInterval) :=
       (contDiff_endpointSewnParameter.continuous.comp continuous_subtype_val)⟩
 
 @[simp] theorem retainedSewnInterval_zero : retainedSewnInterval 0 = 0 := by
-  simp only [retainedSewnInterval, ContinuousMap.coe_mk, Subtype.coe_zero,
-    endpointSewnParameter_zero, chordParameter, projIcc_left]
+  change chordParameter (endpointSewnParameter (0 : ℝ)) = 0
+  simp only [endpointSewnParameter_zero, chordParameter, projIcc_left]
 
 @[simp] theorem retainedSewnInterval_one : retainedSewnInterval 1 = 1 := by
-  simp only [retainedSewnInterval, ContinuousMap.coe_mk, Subtype.coe_one,
-    endpointSewnParameter_one, chordParameter, projIcc_right]
+  change chordParameter (endpointSewnParameter (1 : ℝ)) = 1
+  simp only [endpointSewnParameter_one, chordParameter, projIcc_right]
 
 /-- The existing explicit interpolation, retained as a continuous map. -/
 def retainedSewnParameterHomotopy : C(Square, ChordInterval) :=

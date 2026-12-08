@@ -20,8 +20,8 @@ a class identity or a homotopy of the already glued maps.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Set
-open scoped unitInterval
+open CategoryTheory Manifold Set
+open scoped unitInterval ContDiff Manifold
 
 namespace JainFirst.Unconditional.ContinuationCollaredClass
 
@@ -121,7 +121,6 @@ theorem joinSquareFamily_first_half (F G : C(P × Square, Y))
     rw [h, projIcc_of_mem zero_le_one s.property]
   change (if (halfInterval false s : ℝ) ≤ 1 / 2 then _ else _) = _
   rw [if_pos hs, hcoord]
-  rfl
 
 theorem joinSquareFamily_second_half (F G : C(P × Square, Y))
     (hseam : ∀ p t, F (p, (1, t)) = G (p, (0, t))) (p : P) :
@@ -141,10 +140,9 @@ theorem joinSquareFamily_second_half (F G : C(P × Square, Y))
       change ((s : ℝ) + 1) / 2 ≤ 1 / 2 at hs
       linarith [s.property.1]
     subst s
-    rw [if_pos hs, joinCoordinate_left_half (by rfl)]
+    rw [if_pos hs, joinCoordinate_left_half (by norm_num [halfInterval])]
     exact hseam p t
   · rw [if_neg hs, hcoord]
-    rfl
 
 theorem signedClass_congr {O : Type} (L : O → Set Y) (a b : O)
     {F G : C(Square,Y)} (h : F = G)
@@ -237,8 +235,7 @@ theorem capped_class_eq_of_continuous_pieces
           signedSquareClass L a b (squareSlice positive τ) (hp₀ τ) (hp₁ τ) := by
     rw [joinSquareFamily_class L a b first reversed hseam hf₀ hf₁ hr₀ hr₁,
       joinSquareFamily_class L a b negative window hleft hn₀ hn₁ hw₀ hw₁,
-      reverseSquareFamily_class L a b positive hp₀ hp₁]
-    rfl
+      reverseSquareFamily_class L a b positive hp₀ hp₁] <;> simp only [sub_eq_add_neg]
   let H : (squareSlice joined 0).Homotopy (squareSlice joined 1) :=
     { toFun := joined
       continuous_toFun := joined.continuous

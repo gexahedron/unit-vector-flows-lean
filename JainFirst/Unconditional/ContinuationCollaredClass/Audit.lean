@@ -2,18 +2,28 @@ module
 
 public import JainFirst.Unconditional.ContinuationCollaredClass.ActualCutFamilies
 public import JainFirst.Unconditional.ContinuationCollaredClass.ActualTransverseCorrection
+public import JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy
 public import JainFirst.Unconditional.ContinuationCollaredClass.CutHomotopy
 public import JainFirst.Unconditional.ContinuationCollaredClass.CutIndependence
+public import JainFirst.Unconditional.ContinuationCollaredClass.RetainedChartGeometry
 public import JainFirst.Unconditional.ContinuationCollaredClass.RetainedCharts
+public import JainFirst.Unconditional.ContinuationCollaredClass.SelectedClassApplication
+public import JainFirst.Unconditional.ContinuationCollaredClass.SewnCompactTail
 public import JainFirst.Unconditional.ContinuationCollaredClass.TailConfinement
 public import JainFirst.Unconditional.ContinuationCollaredClass.TransverseCorrection
+public import JainFirst.Unconditional.ContinuationCollaredClass.WholeStripComparison
 import all JainFirst.Unconditional.ContinuationCollaredClass.ActualCutFamilies
 import all JainFirst.Unconditional.ContinuationCollaredClass.ActualTransverseCorrection
+import all JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy
 import all JainFirst.Unconditional.ContinuationCollaredClass.CutHomotopy
 import all JainFirst.Unconditional.ContinuationCollaredClass.CutIndependence
+import all JainFirst.Unconditional.ContinuationCollaredClass.RetainedChartGeometry
 import all JainFirst.Unconditional.ContinuationCollaredClass.RetainedCharts
+import all JainFirst.Unconditional.ContinuationCollaredClass.SelectedClassApplication
+import all JainFirst.Unconditional.ContinuationCollaredClass.SewnCompactTail
 import all JainFirst.Unconditional.ContinuationCollaredClass.TailConfinement
 import all JainFirst.Unconditional.ContinuationCollaredClass.TransverseCorrection
+import all JainFirst.Unconditional.ContinuationCollaredClass.WholeStripComparison
 import Lean
 
 /-! Exhaustive actual-origin audit, including private and generated declarations.
@@ -29,11 +39,16 @@ run_cmd do
   let owners : Array Name := #[
     `JainFirst.Unconditional.ContinuationCollaredClass.ActualCutFamilies,
     `JainFirst.Unconditional.ContinuationCollaredClass.ActualTransverseCorrection,
+    `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy,
     `JainFirst.Unconditional.ContinuationCollaredClass.CutHomotopy,
     `JainFirst.Unconditional.ContinuationCollaredClass.CutIndependence,
+    `JainFirst.Unconditional.ContinuationCollaredClass.RetainedChartGeometry,
     `JainFirst.Unconditional.ContinuationCollaredClass.RetainedCharts,
+    `JainFirst.Unconditional.ContinuationCollaredClass.SelectedClassApplication,
+    `JainFirst.Unconditional.ContinuationCollaredClass.SewnCompactTail,
     `JainFirst.Unconditional.ContinuationCollaredClass.TailConfinement,
-    `JainFirst.Unconditional.ContinuationCollaredClass.TransverseCorrection]
+    `JainFirst.Unconditional.ContinuationCollaredClass.TransverseCorrection,
+    `JainFirst.Unconditional.ContinuationCollaredClass.WholeStripComparison]
   let required : Array (Name × Name × String) := #[
     (`JainFirst.Unconditional.ContinuationCollaredClass.continuous_actual_radial_cut_family,
       `JainFirst.Unconditional.ContinuationCollaredClass.ActualCutFamilies, "theorem"),
@@ -85,6 +100,62 @@ run_cmd do
       `JainFirst.Unconditional.ContinuationCollaredClass.ActualTransverseCorrection, "theorem"),
     (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.actualSewnWholeClass_sub_eq_original,
       `JainFirst.Unconditional.ContinuationCollaredClass.ActualTransverseCorrection, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.compactTailBlend,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "definition"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.compactTailBlend_mem_target,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.compactTailRadialFamily,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "definition"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.compactTailRadialFamily_zero,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.compactTailRadialFamily_one,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.compactTailRadialFamily_attaching,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.compactTailRadialFamily_center,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.compactTailRadialFamily_side,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.sewSquareFamily,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "definition"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.sewSquareFamily_fixed_path,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.sewSquareFamily_side,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.negativeTailCoordinate,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "definition"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.positiveTailCoordinate,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "definition"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.negativeTailCoordinate_zero,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.negativeTailCoordinate_one,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.positiveTailCoordinate_zero,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.positiveTailCoordinate_one,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.negativeTailCoordinate_le,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.le_positiveTailCoordinate,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.negativeCompactTail,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "definition"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.positiveCompactTail,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "definition"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.negativeCompactTail_left,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.negativeCompactTail_right,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.positiveCompactTail_left,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.positiveCompactTail_right,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.compact_negative_tail_in_chart,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.compact_positive_tail_in_chart,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.signedSquareClass_three_restrictions,
+      `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy, "theorem"),
     (`JainFirst.Unconditional.ContinuationCollaredClass.squareSlice,
       `JainFirst.Unconditional.ContinuationCollaredClass.CutHomotopy, "definition"),
     (`JainFirst.Unconditional.ContinuationCollaredClass.joinCoordinate,
@@ -130,7 +201,9 @@ run_cmd do
     (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.SameEndFullProductEndpointCaps.eventually_cappedWindow_class_eq,
       `JainFirst.Unconditional.ContinuationCollaredClass.CutIndependence, "theorem"),
     (`JainFirst.Unconditional.ContinuationCollaredClass.CenteredBoundaryGeometry,
-      `JainFirst.Unconditional.ContinuationCollaredClass.RetainedCharts, "inductive"),
+      `JainFirst.Unconditional.ContinuationCollaredClass.RetainedChartGeometry, "inductive"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.CenteredBoundaryGeometry.relabel,
+      `JainFirst.Unconditional.ContinuationCollaredClass.RetainedChartGeometry, "definition"),
     (`JainFirst.Unconditional.ContinuationCollaredClass.CenteredBoundaryGeometry.ofRate,
       `JainFirst.Unconditional.ContinuationCollaredClass.RetainedCharts, "definition"),
     (`JainFirst.Unconditional.ContinuationCollaredClass.CenteredBoundaryGeometry.ofRateAt,
@@ -155,6 +228,34 @@ run_cmd do
       `JainFirst.Unconditional.ContinuationCollaredClass.RetainedCharts, "theorem"),
     (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.selectedRoundTrip_fullEndpointCapChartsWithGeometry_of_originalPacketWeight,
       `JainFirst.Unconditional.ContinuationCollaredClass.RetainedCharts, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.selectedContinuation_cutIndependentCappedWindows_of_originalPacketWeight,
+      `JainFirst.Unconditional.ContinuationCollaredClass.SelectedClassApplication, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.sewnRawInterval,
+      `JainFirst.Unconditional.ContinuationCollaredClass.SewnCompactTail, "definition"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.sewnRawInterval_zero,
+      `JainFirst.Unconditional.ContinuationCollaredClass.SewnCompactTail, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.sewnRawInterval_one,
+      `JainFirst.Unconditional.ContinuationCollaredClass.SewnCompactTail, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.endpointSewingMap,
+      `JainFirst.Unconditional.ContinuationCollaredClass.SewnCompactTail, "definition"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.endpointSewingMap_lower,
+      `JainFirst.Unconditional.ContinuationCollaredClass.SewnCompactTail, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.endpointSewingMap_upper,
+      `JainFirst.Unconditional.ContinuationCollaredClass.SewnCompactTail, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.actualRawCompactTail,
+      `JainFirst.Unconditional.ContinuationCollaredClass.SewnCompactTail, "definition"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.actualSewnCompactTailFamily,
+      `JainFirst.Unconditional.ContinuationCollaredClass.SewnCompactTail, "definition"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.actualSewnCompactTailFamily_finish,
+      `JainFirst.Unconditional.ContinuationCollaredClass.SewnCompactTail, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.actualSewnCompactTailFamily_start,
+      `JainFirst.Unconditional.ContinuationCollaredClass.SewnCompactTail, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.actualSewnCompactTailFamily_lower,
+      `JainFirst.Unconditional.ContinuationCollaredClass.SewnCompactTail, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.actualSewnCompactTailFamily_upper,
+      `JainFirst.Unconditional.ContinuationCollaredClass.SewnCompactTail, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.signedCapClass_eq_whole_compact_tail,
+      `JainFirst.Unconditional.ContinuationCollaredClass.SewnCompactTail, "theorem"),
     (`JainFirst.Unconditional.ContinuationCollaredClass.exists_output_tail_in_retained_chart,
       `JainFirst.Unconditional.ContinuationCollaredClass.TailConfinement, "theorem"),
     (`JainFirst.Unconditional.ContinuationCollaredClass.exists_input_tail_in_retained_chart,
@@ -172,7 +273,19 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationCollaredClass.signedSquareClass_transverse_reparam_correction,
       `JainFirst.Unconditional.ContinuationCollaredClass.TransverseCorrection, "theorem"),
     (`JainFirst.Unconditional.ContinuationCollaredClass.signedSquareClass_transverse_reparam_sub,
-      `JainFirst.Unconditional.ContinuationCollaredClass.TransverseCorrection, "theorem")]
+      `JainFirst.Unconditional.ContinuationCollaredClass.TransverseCorrection, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.physicalWindowCoordinate,
+      `JainFirst.Unconditional.ContinuationCollaredClass.WholeStripComparison, "definition"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.physicalWindowCoordinate_zero,
+      `JainFirst.Unconditional.ContinuationCollaredClass.WholeStripComparison, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.physicalWindowCoordinate_one,
+      `JainFirst.Unconditional.ContinuationCollaredClass.WholeStripComparison, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.compact_negative_clock_plateau,
+      `JainFirst.Unconditional.ContinuationCollaredClass.WholeStripComparison, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.compact_positive_clock_plateau,
+      `JainFirst.Unconditional.ContinuationCollaredClass.WholeStripComparison, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredClass.actual_cappedWindow_class_eq_whole,
+      `JainFirst.Unconditional.ContinuationCollaredClass.WholeStripComparison, "theorem")]
   let kindOf : ConstantInfo → String := fun info ↦ match info with
     | .axiomInfo _ => "axiom"
     | .defnInfo _ => "definition"

@@ -118,7 +118,7 @@ theorem sewnRadialCutFamily_lower
     sewnRadialCutFamily W u ψ G cut hconf endClock (τ,(s,0)) ∈
       cobordismFixedBoundaryLower W.outgoingProfile L := by
   apply endpointSewnCap_lower_mem W endClock L
-    (fun r t ht ↦ stripChartCap_lower_transverse_plateau W ψ (stripMap u.map) (cut τ) r t ht)
+    (fun r t ht ↦ stripChartCap_lower_transverse_plateau ψ (stripMap u.map) (cut τ) r t ht)
   intro r
   rw [← hlabel]
   exact stripChartCap_bottom_mem ψ G.lower_image

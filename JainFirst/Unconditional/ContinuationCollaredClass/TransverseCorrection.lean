@@ -54,7 +54,8 @@ private theorem source_transverse_correction
   simp only [map_add, map_sub, signedSquareClass_boundary, signedSquareEnd,
     signedSquareSide, squareTransverseReparam, squareEndParameterHomotopy,
     ContinuousMap.coe_mk, ContinuousMap.id_apply, hStart, hFinish, hLower, hUpper,
-    hr₀, hr₁, map_sub, sub_self, map_zero, add_zero, zero_add]
+    hr₀, hr₁, map_sub, sub_self, map_zero, add_zero]
+  simp only [sub_eq_add_neg]
   abel
 
 variable {Y O : Type} [TopologicalSpace Y]
@@ -147,7 +148,16 @@ theorem signedSquareClass_transverse_reparam_sub
       G.comp (squareEndParameterHomotopy H 1) := by
     ext q
     exact hInput (H q)
-  rw [signedClass_congr L a b ho _ _ _ _, signedClass_congr L a b hi _ _ _ _]
+  have hg₀ (e τ : ChordInterval) :
+      (G.comp (squareEndParameterHomotopy H e)) (τ, 0) ∈ L a := by
+    simpa only [ContinuousMap.comp_apply, squareEndParameterHomotopy,
+      ContinuousMap.coe_mk, hLower] using hG₀ e
+  have hg₁ (e τ : ChordInterval) :
+      (G.comp (squareEndParameterHomotopy H e)) (τ, 1) ∈ L b := by
+    simpa only [ContinuousMap.comp_apply, squareEndParameterHomotopy,
+      ContinuousMap.coe_mk, hUpper] using hG₁ e
+  rw [signedClass_congr L a b ho _ _ (hg₀ 0) (hg₁ 0),
+    signedClass_congr L a b hi _ _ (hg₀ 1) (hg₁ 1)]
   abel
 
 end JainFirst.Unconditional.ContinuationCollaredClass

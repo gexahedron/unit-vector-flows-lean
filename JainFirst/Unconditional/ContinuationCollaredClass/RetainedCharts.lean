@@ -1,16 +1,11 @@
 module
 
+public import JainFirst.Unconditional.ContinuationCollaredClass.RetainedChartGeometry
 public import JainFirst.Pairwise.NativeContinuationEndpointCapsFamilyApplication
 
-/-!
-# Geometry retained with the original continuation cap charts
-
-The endpoint-rate witnesses choose their charts once, before the continuation
-parameter, solution, relative family or neck.  The strengthened handoffs below
-keep the centre, target ball and both linear boundary images of those very
-charts together with the existing radial and full-product cap constructions.
-No independently selected chart is identified with a prior choice.
--/
+/-! Strengthen the original cap selection once: retain each endpoint-rate
+witness's exact chart geometry together with the original cap constructors.
+No independently selected pair of charts is identified with this pair. -/
 
 @[expose] public noncomputable section
 
@@ -23,28 +18,10 @@ open Floer Floer.V4 ContinuationWeight
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option synthInstance.maxHeartbeats 160000
-set_option maxHeartbeats 4200000
 
-variable {E H M V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [MetricSpace M] [ChartedSpace H M]
-  [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-
-/-- Centred linear-boundary geometry of a prescribed chart.  The chart is a
-parameter, so this record cannot replace it by a second existential choice. -/
-structure CenteredBoundaryGeometry
-    (ψ : PartialDiffeomorph I 𝓘(ℝ, V) M V ∞)
-    (x : M) (L₀ L₁ : Set M) where
-  lowerPlane : Submodule ℝ V
-  upperPlane : Submodule ℝ V
-  radius : ℝ
-  radius_pos : 0 < radius
-  ball_subset_target : ball (0 : V) radius ⊆ ψ.target
-  center_mem : x ∈ ψ.source
-  center_eq_zero : ψ x = 0
-  lower_image : ψ.toOpenPartialHomeomorph.IsImage L₀ lowerPlane
-  upper_image : ψ.toOpenPartialHomeomorph.IsImage L₁ upperPlane
 
 section RateWitness
 

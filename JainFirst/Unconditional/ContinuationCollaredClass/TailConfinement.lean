@@ -1,6 +1,7 @@
 module
 
-public import JainFirst.Unconditional.ContinuationCollaredClass.RetainedCharts
+public import JainFirst.Unconditional.ContinuationCollaredClass.RetainedChartGeometry
+public import JainFirst.Pairwise.ContinuationChartCaps
 import all JainFirst.Pairwise.ContinuationChartCaps
 
 /-!
