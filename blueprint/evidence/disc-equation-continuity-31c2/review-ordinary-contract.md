@@ -203,3 +203,59 @@ at scale zero, compactification, weight multiplication, or the differential
 square identity. Those remain separate mathematical obligations. The new
 contract and proof scope do not claim any of them, so no additional implication
 is being inferred from this local continuity theorem.
+
+## Independent source-review addendum at `b257568b`
+
+Reviewer: `/root/trine_equation`, 8 December 2026. This addendum independently
+reviews the ordinary-author and root-author changes from
+`e29d492ed8703fc05d1a4fe59d66dde47a6d6d2a` through
+`b257568b9a8da611a12546bdee798f0de9cc05a5`. The four source digests in the first
+review above agree exactly with their committed bytes at `e29d492e`. The
+newly reviewed bytes were obtained from the latter immutable commit and also
+matched the working tree when inspected.
+
+| Reviewed source at `b257568b` | SHA256 |
+| --- | --- |
+| `JainFirst/Unconditional/DiscEquationContinuity/OrdinaryBackground.lean` | `6a8d7f1ed13f5b97a7f27916f541f2115b321def0a369e7753afdeff6186802d` |
+| `JainFirst/Unconditional/DiscEquationContinuity/OrdinaryModel.lean` | `31934957ea253bbec6f44073874ad37a24bd180d674754e5f688a0c1787e2436` |
+| `JainFirst/Unconditional/DiscEquationContinuity/Ordinary.lean` | `3bc024f99ec0396946dfdc928f96baba69725dc09c8d6bd8b5b67097bfe4f4ff` |
+| `JainFirst/Unconditional/DiscEquationContinuity/Main.lean` | `fd614567fa81117221a5c4a4c1ac06a6cb852e0ddd9e390893edcb3bbf857702` |
+
+The manuscript file is byte-identical across the two commits and retains SHA256
+`f9470e810fc88096b03d4a6e4e86abea79eeea6d6ed021d31e6a8ecf64956e2e`.
+
+### Delta findings
+
+`OrdinaryBackground.lean` replaces an insufficient simplification of the centre
+continuity proof by pointwise `Continuous.congr` and the exact fixed density
+isometry's `apply_symm_apply` identity. This proves continuity of the same
+literal original centre; it introduces neither a modified residual nor a new
+continuity assumption. An explicit local inequality
+`ha₀ : (0 : ℝ) < a₀.val` is obtained directly from the existing positive-scale
+subtype property and supplied to the interval and base-membership arithmetic.
+It is a proof step, not an additional theorem hypothesis.
+
+The three ordinary modules parenthesize the local notation `D` before field
+access, so `(D).gauge`, `(D).source`, and `(D).exists_local_window` elaborate to
+the already selected `ordinaryFrames W hw stage c node a₀`. These changes do not
+choose another gauge, source map, parameter space, or regional window. The
+background and exact-model statements explicitly qualify `Floer.closedStrip`,
+preserving the intended complete closed-strip readback.
+
+`Main.lean` adds `set_option quotPrecheck false` for notation elaboration. The
+joint contract, all quantified carriers, the same-W attachment, closed-ball
+radius, actual derivative expression, and theorem premises are unchanged.
+
+No mathematical weakening, new geometric or analytic premise, changed witness,
+or paper mismatch was found in this increment. The previous original-contract
+conclusion remains valid for the newly identified ordinary/Main source bytes.
+
+### Status and boundaries
+
+This is a source-contract delta review. It does not turn the earlier failed CI
+run into a passing run or claim that the repaired modules have compiled. Fresh
+strict checking, exhaustive audit execution, and independent review of their
+exact-source evidence remain separate requirements. It does not independently
+review the author's own `Trine*.lean` implementation or grant mathematical
+acceptance of the separate positive-scale-frame prerequisite. The shared
+`Readers.lean` and `Generic.lean` repairs are outside this four-file addendum.

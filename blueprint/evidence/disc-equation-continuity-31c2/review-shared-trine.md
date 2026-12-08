@@ -180,3 +180,40 @@ recorded separately before mathematical acceptance metadata is updated.
 | `TrineLiteral.lean` | `a8e5060b9db7939fd0464a98a4b53c22457ec686f6fd992ed058da72a49c80b7` |
 | `Trine.lean` | `27d49604bad13a191fedcc1debb6359a143c4cb88bd250854b76a761bba1952d` |
 | `Main.lean` | `d2c44c9b5240addbe2c9fd2064eddd8bfd07b35757d147d18a5e9e539df3c52c` |
+
+## Delta review — 2026-12-08 — source b257568b
+
+I independently compared the six shared/trine modules at mathematical source
+`b257568b9a8da611a12546bdee798f0de9cc05a5` with the first checked source
+`e29d492ed8703fc05d1a4fe59d66dde47a6d6d2a`. The first scoped run
+`48169004416`, attempt 1, failed during incremental elaboration and never
+reached fresh owned-root checks; that run provides diagnostics, not acceptance.
+
+The shared changes add `quotPrecheck false` to Readers/Main so Lean can expand
+local notation containing projections, and open `JainFirst.NativeInterface.V2`
+in Generic so the existing `StripLp` type is resolved. These are elaborator
+name/notation fixes. They change neither the mathematical statements nor the
+proof kernel's checking options.
+
+The trine changes explicitly unfold `Function.comp_def` before cancelling the
+fixed density isometry against its inverse, give the existing positive-scale
+subtype property the explicit real-inequality type consumed by `linarith`, and
+parenthesize the local `D` notation before `.source`/`.target` projections.
+The centre, its continuity domain, the exact source/target maps, and every
+hypothesis and conclusion remain the same. No new assumption, surrogate
+witness, discarded centre term, or weaker closed-ball conclusion was introduced.
+
+I found no new mathematical or original-contract discrepancy in this delta.
+This addendum remains a source review only: the new source still requires its
+own successful fresh compiler and exhaustive axiom evidence. Audit, the
+contribution manifest, common gates, exporter, workflow, and compiler
+configuration are unchanged by these repairs.
+
+| Reviewed module at b257568b | SHA-256 |
+|---|---|
+| `Readers.lean` | `1708820589c48c75c3d53548d39d64a14d833954c2f76555592363a08df95a86` |
+| `Generic.lean` | `b5f25e8959089e9d51d739cdf4a45c5d265775c51d6aa8351017b6b992f4bc6a` |
+| `TrineData.lean` | `4f543a33df77554492a36adb04d8223f3868cfd1fac6ae44cf381926ea2d5a25` |
+| `TrineLiteral.lean` | `9a17d6d2dec1e5cf54e8c5461756952609a5c023bdf7f4bc3d2f500277c246dd` |
+| `Trine.lean` | `9a279f82ec729f8e46ba11f6d304bfd27ae7c3c611db23e68f193533cf4e690a` |
+| `Main.lean` | `fd614567fa81117221a5c4a4c1ac06a6cb852e0ddd9e390893edcb3bbf857702` |
