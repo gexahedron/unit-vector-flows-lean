@@ -153,7 +153,11 @@ private theorem indexTwo_level_count
     have hOne := hPositive 1
     have hSum' : index 0 + index 1 = 2 := by simpa [Fin.sum_univ_two] using hSum
     intro i
-    fin_cases i <;> omega
+    fin_cases i
+    · change index 0 = 1
+      omega
+    · change index 1 = 1
+      omega
 
 /-- Every given concentration-free base index-two selection breaks into
 one or two of its exact original filled profiles. The same source
