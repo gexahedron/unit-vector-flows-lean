@@ -33,7 +33,7 @@ open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Matrix.Norms.Ope
 
 namespace JainFirst.Unconditional.NativeTrineIndexTwoBreaking
 
-open Floer Floer.V4 NativeInterface.V2 Pairwise GraphCoefficients TrineAmbient
+open Floer Floer.V4 NativeInterface.V2 _root_.JainFirst.Pairwise GraphCoefficients TrineAmbient
 open NativeTrineCompactnessSelection
 
 set_option autoImplicit false

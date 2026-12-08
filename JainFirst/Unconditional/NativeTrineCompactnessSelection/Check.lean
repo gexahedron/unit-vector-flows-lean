@@ -18,7 +18,7 @@ open scoped BigOperators ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.NativeTrineCompactnessSelection.Check
 
-open Floer Floer.V4 NativeInterface.V2 Pairwise GraphCoefficients TrineAmbient
+open Floer Floer.V4 NativeInterface.V2 _root_.JainFirst.Pairwise GraphCoefficients TrineAmbient
 open OrdinaryStage SelectedWeight
 open NativeBaseStage NativeBaseStageRetained NativeBaseStageLimiting
 open NativeBaseStageRelativeEnergyMaslov

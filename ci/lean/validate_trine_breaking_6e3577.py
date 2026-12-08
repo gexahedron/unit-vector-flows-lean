@@ -33,7 +33,7 @@ PIN = {
     "archive_sha256": "c137f450b4000b03cead9dc0b730827a0efc3e148e4f24c03e497300200132df",
 }
 PREFIXES = ("JainFirst.Unconditional.NativeTrineIndexTwoBreaking.",)
-BREAKING_BASE = "49007d9d917813ecb02bab076f95806765472c1f"
+BREAKING_BASE = "890379ceab7bd9013f77a38ec42615c137fe38ae"
 BREAKING_MANIFEST = "ci/lean/contributions/trine-index-two-breaking-20261207-6e3577.json"
 OUTPUT_SUFFIXES = (".olean", ".olean.private", ".olean.server", ".ilean", ".ir", ".ir.sig")
 ARTIFACT_SUFFIXES = OUTPUT_SUFFIXES + (".so", ".dylib", ".dll")
