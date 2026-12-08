@@ -20,7 +20,7 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationCollaredClass
 
-open Floer Pairwise.GraphTrace Pairwise Pairwise.NativeCylindricalSelectedComparison
+open Floer Pairwise.GraphTrace _root_.JainFirst.Pairwise Pairwise.NativeCylindricalSelectedComparison
   Pairwise.NativeContinuationEndpointChain
 
 set_option autoImplicit false
@@ -38,12 +38,18 @@ local notation "Point" => ℝ × ℝ
 local notation "Square" => ChordInterval × ChordInterval
 local notation "Width" => Icc (0 : ℝ) 1
 
-variable {form : SmoothTwoForm I M} {D : ContinuationData form}
-  {lower upper : ChordInterval → Set M} {input output : C(ChordInterval,M)}
+variable {form : SmoothTwoForm
+    (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel ι))
+    (CobordismFixedBoundaryAmbient (ι → UnitSphere))} {D : ContinuationData form}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {input output : C(ChordInterval,CobordismFixedBoundaryAmbient (ι → UnitSphere))}
   (u : ContinuationStrip D lower upper input output)
-  (L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))) (U : Set M)
-  {n : ℕ} {ψminus ψplus : PartialDiffeomorph I 𝓘(ℝ, BoundaryCoordinates n)
-    M (BoundaryCoordinates n) ∞}
+  (L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere)))
+  (U : Set (CobordismFixedBoundaryAmbient (ι → UnitSphere)))
+  {n : ℕ} {ψminus ψplus : PartialDiffeomorph
+    (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel ι))
+    𝓘(ℝ, BoundaryCoordinates n)
+    (CobordismFixedBoundaryAmbient (ι → UnitSphere)) (BoundaryCoordinates n) ∞}
 
 /-- A concrete continuous motion of physical cuts gives equality for the
 two prescribed actual smooth windows. All six map readbacks are literal;
@@ -148,11 +154,15 @@ local notation "I" => (ModelWithCorners.prod
     (sphereProductModel ι))
 
 variable {forward : Bool} {K : ContinuationData (NativeCylindricalEdgeFirst.edgeForm ι)}
-  {lower upper : ChordInterval → Set M} {input output : C(ChordInterval,M)}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {input output : C(ChordInterval,CobordismFixedBoundaryAmbient (ι → UnitSphere))}
   {u : ContinuationStrip K lower upper input output}
-  {L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))} {U : Set M}
-  {n : ℕ} {ψminus ψplus : PartialDiffeomorph I 𝓘(ℝ, BoundaryCoordinates n)
-    M (BoundaryCoordinates n) ∞}
+  {L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))}
+  {U : Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {n : ℕ} {ψminus ψplus : PartialDiffeomorph
+    (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel ι))
+    𝓘(ℝ, BoundaryCoordinates n)
+    (CobordismFixedBoundaryAmbient (ι → UnitSphere)) (BoundaryCoordinates n) ∞}
 
 /-- Every sufficiently late pair of the already retained one-way capped
 windows has the same integral relative class. The cap records, charts,
@@ -192,6 +202,8 @@ theorem FullProductEndpointCaps.eventually_cappedWindow_class_eq
     (hLower chordStart) (hLower chordFinish) Gminus Gplus a b
     (fun τ t ht ↦ (hN j hj k hk τ τ.property t ht).1)
     (fun τ t ht ↦ (hN j hj k hk τ τ.property t ht).2) hm hp
+    (caps.cappedWindow W hLower hUpper hSewn j)
+    (caps.cappedWindow W hLower hUpper hSewn k)
   all_goals intro z
   all_goals simp only [a,b,affineCutPath_zero,affineCutPath_one]
   all_goals rfl
@@ -241,6 +253,8 @@ theorem SameEndFullProductEndpointCaps.eventually_cappedWindow_class_eq
     hMinusLabel hPlusLabel Gminus Gplus a b
     (fun τ t ht ↦ (hN j hj k hk τ τ.property t ht).1)
     (fun τ t ht ↦ (hN j hj k hk τ τ.property t ht).2) hm hp
+    (caps.cappedWindow W hPhysicalClock hLower hUpper hSewn j)
+    (caps.cappedWindow W hPhysicalClock hLower hUpper hSewn k)
   all_goals intro z
   all_goals simp only [a,b,affineCutPath_zero,affineCutPath_one]
   all_goals rfl

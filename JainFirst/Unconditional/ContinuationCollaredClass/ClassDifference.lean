@@ -27,18 +27,17 @@ set_option maxHeartbeats 2400000
 variable {ι : Type} [Fintype ι] {R : ℝ} {hR : 0 < R}
   (W : NativeCylindricalTestWindow hR)
 
-local notation "M" => CobordismFixedBoundaryAmbient (ι → UnitSphere)
-local notation "I" => (ModelWithCorners.prod
-  (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
-    (sphereProductModel ι))
-
 variable {forward : Bool} {K K' : ContinuationData (NativeCylindricalEdgeFirst.edgeForm ι)}
-  {lower upper : ChordInterval → Set M} {input output : C(ChordInterval, M)}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {input output : C(ChordInterval, CobordismFixedBoundaryAmbient (ι → UnitSphere))}
   {u : ContinuationStrip K lower upper input output}
   {v : ContinuationStrip K' lower upper input output}
-  {L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))} {U : Set M}
-  {n : ℕ} {ψminus ψplus : PartialDiffeomorph I 𝓘(ℝ, BoundaryCoordinates n)
-    M (BoundaryCoordinates n) ∞}
+  {L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))}
+  {U : Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {n : ℕ} {ψminus ψplus : PartialDiffeomorph
+    (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel ι))
+    𝓘(ℝ, BoundaryCoordinates n)
+    (CobordismFixedBoundaryAmbient (ι → UnitSphere)) (BoundaryCoordinates n) ∞}
 
 /-- The literal capped-window difference represents the original
 collared-strip difference, at independent late cuts of the same cap records.

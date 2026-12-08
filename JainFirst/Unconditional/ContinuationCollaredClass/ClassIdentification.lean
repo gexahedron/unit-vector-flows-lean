@@ -33,11 +33,15 @@ local notation "I" => (ModelWithCorners.prod
     (sphereProductModel ι))
 
 variable {forward : Bool} {K : ContinuationData (NativeCylindricalEdgeFirst.edgeForm ι)}
-  {lower upper : ChordInterval → Set M} {input output : C(ChordInterval,M)}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {input output : C(ChordInterval,CobordismFixedBoundaryAmbient (ι → UnitSphere))}
   {u : ContinuationStrip K lower upper input output}
-  {L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))} {U : Set M}
-  {n : ℕ} {ψminus ψplus : PartialDiffeomorph I 𝓘(ℝ, BoundaryCoordinates n)
-    M (BoundaryCoordinates n) ∞}
+  {L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))}
+  {U : Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {n : ℕ} {ψminus ψplus : PartialDiffeomorph
+    (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel ι))
+    𝓘(ℝ, BoundaryCoordinates n)
+    (CobordismFixedBoundaryAmbient (ι → UnitSphere)) (BoundaryCoordinates n) ∞}
 
 /-- The SAME one-way cap record eventually represents the whole original
 collar with its fixed cap sewing. The threshold may depend on the solution. -/

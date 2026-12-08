@@ -23,7 +23,7 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationCollaredClass
 
-open Floer Pairwise.GraphTrace Pairwise Pairwise.NativeCylindricalSelectedComparison
+open Floer Pairwise.GraphTrace _root_.JainFirst.Pairwise Pairwise.NativeCylindricalSelectedComparison
   Pairwise.NativeContinuationEndpointChain
 
 set_option autoImplicit false
@@ -41,12 +41,18 @@ local notation "Point" => ℝ × ℝ
 local notation "Square" => ChordInterval × ChordInterval
 local notation "Width" => Icc (0 : ℝ) 1
 
-variable {form : SmoothTwoForm I M} {D : ContinuationData form}
-  {lower upper : ChordInterval → Set M} {input output : C(ChordInterval,M)}
+variable {form : SmoothTwoForm
+    (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel ι))
+    (CobordismFixedBoundaryAmbient (ι → UnitSphere))} {D : ContinuationData form}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {input output : C(ChordInterval,CobordismFixedBoundaryAmbient (ι → UnitSphere))}
   (u : ContinuationStrip D lower upper input output)
-  {n : ℕ} (ψ : PartialDiffeomorph I 𝓘(ℝ, BoundaryCoordinates n)
-    M (BoundaryCoordinates n) ∞)
-  {x : M} {L₀ L₁ : Set M}
+  {n : ℕ} (ψ : PartialDiffeomorph
+    (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel ι))
+    𝓘(ℝ, BoundaryCoordinates n)
+    (CobordismFixedBoundaryAmbient (ι → UnitSphere)) (BoundaryCoordinates n) ∞)
+  {x : CobordismFixedBoundaryAmbient (ι → UnitSphere)}
+  {L₀ L₁ : Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
   (G : CenteredBoundaryGeometry ψ x L₀ L₁)
   (cut : C(ChordInterval,ℝ))
   (hconf : ∀ τ t, t ∈ Width → stripMap u.map (cut τ,t) ∈ ψ.source ∧

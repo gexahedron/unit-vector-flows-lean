@@ -35,13 +35,16 @@ local notation "I" => (ModelWithCorners.prod
 
 variable {forward : Bool}
   {K K' : ContinuationData (NativeCylindricalEdgeFirst.edgeForm ι)}
-  {lower upper lower' upper' : ChordInterval → Set M}
-  {input output : C(ChordInterval,M)}
+  {lower upper lower' upper' : ChordInterval → Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {input output : C(ChordInterval,CobordismFixedBoundaryAmbient (ι → UnitSphere))}
   {u : ContinuationStrip K lower upper input output}
   {v : ContinuationStrip K' lower' upper' input output}
-  {L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))} {U : Set M}
-  {n : ℕ} {ψminus ψplus : PartialDiffeomorph I 𝓘(ℝ, BoundaryCoordinates n)
-    M (BoundaryCoordinates n) ∞}
+  {L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))}
+  {U : Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {n : ℕ} {ψminus ψplus : PartialDiffeomorph
+    (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel ι))
+    𝓘(ℝ, BoundaryCoordinates n)
+    (CobordismFixedBoundaryAmbient (ι → UnitSphere)) (BoundaryCoordinates n) ∞}
   {clock clock' : ChordInterval → ℝ}
   {cutMinus cutPlus cutMinus' cutPlus' : ℝ}
 

@@ -22,8 +22,9 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationCollaredClass
 
-open Floer Pairwise.GraphTrace Pairwise Pairwise.NativeCylindricalSelectedComparison
-  Pairwise.NativeContinuationEndpointChain
+open Floer _root_.JainFirst.Pairwise.GraphTrace _root_.JainFirst.Pairwise
+  _root_.JainFirst.Pairwise.NativeCylindricalSelectedComparison
+  _root_.JainFirst.Pairwise.NativeContinuationEndpointChain
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -77,16 +78,22 @@ local notation "I" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
     (sphereProductModel ι))
 
-variable {form : SmoothTwoForm I M} {D : ContinuationData form}
-  {lower upper : CI → Set M} {input output : C(CI,M)}
+variable {form : SmoothTwoForm
+    (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel ι))
+    (CobordismFixedBoundaryAmbient (ι → UnitSphere))} {D : ContinuationData form}
+  {lower upper : CI → Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {input output : C(CI,CobordismFixedBoundaryAmbient (ι → UnitSphere))}
   {clock : CI → ℝ} (hclock : Continuous clock)
   (u : ContinuationStrip D lower upper input output)
-  (L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))) (U : Set M)
+  (L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere)))
+  (U : Set (CobordismFixedBoundaryAmbient (ι → UnitSphere)))
   (hLower : ∀ c, lower c = cobordismFixedBoundaryLower
     (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock c)) L)
   (hUpper : ∀ c, upper c = U)
-  {n : ℕ} {ψminus ψplus : PartialDiffeomorph I 𝓘(ℝ, BoundaryCoordinates n)
-    M (BoundaryCoordinates n) ∞}
+  {n : ℕ} {ψminus ψplus : PartialDiffeomorph
+    (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel ι))
+    𝓘(ℝ, BoundaryCoordinates n)
+    (CobordismFixedBoundaryAmbient (ι → UnitSphere)) (BoundaryCoordinates n) ∞}
 
 /-- The literal actual three-piece capped window represents the class of
 the SAME transversely flattened whole collar.  The full exterior paths and
@@ -133,12 +140,18 @@ theorem actual_cappedWindow_class_eq_whole
     hClockMinus _ (negativeTailCoordinate_le _ _)
   have hPclock (s : CI) : clock (rP s) = clock chordFinish :=
     hClockPlus _ (le_positiveTailCoordinate _ _)
+  have hStart : (0 : CI) = chordStart := by
+    apply Subtype.ext
+    rfl
+  have hFinish : (1 : CI) = chordFinish := by
+    apply Subtype.ext
+    rfl
   have hNcenter (t : CI) : u.map (rN 0,t) = output chordStart := by
     change u.map (negativeTailCoordinate (stripParameter a) 0,t) = _
-    rw [negativeTailCoordinate_zero,u.atOutput,hendMinus]
+    rw [negativeTailCoordinate_zero,hStart,u.atOutput,hendMinus]
   have hPcenter (t : CI) : u.map (rP 0,t) = input chordStart := by
     change u.map (positiveTailCoordinate (stripParameter b) 0,t) = _
-    rw [positiveTailCoordinate_zero,u.atInput,hendPlus]
+    rw [positiveTailCoordinate_zero,hFinish,u.atInput,hendPlus]
   have hn := signedCapClass_eq_whole_compact_tail W hclock u hLower hUpper
     rN (clock chordStart) hNclock Gm (fun s t ↦ (hN s t).1)
     (fun s t ↦ (hN s t).2) a (negativeTailCoordinate_one _) hNcenter

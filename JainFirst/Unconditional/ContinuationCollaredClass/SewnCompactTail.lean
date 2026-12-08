@@ -16,7 +16,8 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationCollaredClass
 
-open Floer Pairwise.GraphTrace Pairwise Pairwise.NativeCylindricalSelectedComparison
+open Floer _root_.JainFirst.Pairwise.GraphTrace _root_.JainFirst.Pairwise
+  _root_.JainFirst.Pairwise.NativeCylindricalSelectedComparison
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -83,19 +84,25 @@ theorem endpointSewingMap_lower (e : ℝ)
   norm_num [endpointSewingMap,endpointShearedPath,
     Real.smoothTransition.one_of_one_le (by norm_num : (1:ℝ) ≤ 2)]
 
-variable {form : SmoothTwoForm I M} {D : ContinuationData form}
-  {lower upper : CI → Set M} {input output : C(CI,M)}
+variable {form : SmoothTwoForm
+    (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel ι))
+    (CobordismFixedBoundaryAmbient (ι → UnitSphere))} {D : ContinuationData form}
+  {lower upper : CI → Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {input output : C(CI,CobordismFixedBoundaryAmbient (ι → UnitSphere))}
   {clock : CI → ℝ} (hclock : Continuous clock)
   (u : ContinuationStrip D lower upper input output)
-  {L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))} {U : Set M}
+  {L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))}
+  {U : Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
   (hLower : ∀ c, lower c = cobordismFixedBoundaryLower
     (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock c)) L)
   (hUpper : ∀ c, upper c = U)
   (r : C(CI,CI)) (e : ℝ)
   (he : ∀ s, clock (r s) = e)
-  {n : ℕ} {ψ : PartialDiffeomorph I 𝓘(ℝ, BoundaryCoordinates n)
-    M (BoundaryCoordinates n) ∞}
-  {x : M}
+  {n : ℕ} {ψ : PartialDiffeomorph
+    (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel ι))
+    𝓘(ℝ, BoundaryCoordinates n)
+    (CobordismFixedBoundaryAmbient (ι → UnitSphere)) (BoundaryCoordinates n) ∞}
+  {x : CobordismFixedBoundaryAmbient (ι → UnitSphere)}
   (G : CenteredBoundaryGeometry ψ x
     (cobordismFixedBoundaryLower
       (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile e) L) U)
@@ -179,7 +186,11 @@ theorem actualSewnCompactTailFamily_upper (τ s : CI) :
     G.upper_image 1
   intro z
   change u.map (r z,1) ∈ _
-  simpa only [hUpper] using u.atUpper (r z)
+  have hOne : (1 : CI) = chordFinish := by
+    apply Subtype.ext
+    rfl
+  rw [hOne,← hUpper (r z)]
+  exact u.atUpper (r z)
 
 include G hsource hsmall he in
 /-- Identify the actual signed cap class with its whole compact tail.
