@@ -107,6 +107,8 @@ run_cmd do
       `JainFirst.Unconditional.ContinuationCollaredClass.ActualTransverseCorrection, "definition"),
     (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.actualSewnWholeClass_eq_original_add_endCorrections,
       `JainFirst.Unconditional.ContinuationCollaredClass.ActualTransverseCorrection, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.actualSewnWholeClass_sub_eq_original_of_endClocks,
+      `JainFirst.Unconditional.ContinuationCollaredClass.ActualTransverseCorrection, "theorem"),
     (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.actualSewnWholeClass_sub_eq_original,
       `JainFirst.Unconditional.ContinuationCollaredClass.ActualTransverseCorrection, "theorem"),
     (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.FullProductEndpointCaps.eventually_class_difference_eq_original,

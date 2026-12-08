@@ -32,15 +32,17 @@ local notation "I" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
     (sphereProductModel ι))
 
-variable {forward : Bool} {K : ContinuationData (NativeCylindricalEdgeFirst.edgeForm ι)}
+variable {forward : Bool} {K K' : ContinuationData (NativeCylindricalEdgeFirst.edgeForm ι)}
   {lower upper : ChordInterval → Set M} {input output : C(ChordInterval, M)}
-  {u v : ContinuationStrip K lower upper input output}
+  {u : ContinuationStrip K lower upper input output}
+  {v : ContinuationStrip K' lower upper input output}
   {L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))} {U : Set M}
   {n : ℕ} {ψminus ψplus : PartialDiffeomorph I 𝓘(ℝ, BoundaryCoordinates n)
     M (BoundaryCoordinates n) ∞}
 
 /-- The literal capped-window difference represents the original
-collared-strip difference, at independent late cuts of the same cap records. -/
+collared-strip difference, at independent late cuts of the same cap records.
+The two interior continuation data can vary independently. -/
 theorem FullProductEndpointCaps.eventually_class_difference_eq_original
     (capsU : FullProductEndpointCaps W forward u L U ψminus ψplus)
     (capsV : FullProductEndpointCaps W forward v L U ψminus ψplus)
@@ -64,7 +66,8 @@ theorem FullProductEndpointCaps.eventually_class_difference_eq_original
     Gminus Gplus hendMinus hendPlus
   refine ⟨max Nu Nv, fun j hj k hk ↦ ?_⟩
   rw [hu j ((le_max_left Nu Nv).trans hj), hv k ((le_max_right Nu Nv).trans hk)]
-  exact actualSewnWholeClass_sub_eq_original W (continuous_movingBoundaryClock forward)
-    u L U hLower hUpper v
+  exact actualSewnWholeClass_sub_eq_original_of_endClocks W
+    (continuous_movingBoundaryClock forward) u L U hLower hUpper
+    (continuous_movingBoundaryClock forward) v hLower hUpper rfl rfl
 
 end JainFirst.Pairwise.NativeCylindricalSelectedComparison

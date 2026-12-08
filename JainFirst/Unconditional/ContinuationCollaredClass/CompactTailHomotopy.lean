@@ -1,9 +1,11 @@
 module
 
 public import JainFirst.Unconditional.ContinuationCollaredClass.TailConfinement
-public import JainFirst.Unconditional.ContinuationCollaredClass.CutHomotopy
+public import JainFirst.Floer.SignedSquareHomotopy
+public import JainFirst.Floer.SignedSquareReflection
 public import JainFirst.Floer.SignedSquareReparametrization
 public import JainFirst.Floer.StripEndTopology
+import all JainFirst.Floer.SignedSquareHomotopy
 import all JainFirst.Floer.StripBreakPhysicalCuts
 
 /-!
@@ -18,7 +20,7 @@ nonconstant lower-band segments.
 @[expose] public noncomputable section
 
 open Filter Function Manifold Metric Set TauCeti Topology
-open scoped ContDiff Manifold Topology unitInterval
+open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationCollaredClass
 
@@ -51,6 +53,7 @@ def compactTailBlend (ψ : PartialDiffeomorph I 𝓘(ℝ, V) M V ∞)
   (1 - (p.1 : ℝ)) • (Real.smoothTransition (p.2.1 : ℝ) • ψ (F (1,p.2.2))) +
     (p.1 : ℝ) • ψ (F p.2)
 
+include G hsmall in
 theorem compactTailBlend_mem_target (p : CI × Square) :
     compactTailBlend ψ F p ∈ ψ.target := by
   have hrad : Real.smoothTransition (p.2.1 : ℝ) • ψ (F (1,p.2.2)) ∈
@@ -258,8 +261,9 @@ theorem compact_negative_tail_in_chart
     (c : CI) (hc : c ≤ stripParameter a) (t : CI) :
     u.map (c,t) ∈ ψ.source ∧ ‖ψ (u.map (c,t))‖ < G.radius := by
   rcases param_cases c with rfl | rfl | ⟨s,rfl⟩
-  · change u.map (chordStart,t) ∈ ψ.source ∧ _
-    rw [u.atOutput, hend, G.center_eq_zero, norm_zero]
+  · change u.map (chordStart,t) ∈ ψ.source ∧
+      ‖ψ (u.map (chordStart,t))‖ < G.radius
+    simp only [u.atOutput, hend, G.center_eq_zero, norm_zero]
     exact ⟨G.center_mem,G.radius_pos⟩
   · exact ((V4.stripParameter_val_mem_Ioo a).2.not_ge hc).elim
   · have hs : s ≤ a := stripParameter_strictMono.le_iff_le.mp hc
@@ -279,8 +283,9 @@ theorem compact_positive_tail_in_chart
     u.map (c,t) ∈ ψ.source ∧ ‖ψ (u.map (c,t))‖ < G.radius := by
   rcases param_cases c with rfl | rfl | ⟨s,rfl⟩
   · exact ((V4.stripParameter_val_mem_Ioo b).1.not_ge hc).elim
-  · change u.map (chordFinish,t) ∈ ψ.source ∧ _
-    rw [u.atInput, hend, G.center_eq_zero, norm_zero]
+  · change u.map (chordFinish,t) ∈ ψ.source ∧
+      ‖ψ (u.map (chordFinish,t))‖ < G.radius
+    simp only [u.atInput, hend, G.center_eq_zero, norm_zero]
     exact ⟨G.center_mem,G.radius_pos⟩
   · have hs : b ≤ s := stripParameter_strictMono.le_iff_le.mp hc
     simpa only [stripMap, chordParameter, projIcc_of_mem zero_le_one t.property]
@@ -342,10 +347,28 @@ theorem signedSquareClass_three_restrictions
   have hwhole : signedSquareClass L l₀ l₁
       ((n.trans w).trans p.symm).toContinuousMap.uncurry hjoin₀ hjoin₁ =
       signedSquareClass L l₀ l₁ Q hQ₀ hQ₁ :=
-    (signedClass_congr L l₀ l₁ hmap _ _ _ _).trans
+    (signedSquareClass_congr L l₀ l₁ hmap _ _ _ _).trans
       (signedSquareClass_length_reparam L l₀ l₁ Q hQ₀ hQ₁
         path.toContinuousMap path.source path.target)
   rw [hjoin,hnw,hreverse] at hwhole
+  have hnmap : n.toContinuousMap.uncurry = Q.comp (squareLengthReparam rN) := by
+    apply ContinuousMap.ext
+    intro q
+    rfl
+  have hwmap : w.toContinuousMap.uncurry = Q.comp (squareLengthReparam rW) := by
+    apply ContinuousMap.ext
+    intro q
+    rfl
+  have hpmap : p.toContinuousMap.uncurry = Q.comp (squareLengthReparam rP) := by
+    apply ContinuousMap.ext
+    intro q
+    rfl
+  rw [signedSquareClass_congr L l₀ l₁ hnmap hn₀ hn₁
+      (fun s ↦ hQ₀ (rN s)) (fun s ↦ hQ₁ (rN s)),
+    signedSquareClass_congr L l₀ l₁ hwmap hw₀ hw₁
+      (fun s ↦ hQ₀ (rW s)) (fun s ↦ hQ₁ (rW s)),
+    signedSquareClass_congr L l₀ l₁ hpmap hp₀ hp₁
+      (fun s ↦ hQ₀ (rP s)) (fun s ↦ hQ₁ (rP s))] at hwhole
   simpa only [sub_eq_add_neg] using hwhole
 
 end WholeSubdivision

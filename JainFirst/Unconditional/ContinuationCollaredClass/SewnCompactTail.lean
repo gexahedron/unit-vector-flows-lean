@@ -12,7 +12,7 @@ endpoint sewing.  Its full centre and attaching paths stay fixed. -/
 @[expose] public noncomputable section
 
 open Function Manifold Set TauCeti
-open scoped ContDiff Manifold Topology unitInterval
+open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationCollaredClass
 

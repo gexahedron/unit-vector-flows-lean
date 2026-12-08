@@ -165,6 +165,39 @@ theorem actualSewnWholeClass_eq_original_add_endCorrections :
     actualSewnParameterHomotopy_finish actualSewnParameterHomotopy_lower
     actualSewnParameterHomotopy_upper
 
+/-- Interior continuation data and the interior clock may vary. Equal
+endpoint clock values and the original full ordered ends identify both
+complete sewn paths, so the exact correction chains still cancel. -/
+theorem actualSewnWholeClass_sub_eq_original_of_endClocks
+    {D' : ContinuationData form}
+    {lower' upper' : ChordInterval → Set M}
+    {clock' : ChordInterval → ℝ} (hclock' : Continuous clock')
+    (v : ContinuationStrip D' lower' upper' input output)
+    (hLower' : ∀ c, lower' c = cobordismFixedBoundaryLower
+      (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock' c)) L)
+    (hUpper' : ∀ c, upper' c = U)
+    (hStart : clock chordStart = clock' chordStart)
+    (hFinish : clock chordFinish = clock' chordFinish) :
+    actualSewnWholeClass W hclock u L U hLower hUpper -
+        actualSewnWholeClass W hclock' v L U hLower' hUpper' =
+      actualCollaredClass W hclock u L U hLower hUpper -
+        actualCollaredClass W hclock' v L U hLower' hUpper' := by
+  apply signedSquareClass_transverse_reparam_sub _ false true
+    (actualCollaredSquare W hclock u L hLower)
+    (actualCollaredSquare W hclock' v L hLower')
+    (actualCollaredSquare_lower_mem W hclock u L hLower)
+    (actualCollaredSquare_upper_mem W hclock u L U hLower hUpper)
+    (actualCollaredSquare_lower_mem W hclock' v L hLower')
+    (actualCollaredSquare_upper_mem W hclock' v L U hLower' hUpper')
+    _ _ retainedSewnInterval retainedSewnInterval_zero retainedSewnInterval_one
+    retainedSewnParameterHomotopy actualSewnParameterHomotopy_start
+    actualSewnParameterHomotopy_finish actualSewnParameterHomotopy_lower
+    actualSewnParameterHomotopy_upper
+  · intro t
+    rw [actualCollaredSquare_output, actualCollaredSquare_output, hStart]
+  · intro t
+    rw [actualCollaredSquare_input, actualCollaredSquare_input, hFinish]
+
 /-- The original full ordered ends suffice to cancel the correction
 chains between two solutions of the same comparison problem. -/
 theorem actualSewnWholeClass_sub_eq_original
@@ -173,20 +206,7 @@ theorem actualSewnWholeClass_sub_eq_original
         actualSewnWholeClass W hclock v L U hLower hUpper =
       actualCollaredClass W hclock u L U hLower hUpper -
         actualCollaredClass W hclock v L U hLower hUpper := by
-  apply signedSquareClass_transverse_reparam_sub _ false true
-    (actualCollaredSquare W hclock u L hLower)
-    (actualCollaredSquare W hclock v L hLower)
-    (actualCollaredSquare_lower_mem W hclock u L hLower)
-    (actualCollaredSquare_upper_mem W hclock u L U hLower hUpper)
-    (actualCollaredSquare_lower_mem W hclock v L hLower)
-    (actualCollaredSquare_upper_mem W hclock v L U hLower hUpper)
-    _ _ retainedSewnInterval retainedSewnInterval_zero retainedSewnInterval_one
-    retainedSewnParameterHomotopy actualSewnParameterHomotopy_start
-    actualSewnParameterHomotopy_finish actualSewnParameterHomotopy_lower
-    actualSewnParameterHomotopy_upper
-  · intro t
-    rw [actualCollaredSquare_output, actualCollaredSquare_output]
-  · intro t
-    rw [actualCollaredSquare_input, actualCollaredSquare_input]
+  exact actualSewnWholeClass_sub_eq_original_of_endClocks W hclock u L U hLower hUpper
+    hclock v hLower hUpper rfl rfl
 
 end JainFirst.Pairwise.NativeCylindricalSelectedComparison

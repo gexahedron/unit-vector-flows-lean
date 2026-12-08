@@ -2,7 +2,7 @@ module
 
 public import JainFirst.Unconditional.ContinuationCollaredClass.CutHomotopy
 public import JainFirst.Unconditional.ContinuationCollaredClass.TailConfinement
-public import JainFirst.Pairwise.NativeContinuationEndpointActualChainApplication
+public import JainFirst.Pairwise.NativeContinuationEndpointActualSewing
 import all JainFirst.StripCapsChart
 import all JainFirst.StripCapsRadial
 import all JainFirst.Pairwise.NativeContinuationEndpointActualChain

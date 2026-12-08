@@ -1,6 +1,8 @@
 module
 
 public import JainFirst.Unconditional.ContinuationCollaredClass.SewnCompactTail
+public import JainFirst.Pairwise.NativeContinuationEndpointActualChain
+import all JainFirst.Floer.SignedSquareHomotopy
 import all JainFirst.Floer.StripBreakPhysicalCuts
 
 /-!
@@ -16,7 +18,7 @@ not an assumed homotopy or an assumed class equation.
 @[expose] public noncomputable section
 
 open Function Manifold Set TauCeti
-open scoped ContDiff Manifold Topology unitInterval
+open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationCollaredClass
 
@@ -153,7 +155,7 @@ theorem actual_cappedWindow_class_eq_whole
     change C.window (q.1,q.2) = _
     rw [hwindow,actualSewnWindow_readback W hclock u L hLower]
     rfl
-  have hw := signedClass_congr
+  have hw := signedSquareClass_congr
     (stripLabels (cobordismFixedBoundaryLower W.outgoingProfile L) U)
     false true hwm (fun s ↦ C.window_lower s) (fun s ↦ C.window_upper s)
     (fun s ↦ actualSewnWholeSquare_lower_mem W hclock u L hLower (rW s))

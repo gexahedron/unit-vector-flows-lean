@@ -119,8 +119,10 @@ theorem joinSquareFamily_first_half (F G : C(P × Square, Y))
     change projIcc 0 1 zero_le_one (2 * ((s : ℝ) / 2) - 0) = s
     have h : 2 * ((s : ℝ) / 2) - 0 = (s : ℝ) := by ring
     rw [h, projIcc_of_mem zero_le_one s.property]
-  change (if (halfInterval false s : ℝ) ≤ 1 / 2 then _ else _) = _
-  rw [if_pos hs, hcoord]
+  change (if (halfInterval false s : ℝ) ≤ 1 / 2 then
+    F (p,(joinCoordinate false (halfInterval false s),t)) else
+    G (p,(joinCoordinate true (halfInterval false s),t))) = F (p,(s,t))
+  rw [ite_eq_left hs, hcoord]
 
 theorem joinSquareFamily_second_half (F G : C(P × Square, Y))
     (hseam : ∀ p t, F (p, (1, t)) = G (p, (0, t))) (p : P) :
@@ -132,7 +134,9 @@ theorem joinSquareFamily_second_half (F G : C(P × Square, Y))
     change projIcc 0 1 zero_le_one (2 * (((s : ℝ) + 1) / 2) - 1) = s
     have h : 2 * (((s : ℝ) + 1) / 2) - 1 = (s : ℝ) := by ring
     rw [h, projIcc_of_mem zero_le_one s.property]
-  change (if (halfInterval true s : ℝ) ≤ 1 / 2 then _ else _) = _
+  change (if (halfInterval true s : ℝ) ≤ 1 / 2 then
+    F (p,(joinCoordinate false (halfInterval true s),t)) else
+    G (p,(joinCoordinate true (halfInterval true s),t))) = G (p,(s,t))
   by_cases hs : (halfInterval true s : ℝ) ≤ 1 / 2
   · have hs0 : s = 0 := by
       apply Subtype.ext
@@ -140,9 +144,9 @@ theorem joinSquareFamily_second_half (F G : C(P × Square, Y))
       change ((s : ℝ) + 1) / 2 ≤ 1 / 2 at hs
       linarith [s.property.1]
     subst s
-    rw [if_pos hs, joinCoordinate_left_half (by norm_num [halfInterval])]
+    rw [ite_eq_left hs, joinCoordinate_left_half (by norm_num [halfInterval])]
     exact hseam p t
-  · rw [if_neg hs, hcoord]
+  · rw [ite_eq_right hs, hcoord]
 
 theorem signedClass_congr {O : Type} (L : O → Set Y) (a b : O)
     {F G : C(Square,Y)} (h : F = G)
@@ -235,7 +239,8 @@ theorem capped_class_eq_of_continuous_pieces
           signedSquareClass L a b (squareSlice positive τ) (hp₀ τ) (hp₁ τ) := by
     rw [joinSquareFamily_class L a b first reversed hseam hf₀ hf₁ hr₀ hr₁,
       joinSquareFamily_class L a b negative window hleft hn₀ hn₁ hw₀ hw₁,
-      reverseSquareFamily_class L a b positive hp₀ hp₁] <;> simp only [sub_eq_add_neg]
+      reverseSquareFamily_class L a b positive hp₀ hp₁]
+    simp only [sub_eq_add_neg]
   let H : (squareSlice joined 0).Homotopy (squareSlice joined 1) :=
     { toFun := joined
       continuous_toFun := joined.continuous
@@ -260,8 +265,8 @@ end Homotopy
 section SmoothEndpoints
 
 variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [TopologicalSpace H] {IM : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M]
   {L : Bool → Set M}
 
 open Pairwise.NativeContinuationEndpointChain
@@ -270,7 +275,7 @@ open Pairwise.NativeContinuationEndpointChain
 Only their actual three map equalities are required; neither endpoint
 class equality nor a comparison homotopy is a hypothesis. -/
 theorem SmoothCappedWindow.class_eq_of_continuous_pieces
-    (C₀ C₁ : SmoothCappedWindow I L)
+    (C₀ C₁ : SmoothCappedWindow IM L)
     (negative window positive : C(ChordInterval × Square,M))
     (hleft : ∀ τ t, negative (τ,(1,t)) = window (τ,(0,t)))
     (hright : ∀ τ t, positive (τ,(1,t)) = window (τ,(1,t)))
@@ -293,7 +298,7 @@ theorem SmoothCappedWindow.class_eq_of_continuous_pieces
   have hcompare := capped_class_eq_of_continuous_pieces L false true
     negative window positive hleft hright hn₀ hn₁ hw₀ hw₁ hp₀ hp₁
     output input houtput hinput
-  have hread (τ : ChordInterval) (C : SmoothCappedWindow I L)
+  have hread (τ : ChordInterval) (C : SmoothCappedWindow IM L)
       (hn : squareSlice negative τ = C.negativeSquare)
       (hw : squareSlice window τ = C.windowSquare)
       (hp : squareSlice positive τ = C.positiveSquare) :
