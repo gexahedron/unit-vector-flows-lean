@@ -48,7 +48,7 @@ theorem native_bubbled_exterior_full_chords
     (hFirst : ∀ e ∈ breakingEdges B.val,e.succ ≠ first)
     (hLast : ∀ e ∈ breakingEdges B.val,B.val.parent e ≠ last) :
     output = C₀.output ∧ C₁.input = input := by
-  obtain ⟨r,_,_,_,_,hDomain,_,⟨external,_,hExternal,hUnpaired,hPuncture⟩,hSide,_,_,_⟩ := h
+  obtain ⟨r,_,_,_,_,hDomain,_,⟨external,_,hExternal,hUnpaired,hPuncture,_⟩,hSide,_,_,_⟩ := h
   let d := C₀.domain
   let nodes := building_node_flags B first
   let shadow : Set ℝ := (Prod.fst ∘ invFunOn (unaryFullStripChart d) Floer.closedStrip) '' nodes

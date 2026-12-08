@@ -112,7 +112,7 @@ theorem native_unary_exterior_of_distinct_labels
     (C : ∀ i,UnaryComponentPresentation a b (B.val.component i)) :
     output = (C 0).output ∧ (C (Fin.last B.val.edges)).input = input := by
   obtain ⟨hLink,hParent,_⟩ := native_unary_configurations_match h C
-  obtain ⟨r,_,_,_,_,hDomain,_,⟨external,_,hExternal,hUnpaired,hPuncture⟩,hSide,_,_,_⟩ := h
+  obtain ⟨r,_,_,_,_,hDomain,_,⟨external,_,hExternal,hUnpaired,hPuncture,_⟩,hSide,_,_,_⟩ := h
   let d := (C 0).configuration.val.1
   have hSmooth (w : ℂ) (hw : w ∈ d.surface) : w ∈ smoothBuildingLocus D J B 0 := by
     refine ⟨?_,fun e p q he ↦ ?_⟩

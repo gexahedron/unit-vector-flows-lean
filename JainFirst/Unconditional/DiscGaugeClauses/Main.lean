@@ -408,7 +408,7 @@ theorem gaugeClauses_discBuilding (u : ℕ → D.Configurations X x z)
     rw [hlink] at he
     exact absurd he BuildingLink.noConfusion
   · -- External-end clause.
-    refine ⟨fun i' ↦ (0, i'.val), ?_, ?_, ?_, ?_⟩
+    refine ⟨fun i' ↦ (0, i'.val), ?_, ?_, ?_, ?_, rfl⟩
     · intro i₁ i₂ h
       exact Fin.ext (congrArg Prod.snd h)
     · intro i'

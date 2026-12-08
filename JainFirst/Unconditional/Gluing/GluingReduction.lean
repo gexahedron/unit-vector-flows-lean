@@ -78,8 +78,8 @@ theorem parametrizedConverges_comp {u : ℕ → D.Configurations X x z}
     obtain ⟨p, q, hp, hq, hA, hB⟩ := h6 e i j hlink
     exact ⟨p, q, hp, hq, fun K hK hKq U hU ↦ ht.eventually (hA K hK hKq U hU),
       fun K hK hKp U hU ↦ ht.eventually (hB K hK hKp U hU)⟩
-  · obtain ⟨external, hinj, hends, hall, hpunct⟩ := h7
-    exact ⟨external, hinj, hends, hall, fun i q hq ↦ (hpunct i q hq).comp ht⟩
+  · obtain ⟨external, hinj, hends, hall, hpunct, hroot⟩ := h7
+    exact ⟨external, hinj, hends, hall, fun i q hq ↦ (hpunct i q hq).comp ht, hroot⟩
   · intro v a K hK hKs hside
     exact ht.eventually (h8 v a K hK hKs hside)
   · intro v x K hK hKs k

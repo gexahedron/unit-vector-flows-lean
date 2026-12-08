@@ -75,7 +75,7 @@ theorem chainGaugeData_of_obsConverges (hU : UnaryComponentStable D J) {N : ℕ}
     obtain rfl := chain_endPoint_one hp
     obtain rfl := chain_endPoint_zero hq
     exact hc
-  · obtain ⟨ext, hinj, hends, hcov, hlim⟩ := h7
+  · obtain ⟨ext, hinj, hends, hcov, hlim, -⟩ := h7
     refine ⟨ext, hinj, hends, fun w k hk hfree ↦ ?_, fun i hi ↦ ?_⟩
     · refine hcov w k ([(y w.castSucc).val, (y w.succ).val] : List C(ChordInterval, M))[k]
         ?_ ?_
