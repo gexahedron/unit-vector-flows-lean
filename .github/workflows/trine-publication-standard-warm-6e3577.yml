@@ -117,7 +117,7 @@ jobs:
 
 
           def gh_bytes(path, limit=MAX_SMALL):
-              command = ["gh", "api", "--method", "GET", "-H", "X-GitHub-Api-Version: 2022-11-28",
+              command = ["gh", "api", "--allow-escape-sequences", "--method", "GET", "-H", "X-GitHub-Api-Version: 2022-11-28",
                          f"repos/{REPOSITORY}/{path}"]
               data = bytearray()
               with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
@@ -150,7 +150,7 @@ jobs:
               require(not destination.exists() and not destination.is_symlink(), "Download destination already exists")
               partial = destination.with_suffix(destination.suffix + ".partial")
               destination.parent.mkdir(parents=True, exist_ok=True)
-              command = ["gh", "api", "--method", "GET", "-H", "X-GitHub-Api-Version: 2022-11-28",
+              command = ["gh", "api", "--allow-escape-sequences", "--method", "GET", "-H", "X-GitHub-Api-Version: 2022-11-28",
                          f"repos/{REPOSITORY}/actions/artifacts/{artifact_id}/zip"]
               total = 0; hasher = hashlib.sha256()
               # Refuse an existing partial file without deleting another attempt's bytes.
