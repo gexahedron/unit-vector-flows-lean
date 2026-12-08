@@ -71,13 +71,21 @@ local instance : ProperSpace Bkg := by
 of the same background and same nonzero offset. -/
 def ordinaryParameter (β : A → Point →ᵇ Bkg) (offset : A → StripLp (E := Fibre) 4)
     (a : A) : Params :=
-  (β a,valueReader D a,(dsReader D a,dtReader D a,d0Reader D a),offset a)
+  let value : X₀ →L[ℝ] (Point →ᵇ Fibre) :=
+    valueReader (E := Fibre) (Q := fun b : Pos ↦ Q b) (a₀ := a₀) D a
+  let ds : X₀ →L[ℝ] StripLp (E := Fibre) 4 :=
+    dsReader (E := Fibre) (Q := fun b : Pos ↦ Q b) (a₀ := a₀) D a
+  let dt : X₀ →L[ℝ] StripLp (E := Fibre) 4 :=
+    dtReader (E := Fibre) (Q := fun b : Pos ↦ Q b) (a₀ := a₀) D a
+  let d0 : X₀ →L[ℝ] StripLp (E := Fibre) 4 :=
+    d0Reader (E := Fibre) (Q := fun b : Pos ↦ Q b) (a₀ := a₀) D a
+  ⟨β a, ⟨value, ⟨⟨ds, ⟨dt, d0⟩⟩, offset a⟩⟩⟩
 
 theorem continuous_ordinaryParameter
     (β : A → Point →ᵇ Bkg) (offset : A → StripLp (E := Fibre) 4)
     (hβ : Continuous β) (hOffset : Continuous offset) :
     Continuous (ordinaryParameter W hw stage c node a₀ β offset) := by
-  have hr := continuous_readers D
+  have hr := continuous_readers (E := Fibre) (Q := fun b : Pos ↦ Q b) (a₀ := a₀) D
   exact hβ.prodMk (hr.2.2.2.prodMk ((hr.1.prodMk (hr.2.1.prodMk hr.2.2.1)).prodMk hOffset))
 
 /-- Compact containment of the original background supplies the model

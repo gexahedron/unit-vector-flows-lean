@@ -58,15 +58,33 @@ local instance : ProperSpace Bkg := FiniteDimensional.proper ℝ Bkg
 
 /-- The actual local-S scale parameter for the restored Banach equation. -/
 def trineRestoredParameter (Y : Pos → Point →ᵇ Bkg) (O : Pos → StripLp (E := Fibre) 4)
-    (a : (D).gauge.neighborhood) : Params :=
-  (Y a.val, valueReader D a, (dsReader D a,dtReader D a,d0Reader D a),O a.val)
+    (a : (D).gauge.neighborhood) : Params := by
+  let vRead : X →L[ℝ] (Point →ᵇ Fibre) :=
+    valueReader (E := Fibre)
+      (Q := fun b : Pos ↦ W.trineMeasured j.1 side j.2.2 node b.val b.property)
+      (a₀ := a₀) D a
+  let dsRead : X →L[ℝ] StripLp (E := Fibre) 4 :=
+    dsReader (E := Fibre)
+      (Q := fun b : Pos ↦ W.trineMeasured j.1 side j.2.2 node b.val b.property)
+      (a₀ := a₀) D a
+  let dtRead : X →L[ℝ] StripLp (E := Fibre) 4 :=
+    dtReader (E := Fibre)
+      (Q := fun b : Pos ↦ W.trineMeasured j.1 side j.2.2 node b.val b.property)
+      (a₀ := a₀) D a
+  let d0Read : X →L[ℝ] StripLp (E := Fibre) 4 :=
+    d0Reader (E := Fibre)
+      (Q := fun b : Pos ↦ W.trineMeasured j.1 side j.2.2 node b.val b.property)
+      (a₀ := a₀) D a
+  exact ⟨Y a.val, ⟨vRead, ⟨⟨dsRead, ⟨dtRead, d0Read⟩⟩, O a.val⟩⟩⟩
 
 /-- Each slot is continuous in the actual operator or target norm. -/
 theorem continuous_trineRestoredParameter
     (Y : Pos → Point →ᵇ Bkg) (O : Pos → StripLp (E := Fibre) 4)
     (hY : Continuous Y) (hO : Continuous O) :
     Continuous (trineRestoredParameter W j node hδ hεL hπ a₀ Y O) := by
-  obtain ⟨hDs,hDt,hD0,hValue⟩ := continuous_readers D
+  obtain ⟨hDs,hDt,hD0,hValue⟩ := continuous_readers (E := Fibre)
+    (Q := fun b : Pos ↦ W.trineMeasured j.1 side j.2.2 node b.val b.property)
+    (a₀ := a₀) D
   exact (hY.comp continuous_subtype_val).prodMk
     (hValue.prodMk ((hDs.prodMk (hDt.prodMk hD0)).prodMk
       (hO.comp continuous_subtype_val)))
