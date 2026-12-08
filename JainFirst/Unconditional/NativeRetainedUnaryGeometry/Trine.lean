@@ -83,21 +83,19 @@ theorem upper_structure (x : TrineProduct) :
       (boundaryStructure true).toEndomorphism x :=
   F.roundBoundary aL true x
 
-private theorem label_eq_nativeBoundary (side : Bool) :
-    L side = (if side then globalEquators else globalTrine) := by
-  cases side <;> rfl
-
 /-- The original determinant Maslov function, with its original physical side label.
 The equality transport only identifies the two Boolean presentations of that label. -/
 def boundaryMaslov (side : Bool) (B : DiscClass (L side)) : ℤ :=
   trineNativeBoundaryMaslov side
     (Eq.mp (congrArg (fun A : Set TrineProduct ↦ DiscClass A)
-      (label_eq_nativeBoundary side)) B)
+      (show L side = (if side then globalEquators else globalTrine) from by
+        cases side <;> rfl)) B)
 
 theorem boundaryMaslov_actual (side : Bool) (B : DiscClass (L side)) :
     boundaryMaslov side B = trineNativeBoundaryMaslov side
       (Eq.mp (congrArg (fun A : Set TrineProduct ↦ DiscClass A)
-        (label_eq_nativeBoundary side)) B) := rfl
+        (show L side = (if side then globalEquators else globalTrine) from by
+          cases side <;> rfl)) B) := rfl
 
 /-- The native trine restriction is the original relative Maslov homomorphism. -/
 theorem lower_maslov (B : DiscClass globalTrine) :
