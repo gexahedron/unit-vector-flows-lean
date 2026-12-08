@@ -29,7 +29,7 @@ namespace JainFirst.Unconditional.ContinuationCollaredMaslov
 
 open Floer Pairwise Pairwise.GraphTrace
 open Pairwise.CylindricalGraphBraneAttachment Pairwise.NativeCylindricalGraph
-open Pairwise.NativeCylindricalReindex
+open Pairwise.NativeCylindricalReindex Pairwise.NativeCylindricalOriginalEnds
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -141,6 +141,12 @@ local notation "High" => (upperBrane edge hR s).support
 local notation "hprofile" =>
   (show ContDiff ℝ ∞ W.outgoingProfile from
     contDiff_cylindricalTestProfile W.H (W.C + 1))
+
+local instance : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=
+  cylindricalTraceSmoothAtlas hR (Fact.out (p := R < 1 / 8))
+
+local instance : IsManifold (𝓘(ℝ, (ℝ × ℝ) × ℝ)) ∞ (cylindricalTrace hR) :=
+  cylindricalTraceSmoothAtlas_isManifold hR (Fact.out (p := R < 1 / 8))
 
 /-- The actual fixed pair of the retained collar carries its geometric
 full-product determinant sections. The two planes are the tangent images

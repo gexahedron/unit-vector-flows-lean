@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Unconditional.ContinuationCollaredClass.ActualTransverseCorrection
 public import JainFirst.SquareThomWinding
+import all JainFirst.SquareThomWinding
 
 /-!
 # The literal closed difference of the original collared strips
