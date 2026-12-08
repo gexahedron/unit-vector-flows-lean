@@ -99,8 +99,55 @@ theorem signedSquareClass_transverse_reparam_correction
     (fun c : PolygonClass (TopCat.of Square) squareHorizontalSide ↦
       PolygonClass.map squareHorizontalSide L (TopCat.ofHom F) labels hF c)
     (source_transverse_correction r hr₀ hr₁ H hStart hFinish hLower hUpper)
-  rw [map_add, map_sub, signedSquareClass_map, signedSquareClass_map,
+  rw [map_sub, map_add, signedSquareClass_map, signedSquareClass_map,
     signedSquareClass_map, signedSquareClass_map] at h
   exact h
+
+private theorem signedClass_congr
+    (L : O → Set Y) (a b : O) {F G : C(Square, Y)} (h : F = G)
+    (hF₀ : ∀ s, F (s, 0) ∈ L a) (hF₁ : ∀ s, F (s, 1) ∈ L b)
+    (hG₀ : ∀ s, G (s, 0) ∈ L a) (hG₁ : ∀ s, G (s, 1) ∈ L b) :
+    signedSquareClass L a b F hF₀ hF₁ = signedSquareClass L a b G hG₀ hG₁ := by
+  subst G
+  rfl
+
+/-- For two squares with the same full ordered ends, the explicit end
+corrections cancel.  This is the comparison used for a relative index
+or area calculation; no individual end correction is assumed zero. -/
+theorem signedSquareClass_transverse_reparam_sub
+    (L : O → Set Y) (a b : O) (F G : C(Square, Y))
+    (hF₀ : ∀ s, F (s, 0) ∈ L a) (hF₁ : ∀ s, F (s, 1) ∈ L b)
+    (hG₀ : ∀ s, G (s, 0) ∈ L a) (hG₁ : ∀ s, G (s, 1) ∈ L b)
+    (hOutput : ∀ t, F (0, t) = G (0, t))
+    (hInput : ∀ t, F (1, t) = G (1, t))
+    (r : C(ChordInterval, ChordInterval)) (hr₀ : r 0 = 0) (hr₁ : r 1 = 1)
+    (H : C(Square, ChordInterval))
+    (hStart : ∀ t, H (0, t) = t) (hFinish : ∀ t, H (1, t) = r t)
+    (hLower : ∀ τ, H (τ, 0) = 0) (hUpper : ∀ τ, H (τ, 1) = 1) :
+    signedSquareClass L a b (F.comp (squareTransverseReparam r))
+        (fun s ↦ by simpa only [ContinuousMap.comp_apply, squareTransverseReparam,
+          ContinuousMap.coe_mk, hr₀] using hF₀ s)
+        (fun s ↦ by simpa only [ContinuousMap.comp_apply, squareTransverseReparam,
+          ContinuousMap.coe_mk, hr₁] using hF₁ s) -
+      signedSquareClass L a b (G.comp (squareTransverseReparam r))
+        (fun s ↦ by simpa only [ContinuousMap.comp_apply, squareTransverseReparam,
+          ContinuousMap.coe_mk, hr₀] using hG₀ s)
+        (fun s ↦ by simpa only [ContinuousMap.comp_apply, squareTransverseReparam,
+          ContinuousMap.coe_mk, hr₁] using hG₁ s) =
+      signedSquareClass L a b F hF₀ hF₁ - signedSquareClass L a b G hG₀ hG₁ := by
+  rw [signedSquareClass_transverse_reparam_correction L a b F hF₀ hF₁ r hr₀ hr₁
+    H hStart hFinish hLower hUpper,
+    signedSquareClass_transverse_reparam_correction L a b G hG₀ hG₁ r hr₀ hr₁
+    H hStart hFinish hLower hUpper]
+  have ho : F.comp (squareEndParameterHomotopy H 0) =
+      G.comp (squareEndParameterHomotopy H 0) := by
+    ext q
+    exact hOutput (H q)
+  have hi : F.comp (squareEndParameterHomotopy H 1) =
+      G.comp (squareEndParameterHomotopy H 1) := by
+    ext q
+    exact hInput (H q)
+  rw [signedClass_congr L a b ho _ _ _ _, signedClass_congr L a b hi _ _ _ _]
+  abel
 
 end JainFirst.Unconditional.ContinuationCollaredClass
