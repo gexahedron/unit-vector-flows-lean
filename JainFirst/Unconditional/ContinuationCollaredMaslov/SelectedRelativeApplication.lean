@@ -85,13 +85,16 @@ theorem selectedRelativeContinuation_geometricMaslov_of_originalPacketWeight
     (Ksecond : Family G φ edge hRef Up hUp hR WB s axes Datum (!forward))
     (bfirst bsecond : HilbertParameters)
     (input output : HamiltonianChord Datum
-      (movingLowerTrack G edge hRef Up hUp WB axes forward chordStart) FixedUpper) :
+      (Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack
+        G edge hRef Up hUp WB axes forward chordStart) FixedUpper) :
     ∃ (n : ℕ) (ψminus ψplus : PartialDiffeomorph I 𝓘(ℝ, BoundaryCoordinates n)
       Target (BoundaryCoordinates n) ∞),
       ∃ (_Gminus : CenteredBoundaryGeometry ψminus (output.val chordStart)
-          (movingLowerTrack G edge hRef Up hUp WB axes forward chordStart) FixedUpper)
+          (Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack
+            G edge hRef Up hUp WB axes forward chordStart) FixedUpper)
         (_Gplus : CenteredBoundaryGeometry ψplus (input.val chordStart)
-          (movingLowerTrack G edge hRef Up hUp WB axes forward chordStart) FixedUpper),
+          (Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack
+            G edge hRef Up hUp WB axes forward chordStart) FixedUpper),
       ∀ (T T' : ℝ) (hT : 0 ≤ T) (hT' : 0 ≤ T')
         (c d : HilbertParameters × HilbertParameters)
         (u : ContinuationStrip
@@ -197,10 +200,14 @@ theorem selectedRelativeContinuation_geometricMaslov_of_originalPacketWeight
     (lowerTrack_chordFinish G edge hRef Up hUp WB axes forward T') rfl rfl
     (fun r hr ↦ compactClock_negative_tail forward hT' hr)
     (fun r hr ↦ compactClock_positive_tail forward hT' hr)
-  have hStartU : compactClock forward T chordStart = movingBoundaryClock forward chordStart := by
-    rw [compactClock_chordStart, movingBoundaryClock_chordStart]
-  have hFinishU : compactClock forward T chordFinish = movingBoundaryClock forward chordStart := by
-    rw [compactClock_chordFinish, movingBoundaryClock_chordStart]
+  have hStartU : compactClock forward T chordStart =
+      Pairwise.NativeCylindricalSelectedComparison.movingBoundaryClock forward chordStart := by
+    rw [compactClock_chordStart,
+      Pairwise.NativeCylindricalSelectedComparison.movingBoundaryClock_chordStart]
+  have hFinishU : compactClock forward T chordFinish =
+      Pairwise.NativeCylindricalSelectedComparison.movingBoundaryClock forward chordStart := by
+    rw [compactClock_chordFinish,
+      Pairwise.NativeCylindricalSelectedComparison.movingBoundaryClock_chordStart]
   have hPhysicalClock : ContDiff ℝ ∞
       (fun r : ℝ ↦ compactClock forward T (stripParameter r)) :=
     (contDiff_compactClock_stripParameter forward).comp (contDiff_const.prodMk contDiff_id)

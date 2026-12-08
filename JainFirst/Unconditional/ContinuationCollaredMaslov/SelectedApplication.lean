@@ -74,21 +74,21 @@ theorem selectedContinuation_geometricMaslov_of_originalPacketWeight
     (he : edge ∉ s) {forward : Bool}
     (K : Family G φ edge hRef Up hUp hR WB s axes Datum forward)
     (input : HamiltonianChord Datum
-      (movingLowerTrack G edge hRef Up hUp WB axes forward chordFinish) FixedUpper)
+      (Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB axes forward chordFinish) FixedUpper)
     (output : HamiltonianChord Datum
-      (movingLowerTrack G edge hRef Up hUp WB axes forward chordStart) FixedUpper) :
+      (Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB axes forward chordStart) FixedUpper) :
     ∃ (n : ℕ) (ψminus ψplus : PartialDiffeomorph I 𝓘(ℝ, BoundaryCoordinates n)
       Target (BoundaryCoordinates n) ∞),
       ∃ (_Gminus : CenteredBoundaryGeometry ψminus (output.val chordStart)
-          (movingLowerTrack G edge hRef Up hUp WB axes forward chordStart) FixedUpper)
+          (Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB axes forward chordStart) FixedUpper)
         (_Gplus : CenteredBoundaryGeometry ψplus (input.val chordStart)
-          (movingLowerTrack G edge hRef Up hUp WB axes forward chordFinish) FixedUpper),
+          (Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB axes forward chordFinish) FixedUpper),
       ∀ (c d : HilbertParameters)
         (u : ContinuationStrip (K.family.data c)
-          (movingLowerTrack G edge hRef Up hUp WB axes forward)
+          (Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB axes forward)
           (fun _ ↦ FixedUpper) input.val output.val)
         (v : ContinuationStrip (K.family.data d)
-          (movingLowerTrack G edge hRef Up hUp WB axes forward)
+          (Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB axes forward)
           (fun _ ↦ FixedUpper) input.val output.val),
         ∃ (capsU : FullProductEndpointCaps WB forward u LowerFibre FixedUpper ψminus ψplus)
           (capsV : FullProductEndpointCaps WB forward v LowerFibre FixedUpper ψminus ψplus),
