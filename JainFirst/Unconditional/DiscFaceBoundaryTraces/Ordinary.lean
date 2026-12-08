@@ -118,6 +118,8 @@ theorem exists_ordinary_boundary_coordinates
   have hBound (v : Fibre) (hv : v ∈ ball (0 : Fibre) R) :
       dist (Q.tube.tube (w, v)) (Q.tube.tube (w, 0)) ≤ L * ‖v‖ ∧
       ‖v‖ ≤ L * dist (Q.tube.tube (w, v)) (Q.tube.tube (w, 0)) := by
+    dsimp only [Q, L, RetainedJointOriginalDiscW.ordinaryMeasured,
+      RetainedNativeDiscSection.withConformalMeasure]
     simpa only [sub_zero, ← dist_eq_norm, mixedReadout_inclusion_dist] using
       U.ordinaryInverse ⟨stage, c⟩ node ε hε w hwStrip 0 (mem_ball_self hR) v hv
   obtain ⟨hCover, hTrace⟩ := hUse (stage, side) δ Q.chart.planes Q.tube w hwStrip hRad

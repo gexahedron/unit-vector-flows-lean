@@ -44,6 +44,7 @@ structure ExactBoundaryCoordinates (f : E → M) (Q : Submodule ℝ E)
     ∃ v ∈ (Q : Set E) ∩ ball 0 nativeRadius, f v = y ∧
       ∀ w ∈ ball (0 : E) nativeRadius, f w = y → w = v
 
+omit [FiniteDimensional ℝ E] in
 /-- Restriction of a proved coordinate neighbourhood keeps the original
 full inverse domain and the same exact inverse. -/
 theorem ExactBoundaryCoordinates.mono
@@ -53,6 +54,7 @@ theorem ExactBoundaryCoordinates.mono
   ⟨fun v hv ↦ h.trace_iff v (ball_subset_ball hr hv),
     fun y hy hNear ↦ h.inverse y hy (hNear.trans_le hr)⟩
 
+omit [FiniteDimensional ℝ E] in
 /-- Keep the same inverse of the same fibre map when using smaller
 ambient and coefficient radii. -/
 theorem exactBoundaryCoordinates_of_cover
@@ -71,6 +73,7 @@ theorem exactBoundaryCoordinates_of_cover
   exact ⟨v, ⟨hv.1, hvNative⟩, hfv,
     fun w hw hfw ↦ hInj hw hvNative (hfw.trans hfv.symm)⟩
 
+omit [IsManifold I ∞ M] in
 /-- Uniform ambient inverse existence and the exact nonlinear trace iff
 for the same spatial tube.  Invertibility of its differential and equal
 brane dimensions are used, not a supplied reverse trace implication. -/
