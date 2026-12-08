@@ -1,0 +1,38 @@
+✔ [22409/22413] Built JainFirst.Unconditional.ContinuationCollaredMaslov.SelectedRelativeApplication (20s)
+✖ [22411/22413] Building JainFirst.Unconditional.ContinuationCollaredMaslov.Consumer (12s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationCollaredMaslov/Consumer.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationCollaredMaslov/Consumer.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationCollaredMaslov/Consumer.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationCollaredMaslov/Consumer.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationCollaredMaslov/Consumer.setup.json --json
+error: JainFirst/Unconditional/ContinuationCollaredMaslov/Consumer.lean:76:67: unsolved goals
+V E : Type
+inst✝³ : Fintype V
+inst✝² : Fintype E
+inst✝¹ : DecidableEq E
+G : Graph V E
+φ : (v : V) → Fin 3 ≃ G.Incident v
+edge : E
+Jref : SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dart E → ↑UnitSphere)
+hRef : (sphereProductForm (Dart E)).Compatible Jref
+upper : Finset E × Bool → SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dart E → ↑UnitSphere)
+hUpper : ∀ (j : Finset E × Bool), (sphereProductForm (Dart E)).Compatible (upper j)
+R : ℝ
+hR : 0 < R
+inst✝ : Fact (R < 1 / 8)
+W : NativeCylindricalTestWindow hR
+axes : Dart E → Vec3
+s : Finset E
+C : MixedStageCobordismRelativeSections RD (stripLabels (cobordismFixedBoundaryLower W.outgoingProfile LowerFibre) High)
+hC₀ :
+  ∀ (x : ℝ × (V → TrineLevel))
+    (hx : (lowerEmbedding G φ edge P₀ ⋯) x ∈ cobordismFixedBoundaryLower W.outgoingProfile LowerFibre),
+    C.plane false ⟨(lowerEmbedding G φ edge P₀ ⋯) x, hx⟩ =
+      mixedStageCobordismRelativeEmbeddedTangent RD (lowerEmbedding G φ edge P₀ ⋯) x
+hC₁ :
+  ∀ (x : ↑(cylindricalTrace hR) × NativeStageCarrier (remainingActive edge s))
+    (hx : (upperEmbedding edge hR s) x ∈ High),
+    C.plane true ⟨(upperEmbedding edge hR s) x, hx⟩ =
+      mixedStageCobordismRelativeEmbeddedTangent RD (upperEmbedding edge hR s) x
+⊢ cobordismFixedBoundaryLower (cylindricalTestProfile W.H (W.C + 1))
+      (compactSupport edge (V4.chordFinalLower P₀ G.vertexConstraint)) =
+    cobordismFixedBoundaryLower W.outgoingProfile (compactSupport edge (V4.chordFinalLower P₀ G.vertexConstraint))
+Some required targets logged failures:
+- JainFirst.Unconditional.ContinuationCollaredMaslov.Consumer
+error: build failed
