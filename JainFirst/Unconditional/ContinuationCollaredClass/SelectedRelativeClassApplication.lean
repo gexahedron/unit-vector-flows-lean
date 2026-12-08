@@ -33,6 +33,7 @@ open Floer Floer.V4 Analysis Unconditional.ContinuationData
   NativeCylindricalReindex NativeCylindricalGraph NativeCylindricalCommonWeightPicker
   Unconditional.CylindricalEndData Unconditional.CylindricalEndData.Boundary
   Unconditional.CylindricalAlignedMembers NativeRelativeContinuationMoving
+  NativeContinuationBoundaryCollar
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

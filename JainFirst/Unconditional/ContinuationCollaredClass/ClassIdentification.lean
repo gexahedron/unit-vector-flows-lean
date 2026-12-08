@@ -154,9 +154,20 @@ theorem SameEndFullProductEndpointCaps.eventually_cappedWindow_class_eq_whole
     (fun r hr t ht ↦ hA r (hr.trans (hN k hk).1) t ht)
     (fun r hr t ht ↦ hB r ((hN k hk).2.trans hr) t ht) hm hp
     (caps.cappedWindow W hPhysicalClock hLower hUpper hSewn k)
-  all_goals intro z
-  all_goals simp only [hStart,hFinish]
-  all_goals rfl
+  · intro z
+    change endpointSewnCap W (movingBoundaryClock forward chordStart)
+      (stripChartCap ψminus (stripMap u.map) (caps.negativeCut k)) z =
+        endpointSewnCap W (clock chordStart)
+          (stripChartCap ψminus (stripMap u.map) (caps.negativeCut k)) z
+    rw [hStart]
+  · intro z
+    rfl
+  · intro z
+    change endpointSewnCap W (movingBoundaryClock forward chordStart)
+      (stripChartCap ψplus (stripMap u.map) (caps.positiveCut k)) z =
+        endpointSewnCap W (clock chordFinish)
+          (stripChartCap ψplus (stripMap u.map) (caps.positiveCut k)) z
+    rw [hFinish]
 
 /-- The full original relative collar class is recovered with the exact
 ordered end corrections, for the same retained relative cap record. -/
