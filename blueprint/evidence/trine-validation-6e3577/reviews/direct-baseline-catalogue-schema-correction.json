@@ -1,0 +1,58 @@
+{
+  "authenticatedSourceRelation": {
+    "allActiveIdsPresent": true,
+    "allActiveRecordsExactlyEqual": true,
+    "blueprint/atomic/catalogue.json": {
+      "gitBlobSha": "e0116af8a3b8691f20d0d2e59555ca7eb9ef609a",
+      "records": 1293,
+      "sha256": "501fdd5fd4e0dafb12212c1e3d6b082efc2c979e284bf672ebce2bd6343d44a1",
+      "uniqueIds": 1293
+    },
+    "blueprint/milestones.json": {
+      "gitBlobSha": "9603437c760e40b28b9c8428e199a5f983ae6d65",
+      "records": 791,
+      "sha256": "cc212ffd44a3108252fcbc28b53ef6c3ecd1eded478015dd792867f8740e0f97",
+      "uniqueIds": 791
+    },
+    "catalogueOnlyHistoricalRecords": 502,
+    "changedActiveIds": [],
+    "missingActiveIds": [],
+    "normalBuilder": {
+      "contract": "Unique active and candidate IDs; active IDs are a subset of catalogue candidates; exact active-record equality; catalogue-only records have preserve-only decisions.",
+      "function": "preserved_atomic_routes",
+      "gitBlobSha": "ab5c36853cf263b5d3e3b8d00fbec0909bb3b6f7",
+      "sha256": "fc093a10268a451ec0e5d98912535f4ea27e91b7c8b273bc45603151d57d8eb3"
+    }
+  },
+  "baselineAcceptance": "PENDING",
+  "baselineCommit": "0459d9fc1e41b383bf0ac921a631e878813883a6",
+  "baselineTree": "60b3a3ea8690f712ead9f8bb0215691579b7b3a9",
+  "correction": {
+    "diagnostics": "Print the already authenticated execution identity immediately after writing it; remove its duplicate terminal print. Report active, total catalogue and preserve-only counts separately.",
+    "predicate": "Keep both uniqueness checks; require set(nodes) <= set(catalogue) and exact equality of every active record with its catalogue record.",
+    "preserved": "Every tracked input, including the full catalogue, decisions and history, remains subject to exact pre/post-build Git-byte and mode checks. All existing acceptance, output, provenance, source-closure and success-only upload gates remain.",
+    "reason": "The new producer's equality of the entire live and catalogue maps was a false additional schema assumption. The catalogue intentionally preserves 502 historical records outside the 791 active nodes.",
+    "sourceAfterSha256": "a9f17c7cd13006caaa0f52de52a313ad9b27e616af7ee7a895cac911dd687d38",
+    "sourceBeforeSha256": "7510a455d71caeb990e4e07b6478a62b617a5f7d60be0aa3523dc2b4883bc92f",
+    "workflowAfterSha256": "7d98ef11f4409468798cbf34482517b0c1b7e3805ef7531d3fe0d0c23f265027",
+    "workflowBeforeSha256": "f328edf2e8478f211e04cdb2f357bc48998f08b4053cdf00cb97991a4807084d"
+  },
+  "rejectedExecution": {
+    "attempt": 1,
+    "executedControlCommitPrinted": false,
+    "headCommit": "8d212af7f904b4c39b17c6d52e633f206f79c2fd",
+    "jobConclusion": "failure",
+    "jobId": 147162279554,
+    "jobLogSha256": "d1e422a621b75701bc72a0c8cb300cb46a4d83e58677007a9de4a254e061b608",
+    "normalBuilderObserved": "Successful log output: 791 nodes, 2320 arrows, 235 preserved archive nodes.",
+    "refusal": "ValueError: Catalogue/node mismatch, after normal builder and preservation checks.",
+    "reportUpload": "skipped by producer-success gate",
+    "runConclusion": "failure",
+    "runId": 47972642536,
+    "successfulBaselineReceipt": false
+  },
+  "remainingGate": "The corrected producer must execute successfully before baseline or promotion compatibility acceptance. The failed run is retained as a refusal, not retroactively accepted.",
+  "reviewer": "/root/baseline_finish",
+  "schema": "trine-direct-baseline-rejection-review/v1",
+  "state": "REJECTED_EXECUTION_AND_SOURCE_SCHEMA_CORRECTION"
+}
