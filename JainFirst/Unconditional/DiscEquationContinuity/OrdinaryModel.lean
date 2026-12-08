@@ -48,8 +48,8 @@ local notation "Bkg" => (RoundGraphSpatialJetFeatures E × ℝ)
 local notation "tag" => (⟨stage,c⟩ : RetainedOrdinaryDiscTag P)
 local notation "D" => (ordinaryFrames W hw stage c node a₀)
 local notation "A" => (D).gauge.neighborhood
-local notation "Q" a:max => W.ordinaryMeasured stage c node (a : Pos).val (a : Pos).property
-local notation "X₀" => FaceConformalW1p c.2.1 node a₀.val δ (Q a₀).native.chart.planes
+local notation "SectionAt" a:max => W.ordinaryMeasured stage c node (a : Pos).val (a : Pos).property
+local notation "X₀" => FaceConformalW1p c.2.1 node a₀.val δ (SectionAt a₀).native.chart.planes
 local notation "Params" => RestoredBanachParameter X₀ Bkg Fibre
 
 local instance : ProperSpace Bkg := by
@@ -72,20 +72,20 @@ of the same background and same nonzero offset. -/
 def ordinaryParameter (β : A → Point →ᵇ Bkg) (offset : A → StripLp (E := Fibre) 4)
     (a : A) : Params :=
   let value : X₀ →L[ℝ] (Point →ᵇ Fibre) :=
-    valueReader (E := Fibre) (Q := fun b : Pos ↦ Q b) (a₀ := a₀) D a
+    valueReader (E := Fibre) (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a
   let ds : X₀ →L[ℝ] StripLp (E := Fibre) 4 :=
-    dsReader (E := Fibre) (Q := fun b : Pos ↦ Q b) (a₀ := a₀) D a
+    dsReader (E := Fibre) (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a
   let dt : X₀ →L[ℝ] StripLp (E := Fibre) 4 :=
-    dtReader (E := Fibre) (Q := fun b : Pos ↦ Q b) (a₀ := a₀) D a
+    dtReader (E := Fibre) (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a
   let d0 : X₀ →L[ℝ] StripLp (E := Fibre) 4 :=
-    d0Reader (E := Fibre) (Q := fun b : Pos ↦ Q b) (a₀ := a₀) D a
+    d0Reader (E := Fibre) (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a
   ⟨β a, ⟨value, ⟨⟨ds, ⟨dt, d0⟩⟩, offset a⟩⟩⟩
 
 theorem continuous_ordinaryParameter
     (β : A → Point →ᵇ Bkg) (offset : A → StripLp (E := Fibre) 4)
     (hβ : Continuous β) (hOffset : Continuous offset) :
     Continuous (ordinaryParameter W hw stage c node a₀ β offset) := by
-  have hr := continuous_readers (E := Fibre) (Q := fun b : Pos ↦ Q b) (a₀ := a₀) D
+  have hr := continuous_readers (E := Fibre) (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D
   exact hβ.prodMk (hr.2.2.2.prodMk ((hr.1.prodMk (hr.2.1.prodMk hr.2.2.1)).prodMk hOffset))
 
 /-- Compact containment of the original background supplies the model
@@ -95,7 +95,7 @@ theorem ordinaryParameter_zero_mem
     (β : A → Point →ᵇ Bkg) (offset : A → StripLp (E := Fibre) 4)
     (hRange : ∀ a z, β a z ∈ K) (a : A) :
     (ordinaryParameter W hw stage c node a₀ β offset a,0) ∈
-      restoredParameterDomain U W.radius := by
+      restoredParameterDomain (X := X₀) (Z := Bkg) (V := Fibre) U W.radius := by
   have hBg : β a ∈ boundedCompositionDomain U :=
     (closure_minimal (range_subset_iff.mpr (hRange a)) hK.isClosed).trans hKU
   change spatialGluingParameterPair (β a) (valueReader D a 0) ∈
@@ -106,15 +106,15 @@ theorem ordinaryParameter_zero_mem
 /-- The literal original flattened equation, retaining its centre
 residual and using precisely the encoded measured jet slots. -/
 theorem ordinaryFlatEquation_ae (hW : W.PhysicalDomains)
-    (a : A) (v : X₀) (hv : (D).source a v ∈ (Q a.val).region) :
+    (a : A) (v : X₀) (hv : (D).source a v ∈ (SectionAt a.val).region) :
     flatEquation D a v =ᵐ[ν] fun z ↦
       ordinaryFlatCentre W stage c node a.val z + (((D).source a v).val z).2.1 +
       ordinaryFixedPhysicalPrincipal tag
         (ordinaryActualScaledBackground W tag node a.val.val a.val.property z,
-          (Q a.val).readValue ((D).source a v) z) (((D).source a v).val z).2.2 +
+          (SectionAt a.val).readValue ((D).source a v) z) (((D).source a v).val z).2.2 +
       fiberHadamardFactor (ordinaryFixedPhysicalZeroth tag)
         (ordinaryActualScaledBackground W tag node a.val.val a.val.property z,
-          (Q a.val).readValue ((D).source a v) z) (((D).source a v).val z).1 := by
+          (SectionAt a.val).readValue ((D).source a v) z) (((D).source a v).val z).1 := by
   have he := ordinaryMeasured_equation_flatten_ae_fixed_factored
     W tag node hw hW a.val.property ((D).source a) v hv
   have h0 := ordinaryMeasured_centre_flatten_ae_fixed_scaledZ
@@ -137,12 +137,13 @@ theorem ordinaryFlatEquation_eq_model (hW : W.PhysicalDomains)
     (hβ : ∀ z ∈ Floer.closedStrip, β a z =
       ordinaryActualScaledBackground W tag node a.val.val a.val.property z)
     (hOffset : offset a = ordinaryFlatCentre W stage c node a.val)
-    (v : X₀) (hv : (D).source a v ∈ (Q a.val).region)
+    (v : X₀) (hv : (D).source a v ∈ (SectionAt a.val).region)
     (hDomain : (ordinaryParameter W hw stage c node a₀ β offset a,v) ∈
-      restoredParameterDomain U W.radius) :
+      restoredParameterDomain (X := X₀) (Z := Bkg) (V := Fibre) U W.radius) :
     let hHad := contDiffOn_fiberHadamardFactor hU isOpen_ball
       (convex_ball (0:Fibre) W.radius) (mem_ball_self W.radius_pos) hZ
-    flatEquation D a v = restoredBanachEquation (ordinaryFixedPhysicalPrincipal tag)
+    flatEquation D a v = restoredBanachEquation (X := X₀) (Z := Bkg) (V := Fibre)
+      (ordinaryFixedPhysicalPrincipal tag)
       (fiberHadamardFactor (ordinaryFixedPhysicalZeroth tag)) U W.radius
       hG.continuousOn hHad.continuousOn
       (ordinaryParameter W hw stage c node a₀ β offset a,v) := by
@@ -156,7 +157,8 @@ theorem ordinaryFlatEquation_eq_model (hW : W.PhysicalDomains)
     (fun p ↦ p.2.2.2) (ordinaryFixedPhysicalPrincipal tag)
     (fiberHadamardFactor (ordinaryFixedPhysicalZeroth tag)) U W.radius
     hG.continuousOn hHad.continuousOn p v hDomain
-  change restoredBanachEquation (ordinaryFixedPhysicalPrincipal tag)
+  change restoredBanachEquation (X := X₀) (Z := Bkg) (V := Fibre)
+    (ordinaryFixedPhysicalPrincipal tag)
     (fiberHadamardFactor (ordinaryFixedPhysicalZeroth tag)) U W.radius
     hG.continuousOn hHad.continuousOn (p,v) =ᵐ[ν] fun z ↦
       offset a z + dsReader D a v z +

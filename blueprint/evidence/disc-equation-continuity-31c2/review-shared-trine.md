@@ -237,3 +237,49 @@ source bytes. Run `48171203641` successfully elaborated Generic and
 TrineData, but the overall build failed before the strict stage. Its archive
 was independently inventoried and rejected as acceptance evidence. The new
 source still requires a successful exact-source fresh build and axiom audit.
+
+## Readback coercion review — 2026-12-08 — source edb9b550
+
+At source `edb9b55027e4efe829962f9b9860fa31cb00df36`, the only additional
+mathematical change to the shared/trine files after
+`d8ebcca01d58b82b7b1c7ac66ac6d51d8276228e` is the use of
+`ContinuousLinearEquiv.coe_coe` in the same `Readers.valueReader_eq` simplifier
+list. This is the definitional equality between applying a continuous linear
+equivalence and applying its coercion to a continuous linear map. It resolves
+the literal mismatch in the previous compiler diagnostic without changing the
+reader, section, source map, or physical readback assertion. The Readers
+SHA-256 is `b1cced06d66b12c4abd869e1418fc009bc34c346b6105e0f7c449d1dae29b452`.
+
+Run `48174366107` successfully elaborated Readers but failed later in
+OrdinaryModel and TrineLiteral. Its failed archive is diagnostic evidence only;
+it provides no fresh owned-root acceptance. The independent evidence checker
+explicitly rejects that run's unsuccessful workflow and absent strict receipts.
+
+## Trine parameter review — 2026-12-08 — source 742ca426
+
+I independently compared the trine/shared sources at
+`742ca4265502e8bf353f3b6602fc0a1cd6baf5d3` against
+`edb9b55027e4efe829962f9b9860fa31cb00df36`. The only trine/shared change is
+in TrineLiteral. Each of the four reader applications now explicitly supplies
+the same fibre, the same family
+`fun b : Ioi (0 : ℝ) ↦ W.trineMeasured j.1 side j.2.2 node b.val b.property`,
+and the same base scale. Separately typed continuous-linear-map local bindings
+are inserted into an explicit nested product. The continuity proof supplies
+the identical explicit family arguments to `continuous_readers`.
+
+I checked the nested product against `RestoredBanachParameter` in
+`NativeOrdinaryTwistedEquationBanach.lean`: its slots remain the background,
+physical bounded value reader, ordered s/t/zeroth encoded readers, and original
+offset. The actual frame `D`, background `Y`, nonzero offset `O`, source norm,
+equation, hypotheses, and conclusion are unchanged. This provides earlier type
+information to the elaborator; it introduces no new mathematical assumption
+or surrogate operator. No heartbeat or kernel option was changed. The new
+TrineLiteral SHA-256 is
+`989ea65d564e61e601fbb5861b5da588dafcd416fbaea293bb58b3edf22cb86c`.
+
+The complete source/control comparison shows that the only other proof change
+at this source is the corresponding OrdinaryModel repair, which I authored
+and leave to the separate ordinary reviewer. Audit, the contribution manifest,
+workflow, exporter, common gates, and compiler configuration are byte-identical.
+Run `48178301904` subsequently failed before strict evidence was produced, so
+this addendum grants source-review coverage only, never compiler acceptance.

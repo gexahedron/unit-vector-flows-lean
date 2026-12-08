@@ -102,14 +102,15 @@ theorem trineEquation_eq_banach
     (hO : O a.val = trineFlatOffset W j node a.val.val a.val.property)
     (hu : (D).source a u ∈ (W.trineMeasured j.1 side j.2.2 node a.val.val a.val.property).region)
     (hDomain : (trineRestoredParameter W j node hδ hεL hπ a₀ Y O a,u) ∈
-      restoredParameterDomain U W.radius) :
+      restoredParameterDomain (X := X) (Z := Bkg) (V := Fibre) U W.radius) :
     let g := trineFixedPhysicalPrincipal j
     let f := trineFixedPhysicalZeroth j
     let hg := (trineFixedCoefficients_contDiff j).1.mono hCylinder
     let hf := (trineFixedCoefficients_contDiff j).2.mono hCylinder
     let hh := contDiffOn_fiberHadamardFactor hU isOpen_ball (convex_ball (0 : Fibre) W.radius)
       (mem_ball_self W.radius_pos) hf
-    flatEquation D a u = restoredBanachEquation g (fiberHadamardFactor f) U W.radius
+    flatEquation D a u = restoredBanachEquation (X := X) (Z := Bkg) (V := Fibre)
+      g (fiberHadamardFactor f) U W.radius
       hg.continuousOn hh.continuousOn
         (trineRestoredParameter W j node hδ hεL hπ a₀ Y O a,u) := by
   dsimp only
@@ -132,7 +133,8 @@ theorem trineEquation_eq_banach
   have hValue := valueReader_eq D a u (Ioo_subset_Icc_self hz)
   have hBg := hY z (Ioo_subset_Icc_self hz)
   change flatEquation D a u z = _ at hez
-  change (restoredBanachEquation g (fiberHadamardFactor f) U W.radius
+  change (restoredBanachEquation (X := X) (Z := Bkg) (V := Fibre)
+    g (fiberHadamardFactor f) U W.radius
     hg.continuousOn hh.continuousOn (p,u)) z =
       O a.val z + dsReader D a u z +
         g (Y a.val z,valueReader D a u z) (dtReader D a u z) +
