@@ -24,7 +24,7 @@ open scoped BigOperators ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.NativeTrineCompactnessSelection
 
-open Floer Floer.V4 NativeInterface.V2 Pairwise TrineAmbient
+open Floer Floer.V4 NativeInterface.V2 _root_.JainFirst.Pairwise TrineAmbient
 open NativeBaseStageRelativeEnergyMaslov
 
 set_option autoImplicit false
