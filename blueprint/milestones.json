@@ -4280,7 +4280,7 @@
       "assumptions": "Q is the fixed local trine datum S or an ordinary stage P(s), with its original datum, positive weight, full carriers and chosen corrections."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "collar-coverage",
       "group": "Nonlinear gluing",
       "paper": "foundations",
@@ -4291,15 +4291,33 @@
       "needs": [
         "ordinary-low-dimensional-compactification--native-geometry",
         "ordinary-low-dimensional-compactification--disc-face-buildings",
-        "face-pregluing"
+        "face-pregluing",
+        "collar-coverage--native-strip-convergence",
+        "ordinary-low-dimensional-compactification--disc-vertex-map-clauses",
+        "ordinary-low-dimensional-compactification--disc-gauge-clauses",
+        "equation-convergence--punctured-level-clauses",
+        "round-minimal-disc-charts",
+        "face-pregluing--disc-residual"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Boundary.lean",
         "JainFirst/Native/NativeDiscFacePreglueCutoff.lean",
-        "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean"
+        "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean",
+        "JainFirst/Unconditional/DiscNativeConvergence/MobiusDisc.lean",
+        "JainFirst/Unconditional/DiscNativeConvergence/Transport.lean",
+        "JainFirst/Unconditional/DiscNativeConvergence/Coordinates.lean",
+        "JainFirst/Unconditional/DiscNativeConvergence/Gauges.lean",
+        "JainFirst/Unconditional/DiscNativeConvergence/Root.lean",
+        "JainFirst/Unconditional/DiscNativeConvergence/Disc.lean",
+        "JainFirst/Unconditional/DiscNativeConvergence/Reading.lean",
+        "JainFirst/Unconditional/DiscNativeConvergence/Main.lean",
+        "JainFirst/Unconditional/DiscNativeConvergence/Families.lean",
+        "JainFirst/Unconditional/DiscNativeConvergence/Carriers.lean",
+        "JainFirst/Unconditional/DiscNativeConvergence/Audit.lean",
+        "JainFirst/Unconditional/DiscNativeConvergence/AuditScan.lean"
       ],
-      "evidence": "Open. FullConverges and ParametrizedConverges in JainFirst/NativeInterface/V2/Boundary.lean already include smooth convergence and energy accounting in their building gauges. The missing work is their readback through the actual unary strip realization and compatible marked-disc gauges. discCoordinate in JainFirst/Native/NativeDiscFacePreglueCutoff.lean fixes the insertion convention. Arbitrary initial terms of a convergent sequence need not be nonstationary.",
-      "assumptions": "Use the same original Q, full chords and face carrier as nonlinear-estimates--disc-face-sections, together with the actual unary native-geometry bridge and designated face building. Reading general building gauges as physical strip translations and disc rescalings is part of the conclusion, not an assumed identification. This action neither re-extracts a different disc nor asserts the converse along a collar."
+      "evidence": "Formalized on 8 Dec 2026 in JainFirst/Unconditional/DiscNativeConvergence/. The reading is the structure StripDiscReading (Main.lean:65). It consists of nodes, positive scales tending to zero, root (StripJetConvergesOff off i·t₀: the translated maps converge to the stationary strip of z, values and every chart derivative within the closed strip, uniformly on compacts), disc_conv (HalfPlaneJetConverges: the rescalings at rescaledPoint side (node m) (scale m) — the published insertion convention — converge on compacts of the closed upper half-plane, with every chart derivative, to ζ ↦ (fibreDisc a).disc(mark·standardCayley ζ)) and energy → 2π. stageCarrier_stripDiscConverges (Carriers.lean:168) covers every member of OrdinaryFaceCarrier P s, every stage including ∅; trineCarrier_stripDiscConverges (Carriers.lean:269) covers TrineFaceCarrier F aL. Neither has a hypothesis beyond the data and FullConverges to stageDiscFaceBuilding / trineDiscFaceBuilding. stage_stripDiscConverges (Families.lean:137), base_stripDiscConverges (Families.lean:165) and trine_stripDiscConverges (Families.lean:217) state the same for every native face, and exists_stageCarrierFace / exists_trineCarrierFace show that every native face is a carrier face. The strips are the retained Stage.toStrip / Trine.toStrip, nonstationary for every m; no prefix is discarded and the subsequence is the identity. The limit is literally fibreDisc a. The generic theorem is stripDiscConverges_of_fullConverges (Main.lean:235). Its hypotheses — CompactSpace, TwoPointCharts, DiscFaceInputs and distinct labels — are all discharged for the required families. The gauge readings are proved: root_nearIdentity, disc_normalForm, exists_discNormalForm. The equation and class clauses are unused. Not provided and not required: energy capture in the rescaled windows, comparison of readings, whole-square closeness. Results used: native-geometry, disc-face-buildings, face-pregluing, collar-coverage--native-strip-convergence, ordinary-low-dimensional-compactification--disc-vertex-map-clauses, ordinary-low-dimensional-compactification--disc-gauge-clauses, equation-convergence--punctured-level-clauses (the predicate StripJetConvergesOff), round-minimal-disc-charts (the area identities of its graph sub-actions) and face-pregluing--disc-residual (carrier types). Audit.lean (170 guards) and AuditScan.lean (258 constants) find only propext, Classical.choice and Quot.sound; check_receipts.py: 12 modules, all match. Independent statement review: referee dncref, with its own compiled check (proper stage, base stage, local datum S, carriers on both sides, coincidence of the carrier and family readings): evidence/disc-native-convergence-referee.md.",
+      "assumptions": "Use the same original Q, full chords and face carrier as nonlinear-estimates--disc-face-sections, together with the actual unary native-geometry bridge and designated face building. Reading general building gauges as physical strip translations and disc rescalings is part of the conclusion, not an assumed identification. This action neither re-extracts a different disc nor asserts the converse along a collar. The premise is FullConverges of the configurations to the designated building; producing that convergence is a separate action. The retained reading is stageCarrierDiscReading / trineCarrierDiscReading, which equals stageDiscReading / trineDiscReading of the carrier face. Consumers use it and do not re-choose nodes or scales."
     },
     {
       "status": "open",
