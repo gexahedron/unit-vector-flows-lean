@@ -21931,9 +21931,10 @@
       ]
     },
     "ordinary-low-dimensional-compactification--disc-face-buildings": {
-      "nodeSha256": "e0bc3244cffd0b5c010cb13a68ecca887fa6dc8eb2aa94e9a3c1390b46c854cc",
+      "nodeSha256": "65c563f23d0cae759911ee33d8bc0dd52ecabcb422c6ccdb88f0f706a5dd529d",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprintSplit025",
+        "discFaceBuildings"
       ],
       "sourceChecks": [
         {
@@ -21956,6 +21957,55 @@
           "line": 139,
           "materialHypotheses": "An input: the finite stabilizer of the stationary root with one node mark.",
           "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFaceBuildings/DiscStabilizer.lean",
+          "declaration": "eq_refl_of_disc_stabilizer",
+          "line": 341,
+          "materialHypotheses": "A map continuous and not constant on the closed disc; a sphere automorphism preserving the closed disc, fixing 1 and the values of the map.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFaceBuildings/Data.lean",
+          "declaration": "discFaceData_valid",
+          "line": 268,
+          "materialHypotheses": "The face inputs: validity of the two-component face data.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFaceBuildings/Independence.lean",
+          "declaration": "discFaceData_reparametrizes",
+          "line": 156,
+          "materialHypotheses": "Two face data of the same face: one reparametrization step.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFaceBuildings/Main.lean",
+          "declaration": "stage_discFaceBuildings",
+          "line": 92,
+          "materialHypotheses": "None beyond the data: every member, every stage, every face.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFaceBuildings/Main.lean",
+          "declaration": "base_discFaceBuildings",
+          "line": 113,
+          "materialHypotheses": "None beyond the data: the base stage.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFaceBuildings/Main.lean",
+          "declaration": "trine_discFaceBuildings",
+          "line": 197,
+          "materialHypotheses": "None beyond the data: the local trine datum.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFaceBuildings/ConsumerFit.lean",
+          "declaration": "faceData_gaugeClauses",
+          "line": 47,
+          "materialHypotheses": "The hypotheses of the gauge-clause theorem for the same face data.",
+          "role": "proof"
         }
       ]
     },
@@ -59689,7 +59739,16 @@
     "JainFirst/Unconditional/ContinuationChordMatching/AuditScan.lean": "7a79de730c889bd1c4b7a305450210e5f5c6290b013d26e4065e63882d6855f9",
     "JainFirst/Unconditional/ContinuationBubbles/CompactBubbleAllSitePaper.lean": "49cc9f686f17faf637ca379168bbd1317636816a2b7a1bf779db5d0fd2145a41",
     "JainFirst/Unconditional/ContinuationBubbles/ContinuationBubblePaperFamiliesCore.lean": "6959e43bd7ab44d2e73b9ffa0129b814909d950be3f9b4c9d8ca48983cf626d0",
-    "JainFirst/Unconditional/ContinuationBubbles/CylindricalBubbleAllSitePaper.lean": "02f009628385a11fe7ab369617a6e4da0b52879e73797e8dbffab43ba131e437"
+    "JainFirst/Unconditional/ContinuationBubbles/CylindricalBubbleAllSitePaper.lean": "02f009628385a11fe7ab369617a6e4da0b52879e73797e8dbffab43ba131e437",
+    "JainFirst/Unconditional/DiscFaceBuildings/DiscStabilizer.lean": "a628a17e17bc68d925f084ad9aa1904b9378fb3b09baacdb13c707b925dfd000",
+    "JainFirst/Unconditional/DiscFaceBuildings/Normalize.lean": "820527e2c46745629d812d44927dc92832dc8b63353e22d18c91b577acd7ca6f",
+    "JainFirst/Unconditional/DiscFaceBuildings/Data.lean": "0cf0d13feebec70cd2aebffa31bcfed1df3598549f70919450b51ba566948b37",
+    "JainFirst/Unconditional/DiscFaceBuildings/Independence.lean": "9153ee24417b2b4522b506886b1b432a781e8e18745cef98694754ac231caeb2",
+    "JainFirst/Unconditional/DiscFaceBuildings/Face.lean": "929ec85c1dc58450c601270bf5f6327498b8f3216e201b61557266eede526db5",
+    "JainFirst/Unconditional/DiscFaceBuildings/Main.lean": "4af884d41fd9bb48406023717ce533725b13400f8e996f0b544c51717e3ca3b9",
+    "JainFirst/Unconditional/DiscFaceBuildings/ConsumerFit.lean": "d86d284a05bff392c8ac60a9b7f1ddf1f870e601b1bac66b328131f485b8b687",
+    "JainFirst/Unconditional/DiscFaceBuildings/Audit.lean": "591ed16044d8aa466a5e76f0d6a9a4c3e3a3b496cefc98a72f3ab54f949923b8",
+    "JainFirst/Unconditional/DiscFaceBuildings/AuditScan.lean": "821b642b45d03fa50a63dc562e40867074bc608a2e46949be0c403725eb57a0e"
   },
   "stageCoherentCorrections": {
     "date": "2026-12-06",
@@ -59906,8 +59965,8 @@
     "previousRecords": "atomic/history/stationary-index-zero-before.json"
   },
   "statusCounts": {
-    "proved": 575,
-    "open": 213,
+    "proved": 576,
+    "open": 212,
     "conditional": 3
   },
   "trineCoherentCorrections": {
@@ -60458,5 +60517,25 @@
     "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the thirteen new modules under JainFirst/Unconditional/ContinuationChordMatching/ (check_receipts.py: all match); no sorry, axiom, native_decide or unsafe; enforced axiom guards for every public declaration (Audit: 81 guards) and an exhaustive scan of every constant, private and generated included (AuditScan: 318 constants); only propext, Classical.choice and Quot.sound occur. The referee's compiled check passed.",
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/continuation-chord-matching-before.json"
+  },
+  "discFaceBuildings": {
+    "date": "2026-12-08",
+    "request": "Owner, 8 Dec 2026 (standing goal): \"Formalize some more actions (to formalized state) (checking of course that we formalize what is needed for the full formalization of the proof), update blueprint, commit and push.\" The existing Open action ordinary-low-dimensional-compactification--disc-face-buildings is closed as it is recorded; no action is added and none is split. Arrows follow the proof (owner, 7 Dec 2026: \"blueprint should correspond to paper, to the proof, you must know need we arrow or not\").",
+    "actions": [
+      "ordinary-low-dimensional-compactification--disc-face-buildings"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "ordinary-low-dimensional-compactification--disc-face-buildings is Formalized: for every stage (the base stage included) and for the local trine datum, with the retained native geometry, every stationary-bubble face determines one FullBuilding — the stationary strip at its chord on any unary root domain with a representative normalized to 1 attached at any point of the face's boundary arc — valid, independent of the domain, the point and the representative, realizing the face and with its class. Inputs corrected to the proof: removed round-minimal-disc-charts (nonconstancy follows from the additivity of the native Maslov functions); added equation-convergence--physical-data (invariance of the native data under the level gauge).",
+    "arrowsAdded": 0,
+    "statusCountsBefore": {
+      "proved": 575,
+      "open": 213,
+      "conditional": 3
+    },
+    "reviewBasis": "Independent statement referee dfbref with its own compiled check (research/agents/weight_actions/discfacebuildings/REFEREE-RECORD.md, tracked copy blueprint/evidence/disc-face-buildings-referee.md).",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the nine new modules under JainFirst/Unconditional/DiscFaceBuildings/ (check_receipts.py: all match); no sorry, axiom, native_decide or unsafe; enforced axiom guards for every public declaration (Audit: 127 guards) and an exhaustive scan of every constant, private and generated included (AuditScan: 197 constants); only propext, Classical.choice and Quot.sound occur. The referee's compiled check passed.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/disc-face-buildings-before.json"
   }
 }

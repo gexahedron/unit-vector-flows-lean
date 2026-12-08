@@ -4559,7 +4559,7 @@
       "assumptions": "Q is the same local datum S or stage P(s), including the empty stage, retained by the common initial selection and every downstream consumer. No cardinality of the auxiliary label type, choice of unused ordered-pair data, higher-arity perturbation, or parity is prescribed. If auxiliary data are needed to inhabit FloerGeometry, they have no mathematical obligation beyond the required unary realization. The same realization is used for extraction, collars, face buildings and counts; changes of label carrier require explicit class transport. Boundary Maslov compatibility is with the literal functions already published, not a separately calibrated index."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "ordinary-low-dimensional-compactification",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -4569,19 +4569,30 @@
       "statement": "For each required Q with its retained native realization D_Q and actual frozen structures and native Maslov functions, every stationary-bubble face f determines one FullBuilding b_f: for every unary root domain d and every nonpuncture boundary point q on the side of f, fill the stationary strip at its chord on d and attach a representative of f whose sole boundary mark has been normalized to 1, using node flags (q,1). These data form a valid parametrized building representing b_f, independent of d, q and the normalized representative; b_f realizes f and has class stationaryBubbleClass f.",
       "needs": [
         "ordinary-low-dimensional-compactification--native-geometry",
-        "round-minimal-disc-charts",
         "ordinary-stage-data--round-boundary-data",
-        "varying-vertex-data--round-time-boundary"
+        "varying-vertex-data--round-time-boundary",
+        "equation-convergence--physical-data"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Boundary.lean",
         "JainFirst/Floer/V2/Bubbling.lean",
         "JainFirst/Unconditional/Extraction/ComponentStability.lean",
         "JainFirst/Unconditional/Extraction/PositiveFaceBuildings.lean",
-        "JainFirst/Unconditional/Extraction/FaceAssembly.lean"
+        "JainFirst/Unconditional/Extraction/FaceAssembly.lean",
+        "JainFirst/Unconditional/DiscFaceBuildings/DiscStabilizer.lean",
+        "JainFirst/Unconditional/DiscFaceBuildings/Normalize.lean",
+        "JainFirst/Unconditional/DiscFaceBuildings/Data.lean",
+        "JainFirst/Unconditional/DiscFaceBuildings/Independence.lean",
+        "JainFirst/Unconditional/DiscFaceBuildings/Face.lean",
+        "JainFirst/Unconditional/DiscFaceBuildings/Main.lean",
+        "JainFirst/Unconditional/DiscFaceBuildings/ConsumerFit.lean",
+        "JainFirst/Unconditional/DiscFaceBuildings/Audit.lean",
+        "JainFirst/Unconditional/DiscFaceBuildings/AuditScan.lean",
+        "JainFirst/Unconditional/Extraction/StripGauge.lean",
+        "JainFirst/Unconditional/EquationData/Translation.lean"
       ],
-      "evidence": "Open. FullBuildingData.Valid, BuildingReparametrizes and FaceRealization are in JainFirst/NativeInterface/V2/Boundary.lean; StationaryBubbleAt and stationaryBubbleClass are in JainFirst/Floer/V2/Bubbling.lean. MarkedDisc in JainFirst/Floer/Disc.lean has a variable mark, so membership in its evaluation fibre does not imply evaluation at 1. finite_main_automorphisms_of_mark in JainFirst/Unconditional/Extraction/ComponentStability.lean supplies root stability. The required round-disc classification supplies nonconstancy. Still needed are the normalized stationary-disc realization and its independence under actual geometric reparametrization.",
-      "assumptions": "Use the same D_Q as ordinary-low-dimensional-compactification--native-geometry, including the base stage. The disc is an actual native determinant-Maslov-two disc on a required boundary brane, hence nonconstant; an arbitrary function μ : DiscClass → ℤ is not allowed. An unnormalized marked representative must be attached at its actual mark, or normalized together with the map. Independence is equality in the published FullBuilding quotient, including the map, perturbation, labels, flags and class."
+      "evidence": "Formalized on 8 Dec 2026 in JainFirst/Unconditional/DiscFaceBuildings/. stage_discFaceBuildings (Main.lean:92) (every stage), base_discFaceBuildings (Main.lean:113) (the base stage) and trine_discFaceBuildings (Main.lean:197), with no hypothesis beyond the data: for every stationary-bubble face f on either side, every unary domain d, every point q of the face's arc and every normalized representative v, the face data are a valid building and their quotient point is the single assignment stageDiscFaceBuilding (Main.lean:76) / trineDiscFaceBuilding (Main.lean:182), which realizes f by the published predicate and has the published stationary-bubble class. stage_discFaceBuilding_hstat (Main.lean:131) and trine_discFaceBuilding_hstat (Main.lean:218) give the stationary hypothesis of the published acceptance theorem in every positive arity. General layer: faceData_valid (Face.lean:197), faceData_reparametrizes (Face.lean:231) (one BuildingReparametrizes step between any two face data of the same face), faceData_mk_eq (Face.lean:251), faceData_mk_ofRep (Face.lean:261), discFaceBuilding_faceRealization (Face.lean:339), discFaceBuilding_class (Face.lean:357); discFaceData_valid (Data.lean:268) and discFaceData_reparametrizes (Independence.lean:156). The finite stabilizer of the disc vertex is new: eq_refl_of_disc_stabilizer (DiscStabilizer.lean:341) (a sphere automorphism preserving the closed disc, fixing 1 and the values of a continuous nonconstant disc map is the identity; no holomorphy is used) and finite_disc_automorphisms_of_mark_one (DiscStabilizer.lean:421); the root uses the published finite_main_automorphisms_of_mark. Results used: ordinary-low-dimensional-compactification--native-geometry, ordinary-stage-data--round-boundary-data, varying-vertex-data--round-time-boundary and equation-convergence--physical-data (levelGaugeInvariant); round-minimal-disc-charts is not used. Consumer fit: faceRepOut_spec identifies the reference representative with the normalized chosen representative of the published disc-face preglue, and faceData_gaugeClauses (ConsumerFit.lean:47) applies the gauge-clause theorem to the same face data. Builds: nine leanq receipts of 8 Dec 2026, all exit 0; check_receipts.py: all match. Audit.lean (127 guards) and AuditScan.lean (197 constants) find only propext, Classical.choice and Quot.sound. Independent statement review: referee dfbref with its own compiled check (stage, base stage and trine on both sides; the stabilizer theorem): evidence/disc-face-buildings-referee.md.",
+      "assumptions": "Use the same D_Q as ordinary-low-dimensional-compactification--native-geometry: the retained stage geometry for every member and every stage, the base stage included, and the retained geometry of the local trine datum, with their actual frozen boundary structures and native Maslov functions. A point q on the side of f is a point of the open boundary arc of the root domain at the strip time of f: the arc of time 0 for a disc on the first label at z(0), the arc of time 1 for a disc on the second label at z(1); the two arcs together are all nonpuncture boundary points, and points of the other arc are excluded even when the two labels coincide. The disc is an actual native determinant-Maslov-two disc on a required boundary brane, hence nonconstant: the native Maslov functions are additive, so a constant disc has Maslov number 0; an arbitrary function μ : DiscClass → ℤ is not allowed. A marked representative is normalized together with its map (mark 1, the same quotient point); a building with an unnormalized representative attached at its actual mark is not part of this action. Independence is equality in the published FullBuilding quotient through one reparametrization step (the strip translation on the root, the Möbius extension of the disc reparametrization fixing 1 on the disc), including the map, the perturbation, the labels, the flags, the energy and the class."
     },
     {
       "status": "proved",
