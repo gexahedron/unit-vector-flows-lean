@@ -12,6 +12,10 @@ The profile assembly now uses `NativeStageIndexTwoBreaking.exists_retainedProfil
 
 The returned full chord equalities and heterogeneous equality of the actual strips transport the caller's index and original quotient point. Smooth convergence, the original centres, energy convergence and full signed integral-class conservation are read directly from the accepted construction. The duplicate coordinate-jet proof and duplicate broken-strip assembly are removed. The public base breaking and independently written Consumer contracts remain the original ones.
 
+## Direct original-action statement
+
+The paper-facing theorem and independent consumer now derive source nonstationarity internally from the original retained index-two premise. Calibration identifies that exact product-chart index with the existing baseIndex; a stationary strip has baseIndex zero, which contradicts index two. The external nonstationarity premise is removed, while every other premise, retained witness and conclusion is unchanged. Lower-level helper APIs remain unchanged. This strengthens the public theorem to the original action directly and requires no manuscript correction.
+
 ## Verification boundary
 
 **Fresh strict compilation and independent executable evidence acceptance are pending. The action remains Open.** The exhaustive audit checks five implementation origins and 11 required public heads, together with all private/generated originating declarations. Recursively allowed axioms are only `propext`, `Classical.choice`, and `Quot.sound`. The expanded-contract Consumer is a separate strict audit root.

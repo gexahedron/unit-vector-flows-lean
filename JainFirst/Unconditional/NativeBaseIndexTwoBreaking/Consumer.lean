@@ -60,7 +60,6 @@ theorem selected_profiles_give_native_breaking
     (hCap : BaseModelWeightCap G φ ε cap) (hδcap : δ < cap)
     {input output : Chord} (u : ℕ → Strip (P.data ∅) input output)
     (hk : ∀ n, requiredAllStageIndex G φ P hw hAcc hOff (u n) = 2)
-    (hu : ∀ n, (u n).Nonstationary)
     {N : ℕ} {σ : ℕ → ℕ} {c : Fin N → ℕ → ℝ} {χ : ℝ}
     (p : ∀ i, ActualStageSelectedProfile G (u ∘ σ) (c i) χ)
     (hLevels : OrderedLevelsAlong (P.data ∅) G.vertexConstraint (edgeStage ∅) χ u σ c
@@ -82,7 +81,7 @@ theorem selected_profiles_give_native_breaking
                 Set (Floer.StripModuli (b.chord i.succ) (b.chord i.castSucc))))) := by
   obtain ⟨b, hLength, hσ, hMap, _, hFixed, hCases, hOne, hTwo⟩ :=
     base_requiredIndex_two_breaking G φ P hw hAcc hOff S hPacket hRelative hCap hδcap
-      u hk hu p hLevels hZ
+      u hk p hLevels hZ
   refine ⟨b, hLength, hσ, hMap, hFixed, hFixed.convergesWithoutBubbles,
     hFixed.2.2.1, hFixed.2.2.2, ?_⟩
   rcases hCases with hLengthOne | hLengthTwo

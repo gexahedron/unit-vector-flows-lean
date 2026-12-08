@@ -223,7 +223,6 @@ theorem base_requiredIndex_two_breaking
     (hCap : BaseModelWeightCap G φ ε cap) (hδcap : δ < cap)
     {input output : Chord} (u : ℕ → Strip (P.data ∅) input output)
     (hk : ∀ n, requiredAllStageIndex G φ P hw hAcc hOff (u n) = 2)
-    (hu : ∀ n, (u n).Nonstationary)
     {N : ℕ} {σ : ℕ → ℕ} {c : Fin N → ℕ → ℝ} {χ : ℝ}
     (p : ∀ i, ActualStageSelectedProfile G (u ∘ σ) (c i) χ)
     (hLevels : OrderedLevelsAlong (P.data ∅) G.vertexConstraint (edgeStage ∅) χ u σ c
@@ -240,6 +239,7 @@ theorem base_requiredIndex_two_breaking
         IsOpen ({stripPoint (P.data ∅) (b.chord i.succ) (b.chord i.castSucc)
           ⟨b.level i, b.nonstationary i⟩} :
             Set (Floer.StripModuli (b.chord i.succ) (b.chord i.castSucc)))) := by
+  classical
   let Qbase := fun (i o : Chord) (v : Strip (P.data ∅) i o) ↦
     retainedBaseProductChoice G φ F aL P hAcc hOff i o v
   have hIndex {i o : Chord} (v : Strip (P.data ∅) i o) :
@@ -248,6 +248,14 @@ theorem base_requiredIndex_two_breaking
     rfl
   have hSource (n : ℕ) : retainedIndex G φ P Qbase (u n) = 2 :=
     (hIndex (u n)).trans (hk n)
+  have hu (n : ℕ) : (u n).Nonstationary := by
+    by_contra hStationary
+    have hZero : baseIndex G φ P S (u n) = 0 :=
+      baseIndex_zero G φ P S (u n) hStationary
+    have hTwo : baseIndex G φ P S (u n) = 2 :=
+      (retainedIndex_eq_baseIndex G φ P S hPacket hRelative Qbase (u n)).symm.trans
+        (hSource n)
+    omega
   simpa only [hIndex] using
     base_indexTwo_breaking_of_orderedProfiles G φ P S hPacket hRelative hCap hδcap
       Qbase u hSource hu p hLevels hZ
