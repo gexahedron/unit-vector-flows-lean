@@ -259,3 +259,34 @@ exact-source evidence remain separate requirements. It does not independently
 review the author's own `Trine*.lean` implementation or grant mathematical
 acceptance of the separate positive-scale-frame prerequisite. The shared
 `Readers.lean` and `Generic.lean` repairs are outside this four-file addendum.
+
+## Independent ordinary-model elaboration review at `742ca426`
+
+Reviewer: `/root/trine_equation`, 8 December 2026. The reviewed source is
+`JainFirst/Unconditional/DiscEquationContinuity/OrdinaryModel.lean` at immutable
+published head `742ca4265502e8bf353f3b6602fc0a1cd6baf5d3`, with SHA256
+`44a246bde51d0b4412e7bc1865c089242db29a5b145dd407283e5be75931f86a`.
+That Git object was fetched and its source bytes matched the recovered working
+copy. The reviewed delta is against
+`edb9b55027e4efe829962f9b9860fa31cb00df36`.
+
+The only changes in this file make the four original readers' implicit ambient
+fibre, retained section family, and positive reference scale explicit. Each
+reader is assigned its original continuous-linear-map type in a local `let`,
+and the original parameter product is written with fully nested constructors.
+The continuity proof instantiates `continuous_readers` with the same explicit
+arguments. Unfolding these local bindings yields exactly the preceding
+background, physical-value reader, three measured-jet readers, and original
+nonzero centre tuple, in the same order.
+
+The repair does not introduce a new reader, frame, norm, section, coefficient,
+domain premise, source ball, public API, or mathematical hypothesis. It leaves
+the literal equation readback and all theorem statements unchanged. Its purpose
+is to constrain type inference before Lean compares the specialized completed
+source-space instances; the previous hosted compiler had timed out at the first
+reader in the compact tuple expression. No heartbeat or proof-checking option
+was increased or relaxed by this change.
+
+The source-contract conclusion remains favorable. This review does not claim
+that the elaboration timeout is resolved until the new exact-source compiler
+run succeeds, and it does not review the reviewer's own analogous Trine repair.
