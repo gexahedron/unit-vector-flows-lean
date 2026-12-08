@@ -22,7 +22,8 @@ namespace JainFirst.Unconditional.DiscSliceCoordinates
 
 open Floer Floer.V4 NativeInterface.V2 JainFirst.Analysis
 open _root_.JainFirst.Pairwise _root_.JainFirst.Pairwise.TrineAmbient
-open OrdinaryStage SelectedWeight DiscNonlinear DiscNonlinear.TrineFace NativeDiscFacePreglue
+open NativeBaseStage OrdinaryStage SelectedWeight DiscNonlinear DiscNonlinear.TrineFace
+open NativeDiscFacePreglue
 
 set_option autoImplicit false
 set_option quotPrecheck false
