@@ -82,7 +82,7 @@ theorem valueReader_eq (a : D.gauge.neighborhood) (v : X₀) {z : Point}
     (D.gauge.gauge a).forward.toFun z ((Q a₀).readValue v z) at h
   simpa only [valueReader, measuredValueReader, ContinuousLinearMap.comp_apply,
     BoundedContinuousFunction.applyCLM_apply, D.gauge.forward_apply,
-    ConformalRetainedDiscSection.readValue] using h.symm
+    ConformalRetainedDiscSection.readValue, ContinuousLinearEquiv.coe_coe] using h.symm
 
 def flatEquation (a : D.gauge.neighborhood) (v : X₀) : Y :=
   faceConformalLpIsometry side node a.val.property ((Q a.val).equation (D.source a v))

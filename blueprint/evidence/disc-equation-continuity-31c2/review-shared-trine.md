@@ -217,3 +217,23 @@ configuration are unchanged by these repairs.
 | `TrineLiteral.lean` | `9a17d6d2dec1e5cf54e8c5461756952609a5c023bdf7f4bc3d2f500277c246dd` |
 | `Trine.lean` | `9a279f82ec729f8e46ba11f6d304bfd27ae7c3c611db23e68f193533cf4e690a` |
 | `Main.lean` | `fd614567fa81117221a5c4a4c1ac06a6cb852e0ddd9e390893edcb3bbf857702` |
+
+## Reader-definition delta review — 2026-12-08 — source 434d8bd0
+
+The mathematical delta from `b257568b9a8da611a12546bdee798f0de9cc05a5`
+to `434d8bd0df56cb3801b71a0dbe95f986b79d4921` is one additional simplifier
+definition in `Readers.valueReader_eq`:
+`ConformalRetainedDiscSection.readValue`. I independently compared this with
+its original definition in `RetainedNativeDiscMeasuredData.lean`: it is
+exactly the retained tube's `fullBoundedValue` applied through the same
+`sourceEquiv.symm`. The change therefore resolves the displayed base-reader
+definitional equality from run `48171203641`; it changes no source/target,
+pointwise readback statement, hypothesis, or mathematical conclusion.
+
+The reviewed Readers SHA-256 is
+`a3a54fa764993383583233edf41c467cd56f6f561e865dac2f4c05e26a806f9c`.
+The preceding six-module review continues to cover all other shared/trine
+source bytes. Run `48171203641` successfully elaborated Generic and
+TrineData, but the overall build failed before the strict stage. Its archive
+was independently inventoried and rejected as acceptance evidence. The new
+source still requires a successful exact-source fresh build and axiom audit.
