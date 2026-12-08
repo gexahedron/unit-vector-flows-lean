@@ -28183,7 +28183,7 @@
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. Use the literal inverse tube coordinates, their two trace conditions and original end decay. No bound on the weighted norm of y is inferred from C⁰ closeness."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -28193,13 +28193,18 @@
       "statement": "For any sufficiently long retained breaking preglue, every state y in its coordinate region whose literal tube map is a native solution of K satisfies F_b,R(y)=0 in the retained L⁴ target.",
       "needs": [
         "continuation-maps--breaking-uniform-frames",
-        "continuation-analysis--sections"
+        "continuation-analysis--native-local-zeros"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean"
+        "JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean",
+        "JainFirst/Unconditional/ContinuationBreakingZeroReadback/Generic.lean",
+        "JainFirst/Unconditional/ContinuationBreakingZeroReadback/Retained.lean",
+        "JainFirst/Unconditional/ContinuationBreakingZeroReadback/Paper.lean",
+        "JainFirst/Unconditional/ContinuationBreakingZeroReadback/Audit.lean",
+        "JainFirst/Unconditional/ContinuationBreakingZeroReadback/AuditScan.lean"
       ],
-      "evidence": "Open. RetainedNativeChart.physical_residual gives the physical section identity in solution-centred charts. Its extension and reverse zero readback at the continuation preglues remain required.",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. Prove the reverse readback for the actual restored section, including its nonzero centre residual. Forward recovery at the selected correction does not imply this statement."
+      "evidence": "Formalized on 8 Dec 2026 in JainFirst/Unconditional/ContinuationBreakingZeroReadback/. retainedPaperFrames_zeroReadback (Paper.lean:139) proves PaperZeroReadback (Paper.lean:94) for the retained family retainedPaperFrames of continuation-maps--breaking-uniform-frames, for every PaperContinuation problem (all nine constructors), every member, every negative and positive matched pair (w, u) and every R ≥ start, with no hypothesis beyond the parameters of PaperContinuation and 0 ≤ δ. ZeroReadback (Generic.lean:258), clause native: every state of the coordinate region tube.region whose literal tube map is the map of a ContinuationStrip K lower upper input output (the family's K, tracks and full ends) satisfies sectionMap = 0 in StripLp 4; clause smooth: the same for closed-strip smooth maps with a.e. vanishing native K residual. The core sectionMap_eq_zero_of_native (Generic.lean:141), for every FramedSectionAt, goes core_of_native, then the restored physical identity physical_residual_of_restored (Generic.lean:92) (from section_eq, the native coefficient identifications and offset_ae), then the strip equation. sectionMap is the restored section (completed spatial section plus the offset, which is the centre value): spatialSection_eq_neg_offset_of_native (Generic.lean:184). paperZeroReadback (Paper.lean:112) covers every RetainedPaperFrames datum, and the generic theorems cover every FramedSectionAt (raised thresholds, neck-continuous re-selections). Results used: continuation-maps--breaking-uniform-frames; continuation-analysis--native-local-zeros in the widened clause. Builds: leanq receipts of 8 Dec 2026 for all five modules, exit 0; check_receipts.py: all match. Audit.lean (46 guards, every public non-internal declaration) and AuditScan.lean (72 constants) find only propext, Classical.choice and Quot.sound. Independent statement review: referee cbzref with its own compiled check (final theorem applied to ordinary, compactFinal, selectedCompact and selectedMoving, both sides): evidence/continuation-zero-readback-referee.md.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue (in Lean: every PaperContinuation problem, every member of its stored family, every negative and positive matched pair), the original δ (the index δ ≥ 0 of the retained family; consumers instantiate it at the original retained weight), and the same preglue, frames, phase and correction family; only thresholds may increase. Sufficiently long means every neck length R ≥ start of the retained family; no new threshold is introduced. A native solution of K is a ContinuationStrip of the family's K with its tracks and full ends whose map equals the literal tube map; more widely, any state whose literal map is smooth on the closed strip with a.e. vanishing native K residual. The reverse readback is proved for the actual restored section, including its nonzero centre residual; forward recovery is not used."
     },
     {
       "status": "open",

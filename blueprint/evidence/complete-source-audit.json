@@ -27489,9 +27489,10 @@
       ]
     },
     "continuation-maps--breaking-native-zero-readback": {
-      "nodeSha256": "57dec6c12e81707bcbc59dfb4cd3a550ad081c4bf6d7f9d9cdd6cfbdca034976",
+      "nodeSha256": "56bba8bb23d108336e84f49c1960cddc7d5b727280e90dda26f9806d695e13c6",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprintSplit025",
+        "continuationZeroReadback"
       ],
       "sourceChecks": [
         {
@@ -27500,6 +27501,27 @@
           "line": 47,
           "materialHypotheses": "The solution-centred physical residual identity does not supply the preglue reverse readback.",
           "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationBreakingZeroReadback/Paper.lean",
+          "declaration": "retainedPaperFrames_zeroReadback",
+          "line": 139,
+          "materialHypotheses": "A PaperContinuation problem (any of the nine constructors) and a weight δ ≥ 0.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationBreakingZeroReadback/Generic.lean",
+          "declaration": "sectionMap_eq_zero_of_native",
+          "line": 141,
+          "materialHypotheses": "A framed section, a state of its region and a continuation strip of the same K whose map is the tube map.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationBreakingZeroReadback/Paper.lean",
+          "declaration": "paperZeroReadback",
+          "line": 112,
+          "materialHypotheses": "The same for any retained datum of the admissible types.",
+          "role": "proof"
         }
       ]
     },
@@ -60801,7 +60823,12 @@
     "JainFirst/Unconditional/ContinuationBreakingFrames/RotationFrame.lean": "cc9647c3887ba5f718a99120e1684353a88a28db633da6cf7782da306cedcc1d",
     "JainFirst/Unconditional/ContinuationBreakingFrames/SpliceFrames.lean": "cff7011fe836f783433acabda41d3d677709e17c872ffa16123ef0a3dc941b97",
     "JainFirst/Unconditional/ContinuationBreakingFrames/UniformSections.lean": "01b9745c989c9a21e51fb61f9fc04b987486c8302b93e87399a30456a5eb55e1",
-    "JainFirst/Unconditional/ContinuationBreakingFrames/UniformTube.lean": "ef62c8eae086e95c1cfad8ba1ea3edc71f93ff3c337777993af4fb22dc9c64e6"
+    "JainFirst/Unconditional/ContinuationBreakingFrames/UniformTube.lean": "ef62c8eae086e95c1cfad8ba1ea3edc71f93ff3c337777993af4fb22dc9c64e6",
+    "JainFirst/Unconditional/ContinuationBreakingZeroReadback/Generic.lean": "f3495ebfc3fa6ec3eac545e40ec10420b3b36083861534fcfde57f49a78b9253",
+    "JainFirst/Unconditional/ContinuationBreakingZeroReadback/Retained.lean": "c351d4416ebc5a84f9e32dc9532c98b77a3ce68d1024a6a3e2f50888e4df756e",
+    "JainFirst/Unconditional/ContinuationBreakingZeroReadback/Paper.lean": "e7874a91ee92cb9253e45b32fec8586faa1d8986c2630563cbf4d192ff30b6b0",
+    "JainFirst/Unconditional/ContinuationBreakingZeroReadback/Audit.lean": "ef2b82968562970e69692abf10b2b664a92630b336abe0d913a9135ad058f3d5",
+    "JainFirst/Unconditional/ContinuationBreakingZeroReadback/AuditScan.lean": "606f261813acfff59129b717e7407884f8020861d2f20480755e981f11c9219e"
   },
   "stageCoherentCorrections": {
     "date": "2026-12-06",
@@ -61018,8 +61045,8 @@
     "previousRecords": "atomic/history/stationary-index-zero-before.json"
   },
   "statusCounts": {
-    "proved": 595,
-    "open": 192,
+    "proved": 596,
+    "open": 191,
     "conditional": 4
   },
   "trineCoherentCorrections": {
@@ -61748,5 +61775,25 @@
     "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the 28 new modules under JainFirst/Unconditional/ContinuationBreakingFrames/ (check_receipts.py: all match); no sorry, axiom, native_decide or unsafe; enforced axiom guards for every public declaration (Audit: 824 guards) and an exhaustive scan (AuditScan: 1965 constants); only propext, Classical.choice and Quot.sound occur. The referees' compiled checks passed.",
     "newLocalKernelVerification": true,
     "previousRecords": "atomic/history/continuation-breaking-frames-before.json"
+  },
+  "continuationZeroReadback": {
+    "date": "2026-12-08",
+    "request": "Owner, 8 Dec 2026 (standing goal): \"Formalize some more actions (to formalized state) (checking of course that we formalize what is needed for the full formalization of the proof), update blueprint, commit and push.\" The existing Open action continuation-maps--breaking-native-zero-readback is closed as it is recorded; no action is added and none is split. Arrows follow the proof (owner, 7 Dec 2026: \"blueprint should correspond to paper, to the proof, you must know need we arrow or not\").",
+    "actions": [
+      "continuation-maps--breaking-native-zero-readback"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "continuation-maps--breaking-native-zero-readback is Formalized: for the retained frames of every selected continuation problem, member, side and matched pair and every neck length from the start of the family on, every state of the coordinate region whose literal tube map is a native solution of K is a zero of the actual restored section in the L⁴ target. Inputs corrected to the proof: removed continuation-analysis--sections; added continuation-analysis--native-local-zeros.",
+    "arrowsAdded": 0,
+    "statusCountsBefore": {
+      "proved": 595,
+      "open": 192,
+      "conditional": 4
+    },
+    "reviewBasis": "Independent statement referee cbzref with its own compiled check (research/agents/weight_actions/zeroreadback/REFEREE-RECORD.md, tracked copy blueprint/evidence/continuation-zero-readback-referee.md).",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the five new modules under JainFirst/Unconditional/ContinuationBreakingZeroReadback/ (check_receipts.py: all match); no sorry, axiom, native_decide or unsafe; enforced axiom guards for every public non-internal declaration (Audit: 46 guards) and an exhaustive scan (AuditScan: 72 constants); only propext, Classical.choice and Quot.sound occur. The referee's compiled check passed.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/continuation-zero-readback-before.json"
   }
 }
