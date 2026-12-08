@@ -131,6 +131,7 @@ set_option quotPrecheck false
 set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 3600000
+set_option synthInstance.maxHeartbeats 160000
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 local notation "αp" => Ioi (0 : ℝ)

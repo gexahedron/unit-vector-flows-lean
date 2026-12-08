@@ -76,10 +76,12 @@ def target (a : D.gauge.neighborhood) :
 theorem source_base : D.source ⟨a₀,D.gauge.base_mem⟩ = ContinuousLinearEquiv.refl ℝ X₀ :=
   sourceFamilyMap_base Q D.gauge D.weight_nonneg
 
+omit [CompleteSpace E] in
 theorem target_base : D.target ⟨a₀,D.gauge.base_mem⟩ =
     LinearIsometryEquiv.refl ℝ (Lp E 4 (faceConformalMeasure side node a₀.val)) :=
   targetTransport_base side node a₀.property
 
+omit [CompleteSpace E] in
 theorem target_operator_bounds (a : D.gauge.neighborhood) :
     ‖(D.target a).toContinuousLinearEquiv.toContinuousLinearMap‖ ≤ 1 ∧
       ‖(D.target a).symm.toContinuousLinearEquiv.toContinuousLinearMap‖ ≤ 1 :=
@@ -92,6 +94,7 @@ theorem physicalValue_continuous : Continuous (fun a : D.gauge.neighborhood ↦
 
 /-- Both genuine boundary trace constraints and their converses are
 preserved by the gauge underlying the retained completed source map. -/
+omit [CompleteSpace E] in
 theorem boundary_trace_iff (a : D.gauge.neighborhood) (j : Bool) (s : ℝ) (v : E) :
     (D.gauge.gauge a).forward.toFun (s,if j then 1 else 0) v ∈
         (Q a.val).native.chart.planes j s ↔ v ∈ (Q a₀).native.chart.planes j s :=
@@ -113,7 +116,8 @@ theorem exists_local_window :
   let L (a : D.gauge.neighborhood) :=
     (Q a.val).physicalValue.comp (D.source a).toContinuousLinearMap
   let C := ‖L base‖+1
-  have hC : 0 < C := add_pos_of_nonneg_of_pos (norm_nonneg _) zero_lt_one
+  have hC : 0 < C := add_pos_of_nonneg_of_pos
+    (ContinuousLinearMap.opNorm_nonneg (L base)) zero_lt_one
   let U' := U ∩ {a : D.gauge.neighborhood | ‖L a‖ < C}
   have hU' : IsOpen U' := hU.inter (isOpen_lt D.physicalValue_continuous.norm continuous_const)
   have hBase' : base ∈ U' := ⟨hBase,lt_add_one _⟩
