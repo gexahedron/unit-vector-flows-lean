@@ -20,7 +20,7 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationCollaredClass
 
-open Floer GraphTrace Pairwise Pairwise.NativeCylindricalSelectedComparison
+open Floer Pairwise.GraphTrace Pairwise Pairwise.NativeCylindricalSelectedComparison
   Pairwise.NativeContinuationEndpointChain
 
 set_option autoImplicit false

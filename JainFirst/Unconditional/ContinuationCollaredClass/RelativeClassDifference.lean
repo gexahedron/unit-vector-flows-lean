@@ -2,7 +2,8 @@ module
 
 public import JainFirst.Unconditional.ContinuationCollaredClass.ClassIdentification
 
-/-!+# The original class difference for two relative continuation strips
+/-!
+# The original class difference for two relative continuation strips
 
 The interior data, clocks, physical cut sequences and their plateau
 thresholds may all differ. The two cap records and one original chart pair

@@ -38,14 +38,40 @@ def retainedSewnInterval : C(ChordInterval, ChordInterval) :=
 @[simp] theorem retainedSewnInterval_zero : retainedSewnInterval 0 = 0 := by
   change chordParameter (endpointSewnParameter (0 : ℝ)) = 0
   simp only [endpointSewnParameter_zero, chordParameter, projIcc_left]
+  rfl
 
 @[simp] theorem retainedSewnInterval_one : retainedSewnInterval 1 = 1 := by
   change chordParameter (endpointSewnParameter (1 : ℝ)) = 1
   simp only [endpointSewnParameter_one, chordParameter, projIcc_right]
+  rfl
 
 /-- The existing explicit interpolation, retained as a continuous map. -/
 def retainedSewnParameterHomotopy : C(Square, ChordInterval) :=
   ⟨actualSewnParameterHomotopy, continuous_actualSewnParameterHomotopy⟩
+
+private theorem retainedSewnParameterHomotopy_start (t : ChordInterval) :
+    retainedSewnParameterHomotopy (0, t) = t := by
+  simpa only [retainedSewnParameterHomotopy, ContinuousMap.coe_mk,
+    show chordStart = (0 : ChordInterval) from rfl] using
+    actualSewnParameterHomotopy_start t
+
+private theorem retainedSewnParameterHomotopy_finish (t : ChordInterval) :
+    retainedSewnParameterHomotopy (1, t) = retainedSewnInterval t := by
+  simpa only [retainedSewnParameterHomotopy, retainedSewnInterval, ContinuousMap.coe_mk,
+    show chordFinish = (1 : ChordInterval) from rfl] using
+    actualSewnParameterHomotopy_finish t
+
+private theorem retainedSewnParameterHomotopy_lower (τ : ChordInterval) :
+    retainedSewnParameterHomotopy (τ, 0) = 0 := by
+  simpa only [retainedSewnParameterHomotopy, ContinuousMap.coe_mk,
+    show chordStart = (0 : ChordInterval) from rfl] using
+    actualSewnParameterHomotopy_lower τ
+
+private theorem retainedSewnParameterHomotopy_upper (τ : ChordInterval) :
+    retainedSewnParameterHomotopy (τ, 1) = 1 := by
+  simpa only [retainedSewnParameterHomotopy, ContinuousMap.coe_mk,
+    show chordFinish = (1 : ChordInterval) from rfl] using
+    actualSewnParameterHomotopy_upper τ
 
 variable {ι : Type} [Fintype ι] {R : ℝ} {hR : 0 < R}
   (W : NativeCylindricalTestWindow hR)
@@ -142,13 +168,13 @@ def actualCollarEndCorrection (s : ChordInterval) :
       (squareEndParameterHomotopy retainedSewnParameterHomotopy s))
     (fun τ ↦ by
       change actualCollaredSquare W hclock u L hLower
-        (s, actualSewnParameterHomotopy (τ, 0)) ∈ _
-      rw [actualSewnParameterHomotopy_lower]
+        (s, retainedSewnParameterHomotopy (τ, 0)) ∈ _
+      rw [retainedSewnParameterHomotopy_lower]
       exact actualCollaredSquare_lower_mem W hclock u L hLower s)
     (fun τ ↦ by
       change actualCollaredSquare W hclock u L hLower
-        (s, actualSewnParameterHomotopy (τ, 1)) ∈ _
-      rw [actualSewnParameterHomotopy_upper]
+        (s, retainedSewnParameterHomotopy (τ, 1)) ∈ _
+      rw [retainedSewnParameterHomotopy_upper]
       exact actualCollaredSquare_upper_mem W hclock u L U hLower hUpper s)
 
 /-- Exact comparison with the unflattened original collar.  Both explicit
@@ -163,9 +189,9 @@ theorem actualSewnWholeClass_eq_original_add_endCorrections :
     (actualCollaredSquare_lower_mem W hclock u L hLower)
     (actualCollaredSquare_upper_mem W hclock u L U hLower hUpper)
     retainedSewnInterval retainedSewnInterval_zero retainedSewnInterval_one
-    retainedSewnParameterHomotopy actualSewnParameterHomotopy_start
-    actualSewnParameterHomotopy_finish actualSewnParameterHomotopy_lower
-    actualSewnParameterHomotopy_upper
+    retainedSewnParameterHomotopy retainedSewnParameterHomotopy_start
+    retainedSewnParameterHomotopy_finish retainedSewnParameterHomotopy_lower
+    retainedSewnParameterHomotopy_upper
 
 /-- Interior continuation data and the interior clock may vary. Equal
 endpoint clock values and the original full ordered ends identify both
@@ -192,12 +218,16 @@ theorem actualSewnWholeClass_sub_eq_original_of_endClocks
     (actualCollaredSquare_lower_mem W hclock' v L hLower')
     (actualCollaredSquare_upper_mem W hclock' v L U hLower' hUpper')
     _ _ retainedSewnInterval retainedSewnInterval_zero retainedSewnInterval_one
-    retainedSewnParameterHomotopy actualSewnParameterHomotopy_start
-    actualSewnParameterHomotopy_finish actualSewnParameterHomotopy_lower
-    actualSewnParameterHomotopy_upper
+    retainedSewnParameterHomotopy retainedSewnParameterHomotopy_start
+    retainedSewnParameterHomotopy_finish retainedSewnParameterHomotopy_lower
+    retainedSewnParameterHomotopy_upper
   · intro t
+    change actualCollaredSquare W hclock u L hLower (chordStart, t) =
+      actualCollaredSquare W hclock' v L hLower' (chordStart, t)
     rw [actualCollaredSquare_output, actualCollaredSquare_output, hStart]
   · intro t
+    change actualCollaredSquare W hclock u L hLower (chordFinish, t) =
+      actualCollaredSquare W hclock' v L hLower' (chordFinish, t)
     rw [actualCollaredSquare_input, actualCollaredSquare_input, hFinish]
 
 /-- The original full ordered ends suffice to cancel the correction
