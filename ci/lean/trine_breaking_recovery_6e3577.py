@@ -133,18 +133,78 @@ def termination(signum, _frame):
 def process_identity(pid):
     p = Path("/proc") / str(pid)
     try:
-        if p.stat().st_uid != os.getuid():
+        # Nondumpable tasks may have root-owned proc directories. The status UID
+        # fields, not directory ownership, determine whether a task is ours.
+        status = (p / "status").read_text()
+        uid_line = next(line for line in status.splitlines() if line.startswith("Uid:"))
+        uids = [int(value) for value in uid_line.split()[1:]]
+        if len(uids) != 4:
+            raise ValueError(f"Invalid process UID metadata for PID {pid}")
+        if os.getuid() not in uids:
             return None
         value = (p / "stat").read_text()
         fields = value[value.rfind(")") + 2:].split()
-        return {"pid": pid, "start_ticks": int(fields[19]), "state": fields[0]}
+        return {"pid": pid, "start_ticks": int(fields[19]), "state": fields[0],
+                "uids": uids}
     except (FileNotFoundError, ProcessLookupError):
         return None
 
 
-def tagged_processes(tag):
+def process_baseline():
+    """Snapshot identities before the new random tag can reach any child."""
+    identities = {}
+    for directory in Path("/proc").iterdir():
+        if directory.name.isdigit():
+            identity = process_identity(int(directory.name))
+            if identity is not None:
+                identities[str(identity["pid"])] = identity["start_ticks"]
+    return {"schema": "trine-process-baseline/v1", "uid": os.getuid(),
+            "captured_monotonic": time.monotonic(), "identities": identities}
+
+
+def validate_baseline(baseline):
+    if (baseline.get("schema") != "trine-process-baseline/v1"
+            or baseline.get("uid") != os.getuid()
+            or not isinstance(baseline.get("captured_monotonic"), (int, float))
+            or baseline["captured_monotonic"] < 0
+            or not isinstance(baseline.get("identities"), dict)):
+        raise ValueError("Invalid pre-tag process baseline")
+    for pid, start in baseline["identities"].items():
+        if (not isinstance(pid, str) or not pid.isdigit() or int(pid) <= 0
+                or type(start) is not int or start < 0):
+            raise ValueError("Invalid baseline PID/start-time identity")
+    return baseline
+
+
+def phase_baseline(record):
+    baseline = validate_baseline(record["process_baseline"])
+    if (record["schema"] != "trine-bounded-process/v2"
+            or baseline["captured_monotonic"] > record["started_monotonic"]):
+        raise ValueError("Baseline was not recorded before the phase tag")
+    return baseline
+
+
+def unreadable_process_reason(before, after, baseline):
+    """Classify a denied environ read without trusting PID alone."""
+    validate_baseline(baseline)
+    if after is None:
+        return "gone-or-no-longer-same-user"
+    if (before["pid"], before["start_ticks"]) != (after["pid"], after["start_ticks"]):
+        return "identity-changed-during-read"
+    if after["state"] in {"Z", "X", "x"}:
+        return "non-writing-dead-task"
+    if baseline["identities"].get(str(after["pid"])) == after["start_ticks"]:
+        return "exact-pre-tag-baseline-identity"
+    raise RuntimeError(
+        "Cannot inspect new live same-user process "
+        f"pid={after['pid']} start_ticks={after['start_ticks']} state={after['state']}"
+    )
+
+
+def tagged_processes(tag, baseline, observations=None):
     if not TAG_PATTERN.fullmatch(tag):
         raise ValueError("Invalid exact process tag")
+    validate_baseline(baseline)
     target = (TAG_VARIABLE + "=" + tag).encode()
     result = []
     for directory in Path("/proc").iterdir():
@@ -158,9 +218,19 @@ def tagged_processes(tag):
             environment = (directory / "environ").read_bytes()
         except (FileNotFoundError, ProcessLookupError):
             continue
-        except PermissionError as error:
-            # A same-user process we cannot inspect makes quiescence uncertain.
-            raise RuntimeError(f"Cannot inspect same-user process {pid}") from error
+        except PermissionError:
+            after = process_identity(pid)
+            diagnostic = {"before": before, "after": after}
+            try:
+                diagnostic["reason"] = unreadable_process_reason(before, after, baseline)
+            except RuntimeError:
+                diagnostic["reason"] = "new-live-unreadable-refused"
+                raise
+            finally:
+                if observations is not None:
+                    key = f"{pid}:{before['start_ticks']}:{diagnostic['reason']}"
+                    observations[key] = diagnostic
+            continue
         after = process_identity(pid)
         if (after and before["start_ticks"] == after["start_ticks"]
                 and target in environment.split(b"\0")):
@@ -184,13 +254,13 @@ def signal_identity(identity, signum):
         os.close(descriptor)
 
 
-def stop_tag(tag, grace=30.0, kill_grace=10.0):
+def stop_tag(tag, baseline, grace=30.0, kill_grace=10.0, observations=None):
     """Only exact-tag processes; verify PID creation time again before a signal."""
     events = []
     deadline = time.monotonic() + grace
     signaled = set()
     while True:
-        current = tagged_processes(tag)
+        current = tagged_processes(tag, baseline, observations)
         if not current:
             break
         for identity in current:
@@ -204,7 +274,7 @@ def stop_tag(tag, grace=30.0, kill_grace=10.0):
         time.sleep(0.2)
     deadline = time.monotonic() + kill_grace
     while True:
-        current = tagged_processes(tag)
+        current = tagged_processes(tag, baseline, observations)
         if not current:
             break
         for identity in current:
@@ -215,24 +285,26 @@ def stop_tag(tag, grace=30.0, kill_grace=10.0):
         time.sleep(0.2)
     # A second empty observation prevents treating a single racy scan as a gate.
     time.sleep(0.2)
-    if tagged_processes(tag):
+    if tagged_processes(tag, baseline, observations):
         raise RuntimeError("Tagged descendants appeared after cleanup")
     return events
 
 
 def supervise(argv, phase, budget, registry, grace=30.0, kill_grace=10.0):
     run, attempt = env_identity()
+    baseline = process_baseline()  # Must precede UUID generation and Popen.
     tag = f"6e3577:{run}:{attempt}:{phase}:{uuid.uuid4().hex}"
     env = os.environ.copy()
     env.pop("GH_TOKEN", None)
     env.pop("GITHUB_TOKEN", None)
     env[TAG_VARIABLE] = tag
     record = {
-        "schema": "trine-bounded-process/v1", "source_commit": SOURCE,
+        "schema": "trine-bounded-process/v2", "source_commit": SOURCE,
         "run_id": run, "run_attempt": attempt, "phase": phase, "tag": tag,
         "argv": [str(x) for x in argv], "budget_seconds": max(0.0, budget),
         "started_unix": time.time(), "started_monotonic": time.monotonic(),
         "status": "starting", "acceptance": "none", "quiescent": False,
+        "process_baseline": baseline, "process_scan_observations": {},
     }
     # Persist the tag before starting a process, so a later always-step can clean
     # up even if this supervisor itself receives a hard kill.
@@ -254,7 +326,8 @@ def supervise(argv, phase, budget, registry, grace=30.0, kill_grace=10.0):
             except subprocess.TimeoutExpired:
                 timed_out = True
             # A zero-exit parent with surviving writers is not a complete build.
-            orphaned = code == 0 and bool(tagged_processes(tag))
+            orphaned = code == 0 and bool(tagged_processes(
+                tag, baseline, record["process_scan_observations"]))
     except BaseException as error:
         interrupted = error
         record["interruption"] = type(error).__name__
@@ -262,7 +335,8 @@ def supervise(argv, phase, budget, registry, grace=30.0, kill_grace=10.0):
         try:
             # Signal each exact-tag identity once. The Python build leader is
             # included directly; the child entry equips fresh with its handler.
-            record["cleanup_signals"] = stop_tag(tag, grace, kill_grace)
+            record["cleanup_signals"] = stop_tag(
+                tag, baseline, grace, kill_grace, record["process_scan_observations"])
             if proc is not None:
                 code = proc.wait(timeout=5)
             record["quiescent"] = True
@@ -341,6 +415,7 @@ def child(phase):
             or record["source_commit"] != SOURCE or record["run_id"] != run
             or record["run_attempt"] != attempt or record["phase"] != phase):
         raise ValueError("Child process tag differs from its same-job phase registry")
+    phase_baseline(record)
     # runpy leaves original bytes, __file__, CLI, module ordering and proof options
     # intact. This handler adds graceful unwinding to the original fresh driver.
     source_guard()
@@ -581,7 +656,7 @@ def require_quiescence(value):
 def quiesce():
     source_guard()
     same_job()
-    result = {"schema": "trine-quiescence/v1", "source_commit": SOURCE,
+    result = {"schema": "trine-quiescence/v2", "source_commit": SOURCE,
               "quiescent": False, "acceptance": "none", "phases": {}}
     try:
         run, attempt = env_identity()
@@ -593,11 +668,16 @@ def quiesce():
             if (record["source_commit"] != SOURCE or record["run_id"] != run
                     or record["run_attempt"] != attempt or record["phase"] != phase_name):
                 raise ValueError("Unexpected cleanup registry identity")
-            result["phases"][phase_name] = {"tag": record["tag"],
-                                           "signals": stop_tag(record["tag"])}
+            baseline = phase_baseline(record)
+            receipt = {"tag": record["tag"], "process_baseline": baseline,
+                       "process_scan_observations": {}}
+            result["phases"][phase_name] = receipt
+            receipt["signals"] = stop_tag(
+                record["tag"], baseline, observations=receipt["process_scan_observations"])
         result["borrowed_links"] = cleanup_recorded_links()
         for record in result["phases"].values():
-            if tagged_processes(record["tag"]):
+            if tagged_processes(record["tag"], record["process_baseline"],
+                                record["process_scan_observations"]):
                 raise RuntimeError("A tagged process remained after cleanup")
         result["quiescent"] = True
     finally:
@@ -612,8 +692,20 @@ def checkpoint_gate():
     source_guard()
     value = read(RECORDS / "quiescence.json")
     require_quiescence(value)
-    for phase_record in value["phases"].values():
-        if tagged_processes(phase_record["tag"]):
+    if value["schema"] != "trine-quiescence/v2":
+        raise ValueError("Checkpoint requires baseline-bound quiescence")
+    run, attempt = env_identity()
+    for phase_name, phase_record in value["phases"].items():
+        if phase_name not in {"incremental", "fresh"}:
+            raise ValueError("Unknown cleanup phase")
+        original = read(RECORDS / (phase_name + ".json"))
+        baseline = phase_baseline(original)
+        if (original["source_commit"] != SOURCE or original["run_id"] != run
+                or original["run_attempt"] != attempt or original["phase"] != phase_name
+                or phase_record["tag"] != original["tag"]
+                or phase_record["process_baseline"] != baseline):
+            raise ValueError("Checkpoint baseline differs from original phase registry")
+        if tagged_processes(phase_record["tag"], baseline):
             raise ValueError("Cache/checkpoint admission revoked: new tagged process")
 
 
@@ -698,6 +790,36 @@ def self_test():
     os.environ.setdefault("GITHUB_RUN_ID", "0")
     os.environ.setdefault("GITHUB_RUN_ATTEMPT", "1")
     checks = []
+    # Deterministic negative fixtures exercise the actual denied-read classifier.
+    # A real denied process is host-dependent, so no permission failure is faked
+    # into a positive result: both unsafe cases below must raise.
+    sample = {"pid": 123456, "start_ticks": 100, "state": "S",
+              "uids": [os.getuid()] * 4}
+    fixture_baseline = {"schema": "trine-process-baseline/v1", "uid": os.getuid(),
+                        "captured_monotonic": 0.0, "identities": {"123456": 100}}
+    if unreadable_process_reason(sample, sample, fixture_baseline) != "exact-pre-tag-baseline-identity":
+        raise AssertionError("Exact pre-existing identity was not recognized")
+    checks.append("exact pre-tag unreadable identity is excluded")
+    new_identity = dict(sample, pid=123457)
+    reused_identity = dict(sample, start_ticks=101)
+    for identity in (new_identity, reused_identity):
+        try:
+            unreadable_process_reason(identity, identity, fixture_baseline)
+        except RuntimeError:
+            pass
+        else:
+            raise AssertionError("New or PID-reused live unreadable task was admitted")
+    checks.append("new live unreadable and baseline PID reuse both fail closed")
+    expected = [
+        (None, "gone-or-no-longer-same-user"),
+        (dict(sample, start_ticks=101), "identity-changed-during-read"),
+        (dict(sample, state="Z"), "non-writing-dead-task"),
+        (dict(sample, state="X"), "non-writing-dead-task"),
+    ]
+    for after, reason in expected:
+        if unreadable_process_reason(sample, after, fixture_baseline) != reason:
+            raise AssertionError("Denied-read identity recheck classification failed")
+    checks.append("gone reused zombie and dead denied-read rechecks classified")
     with tempfile.TemporaryDirectory() as directory:
         directory = Path(directory)
         sentinel_env = os.environ.copy()
@@ -720,7 +842,7 @@ def self_test():
             record = read(normal)
             if code != 0 or record["status"] != "completed" or not record["quiescent"]:
                 raise AssertionError("Tiny normal child failed")
-            if tagged_processes(record["tag"]):
+            if tagged_processes(record["tag"], phase_baseline(record)):
                 raise AssertionError("Normal child left tagged processes")
             checks.append("normal child completes with zero-tagged-process receipt")
 
@@ -758,7 +880,7 @@ def self_test():
                              "selftest", 1.0, detached, 0.5, 3)
             record = read(detached)
             if (code != 124 or not grand_started.is_file() or not record["quiescent"]
-                    or tagged_processes(record["tag"])
+                    or tagged_processes(record["tag"], phase_baseline(record))
                     or not any(e["signal"] == "SIGKILL" for e in record["cleanup_signals"])):
                 raise AssertionError("Detached TERM-ignoring tagged grandchild survived")
             if sentinel.poll() is not None:
@@ -795,7 +917,7 @@ def self_test():
             if sentinel.poll() is None:
                 sentinel.terminate()
             sentinel.wait(timeout=5)
-    result = {"schema": "trine-recovery-self-tests/v1", "checks": checks,
+    result = {"schema": "trine-recovery-self-tests/v2", "checks": checks,
               "status": "passed", "scope": "process supervisor only; no Lean proof acceptance"}
     write(RECORDS / "self-tests.json", result)
     print(json.dumps(result, sort_keys=True))

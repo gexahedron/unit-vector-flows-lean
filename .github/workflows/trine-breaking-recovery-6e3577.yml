@@ -37,7 +37,7 @@ jobs:
         shell: bash
         run: |
           export HELPER_PATH="$RUNNER_TEMP/trine-breaking-recovery-6e3577.py"
-          gh api repos/gexahedron/unit-vector-flows-lean/git/blobs/d6dcfaba2231e265d3c69e93dc8a68b98118b05f > "$RUNNER_TEMP/trine-recovery-helper-response.json"
+          gh api repos/gexahedron/unit-vector-flows-lean/git/blobs/a6bb3120ae86aa7b26287742c4cdb8e1bd6ae2a0 > "$RUNNER_TEMP/trine-recovery-helper-response.json"
           python3 - <<'PY'
           import base64
           import hashlib
@@ -45,11 +45,11 @@ jobs:
           import os
           from pathlib import Path
           response = json.loads((Path(os.environ['RUNNER_TEMP']) / 'trine-recovery-helper-response.json').read_text())
-          if response['encoding'] != 'base64' or response['sha'] != 'd6dcfaba2231e265d3c69e93dc8a68b98118b05f':
+          if response['encoding'] != 'base64' or response['sha'] != 'a6bb3120ae86aa7b26287742c4cdb8e1bd6ae2a0':
               raise SystemExit('Unexpected supervisor object')
           content = base64.b64decode(response['content'].replace('\n', ''), validate=True)
           blob = hashlib.sha1(b'blob ' + str(len(content)).encode() + b'\0' + content).hexdigest()
-          if blob != 'd6dcfaba2231e265d3c69e93dc8a68b98118b05f' or hashlib.sha256(content).hexdigest() != '3d7efa3aa9c12134cb2031e8b7569626927ac8b4848d29ab24a66114157777ee':
+          if blob != 'a6bb3120ae86aa7b26287742c4cdb8e1bd6ae2a0' or hashlib.sha256(content).hexdigest() != 'f215c3551cad31b3174f40c0250fc583eef3d67cc38df2a9839b8ea710e41a67':
               raise SystemExit('Supervisor bytes do not match reviewed pins')
           Path(os.environ['HELPER_PATH']).write_bytes(content)
           print(json.dumps({'helper_git_blob': blob, 'helper_sha256': hashlib.sha256(content).hexdigest(), 'bytes': len(content)}))
