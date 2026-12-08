@@ -6,6 +6,34 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 
 Lean formalization of *S²-flows on bridgeless graphs*.
 
+<!-- BEGIN actual-collared-class-c70e -->
+The actual collared continuation class is now identified for the same retained
+strip, full-product collar, endpoint charts, literal caps and exhausting cuts.
+Every sufficiently late capped window has the class of the original whole
+collared square plus the explicit positive-end correction minus the
+negative-end correction. These corrections cancel between strips with the
+same complete ordered ends and equal endpoint clock values, even when their
+interior continuation data and clocks differ.
+
+The concrete one-way and literal relative applications retain the original
+datum and packet weight, both independent parameters and every nonnegative
+neck, including zero. The original class-identification action becomes
+**Conditional** on exactly the selected-family prerequisite already recorded
+by endpoint-caps. Its statement and all three incoming arrows are unchanged.
+The original-family finite-face question remains open; this step does not
+require a paper amendment or establish the downstream index and area identities.
+
+All 16 implementation roots and the Audit passed fresh strict checks; the
+exhaustive audit covers 469 actual-origin declarations and 127 required public
+heads with only `propext`, `Classical.choice` and `Quot.sound`. Independent
+mathematical, executable and full-byte certificate reviews passed. The frozen
+proof commit also passed GitHub Lean CI.
+[Proof and scope](blueprint/evidence/collared-class-c70e.md) ·
+[Verification](blueprint/evidence/collared-class-c70e/verification.json) ·
+[Reproducible certificate](blueprint/evidence/collared-class-c70e/build-certificate/README.md) ·
+[PR #117](https://github.com/gexahedron/unit-vector-flows-lean/pull/117).
+<!-- END actual-collared-class-c70e -->
+
 <!-- BEGIN actual-continuation-endpoint-attachments-19401 -->
 The actual continuation endpoint contribution constructs the full-product caps for the same one-way strips and the literal relative family at every nonnegative neck and both independent parameters. It retains the original datum, packet weight, selected families and base parameters, complete chord paths, charts and cuts. A common transverse reparametrization attaches those caps to a globally smooth finite window of the actual collared strip. The signed smooth ambient chain has exactly those three physical pieces, labelled sides and complete seam cancellation.
 
