@@ -58,7 +58,10 @@ theorem local_index_eq_of_certified
     0 (fun _ ↦ input) (fun _ ↦ output) (fun _ ↦ u)
     (fun _ ↦ K.localSystem.transport u) (fun _ ↦ K.localSystem.index u)
     (fun _ ↦ K.localSystem.certified u) (fun _ ↦ K.localSystem.hasIndex u)
-    rfl (fun i ↦ i.elim0) rfl (by simp only [Fin.sum_univ_one])
+    rfl (fun i ↦ i.elim0) rfl (by
+      change u.polygonClass = ∑ _i : Fin 1, u.polygonClass
+      simp only [Fin.sum_univ_one])
+  change m = ∑ _i : Fin 1, K.localSystem.index u at h
   simpa only [Fin.sum_univ_one] using h.symm
 
 /-- The retained relative law fixes the original energy of a same-ended
@@ -206,10 +209,16 @@ theorem ProfileAccounting.index_two_of_one
     ∀ i, K.localSystem.index (p i).strip = 2 := by
   subst N
   have hSum : K.localSystem.index (p 0).strip = 2 := by
-    simpa only [Fin.sum_univ_one] using H.index_sum
+    have h := H.index_sum
+    change (∑ i : Fin 1, K.localSystem.index (p i).strip) = 2 at h
+    simpa only [Fin.sum_univ_one] using h
   intro i
-  have hi : i = 0 := Subsingleton.elim _ _
-  simpa only [hi] using hSum
+  have hi : i = 0 := by
+    apply Fin.ext
+    have hi_lt := i.isLt
+    omega
+  rw [hi]
+  exact hSum
 
 /-- With two supplied profiles, positivity and the exact sum give index
 one for each of those same filled strips. -/
@@ -222,7 +231,9 @@ theorem ProfileAccounting.index_one_of_two
     ∀ i, K.localSystem.index (p i).strip = 1 := by
   subst N
   have hSum : K.localSystem.index (p 0).strip + K.localSystem.index (p 1).strip = 2 := by
-    simpa only [Fin.sum_univ_two] using H.index_sum
+    have h := H.index_sum
+    change (∑ i : Fin 2, K.localSystem.index (p i).strip) = 2 at h
+    simpa only [Fin.sum_univ_two] using h
   have h₀ := H.index_positive 0
   have h₁ := H.index_positive 1
   intro i
