@@ -124,7 +124,11 @@ theorem ordinary_preglue_difference_decay
     obtain ⟨C, R, hC, hR, h⟩ := hJets w out k
     refine ⟨C, R, hC, hR, ?_⟩
     intro z hz hs
-    simpa only [ite_self, Pi.sub_apply, Prod.mk.eta] using h z.1 z.2 hz hs
+    have hSub (a b : Point → (Dart E → Vec3)) :
+        a - b = (fun y ↦ a y - b y) := by
+      funext y
+      simp only [Pi.sub_apply]
+    simpa only [hSub, ite_self, Prod.mk.eta] using h z.1 z.2 hz hs
 
 end Ordinary
 
@@ -174,7 +178,11 @@ theorem trine_preglue_difference_decay
     obtain ⟨C, R, hC, hR, h⟩ := hJets out k
     refine ⟨C, R, hC, hR, ?_⟩
     intro z hz hs
-    simpa only [ite_self, Pi.sub_apply, Prod.mk.eta] using h z.1 z.2 hz hs
+    have hSub (a b : Point → (Fin 3 → Vec3)) :
+        a - b = (fun y ↦ a y - b y) := by
+      funext y
+      simp only [Pi.sub_apply]
+    simpa only [hSub, ite_self, Prod.mk.eta] using h z.1 z.2 hz hs
 
 end Trine
 

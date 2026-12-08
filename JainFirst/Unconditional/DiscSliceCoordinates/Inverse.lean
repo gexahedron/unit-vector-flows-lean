@@ -89,14 +89,16 @@ theorem exists_ordinary_smooth_inverse_fields
         ‖w-v‖ ≤ U.bound * dist (S.tube (z,w)) (S.tube (z,v)) := by
     dsimp only [S,Q,RetainedJointOriginalDiscW.ordinaryMeasured,
       RetainedNativeDiscSection.withConformalMeasure]
-    simpa only [← dist_eq_norm,mixedReadout_inclusion_dist] using
+    simpa only [← dist_eq_norm,StageRegularity.mixedReadout_inclusion_dist] using
       U.ordinaryInverse ⟨stage,c⟩ node ε hε z hz v hv w hw
   have hCover (z : Point) (hz : z ∈ Floer.closedStrip) (y : OP)
       (hy : dist y (S.tube (z,0)) < η) :
       ∃ v ∈ ball (0 : OF) (U.radius/2), S.tube (z,v) = y := by
-    obtain ⟨v,hv,he,_,_⟩ := hUse δ Q.chart.planes S z hz hRad
-      (fun v hv ↦ by simpa only [sub_zero] using
-        hPair z hz 0 (mem_ball_self U.radius_pos) v hv) y hy
+    have hRadial (v : OF) (hv : v ∈ ball (0 : OF) U.radius) :
+        dist (S.tube (z,v)) (S.tube (z,0)) ≤ U.bound * ‖v‖ ∧
+          ‖v‖ ≤ U.bound * dist (S.tube (z,v)) (S.tube (z,0)) := by
+      simpa only [sub_zero] using hPair z hz 0 (mem_ball_self U.radius_pos) v hv
+    obtain ⟨v,hv,he,_,_⟩ := hUse δ Q.chart.planes S z hz hRad hRadial y hy
     exact ⟨v,hv,he⟩
   intro q hq hNear
   obtain ⟨ξ,hContinuous,hξ⟩ := exists_continuous_spatial_inverse_field S
@@ -170,9 +172,11 @@ theorem exists_trine_smooth_inverse_fields
   have hCover (z : Point) (hz : z ∈ Floer.closedStrip) (y : TP)
       (hy : dist y (S.tube (z,0)) < η) :
       ∃ v ∈ ball (0 : TF) (U.radius/2), S.tube (z,v) = y := by
-    obtain ⟨v,hv,he,_,_⟩ := hUse δ Q.chart.planes S z hz hRad
-      (fun v hv ↦ by simpa only [sub_zero] using
-        hPair z hz 0 (mem_ball_self U.radius_pos) v hv) y hy
+    have hRadial (v : TF) (hv : v ∈ ball (0 : TF) U.radius) :
+        dist (S.tube (z,v)) (S.tube (z,0)) ≤ U.bound * ‖v‖ ∧
+          ‖v‖ ≤ U.bound * dist (S.tube (z,v)) (S.tube (z,0)) := by
+      simpa only [sub_zero] using hPair z hz 0 (mem_ball_self U.radius_pos) v hv
+    obtain ⟨v,hv,he,_,_⟩ := hUse δ Q.chart.planes S z hz hRad hRadial y hy
     exact ⟨v,hv,he⟩
   intro q hq hNear
   obtain ⟨ξ,hContinuous,hξ⟩ := exists_continuous_spatial_inverse_field S

@@ -72,7 +72,7 @@ theorem coordinate_firstJet_decay_of_compact_readback
         fderivWithin ℝ ξ closedStrip z (0, 1))‖ ≤
           B * Real.exp (-(rate * |z.1|)) := by
   have hLimit : Tendsto (fun t : ℝ ↦ C * Real.exp (-rate * t)) atTop (𝓝 0) := by
-    simpa only [Function.comp_apply, mul_zero, neg_mul] using
+    simpa only [Function.comp_apply, id_eq, mul_zero, neg_mul] using
       (Real.tendsto_exp_neg_atTop_nhds_zero.comp
         (tendsto_id.const_mul_atTop hRate)).const_mul C
   obtain ⟨N, hN⟩ := eventually_atTop.1

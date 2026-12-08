@@ -37,6 +37,7 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 include I in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 /-- Compactness and the actual boundaryless atlas give a uniform
 connected-neighbourhood modulus for the whole ambient target. -/
 theorem ambient_uniformlyLocallyConnected [CompactSpace M] :
@@ -91,6 +92,7 @@ theorem exists_uniform_spatial_inverse_radius
   · intro v' hv' hvEq'
     exact (T.tube_injective z) hv' hvT (hvEq'.trans hvEq.symm)
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
 /-- The genuine fibre inverse inequality gives continuity of any
 already recovered coordinate field, including at the physical strip
 boundary. No first derivative or Sobolev bound is assumed here. -/
@@ -124,6 +126,7 @@ theorem continuousOn_spatial_inverse_field
   filter_upwards [self_mem_nhdsWithin] with z' hz'
   simpa only [hRead z' hz'] using hLip z' hz' (ξ z) (hξ z hz) (ξ z') (hξ z' hz')
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
 /-- Pointwise physical inverse existence supplies one global field in
 the actual tube. It is continuous and has a value bound in terms of
 the original compactified-map distance. -/
