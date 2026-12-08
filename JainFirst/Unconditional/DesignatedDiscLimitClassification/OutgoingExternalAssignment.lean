@@ -1,6 +1,6 @@
 module
 
-public import JainFirst.Unconditional.DiscLimits.Rerooting
+public import JainFirst.Unconditional.DiscLimits.RootedLimits
 import all JainFirst.Floer.GeometricCounts
 
 /-! Read the literal output chord at the root of the same full quotient,

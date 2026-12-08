@@ -1,8 +1,8 @@
 module
 
 public import JainFirst.Unconditional.DesignatedDiscLimitClassification.NativePruning
-public import JainFirst.Unconditional.DiscLimits.Rerooting
-import all JainFirst.Unconditional.DiscLimits.Rerooting
+public import JainFirst.Unconditional.DiscLimits.RootedLimits
+import all JainFirst.Unconditional.DiscLimits.RootedLimits
 
 /-! The existing full-building quotient is rooted. Only when the
 actual main component is the root can this exact representative be
