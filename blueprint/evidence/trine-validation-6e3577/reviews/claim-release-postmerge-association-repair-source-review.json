@@ -1,0 +1,282 @@
+{
+  "schema": "trine-equation-claim-release-source-review-addendum/v1",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "reviewer": "independent-final-integration-review",
+  "observed_at_utc": "2026-12-08 07:39:32 UTC",
+  "decision": "PASS_POSTMERGE_ASSOCIATION_REPAIR_AND_FRESH_CLAIM_PINS",
+  "source_only": true,
+  "prior_source_review": {
+    "git_blob_sha": "152db33a836cc3d3335efdf37c6dcfc266d8875f",
+    "sha256": "5e4064b7a3d73271aa7700249b91ef6d8f207bb5204805c185afb8548460973e",
+    "bytes": 9124
+  },
+  "diagnosed_runtime_failure": {
+    "git_blob_sha": "22de1b005b2eae910abde41bda780f209eb77d0e",
+    "sha256": "c4706eb0211bd61985238874808b9572fcf67a16c78c42d8dc33117377d4ebfe",
+    "bytes": 2624,
+    "run": 48011669322,
+    "attempt": 1,
+    "job": 147290817610,
+    "object_write_gate_never_reached": true
+  },
+  "controller": {
+    "path": "tools/review/trine_release_equation_claim_6e3577.py",
+    "git_blob_sha": "b426baf824c48f080e4f11392bf7e8773d750149",
+    "sha256": "2fed57ace8feec4a910f31608a34882b597d9740fcab19d818c2af51927c2e59",
+    "bytes": 27954
+  },
+  "workflow": {
+    "path": ".github/workflows/trine-integrate-objects-6e3577.yml",
+    "git_blob_sha": "ee1f0ed6d6ff897725f13c72f35c49932003a9e8",
+    "sha256": "6df9b0b5670e7b6e5e1a3a69c9c3500fb44aaae045a885900d4ab4da0dbceb78",
+    "bytes": 2486
+  },
+  "mechanical_source_diff": {
+    "controller": [
+      {
+        "oldLine": 34,
+        "newLine": 34,
+        "removed": [
+          "  \"currentCommit\": \"5dd875e0a1dd6e4b77ce7448c290ff82cf9e3731\",",
+          "  \"currentTree\": \"bac9af3bf64e13137d7d61ee904399b8c33831c9\","
+        ],
+        "added": [
+          "  \"currentCommit\": \"ab21d12420f528cdf964a038b4bc7ddb8d399987\",",
+          "  \"currentTree\": \"3b47b418d68289eef3a7d715753ee2fb19c1a08d\","
+        ]
+      },
+      {
+        "oldLine": 38,
+        "newLine": 38,
+        "removed": [
+          "    \"gitBlobSha\": \"e7015fc108d6621b36e3c3708d726949498b9d3b\",",
+          "    \"sha256\": \"ca4d9261ffcd8867860bd0274860ea22dfb4ffd49f9ff589faf1aff67701fc16\",",
+          "    \"bytes\": 278183"
+        ],
+        "added": [
+          "    \"gitBlobSha\": \"e8af70a01f4e65ae7e7e1a18f53eea15fae0eb97\",",
+          "    \"sha256\": \"9f5c408624ce7ea979671017627d1649eae6147a8da3dfb47cdad3d51088b3e8\",",
+          "    \"bytes\": 278838"
+        ]
+      },
+      {
+        "oldLine": 43,
+        "newLine": 43,
+        "removed": [
+          "    \"sha256\": \"253d0810c22ce0edf99aeb98f7601451c0e3505c14f385368466d56ccc4809d1\",",
+          "    \"bytes\": 277688"
+        ],
+        "added": [
+          "    \"sha256\": \"984eeb15853a08787651637f4fb4a6301a946b357b155a0922348c1d69d8319c\",",
+          "    \"bytes\": 278343"
+        ]
+      },
+      {
+        "oldLine": 310,
+        "newLine": 310,
+        "removed": [
+          "            and any(p[\"number\"] == 106 and p[\"head\"][\"sha\"] == PUBLICATION_HEAD",
+          "                    for p in run[\"pull_requests\"]), \"Exact final publication CI has not succeeded\")"
+        ],
+        "added": [
+          "            and run[\"repository\"][\"full_name\"] == run[\"head_repository\"][\"full_name\"] == REPO,",
+          "            \"Exact final publication CI has not succeeded\")",
+          "    # The exact merged PR is authenticated above. Its run association may be empty after merge.",
+          "    associations = run[\"pull_requests\"]",
+          "    require(isinstance(associations, list) and",
+          "            (not associations or any(p[\"number\"] == 106 and p[\"head\"][\"sha\"] == PUBLICATION_HEAD",
+          "                                     for p in associations)),",
+          "            \"Final CI is associated with a different publication PR\")"
+        ]
+      },
+      {
+        "oldLine": 330,
+        "newLine": 336,
+        "removed": [],
+        "added": [
+          "    checkout = next(binding[\"expected\"] for binding in PINS[\"finalReviewBindings\"]",
+          "                    if binding[\"path\"] == [\"source\", \"logged_checkout_and_plan_commit\"])",
+          "    immutable_commits = {\"loggedCheckout\": checkout, \"publicationHead\": PUBLICATION_HEAD,",
+          "                         \"actualMerge\": PINS[\"mergeCommit\"]}",
+          "    immutable_trees = {}",
+          "    for role, commit_id in immutable_commits.items():",
+          "        fixed = api_get(\"/git/commits/\" + commit_id)",
+          "        require(fixed[\"sha\"] == commit_id and fixed_sha(fixed[\"tree\"][\"sha\"]),",
+          "                \"Immutable final-publication commit differs\")",
+          "        immutable_trees[role] = fixed[\"tree\"][\"sha\"]",
+          "    require(len(set(immutable_trees.values())) == 1,",
+          "            \"Logged final-CI checkout, publication head, and actual merge trees differ\")"
+        ]
+      },
+      {
+        "oldLine": 342,
+        "newLine": 360,
+        "removed": [],
+        "added": [
+          "            \"runPullRequestAssociations\": associations,",
+          "            \"immutablePublicationTrees\": immutable_trees,"
+        ]
+      }
+    ],
+    "workflow": [
+      {
+        "oldLine": 31,
+        "newLine": 31,
+        "removed": [
+          "      CLAIM_RELEASE_HELPER_SHA256: '25e120d6c2e3e77acf92c3f2f06b61a781bd91d58017c0607036ef3ae5b6c08d'"
+        ],
+        "added": [
+          "      CLAIM_RELEASE_HELPER_SHA256: '2fed57ace8feec4a910f31608a34882b597d9740fcab19d818c2af51927c2e59'"
+        ]
+      }
+    ]
+  },
+  "repair_review": {
+    "all_original_exact_successful_run_attempt_job_head_branch_event_workflow_checks_retained": true,
+    "exact_merged_pr106_head_and_merge_authenticated_before_association_check": true,
+    "run_repository_and_head_repository_must_equal_fixed_repository": true,
+    "empty_association_list_allowed_only_after_that_merged_pr_check": true,
+    "nonempty_association_list_must_include_matching_pr106_and_head": true,
+    "association_field_must_be_list": true,
+    "all_nine_positive_final_ci_review_bindings_preserved": true,
+    "logged_checkout_publication_head_actual_merge_commit_ids_independently_fetched_and_verified": true,
+    "all_three_immutable_trees_required_equal": true,
+    "verified_actual_tree": "50435e4e6e140c61e8c32327f55c1537ef7d5e71",
+    "git_object_only_post_allowlist_and_late_write_gate_unchanged": true,
+    "one_path_full_tree_mode_and_byte_preservation_checks_unchanged": true
+  },
+  "pins": {
+    "currentCommit": "ab21d12420f528cdf964a038b4bc7ddb8d399987",
+    "currentTree": "3b47b418d68289eef3a7d715753ee2fb19c1a08d",
+    "mergeCommit": "cf7e84d63505a4b1bc027211b93d0f09cd8cf34e",
+    "coordinationBefore": {
+      "gitBlobSha": "e8af70a01f4e65ae7e7e1a18f53eea15fae0eb97",
+      "sha256": "9f5c408624ce7ea979671017627d1649eae6147a8da3dfb47cdad3d51088b3e8",
+      "bytes": 278838
+    },
+    "coordinationAfter": {
+      "sha256": "984eeb15853a08787651637f4fb4a6301a946b357b155a0922348c1d69d8319c",
+      "bytes": 278343
+    },
+    "finalReview": {
+      "gitBlobSha": "0c6dc5a506bae5c44ccf197ae1e9f12e079f322e",
+      "sha256": "226ab8703e05c7ae4a305eb2ee73c80fd8347105389ff58d701590d7245f040e",
+      "bytes": 23904
+    },
+    "finalReviewBindings": [
+      {
+        "path": [
+          "schema"
+        ],
+        "expected": "trine-standard-ci-execution-observation/v1"
+      },
+      {
+        "path": [
+          "decision"
+        ],
+        "expected": "OBSERVED_FINAL_STANDARD_CI_SUCCESS"
+      },
+      {
+        "path": [
+          "run",
+          "id"
+        ],
+        "expected": 48009439475
+      },
+      {
+        "path": [
+          "run",
+          "attempt"
+        ],
+        "expected": 1
+      },
+      {
+        "path": [
+          "run",
+          "job_id"
+        ],
+        "expected": 147283506458
+      },
+      {
+        "path": [
+          "source",
+          "head"
+        ],
+        "expected": "fbbff36354c8f176b81d25639370dab4bdd0c24d"
+      },
+      {
+        "path": [
+          "source",
+          "logged_checkout_and_plan_commit"
+        ],
+        "expected": "413a81efd4c0c73306ca20f654e29ccb474ce076"
+      },
+      {
+        "path": [
+          "source",
+          "workflow_sha256"
+        ],
+        "expected": "1810ad87399d2b1814c2b6eed86401532c14db881e8d9961d6db48a500982c45"
+      },
+      {
+        "path": [
+          "source",
+          "ci_controller_sha256"
+        ],
+        "expected": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be"
+      }
+    ]
+  },
+  "fresh_current": {
+    "commit": "ab21d12420f528cdf964a038b4bc7ddb8d399987",
+    "tree": "3b47b418d68289eef3a7d715753ee2fb19c1a08d",
+    "parent": "5dd875e0a1dd6e4b77ce7448c290ff82cf9e3731",
+    "delta_from_prior_5dd": "Exactly 16 added StageCollarSobolev Lean modules and one new peer coordination paragraph; no existing Lean, metadata, frozen, configuration or workflow edit.",
+    "direct_main_ref_matched_at_review": true
+  },
+  "independent_exact_paragraph_verification": {
+    "before": {
+      "gitBlobSha": "e8af70a01f4e65ae7e7e1a18f53eea15fae0eb97",
+      "sha256": "9f5c408624ce7ea979671017627d1649eae6147a8da3dfb47cdad3d51088b3e8",
+      "bytes": 278838
+    },
+    "after": {
+      "gitBlobSha": "036a2fb059b3a3ac4e2502c99ab04999c37d70bf",
+      "sha256": "984eeb15853a08787651637f4fb4a6301a946b357b155a0922348c1d69d8319c",
+      "bytes": 278343
+    },
+    "oldParagraphSha256": "9c81fa6390a82f5ae82ab6ad011952be6b5c4766066b6f603ca3d51da1bce6ad",
+    "newParagraphSha256": "6bb17cad443691f6d165f1586cbad93d120034e45b3a58e2c13f46c1f8611359",
+    "unchangedPrefixBytes": 45689,
+    "unchangedPrefixSha256": "2b5dc97d55d97f93f080926420f7fd2de57e97f5c1b0a9f41e4503faa23fd418",
+    "unchangedSuffixBytes": 231158,
+    "unchangedSuffixSha256": "88805376f2a6c03ff490033f324143860918978ed43d9e9e62e16fa16adb33c4",
+    "remainingClaims": [
+      {
+        "prefix": "Active Codex common local-S compactness-selection lane (7 Dec, session `6e35771f3037`)",
+        "sha256": "5569c43a1679b87ab2c07b265a234af7a6abe28506a096dddc4354b2c20840ee"
+      },
+      {
+        "prefix": "Active Codex local-S index-two breaking lane (7 Dec, session `6e35771f3037`)",
+        "sha256": "b53876bac01f191b0eb80e3422cd0707a63b8f1a4379a0bf2465e2f28f94cdca"
+      }
+    ]
+  },
+  "preservation": {
+    "one_equation_reservation_released_only": true,
+    "both_other_owned_claims_preserved": true,
+    "all_peer_coordination_bytes_including_new_ab21_claim_preserved": true,
+    "no_source_blueprint_status_or_frozen_file_change": true
+  },
+  "remaining_requirements": [
+    "Authenticate actual successful retry run and executed source.",
+    "Read and independently verify the created coordination blob and complete single-path tree difference with its single parent.",
+    "Root alone must compare fresh main and lease any publication ref update."
+  ],
+  "limits": {
+    "retry_execution_not_claimed_by_this_source_review": true,
+    "no_local_python_or_lean_execution_claimed": true,
+    "no_new_mathematical_acceptance": true,
+    "no_refs_prs_or_merges_written_by_reviewer": true
+  }
+}

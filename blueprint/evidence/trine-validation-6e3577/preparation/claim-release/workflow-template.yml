@@ -1,0 +1,63 @@
+name: Release merged equation reservation 6e3577
+
+# Temporary owned draft helper PR110. Never merge this branch.
+# Creates one unreferenced coordination blob, tree and commit after validation.
+# Root alone performs the final independent readback and leased publication.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+    paths:
+      - '.github/workflows/trine-integrate-objects-6e3577.yml'
+      - 'tools/review/trine_release_equation_claim_6e3577.py'
+
+permissions:
+  contents: write
+  actions: read
+  pull-requests: read
+
+concurrency:
+  group: trine-release-equation-6e3577-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release-claim:
+    if: github.event.number == 110 && github.head_ref == 'codex/trine-integrate-objects-20261208-6e3577' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.repo.full_name == github.repository && github.event.pull_request.base.ref == 'main' && github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONOPTIMIZE: ''
+      CLAIM_RELEASE_HELPER_SHA256: '2fed57ace8feec4a910f31608a34882b597d9740fcab19d818c2af51927c2e59'
+    steps:
+      - name: Checkout the owned control head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: control
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/trine-integrate-objects-6e3577.yml
+            /tools/review/trine_release_equation_claim_6e3577.py
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate merged publication and create exact reservation-release objects
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B control/tools/review/trine_release_equation_claim_6e3577.py \
+            --control control --report reports
+      - name: Upload bounded reservation-release receipt
+        if: success() && steps.release.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: trine-6e3577-claim-release-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: error
