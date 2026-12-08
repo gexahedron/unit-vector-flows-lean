@@ -92,9 +92,9 @@ theorem physicalValue_continuous : Continuous (fun a : D.gauge.neighborhood ↦
     (Q a.val).physicalValue.comp (D.source a).toContinuousLinearMap) :=
   continuous_transportedPhysicalValue Q a₀ D.gauge D.weight_nonneg
 
+omit [CompleteSpace E] in
 /-- Both genuine boundary trace constraints and their converses are
 preserved by the gauge underlying the retained completed source map. -/
-omit [CompleteSpace E] in
 theorem boundary_trace_iff (a : D.gauge.neighborhood) (j : Bool) (s : ℝ) (v : E) :
     (D.gauge.gauge a).forward.toFun (s,if j then 1 else 0) v ∈
         (Q a.val).native.chart.planes j s ↔ v ∈ (Q a₀).native.chart.planes j s :=
@@ -119,7 +119,9 @@ theorem exists_local_window :
   have hC : 0 < C := add_pos_of_nonneg_of_pos
     (ContinuousLinearMap.opNorm_nonneg (L base)) zero_lt_one
   let U' := U ∩ {a : D.gauge.neighborhood | ‖L a‖ < C}
-  have hU' : IsOpen U' := hU.inter (isOpen_lt D.physicalValue_continuous.norm continuous_const)
+  have hL : Continuous L := D.physicalValue_continuous
+  have hNorm : Continuous (fun a : D.gauge.neighborhood ↦ ‖L a‖) := hL.norm
+  have hU' : IsOpen U' := hU.inter (isOpen_lt hNorm continuous_const)
   have hBase' : base ∈ U' := ⟨hBase,lt_add_one _⟩
   let ρ := (D.radius/2)/(C+1)
   have hρ : 0 < ρ := div_pos (half_pos D.radius_pos) (by linarith)
