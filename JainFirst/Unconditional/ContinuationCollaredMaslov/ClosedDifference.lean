@@ -56,6 +56,7 @@ variable {form : SmoothTwoForm
 
 local notation "Labels" => stripLabels (cobordismFixedBoundaryLower W.outgoingProfile L) U
 
+include hStart hFinish in
 /-- The original full exterior paths remain identical after adjoining
 their literal collars; the paths need not be constant in the plane. -/
 theorem actualCollaredSquare_end_paths_eq :

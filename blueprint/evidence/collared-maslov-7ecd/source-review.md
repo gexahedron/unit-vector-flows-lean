@@ -68,6 +68,10 @@ After the initial hosted incremental failure, the reviewer checked the complete 
 
 The changes qualify the intended `JainFirst.Pairwise` namespaces, make the existing full ambient/model types explicit in later variable declarations, replace projection/show notation with the same support accessors and smoothness proof constants, and import the already established contractible/product instances and equator point used by the proof. The intrinsic comparison uses definitional readback of the same determinant-square section maps and their fibre coordinates in place of invalid rewrite syntax on local values. The native section choice, actual tangent carriers, signed collar difference, cap records, full ordered ends, clocks, necks and original packet weights are unchanged.
 
+The next hosted incremental log, from run `48172520056`, exposed omission of the two endpoint-clock equality hypotheses from the inferred binders of `actualCollaredSquare_end_paths_eq`. The one-line repair `include hStart hFinish in` restores the hypotheses already declared in the section, used by the original proof and supplied by every downstream caller. The original reviewed contract requires these equalities at both ends; no equality of interior clocks or continuation data is introduced. The reviewer checked this exact diff and rebound the `ClosedDifference.lean` hash below. This is restoration of the intended hypothesis binders in a previously failing declaration, not acceptance of the invalid stronger statement that omitted them. The observed incremental success of `NativeSections` and `GeometricMaslov` in that run is not a fresh strict or exhaustive-audit verdict.
+
+A focused follow-up review found the identical inference issue in `Consumer.originalCollared_geometric_contract`: its closed class is existentially quantified, so its declared endpoint-clock equalities occur only in the proof rather than in a named class expression in the result type. The same explicit `include hStart hFinish in` restores those intended binders. Both include directives are placed before their theorem documentation comments. The reviewer checked these exact two tiny changes and updated both source hashes below; the proofs, original endpoint equalities, existential class construction and independence of interior clocks/data are otherwise unchanged.
+
 This is a source-only semantic-diff approval of the repaired bytes below. It does not convert the failed hosted run into a passing run and does not assert that these repairs now compile. Fresh strict compilation, exhaustive actual-origin axiom review and artifact verification remain pending.
 
 ## Reviewed bytes
@@ -77,9 +81,9 @@ Paths below are relative to `JainFirst/Unconditional/ContinuationCollaredMaslov/
 | File | SHA-256 |
 | --- | --- |
 | NativeSections.lean | `4897bf73467888d42635dfbd0f05984fb85dbac762cf2b67f539828bece4d373` |
-| ClosedDifference.lean | `8230164cb745da6cb658beb6fa90b0d6bb748286db91e1c5420a1499335c8c9d` |
+| ClosedDifference.lean | `9ff965fd62efefff852ca751e8167485a72a8bf5af14b35db656e8cee0a261a3` |
 | GeometricMaslov.lean | `2d9ae4c1a8f1edb5f9803e5297c6898469d45ab23d4ba31f3565ff425c38c127` |
 | CappedMaslov.lean | `28d108398de46adbd8b4287f1b64d7db18530b0f76ea7d11d98092d86d4d5f4d` |
 | SelectedApplication.lean | `8fe0488918fcf55fc61c26983d59919c8dab328629e8613d11801837f02aa55c` |
 | SelectedRelativeApplication.lean | `00df672eac2168173c18ba12c792de7a6d7bec038537f26e4e5c200d965eda5c` |
-| Consumer.lean | `acb08f203b9421359078191d57242f0f6a0222f3ed064a9c1a859446178d613a` |
+| Consumer.lean | `5faf120a09f3db64b6362fa8cc7bcb6f6e36500341a1457fb222b85d3ed40b26` |

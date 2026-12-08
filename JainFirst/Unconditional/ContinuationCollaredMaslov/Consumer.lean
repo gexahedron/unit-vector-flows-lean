@@ -128,6 +128,7 @@ variable {form : SmoothTwoForm
   (hStart : clock₁ chordStart = clock₂ chordStart)
   (hFinish : clock₁ chordFinish = clock₂ chordFinish)
 
+include hStart hFinish in
 /-- Expanded original-object consumer: the whole original collar paths
 match, their literal signed difference is closed, and its intrinsic
 geometric index is the sum of the two full ordinary-label contributions.
