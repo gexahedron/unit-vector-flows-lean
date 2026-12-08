@@ -69,7 +69,6 @@ theorem upperRemainingPair_selected_degree_zero
           (anchor.val (edge, false), anchor.val (edge, true))
       simp only [upperRemainingAssembly, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
         assembleC, assemble_selected_false, assemble_selected_true]
-      rfl
     have hd : TopPair.singularHomologyMap F Zₘ 2 ≫ stageDiagonalDegree s edge hs = 0 := by
       rw [stageDiagonalDegree, ← Category.assoc, ← TopPair.singularHomologyMap_comp,
         hzero (stageDiagonalPairMap s edge hs) hc, zero_comp]
@@ -86,7 +85,7 @@ theorem upperRemainingPair_selected_degree_zero
         (NativeTorusWeights.nativePole k, anchor.val (edge, b))
       cases b <;>
         simp only [upperRemainingAssembly, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
-          assembleC, assemble_selected_false, assemble_selected_true] <;> rfl
+          assembleC, assemble_selected_false, assemble_selected_true]
     have hp (b k : Bool) :
         TopPair.singularHomologyMap F Zₘ 2 ≫ stagePoleDegree s edge hs b k = 0 := by
       rw [stagePoleDegree, ← Category.assoc, ← TopPair.singularHomologyMap_comp,

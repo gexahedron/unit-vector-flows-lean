@@ -189,7 +189,10 @@ theorem pairDiscArea_upper_eq_trace_add_originalStage
     have hh := ConcreteCategory.congr_hom hn B₁
     rw [ModuleCat.comp_apply] at hh
     dsimp only [B₁] at hh
-    rw [← ModuleCat.comp_apply, ← TopPair.singularHomologyMap_comp, hm] at hh
+    have hcomp := ConcreteCategory.congr_hom
+      (congrArg (fun f ↦ TopPair.singularHomologyMap f Zₘ 2) hm) B
+    simp only [TopPair.singularHomologyMap_comp, ModuleCat.comp_apply] at hcomp
+    rw [hcomp] at hh
     exact hh.symm
   have hB : relativeArea hi IsEmbedding.subtypeVal b hb hvanB B₁ =
       nativeStageSupportArea s
@@ -207,7 +210,10 @@ theorem pairDiscArea_upper_eq_trace_add_originalStage
     have hh := ConcreteCategory.congr_hom hn B₁
     rw [ModuleCat.comp_apply] at hh
     dsimp only [B₁] at hh
-    rw [← ModuleCat.comp_apply, ← TopPair.singularHomologyMap_comp, hm] at hh
+    have hcomp := ConcreteCategory.congr_hom
+      (congrArg (fun f ↦ TopPair.singularHomologyMap f Zₘ 2) hm) B
+    simp only [TopPair.singularHomologyMap_comp, ModuleCat.comp_apply] at hcomp
+    rw [hcomp] at hh
     exact hh.symm
   have hadd := relativeArea_add hi IsEmbedding.subtypeVal a b ha hb hvanA hvanB B₁
   rw [hA, hB] at hadd

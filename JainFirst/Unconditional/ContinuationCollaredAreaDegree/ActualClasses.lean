@@ -29,6 +29,7 @@ open GraphTrace NativeCylindricalReindex NativeCylindricalGraph
 open CylindricalGraphBraneAttachment NativeCylindricalBroken.Characters
 open NativeCylindricalSelectedComparison
 open JainFirst.Unconditional.CrossBlock
+open JainFirst.Unconditional.ContinuationCollaredClass
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

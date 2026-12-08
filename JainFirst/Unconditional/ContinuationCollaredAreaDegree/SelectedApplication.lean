@@ -58,7 +58,7 @@ local notation "P₀" => originalHeightData hRef Up hUp axes (∅, false)
 local notation "LowerFibre" => compactSupport edge (originalMovedLower G hRef Up hUp axes)
 local notation "Upper" => cobordismFixedBoundaryUpper hR (remainingStage edge s)
 local notation "hω" => sphereProductForm_isSymplectic (Dart E)
-local notation "hW" => contDiff_cylindricalTestProfile WB.H (WB.C + 1)
+local notation "hW" => contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)
 
 local instance selectedAreaTraceCharts : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=
   cylindricalTraceSmoothAtlas hR (Fact.out (p := R < 1 / 8))
@@ -72,7 +72,7 @@ local notation "area" => Unconditional.CrossBlock.pairArea RD
   (lowerEmbedding_isLagrangian G φ edge P₀ hW) (upperEmbedding_isLagrangian edge hR s)
 local notation "ev" => NativeCylindricalBroken.Characters.movingEvaluation G φ edge
   (chordTimeOneHomeomorph P₀ hω) (chordTimeOneHomotopic P₀ hω)
-  hR (Fact.out (p := R < 1 / 8)) s WB.outgoingProfile
+  hR (Fact.out (p := R < 1 / 8)) s (WB).outgoingProfile
 local notation "hUpper" => (fun _ : ChordInterval ↦ upperBrane_support edge hR s)
 
 /-- The literal original collared differences of two actual selected

@@ -26,12 +26,13 @@ namespace JainFirst.Pairwise.NativeCylindricalSelectedComparison
 open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Analysis JainFirst.Pairwise
 open JainFirst.Unconditional.ContinuationData
 open JainFirst.Unconditional.ContinuationCollaredAreaDegree
+open JainFirst.Unconditional.ContinuationCollaredClass
 open GraphTrace CylindricalGraphBraneAttachment NativeCylindricalOriginalEnds
   NativeCylindricalReindex NativeCylindricalGraph NativeCylindricalCommonWeightPicker
   NativeCylindricalSelectedComparison NativeRelativeContinuationMoving
   NativeContinuationBoundaryCollar NativeCylindricalBroken.Characters
 open JainFirst.Unconditional.CylindricalEndData JainFirst.Unconditional.CylindricalEndData.Boundary
-  JainFirst.Unconditional.CylindricalAlignedMembers JainFirst.Unconditional.CrossBlock
+  JainFirst.Unconditional.CylindricalAlignedMembers
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -76,7 +77,7 @@ local instance selectedRelativeAreaTraceManifold :
     IsManifold (𝓘(ℝ, (ℝ × ℝ) × ℝ)) ∞ (cylindricalTrace hR) :=
   cylindricalTraceSmoothAtlas_isManifold hR (Fact.out (p := R < 1 / 8))
 
-local notation "area" => pairArea RD
+local notation "area" => JainFirst.Unconditional.CrossBlock.pairArea RD
   (lowerEmbedding G φ edge P₀ hW) (upperEmbedding edge hR s)
   (lowerEmbedding_range G φ edge P₀ hW) (upperEmbedding_range edge hR s)
   (lowerEmbedding_isLagrangian G φ edge P₀ hW) (upperEmbedding_isLagrangian edge hR s)
