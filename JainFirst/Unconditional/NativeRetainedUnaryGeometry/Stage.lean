@@ -137,7 +137,9 @@ theorem quotientHomeomorph_apply (input output : mixedStageChord G (P.data s) s)
     quotientHomeomorph G φ P s input output
       (moduliPoint (geometry G φ P s) ![none, some s]
         (unaryInputs (geometry G φ P s) none (some s) input) output u) =
-      stripPoint (P.data s) input output (toStrip G φ P s input output u) := rfl
+      stripPoint (P.data s) input output (toStrip G φ P s input output u) :=
+  NativeRetainedUnaryGeometry.quotientHomeomorph_apply _ _ _ _ none (some s) input output
+    (label_closed G φ none) (label_closed G φ (some s)) u
 
 /-- These same native components meet the published extraction stability input. -/
 theorem componentStable :

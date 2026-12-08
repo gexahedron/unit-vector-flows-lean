@@ -40,8 +40,18 @@ variable {E H M O : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (J : SmoothAlmostComplexStructure I M) (hJ : form.Compatible J)
 
 /-- A fixed construction from the retained datum, with no second datum selection. -/
-def geometry : NativeInterface.Geometry (form := form) L :=
-  blockFloerGeometry (fun _ _ ↦ Q) J hJ (fun _ _ _ ↦ 0)
+def geometry : NativeInterface.Geometry (form := form) L where
+  pairData := fun _ _ ↦ Q
+  polygonData := blockPolygonFamily (fun _ _ ↦ Q) J hJ
+  expand n X d := explicitPolygonExpansion
+    (blockPolygonFamily (fun _ _ ↦ Q) J hJ n X d)
+  degree := fun _ _ _ ↦ 0
+
+private theorem geometry_eq_blockFloerGeometry :
+    geometry L Q J hJ =
+      blockFloerGeometry (fun _ _ ↦ Q) J hJ (fun _ _ _ ↦ 0) := by
+  unfold geometry blockFloerGeometry
+  rfl
 
 @[simp] theorem geometry_pairData (a b : O) :
     (geometry L Q J hJ).pairData a b = Q := rfl
@@ -49,6 +59,10 @@ def geometry : NativeInterface.Geometry (form := form) L :=
 /-- Every unary marked domain uses the actual strip equation and its explicit expansion. -/
 theorem markedStripData : UnaryMarkedStripData (geometry L Q J hJ) := by
   intro a b d
+  change unaryMarkedData (geometry L Q J hJ) ![a, b] d =
+    ⟨UnaryStrip.polygonData Q d,
+      explicitPolygonExpansion (UnaryStrip.polygonData Q d)⟩
+  rw [geometry_eq_blockFloerGeometry L Q J hJ]
   exact blockFloerGeometry_unaryMarkedData (fun _ _ ↦ Q) J hJ
     (fun _ _ _ ↦ 0) ![a, b] d
 
@@ -83,7 +97,10 @@ theorem quotientHomeomorph_apply (a b : O)
     quotientHomeomorph L Q J hJ a b input output hLa hLb
       (moduliPoint (geometry L Q J hJ) ![a, b]
         (unaryInputs (geometry L Q J hJ) a b input) output u) =
-      stripPoint Q input output (strip L Q J hJ a b input output u) := rfl
+      stripPoint Q input output (strip L Q J hJ a b input output u) := by
+  unfold quotientHomeomorph strip unaryConfigurationModuliHomeomorph
+  unfold unaryConfigurationModuliMap moduliPoint stripPoint
+  rfl
 
 /-- Physical maps, energy and the full signed integral class are preserved simultaneously. -/
 theorem strip_readback (a b : O) (input output : HamiltonianChord Q (L a) (L b))

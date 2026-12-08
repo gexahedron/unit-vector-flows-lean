@@ -128,7 +128,9 @@ theorem quotientHomeomorph_apply
     quotientHomeomorph F aL input output
       (moduliPoint (geometry F aL) ![false, true]
         (unaryInputs (geometry F aL) false true input) output u) =
-      stripPoint (F.data aL) input output (toStrip F aL input output u) := rfl
+      stripPoint (F.data aL) input output (toStrip F aL input output u) :=
+  NativeRetainedUnaryGeometry.quotientHomeomorph_apply _ _ _ _ false true input output
+    (label_closed false) (label_closed true) u
 
 /-- The same native realization supplies the extraction stability input. -/
 theorem componentStable : UnaryComponentStable (geometry F aL) boundaryStructure :=
