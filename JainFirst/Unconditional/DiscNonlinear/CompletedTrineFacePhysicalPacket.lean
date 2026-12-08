@@ -4,6 +4,7 @@ public import JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceBackground
 public import JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceTube
 public import JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceIdentification
 public import JainFirst.Unconditional.DiscNonlinear.CompletedFaceSharedOffset
+public import JainFirst.Unconditional.DiscNonlinear.CompletedFaceWeakRegionReadback
 public import JainFirst.Pairwise.OrdinaryStagePreglueSection
 import all JainFirst.Pairwise.OrdinaryStagePreglueSection
 import all JainFirst.Floer.V4.PairExistence.SpatialStripOffsetEquation
@@ -58,7 +59,7 @@ variable (b node hε) in
 /-- The actual fixed-scale native completed local-S face chart retains any
 chosen original transport and its certified end formula. This makes no
 scale-uniform estimate and chooses no downstream neck norm. -/
-theorem exists_completed_trine_disc_face_physical_packet_using_transport
+theorem exists_completed_trine_disc_face_physical_packet_with_weak_readback_using_transport
     {hεL : 0 < εL} {hπ : εL < Real.pi} {rate : ℝ}
     (hPacket : OriginalLocalPacket εL hεL hπ rate δ F a)
     (T : StripProductTransport (trineSpatialIndexedMap f)) :
@@ -76,7 +77,16 @@ theorem exists_completed_trine_disc_face_physical_packet_using_transport
       (∃ gap : ℝ, AdmissibleWeight δ gap ∧
         EndSpectralRealization A (trineArcBrane false) (trineArcBrane true)
           (chordFlow A 0) x gap) ∧
-      ∃ L : StripW1p δ c.planes 4 →L[ℝ] Y, HasFDerivAt c.sectionMap L 0 := by
+      (∃ L : StripW1p δ c.planes 4 →L[ℝ] Y, HasFDerivAt c.sectionMap L 0) ∧
+      ∃ S : SpatialStripTube I₃ (M := TrineProduct) δ c.planes,
+        S.region = c.region ∧ S.core = c.core ∧ S.map = c.map ∧
+        (∀ (d : StripW1p δ c.planes 4) (z : Point)
+          (v : TangentSpace I₃ (stripMap (c.map d) z)), S.frame d z v = c.frame d z v) ∧
+        S.compactTube = trineSpatialCompactTube f T ∧
+        ∀ d ∈ c.region, (c.sectionMap d : Point → E₃) =ᵐ[μ] fun z ↦
+          (d.val z).2.1 +
+            S.pairPrincipalInFrame A z (S.fullBoundedValue d z) (d.val z).2.2 +
+            Real.exp (δ * |z.1|) • S.pairZerothResidualInFrame A z (S.fullBoundedValue d z) := by
   obtain ⟨hδ, gap, hGap, hEnd⟩ := originalEnd (x := x) hPacket
   have hf := preglue_smooth b node hε
   obtain ⟨background, hJet, hCompact⟩ := exists_completedTrineFaceJetBackground hεL hπ b node hε T
@@ -148,7 +158,8 @@ theorem exists_completed_trine_disc_face_physical_packet_using_transport
       exact hTrace d (S.core_subset_region hd) true s v
   refine ⟨c, rfl, S.zero_mem_core, hMap, ?_, ?_, hReal, hPhys 0 S.zero_mem_core,
     completedTrineFace_transport_certified hεL hπ b node hε T, ⟨gap, hGap, hEnd⟩,
-    ⟨S.spatialLinearization background U hU Gₚ Fₚ hG hF, ?_⟩⟩
+    ⟨S.spatialLinearization background U hU Gₚ Fₚ hG hF, ?_⟩,
+    ⟨S, rfl, rfl, rfl, (fun _ _ _ ↦ rfl), hTube, ?_⟩⟩
   · intro d t
     exact ⟨(hEnds d t).1.trans (preglue_end b node hε false t),
       (hEnds d t).2.trans (preglue_end b node hε true t)⟩
@@ -168,8 +179,43 @@ theorem exists_completed_trine_disc_face_physical_packet_using_transport
     exact trineSpatialCompactTube_boundary f T (preglue_edges b node hε) side s _ hp
   · exact S.spatialOffsetSection_hasFDerivAt_zero background U hU Gₚ Fₚ hG hF e hB
 
+  · intro d hd
+    exact S.spatialOffsetSection_ae_original_pair_coefficients A background U hU Gₚ Fₚ hG hF hB
+      hCoe e he d hd
+
+variable (b node hε) in
+/-- The previously exported physical packet is the projection of the
+same construction with its genuine weak regional readback. -/
+theorem exists_completed_trine_disc_face_physical_packet_using_transport
+    {hεL : 0 < εL} {hπ : εL < Real.pi} {rate : ℝ}
+    (hPacket : OriginalLocalPacket εL hεL hπ rate δ F a)
+    (T : StripProductTransport (trineSpatialIndexedMap f)) :
+    ∃ c : StripSectionChart (I := I₃) (M := TrineProduct) A x x 4 δ,
+      c.planes = trineSpatialPlanes f T (preglue_edges b node hε) ∧
+      0 ∈ c.core ∧ c.map 0 = f ∧
+      (∀ d t, c.map d (chordStart, t) = x.val t ∧ c.map d (chordFinish, t) = x.val t) ∧
+      (∀ d ∈ c.region, ∀ (side : Bool) (s : ℝ),
+        stripMap (c.map d) (s, if side then 1 else 0) ∈ (trineArcBrane side).support) ∧
+      c.SectionRealized A x x (trineArcBrane false) (trineArcBrane true) ∧
+      ((c.sectionMap 0 : Point → E₃) =ᵐ[μ] fun z ↦
+        Real.exp (δ * |z.1|) • c.frame 0 z (stripResidual A (c.map 0) z)) ∧
+      (∀ i, SphereStripCertifiedTails
+        (stripSphereCoordinate (trineSpatialIndexedMap f) i) (T.coords i).matrix) ∧
+      (∃ gap : ℝ, AdmissibleWeight δ gap ∧
+        EndSpectralRealization A (trineArcBrane false) (trineArcBrane true)
+          (chordFlow A 0) x gap) ∧
+      ∃ L : StripW1p δ c.planes 4 →L[ℝ] Y, HasFDerivAt c.sectionMap L 0 := by
+  obtain ⟨c, hP, hzero, hmap, hEnds, hTrace, hReal, hOffset, hTail, hGap, hDerivative, _⟩ :=
+    exists_completed_trine_disc_face_physical_packet_with_weak_readback_using_transport
+      b node hε hPacket T
+  exact ⟨c, hP, hzero, hmap, hEnds, hTrace, hReal, hOffset, hTail, hGap, hDerivative⟩
+
 end JainFirst.Unconditional.DiscNonlinear.TrineFace
 
 /-- info: 'JainFirst.Unconditional.DiscNonlinear.TrineFace.exists_completed_trine_disc_face_physical_packet_using_transport' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Unconditional.DiscNonlinear.TrineFace.exists_completed_trine_disc_face_physical_packet_using_transport
+
+/-- info: 'JainFirst.Unconditional.DiscNonlinear.TrineFace.exists_completed_trine_disc_face_physical_packet_with_weak_readback_using_transport' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscNonlinear.TrineFace.exists_completed_trine_disc_face_physical_packet_with_weak_readback_using_transport

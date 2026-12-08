@@ -1,110 +1,85 @@
-name: Release superseded equation CI queue 6e3577
+name: Integrate accepted equation and create Git objects 6e3577
 
-# Temporary PR110 control. Never merge this workflow.
-# Cancel only the superseded owned PR106 run after authenticating its successor.
+# Temporary owned draft helper. Never merge this branch.
+# It may POST only Git blobs, a tree, and an unreferenced commit after validation.
+# Root separately reviews and updates PR106; this controller never updates refs.
 on:
   pull_request:
     types: [opened, synchronize, reopened]
     branches: [main]
     paths:
       - '.github/workflows/trine-integrate-objects-6e3577.yml'
+      - 'tools/review/trine_integrate_objects_6e3577.py'
 
 permissions:
-  contents: read
-  actions: write
+  contents: write
+  actions: read
   pull-requests: read
 
 concurrency:
-  group: trine-release-stale-ci-6e3577-${{ github.ref }}
+  group: trine-integrate-objects-6e3577-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  release-superseded-run:
-    if: github.event.number == 110 && github.head_ref == 'codex/trine-integrate-objects-20261208-6e3577' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.repo.full_name == github.repository && github.event.pull_request.base.ref == 'main' && github.event.pull_request.draft
+  integrate:
+    if: github.head_ref == 'codex/trine-integrate-objects-20261208-6e3577' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.repo.full_name == github.repository && github.event.pull_request.base.ref == 'main' && github.event.pull_request.draft
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONOPTIMIZE: ''
+      INTEGRATION_HELPER_SHA256: 'b4bc292c81d4131bbd9984baac7554909559e5be1fc64c3dea1000b326593f54'
     steps:
-      - name: Authenticate exact old and new runs and release the superseded queue slot
+      - name: Checkout the owned control head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: control
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/trine-integrate-objects-6e3577.yml
+            /tools/review/trine_integrate_objects_6e3577.py
+          persist-credentials: false
+      - name: Checkout the fixed current main
+        uses: actions/checkout@v4
+        with:
+          ref: b1631bbe48e8bef274b82973ca6bb51e2530d80b
+          path: current
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Checkout the original five metadata inputs
+        uses: actions/checkout@v4
+        with:
+          ref: 0459d9fc1e41b383bf0ac921a631e878813883a6
+          path: old
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /blueprint/milestones.json
+            /blueprint/atomic/catalogue.json
+            /blueprint/evidence/complete-source-audit.json
+            /blueprint/index.html
+            /blueprint/dependency_graph.svg
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate accepted package, integrate current main, and create unreferenced objects
+        id: integrate
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 - <<'PY'
-          import json
-          import os
-          from urllib.request import Request, build_opener, HTTPRedirectHandler
-
-          REPO = "gexahedron/unit-vector-flows-lean"
-          OLD = 47998515646
-          NEW = 48001912261
-          OLD_HEAD = "95d4b5a3dcddd29cc73951606ab36d9adda9fea4"
-          NEW_HEAD = "866934f2d22117f2f5c0f52965ba0965cc8ab443"
-          BRANCH = "codex/publish-trine-equation-20261207-6e3577"
-          BASE = "https://api.github.com/repos/" + REPO
-
-          class NoRedirect(HTTPRedirectHandler):
-              def redirect_request(self, req, fp, code, msg, headers, newurl):
-                  return None
-
-          def require(ok, message):
-              if not ok:
-                  raise ValueError(message)
-
-          def request(path, method="GET"):
-              require(method == "GET" or
-                      (method == "POST" and path == "/actions/runs/" + str(OLD) + "/cancel"),
-                      "Mutation outside the exact old-run cancellation endpoint")
-              headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
-                         "Accept": "application/vnd.github+json",
-                         "X-GitHub-Api-Version": "2022-11-28"}
-              req = Request(BASE + path, data=b"" if method == "POST" else None,
-                            headers=headers, method=method)
-              with build_opener(NoRedirect()).open(req, timeout=30) as response:
-                  status = response.status
-                  body = response.read(2 * 1024 * 1024 + 1)
-              require(len(body) <= 2 * 1024 * 1024, "Oversized response")
-              if method == "POST":
-                  require(status == 202, "Cancellation was not accepted")
-                  return {"httpStatus": status}
-              return json.loads(body)
-
-          require(os.environ["GITHUB_REPOSITORY"] == REPO and
-                  os.environ["GITHUB_EVENT_NAME"] == "pull_request" and
-                  os.environ["GITHUB_REF"] == "refs/pull/110/merge",
-                  "Wrong helper execution identity")
-          with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as source:
-              event = json.load(source)
-          require(event["number"] == 110 and event["pull_request"]["draft"] is True and
-                  event["pull_request"]["head"]["ref"] ==
-                      "codex/trine-integrate-objects-20261208-6e3577" and
-                  event["pull_request"]["head"]["repo"]["full_name"] == REPO and
-                  event["pull_request"]["base"]["repo"]["full_name"] == REPO,
-                  "Wrong owned helper pull request")
-          pr = request("/pulls/106")
-          require(pr["state"] == "open" and pr["draft"] is True and
-                  pr["head"]["sha"] == NEW_HEAD and pr["head"]["ref"] == BRANCH and
-                  pr["base"]["ref"] == "main", "Publication head or state changed")
-          old = request("/actions/runs/" + str(OLD))
-          new = request("/actions/runs/" + str(NEW))
-          for run, run_id, head in ((old, OLD, OLD_HEAD), (new, NEW, NEW_HEAD)):
-              require(run["id"] == run_id and run["head_sha"] == head and
-                      run["head_branch"] == BRANCH and run["event"] == "pull_request" and
-                      run["path"] == ".github/workflows/lean-ci.yml" and
-                      run["run_attempt"] == 1 and
-                      run["repository"]["full_name"] == REPO,
-                      "Run identity differs")
-          observation = {
-              "helperRunId": int(os.environ["GITHUB_RUN_ID"]),
-              "helperAttempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
-              "helperControl": os.environ["GITHUB_WORKFLOW_SHA"],
-              "oldRunId": OLD, "oldHead": OLD_HEAD, "oldStatus": old["status"],
-              "newRunId": NEW, "newHead": NEW_HEAD, "newStatus": new["status"],
-              "publicationHead": pr["head"]["sha"],
-              "otherRunsChanged": False, "proofOrRefWrites": False}
-          if old["status"] == "in_progress" and new["status"] in ("pending", "queued"):
-              observation["cancellation"] = request(
-                  "/actions/runs/" + str(OLD) + "/cancel", "POST")
-              observation["decision"] = "EXACT_SUPERSEDED_RUN_CANCELLATION_REQUESTED"
-          else:
-              observation["decision"] = "NO_CANCELLATION_NEEDED_OR_QUEUE_ALREADY_CHANGED"
-          print("TRINE_QUEUE_RELEASE=" + json.dumps(observation, sort_keys=True), flush=True)
-          PY
+          python3 -B control/tools/review/trine_integrate_objects_6e3577.py \
+            --control control --current current --old old --work integration-work --report reports
+      - name: Upload bounded integration and object-creation receipts
+        if: success() && steps.integrate.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: trine-6e3577-integration-objects-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: error
