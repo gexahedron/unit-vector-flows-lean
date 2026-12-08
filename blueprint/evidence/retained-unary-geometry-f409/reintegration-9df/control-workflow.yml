@@ -1,0 +1,63 @@
+name: Jain f409 geometry metadata reintegration
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jain-f409-geometry-metadata-9df-${{ github.event.pull_request.head.sha }}
+  cancel-in-progress: false
+
+jobs:
+  integrate:
+    if: >-
+      github.event.pull_request.head.repo.full_name == 'gexahedron/unit-vector-flows-lean' &&
+      github.event.pull_request.base.repo.full_name == 'gexahedron/unit-vector-flows-lean' &&
+      github.event.pull_request.head.ref == 'codex/reintegrate-geometry-metadata-20261208-f409'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      LC_ALL: C.UTF-8
+    steps:
+      - name: Check out reviewed orchestration
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: control
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Check out immutable current main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9df401e25f9ed065e8298a6f724fd90acf98836d
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Check out accepted geometry package
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 8bf6d8b0b6b11dd8619d830125db55b745bd0b60
+          path: accepted
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Run original metadata helper and actual blueprint build
+        run: >-
+          python3 -B control/ci/reintegration/reintegrate_geometry_f409.py
+          --repo source --package accepted --output result-evidence
+
+      - name: Preserve bounded integration evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: geometry-metadata-9df-f409-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result-evidence/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 6

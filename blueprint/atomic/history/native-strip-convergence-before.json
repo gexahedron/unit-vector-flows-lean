@@ -1,0 +1,67 @@
+{
+  "sourceCommit": "33dd216350b18d14e4835205d9301c1f80a56814",
+  "request": "Owner, 7 Dec 2026: \"Formalize some action (to formalized state) (checking of course that we formalize what is needed for the full formalization of the proof), update blueprint, commit and push.\", then \"Yes, next one\" and, after the objection to growing node counts, \"but go on\": the existing Open action collar-coverage--native-strip-convergence is closed as it is recorded; no action is added and none is split.",
+  "decisions": {
+    "collar-coverage--native-strip-convergence": {
+      "action": "keep",
+      "reason": "Split from collar-coverage on 7 Dec 2026 with the two value-uniqueness actions: an independent remaining obligation of the coverage, recorded as its own Open action instead of a list in the evidence of collar-coverage (statement referee cvuref, M2)."
+    }
+  },
+  "nodes": [
+    {
+      "status": "open",
+      "legacyId": "collar-coverage",
+      "group": "Nonlinear gluing",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations",
+      "id": "collar-coverage--native-strip-convergence",
+      "title": "Read native convergence to a broken-strip face at strip level",
+      "statement": "For each required pair Q and every contributing broken-strip face with its designated broken pair (v, u): every sequence of native configurations of Q that FullConverges to the building of that face has, for every m, a nonstationary strip w_m whose class in the native translation quotient is the m-th configuration (under the identification of native unary configurations with strips), such that (w_m) converges to the pair at strip level — there are centres and shifts tending to infinity such that the two translates converge uniformly on every compact subset of the closed strip to u and to v, and the energies converge to E(u) + E(v).",
+      "needs": [
+        "collar-coverage--broken-collar"
+      ],
+      "files": [
+        "JainFirst/NativeInterface/V2/Boundary.lean",
+        "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean",
+        "JainFirst/Unconditional/Gluing/M1Reduction.lean",
+        "JainFirst/NativeInterface/V2/UnaryStripRealizationGeometry.lean"
+      ],
+      "evidence": "Open. The native relation is Boundary.FullConverges (JainFirst/NativeInterface/V2/Boundary.lean: a parametrized representative of the building with rescalings, geometric and equation convergence of every component, convergence of the energy and eventual equality of the class); the strip-level relation is the published definition StripBrokenConverges (JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean:57). The published unary reduction gluingAtFace_of_stripGluing (JainFirst/Unconditional/Gluing/M1Reduction.lean:112) takes this reading as its hypothesis hdictRead; no producer exists for the retained pairs (evidence/native-coherent-broken-collars-coverage-handoff.md, \"Two missing bridges\"). The identification of native unary configurations with strips exists (unaryConfigurationModuliHomeomorph (JainFirst/NativeInterface/V2/UnaryStripRealizationGeometry.lean:75), unaryStripRealization_of_actualMarkedData (JainFirst/NativeInterface/V2/UnaryStripRealizationGeometry.lean:89)). The input collar-coverage--broken-collar fixes the designated pairs: the same selected representatives are kept.",
+      "assumptions": "Q is the fixed local trine datum S or an ordinary stage P(s), with its original datum, full chords and boundary labels; the designated pair of a face is the pair of representatives of the complete carrier used by the collars of collar-coverage--broken-collar. Only the direction from native convergence to strip-level convergence is asked; the converse along a collar belongs to collar-coverage--parameter-full-convergence. The identification of native unary configurations with strips, and of their classes with the native translation quotient, is part of this action. No energy or class conservation beyond the clauses of FullConverges is assumed."
+    }
+  ],
+  "references": {
+    "collar-coverage--native-strip-convergence": {
+      "context": "Analytic foundations · Coverage of the strip and disc collars",
+      "references": [
+        "ms-collar",
+        "oh-gluing"
+      ],
+      "note": "An input of the surjectivity of gluing at a broken-strip face."
+    }
+  },
+  "reviewRecords": {
+    "collar-coverage--native-strip-convergence": {
+      "nodeSha256": "0fad5d65fab27000bf02db30c6c6bfe81a224fadedfe5933fbd241d8da20fb51",
+      "reviewBasis": [
+        "collarValueUniqueness"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean",
+          "declaration": "StripBrokenConverges",
+          "line": 57,
+          "materialHypotheses": "Definition (the form of the conclusion): centres and shifts tending to infinity, uniform convergence of the two translates on compact subsets of the closed strip, convergence of the energies.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/Gluing/M1Reduction.lean",
+          "declaration": "gluingAtFace_of_stripGluing",
+          "line": 112,
+          "materialHypotheses": "The published unary reduction: this reading is its hypothesis hdictRead (in moduli form).",
+          "role": "statement"
+        }
+      ]
+    }
+  }
+}

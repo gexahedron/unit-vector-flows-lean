@@ -1,0 +1,68 @@
+{
+  "sourceCommit": "c3ea203523d226eae490d6baa112267595a17d2f",
+  "request": "Owner, 8 Dec 2026 (standing goal): \"Formalize some more actions (to formalized state) (checking of course that we formalize what is needed for the full formalization of the proof), update blueprint, commit and push.\" The existing Open action continuation-maps--central-level-chord-ends is closed as it is recorded; no action is added and none is split. Arrows follow the proof (owner, 7 Dec 2026: \"blueprint should correspond to paper, to the proof, you must know need we arrow or not\").",
+  "decisions": {
+    "continuation-maps--central-level-chord-ends": {
+      "action": "keep",
+      "reason": "Split from continuation-maps--zero-dimensional-compactness on 7 Dec 2026 (owner's order after the survey of all Open actions; statement review by GPT Astra 6, consult 025): one obligation that the record of continuation-maps--zero-dimensional-compactness bundled, recorded as its own Open action. Basis: manuscript."
+    }
+  },
+  "nodes": [
+    {
+      "status": "open",
+      "legacyId": "continuation-maps",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "id": "continuation-maps--central-level-chord-ends",
+      "title": "Complete finite-energy limit levels at their chord ends",
+      "statement": "Every smooth finite-energy solution with compact image closure of a retained limit equation which agrees exactly, together with its boundary slices, with the retained autonomous endpoint problems outside a finite source interval converges at both ends to complete chords of those identical endpoint problems and determines a native ContinuationStrip with those chords.",
+      "needs": [
+        "continuation-analysis--common-weight",
+        "continuation-analysis--end-jets"
+      ],
+      "files": [
+        "JainFirst/Floer/ContinuationCore.lean",
+        "JainFirst/Unconditional/ContinuationWeight/Interfaces.lean",
+        "JainFirst/Unconditional/ContinuationEndJets/Interfaces.lean"
+      ],
+      "evidence": "Open. ContinuationStrip in JainFirst/Floer/ContinuationCore.lean is the resulting native object. ContinuationCommonWeightAction in JainFirst/Unconditional/ContinuationWeight/Interfaces.lean supplies the actual endpoint spectral hypotheses after exact attachment. ContinuationEndJetsAction in JainFirst/Unconditional/ContinuationEndJets/Interfaces.lean supplies subsequent decay for native strips, not the missing endpoint-existence argument.",
+      "assumptions": "The actual endpoint problems have the retained nondegenerate asymptotic operators. The source interval may depend on the fixed limit datum. Include autonomous data, selected fixed continuations, finite-neck H_tau and canonically recentered window limits. The conclusion establishes endpoint existence before applying end-jet estimates that already assume endpoint chords. No common tail constant over an arbitrary sequence is asserted. At each application use the same extracted map and subsequence of the required selected comparison problems."
+    }
+  ],
+  "references": {
+    "continuation-maps--central-level-chord-ends": {
+      "references": [
+        "r-square",
+        "r-cross",
+        "bc13-finite-coefficients"
+      ],
+      "context": "§3 · Compactify the actual rigid continuation fibres",
+      "note": "An input of the action \"Compactify the actual rigid continuation fibres\" (continuation-maps--zero-dimensional-compactness); manuscript location: s2_flows_bridgeless_graphs.tex §3, lines 829–832; standard: [RS01]."
+    }
+  },
+  "reviewRecords": {
+    "continuation-maps--central-level-chord-ends": {
+      "nodeSha256": "bff94b4ca395650c05a3958b85573caed41cdc851a0c52246f634580d574d9b9",
+      "reviewBasis": [
+        "blueprintSplit025"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Floer/ContinuationCore.lean",
+          "declaration": "ContinuationStrip",
+          "line": 75,
+          "materialHypotheses": "Definition (the form of the conclusion): the native continuation strip with its end chords.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationWeight/Interfaces.lean",
+          "declaration": "ContinuationCommonWeightAction",
+          "line": 338,
+          "materialHypotheses": "An input: nondegenerate end operators with gaps above the retained weight.",
+          "role": "statement"
+        }
+      ]
+    }
+  }
+}
