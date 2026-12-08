@@ -36,6 +36,7 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
+include I in
 /-- Compactness and the actual boundaryless atlas give a uniform
 connected-neighbourhood modulus for the whole ambient target. -/
 theorem ambient_uniformlyLocallyConnected [CompactSpace M] :
@@ -117,7 +118,7 @@ theorem continuousOn_spatial_inverse_field
   have hLimit : Tendsto (fun z' : Point ↦ L * dist (stripMap q z') (T.tube (z',ξ z)))
       (𝓝[closedStrip] z) (𝓝 0) := by
     have h := (hPhysical.dist hFixed).const_mul L
-    simpa only [hRead z hz,dist_self,mul_zero] using h.tendsto
+    simpa only [hRead z hz,dist_self,mul_zero] using h
   rw [ContinuousWithinAt,tendsto_iff_norm_sub_tendsto_zero]
   apply squeeze_zero' (Eventually.of_forall fun _ ↦ norm_nonneg _) _ hLimit
   filter_upwards [self_mem_nhdsWithin] with z' hz'
@@ -150,7 +151,7 @@ theorem exists_continuous_spatial_inverse_field
   let ξ (z : Point) : E := if hz : z ∈ closedStrip then (hExist z hz).choose else 0
   have hξ (z : Point) (hz : z ∈ closedStrip) :
       ξ z ∈ ball (0 : E) (R/2) ∧ T.tube (z,ξ z) = stripMap q z := by
-    simpa only [ξ,dif_pos hz] using (hExist z hz).choose_spec
+    simpa only [ξ,dite_eq_left hz] using (hExist z hz).choose_spec
   have hSmall (z : Point) (hz : z ∈ closedStrip) : ξ z ∈ ball (0 : E) R :=
     ball_subset_ball (half_le_self hR.le) (hξ z hz).1
   refine ⟨ξ,continuousOn_spatial_inverse_field T hRT q ξ hSmall

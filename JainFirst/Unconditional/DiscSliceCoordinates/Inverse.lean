@@ -60,10 +60,10 @@ theorem exists_ordinary_smooth_inverse_fields
     ∃ η > (0 : ℝ), ∀ (stage : Finset E) (c : RetainedOrdinaryDiscCarrier P stage)
       (node ε : ℝ) (hε : 0 < ε), ε ≤ 1 →
       let S := (W.ordinaryMeasured stage c node ε hε).native.tube
-      ∀ q : C(Square,OP), ContMDiffOn 𝓘(ℝ,Point) OI ∞ (stripMap q) closedStrip →
+      ∀ q : C(Square,OP), ContMDiffOn 𝓘(ℝ,Point) OI ∞ (stripMap q) Floer.closedStrip →
         dist q (S.map 0) < η →
-        ∃ ξ : Point → OF, ContDiffOn ℝ ∞ ξ closedStrip ∧
-          ∀ z ∈ closedStrip, ξ z ∈ ball (0 : OF) (U.radius/2) ∧
+        ∃ ξ : Point → OF, ContDiffOn ℝ ∞ ξ Floer.closedStrip ∧
+          ∀ z ∈ Floer.closedStrip, ξ z ∈ ball (0 : OF) (U.radius/2) ∧
             S.tube (z,ξ z) = stripMap q z ∧
             ‖ξ z‖ ≤ U.bound * dist q (S.map 0) := by
   have hLoc : IsUniformlyLocallyConnected (univ : Set OP) :=
@@ -82,7 +82,7 @@ theorem exists_ordinary_smooth_inverse_fields
   let ι := sphereProductInclusion (Dart E)
   have hRadius : S.radius = W.radius := W.ordinaryMeasured_original_radius stage c node ε hε
   have hRad : U.radius ≤ S.radius := by rw [hRadius]; exact U.radius_lt_native.le
-  have hPair (z : Point) (hz : z ∈ closedStrip)
+  have hPair (z : Point) (hz : z ∈ Floer.closedStrip)
       (v : OF) (hv : v ∈ ball (0 : OF) U.radius)
       (w : OF) (hw : w ∈ ball (0 : OF) U.radius) :
       dist (S.tube (z,w)) (S.tube (z,v)) ≤ U.bound * ‖w-v‖ ∧
@@ -91,7 +91,7 @@ theorem exists_ordinary_smooth_inverse_fields
       RetainedNativeDiscSection.withConformalMeasure]
     simpa only [← dist_eq_norm,mixedReadout_inclusion_dist] using
       U.ordinaryInverse ⟨stage,c⟩ node ε hε z hz v hv w hw
-  have hCover (z : Point) (hz : z ∈ closedStrip) (y : OP)
+  have hCover (z : Point) (hz : z ∈ Floer.closedStrip) (y : OP)
       (hy : dist y (S.tube (z,0)) < η) :
       ∃ v ∈ ball (0 : OF) (U.radius/2), S.tube (z,v) = y := by
     obtain ⟨v,hv,he,_,_⟩ := hUse δ Q.chart.planes S z hz hRad
@@ -103,15 +103,15 @@ theorem exists_ordinary_smooth_inverse_fields
     U.radius_pos hRad U.bound_pos.le hCover
     (fun z hz v hv w hw ↦ (hPair z hz v hv w hw).2) q hNear
   refine ⟨ξ,?_,hξ⟩
-  have hSmall (z : Point) (hz : z ∈ closedStrip) : ‖ξ z‖ ≤ U.radius :=
+  have hSmall (z : Point) (hz : z ∈ Floer.closedStrip) : ‖ξ z‖ ≤ U.radius :=
     (mem_ball_zero_iff.mp (hξ z hz).1).le.trans (half_le_self U.radius_pos.le)
-  have hFormula (z : Point) (hz : z ∈ closedStrip) :
+  have hFormula (z : Point) (hz : z ∈ Floer.closedStrip) :
       (fun v : OF ↦ ι (S.tube (z,v))) = (fun v : OF ↦ H (χ z,v)) :=
     (U.ordinaryOperators ⟨stage,c⟩ node ε hε hε₁ z hz (ξ z) (hSmall z hz)).1
   let y : Point → (Dart E → Vec3) := ι ∘ stripMap q
-  have hy : ContDiffOn ℝ ∞ y closedStrip :=
+  have hy : ContDiffOn ℝ ∞ y Floer.closedStrip :=
     ((sphereProductInclusion_contMDiff (Dart E)).comp_contMDiffOn hq).contDiffOn
-  have hRead : EqOn y (fun z ↦ H (χ z,ξ z)) closedStrip := by
+  have hRead : EqOn y (fun z ↦ H (χ z,ξ z)) Floer.closedStrip := by
     intro z hz
     change ι (stripMap q z) = H (χ z,ξ z)
     rw [← (hξ z hz).2.1]
@@ -138,10 +138,10 @@ theorem exists_trine_smooth_inverse_fields
     ∃ η > (0 : ℝ), ∀ (j : RetainedOriginalTrineDiscCarrier F aL)
       (node ε : ℝ) (hε : 0 < ε), ε ≤ 1 →
       let S := (W.trineMeasured j.1 j.2.1 j.2.2 node ε hε).native.tube
-      ∀ q : C(Square,TP), ContMDiffOn 𝓘(ℝ,Point) TI ∞ (stripMap q) closedStrip →
+      ∀ q : C(Square,TP), ContMDiffOn 𝓘(ℝ,Point) TI ∞ (stripMap q) Floer.closedStrip →
         dist q (S.map 0) < η →
-        ∃ ξ : Point → TF, ContDiffOn ℝ ∞ ξ closedStrip ∧
-          ∀ z ∈ closedStrip, ξ z ∈ ball (0 : TF) (U.radius/2) ∧
+        ∃ ξ : Point → TF, ContDiffOn ℝ ∞ ξ Floer.closedStrip ∧
+          ∀ z ∈ Floer.closedStrip, ξ z ∈ ball (0 : TF) (U.radius/2) ∧
             S.tube (z,ξ z) = stripMap q z ∧
             ‖ξ z‖ ≤ U.bound * dist q (S.map 0) := by
   have hLoc : IsUniformlyLocallyConnected (univ : Set TP) :=
@@ -160,14 +160,14 @@ theorem exists_trine_smooth_inverse_fields
   have hRadius : S.radius = W.radius :=
     W.trineMeasured_original_radius j.1 j.2.1 j.2.2 node ε hε
   have hRad : U.radius ≤ S.radius := by rw [hRadius]; exact U.radius_lt_native.le
-  have hPair (z : Point) (hz : z ∈ closedStrip)
+  have hPair (z : Point) (hz : z ∈ Floer.closedStrip)
       (v : TF) (hv : v ∈ ball (0 : TF) U.radius)
       (w : TF) (hw : w ∈ ball (0 : TF) U.radius) :
       dist (S.tube (z,w)) (S.tube (z,v)) ≤ U.bound * ‖w-v‖ ∧
         ‖w-v‖ ≤ U.bound * dist (S.tube (z,w)) (S.tube (z,v)) := by
     simpa only [← dist_eq_norm,trineSpatialInclusion_dist] using
       U.trineInverse j node ε hε z hz v hv w hw
-  have hCover (z : Point) (hz : z ∈ closedStrip) (y : TP)
+  have hCover (z : Point) (hz : z ∈ Floer.closedStrip) (y : TP)
       (hy : dist y (S.tube (z,0)) < η) :
       ∃ v ∈ ball (0 : TF) (U.radius/2), S.tube (z,v) = y := by
     obtain ⟨v,hv,he,_,_⟩ := hUse δ Q.chart.planes S z hz hRad
@@ -179,15 +179,15 @@ theorem exists_trine_smooth_inverse_fields
     U.radius_pos hRad U.bound_pos.le hCover
     (fun z hz v hv w hw ↦ (hPair z hz v hv w hw).2) q hNear
   refine ⟨ξ,?_,hξ⟩
-  have hSmall (z : Point) (hz : z ∈ closedStrip) : ‖ξ z‖ ≤ U.radius :=
+  have hSmall (z : Point) (hz : z ∈ Floer.closedStrip) : ‖ξ z‖ ≤ U.radius :=
     (mem_ball_zero_iff.mp (hξ z hz).1).le.trans (half_le_self U.radius_pos.le)
-  have hFormula (z : Point) (hz : z ∈ closedStrip) :
+  have hFormula (z : Point) (hz : z ∈ Floer.closedStrip) :
       (fun v : TF ↦ ι (S.tube (z,v))) = (fun v : TF ↦ H (χ z,v)) :=
     (U.trineOperators j node ε hε hε₁ z hz (ξ z) (hSmall z hz)).1
   let y : Point → (Fin 3 → Vec3) := ι ∘ stripMap q
-  have hy : ContDiffOn ℝ ∞ y closedStrip :=
+  have hy : ContDiffOn ℝ ∞ y Floer.closedStrip :=
     (contMDiff_trineSpatialInclusion.comp_contMDiffOn hq).contDiffOn
-  have hRead : EqOn y (fun z ↦ H (χ z,ξ z)) closedStrip := by
+  have hRead : EqOn y (fun z ↦ H (χ z,ξ z)) Floer.closedStrip := by
     intro z hz
     change ι (stripMap q z) = H (χ z,ξ z)
     rw [← (hξ z hz).2.1]

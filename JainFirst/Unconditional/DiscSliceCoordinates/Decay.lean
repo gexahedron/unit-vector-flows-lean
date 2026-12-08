@@ -42,13 +42,13 @@ derivative, to the displacement from a nonsolution preglue. -/
 theorem difference_firstJet_decay_of_common_tails
     {B : Type} [NormedAddCommGroup B] [NormedSpace ℝ B]
     (f g c : Point → B) (rate R₀ : ℝ)
-    (hTail : ∀ z ∈ closedStrip, R₀ ≤ |z.1| → g z = c z)
+    (hTail : ∀ z ∈ Floer.closedStrip, R₀ ≤ |z.1| → g z = c z)
     (hEnd : ∀ (out : Bool) (k : ℕ), ∃ C R : ℝ, 0 ≤ C ∧ 0 ≤ R ∧
-      ∀ z ∈ closedStrip, (if out then z.1 ≤ -R else R ≤ z.1) →
-        ‖iteratedFDerivWithin ℝ k (f - c) closedStrip z‖ ≤
+      ∀ z ∈ Floer.closedStrip, (if out then z.1 ≤ -R else R ≤ z.1) →
+        ‖iteratedFDerivWithin ℝ k (f - c) Floer.closedStrip z‖ ≤
           C * Real.exp (-rate * |z.1|)) :
-    ∃ C R : ℝ, 0 ≤ C ∧ 0 ≤ R ∧ ∀ z ∈ closedStrip, R ≤ |z.1| →
-      ‖(f - g) z‖ + ‖fderivWithin ℝ (f - g) closedStrip z‖ ≤
+    ∃ C R : ℝ, 0 ≤ C ∧ 0 ≤ R ∧ ∀ z ∈ Floer.closedStrip, R ≤ |z.1| →
+      ‖(f - g) z‖ + ‖fderivWithin ℝ (f - g) Floer.closedStrip z‖ ≤
         C * Real.exp (-rate * |z.1|) := by
   apply exists_strip_firstJet_decay_of_jets (f - g) rate
   intro k
@@ -61,7 +61,7 @@ theorem difference_firstJet_decay_of_common_tails
   refine ⟨max C₀ C₁, R, hC₀.trans (le_max_left _ _), hR₀'.trans hR₁, ?_⟩
   intro z hz hR
   have hFar : R₀ < |z.1| := by linarith only [hR₀, hR]
-  have hEq : f - g =ᶠ[𝓝[closedStrip] z] f - c := by
+  have hEq : f - g =ᶠ[𝓝[Floer.closedStrip] z] f - c := by
     filter_upwards [self_mem_nhdsWithin,
       (continuous_abs.comp continuous_fst).continuousWithinAt.tendsto.eventually
         (Ioi_mem_nhds hFar)] with y hy hFarY
@@ -82,7 +82,7 @@ theorem difference_firstJet_decay_of_common_tails
 private theorem far_from_node {node : ℝ} {z : Point}
     (h : |node| + 1 ≤ |z.1|) : (1 : ℝ) / 4 ≤ |z.1 - node| := by
   have ht : |z.1| ≤ |z.1 - node| + |node| := by
-    simpa only [sub_add_cancel] using abs_add (z.1 - node) node
+    simpa only [sub_add_cancel] using abs_add_le (z.1 - node) node
   linarith only [h, ht]
 
 section Ordinary
@@ -104,8 +104,8 @@ theorem ordinary_preglue_difference_decay
       let e : Point → (Dart E → Vec3) := fun z ↦
         sphereProductInclusion (Dart E) (stripMap w.map z) -
         sphereProductInclusion (Dart E) (stripMap (ordinaryPreglue c.2.2 node hε) z)
-      ∃ C R : ℝ, 0 ≤ C ∧ 0 ≤ R ∧ ∀ z ∈ closedStrip, R ≤ |z.1| →
-        ‖e z‖ + ‖fderivWithin ℝ e closedStrip z‖ ≤ C * Real.exp (-γ * |z.1|) := by
+      ∃ C R : ℝ, 0 ≤ C ∧ 0 ≤ R ∧ ∀ z ∈ Floer.closedStrip, R ≤ |z.1| →
+        ‖e z‖ + ‖fderivWithin ℝ e Floer.closedStrip z‖ ≤ C * Real.exp (-γ * |z.1|) := by
   obtain ⟨γ, hγ, hJets, _, _⟩ :=
     exists_same_packet_ordinary_three_end_rates hw hPacket c.1 c.1 c.1
   refine ⟨γ, hγ, ?_⟩
@@ -144,8 +144,8 @@ theorem trine_preglue_difference_decay
       let e : Point → (Fin 3 → Vec3) := fun z ↦
         trineSpatialInclusion (stripMap w.map z) -
         trineSpatialInclusion (stripMap (TrineFace.preglue j.2.2 node hε) z)
-      ∃ C R : ℝ, 0 ≤ C ∧ 0 ≤ R ∧ ∀ z ∈ closedStrip, R ≤ |z.1| →
-        ‖e z‖ + ‖fderivWithin ℝ e closedStrip z‖ ≤ C * Real.exp (-γ * |z.1|) := by
+      ∃ C R : ℝ, 0 ≤ C ∧ 0 ≤ R ∧ ∀ z ∈ Floer.closedStrip, R ≤ |z.1| →
+        ‖e z‖ + ‖fderivWithin ℝ e Floer.closedStrip z‖ ≤ C * Real.exp (-γ * |z.1|) := by
   obtain ⟨gap, hAcc, _⟩ := hPacket
   obtain ⟨_, hδ, _, _, _, _, _, hGap, hDecay, _⟩ := hAcc
   let γ := (δ + gap j.1) / 2

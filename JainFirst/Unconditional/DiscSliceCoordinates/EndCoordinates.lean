@@ -54,14 +54,14 @@ theorem ordinary_coordinate_firstJet_decay
     (s : Finset E) (c : RetainedOrdinaryDiscCarrier P s)
     (node ε : ℝ) (hε : 0 < ε) (w : Strip (P.data s) c.1 c.1)
     (ξ : Point → OF)
-    (hξBall : ∀ z ∈ closedStrip, ξ z ∈ ball (0 : OF)
+    (hξBall : ∀ z ∈ Floer.closedStrip, ξ z ∈ ball (0 : OF)
       (W.ordinaryMeasured s c node ε hε).native.tube.radius)
-    (hξTube : ∀ z ∈ closedStrip,
+    (hξTube : ∀ z ∈ Floer.closedStrip,
       (W.ordinaryMeasured s c node ε hε).native.tube.tube (z, ξ z) = stripMap w.map z) :
     ∃ γ > δ, ∃ C R : ℝ, 0 ≤ C ∧ 0 ≤ R ∧
-      ∀ z ∈ closedStrip, R ≤ |z.1| →
-        ‖(ξ z, fderivWithin ℝ ξ closedStrip z (1, 0),
-          fderivWithin ℝ ξ closedStrip z (0, 1))‖ ≤
+      ∀ z ∈ Floer.closedStrip, R ≤ |z.1| →
+        ‖(ξ z, fderivWithin ℝ ξ Floer.closedStrip z (1, 0),
+          fderivWithin ℝ ξ Floer.closedStrip z (0, 1))‖ ≤
             C * Real.exp (-(γ * |z.1|)) := by
   let A := retainedNativeDiscAxes G φ axes εL s
   let m := ordinaryDiscFaceCore c.2.2 node hε
@@ -80,7 +80,7 @@ theorem ordinary_coordinate_firstJet_decay
     exists_mixedStageCompatibleCoreSpatialRecovery G φ A m T S.radius_pos
   obtain ⟨γ, hγ, C, R, hC, _, hDecay⟩ :=
     ordinary_preglue_difference_decay hw hPacket s c node ε hε w
-  have hd : ContDiffOn ℝ ∞ d closedStrip :=
+  have hd : ContDiffOn ℝ ∞ d Floer.closedStrip :=
     ((sphereProductInclusion_contMDiff (Dart E)).comp_contMDiffOn w.smooth).contDiffOn.sub
       ((sphereProductInclusion_contMDiff (Dart E)).comp_contMDiffOn m.smooth).contDiffOn
   refine ⟨γ, hγ, ?_⟩
@@ -108,14 +108,14 @@ theorem trine_coordinate_firstJet_decay
     (j : RetainedOriginalTrineDiscCarrier F aL)
     (node ε : ℝ) (hε : 0 < ε) (w : Strip (F.data aL) j.1 j.1)
     (ξ : Point → TrineArcFibre)
-    (hξBall : ∀ z ∈ closedStrip, ξ z ∈ ball (0 : TrineArcFibre)
+    (hξBall : ∀ z ∈ Floer.closedStrip, ξ z ∈ ball (0 : TrineArcFibre)
       (W.trineMeasured j.1 j.2.1 j.2.2 node ε hε).native.tube.radius)
-    (hξTube : ∀ z ∈ closedStrip,
+    (hξTube : ∀ z ∈ Floer.closedStrip,
       (W.trineMeasured j.1 j.2.1 j.2.2 node ε hε).native.tube.tube (z, ξ z) = stripMap w.map z) :
     ∃ γ > δ, ∃ C R : ℝ, 0 ≤ C ∧ 0 ≤ R ∧
-      ∀ z ∈ closedStrip, R ≤ |z.1| →
-        ‖(ξ z, fderivWithin ℝ ξ closedStrip z (1, 0),
-          fderivWithin ℝ ξ closedStrip z (0, 1))‖ ≤
+      ∀ z ∈ Floer.closedStrip, R ≤ |z.1| →
+        ‖(ξ z, fderivWithin ℝ ξ Floer.closedStrip z (1, 0),
+          fderivWithin ℝ ξ Floer.closedStrip z (0, 1))‖ ≤
             C * Real.exp (-(γ * |z.1|)) := by
   let f := TrineFace.preglue j.2.2 node hε
   let T := (W.trineFrames j.1 j.2.1 j.2.2).transport node ε hε
@@ -133,7 +133,7 @@ theorem trine_coordinate_firstJet_decay
   obtain ⟨γ, hγ, C, R, hC, _, hDecay⟩ :=
     trine_preglue_difference_decay hPacket j node ε hε w
   have hδ : 0 < δ := (TrineFace.originalEnd (x := j.1) hPacket).1
-  have hd : ContDiffOn ℝ ∞ d closedStrip :=
+  have hd : ContDiffOn ℝ ∞ d Floer.closedStrip :=
     (contMDiff_trineSpatialInclusion.comp_contMDiffOn w.smooth).contDiffOn.sub
       (contMDiff_trineSpatialInclusion.comp_contMDiffOn
         (TrineFace.preglue_smooth j.2.2 node hε)).contDiffOn

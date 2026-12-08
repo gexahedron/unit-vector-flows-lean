@@ -102,17 +102,17 @@ theorem exists_joint_original_coordinates
     have hrQ : r < Q.native.tube.radius := by
       rw [hNativeRadius]
       exact hrB'.trans hrBW
-    have hValue (z : Point) (hz : z ∈ closedStrip) : ‖ξ z‖ ≤ r := by
+    have hValue (z : Point) (hz : z ∈ Floer.closedStrip) : ‖ξ z‖ ≤ r := by
       simpa only [hCentre] using (hξ z hz).2.2
-    have hBall (z : Point) (hz : z ∈ closedStrip) :
+    have hBall (z : Point) (hz : z ∈ Floer.closedStrip) :
         ξ z ∈ ball (0 : OF) Q.native.tube.radius :=
       mem_ball_zero_iff.mpr ((hValue z hz).trans_lt hrQ)
-    have hTube (z : Point) (hz : z ∈ closedStrip) :
+    have hTube (z : Point) (hz : z ∈ Floer.closedStrip) :
         Q.native.tube.tube (z, ξ z) = stripMap w.map z := (hξ z hz).2.1
     have hTrace (side : Bool) (t : ℝ) :
         ξ (t, if side then 1 else 0) ∈ Q.native.chart.planes side t := by
       let z : Point := (t, if side then 1 else 0)
-      have hz : z ∈ closedStrip := by cases side <;> norm_num [z, closedStrip]
+      have hz : z ∈ Floer.closedStrip := by cases side <;> norm_num [z, Floer.closedStrip]
       apply ((hBoundaryO s c node ε hε side t).trace_iff (ξ z)
         (mem_ball_zero_iff.mpr ((hValue z hz).trans_lt hrB'))).mp
       rw [hTube z hz]
@@ -143,17 +143,17 @@ theorem exists_joint_original_coordinates
     have hrQ : r < Q.native.tube.radius := by
       rw [hNativeRadius]
       exact hrB'.trans hrBW
-    have hValue (z : Point) (hz : z ∈ closedStrip) : ‖ξ z‖ ≤ r := by
+    have hValue (z : Point) (hz : z ∈ Floer.closedStrip) : ‖ξ z‖ ≤ r := by
       simpa only [hCentre] using (hξ z hz).2.2
-    have hBall (z : Point) (hz : z ∈ closedStrip) :
+    have hBall (z : Point) (hz : z ∈ Floer.closedStrip) :
         ξ z ∈ ball (0 : TrineArcFibre) Q.native.tube.radius :=
       mem_ball_zero_iff.mpr ((hValue z hz).trans_lt hrQ)
-    have hTube (z : Point) (hz : z ∈ closedStrip) :
+    have hTube (z : Point) (hz : z ∈ Floer.closedStrip) :
         Q.native.tube.tube (z, ξ z) = stripMap w.map z := (hξ z hz).2.1
     have hTrace (side : Bool) (t : ℝ) :
         ξ (t, if side then 1 else 0) ∈ Q.native.chart.planes side t := by
       let z : Point := (t, if side then 1 else 0)
-      have hz : z ∈ closedStrip := by cases side <;> norm_num [z, closedStrip]
+      have hz : z ∈ Floer.closedStrip := by cases side <;> norm_num [z, Floer.closedStrip]
       apply ((hBoundaryT j.1 j.2.1 j.2.2 node ε hε side t).trace_iff (ξ z)
         (mem_ball_zero_iff.mpr ((hValue z hz).trans_lt hrB'))).mp
       rw [hTube z hz]

@@ -15,7 +15,7 @@ no alternate tube, norm, map, or source radius is selected.
 
 public noncomputable section
 
-open Filter Function Manifold MeasureTheory Metric Set
+open Filter Function Manifold MeasureTheory Metric Set TauCeti
 open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.DiscSliceCoordinates
