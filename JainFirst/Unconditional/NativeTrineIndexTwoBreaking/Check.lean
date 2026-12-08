@@ -66,8 +66,8 @@ theorem original_action_expanded
       (b.length = 1 → ∀ i, TrineSpatialSectionHasIndex (b.level i) (T i) K.weight 2) ∧
       (b.length = 2 → ∀ i,
         TrineSpatialSectionHasIndex (b.level i) (T i) K.weight 1 ∧
-        IsOpen ({stripPoint (K.family.data K.parameter) (b.chord i.succ) (b.chord i.castSucc)
-          ⟨b.level i, b.nonstationary i⟩} :
+        IsOpen ({(stripPoint (K.family.data K.parameter) (b.chord i.succ) (b.chord i.castSucc)
+          ⟨b.level i, b.nonstationary i⟩)} :
             Set (Floer.StripModuli (b.chord i.succ) (b.chord i.castSucc)))) ∧
       (∀ i,
         let f := fun n (z : ℝ × ℝ) ↦

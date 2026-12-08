@@ -66,8 +66,8 @@ structure SelectedBreaking
   one_index : N = 1 → ∀ i, K.localSystem.index (p i).strip = 2
   two_index : N = 2 → ∀ i, K.localSystem.index (p i).strip = 1
   isolated : N = 2 → ∀ i,
-    IsOpen ({stripPoint (K.family.data K.parameter) (chord i.succ) (chord i.castSucc)
-      ⟨level i, nonstationary i⟩} : Set (Floer.StripModuli (chord i.succ) (chord i.castSucc)))
+    IsOpen ({(stripPoint (K.family.data K.parameter) (chord i.succ) (chord i.castSucc)
+      ⟨level i, nonstationary i⟩)} : Set (Floer.StripModuli (chord i.succ) (chord i.castSucc)))
   strictMono : StrictMono σ
   length_pos : 0 < N
   length_le_two : N ≤ 2
@@ -252,8 +252,8 @@ theorem exists_same_profile_brokenStrip
         TrineSpatialSectionHasIndex (B.toBrokenStrip.level i) (B.transport i) K.weight 2) ∧
       (B.toBrokenStrip.length = 2 → ∀ i,
         TrineSpatialSectionHasIndex (B.toBrokenStrip.level i) (B.transport i) K.weight 1 ∧
-        IsOpen ({stripPoint (K.family.data K.parameter) (B.toBrokenStrip.chord i.succ)
-          (B.toBrokenStrip.chord i.castSucc) ⟨B.toBrokenStrip.level i, B.toBrokenStrip.nonstationary i⟩} :
+        IsOpen ({(stripPoint (K.family.data K.parameter) (B.toBrokenStrip.chord i.succ)
+          (B.toBrokenStrip.chord i.castSucc) ⟨B.toBrokenStrip.level i, B.toBrokenStrip.nonstationary i⟩)} :
             Set (Floer.StripModuli (B.toBrokenStrip.chord i.succ)
               (B.toBrokenStrip.chord i.castSucc)))) := by
   obtain ⟨B⟩ := exists_selectedBreaking K u hSourceIndex σ c p hσ hOrder hSmall hZ
