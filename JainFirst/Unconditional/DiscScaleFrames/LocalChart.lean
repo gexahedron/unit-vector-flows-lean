@@ -120,7 +120,8 @@ theorem exists_local_window :
     (ContinuousLinearMap.opNorm_nonneg (L base)) zero_lt_one
   let U' := U ∩ {a : D.gauge.neighborhood | ‖L a‖ < C}
   have hL : Continuous L := D.physicalValue_continuous
-  have hNorm : Continuous (fun a : D.gauge.neighborhood ↦ ‖L a‖) := hL.norm
+  have hNorm : Continuous (fun a : D.gauge.neighborhood ↦ ‖L a‖) :=
+    Continuous.norm (f := L) hL
   have hU' : IsOpen U' := hU.inter (isOpen_lt hNorm continuous_const)
   have hBase' : base ∈ U' := ⟨hBase,lt_add_one _⟩
   let ρ := (D.radius/2)/(C+1)
