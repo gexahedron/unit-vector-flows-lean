@@ -111,6 +111,7 @@ def actualSewnCompactTailFamily : C(CI × Square,M) :=
   sewSquareFamily (endpointSewingMap W e) sewnRawInterval
     (compactTailRadialFamily G (actualRawCompactTail u r) hsource hsmall)
 
+include he in
 /-- The endpoint at τ=1 is exactly the same flattened whole collar,
 restricted to the original compact tail coordinate. -/
 theorem actualSewnCompactTailFamily_finish (s t : CI) :
@@ -152,6 +153,7 @@ theorem actualSewnCompactTailFamily_start (a : ℝ) (ha : r 1 = stripParameter a
   rw [projIcc_of_mem zero_le_one
     ⟨Real.smoothTransition.nonneg _,Real.smoothTransition.le_one _⟩]
 
+include hLower he in
 /-- The exact original horizontal labels hold throughout the constructed
 homotopy, including the interval where the lower-band shear is nonzero. -/
 theorem actualSewnCompactTailFamily_lower (τ s : CI) :
@@ -167,6 +169,7 @@ theorem actualSewnCompactTailFamily_lower (τ s : CI) :
   have hz := u.atLower (r z)
   rwa [hLower,he] at hz
 
+include hUpper in
 theorem actualSewnCompactTailFamily_upper (τ s : CI) :
     actualSewnCompactTailFamily W u r e G hsource hsmall (τ,(s,1)) ∈ U := by
   apply sewSquareFamily_side (endpointSewingMap W e) sewnRawInterval _ 1
@@ -178,6 +181,7 @@ theorem actualSewnCompactTailFamily_upper (τ s : CI) :
   change u.map (r z,1) ∈ _
   simpa only [hUpper] using u.atUpper (r z)
 
+include G hsource hsmall he in
 /-- Identify the actual signed cap class with its whole compact tail.
 The proof constructs the fixed-full-path homotopy; it is not an input. -/
 theorem signedCapClass_eq_whole_compact_tail

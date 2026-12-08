@@ -84,6 +84,7 @@ theorem actualCollaredSquare_lower_mem (c : ChordInterval) :
   rw [h]
   exact nativeCollar_zero_mem W.outgoingProfile W.incomingProfile clock u L hLower c
 
+include hUpper in
 theorem actualCollaredSquare_upper_mem (c : ChordInterval) :
     actualCollaredSquare W hclock u L hLower (c, 1) ∈ U := by
   have h := collaredSquare_original
@@ -118,6 +119,7 @@ theorem actualSewnWholeSquare_lower_mem (c : ChordInterval) :
     ContinuousMap.coe_mk, retainedSewnInterval_zero] using
     actualCollaredSquare_lower_mem W hclock u L hLower c
 
+include hUpper in
 theorem actualSewnWholeSquare_upper_mem (c : ChordInterval) :
     actualSewnWholeSquare W hclock u L hLower (c, 1) ∈ U := by
   simpa only [actualSewnWholeSquare, ContinuousMap.comp_apply, squareTransverseReparam,

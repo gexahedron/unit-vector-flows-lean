@@ -7,6 +7,7 @@ public import JainFirst.Unconditional.ContinuationCollaredClass.ClassIdentificat
 public import JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy
 public import JainFirst.Unconditional.ContinuationCollaredClass.CutHomotopy
 public import JainFirst.Unconditional.ContinuationCollaredClass.CutIndependence
+public import JainFirst.Unconditional.ContinuationCollaredClass.RelativeClassDifference
 public import JainFirst.Unconditional.ContinuationCollaredClass.RetainedChartGeometry
 public import JainFirst.Unconditional.ContinuationCollaredClass.RetainedCharts
 public import JainFirst.Unconditional.ContinuationCollaredClass.SelectedClassApplication
@@ -22,6 +23,7 @@ import all JainFirst.Unconditional.ContinuationCollaredClass.ClassIdentification
 import all JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy
 import all JainFirst.Unconditional.ContinuationCollaredClass.CutHomotopy
 import all JainFirst.Unconditional.ContinuationCollaredClass.CutIndependence
+import all JainFirst.Unconditional.ContinuationCollaredClass.RelativeClassDifference
 import all JainFirst.Unconditional.ContinuationCollaredClass.RetainedChartGeometry
 import all JainFirst.Unconditional.ContinuationCollaredClass.RetainedCharts
 import all JainFirst.Unconditional.ContinuationCollaredClass.SelectedClassApplication
@@ -50,6 +52,7 @@ run_cmd do
     `JainFirst.Unconditional.ContinuationCollaredClass.CompactTailHomotopy,
     `JainFirst.Unconditional.ContinuationCollaredClass.CutHomotopy,
     `JainFirst.Unconditional.ContinuationCollaredClass.CutIndependence,
+    `JainFirst.Unconditional.ContinuationCollaredClass.RelativeClassDifference,
     `JainFirst.Unconditional.ContinuationCollaredClass.RetainedChartGeometry,
     `JainFirst.Unconditional.ContinuationCollaredClass.RetainedCharts,
     `JainFirst.Unconditional.ContinuationCollaredClass.SelectedClassApplication,
@@ -59,6 +62,8 @@ run_cmd do
     `JainFirst.Unconditional.ContinuationCollaredClass.TransverseCorrection,
     `JainFirst.Unconditional.ContinuationCollaredClass.WholeStripComparison]
   let required : Array (Name × Name × String) := #[
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.SameEndFullProductEndpointCaps.eventually_class_difference_eq_original_of_endClocks,
+      `JainFirst.Unconditional.ContinuationCollaredClass.RelativeClassDifference, "theorem"),
     (`JainFirst.Unconditional.ContinuationCollaredClass.continuous_actual_radial_cut_family,
       `JainFirst.Unconditional.ContinuationCollaredClass.ActualCutFamilies, "theorem"),
     (`JainFirst.Unconditional.ContinuationCollaredClass.sewnRadialCutFamily,

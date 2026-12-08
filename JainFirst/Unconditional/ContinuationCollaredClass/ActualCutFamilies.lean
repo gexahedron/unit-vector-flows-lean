@@ -52,6 +52,7 @@ variable {form : SmoothTwoForm I M} {D : ContinuationData form}
   (hconf : ∀ τ t, t ∈ Width → stripMap u.map (cut τ,t) ∈ ψ.source ∧
     ‖ψ (stripMap u.map (cut τ,t))‖ < G.radius)
 
+include G hconf in
 /-- Joint continuity is proved for the original radial formula, including
 the whole transverse extension used by the endpoint sewing. -/
 theorem continuous_actual_radial_cut_family :
