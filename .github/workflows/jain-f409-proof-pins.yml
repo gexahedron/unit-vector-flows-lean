@@ -11,7 +11,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: jain-f409-proof-pins-${{ github.ref }}-59506ef91cb973f82d893d8a8bb7920f1eaf4960-cache47908135237
+  group: jain-f409-proof-pins-${{ github.ref }}-b1eb827802a05827fdfa851c0bddc626a35939fd-cache47948345235
   cancel-in-progress: false
 
 jobs:
@@ -27,7 +27,7 @@ jobs:
       matrix:
         include:
           - proof: retained-unary-geometry
-            proof_sha: 59506ef91cb973f82d893d8a8bb7920f1eaf4960
+            proof_sha: b1eb827802a05827fdfa851c0bddc626a35939fd
     name: ${{ matrix.proof }}
     steps:
       - uses: actions/checkout@v4
@@ -126,8 +126,8 @@ jobs:
           key: lean-v1-${{ steps.key.outputs.value }}-${{ matrix.proof_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             lean-v1-${{ steps.key.outputs.value }}-${{ matrix.proof_sha }}-
-            lean-v1-${{ steps.key.outputs.value }}-de7626954913f5e1b8acac6e6accdc97696fa660-47908135237-1
-            lean-v1-${{ steps.key.outputs.value }}-de7626954913f5e1b8acac6e6accdc97696fa660-
+            lean-v1-${{ steps.key.outputs.value }}-59506ef91cb973f82d893d8a8bb7920f1eaf4960-47948345235-1
+            lean-v1-${{ steps.key.outputs.value }}-59506ef91cb973f82d893d8a8bb7920f1eaf4960-
             lean-v1-${{ steps.key.outputs.value }}-
       - name: Record restored progress and authenticate checkpoint fallback
         env:
@@ -154,8 +154,8 @@ jobs:
               'matched_key': os.environ.get('CACHE_MATCHED_KEY', ''),
               'restore_keys': [
                   f'lean-v1-{abi}-{proof}-',
-                  f'lean-v1-{abi}-de7626954913f5e1b8acac6e6accdc97696fa660-47908135237-1',
-                  f'lean-v1-{abi}-de7626954913f5e1b8acac6e6accdc97696fa660-',
+                  f'lean-v1-{abi}-59506ef91cb973f82d893d8a8bb7920f1eaf4960-47948345235-1',
+                  f'lean-v1-{abi}-59506ef91cb973f82d893d8a8bb7920f1eaf4960-',
                   f'lean-v1-{abi}-',
               ],
               'acceptance': 'dependency-progress-only',
