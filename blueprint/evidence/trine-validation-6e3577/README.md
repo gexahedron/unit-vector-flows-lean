@@ -82,3 +82,9 @@ The `preparation/published-output-seed/` helper and its bounded fixture receipt 
 The `preparation/equation-publication/` records identify the exact source snapshot and verbatim raw receipts prepared for independent equation review. Their decisions remain pending; no accepted promotion was performed.
 
 The [follow-on frontier report](reviews/trine-follow-on-frontier-14d8688.md) uses later fixed main `14d8688c2dcaab23c9959b73172c99b2fc418b85`. It distinguishes accepted peer results, occupied actions, and the substantial unclaimed completed-disc-section construction. Its three-action acceptance scenario is explicitly counterfactual, and the minimal-disc branch remains necessary. Re-read coordination before any new reservation.
+
+## Refreshed fixed main baseline
+
+The `preparation/baseline-aaf01c4/` handoff records the single successful normal blueprint build at fixed main `aaf01c43ca63b21e95af8a01821eac88ffa60331`, its exact authenticated tree and preservation census, and the separate equation source-compatibility observation. It preserves all peer changes and earlier snapshots: 791 active nodes, 2,312 dependency arrows, 569 proved / 219 open / 3 conditional, with our three trine actions still Open. All 1,319 inherited equation sources and the compiler/package configuration match the immutable proof source. This remains static source evidence supplemented by required fresh publication CI, not acceptance or a claim that main has stopped advancing.
+
+The [disc-gauge wording observation](reviews/disc-gauge-peer-contract-observation-aaf01c4.md) checks the peer clarification against the unchanged original statement and actual gauge theorem. Its normalized node, scale and relative-centre conditions were already in that statement. The separate disc-face building construction remains Open. No peer action or manuscript is edited by this records update.
