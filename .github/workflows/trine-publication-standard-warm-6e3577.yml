@@ -191,6 +191,7 @@ jobs:
           write("checker-execution.json", {"command": command, "exit_code": result.returncode,
                 "checker_sha256": sha(checker), "source_map_sha256": sha(sources),
                 "archive_sha256": sha(archive), "log_sha256": sha(result.stdout)})
+          print("FROZEN_CHECKER_EXECUTION=" + json.dumps({"exit_code": result.returncode, "output": result.stdout.decode("utf-8")}, sort_keys=True), flush=True)
           require(result.returncode == 0, "Frozen equation evidence checker rejected the artifact; see checker.log")
           report = js((OUT / "equation-evidence-review.json").read_bytes())
           require(report["status"] == "evidence-integrity-and-executed-audit-pass" and
