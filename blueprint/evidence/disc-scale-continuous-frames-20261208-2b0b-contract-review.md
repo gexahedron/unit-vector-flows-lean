@@ -10,13 +10,15 @@ claim, or the blueprint status. This report was written directly by the reviewer
 
 Action: `face-pregluing--disc-scale-continuous-frames`.
 
-The reviewed sources are the working-tree drafts under
-`JainFirst/Unconditional/DiscScaleFrames/`, including `LocalChart.lean`,
-`Main.lean`, and the expanded `Audit.lean`. The working tree was based on commit
-`867a567ca5aa13419ad8989e86cfd9e7e8354c1e`; that commit contains only the early
-target-transport checkpoint and **does not identify the complete reviewed draft**.
-The final source revision and its matching receipts must be recorded after the
-implementation is committed and successfully checked.
+The current reviewed implementation revision is
+`fb66c98bceb4e9c8c68374700e16905de894af03`. The review covers the fifteen
+implementation modules under `JainFirst/Unconditional/DiscScaleFrames/`, the
+expanded `Audit.lean`, the contribution manifest, and the scoped evidence
+workflow and packager added at this revision. The first review concerned an
+uncommitted draft based on the early target-only checkpoint
+`867a567ca5aa13419ad8989e86cfd9e7e8354c1e`. The incremental review below identifies
+the intervening compiler-driven changes. Exact successful compilation and audit
+receipts for the final implementation revision remain outstanding.
 
 **Source-level conclusion:** the draft has a mathematically appropriate route to
 the full original action, and no remaining mathematical contract defect was found
@@ -97,7 +99,7 @@ Static inspection of the expanded `Audit.lean` found:
 
 - Fifteen distinct implementation origins, agreeing exactly with the roots in
   `ci/lean/contributions/disc-scale-continuous-frames-20261208-2b0b.json`.
-- An inventory of 118 distinct explicitly declared public heads, checked for
+- An inventory of 120 distinct explicitly declared public heads, checked for
   existence, exported visibility, actual originating module, and declaration
   kind.
 - Direct public imports and direct `import all` checks for every owned origin.
@@ -111,6 +113,91 @@ implementation files. This is only a supplementary check; it is not a substitute
 for the compiled recursive audit. The public-head count and origin coverage were
 checked statically against the current draft. Actual declaration counts, private
 counts, and axiom results remain pending successful execution.
+
+## Incremental source review at `fb66c98`
+
+The reviewer compared the committed implementation with the first assembled
+draft at `fc4ceabe2357b128c543338a89dab4f1c994a2b6`, and checked the following
+changes against the original native definitions and this action's contract.
+
+`OrdinaryProjection.lean` now exports two transparent definitions:
+`ordinaryTraceAxisModule` and `ordinaryNativeTraceLinear`. The axis module has
+the same literal side split as the original private `mixedSideAxisModule`:
+the upper side uses `mixedStageCompatibleAxisModule stage`, and the lower side
+uses `graphCompatibleAxisModule G φ .vertex`. The native linear readout uses
+the same original core, transport, boundary time, spatial feature map, ambient
+velocity, and spatial read map as the original private
+`mixedStageCompatibleCoreSpatialTraceLinear`.
+
+The proof of `ordinaryPositiveScaleHilbertPlane_eq_actual` explicitly changes
+the wrapper's range to the original private trace map's range, then applies the
+existing `mixedStageCompatibleCoreSpatialTraceLinear_range` theorem. Therefore
+the wrappers expose the original formulas across the module boundary; they do
+not substitute a different generator span or assume an equality of planes. The
+actual-plane, fixed-point, constant-rank, smoothness, and source-gauge conclusions
+remain attached to the same retained ordinary row. Both new public definitions
+are included in the audit inventory, increasing the count from 118 to 120 while
+leaving the implementation-origin count at fifteen.
+
+The `PhysicalValues.lean` repairs make the pointwise coercion to the actual
+closed-strip reader explicit, supply explicit nonnegativity proofs for the same
+operator norms, and derive continuity through `Metric.continuousAt_iff'` from
+the previously reviewed operator-difference bound. The compact-value estimate
+also makes the `C₀`-to-bounded-continuous-map evaluation coercion explicit. The
+physical operators, norms, inequality, regions, and conclusions are unchanged.
+Omitting an unused completeness instance in two statements strengthens their
+generality and adds no premise.
+
+The other inspected changes concern imports, namespace/notation elaboration,
+explicit coordinate-continuity proofs, and the existing isometry operator-norm
+lemma. `Main.lean`'s producer and the mathematical statements in `LocalChart.lean`
+have not been weakened. No new assumed geometry, continuity, frame bound,
+replacement of `W`, restriction of the original carriers, or change of weight
+was found in this increment.
+
+## Scoped evidence pipeline review
+
+At `fb66c98`, `.github/workflows/disc-scale-frames-check-2b0b.yml` is scoped to
+PR 119 and the owned branch. It leaves the common `tools/lean/ci.py`,
+`tools/lean/lean_gate.py`, and normal Lean CI workflow unchanged. Its proof-check
+steps invoke the common planner with `--base "$BASE_SHA"` and the explicit
+contribution manifest, followed by the common builder with `--fresh --jobs 1
+--memory-mib 10000`.
+
+The common planner includes changed Lean sources as well as the declared roots.
+The common build path retains Lake's warning-failing incremental check and then
+the fresh owned-root checks with `-DwarningAsError=true` and `-j1`. The private
+fresh namespace excludes every owned module's existing outputs before checking
+it, orders owned dependencies, and records the compiler, source, import, log,
+and output hashes. Its existing stability checks compare both source and
+borrowed dependency inputs. The workflow's locked package restoration and ABI
+cache key follow the same procedure as the normal workflow. This inspection
+found no replacement or relaxation of those proof-check gates.
+
+`tools/lean/disc_scale_frames_evidence_2b0b.py` runs after the build. It verifies
+that the recorded roots equal the fifteen owned implementation roots plus the
+audit root, that the audit list matches the contribution, that current source
+hashes match the plan, and that the compiler/configuration identity matches the
+build summary. It packages all run logs and top-level JSON records, the fresh
+owned outputs, the owned source files, configuration, common gate scripts,
+workflow, and packager. The artifact manifest records hashes and byte counts,
+the actual checked-out source commit, the PR head/base and workflow provenance,
+and the build summary status.
+
+Borrowed dependency bytes are excluded from this small evidence archive. Their
+exact inherited and per-root import inventories remain in the archived common
+CI JSON records. This is an evidence transfer optimization, not a change to
+which dependencies were checked or used. The output is not a standalone copy
+of the entire dependency cache.
+
+The packager intentionally supports publishing failed or interrupted build
+evidence. **A successful packaging or upload step is not a successful Lean
+check.** The final review must independently inspect all sixteen successful
+strict-root records, their source/log/output hashes and input-stability fields,
+the inherited-input stability result, and the complete exhaustive audit output.
+The artifact's `strict_results_present` flag alone asserts only that the file
+exists. Compilation, audit execution, and actual artifact/receipt validation
+are still pending in this report.
 
 ## Relationship to the paper
 

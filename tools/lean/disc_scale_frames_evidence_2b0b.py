@@ -40,6 +40,11 @@ def main() -> None:
     expected = sorted(set(specification["roots"] + specification["audits"]))
     if plan["roots"] != expected or plan["audits"] != specification["audits"]:
         raise ValueError("Build did not use this contribution's exact owned/audit roots")
+    checked_base = os.environ.get("CHECKED_BASE_SHA")
+    if os.environ.get("GITHUB_ACTIONS") == "true" and not checked_base:
+        raise ValueError("Hosted evidence requires a verified integration base")
+    if checked_base and (plan["base"] != checked_base or plan["comparison_base"] != checked_base):
+        raise ValueError("Build plan does not use the verified integration base")
     ci.check_sources(repo, plan)
     summary = json.loads((run / "summary.json").read_text())
     identity = ci.identity(repo)
@@ -81,7 +86,8 @@ def main() -> None:
         "identity": identity, "source_commit": ci.output(["git", "rev-parse", "HEAD"], repo),
         "producer": {key: os.environ.get(key) for key in (
             "GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT",
-            "GITHUB_WORKFLOW_SHA", "GITHUB_EVENT_NAME", "GITHUB_SHA", "PR_HEAD_SHA", "BASE_SHA")},
+            "GITHUB_WORKFLOW_SHA", "GITHUB_EVENT_NAME", "GITHUB_SHA", "PR_HEAD_SHA", "BASE_SHA",
+            "CHECKED_BASE_SHA")},
         "action": specification["action"], "owned_roots": expected,
         "audit_roots": specification["audits"], "build_status": summary["status"],
         "strict_results_present": (run / "strict-results.json").is_file(),

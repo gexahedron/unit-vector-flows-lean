@@ -212,6 +212,7 @@ theorem ordinaryPositiveScaleProjection_fixed_iff
         (R.transport node ε hε) j s := by
   let U := ordinaryPositiveScaleHilbertPlane R node ε₀ hε₀ j (ε,s)
   have hU := ordinaryPositiveScaleHilbertPlane_eq_actual R node ε₀ hε₀ hH j ε hε s
+  change U = _ at hU
   change (e).symm (U.starProjection (e v)) = v ↔ _
   constructor
   · intro hv
@@ -250,8 +251,11 @@ theorem ordinaryPositiveScaleProjection_eq_exterior
     unfold ordinaryPositiveScaleTraceLinear
     rw [jointPositiveScaleOrdinaryFeatures_eq_exterior R node ε _ hs,
       jointPositiveScaleOrdinaryFeatures_eq_exterior R node η _ ht]
-  unfold ordinaryPositiveScaleProjection ordinaryPositiveScaleHilbertPlane
-  rw [hL]
+  have hPlane : ordinaryPositiveScaleHilbertPlane R node ε₀ hε₀ j (ε,s) =
+      ordinaryPositiveScaleHilbertPlane R node ε₀ hε₀ j (η,t) :=
+    congrArg (fun L : Axis j →ₗ[ℝ] Fibre ↦ L.range.map (e).toLinearMap) hL
+  exact congrArg (fun U : Submodule ℝ Hilbert ↦
+    (e).symm.toContinuousLinearMap.comp (U.starProjection.comp (e).toContinuousLinearMap)) hPlane
 
 /-- The true longitudinal derivative with scale held fixed. -/
 def ordinaryPositiveScaleProjectionDs (j : Bool) (p : ℝ × ℝ) : Endo :=

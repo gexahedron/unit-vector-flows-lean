@@ -174,8 +174,16 @@ theorem continuous_transportedPhysicalValue (hδ : 0 ≤ δ) :
       (continuous_measuredValueReader Q a₀ G).continuousAt r hr
   filter_upwards [h] with b hb
   apply lt_of_le_of_lt _ hb
-  simpa only [dist_eq_norm] using
-    transportedPhysicalValue_operator_difference Q a₀ G hδ b a
+  calc
+    dist (transportedPhysicalValue Q a₀ G hδ b) (transportedPhysicalValue Q a₀ G hδ a) =
+        ‖transportedPhysicalValue Q a₀ G hδ b - transportedPhysicalValue Q a₀ G hδ a‖ :=
+      _root_.dist_eq_norm_sub
+        (transportedPhysicalValue Q a₀ G hδ b) (transportedPhysicalValue Q a₀ G hδ a)
+    _ ≤ ‖measuredValueReader Q a₀ G b - measuredValueReader Q a₀ G a‖ :=
+      transportedPhysicalValue_operator_difference Q a₀ G hδ b a
+    _ = dist (measuredValueReader Q a₀ G b) (measuredValueReader Q a₀ G a) :=
+      (_root_.dist_eq_norm_sub
+        (measuredValueReader Q a₀ G b) (measuredValueReader Q a₀ G a)).symm
 
 theorem continuous_transportedPhysicalValue_apply (hδ : 0 ≤ δ) :
     Continuous (fun p : G.neighborhood × X₀ ↦
@@ -189,6 +197,7 @@ section CompactValues
 
 variable {P₀ P₁ : Bool → ℝ → Submodule ℝ E}
 
+omit [CompleteSpace E] [IsManifold I ∞ M] in
 /-- Two genuine tube compactifications are uniformly controlled by the
 difference of their literal closed-strip values, even when their traces differ. -/
 theorem dist_actual_compactValues_le_dist_physicalValues
