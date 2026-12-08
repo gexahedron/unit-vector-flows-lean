@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Unconditional.ContinuationCollaredClass.RetainedChartGeometry
 public import JainFirst.Pairwise.NativeContinuationEndpointCapsFamilyApplication
+import all JainFirst.Pairwise.ContinuationChartCaps
 
 /-! Strengthen the original cap selection once: retain each endpoint-rate
 witness's exact chart geometry together with the original cap constructors.

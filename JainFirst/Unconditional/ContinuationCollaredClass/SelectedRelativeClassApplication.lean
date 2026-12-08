@@ -5,6 +5,7 @@ public import JainFirst.Unconditional.ContinuationCollaredClass.RetainedCharts
 public import JainFirst.Pairwise.NativeContinuationEndpointRelativeCaps
 public import JainFirst.Pairwise.NativeContinuationEndpointRelativeSewn
 public import JainFirst.Pairwise.NativeContinuationEndpointRelativeApplication
+import all JainFirst.Pairwise.ContinuationChartCaps
 
 /-!
 # The collared class of the literal two-parameter relative producer

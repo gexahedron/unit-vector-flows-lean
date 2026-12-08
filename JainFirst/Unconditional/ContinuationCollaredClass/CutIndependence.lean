@@ -1,7 +1,7 @@
 module
 
 public import JainFirst.Unconditional.ContinuationCollaredClass.ActualCutFamilies
-import all JainFirst.Pairwise.NativeContinuationEndpointActualChainApplication
+public import JainFirst.Pairwise.NativeContinuationEndpointActualChainApplication
 import all JainFirst.Floer.StripDomain
 import all JainFirst.Floer.StripClassCore
 
@@ -189,11 +189,15 @@ theorem FullProductEndpointCaps.eventually_cappedWindow_class_eq
   let b := affineCutPath (caps.positiveCut j) (caps.positiveCut k)
   have hm (τ : ChordInterval) : movingBoundaryClock forward (stripParameter (a τ)) =
       movingBoundaryClock forward chordStart := by
+    change movingBoundaryClock forward
+      (stripParameter ((1 - (τ : ℝ)) * caps.negativeCut j + (τ : ℝ) * caps.negativeCut k)) = _
     rw [movingBoundaryClock_nonpos forward
       (interpolated_cut_le (caps.cuts j).1 (caps.cuts k).1 τ.property),
       movingBoundaryClock_chordStart]
   have hp (τ : ChordInterval) : movingBoundaryClock forward (stripParameter (b τ)) =
       movingBoundaryClock forward chordFinish := by
+    change movingBoundaryClock forward
+      (stripParameter ((1 - (τ : ℝ)) * caps.positiveCut j + (τ : ℝ) * caps.positiveCut k)) = _
     rw [movingBoundaryClock_one_le forward
       (le_interpolated_cut (caps.cuts j).2.1 (caps.cuts k).2.1 τ.property),
       movingBoundaryClock_chordFinish]
