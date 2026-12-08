@@ -22,7 +22,7 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationCollaredMaslov
 
-open Floer Floer.V4 Analysis Pairwise Pairwise.GraphTrace
+open Floer Floer.V4 Analysis _root_.JainFirst.Pairwise Pairwise.GraphTrace
   Pairwise.CylindricalGraphBraneAttachment Pairwise.NativeCylindricalOriginalEnds
   Pairwise.NativeCylindricalReindex Pairwise.NativeCylindricalGraph
   Pairwise.NativeCylindricalCommonWeightPicker Pairwise.NativeCylindricalSelectedComparison
@@ -59,7 +59,8 @@ local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
 local notation "Datum" => retainedData hQ W p s b
 local notation "LowerFibre" => compactSupport edge (originalMovedLower G hRef Up hUp axes)
 local notation "FixedUpper" => NativeInterface.V2.BraneData.support (upperBrane edge hR s)
-local notation "Labels" => stripLabels (cobordismFixedBoundaryLower (WB).outgoingProfile LowerFibre) FixedUpper
+local notation "Labels" => stripLabels
+  (cobordismFixedBoundaryLower (NativeCylindricalTestWindow.outgoingProfile WB) LowerFibre) FixedUpper
 local notation "C" => originalCollaredNativeSections G φ edge hRef Up hUp hR WB axes s
 
 /-- The actual selected one-way families, in both directions, satisfy the

@@ -22,7 +22,7 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationCollaredMaslov
 
-open Floer Pairwise Pairwise.GraphTrace Pairwise.NativeCylindricalSelectedComparison
+open Floer _root_.JainFirst.Pairwise Pairwise.GraphTrace Pairwise.NativeCylindricalSelectedComparison
 open Unconditional.ContinuationCollaredClass
 
 set_option autoImplicit false
@@ -39,14 +39,18 @@ local notation "I" => (ModelWithCorners.prod
 
 section IntrinsicDifference
 
-variable {form : SmoothTwoForm I M} {D D' : ContinuationData form}
-  {lower upper lower' upper' : ChordInterval → Set M}
-  {input output : C(ChordInterval, M)}
+variable {form : SmoothTwoForm
+    (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel ι))
+    (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {D D' : ContinuationData form}
+  {lower upper lower' upper' : ChordInterval → Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {input output : C(ChordInterval, CobordismFixedBoundaryAmbient (ι → UnitSphere))}
   {clock clock' : ChordInterval → ℝ}
   (hclock : Continuous clock) (hclock' : Continuous clock')
   (u : ContinuationStrip D lower upper input output)
   (v : ContinuationStrip D' lower' upper' input output)
-  (L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))) (U : Set M)
+  (L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere)))
+  (U : Set (CobordismFixedBoundaryAmbient (ι → UnitSphere)))
   (hLower : ∀ c, lower c = cobordismFixedBoundaryLower
     (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock c)) L)
   (hUpper : ∀ c, upper c = U)
@@ -81,13 +85,16 @@ section OneWay
 
 variable {forward : Bool}
   {K K' : ContinuationData (NativeCylindricalEdgeFirst.edgeForm ι)}
-  {lower upper : ChordInterval → Set M}
-  {input output : C(ChordInterval, M)}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {input output : C(ChordInterval, CobordismFixedBoundaryAmbient (ι → UnitSphere))}
   {u : ContinuationStrip K lower upper input output}
   {v : ContinuationStrip K' lower upper input output}
-  {L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))} {U : Set M}
-  {n : ℕ} {ψminus ψplus : PartialDiffeomorph I 𝓘(ℝ, BoundaryCoordinates n)
-    M (BoundaryCoordinates n) ∞}
+  {L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))}
+  {U : Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {n : ℕ} {ψminus ψplus : PartialDiffeomorph
+    (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel ι))
+    𝓘(ℝ, BoundaryCoordinates n)
+    (CobordismFixedBoundaryAmbient (ι → UnitSphere)) (BoundaryCoordinates n) ∞}
 
 local notation "Labels" => stripLabels (cobordismFixedBoundaryLower W.outgoingProfile L) U
 
@@ -137,13 +144,16 @@ section Relative
 
 variable {forward : Bool}
   {K K' : ContinuationData (NativeCylindricalEdgeFirst.edgeForm ι)}
-  {lower upper lower' upper' : ChordInterval → Set M}
-  {input output : C(ChordInterval, M)}
+  {lower upper lower' upper' : ChordInterval → Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {input output : C(ChordInterval, CobordismFixedBoundaryAmbient (ι → UnitSphere))}
   {u : ContinuationStrip K lower upper input output}
   {v : ContinuationStrip K' lower' upper' input output}
-  {L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))} {U : Set M}
-  {n : ℕ} {ψminus ψplus : PartialDiffeomorph I 𝓘(ℝ, BoundaryCoordinates n)
-    M (BoundaryCoordinates n) ∞}
+  {L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere))}
+  {U : Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {n : ℕ} {ψminus ψplus : PartialDiffeomorph
+    (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel ι))
+    𝓘(ℝ, BoundaryCoordinates n)
+    (CobordismFixedBoundaryAmbient (ι → UnitSphere)) (BoundaryCoordinates n) ∞}
   {clock clock' : ChordInterval → ℝ}
   {cutMinus cutPlus cutMinus' cutPlus' : ℝ}
 

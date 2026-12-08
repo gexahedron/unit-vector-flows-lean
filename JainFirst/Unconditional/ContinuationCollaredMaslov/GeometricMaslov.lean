@@ -1,6 +1,8 @@
 module
 
 public import JainFirst.Pairwise.MixedStageCobordismRelativeDiscMaslovSum
+import Mathlib.Analysis.Convex.Contractible
+import TauCeti.AlgebraicTopology.FundamentalGroup.Product
 
 /-!
 # Both relative labels contribute to the full-product geometric Maslov index
@@ -19,7 +21,7 @@ open scoped BigOperators ContDiff Manifold
 
 namespace JainFirst.Unconditional.ContinuationCollaredMaslov
 
-open Floer Pairwise GraphTrace
+open Floer _root_.JainFirst.Pairwise GraphTrace
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

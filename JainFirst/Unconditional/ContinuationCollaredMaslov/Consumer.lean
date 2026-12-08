@@ -23,7 +23,7 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationCollaredMaslov.Consumer
 
-open Floer Pairwise Pairwise.GraphTrace
+open Floer _root_.JainFirst.Pairwise Pairwise.GraphTrace
   Pairwise.CylindricalGraphBraneAttachment Pairwise.NativeCylindricalGraph
   Pairwise.NativeCylindricalReindex Pairwise.NativeCylindricalSelectedComparison
   Pairwise.NativeCylindricalOriginalEnds
@@ -46,18 +46,13 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
 
 local notation "RD" => RemainingDart edge
 local notation "Target" => CobordismFixedBoundaryAmbient (RD → UnitSphere)
-local notation "I" => (ModelWithCorners.prod
-  (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
-    (sphereProductModel RD))
 local notation "P₀" => originalHeightData hRef upper hUpper axes (∅, false)
 local notation "LowerFibre" => compactSupport edge (originalMovedLower G hRef upper hUpper axes)
 local notation "Low" => cobordismFixedBoundaryLower W.outgoingProfile LowerFibre
-local notation "High" => (upperBrane edge hR s).support
+local notation "High" => NativeInterface.V2.BraneData.support (upperBrane edge hR s)
 local notation "Labels" => stripLabels Low High
 local notation "Native" => originalCollaredNativeSections G φ edge hRef upper hUpper hR W axes s
-local notation "hprofile" =>
-  (show ContDiff ℝ ∞ W.outgoingProfile from
-    contDiff_cylindricalTestProfile W.H (W.C + 1))
+local notation "hprofile" => contDiff_cylindricalTestProfile W.H (W.C + 1)
 
 local instance : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=
   cylindricalTraceSmoothAtlas hR (Fact.out (p := R < 1 / 8))
@@ -106,19 +101,30 @@ theorem originalMaslov_eq_of_native_tangent_readbacks
 
 section ActualCollars
 
-variable {form : SmoothTwoForm I Target} {D D' : ContinuationData form}
-  {lower₁ upper₁ lower₂ upper₂ : ChordInterval → Set Target}
-  {input output : C(ChordInterval, Target)}
+variable {form : SmoothTwoForm
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel (RemainingDart edge)))
+    (CobordismFixedBoundaryAmbient (RemainingDart edge → UnitSphere))}
+  {D D' : ContinuationData form}
+  {lower₁ upper₁ lower₂ upper₂ :
+    ChordInterval → Set (CobordismFixedBoundaryAmbient (RemainingDart edge → UnitSphere))}
+  {input output :
+    C(ChordInterval, CobordismFixedBoundaryAmbient (RemainingDart edge → UnitSphere))}
   {clock₁ clock₂ : ChordInterval → ℝ}
   (hc₁ : Continuous clock₁) (hc₂ : Continuous clock₂)
   (u : ContinuationStrip D lower₁ upper₁ input output)
   (v : ContinuationStrip D' lower₂ upper₂ input output)
   (hL₁ : ∀ c, lower₁ c = cobordismFixedBoundaryLower
-    (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock₁ c)) LowerFibre)
-  (hU₁ : ∀ c, upper₁ c = High)
+    (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock₁ c))
+    (compactSupport edge (originalMovedLower G hRef upper hUpper axes)))
+  (hU₁ : ∀ c, upper₁ c =
+    NativeInterface.V2.BraneData.support (upperBrane edge hR s))
   (hL₂ : ∀ c, lower₂ c = cobordismFixedBoundaryLower
-    (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock₂ c)) LowerFibre)
-  (hU₂ : ∀ c, upper₂ c = High)
+    (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock₂ c))
+    (compactSupport edge (originalMovedLower G hRef upper hUpper axes)))
+  (hU₂ : ∀ c, upper₂ c =
+    NativeInterface.V2.BraneData.support (upperBrane edge hR s))
   (hStart : clock₁ chordStart = clock₂ chordStart)
   (hFinish : clock₁ chordFinish = clock₂ chordFinish)
 

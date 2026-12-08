@@ -20,7 +20,8 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationCollaredMaslov
 
-open Floer Pairwise Pairwise.GraphTrace Pairwise.NativeCylindricalSelectedComparison
+open Floer _root_.JainFirst.Pairwise _root_.JainFirst.Pairwise.GraphTrace
+  _root_.JainFirst.Pairwise.NativeCylindricalSelectedComparison
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -35,14 +36,15 @@ variable {form : SmoothTwoForm
     (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel ι))
     (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
   {D D' : ContinuationData form}
-  {lower upper lower' upper' : ChordInterval → Set M}
-  {input output : C(ChordInterval, M)}
+  {lower upper lower' upper' : ChordInterval →
+    Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {input output : C(ChordInterval, CobordismFixedBoundaryAmbient (ι → UnitSphere))}
   {clock clock' : ChordInterval → ℝ}
   (hclock : Continuous clock) (hclock' : Continuous clock')
   (u : ContinuationStrip D lower upper input output)
   (v : ContinuationStrip D' lower' upper' input output)
   (L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere)))
-  (U : Set M)
+  (U : Set (CobordismFixedBoundaryAmbient (ι → UnitSphere)))
   (hLower : ∀ c, lower c = cobordismFixedBoundaryLower
     (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock c)) L)
   (hUpper : ∀ c, upper c = U)

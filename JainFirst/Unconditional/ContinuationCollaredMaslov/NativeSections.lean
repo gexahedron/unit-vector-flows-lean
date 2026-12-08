@@ -3,6 +3,9 @@ module
 public import JainFirst.Pairwise.CylindricalGraphBraneAttachment
 public import JainFirst.Pairwise.MixedStageCobordismRelativeDiscMaslovSum
 public import JainFirst.LineSectionPairHomotopy
+import JainFirst.Floer.V4.Cards.Generators2Branes
+import Mathlib.Analysis.Convex.Contractible
+import TauCeti.AlgebraicTopology.FundamentalGroup.Product
 import all JainFirst.Pairwise.MixedStageCobordismRelativeLabelledMaslovCore
 import all JainFirst.RelativeLineWinding
 
@@ -27,9 +30,11 @@ open scoped BigOperators ContDiff Manifold
 
 namespace JainFirst.Unconditional.ContinuationCollaredMaslov
 
-open Floer Pairwise Pairwise.GraphTrace
-open Pairwise.CylindricalGraphBraneAttachment Pairwise.NativeCylindricalGraph
-open Pairwise.NativeCylindricalReindex Pairwise.NativeCylindricalOriginalEnds
+open Floer _root_.JainFirst.Pairwise _root_.JainFirst.Pairwise.GraphTrace
+open _root_.JainFirst.Pairwise.CylindricalGraphBraneAttachment
+  _root_.JainFirst.Pairwise.NativeCylindricalGraph
+  _root_.JainFirst.Pairwise.NativeCylindricalReindex
+  _root_.JainFirst.Pairwise.NativeCylindricalOriginalEnds
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -59,25 +64,27 @@ theorem discMaslov_eq_of_plane_eq
       (G.value b) (G.continuous_value b) (G.ne_zero b)
   have hf : ∀ p : Target, (TopPair.Hom.fst f p).proj = p := by
     intro p
-    rw [f, determinantSquareSectionPairMap_fst_apply]
+    change p = p
+    rfl
   have hg : ∀ p : Target, (TopPair.Hom.fst g p).proj = p := by
     intro p
-    rw [g, determinantSquareSectionPairMap_fst_apply]
+    change p = p
+    rfl
   have hfr : ∀ x : L b,
       thomPairFibreCoordinate Core f x.val ∈
         determinantSquareRay (mixedStageCobordismRelativeReference_isRealForm D)
           (F.realForm b x) := by
     intro x
-    change (TopPair.Hom.fst f x.val).2 ∈ _
-    rw [f, determinantSquareSectionPairMap_fst_apply]
+    change F.value b x.val ∈
+      determinantSquareRay (mixedStageCobordismRelativeReference_isRealForm D) (F.realForm b x)
     exact F.ray b x
   have hgr : ∀ x : L b,
       thomPairFibreCoordinate Core g x.val ∈
         determinantSquareRay (mixedStageCobordismRelativeReference_isRealForm D)
           (F.realForm b x) := by
     intro x
-    change (TopPair.Hom.fst g x.val).2 ∈ _
-    rw [g, determinantSquareSectionPairMap_fst_apply]
+    change G.value b x.val ∈
+      determinantSquareRay (mixedStageCobordismRelativeReference_isRealForm D) (F.realForm b x)
     simpa only [hplane b x] using G.ray b x
   have h := complexLineSectionWinding_pair_eq_of_determinantRays
     (P := P) Core (ContinuousMap.id Target) f g hf hg
@@ -98,7 +105,7 @@ theorem maslov_eq_of_plane_eq
   let : SimplyConnectedSpace Target := by
     change SimplyConnectedSpace ((ℂ × (UnitSphere × UnitSphere)) × (D → UnitSphere))
     infer_instance
-  let p : UnitSphere := equatorBraneParam 1
+  let p : UnitSphere := Floer.V4.equatorBraneParam 1
   let y : Target := ((0, (p, p)), fun _ ↦ p)
   ext B
   obtain ⟨a, ha⟩ := StripCompactness.exists_disc_sum_of_simplyConnected
@@ -137,10 +144,9 @@ local notation "RD" => RemainingDart edge
 local notation "P₀" => originalHeightData hRef upper hUpper axes (∅, false)
 local notation "Low" => cobordismFixedBoundaryLower W.outgoingProfile
   (compactSupport edge (originalMovedLower G hRef upper hUpper axes))
-local notation "High" => (upperBrane edge hR s).support
+local notation "High" => NativeInterface.V2.BraneData.support (upperBrane edge hR s)
 local notation "hprofile" =>
-  (show ContDiff ℝ ∞ W.outgoingProfile from
-    contDiff_cylindricalTestProfile W.H (W.C + 1))
+  (contDiff_cylindricalTestProfile W.H (W.C + 1))
 
 local instance : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=
   cylindricalTraceSmoothAtlas hR (Fact.out (p := R < 1 / 8))

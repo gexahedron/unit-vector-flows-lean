@@ -2,7 +2,7 @@
 
 Action: `cylindrical-continuation-energy--collared-maslov`.
 
-Review date: 8 December 2026. Reviewer: the independent `phase_design` agent of session `7ecd`. The reviewer authored only the separate expanded `Consumer.lean` and this review record, and did not author the six implementation modules under review.
+Review date: 8 December 2026. Reviewer: the independent `phase_design` agent of session `7ecd`. Within the Lean contribution the reviewer authored only the separate expanded `Consumer.lean`, and did not author the six implementation modules under review. The scoped infrastructure review and the reviewer's exporter hardenings are recorded separately in `infrastructure-review.md`.
 
 ## Verdict
 
@@ -50,13 +50,25 @@ The expanded `Consumer.originalCollared_geometric_contract` exposes, in one cons
 
 ## Conditional prerequisite and remaining boundaries
 
-The following prerequisite must be copied unchanged from the class-identification action:
+The following prerequisite hypothesis must be copied unchanged from the class-identification action:
 
 > The original selected-data application of the fixed-boundary-collar action: the required retained continuation members and relative homotopy tracks are represented by the same one-way family and the literal translatedData Kfirst.family Ksecond.family bfirst bsecond T c family for every nonnegative T, retaining the original datum, packet weight, full chord paths, boundary labels and both selected base parameters.
+
+For an eventual accepted Conditional entry, `conditionalOn.node` must be `cylindrical-continuation-energy--class-identification`. That is the immediate unfinished input carrying this exact inherited selected-family prerequisite. Its own `conditionalOn.node` is `cylindrical-continuation-energy--fixed-boundary-collar`, which is an ancestor rather than an immediate input of the collared-Maslov action. `blueprint/build.py` requires Conditional targets to be immediate `needs` entries. Referring to the immediate class-identification input preserves both the meaning of the hypothesis above and the frozen dependency structure; copying the ancestor's node identifier into this action would not.
+
+The original title, statement and two `needs` entries remain unchanged. The hypothesis text above is preserved verbatim; only its carrier-node reference differs at this downstream action. This is a reviewed representation for a later acceptance update, not a status promotion in this record. Fresh compilation, exhaustive audit and independent artifact verification are still required first.
 
 The source does not prove that prerequisite. It also does not prove the actual linearization index attachment, numeric graph-degree calibration, area/energy identity, compactification, collars for moduli spaces, or the separately claimed root repair. No status credit for those actions is warranted.
 
 No mathematical defect or manuscript mismatch was found in the reviewed source. Elaboration, strict-warning, public-export and recursive-axiom checks remain necessary and may require syntax or API repairs before acceptance.
+
+## Focused elaboration-repair review
+
+After the initial hosted incremental failure, the reviewer checked the complete seven-file source diff against `fe6aaee8b57eed731598b9aee06018174c09e2b0`. The repair preserves all mathematical hypotheses, conclusions, original witnesses and independent parameters. No selected-family prerequisite was discharged, weakened or replaced.
+
+The changes qualify the intended `JainFirst.Pairwise` namespaces, make the existing full ambient/model types explicit in later variable declarations, replace projection/show notation with the same support accessors and smoothness proof constants, and import the already established contractible/product instances and equator point used by the proof. The intrinsic comparison uses definitional readback of the same determinant-square section maps and their fibre coordinates in place of invalid rewrite syntax on local values. The native section choice, actual tangent carriers, signed collar difference, cap records, full ordered ends, clocks, necks and original packet weights are unchanged.
+
+This is a source-only semantic-diff approval of the repaired bytes below. It does not convert the failed hosted run into a passing run and does not assert that these repairs now compile. Fresh strict compilation, exhaustive actual-origin axiom review and artifact verification remain pending.
 
 ## Reviewed bytes
 
@@ -64,10 +76,10 @@ Paths below are relative to `JainFirst/Unconditional/ContinuationCollaredMaslov/
 
 | File | SHA-256 |
 | --- | --- |
-| NativeSections.lean | `c0a18d615482271d20b55efac4432af1e31eb7ca83251079a8ae67c1f5db2e0a` |
-| ClosedDifference.lean | `93a5c518c046cc908c43df41f10bcce4b80c5edcdf721c7ce528dc82579883f3` |
-| GeometricMaslov.lean | `6a1c0e5cfa7fc0092e02e33c70dc1f6247ce7225761e78fb6ab7df77d8fcf8f8` |
-| CappedMaslov.lean | `30f52293e16882222dde27b267d0bba12b761d50996f48117c71ef64de2780ff` |
-| SelectedApplication.lean | `4a5d9be18e34432f610af6aab84857bfc31306a615443668302ab07b628fb1a0` |
-| SelectedRelativeApplication.lean | `6246d82cb458d0d56d2a71fa6d85553131cde91cd576cdfec47ccaaedff4c9f0` |
-| Consumer.lean | `5797cf3bcb7b089339c96df819eb62c5c8e00d8fd1ecd49cd22002ab93490fbe` |
+| NativeSections.lean | `4897bf73467888d42635dfbd0f05984fb85dbac762cf2b67f539828bece4d373` |
+| ClosedDifference.lean | `8230164cb745da6cb658beb6fa90b0d6bb748286db91e1c5420a1499335c8c9d` |
+| GeometricMaslov.lean | `2d9ae4c1a8f1edb5f9803e5297c6898469d45ab23d4ba31f3565ff425c38c127` |
+| CappedMaslov.lean | `28d108398de46adbd8b4287f1b64d7db18530b0f76ea7d11d98092d86d4d5f4d` |
+| SelectedApplication.lean | `8fe0488918fcf55fc61c26983d59919c8dab328629e8613d11801837f02aa55c` |
+| SelectedRelativeApplication.lean | `00df672eac2168173c18ba12c792de7a6d7bec038537f26e4e5c200d965eda5c` |
+| Consumer.lean | `acb08f203b9421359078191d57242f0f6a0222f3ed064a9c1a859446178d613a` |
