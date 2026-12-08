@@ -223,7 +223,8 @@ theorem exists_selectedBreaking
       apply isolated_of_actualIndex_one K (v i) (hv i) (T i) (hCert i)
       simpa only [H.index_one_of_two (by omega) i] using hIndex i
     · intro i
-      simpa only [hMap] using trineSelectedStripProfile_smooth_convergence (p i) (hZ i)
+      simpa only [Function.comp_apply, hMap] using
+        trineSelectedStripProfile_smooth_convergence (p i) (hZ i)
     · simpa only [hEnergy] using H.energy_sum
     · simpa only [hClass] using H.class_conservation
 
