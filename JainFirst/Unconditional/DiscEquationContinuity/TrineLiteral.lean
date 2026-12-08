@@ -1,0 +1,124 @@
+module
+
+public import JainFirst.Unconditional.DiscEquationContinuity.TrineData
+public import JainFirst.Unconditional.DiscEquationContinuity.Readers
+public import JainFirst.Unconditional.DiscScaleFrames.Main
+public import JainFirst.Pairwise.NativeOrdinaryTwistedEquationBanach
+
+/-!
+# The literal local-S equation in the fixed Banach model
+
+The parameter retains the actual source readers, the physical coefficient
+background, and the original nonzero centre. The model agrees with the full
+measured equation through exactly the scale frames previously retained.
+-/
+
+@[expose] public noncomputable section
+
+open Filter Function Manifold MeasureTheory Metric Set TauCeti
+open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Matrix.Norms.Operator Topology
+
+namespace JainFirst.Unconditional.DiscEquationContinuity
+
+open Floer Floer.V4 NativeInterface.V2 NativeDiscFacePreglue DiscNonlinear DiscScaleFrames
+open _root_.JainFirst.Pairwise _root_.JainFirst.Pairwise.TrineAmbient
+open JainFirst.Analysis OrdinaryStage SelectedWeight TrineFace
+open _root_.JainFirst.Pairwise.NativeOrdinaryTwistedSpliceSource
+
+set_option autoImplicit false
+set_option Elab.async false
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3200000
+set_option synthInstance.maxHeartbeats 180000
+
+local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
+
+variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
+  {G : Graph V E} {φ : ∀ v, Fin 3 ≃ G.Incident v} {axes : Dart E → Vec3}
+  {εL : ℝ} {F : TrineKleinHilbertHeightFamily εL} {aL : HilbertParameters}
+  {P : OrdinaryStageFamily G φ axes F aL} {δ : ℝ}
+  (W : RetainedJointOriginalDiscW P δ) (j : RetainedOriginalTrineDiscCarrier F aL)
+  (node : ℝ) (hδ : 0 ≤ δ) (hεL : 0 < εL) (hπ : εL < Real.pi)
+  (a₀ : Ioi (0 : ℝ))
+
+local notation "Point" => ℝ × ℝ
+local notation "Fibre" => TrineArcFibre
+local notation "Bkg" => ℝ × TrineSpatialJetFeatures
+local notation "ν" => ((volume : Measure Point).restrict Floer.openStrip)
+local notation "side" => j.2.1
+local notation "D" => DiscScaleFrames.trineFrames W hδ hεL hπ j.1 side j.2.2 node a₀
+local notation "X" => FaceConformalW1p side node a₀.val δ
+  (W.trineMeasured j.1 side j.2.2 node a₀.val a₀.property).native.chart.planes
+local notation "Params" => RestoredBanachParameter X Bkg Fibre
+local notation "Pos" => Ioi (0 : ℝ)
+
+local instance : ProperSpace Fibre := FiniteDimensional.proper ℝ Fibre
+local instance : ProperSpace Bkg := FiniteDimensional.proper ℝ Bkg
+
+/-- The actual local-S scale parameter for the restored Banach equation. -/
+def trineRestoredParameter (Y : Pos → Point →ᵇ Bkg) (O : Pos → StripLp (E := Fibre) 4)
+    (a : (D).gauge.neighborhood) : Params :=
+  (Y a.val, valueReader D a, (dsReader D a,dtReader D a,d0Reader D a),O a.val)
+
+/-- Each slot is continuous in the actual operator or target norm. -/
+theorem continuous_trineRestoredParameter
+    (Y : Pos → Point →ᵇ Bkg) (O : Pos → StripLp (E := Fibre) 4)
+    (hY : Continuous Y) (hO : Continuous O) :
+    Continuous (trineRestoredParameter W j node hδ hεL hπ a₀ Y O) := by
+  obtain ⟨hDs,hDt,hD0,hValue⟩ := continuous_readers D
+  exact (hY.comp continuous_subtype_val).prodMk
+    (hValue.prodMk ((hDs.prodMk (hDt.prodMk hD0)).prodMk
+      (hO.comp continuous_subtype_val)))
+
+/-- On the original retained region the smooth Banach model is exactly
+ the full original measured residual, in the fixed flat target. -/
+theorem trineEquation_eq_banach
+    (hW : W.PhysicalDomains)
+    (Y : Pos → Point →ᵇ Bkg) (O : Pos → StripLp (E := Fibre) 4)
+    {U : Set Bkg} (hU : IsOpen U)
+    (hCylinder : U ×ˢ ball (0 : Fibre) W.radius ⊆ trineFixedPhysicalDomain j)
+    (a : (D).gauge.neighborhood) (u : X)
+    (hY : ∀ z ∈ Floer.closedStrip,
+      Y a.val z = trineActualScaledBackground W j node a.val.val a.val.property z)
+    (hO : O a.val = trineFlatOffset W j node a.val.val a.val.property)
+    (hu : (D).source a u ∈ (W.trineMeasured j.1 side j.2.2 node a.val.val a.val.property).region)
+    (hDomain : (trineRestoredParameter W j node hδ hεL hπ a₀ Y O a,u) ∈
+      restoredParameterDomain U W.radius) :
+    let g := trineFixedPhysicalPrincipal j
+    let f := trineFixedPhysicalZeroth j
+    let hg := (trineFixedCoefficients_contDiff j).1.mono hCylinder
+    let hf := (trineFixedCoefficients_contDiff j).2.mono hCylinder
+    let hh := contDiffOn_fiberHadamardFactor hU isOpen_ball (convex_ball (0 : Fibre) W.radius)
+      (mem_ball_self W.radius_pos) hf
+    flatEquation D a u = restoredBanachEquation g (fiberHadamardFactor f) U W.radius
+      hg.continuousOn hh.continuousOn
+        (trineRestoredParameter W j node hδ hεL hπ a₀ Y O a,u) := by
+  dsimp only
+  let p := trineRestoredParameter W j node hδ hεL hπ a₀ Y O a
+  let g := trineFixedPhysicalPrincipal j
+  let f := trineFixedPhysicalZeroth j
+  have hg := (trineFixedCoefficients_contDiff j).1.mono hCylinder
+  have hf := (trineFixedCoefficients_contDiff j).2.mono hCylinder
+  have hh := contDiffOn_fiberHadamardFactor hU isOpen_ball (convex_ball (0 : Fibre) W.radius)
+    (mem_ball_self W.radius_pos) hf
+  have hm := NativeTrineRestoredEquation.equation_ae
+    (fun p : Params ↦ p.1) (fun p ↦ p.2.1)
+    (fun p ↦ p.2.2.1.1) (fun p ↦ p.2.2.1.2.1) (fun p ↦ p.2.2.1.2.2)
+    (fun p ↦ p.2.2.2) g (fiberHadamardFactor f) U W.radius
+    hg.continuousOn hh.continuousOn p u hDomain
+  have he := trineFlatEquation_ae W j node hεL hπ hW a.val.property (D.source a) u hu
+  apply Lp.ext
+  filter_upwards [he,hm,readers_ae D a u,Floer.openStrip_ae]
+    with z hez hmz hjz hz
+  have hValue := valueReader_eq D a u (Ioo_subset_Icc_self hz)
+  have hBg := hY z (Ioo_subset_Icc_self hz)
+  change flatEquation D a u z = _ at hez
+  change (restoredBanachEquation g (fiberHadamardFactor f) U W.radius
+    hg.continuousOn hh.continuousOn (p,u)) z =
+      O a.val z + dsReader D a u z +
+        g (Y a.val z,valueReader D a u z) (dtReader D a u z) +
+        fiberHadamardFactor f (Y a.val z,valueReader D a u z) (d0Reader D a u z) at hmz
+  rw [hez,hmz,hO,hBg,hValue,hjz.1,hjz.2.1,hjz.2.2]
+
+end JainFirst.Unconditional.DiscEquationContinuity
