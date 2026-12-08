@@ -103,7 +103,9 @@ theorem exists_joint_original_coordinates
       rw [hNativeRadius]
       exact hrB'.trans hrBW
     have hValue (z : Point) (hz : z ∈ Floer.closedStrip) : ‖ξ z‖ ≤ r := by
-      simpa only [hCentre] using (hξ z hz).2.2
+      calc
+        ‖ξ z‖ ≤ U.bound * dist w.map (Q.native.tube.map 0) := (hξ z hz).2.2
+        _ = r := by rw [hCentre]
     have hBall (z : Point) (hz : z ∈ Floer.closedStrip) :
         ξ z ∈ ball (0 : OF) Q.native.tube.radius :=
       mem_ball_zero_iff.mpr ((hValue z hz).trans_lt hrQ)
@@ -116,7 +118,7 @@ theorem exists_joint_original_coordinates
       apply ((hBoundaryO s c node ε hε side t).trace_iff (ξ z)
         (mem_ball_zero_iff.mpr ((hValue z hz).trans_lt hrB'))).mp
       rw [hTube z hz]
-      have hh := mixedStageCompatibleCoreMap_map_mem_boundaryBrane φ
+      have hh := StageRegularity.mixedStageCompatibleCoreMap_map_mem_boundaryBrane φ
         (MixedStageCompatibleCoreMap.ofStrip G w) side (stripParameter t)
       cases side <;>
         simpa [z, stripMap, projIcc_of_mem, MixedStageCompatibleCoreMap.ofStrip] using hh
@@ -144,7 +146,9 @@ theorem exists_joint_original_coordinates
       rw [hNativeRadius]
       exact hrB'.trans hrBW
     have hValue (z : Point) (hz : z ∈ Floer.closedStrip) : ‖ξ z‖ ≤ r := by
-      simpa only [hCentre] using (hξ z hz).2.2
+      calc
+        ‖ξ z‖ ≤ U.bound * dist w.map (Q.native.tube.map 0) := (hξ z hz).2.2
+        _ = r := by rw [hCentre]
     have hBall (z : Point) (hz : z ∈ Floer.closedStrip) :
         ξ z ∈ ball (0 : TrineArcFibre) Q.native.tube.radius :=
       mem_ball_zero_iff.mpr ((hValue z hz).trans_lt hrQ)
