@@ -6701,7 +6701,7 @@
       "paperLabel": "§3"
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "ordinary-low-dimensional-compactification",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -6722,9 +6722,14 @@
         "JainFirst/NativeInterface/V2/UnaryStripRealizationGeometry.lean",
         "JainFirst/NativeInterface/V2/SelectedGraphUnaryRealization.lean",
         "JainFirst/Pairwise/MixedStageDiscClassDifference.lean",
-        "JainFirst/Pairwise/TrineHeightCriticalDiscIndex.lean"
+        "JainFirst/Pairwise/TrineHeightCriticalDiscIndex.lean",
+        "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Audit.lean",
+        "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Consumer.lean",
+        "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Core.lean",
+        "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Stage.lean",
+        "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Trine.lean"
       ],
-      "evidence": "Open. FloerGeometry is defined in JainFirst/Floer/GeometricCounts.lean; UnaryMarkedStripData and unaryComponentStable_of_markedStripData are in JainFirst/Unconditional/Extraction/UnaryStability.lean, and unaryConfigurationModuliHomeomorph is in JainFirst/NativeInterface/V2/UnaryStripRealizationGeometry.lean. The remaining obligation is their common attachment to the exact retained Q and its labelled classes. In JainFirst/Pairwise/NativeSelectedStageBubbleClasses.lean, nativeSelectedStageBoundaryMaslov is definitionally mixedStageDiscMaslov G φ none on the lower side and mixedStageDiscMaslov G φ (some s) on the upper side. That identification is not a new Maslov theorem.",
+      "evidence": "Formalized by NativeRetainedUnaryGeometry.Core/Stage/Trine on the same retained Q. The stage construction covers every P.data s, including the empty stage, with the original mixedStageLabels, round boundary structures and native determinant Maslov functions. The local construction keeps F.data aL and its trine/equator supports. Marked-strip data, unary realization and component stability are proved; the named quotient homeomorphism preserves the original physical map, energy and full signed integral class. Stage class transport is the explicit mixedStagePairClassMap; local Maslov evaluation transports the same full class along equality of two Boolean label presentations. Auxiliary pair and higher-arity data and zero degree have only the freedom allowed by this original action. Exact proof f1fcd301b87de447b7443ea20cfeda11ec55df67 passed hosted run 47956577981, attempt 1: five fresh roots, exhaustive audit of 57 actual-origin declarations with 43 required public heads and four private declarations, and the three independent original-contract Consumer checks, using only propext, Classical.choice and Quot.sound. The exact original artifact and independent evidence/contract reviews are preserved under blueprint/evidence/retained-unary-geometry-f409/. The unchanged action is accepted; compactification, count assembly and the full conjecture remain separate obligations.",
       "assumptions": "Q is the same local datum S or stage P(s), including the empty stage, retained by the common initial selection and every downstream consumer. No cardinality of the auxiliary label type, choice of unused ordered-pair data, higher-arity perturbation, or parity is prescribed. If auxiliary data are needed to inhabit FloerGeometry, they have no mathematical obligation beyond the required unary realization. The same realization is used for extraction, collars, face buildings and counts; changes of label carrier require explicit class transport. Boundary Maslov compatibility is with the literal functions already published, not a separately calibrated index."
     },
     {
@@ -6780,7 +6785,7 @@
       "assumptions": "Generic in D, so it serves the native geometry of every required pair (ordinary-low-dimensional-compactification--native-geometry): S, P(s) for s ≠ ∅ and P(∅). With one level the limit is the one-component building of a configuration (an interior point), with two levels the two-level building of a broken pair. The shifts of StripConvergesWithoutBubbles are the centres of the level gauges levelGauge, unchanged, and the levels are those of b, not re-extracted. Only this direction: the converse for two-level chains is collar-coverage--native-strip-convergence, for one level ordinary-low-dimensional-compactification--boundary-interior-identity. Nothing is claimed about bubbles, minimal-disc buildings, indices or which chains occur."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "ordinary-low-dimensional-compactification",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -6796,13 +6801,19 @@
         "JainFirst/Unconditional/Extraction/StripGauge.lean",
         "JainFirst/Unconditional/DiscWindowData/Interfaces.lean",
         "JainFirst/Unconditional/DiscWindowData/BoundaryWindows.lean",
-        "JainFirst/Unconditional/Extraction/StripChainConvergence.lean"
+        "JainFirst/Unconditional/Extraction/StripChainConvergence.lean",
+        "JainFirst/Unconditional/DiscGaugeClauses/Interfaces.lean",
+        "JainFirst/Unconditional/DiscGaugeClauses/Collapse.lean",
+        "JainFirst/Unconditional/DiscGaugeClauses/Main.lean",
+        "JainFirst/Unconditional/DiscGaugeClauses/ConsumerFit.lean",
+        "JainFirst/Unconditional/DiscGaugeClauses/Audit.lean",
+        "JainFirst/Unconditional/DiscGaugeClauses/AuditScan.lean"
       ],
-      "evidence": "Open. Formed with ParametrizedConverges, buildingLocus and smoothBuildingLocus (JainFirst/NativeInterface/V2/Boundary.lean), levelGauge (JainFirst/Unconditional/Extraction/StripGauge.lean) and boundaryWindowGauge (JainFirst/Unconditional/DiscWindowData/Interfaces.lean). Available: levelGauge_chart, levelGauge_puncture, Collapses and collapses_levelGauge_atTop/atBot (StripGauge.lean); boundaryWindow_regular (JainFirst/Unconditional/DiscWindowData/BoundaryWindows.lean) places the windows of the closed disc minus 1 in the domain surface; parametrizedConverges_stripChain (JainFirst/Unconditional/Extraction/StripChainConvergence.lean) proves the domain, node, break-collapse, end and side clauses for strip chains. Missing: the mutual collapse of the level gauge and the windows across the node (compact sets off 1 into neighbourhoods of q, compact sets off q into neighbourhoods of 1), the landing and side clauses of the windows, and the external-end clause with the two punctures of the root.",
-      "assumptions": "Generic in D and in the gauges; it is the minimal-disc counterpart of the clauses that parametrizedConverges_stripChain proves for strip chains. The root gauge is the level gauge of equation-convergence--physical-data and equation-convergence--punctured-level-clauses and the disc gauge the boundary window of equation-convergence--disc-window-data and ordinary-low-dimensional-compactification--disc-vertex-map-clauses, so that the clauses proved here and there are clauses of one ParametrizedConverges. No analytic hypothesis on (u_m) beyond its fixed ends: these clauses concern only the gauges, the domains and the building."
+      "evidence": "Formalized on 8 Dec 2026 in JainFirst/Unconditional/DiscGaugeClauses/. GaugeClauses (Interfaces.lean:51) is the conjunction of the domain, node-collapse, landing, breaking-collapse, external-end and side clauses of ParametrizedConverges, copied literally for a gauge family r; parametrizedConverges_iff_gaugeClauses (Interfaces.lean:97) shows that ParametrizedConverges is exactly the existence of one gauge family with these clauses and the map, smooth, equation, energy and class clauses. Gauges: discBuildingGauges (Interfaces.lean:140) (levelGauge (u m).val.1 d′ (c m) at the root, boundaryWindowGauge (u m).val.1 (σ m) (2t₀ − 1) (ε m) at the disc vertex). Relative gauge across the node: levelGL_inv_mul_boundaryWindowGL (Collapse.lean:148); the two halves of the node-collapse clause: collapses_levelGauge_symm_boundaryWindowGauge_chart (Collapse.lean:340) and collapses_boundaryWindowGauge_symm_levelGauge_chart (Collapse.lean:352). Window centre: windowCentre (Collapse.lean:105), unaryStripCoordinate_windowCentre (Collapse.lean:121) and tendsto_windowCentre_sub_iff (Collapse.lean:131) (the recorded centre hypothesis is σ − c → s). The theorem: gaugeClauses_discBuilding (Main.lean:339), for every building of the recorded shape; with the node flag an arbitrary point of a side: gaugeClauses_discBuilding_of_mem_side (Main.lean:469); with the centre hypothesis in the literal form of the record: gaugeClauses_discBuilding_of_centres (Main.lean:493); the recorded case of configurations on (l₀, l₁) from z to z: gaugeClauses_unaryDiscBuilding (Main.lean:541), with unaryDiscBuilding_label (Main.lean:528) (the disc is on l₀ for t₀ = 0 and on l₁ for t₀ = 1). Shape of the building from validity: parent_eq_zero_of_valid (Main.lean:197), exists_side_of_valid (Main.lean:206) and sideLabels_of_valid (Main.lean:231); the disc side clause: eventually_boundaryWindow_mem_side (Main.lean:161). Fit with the siblings: one_mem_nodeFlags_discBuilding (ConsumerFit.lean:56), the loci smoothBuildingLocus_discBuilding_root (ConsumerFit.lean:115) and smoothBuildingLocus_discBuilding_disc (ConsumerFit.lean:135), the assembly parametrizedConverges_discBuilding (ConsumerFit.lean:149) (the five remaining clauses are its hypotheses, at the same gauges) and discBuilding_equationConverges_disc (ConsumerFit.lean:219) (the equation clause of equation-convergence--disc-window-data at the disc vertex of this building, at the same gauges). No collapse, landing or side property of the gauges is supplied. Builds: six leanq receipts of 7 Dec 2026, all exit 0; check_receipts.py: all match. Audit.lean (54 guards) and AuditScan.lean (91 constants) find only propext, Classical.choice and Quot.sound. Independent statement review: referee dgcref with its own compiled check (equality of GaugeClauses with a mechanically extracted copy of the clauses; the centre hypothesis in the literal form of the record with t₀ ∈ {0, 1}; both sides; one ParametrizedConverges assembled from clauses spelled as the siblings spell them): evidence/disc-gauge-clauses-referee.md.",
+      "assumptions": "Generic in the native geometry D, in the label structures J and in the sequence: no hypothesis on the maps of (u_m) or of the building enters, only the fixed labels and ends of the sequence, which are those of the root. The building is any valid building with one edge whose root is the unary main component with the labels and ends of the sequence and domain d′, whose child is a disc and whose link is a node with flags a point q of a boundary side of d′ and the point 1 of the disc. The parent map and the label of the disc are not assumed: validity forces the root to be the parent and puts the disc on the label of the side of strip time t₀ (the first label for t₀ = 0, the second for t₀ = 1). The disc flag is 1; a representative attached at another mark must first be normalized. The centre of a window is the image of the disc point −1; its strip coordinate in d_m is (σ_m, t₀), so the centre hypothesis is σ_m − c_m → s for q of strip coordinate (s, t₀) in d′. In the minimal-disc consumer (σ_n = c_(k_n) + Re w.center n, ε_n = π · w.scale n) it is Re w.center n → s with the root level centres c_(k_n), for q at strip coordinates (Re z₀, t₀). The root gauge is the level gauge of equation-convergence--physical-data and equation-convergence--punctured-level-clauses and the disc gauge the boundary window of equation-convergence--disc-window-data and ordinary-low-dimensional-compactification--disc-vertex-map-clauses, in the same spelling, so that the clauses proved here and there are clauses of one ParametrizedConverges. The breaking-collapse clause is included and holds vacuously, the only link being a node. The map, smooth, equation, energy and class clauses are not part of this action; they are hypotheses of the assembly parametrizedConverges_discBuilding."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "ordinary-low-dimensional-compactification",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -6819,10 +6830,18 @@
         "JainFirst/Unconditional/DiscWindowData/Interfaces.lean",
         "JainFirst/Unconditional/DiscWindowData/BoundaryWindows.lean",
         "JainFirst/Unconditional/Extraction/JetPrecomposition.lean",
-        "JainFirst/Unconditional/Extraction/LevelChartConvergence.lean"
+        "JainFirst/Unconditional/Extraction/LevelChartConvergence.lean",
+        "JainFirst/Unconditional/DiscVertexMapClauses/Analytic.lean",
+        "JainFirst/Unconditional/DiscVertexMapClauses/Identify.lean",
+        "JainFirst/Unconditional/DiscVertexMapClauses/Core.lean",
+        "JainFirst/Unconditional/DiscVertexMapClauses/Main.lean",
+        "JainFirst/Unconditional/DiscVertexMapClauses/Concrete.lean",
+        "JainFirst/Unconditional/DiscVertexMapClauses/Audit.lean",
+        "JainFirst/Unconditional/DiscVertexMapClauses/AuditScan.lean",
+        "JainFirst/Unconditional/DiscGaugeClauses/ConsumerFit.lean"
       ],
-      "evidence": "Open. PhysicalFirstBubbleWitness.chart_jets and PhysicalFirstBubbleComponent.chart are in JainFirst/HamiltonianFirstBubbleData.lean. boundaryWindowGauge is in JainFirst/Unconditional/DiscWindowData/Interfaces.lean, and the strip exponential and level gauges are in JainFirst/Unconditional/Extraction/StripGauge.lean. With stripExp(s,t) = -exp(-pi*(s+i*t)), the inverse exponential has derivative +1/pi at the lower centre -1 and -1/pi at the upper centre 1; the normalization above compares the window with the same affine witness rescaling with limiting coordinate change the identity. Prove convergence of this change with all derivatives on compact half-plane sets, then apply the published jet-precomposition machinery. The TimeCollapses result already applies to these positive window scales.",
-      "assumptions": "The witness source is exactly m ↦ strip(u_m).longitudinalShift(c_m); any earlier selected subsequence has already been included in u_m. Keep w.sub, w.center, w.scale and d unchanged. Proper and base stage witnesses are the same SelectedDiscAlternative retained by energy-equality and class-stabilization; the local-S witness is the one of ordinary-index-two-bubble-control--critical-disc-witness. The Cayley readout is the published (z-i)/(z+i), and the upper side uses the published minus sign. No extra disc automorphism or new subsequence is selected."
+      "evidence": "Formalized on 8 Dec 2026 in JainFirst/Unconditional/DiscVertexMapClauses/. Coordinate change: the window at σ = c + Re(center), ε = π · scale reads the native solution as the shifted strip in the witness's affine chart precomposed with coordChange (Analytic.lean:285), Θ(s, ζ) = ζ · log(1 + κπsζ)/(κπsζ) with κ = 2t₀ − 1: solution_boundaryWindow_eq (Identify.lean:207); Θ is jointly smooth, Θ(0, ·) is the identity and Θ(s, ·) preserves the closed upper half-plane (contDiffOn_coordChange (Analytic.lean:299), coordChange_zero (Analytic.lean:304), im_coordChange_nonneg (Analytic.lean:317)). Analytic core: tendstoUniformlyOn_iteratedFDerivWithin_comp_moving (Analytic.lean:175) (jets of f_m ∘ Φ(q_m, ·) converge when the jets of f_m converge and Φ is jointly smooth). Local convergence of the disc readout: tendstoUniformlyOn_discRead_core (Core.lean:97). The clauses: allChartMapConverges_discVertex (Main.lean:99) (the map clause, literally clause (1) of ParametrizedConverges at the vertex for the sequence n ↦ u_(k_n)), smoothClauseAt_discVertex (Main.lean:229) (the smooth clause, the published literal copy SmoothClauseAt), both in discVertexClauses (Main.lean:262), for both sides in one statement. The smooth clause follows from the map clause at the identity chart with no finiteness of the gauge: smoothClauseAt_of_allChartMapConverges (Main.lean:75). Embedding forms: discVertexClauses_of_isEmbedding (Main.lean:295) and discVertexClauses_of_isometry (Main.lean:326). In the spelling of the two-component building of ordinary-low-dimensional-compactification--disc-gauge-clauses: discBuilding_discVertexClauses (Main.lean:363) (the vertex-1 halves of the hypotheses hmap and hsmooth of parametrizedConverges_discBuilding, at the same gauges). Retained witnesses, with no hypothesis on the embedding: isInducing_sphereProductInclusion (Concrete.lean:43), isInducing_trineSpatialInclusion (Concrete.lean:51), discVertexClauses_sphereProduct (Concrete.lean:66) and discVertexClauses_trine (Concrete.lean:101). Entry points that need no witness (for the disc collars): solution_boundaryWindow_eq, tendstoUniformlyOn_discRead_core and smoothClauseAt_of_allChartMapConverges. No convergence of the rescaled native maps or of the coordinate change is supplied. Builds: seven leanq receipts of 8 Dec 2026, all exit 0; check_receipts.py: all match. Audit.lean (43 guards) and AuditScan.lean (66 constants) find only propext, Classical.choice and Quot.sound. Independent statement review: referee dvmref with its own compiled check (verbatim clauses (1) and (3); both sides; the normalization recomputed; one ParametrizedConverges assembled with parametrizedConverges_discBuilding; the embeddings and source shapes of the retained stage and local-S witnesses): evidence/disc-vertex-map-clauses-referee.md.",
+      "assumptions": "Generic in the native geometry: for every native geometry D whose unary marked data on the labels (a, b) are the explicit strip data of its pair datum (the hypothesis of the published native strip of a configuration, unaryConfigurationStrip), every sequence u_m of unary configurations on (a, b), all real shifts c_m and every PhysicalFirstBubbleWitness w of the sequence m ↦ strip(u_m).longitudinalShift(c_m) whose component is a disc d. The witness source is exactly that sequence; any earlier selected subsequence has already been included in u_m. Keep w.sub, w.center, w.scale and d unchanged: k_n = w.sub n, σ_n = c_(k_n) + Re(w.center n), ε_n = π · w.scale n, t₀ = 1 on the upper side and 0 on the lower; no new subsequence and no disc automorphism is selected. The embedding parameter e of the witness is inducing (Topology.IsInducing e): the witness records the chart jets of the rescaled maps and the jets of e composed with them, not their convergence in M itself, and the clauses use the order-0 embedded jets through e to keep the rescaled maps inside the charts of the limit before the coordinate change. Every retained witness satisfies it: the SelectedDiscAlternative witness of the proper and base stages (energy-equality, class-stabilization) has e = sphereProductInclusion (Dart E), an isometry, and the local-S witness of ordinary-index-two-bubble-control--critical-disc-witness has e = trineSpatialInclusion; both are discharged. A retained witness on n ↦ (u (σ n)).longitudinalShift (c n) for the original strips u is used after the consumer identifies u ∘ σ with the converted strips of native configurations of the retained geometry and transports w along that equality, which changes none of w.sub, w.center, w.scale and d. The disc vertex is any vertex of any building whose component is a disc with literally the map of d and which has the node flag 1. The Cayley readout is the published (z − i)/(z + i), and the upper side uses the published minus sign. Only the map and smooth clauses at the disc vertex are proved here; the gauge clauses are ordinary-low-dimensional-compactification--disc-gauge-clauses, the equation clause is equation-convergence--disc-window-data, and the clauses at the root, the energy and the class belong to other actions. Constructing a native geometry for a required pair is ordinary-low-dimensional-compactification--native-geometry."
     },
     {
       "status": "open",
@@ -6848,7 +6867,7 @@
       "assumptions": "Use the original S and weight from the common initial selection. This is the upgrade of a supplied limit on the same sequence; the selected-family producer already supplies the limit, so no additional extraction or independently selected subsequence is part of this action."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "ordinary-low-dimensional-compactification",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -6874,9 +6893,14 @@
         "JainFirst/Pairwise/NativeSelectedStageChainFredholm.lean",
         "JainFirst/Pairwise/NativeSelectedStageLowDimConservationSelection.lean",
         "JainFirst/Pairwise/NativeSelectedStageLowDimConservation.lean",
-        "JainFirst/Pairwise/NativeSelectedStageCompactnessConvergence.lean"
+        "JainFirst/Pairwise/NativeSelectedStageCompactnessConvergence.lean",
+        "JainFirst/Unconditional/NativeStageIndexTwoBreaking/Index.lean",
+        "JainFirst/Unconditional/NativeStageIndexTwoBreaking/Profiles.lean",
+        "JainFirst/Unconditional/NativeStageIndexTwoBreaking/Main.lean",
+        "JainFirst/Unconditional/NativeStageIndexTwoBreaking/Consumer.lean",
+        "JainFirst/Unconditional/NativeStageIndexTwoBreaking/Audit.lean"
       ],
-      "evidence": "Open. orderedSelectedProfiles is published in JainFirst/Unconditional/OrderedLevels/Main.lean. The matching, relative-chain index, no-bubble energy/class conservation and index-one isolation cited in the draft are available. Moreover energy-equality and class-stabilization are Formalized on the reviewed main, including the base stage; they are not blockers. The remaining statement is their index-two strip-level assembly on the retained profiles, followed by ordinary-low-dimensional-compactification--chain-native-convergence for native readback.",
+      "evidence": "Formalized. NativeStageIndexTwoBreaking.exists_indexTwo_retained_breaking and the independent Consumer.original_action_on_arbitrary_retained_profiles prove the full original proper-stage concentration-free index-two action. The original profiles, full chords, retained weight, source subsequence and centres are preserved. The resulting BrokenStrip has one index-two level or two index-one levels. In the two-level case, each index-one level is isolated in its native translation quotient. All five owned modules were freshly compiled with warnings as errors; the exhaustive audit covers four actual origins, all private/generated declarations and eight required public heads with only the standard three recursive axioms. Independent raw-byte, original-contract and final coordinator acceptance: evidence/native-stage-index-two-breaking-9efd/final-acceptance.json (SHA256 8c8d6ad9abe9f7ee1cc1cc064d16cd8c36c0fedab33c285fe39c87ef8962b9e4); immutable proof source c01b7b6b7ed6022a1bd48ae4390e7e15d7624952.",
       "assumptions": "Use the same selected regular member P, retained weight, ordered profiles, centres and source subsequence. In the bubble-free branch the conservation construction retains that subsequence (its further restriction is id). Consume the proved proper-stage conclusions of energy-equality and class-stabilization. The conclusion concerns precisely these profiles, with the original full chords and actual retained derivative indices."
     },
     {
@@ -25273,7 +25297,7 @@
       "assumptions": "Q is the fixed local trine datum S or an ordinary stage P(s), with its original datum, positive weight, full carriers and chosen corrections."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "continuation-maps",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -25292,13 +25316,54 @@
         "JainFirst/Floer/ContinuationCore.lean",
         "JainFirst/Pairwise/OrdinaryStageSmallEnergy.lean",
         "JainFirst/Unconditional/Extraction/SmallEnergy/StripSmallEnergy.lean",
-        "JainFirst/Pairwise/HamiltonianImageContinuationConcentration.lean"
+        "JainFirst/Pairwise/HamiltonianImageContinuationConcentration.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/AmbientGraphReadback.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/CompactAllMembers.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/CompactGraphTame.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/CompactQuadraticBounds.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/ConfinedPhysicalGraph.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/FixedPhysicalCentralGradient.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/FixedPhysicalGlobalGradient.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/FixedPhysicalGraphEnergy.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/FixedPhysicalGraphGradientTransfer.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/GraphAbsorption.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/GraphAlgebra.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/GraphBoundaryLabels.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/GraphEnergyComparison.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/GraphEnergyIntegral.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/GraphEnergyMeasurable.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/GraphEquation.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/GraphGauge.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/GraphGaugeDerivative.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/GraphProductLabels.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/GraphVerticalTame.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/HolomorphicGraphCentralGradient.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/HolomorphicGraphGradient.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/HolomorphicGraphSignedReading.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/MovingCentralGradient.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/MovingGlobalGradient.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/MovingGraph.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/MovingGraphEnergy.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/MovingGraphGradientTransfer.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/MovingSelectedGradient.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/GaugedGraphEquation.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/NativeFibreArea.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/OpenGraphLabels.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/OpenGraphLift.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/OpenTameRegion.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/PhysicalGraphEnergy.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/PhysicalGraphEquation.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/PlanarShear.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/PointwiseGraphTame.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/RestrictGraphTame.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/SmoothGraph.lean",
+        "JainFirst/Unconditional/ContinuationCentralSmallEnergy/TangentCompactDominance.lean"
       ],
-      "evidence": "Open. Formed with ContinuationStrip and continuationDensity (JainFirst/Floer/ContinuationCore.lean). Available: the autonomous estimate ordinaryStageFamily_exists_smallEnergy_strip (JainFirst/Pairwise/OrdinaryStageSmallEnergy.lean) for strips of P(s), the generic closed-strip bound exists_smallEnergy_strip (JainFirst/Unconditional/Extraction/SmallEnergy/StripSmallEnergy.lean) with supplied chart hypotheses, and exists_continuationDensity_le_embeddedGradient_on_compact (JainFirst/Pairwise/HamiltonianImageContinuationConcentration.lean), which compares the continuation density with the embedded gradient. Missing: the estimate for the s-dependent data of K with moving tracks.",
+      "evidence": "For every fixed member of the retained compact family, the original sphere-product embedding obeys the stated closed-strip estimate, with the original fixed branes and exact ends; no equality of endpoint boundary complex structures is assumed. For both directions of the selected cylindrical comparison the prescribed tapered shear fixes the moving label in the graph target while preserving its exact Floer equation and native density. A tame open neighborhood of its compact graph, the original two boundary labels and the native signed edge readings give the central derivative estimate. Uniform quadratic comparison and the literal ambient recovery transfer the estimate to the original cylindrical embedding with the stated r²+energy. One threshold and constant combine the two central readings and both exact endpoint collars at the same fixed member. Exact strict Lean verification: evidence/native-continuation-small-energy.json.",
       "assumptions": "Use the required selected comparison problems and retained data specified in continuation-analysis--end-window-passage. All solutions lie in the retained compact confinement set; coefficient and moving-boundary chart bounds are for this fixed K. No uniformity over an unbounded auxiliary-parameter space is asserted."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "continuation-maps",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -25315,13 +25380,39 @@
         "JainFirst/Pairwise/HamiltonianImageContinuationChartCompactness.lean",
         "JainFirst/Pairwise/HamiltonianImageContinuationBoundaryCompactness.lean",
         "JainFirst/Pairwise/HamiltonianImageContinuationChartEnergy.lean",
-        "JainFirst/Floer/ContinuationCore.lean"
+        "JainFirst/Floer/ContinuationCore.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/CompactGradient.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/CompactGraphData.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/DiskThreshold.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/Equation.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/GraphClosedEquation.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/GraphEdge.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/GraphEdgeBounds.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/GraphEmbedding.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/GraphGradient.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/GraphInterior.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/GraphInteriorBounds.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/GraphReadback.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/GraphUpgrade.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/GraphValues.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/LimitAssembly.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/LocalGradient.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/MovingAmbientGradient.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/MovingGraphData.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/OpenGraphWindow.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/PaperInterface.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/RealJets.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/SelectedCompact.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/SelectedCylinder.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/TameGraphWindow.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/Values.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/WindowCover.lean"
       ],
-      "evidence": "Open. Available: exists_continuationChart_subseq_off_finset (JainFirst/Pairwise/HamiltonianImageContinuationChartCompactness.lean) and exists_continuationBoundaryChart_subseq (JainFirst/Pairwise/HamiltonianImageContinuationBoundaryCompactness.lean) give interior and fixed-boundary chart subsequences under supplied chart and scaled-gradient bounds; tendstoLocallyUniformlyOn_continuationDensity_of_chartC1 (JainFirst/Pairwise/HamiltonianImageContinuationChartEnergy.lean) converges the density on compact interior subsets. Missing: the scaled-gradient bounds from small energy, the moving-track boundary case, bootstrapping of all jets up to the boundary, and the assembly.",
+      "evidence": "For every fixed retained compact continuation member and both directions of the selected moving cylindrical comparison, the native small-energy estimate on the unchanged problem bounds the embedded gradient locally away from the given finite concentration set. The Euclidean-disc hypothesis implies the native chart square hypothesis at the same energy threshold; punctures are transported by the fixed real–complex linear chart. Compact confinement yields one locally uniformly convergent subsequence on the entire punctured closed strip. Every locally uniform subsequence limit is smooth there, including both boundaries. Tame open neighborhoods of the actual homogeneous graphs supply all orders of chart derivatives on one unchanged subsequence, with literal fixed and moving tracks. The exact smooth physical readout and fixed linear source chart give every original real within derivative. The original nonautonomous Hamiltonian and complex structure pass through the first jets; pointwise closedness of the original labels gives both boundary conditions. Exact strict Lean verification: evidence/native-continuation-central-limits.json.",
       "assumptions": "Use the required selected comparison problems and retained data specified in continuation-analysis--end-window-passage. The sequence has uniformly bounded original energy and image in the same compact confinement set. This passage is for fixed K, without translation of its central region."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "continuation-maps",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -25332,9 +25423,45 @@
       "needs": [],
       "files": [
         "JainFirst/Floer/ContinuationCore.lean",
-        "JainFirst/Pairwise/HamiltonianImageContinuationRescaling.lean"
+        "JainFirst/Pairwise/HamiltonianImageContinuationRescaling.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/BoundaryFixed.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/BoundaryFixedGeometry.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/BoundaryMovingAffine.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/BoundaryMovingCylindrical.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/BoundaryMovingGraphCore.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/BoundaryMovingLabels.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/BoundaryMovingOpenGraph.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/BoundaryMovingRead.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/BoundaryMovingWindow.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/CompactLimitInput.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/CompactLimitInputWindow.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/CompactRemovedLevels.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/CompactRemovedLevelsGerms.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/CompactRemovedLevelsPaper.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/CylindricalLimitInput.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/CylindricalLimitInputCore.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/CylindricalRemovedLevels.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/CylindricalRemovedLevelsBoundary.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/CylindricalRemovedLevelsCore.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/FiniteNeckBoundary.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/FiniteNeckGauge.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/FiniteNeckLimitInput.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/FiniteNeckLimitInputGerm.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/FiniteNeckSelected.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/FiniteNeckTame.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/FinitePunctureAssembly.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/InteriorEnergy.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/InteriorGerm.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/InteriorGraph.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/InteriorNative.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/MovingBoundaryGerms.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/MovingSelectedBoundaryGerms.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/NativeRemovalAssembly.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/RemovalBoundaryJet.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/RemovalEnergy.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/RemovalOutcome.lean"
       ],
-      "evidence": "Open. ContinuationData and continuationDensity in JainFirst/Floer/ContinuationCore.lean describe the equations and finite-energy hypothesis. continuationAffineRescaled_chart_limit_equation in JainFirst/Pairwise/HamiltonianImageContinuationRescaling.lean is supporting local analysis, not a removable-singularity theorem. One theorem with the stated hypotheses serves fixed-K, H_tau and autonomous extracted levels.",
+      "evidence": "Every genuine interior or boundary puncture in the required retained autonomous, fixed-continuation and finite-neck equations has a smooth local physical filling. The compact graph neighborhood, signed affine source reading and actual fixed or tapered Lagrangian graph traces are used to derive the missing value from finite original energy and compact confinement, not to assume it. The global filling agrees off the original finite set in all native chart jets, preserves the exact Hamiltonian equation up to both edges and both actual traces, and stays in the same compact carrier. The original density is unchanged almost everywhere, and the same-map finite energy is unchanged on every native window. The required compact and moving cylindrical central and autonomous levels reuse the original selected subsequence. The retained finite-neck branch uses its actual round-trip clock at fixed parameter and keeps the actual upper brane. This fills the limit map; it does not discard or account for concentrated bubble energy of the approximating sequence. Exact strict Lean verification: evidence/native-continuation-removable-punctures.json.",
       "assumptions": "Use smooth Hamiltonian and almost-complex coefficients with the retained compatible symplectic geometry, and smooth embedded Lagrangian boundary slices admitting local straightening. Include both interior and boundary punctures. This theorem concerns a fixed limit datum at a time; it requires neither regularity nor uniform estimates over an unbounded parameter family. The compact-image and smooth-boundary hypotheses are supplied by the extraction and confinement actions at each application. At each application use the same extracted map and subsequence of the required selected comparison problems. Removal fills punctures and does not discard concentrated bubble classes."
     },
     {
@@ -25359,7 +25486,7 @@
       "assumptions": "The actual endpoint problems have the retained nondegenerate asymptotic operators. The source interval may depend on the fixed limit datum. Include autonomous data, selected fixed continuations, finite-neck H_tau and canonically recentered window limits. The conclusion establishes endpoint existence before applying end-jet estimates that already assume endpoint chords. No common tail constant over an arbitrary sequence is asserted. At each application use the same extracted map and subsequence of the required selected comparison problems."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "continuation-maps",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -25376,9 +25503,50 @@
       "files": [
         "JainFirst/Pairwise/HamiltonianImageContinuationConcentration.lean",
         "JainFirst/Unconditional/ContinuationData/ConsumerFit.lean",
-        "JainFirst/Unconditional/OrderedLevels/Interfaces.lean"
+        "JainFirst/Unconditional/OrderedLevels/Interfaces.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/AllResidualWindows.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/AutonomousTailMass.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/AutonomousWindowMassConvergence.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/BoundedCentralLevel.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/ChargedEndpointExtraction.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/CommonLevelSubsequence.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/CompactEscapingLimits.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/CompactGaugedTailWidth.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/CompactTailGap.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/CompactTailRealization.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/ConcentrationSelection.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/ConcentrationToPaperDiscs.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/CylindricalTailRealization.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/CylindricalTailWidthHook.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/DensityNonnegative.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/DensityReadback.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/EscapingHorizontalReadback.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/EscapingLevelCharges.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/EscapingProfileRefinement.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/LowerEnergy.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/MaximalEscapingCentres.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/NativeLevelDensityBudget.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/NativeLimitTailLipschitz.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/NoSpuriousStationaryLevel.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/OrderedCentreFamily.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/OrderedCentres.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/OrderedContinuationCore.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/OrderedLevelSigns.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/OrderedSelectedCompact.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/OrderedCompactPaperEndpoints.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/OrderedSelectedCylinder.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/ResidualWindowVanishing.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/SelectedBoundedCylinder.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/SelectedChargedEndpointData.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/SelectedEscapingLimits.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/SelectedOrderedEnergyBudget.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/SelectedTailGap.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/SeparatedWindowEnergy.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/ShiftedConcentration.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/TailSliceWidth.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/TotalLevelEnergy.lean"
       ],
-      "evidence": "Open. Available: exists_continuation_blowup_centers_of_concentrated_mass (JainFirst/Pairwise/HamiltonianImageContinuationConcentration.lean) locates blow-up centres of concentrated mass; escaping_end_window_of_admissible (JainFirst/Unconditional/ContinuationData/ConsumerFit.lean) the end windows. The template is OrderedLevelsAlong (JainFirst/Unconditional/OrderedLevels/Interfaces.lean, action ordered-levels), stated for autonomous strips of P(s), whose levels are all translated. Missing: the ordered extraction for continuation strips with one untranslated central level.",
+      "evidence": "For every required selected fixed continuation member, one strict subsequence carries the actual central level at shift zero and finitely many ordered autonomous levels in the exact signed collars. Every concentration point has positive original mass for every radius, and every level converges locally in all derivatives off its own finite concentration set. A positive persistent escaping window pays a uniform charge either from a genuine concentration point or from the positive energy of the actual unpunctured autonomous strip, realized with the original full chords and physical Hamiltonian. The true native small-energy and compact-window mass proofs supply the horizontal tail bound; compact tameness controls the vertical slice energy, giving the exact chord compactification used for the nonstationary gap. The maximal family bounds its count by B divided by the fixed charge and forces every escaping compact residual window to have energy tending to zero. Finite disjoint original windows and Fatou on their common subsequence give finite whole level energies and sum at most B; no unpunctured stationary escaping level survives. Both original moving cylindrical directions, required ordinary compact data, and retained compact physical/final-time comparisons use their literal endpoint carriers. Exact strict Lean verification: evidence/native-ordered-continuation-levels.json.",
       "assumptions": "Use the required selected comparison problems and retained data specified in continuation-analysis--end-window-passage. The central level is retained even when stationary. Extra stationary end levels are suppressed unless needed to carry concentration, and disappear after bubbling is excluded. No finite set Z may be padded with arbitrary nonconcentration points; all later matching and class accounting use this one selection."
     },
     {
@@ -26303,7 +26471,7 @@
       }
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -26324,9 +26492,32 @@
         "JainFirst/Unconditional/ContinuationData/ConsumerFit.lean",
         "JainFirst/Pairwise/OrdinaryStageSmallEnergy.lean",
         "JainFirst/Unconditional/Extraction/SmallEnergy/StripSmallEnergy.lean",
-        "JainFirst/Unconditional/EquationPassage/Interfaces.lean"
+        "JainFirst/Unconditional/EquationPassage/Interfaces.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/ClosedWindowEquation.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/CompactLimit.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/CompactValues.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/ComplexFlow.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/ConfinedGradient.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/EdgeBounds.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/Estimate.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/EventualEdgeJets.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/ExactWindow.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/GradientReadout.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/HomogeneousUpgrade.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/InteriorBounds.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/InteriorJets.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/LimitEquation.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/LocalReading.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/NativeEdge.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/PaperInterface.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/RawFlow.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/Readout.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/SelectedTargets.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/WindowGradient.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/ZeroHamiltonian.lean",
+        "JainFirst/Unconditional/ContinuationEndWindowPassage/ZeroLimit.lean"
       ],
-      "evidence": "Open. ContinuationData.ExactOnStripData and escaping_end_window_of_admissible identify the equation on exact windows; they do not supply compact image control for arbitrary data or identify arbitrary moving tracks. Extraction and boundary bootstrapping on those same windows remain required.",
+      "evidence": "Exact coefficient and side-label equality is read on every compact escaping source window. Confined small-energy estimates use the actual target and both selected Lagrangian labels; they furnish one locally uniform subsequence on the complement of the supplied finite concentration set. The interior and the two physical edge bootstraps, applied only to the tails already in each local window, upgrade the same subsequence to convergence of all canonical target-chart jets up to the closed edges. The exact limiting equation is read in the original endpoint coordinates. The cylindrical case retains its own zero Hamiltonian; the compact case straightens and restores its own complete Hamiltonian flow and original labels. SelectedTargets supplies the literal sphere-product and cylindrical ambient geometries. No regular datum is replaced and no endpoint compactification is asserted. Exact strict Lean verification: evidence/native-continuation-end-window-passage.json.",
       "assumptions": "Fix only the finite selected comparison problems used by the chosen proof: the required regular ordinary endpoints and their exact final-time transports, the used selected compact endpoints Q(p*), and the moving endpoints A*_s. Retain the selected K, the common weight δ, full chord paths, actual branes or tracks, and original coefficient characters. Seed constructors of PaperContinuation are not additional counted problems. For fixed K, the shifts escape its fixed collars; for H_tau,n they must also escape the moving transition windows. Keep the same subsequence and concentration set when constructing subsequent levels. This is a local passage theorem, not an endpoint compactification. For fixed K, P_- and P_+ denote its exact output and input end data on s≤0 and s≥1 respectively."
     },
     {
@@ -41388,6 +41579,98 @@
           "activeSupport": [
             "class-stabilization",
             "energy-equality"
+          ]
+        }
+      ]
+    },
+    "nativeStageIndexTwoBreaking9efd": {
+      "date": "2026-12-07",
+      "current": true,
+      "actions": [
+        "ordinary-low-dimensional-compactification--stage-index-two-breaking"
+      ],
+      "evidence": "evidence/native-stage-index-two-breaking-9efd/final-acceptance.json",
+      "evidenceSha256": "8c8d6ad9abe9f7ee1cc1cc064d16cd8c36c0fedab33c285fe39c87ef8962b9e4",
+      "records": [
+        {
+          "path": "JainFirst/Unconditional/NativeStageIndexTwoBreaking/Index.lean",
+          "sourceSha256": "3947d871785c9709e3d16ccfbe42a82d90458413fcb422693c6e6152a7d9aae9",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--stage-index-two-breaking"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeStageIndexTwoBreaking/Profiles.lean",
+          "sourceSha256": "40f658ebeb9f4a27c6980196b0843cd9b834cf312bb52c6d2152f2b41bb5ee55",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--stage-index-two-breaking"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeStageIndexTwoBreaking/Main.lean",
+          "sourceSha256": "11368f7417fc6529e21c503ef311a864a44965150a802f5ac2395408ab491c89",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--stage-index-two-breaking"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeStageIndexTwoBreaking/Consumer.lean",
+          "sourceSha256": "0b56415b8babec9096df854a17efcf707c1a7f93edcc42f77fbdd6f67b89ea78",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--stage-index-two-breaking"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeStageIndexTwoBreaking/Audit.lean",
+          "sourceSha256": "1d3e5f9ab5772bbd02d1fccd383d7caacd13adaec07993322756ed0c468a386d",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--stage-index-two-breaking"
+          ]
+        }
+      ]
+    },
+    "retainedUnaryGeometryF409_20261208": {
+      "date": "2026-12-08",
+      "evidence": "evidence/retained-unary-geometry-f409/acceptance.json",
+      "evidenceSha256": "f36262c78efd1d5b4276504b9428db5794443eff39b64ef0d237c1be70b4d6d8",
+      "actions": [
+        "ordinary-low-dimensional-compactification--native-geometry"
+      ],
+      "current": true,
+      "records": [
+        {
+          "path": "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Audit.lean",
+          "sourceSha256": "776e2c519ba2e243df75a4eb236374a52dc34674b8502b1479ee77c0be4ec7b2",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--native-geometry"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Consumer.lean",
+          "sourceSha256": "e1d74eb976ef05b5f7795db575c275fa38f92f9095667736ae5f6c29c2e6e415",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--native-geometry"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Core.lean",
+          "sourceSha256": "7ea4e18b186a69ab84e44fdd176af2e9b7a70ca7fa71ef635cd969d4cb7c0008",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--native-geometry"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Stage.lean",
+          "sourceSha256": "d8967df0282d70efc3b7d8079c5f103d7cb57fac3bdbf3084addf8bc161910c6",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--native-geometry"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Trine.lean",
+          "sourceSha256": "eef3a815a9cea90a9da60b324877258c76f54139c9d2694c8e494a7c6317ebe5",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--native-geometry"
           ]
         }
       ]
