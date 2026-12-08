@@ -76,6 +76,7 @@ theorem originalMaslov_eq_of_native_tangent_readbacks
   have hLow : range (lowerEmbedding G φ edge P₀ hprofile) = Low := by
     rw [lowerEmbedding_range,
       originalMovedLower_eq_finalLower G hRef upper hUpper axes (∅, false)]
+    rfl
   have hHigh : range (upperEmbedding edge hR s) = High := by
     rw [upperEmbedding_range, upperBrane_support]
   apply maslov_eq_of_plane_eq C Native

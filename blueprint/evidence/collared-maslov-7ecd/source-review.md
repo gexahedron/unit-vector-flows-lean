@@ -80,6 +80,8 @@ The fourth scoped incremental run, `48177450542`, compiled `CappedMaslov` and ex
 
 The fifth scoped incremental run, `48178970534`, compiled `SelectedApplication` and found that `SelectedRelativeApplication` could not unfold the non-exposed definition `ContinuationData.AgreesOnSlice`. The reviewer checked the sole added line, `import all JainFirst.Pairwise.ContinuationChartCaps`, against the identical direct import in the accepted PR #117 `SelectedRelativeClassApplication`. That definition is exactly the existing conjunction of literal Hamiltonian and almost-complex-structure agreement on a slice. The repair supplies its definition to the two existing tail proofs; it changes no theorem, hypothesis, exact tail datum or witness, and the import-all is not publicly re-exported. The updated relative-source hash below records this source-only repair, with strict compiler and audit acceptance still pending.
 
+The sixth scoped incremental run, `48180873607`, compiled `SelectedRelativeApplication` and left one consumer goal after the existing lower-embedding range rewrites: equality of the lower support with profile `cylindricalTestProfile W.H (W.C + 1)` and the same support with `W.outgoingProfile`. The added `rfl` closes exactly this definitional equality: `NativeCylindricalTestWindow.outgoingProfile` unfolds to `cylindricalTestOutgoingProfile W.C W.H`, which unfolds to that same test profile. No support, tangent readback, theorem statement, assumption or witness changed. The consumer hash below records this one-line proof completion; fresh strict compilation and exhaustive-audit acceptance remain pending.
+
 ## Reviewed bytes
 
 Paths below are relative to `JainFirst/Unconditional/ContinuationCollaredMaslov/`. Changes to a theorem's statement, witness selection or proof argument require another source review. The consumer is separately authored review code and must itself be freshly compiled and included in the origin audit.
@@ -92,4 +94,4 @@ Paths below are relative to `JainFirst/Unconditional/ContinuationCollaredMaslov/
 | CappedMaslov.lean | `a2fd0175c1582f4f06c7ea10331e7fdf02f4464a769936328d4f360cc9697c55` |
 | SelectedApplication.lean | `f29636f65c2699f358d6808264814b16f437371058947a89a31cbb20c0a295a6` |
 | SelectedRelativeApplication.lean | `ada6004e16bec49e85868f25aacccbebee2ad702bcc9a6b542737d1a37685008` |
-| Consumer.lean | `5faf120a09f3db64b6362fa8cc7bcb6f6e36500341a1457fb222b85d3ed40b26` |
+| Consumer.lean | `1c626fb2ac53b8e5bf23c92efef0d63d29f4623c7b45f1e78f853dfab653f64f` |
