@@ -289,3 +289,7 @@ I reviewed the sole implementation diff against `e8aae7bc404bfc16d28822fade5af48
 
 I checked the exact diff against `8159384549539fa6c90fc08ba5ecc246c482e47d`: the sole change is `omit [Fintype V] in` immediately before `movingEvaluation_lower_disc_eq_original`. **PASS for source fidelity.** This only removes the unused vertex-finiteness instance from that coefficient-readback helper; its formula and proof are unchanged. The final physical lower area theorem and all original object, degree, and sign contracts are unchanged. The reviewed `LowerDegree.lean` SHA-256 is `45536ed7290b4c2aec8a8a7f437552ba667ea03ce5c4f5a387e3403bda8e5f0d`. This is independent exact-source review, not a compilation or full-audit acceptance.
 
+## Core same-boundary theorem: explicit ambient arguments
+
+I reviewed the sole `Core.lean` diff against `e6e746ec60ed17cdd21a13553582f7020646308b`. It explicitly supplies `(X := TopCat.of Target)` to both boundary maps in `hboundary` and to the boundary map in `hc`. **PASS for mathematical fidelity.** This is the identical full ambient already fixed by the types of `A`, `B`, and `Labels`; it changes no hypothesis, class, subtraction sign, or conclusion. The closed-class proof, all calibration proofs, and compiler resource limits remain unchanged. The reviewed SHA-256 is `7d63e07b6f5ee4a3e51b13a4efe5634c0ff4f1f072aeb191e4edaee27e0c373e`. No Lean execution or fresh-build/audit acceptance is certified by this source-only review.
+

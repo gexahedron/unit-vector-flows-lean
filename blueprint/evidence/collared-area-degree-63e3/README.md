@@ -83,6 +83,18 @@ instance on `movingEvaluation_lower_disc_eq_original`. A scoped `omit` removes
 that unused helper parameter. Its formula and proof, and every final physical
 area theorem, are unchanged. Strict rechecking remains required.
 
+Scoped run 48188073040 checked source `8159384` in integration
+`c8001be11592f78195c11cb935dc37846bdc5b0c`, against actual base
+`41aadec3536b0587de7495ad3103899681c0bede`. It confirmed the lower proof
+elaborates, reported the same unused-instance warning, and reached `Core`.
+Its only Core diagnostic was a heartbeat timeout while inferring the ambient
+of a boundary map in the equal-boundary helper's hypothesis. The repair
+specifies the existing ambient explicitly in that hypothesis and its local
+kernel proof; it changes no mathematical premise or decomposition argument.
+The failed run saved progress and diagnostic artifact 16230976148, with
+reported inner archive SHA-256
+`47c07620e4dcb958297bac777ffbf5a34721eabeb8cfbff82fde0d58d1426b1f`.
+
 The first local attempts were killed before producing proof diagnostics.
 After the host restarted, the pinned Lean runtime and source-qualified
 dependency cache were restored. Local diagnostics now run through the

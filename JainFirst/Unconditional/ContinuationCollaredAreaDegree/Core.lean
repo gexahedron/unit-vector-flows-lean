@@ -107,10 +107,11 @@ theorem pairArea_eq_two_pi_mul_originalDegree
 physical calibration on their actual signed difference. -/
 theorem pairArea_sub_eq_two_pi_mul_originalDegree_sub
     (A B : PolygonClass (TopCat.of Target) Labels)
-    (hboundary : PolygonClass.boundary Labels A = PolygonClass.boundary Labels B) :
+    (hboundary : PolygonClass.boundary (X := TopCat.of Target) Labels A =
+      PolygonClass.boundary (X := TopCat.of Target) Labels B) :
     pairArea RD j₀ j₁ hj₀ hj₁ hL₀ hL₁ A - pairArea RD j₀ j₁ hj₀ hj₁ hL₀ hL₁ B =
       (2 * Real.pi) * ((∑ e : E, (ev A e - ev B e) : ℤ) : ℝ) := by
-  have hc : PolygonClass.boundary Labels (A - B) = 0 := by
+  have hc : PolygonClass.boundary (X := TopCat.of Target) Labels (A - B) = 0 := by
     rw [map_sub, hboundary, sub_self]
   simpa only [map_sub, Pi.sub_apply] using
     pairArea_eq_two_pi_mul_originalDegree G φ edge P hprofile hR s ⟨A - B, hc⟩
