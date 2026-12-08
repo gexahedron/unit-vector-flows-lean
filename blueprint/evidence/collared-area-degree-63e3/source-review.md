@@ -1,0 +1,181 @@
+# Independent original-contract source review
+
+## Scope and verdict
+
+Action: `cylindrical-continuation-energy--equal-end-area-degree`.
+
+Reviewed source commit: `2518c7b66d95491179174a5b5bb9c144c88e3f92` in the isolated checkout `/workspace/scratch/63e3c440b800/jain-gap`. The original action was read from `blueprint/evidence/collared-area-degree-63e3/original-action.json`, preserving its original statement and assumptions. This review covers the eight implementation modules in `JainFirst/Unconditional/ContinuationCollaredAreaDegree`, their public theorem contracts, the referenced original geometric and cap APIs, the manuscript relationship, and the updated audit/manifest source.
+
+**PASS for mathematical original-contract coverage at source level.** The sources contain the intended full-product area/original-degree calibration and concrete applications to the original selected ordinary and translated relative continuation producers. No mathematical weakening, replacement degree, changed physical support, discarded sphere factor, endpoint substitution, or manuscript mismatch was found. The selected applications retain the existing original packet, end-member, and comparison-family inputs; they do not prove existence of those independently owned inputs.
+
+**This is not a compilation or axiom-audit pass.** I did not compile any file, execute `Audit.lean`, modify implementation sources, or publish anything. Kernel checking, exact-source warning-as-error compilation, executed recursive axiom/origin audit, and final evidence review remain required before mathematical acceptance or blueprint promotion.
+
+## Preserved original contract
+
+The original statement is: “Equal-end differences of those actual collared relative classes have area 2π times their degree difference.” Its assumptions require the same full-product collared/capped classes, identical ordered endpoints, their original graph-degree difference, actual factor calibrations, and fixed trace radius. The sources meet these mathematical requirements as follows.
+
+| Requirement | Source-level verification |
+| --- | --- |
+| Physical lower label | `LowerDegree` integrates on the fixed planar graph times the original time-one Hamiltonian image of the vertex brane. The whole lower coefficient cylinder is used only to read the pre-existing degree character. |
+| Full upper label | `UpperArea` uses the complete selected trace times every remaining original sphere-stage factor. |
+| Original graph degree | Both label calibrations end in the existing `NativeCylindricalBroken.Characters.movingEvaluation`, with the actual `chordTimeOneHomeomorph` and its homotopy. No degree is defined from area. |
+| Fixed normalization | The geometric degree has coefficient `2 * Real.pi`. `Core` separately records coefficient `-(2 * Real.pi)` for the existing negative circulation exponent. |
+| Actual closed difference | `ActualClasses` proves equality of the complete sewn input and output paths from the original full chord paths and endpoint clock equalities, then proves equality of labelled boundaries. |
+| Retained cap comparison | Ordinary and relative capped applications use the accepted class-difference theorems on the exact retained cap records, at independently late cut indices. |
+| Original selected producers | `SelectedApplication` and `SelectedRelativeApplication` explicitly name the original family data, retained datum, full chords, original packet weight, and original cap/chart constructors. |
+| Relative parameter scope | Both relative necks are independently nonnegative, and both pairs of relative parameters are independent. The endpoint chart pair is chosen before all of them. Zero neck length is included. |
+
+## Lower calibration
+
+`lowerGraphProjectionPair` forgets only the planar graph coordinate and assembles every original dart. `lowerGraphInclusionPair` inserts the same full graph at the point over zero of the same planar graph. Their composition induces the identity on the physical lower relative homology, by the already established graph-coordinate contraction.
+
+Relative integration naturality then identifies lower physical area with `finalVertexSupportArea` on this full-dart projection. The degree comparison uses the original common lower brane, its full-cylinder projection, and the original inverse time-one image character. The final theorem applies the existing physical final-vertex area calibration. It does not impose an area-degree premise or silently change the original lower degree normalization.
+
+## Upper calibration and the frozen selected pair
+
+`upperRemainingAssembly_mpullback` freezes precisely the selected pair of the existing `stageAssembly s` anchor and retains all other coordinates. Constancy of the selected pair makes its two-form pullback vanish, regardless of whether the selected edge belongs to `s`. This proves the actual form identity
+
+\[
+\omega_{\mathrm{full}}
+=\operatorname{pr}_{\mathrm{trace}}^*\omega_{\mathrm{trace}}
++\operatorname{upperRemainingAssembly}^*\omega_{\mathrm{stage}}.
+\]
+
+`pairDiscArea_upper_eq_trace_add_originalStage` uses actual relative-integration additivity and naturality. It proves that both pulled-back summands vanish on the actual upper support, using its inherited smooth atlas and the actual trace/stage smooth embeddings. The identity therefore holds on every integral relative class, including classes with boundary. It does not require product-generation or replacement of `s` by `insert edge s`.
+
+`upperRemainingPair_selected_degree_zero` proves the missing selected-edge statement about the existing `stageDegrees s`. When the edge is active, the actual diagonal pair map is constant at the chosen stage anchor. When inactive, each of the four actual pole pair maps is constant there. Each composite factors through `offDiagonalPair.snd`, so `TopPair.singularHomologyMap_eq_zero_of_fac` makes its relative homology map zero. This argument proves vanishing on all relative classes, not merely absolute ones. The active coefficient two and the four inactive pole summands match the existing `stageDegrees` definition.
+
+`actualUpperDegrees_sum` removes exactly this proved-zero selected-stage contribution. The final upper theorem combines the original trace half-Maslov area calibration with the original full-stage physical area calibration and identifies their sum with the original `movingEvaluation`. Every remaining sphere is retained, and the same trace radius and small-radius hypothesis are used throughout.
+
+## Closed classes, complete endpoints, and signs
+
+`Core.pairArea_eq_two_pi_mul_originalDegree` uses simply connectedness of the actual full ambient cylinder to decompose a closed labelled class into the two genuine relative disc classes. The two label calibrations and additivity give the desired area formula on the original degree character. `pairArea_sub_eq_two_pi_mul_originalDegree_sub` states the resulting equality for two classes with the same labelled boundary.
+
+`ActualClasses.actualCollaredClass_area_eq_originalDegree_of_endClocks` compares the actual unflattened collared squares. It uses `actualCollaredSquare_output` and `actualCollaredSquare_input` to identify the complete endpoint paths. It does not assume that those sewn paths are constant or replace them by planar coordinates or intersection points. The ambient strips and interior clocks may differ; only the full ordered endpoint chords and the endpoint clock values are required to agree.
+
+The subtraction order is consistently first class minus second class. The degree-side sign agrees with that subtraction. The separate exponent theorem correctly accounts for `movingExponent = -movingEvaluation`.
+
+## Selected ordinary application
+
+`selectedContinuation_actualCollaredArea_eq_originalDegree` explicitly applies the actual-class theorem to `K.family.data c` and `K.family.data c'`, retaining the same selected family and full endpoint chords.
+
+The capped theorem invokes `selectedContinuation_fullEndpointCapsWithGeometry_of_originalPacketWeight` once. The existential endpoint chart pair and both centered geometries precede both auxiliary parameters and both strips. Each returned original cap record is obtained once, then retained.
+
+The only support conversion is `Eq.mp` along `upperBrane_support`, with the equality family varying only the cap record's upper-support parameter. The strip, its tracks, the chosen chart pair, and all other record parameters remain fixed. This is equality transport of the same cap record, not reconstruction with different cap maps or physical cut sequences. Sewn readbacks are proved for this exact transported record, and the generic retained-cap calibration is applied to it. The threshold may depend on the pair of strips and cap records; both cut indices are then independently arbitrary above it, as required.
+
+## Selected translated relative application
+
+The two named selected families, `bfirst`, and `bsecond` remain fixed inputs. Both strip types literally use
+
+```lean
+translatedData Kfirst.family Ksecond.family bfirst bsecond T c
+translatedData Kfirst.family Ksecond.family bfirst bsecond T' c'
+```
+
+with their corresponding original `lowerTrack` and `compactClock`. There is no diagonal restriction `c = c'`, no equality `T = T'`, and no replacement of the two-family producer by a one-way family.
+
+The direct actual-class theorem covers these two literal relative strips. The capped theorem invokes the accepted original-packet relative class-identification producer once, before introducing either neck, parameter pair, or solution. It retains each returned original cap record using the same upper-support-only equality transport described above. Rebuilding the sewn-readback proof does not alter any cap data; the readback is a proposition about that exact record.
+
+The physical cuts remain `-T` and `T + 1`, or `-T'` and `T' + 1`. The two endpoint clock equalities follow from the literal `compactClock_chordStart` and `compactClock_chordFinish` lemmas. The tail equations use the accepted lemmas with hypotheses `0 ≤ T` and `0 ≤ T'`. Consequently, zero neck length is covered directly, with no hidden strictly-positive-neck hypothesis. The same original input/output chord paths are retained for both strips. The final proof applies `retainedRelativeCappedWindow_area_eq_originalDegree` with the exact transported records and independent late cut indices.
+
+## Manuscript relationship and conditional boundary
+
+This implements the manuscript's closed-labelled-class area argument and its application in §3.1 to the collared fixed-boundary pair. The form and degree comparisons stay attached to the original graph vertex/stage geometry and complete trace product. No manuscript correction is indicated by the reviewed material.
+
+The area-degree action is mathematically covered at source level, conditional only on the already existing original packet/end-member/comparison-family inputs needed by its selected producers. No new area premise, arbitrary monotonicity datum, cap-existence assumption, replacement class, or index/energy shortcut has been added. The contribution does not construct the independently owned selected-family existence contract, establish a Fredholm-index theorem, or settle the separately claimed collared-Maslov action. Its direct integration proof supplies the area-degree conclusion without asserting those separate results.
+
+## Static issues and audit packaging
+
+The earlier upper-module missing import was corrected: `UpperArea` now directly imports `JainFirst.Unconditional.CrossBlock.Energy.LowerFactor`, which provides `mpullback_prodMk_twoForm` and `mpullback_const_twoForm'`. The reviewed source also uses `Subtype.val` and opens `Topology` where needed. No further definite signature mismatch was found in the APIs checked. This does not certify elaboration.
+
+The latest contribution manifest contains eight implementation roots and one audit root. `Audit.lean` directly publicly imports and directly imports-all each of those eight owners. Its required table contains 28 public heads: 25 theorems and three definitions. The required-owner set equals the manifest implementation-root set, and the actual-class and both selected-family application modules are now included. These are source inventory checks only; the audit has not been executed by this reviewer.
+
+## Reviewed source digests
+
+All paths below are relative to the repository root.
+
+| Module file | SHA-256 |
+| --- | --- |
+| `JainFirst/Unconditional/ContinuationCollaredAreaDegree/ActualClasses.lean` | `74de0b709a764565f8bda9721ba50027b9f43cc8b1d336ab3fe5ce9240cf4239` |
+| `JainFirst/Unconditional/ContinuationCollaredAreaDegree/Core.lean` | `3e920b311324bd507f4668b65176e7d18163fb2b027f13b75671f2cc7b2bd837` |
+| `JainFirst/Unconditional/ContinuationCollaredAreaDegree/LowerDegree.lean` | `21e0132fc54ad5e64a37dd228c56dcbe4c69334bfee02c13edec48f00ef8607b` |
+| `JainFirst/Unconditional/ContinuationCollaredAreaDegree/SelectedApplication.lean` | `f964c89d8498be0244a85f7f7700f48b9003918aacfc92e94bdddb1a8416c55d` |
+| `JainFirst/Unconditional/ContinuationCollaredAreaDegree/SelectedRelativeApplication.lean` | `f34c7406632dcb32f63a226aeec497b8cc5e09ebb9ee73b1362ac4c4f603915f` |
+| `JainFirst/Unconditional/ContinuationCollaredAreaDegree/UpperArea.lean` | `6259c7fe81bec6bd1e890f4b333e9bc688970b69fa72b5d5507eae5ecb12c5ff` |
+| `JainFirst/Unconditional/ContinuationCollaredAreaDegree/UpperDegree.lean` | `91ee4bd8c75cd23d91e3e1270c82bc1316a80036a659f057fe86cf2159b56551` |
+| `JainFirst/Unconditional/ContinuationCollaredAreaDegree/UpperFrozenDegree.lean` | `1a940cd17673bbd64f1fd3bcb9a63590826bc4ffad49dd3d956a464db1ae6fd7` |
+| `JainFirst/Unconditional/ContinuationCollaredAreaDegree/Audit.lean` | `0a870c01ab25d197276392cf30ec2cafd0ce5047ab794fadc324a0a23aef41d6` |
+
+## Published proof-fix addendum
+
+Reviewed published update: `c1c0b2a5ab8d71e3eb531fc3ac216ae3082b969e`, compared with `508317482d3c53fca16e24ca534b28efa31eae28` through the GitHub connector while the execution host was offline. The comparison contains one commit modifying exactly five implementation files. All nine implementation/audit source files were fetched at the published base commit, and their independently computed UTF-8 SHA-256 digests all matched the nine digests above. The original local `2518c7b66d95491179174a5b5bb9c144c88e3f92` review is therefore bound to the published `5083174` source by file contents. The exact commit diff and complete contents of all five changed files at `c1c0b2a` were then reviewed.
+
+**PASS: the published changes preserve the mathematical contracts and proof strategy reviewed above.** No theorem hypotheses, conclusions, subtraction signs, degree normalizations, physical supports, original producer data, or parameter quantifiers have been weakened or replaced.
+
+| File | Exact change and review |
+| --- | --- |
+| `ActualClasses.lean` | Opens `ContinuationCollaredClass` to resolve the intended `CenteredBoundaryGeometry` name. |
+| `SelectedApplication.lean` | Parenthesizes the `WB` notation before `.H`, `.C`, and `.outgoingProfile`, ensuring field access on the already intended buffered-window expression. |
+| `SelectedRelativeApplication.lean` | Opens `ContinuationCollaredClass`, removes the broad `CrossBlock` opening, and fully qualifies the same `CrossBlock.pairArea`. This resolves brane-name ambiguity without changing physical area or any producer, cap, clock, endpoint, or quantifier. |
+| `UpperArea.lean` | Replaces two reverse composition rewrites with explicit pointwise relative-homology composition equalities derived from the same existing pair-map equalities `hm`. |
+| `UpperFrozenDegree.lean` | Removes terminal `rfl` tactics after `simp only`, leaving the same selected-pair constancy goals and factor-through-subspace argument. |
+
+In both changed `UpperArea` branches, applying relative homology to `hm` and evaluating at `B` proves that the smooth support-map homology applied after the identity relabelling equals the original trace projection or original remaining-stage reader on `B`. Rewriting this equality inside the same relative-integration naturality equation proves exactly the intended original pairing identity. No alternative class or map is introduced.
+
+The four unchanged files retain the digests above. The five updated digests at `c1c0b2a` are:
+
+| Module file | SHA-256 |
+| --- | --- |
+| `JainFirst/Unconditional/ContinuationCollaredAreaDegree/ActualClasses.lean` | `471ebc35031ef769e4148a485b9185c875a4b8dc52014378875c5ea83256b6fc` |
+| `JainFirst/Unconditional/ContinuationCollaredAreaDegree/SelectedApplication.lean` | `936b9a972261279f17628ed34a3035e960512cad86f51a07bba4e9c363a301bd` |
+| `JainFirst/Unconditional/ContinuationCollaredAreaDegree/SelectedRelativeApplication.lean` | `f8adc1340ababe1ef8cf8963ea6a36c6a2899d2784eecc5321aa416dc51f2927` |
+| `JainFirst/Unconditional/ContinuationCollaredAreaDegree/UpperArea.lean` | `9598c306b6a3a6ba0a2403d3002b648aadf89b17e8fdced4b9fd9f396b944962` |
+| `JainFirst/Unconditional/ContinuationCollaredAreaDegree/UpperFrozenDegree.lean` | `c017350d4f293206a3f184b5436a332666b81e76cef1012979d628428ce2408a` |
+
+This addendum certifies source fidelity and mathematical contract coverage, not successful Lean elaboration or execution of the exhaustive axiom audit. It does not cover subsequent uncommitted changes. Exact-source compiler, audit, and evidence checks remain required before promotion.
+
+## Status and dependency recommendation upon acceptance
+
+Use `status: "conditional"` and copy the class-identification action's existing `conditionalOn` verbatim. This was verified on main in `blueprint/milestones.json` blob `79a2748eeb093b08a469c9e4240545eb7e07e00a`:
+
+```json
+"conditionalOn": [
+  {
+    "node": "cylindrical-continuation-energy--fixed-boundary-collar",
+    "hypothesis": "The original selected-data application of the fixed-boundary-collar action: the required retained continuation members and relative homotopy tracks are represented by the same one-way family and the literal translatedData Kfirst.family Ksecond.family bfirst bsecond T c family for every nonnegative T, retaining the original datum, packet weight, full chord paths, boundary labels and both selected base parameters."
+  }
+]
+```
+
+The generic geometric area-degree theorem requires no area-degree premise. The selected applications nevertheless take the existing comparison families and original packet inputs; they do not prove that independently prescribed original selected objects have that family representation. This is precisely the inherited condition above, without an additional mathematical condition introduced here.
+
+Pruning **only** `cylindrical-continuation-energy--collared-maslov` from this action's `needs` array is justified upon acceptance. The reviewed proof uses physical lower integration, physical upper integration, the existing trace half-Maslov area theorem, and the original vertex/stage degree calibrations. It does not use identification of the whole actual collared class's Maslov index, which is the separate collared-Maslov action. The trace half-Maslov calibration remains distinct from that unused global collared-class identification.
+
+Retain all other existing dependencies, the original action statement and assumptions, the separate Maslov node, and the frozen layout positions. The evidence should explicitly state: “The area-degree identity is proved directly from physical relative integration on both actual labels and their existing original degree calibrations. The whole collared-Maslov identification is not used by this proof.” No metadata was edited by this reviewer.
+
+## Subsequent Core tactic adjustment
+
+After the host recovered, I inspected the exact local diff of `Core.lean` against `c1c0b2a5ab8d71e3eb531fc3ac216ae3082b969e`. Its sole change replaces
+
+```lean
+rw [hdegree, Int.cast_sum, Finset.mul_sum]
+```
+
+with
+
+```lean
+simp only [hdegree, Int.cast_sum, Finset.mul_sum]
+```
+
+in the final finite-sum calculation of `pairArea_eq_two_pi_mul_originalDegree`. This repeatedly applies the same degree equality, cast-of-finite-sum equality, and multiplication distribution to the nested sums. The theorem statement and all preceding geometric arguments remain unchanged. **PASS for mathematical source fidelity of this exact adjustment.** The reviewed adjusted `Core.lean` SHA-256 is `074cea5caab3e272dc21367941db48a9ff2652b6fa3397c2e92aa1f07981c148`. At the time of this read it was an uncommitted change; a future commit can be bound to this review by that digest. No Lean compilation was performed by this reviewer.
+
+## Scoped evidence verifier: static review only
+
+I independently read `tools/lean/collared_area_degree_verify_63e3.py`, the scoped evidence packager and workflow, and the unchanged common `tools/lean/ci.py` and `tools/lean/lean_gate.py`. The reviewed verifier SHA-256 is `511f28bd80f29e6da2e6af3b258787bac24dd422b04aed559df9ce5d9856fe8f`.
+
+**PASS for static consistency with the current hosted build recipe.** The verifier checks the archive's complete inventory and bytes, source/configuration files against the exact Git commit, the exact two-parent integration and its base, nine fresh root receipts, the real compiler identity and flags, the ABI-specific worker gate and its unchanged source hash, all emitted owned outputs against both receipts and packaged bytes, the four mandatory Lean companions, and any additional emitted companions. It checks direct owned imports against freshly produced outputs and cross-links imported borrowed artifacts in the fresh namespace to the inherited inventory. The borrowed inventory excludes all owned module stems. It checks the 28 public heads, eight implementation origins, dynamic declaration/visibility counts, and recursive Std3 axiom unions against the exhaustive audit transcript.
+
+The initial static gaps were addressed before this verdict: the verifier source is packaged and compared with the running verifier, incremental/fresh-driver logs are required, the worker gate is bound to the unchanged common gate source, borrowed receipts are cross-linked, and verifier-only changes are included in the workflow trigger. Successful verification writes a separate `verification.json`; failed-build or failed-verification artifacts remain available without being labelled accepted. Neither common build gate was changed.
+
+This check intentionally does not rehash omitted external dependency bytes or prove that receipt contents are authentic independently of the hosted run. Its output correctly limits itself to byte and receipt/audit consistency and retains independent original-contract review as a separate requirement. No current evidence archive was available during this review; I did not execute the verifier, run Lean, or grant an artifact-verification pass. Further optional verifier work is paused until an actual archive is available.
+

@@ -7,6 +7,7 @@ on:
       - 'JainFirst/Unconditional/ContinuationCollaredAreaDegree/**'
       - 'ci/lean/contributions/collared-area-degree-20261208-63e3.json'
       - 'tools/lean/collared_area_degree_evidence_63e3.py'
+      - 'tools/lean/collared_area_degree_verify_63e3.py'
       - '.github/workflows/collared-area-degree-check-63e3.yml'
 
 permissions:
@@ -68,8 +69,17 @@ jobs:
           lake --keep-toolchain env true
           lake exe cache get
           git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
-      - name: Restore the verified successful main checkpoint
+      - name: Restore compatible incremental progress from this branch or main
+        id: restore
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.key.outputs.key }}-${{ github.sha }}-collared-area-degree-fast-${{ github.run_attempt }}
+          restore-keys: |
+            lean-v1-${{ steps.key.outputs.key }}-
+      - name: Restore the verified successful main checkpoint on a cache miss
         id: checkpoint
+        if: steps.restore.outputs.cache-matched-key == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/lean/ci.py fetch --repository gexahedron/unit-vector-flows-lean --run 48169698680 --attempt 1
@@ -81,6 +91,10 @@ jobs:
         id: evidence
         if: always() && (steps.build.outcome == 'success' || steps.build.outcome == 'failure' || steps.build.outcome == 'cancelled')
         run: python3 tools/lean/collared_area_degree_evidence_63e3.py --contribution ci/lean/contributions/collared-area-degree-20261208-63e3.json --output .collared-area-degree-evidence-63e3
+      - name: Independently reopen and verify compiler evidence and audit inventories
+        id: verify-evidence
+        if: always() && steps.build.outcome == 'success' && steps.evidence.outcome == 'success'
+        run: python3 tools/lean/collared_area_degree_verify_63e3.py --evidence-dir .collared-area-degree-evidence-63e3
       - name: Publish small logs, receipts, hashes, and owned fresh outputs
         if: always() && steps.evidence.outcome == 'success'
         uses: actions/upload-artifact@v4
@@ -90,6 +104,7 @@ jobs:
             .collared-area-degree-evidence-63e3/evidence.tar.gz
             .collared-area-degree-evidence-63e3/evidence.sha256
             .collared-area-degree-evidence-63e3/manifest.json
+            .collared-area-degree-evidence-63e3/verification.json
           compression-level: 0
           retention-days: 30
           if-no-files-found: error

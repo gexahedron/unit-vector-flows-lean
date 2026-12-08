@@ -26,6 +26,6 @@ The direct integration proof does not depend on the separate unmerged collared M
 
 Draft PR: https://github.com/gexahedron/unit-vector-flows-lean/pull/125
 
-The first hosted check is Lean CI run 48173448269 at source head `9c7a78fb10967c0de79f907739d1f84b537ef4db`. A separate action-scoped workflow preserves the unchanged common build and fresh-check gates and uploads compact evidence before saving the large cache. It restores the verified successful main checkpoint from Lean CI run 48169698680, attempt 1, source `8dff0128950400292d98f16e584be93e058ac31e`.
+The first hosted check is Lean CI run 48173448269 at source head `9c7a78fb10967c0de79f907739d1f84b537ef4db`. A separate action-scoped workflow preserves the unchanged common build and fresh-check gates and uploads compact evidence before saving the large cache. It first restores compatible incremental progress from this branch or main. On a true cache miss it restores the verified successful main checkpoint from Lean CI run 48169698680, attempt 1, source `8dff0128950400292d98f16e584be93e058ac31e`. Lake verifies current inputs, and every owned implementation/audit root is still checked fresh.
 
 Local diagnostics were killed by the shared host before producing proof errors. They provide no compiler-success evidence. The node stays open until exact-source compilation, the exhaustive audit, and independent artifact/original-contract acceptance all succeed.

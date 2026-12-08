@@ -101,7 +101,7 @@ theorem pairArea_eq_two_pi_mul_originalDegree
       exact (pairArea_disc_eq_pairDiscArea RD j₀ j₁ hj₀ hj₁ hL₀ hL₁ b (z b)).trans
         (pairDiscArea_eq_two_pi_mul_originalDegree G φ edge P hprofile hR s b (z b))
     _ = (2 * Real.pi) * ((∑ e : E, ev B.val e : ℤ) : ℝ) := by
-      rw [hdegree, Int.cast_sum, Finset.mul_sum]
+      simp only [hdegree, Int.cast_sum, Finset.mul_sum]
 
 /-- Two classes with the same labelled endpoint boundary obey the same
 physical calibration on their actual signed difference. -/

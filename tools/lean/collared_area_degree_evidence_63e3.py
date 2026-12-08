@@ -71,6 +71,7 @@ def main() -> None:
         files["source/" + path.relative_to(repo).as_posix()] = path
     for name in (*ci.CONFIGS, "tools/lean/ci.py", "tools/lean/lean_gate.py",
                  "tools/lean/collared_area_degree_evidence_63e3.py",
+                 "tools/lean/collared_area_degree_verify_63e3.py",
                  ".github/workflows/collared-area-degree-check-63e3.yml"):
         path = repo / name
         files["source/" + name] = path
