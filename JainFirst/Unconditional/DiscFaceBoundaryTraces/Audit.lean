@@ -1,7 +1,17 @@
 module
 
 public import JainFirst.Unconditional.DiscFaceBoundaryTraces.CompactPlaneImage
+public import JainFirst.Unconditional.DiscFaceBoundaryTraces.SpatialBoundary
+public import JainFirst.Unconditional.DiscFaceBoundaryTraces.Ordinary
+public import JainFirst.Unconditional.DiscFaceBoundaryTraces.Trine
+public import JainFirst.Unconditional.DiscFaceBoundaryTraces.Main
+public import JainFirst.Unconditional.DiscFaceBoundaryTraces.Consumer
 import all JainFirst.Unconditional.DiscFaceBoundaryTraces.CompactPlaneImage
+import all JainFirst.Unconditional.DiscFaceBoundaryTraces.SpatialBoundary
+import all JainFirst.Unconditional.DiscFaceBoundaryTraces.Ordinary
+import all JainFirst.Unconditional.DiscFaceBoundaryTraces.Trine
+import all JainFirst.Unconditional.DiscFaceBoundaryTraces.Main
+import all JainFirst.Unconditional.DiscFaceBoundaryTraces.Consumer
 import Lean
 
 /-!
@@ -12,8 +22,9 @@ including private/generated declarations. Check every required public head's
 origin, visibility and kind. Recursive axioms are restricted to `propext`,
 `Classical.choice` and `Quot.sound`.
 
-This initial checkpoint audits the generic geometric engine. It does not
-claim acceptance of the retained-family blueprint action.
+All six implementation origins are inventoried, including the independent
+expanded original-contract consumer. The actual retained-family statement
+and executed artifact evidence also require independent review.
 -/
 
 open Lean Elab Command
@@ -25,9 +36,26 @@ run_cmd do
   let scopes : Array (Name × Array (Name × String)) := #[
     (`JainFirst.Unconditional.DiscFaceBoundaryTraces.CompactPlaneImage, #[
       (`JainFirst.Unconditional.DiscFaceBoundaryTraces.exists_uniform_plane_image_radius, "theorem"),
-      (`JainFirst.Unconditional.DiscFaceBoundaryTraces.exists_uniform_fibre_trace_radii, "theorem")])]
-  unless scopes.size == 1 do
-    throwError "Disc-face boundary traces must audit exactly one implementation origin"
+      (`JainFirst.Unconditional.DiscFaceBoundaryTraces.exists_uniform_fibre_trace_radii, "theorem")]),
+    (`JainFirst.Unconditional.DiscFaceBoundaryTraces.SpatialBoundary, #[
+      (`JainFirst.Unconditional.DiscFaceBoundaryTraces.ExactBoundaryCoordinates, "inductive"),
+      (`JainFirst.Unconditional.DiscFaceBoundaryTraces.ExactBoundaryCoordinates.mono, "theorem"),
+      (`JainFirst.Unconditional.DiscFaceBoundaryTraces.exactBoundaryCoordinates_of_cover, "theorem"),
+      (`JainFirst.Unconditional.DiscFaceBoundaryTraces.exists_uniform_spatial_boundary_radii, "theorem")]),
+    (`JainFirst.Unconditional.DiscFaceBoundaryTraces.Ordinary, #[
+      (`JainFirst.Unconditional.DiscFaceBoundaryTraces.OrdinaryBoundaryCoordinatesAt, "definition"),
+      (`JainFirst.Unconditional.DiscFaceBoundaryTraces.exists_ordinary_boundary_coordinates, "theorem")]),
+    (`JainFirst.Unconditional.DiscFaceBoundaryTraces.Trine, #[
+      (`JainFirst.Unconditional.DiscFaceBoundaryTraces.trineBoundary_support_uniformlyLocallyConnected, "theorem"),
+      (`JainFirst.Unconditional.DiscFaceBoundaryTraces.TrineBoundaryCoordinatesAt, "definition"),
+      (`JainFirst.Unconditional.DiscFaceBoundaryTraces.exists_trine_boundary_coordinates, "theorem")]),
+    (`JainFirst.Unconditional.DiscFaceBoundaryTraces.Main, #[
+      (`JainFirst.Unconditional.DiscFaceBoundaryTraces.exists_joint_boundary_coordinates, "theorem"),
+      (`JainFirst.Unconditional.DiscFaceBoundaryTraces.exists_joint_boundary_coordinates_of_physical_domains, "theorem")]),
+    (`JainFirst.Unconditional.DiscFaceBoundaryTraces.Consumer, #[
+      (`JainFirst.Unconditional.DiscFaceBoundaryTraces.retained_joint_boundary_original_contract, "theorem")])]
+  unless scopes.size == 6 do
+    throwError "Disc-face boundary traces must audit exactly six implementation origins"
   let kindOf : ConstantInfo → String := fun info ↦
     match info with
     | .axiomInfo _ => "axiom"
@@ -107,8 +135,8 @@ run_cmd do
       ("private", toJson originPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"DISC_FACE_BOUNDARY_TRACES_ORIGIN {originSummary.compress}"
-  unless checkedPublic.size == 2 do
-    throwError "Disc-face boundary traces must audit exactly two required public theorems"
+  unless checkedPublic.size == 14 do
+    throwError "Disc-face boundary traces must audit exactly fourteen required public heads"
   let summary := Json.mkObj [
     ("origins", toJson checkedOwners.size),
     ("declarations", toJson declarationCount),

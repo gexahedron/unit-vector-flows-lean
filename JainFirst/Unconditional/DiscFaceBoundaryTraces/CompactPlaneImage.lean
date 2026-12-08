@@ -3,6 +3,7 @@ module
 public import JainFirst.Floer.V4.PairExistence.SpatialFiberBoundaryRecovery
 public import TauCeti.Topology.UniformlyLocallyConnected
 public import Mathlib.Topology.MetricSpace.ProperSpace
+import Mathlib.Tactic.Linarith
 
 /-!
 # Uniform reverse traces from the actual compact plane image
@@ -15,7 +16,7 @@ lying on the sphere boundary.  This supplies actual inverse coordinates,
 without choosing another tube or assuming a reverse trace statement.
 -/
 
-public noncomputable section
+@[expose] public noncomputable section
 
 open Filter Function Metric Set TauCeti Topology
 open scoped Topology
