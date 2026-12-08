@@ -20,7 +20,7 @@ def initialize():
                       SCRIPTS / "transitive-source-replay-policy.json", compiler_environment())
     authority = HistoricalRecipeAuthority(
         legacy, SCRIPTS / "historical-recipes.json",
-        expected_sha256="66d4ceebcdd4f8bcfbf111eef3060b564fce3c6952ca14fe803ef631026324d6",
+        expected_sha256="9ff83f0625da9cd267da01e9cddc64e2b09363905556d993fd1bd831914dcecb",
         expected_current_proof=SPEC["source_commit"],
     )
     require(sha(SCRIPTS / "expected-sources.json") == authority.table["current_expected_sources_sha256"]
