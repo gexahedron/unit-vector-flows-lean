@@ -1,0 +1,546 @@
+name: Warm dependency cache for trine validation retry 6e3577
+
+# Temporary dependency progress only in validation PR96. Never merge this helper.
+# Frozen validation controls remain unchanged; existing runs keep their own pins.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+    paths:
+      - '.github/workflows/trine-validation-cache-warm-6e3577.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: trine-validation-cache-warm-6e3577-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  warm:
+    if: github.head_ref == 'codex/validate-trine-proof-pins-20261207-6e3577' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.repo.full_name == github.repository && github.event.pull_request.base.ref == 'main' && github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate fixed successful producer and owned validation scope
+        id: authenticate
+        shell: bash
+        run: |
+          mkdir -p .lean-ci
+          cat > .lean-ci/validation-cache-warm-6e3577.py <<'STANDARD_WARM_CONTROL_6E3577'
+          """Inspect a pinned successful standard checkpoint and warm validation PR96; no proof acceptance."""
+          from __future__ import annotations
+
+          import base64
+          import hashlib
+          import importlib.util
+          import json
+          import os
+          from pathlib import Path, PurePosixPath
+          import re
+          import shutil
+          import stat
+          import subprocess
+          import sys
+          import tarfile
+          from urllib.parse import urlencode
+          import zipfile
+
+          REPOSITORY = "gexahedron/unit-vector-flows-lean"
+          OWN_BRANCH = "codex/validate-trine-proof-pins-20261207-6e3577"
+          CONTROL_PATH = ".github/workflows/trine-validation-cache-warm-6e3577.yml"
+          STANDARD_WORKFLOW = ".github/workflows/lean-ci.yml"
+          ABI = "46bc52e7df9951794fac271d46a5013a"
+          MAX_SMALL = 4 * 1024**2
+          MAX_HEADER = 32 * 1024**2
+          MAX_PORTABLE = 8 * 1024**3
+          MAX_UNPACKED = 64 * 1024**3
+          MAX_FILES = 500000
+          ROOT = Path.cwd().resolve()
+          STATE = ROOT / ".lean-ci"
+          WORK = STATE / "validation-cache-warm-6e3577"
+          REVIEW = WORK / "review"
+          DOWNLOADS = WORK / "downloads"
+          PINS_PATH = STATE / "validation-cache-warm-pins-6e3577.json"
+
+          IDENTITY = {
+              "schema": "jain-lean-checkpoint-v1", "platform": "Linux", "architecture": "x86_64",
+              "compiler_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+              "compiler_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+              "lake_version": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+              "configuration": {
+                  "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+                  "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
+                  "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",
+              },
+          }
+
+
+          def require(condition, message):
+              if not condition:
+                  raise ValueError(message)
+
+
+          def sha(data):
+              return hashlib.sha256(data).hexdigest()
+
+
+          def digest(path):
+              with Path(path).open("rb") as stream:
+                  return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+          def blob(data):
+              return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+
+
+          def json_bytes(data):
+              def unique(pairs):
+                  result = {}
+                  for key, value in pairs:
+                      require(key not in result, "Duplicate JSON key")
+                      result[key] = value
+                  return result
+              return json.loads(data, object_pairs_hook=unique)
+
+
+          def gh_bytes(path, limit=MAX_SMALL):
+              command = ["gh", "api", "--allow-escape-sequences", "--method", "GET", "-H", "X-GitHub-Api-Version: 2022-11-28",
+                         f"repos/{REPOSITORY}/{path}"]
+              data = bytearray()
+              with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
+                  try:
+                      while chunk := process.stdout.read(1024 * 1024):
+                          require(len(data) + len(chunk) <= limit, "GitHub response exceeds bound")
+                          data.extend(chunk)
+                      require(process.wait() == 0, "Authenticated GitHub request failed")
+                  except BaseException:
+                      process.kill(); process.wait()
+                      raise
+              return bytes(data)
+
+
+          def api(path):
+              return json_bytes(gh_bytes(path))
+
+
+          def workflow(path, commit, expected_sha=None, expected_blob=None):
+              response = api(f"contents/{path}?ref={commit}")
+              require(response["path"] == path and response["encoding"] == "base64", "Unexpected workflow response")
+              data = base64.b64decode(response["content"].replace("\n", ""), validate=True)
+              require(blob(data) == response["sha"], "Workflow Git blob mismatch")
+              if expected_sha is not None:
+                  require(sha(data) == expected_sha and blob(data) == expected_blob, "Executed workflow differs from trust pin")
+              return data
+
+
+          def download(artifact_id, destination, expected_sha, expected_bytes):
+              require(not destination.exists() and not destination.is_symlink(), "Download destination already exists")
+              partial = destination.with_suffix(destination.suffix + ".partial")
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              command = ["gh", "api", "--allow-escape-sequences", "--method", "GET", "-H", "X-GitHub-Api-Version: 2022-11-28",
+                         f"repos/{REPOSITORY}/actions/artifacts/{artifact_id}/zip"]
+              total = 0; hasher = hashlib.sha256()
+              # Refuse an existing partial file without deleting another attempt's bytes.
+              target = partial.open("xb")
+              try:
+                  with target, subprocess.Popen(command, stdout=subprocess.PIPE) as process:
+                      try:
+                          while chunk := process.stdout.read(1024 * 1024):
+                              total += len(chunk)
+                              require(total <= expected_bytes, "Artifact download exceeds pinned size")
+                              hasher.update(chunk); target.write(chunk)
+                          require(process.wait() == 0, "Artifact download failed")
+                      except BaseException:
+                          process.kill(); process.wait()
+                          raise
+                  require(total == expected_bytes and hasher.hexdigest() == expected_sha, "Downloaded artifact checksum/size mismatch")
+                  partial.replace(destination)
+              finally:
+                  if partial.exists():
+                      partial.unlink()
+
+
+          def zip_inventory(archive, limits, exact=None):
+              infos = archive.infolist()
+              require(len(infos) == len(limits) and {i.filename for i in infos} == set(limits), "ZIP member inventory mismatch")
+              for info in infos:
+                  require(info.orig_filename == info.filename and not info.is_dir() and not info.flag_bits & 1 and
+                          stat.S_IFMT(info.external_attr >> 16) in (0, stat.S_IFREG) and
+                          info.compress_type in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED), "Unsafe ZIP member")
+                  require(0 <= info.file_size <= limits[info.filename], "ZIP member exceeds bound")
+                  if exact and info.filename in exact:
+                      require(info.file_size == exact[info.filename], "ZIP member size differs from pin")
+              return {i.filename: i for i in infos}
+
+
+          def write(name, value):
+              path = REVIEW / name
+              path.parent.mkdir(parents=True, exist_ok=True)
+              with path.open("x") as output:
+                  output.write(json.dumps(value, indent=2, sort_keys=True) + "\n")
+
+
+          def validate_pins(p):
+              require(p.get("schema") == "trine-validation-cache-warm-pins/v1", "Wrong pins schema")
+              require("UNRESOLVED" not in json.dumps(p), "Unresolved trust pins")
+              require(p.get("repository") == REPOSITORY and p.get("own_branch") == OWN_BRANCH,
+                      "Wrong repository or owned branch")
+              for key in ("anchor_commit", "producer_source_commit", "producer_head_commit", "producer_base_commit",
+                          "producer_workflow_blob", "producer_common_blob"):
+                  require(isinstance(p.get(key), str) and re.fullmatch(r"[0-9a-f]{40}", p[key]), "Invalid pin: " + key)
+              for key in ("anchor_common_sha256", "anchor_workflow_sha256", "producer_workflow_sha256",
+                          "producer_common_sha256", "producer_log_utf8_sha256", "artifact_sha256", "checkpoint_sha256"):
+                  require(isinstance(p.get(key), str) and re.fullmatch(r"[0-9a-f]{64}", p[key]), "Invalid pin: " + key)
+              for key in ("producer_run_id", "producer_attempt", "producer_job_id", "producer_pr", "artifact_id",
+                          "artifact_bytes", "checkpoint_bytes", "checkpoint_files"):
+                  require(type(p.get(key)) is int and p[key] > 0, "Invalid positive integer pin: " + key)
+              require(p.get("producer_job_name") == "lean" and p.get("producer_branch") ==
+                      "codex/publish-trine-equation-20261207-6e3577", "Wrong producer job or branch")
+              require(p["artifact_bytes"] <= MAX_PORTABLE and p["checkpoint_bytes"] <= MAX_PORTABLE and
+                      p["checkpoint_files"] <= MAX_FILES, "Pinned checkpoint exceeds bounds")
+              require(len({p["producer_source_commit"], p["producer_head_commit"], p["producer_base_commit"]}) == 3,
+                      "Producer merge/head/base identities must be distinct")
+              return p
+
+
+          def pins():
+              return validate_pins(json_bytes(PINS_PATH.read_bytes()))
+
+
+          def verify_checkout(p):
+              event = json_bytes(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())
+              pr = event["pull_request"]
+              require(os.environ["GITHUB_REPOSITORY"] == REPOSITORY and os.environ["GITHUB_EVENT_NAME"] == "pull_request",
+                      "Wrong warming repository/event")
+              require(pr["head"]["repo"]["full_name"] == REPOSITORY and pr["base"]["repo"]["full_name"] == REPOSITORY and
+                      pr["head"]["ref"] == OWN_BRANCH and pr["base"]["ref"] == "main" and pr["draft"] is True,
+                      "Exact same-repository draft validation branch required")
+              require(event["number"] == 96 and pr["number"] == 96, "Only the owned validation PR96 may be warmed")
+              ref = f"refs/pull/{event['number']}/merge"
+              require(os.environ["GITHUB_REF"] == ref and
+                      os.environ["GITHUB_WORKFLOW_REF"] == f"{REPOSITORY}/{CONTROL_PATH}@{ref}", "Wrong warming workflow/ref")
+              head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+              require(head == pr["head"]["sha"], "Checkout is not the exact validation-helper head")
+              subprocess.run(["git", "diff", "--exit-code", "HEAD", "--"], check=True)
+              base = subprocess.check_output(["git", "merge-base", p["anchor_commit"], "HEAD"], text=True).strip()
+              require(base == p["anchor_commit"], "Validation helper branch has another immutable anchor")
+              changed = subprocess.check_output(["git", "diff", "--name-status", p["anchor_commit"], "HEAD", "--"], text=True).splitlines()
+              require(changed == ["A\t" + CONTROL_PATH], "Warming diff must contain only the new temporary workflow")
+              require(digest(ROOT / "tools/lean/ci.py") == p["anchor_common_sha256"] and
+                      digest(ROOT / STANDARD_WORKFLOW) == p["anchor_workflow_sha256"], "Pinned anchor CI implementation changed")
+              require(digest(ROOT / ".github/workflows/trine-pins-6e3577.yml") ==
+                      "303901c3ae7b127a081c88b9a4f406b211e761b1d4020de21c178a16a017406f",
+                      "Frozen original breaking validation workflow changed")
+              for name, expected in IDENTITY["configuration"].items():
+                  require(digest(ROOT / name) == expected, "Configuration mismatch: " + name)
+              require(not os.environ.get("JAIN_LEAN_CACHE"), "Unexpected external cache override")
+              require(re.fullmatch(r"[0-9a-f]{40}", os.environ["GITHUB_WORKFLOW_SHA"]), "Missing actual warming workflow SHA")
+              return {"head_commit": head, "anchor_commit": base, "event_base_commit": pr["base"]["sha"], "ref": ref, "branch": OWN_BRANCH,
+                      "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                      "control_commit": os.environ["GITHUB_WORKFLOW_SHA"], "event_commit": os.environ["GITHUB_SHA"]}
+
+
+          def check_producer(run, job, artifact, p):
+              require(run["id"] == p["producer_run_id"] and run["run_attempt"] == p["producer_attempt"] and
+                      run["repository"]["full_name"] == REPOSITORY and run["head_repository"]["full_name"] == REPOSITORY and
+                      run["event"] == "pull_request" and run["path"] == STANDARD_WORKFLOW and
+                      run["head_sha"] == p["producer_head_commit"] and run["head_branch"] == p["producer_branch"] and
+                      run["status"] == "completed" and run["conclusion"] == "success", "Wrong or incomplete standard producer")
+              require(job["id"] == p["producer_job_id"] and job["run_id"] == p["producer_run_id"] and
+                      job["run_attempt"] == p["producer_attempt"] and job["head_sha"] == p["producer_head_commit"] and
+                      job["name"] == p["producer_job_name"] and job["status"] == "completed" and
+                      job["conclusion"] == "success", "Wrong producer job")
+              for name in ("Package a portable checkpoint and complete logs", "Upload checkpoint"):
+                  rows = [s for s in job["steps"] if s["name"] == name]
+                  require(len(rows) == 1 and rows[0]["status"] == "completed" and rows[0]["conclusion"] == "success",
+                          "Producer pack/upload was not completed successfully")
+              require(artifact["id"] == p["artifact_id"] and artifact["name"] == f"lean-checkpoint-{p['producer_attempt']}" and
+                      artifact["expired"] is False and artifact["workflow_run"]["id"] == p["producer_run_id"] and
+                      artifact["workflow_run"]["head_sha"] == p["producer_head_commit"] and
+                      artifact["digest"] == "sha256:" + p["artifact_sha256"] and artifact["size_in_bytes"] == p["artifact_bytes"],
+                      "Artifact identity/digest/size differs from pin")
+
+
+          def authenticate():
+              p = pins(); current = verify_checkout(p)
+              require(all(not path.exists() and not path.is_symlink() for path in (STATE / "cache", STATE / "runs")),
+                      "Warming state is not empty")
+              REVIEW.mkdir(parents=True, exist_ok=False)
+              control = workflow(CONTROL_PATH, current["control_commit"])
+              require(control == (ROOT / CONTROL_PATH).read_bytes(), "Executed warming control differs from checkout")
+              (REVIEW / "executed-warming-workflow.yml").write_bytes(control)
+              (REVIEW / "pins.json").write_bytes(PINS_PATH.read_bytes())
+              current.update(control_sha256=sha(control), control_blob_sha=blob(control), acceptance="dependency-progress-only-no-proof-acceptance")
+              write("warming-identity.json", current)
+              run = api(f"actions/runs/{p['producer_run_id']}/attempts/{p['producer_attempt']}")
+              job = api(f"actions/jobs/{p['producer_job_id']}")
+              artifact = api(f"actions/artifacts/{p['artifact_id']}")
+              check_producer(run, job, artifact, p)
+              listing = api(f"actions/runs/{p['producer_run_id']}/artifacts?per_page=100")
+              require(listing["total_count"] <= 100, "Artifact lookup would require pagination")
+              matches = [a for a in listing["artifacts"] if a["name"] == artifact["name"]]
+              require(len(matches) == 1 and matches[0]["id"] == p["artifact_id"], "Producer artifact name is not unique")
+              source = api("git/commits/" + p["producer_source_commit"])
+              require(source["sha"] == p["producer_source_commit"] and
+                      [x["sha"] for x in source["parents"]] == [p["producer_base_commit"], p["producer_head_commit"]],
+                      "Producer source is not the authenticated PR merge")
+              controls = {}
+              for commit in (p["producer_source_commit"], p["producer_head_commit"], p["producer_base_commit"]):
+                  data = workflow(STANDARD_WORKFLOW, commit, p["producer_workflow_sha256"], p["producer_workflow_blob"])
+                  controls[commit] = {"sha256": sha(data), "git_blob_sha": blob(data)}
+              common = workflow("tools/lean/ci.py", p["producer_source_commit"], p["producer_common_sha256"], p["producer_common_blob"])
+              require(sha(common) == p["producer_common_sha256"], "Producer packer mismatch")
+              for name, expected in IDENTITY["configuration"].items():
+                  require(sha(workflow(name, p["producer_source_commit"])) == expected, "Producer configuration mismatch")
+              log = gh_bytes(f"actions/jobs/{p['producer_job_id']}/logs")
+              require(sha(log.decode("utf-8").encode("utf-8")) == p["producer_log_utf8_sha256"], "Completed producer log differs from reviewed bytes")
+              (REVIEW / "producer-job.log").write_bytes(log)
+              write("producer-run.json", run); write("producer-job.json", job); write("producer-artifact.json", artifact)
+              write("producer-source-and-controls.json", {"source": source, "equivalent_workflows": controls,
+                    "common_driver_sha256": sha(common), "workflow_commit_independently_logged": False,
+                    "workflow_commit_boundary": "Checkpoint-reported commit must be one of these three independently verified identical controls.",
+                    "source_and_event_commit": p["producer_source_commit"],
+                    "producer_result": "Completed successful standard equation publication CI, including fresh owned checks and checkpoint packaging/upload. This transfer claims dependency progress only."})
+              write("authenticated.json", {"pins_sha256": digest(PINS_PATH), "acceptance": "dependency-progress-only-no-proof-acceptance"})
+
+
+          def compiler(p):
+              verify_checkout(p)
+              spec = importlib.util.spec_from_file_location("standard_warm_common", ROOT / "tools/lean/ci.py")
+              common = importlib.util.module_from_spec(spec); sys.modules[spec.name] = common; spec.loader.exec_module(common)
+              actual = common.identity(ROOT)
+              require(actual == IDENTITY and common.abi_key(actual) == ABI, "Compiler/platform/configuration ABI mismatch")
+              return actual
+
+
+          def authenticated_pins():
+              p = pins()
+              require(json_bytes((REVIEW / "authenticated.json").read_bytes())["pins_sha256"] == digest(PINS_PATH), "Authenticated pins changed")
+              return p
+
+
+          def record_compiler():
+              p = authenticated_pins()
+              write("compiler-identity.json", compiler(p))
+
+
+          def unpack_portable(zip_path, destination, p):
+              with zipfile.ZipFile(zip_path) as archive:
+                  infos = zip_inventory(archive, {"checkpoint.tar.gz": p["checkpoint_bytes"], "checkpoint.sha256": 256},
+                                        {"checkpoint.tar.gz": p["checkpoint_bytes"]})
+                  require(archive.read(infos["checkpoint.sha256"]) == (p["checkpoint_sha256"] + "  checkpoint.tar.gz\n").encode(),
+                          "Checkpoint sidecar differs from independently logged digest")
+                  total = 0; hasher = hashlib.sha256()
+                  with archive.open(infos["checkpoint.tar.gz"]) as source, destination.open("xb") as target:
+                      while chunk := source.read(1024 * 1024):
+                          total += len(chunk); require(total <= p["checkpoint_bytes"], "Checkpoint exceeds pinned size")
+                          hasher.update(chunk); target.write(chunk)
+                  require(total == p["checkpoint_bytes"] and hasher.hexdigest() == p["checkpoint_sha256"], "Inner checkpoint checksum/size mismatch")
+
+
+          def checkpoint_inventory(archive, p):
+              """Inspect authenticated bytes without extraction; common restore still checks every payload hash."""
+              sizes = {}; total = 0
+              with tarfile.open(archive, "r|gz") as tar:
+                  first = tar.next()
+                  require(first is not None and first.name == "checkpoint.json" and first.isfile() and 0 <= first.size <= MAX_HEADER,
+                          "Missing bounded first checkpoint metadata member")
+                  raw = tar.extractfile(first).read()
+                  metadata = json_bytes(raw)
+                  reported = metadata["producer"].get("GITHUB_WORKFLOW_SHA")
+                  allowed = {p["producer_source_commit"], p["producer_head_commit"], p["producer_base_commit"]}
+                  require(reported in allowed, "Metadata-reported workflow commit is outside the authenticated equivalent set")
+                  expected_producer = {"GITHUB_REPOSITORY": REPOSITORY, "GITHUB_RUN_ID": str(p["producer_run_id"]),
+                                      "GITHUB_RUN_ATTEMPT": str(p["producer_attempt"]), "GITHUB_WORKFLOW_SHA": reported,
+                                      "GITHUB_EVENT_NAME": "pull_request", "GITHUB_SHA": p["producer_source_commit"]}
+                  require(metadata["schema"] == IDENTITY["schema"] and metadata["identity"] == IDENTITY and
+                          metadata["source_commit"] == p["producer_source_commit"] and metadata["producer"] == expected_producer and
+                          metadata["acceptance"] == "cache-and-progress-only", "Checkpoint source/producer/ABI mismatch")
+                  expected = metadata["files_sha256"]
+                  require(isinstance(expected, dict) and len(expected) == p["checkpoint_files"] and
+                          len(expected) <= MAX_FILES, "Checkpoint inventory count differs from logged pack summary")
+                  for name, value in expected.items():
+                      q = PurePosixPath(name)
+                      require(not q.is_absolute() and ".." not in q.parts and q.as_posix() == name and "\\" not in name and
+                              (name.startswith(f"cache/{ABI}/") or name.startswith("runs/")) and
+                              isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value), "Unsafe checkpoint inventory")
+                  total = len(raw)
+                  while member := tar.next():
+                      require(member.name in expected and member.name not in sizes and member.isfile() and member.size >= 0,
+                              "Unexpected, duplicate or nonregular TAR member")
+                      total += member.size
+                      require(total <= MAX_UNPACKED, "Checkpoint exceeds unpacked bound")
+                      sizes[member.name] = member.size
+                  require(set(sizes) == set(expected), "TAR/member inventory mismatch")
+              cache = {name: size for name, size in sizes.items() if name.startswith(f"cache/{ABI}/")}
+              artifacts = {name: size for name, size in cache.items() if name.startswith(f"cache/{ABI}/artifacts/")}
+              require(cache and sum(cache.values()) > 0 and artifacts and sum(artifacts.values()) > 0,
+                      "Checkpoint has no nonempty dependency artifact cache")
+              summary = {"metadata_sha256": sha(raw), "metadata_bytes": len(raw), "files": len(sizes),
+                         "unpacked_bytes": total, "cache_files": len(cache), "cache_bytes": sum(cache.values()),
+                         "artifact_cache_files": len(artifacts), "artifact_cache_bytes": sum(artifacts.values()),
+                         "historical_run_files": len(sizes) - len(cache), "historical_run_bytes": sum(sizes.values()) - sum(cache.values()),
+                         "reported_workflow_commit": reported, "workflow_commit_independently_logged": False,
+                         "workflow_bytes_independently_verified_at_reported_commit": True,
+                         "cache_coverage_or_proof_acceptance_claimed": False}
+              return raw, metadata, sizes, summary
+
+
+          def restore():
+              p = authenticated_pins(); verify_checkout(p)
+              require(compiler(p) == json_bytes((REVIEW / "compiler-identity.json").read_bytes()), "Compiler changed before restore")
+              require(all(not path.exists() and not path.is_symlink() for path in (STATE / "cache", STATE / "runs")),
+                      "Refusing existing cache/progress destinations")
+              require(shutil.disk_usage(ROOT).free >= p["artifact_bytes"] + p["checkpoint_bytes"] + 2 * 1024**3,
+                      "Insufficient reserve for authenticated downloads")
+              outer = DOWNLOADS / "checkpoint.zip"
+              download(p["artifact_id"], outer, p["artifact_sha256"], p["artifact_bytes"])
+              archive = DOWNLOADS / "checkpoint.tar.gz"
+              unpack_portable(outer, archive, p)
+              raw, metadata, sizes, summary = checkpoint_inventory(archive, p)
+              (REVIEW / "checkpoint.json").write_bytes(raw)
+              write("checkpoint-inspection.json", summary)
+              require(shutil.disk_usage(ROOT).free >= summary["unpacked_bytes"] + 2 * 1024**3,
+                      "Insufficient reserve for complete staged restore")
+              command = [sys.executable, "-B", "tools/lean/ci.py", "restore", str(archive), "--sha256", p["checkpoint_sha256"]]
+              result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+              require(len(result.stdout) <= MAX_SMALL, "Restore log exceeds bound")
+              (REVIEW / "restore.log").write_bytes(result.stdout)
+              require(result.returncode == 0, "Unchanged common restore failed")
+              found = {}
+              for path in (STATE / "cache").rglob("*"):
+                  require(not path.is_symlink(), "Restored cache contains a symlink")
+                  if path.is_file():
+                      found[path.relative_to(STATE).as_posix()] = path.stat().st_size
+                  else:
+                      require(path.is_dir(), "Restored cache contains a special file")
+              expected_cache = {name: size for name, size in sizes.items() if name.startswith(f"cache/{ABI}/")}
+              require(found == expected_cache, "Restored cache count/byte inventory differs")
+              require(compiler(p) == IDENTITY, "Compiler changed during restore")
+              current = verify_checkout(p)
+              key = f"lean-v1-{ABI}-validation-cache-warm-6e3577-{current['run_id']}-{current['run_attempt']}"
+              write("restore-summary.json", {"acceptance": "dependency-progress-only-no-proof-acceptance", "command": command,
+                    "checkpoint_sha256": p["checkpoint_sha256"], "cache_files": len(found), "cache_bytes": sum(found.values()),
+                    "cache_key": key, "cache_ref": current["ref"], "identity": IDENTITY,
+                    "historical_runs_saved_in_cache": False, "fresh_publication_ci_required": True})
+              with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:
+                  output.write("cache-key=" + key + "\n")
+
+
+          def confirm_cache():
+              p = authenticated_pins(); current = verify_checkout(p)
+              restored = json_bytes((REVIEW / "restore-summary.json").read_bytes())
+              response = api("actions/caches?" + urlencode({"key": restored["cache_key"], "per_page": 100}))
+              require(response["total_count"] <= 100, "Cache lookup would require pagination")
+              matches = [entry for entry in response["actions_caches"] if entry["key"] == restored["cache_key"]]
+              require(len(matches) == 1 and matches[0]["ref"] == current["ref"] and matches[0]["size_in_bytes"] > 0,
+                      "Saved cache is not unique in this PR scope")
+              write("saved-cache.json", matches[0])
+
+
+          def seal():
+              authenticated_pins()
+              files = {}
+              for path in REVIEW.rglob("*"):
+                  require(not path.is_symlink(), "Provenance contains a symlink")
+                  if path.is_file():
+                      require(path.name != "inventory.json", "Final inventory already exists")
+                      files[path.relative_to(REVIEW).as_posix()] = {"bytes": path.stat().st_size, "sha256": digest(path)}
+                  else:
+                      require(path.is_dir(), "Provenance contains a special file")
+              require(len(files) <= 20 and sum(v["bytes"] for v in files.values()) <= MAX_HEADER + 8 * 1024**2,
+                      "Provenance exceeds fixed bound")
+              write("inventory.json", {"files": files, "acceptance": "dependency-progress-only-no-proof-acceptance",
+                    "restore_outcome": os.environ["RESTORE_OUTCOME"], "save_outcome": os.environ["SAVE_OUTCOME"],
+                    "cache_confirmation_outcome": os.environ["CACHE_CONFIRM_OUTCOME"],
+                    "saved_cache_record_present": "saved-cache.json" in files})
+
+
+          if __name__ == "__main__":
+              {"authenticate": authenticate, "compiler": record_compiler, "restore": restore,
+               "confirm-cache": confirm_cache, "seal": seal}[sys.argv[1]]()
+          STANDARD_WARM_CONTROL_6E3577
+          cat > .lean-ci/validation-cache-warm-pins-6e3577.json <<'STANDARD_WARM_PINS_6E3577'
+          {
+            "anchor_commit": "ffbd62bf960e37dcd9c5e17edd38fa3e487c14a8",
+            "anchor_common_sha256": "058834b6314028acea11e6f29a29b2f91796624c0554d73260ab5860d90f5b41",
+            "anchor_workflow_sha256": "1810ad87399d2b1814c2b6eed86401532c14db881e8d9961d6db48a500982c45",
+            "artifact_bytes": 2773480369,
+            "artifact_id": 16126886274,
+            "artifact_sha256": "7bd9cb9d47c204d2bf8b18e6927c57066f948c23366dadb84596d3c3307fd5f1",
+            "checkpoint_bytes": 2773480011,
+            "checkpoint_files": 83011,
+            "checkpoint_sha256": "e167c5d9660c69e24772669a528ca0efdc8893525e7dfba1f6f19f565f927760",
+            "own_branch": "codex/validate-trine-proof-pins-20261207-6e3577",
+            "producer_attempt": 1,
+            "producer_base_commit": "9df401e25f9ed065e8298a6f724fd90acf98836d",
+            "producer_branch": "codex/publish-trine-equation-20261207-6e3577",
+            "producer_common_blob": "e54aab6a61d786c96d0ea94301f92240e4296ae5",
+            "producer_common_sha256": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+            "producer_head_commit": "2b5fccebea9c40dc14754ff225ba8d3ae8c53ca8",
+            "producer_job_id": 147142710412,
+            "producer_job_name": "lean",
+            "producer_log_utf8_sha256": "0b3f71d6152409defc8f3888aea831ca221bfbd1ad54d11b60ed6a38e1801054",
+            "producer_pr": 106,
+            "producer_run_id": 47966847843,
+            "producer_source_commit": "12870767f56b8f4102288608c91ceec10e4b2004",
+            "producer_workflow_blob": "d752b461f36e8ae883fd45f6b03cb2c743ed498a",
+            "producer_workflow_sha256": "1810ad87399d2b1814c2b6eed86401532c14db881e8d9961d6db48a500982c45",
+            "repository": "gexahedron/unit-vector-flows-lean",
+            "schema": "trine-validation-cache-warm-pins/v1"
+          }
+          STANDARD_WARM_PINS_6E3577
+          python3 -B .lean-ci/validation-cache-warm-6e3577.py authenticate
+      - name: Reserve space on this disposable hosted runner
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Install pinned compiler and verify complete ABI
+        shell: bash
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/trine-standard-warm-elan-6e3577.sh
+          sh /tmp/trine-standard-warm-elan-6e3577.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          PATH="$HOME/.elan/bin:$PATH" python3 -B .lean-ci/validation-cache-warm-6e3577.py compiler
+      - name: Inspect exact checkpoint and invoke unchanged anchor restore
+        id: restore
+        run: python3 -B .lean-ci/validation-cache-warm-6e3577.py restore
+      - name: Save dependency cache only in validation PR96
+        id: save
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: ${{ steps.restore.outputs.cache-key }}
+      - name: Confirm actual saved cache identity
+        id: confirm
+        run: python3 -B .lean-ci/validation-cache-warm-6e3577.py confirm-cache
+      - name: Seal bounded progress provenance, including incomplete attempts
+        id: seal
+        if: always() && steps.authenticate.outcome == 'success'
+        env:
+          RESTORE_OUTCOME: ${{ steps.restore.outcome }}
+          SAVE_OUTCOME: ${{ steps.save.outcome }}
+          CACHE_CONFIRM_OUTCOME: ${{ steps.confirm.outcome }}
+        run: python3 -B .lean-ci/validation-cache-warm-6e3577.py seal
+      - name: Upload bounded progress provenance
+        if: always() && steps.seal.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: trine-6e3577-validation-cache-warm-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lean-ci/validation-cache-warm-6e3577/review
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: error
