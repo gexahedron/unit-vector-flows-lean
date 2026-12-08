@@ -26,3 +26,10 @@ Hosted validation is prepared on a separate disposable helper branch. It must au
 
 This action establishes strip-level base breaking on the supplied concentration-free selection. Native compactification topology, boundary classification and the remaining conjecture obligations have their own tracked actions; this note changes none of their statuses.
 
+
+
+## First fresh compiler diagnostics and syntax repair
+
+The strict hosted run `47953273803` on the preceding `ff2485348e2aee427a15a30665d4c000b6b720f0` passed the complete raw dependency qualification, with exactly 22 bounded dependency replays. The original raw receipts show fresh, stable-input compiler passes for KernelBound and Smooth. Isolation and Profiles failed, so Main, Audit and Consumer were not reached. That failed run is not action acceptance. Its artifact is `16122680721`, SHA256 `b883b2ee49ec115575a4c631712f07d5c3418dc7aae013caaf069c46b09eb081`.
+
+This revision repairs the same Isolation/Profiles source in the strengthened f5c proof. The generic Isolation section now qualifies the intended `NativeInterface.PairData`, `NativeInterface.Chord` and two-argument `NativeInterface.Strip` aliases explicitly. Complete stripPoint singleton elements are parenthesized in Isolation, Profiles, Main and Consumer to disambiguate Lean syntax. Main/Consumer namespace opens name the intended `JainFirst.Pairwise` explicitly. All proof bodies, imported modules, warning/axiom controls, mathematical premises and conclusions are unchanged. In particular, source nonstationarity is still derived internally from retained index two in the paper-facing theorem and independent consumer. Independent source cross-reviews checked the four changed modules; exact fresh compiler and evidence acceptance for the repaired revision remain pending.

@@ -20,10 +20,12 @@ open scoped BigOperators ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.NativeBaseIndexTwoBreaking.Consumer
 
-open Floer Floer.V4 NativeInterface.V2 Pairwise Pairwise.GraphCoefficients
-open Pairwise.TrineAmbient Pairwise.NativeBaseStage Pairwise.NativeBaseStageLimiting
-open Pairwise.NativeBaseStageRetained
-open Pairwise.NativeBaseStageRelativeEnergyMaslov Pairwise.NativeAllStageRetainedConservation
+open Floer Floer.V4 NativeInterface.V2 _root_.JainFirst.Pairwise _root_.JainFirst.Pairwise.GraphCoefficients
+open _root_.JainFirst.Pairwise.TrineAmbient _root_.JainFirst.Pairwise.NativeBaseStage
+open _root_.JainFirst.Pairwise.NativeBaseStageLimiting
+open _root_.JainFirst.Pairwise.NativeBaseStageRetained
+open _root_.JainFirst.Pairwise.NativeBaseStageRelativeEnergyMaslov
+open _root_.JainFirst.Pairwise.NativeAllStageRetainedConservation
 open OrdinaryStage OrderedLevels SelectedWeight SelectedSection
 
 set_option autoImplicit false
@@ -76,8 +78,8 @@ theorem selected_profiles_give_native_breaking
           ∀ i, requiredAllStageIndex G φ P hw hAcc hOff (b.level i) = 2) ∨
         (b.length = 2 ∧
           ∀ i, requiredAllStageIndex G φ P hw hAcc hOff (b.level i) = 1 ∧
-            IsOpen ({stripPoint (P.data ∅) (b.chord i.succ) (b.chord i.castSucc)
-              ⟨b.level i, b.nonstationary i⟩} :
+            IsOpen ({(stripPoint (P.data ∅) (b.chord i.succ) (b.chord i.castSucc)
+              ⟨b.level i, b.nonstationary i⟩)} :
                 Set (Floer.StripModuli (b.chord i.succ) (b.chord i.castSucc))))) := by
   obtain ⟨b, hLength, hσ, hMap, _, hFixed, hCases, hOne, hTwo⟩ :=
     base_requiredIndex_two_breaking G φ P hw hAcc hOff S hPacket hRelative hCap hδcap
@@ -103,7 +105,7 @@ theorem required_index_one_isolated
     (hCap : BaseModelWeightCap G φ ε cap) (hδcap : δ < cap)
     {input output : Chord} (u : Strip (P.data ∅) input output) (hu : u.Nonstationary)
     (hIndex : requiredAllStageIndex G φ P hw hAcc hOff u = 1) :
-    IsOpen ({stripPoint (P.data ∅) input output ⟨u, hu⟩} :
+    IsOpen ({(stripPoint (P.data ∅) input output ⟨u, hu⟩)} :
       Set (Floer.StripModuli input output)) := by
   have hRetained := hIndex
   rw [requiredAllStageIndex_base] at hRetained

@@ -87,10 +87,10 @@ theorem orderedProfiles_brokenStrip
       ConvergesWithShifts (u ∘ σ) b (fun i ↦ c (Fin.cast hLength i)) ∧
       b.energy = ∑ i, (p i).strip.energy ∧
       ((∀ i (hi : (p i).strip.Nonstationary),
-        IsOpen ({stripPoint (P.data stage) (p i).input (p i).output
-          ⟨(p i).strip, hi⟩} : Set (Floer.StripModuli (p i).input (p i).output))) →
-        ∀ i, IsOpen ({stripPoint (P.data stage) (b.chord i.succ) (b.chord i.castSucc)
-          ⟨b.level i, b.nonstationary i⟩} :
+        IsOpen ({(stripPoint (P.data stage) (p i).input (p i).output
+          ⟨(p i).strip, hi⟩)} : Set (Floer.StripModuli (p i).input (p i).output))) →
+        ∀ i, IsOpen ({(stripPoint (P.data stage) (b.chord i.succ) (b.chord i.castSucc)
+          ⟨b.level i, b.nonstationary i⟩)} :
             Set (Floer.StripModuli (b.chord i.succ) (b.chord i.castSucc)))) := by
   classical
   have hN : 0 < N := ordinaryStage_exhaustive_centres_nonempty G φ P

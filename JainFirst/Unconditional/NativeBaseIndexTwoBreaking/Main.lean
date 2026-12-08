@@ -24,11 +24,13 @@ open scoped BigOperators ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.NativeBaseIndexTwoBreaking
 
-open Floer Floer.V4 NativeInterface.V2 Pairwise Pairwise.GraphCoefficients
-open Pairwise.TrineAmbient Pairwise.NativeBaseStage Pairwise.NativeBaseStageLimiting
-open Pairwise.NativeBaseStageRetained
-open Pairwise.NativeBaseStageRelativeEnergyMaslov Pairwise.NativeAllStageRetainedConservation
-open Pairwise.NativeSelectedStageLowDimConservation
+open Floer Floer.V4 NativeInterface.V2 _root_.JainFirst.Pairwise _root_.JainFirst.Pairwise.GraphCoefficients
+open _root_.JainFirst.Pairwise.TrineAmbient _root_.JainFirst.Pairwise.NativeBaseStage
+open _root_.JainFirst.Pairwise.NativeBaseStageLimiting
+open _root_.JainFirst.Pairwise.NativeBaseStageRetained
+open _root_.JainFirst.Pairwise.NativeBaseStageRelativeEnergyMaslov
+open _root_.JainFirst.Pairwise.NativeAllStageRetainedConservation
+open _root_.JainFirst.Pairwise.NativeSelectedStageLowDimConservation
 open OrdinaryStage OrderedLevels SelectedWeight SelectedSection StageRegularity
 
 set_option autoImplicit false
@@ -181,8 +183,8 @@ theorem base_indexTwo_breaking_of_orderedProfiles
       (b.length = 1 ∨ b.length = 2) ∧
       (b.length = 1 → ∀ i, retainedIndex G φ P Qbase (b.level i) = 2) ∧
       (b.length = 2 → ∀ i, retainedIndex G φ P Qbase (b.level i) = 1 ∧
-        IsOpen ({stripPoint (P.data ∅) (b.chord i.succ) (b.chord i.castSucc)
-          ⟨b.level i, b.nonstationary i⟩} :
+        IsOpen ({(stripPoint (P.data ∅) (b.chord i.succ) (b.chord i.castSucc)
+          ⟨b.level i, b.nonstationary i⟩)} :
             Set (Floer.StripModuli (b.chord i.succ) (b.chord i.castSucc)))) := by
   obtain ⟨hConstant, hN, hSum, hPositive⟩ :=
     base_selected_profiles_index_two G φ P S hPacket hRelative Qbase u hk hu p hLevels hZ
@@ -236,8 +238,8 @@ theorem base_requiredIndex_two_breaking
       (b.length = 1 ∨ b.length = 2) ∧
       (b.length = 1 → ∀ i, requiredAllStageIndex G φ P hw hAcc hOff (b.level i) = 2) ∧
       (b.length = 2 → ∀ i, requiredAllStageIndex G φ P hw hAcc hOff (b.level i) = 1 ∧
-        IsOpen ({stripPoint (P.data ∅) (b.chord i.succ) (b.chord i.castSucc)
-          ⟨b.level i, b.nonstationary i⟩} :
+        IsOpen ({(stripPoint (P.data ∅) (b.chord i.succ) (b.chord i.castSucc)
+          ⟨b.level i, b.nonstationary i⟩)} :
             Set (Floer.StripModuli (b.chord i.succ) (b.chord i.castSucc)))) := by
   classical
   let Qbase := fun (i o : Chord) (v : Strip (P.data ∅) i o) ↦

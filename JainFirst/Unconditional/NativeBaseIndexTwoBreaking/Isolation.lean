@@ -43,8 +43,8 @@ section General
 variable {X H M : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
   [TopologicalSpace H] {I : ModelWithCorners ℝ X H}
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {form : SmoothTwoForm I M} {A : PairData (form := form)} {L₀ L₁ : Set M}
-  {input output : Chord A L₀ L₁} {δ : ℝ} {lower upper : BraneData I M}
+  {form : SmoothTwoForm I M} {A : NativeInterface.PairData (form := form)} {L₀ L₁ : Set M}
+  {input output : NativeInterface.Chord A L₀ L₁} {δ : ℝ} {lower upper : BraneData I M}
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
@@ -53,11 +53,11 @@ original nonstationary quotient point isolated.  The realized chart's
 translation direction supplies the matching lower bound. -/
 theorem isolated_at_strip_of_kernel_le_one
     (c : StripChart A input output 4 δ) (hReal : c.Realized A input output lower upper)
-    (g : Strip input output) (hn : g.Nonstationary)
+    (g : NativeInterface.Strip input output) (hn : g.Nonstationary)
     (hMap : c.map 0 = g.map) (h0 : (0 : StripW1p δ c.planes 4) ∈ c.region)
     (hZero : c.sectionMap 0 = 0)
     (hBound : Module.finrank ℝ (fderiv ℝ c.sectionMap 0).ker ≤ 1) :
-    IsOpen ({stripPoint A input output ⟨g, hn⟩} : Set (StripModuli input output)) := by
+    IsOpen ({(stripPoint A input output ⟨g, hn⟩)} : Set (StripModuli input output)) := by
   let b : {x : c.slice.ker // c.sectionMap x.val = 0} := ⟨0, hZero⟩
   have hb : b ∈ c.quotientChart.source := by
     rw [hReal.2.2.1]
@@ -116,7 +116,7 @@ theorem baseStage_isolated_of_retained_index_one
     {i o : mixedStageChord G (P.data ∅) ∅} (u : Strip (P.data ∅) i o) (hn : u.Nonstationary)
     (Q : RetainedBaseProductChoice G φ F aL P δ i o u)
     (hIndex : (fderiv ℝ Q.chart.sectionMap Q.center).index = 1) :
-    IsOpen ({stripPoint (P.data ∅) i o ⟨u,hn⟩} : Set (StripModuli i o)) := by
+    IsOpen ({(stripPoint (P.data ∅) i o ⟨u,hn⟩)} : Set (StripModuli i o)) := by
   obtain ⟨_,hAcc,_⟩ :=
     originalLocalPacket_nativeFields ε P.local_pos P.local_lt_pi rate δ F aL hPacket
   have hδ : 0 < δ := hAcc.2.1
