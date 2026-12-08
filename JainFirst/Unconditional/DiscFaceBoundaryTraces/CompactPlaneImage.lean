@@ -43,14 +43,14 @@ theorem exists_uniform_plane_image_radius
       f 0 ∈ S → ∀ y ∈ S, dist y (f 0) < η →
         y ∈ f '' ((Q : Set E) ∩ ball 0 a) := by
   have hL1 : 0 < L + 1 := by linarith
-  obtain ⟨η, hη, hJoin⟩ := hS.exists_isConnected (div_pos ha hL1)
+  obtain ⟨η, hη, hJoin⟩ := hS.exists_isConnected (div_pos (half_pos ha) hL1)
   refine ⟨η, hη, fun f Q hf hLower hLocal hp y hy hNear ↦ ?_⟩
   obtain ⟨C, hCS, hC, hpC, hyC, hSmall⟩ :=
     hJoin (f 0) hp y hy (by simpa only [dist_comm] using hNear)
   have hStrict (v : E) (hv : v ∈ closedBall 0 a) (hfC : f v ∈ C) :
       v ∈ ball (0 : E) a := by
     have hd := hSmall (f v) hfC (f 0) hpC
-    have hd' := (lt_div_iff₀ hL1).mp hd
+    have hd' := (le_div_iff₀ hL1).mp hd
     have hLow := hLower v hv
     have hNonneg : 0 ≤ dist (f v) (f 0) := dist_nonneg
     rw [mem_ball_zero_iff]
