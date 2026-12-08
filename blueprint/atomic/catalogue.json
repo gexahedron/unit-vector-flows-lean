@@ -4714,7 +4714,7 @@
       "assumptions": "Use exactly Q, delta, the complete carrier, fibreDisc representatives and W of nonlinear-estimates--disc-face-sections. All bounds are in W's actual norms and source frame. This is a property of that retained family, not a universal assertion about arbitrary tubes satisfying an incomplete list of first-jet bounds. Node uniformity is not discarded."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "nonlinear-estimates",
       "group": "Nonlinear gluing",
       "paper": "foundations",
@@ -4728,9 +4728,11 @@
       ],
       "files": [
         "JainFirst/Unconditional/DiscNonlinear/Scale.lean",
-        "JainFirst/Floer/V4/PairExistence/SpatialStripUniformValue.lean"
+        "JainFirst/Floer/V4/PairExistence/SpatialStripUniformValue.lean",
+        "JainFirst/Unconditional/DiscNonlinear/RetainedJointOriginalDiscWMeasuredValueControl.lean",
+        "JainFirst/Unconditional/DiscNonlinear/RetainedJointOriginalDiscWUniformFrames.lean"
       ],
-      "evidence": "Open. exists_uniform_spatialStripTube_value_norm in JainFirst/Floer/V4/PairExistence/SpatialStripUniformValue.lean supplies this estimate for its actual StripW1p sources. Its application or counterpart for W remains to be established. Positivity of scaleFactor at each fixed epsilon does not provide a scale-uniform comparison of source norms.",
+      "evidence": "For the same retained W and selected positive weight, one constant bounds the specified continuous C0 value representative in the actual measured source norm, over both complete original families (including the base), every attaching node, and all positive scales. The continuous representative evaluates to the original physical readValue, not a replacement representative or source norm. See evidence/joint-original-disc-measured-value-control.json.",
       "assumptions": "Use the same W, source norms, moving traces and original positive end-weight rate delta as nonlinear-estimates--disc-face-sections. Uniformity concerns the complete required face carrier and the stated node and scale range, not all independently chosen admissible sections."
     },
     {
@@ -4757,7 +4759,7 @@
       "assumptions": "Use exactly the retained W and uniform controls of nonlinear-estimates--disc-uniform-frames. The coefficient maps may depend on this retained tube construction. No particular conformal source frame, scale-factor feature list or coefficient formula is imposed in advance."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "nonlinear-estimates",
       "group": "Nonlinear gluing",
       "paper": "foundations",
@@ -4772,16 +4774,19 @@
       ],
       "files": [
         "JainFirst/Unconditional/StageGluing/Nonlinear/Estimate/SubBall.lean",
-        "JainFirst/Unconditional/Polygon/Close/SliceValueClose.lean"
+        "JainFirst/Unconditional/Polygon/Close/SliceValueClose.lean",
+        "JainFirst/Unconditional/DiscNonlinear/RetainedJointOriginalDiscWMeasuredRemainder.lean",
+        "JainFirst/Unconditional/DiscNonlinear/RetainedJointOriginalDiscWMeasuredValueControl.lean",
+        "JainFirst/Unconditional/DiscNonlinear/RetainedJointOriginalDiscWJointPhysicalCoefficients.lean"
       ],
-      "evidence": "Open. spatialOffsetSection_quadratic_of_subBall in JainFirst/Unconditional/StageGluing/Nonlinear/Estimate/SubBall.lean and exists_spatialOffsetSection_zero_unique_of_value_le in JainFirst/Unconditional/Polygon/Close/SliceValueClose.lean exhibit the completed-norm estimates needed by Newton correction and value absorption on their actual StripW1p/StripLp spaces. The coefficient-to-norm argument for W is not supplied merely by reading these theorems in another completion.",
+      "evidence": "The two-term difference bound is proved on the exact retained regional states for both original families, one fibre radius and constant before face, node and sufficiently small scale. It uses the actual measured completed source and target, original physical value sup norms, original equation and its actual derivative at zero. No source-norm smallness beyond the stated regional and fibre hypotheses is imposed. See evidence/joint-original-disc-completed-norm-remainder.json.",
       "assumptions": "Use W's literal completions, target measure, source frame, weight and derivative, with the exact coefficient representation and uniform feature bounds. No source-norm smallness is assumed beyond membership in the stated coordinate region. All constants are for the complete required face carrier in these same norms."
     },
     {
       "id": "nonlinear-estimates",
       "title": "Bound minimal-disc nonlinear remainders",
       "statement": "Prove the uniform nonlinear remainder estimates for the actual minimal-disc face equation.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "face-pregluing",
         "nonlinear-estimates--disc-face-sections",
@@ -4795,9 +4800,12 @@
         "JainFirst/Unconditional/DiscNonlinear/PhysicalJets.lean",
         "JainFirst/Unconditional/DiscNonlinear/PhysicalJetsAudit.lean",
         "JainFirst/Unconditional/DiscNonlinear/Scale.lean",
-        "JainFirst/Unconditional/DiscNonlinear/ScaleAudit.lean"
+        "JainFirst/Unconditional/DiscNonlinear/ScaleAudit.lean",
+        "JainFirst/Unconditional/DiscNonlinear/RetainedJointOriginalDiscWMeasuredSourceBallRemainder.lean",
+        "JainFirst/Unconditional/DiscNonlinear/RetainedJointOriginalDiscWMeasuredRemainder.lean",
+        "JainFirst/Unconditional/DiscNonlinear/RetainedJointOriginalDiscWMeasuredValueControl.lean"
       ],
-      "evidence": "The full uniform remainder estimate for the actual minimal-disc face equation is still unmet. The strictly checked DiscNonlinear.Scale and PhysicalJets modules supply the explicit positive smooth insertion factor a = 1 - cutoff/(1 + sqrt(epsilon^2 + norm(zeta)^2)), a uniform scaled coordinate derivative on the closed strip, and uniform scaled Hamiltonian-corrected physical first jets of the actual preglue on the open strip, including one constant for a finite collection of original discs. The exact raw longitudinal coordinate derivative is 2/epsilon at the attaching node. The conformal fourth-power target integrand is dominated by the ordinary one. These statements do not construct the completed face chart, uniform Sobolev value control, boundary-compatible frames and connection estimates, or the actual nonlinear coefficient representation and quadratic remainder. Those constructions remain necessary for this action. See evidence/selected-cylindrical-broken-weights.json and evidence/disc-nonlinear-scale-handoff.md. The actual uniform quadratic remainder follows by combining the retained completed-norm estimate with the uniform value estimate on one common source ball; every term uses the same W and actual derivative.",
+      "evidence": "For the same original retained W, one positive measured source ball works for all original ordinary (base included) and local-S faces, every node and 0 < epsilon <= 1. Its states lie in the actual coordinate region and common physical fibre ball. The actual residual after subtracting its exact centre and derivative at zero obeys the uniform quadratic Lipschitz bound in the original measured target on that source ball. No analytic right inverse or correction existence is asserted. See evidence/joint-original-disc-uniform-quadratic-remainder.json.",
       "legacyId": "nonlinear-estimates",
       "group": "Nonlinear gluing",
       "paper": "foundations",
