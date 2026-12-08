@@ -1,0 +1,182 @@
+# Independent source review: shared analysis and local-S attachment
+
+## Scope and disposition
+
+Reviewer: session `31c213ea65fa`, subagent `rank_gaps`, independently reviewing
+the shared and local-S implementation. The reviewer authored the separate
+ordinary implementation; this report does **not** serve as an independent
+review of that implementation.
+
+Reviewed modules:
+
+- `JainFirst/Unconditional/DiscEquationContinuity/Readers.lean`
+- `JainFirst/Unconditional/DiscEquationContinuity/Generic.lean`
+- `JainFirst/Unconditional/DiscEquationContinuity/TrineData.lean`
+- `JainFirst/Unconditional/DiscEquationContinuity/TrineLiteral.lean`
+- `JainFirst/Unconditional/DiscEquationContinuity/Trine.lean`
+- `JainFirst/Unconditional/DiscEquationContinuity/Main.lean`
+
+**Mathematical and original-contract source review: no remaining discrepancy
+identified in this scope after the two source corrections below.** This is
+a source review, not a compiler result, exhaustive axiom result, artifact
+acceptance, or authorization to change the action's status. Fresh strict
+compilation and independent evidence review remain necessary. The current
+blueprint action remains Open.
+
+The original action and assumptions were read directly from
+`blueprint/milestones.json`, action
+`face-pregluing--disc-equation-continuity`. The desired result is local C1
+continuity of the entire original equation, using the previously retained
+source and target identifications, at each positive base scale. It does not
+ask for an equation limit at zero scale.
+
+## Concrete source corrections identified
+
+1. In `Generic.exists_uniformC1_of_restoredModel`, the initial proof passed
+   the symmetry of its local equation identity to
+   `ContDiffAt.congr_of_eventuallyEq`. The actual Mathlib theorem takes
+   `f1 =ᶠ f`, with smoothness already known for `f`. Here the model is `f`
+   and the original equation is `f1`, so the original equation-to-model
+   identity must be passed without symmetry. The owning agent removed the
+   symmetry. The reviewed final source has the correct orientation.
+2. The initial `Readers.valueReader_eq` proof had a `simp only` followed by
+   `rfl`, although simplification can close the goal by the defining
+   identity of the original `readValue`. The owner replaced this with one
+   `simpa only [...] using h.symm`. This matches
+   `RetainedNativeDiscMeasuredData.readValue` and
+   `DiscScaleFrames.sourceTransport_readValue` directly and avoids a
+   possible no-goals elaboration failure.
+
+The reviewer made no edits to the six reviewed proof modules. No further
+concrete elaboration defect was identified by static inspection. This does
+not predict that every declaration elaborates; actual compiler diagnostics
+have not yet been obtained for these sources.
+
+## Original witnesses and full carrier
+
+`Main.original_disc_equation_continuity` quantifies over the supplied
+`RetainedJointOriginalDiscW W`. The ordinary conclusion uses the exact
+named `ordinaryFrames W hw stage c node a0`; its stage is arbitrary,
+including the empty stage. The local-S conclusion uses the exact named
+`trineFrames W hw.1.le hεL hπ j.1 j.2.1 j.2.2 node a0` for every original
+`RetainedOriginalTrineDiscCarrier` member.
+
+The local-S proof does not choose a new marked disc, native section,
+completion, gauge, weight, or coefficient domain for the geometric problem.
+Its coefficient functions are the fixed original midpoint functions
+`trineFixedPhysicalPrincipal` and `trineFixedPhysicalZeroth`. Its only
+local choices are an auxiliary continuous extension of parameter data,
+an open parameter window, and a source-ball radius. These are allowed
+analytic choices and retain the original physical equation on the window.
+
+The hypotheses `0 ≤ δ`, `0 < εL`, `εL < Real.pi`, and
+`W.PhysicalDomains` are the same original conditions used by the retained
+local-S frame and physical-coefficient APIs. In the joint theorem,
+`0 ≤ δ` is supplied by the existing `StageWeight` witness. No surjectivity,
+inverse, correction, coefficient-continuity, or residual-vanishing premise
+is added.
+
+## Source and target fidelity
+
+`Readers.rawReader` is the inclusion of the actual transported measured
+source into its original three-slot L4 carrier. `dsReader`, `dtReader`,
+and `d0Reader` are the corresponding fixed slot projections. Their
+almost-everywhere identities use `coeFn_compLpL` on the same transported
+source element; they do not substitute a different Sobolev norm.
+
+`valueReader` is the original source-gauge value reader. Its exact
+closed-strip identity follows from `sourceTransport_readValue`, including
+both boundary lines. The retained source gauge already preserves the
+actual trace planes and their converses. No additional boundary-readback
+assumption is needed here.
+
+`flatEquation` applies the actual target density isometry to the entire
+original measured equation. `pulledEquation` instead applies the inverse
+of the **previously retained** target map. Their equality is definitional:
+the difference is only the fixed inverse density isometry of the base
+scale. Therefore the target transfer is exactly the required
+`h(a0,a)⁻¹ ∘ F(a) ∘ g(a0,a)`.
+
+`Generic.UniformStateC1On.postcomp_isometry` differentiates composition
+with this fixed linear isometry. It bounds the induced postcomposition
+operator by one, so both actual equation values and actual Fréchet
+derivatives retain uniform continuity in the original target norm. It
+does not identify derivatives merely from their values at state zero.
+
+## Coefficients, nonzero centre, and model identity
+
+`TrineData.exists_trineLocalCoefficientData` chooses the compact positive
+scale interval `[a0/2, 2*a0]`. The published original-background theorem
+supplies one compact feature range inside an open domain on which the
+original coefficient functions are smooth. This theorem applies on any
+such positive interval; there is no hidden restriction to scales at most
+one.
+
+Clipping to that interval defines globally continuous auxiliary parameter
+maps. On the explicit open window `a0/2 < a < 2*a0`, clipping is exactly
+the identity, and the proof establishes the original background and
+offset readbacks there. Consequently clipping never changes the physical
+equation to which the C1 conclusion applies.
+
+`trineFlatOffset` is the actual measured `equation 0`, not zero. Its
+continuity uses the existing centre-residual theorem followed by the
+fixed target isometry. `trineFlatEquation_ae` combines the checked
+physical coefficient expression with the checked centre readback.
+`TrineLiteral.trineEquation_eq_banach` then proves equality of L4
+elements by `Lp.ext`, using those readbacks and the actual source readers.
+The nonlinear equation, including the nonzero pregluing residual, is
+therefore the equation in the Banach smoothness theorem.
+
+## Nonempty neighborhood and fixed state ball
+
+The auxiliary open scale window contains `a0`. The retained gauge's
+neighborhood is itself open and contains `a0` by
+`ContinuousWeightedSourceGaugeFamily.isOpen_neighborhood` and `base_mem`.
+The model window is the intersection of this original neighborhood, the
+physical coefficient window, the actual source-region window, and the
+inverse image of an open Banach-parameter ball. Every construction
+retains the distinguished base point, so the resulting neighborhood is
+not an empty-set continuity statement.
+
+At state zero, compact containment of the actual background establishes
+membership in the model's open composition domain. The full fixed state
+ball comes from the same retained source maps and their operator-norm
+control; it is not assumed as an extra geometric input. In the generic
+argument, equality on an **open** ball transfers the actual Fréchet
+derivative from the smooth model. This addresses the derivative at every
+state in the ball, rather than only differentiating a restricted map.
+
+`Main.trine_localC1` halves the resulting radius. Its final closed ball
+lies inside that open smooth ball, and both the original region condition
+and uniform value/derivative convergence hold on the entire closed ball.
+The radius is positive, so the ball contains zero. The same source and
+target maps are retained throughout this shrinking.
+
+## Scope limits
+
+The result is local at positive scale. The radius and neighborhood may
+depend on the original face, node, and positive base scale, as allowed
+by the action. It makes no uniform equivalence claim at zero scale and
+does not supply a disc-face inverse, nonlinear correction, collar, or
+compactification. No manuscript change is indicated by this reviewed
+implementation.
+
+## Validation boundary
+
+Local compilation attempts stopped before useful owned-source compiler
+diagnostics because the execution host killed prerequisite compilation
+under its memory limit. This report does not count those attempts as
+successful builds. The final compiler run, exhaustive origin/axiom audit,
+source-bound output checks, and independent artifact review must be
+recorded separately before mathematical acceptance metadata is updated.
+
+## Reviewed source digests
+
+| Module | SHA-256 |
+|---|---|
+| `Readers.lean` | `5620c66c018762780e0ab9f0a921e1a7e47ffeb8b4b1aaf186ecb90a0375b36a` |
+| `Generic.lean` | `4a8469caf225fd419f8605082460b45a8b2a5665b96ff57867aa5cd9368e3cd3` |
+| `TrineData.lean` | `1a49663d4254cb8be84c83d60c17868f0a5013d5b9eacfc842a9e3cb689a32c4` |
+| `TrineLiteral.lean` | `a8e5060b9db7939fd0464a98a4b53c22457ec686f6fd992ed058da72a49c80b7` |
+| `Trine.lean` | `27d49604bad13a191fedcc1debb6359a143c4cb88bd250854b76a761bba1952d` |
+| `Main.lean` | `d2c44c9b5240addbe2c9fd2064eddd8bfd07b35757d147d18a5e9e539df3c52c` |
