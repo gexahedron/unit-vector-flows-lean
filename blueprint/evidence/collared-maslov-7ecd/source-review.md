@@ -74,6 +74,8 @@ A focused follow-up review found the identical inference issue in `Consumer.orig
 
 This is a source-only semantic-diff approval of the repaired bytes below. It does not convert the failed hosted run into a passing run and does not assert that these repairs now compile. Fresh strict compilation, exhaustive actual-origin axiom review and artifact verification remain pending.
 
+The third scoped run, `48174137767`, compiled `ClosedDifference` and exposed a parser conflict in `CappedMaslov`: its local notation `M` also reserved the token in the named argument `(M := M)`. The independent reviewer checked the exact change of that local shorthand to `Target`, retaining `(M := Target)` and the identical full ambient type. No hypothesis, cap, class, character or witness changed. The reviewed file hash is recorded below; the repair itself has not yet received fresh compiler or audit acceptance.
+
 ## Reviewed bytes
 
 Paths below are relative to `JainFirst/Unconditional/ContinuationCollaredMaslov/`. Changes to a theorem's statement, witness selection or proof argument require another source review. The consumer is separately authored review code and must itself be freshly compiled and included in the origin audit.
@@ -83,7 +85,7 @@ Paths below are relative to `JainFirst/Unconditional/ContinuationCollaredMaslov/
 | NativeSections.lean | `4897bf73467888d42635dfbd0f05984fb85dbac762cf2b67f539828bece4d373` |
 | ClosedDifference.lean | `9ff965fd62efefff852ca751e8167485a72a8bf5af14b35db656e8cee0a261a3` |
 | GeometricMaslov.lean | `2d9ae4c1a8f1edb5f9803e5297c6898469d45ab23d4ba31f3565ff425c38c127` |
-| CappedMaslov.lean | `28d108398de46adbd8b4287f1b64d7db18530b0f76ea7d11d98092d86d4d5f4d` |
+| CappedMaslov.lean | `a2fd0175c1582f4f06c7ea10331e7fdf02f4464a769936328d4f360cc9697c55` |
 | SelectedApplication.lean | `8fe0488918fcf55fc61c26983d59919c8dab328629e8613d11801837f02aa55c` |
 | SelectedRelativeApplication.lean | `00df672eac2168173c18ba12c792de7a6d7bec038537f26e4e5c200d965eda5c` |
 | Consumer.lean | `5faf120a09f3db64b6362fa8cc7bcb6f6e36500341a1457fb222b85d3ed40b26` |

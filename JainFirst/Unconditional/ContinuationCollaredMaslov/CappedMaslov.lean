@@ -32,7 +32,7 @@ set_option maxHeartbeats 4200000
 variable {ι : Type} [Fintype ι] {R : ℝ} {hR : 0 < R}
   (W : NativeCylindricalTestWindow hR)
 
-local notation "M" => CobordismFixedBoundaryAmbient (ι → UnitSphere)
+local notation "Target" => CobordismFixedBoundaryAmbient (ι → UnitSphere)
 local notation "I" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
     (sphereProductModel ι))
@@ -66,12 +66,12 @@ local notation "Labels" => stripLabels (cobordismFixedBoundaryLower W.outgoingPr
 summands, and the geometric Maslov is their signed full-product sum. -/
 theorem exists_actualCollaredDiscMaslovSum
     (C : MixedStageCobordismRelativeSections ι Labels) :
-    ∃ (a : DiscClass (M := M) (cobordismFixedBoundaryLower W.outgoingProfile L))
-      (b : DiscClass (M := M) U),
+    ∃ (a : DiscClass (M := Target) (cobordismFixedBoundaryLower W.outgoingProfile L))
+      (b : DiscClass (M := Target) U),
       actualCollaredClass W hclock u L U hLower hUpper -
           actualCollaredClass W hclock' v L U hLower' hUpper' =
-        PolygonClass.disc (X := TopCat.of M) Labels false a +
-          PolygonClass.disc (X := TopCat.of M) Labels true b ∧
+        PolygonClass.disc (X := TopCat.of Target) Labels false a +
+          PolygonClass.disc (X := TopCat.of Target) Labels true b ∧
       C.maslov (actualCollaredClosedDifference W hclock hclock' u v L U
         hLower hUpper hLower' hUpper' hStart hFinish) =
           C.discMaslov false a + C.discMaslov true b := by
@@ -115,7 +115,7 @@ theorem cappedWindows_geometricMaslov_eq_original
     (hendMinus : ∀ t, output t = output chordStart)
     (hendPlus : ∀ t, input t = input chordStart) :
     ∃ N : ℕ, ∀ j ≥ N, ∀ k ≥ N,
-      ∃ hclosed : PolygonClass.boundary (X := TopCat.of M) Labels
+      ∃ hclosed : PolygonClass.boundary (X := TopCat.of Target) Labels
           ((capsU.cappedWindow W hLower hUpper hSewnU j).polygonClass -
             (capsV.cappedWindow W hLower hUpper hSewnV k).polygonClass) = 0,
         C.maslov ⟨(capsU.cappedWindow W hLower hUpper hSewnU j).polygonClass -
@@ -131,7 +131,7 @@ theorem cappedWindows_geometricMaslov_eq_original
   refine ⟨N, fun j hj k hk ↦ ?_⟩
   have hB : (capsU.cappedWindow W hLower hUpper hSewnU j).polygonClass -
       (capsV.cappedWindow W hLower hUpper hSewnV k).polygonClass = B.val := hN j hj k hk
-  have hclosed : PolygonClass.boundary (X := TopCat.of M) Labels
+  have hclosed : PolygonClass.boundary (X := TopCat.of Target) Labels
       ((capsU.cappedWindow W hLower hUpper hSewnU j).polygonClass -
         (capsV.cappedWindow W hLower hUpper hSewnV k).polygonClass) = 0 := by
     rw [hB]
@@ -197,7 +197,7 @@ theorem relativeCappedWindows_geometricMaslov_eq_original
     (hendMinus : ∀ t, output t = output chordStart)
     (hendPlus : ∀ t, input t = input chordStart) :
     ∃ N : ℕ, ∀ j ≥ N, ∀ k ≥ N,
-      ∃ hclosed : PolygonClass.boundary (X := TopCat.of M) Labels
+      ∃ hclosed : PolygonClass.boundary (X := TopCat.of Target) Labels
           ((capsU.cappedWindow W hPhysicalClock hLower hUpper hSewnU j).polygonClass -
             (capsV.cappedWindow W hPhysicalClock' hLower' hUpper' hSewnV k).polygonClass) = 0,
         C.maslov ⟨(capsU.cappedWindow W hPhysicalClock hLower hUpper hSewnU j).polygonClass -
@@ -215,7 +215,7 @@ theorem relativeCappedWindows_geometricMaslov_eq_original
   have hB : (capsU.cappedWindow W hPhysicalClock hLower hUpper hSewnU j).polygonClass -
       (capsV.cappedWindow W hPhysicalClock' hLower' hUpper' hSewnV k).polygonClass = B.val :=
     hN j hj k hk
-  have hclosed : PolygonClass.boundary (X := TopCat.of M) Labels
+  have hclosed : PolygonClass.boundary (X := TopCat.of Target) Labels
       ((capsU.cappedWindow W hPhysicalClock hLower hUpper hSewnU j).polygonClass -
         (capsV.cappedWindow W hPhysicalClock' hLower' hUpper' hSewnV k).polygonClass) = 0 := by
     rw [hB]
