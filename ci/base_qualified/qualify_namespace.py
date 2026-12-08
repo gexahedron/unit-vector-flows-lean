@@ -299,6 +299,8 @@ def main():
         q, report = check_original(module, nodes[module], inventory, request, affected)
         originals[module], records[module] = q, report
         rows[module] = namespace_row(module, nodes[module], q, report, sources, compiled)
+    write_json(EVIDENCE / "historical-recipe-classifications.json",
+               legacy.historical_recipe_authority.report())
     invalid = sorted(m for m, row in rows.items() if not row["valid"])
     outside = sorted(set(invalid) - allowed)
     require(not outside, "Unqualified inherited dependencies outside frozen frontier: " + repr(outside))

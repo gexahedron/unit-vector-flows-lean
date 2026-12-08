@@ -7,12 +7,27 @@ gate checks the planning graph with the pinned Lean import-header parser.
 import argparse
 import json
 import original_receipts as legacy
-from ci_common import guard, require, REPO, BUILD, TOOLCHAIN, SCRIPTS, SPEC, compiler_environment, write_json
+from historical_recipes import HistoricalRecipeAuthority
+from ci_common import guard, require, REPO, BUILD, TOOLCHAIN, SCRIPTS, SPEC, compiler_environment, write_json, sha
+
+
+_ORIGINAL_RECEIPT_MEMORY_MIB = legacy.receipt_memory_mib
 
 
 def initialize():
+    legacy.receipt_memory_mib = _ORIGINAL_RECEIPT_MEMORY_MIB
     legacy.initialize(REPO, TOOLCHAIN, json.loads((SCRIPTS / "original-producer-scope.json").read_text()),
                       SCRIPTS / "transitive-source-replay-policy.json", compiler_environment())
+    authority = HistoricalRecipeAuthority(
+        legacy, SCRIPTS / "historical-recipes.json",
+        expected_sha256="69f633da2dc6173385bf2ac339d2907fbb7f7ffdf857c3af69aec8b4e64f8909",
+        expected_current_proof=SPEC["source_commit"],
+    )
+    require(sha(SCRIPTS / "expected-sources.json") == authority.table["current_expected_sources_sha256"]
+            and sha(SCRIPTS / "public-snapshots.json") == authority.table["public_snapshots_sha256"],
+            "Historical recipe table differs from frozen scope/public evidence")
+    legacy.historical_recipe_authority = authority
+    legacy.receipt_memory_mib = authority.receipt_memory_mib
     return legacy
 
 
