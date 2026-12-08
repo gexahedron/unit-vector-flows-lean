@@ -1,12 +1,18 @@
 module
 
+public import JainFirst.Unconditional.ContinuationCollaredAreaDegree.ActualClasses
 public import JainFirst.Unconditional.ContinuationCollaredAreaDegree.Core
 public import JainFirst.Unconditional.ContinuationCollaredAreaDegree.LowerDegree
+public import JainFirst.Unconditional.ContinuationCollaredAreaDegree.SelectedApplication
+public import JainFirst.Unconditional.ContinuationCollaredAreaDegree.SelectedRelativeApplication
 public import JainFirst.Unconditional.ContinuationCollaredAreaDegree.UpperArea
 public import JainFirst.Unconditional.ContinuationCollaredAreaDegree.UpperDegree
 public import JainFirst.Unconditional.ContinuationCollaredAreaDegree.UpperFrozenDegree
+import all JainFirst.Unconditional.ContinuationCollaredAreaDegree.ActualClasses
 import all JainFirst.Unconditional.ContinuationCollaredAreaDegree.Core
 import all JainFirst.Unconditional.ContinuationCollaredAreaDegree.LowerDegree
+import all JainFirst.Unconditional.ContinuationCollaredAreaDegree.SelectedApplication
+import all JainFirst.Unconditional.ContinuationCollaredAreaDegree.SelectedRelativeApplication
 import all JainFirst.Unconditional.ContinuationCollaredAreaDegree.UpperArea
 import all JainFirst.Unconditional.ContinuationCollaredAreaDegree.UpperDegree
 import all JainFirst.Unconditional.ContinuationCollaredAreaDegree.UpperFrozenDegree
@@ -24,12 +30,18 @@ run_cmd do
   let fullEnv := env.setExporting false
   let publicEnv := env.setExporting true
   let owners : Array Name := #[
+    `JainFirst.Unconditional.ContinuationCollaredAreaDegree.ActualClasses,
     `JainFirst.Unconditional.ContinuationCollaredAreaDegree.Core,
     `JainFirst.Unconditional.ContinuationCollaredAreaDegree.LowerDegree,
+    `JainFirst.Unconditional.ContinuationCollaredAreaDegree.SelectedApplication,
+    `JainFirst.Unconditional.ContinuationCollaredAreaDegree.SelectedRelativeApplication,
     `JainFirst.Unconditional.ContinuationCollaredAreaDegree.UpperArea,
     `JainFirst.Unconditional.ContinuationCollaredAreaDegree.UpperDegree,
     `JainFirst.Unconditional.ContinuationCollaredAreaDegree.UpperFrozenDegree]
   let required : Array (Name × Name × String) := #[
+    (`JainFirst.Unconditional.ContinuationCollaredAreaDegree.actualCollaredClass_area_eq_originalDegree_of_endClocks, `JainFirst.Unconditional.ContinuationCollaredAreaDegree.ActualClasses, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredAreaDegree.retainedCappedWindow_area_eq_originalDegree, `JainFirst.Unconditional.ContinuationCollaredAreaDegree.ActualClasses, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredAreaDegree.retainedRelativeCappedWindow_area_eq_originalDegree, `JainFirst.Unconditional.ContinuationCollaredAreaDegree.ActualClasses, "theorem"),
     (`JainFirst.Unconditional.ContinuationCollaredAreaDegree.pairDiscArea_eq_two_pi_mul_originalDegree, `JainFirst.Unconditional.ContinuationCollaredAreaDegree.Core, "theorem"),
     (`JainFirst.Unconditional.ContinuationCollaredAreaDegree.pairArea_eq_two_pi_mul_originalDegree, `JainFirst.Unconditional.ContinuationCollaredAreaDegree.Core, "theorem"),
     (`JainFirst.Unconditional.ContinuationCollaredAreaDegree.pairArea_sub_eq_two_pi_mul_originalDegree_sub, `JainFirst.Unconditional.ContinuationCollaredAreaDegree.Core, "theorem"),
@@ -45,6 +57,10 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationCollaredAreaDegree.pairDiscArea_lower_eq_original, `JainFirst.Unconditional.ContinuationCollaredAreaDegree.LowerDegree, "theorem"),
     (`JainFirst.Unconditional.ContinuationCollaredAreaDegree.movingEvaluation_lower_disc_eq_original, `JainFirst.Unconditional.ContinuationCollaredAreaDegree.LowerDegree, "theorem"),
     (`JainFirst.Unconditional.ContinuationCollaredAreaDegree.pairDiscArea_lower_eq_two_pi_mul_originalDegree, `JainFirst.Unconditional.ContinuationCollaredAreaDegree.LowerDegree, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.selectedContinuation_actualCollaredArea_eq_originalDegree, `JainFirst.Unconditional.ContinuationCollaredAreaDegree.SelectedApplication, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.selectedContinuation_cappedArea_eq_originalDegree_of_originalPacketWeight, `JainFirst.Unconditional.ContinuationCollaredAreaDegree.SelectedApplication, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.selectedRelativeContinuation_actualCollaredArea_eq_originalDegree, `JainFirst.Unconditional.ContinuationCollaredAreaDegree.SelectedRelativeApplication, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.selectedRelativeContinuation_area_eq_originalDegree_of_originalPacketWeight, `JainFirst.Unconditional.ContinuationCollaredAreaDegree.SelectedRelativeApplication, "theorem"),
     (`JainFirst.Unconditional.ContinuationCollaredAreaDegree.upperRemainingAssembly_smooth, `JainFirst.Unconditional.ContinuationCollaredAreaDegree.UpperArea, "theorem"),
     (`JainFirst.Unconditional.ContinuationCollaredAreaDegree.upperRemainingAssembly_mpullback, `JainFirst.Unconditional.ContinuationCollaredAreaDegree.UpperArea, "theorem"),
     (`JainFirst.Unconditional.ContinuationCollaredAreaDegree.pairDiscArea_upper_eq_trace_add_originalStage, `JainFirst.Unconditional.ContinuationCollaredAreaDegree.UpperArea, "theorem"),

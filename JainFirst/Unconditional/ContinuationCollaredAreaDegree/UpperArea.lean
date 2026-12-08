@@ -5,6 +5,7 @@ public import JainFirst.Pairwise.NativeCylindricalFactorRemainingGeometry
 public import JainFirst.Pairwise.NativeStageActualArea
 public import JainFirst.Pairwise.CylindricalGraphBraneAttachment
 public import JainFirst.Unconditional.CrossBlock.Energy.PairMonotoneDiscs
+public import JainFirst.Unconditional.CrossBlock.Energy.LowerFactor
 public import JainFirst.Native.BlockC2RelativeLinearity
 import all JainFirst.Pairwise.NativeCylindricalBrokenCharactersUpper
 import all JainFirst.Pairwise.NativeCylindricalTraceArea
@@ -25,7 +26,7 @@ trace area plus the original full-stage area of this same reader.
 
 @[expose] public noncomputable section
 
-open AlgebraicTopology CategoryTheory Function Manifold Set TauCeti
+open AlgebraicTopology CategoryTheory Function Manifold Set TauCeti Topology
 open scoped BigOperators ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationCollaredAreaDegree
@@ -73,7 +74,7 @@ theorem upperRemainingAssembly_mpullback (s : Finset E) :
     contMDiff_const.prodMk contMDiff_snd
   have hform : mpullback (compactModel edge) IG (assemble edge)
       (sphereProductForm (Dart E)).val = (compactForm edge).val :=
-    congrArg SmoothForm.val (assemble_mpullback edge)
+    congrArg Subtype.val (assemble_mpullback edge)
   change mpullback IA IG (assemble edge ∘ f) _ = _
   rw [mpullback_comp (hf.mdifferentiable (by simp))
     ((contMDiff_assemble edge).mdifferentiable (by simp)), hform]

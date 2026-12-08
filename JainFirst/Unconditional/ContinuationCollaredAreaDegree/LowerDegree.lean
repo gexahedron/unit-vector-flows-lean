@@ -23,7 +23,7 @@ physical integration is on the genuine Lagrangian graph label.
 
 @[expose] public noncomputable section
 
-open AlgebraicTopology CategoryTheory Function Manifold Set TauCeti
+open AlgebraicTopology CategoryTheory Function Manifold Set TauCeti Topology
 open scoped BigOperators ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationCollaredAreaDegree
@@ -118,7 +118,7 @@ theorem lowerGraphInclusion_mpullback :
   rw [mpullback_comp ((contMDiff_coordinates edge).mdifferentiable (by simp))
     ((contMDiff_lowerInclusionMap RD profile).mdifferentiable (by simp)),
     mpullback_lowerInclusion_nativeForm]
-  exact congrArg SmoothForm.val (coordinates_mpullback edge)
+  exact congrArg Subtype.val (coordinates_mpullback edge)
 
 variable {R : ℝ} (hR : 0 < R) [Fact (R < 1 / 8)] (s : Finset E)
 
@@ -211,8 +211,10 @@ theorem movingEvaluation_lower_disc_eq_original
       lowerGraphProjectionPair G edge P (profile := profile) := by
     apply TopPair.hom_ext_of_fst
     exact TopCat.ext fun _ ↦ rfl
-  rw [← ModuleCat.comp_apply, ← TopPair.singularHomologyMap_comp,
-    ← ModuleCat.comp_apply, ← TopPair.singularHomologyMap_comp, hmap]
+  have hhom := congrArg (fun f ↦ TopPair.singularHomologyMap f Zₘ 2) hmap
+  have he := ConcreteCategory.congr_hom hhom B
+  simp only [TopPair.singularHomologyMap_comp, ModuleCat.comp_apply] at he
+  rw [he]
 
 /-- **The lower physical area equals `2π` times the sum of the already
 registered original graph degrees.** No degree is defined using area. -/
