@@ -1,0 +1,78 @@
+name: Review fixed Git trine baseline 6e3577
+
+# Temporary read-only recovery control. Never merge this helper branch.
+# Preparation and observation only; no proof or compatibility acceptance.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+    paths:
+      - '.github/workflows/trine-baseline-recovery-6e3577.yml'
+      - 'tools/review/trine_baseline_recovery_6e3577.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trine-fixed-baseline-6e3577-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  baseline:
+    if: github.head_ref == 'codex/trine-baseline-recovery-20261208-6e3577' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.repo.full_name == github.repository && github.event.pull_request.base.ref == 'main' && github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONOPTIMIZE: ''
+      BASELINE_HELPER_SHA256: '7510a455d71caeb990e4e07b6478a62b617a5f7d60be0aa3523dc2b4883bc92f'
+    steps:
+      - name: Checkout the owned control head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: control
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/trine-baseline-recovery-6e3577.yml
+            /tools/review/trine_baseline_recovery_6e3577.py
+          persist-credentials: false
+      - name: Checkout the immutable main baseline
+        uses: actions/checkout@v4
+        with:
+          ref: 0459d9fc1e41b383bf0ac921a631e878813883a6
+          path: baseline
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Checkout the immutable equation source overlay
+        uses: actions/checkout@v4
+        with:
+          ref: e0c3591d69ed3b004d06b60526d035153b4f7655
+          path: proof-source
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            JainFirst
+            ci/lean/contributions
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate inputs, observe closure, and build the fixed baseline once
+        id: produce
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B control/tools/review/trine_baseline_recovery_6e3577.py \
+            --control control --baseline baseline --proof proof-source --report reports
+      - name: Upload bounded baseline and compatibility observations
+        if: success() && steps.produce.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: trine-6e3577-direct-baseline-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: error
