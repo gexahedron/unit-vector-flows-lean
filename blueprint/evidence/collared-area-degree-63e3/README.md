@@ -77,6 +77,12 @@ companions. All 33 previously missing prerequisites have passed the same
 strict local checks, and their exact receipts and output parts are saved.
 No downstream root or complete audit is accepted from these partial results.
 
+The explicit lower-functional repair at source `8159384` elaborated locally;
+its sole strict diagnostic was an automatically included unused `Fintype V`
+instance on `movingEvaluation_lower_disc_eq_original`. A scoped `omit` removes
+that unused helper parameter. Its formula and proof, and every final physical
+area theorem, are unchanged. Strict rechecking remains required.
+
 The first local attempts were killed before producing proof diagnostics.
 After the host restarted, the pinned Lean runtime and source-qualified
 dependency cache were restored. Local diagnostics now run through the

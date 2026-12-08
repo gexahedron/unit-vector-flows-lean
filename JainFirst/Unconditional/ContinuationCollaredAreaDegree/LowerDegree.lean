@@ -193,6 +193,7 @@ theorem pairDiscArea_lower_eq_original
   conv_lhs => rw [← hid]
   exact pairDiscArea_lowerGraphInclusion G φ edge P hprofile hR s _
 
+omit [Fintype V] in
 /-- The original global degree's lower restriction is the same inverse-flow
 graph character, on the same full-dart projection. -/
 theorem movingEvaluation_lower_disc_eq_original

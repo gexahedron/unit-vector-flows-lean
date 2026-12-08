@@ -285,3 +285,7 @@ I independently reviewed the current `LowerDegree`, `UpperArea`, and `UpperDegre
 
 I reviewed the sole implementation diff against `e8aae7bc404bfc16d28822fade5af48b49e32664`: the final `rw [he]` in `movingEvaluation_lower_disc_eq_original` is replaced by `congrArg` applying the original inverse time-one pair-map homology and then `GraphCoefficients.vertexDegrees G φ` to the same equality `he`. **PASS for mathematical fidelity.** The direction of `he` is unchanged, and the explicit evaluator is exactly the one exposed by the preceding original lower-brane and final-vertex readbacks. No theorem type, class, map, selected datum, degree, or sign changes. The reviewed `LowerDegree.lean` SHA-256 is `2762a19f140be423b9508f1c382dec807e1760d4167e041a885f562596f17dcd`. No Lean execution or fresh-build/audit acceptance is certified by this source-only review.
 
+## Lower coefficient helper: unused-instance omission
+
+I checked the exact diff against `8159384549539fa6c90fc08ba5ecc246c482e47d`: the sole change is `omit [Fintype V] in` immediately before `movingEvaluation_lower_disc_eq_original`. **PASS for source fidelity.** This only removes the unused vertex-finiteness instance from that coefficient-readback helper; its formula and proof are unchanged. The final physical lower area theorem and all original object, degree, and sign contracts are unchanged. The reviewed `LowerDegree.lean` SHA-256 is `45536ed7290b4c2aec8a8a7f437552ba667ea03ce5c4f5a387e3403bda8e5f0d`. This is independent exact-source review, not a compilation or full-audit acceptance.
+
