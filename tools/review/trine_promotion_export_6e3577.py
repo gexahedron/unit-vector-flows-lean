@@ -112,7 +112,9 @@ def fetch(url, limit, api=False):
     return data
 
 def api(path, limit=2 * 1024**2):
-    require(path.startswith("/") and ".." not in path, "Unsafe API path")
+    fixed_comparison = "/compare/" + BASE + "..." + PINS["baseline"]["headCommit"]
+    require(path.startswith("/") and (".." not in path or path == fixed_comparison),
+            "Unsafe API path")
     return decode(fetch("https://api.github.com/repos/" + REPO + path, limit, api=True))
 
 def checked_blob(ref, limit=4 * 1024**2):
