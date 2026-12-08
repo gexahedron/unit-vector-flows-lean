@@ -1,0 +1,68 @@
+name: Original trine selection evidence boundary fixtures 6e3577
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+    paths:
+      - '.github/workflows/trine-selection-review-tests-6e3577.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trine-selection-review-tests-6e3577-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checker-fixtures:
+    if: github.head_ref == 'codex/test-trine-selection-review-20261208-6e3577' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load the four exact reviewed public source objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import tempfile
+          specs = [{"path":"trine_selection_evidence_review_6e3577.py","blob":"2f920eec12c140a998b33caa6c3030cbdd5e9325","sha256":"e24c7d237a36412948236385638954372ba46d9c3b10a487c238154423a25386","bytes":45021},{"path":"test_trine_selection_review_6e3577.py","blob":"c575012bd70549087df1aa59f50d701b58a46e1f","sha256":"7c1ab37a0b46d0248e3ebf6a4988a1dec0d7e2ae9e710383978ed3bc2f31389e","bytes":21035},{"path":"review_trine_evidence.py","blob":"ac761816a9a4167f7b99e4182bbc66177068579b","sha256":"bb2579da7b18a9607591b157ee6dbe03d0dc497a012c8899df792f3ca2b38a44","bytes":29299},{"path":"fixtures/original-proof-workflow.yml","blob":"ff58ed1812b51fb4de3bdf50710b8121cc1a63fc","sha256":"b299372b18c7348c60474a12a32e768a44e9e2e5d4f67001021fba3de9ec37b9","bytes":7263}]
+          directory = Path(tempfile.mkdtemp(prefix="trine-review-fixtures-", dir=os.environ["RUNNER_TEMP"]))
+          for spec in specs:
+              relative = Path(spec["path"])
+              if relative.is_absolute() or ".." in relative.parts:
+                  raise SystemExit("Invalid fixed fixture path")
+              response = json.loads(subprocess.check_output(
+                  ["gh", "api", "repos/gexahedron/unit-vector-flows-lean/git/blobs/" + spec["blob"]],
+                  text=True))
+              if response["encoding"] != "base64" or response["sha"] != spec["blob"]:
+                  raise SystemExit("Unexpected source object")
+              data = base64.b64decode(response["content"].replace("\n", ""), validate=True)
+              actual_blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+              if (actual_blob != spec["blob"] or len(data) != spec["bytes"]
+                      or hashlib.sha256(data).hexdigest() != spec["sha256"]):
+                  raise SystemExit("Source bytes do not match reviewed pins")
+              target = directory / relative
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
+              print(json.dumps({"path": spec["path"], "git_blob": actual_blob,
+                                "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)},
+                               sort_keys=True))
+          with open(os.environ["GITHUB_ENV"], "a") as stream:
+              stream.write("REVIEW_DIR=" + str(directory) + "\n")
+          PY
+      - name: Run the synthetic evidence-boundary fixtures without credentials
+        env:
+          GH_TOKEN: ''
+          GITHUB_TOKEN: ''
+        working-directory: ${{ env.REVIEW_DIR }}
+        run: python3 -m unittest -v test_trine_selection_review_6e3577
