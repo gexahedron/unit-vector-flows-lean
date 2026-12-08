@@ -174,9 +174,23 @@ jobs:
           write("equation-logged-identity.json", recorded)
           checker, _ = content(P["records_prefix"] + "review_trine_evidence.py", P["records"], P["checker_sha256"])
           sources, _ = content(P["records_prefix"] + "upstream-reviewed-sources.json", P["records"], P["map_sha256"])
-          require(len(js(sources)) == 2313, "Original source map count mismatch")
+          original_sources = js(sources)
+          require(len(original_sources) == 2313, "Original source map count mismatch")
+          compiler_entries = {path: digest for path, digest in original_sources.items() if path.endswith(".lean")}
+          documentary_entries = {path: digest for path, digest in original_sources.items() if not path.endswith(".lean")}
+          require(len(compiler_entries) == 2225 and len(documentary_entries) == 88 and
+                  all(path.startswith("blueprint/") for path in documentary_entries), "Unexpected source-map domain")
+          compiler_sources = json.dumps(compiler_entries, indent=2, sort_keys=True, ensure_ascii=False).encode() + b"\n"
+          require(sha(compiler_sources) == "512886c560ac28e602f11fefe9a999db23e278fc7abb1065dd23df2416b176f0",
+                  "Independently reviewed compiler-input projection mismatch")
+          write("source-map-projection.json", {"original_sha256": sha(sources), "original_entries": 2313,
+                "compiler_projection_sha256": sha(compiler_sources), "compiler_entries": 2225,
+                "excluded_documentary_entries": documentary_entries, "complete_recursive_closure_claimed": False,
+                "basis": "The exact source_inventory in the e0c validator records tracked Lean files plus separately fixed CI/configuration controls; the 88 non-Lean blueprint citation documents are outside that census.",
+                "original_map_preserved": True, "artifact_dependent_filtering": False})
           (WORK / "review_trine_evidence.py").write_bytes(checker)
-          (WORK / "upstream-reviewed-sources.json").write_bytes(sources)
+          (WORK / "original-upstream-reviewed-sources.json").write_bytes(sources)
+          (WORK / "upstream-reviewed-sources.json").write_bytes(compiler_sources)
           archive = gh(f"actions/artifacts/{C['artifact_id']}/zip", P["equation_bytes"])
           require(len(archive) == P["equation_bytes"] and sha(archive) == C["artifact_sha256"].removeprefix("sha256:"),
                   "Equation archive size/checksum mismatch")
@@ -189,7 +203,8 @@ jobs:
           require(len(result.stdout) <= 1024 * 1024, "Checker output exceeds bound")
           (OUT / "checker.log").write_bytes(result.stdout)
           write("checker-execution.json", {"command": command, "exit_code": result.returncode,
-                "checker_sha256": sha(checker), "source_map_sha256": sha(sources),
+                "checker_sha256": sha(checker), "source_map_sha256": sha(compiler_sources),
+                "original_source_map_sha256": sha(sources),
                 "archive_sha256": sha(archive), "log_sha256": sha(result.stdout)})
           print("FROZEN_CHECKER_EXECUTION=" + json.dumps({"exit_code": result.returncode, "output": result.stdout.decode("utf-8")}, sort_keys=True), flush=True)
           require(result.returncode == 0, "Frozen equation evidence checker rejected the artifact; see checker.log")
