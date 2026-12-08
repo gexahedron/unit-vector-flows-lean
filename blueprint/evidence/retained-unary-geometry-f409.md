@@ -12,6 +12,8 @@ The corrected-source compiler run `47948345235` passed the upstream unary evalua
 
 The quotient-homeomorphism application proof now unfolds the same underlying maps used by the accepted upstream proof. Stage and Trine reuse this Core theorem. All 43 public statements, the original data choices, Audit, Consumer, imports and upstream definitions are unchanged. The new private equality is included automatically by the exhaustive actual-origin audit.
 
+The next run `47951316641` cleared those construction errors and reported one ambiguous proof name: both imported namespaces expose `stripPoint`. The proof now unfolds the fully qualified original `JainFirst.NativeInterface.V2.stripPoint`. This is a one-line proof-name repair; every public statement and the other four owned modules remain unchanged.
+
 ## Verification boundary
 
 **Fresh strict compilation and independent executable evidence acceptance of this repair are pending. The action remains Open.** Independent source-level original-contract and manuscript reviews indicated no scoped manuscript correction. The exhaustive audit checks three implementation origins and 43 required public heads, together with every private/generated originating declaration; recursively allowed axioms are only `propext`, `Classical.choice`, and `Quot.sound`. The independently authored expanded-contract Consumer is a separate strict audit root.

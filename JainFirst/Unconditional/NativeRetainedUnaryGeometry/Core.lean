@@ -99,7 +99,7 @@ theorem quotientHomeomorph_apply (a b : O)
         (unaryInputs (geometry L Q J hJ) a b input) output u) =
       stripPoint Q input output (strip L Q J hJ a b input output u) := by
   unfold quotientHomeomorph strip unaryConfigurationModuliHomeomorph
-  unfold unaryConfigurationModuliMap moduliPoint stripPoint
+  unfold unaryConfigurationModuliMap moduliPoint JainFirst.NativeInterface.V2.stripPoint
   rfl
 
 /-- Physical maps, energy and the full signed integral class are preserved simultaneously. -/
