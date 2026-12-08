@@ -1,6 +1,6 @@
 # Remaining work on the manuscript proof
 
-The [current blueprint](blueprint/index.html) has **791 actions and 2320 arrows: 572 Formalized, 216 Open and 3 Conditional**. These counts describe the selected proof route, not a percentage of mathematical completion. The full Jain theorem remains Open.
+The [current blueprint](blueprint/index.html) has **791 actions and 2320 arrows: 574 Formalized, 214 Open and 3 Conditional**. These counts describe the selected proof route, not a percentage of mathematical completion. The full Jain theorem remains Open.
 
 The [first-disc and cylindrical-factor contribution](blueprint/evidence/native-paper-frontier.md) closes five proper-stage actions: actual minimal-disc extraction, the full punctured compactified body, marked attachment, rectangular neck control, and conservation of the original integral class. The same source coefficient follows by evaluating the existing character. It also proves complete energy and class conservation for every supplied original proper-stage index-one/index-two ordered selection, constructs both actual cylindrical factor area–Maslov calibrations and even area periods, and advances the original-weight base inverse. Its [verification](blueprint/evidence/native-paper-frontier.json) covers 56 fresh strict sources, seven exhaustive audits, 596 originating declarations and 165 required exported heads.
 
