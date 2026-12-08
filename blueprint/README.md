@@ -6,7 +6,29 @@ Each active node states one self-contained mathematical action, with its own sta
 
 Formalized means the full stated theorem has its recorded proof evidence, including any explicitly stated generic hypotheses. Open means the construction or selected-data application has not been established. Conditional means a checked deduction still needs the geometric inputs linked by its `conditionalOn` arrows. Those inputs and their statuses appear in the node details; a conditional action cannot have no inputs or only formalized premise inputs.
 
-The [complete source audit](evidence/complete-source-audit.md) reviewed all 536 previously active actions and their inputs and consumers after pulling main through `65f9f04`. The current graph contains 611 actions and 1429 arrows: 550 Formalized, 60 Open and 1 Conditional. Exact hypotheses, source declarations, selected witnesses and final dispositions are recorded for every action. Thirteen unnecessary or superseded records remain preserved outside the active proof. This was a source/dependency audit, not a fresh whole-project Lean replay. Earlier contribution paragraphs retain their original checkpoint counts and scopes.
+The [complete source audit](evidence/complete-source-audit.md) reviewed all 536 previously active actions and their inputs and consumers after pulling main through `65f9f04`. The current graph contains 791 actions and 2312 arrows: 567 Formalized, 221 Open and 3 Conditional. Exact hypotheses, source declarations, selected witnesses and final dispositions are recorded for every action. Thirteen unnecessary or superseded records remain preserved outside the active proof. This was a source/dependency audit, not a fresh whole-project Lean replay. Earlier contribution paragraphs retain their original checkpoint counts and scopes.
+
+<!-- BEGIN actual-continuation-endpoint-attachments-19401 -->
+## Actual continuation caps and endpoint area corrections
+
+The actual continuation endpoint contribution constructs the full-product caps for the same one-way strips and the literal relative family at every nonnegative neck and both independent parameters. It retains the original datum, packet weight, selected families and base parameters, complete chord paths, charts and cuts. A common transverse reparametrization attaches those caps to a globally smooth finite window of the actual collared strip. The signed smooth ambient chain has exactly those three physical pieces, labelled sides and complete seam cancellation.
+
+For that identical chain, evaluation of the integration cochain on it, minus the original finite strip area and actual lower-collar area, equals negative-cap area minus positive-cap area. This correction tends to zero; any positive allowance is fixed before the neck, both relative parameters and solution, while the later cut index may depend on the solution. The proof derives the finite-window change-of-variables identity and compact-rectangle integrability.
+
+The two original actions become **Conditional**: endpoint-caps on its existing fixed-boundary-collar selected-data application, and endpoint-area-bound on endpoint-caps. Their statements and all original arrows are unchanged. The constructions themselves require no supplied cap, seam, chain or area conclusion. The upstream selected-family application, whole-strip/cut-invariant class, invariant area evaluation, Maslov/index comparison and final continuation energy remain separate. No manuscript amendment is required.
+
+All thirteen owned roots (eleven implementations and two audits) pass fresh exact-source warning-as-error checks. The exhaustive actual-origin audits require 78 public heads (56 theorems, 20 definitions and two structures), include private/generated declarations and permit only `propext`, `Classical.choice` and `Quot.sound` recursively. Independent original-contract and executable/artifact reviews pass. The evidence distinguishes the fresh owned checks from the verified inherited dependency basis; this is a scoped acceptance.
+
+[Mathematical report](evidence/actual-continuation-endpoint-caps-19401.md) · [Exact acceptance](evidence/actual-continuation-endpoint-caps-19401/verification.json) · [Accepted proof source `ef9e339665de`](https://github.com/gexahedron/unit-vector-flows-lean/commit/ef9e339665dee67d3ce70daf437f0691c383873d).
+<!-- END actual-continuation-endpoint-attachments-19401 -->
+
+## The actual weighted off-diagonal identity
+
+The original discrete strip weight extends to the original exact compactification and equals a product on each prescribed broken pair. Boundary parity holds separately in every weight fibre. Splitting the original finite intermediate chord carrier into its two literal blocks gives dᵁa + adᵂ = 0 for the same selected family. [Strict verification](evidence/native-cylindrical-weighted-off-diagonal-identity.json).
+
+## The actual cross-block index-two boundary
+
+One graph selection supplies the original weight, gradient concentration exclusion and geometric compactification. Its open dense interior is the original index-two native quotient and its boundary consists exactly of the ordered actual rigid pairs, each with a genuine closed collar. The weighted identity is still separate. [Strict verification](evidence/native-cylindrical-original-index-two-boundary.json).
 
 <!-- BEGIN db7a-selected-broken-weights -->
 ## Original cross-block broken weights and minimal-disc scale support
@@ -204,3 +226,35 @@ The [recovered PR27 proof package](evidence/draft-pr27-recovered.json) formalize
 The [recovered PR29 proof package](evidence/draft-pr29-recovered.json) formalizes the original three coherent class, exact-energy and full-index actions with the original retained cap. Original statements, hypotheses, selected witnesses and dependency arrows are preserved. Current graph: 609 actions and 1416 arrows: 541 Formalized, 64 Open and 4 Conditional.
 
 The [retained native continuation regular selector](evidence/draft-pr57-recovered.json) formalizes one common regular auxiliary parameter for the same required paper continuation families and every full native solution. Original endpoints, tracks, positive weight, chart/state derivative and selected witnesses remain fixed; no energy or index cutoff is imposed. Relative homotopy regularity, geometric energy/index attachment, compactification, gluing and count identities retain their separate obligations. Current graph: 609 actions and 1416 arrows: 542 Formalized, 63 Open and 4 Conditional.
+
+## Local-S broken-strip slice closeness
+
+The original local-S weighted tube accepts every sufficiently late strip in an actual broken-pair sequence after adjustment of translation and neck. The original two phases vanish and only the physical values are required small. [Strict verification](evidence/native-trine-retained-slice-closeness.json).
+
+## Ordinary broken-strip slice closeness
+
+For the original selected packet, every sufficiently late strip of an ordinary breaking sequence is read into the exact retained weighted source and two-phase slice. The empty stage uses the original accepted packet already retained by the common-collar construction; nonempty stages only need StageWeight. [Strict verification](evidence/native-ordinary-retained-slice-closeness.json).
+
+## Native coverage near a breaking face
+
+For the original selected ordinary and local-S families, every sufficiently late strip in a sequence converging to a broken face belongs to that face’s original gluing collar, at arbitrarily large necks. [Strict verification](evidence/native-breaking-face-coverage.json).
+
+## The parameter at a native breaking face
+
+For the original ordinary and local-S collars, a sequence of collar parameters with full native convergence to its broken face tends to zero. Quantitative coverage and injectivity of the same collar suffice. [Strict verification](evidence/native-breaking-face-parameter-limit.json).
+
+## Native convergence to the original bubble-free strip chain
+
+The exact native full building of the given strip chain is the limit of the original bubble-free breaking sequence. The proof uses the supplied translations and actual filled levels, with the original energies and integral classes. [Strict verification](evidence/native-strip-chain-convergence.json).
+
+## Smooth limits on exact continuation end windows
+
+The original shifted continuation sequence has one subsequence converging smoothly up to both branes, outside the given finite concentration set. The compact and moving cylindrical endpoints retain their own equations and labels. [Strict verification](evidence/native-continuation-end-window-passage.json).
+
+## Continuation small-energy derivative estimate
+
+For each retained compact or moving cylindrical comparison member, one positive threshold and one constant give the original closed-strip derivative bound (central windows and both exact ends). [Strict verification](evidence/native-continuation-small-energy.json).
+
+## Central continuation limits
+
+For the original fixed compact members and both moving cylindrical directions, small-energy windows off the given concentration points give locally uniform subsequences. Every such limit satisfies the original equation and tracks and converges in all within-chart jets of the real closed strip. [Strict verification](evidence/native-continuation-central-limits.json).

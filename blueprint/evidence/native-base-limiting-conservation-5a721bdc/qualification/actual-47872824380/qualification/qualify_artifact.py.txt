@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""Independent read-only qualification of provider-bound PR12 successful current-epoch compiler archive.
+Does not execute archive helpers, invoke Lean, modify a checkout, or grant math acceptance.
+"""
+import collections,hashlib,io,json,pathlib,subprocess,zipfile,stat,re,base64,math
+ROOT=pathlib.Path('/Users/n.ulyanov/devel/backlog/graph-book/stuff/more_stuff/snarks/jain1')
+OUT=ROOT/'research/agents/draft_pr_resume_20261207/final_two_adapters/pr12/actual-47872824380/qualification';OUT.mkdir(exist_ok=True)
+PINS={12:dict(artifact=16086017591,sha='d70d503a29bee55592184692320e661bffa09c86c0e830e502478a87a0eb7ef5',size=45448753,run='47872824380',helper='740d065b5ac7ff05c9ae60d60820421196e7a9a1',workflow='740d065b5ac7ff05c9ae60d60820421196e7a9a1',source='5a721bdc92ba8aeb715795b2772c69b81882ac71',kind='base-conservation',public=47,theorems=41,definitions=4,structures=2)}
+MAIN='28e7ad7d9c7aaceeaf6aabf8ccfbd2420077ce4b'
+SOURCE_GIT=pathlib.Path('/private/tmp/jain-draft-resume-pr12-20261207')
+def sha(b):return hashlib.sha256(b).hexdigest()
+def unique_json(b):
+ def pairs(items):
+  d={}
+  for k,v in items:
+   assert k not in d,('duplicate JSON key',k)
+   d[k]=v
+  return d
+ return json.loads(b,object_pairs_hook=pairs,parse_constant=lambda v:(_ for _ in ()).throw(ValueError(v)))
+def git_blobs(ref,paths):
+ paths=list(dict.fromkeys(paths));p=subprocess.run(['git','cat-file','--batch'],input=b''.join((ref+':'+x+'\n').encode() for x in paths),cwd=SOURCE_GIT,stdout=subprocess.PIPE,check=True);s=io.BytesIO(p.stdout);out={}
+ for path in paths:
+  hdr=s.readline().split();assert len(hdr)==3,(ref,path,hdr);assert hdr[1]==b'blob',(ref,path,hdr)
+  b=s.read(int(hdr[2]));assert s.read(1)==b'\n';out[path]=b
+ assert not s.read();return out
+for number,pin in PINS.items():
+ errors=[];checks=collections.Counter();details={};archive=pathlib.Path('/private/tmp/jain-pr12-final-evidence-16086017591.zip');data=archive.read_bytes()
+ def check(ok,msg):
+  checks['assertions']+=1
+  if not ok:errors.append(msg)
+ check(len(data)==pin['size'],'provider ZIP size');check(sha(data)==pin['sha'],'provider ZIP digest')
+ z=zipfile.ZipFile(io.BytesIO(data));names=z.namelist();check(len(names)==len(set(names)),'unique ZIP entries')
+ for i in z.infolist():
+  check(not i.is_dir() and not pathlib.PurePosixPath(i.filename).is_absolute() and '..' not in pathlib.PurePosixPath(i.filename).parts,'safe ZIP path '+i.filename)
+  check(not stat.S_ISLNK(i.external_attr>>16),'no ZIP symlink '+i.filename)
+ manifest=unique_json(z.read('manifest.json'));check(set(names)==set(manifest['files'])|{'manifest.json'},'complete manifest inventory')
+ for path,entry in manifest['files'].items():
+  b=z.read(path);check(len(b)==entry['bytes'] and sha(b)==entry['sha256'],'manifest bytes '+path)
+ checks['manifest_files']=len(manifest['files']);details['manifest_sha256']=sha(z.read('manifest.json'))
+ spec=unique_json(z.read('helpers/expected-sources.json'));cand=unique_json(z.read('base-conservation-resume-acceptance-candidate.json'));prep=unique_json(z.read('ci-prepare.json'));status=unique_json(z.read('replay-status.json'));closure=unique_json(z.read('current-closure.json'));summary=unique_json(z.read('audit-summary.json'))[0]
+ for obj,key in [(manifest,'source_commit'),(spec,'source_commit'),(cand,'proof_source_commit'),(prep,'proof_source_commit')]:check(obj[key]==pin['source'],'exact source identity '+key)
+ for obj in [manifest,cand]:check(str(obj['run_id'])==pin['run'] and str(obj['run_attempt'])=='1','run identity')
+ check(cand['workflow_sha']==pin['workflow'] and prep['workflow_sha']==pin['workflow'],'executed workflow identity')
+ check(manifest['candidate_complete'] and cand['status']=='strict-checks-complete-independent-review-required','candidate completion')
+ check(status['failed'] is False and status['pending']==0 and status['done']==status['total']==len(closure),'closure completion')
+ check(set(status['strict_roots_done'])==set(spec['targets'])==set(cand['targets']),'fresh root inventory')
+ # Authenticate packaged helper bytes to the exact public helper commit, without executing helpers.
+ helper_prefix='.github/scripts/base-conservation-resume/'
+ helper_paths={n:('.github/workflows/base-conservation-validation.yml' if n=='helpers/workflow.yml' else helper_prefix+n.removeprefix('helpers/')) for n in names if n.startswith('helpers/')}
+ published=unique_json((OUT/'published-helper-blob-map.json').read_bytes())
+ for archive_path,repo_path in helper_paths.items():
+  raw=z.read(archive_path);row=published['files'][repo_path];blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest();check(blob==row['git_blob'] and sha(raw)==row['sha256'],'actual published helper Gitblob binding '+archive_path)
+ checks['authenticated_helpers']=len(helper_paths)
+ project={m:v for m,v in closure.items() if v['root']==prep['logical_repo']};relpaths=[v['source'].removeprefix(prep['logical_repo']+'/') for v in project.values()]+list(spec['configuration_files']);sources=git_blobs(pin['source'],relpaths)
+ def actual_imports(raw):
+  text=raw.decode();out=[];depth=0;i=0
+  while i<len(text):
+   if text[i:i+2]=='/-':depth+=1;i+=2
+   elif depth and text[i:i+2]=='-/':depth-=1;i+=2
+   elif depth:i+=1
+   elif text[i:i+2]=='--':
+    end=text.find('\n',i);i=len(text) if end<0 else end
+   else:out.append(text[i]);i+=1
+  result=[]
+  for line in ''.join(out).splitlines():
+   if not line.strip() or line.strip() in ('module','prelude'):continue
+   match=re.fullmatch(r'\s*(?:(?:public|private)\s+)?(?:meta\s+)?import\s+(?:all\s+)?(.+?)\s*',line)
+   if not match:break
+   tokens=match.group(1).split();assert all(re.fullmatch(r'[A-Za-z_][A-Za-z_0-9.]*',t) for t in tokens),tokens
+   result.extend(tokens)
+  return result
+ for module,node in project.items():
+  path=node['source'].removeprefix(prep['logical_repo']+'/');check(actual_imports(sources[path])==node['imports'],'actual source import header '+module)
+ checks['project_source_headers']=len(project)
+ for path,expected in (spec['files']|spec['configuration_files']).items():
+  check(sha(sources[path])==expected,'source pin '+path);check(z.read('proof-source/'+path)==sources[path],'proof snapshot '+path)
+ snapshot=unique_json(z.read('ci-bootstrap/source-config-before.json'));check(snapshot==unique_json(z.read('ci-bootstrap/source-config-after.json')),'stable full bootstrap source/config snapshot')
+ external=unique_json(z.read('ci-bootstrap/external-artifacts.json'));provenance=unique_json(z.read('ci-bootstrap/provenance.json'))
+ check(provenance['status']=='ready' and provenance['external_proof_build_fallback'] is False,'official external bootstrap ready without proof fallback')
+ check(provenance['repository']['head']==pin['source'] and provenance['root_configs']==spec['configuration_files'],'bootstrap repository/config pin')
+ check(provenance['closure_sha256']==sha(z.read('current-closure.json')) and provenance['closure_count']==len(closure),'bootstrap full closure binding')
+ check(provenance['external_artifact_inventory_sha256']==sha(z.read('ci-bootstrap/external-artifacts.json')),'external artifact inventory binding')
+ check(provenance['compiler']['lean_sha256']==manifest['compiler_sha256']==cand['compiler_sha256']==prep['compiler_sha256'],'compiler binary SHA binding')
+ check(provenance['builder_sha256']==sha(z.read('helpers/lean_build.py')) and provenance['helper_sha256']==sha(z.read('helpers/bootstrap_external.py')),'bootstrap helper bindings')
+ check(provenance['ci']['GITHUB_RUN_ID']==pin['run'] and provenance['ci']['GITHUB_SHA']==pin['workflow'],'bootstrap run identity')
+ lock=unique_json(sources['lake-manifest.json']);locked={p['name']:p for p in lock['packages']}
+ for package,identity in provenance['packages'].items():
+  check(identity['head']==identity['revision']==locked[package]['rev'],'locked package identity '+package)
+ for path,b in sources.items():check(snapshot.get(prep['logical_repo']+'/'+path)==sha(b),'bootstrap snapshot exact project/config source '+path)
+ external_output_map={part['path']:part['sha256'] for entry in external.values() for part in entry['artifacts'].values()}
+ check(set(external)==set(closure)-set(project),'complete official external module inventory')
+ check(len(external_output_map)==len(external)*6==provenance['artifact_part_count'],'all official external output metadata parts')
+ for module in external:
+  check(external[module]['source_sha256']==snapshot[closure[module]['source']],'official external source snapshot '+module)
+ for command in provenance['commands']:
+  check(command['exit_code']==0,'bootstrap command success '+command['name']);check(sha(z.read('ci-bootstrap/'+command['log']))==command['log_sha256'],'bootstrap command log binding '+command['name'])
+ checks['official_external_output_metadata_parts']=len(external_output_map)
+ exact=unique_json(z.read('exact-import-closure.json'));check(exact['compiler_sha256']==manifest['compiler_sha256'] and exact['parser_sha256']==sha(z.read('helpers/ImportHeaders.lean')),'actual Lean header parser/compiler binding');check(set(exact['modules'])==set(closure),'exact actual-header source inventory')
+ for module,node in closure.items():
+  parsed=exact['modules'][module];check(parsed['source_sha256']==snapshot[node['source']],'actual header source identity '+module);check([r[0] for r in parsed['imports'] if r[0] in closure]==[d for d in node['imports'] if d in closure],'actual non-core header edges '+module);check(all(len(r)==4 and all(type(b) is bool for b in r[1:]) for r in parsed['imports']),'actual import visibility/all/meta flags '+module)
+ checks['actual_lean_import_records']=len(exact['modules'])
+ receipts={m:unique_json(z.read('receipts/'+m+'.json')) for m in project};output_map={path:dig for r in receipts.values() for path,dig in r['artifacts'].items()}
+ source_map={prep['logical_repo']+'/'+path:sha(b) for path,b in sources.items()}
+ for module,receipt in receipts.items():
+  node=closure[module];parts=['.olean','.olean.private','.olean.server','.ir','.ilean','.ir.sig'];artifact_paths={node['output'].removesuffix('.olean')+part for part in parts}
+  check(set(receipt['artifacts'])==artifact_paths and receipt['all_six_artifacts'] is True and all(re.fullmatch(r'[0-9a-f]{64}',v) for v in receipt['artifacts'].values()),'exact six-part project artifact inventory '+module)
+  # Exact existing helper budgets: isolated inherited roots retain their reviewed
+  # caps; this is not a new recipe allowance inferred from the receipt.
+  fixed_caps={'JainFirst.Floer.BoundaryScaleLowerPatchClassExcision':10000,'JainFirst.Floer.Cards.TorusAlgebraBaseChange':10000,'JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives':10000,'JainFirst.Floer.V4.PairExistence.StationaryStripTrace':10000,'JainFirst.DiscRotatingFredholm':6144}
+  memory=10000 if module in set(spec['targets'])|set(spec['resource_adjustments'])|set(spec['fresh_resource_adjustments']) or 'memoryRetry' in receipt else fixed_caps.get(module,4096)
+  command=[prep['logical_lean'],'-j1','-M'+str(memory)]+(['-DwarningAsError=true'] if receipt['warningAsError'] else [])+['-o',node['output'],'-i',node['output'].removesuffix('.olean')+'.ilean',node['source']]
+  check(receipt['command']==command and receipt['cwd']==prep['logical_repo'] and receipt['packageOptions']==[] and receipt['packageConfiguration']=={} and type(receipt['warningAsError']) is bool and not receipt.get('verificationKind'),'complete exact project compiler recipe '+module)
+  expected_inputs={node['source']:snapshot[node['source']],**{prep['logical_repo']+'/'+path:dig for path,dig in spec['configuration_files'].items()}}
+  for imported in node['imports']:
+   if imported not in closure:continue
+   expected_inputs[closure[imported]['source']]=snapshot[closure[imported]['source']]
+   if imported in project:expected_inputs.update(receipts[imported]['artifacts'])
+   else:expected_inputs.update({part['path']:part['sha256'] for part in external[imported]['artifacts'].values()})
+  check(receipt['source_and_imports_before']==expected_inputs,'complete exact source/config/direct-import input inventory '+module)
+  check(receipt['compilerDistribution']['lean_binary_sha256']==manifest['compiler_sha256'] and receipt['compilerDistribution']['release']=='v4.36.0','selected receipt compiler identity '+module)
+  check(receipt['module']==module,'receipt module '+module);check(receipt['exit_code']==0 and receipt['stable'] is True,'successful stable receipt '+module);check(receipt['source_and_imports_before']==receipt['source_and_imports_after'],'unchanged receipt inputs '+module)
+  check(sha(z.read('logs/'+module+'.log'))==receipt['log_sha256'],'compiler log binding '+module)
+  inputs=receipt['source_and_imports_before'];check(inputs.get(closure[module]['source'])==source_map[closure[module]['source']],'source-commit receipt binding '+module)
+  for path,digest in inputs.items():
+   if path in source_map:check(digest==source_map[path],'current source/config input '+module+' '+path);checks['source_config_bindings']+=1
+   elif path in output_map:check(digest==output_map[path],'project import/output binding '+module+' '+path);checks['project_import_output_bindings']+=1
+   elif path in external_output_map:check(digest==external_output_map[path],'external import/output metadata binding '+module+' '+path);checks['external_import_output_metadata_bindings']+=1
+   elif path in snapshot:check(digest==snapshot[path],'external source/config binding '+module+' '+path);checks['external_source_config_bindings']+=1
+   else:check(False,'unbound imported input '+module+' '+path)
+  # Every declared direct project import binds both its literal source and actual artifact map.
+  for imported in closure[module]['imports']:
+   if imported in project:
+    producer=receipts[imported];check(inputs.get(closure[imported]['source'])==source_map[closure[imported]['source']],'direct imported source '+module+' <- '+imported)
+    for path,digest in producer['artifacts'].items():check(inputs.get(path)==digest,'direct imported artifact '+module+' <- '+imported+' '+path)
+ checks['selected_project_receipts']=len(receipts);checks['official_external_modules']=len(closure)-len(project)
+ retry_count=0
+ for module,q in receipts.items():
+  if 'memoryRetry' not in q:continue
+  e=q['memoryRetry'];retry_count+=1;raw=base64.b64decode(e['failed_receipt_b64'],validate=True);log=base64.b64decode(e['failed_log_b64'],validate=True);f=unique_json(raw)
+  check(e['schema']=='gexahedron.lean-memory-retry/v1' and e['retry_number']==1 and e['baseline_memory_mib']==4096 and e['retry_memory_mib']==10000,'bounded retry schema/budgets '+module)
+  check(len(raw)<=4*1024*1024 and len(log)<=4096 and sha(raw)==e['failed_receipt_sha256'] and sha(log)==e['failed_log_sha256'],'embedded retry failure bytes '+module)
+  check(log==b"libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)\n",'exact eligible memory diagnostic '+module)
+  check(f['module']==module and f['exit_code']==-6 and f['stable'] is True and f['warningAsError'] is False and q['warningAsError'] is False,'eligible non-strict memory failure '+module)
+  check(f['command'][2]=='-M4096' and q['command']==f['command'][:2]+['-M10000']+f['command'][3:],'memory-only retry recipe change '+module)
+  for field in ('cwd','packageOptions','packageConfiguration','compilerDistribution','environment_sha256'):check(q[field]==f[field],'retry stable '+field+' '+module)
+  check(f['source_and_imports_before']==f['source_and_imports_after']==q['source_and_imports_before']==q['source_and_imports_after'],'retry unchanged exact inputs '+module)
+  check(e['failed_ci']==f['ciExecution'] and e['retry_ci']==q['ciExecution'],'retry original execution envelope '+module)
+  check(all(f['ciExecution'][k]==q['ciExecution'][k] for k in ('GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT','GITHUB_SHA','CONSERVATION_CI_WORKFLOW_SHA')),'same retry producer/run/attempt '+module)
+  adm=e['admission'];check(adm['other_workers']==0 and adm['available_memory_mib']>=12048 and f['ciExecution']['finished_unix_time']<=adm['unix_time']<=q['ciExecution']['started_unix_time'],'isolated retry admission/timing '+module)
+  for field,b in [('receipt',raw),('log',log)]:
+   row=e['history'][field];path='receipts/history/'+pathlib.PurePosixPath(row['path']).name;check(z.read(path)==b and sha(b)==row['sha256'],'exact archived bounded retry history '+module+' '+field)
+  if 'sourceReplay' in f:
+   check(f['sourceReplay']['kind']=='fresh-compiler' and f['sourceReplay']['strictInvocation'] is False and f['sourceReplay']['before']==f['sourceReplay']['after']==q['sourceReplay']['before']==q['sourceReplay']['after'],'retry unchanged source DAG certificate '+module)
+ checks['independent_memory_retry_envelopes']=retry_count
+
+ for module in spec['targets']:
+  r=receipts[module];cmd=r['command'];check('memoryRetry' not in r and module not in status['memory_retry_attempted'],'no owned root retry '+module);check(cmd==[prep['logical_lean'],'-j1','-M10000','-DwarningAsError=true','-o',closure[module]['output'],'-i',closure[module]['output'].removesuffix('.olean')+'.ilean',closure[module]['source']],'exact owned compiler command '+module);check(all(x in cmd for x in ['-j1','-M10000','-DwarningAsError=true']),'strict invocation '+module);check(r['warningAsError'] is True and r['packageOptions']==[] and r['packageConfiguration']=={},'strict package options '+module)
+  check(r['sourceReplay']['kind']=='fresh-compiler' and r['sourceReplay']['strictInvocation'] is True and r['sourceReplay']['before']==r['sourceReplay']['after'],'fresh source replay '+module)
+  check(r['ciExecution']['GITHUB_RUN_ID']==pin['run'] and r['ciExecution']['GITHUB_RUN_ATTEMPT']=='1' and r['ciExecution']['GITHUB_SHA']==pin['workflow'],'fresh execution identity '+module)
+  check(sha(z.read('receipts/'+module+'.json'))==cand['target_receipts'][module],'candidate receipt binding '+module)
+  check(len(r['artifacts'])==6 and r['all_six_artifacts'] is True,'six owned outputs '+module)
+  for path,digest in r['artifacts'].items():
+   rel='target-artifacts/'+path.split('/.lake/build/lib/lean/',1)[1];check(sha(z.read(rel))==digest,'actual owned binary '+rel);checks['actual_owned_outputs']+=1
+  log=z.read('logs/'+module+'.log').decode();check('sorry' not in log and 'warning:' not in log and 'error:' not in log,'clean strict log '+module)
+ # Reconstruct the complete recursive source-DAG fingerprints from authenticated project Git blobs,
+ # stable external source/config metadata, ordered imports and the pinned compiler.
+ policy=unique_json(z.read('transitive-source-replay-policy.json'));baseline=policy['baseline_immutable_source']
+ def changed_from(ref):
+  return {p[:-5].replace('/','.') for p in subprocess.check_output(['git','diff','--name-only','--diff-filter=AM',ref,pin['source'],'--','JainFirst'],cwd=SOURCE_GIT,text=True).splitlines() if p.endswith('.lean')}
+ changed=changed_from(baseline);producer_changed=changed_from(policy['checkpoint_immutable_source']);original_changed=changed_from(policy['original_foundation_source']);mandatory=set(spec['mandatory_source_replay'])
+ check(set(policy['changed_project_sources'])==changed,'baseline changed-source policy exact Git diff');check(set(policy['changed_from_checkpoint_sources'])==producer_changed,'producer changed-source policy exact Git diff');check(set(policy['changed_from_original_foundation'])==original_changed,'original foundation changed-source policy exact Git diff')
+ check(set(policy['explicit_mandatory_source_replay'])==mandatory and set(policy['seeds'])==changed|producer_changed|original_changed|set(spec['targets'])|mandatory,'complete multiepoch forced replay seed inventory')
+ affected_cache={}
+ def affected(m):
+  if m not in closure:return False
+  if m not in affected_cache:affected_cache[m]=m in policy['seeds'] or any(affected(d) for d in closure[m]['imports'])
+  return affected_cache[m]
+ affected_modules={m for m in closure if affected(m)};check(affected_modules==mandatory and len(mandatory)==41,'exact current mandatory41 source-DAG affected set');replay=cand['source_replay_validation'];check(replay['affected_count']==len(affected_modules) and set(row['module'] for row in replay['validated'])==affected_modules,'all affected source descendants freshly replayed');check(replay['policy_sha256']==sha(z.read('transitive-source-replay-policy.json')),'source replay policy binding')
+ rootconfigs={prep['logical_repo']+'/'+p:v for p,v in spec['configuration_files'].items()};memo={};visiting=set()
+ mathopts=['-Dpp.unicode.fun=true','-DautoImplicit=false','-DmaxSynthPendingDepth=3','-Dweak.linter.unreachableTactic=false','-Dweak.linter.unnecessarySeqFocus=false','-Dweak.linter.mathlibStandardSet=true','-Dweak.linter.style.header=true','-Dweak.linter.checkInitImports=true','-Dweak.linter.allScriptsDocumented=true','-Dweak.linter.style.longFile=1500']
+ tauopts=['-Dweak.linter.mathlibStandardSet=true','-Dweak.linter.unusedVariables.analyzeTactics=true','-Dweak.linter.style.longFile=1500','-Dweak.linter.style.longFileDefValue=1500','-Dweak.linter.style.header=true','-DwarningAsError=true']
+ def digest(m):
+  if m in memo:return memo[m]
+  if m not in closure:payload={'builtin':m,'compiler':manifest['compiler_sha256']}
+  else:
+   assert m not in visiting;visiting.add(m);node=closure[m];root=node['root'];package={root+'/'+file:snapshot[root+'/'+file] for file in ['lakefile.lean','lakefile.toml','lean-toolchain','lake-manifest.json'] if root+'/'+file in snapshot} if root!=prep['logical_repo'] else {};opts=mathopts if root.endswith('/mathlib') and m.split('.')[0] in ('Mathlib','Archive','Counterexamples') else tauopts if root.endswith('/TauCeti') and m.split('.')[0]=='TauCeti' else []
+   payload={'module':m,'source':node['source'],'source_sha256':snapshot[node['source']],'configuration':rootconfigs,'packageConfiguration':package,'packageOptions':opts,'compiler':manifest['compiler_sha256'],'imports':[[d,digest(d)] for d in node['imports']]};visiting.remove(m)
+  memo[m]=sha(json.dumps(payload,sort_keys=True,separators=(',',':')).encode());return memo[m]
+ def reachable(m,seen):
+  if m in seen:return
+  seen.add(m)
+  if m in closure:
+   for dep in closure[m]['imports']:reachable(dep,seen)
+ for row in replay['validated']:
+  m=row['module'];seen_reachable=set();reachable(m,seen_reachable);expected={'schema':'recursive-source-dag-sha256-v1','module':m,'sha256':digest(m),'source_modules':len(seen_reachable & set(closure))};receipt=receipts[m]
+  check(row['certificate']==expected==receipt['sourceReplay']['before']==receipt['sourceReplay']['after'],'recursive source certificate '+m);check(row['receipt_sha256']==sha(z.read('receipts/'+m+'.json')),'replayed receipt binding '+m);check(receipt['sourceReplay']['kind']=='fresh-compiler' and not receipt.get('verificationKind'),'replayed real compiler invocation '+m);check(re.fullmatch(r'[0-9a-f]{64}',receipt['environment_sha256']) is not None,'fresh replay environment fingerprint '+m)
+ checks['recursive_source_certificates']=len(replay['validated'])
+ # The actual audit emits five-key rows; required kinds are enforced by its
+ # exact freshly compiled source gate, rather than fabricated from missing fields.
+ audit_spec=spec['audits'][0];log=z.read('logs/'+audit_spec['audit_module']+'.log').decode();rows=[];origins={};totals=[];seen=set();allowed={'propext','Classical.choice','Quot.sound'}
+ for line in log.splitlines():
+  if audit_spec['audit_record_prefix']+' ' in line:
+   row=unique_json(line.split(audit_spec['audit_record_prefix']+' ',1)[1]);check(set(row)=={'name','module','private','required_public','axioms'},'actual five-key origin record schema');check(row['name'] not in seen,'unique originating declaration '+row['name']);seen.add(row['name']);check(set(row['axioms'])<=allowed,'standard recursive axioms '+row['name']);check(type(row['private']) is bool and type(row['required_public']) is bool,'audit boolean flags');rows.append(row)
+  elif audit_spec['audit_origin_prefix']+' ' in line:
+   o=unique_json(line.split(audit_spec['audit_origin_prefix']+' ',1)[1]);check(o['module'] not in origins,'unique origin summary');origins[o['module']]=o
+  elif audit_spec['audit_total_prefix']+' ' in line:totals.append(unique_json(line.split(audit_spec['audit_total_prefix']+' ',1)[1]))
+ expected_heads=audit_spec['required_heads'];check(len(origins)==12 and set(origins)==set(expected_heads),'twelve exact implementation origins');required={(o,n):kind for o,heads in expected_heads.items() for n,kind in heads.items()};found={}
+ actual_audit_imports=exact['modules'][audit_spec['audit_module']]['imports']
+ for origin in expected_heads:check([r[1:] for r in actual_audit_imports if r[0]==origin]==[[True,False,False],[False,False,True]],'audit direct public plus import-all header '+origin)
+ for row in rows:
+  key=(row['module'],row['name']);kind=required.get(key);check(row['module'] in origins,'valid actual origin');check(row['required_public']==(kind is not None),'required public classification')
+  if kind is not None:check(row['private'] is False,'required public visibility');found[key]=row
+ check(set(found)==set(required),'every actual required public head present')
+ for origin,o in origins.items():
+  rr=[r for r in rows if r['module']==origin];check(o=={'module':origin,'declarations':len(rr),'private':sum(r['private'] for r in rr),'required_public':sum(r['required_public'] for r in rr)},'origin counts match actual declarations '+origin)
+ check(len(totals)==1,'one actual compiled summary');total=totals[0];check({**total,'distinct_axioms':sorted(total['distinct_axioms'])}=={'origins':12,'declarations':len(rows),'private':sum(r['private'] for r in rows),'required_public':47,'distinct_axioms':sorted({ax for r in rows for ax in r['axioms']})},'actual summary derived from all origin rows')
+ expected_parsed={'AXIOMS':rows,'ORIGIN':list(origins.values()),'SUMMARY':totals};check(summary==expected_parsed,'actual parsed audit summary matches raw log');check(cand['actual_origin_audit']==[expected_parsed],'candidate compiled audit binding');check(cand['audit_summary_sha256']==sha(z.read('audit-summary.json')),'candidate audit hash')
+ for key,value in [('declarations',len(rows)),('private',sum(r['private'] for r in rows)),('public',len(required)),('theorems',sum(k=='theorem' for k in required.values())),('definitions',sum(k=='definition' for k in required.values())),('structures',sum(k=='structure' for k in required.values()))]:
+  if key in pin:check(value==pin[key],'required '+key+' count')
+  details[key]=value
+ details['allDeclarationKinds']='Not emitted in five-key rows; no fabricated all-kind totals. Required head kinds are checked by the source-pinned fresh audit ConstantInfo gate.'
+ audit_source=sources[audit_spec['audit_module'].replace('.','/')+'.lean'].decode();check(all(t in audit_source for t in ['some (.thmInfo _) => "theorem"','some (.defnInfo _) => "definition"','some (.inductInfo _) => "structure"','unless actualKind == kind','fullEnv.constants.fold','fullEnv.getModuleIdxFor? name','collectAxioms name','fullEnv.contains name && publicEnv.contains name']),'exact required-kind/export/actual-origin/private/generated Lean source gates')
+ details['required_public_heads']=expected_heads;details['owned_root_receipts']={m:dict(sha256=sha(z.read('receipts/'+m+'.json')),log_sha256=receipts[m]['log_sha256'],seconds=receipts[m]['seconds'],outputs=receipts[m]['artifacts']) for m in spec['targets']}
+ # Verify all41actualfresh receipts and all246physicaloutputs, not only13strict.
+ fresh=unique_json(z.read('fresh-scope.json'));forced=set(spec['targets'])|set(spec['source_epoch_replays']);check(len(forced)==41 and forced==set(spec['mandatory_source_replay'])==set(fresh['forced_fresh'])==set(fresh['actual_recursive_replays']),'exact forced-fresh41 union');check(set(fresh['strict_roots'])==set(spec['targets']) and set(fresh['preserved_source_epoch_replays'])==set(spec['source_epoch_replays']),'preserved original34 and13strict scopes')
+ fresh_parts=0
+ for m in sorted(forced):
+  q=receipts[m];ci=q['ciExecution'];sr=q['sourceReplay'];check(ci['GITHUB_RUN_ID']==pin['run'] and ci['GITHUB_RUN_ATTEMPT']=='1' and ci['GITHUB_SHA']==ci['CONSERVATION_CI_WORKFLOW_SHA']==pin['workflow'],'fresh current CI identity '+m)
+  check(ci['started_unix_time']==sr['started_unix_time'] and ci['started_unix_time']>=cand['started_unix'],'fresh actual writer timestamp '+m)
+  check(q['command'][2]=='-M10000' and 'memoryRetry' not in q and q['warningAsError']==(m in spec['targets']),'exact41 resource/strict recipe '+m)
+  for path,digestv in q['artifacts'].items():
+   rel='target-artifacts/'+path.split('/.lake/build/lib/lean/',1)[1];check(sha(z.read(rel))==digestv,'actual forced fresh output '+rel);fresh_parts+=1
+ checks['actual_forced_fresh_outputs']=fresh_parts;check(fresh_parts==246,'all41six-part physical outputs')
+ graph_before=unique_json(z.read('full-source-dag-before.json'));check(graph_before==unique_json(z.read('full-source-dag-after.json')),'stable full recursive source DAG snapshot before/after')
+ for m,node in closure.items():
+  root=node['root'];package={root+'/'+file:snapshot[root+'/'+file] for file in ['lakefile.lean','lakefile.toml','lean-toolchain','lake-manifest.json'] if root+'/'+file in snapshot} if root!=prep['logical_repo'] else {};opts=mathopts if root.endswith('/mathlib') and m.split('.')[0] in ('Mathlib','Archive','Counterexamples') else tauopts if root.endswith('/TauCeti') and m.split('.')[0]=='TauCeti' else []
+  check(graph_before[m]=={'source_sha256':snapshot[node['source']],'imports':node['imports'],'package_configuration':package,'package_options':opts},'actual full source/config/options DAG snapshot '+m)
+ for table in ('resource_adjustments','fresh_resource_adjustments'):
+  for m,row in spec[table].items():check(source_map[closure[m]['source']]==row['source_sha256'] and row['initial_memory_mib']==10000 and row['minimum_available_mib']==12048,'static source-pinned resource profile '+m)
+ for m,row in spec['preserved_frontier_recipes'].items():check(sha(z.read('receipts/'+m+'.json'))==row['receipt_sha256'] and receipts[m]['command'][2]=='-M4096','preserved actual4k success recipe '+m)
+ check(status['jobs']==1 and status['memory_retry_attempted']==[],'actual one-worker/no automatic retry')
+ frontier=set(spec['incremental_frontier']);check(len(frontier)==119 and not(frontier&forced) and len(frontier|forced)==160,'bounded119+41project scope')
+ current_modules={m for m,q in receipts.items() if q.get('ciExecution',{}).get('GITHUB_RUN_ID')==pin['run']};check(current_modules<=frontier|forced and forced<=current_modules,'all actual current-run compiles within admitted bound');details['actualCurrentRunCompilerModules']=sorted(current_modules)
+ # Complete current-main compatibility uses immutable Git tree blob identities,
+ # so no repository fetch or source/Git mutation is necessary.
+ owned={m.replace('.','/')+'.lean' for m in spec['targets']};tree_json=unique_json((OUT/'current-main-tree.json').read_bytes());commit=unique_json((OUT/'current-main-commit.json').read_bytes());check(commit['sha']==MAIN and commit['tree']['sha']==tree_json['sha'] and tree_json['truncated'] is False,'actual complete immutable main tree')
+ tree={v['path']:v for v in tree_json['tree']};compat_errors=[];owned_overlay=[];absent_owned=[]
+ for path,b in sources.items():
+  blob=hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest();row=tree.get(path)
+  if row is None:
+   if path in owned:absent_owned.append(path)
+   else:compat_errors.append('missing consumed source/config '+path)
+  elif row['type']!='blob' or row['mode']!='100644':compat_errors.append('nonregular consumed source/config '+path)
+  elif row['sha']!=blob:
+   if path in owned:owned_overlay.append({'path':path,'mainGitBlob':row['sha'],'acceptedGitBlob':blob,'acceptedSHA256':sha(b)})
+   else:compat_errors.append('changed unowned consumed source/config '+path)
+ consumed={p:{'sha256':sha(b),'gitBlob':hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest(),'owned':p in owned} for p,b in sources.items()};cp=OUT/'consumed-project-sources.json';cp.write_text(json.dumps(consumed,indent=2,sort_keys=True)+'\n');check(not compat_errors,'all nonowned consumed project/config source bytes match current main')
+ compat={'status':'PASS unowned/config closure; exact reviewed13owned overlay required','main':MAIN,'source':pin['source'],'projectModules':len(project),'inheritedModules':len(project)-len(spec['targets']),'rootConfigurations':len(spec['configuration_files']),'absentOwned':sorted(absent_owned),'changedOwned':owned_overlay,'errors':compat_errors,'sourceHashesSHA256':sha(cp.read_bytes())};cpath=OUT/'current-main-compatibility.json';cpath.write_text(json.dumps(compat,indent=2,sort_keys=True)+'\n')
+ workflow=(OUT/'executed-workflow.yml').read_bytes();check(workflow==z.read('helpers/workflow.yml'),'actual push-executed workflow matches packaged/authenticated helper')
+ helper=unique_json((OUT/'helper-commit.json').read_bytes());check(helper['sha']==pin['helper'] and helper['tree']['sha']=='a9e406793a900fb9a2eae0f2615978dd14a8cb2b' and [p['sha'] for p in helper['parents']]==['dfa313e9e894df658b56dd2effbbed399789e530',pin['source']],'actual helper tree and source merge parents')
+ run=unique_json((OUT/'actual-run.json').read_bytes());job=unique_json((OUT/'actual-job.json').read_bytes());provider=unique_json((OUT/'provider-artifacts.json').read_bytes())['artifacts'];artifact=next(p for p in provider if p['id']==pin['artifact'])
+ check(run['id']==int(pin['run']) and run['run_attempt']==1 and run['head_sha']==pin['helper'] and run['event']=='push' and run['path']=='.github/workflows/base-conservation-validation.yml' and run['status']=='completed' and run['conclusion']=='success','actual provider run identity/status')
+ check(job['id']==146816576885 and job['run_id']==int(pin['run']) and job['run_attempt']==1 and job['head_sha']==pin['helper'] and job['status']=='completed' and job['conclusion']=='success','actual provider job identity/status')
+ check(artifact['digest']=='sha256:'+pin['sha'] and artifact['size_in_bytes']==pin['size'] and artifact['workflow_run']['id']==int(pin['run']) and artifact['workflow_run']['head_sha']==pin['helper'] and artifact['expired'] is False,'provider artifact identity')
+ for name in ['Verify actual imports and compile all thirteen roots and all preserved replays freshly','Preserve exact compiler evidence and the exhaustive origin audit',"Upload this run's independent review candidate"]:
+  rr=[s for s in job['steps'] if s['name']==name];check(len(rr)==1 and rr[0]['status']=='completed' and rr[0]['conclusion']=='success','actual required step '+name)
+ report={'schema':'independent-recovered-draft-compiler-evidence-qualification/v1','pr':number,'provider':pin,'archive':str(archive),'checks':dict(checks),'details':details,'errors':errors,'status':'qualified-compiler-evidence' if not errors else 'rejected','currentMainCompatibility':compat,'executedWorkflowBinding':{'commit':helper['sha'],'parents':[p['sha'] for p in helper['parents']],'workflowSHA256':sha(workflow)},'limits':['No Lean rerun or1.26GB checkpoint download.','All246fresh physical outputs rehashed; inherited project/external binaries omitted from smallZIP remain provenance/current-input/receipt-bound rather than locally rehashed.','Actual audit emits five-key records; only required head kinds are supplied by the exact fresh compiled source gate.','Original full energy/class mathematical contract and typedFin1 repair reviews remain separately bound; Root controls canonical publication.']}
+ dest=OUT/'pr12-artifact-qualification.json';dest.write_text(json.dumps(report,indent=2,sort_keys=True)+'\n');print(json.dumps({'pr':number,'status':report['status'],'errors':len(errors),'first_errors':errors[:15],'checks':dict(checks),'report':str(dest),'report_sha256':sha(dest.read_bytes()),'currentMainCompatibility':compat}))

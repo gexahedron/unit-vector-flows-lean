@@ -161,10 +161,7 @@ theorem expandedUnaryStripValue_eq (d : PolygonDomain 1) (s : ℝ) (t : ChordInt
     exact sub_pos.mpr (inv_lt_one_of_one_lt₀ (by linarith [Real.exp_pos (-Real.pi * s)]))
   change expandedUnaryStripValue (d, (stripParameter s, t)) = expandPoint d z
   rw [expandPoint, Fin.sum_univ_two, hArg₀, hArg₁, hz]
-  change _ = d.puncture 0 * rawCayleyPoint q * Complex.exp
-    ((((rotationAngle d - ((firstArgument q).arg + (secondArgument q).arg) /
-      (1 + 1 : ℝ)) : ℝ) : ℂ) * I)
-  norm_num [expandedUnaryStripValue, q]
+  norm_num [expandedUnaryStripValue, q, rotationAngle]
 
 /-- All compactified values lie in the closed disc, including both asymptotes. -/
 theorem expandedUnaryStripValue_mem (d : PolygonDomain 1) (z : Square) :

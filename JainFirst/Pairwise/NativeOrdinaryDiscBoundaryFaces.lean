@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeOrdinaryDiscBoundaryGraph
 public import JainFirst.Pairwise.NativeOrdinaryCurvedBoundary
+import all JainFirst.Pairwise.NativeGraphBoundaryDiscCapWeights
 
 /-!
 # Actual first-disc limits on the original curved-identity boundary list
@@ -88,7 +89,9 @@ with no passage through a numerical area or Maslov quotient. -/
 theorem firstDiscBoundaryFace_class :
     NativeOrdinaryCurved.boundaryClass G φ P (firstDiscBoundaryFace G φ P C w d hd) =
       stageBoundaryDiscClass G stage upper d.val.relClass := by
-  cases upper <;> rfl
+  cases upper <;>
+    simp only [firstDiscBoundaryFace, NativeOrdinaryCurved.boundaryClass,
+      stageBoundaryDiscClass, fibreAtNode_class]
 
 /-- The original unshifted source classes eventually equal the exact
 label of this constructed native boundary element. -/
