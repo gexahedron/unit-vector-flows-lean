@@ -19219,7 +19219,7 @@
       "assumptions": "Use the required selected comparison problems and retained data specified in continuation-analysis--end-window-passage: in Lean, every problem of the type PaperContinuation (the nine constructors on which continuation-regularity selects) and every member of its stored family, the selected regular member included. Fix a breaking b: a K-strip w matched, at its negative or positive exact collar, with a fixed representative u of an autonomous endpoint strip. Only u is translated. The construction is proved for every matched pair: every K-strip w whose output (negative) or input (positive) chord is a chord x of the exact end datum with the collar boundary sets, and every strip u of that end datum matched at x. It therefore holds for every allowed breaking; index zero of w, index one, nonstationarity and isolation of the class of u are not used and are carried by the consumers. The coordinates are chosen from the end datum, its boundary sets and the matched chord alone, before w, u and R; they accommodate the full time-dependent matched chord and both boundary branes through the Hamiltonian flow of the end datum and ONE chart at the chord start, and no chart is assumed to cover the chord. The retained coordinates are, per constructor: stageCoordinates (ordinary); stageCoordinatesOn at the support identification compactIncoming_support_eq (the ordinary end of the incoming constructors); cylCompactCoordinates at paperEnd hQ i (physical ends) and at the end certificate of hQ p i (selected ends); cylFinalCoordinates (final ends); movingCollarCoordinates at chordStart and chordFinish (selected moving). A consumer must use exactly these: re-deriving coordinates gives a different family. The cutoff is the fixed TauCeti pregluingCutoff. The retained family is negativeBreakingPreglue / positiveBreakingPreglue at those coordinates, w and u, one compactified map for every R; only its values for R at or beyond the threshold carry information; the threshold R₀ ≥ 4 is existential and may be increased without reselecting anything. Continuity in R and bounds uniform in R are not part of this action. Use the one retained preglue, frames, phase and correction family throughout."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -19232,15 +19232,47 @@
         "continuation-analysis--sections",
         "continuation-analysis--common-weight",
         "mixed-regularity--selected-weight",
-        "mixed-regularity--base-stage",
-        "cylindrical-test-curves--all-strip-fredholm"
+        "continuation-maps--central-level-chord-ends",
+        "continuation-analysis--end-jets",
+        "ordered-levels",
+        "cylindrical-test-curves--label-transversality",
+        "continuation-analysis--native-local-zeros",
+        "strip-gluing--stage-uniform-frames"
       ],
       "files": [
         "JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean",
-        "JainFirst/Unconditional/StageGluing/Frames/Retained.lean"
+        "JainFirst/Unconditional/StageGluing/Frames/Retained.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/Admissible.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/Assembly.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/Audit.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/AuditScan.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/Branes.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/BreakingSplice.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/ClassEnds.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/ClassGeneric.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/EndJets.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/FlowRotation.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/Interfaces.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/MovingAssembly.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/MovingFlow.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/MovingFrame.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/MovingJets.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/MovingPaper.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/MovingSections.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/MovingSplice.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/Neck.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/NeckJet.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/Offset.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/Paper.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/PaperCompact.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/Restored.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/RotationFrame.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/SpliceFrames.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/UniformSections.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/UniformTube.lean"
       ],
-      "evidence": "Open. The continuation section at actual K-strips is RetainedNativeChart (JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean: tube, trace planes, sectionMap, physical_residual); the template for preglues is RetainedFrames (JainFirst/Unconditional/StageGluing/Frames/Retained.lean) of strip-gluing--stage-uniform-frames, for autonomous stage data. Missing: tubes, transports and weighted sections about continuation preglues with bounds fixed before the neck length.",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. The weight is centred at the fixed original s=0, as in RetainedNativeChart.physical_residual. Any alternative neck-dependent norm requires proved transport back to this completion; no such equivalence is assumed. The same chosen family is used in the continuity, inverse and nonlinear estimates."
+      "evidence": "Formalized on 8 Dec 2026 in JainFirst/Unconditional/ContinuationBreakingFrames/ (28 modules). paperAdmissibleFrames (Paper.lean:683) gives, for every δ ≥ 0 and all nine PaperContinuation constructors, every member, both sides and every matched pair, an admissible family of the compact class (NegativeCompactFrames (Assembly.lean:478), PositiveCompactFrames) or of the moving class (NegativeMovingFrames (MovingAssembly.lean:212), PositiveMovingFrames) about the literal preglues of continuation-maps--breaking-preglue in the coordinates of PaperBreakingPreglue; paperBreakingFrames (Paper.lean:702) is the recorded statement and paperBreakingFrames_toPreglue (Paper.lean:712) shows the same preglue witnesses; retainedPaperFrames (Paper.lean:810) selects one family per breaking (retainedPaperFrames_toPreglue (Paper.lean:866)). FramedSectionAt (Interfaces.lean:162) over FixedCoefficients (Interfaces.lean:105): a tube of radius fixed before R centred at the preglue with K's full ends, tracks and brane tangents, boundary-exact on the trace planes at fibre points; features in a fixed compact set of actual frame features with a frame-norm bound, read by a fixed smooth readout; the background is the true first jet and lies in a fixed compact set; coefficient maps fixed before R, identified with K's principal part and zeroth residual; the restored section StripW1p δ planes 4 → StripLp 4 equals exp(δ|s|) times the framed K residual on smooth states (physical_residual); core_of_native (core_of_native_of_readout (Restored.lean:161)). Class fields: fixed transports with their tail certificates, spliced rotation fields, alignments and the identities off the splice window, R-uniform frame and map derivative bounds, readout identities, features_eq. Thresholds may increase (the mono lemmas). The centre value of the section is not claimed small; continuity in R is not claimed. Results used: continuation-maps--breaking-preglue, continuation-analysis--sections, continuation-maps--central-level-chord-ends, continuation-analysis--end-jets, continuation-analysis--common-weight, ordered-levels, cylindrical-test-curves--label-transversality, continuation-analysis--native-local-zeros, a transport-derivative lemma of strip-gluing--stage-uniform-frames and one identity of mixed-regularity--selected-weight. Builds: leanq receipts of 8 Dec 2026, all exit 0; check_receipts.py: all match. Audit.lean (824 guards) and AuditScan.lean (1965 constants) find only propext, Classical.choice and Quot.sound. Independent statement review in two passes and a check of the last additions, each with a compiled check: evidence/continuation-breaking-frames-referee.md.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. The weight is centred at the fixed original s=0, as in RetainedNativeChart.physical_residual. Any alternative neck-dependent norm requires proved transport back to this completion; no such equivalence is assumed. The theorem holds for every δ ≥ 0; consumers instantiate it at the original retained weight. One admissible family is retained per breaking; its member at each neck length is a per-R choice and no continuity in R is asserted (continuation-maps--breaking-equation-continuity may re-select a neck-continuous member of the same admissible types). For the selected moving problem the retained frame is that of the planar-gauge pullback of the preglue, read through the published physical readout. The same chosen family is used in the continuity, inverse and nonlinear estimates."
     },
     {
       "status": "open",
