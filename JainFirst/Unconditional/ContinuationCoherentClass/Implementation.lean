@@ -272,8 +272,8 @@ theorem NegativeClassAddition.native_class_add
   filter_upwards [h] with R hR
   intro hr b hb g hg
   have he := hR hr b hb
-  rw [← hg] at he
-  exact (ContinuationLevelClass.continuation_polygonClass_eq_signedSquareClass g).trans he
+  apply (ContinuationLevelClass.continuation_polygonClass_eq_signedSquareClass g).trans
+  simpa only [← hg] using he
 
 /-- The corresponding original native class identity on positive
 recoveries, with no change of representative or coefficient labels. -/
@@ -289,8 +289,8 @@ theorem PositiveClassAddition.native_class_add
   filter_upwards [h] with R hR
   intro hr b hb g hg
   have he := hR hr b hb
-  rw [← hg] at he
-  exact (ContinuationLevelClass.continuation_polygonClass_eq_signedSquareClass g).trans he
+  apply (ContinuationLevelClass.continuation_polygonClass_eq_signedSquareClass g).trans
+  simpa only [← hg] using he
 
 end JainFirst.Unconditional.ContinuationCoherentClass
 
@@ -347,17 +347,21 @@ theorem exists_compact_label_retracts
   let _ : IsManifold frame.high.model ∞ frame.high.carrier := frame.high_manifold
   have hj₀ := frame.nondegenerate.1.isSmoothEmbedding
   have hj₁ := frame.nondegenerate.2.1.isSmoothEmbedding
+  have hr₀ : range frame.low.embedding = L₀ := frame.low_support
+  have hr₁ : range frame.high.embedding = L₁ := frame.high_support
   let _ : CompactSpace frame.low.carrier := ⟨hj₀.isEmbedding.isCompact_iff.mpr (by
-    simpa only [Set.image_univ, ← BraneData.support, frame.low_support] using hc₀.isCompact)⟩
+    simpa only [Set.image_univ, hr₀] using hc₀.isCompact)⟩
   let _ : CompactSpace frame.high.carrier := ⟨hj₁.isEmbedding.isCompact_iff.mpr (by
-    simpa only [Set.image_univ, ← BraneData.support, frame.high_support] using hc₁.isCompact)⟩
+    simpa only [Set.image_univ, hr₁] using hc₁.isCompact)⟩
   obtain ⟨n, ⟨ret⟩⟩ := exists_squareNeighborhoodRetracts_of_smoothEmbedding hj₀ hj₁
   refine ⟨n, ⟨?_⟩⟩
-  simpa only [← BraneData.support, frame.low_support, frame.high_support] using ret
+  simpa only [hr₀, hr₁] using ret
 
-variable {K : ContinuationData form} {Pm Pp : StripData form}
-  {L₀ L₁ : Set M} {δ : ℝ}
-  {lowerBrane upperBrane : ChordInterval → BraneData I M}
+variable {K : ContinuationData (sphereProductForm (Dart E))}
+  {Pm Pp : StripData (sphereProductForm (Dart E))}
+  {L₀ L₁ : Set (Dart E → UnitSphere)} {δ : ℝ}
+  {lowerBrane upperBrane : ChordInterval →
+    BraneData (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
   {Wm Wp : Type} [NormedAddCommGroup Wm] [NormedSpace ℝ Wm]
   [NormedAddCommGroup Wp] [NormedSpace ℝ Wp]
   {Cm : ∀ x : HamiltonianChord Pm L₀ L₁, ChordFlowCoordinates Pm L₀ L₁ x.val Wm}
@@ -1232,8 +1236,8 @@ theorem NegativeMovingClassAddition.native_class_add
   filter_upwards [h] with R hR
   intro hr b hb g hg
   have he := hR hr b hb
-  rw [← hg] at he
-  exact (coefficientView_class_readback hLo g).trans he
+  apply (coefficientView_class_readback hLo g).trans
+  simpa only [← hg] using he
 
 /-- Positive native recoveries retain their original complete endpoints
 and variable lower track when their coefficient class is read. -/
@@ -1252,8 +1256,8 @@ theorem PositiveMovingClassAddition.native_class_add
   filter_upwards [h] with R hR
   intro hr b hb g hg
   have he := hR hr b hb
-  rw [← hg] at he
-  exact (coefficientView_class_readback hLo g).trans he
+  apply (coefficientView_class_readback hLo g).trans
+  simpa only [← hg] using he
 
 end JainFirst.Unconditional.ContinuationCoherentClass
 
@@ -1276,7 +1280,7 @@ open scoped ContDiff Manifold
 
 namespace JainFirst.Unconditional.ContinuationCoherentClass
 
-open Floer Floer.V4 NativeInterface.V2 Pairwise
+open Floer Floer.V4 NativeInterface.V2 _root_.JainFirst.Pairwise
 open Pairwise.GraphTrace Pairwise.NativeCylindricalReindex
 open Pairwise.CylindricalGraphBraneAttachment
 open ContinuationMovingCoefficientLabels
@@ -1305,10 +1309,11 @@ variable {V E : Type} [Fintype E] [DecidableEq E]
   (hUpper : ∀ i, (sphereProductForm (Dart E)).Compatible (upper i))
   {r : ℝ} (hr : 0 < r) [Fact (r < 1 / 8)] (s : Finset E) (a : Dart E → Vec3)
 
-local notation "Target" => CylindricalTarget edge
+local notation "Target" => Pairwise.NativeCylindricalBroken.Characters.CylindricalTarget edge
 local notation "Form" => NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge)
 local notation "Low" => movingCoefficientLower G edge hRef upper hUpper a
-local notation "High" => (CylindricalGraphBraneAttachment.upperBrane edge hr s).support
+local notation "High" => JainFirst.NativeInterface.V2.BraneData.support
+  (CylindricalGraphBraneAttachment.upperBrane edge hr s)
 
 /-- A proved class sum in the actual native coefficient supports is the
 same sum in the original installed common-label module. The three datums
@@ -1354,7 +1359,7 @@ open scoped ContDiff Manifold
 
 namespace JainFirst.Unconditional.ContinuationCoherentClass
 
-open Floer Floer.V4 NativeInterface.V2 Pairwise
+open Floer Floer.V4 NativeInterface.V2 _root_.JainFirst.Pairwise
 open Pairwise.GraphTrace Pairwise.NativeCylindricalGraph Pairwise.NativeCylindricalReindex
 open Pairwise.CylindricalGraphBraneAttachment
 open Pairwise.GraphCoefficients.NativeVertexSupport
@@ -1404,7 +1409,7 @@ variable
   (hUpper : ∀ i, (sphereProductForm (Dart E)).Compatible (upper i))
   (a : Dart E → Vec3)
 
-local notation "P" => originalHeightData hRef upper hUpper a (∅, false)
+local notation "P" => Pairwise.NativeCylindricalOriginalEnds.originalHeightData hRef upper hUpper a (∅, false)
 local notation "Low" => movingCoefficientLower G edge hRef upper hUpper a
 
 /-- Exact range in the unchanged common coefficient label. -/
@@ -1429,7 +1434,7 @@ theorem movingCoefficientEmbedding_range :
 
 variable {R : ℝ} (hR : 0 < R) [Fact (R < 1 / 8)] (s : Finset E)
 
-local notation "High" => (upperBrane edge hR s).support
+local notation "High" => JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s)
 
 /-- Closedness of the same original upper coefficient support follows
 from properness of its existing complete trace embedding. -/
@@ -1487,7 +1492,7 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationCoherentClass
 
-open Floer Floer.V4 Analysis NativeInterface.V2 Pairwise
+open Floer Floer.V4 Analysis NativeInterface.V2 _root_.JainFirst.Pairwise
 open Pairwise.GraphTrace Pairwise.NativeCylindricalGraph Pairwise.NativeCylindricalReindex
 open Pairwise.CylindricalGraphBraneAttachment
 open JainFirst.Unconditional.ContinuationBreakingPreglue
@@ -1511,14 +1516,14 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   (s : Finset E) (forward : Bool)
 
 local notation "CI" => ChordInterval
-local notation "Target" => CylindricalTarget edge
+local notation "Target" => Pairwise.NativeCylindricalBroken.Characters.CylindricalTarget edge
 local notation "Form" => NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge)
 local notation "Low" => movingCoefficientLower G edge hRef upper hUpper a
-local notation "High" => (upperBrane edge hr s).support
+local notation "High" => JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hr s)
 local notation "Track" => NativeCylindricalSelectedComparison.movingLowerTrack
   G edge hRef upper hUpper W a forward
 
-variable {A : StripData Form}
+variable {A : StripData (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge))}
   (K : NativeCylindricalSelectedComparison.Family G φ edge hRef upper hUpper hr W s a A forward)
   (c : HilbertParameters)
   {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [ProperSpace X]
@@ -1598,7 +1603,7 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationCoherentClass
 
-open Floer Floer.V4 Analysis NativeInterface.V2 Pairwise
+open Floer Floer.V4 Analysis NativeInterface.V2 _root_.JainFirst.Pairwise
 open Pairwise.GraphTrace Pairwise.NativeCylindricalGraph Pairwise.NativeCylindricalReindex
 open Pairwise.CylindricalGraphBraneAttachment
 open ContinuationBreakingFrames ContinuationBreakingPreglue ContinuationMovingCoefficientLabels
@@ -1645,9 +1650,14 @@ local instance movingJetProper : ProperSpace MJet := by
   exact FiniteDimensional.proper ℝ MJet
 
 variable {rW : ℝ} {hrW : 0 < rW} {W : NativeCylindricalTestWindow hrW} {forward : Bool}
-  {form : SmoothTwoForm IM Target} {K : ContinuationData form}
-  {lower : CI → Set Target} {High Low Lm Lp : Set Target}
-  {lowerBrane upperBrane : CI → BraneData IM Target}
+  {form : SmoothTwoForm (ModelWithCorners.prod
+    (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {K : ContinuationData form}
+  {lower : ChordInterval → Set (CobordismFixedBoundaryAmbient (D → UnitSphere))} {High Low Lm Lp : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {lowerBrane upperBrane : ChordInterval → BraneData (ModelWithCorners.prod
+    (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))}
   {δ : ℝ} {Pm Pp : StripData form}
   {Xm Xp : Type} [NormedAddCommGroup Xm] [NormedSpace ℝ Xm]
   [NormedAddCommGroup Xp] [NormedSpace ℝ Xp]
@@ -1683,12 +1693,13 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   (s : Finset E) (forward : Bool)
 
 local notation "D" => RemainingDart edge
-local notation "Target" => CylindricalTarget edge
+local notation "Target" => Pairwise.NativeCylindricalBroken.Characters.CylindricalTarget edge
 local notation "IM" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))
 local notation "Form" => NativeCylindricalEdgeFirst.edgeForm D
 local notation "Low" => movingCoefficientLower G edge hRef upper hUpper a
-local notation "High" => (CylindricalGraphBraneAttachment.upperBrane edge hr s).support
+local notation "High" => JainFirst.NativeInterface.V2.BraneData.support
+  (CylindricalGraphBraneAttachment.upperBrane edge hr s)
 local notation "Track" => NativeCylindricalSelectedComparison.movingLowerTrack
   G edge hRef upper hUpper W a forward
 local notation "hLow" => selectedTrack_subset_movingCoefficientLower G edge hRef upper hUpper a W forward
@@ -1717,16 +1728,16 @@ local instance selectedMovingJetProper : ProperSpace MJet := by
   let _ : FiniteDimensional ℝ (Point →L[ℝ] MFeature) := ContinuousLinearMap.finiteDimensional
   exact FiniteDimensional.proper ℝ MJet
 
-variable {A : StripData Form}
+variable {A : StripData (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge))}
   (Kf : NativeCylindricalSelectedComparison.Family G φ edge hRef upper hUpper hr W s a A forward)
   (c : HilbertParameters)
-  {δ : ℝ} {lowerBrane upperBrane : CI → BraneData IM Target}
+  {δ : ℝ} {lowerBrane upperBrane : ChordInterval → BraneData (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel (RemainingDart edge))) (Pairwise.NativeCylindricalBroken.Characters.CylindricalTarget edge)}
   {Xm Xp : Type} [NormedAddCommGroup Xm] [NormedSpace ℝ Xm] [ProperSpace Xm]
   [NormedAddCommGroup Xp] [NormedSpace ℝ Xp] [ProperSpace Xp]
-  {Cm : ∀ x : HamiltonianChord A (Track chordStart) High,
-    ChordFlowCoordinates A (Track chordStart) High x.val Xm}
-  {Cp : ∀ x : HamiltonianChord A (Track chordFinish) High,
-    ChordFlowCoordinates A (Track chordFinish) High x.val Xp}
+  {Cm : ∀ x : HamiltonianChord A ((NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper W a forward) chordStart) (JainFirst.NativeInterface.V2.BraneData.support (CylindricalGraphBraneAttachment.upperBrane edge hr s)),
+    ChordFlowCoordinates A ((NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper W a forward) chordStart) (JainFirst.NativeInterface.V2.BraneData.support (CylindricalGraphBraneAttachment.upperBrane edge hr s)) x.val Xm}
+  {Cp : ∀ x : HamiltonianChord A ((NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper W a forward) chordFinish) (JainFirst.NativeInterface.V2.BraneData.support (CylindricalGraphBraneAttachment.upperBrane edge hr s)),
+    ChordFlowCoordinates A ((NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper W a forward) chordFinish) (JainFirst.NativeInterface.V2.BraneData.support (CylindricalGraphBraneAttachment.upperBrane edge hr s)) x.val Xp}
 
 /-- Every originally selected moving comparison has class addition on
 the full regions of exactly the supplied retained frames. The original
@@ -1781,7 +1792,7 @@ open scoped ContDiff ENNReal Manifold
 
 namespace JainFirst.Unconditional.ContinuationCoherentClass
 
-open Floer Floer.V4 Analysis NativeInterface.V2 Pairwise
+open Floer Floer.V4 Analysis NativeInterface.V2 _root_.JainFirst.Pairwise
   ContinuationBreakingFrames ContinuationBreakingPreglue ContinuationMovingCoefficientLabels
 
 set_option autoImplicit false
@@ -1830,9 +1841,11 @@ local notation "form" => sphereProductForm (Dart E)
 
 attribute [local instance] compactFramesJetProper
 
-variable {K : ContinuationData form} {Pm Pp : StripData form}
-  {L₀ L₁ : Set M} {δ : ℝ}
-  {lowerBrane upperBrane : ChordInterval → BraneData I M}
+variable {K : ContinuationData (sphereProductForm (Dart E))}
+  {Pm Pp : StripData (sphereProductForm (Dart E))}
+  {L₀ L₁ : Set (Dart E → UnitSphere)} {δ : ℝ}
+  {lowerBrane upperBrane : ChordInterval →
+    BraneData (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
   {Wm Wp : Type} [NormedAddCommGroup Wm] [NormedSpace ℝ Wm]
   [NormedAddCommGroup Wp] [NormedSpace ℝ Wp]
   {Cm : ∀ x : HamiltonianChord Pm L₀ L₁, ChordFlowCoordinates Pm L₀ L₁ x.val Wm}
@@ -1902,9 +1915,14 @@ attribute [local instance] movingFramesFeatureBaseNormedGroup movingFramesFeatur
   movingFramesJetNormedSpace movingFramesJetProper
 
 variable {rW : ℝ} {hrW : 0 < rW} {W : NativeCylindricalTestWindow hrW} {forward : Bool}
-  {form : SmoothTwoForm IM Target} {K : ContinuationData form}
-  {lower : ChordInterval → Set Target} {High Low Lm Lp : Set Target}
-  {lowerBrane upperBrane : ChordInterval → BraneData IM Target}
+  {form : SmoothTwoForm (ModelWithCorners.prod
+    (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {K : ContinuationData form}
+  {lower : ChordInterval → Set (CobordismFixedBoundaryAmbient (D → UnitSphere))} {High Low Lm Lp : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {lowerBrane upperBrane : ChordInterval → BraneData (ModelWithCorners.prod
+    (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))}
   {δ : ℝ} {Pm Pp : StripData form}
   {Xm Xp : Type} [NormedAddCommGroup Xm] [NormedSpace ℝ Xm]
   [NormedAddCommGroup Xp] [NormedSpace ℝ Xp]
@@ -2149,7 +2167,7 @@ open scoped ContDiff ENNReal Manifold
 
 namespace JainFirst.Unconditional.ContinuationCoherentClass
 
-open Floer Floer.V4 Analysis NativeInterface.V2 Pairwise
+open Floer Floer.V4 Analysis NativeInterface.V2 _root_.JainFirst.Pairwise
 open Pairwise.GraphTrace Pairwise.NativeCylindricalGraph Pairwise.NativeCylindricalReindex
 open Pairwise.CylindricalGraphBraneAttachment
 open ContinuationBreakingFrames ContinuationBreakingPreglue ContinuationMovingCoefficientLabels
@@ -2178,27 +2196,28 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   (s : Finset E) (forward : Bool)
 
 local notation "CI" => ChordInterval
-local notation "Target" => CylindricalTarget edge
+local notation "Target" => Pairwise.NativeCylindricalBroken.Characters.CylindricalTarget edge
 local notation "IM" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
     (sphereProductModel (RemainingDart edge)))
 local notation "Form" => NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge)
 local notation "Low" => movingCoefficientLower G edge hRef upper hUpper a
-local notation "High" => (CylindricalGraphBraneAttachment.upperBrane edge hr s).support
+local notation "High" => JainFirst.NativeInterface.V2.BraneData.support
+  (CylindricalGraphBraneAttachment.upperBrane edge hr s)
 local notation "Track" => NativeCylindricalSelectedComparison.movingLowerTrack
   G edge hRef upper hUpper W a forward
 local notation "hLow" => selectedTrack_subset_movingCoefficientLower G edge hRef upper hUpper a W forward
 
-variable {A : StripData Form}
+variable {A : StripData (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge))}
   (Kf : NativeCylindricalSelectedComparison.Family G φ edge hRef upper hUpper hr W s a A forward)
   (c : HilbertParameters)
-  {δ : ℝ} {lowerBrane upperBrane : CI → BraneData IM Target}
+  {δ : ℝ} {lowerBrane upperBrane : ChordInterval → BraneData (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel (RemainingDart edge))) (Pairwise.NativeCylindricalBroken.Characters.CylindricalTarget edge)}
   {Xm Xp : Type} [NormedAddCommGroup Xm] [NormedSpace ℝ Xm]
   [NormedAddCommGroup Xp] [NormedSpace ℝ Xp]
-  {Cm : ∀ x : HamiltonianChord A (Track chordStart) High,
-    ChordFlowCoordinates A (Track chordStart) High x.val Xm}
-  {Cp : ∀ x : HamiltonianChord A (Track chordFinish) High,
-    ChordFlowCoordinates A (Track chordFinish) High x.val Xp}
+  {Cm : ∀ x : HamiltonianChord A ((NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper W a forward) chordStart) (JainFirst.NativeInterface.V2.BraneData.support (CylindricalGraphBraneAttachment.upperBrane edge hr s)),
+    ChordFlowCoordinates A ((NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper W a forward) chordStart) (JainFirst.NativeInterface.V2.BraneData.support (CylindricalGraphBraneAttachment.upperBrane edge hr s)) x.val Xm}
+  {Cp : ∀ x : HamiltonianChord A ((NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper W a forward) chordFinish) (JainFirst.NativeInterface.V2.BraneData.support (CylindricalGraphBraneAttachment.upperBrane edge hr s)),
+    ChordFlowCoordinates A ((NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper W a forward) chordFinish) (JainFirst.NativeInterface.V2.BraneData.support (CylindricalGraphBraneAttachment.upperBrane edge hr s)) x.val Xp}
 
 /-- The literal native recovery and its original matched pair have the
 class sum in the already installed common-label module at this same neck.
@@ -2460,7 +2479,7 @@ open scoped ContDiff ENNReal Manifold
 
 namespace JainFirst.Unconditional.ContinuationCoherentClass
 
-open Floer Floer.V4 Analysis NativeInterface.V2 Pairwise
+open Floer Floer.V4 Analysis NativeInterface.V2 _root_.JainFirst.Pairwise
   ContinuationBreakingFrames ContinuationBreakingPreglue ContinuationMovingCoefficientLabels
   ContinuationJets ContinuationSmoothRecovery
 
@@ -2500,9 +2519,11 @@ local notation "form" => sphereProductForm (Dart E)
 
 attribute [local instance] compactFramesJetProper
 
-variable {K : ContinuationData form} {Pm Pp : StripData form}
-  {L₀ L₁ : Set M} {δ : ℝ}
-  {lowerBrane upperBrane : ChordInterval → BraneData I M}
+variable {K : ContinuationData (sphereProductForm (Dart E))}
+  {Pm Pp : StripData (sphereProductForm (Dart E))}
+  {L₀ L₁ : Set (Dart E → UnitSphere)} {δ : ℝ}
+  {lowerBrane upperBrane : ChordInterval →
+    BraneData (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
   {Wm Wp : Type} [NormedAddCommGroup Wm] [NormedSpace ℝ Wm]
   [NormedAddCommGroup Wp] [NormedSpace ℝ Wp]
   {Cm : ∀ x : HamiltonianChord Pm L₀ L₁, ChordFlowCoordinates Pm L₀ L₁ x.val Wm}
@@ -2567,9 +2588,14 @@ attribute [local instance] movingFramesFeatureBaseNormedGroup movingFramesFeatur
   movingFramesJetNormedSpace movingFramesJetProper
 
 variable {rW : ℝ} {hrW : 0 < rW} {W : NativeCylindricalTestWindow hrW} {forward : Bool}
-  {form : SmoothTwoForm IM Target} {K : ContinuationData form}
-  {lower : ChordInterval → Set Target} {High Low Lm Lp : Set Target}
-  {lowerBrane upperBrane : ChordInterval → BraneData IM Target}
+  {form : SmoothTwoForm (ModelWithCorners.prod
+    (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {K : ContinuationData form}
+  {lower : ChordInterval → Set (CobordismFixedBoundaryAmbient (D → UnitSphere))} {High Low Lm Lp : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {lowerBrane upperBrane : ChordInterval → BraneData (ModelWithCorners.prod
+    (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))}
   {δ : ℝ} {Pm Pp : StripData form}
   {Xm Xp : Type} [NormedAddCommGroup Xm] [NormedSpace ℝ Xm]
   [NormedAddCommGroup Xp] [NormedSpace ℝ Xp]
