@@ -94,7 +94,7 @@ theorem final_endpointRateSupplier (i : Finset E × Bool) {δ : ℝ}
     EndpointRateSupplier (Final i)
       (chordFinalLower (Physical i) G.vertexConstraint) (Y i).support δ := by
   intro K out s₀ hExact lower upper input output hLow hUp u g hg
-  exact cylindricalCompact_finalFrame_endJetsAt G φ edge hRef Up hUp hR a i hCyl
+  exact cylindricalCompact_final_endJetsAt G φ edge hRef Up hUp hR a i hCyl
     out hExact hLow hUp u g hg
 
 /-- A selected compact endpoint uses the selected member's own witness. -/

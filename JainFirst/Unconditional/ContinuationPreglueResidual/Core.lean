@@ -1,6 +1,6 @@
 module
 
-public import JainFirst.Unconditional.ContinuationBreakingPreglue.Main
+public import JainFirst.Unconditional.ContinuationBreakingPreglue.Coordinates
 public import JainFirst.Floer.V4.PairExistence.SpatialAmbientStructure
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Existence
 import all JainFirst.Floer.ContinuationCore
@@ -161,7 +161,7 @@ theorem exists_ambient_residual_chart_bound
         (z : Point), z ∈ openStrip → DifferentiableAt ℝ ξ z → ‖ξ z‖ ≤ r →
         (stripMap m =ᶠ[𝓝 z] fun q ↦ C.flow q.2 (C.chart.symm (ξ q))) →
         K.ExactOnStripData P {z.1} →
-        ‖mfderiv I 𝓘(ℝ, A) i (stripMap m z) (continuationNativeResidual K m z)‖ ≤
+        ‖(mfderiv I 𝓘(ℝ, A) i (stripMap m z) (continuationNativeResidual K m z) : A)‖ ≤
           B * ‖fderiv ℝ ξ z‖ := by
   let _ : Nonempty M := ⟨γ chordStart⟩
   obtain ⟨O, hO, hiO, _, n, hn, hni⟩ :=

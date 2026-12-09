@@ -1,9 +1,8 @@
 module
 
 public import JainFirst.Unconditional.ContinuationPreglueResidual.Window
+public import JainFirst.Unconditional.ContinuationPreglueResidual.Frame
 public import JainFirst.Unconditional.ContinuationBreakingFrames.Restored
-public import JainFirst.Floer.V4.PairExistence.StationarySphereFrameNorm
-import all JainFirst.Floer.V4.PairExistence.SpatialStripTube
 
 /-!
 # Transfer of the physical defect into the same retained equation norm
@@ -63,36 +62,19 @@ theorem readout_vertical_centre_frame {z : Point} (hz : z ∈ Floer.closedStrip)
     ((fderiv ℝ A.readout (stripMap W.features z, 0)).comp
       (ContinuousLinearMap.inr ℝ F X)) (W.tube.frame 0 z v) =
         mfderiv I 𝓘(ℝ, Amb) incl (stripMap centre z) v := by
-  let fibre : X → M := fun y ↦ W.tube.tube (z, y)
   have hx : (0 : X) ∈ ball 0 W.tube.radius := mem_ball_self W.tube.radius_pos
-  have hs : ContMDiffOn 𝓘(ℝ, X) I ∞ fibre (ball 0 W.tube.radius) :=
-    W.tube.tube_smooth.comp (contDiff_const.prodMk contDiff_id).contMDiff.contMDiffOn
-      (fun _ hy ↦ ⟨hz, hy⟩)
-  have hd := ((hs 0 hx).contMDiffAt (isOpen_ball.mem_nhds hx)).mdifferentiableAt
-    (by simp)
-  have hi := incl.contMDiff.mdifferentiableAt (by simp) (x := fibre 0)
-  have he : (fun y ↦ A.readout (stripMap W.features z, y)) =ᶠ[𝓝 (0 : X)] incl ∘ fibre := by
-    filter_upwards [isOpen_ball.mem_nhds hx] with y hy
-    exact W.readout_tube z hz y (by simpa only [W.tube_radius] using hy)
-  have hF := ((A.readout_smooth.differentiable (by simp) (stripMap W.features z, 0)).hasFDerivAt.comp 0
-    (hasFDerivAt_prodMk_right (stripMap W.features z) 0)).congr_of_eventuallyEq he.symm
-  have hD := mfderiv_comp 0 hi hd
-  rw [mfderiv_eq_fderiv] at hD
   have hFrame : (W.tube.frame 0 z : X ≃L[ℝ] X) = W.tube.tube_frame z 0 hx := by
     simpa using W.tube.frame_eq_tubeFrame W.tube.zero_mem_region hz
-  have hCentre : fibre 0 = stripMap centre z := by
+  have hCentre : W.tube.tube (z, 0) = stripMap centre z := by
     have h := W.tube.stripMap_eq_tube W.tube.zero_mem_region hz
-    simpa [fibre, W.centre_map] using h.symm
-  have hVertical : (fderiv ℝ A.readout (stripMap W.features z, 0)).comp
-      (ContinuousLinearMap.inr ℝ F X) =
-        (mfderiv I 𝓘(ℝ, Amb) incl (fibre 0)).comp (mfderiv 𝓘(ℝ, X) I fibre 0) :=
-    hF.fderiv.symm.trans hD
-  rw [hVertical, ContinuousLinearMap.comp_apply, hFrame]
-  have hInverse := W.tube.tube_frame_symm z 0 hx (W.tube.tube_frame z 0 hx v)
-  change (W.tube.tube_frame z 0 hx).symm (W.tube.tube_frame z 0 hx v) =
-    mfderiv 𝓘(ℝ, X) I fibre 0 (W.tube.tube_frame z 0 hx v) at hInverse
-  rw [ContinuousLinearEquiv.symm_apply_apply] at hInverse
-  rw [← hInverse, hCentre]
+    simpa [W.centre_map] using h.symm
+  have hRead : ∀ q ∈ Floer.closedStrip, ∀ x ∈ ball (0 : X) W.tube.radius,
+      A.readout (stripMap W.features q, x) = incl (W.tube.tube (q, x)) := by
+    intro q hq x hx
+    exact W.readout_tube q hq x (by simpa only [W.tube_radius] using hx)
+  have h := readout_vertical_tube_frame W.tube incl (stripMap W.features)
+    A.readout A.readout_smooth hRead hz hx v
+  simpa only [← hFrame, hCentre] using h
 
 /-- A bound for the actual unweighted framed centre residual gives the
 original weighted `L⁴` norm of the same restored section. -/
@@ -121,20 +103,23 @@ theorem exists_uniform_centre_frame_bound (A : FixedCoefficients incl F) :
     ∃ B > (0 : ℝ), ∀ (centre : C(Square, M))
       (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre),
       ∀ z ∈ Floer.closedStrip, ∀ v : X,
-        ‖W.tube.frame 0 z v‖ ≤ B * ‖mfderiv I 𝓘(ℝ, Amb) incl (stripMap centre z) v‖ := by
-  let D (f : F) : X →L[ℝ] Amb :=
-    (fderiv ℝ A.readout (f, 0)).comp (ContinuousLinearMap.inr ℝ F X)
-  have hD : Continuous D :=
-    ((A.readout_smooth.continuous_fderiv (by simp)).comp
-      (continuous_id.prodMk continuous_const)).clm_comp continuous_const
-  obtain ⟨B, hB, hBound⟩ := exists_norm_bounds_of_compact_injective_family
-    A.featureSet_compact D hD.continuousOn A.readout_injective
+        ‖W.tube.frame 0 z v‖ ≤
+          B * ‖(mfderiv I 𝓘(ℝ, Amb) incl (stripMap centre z) v : Amb)‖ := by
+  obtain ⟨B, hB, hBound⟩ := exists_uniform_tube_centre_frame_bound incl A.readout
+    A.readout_smooth A.featureSet_compact A.readout_injective
   refine ⟨B, hB, fun centre W z hz v ↦ ?_⟩
-  have h := (hBound (stripMap W.features z) (W.features_mem _) (W.tube.frame 0 z v)).2
-  change ‖W.tube.frame 0 z v‖ ≤ B *
-    ‖((fderiv ℝ A.readout (stripMap W.features z, 0)).comp
-      (ContinuousLinearMap.inr ℝ F X)) (W.tube.frame 0 z v)‖ at h
-  rwa [readout_vertical_centre_frame W hz v] at h
+  have hx : (0 : X) ∈ ball 0 W.tube.radius := mem_ball_self W.tube.radius_pos
+  have hFrame : (W.tube.frame 0 z : X ≃L[ℝ] X) = W.tube.tube_frame z 0 hx := by
+    simpa using W.tube.frame_eq_tubeFrame W.tube.zero_mem_region hz
+  have hCentre : W.tube.tube (z, 0) = stripMap centre z := by
+    simpa [W.centre_map] using (W.tube.stripMap_eq_tube W.tube.zero_mem_region hz).symm
+  have hRead : ∀ q ∈ Floer.closedStrip, ∀ x ∈ ball (0 : X) W.tube.radius,
+      A.readout (stripMap W.features q, x) = incl (W.tube.tube (q, x)) := by
+    intro q hq x hx
+    exact W.readout_tube q hq x (by simpa only [W.tube_radius] using hx)
+  have h := hBound δ W.planes W.tube (stripMap W.features)
+    (fun q _ ↦ W.features_mem _) hRead z hz v
+  simpa only [← hFrame, hCentre] using h
 
 /-- Transfer an eventual ambient physical residual estimate to the exact
 retained section family. Every tube, full endpoint path, boundary track and
@@ -146,8 +131,8 @@ theorem exists_restoredResidual_bound_of_ambient
     (hδ : 0 ≤ δ) (rate : ℝ) (c : ℝ → ℝ)
     (hc : ∀ R : ℝ, 0 ≤ R → |c R| ≤ R / 2)
     (hphysical : ∃ B > (0 : ℝ), ∀ᶠ R : ℝ in atTop, ∀ z ∈ residualWindow (c R),
-      ‖mfderiv I 𝓘(ℝ, Amb) incl (stripMap (preglue R) z)
-        (continuationNativeResidual K (preglue R) z)‖ ≤
+      ‖(mfderiv I 𝓘(ℝ, Amb) incl (stripMap (preglue R) z)
+        (continuationNativeResidual K (preglue R) z) : Amb)‖ ≤
           B * Real.exp (-(rate * (R / 2))))
     (hsupport : ∀ (R : ℝ), T.start ≤ R → ∀ z ∈ Floer.openStrip,
       1 < |z.1 - c R| → continuationNativeResidual K (preglue R) z = 0) :
@@ -164,8 +149,8 @@ theorem exists_restoredResidual_bound_of_ambient
   · intro z hz
     have hzS : z ∈ Floer.closedStrip := Ioo_subset_Icc_self (mem_residualWindow_iff.1 hz).2
     calc
-      _ ≤ M * ‖mfderiv I 𝓘(ℝ, Amb) incl (stripMap (preglue R) z)
-          (continuationNativeResidual K (preglue R) z)‖ :=
+      _ ≤ M * ‖(mfderiv I 𝓘(ℝ, Amb) incl (stripMap (preglue R) z)
+          (continuationNativeResidual K (preglue R) z) : Amb)‖ :=
         hFrame (preglue R) (T.frames R hR) z hzS _
       _ ≤ M * (B * Real.exp (-(rate * (R / 2)))) :=
         mul_le_mul_of_nonneg_left (hPhysicalR z hz) hM.le

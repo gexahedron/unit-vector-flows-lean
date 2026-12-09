@@ -53,12 +53,12 @@ def EndpointRateSupplier (P : StripData form) (L₀ L₁ : Set M) (δ : ℝ) : P
 /-- End jets retain all their conclusions when the decay rate is decreased. -/
 theorem endJetsAt_mono_rate {K : ContinuationData form}
     {lower upper : ChordInterval → Set M} {input output g : C(ChordInterval, M)}
-    {u : ContinuationStrip K lower upper input output} {out : Bool} {rate λ : ℝ}
-    (h : ContinuationEndJetsAt u out g rate) (hλ : λ ≤ rate) :
-    ContinuationEndJetsAt u out g λ := by
-  have hexp (s : ℝ) : Real.exp (-rate * |s|) ≤ Real.exp (-λ * |s|) :=
+    {u : ContinuationStrip K lower upper input output} {out : Bool} {rate κ : ℝ}
+    (h : ContinuationEndJetsAt u out g rate) (hκ : κ ≤ rate) :
+    ContinuationEndJetsAt u out g κ := by
+  have hexp (s : ℝ) : Real.exp (-rate * |s|) ≤ Real.exp (-κ * |s|) :=
     Real.exp_le_exp.mpr (by
-      nlinarith [mul_le_mul_of_nonneg_right hλ (abs_nonneg s)])
+      nlinarith [mul_le_mul_of_nonneg_right hκ (abs_nonneg s)])
   constructor
   · intro V _ _ _ ι hι k
     obtain ⟨C, R, hC, hR, hbound⟩ := h.1 ι hι k
@@ -78,16 +78,16 @@ theorem negative_matchedEndJets {K : ContinuationData form}
     (hcol : NegativeExactCollar K lower upper P L₀ L₁)
     {input : C(ChordInterval, M)} {x y : HamiltonianChord P L₀ L₁}
     (w : ContinuationStrip K lower upper input x.val) (u : Strip P x y) :
-    ∃ λ : ℝ, 0 < λ ∧ δ < λ ∧
-      ContinuationEndJetsAt w true x.val λ ∧
-      ContinuationEndJetsAt u.toContinuation false x.val λ := by
-  obtain ⟨λw, hλw, hδw, hw⟩ := hRate true (s₀ := 0) hcol.coefficients
+    ∃ κ : ℝ, 0 < κ ∧ δ < κ ∧
+      ContinuationEndJetsAt w true x.val κ ∧
+      ContinuationEndJetsAt u.toContinuation false x.val κ := by
+  obtain ⟨κw, hκw, hδw, hw⟩ := hRate true (s₀ := 0) hcol.coefficients
     (fun s hs ↦ hcol.lower_eq _ (Or.inr ⟨s, hs, rfl⟩))
     (fun s hs ↦ hcol.upper_eq _ (Or.inr ⟨s, hs, rfl⟩)) w x rfl
-  obtain ⟨λu, hλu, hδu, hu⟩ := hRate false (s₀ := 0)
+  obtain ⟨κu, hκu, hδu, hu⟩ := hRate false (s₀ := 0)
     (ContinuationChordEnds.ofStripData_exactOnStripData P _)
     (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) u.toContinuation x rfl
-  exact ⟨min λw λu, lt_min hλw hλu, lt_min hδw hδu,
+  exact ⟨min κw κu, lt_min hκw hκu, lt_min hδw hδu,
     endJetsAt_mono_rate hw (min_le_left _ _),
     endJetsAt_mono_rate hu (min_le_right _ _)⟩
 
@@ -99,16 +99,16 @@ theorem positive_matchedEndJets {K : ContinuationData form}
     (hcol : PositiveExactCollar K lower upper P L₀ L₁)
     {output : C(ChordInterval, M)} {x y : HamiltonianChord P L₀ L₁}
     (w : ContinuationStrip K lower upper x.val output) (u : Strip P y x) :
-    ∃ λ : ℝ, 0 < λ ∧ δ < λ ∧
-      ContinuationEndJetsAt w false x.val λ ∧
-      ContinuationEndJetsAt u.toContinuation true x.val λ := by
-  obtain ⟨λw, hλw, hδw, hw⟩ := hRate false (s₀ := 1) hcol.coefficients
+    ∃ κ : ℝ, 0 < κ ∧ δ < κ ∧
+      ContinuationEndJetsAt w false x.val κ ∧
+      ContinuationEndJetsAt u.toContinuation true x.val κ := by
+  obtain ⟨κw, hκw, hδw, hw⟩ := hRate false (s₀ := 1) hcol.coefficients
     (fun s hs ↦ hcol.lower_eq _ (Or.inr ⟨s, hs, rfl⟩))
     (fun s hs ↦ hcol.upper_eq _ (Or.inr ⟨s, hs, rfl⟩)) w x rfl
-  obtain ⟨λu, hλu, hδu, hu⟩ := hRate true (s₀ := 0)
+  obtain ⟨κu, hκu, hδu, hu⟩ := hRate true (s₀ := 0)
     (ContinuationChordEnds.ofStripData_exactOnStripData P _)
     (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) u.toContinuation x rfl
-  exact ⟨min λw λu, lt_min hλw hλu, lt_min hδw hδu,
+  exact ⟨min κw κu, lt_min hκw hκu, lt_min hδw hδu,
     endJetsAt_mono_rate hw (min_le_left _ _),
     endJetsAt_mono_rate hu (min_le_right _ _)⟩
 
