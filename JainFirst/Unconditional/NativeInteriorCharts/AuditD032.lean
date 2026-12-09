@@ -40,13 +40,15 @@ import Lean
 
 /-! Exhaustive audit of the original native one-dimensional stratum contribution.
 Every declaration from all 18 actual implementation origins is checked, including
-private and generated declarations. Required public heads retain their source
+private and generated declarations. Required public heads retain their kernel
 kind, exact module origin and complete exported type. Every defining public body,
 including the three full-index-two strata and the retained selected application,
 is printed in full. The ordinary structure constructor and its projections are
 explicitly required so its complete contract remains reviewable. Named local
 instances are also explicit required public heads; their local instance scope
 does not exempt their defining declarations from the exported-origin audit.
+The three Prop-valued instances have theorem declarations in Lean's environment;
+their complete proof bodies remain required alongside all 15 definition bodies.
 
 This audit certifies recursive axiom hygiene and records actual elaborated types;
 mathematical acceptance of the original blueprint action is a separate review.
@@ -84,9 +86,9 @@ run_cmd do
     (`JainFirst.Unconditional.NativeInteriorCharts.baseStageFullIndexTwoClassHomeomorph_apply_original, `JainFirst.Unconditional.NativeInteriorCharts.ConsumerD032, "theorem"),
     (`JainFirst.Unconditional.NativeInteriorCharts.baseStageFullIndexTwoClassHomeomorph_symm_apply_original, `JainFirst.Unconditional.NativeInteriorCharts.ConsumerD032, "theorem"),
     (`JainFirst.Unconditional.NativeInteriorCharts.retainedTrineFullIndexTwoClassHomeomorph_symm_apply_original, `JainFirst.Unconditional.NativeInteriorCharts.ConsumerD032, "theorem"),
-    (`JainFirst.Unconditional.NativeInteriorCharts.baseLocalFullnessManifold, `JainFirst.Unconditional.NativeInteriorCharts.BaseSlice, "definition"),
-    (`JainFirst.Unconditional.NativeInteriorCharts.baseLocalFullnessExponent, `JainFirst.Unconditional.NativeInteriorCharts.BaseSlice, "definition"),
-    (`JainFirst.Unconditional.NativeInteriorCharts.bo4BridgeFour, `JainFirst.Unconditional.NativeInteriorCharts.BaseForwardPhysicalCore, "definition"),
+    (`JainFirst.Unconditional.NativeInteriorCharts.baseLocalFullnessManifold, `JainFirst.Unconditional.NativeInteriorCharts.BaseSlice, "theorem"),
+    (`JainFirst.Unconditional.NativeInteriorCharts.baseLocalFullnessExponent, `JainFirst.Unconditional.NativeInteriorCharts.BaseSlice, "theorem"),
+    (`JainFirst.Unconditional.NativeInteriorCharts.bo4BridgeFour, `JainFirst.Unconditional.NativeInteriorCharts.BaseForwardPhysicalCore, "theorem"),
     (`JainFirst.Unconditional.NativeInteriorCharts.exists_forward_physicalCore_derivative_value, `JainFirst.Unconditional.NativeInteriorCharts.BaseForwardPhysicalCore, "theorem"),
     (`JainFirst.Unconditional.NativeInteriorCharts.baseExterior_full_index_eq_retained_product, `JainFirst.Unconditional.NativeInteriorCharts.BaseRank, "theorem"),
     (`JainFirst.Unconditional.NativeInteriorCharts.baseExterior_ker_finrank_le_retained_full_index, `JainFirst.Unconditional.NativeInteriorCharts.BaseRankUpper, "theorem"),
@@ -128,7 +130,16 @@ run_cmd do
     (`JainFirst.Unconditional.NativeInteriorCharts.classwiseLocalIntervalHomeomorph, `JainFirst.Unconditional.NativeInteriorCharts.StratumTransport, "definition")]
   unless owners.size == 18 && required.size == 48 do
     throwError "Native interior-stratum implementation/public-head inventory changed"
-  let contractDefinitions : Array Name := #[
+  unless (required.filter (fun row ↦ row.2.2 == "theorem")).size == 31 &&
+      (required.filter (fun row ↦ row.2.2 == "definition")).size == 15 &&
+      (required.filter (fun row ↦ row.2.2 == "inductive")).size == 1 &&
+      (required.filter (fun row ↦ row.2.2 == "constructor")).size == 1 do
+    throwError "Native interior-stratum public-head kernel-kind inventory changed"
+  let instanceProofBodies : Array Name := #[
+    `JainFirst.Unconditional.NativeInteriorCharts.baseLocalFullnessManifold,
+    `JainFirst.Unconditional.NativeInteriorCharts.baseLocalFullnessExponent,
+    `JainFirst.Unconditional.NativeInteriorCharts.bo4BridgeFour]
+  let contractBodies : Array Name := #[
     `JainFirst.Unconditional.NativeInteriorCharts.baseLocalFullnessManifold,
     `JainFirst.Unconditional.NativeInteriorCharts.baseLocalFullnessExponent,
     `JainFirst.Unconditional.NativeInteriorCharts.bo4BridgeFour,
@@ -147,19 +158,27 @@ run_cmd do
     `JainFirst.Unconditional.NativeInteriorCharts.retainedSelectedInteriorHomeomorphisms,
     `JainFirst.Unconditional.NativeInteriorCharts.stage_native_class_subspace,
     `JainFirst.Unconditional.NativeInteriorCharts.classwiseLocalIntervalHomeomorph]
-  unless contractDefinitions.size == 18 do
-    throwError "Native interior-stratum expanded-definition inventory changed"
-  let mut seenContractDefinitions : Array Name := #[]
-  for contractName in contractDefinitions do
-    if seenContractDefinitions.contains contractName then
-      throwError m!"Duplicate native interior-stratum contract definition: {contractName}"
-    seenContractDefinitions := seenContractDefinitions.push contractName
-    unless required.any (fun row ↦ row.1 == contractName && row.2.2 == "definition") do
-      throwError m!"Native interior-stratum contract definition is absent from required inventory: {contractName}"
+  unless contractBodies.size == 18 && instanceProofBodies.size == 3 do
+    throwError "Native interior-stratum expanded-contract-body inventory changed"
+  let mut seenInstanceProofBodies : Array Name := #[]
+  for instanceName in instanceProofBodies do
+    if seenInstanceProofBodies.contains instanceName then
+      throwError m!"Duplicate native interior-stratum instance proof body: {instanceName}"
+    seenInstanceProofBodies := seenInstanceProofBodies.push instanceName
+    unless contractBodies.contains instanceName do
+      throwError m!"Native interior-stratum instance proof lacks expanded body: {instanceName}"
+  let mut seenContractBodies : Array Name := #[]
+  for contractName in contractBodies do
+    if seenContractBodies.contains contractName then
+      throwError m!"Duplicate native interior-stratum contract body: {contractName}"
+    seenContractBodies := seenContractBodies.push contractName
+    let expectedKind := if instanceProofBodies.contains contractName then "theorem" else "definition"
+    unless required.any (fun row ↦ row.1 == contractName && row.2.2 == expectedKind) do
+      throwError m!"Native interior-stratum contract body is absent from its required kernel-kind inventory: {contractName}"
   for (name, _, kind) in required do
-    if kind == "definition" then
-      unless contractDefinitions.contains name do
-        throwError m!"Native interior-stratum required definition lacks expanded body: {name}"
+    if kind == "definition" || instanceProofBodies.contains name then
+      unless contractBodies.contains name do
+        throwError m!"Native interior-stratum required contract head lacks expanded body: {name}"
   let kindOf : ConstantInfo → String := fun info ↦ match info with
     | .axiomInfo _ => "axiom"
     | .defnInfo _ => "definition"
@@ -229,12 +248,19 @@ run_cmd do
         ("type_fingerprint", toJson ((hash info.type).toNat)),
         ("type", toJson renderedType)]
       logInfo m!"NATIVE_INTERIOR_D032_PUBLIC {row.compress}"
-      if contractDefinitions.contains name then
-        let .defnInfo declaration := info
-          | throwError m!"Native interior-stratum contract head is not a definition: {name}"
-        if declaration.value.hasMVar || declaration.value.hasFVar ||
-            declaration.value.hasLooseBVars then
-          throwError m!"Native interior-stratum contract definition has an open body: {name}"
+      if contractBodies.contains name then
+        let body ← match info with
+          | .defnInfo declaration =>
+            if instanceProofBodies.contains name then
+              throwError m!"Native interior-stratum named instance proof is not a theorem: {name}"
+            pure declaration.value
+          | .thmInfo declaration =>
+            unless instanceProofBodies.contains name do
+              throwError m!"Native interior-stratum theorem body is not an explicitly named instance proof: {name}"
+            pure declaration.value
+          | _ => throwError m!"Native interior-stratum contract head has no permitted body kind: {name}"
+        if body.hasMVar || body.hasFVar || body.hasLooseBVars then
+          throwError m!"Native interior-stratum contract head has an open body: {name}"
         let renderedBody ← liftTermElabM do
           withOptions (fun opts =>
               let opts := opts.setBool `pp.deepTerms true
@@ -242,13 +268,15 @@ run_cmd do
               let opts := opts.setBool `pp.proofs true
               let opts := opts.setBool `pp.funBinderTypes true
               opts.setBool `pp.letVarTypes true) do
-            return (← Meta.ppExpr declaration.value).pretty (width := 1000000)
+            return (← Meta.ppExpr body).pretty (width := 1000000)
         if renderedBody.contains '⋯' then
           throwError m!"Incomplete native interior-stratum contract body rendering: {name}"
         let contractRow := Json.mkObj [
           ("name", toJson name.toString),
           ("module", toJson owner.toString),
-          ("body_fingerprint", toJson ((hash declaration.value).toNat)),
+          ("kind", toJson (kindOf info)),
+          ("body_kind", toJson (if instanceProofBodies.contains name then "instance_proof" else "definition")),
+          ("body_fingerprint", toJson ((hash body).toNat)),
           ("body", toJson renderedBody)]
         logInfo m!"NATIVE_INTERIOR_D032_CONTRACT {contractRow.compress}"
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
@@ -315,7 +343,9 @@ run_cmd do
     ("required_definitions", toJson ((required.filter (fun row ↦ row.2.2 == "definition")).size)),
     ("required_inductives", toJson ((required.filter (fun row ↦ row.2.2 == "inductive")).size)),
     ("required_constructors", toJson ((required.filter (fun row ↦ row.2.2 == "constructor")).size)),
-    ("expanded_definition_bodies", toJson contractDefinitions.size),
+    ("expanded_contract_bodies", toJson contractBodies.size),
+    ("expanded_definition_bodies", toJson ((contractBodies.filter (fun name ↦ !instanceProofBodies.contains name)).size)),
+    ("expanded_instance_proof_bodies", toJson instanceProofBodies.size),
     ("allowed_axioms", toJson (allowed.map Name.toString)),
     ("distinct_axioms", toJson ((observedAxioms.qsort Name.quickLt).map Name.toString))]
   logInfo m!"NATIVE_INTERIOR_D032_TOTAL {summary.compress}"

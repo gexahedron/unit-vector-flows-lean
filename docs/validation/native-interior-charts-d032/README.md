@@ -15,6 +15,27 @@ checks the complete original action against those sources, and provides fresh
 compiler and exhaustive declaration/axiom evidence. It does not claim authorship
 of the inherited analytic or topological proofs.
 
+## Current status
+
+The action remains **Open** and PR #160 remains a draft. Four of eighteen
+implementation roots have now passed fresh strict checks: `LocalDimension`,
+`StratumTransport`, `OpenChart`, and `ChartIndex`. Fourteen implementations
+and the strengthened exhaustive audit still require completed acceptance.
+The two separately checked prerequisites do not increase that owned-root count.
+The first hosted full build stopped in `AuditD032` on a declaration-kind
+expectation for a proposition-valued instance, before any fresh owned-root
+phase began. The narrow inventory/body-kind correction is recorded below;
+the failed run contributes no fresh-root acceptance.
+
+The latest `ChartIndex` success, its exact compiler receipt, six output
+companions, original log, source, driver and sealed dependency database are
+preserved in `progress-chart-index-bounded-1796838442383016888.tar.gz`, SHA256
+`db855097e02495299eb9d8329ad8317932e63f000b563c39fde9df7c6ae0e61b`.
+This is one-root progress within the reviewed old dependency context. The
+separate newer class-fibre context must not be mixed into it. Hosted validation
+of all eighteen implementations plus the corrected audit remains the primary
+path to complete action acceptance.
+
 ## Original contract
 
 For every required retained ordinary stage, including the empty stage, and the
@@ -108,7 +129,7 @@ exception was never exercised: the exact official `Init.ilean` is present and
 hashed in our runtime. Both dormant exception branches have also been removed
 from the future driver. No missing recorded import may be skipped.
 
-## Current validation checkpoint
+## Earlier validation checkpoint
 
 The action remains **Open**. The three completed implementation roots are still
 `LocalDimension`, `StratumTransport` and `OpenChart`. Two further prerequisites
@@ -193,6 +214,58 @@ gate, 2000 MiB limit and warning-as-error policy are preserved.
 The corrected sealed run is `1796838442383016888`, with qualification SHA256
 `e605d34067ba30c98d48c190e64401396435fc3282999b748af80d922ee46965` and
 wrapper SHA256 `c8119bcd6771070dd494c1c5548b71e6847f89aec00e376221534a1f07613251`.
-It is currently compiling `ChartIndex` alone; no result is claimed in this
-prelaunch checkpoint. The independent physical-cache and executable-search-path
-reviews are retained separately from compiler or mathematical acceptance.
+At that prelaunch checkpoint it was compiling `ChartIndex` alone. The
+independent physical-cache and executable-search-path reviews remain separate
+from compiler or mathematical acceptance.
+
+## Fourth completed implementation root
+
+The corrected sealed run passed with source SHA256
+`be5f16156f5c04a6f6f2b7608a3dd38b662ca83ea9d3f3a87c5a1471edb33d14`.
+The original strict receipt has SHA256
+`ee53b95c37be6a315641670f8a0d38769445d9d1501a512d6ea2a5e26a2b6b1c`.
+It records exit zero, warnings as errors, stable direct inputs, and all six
+fresh outputs. The wrapper also rechecked the complete inherited inputs after
+compilation. The Lean invocation took 647.55 seconds; total checker time was
+652.84 seconds, with a Python parent peak of 19,092 KiB.
+
+## Separate newer class-fibre dependency context
+
+A bounded discovery recipe and provider observations identify a separate
+2,173-module candidate context for the 2,176-module `StageClass` source closure.
+Its remaining fresh modules would be `CompactControlledEmbeddedRetracts`,
+`ClassOpen`, and `StageClass`; the successful square-homotopy receipt supplies
+the required newer signed-square dependency variant. Physical-file and complete
+provenance qualification remain separate gates beyond this feasibility report.
+
+The two contexts have incompatible complete output tuples: all 2,369 shared
+old/current candidates differ, including all 408 shared dependencies in the
+sealed `ChartIndex` and newer `StageClass` views. They cannot be combined by
+module name. These findings, exact discovery code and original provider
+observations are preserved as feasibility evidence, with no reuse or whole-action
+acceptance inferred from source equality alone.
+
+## Hosted audit diagnostic and narrow correction
+
+Scoped run `48353446060` failed during the incremental build of `AuditD032`:
+the inventory expected `baseLocalFullnessManifold` to be a definition. Run
+`48367592712` subsequently reported the same error. Neither reached the fresh
+eighteen-plus-one phase; no new fresh-root receipt is inferred from either run.
+The first run's authenticated evidence, exact diagnostic and source snapshot
+are preserved separately from the four successful local implementation checks.
+
+The pinned Lean elaborator emits proposition-valued instances as theorem
+constants. The same correction applies to the two named `Fact` instances.
+The revised audit therefore requires exactly 31 theorem heads, 15 definition
+heads, one inductive and one constructor. It keeps all 48 original names and
+all 18 origins, and expands the same 18 complete bodies: 15 definitions and
+the three explicitly named instance proofs. The theorem-body branch is
+restricted to those exact three names. Closed-body/type, complete rendering,
+actual-origin, public/private/generated and recursive Std3 checks are retained.
+
+The corrected audit source is SHA256
+`38b7b4db406f3338ebd52d1f125eeb5c645f7f5f427445cc71aa8c0a73d6aa2e`.
+The hosted helper pins that exact source. Independent source review approved
+the narrow correction; successful fresh execution is still required. All
+eighteen mathematical implementation files, the paper, original action contract,
+seven prerequisites and frozen layout are unchanged.

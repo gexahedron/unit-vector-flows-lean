@@ -373,3 +373,41 @@ seven original prerequisites are Formalized and the full executable evidence
 for this action is independently accepted, this status obstacle disappears.
 No action statement, hypothesis, or dependency should be edited to bypass
 the status guard.
+
+
+## Actual compiler-kind correction and independent source approval
+
+The earlier static inventory's 28-theorem/18-definition census was provisional
+and incorrectly classified three source declarations written as `local instance`
+as kernel definitions. Authenticated scoped run `48353446060` stopped at
+`baseLocalFullnessManifold` because Lean stores proposition-valued instances as
+theorem constants. That failed incremental run never entered the dedicated fresh
+phase and supplies zero fresh owned-root receipts. The complete failure evidence
+and independent review are preserved in `scoped-failure-48353446060-1/`.
+
+The corrected audit has SHA256
+`38b7b4db406f3338ebd52d1f125eeb5c645f7f5f427445cc71aa8c0a73d6aa2e`;
+its inventory has SHA256
+`84ceff583cf0289be1aeab2c8f48f43c994c3cc55107fba0ecc3d0418f62c243`.
+The correct required kernel-kind census is **31 theorems, 15 definitions, one
+inductive declaration and one constructor**. The unchanged 18-body contract
+list consists of 15 definition bodies and the three explicit proof bodies of
+`baseLocalFullnessManifold`, `baseLocalFullnessExponent`, and `bo4BridgeFour`.
+Their source syntax remains `local instance`. The pinned Lean elaborator source
+`Lean/Elab/PreDefinition/Basic.lean`, SHA256
+`44501571eeb51e3104469864f568f7fad02f66a5fea9e1ae94b9500fc249cb74`,
+explicitly selects `mkThmDecl` for an instance whose type is a proposition.
+
+The independent reviewer compared the correction directly against the failed
+artifact. All 48 names and owners, all 18 origins, all 18 body members and their
+orders are preserved. The audit restricts theorem-body access to exactly those
+three names and still requires definition bodies for every other member. Type
+and body closure, complete rendering and truncation checks remain. The recursive
+actual-origin/private/generated Std3 scan is byte-identical. All 18 mathematical
+implementation files are byte-identical. No hypothesis, selected witness,
+quotient map, class label, prerequisite or paper statement changes.
+
+**Independent source verdict: the narrow audit correction is approved for fresh
+execution.** This supersedes the earlier provisional kernel-kind census, not
+the original mathematical contract. A successful corrected executable audit
+and the full fresh evidence are still required before action acceptance.
