@@ -86,55 +86,55 @@ fixed-brane replacement of its original equation or boundary tracks. -/
 def PaperClassLocallyConstant
     (problem : PaperContinuation hQ W ordinaryAxes F aL) (c : Λ) : Prop :=
   match problem with
-  | .ordinary Pminus Pplus s K =>
+  | .ordinary Pminus Pplus s comparison =>
       ∀ (input : mixedStageChord G (Pplus.data s) s)
         (output : mixedStageChord G (Pminus.data s) s),
         NativeClassLocallyConstant
-          (fun u : ContinuationStrip (K.family.data c) (fun _ ↦ G.vertexConstraint)
+          (fun u : ContinuationStrip (comparison.family.data c) (fun _ ↦ G.vertexConstraint)
             (fun _ ↦ edgeStage s) input.val output.val ↦ u.polygonClass)
-  | .compactPhysical i K =>
+  | .compactPhysical i comparison =>
       ∀ (input output : nativeTraceEndFamilyChord G hR small edge (Physical i) i),
         NativeClassLocallyConstant
-          (fun u : ContinuationStrip (K.family.data c) (fun _ ↦ G.vertexConstraint)
+          (fun u : ContinuationStrip (comparison.family.data c) (fun _ ↦ G.vertexConstraint)
             (fun _ ↦ (Y i).support) input.val output.val ↦ u.polygonClass)
-  | .compactFinal i K =>
+  | .compactFinal i comparison =>
       ∀ (input output : HamiltonianChord (Final i)
         (chordFinalLower (Physical i) G.vertexConstraint) (Y i).support),
         NativeClassLocallyConstant
-          (fun u : ContinuationStrip (K.family.data c)
+          (fun u : ContinuationStrip (comparison.family.data c)
             (fun _ ↦ chordFinalLower (Physical i) G.vertexConstraint)
             (fun _ ↦ (Y i).support) input.val output.val ↦ u.polygonClass)
-  | .ordinaryToIncoming P s K =>
+  | .ordinaryToIncoming P s comparison =>
       ∀ (input : nativeTraceEndFamilyChord G hR small edge (Physical (s, false)) (s, false))
         (output : mixedStageChord G (P.data s) s),
         NativeClassLocallyConstant
-          (fun u : ContinuationStrip (K.family.data c) (fun _ ↦ G.vertexConstraint)
+          (fun u : ContinuationStrip (comparison.family.data c) (fun _ ↦ G.vertexConstraint)
             (fun _ ↦ (Y (s, false)).support) input.val output.val ↦ u.polygonClass)
-  | .incomingToOrdinary P s K =>
+  | .incomingToOrdinary P s comparison =>
       ∀ (input : mixedStageChord G (P.data s) s)
         (output : nativeTraceEndFamilyChord G hR small edge (Physical (s, false)) (s, false)),
         NativeClassLocallyConstant
-          (fun u : ContinuationStrip (K.family.data c) (fun _ ↦ G.vertexConstraint)
+          (fun u : ContinuationStrip (comparison.family.data c) (fun _ ↦ G.vertexConstraint)
             (fun _ ↦ (Y (s, false)).support) input.val output.val ↦ u.polygonClass)
-  | .selectedCompact pminus pplus i K =>
+  | .selectedCompact pminus pplus i comparison =>
       ∀ (input : nativeTraceEndFamilyChord G hR small edge (Q.data pplus i) i)
         (output : nativeTraceEndFamilyChord G hR small edge (Q.data pminus i) i),
         NativeClassLocallyConstant
-          (fun u : ContinuationStrip (K.family.data c) (fun _ ↦ G.vertexConstraint)
+          (fun u : ContinuationStrip (comparison.family.data c) (fun _ ↦ G.vertexConstraint)
             (fun _ ↦ (Y i).support) input.val output.val ↦ u.polygonClass)
-  | .ordinaryToSelectedIncoming P s p K =>
+  | .ordinaryToSelectedIncoming P s p comparison =>
       ∀ (input : nativeTraceEndFamilyChord G hR small edge (Q.data p (s, false)) (s, false))
         (output : mixedStageChord G (P.data s) s),
         NativeClassLocallyConstant
-          (fun u : ContinuationStrip (K.family.data c) (fun _ ↦ G.vertexConstraint)
+          (fun u : ContinuationStrip (comparison.family.data c) (fun _ ↦ G.vertexConstraint)
             (fun _ ↦ (Y (s, false)).support) input.val output.val ↦ u.polygonClass)
-  | .selectedIncomingToOrdinary P s p K =>
+  | .selectedIncomingToOrdinary P s p comparison =>
       ∀ (input : mixedStageChord G (P.data s) s)
         (output : nativeTraceEndFamilyChord G hR small edge (Q.data p (s, false)) (s, false)),
         NativeClassLocallyConstant
-          (fun u : ContinuationStrip (K.family.data c) (fun _ ↦ G.vertexConstraint)
+          (fun u : ContinuationStrip (comparison.family.data c) (fun _ ↦ G.vertexConstraint)
             (fun _ ↦ (Y (s, false)).support) input.val output.val ↦ u.polygonClass)
-  | .selectedMoving s _ p b forward K =>
+  | .selectedMoving s _ p b forward comparison =>
       ∀ (input : HamiltonianChord (retainedData hQ W p s b)
           (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward
             chordFinish)
@@ -144,10 +144,10 @@ def PaperClassLocallyConstant
             chordStart)
           (CylindricalGraphBraneAttachment.upperBrane edge hR s).support),
         NativeClassLocallyConstant
-          (fun u : ContinuationStrip (K.family.data c)
+          (fun u : ContinuationStrip (comparison.family.data c)
             (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward)
             (fun _ ↦ (CylindricalGraphBraneAttachment.upperBrane edge hR s).support)
-            input.val output.val ↦ retainedK_coefficientClass hQ W K c u)
+            input.val output.val ↦ retainedK_coefficientClass hQ W comparison c u)
 
 local notation "Point" => ℝ × ℝ
 local notation "CompactFibre" => Dart E → EuclideanSpace ℝ (Fin 2)
@@ -197,27 +197,27 @@ theorem paperClassLocallyConstant_of_same_regularMember
     (hRegular : PaperFamilyRegular hQ W ordinaryAxes F aL problem δ c) :
     PaperClassLocallyConstant hQ W ordinaryAxes F aL problem c := by
   cases problem with
-  | ordinary Pminus Pplus s K =>
+  | ordinary Pminus Pplus s comparison =>
       exact fun input output ↦ fixedPair_polygonClass_locallyConstant (hRegular input output)
-  | compactPhysical i K =>
+  | compactPhysical i comparison =>
       exact fun input output ↦ fixedPair_polygonClass_locallyConstant (hRegular input output)
-  | compactFinal i K =>
+  | compactFinal i comparison =>
       exact fun input output ↦ fixedPair_polygonClass_locallyConstant (hRegular input output)
-  | ordinaryToIncoming P s K =>
+  | ordinaryToIncoming P s comparison =>
       exact fun input output ↦ fixedPair_polygonClass_locallyConstant (hRegular input output)
-  | incomingToOrdinary P s K =>
+  | incomingToOrdinary P s comparison =>
       exact fun input output ↦ fixedPair_polygonClass_locallyConstant (hRegular input output)
-  | selectedCompact pminus pplus i K =>
+  | selectedCompact pminus pplus i comparison =>
       exact fun input output ↦ fixedPair_polygonClass_locallyConstant (hRegular input output)
-  | ordinaryToSelectedIncoming P s p K =>
+  | ordinaryToSelectedIncoming P s p comparison =>
       exact fun input output ↦ fixedPair_polygonClass_locallyConstant (hRegular input output)
-  | selectedIncomingToOrdinary P s p K =>
+  | selectedIncomingToOrdinary P s p comparison =>
       exact fun input output ↦ fixedPair_polygonClass_locallyConstant (hRegular input output)
-  | selectedMoving s he p b forward K =>
+  | selectedMoving s he p b forward comparison =>
       intro input output
       apply nativeClassLocallyConstant_of_neighborhoods
       intro u
-      exact exists_retainedK_coefficientClass_neighborhood_of_regularAt hQ W s p b K c u
+      exact exists_retainedK_coefficientClass_neighborhood_of_regularAt hQ W s p b comparison c u
         (hRegular input output u)
 
 /-- Simultaneous local constancy uses the identical common parameter
