@@ -53,8 +53,9 @@ local notation "Upper" => cobordismFixedBoundaryUpper hR (remainingStage edge s)
 local notation "Labels" => stripLabels (cobordismFixedBoundaryLower W.outgoingProfile LowerFibre) Upper
 local notation "hω" => sphereProductForm_isSymplectic (Dart E)
 local notation "hW" => contDiff_cylindricalTestProfile W.H (W.C + 1)
-local notation "ev" => movingEvaluation G φ edge (chordTimeOneHomeomorph P hω)
-  (chordTimeOneHomotopic P hω) hR (Fact.out (p := R < 1 / 8)) s W.outgoingProfile
+local notation "ev" => (movingEvaluation G φ edge (chordTimeOneHomeomorph P hω)
+  (chordTimeOneHomotopic P hω) hR (Fact.out (p := R < 1 / 8)) s W.outgoingProfile :
+  PolygonClass (TopCat.of Target) Labels →ₗ[ℤ] (E → ℤ))
 
 local instance actualClassesTraceCharts : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=
   cylindricalTraceSmoothAtlas hR (Fact.out (p := R < 1 / 8))
@@ -62,10 +63,14 @@ local instance actualClassesTraceManifold :
     IsManifold (𝓘(ℝ, (ℝ × ℝ) × ℝ)) ∞ (cylindricalTrace hR) :=
   cylindricalTraceSmoothAtlas_isManifold hR (Fact.out (p := R < 1 / 8))
 
-local notation "area" => pairArea RD
-  (lowerEmbedding G φ edge P hW) (upperEmbedding edge hR s)
-  (lowerEmbedding_range G φ edge P hW) (upperEmbedding_range edge hR s)
-  (lowerEmbedding_isLagrangian G φ edge P hW) (upperEmbedding_isLagrangian edge hR s)
+local notation "area" => (pairArea RD
+  (lowerEmbedding G φ edge P (profile := W.outgoingProfile) hW) (upperEmbedding edge hR s)
+  (L₀ := cobordismFixedBoundaryLower W.outgoingProfile LowerFibre) (L₁ := Upper)
+  (lowerEmbedding_range G φ edge P (profile := W.outgoingProfile) hW)
+  (upperEmbedding_range edge hR s)
+  (lowerEmbedding_isLagrangian G φ edge P (profile := W.outgoingProfile) hW)
+  (upperEmbedding_isLagrangian edge hR s) :
+  PolygonClass (TopCat.of Target) Labels →ₗ[ℤ] ℝ)
 
 section Original
 
@@ -106,9 +111,9 @@ theorem actualCollaredClass_area_eq_originalDegree_of_endClocks
     change actualCollaredSquare W hclock u LowerFibre hLower (chordFinish, t) =
       actualCollaredSquare W hclock' v LowerFibre hLower' (chordFinish, t)
     rw [actualCollaredSquare_input, actualCollaredSquare_input, hFinish]
-  have hBoundary : PolygonClass.boundary Labels
+  have hBoundary : PolygonClass.boundary (X := TopCat.of Target) Labels
       (actualCollaredClass W hclock u LowerFibre Upper hLower hUpper) =
-      PolygonClass.boundary Labels
+      PolygonClass.boundary (X := TopCat.of Target) Labels
         (actualCollaredClass W hclock' v LowerFibre Upper hLower' hUpper') :=
     signedSquareClass_boundary_eq_of_ends Labels false true
       (actualCollaredSquare W hclock u LowerFibre hLower)
@@ -117,8 +122,14 @@ theorem actualCollaredClass_area_eq_originalDegree_of_endClocks
       (actualCollaredSquare_upper_mem W hclock u LowerFibre Upper hLower hUpper)
       (actualCollaredSquare_lower_mem W hclock' v LowerFibre hLower')
       (actualCollaredSquare_upper_mem W hclock' v LowerFibre Upper hLower' hUpper') hOut hIn
+  let B : PolygonClass (TopCat.of Target) Labels :=
+    actualCollaredClass W hclock u LowerFibre Upper hLower hUpper -
+      actualCollaredClass W hclock' v LowerFibre Upper hLower' hUpper'
+  have hClosed : PolygonClass.boundary (X := TopCat.of Target) Labels B = 0 := by
+    dsimp only [B]
+    rw [map_sub, hBoundary, sub_self]
   exact pairArea_eq_two_pi_mul_originalDegree G φ edge P hW hR s
-    ⟨_, by rw [map_sub, hBoundary, sub_self]⟩
+    (⟨B, hClosed⟩ : (PolygonClass.boundary (X := TopCat.of Target) Labels).ker)
 
 end Original
 
@@ -157,10 +168,11 @@ theorem retainedCappedWindow_area_eq_originalDegree
   obtain ⟨N, hN⟩ := capsU.eventually_class_difference_eq_original W capsV hLower hUpper
     hSewnU hSewnV Gminus Gplus hendMinus hendPlus
   refine ⟨N, fun j hj k hk ↦ ?_⟩
-  rw [hN j hj k hk]
-  exact actualCollaredClass_area_eq_originalDegree_of_endClocks G φ edge P hR s W
-    (continuous_movingBoundaryClock forward) (continuous_movingBoundaryClock forward)
-    u v hLower hUpper hLower hUpper rfl rfl
+  exact Eq.mpr (congrArg (fun A : PolygonClass (TopCat.of Target) Labels ↦
+      area A = (2 * Real.pi) * ((∑ e : E, ev A e : ℤ) : ℝ)) (hN j hj k hk))
+    (actualCollaredClass_area_eq_originalDegree_of_endClocks G φ edge P hR s W
+      (continuous_movingBoundaryClock forward) (continuous_movingBoundaryClock forward)
+      u v hLower hUpper hLower hUpper rfl rfl)
 
 end OrdinaryCaps
 
@@ -225,9 +237,10 @@ theorem retainedRelativeCappedWindow_area_eq_originalDegree
     hNegativeClock hPositiveClock hNegativeClock' hPositiveClock'
     Gminus Gplus hendMinus hendPlus
   refine ⟨N, fun j hj k hk ↦ ?_⟩
-  rw [hN j hj k hk]
-  exact actualCollaredClass_area_eq_originalDegree_of_endClocks G φ edge P hR s W
-    hclock hclock' u v hLower hUpper hLower' hUpper' hStart hFinish
+  exact Eq.mpr (congrArg (fun A : PolygonClass (TopCat.of Target) Labels ↦
+      area A = (2 * Real.pi) * ((∑ e : E, ev A e : ℤ) : ℝ)) (hN j hj k hk))
+    (actualCollaredClass_area_eq_originalDegree_of_endClocks G φ edge P hR s W
+      hclock hclock' u v hLower hUpper hLower' hUpper' hStart hFinish)
 
 end RelativeCaps
 

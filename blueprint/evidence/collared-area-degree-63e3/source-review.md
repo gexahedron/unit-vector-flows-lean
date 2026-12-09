@@ -293,3 +293,37 @@ I checked the exact diff against `8159384549539fa6c90fc08ba5ecc246c482e47d`: the
 
 I reviewed the sole `Core.lean` diff against `e6e746ec60ed17cdd21a13553582f7020646308b`. It explicitly supplies `(X := TopCat.of Target)` to both boundary maps in `hboundary` and to the boundary map in `hc`. **PASS for mathematical fidelity.** This is the identical full ambient already fixed by the types of `A`, `B`, and `Labels`; it changes no hypothesis, class, subtraction sign, or conclusion. The closed-class proof, all calibration proofs, and compiler resource limits remain unchanged. The reviewed SHA-256 is `7d63e07b6f5ee4a3e51b13a4efe5634c0ff4f1f072aeb191e4edaee27e0c373e`. No Lean execution or fresh-build/audit acceptance is certified by this source-only review.
 
+## Actual collared boundary equality: explicit ambient arguments
+
+I checked the exact `ActualClasses.lean` diff against `84c934f861f262828167520be1db04b1ba96bbbc`. Its only changes supply `(X := TopCat.of Target)` to the two boundary maps in `hBoundary`. **PASS for mathematical fidelity.** Both maps already concern the same original full-product `actualCollaredClass` values and labels; all theorem statements, complete endpoint-path comparisons, cap records, late-cut class rewrites, and signs remain unchanged. The reviewed SHA-256 is `9e06e61d68724bb50c6e7946a78f65aa0dec8b4e561044a0d10405388f455d32`. The three public declaration line numbers remain 89, 139, and 183. This is source-only review; no compilation, exhaustive audit, or artifact acceptance is claimed.
+
+## Actual class and retained-cap identities: explicit equality transport
+
+I reviewed the stable `ActualClasses.lean` diff against published head `84c934f861f262828167520be1db04b1ba96bbbc`, including the preceding explicit ambient annotations. **PASS for mathematical fidelity.** All three textual theorem signatures are unchanged. The local `B` is literally the same first actual collared class minus the same second actual collared class; its explicitly typed `hClosed` uses the unchanged full-end boundary equality and `map_sub`. The explicit kernel subtype supplies that identical closed class to the existing physical area/original-degree theorem.
+
+Both retained-cap applications now transport the same proposition `area A = 2π * sum (ev A)` with `Eq.mpr (congrArg ... (hN j hj k hk))`. I checked the accepted ordinary and relative class-comparison signatures: each `hN` states **the original retained capped difference equals the original actual collared difference**, so the transport has the correct direction. The supplied actual-class theorem and every cap, sewn-readback, geometry, endpoint, clock, and late-cut argument are unchanged. The repair changes neither degree semantics nor subtraction sign, support, cap witnesses, thresholds, or quantifiers.
+
+The reviewed source SHA-256 is `aeeb3da4d3debe43a7686b8e07854cb5d2c539d6603d61fe650139851f98c4e3`. The three public declaration lines are now 89, 145, and 190. This is an exact-source fidelity review only; the working-tree repair is not asserted published, compiled, audited, or accepted. No Lean process or implementation edit was performed by this referee.
+
+## Actual conclusion maps: explicit original labels, profile, and domain
+
+I reviewed the final stable `ActualClasses.lean` diff against published head `84c934f861f262828167520be1db04b1ba96bbbc`, including the preceding faithful class and cap-equality transports. **PASS for mathematical fidelity.** The new `area` notation fixes `L₀` to the same actual lower graph over the original time-one moved vertex support, `L₁` to the same original upper support, and `profile` to `W.outgoingProfile` in the same lower embedding, range, and Lagrangian proof. I checked the defining sources: `W.outgoingProfile` unfolds to `cylindricalTestProfile W.H (W.C + 1)`, exactly the smoothness proof already denoted `hW`.
+
+The type ascriptions expose the existing maps `pairArea ... : PolygonClass (TopCat.of Target) Labels →ₗ[ℤ] ℝ` and `movingEvaluation ... : PolygonClass (TopCat.of Target) Labels →ₗ[ℤ] (E → ℤ)`. The original `movingLabels` reduce to these `Labels` because `chordTimeOneHomeomorph` has underlying map `chordFlow P 0 1`, the same map defining `chordFinalLower`. Thus these are the original physical area and graph-degree maps on their existing canonical domain. No new map, relabeling, class transport, normalization, support, or assumption is introduced by these annotations.
+
+All three textual theorem signatures remain unchanged, and the earlier explicitly reviewed `B`, boundary-zero witness, and retained-cap equality transports are retained. The stable source SHA-256 is `c1a77853a061cfb3a701813b1e93292d3933ba70665669336d74d669a927e06b`; the public declaration lines are 94, 150, and 195. This addendum certifies source fidelity only, not publication, compilation, exhaustive audit, or final action acceptance. No Lean execution, implementation edit, or common-gate change was performed by this referee.
+
+## Stable three-consumer batch: selected original maps
+
+I independently reviewed the corresponding notation-only repairs in `SelectedApplication.lean` and `SelectedRelativeApplication.lean` against published head `84c934f861f262828167520be1db04b1ba96bbbc`. **PASS for mathematical fidelity of the whole three-consumer batch.** Each selected module adds its existing physical `Labels`, explicitly supplies `(WB).outgoingProfile` and the same lower/upper supports to the original `pairArea`, and ascribes the original area and `movingEvaluation` maps to their canonical full-product labelled-class domains. I checked `originalMovedLower` in `NativeCylindricalGraphSelectedHeight.lean`: by definition it is `chordFinalLower (originalHeightData ... (∅, false)) G.vertexConstraint`, exactly the source expression denoted `P₀` in both selected modules. No alternative datum, support, height flow, degree character, map, or relabeling is introduced.
+
+The entire theorem section of each selected module, including both theorem statements and proof bodies, is byte-identical to published84. Hence the original selected-family/packet inputs, common-chart quantifier order, original cap producers and support-proof transport, complete ends, independent relative necks including zero, independent parameter pairs, and late cuts are unchanged. The earlier reviewed `ActualClasses` repair remains the same stable `c1a77853…` source. The three-file review binds these exact bytes:
+
+| Module | SHA-256 | Public declaration lines |
+| --- | --- | --- |
+| `ActualClasses.lean` | `c1a77853a061cfb3a701813b1e93292d3933ba70665669336d74d669a927e06b` | 94, 150, 195 |
+| `SelectedApplication.lean` | `17e7830155cfce26d88ae861d64676d6b0484add309047d00134bc79420dccc0` | 88, 120 |
+| `SelectedRelativeApplication.lean` | `a3220f93771bffc977661397b1dc43ceb86d34cb59c535d16077129c230a4018` | 98, 135 |
+
+This is a pending exact-source fidelity checkpoint. Publication, a successful exact-source fresh build, the complete actual audit transcript, and original-artifact acceptance are still separate requirements. No implementation, active blueprint metadata, paper, build gate, or compiler limit was edited by this referee, and no Lean process was run.
+

@@ -95,6 +95,28 @@ The failed run saved progress and diagnostic artifact 16230976148, with
 reported inner archive SHA-256
 `47c07620e4dcb958297bac777ffbf5a34721eabeb8cfbff82fde0d58d1426b1f`.
 
+Scoped run 48189830721 checked source `84c934f` in integration
+`d8640eec7fb497d06d457664f102ba80197d03c9`, against actual base
+`c952a73b297e3bfbe27fb8a72f28eb74abba758b`. `LowerDegree` and `Core`
+compiled successfully. `ActualClasses` then reported three deterministic
+type-inference timeouts at the physical-area applications in its theorem
+conclusions. The current consumer repair explicitly fixes the original
+profile, both physical support sets, and the canonical labelled-class
+domains of the unchanged area and degree maps. Its proof bodies also use
+the literal closed class and exact proposition transport along the retained
+class identities. The same domain annotations are applied to both selected
+consumers; their theorem sections are unchanged. No compiler limit or gate
+is relaxed. This run preserved the new lower/core progress and diagnostic
+artifact 16233780233, whose original ZIP SHA-256 is
+`9570e9c9fd4ca46582c0a034c2de4c1ed521b64532d4e42ef338cefb143174c1`.
+It did not reach the full fresh checks or exhaustive audit.
+
+The final unused-instance repair in `LowerDegree` and the unchanged
+`UpperDegree` have also passed the local strict common checker, with no
+warnings, stable source/imports, and all six companion outputs. These
+results and earlier successful modules are checkpointed; the complete
+contribution remains unaccepted until every final gate passes.
+
 The first local attempts were killed before producing proof diagnostics.
 After the host restarted, the pinned Lean runtime and source-qualified
 dependency cache were restored. Local diagnostics now run through the
