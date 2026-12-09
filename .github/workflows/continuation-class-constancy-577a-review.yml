@@ -1,0 +1,48 @@
+name: Continuation class evidence review 577a
+
+on:
+  push:
+    branches: [codex/continuation-class-local-constancy-20261209-577a]
+    paths:
+      - '.github/workflows/continuation-class-constancy-577a-review.yml'
+      - 'blueprint/evidence/continuation-class-constancy-577a/receive_evidence.py'
+      - 'blueprint/evidence/continuation-class-constancy-577a/hosted-review-request.json'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: continuation-class-review-577a-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  independent-artifact-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check receiver syntax
+        run: python3 -m py_compile blueprint/evidence/continuation-class-constancy-577a/receive_evidence.py
+      - name: Check exact evidence and create only unreferenced Git blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 blueprint/evidence/continuation-class-constancy-577a/receive_evidence.py
+      - name: Preserve original proof packet and complete independent receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-class-review-577a-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .independent-review-577a/*.json
+            .independent-review-577a/original-artifact.zip
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: warn
+          retention-days: 30

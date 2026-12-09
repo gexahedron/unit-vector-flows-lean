@@ -1,0 +1,122 @@
+name: Read exact failed continuation render diagnostics 577a
+
+on:
+  push:
+    branches: [codex/continuation-class-local-constancy-20261209-577a]
+    paths:
+      - .github/workflows/continuation-render-failure-diagnostic-577a.yml
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-render-failure-diagnostic-577a
+  cancel-in-progress: false
+
+jobs:
+  exact-original-diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/continuation-render-failure-diagnostic-577a.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Authenticate original failed artifact and print the complete small diagnostics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, stat, subprocess, tempfile, zipfile
+          from pathlib import Path
+          REPO = "gexahedron/unit-vector-flows-lean"
+          BRANCH = "codex/continuation-class-local-constancy-20261209-577a"
+          SELF = ".github/workflows/continuation-render-failure-diagnostic-577a.yml"
+          SOURCE = "882162860f0228ff481d764d82603b4e04aa02b3"
+          RUN, ATTEMPT, ARTIFACT = 48247636022, 1, 16257720910
+          NAME = "continuation-blueprint-577a-48247636022-1"
+          ZIP_BYTES = 1174535
+          ZIP_SHA = "dfd0d3652475018fd2d8a212ab1d7c92117323311050ae60a9c7cd28cea6b2eb"
+          MEMBERS = {
+              "command.log": (875, "8d667d4e8ee9713cc47b7af4bc2fa76dbbdc80430aae433454de8915517d6294"),
+              "manifest.json": (2781, "88603584fe70458db45be4055e8a096d2d1f35e3928647a20804c3d27b8c0f48"),
+              "source-inputs.json": (4536479, "654deb1f6a27ce4ac202f58fa9fe065ad20b443aea91a1c7f1216f966d7a737d"),
+          }
+          def require(condition, message):
+              if not condition:
+                  raise ValueError(message)
+          def sha(raw):
+              return hashlib.sha256(raw).hexdigest()
+          def api(path):
+              return json.loads(subprocess.check_output(
+                  ["gh", "api", "--method", "GET", "repos/" + REPO + "/" + path]))
+          head = subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip()
+          expected = {
+              "GITHUB_ACTIONS": "true", "GITHUB_REPOSITORY": REPO, "GITHUB_EVENT_NAME": "push",
+              "GITHUB_REF": "refs/heads/" + BRANCH, "GITHUB_SHA": head, "GITHUB_WORKFLOW_SHA": head,
+              "GITHUB_WORKFLOW_REF": REPO + "/" + SELF + "@refs/heads/" + BRANCH,
+          }
+          require(all(os.environ.get(k) == v for k, v in expected.items()), "Diagnostic source guard failed")
+          require(Path(SELF).read_bytes() == subprocess.check_output(["git", "show", head + ":" + SELF]),
+                  "Diagnostic workflow differs from its exact source")
+          run = api(f"actions/runs/{RUN}/attempts/{ATTEMPT}")
+          require(run["id"] == RUN and run["run_attempt"] == ATTEMPT
+                  and run["head_sha"] == SOURCE and run["head_branch"] == BRANCH
+                  and run["event"] == "push" and run["status"] == "completed"
+                  and run["conclusion"] == "failure"
+                  and run["path"] == ".github/workflows/continuation-class-blueprint-577a.yml"
+                  and run["repository"]["full_name"] == REPO
+                  and run["head_repository"]["full_name"] == REPO,
+                  "Exact original failed renderer identity mismatch")
+          artifact = api(f"actions/artifacts/{ARTIFACT}")
+          origin = artifact["workflow_run"]
+          require(artifact["id"] == ARTIFACT and artifact["name"] == NAME
+                  and artifact["size_in_bytes"] == ZIP_BYTES
+                  and artifact["digest"] == "sha256:" + ZIP_SHA and artifact["expired"] is False
+                  and origin["id"] == RUN and origin["head_sha"] == SOURCE
+                  and origin["head_branch"] == BRANCH
+                  and origin["repository_id"] == run["repository"]["id"]
+                  and origin["head_repository_id"] == run["head_repository"]["id"],
+                  "Exact failed renderer artifact identity mismatch")
+          with tempfile.TemporaryDirectory(prefix="render-failure-577a-") as directory:
+              archive = Path(directory) / "original.zip"
+              with archive.open("xb") as output:
+                  subprocess.run(["gh", "api", "--method", "GET",
+                                  f"repos/{REPO}/actions/artifacts/{ARTIFACT}/zip"],
+                                 stdout=output, check=True)
+              raw = archive.read_bytes()
+              require(len(raw) == ZIP_BYTES and sha(raw) == ZIP_SHA, "Original ZIP byte/hash mismatch")
+              verified = {}
+              with zipfile.ZipFile(archive) as packet:
+                  infos = packet.infolist()
+                  require(len(infos) == 3 and {i.filename for i in infos} == set(MEMBERS),
+                          "Original failed packet must have exactly three members")
+                  for info in infos:
+                      require(not info.is_dir() and not (info.flag_bits & 1)
+                              and stat.S_IFMT(info.external_attr >> 16) in (0, stat.S_IFREG),
+                              "Nonregular or encrypted packet member")
+                      count, digest = MEMBERS[info.filename]
+                      require(info.file_size == count, "Member declared size mismatch")
+                      data = packet.read(info.filename)
+                      require(len(data) == count and sha(data) == digest, "Complete member hash mismatch")
+                      verified[info.filename] = data
+              print("RENDER_FAILURE_AUTHORITY_577A " + json.dumps({
+                  "purpose": "exact-failed-render-diagnostic-only-no-acceptance",
+                  "source_commit": SOURCE, "run_id": RUN, "attempt": ATTEMPT,
+                  "artifact_id": ARTIFACT, "zip_bytes": ZIP_BYTES, "zip_sha256": ZIP_SHA,
+                  "diagnostic_source_commit": head,
+                  "members": {name: {"bytes": row[0], "sha256": row[1]} for name, row in MEMBERS.items()},
+              }, sort_keys=True), flush=True)
+              for name in ("command.log", "manifest.json"):
+                  print("RENDER_FAILURE_MEMBER_577A " + json.dumps({
+                      "path": name, "bytes": len(verified[name]), "sha256": sha(verified[name]),
+                      "text": verified[name].decode("utf-8"),
+                  }, sort_keys=True), flush=True)
+          PY

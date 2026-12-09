@@ -1,6 +1,6 @@
 # Remaining work on the manuscript proof
 
-The [current blueprint](blueprint/index.html) has **791 actions and 2338 arrows: 600 Formalized, 186 Open and 5 Conditional**. These counts describe the selected proof route, not a percentage of mathematical completion. The full Jain theorem remains Open.
+The [current blueprint](blueprint/index.html) has **791 actions and 2337 arrows: 603 Formalized, 182 Open and 6 Conditional**. These counts describe the selected proof route, not a percentage of mathematical completion. The full Jain theorem remains Open.
 
 The [first-disc and cylindrical-factor contribution](blueprint/evidence/native-paper-frontier.md) closes five proper-stage actions: actual minimal-disc extraction, the full punctured compactified body, marked attachment, rectangular neck control, and conservation of the original integral class. The same source coefficient follows by evaluating the existing character. It also proves complete energy and class conservation for every supplied original proper-stage index-one/index-two ordered selection, constructs both actual cylindrical factor area–Maslov calibrations and even area periods, and advances the original-weight base inverse. Its [verification](blueprint/evidence/native-paper-frontier.json) covers 56 fresh strict sources, seven exhaustive audits, 596 originating declarations and 165 required exported heads.
 
@@ -59,6 +59,8 @@ The [original cylindrical rigid-finiteness deduction](blueprint/evidence/cylindr
 Finish the index-two boundary classification and the weighted off-diagonal identity. Then identify the diagonal end complexes and the actual triangular complex with the original selected endpoint data. Their older topologically isolated-strip adapters also need the cylindrical isolated-to-index-one converse. The [referee handoff](blueprint/evidence/cylindrical-rigid-referee.md) identifies a local same-section native-zero recovery and forward-slice route; its cylindrical readout and finite-energy attachments remain unproved.
 
 ## 6. Complete continuation and the final common-choice assembly
+
+The [original continuation class-local-constancy action](blueprint/evidence/continuation-class-constancy-577a/proof-map.md) is Formalized. Reuse its all-nine-case theorem, actual index-one restrictions and one common retained regular parameter. The integral class, native topology, full endpoints and moving analytic tracks are unchanged. The accepted fixed-K label inclusion suffices for this action; the broader relative moving-label construction retains its own obligation. The proof and complete source-bound evidence passed independent review, with no manuscript mismatch.
 
 The continuation-data, common-weight and end-jet constructions are available. Attach the full actual continuation and parameterized sections, Fredholm derivatives, native indices, permitted universal variations and regular selections. Establish fixed-index energy bounds, finite rigid carriers, one-dimensional compactification, boundary gluing and parameter-family compactification for those same original data.
 
