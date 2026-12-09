@@ -1,0 +1,94 @@
+name: Disc finite energy independent receiver 400c
+
+on:
+  push:
+    branches: [codex/disc-finite-energy-receiver-20261209-400c]
+    paths:
+      - 'tools/lean/verify_disc_finite_energy_400c.py'
+      - 'ci/lean/checks/disc-finite-energy-receiver-400c.json'
+      - '.github/workflows/disc-finite-energy-receiver-400c.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: disc-finite-energy-receiver-400c
+  cancel-in-progress: false
+
+jobs:
+  verify-original-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout the executing independent receiver
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: receiver
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Checkout the immutable proof Git objects
+        uses: actions/checkout@v4
+        with:
+          ref: 6175012ae6b01fb52804d20e94477d6dfb6109e8
+          path: proof
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Checkout the immutable original producer Git objects
+        uses: actions/checkout@v4
+        with:
+          ref: 884a68aedfcf92f74acd78b4a60fd0ff193e6b52
+          path: producer
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate independent receiver syntax and rejection guards
+        run: |
+          python3 -m py_compile receiver/tools/lean/verify_disc_finite_energy_400c.py
+          python3 receiver/tools/lean/verify_disc_finite_energy_400c.py --self-test
+      - name: Obtain a separate official pinned Lean runtime
+        run: |
+          curl --fail --location --proto '=https' --tlsv1.2 \
+            https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst \
+            -o "$RUNNER_TEMP/lean-4.36.0-linux.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean-4.36.0-linux.tar.zst" -C "$RUNNER_TEMP"
+      - name: Inspect original provider bytes, immutable inputs and exhaustive audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 receiver/tools/lean/verify_disc_finite_energy_400c.py \
+            --control receiver/ci/lean/checks/disc-finite-energy-receiver-400c.json \
+            --proof-repo proof --controller-repo producer \
+            --runtime "$RUNNER_TEMP/lean-4.36.0-linux" \
+            --package-cache "$RUNNER_TEMP/disc-energy-independent-package-sources" \
+            --output "$RUNNER_TEMP/disc-energy-independent-review"
+      - name: Expose all checked public types and definition bodies for review
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          path = Path(os.environ["RUNNER_TEMP"]) / "disc-energy-independent-review/audit-public-contracts.json"
+          original = path.read_bytes()
+          if len(original) > 32 * 1024**2:
+              raise RuntimeError("Checked contract text exceeds the bounded review-log budget")
+          print("BEGIN_DISC_FINITE_ENERGY_CHECKED_PUBLIC_CONTRACTS")
+          print(original.decode(), end="")
+          print("END_DISC_FINITE_ENERGY_CHECKED_PUBLIC_CONTRACTS")
+          PY
+      - name: Preserve original provider metadata and independent review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-finite-energy-independent-review-400c-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/disc-energy-independent-review/review.json
+            ${{ runner.temp }}/disc-energy-independent-review/rejection.json
+            ${{ runner.temp }}/disc-energy-independent-review/audit-public-contracts.json
+            ${{ runner.temp }}/disc-energy-independent-review/provider/*.json
+            ${{ runner.temp }}/disc-energy-independent-review/receiver-source.py
+            ${{ runner.temp }}/disc-energy-independent-review/receiver-control.json
+          if-no-files-found: warn
+          retention-days: 30
