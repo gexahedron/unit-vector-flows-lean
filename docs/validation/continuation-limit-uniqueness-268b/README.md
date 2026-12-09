@@ -29,9 +29,15 @@ the runtime and package source. One owned EndComparison compilation reached
 Lean but was killed by signal 9 after 15.13 seconds with an empty diagnostic
 log and no output artifacts. Earlier qualification attempts also encountered
 host memory termination. This is a resource failure, not a Lean type-error
-result. The bounded original diagnostics and source identity are preserved.
-A scoped hosted workflow is being prepared using the existing authenticated
-main checkpoint restore and unchanged common build gates.
+result. The original local diagnostic packet was written after the source checkpoint
+but was lost when the workspace restarted before publication. This paragraph
+records the producer's observation, not independently verified compiler evidence.
+The reviewed scoped hosted workflow has been launched as run 48414911369,
+using the existing authenticated main checkpoint restore and unchanged common
+build gates. Its exact source is controller f532354d8046a26812dd660058f5e6078820f51e,
+with the identical tree of proof parent 59e0bf14c8c872203a3bc781060c29c121901cfb.
+Fresh local validation is also being prepared after the restart exposed a
+materially larger memory budget and the persistent dependencies survived.
 
 No peer source, manuscript or blueprint metadata is changed. The scope and
 independent mathematical design review are in the adjacent files.
