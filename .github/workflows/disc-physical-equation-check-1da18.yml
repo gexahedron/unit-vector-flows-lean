@@ -15,7 +15,8 @@ concurrency:
 
 jobs:
   check:
-    if: github.head_ref == 'codex/disc-physical-equation-check-20261209-1da18'
+    # Later evidence-only controller commits must not repeat the immutable producer.
+    if: github.head_ref == 'codex/disc-physical-equation-check-20261209-1da18' && github.event.pull_request.head.sha == '33186ea158397852b0c0f7de5123300bf8104abc'
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
