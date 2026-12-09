@@ -3,6 +3,7 @@ module
 public import JainFirst.NativeStripShiftMass
 public import JainFirst.StripCompactnessHamiltonianArea
 import all JainFirst.StripCompactnessRescaling
+import all JainFirst.StripBubbleAccounting
 import all JainFirst.Floer.Strip
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
@@ -116,6 +117,7 @@ theorem interiorMassWindow_subset (k : ℕ) :
   intro z hz
   obtain ⟨hl,hr⟩ := interiorMassWindow_slab k hz
   have hpos : 0 < 1 / ((k : ℝ) + 2) := by positivity
+  change 0 < z.im ∧ z.im < 1
   exact ⟨hpos.trans_le hl,by linarith⟩
 
 /-- The interior compact windows exhaust the actual full geometric strip energy. -/
@@ -124,7 +126,7 @@ theorem tendsto_interiorMassWindow
     Tendsto (fun k ↦ ∫ z in interiorMassWindow k, v.complexDensity z) atTop (𝓝 v.energy) := by
   let δ (k : ℕ) : ℝ := 1 / ((k : ℝ) + 2)
   have hδ : Tendsto δ atTop (𝓝 0) := by
-    simpa only [δ, one_div] using tendsto_inv_atTop_zero.comp
+    simpa only [δ, one_div, Function.comp_def] using tendsto_inv_atTop_zero.comp
       (tendsto_atTop_add_const_right atTop (2 : ℝ) tendsto_natCast_atTop_atTop)
   have hleft : Tendsto (fun k : ℕ ↦ -((k : ℝ) + 1)) atTop atBot :=
     tendsto_neg_atTop_atBot.comp
@@ -148,7 +150,7 @@ theorem tendsto_interiorMassWindow
     _ = ∫ z in interiorMassWindow k, v.complexDensity z := by
       apply setIntegral_congr_fun (interiorMassWindow_compact k).measurableSet
       intro z hz
-      exact (indicator_of_mem (interiorMassWindow_subset k hz) _).symm
+      rw [Strip.complexDensity, indicator_of_mem (interiorMassWindow_subset k hz)]
 
 /-- A nonstationary strip has positive mass on one compact slab strictly
 between the original boundary lines. -/
@@ -158,7 +160,7 @@ theorem exists_positive_interior_mass
       (∀ z ∈ K, δ ≤ z.im ∧ z.im ≤ 1 - δ) ∧
       0 < ∫ z in K, v.complexDensity z := by
   obtain ⟨k,hk⟩ := ((tendsto_interiorMassWindow v).eventually
-    (gt_mem_nhds (v.energy_pos_of_nonstationary_hamiltonian hv))).exists
+    (lt_mem_nhds (v.energy_pos_of_nonstationary_hamiltonian hv))).exists
   exact ⟨interiorMassWindow k,1 / ((k : ℝ) + 2),interiorMassWindow_compact k,
     by positivity,fun z hz ↦ interiorMassWindow_slab k hz,hk⟩
 

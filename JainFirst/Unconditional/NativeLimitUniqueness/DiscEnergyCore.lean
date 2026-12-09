@@ -4,6 +4,7 @@ public import JainFirst.Unconditional.DiscCollarPreglueCloseness.CoreReadback
 public import JainFirst.Unconditional.DiscCollarPreglueCloseness.ExteriorMass
 public import JainFirst.NativeStripShiftMass
 public import JainFirst.Unconditional.NativeLimitUniqueness.DiscCompactConvergence
+import all JainFirst.StripBubble2Separation
 
 /-!
 # Energy capture on the same native disc reading
@@ -138,7 +139,8 @@ theorem physicalDisc_coreMass_tendsto
   refine hmass.congr fun n ↦ ?_
   have hC : IsCompact (boundaryAffine upper 0 (scale n) '' K) := by
     apply hK.image
-    cases upper <;> unfold boundaryAffine <;> fun_prop
+    exact continuous_iff_continuousAt.2 fun z ↦
+      (hasDerivAt_boundaryAffine upper 0 (scale n) z).continuousAt
   have hset : affineFootprint (node n : ℂ) 1
         (boundaryAffine upper 0 (scale n) '' K) =
       boundaryAffine upper (node n) (scale n) '' K := by
@@ -146,11 +148,11 @@ theorem physicalDisc_coreMass_tendsto
     constructor
     · rintro ⟨y, ⟨ζ, hζ, rfl⟩, rfl⟩
       refine ⟨ζ, hζ, ?_⟩
-      simpa only [one_smul, add_comm, zero_add] using
+      simpa only [one_smul, add_comm, zero_add, add_zero] using
         (boundaryAffine_add_node upper 0 (node n) (scale n) ζ).symm
     · rintro ⟨ζ, hζ, rfl⟩
       refine ⟨boundaryAffine upper 0 (scale n) ζ, ⟨ζ, hζ, rfl⟩, ?_⟩
-      simpa only [one_smul, add_comm, zero_add] using
+      simpa only [one_smul, add_comm, zero_add, add_zero] using
         boundaryAffine_add_node upper 0 (node n) (scale n) ζ
   simpa only [u, hset] using (w n).longitudinalShift_mass (node n) hC.measurableSet
 
@@ -197,7 +199,8 @@ theorem physicalDisc_exteriorMass_small
   let C (n : ℕ) := boundaryAffine upper (node n) (scale n) '' K k
   have hc (n : ℕ) : IsCompact (C n) := by
     apply ((isCompact_closedBall (0 : ℂ) radius).inter_left hClosed).image
-    cases upper <;> change Continuous (fun z : ℂ ↦ _) <;> unfold boundaryAffine <;> fun_prop
+    exact continuous_iff_continuousAt.2 fun z ↦
+      (hasDerivAt_boundaryAffine upper (node n) (scale n) z).continuousAt
   have hin (n : ℕ) : C n ⊆
       closedBall (boundaryAffine upper (node n) 1 0) (scale n * radius) := by
     rintro z ⟨ζ, hζ, rfl⟩

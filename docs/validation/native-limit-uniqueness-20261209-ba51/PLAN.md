@@ -21,7 +21,7 @@ The second implementation checkpoint reconstructs the six comparison mechanisms 
 - DiscFaces, DiscNative: the affine comparison determines the original integral class, marked quotient and designated native disc face.
 - DiscStripExclusion, DiscStrip, MixedNative: a positive interior strip window remains outside every shrinking boundary disc ball; this excludes interior/disc and broken/disc limits of the same original sequence.
 
-These are source checkpoints until the full fresh strict build and exhaustive audit succeed. DiscCompactConvergence and DiscCompareCore have fresh local compiler evidence; the other scopes have no acceptance yet. Assembly and Main now state and prove all six comparisons on the original classwise carrier, with direct stage/base/trine consumers. These final modules are still source drafts pending full compiler and axiom verification.
+These are source checkpoints until the full fresh strict build and exhaustive audit succeed. Nine implementation modules now have fresh strict local receipts with matching current source and imported artifact hashes. See local-evidence/index.json for exact scopes; the native interfaces and complete action still have no acceptance. Assembly and Main now state and prove all six comparisons on the original classwise carrier, with direct stage/base/trine consumers. These final modules are still source drafts pending full compiler and axiom verification.
 
 The released prior drafts and receipts were not present in the accessible checkouts or on main. Their historical handoff carries no compiler credit. Published native strip/disc convergence and disc-core analysis are reused with attribution in imports.
 

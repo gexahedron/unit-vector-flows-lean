@@ -33,7 +33,7 @@ theorem ordinary_compactMassReadback
     {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
     (G : Graph V E) (φ : ∀ v, Fin 3 ≃ G.Incident v)
     {stage : Finset E} {A : StripData (sphereProductForm (Dart E))} :
-    CompactMassReadback A G.vertexConstraint (edgeStage stage) := by
+    CompactMassReadback A G.vertexConstraint (Pairwise.edgeStage stage) := by
   intro i o i' o' w v h K hK hKS
   exact Pairwise.NativeOrdinarySliceCoverage.tendsto_ordinary_compactBodyMass_of_values
     G φ w v h K hK hKS

@@ -3,6 +3,7 @@ module
 public import JainFirst.Unconditional.NativeLimitUniqueness.DiscOverlap
 public import JainFirst.Unconditional.NativeLimitUniqueness.Density
 public import JainFirst.StripBubble2Separation
+import all JainFirst.StripBubble2Separation
 
 /-!
 # A genuine strip profile cannot be a pure disc limit

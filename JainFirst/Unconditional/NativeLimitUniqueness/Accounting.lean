@@ -2,6 +2,8 @@ module
 
 public import JainFirst.Unconditional.NativeLimitUniqueness.Density
 public import JainFirst.StableExtraction2Accounting
+import all JainFirst.StripBubble2Separation
+import all JainFirst.StripCompactnessRescaling
 
 /-!
 # Every competing strip is paid for by the same native energy
@@ -113,7 +115,7 @@ theorem exists_frequently_bounded_centre
   classical
   by_contra hMatch
   have hEscape (i : ι) : Tendsto (fun n ↦ |b n - c i n|) atTop atTop := by
-    apply tendsto_atTop.2
+    apply Filter.tendsto_atTop.2
     intro R
     exact (not_frequently.1 (fun hf ↦ hMatch ⟨i,R,hf⟩)).mono
       fun n hn ↦ (lt_of_not_ge hn).le

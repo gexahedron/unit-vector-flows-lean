@@ -300,7 +300,11 @@ theorem broken_reading_unique
     · exact hA₀
     · exact hA₁
   have hE : Tendsto (fun n ↦ (w n).energy) atTop (𝓝 (∑ j, (uAll j).energy)) := by
-    simpa only [Fintype.sum_bool,uAll,add_comm] using hEU
+    have hsum : (∑ j, (uAll j).energy) = u₀.energy + u₁.energy := by
+      rw [Fintype.sum_bool]
+      exact add_comm _ _
+    rw [hsum]
+    exact hEU
   have hMatch {ii oo : HamiltonianChord A L₀ L₁} (v : Strip A ii oo)
       (b : ℕ → ℝ) (hv : v.Nonstationary)
       (hB : ∀ K : Set Point, IsCompact K → K ⊆ closedStrip →
@@ -327,6 +331,8 @@ theorem broken_reading_unique
           (eventually_gt_atTop (Q + R)),
           (hGapA.comp hρ.tendsto_atTop).eventually (eventually_ge_atTop (0 : ℝ))]
           with n hn horder
+        change Q + R < b₁ (ρ n) - b₀ (ρ n) at hn
+        change 0 ≤ a₁ (ρ n) - a₀ (ρ n) at horder
         have hl : -R ≤ b₀ (ρ n) - a₁ (ρ n) := (abs_le.1 (hρR n)).1
         cases j
         · change Q < |b₁ (ρ n) - a₀ (ρ n)|
@@ -348,6 +354,8 @@ theorem broken_reading_unique
           (eventually_gt_atTop (Q + R)),
           (hGapA.comp hρ.tendsto_atTop).eventually (eventually_ge_atTop (0 : ℝ))]
           with n hn horder
+        change Q + R < b₁ (ρ n) - b₀ (ρ n) at hn
+        change 0 ≤ a₁ (ρ n) - a₀ (ρ n) at horder
         have hr : b₁ (ρ n) - a₀ (ρ n) ≤ R := (abs_le.1 (hρR n)).2
         cases j
         · change Q < |b₀ (ρ n) - a₀ (ρ n)|

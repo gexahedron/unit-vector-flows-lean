@@ -92,11 +92,11 @@ theorem physicalDisc_positiveCore
     have H := tendsto_integral_closedBall_nat (hI.integrable_indicator hClosed.measurableSet)
     simpa only [mass, K, setIntegral_indicator hClosed.measurableSet,
       integral_indicator hClosed.measurableSet, inter_comm, harea] using H
-  obtain ⟨k, hk⟩ := (hEx.eventually_gt_const (half_lt_self hpos)).exists
+  obtain ⟨k, hk⟩ := (hEx.eventually (lt_mem_nhds (half_lt_self hpos))).exists
   have hCore := physicalDisc_coreMass_tendsto hω he he' w upper node scale hscale hscale₀ hv hval hjet
     ((isCompact_closedBall (0 : ℂ) ((k : ℝ) + 1)).inter_left hClosed) inter_subset_left
   refine ⟨(k : ℝ) + 1, by positivity, ?_⟩
-  filter_upwards [hCore.eventually_gt_const hk] with n hn
+  filter_upwards [hCore.eventually (lt_mem_nhds hk)] with n hn
   apply hn.le.trans
   apply setIntegral_mono_set (w n).integrable_complexDensity.integrableOn
     (Eventually.of_forall (w n).complexDensity_nonneg)
