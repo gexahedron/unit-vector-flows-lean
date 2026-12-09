@@ -97,7 +97,7 @@ The following hashes bind the nine implementation origins actually reviewed: six
 | `JainFirst/Unconditional/ContinuationNativeClassLocalConstancy/RegularWitnessReadback.lean` | `b33764cad59b44e1c1b505ea15cb4257fed7625490d2b6f32445120e3cea8c21` |
 | `JainFirst/Unconditional/ContinuationNativeClassLocalConstancy/RegularWitnessMoving.lean` | `d843d4e38202734dc2772924972568bc5ecb5770c9ef3b84238ace41394bf0a4` |
 | `JainFirst/Unconditional/ContinuationClassLocalConstancy/Topology.lean` | `d7ffb30303cb86f6a3d23032cf5d06279f88de49b428d63ea45e6ee7c54276ce` |
-| `JainFirst/Unconditional/ContinuationClassLocalConstancy/Main.lean` | `2ea113d702b4bc4a0703dae1647da316ffb5809e6ae9cb8e6d52fc195aa716a8` |
+| `JainFirst/Unconditional/ContinuationClassLocalConstancy/Main.lean` | `39ada836de54d8469c543ff7af668e629c22298814a809424bfc704fc2483e71` |
 | `JainFirst/Unconditional/ContinuationClassLocalConstancy/Consumer.lean` | `8703eb6c95ae1c080795218ae402717024ab949b2cc2b9fc243eb041457eb630` |
 
 ## Independent audit-source review
@@ -111,6 +111,11 @@ Audit-source SHA-256: `9e80eed21c8e9142db00b5a5e9aec4fa66dbc9918c2f1cac5e58b0305
 Hosted run `48210042921`, source `9e874c92bfd40f0614241dcffc3ab97f6e5df4b6`, failed during the incremental build of `Topology.lean`. It reported an unresolved `BraneData` name, the class-definition reducibility warning for `nativeTopology`, and three proof-local `letI` style warnings. The compiler's accompanying `declaration uses sorry` message belongs to failed elaboration recovery; it is not an accepted proof or an admitted source declaration. No fresh owned-root receipts or successful exhaustive audit were produced by this run, and it supplies no theorem acceptance.
 
 The independently reviewed repair opens the original `NativeInterface.V2` namespace containing `BraneData`, marks the same `nativeTopology` definition `@[instance_reducible]`, and changes only the three proof-local `letI` declarations to `let _`. Every public statement, original predicate, map, parameter, class and hypothesis remains unchanged, including the two statement-level topology `letI` bindings. No warning gate is disabled. The updated Topology fingerprint above binds this repair; all other reviewed implementation and audit sources are unchanged. Fresh compilation and artifact acceptance for the repaired source remain pending.
+
+
+## Subsequent comparison-binder repair
+
+The later compiler-feedback repair in `Main.lean` renames the comparison binder `K` to `comparison`. An independent comparison of the original Main source and the source at `52e62d976bb9dafdf5b386d2dfc2e9340a3254d7` found exactly 29 complete-identifier replacements and no other changes. All nine cases retain the same selected families, parameters, original native fibres, complete chords and installed class readbacks. This is a binder-name repair with no changed mathematical statement, hypothesis, selection or proof route. The updated Main fingerprint above binds that source. Run `48215450485` is checking the repaired source; fresh compilation, exhaustive audit and independent artifact acceptance remain pending. This addendum grants no theorem acceptance.
 
 ## Review conclusion
 
