@@ -1,0 +1,89 @@
+--- reviewed-before.py
++++ reviewed-after.py
+@@ -43,9 +43,9 @@
+ 
+ # Root fills these only after actual independent acceptance and publication of
+ # the exact accepted report plus complete, reviewed v3 manifest at this parent.
+-APPROVED_PARENT = None
++APPROVED_PARENT = "3adb8bdc5c2ea91fd6484e4f4bf11093d039cb51"
+ ACCEPTED_REPORT_SHA256 = "45c79ef4b0bf7584685f78efe42575fdc3bd43ba9b5eabc66f242c5dd4d2157d"
+-MANIFEST_SHA256 = None
++MANIFEST_SHA256 = "2afdaee948a34b0477649170079d352180f6eb6f938f22c52d219b57c15ef682"
+ 
+ 
+ def require(ok, message):
+@@ -230,6 +230,56 @@
+                 and re.fullmatch("[0-9a-f]{64}", part["sha256"]),
+                 "Manifest raw part path, order, exact size or SHA256 is invalid")
+     return parts
++
++
++def graft_raw_tree(git, parent_tree, part_blobs):
++    """Rebuild only raw's ancestry, retaining every other entry by object ID.
++
++    Direct ls-tree reads inspect tree entries only. --missing permits preserved
++    objects that are intentionally absent from this partial clone; no index or
++    whole-tree object-completeness check is introduced.
++    """
++    prefix = BASE + "/raw/"
++    require(set(part_blobs) == {prefix + f"provider-compact.zip.part-{i:05d}" for i in range(PART_COUNT)},
++            "Tree graft is outside the exact635 raw paths")
++    require(all(re.fullmatch("[0-9a-f]{40}", oid) for oid in part_blobs.values()),
++            "Invalid verified raw Git blob identity")
++    valid_modes = {b"040000": b"tree", b"100644": b"blob", b"100755": b"blob",
++                   b"120000": b"blob", b"160000": b"commit"}
++
++    def direct(tree):
++        entries = {}
++        if tree is None:
++            return entries
++        for record in filter(None, git("ls-tree", "-z", tree).split(b"\0")):
++            metadata, name = record.split(b"\t", 1)
++            mode, kind, oid = metadata.split()
++            require(name and b"/" not in name and name not in entries
++                    and valid_modes.get(mode) == kind and re.fullmatch(b"[0-9a-f]{40}", oid),
++                    "Invalid, duplicate or unsupported direct Git tree entry")
++            entries[name] = (mode, kind, oid, record)
++        return entries
++
++    def descend(tree, components):
++        entries = direct(tree)
++        if components:
++            name = components[0].encode("ascii")
++            previous = entries.get(name)
++            require(previous is None or previous[:2] == (b"040000", b"tree"),
++                    "Raw ancestry collides with a non-directory Git entry")
++            child = descend(previous[2].decode() if previous else None, components[1:])
++            record = b"040000 tree " + child.encode() + b"\t" + name
++            entries[name] = (b"040000", b"tree", child.encode(), record)
++        else:
++            for path, oid in sorted(part_blobs.items()):
++                name = path[len(prefix):].encode("ascii")
++                require(name not in entries, "An original raw path exists; tree graft cannot overwrite it")
++                record = b"100644 blob " + oid.encode() + b"\t" + name
++                entries[name] = (b"100644", b"blob", oid.encode(), record)
++        body = b"".join(entry[3] + b"\0" for entry in entries.values())
++        return git("mktree", "--missing", "-z", data=body).decode().strip()
++
++    return descend(parent_tree, (BASE + "/raw").split("/"))
+ 
+ 
+ def publish(temp, token, controller):
+@@ -288,15 +338,14 @@
+         total += len(data)
+     require(total == ZIP_BYTES and joined.hexdigest() == ZIP_SHA256,
+             "Ordered v3 parts do not reconstruct the exact original provider ZIP")
+-    git("read-tree", APPROVED_PARENT)
+     for index, part in enumerate(parts):
+         path = BASE + "/" + part["path"]
+         data = (temp / f"part-{index:05d}").read_bytes()
+         require(sha(data) == part["sha256"], "Part changed before Git object creation")
+         oid = git("hash-object", "-w", "--no-filters", "--stdin", data=data).decode().strip()
+         require(oid == actual_blobs[path], "Git transformed the exact raw bytes")
+-        git("update-index", "--add", "--cacheinfo", f"100644,{oid},{path}")
+-    tree = git("write-tree").decode().strip()
++    parent_tree = git("rev-parse", APPROVED_PARENT + "^{tree}").decode().strip()
++    tree = graft_raw_tree(git, parent_tree, actual_blobs)
+     raw_diff = git("diff-tree", "--no-commit-id", "--no-renames", "--name-status", "-r", "-z", APPROVED_PARENT, tree)
+     fields = raw_diff.decode().split("\0")
+     require(fields[-1] == "" and len(fields[:-1]) == PART_COUNT * 2, "Not exactly635 new raw-file changes")

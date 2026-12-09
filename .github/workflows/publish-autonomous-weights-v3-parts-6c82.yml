@@ -1,0 +1,44 @@
+name: Reviewed original autonomous weights v3 raw parts (6c82)
+
+on:
+  push:
+    branches: ['evidence/autonomous-weights-6c82-v3-raw-publisher']
+    paths:
+      - '.github/workflows/publish-autonomous-weights-v3-parts-6c82.yml'
+      - 'tools/lean/publish_autonomous_weights_v3_parts_6c82.py'
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: autonomous-weights-v3-raw-publisher-6c82
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/evidence/autonomous-weights-6c82-v3-raw-publisher' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out the immutable reviewed raw publisher
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          persist-credentials: false
+          sparse-checkout: |
+            tools/lean/publish_autonomous_weights_v3_parts_6c82.py
+            .github/workflows/publish-autonomous-weights-v3-parts-6c82.yml
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Require actual accepted-report, manifest and parent pins
+        run: python3 controller/tools/lean/publish_autonomous_weights_v3_parts_6c82.py --check-config
+      - name: Preserve only the exact635 reviewed v3 raw parts on the owned PR branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 controller/tools/lean/publish_autonomous_weights_v3_parts_6c82.py
