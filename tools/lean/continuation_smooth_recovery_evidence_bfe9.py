@@ -61,7 +61,7 @@ owners, audits = set(spec['roots']), set(spec['audits'])
 expected_roots = owners | audits
 assert owners == {
     'JainFirst.Unconditional.ContinuationSmoothRecovery.' + suffix
-    for suffix in ('Weak', 'Interior', 'Boundary', 'Ends', 'Interfaces')
+    for suffix in ('Weak', 'Interior', 'Boundary', 'Ends', 'Interfaces', 'Compact', 'Moving', 'Paper', 'Consumer')
 } and audits == {'JainFirst.Unconditional.ContinuationSmoothRecovery.Audit'}, 'Unexpected primary contribution scope'
 assert len(expected_roots) == len(spec['roots']) + len(spec['audits'])
 assert sorted(expected_roots) == binding['owned_roots']

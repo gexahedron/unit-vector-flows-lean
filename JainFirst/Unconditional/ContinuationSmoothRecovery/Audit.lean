@@ -10,9 +10,17 @@ import all JainFirst.Unconditional.ContinuationSmoothRecovery.Interior
 import all JainFirst.Unconditional.ContinuationSmoothRecovery.Boundary
 import all JainFirst.Unconditional.ContinuationSmoothRecovery.Ends
 import all JainFirst.Unconditional.ContinuationSmoothRecovery.Interfaces
+public import JainFirst.Unconditional.ContinuationSmoothRecovery.Compact
+import all JainFirst.Unconditional.ContinuationSmoothRecovery.Compact
+public import JainFirst.Unconditional.ContinuationSmoothRecovery.Moving
+import all JainFirst.Unconditional.ContinuationSmoothRecovery.Moving
+public import JainFirst.Unconditional.ContinuationSmoothRecovery.Paper
+import all JainFirst.Unconditional.ContinuationSmoothRecovery.Paper
+public import JainFirst.Unconditional.ContinuationSmoothRecovery.Consumer
+import all JainFirst.Unconditional.ContinuationSmoothRecovery.Consumer
 import Lean
 
-/-! Exhaustive actual-origin, public-type, kind and recursive-axiom audit of every owned implementation module in the designated native-limit uniqueness contribution. All private and generated declarations are included by module ownership. -/
+/-! Exhaustive actual-origin, public-type, kind and recursive-axiom audit of every owned implementation module in the designated continuation smooth recovery contribution. All private and generated declarations are included by module ownership. -/
 
 open Lean Elab Command
 
@@ -45,11 +53,27 @@ run_cmd do
       (`JainFirst.Unconditional.ContinuationBreakingFrames.FramedSectionAt.full_boundary_of_centre, "theorem"),
       (`JainFirst.Unconditional.ContinuationBreakingFrames.NegativeBreakingFrames.full_boundary, "theorem"),
       (`JainFirst.Unconditional.ContinuationBreakingFrames.PositiveBreakingFrames.full_boundary, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationSmoothRecovery.Compact, #[
+      (`JainFirst.Unconditional.ContinuationSmoothRecovery.CompactSmoothRecovery, "definition"),
+      (`JainFirst.Unconditional.ContinuationSmoothRecovery.compactSmoothRecovery, "theorem"),
+      (`JainFirst.Unconditional.ContinuationSmoothRecovery.compactSmoothRecovery_of_nondegenerateEnd, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationSmoothRecovery.Moving, #[
+      (`JainFirst.Unconditional.ContinuationSmoothRecovery.MovingSmoothRecovery, "definition"),
+      (`JainFirst.Unconditional.ContinuationSmoothRecovery.movingSmoothRecovery_of_geometry, "theorem"),
+      (`JainFirst.Unconditional.ContinuationSmoothRecovery.selectedMovingSmoothRecovery, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationSmoothRecovery.Paper, #[
+      (`JainFirst.Unconditional.ContinuationSmoothRecovery.PaperSmoothRecovery, "definition"),
+      (`JainFirst.Unconditional.ContinuationSmoothRecovery.paperSmoothRecovery_of_nonnegative, "theorem"),
+      (`JainFirst.Unconditional.ContinuationSmoothRecovery.paperSmoothRecovery, "theorem"),
+      (`JainFirst.Unconditional.ContinuationSmoothRecovery.retainedPaperSmoothRecovery, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationSmoothRecovery.Consumer, #[
+      (`JainFirst.Unconditional.ContinuationSmoothRecovery.FamilySmoothRecovery.recover_coherent_states, "theorem"),
+      (`JainFirst.Unconditional.ContinuationSmoothRecovery.FamilySmoothRecovery.recover_coherent_states_of_ball, "theorem")]),
     (`JainFirst.Unconditional.ContinuationSmoothRecovery.Interfaces, #[
       (`JainFirst.Unconditional.ContinuationSmoothRecovery.RecoveredMap, "inductive"),
       (`JainFirst.Unconditional.ContinuationSmoothRecovery.FamilySmoothRecovery, "definition")])]
-  unless scopes.size == 5 do
-    throwError "Continuation smooth recovery must audit exactly 5 implementation origins"
+  unless scopes.size == 9 do
+    throwError "Continuation smooth recovery must audit exactly 9 implementation origins"
   let kindOf : ConstantInfo → String := fun info ↦
     match info with
     | .axiomInfo _ => "axiom"
@@ -138,8 +162,8 @@ run_cmd do
       ("private", toJson originPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"CONTINUATION_SMOOTH_RECOVERY_ORIGIN {originSummary.compress}"
-  unless checkedPublic.size == 10 do
-    throwError "Continuation smooth recovery must audit exactly 10 required public heads"
+  unless checkedPublic.size == 22 do
+    throwError "Continuation smooth recovery must audit exactly 22 required public heads"
   let summary := Json.mkObj [
     ("origins", toJson checkedOwners.size),
     ("declarations", toJson declarationCount),
