@@ -1,5 +1,7 @@
 # Nearby continuation coordinates: mathematical source review
 
+> Final acceptance at source `95dbf685145cff27685b7b7686850f3c06427dc4`: all 19 roots passed fresh strict checks; the complete 199-declaration audit and independent original-artifact/contract reviews passed. See the [mathematical report](../../../blueprint/evidence/continuation-nearby-coordinates-5f89.md) and [bound acceptance](../../../blueprint/evidence/continuation-nearby-coordinates-5f89.json). The chronological reviews below retain their original checkpoint statuses, including failed diagnostic runs; those historical pending statements are superseded by this final acceptance.
+
 ## Status and reviewer scope
 
 **Source-contract review only; compiler, exhaustive axiom, exact-source and

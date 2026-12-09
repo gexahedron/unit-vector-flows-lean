@@ -1,0 +1,54 @@
+name: Publish exact continuation live catalogue mirror 577a
+
+on:
+  push:
+    branches: [codex/continuation-class-local-constancy-20261209-577a]
+    paths:
+      - 'blueprint/evidence/continuation-class-constancy-577a/sync_atomic_catalogue.mjs'
+      - '.github/workflows/continuation-catalogue-publisher-577a.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: continuation-catalogue-publisher-577a
+  cancel-in-progress: false
+
+jobs:
+  publish-reviewed-catalogue-blob:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /blueprint/evidence/continuation-class-constancy-577a/sync_atomic_catalogue.mjs
+            /.github/workflows/continuation-catalogue-publisher-577a.yml
+      - uses: actions/checkout@v4
+        with:
+          ref: 882162860f0228ff481d764d82603b4e04aa02b3
+          path: .catalogue-frozen-577a
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /blueprint/atomic/catalogue.json
+            /blueprint/milestones.json
+            /blueprint/evidence/continuation-class-constancy-577a/original-action.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify the exact one-record repair and create its unreferenced Git blob
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node blueprint/evidence/continuation-class-constancy-577a/sync_atomic_catalogue.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: continuation-catalogue-577a-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .catalogue-publication-577a/receipt.json
+          include-hidden-files: true
+          retention-days: 30
+          if-no-files-found: error

@@ -6,6 +6,30 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 
 Lean formalization of *S²-flows on bridgeless graphs*.
 
+<!-- BEGIN continuation-class-local-constancy-577a -->
+The original continuation class is locally constant for all nine required paper
+continuation cases at the same retained regular parameter, with the original
+datum, positive weight, full chord paths, native topology and moving boundary
+tracks. The result holds on the complete native fibre and restricts to index one
+of the actual retained Fredholm derivative. One application of the original
+regularity selector supplies the common parameter for every problem fixed in advance.
+
+Six existing geometric modules are reused unchanged; the new Topology/Main/Consumer
+attachment contributes eleven public theorems and four definitions. All ten
+implementation/audit roots passed fresh strict compilation. Independent complete
+evidence review verified 60 compiled companions, 236 originating declarations
+(including 150 private declarations), 23 complete public types and only
+`propext`, `Classical.choice`, and `Quot.sound`.
+
+The original action is **Formalized**. Its corrected prerequisite list uses the
+accepted regularity selector and fixed-K label inclusion. The broader relative
+moving-label construction keeps its separate open obligation. The original
+statement and assumptions are preserved, and manuscript review found no mismatch.
+[Proof and scope](blueprint/evidence/continuation-class-constancy-577a/proof-map.md) ·
+[Accepted complete evidence](blueprint/evidence/continuation-class-constancy-577a/accepted/README.md) ·
+[Manuscript and endpoint review](blueprint/evidence/continuation-class-constancy-577a/endpoint-convention-review.md).
+<!-- END continuation-class-local-constancy-577a -->
+
 <!-- BEGIN actual-collared-class-c70e -->
 The actual collared continuation class is now identified for the same retained
 strip, full-product collar, endpoint charts, literal caps and exhausting cuts.
@@ -178,7 +202,9 @@ The six witness fields remain stage, square, baseNonempty, baseZero, replaceEdge
 
 ## Blueprint and verification
 
-The displayed blueprint contains **791 atomic actions and 2338 arrows**, the full prerequisite closure of target: **600 Formalized, 186 Open and 5 Conditional**. The [complete source audit](blueprint/evidence/complete-source-audit.md) reviewed every one of the 536 previously active actions, repaired hypotheses and selected-data dependencies, and preserved 13 unnecessary or superseded actions outside the active graph. The original 208 bundled cards, 235 earlier archived records and all source files remain preserved. Every active statement and input list is bound to its source review. A proved implication with supplied native-recovery hypotheses is not native recovery existence. The audit followed the pull through `65f9f04`; it did not perform a fresh whole-project Lean replay. Earlier contribution paragraphs retain the counts and scopes at their recorded verification checkpoints.
+The displayed blueprint contains **791 atomic actions and 2337 arrows**, the full prerequisite closure of target: **605 Formalized, 180 Open and 6 Conditional**. The [complete source audit](blueprint/evidence/complete-source-audit.md) reviewed every one of the 536 previously active actions, repaired hypotheses and selected-data dependencies, and preserved 13 unnecessary or superseded actions outside the active graph. The original 208 bundled cards, 235 earlier archived records and all source files remain preserved. Every active statement and input list is bound to its source review. A proved implication with supplied native-recovery hypotheses is not native recovery existence. The audit followed the pull through `65f9f04`; it did not perform a fresh whole-project Lean replay. Earlier contribution paragraphs retain the counts and scopes at their recorded verification checkpoints.
+
+The nearby continuation-coordinate action is now formalized for all nine original paper constructors and both breaking directions, using the same positive weight, complete endpoint paths, preglue and retained frames. The proof recovers a state in the original weighted source, tube region and core, with exact compactified-map equality and the original coordinate-value bound. All 19 roots passed fresh strict compilation; the exhaustive audit covers 199 declarations, including 121 private declarations and all 41 required public heads, with only the standard three recursive axioms. The [mathematical report](blueprint/evidence/continuation-nearby-coordinates-5f89.md) records the source, independent reviews and durably published original build evidence. This promotes one action; phase-slice, gluing and final-conjecture obligations retain their separate statuses.
 
 The preceding Formalization49 integration preserved GitHub through `61b30d2417465264995cbba23d56892df0d94870`. All 81 newly incoming Lean sources are preserved byte for byte; all 65 incoming implementation origins join the 55 new trine implementation origins in the exhaustive audit. Existing contributor sources remain unchanged. The delivered producer selected replay records exact source/import/toolchain fingerprints, artifact hashes and clean dependency pins.
 

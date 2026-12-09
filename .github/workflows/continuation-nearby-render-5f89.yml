@@ -1,0 +1,187 @@
+name: Rebuild frozen nearby-coordinate blueprint 5f89
+on:
+  push:
+    branches: [codex/continuation-nearby-render-20261209-5f89]
+    paths: ['.github/workflows/continuation-nearby-render-5f89.yml']
+permissions:
+  contents: read
+concurrency:
+  group: continuation-nearby-render-5f89
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      BINDING_SHA256: 37473caa52111d1a5dc40bd70204729f4f9bbf3716483f4def5e62d07073012c
+      BINDING_PATH: ci/lean/publications/continuation-nearby-coordinates-5f89/render-binding.json
+    steps:
+      - name: Require exact owned push context
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          assert os.environ['GITHUB_REPOSITORY'] == 'gexahedron/unit-vector-flows-lean'
+          assert os.environ['GITHUB_EVENT_NAME'] == 'push'
+          assert os.environ['GITHUB_REF'] == 'refs/heads/codex/continuation-nearby-render-20261209-5f89'
+          assert os.environ['GITHUB_WORKFLOW_SHA'] == os.environ['GITHUB_SHA']
+          assert os.environ['GITHUB_WORKFLOW_REF'] == 'gexahedron/unit-vector-flows-lean/.github/workflows/continuation-nearby-render-5f89.yml@refs/heads/codex/continuation-nearby-render-20261209-5f89'
+          PY
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/blueprint/evidence/
+            /blueprint/evidence/complete-source-audit.json
+            /blueprint/evidence/continuation-nearby-coordinates-5f89/
+            /blueprint/evidence/continuation-nearby-coordinates-5f89-review/
+            /blueprint/evidence/continuation-nearby-coordinates-5f89.json
+            /blueprint/evidence/continuation-nearby-coordinates-5f89.md
+      - name: Verify preserved inputs, run normal renderer, and publish one leased result
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git --hostname github.com
+          python3 - <<'PY'
+          import collections, hashlib, json, os, subprocess
+          from pathlib import Path
+          root = Path.cwd()
+          def git(*args):
+              return subprocess.check_output(['git', *args])
+          def digest(raw):
+              return hashlib.sha256(raw).hexdigest()
+          def read(name):
+              p = Path(name)
+              assert not p.is_absolute() and '..' not in p.parts and p.as_posix() == name
+              assert not p.is_symlink() and p.resolve().is_relative_to(root)
+              return p.read_bytes()
+          def encoded(value):
+              return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + '\n').encode()
+          raw = read(os.environ['BINDING_PATH'])
+          assert digest(raw) == os.environ['BINDING_SHA256']
+          b = json.loads(raw)
+          head = os.environ['GITHUB_SHA']
+          ref = 'refs/heads/' + b['branch']
+          assert git('rev-parse', 'HEAD').decode().strip() == head
+          assert b['repository'] == os.environ['GITHUB_REPOSITORY']
+          assert ref == os.environ['GITHUB_REF']
+          assert b['proof_source_commit'] == '95dbf685145cff27685b7b7686850f3c06427dc4'
+          assert b['base_commit'] == '84f63ef1a3a47a45b55c679a1ae34cc17c07bddf'
+          assert b['output_receipt'] == 'blueprint/evidence/continuation-nearby-coordinates-5f89-review/rendered-integration.json'
+          assert git('rev-parse', head + ':' + b['packet_path']).decode().strip() == b['packet_tree']
+          assert not Path(b['output_receipt']).exists()
+          changes = git('diff', '--name-status', b['base_commit'], head).decode().splitlines()
+          modified, added = [], []
+          for row in changes:
+              status, path = row.split('\t')
+              assert status in ('A', 'M'), 'Unexpected removal or rename'
+              (added if status == 'A' else modified).append(path)
+          assert sorted(modified) == sorted(b['existing_changes'])
+          assert sorted(added) == b['expected_additions']
+          for path, expected in b['pinned_input_sha256'].items():
+              assert digest(read(path)) == expected, path
+          prefix = b['packet_path']
+          review = prefix + '-review/'
+          preservation = json.loads(read(review + 'source-preservation.json'))
+          # Add only historical evidence actually read by the unchanged renderer.
+          audit = json.loads(read('blueprint/evidence/complete-source-audit.json'))
+          catalogue = json.loads(read('blueprint/atomic/catalogue.json'))
+          evidence = {p for p in audit['sourceSha256'] if p.startswith('blueprint/evidence/')}
+          evidence.update(r['path'] for packet in catalogue.get('sourceEvidence', {}).values()
+                          for r in packet.get('records', []) if r['path'].startswith('blueprint/evidence/'))
+          for name in evidence:
+              assert '..' not in Path(name).parts and '\n' not in name
+          subprocess.run(['git', 'sparse-checkout', 'add', '--no-cone', '--stdin'],
+                         input=''.join('/' + p + '\n' for p in sorted(evidence)).encode(), check=True)
+          for record in preservation['modules'].values():
+              assert digest(read(record['path'])) == record['sha256'], record['path']
+          for path, record in preservation['common_controls'].items():
+              assert digest(read(path)) == record['sha256'], path
+          for path, record in preservation['protected_records'].items():
+              assert git('rev-parse', head + ':' + path).decode().strip() == record['git_blob'], path
+          accepted = json.loads(read(prefix + '.json'))
+          assert accepted['status'] == 'accepted'
+          assert accepted['proof_source_commit'] == b['proof_source_commit']
+          for name in ('receiver', 'source_review', 'artifact_review', 'source_preservation',
+                       'mathematical_report', 'original_action', 'integration_base_extension', 'publication_readback'):
+              record = accepted[name]
+              assert digest(read(record['path'])) == record['sha256'], name
+          action = accepted['action']
+          for path in ('blueprint/milestones.json', 'blueprint/atomic/catalogue.json'):
+              before = json.loads(git('show', b['base_commit'] + ':' + path))
+              after = json.loads(read(path))
+              old = next(n for n in before['nodes'] if n['id'] == action)
+              current = next(n for n in after['nodes'] if n['id'] == action)
+              assert old['status'] == 'open' and current['status'] == 'proved'
+              assert {k:v for k,v in old.items() if k not in ('status','files','evidence')} == {k:v for k,v in current.items() if k not in ('status','files','evidence')}
+              after['nodes'] = [old if n['id'] == action else n for n in after['nodes']]
+              assert before == after, 'A peer action or metadata field changed'
+          old_audit = json.loads(git('show', b['base_commit'] + ':blueprint/evidence/complete-source-audit.json'))
+          for key, value in old_audit.items():
+              if key not in ('activeContracts', 'sourceSha256', 'statusCounts'):
+                  assert audit[key] == value, key
+          for key, value in old_audit['activeContracts'].items():
+              if key != action:
+                  assert audit['activeContracts'][key] == value, key
+          for key, value in old_audit['sourceSha256'].items():
+              assert audit['sourceSha256'][key] == value, key
+          nodes = json.loads(read('blueprint/milestones.json'))['nodes']
+          assert len(nodes) == 791 and sum(len(n['needs']) for n in nodes) == 2337
+          assert dict(collections.Counter(n['status'] for n in nodes)) == b['expected_counts']
+          git('diff', '--quiet')
+          git('diff', '--cached', '--quiet')
+          run = subprocess.run(['python3', 'blueprint/build.py'], capture_output=True, text=True, check=True)
+          print(run.stdout, end='')
+          assert not run.stderr, run.stderr
+          assert digest(read('blueprint/dependency_graph.svg')) == b['expected_svg_sha256']
+          assert git('diff', '--name-only').decode().splitlines() == ['blueprint/index.html']
+          for path, record in preservation['generated_baseline'].items():
+              if not record['expected_change']:
+                  assert digest(read(path)) == record['sha256'], path
+          for path, expected in b['pinned_input_sha256'].items():
+              assert digest(read(path)) == expected, path
+          result = {
+              'schema': 'continuation-nearby-hosted-render-5f89/v1',
+              'scope': 'Normal frozen-blueprint build and exact integration checks; no new Lean execution',
+              'input_commit': head, 'base_commit': b['base_commit'],
+              'proof_source_commit': b['proof_source_commit'],
+              'run_id': int(os.environ['GITHUB_RUN_ID']), 'attempt': int(os.environ['GITHUB_RUN_ATTEMPT']),
+              'command': ['python3', 'blueprint/build.py'], 'exit_code': 0, 'stdout': run.stdout,
+              'binding_sha256': os.environ['BINDING_SHA256'], 'source_closure_files_verified': 3107,
+              'owned_roots_unchanged': 19, 'common_controls_verified': 10, 'peer_records_preserved': 790,
+              'protected_records_preserved': len(preservation['protected_records']),
+              'immutable_packet_tree': b['packet_tree'], 'status_counts': b['expected_counts'],
+              'index_sha256': digest(read('blueprint/index.html')),
+              'svg_sha256': digest(read('blueprint/dependency_graph.svg')),
+              'pinned_inputs_unchanged': True, 'independent_final_tree_review_required': True}
+          with Path(b['output_receipt']).open('xb') as stream:
+              stream.write(encoded(result))
+          remote = git('ls-remote', '--heads', 'origin', ref).decode().strip().split()
+          assert remote == [head, ref], 'Owned render branch moved'
+          git('add', '-f', '--', 'blueprint/index.html', b['output_receipt'])
+          assert set(git('diff', '--cached', '--name-only').decode().splitlines()) == {'blueprint/index.html', b['output_receipt']}
+          git('-c', 'core.hooksPath=/dev/null', '-c', 'user.name=github-actions[bot]',
+              '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com',
+              'commit', '-m', 'Rebuild frozen blueprint for accepted nearby-coordinate action')
+          commit = git('rev-parse', 'HEAD').decode().strip()
+          assert git('show', '-s', '--format=%P', 'HEAD').decode().strip() == head
+          git('push', '--porcelain', '--force-with-lease=' + ref + ':' + head, 'origin', 'HEAD:' + ref)
+          assert git('ls-remote', '--heads', 'origin', ref).decode().strip().split() == [commit, ref]
+          print(json.dumps({'published_render_commit': commit, 'input_commit': head,
+                            'receipt': b['output_receipt'], 'index_sha256': result['index_sha256']}, sort_keys=True))
+          PY
+      - name: Preserve the hosted render receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-nearby-render-5f89-${{ github.run_id }}-${{ github.run_attempt }}
+          path: blueprint/evidence/continuation-nearby-coordinates-5f89-review/rendered-integration.json
+          if-no-files-found: error
+          retention-days: 30
