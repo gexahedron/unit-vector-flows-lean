@@ -1,0 +1,173 @@
+{
+  "schema": "continuation-equation-continuity-independent-review-recovery-v1",
+  "reviewer": "/root/equation_transport",
+  "date": "2026-12-09",
+  "report_kind": "NEW recovery report reconstructed after the workspace went offline; not the original JSON bytes",
+  "verdict": "Independent source review supports the checkpoint 13 FramesJetsExterior repair. Exact reconstructed source matches the previously reviewed SHA256; no mathematical obligation is weakened. This report supplies no fresh Lean acceptance.",
+  "original_review": {
+    "filename": "checkpoint13-independent-frames-jets-exterior-review-830f.json",
+    "recorded_sha256": "eeba8706a747998e64e2e6d48dc7819db2cae3e5f959b49be86d2c97447936d5",
+    "original_json_bytes_available": false,
+    "reproduced_original_report_hash_claimed": false,
+    "basis": "The substantive findings and hash binding survive in the conversation record. This new report reconstructs those findings and adds fresh remote-source/hash verification."
+  },
+  "original_author_report": {
+    "filename": "checkpoint13-frames-jets-exterior-repairs-830f.json",
+    "recorded_sha256": "1c27bc57d6a33c46cd1cfb7524c0c96ef1a651dbabb3a6d5824553b6619c5f4b"
+  },
+  "root": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsExterior.lean",
+  "before_sha256": "3a38b9ecbe9c9a594f59c2409b371ce338144a0cb350941e83d7de7899aff391",
+  "after_sha256": "b6a439e3083bcc4b1ebeb4ba303302800ee53de5fa873857b7cf468ee52f681b",
+  "fresh_recovery_verification": {
+    "repository": "gexahedron/unit-vector-flows-lean",
+    "ref": "837501dbf39f4a85f05af7cc29f2b91072bc5145",
+    "fetched_git_blob_sha": "cc39351c37c7b833ff222d773066765a2631100a",
+    "encoding": "utf-8",
+    "method": "Fetched the exact checkpoint 12 source through github_fetch_file, recomputed its SHA256 in memory, applied only the previously reviewed textual delta, and recomputed the candidate SHA256.",
+    "before_hash_matches_archived_checked_source": true,
+    "after_hash_matches_previous_independent_review": true,
+    "all_22_declaration_headers_recompared_equal": true,
+    "all_6_data_definitions_recompared_byte_equal": true,
+    "options_and_local_instance_attributes_recompared_equal": true,
+    "no_filesystem_copy_used": true,
+    "no_Lean_process_started": true
+  },
+  "archived_diagnostic_binding": {
+    "run_id": "48253134480",
+    "checked_pr_head": "837501dbf39f4a85f05af7cc29f2b91072bc5145",
+    "checked_integration": "e2d49e981308c654d49591a657297e0a7661d484",
+    "recorded_log_sha256": "0c01aab11a273e02325ca91870c208766dad874f53a5a1b1a886cb15897bece6",
+    "error_lines": [
+      88,
+      92,
+      109,
+      137,
+      221,
+      231,
+      235,
+      249
+    ],
+    "provenance": "These diagnostic bindings were checked during the original independent review and are recovered from that review's conversation record; the log was not freshly fetched for this recovery report."
+  },
+  "unchanged_headers": [
+    "negativeCompactBaseFeatures",
+    "negativeBeyondJet",
+    "negativeCentralJet",
+    "negativeBaseFeatures_beyond",
+    "negativeBaseFeatures_central",
+    "negativeFeatureJet_beyond",
+    "negativeFeatureJet_central",
+    "continuous_negativeLeftAlignment",
+    "continuous_negativeRightAlignment",
+    "tendstoUniformlyOn_negativeBeyondJet",
+    "tendstoUniformlyOn_negativeCentralJet",
+    "positiveCompactBaseFeatures",
+    "positiveCentralJet",
+    "positiveBeyondJet",
+    "positiveBaseFeatures_central",
+    "positiveBaseFeatures_beyond",
+    "positiveFeatureJet_central",
+    "positiveFeatureJet_beyond",
+    "continuous_positiveLeftAlignment",
+    "continuous_positiveRightAlignment",
+    "tendstoUniformlyOn_positiveCentralJet",
+    "tendstoUniformlyOn_positiveBeyondJet"
+  ],
+  "unchanged_data_definitions": [
+    "negativeCompactBaseFeatures",
+    "negativeBeyondJet",
+    "negativeCentralJet",
+    "positiveCompactBaseFeatures",
+    "positiveCentralJet",
+    "positiveBeyondJet"
+  ],
+  "substantive_findings": [
+    {
+      "topic": "Negative exterior shift",
+      "original_supplier": "NegativeBreakingPreglueAtLength.beyond",
+      "original_formula": "stripMap (negativeBreakingPreglue C w u R) z = stripMap u.map (z + (R, 0))",
+      "normalized_argument": "(z.1 + R, z.2)",
+      "finding": "The explicit Prod.ext proof uses the original addition projection identities and add_zero. It only rewrites the pair argument. The negative exterior remains u(s+R,t), with the original threshold."
+    },
+    {
+      "topic": "Positive exterior shift",
+      "original_supplier": "PositiveBreakingPreglueAtLength.beyond",
+      "original_formula": "stripMap (positiveBreakingPreglue C w u R) z = stripMap u.map (z - (R, 0))",
+      "normalized_argument": "(z.1 + -R, z.2)",
+      "finding": "The explicit Prod.ext proof uses the original subtraction projection identities, sub_zero and sub_eq_add_neg. The diagnostic's z + -(R,0) was produced by the previous failed simplification; the original field is subtraction. The positive exterior remains u(s-R,t)."
+    },
+    {
+      "topic": "Four original frame-matrix formulas",
+      "suppliers": [
+        "NegativeCompactFrames.features_frame_beyond",
+        "NegativeCompactFrames.features_frame_central",
+        "PositiveCompactFrames.features_frame_central",
+        "PositiveCompactFrames.features_frame_beyond"
+      ],
+      "finding": "The proofs still use the same stored features_eq and features_frame_* equalities. The added simp-only lists expose stripMap, the original coordinatewise StripProductTransport.matrixMap, ContinuousMap.prod_eval and cobordismFixedBoundaryFeature. Their definitions give exactly the matrix argument required by baseFeatures_eq_exteriorReadout, at the same fixed midpoint and in the original multiplication order. No transport or frame is reselected."
+    },
+    {
+      "topic": "Two central first-jet conclusions",
+      "finding": "Adding negativeCentralJet or positiveCentralJet to the final simp-only list unfolds the already-defined, byte-unchanged zero-shift readout. featureJet still contains the value and full fderivWithin on the closed strip. readoutFirstJet still includes the full continuous-linear-map chain rule. Neither derivative direction nor any part of the jet is discarded."
+    }
+  ],
+  "retained_alignment_table": [
+    {
+      "region": "negative beyond",
+      "piece": "u",
+      "shift": "+R",
+      "transport": "Tu",
+      "alignment": "leftAlign"
+    },
+    {
+      "region": "negative central",
+      "piece": "w",
+      "shift": "0",
+      "transport": "Tw",
+      "alignment": "rightAlign"
+    },
+    {
+      "region": "positive central",
+      "piece": "w",
+      "shift": "0",
+      "transport": "Tw",
+      "alignment": "leftAlign"
+    },
+    {
+      "region": "positive beyond",
+      "piece": "u",
+      "shift": "-R",
+      "transport": "Tu",
+      "alignment": "rightAlign"
+    }
+  ],
+  "original_defining_sources_reviewed_pre_outage": [
+    "JainFirst/Unconditional/ContinuationBreakingPreglue/Main.lean",
+    "JainFirst/Unconditional/ContinuationBreakingFrames/Assembly.lean",
+    "JainFirst/Floer/V4/PairExistence/StripProductTransport.lean",
+    "JainFirst/Floer/StripDomain.lean",
+    "JainFirst/Pairwise/CobordismFixedBoundaryCompactTube.lean",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsFeatures.lean",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/FramesBackground.lean",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsReadout.lean",
+    "Mathlib/Topology/ContinuousMap/Basic.lean"
+  ],
+  "new_direct_defining_imports": [
+    "JainFirst.Floer.V4.PairExistence.StripProductTransport",
+    "JainFirst.Floer.StripDomain"
+  ],
+  "contract_preserved": [
+    "Same original negative and positive matched pairs and continuation datum.",
+    "Same original weight, trace planes, section family and fixed coefficient data.",
+    "Same neck thresholds and exterior inequalities.",
+    "Same certified transports, fixed midpoint, exterior alignments and multiplication order.",
+    "Same complete first-jet/readout conclusions and uniform convergence statements."
+  ],
+  "new_assumptions": false,
+  "weakened_obligations": false,
+  "fresh_Lean": false,
+  "compiler_acceptance_claimed": false,
+  "resource_improvement_claimed": false,
+  "write_scope": "Only an unattached UTF-8 Git blob for this new report. No source, commit, tree or ref is changed by the reviewer.",
+  "required_followup": "Root may include this blob in the recovery checkpoint. Hosted strict/fresh compilation and exhaustive axiom gates remain required for proof acceptance."
+}

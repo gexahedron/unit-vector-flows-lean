@@ -148,15 +148,15 @@ private theorem negativeMovingFeatures_apply (R : ℝ) (hR : T.start ≤ R) (q :
         ((q.2 : ℝ), incl (planarGaugePullbackCenter W forward
           (negativeBreakingPreglue C w u R) q),
           movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field R hR).matrixMap q)))) := by
-  have he := T.features_eq R hR
+  have he := DFunLike.congr_fun (T.features_eq R hR) q
   apply Prod.ext
-  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).1) he
+  · exact congrArg Prod.fst he
   apply Prod.ext
-  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).2.1) he
+  · exact congrArg (fun v ↦ v.2.1) he
   apply Prod.ext
-  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).2.2.1) he
+  · exact congrArg (fun v ↦ v.2.2.1) he
   apply Prod.ext
-  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).2.2.2.1) he
+  · exact congrArg (fun v ↦ v.2.2.2.1) he
   exact T.features_frame R hR q
 
 include hFormula
@@ -216,15 +216,15 @@ private theorem positiveMovingFeatures_apply (R : ℝ) (hR : T.start ≤ R) (q :
         ((q.2 : ℝ), incl (planarGaugePullbackCenter W forward
           (positiveBreakingPreglue C w u R) q),
           movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field R hR).matrixMap q)))) := by
-  have he := T.features_eq R hR
+  have he := DFunLike.congr_fun (T.features_eq R hR) q
   apply Prod.ext
-  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).1) he
+  · exact congrArg Prod.fst he
   apply Prod.ext
-  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).2.1) he
+  · exact congrArg (fun v ↦ v.2.1) he
   apply Prod.ext
-  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).2.2.1) he
+  · exact congrArg (fun v ↦ v.2.2.1) he
   apply Prod.ext
-  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).2.2.2.1) he
+  · exact congrArg (fun v ↦ v.2.2.2.1) he
   exact T.features_frame R hR q
 
 include hFormula

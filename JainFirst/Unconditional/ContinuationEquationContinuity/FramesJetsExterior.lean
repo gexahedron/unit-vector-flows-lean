@@ -2,6 +2,8 @@ module
 
 public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesActual
 public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsBound
+import all JainFirst.Floer.V4.PairExistence.StripProductTransport
+import all JainFirst.Floer.StripDomain
 
 /-!
 # Actual exterior first jets of compact continuation breakings
@@ -85,11 +87,16 @@ theorem negativeBaseFeatures_beyond (R : Ici T.start) {z : Point}
           stripMap (straightTransportFeatures C u.map ⟨T.spliced.Tu⟩) (z.1 + R, z.2)) := by
   apply baseFeatures_eq_exteriorReadout C T.flow (w.map (mid, mid)) u.map
     ⟨T.spliced.Tu⟩ _ _ _ (R : ℝ) hz
-  · simpa only [Prod.fst_add, Prod.snd_add, add_zero] using
+  · have hshift : z + ((R : ℝ), 0) = (z.1 + (R : ℝ), z.2) := by
+      apply Prod.ext
+      · simp only [Prod.fst_add]
+      · simp only [Prod.snd_add, add_zero]
+    simpa only [hshift] using
       (T.preglue_at.at_length R R.property).beyond z hz hfar
   · have h := T.features_frame_beyond R R.property z hz hfar
     rw [T.features_eq R R.property] at h
-    exact h
+    simpa only [stripMap, StripProductTransport.matrixMap, ContinuousMap.prod_eval,
+      cobordismFixedBoundaryFeature] using h
 
 theorem negativeBaseFeatures_central (R : Ici T.start) {z : Point}
     (hz : z ∈ Floer.closedStrip) (hfar : -((R : ℝ) / 2) + 1 ≤ z.1) :
@@ -106,7 +113,8 @@ theorem negativeBaseFeatures_central (R : Ici T.start) {z : Point}
   · exact (T.preglue_at.at_length R R.property).central z hz hfar
   · have h := T.features_frame_central R R.property z hz hfar
     rw [T.features_eq R R.property] at h
-    exact h
+    simpa only [stripMap, StripProductTransport.matrixMap, ContinuousMap.prod_eval,
+      cobordismFixedBoundaryFeature] using h
 
 /-- The actual full jet agrees with the beyond formula on the open exterior. -/
 theorem negativeFeatureJet_beyond (R : Ici T.start) {z : Point}
@@ -134,7 +142,7 @@ theorem negativeFeatureJet_central (R : Ici T.start) {z : Point}
     (isOpen_lt continuous_const continuous_fst)
     (fun z hz hfar ↦ by simpa only [add_zero, Prod.mk.eta] using
       negativeBaseFeatures_central T R hz hfar.le) hz hfar
-  simpa only [add_zero, Prod.mk.eta] using h
+  simpa only [negativeCentralJet, add_zero, Prod.mk.eta] using h
 
 /-- No neck-continuity premise is imposed on the left alignment: it follows
 from the retained canonical formula and actual preglue continuity. -/
@@ -218,7 +226,8 @@ theorem positiveBaseFeatures_central (R : Ici T.start) {z : Point}
   · exact (T.preglue_at.at_length R R.property).central z hz hfar
   · have h := T.features_frame_central R R.property z hz hfar
     rw [T.features_eq R R.property] at h
-    exact h
+    simpa only [stripMap, StripProductTransport.matrixMap, ContinuousMap.prod_eval,
+      cobordismFixedBoundaryFeature] using h
 
 theorem positiveBaseFeatures_beyond (R : Ici T.start) {z : Point}
     (hz : z ∈ Floer.closedStrip) (hfar : (R : ℝ) / 2 + 1 ≤ z.1) :
@@ -228,11 +237,16 @@ theorem positiveBaseFeatures_beyond (R : Ici T.start) {z : Point}
           stripMap (straightTransportFeatures C u.map ⟨T.spliced.Tu⟩) (z.1 + -(R : ℝ), z.2)) := by
   apply baseFeatures_eq_exteriorReadout C T.flow (w.map (mid, mid)) u.map
     ⟨T.spliced.Tu⟩ _ _ _ (-(R : ℝ)) hz
-  · simpa only [Prod.fst_sub, Prod.snd_sub, sub_zero, sub_eq_add_neg] using
+  · have hshift : z - ((R : ℝ), 0) = (z.1 + -(R : ℝ), z.2) := by
+      apply Prod.ext
+      · simp only [Prod.fst_sub, sub_eq_add_neg]
+      · simp only [Prod.snd_sub, sub_zero]
+    simpa only [hshift] using
       (T.preglue_at.at_length R R.property).beyond z hz hfar
   · have h := T.features_frame_beyond R R.property z hz hfar
     rw [T.features_eq R R.property] at h
-    simpa only [sub_eq_add_neg] using h
+    simpa only [stripMap, StripProductTransport.matrixMap, ContinuousMap.prod_eval,
+      cobordismFixedBoundaryFeature, sub_eq_add_neg] using h
 
 theorem positiveFeatureJet_central (R : Ici T.start) {z : Point}
     (hz : z ∈ Floer.closedStrip) (hfar : z.1 < (R : ℝ) / 2 - 1) :
@@ -246,7 +260,7 @@ theorem positiveFeatureJet_central (R : Ici T.start) {z : Point}
     (isOpen_lt continuous_fst continuous_const)
     (fun z hz hfar ↦ by simpa only [add_zero, Prod.mk.eta] using
       positiveBaseFeatures_central T R hz hfar.le) hz hfar
-  simpa only [add_zero, Prod.mk.eta] using h
+  simpa only [positiveCentralJet, add_zero, Prod.mk.eta] using h
 
 theorem positiveFeatureJet_beyond (R : Ici T.start) {z : Point}
     (hz : z ∈ Floer.closedStrip) (hfar : (R : ℝ) / 2 + 1 < z.1) :

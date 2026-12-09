@@ -107,7 +107,11 @@ theorem negativeMovingCore_beyond (R : Ici T.start) {z : Point} (hz : z ∈ Floe
         stripMap (movingTransportFeatures u.map ⟨T.Tu⟩) (z.1 + R, z.2)) := by
   apply Prod.ext
   · have h := (T.preglue_at.at_length R R.property).beyond z hz hfar
-    exact congrArg incl (by simpa only [Prod.fst_add, Prod.snd_add, add_zero] using h)
+    have hshift : z + ((R : ℝ), 0) = (z.1 + (R : ℝ), z.2) := by
+      apply Prod.ext
+      · simp only [Prod.fst_add]
+      · simp only [Prod.snd_add, add_zero]
+    exact congrArg incl (by simpa only [hshift] using h)
   · funext i
     exact T.frame_beyond R R.property i z hz hfar
 
@@ -209,7 +213,11 @@ theorem positiveMovingCore_beyond (R : Ici T.start) {z : Point} (hz : z ∈ Floe
         stripMap (movingTransportFeatures u.map ⟨T.Tu⟩) (z.1 - R, z.2)) := by
   apply Prod.ext
   · have h := (T.preglue_at.at_length R R.property).beyond z hz hfar
-    exact congrArg incl (by simpa only [Prod.fst_sub, Prod.snd_sub, sub_zero] using h)
+    have hshift : z - ((R : ℝ), 0) = (z.1 - (R : ℝ), z.2) := by
+      apply Prod.ext
+      · simp only [Prod.fst_sub]
+      · simp only [Prod.snd_sub, sub_zero]
+    exact congrArg incl (by simpa only [hshift] using h)
   · funext i
     exact T.frame_beyond R R.property i z hz hfar
 
