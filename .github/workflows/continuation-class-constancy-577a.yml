@@ -19,7 +19,7 @@ permissions:
 
 # Preserve useful dependency progress even when a newer source revision arrives.
 concurrency:
-  group: continuation-class-constancy-577a-${{ github.ref }}
+  group: continuation-class-constancy-577a-${{ github.ref }}-portable-v1
   cancel-in-progress: false
 
 jobs:
@@ -66,6 +66,14 @@ jobs:
           key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}-constancy577a
           restore-keys: |
             lean-v1-${{ steps.cache-key.outputs.key }}-
+      - name: Restore the pinned official main checkpoint on an Actions cache miss
+        id: portable
+        if: steps.cache.outputs.cache-matched-key == ''
+        timeout-minutes: 30
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORED_ACTIONS_CACHE_KEY: ${{ steps.cache.outputs.cache-matched-key }}
+        run: python3 tools/lean/continuation_class_constancy_577a_bootstrap.py
       - name: Restore locked package sources and official mathlib cache
         run: |
           lake --keep-toolchain env true
@@ -84,6 +92,7 @@ jobs:
         if: always() && steps.plan.outcome == 'success' && steps.build.outcome != 'skipped'
         env:
           RESTORED_CACHE_KEY: ${{ steps.cache.outputs.cache-matched-key }}
+          PORTABLE_RESTORE_OUTCOME: ${{ steps.portable.outcome }}
           PLANNED_CACHE_KEY: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}-constancy577a
         run: |
           python3 tools/lean/continuation_class_constancy_577a_evidence.py \

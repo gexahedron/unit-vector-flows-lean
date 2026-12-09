@@ -36,16 +36,39 @@ evaluation corollaries are not part of this action's implementation roots.
 
 ## New attachment
 
-The new `ContinuationClassLocalConstancy` modules will give the native-topology
-local-constancy statement and attach it to all nine existing `PaperContinuation`
-constructors through their existing `PaperFamilyRegular` witness. The same
-regular parameter is used throughout. An independent consumer will retain the
-actual class and complete endpoints explicitly.
+`Topology.lean` states local constancy in the topology induced by the original
+compactified map and restricts it continuously to the original native subfibres.
+`Main.lean` attaches this result to all nine existing `PaperContinuation`
+constructors through their existing `PaperFamilyRegular` witness, retaining the
+same datum, weight, auxiliary parameter and complete chord paths. Its moving
+case uses the literal installed `retainedK_coefficientClass` in both directions.
+
+The independently authored `Consumer.lean` supplies the exact represented-state
+index-one restriction, with the original retained Fredholm derivative and all
+regularity-witness clauses. Its common-parameter theorem calls the original
+selector once and keeps that one output parameter for both regularity and class
+constancy. The moving consumer fixes the original feature space and branes,
+and exposes literal map, full-end and physical-density readbacks.
+
+The source-bound independent mathematical review is recorded in
+`mathematical-review.md`; it reports no manuscript mismatch. The prospective
+dependency correction in `dependency-review.md` replaces the broader relative
+moving-label prerequisite by the accepted regular-parameter selection actually
+used here. It preserves the original statement and assumptions and the final
+theorem's complete ancestor set. No graph or status change has yet been made.
 
 ## Verification and limits
 
 Exact-source fresh compilation, exhaustive actual-origin/recursive-axiom audit,
-and independent original-contract and evidence review are required. No blueprint
-status promotion is made by this source checkpoint. No moving family, relative
+and independent original-contract and evidence review are required. The audit
+has nine implementation origins and 23 required public heads, including private
+and generated declarations in its recursive axiom scan. These are source scopes;
+actual compiler success and resulting declaration counts remain pending.
+
+The exact proof source was saved at `647d8755a4e4811a06c4ddab0114c98cdc3bf9b8`;
+hosted run `48206271986`, attempt 1, checks that source. The independent reviews
+and executable artifact checker were saved at
+`02ac70d0b21e670236168008ee17d8d07458c1be` without changing the Lean source.
+No blueprint status promotion is made by these checkpoints. No moving family, relative
 homotopy, continuation index, energy bound, compactification, phase slice or disc
 gluing result is claimed. Any inherited family/label contract remains explicit.

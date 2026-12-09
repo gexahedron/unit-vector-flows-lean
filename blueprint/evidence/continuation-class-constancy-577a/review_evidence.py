@@ -47,6 +47,16 @@ AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 CONFIGS = ("lean-toolchain", "lakefile.toml", "lake-manifest.json")
 TOOLS = ("tools/lean/ci.py", "tools/lean/lean_gate.py",
          "tools/lean/continuation_class_constancy_577a_evidence.py", WORKFLOW)
+BOOTSTRAP = "tools/lean/continuation_class_constancy_577a_bootstrap.py"
+PORTABLE_FILES = ("run.json", "artifacts.json", "artifact.json", "checkpoint.json",
+                  "download.log", "restore-command.json", "restore.log", "receipt.json")
+BASELINE_RUN = 48169698680
+BASELINE_SOURCE = "8dff0128950400292d98f16e584be93e058ac31e"
+BASELINE_ARTIFACT = 16223281123
+BASELINE_ZIP_SHA = "c2d351c71d4fe6482ae076447b46f9e58688d7022c5d13c359dcbd321bcb581f"
+BASELINE_ARCHIVE_SHA = "3d6f3eb2457059362a4cea43697333472e2b4df61c75aff7db2b14aab979b051"
+BASELINE_ABI = "46bc52e7df9951794fac271d46a5013a"
+BASELINE_COMPILER = "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
 UNCHANGED = dict(zip(ORIGINS[:6], (
     "65c2d78b8aa76afb70139b6ee78d032819546a4d3b322e2929594c0c186d99b1",
     "489d9b797a053a12aa5ef326ce329c12a6beac9f914d4801b82a997cb18e4f69",
@@ -208,12 +218,22 @@ def packet(args):
             <= 384 * 1024**2, "Incorrect uncompressed byte total")
     expected_sources = {"source/" + module_path(m) for m in ROOTS} | {
         "source/" + p for p in (*CONFIGS, *TOOLS, CONTRIBUTION)}
+    has_bootstrap = subprocess.run(["git", "cat-file", "-e", f"{args.commit}:{BOOTSTRAP}"],
+        cwd=args.repo, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+    require(has_bootstrap == ("portable_restore" in manifest),
+            "Portable-evidence variant does not match the independently fixed Git source")
+    if has_bootstrap:
+        expected_sources.add("source/" + BOOTSTRAP)
+        require(type(manifest["portable_restore"].get("used")) is bool,
+                "Portable restore must state whether it was used")
     expected_outputs = {"run/strict/" + m.replace(".", "/") + ext
                         for m in ROOTS for ext in COMPANIONS}
     expected_run = {"run/" + x for x in
                     ("plan.json", "summary.json", "strict-results.json", "strict-inherited.json")}
     expected_run |= {"run/logs/" + x for x in
                      ("incremental.log", "fresh-driver.log", *(m + ".log" for m in ROOTS))}
+    if manifest.get("portable_restore", {}).get("used"):
+        expected_run |= {"portable-bootstrap/" + p for p in PORTABLE_FILES}
     require(set(observed) == expected_sources | expected_outputs | expected_run,
             "Packet has missing or extra source, receipt, log, or owned-output files")
     return manifest, contents, observed, sha(compressed)
@@ -387,9 +407,111 @@ def receipts(args, manifest, data, inventory):
                 require(path in borrowed and borrowed[path]["sha256"] == digest,
                         "Actual borrowed input disagrees with complete inherited inventory")
     return {"fresh_roots": len(records), "fresh_output_companions": 10 * len(COMPANIONS),
+            "remote_repository_path": remote_repo,
             "compiler_sha256": identity["compiler_sha256"], "compiler_version": identity["compiler_version"],
             "owned_import_reuses": owned_reuse, "borrowed_inventory_entries": len(borrowed),
             "actual_import_hash_entries": sum(len(r["imports_sha256"]) for r in records), "abi_key": abi}
+
+
+def portable_restore(args, manifest, data, compiler):
+    """Verify cache provenance without pretending to rehash its absent 3.6GB payload."""
+    if "portable_restore" not in manifest:
+        return {"used": False, "reason": "original-source-without-portable-bootstrap"}
+    block = manifest["portable_restore"]
+    cache_key = manifest["cache_provenance"]["restored_actions_cache_key"]
+    if block["used"] is False:
+        require(cache_key and block == {"used": False, "reason": "matched-actions-cache",
+                "actions_cache_matched_key": cache_key, "cache_binary_files_included": False},
+                "Unused portable bootstrap does not have a real matched compatible Actions cache")
+        return block
+    require(not cache_key and args.baseline_run_json and args.baseline_artifact_json,
+            "Portable restore requires a cache miss and separately obtained official baseline metadata")
+    prefix = "portable-bootstrap/"
+    run, listing, artifact, marker, command, receipt = (js(data[prefix + p]) for p in
+        ("run.json", "artifacts.json", "artifact.json", "checkpoint.json", "restore-command.json", "receipt.json"))
+    authority_run, authority_artifact = read_json(args.baseline_run_json), read_json(args.baseline_artifact_json)
+    expected_run = {"id": BASELINE_RUN, "run_attempt": 1, "head_sha": BASELINE_SOURCE,
+                    "head_branch": "main", "event": "push", "path": ".github/workflows/lean-ci.yml",
+                    "status": "completed", "conclusion": "success"}
+    for candidate in (run, authority_run):
+        require(all(candidate.get(k) == v for k, v in expected_run.items())
+                and all(candidate.get(k, {}).get("full_name") == REPOSITORY
+                        for k in ("repository", "head_repository")),
+                "Portable checkpoint run disagrees with independently pinned official authority")
+    expected_artifact = {"id": BASELINE_ARTIFACT, "name": "lean-checkpoint-1", "expired": False,
+                         "size_in_bytes": 3599096777, "digest": "sha256:" + BASELINE_ZIP_SHA}
+    expected_producer = {"id": BASELINE_RUN, "head_sha": BASELINE_SOURCE, "head_branch": "main",
+                         "repository_id": 1477884363, "head_repository_id": 1477884363}
+    for candidate in (artifact, authority_artifact):
+        require(all(candidate.get(k) == v for k, v in expected_artifact.items())
+                and all(candidate.get("workflow_run", {}).get(k) == v for k, v in expected_producer.items()),
+                "Portable checkpoint artifact disagrees with independently pinned official authority")
+    matches = [a for a in listing["artifacts"] if a.get("name") == "lean-checkpoint-1"]
+    require(listing["total_count"] == len(listing["artifacts"]) and matches == [artifact],
+            "Baseline artifact listing is incomplete, ambiguous or inconsistent")
+    identity = manifest["identity"]
+    expected_marker_producer = {"GITHUB_REPOSITORY": REPOSITORY, "GITHUB_RUN_ID": str(BASELINE_RUN),
+        "GITHUB_RUN_ATTEMPT": "1", "GITHUB_WORKFLOW_SHA": BASELINE_SOURCE,
+        "GITHUB_EVENT_NAME": "push", "GITHUB_SHA": BASELINE_SOURCE}
+    require(compiler["abi_key"] == BASELINE_ABI and identity["compiler_sha256"] == BASELINE_COMPILER
+            and marker["schema"] == "jain-lean-checkpoint-v1" and marker["identity"] == identity
+            and marker["source_commit"] == BASELINE_SOURCE and marker["producer"] == expected_marker_producer
+            and marker["acceptance"] == "cache-and-progress-only"
+            and len(data[prefix + "checkpoint.json"]) <= 64 * 1024**2,
+            "Original checkpoint marker is not the fixed source/producer/compatible ABI")
+    inventory = marker["files_sha256"]
+    require(len(inventory) == 101476 and all(hash_string(h) for h in inventory.values()),
+            "Original checkpoint inventory differs from the fixed producer's record")
+    for path in inventory:
+        parts = safe_path(path).parts
+        require(path.startswith("cache/" + BASELINE_ABI + "/") or
+                (len(parts) >= 3 and parts[0] == "runs" and parts[1].isdigit()),
+                "Original checkpoint marker contains an unsafe or incompatible inventory path")
+    checkpoint_hash = sha(data[prefix + "checkpoint.json"])
+    expected_receipt = {"schema": "continuation-class-constancy-portable-restore-577a/v1",
+        "status": "restored", "repository": REPOSITORY, "run_id": BASELINE_RUN, "run_attempt": 1,
+        "source_commit": BASELINE_SOURCE, "workflow_path": ".github/workflows/lean-ci.yml",
+        "artifact_id": BASELINE_ARTIFACT, "artifact_name": "lean-checkpoint-1",
+        "artifact_digest": "sha256:" + BASELINE_ZIP_SHA, "artifact_bytes": 3599096777,
+        "archive_sha256": BASELINE_ARCHIVE_SHA, "archive_bytes": 3599096419, "checkpoint_files": 101476,
+        "checkpoint_sha256": checkpoint_hash, "identity": identity, "abi_key": BASELINE_ABI,
+        "actions_cache_matched_key": "", "consumer_source_commit": args.commit,
+        "restore_exit_code": 0, "restore_log_sha256": sha(data[prefix + "restore.log"]),
+        "restore_command_sha256": sha(data[prefix + "restore-command.json"]),
+        "download_exit_code": 0, "download_log_sha256": sha(data[prefix + "download.log"]),
+        "acceptance": "dependency-cache-only-all-owned-roots-still-require-fresh-checks"}
+    require(all(receipt.get(k) == v for k, v in expected_receipt.items()),
+            "Portable restore receipt does not bind actual source/commands/logs/marker")
+    argv, repo = command["argv"], compiler["remote_repository_path"]
+    require(len(argv) == 10 and argv[1:7] ==
+            [repo + "/tools/lean/ci.py", "--repo", repo, "--state", repo + "/.lean-ci", "restore"]
+            and argv[8:] == ["--sha256", BASELINE_ARCHIVE_SHA] and command["cwd"] == repo
+            and command["exit_code"] == 0 and command["log_sha256"] == expected_receipt["restore_log_sha256"],
+            "Portable cache was not restored by the unchanged common checker at the fixed checksum")
+    executable, archive = safe_path(argv[0], absolute=True), safe_path(argv[7], absolute=True)
+    require(re.fullmatch(r"python(?:3(?:\.\d+)?)?", executable.name)
+            and archive.name == "checkpoint.tar.gz" and str(archive.parent.parent) == repo + "/.lean-ci"
+            and archive.parent.name.startswith("portable-download-577a-")
+            and receipt["download_argv"] == ["gh", "run", "download", str(BASELINE_RUN), "--repo", REPOSITORY,
+                "--name", "lean-checkpoint-1", "--dir", str(archive.parent)],
+            "Portable restore/download paths or actual download command are inconsistent")
+    require(data[prefix + "restore.log"].decode().strip() ==
+            "Restored 101476 cache/progress files; proof acceptance remains separate.",
+            "Portable restore log does not report the complete successful common-checker restore")
+    expected_block = {"used": True, "provenance_prefix": prefix, "receipt_file": prefix + "receipt.json",
+        "receipt_sha256": sha(data[prefix + "receipt.json"]), "producer_repository": REPOSITORY,
+        "producer_run_id": BASELINE_RUN, "producer_run_attempt": 1, "producer_source_commit": BASELINE_SOURCE,
+        "producer_workflow_path": ".github/workflows/lean-ci.yml", "artifact_id": BASELINE_ARTIFACT,
+        "artifact_name": "lean-checkpoint-1", "archive_sha256": BASELINE_ARCHIVE_SHA,
+        "checkpoint_sha256": checkpoint_hash, "abi_key": BASELINE_ABI, "restore_exit_code": 0,
+        "cache_binary_files_included": False}
+    require(block == expected_block, "Portable manifest block disagrees with independently checked provenance")
+    return {**expected_block, "official_run_metadata_sha256": sha(args.baseline_run_json.read_bytes()),
+            "official_artifact_metadata_sha256": sha(args.baseline_artifact_json.read_bytes()),
+            "original_checkpoint_inventory_entries": len(inventory),
+            "payload_authentication": "Exact inner archive digest/size checked by the reviewed hosted helper; "
+                "unchanged ci.py restore checked full archive inventory and ABI. The omitted payload "
+                "was not locally rehashed by this small-packet reviewer."}
 
 
 def closed_expression(raw):
@@ -595,6 +717,8 @@ def main():
         parser.add_argument("--" + name, type=Path, required=True)
     for name in ("commit", "base"):
         parser.add_argument("--" + name, required=True)
+    parser.add_argument("--baseline-run-json", type=Path)
+    parser.add_argument("--baseline-artifact-json", type=Path)
     parser.add_argument("--run-id", type=int, required=True)
     parser.add_argument("--attempt", type=int, required=True)
     args = parser.parse_args()
@@ -605,6 +729,7 @@ def main():
     manifest, data, inventory, archive_sha = packet(args)
     review = review_sources(args, manifest, data, inventory)
     compiler = receipts(args, manifest, data, inventory)
+    portable = portable_restore(args, manifest, data, compiler)
     audit = audit_rows(data)
     result = {
         "schema": "continuation-class-constancy-independent-acceptance-577a/v1", "status": "accepted",
@@ -617,7 +742,8 @@ def main():
                      "complete_inventory_files": len(inventory),
                      "uncompressed_bytes": manifest["uncompressed_bytes"]},
         "independent_checker_sha256": sha(Path(__file__).read_bytes()),
-        "mathematical_review": review, "compiler_evidence": compiler, "exhaustive_audit": audit,
+        "mathematical_review": review, "compiler_evidence": compiler,
+        "portable_dependency_restore": portable, "exhaustive_audit": audit,
         "limits": ["GitHub execution and exact tracked CI/compiler installation remain trusted infrastructure.",
                    "No borrowed dependency binaries are transported or independently recompiled here.",
                    "The full original-contract review is a separate mathematical judgment bound by source hashes."]}

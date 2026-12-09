@@ -20,6 +20,11 @@ spec = importlib.util.spec_from_file_location("jain_common_ci", HERE / "ci.py")
 ci = importlib.util.module_from_spec(spec)
 assert spec.loader is not None
 spec.loader.exec_module(ci)
+bootstrap_spec = importlib.util.spec_from_file_location(
+    "jain_constancy_bootstrap", HERE / "continuation_class_constancy_577a_bootstrap.py")
+bootstrap = importlib.util.module_from_spec(bootstrap_spec)
+assert bootstrap_spec.loader is not None
+bootstrap_spec.loader.exec_module(bootstrap)
 
 OLD_PREFIX = "JainFirst.Unconditional.ContinuationNativeClassLocalConstancy."
 MODULE_PREFIX = "JainFirst.Unconditional.ContinuationClassLocalConstancy."
@@ -43,6 +48,39 @@ def validate_contract(plan: dict, specification: dict) -> list[str]:
     if plan["roots"] != expected or plan["audits"] != specification["audits"]:
         raise ValueError("Build did not use this contribution's exact owned/audit roots")
     return expected
+
+
+def portable_provenance(state: Path, identity: dict, source_commit: str) -> tuple[dict, dict]:
+    directory = state / bootstrap.PROVENANCE_NAME
+    outcome = os.environ.get("PORTABLE_RESTORE_OUTCOME")
+    cache_key = os.environ.get("RESTORED_CACHE_KEY", "")
+    if outcome == "success":
+        if cache_key:
+            raise ValueError("Portable fallback was used despite a matched Actions cache")
+        receipt = bootstrap.read_saved_provenance(directory, identity, source_commit)
+        files = {"portable-bootstrap/" + name: directory / name
+                 for name in bootstrap.PROVENANCE_FILES}
+        block = {
+            "used": True, "provenance_prefix": "portable-bootstrap/",
+            "receipt_file": "portable-bootstrap/receipt.json",
+            "receipt_sha256": ci.digest(directory / "receipt.json"),
+            "producer_repository": receipt["repository"],
+            "producer_run_id": receipt["run_id"], "producer_run_attempt": receipt["run_attempt"],
+            "producer_source_commit": receipt["source_commit"],
+            "producer_workflow_path": receipt["workflow_path"],
+            "artifact_id": receipt["artifact_id"], "artifact_name": receipt["artifact_name"],
+            "archive_sha256": receipt["archive_sha256"],
+            "checkpoint_sha256": receipt["checkpoint_sha256"],
+            "abi_key": receipt["abi_key"], "restore_exit_code": receipt["restore_exit_code"],
+            "cache_binary_files_included": False,
+        }
+        return block, files
+    if directory.exists():
+        raise ValueError("Unexpected portable restore provenance without a successful restore step")
+    if os.environ.get("GITHUB_ACTIONS") == "true" and not (outcome == "skipped" and cache_key):
+        raise ValueError("Hosted evidence requires a matched Actions cache or verified portable fallback")
+    return {"used": False, "reason": "matched-actions-cache" if cache_key else "local-no-bootstrap",
+            "actions_cache_matched_key": cache_key, "cache_binary_files_included": False}, {}
 
 
 def main() -> None:
@@ -90,6 +128,7 @@ def main() -> None:
     identity = ci.identity(repo)
     if summary["identity"] != identity:
         raise ValueError("Build/compiler identity changed before packaging")
+    portable_restore, portable_files = portable_provenance(state, identity, source_commit)
     if summary["status"] == "strict-roots-passed-review-required":
         inherited = json.loads((run / "strict-inherited.json").read_text())
         if inherited["inputs_stable"] is not True or inherited["owned_roots"] != expected:
@@ -116,7 +155,7 @@ def main() -> None:
                 if ci.digest(run / name) != digest:
                     raise ValueError("A fresh owned output changed before packaging")
     owned = [Path(*module.split(".")) for module in expected]
-    files = {}
+    files = dict(portable_files)
     for path in sorted(run.rglob("*")):
         if path.is_symlink():
             raise ValueError(f"Evidence cannot contain symlinks: {path}")
@@ -135,7 +174,7 @@ def main() -> None:
         path = ci.module_source(repo, module)
         files["source/" + path.relative_to(repo).as_posix()] = path
     for name in (*ci.CONFIGS, "tools/lean/ci.py", "tools/lean/lean_gate.py",
-                 EXPORTER_PATH, WORKFLOW_PATH):
+                 EXPORTER_PATH, WORKFLOW_PATH, bootstrap.HELPER_PATH):
         path = repo / name
         files["source/" + name] = path
     files["source/" + contribution.relative_to(repo).as_posix()] = contribution
@@ -167,6 +206,7 @@ def main() -> None:
         "strict_results_present": (run / "strict-results.json").is_file(),
         "borrowed_inventory_present": (run / "strict-inherited.json").is_file(),
         "borrowed_dependency_files_included": False,
+        "portable_restore": portable_restore,
         "cache_provenance": {
             "abi_key": ci.abi_key(identity),
             "restored_actions_cache_key": os.environ.get("RESTORED_CACHE_KEY"),
