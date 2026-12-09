@@ -3,7 +3,9 @@
 
 The proof checkout's common ci.py / lean_gate.py are never modified.  Cache
 hydration uses their exact environment and Lake's native rehashed no-build gate.
-The later compiler build and fresh checks are the unchanged common commands.
+Only the observed eleven missing project targets and their verified 33-module
+downstream closure may need warming. The later compiler build and fresh checks
+are the unchanged common commands; partial cache coverage grants no acceptance.
 """
 from __future__ import annotations
 import argparse
@@ -12,6 +14,7 @@ import importlib.util
 import inspect
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -30,6 +33,14 @@ CONTRIBUTION = "ci/lean/contributions/autonomous-continuation-weights-6c82.json"
 TARGETS = ["JainFirst.Unconditional.CylindricalAutonomousContinuationWeights.Retained",
            "JainFirst.Unconditional.CylindricalEndBlocks.Characters"]
 NEW = {f"JainFirst.Unconditional.AutonomousContinuationWeights.{m}" for m in ("Matrix", "Consumer", "Audit")}
+OBSERVED_MISSES = {f"JainFirst.Pairwise.{m}" for m in (
+    "NativeCylindricalAlignedReadback", "NativeCylindricalAdmissibleWindowGeometry",
+    "NativeCylindricalGraphEndClasses", "NativeCylindricalEndAmbientMap",
+    "NativeCylindricalTraceSphereCoefficient", "CylindricalGraphFredholmTangents",
+    "NativeCylindricalRetainedSpectralWeight", "CobordismFixedBoundaryWeightedSideTangent",
+    "NativeCylindricalAdmissibleEndGeometry", "NativeCylindricalBrokenCharactersRemaining",
+    "HamiltonianImageNativeCounts")}
+COMPANIONS = (".olean", ".olean.server", ".olean.private", ".ilean", ".ir", ".ir.sig")
 
 
 def write(path, value):
@@ -138,17 +149,63 @@ def common_environment(repo, state, ci):
 def hydrate(repo, state, out, ci):
     source_pair(repo, ci)
     env = common_environment(repo, state, ci)
+    # Qualify all sources first. These are metadata-only Lean dependency probes.
+    command = ["lake", "env", sys.executable, str(Path(__file__).resolve()), "--repo", str(repo), "--output", str(out), "_sources"]
+    code = ci.run_logged(command, repo, env, out / "source-qualification.log")
+    if code:
+        raise SystemExit(code)
+    qualification = json.loads((out / "source-qualification.json").read_text())
+    graph = qualification["modules"]
     command = ["lake", "--no-build", "--rehash", "--no-ansi", "--wfail", "build", *[f"+{m}:olean" for m in TARGETS]]
     result = {"command": command, "proof_commit": PROOF, "acceptance": "cache-qualification-only",
+              "initial_diagnostic_run": 48201492329, "initial_diagnostic_artifact": 16237331431,
+              "initial_diagnostic_artifact_sha256": "093558c26570b00a4e459890e2806afa499a9fbdf205689bec1ebdb06e1e7fe2",
               "environment": {k: env[k] for k in ("LAKE_ARTIFACT_CACHE", "LAKE_RESTORE_ARTIFACTS", "LAKE_CACHE_DIR", "LEAN", "LEAN_SYSROOT", "LAKE_OVERRIDE_LEAN", "JAIN_REAL_LEAN", "JAIN_LEAN_JOBS", "JAIN_LEAN_MEMORY_MIB")}, "started_unix": time.time()}
     write(out / "native-hydration.json", result)
     code = ci.run_logged(command, repo, env, out / "native-hydration.log")
-    result.update(exit_code=code, finished_unix=time.time())
+    result.update(exit_code=code, finished_unix=time.time(), status="unqualified")
     write(out / "native-hydration.json", result)
+    affected = set()
     if code:
-        raise SystemExit(code)
-    command = ["lake", "env", sys.executable, str(Path(__file__).resolve()), "--repo", str(repo), "--output", str(out), "_sources"]
-    raise SystemExit(ci.run_logged(command, repo, env, out / "source-qualification.log"))
+        log = (out / "native-hydration.log").read_text()
+        building = re.findall(r"^.*? Building (JainFirst(?:\.[A-Za-z_][A-Za-z_0-9']*)*)$", log, re.M)
+        reported = re.findall(r"^- (JainFirst(?:\.[A-Za-z_][A-Za-z_0-9']*)*)$", log, re.M)
+        errors = [line for line in log.splitlines() if line.startswith("error:")]
+        if (code != 3 or len(building) != 11 or set(building) != OBSERVED_MISSES
+                or len(reported) != 11 or set(reported) != OBSERVED_MISSES
+                or errors != ["error: target is out-of-date and needs to be rebuilt"] * 11):
+            raise ValueError("Native hydration failed outside the exact observed cache-miss frontier")
+        affected = set(OBSERVED_MISSES)
+        while True:
+            more = {m for m, row in graph.items() if m not in NEW and any(d in affected for d in row["project_imports"])}
+            if more <= affected:
+                break
+            affected |= more
+        if len(affected) != 33:
+            raise ValueError("The allowed downstream warmup scope is not exactly33 existing modules")
+    existing = set(graph) - NEW
+    cached = existing - affected
+    if len(existing) != 1799 or len(cached) != (1766 if affected else 1799):
+        raise ValueError("Unexpected unaffected cached project scope")
+    outputs = {}
+    for module in sorted(cached):
+        stem = repo / ".lake/build/lib/lean" / Path(*module.split("."))
+        module_outputs = {}
+        for suffix in COMPANIONS:
+            path = stem.parent / (stem.name + suffix)
+            if not path.is_file():
+                raise ValueError(f"Uncovered output outside the allowed warmup frontier: {path}")
+            module_outputs[str(path.relative_to(repo))] = ci.digest(path)
+        outputs[module] = module_outputs
+    write(out / "cache-coverage.json", {"proof_commit": PROOF, "cache_source_commit": OLD,
+          "no_build_exit_code": code, "observed_missing_frontier": sorted(OBSERVED_MISSES) if affected else [],
+          "allowed_existing_warmup": sorted(affected), "new_owned_sources": sorted(NEW),
+          "unaffected_project_count": len(cached), "unaffected_output_sets_sha256": outputs,
+          "acceptance": "none", "note": "Partial cache coverage is a bounded optimization result. Unchanged common build and fresh eight-root checking remain required."})
+    result.update(status="bounded-partial-compatible-cache" if affected else "complete-compatible-cache",
+                  allowed_existing_warmup_count=len(affected), unaffected_project_count=len(cached))
+    write(out / "native-hydration.json", result)
+    print(f"Qualified {len(cached)} complete cached project output sets; at most{len(affected)} existing modules plus3 new owned modules may require unchanged common compilation.")
 
 
 def sources(repo, out, ci):
@@ -202,7 +259,7 @@ def sources(repo, out, ci):
         packages.append({"name": package["name"], "revision": package["rev"], "url": package["url"], "tracked_sources_clean": True})
     write(out / "source-qualification.json", {"proof_commit": PROOF, "cache_source_commit": OLD, "existing_project_count": len(seen),
           "roots": roots, "new_project_modules": sorted(NEW), "modules": graph, "packages": packages,
-          "qualification": "native source discovery; identical historical project Git blobs; locked clean package revisions; native rehashed cache hydration", "acceptance": "none"})
+          "qualification": "native source discovery; identical historical project Git blobs; locked clean package revisions; native rehashed cache coverage is recorded separately", "acceptance": "none"})
     print(f"Qualified {len(seen)} unchanged existing project sources and {len(NEW)} new owned sources; all {len(roots)} owned roots remain subject to common fresh checking.")
 
 

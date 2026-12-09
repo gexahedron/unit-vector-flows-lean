@@ -20,7 +20,7 @@ jobs:
   check:
     if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/evidence/autonomous-weights-6c82-cache-check' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     defaults:
       run:
         working-directory: proof
@@ -55,6 +55,9 @@ jobs:
           sh /tmp/elan-init.sh -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Compute the native cache identity for progress preservation
+        id: key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
       - name: Obtain the historical source tree for input comparison
         run: git -c protocol.version=2 fetch --filter=blob:none --no-tags --depth=1 origin 4f41a7ea1d547ea2f6720bb0976fc0af765f7f51
       - name: Authenticate and restore the exact successful common checkpoint
@@ -69,7 +72,7 @@ jobs:
           lake --keep-toolchain env true
           lake exe cache get
           git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
-      - name: Require native cache coverage and qualify the unchanged import closure
+      - name: Qualify sources and permit only the observed bounded cache frontier
         id: hydrate
         timeout-minutes: 10
         run: python3 ../controller/tools/lean/autonomous_weights_cached_check_6c82.py --repo . --output ../autonomous-weights-raw-6c82 hydrate
@@ -77,7 +80,7 @@ jobs:
         run: python3 tools/lean/ci.py plan --contribution ci/lean/contributions/autonomous-continuation-weights-6c82.json
       - name: Run unchanged common incremental and fresh eight-root checks
         id: build
-        timeout-minutes: 15
+        timeout-minutes: 30
         run: python3 tools/lean/ci.py build --plan .lean-ci/plan.json --fresh --jobs 1 --memory-mib 10000
       - name: Package raw fresh evidence without the borrowed cache
         id: evidence
@@ -92,3 +95,10 @@ jobs:
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
+      - name: Preserve compatible warmed native cache after raw evidence
+        if: always() && steps.key.outcome == 'success' && steps.build.outcome != 'skipped'
+        timeout-minutes: 10
+        uses: actions/cache/save@v4
+        with:
+          path: proof/.lean-ci/cache
+          key: lean-v1-${{ steps.key.outputs.key }}-${{ github.sha }}-autonomous-weights-partial-${{ github.run_attempt }}
