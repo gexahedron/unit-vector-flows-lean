@@ -15,10 +15,10 @@ import urllib.error
 import urllib.request
 
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
-BASE = "8464bfeef0d08c7354544ea2dd320af1cbb64624"
-MANIFEST_SHA = "eafbc7642dbf428791c3cd314f29a0bc34d6ad26dcce9192215035413f800fe5"
-CANDIDATE_SHA = "c3feec36ec27e5be54c9b624e14136c1ac7e3f1061b7b3718e79e821e6b3fc98"
-DIFF_REVIEW_SHA = "6491edbf8019f19499cc551460645991b15a0e6af7ad24541c51b575bb7e87b0"
+BASE = "3dac6f5d1376b76c1bbabd500161e84c55743a29"
+MANIFEST_SHA = "1ab2072067a08757974496566de959a704002e42fc907d0db8f58befb5dadd84"
+CANDIDATE_SHA = "8c6d424a4e5957bdbd8bc0394c68afc1ad279692be58cfd0b77c61b9e8107132"
+DIFF_REVIEW_SHA = "bb59a9877494065c0fff08dff5d208c5934edba9432238df50f938e21e2e44be"
 ALLOWED = {
     "blueprint/frozen_layout.json", "blueprint/index.html",
     "blueprint/evidence/complete-source-audit.json",

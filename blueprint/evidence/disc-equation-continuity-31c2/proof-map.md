@@ -97,10 +97,19 @@ the positive-scale continuity proved here.
 
 ## Acceptance boundary
 
-This document describes the intended theorem and the reviewed construction.
-Acceptance additionally requires a successful exact-source fresh build of
-the nine implementation roots and `Audit`, the exhaustive actual-origin
-declaration audit, and independent validation of the original compiler
-artifact and original contract. The draft's source and individual successful
-diagnostic modules alone do not close the action. The final acceptance record,
-when present, is authoritative for the checked source and execution details.
+The exact mathematical source `0fd6fcdf8cf404ab1b45fd589e537448ea84df43`
+passed fresh compilation of the nine implementation roots and `Audit` in run
+`48199369452`. The unchanged independent validator accepted the original
+compiler artifact, and complementary independent mathematical reviews accepted
+the complete original contract. The [acceptance record](acceptance.json) binds
+these decisions to the actual executed integration
+`8120a2aab65eb74d79555573b972817d1ce5447e`.
+
+The fresh audit observed 322 originating declarations, including 158 private
+declarations and all 44 required public heads from the nine implementation
+origins. Its recursive axiom union is exactly `propext`, `Classical.choice`
+and `Quot.sound`. The original artifact is preserved byte-for-byte through
+[checksummed parts and a verified reconstruction script](accepted-run13/README.md).
+Later integration or metadata commits are distinct from the source and
+integration actually compiled. The preserved failed attempts remain historical
+diagnostics and do not supply acceptance.
