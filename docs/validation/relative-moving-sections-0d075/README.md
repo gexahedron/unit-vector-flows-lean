@@ -53,13 +53,27 @@ The source repairs are being checked in a new fresh run. The contribution
 has not yet received executable or mathematical acceptance.
 
 The first hosted provider archive, raw receipts, complete logs and output
-hashes are recorded in the accompanying hosted-run review. The separate
-local diagnostic archive retains the earlier local failures and interruptions;
-its zero-pass status describes those local attempts only.
+hashes are recorded in the accompanying hosted-run review. The earlier local diagnostic archive recorded local failures and interruptions
+with zero local accepted passes. A later environment reset erased its local
+copy before its partial upload was attached to a branch. The incomplete
+recoverable parts and exact loss state are recorded in
+`local-diagnostics-incomplete-recovery.json`; a complete durable local archive
+is not claimed. Hosted attempt artifacts remain independently recoverable.
 
 The independently reviewed `moving-native-atlas-handoff.md` gives the exact
 remaining relative-atlas adapters, their existing theorem suppliers, and
 their unreduced hypotheses. In particular, the existing finite-energy
 theorem's fixed collars cannot be filled directly by the translated family's
-neck-dependent tails. The roadmap correction is also pinned in the lossless
-diagnostic transport index.
+neck-dependent tails. The correction is retained in the current roadmap. The old local diagnostic
+transport index was lost during the environment reset.
+
+## Current compiler checkpoint
+
+The third scoped run `48411989599` checked proof `296c03668280f3a7fe01d8da02beb4c224be055e`.
+Five implementation roots passed, two failed, and five dependent roots including
+the exhaustive audit were blocked. The raw job log, all twelve outcomes and
+independent transport/input/output review are preserved alongside this note.
+The two reached failures were repaired in independently reviewed proof
+`ef8e08d8f6918e0fa2285c1ad0713dc47acfab21`; full fresh run `48416602614`
+is checking that exact source. No whole-contribution or action acceptance is
+claimed.
