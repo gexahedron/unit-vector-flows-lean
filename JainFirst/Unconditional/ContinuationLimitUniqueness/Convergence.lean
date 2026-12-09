@@ -93,7 +93,7 @@ theorem SmoothReading.firstJetReading
     intro b
     simp [C, iteratedFDerivWithin_one_apply (uniqueDiffWithinAt_of_mem_nhds hN),
       fderivWithin_of_mem_nhds hN]
-  have hh := C.continuous.tendsto.comp hj
+  have hh := (C.continuous.tendsto _).comp hj
   simpa only [Function.comp_def, heq] using hh
 
 end JainFirst.Unconditional.ContinuationLimitUniqueness

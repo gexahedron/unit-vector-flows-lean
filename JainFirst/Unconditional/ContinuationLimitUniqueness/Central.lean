@@ -88,7 +88,7 @@ theorem not_interior_and_negative_reading
       u.map (stripParameter s,t) = v (chordStart,t) := by
     have hpar : Tendsto (fun n ↦ (stripParameter (s + a n),t)) atTop
         (𝓝 (chordStart,t)) :=
-      (stripParameter_tendsto_atBot.comp (tendsto_atBot_add_const_left s ha)).prodMk_nhds
+      (stripParameter_tendsto_atBot.comp (tendsto_atBot_add_const_left atTop s ha)).prodMk_nhds
         tendsto_const_nhds
     have hEval := continuous_eval.continuousAt.tendsto.comp (hInterior.prodMk_nhds hpar)
     have hReading := hEnd.tendsto_at (q := (s,(t : ℝ))) t.property
@@ -111,7 +111,7 @@ theorem not_interior_and_positive_reading
       u.map (stripParameter s,t) = v (chordFinish,t) := by
     have hpar : Tendsto (fun n ↦ (stripParameter (s + a n),t)) atTop
         (𝓝 (chordFinish,t)) :=
-      (stripParameter_tendsto_atTop.comp (tendsto_atTop_add_const_left s ha)).prodMk_nhds
+      (stripParameter_tendsto_atTop.comp (tendsto_atTop_add_const_left atTop s ha)).prodMk_nhds
         tendsto_const_nhds
     have hEval := continuous_eval.continuousAt.tendsto.comp (hInterior.prodMk_nhds hpar)
     have hReading := hEnd.tendsto_at (q := (s,(t : ℝ))) t.property
