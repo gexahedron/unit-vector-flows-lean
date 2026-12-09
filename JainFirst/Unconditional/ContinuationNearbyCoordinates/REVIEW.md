@@ -603,3 +603,47 @@ errors are treated as potentially cascading until a fresh check confirms the
 complete repairs. The two family files remain untested beyond the previously
 blocked status. Full compilation, audit and original-artifact acceptance remain
 pending.
+
+## Sixth full-run diagnostic: captured section-variable notation
+
+Full run
+[48249786320](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48249786320)
+at `a05418f81cf1e3230ce587d90798f7f73431771a` still has twelve passing
+modules, two direct failures and five blocked consumers. The original ZIP is
+26,581,483 bytes with SHA-256
+`fe696e961f7c697c793a7ed481327b143eff541ebe1b716012f3df03669b8a7c`;
+the reviewer independently rehashed it and read the original strict receipts.
+The original logs
+under `/tmp/jain-5f89-env/nearby-full-48249786320-logs/` show that the
+`BraneData` errors are gone, while the captured `D` errors remain in the
+section-variable declarations of `Compact` and `Moving`. Thus the alias issue
+was not fully explained by the preceding namespace errors.
+
+The repair expands `Target` and `IM` only in those section-variable
+declarations, with the same correction propagated to the two blocked family
+files. Every compact target is literally the same `D → UnitSphere`. Every
+moving target is literally the same
+`CobordismFixedBoundaryAmbient (D → UnitSphere)`, with the identical ordered
+model product of the complex model, two real two-dimensional models, and
+`sphereProductModel D`. The original form, endpoint sets, tracks and branes
+therefore retain their intended shared ambient type. The theorem, predicate
+and proof text is unchanged.
+
+Reviewed source hashes are
+`26c72818a4fc8590a4ce9d9bb0ccc34a0afbaa9e78260386b56ce89f779cbfaa`
+for `Compact`, `5595cc2c5af9ec5a5dd624094cace1cc804a4f6a2d321027625d8a2b29f9c530`
+for `Moving`, `c1293dc43befefe82d9d1606040829a747a517552147096f7ac1d25f943c4429`
+for `CompactFamily`, and
+`1a0cb63b0d30323a9732f294353ad52c5a9fdacf9402ff299bee4f32b89cd9f3`
+for `MovingFamily`. Root and the coordinate-jet reviewer independently checked
+the family expansions against the exact notation definitions; the inverse-source
+reviewer did the same for the direct compact/moving repairs.
+
+A separate tiny diagnostic using the pinned Lean compiler reproduced the
+captured-variable error with `Target := D → Nat` in a `variable` command.
+Expanding only that command's type passed while keeping the theorem's notation
+unchanged. Both invocations used `-j1 -M512`; neither imported project or Mathlib
+sources. The original diagnostic receipt is
+`/tmp/jain-5f89-env/notation-variable-diagnostic.json`. This confirms the syntax
+repair mechanism only. Fresh checking of these four actual modules, the upper
+consumers, the exhaustive audit and original-artifact acceptance remain pending.

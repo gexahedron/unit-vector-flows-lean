@@ -46,11 +46,19 @@ attribute [local instance] movingAssemblyBaseNormedGroup movingAssemblyBaseNorme
 
 variable {rW : ℝ} {hrW : 0 < rW} {W : NativeCylindricalTestWindow hrW} {forward : Bool}
 
-variable {form : SmoothTwoForm IM Target}
+variable {form : SmoothTwoForm
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D))
+    (CobordismFixedBoundaryAmbient (D → UnitSphere))}
   {K : ContinuationData form} {P Pouter : StripData form}
-  {L₀ L₁ L₀outer L₁outer : Set Target}
-  {lower upper : ChordInterval → Set Target}
-  {lowerBrane upperBrane : ChordInterval → BraneData IM Target}
+  {L₀ L₁ L₀outer L₁outer : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {lowerBrane upperBrane : ChordInterval → BraneData
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D))
+    (CobordismFixedBoundaryAmbient (D → UnitSphere))}
   {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {δ : ℝ}
 

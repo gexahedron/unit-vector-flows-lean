@@ -36,10 +36,10 @@ variable {D : Type} [Fintype D]
 local notation "Target" => (D → UnitSphere)
 local notation "incl" => cobordismFixedBoundary_sphereProductInclusion D
 
-variable {form : SmoothTwoForm (sphereProductModel D) Target}
-  {K : ContinuationData form} {lower upper : ChordInterval → Set Target}
-  {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel D) Target}
-  {δ : ℝ} {Pm Pp : StripData form} {L₀m L₁m L₀p L₁p : Set Target}
+variable {form : SmoothTwoForm (sphereProductModel D) (D → UnitSphere)}
+  {K : ContinuationData form} {lower upper : ChordInterval → Set (D → UnitSphere)}
+  {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel D) (D → UnitSphere)}
+  {δ : ℝ} {Pm Pp : StripData form} {L₀m L₁m L₀p L₁p : Set (D → UnitSphere)}
   {Wm Wp : Type} [NormedAddCommGroup Wm] [NormedSpace ℝ Wm]
   [NormedAddCommGroup Wp] [NormedSpace ℝ Wp]
   {Cm : ∀ x : HamiltonianChord Pm L₀m L₁m, ChordFlowCoordinates Pm L₀m L₁m x.val Wm}

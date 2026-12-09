@@ -37,11 +37,11 @@ local notation "Point" => (ℝ × ℝ)
 local notation "Target" => (D → UnitSphere)
 local notation "incl" => cobordismFixedBoundary_sphereProductInclusion D
 
-variable {form : SmoothTwoForm (sphereProductModel D) Target}
+variable {form : SmoothTwoForm (sphereProductModel D) (D → UnitSphere)}
   {K : ContinuationData form} {P Pouter : StripData form}
-  {L₀ L₁ L₀outer L₁outer : Set Target}
-  {lower upper : ChordInterval → Set Target}
-  {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel D) Target}
+  {L₀ L₁ L₀outer L₁outer : Set (D → UnitSphere)}
+  {lower upper : ChordInterval → Set (D → UnitSphere)}
+  {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel D) (D → UnitSphere)}
   {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {δ : ℝ}
 
