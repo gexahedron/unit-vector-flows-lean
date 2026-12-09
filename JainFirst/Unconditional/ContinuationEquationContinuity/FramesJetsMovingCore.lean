@@ -103,8 +103,13 @@ theorem negativeMovingCoreJoint_eq (hT : NegativeMovingFormula W forward T)
   · funext i
     change (T.field R R.property).matrix i (stripParameter z.1,chordParameter z.2) = _
     rw [(hT R R.property).matrix_eq i]
-    exact jointSplicedMatrix_eq _ _ _ _ _ _ (hT R R.property).neck
-      (hT R R.property).fixed (hT R R.property).good i hz
+    have hJoint := jointSplicedMatrix_eq
+      (a := sphereCoordsC u.map) (b := sphereCoordsC w.map)
+      (fun r ↦ sphereCoordsC (negativeBreakingPreglue C w u r)) (fun r ↦ -(r / 2))
+      T.Tu T.Tw (sphereCoords (x.val chordStart)) (idRotationFamily (Bool ⊕ D))
+      (R := (R : ℝ)) (hT R R.property).neck
+      (hT R R.property).fixed (hT R R.property).good i (z := z) hz
+    exact hJoint
 
 theorem contDiffOn_negativeMovingCoreFeatures (hT : NegativeMovingFormula W forward T)
     (R : Ici T.start) :
@@ -198,8 +203,13 @@ theorem positiveMovingCoreJoint_eq (hT : PositiveMovingFormula W forward T)
   · funext i
     change (T.field R R.property).matrix i (stripParameter z.1,chordParameter z.2) = _
     rw [(hT R R.property).matrix_eq i]
-    exact jointSplicedMatrix_eq _ _ _ _ _ _ (hT R R.property).neck
-      (hT R R.property).fixed (hT R R.property).good i hz
+    have hJoint := jointSplicedMatrix_eq
+      (a := sphereCoordsC w.map) (b := sphereCoordsC u.map)
+      (fun r ↦ sphereCoordsC (positiveBreakingPreglue C w u r)) (fun r ↦ r / 2)
+      T.Tw T.Tu (sphereCoords (x.val chordStart)) (idRotationFamily (Bool ⊕ D))
+      (R := (R : ℝ)) (hT R R.property).neck
+      (hT R R.property).fixed (hT R R.property).good i (z := z) hz
+    exact hJoint
 
 theorem contDiffOn_positiveMovingCoreFeatures (hT : PositiveMovingFormula W forward T)
     (R : Ici T.start) :
