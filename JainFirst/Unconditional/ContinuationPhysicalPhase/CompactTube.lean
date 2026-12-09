@@ -26,6 +26,8 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
 
+attribute [local instance] assemblyJetProper
+
 local notation "Point" => (ℝ × ℝ)
 
 variable {D : Type} [Fintype D]

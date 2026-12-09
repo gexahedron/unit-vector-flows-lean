@@ -26,6 +26,8 @@ open JainFirst.Unconditional.ContinuationBreakingFrames
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
+
+attribute [local instance] assemblyJetProper
 set_option synthInstance.maxHeartbeats 160000
 
 local notation "Point" => (ℝ × ℝ)

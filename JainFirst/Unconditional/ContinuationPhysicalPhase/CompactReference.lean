@@ -32,6 +32,8 @@ open JainFirst.Pairwise.TrineAmbient.PhysicalPhaseSlices
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
+
+attribute [local instance] assemblyJetProper
 set_option maxHeartbeats 4200000
 
 local notation "Point" => (ℝ × ℝ)
