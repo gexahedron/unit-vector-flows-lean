@@ -1,6 +1,6 @@
 module
 
-public import JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlicesAmbient
+public import JainFirst.Pairwise.NativeTrinePhysicalPhaseSlicesIndependence
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 
 /-!
@@ -13,9 +13,10 @@ uses `ContinuousLinearMap.compLpL₂`, so the conclusion is continuity in the
 norm of continuous linear functionals, rather than only pointwise
 continuity on individual states.
 
-Pullback uses the supplied original weighted source gauges and the literal
-`InteriorPhaseTest.sourceFunctional` or `literalPhaseFunctional`. The
-continuity of the geometric alignment is an explicit hypothesis of this
+Pullback uses the supplied original weighted source gauges and the original
+`InteriorPhaseTest.sourceFunctional`. The literal-twist corollary writes the
+exact defining expression of `literalPhaseFunctional`; no functional is
+redefined or replaced. The continuity of the geometric alignment is an explicit hypothesis of this
 analytic helper; a geometric consumer must prove it for its actual retained
 family.
 -/
@@ -31,7 +32,6 @@ open JainFirst.Floer JainFirst.NativeInterface.V2 JainFirst.Native.StripAnalysis
 open JainFirst.Unconditional.Gluing
 open JainFirst.Pairwise.TrineAmbient.PhysicalPhaseSlices
 open JainFirst.Pairwise.TrineAmbient.GluingProjectionGauge
-open JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlices
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -130,7 +130,8 @@ theorem continuous_pulled_literalPhaseFunctional_variableTwist
     (hΘ : Continuous (fun a ↦
       (Θ a).symm.toContinuousLinearEquiv.toContinuousLinearMap)) :
     Continuous (fun a : G.neighborhood ↦
-      (literalPhaseFunctional (planes := planes a.val) K hδ (shift a) (Θ a)).comp
+      (K.sourceFunctional (planes := planes a.val) hδ (shift a)
+        (Θ a).symm.toContinuousLinearEquiv).comp
         ((G.gauge a).sourceEquiv δ hδ 4).toContinuousLinearMap) :=
   continuous_pulled_sourceFunctional_variableFrame G K δ hδ shift hshift
     (fun a ↦ (Θ a).symm.toContinuousLinearEquiv) hΘ

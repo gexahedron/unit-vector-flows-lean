@@ -1,6 +1,6 @@
 module
 
-public import JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlicesAmbient
+public import JainFirst.Pairwise.NativeTrinePhysicalPhaseSlicesIndependence
 import all JainFirst.Pairwise.NativeTrinePhysicalPhaseSlicesIndependence
 
 /-!
@@ -17,9 +17,10 @@ codimension one. This right inverse belongs to the scalar phase functional.
 It gives no inverse, kernel dimension or transversality statement about a
 Floer derivative. No bound uniform in the neck is asserted here.
 
-The literal-twist corollaries use exactly `literalPhaseFunctional`. The
-physical pullback and continuity under the retained equation gauges are
-separate obligations.
+The literal-twist corollaries write the exact defining expression of
+`literalPhaseFunctional`, namely the same upstream source functional with
+the inverse twist. No functional is redefined. Physical pullback and
+continuity under the retained equation gauges are separate obligations.
 -/
 
 @[expose] public noncomputable section
@@ -31,7 +32,6 @@ namespace JainFirst.Unconditional.ContinuationPhysicalPhase
 
 open JainFirst.Floer JainFirst.NativeInterface.V2 JainFirst.Native.StripAnalysis
 open JainFirst.Pairwise.TrineAmbient.PhysicalPhaseSlices
-open JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlices
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -130,8 +130,8 @@ theorem literalPhaseFunctional_nonzero_surjective
     (K : InteriorPhaseTest E) (hδ : 0 ≤ δ) (a : ℝ) (Θ : E ≃ₗᵢ[ℝ] E)
     {f : Point → E}
     (hnorm : (∫ z, K.cutoff z * K.covector (f z)) = 1) :
-    literalPhaseFunctional (planes := planes) K hδ a Θ ≠ 0 ∧
-      Surjective (literalPhaseFunctional (planes := planes) K hδ a Θ) :=
+    K.sourceFunctional (planes := planes) hδ a Θ.symm.toContinuousLinearEquiv ≠ 0 ∧
+      Surjective (K.sourceFunctional (planes := planes) hδ a Θ.symm.toContinuousLinearEquiv) :=
   ⟨sourceFunctional_ne_zero K hδ a Θ.symm.toContinuousLinearEquiv hnorm,
     sourceFunctional_surjective K hδ a Θ.symm.toContinuousLinearEquiv hnorm⟩
 
@@ -141,7 +141,7 @@ theorem exists_literalPhaseFunctional_rightInverse
     {f : Point → E}
     (hnorm : (∫ z, K.cutoff z * K.covector (f z)) = 1) :
     ∃ Q : ℝ →L[ℝ] StripW1p δ planes 4,
-      (literalPhaseFunctional K hδ a Θ).comp Q = ContinuousLinearMap.id ℝ ℝ :=
+      (K.sourceFunctional hδ a Θ.symm.toContinuousLinearEquiv).comp Q = ContinuousLinearMap.id ℝ ℝ :=
   exists_sourceFunctional_rightInverse K hδ a Θ.symm.toContinuousLinearEquiv hnorm
 
 /-- The retained twist preserves the exact closed codimension-one slice,
@@ -150,7 +150,7 @@ theorem literalPhaseFunctional_closed_codim_one
     (K : InteriorPhaseTest E) (hδ : 0 ≤ δ) (a : ℝ) (Θ : E ≃ₗᵢ[ℝ] E)
     {f : Point → E}
     (hnorm : (∫ z, K.cutoff z * K.covector (f z)) = 1) :
-    let L := literalPhaseFunctional (planes := planes) K hδ a Θ
+    let L := K.sourceFunctional (planes := planes) hδ a Θ.symm.toContinuousLinearEquiv
     IsClosed (L.ker : Set (StripW1p δ planes 4)) ∧
       Module.finrank ℝ (StripW1p δ planes 4 ⧸ L.ker) = 1 :=
   sourceFunctional_closed_codim_one K hδ a Θ.symm.toContinuousLinearEquiv hnorm

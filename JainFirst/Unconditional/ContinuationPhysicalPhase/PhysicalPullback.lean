@@ -1,6 +1,6 @@
 module
 
-public import JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlicesPhysical
+public import JainFirst.Pairwise.NativeTrinePhysicalPhaseSlicesPhysical
 public import JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice
 
 /-!
@@ -20,7 +20,6 @@ namespace JainFirst.Unconditional.ContinuationPhysicalPhase
 
 open JainFirst.Floer JainFirst.Floer.V4 JainFirst.NativeInterface.V2 JainFirst.Pairwise
 open JainFirst.Pairwise.TrineAmbient.PhysicalPhaseSlices
-open JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlices
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -28,6 +27,7 @@ set_option linter.unusedSectionVars false
 
 local notation "Point" => (ℝ × ℝ)
 local notation "IP" => 𝓘(ℝ, Point)
+local notation "ν" => (volume.restrict Floer.openStrip : Measure Point)
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
 variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -113,25 +113,59 @@ theorem physicalPhase_pullback_of_reference_tube
       physicalPhase K C a₀ (ContinuousLinearEquiv.refl ℝ E)
         (shiftedPhysicalMap a (T.map x)) =
         K.sourceFunctional hδ a e.toContinuousLinearEquiv x := by
-  refine physicalPhase_pullback_of_twisted_plateau K C a₀
-    (LinearIsometryEquiv.refl ℝ E) e.symm hδ T a ?_ x hx
-  intro w hw v hv
-  have hw' : w - (a₀, 0) ∈ Floer.openStrip := by
-    change (w - (a₀, 0)).2 ∈ Ioo (0 : ℝ) 1
-    simpa only [Prod.snd_sub, sub_zero] using K.interior hw
-  have hvS : v ∈ ball (0 : E) S.radius := by simpa only [hradius] using hv
-  have hev : e.symm v ∈ ball (0 : E) T.radius := by
-    simpa only [mem_ball, dist_zero_right, e.symm.norm_map] using hv
-  refine ⟨?_, ?_⟩
-  · change (w - (a₀, 0), v) ∈ C.source
-    rw [hsource]
-    exact ⟨hw', hvS⟩
-  · rw [hgraph]
-    change (w - (a₀, 0), S.tube (w - (a₀, 0), v)) =
-      (w - (a₀, 0), T.tube (w - (a, 0), e.symm v))
-    have ht := hplateau w hw (e.symm v) hev
-    rw [e.apply_symm_apply] at ht
-    exact congrArg (fun y : M ↦ (w - (a₀, 0), y)) ht
+  let m := shiftedPhysicalMap a (T.map x)
+  let model (w : Point) := e (T.fullBoundedValue x (w - (a, 0)))
+  have heval (w : Point) (hw : w ∈ tsupport K.cutoff) :
+      (w - (a₀, 0), m w) ∈ C.target ∧
+      (C.symm (w - (a₀, 0), m w)).2 = model w := by
+    have hwOpen : w - (a₀, 0) ∈ Floer.openStrip := by
+      change (w - (a₀, 0)).2 ∈ Ioo (0 : ℝ) 1
+      simpa only [Prod.snd_sub, sub_zero] using K.interior hw
+    have hwClosed : w - (a, 0) ∈ Floer.closedStrip := by
+      change (w - (a, 0)).2 ∈ Icc (0 : ℝ) 1
+      rw [Prod.snd_sub, sub_zero]
+      exact Ioo_subset_Icc_self (K.interior hw)
+    have hball : T.fullBoundedValue x (w - (a, 0)) ∈ ball (0 : E) T.radius := by
+      rw [T.fullBoundedValue_apply]
+      exact T.value_ball hx _
+    have hmodel : model w ∈ ball (0 : E) S.radius := by
+      simpa only [model, mem_ball, dist_zero_right, e.norm_map, hradius] using hball
+    have hsrc : (w - (a₀, 0), model w) ∈ C.source := by
+      rw [hsource]
+      exact ⟨hwOpen, hmodel⟩
+    have hm : m w = T.tube (w - (a, 0), T.fullBoundedValue x (w - (a, 0))) :=
+      T.stripMap_eq_tube_fullBoundedValue hx hwClosed
+    have hpt : C (w - (a₀, 0), model w) = (w - (a₀, 0), m w) := by
+      rw [hgraph]
+      change (w - (a₀, 0), S.tube (w - (a₀, 0),
+        e (T.fullBoundedValue x (w - (a, 0))))) = (w - (a₀, 0), m w)
+      rw [hplateau w hw _ hball]
+      exact congrArg (fun y : M ↦ (w - (a₀, 0), y)) hm.symm
+    refine ⟨hpt ▸ C.map_source hsrc, ?_⟩
+    have hinv : C.symm (w - (a₀, 0), m w) = (w - (a₀, 0), model w) :=
+      (congrArg (fun y : Point × M ↦ C.symm y) hpt).symm.trans (C.left_inv hsrc)
+    exact congrArg (fun z : Point × E ↦ z.2) hinv
+  refine ⟨fun w hw ↦ (heval w hw).1, ?_⟩
+  change physicalPhase K C a₀ (ContinuousLinearEquiv.refl ℝ E) m =
+    K.ambientFunctional δ hδ a e.toContinuousLinearEquiv x.val
+  rw [K.ambientFunctional_apply_tube hδ T x a e.toContinuousLinearEquiv]
+  let g : Point → ℝ := fun w ↦ K.cutoff w * K.covector (model w)
+  have hshift : (∫ z, K.cutoff (z + (a, 0)) *
+      K.covector (e (T.fullBoundedValue x z)) ∂ν) = ∫ w, g w ∂ν := by
+    have hmshift : MeasurableEmbedding (fun z : Point ↦ z + (a, 0)) :=
+      (Homeomorph.addRight ((a, 0) : Point)).measurableEmbedding
+    simpa only [g, model, add_sub_cancel_right] using
+      (JainFirst.Native.StripAnalysis.measurePreserving_nativeStripShift a).integral_comp hmshift g
+  change physicalPhase K C a₀ (ContinuousLinearEquiv.refl ℝ E) m =
+    (∫ z, K.cutoff (z + (a, 0)) * K.covector (e (T.fullBoundedValue x z)) ∂ν)
+  rw [hshift]
+  have hoff (w : Point) (hw : w ∉ tsupport K.cutoff) : g w = 0 := by
+    simp [g, image_eq_zero_of_notMem_tsupport hw]
+  refine Eq.trans ?_ (setIntegral_eq_integral_of_forall_compl_eq_zero hoff)
+  apply setIntegral_congr_fun (isClosed_tsupport K.cutoff).measurableSet
+  intro w hw
+  change K.cutoff w * K.covector (C.symm (w - (a₀, 0), m w)).2 = g w
+  rw [(heval w hw).2]
 
 end JainFirst.Unconditional.ContinuationPhysicalPhase
 
