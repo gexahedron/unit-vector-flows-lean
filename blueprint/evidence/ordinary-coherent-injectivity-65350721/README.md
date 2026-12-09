@@ -1,5 +1,0 @@
-# Qualified ordinary injectivity and derived publication
-
-Root approved exactly ordinary injectivity, same-family ordinary local fullness and the original punctured broken collar. Actual strict ordinary run47831765399 and fresh collar run47844559566 have independent whole-contract/provider/source/import/receipt/output/audit acceptance. All9032 ordinary records+66outputs and9006 fresh collar records+48outputs are losslessly preserved. Historical collar compiler-epoch HOLD and old receipts/comparison diagnostics remain unchanged; final-acceptance.json records their resolution by the actual new epoch.
-
-All3511+3 ordinary,3497+3 old fullness and3842+3 fresh collar consumed sources/configurations match the actual merged publication target. No new fullness replay or generic commonCI pass is claimed. The actual blueprint build/fullpostflight follows the Root-approved3-action transaction; all other statements, hypotheses, dependency lists, frozen geometry, header, references and peer coordination remain exact.
