@@ -74,8 +74,10 @@ local instance : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=
 local instance : IsManifold (𝓘(ℝ, (ℝ × ℝ) × ℝ)) ∞ (cylindricalTrace hR) :=
   cylindricalTraceSmoothAtlas_isManifold hR (Fact.out (p := R < 1 / 8))
 
-variable {Q : EndFamily hRef Up hUp axes U}
-  (hQ : EndMembers G φ edge hRef Up hUp hR axes U Q)
+variable {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) axes U}
+  (hQ : EndMembers G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR axes U Q)
   (W : NativeCylindricalTestWindow hR) (s : Finset E) (p b : HilbertParameters)
 
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W

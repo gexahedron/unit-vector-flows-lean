@@ -20,7 +20,7 @@ open scoped ContDiff Manifold
 
 namespace JainFirst.Unconditional.ContinuationActualIndexAttachment
 
-open Floer Floer.V4 Pairwise GraphTrace Pairwise.NativeCylindricalSelectedComparison
+open Floer Floer.V4 _root_.JainFirst.Pairwise GraphTrace Pairwise.NativeCylindricalSelectedComparison
   Pairwise.NativeRelativeContinuationMoving
 
 set_option autoImplicit false

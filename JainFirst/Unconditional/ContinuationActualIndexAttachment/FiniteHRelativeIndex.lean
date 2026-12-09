@@ -17,7 +17,7 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationActualIndexAttachment
 
-open Floer Floer.V4 Analysis Pairwise NativeInterface.V2 Native.StripAnalysis GraphTrace
+open Floer Floer.V4 Analysis _root_.JainFirst.Pairwise NativeInterface.V2 Native.StripAnalysis GraphTrace
   Pairwise.NativeCylindricalSelectedComparison Pairwise.NativeRelativeContinuationMoving
 open CylindricalGraphBraneAttachment NativeCylindricalOriginalEnds NativeCylindricalReindex
   NativeCylindricalGraph

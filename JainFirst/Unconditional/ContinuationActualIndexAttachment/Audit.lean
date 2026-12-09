@@ -4,6 +4,8 @@ public import JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHA
 import all JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHAnalyticLoop
 public import JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHEndFrames
 import all JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHEndFrames
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHJointSection
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHJointSection
 public import JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHLocalChart
 import all JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHLocalChart
 public import JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHNativePhase
@@ -48,8 +50,18 @@ public import JainFirst.Unconditional.ContinuationActualIndexAttachment.Nonnegat
 import all JainFirst.Unconditional.ContinuationActualIndexAttachment.NonnegativeRates
 public import JainFirst.Unconditional.ContinuationActualIndexAttachment.NonnegativeRawTrace
 import all JainFirst.Unconditional.ContinuationActualIndexAttachment.NonnegativeRawTrace
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedCollaredClass
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedCollaredClass
 public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKAnalyticLoop
 import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKAnalyticLoop
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeAllChords
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeAllChords
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeRegularIndex
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeRegularIndex
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeRelativeIndex
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeRelativeIndex
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeSelection
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeSelection
 public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNormalizedState
 import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNormalizedState
 public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKPacket
@@ -58,6 +70,12 @@ public import JainFirst.Unconditional.ContinuationActualIndexAttachment.Retained
 import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKPhysicalRelativeIndex
 public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKRelativeIndex
 import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKRelativeIndex
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeGeometry
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeGeometry
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeRegularSelection
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeRegularSelection
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeSelectedGeometry
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeSelectedGeometry
 import Lean
 
 /-! Exhaustive actual-origin, public-type, kind and recursive-axiom audit of every owned implementation module in the designated continuation actual index attachment contribution. All private and generated declarations are included by module ownership. -/
@@ -85,6 +103,10 @@ run_cmd do
       (`JainFirst.Unconditional.ContinuationActualIndexAttachment.finiteH_originalAnalyticLoop_of_normalizedStates, "theorem")]),
     (`JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHEndFrames, #[
       (`JainFirst.Unconditional.ContinuationActualIndexAttachment.finiteH_rawComplexFrame_const_on_physicalEnd, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHJointSection, #[
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.finiteH_relativeMovingTube_frame_reference, "theorem"),
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.finiteH_jointReference_eq_of_samePhysicalSection, "theorem"),
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.finiteH_jointState_and_geometricIndex_of_samePacket, "theorem")]),
     (`JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHLocalChart, #[
       (`JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_finiteH_localStateChart_of_originalEnds, "theorem")]),
     (`JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHNativePhase, #[
@@ -137,8 +159,26 @@ run_cmd do
       (`JainFirst.Unconditional.ContinuationActualIndexAttachment.finiteH_fixedTraceAndCoefficientRate_of_originalSignedJets_nonnegative, "theorem")]),
     (`JainFirst.Unconditional.ContinuationActualIndexAttachment.NonnegativeRawTrace, #[
       (`JainFirst.Unconditional.ContinuationActualIndexAttachment.finiteH_fixedRawTraceProfiles_of_originalSignedJets_nonnegative, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedCollaredClass, #[
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.retainedNativeChart_fullSides, "theorem"),
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.actualCollaredClass_eq_of_fixed_clock_homotopy, "theorem"),
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.actualCollaredClass_eq_of_retained_region, "theorem")]),
     (`JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKAnalyticLoop, #[
       (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.retainedK_originalAnalyticLoop_of_normalizedStates, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeAllChords, #[
+      (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.SelectedMovingFamilyRegularWithGeometry, "definition"),
+      (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.SelectedMovingFamilyRegularWithGeometry.regular, "theorem"),
+      (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.residual_SelectedMovingFamilyRegularWithGeometry, "theorem"),
+      (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.residual_retainedK_allChords_withRelativeIndex, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeRegularIndex, #[
+      (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.retainedK_originalNativeRelativeIndex_of_regularStates, "theorem"),
+      (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_retainedK_originalNativeRelativeIndex_of_regularAt, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeRelativeIndex, #[
+      (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.retainedK_originalNativeCentreRelativeIndex_of_originalPacketWeight, "theorem"),
+      (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_retainedK_originalNativeCentreRelativeIndex_of_originalPacketWeight, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeSelection, #[
+      (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_dense_retainedK_nativeRegularAt_withGeometry, "theorem"),
+      (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_retainedK_nativeRegularSets_withRelativeIndex, "theorem")]),
     (`JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNormalizedState, #[
       (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.retainedK_normalizedState_of_originalSelectedSpectra, "theorem")]),
     (`JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKPacket, #[
@@ -146,9 +186,21 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKPhysicalRelativeIndex, #[
       (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_retainedK_originalPhysicalRelativeIndex_of_originalPacketWeight, "theorem")]),
     (`JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKRelativeIndex, #[
-      (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.retainedK_originalCollaredRelativeIndex_of_originalPacketWeight, "theorem")])]
-  unless scopes.size == 29 do
-    throwError "Continuation actual index must audit exactly 29 implementation origins"
+      (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.retainedK_originalCollaredRelativeIndex_of_originalPacketWeight, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeGeometry, #[
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeMovingGeometry, "definition"),
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_actualMovingContinuation_retainedRegularChart_withGeometry, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeRegularSelection, #[
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeRegularAt, "definition"),
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeRegularAt.nativeRegularAt, "theorem"),
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_localRegularParameters_retainingChart, "theorem"),
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_dense_nativeRegularAt_retainingCertificate, "theorem"),
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.residual_nativeRegularAt_retainingCertificate, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeSelectedGeometry, #[
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.selectedMoving_retainedRegularChart_of_actualSpectra_withGeometry, "theorem"),
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.selectedMoving_retainedRegularChart_of_originalPacketWeight_withGeometry, "theorem")])]
+  unless scopes.size == 38 do
+    throwError "Continuation actual index must audit exactly 38 implementation origins"
   let kindOf : ConstantInfo → String := fun info ↦
     match info with
     | .axiomInfo _ => "axiom"
@@ -226,6 +278,11 @@ run_cmd do
         ("required_public", toJson (requiredNames.contains name)),
         ("kind", toJson (kindOf info)),
         ("required_type", if requiredNames.contains name then toJson ((continuationActualIndexAttachmentAuditEraseIndent (repr info.type)).pretty) else Json.null),
+        ("required_definition_value", if requiredNames.contains name then
+          match info with
+          | .defnInfo d => toJson ((continuationActualIndexAttachmentAuditEraseIndent (repr d.value)).pretty)
+          | _ => Json.null
+          else Json.null),
         ("axioms", toJson (axioms.map Name.toString))]
       logInfo m!"CONTINUATION_ACTUAL_INDEX_ATTACHMENT_AXIOMS {row.compress}"
     let originPrivate := (names.filter isPrivateName).size
@@ -237,8 +294,8 @@ run_cmd do
       ("private", toJson originPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"CONTINUATION_ACTUAL_INDEX_ATTACHMENT_ORIGIN {originSummary.compress}"
-  unless checkedPublic.size == 37 do
-    throwError "Continuation actual index attachment must audit exactly 37 required public heads"
+  unless checkedPublic.size == 62 do
+    throwError "Continuation actual index attachment must audit exactly 62 required public heads"
   let summary := Json.mkObj [
     ("origins", toJson checkedOwners.size),
     ("declarations", toJson declarationCount),
@@ -246,4 +303,32 @@ run_cmd do
     ("required_public", toJson checkedPublic.size),
     ("distinct_axioms", toJson ((observedAxioms.qsort Name.quickLt).map Name.toString))]
   logInfo m!"CONTINUATION_ACTUAL_INDEX_ATTACHMENT_SUMMARY {summary.compress}"
+
+  -- Inspect the actual imported contracts, including constructor fields and
+  -- reducible predicate bodies, rather than only their human-readable names.
+  let contractHeads : Array Name := #[
+    `JainFirst.Unconditional.ContinuationActualIndex.FiniteHNormalizedAnalyticPacket.mk,
+    `JainFirst.Unconditional.ContinuationActualIndex.FiniteHNormalizedAnalyticInput.mk,
+    `JainFirst.Pairwise.NativeSelectedContinuationFredholm.ContinuationSectionCoefficients.mk,
+    `JainFirst.Pairwise.NativeSelectedContinuationRegularity.RetainedNativeChart.mk,
+    `JainFirst.Pairwise.NativeSelectedContinuationRegularity.NativeRegularAt,
+    `JainFirst.Pairwise.NativeCylindricalSelectedComparison.MovingFrameRotationData,
+    `JainFirst.Pairwise.NativeCylindricalCommonWeightPicker.OriginalPacketCylindricalWeight]
+  for name in contractHeads do
+    let some info := fullEnv.find? name
+      | throwError m!"Missing continuation actual index attachment imported contract: {name}"
+    let axioms ← collectAxioms name
+    for axiomName in axioms do
+      unless allowed.contains axiomName do
+        throwError m!"Unexpected recursive axiom in imported contract {name}: {axiomName}"
+    let body := match info with
+      | .defnInfo d => toJson ((continuationActualIndexAttachmentAuditEraseIndent (repr d.value)).pretty)
+      | _ => Json.null
+    let row := Json.mkObj [
+      ("name", toJson name.toString),
+      ("kind", toJson (kindOf info)),
+      ("type", toJson ((continuationActualIndexAttachmentAuditEraseIndent (repr info.type)).pretty)),
+      ("definition_value", body),
+      ("axioms", toJson (axioms.map Name.toString))]
+    logInfo m!"CONTINUATION_ACTUAL_INDEX_ATTACHMENT_CONTRACT {row.compress}"
 

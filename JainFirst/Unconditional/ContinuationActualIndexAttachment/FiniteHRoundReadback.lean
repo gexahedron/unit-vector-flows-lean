@@ -14,7 +14,7 @@ open scoped ContDiff Manifold TauCeti.ComplexManifold
 
 namespace JainFirst.Unconditional.ContinuationActualIndexAttachment
 
-open Floer Floer.V4 Pairwise GraphTrace Pairwise.NativeCylindricalSelectedComparison
+open Floer Floer.V4 _root_.JainFirst.Pairwise GraphTrace Pairwise.NativeCylindricalSelectedComparison
 
 set_option autoImplicit false
 set_option Elab.async false

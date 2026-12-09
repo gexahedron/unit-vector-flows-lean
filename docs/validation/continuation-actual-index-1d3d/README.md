@@ -25,45 +25,64 @@ point: the displayed formula in the paper already has the correct form.
 
 ## Saved proof sources
 
-The second checkpoint contains 29 implementation modules plus the exhaustive
-origin/type/axiom audit. These are proof candidates pending compiler acceptance.
+Checkpoint 3 adds retained-native-chart integration to the earlier physical
+index construction. The current inventory has 38 implementation roots plus
+the exhaustive origin/type/axiom audit. Source files are still proof candidates
+until their individual strict checks and the complete audit pass.
 
 * The one-way K construction uses the original selected family and original
-  packet weight, constructs both physical sections and their coefficients,
-  derives the literal fixed-state derivatives, and compares their indices with
-  the actual collared relative class. Chart geometry, normalized analytic
-  packets, and the index-difference formula are conclusions, not assumptions.
-* The finite-H construction does the same for two independent nonnegative
-  neck lengths, including zero. The nonnegative extensions retain the same
-  frozen operators, signed endpoint jets, full endpoint paths and original
-  weight. Independent interior clocks agree at the ends. A direct prism
-  comparison identifies the two actual collared classes with the inverse-gauge
-  class before computing its native Maslov phase.
-* The source reviews distinguish these constructed physical charts from an
-  arbitrary previously retained native chart. No topological zero-set
-  homeomorphism is used as an analytic conjugacy of its state derivative.
+  packet weight, constructs both physical sections and coefficients, derives
+  the literal fixed-state derivatives, and compares their indices with the
+  actual collared relative class.
+* The finite-H construction covers two independent nonnegative neck lengths,
+  including zero. It retains the same frozen operators, signed endpoint jets,
+  full endpoint paths and original weight. The actual closed collared class
+  is identified before its native Maslov phase is computed.
+* The maintained K chart constructor is additively strengthened to retain the
+  compact geometric data it already constructs. Every old chart field,
+  including the section, derivatives and zero homeomorphism, is unchanged.
+  The index formula then concerns those same chart centre operators. A radial
+  homotopy in the same tube transports the original collared class to the
+  actual off-centre regular representatives.
+* Certificate-preserving local and global regular selection now has a source
+  proof. The final K candidate covers all original full endpoint fibres and
+  both supplied K families at residual common parameters. It retains the same
+  chart, represented state and derivative in each witness.
+* For H, a same-tube equality theorem attaches the frozen physical section to
+  the literal joint neck/Hilbert section. Equality on the dense smooth core
+  extends to the open region, giving equality of actual state derivatives.
+  The original joint coefficient smoothness and physical readbacks remain
+  explicit, matching the separately owned parameter-sections action.
 
-## Remaining original-contract bridge
+## Remaining original-contract integration
 
-The original action explicitly refers to the identical previously selected
-native state operator. The current candidates construct exact physical charts
-for the original maps, families, boundary tracks, ends and weight. They do not
-yet prove equality of the Fredholm index with the derivative in an arbitrary
-`RetainedNativeChart`, including off-centre regular representatives. Such a
-transport must preserve the actual completed source and target spaces and
-prove analytic compatibility; a homeomorphism of solution sets by itself does
-not supply the required derivative relation. This is a formal-data/integration
-question distinct from the paper's relative Maslov formula. The original
-contract is preserved verbatim in `original-contract.json`.
+The original action refers to the identical original fixed-parameter state
+block. A previously selected chart or parameter from an erased, weaker
+predicate cannot be upgraded by inspecting the producer's proof. The new
+K selector retains its geometric certificate before erasure; downstream
+selection must carry that witness and retain all previously required selection
+conditions. The all-endpoint theorem does not claim that an independently
+previously chosen parameter lies in its newly strengthened residual set.
+
+For H, the current formal witness is a displayed joint section with native
+coefficient readbacks, not an unrelated preselected RetainedNativeChart.
+Joint parameter-section construction and local zero correspondence remain a
+separate Open action. The index attachment uses the identical same-tube state
+block whenever those original joint inputs are supplied. It does not claim to
+close the separate construction action. See the exact H witness assessment.
+
+The original action contract remains verbatim in `original-contract.json`.
+The paper's relative formula does not require correction. These remaining
+selection/data-retention questions are formal integration obligations.
 
 ## Current acceptance status
 
-The action is **Open** and PR #168 remains a draft. The compiler has checked
-prerequisite modules, but the new owned roots have not yet received fresh
-acceptance. The preserved first memory-limited compiler abort was followed by
-a successful sequential retry at a larger allowance; neither attempt is
-misreported as an owned-root proof. Current logs and receipts are saved with
-an explicitly dated progress snapshot.
+The action is **Open** and PR #168 remains a draft. Checkpoint 3 preserves
+103 successful compiler receipts, including six fresh owned implementation
+passes, at its timestamp. Subsequent source fixes and further passes are
+recorded by the running build. Earlier resource aborts and elaboration errors
+are preserved with their exact source hashes; failed attempts are not counted
+as accepted proofs. No full contribution or blueprint acceptance is asserted.
 
 Fresh strict checks of every owned implementation and audit root, exhaustive
 origin/type/axiom inspection, independent original-contract review and exact

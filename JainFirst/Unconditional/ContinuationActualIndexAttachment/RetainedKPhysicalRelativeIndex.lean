@@ -100,8 +100,10 @@ local instance physicalIndexFeatureJetProper : ProperSpace Jet := by
   let _ : FiniteDimensional ℝ (Point →L[ℝ] Feature) := ContinuousLinearMap.finiteDimensional
   exact FiniteDimensional.proper ℝ Jet
 
-variable {Q : EndFamily hRef Up hUp axes U}
-  (hQ : EndMembers G φ edge hRef Up hUp hR axes U Q)
+variable {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) axes U}
+  (hQ : EndMembers G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR axes U Q)
   (W : NativeCylindricalTestWindow hR) (s : Finset E) (p b : HilbertParameters)
 
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W

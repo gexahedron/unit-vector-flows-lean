@@ -3,6 +3,7 @@ module
 public import JainFirst.Pairwise.MixedStageCobordismRelativeCommonRound
 public import JainFirst.Pairwise.NativeSelectedContinuationSectionTangents
 public import JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHPhysicalFrame
+public import JainFirst.Unconditional.ContinuationActualIndex.SplicedShear
 
 /-! Match the two genuinely copied ordered ends in the round coordinates
 of the original certified product frames. This is the internal reference
@@ -15,7 +16,7 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationActualIndexAttachment
 
-open Floer Floer.V4 Pairwise GraphTrace NativeInterface.V2
+open Floer Floer.V4 _root_.JainFirst.Pairwise GraphTrace NativeInterface.V2
   Pairwise.NativeCylindricalSelectedComparison Pairwise.NativeRelativeContinuationMoving
 open Native.StripAnalysis
 

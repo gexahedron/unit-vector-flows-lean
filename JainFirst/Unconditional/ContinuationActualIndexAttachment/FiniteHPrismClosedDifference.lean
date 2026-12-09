@@ -14,7 +14,7 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationActualIndexAttachment
 
-open Floer Pairwise GraphTrace Pairwise.NativeCylindricalSelectedComparison
+open Floer _root_.JainFirst.Pairwise GraphTrace Pairwise.NativeCylindricalSelectedComparison
   Pairwise.NativeRelativeContinuationMoving _root_.JainFirst.Unconditional.ContinuationCollaredMaslov
 
 set_option autoImplicit false

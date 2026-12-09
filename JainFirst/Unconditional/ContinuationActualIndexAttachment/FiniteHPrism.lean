@@ -14,7 +14,7 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationActualIndexAttachment
 
-open Floer Pairwise GraphTrace Pairwise.NativeCylindricalSelectedComparison
+open Floer _root_.JainFirst.Pairwise GraphTrace Pairwise.NativeCylindricalSelectedComparison
   Pairwise.NativeRelativeContinuationMoving ContinuationRemovable
 
 set_option autoImplicit false
@@ -43,7 +43,7 @@ theorem finiteHTaperedCenter_apply (T : ℝ) (u : C(Square,M)) (q : Square) :
 /-- Exact readback on the whole closed strip, including both boundaries. -/
 theorem finiteHTaperedCenter_readback (T : ℝ) (u : C(Square,M)) :
     EqOn (stripMap (finiteHTaperedCenter W forward T u))
-      (fun z ↦ (finiteNeckInverseGraph W forward T (stripMap u) z).2) closedStrip := by
+      (fun z ↦ (finiteNeckInverseGraph W forward T (stripMap u) z).2) Floer.closedStrip := by
   intro z hz
   change planarGaugeMotion W (-((1-(chordParameter z.2 : ℝ))*
       compactClock forward T (stripParameter z.1))) (stripMap u z) =
@@ -69,14 +69,14 @@ theorem finiteHTaperedCenter_sameEnds (T₀ T₁ : ℝ) (u v : C(Square,M))
       finiteHTaperedCenter W forward T₁ v (if d then chordFinish else chordStart,t) := by
   intro d t
   rw [finiteHTaperedCenter_apply,finiteHTaperedCenter_apply,hCopies d t]
-  cases d
-  · rw [compactClock_chordStart,compactClock_chordStart]
-  · rw [compactClock_chordFinish,compactClock_chordFinish]
+  cases d <;> simp only [Bool.false_eq_true, ite_false, ite_true,
+    compactClock_chordStart, compactClock_chordFinish]
 
 variable {form : SmoothTwoForm
-    (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel ι)) M}
-  {D : ContinuationData form} {lower upper : CI → Set M}
-  {input output : C(CI,M)}
+    (((𝓘(ℝ, ℂ)).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel ι))
+    (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {D : ContinuationData form} {lower upper : CI → Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {input output : C(CI,CobordismFixedBoundaryAmbient (ι → UnitSphere))}
 
 theorem finiteH_originalCollarPrism_lower (T : ℝ)
     (u : ContinuationStrip D lower upper input output)
