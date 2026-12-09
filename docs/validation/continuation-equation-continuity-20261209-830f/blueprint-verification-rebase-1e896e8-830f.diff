@@ -1,0 +1,68 @@
+--- verify-blueprint-local-stage-830f.py
++++ verify-blueprint-local-stage-1e896e8-830f.py
+@@ -9,9 +9,9 @@
+ import xml.etree.ElementTree as ET
+ 
+ R = Path('/home/agent/jain-830f/review')
+-S = R / 'blueprint-stage-2095e801'
+-B = R / 'blueprint-before-2095e801'
+-C = R / 'blueprint-candidates-2095e801'
++S = R / 'blueprint-stage-1e896e8'
++B = R / 'blueprint-before-1e896e8'
++C = R / 'blueprint-candidates-1e896e8'
+ ACTION = 'continuation-maps--breaking-equation-continuity'
+ RECORD = 'continuationEquationContinuity830f'
+ META = ['blueprint/milestones.json', 'blueprint/evidence/complete-source-audit.json',
+@@ -29,8 +29,8 @@
+     b = p.read_bytes()
+     return {'path': str(p), 'bytes': len(b), 'sha256': sha(b)}
+ 
+-envelope = read(R / 'blueprint-acceptance-input-bf571-830f.json')
+-assert sha((R / 'blueprint-acceptance-input-bf571-830f.json').read_bytes()) == 'f5cab480579d2a9ec6120fc20bf2b597db61525a2a106f4abc5f7037ccaf8472'
++envelope = read(R / 'blueprint-acceptance-input-b7e3f-830f.approved.json')
++assert sha((R / 'blueprint-acceptance-input-b7e3f-830f.approved.json').read_bytes()) == 'e832a397a1972a9a645ba6976e165097fe787df07c510bcd6fd66e6807c34947'
+ assert sha((R / 'prepare-blueprint-acceptance-830f.py').read_bytes()) == 'c28d7372ac53d372c75e2f77f544ac26ab71051612ec0cb3e93da7051e5b7e43'
+ candidate = read(C / 'candidate-report.json')
+ contribution = read(S / 'ci/lean/contributions/continuation-equation-continuity-20261209-830f.json')
+@@ -81,11 +81,13 @@
+ assert len(new_contract['sourceChecks']) == len(old_contract['sourceChecks']) + 12
+ for key in ('sourceSha256','reviewFiles'):
+     assert all(new_audit[key][name] == value for name,value in old_audit[key].items())
+-assert new_audit['statusCounts'] == dict(collections.Counter(n['status'] for n in new_nodes)) == {'proved':607,'open':176,'conditional':8}
++expected_counts = collections.Counter(n['status'] for n in old_nodes)
++expected_counts.update({'proved':1,'open':-1})
++assert new_audit['statusCounts'] == dict(collections.Counter(n['status'] for n in new_nodes)) == dict(expected_counts)
+ assert sum(len(n['needs']) for n in new_nodes) == 2340
+ 
+-inputs = read(R / 'blueprint-stage-2095e801-inputs.json')
+-copy_report = read(R / 'blueprint-stage-2095e801-evidence-copy.json')
++inputs = read(R / 'blueprint-stage-1e896e8-inputs.json')
++copy_report = read(R / 'blueprint-stage-1e896e8-evidence-copy.json')
+ for name, row in inputs.items():
+     assert sha((S / name).read_bytes()) == (candidate['outputs'][name] if name in META else row['sha256']), name
+ for row in copy_report['files']:
+@@ -149,14 +151,14 @@
+     'schema':'continuation-equation-continuity.local-blueprint-build-review.830f/v1',
+     'verificationScript':bind(Path(__file__)),
+     'stage':str(S), 'baseSnapshot':envelope['base_snapshot'],
+-    'acceptanceInput':bind(R/'blueprint-acceptance-input-bf571-830f.json'),
++    'acceptanceInput':bind(R/'blueprint-acceptance-input-b7e3f-830f.approved.json'),
+     'rootOriginalActionAcceptance':bind(R/'original-action-acceptance-830f.json'),
+     'helper':bind(R/'prepare-blueprint-acceptance-830f.py'),
+     'candidateReport':bind(C/'candidate-report.json'),
+     'independentCatalogueMirrorReview':bind(R/'checkpoint20-independent-catalogue-mirror-review-830f.json'),
+     'ordinaryBuilder':bind(S/'blueprint/build.py'),
+     'ordinaryCommand':['python3','blueprint/build.py'], 'ordinaryExitCode':0,
+-    'ordinaryLog':bind(R/'blueprint-build-2095e801.log'),
++    'ordinaryLog':bind(R/'blueprint-build-1e896e8.log'),
+     'changedInputFiles':{n:bind(S/n) for n in META},
+     'generatedFiles':{n:bind(S/n) for n in GENERATED},
+     'unchangedImmutableInputFiles':len(inputs)-3,
+@@ -176,6 +178,6 @@
+     'freezeOrRelayoutUsed':False,'leanInvoked':False,'remoteWrites':False,
+     'publicationGuard':'Local candidate/build only. Durable authorized evidence publication and exact final-main reconciliation/CAS remain required by the root acceptance report.'
+ }
+-out = R / 'blueprint-local-build-review-2095e801-830f.json'
++out = R / 'blueprint-local-build-review-1e896e8-830f.json'
+ out.write_text(json.dumps(report,indent=2,sort_keys=True,ensure_ascii=False)+'\n')
+ print(json.dumps({'report':bind(out),'status':'all local bounded-candidate/build checks passed'}))
