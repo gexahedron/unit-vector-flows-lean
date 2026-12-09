@@ -9,6 +9,7 @@ on:
       - 'JainFirst/Unconditional/ContinuationNearbyCoordinates/JetDifference.lean'
       - 'JainFirst/Unconditional/ContinuationNearbyCoordinates/JetNativeEndJets.lean'
       - 'tools/lean/continuation_nearby_check_5f89.py'
+      - 'tools/lean/continuation_nearby_bootstrap_5f89.py'
       - '.github/workflows/continuation-nearby-probe-5f89.yml'
       - 'lean-toolchain'
       - 'lakefile.toml'
@@ -19,7 +20,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: continuation-nearby-probe-5f89-${{ github.ref }}
+  group: continuation-nearby-probe-5f89-${{ github.ref }}-portable-v1
   cancel-in-progress: false
 
 jobs:
@@ -61,6 +62,7 @@ jobs:
         id: cache-key
         run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
       - name: Restore standard external incremental artifacts
+        id: external-cache
         uses: actions/cache/restore@v4
         with:
           path: .lean-ci/cache
@@ -77,6 +79,7 @@ jobs:
         timeout-minutes: 75
         env:
           GH_TOKEN: ${{ github.token }}
+          RESTORED_ACTIONS_CACHE_KEY: ${{ steps.external-cache.outputs.cache-matched-key }}
         run: >-
           python3 tools/lean/continuation_nearby_check_5f89.py run --diagnostic
           --state "$PROBE_STATE"

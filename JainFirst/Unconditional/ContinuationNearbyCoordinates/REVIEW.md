@@ -260,3 +260,38 @@ This is an independent review of the diagnostic and evidence infrastructure.
 It does not certify any Lean declaration, completed audit or action result.
 Full proof compilation and independent source-bound artifact acceptance remain
 pending.
+
+## Independent official-main cache-transport review
+
+The subsequent portable-cache helper has reviewed SHA-256
+`022b1e0b691a4e685f1a495a00740c7eb8cefa0c28985271ea7b6b1702261606`;
+the corresponding scoped build helper has SHA-256
+`37e5e66460bb43af5bdb0dd0714d1861fbf44b5646b9a7860062bb67f70554e6`.
+The reviewer independently fetched the provider metadata for official main run
+`48169698680`: it is successful attempt 1 of `lean-ci.yml`, a main push at
+`8dff0128950400292d98f16e584be93e058ac31e` from this repository. Its nonexpired
+`lean-checkpoint-1` artifact is ID `16223281123`, size 3,599,096,777 bytes, with
+provider SHA-256
+`c2d351c71d4fe6482ae076447b46f9e58688d7022c5d13c359dcbd321bcb581f`.
+A direct git comparison confirms that all three current configuration files
+match that source commit; the restored local compiler also matches the pinned
+compiler SHA-256.
+
+The transport separately authenticates the fixed inner checkpoint size and
+SHA-256, its original marker identity, producer and inventory. It records the
+actual preceding Actions-cache key. It checks free space for simultaneous
+transport files, then scans the tar headers to budget the exact staging size
+plus six GiB of further headroom. It calls unchanged `ci.py restore` into the
+standard compatible cache and isolates old progress under `portable-restore`.
+The common restore's complete-inventory, path, symlink, member-checksum,
+existing-file conflict and 64 GiB bounds are retained.
+
+This changes cache transport only. No project outputs are installed into the
+current project namespace. Original project receipt qualification, the full
+19-root contribution check, diagnostic restrictions and common fresh checker
+are unchanged. The portable producer metadata, original checkpoint marker,
+operation logs, resource plans and operation receipt are included in the
+bounded evidence; the checkpoint bodies and old build outputs are not. The
+new lane concurrency suffix starts isolated jobs without cancelling others.
+Both helper self-tests passed during review. This remains infrastructure
+review, with Lean proof, executed audit and artifact acceptance still pending.

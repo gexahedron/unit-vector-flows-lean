@@ -509,6 +509,13 @@ def run_check(args):
         sources = {m: ci.digest(ci.module_source(repo, m)) for m in ordered}
         write_json(state / "provenance/source-closure.json", {"source_commit": head, "roots": expected,
                    "imports": edges, "source_sha256": sources})
+        # A pinned official-main standard checkpoint supplies the external cache
+        # across GitHub branch cache boundaries. It does not install project
+        # outputs or alter the original project qualification below.
+        bootstrap = [sys.executable, str(repo / "tools/lean/continuation_nearby_bootstrap_5f89.py"),
+                     "--repo", str(repo), "--state", str(state)]
+        require(ci.run_logged(bootstrap, repo, os.environ.copy(), run / "logs/portable-main-driver.log") == 0,
+                "Pinned official-main cache transport failed")
         archive = fetch_archive(state)
         inventory, history = extract_verified(archive, state, set(ordered) - set(expected))
         env = compiler_environment(ci, repo, state, identity)
@@ -612,6 +619,7 @@ def pack_evidence(args):
         files["source/" + path.relative_to(repo).as_posix()] = path
     for name in (*CONFIGS, "tools/lean/ci.py", "tools/lean/lean_gate.py",
                  "tools/lean/continuation_nearby_check_5f89.py",
+                 "tools/lean/continuation_nearby_bootstrap_5f89.py",
                  ".github/workflows/continuation-nearby-check-5f89.yml",
                  ".github/workflows/continuation-nearby-probe-5f89.yml",
                  ".github/workflows/continuation-nearby-inverse-probe-5f89.yml",
@@ -645,6 +653,8 @@ def pack_evidence(args):
 
 
 def self_test():
+    subprocess.run([sys.executable, str(HERE.with_name("continuation_nearby_bootstrap_5f89.py")),
+                    "--self-test"], check=True)
     require(selected_diagnostic_roots(argparse.Namespace(
         diagnostic=False, diagnostic_uniform_inverse=False)) is None,
         "Default mode unexpectedly became diagnostic")
