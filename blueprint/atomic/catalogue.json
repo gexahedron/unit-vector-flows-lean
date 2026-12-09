@@ -28053,7 +28053,7 @@
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
     },
     {
-      "status": "open",
+      "status": "conditional",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -28068,10 +28068,31 @@
       ],
       "files": [
         "JainFirst/Floer/ContinuationCore.lean",
-        "JainFirst/Floer/ContinuationEnergy.lean"
+        "JainFirst/Floer/ContinuationEnergy.lean",
+        "JainFirst/Unconditional/ContinuationFiniteEnergy/Audit.lean",
+        "JainFirst/Unconditional/ContinuationFiniteEnergy/Compact.lean",
+        "JainFirst/Unconditional/ContinuationFiniteEnergy/FramedEnergy.lean",
+        "JainFirst/Unconditional/ContinuationFiniteEnergy/Moving.lean",
+        "JainFirst/Unconditional/ContinuationFiniteEnergy/Paper.lean",
+        "JainFirst/Unconditional/ContinuationFiniteEnergy/PreglueComponents.lean",
+        "JainFirst/Unconditional/ContinuationFiniteEnergy/PreglueLp.lean"
       ],
-      "evidence": "Open. The density is continuationDensity (JainFirst/Floer/ContinuationCore.lean). Missing: integrability for g_{b,R}.",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
+      "evidence": "Conditional on the unchanged original coherent-correction, smooth-recovery and physical-equation inputs. The general paperFiniteEnergy theorem applies to every supplied retained frame family, all nine original paper continuation constructors, both breaking signs and both moving directions, at the same positive weight and every originally admitted neck and state in the full original tube region. Original component end rates and exact exterior translations give the literal preglue longitudinal L2 estimate; the retained weighted coordinate and fixed readout transfer it to the same physical map; its original pointwise equation gives IntegrableOn (continuationDensity K g) openStrip. Apply this general theorem to C's own frames and selected states; no correction or geometric witness is reselected and no desired-map energy premise is assumed. Seven fresh roots, 24 complete public types, three complete contract bodies and all 129 declarations from six actual implementation origins (including 64 private declarations) passed the recursive standard-three axiom audit and independent original-contract/evidence review. Verification: blueprint/evidence/continuation-finite-energy-4210/verification.json; original-contract acceptance: blueprint/evidence/continuation-finite-energy-4210/contract-acceptance.json.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase.",
+      "conditionalOn": [
+        {
+          "node": "continuation-maps--breaking-coherent-corrections",
+          "hypothesis": "One fixed original coherent correction family C, its common neck threshold N and the same regional states x_{b,R} for every allowed breaking b and every R >= N. The original closed correction ball lies in the same tube region; the retained frames, positive weight, preglues, phase and literal restored maps are those of C."
+        },
+        {
+          "node": "continuation-maps--breaking-smooth-recovery",
+          "hypothesis": "For every original member of that same C and every R >= N, its literal restored map is smooth on the closed strip. The original state, datum, weight, frame, phase, boundary tracks and full chord paths are retained."
+        },
+        {
+          "node": "continuation-maps--breaking-physical-equation",
+          "hypothesis": "For every original member of that same C and every R >= N, its literal restored map satisfies the original pointwise continuation equation of K on the open strip, retaining K, its Hamiltonian and structure and that same map."
+        }
+      ]
     },
     {
       "status": "open",
