@@ -26,8 +26,8 @@ import urllib.request
 import zipfile
 
 REPO = "gexahedron/unit-vector-flows-lean"
-PROOF = "36c6748272f1176ec4a1c34f44fe8f2ff0125723"
-PROOF_TREE = "65a6b1bbaa50fe3ed5f9030a1eeec8dd9dd87e68"
+PROOF = "6175012ae6b01fb52804d20e94477d6dfb6109e8"
+PROOF_TREE = "637dfc503a208dd57436209c9241f2ebfa630150"
 ACTION = "face-pregluing--disc-coherent-finite-energy"
 EVIDENCE = "blueprint/evidence/disc-finite-energy-400c"
 SPEC_SCHEMA = "disc-finite-energy-publication-spec-400c/v1"
@@ -121,7 +121,7 @@ def validate(spec):
     reviewed = copy.deepcopy(spec)
     reviewed.update(status="draft-not-accepted", mathematicalAcceptance=None,
                     receiverArtifact=None, integrationBase=None)
-    require(sha(compact(reviewed)) == "71a0428574b7382969bc84e32ce6c6e65ecf1b9379a68721a20dc1b93f23d44a",
+    require(sha(compact(reviewed)) == "798ca1a725639c6d0dc1c64ee182b2a0da2ffc3ee653f07af56e12595eb62518",
             "The reviewed node patch/source-check specification changed")
     base, receiver, math = spec["integrationBase"], spec["receiverArtifact"], spec["mathematicalAcceptance"]
     require(isinstance(base, dict) and isinstance(receiver, dict) and isinstance(math, dict),
@@ -609,7 +609,7 @@ def main():
         counts = patch_blueprint(spec, repo, base, verification)
         readme = (
             "# Original disc finite-energy evidence\n\n"
-            "The original producer and receiver ZIP bytes, original receipts, all compiler outputs, "
+            "The original producer and receiver ZIP bytes, original receipts, all 42 owned compiler-output companions, "
             "full audit logs, public contracts, and checked source/controller bytes are preserved here. "
             "archive-manifest.json gives each original byte stream's SHA256, size and ordered parts. "
             "Files over 8 MiB are stored as raw consecutive binary parts. Concatenating the listed "
