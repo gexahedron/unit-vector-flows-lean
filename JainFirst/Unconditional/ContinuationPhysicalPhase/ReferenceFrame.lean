@@ -84,6 +84,7 @@ the exact inverse physical frame already carried by the tube. -/
 theorem referenceTubeAmbientVertical_apply {z : Point} (hz : z ∈ openStrip) (v : E) :
     referenceTubeAmbientVertical S i z v =
       mfderiv I 𝓘(ℝ, A) i (S.tube (z, 0)) ((S.frame 0 z).symm v) := by
+  classical
   have hball : (0 : E) ∈ ball 0 S.radius := mem_ball_self S.radius_pos
   have ht : ContMDiffAt 𝓘(ℝ, Point × E) I ∞ S.tube (z, 0) :=
     ((S.tube_smooth.mono
