@@ -24,6 +24,7 @@ namespace JainFirst.Unconditional.NativeLimitUniqueness
 
 open Floer Floer.V4 Floer.UnaryStrip StripCompactness NativeDiscFacePreglue
   NativeInterface.V2 DiscFaceBuildings DiscNativeConvergence DiscCollarPreglueCloseness
+  NativeStripConvergence
 
 set_option autoImplicit false
 set_option Elab.async false

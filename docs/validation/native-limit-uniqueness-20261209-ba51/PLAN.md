@@ -21,13 +21,21 @@ The second implementation checkpoint reconstructs the six comparison mechanisms 
 - DiscFaces, DiscNative: the affine comparison determines the original integral class, marked quotient and designated native disc face.
 - DiscStripExclusion, DiscStrip, MixedNative: a positive interior strip window remains outside every shrinking boundary disc ball; this excludes interior/disc and broken/disc limits of the same original sequence.
 
-These are source checkpoints until the full fresh strict build and exhaustive audit succeed. Nine implementation modules now have fresh strict local receipts with matching current source and imported artifact hashes. See local-evidence/index.json for exact scopes; the native interfaces and complete action still have no acceptance. Assembly and Main now state and prove all six comparisons on the original classwise carrier, with direct stage/base/trine consumers. These final modules are still source drafts pending full compiler and axiom verification.
+These are source checkpoints until the full fresh strict build and exhaustive audit succeed. Ten implementation modules now have fresh strict local receipts with matching current source and imported artifact hashes. See local-evidence/index.json for exact scopes; the native interfaces and complete action still have no acceptance. Assembly and Main now state and prove all six comparisons on the original classwise carrier, with direct stage/base/trine consumers. These final modules are still source drafts pending full compiler and axiom verification.
 
 The released prior drafts and receipts were not present in the accessible checkouts or on main. Their historical handoff carries no compiler credit. Published native strip/disc convergence and disc-core analysis are reused with attribution in imports.
 
 ## Complete public statements
 
 `stage_limit_uniqueness`, `base_limit_uniqueness`, and `trine_limit_uniqueness` expose the complete unary contract without an extra nonemptiness hypothesis. The original source sequence supplies a full building from its first term. The corresponding `*_fullConverges_unique` theorems use the literal published `toFull` API, original integral class, and ordered full chords. No compiler acceptance is claimed until the full contribution check succeeds.
+
+## Actual native-convergence consumer
+
+The literal `Gluing.nativeConv` interface allows its two limits to use different configuration lifts of the same original moduli sequence. The same-configuration statement alone does not supply that consumer. This checkpoint also proves the missing source-translation step: exact pointwise equality in the existing native moduli quotient gives actual longitudinal translations of the original physical strip maps. Profile centres and disc nodes are transported by those translations; the original target strips, ordered chords, disc side, scale, area, and marked quotient remain fixed.
+
+`SourceTranslations`, `StripNativeLifts`, `DiscSourceTranslation`, `DiscNativeLifts`, and `MixedNativeLifts` supply all six comparisons across those lifts. `Consumer` assembles them on the original classwise compactification and exposes `nativeConv_unique`, precisely the uniqueness conjunct of `Gluing.FibreConvergence`. `FamilyConsumers` discharges its analytic hypotheses for all original ordinary stages, the empty stage, and the retained local trine datum. The closed `*_nativeConv_uniqueness` statements construct full-building nonemptiness from the first point of the supplied moduli sequence. They do not prove the other conjuncts of `FibreConvergence`.
+
+The contribution manifest and exhaustive audit now cover 27 implementation origins and 114 required public declarations. These additional sources remain drafts until their strict kernel and axiom checks pass. No changes to the paper or to the native convergence definition were required by this interface repair.
 
 ## Diagnostic isolation
 
