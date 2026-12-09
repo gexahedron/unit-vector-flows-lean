@@ -1,0 +1,39 @@
+name: Native limit reviewed blueprint text publication ba51
+
+on:
+  push:
+    branches: [codex/native-limit-verify-20261209-ba51]
+    paths:
+      - '.github/workflows/native-limit-text-publication-ba51.yml'
+      - 'ci/text-publication/native-limit-uniqueness-ba51/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: native-limit-readable-publication-ba51
+  cancel-in-progress: false
+
+jobs:
+  publish-readable-blobs:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/native-limit-verify-20261209-ba51'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the exact publication controller
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Reconstruct and publish five exact reviewed readable blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ci/text-publication/native-limit-uniqueness-ba51/publish_blueprint_text_blobs_ba51.py
+      - name: Preserve the readable publication receipts
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-limit-readable-publication-ba51-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lean-ci/native-limit-readable-publication-ba51/publication.json
+          if-no-files-found: error
+          retention-days: 30
