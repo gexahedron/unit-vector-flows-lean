@@ -66,12 +66,64 @@ jobs:
         id: plan
         run: python3 tools/lean/ci.py plan --base "$CHECKED_BASE_SHA" --contribution ci/lean/contributions/disc-equation-continuity-20261208-31c2.json
       - name: Restore compatible incremental artifacts
+        id: incremental-cache
         uses: actions/cache/restore@v4
         with:
           path: .lean-ci/cache
-          key: lean-v1-${{ steps.key.outputs.key }}-${{ github.sha }}-disc-equation-31c2-${{ github.run_attempt }}
+          key: lean-v1-${{ steps.key.outputs.key }}-disc-equation-31c2-full-48183448529-1-${{ github.sha }}-${{ github.run_attempt }}
           restore-keys: |
-            lean-v1-${{ steps.key.outputs.key }}-
+            lean-v1-${{ steps.key.outputs.key }}-disc-equation-31c2-full-48183448529-1-
+      - name: Restore pinned full checkpoint after an owned-cache miss
+        if: steps.incremental-cache.outputs.cache-matched-key == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import shutil
+          import stat
+          import subprocess
+          import tempfile
+          import zipfile
+          from pathlib import Path
+          # Reviewed dependency progress from standard Lean CI 48183448529/1,
+          # source 2817737b05e53ce329d1b6d0672c6894d84675dd and integration
+          # e0a9e64e9b51d26398713809eabf28aa8b0c04b7. Its build failed;
+          # these artifacts confer no proof acceptance.
+          artifact = "repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16228592514/zip"
+          zip_sha = "a769808f54c219e13ffb7ae9afae19e630db863d615d01f6e83aa42ac3240fde"
+          checkpoint_sha = "d439b88928f61dc73d6a05bfceb666dcf78c4688c3db8fcf75df3a3ee575df70"
+          with tempfile.TemporaryDirectory(prefix="full-baseline-31c2-", dir=".lean-ci") as directory:
+              outer = Path(directory) / "artifact.zip"
+              checkpoint = Path(directory) / "checkpoint.tar.gz"
+              with outer.open("xb") as output:
+                  subprocess.run(["gh", "api", "--method", "GET", artifact], stdout=output, check=True)
+              if outer.stat().st_size != 3633708325:
+                  raise SystemExit("Pinned checkpoint ZIP size differs")
+              with outer.open("rb") as source:
+                  if hashlib.file_digest(source, "sha256").hexdigest() != zip_sha:
+                      raise SystemExit("Pinned checkpoint ZIP digest differs")
+              with zipfile.ZipFile(outer) as archive:
+                  entries = archive.infolist()
+                  if len(entries) != 2 or {entry.filename for entry in entries} != {"checkpoint.tar.gz", "checkpoint.sha256"}:
+                      raise SystemExit("Unexpected checkpoint ZIP inventory")
+                  if any(entry.is_dir() or stat.S_ISLNK(entry.external_attr >> 16) or entry.flag_bits & 1 for entry in entries):
+                      raise SystemExit("Linked, directory or encrypted checkpoint ZIP member")
+                  if archive.getinfo("checkpoint.tar.gz").file_size != 3633707967:
+                      raise SystemExit("Pinned inner checkpoint size differs")
+                  expected_checksum = (checkpoint_sha + "  checkpoint.tar.gz\n").encode()
+                  if archive.getinfo("checkpoint.sha256").file_size != len(expected_checksum):
+                      raise SystemExit("Unexpected checkpoint checksum size")
+                  if archive.read("checkpoint.sha256") != expected_checksum:
+                      raise SystemExit("Pinned checkpoint checksum differs")
+                  with archive.open("checkpoint.tar.gz") as source, checkpoint.open("xb") as output:
+                      shutil.copyfileobj(source, output, length=1024 * 1024)
+              # Release the outer ZIP before the common restorer stages cache files.
+              outer.unlink()
+              subprocess.run(["python3", "tools/lean/ci.py", "restore", str(checkpoint),
+                              "--sha256", checkpoint_sha], check=True)
+          print("Restored pinned full dependency progress; fresh owned-root checks remain mandatory.")
+          PY
       - name: Restore locked package sources and official mathlib cache
         run: |
           lake --keep-toolchain env true
@@ -102,4 +154,4 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .lean-ci/cache
-          key: lean-v1-${{ steps.key.outputs.key }}-${{ github.sha }}-disc-equation-31c2-${{ github.run_attempt }}
+          key: lean-v1-${{ steps.key.outputs.key }}-disc-equation-31c2-full-48183448529-1-${{ github.sha }}-${{ github.run_attempt }}

@@ -14,6 +14,11 @@ original acceptance requirements. `review-validator.md` records a second
 agent's independent review of the recovered implementation against the actual
 producer sources and failed-run evidence.
 
+The later cache-only workflow pin change has a separate
+[independent review](workflow-pin-update-review.md). Only that reviewed workflow
+digest and its provenance comment changed in the validator; the common controls,
+fresh compilation and origin checks, and 27-test suite remain unchanged.
+
 ## Inputs and invocation
 
 Supply independently retrieved GitHub run, jobs, current PR, integration commit,

@@ -48,14 +48,16 @@ STD3 = {"propext", "Classical.choice", "Quot.sound"}
 HEX256 = re.compile(r"[0-9a-f]{64}\Z")
 HEX40 = re.compile(r"[0-9a-f]{40}\Z")
 
-# These were independently read before execution; their bytes are unchanged
-# through the authenticated edb9b550/run4 source packet. Updating any pin requires
-# independent source re-review, not simply copying a new producer digest.
+# These were independently read before execution. The original common controls
+# remain unchanged from the authenticated edb9b550/run4 source packet. The
+# cache-only workflow revision was independently re-reviewed; see
+# workflow-pin-update-review.md. Updating any pin requires independent source
+# re-review, not simply copying a new producer digest.
 PINS = {
     "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
     "tools/lean/lean_gate.py": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e",
     "tools/lean/disc_equation_continuity_evidence_31c2.py": "5bda3386087c6e4599436498f7f5faea72a60b28e8cfd12dde70cb343b250dfc",
-    WORKFLOW: "cb34a78351335a06566af6f31a34ee0e53109c79f39d58732de110ea1470d2cf",
+    WORKFLOW: "316272209d501b129f9340dfea2357032a735438f05b7149708efc10121f125c",
     "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
     "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
     "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",
