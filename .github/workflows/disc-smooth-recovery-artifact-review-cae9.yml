@@ -1,0 +1,56 @@
+name: Disc smooth recovery independent artifact review cae9
+
+on:
+  push:
+    branches: [codex/disc-smooth-recovery-artifact-review-20261209-cae9]
+    paths:
+      - '.github/workflows/disc-smooth-recovery-artifact-review-cae9.yml'
+      - 'tools/lean/disc_smooth_recovery_cae9_receiver.py'
+      - 'ci/lean/reviews/disc-smooth-recovery-artifact-cae9.json'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: disc-smooth-recovery-independent-artifact-cae9-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  receive-original-artifact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: receiver
+          persist-credentials: false
+      - name: Independently check out the exact reviewed proof source
+        uses: actions/checkout@v4
+        with:
+          ref: 5c8fdf4515a0f91f5a45624c4fe8182126d7cc16
+          path: reviewed-source
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check receiver syntax
+        run: python3 -m py_compile receiver/tools/lean/disc_smooth_recovery_cae9_receiver.py
+      - name: Verify the original bounded artifact and print real compiler diagnostics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 receiver/tools/lean/disc_smooth_recovery_cae9_receiver.py \
+            --source-repo reviewed-source \
+            --pins receiver/ci/lean/reviews/disc-smooth-recovery-artifact-cae9.json \
+            --output artifact-review-cae9
+      - name: Upload the factual receiver report and original compiler logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-smooth-recovery-independent-review-cae9-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifact-review-cae9
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: warn
