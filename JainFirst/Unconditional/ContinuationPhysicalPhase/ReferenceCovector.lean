@@ -138,7 +138,7 @@ covector on the whole closed strip. Away from the cutoff support it is the
 zero covector along the original strip, so no frame identification is
 needed outside the retained component window. -/
 theorem contMDiffOn_cutoff_reference_covector
-    (u : Strip D input output) {U : Set Point} (hU : IsOpen U) (hUi : U ⊆ openStrip)
+    (u : Strip D input output) {U : Set Point} (hU : IsOpen U) (_hUi : U ⊆ openStrip)
     (q : Point → Point) (hq : ContDiffOn ℝ ∞ q U) (hqi : MapsTo q U openStrip)
     (hcentre : ∀ z ∈ U, stripMap (S.map 0) (q z) = stripMap u.map z)
     (η : Point → E →L[ℝ] ℝ) (hη : ContDiffOn ℝ ∞ η U)
@@ -176,8 +176,8 @@ physical covector, independently of any tangent trivialization. -/
 theorem hasCompactSupport_cutoff_reference_covector
     (q : Point → Point) (η : Point → E →L[ℝ] ℝ)
     (β : Point → ℝ) (hβ : HasCompactSupport β) :
-    HasCompactSupport (fun z ↦
-      (β z • (η z).comp (S.frame 0 (q z)).toContinuousLinearMap : E →L[ℝ] ℝ)) :=
+    HasCompactSupport (fun z : Point ↦ β z •
+      (η z).comp (S.frame 0 (q z) : E ≃L[ℝ] E).toContinuousLinearMap) :=
   hβ.smul_right
 
 end JainFirst.Unconditional.ContinuationPhysicalPhase
