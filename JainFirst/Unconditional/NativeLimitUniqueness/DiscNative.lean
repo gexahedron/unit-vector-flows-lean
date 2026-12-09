@@ -57,7 +57,8 @@ theorem normalizedFibre_halfPlane_smooth_area (v : NormalizedRep a) :
     { disc := v.val.map.val
       mark := oneBoundary
       at_node := normalizedRep_apply_one v }
-  simpa only [d, oneBoundary, one_mul] using
+  have hHP : NativeDiscFacePreglue.upperHalfPlane = boundaryHalfPlane := rfl
+  simpa only [d, oneBoundary, one_mul, hHP] using
     actualMarkedDisc_halfPlane_smooth_area (form := form) d
 
 end NormalizedArea
