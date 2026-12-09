@@ -48,7 +48,6 @@ variable {E : Type} [Fintype E]
 local notation "M" => (Dart E → UnitSphere)
 local notation "I" => sphereProductModel (Dart E)
 local notation "form" => sphereProductForm (Dart E)
-local notation "hf" => (sphereProductForm_isSymplectic (Dart E)).isNondegenerate
 
 /-- The original compact branes provide the graph geometry. Closedness is
 kept explicit here because it is not a field of `NondegenerateEnd`; the
@@ -93,7 +92,8 @@ theorem compact_native_jets_of_nondegenerateEnd
       smooth := (u n).smooth
       equation := (u n).equation
       finiteEnergy := (u n).finiteEnergy }
-  exact compact_native_jets_of_locallyUniformly hf
+  exact compact_native_jets_of_locallyUniformly
+    (sphereProductForm_isSymplectic (Dart E)).isNondegenerate
     frame.nondegenerate.1 frame.nondegenerate.2.1 hLow hHigh u' hv hval
 
 end Compact
@@ -125,7 +125,8 @@ theorem selected_moving_jets_of_locallyUniformly
     (b : HilbertParameters)
     {input output : C(ChordInterval, M)}
     (u : ℕ → ContinuationStrip (K.family.data b)
-      (movingLowerTrack G edge hRef upper hUpper W a forward)
+      (JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack
+        G edge hRef upper hUpper W a forward)
       (fun _ ↦ (upperBrane edge hR s).support) input output)
     {v : R2 → M} (hv : ContinuousOn v Floer.closedStrip)
     (hval : TendstoLocallyUniformlyOn (fun n ↦ stripMap (u n).map) v atTop Floer.closedStrip) :

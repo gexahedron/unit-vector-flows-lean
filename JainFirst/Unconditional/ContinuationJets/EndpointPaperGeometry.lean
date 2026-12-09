@@ -135,8 +135,9 @@ local notation "M" => CobordismFixedBoundaryAmbient (RD → UnitSphere)
 local notation "form" => NativeCylindricalEdgeFirst.edgeForm RD
 local notation "Iₘ" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel RD))
-local notation "L" => movingLowerTrack G edge hRef upper hUpper W a_cyl forward
-local notation "U" => (upperBrane edge hR s).support
+local notation "L" => JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack
+  G edge hRef upper hUpper W a_cyl forward
+local notation "U" => JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s)
 
 /-- Both moving directions and both endpoint signs use the actual
 selected end branes and exact coefficient ray. Their geometry and ambient

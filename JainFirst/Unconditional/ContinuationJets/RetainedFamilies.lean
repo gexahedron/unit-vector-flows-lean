@@ -30,9 +30,9 @@ set_option synthInstance.maxHeartbeats 240000
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 local notation "Point" => ℝ × ℝ
 
-attribute [local instance] compactFramesJetProper movingFramesFeatureBaseNormedGroup
-  movingFramesFeatureBaseNormedSpace movingFramesFeatureNormedSpace
-  movingFramesFeatureDerivativeNormedSpace movingFramesJetNormedSpace movingFramesJetProper
+attribute [local instance] paperCompactJetProper paperMovingBaseNormedGroup
+  paperMovingBaseNormedSpace paperMovingFeatureNormedSpace
+  paperMovingFeatureDerivativeNormedSpace paperMovingJetNormedSpace paperMovingJetProper
 
 section Compact
 
@@ -67,7 +67,8 @@ theorem compactPhysicalJets_of_upgrades
     (hPositive : PositiveJetUpgrade K lower upper) : CompactPhysicalJets T := by
   have hi : Isometry (cobordismFixedBoundary_sphereProductInclusion D) := by
     simpa only [cobordismFixedBoundary_sphereProductInclusion,
-      SmoothEmbedding.coe_ofIsSmoothEmbedding] using sphereProductInclusion_isometry D
+      SmoothEmbedding.coe_ofIsSmoothEmbedding] using
+        JainFirst.Floer.V4.sphereProductInclusion_isometry D
   exact ⟨fun input x y w u ↦ negativeFamilyPhysicalJets
       (T.negative input x y w u).toNegativeBreakingFrames hδ hi hCentral hNegative,
     fun output x y w u ↦ positiveFamilyPhysicalJets
@@ -78,18 +79,21 @@ end Compact
 section Moving
 
 variable {D : Type} [Fintype D]
-  {rW : ℝ} {hrW : 0 < rW}
+
+variable {rW : ℝ} {hrW : 0 < rW}
   {W : NativeCylindricalTestWindow hrW} {forward : Bool}
-
-local notation "Target" => CobordismFixedBoundaryAmbient (D → UnitSphere)
-local notation "IM" => (ModelWithCorners.prod
-  (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
-    (sphereProductModel D))
-
-variable {form : SmoothTwoForm IM Target} {K : ContinuationData form}
-  {lower upper : ChordInterval → Set Target}
-  {lowerBrane upperBrane : ChordInterval → BraneData IM Target}
-  {δ : ℝ} {Pm Pp : StripData form} {L₀m L₁m L₀p L₁p : Set Target}
+  {form : SmoothTwoForm
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {K : ContinuationData form}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {lowerBrane upperBrane : ChordInterval → BraneData
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {δ : ℝ} {Pm Pp : StripData form}
+  {L₀m L₁m L₀p L₁p : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
   {Wm Wp : Type} [NormedAddCommGroup Wm] [NormedSpace ℝ Wm]
   [NormedAddCommGroup Wp] [NormedSpace ℝ Wp]
   {Cm : ∀ x : HamiltonianChord Pm L₀m L₁m, ChordFlowCoordinates Pm L₀m L₁m x.val Wm}
