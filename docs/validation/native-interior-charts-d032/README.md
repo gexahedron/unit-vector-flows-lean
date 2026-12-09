@@ -167,10 +167,32 @@ modules are preserved and lie outside this action's source closure.
 
 The qualified cohort reduces a separate `ChartIndex` check to exactly one
 fresh module. It retains the old `RegularZeroCoordinates` outputs required
-by the old `StripSlicedZeroCoordinates` receipt; the more recent local
-prerequisite outputs cannot be substituted without their own compatible
-dependency closure. A bounded wrapper is being prepared to invoke the
-unchanged common strict checker. No result from that invocation is claimed
-here. The current successful implementation count remains three of eighteen,
+by the old `StripSlicedZeroCoordinates` receipt. The later local successful
+`RegularZeroCoordinates` outputs are byte-identical across all six companions;
+the recorded older pointers are retained. The separate incompatibility with
+the newer square-homotopy receipt concerns four `SignedSquareCloseHomotopy`
+companions and must be resolved through a coherent newer dependency view.
+The current successful implementation count remains three of eighteen,
 with the strengthened audit also pending. Hosted full validation remains the
 primary path, and the action remains **Open** with all seven prerequisites.
+
+## Reviewed single-root check
+
+Independent review caught a search-path defect in the first prepared plan:
+partial recovered package directories could shadow complete package namespaces.
+No Lean invocation used that plan. The exact superseded driver and its
+preparation records are preserved in `chart-index-prelaunch-snapshots-d032.tar.gz`.
+
+The corrected wrapper constructs complete private package views, with only
+the authenticated recovered companion replacements. Its reviewer checked
+all 2,490 project companion resolutions, all 60 recovered replacements and
+all 3,159 recorded external paths. The actual old dependency tuple, the two
+successful owned prerequisites, the unchanged common checker, one-worker
+gate, 2000 MiB limit and warning-as-error policy are preserved.
+
+The corrected sealed run is `1796838442383016888`, with qualification SHA256
+`e605d34067ba30c98d48c190e64401396435fc3282999b748af80d922ee46965` and
+wrapper SHA256 `c8119bcd6771070dd494c1c5548b71e6847f89aec00e376221534a1f07613251`.
+It is currently compiling `ChartIndex` alone; no result is claimed in this
+prelaunch checkpoint. The independent physical-cache and executable-search-path
+reviews are retained separately from compiler or mathematical acceptance.
