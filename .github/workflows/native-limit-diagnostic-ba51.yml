@@ -3,6 +3,8 @@ name: Native limit uniqueness scoped verification ba51
 on:
   push:
     branches: [codex/native-limit-verify-20261209-ba51]
+    paths:
+      - '.github/workflows/native-limit-diagnostic-ba51.yml'
   workflow_dispatch:
 
 permissions:
@@ -15,7 +17,7 @@ concurrency:
 
 env:
   # Publish the proof checkpoint first, then replace this with its exact SHA.
-  JAIN_PROOF_SHA: 36c9a48547da0447aadb1792494c67d8e2c8b7b5
+  JAIN_PROOF_SHA: f7b8e89d97260a77135add4a31ba1b4b89cdf3c6
   JAIN_CONTRIBUTION: ci/lean/contributions/native-limit-uniqueness-20261209-ba51.json
 
 jobs:
@@ -236,3 +238,4 @@ jobs:
           compression-level: 0
           retention-days: 14
           if-no-files-found: error
+
