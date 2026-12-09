@@ -21,8 +21,11 @@ This failed run is preserved as diagnostic evidence, not action acceptance.
 
 The original weighted-window receipt remains saved as
 `window-strict-results.json`. Independent fresh local runs have also checked
-the frame and endpoint-rate modules, with stable inputs and six companion
-outputs each. Exact-source success for every implementation root, executable
+the frame and endpoint-rate modules, the actual Hamiltonian cancellation
+and uniform chart-bound module, and the full-chord coordinate-transfer
+module, with stable inputs and six companion outputs each. The first
+Compact check returned only concrete notation/derivative-expression
+elaboration errors; its reviewed repairs retain all mathematical statements. Exact-source success for every implementation root, executable
 exhaustive recursive axiom audit, same-family consumer checks, independent
 original-contract/manuscript review and final evidence review remain
 required. No blueprint status or paper statement is changed.

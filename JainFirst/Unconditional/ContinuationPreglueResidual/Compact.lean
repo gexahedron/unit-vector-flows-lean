@@ -35,7 +35,7 @@ set_option maxHeartbeats 4200000
 local notation "Point" => (ℝ × ℝ)
 local notation "Square" => (ChordInterval × ChordInterval)
 local notation "Width" => Icc (0 : ℝ) 1
-local notation "Band" => (univ : Set ℝ) ×ˢ Width
+local notation "Band" => Set.prod (univ : Set ℝ) Width
 
 variable {E H M V A : Type}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -144,7 +144,7 @@ theorem negative_coordinate_germ {R : ℝ}
   let U : Set Point := {q | |q.1 + R / 2| < 2} ∩ openStrip
   have hU : IsOpen U := (isOpen_lt (continuous_fst.add continuous_const).abs
     continuous_const).inter (isOpen_Ioo.preimage continuous_snd)
-  have hUz : z ∈ U := ⟨lt_of_le_of_lt hwindow (by norm_num), hz⟩
+  have hUz : z ∈ U := ⟨lt_of_le_of_lt hwindow (show (1 : ℝ) < 2 from one_lt_two), hz⟩
   have hnear := hU.mem_nhds hUz
   have hboth : ∀ᶠ q in 𝓝 z,
       stripMap (negativeBreakingPreglue C w u R) q =
@@ -205,9 +205,15 @@ theorem exists_negative_ambient_residual_exp
   have hsize : ‖negativeCoordinate C w u R z‖ +
       ‖fderiv ℝ (negativeCoordinate C w u R) z‖ ≤ B₀ * Real.exp (-(rate * (R / 2))) := by
     have h := hjetR (z + (R / 2, 0))
-      ⟨by simpa only [Prod.fst_add] using abs_le.mp hwindow,
+      ⟨by simpa only [Prod.fst_add, mem_Icc] using abs_le.mp hwindow,
         by simpa only [Prod.snd_add, add_zero] using hz⟩
-    simpa only [negativeCoordinate, fderiv_comp_add_right] using h
+    have hD : fderiv ℝ (negativeCoordinate C w u R) z =
+        fderiv ℝ (cutoffCoordinate C u.map w.map (R / 2)) (z + (R / 2, 0)) := by
+      change fderiv ℝ (fun q : Point ↦
+        cutoffCoordinate C u.map w.map (R / 2) (q + (R / 2, 0))) z = _
+      exact fderiv_comp_add_right (R / 2, 0)
+    rw [hD]
+    exact h
   obtain ⟨hmap, htarget⟩ := negative_coordinate_germ C w u hAt hz hwindow
   have hξ := coordinate_differentiableAt_of_physical_germ C
     (negativeBreakingPreglue C w u R) hAt.smooth (negativeCoordinate C w u R) hz hmap htarget
@@ -251,7 +257,7 @@ theorem positive_coordinate_germ {R : ℝ}
   let U : Set Point := {q | |q.1 - R / 2| < 2} ∩ openStrip
   have hU : IsOpen U := (isOpen_lt (continuous_fst.sub continuous_const).abs
     continuous_const).inter (isOpen_Ioo.preimage continuous_snd)
-  have hUz : z ∈ U := ⟨lt_of_le_of_lt hwindow (by norm_num), hz⟩
+  have hUz : z ∈ U := ⟨lt_of_le_of_lt hwindow (show (1 : ℝ) < 2 from one_lt_two), hz⟩
   have hnear := hU.mem_nhds hUz
   have hboth : ∀ᶠ q in 𝓝 z,
       stripMap (positiveBreakingPreglue C w u R) q =
@@ -312,9 +318,15 @@ theorem exists_positive_ambient_residual_exp
   have hsize : ‖positiveCoordinate C w u R z‖ +
       ‖fderiv ℝ (positiveCoordinate C w u R) z‖ ≤ B₀ * Real.exp (-(rate * (R / 2))) := by
     have h := hjetR (z - (R / 2, 0))
-      ⟨by simpa only [Prod.fst_sub] using abs_le.mp hwindow,
+      ⟨by simpa only [Prod.fst_sub, mem_Icc] using abs_le.mp hwindow,
         by simpa only [Prod.snd_sub, sub_zero] using hz⟩
-    simpa only [positiveCoordinate, fderiv_comp_sub] using h
+    have hD : fderiv ℝ (positiveCoordinate C w u R) z =
+        fderiv ℝ (cutoffCoordinate C w.map u.map (R / 2)) (z - (R / 2, 0)) := by
+      change fderiv ℝ (fun q : Point ↦
+        cutoffCoordinate C w.map u.map (R / 2) (q - (R / 2, 0))) z = _
+      exact fderiv_comp_sub (R / 2, 0)
+    rw [hD]
+    exact h
   obtain ⟨hmap, htarget⟩ := positive_coordinate_germ C w u hAt hz hwindow
   have hξ := coordinate_differentiableAt_of_physical_germ C
     (positiveBreakingPreglue C w u R) hAt.smooth (positiveCoordinate C w u R) hz hmap htarget

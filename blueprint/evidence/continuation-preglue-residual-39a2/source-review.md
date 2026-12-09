@@ -214,6 +214,15 @@ in every original paper target, so this does not add a premise to the
 all-nine paper statement. The paper suppliers rename an inner upper-track
 hypothesis to avoid shadowing the original ambient upper-brane hypothesis.
 The actual endpoint supplier arguments and original data are unchanged.
+The next paper-supplier amendments were checked against the original lower
+brane definition: its model is precisely the fully qualified
+`GraphCoefficients.NativeVertexSupport.nativeVertexModel`. Parentheses
+only disambiguate projections from the buffered-window notation. The two
+moving endpoint suppliers are now elaborated after the original collar
+rewrites, with the same incoming/outgoing profiles in each Boolean case.
+The four ordinary/incoming bridges rewrite the original support identity
+in the goal before applying the same ordinary endpoint supplier. These
+changes preserve all nine branches and introduce no new weight or endpoint.
 The first norm-transfer amendments were also inspected: the two actual
 zero-section frame identities now explicitly prove that evaluation of the
 zero vector is zero, then transport the dependent `tube_frame` through that
@@ -228,7 +237,7 @@ SHA-256 values at this checkpoint:
 | --- | --- |
 | `CoordinateJets.lean` | `9ef4dc957964e6c9efb5e7d45ad25d0ff3a711bd2b0457d8bc8009badb868d39` |
 | `EndJets.lean` | `c8a58ad18132973a2a678137fad0df31b5eec81e3cc32e399bcba6a150dc4bf3` |
-| `Paper.lean` | `9809a411fcf85a301fee2a1407c3dacc2ce2d617b2718b20f0e7e4a5597b2374` |
+| `Paper.lean` | `21dfeca8f9d906d34ee4935d6bff3e65f07fd9ff69e7c2f2072958b74d98bb2b` |
 | `Frame.lean` | `5658396fe1c8bf1f8ceb1fb912111bd4bd885113e173c2bcb9a1e58f00ad8458` |
 | `Norm.lean` | `b6ae6a57021533672f65502b9098f870e76edcd0df1478f6cccef426005bfd75` |
 | `Main.lean` | `9f70ccc50e71b2eb98935733836b85cc3d18379a47fc718dedfcabf88d6f0f83` |
