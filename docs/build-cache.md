@@ -132,3 +132,42 @@ References:
 
 - https://lean-lang.org/doc/reference/4.36.0/Build-Tools-and-Distribution/Lake/
 - https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching
+
+## Seed the shared main cache from a reviewed portable checkpoint
+
+Actions caches saved by a pull request belong to its merge ref; sibling PRs
+cannot restore them. A cache produced on `main` can serve those PRs. Increasing
+cache storage changes retention capacity, not branch access. Portable artifacts
+can carry reviewed progress between these scopes.
+
+The **Lean CI → Run workflow** form has an optional pinned restore path. Use it
+only after independently reviewing the producer and its original artifact:
+
+1. Select the `main` branch. In `modules`, name existing main modules whose
+   dependencies should be warmed, for example
+   `JainFirst.Pairwise.NativeAllStageRetainedConservation JainFirst.Pairwise.TrineHeightCriticalEnergyCompactness`.
+2. Enter all five checkpoint fields: producer run ID, exact attempt, exact
+   checkpoint source commit, producer workflow file path, and SHA256 of the
+   original **`checkpoint.tar.gz`**. The GitHub artifact ZIP digest is different.
+   Inspect the producer's artifact and its `checkpoint.sha256` before copying
+   that pin. The artifact must be named `lean-checkpoint-ATTEMPT` and use the
+   common checkpoint format. A receipt-only proof artifact is insufficient.
+3. Run the workflow. Explicit pins bypass ordinary cache lookup. The helper
+   requires a manual main consumer and a completed producer in this exact
+   repository; it checks run/source/attempt/workflow and artifact identity,
+   including the original marker's source and producer. A PR merge commit is
+   recorded separately from its reviewed checkout head. A merge checkout must
+   be the exact pinned commit with two GitHub-authenticated parents including
+   that producer's API head. The unchanged common
+   restore then verifies the pinned archive, ABI and every inventory member.
+4. The normal Lake build rechecks inputs against current main and saves its
+   compatible cache and 14-day portable checkpoint even if a later root fails.
+   Small original producer/restore records and the marker inventory are retained
+   in that cache/checkpoint. Subsequent PRs can restore the main-scoped cache.
+
+Leave `checkpoint_run` empty for the existing behavior. Completed failed or
+cancelled producers may supply useful dependency progress after the same review.
+This path does not change `ci.py fetch`'s existing workflow trust rule, import
+proof source files, confer mathematical acceptance, merge a contribution, or
+change billing/storage settings. Fresh owned-root checks, axiom audits and
+independent original-contract/evidence acceptance still apply.

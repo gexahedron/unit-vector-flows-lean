@@ -30,6 +30,21 @@ on:
       contribution:
         description: 'Path to a reviewed contribution JSON manifest'
         default: ''
+      checkpoint_run:
+        description: 'Optional reviewed portable checkpoint run ID (manual main only)'
+        default: ''
+      checkpoint_attempt:
+        description: 'Exact reviewed producer attempt'
+        default: '1'
+      checkpoint_source:
+        description: 'Exact reviewed checkpoint source commit (40 lowercase hex)'
+        default: ''
+      checkpoint_workflow:
+        description: 'Exact producer .github/workflows/FILE.yml path'
+        default: ''
+      checkpoint_sha256:
+        description: 'Reviewed SHA256 of checkpoint.tar.gz, not the GitHub ZIP digest'
+        default: ''
 
 permissions:
   contents: read
@@ -49,6 +64,11 @@ jobs:
       BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
       INPUT_MODULES: ${{ inputs.modules }}
       INPUT_CONTRIBUTION: ${{ inputs.contribution }}
+      REVIEWED_CHECKPOINT_RUN: ${{ inputs.checkpoint_run }}
+      REVIEWED_CHECKPOINT_ATTEMPT: ${{ inputs.checkpoint_attempt }}
+      REVIEWED_CHECKPOINT_SOURCE: ${{ inputs.checkpoint_source }}
+      REVIEWED_CHECKPOINT_WORKFLOW: ${{ inputs.checkpoint_workflow }}
+      REVIEWED_CHECKPOINT_SHA256: ${{ inputs.checkpoint_sha256 }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,6 +77,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Validate optional manual main checkpoint pins
+        run: python3 tools/lean/resume_reviewed_checkpoint.py --check-only
       - name: Install the pinned Lean toolchain
         run: |
           curl --proto '=https' --tlsv1.2 -sSf \
@@ -99,7 +121,7 @@ jobs:
           python3 tools/lean/ci.py plan "${args[@]}"
           python3 -c 'import json; print("has-roots=" + str(bool(json.load(open(".lean-ci/plan.json"))["roots"])).lower())' >> "$GITHUB_OUTPUT"
       - name: Restore compatible incremental artifacts
-        if: steps.plan.outputs.has-roots == 'true'
+        if: steps.plan.outputs.has-roots == 'true' && env.REVIEWED_CHECKPOINT_RUN == ''
         uses: actions/cache/restore@v4
         with:
           path: .lean-ci/cache
@@ -112,6 +134,13 @@ jobs:
           lake --keep-toolchain env true
           lake exe cache get
           git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Restore the explicitly reviewed portable checkpoint
+        id: reviewed-resume
+        if: steps.plan.outputs.has-roots == 'true' && env.REVIEWED_CHECKPOINT_RUN != ''
+        timeout-minutes: 45
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean/resume_reviewed_checkpoint.py
       - name: Incremental build and scoped fresh checks
         if: steps.plan.outputs.has-roots == 'true'
         timeout-minutes: 270
@@ -124,19 +153,19 @@ jobs:
           python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
             --jobs 1 --memory-mib 10000 "${args[@]}"
       - name: Preserve incremental progress, including failed builds
-        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true' && (env.REVIEWED_CHECKPOINT_RUN == '' || steps.reviewed-resume.outcome == 'success')
         uses: actions/cache/save@v4
         with:
           path: .lean-ci/cache
           key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}
       - name: Package a portable checkpoint and complete logs
-        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true' && (env.REVIEWED_CHECKPOINT_RUN == '' || steps.reviewed-resume.outcome == 'success')
         run: |
           python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
           cd .lean-ci
           sha256sum checkpoint.tar.gz > checkpoint.sha256
       - name: Upload checkpoint
-        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true' && (env.REVIEWED_CHECKPOINT_RUN == '' || steps.reviewed-resume.outcome == 'success')
         uses: actions/upload-artifact@v4
         with:
           name: lean-checkpoint-${{ github.run_attempt }}
