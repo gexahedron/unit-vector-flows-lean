@@ -162,14 +162,12 @@ private theorem trineEquation_eq_banach_of_contDiff
         (fiberHadamardFactor (trineFixedPhysicalZeroth j)) U W.radius
         hG.continuousOn hHad.continuousOn
         ((trineRestoredParameter W j node hδ hεL hπ a₀ Y O a,u) : Params × Source) := by
-  run_tac Lean.logInfo m!"trine literal core: proof entered"
   dsimp only
   let p : Params := trineRestoredParameter W j node hδ hεL hπ a₀ Y O a
   let hHad := contDiffOn_fiberHadamardFactor hU isOpen_ball
     (convex_ball (0 : Fibre) W.radius) (mem_ball_self W.radius_pos) hZ
   have he := trineFlatEquation_ae (X := Source)
     W j node hεL hπ hW a.val.property ((D).source a) u hu
-  run_tac Lean.logInfo m!"trine literal core: actual equation readback constructed"
   have h := equation_eq_restored_of_readbacks (X₁ := Source) (Z₁ := Bkg) (V₁ := Fibre)
     (trineFixedPhysicalPrincipal j) (fiberHadamardFactor (trineFixedPhysicalZeroth j))
     U W.radius hG.continuousOn hHad.continuousOn p u
@@ -184,7 +182,6 @@ private theorem trineEquation_eq_banach_of_contDiff
     (fun z hz ↦ valueReader_eq (E := Fibre)
       (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) (z := z) D a u hz)
     hO (readers_ae (E := Fibre) (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a u)
-  run_tac Lean.logInfo m!"trine literal core: generic reader bridge specialized"
   exact h
 
 set_option maxHeartbeats 12800000 in
@@ -222,7 +219,6 @@ theorem trineEquation_eq_banach
     ((trineFixedCoefficients_contDiff j).1.mono hCylinder)
     ((trineFixedCoefficients_contDiff j).2.mono hCylinder)
     a u hY hO hu hDomain
-  run_tac Lean.logInfo m!"trine literal wrapper: core application constructed"
   exact h
 
 end JainFirst.Unconditional.DiscEquationContinuity

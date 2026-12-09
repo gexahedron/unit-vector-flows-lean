@@ -602,3 +602,37 @@ native readback, bridge specialization and wrapper. Both private helpers and
 any generated declarations remain within the unchanged exhaustive TrineLiteral
 origin audit. This is a review of the exact mathematical factoring; actual
 successful fresh compilation and complete evidence acceptance remain pending.
+
+The exact published source for this abstract bridge is
+`6d931910f282d10db7e6c0b6ba2215d55684c22f`, tree
+`3e1df64f2dffe5be3937ffa1e1d5bc74f00dbe05`, with sole parent
+`110418097b1ddaf2d1a04920b1e3937b56622037`. I independently read these
+immutable objects and verified the reviewed TrineLiteral digest. The public
+equation statement, public declaration list and all Lean options are unchanged;
+the other seventeen source, configuration and control files are identical to
+the parent. The [source preflight](source-preflight-6d931910.json) records all
+eighteen hashes, matching independent pins and complete original-action
+preservation. This binds the abstract-bridge source review without substituting
+it for the pending exact-source compiler and exhaustive audit evidence.
+
+## Removal of temporary progress messages after run 12
+
+I independently reviewed TrineLiteral SHA-256
+`04936ce6e42f6664db4cfd7a7f330cbbffd5d84722c87f4d9c7cdc67ef10a70f`
+against immutable source `6d931910f282d10db7e6c0b6ba2215d55684c22f`.
+The exact delta deletes the four `run_tac Lean.logInfo` lines whose only
+arguments were fixed progress-message strings. Removing those four complete
+lines from the old bytes reproduces the new file exactly; no other byte changed.
+
+Consequently all public and private mathematical statements, retained data,
+proof-producing tactics, reader identities, offsets, domains and helper
+specializations remain identical. All diagnostics options, finite resource
+limits and linter settings remain unchanged. All seventeen other source,
+configuration and control files, including Audit and the warning-as-error
+build gate, also remain byte-identical and match their independent pins.
+
+This cleanup addresses the reported four `unusedTactic` warnings on the
+temporary messages. It does not suppress warnings or relax their gate. The
+source change is approved for fidelity; incremental compilation of the earlier
+source does not substitute for successful fresh compilation and exhaustive
+evidence acceptance of the cleaned source. Run 12 remains unaccepted.
