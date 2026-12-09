@@ -1,6 +1,6 @@
 module
 
-public import JainFirst.Unconditional.ContinuationPhysicalPhase.ComponentTest
+public import JainFirst.Floer.StripCore
 public import JainFirst.Pairwise.CobordismFixedBoundaryAmbientLeftInverse
 public import JainFirst.Floer.V4.PairExistence.SpatialStripTube
 
@@ -13,7 +13,7 @@ centre agrees with that strip. This follows from the actual smooth tube
 and its prescribed vertical derivative frame.
 
 A smooth left inverse of the ambient vertical derivative is used only
-inside the proof. The result and the normalized phase test retain the
+inside the proof. The result retains the
 original fibre and the exact supplied spatial frame. No frame regularity,
 weighted translation vector or phase-normalization law is assumed.
 -/
@@ -26,7 +26,6 @@ open scoped ContDiff ENNReal Manifold Topology
 namespace JainFirst.Unconditional.ContinuationPhysicalPhase
 
 open JainFirst.Floer JainFirst.NativeInterface.V2 JainFirst.Pairwise
-open JainFirst.Pairwise.TrineAmbient.PhysicalPhaseSlices
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -166,30 +165,6 @@ theorem contDiffOn_shifted_reference_longitudinal
   contDiffOn_reference_longitudinal S i u hUi (fun z ↦ (z.1 + r, z.2))
     ((contDiffOn_fst.add contDiffOn_const).prodMk contDiffOn_snd)
     (fun z hz ↦ hUi hz) hcentre
-
-/-- A nonzero point of the original component in the retained reference
-window yields one normalized physical test in the original fibre, using
-the prescribed frame. The required smoothness is proved from the tube. -/
-theorem exists_normalized_shifted_reference_component_test
-    (u : Strip D input output) (r : ℝ) {U : Set Point}
-    (hU : IsOpen U) (hUi : U ⊆ openStrip)
-    (hcentre : ∀ z ∈ U,
-      stripMap (S.map 0) (z.1 + r, z.2) = stripMap u.map z)
-    {z : Point} (hz : z ∈ U)
-    (hn : mfderiv IP I (stripMap u.map) z (1, 0) ≠ 0) :
-    ∃ K : InteriorPhaseTest E, tsupport K.cutoff ⊆ U ∧
-      (∀ w, 0 ≤ K.cutoff w) ∧
-      (∫ w, K.cutoff w * K.covector
-        (S.frame 0 (w.1 + r, w.2)
-          (mfderiv IP I (stripMap u.map) w (1, 0)))) = 1 := by
-  have hf := contDiffOn_shifted_reference_longitudinal S i u r hUi hcentre
-  have hne : S.frame 0 (z.1 + r, z.2)
-      (mfderiv IP I (stripMap u.map) z (1, 0)) ≠ 0 := by
-    intro he
-    exact hn ((S.frame 0 (z.1 + r, z.2)).injective
-      (he.trans (map_zero (S.frame 0 (z.1 + r, z.2))).symm))
-  exact JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlices.exists_normalized_componentPhaseTest
-    hU hUi hf hz hne
 
 end Reference
 
