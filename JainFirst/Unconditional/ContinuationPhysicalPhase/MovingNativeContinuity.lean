@@ -24,6 +24,7 @@ open scoped ContDiff ENNReal Manifold Topology
 namespace JainFirst.Unconditional.ContinuationPhysicalPhase
 
 open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise JainFirst.NativeInterface.V2
+open JainFirst.Unconditional.ContinuationBreakingPreglue
 open JainFirst.Unconditional.ContinuationBreakingFrames
 open JainFirst.Pairwise.TrineAmbient.PhysicalPhaseSlices
 open JainFirst.Pairwise.TrineAmbient.GluingProjectionGauge
