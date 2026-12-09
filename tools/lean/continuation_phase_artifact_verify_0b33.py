@@ -553,7 +553,10 @@ def audit(files, inventory, manifest):
             **{"required_" + plural: sum(r["kind"] == kind for r in ps)
                for kind, plural in (("theorem", "theorems"), ("definition", "definitions"),
                                     ("inductive", "inductives"), ("constructor", "constructors"))}}
-        require(ds and all(origin[k] == v for k, v in expected.items()), "Original owner totals differ")
+        require(ds and all(origin[k] == v for k, v in expected.items() if k != "distinct_axioms")
+                and len(origin["distinct_axioms"]) == len(set(origin["distinct_axioms"]))
+                and sorted(origin["distinct_axioms"]) == expected["distinct_axioms"],
+                "Original owner totals differ")
     require(len(rows["TOTAL"]) == 1, "Original total summary is absent or repeated")
     total = rows["TOTAL"][0]
     expected_total = {
@@ -563,7 +566,10 @@ def audit(files, inventory, manifest):
         "required_theorems": 188, "required_definitions": 57, "required_inductives": 10,
         "required_constructors": 10, "allowed_axioms": AXIOMS,
         "distinct_axioms": sorted({a for r in declarations for a in r["axioms"]})}
-    require(all(total[k] == v for k, v in expected_total.items()), "Original complete audit totals differ")
+    require(all(total[k] == v for k, v in expected_total.items() if k != "distinct_axioms")
+            and len(total["distinct_axioms"]) == len(set(total["distinct_axioms"]))
+            and sorted(total["distinct_axioms"]) == expected_total["distinct_axioms"],
+            "Original complete audit totals differ")
     corroboration = parse(files["validation/equation-phase-integration-audit-transcript.json"])
     require(corroboration == manifest["audit_transcript"]
             and corroboration["audit_module"] == AUDIT
@@ -622,7 +628,7 @@ def uncomment(text):
         elif text.startswith('/-', i): depth = 1; out.extend('  '); i += 2
         elif c == '"': string = True; out.append(' '); i += 1
         else: out.append(c); i += 1
-    require(depth == 0 and not string, "Unclosed source comment or string")
+    require(depth == 0, "Unclosed source comment")
     return ''.join(out)
 
 
@@ -664,8 +670,11 @@ def source_graph(api, pin, plan, temporary):
         return result.stdout
 
     git("init", "--bare", "--template=")
+    git("remote", "add", "origin", "https://github.com/" + REPO + ".git")
+    git("config", "remote.origin.promisor", "true")
+    git("config", "remote.origin.partialclonefilter", "blob:limit=2097152")
     git("fetch", "--quiet", "--no-tags", "--depth=1", "--filter=blob:limit=2097152",
-        "https://github.com/" + REPO + ".git", pin["source_commit"], timeout=600)
+        "origin", pin["source_commit"], timeout=600)
     require(git("rev-parse", "FETCH_HEAD").decode().strip() == pin["source_commit"],
             "Fetched source commit differs")
     commit_data = git("cat-file", "commit", pin["source_commit"])

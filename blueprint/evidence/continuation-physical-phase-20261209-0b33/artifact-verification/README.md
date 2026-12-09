@@ -104,7 +104,10 @@ The parser follows the reviewed nested-comment/string-aware logic at:
     Git blob c25f3f6817e8ce03724c4e7b07695088f4f34830
 
 A task-owned temporary bare Git object view is fetched from the fixed
-repository at the pinned commit. Hooks, outside Git configuration,
+repository at the pinned commit. A fixed named promisor origin allows
+on-demand retrieval of a reachable source omitted by the 2 MiB fetch
+filter; the same 8 MiB source read bound and exact blob checks still apply.
+Hooks, outside Git configuration,
 credential helpers, replacement objects and HTTP redirects are disabled.
 No source checkout or source-code execution occurs. Git uses an ephemeral
 child-environment header; neither tokens nor signed download URLs are
