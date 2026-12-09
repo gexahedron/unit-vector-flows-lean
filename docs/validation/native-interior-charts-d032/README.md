@@ -70,3 +70,24 @@ checkpoint. The strengthened audit is saved at
 with the earlier audit version. The universal supplied-packet result can be
 published as Conditional only after acceptance, while the existing common local
 compactness selection remains Open.
+
+## Preserved interruption checkpoint (9 December 2026, 16:19 UTC)
+
+The immutable combined packet
+`progress-core-stageclass-1796831949051858106.tar.gz` has SHA256
+`38bb822bc085630bd285da58c609bde32d996efdb8f5ceb47374053218307920`.
+It preserves the successful `LocalDimension` invocation, two failed owned
+invocations (`StratumTransport` and `OpenChart`), and the failed dependency
+`Floer.CompactControlledSquareHomotopy`, with original receipts, stable-source
+and imported-byte hashes, compiler arguments, and logs. Each failed process
+returned 247 with an empty diagnostic; this records an interruption, not an
+identified Lean proof error. `ClassOpen` and `StageClass` were consequently
+blocked by that dependency. No failed or blocked record counts as a pass.
+
+The original one-root packet has an independent byte-level review in
+`progress-localdimension-review.md`. The later failures do not change its
+unchanged successful record. A separate retry uses the same pinned compiler
+and warning policy with a 2000 MiB memory cap; no mathematical source or
+qualification guard was relaxed. Additional cache recovery checks the complete
+original imported-byte closure before allowing any old output to be reused.
+All unfinished roots remain pending and the blueprint action remains **Open**.

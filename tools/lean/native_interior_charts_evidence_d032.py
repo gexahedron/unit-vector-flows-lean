@@ -46,13 +46,16 @@ def main():
         raise ValueError("Unexpected contribution ownership")
     payload = {"contribution.json": manifest_path.read_bytes()}
     records = []
+    failed_records = []
+    failed_dependencies = []
     consumed = {}
     for run_arg in args.run:
         run = run_arg.resolve()
         raw_results = (run / "strict-results.json").read_bytes()
         results = json.loads(raw_results)
         chosen = [record for record in results["records"]
-                  if record["module"] in owned and record["status"] == "passed"]
+                  if (record["module"] in owned and record["status"] == "passed")
+                  or record["status"] == "failed"]
         if not chosen:
             continue
         tag = run.name
@@ -63,8 +66,14 @@ def main():
             payload[f"runs/{tag}/{name}"] = (run / name).read_bytes()
         for record in chosen:
             module = record["module"]
-            if record["exit_code"] != 0 or record["inputs_stable"] is not True:
+            if not module.startswith("JainFirst.") or not all(
+                    part.isidentifier() for part in module.split(".")):
+                raise ValueError(("Unexpected project module", module))
+            passed = record["status"] == "passed"
+            if passed and (record["exit_code"] != 0 or record["inputs_stable"] is not True):
                 raise ValueError(("Invalid success receipt", module))
+            if not passed and record["exit_code"] == 0:
+                raise ValueError(("Inconsistent failure receipt", module))
             if record["compiler_sha256"] != COMPILER:
                 raise ValueError(("Unexpected compiler", module))
             command = record["compiler_command"]
@@ -84,8 +93,10 @@ def main():
             payload[f"runs/{tag}/{log_rel}"] = log.read_bytes()
             stem = "strict/" + module.replace(".", "/")
             expected_outputs = {stem + suffix for suffix in SUFFIXES}
-            if set(record["outputs_sha256"]) != expected_outputs:
+            if passed and set(record["outputs_sha256"]) != expected_outputs:
                 raise ValueError(("Incomplete compiler companions", module))
+            if not set(record["outputs_sha256"]).issubset(expected_outputs):
+                raise ValueError(("Unexpected compiler output", module))
             for path, digest in record["outputs_sha256"].items():
                 local = run / path
                 if sha(local) != digest:
@@ -96,11 +107,17 @@ def main():
                 if sha(path) != digest:
                     raise ValueError(("Imported bytes changed", module, path))
                 consumed[path] = digest
-            records.append({"module": module, "run": tag,
-                            "source_sha256": record["source_sha256"],
-                            "elapsed_seconds": record["elapsed_seconds"]})
-    if not records:
-        raise ValueError("No completed owned root available")
+            entry = {"module": module, "run": tag,
+                     "source_sha256": record["source_sha256"],
+                     "elapsed_seconds": record["elapsed_seconds"]}
+            if passed:
+                records.append(entry)
+            else:
+                failures = failed_records if module in owned else failed_dependencies
+                failures.append({**entry, "exit_code": record["exit_code"],
+                                 "inputs_stable": record["inputs_stable"]})
+    if not records and not failed_records and not failed_dependencies:
+        raise ValueError("No completed compiler invocation available")
     for name in ("lean-toolchain", "lakefile.toml", "lake-manifest.json",
                  "tools/lean/ci.py", "tools/lean/lean_gate.py"):
         payload["source/" + name] = (repo / name).read_bytes()
@@ -114,6 +131,8 @@ def main():
         "snapshot_commit": source_commit,
         "compiler_sha256": COMPILER,
         "records": records,
+        "failed_records": failed_records,
+        "failed_dependencies": failed_dependencies,
         "remaining_owned_roots": sorted(owned - completed),
         "files_sha256": {name: hashlib.sha256(body).hexdigest()
                          for name, body in sorted(payload.items())},
@@ -137,7 +156,7 @@ def main():
     with receipt_path.open("xb") as stream:
         stream.write(encode(receipt))
     print(json.dumps({key: receipt[key] for key in
-                      ("archive", "archive_sha256", "archive_bytes", "records",
+                      ("archive", "archive_sha256", "archive_bytes", "records", "failed_records", "failed_dependencies",
                        "remaining_owned_roots")}, indent=2))
 
 
