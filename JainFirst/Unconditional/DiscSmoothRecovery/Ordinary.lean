@@ -75,15 +75,16 @@ theorem actual_ordinary_measured_zero_regular
     ((W.ordinary stage).rows c node ε hε).property.2.1
   have hTube : Q.native.tube.compactTube = mixedStageCompatibleCoreSpatialCompactTube G φ a m T :=
     ((W.ordinary stage).rows c node ε hε).property.2.2.1
-  have hTransport : ∃ S : SpatialStripTube Iₛ (M := D → UnitSphere) δ
-      (mixedStageCompatibleCoreSpatialPlanes G φ a m T),
-      HEq Q.native.tube S ∧
-        S.compactTube = mixedStageCompatibleCoreSpatialCompactTube G φ a m T := by
-    cases hP
-    exact ⟨Q.native.tube,HEq.rfl,hTube⟩
-  obtain ⟨S,hS,hSTube⟩ := hTransport
+  have transport (p p' : Bool → ℝ → Submodule ℝ Fibre) (hp : p = p')
+      (S₀ : SpatialStripTube Iₛ (M := D → UnitSphere) δ p) :
+      ∃ S : SpatialStripTube Iₛ (M := D → UnitSphere) δ p',
+        HEq S₀ S ∧ S.compactTube = S₀.compactTube := by
+    subst p'
+    exact ⟨S₀,HEq.rfl,rfl⟩
+  obtain ⟨S,hS,hSTube⟩ := transport _ _ hP Q.native.tube
   have hH := retainedNativeDiscAxes_hamiltonian hw c.1
-  have hRegS := ordinary_native_tube_zero_regular G φ (P.data stage) a m T S hSTube hH hw.1.le
+  have hRegS := ordinary_native_tube_zero_regular G φ (P.data stage) a m T S
+    (hSTube.trans hTube) hH hw.1.le
   have hRegQ : NativeOrdinaryTubeZeroRegularity G φ stage (P.data stage) Q.native.tube :=
     NativeOrdinaryTubeZeroRegularity.of_heq G φ stage (P.data stage) hP hS hRegS
   have hu : u ∈ Q.native.chart.region := hd

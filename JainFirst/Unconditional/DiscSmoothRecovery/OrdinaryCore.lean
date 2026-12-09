@@ -3,6 +3,7 @@ module
 public import JainFirst.Unconditional.DiscSmoothRecovery.OrdinaryGeometry
 import all JainFirst.Pairwise.NativeSelectedStageZeroGeometry
 import all JainFirst.Pairwise.StageBraneGeometry
+import all JainFirst.Pairwise.MixedStageSpatialPlanes
 
 /-!
 # Every original ordinary tube zero is smooth

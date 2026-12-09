@@ -1,0 +1,136 @@
+name: Disc smooth recovery cae9
+
+on:
+  push:
+    branches: [codex/disc-smooth-recovery-20261209-cae9]
+    paths:
+      - 'JainFirst/Unconditional/DiscSmoothRecovery/**'
+      - 'JainFirst/Unconditional/DiscNonlinear/CompletedTrineFaceWMeasuredZeroRegularity.lean'
+      - 'ci/lean/contributions/disc-smooth-recovery-20261209-cae9.json'
+      - 'tools/lean/disc_smooth_recovery_cae9*.py'
+      - '.github/workflows/disc-smooth-recovery-cae9.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+
+permissions:
+  contents: read
+  actions: read
+
+# Preserve successful dependency progress when a later source revision arrives.
+concurrency:
+  group: disc-smooth-recovery-cae9-${{ github.ref }}-portable-v1
+  cancel-in-progress: false
+
+jobs:
+  scoped-proof-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      CONTRIBUTION: ci/lean/contributions/disc-smooth-recovery-20261209-cae9.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the fixed checkpoint transport and rejection cases
+        run: python3 tools/lean/disc_smooth_recovery_cae9_bootstrap_test.py
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Compute the standard compatible cache key
+        id: cache-key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Plan all seven fresh roots and the exhaustive audit
+        id: plan
+        shell: bash
+        run: |
+          checked_base="$(git merge-base HEAD origin/main)"
+          git merge-base --is-ancestor "$checked_base" HEAD
+          echo "CHECKED_BASE_SHA=$checked_base" >> "$GITHUB_ENV"
+          python3 tools/lean/ci.py plan --base "$checked_base" \
+            --contribution "$CONTRIBUTION"
+          python3 tools/lean/disc_smooth_recovery_cae9_evidence.py \
+            --check-plan --contribution "$CONTRIBUTION"
+      - name: Restore this lane's seeded progress or the exact pinned main cache
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-disc-smooth-recovery-cae9-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: |
+            lean-v1-${{ steps.cache-key.outputs.key }}-disc-smooth-recovery-cae9-
+            lean-v1-${{ steps.cache-key.outputs.key }}-8dff0128950400292d98f16e584be93e058ac31e-1
+      - name: Restore the pinned official main checkpoint on an Actions cache miss
+        id: portable
+        if: steps.cache.outputs.cache-matched-key == ''
+        timeout-minutes: 30
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORED_ACTIONS_CACHE_KEY: ${{ steps.cache.outputs.cache-matched-key }}
+        run: python3 tools/lean/disc_smooth_recovery_cae9_bootstrap.py
+      - name: Restore locked package sources and official mathlib cache
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Incremental dependencies and all seven fresh strict roots
+        id: build
+        timeout-minutes: 270
+        run: |
+          python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
+            --fresh --jobs 1 --memory-mib 10000
+      # Save the bounded source, outputs, receipts and full logs before large transfers.
+      - name: Package complete bounded owned compiler evidence
+        id: evidence
+        if: always() && steps.plan.outcome == 'success' && steps.build.outcome != 'skipped'
+        env:
+          RESTORED_CACHE_KEY: ${{ steps.cache.outputs.cache-matched-key }}
+          PORTABLE_RESTORE_OUTCOME: ${{ steps.portable.outcome }}
+          PLANNED_CACHE_KEY: lean-v1-${{ steps.cache-key.outputs.key }}-disc-smooth-recovery-cae9-${{ github.sha }}-${{ github.run_attempt }}
+        run: |
+          python3 tools/lean/disc_smooth_recovery_cae9_evidence.py \
+            --contribution "$CONTRIBUTION" --output .lean-ci/owned-evidence-cae9
+      - name: Upload complete bounded owned compiler evidence
+        if: always() && steps.evidence.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-smooth-recovery-cae9-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .lean-ci/owned-evidence-cae9/evidence.tar.gz
+            .lean-ci/owned-evidence-cae9/evidence.sha256
+            .lean-ci/owned-evidence-cae9/manifest.json
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Preserve seeded incremental progress after evidence upload
+        if: always() && steps.cache-key.outcome == 'success' && steps.build.outcome != 'skipped'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-disc-smooth-recovery-cae9-${{ github.sha }}-${{ github.run_attempt }}
+      - name: Package a standard portable checkpoint
+        if: always() && steps.cache-key.outcome == 'success' && steps.build.outcome != 'skipped'
+        run: |
+          python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
+          cd .lean-ci
+          sha256sum checkpoint.tar.gz > checkpoint.sha256
+      - name: Upload the standard checkpoint after bounded evidence
+        if: always() && steps.cache-key.outcome == 'success' && steps.build.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-checkpoint-${{ github.run_attempt }}
+          path: |
+            .lean-ci/checkpoint.tar.gz
+            .lean-ci/checkpoint.sha256
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error

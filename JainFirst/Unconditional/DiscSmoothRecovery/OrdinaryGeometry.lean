@@ -10,6 +10,7 @@ import all JainFirst.Pairwise.MixedStageCompatibleCoreSpatialTube
 import all JainFirst.Pairwise.MixedStageCompatibleCoreMap
 import all JainFirst.Floer.V4.PairExistence.StationarySphereFrameNorm
 import all JainFirst.Floer.V4.PairExistence.CompactFiberDerivative
+import all JainFirst.Native.BlockF2TraceBound
 
 /-!
 # Physical regularity data for the unchanged ordinary disc tube
