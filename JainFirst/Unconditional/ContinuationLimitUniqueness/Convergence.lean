@@ -73,6 +73,7 @@ theorem CompactReading.tendsto_at
     Tendsto (fun n ↦ stripMap (w n) (q + (a n,0))) atTop (𝓝 (stripMap v q)) :=
   (h {q} isCompact_singleton (singleton_subset_iff.mpr hq)).tendsto_at (mem_singleton _)
 
+omit [IsManifold I ∞ M] in
 /-- Full smooth convergence supplies the literal first chart jets at
 each original interior point. No smaller source region is chosen. -/
 theorem SmoothReading.firstJetReading
@@ -91,8 +92,8 @@ theorem SmoothReading.firstJetReading
       C (iteratedFDerivWithin ℝ 1 f closedStrip q) = fderiv ℝ f q := by
     apply ContinuousLinearMap.ext
     intro b
-    simp [C, iteratedFDerivWithin_one_apply (uniqueDiffWithinAt_of_mem_nhds hN),
-      fderivWithin_of_mem_nhds hN]
+    simp [C, iteratedFDerivWithin_one_apply (𝕜 := ℝ)
+      (uniqueDiffWithinAt_of_mem_nhds (𝕜 := ℝ) hN), fderivWithin_of_mem_nhds hN]
   have hh := (C.continuous.tendsto _).comp hj
   simpa only [Function.comp_def, heq] using hh
 
