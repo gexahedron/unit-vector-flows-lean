@@ -98,7 +98,7 @@ The following hashes bind the nine implementation origins actually reviewed: six
 | `JainFirst/Unconditional/ContinuationNativeClassLocalConstancy/RegularWitnessMoving.lean` | `d843d4e38202734dc2772924972568bc5ecb5770c9ef3b84238ace41394bf0a4` |
 | `JainFirst/Unconditional/ContinuationClassLocalConstancy/Topology.lean` | `d7ffb30303cb86f6a3d23032cf5d06279f88de49b428d63ea45e6ee7c54276ce` |
 | `JainFirst/Unconditional/ContinuationClassLocalConstancy/Main.lean` | `39ada836de54d8469c543ff7af668e629c22298814a809424bfc704fc2483e71` |
-| `JainFirst/Unconditional/ContinuationClassLocalConstancy/Consumer.lean` | `8703eb6c95ae1c080795218ae402717024ab949b2cc2b9fc243eb041457eb630` |
+| `JainFirst/Unconditional/ContinuationClassLocalConstancy/Consumer.lean` | `65789a900806ff72207ee8539063be08f3d63d994c1ba58bdf8236fe1f681eaa` |
 
 ## Independent audit-source review
 
@@ -116,6 +116,11 @@ The independently reviewed repair opens the original `NativeInterface.V2` namesp
 ## Subsequent comparison-binder repair
 
 The later compiler-feedback repair in `Main.lean` renames the comparison binder `K` to `comparison`. An independent comparison of the original Main source and the source at `52e62d976bb9dafdf5b386d2dfc2e9340a3254d7` found exactly 29 complete-identifier replacements and no other changes. All nine cases retain the same selected families, parameters, original native fibres, complete chords and installed class readbacks. This is a binder-name repair with no changed mathematical statement, hypothesis, selection or proof route. The updated Main fingerprint above binds that source. Run `48215450485` is checking the repaired source; fresh compilation, exhaustive audit and independent artifact acceptance remain pending. This addendum grants no theorem acceptance.
+
+
+## Subsequent original-notation repair
+
+The next hosted check compiled the renamed `Main.lean` and then failed in `Consumer.lean` while prechecking two local notations. An independent full-file comparison of the Consumer source at `52e62d976bb9dafdf5b386d2dfc2e9340a3254d7` with `bb7e1908c59e4f2811c1cc10d2462397dcc55cd0` confirms exactly two replacements: `Target` now names the original `JainFirst.Pairwise.NativeCylindricalBroken.Characters.CylindricalTarget` explicitly, and `High` applies the original `JainFirst.NativeInterface.V2.BraneData.support` projection to the same original `JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s`. Every other byte is unchanged. The actual target, upper brane, boundary support, moving feature space, index-one predicate, complete chords and proof bodies are preserved. No notation check or warning gate is disabled, and no mathematical hypothesis is changed. The Consumer fingerprint above binds this repair. Successful incremental compilation of Main alone does not supply the still-pending fresh ten-root checks, exhaustive audit, or independent artifact acceptance.
 
 ## Review conclusion
 
