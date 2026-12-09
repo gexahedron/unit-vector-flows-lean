@@ -12,8 +12,8 @@ target, boundary labels, Hamiltonian and full endpoint paths. In particular
 it covers both compact and moving-boundary continuation end data.
 
 Reading that actual derivative in any supplied smooth physical frame then
-produces one compactly supported, normalized phase test before a neck is
-chosen. Smoothness of the frame reading is an explicit geometric input;
+produces one compactly supported, normalized phase test in that frame.
+Smoothness of the frame reading is an explicit geometric input;
 nonvanishing and normalization are proved here. No weighted translation
 vector, Fredholm index, regularity or correction is assumed.
 -/
