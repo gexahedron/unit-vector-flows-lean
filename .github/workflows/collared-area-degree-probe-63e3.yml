@@ -1,0 +1,102 @@
+name: Collared area-degree bounded diagnostic (63e3)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'ci/lean/diagnostics/collared-area-degree-63e3/**'
+      - '.github/workflows/collared-area-degree-probe-63e3.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: collared-area-degree-probe-63e3
+  cancel-in-progress: true
+
+jobs:
+  diagnostic-only:
+    if: github.event.pull_request.number == 125 && github.event.pull_request.head.ref == 'codex/collared-area-degree-20261208-63e3' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    env:
+      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preserve exact probe and diagnostic-only producer pins
+        run: python3 ci/lean/diagnostics/collared-area-degree-63e3/run_probe.py prepare
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Verify the unchanged common build gates
+        run: python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
+      - name: Compute the compatible native cache key
+        id: key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Plan only the two diagnostic prerequisites
+        run: >-
+          python3 tools/lean/ci.py plan
+          --module JainFirst.Unconditional.ContinuationCollaredAreaDegree.Core
+          --module JainFirst.Unconditional.ContinuationCollaredClass.ActualTransverseCorrection
+          --output .lean-ci/probe-prerequisites.json
+      - name: Restore locked package sources and official mathlib cache
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Restore compatible progress from this PR or main
+        id: restore
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.key.outputs.key }}-${{ github.sha }}-collared-area-degree-probe-${{ github.run_attempt }}
+          restore-keys: |
+            lean-v1-${{ steps.key.outputs.key }}-
+      - name: Restore the verified main checkpoint only on a cache miss
+        if: steps.restore.outputs.cache-matched-key == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean/ci.py fetch --repository gexahedron/unit-vector-flows-lean --run 48169698680 --attempt 1
+      - name: Materialize and build only the two prerequisites with the common driver
+        id: prerequisites
+        timeout-minutes: 45
+        run: python3 tools/lean/ci.py build --plan .lean-ci/probe-prerequisites.json --jobs 1 --memory-mib 10000
+      - name: Run the bounded probe with stage messages and declaration profiles
+        id: probe
+        timeout-minutes: 20
+        run: lake env python3 ci/lean/diagnostics/collared-area-degree-63e3/run_probe.py run
+      - name: Inventory diagnostic source, logs, hashes and producer pins
+        if: always()
+        run: >-
+          python3 ci/lean/diagnostics/collared-area-degree-63e3/run_probe.py finalize
+          --prerequisite-outcome '${{ steps.prerequisites.outcome }}'
+          --probe-outcome '${{ steps.probe.outcome }}'
+      - name: Upload diagnostic-only evidence even after failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: collared-area-degree-diagnostic-only-63e3-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .collared-area-degree-probe-63e3/source/
+            .collared-area-degree-probe-63e3/provenance.json
+            .collared-area-degree-probe-63e3/probe-result.json
+            .collared-area-degree-probe-63e3/probe.log
+            .collared-area-degree-probe-63e3/workflow-outcomes.json
+            .collared-area-degree-probe-63e3/inventory.json
+            .collared-area-degree-probe-63e3/prerequisites/
+            .collared-area-degree-probe-63e3/compile/strict/JainFirst/Diagnostics/CollaredAreaDegreeApplicationProbe.*
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6
