@@ -15,7 +15,8 @@ open scoped ContDiff ENNReal Manifold
 namespace JainFirst.Unconditional.DiscPhysicalEquation
 
 open Floer Floer.V4 NativeInterface.V2 NativeDiscFacePreglue OrdinaryStage
-open _root_.JainFirst.Pairwise.TrineAmbient TrineFace JainFirst.Analysis DiscNonlinear
+open _root_.JainFirst.Pairwise.TrineAmbient JainFirst.Analysis DiscNonlinear
+open DiscNonlinear.TrineFace
 
 set_option autoImplicit false
 set_option quotPrecheck false

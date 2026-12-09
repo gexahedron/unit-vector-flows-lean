@@ -20,6 +20,7 @@ namespace JainFirst.Unconditional.DiscPhysicalEquation
 open Floer Floer.V4 NativeInterface.V2 NativeDiscFacePreglue
 open _root_.JainFirst.Pairwise _root_.JainFirst.Pairwise.TrineAmbient
 open JainFirst.Analysis OrdinaryStage SelectedWeight DiscNonlinear
+open DiscNonlinear.TrineFace
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -47,7 +48,7 @@ theorem ordinary_regional_zero_equation
     ∀ d : FaceConformalW1p c.2.1 node ε δ Q.native.chart.planes,
       d ∈ Q.region → Q.equation d = 0 →
       ContMDiffOn 𝓘(ℝ,Point) (sphereProductModel (Dart E)) ∞
-        (stripMap (Q.map d)) closedStrip →
+        (stripMap (Q.map d)) Floer.closedStrip →
       ∀ z ∈ openStrip, stripResidual (P.data s) (Q.map d) z = 0 := by
   let Q := W.ordinaryMeasured s c node ε hε
   let m := ordinaryDiscFaceCore c.2.2 node hε
@@ -71,7 +72,7 @@ theorem ordinary_regional_zero_equation
     hWeak.symm.trans (Lp.coeFn_zero _ _ _)
   have hMap : Q.native.tube.map u = Q.map d := congrFun Q.native.map_eq u
   have hSmoothNative : ContMDiffOn 𝓘(ℝ,Point) (sphereProductModel (Dart E)) ∞
-      (stripMap (Q.native.tube.map u)) closedStrip := by
+      (stripMap (Q.native.tube.map u)) Floer.closedStrip := by
     rw [hMap]
     exact hSmooth
   have hP : Q.native.chart.planes = mixedStageCompatibleCoreSpatialPlanes G φ A m T :=
