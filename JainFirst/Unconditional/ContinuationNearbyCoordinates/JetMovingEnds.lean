@@ -17,6 +17,7 @@ open JainFirst.Analysis JainFirst.Floer JainFirst.Floer.V4 JainFirst.NativeInter
   JainFirst.Pairwise JainFirst.Pairwise.GraphTrace
   JainFirst.Pairwise.CylindricalGraphBraneAttachment
   JainFirst.Pairwise.NativeCylindricalOriginalEnds JainFirst.Pairwise.NativeCylindricalReindex
+  JainFirst.Pairwise.GraphCoefficients.NativeVertexSupport
   JainFirst.Pairwise.NativeCylindricalSelectedComparison
   JainFirst.Pairwise.NativeCylindricalMemberCapAssembly
   JainFirst.Unconditional.ContinuationWeight JainFirst.Unconditional.ContinuationEndJets

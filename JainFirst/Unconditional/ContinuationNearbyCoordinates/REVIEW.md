@@ -1,0 +1,167 @@
+# Nearby continuation coordinates: mathematical source review
+
+## Status and reviewer scope
+
+**Source-contract review only; compiler, exhaustive axiom, exact-source and
+artifact acceptance are pending. The blueprint action remains Open.**
+
+Reviewer: session `5f8995ddeef5`, subagent `gap_selection`. This review is
+independent of the implementations of `Main`, `Paper`, `Compact`, `Moving`,
+the family adapters, endpoint readers and weighted-jet modules. The reviewer
+authored `UniformInverse` and `UniformFrames`, so the discussion of those two
+files is an author explanation, not their independent acceptance. A different
+reviewer must inspect those proofs before final acceptance.
+
+Repository baseline inspected: `c7099105e040fffdc9cec1f1dc581f45bfb50505`.
+Initial reviewed `Paper.lean` SHA-256:
+`f44ace6397d24a86d4713f1cdc2b9a4cdd3f8babbc3994f024b29a34f880dc35`.
+Initial reviewed `Main.lean` SHA-256:
+`ea4549c690378f388997181bf9346adcccc57696a62fce680f76c2d5099561d7`.
+Later compiler repairs require review of their actual diff and a final source
+pin; these initial hashes do not pre-approve later content.
+
+## Original action
+
+The original action is
+`continuation-maps--breaking-nearby-coordinates` in
+`blueprint/atomic/catalogue.json`. It asks, for each retained breaking family,
+for positive constants eta and C and an eventual neck threshold, followed by
+every same-ended native continuation strip within compactified-map distance
+d < eta of the original preglue. The conclusion is a state in that family's
+original weighted source and coordinate region, whose original tube map is
+the native strip and whose continuous coordinate values have norm at most
+C d. The datum, weight, preglue, complete ends, frames and boundary traces
+must be retained. No small weighted Sobolev norm follows from C0 closeness.
+
+`NearbyCoordinates` in `Main.lean` has precisely this quantifier order:
+eta, C and N precede R and the native strip. It keeps the original
+`BreakingFrameFamily`, its `StripW1p` source and its actual `SpatialStripTube`.
+Its source-core conclusion is an additional conclusion, not an added premise.
+
+## Exact original carrier and hypotheses
+
+`PaperNearbyCoordinates` matches every constructor of the existing
+`PaperContinuation`: ordinary, compact physical, compact final,
+ordinary-to-incoming, incoming-to-ordinary, selected compact,
+ordinary-to-selected-incoming, selected-incoming-to-ordinary, and selected
+moving. The compact and moving carrier definitions cover both negative and
+positive matched pairs, every original family parameter and arbitrary full
+exterior paths initially supplied as continuous maps. No proper-stage
+restriction excludes the empty ordinary stage.
+
+`paperNearbyCoordinates_of_retained` accepts the already supplied admissible
+family T and its actual retained boundary traces B. Thus the proof is about
+that family throughout. The final `paperNearbyCoordinates` specializes it to
+the existing named `retainedPaperFrames` and `retainedPaperBoundaryTraces`.
+It does not pick a second family to obtain better estimates.
+
+The final theorem's weight hypothesis is the existing
+`OriginalPacketCylindricalWeight`, whose original definition and constructor
+`exists_completeCylindricalWeightCap` were inspected. That certificate already
+contains the ordinary all-stage admissibility, physical/final endpoint
+certificates, selected compact rates and the two selected moving-profile
+rates. The final proof discharges the intermediate endpoint-supplier
+predicates from those components. It does not leave a coordinate-existence,
+weighted-membership or nearby-strip-decay hypothesis in its public statement.
+
+`exists_endChords_of_native` derives the requisite complete chord identities
+from the original `LimitLevelsComplete` result. Its compact-image argument
+uses the native strip's compactified map; it does not assume that the full
+moving ambient manifold is compact.
+
+## Native inverse and weighted membership
+
+The uniform inverse proof first inverts projected ambient displacement with
+a compact-parameter inverse function theorem. It then invokes uniform local
+injectivity of the projected **native** embedding to prove equality of native
+points. This separate step is necessary: equality after projection alone
+would not recover the original tube map.
+
+The geometric premise is an actual center and an actual tangent-frame
+identity for the same readout. Compact admissible frames supply it through
+their existing `readout_centre` and `featureSet_actual` fields. The moving
+adapter differentiates the exact inclusion identity of the original gauge
+diffeomorphism and uses the existing exact `continuationPhysicalReadout`.
+No equality of nonlinear tubes is inferred from equality of their centers
+and first derivatives; the known phase-slice interface omission is not used.
+
+The inverse readout is selected over the compact feature set before the neck.
+Its radius can be restricted to the already retained reverse-trace radius.
+The Hadamard estimate gives one uniform bound on coordinate values. `Main`
+uses the original forward/readout identities and reverse boundary-trace
+equivalences to obtain both actual trace-plane conditions.
+
+The weighted-jet modules use time-dependent complete chord profiles. On the
+outer tails the literal preglue is exactly one of its original levels, with
+the prescribed longitudinal translation on the autonomous side. These
+identities transfer all end jets, while the splice is only required to be
+smooth. The preglue is never assumed to solve the Floer equation there.
+Taking the minimum of the actual positive end rates above the original
+weight proves integrability of the ambient difference's weighted first jet.
+Smooth inverse-coordinate jet control then puts those same inverse values
+in the original weighted trace completion. The original tube map is recovered
+on the full compactified square. The only uniform norm bound asserted by the
+action is on coordinate values, not the weighted Sobolev norm.
+
+## Manuscript comparison
+
+The inspected manuscript is
+`paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex`, git blob
+`4abf5fbc99229a6d8eac2d6201aad6423053d418` on the reviewed baseline.
+Relevant passages were read directly:
+
+- The fixed-boundary-structures paragraph and the continuation-invariance
+  argument following `eq:pair-square` require the same prescribed boundary
+  structures and Hamiltonian transport of the original pair.
+- The fixed-index-energy discussion explicitly uses nondegenerate-end
+  asymptotic estimates and complete asymptotic chords.
+- The two-ended strip argument, `subsec:cobordism`, keeps the original moving
+  test curves in one fixed target window. Its change of variables after
+  `eq:planar-collar-area` retains the limiting parametrized end paths and
+  boundary-plane identifications.
+- The concluding continuation argument after the relative-homotopy curvature
+  discussion uses breaking and gluing for those same selected problems to
+  obtain chain maps and inverse homotopies.
+
+The nearby-coordinate statement is an analytic ingredient required to justify
+that gluing step; it is not separately stated as a theorem in the manuscript.
+The source construction follows the manuscript's original equations, complete
+ends and fixed/moving boundary data. No mathematical conflict with the inspected
+passages was found, and this action alone calls for no manuscript change.
+This finding does not establish gluing, compactification, counts or the final
+Jain theorem: the separate remaining blueprint actions are still required.
+
+## Pending acceptance
+
+Before promotion, require successful strict builds of all owned roots,
+complete actual-origin axiom scans including generated/private declarations,
+an independent review of the author's `Uniform*` files, a review of every
+compiler repair against this contract, and source-bound artifact acceptance.
+This document records mathematical source inspection and author reasoning;
+it is not a compiler receipt or a declaration that the action is complete.
+
+## Independent review of the initial uniform-inverse sources
+
+The separate subagent `coordinate_jets` subsequently read `UniformInverse`,
+`UniformFrames`, and the imported native-projection and compact fibre inverse
+contracts. It reported no mathematical gap in the initial sources. Its
+analysis checked that the actual tangent factorization makes the vertical
+derivative injective and its compressed native tangent injective; that native
+centers vary continuously because the inclusion is an embedding; and that
+the second uniform neighborhood argument keeps the reconstructed native point
+inside the projection-injectivity neighborhood. The projected displacement
+identity then cancels the same center and proves exact native point equality.
+It also checked the uniform value estimate and the equality orientations in
+the compact-frame adapter. No native inverse, coordinate state or weighted
+membership is a premise of that inverse theorem.
+
+Initial uniform sources reviewed:
+
+- `UniformInverse.lean` SHA-256:
+  `13d64f51bbe3f0eac174af61a125fe7665c37da99e5cf27b0079f8b8fc376118`.
+- `UniformFrames.lean` SHA-256:
+  `822b62a040fd075917ed1dc6d83090e4b9c36d73d3640c8b4e8110f6704b8b41`.
+
+This independent source review still awaits successful elaboration and the
+other acceptance gates. Any later compiler repair to these sources must be
+reviewed against these exact initial versions and the original contract.
