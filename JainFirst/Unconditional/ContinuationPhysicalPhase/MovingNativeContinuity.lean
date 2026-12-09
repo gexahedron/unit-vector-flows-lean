@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase
 public import JainFirst.Unconditional.ContinuationPhysicalPhase.NativeProbeContinuity
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.NativePhaseContinuity
 
 /-!
 # Native C0 continuity of the actual moving phase alignment
@@ -123,6 +124,39 @@ theorem continuousOn_alignment_of_native
   · intro q _hq
     exact F.phase.anchor_mem.2
 
+/-- The actual scalar phase covector, pulled back by the equation's
+same weighted source gauge, varies continuously in dual norm on the
+same native C0 neighbourhood. The original source ball is retained,
+and no feature-continuity hypothesis is added. -/
+theorem continuousOn_pulled_functional_of_native
+    (hNatural : ∀ (f g : Base) (v w : Fibre),
+      f.1 = g.1 → f.2.1 = g.2.1 → f.2.2 v = g.2.2 w →
+        T.baseReadout (f, v) = T.baseReadout (g, w))
+    {R₀ : Ici F.neck}
+    (G : ContinuousWeightedSourceGaugeFamily
+      (fun R : Ici F.neck ↦ (T.frames R (F.start_le.trans R.property)).planes) R₀)
+    (hδ : 0 ≤ δ)
+    (N : Set G.neighborhood) (ρ : ℝ) (hρ : 0 < ρ)
+    (hregion : ∀ q ∈ N, MapsTo ((G.gauge q).sourceEquiv δ hδ 4)
+      (closedBall
+        (0 : StripW1p δ (T.frames R₀ (F.start_le.trans R₀.property)).planes 4) ρ)
+      (T.frames q.val (F.start_le.trans q.val.property)).tube.region)
+    (hnative : ContinuousOn
+      (fun p : G.neighborhood ×
+          StripW1p δ (T.frames R₀ (F.start_le.trans R₀.property)).planes 4 ↦
+        (T.frames p.1.val (F.start_le.trans p.1.val.property)).tube.map
+          ((G.gauge p.1).sourceEquiv δ hδ 4 p.2))
+      (N ×ˢ closedBall
+        (0 : StripW1p δ (T.frames R₀ (F.start_le.trans R₀.property)).planes 4) ρ)) :
+    ContinuousOn (fun q : G.neighborhood ↦
+      (F.functional hδ q.val).comp
+        ((G.gauge q).sourceEquiv δ hδ 4).toContinuousLinearMap) N :=
+  F.phase.continuousOn_pulled_functional G hδ
+    (fun q ↦ (q.val : ℝ)) N (continuous_subtype_val.comp continuous_subtype_val).continuousOn
+    (fun q ↦ F.alignment q.val)
+    (F.continuousOn_alignment_of_native hNatural G hδ N ρ hρ hregion hnative)
+
+
 end NegativeMovingPhase
 
 end Negative
@@ -191,6 +225,39 @@ theorem continuousOn_alignment_of_native
         (componentPhaseWindow_positive_plateau F.window_neck F.phase.anchor_mem).2 v hv
   · intro q _hq
     exact F.phase.anchor_mem.2
+
+/-- The actual scalar phase covector, pulled back by the equation's
+same weighted source gauge, varies continuously in dual norm on the
+same native C0 neighbourhood. The original source ball is retained,
+and no feature-continuity hypothesis is added. -/
+theorem continuousOn_pulled_functional_of_native
+    (hNatural : ∀ (f g : Base) (v w : Fibre),
+      f.1 = g.1 → f.2.1 = g.2.1 → f.2.2 v = g.2.2 w →
+        T.baseReadout (f, v) = T.baseReadout (g, w))
+    {R₀ : Ici F.neck}
+    (G : ContinuousWeightedSourceGaugeFamily
+      (fun R : Ici F.neck ↦ (T.frames R (F.start_le.trans R.property)).planes) R₀)
+    (hδ : 0 ≤ δ)
+    (N : Set G.neighborhood) (ρ : ℝ) (hρ : 0 < ρ)
+    (hregion : ∀ q ∈ N, MapsTo ((G.gauge q).sourceEquiv δ hδ 4)
+      (closedBall
+        (0 : StripW1p δ (T.frames R₀ (F.start_le.trans R₀.property)).planes 4) ρ)
+      (T.frames q.val (F.start_le.trans q.val.property)).tube.region)
+    (hnative : ContinuousOn
+      (fun p : G.neighborhood ×
+          StripW1p δ (T.frames R₀ (F.start_le.trans R₀.property)).planes 4 ↦
+        (T.frames p.1.val (F.start_le.trans p.1.val.property)).tube.map
+          ((G.gauge p.1).sourceEquiv δ hδ 4 p.2))
+      (N ×ˢ closedBall
+        (0 : StripW1p δ (T.frames R₀ (F.start_le.trans R₀.property)).planes 4) ρ)) :
+    ContinuousOn (fun q : G.neighborhood ↦
+      (F.functional hδ q.val).comp
+        ((G.gauge q).sourceEquiv δ hδ 4).toContinuousLinearMap) N :=
+  F.phase.continuousOn_pulled_functional G hδ
+    (fun q ↦ -(q.val : ℝ)) N (continuous_subtype_val.comp continuous_subtype_val).neg.continuousOn
+    (fun q ↦ F.alignment q.val)
+    (F.continuousOn_alignment_of_native hNatural G hδ N ρ hρ hregion hnative)
+
 
 end PositiveMovingPhase
 
