@@ -174,17 +174,21 @@ local notation "Amb" => ((ℂ × (Vec3 × Vec3)) × (D → Vec3))
 
 variable {rW : ℝ} {hrW : 0 < rW} {W : NativeCylindricalTestWindow hrW}
   {forward : Bool}
-  {form : SmoothTwoForm IM Target}
-  {K : ContinuationData form} {lower upper : ChordInterval → Set Target}
-  {lowerBrane upperBrane : ChordInterval → BraneData IM Target}
-  {δ : ℝ} {P : StripData form} {L₀ L₁ : Set Target}
+  {form : SmoothTwoForm (ModelWithCorners.prod
+    (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+    (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {K : ContinuationData form} {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {lowerBrane upperBrane : ChordInterval → BraneData (ModelWithCorners.prod
+    (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+    (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {δ : ℝ} {P : StripData form} {L₀ L₁ : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
   {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {x y : HamiltonianChord P L₀ L₁}
   {C : ChordFlowCoordinates P L₀ L₁ x.val V}
 
 section Negative
 
-variable {input : C(ChordInterval, Target)}
+variable {input : C(ChordInterval, (CobordismFixedBoundaryAmbient (D → UnitSphere)))}
   {w : ContinuationStrip K lower upper input x.val} {u : Strip P x y}
   (T : NegativeMovingFrames W forward lowerBrane upperBrane δ C w u)
 
@@ -356,7 +360,7 @@ end Negative
 
 section Positive
 
-variable {output : C(ChordInterval, Target)}
+variable {output : C(ChordInterval, (CobordismFixedBoundaryAmbient (D → UnitSphere)))}
   {w : ContinuationStrip K lower upper x.val output} {u : Strip P y x}
   (T : PositiveMovingFrames W forward lowerBrane upperBrane δ C w u)
 
