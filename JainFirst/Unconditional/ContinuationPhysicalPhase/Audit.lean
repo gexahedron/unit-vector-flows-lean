@@ -277,7 +277,6 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase.continuousOn_pulled_functional, `JainFirst.Unconditional.ContinuationPhysicalPhase.NativePhaseContinuity, "theorem"),
     (`JainFirst.Unconditional.ContinuationPhysicalPhase.continuous_gauged_source_probe, `JainFirst.Unconditional.ContinuationPhysicalPhase.NativeProbeContinuity, "theorem"),
     (`JainFirst.Unconditional.ContinuationPhysicalPhase.continuousOn_aligned_source_probe_of_native, `JainFirst.Unconditional.ContinuationPhysicalPhase.NativeProbeContinuity, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.applies, `JainFirst.Unconditional.ContinuationPhysicalPhase.NativeProbeContinuity, "theorem"),
     (`JainFirst.Unconditional.ContinuationPhysicalPhase.continuousAt_alignment_of_local_native, `JainFirst.Unconditional.ContinuationPhysicalPhase.NativeProbeContinuity, "theorem"),
     (`JainFirst.Unconditional.ContinuationPhysicalPhase.continuousOn_alignment_of_native, `JainFirst.Unconditional.ContinuationPhysicalPhase.NativeProbeContinuity, "theorem"),
     (`JainFirst.Unconditional.ContinuationPhysicalPhase.HasOriginalNativeGauges, `JainFirst.Unconditional.ContinuationPhysicalPhase.PaperPhaseContract, "definition"),
