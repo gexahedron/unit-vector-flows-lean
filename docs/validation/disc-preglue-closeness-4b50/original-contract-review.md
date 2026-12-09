@@ -784,3 +784,98 @@ its `Main.lean` remain unchanged. Consequently no original carrier name,
 definition body, witness constructor or upstream actual-origin ownership
 was changed by this choice. No manuscript or blueprint mathematical
 contract edit was made.
+
+## Independent source review: scoped hosted validation
+
+Reviewed at commit `e4b027432e4e95819025d6f977e741db3479db73`, without
+starting a Lean process or a new workflow. The inspected files are
+`.github/workflows/disc-preglue-closeness-check-4b50.yml` (SHA256
+`4b8a000bfaa43c9dee9ca003e70950b4a41ef7a88495b7474ca08709a8666a0a`)
+and `tools/lean/disc_preglue_closeness_evidence_4b50.py` (SHA256
+`27517eb6cff1aa3367afea35343aadf4626e4e73052542401fd6f4f283ea9f12`).
+No blocking source-design defect was found. This review does not assert
+that reported run `48347458635` has completed or passed.
+
+### Exact source, donor and fresh-root binding
+
+The workflow is restricted to this contribution's same-repository PR
+branch. It verifies that the checked `HEAD` is the event's actual two-parent
+integration commit and that its second parent is exactly `PR_HEAD_SHA`.
+It records the first parent as `CHECKED_BASE_SHA` and verifies that the
+event's base is its ancestor. Thus a newer actual integration base is
+recorded explicitly rather than confused with an older event snapshot.
+Planning uses that actual first parent and the contribution manifest.
+
+The common checker and gate are unchanged from the reviewed baseline:
+`ci.py` SHA256
+`8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be`
+and `lean_gate.py` SHA256
+`83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e`.
+The common checker first runs Lake's normal dependency/content-addressed
+build for the planned roots. Only after success does it fresh-check all
+36 implementation roots and `Audit4b50`, in dependency order, with warnings
+as errors, one job, the original compiler and a private namespace that
+excludes all owned cached outputs. Its original strict receipt and
+inherited-input stability machinery remain in use.
+
+After an owned-cache miss, the fallback authenticates the successful main
+producer `gexahedron/unit-vector-flows-lean`, run `48169698680`, attempt 1,
+source `8dff0128950400292d98f16e584be93e058ac31e`, workflow
+`.github/workflows/lean-ci.yml`. It checks both repository identities,
+push/main origin, successful completed status and exact source commit.
+Artifact `16223281123` must be the unexpired `lean-checkpoint-1` of that
+run, with exactly 3,599,096,777 ZIP bytes and SHA256
+`c2d351c71d4fe6482ae076447b46f9e58688d7022c5d13c359dcbd321bcb581f`.
+The downloaded bytes are rehashed. Its two regular ZIP members, bounded
+sizes, authenticated inner checksum, checkpoint producer marker and
+compiler/configuration identity are checked before the unchanged common
+restorer validates every archive member and reuses the cache.
+
+On an owned-cache hit the fallback is skipped; a final evidence report
+must describe the actual restore route rather than claiming the pinned
+donor was downloaded again. Both routes still go through normal current
+Lake dependency checking and all fresh owned-root checks. Restored donor
+receipts or dependency artifacts are not counted as fresh contribution
+passes.
+
+### Evidence package and acceptance boundary
+
+The packager requires the contribution's exact implementation/audit root
+set in the actual plan, the verified integration base, and equality of the
+plan source commit, checkout commit and hosted event commit. It also checks
+the unchanged build/compiler identity. Every exported source, configuration,
+workflow and checker file is compared byte-for-byte, via SHA256, with its
+Git object in that exact integration commit. The resulting manifest records
+the run/attempt, PR head, event base, checked actual base and workflow source
+identity for subsequent independent verification against GitHub metadata.
+
+The packet includes owned fresh outputs, complete run logs, JSON controls
+and receipts, the reviewed source/control files and the donor receipt when
+the fallback was used. It records per-file sizes and hashes, hashes the
+archive, checks files again while packaging, rejects symlinks, and bounds
+the uncompressed and compressed sizes. Borrowed dependency binaries are
+deliberately omitted and that fact is explicit in the manifest.
+
+Packaging is allowed after a failed or interrupted build. It preserves
+the actual summary status and whether strict results/inherited inventories
+exist; producing an archive is not a success or acceptance gate. The final
+review must verify all 37 successful fresh records, stable inherited inputs,
+exact source/compiler/import/output/log identities, the audited output
+bundle, all complete public types and original definition dumps, and the
+exhaustive recursive-axiom transcript. It must also check the recorded
+source/PR/run identities against the original hosted artifact and producer.
+
+This standard common-checker/Lake route differs from the earlier bespoke
+private-driver qualification reviewed above. Source-dependent cache
+validation is performed by the unchanged standard build on the trusted
+hosted producer before fresh checking. A new bespoke `qualification.json`
+or source-graph schema is not an additional requirement for that route.
+The review must retain the successful Lake/build execution and original
+strict inventories as producer evidence; it must not claim an independent
+local rehash of omitted borrowed binaries. A small dependency-source/trace
+manifest can assist offline replay, but is not a substitute for these
+existing gates or a reason to grant acceptance early.
+
+The original mathematical contract, source-review qualifications and
+Open blueprint status are unchanged. Actual full-type, axiom and artifact
+acceptance awaits the hosted diagnostics.
