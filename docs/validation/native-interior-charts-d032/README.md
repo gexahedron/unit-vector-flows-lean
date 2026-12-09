@@ -145,3 +145,32 @@ required after reception. Cache counts never count as completed action roots.
 All seven original prerequisites, the complete original action contract,
 peer records and the frozen layout remain unchanged. No completed proof of the
 whole action is claimed by this checkpoint.
+
+## Complete dependency recovery and current-main integration
+
+The second transport completed successfully in run `48360512330`. All twelve
+parts were authenticated and received. The combined private cohort now has
+3,345 modules and 20,070 compiler companions. The bounded verifier checked
+135,103 original input bindings against 31,144 actual files with zero failures
+or changed inputs; its measured peak memory was 23,220 KiB. The full compressed
+qualification, exact executed verifier, transport receipt and resource logs
+are preserved beside this record. Historical receipts retain their original
+warning policy: 3,341 false and four true `warningAsError` values. These remain
+dependency-reuse records, not fresh owned-root acceptance.
+
+The clean integration of current main `f8779befa0c7cc301fd3b7066b2db58af613dbd9`
+is published as `fb547913eb7f8b75fc9e951e6452f61b3eb66e3f`, with tree
+`97e7d4fea22f0297b382acab876f5763fec7c0f2`. An independent review verified all
+3,446 proof-source blobs and SHA256s, the three root configuration files,
+and the complete merged coordination notes. Main's three additional disc
+modules are preserved and lie outside this action's source closure.
+
+The qualified cohort reduces a separate `ChartIndex` check to exactly one
+fresh module. It retains the old `RegularZeroCoordinates` outputs required
+by the old `StripSlicedZeroCoordinates` receipt; the more recent local
+prerequisite outputs cannot be substituted without their own compatible
+dependency closure. A bounded wrapper is being prepared to invoke the
+unchanged common strict checker. No result from that invocation is claimed
+here. The current successful implementation count remains three of eighteen,
+with the strengthened audit also pending. Hosted full validation remains the
+primary path, and the action remains **Open** with all seven prerequisites.
