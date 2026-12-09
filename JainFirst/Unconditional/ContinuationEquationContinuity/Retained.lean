@@ -84,8 +84,10 @@ def retainCompactContinuousFrames
       L₀m L₁m L₀p L₁p Cm Cp) :
     {T : RetainedCompactBreakingFrames K lower upper lowerBrane upperBrane δ Pm Pp
       L₀m L₁m L₀p L₁p Cm Cp // RetainedCompactIsContinuous T} := by
-  refine ⟨{ negative := fun input x y w u ↦ (h.1 input x y w u).choose,
-    positive := fun output x y w u ↦ (h.2 output x y w u).choose },?_,?_⟩
+  refine ⟨{
+    negative := fun input x y w u ↦ (h.1 input x y w u).choose
+    positive := fun output x y w u ↦ (h.2 output x y w u).choose
+  }, ?_, ?_⟩
   · intro input x y w u
     exact (h.1 input x y w u).choose_spec
   · intro output x y w u
@@ -153,8 +155,10 @@ def retainMovingContinuousFrames
       L₀m L₁m L₀p L₁p Cm Cp) :
     {T : RetainedMovingBreakingFrames W forward K lower upper lowerBrane upperBrane δ Pm Pp
       L₀m L₁m L₀p L₁p Cm Cp // RetainedMovingIsContinuous T} := by
-  refine ⟨{ negative := fun input x y w u ↦ (h.1 input x y w u).choose,
-    positive := fun output x y w u ↦ (h.2 output x y w u).choose },?_,?_⟩
+  refine ⟨{
+    negative := fun input x y w u ↦ (h.1 input x y w u).choose
+    positive := fun output x y w u ↦ (h.2 output x y w u).choose
+  }, ?_, ?_⟩
   · intro input x y w u
     exact (h.1 input x y w u).choose_spec
   · intro output x y w u
