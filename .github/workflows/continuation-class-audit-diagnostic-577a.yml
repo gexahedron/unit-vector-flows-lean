@@ -1,0 +1,43 @@
+name: Continuation class audit diagnostics 577a
+
+on:
+  push:
+    branches: [codex/continuation-class-local-constancy-20261209-577a]
+    paths:
+      - blueprint/evidence/continuation-class-constancy-577a/diagnose_audit.py
+      - .github/workflows/continuation-class-audit-diagnostic-577a.yml
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-class-audit-diagnostic-577a
+  cancel-in-progress: false
+
+jobs:
+  exact-original-console:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Diagnose the full original run-9 audit with unchanged checker 505d
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 blueprint/evidence/continuation-class-constancy-577a/diagnose_audit.py
+      - name: Preserve original provider ZIP and compact diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-class-audit-diagnostic-577a-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .audit-diagnostic-577a/original-console-artifact.zip
+            .audit-diagnostic-577a/diagnostic.json
+            .audit-diagnostic-577a/official-*.json
+            .audit-diagnostic-577a/type-*.json
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+          include-hidden-files: true

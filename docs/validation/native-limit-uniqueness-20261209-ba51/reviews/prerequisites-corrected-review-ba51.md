@@ -1,10 +1,13 @@
 # Corrected independent prerequisite review
 
 Reviewer: /root/paper_audit. Date: 9 December 2026.
-Reference proof: 3c7ae393c26252cd3de8c4592a5e19f8a5b175c3.
+Reference proof: 48d2cf79ff4e0394e1ade73797eb36e80d83b733.
+Reference proof tree: 7b4ba263b3477a6b1f098ba7d4bd63df01865c9e.
+Current graph checked at main: 84441697ac34589786403aaf6a8148e1f5268cb7.
+Current graph Git blob: 31f1bd36683d35485202c64003348d15a24d5c7d.
 Action: ordinary-low-dimensional-compactification--limit-uniqueness.
 
-This record preserves the completed mathematical prerequisite assessment after the shared execution workspace went offline. It is reconstructed from the source inspections and exact conclusions delivered during this session, then bound to the published proof checkpoint. It does not claim that a new local compiler, graph-validation command or complete primary verification ran while the workspace was offline. No blueprint node, position, status or peer record is changed by this report.
+This record preserves the completed mathematical prerequisite assessment and adds an independent GitHub-source and graph recheck at the identities above. The execution workspace remains offline. Graph traversal was performed in the available JavaScript tool orchestrator on the exact fetched JSON; no local compiler, repository graph-validation command, renderer or complete primary verification is claimed. No blueprint node, position, status or peer record is changed by this report.
 
 ## Corrected minimal additional action edges
 
@@ -51,3 +54,37 @@ The present proofs derive physical compact-core mass, exhaustion outside the ori
 The original action is uniqueness on the designated interior, positive broken and minimal-disc ranges, for the same retained pair and full endpoints. The actual nativeConv consumer additionally handles two different configuration lifts of one original moduli sequence by literal physical translations. There is no added extraction, existence, end-exhaustion, gluing, finiteness, arbitrary-rooted-building uniqueness or full compactification conclusion.
 
 The statement and proof review found no hidden new analytic premise. Fresh strict elaboration of every contribution origin, the exhaustive actual-origin/recursive-axiom audit, final exact-source evidence verification and the original-contract acceptance remain separate gates.
+
+
+## Independent current-graph and exact-source recheck
+
+The current main ref was read from GitHub as `84441697ac34589786403aaf6a8148e1f5268cb7`. Its complete `blueprint/milestones.json`, Git blob `31f1bd36683d35485202c64003348d15a24d5c7d`, has 791 nodes with distinct identifiers. The target action remains open and retains exactly its existing native-geometry and disc-face-buildings prerequisites.
+
+The exact three planned additions were traversed independently through their recorded `needs` relations:
+
+| Additional action | Current status | Reachable prerequisite closure, including itself | Missing or non-proved nodes | Path back to limit-uniqueness |
+|---|---|---:|---|---|
+| collar-coverage--disc-native-convergence | proved | 250 | none | none |
+| collar-coverage--stage-slice-closeness | proved | 134 | none | none |
+| collar-coverage--trine-slice-closeness | proved | 48 | none | none |
+
+Thus none of these three new arrows would introduce a cycle through the target in this fetched graph. Native-strip-convergence is still an immediate recorded prerequisite of disc-native-convergence. This assessment concerns the specified additional arrows; it is not a claim that the repository's full layout/rendering validation was executed.
+
+The current target statement still asks equality of two original compactified points approached by the same unary configuration sequence, with the published interior, positive-face and minimal-disc assignments. It asks no extraction or existence of limits and supplies no fixed reader R as an extra argument. The new family consumer additionally handles the two configuration lifts present in literal nativeConv. The quoted-argument parser repair in proof48 changes none of these mathematical contracts.
+
+I independently fetched and reread the following exact proof48 sources:
+
+| Source | Git blob | Result relevant to the prerequisites |
+|---|---|---|
+| NativeLimitUniqueness/Reading.lean | `751e65110e3ec6f5446fdfeab06f31a86fa41d5b` | Calls precisely the ordinary and trine compactBodyMass_of_values theorems; no packet, weight, retained phase or whole-strip slice premise appears. |
+| NativeLimitUniqueness/StripNative.lean | `efd4f0c2d7b29b4a709119ac5f18652a8d046e78` | Uses original one-level body/energy readback and native positive-face strip readback in U1–U3. |
+| NativeInteriorLimitIdentity/OneLevelReadback.lean | `046588caf3f6085397752d8539d5db2417326188` | Its full body derives the needed one-level reader directly from exists_centres_of_fullConverges at N = 0, plus literal map/energy/class readback. |
+| NativeInteriorLimitIdentity/FibreReadback.lean | `0d1791578cfd6e718ed823e6d023b03fdcf3fcaa` | interiorBuilding_eq_singleLevel is the explicit component/empty-edge identity. The separate full nativeConv interior iff theorem has an additional hOne premise and is not called by the uniqueness proof. |
+
+These full file paths share the repository prefix `JainFirst/Unconditional/`.
+
+The two slice-closeness arrows record the accepted source provenance of the specific compact-mass support theorems. They do not import the stronger full slice-closeness statements or their retained packets into the final uniqueness hypotheses. By contrast, the full boundary-interior iff action is not needed: the two used helpers reduce directly to already recorded native-strip and building geometry machinery. This is a mathematical distinction about the exact used proofs, not a way to avoid a frozen-layout constraint.
+
+The disc proof and family contract sources are unchanged across the final quoted-argument repair. The current source-index comparison confirms that only Assembly and Consumer changed, each only by four named-label escapes. The previously independently reviewed disc-native reading, genuine area, retained data and no-open-disc-collar-premise conclusions therefore remain applicable.
+
+No blueprint mutation was made. Before eventual integration, the current ref and graph should be read again to preserve any concurrent peer work, and the repository's normal renderer/layout validation must run on the final metadata tree. Fresh full proof/audit acceptance remains a separate required gate.

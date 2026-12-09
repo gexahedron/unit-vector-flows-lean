@@ -1,0 +1,77 @@
+name: Continuation metadata blob publisher 577a
+
+on:
+  push:
+    branches: [codex/continuation-class-local-constancy-20261209-577a]
+    paths:
+      - blueprint/evidence/continuation-class-constancy-577a/publish_metadata.mjs
+      - .github/workflows/continuation-metadata-publisher-577a.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: continuation-metadata-publisher-577a
+  cancel-in-progress: false
+
+jobs:
+  publish-reviewed-metadata-blobs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/continuation-metadata-publisher-577a.yml
+            /blueprint/evidence/continuation-class-constancy-577a/publish_metadata.mjs
+      - uses: actions/checkout@v4
+        with:
+          ref: 5513b5df46ff17197eba5e112dcd8e95338b6f2c
+          path: _metadata-frozen-577a
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /blueprint/milestones.json
+            /blueprint/frozen.json
+            /blueprint/frozen_layout.json
+            /blueprint/frozen.lock.json
+            /blueprint/layout_areas.json
+            /blueprint/evidence/complete-source-audit.json
+            /blueprint/build.py
+            /blueprint/evidence/continuation-class-constancy-577a/prepare_metadata.js
+            /blueprint/evidence/continuation-class-constancy-577a/mathematical-review.md
+            /blueprint/evidence/continuation-class-constancy-577a/original-action.json
+            /blueprint/evidence/continuation-class-constancy-577a/layout/exact-changes.json
+            /JainFirst/Unconditional/ContinuationNativeClassLocalConstancy/
+            /JainFirst/Unconditional/ContinuationClassLocalConstancy/
+      - uses: actions/checkout@v4
+        with:
+          ref: ecd8589d516c59c381d30b0270713e1d4a1cc41c
+          path: _metadata-accepted-577a
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /blueprint/evidence/continuation-class-constancy-577a/accepted/independent-acceptance.json
+            /blueprint/evidence/continuation-class-constancy-577a/accepted/producer-manifest.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Reproduce exact reviewed bytes and create only five unreferenced Git blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node --max-old-space-size=4096 blueprint/evidence/continuation-class-constancy-577a/publish_metadata.mjs
+      - name: Preserve compact source-bound receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-metadata-blobs-577a-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .metadata-publication-577a/*.json
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+          include-hidden-files: true

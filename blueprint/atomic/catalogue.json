@@ -7099,7 +7099,7 @@
       "assumptions": "Q is S at its original local packet, or P(s) of the selected member at the retained weight, every stage s, ∅ included. In the native geometry of Q this is the finiteness of Floer.V2.StableEnds D_Q J μ ![l₀, l₁] (unaryInputs x) y, that is of Floer.V2.PositiveBroken (isolated points of D_Q.Moduli, read through unaryConfigurationModuliHomeomorph) and of Floer.V2.StationaryBubbles. Nothing is claimed about which faces are limits."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "ordinary-low-dimensional-compactification",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -7109,17 +7109,24 @@
       "statement": "For every required pair Q with its native geometry D_Q (ordinary-low-dimensional-compactification--native-geometry), all chords x, y of Q and every sequence (u_m) of unary configurations of D_Q from x to y: if (u_m) FullConverges to the full building assigned to a point c and to the full building assigned to a point c′ of the compactified index-two set of Q from x to y — to an index-two quotient point its one-level strip-chain building, to a rigid broken pair its positive face building (positiveFaceBuilding), to a minimal-disc face its building of ordinary-low-dimensional-compactification--disc-face-buildings — then c = c′.",
       "needs": [
         "ordinary-low-dimensional-compactification--native-geometry",
-        "ordinary-low-dimensional-compactification--disc-face-buildings"
+        "ordinary-low-dimensional-compactification--disc-face-buildings",
+        "collar-coverage--disc-native-convergence",
+        "collar-coverage--stage-slice-closeness",
+        "collar-coverage--trine-slice-closeness"
       ],
       "files": [
+        "JainFirst/Unconditional/NativeLimitUniqueness/Main.lean",
+        "JainFirst/Unconditional/NativeLimitUniqueness/FamilyConsumers.lean",
+        "JainFirst/Unconditional/NativeLimitUniqueness/Assembly.lean",
+        "JainFirst/Unconditional/NativeLimitUniqueness/Consumer.lean",
+        "JainFirst/Unconditional/NativeLimitUniqueness/Audit.lean",
         "JainFirst/NativeInterface/V2/Boundary.lean",
         "JainFirst/Unconditional/Extraction/StripChain.lean",
         "JainFirst/Unconditional/Extraction/PositiveFaceBuildings.lean",
         "JainFirst/Unconditional/Gluing/CollarAcceptance.lean",
-        "JainFirst/Unconditional/Gluing/CollarAssembly.lean",
-        "JainFirst/Pairwise/NativeCylindricalIndexTwoBoundaryGlobalCompactification.lean"
+        "JainFirst/Unconditional/Gluing/CollarAssembly.lean"
       ],
-      "evidence": "Open. Formed with FullConverges (JainFirst/NativeInterface/V2/Boundary.lean), stripChainBuilding (JainFirst/Unconditional/Extraction/StripChain.lean), positiveFaceBuilding (JainFirst/Unconditional/Extraction/PositiveFaceBuildings.lean) and the minimal-disc face buildings. It is the uniqueness conjunct of FibreConvergence (JainFirst/Unconditional/Gluing/CollarAcceptance.lean), an open hypothesis of the collar route there, and the hypothesis on unique limits of FaceCollars.exists_compactification (JainFirst/Unconditional/Gluing/CollarAssembly.lean). The cylindrical analog is the triple of uniqueness theorems used by exists_actual_selected_cylindrical_indexTwo_compactification (JainFirst/Pairwise/NativeCylindricalIndexTwoBoundaryGlobalCompactification.lean): unbroken limits, broken against unbroken, and broken limits, in strip-level form. Missing: the whole statement for FullConverges.",
+      "evidence": "Formalized for every retained ordinary stage, including the empty stage, and the original local-trine family. Main.stage_limit_uniqueness, base_limit_uniqueness and trine_limit_uniqueness prove the full designated FullConverges statement; their direct corollaries retain the original configurations, complete chords, integral class and published assembled assignments. Consumer.nativeConv_unique and FamilyConsumers.stage_nativeConv_uniqueness, base_nativeConv_uniqueness and trine_nativeConv_uniqueness also compare the different configuration lifts allowed by the actual nativeConv consumer through original physical source translations. The six geometric comparisons cover all nine ordered cases, and the closed contracts construct carrier nonemptiness from the first source point. Exact proof 48d2cf79ff4e0394e1ade73797eb36e80d83b733 passed all 29 fresh strict roots and the exhaustive 28-origin audit (114 required public heads; 183 declarations, including 61 private declarations; only propext, Classical.choice and Quot.sound). The separate hosted evidence review and independent original-contract review accepted this exact proof. Evidence and source bindings: evidence/native-limit-uniqueness-ba51/acceptance.json. This establishes the uniqueness conjunct; extraction, existence of limits and the remaining compactification obligations retain their own statuses.",
       "assumptions": "Q is S or P(s), every stage s, ∅ included, with the retained data; the assignment of buildings is the one of the parent (the published positive face buildings, the stationary ones of --disc-face-buildings). The statement is the uniqueness hypothesis of FaceCollars.exists_compactification on the points of the compactified set: it contains the uniqueness of native limits and the injectivity of the assignment on buildings that are limits of some sequence, but not the injectivity on buildings that are no limit (a separate clause of CompactificationFibreAcceptance). No existence of limits is claimed."
     },
     {
@@ -17958,7 +17965,7 @@
       "paperLabel": "§3.1"
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "transverse-test-image",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -17970,13 +17977,23 @@
         "continuation-analysis--native-local-zeros",
         "signed-classes",
         "native-labelled-square",
-        "capped-weights--continuation-moving-track-labels"
+        "continuation-regularity"
       ],
       "files": [
         "JainFirst/Pairwise/ContinuationNativeLabelledClass.lean",
-        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean"
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean",
+        "JainFirst/Unconditional/ContinuationNativeClassLocalConstancy/Radial.lean",
+        "JainFirst/Unconditional/ContinuationNativeClassLocalConstancy/Class.lean",
+        "JainFirst/Unconditional/ContinuationNativeClassLocalConstancy/RegularWitnessRegion.lean",
+        "JainFirst/Unconditional/ContinuationNativeClassLocalConstancy/RegularWitnessClass.lean",
+        "JainFirst/Unconditional/ContinuationNativeClassLocalConstancy/RegularWitnessReadback.lean",
+        "JainFirst/Unconditional/ContinuationNativeClassLocalConstancy/RegularWitnessMoving.lean",
+        "JainFirst/Unconditional/ContinuationClassLocalConstancy/Topology.lean",
+        "JainFirst/Unconditional/ContinuationClassLocalConstancy/Main.lean",
+        "JainFirst/Unconditional/ContinuationClassLocalConstancy/Consumer.lean",
+        "JainFirst/Unconditional/ContinuationClassLocalConstancy/Audit.lean"
       ],
-      "evidence": "Open. The class is ContinuationStrip.polygonClass (JainFirst/Pairwise/ContinuationNativeLabelledClass.lean); the fibre topology is that of exists_continuation_nativeZero_homeomorph_of_sameChart (JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean). Missing: the labelled homotopy between nearby strips.",
+      "evidence": "The original labelled class is locally constant on every native fibre of all nine required PaperContinuation constructors at the same retained regular member. Compact branches use the literal polygonClass; moving branches use the installed retainedK_coefficientClass with the original full chord endpoints and boundary tracks. Main.paperClassLocallyConstant_of_same_regularMember proves this before index restriction, and Consumer.exists_original_regular_parameter_with_class_constancy uses the original regularity selector once. Consumer.original_fixedPair_indexOne_fibre and Consumer.original_selected_moving_indexOne_fibre restrict to index one of the actual retained fixed-state derivative. Fresh hosted checks of all ten roots, the exhaustive nine-origin Std3 audit, and independent original-contract/evidence acceptance are recorded in evidence/continuation-class-constancy-577a/accepted/independent-acceptance.json.",
       "assumptions": "Use the required selected comparison problems and retained data specified in continuation-analysis--end-window-passage."
     },
     {
@@ -27777,7 +27794,7 @@
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. The weight is centred at the fixed original s=0, as in RetainedNativeChart.physical_residual. Any alternative neck-dependent norm requires proved transport back to this completion; no such equivalence is assumed. The theorem holds for every δ ≥ 0; consumers instantiate it at the original retained weight. One admissible family is retained per breaking; its member at each neck length is a per-R choice and no continuity in R is asserted (continuation-maps--breaking-equation-continuity may re-select a neck-continuous member of the same admissible types). For the selected moving problem the retained frame is that of the planar-gauge pullback of the preglue, read through the published physical readout. The same chosen family is used in the continuity, inverse and nonlinear estimates."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -27796,9 +27813,21 @@
       ],
       "files": [
         "JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean",
-        "JainFirst/Unconditional/ContinuationEndJets/ConsumerFit.lean"
+        "JainFirst/Unconditional/ContinuationEndJets/ConsumerFit.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/Audit.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/Compact.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/Consumer.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/CoordinateJets.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/Core.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/EndJets.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/Frame.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/Main.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/Moving.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/Norm.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/Paper.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/Window.lean"
       ],
-      "evidence": "Open. The weighted residual identity is the physical_residual clause of RetainedNativeChart (JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean); weighted_tail_decay_of_continuationStripFullEndJets (JainFirst/Unconditional/ContinuationEndJets/ConsumerFit.lean) gives the surplus decay of K-strips at weight δ. Template: preglue-error--proper-stage. Missing: the estimate for continuation preglues.",
+      "evidence": "Formalized for every member of all nine original PaperContinuation constructors and both breaking signs. Main.paperResidualBounds bounds the actual restored sectionMap 0 for every supplied original retained frame family; retainedPaperResidualBounds applies it to the exact inherited selection. Consumer.ResidualDecay.centreEstimate gives a positive rate, a nonnegative constant and a threshold at least the retained start, all before the neck length; ResidualDecay.mono changes only that threshold. The original packet weight supplies the end-rate gap, so no additional residual or rate assumption is required. The same full endpoint paths, preglues, weight, frames and encoded phase/correction choices remain fixed. Exact proof f02f13163d0743de61a7ad85c40cfc55db97dc4c passed all 12 fresh roots in run 48248844443, attempt 1; the exhaustive audit covers 243 declarations in 11 implementation origins, all 58 required full types and five contract bodies, with only propext, Classical.choice and Quot.sound recursively. Independent original-contract and executable-evidence review accepted this original action. See blueprint/evidence/continuation-preglue-residual-39a2/verification.json and independent-final-review.md. Coherent corrections, inverses and neck continuity retain their separate obligations.",
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
     },
     {
@@ -28239,7 +28268,7 @@
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. The radius is independent of the neck. Use the same moving tracks and the same tubes; the reverse implication is not assumed from the forward boundary condition. The theorem holds for every δ ≥ 0 at the index of the retained frames; consumers instantiate it at the original retained weight. One traces datum is retained per retained breaking family (retainedPaperBoundaryTraces, a Nonempty.some choice); its radius is a field fixed with the family, at most the fixed tube radius and independent of the neck length; only its threshold may be raised (mono). The forward implication is the frames field lower_fibre / upper_fibre; the reverse implication is proved."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -28253,9 +28282,28 @@
         "continuation-analysis--end-jets"
       ],
       "files": [
-        "JainFirst/Native/StripAnalysis/CoordinateJetControl.lean"
+        "JainFirst/Native/StripAnalysis/CoordinateJetControl.lean",
+        "JainFirst/Unconditional/ContinuationNearbyCoordinates/Compact.lean",
+        "JainFirst/Unconditional/ContinuationNearbyCoordinates/CompactFamily.lean",
+        "JainFirst/Unconditional/ContinuationNearbyCoordinates/Consumer.lean",
+        "JainFirst/Unconditional/ContinuationNearbyCoordinates/CoordinateJets.lean",
+        "JainFirst/Unconditional/ContinuationNearbyCoordinates/EndChords.lean",
+        "JainFirst/Unconditional/ContinuationNearbyCoordinates/JetDifference.lean",
+        "JainFirst/Unconditional/ContinuationNearbyCoordinates/JetEndpointContract.lean",
+        "JainFirst/Unconditional/ContinuationNearbyCoordinates/JetMovingEnds.lean",
+        "JainFirst/Unconditional/ContinuationNearbyCoordinates/JetNativeEndJets.lean",
+        "JainFirst/Unconditional/ContinuationNearbyCoordinates/JetPreglue.lean",
+        "JainFirst/Unconditional/ContinuationNearbyCoordinates/JetSelectedEnds.lean",
+        "JainFirst/Unconditional/ContinuationNearbyCoordinates/Main.lean",
+        "JainFirst/Unconditional/ContinuationNearbyCoordinates/Moving.lean",
+        "JainFirst/Unconditional/ContinuationNearbyCoordinates/MovingFamily.lean",
+        "JainFirst/Unconditional/ContinuationNearbyCoordinates/MovingGeometry.lean",
+        "JainFirst/Unconditional/ContinuationNearbyCoordinates/Paper.lean",
+        "JainFirst/Unconditional/ContinuationNearbyCoordinates/UniformFrames.lean",
+        "JainFirst/Unconditional/ContinuationNearbyCoordinates/UniformInverse.lean",
+        "JainFirst/Unconditional/ContinuationNearbyCoordinates/Audit.lean"
       ],
-      "evidence": "Open. exists_stripW1p_of_coordinateJet_bound constructs weighted states from coordinate fields with proved jet bounds. Uniform inverse coordinates and those bounds for arbitrary nearby continuation strips remain required.",
+      "evidence": "Proved for the unchanged original action at source 95dbf685145cff27685b7b7686850f3c06427dc4. paperNearbyCoordinates_of_retained and paperNearbyCoordinates cover all nine original constructors and both breaking directions, retaining the original positive weight, full endpoint paths, preglue and same admissible frames/traces. nearby_original_contract exposes positive constants and a neck threshold before every nearby native strip, exact original weighted-source region/core membership and compactified-map recovery, with the original coordinate-value bound only. Full run 48257053864 attempt 1 / job 148141260179 freshly passed all 19 roots with 114 output companions and stable inputs. The executed exhaustive audit covers 199 declarations (121 private), 18 origins and all 41 required public heads, using only propext, Classical.choice and Quot.sound. Independent original-contract, original-artifact and source-preservation reviews are bound in blueprint/evidence/continuation-nearby-coordinates-5f89.json; the untouched original artifact and replay are durably published at 98b390a0c948c9e42676f0c6460cbcabcb61cd45. No additional analytic premise, weighted Sobolev norm estimate from C0 closeness, or downstream gluing promotion is asserted.",
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. Use the literal inverse tube coordinates, their two trace conditions and original end decay. No bound on the weighted norm of y is inferred from C⁰ closeness."
     },
     {
@@ -42426,6 +42474,462 @@
           "sha256": "f2ab5454e3ba4d4613b1cb67be76ff3cab2abcc18cad9a5065b885c62708c672"
         }
       ]
+    },
+    "continuationPreglueResidual39a2": {
+      "action": "continuation-maps--breaking-preglue-error",
+      "status": "proved",
+      "current": true,
+      "acceptance": "accepted-original-continuation-preglue-residual-action",
+      "sourcePullRequest": 135,
+      "proofSourceCommit": "f02f13163d0743de61a7ad85c40cfc55db97dc4c",
+      "proofTree": "a5aca1d2b5dee986f2672cae2fd6166b4bff7cb3",
+      "controllerCommit": "399abc9d6dca5c268b15f92975cb2b77b5c3da51",
+      "controllerTree": "3a799b9a7d124e4a992bede7134f0cfdd6a08106",
+      "run": 48248844443,
+      "attempt": 1,
+      "job": 148113938160,
+      "artifact": {
+        "id": 16258454438,
+        "name": "continuation-residual-raw-39a2-1",
+        "bytes": 11710249,
+        "sha256": "99c216b746d6330488417c00e2e4b48080676b5dae0c9d28c9b40a31ff463a9d",
+        "innerArchiveSha256": "8d4cc13e99b3caf5e200a559e47158f00057c55649028356e97a893ec76c0140",
+        "originalInnerFiles": 120,
+        "partsManifest": "blueprint/evidence/continuation-preglue-residual-39a2/raw/artifact-parts.json",
+        "partsManifestSha256": "f145b3d2f5cb9c185d4a2e34beda94249b7c66e529d9494437bf4946932cd801",
+        "parts": 15,
+        "originalZipConcatenationRehashed": true
+      },
+      "contributionManifest": {
+        "path": "ci/lean/contributions/continuation-preglue-residual-20261209-39a2.json",
+        "sha256": "394f8a01e322395d84c4b970a55bf5f4930cfb5b57efd7cf4ec4c4b20c12556b"
+      },
+      "freshOwnedRoots": 12,
+      "freshOwnedCompanions": 72,
+      "audit": {
+        "contract_bodies": 5,
+        "declarations": 243,
+        "distinct_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "exported": 119,
+        "modules": 11,
+        "private": 124,
+        "required_definitions": 13,
+        "required_inductives": 0,
+        "required_public": 58,
+        "required_theorems": 45
+      },
+      "reviews": {
+        "originalContractReview": {
+          "path": "blueprint/evidence/continuation-preglue-residual-39a2/independent-final-review.md",
+          "sha256": "52bde855bb583764645407b0baf002bbcd747e240d96166a2bc7e1582bfbda7f",
+          "accepted": true,
+          "reviewer": "Independent original-contract/evidence referee (/root/original_contract_referee)"
+        },
+        "independentExecutableReview": {
+          "path": "blueprint/evidence/continuation-preglue-residual-39a2/independent-final-evidence.json",
+          "sha256": "663f2c3fa39f53db9484b59a2a3082ef64a47e00c0eaa04764386f3f3b7c45e8",
+          "mechanicalChecksPassed": true,
+          "errors": []
+        },
+        "executableReviewer": {
+          "path": "blueprint/evidence/continuation-preglue-residual-39a2/verify-original-evidence.py",
+          "sha256": "ca09e825471032512ffc6a11bf67642c24f61ba9fbd4a9e538fc130703a71c6f"
+        }
+      },
+      "inheritedBasis": {
+        "projectModules": 3084,
+        "borrowedCompanionRecords": 40092,
+        "qualification": "Pinned native no-build rehash and source-qualified closed graph; stable borrowed inputs. No owned cached companion.",
+        "binaryReplayBoundary": "The complete original packet omits borrowed binary bodies; the independent review checks their native qualification and stability receipts, without claiming a second independent local binary replay."
+      },
+      "records": [
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/Audit.lean",
+          "sourceSha256": "cf741344e3c1553ce7ba6b2d710c9d8a22548d868cd6cfc2e35de3964f88e61b",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/Compact.lean",
+          "sourceSha256": "75230c719701152b30d86e8c45857ed3abb2efab15b2b03fba67a2afea222497",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/Consumer.lean",
+          "sourceSha256": "cf8cd20786a0f597a3d40748d25919b49fcfa8336e00421115a7cd07f66695c6",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/CoordinateJets.lean",
+          "sourceSha256": "9ef4dc957964e6c9efb5e7d45ad25d0ff3a711bd2b0457d8bc8009badb868d39",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/Core.lean",
+          "sourceSha256": "218b4156d8138d98a05f690613d37447b3e8e23f082607790bd8964a6d22d4f9",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/EndJets.lean",
+          "sourceSha256": "c8a58ad18132973a2a678137fad0df31b5eec81e3cc32e399bcba6a150dc4bf3",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/Frame.lean",
+          "sourceSha256": "5658396fe1c8bf1f8ceb1fb912111bd4bd885113e173c2bcb9a1e58f00ad8458",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/Main.lean",
+          "sourceSha256": "0dd114746ea21f9bf57e8de8d90a397a4bbbd79bdfcceb1bcceb4a2fe98e0374",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/Moving.lean",
+          "sourceSha256": "a87145c7bf3ddcd2ef3319dc1578ee1e052b7f9f5cccbe02a412a975b3a1b051",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/Norm.lean",
+          "sourceSha256": "c150b05b269ea0fcccf8d400fa6cfe314691117cf6c85fdbc59a5f00ee4843e9",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/Paper.lean",
+          "sourceSha256": "8a5bd38ee35f08fbc8b3d7d666bf3d462347c4a84f02fefb0425d4e82acff972",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/Window.lean",
+          "sourceSha256": "6d39e20838bb1d0615b0a7e5fcbd53b16ec1e733ec39de7260b529b6fc4be209",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        }
+      ],
+      "evidence": "blueprint/evidence/continuation-preglue-residual-39a2/verification.json",
+      "originalAction": {
+        "path": "blueprint/evidence/continuation-preglue-residual-39a2/original-action.json",
+        "sha256": "dcf3a1cbffa2da455e3dedb27dbfa8b2520b8cc146851fc048fc277aa13b6c93",
+        "originalContractPreserved": true,
+        "originalPrerequisites": [
+          "continuation-maps--breaking-preglue",
+          "continuation-maps--breaking-uniform-frames",
+          "continuation-analysis--end-jets",
+          "continuation-analysis--common-weight",
+          "mixed-regularity--selected-end-jets",
+          "mixed-regularity--base-stage",
+          "decay"
+        ],
+        "allOriginalPrerequisitesFormalized": true
+      },
+      "scope": "Every original PaperContinuation constructor and every member of its stored family; both breaking signs and every allowed matched breaking; the same original weight, full chords, preglues, supplied retained frames and restored StripLp 4 section at zero. The positive rate, nonnegative constant and admissible threshold precede the neck length.",
+      "remainingBoundary": "Original inherited geometric/problem parameters, EndMembers, test window and packet weight remain the prerequisites. No global selection of all prerequisite data, gluing solution, inverse, neck continuity, regularity, orientation or count identity is established by this residual action.",
+      "failedAttemptsAreNotAcceptance": true,
+      "mathematicalStructureAndFrozenLayoutUnchanged": true
+    },
+    "nativeLimitUniquenessBa51": {
+      "action": "ordinary-low-dimensional-compactification--limit-uniqueness",
+      "status": "proved",
+      "current": true,
+      "sourcePullRequest": 136,
+      "proofSource": "48d2cf79ff4e0394e1ade73797eb36e80d83b733",
+      "proofTree": "7b4ba263b3477a6b1f098ba7d4bd63df01865c9e",
+      "acceptance": "accepted-original-designated-limit-action-and-nativeConv-consumer",
+      "evidence": "blueprint/evidence/native-limit-uniqueness-ba51/acceptance.json",
+      "records": [
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/Accounting.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.Accounting",
+          "sourceSha256": "c263dd75a4e95413ab1095a9e48f2bbcf167b5dd53e03f07aab78ee3a99800bd",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/Assembly.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.Assembly",
+          "sourceSha256": "2eb3e81f6163bcef2da8aa6649f0f141749e29ba03e4dfe83bd0e1597a77c09a",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/Consumer.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.Consumer",
+          "sourceSha256": "057453aa639b35457ce5247c880b591a695a2f1d69325ef8f525f7c471b24ba3",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/Density.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.Density",
+          "sourceSha256": "bd52ffa5fc839822621a9ea88ec5c9372a7a89e932930d553050681b29b24d1a",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscArea.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscArea",
+          "sourceSha256": "f632411200a99f80dcdded5fe573d81f2ee3b7f1fc19a2791668d814b91ded7e",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscAreaCore.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscAreaCore",
+          "sourceSha256": "f78f548888943c50a771804a750e5e98773a00e72135fd592b91f0ae3eef42de",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscCompactConvergence.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscCompactConvergence",
+          "sourceSha256": "a77e31f953d727fbd671ea36100b86237e79d0624560c5a20903b548e8e84a10",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscCompare.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscCompare",
+          "sourceSha256": "757d1e8e01707bac3010395d9f242cd511958e5e6c11eb9ae771fc791b9b0988",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscCompareCore.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscCompareCore",
+          "sourceSha256": "1a0b4823ae0d4db8b7ba13ccc4d8bc3b515ffb8d9523cc70f074d3063bbc02f2",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscEnergy.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscEnergy",
+          "sourceSha256": "520d1daf851baa71aaa607df3db26e804222d6065b0d475acb49ba926c1b7519",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscEnergyCore.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscEnergyCore",
+          "sourceSha256": "21b50e438584a9e7d8db36bdaf19404ab81ade5834dbc910f5c10219d35e8e42",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscFaces.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscFaces",
+          "sourceSha256": "d2c74c5839f15317a042b3952409e9bdc78c97613a3b76626f8e8b547170f70a",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscNative.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscNative",
+          "sourceSha256": "c478814f59d660ee0c9be093914ace20a00ad68489a1c5ad1edffd773e4ac4d6",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscNativeLifts.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscNativeLifts",
+          "sourceSha256": "43dc193f7e0eecaafd7884b7061d2ede1373824badaac6543f5db3ea89e1a010",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscOverlap.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscOverlap",
+          "sourceSha256": "ca76e18468e4648ff7e11879c1d9b687e67457ba5a1c9d9839470c13b04b25dc",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscSourceTranslation.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscSourceTranslation",
+          "sourceSha256": "9006186621a9c146f199ed25ad0a60c6f0370a902f4ce2db51fd96e7b8354a8f",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscStrip.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscStrip",
+          "sourceSha256": "8d84fa421b174de87f07f0bceaa34e7806d8af3cc13e422c285d547e4d5f465a",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscStripExclusion.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscStripExclusion",
+          "sourceSha256": "f2dad60053bf0d270e4f5c8e32fb6606b628df6eedaa0fdb3dddf3c2ff30da5a",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/FamilyConsumers.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.FamilyConsumers",
+          "sourceSha256": "99f3afc055b9c0cea704e0f3758e208c1128c31a42669ae05247e5cd1d4386e1",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/Main.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.Main",
+          "sourceSha256": "9d5f59ff7abf48a0f983afde2bfd331412facc84fb6534d052aa352c2b741bb2",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/MixedNative.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.MixedNative",
+          "sourceSha256": "c56360cf28dd1f7da380c247de520af2b26d0760697572926d10475a2eddaf27",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/MixedNativeLifts.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.MixedNativeLifts",
+          "sourceSha256": "32f521223aa76a6bea1287734229cbac91150f53d9a047dcf1370d3c70b5ab6c",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/Reading.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.Reading",
+          "sourceSha256": "fd522908afc500238ea6870f91e73b76c1a6a61782de7259143e400ec52f3116",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/SourceTranslationCore.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.SourceTranslationCore",
+          "sourceSha256": "fb7b63b4e41e6c8276b7c3583008f9c9b161831d56dfb897f59157dae27a2619",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/SourceTranslations.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.SourceTranslations",
+          "sourceSha256": "dd793a3e34fe29f002a407303f053dcaccdcf53be03557229aefcf710289736f",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/StripNative.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.StripNative",
+          "sourceSha256": "22dcdf3a5aa453c15a87419402b10dc9e6d95d6d62ed5859688e6aba8440b5d1",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/StripNativeLifts.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.StripNativeLifts",
+          "sourceSha256": "f01c15c7057d131c80ffd28a7e3d51cda710b2115b60ce551ca0d50f4e8070b8",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/StripUniqueness.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.StripUniqueness",
+          "sourceSha256": "70363708839e41b2eea19823c973a76cb7847e0e7c6680b0bf16523f8e3b5522",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/Audit.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.Audit",
+          "sourceSha256": "619bbc78a08d013f4d4d921d297b292fec79af518f336f59e3dd613c93c9dae4",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        }
+      ],
+      "sourceInventory": "blueprint/evidence/native-limit-uniqueness-ba51/compiled-source-sha256.json",
+      "sourceInventorySha256": "6f186aa557e30e57b4ff59fdec5425ab9e3dd077fc85d8f72220c7f514d2733c",
+      "compiledSourceCount": 2519,
+      "freshRoots": 29,
+      "implementationOrigins": 28,
+      "requiredPublicHeads": 114,
+      "allOriginDeclarations": 183,
+      "privateDeclarations": 61,
+      "ownedOutputFacets": 174,
+      "distinctAxioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "primaryRun": 48268937741,
+      "primaryAttempt": 1,
+      "primaryJob": 148181437046,
+      "independentReviewRun": 48271042840,
+      "independentReviewJob": 148188701184,
+      "mathematicalReview": {
+        "path": "docs/validation/native-limit-uniqueness-20261209-ba51/reviews/final-original-contract-review-ba51.md",
+        "sha256": "a39fdbf74d15173876e8c064892b9d8b51ce75e778e7ee1706df0469490bbcc0",
+        "bytes": 19637,
+        "gitBlob": "9266b7d472e925f39fbfbbe02bbdabf9c229a229"
+      },
+      "prerequisitesAdded": [
+        "collar-coverage--disc-native-convergence",
+        "collar-coverage--stage-slice-closeness",
+        "collar-coverage--trine-slice-closeness"
+      ],
+      "originalContractVerbatim": true,
+      "originalProviderArtifact": 16267725597,
+      "rawArchiveGitPublication": "pending user confirmation after automatic approval review rejected the binary publication",
+      "completeRawArchivePublishedInGit": false
     }
   }
 }
