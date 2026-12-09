@@ -46,7 +46,7 @@ theorem splice_matrixFun_normalized {u v : C(Square, UnitSphere)}
     _ = spliceFrame (rawPt c) f (S.input Tu Tv f q) *
         (S.align c * (S.align c)ᵀ) *
         (spliceFrame (rawPt c) f (S.input Tu Tv f q₀))ᵀ := by
-      simp only [SpliceData.matrixFun, Matrix.mul_transpose, Matrix.mul_assoc]
+      simp only [SpliceData.matrixFun, Matrix.transpose_mul, Matrix.mul_assoc]
     _ = _ := by rw [hA, Matrix.mul_one]
 
 variable {D : Type} [Fintype D] {a b : C(Square, D → UnitSphere)}
@@ -80,7 +80,8 @@ theorem jointSpliceInput_eq {R : ℝ} (hN : NeckSplice (Y R) a b R (κ R))
   have hq : backShift (κ R) (stripParameter z.1, chordParameter z.2) =
       (stripParameter (z.1 - κ R), chordParameter z.2) := by
     simp only [backShift, lengthShift_stripParameter, sub_eq_add_neg]
-  rw [hq, SpliceData.input_strip]
+  rw [hq, SpliceData.input_strip (neckSpliceData hN d) (Tu d) (Tv d)
+    (unitOrtho (c d)) (z.1 - κ R, z.2)]
   simp only [SpliceData.inputStrip, neckSpliceData_R]
   rw [neckSpliceData_U, stripMap_neck_coordinate]
   simp only [sub_add_cancel, jointSpliceInput]
@@ -101,7 +102,8 @@ theorem jointSplicedMatrix_eq (ρ : RotationFamily D) {R : ℝ}
     congrArg Subtype.val (projIcc_of_mem zero_le_one hz)
   have hq₀ : S.input (Tu d) (Tv d) (unitOrtho (c d)) q₀ =
       jointSpliceInput Y κ Tu Tv c d (R,(0,(mid : ℝ))) := by
-    simpa only [stripParameter_zero, projIcc_of_mem zero_le_one mid.property, S, q₀] using
+    simpa only [stripParameter_zero,
+      projIcc_of_mem zero_le_one (mid : ChordInterval).property, S, q₀] using
       jointSpliceInput_eq Y κ Tu Tv c hN d (0,(mid : ℝ))
   change ρ.rot d (chordParameter z.2 : ℝ) * S.matrixFun (Tu d) (Tv d) (c d)
     (unitOrtho (c d)) q *
@@ -132,8 +134,10 @@ theorem contDiffOn_jointSpliceInput {N : ℝ} (hκ : ContDiff ℝ ∞ κ)
   have hright : ContDiff ℝ ∞ (fun p : ℝ × Point ↦
       (p.2.1 - κ p.1 - p.1 / 2, p.2.2)) :=
     (hs.sub (contDiff_fst.div_const 2)).prodMk (contDiff_snd.comp contDiff_snd)
-  have hTu := (Tu d).smooth.comp hleft.contDiffOn (fun p hp ↦ hp.2)
-  have hTv := (Tv d).smooth.comp hright.contDiffOn (fun p hp ↦ hp.2)
+  have hTu := (Tu d).smooth.comp
+    (hleft.contDiffOn (s := Ici N ×ˢ Floer.closedStrip)) (fun p hp ↦ hp.2)
+  have hTv := (Tv d).smooth.comp
+    (hright.contDiffOn (s := Ici N ×ˢ Floer.closedStrip)) (fun p hp ↦ hp.2)
   exact (hY d).prodMk
     (((mulVecCLM _).contDiff.comp_contDiffOn hTu).prodMk
       (((mulVecCLM _).contDiff.comp_contDiffOn hTv).prodMk
@@ -158,7 +162,8 @@ theorem contDiffOn_jointSplicedMatrix {N : ℝ} (hκ : ContDiff ℝ ∞ κ)
       exact SpliceData.input_mem_spliceOpen (hG p.1 hp.1 d) _)
   have hm : ContDiff ℝ ∞ (fun p : ℝ × Point ↦ (p.1,((0 : ℝ),(mid : ℝ)))) :=
     contDiff_fst.prodMk (contDiff_const.prodMk contDiff_const)
-  have hMid := hFrame.comp hm.contDiffOn (fun p hp ↦ ⟨hp.1,mid.property⟩)
+  have hMid := hFrame.comp (hm.contDiffOn (s := Ici N ×ˢ Floer.closedStrip))
+    (fun p hp ↦ ⟨hp.1,(mid : ChordInterval).property⟩)
   have hTranspose : ContDiff ℝ ∞ (fun A : M₃ ↦ Aᵀ) := by
     change ContDiff ℝ ∞ (fun A : M₃ ↦ fun i j ↦ A j i)
     fun_prop

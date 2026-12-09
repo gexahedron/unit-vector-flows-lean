@@ -171,19 +171,20 @@ theorem exists_negativeCanonicalCompactFrames
       rcases hz' with h | h
       · rw [lt_abs]; right; linarith
       · rw [lt_abs]; left; linarith
-  refine ⟨{ start := start
-           coefficients := A
-           frames := fun R hR ↦ Classical.choose (hframes R hR)
-           preglue_at := SF.start_at.mono (hs₁ start le_rfl)
-           flow := F
-           spliced := SF
-           spliced_start := hs₁ start le_rfl
-           clock := ℓ
-           clock_eq := hℓ
-           frameFeature_eq := hfst
-           readout_centre := hro
-           featureSet_rotation := hKFA
-           features_eq := fun R hR ↦ (Classical.choose_spec (hframes R hR)).1 }, hSF, hNatural, ?_⟩
+  refine ⟨{
+    start := start
+    coefficients := A
+    frames := fun R hR ↦ Classical.choose (hframes R hR)
+    preglue_at := SF.start_at.mono (hs₁ start le_rfl)
+    flow := F
+    spliced := SF
+    spliced_start := hs₁ start le_rfl
+    clock := ℓ
+    clock_eq := hℓ
+    frameFeature_eq := hfst
+    readout_centre := hro
+    featureSet_rotation := hKFA
+    features_eq := fun R hR ↦ (Classical.choose_spec (hframes R hR)).1 }, hSF, hNatural, ?_⟩
   constructor
   · intro R hR
     exact ⟨(SF.start_at.at_length R (hs₁ R hR)).atLower,
@@ -274,19 +275,20 @@ theorem exists_positiveCanonicalCompactFrames
       rcases hz' with h | h
       · rw [lt_abs]; right; linarith
       · rw [lt_abs]; left; linarith
-  refine ⟨{ start := start
-           coefficients := A
-           frames := fun R hR ↦ Classical.choose (hframes R hR)
-           preglue_at := SF.start_at.mono (hs₁ start le_rfl)
-           flow := F
-           spliced := SF
-           spliced_start := hs₁ start le_rfl
-           clock := ℓ
-           clock_eq := hℓ
-           frameFeature_eq := hfst
-           readout_centre := hro
-           featureSet_rotation := hKFA
-           features_eq := fun R hR ↦ (Classical.choose_spec (hframes R hR)).1 }, hSF, hNatural, ?_⟩
+  refine ⟨{
+    start := start
+    coefficients := A
+    frames := fun R hR ↦ Classical.choose (hframes R hR)
+    preglue_at := SF.start_at.mono (hs₁ start le_rfl)
+    flow := F
+    spliced := SF
+    spliced_start := hs₁ start le_rfl
+    clock := ℓ
+    clock_eq := hℓ
+    frameFeature_eq := hfst
+    readout_centre := hro
+    featureSet_rotation := hKFA
+    features_eq := fun R hR ↦ (Classical.choose_spec (hframes R hR)).1 }, hSF, hNatural, ?_⟩
   constructor
   · intro R hR
     exact ⟨(SF.start_at.at_length R (hs₁ R hR)).atLower,

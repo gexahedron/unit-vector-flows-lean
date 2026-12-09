@@ -6,6 +6,7 @@ public import JainFirst.Unconditional.ContinuationEquationContinuity.StripJetTra
 public import JainFirst.Floer.V4.PairExistence.StripProductTransportTailC1
 public import JainFirst.Native.StripAnalysis.TailChartReadout
 public import JainFirst.Pairwise.CobordismFixedBoundaryFrameMatrixProfile
+import all JainFirst.Floer.V4.PairExistence.StripProductTransport
 
 /-!
 # Actual fixed-strip first jets used by compact continuation splices
@@ -43,7 +44,6 @@ local notation "Square" => (ChordInterval × ChordInterval)
 local notation "Point" => (ℝ × ℝ)
 local notation "Width" => Icc (0 : ℝ) 1
 local notation "M₃" => Matrix (Fin 3) (Fin 3) ℝ
-local notation "tail" b => (if b = true then (atTop : Filter ℝ) else atBot)
 
 section Translation
 
@@ -53,7 +53,7 @@ variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
 translation continuity of the complete first derivative, in operator norm. -/
 theorem featureJet_translation_of_derivative_tails
     (f : C(Square, X)) (hf : ContDiffOn ℝ ∞ (stripMap f) Floer.closedStrip)
-    (hTail : ∀ positive : Bool, ∀ ε > (0 : ℝ), ∀ᶠ s in tail positive,
+    (hTail : ∀ positive : Bool, ∀ ε > (0 : ℝ), ∀ᶠ s in (if positive = true then (atTop : Filter ℝ) else atBot),
       ∀ t ∈ Width, ‖fderivWithin ℝ (stripMap f) Floer.closedStrip (s, t)‖ ≤ ε) :
     ∀ ε > (0 : ℝ), ∃ ρ > (0 : ℝ), ∀ r : ℝ, |r| ≤ ρ → ∀ z ∈ Floer.closedStrip,
       ‖featureJet f (z + (r, 0)) - featureJet f z‖ ≤ ε := by
@@ -89,7 +89,7 @@ theorem featureJet_translation_of_derivative_tails
 finite middle strip; this is produced rather than imposed on the family. -/
 theorem exists_featureJet_bound_of_derivative_tails
     (f : C(Square, X)) (hf : ContDiffOn ℝ ∞ (stripMap f) Floer.closedStrip)
-    (hTail : ∀ positive : Bool, ∀ ε > (0 : ℝ), ∀ᶠ s in tail positive,
+    (hTail : ∀ positive : Bool, ∀ ε > (0 : ℝ), ∀ᶠ s in (if positive = true then (atTop : Filter ℝ) else atBot),
       ∀ t ∈ Width, ‖fderivWithin ℝ (stripMap f) Floer.closedStrip (s, t)‖ ≤ ε) :
     ∃ B, ∀ z ∈ Floer.closedStrip, ‖featureJet f z‖ ≤ B := by
   obtain ⟨B, -, hB⟩ := exists_closedStrip_fderivWithin_bound_of_tails
@@ -106,43 +106,36 @@ end Translation
 section EndpointStrip
 
 variable {E : Type} [Fintype E]
-local notation "D" => Dart E
-local notation "M" => (D → UnitSphere)
-local notation "Iₛ" => sphereProductModel D
-local notation "σ" => sphereProductForm D
-local notation "hσ" => sphereProductForm_isSymplectic D
-local notation "Raw" => D → Fin 3 → ℝ
-local notation "Rot" => D → M₃
 
-variable {P : StripData σ} {L₀ L₁ : Set M}
+variable {P : StripData (sphereProductForm (Dart E))} {L₀ L₁ : Set (Dart E → UnitSphere)}
   {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
-  {γ : C(ChordInterval, M)} (C : ChordFlowCoordinates P L₀ L₁ γ V)
+  {γ : C(ChordInterval, (Dart E → UnitSphere))} (C : ChordFlowCoordinates P L₀ L₁ γ V)
 
 /-- The chosen inverse Hamiltonian flow is the actual time map on the width. -/
-theorem back_eq_chordFlow {t : ℝ} (ht : t ∈ Width) (y : M) :
+theorem back_eq_chordFlow {t : ℝ} (ht : t ∈ Width) (y : (Dart E → UnitSphere)) :
     C.back t y = chordFlow P t 0 y := by
   have h := C.back_flow t (chordFlow P t 0 y)
   rw [hamiltonianFlow_eq_chordFlow P C.hamiltonian_flow ht,
-    chordFlow_trans P hσ.isNondegenerate, chordFlow_self] at h
+    chordFlow_trans P (sphereProductForm_isSymplectic (Dart E)).isNondegenerate, chordFlow_self] at h
   exact h
 
 /-- Straightening is a fixed smooth readout of the final-frame map. -/
-theorem straightC_eq_finalFrame (m : C(Square, M)) (q : Square) :
-    C.straightC m q = chordFlow P 1 0 (chordToFinalMap P hσ.isNondegenerate m q) := by
+theorem straightC_eq_finalFrame (m : C(Square, (Dart E → UnitSphere))) (q : Square) :
+    C.straightC m q = chordFlow P 1 0 (chordToFinalMap P (sphereProductForm_isSymplectic (Dart E)).isNondegenerate m q) := by
   change C.back q.2.val (m q) = chordFlow P 1 0 (chordFlow P q.2.val 1 (m q))
-  rw [back_eq_chordFlow C q.2.property, chordFlow_trans P hσ.isNondegenerate]
+  rw [back_eq_chordFlow C q.2.property, chordFlow_trans P (sphereProductForm_isSymplectic (Dart E)).isNondegenerate]
 
 theorem straightC_chord (g : HamiltonianChord P L₀ L₁) (t : ChordInterval) :
     C.back t.val (g.val t) = g.val chordStart := by
-  rw [back_eq_chordFlow C t.property, ← chord_eq_flow P hσ.isNondegenerate g t,
-    chordFlow_trans P hσ.isNondegenerate, chordFlow_self]
+  rw [back_eq_chordFlow C t.property, ← chord_eq_flow P (sphereProductForm_isSymplectic (Dart E)).isNondegenerate g t,
+    chordFlow_trans P (sphereProductForm_isSymplectic (Dart E)).isNondegenerate, chordFlow_self]
 
 /-- The actual raw straightening of an endpoint strip has an exponential
 first-jet profile at either end, obtained from the published end-jet theorem. -/
 theorem exists_straightenedEndpoint_rawProfile
     (endD : NondegenerateEnd P L₀ L₁) {x y : HamiltonianChord P L₀ L₁}
     (u : Strip P x y) (out : Bool) :
-    ∃ rate > (0 : ℝ), ∀ d : D, ∃ B > (0 : ℝ),
+    ∃ rate > (0 : ℝ), ∀ d : (Dart E), ∃ B > (0 : ℝ),
       ∀ᶠ s in (if out then (atBot : Filter ℝ) else atTop), ∀ t ∈ Width,
         DifferentiableWithinAt ℝ (fun z : Point ↦ ofLp (stripMap (C.straightC u.map) z d : Vec3))
           Floer.closedStrip (s, t) ∧
@@ -155,23 +148,23 @@ theorem exists_straightenedEndpoint_rawProfile
   have := endD.low_manifold
   have := endD.high_manifold
   let g : HamiltonianChord P L₀ L₁ := if out then y else x
-  obtain ⟨p, q, hp, hq, ⟨W⟩⟩ := exists_finalFrameWitness hσ P endD.low endD.high
+  obtain ⟨p, q, hp, hq, ⟨W⟩⟩ := exists_finalFrameWitness (sphereProductForm_isSymplectic (Dart E)) P endD.low endD.high
     endD.low_support endD.high_support endD.nondegenerate g out
   have hEnd : (if out then y.val else x.val) = g.val := by cases out <;> rfl
-  have hJets := (exists_compactContinuation_endJets_of_witness hσ
+  have hJets := (exists_compactContinuation_endJets_of_witness (sphereProductForm_isSymplectic (Dart E))
     endD.low_support endD.high_support endD.nondegenerate.1 endD.nondegenerate.2.1 out
     (s₀ := 0) (ContinuationChordEnds.ofStripData_exactOnStripData P _)
     (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) u.toContinuation g hEnd hp hq W).1
-  let vMap := chordToFinalMap P hσ.isNondegenerate u.map
-  have hv : ContMDiffOn 𝓘(ℝ, Point) Iₛ ∞ (stripMap vMap) Floer.closedStrip :=
-    chordToFinalMap_smooth P hσ.isNondegenerate u.map u.smooth
+  let vMap := chordToFinalMap P (sphereProductForm_isSymplectic (Dart E)).isNondegenerate u.map
+  have hv : ContMDiffOn 𝓘(ℝ, Point) (sphereProductModel (Dart E)) ∞ (stripMap vMap) Floer.closedStrip :=
+    chordToFinalMap_smooth P (sphereProductForm_isSymplectic (Dart E)).isNondegenerate u.map u.smooth
   have hFace (t : ChordInterval) : u.map (if out then chordStart else chordFinish, t) = g.val t := by
     cases out
     · exact u.atInput t
     · exact u.atOutput t
   have hvFace (t : ChordInterval) : vMap (if out then chordStart else chordFinish, t) = g.val chordFinish := by
-    rw [chordToFinalMap_apply, hFace, ← chord_eq_flow_from_final P hσ.isNondegenerate g t,
-      chordFlow_trans P hσ.isNondegenerate, chordFlow_self]
+    rw [chordToFinalMap_apply, hFace, ← chord_eq_flow_from_final P (sphereProductForm_isSymplectic (Dart E)).isNondegenerate g t,
+      chordFlow_trans P (sphereProductForm_isSymplectic (Dart E)).isNondegenerate, chordFlow_self]
   have hSource : ∀ᶠ s in (if out then (atBot : Filter ℝ) else atTop), ∀ t ∈ Width,
       stripMap vMap (s, t) ∈ W.ψ.source :=
     eventually_prod_principal_iff.mp
@@ -206,19 +199,19 @@ theorem exists_straightenedEndpoint_rawProfile
     have h := cobordismFixedBoundary_exponentialMatrixRate_tendsto W.rate_pos (!out)
     cases out <;> simpa using h
   refine ⟨W.rate, W.rate_pos, fun d ↦ ?_⟩
-  let χ (v : M) := ofLp (chordFlow P 1 0 v d : Vec3)
-  have hχ : ContMDiff Iₛ 𝓘(ℝ, Fin 3 → ℝ) ∞ χ :=
+  let χ (v : (Dart E → UnitSphere)) := ofLp (chordFlow P 1 0 v d : Vec3)
+  have hχ : ContMDiff (sphereProductModel (Dart E)) 𝓘(ℝ, Fin 3 → ℝ) ∞ χ :=
     contMDiff_unitSphere_raw.comp ((contMDiff_apply (i := d)).comp
-      ((chordFlow_contMDiff P hσ.isNondegenerate).comp
+      ((chordFlow_contMDiff P (sphereProductForm_isSymplectic (Dart E)).isNondegenerate).comp
         (contMDiff_const.prodMk contMDiff_id)))
   have hχg : χ (g.val chordFinish) = ofLp (g.val chordStart d : Vec3) := by
     dsimp [χ]
-    rw [← chord_eq_flow P hσ.isNondegenerate g chordFinish,
-      chordFlow_trans P hσ.isNondegenerate, chordFlow_self]
+    rw [← chord_eq_flow P (sphereProductForm_isSymplectic (Dart E)).isNondegenerate g chordFinish,
+      chordFlow_trans P (sphereProductForm_isSymplectic (Dart E)).isNondegenerate, chordFlow_self]
   have hχu : (χ ∘ stripMap vMap) =
       (fun z : Point ↦ ofLp (stripMap (C.straightC u.map) z d : Vec3)) := by
     funext z
-    exact congrArg (fun v : M ↦ ofLp (v d : Vec3))
+    exact congrArg (fun v : (Dart E → UnitSphere) ↦ ofLp (v d : Vec3))
       (straightC_eq_finalFrame C u.map (stripParameter z.1, chordParameter z.2)).symm
   obtain ⟨B', hB', h⟩ := exists_closedStrip_tail_C1_smoothReadout W.ψ
     (hp ▸ W.hx) (hp ▸ W.hcenter) χ hχ hv hρ hB hProfile
@@ -227,7 +220,7 @@ theorem exists_straightenedEndpoint_rawProfile
 
 /-- The raw point and the actual certified matrix, in a single finite feature map. -/
 def fixedStraightFeatures {x y : HamiltonianChord P L₀ L₁} (u : Strip P x y)
-    (T : StripProductTransport (C.straightC u.map)) : C(Square, Raw × Rot) :=
+    (T : StripProductTransport (C.straightC u.map)) : C(Square, (Dart E → Fin 3 → ℝ) × (Dart E → M₃)) :=
   ⟨fun q ↦ ((fun d ↦ ofLp (C.straightC u.map q d : Vec3)), T.matrixMap q),
     (continuous_pi fun d ↦ (PiLp.continuous_ofLp 2 (fun _ : Fin 3 ↦ ℝ)).comp
       (continuous_subtype_val.comp ((continuous_apply d).comp (C.straightC u.map).continuous))).prodMk
@@ -246,12 +239,12 @@ theorem fixedStraightFeatures_derivative_tails
     (T : StripProductTransport (C.straightC u.map))
     (hCert : ∀ d, SphereStripCertifiedTails (stripSphereCoordinate (C.straightC u.map) d)
       (T.coords d).matrix) :
-    ∀ positive : Bool, ∀ ε > (0 : ℝ), ∀ᶠ s in tail positive, ∀ t ∈ Width,
+    ∀ positive : Bool, ∀ ε > (0 : ℝ), ∀ᶠ s in (if positive = true then (atTop : Filter ℝ) else atBot), ∀ t ∈ Width,
       ‖fderivWithin ℝ (stripMap (fixedStraightFeatures C u T)) Floer.closedStrip (s, t)‖ ≤ ε := by
   intro positive ε hε
   obtain ⟨rate, hRate, hRaw⟩ := exists_straightenedEndpoint_rawProfile C endD u (!positive)
-  let a : M := (if positive then x else y).val chordStart
-  have hRaw' : ∀ d : D, ∃ B > (0 : ℝ), ∀ᶠ s in tail positive, ∀ t ∈ Width,
+  let a : (Dart E → UnitSphere) := (if positive then x else y).val chordStart
+  have hRaw' : ∀ d : (Dart E), ∃ B > (0 : ℝ), ∀ᶠ s in (if positive = true then (atTop : Filter ℝ) else atBot), ∀ t ∈ Width,
       DifferentiableWithinAt ℝ (fun z : Point ↦ ofLp (stripMap (C.straightC u.map) z d : Vec3))
         Floer.closedStrip (s, t) ∧
       ‖ofLp (stripMap (C.straightC u.map) (s, t) d : Vec3) - ofLp (a d : Vec3)‖ +
@@ -267,36 +260,37 @@ theorem fixedStraightFeatures_derivative_tails
     · change C.back t.val (u.map (chordFinish, t)) = x.val chordStart
       rw [u.atInput, straightC_chord]
   have hρ := cobordismFixedBoundary_exponentialMatrixRate_tendsto hRate positive
-  have hρ₀ : ∀ᶠ s in tail positive, 0 ≤ Real.exp (-rate * |s|) :=
+  have hρ₀ : ∀ᶠ s in (if positive = true then (atTop : Filter ℝ) else atBot), 0 ≤ Real.exp (-rate * |s|) :=
     Eventually.of_forall fun _ ↦ Real.exp_nonneg _
   obtain ⟨A, -, hRawBound⟩ := exists_closedStrip_tail_C1_pi
-    (fun z : Point ↦ fun d : D ↦ ofLp (stripMap (C.straightC u.map) z d : Vec3))
+    (fun z : Point ↦ fun d : (Dart E) ↦ ofLp (stripMap (C.straightC u.map) z d : Vec3))
     (fun d ↦ ofLp (a d : Vec3)) hρ₀ hRaw'
   obtain ⟨-, B, -, hMatrix⟩ := T.exists_certified_end_C1 hCert positive hFace hρ hρ₀ hRaw'
-  have hsmall : ∀ᶠ s in tail positive, (A + B) * Real.exp (-rate * |s|) < ε := by
+  have hsmall : ∀ᶠ s in (if positive = true then (atTop : Filter ℝ) else atBot), (A + B) * Real.exp (-rate * |s|) < ε := by
     have h := hρ.const_mul (A + B)
     rw [mul_zero] at h
     exact (tendsto_order.1 h).2 ε hε
   filter_upwards [hRawBound, hMatrix, hsmall] with s hs hM hsmall t ht
   have hR : ‖fderivWithin ℝ
-      (fun z : Point ↦ fun d : D ↦ ofLp (stripMap (C.straightC u.map) z d : Vec3))
+      (fun z : Point ↦ fun d : (Dart E) ↦ ofLp (stripMap (C.straightC u.map) z d : Vec3))
       Floer.closedStrip (s, t)‖ ≤ A * Real.exp (-rate * |s|) :=
     (le_add_of_nonneg_left (norm_nonneg _)).trans (hs t ht).2
   have hT : ‖fderivWithin ℝ (stripMap T.matrixMap) Floer.closedStrip (s, t)‖ ≤
       B * Real.exp (-rate * |s|) := (le_add_of_nonneg_left (norm_nonneg _)).trans (hM t ht)
   have hRs : DifferentiableWithinAt ℝ
-      (fun z : Point ↦ fun d : D ↦ ofLp (stripMap (C.straightC u.map) z d : Vec3))
+      (fun z : Point ↦ fun d : (Dart E) ↦ ofLp (stripMap (C.straightC u.map) z d : Vec3))
       Floer.closedStrip (s, t) := (hs t ht).1
-  have hTs := (T.matrixMap_smooth.differentiableOn (by simp)) (s, t) ht
+  have hTs : DifferentiableWithinAt ℝ (stripMap T.matrixMap) Floer.closedStrip (s, t) :=
+    (T.matrixMap_smooth.differentiableOn (by simp)) (s, t) ht
   have hD := (hRs.hasFDerivWithinAt.prodMk hTs.hasFDerivWithinAt).fderivWithin
     (uniqueDiffOn_closedStrip_sections _ ht)
   change ‖fderivWithin ℝ
-    (fun z : Point ↦ ((fun d : D ↦ ofLp (stripMap (C.straightC u.map) z d : Vec3)),
+    (fun z : Point ↦ ((fun d : (Dart E) ↦ ofLp (stripMap (C.straightC u.map) z d : Vec3)),
       stripMap T.matrixMap z)) Floer.closedStrip (s, t)‖ ≤ ε
   rw [hD, ContinuousLinearMap.opNorm_prod, Prod.norm_def]
   exact max_le (by nlinarith [norm_nonneg (fderivWithin ℝ (stripMap T.matrixMap) Floer.closedStrip (s, t))])
     (by nlinarith [norm_nonneg (fderivWithin ℝ
-      (fun z : Point ↦ fun d : D ↦ ofLp (stripMap (C.straightC u.map) z d : Vec3))
+      (fun z : Point ↦ fun d : (Dart E) ↦ ofLp (stripMap (C.straightC u.map) z d : Vec3))
       Floer.closedStrip (s, t))])
 
 /-- Actual endpoint-strip first jets are uniformly continuous under physical

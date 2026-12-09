@@ -3,6 +3,8 @@ module
 public import JainFirst.Unconditional.ContinuationBreakingFrames.MovingFlow
 public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesBackground
 public import JainFirst.Floer.V4.PairExistence.StripProductTransportTailC1
+import all JainFirst.Floer.V4.PairExistence.StripProductTransport
+import all JainFirst.Floer.StripDomain
 
 /-!
 # Actual bounds for fixed moving continuation feature jets
@@ -96,8 +98,9 @@ theorem exists_movingTransportFeatures_derivative_bound
     intro i
     exact (hBt i z hz).trans
       (Finset.single_le_sum (fun j _ ↦ hBt₀ j) (Finset.mem_univ i))
+  have hts : ContDiffOn ℝ ∞ (stripMap T.matrixMap) S₀ := T.matrixMap_smooth
   have hD := ((ha.differentiableOn (by simp) z hz).hasFDerivWithinAt.prodMk
-    (T.matrixMap_smooth.differentiableOn (by simp) z hz).hasFDerivWithinAt).fderivWithin
+    (hts.differentiableOn (by simp) z hz).hasFDerivWithinAt).fderivWithin
       (uniqueDiffOn_closedStrip_sections z hz)
   change ‖fderivWithin ℝ (fun z ↦ (incl (stripMap m z), stripMap T.matrixMap z)) S₀ z‖ ≤ _
   rw [hD, ContinuousLinearMap.opNorm_prod, Prod.norm_def]

@@ -87,7 +87,8 @@ constructed canonical first-jet background. -/
 theorem equationJetBackground_eq_canonical [FiniteDimensional ℝ F] (q : Q) :
     equationJetBackground W q = canonicalJetBackground (W q).features (W q).features_smooth
       (fun _ hz ↦ (W q).features_deriv_le hz) := by
-  ext z
+  apply BoundedContinuousFunction.ext
+  intro z
   rw [equationJetBackground_apply, canonicalJetBackground_apply]
   rfl
 

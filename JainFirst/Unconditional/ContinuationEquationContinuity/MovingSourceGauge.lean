@@ -91,14 +91,14 @@ theorem nonempty_sourceGauge_ofMovingTrace
   have hFrame (R : Ici N) (q : Square) :
       cobordismFixedBoundaryFeature incl (v R) (Fr R R.property).matrix q ∈ KB := by
     exact ⟨f R q, hVal R q, hFeature R q⟩
-  obtain ⟨Π₀, hΠ₀, hExact₀⟩ := exists_uniformTraceProjectorReadout incl j₀ hKB hAB hK₀ hK₀i
-  obtain ⟨Π₁, hΠ₁, hExact₁⟩ := exists_uniformTraceProjectorReadout incl j₁ hKB hAB hK₁ hK₁i
+  obtain ⟨projector0, hProjector0, hExact₀⟩ := exists_uniformTraceProjectorReadout incl j₀ hKB hAB hK₀ hK₀i
+  obtain ⟨projector1, hProjector1, hExact₁⟩ := exists_uniformTraceProjectorReadout incl j₁ hKB hAB hK₁ hK₁i
   let projector : Bool → Feature → (Fibre →L[ℝ] Fibre) :=
-    fun b g ↦ if b then Π₁ g.2.2 else Π₀ g.2.2
-  have hΠ (b : Bool) : ContDiff ℝ ∞ (projector b) := by
+    fun b g ↦ if b then projector1 g.2.2 else projector0 g.2.2
+  have hProjector (b : Bool) : ContDiff ℝ ∞ (projector b) := by
     cases b
-    · exact hΠ₀.comp (contDiff_snd.comp contDiff_snd)
-    · exact hΠ₁.comp (contDiff_snd.comp contDiff_snd)
+    · exact hProjector0.comp (contDiff_snd.comp contDiff_snd)
+    · exact hProjector1.comp (contDiff_snd.comp contDiff_snd)
   have hEval (R : Ici N) (b : Bool) (s : ℝ) :
       stripMap (f R) (s, (projectorWidth b : ℝ)) = f R (stripParameter s, projectorWidth b) := by
     simp only [stripMap, projIcc_of_mem zero_le_one (projectorWidth b).property]
@@ -109,24 +109,24 @@ theorem nonempty_sourceGauge_ofMovingTrace
     dsimp only
     rw [hEval]
     cases b
-    · change (∀ w, Π₀ ((f R (stripParameter s, chordStart)).2.2)
-          (Π₀ ((f R (stripParameter s, chordStart)).2.2) w) =
-          Π₀ ((f R (stripParameter s, chordStart)).2.2) w) ∧ _
+    · change (∀ w, projector0 ((f R (stripParameter s, chordStart)).2.2)
+          (projector0 ((f R (stripParameter s, chordStart)).2.2) w) =
+          projector0 ((f R (stripParameter s, chordStart)).2.2) w) ∧ _
       rw [hFeature, hPlanes]
       have h := hExact₀ (v R) (Fr R R.property) (stripParameter s, chordStart)
         (h₀ (stripParameter s)).choose (h₀ (stripParameter s)).choose_spec
         (hK R R.property (stripParameter s)).1 (hFrame R _)
       exact ⟨h.2.1, h.2.2⟩
-    · change (∀ w, Π₁ ((f R (stripParameter s, chordFinish)).2.2)
-          (Π₁ ((f R (stripParameter s, chordFinish)).2.2) w) =
-          Π₁ ((f R (stripParameter s, chordFinish)).2.2) w) ∧ _
+    · change (∀ w, projector1 ((f R (stripParameter s, chordFinish)).2.2)
+          (projector1 ((f R (stripParameter s, chordFinish)).2.2) w) =
+          projector1 ((f R (stripParameter s, chordFinish)).2.2) w) ∧ _
       rw [hFeature, hPlanes]
       have h := hExact₁ (v R) (Fr R R.property) (stripParameter s, chordFinish)
         (h₁ (stripParameter s)).choose (h₁ (stripParameter s)).choose_spec
         (hK R R.property (stripParameter s)).2 (hFrame R _)
       exact ⟨h.2.1, h.2.2⟩
   refine ⟨sourceGaugeFromFeatureJets f hf hKF hVal hB hj
-    (fun R : Ici N ↦ planes R R.property) projector hΠ ?_ ?_ a⟩
+    (fun R : Ici N ↦ planes R R.property) projector hProjector ?_ ?_ a⟩
   · intro R b s
     apply ContinuousLinearMap.ext
     intro w

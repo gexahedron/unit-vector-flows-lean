@@ -58,7 +58,10 @@ theorem continuousOn_chartPreglue_varying
     have hc := (contDiff_pregluingCutoff (n := 0)).continuous
     have h := (hc.comp_continuousOn (hs.mono hsub)).smul huψ |>.add
       ((hc.comp_continuousOn (hs.mono hsub).neg).smul hvψ)
-    simpa only [preglue, comp_apply, sub_zero, zero_add] using h
+    apply h.congr
+    intro p _
+    simp only [preglue, comp_apply, sub_zero, zero_add, Pi.add_apply,
+      Pi.smul_apply', Pi.neg_apply]
   have hinv : ContinuousOn
       (fun p ↦ ψ.symm (preglue (fun _ ↦ 0) (ψ ∘ u) (ψ ∘ v) (R p) (z p))) neck :=
     ψ.symm.continuousOn.comp hw fun p hp ↦ (hneck p hp.1 hp.2).2.2

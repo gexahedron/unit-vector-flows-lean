@@ -44,6 +44,7 @@ variable {E H M Q : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSp
   [MetricSpace M] [ChartedSpace H M] [TopologicalSpace Q]
   {δ : ℝ} {planes : Q → Bool → ℝ → Submodule ℝ E} {q₀ : Q}
 
+omit [CompleteSpace E] in
 theorem fullBoundedValue_sourceValueClamp {P : Bool → ℝ → Submodule ℝ E}
     (T : SpatialStripTube I (M := M) δ P) (x : StripW1p δ P 4) (z : Point) :
     T.fullBoundedValue x (sourceValueClamp z) = T.fullBoundedValue x z := by
@@ -59,6 +60,7 @@ variable (G : ContinuousWeightedSourceGaugeFamily planes q₀)
 def sourceGaugeValueField (q : G.neighborhood) : Point →ᵇ (E →L[ℝ] E) :=
   (G.forwardField q).compContinuous sourceValueClamp
 
+omit [CompleteSpace E] in
 theorem continuous_sourceGaugeValueField : Continuous (sourceGaugeValueField G) :=
   (BoundedContinuousFunction.continuous_compContinuous sourceValueClamp).comp G.continuous_forward
 
@@ -89,11 +91,15 @@ theorem sourceGaugeValueReader_eq (hδ : 0 ≤ δ) (q : G.neighborhood)
     (G.gauge q).forward.toFun (sourceValueClamp z)
       (T₀.fullBoundedValue x (sourceValueClamp z)) at h
   rw [fullBoundedValue_sourceValueClamp T, fullBoundedValue_sourceValueClamp T₀] at h
+  simp only [sourceGaugeValueReader, ContinuousLinearMap.comp_apply,
+    BoundedContinuousFunction.applyCLM_apply, sourceGaugeValueField,
+    BoundedContinuousFunction.compContinuous_apply]
   change T.fullBoundedValue ((G.gauge q).sourceEquiv δ hδ 4 x) z =
     G.forwardField q (sourceValueClamp z) (T₀.fullBoundedValue x z)
   rw [G.forward_apply]
   exact h
 
+include T₀ in
 /-- Operator-norm continuity of the actual retained value readers
 follows from the genuine source-gauge family; it is not an additional input. -/
 theorem continuous_actualSourceGaugeValues (hδ : 0 ≤ δ)

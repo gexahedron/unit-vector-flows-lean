@@ -300,39 +300,40 @@ theorem exists_negativeMovingFormula
       rcases hz' with h | h
       · rw [lt_abs]; right; linarith
       · rw [lt_abs]; left; linarith
-  refine ⟨{ start := start
-           coefficients := A
-           frames := fun R hR ↦ Classical.choose (hframes R hR)
-           preglue_at := hR₀.mono (hs₂ start le_rfl)
-           Tu := Ta
-           Tw := Tb
-           field := RFf
-           frameBound := Cf
-           field_bound := hRFb
-           leftAlign := La
-           leftAlign_mem := hLam
-           field_left := fun R hR i z hz hzl ↦ by
-             have h := hLaf R hR i z hz hzl
-             rwa [show R / 2 - -(R / 2) = R by ring] at h
-           rightAlign := Lb
-           rightAlign_mem := hLbm
-           field_right := fun R hR i z hz hzr ↦ by
-             have h := hLbf R hR i z hz hzr
-             rwa [show z.1 + (-(R / 2) - -(R / 2)) = z.1 by ring, Prod.mk.eta] at h
-           mapBound := Cpb * (Bpb + Bm)
-           map_bound := hMapB
-           ambientBound := Cas * Cf
-           ambient_bound := hAmbB
-           clock := ℓc
-           clock_eq := hℓc
-           frameFeature_eq := hfst
-           baseReadout := readout₀
-           baseReadout_smooth := hro₀
-           readout_eq := hreq
-           baseReadout_centre := fun f hf ↦ hroc f.2.2 (hKFA f hf)
-           features_eq := fun R hR ↦ (Classical.choose_spec (hframes R hR)).1
-           Tu_certified := hTaC
-           Tw_certified := hTbC }, hFormula, hNatural, ?_, ?_⟩
+  refine ⟨{
+    start := start
+    coefficients := A
+    frames := fun R hR ↦ Classical.choose (hframes R hR)
+    preglue_at := hR₀.mono (hs₂ start le_rfl)
+    Tu := Ta
+    Tw := Tb
+    field := RFf
+    frameBound := Cf
+    field_bound := hRFb
+    leftAlign := La
+    leftAlign_mem := hLam
+    field_left := fun R hR i z hz hzl ↦ by
+      have h := hLaf R hR i z hz hzl
+      rwa [show R / 2 - -(R / 2) = R by ring] at h
+    rightAlign := Lb
+    rightAlign_mem := hLbm
+    field_right := fun R hR i z hz hzr ↦ by
+      have h := hLbf R hR i z hz hzr
+      rwa [show z.1 + (-(R / 2) - -(R / 2)) = z.1 by ring, Prod.mk.eta] at h
+    mapBound := Cpb * (Bpb + Bm)
+    map_bound := hMapB
+    ambientBound := Cas * Cf
+    ambient_bound := hAmbB
+    clock := ℓc
+    clock_eq := hℓc
+    frameFeature_eq := hfst
+    baseReadout := readout₀
+    baseReadout_smooth := hro₀
+    readout_eq := hreq
+    baseReadout_centre := fun f hf ↦ hroc f.2.2 (hKFA f hf)
+    features_eq := fun R hR ↦ (Classical.choose_spec (hframes R hR)).1
+    Tu_certified := hTaC
+    Tw_certified := hTbC }, hFormula, hNatural, ?_, ?_⟩
   · exact fun R hR ↦ (Classical.choose_spec (hframes R hR)).2
   · refine ⟨Kb₀, Kb₁, hKb₀, hKb₀i, hKb₁, hKb₁i, ?_⟩
     intro R hR q
@@ -502,39 +503,40 @@ theorem exists_positiveMovingFormula
       rcases hz' with h | h
       · rw [lt_abs]; right; linarith
       · rw [lt_abs]; left; linarith
-  refine ⟨{ start := start
-           coefficients := A
-           frames := fun R hR ↦ Classical.choose (hframes R hR)
-           preglue_at := hR₀.mono (hs₂ start le_rfl)
-           Tw := Ta
-           Tu := Tb
-           field := RFf
-           frameBound := Cf
-           field_bound := hRFb
-           leftAlign := La
-           leftAlign_mem := hLam
-           field_left := fun R hR i z hz hzl ↦ by
-             have h := hLaf R hR i z hz hzl
-             rwa [show z.1 + (R / 2 - R / 2) = z.1 by ring, Prod.mk.eta] at h
-           rightAlign := Lb
-           rightAlign_mem := hLbm
-           field_right := fun R hR i z hz hzr ↦ by
-             have h := hLbf R hR i z hz hzr
-             rwa [show z.1 + (-(R / 2) - R / 2) = z.1 - R by ring] at h
-           mapBound := Cpb * (Bpb + Bm)
-           map_bound := hMapB
-           ambientBound := Cas * Cf
-           ambient_bound := hAmbB
-           clock := ℓc
-           clock_eq := hℓc
-           frameFeature_eq := hfst
-           baseReadout := readout₀
-           baseReadout_smooth := hro₀
-           readout_eq := hreq
-           baseReadout_centre := fun f hf ↦ hroc f.2.2 (hKFA f hf)
-           features_eq := fun R hR ↦ (Classical.choose_spec (hframes R hR)).1
-           Tw_certified := hTaC
-           Tu_certified := hTbC }, hFormula, hNatural, ?_, ?_⟩
+  refine ⟨{
+    start := start
+    coefficients := A
+    frames := fun R hR ↦ Classical.choose (hframes R hR)
+    preglue_at := hR₀.mono (hs₂ start le_rfl)
+    Tw := Ta
+    Tu := Tb
+    field := RFf
+    frameBound := Cf
+    field_bound := hRFb
+    leftAlign := La
+    leftAlign_mem := hLam
+    field_left := fun R hR i z hz hzl ↦ by
+      have h := hLaf R hR i z hz hzl
+      rwa [show z.1 + (R / 2 - R / 2) = z.1 by ring, Prod.mk.eta] at h
+    rightAlign := Lb
+    rightAlign_mem := hLbm
+    field_right := fun R hR i z hz hzr ↦ by
+      have h := hLbf R hR i z hz hzr
+      rwa [show z.1 + (-(R / 2) - R / 2) = z.1 - R by ring] at h
+    mapBound := Cpb * (Bpb + Bm)
+    map_bound := hMapB
+    ambientBound := Cas * Cf
+    ambient_bound := hAmbB
+    clock := ℓc
+    clock_eq := hℓc
+    frameFeature_eq := hfst
+    baseReadout := readout₀
+    baseReadout_smooth := hro₀
+    readout_eq := hreq
+    baseReadout_centre := fun f hf ↦ hroc f.2.2 (hKFA f hf)
+    features_eq := fun R hR ↦ (Classical.choose_spec (hframes R hR)).1
+    Tw_certified := hTaC
+    Tu_certified := hTbC }, hFormula, hNatural, ?_, ?_⟩
   · exact fun R hR ↦ (Classical.choose_spec (hframes R hR)).2
   · refine ⟨Kb₀, Kb₁, hKb₀, hKb₀i, hKb₁, hKb₁i, ?_⟩
     intro R hR q

@@ -174,13 +174,13 @@ theorem exists_uniformTraceProjectorReadout
       contDiff_snd.contDiffOn (fun _ hf ↦ hf)
   obtain ⟨χ, hχ, _, hPlateau, _, hχsupp⟩ := hKF.exists_contDiff_cutoff hΩ hKFΩ
   let projector (f : CobordismFixedBoundaryFeatures E W) := χ f • π f
-  have hΠ : ContDiff ℝ ∞ projector :=
+  have hProjector : ContDiff ℝ ∞ projector :=
     hπ.contDiff_smul_of_tsupport_subset hΩ hχ.contDiffOn hχsupp
-  have hΠeq (f : CobordismFixedBoundaryFeatures E W) (hf : f ∈ KF) : projector f = π f := by
+  have hProjectorEq (f : CobordismFixedBoundaryFeatures E W) (hf : f ∈ KF) : projector f = π f := by
     change χ f • π f = π f
     rw [show χ f = 1 from interior_subset (hPlateau hf), one_smul]
-  refine ⟨projector, hΠ, fun u F q x hx hKq hFq ↦ ?_⟩
-  rw [hΠeq _ hFq]
+  refine ⟨projector, hProjector, fun u F q x hx hKq hFq ↦ ?_⟩
+  rw [hProjectorEq _ hFq]
   obtain ⟨hRange, hFix⟩ := hExact u F q x hx hKq
   refine ⟨hRange, ?_, ?_⟩
   · intro v

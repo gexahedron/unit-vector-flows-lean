@@ -1,0 +1,137 @@
+{
+  "schema": "independent-checkpoint6-root-repair-review-830f/v1",
+  "reviewer": "cache_scout",
+  "comparison_pr_head": "1a186a5a4458a71f6b5983e9d62e1ceebb8c91b5",
+  "comparison_checked_integration": "2720228f6a7a4d9040051528be6b62c6849fea20",
+  "comparison_source": "independently hash-verified original hosted artifact16253573910",
+  "files": [
+    {
+      "module": "JainFirst.Unconditional.ContinuationEquationContinuity.PreglueJoint",
+      "checkpoint5_sha256": "6b063af8d5d037cabeeea59bcb98c76e586ea24a59fcad63713dc1e329b1632f",
+      "reviewed_sha256": "87840aee1082ef1661a77bc8e43d86c133216cdb3730df928729618fa53a8dce",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "chartPreglue_eq_inverse_at"
+        },
+        {
+          "kind": "theorem",
+          "name": "continuousOn_chartPreglue_varying"
+        }
+      ],
+      "assessment": "Replaces function-level simplification by equality on the same neck set, using pointwise addition, scalar multiplication and negation. Same literal chart preglue and same continuity assumptions/conclusion.",
+      "declaration_headers_unchanged": true,
+      "declaration_headers_compared": 2
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationEquationContinuity.PreglueJointSmooth",
+      "checkpoint5_sha256": "d877d7383c4455440f3a98c070f815f980a41ebaf8f0773b59bc4d7b38145184",
+      "reviewed_sha256": "a515aebdd7fb1a534198a15b1a75284549789c1469d8fe720fb67a5bd6a506e5",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "chartPreglue_inverse_on_sources"
+        },
+        {
+          "kind": "theorem",
+          "name": "contMDiffOn_chartPreglue_varying"
+        }
+      ],
+      "assessment": "Same pointwise equality repair for ContDiffOn; no added smoothness hypothesis and no change of the preglue function or physical domain.",
+      "declaration_headers_unchanged": true,
+      "declaration_headers_compared": 2
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationEquationContinuity.FrameJointSmooth",
+      "checkpoint5_sha256": "4fab3b9e16594b3915dfefb3806a917cc1e61bbf0b0f4cb680d7d9bca17a4b7e",
+      "reviewed_sha256": "8c93d33c0c54e8008ef5c450ce6a4ea0b08373e07785d2796eb16d2680bd5572",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "splice_matrixFun_normalized"
+        },
+        {
+          "kind": "def",
+          "name": "jointSpliceInput"
+        },
+        {
+          "kind": "def",
+          "name": "jointSplicedMatrix"
+        },
+        {
+          "kind": "theorem",
+          "name": "jointSpliceInput_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "jointSplicedMatrix_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "contDiffOn_jointSpliceInput"
+        },
+        {
+          "kind": "theorem",
+          "name": "contDiffOn_jointSplicedMatrix"
+        }
+      ],
+      "assessment": "Uses existing Matrix.transpose_mul; specializes original SpliceData.input_strip at (z.1 - κ R,z.2); fixes midpoint subtype and composition-domain inference with explicit original closed-strip/neck-ray types. Matrix normalization, original frame, shifts and target regularity remain unchanged.",
+      "declaration_headers_unchanged": true,
+      "declaration_headers_compared": 7
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationEquationContinuity.CompactSourceGauge",
+      "checkpoint5_sha256": "fbd8fd1894754468dc862a536b272e3ffc486f5cd2c48012e3911ab232a4d392",
+      "reviewed_sha256": "42ed88dfbc63e3af65b78dab1979e6c8fa62da16b168003b792a7324cc116c72",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "stripMap_projectorWidth"
+        },
+        {
+          "kind": "theorem",
+          "name": "nonempty_sourceGauge_ofCompactTrace"
+        }
+      ],
+      "assessment": "Only alpha-renames local projector maps Π₀/Π₁ to projector0/projector1 and their smoothness witnesses hΠ₀/hΠ₁/hΠ to hProjector0/hProjector1/hProjector. All arguments, trace subspaces, gauge constructor and source identity remain unchanged.",
+      "declaration_headers_unchanged": true,
+      "declaration_headers_compared": 2
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationEquationContinuity.CompactSelection",
+      "checkpoint5_sha256": "d22cc2dd67161a91e27eefb693b79acf5925eef923171cd990564af65eab738f",
+      "reviewed_sha256": "0dc2e365956e3b25b14318e557ceaf5216e16fafddcec5f0ee15b37917f58293",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "CompactReadoutNatural"
+        },
+        {
+          "kind": "def",
+          "name": "CompactTraceFamily"
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_negativeCanonicalCompactFrames"
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_positiveCanonicalCompactFrames"
+        }
+      ],
+      "assessment": "Whitespace-only repair of two dependent record constructor blocks; all fields and selected witnesses remain byte-identical after whitespace removal.",
+      "declaration_headers_unchanged": true,
+      "declaration_headers_compared": 4
+    }
+  ],
+  "inputs_stable_during_review": true,
+  "result": "source repair review passed; hosted elaboration remains required",
+  "mathematical_assessment": "No public statement, target topology, original formula, trace plane, frame normalization, or selected witness was weakened or replaced. No paper correction indicated by these source repairs.",
+  "compiler_invoked": false,
+  "known_api_references": [
+    "Mathlib/Data/Matrix/Mul.lean: Matrix.transpose_mul",
+    "Mathlib/Algebra/Group/Action/Pi.lean: Pi.smul_apply'",
+    "JainFirst/Unconditional/StageGluing/Frames/Transport/Splice.lean: SpliceData.input_strip"
+  ],
+  "header_comparison_scope": "All explicitly named declarations, including private helpers; public theorem statements are therefore included."
+}

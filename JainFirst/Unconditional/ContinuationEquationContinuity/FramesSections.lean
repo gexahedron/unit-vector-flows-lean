@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Unconditional.ContinuationBreakingFrames.UniformSections
 public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesNaturality
+import all JainFirst.Floer.V4.PairExistence.CompactFiberDerivative
 
 /-!
 # Uniform compact continuation sections retaining their whole-fibre law

@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsReadout
+import all JainFirst.Floer.V4.PairExistence.StripProductTransport
 public import JainFirst.Unconditional.ContinuationBreakingFrames.Assembly
 
 /-!
