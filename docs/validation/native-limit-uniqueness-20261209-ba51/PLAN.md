@@ -12,17 +12,22 @@ The full six-case argument must cover interior/interior, interior/broken, broken
 
 ## Saved proof components
 
-- `StripUniqueness`: compact-window comparison at bounded relative longitudinal centres, equality of both complete chord paths, and equality in the original native strip quotient.
-- `DiscOverlap`: positive capture and exterior exhaustion for the same mass force core overlap; vanishing original boundary scales identify the side and bound relative nodes.
-- `DiscFaces`: a positive affine comparison of the actual normalized half-plane disc maps identifies the integral class, marked quotient and original native face.
+The second implementation checkpoint reconstructs the six comparison mechanisms on the original strips and discs.
 
-These are intermediate lemmas. They do not assume or establish the entire designated-limit uniqueness theorem. The first checkpoint is source only and has no compiler or action-level acceptance.
+- Density, Accounting, StripUniqueness: original Hamiltonian mass on separated compact strip windows forces competing nonstationary centres near one retained level; full chord and original translation quotient equality, one-level and ordered broken-pair uniqueness, and their mutual exclusion.
+- Reading, StripNative: the concrete ordinary/trine compact-mass theorem and published one-level/positive-face native readers discharge the generic interfaces. C0 convergence of actual strips suffices through existing compact-body mass results; no new jet-upgrade hypothesis is used.
+- DiscEnergyCore, DiscEnergy, DiscAreaCore, DiscArea: compact-core capture and exterior exhaustion keep the same original density, nodes, scales and attached disc area.
+- DiscOverlap, DiscCompactConvergence, DiscCompareCore, DiscCompare: overlap fixes the physical boundary side and bounds relative positions. A compact normalized scale/position pair and nonconstancy exclude collapsed relative scales, producing a positive affine comparison of the actual half-plane maps.
+- DiscFaces, DiscNative: the affine comparison determines the original integral class, marked quotient and designated native disc face.
+- DiscStripExclusion, DiscStrip, MixedNative: a positive interior strip window remains outside every shrinking boundary disc ball; this excludes interior/disc and broken/disc limits of the same original sequence.
 
-## Remaining analytic work
+These are source checkpoints until the full fresh strict build and exhaustive audit succeed. DiscCompactConvergence and DiscCompareCore have fresh local compiler evidence; the other scopes have no acceptance yet. Final assembly on the original classwise compactification and concrete stage/base/trine public statements are being integrated.
 
-Upgrade native chain readings to full jets at their same centres; capture the original strip density in compact windows; use exact total-energy convergence to force competing nonstationary centres near retained levels. Attach published disc-core capture and exhaustion to the exact retained readings, compare their scales, and exclude strip/disc cross-cases. Assemble all six cases for both required families.
+The released prior drafts and receipts were not present in the accessible checkouts or on main. Their historical handoff carries no compiler credit. Published native strip/disc convergence and disc-core analysis are reused with attribution in imports.
 
-The released prior `NativeLimitUniqueness` drafts and receipts were not present in the accessible source checkouts or on main. Their historical handoff carries no compiler credit here. Published native strip/disc convergence and disc-core analysis are reused with attribution in imports.
+## Diagnostic isolation
+
+The first hosted diagnostic stopped before elaboration because its command lacked an explicit contribution audit. The corrected diagnostic is pinned to source ffcd236b667b1c566a873a26d3928acd3b7a6d0f and its two-origin audit/manifest. Those diagnostic-only files are retired from the developing branch once the complete contribution audit replaces them; their exact original snapshot remains available at that immutable commit. This diagnostic grants no acceptance to later sources.
 
 ## Validation
 
