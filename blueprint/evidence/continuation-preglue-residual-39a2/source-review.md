@@ -199,15 +199,38 @@ promote the original action from Open.
 
 ## Reviewed source snapshots
 
+The first elaboration amendments were also inspected. The coordinate
+transfer changes give explicit types to the original derivative difference
+and the two projections, and spell the Boolean tail condition as
+`out = true`; they preserve its functions, germs and rate. The generic
+coordinate proof's subsequent shape fixes expand only the local names of
+the actual and frozen ambient maps, and state their frozen value and
+readout value at the identical source point explicitly before rewriting.
+The closed-strip derivative germ and its rate are unchanged. The generic
+matched-end suppliers now explicitly carry the boundaryless model instance
+required to regard the autonomous strip as a continuation strip. That
+instance is already present in both generic final residual theorems and
+in every original paper target, so this does not add a premise to the
+all-nine paper statement. The paper suppliers rename an inner upper-track
+hypothesis to avoid shadowing the original ambient upper-brane hypothesis.
+The actual endpoint supplier arguments and original data are unchanged.
+The first norm-transfer amendments were also inspected: the two actual
+zero-section frame identities now explicitly prove that evaluation of the
+zero vector is zero, then transport the dependent `tube_frame` through that
+equality. Transport of the actual centre through `mfderiv` is
+expressed using congruence of an explicitly ambient-valued function. These
+are the same original centre equalities, with no change to the frame,
+uniform constant or physical norm hypotheses.
+
 SHA-256 values at this checkpoint:
 
 | File in `JainFirst/Unconditional/ContinuationPreglueResidual/` | SHA-256 |
 | --- | --- |
-| `CoordinateJets.lean` | `5c37020ed4baf8d5671d332ddeee9916a29ecefbf9baa90764b45ca34514e23d` |
-| `EndJets.lean` | `6a7a465dbd93cb781cb66eb09d6585b9b9abddcb0cc99151697444a3719e9eb3` |
-| `Paper.lean` | `7f086802d9854b5fba4418493a858ef3f8afa8f252f05fd1fe585ba90c219ead` |
+| `CoordinateJets.lean` | `9ef4dc957964e6c9efb5e7d45ad25d0ff3a711bd2b0457d8bc8009badb868d39` |
+| `EndJets.lean` | `c8a58ad18132973a2a678137fad0df31b5eec81e3cc32e399bcba6a150dc4bf3` |
+| `Paper.lean` | `9809a411fcf85a301fee2a1407c3dacc2ce2d617b2718b20f0e7e4a5597b2374` |
 | `Frame.lean` | `5658396fe1c8bf1f8ceb1fb912111bd4bd885113e173c2bcb9a1e58f00ad8458` |
-| `Norm.lean` | `a38efd6f136fccb7316c9f16609e79b3876e41912a0263e21df77cb400217d76` |
+| `Norm.lean` | `b6ae6a57021533672f65502b9098f870e76edcd0df1478f6cccef426005bfd75` |
 | `Main.lean` | `9f70ccc50e71b2eb98935733836b85cc3d18379a47fc718dedfcabf88d6f0f83` |
 | `Consumer.lean` | `63a864cbe3c53554eddfb0ed5c12a2768a87e4ada2bc75acaa94c1841f8699dd` |
 | `Window.lean` | `6d39e20838bb1d0615b0a7e5fcbd53b16ec1e733ec39de7260b529b6fc4be209` |

@@ -98,9 +98,14 @@ original action contract was identified in this review.
 
 | File in `JainFirst/Unconditional/ContinuationPreglueResidual/` | SHA-256 |
 | --- | --- |
-| `Core.lean` | `7c44af86c33f67609bd47192bbbc9e9189b4c2def705ea7c22513a381e2bae29` |
+| `Core.lean` | `218b4156d8138d98a05f690613d37447b3e8e23f082607790bd8964a6d22d4f9` |
 | `Compact.lean` | `d0e8eaf0742b27e5cf83eede4270914a02f94aeca3c0545c4e5fa0516e6e7467` |
 | `Moving.lean` | `61d497f1898207e2846a21840d8edc3620403aaf01b21da547ec884706e5ee92` |
+
+The revised Core proof was re-reviewed after its typed model-space derivative
+transports were made explicit. Its centre transport and the local model
+almost-complex endomorphism preserve the original Hamiltonian cancellation
+and introduce no new mathematical premise.
 
 These are source identifiers, not build receipts. Later changes require
 review against this checkpoint. The original action remains Open until its

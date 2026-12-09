@@ -8,7 +8,24 @@ The argument combines common end rates strictly above the original weight, physi
 
 ## Checkpoint status
 
-The additive files remain a source checkpoint. `Window.lean` has passed a fresh strict Lean check with warnings as errors, unchanged hashed inputs and all six output companions; its unmodified receipt is saved as `window-strict-results.json`. This verifies the weighted fixed-window estimate only. The geometric and paper-family attachments are awaiting their own checks. They are not action acceptance. Exact-source compilation, exhaustive recursive axiom audit, same-family consumer checks, independent original-contract/manuscript review and evidence review remain required. No blueprint status or paper statement is changed.
+The additive files remain a source checkpoint. The first complete hosted check
+of proof commit `0ac9ed514b9c7d2f98629ae96fb9babfed430372`,
+[run 48236704589, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48236704589),
+restored source-qualified inherited dependencies and ran the unchanged common
+strict checker on fresh owned roots. `Window.lean`, `Frame.lean` and
+`EndJets.lean` passed. `Core.lean`, `Norm.lean`, `CoordinateJets.lean` and
+`Paper.lean` returned concrete elaboration diagnostics; their downstream
+modules and the exhaustive audit were blocked. The next source checkpoint
+repairs those diagnostics without changing the mathematical statements.
+This failed run is preserved as diagnostic evidence, not action acceptance.
+
+The original weighted-window receipt remains saved as
+`window-strict-results.json`. Independent fresh local runs have also checked
+the frame and endpoint-rate modules, with stable inputs and six companion
+outputs each. Exact-source success for every implementation root, executable
+exhaustive recursive axiom audit, same-family consumer checks, independent
+original-contract/manuscript review and final evidence review remain
+required. No blueprint status or paper statement is changed.
 
 The earlier released preglue-error lane reported unpublished partial files. Those files were not present in the available checkouts; this contribution starts from the published preglue, frames and end-jet interfaces. Peer implementations remain unchanged.
 

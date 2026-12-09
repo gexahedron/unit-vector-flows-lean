@@ -87,6 +87,7 @@ theorem ambient_residual_eq_chart_derivatives
   let L : E →L[ℝ] A := mfderiv I 𝓘(ℝ, A) i (stripMap m z)
   let T : Point →L[ℝ] E := mfderiv 𝓘(ℝ, Point) I (stripMap m) z
   let X : E := form.hamiltonianVectorField (fun a ↦ P.hamiltonian (z.2, a)) (stripMap m z)
+  let J₀ : E →L[ℝ] E := P.complexStructure.tangentEndomorphism (z.2, stripMap m z)
   have hvalue : stripMap m z = y := hmap.eq_of_nhds
   have hψ := (C.chart.symm.mdifferentiableAt (by simp) hTarget).comp z hξ.mdifferentiableAt
   have hsnd : MDifferentiableAt 𝓘(ℝ, Point) 𝓘(ℝ) (Prod.snd : Point → ℝ) z :=
@@ -133,7 +134,10 @@ theorem ambient_residual_eq_chart_derivatives
       C.hamiltonian_flow.2.2 z.2 (Ioo_subset_Icc_self hz) x
     have htime1 := htime0.trans (congrArg
       (fun v : E ↦ (show A from mfderiv I 𝓘(ℝ, A) i y v)) hODE)
-    simpa only [L, X, hvalue, y] using htime1
+    exact htime1.trans (congrArg
+      (fun a : M ↦ (show A from mfderiv I 𝓘(ℝ, A) i a
+        (form.hamiltonianVectorField (fun b ↦ P.hamiltonian (z.2, b)) a)))
+      hvalue).symm
   have hds := hread (1, 0)
   have hdt := hread (0, 1)
   have hdt' :
@@ -144,11 +148,11 @@ theorem ambient_residual_eq_chart_derivatives
         (1, 0) + (0, fderiv ℝ ξ z (0, 1)) := by ext <;> simp
     rw [hh, map_add]
     abel
+  have hJ₀ (v : E) : J (z.2, i (stripMap m z)) (L v) = L (J₀ v) :=
+    hJ z.2 (stripMap m z) v
   rw [continuationNativeResidual_eq_of_exact hExact m (mem_singleton _), map_add]
-  change L (T (1, 0)) +
-      L (P.complexStructure.tangentEndomorphism (z.2, stripMap m z)
-        (T (0, 1) - X)) = _
-  rw [hds, ← hJ, hdt']
+  change L (T (1, 0)) + L (J₀ (T (0, 1) - X)) = _
+  rw [hds, ← hJ₀, hdt']
 
 /-- Fixed finite-dimensional flow and structure coefficients on a compact
 coordinate ball give an actual, uniform physical residual estimate.

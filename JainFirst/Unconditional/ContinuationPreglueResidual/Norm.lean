@@ -63,8 +63,14 @@ theorem readout_vertical_centre_frame {z : Point} (hz : z ∈ Floer.closedStrip)
       (ContinuousLinearMap.inr ℝ F X)) (W.tube.frame 0 z v) =
         mfderiv I 𝓘(ℝ, Amb) incl (stripMap centre z) v := by
   have hx : (0 : X) ∈ ball 0 W.tube.radius := mem_ball_self W.tube.radius_pos
-  have hFrame : (W.tube.frame 0 z : X ≃L[ℝ] X) = W.tube.tube_frame z 0 hx := by
-    simpa using W.tube.frame_eq_tubeFrame W.tube.zero_mem_region hz
+  have hzero : (W.tube.value 0) ⟨z, hz⟩ = (0 : X) := by
+    simp only [map_zero, _root_.zero_apply]
+  have hTube (x : X) (hx' : x ∈ ball 0 W.tube.radius) (h0 : x = 0) :
+      (W.tube.tube_frame z x hx' : X ≃L[ℝ] X) = W.tube.tube_frame z 0 hx := by
+    subst x
+    rfl
+  have hFrame : (W.tube.frame 0 z : X ≃L[ℝ] X) = W.tube.tube_frame z 0 hx :=
+    (W.tube.frame_eq_tubeFrame W.tube.zero_mem_region hz).trans (hTube _ _ hzero)
   have hCentre : W.tube.tube (z, 0) = stripMap centre z := by
     have h := W.tube.stripMap_eq_tube W.tube.zero_mem_region hz
     simpa [W.centre_map] using h.symm
@@ -74,7 +80,10 @@ theorem readout_vertical_centre_frame {z : Point} (hz : z ∈ Floer.closedStrip)
     exact W.readout_tube q hq x (by simpa only [W.tube_radius] using hx)
   have h := readout_vertical_tube_frame W.tube incl (stripMap W.features)
     A.readout A.readout_smooth hRead hz hx v
-  simpa only [← hFrame, hCentre] using h
+  calc
+    _ = (show Amb from mfderiv I 𝓘(ℝ, Amb) incl (W.tube.tube (z, 0)) v) := by
+      simpa only [← hFrame] using h
+    _ = _ := congrArg (fun p : M ↦ (show Amb from mfderiv I 𝓘(ℝ, Amb) incl p v)) hCentre
 
 /-- A bound for the actual unweighted framed centre residual gives the
 original weighted `L⁴` norm of the same restored section. -/
@@ -109,8 +118,14 @@ theorem exists_uniform_centre_frame_bound (A : FixedCoefficients incl F) :
     A.readout_smooth A.featureSet_compact A.readout_injective
   refine ⟨B, hB, fun centre W z hz v ↦ ?_⟩
   have hx : (0 : X) ∈ ball 0 W.tube.radius := mem_ball_self W.tube.radius_pos
-  have hFrame : (W.tube.frame 0 z : X ≃L[ℝ] X) = W.tube.tube_frame z 0 hx := by
-    simpa using W.tube.frame_eq_tubeFrame W.tube.zero_mem_region hz
+  have hzero : (W.tube.value 0) ⟨z, hz⟩ = (0 : X) := by
+    simp only [map_zero, _root_.zero_apply]
+  have hTube (x : X) (hx' : x ∈ ball 0 W.tube.radius) (h0 : x = 0) :
+      (W.tube.tube_frame z x hx' : X ≃L[ℝ] X) = W.tube.tube_frame z 0 hx := by
+    subst x
+    rfl
+  have hFrame : (W.tube.frame 0 z : X ≃L[ℝ] X) = W.tube.tube_frame z 0 hx :=
+    (W.tube.frame_eq_tubeFrame W.tube.zero_mem_region hz).trans (hTube _ _ hzero)
   have hCentre : W.tube.tube (z, 0) = stripMap centre z := by
     simpa [W.centre_map] using (W.tube.stripMap_eq_tube W.tube.zero_mem_region hz).symm
   have hRead : ∀ q ∈ Floer.closedStrip, ∀ x ∈ ball (0 : X) W.tube.radius,
@@ -119,7 +134,11 @@ theorem exists_uniform_centre_frame_bound (A : FixedCoefficients incl F) :
     exact W.readout_tube q hq x (by simpa only [W.tube_radius] using hx)
   have h := hBound δ W.planes W.tube (stripMap W.features)
     (fun q _ ↦ W.features_mem (stripParameter q.1, chordParameter q.2)) hRead z hz v
-  simpa only [← hFrame, hCentre] using h
+  have h' : ‖W.tube.frame 0 z v‖ ≤
+      B * ‖(show Amb from mfderiv I 𝓘(ℝ, Amb) incl (W.tube.tube (z, 0)) v)‖ := by
+    simpa only [← hFrame] using h
+  exact h'.trans_eq (congrArg (fun a : Amb ↦ B * ‖a‖)
+    (congrArg (fun p : M ↦ (show Amb from mfderiv I 𝓘(ℝ, Amb) incl p v)) hCentre))
 
 /-- Transfer an eventual ambient physical residual estimate to the exact
 retained section family. Every tube, full endpoint path, boundary track and

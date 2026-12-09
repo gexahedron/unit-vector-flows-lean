@@ -129,7 +129,8 @@ theorem retainedProfile_endpointRateSupplier (s : Finset E) (p b : Λ)
   let LB := lowerBrane G φ edge (Physical (∅, false)) hp
   let UB := upperBrane edge hR s
   let _ : LB.model.Boundaryless :=
-    inferInstanceAs ((𝓘(ℝ)).prod (nativeVertexModel V)).Boundaryless
+    inferInstanceAs ((𝓘(ℝ)).prod
+      (JainFirst.Pairwise.GraphCoefficients.NativeVertexSupport.nativeVertexModel V)).Boundaryless
   let _ : IsManifold LB.model ∞ LB.carrier :=
     lowerBrane_isManifold G φ edge (Physical (∅, false)) hp
   let _ : UB.model.Boundaryless :=
@@ -152,27 +153,27 @@ theorem selectedMoving_rateSuppliers (s : Finset E) (p b : Λ) (forward : Bool)
     (K : NativeCylindricalSelectedComparison.Family G φ edge hRef Up hUp hR WB s a
       (retainedData hQ W p s b) forward) {δ : ℝ}
     (hOut : EdgeMemberSpectralRateWeight hQ W s
-      (contDiff_cylindricalTestProfile WB.H (WB.C + 1)) δ)
+      (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) δ)
     (hIn : EdgeMemberSpectralRateWeight hQ W s
-      (contDiff_cylindricalTestProfile WB.H (-WB.C - 2)) δ) :
+      (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) δ) :
     BreakingRateSuppliers (retainedData hQ W p s b) (retainedData hQ W p s b)
       (movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
       (upperBrane edge hR s).support
       (movingLowerTrack G edge hRef Up hUp WB a forward chordFinish)
       (upperBrane edge hR s).support δ := by
-  have ho := retainedProfile_endpointRateSupplier hQ W s p b
-    (contDiff_cylindricalTestProfile WB.H (WB.C + 1)) hOut
-  have hi := retainedProfile_endpointRateSupplier hQ W s p b
-    (contDiff_cylindricalTestProfile WB.H (-WB.C - 2)) hIn
   constructor
   · rw [K.lower_negative_collar chordStart (Or.inl rfl)]
     cases forward <;> simp only [Bool.false_eq_true, ite_false, ite_true]
-    · exact hi
-    · exact ho
+    · exact retainedProfile_endpointRateSupplier hQ W s p b
+        (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) hIn
+    · exact retainedProfile_endpointRateSupplier hQ W s p b
+        (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) hOut
   · rw [K.lower_positive_collar chordFinish (Or.inl rfl)]
     cases forward <;> simp only [Bool.false_eq_true, ite_false, ite_true]
-    · exact ho
-    · exact hi
+    · exact retainedProfile_endpointRateSupplier hQ W s p b
+        (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) hOut
+    · exact retainedProfile_endpointRateSupplier hQ W s p b
+        (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) hIn
 
 end Moving
 
@@ -237,23 +238,23 @@ theorem paperRateSuppliers (ordinaryAxes : Dart E → Vec3) {ε : ℝ}
       exact ⟨final_endpointRateSupplier i hCyl, final_endpointRateSupplier i hCyl⟩
   | ordinaryToIncoming P s K =>
       refine ⟨?_, physical_endpointRateSupplier (s, false) hCyl⟩
-      simpa only [NativeSelectedContinuationFredholm.compactIncoming_support_eq edge hR s]
-        using ordinary_endpointRateSupplier P s (hOrd P)
+      rw [NativeSelectedContinuationFredholm.compactIncoming_support_eq edge hR s]
+      exact ordinary_endpointRateSupplier P s (hOrd P)
   | incomingToOrdinary P s K =>
       refine ⟨physical_endpointRateSupplier (s, false) hCyl, ?_⟩
-      simpa only [NativeSelectedContinuationFredholm.compactIncoming_support_eq edge hR s]
-        using ordinary_endpointRateSupplier P s (hOrd P)
+      rw [NativeSelectedContinuationFredholm.compactIncoming_support_eq edge hR s]
+      exact ordinary_endpointRateSupplier P s (hOrd P)
   | selectedCompact pm pp i K =>
       exact ⟨selectedCompact_endpointRateSupplier pm i hRate,
         selectedCompact_endpointRateSupplier pp i hRate⟩
   | ordinaryToSelectedIncoming P s p K =>
       refine ⟨?_, selectedCompact_endpointRateSupplier p (s, false) hRate⟩
-      simpa only [NativeSelectedContinuationFredholm.compactIncoming_support_eq edge hR s]
-        using ordinary_endpointRateSupplier P s (hOrd P)
+      rw [NativeSelectedContinuationFredholm.compactIncoming_support_eq edge hR s]
+      exact ordinary_endpointRateSupplier P s (hOrd P)
   | selectedIncomingToOrdinary P s p K =>
       refine ⟨selectedCompact_endpointRateSupplier p (s, false) hRate, ?_⟩
-      simpa only [NativeSelectedContinuationFredholm.compactIncoming_support_eq edge hR s]
-        using ordinary_endpointRateSupplier P s (hOrd P)
+      rw [NativeSelectedContinuationFredholm.compactIncoming_support_eq edge hR s]
+      exact ordinary_endpointRateSupplier P s (hOrd P)
   | selectedMoving s he p b forward K =>
       exact selectedMoving_rateSuppliers hQ W s p b forward K (hOut s) (hIn s he)
 

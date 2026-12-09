@@ -240,9 +240,10 @@ theorem coordinate_endJets [I.Boundaryless]
       (0 : Point →L[ℝ] ℝ).prod
         (fderivWithin ℝ v closedStrip (s,t) -
           fderivWithin ℝ (q ∘ Prod.snd) closedStrip (s,t)) := by
-      ext z <;> simp
+      ext <;> simp
     rw [hval, hUF _ ht, haF _ ht, hsub, ContinuousLinearMap.opNorm_prod, Prod.norm_def]
-    simpa only [norm_zero, max_eq_right (norm_nonneg _)] using hs t ht
+    simpa only [v, q, Function.comp_def, norm_zero,
+      max_eq_right (norm_nonneg _)] using hs t ht
   have habs : Tendsto (fun s : ℝ ↦ |s|) (Tail out) atTop := by
     cases out
     · exact tendsto_abs_atTop_atTop
@@ -279,9 +280,15 @@ theorem coordinate_endJets [I.Boundaryless]
     exact (hread p.2 (stripMap u.map p) hp).2
   have hDzero : fderivWithin ℝ (g ∘ a ∘ Prod.snd) closedStrip z = 0 := by
     rw [fderivWithin_congr' hFrozen hz, fderivWithin_const_apply]
-  have hb := hms t ht
-  rw [hFrozen hz, sub_zero, hDzero, sub_zero,
-    hGerm.fderivWithin_eq_of_mem hz, hGerm.self_of_nhdsWithin hz] at hb
+  have hb : ‖g (U z) - g (a t)‖ +
+      ‖fderivWithin ℝ (g ∘ U) closedStrip z -
+        fderivWithin ℝ (g ∘ a ∘ Prod.snd) closedStrip z‖ ≤
+      B' * Real.exp (-rate * |s|) := hms t ht
+  have hzeroAt : g (a t) = 0 := hFrozen hz
+  have hvalueRead : g (U z) = C.chart (C.straight u.map z) :=
+    hGerm.self_of_nhdsWithin hz
+  rw [hzeroAt, sub_zero, hDzero, sub_zero,
+    hGerm.fderivWithin_eq_of_mem hz, hvalueRead] at hb
   refine ⟨(hread t (stripMap u.map z) hUO).1, hb.trans ?_⟩
   exact mul_le_mul_of_nonneg_right (by linarith : B' ≤ B' + 1) (Real.exp_nonneg _)
 
