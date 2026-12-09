@@ -483,12 +483,21 @@ def build_and_inventory(repo, base, frozen_hashes, basis, output):
                   "scope": "Normal build; no freeze, relayout, Lean rebuild, or ref operation."}
     put(repo, EVIDENCE + "/publication-validation.json", json_bytes(validation))
     changed = set(filter(None, base.run("diff", "--name-only", "--no-renames", "-z").decode().split("\0")))
-    new = set(filter(None, base.run("ls-files", "--others", "--exclude-standard", "-z").decode().split("\0")))
+    untracked = set(filter(None, base.run("ls-files", "--others", "-z").decode().split("\0")))
+    evidence_root = repo / EVIDENCE
+    require(evidence_root.is_dir() and not evidence_root.is_symlink(), "Invalid owned evidence directory")
+    new = set()
+    for path in evidence_root.rglob("*"):
+        require(not path.is_symlink(), "A preserved evidence path is a symlink")
+        if path.is_file():
+            new.add(path.relative_to(repo).as_posix())
+        else:
+            require(path.is_dir(), "A preserved evidence path is not a regular file or directory")
     allowed = {"README.md", MILESTONES, CATALOGUE, AUDIT, *GENERATED}
     require(changed <= allowed and {"README.md", MILESTONES, CATALOGUE, AUDIT, "blueprint/index.html"} <= changed,
             "The publication changed an unexpected existing file")
-    require(new and all(path.startswith(EVIDENCE + "/") for path in new),
-            "The publication created a file outside its evidence directory")
+    require(new and untracked == new,
+            "The publication created a file outside its evidence directory or omitted an evidence file")
     records = []
     for path in sorted(changed | new):
         full = repo / relative(path)
@@ -529,7 +538,8 @@ def main():
         base = Frozen(repo, base_pin["commit"], base_pin["tree"])
         proof = Frozen(args.proof_repo, PROOF, PROOF_TREE)
         require(base.run("rev-parse", "HEAD").decode().strip() == base_pin["commit"] and
-                not base.run("status", "--porcelain", "--untracked-files=all").strip(),
+                not base.run("status", "--porcelain", "--untracked-files=all").strip() and
+                not base.run("ls-files", "--others", "-z").strip(),
                 "The integration checkout is not the exact clean approved base")
         require(not any(p == EVIDENCE or p.startswith(EVIDENCE + "/") for p in base.entries),
                 "Owned evidence directory already exists in the integration base")
