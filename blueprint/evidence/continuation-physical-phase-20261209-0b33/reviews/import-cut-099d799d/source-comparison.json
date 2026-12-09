@@ -1,0 +1,568 @@
+{
+  "schema": "continuation-phase-owned-import-cut-v1",
+  "status": "source-only candidate; independent review and compilation pending",
+  "base_implementation_commit": "c0d11667c07b310c17fec24e0b65c2e0e3784730",
+  "candidate_commit": "099d799d8246758359785bfa50780d03ade3494e",
+  "candidate_tree": "b671b5d677be603f8858836ec14336bc2ecf04b3",
+  "scope": "Exactly five implementation files in the owned ContinuationPhysicalPhase prefix; no upstream edits, audit edits, or active compiler snapshots changed.",
+  "files": [
+    {
+      "name": "ComponentTest",
+      "path": "JainFirst/Unconditional/ContinuationPhysicalPhase/ComponentTest.lean",
+      "old_blob": "c03b8395e98c0a918d4f4309407523b9de554a67",
+      "new_blob": "e2517199b9e10a8ad08f5a7896252c96bef1fb63",
+      "old_sha256": "864d08d2bbfaf6c1954d7cafb93f20ae8c4f14e71bc462f2fba473e80d61f764",
+      "new_sha256": "44c4f8c1049009d36251c0111e857a27bc68a9d23f8af98529ba77b3bfefdb11"
+    },
+    {
+      "name": "ReferenceComponentTest",
+      "path": "JainFirst/Unconditional/ContinuationPhysicalPhase/ReferenceComponentTest.lean",
+      "old_blob": "83c0e826ddfabefd47c401c492c49d4fc3b4672f",
+      "new_blob": "03ed59a0f6246f78a86d16fcf0953daeb5bd37ad",
+      "old_sha256": "f4c15e1af795aa87b75039566516140c20805420ad75026bc8af3de971166aad",
+      "new_sha256": "c01c1c9b9229e3485b3f6964a64b50847f46be947ffd47c3c64378ab53074015"
+    },
+    {
+      "name": "DualContinuity",
+      "path": "JainFirst/Unconditional/ContinuationPhysicalPhase/DualContinuity.lean",
+      "old_blob": "6ba2f6d0e9575f2d558e1822bb000e88491d4b8c",
+      "new_blob": "678a040965cf84b1b6fc93ea8604eade0cbdc1ff",
+      "old_sha256": "bd10347ffdf3663c6192276de6e4f8a624a39a4bb0330b21fcf57bcaafb616e4",
+      "new_sha256": "62bc357b43d7e26e23769d31f4204fbb33c413f759a040a3d866e0dd1bc8abed"
+    },
+    {
+      "name": "LinearSlice",
+      "path": "JainFirst/Unconditional/ContinuationPhysicalPhase/LinearSlice.lean",
+      "old_blob": "8f32cb2084585e05cab456215cc3cb4dce87d511",
+      "new_blob": "ef85aa1448a4db5f1cc494fcb1b547ae9b9e25cf",
+      "old_sha256": "9d3d40fee0a8829fe4a1c75bfff92537891cf8f75a483969ce582b3db58f95af",
+      "new_sha256": "7815e8e198563cc8374c10ba1c75e21fb6f1597b3ab0fffc0d0315adf4da49e9"
+    },
+    {
+      "name": "PhysicalPullback",
+      "path": "JainFirst/Unconditional/ContinuationPhysicalPhase/PhysicalPullback.lean",
+      "old_blob": "86d33391d10f56cd28ec0b9ea764307921000b10",
+      "new_blob": "64e54bf01365b5d12a6e5c13cea10f73e62a03ad",
+      "old_sha256": "77149dd3692dfa140b1120b8795df721fe6963f6b1df4eb8fb74597bcbc74044",
+      "new_sha256": "c2c2305e29e4d64aa8ec8b6325288f5fcca56b4f78d5bb458e4eff3d95fd3120"
+    }
+  ],
+  "declaration_comparison": [
+    {
+      "file": "ComponentTest",
+      "old_heads": [
+        "exists_normalized_physical_component_test"
+      ],
+      "new_heads": [
+        "exists_normalized_componentPhaseTest",
+        "exists_normalized_physical_component_test"
+      ],
+      "added": [
+        "exists_normalized_componentPhaseTest"
+      ],
+      "removed": [],
+      "existing": [
+        {
+          "head": "exists_normalized_physical_component_test",
+          "kind": "theorem",
+          "old_statement": "theorem exists_normalized_physical_component_test\n    (u : Strip D input output) (hu : u.Nonstationary)\n    (frame : ∀ z : Point, TangentSpace I (stripMap u.map z) ≃L[ℝ] F)\n    (hframe : ContDiffOn ℝ ∞\n      (fun z ↦ frame z (mfderiv IP I (stripMap u.map) z (1, 0))) openStrip) :\n    ∃ B > (0 : ℝ), ∃ K : InteriorPhaseTest F,\n      tsupport K.cutoff ⊆ (Ioo (-B) B ×ˢ Ioo (0 : ℝ) 1) ∧\n      (∀ z, 0 ≤ K.cutoff z) ∧\n      (∫ z, K.cutoff z * K.covector\n        (frame z (mfderiv IP I (stripMap u.map) z (1, 0)))) = 1",
+          "new_statement": "theorem exists_normalized_physical_component_test\n    (u : Strip D input output) (hu : u.Nonstationary)\n    (frame : ∀ z : Point, TangentSpace I (stripMap u.map z) ≃L[ℝ] F)\n    (hframe : ContDiffOn ℝ ∞\n      (fun z ↦ frame z (mfderiv IP I (stripMap u.map) z (1, 0))) openStrip) :\n    ∃ B > (0 : ℝ), ∃ K : InteriorPhaseTest F,\n      tsupport K.cutoff ⊆ (Ioo (-B) B ×ˢ Ioo (0 : ℝ) 1) ∧\n      (∀ z, 0 ≤ K.cutoff z) ∧\n      (∫ z, K.cutoff z * K.covector\n        (frame z (mfderiv IP I (stripMap u.map) z (1, 0)))) = 1",
+          "statement_byte_identical": true,
+          "body_byte_identical": false,
+          "old_body_sha256": "049a82ac1fc77758a715c17a9babc66f9082f9eaeb3306ac6d75221ac93ea2f6",
+          "new_body_sha256": "27b9ef132cf1f25d05fd5b8047224376e43251adcf23e82c872c970dc9ae8da9"
+        }
+      ]
+    },
+    {
+      "file": "ReferenceComponentTest",
+      "old_heads": [
+        "componentPhaseWindow",
+        "isOpen_componentPhaseWindow",
+        "componentPhaseWindow_subset_openStrip",
+        "componentPhaseWindow_negative_plateau",
+        "componentPhaseWindow_positive_plateau",
+        "exists_nonstationary_component_phase_window",
+        "exists_normalized_shifted_reference_component_test",
+        "referencePhaseCovector",
+        "referencePhaseCovector_apply",
+        "tsupport_referencePhaseCovector_subset",
+        "hasCompactSupport_referencePhaseCovector",
+        "contMDiffOn_referencePhaseCovector",
+        "exists_smooth_normalized_shifted_reference_component_test"
+      ],
+      "new_heads": [
+        "componentPhaseWindow",
+        "isOpen_componentPhaseWindow",
+        "componentPhaseWindow_subset_openStrip",
+        "componentPhaseWindow_negative_plateau",
+        "componentPhaseWindow_positive_plateau",
+        "exists_nonstationary_component_phase_window",
+        "exists_normalized_shifted_reference_component_test",
+        "referencePhaseCovector",
+        "referencePhaseCovector_apply",
+        "tsupport_referencePhaseCovector_subset",
+        "hasCompactSupport_referencePhaseCovector",
+        "contMDiffOn_referencePhaseCovector",
+        "exists_smooth_normalized_shifted_reference_component_test"
+      ],
+      "added": [],
+      "removed": [],
+      "existing": [
+        {
+          "head": "componentPhaseWindow",
+          "kind": "def",
+          "old_statement": "def componentPhaseWindow (B : ℝ) : Set Point",
+          "new_statement": "def componentPhaseWindow (B : ℝ) : Set Point",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "1a05181570a8af9e9e1ccfbfac84ace18f391536c568b76de3df5a11bd2a6d5a",
+          "new_body_sha256": "1a05181570a8af9e9e1ccfbfac84ace18f391536c568b76de3df5a11bd2a6d5a"
+        },
+        {
+          "head": "isOpen_componentPhaseWindow",
+          "kind": "theorem",
+          "old_statement": "theorem isOpen_componentPhaseWindow (B : ℝ) : IsOpen (componentPhaseWindow B)",
+          "new_statement": "theorem isOpen_componentPhaseWindow (B : ℝ) : IsOpen (componentPhaseWindow B)",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "55347fdaa7ccf19e200b990808b3769d9c7f27c3ebb556dac8271d532549e03d",
+          "new_body_sha256": "55347fdaa7ccf19e200b990808b3769d9c7f27c3ebb556dac8271d532549e03d"
+        },
+        {
+          "head": "componentPhaseWindow_subset_openStrip",
+          "kind": "theorem",
+          "old_statement": "theorem componentPhaseWindow_subset_openStrip (B : ℝ) :\n    componentPhaseWindow B ⊆ openStrip",
+          "new_statement": "theorem componentPhaseWindow_subset_openStrip (B : ℝ) :\n    componentPhaseWindow B ⊆ openStrip",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "8d009984d8e725a71b63bd854360b86e3635647004c2162ff15c26acbac3a3ac",
+          "new_body_sha256": "8d009984d8e725a71b63bd854360b86e3635647004c2162ff15c26acbac3a3ac"
+        },
+        {
+          "head": "componentPhaseWindow_negative_plateau",
+          "kind": "theorem",
+          "old_statement": "theorem componentPhaseWindow_negative_plateau {B R : ℝ}\n    (hR : 2 * (B + 1) ≤ R) {z : Point} (hz : z ∈ componentPhaseWindow B) :\n    (z.1 - R, z.2) ∈ closedStrip ∧ z.1 - R ≤ -(R / 2) - 1",
+          "new_statement": "theorem componentPhaseWindow_negative_plateau {B R : ℝ}\n    (hR : 2 * (B + 1) ≤ R) {z : Point} (hz : z ∈ componentPhaseWindow B) :\n    (z.1 - R, z.2) ∈ closedStrip ∧ z.1 - R ≤ -(R / 2) - 1",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "e8ce859e3ef76a0dbeb75232aa24c62919ee81e327efaff10fa798f02ff58ed8",
+          "new_body_sha256": "e8ce859e3ef76a0dbeb75232aa24c62919ee81e327efaff10fa798f02ff58ed8"
+        },
+        {
+          "head": "componentPhaseWindow_positive_plateau",
+          "kind": "theorem",
+          "old_statement": "theorem componentPhaseWindow_positive_plateau {B R : ℝ}\n    (hR : 2 * (B + 1) ≤ R) {z : Point} (hz : z ∈ componentPhaseWindow B) :\n    (z.1 + R, z.2) ∈ closedStrip ∧ R / 2 + 1 ≤ z.1 + R",
+          "new_statement": "theorem componentPhaseWindow_positive_plateau {B R : ℝ}\n    (hR : 2 * (B + 1) ≤ R) {z : Point} (hz : z ∈ componentPhaseWindow B) :\n    (z.1 + R, z.2) ∈ closedStrip ∧ R / 2 + 1 ≤ z.1 + R",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "14d818cf14eae7e30d35375aad249cb73791cacf7189943d49cacabd3a85aec8",
+          "new_body_sha256": "14d818cf14eae7e30d35375aad249cb73791cacf7189943d49cacabd3a85aec8"
+        },
+        {
+          "head": "exists_nonstationary_component_phase_window",
+          "kind": "theorem",
+          "old_statement": "theorem exists_nonstationary_component_phase_window\n    (u : Strip D input output) (hu : u.Nonstationary) :\n    ∃ B > (0 : ℝ), ∃ z ∈ componentPhaseWindow B,\n      mfderiv IP I (stripMap u.map) z (1, 0) ≠ 0",
+          "new_statement": "theorem exists_nonstationary_component_phase_window\n    (u : Strip D input output) (hu : u.Nonstationary) :\n    ∃ B > (0 : ℝ), ∃ z ∈ componentPhaseWindow B,\n      mfderiv IP I (stripMap u.map) z (1, 0) ≠ 0",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "91aa273867e72fa1b9794ee259317e72c66e5058a9671f6200857684dab8ed00",
+          "new_body_sha256": "91aa273867e72fa1b9794ee259317e72c66e5058a9671f6200857684dab8ed00"
+        },
+        {
+          "head": "exists_normalized_shifted_reference_component_test",
+          "kind": "theorem",
+          "old_statement": "theorem exists_normalized_shifted_reference_component_test\n    (u : Strip D input output) (r : ℝ) {U : Set Point}\n    (hU : IsOpen U) (hUi : U ⊆ openStrip)\n    (hcentre : ∀ z ∈ U,\n      stripMap (S.map 0) (z.1 + r, z.2) = stripMap u.map z)\n    {z : Point} (hz : z ∈ U)\n    (hn : mfderiv IP I (stripMap u.map) z (1, 0) ≠ 0) :\n    ∃ K : InteriorPhaseTest E, tsupport K.cutoff ⊆ U ∧\n      (∀ w, 0 ≤ K.cutoff w) ∧\n      (∫ w, K.cutoff w * K.covector\n        (S.frame 0 (w.1 + r, w.2)\n          (mfderiv IP I (stripMap u.map) w (1, 0)))) = 1",
+          "new_statement": "theorem exists_normalized_shifted_reference_component_test\n    (u : Strip D input output) (r : ℝ) {U : Set Point}\n    (hU : IsOpen U) (hUi : U ⊆ openStrip)\n    (hcentre : ∀ z ∈ U,\n      stripMap (S.map 0) (z.1 + r, z.2) = stripMap u.map z)\n    {z : Point} (hz : z ∈ U)\n    (hn : mfderiv IP I (stripMap u.map) z (1, 0) ≠ 0) :\n    ∃ K : InteriorPhaseTest E, tsupport K.cutoff ⊆ U ∧\n      (∀ w, 0 ≤ K.cutoff w) ∧\n      (∫ w, K.cutoff w * K.covector\n        (S.frame 0 (w.1 + r, w.2)\n          (mfderiv IP I (stripMap u.map) w (1, 0)))) = 1",
+          "statement_byte_identical": true,
+          "body_byte_identical": false,
+          "old_body_sha256": "4485beeb7d6fcc7275b4796b76cf8d4d9551ab8cf8d202eec59d8f38ea62a51f",
+          "new_body_sha256": "6dea1ecc0b4409473c6093d9319eab16b641b5495b7274d725f7064551549ce4"
+        },
+        {
+          "head": "referencePhaseCovector",
+          "kind": "def",
+          "old_statement": "def referencePhaseCovector (q : Point → Point) (J : InteriorPhaseTest E)\n    (z : Point) : E →L[ℝ] ℝ",
+          "new_statement": "def referencePhaseCovector (q : Point → Point) (J : InteriorPhaseTest E)\n    (z : Point) : E →L[ℝ] ℝ",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "518725387e69606311295bee3d872fdfbc9d2a7962503bbe714bfc08e1a50b66",
+          "new_body_sha256": "518725387e69606311295bee3d872fdfbc9d2a7962503bbe714bfc08e1a50b66"
+        },
+        {
+          "head": "referencePhaseCovector_apply",
+          "kind": "theorem",
+          "old_statement": "theorem referencePhaseCovector_apply (q : Point → Point) (J : InteriorPhaseTest E)\n    (z : Point) (v : E) :\n    referencePhaseCovector S q J z v =\n      J.cutoff z * J.covector (S.frame 0 (q z) v)",
+          "new_statement": "theorem referencePhaseCovector_apply (q : Point → Point) (J : InteriorPhaseTest E)\n    (z : Point) (v : E) :\n    referencePhaseCovector S q J z v =\n      J.cutoff z * J.covector (S.frame 0 (q z) v)",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "34c31cb1259b37cdb646886488474099af1444d454a9d92fa9c25ce911061dce",
+          "new_body_sha256": "34c31cb1259b37cdb646886488474099af1444d454a9d92fa9c25ce911061dce"
+        },
+        {
+          "head": "tsupport_referencePhaseCovector_subset",
+          "kind": "theorem",
+          "old_statement": "theorem tsupport_referencePhaseCovector_subset (q : Point → Point) (J : InteriorPhaseTest E) :\n    tsupport (referencePhaseCovector S q J) ⊆ tsupport J.cutoff",
+          "new_statement": "theorem tsupport_referencePhaseCovector_subset (q : Point → Point) (J : InteriorPhaseTest E) :\n    tsupport (referencePhaseCovector S q J) ⊆ tsupport J.cutoff",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "4126ea50570b57278133d35c547e22efaf97174905042ea2cc318a521590e3cb",
+          "new_body_sha256": "4126ea50570b57278133d35c547e22efaf97174905042ea2cc318a521590e3cb"
+        },
+        {
+          "head": "hasCompactSupport_referencePhaseCovector",
+          "kind": "theorem",
+          "old_statement": "theorem hasCompactSupport_referencePhaseCovector (q : Point → Point) (J : InteriorPhaseTest E) :\n    HasCompactSupport (referencePhaseCovector S q J)",
+          "new_statement": "theorem hasCompactSupport_referencePhaseCovector (q : Point → Point) (J : InteriorPhaseTest E) :\n    HasCompactSupport (referencePhaseCovector S q J)",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "23049d05bdffff095b1d80bffd6a47a227e312f8e2c8b873ae72fea7bf999f22",
+          "new_body_sha256": "23049d05bdffff095b1d80bffd6a47a227e312f8e2c8b873ae72fea7bf999f22"
+        },
+        {
+          "head": "contMDiffOn_referencePhaseCovector",
+          "kind": "theorem",
+          "old_statement": "theorem contMDiffOn_referencePhaseCovector\n    (u : Strip D input output) {U : Set Point} (hU : IsOpen U) (hUi : U ⊆ openStrip)\n    (q : Point → Point) (hq : ContDiffOn ℝ ∞ q U) (hqi : MapsTo q U openStrip)\n    (hcentre : ∀ z ∈ U, stripMap (S.map 0) (q z) = stripMap u.map z)\n    (J : InteriorPhaseTest E) (hJU : tsupport J.cutoff ⊆ U) :\n    ContMDiffOn IP (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞\n      (fun z ↦ (⟨stripMap u.map z, referencePhaseCovector S q J z⟩ : CotangentBundle I M))\n      openStrip",
+          "new_statement": "theorem contMDiffOn_referencePhaseCovector\n    (u : Strip D input output) {U : Set Point} (hU : IsOpen U) (hUi : U ⊆ openStrip)\n    (q : Point → Point) (hq : ContDiffOn ℝ ∞ q U) (hqi : MapsTo q U openStrip)\n    (hcentre : ∀ z ∈ U, stripMap (S.map 0) (q z) = stripMap u.map z)\n    (J : InteriorPhaseTest E) (hJU : tsupport J.cutoff ⊆ U) :\n    ContMDiffOn IP (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞\n      (fun z ↦ (⟨stripMap u.map z, referencePhaseCovector S q J z⟩ : CotangentBundle I M))\n      openStrip",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "7d68d34ec7d518043c703081d827e8767df790f3e39cc7b0d80b2b9357a47191",
+          "new_body_sha256": "7d68d34ec7d518043c703081d827e8767df790f3e39cc7b0d80b2b9357a47191"
+        },
+        {
+          "head": "exists_smooth_normalized_shifted_reference_component_test",
+          "kind": "theorem",
+          "old_statement": "theorem exists_smooth_normalized_shifted_reference_component_test\n    (u : Strip D input output) (r : ℝ) {U : Set Point}\n    (hU : IsOpen U) (hUi : U ⊆ openStrip)\n    (hcentre : ∀ z ∈ U,\n      stripMap (S.map 0) (z.1 + r, z.2) = stripMap u.map z)\n    {z : Point} (hz : z ∈ U)\n    (hn : mfderiv IP I (stripMap u.map) z (1, 0) ≠ 0) :\n    ∃ J : InteriorPhaseTest E, tsupport J.cutoff ⊆ U ∧\n      (∀ w, 0 ≤ J.cutoff w) ∧\n      (∫ w, J.cutoff w * J.covector\n        (S.frame 0 (w.1 + r, w.2)\n          (mfderiv IP I (stripMap u.map) w (1, 0)))) = 1 ∧\n      ContMDiffOn IP (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞\n        (fun w ↦ (⟨stripMap u.map w,\n          referencePhaseCovector S (fun a ↦ (a.1 + r, a.2)) J w⟩ : CotangentBundle I M))\n        openStrip ∧\n      HasCompactSupport (referencePhaseCovector S (fun a ↦ (a.1 + r, a.2)) J)",
+          "new_statement": "theorem exists_smooth_normalized_shifted_reference_component_test\n    (u : Strip D input output) (r : ℝ) {U : Set Point}\n    (hU : IsOpen U) (hUi : U ⊆ openStrip)\n    (hcentre : ∀ z ∈ U,\n      stripMap (S.map 0) (z.1 + r, z.2) = stripMap u.map z)\n    {z : Point} (hz : z ∈ U)\n    (hn : mfderiv IP I (stripMap u.map) z (1, 0) ≠ 0) :\n    ∃ J : InteriorPhaseTest E, tsupport J.cutoff ⊆ U ∧\n      (∀ w, 0 ≤ J.cutoff w) ∧\n      (∫ w, J.cutoff w * J.covector\n        (S.frame 0 (w.1 + r, w.2)\n          (mfderiv IP I (stripMap u.map) w (1, 0)))) = 1 ∧\n      ContMDiffOn IP (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞\n        (fun w ↦ (⟨stripMap u.map w,\n          referencePhaseCovector S (fun a ↦ (a.1 + r, a.2)) J w⟩ : CotangentBundle I M))\n        openStrip ∧\n      HasCompactSupport (referencePhaseCovector S (fun a ↦ (a.1 + r, a.2)) J)",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "999aa3473992ed7591a8fdc3b76d483ae8066ed7dceeb3ac8d17392c6f66d48b",
+          "new_body_sha256": "999aa3473992ed7591a8fdc3b76d483ae8066ed7dceeb3ac8d17392c6f66d48b"
+        }
+      ]
+    },
+    {
+      "file": "DualContinuity",
+      "old_heads": [
+        "continuous_scalarRawRead_covector",
+        "continuous_ambientFunctional_variableFrame",
+        "continuous_pulled_sourceFunctional_variableFrame",
+        "continuous_pulled_literalPhaseFunctional_variableTwist"
+      ],
+      "new_heads": [
+        "continuous_scalarRawRead_covector",
+        "continuous_ambientFunctional_variableFrame",
+        "continuous_pulled_sourceFunctional_variableFrame",
+        "continuous_pulled_literalPhaseFunctional_variableTwist"
+      ],
+      "added": [],
+      "removed": [],
+      "existing": [
+        {
+          "head": "continuous_scalarRawRead_covector",
+          "kind": "theorem",
+          "old_statement": "theorem continuous_scalarRawRead_covector (δ : ℝ) (hδ : 0 ≤ δ) :\n    Continuous (scalarRawRead (E := E) δ hδ)",
+          "new_statement": "theorem continuous_scalarRawRead_covector (δ : ℝ) (hδ : 0 ≤ δ) :\n    Continuous (scalarRawRead (E := E) δ hδ)",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "c14bb638a54c1871f03103b513820d679fb9831253f04f5efe9dbacb586e85b9",
+          "new_body_sha256": "c14bb638a54c1871f03103b513820d679fb9831253f04f5efe9dbacb586e85b9"
+        },
+        {
+          "head": "continuous_ambientFunctional_variableFrame",
+          "kind": "theorem",
+          "old_statement": "theorem continuous_ambientFunctional_variableFrame\n    {A : Type} [TopologicalSpace A]\n    (K : InteriorPhaseTest E) (δ : ℝ) (hδ : 0 ≤ δ)\n    (shift : A → ℝ) (hshift : Continuous shift)\n    (e : A → E ≃L[ℝ] E)\n    (he : Continuous (fun a ↦ (e a).toContinuousLinearMap)) :\n    Continuous (fun a ↦ K.ambientFunctional δ hδ (shift a) (e a))",
+          "new_statement": "theorem continuous_ambientFunctional_variableFrame\n    {A : Type} [TopologicalSpace A]\n    (K : InteriorPhaseTest E) (δ : ℝ) (hδ : 0 ≤ δ)\n    (shift : A → ℝ) (hshift : Continuous shift)\n    (e : A → E ≃L[ℝ] E)\n    (he : Continuous (fun a ↦ (e a).toContinuousLinearMap)) :\n    Continuous (fun a ↦ K.ambientFunctional δ hδ (shift a) (e a))",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "c4202f756870db7e920858769245a16edfecf09ed42352cf0d5a10b77c58da3c",
+          "new_body_sha256": "c4202f756870db7e920858769245a16edfecf09ed42352cf0d5a10b77c58da3c"
+        },
+        {
+          "head": "continuous_pulled_sourceFunctional_variableFrame",
+          "kind": "theorem",
+          "old_statement": "theorem continuous_pulled_sourceFunctional_variableFrame\n    {A : Type} [TopologicalSpace A] [CompleteSpace E]\n    {planes : A → Bool → ℝ → Submodule ℝ E} {a₀ : A}\n    (G : ContinuousWeightedSourceGaugeFamily planes a₀)\n    (K : InteriorPhaseTest E) (δ : ℝ) (hδ : 0 ≤ δ)\n    (shift : G.neighborhood → ℝ) (hshift : Continuous shift)\n    (e : G.neighborhood → E ≃L[ℝ] E)\n    (he : Continuous (fun a ↦ (e a).toContinuousLinearMap)) :\n    Continuous (fun a : G.neighborhood ↦\n      (K.sourceFunctional (planes := planes a.val) hδ (shift a) (e a)).comp\n        ((G.gauge a).sourceEquiv δ hδ 4).toContinuousLinearMap)",
+          "new_statement": "theorem continuous_pulled_sourceFunctional_variableFrame\n    {A : Type} [TopologicalSpace A] [CompleteSpace E]\n    {planes : A → Bool → ℝ → Submodule ℝ E} {a₀ : A}\n    (G : ContinuousWeightedSourceGaugeFamily planes a₀)\n    (K : InteriorPhaseTest E) (δ : ℝ) (hδ : 0 ≤ δ)\n    (shift : G.neighborhood → ℝ) (hshift : Continuous shift)\n    (e : G.neighborhood → E ≃L[ℝ] E)\n    (he : Continuous (fun a ↦ (e a).toContinuousLinearMap)) :\n    Continuous (fun a : G.neighborhood ↦\n      (K.sourceFunctional (planes := planes a.val) hδ (shift a) (e a)).comp\n        ((G.gauge a).sourceEquiv δ hδ 4).toContinuousLinearMap)",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "771bed1ea7408a9338c2148c4011e2e1e5369db5f6e45ded5a69c8c5ab7ce5fc",
+          "new_body_sha256": "771bed1ea7408a9338c2148c4011e2e1e5369db5f6e45ded5a69c8c5ab7ce5fc"
+        },
+        {
+          "head": "continuous_pulled_literalPhaseFunctional_variableTwist",
+          "kind": "theorem",
+          "old_statement": "theorem continuous_pulled_literalPhaseFunctional_variableTwist\n    {A : Type} [TopologicalSpace A] [CompleteSpace E]\n    {planes : A → Bool → ℝ → Submodule ℝ E} {a₀ : A}\n    (G : ContinuousWeightedSourceGaugeFamily planes a₀)\n    (K : InteriorPhaseTest E) (δ : ℝ) (hδ : 0 ≤ δ)\n    (shift : G.neighborhood → ℝ) (hshift : Continuous shift)\n    (Θ : G.neighborhood → E ≃ₗᵢ[ℝ] E)\n    (hΘ : Continuous (fun a ↦\n      (Θ a).symm.toContinuousLinearEquiv.toContinuousLinearMap)) :\n    Continuous (fun a : G.neighborhood ↦\n      (literalPhaseFunctional (planes := planes a.val) K hδ (shift a) (Θ a)).comp\n        ((G.gauge a).sourceEquiv δ hδ 4).toContinuousLinearMap)",
+          "new_statement": "theorem continuous_pulled_literalPhaseFunctional_variableTwist\n    {A : Type} [TopologicalSpace A] [CompleteSpace E]\n    {planes : A → Bool → ℝ → Submodule ℝ E} {a₀ : A}\n    (G : ContinuousWeightedSourceGaugeFamily planes a₀)\n    (K : InteriorPhaseTest E) (δ : ℝ) (hδ : 0 ≤ δ)\n    (shift : G.neighborhood → ℝ) (hshift : Continuous shift)\n    (Θ : G.neighborhood → E ≃ₗᵢ[ℝ] E)\n    (hΘ : Continuous (fun a ↦\n      (Θ a).symm.toContinuousLinearEquiv.toContinuousLinearMap)) :\n    Continuous (fun a : G.neighborhood ↦\n      (K.sourceFunctional (planes := planes a.val) hδ (shift a)\n        (Θ a).symm.toContinuousLinearEquiv).comp\n        ((G.gauge a).sourceEquiv δ hδ 4).toContinuousLinearMap)",
+          "statement_byte_identical": false,
+          "body_byte_identical": true,
+          "old_body_sha256": "950c267f368a85c423827bb53ecf6973346ef62d7571a725d7d6d32f15e6b906",
+          "new_body_sha256": "950c267f368a85c423827bb53ecf6973346ef62d7571a725d7d6d32f15e6b906"
+        }
+      ]
+    },
+    {
+      "file": "LinearSlice",
+      "old_heads": [
+        "exists_sourceFunctional_positive",
+        "exists_sourceFunctional_rightInverse",
+        "sourceFunctional_surjective",
+        "sourceFunctional_ne_zero",
+        "sourceFunctional_closed_codim_one",
+        "literalPhaseFunctional_nonzero_surjective",
+        "exists_literalPhaseFunctional_rightInverse",
+        "literalPhaseFunctional_closed_codim_one"
+      ],
+      "new_heads": [
+        "exists_sourceFunctional_positive",
+        "exists_sourceFunctional_rightInverse",
+        "sourceFunctional_surjective",
+        "sourceFunctional_ne_zero",
+        "sourceFunctional_closed_codim_one",
+        "literalPhaseFunctional_nonzero_surjective",
+        "exists_literalPhaseFunctional_rightInverse",
+        "literalPhaseFunctional_closed_codim_one"
+      ],
+      "added": [],
+      "removed": [],
+      "existing": [
+        {
+          "head": "exists_sourceFunctional_positive",
+          "kind": "theorem",
+          "old_statement": "theorem exists_sourceFunctional_positive\n    (K : InteriorPhaseTest E) (hδ : 0 ≤ δ) (a : ℝ) (e : E ≃L[ℝ] E)\n    {f : Point → E}\n    (hnorm : (∫ z, K.cutoff z * K.covector (f z)) = 1) :\n    ∃ x : StripW1p δ planes 4,\n      0 < K.sourceFunctional hδ a e x",
+          "new_statement": "theorem exists_sourceFunctional_positive\n    (K : InteriorPhaseTest E) (hδ : 0 ≤ δ) (a : ℝ) (e : E ≃L[ℝ] E)\n    {f : Point → E}\n    (hnorm : (∫ z, K.cutoff z * K.covector (f z)) = 1) :\n    ∃ x : StripW1p δ planes 4,\n      0 < K.sourceFunctional hδ a e x",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "770fa70534eb0a3fc463d0405d8a73ec8626e4a69d47727203a3388a8d7c1e32",
+          "new_body_sha256": "770fa70534eb0a3fc463d0405d8a73ec8626e4a69d47727203a3388a8d7c1e32"
+        },
+        {
+          "head": "exists_sourceFunctional_rightInverse",
+          "kind": "theorem",
+          "old_statement": "theorem exists_sourceFunctional_rightInverse\n    (K : InteriorPhaseTest E) (hδ : 0 ≤ δ) (a : ℝ) (e : E ≃L[ℝ] E)\n    {f : Point → E}\n    (hnorm : (∫ z, K.cutoff z * K.covector (f z)) = 1) :\n    ∃ Q : ℝ →L[ℝ] StripW1p δ planes 4,\n      (K.sourceFunctional hδ a e).comp Q = ContinuousLinearMap.id ℝ ℝ",
+          "new_statement": "theorem exists_sourceFunctional_rightInverse\n    (K : InteriorPhaseTest E) (hδ : 0 ≤ δ) (a : ℝ) (e : E ≃L[ℝ] E)\n    {f : Point → E}\n    (hnorm : (∫ z, K.cutoff z * K.covector (f z)) = 1) :\n    ∃ Q : ℝ →L[ℝ] StripW1p δ planes 4,\n      (K.sourceFunctional hδ a e).comp Q = ContinuousLinearMap.id ℝ ℝ",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "d39ad7cd54affa4c5262bb9f3d6e22a59b811f0e9c394bf1c1fca79f0e9f89ad",
+          "new_body_sha256": "d39ad7cd54affa4c5262bb9f3d6e22a59b811f0e9c394bf1c1fca79f0e9f89ad"
+        },
+        {
+          "head": "sourceFunctional_surjective",
+          "kind": "theorem",
+          "old_statement": "theorem sourceFunctional_surjective\n    (K : InteriorPhaseTest E) (hδ : 0 ≤ δ) (a : ℝ) (e : E ≃L[ℝ] E)\n    {f : Point → E}\n    (hnorm : (∫ z, K.cutoff z * K.covector (f z)) = 1) :\n    Surjective (K.sourceFunctional (planes := planes) hδ a e)",
+          "new_statement": "theorem sourceFunctional_surjective\n    (K : InteriorPhaseTest E) (hδ : 0 ≤ δ) (a : ℝ) (e : E ≃L[ℝ] E)\n    {f : Point → E}\n    (hnorm : (∫ z, K.cutoff z * K.covector (f z)) = 1) :\n    Surjective (K.sourceFunctional (planes := planes) hδ a e)",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "3d54aa5ca74dd1321fd844e2b0fd1fe8f13aad2435c1cfa26f555ffe7d1c60bc",
+          "new_body_sha256": "3d54aa5ca74dd1321fd844e2b0fd1fe8f13aad2435c1cfa26f555ffe7d1c60bc"
+        },
+        {
+          "head": "sourceFunctional_ne_zero",
+          "kind": "theorem",
+          "old_statement": "theorem sourceFunctional_ne_zero\n    (K : InteriorPhaseTest E) (hδ : 0 ≤ δ) (a : ℝ) (e : E ≃L[ℝ] E)\n    {f : Point → E}\n    (hnorm : (∫ z, K.cutoff z * K.covector (f z)) = 1) :\n    K.sourceFunctional (planes := planes) hδ a e ≠ 0",
+          "new_statement": "theorem sourceFunctional_ne_zero\n    (K : InteriorPhaseTest E) (hδ : 0 ≤ δ) (a : ℝ) (e : E ≃L[ℝ] E)\n    {f : Point → E}\n    (hnorm : (∫ z, K.cutoff z * K.covector (f z)) = 1) :\n    K.sourceFunctional (planes := planes) hδ a e ≠ 0",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "eafcd776aff202f9db772f11e93cd0e03c3f02c339d2e6eb6bec232042ce3f32",
+          "new_body_sha256": "eafcd776aff202f9db772f11e93cd0e03c3f02c339d2e6eb6bec232042ce3f32"
+        },
+        {
+          "head": "sourceFunctional_closed_codim_one",
+          "kind": "theorem",
+          "old_statement": "theorem sourceFunctional_closed_codim_one\n    (K : InteriorPhaseTest E) (hδ : 0 ≤ δ) (a : ℝ) (e : E ≃L[ℝ] E)\n    {f : Point → E}\n    (hnorm : (∫ z, K.cutoff z * K.covector (f z)) = 1) :\n    let L : StripW1p δ planes 4 →L[ℝ] ℝ := K.sourceFunctional hδ a e\n    IsClosed (L.ker : Set (StripW1p δ planes 4)) ∧\n      Module.finrank ℝ (StripW1p δ planes 4 ⧸ L.ker) = 1",
+          "new_statement": "theorem sourceFunctional_closed_codim_one\n    (K : InteriorPhaseTest E) (hδ : 0 ≤ δ) (a : ℝ) (e : E ≃L[ℝ] E)\n    {f : Point → E}\n    (hnorm : (∫ z, K.cutoff z * K.covector (f z)) = 1) :\n    let L : StripW1p δ planes 4 →L[ℝ] ℝ := K.sourceFunctional hδ a e\n    IsClosed (L.ker : Set (StripW1p δ planes 4)) ∧\n      Module.finrank ℝ (StripW1p δ planes 4 ⧸ L.ker) = 1",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "a41d7cd833ed8e996aeeb5d38947ac178baa449ad9ef0b6d2a6b9ff7ed822f92",
+          "new_body_sha256": "a41d7cd833ed8e996aeeb5d38947ac178baa449ad9ef0b6d2a6b9ff7ed822f92"
+        },
+        {
+          "head": "literalPhaseFunctional_nonzero_surjective",
+          "kind": "theorem",
+          "old_statement": "theorem literalPhaseFunctional_nonzero_surjective\n    (K : InteriorPhaseTest E) (hδ : 0 ≤ δ) (a : ℝ) (Θ : E ≃ₗᵢ[ℝ] E)\n    {f : Point → E}\n    (hnorm : (∫ z, K.cutoff z * K.covector (f z)) = 1) :\n    literalPhaseFunctional (planes := planes) K hδ a Θ ≠ 0 ∧\n      Surjective (literalPhaseFunctional (planes := planes) K hδ a Θ)",
+          "new_statement": "theorem literalPhaseFunctional_nonzero_surjective\n    (K : InteriorPhaseTest E) (hδ : 0 ≤ δ) (a : ℝ) (Θ : E ≃ₗᵢ[ℝ] E)\n    {f : Point → E}\n    (hnorm : (∫ z, K.cutoff z * K.covector (f z)) = 1) :\n    K.sourceFunctional (planes := planes) hδ a Θ.symm.toContinuousLinearEquiv ≠ 0 ∧\n      Surjective (K.sourceFunctional (planes := planes) hδ a Θ.symm.toContinuousLinearEquiv)",
+          "statement_byte_identical": false,
+          "body_byte_identical": true,
+          "old_body_sha256": "521737ad37a0e0d134d4de011a54809e5dbb1c7ee428c42fa768657fdee0a73e",
+          "new_body_sha256": "521737ad37a0e0d134d4de011a54809e5dbb1c7ee428c42fa768657fdee0a73e"
+        },
+        {
+          "head": "exists_literalPhaseFunctional_rightInverse",
+          "kind": "theorem",
+          "old_statement": "theorem exists_literalPhaseFunctional_rightInverse\n    (K : InteriorPhaseTest E) (hδ : 0 ≤ δ) (a : ℝ) (Θ : E ≃ₗᵢ[ℝ] E)\n    {f : Point → E}\n    (hnorm : (∫ z, K.cutoff z * K.covector (f z)) = 1) :\n    ∃ Q : ℝ →L[ℝ] StripW1p δ planes 4,\n      (literalPhaseFunctional K hδ a Θ).comp Q = ContinuousLinearMap.id ℝ ℝ",
+          "new_statement": "theorem exists_literalPhaseFunctional_rightInverse\n    (K : InteriorPhaseTest E) (hδ : 0 ≤ δ) (a : ℝ) (Θ : E ≃ₗᵢ[ℝ] E)\n    {f : Point → E}\n    (hnorm : (∫ z, K.cutoff z * K.covector (f z)) = 1) :\n    ∃ Q : ℝ →L[ℝ] StripW1p δ planes 4,\n      (K.sourceFunctional hδ a Θ.symm.toContinuousLinearEquiv).comp Q = ContinuousLinearMap.id ℝ ℝ",
+          "statement_byte_identical": false,
+          "body_byte_identical": true,
+          "old_body_sha256": "54d6c9afe1412b39c065c472375d91206e9327548d97544c955b1a029765d137",
+          "new_body_sha256": "54d6c9afe1412b39c065c472375d91206e9327548d97544c955b1a029765d137"
+        },
+        {
+          "head": "literalPhaseFunctional_closed_codim_one",
+          "kind": "theorem",
+          "old_statement": "theorem literalPhaseFunctional_closed_codim_one\n    (K : InteriorPhaseTest E) (hδ : 0 ≤ δ) (a : ℝ) (Θ : E ≃ₗᵢ[ℝ] E)\n    {f : Point → E}\n    (hnorm : (∫ z, K.cutoff z * K.covector (f z)) = 1) :\n    let L := literalPhaseFunctional (planes := planes) K hδ a Θ\n    IsClosed (L.ker : Set (StripW1p δ planes 4)) ∧\n      Module.finrank ℝ (StripW1p δ planes 4 ⧸ L.ker) = 1",
+          "new_statement": "theorem literalPhaseFunctional_closed_codim_one\n    (K : InteriorPhaseTest E) (hδ : 0 ≤ δ) (a : ℝ) (Θ : E ≃ₗᵢ[ℝ] E)\n    {f : Point → E}\n    (hnorm : (∫ z, K.cutoff z * K.covector (f z)) = 1) :\n    let L := K.sourceFunctional (planes := planes) hδ a Θ.symm.toContinuousLinearEquiv\n    IsClosed (L.ker : Set (StripW1p δ planes 4)) ∧\n      Module.finrank ℝ (StripW1p δ planes 4 ⧸ L.ker) = 1",
+          "statement_byte_identical": false,
+          "body_byte_identical": true,
+          "old_body_sha256": "e445d012adcb07e696c4c83573478c9cea97a0a2a565626456b6330c2e1b915f",
+          "new_body_sha256": "e445d012adcb07e696c4c83573478c9cea97a0a2a565626456b6330c2e1b915f"
+        }
+      ]
+    },
+    {
+      "file": "PhysicalPullback",
+      "old_heads": [
+        "reference_centre_in_phaseDomain",
+        "reference_physicalPhase_at_centre",
+        "reference_physicalPhase_continuous_near_centre",
+        "physicalPhase_pullback_of_reference_tube"
+      ],
+      "new_heads": [
+        "reference_centre_in_phaseDomain",
+        "reference_physicalPhase_at_centre",
+        "reference_physicalPhase_continuous_near_centre",
+        "physicalPhase_pullback_of_reference_tube"
+      ],
+      "added": [],
+      "removed": [],
+      "existing": [
+        {
+          "head": "reference_centre_in_phaseDomain",
+          "kind": "theorem",
+          "old_statement": "theorem reference_centre_in_phaseDomain\n    (m : C(Point, M))\n    (hcentre : ∀ w ∈ tsupport K.cutoff, S.tube (w - (a₀, 0), 0) = m w) :\n    m ∈ physicalPhaseDomain K C a₀",
+          "new_statement": "theorem reference_centre_in_phaseDomain\n    (m : C(Point, M))\n    (hcentre : ∀ w ∈ tsupport K.cutoff, S.tube (w - (a₀, 0), 0) = m w) :\n    m ∈ physicalPhaseDomain K C a₀",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "ec7da374be36618b8ca7b294256d1fd9dad6eeb1f08271a2407369d8a5bbbdc9",
+          "new_body_sha256": "ec7da374be36618b8ca7b294256d1fd9dad6eeb1f08271a2407369d8a5bbbdc9"
+        },
+        {
+          "head": "reference_physicalPhase_at_centre",
+          "kind": "theorem",
+          "old_statement": "theorem reference_physicalPhase_at_centre\n    (m : C(Point, M))\n    (hcentre : ∀ w ∈ tsupport K.cutoff, S.tube (w - (a₀, 0), 0) = m w) :\n    physicalPhase K C a₀ (ContinuousLinearEquiv.refl ℝ E) m = 0",
+          "new_statement": "theorem reference_physicalPhase_at_centre\n    (m : C(Point, M))\n    (hcentre : ∀ w ∈ tsupport K.cutoff, S.tube (w - (a₀, 0), 0) = m w) :\n    physicalPhase K C a₀ (ContinuousLinearEquiv.refl ℝ E) m = 0",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "cb46d96c6616f9813d4bcd76210690358921be0fd81d0bba5c811f8370eb3f87",
+          "new_body_sha256": "cb46d96c6616f9813d4bcd76210690358921be0fd81d0bba5c811f8370eb3f87"
+        },
+        {
+          "head": "reference_physicalPhase_continuous_near_centre",
+          "kind": "theorem",
+          "old_statement": "theorem reference_physicalPhase_continuous_near_centre\n    (m : C(Point, M))\n    (hcentre : ∀ w ∈ tsupport K.cutoff, S.tube (w - (a₀, 0), 0) = m w) :\n    IsOpen (physicalPhaseDomain K C a₀) ∧ m ∈ physicalPhaseDomain K C a₀ ∧\n      ContinuousOn (physicalPhase K C a₀ (ContinuousLinearEquiv.refl ℝ E))\n        (physicalPhaseDomain K C a₀)",
+          "new_statement": "theorem reference_physicalPhase_continuous_near_centre\n    (m : C(Point, M))\n    (hcentre : ∀ w ∈ tsupport K.cutoff, S.tube (w - (a₀, 0), 0) = m w) :\n    IsOpen (physicalPhaseDomain K C a₀) ∧ m ∈ physicalPhaseDomain K C a₀ ∧\n      ContinuousOn (physicalPhase K C a₀ (ContinuousLinearEquiv.refl ℝ E))\n        (physicalPhaseDomain K C a₀)",
+          "statement_byte_identical": true,
+          "body_byte_identical": true,
+          "old_body_sha256": "e608693bbdb047e07ba9c24b1fd95f5e304b782eb238cb30355460763125f440",
+          "new_body_sha256": "e608693bbdb047e07ba9c24b1fd95f5e304b782eb238cb30355460763125f440"
+        },
+        {
+          "head": "physicalPhase_pullback_of_reference_tube",
+          "kind": "theorem",
+          "old_statement": "theorem physicalPhase_pullback_of_reference_tube\n    (hδ : 0 ≤ δ) (T : SpatialStripTube I (M := M) δ planes) (a : ℝ)\n    (e : E ≃ₗᵢ[ℝ] E) (hradius : T.radius = S.radius)\n    (hplateau : ∀ w ∈ tsupport K.cutoff, ∀ v ∈ ball (0 : E) T.radius,\n      S.tube (w - (a₀, 0), e v) = T.tube (w - (a, 0), v))\n    (x : StripW1p δ planes 4) (hx : x ∈ T.region) :\n    shiftedPhysicalMap a (T.map x) ∈ physicalPhaseDomain K C a₀ ∧\n      physicalPhase K C a₀ (ContinuousLinearEquiv.refl ℝ E)\n        (shiftedPhysicalMap a (T.map x)) =\n        K.sourceFunctional hδ a e.toContinuousLinearEquiv x",
+          "new_statement": "theorem physicalPhase_pullback_of_reference_tube\n    (hδ : 0 ≤ δ) (T : SpatialStripTube I (M := M) δ planes) (a : ℝ)\n    (e : E ≃ₗᵢ[ℝ] E) (hradius : T.radius = S.radius)\n    (hplateau : ∀ w ∈ tsupport K.cutoff, ∀ v ∈ ball (0 : E) T.radius,\n      S.tube (w - (a₀, 0), e v) = T.tube (w - (a, 0), v))\n    (x : StripW1p δ planes 4) (hx : x ∈ T.region) :\n    shiftedPhysicalMap a (T.map x) ∈ physicalPhaseDomain K C a₀ ∧\n      physicalPhase K C a₀ (ContinuousLinearEquiv.refl ℝ E)\n        (shiftedPhysicalMap a (T.map x)) =\n        K.sourceFunctional hδ a e.toContinuousLinearEquiv x",
+          "statement_byte_identical": true,
+          "body_byte_identical": false,
+          "old_body_sha256": "6ad8c25db0895e5442a800ad54c455ef108ac61d95d4b40dc9e70a28270401a1",
+          "new_body_sha256": "63e69a991131a19fa031c1ef4cdda1656dfa2bc0d482a7696ec3c0b27554b557"
+        }
+      ]
+    }
+  ],
+  "normalizer": {
+    "new_head": "JainFirst.Unconditional.ContinuationPhysicalPhase.exists_normalized_componentPhaseTest",
+    "original_owner": "JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlicesTest",
+    "original_blob": "a9ca2005ffc8f799b88aeb1226d657be0864b085",
+    "original_source_sha256": "68420278acd84dcc31d47245431f00ca8dae0d9ef0f538a767e9b30e06711c15",
+    "declaration_and_proof_sha256": "c037e716b7bad22942463aea31f90f67a50c33cd5fc423414a73afc16173ac63",
+    "complete_declaration_and_proof_byte_identical": true,
+    "stronger_hypotheses": false
+  },
+  "literal_definition": {
+    "owner": "JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlicesAmbient",
+    "blob": "2f532606addaa8cf41e0943ec513b00cd644c162",
+    "sha256": "9b24050f15b2d96b8b6de17558df931187dd6017350d5f40a9cf598ce4e18e25",
+    "rhs": "K.sourceFunctional hδ shift Θ.symm.toContinuousLinearEquiv",
+    "definitional_correspondence": "rfl after unfolding the original definition",
+    "new_definition_introduced": false
+  },
+  "quantitative_delta": {
+    "existing_declarations_in_five_files": 30,
+    "unchanged_statement_bytes": 26,
+    "definitionally_expanded_statements": 4,
+    "unchanged_existing_body_bytes": 27,
+    "normalizer_callee_only_body_changes": 2,
+    "rewritten_full_region_pullback_body": 1,
+    "added_theorems": 1,
+    "removed_heads": 0,
+    "expected_primary_heads": 258,
+    "expected_primary_definition_bodies": 55,
+    "expected_integration_heads_after_selected_family_bridge": 265,
+    "expected_integration_definition_bodies": 57,
+    "native_core_heads_unchanged": 49
+  },
+  "exact_direct_imports": {
+    "ComponentTest": [
+      "JainFirst.Unconditional.ContinuationPhysicalPhase.ComponentDerivative",
+      "JainFirst.Pairwise.NativeTrinePhysicalPhaseSlicesAmbient",
+      "Mathlib.Analysis.Normed.Module.HahnBanach",
+      "Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension",
+      "TauCeti.Analysis.Calculus.BumpFunction.Cutoff"
+    ],
+    "DualContinuity": [
+      "JainFirst.Pairwise.NativeTrinePhysicalPhaseSlicesIndependence"
+    ],
+    "LinearSlice": [
+      "public import JainFirst.Pairwise.NativeTrinePhysicalPhaseSlicesIndependence",
+      "import all JainFirst.Pairwise.NativeTrinePhysicalPhaseSlicesIndependence"
+    ],
+    "PhysicalPullback": [
+      "JainFirst.Pairwise.NativeTrinePhysicalPhaseSlicesPhysical",
+      "JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice"
+    ],
+    "ReferenceComponentTest": "imports unchanged"
+  },
+  "mathematics": {
+    "source": "The original StripW1p δ planes 4 and its subtype inclusion, unchanged.",
+    "functional": "The actual upstream InteriorPhaseTest.sourceFunctional; four convenience conclusions unfold only the original literalPhaseFunctional definition.",
+    "physical_phase": "The actual upstream physicalPhase, physicalPhaseDomain, augmentedTube and shiftedPhysicalMap; no replacement object.",
+    "normalization": "Original Hahn–Banach, smooth cutoff and positive integral proof; same field/nonzero/open-window hypotheses.",
+    "physical_pullback": "Same original x∈T.region, same full tube ball, same radius equality, same fixed augmented reference chart, same whole-ball alignment. The proof reads T.fullBoundedValue, uses actual tube equality to invert C, then the original measure-preserving strip shift to identify the scalar integral.",
+    "gauge": "All G and sourceEquiv occurrences, hypotheses and operator-norm target in the dual continuity theorem are unchanged."
+  },
+  "author_checked": {
+    "nested_comment_and_string_aware_declaration_comparison": true,
+    "all_five_github_fetchback_bytes": true,
+    "normalizer_full_proof_copy": true,
+    "compiler_run": false
+  },
+  "independently_reported_dependency_check": {
+    "reviewer": "/root/build_cache",
+    "method": "Read-only exact five-file overlay; no snapshot mutation or Lean invocation.",
+    "heavy_three_root_project_closure_before": 2755,
+    "heavy_three_root_project_closure_after": 1642,
+    "after_original_modules_already_qualified": 1638,
+    "new_original_compiles_before_four_owned_modules": 0,
+    "full_33_plus_2_audit_project_closure_before": 3420,
+    "full_33_plus_2_audit_project_closure_after": 3125,
+    "nonbaseline_originals_before": 338,
+    "nonbaseline_originals_after": 73,
+    "after_matching_original_receipts": 40,
+    "after_originals_remaining": 33,
+    "Readback_Main_absent_after": true,
+    "additional_external_import_facets_checked": 21,
+    "additional_external_import_facets_matching": 21,
+    "limits": "Source closure and receipt qualification only; actual source elaboration and full audit acceptance remain pending."
+  },
+  "reproducer": {
+    "path": "compare.mjs",
+    "execution": "node compare.mjs <exact c0d checkout> <candidate checkout>",
+    "actual_exit_code": 0,
+    "actual_result": {
+      "oldCount": 30,
+      "newCount": 31,
+      "unchangedStatements": 26,
+      "expandedStatements": 4,
+      "unchangedBodies": 27
+    },
+    "limits": "A lexical source and byte-hash check, not a Lean parser, elaborator, or proof checker. It recognizes the ordinary def/theorem forms present in these five pinned files; the separate full inventory census remains required."
+  }
+}
