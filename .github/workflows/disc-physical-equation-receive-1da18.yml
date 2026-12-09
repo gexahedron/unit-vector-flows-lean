@@ -1,0 +1,131 @@
+name: Disc physical equation independent reception 1da18
+
+on:
+  pull_request:
+    branches: [codex/disc-finite-energy-check-20261209-400c]
+    paths:
+      - .github/workflows/disc-physical-equation-receive-1da18.yml
+      - .github/disc-physical-equation-1da18/receiver.py
+      - .github/disc-physical-equation-1da18/expected.json
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: disc-physical-equation-receive-1da18-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  receive:
+    if: github.event.pull_request.head.ref == 'codex/disc-physical-equation-check-20261209-1da18'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PROOF_SHA: 5f1978d14fd9caef9506e1492b15a154604e0185
+      PRODUCER_CONTROL_SHA: 33186ea158397852b0c0f7de5123300bf8104abc
+      PRODUCER_WORKFLOW_SHA: 3012bd3156d0cdba3631fe33da0e88e89c7343c4
+      PRODUCER_RUN_ID: '48289869307'
+      PRODUCER_ATTEMPT: '1'
+      PRODUCER_JOB_ID: '148257613448'
+      ORIGINAL_ARTIFACT_ID: '16277987292'
+      ORIGINAL_ZIP_SHA256: '4b5f72d4804c397e6cecc06f5a40bd5ccac6c5f3e8ec1d88c79349efd4a2abd2'
+      ORIGINAL_ZIP_BYTES: '3617195038'
+      RECEIVER_SHA256: '5afb9bffb2b75077652ba658f78a7e1b8188d46e05d3a2cd263e41a818379f55'
+      EXPECTED_SHA256: 76e37f38696198554b42693234105c00bf564b56e9dd6a44d2595091c5727702
+      GIT_NO_REPLACE_OBJECTS: '1'
+    steps:
+      - name: Check out the exact independent reception controller
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bind the independently reviewed receiver and expectations
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reception/incoming reception/controller
+          python - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          root = pathlib.Path('.')
+          pairs = {
+              '.github/disc-physical-equation-1da18/receiver.py': os.environ['RECEIVER_SHA256'],
+              '.github/disc-physical-equation-1da18/expected.json': os.environ['EXPECTED_SHA256'],
+          }
+          for name, digest in pairs.items():
+              raw = (root/name).read_bytes()
+              assert hashlib.sha256(raw).hexdigest() == digest, name
+          head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          execution = {
+              'schema': 'disc-physical-equation-reception-controller-1da18/v1',
+              'controller_commit': head,
+              'workflow_commit': os.environ['GITHUB_SHA'],
+              'workflow_ref': os.environ['GITHUB_WORKFLOW_REF'],
+              'run_id': os.environ['GITHUB_RUN_ID'],
+              'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'proof_commit': os.environ['PROOF_SHA'],
+              'producer_controller_commit': os.environ['PRODUCER_CONTROL_SHA'],
+              'producer_workflow_commit': os.environ['PRODUCER_WORKFLOW_SHA'],
+              'receiver_sha256': os.environ['RECEIVER_SHA256'],
+              'expected_sha256': os.environ['EXPECTED_SHA256'],
+              'acceptance': 'Transport and original evidence verification only; independent original-contract review is still required.'
+          }
+          pathlib.Path('reception/controller/execution.json').write_text(json.dumps(execution, indent=2, sort_keys=True)+'\n')
+          print(json.dumps(execution, sort_keys=True))
+          PY
+          cp .github/disc-physical-equation-1da18/receiver.py reception/controller/receiver.py
+          cp .github/disc-physical-equation-1da18/expected.json reception/controller/expected.json
+          cp .github/workflows/disc-physical-equation-receive-1da18.yml reception/controller/workflow.yml
+      - name: Fetch immutable original source and workflow objects
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin "$PROOF_SHA" "$PRODUCER_CONTROL_SHA" "$PRODUCER_WORKFLOW_SHA"
+          python .github/disc-physical-equation-1da18/receiver.py self-test | tee reception/controller/self-test.log
+      - name: Download the original provider records and complete original artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "/repos/gexahedron/unit-vector-flows-lean/actions/artifacts/$ORIGINAL_ARTIFACT_ID" > reception/incoming/artifact.json
+          gh api "/repos/gexahedron/unit-vector-flows-lean/actions/runs/$PRODUCER_RUN_ID/attempts/$PRODUCER_ATTEMPT" > reception/incoming/run.json
+          gh api "/repos/gexahedron/unit-vector-flows-lean/actions/runs/$PRODUCER_RUN_ID/attempts/$PRODUCER_ATTEMPT/jobs?per_page=100" > reception/incoming/jobs.json
+          gh api "/repos/gexahedron/unit-vector-flows-lean/actions/jobs/$PRODUCER_JOB_ID/logs" > reception/incoming/job.log
+          gh api "/repos/gexahedron/unit-vector-flows-lean/actions/artifacts/$ORIGINAL_ARTIFACT_ID/zip" > original-checkpoint.zip
+          python - <<'PY'
+          import hashlib, os, pathlib
+          p = pathlib.Path('original-checkpoint.zip')
+          assert p.stat().st_size == int(os.environ['ORIGINAL_ZIP_BYTES'])
+          with p.open('rb') as f:
+              digest = hashlib.file_digest(f, 'sha256').hexdigest()
+          assert digest == os.environ['ORIGINAL_ZIP_SHA256']
+          print('ORIGINAL_ZIP_SHA256='+digest)
+          print('ORIGINAL_ZIP_BYTES='+str(p.stat().st_size))
+          PY
+      - name: Independently verify the original bytes, fresh receipts and complete type DAGs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python .github/disc-physical-equation-1da18/receiver.py verify \
+            --repo . \
+            --expected .github/disc-physical-equation-1da18/expected.json \
+            --expected-sha256 "$EXPECTED_SHA256" \
+            --zip original-checkpoint.zip \
+            --artifact-json reception/incoming/artifact.json \
+            --run-json reception/incoming/run.json \
+            --jobs-json reception/incoming/jobs.json \
+            --job-log reception/incoming/job.log \
+            --out reception/received 2>&1 | tee reception/controller/verification.log
+      - name: Upload the original received evidence and independent reception record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-physical-equation-reception-1da18-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reception/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
