@@ -1,7 +1,7 @@
 module
 
 public import JainFirst.Unconditional.ContinuationBreakingZeroReadback.Generic
-import all JainFirst.Native.BlockF2ClosedCore
+import all JainFirst.Native.BlockF2TraceBound
 
 /-!
 # Pointwise physical equations of restored continuation zeros
