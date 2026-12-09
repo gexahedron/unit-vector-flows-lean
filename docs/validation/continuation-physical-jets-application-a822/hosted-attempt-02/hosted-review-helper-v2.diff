@@ -1,0 +1,82 @@
+--- review_hosted_evidence_a822.py
++++ review_hosted_evidence_a822_v2.py
+@@ -21,8 +21,10 @@
+ import sys
+ import zipfile
+ 
+-PROOF = "f7a5042f886387b56f6c3574d0072e1dee2bdaba"
+-CONTROLLER = "98dbc7f0f36b38b9f6b4505890865398ae86bc60"
++PROOF = "a1113b5bde6e6669eb5b136d78dc00b29b17b7c5"
++CONTROLLER = "6fc5ecb5227f2817c61dffc20d75f2b32527dbdd"
++RUN_ID = 48349680760
++JOB_ID = 148466444110
+ CORE = "4848456843782382b90792591314deb333c6749e"
+ NAMESPACE = "JainFirst.Unconditional.ContinuationJets."
+ IMPLEMENTATIONS = [NAMESPACE + name for name in [
+@@ -36,7 +38,7 @@
+ CONTRIBUTION = "ci/lean/contributions/continuation-physical-jets-application-a822.json"
+ CORE_CONTRIBUTION = "ci/lean/contributions/continuation-physical-jets-115850.json"
+ WORKFLOW = ".github/workflows/continuation-jets-application-check-a822.yml"
+-WORKFLOW_BLOB = "28f083568598a92eeba0f2497cf230d91aaea4a6"
++WORKFLOW_BLOB = "e999bbeca84faf31b1e70d5e285f5732e767e7f7"
+ COMPILER = "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
+ HELPERS = {
+     "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+@@ -598,6 +600,13 @@
+     require(producer["repository"]["full_name"] == "gexahedron/unit-vector-flows-lean"
+             and producer["head_repository"]["full_name"] == "gexahedron/unit-vector-flows-lean",
+             "Authentic producer repository mismatch")
++    require(args.job_metadata is not None, "Authentic job API snapshot is required")
++    job = json.loads(args.job_metadata.read_text())
++    require(job["id"] == JOB_ID and job["run_id"] == RUN_ID
++            and job["run_attempt"] == args.attempt and job["head_sha"] == CONTROLLER
++            and job["head_branch"] == producer["head_branch"]
++            and job["name"] == "scoped-verification",
++            "Authentic producer job identity mismatch")
+     require(args.artifact_metadata is not None, "Authentic artifact API snapshot is required")
+     artifact_metadata = json.loads(args.artifact_metadata.read_text())
+     require(artifact_metadata["name"] == f"continuation-physical-jets-application-a822-{args.run_id}-{args.attempt}"
+@@ -664,6 +673,8 @@
+         "artifact_id": artifact_metadata["id"],
+         "artifact_api_snapshot_sha256": digest_bytes(args.artifact_metadata.read_bytes()),
+         "producer_api_snapshot_sha256": digest_bytes(args.producer_metadata.read_bytes()),
++        "producer_job_id": JOB_ID,
++        "job_api_snapshot_sha256": digest_bytes(args.job_metadata.read_bytes()),
+         "proof_commit": PROOF, "controller_commit": args.controller,
+         "producer_run_id": args.run_id, "producer_attempt": args.attempt,
+         "project_source_count": expected["project_source_count"],
+@@ -685,13 +696,16 @@
+     parser.add_argument("--sha256")
+     parser.add_argument("--producer-metadata", type=Path)
+     parser.add_argument("--artifact-metadata", type=Path)
+-    parser.add_argument("--run-id", type=int, default=48345728028)
++    parser.add_argument("--job-metadata", type=Path)
++    parser.add_argument("--run-id", type=int, default=RUN_ID)
+     parser.add_argument("--attempt", type=int, default=1)
+     parser.add_argument("--controller", default=CONTROLLER)
+     parser.add_argument("--source-only", action="store_true")
+     parser.add_argument("--out", type=Path, required=True)
+     args = parser.parse_args()
+     require(bool(re.fullmatch(r"[0-9a-f]{40}", args.controller)), "Invalid controller commit")
++    require(args.controller == CONTROLLER and args.run_id == RUN_ID and args.attempt == 1,
++            "Frozen v2 review requires its exact controller, run, and attempt")
+     git = GitSources(args.repo)
+     try:
+         expected = source_expectations(git)
+@@ -701,6 +715,8 @@
+                 "status": "source-and-expectations-prepared-only-no-hosted-result-reviewed",
+                 "proof_commit": PROOF, "proof_tree": expected["proof_tree"],
+                 "controller_commit": args.controller, "controller_workflow_blob": WORKFLOW_BLOB,
++                "expected_producer_run_id": RUN_ID, "expected_producer_attempt": 1,
++                "expected_producer_job_id": JOB_ID,
+                 "owned_roots": OWNED, "project_source_count": expected["project_source_count"],
+                 "source_closure_commitment_sha256": expected["source_closure_commitment_sha256"],
+                 "required_public_heads": len(expected["required_public"]),
+@@ -721,6 +737,7 @@
+     finally:
+         git.close()
+     report["review_helper_sha256"] = digest_bytes(Path(__file__).read_bytes())
++    report["reviewer_revision"] = "v2-exact-a1113b5-48349680760"
+     args.out.parent.mkdir(parents=True, exist_ok=True)
+     args.out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+     print(json.dumps({k: report[k] for k in ("status", "proof_commit", "error", "pending_roots")
