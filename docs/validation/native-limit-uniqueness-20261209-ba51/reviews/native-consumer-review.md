@@ -5,7 +5,7 @@ Reviewer: /root/paper_audit. This is a source-level mathematical/type-contract r
 ## Exact reviewed sources
 
 - `JainFirst/Unconditional/NativeLimitUniqueness/Consumer.lean`: SHA256 `f06ce93a3341d50297cac920e303e96090811a83e74ffd403dd29e3d9b20d43e`.
-- `JainFirst/Unconditional/NativeLimitUniqueness/FamilyConsumers.lean`: SHA256 `47eef703bea6114f9652212bb301536b483848112f195245a2c1e30c0bc1c336`.
+- `JainFirst/Unconditional/NativeLimitUniqueness/FamilyConsumers.lean`: SHA256 `99f3afc055b9c0cea704e0f3758e208c1128c31a42669ae05247e5cd1d4386e1`.
 - `JainFirst/Unconditional/Gluing/CollarAcceptance.lean`: SHA256 `35d2917f6fd279dd8cfe390fed5d8527a94f6352127e2739827509db30ab1767`.
 - `JainFirst/Unconditional/Extraction/FaceAssembly.lean`: SHA256 `0c68f3d55fcb2619606f2f2f9f89f0ab4caeae08618cde9700fa0aba4c134d27`.
 - `JainFirst/Unconditional/DiscFaceBuildings/Main.lean`: SHA256 `4af884d41fd9bb48406023717ce533725b13400f8e996f0b544c51717e3ca3b9`.
@@ -55,3 +55,7 @@ The mathematics and source interfaces fit the intended paper boundary list and t
 ## Section-hypothesis and convention documentation refresh
 
 Reviewed the targeted `include` commands in Assembly and Consumer: the physical mass, symplectic/embedding/chart, distinct-label and (only where used) monotone-area inputs are the same intended generic premises already described above. These commands retain proof-only section hypotheses in the actual declarations under Lean’s module semantics; they introduce no new mathematical assumption in the closed stage/base/trine contracts. The interior-versus-face exclusion correctly does not gain an unused area premise. The FamilyConsumers documentation now explicitly records paper x→y as native input=y/output=x for the same map and oriented class. Existing stage/trine transpose and boundary-class bridges justify this convention; no manuscript correction is needed.
+
+## Family dependency reduction
+
+Independently compared the latest Main and FamilyConsumers proof changes with the published DiscNativeConvergence.Families.stage_area and trine_area. The four inline case proofs are exactly those published proofs: the graph-vertex and graph-stage native Maslov-area identities for the two Option cases, and the original trine native boundary-area identity for each Bool case. The unnecessary broad Families import is replaced by the direct accepted geometry/area/chart imports. No theorem statement, retained P/F datum, full chord, relative-class stratum, designated building assignment or closed-contract premise changes. No new module or public theorem is introduced; the contribution remains 28 implementation origins and 114 required public heads. Source/native consumer compilation remains a separate gate.

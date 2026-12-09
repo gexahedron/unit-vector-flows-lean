@@ -1,7 +1,11 @@
 module
 
 public import JainFirst.Unconditional.NativeLimitUniqueness.SourceTranslationCore
-public import JainFirst.Unconditional.NativeStripConvergence.Main
+public import JainFirst.NativeInterface.V2.UnaryStripRealizationGeometry
+import all JainFirst.NativeInterface.V2.UnaryStripRealizationGeometry
+import all JainFirst.NativeInterface.V2.UnaryConfigurationStripTopology
+import all JainFirst.NativeInterface.V2.Analysis
+import all JainFirst.Floer.GeometricCounts
 import all JainFirst.Floer.StripTopologyCore
 import all JainFirst.Floer.StripCore
 
@@ -23,7 +27,7 @@ open scoped ContDiff Manifold Topology
 namespace JainFirst.Unconditional.NativeLimitUniqueness
 
 open Floer Floer.UnaryStrip NativeInterface.V2 StripCompactness
-  Gluing NativeStripConvergence
+  Gluing
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -62,8 +66,12 @@ theorem exists_source_shifts_of_moduliPoint_eq
         (unaryConfigurationStrip D a b input output hData (u' n)) =
       stripPoint (D.pairData a b) input output
         (unaryConfigurationStrip D a b input output hData (u n)) := by
-      rw [stripPoint_unaryConfigurationStrip hData input output d hLa hLb,
-        stripPoint_unaryConfigurationStrip hData input output d hLa hLb, hpoint n]
+      change unaryConfigurationModuliHomeomorph D a b input output hData d hLa hLb
+          (moduliPoint D ![a,b] (unaryInputs D a b input) output (u' n)) =
+        unaryConfigurationModuliHomeomorph D a b input output hData d hLa hLb
+          (moduliPoint D ![a,b] (unaryInputs D a b input) output (u n))
+      exact congrArg (unaryConfigurationModuliHomeomorph D a b input output hData d hLa hLb)
+        (hpoint n).symm
     obtain ⟨t,ht⟩ := Quotient.exact hQ
     refine ⟨t,?_⟩
     rw [Strip.longitudinalShift_map]

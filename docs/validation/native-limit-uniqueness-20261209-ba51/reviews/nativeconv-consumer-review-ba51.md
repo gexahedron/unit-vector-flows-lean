@@ -1,13 +1,13 @@
 # Independent review: exact native-convergence consumer
 
-Reviewer: `claims_audit`, 9 December 2026. The reviewer did not author `Consumer` or `FamilyConsumers`; the strip-lift prerequisites were authored by this reviewer and independently reviewed by `paper_audit`. This is a source-contract and mathematical assembly review, not current-source kernel or recursive axiom acceptance.
+Reviewer: `claims_audit`, 9 December 2026. The reviewer did not author `Consumer` and independently reviewed the original `FamilyConsumers`. Subsequently, under the parent’s instruction, the reviewer implemented only the narrower `FamilyConsumers` imports and inline published area wrappers described below; separate peer review covers that final delta. The strip-lift prerequisites were authored by this reviewer and independently reviewed by `paper_audit`. This is a source-contract and mathematical assembly review, not current-source kernel or recursive axiom acceptance.
 
 ## Exact targets
 
 | Source | SHA256 |
 | --- | --- |
 | `JainFirst/Unconditional/NativeLimitUniqueness/Consumer.lean` | `f06ce93a3341d50297cac920e303e96090811a83e74ffd403dd29e3d9b20d43e` |
-| `JainFirst/Unconditional/NativeLimitUniqueness/FamilyConsumers.lean` | `47eef703bea6114f9652212bb301536b483848112f195245a2c1e30c0bc1c336` |
+| `JainFirst/Unconditional/NativeLimitUniqueness/FamilyConsumers.lean` | `99f3afc055b9c0cea704e0f3758e208c1128c31a42669ae05247e5cd1d4386e1` |
 
 ## Comparison with the original consumer
 
@@ -34,3 +34,7 @@ The earlier mismatch between a same-configuration action theorem and a different
 ## Section-hypothesis retention
 
 The reviewer inspected the subsequent include-only correction in `Consumer`: each theorem explicitly retains its intended proof-only section hypotheses, including the area identity only on the disc/disc and assembled uniqueness statements. This prevents Lean from omitting hypotheses used only in proof bodies. Original parameter order and proof bodies remain unchanged, and the closed family theorem statements and proofs are unchanged. The only `FamilyConsumers` edit is documentation of the independently verified endpoint dictionary. The hashes above and the JSON dependency hashes have been refreshed.
+
+## Family import reduction and reviewer independence
+
+After this substantive consumer review, the reviewer implemented the parent-approved dependency reduction in `Main` and `FamilyConsumers`: the broad native-disc family aggregator is replaced by the original face-building families, sphere charts and direct graph area/Maslov modules. The two area arguments now use the exact case proofs already present in the published `stage_area` and `trine_area`. This removes the unrelated disc residual/pregluing closure while retaining the same original family inputs, native determinant Maslov functions, classes and assignments. All six theorem headers in each file were compared exactly with the prior checkpoint and are unchanged; the comparison record is `family-import-closed-statements-preserved.json`. No extra module or public theorem was introduced. Because this reviewer authored that final import/proof-body delta, its independent review is delegated to `paper_audit`; the current source hash above does not by itself turn this self-described delta into an independent review. The earlier substantive `Consumer` case-assembly review remains independent.

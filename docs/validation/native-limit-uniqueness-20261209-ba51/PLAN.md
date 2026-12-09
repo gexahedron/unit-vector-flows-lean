@@ -21,7 +21,7 @@ The second implementation checkpoint reconstructs the six comparison mechanisms 
 - DiscFaces, DiscNative: the affine comparison determines the original integral class, marked quotient and designated native disc face.
 - DiscStripExclusion, DiscStrip, MixedNative: a positive interior strip window remains outside every shrinking boundary disc ball; this excludes interior/disc and broken/disc limits of the same original sequence.
 
-These are source checkpoints until the full fresh strict build and exhaustive audit succeed. Eleven implementation modules now have fresh strict local receipts with matching current source and imported artifact hashes. See local-evidence/index.json for exact scopes; the native interfaces and complete action still have no acceptance. Assembly and Main now state and prove all six comparisons on the original classwise carrier, with direct stage/base/trine consumers. These final modules are still source drafts pending full compiler and axiom verification.
+These are source checkpoints until the full fresh strict build and exhaustive audit succeed. Twelve implementation modules now have fresh strict local receipts with matching current source and imported artifact hashes. See local-evidence/index.json for exact scopes; the native interfaces and complete action still have no acceptance. Assembly and Main now state and prove all six comparisons on the original classwise carrier, with direct stage/base/trine consumers. These final modules are still source drafts pending full compiler and axiom verification.
 
 The released prior drafts and receipts were not present in the accessible checkouts or on main. Their historical handoff carries no compiler credit. Published native strip/disc convergence and disc-core analysis are reused with attribution in imports.
 
@@ -48,6 +48,14 @@ The first hosted diagnostic stopped before elaboration because its command lacke
 ## Latest compiler and audit implementation repairs
 
 The physical source-translation module now also has a strict current-source compiler receipt. The source corrections retain the intended section hypothesis `hmap` explicitly and expose a beta-redex for its compact-reading rewrite. Native strip and assembled consumer statements similarly retain their intended generic proof hypotheses through explicit section includes; the concrete family conclusions remain unchanged. The exhaustive audit uses one complete environment traversal to bucket declarations by actual origin, with all prior scope/public/type/kind/private/recursive-axiom gates unchanged. A strict minimal Lean check compared the new and old inventories for 3,983 real imported declarations, including 663 private declarations. This checks the inventory implementation only and grants no acceptance to uncompiled native proofs.
+
+## Narrow family area dependencies
+
+The final ordinary/trine wrappers use the original published area identities directly, through their exact two-case proofs. The imported `DiscNativeConvergence.Families` wrapper also imported `DiscResidual.Faces` and a large pregluing route that is not used by these uniqueness proofs. Removing that unnecessary import leaves the original retained geometry and all twelve closed/direct family theorem statements unchanged, while removing 475 project modules from the compiler dependency closure. The independent header comparison is saved with the reviews. No original family or peer source is edited.
+
+## First full hosted compile feedback
+
+The full hosted build at source `57a9b6e0029f966c64e26fdbb4bba5df2d0d67c5` compiled the required native dependencies but failed in three owned roots. The Density and DiscEnergyCore corrections already have fresh strict local receipts. DiscFaces now explicitly imports the existing `Disc.reparametrize` implementation needed by its definitional equality proof. This import-only repair is independently reviewed and awaits its strict compile. The failed run supplies dependency progress only and grants no contribution acceptance.
 
 ## Validation
 

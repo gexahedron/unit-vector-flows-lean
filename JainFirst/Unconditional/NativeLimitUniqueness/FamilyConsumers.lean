@@ -2,7 +2,10 @@ module
 
 public import JainFirst.Unconditional.NativeLimitUniqueness.Consumer
 public import JainFirst.Unconditional.NativeLimitUniqueness.Reading
-public import JainFirst.Unconditional.DiscNativeConvergence.Families
+public import JainFirst.Unconditional.DiscFaceBuildings.Main
+public import JainFirst.Unconditional.NativeStripConvergence.SphereCharts
+public import JainFirst.Pairwise.GraphVertexNativeEnergy
+public import JainFirst.Pairwise.GraphStageNativeMaslov
 public import JainFirst.GraphNativeStripConcentration
 public import JainFirst.Pairwise.TrineHeightSelectedProfiles
 
@@ -59,7 +62,12 @@ theorem stage_nativeConv_uniqueness :
     (sphereProductInclusion_isImmersion (Dart E))
     (twoPointCharts_sphereProduct (Dart E))
     (stage_inputs G φ P s) (Stage.componentStable G φ P s)
-    (DiscNativeConvergence.stage_area G φ) (Option.some_ne_none s).symm
+    (by
+      intro j d
+      cases j with
+      | none => exact GraphCoefficients.graphVertexDisc_area_eq_pi_nativeMaslov G φ d
+      | some s' => exact NativeGraphStage.disc_area_eq_pi_mul_maslov G φ s' d)
+    (Option.some_ne_none s).symm
 
 /-- The original empty-stage base pair on the native-convergence API. -/
 theorem base_nativeConv_uniqueness :
@@ -128,7 +136,12 @@ theorem trine_nativeConv_uniqueness :
     isSymplectic_trineProductForm trineSpatialInclusion_isometry.isEmbedding
     trineSpatialInclusion_isImmersion twoPointCharts_trineProduct
     (trine_inputs F aL) (Trine.componentStable F aL)
-    DiscNativeConvergence.trine_area Bool.false_ne_true
+    (by
+      intro side d
+      cases side with
+      | false => exact trineNativeBoundaryDisc_area_eq_pi_mul_maslov false d
+      | true => exact trineNativeBoundaryDisc_area_eq_pi_mul_maslov true d)
+    Bool.false_ne_true
 
 /-- Direct local-trine uniqueness on the literal published assembled
 building assignment and original integral class stratum. -/

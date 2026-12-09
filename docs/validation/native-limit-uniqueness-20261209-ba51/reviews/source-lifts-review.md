@@ -5,7 +5,7 @@ Reviewer: /root/paper_audit. These are sibling/parent-authored sources; the revi
 ## Exact reviewed sources
 
 - `SourceTranslationCore.lean`: SHA256 `fb7b63b4e41e6c8276b7c3583008f9c9b161831d56dfb897f59157dae27a2619`.
-- `SourceTranslations.lean`: SHA256 `fb62703cfc4d8e44279ed3b8113ba96819025888ccec50ae26f050fadc10390d`.
+- `SourceTranslations.lean`: SHA256 `dd793a3e34fe29f002a407303f053dcaccdcf53be03557229aefcf710289736f`.
 - `StripNative.lean`: SHA256 `22dcdf3a5aa453c15a87419402b10dc9e6d95d6d62ed5859688e6aba8440b5d1`.
 - `StripNativeLifts.lean`: SHA256 `b82d0b9471eab059199e52b8c48d68705a7cbeeb5c0b27ba8f920c341e51a2e8`.
 - `MixedNativeLifts.lean`: SHA256 `32f521223aa76a6bea1287734229cbac91150f53d9a047dcf1370d3c70b5ab6c`.
@@ -41,3 +41,9 @@ The six physical source-translation helpers were moved to SourceTranslationCore.
 Reviewed the final Core `include hmap` and the explicit `change` that exposes the two stripMap expressions in the compact-value congruence goal. The former retains the intended supplied pointwise source-translation premise in the declarations; the latter is only definitional beta-reduction before the original identity rewrite. Neither changes the physical target, reading centres, energy, separation or order. The current Core SHA256 is fb7b63b4e41e6c8276b7c3583008f9c9b161831d56dfb897f59157dae27a2619; its exact receipt independently inspected here reports exit 0, stable inputs and warningAsError true.
 
 Reviewed the same-u StripNative and two-lift StripNativeLifts `include` lines. They retain the already-intended chart/mass/data/distinct-label and, for the lifted statement, domain/closed-label/pointwise-quotient premises used by the original proof. The actual proof bodies and intended argument order remain unchanged. No new premise is added to the closed concrete family contracts. Native source compilation and full-origin acceptance still remain separate.
+
+## Native dictionary dependency reduction
+
+Reviewed SourceTranslations’ replacement of the broad NativeStripConvergence.Main import by the accepted UnaryStripRealizationGeometry and the specific exposed dictionary definitions. The hQ proof now states directly the same original unary homeomorphism applied to each actual moduliPoint and uses congrArg of hpoint.symm. This is the definitional identity previously supplied by the named Main lemma; the native theorem’s full statement, supplied source lifts, output translation direction and subsequent Quotient.exact/map extension are unchanged. No new reader or representative is selected.
+
+The exact current SourceTranslations source SHA256 is `dd793a3e34fe29f002a407303f053dcaccdcf53be03557229aefcf710289736f`; its inspected receipt reports strict exit 0 with stable inputs and warningAsError true. This is a genuine kernel-checked native moduli-to-physical-source bridge. It does not by itself certify the remaining native disc adapters, full consumer or exhaustive final audit.

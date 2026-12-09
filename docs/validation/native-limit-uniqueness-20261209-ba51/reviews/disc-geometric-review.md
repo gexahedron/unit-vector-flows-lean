@@ -24,8 +24,12 @@ Compile these exact source files and their actual dependencies with the owned-ro
 
 ## Source fingerprints
 
-- `DiscFaces.lean`: `c2f5407ccd4bc5707fcf9a66bebeeacf17cd7bd28d85c6bdff9940772998df4f`
+- `DiscFaces.lean`: `d2c74c5839f15317a042b3952409e9bdc78c97613a3b76626f8e8b547170f70a`
 - `DiscOverlap.lean`: `a53c5b93bea338c0ba3b25080ad768ebc5825decce36d349810dbbf3f0ee9cf3`
 - `DiscStripExclusion.lean`: `40c0a97820143ba8cbe94a75cf841d30f6379e3fee4e4aff9399e6494d94f043`
 - `DiscStrip.lean`: `8d84fa421b174de87f07f0bceaa34e7806d8af3cc13e422c285d547e4d5f465a`
 - `MixedNative.lean`: `c56360cf28dd1f7da380c247de520af2b26d0760697572926d10475a2eddaf27`
+
+## DiscFaces definition-exposure refresh
+
+Independently reviewed the sole new DiscFaces source change: import all JainFirst.Floer.Cards.MinimalDiscCompactnessClass. That actual owner defines Disc.reparametrize with toFun := u composed with f.toFun. Exposing this definition justifies the existing EqOn-to-relative-class definitional reduction at the affine gauge step; no theorem statement, map, positive-affine gauge, full relative class, marked quotient or proof body changes. Current DiscFaces SHA256: `d2c74c5839f15317a042b3952409e9bdc78c97613a3b76626f8e8b547170f70a`. The old hosted diagnostic concerned this hidden-definition elaboration issue, not a mathematical gap; current-source compilation remains required.

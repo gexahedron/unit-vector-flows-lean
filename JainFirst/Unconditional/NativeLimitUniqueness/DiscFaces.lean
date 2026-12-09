@@ -6,6 +6,7 @@ import all JainFirst.NativeInterface.V2.AffineSewingCoordinates
 import all JainFirst.Unconditional.DiscFaceBuildings.Face
 import all JainFirst.Floer.GeometricCounts
 import all JainFirst.Floer.V2.Bubbling
+import all JainFirst.Floer.Cards.MinimalDiscCompactnessClass
 
 /-!
 # Identifying the original marked disc face from an affine comparison

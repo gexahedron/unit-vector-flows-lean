@@ -58,7 +58,7 @@ Remaining acceptance: fresh compilation of every owned source and actual-family 
 ## Reviewed source fingerprints
 
 - `Assembly.lean`: `ed19eb2772eaa9f5d7a052cee441c12ceec8341ae09dbed1dc457e7540663d22`
-- `Main.lean`: `0db4dc3013b1502bcefa6f8e6cee5e34a422879cdef89653bdc24f883d5e84a6`
+- `Main.lean`: `9d5f59ff7abf48a0f983afde2bfd331412facc84fb6534d052aa352c2b741bb2`
 - `StripNative.lean`: `22dcdf3a5aa453c15a87419402b10dc9e6d95d6d62ed5859688e6aba8440b5d1`
 - `MixedNative.lean`: `c56360cf28dd1f7da380c247de520af2b26d0760697572926d10475a2eddaf27`
 - `DiscNative.lean`: `748315135dd4f67d2f290d0b2943aa19fc8c0b0e76a3510cadedf240971c501a`
@@ -66,3 +66,7 @@ Remaining acceptance: fresh compilation of every owned source and actual-family 
 ## Section-hypothesis and convention documentation refresh
 
 Reviewed the targeted `include` commands in Assembly and Consumer: the physical mass, symplectic/embedding/chart, distinct-label and (only where used) monotone-area inputs are the same intended generic premises already described above. These commands retain proof-only section hypotheses in the actual declarations under Lean’s module semantics; they introduce no new mathematical assumption in the closed stage/base/trine contracts. The interior-versus-face exclusion correctly does not gain an unused area premise. The FamilyConsumers documentation now explicitly records paper x→y as native input=y/output=x for the same map and oriented class. Existing stage/trine transpose and boundary-class bridges justify this convention; no manuscript correction is needed.
+
+## Family dependency reduction
+
+Independently compared the latest Main and FamilyConsumers proof changes with the published DiscNativeConvergence.Families.stage_area and trine_area. The four inline case proofs are exactly those published proofs: the graph-vertex and graph-stage native Maslov-area identities for the two Option cases, and the original trine native boundary-area identity for each Bool case. The unnecessary broad Families import is replaced by the direct accepted geometry/area/chart imports. No theorem statement, retained P/F datum, full chord, relative-class stratum, designated building assignment or closed-contract premise changes. No new module or public theorem is introduced; the contribution remains 28 implementation origins and 114 required public heads. Source/native consumer compilation remains a separate gate.

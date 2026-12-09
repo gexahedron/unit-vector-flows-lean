@@ -49,12 +49,16 @@ At this review checkpoint, the narrow physical strip/disc cores have exact-sourc
 
 - `paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex`: SHA256 `f9470e810fc88096b03d4a6e4e86abea79eeea6d6ed021d31e6a8ecf64956e2e`.
 - `blueprint/milestones.json`: SHA256 `7af1f2e93aaa5218b30b359e888d578a4cd291e6512b4c50688ceb49065268a7`.
-- `JainFirst/Unconditional/NativeLimitUniqueness/Main.lean`: SHA256 `0db4dc3013b1502bcefa6f8e6cee5e34a422879cdef89653bdc24f883d5e84a6`.
+- `JainFirst/Unconditional/NativeLimitUniqueness/Main.lean`: SHA256 `9d5f59ff7abf48a0f983afde2bfd331412facc84fb6534d052aa352c2b741bb2`.
 - `JainFirst/Unconditional/NativeLimitUniqueness/Consumer.lean`: SHA256 `f06ce93a3341d50297cac920e303e96090811a83e74ffd403dd29e3d9b20d43e`.
-- `JainFirst/Unconditional/NativeLimitUniqueness/FamilyConsumers.lean`: SHA256 `47eef703bea6114f9652212bb301536b483848112f195245a2c1e30c0bc1c336`.
+- `JainFirst/Unconditional/NativeLimitUniqueness/FamilyConsumers.lean`: SHA256 `99f3afc055b9c0cea704e0f3758e208c1128c31a42669ae05247e5cd1d4386e1`.
 - `JainFirst/Floer/StripCore.lean`: SHA256 `02334ef0142cf7d7355080aa10bc31cb69a382b2f0ba86961f65f84803debc56`.
 - `JainFirst/Floer/StripDomain.lean`: SHA256 `838141116f23eb85b7ba97d6c3c346008fd9a7091818b65c5b822a1e88d22b93`.
 - `JainFirst/Pairwise/TrineHeightFiniteDifferentialConvention.lean`: SHA256 `4355218f25f94c14f20bd34ae37294b3da81065357745400280be64d5262d64c`.
 - `JainFirst/Pairwise/NativeCylindricalDiagonalCounts.lean`: SHA256 `00f3ec842b85cec16110dc8577edea55625856b1c8616f4d26da9e80b2dfa8e4`.
 - `JainFirst/Pairwise/NativeCylindricalDiagonalActual.lean`: SHA256 `1fffb72fd6dc5221424ff981bdd8f887ce42d74089d7390b4448d4d7c4e164ce`.
 - `JainFirst/Pairwise/NativeSelectedStageChainClass.lean`: SHA256 `481f47f7493a37498806de030ee220b5082216c5f4c995f7e3e8bfbdcd729bca`.
+
+## Family dependency reduction
+
+Independently compared the latest Main and FamilyConsumers proof changes with the published DiscNativeConvergence.Families.stage_area and trine_area. The four inline case proofs are exactly those published proofs: the graph-vertex and graph-stage native Maslov-area identities for the two Option cases, and the original trine native boundary-area identity for each Bool case. The unnecessary broad Families import is replaced by the direct accepted geometry/area/chart imports. No theorem statement, retained P/F datum, full chord, relative-class stratum, designated building assignment or closed-contract premise changes. No new module or public theorem is introduced; the contribution remains 28 implementation origins and 114 required public heads. Source/native consumer compilation remains a separate gate.
