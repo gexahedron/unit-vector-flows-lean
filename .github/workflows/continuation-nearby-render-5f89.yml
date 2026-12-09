@@ -99,7 +99,7 @@ jobs:
                           for r in packet.get('records', []) if r['path'].startswith('blueprint/evidence/'))
           for name in evidence:
               assert '..' not in Path(name).parts and '\n' not in name
-          subprocess.run(['git', 'sparse-checkout', 'add', '--no-cone', '--stdin'],
+          subprocess.run(['git', 'sparse-checkout', 'add', '--stdin'],
                          input=''.join('/' + p + '\n' for p in sorted(evidence)).encode(), check=True)
           for record in preservation['modules'].values():
               assert digest(read(record['path'])) == record['sha256'], record['path']
