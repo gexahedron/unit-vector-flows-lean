@@ -99,3 +99,31 @@ duplicate/missing/unlisted members, traversal, nonregular members and body
 corruption. They also compare the complete audit function's AST with the previous
 reviewed implementation. These checks do not claim a successful producer packet
 or any Lean proof result.
+
+## Complete tree inventories when the connector response is too large
+
+The complete checked/workflow tree inputs may be derived from Git tree objects
+when a single recursive GitHub API response exceeds the connector limit. Use
+`tools/lean/continuation_finite_energy_git_tree_inventory_4210.py` with the
+isolated repository object store and the exact authenticated **nonrecursive**
+root response at the tree SHA named by the provider's immutable commit record.
+The deriver rehashes every referenced tree body to its Git object ID, compares
+all immediate root entries with the API response, and walks the complete tree.
+It records the raw API response text and its SHA256, every tree object's Git SHA1
+and body SHA256, entry counts, and its own source hash inside an explicit
+`derived_inventory` field. It does not reset or modify the worktree or refs;
+Git may fetch missing promised source objects from the preconfigured remote.
+
+```sh
+python3 tools/lean/continuation_finite_energy_git_tree_inventory_4210.py \\
+  --repo /absolute/isolated-source-repository \\
+  --api-root /absolute/exact-nonrecursive-api-root.json \\
+  --output /absolute/provider-records/checked-tree.json
+```
+
+Perform this for the actual checked merge tree after it is known. The workflow
+tree can reuse that complete derived input when its root SHA is identical. The
+frozen receiver remains unchanged: it checks the actual commit/root linkage and
+all sixteen exported file blob identities against the complete inventory.
+The preparation at head51e49d24 recovered17,601 entries from756 rehashed trees;
+this is source identity evidence, not proof acceptance.
