@@ -13,7 +13,7 @@ continuity on that neighborhood.
 
 @[expose] public noncomputable section
 
-open Function Manifold MeasureTheory Metric Set
+open Function Manifold MeasureTheory Metric Set TauCeti
 open scoped ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationPhysicalPhase
