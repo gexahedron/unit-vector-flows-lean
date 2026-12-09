@@ -21,8 +21,10 @@ heads retain their full closed elaborated types. This does not construct
 corrections or discharge the inherited smoothness action. -/
 
 set_option pp.all true
-set_option pp.maxDepth 1000000
+set_option pp.deepTerms true
 set_option pp.maxSteps 10000000
+set_option maxRecDepth 10000
+set_option maxHeartbeats 8000000
 
 open Lean Elab Command
 
@@ -113,6 +115,12 @@ run_cmd do
         throwError m!"Required disc physical-equation head has an open elaborated type: {name}"
       let renderedType ← liftTermElabM do
         return (← Meta.ppExpr info.type).pretty
+      let failedRenderMarkers : Array String := #[
+        "failed to pretty print", "maximum recursion depth", "maximum number of steps",
+        "<error", "[Error", "sorryAx", "?m.", "?u.", "..."]
+      if renderedType.contains '⋯' || renderedType.contains '…' ||
+          failedRenderMarkers.any (fun marker ↦ (renderedType.splitOn marker).length != 1) then
+        throwError m!"Incomplete disc physical-equation public type rendering: {name}"
       let row := Json.mkObj [
         ("name", toJson name.toString),
         ("module", toJson owner.toString),
