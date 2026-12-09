@@ -330,3 +330,10 @@ manifest, blueprint contract or layout file changed in this merge.
 ### Byte-preserving publication of the early base-core packet
 
 The full early `BaseForwardPhysicalCore` packet is preserved as the two ordered binary parts listed in `progress-old-six-base-forward-1796840107549456511.tar.gz.parts.json`. Concatenation reconstructs the original 15,501,497-byte archive with SHA256 `f34102bfc63f9e770e9fc7e0f34540650147620fe34aa31a1b4e457737088835`. Its existing sidecar and independent reviews describe those exact original bytes; compiler receipts, input databases and outputs are unchanged. The split addresses the connector's 16 MiB request-body limit and does not change the evidence or its early-progress status. The complete OLD-six inherited-input postcheck remains pending.
+
+
+### Workspace replacement and exact review recovery
+
+The repository checkout was restored from durable commit `a67edb9e65572760a8ee987fa3478e3e5552d9f4` after the previous `/home/agent` checkout disappeared. The persistent run/cache directories survived. The missing `disc-norm-applicability-d032.json` was reproduced from the unchanged checked sources with the retained deterministic recipe and matched its original 14,114-byte length and SHA256 `dbce3ae03daf4cd41ac24df432a19c8863e29d015581e6b4a4461221e4d0745e` before it was written. The earlier recovery notice remains an immutable historical checkpoint; the JSON is now recovered exactly.
+
+The surviving OLD-six receipt still contains only the same completed `BaseForwardPhysicalCore` record already published at `bc40659f`. Its stale running summary is preserved as an observation, not treated as a final result. No `BaseRankUpper` exit code or completed receipt, and no final batch inherited-input postcheck, was recovered. No Lean process was relaunched during this recovery. The corrected hosted check remains the primary complete-action validation path; the blueprint action remains Open. Exact recovery and surviving-state hashes are in `workspace-recovery-d032.json`.
