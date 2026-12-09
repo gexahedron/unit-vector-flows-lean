@@ -1,0 +1,70 @@
+name: Original continuation residual strict checks 39a2
+
+on:
+  push:
+    branches: [codex/continuation-residual-verify-20261209-39a2]
+    paths:
+      - '.github/workflows/continuation-residual-verify-39a2.yml'
+      - 'tools/lean/continuation_residual_verify_39a2.py'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-residual-verify-39a2
+  cancel-in-progress: false
+
+jobs:
+  strict:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: controller
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 0ac9ed514b9c7d2f98629ae96fb9babfed430372
+          path: proof
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original pinned Lean toolchain
+        working-directory: proof
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Verify and restore exact successful main checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 controller/tools/lean/continuation_residual_verify_39a2.py --repo proof --output export fetch
+      - name: Restore locked package sources and official mathlib cache
+        working-directory: proof
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Require complete native cache and run unchanged common owned checks
+        timeout-minutes: 110
+        run: python3 controller/tools/lean/continuation_residual_verify_39a2.py --repo proof --output export check
+      - name: Package exact raw owned evidence on success or failure
+        if: always()
+        run: python3 controller/tools/lean/continuation_residual_verify_39a2.py --repo proof --output export pack
+      - name: Upload complete scoped raw evidence and control diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-residual-raw-39a2-${{ github.run_attempt }}
+          path: |
+            export/*.json
+            export/*.log
+            export/packet/*
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: warn
