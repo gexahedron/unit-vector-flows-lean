@@ -22,6 +22,10 @@ implementation roots have now passed fresh strict checks: `LocalDimension`,
 `StratumTransport`, `OpenChart`, and `ChartIndex`. Fourteen implementations
 and the strengthened exhaustive audit still require completed acceptance.
 The two separately checked prerequisites do not increase that owned-root count.
+`BaseForwardPhysicalCore` has also completed the first compiler invocation of
+the separate six-root batch, with independently reviewed direct evidence.
+That batch's complete inherited-input postcheck remains pending; its early
+individual result does not claim that the six-root batch is accepted.
 The first hosted full build stopped in `AuditD032` on a declaration-kind
 expectation for a proposition-valued instance, before any fresh owned-root
 phase began. The narrow inventory/body-kind correction is recorded below;
@@ -269,3 +273,60 @@ The hosted helper pins that exact source. Independent source review approved
 the narrow correction; successful fresh execution is still required. All
 eighteen mathematical implementation files, the paper, original action contract,
 seven prerequisites and frozen layout are unchanged.
+
+## Six further implementations in the coherent old context
+
+Run `1796840107549456511` checks `BaseForwardPhysicalCore`, `BaseRankUpper`,
+`BaseRank`, `BaseSlice`, `ProperSlice`, and `RetainedTrineChart`, in that
+dependency-respecting order. Its independently reviewed preparation contains
+3,339 original dependencies and three compatible previously completed roots,
+with 20,052 linked companions and 135,046 recorded input bindings. The six
+owned roots are the only fresh modules. Complete external package views and
+the unchanged common checker use one worker, warnings as errors and 2000 MiB.
+
+The first root passed in 769.543 seconds with an empty diagnostic and all six
+fresh outputs. Its 24 actual direct inputs were independently rehashed. The
+immutable early packet, `progress-old-six-base-forward-1796840107549456511.tar.gz`,
+has SHA256 `f34102bfc63f9e770e9fc7e0f34540650147620fe34aa31a1b4e457737088835`.
+It preserves the original one-record receipt, source, recipe, six outputs and
+the complete sealed selected-input database once. Later snapshots can reference
+that database instead of repeating it. `BaseRankUpper` was running at this
+checkpoint, and the complete batch's inherited-input postcheck remains pending.
+
+The first checked theorem supplies the actual injective operator transporting
+the physical section derivative and growing zeroth component between realized
+charts for every smooth core jet. This is the kernel comparison used by the
+base-rank chain; its mathematical source has not been changed.
+
+## Newer class-fibre candidates: historical provenance completed
+
+Independent review initially held the newer context because the expected
+external import hashes for 1,801 inherited rows lacked a demonstrated original
+producer binding. That gap is preserved in the review history. The authenticated
+original exporter metadata subsequently supplied all corresponding maps:
+62,646 original input hashes and 6,072 distinct external bindings, including
+the six `Init` companions. Exact comparison of all 1,801 rows passed.
+
+The corrected final qualifier and complete 2,173-row result are independently
+accepted as authenticated candidates: 13,038 output companions, 8,133 project
+import tuples, 80,274 imported-file bindings, and 10,441 recorded source inputs
+were checked and stable. The final source, full compressed records, original-map
+review and final independent review are retained under the owned validation
+directory. This closes the candidate-provenance gate only. Constructing complete
+package views and verifying their actual Lean resolution remain necessary
+before any future compiler invocation in that separate context. It remains
+incompatible with the old-context batches and supplies no additional owned
+fresh-root acceptance by itself.
+
+## Latest peer integration
+
+Commit `a5e004969e549d4cb84552803d89e6c5556fcf94` integrates main
+`3b140f25c19b00b2156d21ca736dd4842cf9663c`. Only three peer coordination
+paragraphs changed. The complete latest-main coordination text is preserved
+alongside our existing claim, and no implementation, audit, configuration,
+manifest, blueprint contract or layout file changed in this merge.
+
+
+### Byte-preserving publication of the early base-core packet
+
+The full early `BaseForwardPhysicalCore` packet is preserved as the two ordered binary parts listed in `progress-old-six-base-forward-1796840107549456511.tar.gz.parts.json`. Concatenation reconstructs the original 15,501,497-byte archive with SHA256 `f34102bfc63f9e770e9fc7e0f34540650147620fe34aa31a1b4e457737088835`. Its existing sidecar and independent reviews describe those exact original bytes; compiler receipts, input databases and outputs are unchanged. The split addresses the connector's 16 MiB request-body limit and does not change the evidence or its early-progress status. The complete OLD-six inherited-input postcheck remains pending.
