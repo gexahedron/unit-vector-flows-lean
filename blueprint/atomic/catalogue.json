@@ -4202,7 +4202,7 @@
       "assumptions": "Use the literal tube maps of the same C and W, now smooth by face-pregluing--disc-coherent-smooth-recovery. The residual realization is that of nonlinear-estimates--disc-face-sections for the original datum and Hamiltonian. Native Strip membership is not a premise; no map, weight, frame or representative is reselected."
     },
     {
-      "status": "open",
+      "status": "conditional",
       "legacyId": "face-pregluing",
       "group": "Nonlinear gluing",
       "paper": "foundations",
@@ -4216,10 +4216,31 @@
         "face-pregluing--disc-coherent-physical-equation"
       ],
       "files": [
-        "JainFirst/Floer/StripCore.lean"
+        "JainFirst/Floer/StripCore.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryCentre.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryGeometry.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryEnergy.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/Family.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/Consumer.lean",
+        "JainFirst/Unconditional/DiscNonlinear/CompletedTrineFaceWMeasuredZeroFiniteEnergy.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/Audit.lean"
       ],
-      "evidence": "Open. Formed with stripDensity and Strip.energy (JainFirst/Floer/StripCore.lean). Available: the analogous statement for broken-pair correction families (strip-gluing--stage-coherent-finite-energy). Missing: integrability for the disc recoveries, from the weighted W^{1,4} bound of the zero, the equation and the decay of the preglue to the chord.",
-      "assumptions": "Use the same literal tube maps of C, with the smoothness and original physical equation supplied by the two recovery children, the original positive end-weight rate and both full chord paths. Integrability is for the original stripDensity. Native Strip membership, finite energy and a different completion are not additional premises."
+      "evidence": "For each face and every 0 < ε ≤ ε_C of the same supplied correction family, ordinaryFamily_finiteEnergy and trineFamily_finiteEnergy give integrability of the original stripDensity of its literal W tube map. All ordinary stages, including the empty stage, are covered. The new ordinary proof derives longitudinal L2 from the unchanged positive-weight W1,4 state, the actual preglue tails and original tube readout, then applies the supplied original equation. The local-S case reuses the unchanged existing measured-zero theorem. Each datum retains its own original scale and fixed attaching nodes. Native Strip membership, coordinate smoothness, finite energy and a different completion are not additional premises. Application remains Conditional on the three unchanged original inputs below. Original-contract and source review: docs/validation/disc-finite-energy-400c/source-review.md. Exact compiler, original-artifact and complete elaborated-contract acceptance: evidence/disc-finite-energy-400c/verification.json.",
+      "assumptions": "Use the same literal tube maps of C, with the smoothness and original physical equation supplied by the two recovery children, the original positive end-weight rate and both full chord paths. Integrability is for the original stripDensity. Native Strip membership, finite energy and a different completion are not additional premises.",
+      "conditionalOn": [
+        {
+          "node": "face-pregluing--disc-coherent-corrections",
+          "hypothesis": "One fixed retained coherent correction family C for the original W and datum Q, with its original common positive scale bound, fixed attaching-node assignment and regional zeros in the same measured sources on every face of the complete original carrier. Every conclusion uses those same states and literal tube maps; restrictions of the scale retain C."
+        },
+        {
+          "node": "face-pregluing--disc-coherent-smooth-recovery",
+          "hypothesis": "For every member of that same C and every 0 < ε ≤ ε_C, its literal original W tube map is smooth on the closed strip, including both boundary lines, with the original datum, positive weight, face representative and full chord paths retained."
+        },
+        {
+          "node": "face-pregluing--disc-coherent-physical-equation",
+          "hypothesis": "For every member of that same C and every 0 < ε ≤ ε_C, its literal tube map satisfies the original Hamiltonian-perturbed Cauchy–Riemann equation pointwise on the open strip for the datum of Q, with no change of map, weight, frame or representative."
+        }
+      ]
     },
     {
       "id": "face-pregluing--disc-corrections",
