@@ -1,0 +1,95 @@
+name: Given boundary native cache-only probe 20261209
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'JainFirst/Unconditional/NativeClassFibreBrokenAcceptance/PositiveFaceWeightedContribution.lean'
+      - 'JainFirst/Unconditional/NativeClassFibreBrokenAcceptance/PositiveFaceWeightReadback.lean'
+      - 'JainFirst/Unconditional/NativeClassFibreBrokenAcceptance/PositiveBoundaryWeightCore.lean'
+      - 'JainFirst/Unconditional/NativeClassFibreBrokenAcceptance/PositiveBoundaryWeightTrine.lean'
+      - 'JainFirst/Unconditional/NativeClassFibreBrokenAcceptance/PositiveBoundaryWeightStage.lean'
+      - 'JainFirst/Unconditional/NativeClassFibreBrokenAcceptance/GivenBoundaryWeightAudit20261209.lean'
+      - 'ci/lean/contributions/given-boundary-weights-20261209.json'
+      - 'tools/lean/given_boundary_cache_probe_20261209.py'
+      - 'tools/lean/tests/test_given_boundary_cache_probe_20261209.py'
+      - 'docs/given-boundary-cache-probe-20261209.md'
+      - '.github/workflows/given-boundary-cache-probe-20261209.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: given-boundary-cache-probe-20261209-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  cache-only-coverage:
+    if: >-
+      (github.event_name == 'workflow_dispatch' &&
+       github.ref == 'refs/heads/codex/given-boundary-weights-20261209') ||
+      (github.event_name == 'pull_request' &&
+       github.head_ref == 'codex/given-boundary-weights-20261209' &&
+       github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CONSUMER_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Require exact consumer and pinned toolchain
+        run: |
+          test "$(git rev-parse HEAD)" = "$CONSUMER_SOURCE"
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.36.0'
+      - name: Install official pinned toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Restore whole named candidate and ask real Lake without compiling dependencies
+        id: probe
+        timeout-minutes: 100
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          timeout --signal=TERM --kill-after=120s 95m \
+            python3 tools/lean/given_boundary_cache_probe_20261209.py \
+            --source "$CONSUMER_SOURCE" probe
+          code=$?
+          echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+          # Exit3 is an honest missing-recipe answer, preserved in result.json.
+          case "$code" in
+            0|3) exit 0 ;;
+            *) exit "$code" ;;
+          esac
+      - name: Package bounded source, original marker and probe evidence
+        if: always()
+        run: |
+          python3 tools/lean/given_boundary_cache_probe_20261209.py \
+            --source "$CONSUMER_SOURCE" package --output .given-boundary-cache-probe-evidence
+      - name: Preserve small cache-only evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: given-boundary-cache-probe-20261209-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .given-boundary-cache-probe-evidence/evidence.tar.gz
+            .given-boundary-cache-probe-evidence/evidence.sha256
+            .given-boundary-cache-probe-evidence/manifest.json
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
