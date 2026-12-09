@@ -53,7 +53,7 @@ theorem exists_native_longitudinal_ne_zero
   by_contra! hnone
   have he : u.energy = 0 := by
     apply integral_eq_zero_of_ae
-    filter_upwards [ae_restrict_mem isOpen_openStrip.measurableSet] with z hz
+    filter_upwards [ae_restrict_mem (isOpen_Ioo.preimage continuous_snd).measurableSet] with z hz
     rw [u.density_eq_tame_square hz, hnone z hz]
     exact SmoothBundleForm.eval₂_zero_left _ _ _
   exact (u.energy_pos_of_nonstationary_hamiltonian hu).ne' he
