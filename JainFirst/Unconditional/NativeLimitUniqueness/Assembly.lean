@@ -97,25 +97,33 @@ theorem face_fullConverges_unique
       (faceMap D J μ hU (discFaceBuilding μ hI) 1 X x output f))
     (hg : FullConverges D J X x output u
       (faceMap D J μ hU (discFaceBuilding μ hI) 1 X x output g)) : f = g := by
+  let toBubble (k : Floer.V2.StationaryBubbles D J μ 1 X x output) :
+      Floer.V2.StationaryBubbleAt D J μ a b input output :=
+    bubblesAt (D := D) (J := J) (μ := μ) (X := X) (x := x) (z := output) k
   rcases f with f | f <;> rcases g with g | g
   · change FullConverges D J X x output u (positiveFaceBuilding D J X x output hU f) at hf
     change FullConverges D J X x output u (positiveFaceBuilding D J X x output hU g) at hg
     exact congrArg Sum.inl (positive_fullConverges_unique hTP hU (hI.markedStripData a b)
       hMass hab canonicalDomain (hI.closed a) (hI.closed b) u f g hf hg)
   · change FullConverges D J X x output u (positiveFaceBuilding D J X x output hU f) at hf
-    change FullConverges D J X x output u (faceBuildingAt hI (bubblesAt g)) at hg
-    exact (not_positive_and_disc_fullConverges hMass hω he he' hTP hI hU hab
-      f (bubblesAt g) u hf hg).elim
-  · change FullConverges D J X x output u (faceBuildingAt hI (bubblesAt f)) at hf
+    change FullConverges D J X x output u (faceBuildingAt hI (toBubble g)) at hg
+    exact (not_positive_and_disc_fullConverges (D := D) (J := J) (μ := μ)
+      (a := a) (b := b) (input := input) (output := output)
+      hMass hω he he' hTP hI hU hab
+      f (toBubble g) u hf hg).elim
+  · change FullConverges D J X x output u (faceBuildingAt hI (toBubble f)) at hf
     change FullConverges D J X x output u (positiveFaceBuilding D J X x output hU g) at hg
-    exact (not_positive_and_disc_fullConverges hMass hω he he' hTP hI hU hab
-      g (bubblesAt f) u hg hf).elim
-  · change FullConverges D J X x output u (faceBuildingAt hI (bubblesAt f)) at hf
-    change FullConverges D J X x output u (faceBuildingAt hI (bubblesAt g)) at hg
-    have hend : input = output := (bubbleData (bubblesAt f)).property
+    exact (not_positive_and_disc_fullConverges (D := D) (J := J) (μ := μ)
+      (a := a) (b := b) (input := input) (output := output)
+      hMass hω he he' hTP hI hU hab
+      g (toBubble f) u hg hf).elim
+  · change FullConverges D J X x output u (faceBuildingAt hI (toBubble f)) at hf
+    change FullConverges D J X x output u (faceBuildingAt hI (toBubble g)) at hg
+    have hend : input = output := (bubbleData (toBubble f)).property
     subst input
-    exact congrArg Sum.inr (nativeFace_eq_of_fullConverges_of_monotone hω he he'
-      hTP hI harea hab (bubblesAt f) (bubblesAt g) u hf hg)
+    exact congrArg Sum.inr (nativeFace_eq_of_fullConverges_of_monotone
+      (D := D) (J := J) (μ := μ) (a := a) (b := b) (z := output) hω he he'
+      hTP hI harea hab (toBubble f) (toBubble g) u hf hg)
 
 include hMass hω he he' hTP hab in
 /-- An original interior and any designated native face cannot be limits of
@@ -126,10 +134,17 @@ theorem not_interior_and_face_fullConverges
     (hp : FullConverges D J X x output u (interiorBuilding D J hU Nat.one_pos p))
     (hf : FullConverges D J X x output u
       (faceMap D J μ hU (discFaceBuilding μ hI) 1 X x output f)) : False := by
+  let toBubble (k : Floer.V2.StationaryBubbles D J μ 1 X x output) :
+      Floer.V2.StationaryBubbleAt D J μ a b input output :=
+    bubblesAt (D := D) (J := J) (μ := μ) (X := X) (x := x) (z := output) k
   rcases f with f | f
-  · exact not_interior_and_positive_fullConverges hTP hU (hI.markedStripData a b)
+  · change FullConverges D J X x output u (positiveFaceBuilding D J X x output hU f) at hf
+    exact not_interior_and_positive_fullConverges hTP hU (hI.markedStripData a b)
       hMass hab u p f hp hf
-  · exact not_interior_and_disc_fullConverges hMass hω he he' hTP hI hU hab p (bubblesAt f) u hp hf
+  · change FullConverges D J X x output u (faceBuildingAt hI (toBubble f)) at hf
+    exact not_interior_and_disc_fullConverges (D := D) (J := J) (μ := μ)
+      (a := a) (b := b) (input := input) (output := output)
+      hMass hω he he' hTP hI hU hab p (toBubble f) u hp hf
 
 include hMass hω he he' hTP harea hab in
 /-- **Designated limit uniqueness in the original stable compactification.**
@@ -168,7 +183,7 @@ original sequence itself. All analytic premises are discharged for the paper
 families in `Main`; this theorem adds no extraction or uniqueness premise. -/
 theorem unary_limit_uniqueness : UnaryLimitUniqueness hI hU a b := by
   intro input output B u
-  letI : Nonempty (FullBuilding D J) := ⟨interiorBuilding D J hU Nat.one_pos
+  let : Nonempty (FullBuilding D J) := ⟨interiorBuilding D J hU Nat.one_pos
     (moduliPoint D ![a,b] (unaryInputs D a b input) output (u 0))⟩
   intro c c' hc hc'
   exact assembled_unary_fullConverges_unique hMass hω he he' hTP hI hU harea hab B u c c' hc hc'
