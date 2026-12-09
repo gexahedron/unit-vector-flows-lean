@@ -1,0 +1,48 @@
+name: Continuation blueprint render 577a
+
+on:
+  push:
+    branches: [codex/continuation-class-local-constancy-20261209-577a]
+    paths:
+      - 'blueprint/**'
+      - '!blueprint/index.html'
+      - '!blueprint/dependency_graph.svg'
+      - '!blueprint/archived.html'
+      - '!blueprint/bundled.html'
+      - 'blueprint/evidence/continuation-class-constancy-577a/render_blueprint.py'
+      - '.github/workflows/continuation-class-blueprint-577a.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: continuation-blueprint-render-577a-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  normal-blueprint-render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the scoped renderer helper syntax
+        run: python3 -m py_compile blueprint/evidence/continuation-class-constancy-577a/render_blueprint.py
+      - name: Run the unchanged normal builder and emit source-bound outputs
+        id: render
+        run: python3 blueprint/evidence/continuation-class-constancy-577a/render_blueprint.py
+      - name: Preserve the complete render packet
+        if: always() && steps.render.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-blueprint-577a-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .blueprint-render-577a/
+          include-hidden-files: true
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: error
