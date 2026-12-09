@@ -3,6 +3,7 @@ module
 public import JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase
 public import JainFirst.Unconditional.ContinuationPhysicalPhase.NativeProbeContinuity
 public import JainFirst.Unconditional.ContinuationPhysicalPhase.NativePhaseContinuity
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.NativeParameterPullback
 
 /-!
 # Native C0 continuity of the actual moving phase alignment
@@ -157,6 +158,81 @@ theorem continuousOn_pulled_functional_of_native
     (F.continuousOn_alignment_of_native hNatural G hδ N ρ hρ hregion hnative)
 
 
+/-- The same supplied native C0 contract provides an open phase
+neighbourhood and preserves its full original C0 and source-ball
+clauses. The dual phase covector uses its very same source gauge. -/
+theorem exists_native_phase_neighborhood
+    (hNatural : ∀ (f g : Base) (v w : Fibre),
+      f.1 = g.1 → f.2.1 = g.2.1 → f.2.2 v = g.2.2 w →
+        T.baseReadout (f, v) = T.baseReadout (g, w))
+    {R₀ : Ici F.neck}
+    (G : ContinuousWeightedSourceGaugeFamily
+      (fun R : Ici F.neck ↦ (T.frames R (F.start_le.trans R.property)).planes) R₀)
+    (hδ : 0 ≤ δ)
+    (hNative : HasLocalGaugeNativeC0
+      (fun R : Ici F.neck ↦ (T.frames R (F.start_le.trans R.property)).tube) G hδ) :
+    ∃ (ρ : ℝ) (_ : 0 < ρ) (N : Set G.neighborhood), IsOpen N ∧
+      (⟨R₀, G.base_mem⟩ : G.neighborhood) ∈ N ∧
+      (∀ q ∈ N, MapsTo ((G.gauge q).sourceEquiv δ hδ 4)
+        (closedBall
+          (0 : StripW1p δ (T.frames R₀ (F.start_le.trans R₀.property)).planes 4) ρ)
+        (T.frames q.val (F.start_le.trans q.val.property)).tube.region) ∧
+      ContinuousOn
+        (fun p : G.neighborhood ×
+            StripW1p δ (T.frames R₀ (F.start_le.trans R₀.property)).planes 4 ↦
+          (T.frames p.1.val (F.start_le.trans p.1.val.property)).tube.map
+            ((G.gauge p.1).sourceEquiv δ hδ 4 p.2))
+        (N ×ˢ closedBall
+          (0 : StripW1p δ (T.frames R₀ (F.start_le.trans R₀.property)).planes 4) ρ) ∧
+      ContinuousOn (fun q : G.neighborhood ↦
+        (F.functional hδ q.val).comp
+          ((G.gauge q).sourceEquiv δ hδ 4).toContinuousLinearMap) N := by
+  obtain ⟨ρ, hρ, N, hN, hbase, hregion, hnative⟩ := hNative
+  exact ⟨ρ, hρ, N, hN, hbase, hregion, hnative,
+    F.continuousOn_pulled_functional_of_native hNatural G hδ N ρ hρ hregion hnative⟩
+
+/-- Raise only the neck threshold. The original equation gauge on
+the original ray is pulled back literally, keeping its source ball,
+native maps and C0 neighbourhood while adding dual phase continuity.
+No replacement equation gauge or frame family is chosen. -/
+theorem exists_original_gauge_phase_neighborhood
+    (hNatural : ∀ (f g : Base) (v w : Fibre),
+      f.1 = g.1 → f.2.1 = g.2.1 → f.2.2 v = g.2.2 w →
+        T.baseReadout (f, v) = T.baseReadout (g, w))
+    {R₀ : Ici F.neck}
+    (G : ContinuousWeightedSourceGaugeFamily
+      (fun R : Ici T.start ↦ (T.frames R R.property).planes)
+      (neckRayInclusion F.start_le R₀))
+    (hδ : 0 ≤ δ)
+    (hNative : HasLocalGaugeNativeC0
+      (fun R : Ici T.start ↦ (T.frames R R.property).tube) G hδ) :
+    let G' := G.pullbackParameters (neckRayInclusion F.start_le)
+      (continuous_neckRayInclusion F.start_le) R₀
+    ∃ (ρ : ℝ) (_ : 0 < ρ) (N : Set G'.neighborhood), IsOpen N ∧
+      (⟨R₀, G'.base_mem⟩ : G'.neighborhood) ∈ N ∧
+      (∀ q ∈ N, MapsTo ((G'.gauge q).sourceEquiv δ hδ 4)
+        (closedBall
+          (0 : StripW1p δ (T.frames R₀ (F.start_le.trans R₀.property)).planes 4) ρ)
+        (T.frames q.val (F.start_le.trans q.val.property)).tube.region) ∧
+      ContinuousOn
+        (fun p : G'.neighborhood ×
+            StripW1p δ (T.frames R₀ (F.start_le.trans R₀.property)).planes 4 ↦
+          (T.frames p.1.val (F.start_le.trans p.1.val.property)).tube.map
+            ((G'.gauge p.1).sourceEquiv δ hδ 4 p.2))
+        (N ×ˢ closedBall
+          (0 : StripW1p δ (T.frames R₀ (F.start_le.trans R₀.property)).planes 4) ρ) ∧
+      ContinuousOn (fun q : G'.neighborhood ↦
+        (F.functional hδ q.val).comp
+          ((G'.gauge q).sourceEquiv δ hδ 4).toContinuousLinearMap) N := by
+  let G' := G.pullbackParameters (neckRayInclusion F.start_le)
+    (continuous_neckRayInclusion F.start_le) R₀
+  have h' : HasLocalGaugeNativeC0
+      (fun R : Ici F.neck ↦ (T.frames R (F.start_le.trans R.property)).tube) G' hδ :=
+    HasLocalGaugeNativeC0.pullbackParameters
+      (neckRayInclusion F.start_le) (continuous_neckRayInclusion F.start_le) R₀ G
+      (fun R : Ici T.start ↦ (T.frames R R.property).tube) hδ hNative
+  exact F.exists_native_phase_neighborhood hNatural G' hδ h'
+
 end NegativeMovingPhase
 
 end Negative
@@ -258,6 +334,81 @@ theorem continuousOn_pulled_functional_of_native
     (fun q ↦ F.alignment q.val)
     (F.continuousOn_alignment_of_native hNatural G hδ N ρ hρ hregion hnative)
 
+
+/-- The same supplied native C0 contract provides an open phase
+neighbourhood and preserves its full original C0 and source-ball
+clauses. The dual phase covector uses its very same source gauge. -/
+theorem exists_native_phase_neighborhood
+    (hNatural : ∀ (f g : Base) (v w : Fibre),
+      f.1 = g.1 → f.2.1 = g.2.1 → f.2.2 v = g.2.2 w →
+        T.baseReadout (f, v) = T.baseReadout (g, w))
+    {R₀ : Ici F.neck}
+    (G : ContinuousWeightedSourceGaugeFamily
+      (fun R : Ici F.neck ↦ (T.frames R (F.start_le.trans R.property)).planes) R₀)
+    (hδ : 0 ≤ δ)
+    (hNative : HasLocalGaugeNativeC0
+      (fun R : Ici F.neck ↦ (T.frames R (F.start_le.trans R.property)).tube) G hδ) :
+    ∃ (ρ : ℝ) (_ : 0 < ρ) (N : Set G.neighborhood), IsOpen N ∧
+      (⟨R₀, G.base_mem⟩ : G.neighborhood) ∈ N ∧
+      (∀ q ∈ N, MapsTo ((G.gauge q).sourceEquiv δ hδ 4)
+        (closedBall
+          (0 : StripW1p δ (T.frames R₀ (F.start_le.trans R₀.property)).planes 4) ρ)
+        (T.frames q.val (F.start_le.trans q.val.property)).tube.region) ∧
+      ContinuousOn
+        (fun p : G.neighborhood ×
+            StripW1p δ (T.frames R₀ (F.start_le.trans R₀.property)).planes 4 ↦
+          (T.frames p.1.val (F.start_le.trans p.1.val.property)).tube.map
+            ((G.gauge p.1).sourceEquiv δ hδ 4 p.2))
+        (N ×ˢ closedBall
+          (0 : StripW1p δ (T.frames R₀ (F.start_le.trans R₀.property)).planes 4) ρ) ∧
+      ContinuousOn (fun q : G.neighborhood ↦
+        (F.functional hδ q.val).comp
+          ((G.gauge q).sourceEquiv δ hδ 4).toContinuousLinearMap) N := by
+  obtain ⟨ρ, hρ, N, hN, hbase, hregion, hnative⟩ := hNative
+  exact ⟨ρ, hρ, N, hN, hbase, hregion, hnative,
+    F.continuousOn_pulled_functional_of_native hNatural G hδ N ρ hρ hregion hnative⟩
+
+/-- Raise only the neck threshold. The original equation gauge on
+the original ray is pulled back literally, keeping its source ball,
+native maps and C0 neighbourhood while adding dual phase continuity.
+No replacement equation gauge or frame family is chosen. -/
+theorem exists_original_gauge_phase_neighborhood
+    (hNatural : ∀ (f g : Base) (v w : Fibre),
+      f.1 = g.1 → f.2.1 = g.2.1 → f.2.2 v = g.2.2 w →
+        T.baseReadout (f, v) = T.baseReadout (g, w))
+    {R₀ : Ici F.neck}
+    (G : ContinuousWeightedSourceGaugeFamily
+      (fun R : Ici T.start ↦ (T.frames R R.property).planes)
+      (neckRayInclusion F.start_le R₀))
+    (hδ : 0 ≤ δ)
+    (hNative : HasLocalGaugeNativeC0
+      (fun R : Ici T.start ↦ (T.frames R R.property).tube) G hδ) :
+    let G' := G.pullbackParameters (neckRayInclusion F.start_le)
+      (continuous_neckRayInclusion F.start_le) R₀
+    ∃ (ρ : ℝ) (_ : 0 < ρ) (N : Set G'.neighborhood), IsOpen N ∧
+      (⟨R₀, G'.base_mem⟩ : G'.neighborhood) ∈ N ∧
+      (∀ q ∈ N, MapsTo ((G'.gauge q).sourceEquiv δ hδ 4)
+        (closedBall
+          (0 : StripW1p δ (T.frames R₀ (F.start_le.trans R₀.property)).planes 4) ρ)
+        (T.frames q.val (F.start_le.trans q.val.property)).tube.region) ∧
+      ContinuousOn
+        (fun p : G'.neighborhood ×
+            StripW1p δ (T.frames R₀ (F.start_le.trans R₀.property)).planes 4 ↦
+          (T.frames p.1.val (F.start_le.trans p.1.val.property)).tube.map
+            ((G'.gauge p.1).sourceEquiv δ hδ 4 p.2))
+        (N ×ˢ closedBall
+          (0 : StripW1p δ (T.frames R₀ (F.start_le.trans R₀.property)).planes 4) ρ) ∧
+      ContinuousOn (fun q : G'.neighborhood ↦
+        (F.functional hδ q.val).comp
+          ((G'.gauge q).sourceEquiv δ hδ 4).toContinuousLinearMap) N := by
+  let G' := G.pullbackParameters (neckRayInclusion F.start_le)
+    (continuous_neckRayInclusion F.start_le) R₀
+  have h' : HasLocalGaugeNativeC0
+      (fun R : Ici F.neck ↦ (T.frames R (F.start_le.trans R.property)).tube) G' hδ :=
+    HasLocalGaugeNativeC0.pullbackParameters
+      (neckRayInclusion F.start_le) (continuous_neckRayInclusion F.start_le) R₀ G
+      (fun R : Ici T.start ↦ (T.frames R R.property).tube) hδ hNative
+  exact F.exists_native_phase_neighborhood hNatural G' hδ h'
 
 end PositiveMovingPhase
 
