@@ -210,4 +210,51 @@ theorem continuousAt_alignment_of_local_native
     (continuousWithinAt_iff_continuousAt_domRestrict _ G.base_mem).2 hlocal
   exact hwithin.continuousAt (G.isOpen_neighborhood.mem_nhds G.base_mem)
 
+/-- The alignment is norm-continuous on the whole native C0
+neighbourhood, using the same fixed source ball and the same original
+gauge family. At each parameter the compact interior probes are pulled
+back by that very source equivalence and then scaled into the supplied
+ball. Thus the conclusion does not depend on being at the gauge's base
+point and does not assume continuity of any retained feature family. -/
+theorem continuousOn_alignment_of_native
+    {planes₀ : Bool → ℝ → Submodule ℝ E}
+    (S : SpatialStripTube I (M := M) δ planes₀)
+    (C : PartialDiffeomorph (IP.prod 𝓘(ℝ, E)) (IP.prod I)
+      (Point × E) (Point × M) ∞)
+    (hsource : C.source = openStrip ×ˢ ball (0 : E) S.radius)
+    (hgraph : (C : Point × E → Point × M) = augmentedTube S)
+    (z₀ : Point) (hz₀ : z₀ ∈ openStrip)
+    (z : Q → Point) (hz : Continuous z)
+    (hclosed : ∀ q, z q ∈ closedStrip)
+    (e : Q → E ≃ₗᵢ[ℝ] E)
+    (hradius : ∀ q, (T q).radius = S.radius)
+    (htube : ∀ q v, v ∈ ball (0 : E) (T q).radius →
+      S.tube (z₀, e q v) = (T q).tube (z q, v))
+    (N : Set G.neighborhood)
+    (hinterior : ∀ q ∈ N, z q.val ∈ openStrip)
+    (ρ : ℝ) (hρ : 0 < ρ)
+    (hregion : ∀ q ∈ N, MapsTo ((G.gauge q).sourceEquiv δ hδ 4)
+      (closedBall (0 : StripW1p δ (planes a) 4) ρ) (T q.val).region)
+    (hnative : ContinuousOn
+      (fun p : G.neighborhood × StripW1p δ (planes a) 4 ↦
+        (T p.1.val).map ((G.gauge p.1).sourceEquiv δ hδ 4 p.2))
+      (N ×ˢ closedBall (0 : StripW1p δ (planes a) 4) ρ)) :
+    ContinuousOn (fun q : G.neighborhood ↦
+      (e q.val).toContinuousLinearEquiv.toContinuousLinearMap) N := by
+  let b := Module.finBasis ℝ E
+  apply continuousOn_isometry_of_source_ball_probes b
+    (fun q : G.neighborhood ↦ e q.val)
+    (fun q x ↦ (T q.val).fullBoundedValue
+      ((G.gauge q).sourceEquiv δ hδ 4 x) (z q.val)) N ρ
+  · intro x
+    exact (continuous_gauged_source_probe T G hδ z hz hclosed x).continuousOn
+  · intro x hx
+    exact continuousOn_aligned_source_probe_of_native T G hδ S C hsource hgraph
+      z₀ hz₀ z hz hclosed e hradius htube N ρ hregion hnative x hx
+  · intro q hq
+    obtain ⟨ε, hε, x, hx, hvalue⟩ :=
+      exists_small_transported_source_probes (T q.val)
+        ((G.gauge q).sourceEquiv δ hδ 4) (hinterior q hq) b hρ
+    exact ⟨ε, hε.ne', x, hx, hvalue⟩
+
 end JainFirst.Unconditional.ContinuationPhysicalPhase
