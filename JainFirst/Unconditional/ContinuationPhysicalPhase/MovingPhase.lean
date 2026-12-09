@@ -158,7 +158,7 @@ theorem pullback
       Ioo_subset_Icc_self F.phase.anchor_mem.2
     have hz' : z ∈ Floer.closedStrip := Ioo_subset_Icc_self hz.2
     have hRlarge := F.window_neck.trans R.property
-    simpa only [negativeEndPoint_eq_sub] using
+    simpa only [negativeEndPoint_eq_sub, alignment] using
       negative_moving_end_tube_comparison T hNatural R F.neck
         (F.start_le.trans R.property) F.start_le F.phase.anchor z hz₀ hz'
         (componentPhaseWindow_negative_plateau hRlarge F.phase.anchor_mem).2
@@ -299,7 +299,7 @@ theorem pullback
       Ioo_subset_Icc_self F.phase.anchor_mem.2
     have hz' : z ∈ Floer.closedStrip := Ioo_subset_Icc_self hz.2
     have hRlarge := F.window_neck.trans R.property
-    simpa only [positiveEndPoint_eq_sub] using
+    simpa only [positiveEndPoint_eq_sub, alignment] using
       positive_moving_end_tube_comparison T hNatural R F.neck
         (F.start_le.trans R.property) F.start_le F.phase.anchor z hz₀ hz'
         (componentPhaseWindow_positive_plateau hRlarge F.phase.anchor_mem).2
