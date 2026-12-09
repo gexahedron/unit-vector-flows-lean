@@ -8,4 +8,17 @@ The required conclusion is continuity, uniformly on one fixed small source ball,
 
 The proof reuses the actual background and centre continuity, the literal fixed-coefficient residual formulas, and the published smooth Banach parameter engine. It does not assume the desired continuity, a uniformly bounded inverse, a correction, or a new regularity property.
 
-Status: work in progress. Compilation, exhaustive axiom audit, and independent original-contract/evidence review are required before acceptance. No blueprint status change is made by this checkpoint.
+The full original action is fulfilled by the independently accepted source
+`0fd6fcdf8cf404ab1b45fd589e537448ea84df43`. Run `48199369452` freshly compiled
+all nine implementation roots and `Audit` at integration
+`8120a2aab65eb74d79555573b972817d1ce5447e`. Its exhaustive audit covered 322
+originating declarations, including 158 private declarations and all 44
+required public heads, with recursive axiom union exactly `propext`,
+`Classical.choice` and `Quot.sound`.
+
+The [acceptance record](acceptance.json) binds the unchanged original action,
+exact source, actual execution, complete preserved compiler artifact and
+complementary independent mathematical reviews. The
+[independent acceptance report](independent-acceptance-run13.md) explains the
+checks and their limits. Later repository integration and blueprint publication
+are recorded separately from the commit actually compiled.

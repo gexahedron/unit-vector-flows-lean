@@ -636,3 +636,65 @@ temporary messages. It does not suppress warnings or relax their gate. The
 source change is approved for fidelity; incremental compilation of the earlier
 source does not substitute for successful fresh compilation and exhaustive
 evidence acceptance of the cleaned source. Run 12 remains unaccepted.
+
+The exact published cleanup source is
+`0fd6fcdf8cf404ab1b45fd589e537448ea84df43`, tree
+`7ce4de20f2e9846b06b9596f0245dd5bd68387ea`, with sole parent
+`6d931910f282d10db7e6c0b6ba2215d55684c22f`. I independently verified
+these immutable Git objects and the exact reviewed TrineLiteral digest.
+The [source preflight](source-preflight-0fd6fcdf.json) records all eighteen
+source/control hashes, the exact four-message deletion, every unchanged
+independent pin and the complete original-action comparison. Its own fresh
+compiler packet must supply the actual originating-declaration, private and
+output counts; none will be inherited from the previous incremental audit.
+
+## Final exact-source contract and evidence judgment
+
+The completed run `48199369452`, attempt 1, successfully checked source
+`0fd6fcdf8cf404ab1b45fd589e537448ea84df43` at actual integration
+`8120a2aab65eb74d79555573b972817d1ce5447e`, with actual first parent
+`91b15b1071cda809af2291ec25274899fa6ec472`. The unchanged independent
+validator passed its first invocation against the complete final official
+APIs, log and original artifact ZIP. The preserved
+[machine report](independent-acceptance-run13.json), SHA-256
+`747d7ffb3bba3dc13beef137740c54eeaf3abace46c2421fd96d72dac284b390`,
+records the actual ten fresh compiler invocations, sixty output bodies,
+32,851 inherited files, all eighteen exact source/control bindings and the
+unchanged original action.
+
+This packet's own fresh Audit contains 322 originating declarations, including
+158 private declarations, all 44 required public heads and all nine origins.
+Its recursive axiom union is exactly `propext`, `Classical.choice` and
+`Quot.sound`. Both private trine comparison theorems are explicitly present
+as private theorem rows with those standard axioms. These are observations
+from this fresh packet, not substituted incremental or prerequisite counts.
+
+**Final independent mathematical judgment in this review's scope:** the exact
+shared and trine source, including the joint contract, fulfills the original
+positive-scale equation-continuity obligation. The same retained `W` and named
+source/target frames are used; the complete residual and nonzero centre remain;
+one positive fixed closed ball and an open scale neighbourhood control the
+actual values and actual state Fréchet derivatives uniformly. The theorem
+retains every original ordinary stage and carrier and every local-S carrier.
+The original selected-weight, local-S range and physical-domain inputs are
+unchanged; no continuity estimate, inverse, correction or zero-centre premise
+was assumed. No manuscript mismatch requiring a correction was found in this
+action's scope.
+
+I authored the ordinary implementation, so this paragraph is not an independent
+review of those proofs. The separate
+[final ordinary/Main review](final-ordinary-contract-0fd6fcdf.md), authored by
+the trine proof author and bound to the same exact source and successful packet,
+supplies that complementary judgment. Its SHA-256 is
+`d7058840e41ce6f61228d05a6754ccaedb65bce653cfbc03e7b9dddc448be40b`.
+The two source reviews and independent compiler-evidence acceptance therefore
+cover the full contribution without either proof author self-certifying their
+own mathematical portion.
+
+The result remains local at positive scale and supplies an analytic ingredient
+for the paper's disc-gluing use near `eq:pair-square`. It does not claim a
+zero-scale fixed-space limit, a uniform inverse, solved corrections, a
+compactification theorem or completion of the whole Jain conjecture. This
+review changes no blueprint status. Any later source merge or metadata
+publication must preserve the accepted bytes and undergo its separate scoped
+source, peer-metadata and frozen-layout comparison.
