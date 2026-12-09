@@ -8,6 +8,20 @@ public import JainFirst.Unconditional.ContinuationJets.C0GradientNormalized
 import all JainFirst.Unconditional.ContinuationJets.C0GradientNormalized
 public import JainFirst.Unconditional.ContinuationJets.C0Gradient
 import all JainFirst.Unconditional.ContinuationJets.C0Gradient
+public import JainFirst.Unconditional.ContinuationJets.C0GradientOpen
+import all JainFirst.Unconditional.ContinuationJets.C0GradientOpen
+public import JainFirst.Unconditional.ContinuationJets.CompactValues
+import all JainFirst.Unconditional.ContinuationJets.CompactValues
+public import JainFirst.Unconditional.ContinuationJets.C0GradientTame
+import all JainFirst.Unconditional.ContinuationJets.C0GradientTame
+public import JainFirst.Unconditional.ContinuationJets.C0SmoothOpen
+import all JainFirst.Unconditional.ContinuationJets.C0SmoothOpen
+public import JainFirst.Unconditional.ContinuationJets.C0SmoothTame
+import all JainFirst.Unconditional.ContinuationJets.C0SmoothTame
+public import JainFirst.Unconditional.ContinuationJets.C0Smooth
+import all JainFirst.Unconditional.ContinuationJets.C0Smooth
+public import JainFirst.Unconditional.ContinuationJets.CorrectionDecay
+import all JainFirst.Unconditional.ContinuationJets.CorrectionDecay
 import Lean
 
 /-! Exhaustive actual-origin, public-type, kind and recursive-axiom audit of every owned implementation module in the designated continuation physical jets contribution. All private and generated declarations are included by module ownership. -/
@@ -45,9 +59,26 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationJets.C0Gradient, #[
       (`JainFirst.Unconditional.ContinuationJets.not_normalized_graph_of_locallyUniformly, "theorem"),
       (`JainFirst.Unconditional.ContinuationJets.no_graph_gradient_blowup_of_locallyUniformly, "theorem"),
-      (`JainFirst.Unconditional.ContinuationJets.graph_compact_gradient_bound_of_locallyUniformly, "theorem")])]
-  unless scopes.size == 4 do
-    throwError "Continuation physical jets must audit exactly 4 implementation origins"
+      (`JainFirst.Unconditional.ContinuationJets.graph_compact_gradient_bound_of_locallyUniformly, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationJets.C0GradientOpen, #[
+      (`JainFirst.Unconditional.ContinuationJets.not_normalized_open_graph_of_locallyUniformly, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationJets.CompactValues, #[
+      (`JainFirst.Unconditional.ContinuationJets.exists_compact_target_of_uniform_convergence_on_compact, "theorem"),
+      (`JainFirst.Unconditional.ContinuationJets.exists_compact_target_of_locallyUniformlyOn, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationJets.C0GradientTame, #[
+      (`JainFirst.Unconditional.ContinuationJets.tame_graph_compact_gradient_bound_of_locallyUniformly, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationJets.C0SmoothOpen, #[
+      (`JainFirst.Unconditional.ContinuationJets.open_graph_window_smooth_readback_eventually, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationJets.C0SmoothTame, #[
+      (`JainFirst.Unconditional.ContinuationJets.tame_graph_window_smooth_readback_eventually, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationJets.C0Smooth, #[
+      (`JainFirst.Unconditional.ContinuationJets.graph_readout_jets_of_locallyUniformly, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationJets.CorrectionDecay, #[
+      (`JainFirst.Unconditional.ContinuationJets.tendsto_norm_of_exponential_bound, "theorem"),
+      (`JainFirst.Unconditional.ContinuationJets.negative_coherent_component_values, "theorem"),
+      (`JainFirst.Unconditional.ContinuationJets.positive_coherent_component_values, "theorem")])]
+  unless scopes.size == 11 do
+    throwError "Continuation physical jets must audit exactly 11 implementation origins"
   let kindOf : ConstantInfo → String := fun info ↦
     match info with
     | .axiomInfo _ => "axiom"
@@ -136,8 +167,8 @@ run_cmd do
       ("private", toJson originPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"CONTINUATION_JETS_ORIGIN {originSummary.compress}"
-  unless checkedPublic.size == 11 do
-    throwError "Continuation physical jets must audit exactly 11 required public heads"
+  unless checkedPublic.size == 21 do
+    throwError "Continuation physical jets must audit exactly 21 required public heads"
   let summary := Json.mkObj [
     ("origins", toJson checkedOwners.size),
     ("declarations", toJson declarationCount),

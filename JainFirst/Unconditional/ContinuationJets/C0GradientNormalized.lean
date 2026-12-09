@@ -40,6 +40,7 @@ variable {E H M W : Type}
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
 
+omit [FiniteDimensional ℝ W] in
 /-- The actual normalized whole-plane graph cannot occur in a locally
 uniformly convergent sequence. Only its original local source window is used. -/
 theorem not_normalized_plane_of_locallyUniformly

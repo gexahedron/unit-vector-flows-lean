@@ -131,9 +131,97 @@ GitHub; their Git blob IDs are:
 | `Consumer.lean` | `798aa4e0c69c26fb51999b7fc2698389794e145f` |
 | `Paper.lean` | `2001b571a71ee0aa4616e1fbd03dafe547436d95` |
 
+## Implementation source review checkpoint
+
+The following checks began as source review. The later strict compiler and
+exhaustive audit results for the eleven-module analytic core are recorded in
+`analytic-core-review.md` and `analytic-core-review.json`; the complete
+original-family action remains unaccepted.
+
+- `Displacement.lean` obtains uniform readout control from the original
+  compact coefficient set and the weighted full-value bound, retaining the
+  supplied regional state and original tube.
+- `ComponentValues.lean` applies the literal outer preglue formulas. Its
+  negative shift is `z - (R, 0)`, its positive shift is `z + (R, 0)`, and its
+  central component is untranslated. Compact windows can meet both boundary
+  lines.
+- `CorrectionDecay.lean` derives norm convergence from the supplied original
+  exponential size bound along every cofinal neck sequence. It retains the
+  original threshold and state function; its consumers do not choose a new
+  correction or require physical convergence as a premise.
+- `C0GradientTame.lean` applies blowup normalization to the globally smooth
+  original maps, then uses a local tame graph neighborhood. The equations
+  and traces may become exact only eventually on the relevant fixed source
+  window. Passing to a tail occurs inside the contradiction proof; the
+  derivative-bound conclusion still concerns every original index.
+- `C0SmoothOpen.lean` transports subtype graph jets through equality on
+  relative source neighborhoods. Its equation premise is eventually exact
+  on the fixed window, and its jet conclusion uses the original full
+  sequence. `C0SmoothTame.lean` supplies the tame graph neighborhood from the
+  same compact image and retains the actual physical readout.
+- `C0Smooth.lean` transfers complex source derivatives to real source
+  derivatives within the full closed strip. The higher-jet convergence is a
+  conclusion, and the first-derivative bound is obtained through the local
+  rescaling exclusion.
+
+The review agent additionally authored `CompactValues.lean`. It constructs a
+single compact target for all original sequence values and limit values on
+each compact source window, using the compact set of restricted continuous
+maps and continuous evaluation. No properness or completeness of the target
+is needed. It was submitted for separate review; it is not counted as
+independently reviewed by its author. The separate analytic
+agent subsequently reviewed the compact-convergence construction, the
+all-index and limit membership witnesses, and its application to
+`closedStrip ∩ A`. That independent source review found no hidden properness
+or completeness requirement and accepted the compact-target implication.
+
+The audit inventory currently includes all eleven implementation origins and
+twenty-one required public theorem heads. The final family dispatch and its
+exported type remain to be reviewed before the action can be accepted.
+
+## Native packaging and predecessor reuse
+
+Live GitHub inspection on 2026-12-09 found finite-energy PR
+[#148](https://github.com/gexahedron/unit-vector-flows-lean/pull/148) merged as
+`cc24ccbddfb4105c4ca4f4b47522d4d12f88023d`, with accepted proof head
+`51e49d24ecccd52574698a52f4e85145214fe64a`. Its
+`ContinuationFiniteEnergy.paperFiniteEnergy` quantifies over the supplied
+`problem` and exact retained frames `T`. The compact and moving predicates
+give integrability of the original density from the original regional state,
+physical smoothness and pointwise equation. They cover both signs and every
+original admitted neck. No new native-strip producer is defined there.
+
+Packaging these predecessor conclusions as a `ContinuationStrip` is faithful
+when its `map` is definitionally the same literal `tube.map state`, its full
+ends and tracks are the fields of the original `RecoveredMap`, its `smooth`
+field is that recovery's smoothness, and its equation and finite-energy fields
+are the original predecessor conclusions. The resulting `map_eq` should be
+reflexive. Such packaging does not replace the data or prove an energy theorem
+again. In the final contract, native membership must be derived in this way,
+not left as an unexplained additional input.
+
+Physical-equation PR
+[#146](https://github.com/gexahedron/unit-vector-flows-lean/pull/146) remained
+open and draft when inspected, at head
+`fc946f7f1116da6489651c40f54ebd311562e59d`. Its
+`ContinuationPhysicalEquation.familyPhysicalEquation` and
+`paperPhysicalEquation` are the intended producers for the same regional
+zero and same physical smoothness. Their acceptance remains a separate
+predecessor gate; this review does not certify that PR's execution evidence.
+
+The compact-target bridge passed the unchanged strict local compiler check
+in `/home/agent/jain-115850/build/1796828113506708302`. This is a supporting
+module check, not acceptance of the complete physical-jets action.
+
 ## Review status
 
 Original scope, sign conventions, same-family interfaces and manuscript fit:
-reviewed. Implementation completeness, exact final exported theorem types,
-fresh strict compilation, exhaustive origin/axiom audit and executable-artifact
-acceptance: pending. The blueprint action remains Open.
+reviewed. All eleven supporting implementation modules and their exhaustive
+audit passed strict local compilation. The audit checked ninety-one actual
+origin declarations, sixty-seven private declarations and twenty-one required
+public theorem heads, with only the standard three recursive axioms.
+
+The exact final original-family theorem, same-map native packaging and
+all-nine-constructor application are absent. Their implementation, final
+contract review, complete-action evidence acceptance and verified remote
+publication remain pending. The blueprint action remains Open.

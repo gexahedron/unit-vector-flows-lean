@@ -39,6 +39,7 @@ variable {X H M Amb F : Type}
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {incl : SmoothEmbedding I 𝓘(ℝ, Amb) ∞ M Amb}
 
+omit [FiniteDimensional ℝ X] [IsManifold I ∞ M] in
 /-- A fixed compact feature set gives one modulus for the original readout.
 The feature and the readout remain the same for every neck length. -/
 theorem exists_readout_displacement
@@ -95,10 +96,16 @@ theorem exists_uniform_physical_displacement
     rw [← S.tube_radius]
     exact S.tube.value_ball hb ⟨z, hz⟩
   have hZeroBall : (0 : X) ∈ ball (0 : X) A.radius := mem_ball_self A.radius_pos
-  rw [← S.centre_map, ← hi.dist_eq, S.tube.stripMap_eq_tube hb hz,
-    S.tube.stripMap_eq_tube S.tube.zero_mem_region hz, map_zero,
-    ← S.readout_tube z hz _ hvBall, ← S.readout_tube z hz 0 hZeroBall]
-  exact hRead _ (S.features_mem _) _ hv
+  have hD : dist (stripMap (S.tube.map b) z) (stripMap (S.tube.map 0) z) < ε := by
+    rw [← hi.dist_eq, S.tube.stripMap_eq_tube hb hz,
+      S.tube.stripMap_eq_tube S.tube.zero_mem_region hz, map_zero]
+    change dist (incl (S.tube.tube (z, S.tube.value b ⟨z, hz⟩)))
+      (incl (S.tube.tube (z, 0))) < ε
+    rw [← S.readout_tube z hz _ hvBall, ← S.readout_tube z hz 0 hZeroBall]
+    exact hRead _ (S.features_mem _) _ hv
+  have hCentre : stripMap (S.tube.map 0) z = stripMap centre z :=
+    congrArg (fun m : C(Square, M) ↦ stripMap m z) S.centre_map
+  exact hCentre ▸ hD
 
 /-- The literal supplied maps approach their retained preglues uniformly
 on the entire closed strip whenever the original correction norms vanish.
