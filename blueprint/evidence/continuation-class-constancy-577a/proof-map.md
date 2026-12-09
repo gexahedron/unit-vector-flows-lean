@@ -59,48 +59,61 @@ theorem's complete ancestor set. No graph or status change has yet been made.
 
 ## Verification and limits
 
-The current hosted candidate is source
-`e2d34d49e85ba37795b5ff025d9334c5fdcfef61`, based on main
-`73f4a0321fc887a325089afa3ddfaa8488099619`.
-[Run 48226490366](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48226490366),
-attempt 1, is queued for its complete fresh check. The exact current ten-root
-source inventory is recorded in `current-proof-checkpoint.json`.
+The exact ten-root hosted proof source is
+`0318bed02034cb3b7c20ec554aa084f38de1c51f`, checked against main
+`240b0bb997acdbdce7fed7211309aca7506bc1e6`.
+[Run 48230401036](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48230401036),
+attempt 1, completed successfully: incremental dependency checks, all ten fresh
+roots, exhaustive Audit, complete evidence packaging, original artifact upload,
+compatible cache save and portable checkpoint upload all passed. The exact
+source inventory is recorded in `current-proof-checkpoint.json`. All nine
+implementation sources are unchanged from the independently reviewed proof.
+Earlier unsuccessful attempts remain preserved as historical diagnostics.
 
-Topology and the all-nine-case Main attachment compiled in earlier hosted
-attempts. The repaired Consumer, successful fresh ten-root run, exhaustive
-audit and independent complete-artifact review remain pending. Earlier failed
-attempts and their full compiler diagnostics remain preserved; partial success
-does not constitute acceptance.
+The complete original proof ZIP is artifact `16250272247`, 17,039,566 bytes,
+SHA256 `1dd27617d9ad477759151e04dd7489debd627b67b5e53125881219b0c40dd743`.
+Its measured 95-file uncompressed inventory is 686,993,178 bytes, including the
+entire fresh-driver and Audit transcripts. The scoped exporter storage bound
+was explicitly reviewed and enlarged to 2 GiB without changing source,
+compiler, receipt, companion, audit or compressed-size checks. The exact
+official run, job log, inventory and artifact metadata are saved under
+`run10-success/`. This compiler success is not yet independent acceptance.
 
-The audit requires nine actual implementation origins and 23 public heads:
-19 theorems and four definitions. Every originating declaration, including
-private and generated declarations, is scanned recursively, with only
-`propext`, `Classical.choice`, and `Quot.sound` permitted. Complete printed
-types and raw expression trees, declaration kinds/origins/visibility, closed
-types, fresh output companions and exact compiler/source provenance are checked.
-Actual declaration counts remain unknown until successful execution and review.
+The original independent checker was then exercised on all 23 distinct full
+public type rows in the authenticated run9 console. Three types passed, fifteen
+exposed its incorrect parsing of comma-delimited bare universe constructor
+applications, and five exceeded its two-million-token resource bound. The
+largest complete type has 232,998,365 bytes and 37,505,227 nonwhitespace tokens.
+The primary Lean 4.36 sources confirm the universe-list grammar error.
+`original-parser-diagnostic/` preserves the complete diagnostic job log and
+measured per-type results. A strictly validating streaming parser is being
+implemented and independently reviewed. No type, constructor check, binder
+check, closed-type condition or original proof evidence will be omitted.
 
-A lossless audit-format repair removes generated indentation from both complete
-type renderings. Independent exact-diff and primary-source reviews are saved in
-`audit-format-source-review.json`, `audit-format-root-review.json`, and the
-mathematical review. All nine implementation modules, every audit predicate,
-the public inventory, independent checker and artifact bounds remain unchanged.
-The complete outer console is saved separately with its original exit status.
+The exhaustive Audit covers nine actual implementation origins and 23 public
+heads: nineteen theorems and four definitions. Every originating declaration,
+including private and generated declarations, is scanned recursively, with only
+`propext`, `Classical.choice`, and `Quot.sound` permitted. It retains complete
+printed and raw types, declaration kinds/origins/visibility, closed types,
+fresh output companions and exact compiler/source provenance. Final reviewed
+declaration counts await independent complete-packet acceptance.
 
-Superseded own runs 48221304845 and 48224765847 received exact-ID/source-guarded
-cancellation requests from
-[controller run 48226743473](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48226743473).
-The controller records the provider's accepted requests and observed states;
-it does not assert immediate terminal cancellation. It selects no peer run.
+The earlier lossless Audit-format repair removes generated indentation from
+both complete type renderings. Its exact-diff and primary-source reviews are
+saved in `audit-format-source-review.json`, `audit-format-root-review.json`,
+and the mathematical review. Superseded own runs 48221304845 and 48224765847
+were retired by the exact-ID/source-guarded controller run 48226743473. No peer
+run was selected. Compatible dependency artifacts were reused; run10 restored
+the verified run9 cache and produced another reusable checkpoint.
 
-The unchanged normal blueprint builder passed on this integrated source in
+The unchanged normal blueprint builder passed the integrated baseline in
 [run 48226490462](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48226490462).
-This remains a baseline render with our action Open. The integration preserves
-the peer disc-continuity proof, conditional collared area-degree result and its
-dependency reroute. Its 193 disjoint path changes, source checks and exact patch
-inventory are recorded in `integration-main-73f4a032.json` and the paired TSV.
+The baseline leaves this action Open. Main integrations preserve all peer
+sources, claims, the disc-continuity proof, conditional collared area-degree
+result and edge1615 reroute. Their exact disjoint path inventories are saved in
+the `integration-main-73f4a032` and `integration-main-240b0bb9` records.
 
-No blueprint status promotion is made by these checkpoints. No moving-family
+No blueprint status promotion is made by this checkpoint. No moving-family
 construction, relative homotopy, continuation index comparison, energy bound,
 compactification, phase slice, disc gluing, or complete Jain conjecture proof
 is claimed here.
