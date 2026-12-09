@@ -32,6 +32,15 @@ set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 240000
 set_option linter.unusedSectionVars false
 
+/-- Read the original smooth-embedding wrapper as the same sphere-product
+inclusion, using its public coercion equality. -/
+private theorem compactSphereProductInclusion_isometry (D : Type) [Fintype D] :
+    Isometry (cobordismFixedBoundary_sphereProductInclusion D) := by
+  have he : ⇑(cobordismFixedBoundary_sphereProductInclusion D) = sphereProductInclusion D := by
+    rw [cobordismFixedBoundary_sphereProductInclusion, SmoothEmbedding.coe_ofIsSmoothEmbedding]
+  rw [he]
+  exact sphereProductInclusion_isometry D
+
 variable {D : Type} [Fintype D]
 
 attribute [local instance] assemblyJetProper
@@ -66,7 +75,7 @@ theorem negativeCompact_nearbyCoordinates
         (fun z : Point ↦ incl (y.val (chordParameter z.2))) true rate) :
     NearbyCoordinates T.toBreakingFrameFamily := by
   apply nearbyCoordinates_of_ambientDifference T.toBreakingFrameFamily hδ
-    (sphereProductInclusion_isometry D) B
+    (compactSphereProductInclusion_isometry D) B
   · apply actualReadout_of_fixedCoefficients T.coefficients
     intro f hf
     rw [T.frameFeature_eq f]
@@ -92,7 +101,7 @@ theorem positiveCompact_nearbyCoordinates
         (fun z : Point ↦ incl (y.val (chordParameter z.2))) false rate) :
     NearbyCoordinates T.toBreakingFrameFamily := by
   apply nearbyCoordinates_of_ambientDifference T.toBreakingFrameFamily hδ
-    (sphereProductInclusion_isometry D) B
+    (compactSphereProductInclusion_isometry D) B
   · apply actualReadout_of_fixedCoefficients T.coefficients
     intro f hf
     rw [T.frameFeature_eq f]

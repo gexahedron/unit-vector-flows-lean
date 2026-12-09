@@ -701,3 +701,40 @@ reviewer checked the generic compact instance. These repairs preserve the
 original retained family, ambient metric, coordinate source and theorem
 assumptions. Fresh checking of these four modules, all higher consumers,
 the exhaustive audit and original-artifact acceptance remain pending.
+
+
+## Eighth full-run diagnostic: bundled compact inclusion
+
+Full run
+[48254081503](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48254081503)
+at `80f687d0ea1290bff8ba33d1535d04f3748ddb30` produced fourteen fresh
+passing module receipts, including both `Moving` and `MovingFamily` with stable
+inputs. Only `Compact` failed; `CompactFamily`, `Paper`, `Consumer` and `Audit`
+were blocked. The original ZIP is 27,145,205 bytes with SHA-256
+`0eb69c1e382be8f832765bc8bb4debd31a5302ab6299531058f3336e839db5bd`.
+The inverse-source reviewer independently rehashed those original bytes and
+read the strict receipts and the unchanged compact log under
+`/tmp/jain-5f89-env/nearby-full-48254081503-logs/`.
+
+The two actual compact errors at lines 69 and 95 require the isometry of the
+bundled smooth embedding, while the supplied theorem names its underlying
+sphere-product function. The definitions hidden by the module boundary are
+not definitionally unfolded there. The repair adds the private theorem
+`compactSphereProductInclusion_isometry`, using the exact public coercion
+rewrite already present in
+`Pairwise/CobordismFixedBoundaryAmbientFrame.lean:258–259` and
+`Pairwise/CobordismFixedBoundaryFullAmbientNorm.lean:81–82`. The original
+embedding definition at `AmbientFrame.lean:242–245` wraps precisely that same
+sphere-product inclusion. After the public equality rewrites the map, the
+existing `sphereProductInclusion_isometry` proves the goal.
+
+Both compact proofs use this private bridge. No public statement, metric,
+assumption, source family or import changes. The private declaration is covered
+by the existing actual-origin audit, without adding a public-head requirement.
+Root and the inverse-source reviewer independently checked the original error,
+wrapper definition and established coercion equality. The repaired compact
+source has SHA-256
+`57adfa38e8f30643401d20138bc568a3192fe9b76fb2c4ac4df790393bdb9dbc`.
+No family file was edited in this repair. Fresh checking of `Compact`, the four
+blocked consumers, the exhaustive audit and original-artifact acceptance
+remain pending.
