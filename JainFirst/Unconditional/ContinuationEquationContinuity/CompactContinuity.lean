@@ -60,9 +60,11 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [TopologicalSpace N₀] [ChartedSpace H₀ N₀] [IsManifold I₀ ∞ N₀]
   [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [IsManifold I₁ ∞ N₁]
 
-variable {K : ContinuationData σ} {P : StripData σ} {L₀ L₁ : Set M}
-  {lower upper : ChordInterval → Set M}
-  {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel D) M}
+variable {K : ContinuationData (sphereProductForm (Dart E))}
+  {P : StripData (sphereProductForm (Dart E))} {L₀ L₁ : Set (Dart E → UnitSphere)}
+  {lower upper : ChordInterval → Set (Dart E → UnitSphere)}
+  {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel (Dart E))
+    (Dart E → UnitSphere)}
   {δ : ℝ} {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {x y : HamiltonianChord P L₀ L₁} {C : ChordFlowCoordinates P L₀ L₁ x.val V}
 

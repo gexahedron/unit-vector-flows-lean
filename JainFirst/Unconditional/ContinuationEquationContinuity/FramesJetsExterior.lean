@@ -42,15 +42,20 @@ local notation "Fibre" => D → EuclideanSpace ℝ (Fin 2)
 local notation "Amb" => D → Vec3
 local notation "Base" => CobordismFixedBoundaryFeatures Fibre Amb
 
-variable {K : ContinuationData σ} {P : StripData σ} {L₀ L₁ : Set M}
-  {lower upper : ChordInterval → Set M}
-  {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel D) M}
-  {δ : ℝ} {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
-  {x y : HamiltonianChord P L₀ L₁} {C : ChordFlowCoordinates P L₀ L₁ x.val V}
+variable {K : ContinuationData (sphereProductForm (Dart E))}
+  {P : StripData (sphereProductForm (Dart E))}
+  {L₀ L₁ : Set (Dart E → UnitSphere)}
+  {lower upper : ChordInterval → Set (Dart E → UnitSphere)}
+  {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
+  {δ : ℝ}
+  {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {x y : HamiltonianChord P L₀ L₁}
+  {C : ChordFlowCoordinates P L₀ L₁ x.val V}
 
 section Negative
 
-variable {input : C(ChordInterval, M)} {w : ContinuationStrip K lower upper input x.val}
+variable {input : C(ChordInterval, (Dart E → UnitSphere))}
+  {w : ContinuationStrip K lower upper input x.val}
   {u : Strip P x y} (T : NegativeCompactFrames lowerBrane upperBrane δ C w u)
 
 /-- The literal base feature of the retained negative family, before adjoining
@@ -177,7 +182,8 @@ end Negative
 
 section Positive
 
-variable {output : C(ChordInterval, M)} {w : ContinuationStrip K lower upper x.val output}
+variable {output : C(ChordInterval, (Dart E → UnitSphere))}
+  {w : ContinuationStrip K lower upper x.val output}
   {u : Strip P y x} (T : PositiveCompactFrames lowerBrane upperBrane δ C w u)
 
 def positiveCompactBaseFeatures (R : Ici T.start) : C(Square, Base) :=

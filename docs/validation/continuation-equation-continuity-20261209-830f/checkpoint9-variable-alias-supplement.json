@@ -1,0 +1,104 @@
+{
+  "schema": "diagnosed-alias-binder-repair-supplement-830f/v1",
+  "checkpoint": "9 supplement before push",
+  "reviewer": "/root/equation_transport",
+  "review_date_utc": "2026-12-09T06:43:49.339034+00:00",
+  "authorization": "Parent /root explicitly assigned the exact captured-alias variable-binder repair in these four modules, including temporarily delegated CompactContinuity.",
+  "diagnosed_cause": {
+    "run_id": 48244414883,
+    "observed_root": "MovingJetsFixed",
+    "observed_source_sha256": "e7d1bdfb1de52079fe4366a0ac4d09dde95336af06a37f85fc49f554ea3d86f6",
+    "observed_location": "128:31, 128:34, 128:76",
+    "message": "Unknown constant D dagger in captured IM/Target aliases in a variable command.",
+    "repetition": "These four modules contain the same separate variable declaration using model/target aliases that capture a previous section parameter. Only those declaration aliases are expanded."
+  },
+  "expansions": {
+    "moving_target": "CobordismFixedBoundaryAmbient (D → UnitSphere)",
+    "moving_model": "ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D)",
+    "compact_D": "Dart E",
+    "compact_M": "Dart E → UnitSphere",
+    "compact_form": "sphereProductForm (Dart E)"
+  },
+  "sources": [
+    {
+      "module": "JainFirst.Unconditional.ContinuationEquationContinuity.FramesRawJoint",
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesRawJoint.lean",
+      "before_sha256": "b5aff21dad06542608915a34f8754c6d84d24251f115a475856ec5b93a48b88b",
+      "after_sha256": "135ca2c46114004e5a0a036fe06e45b0df749a2e0e679116e917c8709861695e",
+      "variable_declaration_blocks_changed": 1,
+      "all_other_source_bytes_unchanged": true,
+      "public_heads": [
+        "contMDiffOn_straightC_joint",
+        "contDiffOn_rawStraightC_joint",
+        "contDiffOn_negativeRawStraight_joint",
+        "contDiffOn_positiveRawStraight_joint",
+        "contDiffOn_rawSphereCoords_joint",
+        "contDiffOn_negativeMovingRaw_joint",
+        "contDiffOn_positiveMovingRaw_joint",
+        "contMDiffOn_planarGaugePullbackCenter_joint",
+        "contDiffOn_movingAmbientPullback_joint"
+      ],
+      "diff": "--- FramesRawJoint.before.lean\n+++ FramesRawJoint.lean\n@@ -113,8 +113,13 @@\n local notation \"IM\" => (ModelWithCorners.prod\n   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))\n \n-variable {form : SmoothTwoForm IM Target} {K : ContinuationData form} {P : StripData form}\n-  {L₀ L₁ : Set Target} {lower upper : ChordInterval → Set Target}\n+variable {form : SmoothTwoForm\n+    (ModelWithCorners.prod\n+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))\n+    (CobordismFixedBoundaryAmbient (D → UnitSphere))}\n+  {K : ContinuationData form} {P : StripData form}\n+  {L₀ L₁ : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}\n+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}\n   {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]\n \n /-- The actual sphere coordinates of a moving ambient family are\n"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationEquationContinuity.MovingContinuity",
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean",
+      "before_sha256": "8d396a5d12b8f92f822b32492bf2e1acb24d8b589592ea297084f0df15643d72",
+      "after_sha256": "5ca2cb20793254e2a5829b76d8cbb691fbf981097863ba8e7af890cb1e709e61",
+      "variable_declaration_blocks_changed": 3,
+      "all_other_source_bytes_unchanged": true,
+      "public_heads": [
+        "continuous_formulaRotationMatrix",
+        "continuous_formulaRotationMatrixMap",
+        "continuous_formulaRotationAlignments",
+        "continuous_negativeMovingMatrixMap",
+        "continuous_negativeMovingAlignments",
+        "continuous_negativeMovingFeatures",
+        "continuous_positiveMovingMatrixMap",
+        "continuous_positiveMovingAlignments",
+        "continuous_positiveMovingFeatures"
+      ],
+      "diff": "--- MovingContinuity.before.lean\n+++ MovingContinuity.lean\n@@ -98,16 +98,23 @@\n local notation \"incl\" => cobordismFixedBoundary_fullAmbientInclusion D\n \n variable {r : ℝ} {hr : 0 < r} {W : NativeCylindricalTestWindow hr} {forward : Bool}\n-  {form : SmoothTwoForm IM Target} {K : ContinuationData form}\n-  {lower upper : ChordInterval → Set Target}\n-  {lowerBrane upperBrane : ChordInterval → BraneData IM Target} {δ : ℝ}\n-  {P : StripData form} {L₀ L₁ : Set Target}\n+  {form : SmoothTwoForm\n+    (ModelWithCorners.prod\n+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))\n+    (CobordismFixedBoundaryAmbient (D → UnitSphere))}\n+  {K : ContinuationData form}\n+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}\n+  {lowerBrane upperBrane : ChordInterval → BraneData\n+    (ModelWithCorners.prod\n+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))\n+    (CobordismFixedBoundaryAmbient (D → UnitSphere))} {δ : ℝ}\n+  {P : StripData form} {L₀ L₁ : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}\n   {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]\n   {x y : HamiltonianChord P L₀ L₁} {C : ChordFlowCoordinates P L₀ L₁ x.val V}\n \n section Negative\n \n-variable {input : C(ChordInterval, Target)}\n+variable {input : C(ChordInterval, CobordismFixedBoundaryAmbient (D → UnitSphere))}\n   {w : ContinuationStrip K lower upper input x.val} {u : Strip P x y}\n   (T : NegativeMovingFrames W forward lowerBrane upperBrane δ C w u)\n   (hFormula : NegativeMovingFormula W forward T)\n@@ -177,7 +184,7 @@\n \n section Positive\n \n-variable {output : C(ChordInterval, Target)}\n+variable {output : C(ChordInterval, CobordismFixedBoundaryAmbient (D → UnitSphere))}\n   {w : ContinuationStrip K lower upper x.val output} {u : Strip P y x}\n   (T : PositiveMovingFrames W forward lowerBrane upperBrane δ C w u)\n   (hFormula : PositiveMovingFormula W forward T)\n"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationEquationContinuity.MovingEquationContinuity",
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingEquationContinuity.lean",
+      "before_sha256": "e2c790558ad8779cca2c84323f21737d23e1be09e168a82474121eefdefb393e",
+      "after_sha256": "4dcb15a76fe7bec68b155168241dd3df186ab88f1409a4b7749fd2adf90e46f8",
+      "variable_declaration_blocks_changed": 1,
+      "all_other_source_bytes_unchanged": true,
+      "public_heads": [
+        "negativeMoving_nativeC1_of_uniformJets",
+        "positiveMoving_nativeC1_of_uniformJets",
+        "negativeMoving_nativeC1",
+        "positiveMoving_nativeC1"
+      ],
+      "diff": "--- MovingEquationContinuity.before.lean\n+++ MovingEquationContinuity.lean\n@@ -56,10 +56,17 @@\n   exact FiniteDimensional.proper ℝ Jet\n \n variable {r : ℝ} {hr : 0 < r} {W : NativeCylindricalTestWindow hr} {forward : Bool}\n-  {form : SmoothTwoForm IM Target} {K : ContinuationData form}\n-  {lower upper : ChordInterval → Set Target}\n-  {lowerBrane upperBrane : ChordInterval → BraneData IM Target} {δ : ℝ}\n-  {P : StripData form} {L₀ L₁ : Set Target}\n+  {form : SmoothTwoForm\n+    (ModelWithCorners.prod\n+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))\n+    (CobordismFixedBoundaryAmbient (D → UnitSphere))}\n+  {K : ContinuationData form}\n+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}\n+  {lowerBrane upperBrane : ChordInterval → BraneData\n+    (ModelWithCorners.prod\n+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))\n+    (CobordismFixedBoundaryAmbient (D → UnitSphere))} {δ : ℝ}\n+  {P : StripData form} {L₀ L₁ : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}\n   {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]\n   {x y : HamiltonianChord P L₀ L₁} {C : ChordFlowCoordinates P L₀ L₁ x.val V}\n \n"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationEquationContinuity.CompactContinuity",
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/CompactContinuity.lean",
+      "before_sha256": "12c6debc3a889d2d8f6af3657d160a48ae3db9b5a080a3baf99093170bbbd5cc",
+      "after_sha256": "f24bae8ffcc5ee3547fcfcbf32315666f63f4894af143e66dc1cefe8517e89bc",
+      "variable_declaration_blocks_changed": 1,
+      "all_other_source_bytes_unchanged": true,
+      "public_heads": [
+        "negative_compact_hasLocalNativeC1",
+        "positive_compact_hasLocalNativeC1"
+      ],
+      "diff": "--- CompactContinuity.before.lean\n+++ CompactContinuity.lean\n@@ -60,9 +60,11 @@\n   [TopologicalSpace N₀] [ChartedSpace H₀ N₀] [IsManifold I₀ ∞ N₀]\n   [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [IsManifold I₁ ∞ N₁]\n \n-variable {K : ContinuationData σ} {P : StripData σ} {L₀ L₁ : Set M}\n-  {lower upper : ChordInterval → Set M}\n-  {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel D) M}\n+variable {K : ContinuationData (sphereProductForm (Dart E))}\n+  {P : StripData (sphereProductForm (Dart E))} {L₀ L₁ : Set (Dart E → UnitSphere)}\n+  {lower upper : ChordInterval → Set (Dart E → UnitSphere)}\n+  {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel (Dart E))\n+    (Dart E → UnitSphere)}\n   {δ : ℝ} {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]\n   {x y : HamiltonianChord P L₀ L₁} {C : ChordFlowCoordinates P L₀ L₁ x.val V}\n \n"
+    }
+  ],
+  "checks": {
+    "all_theorem_statements_and_proofs_byte_unchanged": true,
+    "all_imports_unchanged": true,
+    "all_local_notation_declarations_unchanged": true,
+    "all_typeclasses_and_geometric_hypotheses_preserved": true,
+    "same_original_target_models_and_brane_types": true,
+    "new_axiom_or_sorry": false,
+    "lean_invoked": false,
+    "compiler_acceptance": "Pending hosted supplemented checkpoint9.",
+    "action_accepted": false
+  },
+  "source_review_binding_note": "This supplement supplies exact new hashes for the binder-only edits. The previously reviewed mathematics, theorem conclusions, witness choices and proof bodies remain byte-identical; older full-source review hashes should be read together with this explicit supplement."
+}

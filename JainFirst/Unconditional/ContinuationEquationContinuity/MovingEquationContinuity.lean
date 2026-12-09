@@ -56,10 +56,17 @@ local instance : ProperSpace Jet := by
   exact FiniteDimensional.proper ℝ Jet
 
 variable {r : ℝ} {hr : 0 < r} {W : NativeCylindricalTestWindow hr} {forward : Bool}
-  {form : SmoothTwoForm IM Target} {K : ContinuationData form}
-  {lower upper : ChordInterval → Set Target}
-  {lowerBrane upperBrane : ChordInterval → BraneData IM Target} {δ : ℝ}
-  {P : StripData form} {L₀ L₁ : Set Target}
+  {form : SmoothTwoForm
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))
+    (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {K : ContinuationData form}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {lowerBrane upperBrane : ChordInterval → BraneData
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))
+    (CobordismFixedBoundaryAmbient (D → UnitSphere))} {δ : ℝ}
+  {P : StripData form} {L₀ L₁ : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
   {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {x y : HamiltonianChord P L₀ L₁} {C : ChordFlowCoordinates P L₀ L₁ x.val V}
 

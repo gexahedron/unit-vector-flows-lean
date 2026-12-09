@@ -113,8 +113,13 @@ local notation "Target" => CobordismFixedBoundaryAmbient (D → UnitSphere)
 local notation "IM" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))
 
-variable {form : SmoothTwoForm IM Target} {K : ContinuationData form} {P : StripData form}
-  {L₀ L₁ : Set Target} {lower upper : ChordInterval → Set Target}
+variable {form : SmoothTwoForm
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))
+    (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {K : ContinuationData form} {P : StripData form}
+  {L₀ L₁ : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
   {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-- The actual sphere coordinates of a moving ambient family are

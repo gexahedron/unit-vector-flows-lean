@@ -57,16 +57,31 @@ theorem contDiff_movingExteriorReadout :
   exact (by fun_prop : ContDiff ℝ ∞ (fun v : Rot × (ℝ × Core) ↦ v.2.2.2 i)).mul
     (by fun_prop)
 
-variable {r : ℝ} {hr : 0 < r} {W : NativeCylindricalTestWindow hr} {forward : Bool}
-  {form : SmoothTwoForm IM Target} {K : ContinuationData form} {P : StripData form}
-  {L₀ L₁ : Set Target} {lower upper : ChordInterval → Set Target}
-  {lowerBrane upperBrane : ChordInterval → BraneData IM Target} {δ : ℝ}
+variable {r : ℝ}
+  {hr : 0 < r}
+  {W : NativeCylindricalTestWindow hr}
+  {forward : Bool}
+  {form : SmoothTwoForm
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))
+    (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {K : ContinuationData form}
+  {P : StripData form}
+  {L₀ L₁ : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {lowerBrane upperBrane : ChordInterval → BraneData
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))
+    (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {δ : ℝ}
   {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
-  {x y : HamiltonianChord P L₀ L₁} {C : ChordFlowCoordinates P L₀ L₁ x.val V}
+  {x y : HamiltonianChord P L₀ L₁}
+  {C : ChordFlowCoordinates P L₀ L₁ x.val V}
 
 section Negative
 
-variable {input : C(ChordInterval, Target)} {w : ContinuationStrip K lower upper input x.val}
+variable {input : C(ChordInterval, (CobordismFixedBoundaryAmbient (D → UnitSphere)))}
+  {w : ContinuationStrip K lower upper input x.val}
   {u : Strip P x y} (T : NegativeMovingFrames W forward lowerBrane upperBrane δ C w u)
 
 /-- The literal original moving preglue and its literal sphere matrices. -/
@@ -160,7 +175,8 @@ end Negative
 
 section Positive
 
-variable {output : C(ChordInterval, Target)} {w : ContinuationStrip K lower upper x.val output}
+variable {output : C(ChordInterval, (CobordismFixedBoundaryAmbient (D → UnitSphere)))}
+  {w : ContinuationStrip K lower upper x.val output}
   {u : Strip P y x} (T : PositiveMovingFrames W forward lowerBrane upperBrane δ C w u)
 
 def positiveMovingCoreFeatures (R : Ici T.start) : C(Square, Core) :=
