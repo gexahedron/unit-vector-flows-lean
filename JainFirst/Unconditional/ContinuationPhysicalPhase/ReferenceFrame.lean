@@ -67,7 +67,7 @@ theorem contDiffOn_referenceTubeAmbientVertical :
       (fun p : Point × E ↦ fderiv ℝ (fun x : E ↦ i (S.tube (p.1, x))) p.2)
       (openStrip ×ˢ ball 0 S.radius) := by
     simpa using ContDiffOn.fderiv_right (f := fun z x ↦ i (S.tube (z, x)))
-      (n := ∞) isOpen_ball (by simpa using ht)
+      (n := ∞) isOpen_ball (by simpa only [Function.uncurry] using ht)
   exact hd.comp (contDiffOn_id.prodMk contDiffOn_const)
     (fun z hz ↦ ⟨hz, mem_ball_self S.radius_pos⟩)
 
@@ -85,15 +85,24 @@ theorem referenceTubeAmbientVertical_apply {z : Point} (hz : z ∈ openStrip) (v
     (ht.comp 0 (contDiffAt_const.prodMk contDiffAt_id).contMDiffAt).mdifferentiableAt
       (by simp)
   have he : (S.frame 0 z : E ≃L[ℝ] E) = S.tube_frame z 0 hball := by
-    simpa using S.frame_eq_tubeFrame S.zero_mem_region
+    have h := S.frame_eq_tubeFrame S.zero_mem_region
       (reference_openStrip_subset_closedStrip hz)
+    have hv : S.value 0 ⟨z, reference_openStrip_subset_closedStrip hz⟩ = (0 : E) :=
+      congrArg (fun f : C₀(ClosedStripDomain, E) ↦
+        f ⟨z, reference_openStrip_subset_closedStrip hz⟩) S.value.map_zero
+    erw [hv] at h
+    exact h
   have hd := mfderiv_comp_apply (0 : E) (i.contMDiff.mdifferentiableAt (by simp)) hf v
   rw [mfderiv_eq_fderiv] at hd
   change referenceTubeAmbientVertical S i z v =
     mfderiv I 𝓘(ℝ, A) i (S.tube (z, 0))
       (mfderiv 𝓘(ℝ, E) I (fun x : E ↦ S.tube (z, x)) 0 v) at hd
-  rw [he, S.tube_frame_symm z 0 hball v]
-  exact hd
+  have hsymm : ((S.frame 0 z : E ≃L[ℝ] E).symm v : E) =
+      (mfderiv 𝓘(ℝ, E) I (fun x : E ↦ S.tube (z, x)) 0 v : E) :=
+    (congrArg (fun L : E ≃L[ℝ] E ↦ L.symm v) he).trans
+      (S.tube_frame_symm z 0 hball v)
+  exact hd.trans (congrArg
+    (fun a : E ↦ mfderiv I 𝓘(ℝ, A) i (S.tube (z, 0)) a) hsymm.symm)
 
 /-- The same matrix is injective: the physical frame is an equivalence
 and the actual ambient embedding is an immersion. -/
@@ -108,6 +117,7 @@ theorem referenceTubeAmbientVertical_injective {z : Point} (hz : z ∈ openStrip
 variable {form : SmoothTwoForm I M} {D : StripData form} {L₀ L₁ : Set M}
   {input output : HamiltonianChord D L₀ L₁}
 
+include i in
 /-- On any smooth reparametrized window where the original reference tube
 has the original strip as its centre, reading the true longitudinal
 derivative in the prescribed tube frame is smooth. -/
@@ -133,9 +143,9 @@ theorem contDiffOn_reference_longitudinal
   refine (hR.clm_apply hdu).congr ?_
   intro z hz
   have hbase : S.tube (q z, 0) = stripMap u.map z := by
-    have hc : stripMap (S.map 0) (q z) = S.tube (q z, 0) := by
-      simpa using S.stripMap_eq_tube S.zero_mem_region
-        (reference_openStrip_subset_closedStrip (hqi hz))
+    have hc : stripMap (S.map 0) (q z) = S.tube (q z, 0) :=
+      (S.map_zero (stripParameter (q z).1, chordParameter (q z).2)).trans
+        (S.compactTube_pullback (q z) 0)
     exact hc.symm.trans (hcentre z hz)
   have hud := ((u.smooth.mono reference_openStrip_subset_closedStrip).contMDiffAt
     (reference_isOpen_openStrip.mem_nhds (hUi hz))).mdifferentiableAt (by simp)
@@ -148,10 +158,25 @@ theorem contDiffOn_reference_longitudinal
     (S.frame 0 (q z) (mfderiv IP I (stripMap u.map) z (1, 0)))
   change R z (referenceTubeAmbientVertical S i (q z)
     (S.frame 0 (q z) (mfderiv IP I (stripMap u.map) z (1, 0)))) = _ at hinv
-  rw [referenceTubeAmbientVertical_apply S i (hqi hz),
-    (S.frame 0 (q z)).symm_apply_apply, hbase, ← hphys] at hinv
-  exact hinv.symm
+  have hread : V z (S.frame 0 (q z) (mfderiv IP I (stripMap u.map) z (1, 0))) =
+      fderiv ℝ (i ∘ stripMap u.map) z (1, 0) := by
+    calc
+      _ = mfderiv I 𝓘(ℝ, A) i (S.tube (q z, 0))
+          ((S.frame 0 (q z) : E ≃L[ℝ] E).symm
+            (S.frame 0 (q z) (mfderiv IP I (stripMap u.map) z (1, 0)))) :=
+        referenceTubeAmbientVertical_apply S i (hqi hz) _
+      _ = mfderiv I 𝓘(ℝ, A) i (S.tube (q z, 0))
+          (mfderiv IP I (stripMap u.map) z (1, 0)) :=
+        congrArg (fun a : E ↦ mfderiv I 𝓘(ℝ, A) i (S.tube (q z, 0)) a)
+          ((S.frame 0 (q z) : E ≃L[ℝ] E).symm_apply_apply _)
+      _ = mfderiv I 𝓘(ℝ, A) i (stripMap u.map z)
+          (mfderiv IP I (stripMap u.map) z (1, 0)) :=
+        congrArg (fun p : M ↦ (mfderiv I 𝓘(ℝ, A) i p : E →L[ℝ] A)
+          (mfderiv IP I (stripMap u.map) z (1, 0))) hbase
+      _ = _ := hphys.symm
+  exact hinv.symm.trans (congrArg (R z) hread)
 
+include i in
 /-- The component window used in continuation gluing is a fixed
 longitudinal translate. Its true reference-frame field is smooth without
 an additional frame-regularity hypothesis. -/
