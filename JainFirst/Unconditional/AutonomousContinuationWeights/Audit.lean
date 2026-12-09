@@ -25,6 +25,18 @@ axioms are admitted. Compiler acceptance does not replace contract/evidence revi
 
 open Lean Elab Command
 
+/-- Remove indentation directives while retaining every representation text fragment. -/
+private def autonomousWeightsAuditEraseIndent : Std.Format → Std.Format
+  | .nil => .nil
+  | .line => .line
+  | .align force => .align force
+  | .text s => .text s
+  | .nest _ f => autonomousWeightsAuditEraseIndent f
+  | .append f g =>
+      .append (autonomousWeightsAuditEraseIndent f) (autonomousWeightsAuditEraseIndent g)
+  | .group f behavior => .group (autonomousWeightsAuditEraseIndent f) behavior
+  | .tag n f => .tag n (autonomousWeightsAuditEraseIndent f)
+
 run_cmd do
   let env ← getEnv
   let fullEnv := env.setExporting false
@@ -129,7 +141,7 @@ run_cmd do
         ("private", toJson (isPrivateName name)),
         ("required_public", toJson (requiredNames.contains name)),
         ("kind", toJson (kindOf info)),
-        ("required_type", if requiredNames.contains name then toJson (reprStr info.type) else Json.null),
+        ("required_type", if requiredNames.contains name then toJson ((autonomousWeightsAuditEraseIndent (repr info.type)).pretty) else Json.null),
         ("axioms", toJson (axioms.map Name.toString))]
       logInfo m!"AUTONOMOUS_WEIGHTS_AXIOMS {row.compress}"
     let originPrivate := (names.filter isPrivateName).size
