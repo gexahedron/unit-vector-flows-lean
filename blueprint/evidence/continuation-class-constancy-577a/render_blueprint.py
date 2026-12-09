@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Source-bound normal blueprint rendering with a bounded cloud-readable packet.
+"""Source-bound normal blueprint rendering with a bounded cloud-readable summary.
 
 This executes the unchanged builder without freeze/relayout arguments. It has no
 GitHub write operation, changes no action status, and accepts no Lean proof.
 """
 from __future__ import annotations
 
-import base64
 import hashlib
 import json
 import os
@@ -26,8 +25,8 @@ OUTPUTS = (
     "blueprint/archived.html",
     "blueprint/bundled.html",
 )
-PREFIX = "JAIN_BLUEPRINT_577A "
-CHUNK_BYTES = 24 * 1024  # Divisible by three: base64 chunks can be concatenated.
+SUMMARY_PREFIX = "JAIN_BLUEPRINT_SUMMARY_577A "
+MAX_SUMMARY_BYTES = 16 * 1024
 MAX_FILE_BYTES = 16 * 1024**2
 MAX_PACKET_BYTES = 24 * 1024**2
 SCHEMA = "continuation-class-blueprint-render-577a/v1"
@@ -108,36 +107,25 @@ def source_guard(repo: Path, source: str) -> None:
     subprocess.run(["git", "diff", "--cached", "--quiet", "HEAD"], cwd=repo, check=True)
 
 
-def emit_packet(packet: Path, names: list[str], source: str) -> None:
+def emit_summary(packet: Path, names: list[str], source: str) -> None:
     records = {name: file_record(packet / name) for name in sorted(names)}
     total = sum(record["bytes"] for record in records.values())
     if total > MAX_PACKET_BYTES or any(record["bytes"] > MAX_FILE_BYTES for record in records.values()):
-        raise ValueError("Render packet exceeds the bounded log transport budget")
-    for record in records.values():
-        record["chunks"] = max(1, (record["bytes"] + CHUNK_BYTES - 1) // CHUNK_BYTES)
-    producer = {key: os.environ[key] for key in
-                ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_SHA", "GITHUB_WORKFLOW_SHA")}
-    def emit(value):
-        print(PREFIX + json.dumps(value, sort_keys=True, separators=(",", ":")), flush=True)
-    emit({"kind": "begin", "schema": SCHEMA, "source_commit": source,
-          "producer": producer, "raw_chunk_bytes": CHUNK_BYTES,
-          "total_raw_bytes": total, "files": records})
-    for name, record in records.items():
-        observed = hashlib.sha256()
-        with (packet / name).open("rb") as stream:
-            for index in range(record["chunks"]):
-                block = stream.read(CHUNK_BYTES)
-                observed.update(block)
-                emit({"kind": "chunk", "source_commit": source, "path": name,
-                      "index": index, "count": record["chunks"],
-                      "data_base64": base64.b64encode(block).decode("ascii")})
-            if stream.read(1):
-                raise ValueError("Packet file grew during transport: " + name)
-        if observed.hexdigest() != record["sha256"]:
-            raise ValueError("Packet file changed during transport: " + name)
-    emit({"kind": "end", "schema": SCHEMA, "source_commit": source,
-          "file_count": len(records), "total_raw_bytes": total,
-          "manifest_sha256": records["manifest.json"]["sha256"]})
+        raise ValueError("Render packet exceeds its unchanged artifact size budget")
+    producer = {key: os.environ[key] for key in (
+        "GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_EVENT_NAME",
+        "GITHUB_REF", "GITHUB_SHA", "GITHUB_WORKFLOW_SHA", "GITHUB_WORKFLOW_REF")}
+    summary = {
+        "kind": "summary", "schema": "continuation-class-blueprint-render-summary-577a/v1",
+        "packet_schema": SCHEMA, "source_commit": source, "producer": producer,
+        "transport": "complete-original-files-in-actions-artifact",
+        "file_count": len(records), "total_raw_bytes": total, "files": records,
+        "manifest_sha256": records["manifest.json"]["sha256"],
+    }
+    line = SUMMARY_PREFIX + json.dumps(summary, sort_keys=True, separators=(",", ":"))
+    if len(line.encode("utf-8")) > MAX_SUMMARY_BYTES:
+        raise ValueError("Render summary exceeds its bounded console size")
+    print(line, flush=True)
 
 
 def main() -> int:
@@ -208,7 +196,7 @@ def main() -> int:
     names = ["manifest.json", "source-inputs.json", "command.log"]
     if status == "rendered":
         names.extend("generated/" + name for name in OUTPUTS)
-    emit_packet(packet, names, source)
+    emit_summary(packet, names, source)
     return 0 if status == "rendered" else 1
 
 
