@@ -67,9 +67,10 @@ local notation "P₀" => originalHeightData hRef Up hUp axes (∅, false)
 local notation "LowerFibre" => compactSupport edge (originalMovedLower G hRef Up hUp axes)
 local notation "Upper" => cobordismFixedBoundaryUpper hR (remainingStage edge s)
 local notation "Labels" => stripLabels
-  (cobordismFixedBoundaryLower (WB).outgoingProfile LowerFibre) Upper
+  (cobordismFixedBoundaryLower (NativeCylindricalTestWindow.outgoingProfile WB) LowerFibre) Upper
 local notation "FixedUpper" => NativeInterface.V2.BraneData.support (upperBrane edge hR s)
-local notation "hW" => contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)
+local notation "hW" => contDiff_cylindricalTestProfile
+  (NativeCylindricalTestWindow.H WB) (NativeCylindricalTestWindow.C WB + 1)
 local notation "hω" => sphereProductForm_isSymplectic (Dart E)
 
 local instance selectedRelativeAreaTraceCharts :
@@ -80,15 +81,19 @@ local instance selectedRelativeAreaTraceManifold :
   cylindricalTraceSmoothAtlas_isManifold hR (Fact.out (p := R < 1 / 8))
 
 local notation "area" => (JainFirst.Unconditional.CrossBlock.pairArea RD
-  (lowerEmbedding G φ edge P₀ (profile := (WB).outgoingProfile) hW) (upperEmbedding edge hR s)
-  (L₀ := cobordismFixedBoundaryLower (WB).outgoingProfile LowerFibre) (L₁ := Upper)
-  (lowerEmbedding_range G φ edge P₀ (profile := (WB).outgoingProfile) hW)
+  (lowerEmbedding G φ edge P₀ (profile := NativeCylindricalTestWindow.outgoingProfile WB) hW)
+  (upperEmbedding edge hR s)
+  (L₀ := cobordismFixedBoundaryLower (NativeCylindricalTestWindow.outgoingProfile WB) LowerFibre)
+  (L₁ := Upper)
+  (lowerEmbedding_range G φ edge P₀ (profile := NativeCylindricalTestWindow.outgoingProfile WB) hW)
   (upperEmbedding_range edge hR s)
-  (lowerEmbedding_isLagrangian G φ edge P₀ (profile := (WB).outgoingProfile) hW)
+  (lowerEmbedding_isLagrangian G φ edge P₀
+    (profile := NativeCylindricalTestWindow.outgoingProfile WB) hW)
   (upperEmbedding_isLagrangian edge hR s) :
   PolygonClass (TopCat.of Target) Labels →ₗ[ℤ] ℝ)
 local notation "ev" => (movingEvaluation G φ edge (chordTimeOneHomeomorph P₀ hω)
-  (chordTimeOneHomotopic P₀ hω) hR (Fact.out (p := R < 1 / 8)) s (WB).outgoingProfile :
+  (chordTimeOneHomotopic P₀ hω) hR (Fact.out (p := R < 1 / 8)) s
+  (NativeCylindricalTestWindow.outgoingProfile WB) :
   PolygonClass (TopCat.of Target) Labels →ₗ[ℤ] (E → ℤ))
 local notation "hUpper" => upperBrane_support edge hR s
 

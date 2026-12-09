@@ -339,3 +339,17 @@ The reviewed `ActualClasses.lean` SHA-256 is `0b4470a63e3506bf60b762f66da1a02d98
 
 This addendum approves exact source fidelity only. The pending source profile changes only the ActualClasses source hash and that previously reviewed scheduling-only workflow hash. Publication, all nine fresh-root checks, the exhaustive actual axiom/type/origin transcript, and original-artifact acceptance remain required. No proof implementation, live blueprint metadata, manuscript, common gate, or compiler limit was edited by this reviewer, and no Lean process was run.
 
+## Selected profile notation: original window functions stated explicitly
+
+I independently reviewed the exact `SelectedApplication.lean` and `SelectedRelativeApplication.lean` diffs against published source `ac2ecf3ee2a99d359cd72c5ac14a4b3a5583d3da`. **PASS for mathematical fidelity.** Only the existing `Labels`, `hW`, `area`, and `ev` local notations change: parenthesized window dot notation becomes the original fully qualified `NativeCylindricalTestWindow.outgoingProfile`, `H`, and `C` applied to the same `WB`. In both files `WB` remains exactly `NativeCylindricalAdmissible.bufferedWindow W`. I checked the original window and buffer definitions in `NativeCylindricalTestConfiguration.lean` and `NativeCylindricalAdmissibleVisits.lean`; these applications select the same profile, height, and margin. In particular the smoothness witness still uses that profile's height and its own `C + 1`.
+
+The canonical labels, original moved lower support and height datum, original upper support, physical `pairArea`, original `movingEvaluation`, and their domain ascriptions remain identical. This is a quotation-precheck syntax repair, not a new support, map, class, degree, assumption, normalization, or relabeling. Quotation prechecking remains enabled. The entire theorem section of each file, including both theorem signatures and proof bodies, is byte-identical to the published source. Thus the original selected families and packet inputs, exact retained cap producers, equality transport of the same upper support, full ordered ends, common charts chosen before the parameters, independent nonnegative relative necks including zero, independent parameter pairs, and late cuts are preserved.
+
+| Module | SHA-256 | Public declaration lines |
+| --- | --- | --- |
+| `SelectedApplication.lean` | `70b84665be426d739f6b5a7bea945c0783602f53cf4e6de93d2e75a045e46fea` | 92, 124 |
+| `SelectedRelativeApplication.lean` | `581f72498339d080188b448102da06c5bbb7fad2a16d817c2a2e6d2892942e04` | 103, 140 |
+
+The new pending 18-source profile changes only those two owned Lean source hashes. The other seven owned roots, normal workflow, contribution manifest, packager/verifier, common gates, and build configuration retain their previous reviewed bytes. The four staged removals are the separate temporary diagnostic workflow and its three diagnostic-package files; none belongs to this acceptance source profile or the normal nine-root check. The original diagnostic history and artifacts remain the record of those experiments.
+
+This addendum certifies source fidelity only. Publication of these exact bytes, all nine fresh-root checks, the exhaustive actual public-type/origin/axiom transcript, and original-artifact review remain separate acceptance requirements. No implementation, live metadata, manuscript, compiler limit, or common gate was edited by this reviewer, and no Lean process was run.
