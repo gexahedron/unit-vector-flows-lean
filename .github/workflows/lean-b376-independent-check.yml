@@ -1,0 +1,154 @@
+name: B376 pinned proof verification
+
+# This temporary branch verifies the already published proof source. It is not
+# intended for main and does not replace the PR's required checks.
+"on":
+  push:
+    branches: [codex/jain-b376-independent-check]
+    paths: [.github/workflows/lean-b376-independent-check.yml]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: lean-b376-independent-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pinned-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      PROOF_SHA: 863f809080d7226119f55e3000227c1b39029333
+      BASE_SHA: 14389c1bebb71335e2ad8bbecb51409c475c9fc8
+      CONTRIBUTION: ci/lean/contributions/continuation-moving-labels-b376.json
+    steps:
+      - name: Check out the pinned proof
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PROOF_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Bind public source and compiler identity
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, os, subprocess
+          def digest(path):
+              h = hashlib.sha256()
+              with Path(path).open("rb") as stream:
+                  for block in iter(lambda: stream.read(1024 * 1024), b""):
+                      h.update(block)
+              return h.hexdigest()
+          pins = json.loads(r'''{"JainFirst/Unconditional/ContinuationMovingCoefficientLabels/Geometry.lean":"8019ed199f8f5f49b4eb74437c059a7916db884a4e8fe40f57f7c04bc18efc57","JainFirst/Unconditional/ContinuationMovingCoefficientLabels/NativeView.lean":"f2ab5454e3ba4d4613b1cb67be76ff3cab2abcc18cad9a5065b885c62708c672","JainFirst/Unconditional/ContinuationMovingCoefficientLabels/OriginalContract.lean":"8b9248244b0c6eb111b0139de2d8b69837e560ea7779d0a8ced96509fd867b09","JainFirst/Unconditional/ContinuationMovingCoefficientLabels/Audit.lean":"9be5b32cb5012c37be4a45549dc8821e8ffa99da02300d5deeee9d3c9c4e324a","ci/lean/contributions/continuation-moving-labels-b376.json":"c1f0245b394e12ad5b5dffeceb23af6f592da6e91288577ea22cc4908eaa6892","tools/lean/ci.py":"8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be","tools/lean/lean_gate.py":"83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e","lean-toolchain":"582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a","lakefile.toml":"112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d","lake-manifest.json":"540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10"}''')
+          proof = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          assert proof == os.environ["PROOF_SHA"]
+          for path, expected in pins.items():
+              assert digest(path) == expected, path
+          prefix = Path(subprocess.check_output(["lean", "--print-prefix"], text=True).strip())
+          compiler_sha256 = digest(prefix / "bin/lean")
+          assert compiler_sha256 == "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
+          context = {
+              "schema": "jain-b376-pinned-hosted-context/v1",
+              "proof_commit": proof,
+              "proof_tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip(),
+              "public_file_sha256": pins,
+              "compiler_sha256": compiler_sha256,
+              "compiler_version": subprocess.check_output(["lean", "--version"], text=True).strip(),
+              "repository": os.environ["GITHUB_REPOSITORY"],
+              "workflow_commit": os.environ["GITHUB_SHA"],
+              "workflow_ref": os.environ["GITHUB_WORKFLOW_REF"],
+              "workflow_definition_commit": os.environ["GITHUB_WORKFLOW_SHA"],
+              "run_id": int(os.environ["GITHUB_RUN_ID"]),
+              "run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+              "acceptance": "Compiler evidence only; independent contract and exhaustive audit review required",
+          }
+          Path(".lean-ci").mkdir(exist_ok=True)
+          Path(".lean-ci/verification-context.json").write_text(json.dumps(context, indent=2, sort_keys=True) + "\n")
+          PY
+      - name: Test the unchanged build infrastructure
+        run: python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
+      - name: Compute the standard compatible cache key
+        id: cache-key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Plan exactly the reviewed contribution
+        id: plan
+        run: |
+          python3 tools/lean/ci.py plan --base "$BASE_SHA" \
+            --contribution "$CONTRIBUTION" --output .lean-ci/plan.json
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, os
+          context = json.loads(Path(".lean-ci/verification-context.json").read_text())
+          expected = {
+              path.removesuffix(".lean").replace("/", "."): digest
+              for path, digest in context["public_file_sha256"].items()
+              if path.startswith("JainFirst/")
+          }
+          plan = json.loads(Path(".lean-ci/plan.json").read_text())
+          assert plan["schema"] == "jain-lean-checkpoint-v1"
+          assert plan["action"] == "capped-weights--continuation-moving-track-labels"
+          assert plan["source_commit"] == context["proof_commit"] == os.environ["PROOF_SHA"]
+          assert plan["comparison_base"] == os.environ["BASE_SHA"]
+          assert plan["whole_project"] is False
+          assert plan["roots"] == sorted(expected) and len(expected) == 4
+          assert plan["source_sha256"] == expected
+          assert plan["audits"] == ["JainFirst.Unconditional.ContinuationMovingCoefficientLabels.Audit"]
+          PY
+          echo 'has-roots=true' >> "$GITHUB_OUTPUT"
+      - name: Restore compatible incremental artifacts
+        if: steps.plan.outputs.has-roots == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: |
+            lean-v1-${{ steps.cache-key.outputs.key }}-
+      - name: Restore locked package sources and official mathlib cache
+        if: steps.plan.outputs.has-roots == 'true'
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Incremental build and all four scoped fresh checks
+        if: steps.plan.outputs.has-roots == 'true'
+        timeout-minutes: 270
+        run: |
+          python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
+            --jobs 1 --memory-mib 10000 --fresh
+      - name: Preserve incremental progress, including failed builds
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}
+      - name: Package a standard portable checkpoint and complete logs
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        run: |
+          python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
+          cd .lean-ci
+          sha256sum checkpoint.tar.gz > checkpoint.sha256
+      - name: Upload checkpoint and public source binding
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-checkpoint-${{ github.run_attempt }}
+          path: |
+            .lean-ci/checkpoint.tar.gz
+            .lean-ci/checkpoint.sha256
+            .lean-ci/verification-context.json
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
