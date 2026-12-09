@@ -69,16 +69,23 @@ transport index was lost during the environment reset.
 
 ## Current compiler checkpoint
 
-The fourth scoped run `48416602614` checked proof
-`ef8e08d8f6918e0fa2285c1ad0713dc47acfab21`. Six implementation roots passed,
-including the repaired MovingReference. MovingCoefficients and
-MovingReferenceTransport failed; the three remaining implementation consumers
-and exhaustive audit were blocked. All twelve frozen sources, complete logs,
-original receipts and all thirty-six successful fresh output parts were
-recovered and rehashed. The full job log and outcome summary are preserved here.
+The fifth scoped run `48423866594` checked proof
+`57808ea6249d7581486070b237968735ababe1b1`. Six implementation roots passed;
+MovingCoefficients and MovingReferenceTransport failed; the three remaining
+implementation consumers and exhaustive audit were blocked. All twelve frozen
+sources, complete logs, original receipts and thirty-six successful output
+parts were recovered and independently rehashed. Full per-attempt outcomes
+and job logs are preserved here.
 
-The next narrow repair qualifies two names in the coefficient proof, proves
-the actual brane-record equality through its unchanged embedding field, and
-expands dependent types at the transport variable binders. No mathematical
-hypothesis or public theorem statement is weakened. These repairs still need
-fresh compilation. No whole-contribution or action acceptance is claimed.
+The current coefficient repair explicitly retains the already-declared
+form.IsNondegenerate section parameter needed by the Hamiltonian smoothness
+supplier. Existing generic callers already supply it, and the selected caller
+proves it from the original symplectic product. It also specifies the actual
+(background z, x) pair for the domain lemma. Transport removes unused source
+instances and unfolds the literal moving-tube definition in its tangent proofs.
+The same geometric maps, frames, domains and conclusions are retained.
+Fresh compilation and the exhaustive audit remain required; the action is Open.
+
+The original fourth-run provider archive is being attached in exact chunks.
+Its transfer-state.json records the precise incomplete/complete state; a
+complete archive is not claimed until every recorded part is attached.
