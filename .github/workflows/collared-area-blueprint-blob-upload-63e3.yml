@@ -1,0 +1,60 @@
+name: Publish reviewed collared area blueprint blobs (63e3)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/collared-area-blueprint-blob-upload-63e3.yml'
+      - 'ci/blueprint_blob_upload/collared-area-degree-63e3/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collared-area-blueprint-blob-upload-63e3
+  cancel-in-progress: true
+
+jobs:
+  upload-reviewed-objects:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.event.pull_request.head.ref == 'codex/collared-area-blueprint-blob-upload-63e3' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.ref == 'main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      UPLOAD_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Read the exact upload-only PR head
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare the Python standard-library runtime
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Pin the reviewed transport code and binary patch
+        run: |
+          python3 -I - <<'PY'
+          from pathlib import Path
+          import hashlib
+          expected = {
+              "ci/blueprint_blob_upload/collared-area-degree-63e3/upload.py": "5eafbec6f12103b807f973f6d6646e05a8e7fc6e9822838eb6d12f969efc5314",
+              "ci/blueprint_blob_upload/collared-area-degree-63e3/manifest.json": "eafbc7642dbf428791c3cd314f29a0bc34d6ad26dcce9192215035413f800fe5",
+              "ci/blueprint_blob_upload/collared-area-degree-63e3/reviewed.patch": "b5c1e6b014df946969fe4ac2a3cc10eba7a42284107035f6d01eb325927dc7bd",
+          }
+          for name, digest in expected.items():
+              if hashlib.sha256(Path(name).read_bytes()).hexdigest() != digest:
+                  raise SystemExit("Reviewed transport bytes changed: " + name)
+          PY
+      - name: Reconstruct exact reviewed files and upload unreferenced Git objects
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 -I ci/blueprint_blob_upload/collared-area-degree-63e3/upload.py
+      - name: Preserve the transport receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: collared-area-blueprint-blobs-63e3-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/collared-area-blueprint-blobs-63e3/receipt.json
+          if-no-files-found: warn
+          retention-days: 90
