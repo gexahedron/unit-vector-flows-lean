@@ -100,7 +100,7 @@ original action contract was identified in this review.
 | --- | --- |
 | `Core.lean` | `218b4156d8138d98a05f690613d37447b3e8e23f082607790bd8964a6d22d4f9` |
 | `Compact.lean` | `75230c719701152b30d86e8c45857ed3abb2efab15b2b03fba67a2afea222497` |
-| `Moving.lean` | `61d497f1898207e2846a21840d8edc3620403aaf01b21da547ec884706e5ee92` |
+| `Moving.lean` | `a87145c7bf3ddcd2ef3319dc1578ee1e052b7f9f5cccbe02a412a975b3a1b051` |
 
 The revised Core proof was re-reviewed after its typed model-space derivative
 transports were made explicit. Its centre transport and the local model
@@ -121,3 +121,9 @@ exactly the two `; ring` substitutions and recovering the prior reviewed
 source digest. It fixes warning-as-error lint without disabling any linter
 or changing the mathematical proof. A successful strict rerun remains
 required.
+
+The Moving name-resolution repair was independently verified by reversing
+exactly the targeted canonical BraneData namespace open and the two
+nonnegative-division lemma substitutions, recovering the prior reviewed
+source digest. Its statement, original frame family and estimate are
+unchanged. Final strict compilation remains a separate gate.

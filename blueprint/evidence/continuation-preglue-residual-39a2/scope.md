@@ -61,3 +61,16 @@ outputs. The complete hosted check of `97ce4603fb819fc969990f275bb272518a6a677c`
 reached only two unused-tactic diagnostics in Compact; its mathematical
 statements elaborated, but strict compilation failed until those lint
 errors are repaired and rechecked. This remains partial progress.
+
+## Eight-root hosted checkpoint
+
+[Run 48242328084](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48242328084)
+checked exact source `b119f8847cc60d730bcfb54a83cc58eb34cc08ae`. Eight roots
+passed fresh strict checking: Window, Frame, Norm, Core, Compact, EndJets,
+CoordinateJets and Paper. Moving reached only missing identifier errors;
+its repair opens the original BraneData namespace and spells out the
+standard nonnegative-division lemma. Main, Consumer and Audit remain
+unverified. `diagnostic-b119/` preserves the bounded original diagnostic
+evidence. The independent whole-contract source review found no mismatch
+and correctly rejected the earlier failed packet; its report and verifier
+remain explicitly pending a successful complete original artifact.

@@ -22,6 +22,7 @@ open scoped ContDiff ENNReal Manifold Topology
 namespace JainFirst.Unconditional.ContinuationPreglueResidual
 
 open JainFirst.Floer
+open JainFirst.NativeInterface.V2 (BraneData)
 open JainFirst.Unconditional.ContinuationBreakingPreglue
 open JainFirst.Unconditional.ContinuationBreakingFrames
 
@@ -79,7 +80,7 @@ theorem negative_retained_residual_exp
   apply exists_restoredResidual_bound_of_ambient T.toBreakingFrameFamily hδ rate
     (fun R ↦ -(R / 2))
   · intro R hR
-    rw [abs_neg, abs_of_nonneg (half_nonneg hR)]
+    rw [abs_neg, abs_of_nonneg (div_nonneg hR two_pos.le)]
   · refine ⟨M₀, hM₀, ?_⟩
     filter_upwards [hphysical] with R hR
     intro z hz
@@ -123,7 +124,7 @@ theorem positive_retained_residual_exp
   apply exists_restoredResidual_bound_of_ambient T.toBreakingFrameFamily hδ rate
     (fun R ↦ R / 2)
   · intro R hR
-    rw [abs_of_nonneg (half_nonneg hR)]
+    rw [abs_of_nonneg (div_nonneg hR two_pos.le)]
   · refine ⟨M₀, hM₀, ?_⟩
     filter_upwards [hphysical] with R hR
     intro z hz
