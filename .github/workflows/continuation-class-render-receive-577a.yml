@@ -1,0 +1,59 @@
+name: Continuation render receipt 577a
+
+on:
+  push:
+    branches: [codex/continuation-class-local-constancy-20261209-577a]
+    paths:
+      - '.github/workflows/continuation-class-render-receive-577a.yml'
+      - 'blueprint/evidence/continuation-class-constancy-577a/receive_render.py'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: continuation-render-receive-577a-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate-and-create-unreferenced-blobs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out only the current receiver controls
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/workflows/continuation-class-render-receive-577a.yml
+            blueprint/evidence/continuation-class-constancy-577a/receive_render.py
+      - name: Check out the exact original renderer source
+        uses: actions/checkout@v4
+        with:
+          ref: ae1f60896f63e47f1d9682472e7510ece6c2723b
+          path: .render-frozen-577a
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check receiver syntax
+        run: python3 -m py_compile blueprint/evidence/continuation-class-constancy-577a/receive_render.py
+      - name: Validate the exact original render and create only unreferenced blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 blueprint/evidence/continuation-class-constancy-577a/receive_render.py
+      - name: Preserve original artifact and complete compact receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-render-receipt-577a-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .render-receive-577a/*.json
+            .render-receive-577a/original-render-artifact.zip
+          include-hidden-files: true
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30
