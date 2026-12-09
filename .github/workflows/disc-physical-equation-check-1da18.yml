@@ -1,0 +1,142 @@
+name: Disc physical equation warm check 1da18
+
+on:
+  pull_request:
+    branches: [codex/disc-finite-energy-check-20261209-400c]
+    paths: ['.github/workflows/disc-physical-equation-check-1da18.yml']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: disc-physical-equation-1da18-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.head_ref == 'codex/disc-physical-equation-check-20261209-1da18'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      PROOF_SHA: '4e6eba446233a5e76118aabf2df7948cdef438ec'
+      CONTRIBUTION: ci/lean/contributions/disc-physical-equation-20261209-1da18.json
+      EXPECTED_ABI: 46bc52e7df9951794fac271d46a5013a
+      CONTROL_SHA: ${{ github.event.pull_request.head.sha }}
+      WORKFLOW_SHA: ${{ github.workflow_sha }}
+      WORKFLOW_REF: ${{ github.workflow_ref }}
+    steps:
+      - name: Check out the immutable reviewed proof
+        uses: actions/checkout@v4
+        with:
+          ref: '4e6eba446233a5e76118aabf2df7948cdef438ec'
+          path: proof
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init-1da18.sh
+          sh /tmp/elan-init-1da18.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat proof/lean-toolchain)"
+      - name: Bind source, compiler and cache ABI
+        id: identity
+        working-directory: proof
+        run: |
+          test "$(git rev-parse HEAD)" = "$PROOF_SHA"
+          test "$(python3 tools/lean/ci.py key)" = "$EXPECTED_ABI"
+          mkdir -p .lean-ci/control
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          root = pathlib.Path('.')
+          files = ['lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'tools/lean/ci.py', 'tools/lean/lean_gate.py']
+          binding = {k: os.environ.get(k) for k in ['PROOF_SHA', 'CONTROL_SHA', 'WORKFLOW_SHA', 'WORKFLOW_REF', 'GITHUB_REPOSITORY', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_SHA', 'GITHUB_REF']}
+          binding['checked_out_sha'] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          binding['source_sha256'] = {p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in files}
+          pathlib.Path('.lean-ci/control/execution.json').write_text(json.dumps(binding, indent=2) + '\n')
+          PY
+      - name: Restore the exact reviewed base-branch dependency cache
+        uses: actions/cache/restore@v4
+        with:
+          path: proof/.lean-ci/cache
+          key: lean-v1-46bc52e7df9951794fac271d46a5013a-disc-finite-energy-400c-0786bcd1f8388c28bbe68b0b22f62f36efd7bd32-1
+          fail-on-cache-miss: true
+      - name: Restore locked packages and the official mathlib cache
+        working-directory: proof
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Plan the single original action
+        working-directory: proof
+        run: python3 tools/lean/ci.py plan --contribution "$CONTRIBUTION"
+      - name: Run the unchanged common build and every fresh root
+        working-directory: proof
+        run: python3 tools/lean/ci.py build --plan .lean-ci/plan.json --jobs 1 --memory-mib 7000 --fresh
+      - name: Recheck immutable tracked source after compilation
+        if: always() && steps.identity.outcome == 'success'
+        working-directory: proof
+        run: git diff --exit-code -- JainFirst lean-toolchain lakefile.toml lake-manifest.json tools/lean/ci.py tools/lean/lean_gate.py ci/lean/contributions/disc-physical-equation-20261209-1da18.json
+      - name: Preserve the original fresh evidence and exact source
+        if: always() && steps.identity.outcome == 'success'
+        working-directory: proof
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, shutil
+          root = pathlib.Path('.')
+          out = root / '.lean-ci' / 'proof-evidence'
+          out.mkdir(parents=True, exist_ok=True)
+          for name in ['latest.json', 'plan.json', 'control']:
+              src = root / '.lean-ci' / name
+              if src.is_dir(): shutil.copytree(src, out / name)
+              elif src.is_file(): shutil.copy2(src, out / name)
+          latest = root / '.lean-ci' / 'latest.json'
+          if latest.is_file():
+              run = pathlib.Path(json.loads(latest.read_text())['run'])
+              shutil.copytree(run, out / 'run')
+          manifest = json.loads((root / 'ci/lean/contributions/disc-physical-equation-20261209-1da18.json').read_text())
+          paths = [m.replace('.', '/') + '.lean' for m in manifest['roots'] + manifest['audits']]
+          paths += ['lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'tools/lean/ci.py', 'tools/lean/lean_gate.py', 'ci/lean/contributions/disc-physical-equation-20261209-1da18.json']
+          for name in paths:
+              dest = out / 'source' / name
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(root / name, dest)
+          inventory = {str(p.relative_to(out)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(out.rglob('*')) if p.is_file()}
+          (out / 'inventory.json').write_text(json.dumps(inventory, indent=2) + '\n')
+          PY
+      - name: Upload the original fresh proof evidence
+        if: always() && steps.identity.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-physical-equation-proof-1da18-${{ github.run_id }}-${{ github.run_attempt }}
+          path: proof/.lean-ci/proof-evidence
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Preserve compatible dependency progress
+        if: always() && steps.identity.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: proof/.lean-ci/cache
+          key: lean-v1-46bc52e7df9951794fac271d46a5013a-disc-physical-equation-1da18-${{ github.event.pull_request.head.sha }}-${{ github.run_attempt }}
+      - name: Package the original common checkpoint
+        if: always() && steps.identity.outcome == 'success'
+        working-directory: proof
+        run: |
+          python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
+          cd .lean-ci
+          sha256sum checkpoint.tar.gz > checkpoint.sha256
+      - name: Upload the original complete checkpoint
+        if: always() && steps.identity.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-physical-equation-checkpoint-1da18-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            proof/.lean-ci/checkpoint.tar.gz
+            proof/.lean-ci/checkpoint.sha256
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
