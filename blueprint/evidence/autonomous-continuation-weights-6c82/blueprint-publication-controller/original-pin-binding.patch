@@ -1,0 +1,42 @@
+--- reviewed-ae636.py
++++ bound.py
+@@ -59,19 +59,19 @@
+ # Unset until root has the actual accepted packet, its durable publication and
+ # final independently reviewed helper/request. No acceptance stub is generated.
+ TARGET_BRANCH = OWNED_PR_BRANCH
+-APPROVED_PARENT = None
++APPROVED_PARENT = "4846b9fcc007c967d3873b1fc2d6c408ad562cc9"
+ SPARSE_INPUTS = "tools/lean/autonomous_weights_blueprint_inputs_6c82.json"
+-SPARSE_INPUTS_SHA256 = None
++SPARSE_INPUTS_SHA256 = "54d9d286846e28cf3a80138b1692d77874e62d8ff6241cf6c2aca0adf8248bce"
+ DIRECTORY_INPUTS = ("JainFirst/", "ci/lean/", "tools/lean/", BASE + "/")
+ ROOT_INPUTS = ("AGENTS.md", "JainFirst.lean", "lean-toolchain", "lakefile.toml", "lake-manifest.json")
+ PINS = {
+-    "helper": {"path": BASE + "/structural-publication/prepare_structural_publication.py", "sha256": None},
+-    "request": {"path": BASE + "/structural-publication/publication-request.json", "sha256": None},
+-    "accepted_report": {"path": BASE + "/verification.json", "sha256": None},
+-    "final_original_contract_review": {"path": BASE + "/final-original-contract-review.json", "sha256": None},
+-    "replay": {"path": BASE + "/replay.py", "sha256": None},
+-    "packet_inventory": {"path": BASE + "/packet-inventory.json", "sha256": None},
+-    "source_closure": {"path": BASE + "/reviewers/existing-source-closure.json.gz", "sha256": None},
++    "helper": {"path": BASE + "/prepare_structural_publication.py", "sha256": "40d3e8479d544befcc48ad6c96ab132e80de688703d0e7046e6e11209536a6b3"},
++    "request": {"path": BASE + "/publication-request.json", "sha256": "c95af09c39620bb702566c1673998c3904e54e8d52802d8d8216280748823438"},
++    "accepted_report": {"path": BASE + "/verification.json", "sha256": "45c79ef4b0bf7584685f78efe42575fdc3bd43ba9b5eabc66f242c5dd4d2157d"},
++    "final_original_contract_review": {"path": BASE + "/final-original-contract-review.json", "sha256": "4de5fb0ec39389a599f34d9ea49416eacc5c3254b1e8ed2d523afb399b5f6db4"},
++    "replay": {"path": BASE + "/replay.py", "sha256": "f993fcdb173eed743b9516367ebc91f85306ee5cd18d03aa475f5e522fbeeaf8"},
++    "packet_inventory": {"path": BASE + "/packet-inventory.json", "sha256": "2afdaee948a34b0477649170079d352180f6eb6f938f22c52d219b57c15ef682"},
++    "source_closure": {"path": BASE + "/reviewers/existing-source-closure.json.gz", "sha256": "87a0526b2ed3bf5f93c3cc3a9de26eb78f3f1d990aa4cf42ffe70b5e8250e247"},
+ }
+ CLOSURE_DECODED_SHA256 = "e0e68a30b76d041d04ee58706d9181b367a1157d04de7d89d08af25736ecc1e8"
+ 
+--- reviewed-d459.yml
++++ bound.yml
+@@ -43,7 +43,7 @@
+       - name: Check out the exact approved PR publication parent
+         uses: actions/checkout@v4
+         with:
+-          ref: UNSET_APPROVED_PUBLICATION_PARENT
++          ref: 4846b9fcc007c967d3873b1fc2d6c408ad562cc9
+           path: publication
+           fetch-depth: 1
+           persist-credentials: false

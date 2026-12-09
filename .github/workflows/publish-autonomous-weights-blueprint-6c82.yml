@@ -1,0 +1,55 @@
+name: Reviewed autonomous weights blueprint publication (6c82)
+
+on:
+  push:
+    branches: ['evidence/autonomous-weights-6c82-blueprint-publisher']
+    paths:
+      - '.github/workflows/publish-autonomous-weights-blueprint-6c82.yml'
+      - 'tools/lean/publish_autonomous_weights_blueprint_6c82.py'
+      - 'tools/lean/autonomous_weights_blueprint_inputs_6c82.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autonomous-weights-blueprint-publisher-6c82
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/evidence/autonomous-weights-6c82-blueprint-publisher' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out the immutable reviewed publisher controller
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          persist-credentials: false
+          sparse-checkout: |
+            tools/lean/publish_autonomous_weights_blueprint_6c82.py
+            tools/lean/autonomous_weights_blueprint_inputs_6c82.json
+            .github/workflows/publish-autonomous-weights-blueprint-6c82.yml
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Require the actual accepted evidence and publication pins
+        id: inputs
+        run: python3 controller/tools/lean/publish_autonomous_weights_blueprint_6c82.py --check-config --emit-sparse-output
+      - name: Check out the exact approved PR publication parent
+        uses: actions/checkout@v4
+        with:
+          ref: 40803ed7a1b0d3a4b874a15097d9f8adc511ba5b
+          path: publication
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: ${{ steps.inputs.outputs.patterns }}
+          sparse-checkout-cone-mode: false
+      - name: Replay, prepare, build, verify and fast-forward only the owned PR branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 controller/tools/lean/publish_autonomous_weights_blueprint_6c82.py --repo publication
