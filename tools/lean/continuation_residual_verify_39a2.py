@@ -21,7 +21,7 @@ import time
 import traceback
 
 # Root supplies and reviews this exact saved proof commit before publication.
-PROOF = '5b234e24444658770fbecf57268788764d5467c2'
+PROOF = 'f02f13163d0743de61a7ad85c40cfc55db97dc4c'
 REPOSITORY = 'gexahedron/unit-vector-flows-lean'
 ACTION = 'continuation-maps--breaking-preglue-error'
 PREFIX = 'JainFirst.Unconditional.ContinuationPreglueResidual.'
