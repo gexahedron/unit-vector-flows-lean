@@ -46,6 +46,8 @@ variable {planes : Bool → ℝ → Submodule ℝ (Dart E → EuclideanSpace ℝ
   (hplanes : planes = mixedStageCompatibleCoreSpatialPlanes G φ axes m T)
   (hTube : S.compactTube = mixedStageCompatibleCoreSpatialCompactTube G φ axes m T)
 
+include hplanes hTube
+
 /-- The original ambient readout at every regional state of the supplied
 tube, allowing the retained plane index to be named by an equal type. -/
 theorem ordinary_tube_ambient_readback

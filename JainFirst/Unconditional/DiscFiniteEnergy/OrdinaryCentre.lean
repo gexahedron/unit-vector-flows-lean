@@ -5,6 +5,7 @@ public import JainFirst.Floer.HamiltonianStationaryStripCore
 public import JainFirst.Floer.V4.PairExistence.SphereProductStripLongitudinalL2
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 import all JainFirst.Native.BlockF2ClosedCore
+import all JainFirst.Native.BlockF2TraceBound
 import all JainFirst.Native.NativeDiscFacePreglueFibre
 
 /-! The genuine ordinary disc preglue has square-integrable longitudinal
@@ -71,8 +72,8 @@ theorem ordinary_preglue_longitudinal_memLp_two
   have hreg : ContDiffOn ℝ 1 γ Floer.openStrip :=
     (hγ.of_le (by simp)).mono (fun _ hz ↦ Ioo_subset_Icc_self hz)
   have hm : AEStronglyMeasurable (fun z : Point ↦ fderiv ℝ γ z ds) ν :=
-    ((hreg.continuousOn_fderiv_of_isOpen ho le_rfl).clm_apply continuousOn_const).
-      aestronglyMeasurable (μ := volume) ho.measurableSet
+    ((hreg.continuousOn_fderiv_of_isOpen ho le_rfl).clm_apply
+      continuousOn_const).aestronglyMeasurable ho.measurableSet
   apply (hf.norm.add hB).of_le hm
   filter_upwards [ae_restrict_mem ho.measurableSet] with z hz
   change ‖fderiv ℝ γ z ds‖ ≤ ‖‖fderiv ℝ f z ds‖ + K.indicator (fun _ ↦ B) z‖
