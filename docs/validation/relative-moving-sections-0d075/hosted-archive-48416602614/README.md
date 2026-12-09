@@ -1,4 +1,4 @@
-**Transfer checkpoint: 12 of 63 parts are attached. This directory is incomplete until transfer-state.json records all parts.**
+**Transfer checkpoint: 28 of 63 parts are attached. This directory is incomplete until transfer-state.json records all parts.**
 
 # Exact original hosted evidence ZIP
 

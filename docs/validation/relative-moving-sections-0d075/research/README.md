@@ -1,46 +1,44 @@
 # Further native-atlas adapters
 
-These seven sources are uncompiled research outside the active contribution
-manifest. They receive no compiler or action acceptance from the eleven-root
-hosted checks. The original action remains Open. Their import reports list
-additional prerequisite modules which must be qualified or freshly compiled.
+Ten frozen research sources are preserved in this directory. All remain
+uncompiled and excluded from the active eleven-module implementation manifest.
+The original action remains Open with its original three prerequisites.
 
-- MovingTopology proves joint continuity of the original compactified clock,
-  relative clock and physical map with both finite necks and the whole map
-  varying in the original compact-open topology.
-- MovingEnergy proves finite energy from the actual longitudinal L2 estimate
-  using only the bounded-clock identity for J, and supplies that identity for
-  literal translatedData. Its map, density, Hamiltonian and PDE are unchanged.
-- MovingCentreL2 transfers L2 from the original native strip to the moved tube
-  centre through exact tail equality and a compact middle estimate. It asserts
-  no PDE for the moved centre.
-- MovingRegularity connects arbitrary completed zeros of a construction-time
-  coefficient attachment to the original weak CR and boundary bootstraps,
-  giving closed-strip physical smoothness. The attachment retains the same
-  G/F and literal section/linearization identities; the older outer existential
-  does not expose it.
-- MovingNativeRecovery extends finite-side readback to the compact endpoints,
-  derives L2 for the actual smooth completed coordinate, and constructs the
-  literal native continuation strip using its own equation and finite energy.
-- MovingSelectedRecovery composes these adapters for the original selected
-  family, deriving positivity, full end jets and smoothness from the original
-  spectral certificates and the exact coefficient attachment.
+| Source suffix | Mathematical role |
+| --- | --- |
+| MovingTopology | Joint continuity of the compactified clocks and physical map |
+| MovingEnergy | Actual finite energy from longitudinal L2 and the J-only tail identity |
+| MovingCentreL2 | L2 of the moved centre from literal common tails and a compact middle |
+| MovingRegularity | Completed-zero regularity with the same retained G/F/section attachment |
+| MovingNativeRecovery | Native continuation strip from the same smooth completed zero |
+| MovingSelectedRecovery | Original selected-family recovery using its original rate certificates |
+| MovingCoverage | Joint native-to-weighted coverage with the original state and core witness |
+| MovingValueReadout | Continuous joint readback of the same bounded coordinate value |
+| MovingHomeomorph | Inverse topology on zeros from the same-L closed-range value estimate |
+| MovingNativeAtlas | Composition for the actual full selected parameter and physical map |
 
-All seven drafts have independent mathematical source reviews. These do
-not replace compiler checks. The selected composite retains an explicit
-construction-time attachment input; eventual existence must be assembled
-while the already produced G/F/section witnesses remain in scope.
+The same original tube, weight, full chords, tracks and coefficient witnesses
+are retained. Coverage controls fullBoundedValue, not an assumed weighted
+Sobolev norm. The generic homeomorphism derives the inverse topology; it does
+not assume it. The selected atlas leaves closed range and finite kernel
+explicitly required for the exact L in its coefficient attachment. An
+independently selected Fredholm chart or bounded frame is not substituted.
 
-MovingCoverage adds joint native-to-weighted coverage, using one open
-parameter/map neighbourhood chosen before the candidate and its individual
-decay rate. It returns the same completed coordinate, its original core
-witness, the literal moved map and the section-zero equality. Its value bound
-is on fullBoundedValue, not the weighted Sobolev norm. Inverse continuity,
-the same-state Fredholm attachment and the full relative native homeomorphism
-remain separate obligations. No blueprint or paper text is changed here.
+Two additional source-reviewed drafts, MovingProducer and MovingPacketAtlas,
+were completed before the workspace failed. Their exact frozen hashes and
+contracts are recorded in the recovery review. Their full source bytes are
+not included in this checkpoint and have not yet been recovered from the
+offline workspace. No full twelve-source publication is claimed.
 
-The archived import reports record their original source snapshot. The current
-owned-source bindings below preserve all unchanged imports and the latest
-reviewed two-source repair; none of these reports substitutes for the next
-fresh compilation or dependency qualification. The coverage design is now accompanied by a frozen source draft and an
-independent mathematical review; no compiler or action acceptance is claimed.
+Homeomorph, NativeAtlas and ValueReadout were recovered byte-for-byte from
+recorded source text and independently fetched back from GitHub. Their hashes
+match the original reviewed snapshots. This recovers source, not compiler
+acceptance. Original detailed reviews and the twelve-root validation plan
+remain separately identified by exact hashes; the new recovery reports do
+not pretend to be those original files.
+
+The minimal local Homeomorph diagnostic did not start. Preparation stopped
+before a final staging gate, and the corrected continuation was rejected
+when the execution service disconnected. The separate diagnostic record
+preserves the last confirmed copies, intended normal-controller route and
+the resource checks required after recovery.
