@@ -2,7 +2,7 @@ module
 
 public import JainFirst.Unconditional.ContinuationPhysicalPhase.SourceProbes
 public import JainFirst.Unconditional.ContinuationPhysicalPhase.FiniteProbeContinuity
-public import JainFirst.Unconditional.ContinuationPhysicalPhase.PhysicalPullback
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import JainFirst.Unconditional.DiscNonlinear.CompletedFaceActualGaugePhysicalValue
 public import JainFirst.Pairwise.TrineSpatialGluingGaugeFamilyOperators
 
@@ -26,7 +26,6 @@ open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Topology
 namespace JainFirst.Unconditional.ContinuationPhysicalPhase
 
 open JainFirst.Floer JainFirst.NativeInterface.V2
-open JainFirst.Pairwise.TrineAmbient.PhysicalPhaseSlices
 open JainFirst.Pairwise.TrineAmbient.GluingProjectionGauge
 open JainFirst.Unconditional.DiscNonlinear
 
@@ -47,6 +46,18 @@ variable {Q E H M : Type} [TopologicalSpace Q]
   (T : ∀ q : Q, SpatialStripTube I (M := M) δ (planes q))
   {a : Q} (G : ContinuousWeightedSourceGaugeFamily planes a)
   (hδ : 0 ≤ δ)
+
+/-- The two original public value equations identify the actual physical
+map with its full-value tube coordinate on the closed strip. -/
+private theorem nativeProbe_stripMap_eq_tube
+    {planes₀ : Bool → ℝ → Submodule ℝ E}
+    (S : SpatialStripTube I (M := M) δ planes₀)
+    {x : StripW1p δ planes₀ 4} (hx : x ∈ S.region)
+    {z : Point} (hz : z ∈ closedStrip) :
+    stripMap (S.map x) z = S.tube (z, S.fullBoundedValue x z) := by
+  rw [S.stripMap_eq_tube hx hz, S.fullBoundedValue_apply]
+  exact congrArg (fun w : ClosedStripDomain ↦ S.tube (z, S.value x w))
+    (Subtype.ext (closedStripValuePoint_coe hz)).symm
 
 /-- The literal full-value reading after the same original gauge is
 continuous at every continuously moving closed-strip point. This does
@@ -81,7 +92,8 @@ theorem continuousOn_aligned_source_probe_of_native
     (C : PartialDiffeomorph (IP.prod 𝓘(ℝ, E)) (IP.prod I)
       (Point × E) (Point × M) ∞)
     (hsource : C.source = openStrip ×ˢ ball (0 : E) S.radius)
-    (hgraph : (C : Point × E → Point × M) = augmentedTube S)
+    (hgraph : (C : Point × E → Point × M) =
+      (fun x : Point × E ↦ (x.1, S.tube x)))
     (z₀ : Point) (hz₀ : z₀ ∈ openStrip)
     (z : Q → Point) (hz : Continuous z)
     (hclosed : ∀ q, z q ∈ closedStrip)
@@ -134,7 +146,7 @@ theorem continuousOn_aligned_source_probe_of_native
       (z₀, stripMap (m q.val) (z q.val.val))
     apply congrArg (fun y : M ↦ (z₀, y))
     exact (htube q.val.val (ξ q.val) (hball q)).trans
-      ((T q.val.val).stripMap_eq_tube_fullBoundedValue
+      (nativeProbe_stripMap_eq_tube (T q.val.val)
         (hregion q.val q.property hx) (hclosed q.val.val)).symm
   have hinverse : Continuous (fun q : N ↦
       C.symm (z₀, stripMap (m q.val) (z q.val.val))) :=
@@ -163,7 +175,8 @@ theorem continuousAt_alignment_of_local_native
     (C : PartialDiffeomorph (IP.prod 𝓘(ℝ, E)) (IP.prod I)
       (Point × E) (Point × M) ∞)
     (hsource : C.source = openStrip ×ˢ ball (0 : E) S.radius)
-    (hgraph : (C : Point × E → Point × M) = augmentedTube S)
+    (hgraph : (C : Point × E → Point × M) =
+      (fun x : Point × E ↦ (x.1, S.tube x)))
     (z₀ : Point) (hz₀ : z₀ ∈ openStrip)
     (z : Q → Point) (hz : Continuous z)
     (hclosed : ∀ q, z q ∈ closedStrip)
@@ -222,7 +235,8 @@ theorem continuousOn_alignment_of_native
     (C : PartialDiffeomorph (IP.prod 𝓘(ℝ, E)) (IP.prod I)
       (Point × E) (Point × M) ∞)
     (hsource : C.source = openStrip ×ˢ ball (0 : E) S.radius)
-    (hgraph : (C : Point × E → Point × M) = augmentedTube S)
+    (hgraph : (C : Point × E → Point × M) =
+      (fun x : Point × E ↦ (x.1, S.tube x)))
     (z₀ : Point) (hz₀ : z₀ ∈ openStrip)
     (z : Q → Point) (hz : Continuous z)
     (hclosed : ∀ q, z q ∈ closedStrip)

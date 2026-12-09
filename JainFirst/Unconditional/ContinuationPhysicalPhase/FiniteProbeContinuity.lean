@@ -55,7 +55,7 @@ private theorem sum_basis_readers (b : Module.Basis ι ℝ E) (L : E →L[ℝ] F
   classical
   apply ContinuousLinearMap.ext
   intro v
-  simpa only [ContinuousLinearMap.sum_apply, ContinuousLinearMap.smulRight_apply,
+  simpa only [sum_apply, ContinuousLinearMap.smulRight_apply,
     LinearMap.coe_toContinuousLinearMap', Module.Basis.coord_apply, map_sum, map_smul] using
     congrArg L (b.sum_repr v)
 
@@ -96,7 +96,8 @@ theorem continuousAt_isometry_of_moving_basis_probes
   have hs : Tendsto (fun q ↦ ε⁻¹ • e q (ε • b i)) (𝓝 q₀)
       (𝓝 (ε⁻¹ • e q₀ (ε • b i))) :=
     tendsto_const_nhds.smul ht
-  simpa only [map_smul, smul_smul, inv_mul_cancel₀ hε, one_smul] using hs
+  simpa only [map_smul, smul_smul, inv_mul_cancel₀ hε, one_smul,
+    ContinuousLinearEquiv.coe_coe, LinearIsometryEquiv.coe_toContinuousLinearEquiv] using hs
 
 
 /-- Continuous images of enough small original source states recover norm
