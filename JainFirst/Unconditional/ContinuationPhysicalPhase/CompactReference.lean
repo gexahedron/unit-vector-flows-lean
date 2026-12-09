@@ -27,6 +27,7 @@ namespace JainFirst.Unconditional.ContinuationPhysicalPhase
 
 open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise JainFirst.NativeInterface.V2
 open JainFirst.Unconditional.ContinuationBreakingFrames
+open JainFirst.Unconditional.ContinuationBreakingPreglue
 open JainFirst.Pairwise.TrineAmbient.PhysicalPhaseSlices
 
 set_option autoImplicit false
@@ -50,8 +51,8 @@ variable {D : Type} [Fintype D]
 
 local notation "Fibre" => (D → EuclideanSpace ℝ (Fin 2))
 local notation "Iₛ" => sphereProductModel D
-local notation "I₀" => (IP).prod 𝓘(ℝ, Fibre)
-local notation "I₁" => (IP).prod Iₛ
+local notation "I₀" => ModelWithCorners.prod IP 𝓘(ℝ, Fibre)
+local notation "I₁" => ModelWithCorners.prod IP Iₛ
 
 section Negative
 

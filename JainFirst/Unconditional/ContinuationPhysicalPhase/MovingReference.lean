@@ -28,6 +28,7 @@ open scoped ContDiff ENNReal Manifold Topology
 namespace JainFirst.Unconditional.ContinuationPhysicalPhase
 
 open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise JainFirst.NativeInterface.V2
+open JainFirst.Unconditional.ContinuationBreakingPreglue
 open JainFirst.Unconditional.ContinuationBreakingFrames
 open JainFirst.Pairwise.TrineAmbient.PhysicalPhaseSlices
 open JainFirst.Pairwise.NativeCylindricalSelectedComparison
@@ -54,8 +55,8 @@ local notation "IM" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
     (sphereProductModel D))
 local notation "Fibre" => ((ℂ × (Plane × Plane)) × (D → Plane))
-local notation "I₀" => (IP).prod 𝓘(ℝ, Fibre)
-local notation "I₁" => (IP).prod IM
+local notation "I₀" => (ModelWithCorners.prod IP 𝓘(ℝ, Fibre))
+local notation "I₁" => (ModelWithCorners.prod IP IM)
 
 variable {rW : ℝ} {hrW : 0 < rW} {W : NativeCylindricalTestWindow hrW}
   {forward : Bool}
