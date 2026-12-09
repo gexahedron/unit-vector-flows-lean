@@ -1,0 +1,53 @@
+{
+  "scope": "Static review of ordinary hosted workflow and unchanged checker; no compiler acceptance",
+  "remote_proof_head": "a85dae74dca74188be2acc09288f8dc205b528cc",
+  "source_tree": "51b0ba9aece19d1ccdc09b20ceaf0ae1e5888dc9",
+  "reviewed_controls": [
+    {
+      "path": ".github/workflows/lean-ci.yml",
+      "sha256": "1810ad87399d2b1814c2b6eed86401532c14db881e8d9961d6db48a500982c45",
+      "unchanged_from_original_main": true
+    },
+    {
+      "path": "tools/lean/ci.py",
+      "sha256": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+      "unchanged_from_original_main": true
+    },
+    {
+      "path": "tools/lean/lean_gate.py",
+      "sha256": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e",
+      "unchanged_from_original_main": true
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "unchanged_from_original_main": true
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
+      "unchanged_from_original_main": true
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",
+      "unchanged_from_original_main": true
+    }
+  ],
+  "abi_key": "46bc52e7df9951794fac271d46a5013a",
+  "findings": [
+    "One changed manifest identifies exactly one action; current inventory has six implementation roots and one exhaustive audit root.",
+    "The standard PR workflow sets fresh=true when this manifest is detected and uses the unchanged common checker.",
+    "Compatible cache restoration precedes scoped fresh roots; inherited owned outputs are excluded from the private fresh namespace.",
+    "Fresh compiler commands set warningAsError=true, one Lean thread, and a 10000 MiB process cap in hosted CI.",
+    "The current audit inspects all declarations of the six actual implementation origins, including private/generated declarations; exactly 24 public heads and three contract-definition bodies are required.",
+    "The PR workflow checks out a synthetic merge commit. Actual executed source and workflow SHA must be bound from completed run evidence; remote branch head alone is insufficient."
+  ],
+  "baseline_run": 48301018681,
+  "baseline_attempt": 1,
+  "baseline_artifact": 16283546905,
+  "first_checkpoint_run": 48309813959,
+  "complete_source_run": 48310532278,
+  "compiler_acceptance": "pending",
+  "original_action_status": "Open"
+}
