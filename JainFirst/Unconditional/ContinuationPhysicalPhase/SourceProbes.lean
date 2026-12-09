@@ -115,7 +115,8 @@ theorem exists_small_transported_source_probes
       ‖g.symm (y j)‖ ≤ ‖g.symm.toContinuousLinearMap‖ * ‖y j‖ :=
         g.symm.toContinuousLinearMap.le_opNorm (y j)
       _ ≤ ‖g.symm.toContinuousLinearMap‖ * r :=
-        mul_le_mul_of_nonneg_left hj (norm_nonneg _)
+        mul_le_mul_of_nonneg_left hj
+          (norm_nonneg g.symm.toContinuousLinearMap)
       _ ≤ c * r :=
         mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hr.le
       _ = ρ := by
