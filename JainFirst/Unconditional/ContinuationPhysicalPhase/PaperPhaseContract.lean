@@ -481,4 +481,117 @@ def retainedMovingPhaseContract
 
 end RetainedMoving
 
+section Paper
+
+open JainFirst.Unconditional.ContinuationData JainFirst.Unconditional.OrdinaryStage
+  JainFirst.Pairwise.NativeCylindricalOriginalEnds JainFirst.Pairwise.CylindricalGraphBraneAttachment
+  JainFirst.Pairwise.NativeSelectedContinuationRegularity
+  JainFirst.Unconditional.CylindricalEndData JainFirst.Unconditional.CylindricalEndData.Boundary
+  JainFirst.Unconditional.CylindricalAlignedMembers JainFirst.Pairwise.NativeCylindricalEdgeFirst
+  JainFirst.Pairwise.GraphTrace JainFirst.Pairwise.NativeCylindricalReindex
+  JainFirst.Pairwise.NativeCylindricalGraph JainFirst.Pairwise.CylindricalGraphFredholm
+
+variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
+  {G : Graph V E} {φ : ∀ v, Fin 3 ≃ G.Incident v} {edge : E}
+  {R : ℝ} {hR : 0 < R} [Fact (R < 1 / 8)]
+  {a : Dart E → Vec3} {U : Set (Dart E → UnitSphere)}
+  {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) a U}
+  (hQ : EndMembers G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR a U Q)
+  (W : NativeCylindricalTestWindow hR)
+
+local notation "Λ" => JainFirst.Analysis.HilbertParameters
+
+attribute [local instance] compactFramesJetProper movingFramesFeatureBaseNormedGroup
+  movingFramesFeatureBaseNormedSpace movingFramesFeatureNormedSpace
+  movingFramesFeatureDerivativeNormedSpace movingFramesJetNormedSpace movingFramesJetProper
+  movingFramesTraceAtlas movingFramesTraceManifold
+
+/-- The original equation predecessor interface, checked branch by
+branch on the literal retained paper-data value. It contains only
+full-fibre naturality and original native C0 gauge availability. -/
+def PaperPhasePredecessor (ordinaryAxes : Dart E → Vec3) {ε : ℝ}
+    (F : TrineAmbient.TrineKleinHilbertHeightFamily ε) (aL : Λ)
+    (δ : ℝ) (hδ : 0 ≤ δ)
+    (problem : PaperContinuation hQ W ordinaryAxes F aL) :
+    RetainedPaperFrames hQ W ordinaryAxes F aL δ problem → Prop :=
+  match problem with
+  | .ordinary _ _ _ _ => fun T ↦ ∀ b, RetainedCompactPhasePredecessor (T b) hδ
+  | .compactPhysical _ _ => fun T ↦ ∀ b, RetainedCompactPhasePredecessor (T b) hδ
+  | .compactFinal _ _ => fun T ↦ ∀ b, RetainedCompactPhasePredecessor (T b) hδ
+  | .ordinaryToIncoming _ _ _ => fun T ↦ ∀ b, RetainedCompactPhasePredecessor (T b) hδ
+  | .incomingToOrdinary _ _ _ => fun T ↦ ∀ b, RetainedCompactPhasePredecessor (T b) hδ
+  | .selectedCompact _ _ _ _ => fun T ↦ ∀ b, RetainedCompactPhasePredecessor (T b) hδ
+  | .ordinaryToSelectedIncoming _ _ _ _ => fun T ↦ ∀ b, RetainedCompactPhasePredecessor (T b) hδ
+  | .selectedIncomingToOrdinary _ _ _ _ => fun T ↦ ∀ b, RetainedCompactPhasePredecessor (T b) hδ
+  | .selectedMoving _ _ _ _ _ _ => fun T ↦ ∀ b, RetainedMovingPhasePredecessor (T b) hδ
+
+/-- The complete physical phase-slice output for the exact supplied
+original paper-data value. Every one of the nine original branches,
+every stored member, both breaking signs and every originally matched
+nonstationary autonomous component is retained. -/
+def PaperPhaseContract (ordinaryAxes : Dart E → Vec3) {ε : ℝ}
+    (F : TrineAmbient.TrineKleinHilbertHeightFamily ε) (aL : Λ)
+    (δ : ℝ) (hδ : 0 ≤ δ)
+    (problem : PaperContinuation hQ W ordinaryAxes F aL) :
+    RetainedPaperFrames hQ W ordinaryAxes F aL δ problem → Type :=
+  match problem with
+  | .ordinary _ _ _ _ => fun T ↦ ∀ b, RetainedCompactPhaseContract (T b) hδ
+  | .compactPhysical _ _ => fun T ↦ ∀ b, RetainedCompactPhaseContract (T b) hδ
+  | .compactFinal _ _ => fun T ↦ ∀ b, RetainedCompactPhaseContract (T b) hδ
+  | .ordinaryToIncoming _ _ _ => fun T ↦ ∀ b, RetainedCompactPhaseContract (T b) hδ
+  | .incomingToOrdinary _ _ _ => fun T ↦ ∀ b, RetainedCompactPhaseContract (T b) hδ
+  | .selectedCompact _ _ _ _ => fun T ↦ ∀ b, RetainedCompactPhaseContract (T b) hδ
+  | .ordinaryToSelectedIncoming _ _ _ _ => fun T ↦ ∀ b, RetainedCompactPhaseContract (T b) hδ
+  | .selectedIncomingToOrdinary _ _ _ _ => fun T ↦ ∀ b, RetainedCompactPhaseContract (T b) hδ
+  | .selectedMoving _ _ _ _ _ _ => fun T ↦ ∀ b, RetainedMovingPhaseContract (T b) hδ
+
+/-- Construct the complete phase-slice contract for all nine original
+paper problems from the supplied retained family and its predecessor
+certificate. The construction selects only physical reference phases
+inside that same family; it never replaces the retained frames or the
+equation's gauges. -/
+def paperPhaseContract (ordinaryAxes : Dart E → Vec3) {ε : ℝ}
+    (F : TrineAmbient.TrineKleinHilbertHeightFamily ε) (aL : Λ)
+    (δ : ℝ) (hδ : 0 ≤ δ)
+    (problem : PaperContinuation hQ W ordinaryAxes F aL)
+    (T : RetainedPaperFrames hQ W ordinaryAxes F aL δ problem)
+    (h : PaperPhasePredecessor hQ W ordinaryAxes F aL δ hδ problem T) :
+    PaperPhaseContract hQ W ordinaryAxes F aL δ hδ problem T := by
+  let refs := paperPhysicalReferences hQ W ordinaryAxes F aL δ problem T
+  cases problem with
+  | ordinary Pm Pp s Kf =>
+      exact fun b ↦ retainedCompactPhaseContract (T b) hδ (refs b) (h b)
+  | compactPhysical i Kf =>
+      exact fun b ↦ retainedCompactPhaseContract (T b) hδ (refs b) (h b)
+  | compactFinal i Kf =>
+      exact fun b ↦ retainedCompactPhaseContract (T b) hδ (refs b) (h b)
+  | ordinaryToIncoming Pord s Kf =>
+      exact fun b ↦ retainedCompactPhaseContract (T b) hδ (refs b) (h b)
+  | incomingToOrdinary Pord s Kf =>
+      exact fun b ↦ retainedCompactPhaseContract (T b) hδ (refs b) (h b)
+  | selectedCompact pminus pplus i Kf =>
+      exact fun b ↦ retainedCompactPhaseContract (T b) hδ (refs b) (h b)
+  | ordinaryToSelectedIncoming Pord s p Kf =>
+      exact fun b ↦ retainedCompactPhaseContract (T b) hδ (refs b) (h b)
+  | selectedIncomingToOrdinary Pord s p Kf =>
+      exact fun b ↦ retainedCompactPhaseContract (T b) hδ (refs b) (h b)
+  | selectedMoving s he p bCyl forward Kf =>
+      exact fun b ↦ retainedMovingPhaseContract (T b) hδ (refs b) (h b)
+
+/-- All nine original problems admit the complete phase-slice output
+on any supplied retained value satisfying only its original equation
+predecessor interface. This is the direct paper-facing reduction. -/
+theorem nonempty_paperPhaseContract (ordinaryAxes : Dart E → Vec3) {ε : ℝ}
+    (F : TrineAmbient.TrineKleinHilbertHeightFamily ε) (aL : Λ)
+    (δ : ℝ) (hδ : 0 ≤ δ)
+    (problem : PaperContinuation hQ W ordinaryAxes F aL)
+    (T : RetainedPaperFrames hQ W ordinaryAxes F aL δ problem)
+    (h : PaperPhasePredecessor hQ W ordinaryAxes F aL δ hδ problem T) :
+    Nonempty (PaperPhaseContract hQ W ordinaryAxes F aL δ hδ problem T) :=
+  ⟨paperPhaseContract hQ W ordinaryAxes F aL δ hδ problem T h⟩
+
+end Paper
+
 end JainFirst.Unconditional.ContinuationPhysicalPhase
