@@ -129,6 +129,17 @@ exact metadata base and the unchanged blueprint builder.
 [publication-independent-review.json](publication-independent-review.json)
 independently checks the actual resulting files.
 
+The originally reviewed generated HTML was not uploaded before the workspace
+went offline. Its original expected hash remains recorded in those immutable
+reports; the unavailable generation timestamp is not invented. The current
+`blueprint/index.html` is a separately reviewed display-only reconstruction.
+[render-recovery.json](render-recovery.json) and
+[render-recovery-independent-review.json](render-recovery-independent-review.json)
+supersede only that display-file binding. They bind the same accepted target,
+source fingerprints, complete diagram, peer payloads and references, with a new
+truthful generation timestamp. No additional compiler run or publisher execution
+is claimed. All original mathematical, build and acceptance records are unchanged.
+
 The resulting graph has **606 Formalized / 177 Open / 8 Conditional** actions,
 with **791 nodes and 2,340 arrows**. Every peer action and existing fingerprint is
 preserved. The latest frozen files, every peer SVG node and arrow, the target's
