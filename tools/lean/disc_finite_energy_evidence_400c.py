@@ -25,6 +25,8 @@ CONTRIBUTION = 'ci/lean/contributions/disc-finite-energy-20261209-400c.json'
 WORKFLOW = '.github/workflows/disc-finite-energy-check-400c.yml'
 HELPER = 'tools/lean/disc_finite_energy_evidence_400c.py'
 CONTROL = 'ci/lean/checks/disc-finite-energy-400c.json'
+BOOTSTRAP = 'tools/lean/disc_finite_energy_bootstrap_400c.py'
+CONTROLS = (WORKFLOW, HELPER, CONTROL, BOOTSTRAP)
 PREFIX = 'JainFirst.Unconditional.DiscFiniteEnergy.'
 IMPLEMENTATIONS = tuple(PREFIX + s for s in (
     'OrdinaryCentre', 'OrdinaryGeometry', 'OrdinaryEnergy', 'Family', 'Consumer',
@@ -95,7 +97,7 @@ def verify(repo, controller):
     require(control.get('contribution') == CONTRIBUTION and control.get('action') == ACTION,
             'Controller scope changed')
     control_sha = git(controller, 'rev-parse', 'HEAD')
-    for relative in (WORKFLOW, HELPER, CONTROL):
+    for relative in CONTROLS:
         frozen_file(controller, control_sha, relative)
     if os.environ.get('GITHUB_ACTIONS') == 'true':
         require(os.environ.get('GITHUB_REPOSITORY') == REPOSITORY, 'Wrong producer repository')
@@ -164,9 +166,30 @@ def input_snapshot(repo, controller, ci):
         'configuration_sha256': {name: digest(repo / name) for name in PINNED},
         'project_sources_sha256': project, 'package_commits': pins,
         'package_sources_sha256': packages, 'runtime_files_sha256': runtime_files,
-        'controller_files_sha256': {name: digest(controller / name) for name in (WORKFLOW, HELPER, CONTROL)},
+        'controller_files_sha256': {name: digest(controller / name) for name in CONTROLS},
         'artifact_stability_policy': 'Incremental outputs may change. Per-root imported artifact stability is checked inside the unchanged common strict checker and recorded in strict-results.json and strict-inherited.json.',
     }
+
+
+def portable_bootstrap(controller, state, ci, identity):
+    outcome = os.environ.get('PORTABLE_RESTORE_OUTCOME')
+    matched = os.environ.get('RESTORED_CACHE_KEY')
+    require(outcome in ('success', 'skipped'), 'Portable restore did not complete or skip normally')
+    if matched:
+        require(outcome == 'skipped', 'Portable fallback unexpectedly ran after an Actions cache hit')
+        require(not (state / 'portable-bootstrap-400c').exists(), 'Unexpected portable provenance after Actions cache hit')
+        return {'outcome': 'skipped', 'actions_cache_matched_key': matched}, {}
+    require(outcome == 'success', 'An empty Actions cache requires the pinned official checkpoint')
+    spec = importlib.util.spec_from_file_location('fixed_disc_energy_bootstrap_400c', controller / BOOTSTRAP)
+    bootstrap = importlib.util.module_from_spec(spec)
+    require(spec.loader is not None, 'Cannot load the frozen checkpoint provenance checker')
+    spec.loader.exec_module(bootstrap)
+    directory = state / bootstrap.PROVENANCE_NAME
+    receipt = bootstrap.read_saved_provenance(directory, identity, PROOF_SHA)
+    return {
+        'outcome': 'success', 'receipt': receipt, 'receipt_path': 'bootstrap/receipt.json',
+        'original_records': ['bootstrap/' + name for name in bootstrap.PROVENANCE_FILES],
+    }, {'bootstrap/' + name: directory / name for name in bootstrap.PROVENANCE_FILES}
 
 
 def pack(repo, controller, state, ci, specification, control_sha):
@@ -200,7 +223,7 @@ def pack(repo, controller, state, ci, specification, control_sha):
             require(set(row['outputs_sha256']) == {stem + s for s in PARTS}, 'Missing owned output companions')
             for name, expected in row['outputs_sha256'].items():
                 require(digest(run / name) == expected, 'Owned output bytes changed')
-    files = {}
+    portable, files = portable_bootstrap(controller, state, ci, summary['identity'])
     owned = {Path(m.replace('.', '/')) for m in ROOTS}
     for path in sorted(run.rglob('*')):
         require(not path.is_symlink(), 'Unexpected symlink in common run')
@@ -217,7 +240,7 @@ def pack(repo, controller, state, ci, specification, control_sha):
     for relative in source_files():
         frozen_file(repo, PROOF_SHA, relative)
         files['source/' + relative] = repo / relative
-    for relative in (WORKFLOW, HELPER, CONTROL):
+    for relative in CONTROLS:
         frozen_file(controller, control_sha, relative)
         files['controller/' + relative] = controller / relative
     for name in ('before.json', 'after.json', 'stability.json'):
@@ -239,6 +262,7 @@ def pack(repo, controller, state, ci, specification, control_sha):
             'abi_key': ci.abi_key(summary['identity']),
             'restored_actions_cache_key': os.environ.get('RESTORED_CACHE_KEY'),
             'planned_actions_cache_key': os.environ.get('PLANNED_CACHE_KEY'),
+            'portable_bootstrap': portable,
             'restore_policy': 'Standard content-addressed Lake cache; native input/dependency checks precede seven fresh owned checks.'},
         'input_stability': {'before': 'inputs/before.json', 'after': 'inputs/after.json',
                             'report': 'inputs/stability.json', 'stable': stability['stable']},

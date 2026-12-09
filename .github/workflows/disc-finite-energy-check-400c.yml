@@ -1,4 +1,4 @@
-name: Disc finite energy scoped check 400c
+name: Disc finite energy warm scoped check 400c
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
     paths:
       - 'ci/lean/checks/disc-finite-energy-400c.json'
       - 'tools/lean/disc_finite_energy_evidence_400c.py'
+      - 'tools/lean/disc_finite_energy_bootstrap_400c.py'
       - '.github/workflows/disc-finite-energy-check-400c.yml'
 
 permissions:
@@ -13,7 +14,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: disc-finite-energy-400c-${{ github.ref }}
+  group: disc-finite-energy-400c-${{ github.ref }}-portable-v1
   cancel-in-progress: false
 
 jobs:
@@ -38,6 +39,7 @@ jobs:
           sparse-checkout: |
             /.github/workflows/disc-finite-energy-check-400c.yml
             /tools/lean/disc_finite_energy_evidence_400c.py
+            /tools/lean/disc_finite_energy_bootstrap_400c.py
             /ci/lean/checks/disc-finite-energy-400c.json
       - name: Checkout the exact reviewed proof
         uses: actions/checkout@v4
@@ -60,7 +62,10 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verify the exact proof and unchanged build helpers
-        run: python3 ../controller/tools/lean/disc_finite_energy_evidence_400c.py verify
+        run: |
+          python3 -m py_compile ../controller/tools/lean/disc_finite_energy_evidence_400c.py \
+            ../controller/tools/lean/disc_finite_energy_bootstrap_400c.py
+          python3 ../controller/tools/lean/disc_finite_energy_evidence_400c.py verify
       - name: Install the pinned Lean toolchain
         run: |
           curl --proto '=https' --tlsv1.2 -sSf \
@@ -86,6 +91,23 @@ jobs:
           restore-keys: |
             lean-v1-${{ steps.cache-key.outputs.key }}-disc-finite-energy-400c-
             lean-v1-${{ steps.cache-key.outputs.key }}-
+      - name: Restore the pinned official main checkpoint on an Actions cache miss
+        id: portable
+        if: steps.cache.outputs.cache-matched-key == ''
+        timeout-minutes: 30
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORED_ACTIONS_CACHE_KEY: ${{ steps.cache.outputs.cache-matched-key }}
+        run: python3 ../controller/tools/lean/disc_finite_energy_bootstrap_400c.py
+      - name: Preserve original portable-restore provenance immediately
+        if: always() && steps.portable.outcome != 'skipped' && steps.portable.outcome != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-finite-energy-bootstrap-400c-${{ github.run_id }}-${{ github.run_attempt }}
+          path: proof/.lean-ci/portable-bootstrap-400c
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: warn
       - name: Restore locked package sources and official mathlib cache
         run: |
           lake --keep-toolchain env true
@@ -109,6 +131,7 @@ jobs:
         if: always() && steps.plan.outcome == 'success' && steps.build.outcome != 'skipped'
         env:
           RESTORED_CACHE_KEY: ${{ steps.cache.outputs.cache-matched-key }}
+          PORTABLE_RESTORE_OUTCOME: ${{ steps.portable.outcome }}
           PLANNED_CACHE_KEY: lean-v1-${{ steps.cache-key.outputs.key }}-disc-finite-energy-400c-${{ github.sha }}-${{ github.run_attempt }}
         run: python3 ../controller/tools/lean/disc_finite_energy_evidence_400c.py pack
       - name: Upload original scoped evidence before large cache transfers
