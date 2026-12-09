@@ -212,3 +212,65 @@ acceptance and does not permit borrowing the owned fresh-root outputs.
 Correction-family existence, physical/smooth recovery prerequisites,
 uniform inverse construction, energy convergence, native collars and the
 full theorem remain separate obligations.
+
+## Namespace elaboration repair reviewed after the initial snapshot
+
+The next source revision adds exactly `open JainFirst.Analysis` to
+`Family.lean` and `Consumer.lean`. Both files name `HilbertParameters` from
+that existing namespace in their section variables. Independent diff
+inspection found no statement, hypothesis, conclusion, proof-body, import,
+audit-policy or manifest edit. Removing the single added line from each
+file reconstructs its exact source bytes at
+`60eda3ea38c68bd4ac5229eb0c868a0899e0c2eb`.
+
+This namespace-only source repair is accepted. It is not a compiler pass,
+and the complete elaborated types must still be inspected in the executed
+audit. The initial immutable inventory above is preserved as the original
+review baseline. The repaired current source identities are:
+
+| Source | Repaired SHA256 |
+| --- | --- |
+| `JainFirst/Unconditional/DiscFiniteEnergy/Family.lean` | `95eb3400260f3f66d46a241724d0049a032aec99cfa8fd7fb5f51f45b25bee38` |
+| `JainFirst/Unconditional/DiscFiniteEnergy/Consumer.lean` | `22be5005855550e265d1f2276d9baef776d3111dc8f448e3c27a7affc81a329f` |
+
+For this namespace-only repair phase, all other implementation, audit and
+contribution-manifest hashes remain those of the original reviewed
+snapshot. The additional section-variable repair below updates the
+geometry hash separately. A subsequent published commit must be bound to
+the complete repaired inventory before executable acceptance.
+
+## Explicit section-variable types reviewed after the namespace repair
+
+`OrdinaryGeometry.lean` expands exactly three section-variable declaration
+types to their literal existing definitions:
+
+- `Fibre` becomes `Dart E → EuclideanSpace ℝ (Fin 2)` in `planes`.
+- `Iₛ` becomes `sphereProductModel (Dart E)` in the supplied tube `S`.
+- `Planes` becomes `mixedStageCompatibleCoreSpatialPlanes G φ axes m T`
+  in the equality `hplanes`.
+
+Independent diff inspection found no theorem-body, import, option, radius,
+domain or mathematical hypothesis change. Replacing those three explicit
+types by their original local notation reconstructs the exact geometry
+source at `60eda3ea38c68bd4ac5229eb0c868a0899e0c2eb`. This source repair is
+accepted; the intended mathematical types and all proof arguments are
+preserved. The repaired geometry SHA256 is
+`6c3ed898250446ad99fecdef667d9076db89609d630f5bee6a8189daed6871bd`.
+
+The saved tiny diagnostic is
+`docs/validation/disc-finite-energy-400c/notation-diagnostic.json`, SHA256
+`b8152b8ee5500ba6f55ce3fc243ca1f16570be2978d3fa415aceb16a84c5e6c2`.
+The reviewer independently hashed the compiler binary and both diagnostic
+sources, then reran both recorded commands with the pinned compiler,
+`-j1 -M256 -DwarningAsError=true --stdin`. Exit codes and complete stdout
+and stderr matched the saved record exactly: captured section-local
+notation produced `declaration uses sorry` and `sorryAx`, while the
+identical explicit section type succeeded and had no axioms. The compiler
+SHA256 was
+`db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00`.
+
+This diagnostic verifies the declaration-hygiene issue and proposed form
+of repair. It checks no project proof root and grants no proof or audit
+acceptance. The original source scan for explicit `sorry` remains true;
+this diagnostic explains why a clean source scan alone is insufficient.
+Fresh strict compilation and recursive axiom audits are still required.

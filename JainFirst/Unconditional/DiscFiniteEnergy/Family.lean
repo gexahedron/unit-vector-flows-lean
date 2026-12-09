@@ -28,6 +28,7 @@ namespace JainFirst.Unconditional.DiscFiniteEnergy
 open Floer Floer.V4 NativeInterface.V2 OrdinaryStage DiscNonlinear
 open NativeDiscFacePreglue DiscNonlinear.TrineFace
 open _root_.JainFirst.Pairwise.TrineAmbient
+open JainFirst.Analysis
 
 set_option autoImplicit false
 set_option Elab.async false

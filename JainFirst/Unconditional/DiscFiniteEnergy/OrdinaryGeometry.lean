@@ -41,9 +41,9 @@ local notation "Planes" => mixedStageCompatibleCoreSpatialPlanes G φ axes m T
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
-variable {planes : Bool → ℝ → Submodule ℝ Fibre}
-  (S : SpatialStripTube Iₛ (M := Dart E → UnitSphere) δ planes)
-  (hplanes : planes = Planes)
+variable {planes : Bool → ℝ → Submodule ℝ (Dart E → EuclideanSpace ℝ (Fin 2))}
+  (S : SpatialStripTube (sphereProductModel (Dart E)) (M := Dart E → UnitSphere) δ planes)
+  (hplanes : planes = mixedStageCompatibleCoreSpatialPlanes G φ axes m T)
   (hTube : S.compactTube = mixedStageCompatibleCoreSpatialCompactTube G φ axes m T)
 
 /-- The original ambient readout at every regional state of the supplied
