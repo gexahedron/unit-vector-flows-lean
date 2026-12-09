@@ -10,6 +10,8 @@ public import JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHD
 import all JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHDualReadoutRadius
 public import JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHEndFrames
 import all JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHEndFrames
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHJointRelativeIndexInterop
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHJointRelativeIndexInterop
 public import JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHJointSection
 import all JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHJointSection
 public import JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHLocalChart
@@ -120,6 +122,9 @@ run_cmd do
       (`JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_finiteH_sameCompactDualReadoutRadius_nonnegative, "theorem")]),
     (`JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHEndFrames, #[
       (`JainFirst.Unconditional.ContinuationActualIndexAttachment.finiteH_rawComplexFrame_const_on_physicalEnd, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHJointRelativeIndexInterop, #[
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.Interop.exists_finiteH_jointSection_of_retainedPhysicalReadout, "theorem"),
+      (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_finiteH_originalJointRelativeIndex_of_originalPacketWeight, "theorem")]),
     (`JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHJointSection, #[
       (`JainFirst.Unconditional.ContinuationActualIndexAttachment.finiteH_relativeMovingTube_frame_reference, "theorem"),
       (`JainFirst.Unconditional.ContinuationActualIndexAttachment.finiteH_jointReference_eq_of_samePhysicalSection, "theorem"),
@@ -227,8 +232,8 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeSelectedGeometry, #[
       (`JainFirst.Unconditional.ContinuationActualIndexAttachment.selectedMoving_retainedRegularChart_of_actualSpectra_withGeometry, "theorem"),
       (`JainFirst.Unconditional.ContinuationActualIndexAttachment.selectedMoving_retainedRegularChart_of_originalPacketWeight_withGeometry, "theorem")])]
-  unless scopes.size == 43 do
-    throwError "Continuation actual index must audit exactly 43 implementation origins"
+  unless scopes.size == 44 do
+    throwError "Continuation actual index must audit exactly 44 implementation origins"
   let kindOf : ConstantInfo → String := fun info ↦
     match info with
     | .axiomInfo _ => "axiom"
@@ -322,8 +327,8 @@ run_cmd do
       ("private", toJson originPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"CONTINUATION_ACTUAL_INDEX_ATTACHMENT_ORIGIN {originSummary.compress}"
-  unless checkedPublic.size == 75 do
-    throwError "Continuation actual index attachment must audit exactly 75 required public heads"
+  unless checkedPublic.size == 77 do
+    throwError "Continuation actual index attachment must audit exactly 77 required public heads"
   let summary := Json.mkObj [
     ("origins", toJson checkedOwners.size),
     ("declarations", toJson declarationCount),
@@ -335,6 +340,7 @@ run_cmd do
   -- Inspect the actual imported contracts, including constructor fields and
   -- reducible predicate bodies, rather than only their human-readable names.
   let contractHeads : Array Name := #[
+    `JainFirst.Pairwise.NativeRelativeContinuationSection.moving_coefficients_of_retained_readout,
     `JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHJointPhysicalReadout.mk,
     `JainFirst.Unconditional.ContinuationActualIndex.FiniteHNormalizedAnalyticPacket.mk,
     `JainFirst.Unconditional.ContinuationActualIndex.FiniteHNormalizedAnalyticInput.mk,
