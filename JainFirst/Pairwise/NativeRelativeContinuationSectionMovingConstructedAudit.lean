@@ -7,6 +7,8 @@ public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenc
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceTransport
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingCoefficients
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingZero
+public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment
+public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingEndJets
 import all JainFirst.Pairwise.NativeRelativeContinuationSectionJointReadout
 import all JainFirst.Pairwise.NativeRelativeContinuationSectionMovingNormalize
 import all JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceGeometry
@@ -14,6 +16,12 @@ import all JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReference
 import all JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceTransport
 import all JainFirst.Pairwise.NativeRelativeContinuationSectionMovingCoefficients
 import all JainFirst.Pairwise.NativeRelativeContinuationSectionMovingZero
+import all JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment
+import all JainFirst.Pairwise.NativeRelativeContinuationSectionMovingEndJets
+public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceSelected
+import all JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceSelected
+public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment
+import all JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment
 import Lean
 
 /-! Exhaustive actual-origin, full-public-type, definition-body and recursive
@@ -38,7 +46,11 @@ run_cmd do
     `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReference,
     `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceTransport,
     `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingCoefficients,
-    `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingZero]
+    `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingZero,
+    `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment,
+    `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingEndJets,
+    `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceSelected,
+    `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment]
   let required : Array (Name × Name × String) := #[
     (`JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.jointVertical, `JainFirst.Pairwise.NativeRelativeContinuationSectionJointReadout, "definition"),
     (`JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.jointHorizontal, `JainFirst.Pairwise.NativeRelativeContinuationSectionJointReadout, "definition"),
@@ -78,7 +90,18 @@ run_cmd do
     (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.MovingReferenceReadout.relativeTube_upper_tangent, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceTransport, "theorem"),
     (`JainFirst.Pairwise.NativeRelativeContinuationSection.moving_coefficients_of_retained_readout, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingCoefficients, "theorem"),
     (`JainFirst.NativeInterface.V2.SpatialStripTube.nativeRelativeContinuation_gauge_core_zero_iff_nativeEquation, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingZero, "theorem"),
-    (`JainFirst.NativeInterface.V2.SpatialStripTube.nativeRelativeContinuation_gauge_completed_zero_weakEquation, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingZero, "theorem")]
+    (`JainFirst.NativeInterface.V2.SpatialStripTube.nativeRelativeContinuation_gauge_completed_zero_weakEquation, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingZero, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationSection.exists_movingRelative_nativeContinuationSection, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.movingRelativeContinuation_fullEndJets_of_actualRates, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingEndJets, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.movingRelativeContinuation_fullEndJets_of_retainedRates, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingEndJets, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedReferenceLowerGauge_eq_actualLower, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceSelected, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedReferenceUpperGauge_eq_actualUpper, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceSelected, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.RetainedMovingReferenceReadout, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceSelected, "definition"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.RetainedMovingReferenceReadout.actualLowerTangent, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceSelected, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.RetainedMovingReferenceReadout.actualUpperTangent, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceSelected, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.exists_retainedMovingReferenceReadout, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceSelected, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.RetainedMovingNativeSectionAt, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment, "definition"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.exists_retainedMovingRelative_nativeContinuationSection, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment, "theorem")]
   let bodyNames : Array Name := #[
     `JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.jointVertical,
     `JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.jointHorizontal,
@@ -90,12 +113,14 @@ run_cmd do
     `JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.ReferenceFeature,
     `JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.ReferenceJet,
     `JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.referenceFeatureFinite,
-    `JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.referenceJetProper]
+    `JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.referenceJetProper,
+    `JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.RetainedMovingReferenceReadout,
+    `JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.RetainedMovingNativeSectionAt]
   let instanceProofBodies : Array Name := #[
     `JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.referenceFeatureFinite,
     `JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.referenceJetProper]
-  unless owners.size == 7 && required.size == 39 &&
-      bodyNames.size == 11 && instanceProofBodies.size == 2 do
+  unless owners.size == 11 && required.size == 50 &&
+      bodyNames.size == 13 && instanceProofBodies.size == 2 do
     throwError "Constructed moving-section audit inventory cardinality changed"
   let kindOf : ConstantInfo → String := fun info ↦ match info with
     | .axiomInfo _ => "axiom"

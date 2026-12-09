@@ -24,9 +24,10 @@ Compilation is in progress; these sources are not yet acceptance evidence.
 The independent mathematical review is saved alongside them.
 
 The actual target is `translatedData` with the two original Hilbert
-directions, not the older one-direction `selectedData` family. The reference
-chart is constructed from the original solution with an explicit full-end-jet
-hypothesis at the original weight. Smooth-core zero recognition and completed
+directions, not the older one-direction `selectedData` family. The generic reference chart is constructed from the original solution with
+an explicit full-end-jet hypothesis at the original weight. The actual
+retained-family consumer derives those jets from the original selected
+spectral-rate witnesses and supplies the original boundary embeddings. Smooth-core zero recognition and completed
 weak zero recognition are included. Smooth recovery and local native-chart
 coverage for arbitrary completed zeros remain separate obligations.
 

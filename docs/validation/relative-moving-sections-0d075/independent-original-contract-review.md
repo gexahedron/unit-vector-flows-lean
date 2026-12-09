@@ -15,6 +15,10 @@ This review is mathematical source review. It does not assert compiler or artifa
 | `JainFirst/Pairwise/NativeRelativeContinuationSectionMovingCoefficients.lean` | `e4cc4140ebe1ce6c3d9774fe93880f66ede1d32c88030f4fe6af08f58c778f2d` |
 | `JainFirst/Pairwise/NativeRelativeContinuationSectionMovingZero.lean` | `be0b250975008313edac2d1ed08601555ebee38a67f9c6bb99a0a6df3e6aefae` |
 | `JainFirst/Pairwise/NativeRelativeContinuationSectionMovingReferenceTransport.lean` | `aa8a8ac8564ca103f8de6cd44e6a0945d565ae5119a4d73644b1ec80fcc04db6` |
+| `JainFirst/Pairwise/NativeRelativeContinuationSectionMovingAttachment.lean` | `aa067727c1225413acd8ac0a6356a5d1928749e1a7c17722ed06675720c1f57b` |
+| `JainFirst/Pairwise/NativeRelativeContinuationSectionMovingEndJets.lean` | `af27f6ae99831dd3d915614069c2427d2b17b27776826838da3cb8475ce5d702` |
+| `JainFirst/Pairwise/NativeRelativeContinuationSectionMovingReferenceSelected.lean` | `2db62b329d8bc7ae3ab1efb029ea41a5c1b4622b159c7aa8c28dec8995f03381` |
+| `JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean` | `485e3e6b685fb158d0ae666cc65b7d8cdf96fae987a45e4d8611dcb8e7a4ecad` |
 
 ## Original contract
 
@@ -50,13 +54,37 @@ The initial fixed lower embedding condition is explicit: its range equals the ze
 
 `MovingReferenceTransport` retains the full original chord paths and both physical boundary carriers at every later neck. Its tangent formulas use the actual composition of the two gauge motions, identified by the exact clock cocycle, so no additional boundary embedding is chosen. The upper side remains the original fixed support. These are geometric readbacks, not new equation assumptions.
 
+## MovingAttachment source finding: pass
+
+`exists_movingRelative_nativeContinuationSection` constructs one C, completed section Psi, state derivative L and parameter derivative Bparam from the original solution u, original full end jets, nonnegative retained weight, nondegenerate original form and genuine fixed boundary embeddings. No finite readout, coefficient smoothness, coefficient readback, background domain, coefficient freezing or section-realization hypothesis survives in its statement.
+
+The full parameter derivative contains both the varying physical map and inverse frame. Its smooth-core residual identity and zero equivalence use the same literal translatedData and relativeMovingTube. The weak-zero conclusion uses C's original fullBoundedValue and coordinate weak derivatives. The original boundary and complete-end information remains in this same constructed C; its transport lemmas expose the data at every later neck. The outer existential does not reselect the continuation datum, weight, frame family, endpoint or completed state.
+
+The theorem correctly separates global smoothness of the auxiliary cutoff extension from local equality with the actual physical residual on movingNeckNeighborhood. It establishes a constructed moving relative-section theorem. It does not assert a native atlas for arbitrary completed zeros, and the original blueprint action must remain Open until its full contract is independently fulfilled.
+
+## MovingEndJets source finding: pass
+
+`movingRelativeContinuation_fullEndJets_of_actualRates` supplies the generic hEnd requirement for the actual translated roundtrip family. Its exact tails retain the original autonomous datum, and both complete endpoint paths lie on the same starting brane of the roundtrip. The forward case reads the outgoing original brane at both ends; the reverse case reads the incoming original brane at both ends. The signs in ContinuationEndJetsAt preserve the repository's full-path orientation: input at the positive end and output at the negative end. The theorem invokes the original endpoint witnesses at their actual rates and records the existing strict weight margins.
+
+`movingRelativeContinuation_fullEndJets_of_retainedRates` specializes those facts to the same original hQ, W, stage, p and b, using EdgeMemberSpectralRateWeight at the unchanged delta. It neither chooses a new smaller weight nor independently replaces the endpoint datum or asymptotic witness. Both relative Hilbert directions, both selected comparison parameters and every finite neck remain quantified. These theorems make a genuine reduction: full end jets are conclusions from the original rate evidence, rather than a new unexplained analytic premise in the moving application.
+
+The local trace-atlas instances select the already installed cylindricalTraceSmoothAtlas and its existing smoothness theorem. They are part of the exhaustive actual-origin audit even though the public API inventory contains the two paper-facing theorem heads.
+
+## Retained moving specialization source finding: pass
+
+`MovingReferenceSelected` instantiates the fixed lower embedding at the actual identity-neck profile and the original upper embedding on the same retained member. `retainedReferenceLowerGauge_eq_actualLower` and `retainedReferenceUpperGauge_eq_actualUpper` identify entire brane records, including carrier and charts, rather than only their support sets. Their gauge clocks use the exact difference between the new and identity-neck profiles; the cocycle identity leaves the original sphere factors unchanged. The two displaced tangent readbacks therefore refer to the literal original lowerSlice and upperBrane at every finite neck.
+
+`exists_retainedMovingReferenceReadout` and `exists_retainedMovingRelative_nativeContinuationSection` reuse the original hQ, W, stage, p, b, retainedData, buffered window, Kplus/Kminus, bplus/bminus, full input/output Hamiltonian chords and delta. The existing retained spectral-rate witnesses derive full end jets; neither theorem assumes a supplied finite readout, coefficient smoothness/native matching or target section realization. The constructed section uses the complete parameter `(T,(cplus,cminus))` and the literal manuscript translatedData. The displayed `RetainedMovingNativeSectionAt` definition transparently expands the exact completed section, derivatives, core residual, core-zero equivalence and completed weak-zero statement, so the public consumer does not conceal a weaker private predicate.
+
+Both local cylindrical trace instances select the established original atlas. These instances and every generated or private declaration are included by actual origin in the exhaustive audit. This specialization removes the previous arbitrary-embedding attachment gap for the retained moving roundtrip, while leaving completed-zero/native-atlas recovery and coverage explicit.
+
 ## Full-action gaps that must remain visible
 
-`ContinuationStripFullEndJets u delta` is supplied in both the existing compact attachment and the new reference construction. This is a genuine analytic premise about the original relative-family solution at the original retained weight. It is not the final joint-smoothness conclusion in disguise, but it is not discharged merely by constructing a reference chart. Full action acceptance needs a theorem supplying these end jets for every required relative H member, or an exact invocation of an accepted prerequisite already furnishing that same witness. No smaller weight or independently selected continuation datum may replace it.
+`ContinuationStripFullEndJets u delta` remains explicit in the general reference/section constructors and in the preexisting compact attachment. The new MovingEndJets theorem now derives it for the actual moving translated roundtrips from the original retained endpoint-rate evidence. The new retained original-family consumer supplies the actual common-weight/rate witnesses and original endpoint geometry for these moving roundtrips. The generic hEnd assumption alone must not be reported as unconditional coverage of every compact and moving H member. No smaller weight or independently selected continuation datum may replace those witnesses.
 
 Native smooth-core zero equivalence and a regional completed weak equation are useful intermediate conclusions. Full local native zero correspondence also needs the actual relative boundary chart, completed-zero regularity and the appropriate converse/readback on the same family. Existing selected-K native chart coverage cannot be silently applied to relative-H members.
 
-The remaining coefficient/section attachment must derive joint G/F smoothness, full native coefficient readback, actual local freezing and the parameter tangent. In the tangent, both the varying physical map and varying inverse frame must remain inside the derivative. The existing `moving_section_realizes` theorem already proves the abstract assembly from G/F inputs, so merely rewrapping those inputs would not discharge new mathematics.
+The new coefficient and section attachment discharges joint G/F smoothness, full native coefficient readback, actual local freezing and the full parameter tangent from the original native centre. Both the varying physical map and varying inverse frame remain inside the derivative. This is stronger than merely rewrapping the coefficient inputs of the preexisting `moving_section_realizes` assembly theorem.
 
 ## Scope and manuscript
 
@@ -65,3 +93,5 @@ No manuscript mathematical error is established by these sources. The current tr
 ## Executable evidence requirements
 
 Every owned implementation root and the dedicated audit must pass fresh strict compilation. Reused inputs require the common exact source/configuration/import/output qualification. The audit must inspect every actual-origin declaration, including private and generated declarations, permit only propext, Classical.choice and Quot.sound recursively, verify every required public head's visibility/origin/kind, print full public types and relevant definition bodies, and include each new record's constructor type. Exact source, command, receipt and output bytes must be preserved. Cache hits or this source review alone are not mathematical publication acceptance.
+
+The exact established-theorem reuse path and the remaining relative native-chart interface obligations are recorded in `completed-zero-reuse-review.md`. This is a roadmap, not a claim that those missing adapters have been proved.
