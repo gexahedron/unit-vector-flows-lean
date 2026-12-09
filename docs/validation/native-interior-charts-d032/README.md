@@ -17,28 +17,39 @@ of the inherited analytic or topological proofs.
 
 ## Current status
 
-The action remains **Open** and PR #160 remains a draft. Four of eighteen
-implementation roots have now passed fresh strict checks: `LocalDimension`,
-`StratumTransport`, `OpenChart`, and `ChartIndex`. Fourteen implementations
-and the strengthened exhaustive audit still require completed acceptance.
-The two separately checked prerequisites do not increase that owned-root count.
-`BaseForwardPhysicalCore` has also completed the first compiler invocation of
-the separate six-root batch, with independently reviewed direct evidence.
-That batch's complete inherited-input postcheck remains pending; its early
-individual result does not claim that the six-root batch is accepted.
-The first hosted full build stopped in `AuditD032` on a declaration-kind
-expectation for a proposition-valued instance, before any fresh owned-root
-phase began. The narrow inventory/body-kind correction is recorded below;
-the failed run contributes no fresh-root acceptance.
+The action remains **Open** and PR #160 remains draft while independent
+mathematical and original-contract acceptance is completed. Corrected hosted
+run `48373133683/1` has now succeeded: all eighteen implementation roots and
+`AuditD032` passed fresh checks with warnings treated as errors. The separate
+actual-record review verified all 114 physical compiler companions, all 42
+owned-import edges and 1,178 input-hash bindings, with stable inputs and no
+cross-root conflicts. Every implementation log is empty; the complete audit
+log is retained and matches its original receipt.
 
-The latest `ChartIndex` success, its exact compiler receipt, six output
-companions, original log, source, driver and sealed dependency database are
-preserved in `progress-chart-index-bounded-1796838442383016888.tar.gz`, SHA256
-`db855097e02495299eb9d8329ad8317932e63f000b563c39fde9df7c6ae0e61b`.
-This is one-root progress within the reviewed old dependency context. The
-separate newer class-fibre context must not be mixed into it. Hosted validation
-of all eighteen implementations plus the corrected audit remains the primary
-path to complete action acceptance.
+The authenticated original artifact is `16327771620`, 11,379,747 bytes,
+SHA256 `5682c8cc91fc38fb4d98608f803addcac1b4462bfecb44eac92a42d166584040`.
+Its actual checked PR integration is
+`a00ab7760efa6ae715e366a0757c2ba2f44e5018`, with base
+`53cb74c56ca869acc0db338fcf8856d998e4b278` and fixed contribution head
+`e0c40ba3bd9495f53750c074550e77c5d20307a0`. Later source integrations are
+recorded separately and do not relabel that compiler execution.
+
+The exact original ZIP is preserved in two ordered parts under
+`blueprint/evidence/native-interior-charts-d032/scoped-success-48373133683-1/`,
+together with the provider identities, complete raw compiler records, full
+emitted public types and contract bodies, origin/declaration audit and
+receiver receipts. Hosted receiver `48386369414/2` and the separate local
+verification produced identical fourteen readable payloads. Their reports
+differ only in hashes of separately captured provider metadata, both retained.
+The mathematical review of those actual statements and bodies remains a
+separate acceptance gate.
+
+The earlier four fully reviewed local roots, early BaseForward compiler pass,
+interrupted batches and failed audit-kind attempts are retained below as their
+original historical checkpoints. They are superseded for full owned-root
+compiler coverage by the successful hosted run, without changing any original
+record. The separately owned common compactness-selection action in PR #151
+remains Open, and all seven original prerequisites remain unchanged.
 
 ## Original contract
 
