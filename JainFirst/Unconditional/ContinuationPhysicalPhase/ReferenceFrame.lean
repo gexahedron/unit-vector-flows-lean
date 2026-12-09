@@ -36,6 +36,12 @@ set_option maxHeartbeats 4200000
 local notation "Point" => (ℝ × ℝ)
 local notation "IP" => 𝓘(ℝ, Point)
 
+private theorem reference_isOpen_openStrip : IsOpen openStrip :=
+  isOpen_Ioo.preimage continuous_snd
+
+private theorem reference_openStrip_subset_closedStrip : openStrip ⊆ closedStrip :=
+  fun _ hz ↦ Ioo_subset_Icc_self hz
+
 section Reference
 
 variable {E H M A : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -57,11 +63,12 @@ theorem contDiffOn_referenceTubeAmbientVertical :
   have ht : ContDiffOn ℝ ∞ (fun p : Point × E ↦ i (S.tube p))
       (openStrip ×ˢ ball 0 S.radius) :=
     (i.contMDiff.comp_contMDiffOn
-      (S.tube_smooth.mono (prod_mono openStrip_subset_closedStrip Subset.rfl))).contDiffOn
+      (S.tube_smooth.mono (prod_mono reference_openStrip_subset_closedStrip Subset.rfl))).contDiffOn
   have hd : ContDiffOn ℝ ∞
       (fun p : Point × E ↦ fderiv ℝ (fun x : E ↦ i (S.tube (p.1, x))) p.2)
       (openStrip ×ˢ ball 0 S.radius) := by
-    simpa using ContDiffOn.fderiv_right (n := ∞) isOpen_ball (by simpa using ht)
+    simpa using ContDiffOn.fderiv_right (f := fun z x ↦ i (S.tube (z, x)))
+      (n := ∞) isOpen_ball (by simpa using ht)
   exact hd.comp (contDiffOn_id.prodMk contDiffOn_const)
     (fun z hz ↦ ⟨hz, mem_ball_self S.radius_pos⟩)
 
@@ -73,14 +80,14 @@ theorem referenceTubeAmbientVertical_apply {z : Point} (hz : z ∈ openStrip) (v
   have hball : (0 : E) ∈ ball 0 S.radius := mem_ball_self S.radius_pos
   have ht : ContMDiffAt 𝓘(ℝ, Point × E) I ∞ S.tube (z, 0) :=
     ((S.tube_smooth.mono
-      (prod_mono openStrip_subset_closedStrip Subset.rfl)) (z, 0) ⟨hz, hball⟩).contMDiffAt
-        ((isOpen_openStrip.prod isOpen_ball).mem_nhds ⟨hz, hball⟩)
+      (prod_mono reference_openStrip_subset_closedStrip Subset.rfl)) (z, 0) ⟨hz, hball⟩).contMDiffAt
+        ((reference_isOpen_openStrip.prod isOpen_ball).mem_nhds ⟨hz, hball⟩)
   have hf : MDifferentiableAt 𝓘(ℝ, E) I (fun x : E ↦ S.tube (z, x)) 0 :=
     (ht.comp 0 (contDiffAt_const.prodMk contDiffAt_id).contMDiffAt).mdifferentiableAt
       (by simp)
   have he : (S.frame 0 z : E ≃L[ℝ] E) = S.tube_frame z 0 hball := by
     simpa using S.frame_eq_tubeFrame S.zero_mem_region
-      (openStrip_subset_closedStrip hz)
+      (reference_openStrip_subset_closedStrip hz)
   have hd := mfderiv_comp_apply (0 : E) (i.contMDiff.mdifferentiableAt (by simp)) hf v
   rw [mfderiv_eq_fderiv] at hd
   change referenceTubeAmbientVertical S i z v =
@@ -120,19 +127,19 @@ theorem contDiffOn_reference_longitudinal
   have hR : ContDiffOn ℝ ∞ R U :=
     contDiffOn_cobordismFixedBoundary_smoothLeftInverse.comp hV hVi
   have hu : ContDiffOn ℝ ∞ (i ∘ stripMap u.map) openStrip :=
-    (i.contMDiff.comp_contMDiffOn (u.smooth.mono openStrip_subset_closedStrip)).contDiffOn
+    (i.contMDiff.comp_contMDiffOn (u.smooth.mono reference_openStrip_subset_closedStrip)).contDiffOn
   have hdu : ContDiffOn ℝ ∞
       (fun z ↦ fderiv ℝ (i ∘ stripMap u.map) z (1, 0)) U :=
-    ((hu.fderiv_of_isOpen isOpen_openStrip (by simp)).clm_apply contDiffOn_const).mono hUi
+    ((hu.fderiv_of_isOpen reference_isOpen_openStrip (by simp)).clm_apply contDiffOn_const).mono hUi
   refine (hR.clm_apply hdu).congr ?_
   intro z hz
   have hbase : S.tube (q z, 0) = stripMap u.map z := by
     have hc : stripMap (S.map 0) (q z) = S.tube (q z, 0) := by
       simpa using S.stripMap_eq_tube S.zero_mem_region
-        (openStrip_subset_closedStrip (hqi hz))
+        (reference_openStrip_subset_closedStrip (hqi hz))
     exact hc.symm.trans (hcentre z hz)
-  have hud := ((u.smooth.mono openStrip_subset_closedStrip).contMDiffAt
-    (isOpen_openStrip.mem_nhds (hUi hz))).mdifferentiableAt (by simp)
+  have hud := ((u.smooth.mono reference_openStrip_subset_closedStrip).contMDiffAt
+    (reference_isOpen_openStrip.mem_nhds (hUi hz))).mdifferentiableAt (by simp)
   have hphys := mfderiv_comp_apply z (i.contMDiff.mdifferentiableAt (by simp)) hud (1, 0)
   rw [mfderiv_eq_fderiv] at hphys
   change fderiv ℝ (i ∘ stripMap u.map) z (1, 0) =
