@@ -171,3 +171,12 @@ This path does not change `ci.py fetch`'s existing workflow trust rule, import
 proof source files, confer mathematical acceptance, merge a contribution, or
 change billing/storage settings. Fresh owned-root checks, axiom audits and
 independent original-contract/evidence acceptance still apply.
+
+
+Long common CI builds send themselves `SIGTERM` after 255 minutes, with a
+30-second forced-kill fallback, before Actions' 270-minute step limit. This
+lets the unchanged common driver reap compiler process groups, finish its
+failure summary and `latest.json`, and release its lock. The later cache and
+checkpoint steps can then preserve successful dependency progress within the
+330-minute job budget, including when a root did not finish. A runner loss or
+an unresponsive process can still prevent those final steps.

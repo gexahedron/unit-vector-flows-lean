@@ -150,7 +150,10 @@ jobs:
         run: |
           args=()
           if [[ "$FRESH" == true ]]; then args+=(--fresh); fi
-          python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
+          # Stop before Actions' hard limit so common SIGTERM/finally cleanup
+          # reaps compiler groups and publishes latest.json for checkpointing.
+          timeout --signal=TERM --kill-after=30s 255m \
+            python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
             --jobs 1 --memory-mib 10000 "${args[@]}"
       - name: Preserve incremental progress, including failed builds
         if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true' && (env.REVIEWED_CHECKPOINT_RUN == '' || steps.reviewed-resume.outcome == 'success')
