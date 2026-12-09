@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Unconditional.ContinuationActualIndex.FiniteHInverseGaugeMapBudget
+public import JainFirst.Unconditional.ContinuationActualIndex.FiniteHReadoutTransport
 
 public import JainFirst.Unconditional.ContinuationEndJets.Interfaces
 public import JainFirst.Unconditional.ContinuationRemovable.FiniteNeckGauge
@@ -133,5 +134,124 @@ theorem exists_finiteNeckInverseGraph_ambient_firstJetBound_nonnegative
 /-- info: 'JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_finiteNeckInverseGraph_ambient_firstJetBound_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms exists_finiteNeckInverseGraph_ambient_firstJetBound_nonnegative
+
+open JainFirst.Floer.V4 JainFirst.NativeInterface.V2 FiniteHReadoutTransport
+
+/-- The bounded source-coordinate cap is independent of the original neck.
+The actual inverse centre, gauge clock, frame and their first-jet bounds are
+unchanged.  This allows the frozen state feature at cap `T + 1` and the joint
+neck feature at cap `|T| + 2` to be built before choosing one common tube
+radius, without identifying the two bounded clocks. -/
+theorem exists_physicalFeature_firstJetBound_of_actualBudgets_atCap
+    {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR)
+    (forward : Bool) {T : ℝ} (_hT : 0 ≤ T) {cap : ℝ} (hcap : 0 ≤ cap)
+    (u v : C(Square, M))
+    (hu : ContMDiffOn 𝓘(ℝ, Point) I ∞ (stripMap u) Floer.closedStrip)
+    (hV : ∀ z ∈ Floer.closedStrip, stripMap v z =
+      (finiteNeckInverseGraph W forward T (stripMap u) z).2)
+    (frame : CobordismFixedBoundaryAmbientFrame incl v)
+    (c : C(ChordInterval, ℝ))
+    (hc : ∀ s, c (stripParameter s) = continuationBoundedLength cap s)
+    (τ : C(Square, ℝ))
+    (hτ : ∀ q, τ q = (1 - (q.2 : ℝ)) *
+      JainFirst.Pairwise.NativeRelativeContinuationMoving.compactClock forward T q.1)
+    {Br Bv BF : ℝ} (hBr : 0 ≤ Br) (hBv : 0 ≤ Bv) (hBF : 0 ≤ BF)
+    (hrB : ∀ z ∈ Floer.closedStrip,
+      ‖fderivWithin ℝ (finiteNeckClockExtended forward T) Floer.closedStrip z‖ ≤ Br)
+    (hvB : ∀ z ∈ Floer.closedStrip,
+      ‖fderivWithin ℝ (fun w : Point ↦
+        incl (finiteNeckInverseGraph W forward T (stripMap u) w).2) Floer.closedStrip z‖ ≤ Bv)
+    (hFB : ∀ z ∈ Floer.closedStrip,
+      ‖fderivWithin ℝ (stripMap frame.matrix) Floer.closedStrip z‖ ≤ BF) :
+    let χ := clockedPhysicalFeature c τ (cobordismFixedBoundaryFeature incl v frame.matrix)
+    ContDiffOn ℝ ∞ (stripMap χ) Floer.closedStrip ∧
+      ∃ Bχ ≥ 0, ∀ z ∈ Floer.closedStrip,
+        ‖fderivWithin ℝ (stripMap χ) Floer.closedStrip z‖ ≤ Bχ := by
+  let time : C(Square, ℝ) :=
+    ⟨fun q ↦ (q.2 : ℝ), continuous_subtype_val.comp continuous_snd⟩
+  let length : C(Square, ℝ) := ⟨fun q ↦ c q.1, c.continuous.comp continuous_fst⟩
+  let x : C(Square, A) := ⟨incl ∘ v, (incl).contMDiff.continuous.comp v.continuous⟩
+  let base := cobordismFixedBoundaryFeature incl v frame.matrix
+  have ht : ContDiffOn ℝ ∞ (stripMap time) Floer.closedStrip :=
+    contDiff_snd.contDiffOn.congr fun z hz ↦
+      congrArg Subtype.val (projIcc_of_mem zero_le_one hz)
+  have hl : ContDiffOn ℝ ∞ (stripMap length) Floer.closedStrip := by
+    have hLength : stripMap length =
+        fun z : Point ↦ continuationBoundedLength cap z.1 := by
+      funext z
+      exact hc z.1
+    rw [hLength]
+    exact ((contDiff_continuationBoundedLength cap).comp
+      (contDiff_fst : ContDiff ℝ ∞ (Prod.fst : Point → ℝ))).contDiffOn
+  have hτOn : EqOn (stripMap τ) (finiteNeckClockExtended forward T) Floer.closedStrip := by
+    intro z hz
+    change τ (stripParameter z.1, chordParameter z.2) =
+      (1 - z.2) * JainFirst.Pairwise.NativeRelativeContinuationMoving.compactClock
+        forward T (stripParameter z.1)
+    rw [hτ, congrArg Subtype.val (projIcc_of_mem zero_le_one hz)]
+  have hτs : ContDiffOn ℝ ∞ (stripMap τ) Floer.closedStrip :=
+    (finiteNeckClockExtended_smooth forward T).contDiffOn.congr hτOn
+  have hτB : ∀ z ∈ Floer.closedStrip,
+      ‖fderivWithin ℝ (stripMap τ) Floer.closedStrip z‖ ≤ Br := by
+    intro z hz
+    rw [fderivWithin_congr' hτOn hz]
+    exact hrB z hz
+  have hv : ContMDiffOn 𝓘(ℝ, Point) I ∞ (stripMap v) Floer.closedStrip :=
+    (contMDiff_snd.comp_contMDiffOn
+      (finiteNeckInverseGraph_smooth W forward T hu)).congr hV
+  have hx : ContDiffOn ℝ ∞ (stripMap x) Floer.closedStrip :=
+    ((incl).contMDiff.comp_contMDiffOn hv).contDiffOn
+  have hxOn : EqOn (stripMap x)
+      (fun z : Point ↦ incl (finiteNeckInverseGraph W forward T (stripMap u) z).2)
+      Floer.closedStrip := fun z hz ↦ congrArg incl (hV z hz)
+  have hxB : ∀ z ∈ Floer.closedStrip,
+      ‖fderivWithin ℝ (stripMap x) Floer.closedStrip z‖ ≤ Bv := by
+    intro z hz
+    rw [fderivWithin_congr' hxOn hz]
+    exact hvB z hz
+  obtain ⟨Bt, hBt, htB⟩ :
+      ∃ B ≥ 0, ∀ z ∈ Floer.closedStrip,
+        ‖fderivWithin ℝ (stripMap time) Floer.closedStrip z‖ ≤ B := by
+    apply exists_continuationClock_firstJetBound_of_affineTails _
+      ht 0 0 0 1 0 1 <;> intro z hz _ <;>
+      simp only [time, stripMap, ContinuousMap.coe_mk, zero_add, one_mul] <;>
+      exact congrArg Subtype.val (projIcc_of_mem zero_le_one hz)
+  obtain ⟨Bl, hBl, hlB⟩ :
+      ∃ B ≥ 0, ∀ z ∈ Floer.closedStrip,
+        ‖fderivWithin ℝ (stripMap length) Floer.closedStrip z‖ ≤ B := by
+    apply exists_continuationClock_firstJetBound_of_affineTails _
+      hl (-(cap + 1)) (cap + 1) (-(cap + 1)) 0 (cap + 1) 0
+    · intro z _ hs
+      change c (stripParameter z.1) = -(cap + 1) + 0 * z.2
+      calc
+        _ = continuationBoundedLength cap z.1 := hc z.1
+        _ = -(cap + 1) := continuationBoundedLength_left_const
+          (R := cap) (s := z.1) hcap hs
+        _ = _ := by ring
+    · intro z _ hs
+      change c (stripParameter z.1) = (cap + 1) + 0 * z.2
+      calc
+        _ = continuationBoundedLength cap z.1 := hc z.1
+        _ = cap + 1 := continuationBoundedLength_right_const
+          (R := cap) (s := z.1) hcap hs
+        _ = _ := by ring
+  obtain ⟨Bxf, hBxf, hxf⟩ := exists_nativeContinuation_prodMk_firstJetBound
+    x frame.matrix hx frame.matrix_smooth hBv hBF hxB hFB
+  obtain ⟨Bb, hBb, hbB⟩ := exists_nativeContinuation_prodMk_firstJetBound
+    time (x.prodMk frame.matrix) ht (hx.prodMk frame.matrix_smooth) hBt hBxf htB hxf
+  have hb : ContDiffOn ℝ ∞ (stripMap base) Floer.closedStrip :=
+    ht.prodMk (hx.prodMk frame.matrix_smooth)
+  obtain ⟨Blp, hBlp, hlp⟩ := exists_nativeContinuation_prodMk_firstJetBound
+    length time hl ht hBl hBt hlB htB
+  obtain ⟨Btb, hBtb, htb⟩ := exists_nativeContinuation_prodMk_firstJetBound
+    τ base hτs hb hBr hBb hτB hbB
+  refine ⟨(hl.prodMk ht).prodMk (hτs.prodMk hb), ?_⟩
+  exact exists_nativeContinuation_prodMk_firstJetBound
+    (length.prodMk time) (τ.prodMk base)
+    (hl.prodMk ht) (hτs.prodMk hb) hBlp hBtb hlp htb
+
+/-- info: 'JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_physicalFeature_firstJetBound_of_actualBudgets_atCap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms exists_physicalFeature_firstJetBound_of_actualBudgets_atCap
 
 end JainFirst.Unconditional.ContinuationActualIndexAttachment
