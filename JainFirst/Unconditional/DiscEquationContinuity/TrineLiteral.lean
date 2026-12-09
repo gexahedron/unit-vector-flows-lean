@@ -91,6 +91,69 @@ theorem continuous_trineRestoredParameter
     (hValue.prodMk ((hDs.prodMk (hDt.prodMk hD0)).prodMk
       (hO.comp continuous_subtype_val)))
 
+set_option diagnostics true in
+/-- Internal comparison with the coefficient regularity proofs kept as
+parameters, so the substantial readback proof does not normalize their
+concrete retained-world constructions. -/
+private theorem trineEquation_eq_banach_of_contDiff
+    (hW : W.PhysicalDomains)
+    (Y : Pos → Point →ᵇ Bkg) (O : Pos → StripLp (E := Fibre) 4)
+    {U : Set Bkg} (hU : IsOpen U)
+    (hG : ContDiffOn ℝ ∞ (trineFixedPhysicalPrincipal j)
+      (U ×ˢ ball (0 : Fibre) W.radius))
+    (hZ : ContDiffOn ℝ ∞ (trineFixedPhysicalZeroth j)
+      (U ×ˢ ball (0 : Fibre) W.radius))
+    (a : (D).gauge.neighborhood) (u : Source)
+    (hY : ∀ z ∈ Floer.closedStrip,
+      Y a.val z = trineActualScaledBackground W j node a.val.val a.val.property z)
+    (hO : O a.val = trineFlatOffset W j node a.val.val a.val.property)
+    (hu : (D).source a u ∈ (W.trineMeasured j.1 side j.2.2 node a.val.val a.val.property).region)
+    (hDomain : ((trineRestoredParameter W j node hδ hεL hπ a₀ Y O a,u) : Params × Source) ∈
+      restoredParameterDomain (X := Source) (Z := Bkg) (V := Fibre) U W.radius) :
+    let hHad := contDiffOn_fiberHadamardFactor hU isOpen_ball
+      (convex_ball (0 : Fibre) W.radius) (mem_ball_self W.radius_pos) hZ
+    flatEquation (E := Fibre) (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a u =
+      restoredBanachEquation (X := Source) (Z := Bkg) (V := Fibre)
+        (trineFixedPhysicalPrincipal j)
+        (fiberHadamardFactor (trineFixedPhysicalZeroth j)) U W.radius
+        hG.continuousOn hHad.continuousOn
+        ((trineRestoredParameter W j node hδ hεL hπ a₀ Y O a,u) : Params × Source) := by
+  run_tac Lean.logInfo m!"trine literal core: proof entered"
+  dsimp only
+  let p : Params := trineRestoredParameter W j node hδ hεL hπ a₀ Y O a
+  let hHad := contDiffOn_fiberHadamardFactor hU isOpen_ball
+    (convex_ball (0 : Fibre) W.radius) (mem_ball_self W.radius_pos) hZ
+  have hm := NativeTrineRestoredEquation.equation_ae
+    (A := Params) (X := Source) (Z := Bkg) (V := Fibre)
+    (fun p : Params ↦ p.1) (fun p ↦ p.2.1)
+    (fun p ↦ p.2.2.1.1) (fun p ↦ p.2.2.1.2.1) (fun p ↦ p.2.2.1.2.2)
+    (fun p ↦ p.2.2.2) (trineFixedPhysicalPrincipal j)
+    (fiberHadamardFactor (trineFixedPhysicalZeroth j)) U W.radius
+    hG.continuousOn hHad.continuousOn p u hDomain
+  have he := trineFlatEquation_ae (X := Source)
+    W j node hεL hπ hW a.val.property ((D).source a) u hu
+  run_tac Lean.logInfo m!"trine literal core: both equation readbacks constructed"
+  apply Lp.ext
+  filter_upwards [he,hm,readers_ae (E := Fibre)
+    (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a u,Floer.openStrip_ae]
+    with z hez hmz hjz hz
+  have hValue := valueReader_eq (E := Fibre)
+    (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a u (Ioo_subset_Icc_self hz)
+  have hBg := hY z (Ioo_subset_Icc_self hz)
+  change flatEquation (E := Fibre) (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a u z = _ at hez
+  change (restoredBanachEquation (X := Source) (Z := Bkg) (V := Fibre)
+    (trineFixedPhysicalPrincipal j) (fiberHadamardFactor (trineFixedPhysicalZeroth j))
+    U W.radius hG.continuousOn hHad.continuousOn (p,u)) z =
+      O a.val z + dsReader (E := Fibre)
+        (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a u z +
+      trineFixedPhysicalPrincipal j (Y a.val z,valueReader (E := Fibre)
+        (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a u z)
+        (dtReader (E := Fibre) (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a u z) +
+      fiberHadamardFactor (trineFixedPhysicalZeroth j) (Y a.val z,valueReader (E := Fibre)
+        (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a u z)
+        (d0Reader (E := Fibre) (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a u z) at hmz
+  rw [hez,hmz,hO,hBg,hValue,hjz.1,hjz.2.1,hjz.2.2]
+
 set_option maxHeartbeats 12800000 in
 set_option diagnostics true in
 /-- On the original retained region the smooth Banach model is exactly
@@ -121,46 +184,13 @@ theorem trineEquation_eq_banach
       g (fiberHadamardFactor f) U W.radius
       hg.continuousOn hh.continuousOn
         ((trineRestoredParameter W j node hδ hεL hπ a₀ Y O a,u) : Params × Source) := by
-  let p : Params := trineRestoredParameter W j node hδ hεL hπ a₀ Y O a
-  let g : Bkg × Fibre → Fibre →L[ℝ] Fibre := trineFixedPhysicalPrincipal j
-  let f : Bkg × Fibre → Fibre := trineFixedPhysicalZeroth j
-  have hg : ContDiffOn ℝ ∞ g (U ×ˢ ball (0 : Fibre) W.radius) :=
-    (trineFixedCoefficients_contDiff j).1.mono hCylinder
-  have hf : ContDiffOn ℝ ∞ f (U ×ˢ ball (0 : Fibre) W.radius) :=
-    (trineFixedCoefficients_contDiff j).2.mono hCylinder
-  have hh : ContDiffOn ℝ ∞ (fiberHadamardFactor f) (U ×ˢ ball (0 : Fibre) W.radius) :=
-    contDiffOn_fiberHadamardFactor hU isOpen_ball (convex_ball (0 : Fibre) W.radius)
-    (mem_ball_self W.radius_pos) hf
-  change flatEquation (E := Fibre) (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a u =
-    restoredBanachEquation (X := Source) (Z := Bkg) (V := Fibre)
-      g (fiberHadamardFactor f) U W.radius hg.continuousOn hh.continuousOn (p,u)
-  have hm := NativeTrineRestoredEquation.equation_ae
-    (A := Params) (X := Source) (Z := Bkg) (V := Fibre)
-    (fun p : Params ↦ p.1) (fun p ↦ p.2.1)
-    (fun p ↦ p.2.2.1.1) (fun p ↦ p.2.2.1.2.1) (fun p ↦ p.2.2.1.2.2)
-    (fun p ↦ p.2.2.2) g (fiberHadamardFactor f) U W.radius
-    hg.continuousOn hh.continuousOn p u hDomain
-  have he := trineFlatEquation_ae (X := Source)
-    W j node hεL hπ hW a.val.property ((D).source a) u hu
-  apply Lp.ext
-  filter_upwards [he,hm,readers_ae (E := Fibre)
-    (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a u,Floer.openStrip_ae]
-    with z hez hmz hjz hz
-  have hValue := valueReader_eq (E := Fibre)
-    (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a u (Ioo_subset_Icc_self hz)
-  have hBg := hY z (Ioo_subset_Icc_self hz)
-  change flatEquation (E := Fibre) (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a u z = _ at hez
-  change (restoredBanachEquation (X := Source) (Z := Bkg) (V := Fibre)
-    g (fiberHadamardFactor f) U W.radius
-    hg.continuousOn hh.continuousOn (p,u)) z =
-      O a.val z + dsReader (E := Fibre)
-        (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a u z +
-        g (Y a.val z,valueReader (E := Fibre)
-          (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a u z)
-          (dtReader (E := Fibre) (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a u z) +
-        fiberHadamardFactor f (Y a.val z,valueReader (E := Fibre)
-          (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a u z)
-          (d0Reader (E := Fibre) (Q := fun b : Pos ↦ SectionAt b) (a₀ := a₀) D a u z) at hmz
-  rw [hez,hmz,hO,hBg,hValue,hjz.1,hjz.2.1,hjz.2.2]
+  run_tac Lean.logInfo m!"trine literal wrapper: proof entered"
+  dsimp only
+  have h := trineEquation_eq_banach_of_contDiff W j node hδ hεL hπ a₀ hW Y O hU
+    ((trineFixedCoefficients_contDiff j).1.mono hCylinder)
+    ((trineFixedCoefficients_contDiff j).2.mono hCylinder)
+    a u hY hO hu hDomain
+  run_tac Lean.logInfo m!"trine literal wrapper: core application constructed"
+  exact h
 
 end JainFirst.Unconditional.DiscEquationContinuity

@@ -453,3 +453,84 @@ field is weakened. The new source still requires its own actual successful
 fresh compilation and complete independent evidence review. The run-9 packet
 remains rejected, as recorded separately in
 [independent-failed-run9-rejection.json](independent-failed-run9-rejection.json).
+
+The immutable published source for this exact reviewed local allowance is
+`abec82463fffa4b750ec135396129314d3928383`, tree
+`01a5ddcd0e2192466230fe6f872960e0cf4dc002`, with sole parent
+`9f6196950a344f1f999cefb3bd05256a9c1e780d`. I independently read these
+Git objects and confirmed the TrineLiteral digest above. Among the eighteen
+implementation, configuration and control files, the one-line local allowance
+is the sole difference from the parent; all mathematical statement and proof
+bytes are unchanged. The
+[source preflight](source-preflight-abec8246.json) records every exact file hash,
+the unchanged complete original action and all matching review pins. This
+binds the source review to the published source without granting acceptance
+before its own fresh compiler and exhaustive audit evidence is available.
+
+## Diagnostic location clarification after run 10
+
+Run `48193854947` exhausted the finite 12,800,000 allowance after 190 seconds,
+again reporting weak-head normalization at TrineLiteral line 123, column 86.
+Checking the actual source column shows that position is the `by` token. My
+earlier description of the run-9 failure as a final theorem-header parameter
+failure was therefore an inference, not established by the diagnostic. The
+location can also arise during comparison of the completed tactic proof.
+
+The larger run did not increase the `trineRestoredParameter` or frame-unfolding
+counts; topology/instance comparisons increased instead, including
+`TopologicalSpace.induced` definitional-equality counts from 2,891 to 5,577.
+Those observations motivate factoring the coefficient-smoothness proofs out
+of the large concrete proof. They do not determine the exact failing phase
+without further localized diagnostics. No further heartbeat escalation is
+being inferred from them. The unchanged evidence validator rejects the actual
+run-10 packet as an unsuccessful workflow; no strict fresh-root receipts exist.
+
+## Explicit regularity proofs in the private trine comparison
+
+I independently reviewed the structural TrineLiteral repair after exact source
+`abec82463fffa4b750ec135396129314d3928383`. The reviewed file SHA-256 is
+`1c27bc7c582a8b1a3d6813964a5c5fd72ad0fa26eeb6cec560d442e274b26e57`.
+Mechanical comparison confirms that the complete public
+`trineEquation_eq_banach` statement is byte-identical to that source and the
+public declaration list is unchanged.
+
+The substantial almost-everywhere comparison is factored into the private
+theorem `trineEquation_eq_banach_of_contDiff`. Its `hG` and `hZ` parameters are
+the smoothness of exactly `trineFixedPhysicalPrincipal j` and
+`trineFixedPhysicalZeroth j` on the same `U`-by-radius cylinder. It retains
+the same `W.PhysicalDomains`, actual source frame, base scale, original source
+region, actual background equality, nonzero centre equality and model-domain
+condition. The only remaining proof-valued let in its conclusion constructs
+the Hadamard coefficient from `hZ`, just as in the successfully elaborated
+ordinary comparison theorem.
+
+I checked the helper proof against both the previous trine proof and
+`ordinaryFlatEquation_eq_model`: the model uses the same parameter projections,
+the native side uses the same `trineFlatEquation_ae`, and the pointwise step
+uses the same encoded s/t/zeroth reader identities and physical value reader.
+The full residual still contains `O a.val` and every ordered jet term. Equality
+of actual L4 elements still follows through `Lp.ext`; no coefficient, operator,
+norm, gauge, centre or equation is substituted.
+
+The unchanged public proposition is proved by applying this helper to precisely
+the two already available restrictions
+`(trineFixedCoefficients_contDiff j).1.mono hCylinder` and its second component.
+Thus the helper's two hypotheses do not become new public assumptions. The
+factoring avoids repeating those concrete regularity constructions throughout
+the large readback proof; whether it resolves the observed elaboration cost
+remains a question for the actual compiler.
+
+Four fixed information messages mark helper entry, completed equation
+readbacks, wrapper entry and completed helper application. They report proof
+progress only. The helper uses the existing finite 3,200,000 file allowance;
+the wrapper retains its prior finite 12,800,000 allowance. There is no further
+resource escalation or altered kernel/warning flag.
+
+All seventeen other owned source, control and configuration files and every
+independently reviewed pin remain unchanged. The exhaustive actual-origin
+Audit still imports all of TrineLiteral, so the new private helper and any
+generated declarations must appear in its originating inventory and recursive
+Std3 check. The nine origins and 44 required public heads remain fixed; actual
+private and aggregate counts must come from the new successful packet rather
+than a guessed previous total. This review approves mathematical fidelity of
+the exact structural change, not compiler or publication acceptance.
