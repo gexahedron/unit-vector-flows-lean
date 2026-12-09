@@ -94,7 +94,7 @@ jobs:
           gh api "/repos/gexahedron/unit-vector-flows-lean/actions/artifacts/$ORIGINAL_ARTIFACT_ID" > reception/incoming/artifact.json
           gh api "/repos/gexahedron/unit-vector-flows-lean/actions/runs/$PRODUCER_RUN_ID/attempts/$PRODUCER_ATTEMPT" > reception/incoming/run.json
           gh api "/repos/gexahedron/unit-vector-flows-lean/actions/runs/$PRODUCER_RUN_ID/attempts/$PRODUCER_ATTEMPT/jobs?per_page=100" > reception/incoming/jobs.json
-          gh api "/repos/gexahedron/unit-vector-flows-lean/actions/jobs/$PRODUCER_JOB_ID/logs" > reception/incoming/job.log
+          gh api --allow-escape-sequences "/repos/gexahedron/unit-vector-flows-lean/actions/jobs/$PRODUCER_JOB_ID/logs" > reception/incoming/job.log
           gh api "/repos/gexahedron/unit-vector-flows-lean/actions/artifacts/$ORIGINAL_ARTIFACT_ID/zip" > original-checkpoint.zip
           python - <<'PY'
           import hashlib, os, pathlib
