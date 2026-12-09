@@ -1,8 +1,8 @@
-name: Autonomous weights pinned cache check (6c82)
+name: Autonomous weights quiet cached check (6c82)
 
 on:
   push:
-    branches: ['evidence/autonomous-weights-6c82-cache-check']
+    branches: ['evidence/autonomous-weights-6c82-quiet-check']
     paths:
       - '.github/workflows/autonomous-weights-cached-check-6c82.yml'
       - 'tools/lean/autonomous_weights_cached_check_6c82.py'
@@ -13,12 +13,12 @@ permissions:
   actions: read
 
 concurrency:
-  group: autonomous-weights-cached-check-6c82
+  group: autonomous-weights-quiet-cached-check-6c82
   cancel-in-progress: false
 
 jobs:
   check:
-    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/evidence/autonomous-weights-6c82-cache-check' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/evidence/autonomous-weights-6c82-quiet-check' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     defaults:
@@ -81,7 +81,19 @@ jobs:
       - name: Run unchanged common incremental and fresh eight-root checks
         id: build
         timeout-minutes: 30
-        run: python3 tools/lean/ci.py build --plan .lean-ci/plan.json --fresh --jobs 1 --memory-mib 10000
+        run: |
+          set +e
+          python3 tools/lean/ci.py build --plan .lean-ci/plan.json --fresh --jobs 1 --memory-mib 10000 > ../autonomous-weights-build-console.log 2>&1
+          build_status=$?
+          set -e
+          python3 - "$build_status" ../autonomous-weights-build-console.log <<'PYRESULT'
+          import hashlib, json, pathlib, sys
+          console = pathlib.Path(sys.argv[2])
+          with console.open("rb") as stream:
+              digest = hashlib.file_digest(stream, "sha256").hexdigest()
+          print(json.dumps({"common_build_exit_code": int(sys.argv[1]), "console_bytes": console.stat().st_size, "console_sha256": digest, "raw_evidence": "unchanged common incremental, fresh-driver and all owned module logs are preserved in the checkpoint"}))
+          PYRESULT
+          exit "$build_status"
       - name: Package raw fresh evidence without the borrowed cache
         id: evidence
         if: always() && steps.build.outcome != 'skipped'
