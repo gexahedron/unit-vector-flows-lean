@@ -31,9 +31,9 @@ local notation "Square" => (ChordInterval × ChordInterval)
 
 variable {E H M A F : Type}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
+  [NormedAddCommGroup A] [NormedSpace ℝ A]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [ProperSpace (F × (Point →L[ℝ] F))]
   {form : SmoothTwoForm I M} {K : ContinuationData form}
   {lower upper : ChordInterval → Set M}

@@ -248,6 +248,17 @@ declarations to the identical product model and cylindrical target used
 by `ContinuationBreakingFrames.Paper`. Removing the two captured-variable
 notations does not change those types. Every bound predicate, both signs,
 the nine cases, original frame witnesses and all hypotheses are unchanged.
+The consumer's linter repair removes only the unused boundaryless-model
+and finite-dimensional-ambient instances from its section variables. Both
+corollary proof bodies and conclusions are unchanged; their logical
+threshold operations do not require those extra geometric assumptions.
+This does not strengthen any premise of the original paper statement.
+
+The authenticated hosted `5b234` packet was inspected for the final
+assembly: `Main.lean` at the hash below passed with stable inputs. The
+then-current consumer failed only those unused-instance lints. The revised
+consumer and exhaustive audit still require their fresh successful run;
+this source review does not itself constitute final acceptance.
 
 SHA-256 values at this checkpoint:
 
@@ -259,7 +270,7 @@ SHA-256 values at this checkpoint:
 | `Frame.lean` | `5658396fe1c8bf1f8ceb1fb912111bd4bd885113e173c2bcb9a1e58f00ad8458` |
 | `Norm.lean` | `c150b05b269ea0fcccf8d400fa6cfe314691117cf6c85fdbc59a5f00ee4843e9` |
 | `Main.lean` | `0dd114746ea21f9bf57e8de8d90a397a4bbbd79bdfcceb1bcceb4a2fe98e0374` |
-| `Consumer.lean` | `63a864cbe3c53554eddfb0ed5c12a2768a87e4ada2bc75acaa94c1841f8699dd` |
+| `Consumer.lean` | `cf8cd20786a0f597a3d40748d25919b49fcfa8336e00421115a7cd07f66695c6` |
 | `Window.lean` | `6d39e20838bb1d0615b0a7e5fcbd53b16ec1e733ec39de7260b529b6fc4be209` |
 
 Subsequent source changes need review against this checkpoint; these hashes

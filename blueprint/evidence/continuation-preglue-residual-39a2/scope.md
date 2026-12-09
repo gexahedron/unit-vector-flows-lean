@@ -88,3 +88,19 @@ The bounded original packet is preserved under `diagnostic-8a43/`.
 Consumer and Audit have not yet passed. Independent complete source review
 continues to find no manuscript or original-contract mismatch; final
 compiler/audit/original-artifact acceptance remains pending.
+
+## Ten-root hosted checkpoint
+
+[Run 48246471134](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48246471134)
+checked exact source `5b234e24444658770fbecf57268788764d5467c2`. Main and
+all nine supporting roots passed fresh strict checking, with stable inputs
+and all sixty compiled companions. Thus the original all-nine paper theorem
+has a genuine compiler pass. Consumer failed only the unused-section-instance
+linter for `I.Boundaryless` and `FiniteDimensional ℝ A`; the repair removes
+those unnecessary declarations while leaving both conclusions and proof
+bodies unchanged. It strengthens the generic corollaries and preserves the
+original application. Warnings as errors and every audit gate remain enabled.
+The original provider ZIP digest is
+`a87df23dbe459521d154924895273919c40846982e9539fa67e58bef17b9bda1`.
+The exhaustive Audit was blocked; complete twelve-root and independent
+original-artifact acceptance are still pending.

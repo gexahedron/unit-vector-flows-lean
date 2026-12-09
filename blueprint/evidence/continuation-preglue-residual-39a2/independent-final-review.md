@@ -35,7 +35,7 @@ preglue, frames, phase, and correction family must be retained.
 
 ### Quantifiers and the literal equation
 
-`Main.ResidualDecay` has the order
+`ResidualDecay` in `Main.lean` has the order
 
 ```text
 for the supplied T:
@@ -44,7 +44,7 @@ for the supplied T:
       norm ((T.frames R hR).sectionMap 0) ≤ C * exp (-(κ * R)).
 ```
 
-`Consumer.CentreEstimate` converts this to an explicit real threshold
+`CentreEstimate` in `Consumer.lean` converts this to an explicit real threshold
 `R₀ ≥ T.start`, followed by `∀ R ≥ R₀` and `∀ hR : T.start ≤ R`.
 This establishes the requested nonnegative constant, with the stronger
 strict positivity available upstream. The proof takes `max T.start R₁`,
@@ -220,7 +220,8 @@ compared with its exact proof blob and the unchanged inherited source at
 the initial review baseline `804bd3bf...`. This guards against changing a
 source-selection premise while retaining the same theorem names.
 
-The native-cache checks establish a closed inherited source graph, locked
+The native-cache checks recompute the exact inherited dependency closure
+from all seven declared roots, verify a closed inherited source graph, locked
 package revisions, the exact `lake --no-build --rehash --wfail` command,
 complete inherited companions, stable borrowed files, and no owned cached
 companions. These records are interpreted through the separately pinned
@@ -232,7 +233,9 @@ independent local binary replay.
 Every owned receipt must have the exact common fresh command with warnings
 as errors, the pinned compiler, stable source/import hashes, all six fresh
 companions, and a matching raw log. Owned imports must use the earlier fresh
-owned outputs. The final Audit must independently reconcile each public row,
+owned outputs. Every directly imported inherited project module must have
+all six qualified companions in the compiler input receipt. The final Audit
+must independently reconcile each public row,
 contract body, actual-origin declaration row, per-origin summary, and total.
 The 58-head inventory is separately enumerated in the reviewer rather than
 accepted from the artifact's own count.
@@ -301,6 +304,48 @@ independently reviewed verifier pins. All executable gates are unchanged.
 Run `48244323802`, job `148098913419`, was still in strict checks when this
 source addendum was written. Earlier partial passed roots are not combined
 into a final acceptance claim.
+
+### Main elaboration repair for snapshot `5b234e24`
+
+The next reported proof snapshot is
+`5b234e24444658770fbecf57268788764d5467c2`. I independently inspected its
+Main repair against `8a43a9a3` and the inherited
+`ContinuationBreakingFrames/Paper.lean` declarations. The repaired Main
+source has SHA-256
+`0dd114746ea21f9bf57e8de8d90a397a4bbbd79bdfcceb1bcceb4a2fe98e0374`.
+
+Four occurrences of the ambiguous `closedStrip` name in intermediate
+first-jet estimates now explicitly name `Floer.closedStrip`, the same
+domain used by the original tail and splice theorems. The moving variable
+declarations write out the original product model and
+`CobordismFixedBoundaryAmbient (D → UnitSphere)` instead of referring to
+local notation that captured an inaccessible section variable. Those
+literal types agree with the inherited `RetainedMovingBreakingFrames`
+interface. No theorem conclusion, logical assumption, branch, family
+parameter, endpoint, or weight was changed.
+
+The prior `8a43a9a3` hosted run subsequently reached nine passed supporting
+roots, but Main failed and Consumer/Audit were blocked. A focused local
+check of the repaired Main ended with resource exit 247 and an empty log;
+this is not an elaboration verdict. Complete fresh hosted elaboration and
+the actual Audit transcript remain required.
+
+### Consumer unused-instance repair
+
+Hosted run `48246471134` subsequently passed Main and all nine supporting
+implementation roots. Consumer failed the unchanged warnings-as-errors
+gate because `[I.Boundaryless]` and `[FiniteDimensional ℝ A]` were unused
+section instances in its two corollaries; Audit was consequently blocked.
+I independently inspected the diagnostic and the repair with source SHA-256
+`cf8cd20786a0f597a3d40748d25919b49fcfa8336e00421115a7cd07f66695c6`.
+
+The repair removes exactly those two unused declarations from Consumer's
+variable header. `CentreEstimate`, both corollary conclusions, and both
+proof bodies are unchanged. The generic threshold and threshold-monotonicity
+corollaries now require fewer ambient assumptions; no residual bound or
+analytic step has been assumed or weakened. The original paper specialization
+is retained. The linter and warnings-as-errors gate remain enabled. This
+source assessment still awaits a complete fresh check and Audit transcript.
 
 ## Final determination
 

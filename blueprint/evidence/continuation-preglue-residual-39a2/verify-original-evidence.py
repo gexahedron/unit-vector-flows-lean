@@ -411,6 +411,15 @@ class Review:
         self.check(graph["proof_commit"] == a.proof and graph["roots"] == INHERITED_ROOTS,
                    "Native source graph binding differs")
         self.check(bool(modules) and not any(m.startswith(PREFIX) for m in modules), "Owned or empty inherited source graph")
+        self.check(set(INHERITED_ROOTS) <= set(modules), "An inherited qualification root is absent")
+        reachable, pending = set(), list(INHERITED_ROOTS)
+        while pending:
+            module = pending.pop()
+            if module in reachable:
+                continue
+            reachable.add(module)
+            pending.extend(modules.get(module, {}).get("project_imports", []))
+        self.check(reachable == set(modules), "Inherited graph differs from its declared-root dependency closure")
         lock = self.read("source/lake-manifest.json")
         self.check(graph["packages"] == [{"name": p["name"], "revision": p["rev"]} for p in lock["packages"]],
                    "Native graph packages differ from original lock")
@@ -502,12 +511,19 @@ class Review:
             imports = row["imports_sha256"]
             self.check(bool(imports), "Missing fresh import receipt: " + module)
             body = self.files["source/" + path + ".lean"].decode()
-            direct_owned = set(re.findall(r"^(?:public\s+)?import\s+(?:all\s+)?(" + re.escape(PREFIX) + r"[A-Za-z]+)\s*$", body, re.M))
+            direct_project = set(re.findall(r"^(?:public\s+)?import\s+(?:all\s+)?"
+                r"(JainFirst(?:\.[A-Za-z_][A-Za-z_0-9']*)*)\s*$", body, re.M))
+            direct_owned = direct_project & OWNED
             self.check(direct_owned <= passed, "Owned import was not freshly checked first: " + module)
             for dependency in direct_owned:
                 stem = self.run + "/strict/" + dependency.replace(".", "/")
                 self.check(all(imports.get(stem + ext) == outputs.get(stem + ext) and stem + ext in outputs for ext in PARTS),
                            "Owned import does not use all fresh companions: " + module + " -> " + dependency)
+            for dependency in direct_project - OWNED:
+                stem = self.run + "/strict/" + dependency.replace(".", "/")
+                self.check(all(stem + ext in self.borrowed and
+                    imports.get(stem + ext) == self.borrowed[stem + ext]["sha256"] for ext in PARTS),
+                    "Direct inherited import omits a qualified companion: " + module + " -> " + dependency)
             for name, digest in imports.items():
                 self.check(re.fullmatch("[0-9a-f]{64}", digest) is not None, "Malformed imported-artifact digest")
                 if "/JainFirst/" in name or name.endswith("/JainFirst.olean"):
