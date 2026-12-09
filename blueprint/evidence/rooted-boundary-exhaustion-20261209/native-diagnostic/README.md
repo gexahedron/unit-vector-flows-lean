@@ -1,0 +1,11 @@
+# Native diagnostic evidence
+
+All four roots passed `tools/lean/ci.py`'s common `strict_check` in a fresh owned output namespace. Their source/import/compiler/log/output hashes are the actual checker receipts. Inherited inputs remained stable, and the borrowed namespace was cleaned. The single native worker has been released.
+
+[summary.json](summary.json) records the exact source hashes, compiler identity, four successful receipts and audit totals. [audit.json](audit.json) contains all six elaborated public type views, every actual-origin declaration and its recursive axiom closure, and the three origin totals. [files.json](files.json) hashes the bounded evidence files.
+
+[receipts.tar.gz](receipts.tar.gz) contains the original run plan/summary, `strict-results.json`, `strict-inherited.json`, all four logs, 21 successful existing-dependency receipts/logs, the initial post-copy compatibility inventory, exact owned source/configuration/manifest bytes, and the unchanged common checker and diagnostic producers. [archive-members.json](archive-members.json) hashes every member. Compiled binary outputs remain local and are represented here by their exact receipt hashes; no binary runtime is included.
+
+The source head recorded by that run is the dependency commit `51716c2e149f024459603d91325bdc99246f64f1`, **not** a commit containing these then-uncommitted four sources. Their exact bytes are bound by the plan, receipts and source hashes. The native toolchain is Lean4.36 on arm64 macOS. Its inherited private APFS CoW basis is **unqualified**; neither this build nor cache reuse grants qualified Linux, artifact, mathematical compactification or blueprint acceptance.
+
+The original given-disc basis had all three configuration files, all ten locked/tracked-clean packages and 3,779 cached source files matching before use. Twenty-one missing existing modules were checked sequentially in this private checkout. The initial compatibility inventory predates the two import-visibility repairs and four unused existential binder-name repairs. [final-source-closure.json.gz](final-source-closure.json.gz) rehashes the final 3,804-source closure: all 3,800 non-owned files are unchanged, and the four owned hashes match the successful receipts. This is a byte fingerprint, not acceptance.
