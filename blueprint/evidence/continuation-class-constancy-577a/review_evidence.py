@@ -1,0 +1,639 @@
+#!/usr/bin/env python3
+"""Independent acceptance of the bounded continuation-class CI evidence.
+
+No producer Python is imported or executed, no compiler is launched, and no
+archive is extracted. Inputs must include the original GitHub artifact ZIP and
+separately obtained official workflow-run/artifact metadata. The trusted local
+Git object database supplies exact source bytes. The separately authored
+mathematical review is bound to the compiled sources, not treated as a build.
+
+Example:
+  python3 review_evidence.py --repo REPO --artifact ARTIFACT.zip \
+    --run-json RUN.json --artifact-json ARTIFACT.json --commit SHA \
+    --base BASE --run-id ID --attempt 1 --review mathematical-review.md \
+    --output independent-acceptance.json
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import hashlib
+import io
+import json
+from pathlib import Path, PurePosixPath
+import re
+import stat
+import subprocess
+import sys
+import tarfile
+import zipfile
+
+ACTION = "transverse-test-image--continuation-class-local-constancy"
+REPOSITORY = "gexahedron/unit-vector-flows-lean"
+BRANCH = "codex/continuation-class-local-constancy-20261209-577a"
+WORKFLOW = ".github/workflows/continuation-class-constancy-577a.yml"
+EVIDENCE = "blueprint/evidence/continuation-class-constancy-577a/"
+CONTRIBUTION = "ci/lean/contributions/continuation-class-constancy-20261209-577a.json"
+OLD = "JainFirst.Unconditional.ContinuationNativeClassLocalConstancy."
+NEW = "JainFirst.Unconditional.ContinuationClassLocalConstancy."
+ORIGINS = [OLD + x for x in (
+    "Radial", "Class", "RegularWitnessRegion", "RegularWitnessClass",
+    "RegularWitnessReadback", "RegularWitnessMoving",
+)] + [NEW + x for x in ("Topology", "Main", "Consumer")]
+AUDIT = NEW + "Audit"
+ROOTS = sorted(ORIGINS + [AUDIT])
+COMPANIONS = (".olean", ".olean.private", ".olean.server", ".ilean", ".ir", ".ir.sig")
+AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+CONFIGS = ("lean-toolchain", "lakefile.toml", "lake-manifest.json")
+TOOLS = ("tools/lean/ci.py", "tools/lean/lean_gate.py",
+         "tools/lean/continuation_class_constancy_577a_evidence.py", WORKFLOW)
+UNCHANGED = dict(zip(ORIGINS[:6], (
+    "65c2d78b8aa76afb70139b6ee78d032819546a4d3b322e2929594c0c186d99b1",
+    "489d9b797a053a12aa5ef326ce329c12a6beac9f914d4801b82a997cb18e4f69",
+    "469ba9b6a0140abf1b2895bc3fa9159378190de37c22a7eb2cbb679700bd9aba",
+    "ea666fdaa3ee5e37f118dbbcc82e4d563fe502e4fedf4c302a276b5ebdbe11f2",
+    "b33764cad59b44e1c1b505ea15cb4257fed7625490d2b6f32445120e3cea8c21",
+    "d843d4e38202734dc2772924972568bc5ecb5770c9ef3b84238ace41394bf0a4",
+)))
+HEAD_GROUPS = (
+    ("radial_mem_region", "exists_radial_native_homotopy"),
+    ("signedSquareClass_eq_of_regional_native_readout",),
+    ("exists_native_neighborhood_of_retained_regular_witness",),
+    ("exists_native_signedClass_neighborhood_of_regularAt",),
+    ("exists_native_polygonClass_neighborhood_of_regularAt",
+     "exists_native_coefficientView_class_neighborhood_of_regularAt"),
+    ("exists_retainedK_coefficientClass_neighborhood_of_regularAt",),
+    ("nativeTopology", "NativeClassLocallyConstant",
+     "nativeClassLocallyConstant_of_neighborhoods", "locallyConstant_of_continuous_native_readout",
+     "nativeClassLocallyConstant_restrict", "nativeClassLocallyConstant_indexOne",
+     "fixedPair_polygonClass_locallyConstant"),
+    ("PaperClassLocallyConstant", "paperClassLocallyConstant_of_same_regularMember",
+     "same_selected_parameter_has_localConstant_classes"),
+    ("HasRetainedIndexOneWitness", "original_fixedPair_indexOne_fibre",
+     "exists_original_regular_parameter_with_class_constancy",
+     "original_selected_moving_indexOne_fibre", "original_selected_moving_full_readback"),
+)
+DEFINITIONS = {"nativeTopology", "NativeClassLocallyConstant",
+               "PaperClassLocallyConstant", "HasRetainedIndexOneWitness"}
+HEADS = {((OLD if i < 6 else NEW + ("Consumer." if i == 8 else "")) + name):
+         {"module": module, "kind": "definition" if name in DEFINITIONS else "theorem"}
+         for i, (module, names) in enumerate(zip(ORIGINS, HEAD_GROUPS)) for name in names}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def no_duplicate_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        require(key not in result, f"Duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def js(data):
+    return json.loads(data, object_pairs_hook=no_duplicate_keys)
+
+
+def read_json(path):
+    return js(path.read_bytes())
+
+
+def module_path(module):
+    return module.replace(".", "/") + ".lean"
+
+
+def safe_path(name, absolute=False):
+    p = PurePosixPath(name)
+    require(isinstance(name, str) and name and "\\" not in name and "\0" not in name
+            and p.is_absolute() == absolute and str(p) == name and ".." not in p.parts,
+            f"Unsafe or noncanonical path: {name!r}")
+    return p
+
+
+def hash_string(value):
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+
+def git(repo, *args):
+    return subprocess.check_output(["git", *args], cwd=repo)
+
+
+def frozen(repo, commit, path):
+    return git(repo, "show", f"{commit}:{path}")
+
+
+def official_metadata(args):
+    run, artifact = read_json(args.run_json), read_json(args.artifact_json)
+    expected_name = f"continuation-class-constancy-577a-{args.run_id}-{args.attempt}"
+    if "artifacts" in artifact:
+        matches = [a for a in artifact["artifacts"] if a.get("name") == expected_name]
+        require(len(matches) == 1, "Official artifact list does not identify exactly one packet")
+        artifact = matches[0]
+    require(run["id"] == args.run_id and run["run_attempt"] == args.attempt,
+            "Official run/attempt differs from the independently supplied identity")
+    require(run["head_sha"] == args.commit and run["head_branch"] == BRANCH
+            and run["repository"]["full_name"] == REPOSITORY
+            and run["event"] == "push" and run["path"].split("@", 1)[0] == WORKFLOW,
+            "Official run does not identify this exact source/branch/workflow/repository")
+    require(run["status"] == "completed" and run["conclusion"] == "success",
+            "Official workflow run has not completed successfully")
+    require(artifact["name"] == expected_name and artifact.get("expired") is False
+            and artifact["workflow_run"]["id"] == args.run_id
+            and artifact["workflow_run"]["head_sha"] == args.commit
+            and artifact["workflow_run"]["head_branch"] == BRANCH,
+            "Official artifact provenance does not match the requested run/source")
+    require(artifact["size_in_bytes"] == args.artifact.stat().st_size,
+            "Downloaded artifact size differs from official metadata")
+    require(hash_string(artifact.get("digest", "").removeprefix("sha256:"))
+            and artifact["digest"] == "sha256:" + sha(args.artifact.read_bytes()),
+            "Official artifact SHA-256 is missing or does not match the original ZIP")
+    return run, artifact
+
+
+def packet(args):
+    require(args.artifact.stat().st_size <= 132 * 1024**2, "Artifact ZIP exceeds bounded size")
+    with zipfile.ZipFile(args.artifact) as z:
+        infos = z.infolist()
+        require(len(infos) == 3 and {i.filename for i in infos} ==
+                {"evidence.tar.gz", "evidence.sha256", "manifest.json"},
+                "Outer ZIP must contain exactly the three original evidence files")
+        for i in infos:
+            safe_path(i.filename)
+            mode = i.external_attr >> 16
+            require(not i.is_dir() and not (i.flag_bits & 1)
+                    and stat.S_IFMT(mode) in (0, stat.S_IFREG), "Nonregular/encrypted ZIP entry")
+        require(sum(i.file_size for i in infos) <= 132 * 1024**2, "Oversize expanded ZIP")
+        compressed, sidecar, outer_manifest = (z.read(n) for n in
+            ("evidence.tar.gz", "evidence.sha256", "manifest.json"))
+    require(len(compressed) <= 128 * 1024**2, "Inner archive exceeds transfer budget")
+    require(sidecar.decode().strip() == sha(compressed) + "  evidence.tar.gz",
+            "Archive checksum sidecar does not match complete compressed bytes")
+    contents, observed, total = {}, {}, 0
+    with tarfile.open(fileobj=io.BytesIO(compressed), mode="r:gz") as tar:
+        for member in tar:
+            safe_path(member.name)
+            require(member.isfile() and member.name not in observed, "Duplicate/nonregular tar member")
+            require(member.size >= 0, "Negative member size")
+            total += member.size
+            require(total <= 385 * 1024**2 and len(observed) < 200, "Tar exceeds bounded inventory")
+            stream = tar.extractfile(member)
+            require(stream is not None, "Missing tar member data")
+            h, size, chunks = hashlib.sha256(), 0, []
+            for block in iter(lambda: stream.read(1024 * 1024), b""):
+                h.update(block)
+                size += len(block)
+                if not member.name.startswith("run/strict/"):
+                    chunks.append(block)
+            require(size == member.size, "Truncated tar member")
+            observed[member.name] = {"sha256": h.hexdigest(), "bytes": size}
+            if chunks or size == 0:
+                contents[member.name] = b"".join(chunks)
+        # Tar iteration stops at its first end marker. Do not silently accept a
+        # second hidden archive or payload after that marker.
+        tail = tar.fileobj.read(10241)
+        require(len(tail) <= 10240 and not any(tail) and tar.fileobj.read(1) == b"",
+                "Unexpected payload after the tar end marker")
+    require(contents.get("manifest.json") == outer_manifest, "Inner and outer manifests differ")
+    manifest = js(outer_manifest)
+    observed.pop("manifest.json")
+    require(observed == manifest["files"], "Manifest is not the complete exact tar inventory")
+    require(manifest["uncompressed_bytes"] == sum(v["bytes"] for v in observed.values())
+            <= 384 * 1024**2, "Incorrect uncompressed byte total")
+    expected_sources = {"source/" + module_path(m) for m in ROOTS} | {
+        "source/" + p for p in (*CONFIGS, *TOOLS, CONTRIBUTION)}
+    expected_outputs = {"run/strict/" + m.replace(".", "/") + ext
+                        for m in ROOTS for ext in COMPANIONS}
+    expected_run = {"run/" + x for x in
+                    ("plan.json", "summary.json", "strict-results.json", "strict-inherited.json")}
+    expected_run |= {"run/logs/" + x for x in
+                     ("incremental.log", "fresh-driver.log", *(m + ".log" for m in ROOTS))}
+    require(set(observed) == expected_sources | expected_outputs | expected_run,
+            "Packet has missing or extra source, receipt, log, or owned-output files")
+    return manifest, contents, observed, sha(compressed)
+
+
+def review_sources(args, manifest, data, inventory):
+    require(manifest["schema"] == "continuation-class-constancy-scoped-evidence-577a/v1"
+            and manifest["action"] == ACTION and manifest["owned_roots"] == ROOTS
+            and manifest["audit_roots"] == [AUDIT] and manifest["source_commit"] == args.commit,
+            "Wrong evidence schema, action, root scope or frozen source")
+    producer = manifest["producer"]
+    expected = {"GITHUB_REPOSITORY": REPOSITORY, "GITHUB_RUN_ID": str(args.run_id),
+                "GITHUB_RUN_ATTEMPT": str(args.attempt), "GITHUB_SHA": args.commit,
+                "GITHUB_WORKFLOW_SHA": args.commit, "GITHUB_EVENT_NAME": "push",
+                "GITHUB_REF": "refs/heads/" + BRANCH, "CHECKED_BASE_SHA": args.base}
+    require(all(producer.get(k) == v for k, v in expected.items()), "Producer provenance mismatch")
+    for name in inventory:
+        if name.startswith("source/"):
+            require(data[name] == frozen(args.repo, args.commit, name[7:]),
+                    f"Transported source is not exact Git source: {name}")
+    git(args.repo, "merge-base", "--is-ancestor", args.base, args.commit)
+    spec = js(data["source/" + CONTRIBUTION])
+    require(spec == {"action": ACTION, "roots": ORIGINS, "audits": [AUDIT]},
+            "Frozen contribution manifest differs from reviewed exact scope")
+    for module, expected_hash in UNCHANGED.items():
+        p = module_path(module)
+        require(inventory["source/" + p]["sha256"] == expected_hash
+                == sha(frozen(args.repo, args.base, p)), "Previously tracked source was modified: " + p)
+    original = js(frozen(args.repo, args.commit, EVIDENCE + "original-action.json"))
+    baseline = js(frozen(args.repo, args.base, "blueprint/milestones.json"))["nodes"]
+    current = js(frozen(args.repo, args.commit, "blueprint/milestones.json"))["nodes"]
+    base_rows, current_rows = ([n for n in nodes if n.get("id") == ACTION]
+                              for nodes in (baseline, current))
+    require(len(base_rows) == len(current_rows) == 1 and original == base_rows[0],
+            "Original action snapshot does not match the independently fixed baseline")
+    require(all(current_rows[0][k] == original[k] for k in ("id", "statement", "assumptions")),
+            "Original action statement or assumptions were changed")
+    public = js(frozen(args.repo, args.commit, EVIDENCE + "public-heads.json"))
+    require(len(public) == 23 and {r["name"]: {k: r[k] for k in ("module", "kind")}
+            for r in public} == HEADS, "Public-head inventory differs from independent expected inventory")
+    review_bytes = args.review.read_bytes()
+    review = review_bytes.decode()
+    reviewed = dict(re.findall(r"\| `([^`]+\.lean)` \| `([0-9a-f]{64})` \|", review))
+    require(reviewed == {module_path(m): inventory["source/" + module_path(m)]["sha256"]
+                         for m in ORIGINS}, "Independent mathematical review does not bind all nine sources")
+    require(original["statement"] in review and original["assumptions"] in review
+            and "PASS for the original mathematical contract" in review
+            and inventory["source/" + module_path(AUDIT)]["sha256"] in review,
+            "Missing full original-contract review or exact audit-source fingerprint")
+    return {"review_sha256": sha(review_bytes), "review_path": str(args.review.resolve()),
+            "original_action_sha256": sha(frozen(args.repo, args.commit, EVIDENCE + "original-action.json")),
+            "source_sha256": reviewed}
+
+
+def receipts(args, manifest, data, inventory):
+    plan, summary, inherited, strict = (js(data["run/" + p]) for p in
+        ("plan.json", "summary.json", "strict-inherited.json", "strict-results.json"))
+    identity = manifest["identity"]
+    source_hashes = {m: inventory["source/" + module_path(m)]["sha256"] for m in ROOTS}
+    require(plan["schema"] == summary["schema"] == identity["schema"] == "jain-lean-checkpoint-v1"
+            and plan["source_commit"] == args.commit and plan["roots"] == ROOTS
+            and plan["audits"] == [AUDIT] and plan["action"] == ACTION
+            and plan["base"] == plan["comparison_base"] == args.base
+            and plan["whole_project"] is False and plan["source_sha256"] == source_hashes,
+            "Incorrect plan identity/scope/source hashes")
+    changed = git(args.repo, "diff", "--no-renames", "--name-only", args.base, args.commit, "--").decode().splitlines()
+    require(plan["changed_paths"] == changed, "Planned changed paths differ from exact source commit")
+    require(summary["plan"] == plan and summary["identity"] == identity and summary["exit_code"] == 0
+            and summary["status"] == manifest["build_status"] == "strict-roots-passed-review-required",
+            "Build summary is inconsistent or unsuccessful")
+    require(identity["platform"] == "Linux" and identity["architecture"] == "x86_64"
+            and hash_string(identity["compiler_sha256"])
+            and "version 4.36.0" in identity["compiler_version"]
+            and data["source/lean-toolchain"].decode().strip() == "leanprover/lean4:v4.36.0"
+            and identity["configuration"] == {p: inventory["source/" + p]["sha256"] for p in CONFIGS},
+            "Compiler/toolchain/configuration identity mismatch")
+    abi = sha(json.dumps(identity, sort_keys=True).encode())[:32]
+    cache = manifest["cache_provenance"]
+    require(cache["abi_key"] == abi and cache["planned_actions_cache_key"] ==
+            f"lean-v1-{abi}-{args.commit}-{args.attempt}-constancy577a"
+            and (not cache["restored_actions_cache_key"] or
+                 cache["restored_actions_cache_key"].startswith(f"lean-v1-{abi}-")),
+            "Incompatible or incorrectly identified dependency-cache restore")
+    require(manifest["strict_results_present"] is True and manifest["borrowed_inventory_present"] is True
+            and manifest["borrowed_dependency_files_included"] is False
+            and cache["portable_checkpoint_included"] is False
+            and inherited["owned_roots"] == ROOTS and inherited["inputs_stable"] is True
+            and strict["audits"] == [AUDIT], "Missing/stale inherited-input or strict-root inventory")
+    records = strict["records"]
+    require(len(records) == 10 and {r["module"] for r in records} == set(ROOTS),
+            "Missing/duplicated fresh compiler receipts")
+    by_module, remote_repo, remote_run, compiler, owned_reuse = {}, None, None, None, []
+    driver = data["run/logs/fresh-driver.log"].decode()
+    for r in records:
+        m = r["module"]
+        require(r["status"] == "passed" and r["exit_code"] == 0 and r["inputs_stable"] is True
+                and r["source_sha256"] == source_hashes[m]
+                and r["compiler_sha256"] == identity["compiler_sha256"], "Invalid fresh receipt: " + m)
+        cmd, invoked = r["compiler_command"], r["command"]
+        require(len(cmd) == len(invoked) == 9 and cmd[1:4] ==
+                ["-DwarningAsError=true", "-j1", "-M10000"] and cmd[4] == "-o" and cmd[6] == "-i"
+                and invoked[1:] == cmd[1:], "Compiler command has unexpected flags: " + m)
+        relative, stem = module_path(m), "strict/" + m.replace(".", "/")
+        require(cmd[8].endswith("/" + relative) and cmd[5].endswith("/" + stem + ".olean"),
+                "Compiler source/output path does not identify exact owned root")
+        rr, rn = cmd[8][:-len(relative)].rstrip("/"), cmd[5][:-len(stem + ".olean")].rstrip("/")
+        safe_path(rr, absolute=True)
+        safe_path(rn, absolute=True)
+        if remote_repo is None:
+            remote_repo, remote_run, compiler = rr, rn, cmd[0]
+        require((rr, rn, cmd[0]) == (remote_repo, remote_run, compiler)
+                and re.fullmatch(re.escape(rr) + r"/\.lean-ci/runs/[0-9]+", rn)
+                and cmd[7] == rn + "/" + stem + ".ilean"
+                and invoked[0] == rr + "/.lean-ci/toolchains/" + abi + "/bin/lean"
+                and compiler.endswith("/leanprover--lean4---v4.36.0/bin/lean"),
+                "Inconsistent compiler/gate/fresh output namespace")
+        require(driver.count("+ " + " ".join(invoked) + "\n") == 1,
+                "Fresh-driver log omits or duplicates exact compiler invocation")
+        logfile = data["run/logs/" + m + ".log"]
+        require(sha(logfile) == r["log_sha256"] and logfile.decode() in driver,
+                "Missing, changed or disconnected complete compiler log: " + m)
+        require(not re.search(r"(?m)(?:^|\s)(?:error|warning):", logfile.decode()),
+                "Fresh compiler log contains a diagnostic: " + m)
+        outputs = {stem + ext: inventory["run/" + stem + ext]["sha256"] for ext in COMPANIONS}
+        require(r["outputs_sha256"] == outputs and all(inventory["run/" + p]["bytes"] > 0 for p in outputs),
+                "Owned output companion inventory/hash mismatch: " + m)
+        inputs = r["imports_sha256"]
+        require(inputs and all(hash_string(h) for h in inputs.values()), "Empty or invalid import hashes")
+        for p in inputs:
+            safe_path(p, absolute=True)
+        direct = set(re.findall(r"(?m)^(?:public )?import (?:all )?([A-Za-z0-9_.]+)\s*$",
+                                data["source/" + relative].decode())) & set(ROOTS)
+        seen_owned = set()
+        for imported in ROOTS:
+            fresh_stem = rn + "/strict/" + imported.replace(".", "/")
+            used = {p: h for p, h in inputs.items() if p.startswith(fresh_stem + ".")}
+            if used:
+                require(imported in by_module, "Owned import was used before its fresh successful receipt")
+                want = {rn + "/" + p: h for p, h in by_module[imported]["outputs_sha256"].items()}
+                require(used == want, "Owned import did not reuse all six exact fresh output companions")
+                seen_owned.add(imported)
+                owned_reuse.append({"consumer": m, "import": imported, "companions": 6})
+            require(not any(p.endswith("/" + imported.replace(".", "/") + ext)
+                            and p != fresh_stem + ext for p in inputs for ext in COMPANIONS),
+                    "Owned import escaped into cached or alternate namespace")
+        require(direct <= seen_owned, "A direct owned import is absent from actual compiler input hashes")
+        require(summary["started_unix"] <= r["started_unix"] <= summary["finished_unix"]
+                and r["elapsed_seconds"] >= 0
+                and r["started_unix"] + r["elapsed_seconds"] <= summary["finished_unix"] + 0.01,
+                "Receipt timestamps lie outside the actual build")
+        for imported in seen_owned:
+            prior = by_module[imported]
+            require(prior["started_unix"] + prior["elapsed_seconds"] <= r["started_unix"] + 0.01,
+                    "Owned compiler reuse is not ordered after the imported fresh check")
+        by_module[m] = r
+    borrowed = inherited["borrowed"]
+    require(borrowed, "Expected nonempty inherited dependency inventory")
+    for path, entry in borrowed.items():
+        safe_path(path, absolute=True)
+        require(path.startswith(remote_run + "/strict/") and hash_string(entry["sha256"]),
+                "Malformed inherited dependency")
+        relative = path.removeprefix(remote_run + "/strict/")
+        require(entry["source"] == remote_repo + "/.lake/build/lib/lean/" + relative,
+                "Inherited dependency does not identify its original cached source")
+        require(not any(relative.startswith(m.replace(".", "/") + ".") for m in ROOTS),
+                "Owned root was inherited from cache")
+    for r in records:
+        for path, digest in r["imports_sha256"].items():
+            if path.startswith(remote_run + "/strict/") and path not in {
+                    remote_run + "/" + p for v in by_module.values() for p in v["outputs_sha256"]}:
+                require(path in borrowed and borrowed[path]["sha256"] == digest,
+                        "Actual borrowed input disagrees with complete inherited inventory")
+    return {"fresh_roots": len(records), "fresh_output_companions": 10 * len(COMPANIONS),
+            "compiler_sha256": identity["compiler_sha256"], "compiler_version": identity["compiler_version"],
+            "owned_import_reuses": owned_reuse, "borrowed_inventory_entries": len(borrowed),
+            "actual_import_hash_entries": sum(len(r["imports_sha256"]) for r in records), "abi_key": abi}
+
+
+def closed_expression(raw):
+    """Parse Lean's complete Expr repr and check de Bruijn binding independently.
+
+    The small grammar accepts constructor applications, names, strings and
+    bracketed groups. Unknown Expr constructors fail closed. Metadata payloads
+    are not expressions in the type; their actual expression child is checked.
+    Constructor and Name repr formats were checked in Lean's v4.36.0 sources:
+    src/Lean/Expr.lean, src/Lean/Level.lean and src/Init/Meta/Defs.lean.
+    """
+    token_re = re.compile(r'\s+|"(?:\\.|[^"\\])*"|[()\[\]{},]|`(?:«[^»]*»|[^\s()\[\]{},])+|[^\s()\[\]{},]+')
+    tokens = [m.group() for m in token_re.finditer(raw) if not m.group().isspace()]
+    require("".join(m.group() for m in token_re.finditer(raw)) == raw and len(tokens) < 2000000,
+            "Unparseable or excessive raw type expression")
+    position = 0
+    pairs = {"(": ")", "[": "]", "{": "}"}
+
+    def group(stop=None):
+        nonlocal position
+        result = []
+        while position < len(tokens):
+            token = tokens[position]
+            position += 1
+            if token == stop:
+                return result
+            if token in pairs:
+                result.append(group(pairs[token]))
+            else:
+                require(token not in (")", "]", "}"), "Unbalanced raw expression")
+                if token != ",":
+                    result.append(token)
+        require(stop is None, "Truncated raw expression")
+        return result
+
+    tree = group()
+    nodes, maximum = 0, 0
+
+    def ungroup(node):
+        while isinstance(node, list) and len(node) == 1:
+            node = node[0]
+        return node
+
+    def natural(node):
+        return isinstance(node, str) and node.isdigit()
+
+    def name(node):
+        node = ungroup(node)
+        if isinstance(node, str):
+            require(node == "Lean.Name.anonymous" or
+                    (node.startswith("`") and len(node) > 1 and node.count("«") == node.count("»")),
+                    "Invalid Lean name in raw type")
+        else:
+            require(isinstance(node, list) and len(node) == 3
+                    and node[0] in ("Lean.Name.mkStr", "Lean.Name.mkNum"), "Malformed Lean name")
+            name(node[1])
+            require(natural(node[2]) if node[0].endswith(".mkNum") else
+                    isinstance(node[2], str) and node[2].startswith('"') and node[2].endswith('"'),
+                    "Malformed Lean name component")
+
+    def level(node):
+        node = ungroup(node)
+        if node == "Lean.Level.zero":
+            return
+        require(isinstance(node, list) and node and node[0] in
+                ("Lean.Level.succ", "Lean.Level.max", "Lean.Level.imax", "Lean.Level.param"),
+                "Malformed/open universe level")
+        require(len(node) == (3 if node[0] in ("Lean.Level.max", "Lean.Level.imax") else 2),
+                "Malformed universe-level constructor")
+        if node[0] == "Lean.Level.param":
+            name(node[1])
+        else:
+            for child in node[1:]:
+                level(child)
+
+    def check(node, depth):
+        nonlocal nodes, maximum
+        while isinstance(node, list) and len(node) == 1 and isinstance(node[0], list):
+            node = node[0]
+        require(isinstance(node, list) and node and isinstance(node[0], str)
+                and node[0].startswith("Lean.Expr."), "Expected a complete Lean.Expr constructor")
+        nodes += 1
+        maximum = max(maximum, depth)
+        kind, args = node[0].removeprefix("Lean.Expr."), node[1:]
+        arities = {"bvar": 1, "sort": 1, "const": 2, "app": 2, "lam": 4,
+                   "forallE": 4, "letE": 5, "lit": 1, "mdata": 2, "proj": 3}
+        require(kind in arities and len(args) == arities[kind], "Unknown/open/malformed Expr: " + kind)
+        if kind == "bvar":
+            require(natural(args[0]) and int(args[0]) < depth,
+                    "Loose de Bruijn variable in exported type")
+        elif kind == "sort":
+            level(args[0])
+        elif kind == "const":
+            name(args[0])
+            require(isinstance(args[1], list), "Malformed universe argument list")
+            for value in args[1]:
+                level(value)
+        elif kind == "app":
+            check(args[0], depth)
+            check(args[1], depth)
+        elif kind in ("lam", "forallE"):
+            name(args[0])
+            require(ungroup(args[3]) in {"Lean.BinderInfo.default", "Lean.BinderInfo.implicit",
+                    "Lean.BinderInfo.strictImplicit", "Lean.BinderInfo.instImplicit"},
+                    "Malformed binder metadata")
+            check(args[1], depth)
+            check(args[2], depth + 1)
+        elif kind == "letE":
+            name(args[0])
+            require(args[4] in ("true", "false"), "Malformed let-expression metadata")
+            check(args[1], depth)
+            check(args[2], depth)
+            check(args[3], depth + 1)
+        elif kind == "lit":
+            literal = args[0]
+            require(isinstance(literal, list) and len(literal) == 2
+                    and literal[0] in ("Lean.Literal.natVal", "Lean.Literal.strVal"),
+                    "Malformed literal constructor")
+            require(natural(literal[1]) if literal[0].endswith(".natVal") else
+                    literal[1].startswith('"') and literal[1].endswith('"'), "Malformed literal value")
+        elif kind in ("mdata", "proj"):
+            if kind == "proj":
+                name(args[0])
+                require(natural(args[1]), "Malformed projection index")
+            check(args[-1], depth)
+    require(not any(t in ("Lean.Expr.mvar", "Lean.Expr.fvar", "Lean.Level.mvar") for t in tokens),
+            "Metavariable/free variable in exported type")
+    check(tree, 0)
+    return {"nodes": nodes, "maximum_binder_depth": maximum, "sha256": sha(raw.encode())}
+
+
+def audit_rows(data):
+    rows = {kind: [] for kind in ("PUBLIC", "AXIOMS", "ORIGIN", "TOTAL")}
+    for line in data["run/logs/" + AUDIT + ".log"].decode().splitlines():
+        match = re.search(r"CONTINUATION_CLASS_CONSTANCY_(PUBLIC|AXIOMS|ORIGIN|TOTAL) (\{.*\})\s*$", line)
+        if match:
+            rows[match[1]].append(js(match[2]))
+        elif "CONTINUATION_CLASS_CONSTANCY_" in line:
+            raise ValueError("Truncated or unrecognized structured audit record")
+    require(len(rows["PUBLIC"]) == 23 and len(rows["ORIGIN"]) == 9 and len(rows["TOTAL"]) == 1,
+            "Incomplete/duplicate audit record categories")
+    declarations = {r["name"]: r for r in rows["AXIOMS"]}
+    public = {r["name"]: r for r in rows["PUBLIC"]}
+    origins = {r["module"]: r for r in rows["ORIGIN"]}
+    require(len(declarations) == len(rows["AXIOMS"]) and len(public) == 23
+            and set(public) == set(HEADS) and set(origins) == set(ORIGINS),
+            "Duplicate/incorrect actual-origin or public declaration inventory")
+    for name, row in declarations.items():
+        require(row["module"] in ORIGINS and row["kind"] in
+                {"axiom", "definition", "theorem", "opaque", "quotient", "inductive", "constructor", "recursor"}
+                and type(row["private"]) is type(row["exported"]) is type(row["required_public"]) is bool
+                and row["required_public"] == (name in HEADS)
+                and len(row["axioms"]) == len(set(row["axioms"])) and set(row["axioms"]) <= AXIOMS,
+                "Invalid originating declaration or nonstandard recursive axiom: " + name)
+    type_reports = {}
+    for name, expected in HEADS.items():
+        p, d = public[name], declarations.get(name)
+        require(d is not None and all(p[k] == d[k] == expected[k] for k in ("module", "kind"))
+                and d["private"] is False and d["exported"] is True
+                and p["type_fingerprint"] == d["type_fingerprint"]
+                and type(p["type_fingerprint"]) is int and p["type_fingerprint"] >= 0
+                and p["type"].strip() and p["raw_type"].strip()
+                and len(p["level_parameters"]) == len(set(p["level_parameters"])),
+                "Public kind, visibility, origin or full type mismatch: " + name)
+        type_reports[name] = {"module": p["module"], "kind": p["kind"],
+                              "printed_type_sha256": sha(p["type"].encode()),
+                              "closed_raw_type": closed_expression(p["raw_type"])}
+
+    def counts(selected):
+        required = [r for r in selected if r["required_public"]]
+        kinds = Counter(r["kind"] for r in required)
+        return {"declarations": len(selected), "private": sum(r["private"] for r in selected),
+                "exported": sum(r["exported"] for r in selected), "required_public": len(required),
+                "required_theorems": kinds["theorem"], "required_definitions": kinds["definition"],
+                "required_inductives": kinds["inductive"],
+                "distinct_axioms": sorted(set().union(*(set(r["axioms"]) for r in selected)))}
+
+    def summary_matches(reported, computed):
+        # Lean's Name.quickLt ordering is not assumed to be Python string order.
+        return (all(reported[k] == v for k, v in computed.items() if k != "distinct_axioms")
+                and len(reported["distinct_axioms"]) == len(computed["distinct_axioms"])
+                and set(reported["distinct_axioms"]) == set(computed["distinct_axioms"]))
+
+    independently_counted = {}
+    for module, row in origins.items():
+        computed = counts([r for r in declarations.values() if r["module"] == module])
+        require(computed["declarations"] > 0 and summary_matches(row, computed),
+                "Origin summary does not match independently counted declaration rows")
+        independently_counted[module] = computed
+    total = counts(list(declarations.values()))
+    reported = rows["TOTAL"][0]
+    require(summary_matches(reported, total) and reported["modules"] == 9
+            and set(reported["allowed_axioms"]) == AXIOMS and len(reported["allowed_axioms"]) == 3
+            and set(total["distinct_axioms"]) == AXIOMS and total["required_public"] == 23
+            and total["required_theorems"] == 19 and total["required_definitions"] == 4,
+            "Total audit does not match independent counts and exact Std3/public scope")
+    return {"origins": independently_counted, "totals": total, "public_types": type_reports}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("repo", "artifact", "run-json", "artifact-json", "review", "output"):
+        parser.add_argument("--" + name, type=Path, required=True)
+    for name in ("commit", "base"):
+        parser.add_argument("--" + name, required=True)
+    parser.add_argument("--run-id", type=int, required=True)
+    parser.add_argument("--attempt", type=int, required=True)
+    args = parser.parse_args()
+    require(all(re.fullmatch(r"[0-9a-f]{40}", x) for x in (args.commit, args.base))
+            and args.run_id > 0 and args.attempt > 0, "Invalid external source/run identity")
+    sys.setrecursionlimit(20000)
+    run, artifact = official_metadata(args)
+    manifest, data, inventory, archive_sha = packet(args)
+    review = review_sources(args, manifest, data, inventory)
+    compiler = receipts(args, manifest, data, inventory)
+    audit = audit_rows(data)
+    result = {
+        "schema": "continuation-class-constancy-independent-acceptance-577a/v1", "status": "accepted",
+        "source_commit": args.commit, "integration_base": args.base, "action": ACTION,
+        "official_run": {"id": args.run_id, "attempt": args.attempt, "url": run["html_url"],
+                         "metadata_sha256": sha(args.run_json.read_bytes())},
+        "artifact": {"id": artifact["id"], "name": artifact["name"],
+                     "zip_sha256": sha(args.artifact.read_bytes()), "archive_sha256": archive_sha,
+                     "metadata_sha256": sha(args.artifact_json.read_bytes()),
+                     "complete_inventory_files": len(inventory),
+                     "uncompressed_bytes": manifest["uncompressed_bytes"]},
+        "independent_checker_sha256": sha(Path(__file__).read_bytes()),
+        "mathematical_review": review, "compiler_evidence": compiler, "exhaustive_audit": audit,
+        "limits": ["GitHub execution and exact tracked CI/compiler installation remain trusted infrastructure.",
+                   "No borrowed dependency binaries are transported or independently recompiled here.",
+                   "The full original-contract review is a separate mathematical judgment bound by source hashes."]}
+    require(not args.output.exists(), "Refusing to overwrite an existing independent acceptance report")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    print(json.dumps({"status": "accepted", "source_commit": args.commit,
+                      "run_id": args.run_id, "attempt": args.attempt,
+                      "fresh_roots": 10, "origin_modules": 9,
+                      **audit["totals"], "report": str(args.output.resolve())}, sort_keys=True))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError,
+            zipfile.BadZipFile, tarfile.TarError, RecursionError) as error:
+        print(json.dumps({"status": "rejected", "reason": str(error)}), file=sys.stderr)
+        sys.exit(1)

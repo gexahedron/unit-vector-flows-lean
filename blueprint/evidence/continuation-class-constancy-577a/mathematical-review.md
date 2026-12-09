@@ -66,7 +66,7 @@ The independently written consumer `exists_original_regular_parameter_with_class
 
 `Consumer.HasRetainedIndexOneWitness` copies every represented-state clause of the existing `NativeRegularAt`: the retained chart, state in its original domain and smooth core, exact map readback, original equation zero, Fredholmness and surjectivity of the literal fixed-parameter derivative, and its equality of index with the chart centre derivative. It then requires that **this exact represented derivative** has index one. There is no arbitrary external integer-valued index function in this consumer and no assumed equality to a new operator.
 
-The fixed-pair and moving consumer theorems restrict the all-native class theorem to this subspace with the inherited native topology. The moving consumer is stated for arbitrary supplied retained brane/feature presentations compatible with its original track types; in particular it applies to the actual `regularityMovingLowerBrane`/`regularityMovingUpperBrane` and original feature space of `SelectedMovingFamilyRegular`. The complete Main theorem already holds before that restriction. No chart-independent geometric index formula is asserted or needed, and no choice-invariance or numerical index-attachment action is promoted.
+The fixed-pair and moving consumer theorems restrict the all-native class theorem to this subspace with the inherited native topology. The moving consumer fixes the actual `regularityMovingLowerBrane` and `regularityMovingUpperBrane`, together with the original `MovingJet` feature space of `SelectedMovingFamilyRegular`. These are literal arguments in its index-one predicate, not caller-supplied substitutes. The represented derivative is therefore the exact derivative in the original retained moving atlas. The complete Main theorem already holds before that restriction. No chart-independent geometric index formula is asserted or needed, and no choice-invariance or numerical index-attachment action is promoted.
 
 `original_selected_moving_full_readback` additionally exposes equality of the literal original compactified map, both complete input/output paths and the physical continuation density. It is not merely an equality of coefficient values.
 
@@ -99,6 +99,12 @@ The following hashes bind the nine implementation origins actually reviewed: six
 | `JainFirst/Unconditional/ContinuationClassLocalConstancy/Topology.lean` | `0b12dfd7358ac21320f4cadb89bc4aa733dedb065549b470ecd58309cb8c40b1` |
 | `JainFirst/Unconditional/ContinuationClassLocalConstancy/Main.lean` | `2ea113d702b4bc4a0703dae1647da316ffb5809e6ae9cb8e6d52fc195aa716a8` |
 | `JainFirst/Unconditional/ContinuationClassLocalConstancy/Consumer.lean` | `8703eb6c95ae1c080795218ae402717024ab949b2cc2b9fc243eb041457eb630` |
+
+## Independent audit-source review
+
+The audit source directly imports all nine implementation origins both publicly and with `import all`, then enumerates declarations by the environment's actual module origin. It checks every originating declaration, including private and generated declarations, with recursive `collectAxioms`; the only permitted axioms are `propext`, `Classical.choice`, and `Quot.sound`. Its required public inventory is exactly 23 heads: 19 theorems and four definitions. For each required head it checks actual origin, exported visibility, declaration kind and closure of the elaborated type, and emits both complete printed types and raw expression trees. Module and total summaries are emitted for independent recomputation from the individual rows. These checks are substantive source properties of the audit; no successful compiler execution or particular resulting declaration count is inferred from reading them.
+
+Audit-source SHA-256: `9e80eed21c8e9142db00b5a5e9aec4fa66dbc9918c2f1cac5e58b03052530e14`.
 
 ## Review conclusion
 
