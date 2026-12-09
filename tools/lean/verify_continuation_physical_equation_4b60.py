@@ -82,6 +82,7 @@ for key in ("BRANCH", "WORKFLOW", "SPEC", "HELPER", "PREFIX", "OWNERS",
 dag.DAG_SCHEMA = TYPE_SCHEMA
 CONFIGS, SUFFIXES, STD3 = base.CONFIGS, base.SUFFIXES, base.STD3
 HOST_ROOT, REAL_COMPILER = base.HOST_ROOT, base.REAL_COMPILER
+OLD_ROOT = base.OLD_ROOT
 COMPILER_HASH, HASH, COMMIT = base.COMPILER_HASH, base.HASH, base.COMMIT
 MAX_MODULES = base.MAX_MODULES
 
@@ -446,8 +447,29 @@ def verify_bundle(manifest, directory, repo, head, run_id, attempt):
 
 
 
+def undefined_global_references(source, bindings):
+    """Check all lexical function scopes, including branches fixtures may not reach."""
+    import builtins
+    import symtable
+    known = set(bindings) | set(vars(builtins))
+    missing = set()
+    def visit(table):
+        if table.get_type() != "module":
+            for symbol in table.get_symbols():
+                if symbol.is_referenced() and symbol.is_global() and symbol.get_name() not in known:
+                    missing.add(symbol.get_name())
+        for child in table.get_children():
+            visit(child)
+    visit(symtable.symtable(source, "<receiver-static-binding-check>", "exec"))
+    return sorted(missing)
+
+
 def self_test(repo):
     """Bounded corruption fixtures; these are not Lean compiler evidence."""
+    missing = undefined_global_references(Path(__file__).read_text(), globals())
+    require(not missing, "Undefined receiver function globals: " + repr(missing))
+    require(undefined_global_references("def probe():\n    return intentionally_missing_binding\n", globals())
+            == ["intentionally_missing_binding"], "Static global rejection fixture failed")
     source = (repo / (module_path(AUDIT) + ".lean")).read_bytes()
     scopes = audit_scope(source)
     encoded = json.dumps({"schema": TYPE_SCHEMA, "names": [], "levels": [["zero"]],
@@ -540,7 +562,8 @@ def self_test(repo):
             changed = copy.deepcopy(run)
             changed[field] = value
             reject("producer " + field, lambda changed=changed: verify_provider(archive, provider, changed, 123, 456, 1, head))
-    report = {"fixture_only": True, "audit_provider_negative_cases": rejected,
+    report = {"fixture_only": True, "all_function_globals_checked": True,
+              "audit_provider_negative_cases": rejected,
               "lossless_dag": dag.dag_self_test(),
               "common_archive_receiver": "unchanged pinned existing implementation"}
     print("CONTINUATION_PHYSICAL_EQUATION_RECEIVER_SELF_TEST " + json.dumps(report, sort_keys=True))
