@@ -181,7 +181,10 @@ theorem original_selected_moving_indexOne_fibre
       (.selectedMoving s he p b forward K) δ c)
     (input : HamiltonianChord (retainedData hQ W p s b) (Low chordFinish) High)
     (output : HamiltonianChord (retainedData hQ W p s b) (Low chordStart) High) :
-    letI := nativeTopology (K.family.data c) Low (fun _ ↦ High) input.val output.val
+    letI : TopologicalSpace
+      (ContinuationStrip (K.family.data c) Low (fun _ ↦ High) input.val output.val) :=
+      nativeTopology (I := I) (M := Target)
+        (K.family.data c) Low (fun _ ↦ High) input.val output.val
     IsLocallyConstant fun u :
       {u : ContinuationStrip (K.family.data c) Low (fun _ ↦ High) input.val output.val //
         HasRetainedIndexOneWitness (Z := MovingJet) K.family δ Low (fun _ ↦ High)
@@ -203,7 +206,13 @@ theorem original_selected_moving_full_readback
         (retainedK_coefficientView hQ W K c u).map (chordFinish, t) = input t) ∧
       continuationDensity (K.family.data c) (retainedK_coefficientView hQ W K c u).map =
         continuationDensity (K.family.data c) u.map := by
-  exact ⟨rfl, fun t ↦ ⟨u.atOutput t, u.atInput t⟩, rfl⟩
+  have hMap := retainedK_coefficientView_map hQ W K c u
+  exact And.intro hMap (And.intro
+    (fun t : ChordInterval ↦ And.intro
+      ((retainedK_coefficientView hQ W K c u).atOutput t)
+      ((retainedK_coefficientView hQ W K c u).atInput t))
+    (congrArg (fun v : C(ChordInterval × ChordInterval, Target) ↦
+      continuationDensity (K.family.data c) v) hMap))
 
 end Paper
 

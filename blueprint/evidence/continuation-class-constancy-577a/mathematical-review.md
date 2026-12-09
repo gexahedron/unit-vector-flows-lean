@@ -98,7 +98,7 @@ The following hashes bind the nine implementation origins actually reviewed: six
 | `JainFirst/Unconditional/ContinuationNativeClassLocalConstancy/RegularWitnessMoving.lean` | `d843d4e38202734dc2772924972568bc5ecb5770c9ef3b84238ace41394bf0a4` |
 | `JainFirst/Unconditional/ContinuationClassLocalConstancy/Topology.lean` | `d7ffb30303cb86f6a3d23032cf5d06279f88de49b428d63ea45e6ee7c54276ce` |
 | `JainFirst/Unconditional/ContinuationClassLocalConstancy/Main.lean` | `39ada836de54d8469c543ff7af668e629c22298814a809424bfc704fc2483e71` |
-| `JainFirst/Unconditional/ContinuationClassLocalConstancy/Consumer.lean` | `65789a900806ff72207ee8539063be08f3d63d994c1ba58bdf8236fe1f681eaa` |
+| `JainFirst/Unconditional/ContinuationClassLocalConstancy/Consumer.lean` | `9094a33c7668fafabbadd4abd91970a75c94b3883a4f28cc27aebe310ab4e5f4` |
 
 ## Independent audit-source review
 
@@ -121,6 +121,11 @@ The later compiler-feedback repair in `Main.lean` renames the comparison binder 
 ## Subsequent original-notation repair
 
 The next hosted check compiled the renamed `Main.lean` and then failed in `Consumer.lean` while prechecking two local notations. An independent full-file comparison of the Consumer source at `52e62d976bb9dafdf5b386d2dfc2e9340a3254d7` with `bb7e1908c59e4f2811c1cc10d2462397dcc55cd0` confirms exactly two replacements: `Target` now names the original `JainFirst.Pairwise.NativeCylindricalBroken.Characters.CylindricalTarget` explicitly, and `High` applies the original `JainFirst.NativeInterface.V2.BraneData.support` projection to the same original `JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s`. Every other byte is unchanged. The actual target, upper brane, boundary support, moving feature space, index-one predicate, complete chords and proof bodies are preserved. No notation check or warning gate is disabled, and no mathematical hypothesis is changed. The Consumer fingerprint above binds this repair. Successful incremental compilation of Main alone does not supply the still-pending fresh ten-root checks, exhaustive audit, or independent artifact acceptance.
+
+
+## Subsequent explicit-elaboration repair
+
+The next Consumer check reported an unresolved type for the moving theorem's statement-level `letI` and insufficient expected-type information for its final angle-bracket proof. The independently reviewed repair supplies `TopologicalSpace` of the identical original `ContinuationStrip` carrier and explicitly passes the original model `I` and target to `nativeTopology`. It preserves the whole index-one statement, including the original represented derivative and branes. The full-readback theorem keeps its statement verbatim and now proves it with the existing `retainedK_coefficientView_map`, explicitly named `And.intro` constructors, the coefficient view's own full input/output endpoint projections, and `congrArg` applied to the same original continuation-density function. An exact source comparison verifies that only this topology annotation and proof term change; no hypothesis, native carrier, parameter, class, map, endpoint, density or mathematical result is replaced. The Consumer fingerprint above binds reviewed candidate Git blob `638ffa6b52347bcc1a590f1b75d0ab9e3595873c`. Fresh successful checks and independent artifact acceptance remain required; this source review does not grant them.
 
 ## Review conclusion
 
