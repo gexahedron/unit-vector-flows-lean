@@ -1,0 +1,213 @@
+{
+  "schema": "disc-finite-energy-publication-spec-400c/v1",
+  "status": "draft-not-accepted",
+  "action": "face-pregluing--disc-coherent-finite-energy",
+  "proofCommit": "36c6748272f1176ec4a1c34f44fe8f2ff0125723",
+  "proofTree": "65a6b1bbaa50fe3ed5f9030a1eeec8dd9dd87e68",
+  "originalNode": {
+    "status": "open",
+    "legacyId": "face-pregluing",
+    "group": "Nonlinear gluing",
+    "paper": "foundations",
+    "paperLabel": "Analytic foundations",
+    "id": "face-pregluing--disc-coherent-finite-energy",
+    "title": "Prove finite energy of the disc-face corrections",
+    "statement": "For the coherent disc correction family C, for every face of the complete face carrier of Q and every 0 < ε ≤ ε_C, the original energy density of the tube map g_ε of the zero x_ε is integrable on the open strip.",
+    "needs": [
+      "face-pregluing--disc-coherent-corrections",
+      "face-pregluing--disc-coherent-smooth-recovery",
+      "face-pregluing--disc-coherent-physical-equation"
+    ],
+    "files": [
+      "JainFirst/Floer/StripCore.lean"
+    ],
+    "evidence": "Open. Formed with stripDensity and Strip.energy (JainFirst/Floer/StripCore.lean). Available: the analogous statement for broken-pair correction families (strip-gluing--stage-coherent-finite-energy). Missing: integrability for the disc recoveries, from the weighted W^{1,4} bound of the zero, the equation and the decay of the preglue to the chord.",
+    "assumptions": "Use the same literal tube maps of C, with the smoothness and original physical equation supplied by the two recovery children, the original positive end-weight rate and both full chord paths. Integrability is for the original stripDensity. Native Strip membership, finite energy and a different completion are not additional premises."
+  },
+  "originalCanonicalCompactSha256": "3f3071c0f38d5d172f3cfa9fe35b88124e418755d852ce3f1d6d1ff59ac9e69a",
+  "patch": {
+    "status": "conditional",
+    "files": [
+      "JainFirst/Floer/StripCore.lean",
+      "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryCentre.lean",
+      "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryGeometry.lean",
+      "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryEnergy.lean",
+      "JainFirst/Unconditional/DiscFiniteEnergy/Family.lean",
+      "JainFirst/Unconditional/DiscFiniteEnergy/Consumer.lean",
+      "JainFirst/Unconditional/DiscNonlinear/CompletedTrineFaceWMeasuredZeroFiniteEnergy.lean",
+      "JainFirst/Unconditional/DiscFiniteEnergy/Audit.lean"
+    ],
+    "evidence": "For each face and every 0 < ε ≤ ε_C of the same supplied correction family, ordinaryFamily_finiteEnergy and trineFamily_finiteEnergy give integrability of the original stripDensity of its literal W tube map. All ordinary stages, including the empty stage, are covered. The new ordinary proof derives longitudinal L2 from the unchanged positive-weight W1,4 state, the actual preglue tails and original tube readout, then applies the supplied original equation. The local-S case reuses the unchanged existing measured-zero theorem. Each datum retains its own original scale and fixed attaching nodes. Native Strip membership, coordinate smoothness, finite energy and a different completion are not additional premises. Application remains Conditional on the three unchanged original inputs below. Original-contract and source review: docs/validation/disc-finite-energy-400c/source-review.md. Exact compiler, original-artifact and complete elaborated-contract acceptance: evidence/disc-finite-energy-400c/verification.json.",
+    "conditionalOn": [
+      {
+        "node": "face-pregluing--disc-coherent-corrections",
+        "hypothesis": "One fixed retained coherent correction family C for the original W and datum Q, with its original common positive scale bound, fixed attaching-node assignment and regional zeros in the same measured sources on every face of the complete original carrier. Every conclusion uses those same states and literal tube maps; restrictions of the scale retain C."
+      },
+      {
+        "node": "face-pregluing--disc-coherent-smooth-recovery",
+        "hypothesis": "For every member of that same C and every 0 < ε ≤ ε_C, its literal original W tube map is smooth on the closed strip, including both boundary lines, with the original datum, positive weight, face representative and full chord paths retained."
+      },
+      {
+        "node": "face-pregluing--disc-coherent-physical-equation",
+        "hypothesis": "For every member of that same C and every 0 < ε ≤ ε_C, its literal tube map satisfies the original Hamiltonian-perturbed Cauchy–Riemann equation pointwise on the open strip for the datum of Q, with no change of map, weight, frame or representative."
+      }
+    ]
+  },
+  "sourceChecks": [
+    {
+      "path": "JainFirst/Floer/StripCore.lean",
+      "declaration": "stripDensity",
+      "line": 58,
+      "materialHypotheses": "Definition: the energy density whose integrability is asked.",
+      "role": "statement"
+    },
+    {
+      "path": "JainFirst/Floer/StripCore.lean",
+      "declaration": "Strip.energy",
+      "line": 88,
+      "materialHypotheses": "Definition: the original energy of a native strip.",
+      "role": "statement"
+    },
+    {
+      "path": "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryCentre.lean",
+      "declaration": "JainFirst.Unconditional.DiscFiniteEnergy.ordinary_preglue_longitudinal_memLp_two",
+      "line": 46,
+      "materialHypotheses": "An original ordinary face, its fixed attaching node and any positive scale; every ordinary stage is allowed, including the empty stage. The actual preglue is compared with its full stationary Hamiltonian chord on the tails.",
+      "role": "proof",
+      "sourceSha256": "bac68bf77902c60153dd292cb931590d234e6cc027ae59fd0960a97900f9ac12"
+    },
+    {
+      "path": "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryGeometry.lean",
+      "declaration": "JainFirst.Unconditional.DiscFiniteEnergy.ordinary_tube_ambient_readback",
+      "line": 51,
+      "materialHypotheses": "An actual compatible core and retained transport; the supplied SpatialStripTube has the original planes and literal compactTube, and the same weighted state lies in its original region.",
+      "role": "proof",
+      "sourceSha256": "6c3ed898250446ad99fecdef667d9076db89609d630f5bee6a8189daed6871bd"
+    },
+    {
+      "path": "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryGeometry.lean",
+      "declaration": "JainFirst.Unconditional.DiscFiniteEnergy.ordinary_tube_full_coefficientDomain",
+      "line": 63,
+      "materialHypotheses": "The same original tube, planes and compactTube; any point and fibre vector in its full retained radius. The actual tube frame supplies vertical injectivity.",
+      "role": "proof",
+      "sourceSha256": "6c3ed898250446ad99fecdef667d9076db89609d630f5bee6a8189daed6871bd"
+    },
+    {
+      "path": "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryGeometry.lean",
+      "declaration": "JainFirst.Unconditional.DiscFiniteEnergy.ordinary_tube_value_smooth_of_physicalSmooth",
+      "line": 80,
+      "materialHypotheses": "The same regional weighted state, original planes and compactTube, and smoothness of its literal physical map on the closed strip. Smoothness of the coordinate is derived.",
+      "role": "proof",
+      "sourceSha256": "6c3ed898250446ad99fecdef667d9076db89609d630f5bee6a8189daed6871bd"
+    },
+    {
+      "path": "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryEnergy.lean",
+      "declaration": "JainFirst.Unconditional.DiscFiniteEnergy.ordinary_native_longitudinal_memLp_two",
+      "line": 56,
+      "materialHypotheses": "Positive original delta; the retained ordinary preglue, actual round-Hamiltonian reader, transport, original planes/compactTube and centre map. A regional weighted W1,4 state whose literal physical map is smooth on the closed strip; no finite-energy or coordinate-smoothness premise.",
+      "role": "proof",
+      "sourceSha256": "89e8346929f60bd046145be4a03192da9d069c0b4466db5b27690e0394431433"
+    },
+    {
+      "path": "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryEnergy.lean",
+      "declaration": "JainFirst.Unconditional.DiscFiniteEnergy.ordinary_measured_longitudinal_memLp_two",
+      "line": 119,
+      "materialHypotheses": "The original W and StageWeight; any ordinary stage including the empty stage, original carrier element, fixed node, positive scale and regional state of W.ordinaryMeasured; closed-strip smoothness of its exact map. Q.sourceEquiv transports only that same state.",
+      "role": "proof",
+      "sourceSha256": "89e8346929f60bd046145be4a03192da9d069c0b4466db5b27690e0394431433"
+    },
+    {
+      "path": "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryEnergy.lean",
+      "declaration": "JainFirst.Unconditional.DiscFiniteEnergy.ordinary_measured_finiteEnergy",
+      "line": 158,
+      "materialHypotheses": "The original W and StageWeight; any original ordinary measured regional state at any stage, fixed node and positive scale; closed-strip smoothness and the original pointwise stripResidual equation for that exact map. No zero, native Strip or energy hypothesis is needed beyond these supplied recovery conclusions.",
+      "role": "proof",
+      "sourceSha256": "89e8346929f60bd046145be4a03192da9d069c0b4466db5b27690e0394431433"
+    },
+    {
+      "path": "JainFirst/Unconditional/DiscFiniteEnergy/Family.lean",
+      "declaration": "JainFirst.Unconditional.DiscFiniteEnergy.OrdinaryState",
+      "line": 51,
+      "materialHypotheses": "Transparent abbreviation for the exact FaceConformalW1p source of W.ordinaryMeasured with the supplied stage, carrier, node, scale and original delta.",
+      "role": "statement",
+      "sourceSha256": "95eb3400260f3f66d46a241724d0049a032aec99cfa8fd7fb5f51f45b25bee38"
+    },
+    {
+      "path": "JainFirst/Unconditional/DiscFiniteEnergy/Family.lean",
+      "declaration": "JainFirst.Unconditional.DiscFiniteEnergy.TrineState",
+      "line": 57,
+      "materialHypotheses": "Transparent abbreviation for the exact FaceConformalW1p source of W.trineMeasured with the supplied chord, side, face, node, scale and original delta.",
+      "role": "statement",
+      "sourceSha256": "95eb3400260f3f66d46a241724d0049a032aec99cfa8fd7fb5f51f45b25bee38"
+    },
+    {
+      "path": "JainFirst/Unconditional/DiscFiniteEnergy/Family.lean",
+      "declaration": "JainFirst.Unconditional.DiscFiniteEnergy.OrdinaryStateFamily",
+      "line": 66,
+      "materialHypotheses": "For one ordinary datum, the supplied scale and fixed attaching-node assignment precede the family of states at every complete-carrier element and 0 < epsilon <= scale. No state selection or zero, smoothness, equation or energy property is bundled.",
+      "role": "statement",
+      "sourceSha256": "95eb3400260f3f66d46a241724d0049a032aec99cfa8fd7fb5f51f45b25bee38"
+    },
+    {
+      "path": "JainFirst/Unconditional/DiscFiniteEnergy/Family.lean",
+      "declaration": "JainFirst.Unconditional.DiscFiniteEnergy.TrineStateFamily",
+      "line": 72,
+      "materialHypotheses": "For the original local-S datum, the supplied scale and fixed attaching-node assignment precede states on the complete original carrier at 0 < epsilon <= scale. No family for another datum is required.",
+      "role": "statement",
+      "sourceSha256": "95eb3400260f3f66d46a241724d0049a032aec99cfa8fd7fb5f51f45b25bee38"
+    },
+    {
+      "path": "JainFirst/Unconditional/DiscFiniteEnergy/Consumer.lean",
+      "declaration": "JainFirst.Unconditional.DiscFiniteEnergy.ordinaryFamily_finiteEnergy",
+      "line": 48,
+      "materialHypotheses": "The same supplied OrdinaryStateFamily W at its original scale and fixed nodes, original StageWeight, and region membership, closed-strip physical smoothness and original pointwise equation at each member. All ordinary stages, including the empty stage, are quantified; conclusions concern the identical maps.",
+      "role": "proof",
+      "sourceSha256": "22be5005855550e265d1f2276d9baef776d3111dc8f448e3c27a7affc81a329f"
+    },
+    {
+      "path": "JainFirst/Unconditional/DiscFiniteEnergy/Consumer.lean",
+      "declaration": "JainFirst.Unconditional.DiscFiniteEnergy.trineFamily_finiteEnergy",
+      "line": 77,
+      "materialHypotheses": "The same supplied TrineStateFamily W, its original scale and nodes, regional zeros of the same measured equation, and the original local-S datum bounds 0 < epsilonL < pi. The unchanged existing local-S theorem is applied memberwise.",
+      "role": "proof",
+      "sourceSha256": "22be5005855550e265d1f2276d9baef776d3111dc8f448e3c27a7affc81a329f"
+    },
+    {
+      "path": "JainFirst/Unconditional/DiscNonlinear/CompletedTrineFaceWMeasuredZeroFiniteEnergy.lean",
+      "declaration": "JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW.actual_trine_measured_zero_finite_energy",
+      "line": 40,
+      "materialHypotheses": "Unchanged existing theorem for the original W, 0 < epsilonL < pi, supplied chord, side and face, fixed node, positive scale and a regional zero of the same W.trineMeasured equation. It derives integrability for that exact map's original stripDensity.",
+      "role": "proof",
+      "sourceSha256": "073a45a0a7a2e4c3be6a55db343bb25ab72bac79811bdc44e1c1437e3f7a56ae"
+    },
+    {
+      "path": "JainFirst/Unconditional/DiscFiniteEnergy/Audit.lean",
+      "declaration": "run_cmd",
+      "line": 24,
+      "materialHypotheses": "Exhaustive audit of all declarations from the six actual implementation origins, including private and generated declarations; fourteen required public heads and four literal source-family bodies. Complete elaborated types and closed bodies are printed, and recursive axioms are confined to propext, Classical.choice and Quot.sound. Execution and independent full-contract acceptance are recorded separately.",
+      "role": "audit",
+      "sourceSha256": "c7d2f14afeb939868c359b2e2b0e6bccb0ca12c4b7567dcabd72e459164347a4"
+    }
+  ],
+  "sourceSha256": {
+    "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryCentre.lean": "bac68bf77902c60153dd292cb931590d234e6cc027ae59fd0960a97900f9ac12",
+    "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryGeometry.lean": "6c3ed898250446ad99fecdef667d9076db89609d630f5bee6a8189daed6871bd",
+    "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryEnergy.lean": "89e8346929f60bd046145be4a03192da9d069c0b4466db5b27690e0394431433",
+    "JainFirst/Unconditional/DiscFiniteEnergy/Family.lean": "95eb3400260f3f66d46a241724d0049a032aec99cfa8fd7fb5f51f45b25bee38",
+    "JainFirst/Unconditional/DiscFiniteEnergy/Consumer.lean": "22be5005855550e265d1f2276d9baef776d3111dc8f448e3c27a7affc81a329f",
+    "JainFirst/Unconditional/DiscFiniteEnergy/Audit.lean": "c7d2f14afeb939868c359b2e2b0e6bccb0ca12c4b7567dcabd72e459164347a4",
+    "JainFirst/Unconditional/DiscNonlinear/CompletedTrineFaceWMeasuredZeroFiniteEnergy.lean": "073a45a0a7a2e4c3be6a55db343bb25ab72bac79811bdc44e1c1437e3f7a56ae",
+    "JainFirst/Floer/StripCore.lean": "02334ef0142cf7d7355080aa10bc31cb69a382b2f0ba86961f65f84803debc56"
+  },
+  "reviewBasisKey": "discFiniteEnergy400c",
+  "evidenceDirectory": "blueprint/evidence/disc-finite-energy-400c",
+  "expectedFreshRoots": 7,
+  "expectedCompanions": 42,
+  "expectedOrigins": 6,
+  "expectedPublicHeads": 14,
+  "expectedDefinitionBodies": 4,
+  "mathematicalAcceptance": null,
+  "receiverArtifact": null,
+  "integrationBase": null,
+  "scope": "Target-only status and evidence update. Original statement, assumptions, needs, title, group, paper assignment and every other node stay unchanged; frozen mathematical structure and layout bytes stay unchanged. Counts are recomputed from actual latest-base nodes. The complete untouched provider ZIP and all complete evidence bytes are preserved; borrowed dependency binary bodies are absent and no independent replay of those imports is claimed."
+}
