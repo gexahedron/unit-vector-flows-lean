@@ -72,7 +72,7 @@ private def binderTag : BinderInfo → String
 partial def encodeExpr (expression : Expr) : EncodeM Nat := do
   -- ExprStructMap uses Expr.equal, retaining binder names and binder kinds.
   -- Ordinary BEq Expr is intentionally unsuitable for this serialization.
-  if let some index := (← get).expressionIds[⟨expression⟩]? then
+  if let some index := (← get).expressionIds[ExprStructEq.mk expression]? then
     return index
   let encoded ← match expression with
     | .bvar index => pure (row "bvar" #[toJson index])
@@ -114,7 +114,7 @@ partial def encodeExpr (expression : Expr) : EncodeM Nat := do
   let index := (← get).expressions.size
   modify fun state ↦ { state with
     expressions := state.expressions.push encoded
-    expressionIds := state.expressionIds.insert ⟨expression⟩ index }
+    expressionIds := state.expressionIds.insert (ExprStructEq.mk expression) index }
   return index
 
 def encode (expression : Expr) (parameters : List Name) : Except String Json := do
