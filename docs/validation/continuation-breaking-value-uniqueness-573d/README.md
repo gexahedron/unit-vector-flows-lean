@@ -1,0 +1,17 @@
+# Continuation breaking value uniqueness
+
+Claim: https://github.com/gexahedron/unit-vector-flows-lean/issues/198
+
+Branch: `astra-573d-paper-gap`. Original source: `3743428f6731f92240cbec759b8eb67904d9543e`.
+
+The original action and its five prerequisites are preserved in `original-contract.json`. The owned source prefix is `JainFirst/Unconditional/ContinuationBreakingValueUniqueness/`.
+
+## Mathematical plan
+
+For the same retained framed continuation section, derive the nonlinear remainder estimate in terms of the continuous coordinate values from the fixed compact coefficient data. Use the same sliced right inverse to absorb a sufficiently small value bound. Derive decay of the projected defect from the already selected small correction and its quadratic remainder. This brings every small-valued sliced zero into a fixed small ball, where quadratic difference absorption identifies it with that selected correction. Finite carriers admit common positive tolerances and neck thresholds.
+
+The selected continuation problem, full endpoint paths, original weight, completion, tubes, frames, phase and correction state are fixed. No source-norm smallness premise is imposed on the unknown zero. No new residual-decay predecessor or uniqueness premise is added.
+
+## Checkpoint status
+
+Initial claim checkpoint only. Proof sources and compiler evidence are in progress. The blueprint action remains Open. Acceptance requires fresh checks of every owned root, exhaustive recursive axiom audits and independent comparison with the original statement. No manuscript edit is currently indicated.
