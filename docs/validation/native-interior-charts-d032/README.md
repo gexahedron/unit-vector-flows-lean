@@ -42,7 +42,7 @@ an equality of classwise indices alone is insufficient.
 4. Obtain author-separated original-contract/manuscript and executable-evidence
    reviews before publishing a status change.
 
-## Current checkpoint
+## First compiler checkpoint
 
 The blueprint action remains **Open**. Source inspection is favorable. The first
 fresh strict root, `NativeInteriorCharts.LocalDimension`, passed unchanged with
@@ -107,3 +107,41 @@ fifteen implementation roots and exhaustive audit remain pending.
 exception was never exercised: the exact official `Init.ilean` is present and
 hashed in our runtime. Both dormant exception branches have also been removed
 from the future driver. No missing recorded import may be skipped.
+
+## Current validation checkpoint
+
+The action remains **Open**. The three completed implementation roots are still
+`LocalDimension`, `StratumTransport` and `OpenChart`. Two further prerequisites
+passed fresh strict checks: `Floer.CompactControlledSquareHomotopy` and
+`Analysis.RegularZeroCoordinates`. They do not increase the count of completed
+owned implementation roots.
+
+The class-fibre batch ended with shell status 137 while processing
+`CompactControlledEmbeddedRetracts`, which has no completed receipt. The later
+index/interval batch records exit 247 with an empty diagnostic for
+`Native.StripSlicedZeroCoordinates`; `ChartIndex` was consequently blocked.
+The immutable progress and interruption packets preserve both completed
+prerequisites, the original unsuccessful records, and the unattempted roots.
+The cause of a termination is not inferred from an empty compiler log.
+
+The reviewed hosted procedure is durable at
+`a63c37152bf9c3b401297d71cbd686c0feeeb43b`. Exact-scope run
+[48353446060](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48353446060)
+has passed source/PR/compiler verification, full-checkpoint restoration,
+package preparation and bounded swap setup, and has entered the build and
+fresh-check step for all eighteen implementations plus the strengthened audit.
+Its setup successes are not implementation or audit acceptance.
+
+The first 37-part cache transfer is fully received and separately qualified:
+2,732 historical modules, 16,392 compiler companions and 113,436 original
+source/import bindings match. Those original receipts used
+`warningAsError=false`; this fact is preserved explicitly. They supply
+dependency acceleration only. Every owned fresh check still requires warnings
+as errors and the actual recursive axiom audit. The separately reviewed extra
+tranche extends the same coherent old source/byte cohort without repeating
+the previously transferred compiled outputs; consumer qualification remains
+required after reception. Cache counts never count as completed action roots.
+
+All seven original prerequisites, the complete original action contract,
+peer records and the frozen layout remain unchanged. No completed proof of the
+whole action is claimed by this checkpoint.
