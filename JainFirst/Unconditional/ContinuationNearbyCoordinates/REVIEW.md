@@ -373,3 +373,33 @@ output companions for `UniformInverse` at the repaired `e51a229d…` source hash
 These are real fresh compiler results within their explicit diagnostic scopes.
 The complete 19-root action, executed exhaustive audit and original-artifact
 acceptance remain pending.
+
+## Review of the exact completed-cache transport shortcut
+
+Full run
+[48237006121](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48237006121)
+at `b5df2e58a941d433ec8506cc788441a0dd773599` restored both the compatible
+external cache and this lane's source-qualified dependency cache successfully.
+It then failed before owned Lean checking because the redundant official-main
+artifact download encountered a TCP read timeout. The unchanged original log
+is `/tmp/jain-5f89-env/nearby-full-48237006121-original-job.log`.
+This infrastructure failure supplies no new theorem diagnostic or acceptance.
+
+The reviewed repair permits one fixed prior-cache shortcut. It requires the
+literal actual Actions-cache key for the original full run at `c62261dae...`,
+after validating the same compiler, configuration and ABI. The reviewer
+independently checked that original run's log: all seven external Lake batches
+completed successfully, followed by a successful save of that exact cache key.
+The shortcut fetches and preserves the original attempt-1 producer metadata,
+including its honest final `failure` conclusion from later owned proof errors.
+Its separate receipt explicitly records that no main download or main restore
+was performed and that external hydration is still required. Other cache keys
+and misses retain the existing pinned official-main transport.
+
+The three workflow edits only prefer this exact cache key before their prior
+fallback keys. Stock Lake hydration, exact project-source and imported-output
+qualification, the source-closure checks and all 19 fresh owned/audit checks
+are unchanged. Both root and the inverse-source reviewer independently
+approved the narrow change; the bootstrap rejection self-test passed again.
+Full compilation, the executed audit and independent original-artifact
+acceptance remain pending.

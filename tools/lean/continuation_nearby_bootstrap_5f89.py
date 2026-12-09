@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Seed the compatible cache with one pinned successful official-main checkpoint.
+"""Seed the compatible cache, or reuse its exact previously completed lane cache.
 
 This helper never accepts proofs. The unchanged ci.py restore validates every
 archive member before mutation, and the scoped build still freshly checks all
 owned/audit roots. There are deliberately no configurable producer pins. This
 transport honestly records any preceding Actions cache hit; it never relabels
 a hit as a miss, changes common restore guards, or admits project outputs.
+One fixed completed lane cache avoids a redundant multi-gigabyte download;
+unchanged stock Lake hydration still qualifies every external module.
 """
 from __future__ import annotations
 
@@ -56,6 +58,14 @@ PROVENANCE_FILES = (
     "download-resource-plan.json", "resource-plan.json",
 )
 FUTURE_HEADROOM = 6 * 1024**3
+# This exact immutable Actions cache was saved after the authenticated main
+# restore and all seven external hydration batches completed. Its producer
+# failed only in later owned proofs; that failure is preserved honestly below.
+PRIOR_CACHE_RUN_ID = 48235433833
+PRIOR_CACHE_SOURCE = "c62261dae6329bcd5d37b4cc88e56482707b1ab5"
+PRIOR_CACHE_WORKFLOW = ".github/workflows/continuation-nearby-check-5f89.yml"
+PRIOR_CACHE_KEY = ("lean-v1-46bc52e7df9951794fac271d46a5013a-nearby-5f89-"
+                   "c62261dae6329bcd5d37b4cc88e56482707b1ab5-1")
 
 
 def require_space(free: int, needed: int, label: str) -> None:
@@ -139,6 +149,53 @@ def validate_identity(identity: dict) -> None:
             or identity.get("configuration") != CONFIGURATION
             or ci.abi_key(identity) != ABI):
         raise ValueError("Current compiler/configuration is not the pinned checkpoint ABI")
+
+
+def prior_cache_matches(identity: dict, actual_key: str) -> bool:
+    validate_identity(identity)
+    return actual_key == PRIOR_CACHE_KEY
+
+
+def validate_prior_cache_run(run: dict) -> None:
+    expected = {"id": PRIOR_CACHE_RUN_ID, "run_attempt": 1,
+                "head_sha": PRIOR_CACHE_SOURCE, "head_branch": BRANCH,
+                "event": "push", "path": PRIOR_CACHE_WORKFLOW,
+                "status": "completed", "conclusion": "failure"}
+    if (any(run.get(key) != value for key, value in expected.items())
+            or any(run.get(key, {}).get("full_name") != REPOSITORY
+                   for key in ("repository", "head_repository"))):
+        raise ValueError("Pinned prior-cache producer differs")
+
+
+def retain_prior_cache(repo: Path, provenance: Path, identity: dict, source: str) -> None:
+    actual_key = os.environ["RESTORED_ACTIONS_CACHE_KEY"]
+    if not prior_cache_matches(identity, actual_key):
+        raise ValueError("Only the exact complete prior cache can skip main transport")
+    endpoint = f"repos/{REPOSITORY}/actions/runs/{PRIOR_CACHE_RUN_ID}/attempts/1"
+    original = subprocess.check_output(["gh", "api", endpoint], cwd=repo)
+    validate_prior_cache_run(json.loads(original))
+    original_path = provenance / "prior-cache-run.json"
+    original_path.write_bytes(original)
+    receipt = {
+        "schema": SCHEMA, "status": "prior-portable-cache-restored",
+        "method": "prior-portable-cache-restored", "repository": REPOSITORY,
+        "actions_cache_matched_key": actual_key,
+        "cache_producer_run_id": PRIOR_CACHE_RUN_ID, "cache_producer_run_attempt": 1,
+        "cache_producer_source_commit": PRIOR_CACHE_SOURCE,
+        "cache_producer_workflow_path": PRIOR_CACHE_WORKFLOW,
+        "cache_producer_conclusion": "failure",
+        "cache_producer_run_json_sha256": ci.digest(original_path),
+        "original_main_seed": {"run_id": RUN_ID, "source_commit": SOURCE,
+                               "artifact_id": ARTIFACT_ID, "archive_sha256": ARCHIVE_SHA256},
+        "identity": identity, "abi_key": ABI, "consumer_source_commit": source,
+        "main_download_performed": False, "main_restore_performed": False,
+        "external_hydration_required": True,
+        "acceptance": "dependency-cache-only-all-owned-roots-still-require-fresh-checks",
+    }
+    ci.write_json(provenance / "prior-cache-receipt.json", receipt)
+    print(json.dumps({"status": receipt["status"], "actions_cache_matched_key": actual_key,
+                      "cache_producer_run_id": PRIOR_CACHE_RUN_ID,
+                      "abi_key": ABI, "provenance": str(provenance)}), flush=True)
 
 
 def validate_marker(marker: dict, identity: dict) -> None:
@@ -258,6 +315,9 @@ def main() -> None:
     state.mkdir(parents=True, exist_ok=True)
     provenance = state / PROVENANCE_NAME
     provenance.mkdir(parents=True, exist_ok=False)
+    if prior_cache_matches(identity, os.environ["RESTORED_ACTIONS_CACHE_KEY"]):
+        retain_prior_cache(repo, provenance, identity, source)
+        return
     for name, endpoint in (
         ("run.json", f"repos/{REPOSITORY}/actions/runs/{RUN_ID}/attempts/{ATTEMPT}"),
         ("artifacts.json", f"repos/{REPOSITORY}/actions/runs/{RUN_ID}/artifacts?per_page=100"),
@@ -336,6 +396,21 @@ def self_test() -> None:
         except ValueError:
             continue
         raise AssertionError("Invalid checkpoint ABI accepted: " + key)
+    assert prior_cache_matches(identity, PRIOR_CACHE_KEY)
+    for key in ("", PRIOR_CACHE_KEY + "-extra", PRIOR_CACHE_KEY.replace(PRIOR_CACHE_SOURCE, "0" * 40)):
+        assert not prior_cache_matches(identity, key)
+    prior = {"id": PRIOR_CACHE_RUN_ID, "run_attempt": 1, "head_sha": PRIOR_CACHE_SOURCE,
+             "head_branch": BRANCH, "event": "push", "path": PRIOR_CACHE_WORKFLOW,
+             "status": "completed", "conclusion": "failure",
+             "repository": {"full_name": REPOSITORY}, "head_repository": {"full_name": REPOSITORY}}
+    validate_prior_cache_run(prior)
+    for key, value in (("id", RUN_ID), ("head_sha", SOURCE), ("conclusion", "success"),
+                       ("status", "in_progress"), ("path", WORKFLOW), ("head_branch", "main")):
+        try:
+            validate_prior_cache_run({**prior, key: value})
+        except ValueError:
+            continue
+        raise AssertionError("Invalid prior-cache producer accepted: " + key)
     require_space(10, 10, "fixture")
     try:
         require_space(9, 10, "fixture")
@@ -349,7 +424,7 @@ def self_test() -> None:
         except ValueError:
             continue
         raise AssertionError("Missing producer/artifact pins accepted")
-    print("Pinned producer, artifact, ABI and disk-budget rejection checks passed")
+    print("Pinned producer, artifact, exact prior-cache, ABI and disk-budget rejection checks passed")
 
 
 if __name__ == "__main__":
