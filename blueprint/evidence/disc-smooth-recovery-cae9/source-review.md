@@ -77,13 +77,17 @@ The reviewer independently checked the sole change in `fb1cd7794a41644d03aa383fc
 
 The reviewer also checked that `StageWeight` is part of the original retained selector, rather than a new analytic premise or a consequence of positivity alone. The already formalized `nonlinear-estimates--disc-face-sections` action retains this same selected weight with W. In `RetainedJointOriginalDiscWSelection.lean`, `selectedWeightOrder_retainedJointOriginalDiscW_with_physical_domains` returns both `∀ P, StageWeight G φ P δ` and the selected original W in one packet. `exists_retainedJointOriginalDiscW_with_physical_domains` uses that external `hw` when constructing W; the bare W record does not itself imply it. The Hamiltonian-identification lemma `retainedNativeDiscAxes_hamiltonian` uses the selected final-stage exclusion, with the original base-height identity at the empty stage and `P.height` otherwise. Smooth recovery uses that Hamiltonian identity and `hw.1.le`, not a new smoothness or Fredholm assumption. Consequently the original action retains its existing selected data and requires no additional unfinished prerequisite beyond the coherent correction family.
 
+## Original boundary-presentation visibility review
+
+The reviewer independently checked the exact two-import change in `a03a1491b7bb7f3538fd748d1e579df2f7b04cff`. `Ordinary` privately imports all of `NativeSelectedStageZeroGeometry` and `NativeInterface.V2.Application`. The former's unchanged `boundaryEmbedding` wraps the original mixed-stage brane embedding; the latter's `graphBranes` is marked `@[no_expose]` and uses the original vertex parametrization. The new imports expose these existing definitions to the unchanged support-to-range boundary-trace proof. Both original boundary branes, every supplied state, all hypotheses and the complete theorem/proof body are preserved. Source-contract review passes at the updated Ordinary fingerprint. The preceding `913f0f0` run remains failed diagnostic evidence; acceptance still requires fresh compilation and the executed exhaustive audit of the repaired source.
+
 ## Reviewed source fingerprints
 
 | File | SHA256 |
 | --- | --- |
 | `JainFirst/Unconditional/DiscSmoothRecovery/OrdinaryGeometry.lean` | `ad391560d209142b66f4f61a074a14a8e6dbdef19a98a89cac0c0a683033d592` |
 | `JainFirst/Unconditional/DiscSmoothRecovery/OrdinaryCore.lean` | `df66f9246d6f330ce76db4d6440dd77ee3ec4967a4be24f6de23b7ca65d93fca` |
-| `JainFirst/Unconditional/DiscSmoothRecovery/Ordinary.lean` | `c7f978e1d3055c357e5fac66b9a6939f7834b5b161f20ec8a7d72b2056d2d919` |
+| `JainFirst/Unconditional/DiscSmoothRecovery/Ordinary.lean` | `9bc92e96a254e4fdc5973aa27ed9dfc0a0a5911813b4bd083a662b6b4156b713` |
 | `JainFirst/Unconditional/DiscNonlinear/CompletedTrineFaceWMeasuredZeroRegularity.lean` | `d10e52b075c55867dddc870ccc67db2579749e8337ebaf17624c6a1bd7991e77` |
 | `JainFirst/Unconditional/DiscSmoothRecovery/Main.lean` | `1ca12c5f4556560e4f45655861f46d490e8d743b4424d9892c808c245bd454e5` |
 | `JainFirst/Unconditional/DiscSmoothRecovery/Consumer.lean` | `f1f67804110e022c00513be0ab702c7fa19d868519509151dddb770db1e9b1b9` |
