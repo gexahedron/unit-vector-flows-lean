@@ -1330,7 +1330,9 @@ theorem installedMovingCoefficientClass_add_of_original_add
         installedMovingCoefficientClass G edge hRef upper hUpper hr s a w := by
   unfold installedMovingCoefficientClass
   rw [h]
-  exact polygonClass_labelCast_add _ _ _
+  exact polygonClass_labelCast_add
+    (commonLabels_eq_nativeSupports G edge hRef upper hUpper a hr s).symm
+    u.polygonClass w.polygonClass
 
 end JainFirst.Unconditional.ContinuationCoherentClass
 
@@ -1441,6 +1443,7 @@ from properness of its existing complete trace embedding. -/
 theorem isClosed_movingCoefficientUpper : IsClosed High := by
   exact (upperBrane_isProperMap edge hR s).isClosedMap.isClosed_range
 
+include φ in
 /-- All three neighborhood retractions are constructed from the literal
 embeddings. Actual points on the two labels discharge nonemptiness; the
 statement does not assume target compactness, Lagrangian geometry of the
@@ -1451,8 +1454,10 @@ theorem nonempty_movingCoefficientRetracts (x₀ : Low) (x₁ : High) :
   let U := (upperBrane edge hR s).embedding
   have hL : range L = Low := movingCoefficientEmbedding_range G φ edge hRef upper hUpper a
   have hU : range U = High := rfl
-  obtain ⟨p,hp⟩ := hL.symm ▸ x₀.property
-  obtain ⟨q,hq⟩ := hU.symm ▸ x₁.property
+  have hx₀ : x₀.val ∈ range L := by simpa only [hL] using x₀.property
+  have hx₁ : x₁.val ∈ range U := by simpa only [hU] using x₁.property
+  obtain ⟨p,hp⟩ := hx₀
+  obtain ⟨q,hq⟩ := hx₁
   letI : Nonempty (ℂ × (V → TrineLevel)) := ⟨p⟩
   letI : Nonempty (upperBrane edge hR s).carrier := ⟨q⟩
   letI : Nonempty Target := ⟨x₀.val⟩
@@ -1910,9 +1915,9 @@ local notation "Target" => CobordismFixedBoundaryAmbient (D → UnitSphere)
 local notation "IM" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))
 
-attribute [local instance] movingFramesFeatureBaseNormedGroup movingFramesFeatureBaseNormedSpace
-  movingFramesFeatureNormedSpace movingFramesFeatureDerivativeNormedSpace
-  movingFramesJetNormedSpace movingFramesJetProper
+attribute [local instance] movingBaseNormedGroup movingBaseNormedSpace
+  movingFeatureNormedSpace movingFeatureDerivativeNormedSpace
+  movingJetNormedSpace movingJetProper
 
 variable {rW : ℝ} {hrW : 0 < rW} {W : NativeCylindricalTestWindow hrW} {forward : Bool}
   {form : SmoothTwoForm (ModelWithCorners.prod
@@ -2514,7 +2519,7 @@ section Compact
 variable {E : Type} [Fintype E]
 
 local notation "M" => Dart E → UnitSphere
-local notation "I" => sphereProductModel (Dart E)
+local notation "CompactModel" => sphereProductModel (Dart E)
 local notation "form" => sphereProductForm (Dart E)
 
 attribute [local instance] compactFramesJetProper
@@ -2539,17 +2544,20 @@ theorem CompactBreakingClassAt.negative_nativeRecovery
     let t := T.negative q.input q.middle q.output q.continuation q.autonomous
     ∃ hR : t.start ≤ R, ∀ (b : StripW1p δ (t.frames R hR).planes 4),
       b ∈ (t.frames R hR).tube.region →
-      ∀ (hRecovery : RecoveredMap (I := I) (fun _ ↦ L₀) (fun _ ↦ L₁)
+      ∀ (hRecovery : RecoveredMap (I := CompactModel) (fun _ ↦ L₀) (fun _ ↦ L₁)
           q.input q.output.val ((t.frames R hR).tube.map b))
         (hEquation : RecoveryEquation K ((t.frames R hR).tube.map b))
         (hEnergy : IntegrableOn
           (continuationDensity K ((t.frames R hR).tube.map b)) openStrip),
-        (nativeRecovery hRecovery hEquation hEnergy).polygonClass =
+        (nativeRecovery (D := K) (g := (t.frames R hR).tube.map b)
+          hRecovery hEquation hEnergy).polygonClass =
           q.autonomous.toContinuation.polygonClass + q.continuation.polygonClass := by
   obtain ⟨hR, hClass⟩ := h
   refine ⟨hR, ?_⟩
   intro b hb hRecovery hEquation hEnergy
-  exact hClass b hb (nativeRecovery hRecovery hEquation hEnergy) rfl
+  exact hClass b hb (nativeRecovery (D := K)
+    (g := ((T.negative q.input q.middle q.output q.continuation q.autonomous).frames R hR).tube.map b)
+    hRecovery hEquation hEnergy) rfl
 
 /-- The exact positive coherent correction is read as its original
 native recovery using only the three named predecessor conclusions. -/
@@ -2561,17 +2569,20 @@ theorem CompactBreakingClassAt.positive_nativeRecovery
     let t := T.positive q.output q.middle q.input q.continuation q.autonomous
     ∃ hR : t.start ≤ R, ∀ (b : StripW1p δ (t.frames R hR).planes 4),
       b ∈ (t.frames R hR).tube.region →
-      ∀ (hRecovery : RecoveredMap (I := I) (fun _ ↦ L₀) (fun _ ↦ L₁)
+      ∀ (hRecovery : RecoveredMap (I := CompactModel) (fun _ ↦ L₀) (fun _ ↦ L₁)
           q.input.val q.output ((t.frames R hR).tube.map b))
         (hEquation : RecoveryEquation K ((t.frames R hR).tube.map b))
         (hEnergy : IntegrableOn
           (continuationDensity K ((t.frames R hR).tube.map b)) openStrip),
-        (nativeRecovery hRecovery hEquation hEnergy).polygonClass =
+        (nativeRecovery (D := K) (g := (t.frames R hR).tube.map b)
+          hRecovery hEquation hEnergy).polygonClass =
           q.continuation.polygonClass + q.autonomous.toContinuation.polygonClass := by
   obtain ⟨hR, hClass⟩ := h
   refine ⟨hR, ?_⟩
   intro b hb hRecovery hEquation hEnergy
-  exact hClass b hb (nativeRecovery hRecovery hEquation hEnergy) rfl
+  exact hClass b hb (nativeRecovery (D := K)
+    (g := ((T.positive q.output q.middle q.input q.continuation q.autonomous).frames R hR).tube.map b)
+    hRecovery hEquation hEnergy) rfl
 
 end Compact
 
@@ -2583,9 +2594,9 @@ local notation "Target" => CobordismFixedBoundaryAmbient (D → UnitSphere)
 local notation "IM" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))
 
-attribute [local instance] movingFramesFeatureBaseNormedGroup movingFramesFeatureBaseNormedSpace
-  movingFramesFeatureNormedSpace movingFramesFeatureDerivativeNormedSpace
-  movingFramesJetNormedSpace movingFramesJetProper
+attribute [local instance] movingBaseNormedGroup movingBaseNormedSpace
+  movingFeatureNormedSpace movingFeatureDerivativeNormedSpace
+  movingJetNormedSpace movingJetProper
 
 variable {rW : ℝ} {hrW : 0 < rW} {W : NativeCylindricalTestWindow hrW} {forward : Bool}
   {form : SmoothTwoForm (ModelWithCorners.prod
@@ -2618,13 +2629,16 @@ theorem MovingBreakingClassAt.negative_nativeRecovery
         (hEquation : RecoveryEquation K ((t.frames R hR).tube.map b))
         (hEnergy : IntegrableOn
           (continuationDensity K ((t.frames R hR).tube.map b)) openStrip),
-        (coefficientView hLo (nativeRecovery hRecovery hEquation hEnergy)).polygonClass =
+        (coefficientView hLo (nativeRecovery (D := K) (g := (t.frames R hR).tube.map b)
+          hRecovery hEquation hEnergy)).polygonClass =
           (coefficientView (fun _ ↦ hLm) q.autonomous.toContinuation).polygonClass +
           (coefficientView hLo q.continuation).polygonClass := by
   obtain ⟨hR, hClass⟩ := h
   refine ⟨hR, ?_⟩
   intro b hb hRecovery hEquation hEnergy
-  exact hClass b hb (nativeRecovery hRecovery hEquation hEnergy) rfl
+  exact hClass b hb (nativeRecovery (D := K)
+    (g := ((T.negative q.input q.middle q.output q.continuation q.autonomous).frames R hR).tube.map b)
+    hRecovery hEquation hEnergy) rfl
 
 /-- The exact positive coherent correction is read as its original
 native recovery using only the three named predecessor conclusions. -/
@@ -2642,13 +2656,16 @@ theorem MovingBreakingClassAt.positive_nativeRecovery
         (hEquation : RecoveryEquation K ((t.frames R hR).tube.map b))
         (hEnergy : IntegrableOn
           (continuationDensity K ((t.frames R hR).tube.map b)) openStrip),
-        (coefficientView hLo (nativeRecovery hRecovery hEquation hEnergy)).polygonClass =
+        (coefficientView hLo (nativeRecovery (D := K) (g := (t.frames R hR).tube.map b)
+          hRecovery hEquation hEnergy)).polygonClass =
           (coefficientView hLo q.continuation).polygonClass +
           (coefficientView (fun _ ↦ hLp) q.autonomous.toContinuation).polygonClass := by
   obtain ⟨hR, hClass⟩ := h
   refine ⟨hR, ?_⟩
   intro b hb hRecovery hEquation hEnergy
-  exact hClass b hb (nativeRecovery hRecovery hEquation hEnergy) rfl
+  exact hClass b hb (nativeRecovery (D := K)
+    (g := ((T.positive q.output q.middle q.input q.continuation q.autonomous).frames R hR).tube.map b)
+    hRecovery hEquation hEnergy) rfl
 
 end Moving
 

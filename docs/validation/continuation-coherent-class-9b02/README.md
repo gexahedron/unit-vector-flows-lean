@@ -17,7 +17,7 @@ phase and chosen states may not be replaced.
 The original eight prerequisites remain explicit. This checkpoint makes no
 claim of compilation, mathematical acceptance or blueprint completion.
 
-The current compiler repair is recorded in `compiler-repair-1-checkpoint.md`.
+The current compiler repair is recorded in `compiler-repair-2-checkpoint.md`.
 The baseline organization is recorded in `consolidated-source-checkpoint.md`.
 Earlier checkpoint notes remain historical receipts of their own source
 revisions; source review alone never grants compiler acceptance.
