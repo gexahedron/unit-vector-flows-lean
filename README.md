@@ -6,21 +6,6 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 
 Lean formalization of *S²-flows on bridgeless graphs*.
 
-<!-- BEGIN disc-finite-energy-400c -->
-The original disc-face corrections have finite energy for every ordinary stage,
-including the empty stage, and every local-S face, using each datum's unchanged
-common scale and literal tube maps. The action is **Conditional** on its three
-original inputs: the coherent correction family, closed-strip smoothness, and
-the original physical equation. The ordinary proof derives longitudinal L²
-from the retained weighted coordinate and actual preglue; the local-S case
-reuses the existing measured-zero theorem. Complete fresh compiler evidence,
-the exhaustive six-origin audit, and independent full-contract review are
-preserved in the [verification](blueprint/evidence/disc-finite-energy-400c/verification.json)
-and [mathematical review](blueprint/evidence/disc-finite-energy-400c/mathematical-review.md).
-The original paper statement and all three dependency arrows are retained.
-The full Jain theorem remains open.
-<!-- END disc-finite-energy-400c -->
-
 <!-- BEGIN continuation-class-local-constancy-577a -->
 The original continuation class is locally constant for all nine required paper
 continuation cases at the same retained regular parameter, with the original
@@ -217,7 +202,7 @@ The six witness fields remain stage, square, baseNonempty, baseZero, replaceEdge
 
 ## Blueprint and verification
 
-The displayed blueprint contains **791 atomic actions and 2337 arrows**, the full prerequisite closure of target: **605 Formalized, 179 Open and 7 Conditional**. The [complete source audit](blueprint/evidence/complete-source-audit.md) reviewed every one of the 536 previously active actions, repaired hypotheses and selected-data dependencies, and preserved 13 unnecessary or superseded actions outside the active graph. The original 208 bundled cards, 235 earlier archived records and all source files remain preserved. Every active statement and input list is bound to its source review. A proved implication with supplied native-recovery hypotheses is not native recovery existence. The audit followed the pull through `65f9f04`; it did not perform a fresh whole-project Lean replay. Earlier contribution paragraphs retain the counts and scopes at their recorded verification checkpoints.
+The displayed blueprint contains **791 atomic actions and 2337 arrows**, the full prerequisite closure of target: **605 Formalized, 180 Open and 6 Conditional**. The [complete source audit](blueprint/evidence/complete-source-audit.md) reviewed every one of the 536 previously active actions, repaired hypotheses and selected-data dependencies, and preserved 13 unnecessary or superseded actions outside the active graph. The original 208 bundled cards, 235 earlier archived records and all source files remain preserved. Every active statement and input list is bound to its source review. A proved implication with supplied native-recovery hypotheses is not native recovery existence. The audit followed the pull through `65f9f04`; it did not perform a fresh whole-project Lean replay. Earlier contribution paragraphs retain the counts and scopes at their recorded verification checkpoints.
 
 The nearby continuation-coordinate action is now formalized for all nine original paper constructors and both breaking directions, using the same positive weight, complete endpoint paths, preglue and retained frames. The proof recovers a state in the original weighted source, tube region and core, with exact compactified-map equality and the original coordinate-value bound. All 19 roots passed fresh strict compilation; the exhaustive audit covers 199 declarations, including 121 private declarations and all 41 required public heads, with only the standard three recursive axioms. The [mathematical report](blueprint/evidence/continuation-nearby-coordinates-5f89.md) records the source, independent reviews and durably published original build evidence. This promotes one action; phase-slice, gluing and final-conjecture obligations retain their separate statuses.
 
