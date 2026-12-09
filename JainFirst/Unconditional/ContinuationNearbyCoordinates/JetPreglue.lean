@@ -90,6 +90,7 @@ theorem negativePreglue_ambientDifference_memLp
         (huEnd.mono_rate ((min_le_right rv _).trans (min_le_right rw ru)))
         (a := R / 2 + 1)
       intro z hz hza
+      change z.1 < -(R / 2 + 1) at hza
       have hzg : z.1 ≤ -(R / 2) - 1 := by linarith
       change i (stripMap (negativeBreakingPreglue C w u R) z) =
         i (stripMap (u.longitudinalShift R).map z)
@@ -149,6 +150,7 @@ theorem positivePreglue_ambientDifference_memLp
         ((hwEnd true).mono_rate ((min_le_right rv _).trans (min_le_left rw ru)))
         (a := 1 - R / 2)
       intro z hz hza
+      change z.1 < -(1 - R / 2) at hza
       have hzg : z.1 ≤ R / 2 - 1 := by linarith
       exact congrArg i (hPreg.central z hz hzg)
   exact memLp_difference_of_common_profile_jets f g ends hf hg he hr hfEnd hgEnd p

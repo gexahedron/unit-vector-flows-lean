@@ -403,3 +403,55 @@ are unchanged. Both root and the inverse-source reviewer independently
 approved the narrow change; the bootstrap rejection self-test passed again.
 Full compilation, the executed audit and independent original-artifact
 acceptance remain pending.
+
+## Second full-run diagnostics and targeted source corrections
+
+Full run
+[48241861572](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48241861572)
+at `a576726e91b8e05bdfb2f51232d60052e010002d` reached the owned strict checks.
+Its unchanged uploaded `strict-results.json` reports fresh passes for
+`UniformInverse`, `CoordinateJets`, `JetDifference`, `JetNativeEndJets` and the
+repaired `EndChords`. It reports actual failures in the four modules below;
+their dependent consumers and audit were blocked. The original ZIP and strict
+receipt are preserved locally under
+`/tmp/jain-5f89-env/nearby-full-48241861572-*`.
+
+`UniformFrames.lean` now privately imports all of the original
+`CompactFiberDerivative` module, making the non-exposed definition body
+available for its existing definitional-equality step. Its complete theorem
+statement and proof body are unchanged. The repaired SHA-256 is
+`e991e93b35ba8d05c5c7093d88ccc35d67953d2ce0b139cabe18a6f7254cc4fe`.
+The root and coordinate-jet reviewers independently approved this one-line
+exposure correction against the original definition and actual error.
+
+`JetPreglue.lean` makes the two already selected negative-ray inequalities
+explicit before the existing linear-arithmetic steps. The actual diagnostic
+displayed both inequalities behind `if true = true`; all tail signs,
+thresholds, maps and theorem statements are unchanged. Its repaired SHA-256
+is `d17f1b891a3940847f6213d9bc238cac39f2ad4e4650b6a0734a0077213f966e`.
+
+`JetEndpointContract.lean` adds `[I.Boundaryless]` to its two generic supplier
+lemmas, matching the existing original global-jet and autonomous-datum
+theorems they invoke. This is a correction to those generic helper signatures.
+The `EndpointEndJets` predicate is unchanged. Every compact and moving caller
+uses the original sphere-product or complex/sphere-product boundaryless model,
+so the original nearby-coordinate action and its nine paper families acquire
+no additional hypothesis. The repaired SHA-256 is
+`70eba683977ce87c73118e173793609d67e3f76bcea8741c33ea8bc50e9a5ded`.
+The root and inverse-source reviewers independently checked both jet repairs
+against the raw errors, original supplier assumptions and actual callers.
+
+`MovingGeometry.lean` applies the existing `mfderiv_congr` theorem to the same
+exact nonlinear inclusion identity. This theorem fixes the derivative
+equality's model-space codomain explicitly, avoiding the failed dependent
+lambda inference. The final frame step evaluates the existing diffeomorphism
+derivative identity on the same vector, reverses that equality and applies the
+same inclusion derivative. Its three public theorem statements are unchanged.
+The repaired SHA-256 is
+`2e1c1e344b5876c2835c0f83167fcf8d0cb14e206b41ef49d9e364861a8ab876`.
+The inverse-source reviewer independently checked the original Mathlib
+`mfderiv_congr` signature and the exact two proof edits.
+
+These are reviewed source repairs based on actual compiler diagnostics. The
+repaired four modules, all higher consumers, the executed audit and complete
+original-artifact acceptance still require the next full run.

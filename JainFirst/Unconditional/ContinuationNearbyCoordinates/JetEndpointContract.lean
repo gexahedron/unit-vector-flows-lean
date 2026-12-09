@@ -46,7 +46,7 @@ def EndpointEndJets (P : StripData form) (L₀ L₁ : Set M) (δ : ℝ) : Prop :
 
 /-- Assemble full native continuation jets from the two original endpoint
 certificates. Neither endpoint, weight nor continuation datum is changed. -/
-theorem fullEndJets_of_endpointSuppliers
+theorem fullEndJets_of_endpointSuppliers [I.Boundaryless]
     {Pm Pp : StripData form} {L₀m L₁m L₀p L₁p : Set M} {δ : ℝ}
     (hm : EndpointEndJets Pm L₀m L₁m δ) (hp : EndpointEndJets Pp L₀p L₁p δ)
     {K : ContinuationData form} {lower upper : ChordInterval → Set M}
@@ -68,7 +68,7 @@ theorem fullEndJets_of_endpointSuppliers
 
 /-- Apply exactly the same endpoint theorem to a genuine native autonomous
 strip. In particular it applies unchanged after any longitudinal shift. -/
-theorem autonomousEndJets_of_endpointSupplier
+theorem autonomousEndJets_of_endpointSupplier [I.Boundaryless]
     {P : StripData form} {L₀ L₁ : Set M} {δ : ℝ}
     (h : EndpointEndJets P L₀ L₁ δ)
     {input output : HamiltonianChord P L₀ L₁} (u : Strip P input output)

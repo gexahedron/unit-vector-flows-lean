@@ -62,8 +62,7 @@ theorem planarGaugeAmbientMotion_native_tangent (r : ℝ) (x : Target) :
   have heq : m ∘ incl = incl ∘ d := by
     funext y
     exact planarGaugeAmbientMotion_inclusion W r y
-  have hd := congrArg (fun f : Target → Amb ↦
-    (mfderiv IM 𝓘(ℝ, Amb) f x : TangentSpace IM x →L[ℝ] Amb)) heq
+  have hd := mfderiv_congr (I := IM) (I' := 𝓘(ℝ, Amb)) (x := x) heq
   rw [mfderiv_comp x (hm.contMDiff.mdifferentiableAt (by simp))
       (incl.contMDiff.mdifferentiableAt (by simp)),
     mfderiv_comp x (incl.contMDiff.mdifferentiableAt (by simp))
@@ -99,7 +98,8 @@ theorem continuationPhysicalReadout_actual_frame
     change mfderiv IM 𝓘(ℝ, Amb) incl (d x)
       (mfderiv IM IM d x (e v)) =
       mfderiv IM 𝓘(ℝ, Amb) incl (d x) (de (e v))
-    rw [DFunLike.congr_fun hde]
+    apply congrArg (mfderiv IM 𝓘(ℝ, Amb) incl (d x))
+    exact (DFunLike.congr_fun hde (e v)).symm
 
 /-- The retained moving coefficients carry the required actual physical
 centre and tangent data, through their original base readout and gauge. -/

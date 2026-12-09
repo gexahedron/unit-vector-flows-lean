@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Unconditional.ContinuationNearbyCoordinates.UniformInverse
 public import JainFirst.Unconditional.ContinuationBreakingFrames.Interfaces
+import all JainFirst.Floer.V4.PairExistence.CompactFiberDerivative
 
 /-! The retained compact coefficients carry the actual tangent hypothesis of
 uniform inverse recovery; the existing frame and readout are kept unchanged. -/
