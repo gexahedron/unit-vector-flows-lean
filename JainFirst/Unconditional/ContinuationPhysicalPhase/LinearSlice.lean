@@ -54,7 +54,7 @@ theorem exists_sourceFunctional_positive
   let J : InteriorPhaseTest E := {
     cutoff := 0
     smooth := contDiff_const
-    compact := by simp
+    compact := HasCompactSupport.zero
     interior := by simp
     covector := 0
   }
@@ -104,7 +104,7 @@ theorem sourceFunctional_ne_zero
     K.sourceFunctional (planes := planes) hδ a e ≠ 0 := by
   intro hzero
   obtain ⟨x, hx⟩ := sourceFunctional_surjective (planes := planes) K hδ a e hnorm 1
-  simpa [hzero] using hx
+  simp [hzero] at hx
 
 /-- The exact one-phase kernel is closed and its original-source
 quotient has dimension one. -/
