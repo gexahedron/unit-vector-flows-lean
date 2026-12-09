@@ -4,6 +4,45 @@ public import JainFirst.Unconditional.ContinuationCollaredAreaDegree.Core
 public import JainFirst.Unconditional.ContinuationCollaredClass.ActualTransverseCorrection
 import Lean
 
+
+/- Diagnostic wrapper only: preserve and report the original elaboration exception. -/
+open Lean Elab Term in
+elab "collared_probe_no_recovery% " t:term : term <= expectedType => do
+  withoutErrToSorry do
+    let reportContext (stage : String) : TermElabM Unit := do
+      for d in ← getLCtx do
+        let ty ← instantiateMVars d.type
+        let rawValue? := d.value? true
+        let value? ← rawValue?.mapM instantiateMVars
+        logInfo m!"PROBE_LOCAL_CONTEXT stage={stage} name={d.userName} raw_type_has_sorry={d.type.hasSorry} raw_type_has_mvar={d.type.hasMVar} type_has_sorry={ty.hasSorry} raw_value_has_sorry={rawValue?.map Expr.hasSorry} raw_value_has_mvar={rawValue?.map Expr.hasMVar} value_has_sorry={value?.map Expr.hasSorry}"
+        if ty.hasSorry then
+          let rendered ← withOptions (fun o ↦
+            (o.set `pp.maxDepth (10 : Nat)).set `pp.maxSteps (1200 : Nat)) do
+              Meta.ppExpr ty
+          logInfo m!"PROBE_LOCAL_TYPE stage={stage} name={d.userName}: {rendered}"
+        if let some value := value? then
+          if value.hasSorry then
+            let rendered ← withOptions (fun o ↦
+              (o.set `pp.maxDepth (10 : Nat)).set `pp.maxSteps (1200 : Nat)) do
+                Meta.ppExpr value
+            logInfo m!"PROBE_LOCAL_VALUE stage={stage} name={d.userName}: {rendered}"
+    try
+      reportContext "before"
+      let e ← elabTermEnsuringType t (some expectedType)
+      logInfo m!"PROBE_RAW_TERM_RETURNED has_sorry={e.hasSorry} has_mvar={e.hasMVar}"
+      synthesizeSyntheticMVarsNoPostponing
+      let e ← instantiateMVars e
+      reportContext "after"
+      logInfo m!"PROBE_RAW_SYNTHESIS_RETURNED has_sorry={e.hasSorry} has_mvar={e.hasMVar}"
+      return e
+    catch ex =>
+      match ex with
+      | .internal id _ =>
+        logInfo m!"PROBE_CAUGHT_INTERNAL name={← id.getName} index={id.idx}"
+      | .error ref msg =>
+        logInfoAt ref m!"PROBE_CAUGHT_ERROR: {msg}"
+      throw ex
+
 /-! Scratch diagnostic only; stricter heartbeat cutoff, no proof acceptance claim. -/
 
 @[expose] public noncomputable section
@@ -93,6 +132,37 @@ variable {K K' : ContinuationData (NativeCylindricalEdgeFirst.edgeForm RD)}
     (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock' c)) LowerFibre)
   (hUpper' : ∀ c, upper' c = Upper)
 
+
+
+/- Minimal controls precede the previously failing declarations. -/
+private def probeIndexOnlyOriginalClass : PolygonClass (TopCat.of Target) Labels :=
+  actualCollaredClass (ι := RD) W hclock u LowerFibre Upper hLower hUpper
+
+run_cmd Lean.logInfo "PROBE_INDEX_ONLY_END: completion marker only; inspect errors and axioms"
+
+private def probeByExactOriginalClass : PolygonClass (TopCat.of Target) Labels := by
+  exact actualCollaredClass (ι := RD) (form := NativeCylindricalEdgeFirst.edgeForm RD) (D := K)
+    W hclock u LowerFibre Upper hLower hUpper
+
+run_cmd Lean.logInfo "PROBE_BY_EXACT_END: completion marker only; inspect errors and axioms"
+
+private def probePositionalOriginalClass : PolygonClass (TopCat.of Target) Labels :=
+  @actualCollaredClass RD inferInstance R hR W (NativeCylindricalEdgeFirst.edgeForm RD)
+    K lower upper input output clock hclock u LowerFibre Upper hLower hUpper
+
+run_cmd Lean.logInfo "PROBE_POSITIONAL_END: completion marker only; inspect errors and axioms"
+
+private def probeNoRecoveryOriginalClass : PolygonClass (TopCat.of Target) Labels :=
+  collared_probe_no_recovery%
+    actualCollaredClass (ι := RD) (form := NativeCylindricalEdgeFirst.edgeForm RD) (D := K)
+      W hclock u LowerFibre Upper hLower hUpper
+
+run_cmd Lean.logInfo "PROBE_NO_RECOVERY_END: completion marker only; inspect errors and axioms"
+
+#print axioms probeIndexOnlyOriginalClass
+#print axioms probeByExactOriginalClass
+#print axioms probePositionalOriginalClass
+#print axioms probeNoRecoveryOriginalClass
 
 private def probeExplicitOriginalClass : PolygonClass (TopCat.of Target) Labels :=
   actualCollaredClass (ι := RD) (form := NativeCylindricalEdgeFirst.edgeForm RD) (D := K)
@@ -202,6 +272,11 @@ run_cmd do
         Lean.logInfo m!"SORRY_RESIDUAL declaration={name} part={tag} head={headName e} has_sorry={e.hasSorry} argument_count={e.getAppArgs.size}"
         if e.hasSorry then
           Lean.logInfo m!"SORRY_RESIDUAL_VALUE declaration={name} part={tag}: {← render e}"
+        if let some label := Lean.Meta.isLabeledSorry? e then
+          match label.module? with
+          | some location =>
+            Lean.logInfo m!"SORRY_SOURCE declaration={name} part={tag} module={location.module} start_line={location.range.pos.line} start_column={location.range.pos.column} end_line={location.range.endPos.line} end_column={location.range.endPos.column}"
+          | none => Lean.logInfo m!"SORRY_SOURCE declaration={name} part={tag} location=none"
         let fnInfo? := match e.consumeMData.getAppFn.consumeMData with
           | .const n _ => fullEnv.find? n
           | _ => none
