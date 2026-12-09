@@ -21,8 +21,8 @@ import tarfile
 import zipfile
 
 REPO = "gexahedron/unit-vector-flows-lean"
-SOURCE = "5c8fdf4515a0f91f5a45624c4fe8182126d7cc16"
-RUN = 48213368482
+SOURCE = "57df6d3ead188442dbffab30cd1df1678b668eab"
+RUN = 48220111669
 ATTEMPT = 1
 PRODUCER_BRANCH = "codex/disc-smooth-recovery-20261209-cae9"
 PRODUCER_WORKFLOW = ".github/workflows/disc-smooth-recovery-cae9.yml"
@@ -49,12 +49,12 @@ COMMON = {
     "tools/lean/lean_gate.py": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e",
 }
 REVIEWED = {
-    PREFIX + "OrdinaryGeometry": "9efb11e55d52268c30bae80ac5601369d477cf8aea293ef5fe3c59623e1410d8",
-    PREFIX + "OrdinaryCore": "0ab26f769482ba498b68e0b9629e5baa7e983953513ebdd8e4cc71a6be4e29b0",
-    PREFIX + "Ordinary": "d470f133a1a2000f1ed540604719b32f80a2e4c68a85bc82317c188dbbe2429d",
+    PREFIX + "OrdinaryGeometry": "ad391560d209142b66f4f61a074a14a8e6dbdef19a98a89cac0c0a683033d592",
+    PREFIX + "OrdinaryCore": "df66f9246d6f330ce76db4d6440dd77ee3ec4967a4be24f6de23b7ca65d93fca",
+    PREFIX + "Ordinary": "9bc92e96a254e4fdc5973aa27ed9dfc0a0a5911813b4bd083a662b6b4156b713",
     TRINE: "d10e52b075c55867dddc870ccc67db2579749e8337ebaf17624c6a1bd7991e77",
-    PREFIX + "Main": "b65f22b05682c410fa97e58832085cb225663617043d0c25419dcd21f07e5da9",
-    PREFIX + "Consumer": "55b198dac940a184ca7f9d2f19474174f306f0846b71d608339465502298e319",
+    PREFIX + "Main": "8832caafc53311064405c0c71e4f0fb94b25c5f6423ae382e3b0380633dd599a",
+    PREFIX + "Consumer": "fe4a74a20782a2e494f8a012c4249eca255c4674cf276bc0385870d9127ff912",
     AUDIT: "62f1292f0d1a3bb97086e0294d892a5203544931d377e0ef7302987372c6f166",
 }
 HEADS = {}
