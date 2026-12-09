@@ -2,11 +2,19 @@
 
 ## Scope and acceptance boundary
 
-This note describes the source statements for the single original action
-`collar-coverage--disc-slice-preglue-closeness`. The action remains **Open**
-until the complete fresh compiler packet, exhaustive audit and independent
-evidence review are accepted. The initial node and its three prerequisites
-are preserved in `original-action.json`.
+This note records the accepted proof of the single original action
+`collar-coverage--disc-slice-preglue-closeness`. All 37 fresh compiler checks
+passed in hosted run `48361647973/1`, and the independent mathematical and
+evidence reviews accepted the original contract. The guarded normal
+blueprint publication changes this action from Open to Formalized while
+preserving its statement and three prerequisites in `original-action.json`.
+
+The tested source head is `b17191a65c516f34c11684f1329f93f4f46d1468`; its
+actual checked integration is `06100d8911f3b65b1de1cb51e262a25080c892d8`.
+The exact accepted records are `contract-acceptance.json`,
+`original-contract-review.md`, and `hosted-48361647973/verification.json`.
+The complete authenticated compiler packet is preserved in that hosted
+folder as reconstructible parts of the original provider ZIP.
 
 The paper-facing results are
 `ordinaryWholeSquareClose_of_suppliedReading` and
@@ -106,3 +114,27 @@ All three were Formalized in the preserved original contract. Their records,
 the target's statement and assumptions, and the frozen blueprint layout
 are retained. Completion of this action does not claim completion of the
 full proof of Jain's conjecture.
+
+## Checked scope
+
+The accepted contribution includes fresh checking of 36 implementation
+modules and the exhaustive audit, with zero warnings or errors. The actual
+audit covers 111 declarations from those 36 origins, including all 53
+private declarations, the 51 required complete public theorem types and
+six original definition bodies. The recursive axiom union is exactly
+`propext`, `Classical.choice` and `Quot.sound`.
+
+The verifier authenticates the provider archive, all 314 manifest files,
+source/control bytes, compiler identity and flags, the six output
+companions of every fresh module, and the exact bundles imported by the
+audit. The unchanged common producer checks the 32,422 inherited files and
+records their stability; the compact evidence packet does not contain
+those borrowed binaries for a separate local replay. This provenance
+boundary is explicit in the independent acceptance record.
+
+The normal blueprint builder and publication guard checked a single
+status transition: 607 to 608 Formalized and 174 to 173 Open, with ten
+Conditional actions unchanged. All 791 node identities, all 2,340 arrows,
+peer records, original prerequisites, frozen geometry and header policy
+are preserved. The complete publication report is
+`blueprint/evidence/disc-preglue-closeness-4b50/publication.json`.

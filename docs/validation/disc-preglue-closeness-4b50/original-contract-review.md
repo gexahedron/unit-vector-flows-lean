@@ -16,11 +16,14 @@ energy-capture, target-confinement, or favorable-completion assumption is
 needed in the final paper theorem. No manuscript amendment is indicated by
 this review.
 
-This is a source and original-contract review of the pinned baseline and the
-specified adapter obligations. It is not a claim that the new final adapters
-exist or pass Lean, nor acceptance of compiler evidence. The action must stay
-Open until those adapters, all owned implementation roots, the exhaustive
-axiom audit, and their independently checked evidence are complete.
+The final independent review below accepts this original action at checked
+integration `06100d8911f3b65b1de1cb51e262a25080c892d8`, after successful
+run `48361647973` and complete fresh/evidence review. The earlier sections
+preserve the chronological source reviews, failed diagnostics and explicitly
+preliminary findings; their pending conditions are discharged only by that
+final evidence. No blueprint file was changed by this reviewer. The separately
+hashed `contract-acceptance.json` binds the exact accepted sources, public
+types, original definitions, verification report and final review.
 
 ## Exact original obligation
 
@@ -1285,3 +1288,171 @@ This style repair is accepted at source-contract level only. Preliminary
 inspection of the actual audit is separate from the still-pending full
 fresh-build and independent evidence acceptance; no accepted record is
 issued at this stage.
+
+## Preliminary independent review of the actual elaborated contracts
+
+The authenticated incremental log from run `48357784080` has 19,243,661
+bytes and SHA256
+`e3fad59d9ea2d8592b08aec041dc06b6cf10907ee5ab54005a309cbfaf68c49e`.
+It belongs to the failed warning-gate integration `a9b5ba67...` identified
+above. This section reviews its actual complete type/body dumps, not a
+successful fresh-check packet. It does not issue acceptance or promote
+the action.
+
+I compared all 51 required public declarations' complete outer binder
+inventories and conclusion argument heads with the source-contract review,
+and expanded the material arguments of the final paper and original-reading
+adapters. A bounded display reader was used only to expose these spans;
+its abbreviated presentation is not a proof checker or a replacement for
+the complete original expression strings. Those raw strings contain no
+metavariable or free-variable expression nodes.
+
+The actual `ordinaryWholeSquareClose_of_suppliedReading` type has exactly
+19 outer binders. It quantifies over the original ordinary stage family,
+an arbitrary finite stage `s`, full chord `x`, either side, original fibre
+element `a`, native nonstationary strip sequence `w`, supplied reading and
+fixed real node. There is no nonempty-stage condition, added geometric
+premise, distance bound, or further convergence premise. Its raw type
+SHA256 is
+`1df91c14f5377eedd712257c9011fb5d199d8ceaa5b6aec7ff28bf235a9b8e80`.
+The trine theorem has exactly 11 outer binders, including the original
+admissibility conditions `0 < εL` and `εL < Real.pi`, with the same full
+chord/side/fibre/sequence/reading/node quantification. Its raw type SHA256
+is `423379d37921e716d8099cf80b5383340fd14fd21cd5adba209dddf2ce197fd7`.
+
+In both actual conclusions, the metric is the continuous-map uniform
+metric on the entire domain `ChordInterval × ChordInterval`;
+`StripDomain.lean` defines `ChordInterval` as `[0,1]`. Thus the conclusion
+includes the boundary of the compactified square. The first map is
+literally `(w n).val`, shifted by `reading.node n - node`. The other map is
+the original ordinary or trine fibre preglue with the exact last four
+arguments `a`, `node`, `reading.scale n`, `reading.scale_pos n`. The filter
+is `atTop` on the original natural-number sequence, and the distance tends
+to zero. There is no replacement sequence, subsequence, scale, fixed node,
+or merely componentwise metric in the elaborated conclusion.
+
+Each supplied reading in these actual types has energy index `2 * Real.pi`
+and the original marked map
+`ζ ↦ (fibreDisc a).disc (((fibreDisc a).mark : ℂ) * standardCayley ζ)`.
+The generic original-reading adapter instead uses the area of that same
+attached disc; the retained-reading adapter exposes only the equality
+between this area and the supplied reading's named energy index. The final
+paper types confirm that the original geometry and this area identity
+were discharged, rather than exported as new hypotheses.
+
+All six original-definition dumps agree with this identification. The
+`node` and `scale` bodies are precisely projections 0 and 1 of the supplied
+`StripDiscReading`. `fibreDisc` uses the disc and marked point of the same
+original `fibreRepresentative a`. `fibrePreglue` applies the original
+`compactifiedMap` to that `fibreDisc a`, fixed node and supplied scale; the
+ordinary and trine wrappers pass the same original fibre element, node,
+scale and positivity proof. The pre-existing quotient representative in
+`fibreDisc` is used consistently on both sides; no new choice is made by
+either final theorem.
+
+The actual exhaustive inventory contains 111 distinct names from 36
+distinct implementation origins: 51 required public theorems, 53 private
+declarations, and seven other public/generated entries. The private
+entries include 22 proof helpers and 31 syntax/generated definitions.
+The seven other entries are the generated preglue congruence theorem and
+six original trine-brane typeclass instances. All are included in the
+recursive axiom rows, whose union is exactly `Quot.sound`,
+`Classical.choice` and `propext`. Per-origin counts agree with the summary;
+no duplicate or unaccounted declaration was found.
+
+These actual contracts support the previously recorded manuscript
+correspondence: global uniform comparison supplies a detailed analytic
+part of its Maslov-two boundary/gluing argument. No paper discrepancy was
+found. Construction of normalized coordinates, inverse/collar coverage,
+and nonlinear gluing remain separate actions. Final acceptance still
+requires the complete successful fresh run, exact artifact/import/source
+binding, final control provenance and comparison of the final actual
+types/definitions with this preliminary inspection.
+
+## Final independent mathematical and evidence acceptance
+
+The original action is accepted for the following exact source and evidence.
+GitHub run `48361647973`, attempt 1, completed successfully for proof head
+`b17191a65c516f34c11684f1329f93f4f46d1468`. The actual checked integration
+is `06100d8911f3b65b1de1cb51e262a25080c892d8`, with parents, in order,
+`f8779befa0c7cc301fd3b7066b2db58af613dbd9` and that proof head. I checked
+the fetched Git object independently of the adjacent JSON metadata. Its
+whole tree is `d5f071209d7d42938e5792afe1040f1d7c13b22e`, exactly equal
+to the current local merge `d5b539957a4a637bad4a01bcbd34748095ad2bb5`.
+The compatibility/publication base is therefore the exact main commit
+`f8779befa0c7cc301fd3b7066b2db58af613dbd9`. All 48 source/control files
+exported in the authenticated packet compare byte-for-byte with this
+integration's Git objects. The only working-tree change at the comparison
+was this review document; no proof, configuration or checker change is
+being inferred from a similar branch name or earlier integration.
+
+The independent evidence verifier completed with no rejected candidate,
+recorded nonpass or missing root. Its durable report is
+`docs/validation/disc-preglue-closeness-4b50/hosted-48361647973/verification.json`,
+601,797 bytes, SHA256
+`c92ea8c2f7b8e0c93c1f081fe90ed6f247104ccacb99c33081aff0c77ef8fd82`.
+The report's durable and scratch copies are byte-identical. I checked its
+actual plan, integration/source identities, all pass counts, source
+inventory, audit inventory and authentication bindings against the saved
+packet. It records all 36 implementation roots and `Audit4b50` as fresh
+strict passes under the unchanged common checker/gate, warning-as-error
+flags and pinned compiler. Every owned output bundle is locally rehashed,
+and the audit imports the exact six-file output bundles from those 36
+fresh implementation passes. The producer's 32,422-entry inherited-file
+inventory remains stable.
+
+The independently obtained service metadata identifies successful
+pull-request run `48361647973` and artifact `16312497382`, named
+`disc-preglue-closeness-check-4b50-48361647973-1`. The artifact is
+6,857,163 bytes with service digest
+`017d7944f0d4567525588664f32a3e8030c870063f75bc2ee2b2c84954b2704a`.
+Its authenticated manifest binds 314 packet files. The saved run,
+artifact and integration API snapshot hashes equal the report's recorded
+hashes; the producer, workflow, branch, PR head and integration agree.
+This establishes the service provenance of the packet reviewed here.
+Local JSON snapshots are not presented as independently signed certificates.
+
+The actual final strict audit log is 19,228,035 bytes with SHA256
+`2c40c21e649fc1a2ec2103a2db93efb82e161c4c1083102713306be25399cc23`.
+I independently parsed this log and compared it with the preliminary
+actual-type review: all 51 complete public-type hashes, all six original
+definition type/body hash pairs, all 111 declaration records and all 36
+origin summaries are identical. Its actual totals are 111 declarations,
+53 private declarations and 51 required public theorems. All private,
+generated and auxiliary entries remain included. The recursive axiom
+union is exactly `Quot.sound`, `Classical.choice` and `propext`; no other
+axiom or error-recovery placeholder is accepted.
+
+The final paper theorems therefore prove the unchanged original
+whole-square comparison for every supplied original reading, including
+the designated retained reading and any separately supplied normalized
+reading. Both original sides, every full chord and fibre element, and the
+empty ordinary stage are covered. The same native sequence, marked fibre
+disc, reading nodes/scales and published preglue occur literally in the
+actual types. The original action and its three prerequisite records are
+unchanged. The manuscript correspondence recorded above stands: no paper
+amendment is needed, and no new capture, no-neck, geometric-discreteness or
+target-confinement premise remains in the paper application.
+
+The cache/evidence boundary is explicit. The final workflow uses the
+reviewed standard Lake/common-checker route, with current-source normal
+validation before the isolated fresh owned-root phase. Its new receipt
+identifies the restored scoped cache from integration `a9b5ba67...`;
+earlier pinned main-donor qualification and source/control reviews remain
+part of the documented provenance. Borrowed dependency binaries are
+validated by that authenticated producer route and stable inventory;
+they are omitted from this packet and have not been independently
+rehashed locally. Neither this review nor the acceptance record claims
+reconstruction of every historical cache key. The current workflow,
+packager and verifier have the exact hashes independently reviewed in
+`cache-receipt-review.md`; the common checker and gate are unchanged.
+
+The verifier deliberately continues to say `proof_acceptance: false`:
+that report establishes scoped compiler evidence. This final review
+supplies the separate mathematical, original-contract and provenance
+acceptance, and the adjacent accepted JSON binds both records. Its scope
+is this action and these bytes. Normalization, inverse/collar coverage,
+nonlinear correction and the complete Jain conjecture remain outside
+this acceptance. The archived extra `FullConverges` application remains
+uncompiled research and contributes no proof credit. No Lean process or
+blueprint mutation was run by this independent reviewer.

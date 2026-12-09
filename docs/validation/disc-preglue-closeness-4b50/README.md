@@ -2,9 +2,15 @@
 
 Claim: https://github.com/gexahedron/unit-vector-flows-lean/issues/155
 
-Draft proof PR: https://github.com/gexahedron/unit-vector-flows-lean/pull/158
+Proof and evidence PR: https://github.com/gexahedron/unit-vector-flows-lean/pull/158
 
-Action: `collar-coverage--disc-slice-preglue-closeness`. Status: **Open**.
+Action: `collar-coverage--disc-slice-preglue-closeness`.
+
+**Proof, fresh compiler verification and independent acceptance are complete.**
+The exact target-only blueprint publication is preserved in
+`publication-transport/`, with its independent payload and publication reviews.
+It promotes this one original action to Formalized; the original statement,
+assumptions, three prerequisites and frozen layout are preserved.
 
 ## Exact mathematical scope
 
@@ -42,7 +48,7 @@ definition was changed.
 Source-contract review found no mathematical mismatch requiring a paper
 change. This review is separate from compiler and axiom acceptance.
 
-## Validation in progress
+## Accepted hosted validation
 
 The private compiler reuses source-qualified Lean 4.36 Linux artifacts and
 checks owned roots freshly with `warningAsError=true`. Unchanged roots may
@@ -61,8 +67,29 @@ and gate, a verified successful full-main dependency checkpoint from run
 Its scoped packet includes sources, controls, logs, receipts, output companions,
 and donor provenance. Compiler output remains subject to independent review.
 
-Partial progress archives are explicitly not acceptance evidence. The final
-applications and exhaustive audit remain unchecked until their corresponding
-strict successful receipts and independent evidence review are recorded.
-No blueprint status, mathematical node contract, dependency, peer source or
-frozen layout has been changed.
+The successful run is `48361647973/1`, for proof head
+`b17191a65c516f34c11684f1329f93f4f46d1468` in actual integration
+`06100d8911f3b65b1de1cb51e262a25080c892d8`. All 37 fresh strict roots passed
+with zero warnings or errors. The accepted audit contains 111 declarations,
+including 53 private declarations, all 51 required public theorem types and
+six original definition bodies. Its recursive axioms are exactly `propext`,
+`Classical.choice` and `Quot.sound`.
+
+`hosted-48361647973/` preserves the full authenticated provider ZIP in
+reconstructible parts, all 314 manifest files, API provenance, exact cache
+receipt and complete verifier report. `contract-acceptance.json` and
+`original-contract-review.md` record the independent mathematical and evidence
+acceptance. The packet omits borrowed dependency binaries; the authenticated
+standard producer validated those inputs and their 32,422-file stable inventory.
+
+The guarded normal blueprint publication passed, and
+`final-publication-review.md` independently checked the actual changes.
+Only this action's status, source links and evidence are changed; all 790
+peer nodes, all 2,340 arrows, original prerequisites, frozen geometry and
+header policy are preserved. Counts are 608 Formalized, 173 Open and ten
+Conditional. The downstream normalization and collar actions remain separate.
+
+Earlier local partial-progress archives, compiler failures, warning diagnostics
+and the uncompiled research adapter remain explicitly historical material;
+they receive no acceptance credit. `mathematical-result.md` explains the exact
+statement and proof. No manuscript amendment was required.
