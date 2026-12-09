@@ -1,0 +1,47 @@
+{
+  "activation": [
+    "JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyBaseNormedGroup",
+    "JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyBaseNormedSpace",
+    "JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyFeatureNormedSpace",
+    "JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyFeatureDerivativeNormedSpace",
+    "JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetNormedSpace",
+    "JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper"
+  ],
+  "application_condition": "Use only if checkpoint14 again reports kernel memory at the signed pointwise MovingContinuity identities. Retain the frozen accepted source if that diagnostic does not recur.",
+  "before_sha256": "0efde52f98e147b6a4248b41392797343b165ac550e97813db8957a38ea6e7e7",
+  "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint15-moving-original-instances/MovingContinuity.lean",
+  "candidate_sha256": "4b32207c98b5766d24cfd40585cee2089f73902749bc8a6ab7721685a32b388d",
+  "checking_run": 48274830151,
+  "compiler_acceptance": false,
+  "frozen_head": "9a8d1826c43c246a946c948f3aa67218eea7159a",
+  "frozen_source_still_equal_before": true,
+  "hypothesis": "Original retained frame objects carry the named MovingAssembly normed structures, while newly inferred product/function-space structures may have different elaborated expressions despite defining the same norms. Reusing the exact original named structures may reduce kernel definitional-conversion work. This is a conditional hypothesis, not an observed attribution of the memory failure.",
+  "lean_executed": false,
+  "mathematical_acceptance": false,
+  "memory_improvement_claimed": false,
+  "original_instance_source": {
+    "definition_excerpt": "local instance movingAssemblyBaseNormedGroup : NormedAddCommGroup Base := by\n  unfold CobordismFixedBoundaryFeatures\n  infer_instance\nlocal instance movingAssemblyBaseNormedSpace : NormedSpace \u211d Base := by\n  unfold CobordismFixedBoundaryFeatures\n  infer_instance\nlocal instance movingAssemblyFeatureNormedSpace : NormedSpace \u211d Feature := Prod.normedSpace\nlocal instance movingAssemblyFeatureDerivativeNormedSpace :\n    NormedSpace \u211d (Point \u2192L[\u211d] Feature) := by\n  let _ : SMulCommClass \u211d \u211d Feature := smulCommClass_self \u211d Feature\n  exact ContinuousLinearMap.toNormedSpace\nlocal instance movingAssemblyJetNormedSpace : NormedSpace \u211d Jet := Prod.normedSpace\n\nset_option synthInstance.maxHeartbeats 160000 in\n/-- The moving jet space is proper (finite-dimensional). -/\nlocal instance movingAssemblyJetProper : ProperSpace Jet := by\n  let _ : FiniteDimensional \u211d (Fibre \u2192L[\u211d] Amb) := ContinuousLinearMap.finiteDimensional\n  let _ : FiniteDimensional \u211d Feature := inferInstance\n  let _ : FiniteDimensional \u211d (Point \u2192L[\u211d] Feature) := ContinuousLinearMap.finiteDimensional\n  exact FiniteDimensional.proper \u211d Jet\n",
+    "excerpt_sha256": "86bd393bb55afee5dd518be5f7c27509530d96222e27d399e58791635a866189",
+    "path": "JainFirst/Unconditional/ContinuationBreakingFrames/MovingAssembly.lean",
+    "sha256": "68a8885d2726744befe7db0db59f7c10a370baebad0a80fe772429f53034dc59"
+  },
+  "patch": {
+    "exact_diff": "--- a/JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean\n+++ b/JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean\n@@ -97,7 +97,13 @@\n local notation \"Feature\" => (Point \u00d7 (\u211d \u00d7 Base))\n local notation \"incl\" => cobordismFixedBoundary_fullAmbientInclusion D\n \n-attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper\n+attribute [local instance]\n+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyBaseNormedGroup\n+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyBaseNormedSpace\n+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyFeatureNormedSpace\n+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyFeatureDerivativeNormedSpace\n+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetNormedSpace\n+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper\n \n variable {r : \u211d} {hr : 0 < r} {W : NativeCylindricalTestWindow hr} {forward : Bool}\n   {form : SmoothTwoForm\n",
+    "path": "/home/agent/jain-830f/review/candidates/checkpoint15-moving-original-instances/moving-original-instances.patch",
+    "sha256": "e4636bfde8432659bff42b9687f163f920b9de9a2f5d3f3af9f2294e586391be"
+  },
+  "schema": "unapplied-moving-original-instance-alignment-candidate-830f/v1",
+  "source": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean",
+  "source_edits_applied": false,
+  "status": "prepared-outside-frozen-source-not-applied-not-compiled",
+  "unchanged": {
+    "all_12_theorem_headers": true,
+    "all_bytes_outside_current_local_attribute_site": true,
+    "all_imports": true,
+    "all_options_and_resource_gates": true,
+    "all_original_assumptions_and_conclusions": true,
+    "all_theorem_proof_bodies": true,
+    "new_declarations": 0
+  },
+  "why_faithful": "The original Base instances unfold CobordismFixedBoundaryFeatures and infer its existing normed structures; Feature and Jet use Prod.normedSpace; the derivative slot uses the standard ContinuousLinearMap.toNormedSpace. The original JetProper proof derives finite-dimensional properness of this same jet. No norm or mathematical datum is redefined."
+}

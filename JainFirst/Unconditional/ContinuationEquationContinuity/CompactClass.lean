@@ -8,9 +8,10 @@ public import JainFirst.Unconditional.ContinuationBreakingFrames.ClassGeneric
 
 The strengthened class predicate uses the original compact admissible frame
 types. For each original matched pair, a single family is chosen before its
-base neck, and every base has the genuine weighted source gauges and the full
-native/C1 equation conclusion. Forgetting the added conclusion returns the
-same original admissible witnesses.
+base neck, together with the whole-fibre readout law of that same family.
+Every base has the genuine weighted source gauges and the full native/C1
+equation conclusion. Forgetting the added conclusions returns the same
+original admissible witnesses.
 
 The producer has exactly the hypotheses of `compactFamilyBreakingFrames`:
 nondegenerate endpoint branes, the published completion of central limit
@@ -48,8 +49,9 @@ local notation "Target" => D → UnitSphere
 local notation "IM" => sphereProductModel D
 
 /-- Every original compact matched pair has one original admissible frame
-family with the full local native/C1 conclusion at every base neck. The
-source gauge is chosen independently of the proof of weight nonnegativity. -/
+family with its whole-fibre readout law and the full local native/C1
+conclusion at every base neck. The source gauge is chosen independently
+of the proof of weight nonnegativity. -/
 def CompactContinuousFramesOf {form : SmoothTwoForm IM Target}
     (K : ContinuationData form) (lower upper : ChordInterval → Set Target)
     (lowerBrane upperBrane : ChordInterval → BraneData IM Target)
@@ -61,18 +63,20 @@ def CompactContinuousFramesOf {form : SmoothTwoForm IM Target}
   (∀ (input : C(ChordInterval,Target)) (x y : HamiltonianChord Pm L₀m L₁m)
     (w : ContinuationStrip K lower upper input x.val) (u : Strip Pm x y),
     ∃ T : NegativeCompactFrames lowerBrane upperBrane δ (Cm x) w u,
+      CompactReadoutNatural T.coefficients ∧
       ∀ a : Ici T.start, ∃ G : ContinuousWeightedSourceGaugeFamily
         (fun R : Ici T.start ↦ (T.frames R R.property).planes) a,
         ∀ hδ : 0 ≤ δ, HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ) ∧
   (∀ (output : C(ChordInterval,Target)) (x y : HamiltonianChord Pp L₀p L₁p)
     (w : ContinuationStrip K lower upper x.val output) (u : Strip Pp y x),
     ∃ T : PositiveCompactFrames lowerBrane upperBrane δ (Cp x) w u,
+      CompactReadoutNatural T.coefficients ∧
       ∀ a : Ici T.start, ∃ G : ContinuousWeightedSourceGaugeFamily
         (fun R : Ici T.start ↦ (T.frames R R.property).planes) a,
         ∀ hδ : 0 ≤ δ, HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ)
 
-/-- Forget continuity to exactly the original compact admissible frame
-families. The witnesses of the strengthened predicate are retained. -/
+/-- Forget the added readout and continuity certificates to exactly the
+original compact admissible frame families, preserving their witnesses. -/
 theorem CompactContinuousFramesOf.toAdmissible
     {form : SmoothTwoForm IM Target} {K : ContinuationData form}
     {lower upper : ChordInterval → Set Target}
@@ -112,8 +116,9 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [TopologicalSpace N₀] [ChartedSpace H₀ N₀] [IsManifold I₀ ∞ N₀]
   [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [IsManifold I₁ ∞ N₁]
 
-/-- The canonical negative producer with the original named boundary sets.
-Its ordinary-strip bound follows from the existing endpoint theorem. -/
+/-- The canonical negative producer with the original named boundary sets,
+retaining the readout law and continuity for the same family. Its
+ordinary-strip bound follows from the existing endpoint theorem. -/
 theorem exists_negativeContinuousCompactFrames_ofSets
     (j₀ : SmoothEmbedding I₀ IM ∞ N₀ M) (j₁ : SmoothEmbedding I₁ IM ∞ N₁ M)
     {L₀ L₁ : Set M} (h₀ : range j₀ = L₀) (h₁ : range j₁ = L₁)
@@ -130,15 +135,17 @@ theorem exists_negativeContinuousCompactFrames_ofSets
     {δ : ℝ} (hδ : 0 ≤ δ) :
     ∃ T : NegativeCompactFrames (fun _ ↦ cobordismFixedBoundary_embeddingBrane j₀)
       (fun _ ↦ cobordismFixedBoundary_embeddingBrane j₁) δ C w u,
+      CompactReadoutNatural T.coefficients ∧
       ∀ a : Ici T.start, ∃ G : ContinuousWeightedSourceGaugeFamily
         (fun R : Ici T.start ↦ (T.frames R R.property).planes) a,
         HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ := by
   subst h₀ h₁
-  obtain ⟨T,hT,-,hTrace⟩ := exists_negativeCanonicalCompactFrames j₀ j₁ hσ.isNondegenerate
+  obtain ⟨T,hT,hNatural,hTrace⟩ := exists_negativeCanonicalCompactFrames j₀ j₁ hσ.isNondegenerate
     family b hcol C w u F (exists_endpointStrip_firstJet_bound endD u) hBw hδ
-  exact ⟨T,fun a ↦ negative_compact_hasLocalNativeC1 j₀ j₁ T hT hTrace endD hBw hδ a⟩
+  exact ⟨T,hNatural,fun a ↦ negative_compact_hasLocalNativeC1 j₀ j₁ T hT hTrace endD hBw hδ a⟩
 
-/-- The original positive producer with named boundary sets. -/
+/-- The original positive producer with named boundary sets, retaining the
+same-family whole-fibre readout law and continuity. -/
 theorem exists_positiveContinuousCompactFrames_ofSets
     (j₀ : SmoothEmbedding I₀ IM ∞ N₀ M) (j₁ : SmoothEmbedding I₁ IM ∞ N₁ M)
     {L₀ L₁ : Set M} (h₀ : range j₀ = L₀) (h₁ : range j₁ = L₁)
@@ -155,20 +162,22 @@ theorem exists_positiveContinuousCompactFrames_ofSets
     {δ : ℝ} (hδ : 0 ≤ δ) :
     ∃ T : PositiveCompactFrames (fun _ ↦ cobordismFixedBoundary_embeddingBrane j₀)
       (fun _ ↦ cobordismFixedBoundary_embeddingBrane j₁) δ C w u,
+      CompactReadoutNatural T.coefficients ∧
       ∀ a : Ici T.start, ∃ G : ContinuousWeightedSourceGaugeFamily
         (fun R : Ici T.start ↦ (T.frames R R.property).planes) a,
         HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ := by
   subst h₀ h₁
-  obtain ⟨T,hT,-,hTrace⟩ := exists_positiveCanonicalCompactFrames j₀ j₁ hσ.isNondegenerate
+  obtain ⟨T,hT,hNatural,hTrace⟩ := exists_positiveCanonicalCompactFrames j₀ j₁ hσ.isNondegenerate
     family b hcol C w u F (exists_endpointStrip_firstJet_bound endD u) hBw hδ
-  exact ⟨T,fun a ↦ positive_compact_hasLocalNativeC1 j₀ j₁ T hT hTrace endD hBw hδ a⟩
+  exact ⟨T,hNatural,fun a ↦ positive_compact_hasLocalNativeC1 j₀ j₁ T hT hTrace endD hBw hδ a⟩
 
 end Sets
 
 section Branes
 
-/-- Retain the original named Lagrangian branes in the negative continuous
-family. The embedding-brane conversion is the same one as the old constructor. -/
+/-- Retain the original named Lagrangian branes and whole-fibre readout law
+in the negative continuous family. The embedding-brane conversion is the
+same one as the old constructor. -/
 theorem exists_negativeContinuousCompactFrames_branes
     (low high : BraneData IM M)
     [low.model.Boundaryless] [high.model.Boundaryless]
@@ -188,6 +197,7 @@ theorem exists_negativeContinuousCompactFrames_branes
       ‖fderivWithin ℝ (fun z ↦ incl (stripMap w.map z)) Floer.closedStrip z‖ ≤ B)
     {δ : ℝ} (hδ : 0 ≤ δ) :
     ∃ T : NegativeCompactFrames (fun _ ↦ low) (fun _ ↦ high) δ C w u,
+      CompactReadoutNatural T.coefficients ∧
       ∀ a : Ici T.start, ∃ G : ContinuousWeightedSourceGaugeFamily
         (fun R : Ici T.start ↦ (T.frames R R.property).planes) a,
         HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ := by
@@ -227,6 +237,7 @@ theorem exists_positiveContinuousCompactFrames_branes
       ‖fderivWithin ℝ (fun z ↦ incl (stripMap w.map z)) Floer.closedStrip z‖ ≤ B)
     {δ : ℝ} (hδ : 0 ≤ δ) :
     ∃ T : PositiveCompactFrames (fun _ ↦ low) (fun _ ↦ high) δ C w u,
+      CompactReadoutNatural T.coefficients ∧
       ∀ a : Ici T.start, ∃ G : ContinuousWeightedSourceGaugeFamily
         (fun R : Ici T.start ↦ (T.frames R R.property).planes) a,
         HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ := by
@@ -249,8 +260,9 @@ theorem exists_positiveContinuousCompactFrames_branes
 
 end Branes
 
-/-- The original compact class hypotheses produce continuous original
-admissible families for every negative and positive matched breaking. -/
+/-- The original compact class hypotheses produce original admissible
+families with joint readout naturality and continuity for every negative
+and positive matched breaking. -/
 theorem compactFamilyContinuousFrames {Pm Pp : StripData σ} (K : CompactContinuationFamily Pm Pp)
     (b : Λ) {L₀ L₁ : Set M} {A : StripData σ} (frame : NondegenerateEnd A L₀ L₁)
     (endM : NondegenerateEnd Pm L₀ L₁) (endP : NondegenerateEnd Pp L₀ L₁)
@@ -269,18 +281,18 @@ theorem compactFamilyContinuousFrames {Pm Pp : StripData σ} (K : CompactContinu
   have := frame.low_manifold
   have := frame.high_manifold
   refine ⟨fun input x y w u ↦ ?_,fun output x y w u ↦ ?_⟩
-  · obtain ⟨T,hT⟩ := exists_negativeContinuousCompactFrames_branes frame.low frame.high
+  · obtain ⟨T,hNatural,hT⟩ := exists_negativeContinuousCompactFrames_branes frame.low frame.high
       frame.nondegenerate.1 frame.nondegenerate.2.1 frame.low_support frame.high_support K.family b
       (negativeExactCollar_of_fixed (K.family.exact_negative b)) (Cm x) w u (Fm x).some endM
       (exists_kStrip_firstJet_bound K b endM endP hLev w) hδ
-    refine ⟨T,fun a ↦ ?_⟩
+    refine ⟨T,hNatural,fun a ↦ ?_⟩
     obtain ⟨G,hG⟩ := hT a
     exact ⟨G,fun _ ↦ hG⟩
-  · obtain ⟨T,hT⟩ := exists_positiveContinuousCompactFrames_branes frame.low frame.high
+  · obtain ⟨T,hNatural,hT⟩ := exists_positiveContinuousCompactFrames_branes frame.low frame.high
       frame.nondegenerate.1 frame.nondegenerate.2.1 frame.low_support frame.high_support K.family b
       (positiveExactCollar_of_fixed (K.family.exact_positive b)) (Cp x) w u (Fp x).some endP
       (exists_kStrip_firstJet_bound K b endM endP hLev w) hδ
-    refine ⟨T,fun a ↦ ?_⟩
+    refine ⟨T,hNatural,fun a ↦ ?_⟩
     obtain ⟨G,hG⟩ := hT a
     exact ⟨G,fun _ ↦ hG⟩
 

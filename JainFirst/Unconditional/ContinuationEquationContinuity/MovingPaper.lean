@@ -11,8 +11,10 @@ This attaches the canonical moving family to every original selected moving
 problem. The proof reuses the original collar, brane, complete end-path and
 ambient-bound suppliers. It additionally obtains the actual endpoint jets
 from the same published transverse branes, and retains the canonical matrix,
-full readout and exact trace-plane certificates through the original-family
-construction. No old paper selector or continuation datum is changed.
+whole-fibre readout law and exact trace-plane certificates through the
+original-family construction. The published existential retains that law
+and continuity for the same family. No old paper selector or continuation
+datum is changed.
 -/
 
 @[expose] public noncomputable section
@@ -108,7 +110,9 @@ local instance movingPaperTraceManifold : IsManifold 𝓘(ℝ, (ℝ × ℝ) × �
 original admissible moving type for each matched breaking, in the same paper
 coordinates and at the same weight. Actual zero-Hamiltonian end estimates and
 published brane transversality supply the complete fixed-ball native/C1
-conclusion near every base neck. No equation-continuity hypothesis is added. -/
+conclusion near every base neck. The same chosen family retains its
+whole-fibre base-readout law. No equation-continuity or naturality hypothesis
+is added. -/
 theorem paperContinuousFrames_moving (ordinaryAxes : Dart E → Vec3) {ε : ℝ}
     (F : TrineAmbient.TrineKleinHilbertHeightFamily ε) (aL : Λ) {δ : ℝ} (hδ : 0 ≤ δ)
     (s : Finset E) (he : edge ∉ s) (p bCyl : Λ) (forward : Bool)
@@ -266,22 +270,22 @@ theorem paperContinuousFrames_moving (ordinaryAxes : Dart E → Vec3) {ε : ℝ}
   · let C := movingCollarCoordinates G φ edge hR hRef Up hUp WB a (paperEnd hQ)
       (retainedData hQ W p s bCyl) hH s he forward chordStart (!forward)
       (track_start_eq G φ edge hR hRef Up hUp WB a forward Kf.lower_negative_collar) x
-    obtain ⟨T, hT, -, hTrace⟩ := exists_negativeMovingFormula WB forward lo hi K₀ hlo
+    obtain ⟨T, hT, hNatural, hTrace⟩ := exists_negativeMovingFormula WB forward lo hi K₀ hlo
       hclosed₀ hclosed₁ hLower hUpper hSymp.isNondegenerate Kf.family c hH
       (movingNegativeExactCollar G φ edge hR hRef Up hUp WB a (Kf.family.exact_negative c) forward s
         Kf.lower_negative_collar) C w u (hUend hStartCases u) (hWbound w) hδ
-    refine ⟨T, fun base ↦ ?_⟩
+    refine ⟨T, hNatural, fun base ↦ ?_⟩
     obtain ⟨sourceGauge, hLocal⟩ := negativeMoving_nativeC1 lo hi T hT hTrace hH
       (hJend hStartCases u) (hWbound w) hδ base
     exact ⟨sourceGauge, fun _ ↦ hLocal⟩
   · let C := movingCollarCoordinates G φ edge hR hRef Up hUp WB a (paperEnd hQ)
       (retainedData hQ W p s bCyl) hH s he forward chordFinish forward
       (track_finish_eq G φ edge hR hRef Up hUp WB a forward Kf.lower_positive_collar) x
-    obtain ⟨T, hT, -, hTrace⟩ := exists_positiveMovingFormula WB forward lo hi K₀ hlo
+    obtain ⟨T, hT, hNatural, hTrace⟩ := exists_positiveMovingFormula WB forward lo hi K₀ hlo
       hclosed₀ hclosed₁ hLower hUpper hSymp.isNondegenerate Kf.family c hH
       (movingPositiveExactCollar G φ edge hR hRef Up hUp WB a (Kf.family.exact_positive c) forward s
         Kf.lower_positive_collar) C w u (hUend hFinishCases u) (hWbound w) hδ
-    refine ⟨T, fun base ↦ ?_⟩
+    refine ⟨T, hNatural, fun base ↦ ?_⟩
     obtain ⟨sourceGauge, hLocal⟩ := positiveMoving_nativeC1 lo hi T hT hTrace hH
       (hJend hFinishCases u) (hWbound w) hδ base
     exact ⟨sourceGauge, fun _ ↦ hLocal⟩

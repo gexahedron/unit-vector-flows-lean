@@ -4,6 +4,7 @@ public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsE
 public import JainFirst.Unconditional.ContinuationEquationContinuity.FrameJointSmooth
 public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesRawJoint
 public import JainFirst.Unconditional.ContinuationEquationContinuity.JointStripJets
+import all JainFirst.Floer.StripDomain
 
 /-!
 # Uniform full first jets of the actual compact continuation families
@@ -119,7 +120,8 @@ theorem tendstoUniformlyOn_featureJet_prodMk_fixed
       (0 : Point →L[ℝ] X).prod
         (fderivWithin ℝ (stripMap (f a)) Floer.closedStrip z -
           fderivWithin ℝ (stripMap (f a')) Floer.closedStrip z) := by
-    ext v
+    apply ContinuousLinearMap.ext
+    intro v
     simp
   have hBound : ‖featureJet (clock.prodMk (f a)) z -
       featureJet (clock.prodMk (f a')) z‖ ≤ ε / 2 := by
@@ -189,18 +191,30 @@ theorem contDiffOn_negativeCompactBaseJoint (hT : NegativeSplicedFormula T.splic
 theorem negativeCompactBaseJoint_eq (hT : NegativeSplicedFormula T.spliced)
     (R : Ici T.start) {z : Point} (hz : z ∈ Floer.closedStrip) :
     stripMap (negativeCompactBaseFeatures T R) z = negativeCompactBaseJoint T (R, z) := by
-  refine Prod.ext (congrArg Subtype.val (projIcc_of_mem zero_le_one hz)) (Prod.ext rfl ?_)
-  change RotationField.readMap (negativeBreakingPreglue C w u R (mid, mid))
-    ((T.spliced.field R (T.spliced_le R R.property)).matrixMap
-      (stripParameter z.1, chordParameter z.2)) = _
-  rw [T.preglue_mid R R.property]
-  congr 1
-  funext d
-  change (T.spliced.field R (T.spliced_le R R.property)).matrix d
-    (stripParameter z.1, chordParameter z.2) = _
-  rw [hT.matrix_eq R (T.spliced_le R R.property) d]
-  exact jointSplicedMatrix_eq _ _ _ _ _ _ (hT.neck R (T.spliced_le R R.property))
-    hT.fixed (hT.good R (T.spliced_le R R.property)) d hz
+  have hwidth : (chordParameter z.2 : ℝ) = z.2 :=
+    congrArg Subtype.val (projIcc_of_mem zero_le_one hz)
+  have hMatrix :
+      (T.spliced.field R (T.spliced_le R R.property)).matrixMap
+          (stripParameter z.1, chordParameter z.2) =
+        fun d ↦ jointSplicedMatrix
+          (fun R ↦ C.straightC (negativeBreakingPreglue C w u R)) (fun R ↦ -(R / 2))
+          T.spliced.Tu T.spliced.Tw (x.val chordStart) T.flow.toRotationFamily d (R, z) := by
+    funext d
+    have h := DFunLike.congr_fun (hT.matrix_eq R (T.spliced_le R R.property) d)
+      (stripParameter z.1, chordParameter z.2)
+    simpa only [RotationField.matrixMap, ContinuousMap.coe_mk] using
+      h.trans (jointSplicedMatrix_eq _ _ _ _ _ _
+        (hT.neck R (T.spliced_le R R.property)) hT.fixed
+        (hT.good R (T.spliced_le R R.property)) d hz)
+  simp only [negativeCompactBaseFeatures, stripMap, cobordismFixedBoundaryFeature,
+    ContinuousMap.coe_mk, negativeCompactBaseJoint]
+  apply Prod.ext
+  · exact hwidth
+  · apply Prod.ext
+    · rfl
+    · rw [RotationField.ambientFrame_matrix, T.preglue_mid R R.property,
+        ← RotationField.readMap_apply]
+      exact congrArg (RotationField.readMap (w.map (mid, mid))) hMatrix
 
 theorem contDiffOn_negativeCompactBaseFeatures (hT : NegativeSplicedFormula T.spliced)
     (R : Ici T.start) :
@@ -280,18 +294,30 @@ theorem contDiffOn_positiveCompactBaseJoint (hT : PositiveSplicedFormula T.splic
 theorem positiveCompactBaseJoint_eq (hT : PositiveSplicedFormula T.spliced)
     (R : Ici T.start) {z : Point} (hz : z ∈ Floer.closedStrip) :
     stripMap (positiveCompactBaseFeatures T R) z = positiveCompactBaseJoint T (R, z) := by
-  refine Prod.ext (congrArg Subtype.val (projIcc_of_mem zero_le_one hz)) (Prod.ext rfl ?_)
-  change RotationField.readMap (positiveBreakingPreglue C w u R (mid, mid))
-    ((T.spliced.field R (T.spliced_le R R.property)).matrixMap
-      (stripParameter z.1, chordParameter z.2)) = _
-  rw [T.preglue_mid R R.property]
-  congr 1
-  funext d
-  change (T.spliced.field R (T.spliced_le R R.property)).matrix d
-    (stripParameter z.1, chordParameter z.2) = _
-  rw [hT.matrix_eq R (T.spliced_le R R.property) d]
-  exact jointSplicedMatrix_eq _ _ _ _ _ _ (hT.neck R (T.spliced_le R R.property))
-    hT.fixed (hT.good R (T.spliced_le R R.property)) d hz
+  have hwidth : (chordParameter z.2 : ℝ) = z.2 :=
+    congrArg Subtype.val (projIcc_of_mem zero_le_one hz)
+  have hMatrix :
+      (T.spliced.field R (T.spliced_le R R.property)).matrixMap
+          (stripParameter z.1, chordParameter z.2) =
+        fun d ↦ jointSplicedMatrix
+          (fun R ↦ C.straightC (positiveBreakingPreglue C w u R)) (fun R ↦ R / 2)
+          T.spliced.Tw T.spliced.Tu (x.val chordStart) T.flow.toRotationFamily d (R, z) := by
+    funext d
+    have h := DFunLike.congr_fun (hT.matrix_eq R (T.spliced_le R R.property) d)
+      (stripParameter z.1, chordParameter z.2)
+    simpa only [RotationField.matrixMap, ContinuousMap.coe_mk] using
+      h.trans (jointSplicedMatrix_eq _ _ _ _ _ _
+        (hT.neck R (T.spliced_le R R.property)) hT.fixed
+        (hT.good R (T.spliced_le R R.property)) d hz)
+  simp only [positiveCompactBaseFeatures, stripMap, cobordismFixedBoundaryFeature,
+    ContinuousMap.coe_mk, positiveCompactBaseJoint]
+  apply Prod.ext
+  · exact hwidth
+  · apply Prod.ext
+    · rfl
+    · rw [RotationField.ambientFrame_matrix, T.preglue_mid R R.property,
+        ← RotationField.readMap_apply]
+      exact congrArg (RotationField.readMap (w.map (mid, mid))) hMatrix
 
 theorem contDiffOn_positiveCompactBaseFeatures (hT : PositiveSplicedFormula T.spliced)
     (R : Ici T.start) :

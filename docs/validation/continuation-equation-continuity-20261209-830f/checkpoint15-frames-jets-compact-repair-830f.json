@@ -1,0 +1,88 @@
+{
+  "schema": "diagnosed-frames-jets-compact-repair-830f/v1",
+  "source": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsCompact.lean",
+  "frozen_head": "9a8d1826c43c246a946c948f3aa67218eea7159a",
+  "producer_run_id": 48274830151,
+  "diagnostic_log": {
+    "path": "/home/agent/jain-830f/hosted/run-48274830151/unpacked/run/logs/incremental.log",
+    "sha256": "e8048087a3ee3d155e4718e3cd2d21214e6a7a264af9062215265e4fc40b9123"
+  },
+  "before_snapshot": {
+    "path": "/home/agent/jain-830f/review/checkpoint15-before-frames-jets-compact-830f.json",
+    "sha256": "bcc5dccf3818cf064f7fb2a5332d94fae6306fc3a9920476077a3e8c4e72a188"
+  },
+  "before_sha256": "65a234696bf241f61b3d973f0e5ce1d4212433507ab0bd0e259ef10469988691",
+  "after_sha256": "7239827a7076e4d193c47f480d1c77aa87b5163aa76b50e42f430e17ed5b4b03",
+  "exact_diff": "--- a/JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsCompact.lean\n+++ b/JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsCompact.lean\n@@ -4,6 +4,7 @@\n public import JainFirst.Unconditional.ContinuationEquationContinuity.FrameJointSmooth\n public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesRawJoint\n public import JainFirst.Unconditional.ContinuationEquationContinuity.JointStripJets\n+import all JainFirst.Floer.StripDomain\n \n /-!\n # Uniform full first jets of the actual compact continuation families\n@@ -119,7 +120,8 @@\n       (0 : Point →L[ℝ] X).prod\n         (fderivWithin ℝ (stripMap (f a)) Floer.closedStrip z -\n           fderivWithin ℝ (stripMap (f a')) Floer.closedStrip z) := by\n-    ext v\n+    apply ContinuousLinearMap.ext\n+    intro v\n     simp\n   have hBound : ‖featureJet (clock.prodMk (f a)) z -\n       featureJet (clock.prodMk (f a')) z‖ ≤ ε / 2 := by\n@@ -189,18 +191,30 @@\n theorem negativeCompactBaseJoint_eq (hT : NegativeSplicedFormula T.spliced)\n     (R : Ici T.start) {z : Point} (hz : z ∈ Floer.closedStrip) :\n     stripMap (negativeCompactBaseFeatures T R) z = negativeCompactBaseJoint T (R, z) := by\n-  refine Prod.ext (congrArg Subtype.val (projIcc_of_mem zero_le_one hz)) (Prod.ext rfl ?_)\n-  change RotationField.readMap (negativeBreakingPreglue C w u R (mid, mid))\n-    ((T.spliced.field R (T.spliced_le R R.property)).matrixMap\n-      (stripParameter z.1, chordParameter z.2)) = _\n-  rw [T.preglue_mid R R.property]\n-  congr 1\n-  funext d\n-  change (T.spliced.field R (T.spliced_le R R.property)).matrix d\n-    (stripParameter z.1, chordParameter z.2) = _\n-  rw [hT.matrix_eq R (T.spliced_le R R.property) d]\n-  exact jointSplicedMatrix_eq _ _ _ _ _ _ (hT.neck R (T.spliced_le R R.property))\n-    hT.fixed (hT.good R (T.spliced_le R R.property)) d hz\n+  have hwidth : (chordParameter z.2 : ℝ) = z.2 :=\n+    congrArg Subtype.val (projIcc_of_mem zero_le_one hz)\n+  have hMatrix :\n+      (T.spliced.field R (T.spliced_le R R.property)).matrixMap\n+          (stripParameter z.1, chordParameter z.2) =\n+        fun d ↦ jointSplicedMatrix\n+          (fun R ↦ C.straightC (negativeBreakingPreglue C w u R)) (fun R ↦ -(R / 2))\n+          T.spliced.Tu T.spliced.Tw (x.val chordStart) T.flow.toRotationFamily d (R, z) := by\n+    funext d\n+    have h := DFunLike.congr_fun (hT.matrix_eq R (T.spliced_le R R.property) d)\n+      (stripParameter z.1, chordParameter z.2)\n+    simpa only [RotationField.matrixMap, ContinuousMap.coe_mk] using\n+      h.trans (jointSplicedMatrix_eq _ _ _ _ _ _\n+        (hT.neck R (T.spliced_le R R.property)) hT.fixed\n+        (hT.good R (T.spliced_le R R.property)) d hz)\n+  simp only [negativeCompactBaseFeatures, stripMap, cobordismFixedBoundaryFeature,\n+    ContinuousMap.coe_mk, negativeCompactBaseJoint]\n+  apply Prod.ext\n+  · exact hwidth\n+  · apply Prod.ext\n+    · rfl\n+    · rw [RotationField.ambientFrame_matrix, T.preglue_mid R R.property,\n+        ← RotationField.readMap_apply]\n+      exact congrArg (RotationField.readMap (w.map (mid, mid))) hMatrix\n \n theorem contDiffOn_negativeCompactBaseFeatures (hT : NegativeSplicedFormula T.spliced)\n     (R : Ici T.start) :\n@@ -280,18 +294,30 @@\n theorem positiveCompactBaseJoint_eq (hT : PositiveSplicedFormula T.spliced)\n     (R : Ici T.start) {z : Point} (hz : z ∈ Floer.closedStrip) :\n     stripMap (positiveCompactBaseFeatures T R) z = positiveCompactBaseJoint T (R, z) := by\n-  refine Prod.ext (congrArg Subtype.val (projIcc_of_mem zero_le_one hz)) (Prod.ext rfl ?_)\n-  change RotationField.readMap (positiveBreakingPreglue C w u R (mid, mid))\n-    ((T.spliced.field R (T.spliced_le R R.property)).matrixMap\n-      (stripParameter z.1, chordParameter z.2)) = _\n-  rw [T.preglue_mid R R.property]\n-  congr 1\n-  funext d\n-  change (T.spliced.field R (T.spliced_le R R.property)).matrix d\n-    (stripParameter z.1, chordParameter z.2) = _\n-  rw [hT.matrix_eq R (T.spliced_le R R.property) d]\n-  exact jointSplicedMatrix_eq _ _ _ _ _ _ (hT.neck R (T.spliced_le R R.property))\n-    hT.fixed (hT.good R (T.spliced_le R R.property)) d hz\n+  have hwidth : (chordParameter z.2 : ℝ) = z.2 :=\n+    congrArg Subtype.val (projIcc_of_mem zero_le_one hz)\n+  have hMatrix :\n+      (T.spliced.field R (T.spliced_le R R.property)).matrixMap\n+          (stripParameter z.1, chordParameter z.2) =\n+        fun d ↦ jointSplicedMatrix\n+          (fun R ↦ C.straightC (positiveBreakingPreglue C w u R)) (fun R ↦ R / 2)\n+          T.spliced.Tw T.spliced.Tu (x.val chordStart) T.flow.toRotationFamily d (R, z) := by\n+    funext d\n+    have h := DFunLike.congr_fun (hT.matrix_eq R (T.spliced_le R R.property) d)\n+      (stripParameter z.1, chordParameter z.2)\n+    simpa only [RotationField.matrixMap, ContinuousMap.coe_mk] using\n+      h.trans (jointSplicedMatrix_eq _ _ _ _ _ _\n+        (hT.neck R (T.spliced_le R R.property)) hT.fixed\n+        (hT.good R (T.spliced_le R R.property)) d hz)\n+  simp only [positiveCompactBaseFeatures, stripMap, cobordismFixedBoundaryFeature,\n+    ContinuousMap.coe_mk, positiveCompactBaseJoint]\n+  apply Prod.ext\n+  · exact hwidth\n+  · apply Prod.ext\n+    · rfl\n+    · rw [RotationField.ambientFrame_matrix, T.preglue_mid R R.property,\n+        ← RotationField.readMap_apply]\n+      exact congrArg (RotationField.readMap (w.map (mid, mid))) hMatrix\n \n theorem contDiffOn_positiveCompactBaseFeatures (hT : PositiveSplicedFormula T.spliced)\n     (R : Ici T.start) :\n",
+  "changed_proof_bodies": [
+    "tendstoUniformlyOn_featureJet_prodMk_fixed",
+    "negativeCompactBaseJoint_eq",
+    "positiveCompactBaseJoint_eq"
+  ],
+  "unchanged_declaration_headers": [
+    "tendstoUniformlyOn_of_exteriors",
+    "tendstoUniformlyOn_featureJet_prodMk_fixed",
+    "negativeCompactBaseJoint",
+    "contDiffOn_negativeCompactBaseJoint",
+    "negativeCompactBaseJoint_eq",
+    "contDiffOn_negativeCompactBaseFeatures",
+    "tendstoUniformlyOn_negativeCompactBaseFeatureJet",
+    "tendstoUniformlyOn_negativeCompactFeatureJet",
+    "positiveCompactBaseJoint",
+    "contDiffOn_positiveCompactBaseJoint",
+    "positiveCompactBaseJoint_eq",
+    "contDiffOn_positiveCompactBaseFeatures",
+    "tendstoUniformlyOn_positiveCompactBaseFeatureJet",
+    "tendstoUniformlyOn_positiveCompactFeatureJet"
+  ],
+  "unchanged_data_definitions": [
+    "negativeCompactBaseJoint",
+    "positiveCompactBaseJoint"
+  ],
+  "unchanged_options": [
+    "set_option autoImplicit false",
+    "set_option backward.isDefEq.respectTransparency false",
+    "set_option maxHeartbeats 6200000",
+    "set_option synthInstance.maxHeartbeats 180000",
+    "set_option linter.unusedSectionVars false"
+  ],
+  "added_import": "import all JainFirst.Floer.StripDomain",
+  "diagnosed_failures": [
+    {
+      "source_lines": [
+        121,
+        122
+      ],
+      "finding": "Unqualified ext v recursively used a product-domain CLM extensionality rule, produced coordinate/basis goals, and failed to consume v.",
+      "repair": "Apply ContinuousLinearMap.ext explicitly, introduce one arbitrary Point, then simplify the pointwise product/subtraction equality; the existing full operator equality and norm estimate are unchanged."
+    },
+    {
+      "source_lines": [
+        189,
+        280
+      ],
+      "finding": "Both signed full tuple equalities exhausted deterministic whnf heartbeats; later unknown-constant errors are downstream consequences. The old proof supplied expected-type-directed Prod.ext arguments before exposing stripMap and then used implicit readMap/matrixMap reduction.",
+      "repair": "Expose the defining StripDomain module directly; prove width and actual matrix-coordinate equalities separately, evaluate the exact retained matrix_eq via DFunLike.congr_fun, explicitly normalize only the literal compact feature/stripMap/ContinuousMap evaluation/joint tuple, and apply nested Prod.ext without preapplied arguments. Use the published ambientFrame_matrix and readMap_apply lemmas plus exactly T.preglue_mid to attach the frame via congrArg.",
+      "qualification": "This is a proof-structure/visibility repair candidate for the diagnosed timeout. No successful resource outcome is claimed before compiler validation."
+    }
+  ],
+  "mathematical_contract": {
+    "statement_change": "none",
+    "original_weight_frames_shifts_preserved": true,
+    "negative_shift": "-(R / 2), Tu then Tw",
+    "positive_shift": "R / 2, Tw then Tu",
+    "same_retained_matrix_certificate": "hT.matrix_eq at the original T.spliced.field and spliced_le proof",
+    "same_middle_readout": "jointSplicedMatrix_eq with original neck/fixed/good witnesses; RotationField.readMap at w.map(mid,mid)",
+    "no_new_assumption_or_helper_declaration": true,
+    "full_operator_derivative_norm_preserved": true,
+    "resource_budgets_and_common_gates_unchanged": true
+  },
+  "validation": {
+    "headers_compared_bytewise": true,
+    "data_definitions_compared_bytewise": true,
+    "source_diff_scope_checked": true,
+    "lean_executed": false,
+    "mathematical_acceptance": false,
+    "compiler_acceptance": "pending"
+  }
+}

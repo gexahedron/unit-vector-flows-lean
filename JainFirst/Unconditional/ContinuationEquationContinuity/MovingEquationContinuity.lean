@@ -49,11 +49,7 @@ local notation "Base" => CobordismFixedBoundaryFeatures Fibre Amb
 local notation "Feature" => Point × (ℝ × Base)
 local notation "Jet" => Feature × (Point →L[ℝ] Feature)
 
-local instance : ProperSpace Jet := by
-  let _ : FiniteDimensional ℝ (Fibre →L[ℝ] Amb) := ContinuousLinearMap.finiteDimensional
-  let _ : FiniteDimensional ℝ Feature := inferInstance
-  let _ : FiniteDimensional ℝ (Point →L[ℝ] Feature) := ContinuousLinearMap.finiteDimensional
-  exact FiniteDimensional.proper ℝ Jet
+attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper
 
 variable {r : ℝ} {hr : 0 < r} {W : NativeCylindricalTestWindow hr} {forward : Bool}
   {form : SmoothTwoForm

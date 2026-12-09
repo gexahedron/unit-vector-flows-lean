@@ -1,0 +1,49 @@
+{
+  "actual_origin_audit_note": "Two redundant anonymous local instance declarations would be removed. No required public head is added or removed; the existing actual-origin audit enumerates remaining private/generated declarations dynamically.",
+  "changes": [
+    {
+      "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint15-moving-jet-proper/MovingEquationContinuity.lean",
+      "candidate_sha256": "2996697a63987097ef6d2b469699950a617f989e6ef88b636437c68184e64e93",
+      "exact_diff": "--- a/JainFirst/Unconditional/ContinuationEquationContinuity/MovingEquationContinuity.lean\n+++ b/JainFirst/Unconditional/ContinuationEquationContinuity/MovingEquationContinuity.lean\n@@ -49,11 +49,7 @@\n local notation \"Feature\" => Point \u00d7 (\u211d \u00d7 Base)\n local notation \"Jet\" => Feature \u00d7 (Point \u2192L[\u211d] Feature)\n \n-local instance : ProperSpace Jet := by\n-  let _ : FiniteDimensional \u211d (Fibre \u2192L[\u211d] Amb) := ContinuousLinearMap.finiteDimensional\n-  let _ : FiniteDimensional \u211d Feature := inferInstance\n-  let _ : FiniteDimensional \u211d (Point \u2192L[\u211d] Feature) := ContinuousLinearMap.finiteDimensional\n-  exact FiniteDimensional.proper \u211d Jet\n+attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper\n \n variable {r : \u211d} {hr : 0 < r} {W : NativeCylindricalTestWindow hr} {forward : Bool}\n   {form : SmoothTwoForm\n",
+      "frozen_before_sha256": "4dcb15a76fe7bec68b155168241dd3df186ab88f1409a4b7749fd2adf90e46f8",
+      "source": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingEquationContinuity.lean",
+      "unchanged_public_headers": 4
+    },
+    {
+      "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint15-moving-jet-proper/MovingClass.lean",
+      "candidate_sha256": "48d42787957c6dedd1fb529dbe99c15588a698d4e8ed581cb18b0db643d75a2f",
+      "exact_diff": "--- a/JainFirst/Unconditional/ContinuationEquationContinuity/MovingClass.lean\n+++ b/JainFirst/Unconditional/ContinuationEquationContinuity/MovingClass.lean\n@@ -45,11 +45,7 @@\n local notation \"Feature\" => Point \u00d7 (\u211d \u00d7 Base)\n local notation \"Jet\" => Feature \u00d7 (Point \u2192L[\u211d] Feature)\n \n-local instance : ProperSpace Jet := by\n-  let _ : FiniteDimensional \u211d (Fibre \u2192L[\u211d] Amb) := ContinuousLinearMap.finiteDimensional\n-  let _ : FiniteDimensional \u211d Feature := inferInstance\n-  let _ : FiniteDimensional \u211d (Point \u2192L[\u211d] Feature) := ContinuousLinearMap.finiteDimensional\n-  exact FiniteDimensional.proper \u211d Jet\n+attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper\n \n variable {rW : \u211d} {hrW : 0 < rW}\n \n",
+      "frozen_before_sha256": "ebeabe1dc64d282b040c2bd7d8023f2e41a78997a18f8b12cda447a70d6c7309",
+      "source": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingClass.lean",
+      "unchanged_public_headers": 2
+    }
+  ],
+  "checking_run": 48274830151,
+  "compiler_acceptance": false,
+  "condition": "Apply only if another proof checkpoint is needed; if checkpoint14 accepts these modules, retain that accepted source.",
+  "frozen_head": "9a8d1826c43c246a946c948f3aa67218eea7159a",
+  "frozen_sources_still_equal_before": true,
+  "lean_executed": false,
+  "mathematical_acceptance": false,
+  "patch": {
+    "path": "/home/agent/jain-830f/review/candidates/checkpoint15-moving-jet-proper/moving-jet-proper.patch",
+    "sha256": "9ac920df05d4eceecc69fb2114b90ea6282adab78240186e99acc54d39a297c3"
+  },
+  "preserved": [
+    "all public declaration headers and proof bodies",
+    "all mathematical hypotheses and conclusions",
+    "all original frame and source-gauge witnesses",
+    "all imports, options, weights, norms, resource and common proof gates"
+  ],
+  "reason": "Both anonymous local ProperSpace declarations reproduce the checkpoint10 MovingContinuity failed concrete Module/NormedSpace inference proof modulo the Jet alias. The already proved original movingAssemblyJetProper supplies exactly this jet structure without constructing another normed-space setup.",
+  "schema": "unapplied-moving-jet-proper-recurrence-candidate-830f/v1",
+  "source_edits_applied": false,
+  "status": "prepared-outside-frozen-repository-source-not-applied-not-compiled",
+  "support": {
+    "original_declaration": "JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper",
+    "original_instance_source": "JainFirst/Unconditional/ContinuationBreakingFrames/MovingAssembly.lean",
+    "original_instance_source_sha256": "68a8885d2726744befe7db0db59f7c10a370baebad0a80fe772429f53034dc59",
+    "prior_exact_diagnostic_report": "docs/validation/continuation-equation-continuity-20261209-830f/checkpoint11-moving-continuity-repairs.json",
+    "prior_exact_diagnostic_report_sha256": "d968b720b058bdc5fa916ceccbd8f08376a1c550390bad1507b45593625bef18"
+  }
+}

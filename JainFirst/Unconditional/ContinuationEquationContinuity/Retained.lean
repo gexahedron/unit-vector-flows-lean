@@ -7,10 +7,11 @@ public import JainFirst.Unconditional.ContinuationBreakingFrames.Paper
 # One coherent retained choice for the full paper continuity statement
 
 The original retained data types are preserved. Each matched pair is chosen
-directly from the stronger existential whose predicate is the full local
-native/C1 conclusion; the certificate is its `choose_spec`. Passing through
-an unqualified `Nonempty` choice would discard this relationship and is not
-used here.
+directly from the stronger existential whose predicate jointly retains the
+whole-fibre readout law and the full local native/C1 conclusion. Its
+`choose_spec` certifies both properties of that same family. Passing through
+an unqualified `Nonempty` or continuity-only choice would discard this
+relationship and is not used here.
 
 The nine-branch paper certificate is a predicate on the literal original
 `RetainedPaperFrames` type. `continuousRetainedPaperFrames` is the explicit
@@ -54,26 +55,30 @@ variable {D : Type} [Fintype D]
 
 attribute [local instance] paperCompactJetProper
 
-/-- Full continuity of the exact compact families stored in the original
-retained-data value, at every matched pair and every base neck. -/
+/-- The whole-fibre readout law and full continuity of the exact compact
+families stored in the original retained-data value. Naturality is retained
+before the base neck and source-gauge quantifiers. -/
 def RetainedCompactIsContinuous
     (T : RetainedCompactBreakingFrames K lower upper lowerBrane upperBrane δ Pm Pp
       L₀m L₁m L₀p L₁p Cm Cp) : Prop :=
   (∀ (input : C(ChordInterval,D → UnitSphere)) (x y : HamiltonianChord Pm L₀m L₁m)
     (w : ContinuationStrip K lower upper input x.val) (u : Strip Pm x y),
     let S := T.negative input x y w u
+    CompactReadoutNatural S.coefficients ∧
     ∀ a : Ici S.start, ∃ G : ContinuousWeightedSourceGaugeFamily
       (fun R : Ici S.start ↦ (S.frames R R.property).planes) a,
       ∀ hδ : 0 ≤ δ, HasLocalGaugeNativeC1 (fun R : Ici S.start ↦ S.frames R R.property) G hδ) ∧
   (∀ (output : C(ChordInterval,D → UnitSphere)) (x y : HamiltonianChord Pp L₀p L₁p)
     (w : ContinuationStrip K lower upper x.val output) (u : Strip Pp y x),
     let S := T.positive output x y w u
+    CompactReadoutNatural S.coefficients ∧
     ∀ a : Ici S.start, ∃ G : ContinuousWeightedSourceGaugeFamily
       (fun R : Ici S.start ↦ (S.frames R R.property).planes) a,
       ∀ hδ : 0 ≤ δ, HasLocalGaugeNativeC1 (fun R : Ici S.start ↦ S.frames R R.property) G hδ)
 
 /-- Choose each compact family directly from its stronger existential, so
-the retained family and its continuity certificate are selected together. -/
+the retained family, readout law and continuity certificate are selected
+together. -/
 def retainCompactContinuousFrames
     (h : CompactContinuousFramesOf K lower upper lowerBrane upperBrane δ Pm Pp
       L₀m L₁m L₀p L₁p Cm Cp) :
@@ -121,26 +126,28 @@ variable {rW : ℝ}
   {Cm : ∀ x : HamiltonianChord Pm L₀m L₁m, ChordFlowCoordinates Pm L₀m L₁m x.val Wm}
   {Cp : ∀ x : HamiltonianChord Pp L₀p L₁p, ChordFlowCoordinates Pp L₀p L₁p x.val Wp}
 
-/-- Full continuity of the original physical moving families stored in
-one original retained-data value. -/
+/-- The whole-fibre base-readout law and full continuity of the original
+physical moving families stored in one original retained-data value. -/
 def RetainedMovingIsContinuous
     (T : RetainedMovingBreakingFrames W forward K lower upper lowerBrane upperBrane δ Pm Pp
       L₀m L₁m L₀p L₁p Cm Cp) : Prop :=
   (∀ (input : C(ChordInterval,Target)) (x y : HamiltonianChord Pm L₀m L₁m)
     (w : ContinuationStrip K lower upper input x.val) (u : Strip Pm x y),
     let S := T.negative input x y w u
+    FullFibreReadoutNatural S.baseReadout ∧
     ∀ a : Ici S.start, ∃ G : ContinuousWeightedSourceGaugeFamily
       (fun R : Ici S.start ↦ (S.frames R R.property).planes) a,
       ∀ hδ : 0 ≤ δ, HasLocalGaugeNativeC1 (fun R : Ici S.start ↦ S.frames R R.property) G hδ) ∧
   (∀ (output : C(ChordInterval,Target)) (x y : HamiltonianChord Pp L₀p L₁p)
     (w : ContinuationStrip K lower upper x.val output) (u : Strip Pp y x),
     let S := T.positive output x y w u
+    FullFibreReadoutNatural S.baseReadout ∧
     ∀ a : Ici S.start, ∃ G : ContinuousWeightedSourceGaugeFamily
       (fun R : Ici S.start ↦ (S.frames R R.property).planes) a,
       ∀ hδ : 0 ≤ δ, HasLocalGaugeNativeC1 (fun R : Ici S.start ↦ S.frames R R.property) G hδ)
 
-/-- The moving choice uses the original stronger witness itself, rather
-than selecting anew after forgetting the continuity predicate. -/
+/-- The moving choice uses the joint readout-and-continuity witness itself,
+so neither certificate is discarded before the family is selected. -/
 def retainMovingContinuousFrames
     (h : MovingContinuousFramesOf W forward K lower upper lowerBrane upperBrane δ Pm Pp
       L₀m L₁m L₀p L₁p Cm Cp) :
@@ -182,7 +189,7 @@ attribute [local instance] compactFramesJetProper movingFramesFeatureBaseNormedG
   movingFramesFeatureDerivativeNormedSpace movingFramesJetNormedSpace movingFramesJetProper
   movingFramesTraceAtlas movingFramesTraceManifold
 
-/-- The continuity certificate is about the literal original retained
+/-- Joint readout naturality and continuity for the literal original retained
 paper-data type, with all nine original branch types checked separately. -/
 def PaperRetainedIsContinuous (ordinaryAxes : Dart E → Vec3) {ε : ℝ}
     (F : TrineAmbient.TrineKleinHilbertHeightFamily ε) (aL : Λ) (δ : ℝ)
@@ -200,7 +207,8 @@ def PaperRetainedIsContinuous (ordinaryAxes : Dart E → Vec3) {ε : ℝ}
   | .selectedMoving _ _ _ _ _ _ => fun T ↦ ∀ b, RetainedMovingIsContinuous (T b)
 
 /-- One coherent retained subtype for every original paper problem. The
-choice at each matched pair is made from the stronger continuity existential. -/
+choice at each matched pair is made from the joint naturality-and-continuity
+existential. -/
 def retainedPaperFramesWithContinuity (ordinaryAxes : Dart E → Vec3) {ε : ℝ}
     (F : TrineAmbient.TrineKleinHilbertHeightFamily ε) (aL : Λ) {δ : ℝ} (hδ : 0 ≤ δ)
     (problem : PaperContinuation hQ W ordinaryAxes F aL) :
@@ -252,8 +260,9 @@ def continuousRetainedPaperFrames (ordinaryAxes : Dart E → Vec3) {ε : ℝ}
     RetainedPaperFrames hQ W ordinaryAxes F aL δ problem :=
   (retainedPaperFramesWithContinuity hQ W ordinaryAxes F aL hδ problem).val
 
-/-- All nine original paper problems have full native/C1 continuity about
-the same explicitly retained original frame families, at the same weight. -/
+/-- All nine original paper problems have whole-fibre readout naturality and
+full native/C1 continuity about the same explicitly retained original frame
+families, at the same weight. -/
 theorem continuousRetainedPaperFrames_continuous (ordinaryAxes : Dart E → Vec3) {ε : ℝ}
     (F : TrineAmbient.TrineKleinHilbertHeightFamily ε) (aL : Λ) {δ : ℝ} (hδ : 0 ≤ δ)
     (problem : PaperContinuation hQ W ordinaryAxes F aL) :

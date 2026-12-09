@@ -7,10 +7,11 @@ public import JainFirst.Unconditional.ContinuationBreakingFrames.Admissible
 # Continuous moving families in the original admissible type
 
 Every matched negative and positive breaking has one original moving frame
-family. At every base neck it has a genuine original source-gauge family and
-the complete fixed-ball native/C1 equation conclusion. The weight proof does
-not affect either selection. Forgetting the continuity witnesses recovers the
-original admissible statement without changing a frame family.
+family together with its whole-fibre base-readout law. At every base neck it
+has a genuine original source-gauge family and the complete fixed-ball
+native/C1 equation conclusion. The weight proof does not affect either
+selection. Forgetting the added certificates recovers the original
+admissible statement without changing a frame family.
 -/
 
 @[expose] public noncomputable section
@@ -45,17 +46,14 @@ local notation "Base" => CobordismFixedBoundaryFeatures Fibre Amb
 local notation "Feature" => Point × (ℝ × Base)
 local notation "Jet" => Feature × (Point →L[ℝ] Feature)
 
-local instance : ProperSpace Jet := by
-  let _ : FiniteDimensional ℝ (Fibre →L[ℝ] Amb) := ContinuousLinearMap.finiteDimensional
-  let _ : FiniteDimensional ℝ Feature := inferInstance
-  let _ : FiniteDimensional ℝ (Point →L[ℝ] Feature) := ContinuousLinearMap.finiteDimensional
-  exact FiniteDimensional.proper ℝ Jet
+attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper
 
 variable {rW : ℝ} {hrW : 0 < rW}
 
 /-- Every original matched moving breaking admits one coherent family in
-the same original admissible type, with the original native map and full
-nonlinear equation continuously C1 on one fixed ball near every base neck. -/
+the same original admissible type, jointly retaining its whole-fibre
+base-readout law and continuity of the original native map and full nonlinear
+equation on one fixed ball near every base neck. -/
 def MovingContinuousFramesOf (W : NativeCylindricalTestWindow hrW) (forward : Bool)
     {form : SmoothTwoForm IM Target}
     (K : ContinuationData form) (lower upper : ChordInterval → Set Target)
@@ -68,6 +66,7 @@ def MovingContinuousFramesOf (W : NativeCylindricalTestWindow hrW) (forward : Bo
   (∀ (input : C(ChordInterval, Target)) (x y : HamiltonianChord Pm L₀m L₁m)
     (w : ContinuationStrip K lower upper input x.val) (u : Strip Pm x y),
     ∃ T : NegativeMovingFrames W forward lowerBrane upperBrane δ (Cm x) w u,
+      FullFibreReadoutNatural T.baseReadout ∧
       ∀ a : Ici T.start, ∃ G : ContinuousWeightedSourceGaugeFamily
         (fun R : Ici T.start ↦ (T.frames R R.property).planes) a,
         ∀ hδ : 0 ≤ δ, HasLocalGaugeNativeC1
@@ -75,12 +74,13 @@ def MovingContinuousFramesOf (W : NativeCylindricalTestWindow hrW) (forward : Bo
   (∀ (output : C(ChordInterval, Target)) (x y : HamiltonianChord Pp L₀p L₁p)
     (w : ContinuationStrip K lower upper x.val output) (u : Strip Pp y x),
     ∃ T : PositiveMovingFrames W forward lowerBrane upperBrane δ (Cp x) w u,
+      FullFibreReadoutNatural T.baseReadout ∧
       ∀ a : Ici T.start, ∃ G : ContinuousWeightedSourceGaugeFamily
         (fun R : Ici T.start ↦ (T.frames R R.property).planes) a,
         ∀ hδ : 0 ≤ δ, HasLocalGaugeNativeC1
           (fun R : Ici T.start ↦ T.frames R R.property) G hδ)
 
-/-- Forget continuity without altering any original admissible witness. -/
+/-- Forget the readout and continuity certificates without altering any original admissible witness. -/
 theorem MovingContinuousFramesOf.toAdmissible {W : NativeCylindricalTestWindow hrW}
     {forward : Bool} {form : SmoothTwoForm IM Target}
     {K : ContinuationData form} {lower upper : ChordInterval → Set Target}

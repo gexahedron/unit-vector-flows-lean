@@ -97,7 +97,13 @@ local notation "Base" => CobordismFixedBoundaryFeatures Fibre Amb
 local notation "Feature" => (Point × (ℝ × Base))
 local notation "incl" => cobordismFixedBoundary_fullAmbientInclusion D
 
-attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper
+attribute [local instance]
+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyBaseNormedGroup
+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyBaseNormedSpace
+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyFeatureNormedSpace
+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyFeatureDerivativeNormedSpace
+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetNormedSpace
+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper
 
 variable {r : ℝ} {hr : 0 < r} {W : NativeCylindricalTestWindow hr} {forward : Bool}
   {form : SmoothTwoForm
