@@ -29,6 +29,32 @@ set_option maxHeartbeats 4200000
 local notation "Point" => (ℝ × ℝ)
 local notation "IP" => 𝓘(ℝ, Point)
 
+/-- The fixed bounded physical component window, chosen before the
+reference neck and every subsequent neck. -/
+def componentPhaseWindow (B : ℝ) : Set Point :=
+  Ioo (-B) B ×ˢ Ioo (0 : ℝ) 1
+
+theorem isOpen_componentPhaseWindow (B : ℝ) : IsOpen (componentPhaseWindow B) :=
+  isOpen_Ioo.prod isOpen_Ioo
+
+theorem componentPhaseWindow_subset_openStrip (B : ℝ) :
+    componentPhaseWindow B ⊆ openStrip :=
+  fun _ hz ↦ hz.2
+
+/-- A sufficiently long negative neck places the entire fixed window
+strictly beyond the splice; only the longitudinal coordinate is shifted. -/
+theorem componentPhaseWindow_negative_plateau {B R : ℝ}
+    (hR : 2 * (B + 1) ≤ R) {z : Point} (hz : z ∈ componentPhaseWindow B) :
+    (z.1 - R, z.2) ∈ closedStrip ∧ z.1 - R ≤ -(R / 2) - 1 :=
+  ⟨Ioo_subset_Icc_self hz.2, by have := hz.1.2; linarith⟩
+
+/-- The corresponding statement for a positive neck, with the original
+positive sign and the same fixed component window. -/
+theorem componentPhaseWindow_positive_plateau {B R : ℝ}
+    (hR : 2 * (B + 1) ≤ R) {z : Point} (hz : z ∈ componentPhaseWindow B) :
+    (z.1 + R, z.2) ∈ closedStrip ∧ R / 2 + 1 ≤ z.1 + R :=
+  ⟨Ioo_subset_Icc_self hz.2, by have := hz.1.1; linarith⟩
+
 variable {E H M A : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -38,6 +64,18 @@ variable {E H M A : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (i : SmoothEmbedding I 𝓘(ℝ, A) ∞ M A)
   {form : SmoothTwoForm I M} {D : StripData form} {L₀ L₁ : Set M}
   {input output : HamiltonianChord D L₀ L₁}
+
+/-- Nonstationarity fixes a bounded window and a genuine nonzero
+longitudinal derivative point before any neck is selected. -/
+theorem exists_nonstationary_component_phase_window
+    (u : Strip D input output) (hu : u.Nonstationary) :
+    ∃ B > (0 : ℝ), ∃ z ∈ componentPhaseWindow B,
+      mfderiv IP I (stripMap u.map) z (1, 0) ≠ 0 := by
+  obtain ⟨z, hz, hn⟩ := exists_native_longitudinal_ne_zero u hu
+  let B : ℝ := |z.1| + 1
+  refine ⟨B, by dsimp [B]; positivity, z, ?_, hn⟩
+  refine ⟨?_, hz⟩
+  constructor <;> dsimp [B] <;> linarith [le_abs_self z.1, neg_le_abs z.1]
 
 /-- A nonzero point of the original component in the retained reference
 window yields one normalized physical test in the original fibre, using
