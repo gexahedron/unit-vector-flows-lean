@@ -1,0 +1,798 @@
+{
+  "PUBLIC": [
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Characters",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.stage_retainedCharacter_disc",
+      "type": "\u2200 {K V E : Type} [inst : Field K] [inst_1 : Fintype E] (G : JainFirst.Graph V E) (\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v)\n  (f : E \u2192 K\u02e3) (k : Option (Finset E)) (B : JainFirst.Floer.DiscClass (JainFirst.Pairwise.mixedStageLabels G k)),\n  (JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.stageRetainedClassCharacter G \u03c6 f)\n      ((CategoryTheory.ConcreteCategory.hom (JainFirst.PolygonClass.disc (JainFirst.Pairwise.mixedStageLabels G) k))\n        B) =\n    (JainFirst.Pairwise.GraphCoefficients.unitBranes G \u03c6 f k).evaluate B",
+      "type_fingerprint": 2102343650
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Characters",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.stage_nativeClassCoefficient_disc",
+      "type": "\u2200 {K V E : Type} [inst : Field K] [inst_1 : Fintype E] (G : JainFirst.Graph V E) (\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v)\n  (f : E \u2192 K\u02e3) (k : Option (Finset E)) (B : JainFirst.Floer.DiscClass (JainFirst.Pairwise.mixedStageLabels G k)),\n  JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.nativeClassCoefficient\n      (JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.stageRetainedClassCharacter G \u03c6 f)\n      ((CategoryTheory.ConcreteCategory.hom (JainFirst.PolygonClass.disc (JainFirst.Pairwise.mixedStageLabels G) k))\n        B) =\n    \u2191(Additive.toMul ((JainFirst.Pairwise.GraphCoefficients.unitBranes G \u03c6 f k).evaluate B))",
+      "type_fingerprint": 3966366230
+    },
+    {
+      "kind": "definition",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Characters",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.trinePhysicalDiscClass",
+      "type": "(side : Bool) \u2192\n  JainFirst.Floer.DiscClass\n      (JainFirst.Floer.stripLabels JainFirst.Pairwise.TrineAmbient.globalTrine\n        JainFirst.Pairwise.TrineAmbient.globalEquators side) \u2192\n    JainFirst.Floer.DiscClass\n      (if side = true then JainFirst.Pairwise.TrineAmbient.globalEquators\n      else JainFirst.Pairwise.TrineAmbient.globalTrine)",
+      "type_fingerprint": 2874856253
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Characters",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.trine_classMaps_agree",
+      "type": "JainFirst.Pairwise.TrineAmbient.trineGluingNativeClassMap = JainFirst.Pairwise.TrineAmbient.trineGlobalClassToNative",
+      "type_fingerprint": 3265376177
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Characters",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.trine_retainedCharacter_disc",
+      "type": "\u2200 {K : Type} [inst : Field K] (lam : Fin 3 \u2192 K\u02e3) (side : Bool)\n  (B :\n    JainFirst.Floer.DiscClass\n      (JainFirst.Floer.stripLabels JainFirst.Pairwise.TrineAmbient.globalTrine\n        JainFirst.Pairwise.TrineAmbient.globalEquators side)),\n  (JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.trineRetainedClassCharacter lam)\n      ((CategoryTheory.ConcreteCategory.hom\n          (JainFirst.PolygonClass.disc\n            (JainFirst.Floer.stripLabels JainFirst.Pairwise.TrineAmbient.globalTrine\n              JainFirst.Pairwise.TrineAmbient.globalEquators)\n            side))\n        B) =\n    (JainFirst.Pairwise.NativeHeightTrine.boundaryBranes lam side).evaluate\n      (JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.trinePhysicalDiscClass side B)",
+      "type_fingerprint": 434218625
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Characters",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.trine_retainedCharacter_originalDisc",
+      "type": "\u2200 {K : Type} [inst : Field K] (lam : Fin 3 \u2192 K\u02e3) (side : Bool)\n  (B :\n    JainFirst.Floer.DiscClass\n      (if side = true then JainFirst.Pairwise.TrineAmbient.globalEquators\n      else JainFirst.Pairwise.TrineAmbient.globalTrine)),\n  (JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.trineRetainedClassCharacter lam)\n      \u2191(JainFirst.Pairwise.TrineAmbient.trineNativeBoundaryClosedClass side B) =\n    (JainFirst.Pairwise.NativeHeightTrine.boundaryBranes lam side).evaluate B",
+      "type_fingerprint": 3201724849
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Characters",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.trine_nativeClassCoefficient_disc",
+      "type": "\u2200 {K : Type} [inst : Field K] (lam : Fin 3 \u2192 K\u02e3) (side : Bool)\n  (B :\n    JainFirst.Floer.DiscClass\n      (JainFirst.Floer.stripLabels JainFirst.Pairwise.TrineAmbient.globalTrine\n        JainFirst.Pairwise.TrineAmbient.globalEquators side)),\n  JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.nativeClassCoefficient\n      (JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.trineRetainedClassCharacter lam)\n      ((CategoryTheory.ConcreteCategory.hom\n          (JainFirst.PolygonClass.disc\n            (JainFirst.Floer.stripLabels JainFirst.Pairwise.TrineAmbient.globalTrine\n              JainFirst.Pairwise.TrineAmbient.globalEquators)\n            side))\n        B) =\n    \u2191(Additive.toMul\n        ((JainFirst.Pairwise.NativeHeightTrine.boundaryBranes lam side).evaluate\n          (JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.trinePhysicalDiscClass side B)))",
+      "type_fingerprint": 3851925215
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Characters",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.trine_nativeClassCoefficient_originalDisc",
+      "type": "\u2200 {K : Type} [inst : Field K] (lam : Fin 3 \u2192 K\u02e3) (side : Bool)\n  (B :\n    JainFirst.Floer.DiscClass\n      (if side = true then JainFirst.Pairwise.TrineAmbient.globalEquators\n      else JainFirst.Pairwise.TrineAmbient.globalTrine)),\n  JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.nativeClassCoefficient\n      (JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.trineRetainedClassCharacter lam)\n      \u2191(JainFirst.Pairwise.TrineAmbient.trineNativeBoundaryClosedClass side B) =\n    \u2191(JainFirst.Pairwise.TrineAmbient.trineNativeBoundaryWeight lam side B)",
+      "type_fingerprint": 1240074102
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Core",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.principal_class_zero",
+      "type": "\u2200 {E H M O : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H]\n  {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M]\n  {form : TauCeti.SmoothTwoForm I M} {L : O \u2192 Set M} {D : JainFirst.NativeInterface.Geometry L}\n  {J : O \u2192 TauCeti.SmoothAlmostComplexStructure I M} {B : JainFirst.NativeInterface.V2.ParametrizedBuilding D J}\n  {a b k : O} {d : JainFirst.Floer.HolomorphicDisc I (L k) (J k)} {vDisc : Fin ((\u2191B).edges + 1)}\n  (A : JainFirst.Unconditional.DesignatedDiscLimitClassification.NativeOneDiscShape B a b k d vDisc),\n  JainFirst.Unconditional.Extraction.UnaryMarkedStripData D \u2192\n    JainFirst.NativeInterface.V2.BuildingComponent.class D J ((\u2191B).component A.principal) = 0",
+      "type_fingerprint": 1288532620
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Core",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.principal_character_one",
+      "type": "\u2200 {E H M O R : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H]\n  {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M]\n  [inst_6 : CommRing R] {form : TauCeti.SmoothTwoForm I M} {L : O \u2192 Set M} {D : JainFirst.NativeInterface.Geometry L}\n  {J : O \u2192 TauCeti.SmoothAlmostComplexStructure I M} {B : JainFirst.NativeInterface.V2.ParametrizedBuilding D J}\n  {a b k : O} {d : JainFirst.Floer.HolomorphicDisc I (L k) (J k)} {vDisc : Fin ((\u2191B).edges + 1)}\n  (A : JainFirst.Unconditional.DesignatedDiscLimitClassification.NativeOneDiscShape B a b k d vDisc),\n  JainFirst.Unconditional.Extraction.UnaryMarkedStripData D \u2192\n    \u2200 (w : JainFirst.NativeInterface.RelativeClass L \u2192+ Additive R\u02e3),\n      JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.nativeClassCoefficient w\n          (JainFirst.NativeInterface.V2.BuildingComponent.class D J ((\u2191B).component A.principal)) =\n        1",
+      "type_fingerprint": 2403824021
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Core",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.exists_actual_stationary_principal_strip",
+      "type": "\u2200 {E H M O : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H]\n  {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M]\n  {form : TauCeti.SmoothTwoForm I M} {L : O \u2192 Set M} {D : JainFirst.NativeInterface.Geometry L}\n  {J : O \u2192 TauCeti.SmoothAlmostComplexStructure I M} {B : JainFirst.NativeInterface.V2.ParametrizedBuilding D J}\n  {a b k : O} {d : JainFirst.Floer.HolomorphicDisc I (L k) (J k)} {vDisc : Fin ((\u2191B).edges + 1)}\n  (A : JainFirst.Unconditional.DesignatedDiscLimitClassification.NativeOneDiscShape B a b k d vDisc),\n  JainFirst.Unconditional.Extraction.UnaryMarkedStripData D \u2192\n    \u2203 v,\n      v.energy = 0 \u2227\n        JainFirst.Floer.SplitProduct.StationaryStrip (D.pairData a b) v \u2227\n          Set.EqOn (JainFirst.Floer.stripMap v.map)\n              (A.strip.filled.solution.toFun \u2218 JainFirst.Floer.UnaryStrip.unaryFullStripChart A.strip.domain)\n              JainFirst.Floer.closedStrip \u2227\n            \u2200 (v' : JainFirst.Floer.Strip (D.pairData a b) A.strip.input A.strip.output),\n              JainFirst.Floer.SplitProduct.StationaryStrip (D.pairData a b) v' \u2192 v' = v",
+      "type_fingerprint": 3242387956
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Core",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.original_building_weight_product",
+      "type": "\u2200 {E H M O R : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H]\n  {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M]\n  [inst_6 : CommRing R] {form : TauCeti.SmoothTwoForm I M} {L : O \u2192 Set M} {D : JainFirst.NativeInterface.Geometry L}\n  {J : O \u2192 TauCeti.SmoothAlmostComplexStructure I M} {B : JainFirst.NativeInterface.V2.ParametrizedBuilding D J}\n  {a b k : O} {d : JainFirst.Floer.HolomorphicDisc I (L k) (J k)} {vDisc : Fin ((\u2191B).edges + 1)}\n  (A : JainFirst.Unconditional.DesignatedDiscLimitClassification.NativeOneDiscShape B a b k d vDisc)\n  (w : JainFirst.NativeInterface.RelativeClass L \u2192+ Additive R\u02e3),\n  JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.nativeClassCoefficient w\n      (JainFirst.NativeInterface.V2.ParametrizedBuilding.class D J B) =\n    JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.nativeClassCoefficient w\n        (JainFirst.NativeInterface.V2.BuildingComponent.class D J ((\u2191B).component A.principal)) *\n      JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.nativeClassCoefficient w\n        ((CategoryTheory.ConcreteCategory.hom (JainFirst.PolygonClass.disc L k)) (\u2191d).relClass)",
+      "type_fingerprint": 2028117364
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Core",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.original_source_weight_product",
+      "type": "\u2200 {E H M O R : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H]\n  {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M]\n  [inst_6 : CommRing R] {form : TauCeti.SmoothTwoForm I M} {L : O \u2192 Set M} {D : JainFirst.NativeInterface.Geometry L}\n  {J : O \u2192 TauCeti.SmoothAlmostComplexStructure I M} {B : JainFirst.NativeInterface.V2.ParametrizedBuilding D J}\n  {a b k : O} {d : JainFirst.Floer.HolomorphicDisc I (L k) (J k)} {vDisc : Fin ((\u2191B).edges + 1)}\n  {input output : JainFirst.Floer.FloerGeometry.Generators D a b}\n  {u :\n    \u2115 \u2192\n      JainFirst.Floer.FloerGeometry.Configurations D ![a, b] (JainFirst.NativeInterface.V2.unaryInputs D a b input)\n        output},\n  JainFirst.NativeInterface.V2.ParametrizedConverges D J ![a, b] (JainFirst.NativeInterface.V2.unaryInputs D a b input)\n      output u B \u2192\n    \u2200 (A : JainFirst.Unconditional.DesignatedDiscLimitClassification.NativeOneDiscShape B a b k d vDisc)\n      (w : JainFirst.NativeInterface.RelativeClass L \u2192+ Additive R\u02e3),\n      \u2200\u1da0 (n : \u2115) in Filter.atTop,\n        JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.nativeClassCoefficient w\n            (JainFirst.Floer.FloerGeometry.configurationClass D ![a, b]\n              (JainFirst.NativeInterface.V2.unaryInputs D a b input) output (u n)) =\n          JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.nativeClassCoefficient w\n              (JainFirst.NativeInterface.V2.BuildingComponent.class D J ((\u2191B).component A.principal)) *\n            JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.nativeClassCoefficient w\n              ((CategoryTheory.ConcreteCategory.hom (JainFirst.PolygonClass.disc L k)) (\u2191d).relClass)",
+      "type_fingerprint": 1968113367
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.stage_source_coefficient",
+      "type": "\u2200 {K V E : Type} [inst : Field K] [inst_1 : Fintype V] [inst_2 : Fintype E] [inst_3 : DecidableEq E]\n  (G : JainFirst.Graph V E) (\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v) (f : E \u2192 K\u02e3) {\u03b5 : \u211d}\n  {axes : JainFirst.Dart E \u2192 JainFirst.Vec3} {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5}\n  {aL : \u21a5JainFirst.Analysis.HilbertParameters}\n  (P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G \u03c6 axes F aL) {s : Finset E}\n  {input output : JainFirst.Pairwise.mixedStageChord G (P.data s) s}\n  (u :\n    JainFirst.Floer.FloerGeometry.Configurations\n      (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.geometry G \u03c6 P s) ![none, some s]\n      (JainFirst.NativeInterface.V2.unaryInputs\n        (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.geometry G \u03c6 P s) none (some s) input)\n      output),\n  JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.nativeClassCoefficient\n      (JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.stageRetainedClassCharacter G \u03c6 f)\n      (JainFirst.Floer.FloerGeometry.configurationClass\n        (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.geometry G \u03c6 P s) ![none, some s]\n        (JainFirst.NativeInterface.V2.unaryInputs\n          (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.geometry G \u03c6 P s) none (some s) input)\n        output u) =\n    \u2191(JainFirst.Pairwise.GraphCoefficients.stageStripWeight G \u03c6 f\n        \u2191(JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.toStrip G \u03c6 P s input output u))",
+      "type_fingerprint": 3175404479
+    },
+    {
+      "kind": "definition",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.StageDiscBoundaryWeightReadout",
+      "type": "{K V E : Type} \u2192\n  [inst : Field K] \u2192\n    [inst_1 : Fintype V] \u2192\n      [inst_2 : Fintype E] \u2192\n        [inst_3 : DecidableEq E] \u2192\n          (G : JainFirst.Graph V E) \u2192\n            (\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v) \u2192\n              (E \u2192 K\u02e3) \u2192\n                {\u03b5 : \u211d} \u2192\n                  {axes : JainFirst.Dart E \u2192 JainFirst.Vec3} \u2192\n                    {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5} \u2192\n                      {aL : \u21a5JainFirst.Analysis.HilbertParameters} \u2192\n                        (P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G \u03c6 axes F aL) \u2192\n                          {s : Finset E} \u2192\n                            {input output : JainFirst.Pairwise.mixedStageChord G (P.data s) s} \u2192\n                              {u :\n                                  \u2115 \u2192\n                                    JainFirst.Floer.FloerGeometry.Configurations\n                                      (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.geometry G \u03c6 P s)\n                                      ![none, some s]\n                                      (JainFirst.NativeInterface.V2.unaryInputs\n                                        (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.geometry G \u03c6 P s)\n                                        none (some s) input)\n                                      output} \u2192\n                                {B :\n                                    JainFirst.NativeInterface.V2.ParametrizedBuilding\n                                      (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.geometry G \u03c6 P s)\n                                      JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.boundaryStructure} \u2192\n                                  {vDisc : Fin ((\u2191B).edges + 1)} \u2192\n                                    {k : Option (Finset E)} \u2192\n                                      {d :\n                                          JainFirst.Floer.HolomorphicDisc\n                                            (JainFirst.Floer.sphereProductModel (JainFirst.Dart E))\n                                            (JainFirst.Pairwise.mixedStageLabels G k)\n                                            (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.boundaryStructure\n                                              k)} \u2192\n                                        JainFirst.Unconditional.DesignatedDiscLimitClassification.NativeOneDiscShape B\n                                            none (some s) k d vDisc \u2192\n                                          Prop",
+      "type_fingerprint": 4238886600
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.stage_actual_disc_boundary_native_weight",
+      "type": "\u2200 {K V E : Type} [inst : Field K] [inst_1 : Fintype V] [inst_2 : DecidableEq V] [inst_3 : Fintype E]\n  [inst_4 : DecidableEq E] (G : JainFirst.Graph V E) (\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v) (f : E \u2192 K\u02e3)\n  {\u03b5 rate \u03b4 cap : \u211d} {axes : JainFirst.Dart E \u2192 JainFirst.Vec3}\n  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5} {aL : \u21a5JainFirst.Analysis.HilbertParameters}\n  (P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G \u03c6 axes F aL)\n  (hw : JainFirst.Unconditional.SelectedWeight.StageWeight G \u03c6 P \u03b4),\n  JainFirst.Unconditional.StageRegularity.RetainedRegular G \u03c6 P hw \u2192\n    JainFirst.Pairwise.NativeBaseStage.OriginalLocalPacket \u03b5 \u22ef \u22ef rate \u03b4 F aL \u2192\n      JainFirst.Pairwise.NativeBaseStageRelativeEnergyMaslov.LocalRelativeChainEnergyIndexAt (F.data aL) \u03b4 \u2192\n        JainFirst.Pairwise.NativeBaseStageRetained.BaseModelWeightCap G \u03c6 \u03b5 cap \u2192\n          \u03b4 < cap \u2192\n            \u2200\n              (Q :\n                (i o : JainFirst.Pairwise.mixedStageChord G (P.data \u2205) \u2205) \u2192\n                  (w : JainFirst.Floer.Strip (P.data \u2205) i o) \u2192\n                    JainFirst.Pairwise.NativeBaseStage.RetainedBaseProductChoice G \u03c6 F aL P \u03b4 i o w)\n              {s : Finset E} {input output : JainFirst.Pairwise.mixedStageChord G (P.data s) s}\n              {u :\n                \u2115 \u2192\n                  JainFirst.Floer.FloerGeometry.Configurations\n                    (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.geometry G \u03c6 P s) ![none, some s]\n                    (JainFirst.NativeInterface.V2.unaryInputs\n                      (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.geometry G \u03c6 P s) none (some s) input)\n                    output}\n              {T :\n                JainFirst.NativeInterface.V2.FullBuilding\n                  (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.geometry G \u03c6 P s)\n                  JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.boundaryStructure},\n              JainFirst.NativeInterface.V2.FullConverges\n                  (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.geometry G \u03c6 P s)\n                  JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.boundaryStructure ![none, some s]\n                  (JainFirst.NativeInterface.V2.unaryInputs\n                    (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.geometry G \u03c6 P s) none (some s) input)\n                  output u T \u2192\n                (\u2200 (n : \u2115),\n                    JainFirst.Pairwise.NativeOrdinaryCoherentIndex.retainedIndex G \u03c6 F aL P hw Q\n                        \u2191(JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.toStrip G \u03c6 P s input output\n                            (u n)) =\n                      2) \u2192\n                  JainFirst.Unconditional.DesignatedDiscLimitClassification.HasNativeBubbles T \u2192\n                    input = output \u2227\n                      \u2203 B,\n                        \u27e6B\u27e7 = T \u2227\n                          JainFirst.NativeInterface.V2.ParametrizedConverges\n                              (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.geometry G \u03c6 P s)\n                              JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.boundaryStructure\n                              ![none, some s]\n                              (JainFirst.NativeInterface.V2.unaryInputs\n                                (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.geometry G \u03c6 P s) none\n                                (some s) input)\n                              output u B \u2227\n                            JainFirst.NativeInterface.V2.ParametrizedBuilding.class\n                                  (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.geometry G \u03c6 P s)\n                                  JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.boundaryStructure B =\n                                JainFirst.NativeInterface.V2.FullBuilding.class\n                                  (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.geometry G \u03c6 P s)\n                                  JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.boundaryStructure T \u2227\n                              \u2203 vDisc k d A,\n                                JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage.boundaryMaslov G \u03c6 k\n                                      (\u2191d).relClass =\n                                    2 \u2227\n                                  (k = none \u2228 k = some s) \u2227\n                                    JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.StageDiscBoundaryWeightReadout\n                                      G \u03c6 f P A",
+      "type_fingerprint": 458756235
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.trine_actual_given_disc_boundary_native_weight",
+      "type": "\u2200 {K : Type} [inst : Field K] (lam : Fin 3 \u2192 K\u02e3) {\u03b5 rate \u03b4 : \u211d} (h\u03b5 : 0 < \u03b5) (h\u03c0 : \u03b5 < Real.pi)\n  (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5) (aL : \u21a5JainFirst.Analysis.HilbertParameters),\n  JainFirst.Pairwise.NativeBaseStage.OriginalLocalPacket \u03b5 h\u03b5 h\u03c0 rate \u03b4 F aL \u2192\n    JainFirst.Pairwise.NativeBaseStageRelativeEnergyMaslov.LocalRelativeChainEnergyIndexAt (F.data aL) \u03b4 \u2192\n      \u2200\n        {input output :\n          JainFirst.Floer.HamiltonianChord (F.data aL) JainFirst.Pairwise.TrineAmbient.globalTrine\n            JainFirst.Pairwise.TrineAmbient.globalEquators}\n        {u :\n          \u2115 \u2192\n            JainFirst.Floer.FloerGeometry.Configurations\n              (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine.geometry F aL) ![false, true]\n              (JainFirst.NativeInterface.V2.unaryInputs\n                (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine.geometry F aL) false true input)\n              output}\n        {T :\n          JainFirst.NativeInterface.V2.FullBuilding\n            (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine.geometry F aL)\n            JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine.boundaryStructure},\n        JainFirst.NativeInterface.V2.FullConverges\n            (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine.geometry F aL)\n            JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine.boundaryStructure ![false, true]\n            (JainFirst.NativeInterface.V2.unaryInputs\n              (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine.geometry F aL) false true input)\n            output u T \u2192\n          JainFirst.Unconditional.DesignatedDiscLimitClassification.HasNativeBubbles T \u2192\n            (\u2200 (n : \u2115),\n                have v := JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine.toStrip F aL input output (u n);\n                \u2203 S,\n                  (\u2200 (j : Fin 3),\n                      JainFirst.Floer.V4.SphereStripCertifiedTails\n                        (JainFirst.Floer.V4.stripSphereCoordinate\n                          (JainFirst.Pairwise.TrineAmbient.trineSpatialIndexedMap (\u2191v).map) j)\n                        (S.coords j).matrix) \u2227\n                    JainFirst.Pairwise.TrineAmbient.TrineSpatialSectionHasIndex (\u2191v) S \u03b4 2) \u2192\n              input = output \u2227\n                \u2203 B vDisc side d A v,\n                  \u27e6B\u27e7 = T \u2227\n                    JainFirst.NativeInterface.V2.ParametrizedConverges\n                        (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine.geometry F aL)\n                        JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine.boundaryStructure ![false, true]\n                        (JainFirst.NativeInterface.V2.unaryInputs\n                          (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine.geometry F aL) false true input)\n                        output u B \u2227\n                      JainFirst.NativeInterface.V2.ParametrizedBuilding.class\n                            (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine.geometry F aL)\n                            JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine.boundaryStructure B =\n                          JainFirst.NativeInterface.V2.FullBuilding.class\n                            (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine.geometry F aL)\n                            JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine.boundaryStructure T \u2227\n                        JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine.boundaryMaslov side (\u2191d).relClass =\n                            2 \u2227\n                          A.strip.input = input \u2227\n                            A.strip.output = output \u2227\n                              v.energy = 0 \u2227\n                                JainFirst.Floer.SplitProduct.StationaryStrip (F.data aL) v \u2227\n                                  Set.EqOn (JainFirst.Floer.stripMap v.map)\n                                      (A.strip.filled.solution.toFun \u2218\n                                        JainFirst.Floer.UnaryStrip.unaryFullStripChart A.strip.domain)\n                                      JainFirst.Floer.closedStrip \u2227\n                                    (\u2200 (v' : JainFirst.Floer.Strip (F.data aL) A.strip.input A.strip.output),\n                                        JainFirst.Floer.SplitProduct.StationaryStrip (F.data aL) v' \u2192 v' = v) \u2227\n                                      (\u2203 j q m,\n                                          side = JainFirst.Floer.FloerGeometry.sideLabels ![false, true] j \u2227\n                                            A.main_mark = \u2191q \u2227\n                                              q \u2208 A.strip.domain.side j \u2227\n                                                A.disc_mark = \u2191\u2191m \u2227\n                                                  (\u2191d).toFun \u2191m =\n                                                    \u2191output\n                                                      (if j = 1 then JainFirst.Floer.chordStart\n                                                      else JainFirst.Floer.chordFinish)) \u2227\n                                        JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.nativeClassCoefficient\n                                              (JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.trineRetainedClassCharacter\n                                                lam)\n                                              (JainFirst.NativeInterface.V2.BuildingComponent.class\n                                                (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine.geometry F\n                                                  aL)\n                                                JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine.boundaryStructure\n                                                ((\u2191B).component A.principal)) =\n                                            \u2191(JainFirst.Pairwise.NativeTorusWeights.nativeStripWeight lam\n                                                (JainFirst.Pairwise.TrineAmbient.nativeLabelStrip v)) \u2227\n                                          JainFirst.Pairwise.NativeTorusWeights.nativeStripWeight lam\n                                                (JainFirst.Pairwise.TrineAmbient.nativeLabelStrip v) =\n                                              1 \u2227\n                                            JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.nativeClassCoefficient\n                                                  (JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.trineRetainedClassCharacter\n                                                    lam)\n                                                  (JainFirst.NativeInterface.V2.ParametrizedBuilding.class\n                                                    (JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine.geometry\n                                                      F aL)\n                                                    JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine.boundaryStructure\n                                                    B) =\n                                                \u2191(JainFirst.Pairwise.NativeTorusWeights.nativeStripWeight lam\n                                                      (JainFirst.Pairwise.TrineAmbient.nativeLabelStrip v)) *\n                                                  \u2191(Additive.toMul\n                                                      ((JainFirst.Pairwise.NativeHeightTrine.boundaryBranes lam\n                                                            side).evaluate\n                                                        (JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.trinePhysicalDiscClass\n                                                          side (\u2191d).relClass))) \u2227\n                                              \u2200\u1da0 (n : \u2115) in Filter.atTop,\n                                                \u2191(JainFirst.Pairwise.NativeTorusWeights.nativeStripWeight lam\n                                                      (JainFirst.Pairwise.TrineAmbient.nativeLabelStrip\n                                                        \u2191(JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine.toStrip\n                                                            F aL input output (u n)))) =\n                                                  \u2191(JainFirst.Pairwise.NativeTorusWeights.nativeStripWeight lam\n                                                        (JainFirst.Pairwise.TrineAmbient.nativeLabelStrip v)) *\n                                                    \u2191(Additive.toMul\n                                                        ((JainFirst.Pairwise.NativeHeightTrine.boundaryBranes lam\n                                                              side).evaluate\n                                                          (JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.trinePhysicalDiscClass\n                                                            side (\u2191d).relClass)))",
+      "type_fingerprint": 1872213715
+    }
+  ],
+  "AXIOMS": [
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Characters",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.trine_retainedCharacter_originalDisc",
+      "private": false,
+      "required_public": true,
+      "type_fingerprint": 3201724849
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Characters",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.stage_nativeClassCoefficient_disc",
+      "private": false,
+      "required_public": true,
+      "type_fingerprint": 3966366230
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Characters",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.trine_classMaps_agree",
+      "private": false,
+      "required_public": true,
+      "type_fingerprint": 3265376177
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Characters",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.trine_nativeClassCoefficient_disc",
+      "private": false,
+      "required_public": true,
+      "type_fingerprint": 3851925215
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Characters",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.trine_nativeClassCoefficient_originalDisc",
+      "private": false,
+      "required_public": true,
+      "type_fingerprint": 1240074102
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Characters",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.stage_retainedCharacter_disc",
+      "private": false,
+      "required_public": true,
+      "type_fingerprint": 2102343650
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "definition",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Characters",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.trinePhysicalDiscClass",
+      "private": false,
+      "required_public": true,
+      "type_fingerprint": 2874856253
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Characters",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.trine_retainedCharacter_disc",
+      "private": false,
+      "required_public": true,
+      "type_fingerprint": 434218625
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Core",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.principal_class_zero",
+      "private": false,
+      "required_public": true,
+      "type_fingerprint": 1288532620
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Core",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.principal_character_one",
+      "private": false,
+      "required_public": true,
+      "type_fingerprint": 2403824021
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Core",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.exists_actual_stationary_principal_strip",
+      "private": false,
+      "required_public": true,
+      "type_fingerprint": 3242387956
+    },
+    {
+      "axioms": [
+        "Quot.sound"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Core",
+      "name": "JainFirst.Unconditional.NativeClassFibreBrokenAcceptance.nativeClassCoefficient.eq_1",
+      "private": false,
+      "required_public": false,
+      "type_fingerprint": 3971138976
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Core",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.original_source_weight_product",
+      "private": false,
+      "required_public": true,
+      "type_fingerprint": 1968113367
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Core",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.original_building_weight_product",
+      "private": false,
+      "required_public": true,
+      "type_fingerprint": 2028117364
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "definition",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.StageDiscBoundaryWeightReadout",
+      "private": false,
+      "required_public": true,
+      "type_fingerprint": 4238886600
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": false,
+      "kind": "definition",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage",
+      "name": "_private.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage.0.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.stage_readout_of_actual_shape.match_1",
+      "private": true,
+      "required_public": false,
+      "type_fingerprint": 75300912
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.StageDiscBoundaryWeightReadout._proof_1",
+      "private": false,
+      "required_public": false,
+      "type_fingerprint": 4104105458
+    },
+    {
+      "axioms": [],
+      "exported": false,
+      "kind": "definition",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage",
+      "name": "_private.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage.0.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights._aux_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_Stage___macroRules__private_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_Stage_0_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_termJJ_1",
+      "private": true,
+      "required_public": false,
+      "type_fingerprint": 407006920
+    },
+    {
+      "axioms": [],
+      "exported": false,
+      "kind": "definition",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage",
+      "name": "_private.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage.0.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.termJJ",
+      "private": true,
+      "required_public": false,
+      "type_fingerprint": 1560175301
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.StageDiscBoundaryWeightReadout._proof_4",
+      "private": false,
+      "required_public": false,
+      "type_fingerprint": 2548703260
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.stage_actual_disc_boundary_native_weight",
+      "private": false,
+      "required_public": true,
+      "type_fingerprint": 458756235
+    },
+    {
+      "axioms": [],
+      "exported": false,
+      "kind": "definition",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage",
+      "name": "_private.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage.0.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights._aux_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_Stage___unexpand_JainFirst_Unconditional_NativeRetainedUnaryGeometry_Stage_boundaryStructure_1",
+      "private": true,
+      "required_public": false,
+      "type_fingerprint": 4242366553
+    },
+    {
+      "axioms": [],
+      "exported": false,
+      "kind": "definition",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage",
+      "name": "_private.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage.0.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.termBaseChord",
+      "private": true,
+      "required_public": false,
+      "type_fingerprint": 1560175301
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.StageDiscBoundaryWeightReadout._proof_2",
+      "private": false,
+      "required_public": false,
+      "type_fingerprint": 2985053104
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": false,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage",
+      "name": "_private.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage.0.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.stage_readout_of_actual_shape",
+      "private": true,
+      "required_public": false,
+      "type_fingerprint": 249582382
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.stage_source_coefficient",
+      "private": false,
+      "required_public": true,
+      "type_fingerprint": 3175404479
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.StageDiscBoundaryWeightReadout._proof_6",
+      "private": false,
+      "required_public": false,
+      "type_fingerprint": 29803911
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.stageDiscWeightFour",
+      "private": false,
+      "required_public": false,
+      "type_fingerprint": 3394113334
+    },
+    {
+      "axioms": [],
+      "exported": false,
+      "kind": "definition",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage",
+      "name": "_private.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage.0.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights._aux_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_Stage___unexpand_JainFirst_Pairwise_mixedStageChord_1",
+      "private": true,
+      "required_public": false,
+      "type_fingerprint": 4242366553
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.StageDiscBoundaryWeightReadout._proof_5",
+      "private": false,
+      "required_public": false,
+      "type_fingerprint": 3580033007
+    },
+    {
+      "axioms": [],
+      "exported": false,
+      "kind": "definition",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage",
+      "name": "_private.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage.0.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights._aux_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_Stage___macroRules__private_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_Stage_0_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_termBaseChord_1",
+      "private": true,
+      "required_public": false,
+      "type_fingerprint": 407006920
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.StageDiscBoundaryWeightReadout._proof_3",
+      "private": false,
+      "required_public": false,
+      "type_fingerprint": 2037654845
+    },
+    {
+      "axioms": [],
+      "exported": false,
+      "kind": "definition",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine",
+      "name": "_private.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine.0.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.termX",
+      "private": true,
+      "required_public": false,
+      "type_fingerprint": 1560175301
+    },
+    {
+      "axioms": [],
+      "exported": false,
+      "kind": "definition",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine",
+      "name": "_private.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine.0.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.termL",
+      "private": true,
+      "required_public": false,
+      "type_fingerprint": 1560175301
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": false,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine",
+      "name": "_private.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine.0.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.trine_source_native_weight",
+      "private": true,
+      "required_public": false,
+      "type_fingerprint": 4790394
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.trine_actual_given_disc_boundary_native_weight",
+      "private": false,
+      "required_public": true,
+      "type_fingerprint": 1872213715
+    },
+    {
+      "axioms": [],
+      "exported": false,
+      "kind": "definition",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine",
+      "name": "_private.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine.0.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights._aux_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_Trine___macroRules__private_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_Trine_0_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_termL_1",
+      "private": true,
+      "required_public": false,
+      "type_fingerprint": 407006920
+    },
+    {
+      "axioms": [],
+      "exported": false,
+      "kind": "definition",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine",
+      "name": "_private.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine.0.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights._aux_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_Trine___macroRules__private_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_Trine_0_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_termJJ_1",
+      "private": true,
+      "required_public": false,
+      "type_fingerprint": 407006920
+    },
+    {
+      "axioms": [],
+      "exported": false,
+      "kind": "definition",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine",
+      "name": "_private.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine.0.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.termJJ",
+      "private": true,
+      "required_public": false,
+      "type_fingerprint": 1560175301
+    },
+    {
+      "axioms": [],
+      "exported": false,
+      "kind": "definition",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine",
+      "name": "_private.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine.0.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights._aux_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_Trine___macroRules__private_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_Trine_0_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_termX_1",
+      "private": true,
+      "required_public": false,
+      "type_fingerprint": 407006920
+    },
+    {
+      "axioms": [],
+      "exported": false,
+      "kind": "definition",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine",
+      "name": "_private.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine.0.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights._aux_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_Trine___unexpand_JainFirst_Unconditional_NativeRetainedUnaryGeometry_Trine_geometry_1",
+      "private": true,
+      "required_public": false,
+      "type_fingerprint": 4242366553
+    },
+    {
+      "axioms": [],
+      "exported": false,
+      "kind": "definition",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine",
+      "name": "_private.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine.0.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights._aux_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_Trine___unexpand_JainFirst_Floer_stripLabels_1",
+      "private": true,
+      "required_public": false,
+      "type_fingerprint": 4242366553
+    },
+    {
+      "axioms": [],
+      "exported": false,
+      "kind": "definition",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine",
+      "name": "_private.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine.0.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights._aux_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_Trine___unexpand_JainFirst_Unconditional_NativeRetainedUnaryGeometry_Trine_boundaryStructure_1",
+      "private": true,
+      "required_public": false,
+      "type_fingerprint": 4242366553
+    },
+    {
+      "axioms": [],
+      "exported": false,
+      "kind": "definition",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine",
+      "name": "_private.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine.0.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.termDG",
+      "private": true,
+      "required_public": false,
+      "type_fingerprint": 1560175301
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": true,
+      "kind": "theorem",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine",
+      "name": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.trineGivenDiscFactFour",
+      "private": false,
+      "required_public": false,
+      "type_fingerprint": 3394113334
+    },
+    {
+      "axioms": [],
+      "exported": false,
+      "kind": "definition",
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine",
+      "name": "_private.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine.0.JainFirst.Unconditional.NativeGivenDiscBoundaryWeights._aux_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_Trine___macroRules__private_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_Trine_0_JainFirst_Unconditional_NativeGivenDiscBoundaryWeights_termDG_1",
+      "private": true,
+      "required_public": false,
+      "type_fingerprint": 407006920
+    }
+  ],
+  "ORIGIN": [
+    {
+      "declarations": 8,
+      "distinct_axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": 8,
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Characters",
+      "private": 0,
+      "required_definitions": 1,
+      "required_inductives": 0,
+      "required_public": 8,
+      "required_theorems": 7
+    },
+    {
+      "declarations": 6,
+      "distinct_axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": 6,
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Core",
+      "private": 0,
+      "required_definitions": 0,
+      "required_inductives": 0,
+      "required_public": 5,
+      "required_theorems": 5
+    },
+    {
+      "declarations": 18,
+      "distinct_axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": 10,
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Stage",
+      "private": 8,
+      "required_definitions": 1,
+      "required_inductives": 0,
+      "required_public": 3,
+      "required_theorems": 2
+    },
+    {
+      "declarations": 14,
+      "distinct_axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": 2,
+      "module": "JainFirst.Unconditional.NativeGivenDiscBoundaryWeights.Trine",
+      "private": 12,
+      "required_definitions": 0,
+      "required_inductives": 0,
+      "required_public": 1,
+      "required_theorems": 1
+    }
+  ],
+  "TOTAL": [
+    {
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declarations": 46,
+      "distinct_axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "exported": 26,
+      "modules": 4,
+      "private": 20,
+      "required_definitions": 2,
+      "required_inductives": 0,
+      "required_public": 17,
+      "required_theorems": 15
+    }
+  ]
+}

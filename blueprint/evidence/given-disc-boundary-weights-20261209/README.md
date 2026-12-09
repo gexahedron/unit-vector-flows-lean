@@ -1,0 +1,15 @@
+# Original given-disc boundary weight: source proposal
+
+This one-action proposal concerns `pair-square--disc-boundary-weight`. It preserves the original statement in `original-action.json` and modifies no active blueprint metadata, prerequisites, frozen layout, generated page, historical disc-face lane or PR169 source.
+
+The endpoints start with **the given** `FullConverges` limit and genuine native bubbles. The original quotient supplies its actual convergence representative `B`; existing retained classifiers produce a literal disc `d` and `NativeOneDiscShape A` in that representative. They retain the original local-S packet/relative-chain weight and, at the empty ordinary stage, the caller's identical product-chart family `Q`. The ordinary theorem covers every `s`, splitting only to invoke the existing proper/base classifiers on the same retained index.
+
+The weight proof uses `A.unchanged_integral_class` and `A.class_eq_original_disc`. Its stationary principal is `A.principal`, with original input/output chords, not vertex zero of a rerooted disc-face tree. The actual filled principal polygon supplies its strip and physical-map readout; its energy, full signed class and original strip weight are zero, zero and one, respectively. Stationarity gives uniqueness at those ends. The exact original disc and its inherited main/disc marks are retained, and the node evaluates at the original output chord's correct time-zero or time-one endpoint. The original class-character adapters evaluate the same `d.val.relClass` using the original graph `unitBranes` or original local-S `boundaryBranes`. All original graph labels and the ordinary empty-product convention are included.
+
+The building weight and the eventual weights of the **original approaching sequence** equal the actual principal weight times that original disc character. The proof does not assume the target weight identity, identify a replacement face with the given limit, or change the convergence gauges, source sequence, attached disc, node, stage or character.
+
+The endpoints consume the existing raw given-limit classifiers `RetainedProper`, `RetainedBase` and `RetainedTrine`. Qualification of that geometric producer is a separate necessary action before weight promotion; neither an earlier selected critical-shape result nor the unfinished full face-building identification automatically supplies it.
+
+This is not a construction of full limits, face-carrier identification, collars, a compactification, finite counts, or the curved identity. In particular the historical outgoing-root/`FullConverges` obstruction remains a separate geometric obligation. No status credit is requested before independent original-contract review and authoritative compiler/artifact acceptance.
+
+Any local native run is diagnostic only: a private APFS COW copy of PR169's inherited, unqualified native dependency cache. A bounded incremental rebuild is permitted, with source/config/compiler/import hashes recorded. It supplies no Linux receipt, qualified replay basis, artifact acceptance or mathematical acceptance.
