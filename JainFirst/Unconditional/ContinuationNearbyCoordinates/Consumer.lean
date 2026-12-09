@@ -19,7 +19,7 @@ open scoped BoundedContinuousFunction ContDiff ENNReal Manifold
 
 namespace JainFirst.Unconditional.ContinuationNearbyCoordinates
 
-open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise
+open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise JainFirst.NativeInterface.V2
   JainFirst.Unconditional.ContinuationBreakingFrames
 
 set_option autoImplicit false

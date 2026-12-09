@@ -18,7 +18,7 @@ open scoped ContDiff ENNReal Manifold
 
 namespace JainFirst.Unconditional.ContinuationNearbyCoordinates
 
-open JainFirst.Floer JainFirst.Native.StripAnalysis
+open JainFirst.Floer JainFirst.NativeInterface.V2 JainFirst.Native.StripAnalysis
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

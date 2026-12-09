@@ -20,7 +20,7 @@ open scoped ContDiff ENNReal Manifold
 
 namespace JainFirst.Unconditional.ContinuationNearbyCoordinates
 
-open JainFirst.Floer JainFirst.Native.StripAnalysis
+open JainFirst.Floer JainFirst.NativeInterface.V2 JainFirst.Native.StripAnalysis
   JainFirst.Unconditional.ContinuationBreakingPreglue
   JainFirst.Unconditional.ContinuationEndJets
 

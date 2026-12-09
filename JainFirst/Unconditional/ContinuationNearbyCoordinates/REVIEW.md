@@ -197,3 +197,28 @@ This verifies the audit program's scope and visibility at the stated source.
 It is not a report that the audit has executed successfully: the actual
 origin rows, declaration counts and axiom lists still require examination in
 the source-bound compiler artifact.
+
+## Reviewed namespace repairs
+
+The first three source repairs add `JainFirst.NativeInterface.V2` to existing
+`open` declarations in `Consumer.lean`, `JetDifference.lean` and
+`JetPreglue.lean`. Direct inspection of
+`JainFirst/NativeInterface/V2/StripSpaces.lean` confirms that the intended
+`StripW1p` and `stripJet` definitions belong to that namespace. Comparing each
+repaired file with its prior version after removing precisely that namespace
+addition gives identical text: theorem statements, hypotheses and proof
+arguments are unchanged. These are name-resolution repairs and do not alter
+the reviewed mathematical contract.
+
+The reviewed repaired-file SHA-256 values are:
+
+- `Consumer.lean`:
+  `5dd7bc0c82dcf377ab19a73b595b91531e2fed7dc2750f3872e9783141291fc7`.
+- `JetDifference.lean`:
+  `876921eed9b4cc3018651df5e3048314544080320aab6df12373584762b9fff2`.
+- `JetPreglue.lean`:
+  `63007d4f441a4f3fb8866351b6b818b98cfcf5af2b711e21acec398b9e146503`.
+
+The repair review does not certify compiler success. The initial hosted probe
+uses the earlier source snapshot; acceptance requires evidence for the repaired
+source bytes and the complete implementation and audit roots.
