@@ -115,8 +115,8 @@ theorem nativeParameterPullback_continuousOn
         G.neighborhood × StripW1p δ (planes (f b)) 4 :=
     fun p ↦ (nativeGaugeParameterInclusion f hf b G p.1, p.2)
   have hk : Continuous k :=
-    ((continuous_nativeGaugeParameterInclusion f hf b G).comp continuous_fst).
-      prodMk continuous_snd
+    ((continuous_nativeGaugeParameterInclusion f hf b G).comp continuous_fst).prodMk
+      continuous_snd
   have hmaps : MapsTo k
       (((nativeGaugeParameterInclusion f hf b G) ⁻¹' N) ×ˢ
         closedBall (0 : StripW1p δ (planes (f b)) 4) ρ)
