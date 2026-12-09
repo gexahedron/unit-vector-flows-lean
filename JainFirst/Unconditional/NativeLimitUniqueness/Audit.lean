@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Unconditional.NativeLimitUniqueness.Accounting
+public import JainFirst.Unconditional.NativeLimitUniqueness.Assembly
 public import JainFirst.Unconditional.NativeLimitUniqueness.Density
 public import JainFirst.Unconditional.NativeLimitUniqueness.DiscArea
 public import JainFirst.Unconditional.NativeLimitUniqueness.DiscAreaCore
@@ -14,11 +15,13 @@ public import JainFirst.Unconditional.NativeLimitUniqueness.DiscNative
 public import JainFirst.Unconditional.NativeLimitUniqueness.DiscOverlap
 public import JainFirst.Unconditional.NativeLimitUniqueness.DiscStrip
 public import JainFirst.Unconditional.NativeLimitUniqueness.DiscStripExclusion
+public import JainFirst.Unconditional.NativeLimitUniqueness.Main
 public import JainFirst.Unconditional.NativeLimitUniqueness.MixedNative
 public import JainFirst.Unconditional.NativeLimitUniqueness.Reading
 public import JainFirst.Unconditional.NativeLimitUniqueness.StripNative
 public import JainFirst.Unconditional.NativeLimitUniqueness.StripUniqueness
 import all JainFirst.Unconditional.NativeLimitUniqueness.Accounting
+import all JainFirst.Unconditional.NativeLimitUniqueness.Assembly
 import all JainFirst.Unconditional.NativeLimitUniqueness.Density
 import all JainFirst.Unconditional.NativeLimitUniqueness.DiscArea
 import all JainFirst.Unconditional.NativeLimitUniqueness.DiscAreaCore
@@ -32,6 +35,7 @@ import all JainFirst.Unconditional.NativeLimitUniqueness.DiscNative
 import all JainFirst.Unconditional.NativeLimitUniqueness.DiscOverlap
 import all JainFirst.Unconditional.NativeLimitUniqueness.DiscStrip
 import all JainFirst.Unconditional.NativeLimitUniqueness.DiscStripExclusion
+import all JainFirst.Unconditional.NativeLimitUniqueness.Main
 import all JainFirst.Unconditional.NativeLimitUniqueness.MixedNative
 import all JainFirst.Unconditional.NativeLimitUniqueness.Reading
 import all JainFirst.Unconditional.NativeLimitUniqueness.StripNative
@@ -63,6 +67,12 @@ run_cmd do
       (`JainFirst.Unconditional.NativeLimitUniqueness.interiorMassWindow_disjoint, "theorem"),
       (`JainFirst.Unconditional.NativeLimitUniqueness.sum_reading_energies_le, "theorem"),
       (`JainFirst.Unconditional.NativeLimitUniqueness.exists_frequently_bounded_centre, "theorem")]),
+    (`JainFirst.Unconditional.NativeLimitUniqueness.Assembly, #[
+      (`JainFirst.Unconditional.NativeLimitUniqueness.UnaryLimitUniqueness, "definition"),
+      (`JainFirst.Unconditional.NativeLimitUniqueness.face_fullConverges_unique, "theorem"),
+      (`JainFirst.Unconditional.NativeLimitUniqueness.not_interior_and_face_fullConverges, "theorem"),
+      (`JainFirst.Unconditional.NativeLimitUniqueness.assembled_unary_fullConverges_unique, "theorem"),
+      (`JainFirst.Unconditional.NativeLimitUniqueness.unary_limit_uniqueness, "theorem")]),
     (`JainFirst.Unconditional.NativeLimitUniqueness.Density, #[
       (`JainFirst.Unconditional.NativeLimitUniqueness.CompactMassReadback, "definition"),
       (`JainFirst.Unconditional.NativeLimitUniqueness.locallyUniformOn_of_compact_strip, "theorem"),
@@ -131,6 +141,13 @@ run_cmd do
       (`JainFirst.Unconditional.NativeLimitUniqueness.translated_slab_outside_boundary_core, "theorem"),
       (`JainFirst.Unconditional.NativeLimitUniqueness.not_positive_interior_mass_and_disc_exhaustion, "theorem"),
       (`JainFirst.Unconditional.NativeLimitUniqueness.not_strip_reading_and_disc_exhaustion, "theorem")]),
+    (`JainFirst.Unconditional.NativeLimitUniqueness.Main, #[
+      (`JainFirst.Unconditional.NativeLimitUniqueness.stage_limit_uniqueness, "theorem"),
+      (`JainFirst.Unconditional.NativeLimitUniqueness.base_limit_uniqueness, "theorem"),
+      (`JainFirst.Unconditional.NativeLimitUniqueness.stage_fullConverges_unique, "theorem"),
+      (`JainFirst.Unconditional.NativeLimitUniqueness.base_fullConverges_unique, "theorem"),
+      (`JainFirst.Unconditional.NativeLimitUniqueness.trine_limit_uniqueness, "theorem"),
+      (`JainFirst.Unconditional.NativeLimitUniqueness.trine_fullConverges_unique, "theorem")]),
     (`JainFirst.Unconditional.NativeLimitUniqueness.MixedNative, #[
       (`JainFirst.Unconditional.NativeLimitUniqueness.not_interior_and_disc_fullConverges, "theorem"),
       (`JainFirst.Unconditional.NativeLimitUniqueness.not_positive_and_disc_fullConverges, "theorem")]),
@@ -152,8 +169,8 @@ run_cmd do
       (`JainFirst.Unconditional.NativeLimitUniqueness.not_single_and_broken_readings, "theorem"),
       (`JainFirst.Unconditional.NativeLimitUniqueness.broken_reading_unique, "theorem"),
       (`JainFirst.Unconditional.NativeLimitUniqueness.broken_reading_quotient_unique, "theorem")])]
-  unless scopes.size == 18 do
-    throwError "Native limit uniqueness must audit exactly 18 implementation origins"
+  unless scopes.size == 20 do
+    throwError "Native limit uniqueness must audit exactly 20 implementation origins"
   let kindOf : ConstantInfo → String := fun info ↦
     match info with
     | .axiomInfo _ => "axiom"
@@ -234,8 +251,8 @@ run_cmd do
       ("private", toJson originPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"NATIVE_LIMIT_UNIQUENESS_ORIGIN {originSummary.compress}"
-  unless checkedPublic.size == 75 do
-    throwError "Native limit uniqueness must audit exactly 75 required public heads"
+  unless checkedPublic.size == 86 do
+    throwError "Native limit uniqueness must audit exactly 86 required public heads"
   let summary := Json.mkObj [
     ("origins", toJson checkedOwners.size),
     ("declarations", toJson declarationCount),

@@ -69,7 +69,7 @@ theorem side_and_node_bound_of_core_overlap
     (upper lower : Bool) (a b ε δ : ℕ → ℝ)
     (hε : ∀ n, 0 < ε n) (hδ : ∀ n, 0 < δ n)
     (hε₀ : Tendsto ε atTop (𝓝 0)) (hδ₀ : Tendsto δ atTop (𝓝 0))
-    {R S : ℝ} (hR : 0 < R) (hS : 0 < S)
+    {R S : ℝ} (hR : 0 < R) (_hS : 0 < S)
     (hoverlap : ∀ᶠ n in atTop,
       dist (boundaryAffine upper (a n) 1 0) (boundaryAffine lower (b n) 1 0) ≤
         ε n * R + δ n * S) :

@@ -21,9 +21,13 @@ The second implementation checkpoint reconstructs the six comparison mechanisms 
 - DiscFaces, DiscNative: the affine comparison determines the original integral class, marked quotient and designated native disc face.
 - DiscStripExclusion, DiscStrip, MixedNative: a positive interior strip window remains outside every shrinking boundary disc ball; this excludes interior/disc and broken/disc limits of the same original sequence.
 
-These are source checkpoints until the full fresh strict build and exhaustive audit succeed. DiscCompactConvergence and DiscCompareCore have fresh local compiler evidence; the other scopes have no acceptance yet. Final assembly on the original classwise compactification and concrete stage/base/trine public statements are being integrated.
+These are source checkpoints until the full fresh strict build and exhaustive audit succeed. DiscCompactConvergence and DiscCompareCore have fresh local compiler evidence; the other scopes have no acceptance yet. Assembly and Main now state and prove all six comparisons on the original classwise carrier, with direct stage/base/trine consumers. These final modules are still source drafts pending full compiler and axiom verification.
 
 The released prior drafts and receipts were not present in the accessible checkouts or on main. Their historical handoff carries no compiler credit. Published native strip/disc convergence and disc-core analysis are reused with attribution in imports.
+
+## Complete public statements
+
+`stage_limit_uniqueness`, `base_limit_uniqueness`, and `trine_limit_uniqueness` expose the complete unary contract without an extra nonemptiness hypothesis. The original source sequence supplies a full building from its first term. The corresponding `*_fullConverges_unique` theorems use the literal published `toFull` API, original integral class, and ordered full chords. No compiler acceptance is claimed until the full contribution check succeeds.
 
 ## Diagnostic isolation
 
