@@ -10,7 +10,7 @@ This review is mathematical source review. It does not assert compiler or artifa
 | --- | --- |
 | `JainFirst/Pairwise/NativeRelativeContinuationSectionJointReadout.lean` | `fea772c033bbd5de1a23ee906142dfb1373627e586915b043c08b32a5b0e74e6` |
 | `JainFirst/Pairwise/NativeRelativeContinuationSectionMovingReferenceGeometry.lean` | `4562ca8ad364c3d4a120cb5019e93aceea2a5461fe6c97003dc57bd2a7195276` |
-| `JainFirst/Pairwise/NativeRelativeContinuationSectionMovingReference.lean` | `58688a08059b0441fec500cc92c93d8ca577dfbae91b2aa490261cabc4735cc3` |
+| `JainFirst/Pairwise/NativeRelativeContinuationSectionMovingReference.lean` | `9e75b1a2fe77b3a26815cb5be79258af8cfd02b600be4a2606a9e8b01f18252b` |
 | `JainFirst/Pairwise/NativeRelativeContinuationSectionMovingNormalize.lean` | `4abc01e587d76b369fdeb379c5a5491838bf44bffce92226e63fc1446c102603` |
 | `JainFirst/Pairwise/NativeRelativeContinuationSectionMovingCoefficients.lean` | `e4cc4140ebe1ce6c3d9774fe93880f66ede1d32c88030f4fe6af08f58c778f2d` |
 | `JainFirst/Pairwise/NativeRelativeContinuationSectionMovingZero.lean` | `be0b250975008313edac2d1ed08601555ebee38a67f9c6bb99a0a6df3e6aefae` |
@@ -43,6 +43,12 @@ The planar frame is the constant complex frame. Sphere frames and the original a
 A compact tube and coefficient radius are selected once. The retained finite readout, background, open domain and final weighted tube all use that same radius. Pushing Raw by the actual gauge 0 to T0 produces the physical reference S. The readout is exact for every displacement in S's ball, its source clock agrees after the fixed bounded-length saturation, and the sphere-nonzero ambient domain is invariant under the planar shear. The state completion retains the original weight. The boundary planes are checked against the actual gauge-image branes, and full input/output paths and both supports are retained.
 
 The initial fixed lower embedding condition is explicit: its range equals the zero-neck profile support for every compactified source point. The paper-specific attachment must instantiate that condition with the actual retained geometric embeddings. The upper gauge is the identity on the upper side; the gauge-image formulation in the tangent fields does not permit a different upper brane.
+
+## Retained raw-geometry revision source finding: pass
+
+The revised `MovingReferenceReadout` exposes the very same compactFeature, original pullback frame Fr, lower/upper membership proofs, compact tube T, literal trace-plane equality, raw weighted tube Raw, unchanged radius, raw map at zero, origin frame and gauge relation previously constructed internally. Every new constructor field is filled by its existing local witness. No second choice, new analytic premise or extra restriction was introduced. The raw reference feature first-jet bound retains the actual Bb/hBb/hB proved for the selected Fr; it is not a bound for an independently reselected frame.
+
+This revision closes the retained-geometry interface obstruction identified by the independent native-chart reuse review. It allows future inverse-chart, energy and same-frame derivative consumers to refer to the exact original chart. It does not by itself prove completed-zero native recovery or joint atlas coverage. The original source snapshot is preserved, and the reviewed revision is stored separately as `source-review-snapshot/NativeRelativeContinuationSectionMovingReference.rev2.lean`.
 
 ## MovingNormalize, MovingCoefficients and MovingZero source finding: pass
 

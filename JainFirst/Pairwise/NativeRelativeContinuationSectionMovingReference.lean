@@ -127,6 +127,34 @@ structure MovingReferenceReadout
     background z = (feature z, fderivWithin ℝ feature Floer.closedStrip z)
   coefficientDomain : backgroundDomain ×ˢ ball (0 : Fibre) tube.radius ⊆
     domain readout (ambientSphereOpen (D := D))
+  /-- Retain the actual compact feature, rather than only its finite-strip restriction. -/
+  compactFeature : C(Square, Feature)
+  feature_eq_stripMap : feature = stripMap compactFeature
+  /-- The literal spatially straightened original map and its chosen full frame. -/
+  referenceFrame : CobordismFixedBoundaryAmbientFrame incl
+    (sectionGaugePhysicalMap W forward T₀ 0 u.map)
+  referenceLower : ∀ c,
+    sectionGaugePhysicalMap W forward T₀ 0 u.map (c, chordStart) ∈ range j₀
+  referenceUpper : ∀ c,
+    sectionGaugePhysicalMap W forward T₀ 0 u.map (c, chordFinish) ∈ range j₁
+  referenceCompactTube : CobordismFixedBoundaryCompactTube incl j₀ j₁
+    (sectionGaugePhysicalMap W forward T₀ 0 u.map) referenceFrame.matrix
+  planes_eq_reference : planes = cobordismFixedBoundaryTracePlanes j₀ j₁
+    (sectionGaugePhysicalMap W forward T₀ 0 u.map) referenceFrame.frame referenceLower referenceUpper
+  referenceFeature_firstJetBound : ∃ B ≥ 0, ∀ z ∈ Floer.closedStrip,
+    ‖fderivWithin ℝ (stripMap (cobordismFixedBoundaryFeature incl
+      (sectionGaugePhysicalMap W forward T₀ 0 u.map) referenceFrame.matrix))
+        Floer.closedStrip z‖ ≤ B
+  /-- Preserve the chosen raw weighted tube, including its original compact geometry. -/
+  rawTube : SpatialStripTube I (M := Target) δ planes
+  raw_compactTube : rawTube.compactTube = referenceCompactTube.tube
+  raw_radius : rawTube.radius = tube.radius
+  raw_radius_le_compact : rawTube.radius ≤ referenceCompactTube.radius
+  raw_map_zero : rawTube.map 0 = sectionGaugePhysicalMap W forward T₀ 0 u.map
+  raw_frame_zero : ∀ z ξ (h0 : (0 : Fibre) ∈ ball 0 rawTube.radius),
+    ((rawTube.tube_frame z 0 h0).symm ξ : Fibre) =
+      (referenceFrame.frame (stripParameter z.1, chordParameter z.2) ξ : Fibre)
+  tube_eq_relative_raw : tube = relativeMovingTube W forward rawTube 0 T₀
 
 /-- Construct the reference chart from the actual original native solution,
 its retained positive weight and its genuine full end jets. The source
@@ -228,7 +256,7 @@ theorem exists_movingReferenceReadout
   obtain ⟨bg, U, r, hU, hr, hrT, hbg, hBg, hDomain⟩ :=
     exists_nativeContinuationCoefficientRadius compactFeature hχ hBχ q hq
       isOpen_ambientSphereOpen T.radius_pos hCenter
-  obtain ⟨Raw, hCompact, hRad, hMap, _, hEnds, hSides⟩ :=
+  obtain ⟨Raw, hCompact, hRad, hMap, hOriginFrame, hEnds, hSides⟩ :=
     exists_nativeContinuationWeightedTube_retainingCompact incl j₀ j₁ v Fr.matrix Fr.frame
       Fr.matrix_eq hv₀ hv₁ hv Fr.matrix_smooth T r hr hrT δ hδ
   let planes := cobordismFixedBoundaryTracePlanes j₀ j₁ v Fr.frame hv₀ hv₁
@@ -294,6 +322,21 @@ theorem exists_movingReferenceReadout
     backgroundDomain_open := hU
     background_mem := hBg
     background_jet := hbg
-    coefficientDomain := hSrad.symm ▸ hDomain }⟩
+    coefficientDomain := hSrad.symm ▸ hDomain
+    compactFeature := compactFeature
+    feature_eq_stripMap := rfl
+    referenceFrame := Fr
+    referenceLower := hv₀
+    referenceUpper := hv₁
+    referenceCompactTube := T
+    planes_eq_reference := rfl
+    referenceFeature_firstJetBound := ⟨Bb, hBb, hB⟩
+    rawTube := Raw
+    raw_compactTube := hCompact
+    raw_radius := rfl
+    raw_radius_le_compact := hRad.trans_le hrT
+    raw_map_zero := hMap
+    raw_frame_zero := hOriginFrame
+    tube_eq_relative_raw := rfl }⟩
 
 end JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference
