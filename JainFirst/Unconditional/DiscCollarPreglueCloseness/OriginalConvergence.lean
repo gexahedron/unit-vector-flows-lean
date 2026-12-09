@@ -116,7 +116,12 @@ theorem nativeWholeSquareClose_of_originalReading
     · intro z hz
       exact mem_nhdsWithin_of_mem_nhds (isClosed_singleton.isOpen_compl.mem_nhds hz.2)
     · intro K hK hKS
-      exact reading.root.1 K hK (by simpa only [Finset.coe_singleton] using hKS)
+      apply reading.root.1 K hK
+      intro z hz
+      refine ⟨(hKS hz).1, ?_⟩
+      intro hznode
+      apply (hKS hz).2
+      simpa only [Finset.coe_singleton] using hznode
   have hShift : MapsTo (fun z : ℂ ↦ z - (node : ℂ))
       (complexStrip \ {boundaryAffine upper node 1 0})
       (complexStrip \ {sideNode upper}) := by

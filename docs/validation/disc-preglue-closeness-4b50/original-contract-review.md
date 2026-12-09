@@ -945,3 +945,182 @@ normalizations. This accepts the repairs at the source-contract level
 only. Their successful elaboration, complete fresh receipts, final public
 types and recursive-axiom evidence remain pending; the blueprint action
 must remain Open until those gates and independent evidence review pass.
+
+## Target-only publication preflight — conditional plan, not acceptance
+
+Read-only preflight against main
+`b93f2127ba0af9d8d678be5d6c0066e0428a0a08`. No blueprint metadata, generated
+page, layout, source status or source acceptance was changed. The target
+remains **Open**. This section specifies a possible publication only after
+the actual fresh compilation and exhaustive audit have been independently
+accepted.
+
+### Current original contract and prerequisites
+
+The target and all three prerequisites in both `blueprint/milestones.json`
+and `blueprint/atomic/catalogue.json` are exactly equal as JSON records to
+their preserved records in `original-action.json`. Their canonical hashes
+use the unchanged builder's `reviewed_action_digest` convention:
+
+| Action | Current status | Original-record SHA256 |
+| --- | --- | --- |
+| `collar-coverage--disc-slice-preglue-closeness` | `open` | `24b2e11a0c08ea9debfd78b0672c13fa8914b176886b07d258b1ff2c860de23c` |
+| `collar-coverage--disc-native-convergence` | `proved` | `22cfc821c2083d5caea50de1d4579910dad11d7cc071091cfb2b99f152f9cfdc` |
+| `face-pregluing` | `proved` | `b736352fefa34ae97eb928bdc1321414d39a34934a0388b27c16bab016a18185` |
+| `height-mixed-decay` | `proved` | `fac0cbb12868988497b8b5ded0318af3533c4a32144dd39428f5dc01f65e5802` |
+
+The retained-reading premise is the original strip-level premise. The two
+universal supplied-reading applications cover it without constructing a
+new reading, including a separately supplied normalized reading. They do
+not establish the action constructing that normalization. All three
+existing inputs are Formalized; therefore, if the full original conclusion
+passes the remaining gates, the appropriate target status is `proved`,
+without a `conditionalOn` field. No prerequisite or consumer is promoted.
+
+### Required acceptance before any promotion
+
+The reviewer must receive the original complete successful hosted packet
+and authenticated run/artifact/integration metadata, check its exact tested
+merge and parents, and inspect all 37 fresh strict records with their source,
+compiler, import, output and log bindings. The unchanged common Lake build
+and stable inherited inventory supply the recorded dependency producer
+chain. Omitted borrowed binaries must not be described as locally rehashed.
+The source/configuration closure at publication must remain compatible with
+that checked execution; a changed main requires an explicit comparison,
+and affected proof inputs require new qualified evidence.
+
+The actual final audit must enumerate all 36 implementation origins and
+every private/generated declaration, export all 51 required public theorem
+heads with their complete raw types, permit only `propext`,
+`Classical.choice` and `Quot.sound` recursively, and print the six complete
+original definition bodies recorded above. Actual declaration/private
+totals must be read from that successful transcript, not inferred from
+source regexes or copied from earlier contributions. Both the complete
+evidence review and the original-contract review must accept the same
+source/type identities separately from the machine verifier's result.
+
+The following are indispensable mathematical source pointers. All are in
+`JainFirst/Unconditional/DiscCollarPreglueCloseness/` and namespace
+`JainFirst.Unconditional.DiscCollarPreglueCloseness`; their final line
+locations must be resolved from the accepted source bytes:
+
+| Source | Required audited declarations and meaning |
+| --- | --- |
+| `PaperApplication.lean` | `ordinaryWholeSquareClose_of_suppliedReading` and `trineWholeSquareClose_of_suppliedReading`: original full fibres, both sides, original marked disc, full native sequence, the supplied reading's nodes/scales, and the complete compactified-map distance. Ordinary stages include the empty stage; the trine range is exactly `0 < εL < π`. |
+| `OriginalConvergence.lean` | `nativeWholeSquareClose_of_originalReading` and `nativeWholeSquareClose_of_retainedReading`: correct shift `reading.node n - node`, closed-boundary convergence, and area reindexing preserving the original reading. |
+| `PaperGeometry.lean` | `ordinaryFibreDisc_area_two_pi`, `ordinaryDisc_chordInitial_discrete`, `trineFibreDisc_area_two_pi`, `trineDisc_chordInitial_discrete`: original geometric premises are discharged, rather than added to the paper conclusions. |
+| `CoreExhaustion.lean` | `discCoreExhaustion_of_originalJets`: native energy capture is derived from the supplied jets. |
+| `RadialFromCapture.lean` | `nativeDiscAnnulusClose_from_originalCapture`: the insertion neck is controlled for that same native sequence. |
+| `WholeSquareReadback.lean` | `nativeWholeSquareClose_of_originalPhysical`: the conclusion includes the complete compactified square and both infinite ends. |
+
+The final evidence retains the entire 51-head inventory, not merely this
+explanatory subset. The six definition dumps must retain the literal
+`StripDiscReading.node` and `.scale` projections and the original
+`fibreDisc`, `fibrePreglue`, `ordinaryPreglue`, and `trineFibrePreglue` bodies.
+The archived `research/CarrierApplication.lean` remains uncompiled research
+and is excluded from accepted implementation files and declaration counts.
+
+### Exact metadata patch shape
+
+Use the established node schema of accepted actions such as
+`discSliceCoordinates56` and `continuationNearbyCoordinates5f89`; no new
+progress list or bundled node is needed. A small publisher, written after
+proof acceptance, can reuse the token-span JSON replacement and preservation
+checks of the existing publication utilities without adopting another
+contribution's acceptance assumptions or theorem inventory.
+
+| File | Only permitted substantive updates |
+| --- | --- |
+| `blueprint/milestones.json` | Replace only the target node's `status`, `files` and `evidence`. Preserve all other target fields and every peer record, including the complete `meta` value. |
+| `blueprint/atomic/catalogue.json` | Make the identical target replacement; preserve every peer record and the entire existing `sourceEvidence` value. |
+| `blueprint/evidence/complete-source-audit.json` | Update only the target's `activeContracts` entry, append the newly accepted source fingerprints and one uniquely named contribution record, and recompute `statusCounts`. Preserve all peer reviews and pre-existing source fingerprints. |
+| `blueprint/index.html`, `blueprint/dependency_graph.svg` | Regenerate with the unchanged normal builder after the three metadata changes and acceptance records are ready. |
+
+For `files`, retain the two original source references and append the exact
+36 implementation files and `Audit4b50.lean` from the accepted contribution
+manifest, deduplicated. This is a mechanically determined inventory for
+the same single action. `evidence` should name the two actual paper theorem
+heads, explain the same-reading complete-square conclusion and derived
+neck/tail control, and link the accepted compiler packet and independent
+review. It must not credit the archived constructor adapter or claim a
+collar, inverse, nonlinear correction, normalization or final conjecture.
+
+The target's source-review record retains exactly the existing schema:
+`nodeSha256`, `reviewBasis`, `sourceChecks`. Recompute `nodeSha256` with the
+unchanged builder convention, append a unique review-basis key, and record
+the accepted declarations with `path`, fully qualified `declaration`,
+actual `line`, `materialHypotheses` and `role`. The old explicit-preglue
+checks may remain as supporting pointers, but their wording must no longer
+assert that the newly proved native-sequence bound is still open. The
+37 owned files have no existing fingerprint in the reviewed main's global
+`sourceSha256` map, so their hashes can be appended without replacing a
+peer's review. Recheck that fact at the actual publication base.
+
+The new contribution record follows the existing evidence convention:
+original action/status change, proof head, tested integration and parents,
+metadata base, run/attempt/artifact identity, packet and review paths plus
+hashes, exact owned source/type inventories, actual audit totals, and zero
+added/retired actions or arrows. Keep mathematical acceptance distinct
+from compiler verification. Durable evidence and a focused report may be
+added in this lane; the catalogue's unrelated source-evidence history need
+not be rewritten.
+
+### Frozen rendering and exact allowed differences
+
+`AGENTS.md` requires the normal `python3 blueprint/build.py` invocation,
+without `--freeze` or `--relayout`. The inspected unchanged builder has
+SHA256 `fc093a10268a451ec0e5d98912535f4ea27e91b7c8b273bc45603151d57d8eb3`.
+Preserve the builder, templates, organized-layout code, frozen structure,
+frozen layout, lock, visual-area file, archive, bundled history, mathematical
+reference bindings and header policy. The main header retains only title,
+legend, proof-area navigation and zoom/fit controls; no verification prose
+or archive link is added. Rebuild the actual `blueprint/index.html`.
+
+Compare peer JSON value spans byte-for-byte before and after the patch.
+After rebuilding, decode the HTML's `const data` payload and require exact
+equality after removing the target node and only the generated
+`meta.generated` and `meta.source_digest` fields. Existing peer source
+hashes, mathematical references and other metadata must still match.
+Header differences are confined to the computed legend counts.
+
+For the SVG, require identical node/edge inventories, all edge subtrees,
+all non-target node subtrees, and all geometry/area/panel data. On the
+target alone, first check the expected old/new status styling, then ignore
+only shape `fill`, `stroke`, `stroke-width`, the link tooltip, and the
+group's eligibility attribute for the geometry comparison. Precisely,
+`data-inputs-formalized` must change from `"true"` to `"false"`; the
+builder retains the attribute rather than deleting it. This removes the
+Open-ready border when the target becomes proved. Do not ignore that
+attribute on any peer or whitelist arbitrary target attributes.
+
+At this pinned base the only direct consumer,
+`collar-coverage--disc-slice-closeness`, remains Open because
+`collar-coverage--disc-slice-normalization` is Open, so no peer style changes
+are expected. The projected counters are 607→608 Formalized, 174→173 Open,
+10 Conditional unchanged, and 9→8 Open nodes with all inputs Formalized;
+791 nodes and 2340 arrows remain unchanged. These are prospective values,
+not evidence of acceptance, and must be recomputed against the latest
+actual publication base rather than hardcoded.
+
+## Independent review: remaining compact-subset normalization repair
+
+Run `48352147803`, attempt 1, checked integration
+`688b25f4e28272dc2d6adef0a54ae4b06685c415`, with actual base
+`b93f2127ba0af9d8d678be5d6c0066e0428a0a08` and proof head
+`75848a3834d2d4a05e0692eb02020749a021d1cc`. The inspected raw log records a
+clean incremental `PaperGeometry` build and one remaining
+`OriginalConvergence` proof error: the supplied subset of the intersection
+with the singleton complement did not elaborate as the required subset of
+the corresponding set difference. Its unresolved proof again caused the
+unchanged axiom guards to reject error-recovery `sorryAx`. The incremental
+phase failed; no fresh strict phase or final audit ran.
+
+The subsequent `OriginalConvergence.lean` source has SHA256
+`96efd3dc27fc0eedb32a396aa92dba58944db0ab059003c2243a251fdab0d6c6`.
+Its sole repair expands this subset obligation pointwise: for `z ∈ K`,
+`(hKS hz).1` gives the same closed-strip membership, and `(hKS hz).2`
+excludes the same node after `Finset.coe_singleton` normalization. This
+preserves the full punctured domain, original convergence and selected
+data. Public/private theorem headers, imports and axiom guards are
+unchanged. The repair is accepted at source-contract level only;
+successful elaboration and all final acceptance gates remain pending.
