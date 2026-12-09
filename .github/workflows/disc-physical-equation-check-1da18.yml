@@ -58,12 +58,42 @@ jobs:
           binding['source_sha256'] = {p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in files}
           pathlib.Path('.lean-ci/control/execution.json').write_text(json.dumps(binding, indent=2) + '\n')
           PY
-      - name: Restore the exact reviewed base-branch dependency cache
+      - name: Restore the exact reviewed dependency cache
+        id: dependency_cache
         uses: actions/cache/restore@v4
         with:
           path: proof/.lean-ci/cache
-          key: lean-v1-46bc52e7df9951794fac271d46a5013a-disc-finite-energy-400c-0786bcd1f8388c28bbe68b0b22f62f36efd7bd32-1
-          fail-on-cache-miss: true
+          key: lean-v1-46bc52e7df9951794fac271d46a5013a-disc-physical-equation-1da18-354e1ce550177cf4c8ebb018832386a115fd31a4-1
+          fail-on-cache-miss: false
+      - name: Restore the original reviewed checkpoint when the cache was evicted
+        if: steps.dependency_cache.outputs.cache-hit != 'true'
+        working-directory: proof
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .lean-ci/restore-original
+          gh api repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16269423817/zip > .lean-ci/restore-original/checkpoint.zip
+          python3 - <<'PY'
+          import hashlib, pathlib, shutil, zipfile
+          root = pathlib.Path('.lean-ci/restore-original')
+          archive = root / 'checkpoint.zip'
+          with archive.open('rb') as stream:
+              digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+          if archive.stat().st_size != 3601734889 or digest != '0c41de08cdbaf75bae17ad47faedecf6d9221433c89f0f7bb63a565543caa77a':
+              raise ValueError('Original dependency checkpoint ZIP differs')
+          with zipfile.ZipFile(archive) as source:
+              if sorted(source.namelist()) != ['checkpoint.sha256', 'checkpoint.tar.gz']:
+                  raise ValueError('Original dependency checkpoint members differ')
+              with source.open('checkpoint.tar.gz') as body, (root / 'checkpoint.tar.gz').open('wb') as out:
+                  shutil.copyfileobj(body, out)
+          checkpoint = root / 'checkpoint.tar.gz'
+          with checkpoint.open('rb') as stream:
+              digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+          if checkpoint.stat().st_size != 3601734531 or digest != 'aeb6b80ebcbc9378f7f4ecb0827a83c107572e69f5ec482e9d6ccdf19930d6ff':
+              raise ValueError('Original dependency checkpoint tar differs')
+          PY
+          python3 tools/lean/ci.py restore .lean-ci/restore-original/checkpoint.tar.gz
+          rm -- .lean-ci/restore-original/checkpoint.zip .lean-ci/restore-original/checkpoint.tar.gz
       - name: Restore locked packages and the official mathlib cache
         working-directory: proof
         run: |
@@ -188,12 +218,6 @@ jobs:
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
-      - name: Preserve compatible dependency progress
-        if: always() && steps.identity.outcome == 'success'
-        uses: actions/cache/save@v4
-        with:
-          path: proof/.lean-ci/cache
-          key: lean-v1-46bc52e7df9951794fac271d46a5013a-disc-physical-equation-1da18-${{ github.event.pull_request.head.sha }}-${{ github.run_attempt }}
       - name: Package the original common checkpoint
         if: always() && steps.identity.outcome == 'success'
         working-directory: proof
