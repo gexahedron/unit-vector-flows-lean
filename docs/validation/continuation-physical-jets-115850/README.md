@@ -17,16 +17,26 @@ constructors remain to be implemented and reviewed.
 ## Source and publication identity
 
 - Checked local source commit: `5f252a80e043151e65c44afa1cc88d4a0f67c203`.
-- Parent and last confirmed published checkpoint:
+- Parent of the checked local source checkpoint:
   `6cde6151a74faa7cf696e387e21850319744211a`.
+- Verified GitHub source publication:
+  [`0cdcd374509ecce11ac6f698d67927530163d49b`](https://github.com/gexahedron/unit-vector-flows-lean/commit/0cdcd374509ecce11ac6f698d67927530163d49b).
 - Branch: `codex/continuation-physical-jets-20261209-115850`.
 - Existing draft: [PR #154](https://github.com/gexahedron/unit-vector-flows-lean/pull/154).
 - Original claim: [issue #152](https://github.com/gexahedron/unit-vector-flows-lean/issues/152).
 
-The newer source commit and this evidence checkpoint have not been confirmed
-on GitHub. Connector calls returned `aborted before dispatch`; no remote
-publication or merge is claimed. Existing user authorization covers a later
-commit, push, merge, or evidence publication once access works.
+The newer source and all three review documents were published to the same
+isolated branch and PR #154 after access resumed. An independent remote read
+verified all twelve Lean blob identities, the contribution manifest and the
+reviews. The source publication tree also exactly equals the corresponding
+local Git tree. No peer source or blueprint path changed.
+
+This evidence checkpoint adds both complete archives and the attempt-history
+inventories. Its exact durable commit is recorded in PR #154 and issue #152.
+See [publication.json](publication.json) for the source and artifact bindings.
+The older `remote_publication_confirmed: false` field in the original
+committed-source binding and archived reviews is retained as historical
+capture metadata. The PR remains draft and the original action remains Open.
 
 The explicit [committed-source binding](committed-source-binding.json)
 checks that all twelve committed Lean files, including the audit, equal
@@ -49,9 +59,42 @@ serialized theorem types, all twelve checked source snapshots, per-module
 strict receipts and compiler logs, source and imported-artifact qualification
 maps, checker and driver snapshots, independent review documents, the
 expanded contribution manifest, and an exact source patch relative to the
-published parent. Its manifest hashes the package's contents. Compiled
-output binaries remain at their recorded local run paths and are not
-duplicated in this compact source-and-transcript package.
+published parent. Its manifest hashes the package's contents. Actual compiled
+output bytes are preserved in the separate attempt-history archive below.
+
+## Complete attempt history, including failures
+
+[all-attempts-compiler-evidence.tar.xz](all-attempts-compiler-evidence.tar.xz)
+is 10,475,056 bytes and has SHA256:
+
+```
+a18af707669b041313ed38acd6dfef620c397dc2c5285a3d2b9069a3999faa19
+```
+
+It preserves all 466 original ordinary build-run files across 17 recorded
+run directories, including failed, interrupted and empty attempts. Its 482
+files include 336 actual compiled output facets, complete original logs,
+receipts, plans, qualification maps, runner scripts, task history and four
+exact-hash recovered early drivers. Borrowed dependency symlinks are excluded;
+their original qualification records remain available. Every archived file
+was checked against its SHA256 after decompression.
+
+The [run index](all-attempts-run-index.json),
+[file inventory](all-attempts-file-inventory.json),
+[archive binding](all-attempts-archive-binding.json) and
+[control notes](all-attempts-control-notes.md) retain the original pass, fail,
+blocked and incomplete statuses. Some overwritten intermediate failing-source
+versions and raw controller console text were never saved as files. The notes
+disclose those gaps and clearly label reconstructed control summaries.
+
+There is **no currently failing root** among the eleven implementation
+modules and Audit. The last historical owned-root failure was `C0Smooth` in
+run `1796828449440074871`; the corrected current source passed in
+`1796828509073826074`. `C0GradientOpen` also passed after its earlier failure.
+The remaining original-family adapter is unimplemented, so it has no claimed
+compiler pass or failure. Complete-action acceptance remains pending.
+
+## Accepted local compiler results
 
 The final generic all-jet theorem passed in local run
 `/home/agent/jain-115850/build/1796828509073826074`. The exhaustive audit
