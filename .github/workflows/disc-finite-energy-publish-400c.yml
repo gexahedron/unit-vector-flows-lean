@@ -1,0 +1,88 @@
+name: Disc finite energy scoped publication blobs 400c
+
+on:
+  push:
+    branches: [codex/disc-finite-energy-publish-20261209-400c]
+    paths:
+      - 'tools/lean/publish_disc_finite_energy_400c.py'
+      - 'ci/lean/checks/disc-finite-energy-publication-spec-400c.json'
+      - '.github/workflows/disc-finite-energy-publish-400c.yml'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: disc-finite-energy-publication-400c
+  cancel-in-progress: false
+
+jobs:
+  stage-reviewed-blobs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout the executing scoped publisher
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: publisher
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/lean/publish_disc_finite_energy_400c.py
+            /ci/lean/checks/disc-finite-energy-publication-spec-400c.json
+            /.github/workflows/disc-finite-energy-publish-400c.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check syntax and reject every pending acceptance gate
+        id: scope
+        run: |
+          python3 -m py_compile publisher/tools/lean/publish_disc_finite_energy_400c.py
+          python3 publisher/tools/lean/publish_disc_finite_energy_400c.py \
+            --control publisher/ci/lean/checks/disc-finite-energy-publication-spec-400c.json \
+            --resolve-inputs >> "$GITHUB_OUTPUT"
+      - name: Checkout the explicitly approved integration base
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.scope.outputs.integration_commit }}
+          path: integration
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Obtain the immutable accepted proof source objects
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.scope.outputs.proof_commit }}
+          path: proof
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /JainFirst/
+            /JainFirst.lean
+            /lean-toolchain
+            /lakefile.toml
+            /lake-manifest.json
+            /tools/lean/ci.py
+            /tools/lean/lean_gate.py
+            /ci/lean/contributions/disc-finite-energy-20261209-400c.json
+      - name: Preserve original bytes, rebuild the actual blueprint and create only unreferenced blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 publisher/tools/lean/publish_disc_finite_energy_400c.py \
+            --control publisher/ci/lean/checks/disc-finite-energy-publication-spec-400c.json \
+            --repo integration --proof-repo proof \
+            --output "$RUNNER_TEMP/disc-energy-publication-400c" --emit-blobs
+      - name: Preserve the exact blob inventory and normal blueprint build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-finite-energy-publication-blobs-400c-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/disc-energy-publication-400c/publication-inventory.json
+            ${{ runner.temp }}/disc-energy-publication-400c/rejection.json
+            ${{ runner.temp }}/disc-energy-publication-400c/blueprint-build.log
+          if-no-files-found: warn
+          retention-days: 30
