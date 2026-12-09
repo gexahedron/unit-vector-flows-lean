@@ -1,0 +1,353 @@
+name: Continuation residual dependency cache 39a2
+
+on:
+  push:
+    branches: [codex/continuation-residual-cache-20261209-39a2]
+    paths:
+      - '.github/workflows/continuation-residual-cache-39a2.yml'
+      - 'tools/lean/continuation_residual_cache_39a2.py'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-residual-cache-39a2
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: controller
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 97e6f22afdf2912aba9f2cba4dfe3098a1c77c26
+          path: proof
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original pinned Lean toolchain
+        working-directory: proof
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Verify and restore pinned main checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 controller/tools/lean/continuation_residual_cache_39a2.py --repo proof --output export fetch
+      - name: Restore locked package sources and official mathlib cache
+        working-directory: proof
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Qualify native cache without project compilation and export dependency parts
+        run: python3 controller/tools/lean/continuation_residual_cache_39a2.py --repo proof --output export probe
+      - name: Upload qualification metadata and complete logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-metadata-${{ github.run_attempt }}
+          path: |
+            export/*.json
+            export/*.log
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Upload bounded dependency part 00
+        if: always() && hashFiles('export/parts/part-00.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-00-${{ github.run_attempt }}
+          path: export/parts/part-00.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 01
+        if: always() && hashFiles('export/parts/part-01.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-01-${{ github.run_attempt }}
+          path: export/parts/part-01.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 02
+        if: always() && hashFiles('export/parts/part-02.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-02-${{ github.run_attempt }}
+          path: export/parts/part-02.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 03
+        if: always() && hashFiles('export/parts/part-03.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-03-${{ github.run_attempt }}
+          path: export/parts/part-03.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 04
+        if: always() && hashFiles('export/parts/part-04.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-04-${{ github.run_attempt }}
+          path: export/parts/part-04.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 05
+        if: always() && hashFiles('export/parts/part-05.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-05-${{ github.run_attempt }}
+          path: export/parts/part-05.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 06
+        if: always() && hashFiles('export/parts/part-06.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-06-${{ github.run_attempt }}
+          path: export/parts/part-06.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 07
+        if: always() && hashFiles('export/parts/part-07.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-07-${{ github.run_attempt }}
+          path: export/parts/part-07.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 08
+        if: always() && hashFiles('export/parts/part-08.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-08-${{ github.run_attempt }}
+          path: export/parts/part-08.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 09
+        if: always() && hashFiles('export/parts/part-09.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-09-${{ github.run_attempt }}
+          path: export/parts/part-09.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 10
+        if: always() && hashFiles('export/parts/part-10.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-10-${{ github.run_attempt }}
+          path: export/parts/part-10.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 11
+        if: always() && hashFiles('export/parts/part-11.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-11-${{ github.run_attempt }}
+          path: export/parts/part-11.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 12
+        if: always() && hashFiles('export/parts/part-12.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-12-${{ github.run_attempt }}
+          path: export/parts/part-12.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 13
+        if: always() && hashFiles('export/parts/part-13.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-13-${{ github.run_attempt }}
+          path: export/parts/part-13.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 14
+        if: always() && hashFiles('export/parts/part-14.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-14-${{ github.run_attempt }}
+          path: export/parts/part-14.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 15
+        if: always() && hashFiles('export/parts/part-15.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-15-${{ github.run_attempt }}
+          path: export/parts/part-15.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 16
+        if: always() && hashFiles('export/parts/part-16.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-16-${{ github.run_attempt }}
+          path: export/parts/part-16.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 17
+        if: always() && hashFiles('export/parts/part-17.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-17-${{ github.run_attempt }}
+          path: export/parts/part-17.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 18
+        if: always() && hashFiles('export/parts/part-18.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-18-${{ github.run_attempt }}
+          path: export/parts/part-18.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 19
+        if: always() && hashFiles('export/parts/part-19.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-19-${{ github.run_attempt }}
+          path: export/parts/part-19.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 20
+        if: always() && hashFiles('export/parts/part-20.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-20-${{ github.run_attempt }}
+          path: export/parts/part-20.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 21
+        if: always() && hashFiles('export/parts/part-21.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-21-${{ github.run_attempt }}
+          path: export/parts/part-21.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 22
+        if: always() && hashFiles('export/parts/part-22.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-22-${{ github.run_attempt }}
+          path: export/parts/part-22.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 23
+        if: always() && hashFiles('export/parts/part-23.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-23-${{ github.run_attempt }}
+          path: export/parts/part-23.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 24
+        if: always() && hashFiles('export/parts/part-24.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-24-${{ github.run_attempt }}
+          path: export/parts/part-24.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 25
+        if: always() && hashFiles('export/parts/part-25.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-25-${{ github.run_attempt }}
+          path: export/parts/part-25.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 26
+        if: always() && hashFiles('export/parts/part-26.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-26-${{ github.run_attempt }}
+          path: export/parts/part-26.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 27
+        if: always() && hashFiles('export/parts/part-27.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-27-${{ github.run_attempt }}
+          path: export/parts/part-27.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 28
+        if: always() && hashFiles('export/parts/part-28.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-28-${{ github.run_attempt }}
+          path: export/parts/part-28.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 29
+        if: always() && hashFiles('export/parts/part-29.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-29-${{ github.run_attempt }}
+          path: export/parts/part-29.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 30
+        if: always() && hashFiles('export/parts/part-30.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-30-${{ github.run_attempt }}
+          path: export/parts/part-30.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload bounded dependency part 31
+        if: always() && hashFiles('export/parts/part-31.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-cache-39a2-part-31-${{ github.run_attempt }}
+          path: export/parts/part-31.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
