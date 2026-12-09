@@ -16,16 +16,19 @@ owned and is not constructed in this contribution.
 
 ## Work in progress
 
-The first source checkpoint constructs explicit principal and zeroth
-coefficients from a joint parameter-dependent finite physical readout.  It
-proves joint smoothness by differentiating that readout, and exact matching
-with the parameter's own tube.  Compilation and review are pending at this
-checkpoint; it is not acceptance evidence.
+This research checkpoint contains the joint-readout coefficient calculus,
+full cylindrical normalization, actual two-direction moving coefficient
+attachment, original reference chart/readout and its boundary transport,
+moving zero recognition, and the constructed completed-section theorem.
+Compilation is in progress; these sources are not yet acceptance evidence.
+The independent mathematical review is saved alongside them.
 
-Next: attach the literal `translatedData` family (two original Hilbert
-directions), the actual relative moving tube, the original finite reference
-readout and the full-product ambient normalization.  The one-direction
-`selectedData` family is not interchangeable with `translatedData`.
+The actual target is `translatedData` with the two original Hilbert
+directions, not the older one-direction `selectedData` family. The reference
+chart is constructed from the original solution with an explicit full-end-jet
+hypothesis at the original weight. Smooth-core zero recognition and completed
+weak zero recognition are included. Smooth recovery and local native-chart
+coverage for arbitrary completed zeros remain separate obligations.
 
 The original blueprint action remains **Open**.  No blueprint statement,
 witness, dependency, status or frozen layout is changed by this checkpoint.
