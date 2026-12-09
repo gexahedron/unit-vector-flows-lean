@@ -1,0 +1,349 @@
+name: Original marked Tail dependency readiness (one pass)
+on:
+  push:
+    branches: [codex/jain-marked-tail-readiness-20261209-8611]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: jain-marked-tail-readiness-20261209-8611
+  cancel-in-progress: false
+jobs:
+  readiness:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.event.created && github.event.before == '0000000000000000000000000000000000000000' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # reviewed official refs/tags/v4
+        with:
+          ref: 1bd4b35188e372f9824f6a38a0ed264181c453f4
+          path: proof
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /JainFirst/
+            /JainFirst.lean
+            /lakefile.toml
+            /lake-manifest.json
+            /lean-toolchain
+            /tools/lean/ci.py
+            /tools/lean/lean_gate.py
+      - name: Verify the exact donor, then test only local native Tail readiness
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: proof
+        timeout-minutes: 19
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          umask 077
+          export LC_ALL=C PYTHONDONTWRITEBYTECODE=1
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_SHA" = "$GITHUB_WORKFLOW_SHA"
+          test "$GITHUB_REF" = refs/heads/codex/jain-marked-tail-readiness-20261209-8611
+          test "$(uname -sm)" = 'Linux x86_64'
+          for x in sudo unshare setpriv gh python3 curl tar zstd timeout; do command -v "$x" >/dev/null; done
+          PROOF="$PWD"
+          REV=1bd4b35188e372f9824f6a38a0ed264181c453f4
+          test "$(git rev-parse HEAD)" = "$REV"
+          test "$(git rev-parse 'HEAD^{tree}')" = ec5b82a93e12c2dba7b96d159c4aa814ee7c6382
+          test "$(git rev-parse HEAD:tools)" = be7c74b75037bbd3528b47571683e477a8f406c3
+          P=JainFirst/Unconditional/DiscNonlinear
+          TAIL=DiscSpliceCutoffLongNeckWeightedFrameOrdinaryMarkedTail
+          NODAL=DiscSpliceCutoffLongNeckOrdinaryWMarkedNodalLift
+          for record in \
+            'lean-toolchain 00f848359b1cdaf7c12cd6b7acc5b4364752e154' \
+            'lakefile.toml 8ca984471b85e5b56644f7aa12d55f988beb7f58' \
+            'lake-manifest.json 91cb985e775b02a98ea5f72c4c696893702c6e03' \
+            'JainFirst.lean d9698a334082fdb1a8f05445b4f116aae9bb6c95' \
+            "$P/$TAIL.lean 70a7c0d4553fc461a68813ac6cef8d6a6e3cf5d6" \
+            "$P/$NODAL.lean f15fdfea085d0997d58a7c2d9fcd875ae594ced7"; do
+            read -r file hash <<<"$record"
+            test "$(git hash-object --no-filters -- "$file")" = "$hash"
+          done
+          git diff --exit-code HEAD -- JainFirst JainFirst.lean lean-toolchain lakefile.toml lake-manifest.json tools/lean
+
+          # All storage below is exclusive and on the checkout filesystem.
+          R="$(mktemp -d "$GITHUB_WORKSPACE/.tail-readiness.XXXXXX")"
+          test "$(stat -c %d "$PROOF")" = "$(stat -c %d "$R")"
+          mkdir "$R/home" "$R/tmp" "$R/donor" "$R/state" "$R/mathlib-cache" "$R/cache-home"
+          export TMPDIR="$R/tmp" HOME="$R/home" XDG_CACHE_HOME="$R/cache-home"
+          export JAIN_LEAN_CACHE="$R/state/cache"
+          SOFT=3758096384  # 3.5 GiB; absolute floor is 3 GiB.
+          export R SOFT
+          require_space() {
+            local want="$1" free
+            free="$(df -PB1 "$R" | awk 'END {print $4}')"
+            printf 'space_gate free=%s required=%s\n' "$free" "$want"
+            [[ "$free" =~ ^[0-9]+$ && "$free" -ge "$want" ]]
+          }
+          cat >"$R/guard.py" <<'PY'
+          import math, os, resource, signal, subprocess, sys, time
+          limit, seconds, *cmd = sys.argv[1:]
+          reserve = int(os.environ["SOFT"])
+          directory = os.environ["R"]
+          def free():
+              s = os.statvfs(directory)
+              return s.f_bavail * s.f_frsize
+          def fsize():
+              if int(limit):
+                  resource.setrlimit(resource.RLIMIT_FSIZE, (int(limit), int(limit)))
+          if free() < reserve:
+              raise SystemExit("disk reserve missing before child")
+          started = time.monotonic()
+          def stop(p):
+              if p.poll() is not None:
+                  return
+              os.killpg(p.pid, signal.SIGTERM)
+              try:
+                  p.wait(3)
+              except subprocess.TimeoutExpired:
+                  os.killpg(p.pid, signal.SIGKILL)
+                  p.wait()
+          p = subprocess.Popen(cmd, start_new_session=True, preexec_fn=fsize)
+          def interrupted(sig, _):
+              stop(p)
+              raise SystemExit(128+sig)
+          signal.signal(signal.SIGTERM, interrupted)
+          signal.signal(signal.SIGINT, interrupted)
+          while p.poll() is None:
+              if free() < reserve or time.monotonic() - started > int(seconds):
+                  stop(p)
+                  raise SystemExit("disk/time child guard stopped: " + cmd[0])
+              time.sleep(.2)
+          print("phase_end", cmd[0], p.returncode, "seconds",
+                math.ceil(time.monotonic()-started), "free_bytes", free(), file=sys.stderr, flush=True)
+          raise SystemExit(p.returncode if free() >= reserve else 125)
+          PY
+          guard() { python3 "$R/guard.py" "$@"; }
+
+          HOST_NET="$(readlink /proc/self/ns/net)"
+          RUN_UID="$(id -u)" RUN_GID="$(id -g)"
+          NET=(sudo -n /usr/bin/unshare --net -- /usr/bin/setpriv
+               --reuid "$RUN_UID" --regid "$RUN_GID" --clear-groups --no-new-privs --
+               /usr/bin/env -i HOME="$R/home" PATH=/usr/bin:/bin LC_ALL=C
+               TMPDIR="$R/tmp" PYTHONDONTWRITEBYTECODE=1)
+          # No broad artifact transfer if kernel isolation is unavailable.
+          guard 0 10 "${NET[@]}" /bin/bash --noprofile --norc -c '
+            set -eu
+            test "$(id -u)" = "$1"
+            test "$(readlink /proc/self/ns/net)" != "$2"
+            awk '"'"'NR>2 && $1!="lo:" {bad=1} END{exit bad || NR!=3}'"'"' /proc/net/dev
+          ' _ "$RUN_UID" "$HOST_NET"
+
+          # Archive from the official release. Independent prior extraction bound:
+          # 3,505,465,442 B including per-file rounding/metadata.
+          ASSET=607649028 LEAN_EST=3505465442
+          require_space "$((SOFT+ASSET+LEAN_EST+134217728))"
+          guard "$ASSET" 90 curl --proto '=https' --tlsv1.2 -fsSL --max-filesize "$ASSET" \
+            https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst \
+            -o "$R/lean.tar.zst"
+          test "$(stat -c %s "$R/lean.tar.zst")" = "$ASSET"
+          printf '%s  %s\n' 2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb "$R/lean.tar.zst" | sha256sum --check
+          require_space "$((SOFT+LEAN_EST+134217728))"
+          guard 0 75 tar --zstd -xf "$R/lean.tar.zst" --no-same-owner -C "$R"
+          rm -- "$R/lean.tar.zst"
+          SYS="$R/lean-4.36.0-linux"
+          export PATH="$SYS/bin:$PATH"
+          printf '%s  %s\n' db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00 "$SYS/bin/lean" \
+            42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2 "$SYS/bin/lake" | sha256sum --check
+          lean --version
+          lake --version
+          ABI=46bc52e7df9951794fac271d46a5013a
+          test "$(python3 tools/lean/ci.py --state "$R/state" key)" = "$ABI"
+
+          # Same authenticated attempt/artifact metadata gates as accepted PR135's cache.fetch.
+          REPO=gexahedron/unit-vector-flows-lean
+          DONOR=8dff0128950400292d98f16e584be93e058ac31e
+          RUN=48169698680 ART=16223281123 ZIP_BYTES=3599096777
+          guard 0 20 gh api "repos/$REPO/actions/runs/$RUN/attempts/1" >"$R/run.json"
+          guard 0 20 gh api "repos/$REPO/actions/artifacts/$ART" >"$R/artifact.json"
+          guard 0 20 gh api "repos/$REPO/actions/runs/$RUN/artifacts?per_page=100" >"$R/artifacts.json"
+          python3 - "$R" <<'PY'
+          import json, pathlib, sys
+          p=pathlib.Path(sys.argv[1])
+          def get(f): return json.loads((p/f).read_bytes())
+          r,a,l=map(get,("run.json","artifact.json","artifacts.json"))
+          repo="gexahedron/unit-vector-flows-lean"
+          donor="8dff0128950400292d98f16e584be93e058ac31e"
+          assert (r["id"],r["run_attempt"],r["head_sha"],r["head_branch"],r["event"],r["status"],r["conclusion"],r["path"],r["head_repository"]["full_name"])==(48169698680,1,donor,"main","push","completed","success",".github/workflows/lean-ci.yml",repo)
+          assert (a["id"],a["name"],a["expired"],a["size_in_bytes"],a["digest"])==(16223281123,"lean-checkpoint-1",False,3599096777,"sha256:c2d351c71d4fe6482ae076447b46f9e58688d7022c5d13c359dcbd321bcb581f")
+          assert a["archive_download_url"]=="https://api.github.com/repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16223281123/zip"
+          w=a["workflow_run"]
+          assert (w["id"],w["repository_id"],w["head_repository_id"],w["head_branch"],w["head_sha"])==(48169698680,1477884363,1477884363,"main",donor)
+          assert l["total_count"]==len(l["artifacts"])==1 and l["artifacts"][0]["id"]==a["id"]
+          print("authenticated_provider_metadata", a["id"], a["size_in_bytes"], a["digest"])
+          PY
+
+          # gh run download itself retains the outer ZIP while extracting the TAR.
+          # Budget both copies, download precisely the authorized artifact ID once, and
+          # authenticate the outer ZIP as well as the unchanged repo verifier's inner TAR.
+          require_space "$((SOFT+2*ZIP_BYTES+134217728))"
+          ZIP="$R/donor.zip"
+          guard "$ZIP_BYTES" 480 gh api "repos/$REPO/actions/artifacts/$ART/zip" >"$ZIP"
+          unset GH_TOKEN
+          test "$(stat -c %s "$ZIP")" = "$ZIP_BYTES"
+          printf '%s  %s\n' c2d351c71d4fe6482ae076447b46f9e58688d7022c5d13c359dcbd321bcb581f "$ZIP" | sha256sum --check
+          cat >"$R/unzip_exact.py" <<'PY'
+          import os,pathlib,shutil,stat,sys,zipfile
+          root,archive,cap=pathlib.Path(sys.argv[1]),pathlib.Path(sys.argv[2]),int(sys.argv[3])
+          assert root.is_dir() and not root.is_symlink() and not list(root.iterdir())
+          with zipfile.ZipFile(archive) as z:
+              xs=z.infolist()
+              assert len(xs)==2 and {i.filename for i in xs}=={"checkpoint.tar.gz","checkpoint.sha256"}
+              assert sum(i.file_size for i in xs)<=cap
+              for i in xs:
+                  assert not i.is_dir() and i.file_size>0
+                  assert stat.S_IFMT(i.external_attr>>16) in (0,stat.S_IFREG)
+                  if i.filename=="checkpoint.sha256": assert i.file_size<=256
+                  with z.open(i) as a,(root/i.filename).open("xb") as b:
+                      shutil.copyfileobj(a,b,1<<20)
+                  assert (root/i.filename).stat().st_size==i.file_size
+          print("authenticated_outer_zip_extracted", archive.stat().st_size, flush=True)
+          PY
+          guard "$ZIP_BYTES" 120 python3 "$R/unzip_exact.py" "$R/donor" "$ZIP" "$ZIP_BYTES"
+          rm -- "$ZIP"
+          TAR="$R/donor/checkpoint.tar.gz"
+          sha="$(python3 - "$R/donor" "$DONOR" "$ABI" <<'PY'
+          import json,os,pathlib,re,stat,sys,tarfile
+          root,donor,abi=pathlib.Path(sys.argv[1]),sys.argv[2],sys.argv[3]
+          assert {p.name for p in root.iterdir()}=={"checkpoint.tar.gz","checkpoint.sha256"}
+          for q in root.iterdir(): assert stat.S_ISREG(q.lstat().st_mode) and not q.is_symlink()
+          checksum=root/"checkpoint.sha256"
+          assert checksum.stat().st_size <= 256
+          digest,name=checksum.read_text().split()
+          assert name=="checkpoint.tar.gz" and re.fullmatch("[0-9a-f]{64}",digest)
+          fs=os.statvfs(root)
+          block=fs.f_frsize
+          total=0
+          names=set()
+          t=root/"checkpoint.tar.gz"
+          with tarfile.open(t,"r|gz") as a:
+              first=a.next()
+              assert first.name=="checkpoint.json" and first.isfile() and first.size<=64*1024**2
+              meta=json.load(a.extractfile(first))
+              assert meta["schema"]=="jain-lean-checkpoint-v1"
+              assert meta["source_commit"]==donor
+              p=meta["producer"]
+              assert (p["GITHUB_REPOSITORY"],p["GITHUB_RUN_ID"],p["GITHUB_RUN_ATTEMPT"],p["GITHUB_EVENT_NAME"],p["GITHUB_SHA"])==("gexahedron/unit-vector-flows-lean","48169698680","1","push",donor)
+              while (m:=a.next()) is not None:
+                  n=pathlib.PurePosixPath(m.name)
+                  assert m.isfile() and m.size>=0 and not n.is_absolute() and ".." not in n.parts and "\\" not in m.name and n.as_posix()==m.name and m.name not in names
+                  assert m.name.startswith(f"cache/{abi}/") or m.name.startswith("runs/")
+                  names.add(m.name)
+                  total+=((m.size+block-1)//block+1)*block
+                  assert total<=64*1024**3
+          assert names==set(meta["files_sha256"])
+          fs=os.statvfs(root)
+          reserve=int(os.environ["SOFT"])+134217728
+          assert fs.f_bavail*fs.f_frsize>=reserve+total, ("checkpoint staging bytes",total,"available",fs.f_bavail*fs.f_frsize,"reserve",reserve)
+          print("checkpoint_staging_B",total,file=sys.stderr)
+          print(digest)
+          PY
+          )"
+          # The unchanged repo verifier recomputes TAR SHA, ABI, inventory and every member's SHA
+          # before committing the verified bytes into this private cache/state.
+          guard 0 480 python3 tools/lean/ci.py --state "$R/state" restore "$TAR" --sha256 "$sha"
+          rm -- "$R/donor/checkpoint.sha256" "$TAR"
+
+          # Accepted official package/Mathlib hydration, outside the probe. No user/peer toolchain,
+          # extra TauCeti mappings/service, or second donor. Abort on source-lock mismatch.
+          export MATHLIB_CACHE_DIR="$R/mathlib-cache"
+          guard 0 85 lake --keep-toolchain env true
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          j=json.loads(pathlib.Path("lake-manifest.json").read_text())
+          assert j["packagesDir"]==".lake/packages"
+          for p in j["packages"]:
+              d=pathlib.Path(j["packagesDir"])/p["name"]
+              assert p["type"]=="git" and subprocess.check_output(["git","-C",str(d),"rev-parse","HEAD"],text=True).strip()==p["rev"]
+              subprocess.run(["git","-C",str(d),"diff","--exit-code","HEAD","--"],check=True)
+          print("locked TauCeti=aa3cfad1274c06cff25f2b58848498b3c3f68d0f Mathlib=fc4f59e577feb1a4956671bc04ac18aaaf8cd842")
+          PY
+          guard 0 165 lake exe cache get
+          git diff --exit-code HEAD -- JainFirst JainFirst.lean lean-toolchain lakefile.toml lake-manifest.json tools/lean
+
+          # One accepted sysroot-overlay architecture, but with a fail-closed compiler gate:
+          # no file-elaboration arguments are permitted in the probe, complementary to --no-build.
+          OVER="$R/metadata-only"
+          mkdir -p "$OVER/bin"
+          for f in "$SYS"/*; do [[ "$f" == "$SYS/bin" ]] || ln -s "$f" "$OVER/"; done
+          for f in "$SYS/bin"/*; do
+            case "$f" in
+              "$SYS/bin/lean"|"$SYS/bin/leanir"|"$SYS/bin/leanc") ;;
+              *) ln -s "$f" "$OVER/bin/";;
+            esac
+          done
+          # Give the Lake executable a physically copied overlay path (not a symlink).
+          rm -- "$OVER/bin/lake"
+          cp -- "$SYS/bin/lake" "$OVER/bin/lake"
+          cat >"$OVER/bin/lean" <<'EOF'
+          #!/bin/bash
+          set -eu
+          case "$#:${1-}" in
+            1:--version|1:--githash) exec "$REAL_LEAN" "$@";;
+            1:--print-prefix) printf '%s\n' "$LEAN_SYSROOT";;
+            1:--print-libdir) printf '%s/lib/lean\n' "$LEAN_SYSROOT";;
+            *) printf 'DENIED: attempted a non-metadata Lean invocation\n' >&2; exit 88;;
+          esac
+          EOF
+          chmod 0700 "$OVER/bin/lean"
+          for f in leanir leanc; do
+            if [[ -e "$SYS/bin/$f" ]]; then
+              printf '#!/bin/bash\n%s\n' 'printf "DENIED: attempted a code-generation compiler\n" >&2; exit 88' >"$OVER/bin/$f"
+              chmod 0700 "$OVER/bin/$f"
+            fi
+          done
+          cat >"$R/probe.sh" <<'SH'
+          set -Eeuo pipefail
+          test "$(readlink /proc/self/ns/net)" != "$HOST_NET"
+          awk 'NR>2 && $1!="lo:" {bad=1} END{exit bad || NR!=3}' /proc/net/dev
+          cd "$PROOF"
+          # Fail-fast actual native scheduler; no second diagnostic build.
+          # Lake exit 3 denotes a native miss; any nonzero keeps readiness false.
+          set +e
+          "$LEAN_SYSROOT/bin/lake" --no-build --fail-fast --rehash --no-ansi --wfail build \
+            "+JainFirst.Unconditional.DiscNonlinear.$TAIL:olean" >"$R/no-build.log" 2>&1
+          rc=$?
+          set -e
+          if (( rc )); then
+            if (( rc == 3 )) && ! grep -Fq 'DENIED: attempted' "$R/no-build.log"; then
+              printf 'NATIVE_NOT_READY exit=3 (rebuild required in this restored namespace)\n'
+            else
+              printf 'PROBE_ERROR exit=%s (not an authenticated dependency miss)\n' "$rc"
+            fi
+            grep -m 1 -E 'error:|DENIED:|out-of-date' "$R/no-build.log" || true
+            sed -n '1,32p' "$R/no-build.log"
+            exit "$rc"
+          fi
+          python3 - "$TAIL" "$NODAL" <<'PY'
+          import hashlib,json,pathlib,re,stat,sys
+          root=pathlib.Path(".lake/build/lib/lean/JainFirst/Unconditional/DiscNonlinear")
+          for m in sys.argv[1:]:
+              rows={}
+              for e in (".olean",".olean.private",".olean.server",".ilean",".ir",".ir.sig",".trace"):
+                  p=root/(m+e)
+                  st=p.lstat()
+                  assert stat.S_ISREG(st.st_mode) and st.st_size>0
+                  with p.open("rb") as f: digest=hashlib.file_digest(f,"sha256").hexdigest()
+                  after=p.lstat()
+                  assert (st.st_ino,st.st_size,st.st_mtime_ns)==(after.st_ino,after.st_size,after.st_mtime_ns)
+                  rows[e]={"bytes":st.st_size,"sha256":digest}
+              t=json.loads((root/(m+".trace")).read_bytes())
+              assert not t.get("synthetic",False) and re.fullmatch("[0-9a-f]{16}",t["depHash"]) and t["outputs"]
+              print(json.dumps({"module":"JainFirst.Unconditional.DiscNonlinear."+m,
+                 "native_depHash":t["depHash"],"facet_receipt":rows,
+                 "target_readiness_only":True,"fresh_theorem_check":False},sort_keys=True))
+          PY
+          SH
+          # +olean native rehash uses installed local bytes only; network namespace has no interfaces.
+          # Pass only the explicitly named environment, never a GitHub token or remote cache service.
+          guard 0 110 "${NET[@]}" \
+            R="$R" PROOF="$PROOF" HOST_NET="$HOST_NET" TAIL="$TAIL" NODAL="$NODAL" \
+            PATH="$OVER/bin:/usr/bin:/bin" LEAN_SYSROOT="$OVER" LEAN="$OVER/bin/lean" \
+            LAKE_OVERRIDE_LEAN=true REAL_LEAN="$SYS/bin/lean" \
+            LAKE_ARTIFACT_CACHE=true LAKE_RESTORE_ARTIFACTS=true LAKE_CACHE_DIR="$R/state/cache/$ABI" \
+            /bin/bash --noprofile --norc "$R/probe.sh"
+          git diff --exit-code HEAD -- JainFirst JainFirst.lean lean-toolchain lakefile.toml lake-manifest.json tools/lean
