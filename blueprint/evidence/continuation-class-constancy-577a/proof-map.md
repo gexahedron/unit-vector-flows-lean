@@ -59,16 +59,48 @@ theorem's complete ancestor set. No graph or status change has yet been made.
 
 ## Verification and limits
 
-Exact-source fresh compilation, exhaustive actual-origin/recursive-axiom audit,
-and independent original-contract and evidence review are required. The audit
-has nine implementation origins and 23 required public heads, including private
-and generated declarations in its recursive axiom scan. These are source scopes;
-actual compiler success and resulting declaration counts remain pending.
+The current hosted candidate is source
+`e2d34d49e85ba37795b5ff025d9334c5fdcfef61`, based on main
+`73f4a0321fc887a325089afa3ddfaa8488099619`.
+[Run 48226490366](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48226490366),
+attempt 1, is queued for its complete fresh check. The exact current ten-root
+source inventory is recorded in `current-proof-checkpoint.json`.
 
-The exact proof source was saved at `647d8755a4e4811a06c4ddab0114c98cdc3bf9b8`;
-hosted run `48206271986`, attempt 1, checks that source. The independent reviews
-and executable artifact checker were saved at
-`02ac70d0b21e670236168008ee17d8d07458c1be` without changing the Lean source.
-No blueprint status promotion is made by these checkpoints. No moving family, relative
-homotopy, continuation index, energy bound, compactification, phase slice or disc
-gluing result is claimed. Any inherited family/label contract remains explicit.
+Topology and the all-nine-case Main attachment compiled in earlier hosted
+attempts. The repaired Consumer, successful fresh ten-root run, exhaustive
+audit and independent complete-artifact review remain pending. Earlier failed
+attempts and their full compiler diagnostics remain preserved; partial success
+does not constitute acceptance.
+
+The audit requires nine actual implementation origins and 23 public heads:
+19 theorems and four definitions. Every originating declaration, including
+private and generated declarations, is scanned recursively, with only
+`propext`, `Classical.choice`, and `Quot.sound` permitted. Complete printed
+types and raw expression trees, declaration kinds/origins/visibility, closed
+types, fresh output companions and exact compiler/source provenance are checked.
+Actual declaration counts remain unknown until successful execution and review.
+
+A lossless audit-format repair removes generated indentation from both complete
+type renderings. Independent exact-diff and primary-source reviews are saved in
+`audit-format-source-review.json`, `audit-format-root-review.json`, and the
+mathematical review. All nine implementation modules, every audit predicate,
+the public inventory, independent checker and artifact bounds remain unchanged.
+The complete outer console is saved separately with its original exit status.
+
+Superseded own runs 48221304845 and 48224765847 received exact-ID/source-guarded
+cancellation requests from
+[controller run 48226743473](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48226743473).
+The controller records the provider's accepted requests and observed states;
+it does not assert immediate terminal cancellation. It selects no peer run.
+
+The unchanged normal blueprint builder passed on this integrated source in
+[run 48226490462](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48226490462).
+This remains a baseline render with our action Open. The integration preserves
+the peer disc-continuity proof, conditional collared area-degree result and its
+dependency reroute. Its 193 disjoint path changes, source checks and exact patch
+inventory are recorded in `integration-main-73f4a032.json` and the paired TSV.
+
+No blueprint status promotion is made by these checkpoints. No moving-family
+construction, relative homotopy, continuation index comparison, energy bound,
+compactification, phase slice, disc gluing, or complete Jain conjecture proof
+is claimed here.
