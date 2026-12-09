@@ -19,7 +19,7 @@ permissions:
 
 # Preserve useful dependency progress even when a newer source revision arrives.
 concurrency:
-  group: continuation-class-constancy-577a-${{ github.ref }}-portable-v1
+  group: continuation-class-constancy-577a-${{ github.ref }}-quiet-v2
   cancel-in-progress: false
 
 jobs:
@@ -84,8 +84,61 @@ jobs:
         id: build
         timeout-minutes: 270
         run: |
+          build_exit=0
           python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
-            --fresh --jobs 1 --memory-mib 10000
+            --fresh --jobs 1 --memory-mib 10000 \
+            > .lean-ci/hosted-console-577a.log 2>&1 || build_exit=$?
+          if ! python3 - "$build_exit" <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import sys
+
+          log = Path(".lean-ci/hosted-console-577a.log")
+          digest = hashlib.sha256()
+          size = 0
+          with log.open("rb") as stream:
+              for block in iter(lambda: stream.read(1024 * 1024), b""):
+                  size += len(block)
+                  digest.update(block)
+          summary = {
+              "schema": "continuation-class-constancy-console-577a/v1",
+              "command": ["python3", "tools/lean/ci.py", "build", "--plan",
+                          ".lean-ci/plan.json", "--fresh", "--jobs", "1",
+                          "--memory-mib", "10000"],
+              "exit_code": int(sys.argv[1]), "path": str(log),
+              "bytes": size, "sha256": digest.hexdigest(),
+              "producer": {key: os.environ.get(key) for key in (
+                  "GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT",
+                  "GITHUB_SHA", "GITHUB_WORKFLOW_SHA", "GITHUB_WORKFLOW_REF",
+                  "GITHUB_REF", "GITHUB_EVENT_NAME", "CHECKED_BASE_SHA")},
+              "scope": "Complete outer ci.py console; original owned evidence is unchanged.",
+          }
+          encoded = json.dumps(summary, sort_keys=True)
+          line = "CONTINUATION_CLASS_BUILD_CONSOLE_577A " + encoded
+          if len(line.encode("utf-8")) > 16 * 1024:
+              raise ValueError("Console summary exceeds its bounded output size")
+          log.with_suffix(".json").write_text(encoded + "\n")
+          print(line, flush=True)
+          if summary["exit_code"] != 0:
+              with log.open("rb") as stream:
+                  stream.seek(max(0, size - 8192))
+                  raw_tail = stream.read(8192)
+              tail = json.dumps({
+                  "kind": "failure-tail", "source_bytes": len(raw_tail),
+                  "encoding": "UTF-8 with invalid bytes replaced; full original bytes are in the artifact.",
+                  "text": raw_tail.decode("utf-8", errors="replace"),
+              }, sort_keys=True)
+              tail_line = "CONTINUATION_CLASS_BUILD_TAIL_577A " + tail
+              if len(tail_line.encode("utf-8")) > 64 * 1024:
+                  raise ValueError("Failure tail exceeds its bounded output size")
+              print(tail_line, flush=True)
+          PY
+          then
+            echo 'CONTINUATION_CLASS_BUILD_CONSOLE_577A {"status":"console-summary-failed","full_log":".lean-ci/hosted-console-577a.log"}'
+          fi
+          exit "$build_exit"
       # This small complete evidence packet is saved before any large cache transfer.
       # A failed incremental build still provides its source, logs and honest status.
       - name: Package complete bounded owned compiler evidence
@@ -108,6 +161,18 @@ jobs:
             .lean-ci/owned-evidence-577a/evidence.sha256
             .lean-ci/owned-evidence-577a/manifest.json
           compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Preserve the complete outer build console separately
+        if: always() && steps.build.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-class-console-577a-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .lean-ci/hosted-console-577a.log
+            .lean-ci/hosted-console-577a.json
+          include-hidden-files: true
+          compression-level: 6
           retention-days: 30
           if-no-files-found: error
       - name: Preserve shared incremental progress after evidence upload
