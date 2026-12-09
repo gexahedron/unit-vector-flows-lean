@@ -77,6 +77,7 @@ theorem exists_nonstationary_component_phase_window
   refine ⟨?_, hz⟩
   constructor <;> dsimp [B] <;> linarith [le_abs_self z.1, neg_le_abs z.1]
 
+include i in
 /-- A nonzero point of the original component in the retained reference
 window yields one normalized physical test in the original fibre, using
 the prescribed frame. The required smoothness is proved from the tube. -/
