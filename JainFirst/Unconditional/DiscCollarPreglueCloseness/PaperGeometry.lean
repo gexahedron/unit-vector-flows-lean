@@ -28,7 +28,8 @@ open scoped ContDiff Manifold Topology
 namespace JainFirst.Unconditional.DiscCollarPreglueCloseness
 
 open Floer Floer.V4 NativeDiscFacePreglue
-  NativeInterface.V2 Pairwise Pairwise.TrineAmbient OrdinaryStage
+  NativeInterface.V2 _root_.JainFirst.Pairwise _root_.JainFirst.Pairwise.TrineAmbient
+  OrdinaryStage
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -58,14 +59,18 @@ theorem ordinaryFibreDisc_area_two_pi
       change (fibreDisc a).disc.area (sphereProductForm (Dart E)) =
         Real.pi * (mixedStageDiscMaslov G φ none (fibreDisc a).disc.relClass : ℝ) at h
       rw [hμ] at h
-      convert h using 1 <;> push_cast <;> ring
+      convert h using 1
+      push_cast
+      ring
   | true =>
       have h := NativeGraphStage.disc_area_eq_pi_mul_maslov G φ s (fibreDisc a).disc
       change mixedStageDiscMaslov G φ (some s) (fibreDisc a).disc.relClass = 2 at hμ
       change (fibreDisc a).disc.area (sphereProductForm (Dart E)) =
         Real.pi * (mixedStageDiscMaslov G φ (some s) (fibreDisc a).disc.relClass : ℝ) at h
       rw [hμ] at h
-      convert h using 1 <;> push_cast <;> ring
+      convert h using 1
+      push_cast
+      ring
 
 /-- Discreteness of the complete original chord-start locus, with no
 restriction to a selected finite subset or to nonempty stages. -/
@@ -75,6 +80,7 @@ theorem ordinaryDisc_chordInitial_discrete :
   let : Finite (chordInitialPoints (P.data s) G.vertexConstraint (edgeStage s)) :=
     Finite.of_equiv (HamiltonianChord (P.data s) G.vertexConstraint (edgeStage s))
       (chordInitialEquiv (P.data s) (sphereProductForm_isSymplectic (Dart E)).isNondegenerate)
+  change IsDiscrete (chordInitialPoints (P.data s) G.vertexConstraint (edgeStage s))
   exact (Set.toFinite _).isDiscrete
 
 end Ordinary
@@ -98,14 +104,18 @@ theorem trineFibreDisc_area_two_pi
       change (fibreDisc a).disc.area trineProductForm =
         Real.pi * (trineNativeBoundaryMaslov false (fibreDisc a).disc.relClass : ℝ) at h
       rw [hμ] at h
-      convert h using 1 <;> push_cast <;> ring
+      convert h using 1
+      push_cast
+      ring
   | true =>
       have h := trineNativeBoundaryDisc_area_eq_pi_mul_maslov true (fibreDisc a).disc
       change trineNativeBoundaryMaslov true (fibreDisc a).disc.relClass = 2 at hμ
       change (fibreDisc a).disc.area trineProductForm =
         Real.pi * (trineNativeBoundaryMaslov true (fibreDisc a).disc.relClass : ℝ) at h
       rw [hμ] at h
-      convert h using 1 <;> push_cast <;> ring
+      convert h using 1
+      push_cast
+      ring
 
 /-- The original admissible local-height range gives the required full
 chord-start discreteness. These are the bounds already used by the paper. -/

@@ -31,7 +31,8 @@ open scoped ContDiff Manifold Topology
 namespace JainFirst.Unconditional.DiscCollarPreglueCloseness
 
 open Floer Floer.V4 Floer.UnaryStrip NativeInterface.V2 NativeDiscFacePreglue
-  DiscNativeConvergence Pairwise Pairwise.TrineAmbient OrdinaryStage
+  DiscNativeConvergence _root_.JainFirst.Pairwise _root_.JainFirst.Pairwise.TrineAmbient
+  OrdinaryStage
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

@@ -60,7 +60,7 @@ theorem locallyUniformOn_of_compact_relativeClosed
 
 private theorem boundaryAffine_zero_eq_sideNode (upper : Bool) (s : ℝ) :
     boundaryAffine upper s 1 0 = sideNode upper + (s : ℂ) := by
-  cases upper <;> simp [boundaryAffine, sideNode, sideTime, add_comm]
+  cases upper <;> simp [boundaryAffine, sideNode, DiscFaceBuildings.sideTime, add_comm]
 
 private theorem boundaryAffine_realProd (upper : Bool) (s ε : ℝ) (z : ℂ) :
     ((boundaryAffine upper s ε z).re, (boundaryAffine upper s ε z).im) =
@@ -111,7 +111,8 @@ theorem nativeWholeSquareClose_of_originalReading
   have hRoot : TendstoLocallyUniformlyOn
       (fun n p ↦ (w n).val.complexMap (p + (reading.node n : ℂ)))
       (chordStationaryStrip D x).complexMap atTop (complexStrip \ {sideNode upper}) := by
-    apply locallyUniformOn_of_compact_relativeClosed hClosed
+    apply locallyUniformOn_of_compact_relativeClosed
+      (U := ({sideNode upper} : Set ℂ)ᶜ) hClosed
     · intro z hz
       exact mem_nhdsWithin_of_mem_nhds (isClosed_singleton.isOpen_compl.mem_nhds hz.2)
     · intro K hK hKS
@@ -121,8 +122,10 @@ theorem nativeWholeSquareClose_of_originalReading
       (complexStrip \ {sideNode upper}) := by
     intro z hz
     refine ⟨?_, ?_⟩
-    · change (z - (node : ℂ)).im ∈ Icc (0 : ℝ) 1
-      simpa only [Complex.sub_im, Complex.ofReal_im, sub_zero] using hz.1
+    · have hzi := hz.1
+      change z.im ∈ Icc (0 : ℝ) 1 at hzi
+      change (z - (node : ℂ)).im ∈ Icc (0 : ℝ) 1
+      simpa only [Complex.sub_im, Complex.ofReal_im, sub_zero] using hzi
     · intro heq
       apply hz.2
       rw [mem_singleton_iff] at heq ⊢
@@ -182,9 +185,10 @@ theorem nativeWholeSquareClose_of_originalReading
       have h := reading.disc_conv.2 K hK (hKS.trans inter_subset_left) q
         (fun z hz ↦ (hKS hz).2) k
       convert h using 1
-      funext n
-      congr 1
-      exact congrArg (fun f ↦ extChartAt I q ∘ f) (hRescaled n)
+      · funext n
+        congr 1
+        exact congrArg (fun f ↦ extChartAt I q ∘ f) (hRescaled n)
+      · rfl
   have hTotal : Tendsto (fun n ↦ (u n).energy) atTop (𝓝 (d.disc.area form)) := by
     simpa only [u, Strip.longitudinalShift_energy] using reading.energy
   exact nativeWholeSquareClose_of_originalMarkedDiscArea hω he he' hj₀ hj₁ hDiscrete

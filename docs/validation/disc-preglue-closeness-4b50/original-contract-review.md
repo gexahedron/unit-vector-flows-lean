@@ -879,3 +879,69 @@ existing gates or a reason to grant acceptance early.
 The original mathematical contract, source-review qualifications and
 Open blueprint status are unchanged. Actual full-type, axiom and artifact
 acceptance awaits the hosted diagnostics.
+
+## Independent review: first hosted failure and proof-only repairs
+
+Reviewed the saved diagnostics from run `48347458635`, attempt 1, and the
+subsequent source repairs without starting Lean. The saved authenticated
+run metadata reports **failure** for PR head
+`e4b027432e4e95819025d6f977e741db3479db73`. The integration metadata identifies
+`f43bc86b48d3f09b4d55e2480b2b83a93583e482` with parents
+`60e808a671e742c07fa49545a5c8bb7c0c133638` and that exact PR head, matching
+the packet's checked source and base. The integration metadata has SHA256
+`8fcc4e56960db4548525e119556235150723e2feedbd2bb2980948ae8fca4d18`.
+
+The 116,912-byte ZIP matches saved artifact `16308216166`, including SHA256
+`f9fc28ceaaf17b6606fb05e621b613ebfd7ea1e42180bee77a522483d34d123a`.
+All 52 packet manifest entries independently matched their recorded sizes
+and hashes. Diagnostic manifest SHA256 is
+`f495762cdc2748096068455c8fec234ff5cdb81abb5681e573ced313fc04ad81`;
+incremental-log SHA256 is
+`86659e17f8a945d9b5f3d9c1e343ae5cea75712c3a2d57f7e96bdbc9755a519e`.
+These checks bind local diagnostic bytes to the supplied authenticated
+metadata; they do not represent a second independent API retrieval.
+
+The common incremental Lake build reported genuine elaboration failures
+in `PaperGeometry` and `OriginalConvergence`. Although support modules,
+including `HalfAnnulus`, the no-neck chain and `PaperNative`, compiled in
+that incremental phase, the fresh gate was never entered. The packet has
+neither `strict-results.json` nor `strict-inherited.json`, and contains no
+successful final audit. Error recovery introduced `sorryAx` into the
+failed original-reading declarations; the unchanged `#guard_msgs`
+correctly rejected that output. Those diagnostics are failure evidence,
+not an accepted proof or an allowed-axiom audit.
+
+The independently reviewed repairs are pinned by these complete hashes:
+
+| Source in `DiscCollarPreglueCloseness` | SHA256 |
+| --- | --- |
+| `OriginalConvergence.lean` | `a4afb155e96b055b16eacdafe6e5baef6e0eb819566f9e3529e1f82042c4331e` |
+| `PaperGeometry.lean` | `9ea7b9a3efc644ba7f267753430e2348d214b217576499503dfa1f942dc1a675` |
+| `PaperApplication.lean` | `da6be3e8ef3f13340c70769c55034f1b9dc60b2a77fbb014a266e786f675c70e` |
+
+Every public and private theorem header in these three files compares
+exactly with its failed-run source. The repairs preserve all hypotheses,
+maps, domains, readings, scales and conclusions:
+
+- `OriginalConvergence` qualifies the existing
+  `DiscFaceBuildings.sideTime`; supplies the explicit complement of the
+  same singleton to the locally-uniform helper; unfolds the same closed
+  `complexStrip` membership before simplifying its imaginary part; and
+  closes the remaining jet-limit equality with `rfl`. Both half-plane
+  definitions in that equality are literally `{z | 0 ≤ z.im}`, and the
+  limit map is the same supplied marked-disc map. Imports and axiom guards
+  are unchanged.
+- `PaperGeometry` changes the discreteness goal to the existing
+  `chordInitialPoints` abbreviation so the already constructed finite
+  instance applies. That abbreviation is the original full intersection
+  carrier; no finiteness hypothesis or stage restriction is added.
+  Explicit sequencing removes the actual unused-tactic warnings in four
+  area calculations without changing their identities.
+- Both paper files qualify the intended `_root_.JainFirst.Pairwise`
+  namespace, removing ambiguity with `Set.Pairwise`.
+
+No mathematical or manuscript mismatch was found in these proof-only
+normalizations. This accepts the repairs at the source-contract level
+only. Their successful elaboration, complete fresh receipts, final public
+types and recursive-axiom evidence remain pending; the blueprint action
+must remain Open until those gates and independent evidence review pass.
