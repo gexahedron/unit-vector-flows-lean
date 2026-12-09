@@ -543,3 +543,28 @@ compiler/configuration/ABI validation, honest producer receipt, fallback
 transport, stock Lake hydration, exact project qualification and fresh owned
 checking are unchanged. The reviewer reran the bootstrap rejection self-test
 successfully. This is transport review only; the full action remains pending.
+
+## Fourth full-run diagnostic: explicit metric instance
+
+Full run
+[48246421794](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48246421794)
+at `8678c7e065a57dea7fd4cb7ecfa28dfe9cdd5fd4` produced eleven fresh passing
+module receipts with stable inputs, including the corrected `MovingGeometry`.
+Only `Main` failed, and seven higher modules were blocked. The provider-bound
+original ZIP has SHA-256
+`54f04a1c989195a4c27f525315c445a9f12018a66e8d50cf146a4839b4702533`.
+The sole original error at `Main.lean:155` reports an unresolved
+`PseudoMetricSpace` metavariable in a bare `dist_nonneg` argument to
+`nlinarith`; its unchanged log is preserved under
+`/tmp/jain-5f89-env/nearby-full-48246421794-logs/`.
+
+The repair instantiates that same nonnegativity theorem explicitly at
+`dist v.map (preglue R)`. The same explicit carrier annotation is used in the
+final `mul_nonneg` argument of the coordinate-state assembly; this second site
+was not a separately reported compiler failure. The inverse-source reviewer
+independently checked the two-site diff against the original error: the radius
+arithmetic, constants, assumptions and public statements are unchanged.
+Repaired `Main.lean` has SHA-256
+`7bb101c59ec1bb4c89490ababaff8312433c02ccf4358c4740dc5acda5104f8d`.
+Fresh compilation of this repair, all higher consumers, the audit and full
+original-artifact acceptance remain pending.

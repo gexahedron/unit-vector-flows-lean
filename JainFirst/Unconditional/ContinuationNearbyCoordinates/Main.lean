@@ -152,10 +152,11 @@ theorem nearbyCoordinates_of_ambientDifference
     have hd : dist v.map (preglue R) < A.radius / (2 * C) :=
       hv.trans_le (min_le_right _ _)
     have hmul := (lt_div_iff₀ (show 0 < 2 * C by positivity)).mp hd
-    nlinarith [dist_nonneg]
+    nlinarith [show 0 ≤ dist v.map (preglue R) from dist_nonneg]
   obtain ⟨y, hyR, hyC, hymap, hyBound, _⟩ := exists_weighted_state_of_coordinates
     Ws.tube hδ v.map ξ hξ hplanes (hMem R (B.start_le.trans hR) v)
-      (fun z hz ↦ hξJet δ z hz) (mul_nonneg hC.le dist_nonneg) hRadius hBound
+      (fun z hz ↦ hξJet δ z hz)
+      (mul_nonneg hC.le (show 0 ≤ dist v.map (preglue R) from dist_nonneg)) hRadius hBound
       (fun z hz ↦ (hRead z hz).2)
   exact ⟨y, hyR, hyC, hymap, hyBound⟩
 
