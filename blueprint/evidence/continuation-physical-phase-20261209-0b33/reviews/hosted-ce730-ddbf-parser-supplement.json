@@ -1,0 +1,74 @@
+{
+  "schema": "continuation-physical-phase-hosted-repeat-diagnostic-review/v1",
+  "source_commit": "ce73073bdc25d88aa01d15118b290220cf660a35",
+  "run_id": 48310952592,
+  "job_id": 148327652844,
+  "conclusion": "failure",
+  "first_compiler_diagnostic": "2026-12-09T13:22:08.7952941Z error: JainFirst/Unconditional/ContinuationPhysicalPhase/NativeProbeContinuity.lean:92:29: Unknown identifier `«IP».prod`",
+  "compiler_diagnostic_lines": [
+    "2026-12-09T13:22:08.7952941Z error: JainFirst/Unconditional/ContinuationPhysicalPhase/NativeProbeContinuity.lean:92:29: Unknown identifier `«IP».prod`",
+    "2026-12-09T13:22:08.7954319Z error: JainFirst/Unconditional/ContinuationPhysicalPhase/NativeProbeContinuity.lean:92:47: Unknown identifier `«IP».prod`",
+    "2026-12-09T13:22:08.7955315Z error: JainFirst/Unconditional/ContinuationPhysicalPhase/NativeProbeContinuity.lean:175:29: Unknown identifier `«IP».prod`",
+    "2026-12-09T13:22:08.7956254Z error: JainFirst/Unconditional/ContinuationPhysicalPhase/NativeProbeContinuity.lean:175:47: Unknown identifier `«IP».prod`",
+    "2026-12-09T13:22:08.7957243Z error: JainFirst/Unconditional/ContinuationPhysicalPhase/NativeProbeContinuity.lean:209:5: Unknown identifier `continuousOn_aligned_source_probe_of_native`",
+    "2026-12-09T13:22:08.7958154Z error: JainFirst/Unconditional/ContinuationPhysicalPhase/NativeProbeContinuity.lean:235:29: Unknown identifier `«IP».prod`",
+    "2026-12-09T13:22:08.7960563Z error: JainFirst/Unconditional/ContinuationPhysicalPhase/NativeProbeContinuity.lean:235:47: Unknown identifier `«IP».prod`",
+    "2026-12-09T13:22:08.7961443Z error: JainFirst/Unconditional/ContinuationPhysicalPhase/NativeProbeContinuity.lean:266:10: Unknown identifier `continuousOn_aligned_source_probe_of_native`"
+  ],
+  "full_job_log_sha256": "25dc70fec4da22848ee8b17c282e85349b1cf88ef3e1bb5fbadd4523a590e0b4",
+  "artifact_metadata": {
+    "id": 16291560049,
+    "name": "continuation-native-core-0b33-48310952592-1",
+    "bytes": 48871,
+    "sha256": "84de925460701c9228f899a64ebcbbe92befbef971608ef6097328699772cb93"
+  },
+  "artifact_downloaded_or_independently_unpacked": false,
+  "previous_same_diagnostic_preservation": {
+    "source_commit": "8eb785856943f7305af853048e46f201f470b0cd",
+    "review_commit": "cabcfb89f6c59a2736d46e993045d10c99394902",
+    "path": "blueprint/evidence/continuation-physical-phase-20261209-0b33/hosted-native-core-48309212173/"
+  },
+  "restored_cache_key": "phase-0b33-46bc52e7df9951794fac271d46a5013a-native-core-8eb785856943f7305af853048e46f201f470b0cd-1",
+  "saved_cache_key": "phase-0b33-46bc52e7df9951794fac271d46a5013a-native-core-ce73073bdc25d88aa01d15118b290220cf660a35-1",
+  "stopped_stage": "incremental-build-before-fresh-roots-and-audit",
+  "complete_fresh_receipts": false,
+  "full_action_acceptance": false,
+  "parser_repair_review": {
+    "source_commit": "ddbf6036f62f3bbdb49599f3d64e884da8930487",
+    "compared_from": "ce73073bdc25d88aa01d15118b290220cf660a35",
+    "commit_count": 1,
+    "files": [
+      {
+        "path": "JainFirst/Unconditional/ContinuationPhysicalPhase/CompactReference.lean",
+        "blob": "c45b3d80e8a13603affea043d5a28030c1a313f9",
+        "additions": 4,
+        "deletions": 4,
+        "patch": "@@ -48,8 +48,8 @@ variable {D : Type} [Fintype D]\n \n local notation \"Fibre\" => (D → EuclideanSpace ℝ (Fin 2))\n local notation \"Iₛ\" => sphereProductModel D\n-local notation \"I₀\" => IP.prod 𝓘(ℝ, Fibre)\n-local notation \"I₁\" => IP.prod Iₛ\n+local notation \"I₀\" => (IP).prod 𝓘(ℝ, Fibre)\n+local notation \"I₁\" => (IP).prod Iₛ\n \n section Negative\n \n@@ -85,7 +85,7 @@ theorem exists_negative_compact_physical_reference (hu : u.Nonstationary) :\n           (∫ z, J.cutoff z * J.covector\n             ((T.frames R₀ hR₀).tube.frame 0 (negativeEndPoint R₀ z)\n               (mfderiv IP Iₛ (stripMap u.map) z (1, 0)))) = 1 ∧\n-          ContMDiffOn IP (Iₛ.prod 𝓘(ℝ, Fibre →L[ℝ] ℝ)) ∞\n+          ContMDiffOn IP ((Iₛ).prod 𝓘(ℝ, Fibre →L[ℝ] ℝ)) ∞\n             (fun z ↦ (⟨stripMap u.map z,\n               referencePhaseCovector (T.frames R₀ hR₀).tube (negativeEndPoint R₀) J z⟩ :\n                 CotangentBundle Iₛ (D → UnitSphere))) openStrip ∧\n@@ -154,7 +154,7 @@ theorem exists_positive_compact_physical_reference (hu : u.Nonstationary) :\n           (∫ z, J.cutoff z * J.covector\n             ((T.frames R₀ hR₀).tube.frame 0 (positiveEndPoint R₀ z)\n               (mfderiv IP Iₛ (stripMap u.map) z (1, 0)))) = 1 ∧\n-          ContMDiffOn IP (Iₛ.prod 𝓘(ℝ, Fibre →L[ℝ] ℝ)) ∞\n+          ContMDiffOn IP ((Iₛ).prod 𝓘(ℝ, Fibre →L[ℝ] ℝ)) ∞\n             (fun z ↦ (⟨stripMap u.map z,\n               referencePhaseCovector (T.frames R₀ hR₀).tube (positiveEndPoint R₀) J z⟩ :\n                 CotangentBundle Iₛ (D → UnitSphere))) openStrip ∧"
+      },
+      {
+        "path": "JainFirst/Unconditional/ContinuationPhysicalPhase/MovingReference.lean",
+        "blob": "6142fb0381e55e9e2443348d78283c64e7df6945",
+        "additions": 4,
+        "deletions": 4,
+        "patch": "@@ -50,8 +50,8 @@ local notation \"IM\" => (ModelWithCorners.prod\n   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))\n     (sphereProductModel D))\n local notation \"Fibre\" => ((ℂ × (Plane × Plane)) × (D → Plane))\n-local notation \"I₀\" => IP.prod 𝓘(ℝ, Fibre)\n-local notation \"I₁\" => IP.prod IM\n+local notation \"I₀\" => (IP).prod 𝓘(ℝ, Fibre)\n+local notation \"I₁\" => (IP).prod IM\n \n variable {rW : ℝ} {hrW : 0 < rW} {W : NativeCylindricalTestWindow hrW}\n   {forward : Bool}\n@@ -97,7 +97,7 @@ theorem exists_negative_moving_physical_reference (hu : u.Nonstationary) :\n           (∫ z, J.cutoff z * J.covector\n             ((T.frames R₀ hR₀).tube.frame 0 (negativeEndPoint R₀ z)\n               (mfderiv IP IM (stripMap u.map) z (1, 0)))) = 1 ∧\n-          ContMDiffOn IP (IM.prod 𝓘(ℝ, Fibre →L[ℝ] ℝ)) ∞\n+          ContMDiffOn IP ((IM).prod 𝓘(ℝ, Fibre →L[ℝ] ℝ)) ∞\n             (fun z ↦ (⟨stripMap u.map z,\n               referencePhaseCovector (T.frames R₀ hR₀).tube (negativeEndPoint R₀) J z⟩ :\n                 CotangentBundle IM Target)) openStrip ∧\n@@ -166,7 +166,7 @@ theorem exists_positive_moving_physical_reference (hu : u.Nonstationary) :\n           (∫ z, J.cutoff z * J.covector\n             ((T.frames R₀ hR₀).tube.frame 0 (positiveEndPoint R₀ z)\n               (mfderiv IP IM (stripMap u.map) z (1, 0)))) = 1 ∧\n-          ContMDiffOn IP (IM.prod 𝓘(ℝ, Fibre →L[ℝ] ℝ)) ∞\n+          ContMDiffOn IP ((IM).prod 𝓘(ℝ, Fibre →L[ℝ] ℝ)) ∞\n             (fun z ↦ (⟨stripMap u.map z,\n               referencePhaseCovector (T.frames R₀ hR₀).tube (positiveEndPoint R₀) J z⟩ :\n                 CotangentBundle IM Target)) openStrip ∧"
+      },
+      {
+        "path": "JainFirst/Unconditional/ContinuationPhysicalPhase/NativeProbeContinuity.lean",
+        "blob": "e590a1fb678cdbfdef0f2bd94aa2cbbea4fa9262",
+        "additions": 3,
+        "deletions": 3,
+        "patch": "@@ -89,7 +89,7 @@ The chart is fixed and its original full-radius source is preserved. -/\n theorem continuousOn_aligned_source_probe_of_native\n     {planes₀ : Bool → ℝ → Submodule ℝ E}\n     (S : SpatialStripTube I (M := M) δ planes₀)\n-    (C : PartialDiffeomorph (IP.prod 𝓘(ℝ, E)) (IP.prod I)\n+    (C : PartialDiffeomorph ((IP).prod 𝓘(ℝ, E)) ((IP).prod I)\n       (Point × E) (Point × M) ∞)\n     (hsource : C.source = openStrip ×ˢ ball (0 : E) S.radius)\n     (hgraph : (C : Point × E → Point × M) =\n@@ -172,7 +172,7 @@ contract or change the selected family. -/\n theorem continuousAt_alignment_of_local_native\n     {planes₀ : Bool → ℝ → Submodule ℝ E}\n     (S : SpatialStripTube I (M := M) δ planes₀)\n-    (C : PartialDiffeomorph (IP.prod 𝓘(ℝ, E)) (IP.prod I)\n+    (C : PartialDiffeomorph ((IP).prod 𝓘(ℝ, E)) ((IP).prod I)\n       (Point × E) (Point × M) ∞)\n     (hsource : C.source = openStrip ×ˢ ball (0 : E) S.radius)\n     (hgraph : (C : Point × E → Point × M) =\n@@ -232,7 +232,7 @@ point and does not assume continuity of any retained feature family. -/\n theorem continuousOn_alignment_of_native\n     {planes₀ : Bool → ℝ → Submodule ℝ E}\n     (S : SpatialStripTube I (M := M) δ planes₀)\n-    (C : PartialDiffeomorph (IP.prod 𝓘(ℝ, E)) (IP.prod I)\n+    (C : PartialDiffeomorph ((IP).prod 𝓘(ℝ, E)) ((IP).prod I)\n       (Point × E) (Point × M) ∞)\n     (hsource : C.source = openStrip ×ˢ ball (0 : E) S.radius)\n     (hgraph : (C : Point × E → Point × M) ="
+      },
+      {
+        "path": "JainFirst/Unconditional/ContinuationPhysicalPhase/ReferencePhase.lean",
+        "blob": "be3bbd587b24b8f1ee9cad821c26f158245f9770",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "@@ -50,7 +50,7 @@ structure OriginalReferencePhase\n   anchor_mem : anchor ∈ componentPhaseWindow width\n   test : InteriorPhaseTest E\n   test_support : tsupport test.cutoff ⊆ componentPhaseWindow width\n-  chart : PartialDiffeomorph (IP.prod 𝓘(ℝ, E)) (IP.prod I)\n+  chart : PartialDiffeomorph ((IP).prod 𝓘(ℝ, E)) ((IP).prod I)\n     (Point × E) (Point × M) ∞\n   chart_source : chart.source = openStrip ×ˢ ball (0 : E) S.radius\n   chart_graph : (chart : Point × E → Point × M) = augmentedTube S"
+      }
+    ],
+    "conclusion": "All four source diffs only parenthesize local model-with-corners notation before `.prod`. This repairs identifier parsing while preserving the intended product model expressions. No additional hypotheses, theorem conclusions, imports or proof body changes appear.",
+    "compiler_validation": "pending separate exact-source run 48311712103",
+    "mathematics_acceptance": "source-level narrow equivalence review only"
+  }
+}
