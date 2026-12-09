@@ -81,6 +81,7 @@ variable
     (fun _ ↦ range j₁) input output}
   (A : MovingReferenceReadout W forward j₀ j₁ K₀ T₀ u δ)
 
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- Both original complete chord paths hold for every state at every neck. -/
 theorem MovingReferenceReadout.relativeTube_ends
     (T : ℝ) (b : StripW1p δ A.planes 4) (t : ChordInterval) :
@@ -89,6 +90,7 @@ theorem MovingReferenceReadout.relativeTube_ends
   have h := relativeMovingTube_chords W forward A.tube T₀ T b t
   exact ⟨h.1.trans (A.ends b t).1, h.2.trans (A.ends b t).2⟩
 
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- The same regional state has the original prescribed moving tracks at
 that geometric parameter, including the fixed opposite boundary. -/
 theorem MovingReferenceReadout.relativeTube_sides
@@ -102,6 +104,7 @@ theorem MovingReferenceReadout.relativeTube_sides
   rw [relativeMovingTube_upper]
   exact (A.sides b hb s).2
 
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₁ ∞ N₁] in
 /-- The lower physical frame reads the exact tangent of the original
 relative boundary, after both actual chart motions are composed. -/
 theorem MovingReferenceReadout.relativeTube_lower_tangent
@@ -121,8 +124,9 @@ theorem MovingReferenceReadout.relativeTube_lower_tangent
     (relativeContinuationTubeGauge W forward T₀ T)
     (A.tube.core_subset_region hb) hz (A.planes false s) B hB (A.lower_tangent b hb s) v
   have hC : chordParameter (0 : ℝ) = chordStart := Subtype.ext (by norm_num [projIcc])
-  simpa only [hC, B, referenceBraneImage_cocycle W forward] using h
+  simpa only [relativeMovingTube, hC, B, referenceBraneImage_cocycle W forward] using h
 
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] in
 /-- The upper tangent is transported by the same genuine inverse frame;
 the actual upper physical track remains unchanged. -/
 theorem MovingReferenceReadout.relativeTube_upper_tangent
@@ -142,6 +146,6 @@ theorem MovingReferenceReadout.relativeTube_upper_tangent
     (relativeContinuationTubeGauge W forward T₀ T)
     (A.tube.core_subset_region hb) hz (A.planes true s) B hB (A.upper_tangent b hb s) v
   have hC : chordParameter (1 : ℝ) = chordFinish := Subtype.ext (by norm_num [projIcc])
-  simpa only [hC, B, referenceBraneImage_cocycle W forward] using h
+  simpa only [relativeMovingTube, hC, B, referenceBraneImage_cocycle W forward] using h
 
 end JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference

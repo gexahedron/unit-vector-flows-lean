@@ -66,6 +66,7 @@ variable {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR) (forward : 
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
+include hform in
 /-- Construct the full moving G/F data from the same reference physical
 readout.  The reference domain, radius and original weight are unchanged;
 the actual native formulas hold throughout a neighborhood of the original
@@ -139,7 +140,7 @@ theorem moving_coefficients_of_retained_readout
     have hzC : z ∈ Floer.closedStrip := Ioo_subset_Icc_self hz
     have hI : Injective (Coefficients.jointVertical q (p, χ z, x)) := by
       have hBgz : background z ∈ U := hBg (subset_closure (mem_range_self z))
-      have h := (hDom p ⟨hBgz, hx⟩).1
+      have h := (hDom p (v := (background z, x)) ⟨hBgz, hx⟩).1
       simpa only [hJet z hzC] using h
     have hTail : (D p).ExactOnStripData A (sourceTails (|T₀| + 2)) :=
       moving_exact_local_tails Kplus Kminus bplus bminus T₀ hp p.2
