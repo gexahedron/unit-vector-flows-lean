@@ -16,7 +16,7 @@ trace planes and value reader are the original ones.
 @[expose] public noncomputable section
 
 open Function Manifold MeasureTheory Metric Set
-open scoped ContDiff ENNReal Manifold Topology
+open scoped BigOperators ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationPhysicalPhase
 
