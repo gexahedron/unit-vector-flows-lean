@@ -1,0 +1,131 @@
+name: Disc finite energy scoped check 400c
+
+on:
+  push:
+    branches: [codex/disc-finite-energy-check-20261209-400c]
+    paths:
+      - 'ci/lean/checks/disc-finite-energy-400c.json'
+      - 'tools/lean/disc_finite_energy_evidence_400c.py'
+      - '.github/workflows/disc-finite-energy-check-400c.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: disc-finite-energy-400c-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  scoped-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      PROOF_SHA: 36c6748272f1176ec4a1c34f44fe8f2ff0125723
+      CONTRIBUTION: ci/lean/contributions/disc-finite-energy-20261209-400c.json
+    defaults:
+      run:
+        working-directory: proof
+    steps:
+      - name: Checkout the executing evidence controller
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/disc-finite-energy-check-400c.yml
+            /tools/lean/disc_finite_energy_evidence_400c.py
+            /ci/lean/checks/disc-finite-energy-400c.json
+      - name: Checkout the exact reviewed proof
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PROOF_SHA }}
+          path: proof
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /JainFirst/
+            /JainFirst.lean
+            /lean-toolchain
+            /lakefile.toml
+            /lake-manifest.json
+            /tools/lean/ci.py
+            /tools/lean/lean_gate.py
+            /ci/lean/contributions/disc-finite-energy-20261209-400c.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the exact proof and unchanged build helpers
+        run: python3 ../controller/tools/lean/disc_finite_energy_evidence_400c.py verify
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Compute the standard compatible cache key
+        id: cache-key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Plan exactly the six implementation roots and exhaustive audit
+        id: plan
+        run: |
+          python3 tools/lean/ci.py plan --contribution "$CONTRIBUTION"
+          python3 ../controller/tools/lean/disc_finite_energy_evidence_400c.py plan
+      - name: Restore compatible incremental progress from this lane or main
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: proof/.lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-disc-finite-energy-400c-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: |
+            lean-v1-${{ steps.cache-key.outputs.key }}-disc-finite-energy-400c-
+            lean-v1-${{ steps.cache-key.outputs.key }}-
+      - name: Restore locked package sources and official mathlib cache
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Record immutable proof, dependency-source and runtime inputs
+        id: before
+        run: python3 ../controller/tools/lean/disc_finite_energy_evidence_400c.py before
+      - name: Native incremental dependencies and all seven fresh roots
+        id: build
+        timeout-minutes: 270
+        run: |
+          python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
+            --fresh --jobs 1 --memory-mib 10000
+      - name: Recheck all recorded immutable inputs
+        id: after
+        if: always() && steps.before.outcome == 'success'
+        run: python3 ../controller/tools/lean/disc_finite_energy_evidence_400c.py after
+      - name: Package complete original scoped compiler evidence
+        id: evidence
+        if: always() && steps.plan.outcome == 'success' && steps.build.outcome != 'skipped'
+        env:
+          RESTORED_CACHE_KEY: ${{ steps.cache.outputs.cache-matched-key }}
+          PLANNED_CACHE_KEY: lean-v1-${{ steps.cache-key.outputs.key }}-disc-finite-energy-400c-${{ github.sha }}-${{ github.run_attempt }}
+        run: python3 ../controller/tools/lean/disc_finite_energy_evidence_400c.py pack
+      - name: Upload original scoped evidence before large cache transfers
+        if: always() && steps.evidence.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-finite-energy-400c-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            proof/.lean-ci/owned-evidence-400c/evidence.tar.gz
+            proof/.lean-ci/owned-evidence-400c/evidence.sha256
+            proof/.lean-ci/owned-evidence-400c/manifest.json
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Save compatible incremental progress after original evidence
+        if: always() && steps.cache-key.outcome == 'success' && steps.build.outcome != 'skipped'
+        uses: actions/cache/save@v4
+        with:
+          path: proof/.lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-disc-finite-energy-400c-${{ github.sha }}-${{ github.run_attempt }}
