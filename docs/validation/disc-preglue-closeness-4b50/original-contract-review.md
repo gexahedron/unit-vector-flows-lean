@@ -169,15 +169,60 @@ checked; a source proof alone does not close it.
 
 ## Manuscript correspondence
 
-The active reference locates this obligation in
-`paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex`, Section 3
-(`sec:intersection`, `eq:pair-square`). That argument identifies the ends of
-the one-dimensional strip moduli space with broken strips and Maslov-two
-discs. Global comparison to the same disc preglue is an analytic input to the
-inverse-gluing/collar-coverage part of that assertion. The reviewed result
-does not by itself prove a nonlinear correction, inverse uniqueness, a collar
-homeomorphism, or the boundary count identity, and those separate actions
-retain their scope and owners.
+The actual manuscript source is
+`paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex`, SHA256
+`f9470e810fc88096b03d4a6e4e86abea79eeea6d6ed021d31e6a8ecf64956e2e`.
+The same file bytes were read again at source commit
+`187ee9cf00b4e0de39a37e07fda7e50c0c30a8d3`. The line locations below refer
+to those pinned bytes. Labels, rather than a new manuscript lemma name,
+identify the mathematical context.
+
+| Actual manuscript passage | Correspondence of this formalization |
+| --- | --- |
+| Lines 716–738, `eq:closed-labelled-area` and `eq:relative-index-area` | The paper fixes monotonicity constant pi and compares indices with the same asymptotic operators. The formal application identifies the area of its literal Maslov-two fibre disc as `2 * Real.pi`; it does not introduce an unrelated energy constant. |
+| Lines 740–768, the fixed-boundary paragraph and `eq:fixed-boundary-structures` | The paper fixes the boundary almost complex structures and the marked Maslov-two disc problems, including both strip boundaries. The theorem preserves the actual ordinary/trine datum, boundary side, chord and attached marked disc. It never substitutes a disc for another boundary structure. |
+| Lines 780–795, `eq:pair-square` | The paper states that the ends of the one-dimensional strip moduli space are broken strips and Maslov-two discs on either boundary, and that gluing multiplies weights. The reviewed action supplies a global analytic comparison needed on the Maslov-two disc side of that compactification and gluing statement. |
+| Lines 814–832, `eq:fixed-index-energy` and its following discussion | The paper uses a common fixed-index energy, bounded-energy compactness and asymptotic estimates. The formal proof uses the native reading's actual total-energy limit, derives the original sequence's no-neck energy capture, and then controls both entire chord tails. It does not infer uniform closeness from compact-subset convergence alone. |
+| Lines 2616–2655, “Four constant chords,” `lem:local-clean-circle` | The paper explicitly assumes `0 < ε < π`, proves that the height datum has exactly four constant chords, and proves their nondegeneracy. The trine application uses that same admissible range and the established full chord-start discreteness. These bounds are not an extra restriction introduced to rescue the new argument. |
+
+The manuscript does not state the global preglue-comparison limit as a
+separate lemma. It states the compactification/gluing boundary result within
+its use of monotone Floer theory. This action is a detailed analytic
+foundation for that assertion. The local four-chord lemma supplies actual
+geometric end information for the local datum; this action does not claim
+to reprove the entire lemma or its two symmetry identities.
+
+More precisely, suppose an original sequence converges to the designated
+stationary component with one attached Maslov-two disc, in the retained
+native translations and rescalings. For every fixed insertion node, the
+theorem proves that the supremum distance on the complete compactified
+square between the translated original strip and the published preglue of
+that same disc at the corresponding scale tends to zero. The disc core,
+insertion neck, body, both infinite tails and compactified boundary values
+are all part of this one conclusion. The ordinary application includes
+every stage, including the empty stage, and the local application includes
+both original trine/equator boundary sides.
+
+That conclusion is one analytic step toward recognizing an arbitrary
+convergent strip as a member of the chosen corrected gluing family. The
+following obligations remain separate from this theorem:
+
+| Separate action or group | Additional mathematical content not proved by the comparison theorem |
+| --- | --- |
+| `face-pregluing--disc-slice-inverse` | Construct the actual physical normalizations, their closed kernel in the retained source, and uniformly bounded inverses of the restricted original derivative. |
+| `face-pregluing--disc-coherent-corrections` and its recovery actions | Construct one coherent family of zeros of the actual retained equation, then establish smoothness, the physical equation and finite energy of those same corrected maps. |
+| `collar-coverage--disc-slice-normalization` | Choose translations and scales satisfying the retained normalization while preserving the original convergence. The comparison theorem accepts the relevant reading; it does not construct this normalization. |
+| `collar-coverage--disc-slice-coordinates` and `collar-coverage--disc-slice-closeness` | Recover states in the actual completed source whose literal tube maps are the nearby original strips, and place these states in the retained normalization subspace. Supremum distance by itself is not a weighted source-norm estimate. |
+| `collar-coverage--disc-value-uniqueness` and `collar-coverage--disc-coverage` | Identify these small-valued sliced zeros with the same coherent corrections and prove that all sufficiently close original strips belong to the chosen gluing family. |
+| `collar-coverage--disc-collar` and its convergence/Sobolev actions | Establish the quotient collar, its injectivity and topology, its native convergence equivalence, and its actual Sobolev realization. |
+
+The broken-strip boundary, multiplication of weights, exclusion of other
+boundary configurations, and final finite boundary count also require their
+own established arguments. Neither `eq:pair-square` itself nor the
+continuation and Hamiltonian-invariance assertions at lines 796–812 are
+conclusions of this contribution. No inconsistency between the reviewed
+comparison theorem and the cited manuscript passages was found, so no paper
+edit is called for by this source review.
 
 ## Pinned baseline source identity
 
@@ -377,3 +422,42 @@ for provenance.
 | `JainFirst/Pairwise/TrineHeightCriticalClassShell.lean` | `1ed7334f9865fd4ae05bbcc716c086d7740b0738361e9fcc027fb0763aec96b8` |
 | `JainFirst/Pairwise/TrineHeightCriticalClassMeanValue.lean` | `ec782197f76b3984b458cb85fdfc3e42648eb4ed1ff4ae6161fb787da07e3b6d` |
 | `JainFirst/Pairwise/NativeSelectedStageFirstDiscNeckCoordinates.lean` | `c1a064dc3fc49398631c3b10245a023784c59d7608f441a85fe8c81f116d42bf` |
+
+## Source-review addendum: direct area dependencies
+
+At source commit `187ee9cf00b4e0de39a37e07fda7e50c0c30a8d3`,
+`PaperGeometry.lean` uses the direct original area theorems instead of
+importing the native-convergence carrier merely to reach the `stage_area`
+and `trine_area` wrappers. This dependency reduction was reviewed against
+the wrapper bodies in `DiscNativeConvergence/Families.lean`:
+
+- The ordinary lower side calls
+  `GraphCoefficients.graphVertexDisc_area_eq_pi_nativeMaslov`, exactly the
+  theorem used by the `none` branch of `stage_area`.
+- The ordinary upper side calls
+  `NativeGraphStage.disc_area_eq_pi_mul_maslov`, exactly the theorem used by
+  the `some s` branch of `stage_area`.
+- Each trine side calls
+  `trineNativeBoundaryDisc_area_eq_pi_mul_maslov`, exactly the theorem used
+  by the corresponding branch of `trine_area`.
+
+These are identities for the original smooth disc and its actual native
+Maslov index, before imposing holomorphicity. They have no additional
+regularity, energy, normalization or nonempty-stage premise. The remaining
+substitution of `fibreDisc_maslov` and the arithmetic are unchanged. All four
+theorem headers in `PaperGeometry.lean` and both theorem headers in
+`PaperApplication.lean` compare exactly with the previously reviewed
+headers. `PaperApplication.lean` now imports the retained native-convergence
+carrier explicitly; its original-reading applications are unchanged.
+
+This source change therefore preserves the prior mathematical contract.
+The fresh strict build and exhaustive exported-declaration/axiom evidence
+are still separate from this source-only review.
+
+| Source | SHA256 at this review |
+| --- | --- |
+| `JainFirst/Unconditional/DiscCollarPreglueCloseness/PaperGeometry.lean` | `68c75aebed99466fb7eaebb0eab020e2c26ddb9ea7e274483105639dca0be9f3` |
+| `JainFirst/Unconditional/DiscCollarPreglueCloseness/PaperApplication.lean` | `3ef27dba9540cccc7b46ab71b6c3d7951b478306701c2adb8af29a0553447fb1` |
+| `JainFirst/Pairwise/GraphVertexNativeEnergy.lean` | `25e156d9fd370deef875b859bfe7102424859aa1996a3edb332f8a346392d761` |
+| `JainFirst/Pairwise/GraphStageNativeMaslov.lean` | `49c9ed44ed3628d4ae6d0459e54ac18256446a136fc3043c14498c6bf3d5deb1` |
+| `JainFirst/Pairwise/TrineHeightCriticalDiscIndex.lean` | `1abe2ae0e55ab1b32324eafb0ff36bc231d687b28393227e52a0e6df3899714e` |
