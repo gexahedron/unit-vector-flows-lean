@@ -86,8 +86,11 @@ jobs:
         id: build
         timeout-minutes: 270
         run: |
-          python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
-            --jobs 1 --memory-mib 10000 --fresh
+          # Let the common driver stop its child groups and write interrupted progress
+          # before the runner's hard step timeout; leave time for cache/evidence saving.
+          timeout --signal=TERM --kill-after=90s 245m \
+            python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
+              --jobs 1 --memory-mib 10000 --fresh
       - name: Preserve compatible progress after successful or failed proofs
         if: always() && steps.build.outcome != 'skipped' && steps.cache-key.outcome == 'success'
         uses: actions/cache/save@v4
