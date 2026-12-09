@@ -1124,3 +1124,111 @@ preserves the full punctured domain, original convergence and selected
 data. Public/private theorem headers, imports and axiom guards are
 unchanged. The repair is accepted at source-contract level only;
 successful elaboration and all final acceptance gates remain pending.
+
+## Narrow source compatibility of the tested second repair integration
+
+The actual local Git object for tested integration
+`688b25f4e28272dc2d6adef0a54ae4b06685c415` was independently read after the
+root fetched it. Its tree is `00540246e61318fe3a746296c45bc153a003fcc1` and
+its two parents are exactly main `b93f2127ba0af9d8d678be5d6c0066e0428a0a08`
+and proof head `75848a3834d2d4a05e0692eb02020749a021d1cc`. All 48 exported
+source/control entries in that run's packet match the exact integration's
+Git bytes; all 37 owned Lean sources also equal the proof head's bytes.
+The packet plan SHA256 is
+`d07622b9a297986869182763fbca9d6479aa202dc9a230c580c28e438bbe9bb2`.
+
+Compared with that proof head, the integration's only Lean/configuration/
+checker/workflow differences are the main-side additions
+`NativeDiscFacePreglueCutoffClass.lean`,
+`DiscSpliceCutoffLongNeckOldStripBackwardAmbientVariation.lean`, and the
+separate 4210 metadata-publisher workflow/script. No tracked Lean source
+at the original baseline, proof head or main refers to either added module
+name, so those additions cannot enter this contribution's import closure.
+The 4210 workflow is restricted to its own publication branch. All three
+Lake/toolchain configurations, the common checker and gate, and `AGENTS.md`
+are byte-identical across the tested integration, proof head and main.
+Conversely, the integration's proof/control differences from main are
+exactly this lane's declared implementation repairs/additions, scoped
+workflow, manifest and evidence/verifier scripts; the archived constructor
+source remains outside the owned roots.
+
+This establishes that precise source compatibility only. The run failed
+before fresh checking, and the later `96efd3dc...` normalization repair is
+not part of its tested source. Neither compilation acceptance nor any
+claim about an unobserved later integration follows from this comparison.
+
+## Prepared publication helper — source review only
+
+Prepared `tools/lean/disc_preglue_closeness_metadata_4b50.py`, SHA256
+`6adf1610e3bef874fafd005835ddaa724fcf2e223edcd5f950d5e37a3564e1ca`.
+It has not been run, including its check-only mode. Python `ast.parse` and
+`compile` validated syntax without executing the helper, builder or Lean.
+The root independently read the complete helper and identified a header
+legend whitespace mismatch; that was corrected to reproduce the unchanged
+builder's four leading spaces on the first legend span as well as later
+spans. Real publication validation remains pending.
+
+The helper consumes an explicitly hashed record with schema
+`jain-disc-preglue-closeness-contract-acceptance-4b50/v1`, separate completed
+mathematical/evidence reviews, and the exact complete successful hosted
+verifier report. It neither creates acceptance nor offers a fixture or
+override. The accepted `compatibility_base_commit` must equal the explicit
+publication base. The tested integration and its actual Git parents,
+proof head, owned sources, full public-type hashes, six original definition
+hash pairs, actual audit totals, controls and review hashes must agree.
+All current imported project sources are compared with the tested Git
+objects; pinned Lake configuration controls the external package versions.
+This source check makes no claim to rehash omitted borrowed binaries.
+
+Only generic token-span JSON, file and XML helpers are imported from the
+unchanged peer publisher, pinned to SHA256
+`ef2f81dc2a6c4e8ab7ef4466458fd73697ac960faedee96152e24f87d13a6a5b`.
+No peer constant, action identity or acceptance routine is modified or
+reused. The three target fields are edited individually, preserving every
+other original target field's raw JSON bytes, every peer node, complete
+header metadata, catalogue `sourceEvidence`, peer source reviews and
+existing fingerprints. Audit totals and declaration pointers come from the
+accepted inventories rather than fabricated completion counts.
+
+The normal builder is the sole renderer. Its permitted target eligibility
+change is checked as exactly `"true"` to `"false"`, together with the
+expected status colors, width and tooltip. All arrows, peer node styles,
+geometry, reference bindings and frozen/history files must remain equal.
+The header must equal the preserved template with only its computed legend
+updated. Exact source and control stability is checked throughout; the
+intentional milestones mutation is checked by explicit original-contract,
+field-span and rendered-payload comparisons rather than the source
+scanner's unchanged-file stamp. Failures after mutation restore the three
+metadata inputs and the builder's output files. No commit, remote action,
+Git fetch, Lean invocation or acceptance publication is performed by this
+helper.
+
+## Independent review: original ordinary-brane instance exposure
+
+Run `48354811271`, attempt 1, checked integration
+`9e24827c3fffe0add804216e941a5cb82273eb1d`, with actual base
+`1cc4852ed86988042eb290774ae8145a999b4b0b` and proof head
+`be7d3c65035138d09ec9286a28bb23ddc01a4788`. Its inspected incremental log
+records a clean `OriginalConvergence` compilation in 8.5 seconds, including
+the unchanged guards. The only remaining diagnostic is the ordinary paper
+application's instance lookup for
+`(graphBranes G φ Floer.V2.Label.vertex).model.Boundaryless`. The build
+stopped before the fresh strict phase and exhaustive audit.
+
+The subsequent `PaperApplication.lean` source has SHA256
+`2412c80beae83c7928c0b3d89ce054e12c77b8cbc986772f2d5a05a6c8b93912`.
+It introduces three local proof instances for that same original vertex
+brane. Its definition in `NativeInterface/V2/Application.lean` has exactly
+the displayed Pi model and carrier `V → TrineLevel`, so the explicit
+`inferInstanceAs` calls expose its existing boundaryless and compact
+instances. `Floer.V4.graphBranes_valid.1` provides the existing manifold
+instance; the underlying `TrineLevel` compactness is already proved in
+`TrineLagrangian.lean`. The boundaryless/manifold construction agrees with
+the existing `ContinuationChordEnds/Paper.lean` adapter.
+
+Both public theorem headers and all imports compare exactly with the
+failed packet's source. No hypothesis, original brane/model, disc, map,
+reading, scale or stage restriction changes; the empty ordinary stage
+remains included. This accepts the instance exposure at source-contract
+level only. The new paper application, complete fresh receipts and actual
+full-type/recursive-axiom audit still require successful checked evidence.
