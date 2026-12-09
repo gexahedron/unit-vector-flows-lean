@@ -1,0 +1,176 @@
+{
+  "schema": "continuation-equation-continuity-independent-retention-strengthening-review-830f/v1",
+  "reviewer": "/root/gap_scout",
+  "author": "/root/equation_transport",
+  "base_head": "36b150cad95f67da2dd14a0b91942531d300764c",
+  "status": "source-level review passed; scratch candidates only; no Lean, application, or proof acceptance",
+  "provenance": "Root proposed this exact retention strengthening following the manuscript/consumer boundary reviews. Equation peer authored the Lean candidate and root authored the documentation candidate. This reviewer independently read their exact diffs, existing proofs and retained choice chain, reconstructed the four permitted Lean edits, and checked the direct-name consumer uses. Independent implementation review is not independent invention of the strategy.",
+  "lean_candidate": {
+    "source": "JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean",
+    "before_sha256": "c8ea6b3335aea0b471a2fc69df2f44e8e011f201dfa4d48a7c721033957e668a",
+    "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint19-retained-equation-data/EquationNativeContinuity.lean",
+    "candidate_sha256": "000fdf02beb95a7769c9e3e9fa4812d7c118a9210348949ad0070a151079647e",
+    "exact_diff": "--- a/JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean\n+++ b/JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean\n@@ -12,7 +12,8 @@\n gauges, it therefore gives native compactified-map continuity on every common\n regional source ball. The final conclusion retains precisely the same ball\n on which the full nonlinear equation and its state derivative are uniformly\n-continuous in the neck parameter.\n+continuous in the neck parameter. It also retains continuity of the actual\n+physical jet background and the original offset for regional consumers.\n -/\n \n @[expose] public noncomputable section\n@@ -126,9 +127,13 @@\n     (fun p ↦ p.val.2) (continuous_snd.comp continuous_subtype_val)\n     (fun p ↦ hRegion p.val.1 p.property.1 p.property.2)\n \n-/-- The original native map and the complete C1 equation on exactly one\n-fixed closed ball of the base weighted source. -/\n+/-- Continuity of the actual physical jet background and original offset,\n+together with the original native map and complete C1 equation on exactly one\n+fixed closed ball of the base weighted source. The coefficient certificates\n+remain available for this same family at arbitrary regional states. -/\n def HasLocalGaugeNativeC1 (hδ : 0 ≤ δ) : Prop :=\n+  Continuous (equationJetBackground W) ∧\n+  Continuous (fun q ↦ (W q).offset) ∧\n   ∃ (ρ : ℝ) (_ : 0 < ρ) (N : Set G.neighborhood), IsOpen N ∧\n     (⟨q₀, G.base_mem⟩ : G.neighborhood) ∈ N ∧\n     (∀ q ∈ N, MapsTo ((G.gauge q).sourceEquiv δ hδ 4)\n@@ -145,6 +150,7 @@\n     (hBackground : Continuous (equationJetBackground W))\n     (hOffset : Continuous (fun q ↦ (W q).offset)) :\n     HasLocalGaugeNativeC1 W G hδ := by\n+  refine ⟨hBackground, hOffset, ?_⟩\n   obtain ⟨ρ, hρ, N, hN, hq₀, hRegion, hSmooth, hC1⟩ :=\n     hasLocalGaugeEquationC1 W G hδ hBackground hOffset\n   exact ⟨ρ, hρ, N, hN, hq₀, hRegion, hSmooth, hC1,\n",
+    "patch_sha256": "883fb220f9aaad85127ee2231d2cb02fdfcd01da44264d78120910c99282e4f6",
+    "author_report": "/home/agent/jain-830f/review/checkpoint19-retained-equation-data-author-candidate-830f.json",
+    "author_report_sha256": "70043a77c466fc43ffb335d0ac52b219ccd140b449fee77a87513844aa06f2a5"
+  },
+  "documentation_candidate": {
+    "source": "JainFirst/Unconditional/ContinuationEquationContinuity/CONTRACT.md",
+    "before_sha256": "f55fce1a5109678929db4072ad8b34dac34b55bbac5fbea68ab08936cad956a4",
+    "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint19-contract-retention/CONTRACT.md",
+    "candidate_sha256": "9639972a75c6cb5876d4f45843e513b79a714c28454934faff0a3ef91e5ba021",
+    "exact_diff": "--- a/JainFirst/Unconditional/ContinuationEquationContinuity/CONTRACT.md\n+++ b/JainFirst/Unconditional/ContinuationEquationContinuity/CONTRACT.md\n@@ -20,9 +20,13 @@\n \n The original nonlinear equation is identified with the existing smooth Banach model, including its nonzero centre residual. Clamping a representative of the original physical jet changes no completed regional section or its full state derivative. Exact signed residual support lies in one compact rectangle near each base neck, so original-offset continuity follows from the actual feature jets. The fixed nonlinear readout extends by density to the original compactified tube, including both complete chord faces. The native map and full equation C1 conclusions use the same fixed positive-radius source ball.\n \n-`continuousRetainedPaperFrames` is an explicit coherent choice in the literal original `RetainedPaperFrames` type. Its certificate jointly retains the whole-fibre readout law and continuity of that exact value. The compact predicate contains `CompactReadoutNatural T.coefficients`, and the moving predicate contains `FullFibreReadoutNatural T.baseReadout`, before the universal base-neck quantifier. Each frame is chosen directly from this joint existential; the same witness's `choose_spec` certifies both properties. The earlier arbitrary selector is unchanged and is not identified with this choice. Generic facts already proved for every original admissible family apply to the new projection; consumers requiring these certificates must use that same value.\n+`continuousRetainedPaperFrames` is an explicit coherent choice in the literal original `RetainedPaperFrames` type. Its certificate jointly retains the whole-fibre readout law, actual physical-background and original-offset continuity, and the local native/C1 conclusion for that exact value. The compact predicate contains `CompactReadoutNatural T.coefficients`, and the moving predicate contains `FullFibreReadoutNatural T.baseReadout`, before the universal base-neck quantifier. Each frame is chosen directly from this joint existential; the same witness's `choose_spec` certifies both properties. The earlier arbitrary selector is unchanged and is not identified with this choice. Generic facts already proved for every original admissible family apply to the new projection; consumers requiring these certificates must use that same value.\n \n-This remains an unverified source draft of the full action. The all-nine paper and retained-choice heads have not passed Lean yet. Earlier source reviews and their supplements bind their stated snapshots. A later source review found that the lower constructors proved full-fibre naturality but the continuity-only existential discarded its certificate before the final choice. Checkpoint15 corrects that announced same-family guarantee by strengthening the conclusion predicate and carrying the already proved law through the compact and moving producers. It adds no input premise and asserts no equality with the earlier weaker draft choice. This is a formal-interface correction; no mathematical manuscript mismatch or justified manuscript edit has been found. Full strict elaboration, actual-origin axioms and closed public-type checks, and independent executable-evidence acceptance remain mandatory.\n+`HasLocalGaugeNativeC1` retains `Continuous (equationJetBackground W)` and continuity of the original `W.offset` as leading conjunctions, alongside its unchanged local-ball conclusion. Both are already established inputs to its constructor; neither becomes an additional premise of the compact, moving or paper producer. The final choice is made from the stronger predicate, and its own `choose_spec` supplies these facts for that exact family. No equality with an earlier weaker draft choice is asserted.\n+\n+The focused consumer review distinguishes finite-neck continuity from the later correction and infinite-neck arguments. The existing generic correction theorem needs joint equation continuity at its actual zero, not a neck derivative. An existential radius about zero alone does not ensure the correction fits inside it, even with exponential decay when those radii vary with the base neck. The retained physical-background/offset facts and actual source-gauge readers now leave the existing exact regional Banach-model route available for the same selected family. A regional-point application, phase/Newton hypotheses and the correction itself remain downstream obligations; this contribution does not claim their assembly. Nearby-map C0 bounds also do not imply smallness in the original weighted source norm.\n+\n+This remains an unverified source draft of the full action. Fresh strict elaboration and the complete audit for the current strengthened all-nine paper and retained-choice conclusions remain pending. Earlier source reviews and their supplements bind their stated snapshots. A later source review found that the lower constructors proved full-fibre naturality but the continuity-only existential discarded its certificate before the final choice. Checkpoint15 corrects that announced same-family guarantee by strengthening the conclusion predicate and carrying the already proved law through the compact and moving producers. It adds no input premise and asserts no equality with the earlier weaker draft choice. Checkpoint19 additionally retains the already proved background and offset continuity, so future regional consumers do not lose their geometric input when the final family is chosen. These are formal-interface refinements; no mathematical manuscript mismatch or justified manuscript edit has been found. The paper’s smooth round-trip homotopy datum, the fixed-problem gluing neck, and the strip-domain derivative are kept distinct. Broken-neck limits and compactified collar coverage remain separate actions. Full strict elaboration, actual-origin axioms and closed public-type checks, and independent executable-evidence acceptance remain mandatory.\n \n The contribution manifest selects all 56 implementation roots and the exhaustive actual-origin audit, with 365 required public heads. The dedicated scoped workflow uses the unchanged repository build gates, an authenticated full dependency checkpoint, fresh owned-root checks, and source-bound evidence publication. Cache restoration and successful dependencies confer no proof acceptance for owned roots.\n \n",
+    "diff_sha256": "274a17c200057d1bacfb22c75ea39e86408ea77c36fb4e080fd5eb616c5f5d44",
+    "author_report": "/home/agent/jain-830f/review/checkpoint19-contract-retention-author-candidate-830f.json",
+    "author_report_sha256": "157261d9e11923d04d9326449288f5cccefdb9b9f2e1f15b43b3a04e9f0ed648",
+    "review": "Matches the stronger retained predicate, no equality to an earlier weaker choice, original nonzero offset/physical background, and no new explicit producer input. Accurately leaves regional-point application, phase/Newton hypotheses, corrections, weighted-norm smallness and infinity/homotopy obligations downstream. Updates verification language to the current strengthened statements without credit from older results."
+  },
+  "mechanical_checks": {
+    "existing_written_declaration_headers_byte_identical": 8,
+    "old_local_ball_body_byte_identical": true,
+    "sole_constructor_old_proof_body_unchanged_after_one_refine": true,
+    "permitted_edits": "Two explanatory comments, two leading logical conjuncts in the existing definition, one refine storing already-present proof inputs. No other Lean bytes differ.",
+    "imports_options_local_instances_gate_limits_unchanged": true,
+    "new_public_heads": 0,
+    "new_explicit_premises": 0,
+    "elaborated_signature_qualification": "Unchanged written headers do not certify unchanged inferred elaborated signatures. A newly referenced constant may expose previously unused section instances; the existing producer already carries the same analytic data, and existing compact/moving attachments instantiate the original spaces. Lean and the closed-type audit must confirm no new paper-level premise.",
+    "independent_current_JainFirst_occurrences": 35,
+    "independent_current_JainFirst_direct_files": [
+      "JainFirst/Unconditional/ContinuationEquationContinuity/Audit.lean",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/CompactContinuity.lean",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/MovingClass.lean",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/MovingEquationContinuity.lean",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/Retained.lean"
+    ],
+    "direct_constructor_count": 1,
+    "other_direct_uses": "All direct uses forward the predicate or place it under the same conjunction/quantifier structure; no old radius-first destructuring was found.",
+    "scan_scope": "Current JainFirst source tree; all seven matching files independently bound to immutable checkpoint18 blobs. A full git-grep over every commit tree Lean object was unavailable because one promisor blob was absent and lazy fetching was disabled; no fetch was performed. The author separately reported a full tracked-file scan."
+  },
+  "semantic_findings": [
+    {
+      "finding": "Exact logical strengthening",
+      "detail": "New HasLocalGaugeNativeC1 W G hδ is BackgroundContinuous(W) AND OriginalOffsetContinuous(W) AND the unchanged old existential ball conclusion. The old action conclusion is the third projection. Its mathematical meaning is stronger even though the eight written headers are unchanged."
+    },
+    {
+      "finding": "Existing proofs are retained",
+      "detail": "The sole constructor already has hBackground and hOffset of exactly these types. The new refine stores those proofs. Both signed wrappers already derive continuity of the original offset from the same actual background. No explicit analytic assumption is added to the geometric or paper producers."
+    },
+    {
+      "finding": "Exact final family",
+      "detail": "Compact/MovingContinuousFramesOf fix T before the base neck and gauge. Retained compact/moving choices use that stronger existential’s choose and choose_spec, and the final all-nine subtype projection carries the property of its own value. The added certificates refer to precisely the stored T."
+    },
+    {
+      "finding": "Certificates recoverable without the local radius",
+      "detail": "At the base a=⟨S.start,le_rfl⟩ obtain the retained G and instantiate the original nonnegative-weight proof hδ. The first two conjuncts give background and offset continuity on the entire original neck ray for exactly S. Their statements do not depend on the ball, base, or selected G. This resolves the lost-certificate part of the regional attachment boundary."
+    },
+    {
+      "finding": "No equality with previous draft choice",
+      "detail": "A stronger existential can select a different classical witness from the earlier weaker draft. No equality to that draft value or the old arbitrary retainedPaperFrames selector is asserted. The permitted once-for-all coherent selection and same-witness guarantee within the new result remain applicable."
+    },
+    {
+      "finding": "Faithful physical representative",
+      "detail": "The certificate concerns equationJetBackground W, the canonical transverse clamp of actual physical full first jets. It does not assert continuity of arbitrary off-strip values of W.background. Existing closed-strip equality/domain and EquationRepresentative’s all-regional-state identity preserve the same completed equation, original nonzero offset, weight, traces and nonlinear readout."
+    }
+  ],
+  "regional_consumer_effect": {
+    "resolved": "The final choice no longer discards the already proved canonical background and original-offset continuity needed to reconstruct the genuine Banach equation at arbitrary regional completed states.",
+    "source_route": [
+      "Restrict these exact facts to G.neighborhood.",
+      "Derive actual value/raw reader continuity from the same G.",
+      "Use equationJetBackground_mem_domain and equationJetBackground_closedStrip with equationParameterWithBackground_mem_domain and pulledSection_eq_banach_withBackground at the desired regional state.",
+      "Use continuousOn_equationParameterWithBackground and smoothness of the restored Banach model on its open domain."
+    ],
+    "still_downstream": [
+      "No regional-point continuity adapter is added or claimed compiled.",
+      "No correction existence, inverse/phase theorem, uniform Newton bounds, strict Newton-ball membership, native correction theorem, neck derivative or infinite-neck gluing theorem is supplied.",
+      "The patch does not prove that the selected zero lies in the old existential continuity ball. A downstream regional-point adapter must actually be instantiated to bypass that restriction."
+    ]
+  },
+  "action_and_manuscript_fit": "The unchanged literal action’s whole local native/state-C1 conclusion remains a conjunct. Retaining auxiliary facts already established for the same family is compatible with that action and the focused manuscript review. It adds no neck differentiability or infinity assertion, changes no paper data, and gives no reason for a manuscript edit.",
+  "source_bindings": [
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean",
+      "sha256": "c8ea6b3335aea0b471a2fc69df2f44e8e011f201dfa4d48a7c721033957e668a",
+      "git_blob": "c27c6eb2d20fcb4049903870141f0a7a3fa61255"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/CONTRACT.md",
+      "sha256": "f55fce1a5109678929db4072ad8b34dac34b55bbac5fbea68ab08936cad956a4",
+      "git_blob": "714e8faf18842ee838b38e220350947cd699480f"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/EquationRetainedOffset.lean",
+      "sha256": "0406d1b078571870c7d112126e66bfc36b614bbbb985a179285170fdb20a037f",
+      "git_blob": "ea7fd0203bd6957137344660f32e1a2560c0ffbe"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/EquationRepresentative.lean",
+      "sha256": "3ca2e38e58fa4efeb36a200b85d2cf4d1988886ca6afa331dcbf82d8b791ce36",
+      "git_blob": "1f043c593caa3c600e2d4749eb5d3ea97cb69967"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/EquationGaugeReaders.lean",
+      "sha256": "09fd14ec2a2c998b5a60592c42ded7c0b026c38615efa919cbf3044377b16f96",
+      "git_blob": "4004f1313dabba7f0beb2edc5f0ef7e5970ebaad"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/Audit.lean",
+      "sha256": "9dc9d817602cca07b8a4bacd074d35c608a9f149685855aa5708e8052d8e0ca5",
+      "git_blob": "4578622822b4e46ebbb872bfda40b0b571324adc"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean",
+      "sha256": "1c4289a2888cd57e7cf9ff596febe7094e38afedfb0cb0dadb0e4a3e13925be7",
+      "git_blob": "53b0ba2b541bbd63ee99b7fe9cbcefeb9c56b70c"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/CompactContinuity.lean",
+      "sha256": "f24bae8ffcc5ee3547fcfcbf32315666f63f4894af143e66dc1cefe8517e89bc",
+      "git_blob": "1f869c510f6809b44c1a64ef53efefe4236a0e49"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingClass.lean",
+      "sha256": "7c0e4c6e53463fa7fbb0b9c478b57c67bd6c39656960ab650fa5f9fe4bd569ab",
+      "git_blob": "29f3d4cdf80b5eb0a79f7cb033fc245ff02bb5c0"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingEquationContinuity.lean",
+      "sha256": "2996697a63987097ef6d2b469699950a617f989e6ef88b636437c68184e64e93",
+      "git_blob": "381dc75d40449165551cf95e9b59820aaa0f7930"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/Retained.lean",
+      "sha256": "ec7778ae9cf53d884bfad5e76505ed06973d3aeb63446cd1e92b5e851102e007",
+      "git_blob": "36a4f0c11a7cff32004d4f5fcc84cc003af4853d"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/original-action.json",
+      "sha256": "596ef6ffcc1cc9c77b72c3e91129651fa7dedb81b4dcab45ea4526223d4fc287",
+      "git_blob": "576464193504abc0ae947991e9270c72395969a6"
+    },
+    {
+      "path": "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+      "sha256": "f9470e810fc88096b03d4a6e4e86abea79eeea6d6ed021d31e6a8ecf64956e2e",
+      "git_blob": "4abf5fbc99229a6d8eac2d6201aad6423053d418"
+    },
+    {
+      "path": "ci/lean/contributions/continuation-equation-continuity-20261209-830f.json",
+      "sha256": "b5598fa1a1fe5d11d4ce566c14136d1430ae215611bcc5a46eb2947ab79634cc",
+      "git_blob": "34637f8f0330fb13d619571428a6630fedc696eb"
+    }
+  ],
+  "prior_reviews": [
+    {
+      "path": "/home/agent/jain-830f/review/checkpoint18-manuscript-neck-regularity-review-830f.json",
+      "sha256": "2580ee500f2dcb80ba82950c4e29a0fb5cbc5483768b68f31c7e1cb7c18e8961"
+    },
+    {
+      "path": "/home/agent/jain-830f/review/checkpoint18-finite-neck-consumer-regularity-review-830f.json",
+      "sha256": "aff1f37756e4337c8f43c3c127754191fd31bf0199a00291da99ecd4485e65ea"
+    }
+  ],
+  "recommendation": "Parent may apply exactly these independently reviewed candidates after its own review. Existing hosted fresh/audit/source-binding gates are required for the stronger meaning; checkpoint18 results for the weaker predicate cannot count as acceptance of these candidates."
+}

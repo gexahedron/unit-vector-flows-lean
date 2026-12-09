@@ -12,7 +12,8 @@ feature maps by density of the finite strip. Together with the actual source
 gauges, it therefore gives native compactified-map continuity on every common
 regional source ball. The final conclusion retains precisely the same ball
 on which the full nonlinear equation and its state derivative are uniformly
-continuous in the neck parameter.
+continuous in the neck parameter. It also retains continuity of the actual
+physical jet background and the original offset for regional consumers.
 -/
 
 @[expose] public noncomputable section
@@ -126,9 +127,13 @@ theorem continuousOn_gaugeNativeMap (hδ : 0 ≤ δ)
     (fun p ↦ p.val.2) (continuous_snd.comp continuous_subtype_val)
     (fun p ↦ hRegion p.val.1 p.property.1 p.property.2)
 
-/-- The original native map and the complete C1 equation on exactly one
-fixed closed ball of the base weighted source. -/
+/-- Continuity of the actual physical jet background and original offset,
+together with the original native map and complete C1 equation on exactly one
+fixed closed ball of the base weighted source. The coefficient certificates
+remain available for this same family at arbitrary regional states. -/
 def HasLocalGaugeNativeC1 (hδ : 0 ≤ δ) : Prop :=
+  Continuous (equationJetBackground W) ∧
+  Continuous (fun q ↦ (W q).offset) ∧
   ∃ (ρ : ℝ) (_ : 0 < ρ) (N : Set G.neighborhood), IsOpen N ∧
     (⟨q₀, G.base_mem⟩ : G.neighborhood) ∈ N ∧
     (∀ q ∈ N, MapsTo ((G.gauge q).sourceEquiv δ hδ 4)
@@ -145,6 +150,7 @@ theorem hasLocalGaugeNativeC1 (hδ : 0 ≤ δ)
     (hBackground : Continuous (equationJetBackground W))
     (hOffset : Continuous (fun q ↦ (W q).offset)) :
     HasLocalGaugeNativeC1 W G hδ := by
+  refine ⟨hBackground, hOffset, ?_⟩
   obtain ⟨ρ, hρ, N, hN, hq₀, hRegion, hSmooth, hC1⟩ :=
     hasLocalGaugeEquationC1 W G hδ hBackground hOffset
   exact ⟨ρ, hρ, N, hN, hq₀, hRegion, hSmooth, hC1,

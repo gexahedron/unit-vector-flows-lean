@@ -1,0 +1,96 @@
+{
+  "schema": "continuation-equation-continuity-focused-consumer-review-v1",
+  "checkpoint": 18,
+  "reviewer": "equation_transport",
+  "proof_head": "36b150cad95f67da2dd14a0b91942531d300764c",
+  "scope": "Read-only downstream regularity-order and local-domain compatibility review; no source changes, no Lean run, no compiled adapter or action acceptance.",
+  "source_sha256": {
+    "blueprint/milestones.json": "a961bd6202dd65dea6f00caaff9bf344636b43cdfeabfd404e24748082cc2598",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/original-action.json": "596ef6ffcc1cc9c77b72c3e91129651fa7dedb81b4dcab45ea4526223d4fc287",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/EquationContinuity.lean": "1fa2bca189aa67acaf162558093a1152bfe60e45430533126e6a426f29f48d07",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean": "c8ea6b3335aea0b471a2fc69df2f44e8e011f201dfa4d48a7c721033957e668a",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/EquationModel.lean": "a54412b06fad171ec007c976082858134c28142c14bce08cf91d217b1b08d655",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/NativeTube.lean": "7b4d3e7e0cc7826163695db100ab5a2917584b5474e989d989b61cbfe19ed3bd",
+    "JainFirst/Unconditional/TrineCoherentCorrections/Newton.lean": "326861f8d2bb80dbe6d3ce306a32afea82a963bffda0f55b72b0c9817907f378",
+    "JainFirst/Unconditional/StageCoherentCorrections/Continuity.lean": "e9e8a281d7c4bd33011526eab9df3004ce5cb41f2e951adcccaef234ed793da0",
+    "JainFirst/Unconditional/Gluing/ParametricNewton.lean": "f0ebdd226b27935b3511fbcdc938a3c8528e73b1205a82b96006faf0ad9d07a4",
+    "JainFirst/Unconditional/Gluing/StrongParametricNewton.lean": "e5633e8f10d9d442c13463a731379d3b09ee95c0100e89f5ec10cb731b54f8f0",
+    "JainFirst/Analysis/NativeCurveLocalFullness.lean": "69f227b948aadd07ebd51cea770978b9ea679ce1a2810be09bbe29b3e203b244",
+    "JainFirst/Unconditional/CollarValueUniqueness/Stage.lean": "a5e669cb2f569029b22216eb1f7391e7cf6623d6c8fd5ff06238940d2907c113",
+    "JainFirst/Unconditional/StageGluing/Nonlinear/ConsumerFit.lean": "f7806138bd61c971be3b44b96ad369af634d4a14b80654bf7229024d2be96648"
+  },
+  "findings": [
+    {
+      "topic": "finite-base correction continuity",
+      "source": "JainFirst/Unconditional/TrineCoherentCorrections/Newton.lean",
+      "head": "continuousAt_symm_sliceZero",
+      "location": "65-89",
+      "result": "This existing generic moving-space theorem requires joint C0 of the pulled equation at the actual base zero, continuous finite-dimensional pulled phase map, local inverse-gauge boundedness, a continuous norm reader, uniform inverse/quadratic estimates, and the zero strictly inside the Newton ball. It requires no neck derivative and no continuity of either the derivative family or right inverses. The one-phase continuation analogue can take V = real numbers. StageCoherentCorrections/Continuity.lean:311-331 is the actual ordinary consumer."
+    },
+    {
+      "topic": "exported local-ball qualification",
+      "source": "JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean",
+      "head": "HasLocalGaugeNativeC1",
+      "location": "128-141",
+      "result": "The finite-base regularity order is sufficient on the certified ball, but the final predicate only gives an existential positive radius at each base. It does not assert that a later selected correction is inside that ball. A consumer must prove strict inclusion of the base correction and local domain compatibility, or prove joint equation/native continuity at arbitrary regional points. Exponential decay of correction norms alone cannot be compared to an unspecified positive radius depending on the neck; no uniform lower bound for these radii is exported. This is a downstream interface obligation, not a contradiction of the original equation-continuity action, which itself asks only for a fixed local source ball."
+    },
+    {
+      "topic": "existing stronger ingredients",
+      "source": "JainFirst/Unconditional/ContinuationEquationContinuity/EquationModel.lean",
+      "heads": [
+        "equationParameter_mem_domain",
+        "pulledSection_eq_banach",
+        "continuousOn_equationParameter"
+      ],
+      "location": "107-176",
+      "result": "The exact Banach model identity and its open-domain membership hold for every original regional state. Together with the already constructed continuous actual background/readers/offset, they support a regional-point continuity adapter without a neck derivative. Such an adapter for the exact final retained choice is not currently claimed by this review; the final selection certificate does not explicitly retain the background-continuity premise."
+    },
+    {
+      "topic": "native-map consumer",
+      "source": "JainFirst/Unconditional/ContinuationEquationContinuity/NativeTube.lean",
+      "head": "continuous_familyNativeMap",
+      "location": "151-173",
+      "result": "The existing generic native-map result works for every continuous regional family, provided original feature and value-reader continuity. The exported joint C0 conclusion on the same local ball also composes directly with correction coordinates known to stay there. Both are finite-neck compact-open continuity statements and include the complete chord faces."
+    },
+    {
+      "topic": "parametric Newton alternative",
+      "source": "JainFirst/Unconditional/Gluing/ParametricNewton.lean",
+      "head": "exists_continuous_sliceZero",
+      "result": "The fixed-source version requires pointwise parameter C0 of f and D and operator-norm C0 of Q with the uniform Newton bounds. StrongParametricNewton.exists_continuous_sliceZero_of_strong permits only strong C0 of Q with its uniform bound. Neither requires parameter derivatives. The moving-slice theorem above is better aligned with the continuation action because phase continuity replaces continuity of Q."
+    },
+    {
+      "topic": "local fullness and collars",
+      "source": "JainFirst/Analysis/NativeCurveLocalFullness.lean",
+      "heads": [
+        "image_mem_nhds_of_realCoordinate",
+        "isOpenEmbedding_of_realCoordinates"
+      ],
+      "location": "35-73;119-126",
+      "result": "Continuity, injectivity, and actual local real coordinates give openness. No nonzero neck derivative or smooth neck parameterization is a hypothesis. The separate continuation local-fullness and collar actions still need actual injectivity and regular index-one local coordinates."
+    },
+    {
+      "topic": "infinite-neck boundary",
+      "source": "blueprint/milestones.json",
+      "actions": [
+        "continuation-maps--breaking-physical-jets",
+        "continuation-maps--breaking-energy-convergence",
+        "continuation-maps--breaking-collar",
+        "continuation-maps--breaking-coverage"
+      ],
+      "result": "Infinite-neck recovery belongs to the broken-configuration topology: local smooth convergence of unshifted/translated levels plus energy convergence and the all-tail coverage identity. The equation-continuity action proves no extension at infinity in a fixed Banach source or compactified-map target. The reciprocal-neck collar attaches its own breaking separately."
+    },
+    {
+      "topic": "nearby-state weighted norm",
+      "source": "blueprint/milestones.json",
+      "actions": [
+        "continuation-maps--breaking-nearby-coordinates",
+        "continuation-maps--breaking-slice-closeness",
+        "continuation-maps--breaking-value-uniqueness"
+      ],
+      "result": "Whole-map C0 closeness yields regional weighted-source membership and small continuous coordinate values after the separate trace/end-decay construction. The contract explicitly forbids inferring a small weighted W1,4 norm from C0 closeness. The separate value-uniqueness absorption argument derives the weighted norm estimate using the same zero equation, slice inverse and nonlinear bounds. CollarValueUniqueness.Stage.exists_valueUniqueness:92-149 is the ordinary template."
+    }
+  ],
+  "conclusion": "No neck differentiability or infinity extension is missing from this action’s regularity order. Full gluing and correction continuity remain separate. The concrete local-radius/actual-zero compatibility qualification must be discharged by the downstream correction consumer or a stronger regional adapter; it is not supplied merely by the exported local existential ball.",
+  "manuscript_division": "Gap scout owns manuscript passage and round-trip composition-parameter comparison. This report does not equate that parameter with this fixed-problem gluing neck.",
+  "validation": "Source-level inspection only. Current hosted run 48294769916 pending. No new proof acceptance, no fresh/audit result, no peer-source change."
+}
