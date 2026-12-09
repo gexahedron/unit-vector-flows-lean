@@ -105,8 +105,8 @@ theorem continuous_negativeMovingEndComparison
     T.coefficients.readout_smooth f hf f₀ hi e T.coefficients.radius_pos
   intro R v hv
   have hR₀ : z₀.1 - R.val ≤ -(R.val / 2) - 1 := by
-    have hRN := R.property
-    linarith
+    have hRN : N ≤ R.val := R.property
+    linarith only [hN₀, hRN]
   have hev : e R v ∈ ball 0 T.coefficients.radius := by
     simpa only [mem_ball, dist_zero_right, (e R).norm_map] using hv
   have hvR : v ∈ ball 0 (T.frames R (hN.trans R.property)).tube.radius := by
@@ -159,8 +159,8 @@ theorem continuous_positiveMovingEndComparison
     T.coefficients.readout_smooth f hf f₀ hi e T.coefficients.radius_pos
   intro R v hv
   have hR₀ : R.val / 2 + 1 ≤ z₀.1 + R.val := by
-    have hRN := R.property
-    linarith
+    have hRN : N ≤ R.val := R.property
+    linarith only [hN₀, hRN]
   have hev : e R v ∈ ball 0 T.coefficients.radius := by
     simpa only [mem_ball, dist_zero_right, (e R).norm_map] using hv
   have hvR : v ∈ ball 0 (T.frames R (hN.trans R.property)).tube.radius := by

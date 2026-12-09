@@ -26,6 +26,7 @@ open JainFirst.Unconditional.ContinuationBreakingFrames
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
+set_option maxHeartbeats 3200000
 
 attribute [local instance] assemblyJetProper
 set_option synthInstance.maxHeartbeats 160000
@@ -73,8 +74,8 @@ theorem continuous_negativeEndComparison
     T.coefficients.readout_smooth f hf f₀ hi e T.coefficients.radius_pos
   intro R v hv
   have hR₀ : z₀.1 - R.val ≤ -(R.val / 2) - 1 := by
-    have hRN := R.property
-    linarith
+    have hRN : N ≤ R.val := R.property
+    linarith only [hN₀, hRN]
   have hev : e R v ∈ ball 0 T.coefficients.radius := by
     simpa only [mem_ball, dist_zero_right, (e R).norm_map] using hv
   have hvR : v ∈ ball 0 (T.frames R (hN.trans R.property)).tube.radius := by
@@ -125,8 +126,8 @@ theorem continuous_positiveEndComparison
     T.coefficients.readout_smooth f hf f₀ hi e T.coefficients.radius_pos
   intro R v hv
   have hR₀ : R.val / 2 + 1 ≤ z₀.1 + R.val := by
-    have hRN := R.property
-    linarith
+    have hRN : N ≤ R.val := R.property
+    linarith only [hN₀, hRN]
   have hev : e R v ∈ ball 0 T.coefficients.radius := by
     simpa only [mem_ball, dist_zero_right, (e R).norm_map] using hv
   have hvR : v ∈ ball 0 (T.frames R (hN.trans R.property)).tube.radius := by
