@@ -9,7 +9,7 @@ public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingCoeffici
 
 This implementation preserves the reviewed supplied-tube consumer. Its three
 peer coefficient dependencies are unchanged sources from PR #173, pinned to
-commit ef8e08d8f6918e0fa2285c1ad0713dc47acfab21. Attribution and exact source
+commit 02600358a0e7149dc36b6a763656b37e99a7486b. Attribution and exact source
 bindings are retained under docs/validation/continuation-actual-index-1d3d/interop.
 Source integration does not assert compiler, audit or blueprint acceptance.
 

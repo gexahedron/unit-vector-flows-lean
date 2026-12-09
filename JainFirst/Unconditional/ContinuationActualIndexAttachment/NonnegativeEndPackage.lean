@@ -29,7 +29,7 @@ open scoped ContDiff Manifold
 
 namespace JainFirst.Unconditional.ContinuationActualIndexAttachment
 
-open JainFirst.Unconditional.ContinuationActualIndex
+open _root_.JainFirst.Pairwise
 open JainFirst.Pairwise.NativeCylindricalSelectedComparison
 
 open Floer Floer.V4 Analysis NativeInterface NativeInterface.V2 GraphTrace

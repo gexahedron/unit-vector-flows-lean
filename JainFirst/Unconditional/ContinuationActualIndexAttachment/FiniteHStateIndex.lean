@@ -25,11 +25,12 @@ open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationActualIndexAttachment
 
-open Floer Floer.V4 Analysis NativeInterface.V2 ContinuationEndJets ContinuationRemovable
+open Floer Floer.V4 Analysis NativeInterface NativeInterface.V2 ContinuationEndJets ContinuationRemovable
   JainFirst.Pairwise Pairwise.GraphTrace Pairwise.NativeCylindricalSelectedComparison
   Pairwise.NativeRelativeContinuationMoving Pairwise.NativeSelectedContinuationSection
   ContinuationActualIndex ContinuationActualIndex.FiniteHReadoutTransport
   JainFirst.Native.StripAnalysis
+open _root_.JainFirst.Unconditional.ContinuationData
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -63,6 +64,12 @@ local notation "Zcl" => Floer.closedStrip
 local notation "mid" => stripTransportMidpoint
 local notation "face" d:max => ite (d = true) chordFinish chordStart
 local notation "ωE" => (nativeLiftedCollarForm.prod (sphereProductForm D))
+
+local instance : FiniteDimensional ℝ (Fibre →L[ℝ] Ambient) :=
+  ContinuousLinearMap.finiteDimensional
+local instance : FiniteDimensional ℝ (Point →L[ℝ] Feature) :=
+  ContinuousLinearMap.finiteDimensional
+local instance : ProperSpace FeatureJet := FiniteDimensional.proper ℝ FeatureJet
 
 set_option quotPrecheck false in
 local notation "ν" => (volume.restrict Floer.openStrip : Measure Point)
@@ -169,7 +176,8 @@ theorem finiteH_stateIndex_of_originalGeometry
     (u.atInput t).symm.trans ((hStationary true t).trans (u.atInput chordStart))
   have hOut (t : ChordInterval) : output t = output chordStart :=
     (u.atOutput t).symm.trans ((hStationary false t).trans (u.atOutput chordStart))
-  obtain ⟨T₀,T₁,Td,hT₀,hT₁,hTd,hMat⟩ := hRot
+  have hRotFields : MovingFrameRotationData v F := hRot
+  obtain ⟨T₀,T₁,Td,hT₀,hT₁,hTd,hMat⟩ := hRotFields
   obtain ⟨rPos,rNeg,_hPos,_hNeg,_hδPos,_hδNeg,_hJetsPos,_hJetsNeg,hχ,hProfiles⟩ :=
     finiteH_fixedFeatureTailRate_of_originalSignedJets_nonnegative W forward hT cClock hc τ hτ u
       hJets hIn hOut v hvRead F T₀ T₁ Td hT₀ hT₁ hTd hMat
