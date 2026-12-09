@@ -1,0 +1,122 @@
+name: Continuation equation/phase integration strict validation 0b33
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/continuation-phase-equation-integration-0b33]
+    paths:
+      - 'JainFirst/**'
+      - 'ci/lean/contributions/continuation-equation-phase-integration-0b33.json'
+      - 'blueprint/evidence/continuation-physical-phase-20261209-0b33/integration-05da16d/contribution.json'
+      - 'blueprint/evidence/continuation-physical-phase-20261209-0b33/integration-05da16d/inventory.json'
+      - 'tools/lean/ci.py'
+      - 'tools/lean/lean_gate.py'
+      - 'tools/lean/continuation_equation_phase_integration_evidence_0b33.py'
+      - '.github/workflows/continuation-equation-phase-integration-check-0b33.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-equation-phase-integration-0b33-${{ github.ref }}-v1
+  cancel-in-progress: false
+
+jobs:
+  fresh-integration-roots:
+    if: github.ref == 'refs/heads/codex/continuation-phase-equation-integration-0b33'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 310
+    env:
+      CONTRIBUTION: blueprint/evidence/continuation-physical-phase-20261209-0b33/integration-05da16d/contribution.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check unchanged build infrastructure and evidence-helper syntax
+        run: |
+          python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
+          python3 -m py_compile tools/lean/continuation_equation_phase_integration_evidence_0b33.py
+      - name: Reserve swap for the serialized proof worker
+        run: |
+          test ! -e /mnt/jain-equation-phase-integration-swap-0b33
+          sudo fallocate -l 8G /mnt/jain-equation-phase-integration-swap-0b33
+          sudo chmod 600 /mnt/jain-equation-phase-integration-swap-0b33
+          sudo mkswap /mnt/jain-equation-phase-integration-swap-0b33
+          sudo swapon /mnt/jain-equation-phase-integration-swap-0b33
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Compute compatible cache identity
+        id: cache-key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Plan and bind all 34 owners and the 261-head integration audit
+        id: plan
+        run: |
+          python3 tools/lean/ci.py plan --contribution "$CONTRIBUTION"
+          python3 tools/lean/continuation_equation_phase_integration_evidence_0b33.py scope
+      - name: Restore compatible incremental artifacts
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          key: phase-0b33-${{ steps.cache-key.outputs.key }}-equation-integration-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: |
+            phase-0b33-${{ steps.cache-key.outputs.key }}-equation-integration-
+            phase-0b33-${{ steps.cache-key.outputs.key }}-native-core-
+            phase-0b33-${{ steps.cache-key.outputs.key }}-
+            lean-v1-46bc52e7df9951794fac271d46a5013a-8dff0128950400292d98f16e584be93e058ac31e-1
+            lean-v1-${{ steps.cache-key.outputs.key }}-
+      - name: Restore pinned successful main checkpoint after a cache miss
+        if: steps.cache.outputs.cache-matched-key == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORED_ACTIONS_CACHE_KEY: ${{ steps.cache.outputs.cache-matched-key }}
+        run: python3 tools/lean/continuation_equation_phase_integration_evidence_0b33.py bootstrap
+      - name: Restore locked packages and official mathlib cache
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Incremental dependencies and fresh implementation and integration-audit roots
+        id: build
+        timeout-minutes: 270
+        run: |
+          python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
+            --jobs 1 --memory-mib 10000 --fresh
+      - name: Preserve compatible progress after successful or failed proofs
+        if: always() && steps.build.outcome != 'skipped' && steps.cache-key.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: phase-0b33-${{ steps.cache-key.outputs.key }}-equation-integration-${{ github.sha }}-${{ github.run_attempt }}
+      - name: Package exact source and bounded owned compiler evidence
+        id: evidence
+        if: always() && steps.build.outcome != 'skipped'
+        env:
+          RESTORED_ACTIONS_CACHE_KEY: ${{ steps.cache.outputs.cache-matched-key }}
+        run: python3 tools/lean/continuation_equation_phase_integration_evidence_0b33.py pack
+      - name: Upload source, outputs, receipts and complete logs
+        if: always() && steps.evidence.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-equation-phase-integration-0b33-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .phase-equation-integration-evidence-0b33/evidence.tar.gz
+            .phase-equation-integration-evidence-0b33/evidence.sha256
+            .phase-equation-integration-evidence-0b33/manifest.json
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
