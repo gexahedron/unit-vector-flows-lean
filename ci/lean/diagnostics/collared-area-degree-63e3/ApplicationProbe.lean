@@ -151,7 +151,7 @@ run_cmd do
   let names : Array Lean.Name := #[original,
     ``probeExplicitOriginalClass, ``probeExplicitOriginalClassInferred]
   let headName (e : Lean.Expr) : String :=
-    match e.getAppFn with
+    match e.consumeMData.getAppFn.consumeMData with
     | .const n _ => n.toString
     | .bvar i => s!"bound#{i}"
     | .fvar _ => "free-variable"
@@ -163,7 +163,7 @@ run_cmd do
   let render (e : Lean.Expr) : Lean.Elab.Command.CommandElabM String := do
     try
       Lean.Elab.Command.liftTermElabM do
-        Lean.withOptions (fun o ↦ (o.setNat `pp.maxDepth 10).setNat `pp.maxSteps 1200) do
+        Lean.withOptions (fun o ↦ (o.set `pp.maxDepth (10 : Nat)).set `pp.maxSteps (1200 : Nat)) do
           return (← Lean.Meta.ppExpr e).pretty
     catch _ =>
       return "<bounded pretty-print unavailable>"
@@ -171,7 +171,7 @@ run_cmd do
     match fullEnv.find? name with
     | none => Lean.logInfo m!"SORRY_INSPECTION absent={name}"
     | some info =>
-      let kind := match info with
+      let kind : String := match info with
         | .defnInfo _ => "definition"
         | .thmInfo _ => "theorem"
         | .opaqueInfo _ => "opaque"
@@ -181,41 +181,43 @@ run_cmd do
         | .defnInfo v => some v.value
         | .thmInfo v => some v.value
         | _ => none
-      let origin := match fullEnv.getModuleIdxFor? name with
+      let origin : String := match fullEnv.getModuleIdxFor? name with
         | none => "current-probe"
         | some idx => fullEnv.header.moduleNames[idx.toNat]!.toString
       Lean.logInfo m!"SORRY_INSPECTION name={name} kind={kind} origin={origin} type_has_sorry={info.type.hasSorry} value_available={value?.isSome} value_has_sorry={value?.map Lean.Expr.hasSorry}"
-      let expressions := #[("type", info.type)] ++
+      let expressions : Array (String × Lean.Expr) := #[("type", info.type)] ++
         (match value? with | none => #[] | some v => #[("value", v)])
       for (tag, start) in expressions do
-        let mut e := start
-        let mut binderIndex := 0
+        let mut e : Lean.Expr := start.consumeMData
+        let mut binderIndex : Nat := 0
         for _ in [:128] do
           match e with
           | .forallE n d body bi | .lam n d body bi =>
             Lean.logInfo m!"SORRY_BINDER declaration={name} part={tag} index={binderIndex} name={n} info={reprStr bi} domain_head={headName d} domain_has_sorry={d.hasSorry}"
             if d.hasSorry then
               Lean.logInfo m!"SORRY_BINDER_TYPE declaration={name} part={tag} index={binderIndex}: {← render d}"
-            e := body
+            e := body.consumeMData
             binderIndex := binderIndex + 1
           | _ => break
         Lean.logInfo m!"SORRY_RESIDUAL declaration={name} part={tag} head={headName e} has_sorry={e.hasSorry} argument_count={e.getAppArgs.size}"
-        let fnInfo? := match e.getAppFn with
+        if e.hasSorry then
+          Lean.logInfo m!"SORRY_RESIDUAL_VALUE declaration={name} part={tag}: {← render e}"
+        let fnInfo? := match e.consumeMData.getAppFn.consumeMData with
           | .const n _ => fullEnv.find? n
           | _ => none
-        let mut fnType? := fnInfo?.map Lean.ConstantInfo.type
+        let mut fnType? : Option Lean.Expr := fnInfo?.map (fun ci ↦ ci.type.consumeMData)
         let args := e.getAppArgs
         for i in [:args.size] do
-          let arg := args[i]!
-          let mut parameter := "<unknown>"
-          let mut binderInfo := "<unknown>"
-          let mut isInstance := false
+          let arg : Lean.Expr := args[i]!.consumeMData
+          let mut parameter : String := "<unknown>"
+          let mut binderInfo : String := "<unknown>"
+          let mut isInstance : Bool := false
           match fnType? with
           | some (.forallE n _ body bi) =>
             parameter := n.toString
             binderInfo := reprStr bi
             isInstance := bi == .instImplicit
-            fnType? := some (body.instantiate1 arg)
+            fnType? := some (body.instantiate1 arg).consumeMData
           | _ => pure ()
           Lean.logInfo m!"SORRY_ARGUMENT declaration={name} part={tag} index={i} parameter={parameter} info={binderInfo} head={headName arg} has_sorry={arg.hasSorry}"
           if arg.hasSorry || parameter == "ι" || parameter == "form" || parameter == "D" || isInstance then
