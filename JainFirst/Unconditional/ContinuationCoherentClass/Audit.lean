@@ -1,43 +1,7 @@
 module
 
-public import JainFirst.Unconditional.ContinuationCoherentClass.Choices
-public import JainFirst.Unconditional.ContinuationCoherentClass.CommonNeck
-public import JainFirst.Unconditional.ContinuationCoherentClass.Compact
-public import JainFirst.Unconditional.ContinuationCoherentClass.CompactGeometry
-public import JainFirst.Unconditional.ContinuationCoherentClass.MovingApplication
-public import JainFirst.Unconditional.ContinuationCoherentClass.MovingChoicesInstalled
-public import JainFirst.Unconditional.ContinuationCoherentClass.MovingInstalled
-public import JainFirst.Unconditional.ContinuationCoherentClass.MovingNegativeClass
-public import JainFirst.Unconditional.ContinuationCoherentClass.MovingNegativeClocks
-public import JainFirst.Unconditional.ContinuationCoherentClass.MovingNegativeDisplacement
-public import JainFirst.Unconditional.ContinuationCoherentClass.MovingPositiveClass
-public import JainFirst.Unconditional.ContinuationCoherentClass.MovingPositiveClocks
-public import JainFirst.Unconditional.ContinuationCoherentClass.MovingPositiveDisplacement
-public import JainFirst.Unconditional.ContinuationCoherentClass.MovingPreglue
-public import JainFirst.Unconditional.ContinuationCoherentClass.MovingRegional
-public import JainFirst.Unconditional.ContinuationCoherentClass.MovingRetracts
-public import JainFirst.Unconditional.ContinuationCoherentClass.NativeRecovery
-public import JainFirst.Unconditional.ContinuationCoherentClass.Paper
-public import JainFirst.Unconditional.ContinuationCoherentClass.Regional
-import all JainFirst.Unconditional.ContinuationCoherentClass.Choices
-import all JainFirst.Unconditional.ContinuationCoherentClass.CommonNeck
-import all JainFirst.Unconditional.ContinuationCoherentClass.Compact
-import all JainFirst.Unconditional.ContinuationCoherentClass.CompactGeometry
-import all JainFirst.Unconditional.ContinuationCoherentClass.MovingApplication
-import all JainFirst.Unconditional.ContinuationCoherentClass.MovingChoicesInstalled
-import all JainFirst.Unconditional.ContinuationCoherentClass.MovingInstalled
-import all JainFirst.Unconditional.ContinuationCoherentClass.MovingNegativeClass
-import all JainFirst.Unconditional.ContinuationCoherentClass.MovingNegativeClocks
-import all JainFirst.Unconditional.ContinuationCoherentClass.MovingNegativeDisplacement
-import all JainFirst.Unconditional.ContinuationCoherentClass.MovingPositiveClass
-import all JainFirst.Unconditional.ContinuationCoherentClass.MovingPositiveClocks
-import all JainFirst.Unconditional.ContinuationCoherentClass.MovingPositiveDisplacement
-import all JainFirst.Unconditional.ContinuationCoherentClass.MovingPreglue
-import all JainFirst.Unconditional.ContinuationCoherentClass.MovingRegional
-import all JainFirst.Unconditional.ContinuationCoherentClass.MovingRetracts
-import all JainFirst.Unconditional.ContinuationCoherentClass.NativeRecovery
-import all JainFirst.Unconditional.ContinuationCoherentClass.Paper
-import all JainFirst.Unconditional.ContinuationCoherentClass.Regional
+public import JainFirst.Unconditional.ContinuationCoherentClass.Implementation
+import all JainFirst.Unconditional.ContinuationCoherentClass.Implementation
 import Lean
 
 set_option maxHeartbeats 4200000
@@ -53,99 +17,80 @@ run_cmd do
   let env ← getEnv
   let fullEnv := env.setExporting false
   let publicEnv := env.setExporting true
-  let owners : Array Name := #[
-    `JainFirst.Unconditional.ContinuationCoherentClass.Choices,
-    `JainFirst.Unconditional.ContinuationCoherentClass.CommonNeck,
-    `JainFirst.Unconditional.ContinuationCoherentClass.Compact,
-    `JainFirst.Unconditional.ContinuationCoherentClass.CompactGeometry,
-    `JainFirst.Unconditional.ContinuationCoherentClass.MovingApplication,
-    `JainFirst.Unconditional.ContinuationCoherentClass.MovingChoicesInstalled,
-    `JainFirst.Unconditional.ContinuationCoherentClass.MovingInstalled,
-    `JainFirst.Unconditional.ContinuationCoherentClass.MovingNegativeClass,
-    `JainFirst.Unconditional.ContinuationCoherentClass.MovingNegativeClocks,
-    `JainFirst.Unconditional.ContinuationCoherentClass.MovingNegativeDisplacement,
-    `JainFirst.Unconditional.ContinuationCoherentClass.MovingPositiveClass,
-    `JainFirst.Unconditional.ContinuationCoherentClass.MovingPositiveClocks,
-    `JainFirst.Unconditional.ContinuationCoherentClass.MovingPositiveDisplacement,
-    `JainFirst.Unconditional.ContinuationCoherentClass.MovingPreglue,
-    `JainFirst.Unconditional.ContinuationCoherentClass.MovingRegional,
-    `JainFirst.Unconditional.ContinuationCoherentClass.MovingRetracts,
-    `JainFirst.Unconditional.ContinuationCoherentClass.NativeRecovery,
-    `JainFirst.Unconditional.ContinuationCoherentClass.Paper,
-    `JainFirst.Unconditional.ContinuationCoherentClass.Regional]
+  let owners : Array Name := #[`JainFirst.Unconditional.ContinuationCoherentClass.Implementation]
   let required : Array (Name × Name × String) := #[
-    (`JainFirst.Unconditional.ContinuationCoherentClass.NegativeBreakingChoice, `JainFirst.Unconditional.ContinuationCoherentClass.Choices, "inductive"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.NegativeBreakingChoice.mk, `JainFirst.Unconditional.ContinuationCoherentClass.Choices, "constructor"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.NegativeBreakingChoice.input, `JainFirst.Unconditional.ContinuationCoherentClass.Choices, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.NegativeBreakingChoice.middle, `JainFirst.Unconditional.ContinuationCoherentClass.Choices, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.NegativeBreakingChoice.output, `JainFirst.Unconditional.ContinuationCoherentClass.Choices, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.NegativeBreakingChoice.continuation, `JainFirst.Unconditional.ContinuationCoherentClass.Choices, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.NegativeBreakingChoice.autonomous, `JainFirst.Unconditional.ContinuationCoherentClass.Choices, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.PositiveBreakingChoice, `JainFirst.Unconditional.ContinuationCoherentClass.Choices, "inductive"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.PositiveBreakingChoice.mk, `JainFirst.Unconditional.ContinuationCoherentClass.Choices, "constructor"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.PositiveBreakingChoice.output, `JainFirst.Unconditional.ContinuationCoherentClass.Choices, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.PositiveBreakingChoice.middle, `JainFirst.Unconditional.ContinuationCoherentClass.Choices, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.PositiveBreakingChoice.input, `JainFirst.Unconditional.ContinuationCoherentClass.Choices, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.PositiveBreakingChoice.continuation, `JainFirst.Unconditional.ContinuationCoherentClass.Choices, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.PositiveBreakingChoice.autonomous, `JainFirst.Unconditional.ContinuationCoherentClass.Choices, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.CompactBreakingChoice, `JainFirst.Unconditional.ContinuationCoherentClass.Choices, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.CompactBreakingClassAt, `JainFirst.Unconditional.ContinuationCoherentClass.Choices, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.CompactClassAddition.choice_tail, `JainFirst.Unconditional.ContinuationCoherentClass.Choices, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.MovingBreakingChoice, `JainFirst.Unconditional.ContinuationCoherentClass.Choices, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.MovingBreakingClassAt, `JainFirst.Unconditional.ContinuationCoherentClass.Choices, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.MovingClassAddition.choice_tail, `JainFirst.Unconditional.ContinuationCoherentClass.Choices, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.PaperBreakingChoice, `JainFirst.Unconditional.ContinuationCoherentClass.CommonNeck, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.PaperBreakingClassAt, `JainFirst.Unconditional.ContinuationCoherentClass.CommonNeck, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.paperBreakingChoice_tail, `JainFirst.Unconditional.ContinuationCoherentClass.CommonNeck, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.finite_paper_breakings_common_neck, `JainFirst.Unconditional.ContinuationCoherentClass.CommonNeck, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.retained_finite_paper_breakings_common_neck, `JainFirst.Unconditional.ContinuationCoherentClass.CommonNeck, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.NegativeClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.Compact, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.PositiveClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.Compact, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.negativeClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.Compact, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.positiveClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.Compact, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.NegativeClassAddition.native_class_add, `JainFirst.Unconditional.ContinuationCoherentClass.Compact, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.PositiveClassAddition.native_class_add, `JainFirst.Unconditional.ContinuationCoherentClass.Compact, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.exists_compact_label_retracts, `JainFirst.Unconditional.ContinuationCoherentClass.CompactGeometry, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.CompactClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.CompactGeometry, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.compactClassAddition_of_nondegenerateEnd, `JainFirst.Unconditional.ContinuationCoherentClass.CompactGeometry, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.MovingClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.MovingApplication, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.selectedMovingClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.MovingApplication, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.SelectedMovingInstalledBreakingClassAt, `JainFirst.Unconditional.ContinuationCoherentClass.MovingChoicesInstalled, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.selectedMovingInstalledBreakingClassAt, `JainFirst.Unconditional.ContinuationCoherentClass.MovingChoicesInstalled, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.selectedMovingInstalledChoice_tail, `JainFirst.Unconditional.ContinuationCoherentClass.MovingChoicesInstalled, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.polygonClass_labelCast_add, `JainFirst.Unconditional.ContinuationCoherentClass.MovingInstalled, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.installedMovingCoefficientClass_add_of_original_add, `JainFirst.Unconditional.ContinuationCoherentClass.MovingInstalled, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.eventually_negativeMovingPreglue_signedClass_add, `JainFirst.Unconditional.ContinuationCoherentClass.MovingNegativeClass, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.eventually_negativeMovingPreglue_close_literalSew, `JainFirst.Unconditional.ContinuationCoherentClass.MovingNegativeClocks, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.eventually_negativeMovingPreglue_splice_close_chord, `JainFirst.Unconditional.ContinuationCoherentClass.MovingNegativeDisplacement, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.eventually_positiveMovingPreglue_signedClass_add, `JainFirst.Unconditional.ContinuationCoherentClass.MovingPositiveClass, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.eventually_positiveMovingPreglue_close_literalSew, `JainFirst.Unconditional.ContinuationCoherentClass.MovingPositiveClocks, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.eventually_positiveMovingPreglue_splice_close_chord, `JainFirst.Unconditional.ContinuationCoherentClass.MovingPositiveDisplacement, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.eventually_selectedMoving_negativePreglue_class_add, `JainFirst.Unconditional.ContinuationCoherentClass.MovingPreglue, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.eventually_selectedMoving_positivePreglue_class_add, `JainFirst.Unconditional.ContinuationCoherentClass.MovingPreglue, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.NegativeMovingClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.MovingRegional, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.PositiveMovingClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.MovingRegional, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.negativeMovingClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.MovingRegional, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.positiveMovingClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.MovingRegional, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.NegativeMovingClassAddition.native_class_add, `JainFirst.Unconditional.ContinuationCoherentClass.MovingRegional, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.PositiveMovingClassAddition.native_class_add, `JainFirst.Unconditional.ContinuationCoherentClass.MovingRegional, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.movingCoefficientEmbedding, `JainFirst.Unconditional.ContinuationCoherentClass.MovingRetracts, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.movingCoefficientEmbedding_apply, `JainFirst.Unconditional.ContinuationCoherentClass.MovingRetracts, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.movingCoefficientEmbedding_range, `JainFirst.Unconditional.ContinuationCoherentClass.MovingRetracts, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.isClosed_movingCoefficientUpper, `JainFirst.Unconditional.ContinuationCoherentClass.MovingRetracts, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.nonempty_movingCoefficientRetracts, `JainFirst.Unconditional.ContinuationCoherentClass.MovingRetracts, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.RecoveryEquation, `JainFirst.Unconditional.ContinuationCoherentClass.NativeRecovery, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.CompactBreakingClassAt.negative_nativeRecovery, `JainFirst.Unconditional.ContinuationCoherentClass.NativeRecovery, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.CompactBreakingClassAt.positive_nativeRecovery, `JainFirst.Unconditional.ContinuationCoherentClass.NativeRecovery, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.MovingBreakingClassAt.negative_nativeRecovery, `JainFirst.Unconditional.ContinuationCoherentClass.NativeRecovery, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.MovingBreakingClassAt.positive_nativeRecovery, `JainFirst.Unconditional.ContinuationCoherentClass.NativeRecovery, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.PaperClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.Paper, "definition"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.paperClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.Paper, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.retainedPaperClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.Paper, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.framed_regional_signedClass_eq_centre, `JainFirst.Unconditional.ContinuationCoherentClass.Regional, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.negative_regional_signedClass_eq_preglue, `JainFirst.Unconditional.ContinuationCoherentClass.Regional, "theorem"),
-    (`JainFirst.Unconditional.ContinuationCoherentClass.positive_regional_signedClass_eq_preglue, `JainFirst.Unconditional.ContinuationCoherentClass.Regional, "theorem")]
-  unless owners.size == 19 && required.size == 71 do
+    (`JainFirst.Unconditional.ContinuationCoherentClass.NegativeBreakingChoice, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "inductive"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.NegativeBreakingChoice.mk, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "constructor"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.NegativeBreakingChoice.input, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.NegativeBreakingChoice.middle, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.NegativeBreakingChoice.output, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.NegativeBreakingChoice.continuation, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.NegativeBreakingChoice.autonomous, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.PositiveBreakingChoice, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "inductive"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.PositiveBreakingChoice.mk, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "constructor"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.PositiveBreakingChoice.output, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.PositiveBreakingChoice.middle, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.PositiveBreakingChoice.input, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.PositiveBreakingChoice.continuation, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.PositiveBreakingChoice.autonomous, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.CompactBreakingChoice, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.CompactBreakingClassAt, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.CompactClassAddition.choice_tail, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.MovingBreakingChoice, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.MovingBreakingClassAt, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.MovingClassAddition.choice_tail, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.PaperBreakingChoice, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.PaperBreakingClassAt, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.paperBreakingChoice_tail, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.finite_paper_breakings_common_neck, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.retained_finite_paper_breakings_common_neck, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.NegativeClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.PositiveClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.negativeClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.positiveClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.NegativeClassAddition.native_class_add, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.PositiveClassAddition.native_class_add, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.exists_compact_label_retracts, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.CompactClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.compactClassAddition_of_nondegenerateEnd, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.MovingClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.selectedMovingClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.SelectedMovingInstalledBreakingClassAt, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.selectedMovingInstalledBreakingClassAt, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.selectedMovingInstalledChoice_tail, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.polygonClass_labelCast_add, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.installedMovingCoefficientClass_add_of_original_add, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.eventually_negativeMovingPreglue_signedClass_add, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.eventually_negativeMovingPreglue_close_literalSew, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.eventually_negativeMovingPreglue_splice_close_chord, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.eventually_positiveMovingPreglue_signedClass_add, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.eventually_positiveMovingPreglue_close_literalSew, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.eventually_positiveMovingPreglue_splice_close_chord, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.eventually_selectedMoving_negativePreglue_class_add, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.eventually_selectedMoving_positivePreglue_class_add, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.NegativeMovingClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.PositiveMovingClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.negativeMovingClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.positiveMovingClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.NegativeMovingClassAddition.native_class_add, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.PositiveMovingClassAddition.native_class_add, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.movingCoefficientEmbedding, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.movingCoefficientEmbedding_apply, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.movingCoefficientEmbedding_range, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.isClosed_movingCoefficientUpper, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.nonempty_movingCoefficientRetracts, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.RecoveryEquation, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.CompactBreakingClassAt.negative_nativeRecovery, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.CompactBreakingClassAt.positive_nativeRecovery, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.MovingBreakingClassAt.negative_nativeRecovery, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.MovingBreakingClassAt.positive_nativeRecovery, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.PaperClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "definition"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.paperClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.retainedPaperClassAddition, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.framed_regional_signedClass_eq_centre, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.negative_regional_signedClass_eq_preglue, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCoherentClass.positive_regional_signedClass_eq_preglue, `JainFirst.Unconditional.ContinuationCoherentClass.Implementation, "theorem")]
+  unless owners.size == 1 && required.size == 71 do
     throwError "Continuation coherent-class implementation/public-head inventory changed"
   let contractDefinitions : Array Name := #[
     `JainFirst.Unconditional.ContinuationCoherentClass.NegativeBreakingChoice.input,

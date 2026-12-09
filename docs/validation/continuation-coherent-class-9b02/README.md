@@ -17,6 +17,10 @@ phase and chosen states may not be replaced.
 The original eight prerequisites remain explicit. This checkpoint makes no
 claim of compilation, mathematical acceptance or blueprint completion.
 
+The current source organization and compiler status are recorded in
+`consolidated-source-checkpoint.md`. Earlier checkpoint notes remain as
+historical receipts and describe their own source revisions.
+
 ## Implementation plan
 
 1. Apply the existing exact radial tube homotopy to the original regional
