@@ -42,6 +42,120 @@ local notation "Square" => (ChordInterval × ChordInterval)
 local notation "Plane" => EuclideanSpace ℝ (Fin 2)
 local notation "mid" => stripTransportMidpoint
 
+/-- The original taper clock is constant in the longitudinal variable
+on the negative end, with its exact direction-dependent value. -/
+theorem negative_end_taperedGaugeClock (direction : Bool) (R : ℝ) (z : Point)
+    (hleft : z.1 - R ≤ 0) :
+    taperedGaugeClock direction (negativeEndSquare R z) =
+      (1 - (chordParameter z.2 : ℝ)) * (if direction then 0 else 1) := by
+  unfold taperedGaugeClock negativeEndSquare
+  rw [movingBoundaryClock_nonpos direction hleft]
+
+/-- The positive end uses the opposite original plateau value. -/
+theorem positive_end_taperedGaugeClock (direction : Bool) (R : ℝ) (z : Point)
+    (hright : 1 ≤ z.1 + R) :
+    taperedGaugeClock direction (positiveEndSquare R z) =
+      (1 - (chordParameter z.2 : ℝ)) * (if direction then 1 else 0) := by
+  unfold taperedGaugeClock positiveEndSquare
+  rw [movingBoundaryClock_one_le direction hright]
+
+section Model
+
+variable {D : Type} [Fintype D]
+
+local notation "Fibre" => ((ℂ × (Plane × Plane)) × (D → Plane))
+local notation "SphereFibre" => Bool ⊕ D → Plane
+local notation "M₃" => Matrix (Fin 3) (Fin 3) ℝ
+
+/-- The two trace-sphere coordinates and the original dart coordinates. -/
+def movingSphereModel (x : Fibre) : SphereFibre
+  | .inl false => x.1.2.1
+  | .inl true => x.1.2.2
+  | .inr d => x.2 d
+
+/-- Reindex the original product fibre, preserving its original norm. -/
+def movingFibreReindex : Fibre ≃ₗᵢ[ℝ] (ℂ × SphereFibre) where
+  toLinearEquiv :=
+    { toFun := fun x ↦ (x.1.1, movingSphereModel x)
+      invFun := fun x ↦ ((x.1, (x.2 (.inl false), x.2 (.inl true))),
+        fun d ↦ x.2 (.inr d))
+      left_inv := fun _ ↦ rfl
+      right_inv := by
+        intro x
+        refine Prod.ext rfl (funext fun i ↦ ?_)
+        rcases i with b | d
+        · cases b <;> rfl
+        · rfl
+      map_add' := by
+        intro x y
+        refine Prod.ext rfl (funext fun i ↦ ?_)
+        rcases i with b | d
+        · cases b <;> rfl
+        · rfl
+      map_smul' := by
+        intro c x
+        refine Prod.ext rfl (funext fun i ↦ ?_)
+        rcases i with b | d
+        · cases b <;> rfl
+        · rfl }
+  norm_map' x := by
+    change max ‖x.1.1‖ ‖movingSphereModel x‖ = ‖x‖
+    apply le_antisymm
+    · refine max_le ((norm_fst_le x.1).trans (norm_fst_le x)) ?_
+      apply (pi_norm_le_iff_of_nonneg (norm_nonneg x)).2
+      intro i
+      rcases i with b | d
+      · cases b
+        · exact (norm_fst_le x.1.2).trans
+            ((norm_snd_le x.1).trans (norm_fst_le x))
+        · exact (norm_snd_le x.1.2).trans
+            ((norm_snd_le x.1).trans (norm_fst_le x))
+      · exact (norm_le_pi_norm x.2 d).trans (norm_snd_le x)
+    · rw [Prod.norm_def, Prod.norm_def, Prod.norm_def]
+      have hright : ‖movingSphereModel x‖ ≤ max ‖x.1.1‖ ‖movingSphereModel x‖ :=
+        le_max_right _ _
+      refine max_le (max_le (le_max_left _ _) (max_le ?_ ?_)) ?_
+      · exact (norm_le_pi_norm (movingSphereModel x) (.inl false)).trans hright
+      · exact (norm_le_pi_norm (movingSphereModel x) (.inl true)).trans hright
+      · exact (pi_norm_le_iff_of_nonneg ((norm_nonneg _).trans hright)).2
+          fun d ↦ (norm_le_pi_norm (movingSphereModel x) (.inr d)).trans hright
+
+/-- Lift the sphere comparison to the full original moving fibre.
+The planar factor remains its given identity frame. -/
+def movingSphereLift (Θ : SphereFibre ≃ₗᵢ[ℝ] SphereFibre) : Fibre ≃ₗᵢ[ℝ] Fibre :=
+  let e : (ℂ × SphereFibre) ≃ₗᵢ[ℝ] (ℂ × SphereFibre) :=
+    { (LinearEquiv.refl ℝ ℂ).prodCongr Θ.toLinearEquiv with
+      norm_map' := by
+        intro x
+        change max ‖x.1‖ ‖Θ x.2‖ = max ‖x.1‖ ‖x.2‖
+        rw [Θ.norm_map] }
+  movingFibreReindex.trans (e.trans movingFibreReindex.symm)
+
+theorem movingSphereLift_planar (Θ : SphereFibre ≃ₗᵢ[ℝ] SphereFibre) (x : Fibre) :
+    (movingSphereLift Θ x).1.1 = x.1.1 := rfl
+
+theorem movingSphereLift_spheres (Θ : SphereFibre ≃ₗᵢ[ℝ] SphereFibre) (x : Fibre) :
+    movingSphereModel (movingSphereLift Θ x) = Θ (movingSphereModel x) := by
+  funext i
+  rcases i with b | d
+  · cases b <;> rfl
+  · rfl
+
+/-- A sphere-frame comparison lifts to the exact full moving ambient frame. -/
+theorem movingAssemble_sphereLift
+    (p q : Bool ⊕ D → UnitSphere) (A B : Bool ⊕ D → M₃)
+    (Θ : SphereFibre ≃ₗᵢ[ℝ] SphereFibre)
+    (h : ∀ a, RotationField.readMap q B (Θ a) = RotationField.readMap p A a)
+    (x : Fibre) :
+    movingAssemble q B (movingSphereLift Θ x) = movingAssemble p A x := by
+  refine Prod.ext (Prod.ext rfl (Prod.ext ?_ ?_)) ?_
+  · exact congrFun (h (movingSphereModel x)) (.inl false)
+  · exact congrFun (h (movingSphereModel x)) (.inl true)
+  · funext d
+    exact congrFun (h (movingSphereModel x)) (.inr d)
+
+end Model
+
 section Moving
 
 variable {D : Type} [Fintype D]
@@ -159,6 +273,80 @@ theorem negative_moving_sphere_comparison
     (congrArg sphereCoords (negative_moving_end_anchor_eq T R S hR hS z₀ hz₀ hR₀ hS₀))
     (negative_moving_end_frame_ratio T R S hR hS z₀ z hz₀ hz hR₀ hS₀ hRz hSz) v
 
+/-- The single anchor isometry on the full original moving fibre. -/
+def negativeMovingEndComparison
+    (R S : ℝ) (hR : T.start ≤ R) (hS : T.start ≤ S) (z₀ : Point) :
+    Fibre ≃ₗᵢ[ℝ] Fibre :=
+  movingSphereLift (negativeMovingSphereComparison T R S hR hS z₀)
+
+/-- Exact comparison of the retained full moving-frame feature, for
+either value of the original direction Bool. -/
+theorem negative_moving_end_ambient_comparison
+    (R S : ℝ) (hR : T.start ≤ R) (hS : T.start ≤ S)
+    (z₀ z : Point) (hz₀ : z₀ ∈ Floer.closedStrip) (hz : z ∈ Floer.closedStrip)
+    (hR₀ : z₀.1 - R ≤ -(R / 2) - 1)
+    (hS₀ : z₀.1 - S ≤ -(S / 2) - 1)
+    (hRz : z.1 - R ≤ -(R / 2) - 1)
+    (hSz : z.1 - S ≤ -(S / 2) - 1) (v : Fibre) :
+    ((T.frames S hS).features (negativeEndSquare S z)).2.2.2.2
+        (negativeMovingEndComparison T R S hR hS z₀ v) =
+      ((T.frames R hR).features (negativeEndSquare R z)).2.2.2.2 v := by
+  rw [T.features_frame S hS, T.features_frame R hR]
+  apply movingAssemble_sphereLift
+  intro a
+  have h := negative_moving_sphere_comparison T R S hR hS z₀ z
+    hz₀ hz hR₀ hS₀ hRz hSz a
+  change RotationField.readMap
+      (sphereCoords (negativeBreakingPreglue C w u S (mid, mid)))
+      ((T.field S hS).matrixMap (negativeEndSquare S z))
+      (negativeMovingSphereComparison T R S hR hS z₀ a) =
+    RotationField.readMap
+      (sphereCoords (negativeBreakingPreglue C w u R (mid, mid)))
+      ((T.field R hR).matrixMap (negativeEndSquare R z)) a at h
+  rw [T.preglue_mid S hS, T.preglue_mid R hR] at h
+  exact h
+
+/-- The literal planar-gauge pullback of the original negative
+preglue equals the fixed endpoint pullback, including the original taper. -/
+theorem negative_moving_pullback_at_endPoint
+    (R : ℝ) (hR : T.start ≤ R) (z : Point) (hz : z ∈ Floer.closedStrip)
+    (hplateau : z.1 - R ≤ -(R / 2) - 1) :
+    planarGaugePullbackCenter W forward (negativeBreakingPreglue C w u R)
+        (negativeEndSquare R z) =
+      planarGaugeMotion W (-((1 - (chordParameter z.2 : ℝ)) *
+        (if forward then 0 else 1))) (stripMap u.map z) := by
+  have hfour := T.preglue_at.four_le
+  have hleft : z.1 - R ≤ 0 := by linarith
+  change planarGaugeMotion W (-taperedGaugeClock forward (negativeEndSquare R z))
+      (negativeBreakingPreglue C w u R (negativeEndSquare R z)) = _
+  rw [negative_end_taperedGaugeClock forward R z hleft,
+    negative_moving_preglue_at_endPoint T R hR z hz hplateau]
+
+/-- The original pullback centres agree exactly at the same endpoint
+coordinate for any two admitted negative necks. -/
+theorem negative_moving_pullback_comparison
+    (R S : ℝ) (hR : T.start ≤ R) (hS : T.start ≤ S)
+    (z : Point) (hz : z ∈ Floer.closedStrip)
+    (hRz : z.1 - R ≤ -(R / 2) - 1)
+    (hSz : z.1 - S ≤ -(S / 2) - 1) :
+    planarGaugePullbackCenter W forward (negativeBreakingPreglue C w u S)
+        (negativeEndSquare S z) =
+      planarGaugePullbackCenter W forward (negativeBreakingPreglue C w u R)
+        (negativeEndSquare R z) := by
+  rw [negative_moving_pullback_at_endPoint T S hS z hz hSz,
+    negative_moving_pullback_at_endPoint T R hR z hz hRz]
+
+/-- The gauge pushforward reads the same taper on both negative ends. -/
+theorem negative_moving_taper_comparison
+    (R S : ℝ) (hR : T.start ≤ R) (hS : T.start ≤ S) (z : Point)
+    (hRz : z.1 - R ≤ -(R / 2) - 1)
+    (hSz : z.1 - S ≤ -(S / 2) - 1) :
+    taperedGaugeClock forward (negativeEndSquare S z) =
+      taperedGaugeClock forward (negativeEndSquare R z) := by
+  have hfour := T.preglue_at.four_le
+  rw [negative_end_taperedGaugeClock forward S z (by linarith),
+    negative_end_taperedGaugeClock forward R z (by linarith)]
+
 end Negative
 
 section Positive
@@ -256,6 +444,80 @@ theorem positive_moving_sphere_comparison
     (positiveEndSquare R z) (positiveEndSquare S z)
     (congrArg sphereCoords (positive_moving_end_anchor_eq T R S hR hS z₀ hz₀ hR₀ hS₀))
     (positive_moving_end_frame_ratio T R S hR hS z₀ z hz₀ hz hR₀ hS₀ hRz hSz) v
+
+/-- The single anchor isometry on the full original moving fibre. -/
+def positiveMovingEndComparison
+    (R S : ℝ) (hR : T.start ≤ R) (hS : T.start ≤ S) (z₀ : Point) :
+    Fibre ≃ₗᵢ[ℝ] Fibre :=
+  movingSphereLift (positiveMovingSphereComparison T R S hR hS z₀)
+
+/-- Exact comparison of the retained full moving-frame feature, for
+either value of the original direction Bool. -/
+theorem positive_moving_end_ambient_comparison
+    (R S : ℝ) (hR : T.start ≤ R) (hS : T.start ≤ S)
+    (z₀ z : Point) (hz₀ : z₀ ∈ Floer.closedStrip) (hz : z ∈ Floer.closedStrip)
+    (hR₀ : R / 2 + 1 ≤ z₀.1 + R)
+    (hS₀ : S / 2 + 1 ≤ z₀.1 + S)
+    (hRz : R / 2 + 1 ≤ z.1 + R)
+    (hSz : S / 2 + 1 ≤ z.1 + S) (v : Fibre) :
+    ((T.frames S hS).features (positiveEndSquare S z)).2.2.2.2
+        (positiveMovingEndComparison T R S hR hS z₀ v) =
+      ((T.frames R hR).features (positiveEndSquare R z)).2.2.2.2 v := by
+  rw [T.features_frame S hS, T.features_frame R hR]
+  apply movingAssemble_sphereLift
+  intro a
+  have h := positive_moving_sphere_comparison T R S hR hS z₀ z
+    hz₀ hz hR₀ hS₀ hRz hSz a
+  change RotationField.readMap
+      (sphereCoords (positiveBreakingPreglue C w u S (mid, mid)))
+      ((T.field S hS).matrixMap (positiveEndSquare S z))
+      (positiveMovingSphereComparison T R S hR hS z₀ a) =
+    RotationField.readMap
+      (sphereCoords (positiveBreakingPreglue C w u R (mid, mid)))
+      ((T.field R hR).matrixMap (positiveEndSquare R z)) a at h
+  rw [T.preglue_mid S hS, T.preglue_mid R hR] at h
+  exact h
+
+/-- The literal planar-gauge pullback of the original positive
+preglue equals the fixed endpoint pullback, including the original taper. -/
+theorem positive_moving_pullback_at_endPoint
+    (R : ℝ) (hR : T.start ≤ R) (z : Point) (hz : z ∈ Floer.closedStrip)
+    (hplateau : R / 2 + 1 ≤ z.1 + R) :
+    planarGaugePullbackCenter W forward (positiveBreakingPreglue C w u R)
+        (positiveEndSquare R z) =
+      planarGaugeMotion W (-((1 - (chordParameter z.2 : ℝ)) *
+        (if forward then 1 else 0))) (stripMap u.map z) := by
+  have hfour := T.preglue_at.four_le
+  have hright : 1 ≤ z.1 + R := by linarith
+  change planarGaugeMotion W (-taperedGaugeClock forward (positiveEndSquare R z))
+      (positiveBreakingPreglue C w u R (positiveEndSquare R z)) = _
+  rw [positive_end_taperedGaugeClock forward R z hright,
+    positive_moving_preglue_at_endPoint T R hR z hz hplateau]
+
+/-- The original pullback centres agree exactly at the same endpoint
+coordinate for any two admitted positive necks. -/
+theorem positive_moving_pullback_comparison
+    (R S : ℝ) (hR : T.start ≤ R) (hS : T.start ≤ S)
+    (z : Point) (hz : z ∈ Floer.closedStrip)
+    (hRz : R / 2 + 1 ≤ z.1 + R)
+    (hSz : S / 2 + 1 ≤ z.1 + S) :
+    planarGaugePullbackCenter W forward (positiveBreakingPreglue C w u S)
+        (positiveEndSquare S z) =
+      planarGaugePullbackCenter W forward (positiveBreakingPreglue C w u R)
+        (positiveEndSquare R z) := by
+  rw [positive_moving_pullback_at_endPoint T S hS z hz hSz,
+    positive_moving_pullback_at_endPoint T R hR z hz hRz]
+
+/-- The gauge pushforward reads the same taper on both positive ends. -/
+theorem positive_moving_taper_comparison
+    (R S : ℝ) (hR : T.start ≤ R) (hS : T.start ≤ S) (z : Point)
+    (hRz : R / 2 + 1 ≤ z.1 + R)
+    (hSz : S / 2 + 1 ≤ z.1 + S) :
+    taperedGaugeClock forward (positiveEndSquare S z) =
+      taperedGaugeClock forward (positiveEndSquare R z) := by
+  have hfour := T.preglue_at.four_le
+  rw [positive_end_taperedGaugeClock forward S z (by linarith),
+    positive_end_taperedGaugeClock forward R z (by linarith)]
 
 end Positive
 
