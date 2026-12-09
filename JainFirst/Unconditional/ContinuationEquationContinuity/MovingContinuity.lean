@@ -114,12 +114,50 @@ variable {r : ℝ} {hr : 0 < r} {W : NativeCylindricalTestWindow hr} {forward : 
   {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {x y : HamiltonianChord P L₀ L₁} {C : ChordFlowCoordinates P L₀ L₁ x.val V}
 
+private theorem continuous_movingFeatureTuple {A : Type} [TopologicalSpace A]
+    (clock : C(ChordInterval, ℝ)) (p₀ : Bool ⊕ D → UnitSphere)
+    (Y : A → C(Square, Target)) (Q : A → C(Square, Bool ⊕ D → M₃))
+    (hY : Continuous Y) (hQ : Continuous Q) :
+    Continuous (fun p : A × Square ↦
+      ((clock p.2.1, (p.2.2 : ℝ)), (taperedGaugeClock forward p.2,
+        ((p.2.2 : ℝ), incl (planarGaugePullbackCenter W forward (Y p.1) p.2),
+          movingAssemble p₀ (Q p.1 p.2))))) := by
+  have hPull := (continuous_planarGaugePullbackCenter W forward).comp hY
+  have hPos : Continuous (fun p : A × Square ↦
+      incl (planarGaugePullbackCenter W forward (Y p.1) p.2)) :=
+    (cobordismFixedBoundary_fullAmbientInclusion D).contMDiff.continuous.comp
+      (continuous_eval.comp ((hPull.comp continuous_fst).prodMk continuous_snd))
+  have hMat : Continuous (fun p : A × Square ↦ movingAssemble p₀ (Q p.1 p.2)) :=
+    (contDiff_movingAssemble p₀).continuous.comp
+      (continuous_eval.comp ((hQ.comp continuous_fst).prodMk continuous_snd))
+  exact ((clock.continuous.comp continuous_snd.fst).prodMk
+    (continuous_subtype_val.comp continuous_snd.snd)).prodMk
+    (((continuous_taperedGaugeClock forward).comp continuous_snd).prodMk
+      ((continuous_subtype_val.comp continuous_snd.snd).prodMk (hPos.prodMk hMat)))
+
 section Negative
 
 variable {input : C(ChordInterval, CobordismFixedBoundaryAmbient (D → UnitSphere))}
   {w : ContinuationStrip K lower upper input x.val} {u : Strip P x y}
   (T : NegativeMovingFrames W forward lowerBrane upperBrane δ C w u)
   (hFormula : NegativeMovingFormula W forward T)
+
+private theorem negativeMovingFeatures_apply (R : ℝ) (hR : T.start ≤ R) (q : Square) :
+    (T.frames R hR).features q =
+      ((T.clock q.1, (q.2 : ℝ)), (taperedGaugeClock forward q,
+        ((q.2 : ℝ), incl (planarGaugePullbackCenter W forward
+          (negativeBreakingPreglue C w u R) q),
+          movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field R hR).matrixMap q)))) := by
+  have he := T.features_eq R hR
+  apply Prod.ext
+  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).1) he
+  apply Prod.ext
+  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).2.1) he
+  apply Prod.ext
+  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).2.2.1) he
+  apply Prod.ext
+  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).2.2.2.1) he
+  exact T.features_frame R hR q
 
 include hFormula
 
@@ -154,34 +192,14 @@ The physical clocks, planar pullback, position and complete frame matrix are
 all those of the original construction. -/
 theorem continuous_negativeMovingFeatures :
     Continuous (fun q : Ici T.start ↦ (T.frames q q.property).features) := by
-  have hPreg := continuous_negativeBreakingPreglue C w u T.preglue_at
-  have hPull := (continuous_planarGaugePullbackCenter W forward).comp hPreg
-  have hPos : Continuous (fun p : Ici T.start × Square ↦
-      incl (planarGaugePullbackCenter W forward (negativeBreakingPreglue C w u p.1) p.2)) :=
-    (cobordismFixedBoundary_fullAmbientInclusion D).contMDiff.continuous.comp
-      (continuous_eval.comp ((hPull.comp continuous_fst).prodMk continuous_snd))
-  have hMat : Continuous (fun p : Ici T.start × Square ↦
-      movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field p.1 p.1.property).matrixMap p.2)) :=
-    (contDiff_movingAssemble (sphereCoords (w.map (mid, mid)))).continuous.comp
-      (continuous_eval.comp
-        (((continuous_negativeMovingMatrixMap T hFormula).comp continuous_fst).prodMk continuous_snd))
-  have hFeature : Continuous (fun p : Ici T.start × Square ↦
-      ((T.clock p.2.1, (p.2.2 : ℝ)), (taperedGaugeClock forward p.2,
-        ((p.2.2 : ℝ), incl (planarGaugePullbackCenter W forward
-          (negativeBreakingPreglue C w u p.1) p.2),
-          movingAssemble (sphereCoords (w.map (mid, mid)))
-            ((T.field p.1 p.1.property).matrixMap p.2))))) :=
-    ((T.clock.continuous.comp continuous_snd.fst).prodMk
-      (continuous_subtype_val.comp continuous_snd.snd)).prodMk
-      (((continuous_taperedGaugeClock forward).comp continuous_snd).prodMk
-        ((continuous_subtype_val.comp continuous_snd.snd).prodMk (hPos.prodMk hMat)))
   apply ContinuousMap.continuous_of_continuous_uncurry
-  apply hFeature.congr
-  intro p
-  dsimp only [Function.uncurry]
-  have hm := T.features_frame p.1 p.1.property p.2
-  rw [T.features_eq p.1 p.1.property] at hm ⊢
-  exact Prod.ext rfl (Prod.ext rfl (Prod.ext rfl (Prod.ext rfl hm.symm)))
+  have h := continuous_movingFeatureTuple (W := W) (forward := forward) T.clock
+    (sphereCoords (w.map (mid, mid)))
+    (fun q : Ici T.start ↦ negativeBreakingPreglue C w u q)
+    (fun q : Ici T.start ↦ (T.field q q.property).matrixMap)
+    (continuous_negativeBreakingPreglue C w u T.preglue_at)
+    (continuous_negativeMovingMatrixMap T hFormula)
+  exact h.congr fun p ↦ (negativeMovingFeatures_apply T p.1 p.1.property p.2).symm
 
 end Negative
 
@@ -191,6 +209,23 @@ variable {output : C(ChordInterval, CobordismFixedBoundaryAmbient (D → UnitSph
   {w : ContinuationStrip K lower upper x.val output} {u : Strip P y x}
   (T : PositiveMovingFrames W forward lowerBrane upperBrane δ C w u)
   (hFormula : PositiveMovingFormula W forward T)
+
+private theorem positiveMovingFeatures_apply (R : ℝ) (hR : T.start ≤ R) (q : Square) :
+    (T.frames R hR).features q =
+      ((T.clock q.1, (q.2 : ℝ)), (taperedGaugeClock forward q,
+        ((q.2 : ℝ), incl (planarGaugePullbackCenter W forward
+          (positiveBreakingPreglue C w u R) q),
+          movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field R hR).matrixMap q)))) := by
+  have he := T.features_eq R hR
+  apply Prod.ext
+  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).1) he
+  apply Prod.ext
+  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).2.1) he
+  apply Prod.ext
+  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).2.2.1) he
+  apply Prod.ext
+  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).2.2.2.1) he
+  exact T.features_frame R hR q
 
 include hFormula
 
@@ -225,34 +260,14 @@ The physical clocks, planar pullback, position and complete frame matrix are
 all those of the original construction. -/
 theorem continuous_positiveMovingFeatures :
     Continuous (fun q : Ici T.start ↦ (T.frames q q.property).features) := by
-  have hPreg := continuous_positiveBreakingPreglue C w u T.preglue_at
-  have hPull := (continuous_planarGaugePullbackCenter W forward).comp hPreg
-  have hPos : Continuous (fun p : Ici T.start × Square ↦
-      incl (planarGaugePullbackCenter W forward (positiveBreakingPreglue C w u p.1) p.2)) :=
-    (cobordismFixedBoundary_fullAmbientInclusion D).contMDiff.continuous.comp
-      (continuous_eval.comp ((hPull.comp continuous_fst).prodMk continuous_snd))
-  have hMat : Continuous (fun p : Ici T.start × Square ↦
-      movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field p.1 p.1.property).matrixMap p.2)) :=
-    (contDiff_movingAssemble (sphereCoords (w.map (mid, mid)))).continuous.comp
-      (continuous_eval.comp
-        (((continuous_positiveMovingMatrixMap T hFormula).comp continuous_fst).prodMk continuous_snd))
-  have hFeature : Continuous (fun p : Ici T.start × Square ↦
-      ((T.clock p.2.1, (p.2.2 : ℝ)), (taperedGaugeClock forward p.2,
-        ((p.2.2 : ℝ), incl (planarGaugePullbackCenter W forward
-          (positiveBreakingPreglue C w u p.1) p.2),
-          movingAssemble (sphereCoords (w.map (mid, mid)))
-            ((T.field p.1 p.1.property).matrixMap p.2))))) :=
-    ((T.clock.continuous.comp continuous_snd.fst).prodMk
-      (continuous_subtype_val.comp continuous_snd.snd)).prodMk
-      (((continuous_taperedGaugeClock forward).comp continuous_snd).prodMk
-        ((continuous_subtype_val.comp continuous_snd.snd).prodMk (hPos.prodMk hMat)))
   apply ContinuousMap.continuous_of_continuous_uncurry
-  apply hFeature.congr
-  intro p
-  dsimp only [Function.uncurry]
-  have hm := T.features_frame p.1 p.1.property p.2
-  rw [T.features_eq p.1 p.1.property] at hm ⊢
-  exact Prod.ext rfl (Prod.ext rfl (Prod.ext rfl (Prod.ext rfl hm.symm)))
+  have h := continuous_movingFeatureTuple (W := W) (forward := forward) T.clock
+    (sphereCoords (w.map (mid, mid)))
+    (fun q : Ici T.start ↦ positiveBreakingPreglue C w u q)
+    (fun q : Ici T.start ↦ (T.field q q.property).matrixMap)
+    (continuous_positiveBreakingPreglue C w u T.preglue_at)
+    (continuous_positiveMovingMatrixMap T hFormula)
+  exact h.congr fun p ↦ (positiveMovingFeatures_apply T p.1 p.1.property p.2).symm
 
 end Positive
 

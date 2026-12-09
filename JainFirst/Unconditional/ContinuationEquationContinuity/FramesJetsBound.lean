@@ -113,8 +113,8 @@ theorem exists_straightTransportFeatures_jet_bound
       (T.coords d).matrix) :
     ∃ B, ∀ z ∈ S₀, ‖featureJet (straightTransportFeatures C m T) z‖ ≤ B := by
   obtain ⟨Bd, -, hBd⟩ := exists_straightTransportFeatures_derivative_bound C F m hm hAmbient T hCert
-  obtain ⟨Bv, hBv⟩ := (isCompact_range (straightTransportFeatures C m T).continuous)
-    .exists_bound_of_continuousOn (f := id) continuousOn_id
+  obtain ⟨Bv, hBv⟩ := (isCompact_range (straightTransportFeatures C m T).continuous).exists_bound_of_continuousOn
+    (f := id) continuousOn_id
   refine ⟨max Bv Bd, fun z hz ↦ norm_prod_le_iff.2 ⟨?_, ?_⟩⟩
   · exact (hBv _ (mem_range_self (stripParameter z.1, chordParameter z.2))).trans
       (le_max_left _ _)
