@@ -45,9 +45,9 @@ variable {E H M V F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (u : Strip P middle output)
   (hEnd : L₀ ⊆ Low) (hLower : ∀ t, lower t ⊆ Low)
 
-/-- Read the actual compact preglue in its unchanged fixed pair. This is
-the literal negative sewing class, not a proof about corrected strips or
-a compactification. -/
+/-- Read the actual variable-track preglue in its original fixed
+coefficient labels. The literal negative sewing class retains the full
+original exterior chords and both original component maps. -/
 theorem eventually_negativeMovingPreglue_signedClass_add
     (retr : SquareNeighborhoodRetracts M F Low L₁)
     (hClosed₀ : IsClosed Low) (hClosed₁ : IsClosed L₁)
