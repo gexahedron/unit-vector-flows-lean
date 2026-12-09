@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Native.StripAnalysis.SquareIntegrable
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import Mathlib.MeasureTheory.Function.L2Space
 
 /-!
 # Quantitative L2 control at the original positive strip weight
@@ -44,7 +45,9 @@ theorem lpNorm_smul_four_four_two
   have h := eLpNorm_le_eLpNorm_mul_eLpNorm_of_norm
     (p := 4) (q := 4) (r := 2) (fun (x : ℝ) (y : V) ↦ x • y) 1
     (continuous_fst.smul continuous_snd) ha.aestronglyMeasurable hf.aestronglyMeasurable
-    (ae_of_all _ fun z ↦ by simp only [norm_smul, NNReal.coe_one, one_mul])
+    (ae_of_all _ fun z ↦ by
+      simpa only [NNReal.coe_one, one_mul] using
+        (le_of_eq (norm_smul (a z) (f z))))
   simp only [ENNReal.coe_one, one_mul] at h
   have hr := ENNReal.toReal_mono (ENNReal.mul_ne_top ha.eLpNorm_ne_top hf.eLpNorm_ne_top) h
   simpa only [ENNReal.toReal_mul, toReal_eLpNorm] using hr

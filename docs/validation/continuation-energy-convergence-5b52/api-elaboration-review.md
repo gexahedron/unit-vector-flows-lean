@@ -94,3 +94,40 @@ physical map, full real-neck quantifier, nine-case paper constructor,
 blueprint status, or predecessor list. The action remains Open. The candidate
 requires successful fresh kernel and exhaustive audit evidence before
 acceptance, and the published batch is subject to independent final diff review.
+
+## Follow-up: complete the Holder pointwise inequality
+
+The exact locked CompareExp theorem asks for a pointwise inequality.
+In WeightedL2.lpNorm_smul_four_four_two the old
+`simp only [norm_smul, NNReal.coe_one, one_mul]` reduces that goal to
+a reflexive real inequality but does not prove it. Pinned Lean v4.36.0
+Elab/Tactic/Simp.lean defines simpOnlyBuiltins to contain only eq_self and
+iff_self, and disables the default simp theorems/simprocs for simp-only.
+Meta/Tactic/Simp/Main.lean closes a goal only when simplification returns
+True. There is no automatic reflexive-order completion in that proof.
+
+The pointwise bound is now supplied directly by
+`le_of_eq (norm_smul (a z) (f z))`, with only the unit coefficient
+simplified. This is the same mathematical norm identity and introduces
+no additional premise.
+
+WeightedL2 also directly imports Mathlib.MeasureTheory.Function.L2Space,
+because its norm-square proof explicitly uses the real L2 inner product and
+L2.inner_def. The obvious existing route through StripGluingWeightedEnergy
+imports that module privately. The direct import makes the proof dependency
+explicit without relying on a possible alternative public import path.
+The module was already a transitive byte dependency of the old source.
+
+The complete new WeightedL2 source SHA256 is
+`32b24f80dd09bbe98f0019ed2c43d65d81f73f4b41fe29b95ee7851359ceb9b7`.
+Two reviewers independently computed this hash from the exact published
+parent and the proposed two changes before publication. The evidence helper
+changes only that source pin. All theorem statements, Paper/Family sources,
+Audit, manifest, workflow and common gates are unchanged. This remains source
+review evidence, not a successful compiler receipt.
+
+Primary source checks used the locked Mathlib revision
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842 and Lean v4.36.0:
+- https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Function/LpSeminorm/CompareExp.lean
+- https://github.com/leanprover/lean4/blob/v4.36.0/src/Lean/Elab/Tactic/Simp.lean
+- https://github.com/leanprover/lean4/blob/v4.36.0/src/Lean/Meta/Tactic/Simp/Main.lean

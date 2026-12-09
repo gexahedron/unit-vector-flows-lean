@@ -48,7 +48,7 @@ PINNED = {
     "JainFirst/Unconditional/ContinuationEnergyConvergence/RetainedFamilies.lean": "8930ce81361abbd247f7bd4467cb7df3a8304f55d1d66be93dfc77e494ace441",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/SpliceIntegral.lean": "1dd209ba1a20b0d201e784ce91c88dba6e710ae0b1dad64a1ac82a90a8db3520",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/VelocityL2.lean": "8bfeb8b2afaf4e9698d9fe275c0296023277068ed3834499fd06b1890a44b42d",
-    "JainFirst/Unconditional/ContinuationEnergyConvergence/WeightedL2.lean": "558401f6decadcdd38c3836af4c7aae524c292ec7f16129992c80e4d8907cc21",
+    "JainFirst/Unconditional/ContinuationEnergyConvergence/WeightedL2.lean": "32b24f80dd09bbe98f0019ed2c43d65d81f73f4b41fe29b95ee7851359ceb9b7",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/Audit.lean": "c97d1c43bc2a8d69f9f8161f23932f3d9366567a19d16e670e1d5eb2912b397c",
     "ci/lean/contributions/continuation-energy-convergence-20261209-5b52.json": "72e8575dbced0a77b2d500ccb5c217c0f71ffc3eb8391bf3ee6c5d8b3b07cb5d",
     "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
