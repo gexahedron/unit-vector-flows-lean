@@ -113,10 +113,23 @@ attribute [local instance] compactFramesJetProper movingFramesFeatureBaseNormedG
   movingFramesFeatureDerivativeNormedSpace movingFramesJetNormedSpace movingFramesJetProper
   movingFramesTraceAtlas movingFramesTraceManifold
 
+variable {D : Type} [Fintype D]
+
 section Compact
 
-variable {D : Type} [Fintype D]
-  {form : SmoothTwoForm (sphereProductModel D) (D → UnitSphere)}
+local notation "CompactFibre" => D → EuclideanSpace ℝ (Fin 2)
+local notation "CompactAmb" => D → Vec3
+local notation "CompactFeature" => ℝ × CobordismFixedBoundaryFeatures CompactFibre CompactAmb
+
+local instance compactContinuityJetProper :
+    ProperSpace (CompactFeature × (Point →L[ℝ] CompactFeature)) := by
+  let _ : FiniteDimensional ℝ (CompactFibre →L[ℝ] CompactAmb) :=
+    ContinuousLinearMap.finiteDimensional
+  let _ : FiniteDimensional ℝ CompactFeature := inferInstance
+  let _ : FiniteDimensional ℝ (Point →L[ℝ] CompactFeature) := ContinuousLinearMap.finiteDimensional
+  exact FiniteDimensional.proper ℝ (CompactFeature × (Point →L[ℝ] CompactFeature))
+
+variable {form : SmoothTwoForm (sphereProductModel D) (D → UnitSphere)}
   {K : ContinuationData form} {lower upper : ChordInterval → Set (D → UnitSphere)}
   {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel D) (D → UnitSphere)}
   {δ : ℝ} {Pm Pp : StripData form} {L₀m L₁m L₀p L₁p : Set (D → UnitSphere)}
@@ -138,17 +151,49 @@ end Compact
 
 section Moving
 
-variable {D : Type} [Fintype D]
-
+local notation "R²" => EuclideanSpace ℝ (Fin 2)
 local notation "Target" => CobordismFixedBoundaryAmbient (D → UnitSphere)
 local notation "IM" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))
+local notation "MovingFibre" => (ℂ × (R² × R²)) × (D → R²)
+local notation "MovingAmb" => (ℂ × (Vec3 × Vec3)) × (D → Vec3)
+local notation "MovingBase" => CobordismFixedBoundaryFeatures MovingFibre MovingAmb
+local notation "MovingFeature" => Point × (ℝ × MovingBase)
+local notation "MovingJet" => MovingFeature × (Point →L[ℝ] MovingFeature)
+
+local instance movingContinuityBaseNormedGroup : NormedAddCommGroup MovingBase := by
+  unfold CobordismFixedBoundaryFeatures
+  infer_instance
+local instance movingContinuityBaseNormedSpace : NormedSpace ℝ MovingBase := by
+  unfold CobordismFixedBoundaryFeatures
+  infer_instance
+local instance movingContinuityFeatureNormedSpace : NormedSpace ℝ MovingFeature := Prod.normedSpace
+local instance movingContinuityFeatureDerivativeNormedSpace :
+    NormedSpace ℝ (Point →L[ℝ] MovingFeature) := by
+  let _ : SMulCommClass ℝ ℝ MovingFeature := smulCommClass_self ℝ MovingFeature
+  exact ContinuousLinearMap.toNormedSpace
+local instance movingContinuityJetNormedSpace : NormedSpace ℝ MovingJet := Prod.normedSpace
+local instance movingContinuityJetProper : ProperSpace MovingJet := by
+  let _ : FiniteDimensional ℝ (MovingFibre →L[ℝ] MovingAmb) := ContinuousLinearMap.finiteDimensional
+  let _ : FiniteDimensional ℝ MovingFeature := inferInstance
+  let _ : FiniteDimensional ℝ (Point →L[ℝ] MovingFeature) := ContinuousLinearMap.finiteDimensional
+  exact FiniteDimensional.proper ℝ MovingJet
 
 variable {rW : ℝ} {hrW : 0 < rW} {W : NativeCylindricalTestWindow hrW} {forward : Bool}
-  {form : SmoothTwoForm IM Target} {K : ContinuationData form}
-  {lower upper : ChordInterval → Set Target}
-  {lowerBrane upperBrane : ChordInterval → BraneData IM Target}
-  {δ : ℝ} {Pm Pp : StripData form} {L₀m L₁m L₀p L₁p : Set Target}
+  {form : SmoothTwoForm
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D))
+    (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {K : ContinuationData form}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {lowerBrane upperBrane : ChordInterval → BraneData
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D))
+    (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {δ : ℝ} {Pm Pp : StripData form}
+  {L₀m L₁m L₀p L₁p : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
   {Wm Wp : Type} [NormedAddCommGroup Wm] [NormedSpace ℝ Wm]
   [NormedAddCommGroup Wp] [NormedSpace ℝ Wp]
   {Cm : ∀ x : HamiltonianChord Pm L₀m L₁m, ChordFlowCoordinates Pm L₀m L₁m x.val Wm}

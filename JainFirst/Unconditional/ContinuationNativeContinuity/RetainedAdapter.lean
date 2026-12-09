@@ -38,15 +38,16 @@ local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 local notation "Point" => ℝ × ℝ
 local notation "Square" => ChordInterval × ChordInterval
 
-attribute [local instance] compactFramesJetProper movingFramesFeatureBaseNormedGroup
-  movingFramesFeatureBaseNormedSpace movingFramesFeatureNormedSpace
-  movingFramesFeatureDerivativeNormedSpace movingFramesJetNormedSpace movingFramesJetProper
-  movingFramesTraceAtlas movingFramesTraceManifold
+variable {D : Type} [Fintype D]
+
+attribute [local instance] compactContinuityJetProper movingContinuityBaseNormedGroup
+  movingContinuityBaseNormedSpace movingContinuityFeatureNormedSpace
+  movingContinuityFeatureDerivativeNormedSpace movingContinuityJetNormedSpace
+  movingContinuityJetProper movingFramesTraceAtlas movingFramesTraceManifold
 
 section Compact
 
-variable {D : Type} [Fintype D]
-  {form : SmoothTwoForm (sphereProductModel D) (D → UnitSphere)}
+variable {form : SmoothTwoForm (sphereProductModel D) (D → UnitSphere)}
   {K : ContinuationData form} {lower upper : ChordInterval → Set (D → UnitSphere)}
   {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel D) (D → UnitSphere)}
   {δ : ℝ} {Pm Pp : StripData form} {L₀m L₁m L₀p L₁p : Set (D → UnitSphere)}
@@ -80,8 +81,6 @@ theorem compactRecoveryContinuity
 end Compact
 
 section Moving
-
-variable {D : Type} [Fintype D]
 
 local notation "Target" => CobordismFixedBoundaryAmbient (D → UnitSphere)
 local notation "IM" => (ModelWithCorners.prod
