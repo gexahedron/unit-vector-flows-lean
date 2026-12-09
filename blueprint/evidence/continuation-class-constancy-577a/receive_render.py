@@ -22,24 +22,24 @@ REPOSITORY = "gexahedron/unit-vector-flows-lean"
 BRANCH = "codex/continuation-class-local-constancy-20261209-577a"
 WORKFLOW = ".github/workflows/continuation-class-render-receive-577a.yml"
 HELPER = "blueprint/evidence/continuation-class-constancy-577a/receive_render.py"
-SOURCE = "ae1f60896f63e47f1d9682472e7510ece6c2723b"
-RUN_ID, ATTEMPT = 48218297858, 1
-ARTIFACT_ID = 16244502745
-ARTIFACT_NAME = "continuation-blueprint-577a-48218297858-1"
-ZIP_BYTES = 2378779
-ZIP_SHA256 = "318ccf159cbfde317fc3bec2c4e70b35af79494c10f8f35f150dcf98c5e6cdc3"
+SOURCE = "f0908a25dc2683f206074fc7c2abaa1c00cbc73b"
+RUN_ID, ATTEMPT = 48249220286, 1
+ARTIFACT_ID = 16256629939
+ARTIFACT_NAME = "continuation-blueprint-577a-48249220286-1"
+ZIP_BYTES = 2454151
+ZIP_SHA256 = "6c24d3ed34bc49966ef597b661afcdbe5119ec483da72cbec54970d59730bc81"
 SOURCE_WORKFLOW = ".github/workflows/continuation-class-blueprint-577a.yml"
 SOURCE_HELPER = "blueprint/evidence/continuation-class-constancy-577a/render_blueprint.py"
 SOURCE_PINS = {
-    SOURCE_HELPER: ("97bbb04fa6e54d4a794e89c4434e207ab2c13e07",
-                    "709146a92f80824f2621ccabe7f6f85a1c088cbd9b7f91c940a0b41f9454e2bd"),
-    SOURCE_WORKFLOW: ("88375ac27b1ca84889c66ada77b80c36a9238ddd",
-                      "8bff0d2dc28da58dbb41314a552a0bcac0db946e6afe5683350e2745b008066b"),
+    SOURCE_HELPER: ("67b20f118b4a5f1e9820eea4e552a3a4831aee16",
+                    "0350dce18969fc8fa13af3ec9a29ab2b99daddf97bb794212245ebd2d57a5f5b"),
+    SOURCE_WORKFLOW: ("3b1e95f7ce32d756b46445204bfa7b5fe284680d",
+                      "c918eb8aad0135e4cddea0290941641f4a5a94962ecc30861c3171904ad9c136"),
     "blueprint/build.py": ("ab5c36853cf263b5d3e3b8d00fbec0909bb3b6f7",
                           "fc093a10268a451ec0e5d98912535f4ea27e91b7c8b273bc45603151d57d8eb3"),
 }
-TREE_FILES = 15015
-TREE_SHA256 = "ca484d38b683d59365e7c622d20918bf583aa8c76ae4baa9c6e14c8f87de1b7a"
+TREE_FILES = 16057
+TREE_SHA256 = "6e9fb258c6b08aab789eaff208e50d0ec25af97cf03c1f13d707314b770d3655"
 OUTPUTS = ("blueprint/index.html", "blueprint/dependency_graph.svg",
            "blueprint/archived.html", "blueprint/bundled.html")
 PACKET_NAMES = {"manifest.json", "source-inputs.json", "command.log"} | {
