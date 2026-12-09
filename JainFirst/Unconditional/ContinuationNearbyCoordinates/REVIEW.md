@@ -568,3 +568,38 @@ Repaired `Main.lean` has SHA-256
 `7bb101c59ec1bb4c89490ababaff8312433c02ccf4358c4740dc5acda5104f8d`.
 Fresh compilation of this repair, all higher consumers, the audit and full
 original-artifact acceptance remain pending.
+
+## Fifth full-run diagnostic: original brane namespace
+
+Full run
+[48248255389](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48248255389)
+at `3a06a37ffa90ad4e1b16b230256dcae397f7d433` produced twelve fresh passing
+module receipts with stable inputs,
+including `Main`. `Compact` and `Moving` failed, and five higher modules were
+blocked. The original ZIP is 26,582,422 bytes with SHA-256
+`e15b2c5ee3b5a8448b5ce25566a79a2eca96346bdb3058c7140b3287e8ed44f0`;
+the reviewer independently rehashed those saved bytes and read the original
+strict receipts. The unchanged failing logs are under
+`/tmp/jain-5f89-env/nearby-full-48248255389-logs/`.
+
+Both direct failures first report the unknown identifier `BraneData` in the
+original brane-track declarations, followed by local-model alias diagnostics.
+The original type is declared in `JainFirst.NativeInterface.V2.Data`, at line
+27, inside the namespace `JainFirst.NativeInterface.V2`. The repair opens that
+namespace in `Compact.lean` and `Moving.lean`. The same concrete setup defect
+was present in the two blocked family consumers, and the same one-line
+namespace addition was applied there. Every predicate, theorem statement and
+proof body is otherwise unchanged.
+
+Reviewed SHA-256 values are `9d047fd612353eeac7e37acfbe6ef5e085348901325b833c6016e1e3e2659f82`
+for `Compact`, `c2c17aa4e6393b9c7481671090060d2f3a0c623c6caafc0940c35e15b910b7eb`
+for `Moving`, `11c1315bc5b54ab1c18d3d195feb6e8a03a3796b55974bff6c41ccc790f3f388`
+for `CompactFamily`, and
+`460e13f6adaadf819b669592f817a29fd2277dbe63cd81da5b2893183dae49c7`
+for `MovingFamily`. Root and the coordinate-jet reviewer independently checked
+the original type declaration and both family changes; the inverse-source reviewer checked the two direct
+repairs against the original logs and source declaration. The later alias
+errors are treated as potentially cascading until a fresh check confirms the
+complete repairs. The two family files remain untested beyond the previously
+blocked status. Full compilation, audit and original-artifact acceptance remain
+pending.
