@@ -67,7 +67,7 @@ private theorem contMDiff_referencePullbackCotangent :
       ((i.contMDiff.comp contMDiff_fst).prodMk contMDiff_snd)
   exact CotangentBundle.contMDiff_mk_comp_mfderiv
     (g := (Prod.fst : M × (A →L[ℝ] ℝ) → M)) (f := i)
-    (fun _ ↦ rfl) hb contMDiff_fst i.contMDiff (by simp : (∞ : ℕ∞ω) + 1 ≤ ∞)
+    (fun _ ↦ rfl) hb contMDiff_fst i.contMDiff (by simp : (∞ : ℕ∞ω) + 1 ≤ (∞ : ℕ∞ω))
 
 /-- The smooth ambient inverse recovers the exact original model frame
 on every tangent vector at the same physical centre. -/
@@ -138,7 +138,7 @@ covector on the whole closed strip. Away from the cutoff support it is the
 zero covector along the original strip, so no frame identification is
 needed outside the retained component window. -/
 theorem contMDiffOn_cutoff_reference_covector
-    (u : Strip D input output) {U : Set Point} (hU : IsOpen U) (hUi : U ⊆ openStrip)
+    (u : Strip D input output) {U : Set Point} (hU : IsOpen U) (_hUi : U ⊆ openStrip)
     (q : Point → Point) (hq : ContDiffOn ℝ ∞ q U) (hqi : MapsTo q U openStrip)
     (hcentre : ∀ z ∈ U, stripMap (S.map 0) (q z) = stripMap u.map z)
     (η : Point → E →L[ℝ] ℝ) (hη : ContDiffOn ℝ ∞ η U)
@@ -167,14 +167,18 @@ theorem contMDiffOn_cutoff_reference_covector
     have he := referenceTubeAmbientLeftInverse_frame_of_centre S i (hqi hzu) (hcentre z hzu) v
     exact congrArg (fun a : E ↦ β z * η z a) he.symm
   · have hzero : β z = 0 := image_eq_zero_of_notMem_tsupport hs
-    simp only [hzero, zero_smul, ContinuousLinearMap.zero_apply]
+    change β z * η z (S.frame 0 (q z) v) =
+      β z * η z (R z (mfderiv I 𝓘(ℝ, A) i (stripMap u.map z) v))
+    simp only [hzero, zero_mul]
 
 /-- Compact support is retained as fibrewise support of the exact
 physical covector, independently of any tangent trivialization. -/
 theorem hasCompactSupport_cutoff_reference_covector
     (q : Point → Point) (η : Point → E →L[ℝ] ℝ)
     (β : Point → ℝ) (hβ : HasCompactSupport β) :
-    HasCompactSupport (fun z ↦ β z • (η z).comp (S.frame 0 (q z)).toContinuousLinearMap) :=
+    HasCompactSupport (show Point → E →L[ℝ] ℝ from fun z ↦
+      β z • (η z).comp (S.frame 0 (q z)).toContinuousLinearMap) :=
   hβ.smul_right
 
 end JainFirst.Unconditional.ContinuationPhysicalPhase
+

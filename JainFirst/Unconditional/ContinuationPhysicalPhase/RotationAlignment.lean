@@ -3,6 +3,7 @@ module
 public import JainFirst.Unconditional.ContinuationBreakingFrames.RotationFrame
 public import JainFirst.Floer.V4.PairExistence.SphereRawTransport
 public import JainFirst.Unconditional.StageGluing.Frames.Transport.FrameAlgebra
+import all JainFirst.Floer.V4.PairExistence.GraphVertexRotationLift
 
 /-!
 # Exact model alignment of the retained rotation frames
