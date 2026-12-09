@@ -50,7 +50,7 @@ structure OriginalReferencePhase
   anchor_mem : anchor ∈ componentPhaseWindow width
   test : InteriorPhaseTest E
   test_support : tsupport test.cutoff ⊆ componentPhaseWindow width
-  chart : PartialDiffeomorph (IP.prod 𝓘(ℝ, E)) (IP.prod I)
+  chart : PartialDiffeomorph ((IP).prod 𝓘(ℝ, E)) ((IP).prod I)
     (Point × E) (Point × M) ∞
   chart_source : chart.source = openStrip ×ˢ ball (0 : E) S.radius
   chart_graph : (chart : Point × E → Point × M) = augmentedTube S

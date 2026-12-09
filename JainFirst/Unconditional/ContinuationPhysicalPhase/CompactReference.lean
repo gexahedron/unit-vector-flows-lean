@@ -48,8 +48,8 @@ variable {D : Type} [Fintype D]
 
 local notation "Fibre" => (D → EuclideanSpace ℝ (Fin 2))
 local notation "Iₛ" => sphereProductModel D
-local notation "I₀" => IP.prod 𝓘(ℝ, Fibre)
-local notation "I₁" => IP.prod Iₛ
+local notation "I₀" => (IP).prod 𝓘(ℝ, Fibre)
+local notation "I₁" => (IP).prod Iₛ
 
 section Negative
 
@@ -85,7 +85,7 @@ theorem exists_negative_compact_physical_reference (hu : u.Nonstationary) :
           (∫ z, J.cutoff z * J.covector
             ((T.frames R₀ hR₀).tube.frame 0 (negativeEndPoint R₀ z)
               (mfderiv IP Iₛ (stripMap u.map) z (1, 0)))) = 1 ∧
-          ContMDiffOn IP (Iₛ.prod 𝓘(ℝ, Fibre →L[ℝ] ℝ)) ∞
+          ContMDiffOn IP ((Iₛ).prod 𝓘(ℝ, Fibre →L[ℝ] ℝ)) ∞
             (fun z ↦ (⟨stripMap u.map z,
               referencePhaseCovector (T.frames R₀ hR₀).tube (negativeEndPoint R₀) J z⟩ :
                 CotangentBundle Iₛ (D → UnitSphere))) openStrip ∧
@@ -154,7 +154,7 @@ theorem exists_positive_compact_physical_reference (hu : u.Nonstationary) :
           (∫ z, J.cutoff z * J.covector
             ((T.frames R₀ hR₀).tube.frame 0 (positiveEndPoint R₀ z)
               (mfderiv IP Iₛ (stripMap u.map) z (1, 0)))) = 1 ∧
-          ContMDiffOn IP (Iₛ.prod 𝓘(ℝ, Fibre →L[ℝ] ℝ)) ∞
+          ContMDiffOn IP ((Iₛ).prod 𝓘(ℝ, Fibre →L[ℝ] ℝ)) ∞
             (fun z ↦ (⟨stripMap u.map z,
               referencePhaseCovector (T.frames R₀ hR₀).tube (positiveEndPoint R₀) J z⟩ :
                 CotangentBundle Iₛ (D → UnitSphere))) openStrip ∧
