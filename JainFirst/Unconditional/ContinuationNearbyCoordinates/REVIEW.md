@@ -295,3 +295,40 @@ bounded evidence; the checkpoint bodies and old build outputs are not. The
 new lane concurrency suffix starts isolated jobs without cancelling others.
 Both helper self-tests passed during review. This remains infrastructure
 review, with Lean proof, executed audit and artifact acceptance still pending.
+
+## First actual uniform-inverse diagnostics and reviewed repairs
+
+The strict four-root probe
+[run 48235433815](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48235433815)
+at source `c62261dae6329bcd5d37b4cc88e56482707b1ab5` reached the owned Lean
+sources and failed on concrete elaboration errors. The unchanged original job
+log was saved locally at
+`/tmp/jain-5f89-env/portable-probe-48235433815-original.log`.
+This failed diagnostic run is not proof or action acceptance.
+
+The resulting `UniformInverse.lean` repair has SHA-256
+`e51a229d664a29d426da84ad5d7b414b936b64a7bf5e61bcf6e0b4f485fd20fe`.
+Both complete public theorem statements are byte-identical to the initial
+reviewed source. The repairs make product-domain and zero-point memberships
+explicit, expose the local derivative abbreviation before rewriting its
+injectivity claim, and evaluate the tangent identity with `DFunLike.congr_fun`
+instead of rewriting through a dependent choice. They also expose the native
+center's continuous-map coercion and use the correct cancellation lemma for
+the common right subtrahend. No geometric premise, conclusion or constant
+quantifier changed; `UniformFrames.lean` is unchanged.
+
+The root reviewer independently compared these edits with the actual
+diagnostics and confirmed that they preserve the original mathematical
+argument. The separate `coordinate_jets` reviewer independently confirmed
+the same repaired source hash and all eight changes, including preservation
+of both actual native-neighborhood conditions in the recovery step.
+The repaired source still requires renewed strict compilation,
+the complete original-action consumer and executed audit, and independent
+artifact acceptance.
+
+The independent inverse-source reviewer also inspected the contemporaneous
+`JetDifference.lean` repair (SHA-256
+`42f5f7bb37d82346505981d87a95e0ea83599530e123d0dbaa0de4d50a1c9ddd`).
+Its two added `change` commands expose the already selected Boolean end:
+`a < z.1` in the false branch and `z.1 < -a` in the true branch. The hypotheses,
+tail orientations and existing linear-arithmetic argument are unchanged.

@@ -67,9 +67,11 @@ theorem AmbientTailJets.of_eventually_equal {f g e : Point → A} {out : Bool} {
     · exact hs.trans (neg_le_neg (le_max_left _ _))
   have hStrict : if out then z.1 < -a else a < z.1 := by
     cases out
-    · have hza := (le_max_right R (|a| + 1)).trans hs
+    · change a < z.1
+      have hza := (le_max_right R (|a| + 1)).trans hs
       linarith [le_abs_self a]
-    · have hza := hs.trans (neg_le_neg (le_max_right R (|a| + 1)))
+    · change z.1 < -a
+      have hza := hs.trans (neg_le_neg (le_max_right R (|a| + 1)))
       linarith [le_abs_self a]
   have hEv : g - e =ᶠ[𝓝[Floer.closedStrip] z] f - e := by
     cases out

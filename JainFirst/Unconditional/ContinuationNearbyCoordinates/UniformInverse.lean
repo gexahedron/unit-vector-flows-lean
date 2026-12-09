@@ -66,13 +66,15 @@ theorem exists_uniformDisplacementInverse
   let R (p : Z × W) : Z × E := (p.1, L p.1 p.2)
   have hR : ContDiffOn ℝ ∞ R (U₀ ×ˢ univ) :=
     contDiff_fst.contDiffOn.prodMk
-      ((hL.comp contDiff_fst.contDiffOn (fun _ hp ↦ hp.1)).clm_apply
+      ((hL.comp contDiff_fst.contDiffOn
+        (fun (p : Z × W) (hp : p ∈ U₀ ×ˢ (univ : Set W)) ↦ hp.1)).clm_apply
         contDiff_snd.contDiffOn)
   let d (p : Z × E) : W := F p - F (p.1, 0)
   have hd : ContDiff ℝ ∞ d := hF.sub (hF.comp (contDiff_fst.prodMk contDiff_const))
   let H (p : Z × E) : E := L p.1 (d p)
   have hH : ContDiffOn ℝ ∞ H (U₀ ×ˢ univ) :=
-    (hL.comp contDiff_fst.contDiffOn (fun _ hp ↦ hp.1)).clm_apply hd.contDiffOn
+    (hL.comp contDiff_fst.contDiffOn
+      (fun (p : Z × E) (hp : p ∈ U₀ ×ˢ (univ : Set E)) ↦ hp.1)).clm_apply hd.contDiffOn
   have hzero (a : Z) : H (a, 0) = 0 := by simp [H, d]
   have hD (a : Z) (ha : a ∈ K) : fiberDerivative H (a, 0) = 1 := by
     have hF₀ := hasFDerivAt_fiberDerivative F (p := (a, 0))
@@ -95,7 +97,8 @@ theorem exists_uniformDisplacementInverse
     rintro ⟨a, b⟩ ⟨ha, hb⟩
     have hb' : b = 0 := hb
     subst b
-    have ht := e.map_source (hsrc ⟨ha, mem_singleton _⟩)
+    have hs : (a, (0 : E)) ∈ e.source := hsrc ⟨ha, mem_singleton _⟩
+    have ht := e.map_source hs
     rw [he, hzero] at ht
     exact ⟨⟨hKU₀ ha, mem_univ _⟩, by simpa [R] using ht⟩
   obtain ⟨U, V, hU, hV, hKU, h0V, hUV⟩ :=
@@ -108,7 +111,7 @@ theorem exists_uniformDisplacementInverse
       (fun _ hp ↦ (hUB hp).2)).snd
   refine ⟨U, Q, ρ, hU, hKU, hρ, hQ, ?_, ?_⟩
   · intro a ha
-    have hs := hsrc ⟨ha, mem_singleton (0 : E)⟩
+    have hs : (a, (0 : E)) ∈ e.source := hsrc ⟨ha, mem_singleton _⟩
     have hh := e.left_inv hs
     rw [he, hzero] at hh
     simpa [Q, R] using congrArg Prod.snd hh
@@ -161,6 +164,7 @@ theorem exists_uniformNativeRecovery
   have hInj : ∀ a ∈ K, Injective (A a) := by
     intro a ha
     obtain ⟨x, _, e, he⟩ := hActual a ha
+    change Injective (fiberDerivative F (a, 0))
     rw [he]
     exact (i.isSmoothEmbedding.isImmersion.mfderiv_injective (by simp) x).comp e.injective
   let c (a : K) : M := (hActual a a.property).choose
@@ -178,10 +182,12 @@ theorem exists_uniformNativeRecovery
     obtain ⟨e, he⟩ := (hActual a a.property).choose_spec.2
     have hl := cobordismFixedBoundary_smoothLeftInverse_left (A a) (hInj a a.property)
     intro v w hvw
-    have he' (v : E) : A a (e.symm v) = mfderiv I 𝓘(ℝ, W) i (c a) v := by
-      rw [he]
-      change mfderiv I 𝓘(ℝ, W) i (c a) (e (e.symm v)) = _
-      rw [e.apply_symm_apply]
+    have he' (v : TangentSpace I (c a)) :
+        A a (e.symm v) = mfderiv I 𝓘(ℝ, W) i (c a) v := by
+      have hh := DFunLike.congr_fun he (e.symm v)
+      change A a (e.symm v) =
+        mfderiv I 𝓘(ℝ, W) i (c a) (e (e.symm v)) at hh
+      simpa only [e.apply_symm_apply] using hh
     have hh : L a (A a (e.symm v)) = L a (A a (e.symm w)) := by
       rw [he', he']
       exact hvw
@@ -245,11 +251,13 @@ theorem exists_uniformNativeRecovery
       rw [← hTube _ hvR, ← hc aa]
       exact hnb.2
     apply huniq aa _ y hclose
-    · simpa only [← hxc] using ball_subset_ball hρε hy
+    · change i y - i (c aa) ∈ ball (0 : W) ε
+      rw [← hxc]
+      exact ball_subset_ball hρε hy
     · change L a (i (T (Q (a, b)))) = L a (i y)
       rw [hTube _ hvR, hcenter] at hp
       dsimp only [b] at hp
       rw [map_sub, map_sub] at hp
-      exact sub_right_inj.1 hp
+      exact sub_left_inj.1 hp
 
 end JainFirst.Unconditional.ContinuationNearbyCoordinates
