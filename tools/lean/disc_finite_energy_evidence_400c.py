@@ -16,8 +16,8 @@ from pathlib import Path
 import subprocess
 import tarfile
 
-PROOF_SHA = '1cab1734f868db6d938a79276c9eccf927e6b823'
-PROOF_TREE = 'a8fd967b13058b4a09dd5e3cfe213be5df1a8bdc'
+PROOF_SHA = 'e58fc553f9b6f0f28ec5b136c724667ad4fff8d6'
+PROOF_TREE = 'bf3bf2ae813b35e7bdb972b6d11e80002239dc96'
 REPOSITORY = 'gexahedron/unit-vector-flows-lean'
 BRANCH = 'codex/disc-finite-energy-check-20261209-400c'
 ACTION = 'face-pregluing--disc-coherent-finite-energy'
