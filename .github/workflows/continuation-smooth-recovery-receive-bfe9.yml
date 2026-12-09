@@ -1,0 +1,192 @@
+name: Continuation smooth recovery independent evidence receiver bfe9
+
+on:
+  push:
+    branches: [codex/continuation-smooth-recovery-receive-20261209-bfe9]
+    paths:
+      - '.github/workflows/continuation-smooth-recovery-receive-bfe9.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-smooth-recovery-receive-bfe9-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PROOF_SHA: 84a38cf7e411084a7c2b0c036bb61591786d3087
+  PROOF_TREE: d7f9b32ca572c818e4e1e064ef5894ead74d3224
+  CONTROLLER_SHA: c427c3fa47fab76cd29325efb37f8cfe42a77939
+  PRODUCER_RUN: '48297215790'
+  PRODUCER_ATTEMPT: '1'
+  ARTIFACT_ID: '16281736568'
+  ARTIFACT_SHA256: 5a08fa4a5a38953bae73e58fb1b4ac928fa3fc8927b774d2d6bce2d320ed7890
+  CHECKER_SHA256: f000a305bcc6bbf7515aebc696277a882988b83bc65e82b3164831484a3747f2
+
+jobs:
+  independent-receiver:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate the whole provider ZIP and verify every fresh receipt and audit row
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PYTHON'
+          import base64, hashlib, json, os, pathlib, re, shutil, stat, subprocess, sys
+          import urllib.error, urllib.parse, urllib.request, zipfile
+
+          repo = 'gexahedron/unit-vector-flows-lean'
+          workflow = '.github/workflows/continuation-smooth-recovery-bfe9.yml'
+          branch = 'codex/continuation-smooth-recovery-check-20261209-bfe9'
+          checker_path = 'tools/lean/continuation_smooth_recovery_evidence_bfe9.py'
+          pins = {k: os.environ[k] for k in (
+              'PROOF_SHA', 'PROOF_TREE', 'CONTROLLER_SHA', 'PRODUCER_RUN',
+              'PRODUCER_ATTEMPT', 'ARTIFACT_ID', 'ARTIFACT_SHA256', 'CHECKER_SHA256')}
+          for key in ('PROOF_SHA', 'PROOF_TREE', 'CONTROLLER_SHA'):
+              assert re.fullmatch('[0-9a-f]{40}', pins[key]), key
+          for key in ('ARTIFACT_SHA256', 'CHECKER_SHA256'):
+              assert re.fullmatch('[0-9a-f]{64}', pins[key]), key
+          for key in ('PRODUCER_RUN', 'PRODUCER_ATTEMPT', 'ARTIFACT_ID'):
+              assert re.fullmatch('[1-9][0-9]*', pins[key]), key
+          assert os.environ['GITHUB_REPOSITORY'] == repo
+          out = pathlib.Path('.bfe9-evidence').resolve()
+          out.mkdir(exist_ok=False)
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+              'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28',
+              'User-Agent': 'jain-bfe9-independent-evidence-receiver'}
+
+          def api(path):
+              assert path.startswith('/repos/' + repo + '/')
+              with urllib.request.urlopen(urllib.request.Request(
+                      'https://api.github.com' + path, headers=headers), timeout=120) as response:
+                  return json.load(response)
+
+          def save(name, value):
+              (out / name).write_text(json.dumps(value, indent=2, sort_keys=True) + '\n')
+
+          run = api(f"/repos/{repo}/actions/runs/{pins['PRODUCER_RUN']}")
+          save('provider-run.json', run)
+          assert str(run['id']) == pins['PRODUCER_RUN']
+          assert str(run['run_attempt']) == pins['PRODUCER_ATTEMPT']
+          assert run['head_sha'] == pins['CONTROLLER_SHA']
+          assert run['head_repository']['full_name'] == repo
+          assert run['path'] == workflow and run['head_branch'] == branch
+          assert run['event'] == 'push'
+          assert run['status'] == 'completed' and run['conclusion'] == 'success'
+          commit = api(f"/repos/{repo}/git/commits/{pins['PROOF_SHA']}")
+          save('proof-commit.json', commit)
+          assert commit['sha'] == pins['PROOF_SHA']
+          assert commit['tree']['sha'] == pins['PROOF_TREE']
+          artifact = api(f"/repos/{repo}/actions/artifacts/{pins['ARTIFACT_ID']}")
+          save('provider-artifact.json', artifact)
+          assert str(artifact['id']) == pins['ARTIFACT_ID']
+          assert artifact['expired'] is False
+          assert artifact['name'] == (
+              f"continuation-smooth-recovery-bfe9-{pins['PRODUCER_RUN']}-{pins['PRODUCER_ATTEMPT']}")
+          assert str(artifact['workflow_run']['id']) == pins['PRODUCER_RUN']
+          assert artifact['workflow_run']['head_sha'] == pins['CONTROLLER_SHA']
+          assert artifact['digest'] == 'sha256:' + pins['ARTIFACT_SHA256']
+          assert 0 < artifact['size_in_bytes'] <= 1024 ** 3
+
+          # Read the redirect without forwarding the GitHub token to blob storage.
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, response_headers, newurl):
+                  return None
+          request = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/actions/artifacts/{pins['ARTIFACT_ID']}/zip",
+              headers=headers)
+          opener = urllib.request.build_opener(NoRedirect)
+          try:
+              opener.open(request, timeout=120)
+              raise AssertionError('Expected GitHub artifact download redirect')
+          except urllib.error.HTTPError as error:
+              assert error.code in (301, 302, 303, 307, 308), error.code
+              location = error.headers['Location']
+          assert urllib.parse.urlparse(location).scheme == 'https'
+          archive = out / 'provider.zip'
+          digest = hashlib.sha256()
+          size = 0
+          with urllib.request.urlopen(location, timeout=120) as response, archive.open('wb') as stream:
+              for block in iter(lambda: response.read(1024 * 1024), b''):
+                  size += len(block)
+                  assert size <= artifact['size_in_bytes']
+                  digest.update(block)
+                  stream.write(block)
+          assert size == artifact['size_in_bytes']
+          assert digest.hexdigest() == pins['ARTIFACT_SHA256']
+
+          extracted = out / 'provider'
+          extracted.mkdir()
+          with zipfile.ZipFile(archive) as zipped:
+              members = zipped.infolist()
+              assert sum(m.file_size for m in members) <= 2 * 1024 ** 3
+              seen = set()
+              for member in members:
+                  path = pathlib.PurePosixPath(member.filename)
+                  assert member.filename and '\\' not in member.filename
+                  assert not path.is_absolute() and '..' not in path.parts
+                  assert path.parts and ':' not in path.parts[0]
+                  normal = path.as_posix().rstrip('/')
+                  assert normal not in seen, normal
+                  seen.add(normal)
+                  mode = member.external_attr >> 16
+                  assert stat.S_IFMT(mode) in (0, stat.S_IFREG, stat.S_IFDIR)
+                  assert not stat.S_ISLNK(mode)
+                  target = extracted.joinpath(*path.parts)
+                  if member.is_dir():
+                      target.mkdir(parents=True, exist_ok=True)
+                  else:
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      with zipped.open(member) as source, target.open('xb') as dest:
+                          shutil.copyfileobj(source, dest)
+
+          checker = api(f"/repos/{repo}/contents/{checker_path}?ref={pins['PROOF_SHA']}")
+          save('checker-provider.json', checker)
+          assert checker['encoding'] == 'base64'
+          checker_bytes = base64.b64decode(''.join(checker['content'].split()), validate=True)
+          assert hashlib.sha256(checker_bytes).hexdigest() == pins['CHECKER_SHA256']
+          executable = out / 'reviewed-evidence-checker.py'
+          executable.write_bytes(checker_bytes)
+          command = [sys.executable, str(executable), str(extracted),
+              '--proof-sha', pins['PROOF_SHA'], '--proof-tree', pins['PROOF_TREE'],
+              '--controller-sha', pins['CONTROLLER_SHA'], '--run', pins['PRODUCER_RUN'],
+              '--attempt', pins['PRODUCER_ATTEMPT']]
+          result = subprocess.run(command, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+          (out / 'checker.log').write_text(result.stdout)
+          print(result.stdout)
+          assert result.returncode == 0, 'Whole-provider evidence checker failed'
+          report = json.loads((out / 'independent-primary-contribution-check.json').read_text())
+          assert report['status'] == 'source-bound-fresh-compiler-and-exhaustive-axiom-evidence-verified'
+          assert report['fresh_records_verified'] == 10
+          assert report['origins_verified'] == 9 and report['required_public_heads_verified'] == 22
+          receipt = {'schema': 'jain-bfe9-independent-whole-provider-receiver-v1',
+              'pins': pins, 'provider_zip_bytes': size,
+              'provider_zip_sha256': digest.hexdigest(),
+              'receiver_commit': os.environ['GITHUB_SHA'],
+              'receiver_run': os.environ['GITHUB_RUN_ID'],
+              'receiver_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'checker_exit_code': result.returncode,
+              'evidence_report_sha256': hashlib.sha256(
+                  (out / 'independent-primary-contribution-check.json').read_bytes()).hexdigest(),
+              'status': 'whole-original-provider-and-fresh-compiler-evidence-verified',
+              'mathematical_acceptance': 'not asserted; independent whole-contract and theorem-type review required'}
+          save('receiver-receipt.json', receipt)
+          print(json.dumps(receipt, indent=2))
+          PYTHON
+      - name: Retain the original provider ZIP, full receipts, audit logs, bound sources and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-smooth-recovery-independent-bfe9-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .bfe9-evidence/**
+          include-hidden-files: true
+          retention-days: 30
+          if-no-files-found: error
