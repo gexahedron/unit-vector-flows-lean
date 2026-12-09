@@ -1,0 +1,22 @@
+{
+  "schema": "jain-9b02-incremental-header-source-assessment/v1",
+  "status": "read-only source assessment; no snapshot invocation performed",
+  "runtime_source_root": "/workspace/library-files/jain-0b33-runtime-wwot0pf9/toolchain/src/lean",
+  "authenticated_compiler_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+  "source_sha256": {
+    "Lean/Elab/Frontend.lean": "623d22758bdda950ad706bda028c482356b909af9b462a398bcc195707399a56",
+    "Lean/Language/Lean.lean": "bba6c18e26f5aec20dfebf8d7a5095be3b52e1d3f6e8464befd9d81498241dec",
+    "Lean/Environment.lean": "e7b97a029388b84c3f69c58e8df9e30064415e34a863781e1843e8c6c15e0e8f",
+    "Lean/CompactedRegion.lean": "56ef2a63c2394faefe590b58a5e3bd239589ddb6657a8523e5b0385800043f94",
+    "Lean/Shell.lean": "eb1def57643edbbd2340e12db3174a80b1ff5ea014a948b0c0a5860423d694b4"
+  },
+  "core_findings": [
+    "truncateToHeader retains only post-import cmdState and a missing terminal command; own body snapshots discarded",
+    "matching header syntax reuses stored cmdState; current setupImports/options/trust/plugin choices are not compared on this path",
+    "snapshot deps file records module artifact paths, not content authentication",
+    "snapshot serialization uses allowClosures=true; documented requirement is identical executable including dependent libraries",
+    "header snapshot save executes after waitForFinalCmdState; minimal exact-header source can avoid elaborating an owned body during producer creation",
+    "all owned declarations still require fresh elaboration and the original exhaustive audit",
+    "performance benefit is an inference from bypassing importModulesCore/finalizeImport, not a measured result"
+  ]
+}

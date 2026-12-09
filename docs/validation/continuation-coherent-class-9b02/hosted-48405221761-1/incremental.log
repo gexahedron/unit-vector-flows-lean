@@ -1,0 +1,452 @@
+✔ [22776/22810] Built JainFirst.Pairwise.HamiltonianImageContinuationWeights (6.5s)
+✔ [22782/22817] Built JainFirst.Unconditional.ContinuationPreglueClass.PositiveNeckDisplacement (9.2s)
+✔ [22797/22817] Built JainFirst.Floer.CompactControlledEmbeddedRetracts (10s)
+✔ [22799/22817] Built JainFirst.Unconditional.ContinuationJets.PaperClosedLabels (9.8s)
+✔ [22801/22817] Built JainFirst.Unconditional.ContinuationPreglueClass.NegativeCompactClocks (9.8s)
+✔ [22803/22817] Built JainFirst.Unconditional.ContinuationSmoothRecovery.Ends (25s)
+✔ [22805/22817] Built JainFirst.Unconditional.ContinuationPreglueClass.NegativeCompactReadout (8.3s)
+✔ [22807/22817] Built JainFirst.Unconditional.ContinuationSmoothRecovery.Interfaces (4.4s)
+✔ [22809/22817] Built JainFirst.Unconditional.ContinuationPreglueClass.PositiveCompactClocks (13s)
+✔ [22811/22817] Built JainFirst.Unconditional.ContinuationJets.CentralRecovery (5.1s)
+✔ [22813/22817] Built JainFirst.Unconditional.ContinuationPreglueClass.PositiveCompactReadout (4.5s)
+✖ [22815/22817] Building JainFirst.Unconditional.ContinuationCoherentClass.Implementation (74s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationCoherentClass/Implementation.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationCoherentClass/Implementation.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationCoherentClass/Implementation.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationCoherentClass/Implementation.setup.json --json
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:275:6: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => signedSquareClass (stripLabels L₀ L₁) false true _a ⋯ ⋯ = u.toContinuation.polygonClass + w.polygonClass
+Error: Application type mismatch: The argument
+  _proof_8 T R hr b hb
+has type
+  ∀ (s : ChordInterval), ((T.frames R hr).tube.map b) (s, chordStart) ∈ L₀
+but is expected to have type
+  ∀ (s : ChordInterval), _a (s, 0) ∈ stripLabels L₀ L₁ false
+in the application
+  signedSquareClass (stripLabels L₀ L₁) false true _a ⋯
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+X H M Amb F V : Type
+inst✝¹³ : NormedAddCommGroup X
+inst✝¹² : NormedSpace ℝ X
+inst✝¹¹ : ProperSpace X
+inst✝¹⁰ : TopologicalSpace H
+I : ModelWithCorners ℝ X H
+inst✝⁹ : MetricSpace M
+inst✝⁸ : ChartedSpace H M
+inst✝⁷ : IsManifold I ∞ M
+inst✝⁶ : NormedAddCommGroup Amb
+inst✝⁵ : NormedSpace ℝ Amb
+inst✝⁴ : NormedAddCommGroup F
+inst✝³ : NormedSpace ℝ F
+inst✝² : ProperSpace (F × (ℝ × ℝ →L[ℝ] F))
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+form : SmoothTwoForm I M
+K : ContinuationData form
+δ : ℝ
+L₀ L₁ : Set M
+lowerBrane upperBrane : ChordInterval → BraneData I M
+input : C(ChordInterval, M)
+incl : SmoothEmbedding I 𝓘(ℝ, Amb) ∞ M Amb
+P : StripData form
+x y : HamiltonianChord P L₀ L₁
+C : ChordFlowCoordinates P L₀ L₁ (↑x) V
+w : ContinuationStrip K (fun x => L₀) (fun x => L₁) input ↑x
+u : Strip P x y
+T : NegativeBreakingFrames incl F lowerBrane upperBrane δ C w u
+h : NegativeClassAddition T
+R : ℝ
+hR :
+  ∀ (hR : T.start ≤ R) (b : ↥(StripW1p δ (T.frames R hR).planes 4)) (hb : b ∈ (T.frames R hR).tube.region),
+    signedSquareClass (stripLabels L₀ L₁) false true ((T.frames R hR).tube.map b) ⋯ ⋯ =
+      u.toContinuation.polygonClass + w.polygonClass
+hr : T.start ≤ R
+b : ↥(StripW1p δ (T.frames R hr).planes 4)
+hb : b ∈ (T.frames R hr).tube.region
+g : ContinuationStrip K (fun x => L₀) (fun x => L₁) input ↑y
+hg : g.map = (T.frames R hr).tube.map b
+he :
+  signedSquareClass (stripLabels L₀ L₁) false true ((T.frames R hr).tube.map b) ⋯ ⋯ =
+    u.toContinuation.polygonClass + w.polygonClass
+⊢ g.polygonClass = u.toContinuation.polygonClass + w.polygonClass
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:292:6: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => signedSquareClass (stripLabels L₀ L₁) false true _a ⋯ ⋯ = w.polygonClass + u.toContinuation.polygonClass
+Error: Application type mismatch: The argument
+  _proof_1 T R hr b hb
+has type
+  ∀ (s : ChordInterval), ((T.frames R hr).tube.map b) (s, chordStart) ∈ L₀
+but is expected to have type
+  ∀ (s : ChordInterval), _a (s, 0) ∈ stripLabels L₀ L₁ false
+in the application
+  signedSquareClass (stripLabels L₀ L₁) false true _a ⋯
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+X H M Amb F V : Type
+inst✝¹³ : NormedAddCommGroup X
+inst✝¹² : NormedSpace ℝ X
+inst✝¹¹ : ProperSpace X
+inst✝¹⁰ : TopologicalSpace H
+I : ModelWithCorners ℝ X H
+inst✝⁹ : MetricSpace M
+inst✝⁸ : ChartedSpace H M
+inst✝⁷ : IsManifold I ∞ M
+inst✝⁶ : NormedAddCommGroup Amb
+inst✝⁵ : NormedSpace ℝ Amb
+inst✝⁴ : NormedAddCommGroup F
+inst✝³ : NormedSpace ℝ F
+inst✝² : ProperSpace (F × (ℝ × ℝ →L[ℝ] F))
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+form : SmoothTwoForm I M
+K : ContinuationData form
+δ : ℝ
+L₀ L₁ : Set M
+lowerBrane upperBrane : ChordInterval → BraneData I M
+output : C(ChordInterval, M)
+incl : SmoothEmbedding I 𝓘(ℝ, Amb) ∞ M Amb
+P : StripData form
+x y : HamiltonianChord P L₀ L₁
+C : ChordFlowCoordinates P L₀ L₁ (↑x) V
+w : ContinuationStrip K (fun x => L₀) (fun x => L₁) (↑x) output
+u : Strip P y x
+T : PositiveBreakingFrames incl F lowerBrane upperBrane δ C w u
+h : PositiveClassAddition T
+R : ℝ
+hR :
+  ∀ (hR : T.start ≤ R) (b : ↥(StripW1p δ (T.frames R hR).planes 4)) (hb : b ∈ (T.frames R hR).tube.region),
+    signedSquareClass (stripLabels L₀ L₁) false true ((T.frames R hR).tube.map b) ⋯ ⋯ =
+      w.polygonClass + u.toContinuation.polygonClass
+hr : T.start ≤ R
+b : ↥(StripW1p δ (T.frames R hr).planes 4)
+hb : b ∈ (T.frames R hr).tube.region
+g : ContinuationStrip K (fun x => L₀) (fun x => L₁) (↑y) output
+hg : g.map = (T.frames R hr).tube.map b
+he :
+  signedSquareClass (stripLabels L₀ L₁) false true ((T.frames R hr).tube.map b) ⋯ ⋯ =
+    w.polygonClass + u.toContinuation.polygonClass
+⊢ g.polygonClass = w.polygonClass + u.toContinuation.polygonClass
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:351:32: Invalid `←` modifier: `BraneData.support` is a declaration name to be unfolded
+
+Hint: The simplifier cannot "refold" definitions by name. Use `rw` for this instead,
+                      or use the `←` simp modifier with an equational lemma for `BraneData.support`.
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:351:4: Type mismatch: After simplification, term
+  IsClosed.isCompact hc₀
+ has type
+  IsCompact L₀
+but is expected to have type
+  IsCompact (range frame.low.embedding)
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:353:32: Invalid `←` modifier: `BraneData.support` is a declaration name to be unfolded
+
+Hint: The simplifier cannot "refold" definitions by name. Use `rw` for this instead,
+                      or use the `←` simp modifier with an equational lemma for `BraneData.support`.
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:353:4: Type mismatch: After simplification, term
+  IsClosed.isCompact hc₁
+ has type
+  IsCompact L₁
+but is expected to have type
+  IsCompact (range frame.high.embedding)
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:356:14: Invalid `←` modifier: `BraneData.support` is a declaration name to be unfolded
+
+Hint: The simplifier cannot "refold" definitions by name. Use `rw` for this instead,
+                      or use the `←` simp modifier with an equational lemma for `BraneData.support`.
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:356:2: Type mismatch: After simplification, term
+  ret
+ has type
+  SquareNeighborhoodRetracts (Dart E → ↑UnitSphere) (EuclideanSpace ℝ (Fin n)) (range frame.low.embedding)
+    (range frame.high.embedding)
+but is expected to have type
+  SquareNeighborhoodRetracts (Dart E → ↑UnitSphere) (EuclideanSpace ℝ (Fin n)) L₀ L₁
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:358:31: Unknown constant `E✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:358:56: Unknown constant `E✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:358:56: Unknown constant `E✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:359:15: Unknown constant `E✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:359:15: Unknown constant `E✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:360:53: Unknown constant `E✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:360:55: Unknown constant `E✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:360:53: Unknown constant `E✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:360:55: Unknown constant `E✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:358:31: Unknown constant `E✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:358:56: Unknown constant `E✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:358:56: Unknown constant `E✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:359:15: Unknown constant `E✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:359:15: Unknown constant `E✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:360:53: Unknown constant `E✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:360:55: Unknown constant `E✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:360:53: Unknown constant `E✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:360:55: Unknown constant `E✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1235:6: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    signedSquareClass (stripLabels Low L₁) false true _a ⋯ ⋯ =
+      (coefficientView ⋯ u.toContinuation).polygonClass + (coefficientView hLo w).polygonClass
+Error: Application type mismatch: The argument
+  _proof_1 T hLo R hr b hb
+has type
+  ∀ (s : ChordInterval), ((T.frames R hr).tube.map b) (s, 0) ∈ Low
+but is expected to have type
+  ∀ (s : ChordInterval), _a (s, 0) ∈ stripLabels Low L₁ false
+in the application
+  signedSquareClass (stripLabels Low L₁) false true _a ⋯
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+X H M Amb F V : Type
+inst✝¹³ : NormedAddCommGroup X
+inst✝¹² : NormedSpace ℝ X
+inst✝¹¹ : ProperSpace X
+inst✝¹⁰ : TopologicalSpace H
+I : ModelWithCorners ℝ X H
+inst✝⁹ : MetricSpace M
+inst✝⁸ : ChartedSpace H M
+inst✝⁷ : IsManifold I ∞ M
+inst✝⁶ : NormedAddCommGroup Amb
+inst✝⁵ : NormedSpace ℝ Amb
+inst✝⁴ : NormedAddCommGroup F
+inst✝³ : NormedSpace ℝ F
+inst✝² : ProperSpace (F × (ℝ × ℝ →L[ℝ] F))
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+form : SmoothTwoForm I M
+K : ContinuationData form
+δ : ℝ
+L₀ L₁ Low : Set M
+lower : ChordInterval → Set M
+lowerBrane upperBrane : ChordInterval → BraneData I M
+input : C(ChordInterval, M)
+incl : SmoothEmbedding I 𝓘(ℝ, Amb) ∞ M Amb
+P : StripData form
+x y : HamiltonianChord P L₀ L₁
+C : ChordFlowCoordinates P L₀ L₁ (↑x) V
+w : ContinuationStrip K lower (fun x => L₁) input ↑x
+u : Strip P x y
+T : NegativeBreakingFrames incl F lowerBrane upperBrane δ C w u
+hEnd : L₀ ⊆ Low
+hLo : ∀ (s : ChordInterval), lower s ⊆ Low
+h : NegativeMovingClassAddition T hEnd hLo
+R : ℝ
+hR :
+  ∀ (hR : T.start ≤ R) (b : ↥(StripW1p δ (T.frames R hR).planes 4)) (hb : b ∈ (T.frames R hR).tube.region),
+    signedSquareClass (stripLabels Low L₁) false true ((T.frames R hR).tube.map b) ⋯ ⋯ =
+      (coefficientView ⋯ u.toContinuation).polygonClass + (coefficientView hLo w).polygonClass
+hr : T.start ≤ R
+b : ↥(StripW1p δ (T.frames R hr).planes 4)
+hb : b ∈ (T.frames R hr).tube.region
+g : ContinuationStrip K lower (fun x => L₁) input ↑y
+hg : g.map = (T.frames R hr).tube.map b
+he :
+  signedSquareClass (stripLabels Low L₁) false true ((T.frames R hr).tube.map b) ⋯ ⋯ =
+    (coefficientView ⋯ u.toContinuation).polygonClass + (coefficientView hLo w).polygonClass
+⊢ (coefficientView hLo g).polygonClass =
+    (coefficientView ⋯ u.toContinuation).polygonClass + (coefficientView hLo w).polygonClass
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1255:6: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    signedSquareClass (stripLabels Low L₁) false true _a ⋯ ⋯ =
+      (coefficientView hLo w).polygonClass + (coefficientView ⋯ u.toContinuation).polygonClass
+Error: Application type mismatch: The argument
+  _proof_1 T hLo R hr b hb
+has type
+  ∀ (s : ChordInterval), ((T.frames R hr).tube.map b) (s, 0) ∈ Low
+but is expected to have type
+  ∀ (s : ChordInterval), _a (s, 0) ∈ stripLabels Low L₁ false
+in the application
+  signedSquareClass (stripLabels Low L₁) false true _a ⋯
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+X H M Amb F V : Type
+inst✝¹³ : NormedAddCommGroup X
+inst✝¹² : NormedSpace ℝ X
+inst✝¹¹ : ProperSpace X
+inst✝¹⁰ : TopologicalSpace H
+I : ModelWithCorners ℝ X H
+inst✝⁹ : MetricSpace M
+inst✝⁸ : ChartedSpace H M
+inst✝⁷ : IsManifold I ∞ M
+inst✝⁶ : NormedAddCommGroup Amb
+inst✝⁵ : NormedSpace ℝ Amb
+inst✝⁴ : NormedAddCommGroup F
+inst✝³ : NormedSpace ℝ F
+inst✝² : ProperSpace (F × (ℝ × ℝ →L[ℝ] F))
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+form : SmoothTwoForm I M
+K : ContinuationData form
+δ : ℝ
+L₀ L₁ Low : Set M
+lower : ChordInterval → Set M
+lowerBrane upperBrane : ChordInterval → BraneData I M
+output : C(ChordInterval, M)
+incl : SmoothEmbedding I 𝓘(ℝ, Amb) ∞ M Amb
+P : StripData form
+x y : HamiltonianChord P L₀ L₁
+C : ChordFlowCoordinates P L₀ L₁ (↑x) V
+w : ContinuationStrip K lower (fun x => L₁) (↑x) output
+u : Strip P y x
+T : PositiveBreakingFrames incl F lowerBrane upperBrane δ C w u
+hEnd : L₀ ⊆ Low
+hLo : ∀ (s : ChordInterval), lower s ⊆ Low
+h : PositiveMovingClassAddition T hEnd hLo
+R : ℝ
+hR :
+  ∀ (hR : T.start ≤ R) (b : ↥(StripW1p δ (T.frames R hR).planes 4)) (hb : b ∈ (T.frames R hR).tube.region),
+    signedSquareClass (stripLabels Low L₁) false true ((T.frames R hR).tube.map b) ⋯ ⋯ =
+      (coefficientView hLo w).polygonClass + (coefficientView ⋯ u.toContinuation).polygonClass
+hr : T.start ≤ R
+b : ↥(StripW1p δ (T.frames R hr).planes 4)
+hb : b ∈ (T.frames R hr).tube.region
+g : ContinuationStrip K lower (fun x => L₁) (↑y) output
+hg : g.map = (T.frames R hr).tube.map b
+he :
+  signedSquareClass (stripLabels Low L₁) false true ((T.frames R hr).tube.map b) ⋯ ⋯ =
+    (coefficientView hLo w).polygonClass + (coefficientView ⋯ u.toContinuation).polygonClass
+⊢ (coefficientView hLo g).polygonClass =
+    (coefficientView hLo w).polygonClass + (coefficientView ⋯ u.toContinuation).polygonClass
+warning: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1279:39: Ambiguous namespace `Pairwise`: this `open` refers to all of `_root_.JainFirst.Pairwise`, `_root_.Set.Pairwise`, while `_root_.Pairwise` is silently not opened because the `open` occurs inside `namespace JainFirst.Unconditional.ContinuationCoherentClass`. Specify the namespace unambiguously, e.g. `_root_.JainFirst.Pairwise`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1308:27: Unknown identifier `CylindricalTarget` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1311:25: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (CylindricalGraphBraneAttachment.upperBrane edge hr s).support
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1318:41: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termTarget` has not been implemented
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1318:41: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termTarget` has not been implemented
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1318:41: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termTarget` has not been implemented
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1318:41: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termTarget` has not been implemented
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1318:41: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termTarget` has not been implemented
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1318:41: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termTarget` has not been implemented
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1319:52: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termHigh` has not been implemented
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1320:52: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termHigh` has not been implemented
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1321:52: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termHigh` has not been implemented
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+warning: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1357:39: Ambiguous namespace `Pairwise`: this `open` refers to all of `_root_.JainFirst.Pairwise`, `_root_.Set.Pairwise`, while `_root_.Pairwise` is silently not opened because the `open` occurs inside `namespace JainFirst.Unconditional.ContinuationCoherentClass`. Specify the namespace unambiguously, e.g. `_root_.JainFirst.Pairwise`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1407:22: Unknown identifier `originalHeightData` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1412:47: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termP` has not been implemented
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1413:41: Unknown identifier `φ`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1413:48: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termP` has not been implemented
+  P
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1412:59: unsolved goals
+V E : Type
+inst✝² : Fintype V
+inst✝¹ : Fintype E
+inst✝ : DecidableEq E
+G : Graph V E
+edge : E
+Jref : SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dart E → ↑UnitSphere)
+hRef : (sphereProductForm (Dart E)).Compatible Jref
+upper : Finset E × Bool → SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dart E → ↑UnitSphere)
+hUpper : ∀ (i : Finset E × Bool), (sphereProductForm (Dart E)).Compatible (upper i)
+a : Dart E → Vec3
+⊢ range sorry = Low
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1432:25: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (upperBrane edge hR s).support
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1436:51: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termHigh_1` has not been implemented
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1437:32: Unknown identifier `edge`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1437:37: Unknown identifier `hR`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1437:40: Unknown identifier `s`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1437:9: failed to synthesize instance of type class
+  Fact (?m.70 < 1 / 8)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1443:60: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termHigh_1` has not been implemented
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+warning: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1490:48: Ambiguous namespace `Pairwise`: this `open` refers to all of `_root_.JainFirst.Pairwise`, `_root_.Set.Pairwise`, while `_root_.Pairwise` is silently not opened because the `open` occurs inside `namespace JainFirst.Unconditional.ContinuationCoherentClass`. Specify the namespace unambiguously, e.g. `_root_.JainFirst.Pairwise`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1514:27: Unknown identifier `CylindricalTarget` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1517:25: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (upperBrane edge hr s).support
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1521:24: Unknown constant `edge✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1521:24: Unknown constant `edge✝`
+warning: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1601:48: Ambiguous namespace `Pairwise`: this `open` refers to all of `_root_.JainFirst.Pairwise`, `_root_.Set.Pairwise`, while `_root_.Pairwise` is silently not opened because the `open` occurs inside `namespace JainFirst.Unconditional.ContinuationCoherentClass`. Specify the namespace unambiguously, e.g. `_root_.JainFirst.Pairwise`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1648:24: Unknown constant `D✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1648:27: Unknown constant `D✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1649:20: Unknown constant `D✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1649:50: Unknown constant `D✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1649:50: Unknown constant `D✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1649:50: Unknown constant `D✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1649:50: Unknown constant `D✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1650:42: Unknown constant `D✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1650:45: Unknown constant `D✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1650:42: Unknown constant `D✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1650:45: Unknown constant `D✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1686:27: Unknown identifier `CylindricalTarget` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1691:25: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (CylindricalGraphBraneAttachment.upperBrane edge hr s).support
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1723:53: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termTarget_4` has not been implemented
+  Target
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1723:53: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termTarget_4` has not been implemented
+  Target
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1726:52: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termHigh_3` has not been implemented
+  High
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1727:46: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termHigh_3` has not been implemented
+  High
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1728:53: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termHigh_3` has not been implemented
+  High
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1729:47: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termHigh_3` has not been implemented
+  High
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1720:24: Unknown constant `edge✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1723:50: Unknown constant `edge✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1723:53: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termTarget_4` has not been implemented
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1723:50: Unknown constant `edge✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1723:53: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termTarget_4` has not been implemented
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1726:34: Unknown constant `G✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1726:34: Unknown constant `edge✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1726:34: Unknown constant `hRef✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1726:34: Unknown constant `upper✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1726:34: Unknown constant `hUpper✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1726:34: Unknown constant `W✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1726:34: Unknown constant `a✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1726:34: Unknown constant `forward✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1726:52: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termHigh_3` has not been implemented
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1727:28: Unknown constant `G✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1727:28: Unknown constant `edge✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1727:28: Unknown constant `hRef✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1727:28: Unknown constant `upper✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1727:28: Unknown constant `hUpper✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1727:28: Unknown constant `W✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1727:28: Unknown constant `a✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1727:28: Unknown constant `forward✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1727:46: elaboration function for `_private.JainFirst.Unconditional.ContinuationCoherentClass.Implementation.0.JainFirst.Unconditional.ContinuationCoherentClass.termHigh_3` has not been implemented
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1728:34: Unknown constant `G✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1728:34: Unknown constant `edge✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1728:34: Unknown constant `hRef✝`
+error: JainFirst/Unconditional/ContinuationCoherentClass/Implementation.lean:1728:34: maximum number of errors (100; from option `maxErrors`) reached, exiting
+Some required targets logged failures:
+- JainFirst.Unconditional.ContinuationCoherentClass.Implementation
+error: build failed
