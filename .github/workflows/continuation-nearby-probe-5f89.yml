@@ -68,7 +68,7 @@ jobs:
           path: .lean-ci/cache
           key: lean-v1-${{ steps.cache-key.outputs.key }}-nearby-probe-5f89-${{ github.sha }}-${{ github.run_attempt }}
           restore-keys: |
-            lean-v1-46bc52e7df9951794fac271d46a5013a-nearby-5f89-c62261dae6329bcd5d37b4cc88e56482707b1ab5-1
+            lean-v1-46bc52e7df9951794fac271d46a5013a-nearby-5f89-d583b94421f1d867490c8afdcc3d09ff086ea9f3-1
             lean-v1-${{ steps.cache-key.outputs.key }}-
       - name: Restore locked packages and official mathlib cache
         run: |
@@ -103,7 +103,9 @@ jobs:
           retention-days: 30
           if-no-files-found: error
       - name: Preserve compatible external package progress
-        if: always() && steps.cache-key.outcome == 'success' && steps.build.outcome != 'skipped'
+        if: >-
+          always() && steps.cache-key.outcome == 'success' && steps.build.outcome != 'skipped' &&
+          steps.external-cache.outputs.cache-matched-key != 'lean-v1-46bc52e7df9951794fac271d46a5013a-nearby-5f89-d583b94421f1d867490c8afdcc3d09ff086ea9f3-1'
         uses: actions/cache/save@v4
         with:
           path: .lean-ci/cache

@@ -64,8 +64,8 @@ theorem planarGaugeAmbientMotion_native_tangent (r : ℝ) (x : Target) :
     exact planarGaugeAmbientMotion_inclusion W r y
   have hd := mfderiv_congr (I := IM) (I' := 𝓘(ℝ, Amb)) (x := x) heq
   rw [mfderiv_comp x (hm.contMDiff.mdifferentiableAt (by simp))
-      (incl.contMDiff.mdifferentiableAt (by simp)),
-    mfderiv_comp x (incl.contMDiff.mdifferentiableAt (by simp))
+      ((incl).contMDiff.mdifferentiableAt (by simp)),
+    mfderiv_comp x ((incl).contMDiff.mdifferentiableAt (by simp))
       (d.contMDiff.mdifferentiableAt (by simp)), mfderiv_eq_fderiv] at hd
   exact hd
 

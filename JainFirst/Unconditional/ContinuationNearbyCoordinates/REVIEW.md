@@ -455,3 +455,91 @@ The inverse-source reviewer independently checked the original Mathlib
 These are reviewed source repairs based on actual compiler diagnostics. The
 repaired four modules, all higher consumers, the executed audit and complete
 original-artifact acceptance still require the next full run.
+
+## Independent mathematical-report and endpoint-name review
+
+The draft report was checked against `CONTRACT.md` and the implementation at
+`d583b94421f1d867490c8afdcc3d09ff086ea9f3`, and directly against manuscript
+Git blob `4abf5fbc99229a6d8eac2d6201aad6423053d418`. Its description now
+states the fixed-member/fixed-breaking quantifier order, distinguishes the
+projected displacement equation from exact native recovery, and locates the
+literal inverse representative equality on the closed physical strip. It cites
+the actual consumer signatures and manuscript continuation, end-asymptotic,
+moving-end and gluing passages. No acceptance field was filled by this review.
+
+There is a concrete naming dictionary between the manuscript and existing API.
+The manuscript at lines 783–785 names a strip `x → y` with `x` at negative
+infinity and `y` at positive infinity. `ContinuationCore.lean:75–79` names the
+negative face `output` and the positive face `input`; the increasing
+compactification parameter is defined in `StripDomain.lean:39–42`. Thus paper
+`x` is Lean `output`, and paper `y` is Lean `input`. The root reviewer
+independently verified these exact passages. This action fixes both complete
+endpoint paths and covers both breaking sides, so this naming difference
+does not alter its conclusion. Downstream count and chain-map comparisons must
+respect that dictionary; this review establishes no failure of those
+constructions. No manuscript or source convention was changed.
+
+## Third full-run diagnostics and local-notation corrections
+
+Full run
+[48244276512](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48244276512)
+at `d583b94421f1d867490c8afdcc3d09ff086ea9f3` produced ten fresh passing
+module receipts with stable inputs, including the repaired `UniformFrames`,
+`JetPreglue` and `JetEndpointContract`. Only `Main` and `MovingGeometry` failed;
+seven dependent modules were blocked. The unchanged original ZIP is
+30,812,918 bytes with SHA-256
+`a776321dc26351052a7d7cf0785939cd5b79fa6aad178328660bf618e029bb0f`.
+Its original owned compiler logs are preserved locally under
+`/tmp/jain-5f89-env/nearby-full-48244276512-logs/`.
+
+The `Main.lean` repair (SHA-256
+`61c92963e210d2fad2216936430ac5543103bfc8986c87a98efb96149f8bec0a`)
+uses `dist_eq_norm` for the actual ambient displacement equality, which is not
+definitional for a general normed group. It supplies the one explicit
+evaluation point expected by `ContinuousMap.dist_apply_le_dist`, namely the
+same compactified strip point already used by `stripMap`. The inverse-source
+and coordinate-jet reviewers independently compared both changes with the
+original errors and Mathlib signatures. The original source, constants,
+isometry hypothesis and sup-distance conclusion are unchanged.
+
+In `MovingGeometry.lean`, the repaired `mfderiv_congr` step succeeded, but the
+next chain-rule line parsed `incl.contMDiff` as an identifier. Here `incl` is
+local notation for the original smooth embedding. Parenthesizing that term in
+the two field accesses fixes the parser boundary. The root and coordinate-jet
+reviewers independently approved the exact two-site correction, whose SHA-256
+is `34a9cc9ab2a7e93c8d75dc008b7adaee1a7be733835d10d2476e2d23a1e78ae5`.
+
+The same concrete local-notation defect was also present at two sites in each
+of four blocked consumers. Exactly those field accesses were parenthesized in
+`Compact.lean` (`8e93e6111de1b04fb775b104f9fc9c787a4dc8420de613ad8c9f1e660165db48`),
+`Moving.lean` (`ee44a872bd41971652a67629e58f3211c6dee7c73f6d91402efbef5b056b4094`),
+`CompactFamily.lean` (`246c2083ee711fc71bdb2250111a897fada88de796976a3e153bc801eeb03544`)
+and `MovingFamily.lean`
+(`be19322ede2fda2435f6ecc7bfa084fadb13dd8d1dbf1785d33a91c9e0196d43`).
+The inverse-source reviewer checked the exact edits and all four local-notation
+definitions; root independently reviewed the family edits. These four files
+were blocked in this run and have not yet produced fresh success or failure
+receipts. All six repaired modules retain their complete public statements.
+The next full strict check, executed audit and independent original-artifact
+acceptance remain pending.
+
+## Review of the completed-cache repin
+
+The existing exact-key shortcut was repinned to completed full run
+`48244276512`, attempt 1, source
+`d583b94421f1d867490c8afdcc3d09ff086ea9f3`. The inverse-source reviewer read
+the unchanged producer metadata and full job log. They identify this repository,
+the fixed proof branch and full workflow, and preserve the actual final
+`failure` conclusion. The log records a successful authenticated official-main
+restore, all seven successful external Lake batches, and the successful save
+of the exact new external-cache key at 06:42:47 UTC.
+
+Only the three pinned run/source/key constants changed in the bootstrap
+(SHA-256 `fa6d74f207a2e122fe7d693b003da7e7b179e62f073b63735ebc7a6f0f02381e`).
+Each of the three workflows now prefers that literal key and skips a duplicate
+external-cache save only when that exact key was actually restored. The
+source-qualified project-progress save remains unchanged. The existing
+compiler/configuration/ABI validation, honest producer receipt, fallback
+transport, stock Lake hydration, exact project qualification and fresh owned
+checking are unchanged. The reviewer reran the bootstrap rejection self-test
+successfully. This is transport review only; the full action remains pending.

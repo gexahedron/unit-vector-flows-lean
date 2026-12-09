@@ -76,7 +76,7 @@ theorem negativeMoving_nearbyCoordinates
       T.baseReadout_smooth T.readout_eq T.frameFeature_eq T.baseReadout_centre
   · intro R hR v
     exact negativePreglue_ambientDifference_memLp C w u
-      (T.preglue_at.at_length R hR) v hw (hv v) incl incl.contMDiff (hu R) 4
+      (T.preglue_at.at_length R hR) v hw (hv v) incl (incl).contMDiff (hu R) 4
 
 /-- The positive moving breaking uses the same original family, with the
 autonomous level translated by the prescribed negative neck length. -/
@@ -100,6 +100,6 @@ theorem positiveMoving_nearbyCoordinates
       T.baseReadout_smooth T.readout_eq T.frameFeature_eq T.baseReadout_centre
   · intro R hR v
     exact positivePreglue_ambientDifference_memLp C w u
-      (T.preglue_at.at_length R hR) v hw (hv v) incl incl.contMDiff (hu R) 4
+      (T.preglue_at.at_length R hR) v hw (hv v) incl (incl).contMDiff (hu R) 4
 
 end JainFirst.Unconditional.ContinuationNearbyCoordinates

@@ -69,7 +69,7 @@ theorem negativeCompact_nearbyCoordinates
     exact T.readout_centre f hf
   · intro R hR v
     exact negativePreglue_ambientDifference_memLp C w u
-      (T.preglue_at.at_length R hR) v hw (hv v) incl incl.contMDiff (hu R) 4
+      (T.preglue_at.at_length R hR) v hw (hv v) incl (incl).contMDiff (hu R) 4
 
 /-- The positive compact breaking uses the same original family, with the
 autonomous level translated by the prescribed negative neck length. -/
@@ -95,6 +95,6 @@ theorem positiveCompact_nearbyCoordinates
     exact T.readout_centre f hf
   · intro R hR v
     exact positivePreglue_ambientDifference_memLp C w u
-      (T.preglue_at.at_length R hR) v hw (hv v) incl incl.contMDiff (hu R) 4
+      (T.preglue_at.at_length R hR) v hw (hv v) incl (incl).contMDiff (hu R) 4
 
 end JainFirst.Unconditional.ContinuationNearbyCoordinates

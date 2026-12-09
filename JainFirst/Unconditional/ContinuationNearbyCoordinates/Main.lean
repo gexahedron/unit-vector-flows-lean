@@ -105,8 +105,9 @@ theorem nearbyCoordinates_of_ambientDifference
       (incl.contMDiff.comp_contMDiffOn hc).contDiffOn
   have heDist (z : Point) : ‖e z‖ ≤ dist v.map (preglue R) := by
     rw [show ‖e z‖ = dist (stripMap v.map z) (stripMap (preglue R) z) from by
-      rw [← hIncl.dist_eq]; rfl]
-    exact ContinuousMap.dist_apply_le_dist _ _ _
+      rw [← hIncl.dist_eq]
+      exact (dist_eq_norm _ _).symm]
+    exact ContinuousMap.dist_apply_le_dist (stripParameter z.1, chordParameter z.2)
   have heSmall (z : Point) : ‖e z‖ < ρ :=
     (heDist z).trans_lt (hv.trans_le (min_le_left _ _)) |>.trans (by linarith)
   have heHalf (z : Point) : ‖e z‖ ≤ ρ / 2 :=

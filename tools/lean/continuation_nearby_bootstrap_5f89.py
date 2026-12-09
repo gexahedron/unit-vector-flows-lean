@@ -61,11 +61,11 @@ FUTURE_HEADROOM = 6 * 1024**3
 # This exact immutable Actions cache was saved after the authenticated main
 # restore and all seven external hydration batches completed. Its producer
 # failed only in later owned proofs; that failure is preserved honestly below.
-PRIOR_CACHE_RUN_ID = 48235433833
-PRIOR_CACHE_SOURCE = "c62261dae6329bcd5d37b4cc88e56482707b1ab5"
+PRIOR_CACHE_RUN_ID = 48244276512
+PRIOR_CACHE_SOURCE = "d583b94421f1d867490c8afdcc3d09ff086ea9f3"
 PRIOR_CACHE_WORKFLOW = ".github/workflows/continuation-nearby-check-5f89.yml"
 PRIOR_CACHE_KEY = ("lean-v1-46bc52e7df9951794fac271d46a5013a-nearby-5f89-"
-                   "c62261dae6329bcd5d37b4cc88e56482707b1ab5-1")
+                   "d583b94421f1d867490c8afdcc3d09ff086ea9f3-1")
 
 
 def require_space(free: int, needed: int, label: str) -> None:

@@ -84,7 +84,7 @@ theorem compactNearbyCoordinatesOf
     · intro v
       exact fullEndJets_of_endpointSuppliers hm hp hKm hKp hLm hUm hLp hUp v
     · intro R
-      exact autonomousEndJets_of_endpointSupplier hm (u.longitudinalShift R) true incl incl.contMDiff
+      exact autonomousEndJets_of_endpointSupplier hm (u.longitudinalShift R) true incl (incl).contMDiff
   · intro output x y w u
     obtain ⟨xm, _, hOutput, _⟩ := exists_endChords_of_native hLevels w
     subst output
@@ -94,6 +94,6 @@ theorem compactNearbyCoordinatesOf
     · intro v
       exact fullEndJets_of_endpointSuppliers hm hp hKm hKp hLm hUm hLp hUp v
     · intro R
-      exact autonomousEndJets_of_endpointSupplier hp (u.longitudinalShift (-R)) false incl incl.contMDiff
+      exact autonomousEndJets_of_endpointSupplier hp (u.longitudinalShift (-R)) false incl (incl).contMDiff
 
 end JainFirst.Unconditional.ContinuationNearbyCoordinates
