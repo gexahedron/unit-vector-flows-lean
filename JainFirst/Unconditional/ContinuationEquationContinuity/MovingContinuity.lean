@@ -97,11 +97,7 @@ local notation "Base" => CobordismFixedBoundaryFeatures Fibre Amb
 local notation "Feature" => (Point × (ℝ × Base))
 local notation "incl" => cobordismFixedBoundary_fullAmbientInclusion D
 
-local instance movingContinuityJetProper : ProperSpace (Feature × (Point →L[ℝ] Feature)) := by
-  let _ : FiniteDimensional ℝ (Fibre →L[ℝ] Amb) := ContinuousLinearMap.finiteDimensional
-  let _ : FiniteDimensional ℝ Feature := inferInstance
-  let _ : FiniteDimensional ℝ (Point →L[ℝ] Feature) := ContinuousLinearMap.finiteDimensional
-  exact FiniteDimensional.proper ℝ (Feature × (Point →L[ℝ] Feature))
+attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper
 
 variable {r : ℝ} {hr : 0 < r} {W : NativeCylindricalTestWindow hr} {forward : Bool}
   {form : SmoothTwoForm
@@ -182,6 +178,7 @@ theorem continuous_negativeMovingFeatures :
   apply ContinuousMap.continuous_of_continuous_uncurry
   apply hFeature.congr
   intro p
+  dsimp only [Function.uncurry]
   have hm := T.features_frame p.1 p.1.property p.2
   rw [T.features_eq p.1 p.1.property] at hm ⊢
   exact Prod.ext rfl (Prod.ext rfl (Prod.ext rfl (Prod.ext rfl hm.symm)))
@@ -252,6 +249,7 @@ theorem continuous_positiveMovingFeatures :
   apply ContinuousMap.continuous_of_continuous_uncurry
   apply hFeature.congr
   intro p
+  dsimp only [Function.uncurry]
   have hm := T.features_frame p.1 p.1.property p.2
   rw [T.features_eq p.1 p.1.property] at hm ⊢
   exact Prod.ext rfl (Prod.ext rfl (Prod.ext rfl (Prod.ext rfl hm.symm)))

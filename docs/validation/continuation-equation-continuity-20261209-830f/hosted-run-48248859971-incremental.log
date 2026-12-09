@@ -1,0 +1,199 @@
+✔ [22819/22858] Built JainFirst.Unconditional.ContinuationEquationContinuity.PreglueSmooth (3.8s)
+✖ [22825/22883] Building JainFirst.Unconditional.ContinuationEquationContinuity.MovingContinuity (60s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.setup.json --json
+error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean:103:10: failed to synthesize instance of type class
+  Module ℝ
+    (ℝ × ℝ →L[ℝ]
+      (ℝ × ℝ) × ℝ × CobordismFixedBoundaryFeatures ((ℂ × R² × R²) × (D → R²)) ((ℂ × Vec3 × Vec3) × (D → Vec3)))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean:104:8: failed to synthesize instance of type class
+  NormedSpace ℝ
+    (((ℝ × ℝ) × ℝ × CobordismFixedBoundaryFeatures ((ℂ × R² × R²) × (D → R²)) ((ℂ × Vec3 × Vec3) × (D → Vec3))) ×
+      (ℝ × ℝ →L[ℝ]
+        (ℝ × ℝ) × ℝ × CobordismFixedBoundaryFeatures ((ℂ × R² × R²) × (D → R²)) ((ℂ × Vec3 × Vec3) × (D → Vec3))))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean:186:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (T.frames ↑p.1 ⋯).features
+in the target expression
+  ((T.clock p.2.1, ↑p.2.2), taperedGaugeClock forward p.2, ↑p.2.2,
+      incl ((planarGaugePullbackCenter W forward (negativeBreakingPreglue C w u ↑p.1)) p.2),
+      movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field ↑p.1 ⋯).matrixMap p.2)) =
+    uncurry (fun x_1 y_1 => (T.frames ↑x_1 ⋯).features y_1) p
+
+D : Type
+inst✝² : Fintype D
+r : ℝ
+hr : 0 < r
+W : NativeCylindricalTestWindow hr
+forward : Bool
+form :
+  SmoothTwoForm ((𝓘(ℝ, ℂ).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel D))
+    (CobordismFixedBoundaryAmbient (D → ↑UnitSphere))
+K : ContinuationData form
+lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (D → ↑UnitSphere))
+lowerBrane upperBrane :
+  ChordInterval →
+    BraneData ((𝓘(ℝ, ℂ).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel D))
+      (CobordismFixedBoundaryAmbient (D → ↑UnitSphere))
+δ : ℝ
+P : StripData form
+L₀ L₁ : Set (CobordismFixedBoundaryAmbient (D → ↑UnitSphere))
+V : Type
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+x y : HamiltonianChord P L₀ L₁
+C : ChordFlowCoordinates P L₀ L₁ (↑x) V
+input : C(ChordInterval, CobordismFixedBoundaryAmbient (D → ↑UnitSphere))
+w : ContinuationStrip K lower upper input ↑x
+u : Strip P x y
+T : NegativeMovingFrames W forward lowerBrane upperBrane δ C w u
+hFormula : NegativeMovingFormula W forward T
+hPreg : Continuous fun R => negativeBreakingPreglue C w u ↑R
+hPull : Continuous (planarGaugePullbackCenter W forward ∘ fun R => negativeBreakingPreglue C w u ↑R)
+hPos : Continuous fun p => incl ((planarGaugePullbackCenter W forward (negativeBreakingPreglue C w u ↑p.1)) p.2)
+hMat : Continuous fun p => movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field ↑p.1 ⋯).matrixMap p.2)
+hFeature :
+  Continuous fun p =>
+    ((T.clock p.2.1, ↑p.2.2), taperedGaugeClock forward p.2, ↑p.2.2,
+      incl ((planarGaugePullbackCenter W forward (negativeBreakingPreglue C w u ↑p.1)) p.2),
+      movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field ↑p.1 ⋯).matrixMap p.2))
+p : ↑(Ici T.start) × ChordInterval × ChordInterval
+hm :
+  ((compactContinuationPhysicalFeature forward T.clock
+                (cobordismFixedBoundaryFeature incl
+                  (planarGaugePullbackCenter W forward (negativeBreakingPreglue C w u ↑p.1))
+                  (movingAmbientFrame (planarGaugePullbackCenter W forward (negativeBreakingPreglue C w u ↑p.1))
+                      (RotationField.ofEq ⋯ (T.field ↑p.1 ⋯))).matrix))
+              p.2).2.2.2.2 =
+    movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field ↑p.1 ⋯).matrixMap p.2)
+⊢ ((T.clock p.2.1, ↑p.2.2), taperedGaugeClock forward p.2, ↑p.2.2,
+      incl ((planarGaugePullbackCenter W forward (negativeBreakingPreglue C w u ↑p.1)) p.2),
+      movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field ↑p.1 ⋯).matrixMap p.2)) =
+    uncurry (fun x_1 y_1 => (T.frames ↑x_1 ⋯).features y_1) p
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    1
+  has type
+    ℝ
+  but is expected to have type
+    TangentSpace 𝓘(ℝ, ℝ) t
+  in the application
+    (mfderiv% (⇑x ∘ chordParameter) t) 1
+error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean:256:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (T.frames ↑p.1 ⋯).features
+in the target expression
+  ((T.clock p.2.1, ↑p.2.2), taperedGaugeClock forward p.2, ↑p.2.2,
+      incl ((planarGaugePullbackCenter W forward (positiveBreakingPreglue C w u ↑p.1)) p.2),
+      movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field ↑p.1 ⋯).matrixMap p.2)) =
+    uncurry (fun x_1 y_1 => (T.frames ↑x_1 ⋯).features y_1) p
+
+D : Type
+inst✝² : Fintype D
+r : ℝ
+hr : 0 < r
+W : NativeCylindricalTestWindow hr
+forward : Bool
+form :
+  SmoothTwoForm ((𝓘(ℝ, ℂ).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel D))
+    (CobordismFixedBoundaryAmbient (D → ↑UnitSphere))
+K : ContinuationData form
+lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (D → ↑UnitSphere))
+lowerBrane upperBrane :
+  ChordInterval →
+    BraneData ((𝓘(ℝ, ℂ).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel D))
+      (CobordismFixedBoundaryAmbient (D → ↑UnitSphere))
+δ : ℝ
+P : StripData form
+L₀ L₁ : Set (CobordismFixedBoundaryAmbient (D → ↑UnitSphere))
+V : Type
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+x y : HamiltonianChord P L₀ L₁
+C : ChordFlowCoordinates P L₀ L₁ (↑x) V
+output : C(ChordInterval, CobordismFixedBoundaryAmbient (D → ↑UnitSphere))
+w : ContinuationStrip K lower upper (↑x) output
+u : Strip P y x
+T : PositiveMovingFrames W forward lowerBrane upperBrane δ C w u
+hFormula : PositiveMovingFormula W forward T
+hPreg : Continuous fun R => positiveBreakingPreglue C w u ↑R
+hPull : Continuous (planarGaugePullbackCenter W forward ∘ fun R => positiveBreakingPreglue C w u ↑R)
+hPos : Continuous fun p => incl ((planarGaugePullbackCenter W forward (positiveBreakingPreglue C w u ↑p.1)) p.2)
+hMat : Continuous fun p => movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field ↑p.1 ⋯).matrixMap p.2)
+hFeature :
+  Continuous fun p =>
+    ((T.clock p.2.1, ↑p.2.2), taperedGaugeClock forward p.2, ↑p.2.2,
+      incl ((planarGaugePullbackCenter W forward (positiveBreakingPreglue C w u ↑p.1)) p.2),
+      movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field ↑p.1 ⋯).matrixMap p.2))
+p : ↑(Ici T.start) × ChordInterval × ChordInterval
+hm :
+  ((compactContinuationPhysicalFeature forward T.clock
+                (cobordismFixedBoundaryFeature incl
+                  (planarGaugePullbackCenter W forward (positiveBreakingPreglue C w u ↑p.1))
+                  (movingAmbientFrame (planarGaugePullbackCenter W forward (positiveBreakingPreglue C w u ↑p.1))
+                      (RotationField.ofEq ⋯ (T.field ↑p.1 ⋯))).matrix))
+              p.2).2.2.2.2 =
+    movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field ↑p.1 ⋯).matrixMap p.2)
+⊢ ((T.clock p.2.1, ↑p.2.2), taperedGaugeClock forward p.2, ↑p.2.2,
+      incl ((planarGaugePullbackCenter W forward (positiveBreakingPreglue C w u ↑p.1)) p.2),
+      movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field ↑p.1 ⋯).matrixMap p.2)) =
+    uncurry (fun x_1 y_1 => (T.frames ↑x_1 ⋯).features y_1) p
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    1
+  has type
+    ℝ
+  but is expected to have type
+    TangentSpace 𝓘(ℝ, ℝ) t
+  in the application
+    (mfderiv% (⇑x ∘ chordParameter) t) 1
+✔ [22843/22883] Built JainFirst.Unconditional.ContinuationEquationContinuity.MovingJetsFixed (69s)
+✔ [22845/22883] Built JainFirst.Unconditional.ContinuationEquationContinuity.FramesRawJoint (75s)
+✔ [22847/22883] Built JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsReadout (81s)
+✖ [22851/22883] Building JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsFeatures (7.9s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsFeatures.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsFeatures.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsFeatures.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsFeatures.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsFeatures.setup.json --json
+error: JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsFeatures.lean:90:37: `fun_prop` was unable to prove `ContDiff ?m.153 ?m.164 ?m.166`
+
+Issues:
+error: JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsFeatures.lean:129:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  stripMap P' z
+in the target expression
+  (stripMap (cobordismFixedBoundaryFeature (cobordismFixedBoundary_sphereProductInclusion D) P' A) z).2.1 =
+    (exteriorFeatureReadout F.toRotationFamily p
+          (L, z.2, stripMap (straightTransportFeatures C m T) (z.1 + c, z.2))).2.1
+
+D : Type
+inst✝² : Fintype D
+form : SmoothTwoForm (sphereProductModel D) (D → ↑UnitSphere)
+P : StripData form
+L₀ L₁ : Set (D → ↑UnitSphere)
+V : Type
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+γ : C(ChordInterval, D → ↑UnitSphere)
+C : ChordFlowCoordinates P L₀ L₁ γ V
+F : ChordRotationFlow C
+p : D → ↑UnitSphere
+m : C(ChordInterval × ChordInterval, D → ↑UnitSphere)
+T : StripProductTransport (C.straightC m)
+P' : C(ChordInterval × ChordInterval, D → ↑UnitSphere)
+A : C(ChordInterval × ChordInterval, (D → EuclideanSpace ℝ (Fin 2)) →L[ℝ] D → Vec3)
+L : D → M₃
+c : ℝ
+z : ℝ × ℝ
+hz : z ∈ Floer.closedStrip
+hPos : stripMap P' z = stripMap m (z.1 + c, z.2)
+hMat : stripMap A z = (RotationField.readMap p) fun d => F.rot d z.2 * stripMap T.matrixMap (z.1 + c, z.2) d * L d
+hwidth : ↑(chordParameter z.2) = z.2
+⊢ (stripMap (cobordismFixedBoundaryFeature (cobordismFixedBoundary_sphereProductInclusion D) P' A) z).2.1 =
+    (exteriorFeatureReadout F.toRotationFamily p
+          (L, z.2, stripMap (straightTransportFeatures C m T) (z.1 + c, z.2))).2.1
+Some required targets logged failures:
+- JainFirst.Unconditional.ContinuationEquationContinuity.MovingContinuity
+- JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsFeatures
+error: build failed

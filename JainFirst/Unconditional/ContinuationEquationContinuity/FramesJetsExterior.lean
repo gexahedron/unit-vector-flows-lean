@@ -20,7 +20,7 @@ open scoped ContDiff Manifold Matrix.Norms.Operator
 
 namespace JainFirst.Unconditional.ContinuationEquationContinuity
 
-open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise
+open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise JainFirst.NativeInterface.V2
 open JainFirst.Unconditional.ContinuationBreakingPreglue
 open JainFirst.Unconditional.ContinuationBreakingFrames
 
@@ -41,6 +41,8 @@ local notation "σ" => sphereProductForm D
 local notation "Fibre" => D → EuclideanSpace ℝ (Fin 2)
 local notation "Amb" => D → Vec3
 local notation "Base" => CobordismFixedBoundaryFeatures Fibre Amb
+
+attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.assemblyJetProper
 
 variable {K : ContinuationData (sphereProductForm (Dart E))}
   {P : StripData (sphereProductForm (Dart E))}

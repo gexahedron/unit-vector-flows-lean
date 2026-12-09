@@ -21,7 +21,7 @@ open scoped ContDiff Manifold Matrix.Norms.Operator
 
 namespace JainFirst.Unconditional.ContinuationEquationContinuity
 
-open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise
+open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise JainFirst.NativeInterface.V2
 open JainFirst.Unconditional.ContinuationBreakingPreglue
 open JainFirst.Unconditional.ContinuationBreakingFrames
 
@@ -43,6 +43,8 @@ local notation "Core" => Amb × Rot
 local notation "incl" => cobordismFixedBoundary_fullAmbientInclusion D
 local notation "IM" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))
+
+attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper
 
 /-- Exact exterior core readout. The physical width is retained as an
 argument for the general full-strip chain rule. -/

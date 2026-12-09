@@ -1,0 +1,37 @@
+{
+  "schema": "diagnostic-feature-readout-repair-830f/v1",
+  "author": "/root/gap_scout",
+  "created_utc": "2026-12-09T07:11:18.992864+00:00",
+  "source": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsFeatures.lean",
+  "diagnostic_run": "48248859971",
+  "checked_checkpoint": "51ca4f10cf949829713301c7c1119cd9629e70a9",
+  "before_sha256": "b02d115c9c8d309968fdaee7a8652c1f0ef2de5b3bdf7f43cddf4e37214b6099",
+  "after_sha256": "b00fa7f9ae8ce1558f8f6a13355e0f605ef7e1d462e6d904840a12f7f2b2999b",
+  "repairs": [
+    {
+      "line": 90,
+      "cause": "fun_prop was invoked on a composition argument while the source/function metavariables were unresolved.",
+      "repair": "State the literal raw-coordinate projection as an explicitly typed ContDiff intermediate and instantiate ambientFromRaw at the existing D before composition."
+    },
+    {
+      "line": 129,
+      "cause": "hPos cannot rewrite while the original centre map is hidden under the feature tuple and its projection.",
+      "repair": "Expose only the existing exact centre component with change, then use the same hPos and exteriorFeatureReadout_position proof."
+    }
+  ],
+  "supporting_feature_definition": {
+    "path": "JainFirst/Pairwise/CobordismFixedBoundaryCompactTube.lean",
+    "sha256": "6438265d1755a602ac7f780df94a2575e668a8b64bafae84e68bca863fd20d56",
+    "fact": "cobordismFixedBoundaryFeature i center A q is literally (q.2.val, i (center q), A q), under an exposed section."
+  },
+  "checks": {
+    "all_existing_declaration_headers_unchanged": 8,
+    "all_feature_and_linear_map_definitions_unchanged": true,
+    "all_hypotheses_conclusions_and_full_derivatives_preserved": true,
+    "no_new_mathematical_hypotheses": true,
+    "no_local_Lean": true,
+    "no_remote_writes": true,
+    "compiler_acceptance": "Pending next hosted source checkpoint."
+  },
+  "diff": "--- FramesJetsFeatures.checkpoint10.lean\n+++ FramesJetsFeatures.checkpoint11.lean\n@@ -86,8 +86,10 @@\n theorem contDiff_exteriorFeatureReadout (\u03c1 : RotationFamily D) (p : D \u2192 UnitSphere) :\n     ContDiff \u211d \u221e (exteriorFeatureReadout \u03c1 p) := by\n   have ht : ContDiff \u211d \u221e (fun v : Rot \u00d7 (\u211d \u00d7 (Raw \u00d7 Rot)) \u21a6 v.2.1) := by fun_prop\n+  have hRaw : ContDiff \u211d \u221e (fun v : Rot \u00d7 (\u211d \u00d7 (Raw \u00d7 Rot)) \u21a6 v.2.2.1) := by\n+    fun_prop\n   have hx : ContDiff \u211d \u221e (fun v : Rot \u00d7 (\u211d \u00d7 (Raw \u00d7 Rot)) \u21a6 ambientFromRaw v.2.2.1) :=\n-    ambientFromRaw.contDiff.comp (by fun_prop)\n+    (ambientFromRaw (D := D)).contDiff.comp hRaw\n   have hM : ContDiff \u211d \u221e (fun v : Rot \u00d7 (\u211d \u00d7 (Raw \u00d7 Rot)) \u21a6\n       fun d \u21a6 \u03c1.rot d v.2.1 * v.2.2.2 d * v.1 d) := by\n     apply contDiff_pi.2\n@@ -126,6 +128,7 @@\n   have hwidth : (chordParameter z.2 : \u211d) = z.2 :=\n     congrArg Subtype.val (projIcc_of_mem zero_le_one hz)\n   refine Prod.ext hwidth (Prod.ext ?_ hMat)\n+  change cobordismFixedBoundary_sphereProductInclusion D (stripMap P' z) = _\n   rw [hPos]\n   exact (exteriorFeatureReadout_position C F p m T L\n     (z := (z.1 + c, z.2)) hz).symm\n"
+}

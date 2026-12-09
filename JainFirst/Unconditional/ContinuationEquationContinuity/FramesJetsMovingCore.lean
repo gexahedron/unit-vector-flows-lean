@@ -23,7 +23,7 @@ open scoped ContDiff Manifold Matrix.Norms.Operator
 
 namespace JainFirst.Unconditional.ContinuationEquationContinuity
 
-open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise
+open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise JainFirst.NativeInterface.V2
 open JainFirst.Unconditional.ContinuationBreakingPreglue
 open JainFirst.Unconditional.ContinuationBreakingFrames
 open JainFirst.Unconditional.ContinuationEndJets
@@ -46,6 +46,8 @@ local notation "Core" => Amb × Rot
 local notation "incl" => cobordismFixedBoundary_fullAmbientInclusion D
 local notation "IM" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))
+
+attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper
 
 variable {r : ℝ}
   {hr : 0 < r}
@@ -96,12 +98,13 @@ theorem contDiffOn_negativeMovingCoreJoint (hT : NegativeMovingFormula W forward
 theorem negativeMovingCoreJoint_eq (hT : NegativeMovingFormula W forward T)
     (R : Ici T.start) {z : Point} (hz : z ∈ Floer.closedStrip) :
     stripMap (negativeMovingCoreFeatures T R) z = negativeMovingCoreJoint T (R,z) := by
-  apply Prod.ext rfl
-  funext i
-  change (T.field R R.property).matrix i (stripParameter z.1,chordParameter z.2) = _
-  rw [(hT R R.property).matrix_eq i]
-  exact jointSplicedMatrix_eq _ _ _ _ _ _ (hT R R.property).neck
-    (hT R R.property).fixed (hT R R.property).good i hz
+  apply Prod.ext
+  · rfl
+  · funext i
+    change (T.field R R.property).matrix i (stripParameter z.1,chordParameter z.2) = _
+    rw [(hT R R.property).matrix_eq i]
+    exact jointSplicedMatrix_eq _ _ _ _ _ _ (hT R R.property).neck
+      (hT R R.property).fixed (hT R R.property).good i hz
 
 theorem contDiffOn_negativeMovingCoreFeatures (hT : NegativeMovingFormula W forward T)
     (R : Ici T.start) :
@@ -190,12 +193,13 @@ theorem contDiffOn_positiveMovingCoreJoint (hT : PositiveMovingFormula W forward
 theorem positiveMovingCoreJoint_eq (hT : PositiveMovingFormula W forward T)
     (R : Ici T.start) {z : Point} (hz : z ∈ Floer.closedStrip) :
     stripMap (positiveMovingCoreFeatures T R) z = positiveMovingCoreJoint T (R,z) := by
-  apply Prod.ext rfl
-  funext i
-  change (T.field R R.property).matrix i (stripParameter z.1,chordParameter z.2) = _
-  rw [(hT R R.property).matrix_eq i]
-  exact jointSplicedMatrix_eq _ _ _ _ _ _ (hT R R.property).neck
-    (hT R R.property).fixed (hT R R.property).good i hz
+  apply Prod.ext
+  · rfl
+  · funext i
+    change (T.field R R.property).matrix i (stripParameter z.1,chordParameter z.2) = _
+    rw [(hT R R.property).matrix_eq i]
+    exact jointSplicedMatrix_eq _ _ _ _ _ _ (hT R R.property).neck
+      (hT R R.property).fixed (hT R R.property).good i hz
 
 theorem contDiffOn_positiveMovingCoreFeatures (hT : PositiveMovingFormula W forward T)
     (R : Ici T.start) :

@@ -1,0 +1,80 @@
+{
+  "schema": "diagnosed-frame-instance-activation-review-830f/v1",
+  "author": "/root/gap_scout",
+  "created_utc": "2026-12-09T07:10:09.670796+00:00",
+  "frozen_checkpoint10": "51ca4f10cf949829713301c7c1119cd9629e70a9",
+  "checkpoint": "11 candidate",
+  "diagnosed_recurrence": {
+    "run": "48246463769",
+    "root": "MovingContinuity",
+    "mechanisms": [
+      "BraneData is in NativeInterface.V2, which was not open.",
+      "Frame/section projections require ProperSpace of the full actual feature-jet space; the original local proofs are not automatically instances in consumer modules."
+    ]
+  },
+  "files": [
+    {
+      "file": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsExterior.lean",
+      "before_sha256": "4c87aea5a8bcd9c6df33d26d28cfa44c4170e3eb12d6e2562724651ade735bea",
+      "after_sha256": "3a38b9ecbe9c9a594f59c2409b371ce338144a0cb350941e83d7de7899aff391",
+      "activated_existing_instance": "JainFirst.Unconditional.ContinuationBreakingFrames.assemblyJetProper",
+      "unchanged_declaration_count": 22,
+      "all_other_bytes_unchanged": true,
+      "diff": "--- FramesJetsExterior.before.lean\n+++ FramesJetsExterior.lean\n@@ -20,7 +20,7 @@\n \n namespace JainFirst.Unconditional.ContinuationEquationContinuity\n \n-open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise\n+open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise JainFirst.NativeInterface.V2\n open JainFirst.Unconditional.ContinuationBreakingPreglue\n open JainFirst.Unconditional.ContinuationBreakingFrames\n \n@@ -41,6 +41,8 @@\n local notation \"Fibre\" => D \u2192 EuclideanSpace \u211d (Fin 2)\n local notation \"Amb\" => D \u2192 Vec3\n local notation \"Base\" => CobordismFixedBoundaryFeatures Fibre Amb\n+\n+attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.assemblyJetProper\n \n variable {K : ContinuationData (sphereProductForm (Dart E))}\n   {P : StripData (sphereProductForm (Dart E))}\n"
+    },
+    {
+      "file": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsCompact.lean",
+      "before_sha256": "fc45fc87c19480f9df023e2a5f9c9fecad1c05997c3bbf19a3db6235b4e2795f",
+      "after_sha256": "65a234696bf241f61b3d973f0e5ce1d4212433507ab0bd0e259ef10469988691",
+      "activated_existing_instance": "JainFirst.Unconditional.ContinuationBreakingFrames.assemblyJetProper",
+      "unchanged_declaration_count": 14,
+      "all_other_bytes_unchanged": true,
+      "diff": "--- FramesJetsCompact.before.lean\n+++ FramesJetsCompact.lean\n@@ -27,7 +27,7 @@\n \n namespace JainFirst.Unconditional.ContinuationEquationContinuity\n \n-open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise\n+open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise JainFirst.NativeInterface.V2\n open JainFirst.Unconditional.ContinuationBreakingPreglue\n open JainFirst.Unconditional.ContinuationBreakingFrames\n \n@@ -146,6 +146,8 @@\n local notation \"Amb\" => D \u2192 Vec3\n local notation \"Base\" => CobordismFixedBoundaryFeatures Fibre Amb\n \n+attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.assemblyJetProper\n+\n variable {K : ContinuationData (sphereProductForm (Dart E))}\n   {P : StripData (sphereProductForm (Dart E))}\n   {L\u2080 L\u2081 : Set (Dart E \u2192 UnitSphere)}\n"
+    },
+    {
+      "file": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsMovingExterior.lean",
+      "before_sha256": "19325b1596798730ee06914874b91fdd49642cade4aab1bef1f7f4dcc3e2cfe9",
+      "after_sha256": "531210978c6bb8afc443a750638c945aef6d4fe04f7bf2ef5f310c2c6eef1da5",
+      "activated_existing_instance": "JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper",
+      "unchanged_declaration_count": 20,
+      "all_other_bytes_unchanged": true,
+      "diff": "--- FramesJetsMovingExterior.before.lean\n+++ FramesJetsMovingExterior.lean\n@@ -21,7 +21,7 @@\n \n namespace JainFirst.Unconditional.ContinuationEquationContinuity\n \n-open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise\n+open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise JainFirst.NativeInterface.V2\n open JainFirst.Unconditional.ContinuationBreakingPreglue\n open JainFirst.Unconditional.ContinuationBreakingFrames\n \n@@ -43,6 +43,8 @@\n local notation \"incl\" => cobordismFixedBoundary_fullAmbientInclusion D\n local notation \"IM\" => (ModelWithCorners.prod\n   (ModelWithCorners.prod \ud835\udcd8(\u211d, \u2102) (ModelWithCorners.prod (\ud835\udce1 2) (\ud835\udce1 2))) (sphereProductModel D))\n+\n+attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper\n \n /-- Exact exterior core readout. The physical width is retained as an\n argument for the general full-strip chain rule. -/\n"
+    },
+    {
+      "file": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsMovingCore.lean",
+      "before_sha256": "0d6ab38defd7e31cb4e970a541cdd0cc86454afb6276c5e5bcd1bc44ad8f25e1",
+      "after_sha256": "81d88ec422e51ae09322b81907632d5c4b97df6decce1f8b0e47ae7a357c5e72",
+      "activated_existing_instance": "JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper",
+      "unchanged_declaration_count": 12,
+      "all_other_bytes_unchanged": true,
+      "diff": "--- FramesJetsMovingCore.before.lean\n+++ FramesJetsMovingCore.lean\n@@ -23,7 +23,7 @@\n \n namespace JainFirst.Unconditional.ContinuationEquationContinuity\n \n-open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise\n+open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise JainFirst.NativeInterface.V2\n open JainFirst.Unconditional.ContinuationBreakingPreglue\n open JainFirst.Unconditional.ContinuationBreakingFrames\n open JainFirst.Unconditional.ContinuationEndJets\n@@ -46,6 +46,8 @@\n local notation \"incl\" => cobordismFixedBoundary_fullAmbientInclusion D\n local notation \"IM\" => (ModelWithCorners.prod\n   (ModelWithCorners.prod \ud835\udcd8(\u211d, \u2102) (ModelWithCorners.prod (\ud835\udce1 2) (\ud835\udce1 2))) (sphereProductModel D))\n+\n+attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper\n \n variable {r : \u211d}\n   {hr : 0 < r}\n"
+    },
+    {
+      "file": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsMoving.lean",
+      "before_sha256": "3add5f5ecc62483c80ae922e439c01f357266e1853f63ddfb607c73be958738c",
+      "after_sha256": "c3ae91f3c3481fa034047434ff71afc95f5fef85591bb2f3f809679849e63bcc",
+      "activated_existing_instance": "JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper",
+      "unchanged_declaration_count": 9,
+      "all_other_bytes_unchanged": true,
+      "diff": "--- FramesJetsMoving.before.lean\n+++ FramesJetsMoving.lean\n@@ -22,7 +22,7 @@\n \n namespace JainFirst.Unconditional.ContinuationEquationContinuity\n \n-open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise\n+open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise JainFirst.NativeInterface.V2\n open JainFirst.Unconditional.ContinuationBreakingPreglue\n open JainFirst.Unconditional.ContinuationBreakingFrames\n open JainFirst.Unconditional.ContinuationEndJets\n@@ -106,6 +106,8 @@\n local notation \"IM\" => (ModelWithCorners.prod\n   (ModelWithCorners.prod \ud835\udcd8(\u211d, \u2102) (ModelWithCorners.prod (\ud835\udce1 2) (\ud835\udce1 2))) (sphereProductModel D))\n \n+attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper\n+\n variable {r : \u211d} {hr : 0 < r} (W : NativeCylindricalTestWindow hr)\n \n /-- Exact original physical feature readout. Its derivative includes the\n"
+    }
+  ],
+  "supporting_original_hashes": {
+    "JainFirst/Unconditional/ContinuationBreakingFrames/Interfaces.lean": "04f4bdb0a04c9dc6ab9d2c74dd3386af1197c75d10a0d850a31817c57d85aeee",
+    "JainFirst/Unconditional/ContinuationBreakingFrames/Assembly.lean": "fa5dbcd6e1a93374f5f7664812c373a58fa21cab3411d5c410490e56580496e5",
+    "JainFirst/Unconditional/ContinuationBreakingFrames/MovingAssembly.lean": "68a8885d2726744befe7db0db59f7c10a370baebad0a80fe772429f53034dc59"
+  },
+  "checks": {
+    "all_existing_declaration_headers_and_proof_bodies_unchanged": true,
+    "all_map_and_norm_definitions_unchanged": true,
+    "no_new_declarations": true,
+    "no_new_assumptions": true,
+    "only_existing_fully_qualified_original_ProperSpace_proofs_locally_activated": true,
+    "normed_structures_unchanged": true,
+    "frozen_checkpoint10_unmodified": true,
+    "local_Lean_executed": false,
+    "remote_writes": false,
+    "compiler_acceptance": "Pending future hosted source checkpoint."
+  },
+  "scope_note": "FramesJetsMovingCore already contains the separately reported next-checkpoint Prod.ext repair. This report binds its subsequent hash transition. No other module was edited, including FramesJetsMovingReadout."
+}

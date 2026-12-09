@@ -86,8 +86,10 @@ def exteriorFeatureReadout (ρ : RotationFamily D) (p : D → UnitSphere)
 theorem contDiff_exteriorFeatureReadout (ρ : RotationFamily D) (p : D → UnitSphere) :
     ContDiff ℝ ∞ (exteriorFeatureReadout ρ p) := by
   have ht : ContDiff ℝ ∞ (fun v : Rot × (ℝ × (Raw × Rot)) ↦ v.2.1) := by fun_prop
+  have hRaw : ContDiff ℝ ∞ (fun v : Rot × (ℝ × (Raw × Rot)) ↦ v.2.2.1) := by
+    fun_prop
   have hx : ContDiff ℝ ∞ (fun v : Rot × (ℝ × (Raw × Rot)) ↦ ambientFromRaw v.2.2.1) :=
-    ambientFromRaw.contDiff.comp (by fun_prop)
+    (ambientFromRaw (D := D)).contDiff.comp hRaw
   have hM : ContDiff ℝ ∞ (fun v : Rot × (ℝ × (Raw × Rot)) ↦
       fun d ↦ ρ.rot d v.2.1 * v.2.2.2 d * v.1 d) := by
     apply contDiff_pi.2
@@ -126,6 +128,7 @@ theorem baseFeatures_eq_exteriorReadout
   have hwidth : (chordParameter z.2 : ℝ) = z.2 :=
     congrArg Subtype.val (projIcc_of_mem zero_le_one hz)
   refine Prod.ext hwidth (Prod.ext ?_ hMat)
+  change cobordismFixedBoundary_sphereProductInclusion D (stripMap P' z) = _
   rw [hPos]
   exact (exteriorFeatureReadout_position C F p m T L
     (z := (z.1 + c, z.2)) hz).symm

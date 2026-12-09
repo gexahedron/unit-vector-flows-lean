@@ -1,0 +1,31 @@
+{
+  "schema": "diagnosed-downstream-product-ext-repair-830f/v1",
+  "author": "/root/gap_scout",
+  "created_utc": "2026-12-09T07:05:49.180386+00:00",
+  "source": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsMovingCore.lean",
+  "frozen_checkpoint10": "51ca4f10cf949829713301c7c1119cd9629e70a9",
+  "before_sha256": "3e9c96a1106e5f4030e29afc5582c2f40fd0a284e55fd4e7c419f4128b3f2352",
+  "after_sha256": "0d6ab38defd7e31cb4e970a541cdd0cc86454afb6276c5e5bcd1bc44ad8f25e1",
+  "affected_theorems": [
+    "negativeMovingCoreJoint_eq",
+    "positiveMovingCoreJoint_eq"
+  ],
+  "diagnosed_recurrence": {
+    "original_root": "FramesJetsReadout",
+    "original_run": "48246463769",
+    "original_line": 93,
+    "mechanism": "Partial application apply Prod.ext rfl elaborates implicit product arguments before the goal constrains them; the diagnosed application unified both sides prematurely."
+  },
+  "repair": "Use explicit apply Prod.ext followed by separate rfl and matrix-formula branches at the two identical downstream sites.",
+  "checks": {
+    "all_12_existing_declaration_headers_unchanged": true,
+    "all_map_definitions_unchanged": true,
+    "both_matrix_proof_bodies_unchanged_except_indentation": true,
+    "no_new_mathematical_hypotheses": true,
+    "no_source_change_to_frozen_checkpoint10": true,
+    "local_Lean_executed": false,
+    "remote_writes": false,
+    "compiler_acceptance": "Pending future hosted source checkpoint."
+  },
+  "diff": "--- FramesJetsMovingCore.checkpoint10.lean\n+++ FramesJetsMovingCore.checkpoint11.lean\n@@ -96,12 +96,13 @@\n theorem negativeMovingCoreJoint_eq (hT : NegativeMovingFormula W forward T)\n     (R : Ici T.start) {z : Point} (hz : z \u2208 Floer.closedStrip) :\n     stripMap (negativeMovingCoreFeatures T R) z = negativeMovingCoreJoint T (R,z) := by\n-  apply Prod.ext rfl\n-  funext i\n-  change (T.field R R.property).matrix i (stripParameter z.1,chordParameter z.2) = _\n-  rw [(hT R R.property).matrix_eq i]\n-  exact jointSplicedMatrix_eq _ _ _ _ _ _ (hT R R.property).neck\n-    (hT R R.property).fixed (hT R R.property).good i hz\n+  apply Prod.ext\n+  \u00b7 rfl\n+  \u00b7 funext i\n+    change (T.field R R.property).matrix i (stripParameter z.1,chordParameter z.2) = _\n+    rw [(hT R R.property).matrix_eq i]\n+    exact jointSplicedMatrix_eq _ _ _ _ _ _ (hT R R.property).neck\n+      (hT R R.property).fixed (hT R R.property).good i hz\n \n theorem contDiffOn_negativeMovingCoreFeatures (hT : NegativeMovingFormula W forward T)\n     (R : Ici T.start) :\n@@ -190,12 +191,13 @@\n theorem positiveMovingCoreJoint_eq (hT : PositiveMovingFormula W forward T)\n     (R : Ici T.start) {z : Point} (hz : z \u2208 Floer.closedStrip) :\n     stripMap (positiveMovingCoreFeatures T R) z = positiveMovingCoreJoint T (R,z) := by\n-  apply Prod.ext rfl\n-  funext i\n-  change (T.field R R.property).matrix i (stripParameter z.1,chordParameter z.2) = _\n-  rw [(hT R R.property).matrix_eq i]\n-  exact jointSplicedMatrix_eq _ _ _ _ _ _ (hT R R.property).neck\n-    (hT R R.property).fixed (hT R R.property).good i hz\n+  apply Prod.ext\n+  \u00b7 rfl\n+  \u00b7 funext i\n+    change (T.field R R.property).matrix i (stripParameter z.1,chordParameter z.2) = _\n+    rw [(hT R R.property).matrix_eq i]\n+    exact jointSplicedMatrix_eq _ _ _ _ _ _ (hT R R.property).neck\n+      (hT R R.property).fixed (hT R R.property).good i hz\n \n theorem contDiffOn_positiveMovingCoreFeatures (hT : PositiveMovingFormula W forward T)\n     (R : Ici T.start) :\n"
+}
