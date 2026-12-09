@@ -19626,7 +19626,7 @@
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
     },
     {
-      "status": "open",
+      "status": "conditional",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -19640,11 +19640,25 @@
         "continuation-analysis--end-jets"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/General.lean"
+        "JainFirst/Unconditional/ContinuationSmoothRecovery/Weak.lean",
+        "JainFirst/Unconditional/ContinuationSmoothRecovery/Interior.lean",
+        "JainFirst/Unconditional/ContinuationSmoothRecovery/Boundary.lean",
+        "JainFirst/Unconditional/ContinuationSmoothRecovery/Ends.lean",
+        "JainFirst/Unconditional/ContinuationSmoothRecovery/Interfaces.lean",
+        "JainFirst/Unconditional/ContinuationSmoothRecovery/Compact.lean",
+        "JainFirst/Unconditional/ContinuationSmoothRecovery/Moving.lean",
+        "JainFirst/Unconditional/ContinuationSmoothRecovery/Paper.lean",
+        "JainFirst/Unconditional/ContinuationSmoothRecovery/Consumer.lean",
+        "JainFirst/Unconditional/ContinuationSmoothRecovery/Audit.lean"
       ],
-      "evidence": "Open. continuation-analysis--native-local-zeros proves smooth finite-energy native recovery of the zeros of the retained section in charts centred at actual K-strips (the recovery premise hNative of exists_continuation_nativeZero_homeomorph_of_sameChart, JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean); a preglue is not a K-strip, so these charts do not cover its restored equation. Template: the recovery of PairCorrectionFamily (JainFirst/Unconditional/StageGluing/Recovery/General.lean). Missing: recovery at the zeros of the restored continuation preglue equation.",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
+      "evidence": "Conditional solely on continuation-maps--breaking-coherent-corrections. Every regional zero of the original restored continuation preglue section, with the same supplied frame family and state, for all nine PaperContinuation constructors, every stored family member, both breaking signs and both moving directions. The literal restored map is smooth on the closed strip, satisfies the full compactified boundary including all four corners, retains both full chord paths, and converges uniformly in chord time to input x at +infinity and output y at -infinity. The coherent consumer retains the supplied family, states and threshold. The original coherent producer remains unfinished. This action does not assert a physical-equation or finite-energy recovery result. Exact source-bound fresh compilation, exhaustive origin/public-type/recursive-axiom auditing and accepted author-independent original-contract/evidence reviews are recorded in docs/validation/continuation-smooth-recovery-20261209-bfe9/verification.md.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase.",
+      "conditionalOn": [
+        {
+          "node": "continuation-maps--breaking-coherent-corrections",
+          "hypothesis": "One fixed coherent continuation correction family C for the original required continuation problems and allowed breakings, with its original common threshold N and supplied states x_{b,R}, which are regional zeros of the same retained restored completed preglue sections at every R >= N and the original weight. Every conclusion concerns those same states, retained frame families, literal tube maps, full chord paths and boundary tracks; neither C nor its threshold is replaced."
+        }
+      ]
     },
     {
       "status": "open",
