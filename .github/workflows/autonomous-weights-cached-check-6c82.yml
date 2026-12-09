@@ -38,7 +38,7 @@ jobs:
       - name: Check out the exact designated proof source
         uses: actions/checkout@v4
         with:
-          ref: 3f924377866a9811ab9d4de8891e681ade14f1e9
+          ref: 64249185c6924e54ab153103e1688ec4a5a0ea0d
           path: proof
           fetch-depth: 1
           persist-credentials: false
@@ -66,6 +66,31 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 ../controller/tools/lean/autonomous_weights_cached_check_6c82.py --repo . --output ../autonomous-weights-raw-6c82 fetch
+      - name: Restore the exact complete quiet native cache
+        id: quiet_cache
+        timeout-minutes: 10
+        uses: actions/cache/restore@v4
+        with:
+          path: proof/.lean-ci/cache
+          key: lean-v1-46bc52e7df9951794fac271d46a5013a-3d62684634541edda97a9a5b2bcae3f8805d4b32-autonomous-weights-partial-1
+          fail-on-cache-miss: true
+      - name: Require and record the exact quiet native cache hit
+        env:
+          QUIET_CACHE_HIT: ${{ steps.quiet_cache.outputs.cache-hit }}
+        run: |
+          python3 - <<'PYCACHE'
+          import json, os, pathlib
+          if os.environ.get("QUIET_CACHE_HIT") != "true":
+              raise SystemExit("Exact quiet native cache hit is required; cold fallback is forbidden")
+          record = {"acceptance": "none", "cache_key": "lean-v1-46bc52e7df9951794fac271d46a5013a-3d62684634541edda97a9a5b2bcae3f8805d4b32-autonomous-weights-partial-1", "cache_hit": True,
+                    "cache_path": "proof/.lean-ci/cache", "cache_scope": "refs/heads/evidence/autonomous-weights-6c82-quiet-check",
+                    "producer_run": 48212077138, "producer_attempt": 1,
+                    "producer_controller": "3d62684634541edda97a9a5b2bcae3f8805d4b32",
+                    "proof_commit": "64249185c6924e54ab153103e1688ec4a5a0ea0d", "consumer_workflow_commit": os.environ["GITHUB_SHA"],
+                    "consumer_run": os.environ["GITHUB_RUN_ID"], "consumer_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                    "qualification": "Exact cache transport match only; historical source qualification, native rehash and all eight fresh roots remain required"}
+          pathlib.Path("../autonomous-weights-raw-6c82/quiet-native-cache-restore.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
+          PYCACHE
       - name: Restore locked package sources and official mathlib cache
         timeout-minutes: 10
         run: |
@@ -76,6 +101,27 @@ jobs:
         id: hydrate
         timeout-minutes: 10
         run: python3 ../controller/tools/lean/autonomous_weights_cached_check_6c82.py --repo . --output ../autonomous-weights-raw-6c82 hydrate
+      - name: Require complete native coverage before any compiler build
+        run: |
+          python3 - <<'PYCOVERAGE'
+          import json, pathlib
+          out = pathlib.Path("../autonomous-weights-raw-6c82")
+          hydration = json.loads((out / "native-hydration.json").read_text())
+          coverage = json.loads((out / "cache-coverage.json").read_text())
+          if not (hydration["proof_commit"] == "64249185c6924e54ab153103e1688ec4a5a0ea0d"
+                  and hydration["exit_code"] == 0
+                  and hydration["status"] == "complete-compatible-cache"
+                  and hydration["allowed_existing_warmup_count"] == 0
+                  and hydration["unaffected_project_count"] == 1799
+                  and coverage["proof_commit"] == "64249185c6924e54ab153103e1688ec4a5a0ea0d"
+                  and coverage["no_build_exit_code"] == 0
+                  and coverage["unaffected_project_count"] == 1799
+                  and coverage["observed_missing_frontier"] == []
+                  and coverage["allowed_existing_warmup"] == []
+                  and len(coverage["unaffected_output_sets_sha256"]) == 1799):
+              raise SystemExit("Complete native cache coverage is required; bounded partial or cold rebuild is forbidden")
+          print("Native rehash covered all 1799 existing project modules; unchanged common fresh8 checks remain required")
+          PYCOVERAGE
       - name: Plan exactly seven implementation roots and their exhaustive audit
         run: python3 tools/lean/ci.py plan --contribution ci/lean/contributions/autonomous-continuation-weights-6c82.json
       - name: Run unchanged common incremental and fresh eight-root checks

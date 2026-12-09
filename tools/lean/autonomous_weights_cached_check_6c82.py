@@ -22,7 +22,7 @@ import sys
 import time
 
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
-PROOF = "3f924377866a9811ab9d4de8891e681ade14f1e9"
+PROOF = "64249185c6924e54ab153103e1688ec4a5a0ea0d"
 OLD = "4f41a7ea1d547ea2f6720bb0976fc0af765f7f51"
 RUN = 48121840750
 ATTEMPT = 1
