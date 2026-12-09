@@ -315,3 +315,58 @@ jobs:
           retention-days: 30
           compression-level: 0
           if-no-files-found: error
+      - name: Preserve the current common cache and dependency progress
+        id: progress
+        if: always() && steps.restore.outcome == 'success' && hashFiles('.lean-ci/latest.json') != ''
+        timeout-minutes: 30
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+
+          state = Path('.lean-ci').resolve()
+          pointer = json.loads((state / 'latest.json').read_text())
+          run = Path(pointer['run']).resolve()
+          directories = sorted(path for path in (state / 'runs').iterdir() if path.is_dir())
+          if run.parent != state / 'runs' or not directories or run != directories[-1]:
+              raise ValueError('The common checkpoint must package this consumer\'s latest run')
+          source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          plan = json.loads((run / 'plan.json').read_text())
+          if source != os.environ['CONSUMER_SOURCE'] or plan['source_commit'] != source:
+              raise ValueError('Refusing to publish inherited progress as this consumer\'s run')
+          provenance = {
+              'schema': 'trine-compactness-progress-producer-20261209/v1',
+              'source_commit': source,
+              'workflow_path': '.github/workflows/trine-compactness-selection-20261209.yml',
+              'producer': {name: os.environ.get(name) for name in (
+                  'GITHUB_REPOSITORY', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT',
+                  'GITHUB_SHA', 'GITHUB_WORKFLOW_SHA', 'GITHUB_WORKFLOW_REF',
+                  'GITHUB_REF', 'GITHUB_EVENT_NAME', 'CONSUMER_SOURCE')},
+              'checkpoint_basis': {
+                  'source_commit': os.environ['CHECKPOINT_SOURCE'],
+                  'run_id': int(os.environ['CHECKPOINT_RUN']),
+                  'attempt': int(os.environ['CHECKPOINT_ATTEMPT']),
+              },
+              'build_status': pointer['status'],
+              'acceptance': 'cache-and-progress-only',
+          }
+          (run / 'progress-producer.json').write_text(json.dumps(provenance, indent=2) + '\n')
+          print(json.dumps(provenance, sort_keys=True))
+          PY
+          python3 tools/lean/ci.py pack .lean-ci/progress-checkpoint/checkpoint.tar.gz
+          cd .lean-ci/progress-checkpoint
+          sha256sum checkpoint.tar.gz > checkpoint.sha256
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
+      - name: Upload reusable progress after scoped proof evidence
+        if: always() && steps.progress.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-checkpoint-${{ github.run_attempt }}
+          path: |
+            .lean-ci/progress-checkpoint/checkpoint.tar.gz
+            .lean-ci/progress-checkpoint/checkpoint.sha256
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: error
