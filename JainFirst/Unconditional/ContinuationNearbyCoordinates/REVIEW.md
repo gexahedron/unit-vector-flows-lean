@@ -647,3 +647,57 @@ sources. The original diagnostic receipt is
 `/tmp/jain-5f89-env/notation-variable-diagnostic.json`. This confirms the syntax
 repair mechanism only. Fresh checking of these four actual modules, the upper
 consumers, the exhaustive audit and original-artifact acceptance remain pending.
+
+
+## Seventh full-run diagnostic: original coordinates and factorwise geometry
+
+Full run
+[48251628336](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48251628336)
+at `9ec16bbe2b72ccc525d2ab2b0dc73a6fbc953421` produced twelve fresh passing
+module receipts, two direct failures (`Compact` and `Moving`), and five blocked
+higher consumers. The original ZIP is 26,588,188 bytes with SHA-256
+`e53a2f4de03fdb9c9eb9e2f02959a13aea0efcd0d3879c42e1732b3490dac9d1`;
+the inverse-source reviewer independently rehashed the saved bytes and read the
+original receipts and failing logs under
+`/tmp/jain-5f89-env/nearby-full-48251628336-logs/`. The captured section-variable
+errors are now gone. The remaining reported errors concern the original chord
+coordinate namespace, the compact jet-space properness instance, and an
+unimported full ambient isometry theorem.
+
+All four compact/moving modules now open the existing namespace
+`JainFirst.Unconditional.ContinuationBreakingPreglue`, where
+`ChordFlowCoordinates` is declared in `Coordinates.lean:71`. `Compact` and
+`CompactFamily` also reactivate the existing local instance `assemblyJetProper`
+from `ContinuationBreakingFrames/Assembly.lean:437`. This is the original
+finite-dimensional properness proof for arbitrary finite `D`; it introduces
+no properness assumption and does not substitute the specialized `Dart`
+instance. The two family files were blocked in the actual run; these matching
+setup corrections are source-reviewed, not reported as fresh compiler passes.
+
+The full ambient inclusion isometry already has a short factorwise proof in
+`CrossBlock/Compactness/Cylinder.lean:70–81`, but that module is outside this
+lane's import closure. `Moving` now contains a private theorem with exactly
+that credited proof: the literal inclusion equals the product map of the
+identity on the complex factor, the two sphere subtype inclusions, and the
+finite sphere-product inclusion. Each factor is an isometry for the existing
+product metrics. Both nearby-coordinate proofs use this private theorem in
+place of the unavailable name. The public theorem statements and imported
+modules are unchanged. The exhaustive audit selects declarations by their
+actual origin module, so this private lemma remains within its audited scope;
+no new public-head inventory entry is needed.
+
+Reviewed SHA-256 values are
+`594d780e40561e3a771a562cd7510e602e7dacb02cb913f75867df619c62425d`
+for `Compact`, `25296cfe5153e38045cfb98236db26ba1dd9fc96d221b5b506df16642af0bbf7`
+for `Moving`, `e764572093cde834f5be8014fc49511a9ef09d8c422ffef8822e0b8b3838ca38`
+for `CompactFamily`, and
+`d5c5ccce54dbb325be9c54aeaadfb5efda6a507c803be9d203611d3ab179def5`
+for `MovingFamily`. Root independently reviewed the compact and family
+changes. The inverse-source reviewer checked the direct compact repair
+against the exact original errors and instance declaration, and independently
+compared the private moving proof with the original factorwise proof. Root
+and the cache reviewer also approved that moving proof; the coordinate-jet
+reviewer checked the generic compact instance. These repairs preserve the
+original retained family, ambient metric, coordinate source and theorem
+assumptions. Fresh checking of these four modules, all higher consumers,
+the exhaustive audit and original-artifact acceptance remain pending.

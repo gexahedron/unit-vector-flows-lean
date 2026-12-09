@@ -21,6 +21,7 @@ namespace JainFirst.Unconditional.ContinuationNearbyCoordinates
 
 open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise
   JainFirst.NativeInterface.V2
+  JainFirst.Unconditional.ContinuationBreakingPreglue
   JainFirst.Unconditional.ContinuationBreakingFrames
   JainFirst.Unconditional.ContinuationBreakingTraces
   JainFirst.Unconditional.ContinuationEndJets
@@ -30,6 +31,21 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 240000
 set_option linter.unusedSectionVars false
+
+/-- The literal full ambient inclusion is a product of factor isometries.
+This is the factorwise proof from
+`JainFirst/Unconditional/CrossBlock/Compactness/Cylinder.lean`. -/
+private theorem movingFullAmbientInclusion_isometry (D : Type) [Fintype D] :
+    Isometry (cobordismFixedBoundary_fullAmbientInclusion D) := by
+  have h : ⇑(cobordismFixedBoundary_fullAmbientInclusion D) =
+      Prod.map (Prod.map id (Prod.map ((↑) : UnitSphere → Vec3) ((↑) : UnitSphere → Vec3)))
+        (sphereProductInclusion D) := by
+    funext x
+    simp [cobordismFixedBoundary_fullAmbientInclusion, cobordismFixedBoundary_sphereInclusion,
+      cobordismFixedBoundary_sphereProductInclusion, Prod.map]
+  rw [h]
+  exact (isometry_id.prodMap (isometry_subtype_coe.prodMap isometry_subtype_coe)).prodMap
+    (sphereProductInclusion_isometry D)
 
 variable {D : Type} [Fintype D]
 
@@ -80,7 +96,7 @@ theorem negativeMoving_nearbyCoordinates
         (fun z : Point ↦ incl (y.val (chordParameter z.2))) true rate) :
     NearbyCoordinates T.toBreakingFrameFamily := by
   apply nearbyCoordinates_of_ambientDifference T.toBreakingFrameFamily hδ
-    (cobordismFixedBoundary_fullAmbientInclusion_isometry D) B
+    (movingFullAmbientInclusion_isometry D) B
   · exact moving_actualReadout_of_fixedCoefficients W T.coefficients T.baseReadout
       T.baseReadout_smooth T.readout_eq T.frameFeature_eq T.baseReadout_centre
   · intro R hR v
@@ -104,7 +120,7 @@ theorem positiveMoving_nearbyCoordinates
         (fun z : Point ↦ incl (y.val (chordParameter z.2))) false rate) :
     NearbyCoordinates T.toBreakingFrameFamily := by
   apply nearbyCoordinates_of_ambientDifference T.toBreakingFrameFamily hδ
-    (cobordismFixedBoundary_fullAmbientInclusion_isometry D) B
+    (movingFullAmbientInclusion_isometry D) B
   · exact moving_actualReadout_of_fixedCoefficients W T.coefficients T.baseReadout
       T.baseReadout_smooth T.readout_eq T.frameFeature_eq T.baseReadout_centre
   · intro R hR v

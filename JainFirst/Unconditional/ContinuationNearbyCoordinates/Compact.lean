@@ -21,6 +21,7 @@ namespace JainFirst.Unconditional.ContinuationNearbyCoordinates
 
 open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise
   JainFirst.NativeInterface.V2
+  JainFirst.Unconditional.ContinuationBreakingPreglue
   JainFirst.Unconditional.ContinuationBreakingFrames
   JainFirst.Unconditional.ContinuationBreakingTraces
   JainFirst.Unconditional.ContinuationEndJets
@@ -32,6 +33,8 @@ set_option synthInstance.maxHeartbeats 240000
 set_option linter.unusedSectionVars false
 
 variable {D : Type} [Fintype D]
+
+attribute [local instance] assemblyJetProper
 
 local notation "Point" => (ℝ × ℝ)
 local notation "Target" => (D → UnitSphere)
