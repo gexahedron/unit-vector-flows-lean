@@ -62,7 +62,8 @@ def NativeClassLocallyConstant {A : Type}
 constancy on the actual native continuation carrier. -/
 theorem nativeClassLocallyConstant_of_neighborhoods {A : Type}
     (cl : ContinuationStrip D lower upper input output → A)
-    (h : ∀ u, ∃ U : Set C(Square, M), IsOpen U ∧ u.map ∈ U ∧
+    (h : ∀ u : ContinuationStrip D lower upper input output,
+      ∃ U : Set C(Square, M), IsOpen U ∧ u.map ∈ U ∧
       ∀ v : ContinuationStrip D lower upper input output,
         v.map ∈ U → cl u = cl v) :
     NativeClassLocallyConstant cl := by
@@ -87,7 +88,8 @@ theorem locallyConstant_of_continuous_native_readout {A Y : Type}
     IsLocallyConstant fun y ↦ cl (read y) := by
   letI := nativeTopology D lower upper input output
   have hRead : Continuous read := continuous_induced_rng.2 hMap
-  exact h.comp_continuous hRead
+  have hLoc : IsLocallyConstant cl := h
+  exact hLoc.comp_continuous hRead
 
 /-- Every native subfibre, with its original subspace topology, inherits
 the same labelled class. In particular no new index or class is selected. -/
@@ -99,7 +101,8 @@ theorem nativeClassLocallyConstant_restrict {A : Type}
     IsLocallyConstant fun u : {u : ContinuationStrip D lower upper input output // P u} ↦
       cl u.val := by
   letI := nativeTopology D lower upper input output
-  exact h.comp_continuous continuous_subtype_val
+  have hLoc : IsLocallyConstant cl := h
+  exact hLoc.comp_continuous continuous_subtype_val
 
 /-- The index-one restriction retains the caller's identical native index
 function. Local constancy holds before any index restriction is made. -/

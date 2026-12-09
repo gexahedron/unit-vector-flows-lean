@@ -50,6 +50,12 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 3200000
 set_option synthInstance.maxHeartbeats 160000
 
+local instance mainSphereDim : Fact (Module.finrank ℝ Vec3 = 2 + 1) := ⟨by simp [Vec3]⟩
+local instance mainSphereAnalytic : IsManifold (𝓡 2) ω UnitSphere :=
+  EuclideanSpace.instIsManifoldSphere (n := 2) (E := Vec3)
+local instance mainSphereSmooth : IsManifold (𝓡 2) ∞ UnitSphere :=
+  IsManifold.of_le (I := 𝓡 2) (M := UnitSphere) (m := ∞) (n := ω) le_top
+
 variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   {G : Graph V E} {φ : ∀ v, Fin 3 ≃ G.Incident v} {edge : E}
   {R : ℝ} {hR : 0 < R} [Fact (R < 1 / 8)]
