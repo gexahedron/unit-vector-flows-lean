@@ -4096,7 +4096,7 @@
       "assumptions": "Use the W already fixed by nonlinear-estimates--disc-face-sections and controlled by nonlinear-estimates--disc-uniform-frames. This constructs local trivializations of that family, not a second choice of sections. No uniform equivalence as epsilon tends to zero is inferred from local equivalence at a positive base scale."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "face-pregluing",
       "group": "Nonlinear gluing",
       "paper": "foundations",
@@ -4109,9 +4109,12 @@
         "nonlinear-estimates--disc-physical-coefficients"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeOrdinaryTwistedEquationContinuity.lean"
+        "JainFirst/Unconditional/DiscEquationContinuity/Main.lean",
+        "JainFirst/Unconditional/DiscEquationContinuity/Readers.lean",
+        "JainFirst/Unconditional/DiscEquationContinuity/Generic.lean",
+        "JainFirst/Unconditional/DiscEquationContinuity/Audit.lean"
       ],
-      "evidence": "Open. exists_uniformC1_allStagePulledRestoredEquation in JainFirst/Pairwise/NativeOrdinaryTwistedEquationContinuity.lean is the analogous broken-strip result. The corresponding statement for W's actual equations and retained local identifications is missing.",
+      "evidence": "Proved for the exact original retained W equations and the already named source and target maps. original_disc_equation_continuity covers every original ordinary stage (including the empty stage), ordinary and local-S carrier, fixed attaching node and positive base scale. On one fixed positive closed source ball inside the actual regions, the state equation is smooth and its values and actual Frechet derivatives vary continuously in scale uniformly over the ball in the original target norm; the nonzero centre residual is retained. The existing selected retained-W producer supplies the physical domains. All 10 owned roots passed fresh strict checks at source 0fd6fcdf8cf404ab1b45fd589e537448ea84df43 in run 48199369452/1. The exhaustive nine-origin audit covers 322 declarations, 158 private declarations and 44 required public heads with only Quot.sound, Classical.choice and propext. Independent original-contract and original-artifact reviews accepted that exact source. Merge 2463501c08a95b1ba2d8067b14a89b9724250902 preserves the accepted source; evidence commit e454d936940a58ede719c27e2918c3e54f6b5c7d and this metadata publication are not new Lean executions. See evidence/disc-equation-continuity-31c2/acceptance.json and evidence/disc-equation-continuity-31c2/publication/README.md.",
       "assumptions": "Use exactly W and the local identifications of face-pregluing--disc-scale-continuous-frames. The equation is the original residual, including its nonzero centre value. This is local continuity at positive scales; it does not assert convergence of equations on a fixed Banach space at epsilon = 0."
     },
     {
@@ -18907,7 +18910,8 @@
         "continuation-analysis--fredholm",
         "cylindrical-test-curves--actual-brane-attachment",
         "moving-boundary-index",
-        "cylindrical-continuation-energy--class-identification"
+        "cylindrical-continuation-energy--class-identification",
+        "cylindrical-continuation-energy--collared-maslov"
       ],
       "files": [
         "JainFirst/Native/StripAnalysis/StripEuclideanMovingBoundaryIndex.lean"
@@ -21948,24 +21952,38 @@
       "id": "cylindrical-continuation-energy--equal-end-area-degree",
       "title": "The actual collared class difference has degree area",
       "statement": "Equal-end differences of those actual collared relative classes have area 2π times their degree difference.",
-      "status": "open",
+      "status": "conditional",
       "needs": [
         "cylindrical-continuation-energy--class-identification",
-        "cylindrical-continuation-energy--collared-maslov",
         "trace-maslov",
         "degree-energy-bound--compact-stage-class-area",
         "degree-energy-bound--vertex-maslov-degree",
         "degree-energy-bound--stage-maslov-degree"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeCylindricalTraceMonotonicity.lean"
+        "JainFirst/Pairwise/NativeCylindricalTraceMonotonicity.lean",
+        "JainFirst/Unconditional/ContinuationCollaredAreaDegree/ActualClasses.lean",
+        "JainFirst/Unconditional/ContinuationCollaredAreaDegree/Audit.lean",
+        "JainFirst/Unconditional/ContinuationCollaredAreaDegree/Core.lean",
+        "JainFirst/Unconditional/ContinuationCollaredAreaDegree/LowerDegree.lean",
+        "JainFirst/Unconditional/ContinuationCollaredAreaDegree/SelectedApplication.lean",
+        "JainFirst/Unconditional/ContinuationCollaredAreaDegree/SelectedRelativeApplication.lean",
+        "JainFirst/Unconditional/ContinuationCollaredAreaDegree/UpperArea.lean",
+        "JainFirst/Unconditional/ContinuationCollaredAreaDegree/UpperDegree.lean",
+        "JainFirst/Unconditional/ContinuationCollaredAreaDegree/UpperFrozenDegree.lean"
       ],
       "assumptions": "Compare the same full-product collared/capped classes with identical ordered endpoints. Attach their original graph-degree difference and both actual factor Maslov/area calibrations, with the fixed trace radius; no ordinary same-ended energy bound substitutes for class identification.",
-      "evidence": "Open actual application. The cited supporting declarations do not establish this selected-data construction; exact source hypotheses are recorded in evidence/complete-source-audit.json.",
+      "evidence": "The original actual collared area-degree action is accepted at source 546cf75ca927b0c27d60fe3c242868a3a239ae81. The physical full-product pairing of the same original collared or retained capped class difference equals 2π times its existing original graph-degree difference. The selected ordinary and literal translated relative applications retain the original datum, packet weight, complete ordered end paths, labels, common charts, cap witnesses, independent nonnegative necks including zero, parameter pairs, and independent late cuts. Original native run 48212025725 passed all nine strict fresh roots and the complete 28-head/345-declaration origin and Std3 audit; independent original-artifact review 48217551343 and original-contract/full-type review passed. See collared-area-degree-63e3/final-review.md and independent-review.json. The existing selected-family representation condition is inherited through class-identification; no analytic-index or continuation-energy conclusion is asserted here.",
       "legacyId": "cylindrical-continuation-energy",
       "group": "Replacing one edge",
       "paper": "s31",
-      "paperLabel": "§3.1"
+      "paperLabel": "§3.1",
+      "conditionalOn": [
+        {
+          "node": "cylindrical-continuation-energy--class-identification",
+          "hypothesis": "The original selected-data application of the fixed-boundary-collar action: the required retained continuation members and relative homotopy tracks are represented by the same one-way family and the literal translatedData Kfirst.family Ksecond.family bfirst bsecond T c family for every nonnegative T, retaining the original datum, packet weight, full chord paths, boundary labels and both selected base parameters."
+        }
+      ]
     },
     {
       "id": "cylindrical-continuation-energy--endpoint-area-bound",
@@ -42216,6 +42234,90 @@
           "sourceSha256": "cfdb2dd3e0c9e7a8dfc5cc04313d9e2b90fbd36caae641a7c23b4c4f737c0eca",
           "activeSupport": [
             "face-pregluing--disc-scale-continuous-frames"
+          ]
+        }
+      ]
+    },
+    "discEquationContinuityAccepted31c2": {
+      "current": true,
+      "proofSourceCommit": "0fd6fcdf8cf404ab1b45fd589e537448ea84df43",
+      "originalCIIntegration": "8120a2aab65eb74d79555573b972817d1ce5447e",
+      "actualCheckedBase": "91b15b1071cda809af2291ec25274899fa6ec472",
+      "subsequentSourcePreservingMerge": "2463501c08a95b1ba2d8067b14a89b9724250902",
+      "evidenceCommit": "e454d936940a58ede719c27e2918c3e54f6b5c7d",
+      "run": 48199369452,
+      "attempt": 1,
+      "acceptance": "evidence/disc-equation-continuity-31c2/acceptance.json",
+      "acceptanceSha256": "c3ad8ab861728bf23ee9bddb0142105e03bb80f1d443b880288c617b547153b3",
+      "records": [
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/Audit.lean",
+          "sourceSha256": "ba352be574a5f342f90d217defb20b6a5e936fdca7637392c7f65417aa77ca7d",
+          "activeSupport": [
+            "face-pregluing--disc-equation-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/Generic.lean",
+          "sourceSha256": "b5f25e8959089e9d51d739cdf4a45c5d265775c51d6aa8351017b6b992f4bc6a",
+          "activeSupport": [
+            "face-pregluing--disc-equation-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/Main.lean",
+          "sourceSha256": "fd614567fa81117221a5c4a4c1ac06a6cb852e0ddd9e390893edcb3bbf857702",
+          "activeSupport": [
+            "face-pregluing--disc-equation-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/Ordinary.lean",
+          "sourceSha256": "51a304b580f1084c83e2ff281c30ca2734feb7a17db92f113ae4fc1cdc10751f",
+          "activeSupport": [
+            "face-pregluing--disc-equation-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/OrdinaryBackground.lean",
+          "sourceSha256": "6a8d7f1ed13f5b97a7f27916f541f2115b321def0a369e7753afdeff6186802d",
+          "activeSupport": [
+            "face-pregluing--disc-equation-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/OrdinaryModel.lean",
+          "sourceSha256": "bcbeb06df5de2f9a1bd46c978863f40cc910b8fb42b2a6218bfacd5b144870bb",
+          "activeSupport": [
+            "face-pregluing--disc-equation-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/Readers.lean",
+          "sourceSha256": "b1cced06d66b12c4abd869e1418fc009bc34c346b6105e0f7c449d1dae29b452",
+          "activeSupport": [
+            "face-pregluing--disc-equation-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/Trine.lean",
+          "sourceSha256": "9a279f82ec729f8e46ba11f6d304bfd27ae7c3c611db23e68f193533cf4e690a",
+          "activeSupport": [
+            "face-pregluing--disc-equation-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/TrineData.lean",
+          "sourceSha256": "4f543a33df77554492a36adb04d8223f3868cfd1fac6ae44cf381926ea2d5a25",
+          "activeSupport": [
+            "face-pregluing--disc-equation-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/TrineLiteral.lean",
+          "sourceSha256": "04936ce6e42f6664db4cfd7a7f330cbbffd5d84722c87f4d9c7cdc67ef10a70f",
+          "activeSupport": [
+            "face-pregluing--disc-equation-continuity"
           ]
         }
       ]

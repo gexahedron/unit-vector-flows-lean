@@ -35,6 +35,19 @@ set_option pp.fullNames true
 set_option pp.proofs true
 set_option maxHeartbeats 3200000
 
+/-- Remove generated indentation while retaining every representation text fragment. -/
+private def continuationClassConstancyAuditEraseIndent : Std.Format → Std.Format
+  | .nil => .nil
+  | .line => .line
+  | .align force => .align force
+  | .text s => .text s
+  | .nest _ f => continuationClassConstancyAuditEraseIndent f
+  | .append f g =>
+      .append (continuationClassConstancyAuditEraseIndent f)
+        (continuationClassConstancyAuditEraseIndent g)
+  | .group f behavior => .group (continuationClassConstancyAuditEraseIndent f) behavior
+  | .tag n f => .tag n (continuationClassConstancyAuditEraseIndent f)
+
 run_cmd do
   let env ← getEnv
   let fullEnv := env.setExporting false
@@ -149,7 +162,7 @@ run_cmd do
       if info.type.hasMVar || info.type.hasFVar || info.type.hasLooseBVars then
         throwError m!"Required continuation-class head has an open elaborated type: {name}"
       let renderedType ← liftTermElabM do
-        return (← Meta.ppExpr info.type).pretty
+        return (continuationClassConstancyAuditEraseIndent (← Meta.ppExpr info.type)).pretty
       let row := Json.mkObj [
         ("name", toJson name.toString),
         ("module", toJson owner.toString),
@@ -157,7 +170,7 @@ run_cmd do
         ("level_parameters", toJson (info.levelParams.map Name.toString)),
         ("type_fingerprint", toJson ((hash info.type).toNat)),
         ("type", toJson renderedType),
-        ("raw_type", toJson (reprStr info.type))]
+        ("raw_type", toJson ((continuationClassConstancyAuditEraseIndent (repr info.type)).pretty))]
       logInfo m!"CONTINUATION_CLASS_CONSTANCY_PUBLIC {row.compress}"
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut allNames : Array Name := #[]
