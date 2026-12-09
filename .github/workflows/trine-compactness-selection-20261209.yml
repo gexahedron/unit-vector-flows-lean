@@ -1,0 +1,317 @@
+name: Trine compactness selection 20261209
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'JainFirst/Pairwise/NativeTrineCompactnessSelection.lean'
+      - 'JainFirst/Pairwise/NativeTrineCompactnessSelectionAudit.lean'
+      - 'ci/lean/contributions/trine-compactness-selection-20261209.json'
+      - '.github/workflows/trine-compactness-selection-20261209.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: trine-compactness-selection-20261209-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  scoped-proof-check:
+    if: >-
+      (github.event_name == 'workflow_dispatch' &&
+       github.ref == 'refs/heads/codex/necessary-proof-actions-20261209') ||
+      (github.event_name == 'pull_request' && github.event.pull_request.number == 151 &&
+       github.head_ref == 'codex/necessary-proof-actions-20261209' &&
+       github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      CONSUMER_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+      CONTRIBUTION: ci/lean/contributions/trine-compactness-selection-20261209.json
+      CHECKPOINT_RUN: '48301018681'
+      CHECKPOINT_ATTEMPT: '1'
+      CHECKPOINT_SOURCE: 3ae9a153e7916263794355a749c7c9dd4882bdee
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record the exact consumer source
+        run: |
+          test "$(git rev-parse HEAD)" = "$CONSUMER_SOURCE"
+          mkdir -p .lean-ci/checkpoint-producer
+          git rev-parse HEAD > .lean-ci/consumer-source.txt
+          df -h .
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Restore locked packages and the official mathlib cache
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Authenticate the pinned successful main checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/gexahedron/unit-vector-flows-lean/actions/runs/48301018681 \
+            > .lean-ci/checkpoint-producer/run.json
+          gh api 'repos/gexahedron/unit-vector-flows-lean/actions/runs/48301018681/artifacts?per_page=100' \
+            > .lean-ci/checkpoint-producer/artifacts.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          directory = Path('.lean-ci/checkpoint-producer')
+          run = json.loads((directory / 'run.json').read_text())
+          expected = {
+              'id': 48301018681, 'run_attempt': 1,
+              'head_sha': '3ae9a153e7916263794355a749c7c9dd4882bdee',
+              'head_branch': 'main', 'event': 'push',
+              'path': '.github/workflows/lean-ci.yml',
+              'status': 'completed', 'conclusion': 'success',
+          }
+          if any(run.get(key) != value for key, value in expected.items()):
+              raise ValueError('The checkpoint producer differs from the reviewed successful main run')
+          repository = 'gexahedron/unit-vector-flows-lean'
+          if any(run.get(key, {}).get('full_name') != repository
+                 for key in ('repository', 'head_repository')):
+              raise ValueError('Unexpected checkpoint repository')
+          listing = json.loads((directory / 'artifacts.json').read_text())
+          if listing.get('total_count') != len(listing.get('artifacts', [])):
+              raise ValueError('Incomplete checkpoint artifact listing')
+          matches = [row for row in listing['artifacts'] if row['name'] == 'lean-checkpoint-1']
+          if len(matches) != 1:
+              raise ValueError('Missing or ambiguous pinned checkpoint artifact')
+          artifact = matches[0]
+          expected_artifact = {
+              'id': 16283546905, 'name': 'lean-checkpoint-1', 'expired': False,
+              'size_in_bytes': 2193722523,
+              'digest': 'sha256:c1736eef673af60c8a1babd8852e276e368ec4ba396bad16aa63f722d0212c2b',
+          }
+          if any(artifact.get(key) != value for key, value in expected_artifact.items()):
+              raise ValueError('The checkpoint artifact differs from the reviewed artifact')
+          producer = artifact.get('workflow_run', {})
+          if any(producer.get(key) != value for key, value in {
+              'id': expected['id'], 'head_sha': expected['head_sha'], 'head_branch': 'main',
+              'repository_id': 1477884363, 'head_repository_id': 1477884363,
+          }.items()):
+              raise ValueError('Checkpoint artifact provenance mismatch')
+          (directory / 'artifact.json').write_text(json.dumps(artifact, indent=2) + '\n')
+          PY
+      - name: Restore the checkpoint with the unchanged common checker
+        id: restore
+        timeout-minutes: 45
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          python3 tools/lean/ci.py fetch --run 48301018681 --attempt 1 \
+            --repository gexahedron/unit-vector-flows-lean \
+            2>&1 | tee .lean-ci/checkpoint-producer/fetch.log
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          state = Path('.lean-ci')
+          files = {}
+          for root in (state / 'cache', state / 'runs'):
+              for path in sorted(root.rglob('*')):
+                  if path.is_symlink():
+                      raise ValueError('Restored checkpoint contains a symlink')
+                  if path.is_file():
+                      digest = hashlib.sha256()
+                      with path.open('rb') as stream:
+                          for block in iter(lambda: stream.read(1024 * 1024), b''):
+                              digest.update(block)
+                      files[path.relative_to(state).as_posix()] = {
+                          'sha256': digest.hexdigest(), 'bytes': path.stat().st_size,
+                      }
+          if not files:
+              raise ValueError('The common checkpoint restore produced no files')
+          receipt = {
+              'schema': 'trine-compactness-checkpoint-restore-20261209/v1',
+              'source_commit': os.environ['CHECKPOINT_SOURCE'],
+              'run_id': int(os.environ['CHECKPOINT_RUN']),
+              'run_attempt': int(os.environ['CHECKPOINT_ATTEMPT']),
+              'checkpoint_url': 'https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48301018681/artifacts/16283546905',
+              'consumer_source_commit': os.environ['CONSUMER_SOURCE'],
+              'common_fetch_exit_code': 0,
+              'verification': 'Unchanged ci.py fetch/restore checked the ABI, complete archive inventory and every member checksum before restoration; this inventory hashes all resulting cache/progress files before the new build.',
+              'files': files,
+              'acceptance': 'cache-and-progress-only',
+          }
+          (state / 'checkpoint-producer/restored-inventory.json').write_text(
+              json.dumps(receipt, sort_keys=True) + '\n')
+          print(f'Inventoried {len(files)} verified restored cache/progress files')
+          PY
+      - name: Plan the contribution and require its exact implementation and audit roots
+        id: plan
+        run: |
+          checked_base="$(git merge-base HEAD origin/main)"
+          echo "CHECKED_BASE_SHA=$checked_base" >> "$GITHUB_ENV"
+          python3 tools/lean/ci.py plan --base "$checked_base" \
+            --contribution "$CONTRIBUTION"
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          plan = json.loads(Path('.lean-ci/plan.json').read_text())
+          spec = json.loads(Path(os.environ['CONTRIBUTION']).read_text())
+          if plan['roots'] != sorted(set(spec['roots'] + spec['audits'])):
+              raise ValueError('This scoped workflow cannot omit changed Lean roots')
+          if plan['audits'] != spec['audits'] or plan['action'] != spec['action']:
+              raise ValueError('Contribution plan mismatch')
+          PY
+      - name: Run incremental dependencies and fresh owned-root checks
+        id: build
+        timeout-minutes: 260
+        run: |
+          set -o pipefail
+          python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
+            --fresh --jobs 1 --memory-mib 10000 \
+            2>&1 | tee .lean-ci/hosted-console.log
+      - name: Package owned sources and small executable evidence
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import tarfile
+
+          repo = Path.cwd()
+          state = repo / '.lean-ci'
+          output = state / 'scoped-evidence'
+          output.mkdir(parents=True, exist_ok=True)
+          contribution = Path(os.environ['CONTRIBUTION'])
+          spec = json.loads(contribution.read_text())
+          roots = sorted(set(spec['roots'] + spec['audits']))
+          stems = [Path(*module.split('.')) for module in roots]
+          source_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          if source_commit != os.environ['CONSUMER_SOURCE']:
+              raise ValueError('Consumer source changed during validation')
+          files = {}
+
+          def add(name, path):
+              if path.is_symlink() or not path.is_file():
+                  raise ValueError(f'Evidence requires a regular file: {path}')
+              files[name] = path
+
+          for module in roots:
+              path = Path(*module.split('.')).with_suffix('.lean')
+              add('source/' + path.as_posix(), path)
+          for name in ('lean-toolchain', 'lakefile.toml', 'lake-manifest.json',
+                       'tools/lean/ci.py', 'tools/lean/lean_gate.py',
+                       '.github/workflows/trine-compactness-selection-20261209.yml',
+                       contribution.as_posix()):
+              add('source/' + name, Path(name))
+          for path in sorted((state / 'checkpoint-producer').rglob('*')):
+              if path.is_file():
+                  add('checkpoint-producer/' + path.relative_to(state / 'checkpoint-producer').as_posix(), path)
+          for name in ('plan.json', 'hosted-console.log', 'consumer-source.txt'):
+              path = state / name
+              if path.is_file():
+                  add('consumer/' + name, path)
+          build_status = 'build-not-started'
+          remaining = roots
+          latest = state / 'latest.json'
+          if latest.is_file():
+              pointer = json.loads(latest.read_text())
+              run = Path(pointer['run']).resolve()
+              if run.parent != state / 'runs':
+                  raise ValueError('Consumer run escaped the common state directory')
+              plan = json.loads((run / 'plan.json').read_text())
+              if plan['source_commit'] != source_commit or plan['roots'] != roots:
+                  raise ValueError('Cannot package an inherited or differently scoped run as this consumer')
+              build_status = json.loads((run / 'summary.json').read_text())['status']
+              records_path = run / 'strict-results.json'
+              if records_path.is_file():
+                  passed = {row['module'] for row in json.loads(records_path.read_text())['records']
+                            if row.get('status') == 'passed'}
+                  remaining = [module for module in roots if module not in passed]
+              for path in sorted(run.rglob('*')):
+                  if not path.is_file():
+                      continue
+                  relative = path.relative_to(run)
+                  if relative.parts[0] == 'strict':
+                      owned_relative = path.relative_to(run / 'strict')
+                      if not any(owned_relative.parent == stem.parent and
+                                 owned_relative.name.startswith(stem.name + '.') for stem in stems):
+                          continue
+                  elif relative.parts[0] != 'logs' and not (len(relative.parts) == 1 and path.suffix == '.json'):
+                      raise ValueError(f'Unexpected common build evidence: {relative}')
+                  add('run/' + relative.as_posix(), path)
+
+          def digest(path):
+              result = hashlib.sha256()
+              with path.open('rb') as stream:
+                  for block in iter(lambda: stream.read(1024 * 1024), b''):
+                      result.update(block)
+              return result.hexdigest()
+
+          inventory = {name: {'sha256': digest(path), 'bytes': path.stat().st_size}
+                       for name, path in files.items()}
+          total_bytes = sum(row['bytes'] for row in inventory.values())
+          if total_bytes > 384 * 1024**2:
+              raise ValueError('Small owned evidence exceeds its 384MiB unpacked budget')
+          manifest = {
+              'schema': 'trine-compactness-selection-scoped-evidence-20261209/v1',
+              'source_commit': source_commit, 'action': spec['action'],
+              'owned_roots': roots, 'audit_roots': spec['audits'],
+              'build_status': build_status, 'remaining_failing_roots': remaining,
+              'borrowed_dependency_files_included': False,
+              'producer': {name: os.environ.get(name) for name in (
+                  'GITHUB_REPOSITORY', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT',
+                  'GITHUB_SHA', 'GITHUB_WORKFLOW_SHA', 'GITHUB_WORKFLOW_REF',
+                  'GITHUB_REF', 'GITHUB_EVENT_NAME', 'CHECKED_BASE_SHA', 'CONSUMER_SOURCE')},
+              'checkpoint_source_commit': os.environ['CHECKPOINT_SOURCE'],
+              'checkpoint_run_id': int(os.environ['CHECKPOINT_RUN']),
+              'checkpoint_attempt': int(os.environ['CHECKPOINT_ATTEMPT']),
+              'checkpoint_url': 'https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48301018681/artifacts/16283546905',
+              'files': inventory, 'uncompressed_bytes': total_bytes,
+              'acceptance': 'compiler-evidence-only-independent-axiom-and-original-contract-review-required',
+          }
+          manifest_path = output / 'manifest.json'
+          manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + '\n')
+          archive = output / 'evidence.tar.gz'
+          with tarfile.open(archive, 'w:gz', compresslevel=6) as tar:
+              tar.add(manifest_path, arcname='manifest.json', recursive=False)
+              for name, path in files.items():
+                  tar.add(path, arcname=name, recursive=False)
+                  if digest(path) != inventory[name]['sha256']:
+                      raise ValueError(f'Evidence changed during packaging: {name}')
+          if archive.stat().st_size > 100 * 1024**2:
+              raise ValueError('Small evidence exceeds its 100MiB transfer budget')
+          (output / 'evidence.sha256').write_text(digest(archive) + '  evidence.tar.gz\n')
+          print(json.dumps({'build_status': build_status, 'files': len(files),
+                            'bytes': archive.stat().st_size, 'remaining_failing_roots': remaining}))
+          PY
+      - name: Upload small evidence, including failed checks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trine-compactness-selection-20261209-${{ github.run_attempt }}
+          path: |
+            .lean-ci/scoped-evidence/evidence.tar.gz
+            .lean-ci/scoped-evidence/evidence.sha256
+            .lean-ci/scoped-evidence/manifest.json
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
