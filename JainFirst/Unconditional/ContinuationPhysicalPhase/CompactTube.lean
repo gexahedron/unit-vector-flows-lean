@@ -25,6 +25,7 @@ open JainFirst.Unconditional.ContinuationBreakingFrames
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
+set_option maxHeartbeats 3200000
 
 attribute [local instance] assemblyJetProper
 

@@ -148,11 +148,16 @@ theorem movingAssemble_sphereLift
     (h : ∀ a, RotationField.readMap q B (Θ a) = RotationField.readMap p A a)
     (x : Fibre) :
     movingAssemble q B (movingSphereLift Θ x) = movingAssemble p A x := by
-  refine Prod.ext (Prod.ext rfl (Prod.ext ?_ ?_)) ?_
-  · exact congrFun (h (movingSphereModel x)) (.inl false)
-  · exact congrFun (h (movingSphereModel x)) (.inl true)
-  · funext d
-    exact congrFun (h (movingSphereModel x)) (.inr d)
+  have assembled (r : Bool ⊕ D → UnitSphere) (M : Bool ⊕ D → M₃) (y : Fibre) :
+      movingAssemble r M y =
+        ((y.1.1,
+          ((RotationField.readMap r M (movingSphereModel y)) (.inl false),
+            (RotationField.readMap r M (movingSphereModel y)) (.inl true))),
+          fun d ↦ (RotationField.readMap r M (movingSphereModel y)) (.inr d)) := by
+    rw [movingAssemble_eq]
+    rfl
+  rw [assembled q B (movingSphereLift Θ x), assembled p A x,
+    movingSphereLift_planar, movingSphereLift_spheres, h (movingSphereModel x)]
 
 end Model
 
