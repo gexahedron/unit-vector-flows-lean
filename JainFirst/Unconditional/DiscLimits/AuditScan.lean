@@ -1,13 +1,13 @@
 module
 
 public import JainFirst.Unconditional.DiscLimits.Identification
-import all JainFirst.Unconditional.DiscLimits.Rerooting
+import all JainFirst.Unconditional.DiscLimits.RootedLimits
 import all JainFirst.Unconditional.DiscLimits.Identification
 import Lean
 
 /-! # Exhaustive axiom scan of the lane `disc_limits`
 
-`Rerooting` is a finding about the published full-building carrier (not a blueprint action);
+`RootedLimits` is the regression module of the re-rooting repair (not a blueprint action);
 `Identification` is a COMPONENT of the blueprint action `face-list--disc-limits` (not the action).
 `Audit` guards every public declaration of `JainFirst.Unconditional.DiscLimits` by name. This file scans
 EVERY constant registered by those modules, private and compiler-generated ones included, with
@@ -20,7 +20,7 @@ run_cmd do
   let fullEnv := env.setExporting false
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mods : Array Name := #[
-    `JainFirst.Unconditional.DiscLimits.Rerooting,
+    `JainFirst.Unconditional.DiscLimits.RootedLimits,
     `JainFirst.Unconditional.DiscLimits.Identification]
   let mut names : Array Name := #[]
   for m in mods do
@@ -31,5 +31,5 @@ run_cmd do
     for ax in ← collectAxioms name do
       unless allowed.contains ax do
         throwError m!"non-standard axiom {ax} in {name}"
-  unless names.size = 84 do
+  unless names.size = 60 do
     throwError m!"unexpected number of constants: {names.size}"

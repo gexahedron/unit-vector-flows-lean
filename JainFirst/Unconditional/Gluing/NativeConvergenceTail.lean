@@ -82,9 +82,9 @@ theorem parametrizedConverges_congr {u u' : ℕ → D.Configurations X x z}
   · intro v K hK hKs
     filter_upwards [h5 v K hK hKs, h] with m hm hu
     rwa [← hu]
-  · obtain ⟨external, hinj, hends, hall, hpunct⟩ := h7
+  · obtain ⟨external, hinj, hends, hall, hpunct, hroot⟩ := h7
     exact ⟨external, hinj, hends, hall, fun i q hq ↦
-      (hpunct i q hq).congr' (h.mono fun m hm ↦ by dsimp only; rw [hm])⟩
+      (hpunct i q hq).congr' (h.mono fun m hm ↦ by dsimp only; rw [hm]), hroot⟩
   · intro v a K hK hKs hside
     filter_upwards [h8 v a K hK hKs hside, h] with m hm hu
     rwa [← hu]

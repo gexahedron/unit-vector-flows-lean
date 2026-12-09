@@ -222,7 +222,7 @@ theorem parametrizedConverges_stripChain (hP : UnaryStripData D a b)
         (v e.castSucc).val.1 ((tendsto_neg_atTop_atBot.comp (hsep e)).congr fun m ↦ ?_)
       simp only [Function.comp_apply, neg_sub]
       rfl
-  · refine ⟨![((0 : Fin (N + 1)), 0), (Fin.last N, 1)], ?_, ?_, ?_, ?_⟩
+  · refine ⟨![((0 : Fin (N + 1)), 0), (Fin.last N, 1)], ?_, ?_, ?_, ?_, rfl⟩
     · intro i j hij
       fin_cases i <;> fin_cases j <;> simp_all
     · intro i

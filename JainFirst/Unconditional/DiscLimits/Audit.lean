@@ -3,233 +3,173 @@ module
 public import JainFirst.Unconditional.DiscLimits.Identification
 /-! # Axiom checks for the lane `disc_limits`
 
-`Rerooting` is a finding about the published full-building carrier (not a blueprint action);
+`RootedLimits` is the regression module of the re-rooting repair (not a blueprint action);
 `Identification` is a COMPONENT of the blueprint action `face-list--disc-limits` (not the action). Every
 public declaration of `JainFirst.Unconditional.DiscLimits` depends at most on `propext`, `Classical.choice`
 and `Quot.sound`. Private and compiler-generated declarations are covered by the exhaustive scan
 `AuditScan`. -/
 
-/-! ### `JainFirst.Unconditional.DiscLimits.Rerooting` -/
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.fullConverges_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.fullConverges_swap
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.forall_node_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.forall_node_iff
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.rootEnds_mk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.rootEnds_mk
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.faceData_eq_nodeData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.faceData_eq_nodeData
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.not_compactificationFibreAcceptance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.not_compactificationFibreAcceptance
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.energy_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.energy_swap
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.fin_two_equiv_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.fin_two_equiv_eq_self
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.rootEnds_discFaceBuilding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.rootEnds_discFaceBuilding
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.reversedPositiveFaceData_not_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.reversedPositiveFaceData_not_valid
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.rerootedFaceParametrized' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.rerootedFaceParametrized
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.not_boundaryExhaustionAcceptance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.not_boundaryExhaustionAcceptance
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.trine_not_gate3_and_gate4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.trine_not_gate3_and_gate4
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.rerootedFaceData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.rerootedFaceData
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.buildingLocus_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.buildingLocus_swap
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.reparametrizes_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.reparametrizes_swap
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.rerootedFaceBuilding_faceRealization' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.rerootedFaceBuilding_faceRealization
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.exists_eq_twoLinked' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.exists_eq_twoLinked
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.rerootedFaceBuilding_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.rerootedFaceBuilding_ne
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.FullBuilding.rootEnds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.FullBuilding.rootEnds
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.stage_not_gate3_and_gate4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.stage_not_gate3_and_gate4
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.eqvGen_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.eqvGen_swap
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.nodeData_component_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.nodeData_component_swap
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.smoothBuildingLocus_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.smoothBuildingLocus_swap
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.not_compactificationAcceptance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.not_compactificationAcceptance
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.ConvergesAlong' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.ConvergesAlong
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.exists_nodeData_of_reparametrizes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.exists_nodeData_of_reparametrizes
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.rootEnds_faceBuildingAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.rootEnds_faceBuildingAt
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.rootEnds_positiveFaceBuilding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.rootEnds_positiveFaceBuilding
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.rerootedFaceData_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.rerootedFaceData_valid
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.twoLinked.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.twoLinked.eq_1
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.rootEnds_eq_of_eqvGen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.rootEnds_eq_of_eqvGen
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.ends_main_ne_nil' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.ends_main_ne_nil
+/-! ### `JainFirst.Unconditional.DiscLimits.RootedLimits` -/
 
 /-- info: 'JainFirst.Unconditional.DiscLimits.twoLinked' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Unconditional.DiscLimits.twoLinked
 
-/-- info: 'JainFirst.Unconditional.DiscLimits.nodeData_valid_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'JainFirst.Unconditional.DiscLimits.twoLinked.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.nodeData_valid_swap
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.rerootedFaceBuilding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.rerootedFaceBuilding
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.mk_ne_mk_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.mk_ne_mk_swap
+#print axioms JainFirst.Unconditional.DiscLimits.twoLinked.eq_1
 
 /-- info: 'JainFirst.Unconditional.DiscLimits.nodeData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Unconditional.DiscLimits.nodeData
 
-/-- info: 'JainFirst.Unconditional.DiscLimits.nodeData_valid_swap_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'JainFirst.Unconditional.DiscLimits.nodeData.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.nodeData_valid_swap_iff
+#print axioms JainFirst.Unconditional.DiscLimits.nodeData.eq_1
 
-/-- info: 'JainFirst.Unconditional.DiscLimits.smoothBuildingLocus_nodeData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'JainFirst.Unconditional.DiscLimits.nodeData_component_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.smoothBuildingLocus_nodeData
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.class_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.class_swap
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.fullConverges_rerootedFaceBuilding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.fullConverges_rerootedFaceBuilding
-
-/-- info: 'JainFirst.Unconditional.DiscLimits.convergesAlong_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.convergesAlong_swap
+#print axioms JainFirst.Unconditional.DiscLimits.nodeData_component_swap
 
 /-- info: 'JainFirst.Unconditional.DiscLimits.graphFlags_nodeData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Unconditional.DiscLimits.graphFlags_nodeData
 
-/-- info: 'JainFirst.Unconditional.DiscLimits.buildingLocus_nodeData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'JainFirst.Unconditional.DiscLimits.nodeData_valid_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.buildingLocus_nodeData
+#print axioms JainFirst.Unconditional.DiscLimits.nodeData_valid_swap
 
-/-- info: 'JainFirst.Unconditional.DiscLimits.component_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'JainFirst.Unconditional.DiscLimits.nodeData_valid_swap_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.component_swap
+#print axioms JainFirst.Unconditional.DiscLimits.nodeData_valid_swap_iff
 
-/-- info: 'JainFirst.Unconditional.DiscLimits.reversedPositiveFaceData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'JainFirst.Unconditional.DiscLimits.exists_eq_twoLinked' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.reversedPositiveFaceData
+#print axioms JainFirst.Unconditional.DiscLimits.exists_eq_twoLinked
 
-/-- info: 'JainFirst.Unconditional.DiscLimits.parametrizedConverges_iff_convergesAlong' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'JainFirst.Unconditional.DiscLimits.rootEnds_eq_of_eqvGen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.parametrizedConverges_iff_convergesAlong
+#print axioms JainFirst.Unconditional.DiscLimits.rootEnds_eq_of_eqvGen
 
-/-- info: 'JainFirst.Unconditional.DiscLimits.rootEnds_rerootedFaceBuilding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'JainFirst.Unconditional.DiscLimits.FullBuilding.rootEnds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.rootEnds_rerootedFaceBuilding
+#print axioms JainFirst.Unconditional.DiscLimits.FullBuilding.rootEnds
 
-/-- info: 'JainFirst.Unconditional.DiscLimits.not_hexh' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'JainFirst.Unconditional.DiscLimits.rootEnds_mk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.not_hexh
+#print axioms JainFirst.Unconditional.DiscLimits.rootEnds_mk
 
-/-- info: 'JainFirst.Unconditional.DiscLimits.parametrizedConverges_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'JainFirst.Unconditional.DiscLimits.mk_ne_mk_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.parametrizedConverges_swap
+#print axioms JainFirst.Unconditional.DiscLimits.mk_ne_mk_swap
+
+/-- info: 'JainFirst.Unconditional.DiscLimits.ends_main_ne_nil' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscLimits.ends_main_ne_nil
 
 /-- info: 'JainFirst.Unconditional.DiscLimits.ends_disc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Unconditional.DiscLimits.ends_disc
 
-/-- info: 'JainFirst.Unconditional.DiscLimits.not_gate3_and_gate4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'JainFirst.Unconditional.DiscLimits.root_ends_zero_of_parametrizedConverges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.not_gate3_and_gate4
+#print axioms JainFirst.Unconditional.DiscLimits.root_ends_zero_of_parametrizedConverges
 
-/-- info: 'JainFirst.Unconditional.DiscLimits.nodeData.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'JainFirst.Unconditional.DiscLimits.root_ends_ne_nil_of_parametrizedConverges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.nodeData.eq_1
+#print axioms JainFirst.Unconditional.DiscLimits.root_ends_ne_nil_of_parametrizedConverges
 
-/-- info: 'JainFirst.Unconditional.DiscLimits.exists_nodeData_of_reparametrizes'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'JainFirst.Unconditional.DiscLimits.root_ne_disc_of_parametrizedConverges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms JainFirst.Unconditional.DiscLimits.exists_nodeData_of_reparametrizes'
+#print axioms JainFirst.Unconditional.DiscLimits.root_ne_disc_of_parametrizedConverges
+
+/-- info: 'JainFirst.Unconditional.DiscLimits.root_ne_sphere_of_parametrizedConverges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscLimits.root_ne_sphere_of_parametrizedConverges
+
+/-- info: 'JainFirst.Unconditional.DiscLimits.rootEnds_zero_of_fullConverges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscLimits.rootEnds_zero_of_fullConverges
+
+/-- info: 'JainFirst.Unconditional.DiscLimits.rootEnds_zero_eq_output_of_fullConverges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscLimits.rootEnds_zero_eq_output_of_fullConverges
+
+/-- info: 'JainFirst.Unconditional.DiscLimits.rootEnds_ne_nil_of_fullConverges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscLimits.rootEnds_ne_nil_of_fullConverges
+
+/-- info: 'JainFirst.Unconditional.DiscLimits.not_fullConverges_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscLimits.not_fullConverges_swap
+
+/-- info: 'JainFirst.Unconditional.DiscLimits.fullConverges_not_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscLimits.fullConverges_not_swap
+
+/-- info: 'JainFirst.Unconditional.DiscLimits.faceData_eq_nodeData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscLimits.faceData_eq_nodeData
+
+/-- info: 'JainFirst.Unconditional.DiscLimits.rerootedFaceData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscLimits.rerootedFaceData
+
+/-- info: 'JainFirst.Unconditional.DiscLimits.rerootedFaceData_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscLimits.rerootedFaceData_valid
+
+/-- info: 'JainFirst.Unconditional.DiscLimits.rerootedFaceParametrized' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscLimits.rerootedFaceParametrized
+
+/-- info: 'JainFirst.Unconditional.DiscLimits.rerootedFaceBuilding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscLimits.rerootedFaceBuilding
+
+/-- info: 'JainFirst.Unconditional.DiscLimits.rootEnds_faceBuildingAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscLimits.rootEnds_faceBuildingAt
+
+/-- info: 'JainFirst.Unconditional.DiscLimits.rootEnds_rerootedFaceBuilding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscLimits.rootEnds_rerootedFaceBuilding
+
+/-- info: 'JainFirst.Unconditional.DiscLimits.rerootedFaceBuilding_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscLimits.rerootedFaceBuilding_ne
+
+/-- info: 'JainFirst.Unconditional.DiscLimits.rerootedFaceBuilding_faceRealization' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscLimits.rerootedFaceBuilding_faceRealization
+
+/-- info: 'JainFirst.Unconditional.DiscLimits.not_fullConverges_rerootedFaceBuilding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscLimits.not_fullConverges_rerootedFaceBuilding
+
+/-- info: 'JainFirst.Unconditional.DiscLimits.fullConverges_faceBuildingAt_not_rerooted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscLimits.fullConverges_faceBuildingAt_not_rerooted
+
+/-- info: 'JainFirst.Unconditional.DiscLimits.rootEnds_positiveFaceBuilding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscLimits.rootEnds_positiveFaceBuilding
+
+/-- info: 'JainFirst.Unconditional.DiscLimits.rootEnds_discFaceBuilding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscLimits.rootEnds_discFaceBuilding
 
 /-- info: 'JainFirst.Unconditional.DiscLimits.not_valid_of_breaking_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Unconditional.DiscLimits.not_valid_of_breaking_zero
+
+/-- info: 'JainFirst.Unconditional.DiscLimits.reversedPositiveFaceData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscLimits.reversedPositiveFaceData
+
+/-- info: 'JainFirst.Unconditional.DiscLimits.reversedPositiveFaceData_not_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscLimits.reversedPositiveFaceData_not_valid
 
 /-! ### `JainFirst.Unconditional.DiscLimits.Identification` -/
 

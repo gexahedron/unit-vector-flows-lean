@@ -1,6 +1,6 @@
 module
 
-public import JainFirst.Unconditional.DiscLimits.Rerooting
+public import JainFirst.Unconditional.DiscLimits.RootedLimits
 public import JainFirst.DiscBoundaryExpansionEmbedding
 import all JainFirst.NativeInterface.V2.Boundary
 import all JainFirst.NativeInterface.V2.UnaryMarkedDataReadback
@@ -17,8 +17,8 @@ index-two strips; this module proves only the last step of that classification, 
 referee of `ordinary-low-dimensional-compactification--disc-face-buildings` assigned to it: once a
 limiting building is known to have the two-component shape below, it IS the face building of
 `DiscFaceBuildings`. The exclusion of every other bubbled configuration (spheres, several discs, a disc on
-a nonstationary root, higher Maslov, other strip levels, a disc root — see `Rerooting`) is not proved
-here.
+a nonstationary root, higher Maslov, other strip levels) is not proved here; a disc or sphere root is
+excluded for every limit by `root_ends_ne_nil_of_parametrizedConverges` (module `RootedLimits`).
 
 The shape: a valid two-component node building whose root is a unary main component
 `.main 1 X x z d U` on the face's labels, with ANY filled polygon `U` whose map on the punctured disc of

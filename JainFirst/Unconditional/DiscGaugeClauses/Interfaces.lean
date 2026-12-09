@@ -81,9 +81,10 @@ def GaugeClauses (u : ℕ → D.Configurations X x z) (b : ParametrizedBuilding 
         (∀ e k l, b.val.link e = .breaking k l →
           ¬ (b.val.parent e = v ∧ k = i) ∧ ¬ (e.succ = v ∧ l = i)) →
         ∃ j, external j = (v, i)) ∧
-      ∀ i q, (b.val.component (external i).1).endPoint D J (external i).2 = some q →
+      (∀ i q, (b.val.component (external i).1).endPoint D J (external i).2 = some q →
         Tendsto (fun m ↦ (r (external i).1 m).symm
           ((u m).val.1.puncture i : OnePoint ℂ)) atTop (𝓝 q)) ∧
+      external 0 = (0, 0)) ∧
     (∀ v a K, IsCompact K → K ⊆ smoothBuildingLocus D J b v →
       (∀ w ∈ K, (w : OnePoint ℂ) ∈ (b.val.component v).side D J a) →
       ∀ᶠ m in atTop, ∀ w ∈ K, ∃ j,

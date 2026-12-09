@@ -1,7 +1,7 @@
 module
 
 public import JainFirst.Unconditional.DesignatedDiscLimitClassification.BubblesOnFullQuotient
-public import JainFirst.Unconditional.DiscLimits.Rerooting
+public import JainFirst.Unconditional.DiscLimits.RootedLimits
 
 /-! Use the original outgoing-root condition at the quotient itself.
 The exact representative and original convergence gauges are inherited

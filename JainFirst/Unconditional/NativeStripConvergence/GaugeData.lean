@@ -146,7 +146,7 @@ theorem chainGaugeData_of_parametrizedConverges (hU : UnaryComponentStable D J) 
     obtain rfl := chain_endPoint_one (y := y) (v := v) (i := e.castSucc) hp
     obtain rfl := chain_endPoint_zero (y := y) (v := v) (i := e.succ) hq
     exact hc
-  · obtain ⟨ext, hinj, hends, hcov, hlim⟩ := h7
+  · obtain ⟨ext, hinj, hends, hcov, hlim, -⟩ := h7
     refine ⟨ext, hinj, hends, fun w k hk hfree ↦ ?_, fun i hi ↦ ?_⟩
     · refine hcov w k ([(y w.castSucc).val, (y w.succ).val] : List C(ChordInterval, M))[k]
         ?_ ?_

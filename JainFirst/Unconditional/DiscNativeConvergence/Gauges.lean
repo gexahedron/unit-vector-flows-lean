@@ -232,7 +232,7 @@ theorem faceGaugeData_of_obsConverges (hI : DiscFaceInputs D J μ) {a b : O}
     exact (h4 (0 : Fin 1) _ _ rfl K hK hKq).1 U hU
   · intro K hK hKq U hU
     exact (h4 (0 : Fin 1) _ _ rfl ∅ isCompact_empty (empty_subset _)).2 K hK hKq U hU
-  · obtain ⟨ext, hinj, hends, -, hlim⟩ := h7
+  · obtain ⟨ext, hinj, hends, -, hlim, -⟩ := h7
     have key : ∀ i : Fin 2, ∃ (k : ℕ) (hk : k < 2), ext i = (0, k) ∧
         Tendsto (fun m ↦ (r 0 m).symm ((u m).val.1.puncture i : OnePoint ℂ)) atTop
           (𝓝 (canonicalDomain.puncture ⟨k, hk⟩ : OnePoint ℂ)) := by

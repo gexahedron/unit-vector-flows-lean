@@ -100,9 +100,10 @@ def ObsConverges (u : ℕ → D.Configurations X x z) (b : ParametrizedBuilding 
         (∀ e k l, b.val.link e = .breaking k l →
           ¬ (b.val.parent e = v ∧ k = i) ∧ ¬ (e.succ = v ∧ l = i)) →
         ∃ j, external j = (v, i)) ∧
-      ∀ i q, (b.val.component (external i).1).endPoint D J (external i).2 = some q →
+      (∀ i q, (b.val.component (external i).1).endPoint D J (external i).2 = some q →
         Tendsto (fun m ↦ (r (external i).1 m).symm
           ((u m).val.1.puncture i : OnePoint ℂ)) atTop (𝓝 q)) ∧
+      external 0 = (0, 0)) ∧
     (∀ v a K, IsCompact K → K ⊆ smoothBuildingLocus D J b v →
       (∀ w ∈ K, (w : OnePoint ℂ) ∈ (b.val.component v).side D J a) →
       ∀ᶠ m in atTop, ∀ w ∈ K, ∃ j,
@@ -289,8 +290,8 @@ theorem obsConverges_of_reparamData {u : ℕ → D.Configurations X x z}
     rw [hf, ← h.vertex_parent, ← h.vertex_succ] at H1' H2'
     exact ⟨p, q, hp, hq, collapse_transport _ _ H1', collapse_transport _ _ H2'⟩
   · -- external ends
-    obtain ⟨ext, hinj, hends, hcomplete, hlim⟩ := h7
-    refine ⟨fun j ↦ (e.symm (ext j).1, (ext j).2), ?_, ?_, ?_, ?_⟩
+    obtain ⟨ext, hinj, hends, hcomplete, hlim, hroot⟩ := h7
+    refine ⟨fun j ↦ (e.symm (ext j).1, (ext j).2), ?_, ?_, ?_, ?_, ?_⟩
     · intro j j' hjj'
       apply hinj
       simp only [Prod.mk.injEq, EmbeddingLike.apply_eq_iff_eq] at hjj'
@@ -322,6 +323,10 @@ theorem obsConverges_of_reparamData {u : ℕ → D.Configurations X x z}
       refine hcomp.congr fun m ↦ ?_
       simp only [Function.comp_apply, Equiv.apply_symm_apply]
       rfl
+    · -- the output end stays end `0` of the root: the relabelling fixes the root
+      show (e.symm (ext 0).1, (ext 0).2) = ((0 : Fin (b.val.edges + 1)), (0 : ℕ))
+      rw [hroot, Prod.mk.injEq]
+      exact ⟨(Equiv.symm_apply_eq e).2 h.vertex_zero.symm, rfl⟩
   · -- labelled sides
     intro v a K hK hKS hside
     have hside' : ∀ w ∈ K, ρ v (w : OnePoint ℂ) ∈ (c.val.component (e v)).side D J a := by

@@ -332,7 +332,11 @@ def buildingLocus (b : ParametrizedBuilding D J) (v : Fin (b.val.edges + 1)) :
 
 /-- Full Gromov convergence, with actual holomorphic rescalings and complete accounting.
 The coordinate changes collapse across every node. Domain/label and inherited-end
-matching are imposed by `SeidelConsistency` in the milestone coherence package. -/
+matching are imposed by `SeidelConsistency` in the milestone coherence package.
+The limit is rooted at the output: the output end `0` of the sequence is end `0` of the
+root component (`external 0 = (0, 0)`), as a bubble tree is rooted at the component
+carrying the output; without this a building and its re-rooting, which are different
+points of `FullBuilding`, could both be limits of one sequence. -/
 def ParametrizedConverges (u : ℕ → D.Configurations X x z) (b : ParametrizedBuilding D J) : Prop :=
   ∃ r : Fin (b.val.edges + 1) → ℕ → Floer.SphereAutomorphism,
     (∀ v, AllChartMapConverges (I := I)
@@ -385,9 +389,10 @@ def ParametrizedConverges (u : ℕ → D.Configurations X x z) (b : Parametrized
         (∀ e k l, b.val.link e = .breaking k l →
           ¬ (b.val.parent e = v ∧ k = i) ∧ ¬ (e.succ = v ∧ l = i)) →
         ∃ j, external j = (v, i)) ∧
-      ∀ i q, (b.val.component (external i).1).endPoint D J (external i).2 = some q →
+      (∀ i q, (b.val.component (external i).1).endPoint D J (external i).2 = some q →
         Tendsto (fun m ↦ (r (external i).1 m).symm
           ((u m).val.1.puncture i : OnePoint ℂ)) atTop (𝓝 q)) ∧
+      external 0 = (0, 0)) ∧
     (∀ v a K, IsCompact K → K ⊆ smoothBuildingLocus D J b v →
       (∀ w ∈ K, (w : OnePoint ℂ) ∈ (b.val.component v).side D J a) →
       ∀ᶠ m in atTop, ∀ w ∈ K, ∃ j,
