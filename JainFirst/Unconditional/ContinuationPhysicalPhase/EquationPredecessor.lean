@@ -31,6 +31,7 @@ namespace JainFirst.Unconditional.ContinuationPhysicalPhase
 
 open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise JainFirst.NativeInterface.V2
 open JainFirst.Unconditional.ContinuationBreakingFrames
+open JainFirst.Unconditional.ContinuationBreakingPreglue
 open JainFirst.Unconditional.ContinuationEquationContinuity
 open JainFirst.Pairwise.TrineAmbient.GluingProjectionGauge
 open JainFirst.Pairwise.NativeCylindricalSelectedComparison
@@ -128,9 +129,13 @@ local notation "Target" => CobordismFixedBoundaryAmbient (D → UnitSphere)
 local notation "IM" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
     (sphereProductModel D))
-attribute [local instance] movingAssemblyBaseNormedGroup
-  movingAssemblyBaseNormedSpace movingAssemblyFeatureNormedSpace
-  movingAssemblyFeatureDerivativeNormedSpace movingAssemblyJetNormedSpace movingAssemblyJetProper
+attribute [local instance]
+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyBaseNormedGroup
+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyBaseNormedSpace
+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyFeatureNormedSpace
+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyFeatureDerivativeNormedSpace
+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetNormedSpace
+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper
   movingFramesTraceAtlas movingFramesTraceManifold
 variable {rW : ℝ} {hrW : 0 < rW} {W : NativeCylindricalTestWindow hrW}
   {forward : Bool}
