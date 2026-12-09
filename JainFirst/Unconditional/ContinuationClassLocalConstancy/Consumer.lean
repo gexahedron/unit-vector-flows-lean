@@ -132,7 +132,7 @@ theorem exists_original_regular_parameter_with_class_constancy
   exact ⟨c, hc, hRegular,
     same_selected_parameter_has_localConstant_classes hQ W ordinaryAxes F aL problems hRegular⟩
 
-local notation "Target" => CylindricalTarget edge
+local notation "Target" => JainFirst.Pairwise.NativeCylindricalBroken.Characters.CylindricalTarget edge
 local notation "RD" => RemainingDart edge
 local notation "I" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel RD))
@@ -170,7 +170,8 @@ variable (s : Finset E) (he : edge ∉ s) (p b : Λ) {forward : Bool}
 
 local notation "Low" => NativeCylindricalSelectedComparison.movingLowerTrack
   G edge hRef Up hUp WB a forward
-local notation "High" => (CylindricalGraphBraneAttachment.upperBrane edge hR s).support
+local notation "High" => JainFirst.NativeInterface.V2.BraneData.support
+  (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s)
 
 /-- The original installed moving class is locally constant after the
 index-one restriction of its actual retained native atlas. Both directions,
