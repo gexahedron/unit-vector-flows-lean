@@ -47,7 +47,7 @@ theorem readout_velocity_error_le
     (readout : Z × X → A) (hReadout : ContDiff ℝ ∞ readout)
     (χ : Point → Z) (ξ : Point → X) {z : Point}
     (hχ : DifferentiableAt ℝ χ z) (hξ : DifferentiableAt ℝ ξ z)
-    {L B : ℝ} (hL : 0 ≤ L) (hB : 0 ≤ B)
+    {L B : ℝ} (hL : 0 ≤ L) (_hB : 0 ≤ B)
     (hD : ‖fderiv ℝ readout (χ z, ξ z)‖ ≤ L)
     (hDiff : ‖fderiv ℝ readout (χ z, ξ z) -
       fderiv ℝ readout (χ z, 0)‖ ≤ L * ‖ξ z‖)

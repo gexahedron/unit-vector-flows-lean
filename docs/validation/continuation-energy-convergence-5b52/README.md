@@ -95,3 +95,21 @@ Independent detailed reviews are in `original-contract-review.md` and
 were renamed with leading underscores. The latter report identifies the
 exact old/new source hashes and verifies the changes are only alpha-renamings.
 The source pins and exhaustive audit are refreshed for these final bytes.
+
+## Reviewed elaboration repair checkpoint
+
+A subsequent exact-API review found missing explicit section-hypothesis
+includes, one derivative reflexivity completion, and narrowly unused section
+instances. The eight owned source-file repairs and their exact hashes are
+recorded in `api-elaboration-review.md` and
+`source-repair-checkpoint.json`. The paper theorem and original five
+prerequisites remain unchanged. No linter is disabled.
+
+At the 23:36 UTC GitHub observation on 9 December 2026, the common Lean CI run
+`48427554996` was actively executing its build/fresh-check step on the earlier
+`cde78768` source. The full candidate's dedicated run `48428233687` was
+still queued without a runner. Thus there is an active real hosted build,
+but still no successful fresh receipt for any new owned root or for this
+repair batch. The local workspace then disconnected; publication and CI
+inspection continue through GitHub. All earlier diagnostic snapshots remain
+historical records and must not be interpreted as current job state.

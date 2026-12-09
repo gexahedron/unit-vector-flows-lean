@@ -42,6 +42,7 @@ variable {E H M W : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hNeg : D.ExactOnStripData Pminus (Iic 0))
   (hPos : D.ExactOnStripData Pplus (Ici 1))
 
+include normalize hO hi hNormalize hImage hLeft hNeg hPos in
 /-- The literal tame energies of corrected maps and their original
 preglues differ by a quantity tending to zero.  The compact carrier is
 shared, the reference square-integral bound is uniform, and the original

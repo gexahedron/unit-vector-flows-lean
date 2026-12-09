@@ -75,6 +75,7 @@ theorem tameDensity_eq_of_germ (D : ContinuationData form)
   have hD : d q = d q' := by
     unfold d
     rw [he.mfderiv_eq (I := 𝓘(ℝ, Point)) (I' := I)]
+    rfl
   change form.eval₂ (stripMap q z) (d q (1, 0)) (J (stripMap q z) (d q (1, 0))) =
     form.eval₂ (stripMap q' z) (d q' (1, 0)) (J (stripMap q' z) (d q' (1, 0)))
   rw [hD, he.eq_of_nhds]

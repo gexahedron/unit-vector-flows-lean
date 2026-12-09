@@ -45,6 +45,8 @@ variable {E H M A : Type}
   (hNeg : D.ExactOnStripData Pminus (Iic 0))
   (hPos : D.ExactOnStripData Pplus (Ici 1))
 
+omit [FiniteDimensional ℝ E] in
+include hNeg hPos in
 /-- The native almost-complex structure is unchanged by the bounded
 coefficient clock. The physical tangent vector is unchanged as well. -/
 theorem continuationStructure_eq_boundedLength (z : Point) (x : M) :
@@ -66,6 +68,7 @@ theorem continuationStructure_eq_boundedLength (z : Point) (x : M) :
       exact (hPos.complexStructure w.1 hWR z.2 x).trans
         ((hPos.complexStructure z.1 hR.le z.2 x).symm)
 
+omit [FiniteDimensional ℝ A] in
 include hNeg hPos in
 /-- Compact tangent domination is uniform on the original entire strip,
 because only the original coefficient clock is compressed. -/

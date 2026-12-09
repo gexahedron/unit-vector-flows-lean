@@ -49,6 +49,7 @@ def velocityErrorSq (q p : C(Square, M)) (z : Point) : ℝ :=
   ‖fderiv ℝ (incl ∘ stripMap q) z ds -
     fderiv ℝ (incl ∘ stripMap p) z ds‖ ^ 2
 
+omit [ProperSpace X] [FiniteDimensional ℝ X] [IsManifold I ∞ M] in
 /-- Smoothness of the two literal maps makes their longitudinal error
 measurable on the original open strip. -/
 theorem velocityErrorSq_aestronglyMeasurable

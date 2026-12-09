@@ -50,6 +50,7 @@ feature set and radius. -/
 def fixedReadoutImage (A : FixedCoefficients incl F) : Set Amb :=
   A.readout '' (A.featureSet ×ˢ closedBall (0 : X) A.radius)
 
+omit [IsManifold I ∞ M] [ProperSpace (F × (Point →L[ℝ] F))] in
 theorem isCompact_fixedReadoutImage (A : FixedCoefficients incl F) :
     IsCompact (fixedReadoutImage A) :=
   (A.featureSet_compact.prod (isCompact_closedBall _ _)).image A.readout_smooth.continuous

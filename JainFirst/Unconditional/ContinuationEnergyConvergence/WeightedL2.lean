@@ -49,6 +49,7 @@ theorem lpNorm_smul_four_four_two
   have hr := ENNReal.toReal_mono (ENNReal.mul_ne_top ha.eLpNorm_ne_top hf.eLpNorm_ne_top) h
   simpa only [ENNReal.toReal_mul, toReal_eLpNorm] using hr
 
+omit [NormedSpace ℝ V] in
 /-- A squared-norm integral is the square of the real L2 norm, without
 requiring an inner product on the vector-valued fibre. -/
 theorem integral_sq_norm_eq_lpNorm_sq {f : α → V} (hf : MemLp f 2 μ) :

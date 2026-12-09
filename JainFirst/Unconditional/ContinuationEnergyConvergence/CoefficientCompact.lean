@@ -38,6 +38,7 @@ variable {E H M W : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hNeg : D.ExactOnStripData Pminus (Iic 0))
   (hPos : D.ExactOnStripData Pplus (Ici 1))
 
+include hNeg hPos in
 /-- Compressing the coefficient clock preserves the genuine bilinear
 coefficient everywhere, including at the two exact ends. -/
 theorem ambientTameBilinear_eq_boundedLength (z : Point) (y : W) :
