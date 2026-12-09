@@ -32,15 +32,15 @@ The assigned scope is the exact ordered restriction of the immutable public-head
 
 | Owner | Public heads | Theorems | Definitions | Inductives | Constructors |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| ComponentTest | 2 | 2 | 0 | 0 | function Object() { [native code] } |
-| DualContinuity | 4 | 4 | 0 | 0 | function Object() { [native code] } |
-| LinearSlice | 8 | 8 | 0 | 0 | function Object() { [native code] } |
-| PhysicalPullback | 4 | 4 | 0 | 0 | function Object() { [native code] } |
-| ReferenceComponentTest | 13 | 11 | 2 | 0 | function Object() { [native code] } |
-| CompactReference | 4 | 4 | 0 | 0 | function Object() { [native code] } |
-| MovingReference | 4 | 4 | 0 | 0 | function Object() { [native code] } |
+| ComponentTest | 2 | 2 | 0 | 0 | 0 |
+| DualContinuity | 4 | 4 | 0 | 0 | 0 |
+| LinearSlice | 8 | 8 | 0 | 0 | 0 |
+| PhysicalPullback | 4 | 4 | 0 | 0 | 0 |
+| ReferenceComponentTest | 13 | 11 | 2 | 0 | 0 |
+| CompactReference | 4 | 4 | 0 | 0 | 0 |
+| MovingReference | 4 | 4 | 0 | 0 | 0 |
 | ReferencePhase | 17 | 12 | 3 | 1 | 1 |
-| NativePhaseContinuity | 2 | 2 | 0 | 0 | function Object() { [native code] } |
+| NativePhaseContinuity | 2 | 2 | 0 | 0 | 0 |
 
 The generic normalization theorem `exists_normalized_componentPhaseTest` occurs at the end of the complete required inventory, rather than beside the other ComponentTest head. This ordered restriction includes it; a contiguous owner-range extraction would be insufficient.
 
