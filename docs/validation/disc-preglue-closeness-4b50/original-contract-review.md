@@ -1232,3 +1232,56 @@ reading, scale or stage restriction changes; the empty ordinary stage
 remains included. This accepts the instance exposure at source-contract
 level only. The new paper application, complete fresh receipts and actual
 full-type/recursive-axiom audit still require successful checked evidence.
+
+## Narrow compatibility of the tested ordinary-instance failure
+
+After fetching by the root, the actual Git object for integration
+`9e24827c3fffe0add804216e941a5cb82273eb1d` was compared with its saved
+packet: all 48 exported source/control entries match that object's bytes,
+and all 37 owned Lean sources equal proof head
+`be7d3c65035138d09ec9286a28bb23ddc01a4788`. Its tree is
+`c3df36d58605fa1d48791a8045409fe904603e0e`, with the exact two parents
+recorded in the preceding section.
+
+The complete Git comparison of tracked Lean files, the three toolchain/
+Lake configurations, `tools/lean`, `ci/lean`, workflows and `AGENTS.md`
+between that tested base `1cc4852ed86988042eb290774ae8145a999b4b0b` and
+latest main `f8779befa0c7cc301fd3b7066b2db58af613dbd9` has no differences.
+The common configuration/checker/gate/AGENTS bytes were also compared
+directly and agree. Relative to the earlier main `b93f2127...`, the only
+additional Lean path is
+`DiscNonlinear/DiscSpliceCutoffLongNeckActualMarkedDiscHalfTarget.lean`
+(Git blob `838dcbd8d6b24545b37c55746076ae303bf80364`). Neither the tested
+proof head nor current repair head `5cafa72e...` contains any tracked Lean
+reference to that module name, so it is outside this lane's imported
+source closure. No existing source or build control was replaced by it.
+
+This is an exact source-compatibility finding for the failed run. The later
+`2412c80b...` ordinary-instance repair is absent from that tested source;
+its successful fresh compilation and the complete audit remain pending.
+
+## Independent review: proof-local declaration style repair
+
+Run `48357784080`, attempt 1, elaborated `PaperApplication` and
+`Audit4b50` at integration `a9b5ba67c5075309fcc11db56d219cbcd2d1bae7`,
+against base `f8779befa0c7cc301fd3b7066b2db58af613dbd9`. Its only reported
+rejections were three style warnings on the proof-local `letI`
+declarations. The actual linter recommends `let` because these values are
+proofs and the inlining distinction is immaterial by proof irrelevance.
+The audit's actual incremental summary reports 36 origins, 111
+declarations, 53 private declarations and 51 required public types, with
+exactly `Quot.sound`, `Classical.choice` and `propext`. The full type and
+six original-definition dumps are available for preliminary inspection.
+The warning-as-error build nevertheless failed before the fresh strict
+phase; these are not 37 successful fresh receipts.
+
+The subsequent `PaperApplication.lean` source has SHA256
+`5a7cf2e6ce2c07c15cd56c2a9902c9ae24bef03ed1846feaec26382f5dd349ba`.
+Its complete diff changes exactly those three `letI` keywords to `let`,
+with identical proof types and values. Both public theorem headers and
+all imports are unchanged. No warning suppression, hypothesis, map,
+reading, scale or other mathematical contract change is introduced.
+This style repair is accepted at source-contract level only. Preliminary
+inspection of the actual audit is separate from the still-pending full
+fresh-build and independent evidence acceptance; no accepted record is
+issued at this stage.

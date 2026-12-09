@@ -73,6 +73,35 @@ jobs:
           key: lean-v1-${{ steps.key.outputs.key }}-disc-preglue-4b50-full-48169698680-1-${{ github.sha }}-${{ github.run_attempt }}
           restore-keys: |
             lean-v1-${{ steps.key.outputs.key }}-disc-preglue-4b50-full-48169698680-1-
+      - name: Record actual incremental cache restoration
+        if: steps.incremental-cache.outcome == 'success'
+        env:
+          CACHE_RESTORE_OUTCOME: ${{ steps.incremental-cache.outcome }}
+          CACHE_ABI_KEY: ${{ steps.key.outputs.key }}
+          CACHE_PRIMARY_KEY: ${{ steps.incremental-cache.outputs.cache-primary-key }}
+          CACHE_MATCHED_KEY: ${{ steps.incremental-cache.outputs.cache-matched-key }}
+          CACHE_HIT: ${{ steps.incremental-cache.outputs.cache-hit }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          receipt = {
+              "schema": "disc-preglue-4b50-incremental-cache-receipt/v1",
+              "restore_outcome": os.environ["CACHE_RESTORE_OUTCOME"],
+              "abi_key": os.environ["CACHE_ABI_KEY"],
+              "cache_primary_key": os.environ["CACHE_PRIMARY_KEY"],
+              "cache_matched_key": os.environ["CACHE_MATCHED_KEY"],
+              "cache_hit": os.environ["CACHE_HIT"],
+              "producer": {key: os.environ[key] for key in (
+                  "GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT",
+                  "GITHUB_EVENT_NAME", "GITHUB_SHA", "GITHUB_WORKFLOW_SHA",
+                  "PR_HEAD_SHA", "CHECKED_BASE_SHA")},
+              "acceptance": "dependency-cache-only-fresh-owned-root-checks-required",
+          }
+          Path(".lean-ci/disc-preglue-4b50-incremental-cache.json").write_text(
+              json.dumps(receipt, indent=2) + "\n")
+          PY
       - name: Restore pinned full checkpoint after an owned-cache miss
         if: steps.incremental-cache.outputs.cache-matched-key == ''
         env:

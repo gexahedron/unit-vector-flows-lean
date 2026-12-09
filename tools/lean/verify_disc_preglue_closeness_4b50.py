@@ -74,9 +74,9 @@ COMMON_HASHES = {
 }
 HOSTED_HASHES = {
     "tools/lean/disc_preglue_closeness_evidence_4b50.py":
-        "27517eb6cff1aa3367afea35343aadf4626e4e73052542401fd6f4f283ea9f12",
+        "6118d17008cf69cfee20a99ffe5ba3026bd2ec61fc6a2c734553a94b63d9b8dd",
     ".github/workflows/disc-preglue-closeness-check-4b50.yml":
-        "4b8a000bfaa43c9dee9ca003e70950b4a41ef7a88495b7474ca08709a8666a0a",
+        "674ff77831bfe16ff1acc93c9884106e4b904081d775b21577e80d5fd319634e",
 }
 HOSTED_SCHEMA = "disc-preglue-closeness-scoped-check-evidence-4b50/v1"
 REPOSITORY = "gexahedron/unit-vector-flows-lean"

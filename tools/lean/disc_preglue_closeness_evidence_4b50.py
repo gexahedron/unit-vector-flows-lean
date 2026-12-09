@@ -105,9 +105,11 @@ def main() -> None:
                 ["git", "show", source_commit + ":" + relative], cwd=repo)
             if hashlib.sha256(committed).hexdigest() != ci.digest(path):
                 raise ValueError("Exported source differs from the checked commit: " + relative)
-    donor = state / "disc-preglue-4b50-donor.json"
-    if donor.exists():
-        files["provenance/disc-preglue-4b50-donor.json"] = donor
+    for name in ("disc-preglue-4b50-donor.json",
+                 "disc-preglue-4b50-incremental-cache.json"):
+        receipt = state / name
+        if receipt.exists():
+            files["provenance/" + name] = receipt
     uncompressed = sum(path.stat().st_size for path in files.values())
     if uncompressed > 384 * 1024**2:
         raise ValueError("Scoped evidence exceeds its 384 MiB uncompressed budget")

@@ -64,12 +64,12 @@ theorem ordinaryWholeSquareClose_of_suppliedReading
     Tendsto (fun n ↦ dist
       ((w n).val.longitudinalShift (reading.node n - node)).map
       (ordinaryPreglue a node (reading.scale_pos n))) atTop (𝓝 0) := by
-  letI : (graphBranes G φ Floer.V2.Label.vertex).model.Boundaryless :=
+  let : (graphBranes G φ Floer.V2.Label.vertex).model.Boundaryless :=
     inferInstanceAs (ModelWithCorners.pi (fun _ : V ↦ 𝓘(ℝ, Fin 3 → ℝ))).Boundaryless
-  letI : IsManifold (graphBranes G φ Floer.V2.Label.vertex).model ∞
+  let : IsManifold (graphBranes G φ Floer.V2.Label.vertex).model ∞
       (graphBranes G φ Floer.V2.Label.vertex).carrier :=
     (Floer.V4.graphBranes_valid G φ Floer.V2.Label.vertex).1
-  letI : CompactSpace (graphBranes G φ Floer.V2.Label.vertex).carrier :=
+  let : CompactSpace (graphBranes G φ Floer.V2.Label.vertex).carrier :=
     inferInstanceAs (CompactSpace (V → TrineLevel))
   exact nativeWholeSquareClose_of_retainedReading
     (sphereProductForm_isSymplectic (Dart E))
