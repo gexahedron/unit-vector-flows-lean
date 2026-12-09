@@ -54,11 +54,11 @@ theorem exists_endChords_of_native {K : ContinuationData form}
       continuationDensity K w.map :=
     funext fun z ↦
       (ContinuationChordEnds.continuationDensity_eq_continuationRawDensity K w.map z).symm
-  have hImage : IsCompact (closure (range (stripMap w.map))) := by
+  have hImage : IsCompact (closure (stripMap w.map '' S₀)) := by
     have hc : IsCompact (range w.map) := isCompact_range w.map.continuous
     apply hc.of_isClosed_subset isClosed_closure
     exact closure_minimal (fun _ hx ↦ by
-      obtain ⟨z, rfl⟩ := hx
+      obtain ⟨z, _, rfl⟩ := hx
       exact mem_range_self (stripParameter z.1, chordParameter z.2)) hc.isClosed
   obtain ⟨xNeg, xPos, -, hNeg, hPos, -⟩ := hL (stripMap w.map) w.smooth
     (fun z hz ↦ (ContinuationChordEnds.continuationEquationAt_iff K _ z).2 (w.equation z hz))

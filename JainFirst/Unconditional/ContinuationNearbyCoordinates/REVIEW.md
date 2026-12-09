@@ -332,3 +332,44 @@ The independent inverse-source reviewer also inspected the contemporaneous
 Its two added `change` commands expose the already selected Boolean end:
 `a < z.1` in the false branch and `z.1 < -a` in the true branch. The hypotheses,
 tail orientations and existing linear-arithmetic argument are unchanged.
+
+## Full-run elaboration repairs and successful bounded diagnostics
+
+The original full run
+[48235433833](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48235433833)
+at `c62261dae6329bcd5d37b4cc88e56482707b1ab5` successfully compiled all 77
+previously missing project prerequisites, then failed on owned-source
+elaboration. Its original job log is preserved locally at
+`/tmp/jain-5f89-env/nearby-full-48235433833-original-job.log`.
+That failure is not action acceptance.
+
+The two-line `EndChords.lean` repair (SHA-256
+`d0f9e7c8b786eed70715dca1b8faff2fff48b9bee01404dd4c9bd8bcf850777a`)
+states the compactness intermediate for the required closed-strip image and
+destructs the corresponding image witness. The same compact range of the
+original compactified native map contains this image. The public theorem is
+unchanged, and ambient compactness or any new premise is not introduced. The
+root reviewer independently approved this repair.
+
+The `MovingGeometry.lean` repair (SHA-256
+`48ba46dbd585bcd051f41cc6eea17bc879039a94a370802c381c14b28f3c5254`)
+fixes the manifold derivative's ambient continuous-linear-map codomain in
+`congrArg` and uses continuous-linear-map extensionality explicitly at the full
+model vector. Its three public theorem statements are unchanged. The cache
+reviewer and the inverse-source reviewer independently confirmed that these
+are elaboration repairs to the same actual gauge/tangent identities, with no
+new geometric hypothesis or replacement frame. These two repaired files still
+require a renewed full strict check.
+
+At source `b5df2e58a941d433ec8506cc788441a0dd773599`, the fixed four-root probe
+[48237006148](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48237006148),
+attempt 1, succeeded. Its exact diagnostic scope is `UniformInverse`,
+`CoordinateJets`, `JetDifference` and `JetNativeEndJets`; it includes no action
+audit or full paper consumer. The separate inverse-only probe
+[48237006122](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48237006122)
+also succeeded. Its original uploaded receipt was checked against the unchanged
+ZIP and current source: exit 0, stable inputs, an empty compiler log and all six
+output companions for `UniformInverse` at the repaired `e51a229d…` source hash.
+These are real fresh compiler results within their explicit diagnostic scopes.
+The complete 19-root action, executed exhaustive audit and original-artifact
+acceptance remain pending.
