@@ -99,7 +99,7 @@ theorem face_fullConverges_unique
       (faceMap D J μ hU (discFaceBuilding μ hI) 1 X x output g)) : f = g := by
   let toBubble (k : Floer.V2.StationaryBubbles D J μ 1 X x output) :
       Floer.V2.StationaryBubbleAt D J μ a b input output :=
-    bubblesAt (D := D) (J := J) (μ := μ) (X := X) (x := x) (z := output) k
+    bubblesAt (D := D) (J := J) (μ := μ) («X» := X) («x» := x) (z := output) k
   rcases f with f | f <;> rcases g with g | g
   · change FullConverges D J X x output u (positiveFaceBuilding D J X x output hU f) at hf
     change FullConverges D J X x output u (positiveFaceBuilding D J X x output hU g) at hg
@@ -136,7 +136,7 @@ theorem not_interior_and_face_fullConverges
       (faceMap D J μ hU (discFaceBuilding μ hI) 1 X x output f)) : False := by
   let toBubble (k : Floer.V2.StationaryBubbles D J μ 1 X x output) :
       Floer.V2.StationaryBubbleAt D J μ a b input output :=
-    bubblesAt (D := D) (J := J) (μ := μ) (X := X) (x := x) (z := output) k
+    bubblesAt (D := D) (J := J) (μ := μ) («X» := X) («x» := x) (z := output) k
   rcases f with f | f
   · change FullConverges D J X x output u (positiveFaceBuilding D J X x output hU f) at hf
     exact not_interior_and_positive_fullConverges hTP hU (hI.markedStripData a b)
