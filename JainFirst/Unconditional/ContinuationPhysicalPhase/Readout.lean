@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Pairwise.CobordismFixedBoundaryRetraction
+import all JainFirst.Pairwise.CobordismFixedBoundaryRetraction
 
 /-!
 # The exact displacement law needed by a physical phase
@@ -38,7 +39,8 @@ def ClockIndependentDisplacementReadout
 fibre value, including nonzero values. -/
 theorem clockIndependentDisplacementReadout_retracted (ρ ρ₀ ρ₁ : W → W) :
     ClockIndependentDisplacementReadout
-      (fun p ↦ ρ (cobordismFixedBoundaryAmbientTube ρ₀ ρ₁ (p.1.2, p.2))) := by
+      (fun p : (ℝ × CobordismFixedBoundaryFeatures E W) × E ↦
+        ρ (cobordismFixedBoundaryAmbientTube ρ₀ ρ₁ (p.1.2, p.2))) := by
   intro f g v w ht hx hd
   simp only [cobordismFixedBoundaryAmbientTube, ht, hx, hd]
 
@@ -57,3 +59,4 @@ theorem clockIndependentDisplacementReadout_of_base
   exact hbase f.2 g.2 v w ht hx hd
 
 end JainFirst.Unconditional.ContinuationPhysicalPhase
+

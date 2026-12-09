@@ -54,6 +54,16 @@ def negativeEndSquare (R : ℝ) (z : Point) : Square :=
 def positiveEndSquare (R : ℝ) (z : Point) : Square :=
   (stripParameter (z.1 + R), chordParameter z.2)
 
+/-- The negative endpoint uses exactly the phase convention z-(R,0). -/
+theorem negativeEndPoint_eq_sub (R : ℝ) (z : Point) :
+    z - (R, 0) = negativeEndPoint R z :=
+  Prod.ext rfl (sub_zero z.2)
+
+/-- The positive endpoint uses exactly the phase convention z-(-R,0). -/
+theorem positiveEndPoint_eq_sub (R : ℝ) (z : Point) :
+    z - (-R, 0) = positiveEndPoint R z := by
+  ext <;> simp [positiveEndPoint]
+
 theorem negativeEndPoint_closed (R : ℝ) {z : Point} (hz : z ∈ Floer.closedStrip) :
     negativeEndPoint R z ∈ Floer.closedStrip := hz
 

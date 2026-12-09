@@ -1,23 +1,49 @@
 module
 
-public import JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.CompactAlignment
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.CompactContinuity
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.CompactReference
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.CompactTube
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.ComparisonContinuity
 public import JainFirst.Unconditional.ContinuationPhysicalPhase.ComponentTest
 public import JainFirst.Unconditional.ContinuationPhysicalPhase.DualContinuity
-public import JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceFrame
-public import JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceComponentTest
-public import JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment
-public import JainFirst.Unconditional.ContinuationPhysicalPhase.CompactAlignment
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.MovingContinuity
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.MovingReference
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.MovingTube
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.PhysicalPullback
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.Ray
 public import JainFirst.Unconditional.ContinuationPhysicalPhase.Readout
-public import JainFirst.Unconditional.ContinuationPhysicalPhase.CompactTube
-import all JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceComponentTest
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceCovector
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceFrame
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.ReferencePhase
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment
+import all JainFirst.Unconditional.ContinuationPhysicalPhase.CompactAlignment
+import all JainFirst.Unconditional.ContinuationPhysicalPhase.CompactContinuity
+import all JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase
+import all JainFirst.Unconditional.ContinuationPhysicalPhase.CompactReference
+import all JainFirst.Unconditional.ContinuationPhysicalPhase.CompactTube
+import all JainFirst.Unconditional.ContinuationPhysicalPhase.ComparisonContinuity
 import all JainFirst.Unconditional.ContinuationPhysicalPhase.ComponentTest
 import all JainFirst.Unconditional.ContinuationPhysicalPhase.DualContinuity
-import all JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceFrame
-import all JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceComponentTest
-import all JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment
-import all JainFirst.Unconditional.ContinuationPhysicalPhase.CompactAlignment
+import all JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice
+import all JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment
+import all JainFirst.Unconditional.ContinuationPhysicalPhase.MovingContinuity
+import all JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase
+import all JainFirst.Unconditional.ContinuationPhysicalPhase.MovingReference
+import all JainFirst.Unconditional.ContinuationPhysicalPhase.MovingTube
+import all JainFirst.Unconditional.ContinuationPhysicalPhase.PhysicalPullback
+import all JainFirst.Unconditional.ContinuationPhysicalPhase.Ray
 import all JainFirst.Unconditional.ContinuationPhysicalPhase.Readout
-import all JainFirst.Unconditional.ContinuationPhysicalPhase.CompactTube
+import all JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceComponentTest
+import all JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceCovector
+import all JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceFrame
+import all JainFirst.Unconditional.ContinuationPhysicalPhase.ReferencePhase
+import all JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment
 import Lean
 
 /-! Exhaustive actual-origin and recursive Std3 audit.
@@ -32,49 +58,35 @@ run_cmd do
   let fullEnv := env.setExporting false
   let publicEnv := env.setExporting true
   let owners : Array Name := #[
-    `JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice,
+    `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactAlignment,
+    `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactContinuity,
+    `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase,
+    `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactReference,
+    `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactTube,
+    `JainFirst.Unconditional.ContinuationPhysicalPhase.ComparisonContinuity,
     `JainFirst.Unconditional.ContinuationPhysicalPhase.ComponentTest,
     `JainFirst.Unconditional.ContinuationPhysicalPhase.DualContinuity,
-    `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceFrame,
-    `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceComponentTest,
-    `JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment,
-    `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactAlignment,
+    `JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice,
+    `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment,
+    `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingContinuity,
+    `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase,
+    `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingReference,
+    `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingTube,
+    `JainFirst.Unconditional.ContinuationPhysicalPhase.PhysicalPullback,
+    `JainFirst.Unconditional.ContinuationPhysicalPhase.Ray,
     `JainFirst.Unconditional.ContinuationPhysicalPhase.Readout,
-    `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactTube]
+    `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceComponentTest,
+    `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceCovector,
+    `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceFrame,
+    `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferencePhase,
+    `JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment]
   let required : Array (Name × Name × String) := #[
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.exists_sourceFunctional_positive, `JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.exists_sourceFunctional_rightInverse, `JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.sourceFunctional_surjective, `JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.sourceFunctional_ne_zero, `JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.sourceFunctional_closed_codim_one, `JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.literalPhaseFunctional_nonzero_surjective, `JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.exists_literalPhaseFunctional_rightInverse, `JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.literalPhaseFunctional_closed_codim_one, `JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.exists_native_longitudinal_ne_zero, `JainFirst.Unconditional.ContinuationPhysicalPhase.ComponentTest, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.exists_framed_longitudinal_ne_zero, `JainFirst.Unconditional.ContinuationPhysicalPhase.ComponentTest, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.exists_normalized_physical_component_test, `JainFirst.Unconditional.ContinuationPhysicalPhase.ComponentTest, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.continuous_scalarRawRead_covector, `JainFirst.Unconditional.ContinuationPhysicalPhase.DualContinuity, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.continuous_ambientFunctional_variableFrame, `JainFirst.Unconditional.ContinuationPhysicalPhase.DualContinuity, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.continuous_pulled_sourceFunctional_variableFrame, `JainFirst.Unconditional.ContinuationPhysicalPhase.DualContinuity, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.continuous_pulled_literalPhaseFunctional_variableTwist, `JainFirst.Unconditional.ContinuationPhysicalPhase.DualContinuity, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.referenceTubeAmbientVertical, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceFrame, "definition"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.contDiffOn_referenceTubeAmbientVertical, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceFrame, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.referenceTubeAmbientVertical_apply, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceFrame, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.referenceTubeAmbientVertical_injective, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceFrame, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.contDiffOn_reference_longitudinal, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceFrame, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.contDiffOn_shifted_reference_longitudinal, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceFrame, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.exists_normalized_shifted_reference_component_test, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceComponentTest, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.norm_rotation_tangentFromModel, `JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.rotationModelRead, `JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment, "definition"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.rotationModelRead_raw, `JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.rotationModelComparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment, "definition"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.rotationModelRead_comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.ambient_rotationModelComparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.ambient_rotationModelComparison_of_ratio, `JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment, "theorem"),
     (`JainFirst.Unconditional.ContinuationPhysicalPhase.negativeEndPoint, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactAlignment, "definition"),
     (`JainFirst.Unconditional.ContinuationPhysicalPhase.positiveEndPoint, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactAlignment, "definition"),
     (`JainFirst.Unconditional.ContinuationPhysicalPhase.negativeEndSquare, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactAlignment, "definition"),
     (`JainFirst.Unconditional.ContinuationPhysicalPhase.positiveEndSquare, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactAlignment, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.negativeEndPoint_eq_sub, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.positiveEndPoint_eq_sub, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactAlignment, "theorem"),
     (`JainFirst.Unconditional.ContinuationPhysicalPhase.negativeEndPoint_closed, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactAlignment, "theorem"),
     (`JainFirst.Unconditional.ContinuationPhysicalPhase.positiveEndPoint_closed, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactAlignment, "theorem"),
     (`JainFirst.Unconditional.ContinuationPhysicalPhase.rotation_rightFactor_ratio, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactAlignment, "theorem"),
@@ -90,14 +102,174 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationPhysicalPhase.positive_end_frame_ratio, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactAlignment, "theorem"),
     (`JainFirst.Unconditional.ContinuationPhysicalPhase.positiveEndComparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactAlignment, "definition"),
     (`JainFirst.Unconditional.ContinuationPhysicalPhase.positive_end_ambient_comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.continuous_negativeEndComparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactContinuity, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.continuous_positiveEndComparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactContinuity, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeCompactPhase, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase, "inductive"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeCompactPhase.mk, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase, "constructor"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.nonempty_negativeCompactPhase, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeCompactPhase.comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeCompactPhase.functional, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeCompactPhase.functional_ne_zero, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeCompactPhase.slice, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeCompactPhase.slice_closed_codim_one, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeCompactPhase.pullback, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeCompactPhase.continuous_comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeCompactPhase.continuous_pulled_functional, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveCompactPhase, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase, "inductive"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveCompactPhase.mk, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase, "constructor"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.nonempty_positiveCompactPhase, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveCompactPhase.comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveCompactPhase.functional, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveCompactPhase.functional_ne_zero, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveCompactPhase.slice, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveCompactPhase.slice_closed_codim_one, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveCompactPhase.pullback, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveCompactPhase.continuous_comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveCompactPhase.continuous_pulled_functional, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.negative_compact_reference_centre, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactReference, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.exists_negative_compact_physical_reference, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactReference, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.positive_compact_reference_centre, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactReference, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.exists_positive_compact_physical_reference, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactReference, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.negative_end_tube_comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactTube, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.positive_end_tube_comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactTube, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.continuous_comparison_of_ambient, `JainFirst.Unconditional.ContinuationPhysicalPhase.ComparisonContinuity, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.readout_alignment_derivative, `JainFirst.Unconditional.ContinuationPhysicalPhase.ComparisonContinuity, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.continuous_alignment_of_readout_eq, `JainFirst.Unconditional.ContinuationPhysicalPhase.ComparisonContinuity, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.exists_native_longitudinal_ne_zero, `JainFirst.Unconditional.ContinuationPhysicalPhase.ComponentTest, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.exists_framed_longitudinal_ne_zero, `JainFirst.Unconditional.ContinuationPhysicalPhase.ComponentTest, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.exists_normalized_physical_component_test, `JainFirst.Unconditional.ContinuationPhysicalPhase.ComponentTest, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.continuous_scalarRawRead_covector, `JainFirst.Unconditional.ContinuationPhysicalPhase.DualContinuity, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.continuous_ambientFunctional_variableFrame, `JainFirst.Unconditional.ContinuationPhysicalPhase.DualContinuity, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.continuous_pulled_sourceFunctional_variableFrame, `JainFirst.Unconditional.ContinuationPhysicalPhase.DualContinuity, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.continuous_pulled_literalPhaseFunctional_variableTwist, `JainFirst.Unconditional.ContinuationPhysicalPhase.DualContinuity, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.exists_sourceFunctional_positive, `JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.exists_sourceFunctional_rightInverse, `JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.sourceFunctional_surjective, `JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.sourceFunctional_ne_zero, `JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.sourceFunctional_closed_codim_one, `JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.literalPhaseFunctional_nonzero_surjective, `JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.exists_literalPhaseFunctional_rightInverse, `JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.literalPhaseFunctional_closed_codim_one, `JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.negative_end_taperedGaugeClock, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.positive_end_taperedGaugeClock, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.movingSphereModel, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.movingFibreReindex, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.movingSphereLift, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.movingSphereLift_planar, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.movingSphereLift_spheres, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.movingAssemble_sphereLift, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.negative_moving_preglue_at_endPoint, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.negative_moving_frame_at_endPoint, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.negative_moving_end_anchor_eq, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.negative_moving_end_frame_ratio, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.negativeMovingSphereComparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.negative_moving_sphere_comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.negativeMovingEndComparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.negative_moving_end_ambient_comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.negative_moving_pullback_at_endPoint, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.negative_moving_pullback_comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.negative_moving_taper_comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.positive_moving_preglue_at_endPoint, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.positive_moving_frame_at_endPoint, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.positive_moving_end_anchor_eq, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.positive_moving_end_frame_ratio, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.positiveMovingSphereComparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.positive_moving_sphere_comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.positiveMovingEndComparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.positive_moving_end_ambient_comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.positive_moving_pullback_at_endPoint, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.positive_moving_pullback_comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.positive_moving_taper_comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.continuous_negativeMovingEndComparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingContinuity, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.continuous_positiveMovingEndComparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingContinuity, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeMovingPhase, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase, "inductive"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeMovingPhase.mk, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase, "constructor"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.nonempty_negativeMovingPhase, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeMovingPhase.alignment, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeMovingPhase.functional, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeMovingPhase.functional_nonzero, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeMovingPhase.functional_surjective, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeMovingPhase.kernel_closed_codim_one, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeMovingPhase.pullback, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeMovingPhase.continuous_alignment, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeMovingPhase.continuous_pulled_functional, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveMovingPhase, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase, "inductive"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveMovingPhase.mk, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase, "constructor"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.nonempty_positiveMovingPhase, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveMovingPhase.alignment, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveMovingPhase.functional, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveMovingPhase.functional_nonzero, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveMovingPhase.functional_surjective, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveMovingPhase.kernel_closed_codim_one, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveMovingPhase.pullback, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveMovingPhase.continuous_alignment, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveMovingPhase.continuous_pulled_functional, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.negative_moving_reference_centre, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingReference, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.exists_negative_moving_physical_reference, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingReference, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.positive_moving_reference_centre, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingReference, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.exists_positive_moving_physical_reference, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingReference, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.negative_moving_end_tube_comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingTube, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.positive_moving_end_tube_comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.MovingTube, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.reference_centre_in_phaseDomain, `JainFirst.Unconditional.ContinuationPhysicalPhase.PhysicalPullback, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.reference_physicalPhase_at_centre, `JainFirst.Unconditional.ContinuationPhysicalPhase.PhysicalPullback, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.reference_physicalPhase_continuous_near_centre, `JainFirst.Unconditional.ContinuationPhysicalPhase.PhysicalPullback, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.physicalPhase_pullback_of_reference_tube, `JainFirst.Unconditional.ContinuationPhysicalPhase.PhysicalPullback, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.neckRayInclusion, `JainFirst.Unconditional.ContinuationPhysicalPhase.Ray, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.continuous_neckRayInclusion, `JainFirst.Unconditional.ContinuationPhysicalPhase.Ray, "theorem"),
     (`JainFirst.Unconditional.ContinuationPhysicalPhase.ClockIndependentDisplacementReadout, `JainFirst.Unconditional.ContinuationPhysicalPhase.Readout, "definition"),
     (`JainFirst.Unconditional.ContinuationPhysicalPhase.clockIndependentDisplacementReadout_retracted, `JainFirst.Unconditional.ContinuationPhysicalPhase.Readout, "theorem"),
     (`JainFirst.Unconditional.ContinuationPhysicalPhase.clockIndependentDisplacementReadout_of_base, `JainFirst.Unconditional.ContinuationPhysicalPhase.Readout, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.negative_end_tube_comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactTube, "theorem"),
-    (`JainFirst.Unconditional.ContinuationPhysicalPhase.positive_end_tube_comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.CompactTube, "theorem")]
-  unless owners.size == 9 && required.size == 53 do
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.componentPhaseWindow, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceComponentTest, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.isOpen_componentPhaseWindow, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceComponentTest, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.componentPhaseWindow_subset_openStrip, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceComponentTest, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.componentPhaseWindow_negative_plateau, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceComponentTest, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.componentPhaseWindow_positive_plateau, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceComponentTest, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.exists_nonstationary_component_phase_window, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceComponentTest, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.exists_normalized_shifted_reference_component_test, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceComponentTest, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.referencePhaseCovector, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceComponentTest, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.referencePhaseCovector_apply, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceComponentTest, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.tsupport_referencePhaseCovector_subset, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceComponentTest, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.hasCompactSupport_referencePhaseCovector, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceComponentTest, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.contMDiffOn_referencePhaseCovector, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceComponentTest, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.exists_smooth_normalized_shifted_reference_component_test, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceComponentTest, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.referenceTubeAmbientLeftInverse_frame, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceCovector, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.referenceTubeAmbientLeftInverse_frame_of_centre, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceCovector, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.contMDiffOn_reference_covector, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceCovector, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.contMDiffOn_cutoff_reference_covector, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceCovector, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.hasCompactSupport_cutoff_reference_covector, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceCovector, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.referenceTubeAmbientVertical, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceFrame, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.contDiffOn_referenceTubeAmbientVertical, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceFrame, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.referenceTubeAmbientVertical_apply, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceFrame, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.referenceTubeAmbientVertical_injective, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceFrame, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.contDiffOn_reference_longitudinal, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceFrame, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.contDiffOn_shifted_reference_longitudinal, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceFrame, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferencePhase, "inductive"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase.mk, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferencePhase, "constructor"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase.domain, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferencePhase, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase.phase, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferencePhase, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase.domain_open, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferencePhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase.phase_continuous, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferencePhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase.centre_tube, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferencePhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase.centre_mem, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferencePhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase.phase_zero, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferencePhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase.covector_compact_interior, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferencePhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase.covector_normalized, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferencePhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase.functional, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferencePhase, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase.functional_nonzero, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferencePhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase.functional_surjective, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferencePhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase.kernel_closed_codim_one, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferencePhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase.pullback, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferencePhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase.continuous_pulled_functional, `JainFirst.Unconditional.ContinuationPhysicalPhase.ReferencePhase, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.norm_rotation_tangentFromModel, `JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.rotationModelRead, `JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.rotationModelRead_raw, `JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.rotationModelComparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment, "definition"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.rotationModelRead_comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.ambient_rotationModelComparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPhysicalPhase.ambient_rotationModelComparison_of_ratio, `JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment, "theorem")]
+  unless owners.size == 22 && required.size == 186 do
     throwError "Continuation physical-phase implementation/public-head inventory changed"
-  let contractDefinitions : Array Name := #[`JainFirst.Unconditional.ContinuationPhysicalPhase.referenceTubeAmbientVertical, `JainFirst.Unconditional.ContinuationPhysicalPhase.rotationModelRead, `JainFirst.Unconditional.ContinuationPhysicalPhase.rotationModelComparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.negativeEndPoint, `JainFirst.Unconditional.ContinuationPhysicalPhase.positiveEndPoint, `JainFirst.Unconditional.ContinuationPhysicalPhase.negativeEndSquare, `JainFirst.Unconditional.ContinuationPhysicalPhase.positiveEndSquare, `JainFirst.Unconditional.ContinuationPhysicalPhase.negativeEndComparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.positiveEndComparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.ClockIndependentDisplacementReadout]
+  let contractDefinitions : Array Name := #[`JainFirst.Unconditional.ContinuationPhysicalPhase.negativeEndPoint, `JainFirst.Unconditional.ContinuationPhysicalPhase.positiveEndPoint, `JainFirst.Unconditional.ContinuationPhysicalPhase.negativeEndSquare, `JainFirst.Unconditional.ContinuationPhysicalPhase.positiveEndSquare, `JainFirst.Unconditional.ContinuationPhysicalPhase.negativeEndComparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.positiveEndComparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeCompactPhase.comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeCompactPhase.functional, `JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeCompactPhase.slice, `JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveCompactPhase.comparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveCompactPhase.functional, `JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveCompactPhase.slice, `JainFirst.Unconditional.ContinuationPhysicalPhase.movingSphereModel, `JainFirst.Unconditional.ContinuationPhysicalPhase.movingFibreReindex, `JainFirst.Unconditional.ContinuationPhysicalPhase.movingSphereLift, `JainFirst.Unconditional.ContinuationPhysicalPhase.negativeMovingSphereComparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.negativeMovingEndComparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.positiveMovingSphereComparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.positiveMovingEndComparison, `JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeMovingPhase.alignment, `JainFirst.Unconditional.ContinuationPhysicalPhase.NegativeMovingPhase.functional, `JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveMovingPhase.alignment, `JainFirst.Unconditional.ContinuationPhysicalPhase.PositiveMovingPhase.functional, `JainFirst.Unconditional.ContinuationPhysicalPhase.neckRayInclusion, `JainFirst.Unconditional.ContinuationPhysicalPhase.ClockIndependentDisplacementReadout, `JainFirst.Unconditional.ContinuationPhysicalPhase.componentPhaseWindow, `JainFirst.Unconditional.ContinuationPhysicalPhase.referencePhaseCovector, `JainFirst.Unconditional.ContinuationPhysicalPhase.referenceTubeAmbientVertical, `JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase.domain, `JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase.phase, `JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase.functional, `JainFirst.Unconditional.ContinuationPhysicalPhase.rotationModelRead, `JainFirst.Unconditional.ContinuationPhysicalPhase.rotationModelComparison]
   for contractName in contractDefinitions do
     unless required.any (fun row ↦ row.1 == contractName && row.2.2 == "definition") do
       throwError m!"Continuation physical-phase contract definition is absent from required inventory: {contractName}"
@@ -237,6 +409,7 @@ run_cmd do
       ("required_theorems", toJson ((moduleRequired.filter (fun row ↦ row.2.2 == "theorem")).size)),
       ("required_definitions", toJson ((moduleRequired.filter (fun row ↦ row.2.2 == "definition")).size)),
       ("required_inductives", toJson ((moduleRequired.filter (fun row ↦ row.2.2 == "inductive")).size)),
+      ("required_constructors", toJson ((moduleRequired.filter (fun row ↦ row.2.2 == "constructor")).size)),
       ("distinct_axioms", toJson ((moduleAxioms.qsort Name.quickLt).map Name.toString))]
     logInfo m!"CONTINUATION_PHYSICAL_PHASE_ORIGIN {summary.compress}"
   let summary := Json.mkObj [
@@ -248,6 +421,7 @@ run_cmd do
     ("required_theorems", toJson ((required.filter (fun row ↦ row.2.2 == "theorem")).size)),
     ("required_definitions", toJson ((required.filter (fun row ↦ row.2.2 == "definition")).size)),
     ("required_inductives", toJson ((required.filter (fun row ↦ row.2.2 == "inductive")).size)),
+    ("required_constructors", toJson ((required.filter (fun row ↦ row.2.2 == "constructor")).size)),
     ("allowed_axioms", toJson (allowed.map Name.toString)),
     ("distinct_axioms", toJson ((observedAxioms.qsort Name.quickLt).map Name.toString))]
   logInfo m!"CONTINUATION_PHYSICAL_PHASE_TOTAL {summary.compress}"
