@@ -120,7 +120,7 @@ function prepareContinuationClassConstancy577a(input) {
   const sourcePath = m => m.replaceAll(".", "/") + ".lean";
   const SOURCES = ROOTS.map(sourcePath), ORIGIN_SOURCES = ORIGINS.map(sourcePath);
   const SCOPE = "continuationClassLocalConstancy577a";
-  const CHECKER_SHA = "505d8398be3224bc313e3ab52151820597aaf468e02953da233467f7f9c96e50";
+  const CHECKER_SHA = "949f549d99c05cecabbcf91a498c878f396328cd84b68172c2f8565f1a925495";
   const PATCH_SHA = "29513470a60e24dfe62a3727da152b7e9003e68ac260534c4a345805b6663eff";
   const BUILD_SHA = "fc093a10268a451ec0e5d98912535f4ea27e91b7c8b273bc45603151d57d8eb3";
   const ORIGINAL_DIGEST = "334fdc414c0370746520a93cd6bbc3ae08e5dc2302f4b844bc6e656f53e6881f";

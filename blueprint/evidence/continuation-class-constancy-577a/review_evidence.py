@@ -192,7 +192,7 @@ def packet(args):
             require(member.isfile() and member.name not in observed, "Duplicate/nonregular tar member")
             require(member.size >= 0, "Negative member size")
             total += member.size
-            require(total <= 385 * 1024**2 and len(observed) < 200, "Tar exceeds bounded inventory")
+            require(total <= 2049 * 1024**2 and len(observed) < 200, "Tar exceeds bounded inventory")
             stream = tar.extractfile(member)
             require(stream is not None, "Missing tar member data")
             h, size, chunks = hashlib.sha256(), 0, []
@@ -215,7 +215,7 @@ def packet(args):
     observed.pop("manifest.json")
     require(observed == manifest["files"], "Manifest is not the complete exact tar inventory")
     require(manifest["uncompressed_bytes"] == sum(v["bytes"] for v in observed.values())
-            <= 384 * 1024**2, "Incorrect uncompressed byte total")
+            <= 2048 * 1024**2, "Incorrect uncompressed byte total")
     expected_sources = {"source/" + module_path(m) for m in ROOTS} | {
         "source/" + p for p in (*CONFIGS, *TOOLS, CONTRIBUTION)}
     has_bootstrap = subprocess.run(["git", "cat-file", "-e", f"{args.commit}:{BOOTSTRAP}"],
@@ -515,133 +515,198 @@ def portable_restore(args, manifest, data, compiler):
 
 
 def closed_expression(raw):
-    """Parse Lean's complete Expr repr and check de Bruijn binding independently.
+    """Validate the complete Lean Expr repr without a token list or syntax tree.
 
-    The small grammar accepts constructor applications, names, strings and
-    bracketed groups. Unknown Expr constructors fail closed. Metadata payloads
-    are not expressions in the type; their actual expression child is checked.
-    Constructor and Name repr formats were checked in Lean's v4.36.0 sources:
-    src/Lean/Expr.lean, src/Lean/Level.lean and src/Init/Meta/Defs.lean.
+    Lean 4.36 List.repr prints each comma-delimited universe at precedence zero:
+    a list element may therefore be a bare constructor application. Typed frames
+    retain those delimiters and every constructor argument. The global ban on
+    free/metavariable tokens also applies inside balanced opaque metadata.
     """
-    token_re = re.compile(r'\s+|"(?:\\.|[^"\\])*"|[()\[\]{},]|`(?:«[^»]*»|[^\s()\[\]{},])+|[^\s()\[\]{},]+')
-    tokens = [m.group() for m in token_re.finditer(raw) if not m.group().isspace()]
-    require("".join(m.group() for m in token_re.finditer(raw)) == raw and len(tokens) < 2000000,
-            "Unparseable or excessive raw type expression")
-    position = 0
+    token_re = re.compile(r'\s+|"(?:\\.|[^"\\])*"|[()\[\]{},]|`(?:«[^»]*»|[^\s()\[\]{},«])+|[^\s()\[\]{},]+')
+    token_limit, byte_limit, frame_limit = 64_000_000, 256 * 1024**2, 100_000
+    digest, raw_bytes = hashlib.sha256(), 0
+    for offset in range(0, len(raw), 1024**2):
+        block = raw[offset:offset + 1024**2].encode()
+        raw_bytes += len(block)
+        require(raw_bytes <= byte_limit, "Excessive complete raw type bytes")
+        digest.update(block)
+
+    position, token_count = 0, 0
+    forbidden = {"Lean.Expr.mvar", "Lean.Expr.fvar", "Lean.Level.mvar"}
+
+    def lex():
+        nonlocal position, token_count
+        for match in token_re.finditer(raw):
+            if match.start() != position:
+                raise ValueError("Unparseable raw type expression")
+            position = match.end()
+            value = match.group()
+            if value.isspace():
+                continue
+            token_count += 1
+            if token_count >= token_limit:
+                raise ValueError("Excessive complete raw type tokens")
+            if value in forbidden:
+                raise ValueError("Metavariable/free variable in exported type")
+            yield value
+        require(position == len(raw), "Unparseable raw type expression")
+
+    tokens = iter(lex())
+    lookahead = next(tokens, None)
+
+    def take():
+        nonlocal lookahead
+        require(lookahead is not None, "Truncated raw expression")
+        value = lookahead
+        lookahead = next(tokens, None)
+        return value
+
+    def expect(value):
+        require(take() == value, "Malformed raw expression delimiter: " + value)
+
+    def opened():
+        count = 0
+        while lookahead == "(":
+            take()
+            count += 1
+            require(count <= frame_limit, "Excessive representation nesting")
+        return count
+
     pairs = {"(": ")", "[": "]", "{": "}"}
-
-    def group(stop=None):
-        nonlocal position
-        result = []
-        while position < len(tokens):
-            token = tokens[position]
-            position += 1
-            if token == stop:
-                return result
-            if token in pairs:
-                result.append(group(pairs[token]))
+    binder_kinds = {"Lean.BinderInfo.default", "Lean.BinderInfo.implicit",
+                   "Lean.BinderInfo.strictImplicit", "Lean.BinderInfo.instImplicit"}
+    expr_kinds = {"bvar", "sort", "const", "app", "lam", "forallE",
+                  "letE", "lit", "mdata", "proj"}
+    level_kinds = {"Lean.Level.succ", "Lean.Level.max", "Lean.Level.imax", "Lean.Level.param"}
+    # Each frame describes the next required part, in reverse execution order.
+    # Context is an Expr binder depth, a Level bare-application flag, or a delimiter.
+    frames = [("expr", (0, True))]
+    nodes, maximum, maximum_frames = 0, 0, 1
+    while frames:
+        require(len(frames) <= frame_limit, "Excessive pending syntax frames")
+        maximum_frames = max(maximum_frames, len(frames))
+        task, context = frames.pop()
+        if task == "close":
+            for _ in range(context):
+                expect(")")
+        elif task in ("natural", "bvar"):
+            value = take()
+            require(value.isdigit(), "Malformed natural-number argument")
+            if task == "bvar":
+                require(int(value) < context, "Loose de Bruijn variable in exported type")
+        elif task == "string":
+            value = take()
+            require(re.fullmatch(r'"(?:\\.|[^"\\])*"', value) is not None,
+                    "Malformed string argument")
+        elif task == "binder":
+            wrappers = opened()
+            require(take() in binder_kinds, "Malformed binder metadata")
+            if wrappers:
+                frames.append(("close", wrappers))
+        elif task == "boolean":
+            require(take() in ("true", "false"), "Malformed let-expression metadata")
+        elif task == "name":
+            wrappers = opened()
+            value = take()
+            if wrappers:
+                frames.append(("close", wrappers))
+            if value == "Lean.Name.anonymous":
+                pass
+            elif value.startswith("`"):
+                require(len(value) > 1 and value.count("«") == value.count("»"),
+                        "Invalid Lean name in raw type")
             else:
-                require(token not in (")", "]", "}"), "Unbalanced raw expression")
-                if token != ",":
-                    result.append(token)
-        require(stop is None, "Truncated raw expression")
-        return result
-
-    tree = group()
-    nodes, maximum = 0, 0
-
-    def ungroup(node):
-        while isinstance(node, list) and len(node) == 1:
-            node = node[0]
-        return node
-
-    def natural(node):
-        return isinstance(node, str) and node.isdigit()
-
-    def name(node):
-        node = ungroup(node)
-        if isinstance(node, str):
-            require(node == "Lean.Name.anonymous" or
-                    (node.startswith("`") and len(node) > 1 and node.count("«") == node.count("»")),
-                    "Invalid Lean name in raw type")
-        else:
-            require(isinstance(node, list) and len(node) == 3
-                    and node[0] in ("Lean.Name.mkStr", "Lean.Name.mkNum"), "Malformed Lean name")
-            name(node[1])
-            require(natural(node[2]) if node[0].endswith(".mkNum") else
-                    isinstance(node[2], str) and node[2].startswith('"') and node[2].endswith('"'),
-                    "Malformed Lean name component")
-
-    def level(node):
-        node = ungroup(node)
-        if node == "Lean.Level.zero":
-            return
-        require(isinstance(node, list) and node and node[0] in
-                ("Lean.Level.succ", "Lean.Level.max", "Lean.Level.imax", "Lean.Level.param"),
-                "Malformed/open universe level")
-        require(len(node) == (3 if node[0] in ("Lean.Level.max", "Lean.Level.imax") else 2),
-                "Malformed universe-level constructor")
-        if node[0] == "Lean.Level.param":
-            name(node[1])
-        else:
-            for child in node[1:]:
-                level(child)
-
-    def check(node, depth):
-        nonlocal nodes, maximum
-        while isinstance(node, list) and len(node) == 1 and isinstance(node[0], list):
-            node = node[0]
-        require(isinstance(node, list) and node and isinstance(node[0], str)
-                and node[0].startswith("Lean.Expr."), "Expected a complete Lean.Expr constructor")
-        nodes += 1
-        maximum = max(maximum, depth)
-        kind, args = node[0].removeprefix("Lean.Expr."), node[1:]
-        arities = {"bvar": 1, "sort": 1, "const": 2, "app": 2, "lam": 4,
-                   "forallE": 4, "letE": 5, "lit": 1, "mdata": 2, "proj": 3}
-        require(kind in arities and len(args) == arities[kind], "Unknown/open/malformed Expr: " + kind)
-        if kind == "bvar":
-            require(natural(args[0]) and int(args[0]) < depth,
-                    "Loose de Bruijn variable in exported type")
-        elif kind == "sort":
-            level(args[0])
-        elif kind == "const":
-            name(args[0])
-            require(isinstance(args[1], list), "Malformed universe argument list")
-            for value in args[1]:
-                level(value)
-        elif kind == "app":
-            check(args[0], depth)
-            check(args[1], depth)
-        elif kind in ("lam", "forallE"):
-            name(args[0])
-            require(ungroup(args[3]) in {"Lean.BinderInfo.default", "Lean.BinderInfo.implicit",
-                    "Lean.BinderInfo.strictImplicit", "Lean.BinderInfo.instImplicit"},
-                    "Malformed binder metadata")
-            check(args[1], depth)
-            check(args[2], depth + 1)
-        elif kind == "letE":
-            name(args[0])
-            require(args[4] in ("true", "false"), "Malformed let-expression metadata")
-            check(args[1], depth)
-            check(args[2], depth)
-            check(args[3], depth + 1)
-        elif kind == "lit":
-            literal = args[0]
-            require(isinstance(literal, list) and len(literal) == 2
-                    and literal[0] in ("Lean.Literal.natVal", "Lean.Literal.strVal"),
+                require(wrappers > 0 and value in ("Lean.Name.mkStr", "Lean.Name.mkNum"),
+                        "Malformed Lean name")
+                frames.extend([("natural" if value.endswith(".mkNum") else "string", None),
+                               ("name", None)])
+        elif task == "level":
+            wrappers = opened()
+            value = take()
+            if wrappers:
+                frames.append(("close", wrappers))
+            if value != "Lean.Level.zero":
+                require((context or wrappers > 0) and value in level_kinds,
+                        "Malformed/open universe level")
+                if value == "Lean.Level.param":
+                    frames.append(("name", None))
+                else:
+                    frames.append(("level", False))
+                    if value in ("Lean.Level.max", "Lean.Level.imax"):
+                        frames.append(("level", False))
+        elif task == "levels":
+            expect("[")
+            if lookahead == "]":
+                take()
+            else:
+                frames.extend([("levels_rest", None), ("level", True)])
+        elif task == "levels_rest":
+            if lookahead == ",":
+                take()
+                frames.extend([("levels_rest", None), ("level", True)])
+            else:
+                expect("]")
+        elif task == "literal":
+            wrappers = opened()
+            require(wrappers > 0, "Malformed literal constructor")
+            value = take()
+            require(value in ("Lean.Literal.natVal", "Lean.Literal.strVal"),
                     "Malformed literal constructor")
-            require(natural(literal[1]) if literal[0].endswith(".natVal") else
-                    literal[1].startswith('"') and literal[1].endswith('"'), "Malformed literal value")
-        elif kind in ("mdata", "proj"):
-            if kind == "proj":
-                name(args[0])
-                require(natural(args[1]), "Malformed projection index")
-            check(args[-1], depth)
-    require(not any(t in ("Lean.Expr.mvar", "Lean.Expr.fvar", "Lean.Level.mvar") for t in tokens),
-            "Metavariable/free variable in exported type")
-    check(tree, 0)
-    return {"nodes": nodes, "maximum_binder_depth": maximum, "sha256": sha(raw.encode())}
-
+            frames.extend([("close", wrappers),
+                           ("natural" if value.endswith(".natVal") else "string", None)])
+        elif task == "metadata":
+            # Metadata is not an Expr child; preserve its complete balanced text.
+            # take()/lex() still visits and checks every token inside it.
+            value = take()
+            if value in pairs:
+                pending = [pairs[value]]
+                while pending:
+                    value = take()
+                    if value in pairs:
+                        pending.append(pairs[value])
+                        require(len(pending) + len(frames) <= frame_limit,
+                                "Excessive metadata nesting")
+                    elif value in (")", "]", "}"):
+                        require(value == pending.pop(), "Unbalanced metadata representation")
+            else:
+                require(value not in (")", "]", "}", ","), "Malformed metadata argument")
+        elif task == "expr":
+            depth, bare = context
+            wrappers = opened()
+            require(bare or wrappers > 0, "Expected a grouped Expr argument")
+            value = take()
+            require(value.startswith("Lean.Expr."), "Expected a complete Lean.Expr constructor")
+            kind = value.removeprefix("Lean.Expr.")
+            require(kind in expr_kinds, "Unknown/open/malformed Expr: " + kind)
+            nodes += 1
+            maximum = max(maximum, depth)
+            if wrappers:
+                frames.append(("close", wrappers))
+            child = ("expr", (depth, False))
+            body = ("expr", (depth + 1, False))
+            if kind == "bvar":
+                frames.append(("bvar", depth))
+            elif kind == "sort":
+                frames.append(("level", False))
+            elif kind == "const":
+                frames.extend([("levels", None), ("name", None)])
+            elif kind == "app":
+                frames.extend([child, child])
+            elif kind in ("lam", "forallE"):
+                frames.extend([("binder", None), body, child, ("name", None)])
+            elif kind == "letE":
+                frames.extend([("boolean", None), body, child, child, ("name", None)])
+            elif kind == "lit":
+                frames.append(("literal", None))
+            elif kind == "mdata":
+                frames.extend([child, ("metadata", None)])
+            elif kind == "proj":
+                frames.extend([child, ("natural", None), ("name", None)])
+        else:
+            raise ValueError("Unknown internal syntax-validation frame")
+    require(lookahead is None, "Trailing data after complete raw type expression")
+    return {"nodes": nodes, "maximum_binder_depth": maximum, "sha256": digest.hexdigest(),
+            "tokens": token_count, "raw_bytes": raw_bytes, "maximum_pending_frames": maximum_frames}
 
 def audit_rows(data):
     rows = {kind: [] for kind in ("PUBLIC", "AXIOMS", "ORIGIN", "TOTAL")}
