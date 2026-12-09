@@ -1,0 +1,83 @@
+{
+  "scope": "Synthetic archive/transcript admission controls; not Lean proof or producer evidence",
+  "receiver_git_blob": "81151e7f289cd4f0dcfdf1daacc42c5420cbd42e",
+  "receiver_sha256": "8bb10cbf4d595717480aebf22ad23413c901a86893073dd5320af8ec165ac69e",
+  "results": [
+    {
+      "case": "valid bounded synthetic common-checkpoint container",
+      "result": "accepted format"
+    },
+    {
+      "case": "traversal name",
+      "result": "rejected as required",
+      "reason": "Unsafe archive or output name: runs/123/../../escape"
+    },
+    {
+      "case": "noncanonical name",
+      "result": "rejected as required",
+      "reason": "Unsafe archive or output name: runs//123/x"
+    },
+    {
+      "case": "duplicate member",
+      "result": "rejected as required",
+      "reason": "Non-regular or duplicate tar member"
+    },
+    {
+      "case": "symlink member",
+      "result": "rejected as required",
+      "reason": "Non-regular or duplicate tar member"
+    },
+    {
+      "case": "member body corruption",
+      "result": "rejected as required",
+      "reason": "Checkpoint member size/hash differs: runs/123/plan.json"
+    },
+    {
+      "case": "missing inventoried member",
+      "result": "rejected as required",
+      "reason": "Complete checkpoint member inventory differs"
+    },
+    {
+      "case": "unlisted member",
+      "result": "rejected as required",
+      "reason": "Unlisted checkpoint member"
+    },
+    {
+      "case": "complete synthetic six-origin/24-head/three-body transcript",
+      "result": "accepted format"
+    },
+    {
+      "case": "missing required public head",
+      "result": "rejected as required",
+      "reason": "Public-head inventory differs"
+    },
+    {
+      "case": "missing contract body",
+      "result": "rejected as required",
+      "reason": "Contract-body inventory differs"
+    },
+    {
+      "case": "forbidden recursive axiom",
+      "result": "rejected as required",
+      "reason": "Unknown actual owner or forbidden recursive axiom"
+    },
+    {
+      "case": "mismatched public/actual type",
+      "result": "rejected as required",
+      "reason": "Public type/origin differs from its exhaustive actual-origin audit row"
+    },
+    {
+      "case": "wrong actual-origin exported count",
+      "result": "rejected as required",
+      "reason": "Actual-origin declaration/private/exported counts differ"
+    },
+    {
+      "case": "wrong exhaustive total",
+      "result": "rejected as required",
+      "reason": "Exhaustive audit totals differ"
+    }
+  ],
+  "cases": 15,
+  "proof_compilation": false,
+  "network_execution": false
+}
