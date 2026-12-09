@@ -6,11 +6,11 @@ public import JainFirst.Unconditional.ContinuationEquationContinuity.Retained
 /-!
 # Actual equation-continuity predecessor to the complete paper phase contract
 
-Integration source pinned to continuation-equation PR134 commit
-05da16d29d15be9f2c6eaf62e405aadd1fa69b3c. This file is staged on the
-phase helper branch and is pending compilation against that actual
-dependency. It is not part of the ordinary phase roots before that
-dependency is integrated.
+This adapter was first prepared against continuation-equation PR134
+commit 05da16d29d15be9f2c6eaf62e405aadd1fa69b3c. The current immutable
+integration inventory pins its exact predecessor and source composition;
+full compilation and final contract acceptance remain pending. The
+adapter is separate from the ordinary primary phase contribution.
 
 The stronger native C1 predicate retains background and offset continuity.
 The adapter projects its native C0 witness from the same existing local
@@ -78,7 +78,7 @@ end NativeProjection
 section Compact
 
 variable {D : Type} [Fintype D]
-attribute [local instance] compactFramesJetProper
+attribute [local instance] assemblyJetProper
 
 variable {form : SmoothTwoForm (sphereProductModel D) (D → UnitSphere)}
   {K : ContinuationData form} {lower upper : ChordInterval → Set (D → UnitSphere)}
@@ -127,18 +127,18 @@ local notation "Target" => CobordismFixedBoundaryAmbient (D → UnitSphere)
 local notation "IM" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
     (sphereProductModel D))
-attribute [local instance] movingFramesFeatureBaseNormedGroup
-  movingFramesFeatureBaseNormedSpace movingFramesFeatureNormedSpace
-  movingFramesFeatureDerivativeNormedSpace movingFramesJetNormedSpace movingFramesJetProper
+attribute [local instance] movingAssemblyBaseNormedGroup
+  movingAssemblyBaseNormedSpace movingAssemblyFeatureNormedSpace
+  movingAssemblyFeatureDerivativeNormedSpace movingAssemblyJetNormedSpace movingAssemblyJetProper
   movingFramesTraceAtlas movingFramesTraceManifold
 variable {rW : ℝ} {hrW : 0 < rW} {W : NativeCylindricalTestWindow hrW}
   {forward : Bool}
 
-variable {form : SmoothTwoForm (IM) (Target)}
-  {K : ContinuationData form} {lower upper : ChordInterval → Set (Target)}
-  {lowerBrane upperBrane : ChordInterval → BraneData (IM) (Target)}
+variable {form : SmoothTwoForm (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {K : ContinuationData form} {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {lowerBrane upperBrane : ChordInterval → BraneData (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))}
   {δ : ℝ} {Pm Pp : StripData form}
-  {L₀m L₁m L₀p L₁p : Set (Target)}
+  {L₀m L₁m L₀p L₁p : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
   {Wm Wp : Type} [NormedAddCommGroup Wm] [NormedSpace ℝ Wm]
   [NormedAddCommGroup Wp] [NormedSpace ℝ Wp]
   {Cm : ∀ x : HamiltonianChord Pm L₀m L₁m, ChordFlowCoordinates Pm L₀m L₁m x.val Wm}
