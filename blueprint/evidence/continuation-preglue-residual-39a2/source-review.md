@@ -5,9 +5,9 @@ Reviewer: agent `/root/gap_scout`, session `39a2a626808e`.
 Action: `continuation-maps--breaking-preglue-error`, compared with the original
 action record preserved in `original-action.json`.
 
-Status: source review only. These findings do not certify Lean elaboration,
-dependency provenance, the exhaustive axiom audit, or acceptance of the action.
-Those checks are pending. The reviewer authored `Core.lean`, `Compact.lean` and
+Status: scoped source review, with final compiled-contract observations below.
+This report does not independently certify all cache/dependency provenance or
+constitute whole-contribution acceptance. The reviewer authored `Core.lean`, `Compact.lean` and
 `Moving.lean`; this report does **not** represent independent review of those
 three files.
 
@@ -51,8 +51,8 @@ neighborhood on which it is one, its support lies in the readout domain, the
 cutoff multiplication globalizes the smooth map, `opNorm_prod` gives the
 product norm of the derivative pair, and `fderivWithin_congr'` and
 `EventuallyEq.fderivWithin_eq_of_mem` identify the frozen and actual jets.
-No concrete API mismatch was found by this source inspection. Elaboration is
-still required.
+No concrete API mismatch was found by this source inspection. Fresh
+elaboration outcomes are recorded in the final receipt observations below.
 
 ## Original-weight suppliers
 
@@ -165,8 +165,8 @@ family also covers admissible families subsequently selected for continuity.
 `retainedPaperFrames` expression, rather than choosing a replacement family.
 
 No original-contract mismatch was identified in this independent source
-review of `Main.lean`. Kernel elaboration and executable audits remain
-necessary. The physical cancellation and splice estimates in the reviewer's
+review of `Main.lean`. Kernel and executable-audit observations appear below.
+The physical cancellation and splice estimates in the reviewer's
 own three modules require a different reviewer.
 
 ## Explicit thresholds and audit source
@@ -188,14 +188,14 @@ generated declarations, for recursive standard-three axiom checking.
 It prints public types and origin/axiom records, and also the bodies of the
 five contract definitions (`ResidualDecay`, the compact/moving/paper bounds,
 and `CentreEstimate`) so their actual quantifiers can be inspected. Five
-copied diagnostic messages were corrected to name the current lane. This is
-inspection of the gate's source, not a report that the gate has run
-successfully. Fresh exact-source execution and the final
-repository manifest attachment remain separate acceptance requirements.
+copied diagnostic messages were corrected to name the current lane. This
+paragraph records inspection of the gate's source. Its fresh execution is
+reported separately below; final repository attachment and independent
+whole-contribution acceptance remain separate requirements.
 
 No manuscript mismatch was found in the independently reviewed components.
 This statement is limited to the source components listed here and does not
-promote the original action from Open.
+itself determine the action's final status.
 
 ## Reviewed source snapshots
 
@@ -256,9 +256,8 @@ This does not strengthen any premise of the original paper statement.
 
 The authenticated hosted `5b234` packet was inspected for the final
 assembly: `Main.lean` at the hash below passed with stable inputs. The
-then-current consumer failed only those unused-instance lints. The revised
-consumer and exhaustive audit still require their fresh successful run;
-this source review does not itself constitute final acceptance.
+then-current consumer failed only those unused-instance lints; their
+subsequent successful repair is included in the final receipt below.
 
 SHA-256 values at this checkpoint:
 
@@ -275,3 +274,39 @@ SHA-256 values at this checkpoint:
 
 Subsequent source changes need review against this checkpoint; these hashes
 are source identifiers, not build receipts.
+
+## Final compiled-contract observations
+
+The retrieved hosted packet for proof checkpoint
+`f02f13163d0743de61a7ad85c40cfc55db97dc4c` was inspected through its
+`evidence/run/strict-results.json` and
+`evidence/run/logs/JainFirst.Unconditional.ContinuationPreglueResidual.Audit.log`.
+All twelve strict records pass,
+each records stable inputs and all six output companions, and the twelve
+recorded source hashes match the current checkout. The receipt correctly
+labels compiler results as still requiring independent audit review.
+
+The executed audit reports 243 actual-origin declarations across the eleven
+implementation modules: 119 exported and 124 private. It checks all 58
+required public heads, and the only reported recursive axioms are
+`propext`, `Classical.choice` and `Quot.sound`.
+
+The actual printed types of `paperResidualBounds` and
+`retainedPaperResidualBounds` were compared with the source review and the
+original action. They retain the original graph/end-family context and
+packet weight, quantify the original paper problem and supplied retained
+family, and expose no new coordinate-tail or residual-bound premise. The
+specialization uses the literal original `retainedPaperFrames` expression.
+
+The five actual printed contract bodies were also inspected. The compact
+and moving predicates quantify both signs and every matched pair. The
+paper predicate contains all nine original constructors and every family
+member. `ResidualDecay` fixes positive constants before the eventual neck
+bound, while `CentreEstimate` fixes an admissible threshold before all
+larger necks and all validity proofs. Both use exactly
+`(T.frames R hR).sectionMap 0`. The printed consumer types confirm the
+threshold extraction and the original `T.mono` transport.
+
+These observations support the reviewed Main/Consumer contract correspondence.
+They do not replace the fresh referee's whole-contribution acceptance, and
+they do not make this author an independent reviewer of Core/Compact/Moving.

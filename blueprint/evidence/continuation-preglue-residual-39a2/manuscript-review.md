@@ -14,6 +14,6 @@ The full chord may be time-dependent. The coordinate-jet bridge explicitly subtr
 
 ## Scope and review status
 
-Source construction is intended to work for every admissible original frame family, so a later permitted neck-continuous choice remains covered. Eight compact constructors and the selected moving constructor are all required by the consumer theorem. No phase-slice, inverse, correction, compactification or chain-map conclusion is claimed by this action.
+The freshly checked theorem works for every admissible original frame family, so a later permitted neck-continuous choice remains covered. Its actual printed dependent match contains the eight compact constructors and the selected moving constructor, with every stored member and both breaking signs. No phase-slice, inverse, correction, compactification or chain-map conclusion is claimed by this action.
 
-This source-level check found no manuscript mismatch requiring a paper amendment. Exact-source compilation and independent contract/evidence review are still required; this note does not promote the action.
+The complete source and actual printed-type/body review found no manuscript mismatch requiring a paper amendment. Proof `f02f13163d0743de61a7ad85c40cfc55db97dc4c` passed all twelve fresh roots in run `48248844443`, and the independent original-contract/evidence reviewer accepted this residual action after inspecting the authenticated original packet. See `independent-final-review.md`. The manuscript is unchanged because no mathematical correction was indicated by this work.

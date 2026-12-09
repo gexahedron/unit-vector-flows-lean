@@ -1,106 +1,111 @@
-# Original continuation preglue residual
+# Original continuation preglue residual — accepted
 
-Claim: `continuation-maps--breaking-preglue-error`, session `39a2a626808e`.
+This contribution closes exactly `continuation-maps--breaking-preglue-error`.
+The original statement and assumptions are preserved in `original-action.json`.
+The independent referee accepts proof `f02f13163d0743de61a7ad85c40cfc55db97dc4c`;
+see `independent-final-review.md` and `independent-final-evidence.json`.
 
-This contribution implements the restored centre residual estimate for the SAME original compact and moving continuation breaking families, both signs, at the retained positive weight. The intended estimate is `‖F_R(0)‖ ≤ C * exp(-κ R)` with constants chosen before the neck and `κ > 0`. The complete endpoint chords, original preglue, datum and admissible retained frame family remain fixed.
+## The proved statement
 
-The argument combines common end rates strictly above the original weight, physical splice-window defect estimates, compact readout/frame comparison and the literal weighted L4 norm. The expected rate is `(λ - δ)/2`, because the splice window is centered at `±R/2`. Every paper constructor must discharge the end-rate premises from its original packet.
+For every required original continuation problem, every member of its stored
+family, both breaking signs and every allowed matched breaking, the actual
+retained restored completed section satisfies
 
-## Checkpoint status
+```text
+exists κ > 0, exists C ≥ 0, exists R₀ ≥ T.start,
+  for every R ≥ R₀ and every hR : T.start ≤ R,
+    norm ((T.frames R hR).sectionMap 0) ≤ C * exp (-(κ * R)).
+```
 
-The additive files remain a source checkpoint. The first complete hosted check
-of proof commit `0ac9ed514b9c7d2f98629ae96fb9babfed430372`,
-[run 48236704589, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48236704589),
-restored source-qualified inherited dependencies and ran the unchanged common
-strict checker on fresh owned roots. `Window.lean`, `Frame.lean` and
-`EndJets.lean` passed. `Core.lean`, `Norm.lean`, `CoordinateJets.lean` and
-`Paper.lean` returned concrete elaboration diagnostics; their downstream
-modules and the exhaustive audit were blocked. The next source checkpoint
-repairs those diagnostics without changing the mathematical statements.
-This failed run is preserved as diagnostic evidence, not action acceptance.
+The norm is the original `StripLp 4` norm. The positive weight, full endpoint
+chords, selected problem, preglue, supplied retained frame family, and encoded
+phase/correction choices remain fixed. Constants may depend on the fixed
+breaking and family; they are chosen before the neck length. Only the
+admissible threshold needs to increase.
 
-The original weighted-window receipt remains saved as
-`window-strict-results.json`. Independent fresh local runs have also checked
-the frame and endpoint-rate modules, the actual Hamiltonian cancellation
-and uniform chart-bound module, and the full-chord coordinate-transfer
-module, with stable inputs and six companion outputs each. The first
-Compact check returned only concrete notation/derivative-expression
-elaboration errors; its reviewed repairs retain all mathematical statements. Exact-source success for every implementation root, executable
-exhaustive recursive axiom audit, same-family consumer checks, independent
-original-contract/manuscript review and final evidence review remain
-required. No blueprint status or paper statement is changed.
+`paperResidualBounds` applies to every supplied original `RetainedPaperFrames`.
+`retainedPaperResidualBounds` specializes it to the exact existing
+`retainedPaperFrames` choice. `ResidualDecay.centreEstimate` supplies the
+explicit nonvacuous threshold, and `ResidualDecay.mono` permits its increase
+while retaining the same sections and constants.
 
-The earlier released preglue-error lane reported unpublished partial files. Those files were not present in the available checkouts; this contribution starts from the published preglue, frames and end-jet interfaces. Peer implementations remain unchanged.
+## Complete original paper coverage
 
-## Complete source attachment
+The dependent match covers every original `PaperContinuation` constructor:
+`ordinary`, `compactPhysical`, `compactFinal`, `ordinaryToIncoming`,
+`incomingToOrdinary`, `selectedCompact`, `ordinaryToSelectedIncoming`,
+`selectedIncomingToOrdinary`, and `selectedMoving`. Every stored member is
+quantified. The selected moving branch includes both original directions;
+all compact and moving conclusions include both breaking signs.
 
-`Main.lean` now supplies `paperResidualBounds` for an arbitrary original `RetainedPaperFrames` value and `retainedPaperResidualBounds` for the existing published choice. Both theorems use only the original packet weight and original paper-problem parameters. `Consumer.lean` extracts the explicit admissible threshold of the recorded action and proves that a threshold increase preserves residual decay in the same sections.
+The final paper theorem takes the original geometric/problem parameters,
+`EndMembers`, test window and `OriginalPacketCylindricalWeight`. Its proof
+discharges endpoint-rate suppliers, raw coordinate tails, physical residual
+bounds and frame-norm estimates. None is added as a new final hypothesis.
 
-The unique contribution manifest lists eleven implementation origins and one exhaustive audit. The audit requires all 58 public theorem/definition heads at their actual module origins, inspects every originating private/generated declaration recursively for axioms, and prints complete types plus the bodies of the five contract definitions. Only `propext`, `Classical.choice` and `Quot.sound` are allowed. The audit is source code awaiting successful execution; its presence is not acceptance.
+## Mathematical argument
 
-Independent source reviews of the coordinate transfer, physical splice, frame comparison, original weight suppliers, all-nine attachment and threshold consumers found no contract mismatch. Their exact reviewed source digests are recorded separately. Final exact-source compilation and evidence review remain pending.
+1. The original packet weight supplies endpoint decay rates. For each fixed
+   matched breaking, their minimum gives a common rate λ strictly above the
+   same retained δ.
+2. Full-chord relative first jets transfer to the original inverse-flow
+   coordinates. The chord's time derivative is retained; no constant-chord
+   substitution is made.
+3. The actual Hamiltonian flow equation cancels the Hamiltonian term. A
+   fixed compact coordinate ball bounds the remaining coefficient, including
+   for the noncompact moving target.
+4. The original preglue has its physical defect supported in the literal
+   width-two window centered at either −R/2 or R/2. Only the autonomous
+   partner is translated. The defect is bounded by a fixed multiple of
+   exp(−λR/2), using the exact original collars and preglue certificates.
+5. The retained readout identity and its compact feature carrier give a
+   uniform bound for the actual centre frame. The restored section's
+   almost-everywhere identity transfers the physical estimate to its actual
+   weighted L4 norm.
+6. On either window, exp(δ|s|) ≤ exp(δ) exp(δR/2), and the window measure is
+   two. This yields κ = (λ−δ)/2 > 0, with fixed factors exp(δ) and 2^(1/4)
+   alongside the physical and frame constants.
 
-## Second complete diagnostic run
+## Exact validation
 
-[Run 48239230268](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48239230268)
-checked exact source `804bd3bfcb4e96560a10115512de775ca4e94565`. The five
-independent roots Window, Frame, Core, EndJets and CoordinateJets passed
-fresh strict compilation. Norm retained two expression-transport errors,
-Compact reached its first actual diagnostics, and Paper retained two
-namespace-presentation rewrite errors. The downstream four roots remained
-blocked. Original diagnostics are preserved under `diagnostic-804/`.
-Reviewed repairs use explicit equality transport and existing literal
-endpoint-track identities; no mathematical statement or premise changes.
-Complete compiler, exhaustive audit and independent original-artifact
-acceptance are still pending.
+[Hosted run 48248844443](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48248844443),
+attempt 1, job `148113938160`, checked the exact proof using controller
+`399abc9d6dca5c268b15f92975cb2b77b5c3da51`.
 
-The corrected original paper endpoint suppliers (`Paper.lean`, digest
-`8a5bd38ee35f08fbc8b3d7d666bf3d462347c4a84f02fefb0425d4e82acff972`)
-passed a fresh strict local check with stable inputs and all six companion
-outputs. The complete hosted check of `97ce4603fb819fc969990f275bb272518a6a677c`
-reached only two unused-tactic diagnostics in Compact; its mathematical
-statements elaborated, but strict compilation failed until those lint
-errors are repaired and rechecked. This remains partial progress.
+- All **12 owned roots passed freshly**, with warnings as errors, stable
+  source/import hashes and all **72 output companions**.
+- The inherited cache was source-qualified through the unchanged native
+  no-build/rehash gate: **3,084 project modules**, **40,092 companion records**,
+  and no cached owned outputs.
+- The exhaustive audit checked **243 actual-origin declarations** in all
+  **11 implementation origins**, including **124 private declarations**.
+- It required **58 public heads**: 45 theorems and 13 definitions, and printed
+  their complete types plus all five contract definition bodies.
+- Every recursive axiom dependency is among `propext`, `Classical.choice`
+  and `Quot.sound`.
 
-## Eight-root hosted checkpoint
+The independent reviewer corroborated provider metadata, ran the separate
+verifier directly on the untouched original ZIP, and read all 58 printed
+types and five bodies against the original contract and manuscript.
+The result has `mechanical_checks_passed: true` and no errors; the separate
+mathematical report accepts this original action.
 
-[Run 48242328084](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48242328084)
-checked exact source `b119f8847cc60d730bcfb54a83cc58eb34cc08ae`. Eight roots
-passed fresh strict checking: Window, Frame, Norm, Core, Compact, EndJets,
-CoordinateJets and Paper. Moving reached only missing identifier errors;
-its repair opens the original BraneData namespace and spells out the
-standard nonnegative-division lemma. Main, Consumer and Audit remain
-unverified. `diagnostic-b119/` preserves the bounded original diagnostic
-evidence. The independent whole-contract source review found no mismatch
-and correctly rejected the earlier failed packet; its report and verifier
-remain explicitly pending a successful complete original artifact.
+The original provider artifact is `16258454438`, 11,710,249 bytes, SHA-256
+`99c216b746d6330488417c00e2e4b48080676b5dae0c9d28c9b40a31ff463a9d`.
+Its exact bytes are preserved as consecutive binary parts. `REPLAY.md`
+explains reconstruction and independent evidence checks. Earlier failed
+checkpoints remain diagnostic; no missing success receipt is filled from a
+different run.
 
-## Nine-root hosted checkpoint
+## Manuscript and remaining scope
 
-[Run 48244323802](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48244323802)
-checked exact source `8a43a9a3d150649dc636e93790e9895efd23fc7b`. All nine
-supporting implementation roots passed together, including both retained
-breaking estimates in Moving. Main reached first actual elaboration; its
-repair qualifies `Floer.closedStrip` and expands the original moving model
-and target in the variable declarations. The nine final paper cases,
-retained families, original weight and all conclusions remain unchanged.
-The bounded original packet is preserved under `diagnostic-8a43/`.
-Consumer and Audit have not yet passed. Independent complete source review
-continues to find no manuscript or original-contract mismatch; final
-compiler/audit/original-artifact acceptance remains pending.
+The manuscript alignment and complete original-contract reviews found no
+mismatch requiring a paper amendment. This fills the quantitative residual
+estimate used by the paper's continuation construction in §3, using the
+original fixed common weight.
 
-## Ten-root hosted checkpoint
-
-[Run 48246471134](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48246471134)
-checked exact source `5b234e24444658770fbecf57268788764d5467c2`. Main and
-all nine supporting roots passed fresh strict checking, with stable inputs
-and all sixty compiled companions. Thus the original all-nine paper theorem
-has a genuine compiler pass. Consumer failed only the unused-section-instance
-linter for `I.Boundaryless` and `FiniteDimensional ℝ A`; the repair removes
-those unnecessary declarations while leaving both conclusions and proof
-bodies unchanged. It strengthens the generic corollaries and preserves the
-original application. Warnings as errors and every audit gate remain enabled.
-The original provider ZIP digest is
-`a87df23dbe459521d154924895273919c40846982e9539fa67e58bef17b9bda1`.
-The exhaustive Audit was blocked; complete twelve-root and independent
-original-artifact acceptance are still pending.
+The action retains its seven original prerequisites. Global prerequisite
+selection, neck continuity, inverse operators, correction families, gluing
+solutions, orientations and counting identities remain separate actions.
+Existing peer sources and ownership are preserved; the downstream coherent
+correction-family action is not promoted by this contribution.

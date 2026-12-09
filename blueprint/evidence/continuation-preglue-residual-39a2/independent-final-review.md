@@ -1,12 +1,19 @@
 # Independent original-contract and evidence review
 
-**Status: PENDING — no acceptance conclusion.**
+**Status: ACCEPTED for the original action at proof commit
+`f02f13163d0743de61a7ad85c40cfc55db97dc4c`.**
+
+Final review completed on 2026-12-09 UTC. The complete original hosted
+packet passed the independent executable review, and all 58 printed full
+types and five printed contract bodies were personally inspected against
+the original action, inherited interfaces, and manuscript. The acceptance
+is specific to the snapshot and conditional boundaries recorded below.
 
 This review concerns only `continuation-maps--breaking-preglue-error`, whose
 verbatim starting contract is in `original-action.json`. It does not promote
 the action or certify any other continuation construction. The reviewer did
-not author the implementation and is editing only this report and the
-separate executable evidence reviewer.
+not author the implementation and is editing only this report, the
+separate executable evidence reviewer, and its independent result file.
 
 ## Review target and evidence boundary
 
@@ -16,15 +23,29 @@ its one audit root. The initial source inspected is proof commit
 `804bd3bfcb4e96560a10115512de775ca4e94565`, with the separately reviewed local
 `Compact.lean` repair whose SHA-256 is
 `e69932fd17ba1d3bceaff36a21a6aee688abc321077e1bef830674e6d9b310a4`.
-This mixed local inspection is not evidence for a single compiled snapshot.
-The final reviewed proof and controller commits must be recorded below once
-complete original hosted evidence is available.
+That initial mixed local inspection was not evidence for a single compiled
+snapshot. The final accepted snapshot is now bound to the following complete
+hosted run; the later repair history remains recorded below.
+
+| Binding | Accepted value |
+| --- | --- |
+| Proof commit | `f02f13163d0743de61a7ad85c40cfc55db97dc4c` |
+| Proof tree | `a5aca1d2b5dee986f2672cae2fd6166b4bff7cb3` |
+| Controller commit | `399abc9d6dca5c268b15f92975cb2b77b5c3da51` |
+| Controller tree | `3a799b9a7d124e4a992bede7134f0cfdd6a08106` |
+| Provider run / attempt | `48248844443` / `1` |
+| Provider strict job | `148113938160` |
+| Provider artifact | `16258454438`, `continuation-residual-raw-39a2-1` |
+| Original ZIP bytes | `11710249` |
+| Provider ZIP SHA-256 | `99c216b746d6330488417c00e2e4b48080676b5dae0c9d28c9b40a31ff463a9d` |
+| Inner evidence archive SHA-256 | `8d4cc13e99b3caf5e200a559e47158f00057c55649028356e97a893ec76c0140` |
+| Verbatim original-action SHA-256 | `dcf3a1cbffa2da455e3dedb27dbfa8b2520b8cc146851fc048fc277aa13b6c93` |
 
 The earlier run `48236704589` is diagnostic only: some roots failed and
 downstream roots were blocked. No partial compiler receipt, source review,
 cache hit, transport authentication, or success flag closes the action.
 
-## Original contract checks in progress
+## Original contract review
 
 The original action requires the L4 norm of the value at zero of the
 retained restored completed continuation equation to decay exponentially,
@@ -159,7 +180,8 @@ weight consumes `δ R/2`, with a fixed factor `exp δ`. The resulting rate is
 `κ = (rate - δ)/2 > 0`, and the L4 volume factor is `2^(1/4)`. These constants
 are chosen before R. The inherited preglue theorem supplies exact zero
 residual off the splice. This establishes the intended analytic estimate
-at source level, subject to complete exact-source elaboration and audit.
+at source level. The final exact-source elaboration and audit described below
+now verify the complete implementation together.
 
 ### Manuscript and conditional boundaries
 
@@ -180,13 +202,14 @@ of all such data, gluing existence, inverses, neck continuity, regularity,
 orientations, or counting identities. Those conditional boundaries must
 remain visible when the action is summarized.
 
-**Source assessment:** no mismatch with the original residual contract has
-been found in the complete implementation sources and inherited interfaces
-inspected. This is not yet a conclusion about a successfully elaborated
-final snapshot: full printed types and all five printed definition bodies
-remain to be checked in the complete original hosted Audit transcript.
+**Source and elaborated-contract assessment:** no mismatch with the original
+residual contract was found in the complete implementation sources,
+inherited interfaces, all 58 actual printed full types, or the five actual
+printed definition bodies. The final transcript preserves the same
+quantifiers and witnesses inspected in source; it supplies no new residual
+or rate premise at the paper-level theorem.
 
-## Required final evidence
+## Evidence acceptance criteria
 
 Final acceptance requires independently authenticated provider artifact
 metadata and digest, exact proof/controller/configuration bindings, the
@@ -347,8 +370,129 @@ analytic step has been assumed or weakened. The original paper specialization
 is retained. The linter and warnings-as-errors gate remain enabled. This
 source assessment still awaits a complete fresh check and Audit transcript.
 
+## Complete original hosted evidence review
+
+I independently re-fetched the provider artifact list, strict jobs, and
+workflow runs for the exact controller commit using authenticated GitHub
+access. The live artifact response binds the same repository ID
+`1477884363`, run, controller SHA, artifact ID, byte size, and SHA-256 stated
+above. The independently fetched run and job report completion and success;
+every exposed strict-job step succeeded, including native qualification,
+the unchanged common owned check, packaging, and upload. The connector's run
+and job views normalize some fields. The full provider JSON supplied with
+the packet is also checked by the executable reviewer, while the independent
+live responses corroborate every corresponding field they expose.
+
+The executable reviewer was run directly on the untouched original
+`/home/agent/jain-39a2/cache-recovery/hosted-f02f.zip`, with the full provider
+metadata, exact proof and controller commits, run and attempt, and original
+extracted tree supplied explicitly. It returned exit code **0**,
+`mechanical_checks_passed: true`, and an empty error list. Transport,
+provider binding, committed source binding, provenance, inherited cache
+qualification, fresh owned checks, and exhaustive Audit reconciliation all
+passed. The separate result is `independent-final-evidence.json`; neither
+the original ZIP nor its extracted evidence was transformed or edited.
+
+The verifier used for this decision has SHA-256
+`ca09e825471032512ffc6a11bf67642c24f61ba9fbd4a9e538fc130703a71c6f`.
+The independent result file has SHA-256
+`663f2c3fa39f53db9484b59a2a3082ef64a47e00c0eaa04764386f3f3b7c45e8`.
+The result intentionally leaves mathematical acceptance to this separate
+human-readable review; its successful mechanical status alone is not the
+decision.
+
+All 120 inventoried inner files match their original archive bytes. All
+3,084 inherited project source blobs agree with the exact proof and the
+reviewed unchanged baseline, and the 40,092 borrowed companion records pass
+the source-qualified native closure and stability checks. The native command
+uses the seven original declared roots with `--no-build`, `--rehash`, and
+warnings as errors. No owned companion was borrowed from that namespace.
+The common checker, worker gate, pinned toolchain/configuration, native
+helper, and Audit source are unchanged. The controller and workflow differ
+from their independently pinned normalized versions only in the exact proof
+SHA. These are provenance and native-cache checks, subject to the binary
+replay boundary stated earlier in this report.
+
+Every owned implementation root and Audit was freshly checked successfully
+in this one run. Sources and imports remain stable across each check, and
+owned dependencies use the preceding fresh outputs. Each of the twelve
+roots has all six output companions: `.olean`, `.olean.private`,
+`.olean.server`, `.ilean`, `.ir`, and `.ir.sig`, for 72 fresh companions.
+Earlier diagnostic runs contribute no missing success receipt to this
+acceptance.
+
+### Complete printed-type and recursive Audit inspection
+
+I read all 58 complete `PUBLIC` type strings and all five complete `CONTRACT`
+body strings from the original Audit log. The executable reviewer separately
+checks the exact required-name inventory, absence of omitted output, actual
+origin and declaration kind, type/body fingerprint links, every recursive
+axiom row, and all per-origin/global cross-counts. The following table records
+the full inspected public-type coverage alongside the reconciled declaration
+counts; required heads are a subset of the full actual-origin audit.
+
+| Implementation origin | Full types inspected | Actual declarations | Private | Exported |
+| --- | ---: | ---: | ---: | ---: |
+| Window | 8 | 17 | 7 | 10 |
+| Frame | 2 | 4 | 2 | 2 |
+| Norm | 4 | 11 | 6 | 5 |
+| Core | 4 | 12 | 8 | 4 |
+| Compact | 9 | 22 | 12 | 10 |
+| Moving | 2 | 8 | 5 | 3 |
+| EndJets | 5 | 5 | 0 | 5 |
+| CoordinateJets | 3 | 10 | 7 | 3 |
+| Paper | 8 | 49 | 31 | 18 |
+| Main | 10 | 89 | 42 | 47 |
+| Consumer | 3 | 16 | 4 | 12 |
+| **Total** | **58** | **243** | **124** | **119** |
+
+The 58 required heads consist of 45 theorems and 13 definitions. All 243
+actual-origin declarations, including every private and generated
+declaration, have recursive axiom dependencies contained in exactly the
+allowed set `{propext, Classical.choice, Quot.sound}`. The union is that
+same set; there is no additional axiom or omitted implementation origin.
+
+The five body inspections establish the points a success flag or bare
+theorem name could not establish:
+
+| Printed definition body | Directly inspected mathematical content |
+| --- | --- |
+| `ResidualDecay` | The supplied `T` remains fixed; `∃ κ > 0, ∃ C > 0` precedes eventual real neck length, followed by every admissibility proof and the actual `sectionMap 0` norm. |
+| `CompactResidualBounds` | Both signs quantify every full outer path, matched pair of chords, continuation component, and ordinary strip, and apply the estimate to exactly `T.negative` or `T.positive`. |
+| `MovingResidualBounds` | The same two complete breaking quantifiers apply on the original moving ambient target, using the supplied window, direction, tracks, and retained family. |
+| `PaperResidualBounds` | The dependent match explicitly contains all nine original constructors and quantifies every member of each stored family; the selected moving branch retains its original stage, edge exclusion, parameters, and direction. |
+| `CentreEstimate` | `∃ κ > 0, ∃ C ≥ 0, ∃ R₀ ≥ T.start` precedes every `R ≥ R₀`; the same retained `sectionMap 0` is bounded for every admissibility proof. |
+
+The final printed type of `paperResidualBounds` takes only the original
+geometric/problem parameters, `EndMembers`, test window, and
+`OriginalPacketCylindricalWeight`, then quantifies every original problem
+and every supplied original `RetainedPaperFrames`. The printed type of
+`retainedPaperResidualBounds` applies it to the exact inherited
+`retainedPaperFrames` choice using the nonnegative weight proof derived
+from that original packet. The printed consumer types add no ambient
+boundaryless or finite-dimensional-target premise after the unused-instance
+repair. Applying `ResidualDecay.centreEstimate` to each breaking gives the
+literal original L4 centre estimate with a nonvacuous threshold. Applying
+`ResidualDecay.mono` changes only the threshold of the same family.
+
 ## Final determination
 
-Pending complete authenticated original hosted evidence and completion of
-the independent source/manuscript/contract review. No status change is
-authorized by this draft.
+**Accept `continuation-maps--breaking-preglue-error` at proof
+`f02f13163d0743de61a7ad85c40cfc55db97dc4c`, checked by controller
+`399abc9d6dca5c268b15f92975cb2b77b5c3da51` in run `48248844443`, attempt 1.**
+
+The original action's restored L4 centre residual estimate holds for every
+allowed breaking in every one of the nine original `PaperContinuation`
+constructors and both breaking signs. It retains the original positive
+weight, selected equations, full endpoint paths, preglues, frame family,
+and the phase/correction choices encoded there. The rate and bound are
+chosen before neck length, and only the threshold need increase. No new
+residual/rate hypothesis, witness reselection, or vacuous admissibility
+condition has been introduced.
+
+This accepts the residual action with its original inherited prerequisites.
+It does not prove a global selection of all prerequisite data, a gluing
+solution, an inverse, neck continuity, regularity, orientations, or a
+counting identity. No implementation, controller, source-selection,
+coordination, or blueprint status file was edited by this reviewer. Any
+later source or gate change requires review of that changed snapshot.
