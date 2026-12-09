@@ -1,9 +1,9 @@
 module
 
 public import JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHStateIndex
-public import JainFirst.Unconditional.ContinuationActualIndex.FiniteTranslatedSelectedHEndPackage
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.NonnegativeEndPackage
 
-/-! Apply the positive finite-neck state-index reduction to the actual selected
+/-! Apply the nonnegative finite-neck state-index reduction to the actual selected
 relative family at the original packet weight. The exact two selected comparison
 families, parameters, full chords and relative directions determine the datum.
 Its end jets and both spectral tests are derived from that same packet; they
@@ -22,6 +22,7 @@ open Floer Floer.V4 Analysis NativeInterface NativeInterface.V2 GraphTrace
   NativeCylindricalGraph GraphCoefficients.NativeVertexSupport NativeCylindricalCommonWeightPicker
   NativeRelativeContinuationMoving NativeSelectedContinuationSection
   JainFirst.Unconditional.ContinuationData JainFirst.Unconditional.ContinuationEndJets
+  JainFirst.Unconditional.ContinuationRemovable
   JainFirst.Unconditional.CylindricalEndData JainFirst.Unconditional.CylindricalEndData.Boundary
   JainFirst.Unconditional.CylindricalAlignedMembers
   JainFirst.Unconditional.ContinuationActualIndex
@@ -94,7 +95,7 @@ theorem finiteH_stateIndex_of_originalPacketWeight
     (he : edge ∉ s) {forward : Bool}
     (Kfirst : Family Ggraph φ edge hRef Up hUp hR WB s axes A forward)
     (Ksecond : Family Ggraph φ edge hRef Up hUp hR WB s axes A (!forward))
-    (bfirst bsecond : HilbertParameters) {T : ℝ} (hT : 0 < T)
+    (bfirst bsecond : HilbertParameters) {T : ℝ} (hT : 0 ≤ T)
     (c : HilbertParameters × HilbertParameters)
     {input output : HamiltonianChord A
       (movingLowerTrack Ggraph edge hRef Up hUp WB axes forward chordStart)
@@ -171,7 +172,7 @@ theorem finiteH_stateIndex_of_originalPacketWeight
   let lo := lowerBrane Ggraph φ edge P (contDiff_movingProfile_at_boundary WB forward chordStart)
   let hi := upperBrane edge hR s
   obtain ⟨_hNeg,_hPos,hEndBranes,hEnds,hJets⟩ :=
-    finiteTranslatedSelectedH_endPackage_of_originalPacketWeight hQ W s p b
+    finiteTranslatedSelectedH_endPackage_of_originalPacketWeight_nonnegative hQ W s p b
       ordinaryAxes Hbase aL hPacket he Kfirst Ksecond bfirst bsecond hT c u
   obtain ⟨gIn,gOut,_hInMap,_hOutMap,hIn,hOut,_hInConst,_hOutConst,
     gapIn,gapOut,hAdIn,hAdOut,hSpecIn,hSpecOut⟩ := hEnds

@@ -3,20 +3,20 @@ module
 public import JainFirst.Unconditional.ContinuationActualIndex.FiniteHNormalizedAnalyticPacket
 public import JainFirst.Unconditional.ContinuationActualIndex.FiniteHFixedFredholmOperatorInputs
 public import JainFirst.Unconditional.ContinuationActualIndex.FiniteHFixedCompactPrincipalReadback
-public import JainFirst.Unconditional.ContinuationActualIndex.FiniteHFixedTraceAndCoefficientRate
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.NonnegativeRates
 public import JainFirst.Unconditional.ContinuationActualIndex.FiniteHFixedRawTracePlanesLagrangian
 public import JainFirst.Unconditional.ContinuationActualIndex.FiniteHFrozenEndCancellation
 public import JainFirst.Unconditional.ContinuationActualIndex.FiniteHFrozenCompactFace
 public import JainFirst.Unconditional.ContinuationActualIndex.FiniteHFrozenSignedSpectrum
 
-/-! Construct the analytic index input for one original positive finite-neck
+/-! Construct the analytic index input for one original nonnegative finite-neck
 relative continuation state. Every coefficient, frozen end and trace is read
 from the supplied physical tube and the same certified inverse-centre frame.
 The native state derivative is retained through its literal weighted symbol.
 
-This is the positive finite-neck analytic reduction. It does not construct the
+This is the nonnegative finite-neck analytic reduction, including zero neck. It does not construct the
 relative family, identify this chart with a separately selected native chart,
-calibrate an absolute Maslov index, or handle nonpositive neck parameters. -/
+calibrate an absolute Maslov index, or handle negative neck parameters. -/
 
 @[expose] public noncomputable section
 
@@ -79,13 +79,13 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
 the original finite-H physical section. No coefficient convergence, frozen
 cancellation, principal identification, trace projector, Fredholm, index, or
 analytic-input record is assumed. The original tube, background, end spectra,
-certified frame and positive weight are retained. The hypothesis `0 < T` is
-the scope of the existing finite-neck physical-tail constructions. -/
+certified frame and positive weight are retained. The hypothesis `0 ≤ T` retains the zero-neck member through the
+nonnegative physical-tail constructions. -/
 theorem finiteH_stateIndex_of_originalGeometry
     {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR) (forward : Bool)
     {A : StripData ωE} {O K : Set Target}
     (Kplus Kminus : AdmissibleContinuationFamily (ContinuationData.ofStripData A) A A O K)
-    (bplus bminus : HilbertParameters) {T : ℝ} (hT : 0 < T)
+    (bplus bminus : HilbertParameters) {T : ℝ} (hT : 0 ≤ T)
     (c : HilbertParameters × HilbertParameters) (hZero : ∀ t x, A.hamiltonian (t,x) = 0)
     {lower upper : ChordInterval → Set Target} {input output : C(ChordInterval, Target)}
     (u : ContinuationStrip (translatedData Kplus Kminus bplus bminus T c)
@@ -171,7 +171,7 @@ theorem finiteH_stateIndex_of_originalGeometry
     (u.atOutput t).symm.trans ((hStationary false t).trans (u.atOutput chordStart))
   obtain ⟨T₀,T₁,Td,hT₀,hT₁,hTd,hMat⟩ := hRot
   obtain ⟨rPos,rNeg,_hPos,_hNeg,_hδPos,_hδNeg,_hJetsPos,_hJetsNeg,hχ,hProfiles⟩ :=
-    finiteH_fixedFeatureTailRate_of_originalSignedJets W forward hT cClock hc τ hτ u
+    finiteH_fixedFeatureTailRate_of_originalSignedJets_nonnegative W forward hT cClock hc τ hτ u
       hJets hIn hOut v hvRead F T₀ T₁ Td hT₀ hT₁ hTd hMat
   obtain ⟨J,hCompatible,hPhysical,hSmooth,hPrincipal⟩ :=
     finiteH_fixedCompactPrincipal_readback W forward T cClock τ hτ D₀ hω u v hvRead F hRot C
@@ -183,7 +183,7 @@ theorem finiteH_stateIndex_of_originalGeometry
     rw [hc, show (chordParameter z.2 : ℝ) = z.2 from
       congrArg Subtype.val (projIcc_of_mem zero_le_one _hz)]
   obtain ⟨hG,hZ,M₀,hΨ,hDerivative,hDerivativeEq,hSymbol,hPotential,_hBound,hResidual⟩ :=
-    finiteH_fixedCartesian_sameIndexData Kplus Kminus bplus bminus hT.le c u S hMap hω incl
+    finiteH_fixedCartesian_sameIndexData Kplus Kminus bplus bminus hT c u S hMap hω incl
       normalize hOa hN hiOa hleft q (contDiff_continuationPhysicalReadout W C.readout_smooth)
       (Prod.fst : Feature → Point) contDiff_fst χ hχ hClock hRead tag bg U hU hBgJet hBg Jp
       hDomain hPrincipal
@@ -192,7 +192,7 @@ theorem finiteH_stateIndex_of_originalGeometry
   let MEnd (d : Bool) := finiteH_frozenZeroCoefficientPair q Ja H tag forward d T v F
   obtain ⟨rXP,rXN,rCP,rCN,hXP,hXN,hCP,hCN,X,XE,hXs,hP,hQ,hXi,hXEi,
       hδ,hr,hδr,hXRate,hCoefficientRate⟩ :=
-    finiteH_fixedTraceAndCoefficientRate_of_originalSignedJets W forward hT cClock hc τ hτ hω u
+    finiteH_fixedTraceAndCoefficientRate_of_originalSignedJets_nonnegative W forward hT cClock hc τ hτ hω u
       (hWeight false).1.le hJets hIn hOut v hvRead F j₀ j₁ hv₀ hv₁ C S hPlanes
       normalize hOa hN tag bg U hBg Jp T₀ T₁ Td hT₀ hT₁ hTd hMat hBgJet hDomain hPrincipal
   let r := min (min rXP rXN) (min rCP rCN)
@@ -205,7 +205,7 @@ theorem finiteH_stateIndex_of_originalGeometry
     (hProfiles d).1.1 t
   have hFrozenSmooth (d : Bool) : ContDiffOn ℝ ∞
       (finiteH_frozenPhysicalFeature forward d T v F ∘ Prod.snd) Zcl := (hProfiles d).2.1
-  have hCancel := finiteH_frozenNativePair_cancels W forward Kplus Kminus bplus bminus hT.le c
+  have hCancel := finiteH_frozenNativePair_cancels W forward Kplus Kminus bplus bminus hT c
     hZero u hIn hOut hω cClock hc τ hτ v hvRead F hRot C normalize hOa hN hiOa tag
     hMatFace hFrozenSmooth
   have hEndPoint (d : Bool) : (if d then input else output) chordStart =
