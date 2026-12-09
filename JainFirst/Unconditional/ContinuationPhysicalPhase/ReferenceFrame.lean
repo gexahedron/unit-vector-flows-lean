@@ -21,7 +21,7 @@ weighted translation vector or phase-normalization law is assumed.
 @[expose] public noncomputable section
 
 open Function Manifold MeasureTheory Metric Set TauCeti
-open scoped ContDiff ENNReal Manifold Topology
+open scoped ContDiff ENNReal Manifold Topology ZeroAtInfty
 
 namespace JainFirst.Unconditional.ContinuationPhysicalPhase
 
@@ -67,7 +67,7 @@ theorem contDiffOn_referenceTubeAmbientVertical :
       (fun p : Point × E ↦ fderiv ℝ (fun x : E ↦ i (S.tube (p.1, x))) p.2)
       (openStrip ×ˢ ball 0 S.radius) := by
     simpa using ContDiffOn.fderiv_right (f := fun z x ↦ i (S.tube (z, x)))
-      (n := ∞) isOpen_ball (by simpa only [Function.uncurry] using ht)
+      (n := ∞) isOpen_ball (by simpa [Function.uncurry] using ht)
   exact hd.comp (contDiffOn_id.prodMk contDiffOn_const)
     (fun z hz ↦ ⟨hz, mem_ball_self S.radius_pos⟩)
 
@@ -189,7 +189,7 @@ theorem contDiffOn_shifted_reference_longitudinal
         (mfderiv IP I (stripMap u.map) z (1, 0))) U :=
   contDiffOn_reference_longitudinal S i u hUi (fun z ↦ (z.1 + r, z.2))
     ((contDiffOn_fst.add contDiffOn_const).prodMk contDiffOn_snd)
-    (fun z hz ↦ hUi hz) hcentre
+    (fun z hz ↦ by change z ∈ openStrip; exact hUi hz) hcentre
 
 end Reference
 
