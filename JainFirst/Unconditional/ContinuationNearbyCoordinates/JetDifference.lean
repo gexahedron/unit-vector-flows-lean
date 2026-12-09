@@ -2,7 +2,6 @@ module
 
 public import JainFirst.Native.StripAnalysis.DifferenceDecay
 public import JainFirst.Native.StripAnalysis.DecayingMembership
-public import JainFirst.Unconditional.ContinuationEndJets.Interfaces
 
 /-!
 # Actual same-end ambient differences at the retained weight
@@ -20,7 +19,6 @@ open scoped ContDiff ENNReal Manifold
 namespace JainFirst.Unconditional.ContinuationNearbyCoordinates
 
 open JainFirst.Floer JainFirst.Native.StripAnalysis
-  JainFirst.Unconditional.ContinuationEndJets
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -50,7 +48,7 @@ theorem AmbientTailJets.mono_rate {f e : Point → A} {out : Bool} {r r' : ℝ}
   refine ⟨C, R, hC, hR, fun z hz hs ↦ (hB z hz hs).trans ?_⟩
   apply mul_le_mul_of_nonneg_left _ hC
   apply Real.exp_le_exp.mpr
-  nlinarith [abs_nonneg z.1]
+  exact mul_le_mul_of_nonneg_right (neg_le_neg hr) (abs_nonneg z.1)
 
 /-- The literal exterior formula transfers every derivative estimate.
 Only the threshold changes, and no seam equation is assumed. -/
@@ -113,37 +111,5 @@ theorem memLp_difference_of_common_profile_jets
   exact (max_le hv (max_le (hds.trans hL) (hdt.trans hL))).trans
     (by simpa only [neg_mul] using hB z hz hR)
 
-section NativeContinuation
-
-variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {form : SmoothTwoForm I M} [FiniteDimensional ℝ A]
-  {K : ContinuationData form} {lower upper : ChordInterval → Set M}
-  {input output : C(ChordInterval, M)}
-
-/-- Read the published continuation end jets in a fixed smooth ambient
-embedding, using one rate above the same retained weight on both ends. -/
-theorem ambientTailJets_of_continuationFullEndJets
-    (v : ContinuationStrip K lower upper input output) {δ : ℝ}
-    (hv : ContinuationStripFullEndJets v δ)
-    (i : M → A) (hi : ContMDiff I 𝓘(ℝ, A) ∞ i) :
-    ∃ rate > δ, ∀ out,
-      AmbientTailJets (i ∘ stripMap v.map)
-        (fun z : Point ↦ i ((if out then output else input) (chordParameter z.2))) out rate := by
-  obtain ⟨rp, rn, _, _, hδp, hδn, hp, hn, _⟩ := hv
-  refine ⟨min rp rn, lt_min hδp hδn, ?_⟩
-  intro out
-  cases out
-  · apply AmbientTailJets.mono_rate (r := rp) _ (min_le_left _ _)
-    intro k
-    obtain ⟨C, R, hC, hR, hB⟩ := hp.1 i hi k
-    exact ⟨C, R, hC, hR, fun z hz hs ↦ hB z.1 z.2 hz hs⟩
-  · apply AmbientTailJets.mono_rate (r := rn) _ (min_le_right _ _)
-    intro k
-    obtain ⟨C, R, hC, hR, hB⟩ := hn.1 i hi k
-    exact ⟨C, R, hC, hR, fun z hz hs ↦ hB z.1 z.2 hz hs⟩
-
-end NativeContinuation
 
 end JainFirst.Unconditional.ContinuationNearbyCoordinates

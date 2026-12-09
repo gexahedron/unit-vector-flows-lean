@@ -1,8 +1,9 @@
 module
 
 public import JainFirst.Native.StripAnalysis.CoordinateJetControl
-public import JainFirst.Floer.V4.PairExistence.SpatialStripClassicalEquation
+public import JainFirst.Floer.V4.PairExistence.SpatialStripDecayingState
 import all JainFirst.Floer.V4.PairExistence.SpatialStripTube
+import all JainFirst.Floer.V4.PairExistence.StationaryStripRepresentatives
 
 /-!
 # Weighted recovery in the same continuation tube
@@ -21,7 +22,7 @@ open scoped BoundedContinuousFunction ContDiff ENNReal Manifold
 namespace JainFirst.Unconditional.ContinuationNearbyCoordinates
 
 open JainFirst.Floer JainFirst.Floer.V4 JainFirst.NativeInterface.V2
-  JainFirst.Native.StripAnalysis
+  JainFirst.Native.StripAnalysis JainFirst.StripGluing.Sobolev
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -42,7 +43,7 @@ variable {X H M : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
 The smooth representative has the given literal coordinate values everywhere
 on the closed strip, and the bound concerns its continuous values only. -/
 theorem exists_weighted_state_of_coordinates
-    (T : SpatialStripTube I (M := M) δ planes) (hδ : 0 ≤ δ)
+    (T : SpatialStripTube I (M := M) δ planes) (_hδ : 0 ≤ δ)
     (w : C(ChordInterval × ChordInterval, M)) (ξ : Point → X)
     (hξ : ContDiffOn ℝ ∞ ξ Floer.closedStrip)
     (hplanes : ∀ s : ℝ, ξ (s, 0) ∈ planes false s ∧ ξ (s, 1) ∈ planes true s)
@@ -67,9 +68,9 @@ theorem exists_weighted_state_of_coordinates
     rw [T.region_eq_fullBoundedValue_preimage]
     change T.fullBoundedValue b ∈ ball (0 : (Point →ᵇ X)) T.radius
     exact mem_ball_zero_iff.mpr (hbValue.trans_lt hηr)
-  have hbCore : b ∈ T.core :=
-    T.mem_core_of_fullBoundedValue_contDiffOn hδ hbRegion
-      (hξ.congr (fun z hz ↦ T.fullBoundedValue_smooth ξ b hξ hbJet hz))
+  have hbCore : b ∈ T.core := by
+    change b ∈ T.valueTube.region ∩ range (representedInclusion δ planes)
+    exact ⟨hbRegion, ⟨⟨(ξ, b), hξ, hbJet⟩, rfl⟩⟩
   exact ⟨b, hbRegion, hbCore,
     T.map_eq_of_smooth_representative b hbRegion ξ hξ hbJet w hmap,
     hbValue, fun z hz ↦ T.fullBoundedValue_smooth ξ b hξ hbJet hz⟩

@@ -99,4 +99,31 @@ theorem continuationPhysicalReadout_actual_frame
       mfderiv IM 𝓘(ℝ, Amb) incl (d x) (de (e v))
     rw [DFunLike.congr_fun hde]
 
+/-- The retained moving coefficients carry the required actual physical
+centre and tangent data, through their original base readout and gauge. -/
+theorem moving_actualReadout_of_fixedCoefficients
+    (A : FixedCoefficients incl Feature)
+    (readout : Base × Fibre → Amb) (hreadout : ContDiff ℝ ∞ readout)
+    (hread : A.readout = continuationPhysicalReadout W readout)
+    (hframe : ∀ f, A.frameFeature f = f.2.2)
+    (hcentre : ∀ f ∈ A.featureSet, readout (f.2.2, 0) = f.2.2.2.1 ∧
+      (fderiv ℝ readout (f.2.2, 0)).comp (ContinuousLinearMap.inr ℝ Base Fibre) =
+        f.2.2.2.2) :
+    ∀ f ∈ A.featureSet, ∃ y : Target, A.readout (f, 0) = incl y ∧
+      ∃ e : Fibre ≃L[ℝ] TangentSpace IM y,
+        fiberDerivative A.readout (f, 0) =
+          (mfderiv IM 𝓘(ℝ, Amb) incl y).comp e.toContinuousLinearMap := by
+  intro f hf
+  obtain ⟨x, hx, e, he⟩ := A.featureSet_actual f hf
+  rw [hframe f] at hx he
+  have hc : readout (f.2.2, 0) = incl x := (hcentre f hf).1.trans hx.symm
+  have hd : fiberDerivative readout (f.2.2, 0) =
+      (mfderiv IM 𝓘(ℝ, Amb) incl x).comp e.toContinuousLinearMap := by
+    change (fderiv ℝ readout (f.2.2, 0)).comp
+      (ContinuousLinearMap.inr ℝ Base Fibre) = _
+    rw [(hcentre f hf).2]
+    exact ContinuousLinearMap.ext he
+  rw [hread]
+  exact continuationPhysicalReadout_actual_frame W readout hreadout f x hc e hd
+
 end JainFirst.Unconditional.ContinuationNearbyCoordinates

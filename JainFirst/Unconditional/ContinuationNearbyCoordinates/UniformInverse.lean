@@ -26,6 +26,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 6000000
 set_option synthInstance.maxHeartbeats 240000
+set_option linter.unusedSectionVars false
 
 variable {Z E W : Type}
   [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]

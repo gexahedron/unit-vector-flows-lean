@@ -19,6 +19,7 @@ open JainFirst.Unconditional.ContinuationBreakingFrames
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
+set_option linter.unusedSectionVars false
 
 variable {Z E W H M : Type}
   [NormedAddCommGroup Z] [NormedSpace ℝ Z]

@@ -1,6 +1,6 @@
 module
 
-public import JainFirst.Unconditional.ContinuationNearbyCoordinates.JetDifference
+public import JainFirst.Unconditional.ContinuationNearbyCoordinates.JetNativeEndJets
 public import JainFirst.Unconditional.ContinuationBreakingPreglue.Main
 public import JainFirst.Floer.StripLongitudinalShift
 
