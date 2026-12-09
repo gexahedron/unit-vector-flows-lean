@@ -1,3 +1,5 @@
+> **Historical first-pass review, superseded in part by round 2.** The universal-coefficient / fixed F₂(t) route is not adopted. The selected route retains the already-formalized generic field and its incident involutions. References to full stage homology, chain complexes, or a full square identity are replaced where specified in [round2-report.md](round2-report.md). The external-source and mathematical investigations below are preserved as research history, not current acceptance or workload claims.
+
 # External formalization reuse review
 
 Audit date: 9 December 2026. Target source: `gexahedron/unit-vector-flows-lean` at `3367d65f2473ad7ed8255f26ec801dfd400715b0`. This is a source and theorem-contract audit, not a fresh compiler or recursive-axiom certification of an external repository. No dependency or Lean source was changed for this review.

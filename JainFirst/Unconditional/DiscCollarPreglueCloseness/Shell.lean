@@ -1,7 +1,7 @@
 module
 
 public import JainFirst.Unconditional.DiscCollarPreglueCloseness.AnnularGradient
-public import JainFirst.Pairwise.TrineHeightCriticalClassShell
+public import JainFirst.Unconditional.DiscCollarPreglueCloseness.HalfAnnulus
 
 /-! Scale-correct gradients make the actual original half-annulus shells
 small in their target metric; there is no replacement map at the collar. -/
@@ -13,7 +13,7 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.DiscCollarPreglueCloseness
 
-open Floer Floer.V4 StripCompactness
+open Floer Floer.V4 StripCompactness HalfAnnulus
 
 set_option autoImplicit false
 set_option Elab.async false

@@ -1,3 +1,5 @@
+> **Historical first-pass review, superseded in part by round 2.** The universal-coefficient / fixed F₂(t) route is not adopted. The selected route retains the already-formalized generic field and its incident involutions. References to full stage homology, chain complexes, or a full square identity are replaced where specified in [round2-report.md](round2-report.md). The external-source and mathematical investigations below are preserved as research history, not current acceptance or workload claims.
+
 # V2 manuscript: exposition, terminology and literature review
 
 **Reviewed source:** `gexahedron/unit-vector-flows-lean`, commit `3367d65f2473ad7ed8255f26ec801dfd400715b0`, full `paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex` (including bibliography). Review date: 9 December 2026. This note proposes edits; it does not claim that a shortened argument has been Lean-checked. No peer source or manuscript was edited by this reviewer.

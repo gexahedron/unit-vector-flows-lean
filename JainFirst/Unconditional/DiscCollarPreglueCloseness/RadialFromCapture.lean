@@ -4,7 +4,7 @@ public import JainFirst.Unconditional.DiscCollarPreglueCloseness.Radial
 public import JainFirst.Unconditional.DiscCollarPreglueCloseness.HomogeneousShell
 public import JainFirst.Unconditional.DiscCollarPreglueCloseness.AnnularGradient
 public import JainFirst.Unconditional.DiscCollarPreglueCloseness.AreaFromCapture
-public import JainFirst.Pairwise.TrineHeightCriticalClassMeanValue
+public import JainFirst.Pairwise.NativeSelectedStageFirstDiscNeckCoordinates
 public import JainFirst.Floer.V4.PairExistence.ChordFlowBoundary
 
 /-! No independent no-neck or mean-value input is assumed. The actual
@@ -57,7 +57,7 @@ theorem nativeDiscAnnulusClose_from_originalCapture
         dist ((chordFlowStraightenedStrip hω (u n)).complexMap
           (boundaryAffine upper s 1 z)) (x.val chordStart) < η := by
   have he₁ : ContMDiff I 𝓘(ℝ,W) 1 e := he'.contMDiff.of_le (by simp)
-  obtain ⟨δ,hδ,C,hC,hMV⟩ := exists_strip_smallEnergy_complex_independent_boundaries
+  obtain ⟨δ,hδ,C,hC,hMV⟩ := Pairwise.NativeSelectedStageFirstDisc.PhysicalCoordinates.exists_strip_smallEnergy_complex_independent_boundaries
     hω.isNondegenerate he₁ he.isEmbedding hj₀ hj₁ D
   let C' := max C 1
   have hC' : 0 < C' := zero_lt_one.trans_le (le_max_right _ _)

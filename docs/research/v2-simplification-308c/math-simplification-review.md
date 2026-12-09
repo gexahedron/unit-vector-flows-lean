@@ -1,3 +1,5 @@
+> **Historical first-pass review, superseded in part by round 2.** The universal-coefficient / fixed F₂(t) route is not adopted. The selected route retains the already-formalized generic field and its incident involutions. References to full stage homology, chain complexes, or a full square identity are replaced where specified in [round2-report.md](round2-report.md). The external-source and mathematical investigations below are preserved as research history, not current acceptance or workload claims.
+
 # Mathematical simplification review for the v2 proof
 
 Research and source-contract review, 9 December 2026. Baseline: `gexahedron/unit-vector-flows-lean` at `3367d65f2473ad7ed8255f26ec801dfd400715b0`. The additive source files described below are in `/tmp/jain-simplify-308c/JainFirst/Pairwise/`. This note distinguishes proved algebra, current geometric interfaces, genuinely removed analytic obligations, and optional expository changes. Lean compilation and exhaustive axiom checks are being run separately by the parent agent; this note does not claim their success.

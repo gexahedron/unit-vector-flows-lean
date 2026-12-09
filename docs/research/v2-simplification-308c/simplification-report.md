@@ -1,3 +1,5 @@
+> **Historical first-pass review, superseded in part by round 2.** The universal-coefficient / fixed F₂(t) route is not adopted. The selected route retains the already-formalized generic field and its incident involutions. References to full stage homology, chain complexes, or a full square identity are replaced where specified in [round2-report.md](round2-report.md). The external-source and mathematical investigations below are preserved as research history, not current acceptance or workload claims.
+
 # A smaller proof route for the v2 manuscript
 
 This revision replaces the all-stage Floer-cohomology argument by a finite strip-count argument. Its main saving is geometric: ordinary index-two compactifications with minimal-disc boundary are needed only for one diagonal coefficient of the selected local four-generator model. The graph stages still need their actual rigid-strip counts, and the comparison still needs genuine continuation maps and one-sided counted homotopies.
