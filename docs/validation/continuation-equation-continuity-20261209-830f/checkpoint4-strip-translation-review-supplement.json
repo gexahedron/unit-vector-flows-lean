@@ -1,0 +1,208 @@
+{
+  "schema": "jain-source-contract-review-supplement-v1",
+  "reviewer": "/root/equation_transport; independent of extraction author",
+  "review_date_utc": "2026-12-09T05:31:27.698629+00:00",
+  "action": "continuation-maps--breaking-equation-continuity",
+  "decision": "pass source-equivalence and dependency-scope review; strict Lean elaboration pending",
+  "supersedes_source_bindings_only_for": [
+    "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsFixed.lean",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsReadout.lean"
+  ],
+  "base_review": {
+    "path": "/home/agent/jain-830f/review/checkpoint4-original-contract-review.json",
+    "sha256": "55f550f741397bbfdfb00f7e412bd3133d4c79e459e11417642db5c208610fa0",
+    "inventory_sha256": "d514eda9d892223057f0f0903214e23d0208c86936b0ed333e2cafbc62212996"
+  },
+  "prior_snapshot": {
+    "path": "/home/agent/jain-830f/checkpoint4/all-files.json",
+    "sha256": "1d4886271bc047c2599e9b9410b900fbd7479c508b9da6b7e043ec300e1d3899"
+  },
+  "author_extraction_receipt": {
+    "path": "/home/agent/jain-830f/review/strip-translation-extraction-830f.json",
+    "sha256": "07b097bbed1041ed0c8a3966726d1f820c63587dad420a93a51440a719671a0b"
+  },
+  "exact_proof_reuse": {
+    "original_source": "JainFirst/Unconditional/StageGluing/Frames/NeckContinuity/FixedJets.lean",
+    "original_source_sha256": "14db6a3f8a067cf9eca504881ee84f40c8aa2f1e5c14d2ed3591d2563a41219e",
+    "original_unchanged_from_baseline": "4d3ba2a4fcc3eee600568dcc8a6929389607deec",
+    "new_source": "JainFirst/Unconditional/ContinuationEquationContinuity/StripJetTranslation.lean",
+    "new_source_sha256": "0eebc2e39553f268f2bc09e8c65195b98b57a4bf10129b5d96f8ff64fceb9979",
+    "block_exact_byte_equality": true,
+    "block_characters": 4017,
+    "block_sha256": "f3661b68721b8e5b3eb9150b4b79a156cef410950869cd4d94c057cf60f8e962",
+    "declarations": [
+      "exists_translation_dist_le_of_tails",
+      "stripMap_tails"
+    ],
+    "namespace": "JainFirst.Unconditional.ContinuationEquationContinuity.StripJetTranslation",
+    "credit_preserved_in_module_docstring": true,
+    "mathematical_statement_or_proof_changed": false,
+    "qualification": "The namespace and reduced imports are new; copied proof text still requires fresh elaboration in that new context and complete actual-origin audit."
+  },
+  "consumer_changes": [
+    {
+      "source": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsFixed.lean",
+      "before_sha256": "367112f3fe9a4c741d293cd6903c36471aee55e3edea271d26cdebc3de6649bf",
+      "after_sha256": "4c76e69ff539a2718f767aa4c41214710f0fccbbadc9e81f0f06618055f6a8b5",
+      "verified_changes_only": [
+        "public import replaced by the new lightweight StripJetTranslation module",
+        "open declaration redirected to the two copied lemmas in their new namespace"
+      ],
+      "all_other_bytes_identical": true
+    },
+    {
+      "source": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsReadout.lean",
+      "before_sha256": "ce4251ccc76218ac96141a245616f0a5913cce5e9a36d082226f5763f24f1ffd",
+      "after_sha256": "b9a4971df12740f55bca79ae4c6aeb0196b1c2a52df3bf83423eecea8e90ff30",
+      "verified_changes_only": [
+        "one redundant public import of original StageGluing.Frames.NeckContinuity.FixedJets removed"
+      ],
+      "all_other_bytes_identical": true
+    }
+  ],
+  "mathematical_review": {
+    "conclusion": "No continuity hypothesis, endpoint convention, trace plane, original coefficient/section, native readout or fixed-ball conclusion was weakened or changed.",
+    "reasoning": "The extracted first lemma uses two uniform same-width Cauchy tails and uniform continuity on the intervening compact rectangle. Its translation radius is chosen before the strip point. The second lemma derives the tails of the literal stripMap from uniform continuity on the original compactified square and the unchanged stripParameter limits. Both entire original declarations and proofs are copied byte-for-byte; the continuation consumers otherwise have identical source.",
+    "paper_orientation_note": "The independently noticed paper x-to-y sign convention versus native Strip input-at-positive-end is a separate open count-bridge investigation. This extraction retains the original atTop/chordFinish and atBot/chordStart convention exactly. No inference about the unresolved count bridge, no manuscript edit and no action statement change is made."
+  },
+  "dependency_review": {
+    "method": "independent recursive source import closure, with exact checkpoint4 own-source text substituted for the before graph; no compiler invocation",
+    "before_project_modules": 3170,
+    "after_project_modules": 3144,
+    "removed_modules": [
+      "JainFirst.Pairwise.OrdinaryStagePreglueBackground",
+      "JainFirst.Pairwise.OrdinaryStagePreglueBaseBackground",
+      "JainFirst.Pairwise.OrdinaryStagePreglueBaseError",
+      "JainFirst.Pairwise.OrdinaryStagePreglueEquation",
+      "JainFirst.Pairwise.OrdinaryStagePreglueError",
+      "JainFirst.Pairwise.OrdinaryStagePreglueFrame",
+      "JainFirst.Pairwise.OrdinaryStagePreglueRawBackground",
+      "JainFirst.Pairwise.OrdinaryStagePreglueResidual",
+      "JainFirst.Pairwise.OrdinaryStagePreglueSection",
+      "JainFirst.Pairwise.OrdinaryStagePreglueTails",
+      "JainFirst.Unconditional.StageGluing.Frames.Assembly",
+      "JainFirst.Unconditional.StageGluing.Frames.Interfaces",
+      "JainFirst.Unconditional.StageGluing.Frames.NeckContinuity.FixedJets",
+      "JainFirst.Unconditional.StageGluing.Frames.NeckContinuity.Interfaces",
+      "JainFirst.Unconditional.StageGluing.Frames.NeckContinuity.Packages",
+      "JainFirst.Unconditional.StageGluing.Frames.Retained",
+      "JainFirst.Unconditional.StageGluing.Frames.Transport.Instance",
+      "JainFirst.Unconditional.StageGluing.Frames.Transport.JetBound",
+      "JainFirst.Unconditional.StageGluing.Frames.Transport.Main",
+      "JainFirst.Unconditional.StageGluing.Nonlinear.Estimate.Main",
+      "JainFirst.Unconditional.StageGluing.Nonlinear.Estimate.SubBall",
+      "JainFirst.Unconditional.StageGluing.Nonlinear.Interfaces",
+      "JainFirst.Unconditional.StageGluing.Nonlinear.Lipschitz.Center",
+      "JainFirst.Unconditional.StageGluing.Nonlinear.Lipschitz.CompactClass",
+      "JainFirst.Unconditional.StageGluing.Nonlinear.Lipschitz.Main",
+      "JainFirst.Unconditional.StageGluing.Nonlinear.Lipschitz.ParamCoefficients",
+      "JainFirst.Unconditional.StageGluing.Nonlinear.Main"
+    ],
+    "added_modules": [
+      "JainFirst.Unconditional.ContinuationEquationContinuity.StripJetTranslation"
+    ],
+    "removed_count": 27,
+    "matches_author_removed_list": true,
+    "donor_remaining_dependencies_report": {
+      "path": "/home/agent/jain-830f/cache-import/post-strip-translation-closure-830f.json",
+      "sha256": "abf9f92cdfc60177cd891ad96c859ac22ed37ccaa618b9d85232d14a219848df",
+      "remaining": [
+        "JainFirst.Pairwise.NativeTrineRestoredEquationModel",
+        "JainFirst.Analysis.UniformBanachParameter",
+        "JainFirst.Pairwise.NativeOrdinaryTwistedEquationBanach",
+        "JainFirst.Unconditional.DiscEquationContinuity.Generic",
+        "JainFirst.Unconditional.DiscNonlinear.CompletedFaceActualGaugePhysicalValue"
+      ],
+      "count": 5,
+      "qualification": "This review independently checks graph removal; donor artifact qualification itself belongs to the separate cache review."
+    },
+    "missing_project_imports": [],
+    "local_owned_import_cycles": []
+  },
+  "full_implementation_inventory": {
+    "count": 56,
+    "sha256": "5c009fa4042f3a1a6fa967092497b8c4fa014c12bb82ea5d8a621e416ced8acc",
+    "sources": {
+      "JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean": "f503cc213ad2062fc82fd661f4f008828d8186005eea7c00953f297ab03cad1a",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/CompactContinuity.lean": "12c6debc3a889d2d8f6af3657d160a48ae3db9b5a080a3baf99093170bbbd5cc",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/CompactSelection.lean": "d22cc2dd67161a91e27eefb693b79acf5925eef923171cd990564af65eab738f",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/CompactSourceGauge.lean": "cf3a3ec769342309e966ffda92917f50be04d5e80f2f4eb986cf837f803e2523",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/EquationCoefficientOffset.lean": "29e72cf53f3a994b9b356efffdee7a8f1d2098d2fccaff0bee47d73a877a2e35",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/EquationContinuity.lean": "1fa2bca189aa67acaf162558093a1152bfe60e45430533126e6a426f29f48d07",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/EquationGaugeContinuity.lean": "11eb5842a967c29211964dd4404f457465dfdfb89d9f8b18bfba83b44e1c62cc",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/EquationGaugeReaders.lean": "02772198e1be4071a83ce3c15e8ec0279b6f8d2833383dd72937190eb3373e0f",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/EquationModel.lean": "b18196d67f2c50931ee64374092c3b853bd54386966d239d40a3c8a3a48e2ce5",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean": "40a0a46ff377a21a46fbeb71f824e472302ebdc4c780a66cfebfc1fe44baaca2",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/EquationOffset.lean": "33355b790953b278b88cca973ab1d7cc7fdc700dc7a1fe977683c0d8f0589bc1",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/EquationRepresentative.lean": "33d78fdcc2f7c0dacdb9b78063aa5455dbc2e4e8087ca135d8505db83b669696",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/EquationRetainedOffset.lean": "7131a7f7a2069d685a87295eeaf2b861632ec605b2f9a579d6ddf7168244ea60",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/FrameJointSmooth.lean": "4fab3b9e16594b3915dfefb3806a917cc1e61bbf0b0f4cb680d7d9bca17a4b7e",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/FramesActual.lean": "0168c67988b010b2590ee8e9636290b1c33c642beadda9c086cce57e004c58e6",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/FramesBackground.lean": "9134ebb275fa22532275b0ddbc3d447fa77775f26e3cffe3e13cacbcfa86b369",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/FramesCanonical.lean": "f33b53fd39d5b5f4b131488f30dd00e81e6416308b4d53fe46473c9a24490315",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsBound.lean": "6f26f988250d8145971f2831fbbb818ede870afa577b1082c1d9475864d8155c",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsCompact.lean": "4c8cd2173f06cdba1b5b4cd8f7b42bf55a77721e4ef2c1a24bbdfad0a0c06569",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsExterior.lean": "8af2913000784277f7c58cd74d2baeae0f025eef5cb795ca8a15e16fa03f8ff0",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsFeatures.lean": "e7391362aa76241cf82f335ebbf9ad14fb8ac0d17ec582dd6ed433d546b525db",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsFixed.lean": "4c76e69ff539a2718f767aa4c41214710f0fccbbadc9e81f0f06618055f6a8b5",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsMoving.lean": "a3c1e2ebf983f16c70dea1b7cce05572cf1e09abd4644d2ac4a5c4182cbe2959",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsMovingCore.lean": "fdc6ccbfaba6029bd7a5c96c7586badf11832e7102c39fa51455c61b819cea53",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsMovingExterior.lean": "604a18027a119eb908bab78b105ba35ac42be6f6d4b2a81b4475cf4707d76165",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsMovingReadout.lean": "0872cbb36893eadeb4870b2e25180f12a96783406f4483258c43735af32b639f",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsReadout.lean": "b9a4971df12740f55bca79ae4c6aeb0196b1c2a52df3bf83423eecea8e90ff30",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/FramesNaturality.lean": "c96059ed26f8a1fd897e97ff59b6074ebd8d59bc4f76fdd4414e94ae9c42d5af",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/FramesProjection.lean": "545bf7f74b5b984edb4d30ad799c8098e52cb9edbb84ecaee38e234f446ce186",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/FramesProjectionProfiles.lean": "a44d8b04e80d898efa2a4ef1e3723499e8ff9447b6804abd9fdedc693f0293b9",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/FramesRawJoint.lean": "b5aff21dad06542608915a34f8754c6d84d24251f115a475856ec5b93a48b88b",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/FramesSections.lean": "b07c23bf267191adf2f7735e6d8a79bbd1347b7ce0976e2ecc30e2206ab8d2dc",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/FramesSplice.lean": "500942d5d0230dceed3338ab7b5dbb0d640b3f87847e4118a81b7863414dae37",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/JointStripJets.lean": "bff37f6dab720b7f9276f891d7a6e1daf85fbf16792f7bf0f71f30c0007147e5",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/MovingCanonical.lean": "2c33813cd3bf67958f0a6c58831f98d5255474dbaee67741bc95c0fb19a4a892",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/MovingClass.lean": "ebeabe1dc64d282b040c2bd7d8023f2e41a78997a18f8b12cda447a70d6c7309",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean": "8d396a5d12b8f92f822b32492bf2e1acb24d8b589592ea297084f0df15643d72",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/MovingEquationContinuity.lean": "e2c790558ad8779cca2c84323f21737d23e1be09e168a82474121eefdefb393e",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsBound.lean": "378be4e69aebc87fa06d38a1ea35557bd765ad06cffc3ba8026637372bec92ad",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.lean": "e699216dbe1d4fc0c851262f8889f79e63c53033ee2c14707aecaf917e200cfd",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/MovingPaper.lean": "7ae042387805cddb35859d7aef66792155605ac06ba4c475e7607c2a42d227a8",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/MovingSections.lean": "05ddfeeb2b8ebf3f55948d63ee668691f049e67e61db7cb99167da1fc192dcd4",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/MovingSourceGauge.lean": "60edf42a249b7f56d27ef4d3e6938a9102548eda9d25218ea447d8f0752492f7",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/MovingSpliceFormula.lean": "7b3f1eedb72cddeeb1f5560bac9fa9c1b3b2ec0b942d9295650508b335c80ab3",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/NativeTube.lean": "4197c5b77e81fffff6e76b8b4c7e98a58961687d1641492b23c1e768c1227f05",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/OffsetSupport.lean": "bf0827e933ac64084fbccae6a073325b171409294ca9364a6b8786d19bf6fb0b",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/Paper.lean": "17735c5cb8ad59946eeec0b34a1ab11df6b8fed25d23773cb4204dd24938fa19",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/PaperCompact.lean": "094bd84dd4a78986ee6ca7c34ebc868aea3686c1aa6f08b55b5cee853ad4696c",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/PaperStatement.lean": "326add227738c08c92000078bb3940de6b9aa5bc3787fd4fd512231a76358924",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.lean": "a61cb06c8707b553955b09a60587e8d21c6cb231c606d39d48efc7045e806f24",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/PreglueCompactification.lean": "59eacc2a024af058a6a5ea00323497ebe952ee0dd1415567e42180ddcb26ee70",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/PreglueJoint.lean": "05aa2d0555ad4593181348f1c59ccc6ad9fb2c0861ae50ac44b93a7f8a77f268",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/PreglueJointSmooth.lean": "9cc0a5b880f12d8fed52f10eb4b0e4951478b13482b63a3f682cfce732f8ae55",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/PreglueSmooth.lean": "e6f49a5a33825911cc588e26df573905412ded579becddcb47916a50fab85ceb",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/Retained.lean": "97d20d31ab7946050081b9c2c9c4eb5dca38c575907d674a90fcbca5b5c7a148",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/StripJetTranslation.lean": "0eebc2e39553f268f2bc09e8c65195b98b57a4bf10129b5d96f8ff64fceb9979"
+    },
+    "other_prior_sources_unchanged": true
+  },
+  "audit_observed": {
+    "path": "JainFirst/Unconditional/ContinuationEquationContinuity/Audit.lean",
+    "sha256": "8549b39919e003ff834bf039125c3ed86897bcef2ce9c75fd32b4fa4da8a3140",
+    "status": "earlier 55-implementation scope; regenerate to include the new actual origin and both public heads before full acceptance"
+  },
+  "manifest_observed": {
+    "path": "ci/lean/contributions/continuation-equation-continuity-20261209-830f.json",
+    "sha256": "66299beb285c607092e0de4dee1ec9829ffc3c6c401c03ea04d45d50dd92b040",
+    "implementation_roots": 55,
+    "audit_roots": [
+      "JainFirst.Unconditional.ContinuationEquationContinuity.Audit"
+    ],
+    "missing_current_modules": [
+      "JainFirst.Unconditional.ContinuationEquationContinuity.StripJetTranslation"
+    ]
+  },
+  "validation_limits": [
+    "No Lean compiler was invoked by this reviewer.",
+    "The exact copied proof block and source-only consumer changes are verified, but successful elaboration under the new lightweight imports is not inferred.",
+    "The prior two successful offset roots and offset audit remain the recorded acceptance boundary until new exact receipts are supplied.",
+    "All-source fresh strict checks and the exhaustive actual-origin audit remain required; the blueprint action remains Open."
+  ],
+  "patches_by_reviewer": []
+}

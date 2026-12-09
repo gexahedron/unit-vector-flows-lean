@@ -148,12 +148,12 @@ theorem exists_uniformTraceProjectorReadout
     {KF : Set (CobordismFixedBoundaryFeatures E W)} (hKF : IsCompact KF)
     (hActual : ∀ f ∈ KF, ActualFrameFeature i f)
     {K : Set W} (hK : IsCompact K) (hKi : K ⊆ range (i ∘ j)) [Nonempty N] :
-    ∃ Π : CobordismFixedBoundaryFeatures E W → (E →L[ℝ] E),
-      ContDiff ℝ ∞ Π ∧
+    ∃ projector : CobordismFixedBoundaryFeatures E W → (E →L[ℝ] E),
+      ContDiff ℝ ∞ projector ∧
       ∀ (u : C(Square, M)) (F : CobordismFixedBoundaryAmbientFrame i u)
         (q : Square) (x : N) (_hx : j x = u q)
         (_hKq : i (u q) ∈ K) (_hFq : cobordismFixedBoundaryFeature i u F.matrix q ∈ KF),
-        let π := Π (cobordismFixedBoundaryFeature i u F.matrix q)
+        let π := projector (cobordismFixedBoundaryFeature i u F.matrix q)
         let P := (mfderiv J I j x).range.comap (F.frame q).toContinuousLinearMap.toLinearMap
         π.range = P ∧ (∀ v, π (π v) = π v) ∧ (∀ v, π v = v ↔ v ∈ P) := by
   obtain ⟨ρ, hρ, hExact⟩ := exists_uniformTraceRetraction i j hK hKi
@@ -173,13 +173,13 @@ theorem exists_uniformTraceProjectorReadout
     (contDiffOn_cobordismFixedBoundary_traceProjectionReadout ρ hρ).comp
       contDiff_snd.contDiffOn (fun _ hf ↦ hf)
   obtain ⟨χ, hχ, _, hPlateau, _, hχsupp⟩ := hKF.exists_contDiff_cutoff hΩ hKFΩ
-  let Π (f : CobordismFixedBoundaryFeatures E W) := χ f • π f
-  have hΠ : ContDiff ℝ ∞ Π :=
+  let projector (f : CobordismFixedBoundaryFeatures E W) := χ f • π f
+  have hΠ : ContDiff ℝ ∞ projector :=
     hπ.contDiff_smul_of_tsupport_subset hΩ hχ.contDiffOn hχsupp
-  have hΠeq (f : CobordismFixedBoundaryFeatures E W) (hf : f ∈ KF) : Π f = π f := by
+  have hΠeq (f : CobordismFixedBoundaryFeatures E W) (hf : f ∈ KF) : projector f = π f := by
     change χ f • π f = π f
     rw [show χ f = 1 from interior_subset (hPlateau hf), one_smul]
-  refine ⟨Π, hΠ, fun u F q x hx hKq hFq ↦ ?_⟩
+  refine ⟨projector, hΠ, fun u F q x hx hKq hFq ↦ ?_⟩
   rw [hΠeq _ hFq]
   obtain ⟨hRange, hFix⟩ := hExact u F q x hx hKq
   refine ⟨hRange, ?_, ?_⟩

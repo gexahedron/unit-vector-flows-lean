@@ -55,6 +55,7 @@ public import JainFirst.Unconditional.ContinuationEquationContinuity.PreglueJoin
 public import JainFirst.Unconditional.ContinuationEquationContinuity.PreglueJointSmooth
 public import JainFirst.Unconditional.ContinuationEquationContinuity.PreglueSmooth
 public import JainFirst.Unconditional.ContinuationEquationContinuity.Retained
+public import JainFirst.Unconditional.ContinuationEquationContinuity.StripJetTranslation
 import all JainFirst.Unconditional.ContinuationEquationContinuity.CompactClass
 import all JainFirst.Unconditional.ContinuationEquationContinuity.CompactContinuity
 import all JainFirst.Unconditional.ContinuationEquationContinuity.CompactSelection
@@ -110,6 +111,7 @@ import all JainFirst.Unconditional.ContinuationEquationContinuity.PreglueJoint
 import all JainFirst.Unconditional.ContinuationEquationContinuity.PreglueJointSmooth
 import all JainFirst.Unconditional.ContinuationEquationContinuity.PreglueSmooth
 import all JainFirst.Unconditional.ContinuationEquationContinuity.Retained
+import all JainFirst.Unconditional.ContinuationEquationContinuity.StripJetTranslation
 import Lean
 
 /-! Exhaustive actual-origin audit, including private and generated declarations.
@@ -541,8 +543,11 @@ run_cmd do
       (`JainFirst.Unconditional.ContinuationEquationContinuity.retainedPaperFramesWithContinuity, "definition"),
       (`JainFirst.Unconditional.ContinuationEquationContinuity.continuousRetainedPaperFrames, "definition"),
       (`JainFirst.Unconditional.ContinuationEquationContinuity.continuousRetainedPaperFrames_continuous, "theorem"),
-      (`JainFirst.Unconditional.ContinuationEquationContinuity.continuousRetainedPaperFrames_toPreglue, "theorem")])]
-  unless scopes.size == 55 do
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.continuousRetainedPaperFrames_toPreglue, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationEquationContinuity.StripJetTranslation, #[
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.StripJetTranslation.exists_translation_dist_le_of_tails, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.StripJetTranslation.stripMap_tails, "theorem")])]
+  unless scopes.size == 56 do
     throwError "Unexpected implementation origin count"
   let kindOf : ConstantInfo → String := fun info ↦
     match info with
@@ -643,7 +648,7 @@ run_cmd do
       ("private", toJson originPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"CONTINUATION_EQUATION_ORIGIN {originSummary.compress}"
-  unless checkedPublic.size == 363 do
+  unless checkedPublic.size == 365 do
     throwError "Unexpected required public head count"
   let summary := Json.mkObj [
     ("origins", toJson checkedOwners.size),

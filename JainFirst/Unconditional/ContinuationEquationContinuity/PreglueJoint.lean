@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.StripGluingPreglue
+import all TauCeti.Geometry.Symplectic.Floer.Pregluing
 
 /-!
 # Joint continuity across the two pregluing seams

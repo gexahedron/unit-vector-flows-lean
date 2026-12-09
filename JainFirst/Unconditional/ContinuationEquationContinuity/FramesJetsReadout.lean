@@ -1,7 +1,6 @@
 module
 
 public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsFixed
-public import JainFirst.Unconditional.StageGluing.Frames.NeckContinuity.FixedJets
 public import JainFirst.Unconditional.StageGluing.Frames.Transport.Derivative
 
 /-!

@@ -2,7 +2,7 @@ module
 
 public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesBackground
 public import JainFirst.Unconditional.ContinuationBreakingFrames.ClassGeneric
-public import JainFirst.Unconditional.StageGluing.Frames.NeckContinuity.FixedJets
+public import JainFirst.Unconditional.ContinuationEquationContinuity.StripJetTranslation
 public import JainFirst.Floer.V4.PairExistence.StripProductTransportTailC1
 public import JainFirst.Native.StripAnalysis.TailChartReadout
 public import JainFirst.Pairwise.CobordismFixedBoundaryFrameMatrixProfile
@@ -31,8 +31,7 @@ open JainFirst.Unconditional.ContinuationBreakingPreglue
 open JainFirst.Unconditional.ContinuationBreakingFrames
 open JainFirst.Unconditional.ContinuationWeight JainFirst.Unconditional.ContinuationEndJets
 open JainFirst.Native.StripAnalysis
-open JainFirst.Unconditional.StageGluing.Frames.NeckContinuity
-  (exists_translation_dist_le_of_tails stripMap_tails)
+open StripJetTranslation (exists_translation_dist_le_of_tails stripMap_tails)
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

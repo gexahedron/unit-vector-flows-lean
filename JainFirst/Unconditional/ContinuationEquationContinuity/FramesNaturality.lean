@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Unconditional.ContinuationBreakingFrames.UniformTube
+import all JainFirst.Pairwise.CobordismFixedBoundaryRetraction
 
 /-!
 # Retaining the full nonlinear frame law of the uniform continuation tubes
@@ -68,7 +69,7 @@ theorem FullFibreReadoutNatural.change_frame
     (h : FullFibreReadoutNatural readout) (t : ℝ) (x : W)
     (A B : E →L[ℝ] W) (g : E →L[ℝ] E) (hcomp : A.comp g = B) (v : E) :
     readout ((t, x, A), g v) = readout ((t, x, B), v) := by
-  apply h _ _ _ _ rfl rfl
+  apply h (t, x, A) (t, x, B) (g v) v rfl rfl
   exact congrArg (fun L : E →L[ℝ] W ↦ L v) hcomp
 
 end Naturality

@@ -107,12 +107,18 @@ theorem pulledSection_eq_banach_withBackground
   rw [pulledSection_eq_banach W g q x hx]
   apply Lp.ext
   filter_upwards [hOriginal, hRepresentative, Floer.openStrip_ae] with z ho hr hz
-  change _ = (W q).offset z + equationDsReader W g q x z +
+  change restoredBanachEquation A.principal (fiberHadamardFactor A.zeroth)
+      A.domain A.radius A.principal_smooth.continuousOn hH.continuousOn
+      (equationParameter W g q, x) z =
+    (W q).offset z + equationDsReader W g q x z +
     A.principal ((W q).background z, equationValueReader W g q x z)
       (equationDtReader W g q x z) +
     fiberHadamardFactor A.zeroth ((W q).background z, equationValueReader W g q x z)
       (equationD0Reader W g q x z) at ho
-  change _ = (W q).offset z + equationDsReader W g q x z +
+  change restoredBanachEquation A.principal (fiberHadamardFactor A.zeroth)
+      A.domain A.radius A.principal_smooth.continuousOn hH.continuousOn
+      (equationParameterWithBackground W g background q, x) z =
+    (W q).offset z + equationDsReader W g q x z +
     A.principal (background q z, equationValueReader W g q x z)
       (equationDtReader W g q x z) +
     fiberHadamardFactor A.zeroth (background q z, equationValueReader W g q x z)

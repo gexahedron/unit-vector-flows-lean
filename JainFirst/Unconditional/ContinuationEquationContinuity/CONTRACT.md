@@ -10,7 +10,7 @@ Keep the original continuation problem and allowed breaking, the complete end pa
 
 The existing admissible frame types intentionally permit per-neck choices. The released continuity lane and the uniform-frames action explicitly permit a single coherent selection in those same types. Full nonlinear frame naturality must be retained from the actual geometric recipe; agreement at the centre or of its derivative does not imply equality of full fibre readouts. Existing downstream facts that hold for every admissible family are preserved. No existing selection is changed until its replacement and dependent source checks are ready.
 
-## Scope of the fourth checkpoint
+## Current source scope
 
 The complete original paper contract is now assembled in source. `PaperContinuousFrames` mirrors every original datum, track, brane, coordinate, end path, family member and weight of the nine-branch `PaperAdmissibleFrames` statement. Its only changes are the compact/moving predicates. Each matched pair selects one original admissible frame family before the base neck, then supplies actual original-weight source gauges and the full local native/C1 equation conclusion at every base. `paperContinuousFrames` discharges all added geometric and analytic premises from existing original end/chord/brane results, including the empty ordinary stage and both moving directions.
 
@@ -24,7 +24,7 @@ The original nonlinear equation is identified with the existing smooth Banach mo
 
 This remains an unverified source draft of the full action. The all-nine paper and retained-choice heads have not passed Lean yet. Independent source review found no added paper hypotheses, contract weakening or mathematical manuscript mismatch. That review binds all 55 implementation sources and explicitly separates independent and self-reviewed portions. No manuscript edit is justified. Full strict elaboration, actual-origin axioms and closed public-type checks, and independent executable-evidence acceptance remain mandatory.
 
-The contribution manifest selects all 55 implementation roots and the exhaustive actual-origin audit, with 363 required public heads. The dedicated scoped workflow uses the unchanged repository build gates, an authenticated full dependency checkpoint, fresh owned-root checks, and source-bound evidence publication. Cache restoration and successful dependencies confer no proof acceptance for owned roots.
+The contribution manifest selects all 56 implementation roots and the exhaustive actual-origin audit, with 365 required public heads. The dedicated scoped workflow uses the unchanged repository build gates, an authenticated full dependency checkpoint, fresh owned-root checks, and source-bound evidence publication. Cache restoration and successful dependencies confer no proof acceptance for owned roots.
 
 ## Exact validation status
 
@@ -33,3 +33,11 @@ The contribution manifest selects all 55 implementation roots and the exhaustive
 `EquationCoefficientOffset` and its three formerly missing analytic prerequisites passed fresh strict elaboration with warnings as errors. Its own exhaustive actual-origin audit remains pending. These facts do not certify downstream roots or complete action acceptance. The source-bound build packets are published under `docs/validation/continuation-equation-continuity-20261209-830f/`.
 
 One contribution manifest selects every implementation in this checkpoint and the exhaustive actual-origin audit. Fresh strict elaboration, recursive axiom checks restricted to `propext`, `Classical.choice`, `Quot.sound`, and independent original-contract/evidence review are required. The blueprint remains Open.
+
+## Hosted diagnostic and dependency refinement
+
+The first scoped hosted run [48235011349](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48235011349) checked PR head `38bd36da9c1238042aa1a2f61be0d80d6c7da861` through integration `12c03d8accf3a975a6aa4e9c68dcab5aabe5e960`. Its incremental phase failed in eight implementation roots. The exact diagnostic log and source-bound manifest are preserved in the validation directory. The fresh owned-root and exhaustive audit gates were not reached. Subsequent proof repairs preserve the original theorem statements; this failed run supplies diagnostics and reusable verified dependencies, not acceptance.
+
+Two generic translation lemmas were isolated verbatim, with attribution, in `StripJetTranslation`. The two importing modules retain their complete mathematical bodies. This removes an unrelated stage-gluing dependency chain and reduces the cold dependency set against the qualified full donor from 32 modules to five. The extraction review binds the exact before/after source bytes. The earlier 55-source contract review remains evidence about its stated snapshot; its extraction supplement records the added source.
+
+The apparent reversal between paper and native strip-end conventions was checked against the existing exact transpose and swapped-trajectory adapters. The compact preglue directions and moving construction use the same physical endpoints. No manuscript edit is indicated by that review.

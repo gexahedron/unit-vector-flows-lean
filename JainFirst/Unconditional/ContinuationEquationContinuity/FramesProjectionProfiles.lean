@@ -116,11 +116,11 @@ variable {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensio
 
 /-- The exact derivative of the finite-feature readout in the physical
 longitudinal direction, using the original full first derivative slot. -/
-def longitudinalJetReadout (Π : X → Y) (j : X × (Point →L[ℝ] X)) : Y :=
-  fderiv ℝ Π j.1 (j.2 (1, 0))
+def longitudinalJetReadout (projector : X → Y) (j : X × (Point →L[ℝ] X)) : Y :=
+  fderiv ℝ projector j.1 (j.2 (1, 0))
 
-theorem continuous_longitudinalJetReadout (Π : X → Y) (hΠ : ContDiff ℝ ∞ Π) :
-    Continuous (longitudinalJetReadout Π) :=
+theorem continuous_longitudinalJetReadout (projector : X → Y) (hΠ : ContDiff ℝ ∞ projector) :
+    Continuous (longitudinalJetReadout projector) :=
   ((hΠ.continuous_fderiv (by simp)).comp continuous_fst).clm_apply
     (continuous_snd.clm_apply continuous_const)
 
@@ -128,26 +128,26 @@ variable (f : C(Square, X)) (hf : ContDiffOn ℝ ∞ (stripMap f) Floer.closedSt
   {K : Set X} (hK : IsCompact K) (hVal : ∀ q, f q ∈ K) {B : ℝ}
   (hB : ∀ z ∈ Floer.closedStrip,
     ‖fderivWithin ℝ (stripMap f) Floer.closedStrip z‖ ≤ B)
-  (t : ChordInterval) (Π : X → Y) (hΠ : ContDiff ℝ ∞ Π)
+  (t : ChordInterval) (projector : X → Y) (hΠ : ContDiff ℝ ∞ projector)
 
 /-- Value profile of the same single smooth projector readout. -/
 def edgeReadoutProfile : ℝ →ᵇ Y :=
-  boundedEdgeJetReadout f hf hK hVal hB t (fun j ↦ Π j.1) (hΠ.continuous.comp continuous_fst)
+  boundedEdgeJetReadout f hf hK hVal hB t (fun j ↦ projector j.1) (hΠ.continuous.comp continuous_fst)
 
 /-- Actual longitudinal derivative profile of that readout. -/
 def edgeReadoutDerivativeProfile : ℝ →ᵇ Y :=
-  boundedEdgeJetReadout f hf hK hVal hB t (longitudinalJetReadout Π)
-    (continuous_longitudinalJetReadout Π hΠ)
+  boundedEdgeJetReadout f hf hK hVal hB t (longitudinalJetReadout projector)
+    (continuous_longitudinalJetReadout projector hΠ)
 
 @[simp] theorem edgeReadoutProfile_apply (s : ℝ) :
-    edgeReadoutProfile f hf hK hVal hB t Π hΠ s = Π (stripMap f (s, (t : ℝ))) := rfl
+    edgeReadoutProfile f hf hK hVal hB t projector hΠ s = projector (stripMap f (s, (t : ℝ))) := rfl
 
 theorem edgeReadoutProfile_eq_function :
-    ⇑(edgeReadoutProfile f hf hK hVal hB t Π hΠ) =
-      fun s : ℝ ↦ Π (stripMap f (s, (t : ℝ))) := rfl
+    ⇑(edgeReadoutProfile f hf hK hVal hB t projector hΠ) =
+      fun s : ℝ ↦ projector (stripMap f (s, (t : ℝ))) := rfl
 
 theorem contDiff_edgeReadoutProfile :
-    ContDiff ℝ ∞ (edgeReadoutProfile f hf hK hVal hB t Π hΠ) := by
+    ContDiff ℝ ∞ (edgeReadoutProfile f hf hK hVal hB t projector hΠ) := by
   rw [edgeReadoutProfile_eq_function]
   have hLine : ContDiff ℝ ∞ (fun s : ℝ ↦ (s, (t : ℝ))) :=
     contDiff_id.prodMk contDiff_const
@@ -158,8 +158,8 @@ theorem contDiff_edgeReadoutProfile :
 /-- The bounded derivative profile is the derivative of the actual value
 profile, including at the physical boundary of the closed strip. -/
 theorem edgeReadoutDerivativeProfile_apply (s : ℝ) :
-    edgeReadoutDerivativeProfile f hf hK hVal hB t Π hΠ s =
-      deriv (edgeReadoutProfile f hf hK hVal hB t Π hΠ) s := by
+    edgeReadoutDerivativeProfile f hf hK hVal hB t projector hΠ s =
+      deriv (edgeReadoutProfile f hf hK hVal hB t projector hΠ) s := by
   rw [edgeReadoutDerivativeProfile, boundedEdgeJetReadout_apply,
     edgeReadoutProfile_eq_function]
   have hd := hasDerivAt_closedStrip_horizontal (s := s) t.property
@@ -190,26 +190,26 @@ def sourceGaugeFromFeatureJets
     (hj : ∀ a, TendstoUniformlyOn (fun a' ↦ featureJet (f a')) (featureJet (f a))
       (𝓝 a) Floer.closedStrip)
     (P : A → Bool → ℝ → Submodule ℝ E)
-    (Π : Bool → X → (E →L[ℝ] E)) (hΠ : ∀ b, ContDiff ℝ ∞ (Π b))
+    (projector : Bool → X → (E →L[ℝ] E)) (hΠ : ∀ b, ContDiff ℝ ∞ (projector b))
     (hIdem : ∀ a b s,
-      let p := Π b (stripMap (f a) (s, (projectorWidth b : ℝ)))
+      let p := projector b (stripMap (f a) (s, (projectorWidth b : ℝ)))
       p * p = p)
     (hPlane : ∀ a b s v,
-      Π b (stripMap (f a) (s, (projectorWidth b : ℝ))) v = v ↔ v ∈ P a b s)
+      projector b (stripMap (f a) (s, (projectorWidth b : ℝ))) v = v ↔ v ∈ P a b s)
     (a₀ : A) : ContinuousWeightedSourceGaugeFamily P a₀ :=
   projectionContinuousWeightedSourceGaugeFamily P
     (fun a b ↦ edgeReadoutProfile (f a) (hf a) hK (hVal a) (hB a)
-      (projectorWidth b) (Π b) (hΠ b))
+      (projectorWidth b) (projector b) (hΠ b))
     (fun a b ↦ edgeReadoutDerivativeProfile (f a) (hf a) hK (hVal a) (hB a)
-      (projectorWidth b) (Π b) (hΠ b))
+      (projectorWidth b) (projector b) (hΠ b))
     (fun b ↦ continuous_boundedEdgeJetReadout f hf hK hVal hB hj
       (projectorWidth b) _ ((hΠ b).continuous.comp continuous_fst))
     (fun b ↦ continuous_boundedEdgeJetReadout f hf hK hVal hB hj
-      (projectorWidth b) _ (continuous_longitudinalJetReadout (Π b) (hΠ b)))
+      (projectorWidth b) _ (continuous_longitudinalJetReadout (projector b) (hΠ b)))
     (fun a b ↦ contDiff_edgeReadoutProfile (f a) (hf a) hK (hVal a) (hB a)
-      (projectorWidth b) (Π b) (hΠ b))
+      (projectorWidth b) (projector b) (hΠ b))
     (fun a b s ↦ edgeReadoutDerivativeProfile_apply (f a) (hf a) hK (hVal a) (hB a)
-      (projectorWidth b) (Π b) (hΠ b) s)
+      (projectorWidth b) (projector b) (hΠ b) s)
     (fun a b s ↦ hIdem a b s)
     (fun a b s v ↦ hPlane a b s v) a₀
 

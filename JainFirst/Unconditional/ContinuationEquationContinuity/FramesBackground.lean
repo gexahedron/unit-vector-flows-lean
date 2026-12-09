@@ -110,7 +110,8 @@ theorem canonicalJetBackground_independent (f : C(Square, X))
     (hB : ∀ z ∈ Floer.closedStrip, ‖fderivWithin ℝ (stripMap f) Floer.closedStrip z‖ ≤ B)
     (hC : ∀ z ∈ Floer.closedStrip, ‖fderivWithin ℝ (stripMap f) Floer.closedStrip z‖ ≤ C) :
     canonicalJetBackground f hf hB = canonicalJetBackground f hg hC := by
-  ext z
+  apply BoundedContinuousFunction.ext
+  intro z
   simp only [canonicalJetBackground_apply]
 
 /-- A full-strip quantitative estimate, with the original first derivative.
@@ -127,7 +128,7 @@ theorem canonicalJetBackground_norm_sub_le (f g : C(Square, X))
         fderivWithin ℝ (stripMap g) Floer.closedStrip z‖ ≤ ε₁) :
     ‖canonicalJetBackground f hf hB - canonicalJetBackground g hg hC‖ ≤ max ε₀ ε₁ := by
   refine (BoundedContinuousFunction.norm_le (le_max_of_le_left hε₀)).2 fun z ↦ ?_
-  simp only [BoundedContinuousFunction.sub_apply, canonicalJetBackground_apply, featureJet,
+  simp only [sub_apply, canonicalJetBackground_apply, featureJet,
     Prod.mk_sub_mk, Prod.norm_def]
   exact max_le_max (hv _ (backgroundClamp_mem z)) (hd _ (backgroundClamp_mem z))
 

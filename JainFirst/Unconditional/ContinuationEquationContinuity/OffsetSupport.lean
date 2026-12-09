@@ -37,7 +37,7 @@ theorem isCompact_localSpliceSupport (a : ℝ) : IsCompact (localSpliceSupport a
   isCompact_Icc.prod isCompact_Icc
 
 private theorem abs_nearby_neck_le {a R : ℝ} (hR : |R - a| < 1) : |R| ≤ |a| + 1 := by
-  have h := abs_add (R - a) a
+  have h := abs_add_le (R - a) a
   rw [sub_add_cancel] at h
   linarith
 
@@ -67,7 +67,7 @@ theorem positive_off_localSpliceSupport {a R : ℝ} (hR : |R - a| < 1)
   have hhalf : |R / 2| ≤ (|a| + 1) / 2 := by
     rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
     exact div_le_div_of_nonneg_right hRbound (by norm_num)
-  have hsum := abs_add (z.1 - R / 2) (R / 2)
+  have hsum := abs_add_le (z.1 - R / 2) (R / 2)
   rw [sub_add_cancel] at hsum
   have hzbound : |z.1| ≤ |a| + 3 := by linarith [abs_nonneg a]
   exact hzK ⟨abs_le.mp hzbound, Ioo_subset_Icc_self hz⟩

@@ -148,7 +148,10 @@ theorem pulledSection_eq_banach (q : Q) (x : B)
   apply Lp.ext
   filter_upwards [hSec, hModel, hSum, equationReaders_ae W g q x]
     with z hsz hmz hsum hread
-  change _ = (W q).offset z + equationDsReader W g q x z +
+  change restoredBanachEquation A.principal (fiberHadamardFactor A.zeroth)
+      A.domain A.radius A.principal_smooth.continuousOn hH.continuousOn
+      (equationParameter W g q, x) z =
+    (W q).offset z + equationDsReader W g q x z +
     A.principal ((W q).background z, (W q).tube.fullBoundedValue (g q x) z)
       (equationDtReader W g q x z) +
     fiberHadamardFactor A.zeroth

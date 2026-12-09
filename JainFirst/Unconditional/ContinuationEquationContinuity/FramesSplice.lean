@@ -107,9 +107,13 @@ theorem continuous_neckSpliceData_U (d : D) :
     Continuous fun q ↦ (neckSpliceData (hN q) d).U := by
   have hs : Continuous fun q ↦ compactStripShift (κ q) (Y q) :=
     continuous_compactStripShift.comp (hκ.prodMk hY)
+  have heval : Continuous fun p : A × Square ↦
+      compactStripShift (κ p.1) (Y p.1) p.2 d :=
+    (continuous_apply d).comp
+      (continuous_eval.comp ((hs.comp continuous_fst).prodMk continuous_snd))
   apply ContinuousMap.continuous_of_continuous_uncurry
-  exact (continuous_apply d).comp
-    (continuous_eval.comp ((hs.comp continuous_fst).prodMk continuous_snd))
+  change Continuous fun p : A × Square ↦ (neckSpliceData (hN p.1) d).U p.2
+  simpa only [neckSpliceData_U, stripSphereCoordinate_apply_eq] using heval
 
 include hY hR hκ in
 /-- The canonical recentred transport at each sphere factor is continuous. -/

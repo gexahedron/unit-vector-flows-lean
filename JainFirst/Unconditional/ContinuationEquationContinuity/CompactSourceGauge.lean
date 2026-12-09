@@ -97,14 +97,14 @@ theorem nonempty_sourceGauge_ofCompactTrace
     exact ⟨f R q,hVal R q,hFeature R q⟩
   obtain ⟨Π₀,hΠ₀,hExact₀⟩ := exists_uniformTraceProjectorReadout incl j₀ hKB hAB hK₀ hK₀i
   obtain ⟨Π₁,hΠ₁,hExact₁⟩ := exists_uniformTraceProjectorReadout incl j₁ hKB hAB hK₁ hK₁i
-  let Π : Bool → Feature → (Fibre →L[ℝ] Fibre) :=
+  let projector : Bool → Feature → (Fibre →L[ℝ] Fibre) :=
     fun b g ↦ if b then Π₁ g.2 else Π₀ g.2
-  have hΠ (b : Bool) : ContDiff ℝ ∞ (Π b) := by
+  have hΠ (b : Bool) : ContDiff ℝ ∞ (projector b) := by
     cases b
     · exact hΠ₀.comp contDiff_snd
     · exact hΠ₁.comp contDiff_snd
   have hExact (R : Ici N) (b : Bool) (s : ℝ) :
-      let p := Π b (stripMap (f R) (s,(projectorWidth b : ℝ)))
+      let p := projector b (stripMap (f R) (s,(projectorWidth b : ℝ)))
       (∀ v, p (p v) = p v) ∧ (∀ v, p v = v ↔ v ∈ planes R R.property b s) := by
     obtain ⟨h₀,h₁,hPlanes⟩ := hTrace.1 R R.property
     dsimp only
@@ -127,7 +127,7 @@ theorem nonempty_sourceGauge_ofCompactTrace
         (hK R R.property (stripParameter s)).2 (hFrame R _)
       exact ⟨h.2.1,h.2.2⟩
   refine ⟨sourceGaugeFromFeatureJets f hf hKF hVal hB hj
-    (fun R : Ici N ↦ planes R R.property) Π hΠ ?_ ?_ a⟩
+    (fun R : Ici N ↦ planes R R.property) projector hΠ ?_ ?_ a⟩
   · intro R b s
     apply ContinuousLinearMap.ext
     intro v

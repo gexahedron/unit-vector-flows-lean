@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.StripGluingSmooth
+import all TauCeti.Geometry.Symplectic.Floer.Pregluing
 
 /-!
 # Joint smoothness across moving chart-preglue seams
