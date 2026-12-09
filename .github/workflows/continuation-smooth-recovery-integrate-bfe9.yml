@@ -8,14 +8,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: continuation-smooth-recovery-integrate-bfe9-${{ github.ref }}
   cancel-in-progress: false
 
 env:
-  MAIN_SHA: 48c75b857fb1d48dc056ad441bc91b21c5e4862a
+  MAIN_SHA: 9dbd80da03fdfceed5a59da7c11d044bd89a5fa7
   PROOF_SHA: 84a38cf7e411084a7c2b0c036bb61591786d3087
   ACCEPTANCE_SHA: b1e8256157e20a63b79d0bff1c806dcec3a2c157
   UPDATER_SHA256: f61c8c03f4fcbca17cc07d12f948ef323a6effeb17f455080bef3aea5b5ded47
@@ -76,6 +76,109 @@ jobs:
             --apply \
             --acceptance docs/validation/continuation-smooth-recovery-20261209-bfe9/acceptance.json \
             --acceptance-commit "$ACCEPTANCE_SHA"
+      - name: Publish only hash-verified immutable Git blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PYTHON'
+          import base64, hashlib, json, lzma, os, pathlib, urllib.request
+          repo = 'gexahedron/unit-vector-flows-lean'
+          assert os.environ['GITHUB_REPOSITORY'] == repo
+          out = pathlib.Path(os.environ['RUNNER_TEMP']) / 'continuation-smooth-recovery-integration-bfe9'
+          report_raw = (out / 'preservation-report.json').read_bytes()
+          report = json.loads(report_raw)
+          assert report['passed'] is True and report['applied'] is True
+          assert report['mainCommit'] == os.environ['MAIN_SHA']
+          assert report['proofCommit'] == os.environ['PROOF_SHA']
+          assert report['acceptanceInput']['commit'] == os.environ['ACCEPTANCE_SHA']
+          assert report['sourcePreservation']['projectImportClosureModules'] == 3092
+          assert report['actualIndexPreservation']['otherRenderedNodesIncludingSourceAndReferenceDataPreserved'] == 790
+          expected_paths = {
+              'blueprint/milestones.json',
+              'blueprint/atomic/catalogue.json',
+              'blueprint/evidence/complete-source-audit.json',
+              'blueprint/atomic/history/continuation-smooth-recovery-bfe9-before.json',
+              'blueprint/index.html',
+              'blueprint/dependency_graph.svg',
+          }
+          records = json.loads((out / 'changed-files.json').read_bytes())
+          assert len(records) == 6 and {x['path'] for x in records} == expected_paths
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+              'Accept': 'application/vnd.github+json',
+              'X-GitHub-Api-Version': '2022-11-28',
+              'User-Agent': 'jain-bfe9-verified-immutable-blob-publisher'}
+          def sha256(raw):
+              return hashlib.sha256(raw).hexdigest()
+          def blob_sha(raw):
+              return hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+          def api(path, body=None):
+              assert path.startswith('/repos/' + repo + '/git/blobs')
+              data = None if body is None else json.dumps(body).encode()
+              request_headers = dict(headers)
+              if data is not None:
+                  request_headers['Content-Type'] = 'application/json'
+              request = urllib.request.Request('https://api.github.com' + path,
+                  data=data, headers=request_headers, method='GET' if body is None else 'POST')
+              with urllib.request.urlopen(request, timeout=120) as response:
+                  return json.load(response)
+          published = []
+          def publish(path, raw, expected_blob=None):
+              actual_blob = blob_sha(raw)
+              if expected_blob is not None:
+                  assert actual_blob == expected_blob, path
+              result = api('/repos/' + repo + '/git/blobs',
+                  {'encoding': 'base64', 'content': base64.b64encode(raw).decode()})
+              assert result['sha'] == actual_blob, path
+              item = {'path': path, 'gitBlob': actual_blob, 'sha256': sha256(raw), 'bytes': len(raw)}
+              published.append(item)
+              print('INTEGRATION_PUBLISHED_BLOB ' + json.dumps(item, separators=(',', ':')), flush=True)
+          for item in records:
+              raw = (out / item['artifactPath']).read_bytes()
+              assert len(raw) == item['after']['utf8_bytes'], item['path']
+              assert sha256(raw) == item['after']['sha256'], item['path']
+              publish(item['path'], raw, item['after']['git_blob_sha1'])
+          prefix = 'docs/validation/continuation-smooth-recovery-20261209-bfe9/'
+          compact = {key: value for key, value in report.items()
+              if key not in {'sourcePreservation', 'sourcePreservationAfter', 'manuscriptsPreserved'}}
+          compact['sourcePreservation'] = {
+              key: value for key, value in report['sourcePreservation'].items()
+              if key not in {'preexistingMainProjectSourceBlobs', 'projectImportClosure'}}
+          compact['manuscriptsPreserved'] = report['manuscriptsPreserved']
+          compact['fullPreservationReport'] = {
+              'path': prefix + 'integration-preservation-full.json.xz',
+              'rawSha256': sha256(report_raw), 'rawBytes': len(report_raw)}
+          compact['publisher'] = {'controllerCommit': os.environ['GITHUB_SHA'],
+              'run': os.environ['GITHUB_RUN_ID'], 'attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'workflow': '.github/workflows/continuation-smooth-recovery-integrate-bfe9.yml',
+              'scope': 'Only immutable Git blobs. No commit, tree or ref mutation.',
+              'artifactZipLocallyDownloaded': False}
+          compressed = lzma.compress(report_raw, preset=6)
+          assert lzma.decompress(compressed) == report_raw
+          compact['fullPreservationReport']['compressedSha256'] = sha256(compressed)
+          compact['fullPreservationReport']['compressedBytes'] = len(compressed)
+          publish(prefix + 'integration-preservation-full.json.xz', compressed)
+          compact_raw = (json.dumps(compact, indent=2, sort_keys=True) + '\n').encode()
+          (out / 'integration-preservation.json').write_bytes(compact_raw)
+          publish(prefix + 'integration-preservation.json', compact_raw)
+          for name in ('baseline-build.log', 'updated-build.log'):
+              raw = (out / name).read_bytes()
+              assert sha256(raw) == report['baselineBuild' if name.startswith('baseline') else 'updatedBuild']['logSha256']
+              publish(prefix + name, raw)
+          combined_xz = api('/repos/' + repo + '/git/blobs/b01b5b424002511febd690b27cd71ea3a29f5db0')
+          assert combined_xz['sha'] == 'b01b5b424002511febd690b27cd71ea3a29f5db0'
+          assert combined_xz['encoding'] == 'base64'
+          compressed_views = base64.b64decode(combined_xz['content'])
+          assert len(compressed_views) == 30536
+          assert sha256(compressed_views) == 'ce02ae96427db3993113163fd75658529d10b4ab6a4b3c62b230c73c2681e84c'
+          views = lzma.decompress(compressed_views)
+          assert len(views) == 1170321
+          assert sha256(views) == '06e08cd0e7101dc7f98a069168dfe4090005e19428feefe1e077d1a0146dd8df'
+          json.loads(views)
+          publish(prefix + 'actual-type-views.json', views, 'c8b17e65f93610c4ced39e89a7670f880e49023e')
+          (out / 'published-blobs.json').write_text(json.dumps(published, indent=2) + '\n')
+          print('INTEGRATION_BLOB_PUBLICATION_COMPLETE ' + str(len(published)), flush=True)
+          PYTHON
       - name: Retain complete guarded changes and preservation evidence
         if: always()
         uses: actions/upload-artifact@v4
