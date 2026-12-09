@@ -63,6 +63,8 @@ instance referenceJetProper (D : Type) [Fintype D] :
     infer_instance
   let _ : SMulCommClass ℝ ℝ (ReferenceFeature D) :=
     smulCommClass_self ℝ (ReferenceFeature D)
+  let _ : Module ℝ (Point →L[ℝ] ReferenceFeature D) :=
+    ContinuousLinearMap.module
   let _ : NormedSpace ℝ (Point →L[ℝ] ReferenceFeature D) :=
     ContinuousLinearMap.toNormedSpace
   let _ : NormedSpace ℝ (ReferenceJet D) := Prod.normedSpace

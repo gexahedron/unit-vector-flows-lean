@@ -46,13 +46,23 @@ local notation "incl" => cobordismFixedBoundary_fullAmbientInclusion Index
 
 variable {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR) (forward : Bool)
   {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
-  {form : SmoothTwoForm Model Target} (hform : form.IsNondegenerate)
-  {A : StripData form} {O K : Set Target}
+  {form : SmoothTwoForm
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel Index))
+    (CobordismFixedBoundaryAmbient (Index → UnitSphere))}
+  (hform : form.IsNondegenerate)
+  {A : StripData form} {O K : Set (CobordismFixedBoundaryAmbient (Index → UnitSphere))}
   (Kplus Kminus : AdmissibleContinuationFamily
     (ContinuationData.ofStripData A) A A O K)
   (bplus bminus : Λ)
-  {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre}
-  (S : SpatialStripTube Model (M := Target) δ planes) (T₀ : ℝ)
+  {δ : ℝ} {planes : Bool → ℝ →
+    Submodule ℝ ((ℂ × (R² × R²)) × (Index → R²))}
+  (S : SpatialStripTube
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel Index))
+    (M := CobordismFixedBoundaryAmbient (Index → UnitSphere)) δ planes) (T₀ : ℝ)
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
