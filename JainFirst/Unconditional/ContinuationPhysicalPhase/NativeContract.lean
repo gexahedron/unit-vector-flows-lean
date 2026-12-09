@@ -16,7 +16,7 @@ continuity of any additionally selected feature family.
 @[expose] public noncomputable section
 
 open Function Manifold Metric Set
-open scoped ENNReal Manifold Topology
+open scoped ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationPhysicalPhase
 
