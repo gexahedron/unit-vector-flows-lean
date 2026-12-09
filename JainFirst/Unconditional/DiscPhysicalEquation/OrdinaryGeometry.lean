@@ -49,12 +49,12 @@ local notation "β" => mixedStageCompatibleCoreSpatialJetAt G axes m T
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
-variable (S : SpatialStripTube Ix (M := Dart E → UnitSphere) δ Plans)
-  (hTube : S.compactTube = mixedStageCompatibleCoreSpatialCompactTube G φ axes m T)
-
 /-- Every point of the actual native fibre ball lies in the true Gram domain.
 The inverse is obtained from the retained tube frame itself. -/
-theorem ordinary_tube_coefficient_domain (q : Point) (v : Fibre)
+theorem ordinary_tube_coefficient_domain
+    (S : SpatialStripTube Ix (M := Dart E → UnitSphere) δ Plans)
+    (hTube : S.compactTube = mixedStageCompatibleCoreSpatialCompactTube G φ axes m T)
+    (q : Point) (v : Fibre)
     (hv : v ∈ ball 0 S.radius) :
     (χ q,v) ∈ mixedStageCompatibleCoreSpatialCoefficientDomain G φ axes m := by
   change Injective (fiberDerivative hphys (χ q,v)) ∧
@@ -71,6 +71,8 @@ theorem ordinary_tube_coefficient_domain (q : Point) (v : Fibre)
 /-- Physical smoothness alone returns closed-strip smoothness of the same
 weighted-completion representative. No coordinate regularity is a premise. -/
 theorem ordinary_tube_coordinate_smooth
+    (S : SpatialStripTube Ix (M := Dart E → UnitSphere) δ Plans)
+    (hTube : S.compactTube = mixedStageCompatibleCoreSpatialCompactTube G φ axes m T)
     {b : StripW1p δ Plans 4} (hb : b ∈ S.region)
     (hs : ContMDiffOn 𝓘(ℝ,Point) Ix ∞ (stripMap (S.map b)) closedStrip) :
     ContDiffOn ℝ ∞ (S.fullBoundedValue b : Point → Fibre) closedStrip := by
@@ -98,6 +100,7 @@ theorem ordinary_tube_coordinate_smooth
       simpa only [fiberDerivative, ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply]
         using mixedStageCompatibleCoreSpatialRead_apply G φ axes m _ hdom v)
 
+omit [Fintype V] [DecidableEq E] in
 /-- The literal background retains the two original within-strip jets of
 the physical disc insertion. -/
 theorem ordinary_tube_background_smooth : ContDiffOn ℝ ∞ β closedStrip := by
@@ -113,7 +116,10 @@ theorem ordinary_tube_background_smooth : ContDiffOn ℝ ∞ β closedStrip := b
 
 /-- Smooth finite coefficients on the full retained fibre ball, with the
 original nonzero zeroth residual and exact actual Hamiltonian readback. -/
-theorem ordinary_tube_pair_geometry (D : StripData (sphereProductForm (Dart E)))
+theorem ordinary_tube_pair_geometry
+    (S : SpatialStripTube Ix (M := Dart E → UnitSphere) δ Plans)
+    (hTube : S.compactTube = mixedStageCompatibleCoreSpatialCompactTube G φ axes m T)
+    (D : StripData (sphereProductForm (Dart E)))
     (hHeight : chordVectorField D =
       fun _ ↦ (sphereProductForm (Dart E)).hamiltonianVectorField (sphereProductHeight axes)) :
     let J := mixedStageCompatibleCoreSpatialPrincipal G φ axes m D.complexStructure
