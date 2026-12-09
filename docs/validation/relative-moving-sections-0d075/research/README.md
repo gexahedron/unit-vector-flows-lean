@@ -1,6 +1,6 @@
 # Further native-atlas adapters
 
-These six sources are uncompiled research outside the active contribution
+These seven sources are uncompiled research outside the active contribution
 manifest. They receive no compiler or action acceptance from the eleven-root
 hosted checks. The original action remains Open. Their import reports list
 additional prerequisite modules which must be qualified or freshly compiled.
@@ -26,17 +26,21 @@ additional prerequisite modules which must be qualified or freshly compiled.
   family, deriving positivity, full end jets and smoothness from the original
   spectral certificates and the exact coefficient attachment.
 
-All six drafts have independent mathematical source reviews. These do
+All seven drafts have independent mathematical source reviews. These do
 not replace compiler checks. The selected composite retains an explicit
 construction-time attachment input; eventual existence must be assembled
 while the already produced G/F/section witnesses remain in scope.
 
-Joint native-to-weighted coverage, the inverse physical readout, the same
-state Fredholm attachment and the full relative native homeomorphism remain
-separate obligations. No blueprint or paper text is changed here.
+MovingCoverage adds joint native-to-weighted coverage, using one open
+parameter/map neighbourhood chosen before the candidate and its individual
+decay rate. It returns the same completed coordinate, its original core
+witness, the literal moved map and the section-zero equality. Its value bound
+is on fullBoundedValue, not the weighted Sobolev norm. Inverse continuity,
+the same-state Fredholm attachment and the full relative native homeomorphism
+remain separate obligations. No blueprint or paper text is changed here.
 
 The archived import reports record their original source snapshot. The current
 owned-source bindings below preserve all unchanged imports and the latest
 reviewed two-source repair; none of these reports substitutes for the next
-fresh compilation or dependency qualification. The coverage design is an
-unimplemented handoff and receives no formalization credit.
+fresh compilation or dependency qualification. The coverage design is now accompanied by a frozen source draft and an
+independent mathematical review; no compiler or action acceptance is claimed.

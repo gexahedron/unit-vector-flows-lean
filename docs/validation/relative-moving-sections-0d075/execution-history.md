@@ -55,3 +55,14 @@ Run [48423866594](https://github.com/gexahedron/unit-vector-flows-lean/actions/r
 Artifact16344072850 has provider ZIP SHA256 `b13f1a663be7e8d155a9d1955d6002ebe9b0517653f8f667189e052e3fb6c29a` and inner TAR SHA256 `d04091663728e653319101a3835bff78a674d4c0eff60d238b81e6f0583048e9`. Independent verification rehashed all4,992 members, twelve frozen sources/configurations,2,456 original receipt/log pairs and all36 successful fresh output parts. The strict phase took120.49 seconds. The complete job log, failure details, source fingerprints and independent review are committed alongside this history.
 
 The sixth source checkpoint retains the originally supplied generic nondegeneracy premise using include hform; it is already proved from the actual symplectic form in the selected application. The domain witness is now explicitly (background z,x). Transport omits only unused source instances and unfolds the original relativeMovingTube in its two tangent identities. Independent original-contract/source review is preserved with all eleven current source snapshots. No theorem is silently weakened to accept a partial computation.
+
+## Coverage and transport checkpoint
+
+The sixth scoped check remains pinned to proof `6e2c4d2d` and helper `c91b743c`. The
+subsequent documentation-only checkpoint `9e2795bf` preserved the six reviewed
+research drafts and the first four exact fourth-run ZIP parts. The present
+checkpoint adds the independently reviewed MovingCoverage draft and extends
+that exact provider archive prefix to 12 of 63 parts. The research draft is
+uncompiled and excluded from the active eleven-module manifest; the archive
+remains incomplete. No compiler result, full native homeomorphism, action
+acceptance or paper change is inferred from either publication.
