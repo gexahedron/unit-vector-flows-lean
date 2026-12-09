@@ -2676,7 +2676,7 @@
       "assumptions": "Use exactly W and C of face-pregluing--disc-coherent-corrections, with their original datum, positive weight, face representative and literal tube maps g. Do not assume g is already a native Strip. Boundary and full-end values are supplied by the face-section construction; smoothness, the pointwise equation and finite energy are separate conclusions."
     },
     {
-      "status": "open",
+      "status": "conditional",
       "legacyId": "face-pregluing",
       "group": "Nonlinear gluing",
       "paper": "foundations",
@@ -2691,10 +2691,27 @@
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Strips.lean",
-        "JainFirst/Floer/StripCore.lean"
+        "JainFirst/Floer/StripCore.lean",
+        "JainFirst/Unconditional/DiscNonlinear/CompletedTrineFaceWMeasuredZeroRegularity.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/Audit.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/Consumer.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/Ordinary.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/OrdinaryGeometry.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/OrdinaryNative.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/Trine.lean"
       ],
-      "evidence": "Open. Formed with the native residual stripResidual (JainFirst/NativeInterface/V2/Strips.lean) and the equation field of Strip (JainFirst/Floer/StripCore.lean). Available: the zeros of the face sections, once their coefficient representation (nonlinear-estimates--disc-physical-coefficients) and smoothness are proved. Missing: those inputs and the passage from the almost-everywhere identity to the pointwise equation.",
-      "assumptions": "Use the literal tube maps of the same C and W, now smooth by face-pregluing--disc-coherent-smooth-recovery. The residual realization is that of nonlinear-estimates--disc-face-sections for the original datum and Hamiltonian. Native Strip membership is not a premise; no map, weight, frame or representative is reselected."
+      "evidence": "Conditional on the unchanged coherent correction-family and closed-strip smooth-recovery inputs. Freshly checked original ordinary and local-S consumers prove the original pointwise Hamiltonian-perturbed Cauchy–Riemann equation for every face, every 0 < ε ≤ ε_C, and every stage including the empty stage, using the same supplied measured zeros and literal tube maps. The ordinary proof recovers coordinate smoothness from the actual physical map and uses the full coefficient residual including the preglue centre term. The local-S case reuses the credited existing regularity theorem. Seven fresh roots, six actual origins, eleven complete exported theorem types and the exhaustive recursive standard-three axiom audit were independently checked against the original artifact and original action. Original evidence: blueprint/evidence/disc-physical-equation-1da18/verification.json; independent original-contract acceptance: blueprint/evidence/disc-physical-equation-1da18/contract-acceptance.json.",
+      "assumptions": "Use the literal tube maps of the same C and W, now smooth by face-pregluing--disc-coherent-smooth-recovery. The residual realization is that of nonlinear-estimates--disc-face-sections for the original datum and Hamiltonian. Native Strip membership is not a premise; no map, weight, frame or representative is reselected.",
+      "conditionalOn": [
+        {
+          "node": "face-pregluing--disc-coherent-corrections",
+          "hypothesis": "One fixed coherent correction family C for the original W and datum Q, with its original common positive scale bound, fixed attaching nodes and regional measured zeros on every face of the complete original carrier. Every conclusion uses those same states and literal tube maps; no zero, representative, weight or frame is reselected."
+        },
+        {
+          "node": "face-pregluing--disc-coherent-smooth-recovery",
+          "hypothesis": "For every member of that same C and every 0 < ε ≤ ε_C, its literal original W tube map is smooth on the closed strip, including both boundary lines, retaining the original datum, positive weight, face representative and full chord paths."
+        }
+      ]
     },
     {
       "status": "conditional",
