@@ -1,0 +1,86 @@
+name: Continuation smooth recovery guarded integration bfe9
+
+on:
+  push:
+    branches: [codex/continuation-smooth-recovery-integrate-20261209-bfe9]
+    paths:
+      - '.github/workflows/continuation-smooth-recovery-integrate-bfe9.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: continuation-smooth-recovery-integrate-bfe9-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  MAIN_SHA: 48c75b857fb1d48dc056ad441bc91b21c5e4862a
+  PROOF_SHA: 84a38cf7e411084a7c2b0c036bb61591786d3087
+  ACCEPTANCE_SHA: b1e8256157e20a63b79d0bff1c806dcec3a2c157
+  UPDATER_SHA256: f61c8c03f4fcbca17cc07d12f948ef323a6effeb17f455080bef3aea5b5ded47
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  prepare-and-verify:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.MAIN_SHA }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch immutable accepted proof and documentation; overlay only owned additions
+        shell: bash
+        run: |
+          python3 - <<'PYTHON'
+          import hashlib, os, pathlib, re, subprocess
+          root = pathlib.Path.cwd()
+          repo = 'gexahedron/unit-vector-flows-lean'
+          assert os.environ['GITHUB_REPOSITORY'] == repo
+          main, proof, accepted = (os.environ[k] for k in ('MAIN_SHA', 'PROOF_SHA', 'ACCEPTANCE_SHA'))
+          assert all(re.fullmatch('[0-9a-f]{40}', s) for s in (main, proof, accepted))
+          def git(*args):
+              return subprocess.check_output(['git', *args], cwd=root).decode('utf-8')
+          assert git('rev-parse', 'HEAD').strip() == main
+          subprocess.run(['git', 'fetch', '--no-tags', '--depth=1', 'origin', proof, accepted], check=True)
+          owned = [
+              'JainFirst/Unconditional/ContinuationSmoothRecovery',
+              'ci/lean/contributions/continuation-smooth-recovery-20261209-bfe9.json',
+              'tools/lean/continuation_smooth_recovery_evidence_bfe9.py',
+              'tools/lean/prepare_continuation_smooth_recovery_acceptance_bfe9.py',
+              'docs/validation/continuation-smooth-recovery-20261209-bfe9',
+          ]
+          paths = git('ls-tree', '-r', '--name-only', accepted, '--', *owned).splitlines()
+          assert len(paths) >= 20
+          for path in paths:
+              assert any(path == p or path.startswith(p + '/') for p in owned), path
+              assert not git('ls-tree', '-r', '--name-only', main, '--', path).strip(), ('collision', path)
+          subprocess.run(['git', 'restore', '--source=' + accepted, '--worktree', '--', *paths], check=True)
+          script = root / 'tools/lean/prepare_continuation_smooth_recovery_acceptance_bfe9.py'
+          assert hashlib.sha256(script.read_bytes()).hexdigest() == os.environ['UPDATER_SHA256']
+          subprocess.run(['python3', '-m', 'py_compile', str(script)], check=True)
+          print('INTEGRATION_OVERLAY', main, proof, accepted, len(paths))
+          PYTHON
+      - name: Verify the original contract and prepare only the accepted target update
+        shell: bash
+        run: |
+          python3 tools/lean/prepare_continuation_smooth_recovery_acceptance_bfe9.py \
+            --main-commit "$MAIN_SHA" \
+            --output-dir "${{ runner.temp }}/continuation-smooth-recovery-integration-bfe9" \
+            --apply \
+            --acceptance docs/validation/continuation-smooth-recovery-20261209-bfe9/acceptance.json \
+            --acceptance-commit "$ACCEPTANCE_SHA"
+      - name: Retain complete guarded changes and preservation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-smooth-recovery-integration-bfe9-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/continuation-smooth-recovery-integration-bfe9
+          if-no-files-found: warn
+          retention-days: 30
