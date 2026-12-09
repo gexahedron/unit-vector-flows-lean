@@ -46,7 +46,7 @@ jobs:
       - name: Record the exact consumer source
         run: |
           test "$(git rev-parse HEAD)" = "$CONSUMER_SOURCE"
-          mkdir -p .lean-ci/checkpoint-producer
+          mkdir -p .lean-ci/checkpoint-producer .lean-ci/dependency-basis
           git rev-parse HEAD > .lean-ci/consumer-source.txt
           df -h .
       - name: Install the pinned Lean toolchain
@@ -62,7 +62,23 @@ jobs:
           lake --keep-toolchain env true
           lake exe cache get
           git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
-      - name: Authenticate the pinned successful main checkpoint
+      - name: Compute the standard compatible build-cache key
+        id: cache-key
+        run: |
+          common_key="$(python3 tools/lean/ci.py key)"
+          echo "key=$common_key" >> "$GITHUB_OUTPUT"
+          echo "save-key=lean-v1-$common_key-$CONSUMER_SOURCE-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-trine-compactness" >> "$GITHUB_OUTPUT"
+      - name: Restore a compatible current or default-branch Actions cache
+        id: cache
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          key: ${{ steps.cache-key.outputs.save-key }}
+          restore-keys: |
+            lean-v1-${{ steps.cache-key.outputs.key }}-
+      - name: Authenticate the pinned successful main checkpoint on a cache miss
+        if: steps.cache.outputs.cache-matched-key == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -111,16 +127,22 @@ jobs:
               raise ValueError('Checkpoint artifact provenance mismatch')
           (directory / 'artifact.json').write_text(json.dumps(artifact, indent=2) + '\n')
           PY
-      - name: Restore the checkpoint with the unchanged common checker
+      - name: Restore and inventory the actual dependency basis
         id: restore
         timeout-minutes: 45
         env:
           GH_TOKEN: ${{ github.token }}
+          RESTORED_ACTIONS_CACHE_KEY: ${{ steps.cache.outputs.cache-matched-key }}
+          REQUESTED_ACTIONS_CACHE_KEY: ${{ steps.cache-key.outputs.save-key }}
+          ACTIONS_CACHE_EXACT_HIT: ${{ steps.cache.outputs.cache-hit }}
+          COMMON_ABI_KEY: ${{ steps.cache-key.outputs.key }}
         run: |
           set -o pipefail
-          python3 tools/lean/ci.py fetch --run 48301018681 --attempt 1 \
-            --repository gexahedron/unit-vector-flows-lean \
-            2>&1 | tee .lean-ci/checkpoint-producer/fetch.log
+          if [[ -z "$RESTORED_ACTIONS_CACHE_KEY" ]]; then
+            python3 tools/lean/ci.py fetch --run 48301018681 --attempt 1 \
+              --repository gexahedron/unit-vector-flows-lean \
+              2>&1 | tee .lean-ci/checkpoint-producer/fetch.log
+          fi
           python3 - <<'PY'
           import hashlib
           import json
@@ -128,11 +150,17 @@ jobs:
           from pathlib import Path
 
           state = Path('.lean-ci')
+          matched = os.environ.get('RESTORED_ACTIONS_CACHE_KEY', '')
+          abi = os.environ['COMMON_ABI_KEY']
+          if matched and not matched.startswith('lean-v1-' + abi + '-'):
+              raise ValueError('Restored Actions cache key does not match the common ABI')
+          if not abi or not (state / 'cache' / abi).is_dir():
+              raise ValueError('The restored basis lacks the current common ABI namespace')
           files = {}
           for root in (state / 'cache', state / 'runs'):
               for path in sorted(root.rglob('*')):
                   if path.is_symlink():
-                      raise ValueError('Restored checkpoint contains a symlink')
+                      raise ValueError('Restored dependency basis contains a symlink')
                   if path.is_file():
                       digest = hashlib.sha256()
                       with path.open('rb') as stream:
@@ -142,22 +170,36 @@ jobs:
                           'sha256': digest.hexdigest(), 'bytes': path.stat().st_size,
                       }
           if not files:
-              raise ValueError('The common checkpoint restore produced no files')
-          receipt = {
-              'schema': 'trine-compactness-checkpoint-restore-20261209/v1',
+              raise ValueError('Dependency restoration produced no files')
+          checkpoint = None if matched else {
               'source_commit': os.environ['CHECKPOINT_SOURCE'],
               'run_id': int(os.environ['CHECKPOINT_RUN']),
-              'run_attempt': int(os.environ['CHECKPOINT_ATTEMPT']),
-              'checkpoint_url': 'https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48301018681/artifacts/16283546905',
-              'consumer_source_commit': os.environ['CONSUMER_SOURCE'],
-              'common_fetch_exit_code': 0,
-              'verification': 'Unchanged ci.py fetch/restore checked the ABI, complete archive inventory and every member checksum before restoration; this inventory hashes all resulting cache/progress files before the new build.',
-              'files': files,
-              'acceptance': 'cache-and-progress-only',
+              'attempt': int(os.environ['CHECKPOINT_ATTEMPT']),
+              'url': 'https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48301018681/artifacts/16283546905',
           }
-          (state / 'checkpoint-producer/restored-inventory.json').write_text(
+          basis = {
+              'kind': 'actions-cache' if matched else 'reviewed-checkpoint',
+              'common_abi_key': abi,
+              'cache_matched_key': matched or None,
+              'cache_requested_key': os.environ.get('REQUESTED_ACTIONS_CACHE_KEY') or None,
+              'cache_exact_hit': os.environ.get('ACTIONS_CACHE_EXACT_HIT') == 'true',
+              'checkpoint': checkpoint,
+              'common_fetch_exit_code': None if matched else 0,
+          }
+          verification = (
+              'Actions restored the recorded compatible cache key. This inventory hashes every resulting cache/progress file; the unchanged common Lake build must recheck current source recipes and freshly elaborate the owned roots. No checkpoint fetch or reviewed-producer identity is claimed for this cache hit.'
+              if matched else
+              'Unchanged ci.py fetch/restore checked the reviewed checkpoint ABI, complete archive inventory and every member checksum before restoration; this inventory hashes all resulting cache/progress files before the new build.'
+          )
+          receipt = {
+              'schema': 'trine-compactness-dependency-basis-20261209/v1',
+              'consumer_source_commit': os.environ['CONSUMER_SOURCE'],
+              'basis': basis, 'verification': verification,
+              'files': files, 'acceptance': 'cache-and-progress-only',
+          }
+          (state / 'dependency-basis/restored-inventory.json').write_text(
               json.dumps(receipt, sort_keys=True) + '\n')
-          print(f'Inventoried {len(files)} verified restored cache/progress files')
+          print(json.dumps({'dependency_basis': basis, 'inventoried_files': len(files)}))
           PY
       - name: Plan the contribution and require its exact implementation and audit roots
         id: plan
@@ -225,6 +267,9 @@ jobs:
           for path in sorted((state / 'checkpoint-producer').rglob('*')):
               if path.is_file():
                   add('checkpoint-producer/' + path.relative_to(state / 'checkpoint-producer').as_posix(), path)
+          for path in sorted((state / 'dependency-basis').rglob('*')):
+              if path.is_file():
+                  add('dependency-basis/' + path.relative_to(state / 'dependency-basis').as_posix(), path)
           for name in ('plan.json', 'hosted-console.log', 'consumer-source.txt'):
               path = state / name
               if path.is_file():
@@ -271,6 +316,9 @@ jobs:
           total_bytes = sum(row['bytes'] for row in inventory.values())
           if total_bytes > 384 * 1024**2:
               raise ValueError('Small owned evidence exceeds its 384MiB unpacked budget')
+          basis_path = state / 'dependency-basis/restored-inventory.json'
+          dependency_basis = json.loads(basis_path.read_text())['basis'] if basis_path.is_file() else None
+          checkpoint = dependency_basis['checkpoint'] if dependency_basis else None
           manifest = {
               'schema': 'trine-compactness-selection-scoped-evidence-20261209/v1',
               'source_commit': source_commit, 'action': spec['action'],
@@ -281,10 +329,12 @@ jobs:
                   'GITHUB_REPOSITORY', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT',
                   'GITHUB_SHA', 'GITHUB_WORKFLOW_SHA', 'GITHUB_WORKFLOW_REF',
                   'GITHUB_REF', 'GITHUB_EVENT_NAME', 'CHECKED_BASE_SHA', 'CONSUMER_SOURCE')},
-              'checkpoint_source_commit': os.environ['CHECKPOINT_SOURCE'],
-              'checkpoint_run_id': int(os.environ['CHECKPOINT_RUN']),
-              'checkpoint_attempt': int(os.environ['CHECKPOINT_ATTEMPT']),
-              'checkpoint_url': 'https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48301018681/artifacts/16283546905',
+              'dependency_basis': dependency_basis,
+              'dependency_basis_receipt': 'dependency-basis/restored-inventory.json' if dependency_basis else None,
+              'checkpoint_source_commit': checkpoint['source_commit'] if checkpoint else None,
+              'checkpoint_run_id': checkpoint['run_id'] if checkpoint else None,
+              'checkpoint_attempt': checkpoint['attempt'] if checkpoint else None,
+              'checkpoint_url': checkpoint['url'] if checkpoint else None,
               'files': inventory, 'uncompressed_bytes': total_bytes,
               'acceptance': 'compiler-evidence-only-independent-axiom-and-original-contract-review-required',
           }
@@ -315,10 +365,12 @@ jobs:
           retention-days: 30
           compression-level: 0
           if-no-files-found: error
-      - name: Preserve the current common cache and dependency progress
-        id: progress
+      - name: Bind reusable progress to the current consumer and dependency basis
+        id: cache-producer
         if: always() && steps.restore.outcome == 'success' && hashFiles('.lean-ci/latest.json') != ''
-        timeout-minutes: 30
+        timeout-minutes: 5
+        env:
+          COMMON_ABI_KEY: ${{ steps.cache-key.outputs.key }}
         run: |
           python3 - <<'PY'
           import json
@@ -344,17 +396,30 @@ jobs:
                   'GITHUB_REPOSITORY', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT',
                   'GITHUB_SHA', 'GITHUB_WORKFLOW_SHA', 'GITHUB_WORKFLOW_REF',
                   'GITHUB_REF', 'GITHUB_EVENT_NAME', 'CONSUMER_SOURCE')},
-              'checkpoint_basis': {
-                  'source_commit': os.environ['CHECKPOINT_SOURCE'],
-                  'run_id': int(os.environ['CHECKPOINT_RUN']),
-                  'attempt': int(os.environ['CHECKPOINT_ATTEMPT']),
-              },
+              'dependency_basis': json.loads((state / 'dependency-basis/restored-inventory.json').read_text())['basis'],
               'build_status': pointer['status'],
               'acceptance': 'cache-and-progress-only',
           }
-          (run / 'progress-producer.json').write_text(json.dumps(provenance, indent=2) + '\n')
+          encoded = json.dumps(provenance, indent=2) + '\n'
+          (run / 'progress-producer.json').write_text(encoded)
+          cache = state / 'cache' / os.environ['COMMON_ABI_KEY']
+          if not cache.is_dir():
+              raise ValueError('Current compatible cache directory is missing')
+          (cache / 'trine-compactness-producer.json').write_text(encoded)
           print(json.dumps(provenance, sort_keys=True))
           PY
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
+      - name: Save compatible Actions cache, including failed-build progress
+        if: always() && steps.cache-producer.outputs.ready == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: ${{ steps.cache-key.outputs.save-key }}
+      - name: Preserve the current common cache and dependency progress
+        id: progress
+        if: always() && steps.cache-producer.outputs.ready == 'true'
+        timeout-minutes: 30
+        run: |
           python3 tools/lean/ci.py pack .lean-ci/progress-checkpoint/checkpoint.tar.gz
           cd .lean-ci/progress-checkpoint
           sha256sum checkpoint.tar.gz > checkpoint.sha256
