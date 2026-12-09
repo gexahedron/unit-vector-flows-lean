@@ -133,8 +133,8 @@ theorem paperNearbyCoordinates_of_retained (ordinaryAxes : Dart E → Vec3) {ε 
       ?_ (cylindricalPhysicalEndpointEndJets G φ edge hRef Up hUp hR a (s, false) hCyl)
       (Kf.family.exact_negative b) (Kf.family.exact_positive b)
       (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
-    simpa only [NativeSelectedContinuationFredholm.compactIncoming_support_eq] using
-      ordinaryEndpointEndJets G φ P s (hOrd P)
+    rw [NativeSelectedContinuationFredholm.compactIncoming_support_eq]
+    exact ordinaryEndpointEndJets G φ P s (hOrd P)
   | incomingToOrdinary P s Kf =>
     intro b
     apply compactNearbyCoordinatesOf (T b) hδ (B b)
@@ -142,8 +142,8 @@ theorem paperNearbyCoordinates_of_retained (ordinaryAxes : Dart E → Vec3) {ε 
       (cylindricalPhysicalEndpointEndJets G φ edge hRef Up hUp hR a (s, false) hCyl) ?_
       (Kf.family.exact_negative b) (Kf.family.exact_positive b)
       (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
-    simpa only [NativeSelectedContinuationFredholm.compactIncoming_support_eq] using
-      ordinaryEndpointEndJets G φ P s (hOrd P)
+    rw [NativeSelectedContinuationFredholm.compactIncoming_support_eq]
+    exact ordinaryEndpointEndJets G φ P s (hOrd P)
   | selectedCompact pm pp i Kf =>
     intro b
     exact compactNearbyCoordinatesOf (T b) hδ (B b)
@@ -159,8 +159,8 @@ theorem paperNearbyCoordinates_of_retained (ordinaryAxes : Dart E → Vec3) {ε 
       ?_ (selectedCompactEndpointEndJets G φ edge hRate p (s, false))
       (Kf.family.exact_negative b) (Kf.family.exact_positive b)
       (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
-    simpa only [NativeSelectedContinuationFredholm.compactIncoming_support_eq] using
-      ordinaryEndpointEndJets G φ P s (hOrd P)
+    rw [NativeSelectedContinuationFredholm.compactIncoming_support_eq]
+    exact ordinaryEndpointEndJets G φ P s (hOrd P)
   | selectedIncomingToOrdinary P s p Kf =>
     intro b
     apply compactNearbyCoordinatesOf (T b) hδ (B b)
@@ -168,8 +168,8 @@ theorem paperNearbyCoordinates_of_retained (ordinaryAxes : Dart E → Vec3) {ε 
       (selectedCompactEndpointEndJets G φ edge hRate p (s, false)) ?_
       (Kf.family.exact_negative b) (Kf.family.exact_positive b)
       (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
-    simpa only [NativeSelectedContinuationFredholm.compactIncoming_support_eq] using
-      ordinaryEndpointEndJets G φ P s (hOrd P)
+    rw [NativeSelectedContinuationFredholm.compactIncoming_support_eq]
+    exact ordinaryEndpointEndJets G φ P s (hOrd P)
   | selectedMoving s he p bCyl forward Kf =>
     intro c
     have hneg := Kf.lower_negative_collar
@@ -186,16 +186,20 @@ theorem paperNearbyCoordinates_of_retained (ordinaryAxes : Dart E → Vec3) {ε 
       (fun _ _ ↦ rfl)
     · rw [hneg chordStart (Or.inl rfl)]
       cases forward with
-      | true => exact selectedMovingEndpointEndJets hQ W s
-          (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) (hOutgoing s) p bCyl
-      | false => exact selectedMovingEndpointEndJets hQ W s
-          (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) (hIncoming s he) p bCyl
+      | true =>
+          exact selectedMovingEndpointEndJets hQ W s
+            (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) (hOutgoing s) p bCyl
+      | false =>
+          exact selectedMovingEndpointEndJets hQ W s
+            (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) (hIncoming s he) p bCyl
     · rw [hpos chordFinish (Or.inl rfl)]
       cases forward with
-      | true => exact selectedMovingEndpointEndJets hQ W s
-          (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) (hIncoming s he) p bCyl
-      | false => exact selectedMovingEndpointEndJets hQ W s
-          (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) (hOutgoing s) p bCyl
+      | true =>
+          exact selectedMovingEndpointEndJets hQ W s
+            (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) (hIncoming s he) p bCyl
+      | false =>
+          exact selectedMovingEndpointEndJets hQ W s
+            (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) (hOutgoing s) p bCyl
 
 /-- **Action `continuation-maps--breaking-nearby-coordinates`.** At the
 original positive packet weight, every retained breaking family in every one

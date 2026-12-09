@@ -738,3 +738,46 @@ source has SHA-256
 No family file was edited in this repair. Fresh checking of `Compact`, the four
 blocked consumers, the exhaustive audit and original-artifact acceptance
 remain pending.
+
+
+## Ninth full-run diagnostic: paper supplier elaboration
+
+Full run
+[48255455825](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48255455825)
+at `5de349e5482fa9353159eb1f6b0f01c498487fff` produced sixteen fresh
+passing module receipts. The compact inclusion bridge and `CompactFamily`
+now pass with stable inputs; both moving modules already pass as well. Only
+`Paper` failed, and `Consumer` and `Audit` were blocked. The original ZIP is
+27,608,473 bytes with SHA-256
+`ea490846f5f997b7c311ab445cfddd2df360f407207af6cdf146bf689a768c30`.
+The inverse-source reviewer independently rehashed the original ZIP and read
+the strict receipts and original paper diagnostics under
+`/tmp/jain-5f89-env/nearby-full-48255455825-logs/`.
+
+Four errors concern the ordinary endpoint supplier after transporting across
+the original `compactIncoming_support_eq`. The prior `simpa using` elaboration
+instantiated the supplier's implicit continuation datum, tracks and endpoint
+paths with unresolved metavariables. The repair first rewrites the goal by
+that same original support equality, then applies the same
+`ordinaryEndpointEndJets` supplier with its expected type. This affects exactly
+the ordinary-to-incoming, incoming-to-ordinary, ordinary-to-selected-incoming
+and selected-incoming-to-ordinary branches. No endpoint, ordinary stage,
+weight, supplied rate or stored datum changes.
+
+The moving branch's first multiline application was parsed outside its inline
+case body, leaving arguments unconsumed and the other alternative missing.
+Each of its four alternatives now places `exact` on its own indented line
+with deeper argument continuations. The complete proof terms are otherwise
+identical: both Boolean directions retain their literal physical profiles,
+their original outgoing or incoming rate certificate, the original `he` for
+the incoming case, and the same selected parameters `p` and `bCyl`.
+
+The coordinate-jet reviewer authored these proof elaboration/layout repairs;
+the inverse-source reviewer independently checked their exact diff against
+the original errors and the all-nine contract. Every public declaration header
+is unchanged, and no new premise or narrower constructor carrier appears.
+Repaired `Paper.lean` has SHA-256
+`7ff272695e3438c31ebab3bc9ff1d5a193843ca38aad30221783549622794614`.
+The sixteen successful lower roots do not by themselves accept the action.
+Fresh checking of this paper proof, `Consumer`, the exhaustive audit and the
+original full artifact remains pending.
