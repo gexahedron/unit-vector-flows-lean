@@ -1,0 +1,93 @@
+name: Base index-two breaking recovery 20261209
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'JainFirst/Unconditional/NativeBaseIndexTwoBreaking/**'
+      - 'ci/lean/contributions/base-index-two-breaking-recovery-20261209.json'
+      - 'tools/lean/base_breaking_recovery_20261209.py'
+      - '.github/workflows/base-breaking-recovery-20261209.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: base-breaking-recovery-20261209-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fresh-owned-roots:
+    if: >-
+      (github.event_name == 'workflow_dispatch' &&
+       github.ref == 'refs/heads/codex/base-index-two-breaking-20261209') ||
+      (github.event_name == 'pull_request' &&
+       github.head_ref == 'codex/base-index-two-breaking-20261209' &&
+       github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      CONSUMER_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+      CONTRIBUTION: ci/lean/contributions/base-index-two-breaking-recovery-20261209.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Require the exact consumer source and pinned toolchain
+        run: |
+          test "$(git rev-parse HEAD)" = "$CONSUMER_SOURCE"
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.36.0'
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Prepare the ephemeral historical receipt paths
+        run: sudo install -d -o "$(id -u)" -g "$(id -g)" /workspace/scratch
+      # The helper owns all ten pinned package checkouts and selected official
+      # mathlib/TauCeti cache bootstrap in the historical logical repository.
+      # No source-build fallback is permitted for these dependency caches.
+      - name: Authenticate and qualify the raw dependency namespace
+        id: prepare
+        timeout-minutes: 100
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          timeout --signal=TERM --kill-after=120s 95m \
+            python3 tools/lean/base_breaking_recovery_20261209.py \
+            --source "$CONSUMER_SOURCE" --contribution "$CONTRIBUTION" prepare
+      - name: Freshly check all eight owned implementation and audit roots
+        id: check
+        timeout-minutes: 210
+        run: |
+          timeout --signal=TERM --kill-after=120s 200m \
+            python3 tools/lean/base_breaking_recovery_20261209.py \
+            --source "$CONSUMER_SOURCE" --contribution "$CONTRIBUTION" check
+      - name: Package small source, receipt, audit and failure evidence
+        if: always()
+        run: |
+          python3 tools/lean/base_breaking_recovery_20261209.py \
+            --source "$CONSUMER_SOURCE" --contribution "$CONTRIBUTION" \
+            package --output .base-breaking-recovery-evidence
+      - name: Preserve the small owned-proof evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: base-index-two-breaking-recovery-20261209-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .base-breaking-recovery-evidence/evidence.tar.gz
+            .base-breaking-recovery-evidence/evidence.sha256
+            .base-breaking-recovery-evidence/manifest.json
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
