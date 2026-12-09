@@ -1,7 +1,7 @@
 module
 
 public import JainFirst.StripGluingNewton
-public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-!
 # Uniform exponential Newton corrections on the retained slices
@@ -72,7 +72,7 @@ theorem exists_uniform_exponential_slice_zeros
     (length : P → ℝ) (f : ∀ p, E p → F p)
     (D : ∀ p, E p →L[ℝ] F p) (Q : ∀ p, F p →L[ℝ] E p)
     (region : ∀ p, Set (E p)) {ρ B C κ A start : ℝ}
-    (hρ : 0 < ρ) (hB : 0 < B) (hC : 0 ≤ C) (hκ : 0 < κ) (hA : 0 ≤ A)
+    (hρ : 0 < ρ) (hB : 0 < B) (hC : 0 ≤ C) (hκ : 0 < κ) (_hA : 0 ≤ A)
     (hregion : ∀ p, closedBall (0 : E p) ρ ⊆ region p)
     (hDQ : ∀ p, (D p).comp (Q p) = ContinuousLinearMap.id ℝ (F p))
     (hQ : ∀ p, ‖Q p‖ ≤ B)
