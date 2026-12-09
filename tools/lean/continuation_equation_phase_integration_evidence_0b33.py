@@ -21,13 +21,14 @@ import shutil
 import tempfile
 
 ACTION = "continuation-maps--breaking-phase-slice"
-INTEGRATION_SOURCE = "7df01e036439680236e9489815dc400a1f5127dc"
-DEPENDENCY_SOURCE = "05da16d29d15be9f2c6eaf62e405aadd1fa69b3c"
-PHASE_SOURCE = "8d97f174ae83909a0a607e1d7e922d0c77c52904"
+INTEGRATION_SOURCE = "8ea7b683915513f08c4eb55dd41406d49b2f2f81"
+PRIOR_INTEGRATION_SOURCE = "7df01e036439680236e9489815dc400a1f5127dc"
+DEPENDENCY_SOURCE = "ce64be11f681e2d7f4a14d503af8c8fc723df174"
+PHASE_SOURCE = "e4cc367a81bc3c63bdd0d5caef1078e34843f6cf"
 ADAPTER_SOURCE = "1fbd72c1c54cf8e2f2048f29ab456cffef53d77d"
 BRANCH = "codex/continuation-phase-equation-integration-0b33"
 PHASE_DIRECTORY = "JainFirst/Unconditional/ContinuationPhysicalPhase/"
-PROVENANCE_DIRECTORY = "blueprint/evidence/continuation-physical-phase-20261209-0b33/integration-05da16d"
+PROVENANCE_DIRECTORY = "blueprint/evidence/continuation-physical-phase-20261209-0b33/integration-ce64be1"
 CONTRIBUTION = PROVENANCE_DIRECTORY + "/contribution.json"
 INVENTORY = PROVENANCE_DIRECTORY + "/inventory.json"
 CI_CONTRIBUTION = "ci/lean/contributions/continuation-equation-phase-integration-0b33.json"
@@ -119,7 +120,7 @@ def scope(repo):
     subprocess.run(["git", "merge-base", "--is-ancestor", INTEGRATION_SOURCE, head],
                    cwd=repo, check=True)
     parents = git_bytes(repo, "show", "-s", "--format=%P", INTEGRATION_SOURCE).decode().split()
-    require(parents == [DEPENDENCY_SOURCE, PHASE_SOURCE],
+    require(parents == [DEPENDENCY_SOURCE, PHASE_SOURCE, PRIOR_INTEGRATION_SOURCE],
             "The original source composition has different parents")
     require(not git_bytes(repo, "status", "--porcelain", "--untracked-files=no"),
             "Tracked validation sources must be clean")
@@ -140,7 +141,9 @@ def scope(repo):
     inventory = read(repo / INVENTORY)
     require(inventory["source_pins"]["dependency"]["commit"] == DEPENDENCY_SOURCE
             and inventory["source_pins"]["physical_phase"]["commit"] == PHASE_SOURCE
-            and inventory["source_pins"]["adapter"]["commit"] == ADAPTER_SOURCE,
+            and inventory["source_pins"]["adapter"]["commit"] == ADAPTER_SOURCE
+            and inventory["source_pins"]["prior_integration"]["commit"] == PRIOR_INTEGRATION_SOURCE
+            and inventory["composition_parents"] == parents,
             "Integration provenance differs")
     audit = inventory["exhaustive_owned_audit"]
     require(audit["expected_owner_count"] == len(OWNERS) == 34
@@ -182,6 +185,8 @@ def scope(repo):
             source.read_text())
     ci.write_json(repo / ".lean-ci/equation-phase-integration-scope.json", {
         "integration_source": INTEGRATION_SOURCE,
+        "prior_integration_source": PRIOR_INTEGRATION_SOURCE,
+        "composition_parents": [DEPENDENCY_SOURCE, PHASE_SOURCE, PRIOR_INTEGRATION_SOURCE],
         "dependency_source": DEPENDENCY_SOURCE,
         "phase_source": PHASE_SOURCE, "adapter_source": ADAPTER_SOURCE,
         "source_commit": head, "changes_since_integration": changed,
@@ -376,6 +381,8 @@ def pack(repo):
         "schema": "continuation-equation-physical-phase-integration-0b33/v1",
         "action": ACTION, "source_commit": head,
         "integration_source": INTEGRATION_SOURCE,
+        "prior_integration_source": PRIOR_INTEGRATION_SOURCE,
+        "composition_parents": [DEPENDENCY_SOURCE, PHASE_SOURCE, PRIOR_INTEGRATION_SOURCE],
         "dependency_source": DEPENDENCY_SOURCE,
         "phase_source": PHASE_SOURCE, "adapter_source": ADAPTER_SOURCE,
         "contribution_manifest": CONTRIBUTION, "ci_contribution_manifest": CI_CONTRIBUTION,
@@ -420,6 +427,8 @@ def main():
         _, plan = scope(repo)
         print(json.dumps({"action": ACTION, "roots": plan["roots"], "audits": plan["audits"],
                           "integration_source": INTEGRATION_SOURCE,
+        "prior_integration_source": PRIOR_INTEGRATION_SOURCE,
+        "composition_parents": [DEPENDENCY_SOURCE, PHASE_SOURCE, PRIOR_INTEGRATION_SOURCE],
                           "required_public_heads": REQUIRED_PUBLIC_HEADS}))
     elif args.mode == "bootstrap":
         bootstrap(repo)
