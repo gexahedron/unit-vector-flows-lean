@@ -85,4 +85,44 @@ theorem exists_small_interior_source_probes
     change ε • T.fullBoundedValue (x j) z = _
     rw [hx j]
 
+/-- The same finite probes can be placed in any supplied source ball
+before an arbitrary genuine source equivalence. The inverse operator
+norm only controls the positive rescaling; the ball and equivalence
+appearing in the conclusion are unchanged. -/
+theorem exists_small_transported_source_probes
+    {planes₀ : Bool → ℝ → Submodule ℝ E}
+    (T : SpatialStripTube I (M := M) δ planes)
+    (g : StripW1p δ planes₀ 4 ≃L[ℝ] StripW1p δ planes 4)
+    {z : Point} (hz : z ∈ openStrip) {ι : Type*} [Fintype ι]
+    (v : ι → E) {ρ : ℝ} (hρ : 0 < ρ) :
+    ∃ ε > (0 : ℝ), ∃ x : ι → StripW1p δ planes₀ 4,
+      (∀ j, x j ∈ closedBall (0 : StripW1p δ planes₀ 4) ρ) ∧
+      (∀ j, T.fullBoundedValue (g (x j)) z = ε • v j) := by
+  let c : ℝ := ‖g.symm.toContinuousLinearMap‖ + 1
+  have hc : 0 < c := by
+    dsimp [c]
+    positivity
+  let r : ℝ := ρ / c
+  have hr : 0 < r := div_pos hρ hc
+  obtain ⟨ε, hε, y, hy, hvalue⟩ :=
+    exists_small_interior_source_probes T hz v hr
+  refine ⟨ε, hε, fun j ↦ g.symm (y j), ?_, ?_⟩
+  · intro j
+    rw [mem_closedBall, dist_zero_right]
+    have hj : ‖y j‖ ≤ r := by
+      simpa only [mem_closedBall, dist_zero_right] using hy j
+    calc
+      ‖g.symm (y j)‖ ≤ ‖g.symm.toContinuousLinearMap‖ * ‖y j‖ :=
+        g.symm.toContinuousLinearMap.le_opNorm (y j)
+      _ ≤ ‖g.symm.toContinuousLinearMap‖ * r :=
+        mul_le_mul_of_nonneg_left hj (norm_nonneg _)
+      _ ≤ c * r :=
+        mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hr.le
+      _ = ρ := by
+        rw [mul_comm]
+        exact div_mul_cancel₀ ρ hc.ne'
+  · intro j
+    rw [g.apply_symm_apply]
+    exact hvalue j
+
 end JainFirst.Unconditional.ContinuationPhysicalPhase
