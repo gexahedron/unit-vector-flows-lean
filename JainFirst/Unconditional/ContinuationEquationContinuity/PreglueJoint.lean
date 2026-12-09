@@ -1,6 +1,6 @@
 module
 
-public import JainFirst.StripGluingSmooth
+public import JainFirst.StripGluingPreglue
 
 /-!
 # Joint continuity across the two pregluing seams
@@ -54,7 +54,7 @@ theorem continuousOn_chartPreglue_varying
     ψ.continuousOn.comp (hv.mono hsub) fun p hp ↦ (hneck p hp.1 hp.2).2.1
   have hw : ContinuousOn
       (fun p ↦ preglue (fun _ ↦ 0) (ψ ∘ u) (ψ ∘ v) (R p) (z p)) neck := by
-    have hc := contDiff_pregluingCutoff.continuous
+  have hc := (contDiff_pregluingCutoff (n := 0)).continuous
     have h := (hc.comp_continuousOn (hs.mono hsub)).smul huψ |>.add
       ((hc.comp_continuousOn (hs.mono hsub).neg).smul hvψ)
     simpa only [preglue, comp_apply, sub_zero, zero_add] using h
@@ -63,11 +63,11 @@ theorem continuousOn_chartPreglue_varying
     ψ.symm.continuousOn.comp hw fun p hp ↦ (hneck p hp.1 hp.2).2.2
   intro p hp
   by_cases hl : (z p).1 < -1
-  · apply (hu p hp).congr_of_eventuallyEq ?_
+  · apply (hu p hp).congr_of_eventuallyEq_of_mem ?_ hp
     exact ((hs p hp).eventually_lt continuousWithinAt_const hl).mono fun q hq ↦
       chartPreglue_left ψ u v hq.le
   by_cases hr : 1 < (z p).1
-  · apply (hv p hp).congr_of_eventuallyEq ?_
+  · apply (hv p hp).congr_of_eventuallyEq_of_mem ?_ hp
     exact (continuousWithinAt_const.eventually_lt (hs p hp) hr).mono fun q hq ↦
       chartPreglue_right ψ u v hq.le
   have hpN : p ∈ neck := ⟨hp, abs_le.mpr ⟨by linarith, by linarith⟩⟩

@@ -1,7 +1,8 @@
 module
 
-public import JainFirst.Unconditional.ContinuationBreakingFrames.Restored
-public import JainFirst.Analysis.RelativeJetSection
+public import JainFirst.NativeInterface.V2.StripSpaces
+public import TauCeti.MeasureTheory.Function.Lp.BoundedContinuous
+public import TauCeti.MeasureTheory.Function.Lp.Operator.LpMultiplication
 
 /-!
 # Continuity of the actual continuation preglue offset
@@ -22,7 +23,7 @@ open scoped BoundedContinuousFunction ContDiff ENNReal Topology
 
 namespace JainFirst.Unconditional.ContinuationEquationContinuity
 
-open JainFirst.Analysis JainFirst.Floer JainFirst.Floer.V4
+open JainFirst.Floer JainFirst.NativeInterface.V2
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -40,8 +41,8 @@ theorem memLp_compactOffsetWeight (δ : ℝ) {K : Set Point} (hK : IsCompact K) 
   have hw : Continuous (fun z : Point ↦ Real.exp (δ * |z.1|)) :=
     Real.continuous_exp.comp (continuous_const.mul continuous_fst.abs)
   obtain ⟨M, hM⟩ := hK.exists_bound_of_continuousOn hw.continuousOn
-  have hFinite : ν K < ∞ := hK.measure_lt_top
-  letI : IsFiniteMeasure (ν.restrict K) :=
+  have hFinite : ν K < (∞ : ℝ≥0∞) := hK.measure_lt_top
+  let : IsFiniteMeasure (Measure.restrict ν K) :=
     ⟨by simpa only [Measure.restrict_apply_univ] using hFinite⟩
   exact (memLp_indicator_iff_restrict hK.measurableSet.nullMeasurableSet).2
     (MemLp.of_bound (hw.continuousOn.aestronglyMeasurable hK.measurableSet) M
@@ -63,19 +64,25 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 infinite-strip measure and the original positive weight remain unchanged. -/
 def compactOffsetMap (δ : ℝ) {K : Set Point} (hK : IsCompact K) :
     (Point →ᵇ E) →L[ℝ] StripLp (E := E) 4 :=
-  (applyWeightedCoefficient (V := E) (compactOffsetWeight δ hK)).comp
+  ((ContinuousLinearMap.apply ℝ (StripLp (E := E) 4) (compactOffsetWeight δ hK)).comp
+    ((Lp.operatorMultiplication (𝕜 := ℝ) (μ := ν) 4).comp
+      (BoundedContinuousFunction.toLpTop ν ℝ))).comp
     ((ContinuousLinearMap.lsmul ℝ ℝ : ℝ →L[ℝ] E →L[ℝ] E).flip.compLeftContinuousBounded Point)
 
 theorem compactOffsetMap_ae (δ : ℝ) {K : Set Point} (hK : IsCompact K)
     (f : Point →ᵇ E) :
     (compactOffsetMap δ hK f : Point → E) =ᵐ[ν]
       fun z ↦ K.indicator (fun w : Point ↦ Real.exp (δ * |w.1|)) z • f z := by
-  filter_upwards [applyWeightedCoefficient_ae (V := E)
-    (compactOffsetWeight δ hK)
-    ((ContinuousLinearMap.lsmul ℝ ℝ : ℝ →L[ℝ] E →L[ℝ] E).flip.compLeftContinuousBounded Point f),
-    compactOffsetWeight_ae δ hK] with z hz hw
-  change compactOffsetMap δ hK f z = (compactOffsetWeight δ hK z) • f z at hz
-  exact hz.trans (by rw [hw])
+  let c : Point →ᵇ (ℝ →L[ℝ] E) :=
+    (ContinuousLinearMap.lsmul ℝ ℝ : ℝ →L[ℝ] E →L[ℝ] E).flip.compLeftContinuousBounded Point f
+  filter_upwards [Lp.operatorMultiplication_ae
+    (BoundedContinuousFunction.toLpTop ν ℝ c) (compactOffsetWeight δ hK),
+    BoundedContinuousFunction.coeFn_toLpTop ν (𝕜 := ℝ) c,
+    compactOffsetWeight_ae δ hK] with z hz hc hw
+  change compactOffsetMap δ hK f z =
+    (BoundedContinuousFunction.toLpTop ν ℝ c) z (compactOffsetWeight δ hK z) at hz
+  rw [hc, hw] at hz
+  exact hz
 
 /-- The compact-window operator equals the original weighted coefficient
 whenever that coefficient vanishes outside the window on the open strip. -/
