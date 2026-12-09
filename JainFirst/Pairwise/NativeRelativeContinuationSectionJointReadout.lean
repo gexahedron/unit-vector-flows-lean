@@ -56,7 +56,9 @@ theorem vertical_atParameter (q : P × (X × E) → A)
     vertical (fun r : X × E ↦ q (a, r)) y = jointVertical q (a, y) := by
   have h := (hq.differentiable (by simp) (a, y)).hasFDerivAt.comp y
     (hasFDerivAt_prodMk_right a y)
-  rw [vertical, h.fderiv]
+  have hf : fderiv ℝ (fun r : X × E ↦ q (a, r)) y =
+      (fderiv ℝ q (a, y)).comp (ContinuousLinearMap.inr ℝ P (X × E)) := h.fderiv
+  rw [vertical, hf]
   rfl
 
 theorem horizontal_atParameter (q : P × (X × E) → A)
@@ -64,7 +66,10 @@ theorem horizontal_atParameter (q : P × (X × E) → A)
     horizontal (fun r : X × E ↦ q (a, r)) p v = jointHorizontal q (a, p) v := by
   have h := (hq.differentiable (by simp) (a, (p.1.1, p.2))).hasFDerivAt.comp
     (p.1.1, p.2) (hasFDerivAt_prodMk_right a (p.1.1, p.2))
-  rw [horizontal, featureValue, h.fderiv]
+  have hf : fderiv ℝ (fun r : X × E ↦ q (a, r)) (p.1.1, p.2) =
+      (fderiv ℝ q (a, p.1.1, p.2)).comp
+        (ContinuousLinearMap.inr ℝ P (X × E)) := h.fderiv
+  rw [horizontal, featureValue, hf]
   rfl
 
 theorem mem_jointDomain_iff (q : P × (X × E) → A)

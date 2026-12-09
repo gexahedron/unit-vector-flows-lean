@@ -8,7 +8,7 @@ This review is mathematical source review. It does not assert compiler or artifa
 
 | Source | SHA256 |
 | --- | --- |
-| `JainFirst/Pairwise/NativeRelativeContinuationSectionJointReadout.lean` | `fea772c033bbd5de1a23ee906142dfb1373627e586915b043c08b32a5b0e74e6` |
+| `JainFirst/Pairwise/NativeRelativeContinuationSectionJointReadout.lean` | `86e377482b2b1e1eaec59973910fcd0e4fef9beceb1547488fd0f416008e5daf` |
 | `JainFirst/Pairwise/NativeRelativeContinuationSectionMovingReferenceGeometry.lean` | `4562ca8ad364c3d4a120cb5019e93aceea2a5461fe6c97003dc57bd2a7195276` |
 | `JainFirst/Pairwise/NativeRelativeContinuationSectionMovingReference.lean` | `9e75b1a2fe77b3a26815cb5be79258af8cfd02b600be4a2606a9e8b01f18252b` |
 | `JainFirst/Pairwise/NativeRelativeContinuationSectionMovingNormalize.lean` | `4abc01e587d76b369fdeb379c5a5491838bf44bffce92226e63fc1446c102603` |
@@ -101,3 +101,7 @@ No manuscript mathematical error is established by these sources. The current tr
 Every owned implementation root and the dedicated audit must pass fresh strict compilation. Reused inputs require the common exact source/configuration/import/output qualification. The audit must inspect every actual-origin declaration, including private and generated declarations, permit only propext, Classical.choice and Quot.sound recursively, verify every required public head's visibility/origin/kind, print full public types and relevant definition bodies, and include each new record's constructor type. Exact source, command, receipt and output bytes must be preserved. Cache hits or this source review alone are not mathematical publication acceptance.
 
 The exact established-theorem reuse path and the remaining relative native-chart interface obligations are recorded in `completed-zero-reuse-review.md`. This is a roadmap, not a claim that those missing adapters have been proved.
+
+## JointReadout elaboration repair source finding: pass
+
+The reviewed second JointReadout source replaces two direct rewrites by explicit typed `fderiv` equalities obtained from the same existing `HasFDerivAt` proof. This reconciles the syntactic composition `q ∘ Prod.mk a` with its definitionally equal lambda. Neither theorem statement, hypothesis, definition nor mathematical dependency changes. The first snapshot remains preserved and the revised proof bytes are recorded separately. Compiler acceptance still depends on the final fresh strict run.
