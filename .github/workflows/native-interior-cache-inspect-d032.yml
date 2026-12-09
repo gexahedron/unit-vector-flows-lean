@@ -1,10 +1,7 @@
 name: Native interior checkpoint inspection d032
 
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/native-interior-cache-inspect-d032.yml'
-      - 'tools/lean/native_interior_cache_inspect_d032.py'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -16,7 +13,7 @@ concurrency:
 
 jobs:
   inspect:
-    if: github.event.pull_request.head.ref == 'codex/paper-frontier-20261209-d032'
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/paper-frontier-20261209-d032'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
