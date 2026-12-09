@@ -54,7 +54,7 @@ theorem reference_centre_in_phaseDomain
   intro w hw
   have hw' : w - (a₀, 0) ∈ Floer.openStrip := by
     change (w - (a₀, 0)).2 ∈ Ioo (0 : ℝ) 1
-    simpa only [Floer.openStrip, Set.mem_setOf_eq, Prod.snd_sub, sub_zero]
+    simpa only [Floer.openStrip, Set.mem_ofPred_eq, Prod.snd_sub, sub_zero]
       using K.interior hw
   have hsrc : (w - (a₀, 0), (0 : E)) ∈ C.source := by
     rw [hsource]
@@ -79,7 +79,7 @@ theorem reference_physicalPhase_at_centre
       intro w hw
       have hw' : w - (a₀, 0) ∈ Floer.openStrip := by
         change (w - (a₀, 0)).2 ∈ Ioo (0 : ℝ) 1
-        simpa only [Floer.openStrip, Set.mem_setOf_eq, Prod.snd_sub, sub_zero]
+        simpa only [Floer.openStrip, Set.mem_ofPred_eq, Prod.snd_sub, sub_zero]
           using K.interior hw
       have hsrc : (w - (a₀, 0), (0 : E)) ∈ C.source := by
         rw [hsource]
@@ -92,8 +92,10 @@ theorem reference_physicalPhase_at_centre
       rw [hf] at hi
       change K.cutoff w * K.covector
         ((ContinuousLinearEquiv.refl ℝ E) (C.symm (w - (a₀, 0), m w)).2) = 0
-      rw [hi]
-      simp
+      have hi₂ : (C.symm (w - (a₀, 0), m w)).2 = (0 : E) :=
+        congrArg (fun p : Point × E ↦ p.2) hi
+      exact (congrArg (fun v : E ↦ K.cutoff w *
+        K.covector ((ContinuousLinearEquiv.refl ℝ E) v)) hi₂).trans (by simp)
     _ = 0 := by simp
 
 /-- The fixed physical phase is continuous on an open neighbourhood
@@ -127,7 +129,7 @@ theorem physicalPhase_pullback_of_reference_tube
       (C.symm (w - (a₀, 0), m w)).2 = model w := by
     have hwOpen : w - (a₀, 0) ∈ Floer.openStrip := by
       change (w - (a₀, 0)).2 ∈ Ioo (0 : ℝ) 1
-      simpa only [Floer.openStrip, Set.mem_setOf_eq, Prod.snd_sub, sub_zero]
+      simpa only [Floer.openStrip, Set.mem_ofPred_eq, Prod.snd_sub, sub_zero]
         using K.interior hw
     have hwClosed : w - (a, 0) ∈ Floer.closedStrip := by
       change (w - (a, 0)).2 ∈ Icc (0 : ℝ) 1
