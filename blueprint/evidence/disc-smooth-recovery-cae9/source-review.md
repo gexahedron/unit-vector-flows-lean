@@ -65,16 +65,22 @@ The local plane transport in `Ordinary` now first abstracts both plane fields an
 
 These are source-reviewed repairs only. Local compiler processes were terminated without producing usable proof diagnostics; an earlier hosted draft and any subsequent hosted revision must be distinguished by exact source hashes. This review makes no successful compilation claim for either revision. The fingerprints below identify the latest re-reviewed draft. Later proof changes require another source review before artifact acceptance.
 
+## Further elaboration repair review
+
+The reviewer independently inspected the actual five-file diff and full resulting files in commit `8d11bf5e5c2abb91d58f217ce5109f70f9b6eea7`. The section-variable types in `OrdinaryGeometry` and `OrdinaryCore` now spell out the existing local notations using `Dart E`, `sphereProductModel (Dart E)`, and `Dart E → EuclideanSpace ℝ (Fin 2)`. These expansions preserve the original mathematical types while avoiding captured-notation elaboration errors. The three ordinary modules and both public consumer modules now explicitly open `_root_.JainFirst.Pairwise`, the namespace containing the original retained geometry. The proof bodies, public hypotheses, quantified stages, supplied states and literal physical maps are unchanged. This source-contract re-review passes; the table below records independently computed SHA256 values also checked against the Git blob identities.
+
+The preceding hosted build at source `5c8fdf4515a0f91f5a45624c4fe8182126d7cc16` failed and supplies diagnostics only. No successful fresh compilation or executed audit is inferred for this repaired revision. Mathematical acceptance remains pending the exact revised-source build and independent original-artifact review.
+
 ## Reviewed source fingerprints
 
 | File | SHA256 |
 | --- | --- |
-| `JainFirst/Unconditional/DiscSmoothRecovery/OrdinaryGeometry.lean` | `9efb11e55d52268c30bae80ac5601369d477cf8aea293ef5fe3c59623e1410d8` |
-| `JainFirst/Unconditional/DiscSmoothRecovery/OrdinaryCore.lean` | `0ab26f769482ba498b68e0b9629e5baa7e983953513ebdd8e4cc71a6be4e29b0` |
-| `JainFirst/Unconditional/DiscSmoothRecovery/Ordinary.lean` | `d470f133a1a2000f1ed540604719b32f80a2e4c68a85bc82317c188dbbe2429d` |
+| `JainFirst/Unconditional/DiscSmoothRecovery/OrdinaryGeometry.lean` | `7c2ae22663fa78f684d476191894c4e83f99e1950b308363f5aed09e93bc7b49` |
+| `JainFirst/Unconditional/DiscSmoothRecovery/OrdinaryCore.lean` | `df66f9246d6f330ce76db4d6440dd77ee3ec4967a4be24f6de23b7ca65d93fca` |
+| `JainFirst/Unconditional/DiscSmoothRecovery/Ordinary.lean` | `c7f978e1d3055c357e5fac66b9a6939f7834b5b161f20ec8a7d72b2056d2d919` |
 | `JainFirst/Unconditional/DiscNonlinear/CompletedTrineFaceWMeasuredZeroRegularity.lean` | `d10e52b075c55867dddc870ccc67db2579749e8337ebaf17624c6a1bd7991e77` |
-| `JainFirst/Unconditional/DiscSmoothRecovery/Main.lean` | `b65f22b05682c410fa97e58832085cb225663617043d0c25419dcd21f07e5da9` |
-| `JainFirst/Unconditional/DiscSmoothRecovery/Consumer.lean` | `55b198dac940a184ca7f9d2f19474174f306f0846b71d608339465502298e319` |
+| `JainFirst/Unconditional/DiscSmoothRecovery/Main.lean` | `1ca12c5f4556560e4f45655861f46d490e8d743b4424d9892c808c245bd454e5` |
+| `JainFirst/Unconditional/DiscSmoothRecovery/Consumer.lean` | `f1f67804110e022c00513be0ab702c7fa19d868519509151dddb770db1e9b1b9` |
 | `JainFirst/Unconditional/DiscSmoothRecovery/Audit.lean` | `62f1292f0d1a3bb97086e0294d892a5203544931d377e0ef7302987372c6f166` |
 | `ci/lean/contributions/disc-smooth-recovery-20261209-cae9.json` | `b4345af163dd71ab5b4813b42dc30592f91d212f1d58a51ae1c6ec257126c1fb` |
 | `blueprint/evidence/disc-smooth-recovery-cae9/original-action.json` | `54ac92d1b7a86148900c5bc6cf0e414993574888fd10f82d46fc774db84ae5d6` |
