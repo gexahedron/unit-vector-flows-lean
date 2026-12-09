@@ -340,3 +340,36 @@ the injective value readout, and consequently the joint map has closed
 range. Core transport extends into that closed range and then yields the
 required injective kernel maps. No unproved Sobolev equivalence, uniform
 first-derivative frame bound, or operator conjugacy is assumed at this step.
+
+## Status recommendation after executable acceptance
+
+While the original `trine-compactness-selection` prerequisite remains Open,
+the honest publication status for this original action is **Conditional**,
+with that sole unfinished selected-packet prerequisite identified by an
+explicit `conditionalOn` entry. All seven original dependency arrows remain.
+
+This follows the repository's stated status contract in `blueprint/README.md`
+and the executable `validate_action_inputs` guard in `blueprint/build.py`:
+a Formalized action may not have an unfinished direct prerequisite.
+The current graph at the reviewed baseline has no Formalized exceptions.
+The accepted continuation smooth-recovery action is an analogous universal
+supplied-data proof whose selected-family application is Conditional on the
+family producer. The accepted collared-Maslov and equal-end-area-degree
+actions likewise preserve an unfinished selected-family application through
+an explicit conditional premise.
+
+For this action the conditional premise should describe the sole common
+initial selection of P, F, aL, the original positive δ and the retained base
+product choices, satisfying the original local compactness caps while
+retaining the original packet's conclusions. The reviewed interior-stratum
+theorem applies to that same output. It does not need a further local
+compactness cap, shrink a weight, or run the selector again. Thus Conditional
+records the outstanding selected-packet application in the unchanged proof
+graph; it is not a new unproved analytic assumption in the universal theorem.
+
+If the separately owned selection action is accepted before publication,
+its current status and exact output contract should be read again. Once all
+seven original prerequisites are Formalized and the full executable evidence
+for this action is independently accepted, this status obstacle disappears.
+No action statement, hypothesis, or dependency should be edited to bypass
+the status guard.
