@@ -87,16 +87,22 @@ theorem exists_negative_moving_physical_reference (hu : u.Nonstationary) :
       mfderiv IP IM (stripMap u.map) z₀ (1, 0) ≠ 0 ∧
       ∃ R₀ : ℝ, ∃ hR₀ : T.start ≤ R₀,
         2 * (B + 1) ≤ R₀ ∧
-        ∃ (χ : PartialDiffeomorph I₀ I₁ (Point × Fibre) (Point × (Target)) ∞)
+        ∃ (χ : PartialDiffeomorph I₀ I₁ (Point × Fibre) (Point × Target) ∞)
           (J : InteriorPhaseTest Fibre),
           χ.source = openStrip ×ˢ ball (0 : Fibre) T.coefficients.radius ∧
-          (χ : Point × Fibre → Point × (Target)) =
+          (χ : Point × Fibre → Point × Target) =
             augmentedTube (T.frames R₀ hR₀).tube ∧
           tsupport J.cutoff ⊆ componentPhaseWindow B ∧
           (∀ z, 0 ≤ J.cutoff z) ∧
           (∫ z, J.cutoff z * J.covector
             ((T.frames R₀ hR₀).tube.frame 0 (negativeEndPoint R₀ z)
               (mfderiv IP IM (stripMap u.map) z (1, 0)))) = 1 ∧
+          ContMDiffOn IP (IM.prod 𝓘(ℝ, Fibre →L[ℝ] ℝ)) ∞
+            (fun z ↦ (⟨stripMap u.map z,
+              referencePhaseCovector (T.frames R₀ hR₀).tube (negativeEndPoint R₀) J z⟩ :
+                CotangentBundle IM Target)) openStrip ∧
+          HasCompactSupport (referencePhaseCovector (T.frames R₀ hR₀).tube
+            (negativeEndPoint R₀) J) ∧
           ∀ (R : ℝ) (hR : R₀ ≤ R) (z : Point), z ∈ componentPhaseWindow B →
             stripMap ((T.frames R (hR₀.trans hR)).tube.map 0) (negativeEndPoint R z) =
               stripMap u.map z := by
@@ -110,16 +116,18 @@ theorem exists_negative_moving_physical_reference (hu : u.Nonstationary) :
     intro z hz
     simpa only [negativeEndPoint, sub_eq_add_neg] using
       negative_moving_reference_centre T hR₀ hlarge hz
-  obtain ⟨J, hJS, hJnonneg, hJone⟩ :=
-    exists_normalized_shifted_reference_component_test S
+  obtain ⟨J, hJS, hJnonneg, hJone, hJsmooth, hJcompact⟩ :=
+    exists_smooth_normalized_shifted_reference_component_test S
       (cobordismFixedBoundary_fullAmbientInclusion D) u (-R₀)
       (isOpen_componentPhaseWindow B) (componentPhaseWindow_subset_openStrip B) hc hz₀ hn
   obtain ⟨χ, hχsource, hχ⟩ := exists_augmentedTubeChart S
   refine ⟨B, hB, z₀, hz₀, hn, R₀, hR₀, hlarge, χ, J, ?_, hχ,
-    hJS, hJnonneg, ?_, ?_⟩
+    hJS, hJnonneg, ?_, ?_, ?_, ?_⟩
   · exact hχsource.trans (congrArg (fun r : ℝ ↦ openStrip ×ˢ ball (0 : Fibre) r)
       (T.frames R₀ hR₀).tube_radius)
   · simpa only [negativeEndPoint, sub_eq_add_neg] using hJone
+  · simpa only [negativeEndPoint, sub_eq_add_neg] using hJsmooth
+  · simpa only [negativeEndPoint, sub_eq_add_neg] using hJcompact
   · intro R hR z hz
     exact negative_moving_reference_centre T (hR₀.trans hR) (hlarge.trans hR) hz
 
@@ -148,16 +156,22 @@ theorem exists_positive_moving_physical_reference (hu : u.Nonstationary) :
       mfderiv IP IM (stripMap u.map) z₀ (1, 0) ≠ 0 ∧
       ∃ R₀ : ℝ, ∃ hR₀ : T.start ≤ R₀,
         2 * (B + 1) ≤ R₀ ∧
-        ∃ (χ : PartialDiffeomorph I₀ I₁ (Point × Fibre) (Point × (Target)) ∞)
+        ∃ (χ : PartialDiffeomorph I₀ I₁ (Point × Fibre) (Point × Target) ∞)
           (J : InteriorPhaseTest Fibre),
           χ.source = openStrip ×ˢ ball (0 : Fibre) T.coefficients.radius ∧
-          (χ : Point × Fibre → Point × (Target)) =
+          (χ : Point × Fibre → Point × Target) =
             augmentedTube (T.frames R₀ hR₀).tube ∧
           tsupport J.cutoff ⊆ componentPhaseWindow B ∧
           (∀ z, 0 ≤ J.cutoff z) ∧
           (∫ z, J.cutoff z * J.covector
             ((T.frames R₀ hR₀).tube.frame 0 (positiveEndPoint R₀ z)
               (mfderiv IP IM (stripMap u.map) z (1, 0)))) = 1 ∧
+          ContMDiffOn IP (IM.prod 𝓘(ℝ, Fibre →L[ℝ] ℝ)) ∞
+            (fun z ↦ (⟨stripMap u.map z,
+              referencePhaseCovector (T.frames R₀ hR₀).tube (positiveEndPoint R₀) J z⟩ :
+                CotangentBundle IM Target)) openStrip ∧
+          HasCompactSupport (referencePhaseCovector (T.frames R₀ hR₀).tube
+            (positiveEndPoint R₀) J) ∧
           ∀ (R : ℝ) (hR : R₀ ≤ R) (z : Point), z ∈ componentPhaseWindow B →
             stripMap ((T.frames R (hR₀.trans hR)).tube.map 0) (positiveEndPoint R z) =
               stripMap u.map z := by
@@ -169,13 +183,13 @@ theorem exists_positive_moving_physical_reference (hu : u.Nonstationary) :
   have hc : ∀ z ∈ componentPhaseWindow B,
       stripMap (S.map 0) (z.1 + R₀, z.2) = stripMap u.map z :=
     fun z hz ↦ positive_moving_reference_centre T hR₀ hlarge hz
-  obtain ⟨J, hJS, hJnonneg, hJone⟩ :=
-    exists_normalized_shifted_reference_component_test S
+  obtain ⟨J, hJS, hJnonneg, hJone, hJsmooth, hJcompact⟩ :=
+    exists_smooth_normalized_shifted_reference_component_test S
       (cobordismFixedBoundary_fullAmbientInclusion D) u R₀
       (isOpen_componentPhaseWindow B) (componentPhaseWindow_subset_openStrip B) hc hz₀ hn
   obtain ⟨χ, hχsource, hχ⟩ := exists_augmentedTubeChart S
   refine ⟨B, hB, z₀, hz₀, hn, R₀, hR₀, hlarge, χ, J, ?_, hχ,
-    hJS, hJnonneg, hJone, ?_⟩
+    hJS, hJnonneg, hJone, hJsmooth, hJcompact, ?_⟩
   · exact hχsource.trans (congrArg (fun r : ℝ ↦ openStrip ×ˢ ball (0 : Fibre) r)
       (T.frames R₀ hR₀).tube_radius)
   · intro R hR z hz
