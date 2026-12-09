@@ -58,13 +58,13 @@ theorem compact_native_jets_of_nondegenerateEnd
     (frame : NondegenerateEnd A L₀ L₁) (hc₀ : IsClosed L₀) (hc₁ : IsClosed L₁)
     {input output : C(ChordInterval, M)}
     (u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output)
-    {v : R2 → M} (hv : ContinuousOn v closedStrip)
-    (hval : TendstoLocallyUniformlyOn (fun n ↦ stripMap (u n).map) v atTop closedStrip) :
+    {v : R2 → M} (hv : ContinuousOn v Floer.closedStrip)
+    (hval : TendstoLocallyUniformlyOn (fun n ↦ stripMap (u n).map) v atTop Floer.closedStrip) :
     ∀ p (Q : Set R2), IsCompact Q →
-      Q ⊆ closedStrip ∩ v ⁻¹' (extChartAt I p).source → ∀ k,
+      Q ⊆ Floer.closedStrip ∩ v ⁻¹' (extChartAt I p).source → ∀ k,
       TendstoUniformlyOn
-        (fun n ↦ iteratedFDerivWithin ℝ k (extChartAt I p ∘ stripMap (u n).map) closedStrip)
-        (iteratedFDerivWithin ℝ k (extChartAt I p ∘ v) closedStrip) atTop Q := by
+        (fun n ↦ iteratedFDerivWithin ℝ k (extChartAt I p ∘ stripMap (u n).map) Floer.closedStrip)
+        (iteratedFDerivWithin ℝ k (extChartAt I p ∘ v) Floer.closedStrip) atTop Q := by
   let _ : frame.low.model.Boundaryless := frame.low_boundaryless
   let _ : frame.high.model.Boundaryless := frame.high_boundaryless
   let _ : IsManifold frame.low.model ∞ frame.low.carrier := frame.low_manifold
@@ -127,13 +127,13 @@ theorem selected_moving_jets_of_locallyUniformly
     (u : ℕ → ContinuationStrip (K.family.data b)
       (movingLowerTrack G edge hRef upper hUpper W a forward)
       (fun _ ↦ (upperBrane edge hR s).support) input output)
-    {v : R2 → M} (hv : ContinuousOn v closedStrip)
-    (hval : TendstoLocallyUniformlyOn (fun n ↦ stripMap (u n).map) v atTop closedStrip) :
+    {v : R2 → M} (hv : ContinuousOn v Floer.closedStrip)
+    (hval : TendstoLocallyUniformlyOn (fun n ↦ stripMap (u n).map) v atTop Floer.closedStrip) :
     ∀ p (Q : Set R2), IsCompact Q →
-      Q ⊆ closedStrip ∩ v ⁻¹' (extChartAt I p).source → ∀ k,
+      Q ⊆ Floer.closedStrip ∩ v ⁻¹' (extChartAt I p).source → ∀ k,
       TendstoUniformlyOn
-        (fun n ↦ iteratedFDerivWithin ℝ k (extChartAt I p ∘ stripMap (u n).map) closedStrip)
-        (iteratedFDerivWithin ℝ k (extChartAt I p ∘ v) closedStrip) atTop Q := by
+        (fun n ↦ iteratedFDerivWithin ℝ k (extChartAt I p ∘ stripMap (u n).map) Floer.closedStrip)
+        (iteratedFDerivWithin ℝ k (extChartAt I p ∘ v) Floer.closedStrip) atTop Q := by
   let hf : SmoothTwoForm.IsNondegenerate form :=
     (cylindricalTraceAmbientForm_isSymplectic.prod (sphereProductForm_isSymplectic RD)).isNondegenerate
   let P := originalHeightData hRef upper hUpper a (∅, false)

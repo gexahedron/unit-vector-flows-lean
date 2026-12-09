@@ -3,6 +3,7 @@ module
 public import JainFirst.Unconditional.ContinuationCentralSmallEnergy.FixedPhysicalGraphEnergy
 public import JainFirst.Unconditional.ContinuationCentralEquationPassage.ShiftedConcentration
 public import JainFirst.Unconditional.ContinuationBreakingPreglue.Coordinates
+import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
 
 /-!
 # The original endpoint equations on translated compact windows
@@ -123,10 +124,12 @@ theorem shifted_endpoint_graph_local_equation (hf : form.IsNondegenerate)
       (hn z ⟨Ioo_subset_Icc_self hz.1, hz.2⟩)
   · intro z hz h0
     refine ⟨h0, ?_⟩
-    exact shifted_at_lower (u n) (fun _ hs ↦ hs.2.2.1) (a n) h0 (hn z hz)
+    exact shifted_at_lower (u n) (A := exactEndpointLocus D P lower upper L₀ L₁)
+      (fun _ hs ↦ hs.2.2.1) (a n) h0 (hn z hz)
   · intro z hz h1
     refine ⟨h1, ?_⟩
-    exact shifted_at_upper (u n) (fun _ hs ↦ hs.2.2.2) (a n) h1 (hn z hz)
+    exact shifted_at_upper (u n) (A := exactEndpointLocus D P lower upper L₀ L₁)
+      (fun _ hs ↦ hs.2.2.2) (a n) h1 (hn z hz)
 
 omit [FiniteDimensional ℝ E] in
 /-- The original negative collar carries both exact coefficients and

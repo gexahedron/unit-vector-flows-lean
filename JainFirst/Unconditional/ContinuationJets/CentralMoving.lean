@@ -39,10 +39,10 @@ theorem continuous_graph_transform_locallyUniformly
     {M Y : Type*} [UniformSpace M] [PseudoMetricSpace Y]
     {T : R2 × M → Y} (hT : Continuous T)
     {u : ℕ → R2 → M} {v : R2 → M}
-    (hu : ∀ n, ContinuousOn (u n) closedStrip) (hv : ContinuousOn v closedStrip)
-    (hval : TendstoLocallyUniformlyOn u v atTop closedStrip) :
+    (hu : ∀ n, ContinuousOn (u n) Floer.closedStrip) (hv : ContinuousOn v Floer.closedStrip)
+    (hval : TendstoLocallyUniformlyOn u v atTop Floer.closedStrip) :
     TendstoLocallyUniformlyOn (fun n z ↦ T (z, u n z))
-      (fun z ↦ T (z, v z)) atTop closedStrip := by
+      (fun z ↦ T (z, v z)) atTop Floer.closedStrip := by
   apply locallyUniformOn_closedStrip_of_compact
   intro A hA hAS
   obtain ⟨K, hK, huK, hvK⟩ :=
@@ -84,13 +84,13 @@ theorem native_moving_jets_of_locallyUniformly
     (u : ℕ → ContinuationStrip D
       (fun s ↦ cobordismFixedBoundaryLower (movingProfile W forward s) Klabel)
       (fun _ ↦ range j₁) input output)
-    {v : R2 → M} (hv : ContinuousOn v closedStrip)
-    (hval : TendstoLocallyUniformlyOn (fun n ↦ stripMap (u n).map) v atTop closedStrip) :
+    {v : R2 → M} (hv : ContinuousOn v Floer.closedStrip)
+    (hval : TendstoLocallyUniformlyOn (fun n ↦ stripMap (u n).map) v atTop Floer.closedStrip) :
     ∀ p (A : Set R2), IsCompact A →
-      A ⊆ closedStrip ∩ v ⁻¹' (extChartAt I p).source → ∀ k,
+      A ⊆ Floer.closedStrip ∩ v ⁻¹' (extChartAt I p).source → ∀ k,
       TendstoUniformlyOn
-        (fun n ↦ iteratedFDerivWithin ℝ k (extChartAt I p ∘ stripMap (u n).map) closedStrip)
-        (iteratedFDerivWithin ℝ k (extChartAt I p ∘ v) closedStrip) atTop A := by
+        (fun n ↦ iteratedFDerivWithin ℝ k (extChartAt I p ∘ stripMap (u n).map) Floer.closedStrip)
+        (iteratedFDerivWithin ℝ k (extChartAt I p ∘ v) Floer.closedStrip) atTop A := by
   let G := physicalGraphGauge (F := F) W forward
   let w (n : ℕ) := inversePhysicalSourceGraph W forward (stripMap (u n).map)
   let wLim := inversePhysicalSourceGraph W forward v
@@ -100,20 +100,20 @@ theorem native_moving_jets_of_locallyUniformly
     isometry_id.prodMap (CrossBlock.Confined.cobordismFixedBoundary_fullAmbientInclusion_isometry F)
   have he' : IsImmersion IG 𝓘(ℝ, R2 × Y) ∞ ιg :=
     source_graph_embedding_isImmersion (cobordismFixedBoundary_fullAmbientInclusion F).isImmersion
-  have hw (n : ℕ) : ContMDiffOn IR IG ∞ (w n) closedStrip :=
+  have hw (n : ℕ) : ContMDiffOn IR IG ∞ (w n) Floer.closedStrip :=
     inversePhysicalSourceGraph_smooth W forward (u n).smooth
-  have hvG : ContinuousOn wLim closedStrip :=
+  have hvG : ContinuousOn wLim Floer.closedStrip :=
     G.symm.contMDiff.continuous.comp_continuousOn (continuous_id.continuousOn.prodMk hv)
-  have hGraph : TendstoLocallyUniformlyOn w wLim atTop closedStrip :=
+  have hGraph : TendstoLocallyUniformlyOn w wLim atTop Floer.closedStrip :=
     continuous_graph_transform_locallyUniformly G.symm.contMDiff.continuous
       (fun n ↦ (u n).smooth.continuousOn) hv hval
   have hLocal : ∀ A : Set R2, IsCompact A → ∀ᶠ n in atTop,
       (∀ z ∈ openStrip ∩ A, IsComplexLinearMap (AlmostComplexStructure.product ℝ)
         ((continuationGaugedGraphACS W forward hf D).almostComplexStructureAt (w n z))
         (mfderiv IR IG (w n) z).toLinearMap) ∧
-      (∀ z ∈ closedStrip ∩ A, z.2 = 0 →
+      (∀ z ∈ Floer.closedStrip ∩ A, z.2 = 0 →
         w n z ∈ {q : R2 | q.2 = 0} ×ˢ range j₀) ∧
-      (∀ z ∈ closedStrip ∩ A, z.2 = 1 →
+      (∀ z ∈ Floer.closedStrip ∩ A, z.2 = 1 →
         w n z ∈ {q : R2 | q.2 = 1} ×ˢ range j₁) := by
     intro A _
     apply Eventually.of_forall

@@ -98,15 +98,15 @@ theorem negative_endpoint_jets
     (length : ℕ → ℝ) (hLength : Tendsto length atTop atTop)
     {v : R2 → M} (hv : ContinuousOn v closedStrip)
     (hval : TendstoLocallyUniformlyOn
-      (fun n z ↦ stripMap (u n).map (z - (length n, 0))) v atTop closedStrip) :
+      (fun n z ↦ stripMap (u n).map (z - (length n, (0 : ℝ)))) v atTop closedStrip) :
     ∀ p (A : Set R2), IsCompact A →
       A ⊆ closedStrip ∩ v ⁻¹' (extChartAt I p).source → ∀ k,
       TendstoUniformlyOn
         (fun n ↦ iteratedFDerivWithin ℝ k
-          (extChartAt I p ∘ fun z ↦ stripMap (u n).map (z - (length n, 0))) closedStrip)
+          (extChartAt I p ∘ fun z ↦ stripMap (u n).map (z - (length n, (0 : ℝ)))) closedStrip)
         (iteratedFDerivWithin ℝ k (extChartAt I p ∘ v) closedStrip) atTop A := by
   have hmap (n : ℕ) : stripMap (compactStripShift (-length n) (u n).map) =
-      fun z ↦ stripMap (u n).map (z - (length n, 0)) := by
+      fun z ↦ stripMap (u n).map (z - (length n, (0 : ℝ))) := by
     funext z
     rw [stripMap_compactStripShift]
     congr 1
@@ -130,15 +130,15 @@ theorem positive_endpoint_jets
     (length : ℕ → ℝ) (hLength : Tendsto length atTop atTop)
     {v : R2 → M} (hv : ContinuousOn v closedStrip)
     (hval : TendstoLocallyUniformlyOn
-      (fun n z ↦ stripMap (u n).map (z + (length n, 0))) v atTop closedStrip) :
+      (fun n z ↦ stripMap (u n).map (z + (length n, (0 : ℝ)))) v atTop closedStrip) :
     ∀ p (A : Set R2), IsCompact A →
       A ⊆ closedStrip ∩ v ⁻¹' (extChartAt I p).source → ∀ k,
       TendstoUniformlyOn
         (fun n ↦ iteratedFDerivWithin ℝ k
-          (extChartAt I p ∘ fun z ↦ stripMap (u n).map (z + (length n, 0))) closedStrip)
+          (extChartAt I p ∘ fun z ↦ stripMap (u n).map (z + (length n, (0 : ℝ)))) closedStrip)
         (iteratedFDerivWithin ℝ k (extChartAt I p ∘ v) closedStrip) atTop A := by
   have hmap (n : ℕ) : stripMap (compactStripShift (length n) (u n).map) =
-      fun z ↦ stripMap (u n).map (z + (length n, 0)) := by
+      fun z ↦ stripMap (u n).map (z + (length n, (0 : ℝ))) := by
     funext z
     rw [stripMap_compactStripShift]
     congr 1

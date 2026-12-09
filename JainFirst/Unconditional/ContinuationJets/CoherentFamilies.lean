@@ -70,9 +70,9 @@ def NegativeJetUpgrade : Prop :=
     (length : ℕ → ℝ), Tendsto length atTop atTop →
     ∀ {v : Point → M}, ContinuousOn v closedStrip →
     TendstoLocallyUniformlyOn
-      (fun n z ↦ stripMap (g n).map (z - (length n, 0))) v atTop closedStrip →
+      (fun n z ↦ stripMap (g n).map (z - (length n, (0 : ℝ)))) v atTop closedStrip →
     PhysicalJetConvergence (I := I)
-      (fun n z ↦ stripMap (g n).map (z - (length n, 0))) v
+      (fun n z ↦ stripMap (g n).map (z - (length n, (0 : ℝ)))) v
 
 /-- The positive endpoint bootstrap, at the exact original shift. -/
 def PositiveJetUpgrade : Prop :=
@@ -81,9 +81,9 @@ def PositiveJetUpgrade : Prop :=
     (length : ℕ → ℝ), Tendsto length atTop atTop →
     ∀ {v : Point → M}, ContinuousOn v closedStrip →
     TendstoLocallyUniformlyOn
-      (fun n z ↦ stripMap (g n).map (z + (length n, 0))) v atTop closedStrip →
+      (fun n z ↦ stripMap (g n).map (z + (length n, (0 : ℝ)))) v atTop closedStrip →
     PhysicalJetConvergence (I := I)
-      (fun n z ↦ stripMap (g n).map (z + (length n, 0))) v
+      (fun n z ↦ stripMap (g n).map (z + (length n, (0 : ℝ)))) v
 
 variable [FiniteDimensional ℝ X] [ProperSpace X]
   {Amb F V : Type}
@@ -127,7 +127,7 @@ def NegativeFamilyPhysicalJets
       (equation (length n) (hNeck n)) (energy (length n) (hNeck n))
     PhysicalJetConvergence (I := I) (fun n ↦ stripMap (g n).map) (stripMap w.map) ∧
     PhysicalJetConvergence (I := I)
-      (fun n z ↦ stripMap (g n).map (z - (length n, 0))) (stripMap u.map)
+      (fun n z ↦ stripMap (g n).map (z - (length n, (0 : ℝ)))) (stripMap u.map)
 
 /-- The original positive coherent states and their unchanged native
 recoveries, with untranslated centre and positive endpoint translation. -/
@@ -156,7 +156,7 @@ def PositiveFamilyPhysicalJets
       (equation (length n) (hNeck n)) (energy (length n) (hNeck n))
     PhysicalJetConvergence (I := I) (fun n ↦ stripMap (g n).map) (stripMap w.map) ∧
     PhysicalJetConvergence (I := I)
-      (fun n z ↦ stripMap (g n).map (z + (length n, 0))) (stripMap u.map)
+      (fun n z ↦ stripMap (g n).map (z + (length n, (0 : ℝ)))) (stripMap u.map)
 
 /-- The original exponential correction bound and geometric bootstraps
 prove the complete negative-family jet statement. No subsequence is chosen. -/

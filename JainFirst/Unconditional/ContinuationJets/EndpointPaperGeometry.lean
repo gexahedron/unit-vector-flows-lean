@@ -55,15 +55,15 @@ theorem compact_negative_endpoint_jets_of_nondegenerateEnd
     {input output : C(ChordInterval, Mₛ)}
     (u : ℕ → ContinuationStrip K (fun _ ↦ L₀) (fun _ ↦ L₁) input output)
     (length : ℕ → ℝ) (hLength : Tendsto length atTop atTop)
-    {v : R2 → Mₛ} (hv : ContinuousOn v closedStrip)
+    {v : R2 → Mₛ} (hv : ContinuousOn v Floer.closedStrip)
     (hval : TendstoLocallyUniformlyOn
-      (fun n z ↦ stripMap (u n).map (z - (length n, 0))) v atTop closedStrip) :
+      (fun n z ↦ stripMap (u n).map (z - (length n, (0 : ℝ)))) v atTop Floer.closedStrip) :
     ∀ p (Q : Set R2), IsCompact Q →
-      Q ⊆ closedStrip ∩ v ⁻¹' (extChartAt Iₛ p).source → ∀ k,
+      Q ⊆ Floer.closedStrip ∩ v ⁻¹' (extChartAt Iₛ p).source → ∀ k,
       TendstoUniformlyOn
         (fun n ↦ iteratedFDerivWithin ℝ k
-          (extChartAt Iₛ p ∘ fun z ↦ stripMap (u n).map (z - (length n, 0))) closedStrip)
-        (iteratedFDerivWithin ℝ k (extChartAt Iₛ p ∘ v) closedStrip) atTop Q := by
+          (extChartAt Iₛ p ∘ fun z ↦ stripMap (u n).map (z - (length n, (0 : ℝ)))) Floer.closedStrip)
+        (iteratedFDerivWithin ℝ k (extChartAt Iₛ p ∘ v) Floer.closedStrip) atTop Q := by
   let _ : frame.low.model.Boundaryless := frame.low_boundaryless
   let _ : frame.high.model.Boundaryless := frame.high_boundaryless
   let _ : IsManifold frame.low.model ∞ frame.low.carrier := frame.low_manifold
@@ -89,15 +89,15 @@ theorem compact_positive_endpoint_jets_of_nondegenerateEnd
     {input output : C(ChordInterval, Mₛ)}
     (u : ℕ → ContinuationStrip K (fun _ ↦ L₀) (fun _ ↦ L₁) input output)
     (length : ℕ → ℝ) (hLength : Tendsto length atTop atTop)
-    {v : R2 → Mₛ} (hv : ContinuousOn v closedStrip)
+    {v : R2 → Mₛ} (hv : ContinuousOn v Floer.closedStrip)
     (hval : TendstoLocallyUniformlyOn
-      (fun n z ↦ stripMap (u n).map (z + (length n, 0))) v atTop closedStrip) :
+      (fun n z ↦ stripMap (u n).map (z + (length n, (0 : ℝ)))) v atTop Floer.closedStrip) :
     ∀ p (Q : Set R2), IsCompact Q →
-      Q ⊆ closedStrip ∩ v ⁻¹' (extChartAt Iₛ p).source → ∀ k,
+      Q ⊆ Floer.closedStrip ∩ v ⁻¹' (extChartAt Iₛ p).source → ∀ k,
       TendstoUniformlyOn
         (fun n ↦ iteratedFDerivWithin ℝ k
-          (extChartAt Iₛ p ∘ fun z ↦ stripMap (u n).map (z + (length n, 0))) closedStrip)
-        (iteratedFDerivWithin ℝ k (extChartAt Iₛ p ∘ v) closedStrip) atTop Q := by
+          (extChartAt Iₛ p ∘ fun z ↦ stripMap (u n).map (z + (length n, (0 : ℝ)))) Floer.closedStrip)
+        (iteratedFDerivWithin ℝ k (extChartAt Iₛ p ∘ v) Floer.closedStrip) atTop Q := by
   let _ : frame.low.model.Boundaryless := frame.low_boundaryless
   let _ : frame.high.model.Boundaryless := frame.high_boundaryless
   let _ : IsManifold frame.low.model ∞ frame.low.carrier := frame.low_manifold
@@ -145,15 +145,15 @@ theorem selected_moving_endpoint_jets_of_escape (b : HilbertParameters) (positiv
     {input output : C(ChordInterval, M)}
     (u : ℕ → ContinuationStrip (K.family.data b) L (fun _ ↦ U) input output)
     (a : ℕ → ℝ) (ha : Tendsto a atTop (if positive then atTop else atBot))
-    {v : R2 → M} (hv : ContinuousOn v closedStrip)
+    {v : R2 → M} (hv : ContinuousOn v Floer.closedStrip)
     (hval : TendstoLocallyUniformlyOn
-      (fun n ↦ stripMap (compactStripShift (a n) (u n).map)) v atTop closedStrip) :
+      (fun n ↦ stripMap (compactStripShift (a n) (u n).map)) v atTop Floer.closedStrip) :
     ∀ p (Q : Set R2), IsCompact Q →
-      Q ⊆ closedStrip ∩ v ⁻¹' (extChartAt Iₘ p).source → ∀ k,
+      Q ⊆ Floer.closedStrip ∩ v ⁻¹' (extChartAt Iₘ p).source → ∀ k,
       TendstoUniformlyOn
         (fun n ↦ iteratedFDerivWithin ℝ k
-          (extChartAt Iₘ p ∘ stripMap (compactStripShift (a n) (u n).map)) closedStrip)
-        (iteratedFDerivWithin ℝ k (extChartAt Iₘ p ∘ v) closedStrip) atTop Q := by
+          (extChartAt Iₘ p ∘ stripMap (compactStripShift (a n) (u n).map)) Floer.closedStrip)
+        (iteratedFDerivWithin ℝ k (extChartAt Iₘ p ∘ v) Floer.closedStrip) atTop Q := by
   let c : ChordInterval := if positive then chordFinish else chordStart
   let H := originalHeightData hRef upper hUpper a_cyl (∅, false)
   let L₀ := lowerBrane G φ edge H (K.lower_slice_smooth c)
@@ -196,23 +196,23 @@ theorem selected_moving_negative_endpoint_jets (b : HilbertParameters)
     {input output : C(ChordInterval, M)}
     (u : ℕ → ContinuationStrip (K.family.data b) L (fun _ ↦ U) input output)
     (length : ℕ → ℝ) (hLength : Tendsto length atTop atTop)
-    {v : R2 → M} (hv : ContinuousOn v closedStrip)
+    {v : R2 → M} (hv : ContinuousOn v Floer.closedStrip)
     (hval : TendstoLocallyUniformlyOn
-      (fun n z ↦ stripMap (u n).map (z - (length n, 0))) v atTop closedStrip) :
+      (fun n z ↦ stripMap (u n).map (z - (length n, (0 : ℝ)))) v atTop Floer.closedStrip) :
     ∀ p (Q : Set R2), IsCompact Q →
-      Q ⊆ closedStrip ∩ v ⁻¹' (extChartAt Iₘ p).source → ∀ k,
+      Q ⊆ Floer.closedStrip ∩ v ⁻¹' (extChartAt Iₘ p).source → ∀ k,
       TendstoUniformlyOn
         (fun n ↦ iteratedFDerivWithin ℝ k
-          (extChartAt Iₘ p ∘ fun z ↦ stripMap (u n).map (z - (length n, 0))) closedStrip)
-        (iteratedFDerivWithin ℝ k (extChartAt Iₘ p ∘ v) closedStrip) atTop Q := by
+          (extChartAt Iₘ p ∘ fun z ↦ stripMap (u n).map (z - (length n, (0 : ℝ)))) Floer.closedStrip)
+        (iteratedFDerivWithin ℝ k (extChartAt Iₘ p ∘ v) Floer.closedStrip) atTop Q := by
   have hmap (n : ℕ) : stripMap (compactStripShift (-length n) (u n).map) =
-      fun z ↦ stripMap (u n).map (z - (length n, 0)) := by
+      fun z ↦ stripMap (u n).map (z - (length n, (0 : ℝ))) := by
     funext z
     rw [stripMap_compactStripShift]
     congr 1
     ext <;> simp [sub_eq_add_neg]
   have hval' : TendstoLocallyUniformlyOn
-      (fun n ↦ stripMap (compactStripShift (-length n) (u n).map)) v atTop closedStrip := by
+      (fun n ↦ stripMap (compactStripShift (-length n) (u n).map)) v atTop Floer.closedStrip := by
     simpa only [hmap] using hval
   simpa only [hmap] using selected_moving_endpoint_jets_of_escape G φ edge hRef upper hUpper
     hR W s a_cyl A forward K b false u (fun n ↦ -length n)
@@ -224,23 +224,23 @@ theorem selected_moving_positive_endpoint_jets (b : HilbertParameters)
     {input output : C(ChordInterval, M)}
     (u : ℕ → ContinuationStrip (K.family.data b) L (fun _ ↦ U) input output)
     (length : ℕ → ℝ) (hLength : Tendsto length atTop atTop)
-    {v : R2 → M} (hv : ContinuousOn v closedStrip)
+    {v : R2 → M} (hv : ContinuousOn v Floer.closedStrip)
     (hval : TendstoLocallyUniformlyOn
-      (fun n z ↦ stripMap (u n).map (z + (length n, 0))) v atTop closedStrip) :
+      (fun n z ↦ stripMap (u n).map (z + (length n, (0 : ℝ)))) v atTop Floer.closedStrip) :
     ∀ p (Q : Set R2), IsCompact Q →
-      Q ⊆ closedStrip ∩ v ⁻¹' (extChartAt Iₘ p).source → ∀ k,
+      Q ⊆ Floer.closedStrip ∩ v ⁻¹' (extChartAt Iₘ p).source → ∀ k,
       TendstoUniformlyOn
         (fun n ↦ iteratedFDerivWithin ℝ k
-          (extChartAt Iₘ p ∘ fun z ↦ stripMap (u n).map (z + (length n, 0))) closedStrip)
-        (iteratedFDerivWithin ℝ k (extChartAt Iₘ p ∘ v) closedStrip) atTop Q := by
+          (extChartAt Iₘ p ∘ fun z ↦ stripMap (u n).map (z + (length n, (0 : ℝ)))) Floer.closedStrip)
+        (iteratedFDerivWithin ℝ k (extChartAt Iₘ p ∘ v) Floer.closedStrip) atTop Q := by
   have hmap (n : ℕ) : stripMap (compactStripShift (length n) (u n).map) =
-      fun z ↦ stripMap (u n).map (z + (length n, 0)) := by
+      fun z ↦ stripMap (u n).map (z + (length n, (0 : ℝ))) := by
     funext z
     rw [stripMap_compactStripShift]
     congr 1
     ext <;> simp
   have hval' : TendstoLocallyUniformlyOn
-      (fun n ↦ stripMap (compactStripShift (length n) (u n).map)) v atTop closedStrip := by
+      (fun n ↦ stripMap (compactStripShift (length n) (u n).map)) v atTop Floer.closedStrip := by
     simpa only [hmap] using hval
   simpa only [hmap] using selected_moving_endpoint_jets_of_escape G φ edge hRef upper hUpper
     hR W s a_cyl A forward K b true u length hLength hv hval'
