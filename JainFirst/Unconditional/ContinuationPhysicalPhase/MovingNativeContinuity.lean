@@ -104,7 +104,7 @@ theorem continuousOn_alignment_of_native
         (0 : StripW1p δ (T.frames R₀ (F.start_le.trans R₀.property)).planes 4) ρ)) :
     ContinuousOn (fun q : G.neighborhood ↦
       (F.alignment q.val).toContinuousLinearEquiv.toContinuousLinearMap) N := by
-  have hz₀ : F.phase.anchor ∈ closedStrip :=
+  have hz₀ : F.phase.anchor ∈ JainFirst.Floer.closedStrip :=
     Ioo_subset_Icc_self F.phase.anchor_mem.2
   have hreference : negativeEndPoint F.neck F.phase.anchor ∈ openStrip := by
     exact F.phase.anchor_mem.2
@@ -281,7 +281,7 @@ theorem continuousOn_alignment_of_native
         (0 : StripW1p δ (T.frames R₀ (F.start_le.trans R₀.property)).planes 4) ρ)) :
     ContinuousOn (fun q : G.neighborhood ↦
       (F.alignment q.val).toContinuousLinearEquiv.toContinuousLinearMap) N := by
-  have hz₀ : F.phase.anchor ∈ closedStrip :=
+  have hz₀ : F.phase.anchor ∈ JainFirst.Floer.closedStrip :=
     Ioo_subset_Icc_self F.phase.anchor_mem.2
   have hreference : positiveEndPoint F.neck F.phase.anchor ∈ openStrip := by
     exact F.phase.anchor_mem.2
