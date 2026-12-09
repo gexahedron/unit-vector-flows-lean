@@ -25,10 +25,10 @@ import urllib.request
 import zipfile
 
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
-PROOF = "36c6748272f1176ec4a1c34f44fe8f2ff0125723"
-TREE = "65a6b1bbaa50fe3ed5f9030a1eeec8dd9dd87e68"
-CONTROLLER = "8146a51216eb2607a8c7da9a3c99f0467f043783"
-CONTROLLER_TREE = "60f2f72b154cdd51af03df62819c610b402169a2"
+PROOF = "6175012ae6b01fb52804d20e94477d6dfb6109e8"
+TREE = "637dfc503a208dd57436209c9241f2ebfa630150"
+CONTROLLER = "884a68aedfcf92f74acd78b4a60fd0ff193e6b52"
+CONTROLLER_TREE = "42cb41375635ae5cfcfa927fa00a699ba0e17c13"
 PRODUCER_BRANCH = "codex/disc-finite-energy-check-20261209-400c"
 PRODUCER_WORKFLOW = ".github/workflows/disc-finite-energy-check-400c.yml"
 PRODUCER_HELPER = "tools/lean/disc_finite_energy_evidence_400c.py"
@@ -318,9 +318,9 @@ def check_sources(manifest, members, proof, controller):
     for path in PRODUCER_FILES:
         require(members["controller/" + path] == controller.read(path), "Controller bytes differ from immutable Git")
     require(sha(members["controller/" + PRODUCER_HELPER]) ==
-            "6f152add439ee4afeb6ea048d4aee103c36e21b568d7455b5404941484101c33", "Reviewed producer helper changed")
+            "32a3e66e09f27b82df49cb732e6ca2935ccb8ff20613c167aa7b14b4a722a1fe", "Reviewed producer helper changed")
     require(sha(members["controller/" + PRODUCER_BOOTSTRAP]) ==
-            "5cc8aee93840b207034a3bd0121af405829b6b689ff4504ba4999d113f6b21af", "Reviewed portable bootstrap changed")
+            "e0b25082015f6532e13a7cc46fdef662441ab83af81249d15a11989644a4971b", "Reviewed portable bootstrap changed")
     contribution = decode(members["source/" + CONTRIBUTION])
     require(contribution == {"action": ACTION, "roots": list(IMPLEMENTATIONS), "audits": [AUDIT]},
             "Contribution contract changed")
