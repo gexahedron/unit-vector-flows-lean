@@ -51,6 +51,7 @@ variable {X H M Amb F : Type}
   {A : FixedCoefficients incl F} {centre : C(Square, M)}
   (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)
 
+omit [FiniteDimensional ℝ Amb] in
 /-- Positive weight transfers the original preglue's longitudinal L² estimate
 to the literal physical map of any regional state whose physical map is
 smooth.  Smoothness of its coordinate is derived in the same tube. -/

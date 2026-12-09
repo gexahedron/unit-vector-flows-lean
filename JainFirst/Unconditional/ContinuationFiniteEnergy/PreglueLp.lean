@@ -41,6 +41,7 @@ section Lp
 
 variable {A : Type} [NormedAddCommGroup A] [NormedSpace ℝ A]
 
+omit [NormedSpace ℝ A] in
 /-- A continuous closed-strip field that agrees with L² fields outside a
 finite middle window is itself L² on the original open-strip measure. -/
 theorem memLp_two_of_exterior_agreement
@@ -163,7 +164,8 @@ theorem positivePreglue_longitudinal_memLp_two
   · intro z hz hzs
     exact congrArg i (hR.central z hz hzs)
   · intro z hz hzs
-    simpa only [sub_eq_add_neg, Prod.neg_mk, neg_zero] using congrArg i (hR.beyond z hz hzs)
+    simpa only [Function.comp_def, sub_eq_add_neg, Prod.neg_mk, neg_zero] using
+      congrArg i (hR.beyond z hz hzs)
 
 end Preglues
 

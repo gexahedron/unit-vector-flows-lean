@@ -27,15 +27,17 @@ CONTRIBUTION = "ci/lean/contributions/continuation-finite-energy-4210.json"
 HELPER = "tools/lean/continuation_finite_energy_evidence_4210.py"
 WORKFLOW = ".github/workflows/continuation-finite-energy-check-4210.yml"
 DONOR_RECEIPT = "finite-energy-4210-donor.json"
-# These are the exact reviewed proof/common-control bytes at PROOF_HEAD.
+# These are the independently reviewed current proof/common-control bytes.
+# PROOF_HEAD retains the original reviewed ancestry anchor; compiler repairs
+# are identified by their current hashes below and their saved review records.
 PINNED = {
     "JainFirst/Unconditional/ContinuationFiniteEnergy/Audit.lean": "b24bb57dde9a77f8f915be8e80ca18f7b011903943c8ec461e65be1389088d79",
     "JainFirst/Unconditional/ContinuationFiniteEnergy/Compact.lean": "845d5bb6b35b0eff9f11d87451222a93483ca2976e49c0a95bdeb3da599e4ab4",
-    "JainFirst/Unconditional/ContinuationFiniteEnergy/FramedEnergy.lean": "676cb9f71852199d617182da93b8438c36fa77b63ecfea31d66803e3c3f52200",
+    "JainFirst/Unconditional/ContinuationFiniteEnergy/FramedEnergy.lean": "334778ff209113dd6d306f4b5a15df666db894a7d616b75f2aa04494e978a4e2",
     "JainFirst/Unconditional/ContinuationFiniteEnergy/Moving.lean": "b33efff4c0a7b7c68272ce538d4259abf84589abaf6821a2d46af083e4bd730f",
     "JainFirst/Unconditional/ContinuationFiniteEnergy/Paper.lean": "695807494c2e6006923b63d31ae59aab023561c6feaecf1aec3711496666ad71",
     "JainFirst/Unconditional/ContinuationFiniteEnergy/PreglueComponents.lean": "ddaf47bdc4c058bac26b15c406b035fe35d3eb950967baf7c664811613558774",
-    "JainFirst/Unconditional/ContinuationFiniteEnergy/PreglueLp.lean": "c9192fbadb7a4efa1bc42d433b6a4e851bba8c469601eac8b4cfcbe358538589",
+    "JainFirst/Unconditional/ContinuationFiniteEnergy/PreglueLp.lean": "76e8fc9b30d574361fb1e4ed0c919831bc0f296b4493ac48fda8ea07ec7edf6e",
     CONTRIBUTION: "5f520740abfa34d5bf018cbb479f6e762872e875c2c4eca5c625ae8780e55f02",
     "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
     "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
