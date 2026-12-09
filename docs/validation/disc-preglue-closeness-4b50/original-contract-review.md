@@ -243,3 +243,137 @@ if a dependent cast obscures their definitional identity.
 
 This addendum does not certify Lean success, an axiom inventory, or the final
 paper application. Those gates remain pending.
+
+## Source-review addendum: original ordinary and trine applications
+
+Reviewed independently at source commit
+`705da108abdff9ead0b4c5dc7c74bc84c90e09f0` on 2026-12-09. The application
+contracts and the import reductions described below are accepted at the
+source-contract level. This addendum is not a compiler or exported-axiom
+certificate; fresh strict checking and inspection of the resulting public
+declarations remain separate gates.
+
+### The named area index preserves the original reading
+
+`nativeWholeSquareClose_of_retainedReading` accepts the supplied original
+`StripDiscReading` with an arbitrary named energy constant `area` and the
+identity `d.disc.area form = area`. Its conclusion contains that same
+reading's `.node n` and `.scale_pos n` literally. The proof eliminates the
+area equality and applies the previously reviewed original-reading theorem.
+It does not construct another reading or invoke choice again. In particular,
+the dependent energy index is changed without replacing the sequence,
+marked disc, node sequence or scale sequence. The conclusion preserves the
+shift `reading.node n - node`, with an arbitrary fixed real `node`.
+
+### Actual geometry and original Maslov-two area
+
+`PaperGeometry.lean` discharges the geometric and area facts that the
+generic analytic argument needs:
+
+- `ordinaryFibreDisc_area_two_pi` and `trineFibreDisc_area_two_pi` apply
+  `fibreDisc_maslov` to the literal `fibreDisc` of the supplied carrier fibre.
+  On each Boolean side, the already established `stage_area` or `trine_area`
+  identity gives area equal to pi times that same Maslov index. Substitution
+  of index two gives `2 * Real.pi`. No normalized replacement disc appears.
+- `ordinaryDisc_chordInitial_discrete` uses the full original
+  `chordFiniteness`, transports it through `chordInitialEquiv`, and obtains
+  discreteness of the entire original endpoint locus. The equivalence is
+  used in its direct direction, from actual Hamiltonian chords to their
+  initial points. No selected finite subset is introduced.
+- This ordinary argument includes the empty stage. The original
+  `chordFiniteness` proof explicitly splits `s = ∅`, using the actual local
+  trine product there, handles the disjoint final stage, and handles the
+  remaining height stages. The new theorem has no `s ≠ ∅` premise.
+- `trineDisc_chordInitial_discrete` uses
+  `prescribedHeight_chordInitial_discrete` for the supplied `F.data aL` and
+  `F.height aL`. Its hypotheses `0 < εL` and `εL < Real.pi` are the original
+  admissible range of `height-mixed-decay`, already identified above. They
+  are not new analytic assumptions. The ordinary family stores these bounds
+  as `local_pos` and `local_lt_pi`.
+
+The final applications also use the existing actual isometric ambient
+inclusions, smooth immersions and compact Lagrangian parametrizations of
+the original labels. The trine local instances are exactly the established
+`trineArcBrane` instances on each side.
+
+### Exact final theorem contracts
+
+In `PaperApplication.lean`, `stageCarrier_wholeSquare_preglue_close` quantifies over
+every original `OrdinaryStageFamily`, every stage `s`, every member `c` of
+the complete `OrdinaryFaceCarrier P s`, and every original configuration
+sequence converging to `stageDiscFaceBuilding` of `stageCarrierFace c`.
+The conclusion uses the original `Stage.toStrip` sequence and literally
+`stageCarrierDiscReading G φ P s c u h` in both its translation and scale.
+The comparison map is the published `ordinaryPreglue c.2.2` at that same
+scale and the supplied fixed node. It includes both sides and `s = ∅`.
+
+The theorem `trineCarrier_wholeSquare_preglue_close` has the
+corresponding contract for every member of `TrineFaceCarrier F aL`, with
+the original admissible height range. Its conclusion uses the original
+`Trine.toStrip`, the literal `trineCarrierDiscReading F aL c u h`, and the
+published `trineFibrePreglue c.2.2`. Both proofs pass the exact same
+`fibreDisc`, named retained reading, and proved area equality to the
+generic retained-reading theorem.
+
+In both cases the distance is on the entire compactified square. There is
+no additional energy-capture, chart-confinement, no-neck, tail-confinement,
+subsequence, node-drift, or scale-ratio hypothesis. Neither application
+introduces a new convergence witness. The fixed-node parameter remains
+universal, allowing separately established slice normalizations to use
+their chosen fixed node. The nonlinear correction, slice construction,
+inverse uniqueness and collar homeomorphism remain separate actions.
+
+### Import reductions preserve the existing mathematical statements
+
+The full source text from `section Normed` through `end PhysicalReadout`
+in the new `HalfAnnulus.lean` compares byte-for-byte equal with the same
+sections in `JainFirst/Pairwise/TrineHeightCriticalClassShell.lean`.
+This includes all hypotheses, all three theorem statements and their
+proofs: `halfAnnulus_norm_sub_le_of_uniform_derivative`,
+`halfAnnulus_norm_sub_le_of_scaled_derivative`, and
+`boundaryAffine_unit_readout_derivative`. The common section SHA256 is
+`5ec2fbf0a667f40c103953e26f7c104a8194dce13a48cd2add3fa7a3bb3a2740`.
+The new contribution namespace, elementary imports and attribution do not
+change these generic proofs. `Shell.lean` changes only its import and the
+opened namespace.
+
+`RadialFromCapture.lean` now imports the existing
+`JainFirst/Pairwise/NativeSelectedStageFirstDiscNeckCoordinates.lean` and
+calls
+`Pairwise.NativeSelectedStageFirstDisc.PhysicalCoordinates.exists_strip_smallEnergy_complex_independent_boundaries`.
+The entire declaration and proof of this theorem are byte-for-byte equal
+to the previously used declaration in
+`JainFirst/Pairwise/TrineHeightCriticalClassMeanValue.lean`; the common
+declaration/proof SHA256 is
+`343cdda87d2bd8eccdfad5003e2b2d3f76887e55adc4206e71f2358ba7913c90`.
+Its inherited variable assumptions were also checked and agree. The
+estimate uses the same original complex strip density, the same
+within-domain derivative, the same radius bound and the same two independent
+Lagrangian boundary conditions. It adds no selected-family premise.
+The only changes in `RadialFromCapture.lean` are this import and the
+qualified theorem name. All three original peer source files remain
+unchanged from baseline `cd1598997c9a2424672a254c4079ef8789996640`.
+
+No mathematical mismatch requiring a manuscript change was found in
+these applications or import reductions. This assessment concerns the
+paper's global comparison obligation; it does not assert completion of
+the remaining gluing and collar obligations.
+
+### Pinned application and import source identities
+
+The following are complete file SHA256 values at the reviewed source
+commit, including the then-current original-reading adapter. The earlier
+adapter hash above records the earlier review snapshot and is preserved
+for provenance.
+
+| Source | SHA256 |
+| --- | --- |
+| `JainFirst/Unconditional/DiscCollarPreglueCloseness/OriginalConvergence.lean` | `acea37553521d644900e99777058e731745e5a7572ab2fa3371d1a404f847e88` |
+| `JainFirst/Unconditional/DiscCollarPreglueCloseness/PaperGeometry.lean` | `90b582fb678bf939ce9fd5896b460395656416ea649c22d820f94b60c3d635fe` |
+| `JainFirst/Unconditional/DiscCollarPreglueCloseness/PaperApplication.lean` | `b6d09837993462264363cd0ee46dd067f3013e06bea39cb25152e55cc739b751` |
+| `JainFirst/Unconditional/DiscCollarPreglueCloseness/HalfAnnulus.lean` | `ce6112118885f790b53c5e66d95038e8fc0d6eee4699e7f8c1f5dc5c6bb8469e` |
+| `JainFirst/Unconditional/DiscCollarPreglueCloseness/Shell.lean` | `b4cbe93b97dcf3213722be4d6b56854d0a58eed7f64156478910f0e9fcf0ef22` |
+| `JainFirst/Unconditional/DiscCollarPreglueCloseness/RadialFromCapture.lean` | `3c5d4e0b5e8c52ea64170f817e6e234b576f92019f37ee7392a6820f8ae3e73c` |
+| `JainFirst/Pairwise/TrineHeightCriticalClassShell.lean` | `1ed7334f9865fd4ae05bbcc716c086d7740b0738361e9fcc027fb0763aec96b8` |
+| `JainFirst/Pairwise/TrineHeightCriticalClassMeanValue.lean` | `ec782197f76b3984b458cb85fdfc3e42648eb4ed1ff4ae6161fb787da07e3b6d` |
+| `JainFirst/Pairwise/NativeSelectedStageFirstDiscNeckCoordinates.lean` | `c1a064dc3fc49398631c3b10245a023784c59d7608f441a85fe8c81f116d42bf` |

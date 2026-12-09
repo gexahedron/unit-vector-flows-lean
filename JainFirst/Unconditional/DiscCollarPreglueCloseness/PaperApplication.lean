@@ -2,6 +2,8 @@ module
 
 public import JainFirst.Unconditional.DiscCollarPreglueCloseness.OriginalConvergence
 public import JainFirst.Unconditional.DiscCollarPreglueCloseness.PaperGeometry
+public import JainFirst.Unconditional.DiscNativeConvergence.Carriers
+import all JainFirst.NativeInterface.V2.Application
 import all JainFirst.Native.NativeDiscFacePreglueOrdinary
 import all JainFirst.Native.NativeDiscFacePreglueTrineFibre
 import all JainFirst.Native.NativeDiscFacePreglueFibre

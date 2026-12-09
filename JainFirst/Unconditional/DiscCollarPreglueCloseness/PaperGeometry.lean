@@ -1,13 +1,15 @@
 module
 
-public import JainFirst.Unconditional.DiscNativeConvergence.Carriers
+public import JainFirst.Native.NativeDiscFacePreglueOrdinary
+public import JainFirst.Native.NativeDiscFacePreglueTrineFibre
+public import JainFirst.Pairwise.GraphVertexNativeEnergy
+public import JainFirst.Pairwise.GraphStageNativeMaslov
+public import JainFirst.Unconditional.OrdinaryStage.ChordFiniteness
 public import JainFirst.GraphNativeStripConcentration
 public import JainFirst.Pairwise.TrineHeightSelectedProfiles
 public import JainFirst.Floer.V4.PairExistence.GraphLagrangians
 import all JainFirst.Floer.V4.Cards.GeneratorsFlow
 import all JainFirst.Native.NativeDiscFacePreglueFibre
-import all JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage
-import all JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine
 
 /-!
 # Original area and end discreteness for the paper's disc carriers
@@ -25,9 +27,8 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.DiscCollarPreglueCloseness
 
-open Floer Floer.V4 NativeDiscFacePreglue DiscNativeConvergence
+open Floer Floer.V4 NativeDiscFacePreglue
   NativeInterface.V2 Pairwise Pairwise.TrineAmbient OrdinaryStage
-  NativeRetainedUnaryGeometry
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -52,14 +53,14 @@ theorem ordinaryFibreDisc_area_two_pi
   have hμ := fibreDisc_maslov a
   cases upper with
   | false =>
-      have h := stage_area G φ none (fibreDisc a).disc
+      have h := GraphCoefficients.graphVertexDisc_area_eq_pi_nativeMaslov G φ (fibreDisc a).disc
       change mixedStageDiscMaslov G φ none (fibreDisc a).disc.relClass = 2 at hμ
       change (fibreDisc a).disc.area (sphereProductForm (Dart E)) =
         Real.pi * (mixedStageDiscMaslov G φ none (fibreDisc a).disc.relClass : ℝ) at h
       rw [hμ] at h
       convert h using 1 <;> push_cast <;> ring
   | true =>
-      have h := stage_area G φ (some s) (fibreDisc a).disc
+      have h := NativeGraphStage.disc_area_eq_pi_mul_maslov G φ s (fibreDisc a).disc
       change mixedStageDiscMaslov G φ (some s) (fibreDisc a).disc.relClass = 2 at hμ
       change (fibreDisc a).disc.area (sphereProductForm (Dart E)) =
         Real.pi * (mixedStageDiscMaslov G φ (some s) (fibreDisc a).disc.relClass : ℝ) at h
@@ -92,14 +93,14 @@ theorem trineFibreDisc_area_two_pi
   have hμ := fibreDisc_maslov a
   cases upper with
   | false =>
-      have h := trine_area false (fibreDisc a).disc
+      have h := trineNativeBoundaryDisc_area_eq_pi_mul_maslov false (fibreDisc a).disc
       change trineNativeBoundaryMaslov false (fibreDisc a).disc.relClass = 2 at hμ
       change (fibreDisc a).disc.area trineProductForm =
         Real.pi * (trineNativeBoundaryMaslov false (fibreDisc a).disc.relClass : ℝ) at h
       rw [hμ] at h
       convert h using 1 <;> push_cast <;> ring
   | true =>
-      have h := trine_area true (fibreDisc a).disc
+      have h := trineNativeBoundaryDisc_area_eq_pi_mul_maslov true (fibreDisc a).disc
       change trineNativeBoundaryMaslov true (fibreDisc a).disc.relClass = 2 at hμ
       change (fibreDisc a).disc.area trineProductForm =
         Real.pi * (trineNativeBoundaryMaslov true (fibreDisc a).disc.relClass : ℝ) at h

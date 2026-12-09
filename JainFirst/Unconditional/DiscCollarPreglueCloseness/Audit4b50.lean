@@ -72,6 +72,10 @@ public import JainFirst.Unconditional.DiscCollarPreglueCloseness.TimeTransfer
 import all JainFirst.Unconditional.DiscCollarPreglueCloseness.TimeTransfer
 public import JainFirst.Unconditional.DiscCollarPreglueCloseness.WholeSquareReadback
 import all JainFirst.Unconditional.DiscCollarPreglueCloseness.WholeSquareReadback
+import all JainFirst.Unconditional.DiscNativeConvergence.Carriers
+import all JainFirst.Native.NativeDiscFacePreglueFibre
+import all JainFirst.Native.NativeDiscFacePreglueOrdinary
+import all JainFirst.Native.NativeDiscFacePreglueTrineFibre
 import Lean
 
 /-! Exhaustive actual-origin, public-type, kind and recursive-axiom audit of every owned implementation module in the designated disc preglue closeness contribution. All private and generated declarations are included by module ownership. -/
@@ -131,9 +135,9 @@ run_cmd do
     (`JainFirst.Unconditional.DiscCollarPreglueCloseness.ExteriorMass, #[
       (`JainFirst.Unconditional.DiscCollarPreglueCloseness.smallOriginalMass_outside_discFootprint, "theorem")]),
     (`JainFirst.Unconditional.DiscCollarPreglueCloseness.HalfAnnulus, #[
-      (`and.halfAnnulus_norm_sub_le_of_uniform_derivative, "theorem"),
-      (`and.halfAnnulus_norm_sub_le_of_scaled_derivative, "theorem"),
-      (`and.boundaryAffine_unit_readout_derivative, "theorem")]),
+      (`JainFirst.Unconditional.DiscCollarPreglueCloseness.HalfAnnulus.halfAnnulus_norm_sub_le_of_uniform_derivative, "theorem"),
+      (`JainFirst.Unconditional.DiscCollarPreglueCloseness.HalfAnnulus.halfAnnulus_norm_sub_le_of_scaled_derivative, "theorem"),
+      (`JainFirst.Unconditional.DiscCollarPreglueCloseness.HalfAnnulus.boundaryAffine_unit_readout_derivative, "theorem")]),
     (`JainFirst.Unconditional.DiscCollarPreglueCloseness.HomogeneousShell, #[
       (`JainFirst.Unconditional.DiscCollarPreglueCloseness.discHomogeneousShellSmall_of_originalShell, "theorem")]),
     (`JainFirst.Unconditional.DiscCollarPreglueCloseness.MarkedDiscArea, #[
@@ -282,3 +286,23 @@ run_cmd do
     ("distinct_axioms", toJson ((observedAxioms.qsort Name.quickLt).map Name.toString))]
   logInfo m!"DISC_PREGLUE_CLOSENESS_SUMMARY {summary.compress}"
 
+
+/-! These complete original definition bodies certify that the final theorem
+uses the already selected reading and the literal original preglue maps. -/
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let names : Array Name := #[
+    `JainFirst.Unconditional.DiscNativeConvergence.stageCarrierDiscReading,
+    `JainFirst.Unconditional.DiscNativeConvergence.trineCarrierDiscReading,
+    `JainFirst.NativeDiscFacePreglue.fibreDisc,
+    `JainFirst.NativeDiscFacePreglue.fibrePreglue,
+    `JainFirst.NativeDiscFacePreglue.ordinaryPreglue,
+    `JainFirst.NativeDiscFacePreglue.trineFibrePreglue]
+  for name in names do
+    let some (.defnInfo info) := env.find? name
+      | throwError m!"Missing original definition body: {name}"
+    let row := Json.mkObj [
+      ("name", toJson name.toString),
+      ("type", toJson ((discPreglueClosenessAuditEraseIndent (repr info.type)).pretty)),
+      ("body", toJson ((discPreglueClosenessAuditEraseIndent (repr info.value)).pretty))]
+    logInfo m!"DISC_PREGLUE_CLOSENESS_DEFINITION {row.compress}"
