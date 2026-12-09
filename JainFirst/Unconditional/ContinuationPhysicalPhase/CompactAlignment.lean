@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Unconditional.ContinuationBreakingFrames.Assembly
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment
 public import JainFirst.Unconditional.StageGluing.Frames.Transport.FrameAlgebra
 
 /-!
@@ -143,6 +144,35 @@ theorem negative_end_frame_ratio
     rotation_rightFactor_ratio _ _ _
       (T.spliced.leftAlign_mem R (T.spliced_le R hR) d)]
 
+/-- The constant isometry from the current negative model fibre to the
+reference neck's model fibre, fixed by the same endpoint anchor. -/
+def negativeEndComparison
+    (R S : ℝ) (hR : T.start ≤ R) (hS : T.start ≤ S) (z₀ : Point) :
+    (D → EuclideanSpace ℝ (Fin 2)) ≃ₗᵢ[ℝ] (D → EuclideanSpace ℝ (Fin 2)) :=
+  rotationModelComparison (T.spliced.field R (T.spliced_le R hR))
+    (T.spliced.field S (T.spliced_le S hS))
+    (negativeEndSquare R z₀) (negativeEndSquare S z₀)
+
+/-- The single anchor isometry intertwines the actual negative ambient
+frames at every admitted exterior support point. -/
+theorem negative_end_ambient_comparison
+    (R S : ℝ) (hR : T.start ≤ R) (hS : T.start ≤ S)
+    (z₀ z : Point) (hz₀ : z₀ ∈ Floer.closedStrip) (hz : z ∈ Floer.closedStrip)
+    (hR₀ : z₀.1 - R ≤ -(R / 2) - 1)
+    (hS₀ : z₀.1 - S ≤ -(S / 2) - 1)
+    (hRz : z.1 - R ≤ -(R / 2) - 1)
+    (hSz : z.1 - S ≤ -(S / 2) - 1)
+    (v : D → EuclideanSpace ℝ (Fin 2)) :
+    (T.spliced.field S (T.spliced_le S hS)).ambientFrame.matrix (negativeEndSquare S z)
+        (negativeEndComparison T R S hR hS z₀ v) =
+      (T.spliced.field R (T.spliced_le R hR)).ambientFrame.matrix (negativeEndSquare R z) v :=
+  ambient_rotationModelComparison_of_ratio
+    (T.spliced.field R (T.spliced_le R hR)) (T.spliced.field S (T.spliced_le S hS))
+    (negativeEndSquare R z₀) (negativeEndSquare S z₀)
+    (negativeEndSquare R z) (negativeEndSquare S z)
+    (negative_end_anchor_eq T R S hR hS z₀ hz₀ hR₀ hS₀)
+    (negative_end_frame_ratio T R S hR hS z₀ z hz₀ hz hR₀ hS₀ hRz hSz) v
+
 end Negative
 
 section Positive
@@ -211,6 +241,35 @@ theorem positive_end_frame_ratio
       (T.spliced.rightAlign_mem S (T.spliced_le S hS) d),
     rotation_rightFactor_ratio _ _ _
       (T.spliced.rightAlign_mem R (T.spliced_le R hR) d)]
+
+/-- The constant isometry from the current positive model fibre to the
+reference neck's model fibre, fixed by the same endpoint anchor. -/
+def positiveEndComparison
+    (R S : ℝ) (hR : T.start ≤ R) (hS : T.start ≤ S) (z₀ : Point) :
+    (D → EuclideanSpace ℝ (Fin 2)) ≃ₗᵢ[ℝ] (D → EuclideanSpace ℝ (Fin 2)) :=
+  rotationModelComparison (T.spliced.field R (T.spliced_le R hR))
+    (T.spliced.field S (T.spliced_le S hS))
+    (positiveEndSquare R z₀) (positiveEndSquare S z₀)
+
+/-- The single anchor isometry intertwines the actual positive ambient
+frames at every admitted exterior support point. -/
+theorem positive_end_ambient_comparison
+    (R S : ℝ) (hR : T.start ≤ R) (hS : T.start ≤ S)
+    (z₀ z : Point) (hz₀ : z₀ ∈ Floer.closedStrip) (hz : z ∈ Floer.closedStrip)
+    (hR₀ : R / 2 + 1 ≤ z₀.1 + R)
+    (hS₀ : S / 2 + 1 ≤ z₀.1 + S)
+    (hRz : R / 2 + 1 ≤ z.1 + R)
+    (hSz : S / 2 + 1 ≤ z.1 + S)
+    (v : D → EuclideanSpace ℝ (Fin 2)) :
+    (T.spliced.field S (T.spliced_le S hS)).ambientFrame.matrix (positiveEndSquare S z)
+        (positiveEndComparison T R S hR hS z₀ v) =
+      (T.spliced.field R (T.spliced_le R hR)).ambientFrame.matrix (positiveEndSquare R z) v :=
+  ambient_rotationModelComparison_of_ratio
+    (T.spliced.field R (T.spliced_le R hR)) (T.spliced.field S (T.spliced_le S hS))
+    (positiveEndSquare R z₀) (positiveEndSquare S z₀)
+    (positiveEndSquare R z) (positiveEndSquare S z)
+    (positive_end_anchor_eq T R S hR hS z₀ hz₀ hR₀ hS₀)
+    (positive_end_frame_ratio T R S hR hS z₀ z hz₀ hz hR₀ hS₀ hRz hSz) v
 
 end Positive
 
