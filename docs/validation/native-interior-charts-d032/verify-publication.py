@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Verify the target-only native interior-stratum blueprint publication.
 
-Run against fully materialized BASELINE and CANDIDATE repository trees after
-the ordinary blueprint builder has run on CANDIDATE. This checker reads both
-trees, never runs Lean, never updates metadata, and never grants mathematical
-acceptance. Its optional output is a new preservation report, not a publisher.
+Run against BASELINE and CANDIDATE repository trees after the ordinary blueprint
+builder has run on CANDIDATE. Builder inputs must be materialized; existing
+review files may remain sparse only when their unchanged tracked Git blobs can
+be authenticated. This checker reads both trees, never runs Lean, never updates
+metadata, and never grants mathematical acceptance. Its optional output is a new
+preservation report, not a publisher.
 
 Example:
   python verify-publication.py --baseline /path/to/main-snapshot \
@@ -20,6 +22,7 @@ import importlib.util
 import json
 from pathlib import Path, PurePosixPath
 import re
+import subprocess
 import sys
 
 ACTION = "ordinary-low-dimensional-compactification--boundary-interior-charts"
@@ -75,19 +78,69 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def safe(root, name):
+def contained_path(root, name):
     require(isinstance(name, str) and name and "\\" not in name, "Invalid path")
     rel = PurePosixPath(name)
     require(not rel.is_absolute() and ".." not in rel.parts and str(rel) == name,
             "Unsafe path: " + name)
     path = root.joinpath(*rel.parts).resolve()
     require(path.is_relative_to(root), "Path leaves repository: " + name)
+    return path
+
+
+def safe(root, name):
+    path = contained_path(root, name)
     require(path.is_file(), "Missing required file: " + name)
     return path
 
 
 def read(root, name):
     return json.loads(safe(root, name).read_bytes())
+
+
+def existing_review_bytes(root, name, sparse_reads):
+    """Read actual review bytes, or authenticate an intentionally sparse blob.
+
+    A missing ordinary tracked file is a deletion, not a cache miss. Sparse
+    fallback requires skip-worktree, one regular stage-zero index entry, and
+    equality with the same repository's pinned HEAD tree entry. Materialized
+    bytes always take precedence, so worktree edits cannot be hidden by Git.
+    """
+    path = contained_path(root, name)
+    if path.is_file():
+        return path.read_bytes()
+    require(not path.exists() and not (root / name).is_symlink(),
+            "Existing review is not a regular file: " + name)
+
+    def git(*args):
+        try:
+            return subprocess.check_output(
+                ["git", "--literal-pathspecs", "-C", str(root), *args],
+                stderr=subprocess.PIPE)
+        except subprocess.CalledProcessError as error:
+            raise ValueError("Cannot authenticate missing sparse review: " + name) from error
+
+    top = Path(git("rev-parse", "--show-toplevel").decode().strip()).resolve()
+    require(top == root, "Sparse review fallback is not rooted at its snapshot: " + name)
+    commit = git("rev-parse", "--verify", "HEAD^{commit}").decode().strip()
+    entries = git("ls-files", "-v", "--stage", "-z", "--", name).split(b"\0")
+    require(len(entries) == 2 and entries[1] == b"",
+            "Missing or ambiguous tracked sparse review: " + name)
+    header, separator, recorded_name = entries[0].partition(b"\t")
+    fields = header.split()
+    require(separator and recorded_name == name.encode() and len(fields) == 4,
+            "Unexpected sparse review index entry: " + name)
+    tag, mode, blob, stage = fields
+    require(tag == b"S" and stage == b"0" and mode in (b"100644", b"100755"),
+            "Missing review is not an unambiguous sparse regular file: " + name)
+    tree = git("ls-tree", "-z", commit, "--", name)
+    expected = mode + b" blob " + blob + b"\t" + name.encode() + b"\0"
+    require(tree == expected, "Sparse review index differs from its pinned commit: " + name)
+    root_record = sparse_reads.setdefault(str(root), {"commit": commit, "files": {}})
+    require(root_record["commit"] == commit,
+            "Snapshot commit changed during sparse review checks: " + str(root))
+    root_record["files"][name] = blob.decode()
+    return git("cat-file", "blob", blob.decode())
 
 
 def without(value, keys):
@@ -182,11 +235,19 @@ def check_source_audit(baseline, candidate, before, after):
     old_reviews, new_reviews = old.get("reviewFiles", {}), new.get("reviewFiles", {})
     require(all(new_reviews.get(name) == digest for name, digest in old_reviews.items()),
             "Existing review file binding changed")
+    sparse_reads = {}
+    for name, digest in old_reviews.items():
+        path = name if name.startswith("blueprint/") else "blueprint/" + name
+        for label, root in (("baseline", baseline), ("candidate", candidate)):
+            require(sha(existing_review_bytes(root, path, sparse_reads)) == digest,
+                    "Existing review bytes differ from their " + label + " binding: " + name)
     for name in set(new_reviews) - set(old_reviews):
         path = name if name.startswith("blueprint/") else "blueprint/" + name
         require(path.startswith(EVIDENCE), "New review outside owned evidence scope: " + name)
         require(sha(safe(candidate, path).read_bytes()) == new_reviews[name],
                 "New review fingerprint mismatch: " + name)
+    return {"existing_review_files_rehashed_in_each_snapshot": len(old_reviews),
+            "authenticated_sparse_review_blobs": sparse_reads}
 
 
 def blueprint_inputs(root):
@@ -287,7 +348,7 @@ def main():
                 "Unrelated blueprint file changed: " + name)
     require(originals["meta"].get("sourceAudit") == "evidence/complete-source-audit.json",
             "Unexpected original source-audit path")
-    check_source_audit(baseline, candidate, before, after)
+    review_bindings = check_source_audit(baseline, candidate, before, after)
     generated = verify_rendered_page(candidate, proposed)
     report = {
         "schema": "jain-first.native-interior-publication-preservation.d032/v1",
@@ -298,6 +359,7 @@ def main():
         "original_statement_and_assumptions_preserved": True,
         "ordered_original_prerequisites": NEEDS,
         "peer_nodes_and_source_contracts_unchanged": True,
+        **review_bindings,
         "node_count": len(after),
         "edge_count": sum(len(node["needs"]) for node in after.values()),
         "status_counts": dict(Counter(node["status"] for node in after.values())),

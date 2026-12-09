@@ -91,3 +91,19 @@ and warning policy with a 2000 MiB memory cap; no mathematical source or
 qualification guard was relaxed. Additional cache recovery checks the complete
 original imported-byte closure before allowing any old output to be reused.
 All unfinished roots remain pending and the blueprint action remains **Open**.
+
+## Successful reduced-memory retries
+
+`StratumTransport` and `OpenChart` subsequently passed with the same unchanged
+source bytes and compiler, warnings as errors, stable inputs, and all six
+output companions. The three successful roots, together with the original
+two interrupted attempts, are preserved in
+`progress-core-retries-1796833235598429913.tar.gz` (SHA256
+`bcdfe940a7d565aec67fe15df222ffb2f5899f4289b7faeb8fa575f16d48a2ae`).
+This gives three of eighteen implementation roots freshly checked; the other
+fifteen implementation roots and exhaustive audit remain pending.
+
+`imported-bytes-review.md` records that the historical missing-editor-metadata
+exception was never exercised: the exact official `Init.ilean` is present and
+hashed in our runtime. Both dormant exception branches have also been removed
+from the future driver. No missing recorded import may be skipped.
