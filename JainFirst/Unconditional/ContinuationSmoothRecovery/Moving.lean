@@ -167,7 +167,7 @@ local notation "IM" => (ModelWithCorners.prod
   (ModelWithCorners.prod Ic (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel RD))
 local notation "Form" => NativeCylindricalEdgeFirst.edgeForm RD
 local notation "Lower" => (fun c : ChordInterval ↦
-  cobordismFixedBoundaryLower (movingProfile W forward c)
+  cobordismFixedBoundaryLower (JainFirst.Unconditional.ContinuationData.movingProfile W forward c)
     (compactSupport edge (chordFinalLower P₀ G.vertexConstraint)))
 local notation "Upper" => (fun _ : ChordInterval ↦ BraneData.support (upperBrane edge hR s))
 
@@ -183,6 +183,8 @@ variable {K : ContinuationData (NativeCylindricalEdgeFirst.edgeForm (RemainingDa
   [NormedAddCommGroup Wp] [NormedSpace ℝ Wp]
   {Cm : ∀ x : HamiltonianChord Pm L₀m L₁m, ChordFlowCoordinates Pm L₀m L₁m x.val Wm}
   {Cp : ∀ x : HamiltonianChord Pp L₀p L₁p, ChordFlowCoordinates Pp L₀p L₁p x.val Wp}
+
+include φ
 
 /-- The literal selected moving graph has the required boundary geometry,
 for both values of `forward`. The supplied datum, arbitrary retained frame
