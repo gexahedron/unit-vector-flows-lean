@@ -107,7 +107,7 @@ theorem exists_negative_moving_physical_reference (hu : u.Nonstationary) :
               (mfderiv IP IM (stripMap u.map) z (1, 0)))) = 1 ∧
           ContMDiffOn IP ((IM).prod 𝓘(ℝ, Fibre →L[ℝ] ℝ)) ∞
             (fun z ↦ (⟨stripMap u.map z,
-              referencePhaseCovector (T.frames R₀ hR₀).tube (negativeEndPoint R₀) J z⟩ :
+              referencePhaseCovector (E := Fibre) (T.frames R₀ hR₀).tube (negativeEndPoint R₀) J z⟩ :
                 CotangentBundle IM Target)) openStrip ∧
           HasCompactSupport (referencePhaseCovector (T.frames R₀ hR₀).tube
             (negativeEndPoint R₀) J) ∧
@@ -176,7 +176,7 @@ theorem exists_positive_moving_physical_reference (hu : u.Nonstationary) :
               (mfderiv IP IM (stripMap u.map) z (1, 0)))) = 1 ∧
           ContMDiffOn IP ((IM).prod 𝓘(ℝ, Fibre →L[ℝ] ℝ)) ∞
             (fun z ↦ (⟨stripMap u.map z,
-              referencePhaseCovector (T.frames R₀ hR₀).tube (positiveEndPoint R₀) J z⟩ :
+              referencePhaseCovector (E := Fibre) (T.frames R₀ hR₀).tube (positiveEndPoint R₀) J z⟩ :
                 CotangentBundle IM Target)) openStrip ∧
           HasCompactSupport (referencePhaseCovector (T.frames R₀ hR₀).tube
             (positiveEndPoint R₀) J) ∧

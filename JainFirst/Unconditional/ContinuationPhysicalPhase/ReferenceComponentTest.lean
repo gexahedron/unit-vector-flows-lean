@@ -47,14 +47,14 @@ theorem componentPhaseWindow_subset_openStrip (B : ℝ) :
 strictly beyond the splice; only the longitudinal coordinate is shifted. -/
 theorem componentPhaseWindow_negative_plateau {B R : ℝ}
     (hR : 2 * (B + 1) ≤ R) {z : Point} (hz : z ∈ componentPhaseWindow B) :
-    (z.1 - R, z.2) ∈ closedStrip ∧ z.1 - R ≤ -(R / 2) - 1 :=
+    (z.1 - R, z.2) ∈ Floer.closedStrip ∧ z.1 - R ≤ -(R / 2) - 1 :=
   ⟨Ioo_subset_Icc_self hz.2, by have := hz.1.2; linarith⟩
 
 /-- The corresponding statement for a positive neck, with the original
 positive sign and the same fixed component window. -/
 theorem componentPhaseWindow_positive_plateau {B R : ℝ}
     (hR : 2 * (B + 1) ≤ R) {z : Point} (hz : z ∈ componentPhaseWindow B) :
-    (z.1 + R, z.2) ∈ closedStrip ∧ R / 2 + 1 ≤ z.1 + R :=
+    (z.1 + R, z.2) ∈ Floer.closedStrip ∧ R / 2 + 1 ≤ z.1 + R :=
   ⟨Ioo_subset_Icc_self hz.2, by have := hz.1.1; linarith⟩
 
 variable {E H M A : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -133,11 +133,12 @@ theorem contMDiffOn_referencePhaseCovector
     (hcentre : ∀ z ∈ U, stripMap (S.map 0) (q z) = stripMap u.map z)
     (J : InteriorPhaseTest E) (hJU : tsupport J.cutoff ⊆ U) :
     ContMDiffOn IP (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞
-      (fun z ↦ (⟨stripMap u.map z, referencePhaseCovector S q J z⟩ : CotangentBundle I M))
+      (fun z ↦ (⟨stripMap u.map z,
+        referencePhaseCovector (E := E) S q J z⟩ : CotangentBundle I M))
       openStrip :=
   (contMDiffOn_cutoff_reference_covector S i u hU hUi q hq hqi hcentre
     (fun _ ↦ J.covector) contDiffOn_const J.cutoff J.smooth hJU).mono
-      (fun _ hz ↦ Ioo_subset_Icc_self hz)
+      (fun (z : Point) (hz : z ∈ Floer.openStrip) ↦ Ioo_subset_Icc_self hz)
 
 include i in
 /-- The original normalization is accompanied by full intrinsic
@@ -156,7 +157,8 @@ theorem exists_smooth_normalized_shifted_reference_component_test
           (mfderiv IP I (stripMap u.map) w (1, 0)))) = 1 ∧
       ContMDiffOn IP (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞
         (fun w ↦ (⟨stripMap u.map w,
-          referencePhaseCovector S (fun a ↦ (a.1 + r, a.2)) J w⟩ : CotangentBundle I M))
+          referencePhaseCovector (E := E) S
+            (fun a ↦ (a.1 + r, a.2)) J w⟩ : CotangentBundle I M))
         openStrip ∧
       HasCompactSupport (referencePhaseCovector S (fun a ↦ (a.1 + r, a.2)) J) := by
   obtain ⟨J, hJU, hJnonneg, hJone⟩ :=

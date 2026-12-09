@@ -117,7 +117,7 @@ structure OriginalPhysicalPhaseSlice
   reference : OriginalReferencePhase u (T ⟨neck, start_le⟩) (shift neck)
   covector_smooth : ContMDiffOn IP (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞
     (fun z ↦ (⟨stripMap u.map z,
-      referencePhaseCovector (T ⟨neck, start_le⟩)
+      referencePhaseCovector (E := E) (T ⟨neck, start_le⟩)
         (fun w ↦ w - (shift neck, 0)) reference.test z⟩ : CotangentBundle I M)) openStrip
   covector_compact :
     HasCompactSupport (referencePhaseCovector (T ⟨neck, start_le⟩)

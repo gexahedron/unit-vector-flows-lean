@@ -89,7 +89,7 @@ theorem exists_negative_compact_physical_reference (hu : u.Nonstationary) :
               (mfderiv IP Iₛ (stripMap u.map) z (1, 0)))) = 1 ∧
           ContMDiffOn IP ((Iₛ).prod 𝓘(ℝ, Fibre →L[ℝ] ℝ)) ∞
             (fun z ↦ (⟨stripMap u.map z,
-              referencePhaseCovector (T.frames R₀ hR₀).tube (negativeEndPoint R₀) J z⟩ :
+              referencePhaseCovector (E := Fibre) (T.frames R₀ hR₀).tube (negativeEndPoint R₀) J z⟩ :
                 CotangentBundle Iₛ (D → UnitSphere))) openStrip ∧
           HasCompactSupport (referencePhaseCovector (T.frames R₀ hR₀).tube
             (negativeEndPoint R₀) J) ∧
@@ -158,7 +158,7 @@ theorem exists_positive_compact_physical_reference (hu : u.Nonstationary) :
               (mfderiv IP Iₛ (stripMap u.map) z (1, 0)))) = 1 ∧
           ContMDiffOn IP ((Iₛ).prod 𝓘(ℝ, Fibre →L[ℝ] ℝ)) ∞
             (fun z ↦ (⟨stripMap u.map z,
-              referencePhaseCovector (T.frames R₀ hR₀).tube (positiveEndPoint R₀) J z⟩ :
+              referencePhaseCovector (E := Fibre) (T.frames R₀ hR₀).tube (positiveEndPoint R₀) J z⟩ :
                 CotangentBundle Iₛ (D → UnitSphere))) openStrip ∧
           HasCompactSupport (referencePhaseCovector (T.frames R₀ hR₀).tube
             (positiveEndPoint R₀) J) ∧

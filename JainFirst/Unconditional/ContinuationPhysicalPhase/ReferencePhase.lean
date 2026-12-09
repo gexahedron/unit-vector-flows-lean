@@ -60,7 +60,7 @@ structure OriginalReferencePhase
     (S.frame 0 (z - (a₀, 0)) (mfderiv IP I (stripMap u.map) z (1, 0)))) = 1
   physical_covector_smooth : ContMDiffOn IP (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞
     (fun z ↦ (⟨stripMap u.map z,
-      referencePhaseCovector S (fun w ↦ w - (a₀, 0)) test z⟩ :
+      referencePhaseCovector (E := E) S (fun w ↦ w - (a₀, 0)) test z⟩ :
         CotangentBundle I M)) openStrip
 
 namespace OriginalReferencePhase
