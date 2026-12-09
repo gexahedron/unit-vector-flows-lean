@@ -20,7 +20,7 @@ import tempfile
 
 CONTROLLER = Path(__file__).resolve().parents[2]
 HERE = CONTROLLER.parent / "proof" / "tools" / "lean"
-CONSUMER_SOURCE = "e58fc553f9b6f0f28ec5b136c724667ad4fff8d6"
+CONSUMER_SOURCE = "6175012ae6b01fb52804d20e94477d6dfb6109e8"
 spec = importlib.util.spec_from_file_location("jain_common_ci_bootstrap", HERE / "ci.py")
 ci = importlib.util.module_from_spec(spec)
 assert spec.loader is not None
