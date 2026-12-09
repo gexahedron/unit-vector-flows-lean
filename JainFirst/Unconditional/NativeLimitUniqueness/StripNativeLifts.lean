@@ -51,6 +51,8 @@ variable (hTP : TwoPointCharts I M) (hU : UnaryComponentStable D J)
   (u u' : ℕ → U)
   (hpoint : ∀ n, moduliPoint D X x output (u n) = moduliPoint D X x output (u' n))
 
+include hTP hData hMass hab d hLa hLb hpoint
+
 /-- **U1 for two native lifts.** The same original native moduli sequence
 cannot approach two different designated interior points through different
 configuration representatives. -/

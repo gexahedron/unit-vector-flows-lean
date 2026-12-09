@@ -1,6 +1,6 @@
 module
 
-public import JainFirst.Unconditional.NativeLimitUniqueness.SourceTranslations
+public import JainFirst.Unconditional.NativeLimitUniqueness.SourceTranslationCore
 public import JainFirst.Unconditional.DiscNativeConvergence.Main
 import all JainFirst.Native.NativeDiscFacePreglueCutoff
 

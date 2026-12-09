@@ -23,6 +23,7 @@ public import JainFirst.Unconditional.NativeLimitUniqueness.Main
 public import JainFirst.Unconditional.NativeLimitUniqueness.MixedNative
 public import JainFirst.Unconditional.NativeLimitUniqueness.MixedNativeLifts
 public import JainFirst.Unconditional.NativeLimitUniqueness.Reading
+public import JainFirst.Unconditional.NativeLimitUniqueness.SourceTranslationCore
 public import JainFirst.Unconditional.NativeLimitUniqueness.SourceTranslations
 public import JainFirst.Unconditional.NativeLimitUniqueness.StripNative
 public import JainFirst.Unconditional.NativeLimitUniqueness.StripNativeLifts
@@ -50,6 +51,7 @@ import all JainFirst.Unconditional.NativeLimitUniqueness.Main
 import all JainFirst.Unconditional.NativeLimitUniqueness.MixedNative
 import all JainFirst.Unconditional.NativeLimitUniqueness.MixedNativeLifts
 import all JainFirst.Unconditional.NativeLimitUniqueness.Reading
+import all JainFirst.Unconditional.NativeLimitUniqueness.SourceTranslationCore
 import all JainFirst.Unconditional.NativeLimitUniqueness.SourceTranslations
 import all JainFirst.Unconditional.NativeLimitUniqueness.StripNative
 import all JainFirst.Unconditional.NativeLimitUniqueness.StripNativeLifts
@@ -191,13 +193,14 @@ run_cmd do
     (`JainFirst.Unconditional.NativeLimitUniqueness.Reading, #[
       (`JainFirst.Unconditional.NativeLimitUniqueness.ordinary_compactMassReadback, "theorem"),
       (`JainFirst.Unconditional.NativeLimitUniqueness.trine_compactMassReadback, "theorem")]),
-    (`JainFirst.Unconditional.NativeLimitUniqueness.SourceTranslations, #[
+    (`JainFirst.Unconditional.NativeLimitUniqueness.SourceTranslationCore, #[
       (`JainFirst.Unconditional.NativeLimitUniqueness.stripMap_source_translation, "theorem"),
       (`JainFirst.Unconditional.NativeLimitUniqueness.complexMap_source_translation, "theorem"),
       (`JainFirst.Unconditional.NativeLimitUniqueness.source_translation_energy, "theorem"),
       (`JainFirst.Unconditional.NativeLimitUniqueness.source_translation_energy_tendsto, "theorem"),
       (`JainFirst.Unconditional.NativeLimitUniqueness.source_translation_compact_values, "theorem"),
-      (`JainFirst.Unconditional.NativeLimitUniqueness.stripBrokenConverges_source_translation, "theorem"),
+      (`JainFirst.Unconditional.NativeLimitUniqueness.stripBrokenConverges_source_translation, "theorem")]),
+    (`JainFirst.Unconditional.NativeLimitUniqueness.SourceTranslations, #[
       (`JainFirst.Unconditional.NativeLimitUniqueness.exists_source_shifts_of_moduliPoint_eq, "theorem")]),
     (`JainFirst.Unconditional.NativeLimitUniqueness.StripNative, #[
       (`JainFirst.Unconditional.NativeLimitUniqueness.interior_fullConverges_unique, "theorem"),
@@ -218,8 +221,8 @@ run_cmd do
       (`JainFirst.Unconditional.NativeLimitUniqueness.not_single_and_broken_readings, "theorem"),
       (`JainFirst.Unconditional.NativeLimitUniqueness.broken_reading_unique, "theorem"),
       (`JainFirst.Unconditional.NativeLimitUniqueness.broken_reading_quotient_unique, "theorem")])]
-  unless scopes.size == 27 do
-    throwError "Native limit uniqueness must audit exactly 27 implementation origins"
+  unless scopes.size == 28 do
+    throwError "Native limit uniqueness must audit exactly 28 implementation origins"
   let kindOf : ConstantInfo → String := fun info ↦
     match info with
     | .axiomInfo _ => "axiom"
@@ -232,6 +235,16 @@ run_cmd do
     | .recInfo _ => "recursor"
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let owners := scopes.map Prod.fst
+  let ownerSet : Std.HashSet Name := owners.foldl (fun acc owner ↦ acc.insert owner) {}
+  let namesByOrigin : Std.HashMap Name (Array Name) :=
+    fullEnv.constants.fold (init := {}) fun buckets name _ ↦
+      match fullEnv.getModuleIdxFor? name with
+      | none => buckets
+      | some idx =>
+        let owner := fullEnv.header.moduleNames[idx.toNat]!
+        if ownerSet.contains owner then
+          buckets.insert owner ((buckets.getD owner #[]).push name)
+        else buckets
   for imp in env.imports do
     if imp.module.toString.startsWith "JainFirst.Unconditional.NativeLimitUniqueness." then
       unless owners.contains imp.module do
@@ -251,11 +264,7 @@ run_cmd do
       throwError m!"Native limit uniqueness origin must be a direct public import: {owner}"
     unless env.imports.any (fun imp ↦ imp.module == owner && imp.importAll) do
       throwError m!"Native limit uniqueness origin must be a direct import-all: {owner}"
-    let names := (fullEnv.constants.fold (init := #[]) fun acc name _ ↦
-      match fullEnv.getModuleIdxFor? name with
-      | none => acc
-      | some idx =>
-        if fullEnv.header.moduleNames[idx.toNat]! == owner then acc.push name else acc).qsort Name.quickLt
+    let names := (namesByOrigin.getD owner #[]).qsort Name.quickLt
     if names.isEmpty then
       throwError m!"Empty native limit uniqueness actual-origin inventory: {owner}"
     let requiredNames := required.map Prod.fst

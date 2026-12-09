@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Unconditional.NativeLimitUniqueness.DiscNative
 public import JainFirst.Unconditional.NativeLimitUniqueness.DiscSourceTranslation
+public import JainFirst.Unconditional.NativeLimitUniqueness.SourceTranslations
 
 /-!
 # Disc-face uniqueness for different lifts of one native moduli sequence

@@ -88,6 +88,7 @@ variable (hMass : CompactMassReadback (D.pairData a b) (L a) (L b))
   (harea : ∀ (l : O) (d : Disc I (L l)), d.area form = Real.pi * (μ l d.relClass : ℝ))
   (hab : a ≠ b)
 
+include hMass hω he he' hTP harea hab in
 /-- The complete designated native face is unique, including the comparison
 between a positive broken pair and a stationary disc face. -/
 theorem face_fullConverges_unique
@@ -116,6 +117,7 @@ theorem face_fullConverges_unique
     exact congrArg Sum.inr (nativeFace_eq_of_fullConverges_of_monotone hω he he'
       hTP hI harea hab (bubblesAt f) (bubblesAt g) u hf hg)
 
+include hMass hω he he' hTP hab in
 /-- An original interior and any designated native face cannot be limits of
 the identical original configuration sequence. -/
 theorem not_interior_and_face_fullConverges
@@ -129,6 +131,7 @@ theorem not_interior_and_face_fullConverges
       hMass hab u p f hp hf
   · exact not_interior_and_disc_fullConverges hMass hω he he' hTP hI hU hab p (bubblesAt f) u hp hf
 
+include hMass hω he he' hTP harea hab in
 /-- **Designated limit uniqueness in the original stable compactification.**
 The three same-type comparisons and all mixed comparisons have been proved
 from the two actual native convergence readings. The full class stratum and
@@ -159,6 +162,7 @@ theorem assembled_unary_fullConverges_unique [Nonempty (FullBuilding D J)]
   · exact congrArg Sum.inr (Subtype.ext
       (face_fullConverges_unique hMass hω he he' hTP hI hU harea hab u f.val g.val hc hc'))
 
+include hMass hω he he' hTP harea hab in
 /-- The exact unary contract, with carrier nonemptiness supplied by the
 original sequence itself. All analytic premises are discharged for the paper
 families in `Main`; this theorem adds no extraction or uniqueness premise. -/

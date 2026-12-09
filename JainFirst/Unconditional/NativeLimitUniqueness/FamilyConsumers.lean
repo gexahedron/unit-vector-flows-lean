@@ -15,6 +15,11 @@ base pair, and the retained local trine datum. The two native convergence
 witnesses may choose different configuration lifts. All analytic premises
 are proved for the original family data, and the closed contracts obtain
 carrier nonemptiness from the original moduli sequence.
+
+The native positive-end-first parameter order is retained: paper `x → y`
+corresponds to `input := y`, `output := x` on the same physical strip and
+oriented class. No matrix convention or coefficient weight is changed by
+these uniqueness statements.
 -/
 
 @[expose] public noncomputable section

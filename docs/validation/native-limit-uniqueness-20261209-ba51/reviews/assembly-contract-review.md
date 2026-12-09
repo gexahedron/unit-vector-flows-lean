@@ -51,14 +51,18 @@ Accordingly no additional actual-family equality lemma is mathematically necessa
 
 The relevant manuscript passage is `paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex`, the transverse monotone Floer discussion around lines 770–832: a rigid strip is nonstationary modulo longitudinal translation; the boundary of the one-dimensional strip moduli space consists of broken strips and Maslov-two discs on either side; fixed ends/index supply a common energy bound. This assembly establishes the uniqueness component for exactly that designated low-dimensional boundary list. It does not claim existence, the whole compactification, collars, arbitrary-building uniqueness, or the differential identity by itself. The known separate rerooting defect in the broad building interface is therefore not silently used as a uniqueness assumption here.
 
-The recorded action compares one actual configuration sequence. The later `Gluing.nativeConv` predicate existentially permits lifts of a quotient sequence; direct use in its `FibreConvergence` uniqueness conjunct additionally requires the appropriate source-reparametrization/lift-invariance bridge. The present Main statements accurately expose the same-configuration theorem requested by the node; this review does not certify a separate quotient-lift consumer.
+The recorded action compares one actual configuration sequence. The later `Gluing.nativeConv` predicate existentially permits lifts of a quotient sequence; direct use in its `FibreConvergence` uniqueness conjunct additionally requires the appropriate source-reparametrization/lift-invariance bridge. The present Main statements accurately expose the same-configuration theorem requested by the node; the subsequently added Consumer/FamilyConsumers bridge is reviewed separately in native-consumer-review.md, including the two different supplied lifts.
 
 Remaining acceptance: fresh compilation of every owned source and actual-family consumer, exhaustive axiom audit, confirmation of source/evidence identity on the final commit, and independent review of the analytic proofs not authored by this reviewer. The graph must retain honest Open status until those gates are met.
 
 ## Reviewed source fingerprints
 
-- `Assembly.lean`: `34f037dd95c36b2dbcaacb6b316a9aff4af7fb6068ca6fbeedaea4c7cda2212f`
-- `Main.lean`: `e8b22374be688986dc2f1d25aa90e1bc4ef037cfa4f4a72e88e3bc2b8a94f67b`
-- `StripNative.lean`: `1f37b5cecc8328d6d14a4467cdef7b145b6238d87c6af5436c11b78568f3dbe5`
+- `Assembly.lean`: `ed19eb2772eaa9f5d7a052cee441c12ceec8341ae09dbed1dc457e7540663d22`
+- `Main.lean`: `0db4dc3013b1502bcefa6f8e6cee5e34a422879cdef89653bdc24f883d5e84a6`
+- `StripNative.lean`: `22dcdf3a5aa453c15a87419402b10dc9e6d95d6d62ed5859688e6aba8440b5d1`
 - `MixedNative.lean`: `c56360cf28dd1f7da380c247de520af2b26d0760697572926d10475a2eddaf27`
-- `DiscNative.lean`: `278e9d2a2f5573d44ee9e8a55d54ff9838b76329fb8005bd4822bd1dc9b32c10`
+- `DiscNative.lean`: `748315135dd4f67d2f290d0b2943aa19fc8c0b0e76a3510cadedf240971c501a`
+
+## Section-hypothesis and convention documentation refresh
+
+Reviewed the targeted `include` commands in Assembly and Consumer: the physical mass, symplectic/embedding/chart, distinct-label and (only where used) monotone-area inputs are the same intended generic premises already described above. These commands retain proof-only section hypotheses in the actual declarations under Lean’s module semantics; they introduce no new mathematical assumption in the closed stage/base/trine contracts. The interior-versus-face exclusion correctly does not gain an unused area premise. The FamilyConsumers documentation now explicitly records paper x→y as native input=y/output=x for the same map and oriented class. Existing stage/trine transpose and boundary-class bridges justify this convention; no manuscript correction is needed.

@@ -49,6 +49,8 @@ variable (hTP : TwoPointCharts I M) (hU : UnaryComponentStable D J)
       explicitPolygonExpansion (UnaryStrip.polygonData (D.pairData a b) d)⟩)
   (hMass : CompactMassReadback (D.pairData a b) (L a) (L b)) (hab : a ≠ b)
 
+include hTP hData hMass hab
+
 /-- **U1 on native interiors.** Two designated interior buildings approached
 by the same original configurations have the same original moduli point. -/
 theorem interior_fullConverges_unique

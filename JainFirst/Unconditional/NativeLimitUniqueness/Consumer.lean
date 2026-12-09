@@ -76,6 +76,7 @@ variable (hMass : CompactMassReadback (D.pairData a b) (L a) (L b))
   (harea : ∀ (l : O) (d : Disc I (L l)), d.area form = Real.pi * (μ l d.relClass : ℝ))
   (hab : a ≠ b)
 
+include hMass hω he he' hTP harea hab in
 /-- Designated native faces agree even when their full-convergence
 witnesses use different lifts of the same original moduli sequence. -/
 theorem face_fullConverges_unique_lifts
@@ -107,6 +108,7 @@ theorem face_fullConverges_unique_lifts
       hTP hI harea hab canonicalDomain (hI.closed a) (hI.closed b)
       (bubblesAt f) (bubblesAt g) u u' hpoint hf hg)
 
+include hMass hω he he' hTP hab in
 /-- Interior/face exclusion on the original moduli sequence, with the
 two supplied configuration lifts retained. -/
 theorem not_interior_and_face_fullConverges_lifts
@@ -123,6 +125,7 @@ theorem not_interior_and_face_fullConverges_lifts
   · exact not_interior_and_disc_fullConverges_lifts hMass hω he he' hTP hI hU hab
       p (bubblesAt f) u u' hpoint hp hf
 
+include hMass hω he he' hTP harea hab in
 /-- All designated limits agree on the exact original stable
 compactification, independently of the two supplied configuration lifts. -/
 theorem assembled_unary_fullConverges_unique_lifts [Nonempty (FullBuilding D J)]
@@ -153,6 +156,7 @@ theorem assembled_unary_fullConverges_unique_lifts [Nonempty (FullBuilding D J)]
       (face_fullConverges_unique_lifts hMass hω he he' hTP hI hU harea hab
         u u' hpoint f.val g.val hc hc'))
 
+include hMass hω he he' hTP harea hab in
 /-- **The literal uniqueness conjunct of `Gluing.FibreConvergence`.**
 The two existential lifts in `nativeConv` are compared through their exact
 pointwise moduli equality; no common-lift premise is added. -/
@@ -169,6 +173,7 @@ theorem nativeConv_unique [Nonempty (FullBuilding D J)]
   exact assembled_unary_fullConverges_unique_lifts hMass hω he he' hTP hI hU harea hab
     B u u' (fun n ↦ (hu n).trans (hu' n).symm) c c' hc hc'
 
+include hMass hω he he' hTP harea hab in
 /-- The native-convergence contract without an extra full-building
 existence premise: the given moduli sequence supplies that instance. -/
 theorem unary_nativeConv_uniqueness : UnaryNativeLimitUniqueness hI hU a b := by

@@ -6,8 +6,8 @@ Reviewer: `claims_audit`, 9 December 2026. The reviewer did not author either di
 
 | Source | SHA256 |
 | --- | --- |
-| `JainFirst/Unconditional/NativeLimitUniqueness/DiscSourceTranslation.lean` | `11609a810ca6df1ac1150ba9c98bc3861f877646d58cac203e50771f8043c006` |
-| `JainFirst/Unconditional/NativeLimitUniqueness/DiscNativeLifts.lean` | `4f8cf070c02b31d4a6b79931717c9a8d8ac65a827e3af827c23ed696489946ca` |
+| `JainFirst/Unconditional/NativeLimitUniqueness/DiscSourceTranslation.lean` | `9006186621a9c146f199ed25ad0a60c6f0370a902f4ce2db51fd96e7b8354a8f` |
+| `JainFirst/Unconditional/NativeLimitUniqueness/DiscNativeLifts.lean` | `43dc193f7e0eecaafd7884b7061d2ede1373824badaac6543f5db3ea89e1a010` |
 
 ## Mathematical verdict
 
@@ -26,3 +26,11 @@ The monotone corollary adds no analytical premise. Its established area identity
 The missing `NativeStripConvergence` namespace in the `TwoPointCharts` type annotation was identified during this review and corrected in both the existing native-disc module and the new native-disc-lifts module. This is a name-resolution correction, with no change to the statements or proofs' mathematical content.
 
 The new modules' correctness relies on the separately reviewed physical source-translation dictionary and on the existing supplied-reading disc comparison. This review checks the use of those results and the exact preservation of their hypotheses; it does not replace the independent review of the underlying scale-comparison proof. Compile and recursively audit the exact source hashes above before accepting the consumer bridge. No manuscript correction is indicated by these source-lift statements.
+
+## Import-boundary refresh
+
+After the physical transport section was moved verbatim into `SourceTranslationCore`, the disc transport module imports that smaller physical module directly. The native disc-lift module explicitly imports `SourceTranslations` for the native quotient dictionary. The reviewer inspected this exact two-line import diff and refreshed the two source hashes above and all inspected dependency hashes in the JSON record. No disc theorem statement, proof body, witness, sign, scale, area or original source sequence changed. Kernel acceptance of the newly split physical module and of the complete native closure remains separate.
+
+## Physical helper verification refresh
+
+The actual owned `SourceTranslationCore` now has a strict current-source compiler receipt: exit zero, warnings as errors, unchanged inputs throughout checking. Its source SHA256 is `fb7b63b4e41e6c8276b7c3583008f9c9b161831d56dfb897f59157dae27a2619`. The two elaboration repairs explicitly retain the intended `hmap` section premise and expose a beta-reduced compact-reading equality before rewriting. The disc use of all six helper signatures is unchanged. This narrow physical-module result does not certify the two reviewed native disc modules or the complete native consumer closure. Exact dependency and receipt hashes are recorded in the JSON record.

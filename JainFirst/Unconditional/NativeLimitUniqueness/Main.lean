@@ -20,6 +20,12 @@ interior, positive-face and stationary-disc buildings. The source sequence,
 the complete original chords, the class stratum and both ordered broken
 components are retained.
 
+Endpoint names follow the native carrier: `input` is the positive end and
+`output` the negative end. Thus the paper's arrow `x → y` is the same
+physical native strip with `input := y`, `output := x`. This is the existing
+endpoint dictionary used by the stage and trine count adapters; it does
+not reverse a strip, its oriented class or its coefficient weight.
+
 The compact-mass, ambient embedding, native-chart, component-stability,
 disc-building and area hypotheses of the generic comparison are all proved
 for these exact families. No extraction theorem, Hausdorffness hypothesis,
