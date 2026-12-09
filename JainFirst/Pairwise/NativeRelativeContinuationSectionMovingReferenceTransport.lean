@@ -40,10 +40,14 @@ theorem referenceBraneImage_cocycle (B : BraneData I Target)
     (B.continuationGaugeImage ((relativeContinuationTubeGauge W forward 0 T₀).action q)).continuationGaugeImage
         ((relativeContinuationTubeGauge W forward T₀ T).action q) =
       B.continuationGaugeImage ((relativeContinuationTubeGauge W forward 0 T).action q) := by
-  cases B
-  congr 1
-  funext x
-  exact sectionGaugeMotion_comp W forward 0 T₀ T q _
+  have he :
+      ((relativeContinuationTubeGauge W forward T₀ T).action q) ∘
+          ((relativeContinuationTubeGauge W forward 0 T₀).action q) ∘ B.embedding =
+        ((relativeContinuationTubeGauge W forward 0 T).action q) ∘ B.embedding := by
+    funext x
+    exact sectionGaugeMotion_comp W forward 0 T₀ T q (B.embedding x)
+  exact congrArg (fun e : B.carrier → Target ↦
+    ({ B with embedding := e } : BraneData I Target)) he
 
 variable
   {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
@@ -53,10 +57,25 @@ variable
   [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁} [I₁.Boundaryless]
   [TopologicalSpace N₀] [ChartedSpace H₀ N₀] [IsManifold I₀ ∞ N₀]
   [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [IsManifold I₁ ∞ N₁]
-  {j₀ : SmoothEmbedding I₀ I ∞ N₀ Target} {j₁ : SmoothEmbedding I₁ I ∞ N₁ Target}
+  {j₀ : SmoothEmbedding I₀
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+        (sphereProductModel D)) ∞ N₀
+    (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {j₁ : SmoothEmbedding I₁
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+        (sphereProductModel D)) ∞ N₁
+    (CobordismFixedBoundaryAmbient (D → UnitSphere))}
   {K₀ : Set ((UnitSphere × UnitSphere) × (D → UnitSphere))}
-  {form : SmoothTwoForm I Target} {K : ContinuationData form}
-  {input output : C(ChordInterval, Target)} {T₀ δ : ℝ}
+  {form : SmoothTwoForm
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+        (sphereProductModel D))
+    (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {K : ContinuationData form}
+  {input output : C(ChordInterval, CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {T₀ δ : ℝ}
   {u : ContinuationStrip K
     (fun c ↦ cobordismFixedBoundaryLower (profile W forward T₀ c) K₀)
     (fun _ ↦ range j₁) input output}

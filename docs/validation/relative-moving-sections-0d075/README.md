@@ -69,11 +69,16 @@ transport index was lost during the environment reset.
 
 ## Current compiler checkpoint
 
-The third scoped run `48411989599` checked proof `296c03668280f3a7fe01d8da02beb4c224be055e`.
-Five implementation roots passed, two failed, and five dependent roots including
-the exhaustive audit were blocked. The raw job log, all twelve outcomes and
-independent transport/input/output review are preserved alongside this note.
-The two reached failures were repaired in independently reviewed proof
-`ef8e08d8f6918e0fa2285c1ad0713dc47acfab21`; full fresh run `48416602614`
-is checking that exact source. No whole-contribution or action acceptance is
-claimed.
+The fourth scoped run `48416602614` checked proof
+`ef8e08d8f6918e0fa2285c1ad0713dc47acfab21`. Six implementation roots passed,
+including the repaired MovingReference. MovingCoefficients and
+MovingReferenceTransport failed; the three remaining implementation consumers
+and exhaustive audit were blocked. All twelve frozen sources, complete logs,
+original receipts and all thirty-six successful fresh output parts were
+recovered and rehashed. The full job log and outcome summary are preserved here.
+
+The next narrow repair qualifies two names in the coefficient proof, proves
+the actual brane-record equality through its unchanged embedding field, and
+expands dependent types at the transport variable binders. No mathematical
+hypothesis or public theorem statement is weakened. These repairs still need
+fresh compilation. No whole-contribution or action acceptance is claimed.

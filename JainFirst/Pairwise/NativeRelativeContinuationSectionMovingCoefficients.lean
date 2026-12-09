@@ -106,8 +106,8 @@ theorem moving_coefficients_of_retained_readout
   let J := Coefficients.parameterAmbientStructure incl fullAmbientNormalize D
   let XH := Coefficients.parameterAmbientHamiltonian incl fullAmbientNormalize D
   have hJs : ContMDiff ((𝓘(ℝ, Parameter).prod 𝓘(ℝ, Point)).prod Model)
-      (Model.prod 𝓘(ℝ, Fibre →L[ℝ] Fibre)) ∞
-      (fun p : (Parameter × Point) × Target ↦ TotalSpace.mk' (Fibre →L[ℝ] Fibre)
+      (ModelWithCorners.prod Model 𝓘(ℝ, Fibre →L[ℝ] Fibre)) ∞
+      (fun p : (Parameter × Point) × Target ↦ Bundle.TotalSpace.mk' (Fibre →L[ℝ] Fibre)
         (E := fun x : Target ↦ TangentSpace Model x →L[ℝ] TangentSpace Model x) p.2
         ((D p.1.1).complexStructure.tangentEndomorphism (p.1.2, p.2))) :=
     (ContinuationData.ofStripData A).complexStructure.contMDiff_tangentEndomorphism.comp
