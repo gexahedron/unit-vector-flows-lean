@@ -1,0 +1,90 @@
+name: Continuation physical equation original evidence 4b60
+
+on:
+  push:
+    branches: [codex/continuation-physical-equation-20261209-4b60]
+    paths:
+      - 'tools/lean/verify_continuation_physical_equation_4b60.py'
+      - '.github/workflows/continuation-physical-equation-receive-4b60.yml'
+      - 'ci/lean/evidence/continuation-physical-equation-4b60.json'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-physical-equation-receive-4b60-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  receive-original-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run receiver corruption and complete-type decoder tests
+        run: python3 tools/lean/verify_continuation_physical_equation_4b60.py self-test
+      - name: Authenticate and verify the original producer artifact
+        if: hashFiles('ci/lean/evidence/continuation-physical-equation-4b60.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+          import re
+          import subprocess
+          import sys
+
+          binding = json.loads(Path('ci/lean/evidence/continuation-physical-equation-4b60.json').read_text())
+          fields = {'artifact_id', 'run_id', 'attempt', 'source_commit', 'artifact_bytes', 'artifact_sha256'}
+          if set(binding) != fields:
+              raise SystemExit('Unexpected producer binding fields')
+          for key in ('artifact_id', 'run_id', 'attempt', 'artifact_bytes'):
+              if type(binding[key]) is not int or binding[key] <= 0:
+                  raise SystemExit('Invalid positive producer binding: ' + key)
+          if not re.fullmatch(r'[0-9a-f]{40}', binding['source_commit']):
+              raise SystemExit('Expected exact source commit')
+          if not re.fullmatch(r'[0-9a-f]{64}', binding['artifact_sha256']):
+              raise SystemExit('Expected original provider SHA256')
+          if binding['artifact_bytes'] >= 384 * 1024**2:
+              raise SystemExit('Original artifact exceeds scoped transfer bound')
+          root = Path('.physical-equation-reception-4b60')
+          root.mkdir(exist_ok=False)
+          repo = 'repos/gexahedron/unit-vector-flows-lean/'
+          for name, endpoint in (
+              ('artifact-provider.json', repo + 'actions/artifacts/' + str(binding['artifact_id'])),
+              ('producer-run.json', repo + 'actions/runs/' + str(binding['run_id']))):
+              with (root / name).open('xb') as output:
+                  subprocess.run(['gh', 'api', '--method', 'GET', endpoint], stdout=output, check=True)
+          provider = json.loads((root / 'artifact-provider.json').read_bytes())
+          if provider['size_in_bytes'] != binding['artifact_bytes'] or provider['digest'] != 'sha256:' + binding['artifact_sha256']:
+              raise SystemExit('Independent provider size or digest differs from the original binding')
+          archive = root / 'original-producer.zip'
+          with archive.open('xb') as output:
+              subprocess.run(['gh', 'api', '--method', 'GET', repo + 'actions/artifacts/' + str(binding['artifact_id']) + '/zip'], stdout=output, check=True)
+          with archive.open('rb') as stream:
+              if hashlib.file_digest(stream, 'sha256').hexdigest() != binding['artifact_sha256']:
+                  raise SystemExit('Original artifact transfer digest differs')
+          subprocess.run([sys.executable, 'tools/lean/verify_continuation_physical_equation_4b60.py', 'verify',
+              '--archive', str(archive), '--artifact-provider', str(root / 'artifact-provider.json'),
+              '--producer-run', str(root / 'producer-run.json'), '--artifact-id', str(binding['artifact_id']),
+              '--run-id', str(binding['run_id']), '--attempt', str(binding['attempt']),
+              '--expected-head', binding['source_commit'], '--output', str(root / 'verification.json')], check=True)
+          PY
+      - name: Preserve original bytes and independent verification
+        if: always() && hashFiles('.physical-equation-reception-4b60/artifact-provider.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-physical-equation-reception-4b60-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .physical-equation-reception-4b60/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
