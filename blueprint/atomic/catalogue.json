@@ -28153,7 +28153,7 @@
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
     },
     {
-      "status": "open",
+      "status": "conditional",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -28169,10 +28169,41 @@
       ],
       "files": [
         "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
-        "JainFirst/Floer/ContinuationCore.lean"
+        "JainFirst/Floer/ContinuationCore.lean",
+        "JainFirst/Unconditional/ContinuationJets/CentralRecovery.lean",
+        "JainFirst/Unconditional/ContinuationJets/CentralFixed.lean",
+        "JainFirst/Unconditional/ContinuationJets/CentralMoving.lean",
+        "JainFirst/Unconditional/ContinuationJets/CentralPaperGeometry.lean",
+        "JainFirst/Unconditional/ContinuationJets/CoherentFamilies.lean",
+        "JainFirst/Unconditional/ContinuationJets/CompactApplication.lean",
+        "JainFirst/Unconditional/ContinuationJets/EndpointEquation.lean",
+        "JainFirst/Unconditional/ContinuationJets/EndpointJets.lean",
+        "JainFirst/Unconditional/ContinuationJets/EndpointPaperGeometry.lean",
+        "JainFirst/Unconditional/ContinuationJets/Paper.lean",
+        "JainFirst/Unconditional/ContinuationJets/PaperClosedLabels.lean",
+        "JainFirst/Unconditional/ContinuationJets/RetainedFamilies.lean",
+        "JainFirst/Unconditional/ContinuationJets/ApplicationAudit.lean"
       ],
-      "evidence": "Open. Template: gluing-convergence--stage-coherent-physical-jets for the ordinary stages. Missing: the convergence for continuation recoveries (untranslated central component).",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
+      "evidence": "Conditional. paperPhysicalJets and retainedPaperPhysicalJets prove the original physical-jet convergence for all nine retained continuation classes, both breaking signs and both moving directions, on the same correction states and literal restored maps. The untranslated centre and the −R/+R endpoint translates converge along every original cofinal sequence in every chart derivative within the closed strip, uniformly on every admissible compact. Exactly the four named predecessor conclusions on that same family remain inputs. Proof e5c73b8dd1ce617983554552d2610fa97e990345 passed fresh checks for the twelve implementations and ApplicationAudit in run 48356443837, attempt 1. The actual audit and independent review cover 44 public types, 10 contract-definition bodies, 12 imported recovery/native-strip fields and all 217 owned declarations, with only Std3 recursive axioms. Successful evidence: docs/validation/continuation-physical-jets-application-a822/hosted-attempt-04/; original-contract acceptance: docs/validation/continuation-physical-jets-application-a822/final-review/emitted-original-contract-review-v4.json; source-bound compiler evidence review: docs/validation/continuation-physical-jets-application-a822/final-review/hosted-fourth-evidence-review-v4-corrected.json.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase.",
+      "conditionalOn": [
+        {
+          "node": "continuation-maps--breaking-coherent-corrections",
+          "hypothesis": "One fixed original coherent continuation correction family C, with its common neck threshold N, positive rate κ, exponential correction bound and the same regional zeros x_{b,R} for every allowed breaking b and every R ≥ N. Retain the selected problem, original positive weight δ, preglues, frames, one-phase slice and literal restored tube maps of C; increasing a threshold only restricts that same family."
+        },
+        {
+          "node": "continuation-maps--breaking-smooth-recovery",
+          "hypothesis": "For every original state x_{b,R} of that same C and every R ≥ N, its literal restored map is smooth on the closed strip, satisfies the original lower and upper brane or moving-track conditions of K, and has the full original chord paths as its limits at both strip ends. The native recovery has exactly this map, with no change of state, phase, weight or retained frames."
+        },
+        {
+          "node": "continuation-maps--breaking-physical-equation",
+          "hypothesis": "For every original state x_{b,R} of that same C and every R ≥ N, its literal restored map satisfies the physical Floer equation of the original continuation datum K at every point of the open strip, with K’s s-dependent Hamiltonian and almost-complex structure unchanged."
+        },
+        {
+          "node": "continuation-maps--breaking-finite-energy",
+          "hypothesis": "For every original state x_{b,R} of that same C and every R ≥ N, the continuation energy density of the same original datum K along its literal restored map is integrable on the open strip."
+        }
+      ]
     },
     {
       "status": "open",

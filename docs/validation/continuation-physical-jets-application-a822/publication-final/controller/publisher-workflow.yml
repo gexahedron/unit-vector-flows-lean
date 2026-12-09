@@ -1,0 +1,222 @@
+name: Publish reviewed physical jets blueprint a822
+on:
+  push:
+    branches: [codex/continuation-jets-text-publisher-a822]
+    paths:
+      - .github/workflows/continuation-jets-text-publisher-a822.yml
+      - .github/ci/a822-blueprint-publisher/**
+permissions:
+  contents: write
+concurrency:
+  group: continuation-jets-text-publisher-a822
+  cancel-in-progress: false
+jobs:
+  publish-reviewed-text:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      INPUT_COMMIT: 50f2ea3f66a0060104d62bc20ee336ff7e37d478
+      GIT_TERMINAL_PROMPT: "0"
+      GIT_CONFIG_NOSYSTEM: "1"
+      GIT_CONFIG_GLOBAL: /dev/null
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Fetch exact source and immutable text controller
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = gexahedron/unit-vector-flows-lean
+          test "$GITHUB_REF" = refs/heads/codex/continuation-jets-text-publisher-a822
+          mkdir -p controller publication-check
+          git init repo
+          git -C repo remote add origin https://github.com/gexahedron/unit-vector-flows-lean.git
+          git -C repo config remote.origin.promisor true
+          git -C repo config remote.origin.partialclonefilter blob:none
+          git -C repo sparse-checkout init --no-cone
+          git -C repo sparse-checkout set --no-cone --stdin <<'SPARSE'
+          /AGENTS.md
+          /lean-toolchain
+          /lakefile.toml
+          /lake-manifest.json
+          /*.lean
+          /JainFirst/
+          /blueprint/*
+          !/blueprint/*/
+          /blueprint/atomic/
+          /blueprint/pruning/
+          /blueprint/evidence/complete-source-audit.json
+          /tools/lean/
+          /ci/lean/contributions/
+          /paper/v2_simplified_main/
+          /docs/validation/continuation-physical-jets-application-a822/*
+          !/docs/validation/continuation-physical-jets-application-a822/*/
+          /docs/validation/continuation-physical-jets-application-a822/final-review/
+          /docs/validation/continuation-physical-jets-application-a822/publication-preparation/
+          /docs/validation/continuation-physical-jets-application-a822/durability-review/
+          /docs/validation/continuation-physical-jets-application-a822/hosted-attempt-04/
+          /blueprint/evidence/complete-source-audit/source-snapshots/MixedStageStageMaslovDegree.lean.txt
+          /blueprint/evidence/complete-source-audit/source-snapshots/MixedStageVertexMaslovDegree.lean.txt
+          /blueprint/evidence/complete-source-audit/source-snapshots/NativeSelectedFixedIndexEnergy.lean.txt
+          /blueprint/evidence/compact-window-jet-convergence.json
+          /blueprint/evidence/draft-pr27-recovered.json
+          /blueprint/evidence/draft-pr27-recovered/accepted-pr26.json
+          /blueprint/evidence/draft-pr27-recovered/accepted-pr26.md
+          /blueprint/evidence/draft-pr27-recovered/artifact-review-index.json
+          /blueprint/evidence/draft-pr27-recovered/artifact-review.json
+          /blueprint/evidence/draft-pr27-recovered/artifact-review.md
+          /blueprint/evidence/draft-pr27-recovered/compiler-core.index.json
+          /blueprint/evidence/draft-pr27-recovered/compiler-core.json.gz
+          /blueprint/evidence/draft-pr27-recovered/derived-pr26-referee.json
+          /blueprint/evidence/draft-pr27-recovered/derived-pr26-referee.md
+          /blueprint/evidence/draft-pr27-recovered/draft-evidence-check.py
+          /blueprint/evidence/draft-pr27-recovered/executed-merge-binding.json
+          /blueprint/evidence/draft-pr27-recovered/math-combined-referee.md
+          /blueprint/evidence/draft-pr27-recovered/math-combined-verdict.json
+          /blueprint/evidence/draft-pr27-recovered/math-referee.md
+          /blueprint/evidence/draft-pr27-recovered/math-source-map.json
+          /blueprint/evidence/draft-pr27-recovered/original-eight-actions.json
+          /blueprint/evidence/draft-pr27-recovered/pr27-artifact-qualification.json
+          /blueprint/evidence/draft-pr27-recovered/pr29-artifact-qualification.json
+          /blueprint/evidence/draft-pr27-recovered/provider-metadata.json
+          /blueprint/evidence/draft-pr29-recovered.json
+          /blueprint/evidence/draft-pr29-recovered/artifact-review-index.json
+          /blueprint/evidence/draft-pr29-recovered/artifact-review.json
+          /blueprint/evidence/draft-pr29-recovered/artifact-review.md
+          /blueprint/evidence/draft-pr29-recovered/compiler-core.index.json
+          /blueprint/evidence/draft-pr29-recovered/compiler-core.json.gz
+          /blueprint/evidence/draft-pr29-recovered/draft-evidence-check.py
+          /blueprint/evidence/draft-pr29-recovered/executed-merge-binding.json
+          /blueprint/evidence/draft-pr29-recovered/math-combined-referee.md
+          /blueprint/evidence/draft-pr29-recovered/math-combined-verdict.json
+          /blueprint/evidence/draft-pr29-recovered/math-referee.md
+          /blueprint/evidence/draft-pr29-recovered/math-source-map.json
+          /blueprint/evidence/draft-pr29-recovered/original-eight-actions.json
+          /blueprint/evidence/draft-pr29-recovered/pr27-artifact-qualification.json
+          /blueprint/evidence/draft-pr29-recovered/pr29-artifact-qualification.json
+          /blueprint/evidence/draft-pr29-recovered/provider-metadata.json
+          /blueprint/evidence/native-base-stage-regularity.json
+          /blueprint/evidence/native-base-stage-regularity.referee.md
+          /blueprint/evidence/native-coherent-local-fullness-acceptance.json
+          /blueprint/evidence/native-coherent-local-fullness-before.json
+          /blueprint/evidence/native-coherent-local-fullness-layout-transition.json
+          /blueprint/evidence/native-coherent-local-fullness-review.md
+          /blueprint/evidence/native-coherent-local-fullness.json
+          /blueprint/evidence/native-coherent-local-fullness.md
+          /blueprint/evidence/native-coherent-local-fullness/accept_native_local_fullness_hosted.py
+          /blueprint/evidence/native-coherent-local-fullness/independent-code-review.md
+          /blueprint/evidence/native-coherent-local-fullness/recovery_provider_archive.py
+          /blueprint/evidence/native-stage-vertex-disc.json
+          /blueprint/evidence/native-trine-regional-referee.md
+          /blueprint/evidence/native-trine-regional.json
+          /blueprint/evidence/ordered-levels-node-essentiality-correction.json
+          /blueprint/evidence/ordinary-compactification-essentiality-correction.json
+          /blueprint/evidence/proper-stage-fixed-index-energy.json
+          /blueprint/evidence/proper-stage-fixed-index-energy.referee.md
+          /blueprint/evidence/restored-stage-recovery.json
+          /blueprint/evidence/restored-stage-recovery.referee.md
+          /blueprint/evidence/restored-trine-energy.json
+          /blueprint/evidence/restored-trine-energy.referee.md
+          /blueprint/evidence/restored-trine-smooth-recovery.json
+          /blueprint/evidence/restored-trine-smooth-recovery.referee.md
+          /blueprint/evidence/retained-diagonal-transfer.json
+          /blueprint/evidence/retained-diagonal-transfer.referee.md
+          /blueprint/evidence/retained-unary-geometry-f409/acceptance.json
+          /blueprint/evidence/retained-unary-geometry-f409/compiler-evidence-review.json
+          /blueprint/evidence/retained-unary-geometry-f409/final-import-equality.json
+          /blueprint/evidence/retained-unary-geometry-f409/index.json
+          /blueprint/evidence/retained-unary-geometry-f409/latest-main-contract-review.json
+          /blueprint/evidence/retained-unary-geometry-f409/latest-main-review.md
+          /blueprint/evidence/retained-unary-geometry-f409/latest-main-source-identities.json
+          /blueprint/evidence/retained-unary-geometry-f409/manifest.json
+          /blueprint/evidence/retained-unary-geometry-f409/metadata-integration-helper.py
+          /blueprint/evidence/retained-unary-geometry-f409/original-contract-review.md
+          /blueprint/evidence/selected-stage-actual-shift-derivative.json
+          /blueprint/evidence/selected-stage-actual-shift-derivative.referee.md
+          /blueprint/evidence/selected-stage-actual-shift-lift.json
+          /blueprint/evidence/selected-stage-actual-shift-lift.referee.md
+          /blueprint/evidence/selected-stage-actual-weighted-inverse.json
+          /blueprint/evidence/selected-stage-actual-weighted-inverse.referee.md
+          /blueprint/evidence/selected-stage-energy-bound.json
+          /blueprint/evidence/selected-stage-energy-bound.referee.md
+          /blueprint/evidence/selected-stage-relative-index.json
+          /blueprint/evidence/selected-stage-relative-index.referee.md
+          /blueprint/evidence/selected-stage-represented-quotient.json
+          /blueprint/evidence/selected-stage-represented-quotient.referee.md
+          /blueprint/evidence/selected-stage-smooth-translation.json
+          /blueprint/evidence/selected-stage-smooth-translation.referee.md
+          /blueprint/evidence/selected-stage-zero-energy.json
+          /blueprint/evidence/selected-stage-zero-energy.referee.md
+          /blueprint/evidence/selected-stage-zero-recovery.json
+          /blueprint/evidence/selected-stage-zero-recovery.referee.md
+          /blueprint/evidence/selected-stage-zero-recovery/original-regularity.lean.txt
+          /blueprint/evidence/trine-equation-passage-6e3577/acceptance.json
+          /blueprint/evidence/trine-equation-passage-6e3577/accepted/audit/JainFirst.Unconditional.NativeTrineEquationPassage.Audit.log
+          /blueprint/evidence/trine-equation-passage-6e3577/accepted/baseline/0459/baseline-build.log
+          /blueprint/evidence/trine-equation-passage-6e3577/accepted/baseline/0459/baseline-verification.json
+          /blueprint/evidence/trine-equation-passage-6e3577/accepted/baseline/0459/equation-compatibility-observation.json
+          /blueprint/evidence/trine-equation-passage-6e3577/accepted/baseline/0459/equation-inherited-source-sha256.json
+          /blueprint/evidence/trine-equation-passage-6e3577/accepted/baseline/0459/equation-static-closure.json
+          /blueprint/evidence/trine-equation-passage-6e3577/accepted/baseline/0459/execution-identity.json
+          /blueprint/evidence/trine-equation-passage-6e3577/accepted/baseline/0459/inventory.json
+          /blueprint/evidence/trine-equation-passage-6e3577/accepted/compiler/run-strict-results.json
+          /blueprint/evidence/trine-equation-passage-6e3577/accepted/reviews/equation-artifact-accepted.json
+          /blueprint/evidence/trine-equation-passage-6e3577/accepted/reviews/equation-compatibility-0459-accepted.json
+          /blueprint/evidence/trine-equation-passage-6e3577/accepted/reviews/equation-original-contract-accepted.json
+          /blueprint/evidence/trine-equation-passage-6e3577/accepted/standard-ci/47966847843/independent-observation.json
+          /blueprint/evidence/trine-equation-passage-6e3577/accepted/standard-ci/47966847843/job.log
+          /blueprint/evidence/trine-equation-passage-6e3577/source-review.md
+          /blueprint/evidence/trine-restored-equation.json
+          /blueprint/evidence/trine-restored-equation.need-review.json
+          /blueprint/evidence/trine-restored-equation.referee.md
+          SPARSE
+          git -C repo fetch --filter=blob:none --no-tags origin "$GITHUB_SHA" "$INPUT_COMMIT"
+          for name in replay.py payload.json context.json source-check.py publish-ref.py; do
+            git -C repo show "$GITHUB_SHA:.github/ci/a822-blueprint-publisher/$name" > "controller/$name"
+          done
+          git -C repo checkout --detach "$INPUT_COMMIT"
+      - name: Verify the independently reviewed text controller
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          pins = {
+              "replay.py": "ebe897ecf2e3059d9bdf8a6c6161e3195e868b44d64268fddf29c0b3516007cb",
+              "payload.json": "588496ee8bb2c075f3339cb1882330c5d553e6d5686b8ffe833fed11b9ad98fe",
+              "context.json": "361015f74f3305a664f19771d07305c3a6f2681be19d35a30bf4b26cafb68b98",
+              "source-check.py": "23c26fabb4819352c2e10744a2f3c3c937681da74e7fdd5b5a54198315a4f627",
+              "publish-ref.py": "2411908c2e2252ce7fa32cce6c130e703b2edd45288be5461c0b3e80f46757bc",
+          }
+          for name, expected in pins.items():
+              data = (Path("controller") / name).read_bytes()
+              assert hashlib.sha256(data).hexdigest() == expected, name
+              if name.endswith(".py"):
+                  compile(data, name, "exec")
+          print("All five ordinary-text controller files match their reviewed hashes.")
+          PY
+      - name: Reconstruct the exact target update and check the real commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python controller/replay.py --repo repo --payload controller/payload.json --context controller/context.json --output "$GITHUB_WORKSPACE/publication-check/results"
+          candidate="$(git -C repo rev-parse HEAD)"
+          python controller/source-check.py --repo repo --candidate "$candidate" --report "$GITHUB_WORKSPACE/publication-check/results/source-check.json"
+      - name: Publish only the checked text candidate to its isolated branch
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python controller/publish-ref.py --repo repo --output "$GITHUB_WORKSPACE/publication-check/results"
+      - name: Preserve the ordinary-text publication diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: physical-jets-text-publication-a822-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            publication-check/results/*.json
+            publication-check/results/*.log
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 9
