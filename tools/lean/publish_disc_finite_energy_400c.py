@@ -281,11 +281,17 @@ def checked_evidence(spec):
         "/contents/tools/lean/verify_disc_finite_energy_400c.py?ref=" + receiver["receiverCommit"]))
     independent_source = base64.b64decode(source_payload["content"])
     require(sha(independent_source) == receiver["receiverScriptSha256"], "Immutable receiver source changed")
-    received = unzip(receiver_zip, ("review.json", "audit-public-contracts.json", "provider/run.json",
-                                   "provider/artifact.json", "receiver-source.py", "receiver-control.json"))
+    received = unzip(receiver_zip)
     require(sha(received["review.json"]) == receiver["reviewSha256"] and
             sha(received["receiver-source.py"]) == receiver["receiverScriptSha256"], "Accepted receiver bytes changed")
     review = decode(received["review.json"])
+    required_receiver = {"review.json", "audit-public-contracts.json", "provider/run.json",
+                         "provider/artifact.json", "receiver-source.py", "receiver-control.json"}
+    bootstrap_mode = review["bootstrap"]["mode"]
+    require(bootstrap_mode in ("actions-cache-hit", "portable-main-checkpoint"), "Unknown accepted cache provenance")
+    if bootstrap_mode == "portable-main-checkpoint":
+        required_receiver |= {"provider/bootstrap-run.json", "provider/bootstrap-artifact.json"}
+    require(set(received) == required_receiver, "Accepted receiver artifact inventory is incomplete or unexpected")
     require(review["schema"] == "disc-finite-energy-independent-review-400c/v1" and
             review["status"] == "compiler-evidence-verified-original-contract-review-required" and
             review["mathematical_action_acceptance"] is False, "Unexpected receiver acceptance boundary")
@@ -464,7 +470,7 @@ def save_json(path, value):
     path.write_bytes(json_bytes(value))
 
 
-def build_and_inventory(repo, base, frozen_hashes, basis, output):
+def build_and_inventory(repo, base, frozen_hashes, basis, output, archive_inventory, original_streams):
     command = [sys.executable, "-E", "-B", "blueprint/build.py"]
     require((repo / "blueprint/build.py").read_bytes() == base.read("blueprint/build.py"),
             "The ordinary blueprint builder changed")
@@ -498,6 +504,37 @@ def build_and_inventory(repo, base, frozen_hashes, basis, output):
             "The publication changed an unexpected existing file")
     require(new and untracked == new,
             "The publication created a file outside its evidence directory or omitted an evidence file")
+    # Reconcile the reconstructible streams with actual filesystem bytes before
+    # any network write. Git's ignore rules cannot hide logs or Lean companions.
+    require(set(archive_inventory) == set(original_streams), "A preserved original byte stream is unaccounted")
+    require((repo / EVIDENCE / "archive-manifest.json").read_bytes() == json_bytes(archive_inventory),
+            "The original archive reconstruction manifest changed")
+    accounted = set()
+    for name, row in archive_inventory.items():
+        relative(name)
+        original = original_streams[name]
+        require(row["sha256"] == sha(original) and row["bytes"] == len(original), "Original stream manifest binding")
+        expected_paths = ([EVIDENCE + "/" + name] if len(original) <= PART else
+                          [EVIDENCE + "/" + name + ".parts/" + str(i // PART).zfill(6) + ".bin"
+                           for i in range(0, len(original), PART)])
+        require([part["path"] for part in row["parts"]] == expected_paths, "Original stream part order/inventory")
+        whole, total = hashlib.sha256(), 0
+        for part in row["parts"]:
+            path = relative(part["path"])
+            require(path.startswith(EVIDENCE + "/") and path not in accounted and path in new,
+                    "Missing, duplicate or out-of-scope original stream part")
+            full = repo / path
+            require(full.is_file() and not full.is_symlink(), "Nonregular original stream part")
+            data = full.read_bytes()
+            require(len(data) == part["bytes"] <= PART and sha(data) == part["sha256"],
+                    "Original stream part bytes changed")
+            whole.update(data)
+            total += len(data)
+            accounted.add(path)
+        require(total == row["bytes"] and whole.hexdigest() == row["sha256"], "Reconstructed original stream mismatch")
+    auxiliary = {EVIDENCE + "/" + name for name in
+                 ("archive-manifest.json", "verification.json", "README.md", "build.log", "publication-validation.json")}
+    require(new == accounted | auxiliary, "Missing or extra unaccounted evidence file")
     records = []
     for path in sorted(changed | new):
         full = repo / relative(path)
@@ -564,7 +601,7 @@ def main():
             "archiveManifestSha256": sha(json_bytes(archive_inventory)),
             "sourceBasisSha256": sha(json_bytes(basis)),
             "sourceBasisFiles": len(basis), "conditionalOn": spec["patch"]["conditionalOn"],
-            "receiverFindings": {"receipts": review["receipts"], "audit": review["audit"],
+            "receiverFindings": {"receipts": review["receipts"], "audit": review["audit"], "bootstrap": review["bootstrap"],
                                  "provenanceBoundary": review["scope"]},
             "scope": spec["scope"], "manuscriptChange": False,
         }
@@ -586,7 +623,7 @@ def main():
             "The scoped publisher creates only unreferenced Git blobs. Its external modification "
             "inventory must be reviewed before a separate integration commit is made.\n")
         put(repo, EVIDENCE + "/README.md", readme.encode())
-        validation, records = build_and_inventory(repo, base, frozen_hashes, basis, output)
+        validation, records = build_and_inventory(repo, base, frozen_hashes, basis, output, archive_inventory, values)
         inventory = {"schema": "disc-finite-energy-unreferenced-publication-blobs-400c/v1",
                      "integrationBase": base_pin, "proofCommit": PROOF,
                      "controlSha256": sha(control_bytes), "publisherSha256": sha(Path(__file__).read_bytes()),
