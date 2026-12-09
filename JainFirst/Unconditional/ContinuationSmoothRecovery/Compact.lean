@@ -24,6 +24,7 @@ namespace JainFirst.Unconditional.ContinuationSmoothRecovery
 
 open JainFirst.Floer JainFirst.NativeInterface.V2 JainFirst.Analysis JainFirst.Pairwise
   JainFirst.Unconditional.ContinuationBreakingFrames
+  JainFirst.Unconditional.ContinuationBreakingPreglue
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

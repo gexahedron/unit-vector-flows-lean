@@ -24,10 +24,12 @@ namespace JainFirst.Unconditional.ContinuationSmoothRecovery
 open JainFirst.Floer JainFirst.Floer.V4 JainFirst.NativeInterface.V2 JainFirst.Analysis
 open JainFirst.Pairwise JainFirst.Native.StripAnalysis
 open JainFirst.Unconditional.ContinuationBreakingFrames
+open JainFirst.Unconditional.ContinuationBreakingPreglue
 open JainFirst.Unconditional.ContinuationData
 open JainFirst.Pairwise.NativeCylindricalSelectedComparison
 open JainFirst.Pairwise.NativeSelectedContinuationZeroCharts
 open JainFirst.Pairwise.NativeCylindricalReindex
+open JainFirst.Pairwise.NativeCylindricalGraph
 open JainFirst.Pairwise.CylindricalGraphBraneAttachment
 open JainFirst.Pairwise.GraphTrace
 open JainFirst.Pairwise.GraphCoefficients.NativeVertexSupport
@@ -160,7 +162,7 @@ local notation "Form" => NativeCylindricalEdgeFirst.edgeForm RD
 local notation "Lower" => (fun c : ChordInterval ↦
   cobordismFixedBoundaryLower (movingProfile W forward c)
     (compactSupport edge (chordFinalLower P₀ G.vertexConstraint)))
-local notation "Upper" => (fun _ : ChordInterval ↦ (upperBrane edge hR s).support)
+local notation "Upper" => (fun _ : ChordInterval ↦ BraneData.support (upperBrane edge hR s))
 
 variable {K : ContinuationData Form} {δ : ℝ} {Pm Pp : StripData Form}
   {LB UB : ChordInterval → BraneData IM Target}
@@ -179,7 +181,7 @@ theorem selectedMovingSmoothRecovery (hδ : 0 ≤ δ)
     (T : RetainedMovingBreakingFrames W forward K Lower Upper LB UB
       δ Pm Pp L₀m L₁m L₀p L₁p Cm Cp) :
     MovingSmoothRecovery T := by
-  let hω : Form.IsNondegenerate := SmoothTwoForm.IsSymplectic.isNondegenerate
+  let hω : SmoothTwoForm.IsNondegenerate Form := SmoothTwoForm.IsSymplectic.isNondegenerate
     (SmoothTwoForm.IsSymplectic.prod cylindricalTraceAmbientForm_isSymplectic
       (sphereProductForm_isSymplectic RD))
   have hGeometry := physicalLowerContinuationTrack_hasGeometry G φ edge P₀ W forward
