@@ -1,0 +1,269 @@
+name: Native limit cache export ba51
+
+on:
+  push:
+    branches: [codex/native-limit-cache-export-20261209-ba51]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: native-limit-cache-export-ba51
+  cancel-in-progress: false
+
+env:
+  JAIN_PROOF_SHA: aa6b3223efe3e1b0db53cac93d83e781b91d5815
+  LAKE_ARTIFACT_CACHE: 'true'
+  LAKE_RESTORE_ARTIFACTS: 'true'
+
+jobs:
+  export-compatible-progress:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Read the exact controller helpers
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preserve controller helpers before proof checkout
+        run: |
+          cp tools/lean/native_limit_cache_export_ba51.py "$RUNNER_TEMP/native_limit_cache_export_ba51.py"
+          cp .github/native-limit-cache-request-ba51.json "$RUNNER_TEMP/native-limit-cache-request-ba51.json"
+      - name: Check out the exact requested proof sources
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.JAIN_PROOF_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        run: |
+          test "$(git rev-parse HEAD)" = "$JAIN_PROOF_SHA"
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Verify and restore the pinned successful main checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .lean-ci/cache-recovery .lean-ci/checkpoint-download
+          gh api repos/gexahedron/unit-vector-flows-lean/actions/runs/48169698680 > .lean-ci/cache-recovery/checkpoint-producer.json
+          python3 - <<'CHECK'
+          import json, pathlib
+          p = json.loads(pathlib.Path('.lean-ci/cache-recovery/checkpoint-producer.json').read_text())
+          assert p['id'] == 48169698680 and p['run_attempt'] == 1
+          assert p['path'] == '.github/workflows/lean-ci.yml'
+          assert p['event'] == 'push' and p['head_branch'] == 'main'
+          assert p['head_sha'] == '8dff0128950400292d98f16e584be93e058ac31e'
+          assert p['conclusion'] == 'success'
+          CHECK
+          gh run download 48169698680 --repo gexahedron/unit-vector-flows-lean --name lean-checkpoint-1 --dir .lean-ci/checkpoint-download
+          checksum="$(cut -d ' ' -f 1 .lean-ci/checkpoint-download/checkpoint.sha256)"
+          python3 tools/lean/ci.py restore .lean-ci/checkpoint-download/checkpoint.tar.gz --sha256 "$checksum"
+          python3 - <<'CHECK'
+          import json, pathlib, shutil, tarfile
+          archive = pathlib.Path('.lean-ci/checkpoint-download/checkpoint.tar.gz')
+          with tarfile.open(archive, 'r:gz') as tar:
+              data = tar.extractfile('checkpoint.json').read()
+          p = json.loads(data)
+          assert p['source_commit'] == '8dff0128950400292d98f16e584be93e058ac31e'
+          assert p['producer']['GITHUB_RUN_ID'] == '48169698680'
+          assert p['producer']['GITHUB_RUN_ATTEMPT'] == '1'
+          assert p['producer']['GITHUB_REPOSITORY'] == 'gexahedron/unit-vector-flows-lean'
+          pathlib.Path('.lean-ci/cache-recovery/checkpoint-metadata.json').write_bytes(data)
+          shutil.rmtree('.lean-ci/checkpoint-download')
+          CHECK
+          cache_key="$(python3 tools/lean/ci.py key)"
+          echo "LAKE_CACHE_DIR=$GITHUB_WORKSPACE/.lean-ci/cache/$cache_key" >> "$GITHUB_ENV"
+      - name: Restore locked package sources and official mathlib cache
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Hydrate cached dependencies without compiling missing targets
+        timeout-minutes: 65
+        run: |
+          lake env python3 "$RUNNER_TEMP/native_limit_cache_export_ba51.py" --request "$RUNNER_TEMP/native-limit-cache-request-ba51.json"
+      - name: Upload source-bound export inventory and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-limit-cache-ba51-index-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .lean-ci/cache-recovery/index.json
+            .lean-ci/cache-recovery/request.json
+            .lean-ci/cache-recovery/exporter.py
+            .lean-ci/cache-recovery/checkpoint-producer.json
+            .lean-ci/cache-recovery/checkpoint-metadata.json
+            .lean-ci/cache-recovery/logs/**
+            .lean-ci/cache-recovery/lean-toolchain
+            .lean-ci/cache-recovery/lakefile.toml
+            .lean-ci/cache-recovery/lake-manifest.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload bounded dependency packet 00
+        if: always() && hashFiles('.lean-ci/cache-recovery/packets/part-00.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-limit-cache-ba51-00-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lean-ci/cache-recovery/packets/part-00.tar.gz
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload bounded dependency packet 01
+        if: always() && hashFiles('.lean-ci/cache-recovery/packets/part-01.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-limit-cache-ba51-01-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lean-ci/cache-recovery/packets/part-01.tar.gz
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload bounded dependency packet 02
+        if: always() && hashFiles('.lean-ci/cache-recovery/packets/part-02.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-limit-cache-ba51-02-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lean-ci/cache-recovery/packets/part-02.tar.gz
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload bounded dependency packet 03
+        if: always() && hashFiles('.lean-ci/cache-recovery/packets/part-03.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-limit-cache-ba51-03-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lean-ci/cache-recovery/packets/part-03.tar.gz
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload bounded dependency packet 04
+        if: always() && hashFiles('.lean-ci/cache-recovery/packets/part-04.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-limit-cache-ba51-04-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lean-ci/cache-recovery/packets/part-04.tar.gz
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload bounded dependency packet 05
+        if: always() && hashFiles('.lean-ci/cache-recovery/packets/part-05.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-limit-cache-ba51-05-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lean-ci/cache-recovery/packets/part-05.tar.gz
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload bounded dependency packet 06
+        if: always() && hashFiles('.lean-ci/cache-recovery/packets/part-06.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-limit-cache-ba51-06-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lean-ci/cache-recovery/packets/part-06.tar.gz
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload bounded dependency packet 07
+        if: always() && hashFiles('.lean-ci/cache-recovery/packets/part-07.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-limit-cache-ba51-07-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lean-ci/cache-recovery/packets/part-07.tar.gz
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload bounded dependency packet 08
+        if: always() && hashFiles('.lean-ci/cache-recovery/packets/part-08.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-limit-cache-ba51-08-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lean-ci/cache-recovery/packets/part-08.tar.gz
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload bounded dependency packet 09
+        if: always() && hashFiles('.lean-ci/cache-recovery/packets/part-09.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-limit-cache-ba51-09-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lean-ci/cache-recovery/packets/part-09.tar.gz
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload bounded dependency packet 10
+        if: always() && hashFiles('.lean-ci/cache-recovery/packets/part-10.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-limit-cache-ba51-10-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lean-ci/cache-recovery/packets/part-10.tar.gz
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload bounded dependency packet 11
+        if: always() && hashFiles('.lean-ci/cache-recovery/packets/part-11.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-limit-cache-ba51-11-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lean-ci/cache-recovery/packets/part-11.tar.gz
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload bounded dependency packet 12
+        if: always() && hashFiles('.lean-ci/cache-recovery/packets/part-12.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-limit-cache-ba51-12-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lean-ci/cache-recovery/packets/part-12.tar.gz
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload bounded dependency packet 13
+        if: always() && hashFiles('.lean-ci/cache-recovery/packets/part-13.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-limit-cache-ba51-13-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lean-ci/cache-recovery/packets/part-13.tar.gz
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload bounded dependency packet 14
+        if: always() && hashFiles('.lean-ci/cache-recovery/packets/part-14.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-limit-cache-ba51-14-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lean-ci/cache-recovery/packets/part-14.tar.gz
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload bounded dependency packet 15
+        if: always() && hashFiles('.lean-ci/cache-recovery/packets/part-15.tar.gz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-limit-cache-ba51-15-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lean-ci/cache-recovery/packets/part-15.tar.gz
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
