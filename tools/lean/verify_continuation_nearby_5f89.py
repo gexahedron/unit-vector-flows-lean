@@ -30,6 +30,7 @@ REPOSITORY = "gexahedron/unit-vector-flows-lean"
 BRANCH = "codex/continuation-nearby-coordinates-20261209-5f89"
 WORKFLOW = ".github/workflows/continuation-nearby-check-5f89.yml"
 PROBE_WORKFLOW = ".github/workflows/continuation-nearby-probe-5f89.yml"
+INVERSE_PROBE_WORKFLOW = ".github/workflows/continuation-nearby-inverse-probe-5f89.yml"
 SPEC = "ci/lean/contributions/continuation-nearby-coordinates-20261209-5f89.json"
 HELPER = "tools/lean/continuation_nearby_check_5f89.py"
 PREFIX = "JainFirst.Unconditional.ContinuationNearbyCoordinates."
@@ -456,7 +457,7 @@ def verify_audit(data, source):
 def verify_sources(manifest, directory, git, head):
     inventory = manifest["files"]
     required = {source_name(module) for module in ROOTS} | {
-        "source/" + name for name in (*CONFIGS, SPEC, WORKFLOW, PROBE_WORKFLOW, HELPER,
+        "source/" + name for name in (*CONFIGS, SPEC, WORKFLOW, PROBE_WORKFLOW, INVERSE_PROBE_WORKFLOW, HELPER,
                                       "tools/lean/ci.py", "tools/lean/lean_gate.py")}
     actual = {name for name in inventory if name.startswith("source/")}
     require(actual == required, "Packaged source/configuration/gate scope differs")
@@ -884,7 +885,7 @@ def self_test(repo):
         data = {module_path(module) + ".lean": b"module\n" for module in ROOTS | {dependency}}
         data[module_path(AUDIT) + ".lean"] = source
         data[module_path(PREFIX + "CoordinateJets") + ".lean"] += ("public import " + dependency + "\n").encode()
-        for name in (*CONFIGS, SPEC, WORKFLOW, PROBE_WORKFLOW, HELPER, "tools/lean/ci.py", "tools/lean/lean_gate.py"):
+        for name in (*CONFIGS, SPEC, WORKFLOW, PROBE_WORKFLOW, INVERSE_PROBE_WORKFLOW, HELPER, "tools/lean/ci.py", "tools/lean/lean_gate.py"):
             data[name] = (repo / name).read_bytes()
         class FixtureGit:
             def read(self, name):

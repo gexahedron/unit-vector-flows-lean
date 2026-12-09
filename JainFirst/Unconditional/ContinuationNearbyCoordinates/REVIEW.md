@@ -222,3 +222,41 @@ The reviewed repaired-file SHA-256 values are:
 The repair review does not certify compiler success. The initial hosted probe
 uses the earlier source snapshot; acceptance requires evidence for the repaired
 source bytes and the complete implementation and audit roots.
+
+## Independent diagnostic-scope and provenance review
+
+Reviewed helper SHA-256:
+`ea0494e18a8012a4faac9649333113e3c8157ff26743bc3ca26eebae4baf9840`.
+Reviewed inverse-only workflow SHA-256:
+`a0e2065359460dd9f31a56fb52688556980c7284b34ce0c3dbb135e2c5e2c210`.
+
+The scoped helper has two mutually exclusive diagnostic selectors: the fixed
+four initial implementation roots, and `UniformInverse` alone. Each constructs
+a normal common-CI plan with no action and no audit roots, checks precisely
+that fixed scope, and calls the unchanged `ci.strict_check`. Every selected
+implementation root is compiled freshly. The import graph rejects an owned
+implementation dependency omitted from the selected roots; a diagnostic run
+also rejects an unqualified project prerequisite instead of extending its
+scope with a fresh dependency build.
+
+Both run receipts and packed manifests identify diagnostic-only evidence. The
+packer checks the original diagnostic flag and exact selected root list, so
+one-root, four-root and full-contribution evidence cannot be interchanged by
+changing a packing option. The default full-contribution path retains its
+original manifest, action, explicit audit, comparison-base and changed-source
+checks. No action-promotion or audit-acceptance path was added.
+
+The inverse-only workflow uses a separate state directory, evidence directory,
+concurrency group and cache key. The helper still verifies the hosted event's
+exact source commit, pinned compiler bytes, configuration, source closure and
+qualified imported artifacts. Admitted historical and lane-progress compiler
+receipts and logs are copied unchanged into the bounded evidence, with original
+and copied SHA-256 checks; borrowed dependency output bodies are excluded.
+The unchanged strict checker retains fresh owned output bytes and verifies
+input stability. Existing 512 MiB input and 384 MiB compressed evidence limits
+remain in force.
+
+This is an independent review of the diagnostic and evidence infrastructure.
+It does not certify any Lean declaration, completed audit or action result.
+Full proof compilation and independent source-bound artifact acceptance remain
+pending.

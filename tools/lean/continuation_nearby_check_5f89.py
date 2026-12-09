@@ -27,6 +27,7 @@ HERE = Path(__file__).resolve()
 PREFIX = "JainFirst.Unconditional.ContinuationNearbyCoordinates."
 DIAGNOSTIC_ROOTS = sorted(PREFIX + name for name in (
     "UniformInverse", "CoordinateJets", "JetDifference", "JetNativeEndJets"))
+INVERSE_DIAGNOSTIC_ROOTS = [PREFIX + "UniformInverse"]
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 BRANCH = "codex/continuation-nearby-coordinates-20261209-5f89"
 ARTIFACT = 16065025729
@@ -45,6 +46,14 @@ _QUALIFICATION_HASHES = {}
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def selected_diagnostic_roots(args):
+    require(not (args.diagnostic and args.diagnostic_uniform_inverse),
+            "Diagnostic selectors are mutually exclusive")
+    if args.diagnostic_uniform_inverse:
+        return INVERSE_DIAGNOSTIC_ROOTS
+    return DIAGNOSTIC_ROOTS if args.diagnostic else None
 
 
 def digest(path):
@@ -458,6 +467,8 @@ def fresh_dependency(ci, repo, run, env, module, edges):
 
 def run_check(args):
     repo, state = args.repo.resolve(), args.state.resolve()
+    diagnostic_roots = selected_diagnostic_roots(args)
+    diagnostic_only = diagnostic_roots is not None
     head = hosted_guard(repo)
     require(not state.exists(), "A fresh lane state directory is required")
     state.mkdir(parents=True)
@@ -465,11 +476,11 @@ def run_check(args):
     identity = ci.identity(repo)
     require(identity["compiler_sha256"] == COMPILER_HASH, "Pinned compiler mismatch")
     contribution = args.contribution.resolve()
-    if args.diagnostic:
-        expected = DIAGNOSTIC_ROOTS
+    if diagnostic_only:
+        expected = diagnostic_roots
         plan = ci.plan(repo, roots=expected)
-        require(plan["roots"] == DIAGNOSTIC_ROOTS and plan["audits"] == []
-                and plan["action"] is None, "Diagnostic scope must be the fixed four roots only")
+        require(plan["roots"] == expected and plan["audits"] == []
+                and plan["action"] is None, "Diagnostic scope must match its exact fixed roots")
     else:
         spec = json.loads(contribution.read_text())
         expected = sorted(set(spec["roots"] + spec["audits"]))
@@ -485,7 +496,7 @@ def run_check(args):
     ci.write_json(run / "plan.json", plan)
     summary = {"schema": ci.SCHEMA, "identity": identity, "plan": plan,
                "source_commit": head, "started_unix": time.time(), "status": "running",
-               "diagnostic_only": args.diagnostic,
+               "diagnostic_only": diagnostic_only,
                "dependency_method": "original-receipt-qualified-legacy-checkpoint",
                "acceptance": "none"}
     ci.write_json(run / "summary.json", summary)
@@ -532,7 +543,7 @@ def run_check(args):
                 else:
                     qualification[module] = preserve_qualified_originals(state, module, original)
                     continue
-            require(not args.diagnostic,
+            require(not diagnostic_only,
                     "Diagnostic dependency lacks original qualification: " + module)
             require(len(fresh) < 200, "Historical coverage leaves over 200 fresh dependencies; review recorded frontier")
             fresh[module] = fresh_dependency(ci, repo, run, env, module, edges)
@@ -558,7 +569,7 @@ def run_check(args):
         require(ci.identity(repo) == identity, "Compiler/configuration changed during checking")
         require(all(ci.digest(ci.module_source(repo, m)) == h for m, h in sources.items()),
                 "A dependency source changed during owned checks")
-        summary["status"] = (("diagnostic-roots-passed" if args.diagnostic
+        summary["status"] = (("diagnostic-roots-passed" if diagnostic_only
                               else "strict-roots-passed-review-required") if status == 0 else "failed")
         return status
     except BaseException as error:
@@ -574,16 +585,18 @@ def run_check(args):
 
 def pack_evidence(args):
     repo, state, output = args.repo.resolve(), args.state.resolve(), args.output.resolve()
+    diagnostic_roots = selected_diagnostic_roots(args)
+    diagnostic_only = diagnostic_roots is not None
     ci = load_ci(repo)
     latest = json.loads((state / "latest.json").read_text())
     run = Path(latest["run"])
     require(run.parent == state / "runs", "Run is outside this lane")
     plan = json.loads((run / "plan.json").read_text())
     summary = json.loads((run / "summary.json").read_text())
-    require(summary["diagnostic_only"] is args.diagnostic,
+    require(summary["diagnostic_only"] is diagnostic_only,
             "Evidence packing scope differs from the original run")
-    if args.diagnostic:
-        require(plan["roots"] == DIAGNOSTIC_ROOTS and plan["audits"] == []
+    if diagnostic_only:
+        require(plan["roots"] == diagnostic_roots and plan["audits"] == []
                 and plan["action"] is None, "Diagnostic plan scope differs")
     ci.check_sources(repo, plan)
     files = {}
@@ -601,6 +614,7 @@ def pack_evidence(args):
                  "tools/lean/continuation_nearby_check_5f89.py",
                  ".github/workflows/continuation-nearby-check-5f89.yml",
                  ".github/workflows/continuation-nearby-probe-5f89.yml",
+                 ".github/workflows/continuation-nearby-inverse-probe-5f89.yml",
                  args.contribution.resolve().relative_to(repo).as_posix()):
         files["source/" + name] = repo / name
     require(sum(p.stat().st_size for p in files.values()) < 512 * 1024**2,
@@ -613,9 +627,9 @@ def pack_evidence(args):
                 "producer": {k: os.environ.get(k) for k in ("GITHUB_REPOSITORY", "GITHUB_RUN_ID",
                     "GITHUB_RUN_ATTEMPT", "GITHUB_SHA", "GITHUB_WORKFLOW_SHA", "GITHUB_EVENT_NAME")},
                 "build_status": latest["status"], "borrowed_dependency_bodies_included": False,
-                "diagnostic_only": args.diagnostic,
+                "diagnostic_only": diagnostic_only,
                 "files": {n: {"sha256": ci.digest(p), "bytes": p.stat().st_size} for n, p in files.items()},
-                "acceptance": ("diagnostics-only-no-action-or-audit-acceptance" if args.diagnostic else
+                "acceptance": ("diagnostics-only-no-action-or-audit-acceptance" if diagnostic_only else
                                "compiler-evidence-only-independent-contract-and-axiom-review-required")}
     ci.write_json(output / "manifest.json", manifest)
     with tarfile.open(output / "evidence.tar.gz", "w:gz", compresslevel=6) as tar:
@@ -631,6 +645,21 @@ def pack_evidence(args):
 
 
 def self_test():
+    require(selected_diagnostic_roots(argparse.Namespace(
+        diagnostic=False, diagnostic_uniform_inverse=False)) is None,
+        "Default mode unexpectedly became diagnostic")
+    require(selected_diagnostic_roots(argparse.Namespace(
+        diagnostic=True, diagnostic_uniform_inverse=False)) == DIAGNOSTIC_ROOTS,
+        "Four-root diagnostic scope changed")
+    require(selected_diagnostic_roots(argparse.Namespace(
+        diagnostic=False, diagnostic_uniform_inverse=True)) == [PREFIX + "UniformInverse"],
+        "Inverse diagnostic scope changed")
+    try:
+        selected_diagnostic_roots(argparse.Namespace(diagnostic=True, diagnostic_uniform_inverse=True))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Conflicting diagnostic selectors accepted")
     for bad in ("/absolute", "../escape", "a/../../escape", "a\\escape", ""):
         try:
             safe_relative(bad)
@@ -645,7 +674,7 @@ def self_test():
         except ValueError:
             continue
         raise AssertionError("Unsafe logical source accepted")
-    print("Path traversal and original logical source rejection checks passed")
+    print("Fixed diagnostic scopes, path traversal and original logical source rejection checks passed")
 
 
 def main():
@@ -656,8 +685,11 @@ def main():
     parser.add_argument("--contribution", type=Path,
                         default=Path("ci/lean/contributions/continuation-nearby-coordinates-20261209-5f89.json"))
     parser.add_argument("--output", type=Path, default=Path(".lean-ci-nearby-evidence-5f89"))
-    parser.add_argument("--diagnostic", action="store_true",
-                        help="Check only the fixed four early roots; never action or audit acceptance")
+    diagnostic = parser.add_mutually_exclusive_group()
+    diagnostic.add_argument("--diagnostic", action="store_true",
+                            help="Check only the fixed four early roots; never action or audit acceptance")
+    diagnostic.add_argument("--diagnostic-uniform-inverse", action="store_true",
+                            help="Check only UniformInverse; never action or audit acceptance")
     args = parser.parse_args()
     if args.mode == "self-test":
         self_test()
