@@ -1,0 +1,116 @@
+name: Autonomous weights quiet cached check (6c82)
+
+on:
+  push:
+    branches: ['evidence/autonomous-weights-6c82-quiet-check']
+    paths:
+      - '.github/workflows/autonomous-weights-cached-check-6c82.yml'
+      - 'tools/lean/autonomous_weights_cached_check_6c82.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: autonomous-weights-quiet-cached-check-6c82
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/evidence/autonomous-weights-6c82-quiet-check' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: proof
+    steps:
+      - name: Check out the workflow controller
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          persist-credentials: false
+          sparse-checkout: |
+            tools/lean/autonomous_weights_cached_check_6c82.py
+            .github/workflows/autonomous-weights-cached-check-6c82.yml
+          sparse-checkout-cone-mode: false
+      - name: Check out the exact designated proof source
+        uses: actions/checkout@v4
+        with:
+          ref: 3f924377866a9811ab9d4de8891e681ade14f1e9
+          path: proof
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            JainFirst
+            ci/lean
+            tools/lean
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Compute the native cache identity for progress preservation
+        id: key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Obtain the historical source tree for input comparison
+        run: git -c protocol.version=2 fetch --filter=blob:none --no-tags --depth=1 origin 4f41a7ea1d547ea2f6720bb0976fc0af765f7f51
+      - name: Authenticate and restore the exact successful common checkpoint
+        id: restore
+        timeout-minutes: 20
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ../controller/tools/lean/autonomous_weights_cached_check_6c82.py --repo . --output ../autonomous-weights-raw-6c82 fetch
+      - name: Restore locked package sources and official mathlib cache
+        timeout-minutes: 10
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Qualify sources and permit only the observed bounded cache frontier
+        id: hydrate
+        timeout-minutes: 10
+        run: python3 ../controller/tools/lean/autonomous_weights_cached_check_6c82.py --repo . --output ../autonomous-weights-raw-6c82 hydrate
+      - name: Plan exactly seven implementation roots and their exhaustive audit
+        run: python3 tools/lean/ci.py plan --contribution ci/lean/contributions/autonomous-continuation-weights-6c82.json
+      - name: Run unchanged common incremental and fresh eight-root checks
+        id: build
+        timeout-minutes: 30
+        run: |
+          set +e
+          python3 tools/lean/ci.py build --plan .lean-ci/plan.json --fresh --jobs 1 --memory-mib 10000 > ../autonomous-weights-build-console.log 2>&1
+          build_status=$?
+          set -e
+          python3 - "$build_status" ../autonomous-weights-build-console.log <<'PYRESULT'
+          import hashlib, json, pathlib, sys
+          console = pathlib.Path(sys.argv[2])
+          with console.open("rb") as stream:
+              digest = hashlib.file_digest(stream, "sha256").hexdigest()
+          print(json.dumps({"common_build_exit_code": int(sys.argv[1]), "console_bytes": console.stat().st_size, "console_sha256": digest, "raw_evidence": "unchanged common incremental, fresh-driver and all owned module logs are preserved in the checkpoint"}))
+          PYRESULT
+          exit "$build_status"
+      - name: Package raw fresh evidence without the borrowed cache
+        id: evidence
+        if: always() && steps.build.outcome != 'skipped'
+        run: python3 ../controller/tools/lean/autonomous_weights_cached_check_6c82.py --repo . --output ../autonomous-weights-raw-6c82 pack
+      - name: Publish compact raw evidence and cache qualification
+        if: always() && steps.restore.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: autonomous-weights-cached-raw-6c82-${{ github.run_id }}-${{ github.run_attempt }}
+          path: autonomous-weights-raw-6c82/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Preserve compatible warmed native cache after raw evidence
+        if: always() && steps.key.outcome == 'success' && steps.build.outcome != 'skipped'
+        timeout-minutes: 10
+        uses: actions/cache/save@v4
+        with:
+          path: proof/.lean-ci/cache
+          key: lean-v1-${{ steps.key.outputs.key }}-${{ github.sha }}-autonomous-weights-partial-${{ github.run_attempt }}
