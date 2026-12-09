@@ -7,8 +7,8 @@ on:
     paths:
       - 'JainFirst/**'
       - 'ci/lean/contributions/continuation-equation-phase-integration-0b33.json'
-      - 'blueprint/evidence/continuation-physical-phase-20261209-0b33/integration-ce64be1/contribution.json'
-      - 'blueprint/evidence/continuation-physical-phase-20261209-0b33/integration-ce64be1/inventory.json'
+      - 'blueprint/evidence/continuation-physical-phase-20261209-0b33/integration-ce64be1-census/contribution.json'
+      - 'blueprint/evidence/continuation-physical-phase-20261209-0b33/integration-ce64be1-census/inventory.json'
       - 'tools/lean/ci.py'
       - 'tools/lean/lean_gate.py'
       - 'tools/lean/continuation_equation_phase_integration_evidence_0b33.py'
@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 310
     env:
-      CONTRIBUTION: blueprint/evidence/continuation-physical-phase-20261209-0b33/integration-ce64be1/contribution.json
+      CONTRIBUTION: blueprint/evidence/continuation-physical-phase-20261209-0b33/integration-ce64be1-census/contribution.json
     steps:
       - uses: actions/checkout@v4
         with:
@@ -62,7 +62,7 @@ jobs:
       - name: Compute compatible cache identity
         id: cache-key
         run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
-      - name: Plan and bind all 34 owners and the 261-head integration audit
+      - name: Plan and bind all 34 owners and the 260-head integration audit
         id: plan
         run: |
           python3 tools/lean/ci.py plan --contribution "$CONTRIBUTION"

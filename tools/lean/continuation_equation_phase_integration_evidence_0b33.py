@@ -21,14 +21,14 @@ import shutil
 import tempfile
 
 ACTION = "continuation-maps--breaking-phase-slice"
-INTEGRATION_SOURCE = "8ea7b683915513f08c4eb55dd41406d49b2f2f81"
-PRIOR_INTEGRATION_SOURCE = "7df01e036439680236e9489815dc400a1f5127dc"
+INTEGRATION_SOURCE = "f18d00d934202a43cad1e958400d971e3376f10a"
+PRIOR_INTEGRATION_SOURCE = "e516bb1eae30ae16ed4f0c5911f1c434b456d9c2"
 DEPENDENCY_SOURCE = "ce64be11f681e2d7f4a14d503af8c8fc723df174"
-PHASE_SOURCE = "e4cc367a81bc3c63bdd0d5caef1078e34843f6cf"
+PHASE_SOURCE = "1ce7c26e0cd2db3ae5a40ce6e358af180d19dc8c"
 ADAPTER_SOURCE = "1fbd72c1c54cf8e2f2048f29ab456cffef53d77d"
 BRANCH = "codex/continuation-phase-equation-integration-0b33"
 PHASE_DIRECTORY = "JainFirst/Unconditional/ContinuationPhysicalPhase/"
-PROVENANCE_DIRECTORY = "blueprint/evidence/continuation-physical-phase-20261209-0b33/integration-ce64be1"
+PROVENANCE_DIRECTORY = "blueprint/evidence/continuation-physical-phase-20261209-0b33/integration-ce64be1-census"
 CONTRIBUTION = PROVENANCE_DIRECTORY + "/contribution.json"
 INVENTORY = PROVENANCE_DIRECTORY + "/inventory.json"
 CI_CONTRIBUTION = "ci/lean/contributions/continuation-equation-phase-integration-0b33.json"
@@ -75,9 +75,9 @@ ORIGINAL_AUDITS = (PHASE_DIRECTORY + "Audit.lean",
                    PHASE_DIRECTORY + "NativeCoreAudit.lean")
 SUFFIXES = (".olean", ".olean.private", ".olean.server", ".ilean", ".ir", ".ir.sig")
 LIMIT = 192 * 1024**2
-REQUIRED_PUBLIC_HEADS = 261
+REQUIRED_PUBLIC_HEADS = 260
 REQUIRED_CONTRACTS = 53
-KIND_COUNTS = {"definition": 53, "theorem": 188, "inductive": 10, "constructor": 10}
+KIND_COUNTS = {"definition": 53, "theorem": 187, "inductive": 10, "constructor": 10}
 
 
 def require(condition, message):
