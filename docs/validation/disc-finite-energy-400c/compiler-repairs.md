@@ -27,3 +27,11 @@ An independent source reviewer checked the exact diff, the private declaration's
 ## Acceptance boundary
 
 The repaired sources must still pass all seven fresh roots, the exhaustive six-origin/fourteen-public-head/four-definition-body audit, independent original-byte review, and manual review of the complete elaborated contracts. The original blueprint action remains Open until those gates pass; its correct application status afterward is Conditional on the three unchanged correction-family, smoothness and physical-equation prerequisites. A source repair or cache hit does not promote the action.
+
+## Second compiler repair: explicit readback-helper import
+
+The next scoped run [48271944352](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48271944352), controller `0786bcd1f8388c28bbe68b0b22f62f36efd7bd32`, checked proof `1cab1734f868db6d938a79276c9eccf927e6b823`. It compiled `OrdinaryCentre` successfully, then reported that `SpatialStripTube.stripMap_eq_tube_fullBoundedValue` was unavailable in `OrdinaryGeometry`. The original diagnostic artifact is `16267994375`, 6,846,199 bytes, provider SHA-256 `423618769cbf454433ae8039ddea863b94870604910be48682c0852bda40aa90`. This failed run supplies diagnostics, not accepted proof evidence.
+
+The sole Lean change in this repair adds the explicit public import of `JainFirst.Floer.V4.PairExistence.RoundGraphSpatialBoundaryWeakChart`. That existing module proves the required readback identity for the same spatial tube, the same regional state, and the same closed-strip point. No proof body or theorem signature changes. An independent reviewer checked the exact one-line diff and the imported theorem's source and assumptions before publication.
+
+The repaired `OrdinaryGeometry.lean` SHA-256 is `8a799814190d70248b5aa87984fdf0a52eb50a3df1c60781438e080e4f5c1736`. Its three public theorem declarations now begin at lines 54, 66, and 83. The centre source remains `9ca5908d6deb250b5cc0cfc264c6ed177b6c2c61de8fb0a53714d5d0aa0dd2c3`. Complete fresh compilation, exhaustive audit, and original-contract review are still required before acceptance. The paper-facing target retains all three original prerequisites.

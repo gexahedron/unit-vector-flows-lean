@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.MixedStageCompatibleCoreSpatialCoefficientIdentification
 public import JainFirst.Floer.V4.PairExistence.RoundGraphSpatialTubeValueSmooth
+public import JainFirst.Floer.V4.PairExistence.RoundGraphSpatialBoundaryWeakChart
 public import JainFirst.Floer.V4.PairExistence.RoundGraphUntwistedFrameRaw
 import all JainFirst.Pairwise.MixedStageCompatibleCoreSpatialCoefficientDomain
 import all JainFirst.Floer.V4.PairExistence.CompactFiberDerivative
