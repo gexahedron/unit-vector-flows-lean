@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Unconditional.ContinuationBreakingFrames.Restored
+public import TauCeti.Geometry.Manifold.TubularNeighborhood.Existence
 
 /-!
 # Finite energy in the original restored continuation frame
@@ -95,5 +96,26 @@ theorem framedSection_finiteEnergy
   exact ConfinedContinuationEnergy.continuationFiniteEnergy_of_longitudinal_memLp
     K incl normalize hO hNormalize hImage hLeft hNeg hPos (W.tube.map b) hSmooth hEquation
     (framedSection_physicalLongitudinal_memLp_two W hδ b hb hSmooth hCentre)
+
+/-- The actual smooth ambient embedding supplies its own tubular
+normalization.  Thus finite energy has no additional normalizer or
+target-compactness premise, for either the compact or moving target. -/
+theorem framedSection_finiteEnergy_of_exactEnds
+    {Pminus Pplus : StripData form}
+    (hNeg : K.ExactOnStripData Pminus (Iic 0))
+    (hPos : K.ExactOnStripData Pplus (Ici 1))
+    (hδ : 0 < δ) (b : StripW1p δ W.planes 4) (hb : b ∈ W.tube.region)
+    (hSmooth : ContMDiffOn 𝓘(ℝ, Point) I ∞ (stripMap (W.tube.map b)) Floer.closedStrip)
+    (hEquation : ∀ z ∈ Floer.openStrip,
+      mfderiv 𝓘(ℝ, Point) I (stripMap (W.tube.map b)) z (1, 0) +
+        K.complexStructure.tangentEndomorphism (z, stripMap (W.tube.map b) z)
+          (continuationTimeDerivative K (W.tube.map b) z) = 0)
+    (hCentre : MemLp (fun z ↦ fderiv ℝ (incl ∘ stripMap centre) z (1, 0)) 2 ν) :
+    IntegrableOn (continuationDensity K (W.tube.map b)) Floer.openStrip := by
+  let _ : Nonempty M := ⟨centre (chordStart, chordStart)⟩
+  obtain ⟨O, hO, hImage, _, normalize, hNormalize, hLeft⟩ :=
+    incl.exists_contMDiffOn_retraction isOpen_univ (subset_univ _)
+  exact framedSection_finiteEnergy W normalize hO hNormalize hImage hLeft hNeg hPos
+    hδ b hb hSmooth hEquation hCentre
 
 end JainFirst.Unconditional.ContinuationFiniteEnergy

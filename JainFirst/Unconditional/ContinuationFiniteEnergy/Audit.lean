@@ -1,12 +1,23 @@
 module
 
 public import JainFirst.Unconditional.ContinuationFiniteEnergy.FramedEnergy
+public import JainFirst.Unconditional.ContinuationFiniteEnergy.PreglueLp
+public import JainFirst.Unconditional.ContinuationFiniteEnergy.PreglueComponents
+public import JainFirst.Unconditional.ContinuationFiniteEnergy.Compact
+public import JainFirst.Unconditional.ContinuationFiniteEnergy.Moving
+public import JainFirst.Unconditional.ContinuationFiniteEnergy.Paper
 import all JainFirst.Unconditional.ContinuationFiniteEnergy.FramedEnergy
+import all JainFirst.Unconditional.ContinuationFiniteEnergy.PreglueLp
+import all JainFirst.Unconditional.ContinuationFiniteEnergy.PreglueComponents
+import all JainFirst.Unconditional.ContinuationFiniteEnergy.Compact
+import all JainFirst.Unconditional.ContinuationFiniteEnergy.Moving
+import all JainFirst.Unconditional.ContinuationFiniteEnergy.Paper
 import Lean
 
-/-! Exhaustive actual-origin, complete-public-type and recursive Std3 audit.
-The current checkpoint audits its one implemented origin. Expand the explicit
-inventory with every subsequent contribution source before acceptance. -/
+/-! Exhaustive actual-origin, complete-public-type, contract-definition and
+recursive Std3 audit. Every implementation origin, including private and
+generated declarations, is inspected; all exported theorem and contract
+heads must have their exact source-declared kind and original owner. -/
 
 open Lean Elab Command
 
@@ -15,13 +26,43 @@ run_cmd do
   let fullEnv := env.setExporting false
   let publicEnv := env.setExporting true
   let owners : Array Name := #[
-    `JainFirst.Unconditional.ContinuationFiniteEnergy.FramedEnergy]
+    `JainFirst.Unconditional.ContinuationFiniteEnergy.FramedEnergy,
+    `JainFirst.Unconditional.ContinuationFiniteEnergy.PreglueLp,
+    `JainFirst.Unconditional.ContinuationFiniteEnergy.PreglueComponents,
+    `JainFirst.Unconditional.ContinuationFiniteEnergy.Compact,
+    `JainFirst.Unconditional.ContinuationFiniteEnergy.Moving,
+    `JainFirst.Unconditional.ContinuationFiniteEnergy.Paper]
   let required : Array (Name × Name × String) := #[
     (`JainFirst.Unconditional.ContinuationFiniteEnergy.framedSection_physicalLongitudinal_memLp_two, `JainFirst.Unconditional.ContinuationFiniteEnergy.FramedEnergy, "theorem"),
-    (`JainFirst.Unconditional.ContinuationFiniteEnergy.framedSection_finiteEnergy, `JainFirst.Unconditional.ContinuationFiniteEnergy.FramedEnergy, "theorem")]
-  unless owners.size == 1 && required.size == 2 do
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.framedSection_finiteEnergy, `JainFirst.Unconditional.ContinuationFiniteEnergy.FramedEnergy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.framedSection_finiteEnergy_of_exactEnds, `JainFirst.Unconditional.ContinuationFiniteEnergy.FramedEnergy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.memLp_two_of_exterior_agreement, `JainFirst.Unconditional.ContinuationFiniteEnergy.PreglueLp, "theorem"),
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.memLp_two_longitudinal_translate, `JainFirst.Unconditional.ContinuationFiniteEnergy.PreglueLp, "theorem"),
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.memLp_two_longitudinal_of_exterior, `JainFirst.Unconditional.ContinuationFiniteEnergy.PreglueLp, "theorem"),
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.negativePreglue_longitudinal_memLp_two, `JainFirst.Unconditional.ContinuationFiniteEnergy.PreglueLp, "theorem"),
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.positivePreglue_longitudinal_memLp_two, `JainFirst.Unconditional.ContinuationFiniteEnergy.PreglueLp, "theorem"),
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.continuation_fullEndJets_of_original_rates, `JainFirst.Unconditional.ContinuationFiniteEnergy.PreglueComponents, "theorem"),
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.continuation_longitudinal_memLp_two_of_original_rates, `JainFirst.Unconditional.ContinuationFiniteEnergy.PreglueComponents, "theorem"),
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.autonomous_longitudinal_memLp_two_of_original_rate, `JainFirst.Unconditional.ContinuationFiniteEnergy.PreglueComponents, "theorem"),
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.negativePreglue_longitudinal_memLp_two_of_rates, `JainFirst.Unconditional.ContinuationFiniteEnergy.PreglueComponents, "theorem"),
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.positivePreglue_longitudinal_memLp_two_of_rates, `JainFirst.Unconditional.ContinuationFiniteEnergy.PreglueComponents, "theorem"),
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.negativeCompact_finiteEnergy, `JainFirst.Unconditional.ContinuationFiniteEnergy.Compact, "theorem"),
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.positiveCompact_finiteEnergy, `JainFirst.Unconditional.ContinuationFiniteEnergy.Compact, "theorem"),
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.CompactFiniteEnergy, `JainFirst.Unconditional.ContinuationFiniteEnergy.Compact, "definition"),
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.compactFiniteEnergy, `JainFirst.Unconditional.ContinuationFiniteEnergy.Compact, "theorem"),
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.negativeMoving_finiteEnergy, `JainFirst.Unconditional.ContinuationFiniteEnergy.Moving, "theorem"),
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.positiveMoving_finiteEnergy, `JainFirst.Unconditional.ContinuationFiniteEnergy.Moving, "theorem"),
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.MovingFiniteEnergy, `JainFirst.Unconditional.ContinuationFiniteEnergy.Moving, "definition"),
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.movingFiniteEnergy, `JainFirst.Unconditional.ContinuationFiniteEnergy.Moving, "theorem"),
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.PaperFiniteEnergy, `JainFirst.Unconditional.ContinuationFiniteEnergy.Paper, "definition"),
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.paperFiniteEnergy, `JainFirst.Unconditional.ContinuationFiniteEnergy.Paper, "theorem"),
+    (`JainFirst.Unconditional.ContinuationFiniteEnergy.retainedPaperFiniteEnergy, `JainFirst.Unconditional.ContinuationFiniteEnergy.Paper, "theorem")]
+  unless owners.size == 6 && required.size == 24 do
     throwError "Continuation finite-energy implementation/public-head inventory changed"
-  let contractDefinitions : Array Name := #[]
+  let contractDefinitions : Array Name := #[
+    `JainFirst.Unconditional.ContinuationFiniteEnergy.CompactFiniteEnergy,
+    `JainFirst.Unconditional.ContinuationFiniteEnergy.MovingFiniteEnergy,
+    `JainFirst.Unconditional.ContinuationFiniteEnergy.PaperFiniteEnergy]
   for contractName in contractDefinitions do
     unless required.any (fun row ↦ row.1 == contractName && row.2.2 == "definition") do
       throwError m!"Continuation finite-energy contract definition is absent from required inventory: {contractName}"
