@@ -70,7 +70,7 @@ theorem curvature_tendstoUniformlyOn
     (ContinuousMap.continuous_postcomp curvature).continuousAt.tendsto.comp hgraph
   have h := ContinuousMap.tendsto_iff_tendstoUniformly.1 hcurvature
   simpa only [tendstoUniformlyOn_iff_tendstoUniformly_comp_coe,
-    Function.comp_def, ContinuousMap.comp_apply, ContinuousMap.prodMk_apply,
+    Function.comp_def, ContinuousMap.comp_apply, ContinuousMap.prod_eval,
     vA, uA, source, curvature, ContinuousMap.coe_mk] using h
 
 /-- Cylindricity reduces the whole-strip curvature integral to its literal
