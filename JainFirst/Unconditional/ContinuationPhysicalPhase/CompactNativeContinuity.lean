@@ -29,6 +29,8 @@ open JainFirst.Pairwise.TrineAmbient.GluingProjectionGauge
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
+
+attribute [local instance] assemblyJetProper
 set_option maxHeartbeats 4200000
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩

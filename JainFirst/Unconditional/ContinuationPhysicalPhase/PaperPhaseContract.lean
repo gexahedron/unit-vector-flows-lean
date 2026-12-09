@@ -38,6 +38,8 @@ open JainFirst.Pairwise.NativeSelectedContinuationFredholm
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
+
+attribute [local instance] assemblyJetProper
 set_option maxHeartbeats 6200000
 set_option synthInstance.maxHeartbeats 240000
 
