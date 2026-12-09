@@ -25,6 +25,16 @@ identity. The small packet was captured immediately, while the runner was
 still saving the large cache/checkpoint. `independent-review.json` records
 the exact checks and their limits.
 
+Afterward, the job completed with the expected failed conclusion, while all
+evidence, cache and portable-checkpoint preservation steps succeeded. The
+final provider records and complete job log are also retained here. The new
+compatible cache key ends in
+`coherent9b02-903467a79ea351582e81f20a6133d4963e01e969-1`.
+Portable checkpoint artifact `16341627023` contains 3,600,259,179 bytes; its
+ZIP SHA256 is
+`7a5611e911a7c09dbfa1e23b085cd0d6e2c9ea8be505ff357ddbf9bd7da733c4`.
+This large checkpoint was not downloaded again locally.
+
 ## Complete packet preserved in Git
 
 The exact 61,206-byte provider ZIP is preserved as base64 text in

@@ -1451,18 +1451,18 @@ coefficient enlargement, or a class-preserving homotopy. -/
 theorem nonempty_movingCoefficientRetracts (x₀ : Low) (x₁ : High) :
     Nonempty (SquareNeighborhoodRetracts Target LinearAmbient Low High) := by
   let L := movingCoefficientEmbedding G φ edge P
-  let U := (upperBrane edge hR s).embedding
+  let U := upperEmbedding edge hR s
   have hL : range L = Low := movingCoefficientEmbedding_range G φ edge hRef upper hUpper a
   have hU : range U = High := rfl
   have hx₀ : x₀.val ∈ range L := by simpa only [hL] using x₀.property
   have hx₁ : x₁.val ∈ range U := by simpa only [hU] using x₁.property
   obtain ⟨p,hp⟩ := hx₀
   obtain ⟨q,hq⟩ := hx₁
-  letI : Nonempty (ℂ × (V → TrineLevel)) := ⟨p⟩
-  letI : Nonempty (upperBrane edge hR s).carrier := ⟨q⟩
-  letI : Nonempty Target := ⟨x₀.val⟩
-  letI := upperBrane_isManifold edge hR s
-  haveI : (upperBrane edge hR s).model.Boundaryless :=
+  let _ : Nonempty (ℂ × (V → TrineLevel)) := ⟨p⟩
+  let _ : Nonempty (upperBrane edge hR s).carrier := ⟨q⟩
+  let _ : Nonempty Target := ⟨x₀.val⟩
+  let _ := upperBrane_isManifold edge hR s
+  have : (upperBrane edge hR s).model.Boundaryless :=
     inferInstanceAs ((𝓘(ℝ, (ℝ × ℝ) × ℝ)).prod
       (nativeStageModel (remainingActive edge s))).Boundaryless
   obtain ⟨retr,_⟩ := exists_squareNeighborhoodRetracts_of_ambientEmbedding
