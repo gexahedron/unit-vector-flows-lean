@@ -200,8 +200,9 @@ def main(roots):
         assert revision == package['rev'], ('package revision differs', name, revision, package['rev'])
         revisions[name] = revision
         build = directory / '.lake/build/lib/lean'
-        assert build.is_dir() and not (build / 'JainFirst').exists()
-        external_roots.append(str(build))
+        assert not (build / 'JainFirst').exists()
+        if build.is_dir():
+            external_roots.append(str(build))
         external_sources.append(str(directory))
     gate = REPO / 'tools/lean/lean_gate.py'
     env = os.environ.copy()
