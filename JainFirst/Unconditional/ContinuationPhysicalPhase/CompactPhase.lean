@@ -81,7 +81,12 @@ theorem nonempty_negativeCompactPhase (hu : u.Nonstationary) :
     centre := by
       intro z hz
       simpa only [negativeEndPoint_eq_sub] using hcentre R₀ le_rfl z hz
-    normalized := by simpa only [negativeEndPoint_eq_sub] using hnorm
+    normalized := by
+      have hshift : (fun z : Point ↦ z - (R₀, 0)) = negativeEndPoint R₀ := by
+        funext z
+        exact negativeEndPoint_eq_sub R₀ z
+      rw [← hshift] at hnorm
+      exact hnorm
     physical_covector_smooth := by simpa only [negativeEndPoint_eq_sub] using hsmooth }
   exact ⟨{ neck := R₀, start_le := hR₀, phase := phase, width_neck := hlarge }⟩
 
@@ -208,7 +213,12 @@ theorem nonempty_positiveCompactPhase (hu : u.Nonstationary) :
     centre := by
       intro z hz
       simpa only [positiveEndPoint_eq_sub] using hcentre R₀ le_rfl z hz
-    normalized := by simpa only [positiveEndPoint_eq_sub] using hnorm
+    normalized := by
+      have hshift : (fun z : Point ↦ z - (-R₀, 0)) = positiveEndPoint R₀ := by
+        funext z
+        exact positiveEndPoint_eq_sub R₀ z
+      rw [← hshift] at hnorm
+      exact hnorm
     physical_covector_smooth := by simpa only [positiveEndPoint_eq_sub] using hsmooth }
   exact ⟨{ neck := R₀, start_le := hR₀, phase := phase, width_neck := hlarge }⟩
 
