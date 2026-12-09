@@ -42,6 +42,9 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hgraph : (C : Point × E → Point × M) = augmentedTube S)
   (a₀ : ℝ)
 
+-- Keep the declared full-radius chart certificates in the four helper APIs.
+include hsource hgraph
+
 /-- The reference physical inverse is defined on a neighbourhood of
 the original component, with the original full displacement radius. -/
 theorem reference_centre_in_phaseDomain
@@ -51,7 +54,8 @@ theorem reference_centre_in_phaseDomain
   intro w hw
   have hw' : w - (a₀, 0) ∈ Floer.openStrip := by
     change (w - (a₀, 0)).2 ∈ Ioo (0 : ℝ) 1
-    simpa only [Prod.snd_sub, sub_zero] using K.interior hw
+    simpa only [Floer.openStrip, Set.mem_setOf_eq, Prod.snd_sub, sub_zero]
+      using K.interior hw
   have hsrc : (w - (a₀, 0), (0 : E)) ∈ C.source := by
     rw [hsource]
     exact ⟨hw', mem_ball_self S.radius_pos⟩
@@ -75,7 +79,8 @@ theorem reference_physicalPhase_at_centre
       intro w hw
       have hw' : w - (a₀, 0) ∈ Floer.openStrip := by
         change (w - (a₀, 0)).2 ∈ Ioo (0 : ℝ) 1
-        simpa only [Prod.snd_sub, sub_zero] using K.interior hw
+        simpa only [Floer.openStrip, Set.mem_setOf_eq, Prod.snd_sub, sub_zero]
+          using K.interior hw
       have hsrc : (w - (a₀, 0), (0 : E)) ∈ C.source := by
         rw [hsource]
         exact ⟨hw', mem_ball_self S.radius_pos⟩
@@ -85,6 +90,8 @@ theorem reference_physicalPhase_at_centre
         rw [hcentre w hw]
       have hi := C.left_inv hsrc
       rw [hf] at hi
+      change K.cutoff w * K.covector
+        ((ContinuousLinearEquiv.refl ℝ E) (C.symm (w - (a₀, 0), m w)).2) = 0
       rw [hi]
       simp
     _ = 0 := by simp
@@ -120,7 +127,8 @@ theorem physicalPhase_pullback_of_reference_tube
       (C.symm (w - (a₀, 0), m w)).2 = model w := by
     have hwOpen : w - (a₀, 0) ∈ Floer.openStrip := by
       change (w - (a₀, 0)).2 ∈ Ioo (0 : ℝ) 1
-      simpa only [Prod.snd_sub, sub_zero] using K.interior hw
+      simpa only [Floer.openStrip, Set.mem_setOf_eq, Prod.snd_sub, sub_zero]
+        using K.interior hw
     have hwClosed : w - (a, 0) ∈ Floer.closedStrip := by
       change (w - (a, 0)).2 ∈ Icc (0 : ℝ) 1
       rw [Prod.snd_sub, sub_zero]
