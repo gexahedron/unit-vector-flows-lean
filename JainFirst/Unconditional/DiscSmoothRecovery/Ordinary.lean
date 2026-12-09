@@ -2,6 +2,8 @@ module
 
 public import JainFirst.Unconditional.DiscSmoothRecovery.OrdinaryCore
 public import JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW
+import all JainFirst.Pairwise.NativeSelectedStageZeroGeometry
+import all JainFirst.NativeInterface.V2.Application
 import all JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscMeasuredEquation
 import all JainFirst.NativeInterface.V2.Strips
 import all JainFirst.Floer.StripCore
