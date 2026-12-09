@@ -1,0 +1,207 @@
+name: Native limit uniqueness independent evidence review ba51
+
+on:
+  push:
+    branches: [codex/native-limit-verify-20261209-ba51]
+    paths:
+      - '.github/workflows/native-limit-evidence-review-ba51.yml'
+      - 'tools/lean/verify_native_limit_evidence_ba51.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: native-limit-evidence-review-ba51
+  cancel-in-progress: false
+
+env:
+  JAIN_PROOF_SHA: 48d2cf79ff4e0394e1ade73797eb36e80d83b733
+  JAIN_PROOF_TREE: 7b4ba263b3477a6b1f098ba7d4bd63df01865c9e
+  JAIN_PRIMARY_CONTROLLER: 2a78f33cd8390049050510e39cf2f87b0e08fb75
+  JAIN_PRIMARY_RUN: '48268937741'
+  JAIN_PRIMARY_JOB: '148181437046'
+  JAIN_ARTIFACT_ID: '16267725597'
+  JAIN_ARTIFACT_SHA256: 54c7799ef6e0c1cafc9e3de2f7f5e24c9bf4f577741c41f22d226fda3c245b64
+  JAIN_CHECKER_SHA256: 1d0ef3fb1599242c63b546428b22fd6e2cca79a23150317a3c7f112645d80524
+
+jobs:
+  verify-original-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Read the exact reviewed checker
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Preserve and authenticate the reviewed checker
+        run: |
+          cp tools/lean/verify_native_limit_evidence_ba51.py "$RUNNER_TEMP/verify_native_limit_evidence_ba51.py"
+          python3 - <<'PY'
+          import hashlib, os, pathlib
+          p = pathlib.Path(os.environ['RUNNER_TEMP']) / 'verify_native_limit_evidence_ba51.py'
+          assert hashlib.sha256(p.read_bytes()).hexdigest() == os.environ['JAIN_CHECKER_SHA256']
+          compile(p.read_text(), str(p), 'exec')
+          PY
+      - name: Check out the exact proof for independent source comparison
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.JAIN_PROOF_SHA }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Authenticate the original producer and untouched provider ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .lean-ci/independent-review
+          gh api "repos/gexahedron/unit-vector-flows-lean/actions/runs/$JAIN_PRIMARY_RUN" > .lean-ci/independent-review/provider-run.json
+          gh api "repos/gexahedron/unit-vector-flows-lean/actions/jobs/$JAIN_PRIMARY_JOB" > .lean-ci/independent-review/provider-job.json
+          gh api "repos/gexahedron/unit-vector-flows-lean/actions/artifacts/$JAIN_ARTIFACT_ID" > .lean-ci/independent-review/provider-artifact.json
+          python3 - <<'PY'
+          import json, os, pathlib
+          out = pathlib.Path('.lean-ci/independent-review')
+          run = json.loads((out / 'provider-run.json').read_text())
+          job = json.loads((out / 'provider-job.json').read_text())
+          artifact = json.loads((out / 'provider-artifact.json').read_text())
+          assert run['id'] == int(os.environ['JAIN_PRIMARY_RUN']) and run['run_attempt'] == 1
+          assert run['head_sha'] == os.environ['JAIN_PRIMARY_CONTROLLER']
+          assert run['head_branch'] == 'codex/native-limit-verify-20261209-ba51'
+          assert run['path'] == '.github/workflows/native-limit-diagnostic-ba51.yml'
+          assert run['event'] == 'push' and run['status'] == 'completed'
+          assert job['id'] == int(os.environ['JAIN_PRIMARY_JOB']) and job['run_id'] == run['id']
+          steps = {step['name']: step for step in job['steps']}
+          for name in ['Bind all source inputs and the explicit contribution scope',
+                       'Build exact dependencies and freshly elaborate the entire contribution',
+                       'Verify unchanged proof inputs',
+                       'Upload source-bound diagnostics and fresh outputs']:
+              assert steps[name]['conclusion'] == 'success', name
+          assert artifact['id'] == int(os.environ['JAIN_ARTIFACT_ID']) and not artifact['expired']
+          assert artifact['name'] == f"native-limit-verification-ba51-{run['id']}-1"
+          assert artifact['workflow_run']['id'] == run['id']
+          assert artifact['workflow_run']['head_sha'] == run['head_sha']
+          assert artifact['digest'] == 'sha256:' + os.environ['JAIN_ARTIFACT_SHA256']
+          PY
+          gh api "repos/gexahedron/unit-vector-flows-lean/actions/artifacts/$JAIN_ARTIFACT_ID/zip" > .lean-ci/independent-review/original-provider-artifact.zip
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, stat, subprocess, zipfile
+          out = pathlib.Path('.lean-ci/independent-review')
+          archive = out / 'original-provider-artifact.zip'
+          artifact = json.loads((out / 'provider-artifact.json').read_text())
+          with archive.open('rb') as f:
+              assert hashlib.file_digest(f, 'sha256').hexdigest() == os.environ['JAIN_ARTIFACT_SHA256']
+          assert archive.stat().st_size == artifact['size_in_bytes']
+          dest = out / 'artifact'
+          dest.mkdir()
+          with zipfile.ZipFile(archive) as z:
+              members = z.infolist()
+              assert len({m.filename for m in members}) == len(members), 'Duplicate ZIP member'
+              for m in members:
+                  p = pathlib.PurePosixPath(m.filename)
+                  assert not p.is_absolute() and '..' not in p.parts and '\\' not in m.filename
+                  assert not stat.S_ISLNK(m.external_attr >> 16), 'ZIP symlink'
+                  assert m.file_size <= 256 * 1024 * 1024
+              assert sum(m.file_size for m in members) <= 1024 * 1024 * 1024
+              z.extractall(dest)
+          states = [p for p in [dest, dest / '.lean-ci'] if (p / 'verification-provenance/source.json').is_file()]
+          assert len(states) == 1
+          state = states[0]
+          binding = json.loads((state / 'verification-provenance/source.json').read_text())
+          assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() == os.environ['JAIN_PROOF_SHA']
+          assert subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip() == os.environ['JAIN_PROOF_TREE']
+          tracked = set(subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\0')) - {''}
+          assert tracked == set(binding['source_sha256_before'])
+          for name, value in binding['source_sha256_before'].items():
+              with pathlib.Path(name).open('rb') as f:
+                  assert hashlib.file_digest(f, 'sha256').hexdigest() == value, name
+          source_root = state / 'verification-provenance/bound-sources'
+          for path in source_root.rglob('*'):
+              if path.is_file():
+                  assert path.read_bytes() == pathlib.Path(path.relative_to(source_root)).read_bytes()
+          (out / 'extracted-state.txt').write_text(str(dest))
+          PY
+      - name: Verify every fresh root, owned import, output facet and recursive axiom row
+        run: |
+          python3 "$RUNNER_TEMP/verify_native_limit_evidence_ba51.py" .lean-ci/independent-review/artifact \
+            --proof-sha "$JAIN_PROOF_SHA" --proof-tree "$JAIN_PROOF_TREE" \
+            --controller-sha "$JAIN_PRIMARY_CONTROLLER" --run "$JAIN_PRIMARY_RUN" --attempt 1
+      - name: Record authenticated acceptance and bounded original-artifact transfer
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, pathlib, shutil
+          out = pathlib.Path('.lean-ci/independent-review')
+          result = json.loads((out / 'independent-primary-contribution-check.json').read_text())
+          result['review_controller'] = os.environ['GITHUB_SHA']
+          result['review_run_id'] = os.environ['GITHUB_RUN_ID']
+          result['review_attempt'] = os.environ['GITHUB_RUN_ATTEMPT']
+          result['provider_artifact_id'] = int(os.environ['JAIN_ARTIFACT_ID'])
+          result['provider_zip_sha256'] = os.environ['JAIN_ARTIFACT_SHA256']
+          result['checker_sha256'] = os.environ['JAIN_CHECKER_SHA256']
+          result['mathematical_contract_review'] = 'separate independent source reviews remain required'
+          archive = out / 'original-provider-artifact.zip'
+          assert archive.stat().st_size <= 64 * 1024 * 1024, 'Use artifact download for larger archives'
+          states = [p for p in [out / 'artifact', out / 'artifact/.lean-ci']
+                    if (p / 'verification-provenance/source.json').is_file()]
+          assert len(states) == 1
+          state = states[0]
+          binding = json.loads((state / 'verification-provenance/source.json').read_text())
+          latest = json.loads((state / 'latest.json').read_text())
+          run = state / 'runs' / pathlib.Path(latest['run']).name
+          inherited = json.loads((run / 'strict-inherited.json').read_text())
+          compiled_sources = {}
+          for borrowed in inherited['borrowed'].values():
+              source = borrowed['source']
+              if not source.endswith('.olean'):
+                  continue
+              marker = '/.lake/build/lib/lean/'
+              assert marker in source, source
+              relative = source.split(marker, 1)[1][:-6] + '.lean'
+              assert relative in binding['source_sha256_before'], relative
+              compiled_sources[relative] = binding['source_sha256_before'][relative]
+          for module in binding['implementation_roots'] + binding['audit_roots']:
+              relative = module.replace('.', '/') + '.lean'
+              compiled_sources[relative] = binding['source_sha256_before'][relative]
+          for relative in ['lean-toolchain', 'lakefile.toml', 'lake-manifest.json']:
+              compiled_sources[relative] = binding['source_sha256_before'][relative]
+          inventory = out / 'compiled-source-sha256.json'
+          inventory.write_text(json.dumps(compiled_sources, indent=2, sort_keys=True) + '\n')
+          result['compiled_source_count'] = len(compiled_sources)
+          result['compiled_sources_sha256'] = hashlib.sha256(inventory.read_bytes()).hexdigest()
+          for relative, value in sorted(compiled_sources.items()):
+              print('NATIVE_LIMIT_COMPILED_SOURCE ' + json.dumps([relative, value], separators=(',', ':')))
+          (out / 'authenticated-acceptance.json').write_text(json.dumps(result, indent=2) + '\n')
+          shutil.copyfile(pathlib.Path(os.environ['RUNNER_TEMP']) / 'verify_native_limit_evidence_ba51.py', out / 'verify_native_limit_evidence_ba51.py')
+          print('NATIVE_LIMIT_AUTHENTICATED_ACCEPTANCE ' + json.dumps(result, separators=(',', ':')))
+          parts = []
+          with archive.open('rb') as stream:
+              number = 0
+              while data := stream.read(192 * 1024):
+                  encoded = base64.b64encode(data).decode('ascii')
+                  parts.append({'part': number, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
+                  for line, offset in enumerate(range(0, len(encoded), 8192)):
+                      print(f'NATIVE_LIMIT_ORIGINAL_ZIP_PART {number} {line} {encoded[offset:offset+8192]}')
+                  number += 1
+          transfer = {'provider_zip_sha256': os.environ['JAIN_ARTIFACT_SHA256'],
+                      'provider_zip_bytes': archive.stat().st_size, 'parts': parts}
+          (out / 'original-artifact-parts.json').write_text(json.dumps(transfer, indent=2) + '\n')
+          print('NATIVE_LIMIT_ORIGINAL_ZIP_INVENTORY ' + json.dumps(transfer, separators=(',', ':')))
+          PY
+      - name: Upload independent review and untouched original evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-limit-independent-review-ba51-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .lean-ci/independent-review/provider-run.json
+            .lean-ci/independent-review/provider-job.json
+            .lean-ci/independent-review/provider-artifact.json
+            .lean-ci/independent-review/original-provider-artifact.zip
+            .lean-ci/independent-review/independent-primary-contribution-check.json
+            .lean-ci/independent-review/authenticated-acceptance.json
+            .lean-ci/independent-review/verify_native_limit_evidence_ba51.py
+            .lean-ci/independent-review/original-artifact-parts.json
+            .lean-ci/independent-review/compiled-source-sha256.json
+          include-hidden-files: true
+          retention-days: 30
+          if-no-files-found: error
