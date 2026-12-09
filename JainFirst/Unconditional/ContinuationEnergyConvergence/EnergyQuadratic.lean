@@ -109,7 +109,7 @@ theorem tameDensity_continuousOn (D : ContinuationData form) (q : C(Square, M))
         (mfderiv 𝓘(ℝ, Point) I f z (1, 0))] j)
     hform (fun j ↦ by fin_cases j <;> first | exact hv | exact hAv)
   refine (((continuous_snd.comp (Trivial.homeomorphProd M ℝ).continuous).comp_continuousOn
-    (contMDiffOn_zero_iff.1 h))).congr fun z hz ↦ ?_
+    (contMDiffOn_zero_iff.1 h))).congr fun z _hz ↦ ?_
   rw [tameDensity, SmoothBundleForm.eval₂_apply]
   refine congrArg (form.val (f z)) (funext fun j ↦ ?_)
   fin_cases j <;> rfl

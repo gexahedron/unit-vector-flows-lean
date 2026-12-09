@@ -72,3 +72,26 @@ published 16-root hosted diagnostic was triggered by commit
 manifest additionally owns `Family`, `RetainedFamilies` and `Paper`; the pure
 real-tail helper's imports have been reduced without changing its statement.
 No full action acceptance is claimed.
+
+## Latest validation checkpoint
+
+The reduced-memory `DensityComparison` and pure-Mathlib `NeckLimit` probes
+also ended with SIGKILL and empty compiler logs. Their exact attempted source
+bytes, elapsed-resource samples and completion receipts are retained under
+`local-resource-diagnostics/`. There is no diagnosed failing theorem and no
+successful new Lean root. The JSON queue/status records are dated snapshots,
+not claims that a hosted compiler has started.
+
+The superseded 16-root scoped run was cancelled only after the complete
+19-root candidate was published. GitHub confirmed the cancellation, then
+created the complete candidate's job without assigning a runner. No peer run
+was cancelled. The existing pinned dependency checkpoint remains appropriate:
+3,129 of the 3,145 imported project module sources are identical, none changed,
+and only 16 are absent from its source commit. Source equality alone is not
+cache coverage or mathematical evidence.
+
+Independent detailed reviews are in `original-contract-review.md` and
+`final-scope-review.md`. After their main source freeze, two unused binders
+were renamed with leading underscores. The latter report identifies the
+exact old/new source hashes and verifies the changes are only alpha-renamings.
+The source pins and exhaustive audit are refreshed for these final bytes.

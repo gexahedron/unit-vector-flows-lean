@@ -115,7 +115,7 @@ theorem integral_quadratic_difference_bound
     (B C : X → W →L[ℝ] W →L[ℝ] ℝ) (v w : X → W)
     (hB : AEStronglyMeasurable B μ) (hC : AEStronglyMeasurable C μ)
     (hv : MemLp v 2 μ) (hw : MemLp w 2 μ)
-    {L η : ℝ} (hL : 0 ≤ L) (hη : 0 ≤ η)
+    {L η : ℝ} (hL : 0 ≤ L) (_hη : 0 ≤ η)
     (hbound : ∀ᵐ x ∂μ, ‖B x‖ ≤ L)
     (hclose : ∀ᵐ x ∂μ, ‖B x - C x‖ ≤ η) :
     |(∫ x, B x (v x) (v x) ∂μ) - (∫ x, C x (w x) (w x) ∂μ)| ≤
