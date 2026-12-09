@@ -27,13 +27,21 @@ import zipfile
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 PROOF = "36c6748272f1176ec4a1c34f44fe8f2ff0125723"
 TREE = "65a6b1bbaa50fe3ed5f9030a1eeec8dd9dd87e68"
-CONTROLLER = "c5a5a41aa1224d89412df1bd2eb3749701713633"
-CONTROLLER_TREE = "46393629656a02a82de4c6d17b714a7b06284f40"
+CONTROLLER = "8146a51216eb2607a8c7da9a3c99f0467f043783"
+CONTROLLER_TREE = "60f2f72b154cdd51af03df62819c610b402169a2"
 PRODUCER_BRANCH = "codex/disc-finite-energy-check-20261209-400c"
 PRODUCER_WORKFLOW = ".github/workflows/disc-finite-energy-check-400c.yml"
 PRODUCER_HELPER = "tools/lean/disc_finite_energy_evidence_400c.py"
 PRODUCER_CONTROL = "ci/lean/checks/disc-finite-energy-400c.json"
-PRODUCER_FILES = (PRODUCER_WORKFLOW, PRODUCER_HELPER, PRODUCER_CONTROL)
+PRODUCER_BOOTSTRAP = "tools/lean/disc_finite_energy_bootstrap_400c.py"
+PRODUCER_FILES = (PRODUCER_WORKFLOW, PRODUCER_HELPER, PRODUCER_CONTROL, PRODUCER_BOOTSTRAP)
+BOOTSTRAP_RECORDS = ("run.json", "artifacts.json", "artifact.json", "checkpoint.json",
+                     "download.log", "restore-command.json", "restore.log", "receipt.json")
+BOOTSTRAP_RUN = 48169698680
+BOOTSTRAP_ARTIFACT = 16223281123
+BOOTSTRAP_SOURCE = "8dff0128950400292d98f16e584be93e058ac31e"
+BOOTSTRAP_ZIP_SHA = "c2d351c71d4fe6482ae076447b46f9e58688d7022c5d13c359dcbd321bcb581f"
+BOOTSTRAP_TAR_SHA = "3d6f3eb2457059362a4cea43697333472e2b4df61c75aff7db2b14aab979b051"
 CONTRIBUTION = "ci/lean/contributions/disc-finite-energy-20261209-400c.json"
 ACTION = "face-pregluing--disc-coherent-finite-energy"
 PREFIX = "JainFirst.Unconditional.DiscFiniteEnergy."
@@ -288,7 +296,13 @@ def unpack(archive, destination):
     expected |= {"source/" + p for p in SOURCE_FILES}
     expected |= {"controller/" + p for p in PRODUCER_FILES}
     expected |= {"inputs/" + p for p in ("before.json", "after.json", "stability.json")}
-    require(set(inventory) == expected, "Original artifact inventory differs from the reviewed bounded scope")
+    portable = manifest["cache_provenance"]["portable_bootstrap"]
+    require(isinstance(portable, dict) and portable.get("outcome") in ("success", "skipped"),
+            "Missing or unsuccessful portable bootstrap decision")
+    if portable["outcome"] == "success":
+        expected |= {"bootstrap/" + p for p in BOOTSTRAP_RECORDS}
+    require(set(inventory) == expected and len(inventory) == (83 if portable["outcome"] == "success" else 75),
+            "Original artifact inventory differs from the reviewed bounded scope")
     for name, data in members.items():
         save(destination / "received" / name, data)
     return manifest, members
@@ -304,7 +318,9 @@ def check_sources(manifest, members, proof, controller):
     for path in PRODUCER_FILES:
         require(members["controller/" + path] == controller.read(path), "Controller bytes differ from immutable Git")
     require(sha(members["controller/" + PRODUCER_HELPER]) ==
-            "5a35d88b3a6f5e63727959bbb1c52062dcf8c110d440b958e9bc6e3dd2780866", "Reviewed producer helper changed")
+            "6f152add439ee4afeb6ea048d4aee103c36e21b568d7455b5404941484101c33", "Reviewed producer helper changed")
+    require(sha(members["controller/" + PRODUCER_BOOTSTRAP]) ==
+            "5cc8aee93840b207034a3bd0121af405829b6b689ff4504ba4999d113f6b21af", "Reviewed portable bootstrap changed")
     contribution = decode(members["source/" + CONTRIBUTION])
     require(contribution == {"action": ACTION, "roots": list(IMPLEMENTATIONS), "audits": [AUDIT]},
             "Contribution contract changed")
@@ -396,6 +412,112 @@ def check_snapshots(manifest, members, proof, controller, runtime, package_cache
             "packages": package_sources, "package_commits": package_commits}
 
 
+
+def check_bootstrap(manifest, members, identity, run_path, destination):
+    portable = manifest["cache_provenance"]["portable_bootstrap"]
+    restored = manifest["cache_provenance"]["restored_actions_cache_key"]
+    if portable["outcome"] == "skipped":
+        require(set(portable) == {"outcome", "actions_cache_matched_key"} and
+                isinstance(restored, str) and restored and portable["actions_cache_matched_key"] == restored,
+                "Portable restore was skipped without an authenticated Actions cache hit")
+        return {"mode": "actions-cache-hit", "key": restored,
+                "portable_payload_rehashed_by_receiver": False}
+    require(portable["outcome"] == "success" and restored in (None, "") and
+            portable["receipt_path"] == "bootstrap/receipt.json" and
+            portable["original_records"] == ["bootstrap/" + p for p in BOOTSTRAP_RECORDS],
+            "Portable bootstrap scope/pointers")
+    receipt = decode(members["bootstrap/receipt.json"])
+    require(portable["receipt"] == receipt, "Manifest portable receipt differs from original bytes")
+    saved_run = decode(members["bootstrap/run.json"])
+    expected_run = {"id": BOOTSTRAP_RUN, "run_attempt": 1, "head_sha": BOOTSTRAP_SOURCE,
+                    "head_branch": "main", "event": "push", "path": ".github/workflows/lean-ci.yml",
+                    "status": "completed", "conclusion": "success"}
+    live_run_raw = github_get("/repos/" + REPOSITORY + "/actions/runs/" + str(BOOTSTRAP_RUN) + "/attempts/1")
+    live_run = decode(live_run_raw)
+    for candidate in (saved_run, live_run):
+        require(all(candidate.get(k) == v for k, v in expected_run.items()), "Pinned portable producer run")
+        require(all(candidate.get(k, {}).get("full_name") == REPOSITORY for k in ("repository", "head_repository")),
+                "Portable producer repository")
+    listing = decode(members["bootstrap/artifacts.json"])
+    require(type(listing["total_count"]) is int and listing["total_count"] == len(listing["artifacts"]),
+            "Original portable artifact listing is incomplete")
+    matches = [r for r in listing["artifacts"] if r.get("name") == "lean-checkpoint-1"]
+    saved_artifact = decode(members["bootstrap/artifact.json"])
+    require(matches == [saved_artifact], "Original portable artifact selection differs")
+    live_artifact_raw = github_get("/repos/" + REPOSITORY + "/actions/artifacts/" + str(BOOTSTRAP_ARTIFACT))
+    live_artifact = decode(live_artifact_raw)
+    expected_artifact = {"id": BOOTSTRAP_ARTIFACT, "name": "lean-checkpoint-1", "expired": False,
+                         "size_in_bytes": 3599096777, "digest": "sha256:" + BOOTSTRAP_ZIP_SHA}
+    expected_workflow_run = {"id": BOOTSTRAP_RUN, "head_sha": BOOTSTRAP_SOURCE, "head_branch": "main",
+                             "repository_id": 1477884363, "head_repository_id": 1477884363}
+    for candidate in (saved_artifact, live_artifact):
+        require(all(candidate.get(k) == v for k, v in expected_artifact.items()) and
+                all(candidate.get("workflow_run", {}).get(k) == v for k, v in expected_workflow_run.items()),
+                "Pinned portable provider artifact")
+    save(destination / "provider/bootstrap-run.json", live_run_raw)
+    save(destination / "provider/bootstrap-artifact.json", live_artifact_raw)
+    checkpoint = decode(members["bootstrap/checkpoint.json"])
+    require(checkpoint["schema"] == "jain-lean-checkpoint-v1" and checkpoint["identity"] == identity and
+            checkpoint["source_commit"] == BOOTSTRAP_SOURCE and checkpoint["acceptance"] == "cache-and-progress-only",
+            "Original portable checkpoint identity/source")
+    require(checkpoint["producer"] == {
+        "GITHUB_REPOSITORY": REPOSITORY, "GITHUB_RUN_ID": str(BOOTSTRAP_RUN), "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_WORKFLOW_SHA": BOOTSTRAP_SOURCE, "GITHUB_EVENT_NAME": "push", "GITHUB_SHA": BOOTSTRAP_SOURCE},
+        "Original checkpoint marker producer")
+    files = hash_map(checkpoint["files_sha256"], "portable checkpoint inventory")
+    require(len(files) == 101476, "Portable checkpoint inventory count")
+    abi = manifest["cache_provenance"]["abi_key"]
+    require(abi == "46bc52e7df9951794fac271d46a5013a", "Portable checkpoint ABI")
+    for path in files:
+        regular_path(path)
+        require(path.startswith("cache/" + abi + "/") or path.startswith("runs/"),
+                "Portable checkpoint contains a source/executable path outside common cache/progress")
+    expected = {
+        "schema": "disc-finite-energy-portable-restore-400c/v1", "status": "restored",
+        "repository": REPOSITORY, "run_id": BOOTSTRAP_RUN, "run_attempt": 1,
+        "source_commit": BOOTSTRAP_SOURCE, "workflow_path": ".github/workflows/lean-ci.yml",
+        "artifact_id": BOOTSTRAP_ARTIFACT, "artifact_name": "lean-checkpoint-1",
+        "artifact_digest": "sha256:" + BOOTSTRAP_ZIP_SHA, "artifact_bytes": 3599096777,
+        "archive_sha256": BOOTSTRAP_TAR_SHA, "archive_bytes": 3599096419, "checkpoint_files": 101476,
+        "checkpoint_sha256": sha(members["bootstrap/checkpoint.json"]), "identity": identity, "abi_key": abi,
+        "actions_cache_matched_key": "", "consumer_source_commit": PROOF, "restore_exit_code": 0,
+        "restore_log_sha256": sha(members["bootstrap/restore.log"]),
+        "restore_command_sha256": sha(members["bootstrap/restore-command.json"]),
+        "download_exit_code": 0, "download_log_sha256": sha(members["bootstrap/download.log"]),
+        "acceptance": "dependency-cache-only-all-owned-roots-still-require-fresh-checks"}
+    require(all(receipt.get(k) == v for k, v in expected.items()), "Original portable restore receipt binding")
+    command = decode(members["bootstrap/restore-command.json"])
+    argv = command["argv"]
+    proof_path = run_path.split("/.lean-ci/runs/", 1)[0]
+    state_path = proof_path + "/.lean-ci"
+    require(isinstance(argv, list) and len(argv) == 10 and all(isinstance(v, str) for v in argv) and
+            PurePosixPath(argv[0]).is_absolute() and PurePosixPath(argv[0]).name in ("python", "python3", "python3.12") and
+            argv[1:7] == [proof_path + "/tools/lean/ci.py", "--repo", proof_path, "--state", state_path, "restore"] and
+            argv[8:] == ["--sha256", BOOTSTRAP_TAR_SHA], "Portable restore bypasses the unchanged common checker")
+    archive_path = PurePosixPath(argv[7])
+    require(str(archive_path.parent.parent) == state_path and archive_path.name == "checkpoint.tar.gz" and
+            archive_path.parent.name.startswith("portable-download-400c-"), "Portable original archive path")
+    require(command["cwd"] == proof_path and command["exit_code"] == 0 and
+            command["log_sha256"] == sha(members["bootstrap/restore.log"]), "Original portable restore command result")
+    require(receipt["download_argv"] == ["gh", "run", "download", str(BOOTSTRAP_RUN), "--repo", REPOSITORY,
+            "--name", "lean-checkpoint-1", "--dir", str(archive_path.parent)], "Original portable download command")
+    completion = "Restored 101476 cache/progress files; proof acceptance remains separate."
+    require(members["bootstrap/restore.log"].decode().splitlines().count(completion) == 1,
+            "Original portable restore log has no unique native completion")
+    control = decode(members["controller/" + PRODUCER_CONTROL])["cache_bootstrap"]
+    require(all(control.get(k) == v for k, v in {
+        "producer_run": BOOTSTRAP_RUN, "producer_attempt": 1, "producer_commit": BOOTSTRAP_SOURCE,
+        "producer_workflow": ".github/workflows/lean-ci.yml", "artifact_id": BOOTSTRAP_ARTIFACT,
+        "artifact_name": "lean-checkpoint-1", "artifact_digest": "sha256:" + BOOTSTRAP_ZIP_SHA,
+        "archive_sha256": BOOTSTRAP_TAR_SHA}.items()), "Frozen controller portable bootstrap pins")
+    return {"mode": "portable-main-checkpoint", "producer_run": BOOTSTRAP_RUN, "producer_attempt": 1,
+            "producer_source": BOOTSTRAP_SOURCE, "provider_artifact_id": BOOTSTRAP_ARTIFACT,
+            "provider_zip_sha256": BOOTSTRAP_ZIP_SHA, "archive_sha256": BOOTSTRAP_TAR_SHA,
+            "original_inventory_files": len(files), "native_restore_exit_code": 0,
+            "portable_payload_rehashed_by_receiver": False,
+            "boundary": "The small packet preserves the complete original marker and restore records. The 3.6GB payload is not included or downloaded again; its SHA256 and all-member validation rely on the reviewed bootstrap plus unchanged common restore, bound to the successful producer run. All seven owned roots still have independent original-byte checks."}
+
+
 def imported_source(relative):
     path = PurePosixPath(relative)
     return str(path.parent / (path.name.split(".")[0] + ".lean"))
@@ -419,7 +541,7 @@ def check_receipts(manifest, members, inputs, run, artifact):
         "GITHUB_REPOSITORY": REPOSITORY, "GITHUB_RUN_ID": str(run["id"]),
         "GITHUB_RUN_ATTEMPT": str(run["run_attempt"]), "GITHUB_EVENT_NAME": "push",
         "GITHUB_SHA": CONTROLLER, "GITHUB_REF": "refs/heads/" + PRODUCER_BRANCH,
-        "GITHUB_WORKFLOW": "Disc finite energy scoped check 400c",
+        "GITHUB_WORKFLOW": "Disc finite energy warm scoped check 400c",
         "GITHUB_WORKFLOW_SHA": CONTROLLER,
         "GITHUB_WORKFLOW_REF": REPOSITORY + "/" + PRODUCER_WORKFLOW + "@refs/heads/" + PRODUCER_BRANCH,
         "PROOF_SHA": PROOF,
@@ -728,6 +850,7 @@ def main():
         check_sources(manifest, members, proof, controller)
         inputs = check_snapshots(manifest, members, proof, controller, args.runtime, args.package_cache)
         receipts = check_receipts(manifest, members, inputs, run, artifact)
+        bootstrap = check_bootstrap(manifest, members, inputs["identity"], receipts["original_run_path"], output)
         audit = check_audit(members, output)
         report = {
             "schema": "disc-finite-energy-independent-review-400c/v1",
@@ -739,7 +862,7 @@ def main():
             "full_project_source_files": len(inputs["project"]),
             "independently_pinned_package_source_files": len(inputs["packages"]),
             "independently_compared_runtime_files": len(inputs["runtime"]),
-            "receipts": receipts, "audit": audit,
+            "receipts": receipts, "audit": audit, "bootstrap": bootstrap,
             "scope": [
                 "Original provider ZIP and all nested files hashed; all owned output bytes present.",
                 "Complete project and package tracked source inventories compared with immutable Git blobs.",
@@ -749,6 +872,7 @@ def main():
                 "Imported project/package binary bytes are not in the bounded producer artifact.",
                 "Their native-build qualification and before/after stability rely on reviewed common-driver receipts, with cross-record hash consistency checked here.",
                 "This receiver does not recompile Lean or independently kernel-check imported dependency binaries.",
+                "When the portable main-checkpoint fallback is used, its complete original marker, eight restore records and live provider metadata are checked. The large dependency payload is not downloaded or rehashed a second time; the reviewed hosted bootstrap and unchanged native restore supply that validation.",
                 "Tracked-source snapshots omit untracked source; the reviewed clean checkouts and source-free incremental cache restoration provide that provenance.",
                 "The artifact preserves complete theorem types and definition bodies for separate mathematical contract review.",
             ],
