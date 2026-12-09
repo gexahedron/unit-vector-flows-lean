@@ -9,6 +9,7 @@ public import JainFirst.Analysis.DirectionalDerivativeLpEqOn
 public import JainFirst.Floer.V4.PairExistence.SphereProductStripFiniteEnergy
 import all JainFirst.Floer.StripCore
 import all JainFirst.NativeInterface.V2.Strips
+import all JainFirst.Native.BlockF2ClosedCore
 
 /-! Finite original energy for every smooth physical solution in the same
 retained ordinary face tube. The positive original weighted first jet gives
