@@ -19,6 +19,15 @@ execution of the full audit, artifact reconciliation and independent evidence
 acceptance remain pending. No blueprint statement, prerequisite, status or
 frozen position was changed.
 
+## Workspace and evidence interruption
+
+The complete source is durable at `ffd0d8cbefd46a9983df55c9f03e3f8ea9d3b5ea`. The execution
+workspace failed with an HTTP 502 during diagnostic publication. The raw
+archive and compiled output bodies were not committed. This repository
+checkpoint preserves the already reviewed outcomes and hashes as explicitly
+reported metadata. See [the exact outage checkpoint](outage-checkpoint.md)
+for what is durable, what remains unavailable, and the next validation gate.
+
 ## Original mathematical inputs and constructed output
 
 The final theorem uses the exact continuous retained frames supplied by the
@@ -80,10 +89,10 @@ one unused `hA` binder warning, treated as an error; that source warning was
 corrected to `_hA`, and the exponential import was narrowed. These facts do
 not constitute complete acceptance.
 
-Subsequent fresh `Continuity` and corrected `Newton` runs were SIGKILLed with
-empty Lean logs. An import-only probe, containing the same imports and no
-proof declarations, was also SIGKILLed. These are execution interruptions,
-not identified mathematical errors. `Finite` and `GenericAudit` were blocked
+Subsequent fresh `Continuity` and corrected `Newton` runs returned gate exit
+247 with empty Lean logs. The import-only probe returned the same code. The
+gate can encode a child result of -9 this way, but the actual termination
+cause was not captured. `Finite` and `GenericAudit` were blocked
 by those runs; the original-frame and paper adapters have no fresh receipts.
 Exact records and reproduction support are preserved with this checkpoint.
 
