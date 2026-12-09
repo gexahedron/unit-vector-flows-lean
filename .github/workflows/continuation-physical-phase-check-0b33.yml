@@ -71,6 +71,12 @@ jobs:
             phase-0b33-${{ steps.cache-key.outputs.key }}-
             lean-v1-46bc52e7df9951794fac271d46a5013a-8dff0128950400292d98f16e584be93e058ac31e-1
             lean-v1-${{ steps.cache-key.outputs.key }}-
+      - name: Restore pinned successful main checkpoint after a cache miss
+        if: steps.cache.outputs.cache-matched-key == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORED_ACTIONS_CACHE_KEY: ${{ steps.cache.outputs.cache-matched-key }}
+        run: python3 tools/lean/continuation_phase_evidence_0b33.py bootstrap
       - name: Restore locked packages and official mathlib cache
         run: |
           lake --keep-toolchain env true
