@@ -1,0 +1,103 @@
+name: Continuation nearby four-root diagnostics 5f89
+
+on:
+  push:
+    branches: [codex/continuation-nearby-coordinates-20261209-5f89]
+    paths:
+      - 'JainFirst/Unconditional/ContinuationNearbyCoordinates/UniformInverse.lean'
+      - 'JainFirst/Unconditional/ContinuationNearbyCoordinates/CoordinateJets.lean'
+      - 'JainFirst/Unconditional/ContinuationNearbyCoordinates/JetDifference.lean'
+      - 'JainFirst/Unconditional/ContinuationNearbyCoordinates/JetNativeEndJets.lean'
+      - 'tools/lean/continuation_nearby_check_5f89.py'
+      - '.github/workflows/continuation-nearby-probe-5f89.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-nearby-probe-5f89-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  four-root-diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PROBE_STATE: .lean-ci-nearby-probe-5f89
+      PROBE_OUTPUT: .lean-ci-nearby-probe-evidence-5f89
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check path and original source rejection cases
+        run: python3 tools/lean/continuation_nearby_check_5f89.py self-test
+      - name: Reserve swap for the serialized proof worker
+        shell: bash
+        run: |
+          free -h
+          test ! -e /mnt/jain-nearby-probe-swap-5f89
+          sudo fallocate -l 8G /mnt/jain-nearby-probe-swap-5f89
+          sudo chmod 600 /mnt/jain-nearby-probe-swap-5f89
+          sudo mkswap /mnt/jain-nearby-probe-swap-5f89
+          sudo swapon /mnt/jain-nearby-probe-swap-5f89
+          free -h
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Compute the standard compatible cache key
+        id: cache-key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Restore standard external incremental artifacts
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-nearby-probe-5f89-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: |
+            lean-v1-${{ steps.cache-key.outputs.key }}-
+      - name: Restore locked packages and official mathlib cache
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Qualify original dependencies and freshly check the fixed four diagnostic roots
+        id: build
+        timeout-minutes: 75
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 tools/lean/continuation_nearby_check_5f89.py run --diagnostic
+          --state "$PROBE_STATE"
+      - name: Package diagnostic-only source, outputs, receipts and original qualification
+        id: evidence
+        if: always() && steps.build.outcome != 'skipped'
+        run: >-
+          python3 tools/lean/continuation_nearby_check_5f89.py pack --diagnostic
+          --state "$PROBE_STATE" --output "$PROBE_OUTPUT"
+      - name: Upload diagnostics without action or audit acceptance
+        if: always() && steps.evidence.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-nearby-probe-5f89-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lean-ci-nearby-probe-evidence-5f89
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Preserve compatible external package progress
+        if: always() && steps.cache-key.outcome == 'success' && steps.build.outcome != 'skipped'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-nearby-probe-5f89-${{ github.sha }}-${{ github.run_attempt }}

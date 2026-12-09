@@ -165,3 +165,35 @@ Initial uniform sources reviewed:
 This independent source review still awaits successful elaboration and the
 other acceptance gates. Any later compiler repair to these sources must be
 reviewed against these exact initial versions and the original contract.
+
+## Independent audit-source review
+
+At source commit `a91a084b7eaca4594ba68e7b21dc7e33f172a8a1`, the audit source
+has SHA-256
+`586ab270337729e800ff0ef8f80f167d0b4e3e321d7c0d766987a9f2e2205f1a`.
+The independent reviewer compared the actual implementation file list,
+contribution-manifest roots and audit-origin inventory: each contains the
+same 18 implementation modules. The 41 authored public theorem/definition
+heads and their declaration kinds match the required-head inventory exactly,
+with no omissions or extra required heads.
+
+Each implementation origin must be imported both publicly and with
+`import all`. The scan enumerates `fullEnv.constants` with exporting disabled
+and selects each declaration by its actual `getModuleIdxFor?` owner, rather
+than by its printed namespace. Consequently private and generated declarations
+from an implementation origin are included even when their names differ from
+the public namespace. Each selected declaration receives a recursive axiom
+check accepting only `propext`, `Classical.choice` and `Quot.sound`.
+
+The reviewer inspected the pinned upstream implementation of
+[`Lean.collectAxioms` in Lean v4.36.0](https://github.com/leanprover/lean4/blob/v4.36.0/src/Lean/Util/CollectAxioms.lean).
+The function itself changes to `env.setExporting false`; it uses imported
+transitive axiom entries or recursively examines kernel declaration types and
+values. Thus invoking it from the original command environment does not omit
+private dependencies. The import-all declarations provide the private constants
+needed for the originating-declaration inventory.
+
+This verifies the audit program's scope and visibility at the stated source.
+It is not a report that the audit has executed successfully: the actual
+origin rows, declaration counts and axiom lists still require examination in
+the source-bound compiler artifact.

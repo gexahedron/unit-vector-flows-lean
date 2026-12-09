@@ -25,6 +25,8 @@ import zipfile
 
 HERE = Path(__file__).resolve()
 PREFIX = "JainFirst.Unconditional.ContinuationNearbyCoordinates."
+DIAGNOSTIC_ROOTS = sorted(PREFIX + name for name in (
+    "UniformInverse", "CoordinateJets", "JetDifference", "JetNativeEndJets"))
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 BRANCH = "codex/continuation-nearby-coordinates-20261209-5f89"
 ARTIFACT = 16065025729
@@ -314,7 +316,8 @@ def qualify_one(ci, repo, history, module, inventory, edges):
     for name, expected in record["artifacts"].items():
         source = history / "unit-vector-flows-lean" / logical_relative(name)
         require(source.is_file() and qualification_digest(source) == expected, "Historical output bytes differ: " + module)
-    require(qualification_digest(history / "build/logs" / (module + ".log")) == record["log_sha256"],
+    log = history / "build/logs" / (module + ".log")
+    require(qualification_digest(log) == record["log_sha256"],
             "Historical compiler log differs: " + module)
     for name in record["artifacts"]:
         relative = logical_relative(name)
@@ -323,6 +326,7 @@ def qualify_one(ci, repo, history, module, inventory, edges):
         target.parent.mkdir(parents=True, exist_ok=True)
         os.link(history / "unit-vector-flows-lean" / relative, target)
     return {"original_receipt": str(path), "original_receipt_sha256": qualification_digest(path),
+            "original_log": str(log), "original_log_sha256": record["log_sha256"],
             "source_sha256": inputs[str(repo / (module.replace(".", "/") + ".lean"))],
             "inputs_sha256": inputs,
             "outputs_sha256": {str(repo / logical_relative(k)): v for k, v in record["artifacts"].items()},
@@ -405,9 +409,27 @@ def reuse_dependency_progress(ci, repo, env, module, edges, identity):
     for suffix in SUFFIXES:
         os.link(directory / ("module" + suffix), Path(str(stem) + suffix))
     return {"original_receipt": str(envelope_path), "original_receipt_sha256": digest(envelope_path),
+            "original_log": str(directory / "compiler.log"), "original_log_sha256": record["log_sha256"],
             "source_commit": envelope["source_commit"], "producer": envelope["producer"],
             "inputs_sha256": inputs, "outputs_sha256": record["outputs_sha256"],
             "qualification": "all-original-fresh-inputs-outputs-and-log-rehashed"}
+
+
+def preserve_qualified_originals(state, module, qualification):
+    """Retain admitted raw evidence byte-for-byte, independent of expiring caches."""
+    destination = state / "provenance/qualified-originals" / safe_relative(module)
+    destination.mkdir(parents=True, exist_ok=False)
+    evidence = {}
+    for kind, filename in (("receipt", "original-receipt.json"), ("log", "compiler.log")):
+        source = Path(qualification["original_" + kind])
+        expected = qualification["original_" + kind + "_sha256"]
+        target = destination / filename
+        shutil.copyfile(source, target)
+        require(digest(source) == expected and digest(target) == expected,
+                "Qualified original evidence changed while preserving: " + module + ": " + kind)
+        evidence[kind] = {"path": target.relative_to(state).as_posix(),
+                          "sha256": expected, "bytes": target.stat().st_size}
+    return {**qualification, "preserved_original_evidence": evidence}
 
 
 def fresh_dependency(ci, repo, run, env, module, edges):
@@ -443,20 +465,27 @@ def run_check(args):
     identity = ci.identity(repo)
     require(identity["compiler_sha256"] == COMPILER_HASH, "Pinned compiler mismatch")
     contribution = args.contribution.resolve()
-    spec = json.loads(contribution.read_text())
-    expected = sorted(set(spec["roots"] + spec["audits"]))
-    require(spec["action"] == "continuation-maps--breaking-nearby-coordinates"
-            and spec["audits"] and all(m.startswith(PREFIX) for m in expected),
-            "Wrong action, absent audits, or non-owned root")
-    base = ci.output(["git", "merge-base", "HEAD", "origin/main"], repo)
-    plan = ci.plan(repo, base=base, contribution=contribution)
-    require(plan["roots"] == expected, "Manifest does not cover every changed Lean source")
+    if args.diagnostic:
+        expected = DIAGNOSTIC_ROOTS
+        plan = ci.plan(repo, roots=expected)
+        require(plan["roots"] == DIAGNOSTIC_ROOTS and plan["audits"] == []
+                and plan["action"] is None, "Diagnostic scope must be the fixed four roots only")
+    else:
+        spec = json.loads(contribution.read_text())
+        expected = sorted(set(spec["roots"] + spec["audits"]))
+        require(spec["action"] == "continuation-maps--breaking-nearby-coordinates"
+                and spec["audits"] and all(m.startswith(PREFIX) for m in expected),
+                "Wrong action, absent audits, or non-owned root")
+        base = ci.output(["git", "merge-base", "HEAD", "origin/main"], repo)
+        plan = ci.plan(repo, base=base, contribution=contribution)
+        require(plan["roots"] == expected, "Manifest does not cover every changed Lean source")
     ci.write_json(state / "plan.json", plan)
     run = state / "runs" / str(time.time_ns())
     run.mkdir(parents=True)
     ci.write_json(run / "plan.json", plan)
     summary = {"schema": ci.SCHEMA, "identity": identity, "plan": plan,
                "source_commit": head, "started_unix": time.time(), "status": "running",
+               "diagnostic_only": args.diagnostic,
                "dependency_method": "original-receipt-qualified-legacy-checkpoint",
                "acceptance": "none"}
     ci.write_json(run / "summary.json", summary)
@@ -489,17 +518,22 @@ def run_check(args):
                 continue
             try:
                 previous = reuse_dependency_progress(ci, repo, env, module, edges, identity)
-                if previous is not None:
-                    qualification[module] = previous
-                    continue
             except ValueError as error:
                 rejected[module + ":lane-progress"] = str(error)
+            else:
+                if previous is not None:
+                    qualification[module] = preserve_qualified_originals(state, module, previous)
+                    continue
             if module in inventory["accepted_modules"]:
                 try:
-                    qualification[module] = qualify_one(ci, repo, history, module, inventory, edges)
-                    continue
+                    original = qualify_one(ci, repo, history, module, inventory, edges)
                 except ValueError as error:
                     rejected[module] = str(error)
+                else:
+                    qualification[module] = preserve_qualified_originals(state, module, original)
+                    continue
+            require(not args.diagnostic,
+                    "Diagnostic dependency lacks original qualification: " + module)
             require(len(fresh) < 200, "Historical coverage leaves over 200 fresh dependencies; review recorded frontier")
             fresh[module] = fresh_dependency(ci, repo, run, env, module, edges)
             save_dependency_progress(ci, repo, run, module, fresh[module], identity)
@@ -524,7 +558,8 @@ def run_check(args):
         require(ci.identity(repo) == identity, "Compiler/configuration changed during checking")
         require(all(ci.digest(ci.module_source(repo, m)) == h for m, h in sources.items()),
                 "A dependency source changed during owned checks")
-        summary["status"] = "strict-roots-passed-review-required" if status == 0 else "failed"
+        summary["status"] = (("diagnostic-roots-passed" if args.diagnostic
+                              else "strict-roots-passed-review-required") if status == 0 else "failed")
         return status
     except BaseException as error:
         summary["status"] = "failed"
@@ -544,6 +579,12 @@ def pack_evidence(args):
     run = Path(latest["run"])
     require(run.parent == state / "runs", "Run is outside this lane")
     plan = json.loads((run / "plan.json").read_text())
+    summary = json.loads((run / "summary.json").read_text())
+    require(summary["diagnostic_only"] is args.diagnostic,
+            "Evidence packing scope differs from the original run")
+    if args.diagnostic:
+        require(plan["roots"] == DIAGNOSTIC_ROOTS and plan["audits"] == []
+                and plan["action"] is None, "Diagnostic plan scope differs")
     ci.check_sources(repo, plan)
     files = {}
     for parent, prefix in ((run, "run"), (state / "provenance", "provenance")):
@@ -559,6 +600,7 @@ def pack_evidence(args):
     for name in (*CONFIGS, "tools/lean/ci.py", "tools/lean/lean_gate.py",
                  "tools/lean/continuation_nearby_check_5f89.py",
                  ".github/workflows/continuation-nearby-check-5f89.yml",
+                 ".github/workflows/continuation-nearby-probe-5f89.yml",
                  args.contribution.resolve().relative_to(repo).as_posix()):
         files["source/" + name] = repo / name
     require(sum(p.stat().st_size for p in files.values()) < 512 * 1024**2,
@@ -571,8 +613,10 @@ def pack_evidence(args):
                 "producer": {k: os.environ.get(k) for k in ("GITHUB_REPOSITORY", "GITHUB_RUN_ID",
                     "GITHUB_RUN_ATTEMPT", "GITHUB_SHA", "GITHUB_WORKFLOW_SHA", "GITHUB_EVENT_NAME")},
                 "build_status": latest["status"], "borrowed_dependency_bodies_included": False,
+                "diagnostic_only": args.diagnostic,
                 "files": {n: {"sha256": ci.digest(p), "bytes": p.stat().st_size} for n, p in files.items()},
-                "acceptance": "compiler-evidence-only-independent-contract-and-axiom-review-required"}
+                "acceptance": ("diagnostics-only-no-action-or-audit-acceptance" if args.diagnostic else
+                               "compiler-evidence-only-independent-contract-and-axiom-review-required")}
     ci.write_json(output / "manifest.json", manifest)
     with tarfile.open(output / "evidence.tar.gz", "w:gz", compresslevel=6) as tar:
         tar.add(output / "manifest.json", arcname="manifest.json", recursive=False)
@@ -612,6 +656,8 @@ def main():
     parser.add_argument("--contribution", type=Path,
                         default=Path("ci/lean/contributions/continuation-nearby-coordinates-20261209-5f89.json"))
     parser.add_argument("--output", type=Path, default=Path(".lean-ci-nearby-evidence-5f89"))
+    parser.add_argument("--diagnostic", action="store_true",
+                        help="Check only the fixed four early roots; never action or audit acceptance")
     args = parser.parse_args()
     if args.mode == "self-test":
         self_test()
