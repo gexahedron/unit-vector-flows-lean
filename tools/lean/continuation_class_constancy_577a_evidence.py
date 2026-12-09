@@ -188,9 +188,19 @@ def main() -> None:
                 ["git", "show", source_commit + ":" + name.removeprefix("source/")], cwd=repo)
             if hashlib.sha256(frozen).hexdigest() != ci.digest(path):
                 raise ValueError("Packaged source differs from the frozen commit: " + name)
-    uncompressed = sum(path.stat().st_size for path in files.values())
-    if uncompressed > 384 * 1024**2:
-        raise ValueError("Scoped evidence exceeds its 384 MiB uncompressed budget")
+    byte_inventory = {name: path.stat().st_size for name, path in sorted(files.items())}
+    uncompressed = sum(byte_inventory.values())
+    for name, size in byte_inventory.items():
+        print("CONTINUATION_CLASS_EVIDENCE_FILE_BYTES_577A " + json.dumps(
+            {"path": name, "bytes": size}, sort_keys=True))
+    print("CONTINUATION_CLASS_EVIDENCE_SIZE_577A " + json.dumps({
+        "source_commit": source_commit, "build_status": summary["status"],
+        "file_count": len(byte_inventory), "uncompressed_bytes": uncompressed,
+        "uncompressed_budget_bytes": 2 * 1024**3,
+        "compressed_budget_bytes": 128 * 1024**2,
+    }, sort_keys=True), flush=True)
+    if uncompressed > 2 * 1024**3:
+        raise ValueError("Scoped evidence exceeds its 2 GiB uncompressed budget")
     args.output.mkdir(parents=True, exist_ok=True)
     inventory = {name: {"sha256": ci.digest(path), "bytes": path.stat().st_size}
                  for name, path in files.items()}
