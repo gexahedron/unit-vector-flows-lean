@@ -21,7 +21,7 @@ open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Matrix.Norms.Ope
 
 namespace JainFirst.Unconditional.DiscSmoothRecovery
 
-open Floer Floer.V4 NativeInterface.V2 Pairwise JainFirst.NativePairedCompletedZero
+open Floer Floer.V4 NativeInterface.V2 _root_.JainFirst.Pairwise JainFirst.NativePairedCompletedZero
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -42,8 +42,8 @@ local notation "Fibre" => D → EuclideanSpace ℝ (Fin 2)
 local notation "Point" => ℝ × ℝ
 local notation "ν" => (volume : Measure Point).restrict Floer.openStrip
 
-variable (stage : Finset E) (A : StripData (sphereProductForm D))
-  {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre}
+variable (stage : Finset E) (A : StripData (sphereProductForm (Dart E)))
+  {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ (Dart E → EuclideanSpace ℝ (Fin 2))}
 
 /-- Full-region regularity of the actual completed tube, expressed
 without changing its source plane field or physical value. -/

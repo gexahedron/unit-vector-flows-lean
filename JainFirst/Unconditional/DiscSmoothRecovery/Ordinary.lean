@@ -22,7 +22,7 @@ open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Matrix.Norms.Ope
 
 namespace JainFirst.Unconditional.DiscSmoothRecovery
 
-open Floer Floer.V4 NativeInterface.V2 Pairwise JainFirst.NativePairedCompletedZero
+open Floer Floer.V4 NativeInterface.V2 _root_.JainFirst.Pairwise JainFirst.NativePairedCompletedZero
 open DiscNonlinear NativeDiscFacePreglue OrdinaryStage SelectedWeight TrineFace JainFirst.Analysis
 
 set_option autoImplicit false

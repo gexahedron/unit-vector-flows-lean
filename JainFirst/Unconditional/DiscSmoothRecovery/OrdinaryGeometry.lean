@@ -28,7 +28,7 @@ open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Matrix.Norms.Ope
 
 namespace JainFirst.Unconditional.DiscSmoothRecovery
 
-open Floer Floer.V4 NativeInterface.V2 Pairwise JainFirst.NativePairedCompletedZero
+open Floer Floer.V4 NativeInterface.V2 _root_.JainFirst.Pairwise JainFirst.NativePairedCompletedZero
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -55,7 +55,7 @@ local notation "χ" => mixedStageCompatibleCoreSpatialFeatureMap G axes m T
 local notation "β" => mixedStageCompatibleCoreSpatialJetAt G axes m T
 
 variable {δ : ℝ}
-  (S : SpatialStripTube Iₛ (M := D → UnitSphere) δ
+  (S : SpatialStripTube (sphereProductModel (Dart E)) (M := Dart E → UnitSphere) δ
     (mixedStageCompatibleCoreSpatialPlanes G φ axes m T))
   (hTube : S.compactTube = mixedStageCompatibleCoreSpatialCompactTube G φ axes m T)
 
@@ -93,7 +93,7 @@ theorem ordinary_offShell_jet_smooth : ContDiffOn ℝ ∞ β Floer.closedStrip :
   exact hχ.prodMk ((hD.clm_apply (contDiffOn_const (c := (1,0)))).prodMk
     (hD.clm_apply (contDiffOn_const (c := (0,1)))))
 
-variable (A : StripData (sphereProductForm D))
+variable (A : StripData (sphereProductForm (Dart E)))
   (hH : A.hamiltonian = (mixedStageRoundData axes).hamiltonian)
 
 local notation "J" => mixedStageCompatibleCoreSpatialPrincipal G φ axes m A.complexStructure

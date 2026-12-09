@@ -19,7 +19,7 @@ open scoped ContDiff ENNReal Manifold
 
 namespace JainFirst.Unconditional.DiscSmoothRecovery.Consumer
 
-open Floer Floer.V4 NativeInterface.V2 Pairwise DiscNonlinear
+open Floer Floer.V4 NativeInterface.V2 _root_.JainFirst.Pairwise DiscNonlinear
 open NativeDiscFacePreglue OrdinaryStage TrineFace JainFirst.Analysis
 
 set_option autoImplicit false
