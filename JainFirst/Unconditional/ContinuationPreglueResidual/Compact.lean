@@ -155,7 +155,7 @@ theorem negative_coordinate_germ {R : ℝ}
     obtain ⟨hu, hw, hξ⟩ := hR.neck_chart q hqC hq.1.le
     refine ⟨?_, hξ⟩
     have hshift : (q + (R / 2, 0)) + (R / 2, 0) = q + (R, 0) := by
-      ext <;> simp only [Prod.fst_add, Prod.snd_add, add_zero] <;> ring
+      ext <;> simp only [Prod.fst_add, Prod.snd_add, add_zero]; ring
     have hu' : C.straight u.map ((q + (R / 2, 0)) + (R / 2, 0)) ∈
         C.chart.source := by simpa only [hshift] using hu
     have hw' : C.straight w.map ((q + (R / 2, 0)) - (R / 2, 0)) ∈
@@ -268,7 +268,7 @@ theorem positive_coordinate_germ {R : ℝ}
     obtain ⟨hw, hu, hξ⟩ := hR.neck_chart q hqC hq.1.le
     refine ⟨?_, hξ⟩
     have hshift : (q - (R / 2, 0)) - (R / 2, 0) = q - (R, 0) := by
-      ext <;> simp only [Prod.fst_sub, Prod.snd_sub, sub_zero] <;> ring
+      ext <;> simp only [Prod.fst_sub, Prod.snd_sub, sub_zero]; ring
     have hw' : C.straight w.map ((q - (R / 2, 0)) + (R / 2, 0)) ∈
         C.chart.source := by simpa only [sub_add_cancel] using hw
     have hu' : C.straight u.map ((q - (R / 2, 0)) - (R / 2, 0)) ∈

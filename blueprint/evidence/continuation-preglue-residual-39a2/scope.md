@@ -53,3 +53,11 @@ Reviewed repairs use explicit equality transport and existing literal
 endpoint-track identities; no mathematical statement or premise changes.
 Complete compiler, exhaustive audit and independent original-artifact
 acceptance are still pending.
+
+The corrected original paper endpoint suppliers (`Paper.lean`, digest
+`8a5bd38ee35f08fbc8b3d7d666bf3d462347c4a84f02fefb0425d4e82acff972`)
+passed a fresh strict local check with stable inputs and all six companion
+outputs. The complete hosted check of `97ce4603fb819fc969990f275bb272518a6a677c`
+reached only two unused-tactic diagnostics in Compact; its mathematical
+statements elaborated, but strict compilation failed until those lint
+errors are repaired and rechecked. This remains partial progress.

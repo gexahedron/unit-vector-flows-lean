@@ -99,7 +99,7 @@ original action contract was identified in this review.
 | File in `JainFirst/Unconditional/ContinuationPreglueResidual/` | SHA-256 |
 | --- | --- |
 | `Core.lean` | `218b4156d8138d98a05f690613d37447b3e8e23f082607790bd8964a6d22d4f9` |
-| `Compact.lean` | `e69932fd17ba1d3bceaff36a21a6aee688abc321077e1bef830674e6d9b310a4` |
+| `Compact.lean` | `75230c719701152b30d86e8c45857ed3abb2efab15b2b03fba67a2afea222497` |
 | `Moving.lean` | `61d497f1898207e2846a21840d8edc3620403aaf01b21da547ec884706e5ee92` |
 
 The revised Core proof was re-reviewed after its typed model-space derivative
@@ -115,3 +115,9 @@ translations, radius and rate are unchanged.
 These are source identifiers, not build receipts. Later changes require
 review against this checkpoint. The original action remains Open until its
 separate compilation, axiom-audit and acceptance gates are satisfied.
+
+The final Compact sequencing edit was independently checked by reversing
+exactly the two `; ring` substitutions and recovering the prior reviewed
+source digest. It fixes warning-as-error lint without disabling any linter
+or changing the mathematical proof. A successful strict rerun remains
+required.
