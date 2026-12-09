@@ -20,7 +20,7 @@ REPOSITORY = "gexahedron/unit-vector-flows-lean"
 PROOF_HEAD = "4e7b6fb2dd37ad18123200d8c87c4143ef2ed8a4"
 ABI_KEY = "46bc52e7df9951794fac271d46a5013a"
 PREFIX = "JainFirst.Unconditional.ContinuationEnergyConvergence."
-ROOTS = ['JainFirst.Unconditional.ContinuationEnergyConvergence.CoefficientCompact', 'JainFirst.Unconditional.ContinuationEnergyConvergence.CompactImage', 'JainFirst.Unconditional.ContinuationEnergyConvergence.Curvature', 'JainFirst.Unconditional.ContinuationEnergyConvergence.DensityComparison', 'JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyComparison', 'JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic', 'JainFirst.Unconditional.ContinuationEnergyConvergence.FamilyContract', 'JainFirst.Unconditional.ContinuationEnergyConvergence.FramedEnergyComparison', 'JainFirst.Unconditional.ContinuationEnergyConvergence.NeckLimit', 'JainFirst.Unconditional.ContinuationEnergyConvergence.Preglue', 'JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueBound', 'JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueEnergy', 'JainFirst.Unconditional.ContinuationEnergyConvergence.Readout', 'JainFirst.Unconditional.ContinuationEnergyConvergence.SpliceIntegral', 'JainFirst.Unconditional.ContinuationEnergyConvergence.VelocityL2', 'JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2']
+ROOTS = ['JainFirst.Unconditional.ContinuationEnergyConvergence.CoefficientCompact', 'JainFirst.Unconditional.ContinuationEnergyConvergence.CompactImage', 'JainFirst.Unconditional.ContinuationEnergyConvergence.Curvature', 'JainFirst.Unconditional.ContinuationEnergyConvergence.DensityComparison', 'JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyComparison', 'JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic', 'JainFirst.Unconditional.ContinuationEnergyConvergence.Family', 'JainFirst.Unconditional.ContinuationEnergyConvergence.FamilyContract', 'JainFirst.Unconditional.ContinuationEnergyConvergence.FramedEnergyComparison', 'JainFirst.Unconditional.ContinuationEnergyConvergence.NeckLimit', 'JainFirst.Unconditional.ContinuationEnergyConvergence.Paper', 'JainFirst.Unconditional.ContinuationEnergyConvergence.Preglue', 'JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueBound', 'JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueEnergy', 'JainFirst.Unconditional.ContinuationEnergyConvergence.Readout', 'JainFirst.Unconditional.ContinuationEnergyConvergence.RetainedFamilies', 'JainFirst.Unconditional.ContinuationEnergyConvergence.SpliceIntegral', 'JainFirst.Unconditional.ContinuationEnergyConvergence.VelocityL2', 'JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2']
 AUDITS = [PREFIX + "Audit"]
 CONTRIBUTION = "ci/lean/contributions/continuation-energy-convergence-20261209-5b52.json"
 HELPER = "tools/lean/continuation_energy_convergence_evidence_5b52.py"
@@ -36,18 +36,21 @@ PINNED = {
     "JainFirst/Unconditional/ContinuationEnergyConvergence/DensityComparison.lean": "c0fcfa5569c631d5f0d90a7b4353282f8f18dd0fb9e1897879da4cb7cabc2182",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/EnergyComparison.lean": "f2e7d4714d841cad56c395ecd169842dd6777711472a301cf2162efc9796f219",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/EnergyQuadratic.lean": "bdfe724261cb42f0772674b5c20b8b5ef91bc73bb5b20437d45b83d6bef22993",
+    "JainFirst/Unconditional/ContinuationEnergyConvergence/Family.lean": "266735ba28d90deeb45853659396e66cbb003e31e217c43bf5cfdf800c8f17e0",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/FamilyContract.lean": "29bdccd6086a3b321bf04eccdad4869e72d01a46543251c2a6022751a2f04a5b",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/FramedEnergyComparison.lean": "adfb54f223a5ee70bce4de1776409c299e137c00e3902278f2571b2840b20204",
-    "JainFirst/Unconditional/ContinuationEnergyConvergence/NeckLimit.lean": "f9022bf20ef293c2f9623758a2bc34f46259a464b93203ca7bcfb0a13629be8a",
+    "JainFirst/Unconditional/ContinuationEnergyConvergence/NeckLimit.lean": "614bf26d6c203a4437812d79f7dc7653cc878185b18ff001ea0be9b7982f90ef",
+    "JainFirst/Unconditional/ContinuationEnergyConvergence/Paper.lean": "05bc58ad450b603390c4b614b7d421bceb5dff6ce2d5d4e17a66be2a82708d2b",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/Preglue.lean": "326b0ed09c6aded42b8f959e63bc8370765f46be847b1ccd96426b28a0c7c112",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/PreglueBound.lean": "e4f44ba1bbcaee0715c2e4fef54efbafb9dfdae393a97292fff548be2c750c0c",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/PreglueEnergy.lean": "329d1baee106e55c097b9772a8de4affc88082696fe0073e790d509546dd07cf",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/Readout.lean": "ac8391b463f602a93d284dcf5b974546eb21a671d275ee7d3043ae8d22b9ed28",
+    "JainFirst/Unconditional/ContinuationEnergyConvergence/RetainedFamilies.lean": "8930ce81361abbd247f7bd4467cb7df3a8304f55d1d66be93dfc77e494ace441",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/SpliceIntegral.lean": "1dd209ba1a20b0d201e784ce91c88dba6e710ae0b1dad64a1ac82a90a8db3520",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/VelocityL2.lean": "c1c8d1191db9820310b044be268383038856bcec9d3625924ad19ccd2b506a8c",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/WeightedL2.lean": "b783d9e52de9493df2086f00b1a9bb2edaa6b51216e4d9c5f93ccbed420cac52",
-    "JainFirst/Unconditional/ContinuationEnergyConvergence/Audit.lean": "c998a1392629e0159e49b087b333f353ed178a29421c9d1897397ea07e398aeb",
-    "ci/lean/contributions/continuation-energy-convergence-20261209-5b52.json": "ccedf1bd46833a2c753026a0e9d5e4b1f4256c9fc31a185dccc15bfaa6a48e01",
+    "JainFirst/Unconditional/ContinuationEnergyConvergence/Audit.lean": "c97d1c43bc2a8d69f9f8161f23932f3d9366567a19d16e670e1d5eb2912b397c",
+    "ci/lean/contributions/continuation-energy-convergence-20261209-5b52.json": "72e8575dbced0a77b2d500ccb5c217c0f71ffc3eb8391bf3ee6c5d8b3b07cb5d",
     "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
     "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
     "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",

@@ -57,8 +57,32 @@ the exact committed bytes, contribution roots and genuine PR integration.
 
 No new implementation root has a successful fresh Lean receipt at this
 checkpoint. Local compiler processes were killed without diagnostics; the
-recorded failed attempts are retained separately. The all-nine-constructor
-paper consumer is still being connected. Full action acceptance requires the
+recorded failed attempts are retained separately. Full action acceptance requires the
 actual successful fresh compiler evidence, audit output, original-contract
 review of that consumer and final diff review. The original five prerequisites
 and all blueprint layout/status files remain unchanged.
+
+## Final candidate integration review
+
+The two mathematical reviewers independently checked `Family.lean`. It derives
+the preglue L2 membership from the existing original rate and chord-limit
+suppliers, derives a common compact carrier from the same fixed readout, uses
+the proved tame preglue limit for the reference bound, and combines it with the
+unchanged exponential correction estimate. The conclusion is the energy of
+the same native recovery on the entire real tail. No corrected-energy limit
+is assumed anywhere in the final theorem.
+
+The preglue reviewer checked `RetainedFamilies.lean` and `Paper.lean` against
+the original constructor definitions. Every compact case keeps the same family
+member and exact collars. The selected moving case keeps the original direction,
+retained endpoint datum and lower-track collar facts. Finite dimensionality of
+the intermediate chart spaces is supplied by the actual finite products of
+Euclidean planes and the complex plane; the paper theorem adds no such premise.
+The named retained choice is a specialization of the theorem for every supplied
+retained refinement.
+
+The paper uses the Hamiltonian sign convention opposite to the repository's
+native convention. Existing convention-conversion theorems already record
+this. The direct tame-energy argument is invariant under that convention
+translation; the auxiliary curvature lemma uses the native convention. No
+manuscript counterexample or required manuscript correction was found.

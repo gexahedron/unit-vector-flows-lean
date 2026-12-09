@@ -57,5 +57,18 @@ contract/evidence reviews are recorded here. Existing source-qualified Linux
 caches are reused; every owned implementation and audit root must be freshly
 checked with warnings treated as errors.
 
-The remaining root is the original all-nine-constructor paper energy
-convergence consumer. No full action acceptance is claimed.
+The final candidate consumer is
+`JainFirst.Unconditional.ContinuationEnergyConvergence.paperEnergyConvergence`
+in `Paper.lean`. It covers all nine original constructors through the original
+packet weight, rate suppliers, complete chord limits and exact collars. The
+state-level `NegativeFamilyEnergyConvergence` and
+`PositiveFamilyEnergyConvergence` definitions conclude convergence on the full
+real neck tail, preserving every supplied state and native recovery.
+
+All 19 implementation roots and the exhaustive actual-origin audit remain
+unaccepted pending successful fresh compiler receipts. The previously
+published 16-root hosted diagnostic was triggered by commit
+`cde78768c1af1b466c89f9a0e26158f326a2269d` (run `48427554998`). The updated
+manifest additionally owns `Family`, `RetainedFamilies` and `Paper`; the pure
+real-tail helper's imports have been reduced without changing its statement.
+No full action acceptance is claimed.

@@ -6,13 +6,16 @@ public import JainFirst.Unconditional.ContinuationEnergyConvergence.Curvature
 public import JainFirst.Unconditional.ContinuationEnergyConvergence.DensityComparison
 public import JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyComparison
 public import JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic
+public import JainFirst.Unconditional.ContinuationEnergyConvergence.Family
 public import JainFirst.Unconditional.ContinuationEnergyConvergence.FamilyContract
 public import JainFirst.Unconditional.ContinuationEnergyConvergence.FramedEnergyComparison
 public import JainFirst.Unconditional.ContinuationEnergyConvergence.NeckLimit
+public import JainFirst.Unconditional.ContinuationEnergyConvergence.Paper
 public import JainFirst.Unconditional.ContinuationEnergyConvergence.Preglue
 public import JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueBound
 public import JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueEnergy
 public import JainFirst.Unconditional.ContinuationEnergyConvergence.Readout
+public import JainFirst.Unconditional.ContinuationEnergyConvergence.RetainedFamilies
 public import JainFirst.Unconditional.ContinuationEnergyConvergence.SpliceIntegral
 public import JainFirst.Unconditional.ContinuationEnergyConvergence.VelocityL2
 public import JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2
@@ -22,13 +25,16 @@ import all JainFirst.Unconditional.ContinuationEnergyConvergence.Curvature
 import all JainFirst.Unconditional.ContinuationEnergyConvergence.DensityComparison
 import all JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyComparison
 import all JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic
+import all JainFirst.Unconditional.ContinuationEnergyConvergence.Family
 import all JainFirst.Unconditional.ContinuationEnergyConvergence.FamilyContract
 import all JainFirst.Unconditional.ContinuationEnergyConvergence.FramedEnergyComparison
 import all JainFirst.Unconditional.ContinuationEnergyConvergence.NeckLimit
+import all JainFirst.Unconditional.ContinuationEnergyConvergence.Paper
 import all JainFirst.Unconditional.ContinuationEnergyConvergence.Preglue
 import all JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueBound
 import all JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueEnergy
 import all JainFirst.Unconditional.ContinuationEnergyConvergence.Readout
+import all JainFirst.Unconditional.ContinuationEnergyConvergence.RetainedFamilies
 import all JainFirst.Unconditional.ContinuationEnergyConvergence.SpliceIntegral
 import all JainFirst.Unconditional.ContinuationEnergyConvergence.VelocityL2
 import all JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2
@@ -52,13 +58,16 @@ run_cmd do
     `JainFirst.Unconditional.ContinuationEnergyConvergence.DensityComparison,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyComparison,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic,
+    `JainFirst.Unconditional.ContinuationEnergyConvergence.Family,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.FamilyContract,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.FramedEnergyComparison,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.NeckLimit,
+    `JainFirst.Unconditional.ContinuationEnergyConvergence.Paper,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.Preglue,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueBound,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueEnergy,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.Readout,
+    `JainFirst.Unconditional.ContinuationEnergyConvergence.RetainedFamilies,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.SpliceIntegral,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.VelocityL2,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2]
@@ -94,6 +103,8 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.continuousOn_ambientTameBilinear, `JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic, "theorem"),
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.ambientTameBilinear_apply_inclusion, `JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic, "theorem"),
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity_eq_ambient, `JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic, "theorem"),
+    (`JainFirst.Unconditional.ContinuationEnergyConvergence.negativeFamilyEnergyConvergence, `JainFirst.Unconditional.ContinuationEnergyConvergence.Family, "theorem"),
+    (`JainFirst.Unconditional.ContinuationEnergyConvergence.positiveFamilyEnergyConvergence, `JainFirst.Unconditional.ContinuationEnergyConvergence.Family, "theorem"),
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.NegativeFamilyEnergyConvergence, `JainFirst.Unconditional.ContinuationEnergyConvergence.FamilyContract, "definition"),
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.PositiveFamilyEnergyConvergence, `JainFirst.Unconditional.ContinuationEnergyConvergence.FamilyContract, "definition"),
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.framed_tameEnergy_difference_tendsto, `JainFirst.Unconditional.ContinuationEnergyConvergence.FramedEnergyComparison, "theorem"),
@@ -101,6 +112,9 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.framed_continuationEnergy_sub_tameEnergy_tendsto, `JainFirst.Unconditional.ContinuationEnergyConvergence.FramedEnergyComparison, "theorem"),
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.tendsto_on_neck_tail_of_forall_sequences, `JainFirst.Unconditional.ContinuationEnergyConvergence.NeckLimit, "theorem"),
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.tendsto_on_neck_tail_comp_sequence, `JainFirst.Unconditional.ContinuationEnergyConvergence.NeckLimit, "theorem"),
+    (`JainFirst.Unconditional.ContinuationEnergyConvergence.PaperEnergyConvergence, `JainFirst.Unconditional.ContinuationEnergyConvergence.Paper, "definition"),
+    (`JainFirst.Unconditional.ContinuationEnergyConvergence.paperEnergyConvergence, `JainFirst.Unconditional.ContinuationEnergyConvergence.Paper, "theorem"),
+    (`JainFirst.Unconditional.ContinuationEnergyConvergence.retainedPaperEnergyConvergence, `JainFirst.Unconditional.ContinuationEnergyConvergence.Paper, "theorem"),
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.ambientLongitudinalQuadratic, `JainFirst.Unconditional.ContinuationEnergyConvergence.Preglue, "definition"),
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.ambient_longitudinal_eq_chart_derivative, `JainFirst.Unconditional.ContinuationEnergyConvergence.Preglue, "theorem"),
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.exists_ambient_quadratic_chart_bound, `JainFirst.Unconditional.ContinuationEnergyConvergence.Preglue, "theorem"),
@@ -118,6 +132,10 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.positive_preglue_tame_energy_tendsto, `JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueEnergy, "theorem"),
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.readout_velocity_error_le, `JainFirst.Unconditional.ContinuationEnergyConvergence.Readout, "theorem"),
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.exists_framed_velocity_error_bound, `JainFirst.Unconditional.ContinuationEnergyConvergence.Readout, "theorem"),
+    (`JainFirst.Unconditional.ContinuationEnergyConvergence.CompactEnergyConvergence, `JainFirst.Unconditional.ContinuationEnergyConvergence.RetainedFamilies, "definition"),
+    (`JainFirst.Unconditional.ContinuationEnergyConvergence.compactEnergyConvergence, `JainFirst.Unconditional.ContinuationEnergyConvergence.RetainedFamilies, "theorem"),
+    (`JainFirst.Unconditional.ContinuationEnergyConvergence.MovingEnergyConvergence, `JainFirst.Unconditional.ContinuationEnergyConvergence.RetainedFamilies, "definition"),
+    (`JainFirst.Unconditional.ContinuationEnergyConvergence.movingEnergyConvergence, `JainFirst.Unconditional.ContinuationEnergyConvergence.RetainedFamilies, "theorem"),
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.leftTruncation, `JainFirst.Unconditional.ContinuationEnergyConvergence.SpliceIntegral, "definition"),
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.rightTruncation, `JainFirst.Unconditional.ContinuationEnergyConvergence.SpliceIntegral, "definition"),
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.integral_leftTruncation_tendsto, `JainFirst.Unconditional.ContinuationEnergyConvergence.SpliceIntegral, "theorem"),
@@ -135,7 +153,7 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.exists_unweightedStripJet_lpNorm_le, `JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2, "theorem"),
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.tendsto_unweightedStripJet_lpNorm_zero, `JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2, "theorem"),
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.tendsto_unweightedStripJet_sq_zero, `JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2, "theorem")]
-  unless owners.size == 16 && required.size == 72 do
+  unless owners.size == 19 && required.size == 81 do
     throwError "Continuation energy-convergence implementation/public-head inventory changed"
   let contractDefinitions : Array Name := #[
     `JainFirst.Unconditional.ContinuationEnergyConvergence.fixedReadoutImage,
@@ -144,7 +162,10 @@ run_cmd do
     `JainFirst.Unconditional.ContinuationEnergyConvergence.ambientTameBilinear,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.NegativeFamilyEnergyConvergence,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.PositiveFamilyEnergyConvergence,
+    `JainFirst.Unconditional.ContinuationEnergyConvergence.PaperEnergyConvergence,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.ambientLongitudinalQuadratic,
+    `JainFirst.Unconditional.ContinuationEnergyConvergence.CompactEnergyConvergence,
+    `JainFirst.Unconditional.ContinuationEnergyConvergence.MovingEnergyConvergence,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.leftTruncation,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.rightTruncation,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.velocityErrorSq]

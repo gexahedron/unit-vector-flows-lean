@@ -1,7 +1,7 @@
 module
 
-public import JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+public import Mathlib.Topology.Instances.Real.Lemmas
 
 /-!
 # The limit on the complete original neck tail
