@@ -50,3 +50,9 @@ a source review alone does not grant mathematical acceptance.
 
 No manuscript mismatch requiring an edit has been found by the source reviews.
 All peer sources and the frozen blueprint are preserved.
+
+## Local diagnostics and hosted verification
+
+The local runtime archive is preserved as the ordered binary parts in `local-runtime-archive.json`. Concatenate those parts and verify SHA256 `e48ee6ace28d52f75c16c971426211cd0e579182fb312e1ee264b14f66b00300` before extracting. The archive contains all completed local attempts, their exact source and import commitments, logs, receipts, and actual fresh outputs. It records no accepted new application root. The prior-core smoke passed; `ContinuationSmoothRecovery.Ends` and then `ContinuationJets.CentralRecovery` were terminated with exit 247 and no Lean diagnostic. Dependent roots were blocked. The exact termination cause is not established.
+
+The source-bound hosted verification is [run 48345728028](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48345728028), using controller `98dbc7f0f36b38b9f6b4505890865398ae86bc60` to check proof `f7a5042f886387b56f6c3574d0072e1dee2bdaba`. Its independent source review, controller bytes and launch pins are preserved here. This checkpoint does not claim that the hosted build or exhaustive audit has passed.
