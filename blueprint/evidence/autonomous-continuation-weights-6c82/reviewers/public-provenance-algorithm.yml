@@ -1,0 +1,152 @@
+name: Public provenance reconstruction (6c82)
+
+on:
+  push:
+    branches: ['evidence/autonomous-weights-6c82-public-provenance']
+    paths: ['.github/workflows/autonomous-weights-public-provenance-6c82.yml']
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  reconstruct:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/evidence/autonomous-weights-6c82-public-provenance'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out only the already public closure
+        uses: actions/checkout@v4
+        with:
+          ref: 1ca0130ba44c735e036c8e3655fad2d69f0f34aa
+          path: public-evidence
+          persist-credentials: false
+          sparse-checkout: blueprint/evidence/autonomous-continuation-weights-6c82/reviewers/existing-source-closure.json.gz
+          sparse-checkout-cone-mode: false
+      - name: Check out the exact public proof source
+        uses: actions/checkout@v4
+        with:
+          ref: 3f924377866a9811ab9d4de8891e681ade14f1e9
+          path: proof
+          persist-credentials: false
+          sparse-checkout: |
+            JainFirst
+            tools/lean
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Obtain the historical public source tree
+        working-directory: proof
+        run: git -c protocol.version=2 fetch --filter=blob:none --no-tags --depth=1 origin 4f41a7ea1d547ea2f6720bb0976fc0af765f7f51
+      - name: Reconstruct from public sources and emit only digest evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import gzip, hashlib, json, os, pathlib, re, subprocess, urllib.request
+
+          REPO = "gexahedron/unit-vector-flows-lean"
+          OLD = "4f41a7ea1d547ea2f6720bb0976fc0af765f7f51"
+          PROOF = "3f924377866a9811ab9d4de8891e681ade14f1e9"
+          OLD_RUN, OLD_ARTIFACT = 48121840750, 16194439975
+          ZIP_BYTES = 3288991255
+          ZIP_SHA = "79d54cb0e140a240142baac353fc91797a481ced7bdb93e791a81908de62c717"
+          EXPECTED_JSON = "b43e96192a1dcb4bb8a40786e11bb6d5949a314de9986a98d6d7c8a17125a81d"
+          EXPECTED_GZIP = "2b2d4257afa0b1b7e54cbd597dfc669404f29145d6a4de6bdcb2cc9eab02251b"
+          root = pathlib.Path("proof")
+
+          def require(ok, message):
+              if not ok:
+                  raise RuntimeError(message)
+
+          def api(suffix):
+              url = "https://api.github.com/repos/" + REPO + suffix
+              request = urllib.request.Request(url, headers={
+                  "Accept": "application/vnd.github+json",
+                  "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                  "User-Agent": "public-source-provenance-reconstruction"})
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  return json.load(response)
+
+          repository, run, artifact = api(""), api("/actions/runs/" + str(OLD_RUN)), api("/actions/artifacts/" + str(OLD_ARTIFACT))
+          require(repository["private"] is False and repository["visibility"] == "public"
+                  and repository["id"] == 1477884363 and repository["full_name"] == REPO, "Repository is not the pinned public repository")
+          require(run["id"] == OLD_RUN and run["run_attempt"] == 1 and run["head_sha"] == OLD
+                  and run["head_branch"] == "main" and run["event"] == "push"
+                  and run["path"] == ".github/workflows/lean-ci.yml"
+                  and run["status"] == "completed" and run["conclusion"] == "success"
+                  and run["head_repository"]["full_name"] == REPO, "Public historical run differs")
+          require(artifact["id"] == OLD_ARTIFACT and artifact["name"] == "lean-checkpoint-1"
+                  and artifact["size_in_bytes"] == ZIP_BYTES and artifact["digest"] == "sha256:" + ZIP_SHA
+                  and artifact["workflow_run"]["id"] == OLD_RUN
+                  and artifact["workflow_run"]["head_sha"] == OLD, "Public historical artifact metadata differs")
+
+          closure_file = pathlib.Path("public-evidence/blueprint/evidence/autonomous-continuation-weights-6c82/reviewers/existing-source-closure.json.gz")
+          require(closure_file.is_file() and not closure_file.is_symlink(), "Missing public closure")
+          public_gzip = closure_file.read_bytes()
+          require(len(public_gzip) == 180458 and hashlib.sha256(public_gzip).hexdigest() ==
+                  "87a0526b2ed3bf5f93c3cc3a9de26eb78f3f1d990aa4cf42ffe70b5e8250e247", "Public closure storage differs")
+          closure_bytes = gzip.decompress(public_gzip)
+          require(len(closure_bytes) == 1665119 and hashlib.sha256(closure_bytes).hexdigest() ==
+                  "e0e68a30b76d041d04ee58706d9181b367a1157d04de7d89d08af25736ecc1e8", "Public closure decoded identity differs")
+          closure = json.loads(closure_bytes)
+          require(isinstance(closure, dict) and len(closure) == 1799, "Public source scope differs")
+
+          def tree(commit):
+              data = subprocess.check_output(["git", "-c", "remote.origin.promisor=false", "ls-tree", "-rz", commit], cwd=root)
+              result = {}
+              for item in data.split(b"\0"):
+                  if not item:
+                      continue
+                  metadata, name = item.split(b"\t", 1)
+                  mode, kind, sha = metadata.decode().split()
+                  result[name.decode()] = (mode, kind, sha)
+              return result
+
+          current = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+          require(current == PROOF, "Actual proof checkout differs")
+          trees = {commit: tree(commit) for commit in (OLD, PROOF)}
+          sources = []
+          for module in sorted(closure):
+              require(re.fullmatch(r"JainFirst(?:\.[A-Za-z_][A-Za-z_0-9']*)+", module) is not None, "Noncanonical public module name")
+              name = module.replace(".", "/") + ".lean"
+              historical, actual = trees[OLD][name], trees[PROOF][name]
+              require(historical == actual and actual[:2] == ("100644", "blob"), "Historical/public source object differs")
+              source = root / name
+              require(source.is_file() and not source.is_symlink(), "Nonregular public source")
+              raw = source.read_bytes()
+              blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+              require(blob == actual[2], "Public source bytes differ from Git object")
+              sources.append({"git_blob_sha": blob, "module": module, "path": name, "source_sha256": hashlib.sha256(raw).hexdigest()})
+
+          controls = {}
+          for name in ("lake-manifest.json", "lakefile.toml", "lean-toolchain", "tools/lean/ci.py", "tools/lean/lean_gate.py"):
+              require(trees[OLD][name] == trees[PROOF][name] and trees[PROOF][name][:2] == ("100644", "blob"), "Public configuration object differs")
+              controls[name] = trees[PROOF][name][2]
+
+          report = {
+              "historical_artifact_id": artifact["id"], "historical_attempt": run["run_attempt"],
+              "historical_run": run["id"], "historical_source": OLD, "historical_zip_bytes": artifact["size_in_bytes"],
+              "historical_zip_sha256": artifact["digest"][7:],
+              "native_source_dependency_map": "/tmp/jain-6c82-build/project-closure.json",
+              "proof_source": PROOF, "sources": sources,
+              "status": "source-preservation-only-not-cache-or-proof-acceptance",
+              "unchanged_controls": controls, "unchanged_existing_project_module_count": len(sources)}
+          raw_report = (json.dumps(report, indent=2, sort_keys=True) + "\n").encode()
+          require(len(report) == 12 and len(sources) == 1799 and len(controls) == 5, "Reconstructed schema differs")
+          require(len(raw_report) == 534265 and hashlib.sha256(raw_report).hexdigest() == EXPECTED_JSON,
+                  "Exact public JSON reconstruction does not match the rejected payload's decoded identity")
+          compressed = bytearray(gzip.compress(raw_report, compresslevel=9, mtime=0))
+          # Preserve the public packager's platform marker; no rejected bytes are read.
+          require(public_gzip[:4] == bytes((31, 139, 8, 0)) and public_gzip[4:8] == bytes(4), "Public gzip envelope differs")
+          compressed[9] = public_gzip[9]
+          require(len(compressed) == 147097 and hashlib.sha256(compressed).hexdigest() == EXPECTED_GZIP,
+                  "Exact public gzip reconstruction does not match the rejected payload identity")
+          print(json.dumps({
+              "result": "exact-payload-reconstructed-from-pinned-public-data",
+              "source_rows": len(sources), "control_rows": len(controls), "top_level_fields": len(report),
+              "decoded_bytes": len(raw_report), "decoded_sha256": EXPECTED_JSON,
+              "gzip_bytes": len(compressed), "gzip_sha256": EXPECTED_GZIP,
+              "rejected_payload_read": False, "payload_printed_or_uploaded": False,
+              "proof_execution_acceptance": False}, sort_keys=True))
+          PY
