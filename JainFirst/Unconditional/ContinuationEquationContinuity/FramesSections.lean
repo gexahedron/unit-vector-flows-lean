@@ -98,7 +98,7 @@ theorem exists_uniformFramedSections_natural
         ∀ f v, A.readout (f, v) = baseReadout (f.2, v)) ∧
       ∀ (P : C(Square, D → UnitSphere))
       (_hP : ContMDiffOn 𝓘(ℝ, Point) (sphereProductModel D) ∞ (stripMap P) Floer.closedStrip)
-      (_h₀ : ∀ s, P (s, chordStart) ∈ range j₀) (_h₁ : ∀ s, P (s, chordFinish) ∈ range j₁)
+      (h₀ : ∀ s, P (s, chordStart) ∈ range j₀) (h₁ : ∀ s, P (s, chordFinish) ∈ range j₁)
       (Fr : CobordismFixedBoundaryAmbientFrame (cobordismFixedBoundary_sphereProductInclusion D) P),
       (∀ q, cobordismFixedBoundaryFeature (cobordismFixedBoundary_sphereProductInclusion D) P
         Fr.matrix q ∈ KF) →
@@ -115,7 +115,8 @@ theorem exists_uniformFramedSections_natural
         (fun _ ↦ cobordismFixedBoundary_embeddingBrane j₀)
         (fun _ ↦ cobordismFixedBoundary_embeddingBrane j₁) input output A P,
         W.features = ℓ.prodMk (cobordismFixedBoundaryFeature
-          (cobordismFixedBoundary_sphereProductInclusion D) P Fr.matrix) := by
+          (cobordismFixedBoundary_sphereProductInclusion D) P Fr.matrix) ∧
+        W.planes = cobordismFixedBoundaryTracePlanes j₀ j₁ P Fr.frame h₀ h₁ := by
   let incl := cobordismFixedBoundary_sphereProductInclusion D
   -- the uniform compact tube
   obtain ⟨rT, readout, hrT, hro, hNatural, hroKF, hTube⟩ :=
@@ -332,7 +333,7 @@ theorem exists_uniformFramedSections_natural
     (fun x hx s v ↦ hSideTang.1 x hx (hBall x hx) s v)
     (fun x hx s v ↦ hSideTang.2 x hx (hBall x hx) s v)
     χc hχMem hχ (fun z hz x hx ↦ hRead z hz x (by rw [hRad]; exact hx))
-    bg hbgKJ hbg hBgSmooth hGK hFK offset hOff hLowFib hUpFib, rfl⟩
+    bg hbgKJ hbg hBgSmooth hGK hFK offset hOff hLowFib hUpFib, rfl, rfl⟩
 
 
 end JainFirst.Unconditional.ContinuationEquationContinuity

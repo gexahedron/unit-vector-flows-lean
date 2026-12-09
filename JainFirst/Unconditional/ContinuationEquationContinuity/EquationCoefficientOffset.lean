@@ -38,6 +38,7 @@ def centreCoefficient (F : Z × E → E) (U : Set Z) (r : ℝ)
   boundedOpenComposition F (U ×ˢ ball (0 : E) r) hF
     (fiberFeatureBackground (V := E) (background q))
 
+omit [TopologicalSpace Q] in
 theorem centreCoefficient_apply (F : Z × E → E) (U : Set Z) {r : ℝ}
     (hF : ContinuousOn F (U ×ˢ ball (0 : E) r))
     (background : Q → Point →ᵇ Z) (q : Q)
@@ -82,6 +83,9 @@ theorem continuousOn_coefficientOffset (δ : ℝ) {K : Set Point} (hK : IsCompac
     rw [hExact q hq z]
     exact hSupport q hq z hz hzK
   · intro q hq
-    exact (hOffset q hq).trans (Eventually.of_forall fun z ↦ by rw [hExact q hq z])
+    exact (hOffset q hq).trans (Eventually.of_forall fun z ↦ by
+      change Real.exp (δ * |z.1|) • F (background q z, 0) =
+        Real.exp (δ * |z.1|) • f q z
+      rw [hExact q hq z])
 
 end JainFirst.Unconditional.ContinuationEquationContinuity

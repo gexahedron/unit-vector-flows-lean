@@ -23,6 +23,7 @@ namespace JainFirst.Unconditional.ContinuationEquationContinuity
 
 open JainFirst.Analysis JainFirst.Floer JainFirst.NativeInterface.V2
 open JainFirst.Unconditional.ContinuationBreakingFrames
+open JainFirst.Unconditional.ContinuationBreakingPreglue
 
 set_option autoImplicit false
 set_option Elab.async false

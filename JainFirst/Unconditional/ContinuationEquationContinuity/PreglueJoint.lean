@@ -54,7 +54,7 @@ theorem continuousOn_chartPreglue_varying
     ψ.continuousOn.comp (hv.mono hsub) fun p hp ↦ (hneck p hp.1 hp.2).2.1
   have hw : ContinuousOn
       (fun p ↦ preglue (fun _ ↦ 0) (ψ ∘ u) (ψ ∘ v) (R p) (z p)) neck := by
-  have hc := (contDiff_pregluingCutoff (n := 0)).continuous
+    have hc := (contDiff_pregluingCutoff (n := 0)).continuous
     have h := (hc.comp_continuousOn (hs.mono hsub)).smul huψ |>.add
       ((hc.comp_continuousOn (hs.mono hsub).neg).smul hvψ)
     simpa only [preglue, comp_apply, sub_zero, zero_add] using h
