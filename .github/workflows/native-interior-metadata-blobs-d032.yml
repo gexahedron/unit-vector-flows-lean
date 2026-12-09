@@ -1,0 +1,54 @@
+name: Reproduce accepted native interior metadata blobs d032
+
+on:
+  push:
+    branches: [codex/native-interior-publication-d032]
+    paths:
+      - '.github/workflows/native-interior-metadata-blobs-d032.yml'
+      - 'tools/lean/native_interior_metadata_blobs_d032.py'
+      - 'ci/lean/native-interior-metadata-blobs-d032.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: native-interior-metadata-blobs-d032
+  cancel-in-progress: false
+
+jobs:
+  reproduce-and-upload-blobs:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/native-interior-publication-d032'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/native-interior-metadata-blobs-d032.yml
+            /tools/lean/native_interior_metadata_blobs_d032.py
+            /ci/lean/native-interior-metadata-blobs-d032.json
+            /docs/validation/native-interior-charts-d032/*.md
+            /docs/validation/native-interior-charts-d032/*.json
+            /docs/validation/native-interior-charts-d032/*.py
+            /blueprint/evidence/native-interior-charts-d032/acceptance.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reproduce the exact accepted bytes, verify preservation, and create five blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean/native_interior_metadata_blobs_d032.py
+      - name: Retain the narrow publication and preservation receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-metadata-blobs-d032-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/native-interior-metadata-blobs-d032/receipt.json
+            ${{ runner.temp }}/native-interior-metadata-blobs-d032/preservation.json
+          if-no-files-found: warn
+          retention-days: 30

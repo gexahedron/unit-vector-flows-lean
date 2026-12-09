@@ -17,39 +17,49 @@ of the inherited analytic or topological proofs.
 
 ## Current status
 
-The action remains **Open** and PR #160 remains draft while independent
-mathematical and original-contract acceptance is completed. Corrected hosted
-run `48373133683/1` has now succeeded: all eighteen implementation roots and
-`AuditD032` passed fresh checks with warnings treated as errors. The separate
-actual-record review verified all 114 physical compiler companions, all 42
-owned-import edges and 1,178 input-hash bindings, with stable inputs and no
-cross-root conflicts. Every implementation log is empty; the complete audit
-log is retained and matches its original receipt.
+The original supplied-data interior-stratum theorem has passed independent
+compiler, actual mathematical, exhaustive-audit, original-contract and
+publication-materialization review. Its publication status is **Conditional**:
+the separately owned common compactness-selection construction remains Open,
+and the full original retained-selection premise is stated explicitly. All
+seven original prerequisite arrows, the original statement and original
+assumptions are preserved.
 
-The authenticated original artifact is `16327771620`, 11,379,747 bytes,
-SHA256 `5682c8cc91fc38fb4d98608f803addcac1b4462bfecb44eac92a42d166584040`.
-Its actual checked PR integration is
-`a00ab7760efa6ae715e366a0757c2ba2f44e5018`, with base
-`53cb74c56ca869acc0db338fcf8856d998e4b278` and fixed contribution head
-`e0c40ba3bd9495f53750c074550e77c5d20307a0`. Later source integrations are
-recorded separately and do not relabel that compiler execution.
+Corrected hosted run `48373133683/1` succeeded for all eighteen implementation
+roots and `AuditD032`, using fresh checks with warnings treated as errors.
+Independent receipt review verified 114 physical compiler companions, all 42
+owned-import edges and 1,178 input-hash bindings, with stable inputs and zero
+cross-root conflicts. All 48 actual public types and 18 complete bodies were
+read. The complete audit covers 252 declarations, including 157 private and
+95 exported declarations, across 18 implementation origins, with only
+`propext`, `Classical.choice` and `Quot.sound` recursively used.
 
-The exact original ZIP is preserved in two ordered parts under
-`blueprint/evidence/native-interior-charts-d032/scoped-success-48373133683-1/`,
-together with the provider identities, complete raw compiler records, full
-emitted public types and contract bodies, origin/declaration audit and
-receiver receipts. Hosted receiver `48386369414/2` and the separate local
-verification produced identical fourteen readable payloads. Their reports
-differ only in hashes of separately captured provider metadata, both retained.
-The mathematical review of those actual statements and bodies remains a
-separate acceptance gate.
+The [actual mathematical review](actual-mathematical-review-d032.md) and
+[completed original-contract acceptance](actual-original-contract-acceptance-d032.md)
+state the exact accepted scope and remaining common-selection dependency.
+No mathematical mismatch or manuscript correction was found for this action.
+The 17 inherited implementation modules remain unchanged and credited.
 
-The earlier four fully reviewed local roots, early BaseForward compiler pass,
-interrupted batches and failed audit-kind attempts are retained below as their
-original historical checkpoints. They are superseded for full owned-root
-compiler coverage by the successful hosted run, without changing any original
-record. The separately owned common compactness-selection action in PR #151
-remains Open, and all seven original prerequisites remain unchanged.
+The original artifact is `16327771620`, 11,379,747 bytes, SHA256
+`5682c8cc91fc38fb4d98608f803addcac1b4462bfecb44eac92a42d166584040`.
+Its actual checked integration is `a00ab7760efa6ae715e366a0757c2ba2f44e5018`,
+with base `53cb74c56ca869acc0db338fcf8856d998e4b278` and fixed contribution
+head `e0c40ba3bd9495f53750c074550e77c5d20307a0`. Later source integrations
+retain all 3,446 project-source bytes and are recorded separately from that
+compiler execution.
+
+The exact original ZIP and complete readable records are durable at
+`50c24c40ff53e54f04e15dab9b662c443c7c693a` under
+`blueprint/evidence/native-interior-charts-d032/scoped-success-48373133683-1/`.
+The two ordered ZIP parts reconstruct the original bytes exactly. Hosted
+receiver `48386369414/2` and the separate local verification have identical
+fourteen readable payloads. Both provider captures and their precisely
+explained metadata projection/formatting differences are retained.
+
+The earlier standalone local successes, partial and interrupted batches, and
+failed audit-kind attempts remain their original historical checkpoints below.
+They supply none of the missing roots in the final acceptance: all nineteen
+fresh receipts come from the single successful authenticated execution.
 
 ## Original contract
 
