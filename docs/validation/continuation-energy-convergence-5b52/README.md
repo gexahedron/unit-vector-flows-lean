@@ -1,0 +1,61 @@
+# Continuation recovery energy convergence
+
+Claim: [#194](https://github.com/gexahedron/unit-vector-flows-lean/issues/194).
+Action: `continuation-maps--breaking-energy-convergence`.
+Baseline: `a288d3696904c763b280d842895a7d1d955650ad`.
+Branch: `codex/continuation-energy-convergence-20261209-5b52`.
+
+## Original contract
+
+For every allowed breaking, the energies of the literal native recoveries of
+the same retained coherent continuation correction family tend to the sum of
+the continuation component energy and the autonomous end component energy.
+The original positive weight, full endpoint paths, frames, phase, complete
+coordinate region and states remain fixed. Only neck thresholds may increase.
+Both breaking signs, both moving directions and all nine original paper
+constructors must be covered.
+
+The five original prerequisites are unchanged:
+
+- `continuation-maps--breaking-finite-energy`
+- `continuation-maps--breaking-physical-jets`
+- `capped-weights--continuation-coherent-class-addition`
+- `continuation-energy-identity`
+- `continuation-energy-identity--end-limits`
+
+## Mathematical review and chosen route
+
+The cited absolute native class-area formula requires fixed Lagrangian labels
+and constant asymptotic chord paths. Its hypotheses do not cover the full
+original continuation contract. In the moving comparison, the coefficient
+lower label contains the entire planar factor, and its symplectic restriction
+does not vanish. Coefficient-class equality alone therefore cannot discard the
+planar boundary contribution. This is a limitation of that prospective
+formalization route, not a counterexample to the manuscript statement.
+
+The direct analytic route uses the original positive weighted W1,4 correction
+norm. Holder's inequality with the inverse exponential weight gives quantitative
+unweighted L2 control of the correction value and derivative. The fixed smooth
+readout and compact feature set give a uniform bound for the difference between
+the corrected and preglued ambient longitudinal velocities. Exact end collars
+and the original preglue formulas then reduce energy convergence to the two
+component energies and exponentially small splice errors. The preglue is
+off shell: the comparison uses the tame quadratic longitudinal density, which
+equals the physical energy density only for maps satisfying the equation.
+
+A separate actual-curvature integral convergence lemma is also recorded. It
+uses the finite support of the original cylindrical curvature and locally
+uniform convergence of the unshifted central maps, without a compact-target
+or energy-convergence assumption.
+
+## Acceptance status
+
+Research in progress. No blueprint status is changed by this checkpoint.
+New source files are proof candidates until their exact compiler receipts,
+complete actual-origin/type/recursive-axiom audit and independent original
+contract/evidence reviews are recorded here. Existing source-qualified Linux
+caches are reused; every owned implementation and audit root must be freshly
+checked with warnings treated as errors.
+
+The remaining root is the original all-nine-constructor paper energy
+convergence consumer. No full action acceptance is claimed.
