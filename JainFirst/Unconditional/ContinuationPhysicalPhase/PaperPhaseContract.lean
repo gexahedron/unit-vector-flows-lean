@@ -149,4 +149,182 @@ structure OriginalPhysicalPhaseSlice
 
 end Generic
 
+section SignedCompact
+
+variable {D : Type} [Fintype D]
+  {form : SmoothTwoForm (sphereProductModel D) (D → UnitSphere)}
+  {K : ContinuationData form} {lower upper : ChordInterval → Set (D → UnitSphere)}
+  {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel D) (D → UnitSphere)}
+  {δ : ℝ} {P : StripData form} {L₀ L₁ : Set (D → UnitSphere)}
+  {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {x y : HamiltonianChord P L₀ L₁}
+  {C : ChordFlowCoordinates P L₀ L₁ x.val V}
+
+/-- Package the complete negative compact phase output
+inside the supplied original family and its supplied physical reference. -/
+def NegativeCompactPhase.toOriginalPhysicalPhaseSlice
+    {input : C(ChordInterval, D → UnitSphere)}
+    {w : ContinuationStrip K lower upper input x.val}
+    {u : Strip P x y}
+    {T : NegativeCompactFrames lowerBrane upperBrane δ C w u}
+    (F : NegativeCompactPhase T) (hδ : 0 ≤ δ)
+    (hNatural : ClockIndependentDisplacementReadout T.coefficients.readout)
+    (hNative : HasOriginalNativeGauges
+      (fun R : Ici T.start ↦ (T.frames R R.property).tube) hδ) :
+    OriginalPhysicalPhaseSlice u
+      (fun R : Ici T.start ↦ (T.frames R R.property).tube) id hδ where
+  neck := F.neck
+  start_le := F.start_le
+  reference := F.phase
+  covector_smooth := F.phase.physical_covector_smooth
+  covector_compact := F.phase.covector_compact_interior
+  covector_normalized := F.phase.covector_normalized
+  domain_open := F.phase.domain_open
+  phase_continuous := F.phase.phase_continuous
+  component_mem := F.phase.centre_mem
+  component_zero := F.phase.phase_zero
+  functional := F.functional hδ
+  functional_nonzero := F.functional_ne_zero hδ
+  functional_surjective := fun R ↦
+    F.phase.functional_surjective hδ R.val (F.comparison R)
+  kernel_closed_codim_one := F.slice_closed_codim_one hδ
+  whole_region_pullback := fun R x hx ↦ F.pullback hNatural hδ R x hx
+  native_gauges := hNative
+  same_gauge_continuity := by
+    intro R₀ G hG
+    exact F.exists_original_gauge_phase_neighborhood hNatural G hδ hG
+
+/-- Package the complete positive compact phase output
+inside the supplied original family and its supplied physical reference. -/
+def PositiveCompactPhase.toOriginalPhysicalPhaseSlice
+    {output : C(ChordInterval, D → UnitSphere)}
+    {w : ContinuationStrip K lower upper x.val output}
+    {u : Strip P y x}
+    {T : PositiveCompactFrames lowerBrane upperBrane δ C w u}
+    (F : PositiveCompactPhase T) (hδ : 0 ≤ δ)
+    (hNatural : ClockIndependentDisplacementReadout T.coefficients.readout)
+    (hNative : HasOriginalNativeGauges
+      (fun R : Ici T.start ↦ (T.frames R R.property).tube) hδ) :
+    OriginalPhysicalPhaseSlice u
+      (fun R : Ici T.start ↦ (T.frames R R.property).tube) (fun R : ℝ ↦ -R) hδ where
+  neck := F.neck
+  start_le := F.start_le
+  reference := F.phase
+  covector_smooth := F.phase.physical_covector_smooth
+  covector_compact := F.phase.covector_compact_interior
+  covector_normalized := F.phase.covector_normalized
+  domain_open := F.phase.domain_open
+  phase_continuous := F.phase.phase_continuous
+  component_mem := F.phase.centre_mem
+  component_zero := F.phase.phase_zero
+  functional := F.functional hδ
+  functional_nonzero := F.functional_ne_zero hδ
+  functional_surjective := fun R ↦
+    F.phase.functional_surjective hδ (-R.val) (F.comparison R)
+  kernel_closed_codim_one := F.slice_closed_codim_one hδ
+  whole_region_pullback := fun R x hx ↦ F.pullback hNatural hδ R x hx
+  native_gauges := hNative
+  same_gauge_continuity := by
+    intro R₀ G hG
+    exact F.exists_original_gauge_phase_neighborhood hNatural G hδ hG
+
+end SignedCompact
+
+section SignedMoving
+
+variable {D : Type} [Fintype D]
+
+local notation "Plane" => EuclideanSpace ℝ (Fin 2)
+local notation "Target" => CobordismFixedBoundaryAmbient (D → UnitSphere)
+local notation "IM" => (ModelWithCorners.prod
+  (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+    (sphereProductModel D))
+local notation "Fibre" => ((ℂ × (Plane × Plane)) × (D → Plane))
+local notation "Amb" => ((ℂ × (Vec3 × Vec3)) × (D → Vec3))
+local notation "Base" => CobordismFixedBoundaryFeatures Fibre Amb
+
+variable {rW : ℝ} {hrW : 0 < rW} {W : NativeCylindricalTestWindow hrW}
+  {forward : Bool}
+  {form : SmoothTwoForm IM Target}
+  {K : ContinuationData form} {lower upper : ChordInterval → Set Target}
+  {lowerBrane upperBrane : ChordInterval → BraneData IM Target}
+  {δ : ℝ} {P : StripData form} {L₀ L₁ : Set Target}
+  {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {x y : HamiltonianChord P L₀ L₁}
+  {C : ChordFlowCoordinates P L₀ L₁ x.val V}
+
+/-- Package the complete negative moving phase output
+inside the supplied original family and its supplied physical reference. -/
+def NegativeMovingPhase.toOriginalPhysicalPhaseSlice
+    {input : C(ChordInterval, Target)}
+    {w : ContinuationStrip K lower upper input x.val}
+    {u : Strip P x y}
+    {T : NegativeMovingFrames W forward lowerBrane upperBrane δ C w u}
+    (F : NegativeMovingPhase T) (hδ : 0 ≤ δ)
+    (hNatural : ∀ (f g : Base) (v w : Fibre),
+      f.1 = g.1 → f.2.1 = g.2.1 → f.2.2 v = g.2.2 w →
+        T.baseReadout (f, v) = T.baseReadout (g, w))
+    (hNative : HasOriginalNativeGauges
+      (fun R : Ici T.start ↦ (T.frames R R.property).tube) hδ) :
+    OriginalPhysicalPhaseSlice u
+      (fun R : Ici T.start ↦ (T.frames R R.property).tube) id hδ where
+  neck := F.neck
+  start_le := F.start_le
+  reference := F.phase
+  covector_smooth := F.phase.physical_covector_smooth
+  covector_compact := F.phase.covector_compact_interior
+  covector_normalized := F.phase.covector_normalized
+  domain_open := F.phase.domain_open
+  phase_continuous := F.phase.phase_continuous
+  component_mem := F.phase.centre_mem
+  component_zero := F.phase.phase_zero
+  functional := F.functional hδ
+  functional_nonzero := F.functional_nonzero hδ
+  functional_surjective := fun R ↦
+    F.phase.functional_surjective hδ R.val (F.alignment R)
+  kernel_closed_codim_one := F.kernel_closed_codim_one hδ
+  whole_region_pullback := fun R x hx ↦ F.pullback hNatural hδ R x hx
+  native_gauges := hNative
+  same_gauge_continuity := by
+    intro R₀ G hG
+    exact F.exists_original_gauge_phase_neighborhood hNatural G hδ hG
+
+/-- Package the complete positive moving phase output
+inside the supplied original family and its supplied physical reference. -/
+def PositiveMovingPhase.toOriginalPhysicalPhaseSlice
+    {output : C(ChordInterval, Target)}
+    {w : ContinuationStrip K lower upper x.val output}
+    {u : Strip P y x}
+    {T : PositiveMovingFrames W forward lowerBrane upperBrane δ C w u}
+    (F : PositiveMovingPhase T) (hδ : 0 ≤ δ)
+    (hNatural : ∀ (f g : Base) (v w : Fibre),
+      f.1 = g.1 → f.2.1 = g.2.1 → f.2.2 v = g.2.2 w →
+        T.baseReadout (f, v) = T.baseReadout (g, w))
+    (hNative : HasOriginalNativeGauges
+      (fun R : Ici T.start ↦ (T.frames R R.property).tube) hδ) :
+    OriginalPhysicalPhaseSlice u
+      (fun R : Ici T.start ↦ (T.frames R R.property).tube) (fun R : ℝ ↦ -R) hδ where
+  neck := F.neck
+  start_le := F.start_le
+  reference := F.phase
+  covector_smooth := F.phase.physical_covector_smooth
+  covector_compact := F.phase.covector_compact_interior
+  covector_normalized := F.phase.covector_normalized
+  domain_open := F.phase.domain_open
+  phase_continuous := F.phase.phase_continuous
+  component_mem := F.phase.centre_mem
+  component_zero := F.phase.phase_zero
+  functional := F.functional hδ
+  functional_nonzero := F.functional_nonzero hδ
+  functional_surjective := fun R ↦
+    F.phase.functional_surjective hδ (-R.val) (F.alignment R)
+  kernel_closed_codim_one := F.kernel_closed_codim_one hδ
+  whole_region_pullback := fun R x hx ↦ F.pullback hNatural hδ R x hx
+  native_gauges := hNative
+  same_gauge_continuity := by
+    intro R₀ G hG
+    exact F.exists_original_gauge_phase_neighborhood hNatural G hδ hG
+
+end SignedMoving
+
 end JainFirst.Unconditional.ContinuationPhysicalPhase
