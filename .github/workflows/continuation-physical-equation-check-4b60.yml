@@ -1,0 +1,114 @@
+name: Continuation physical equation 4b60
+
+on:
+  push:
+    branches: [codex/continuation-physical-equation-20261209-4b60]
+    paths:
+      - 'JainFirst/Unconditional/ContinuationPhysicalEquation/**'
+      - 'ci/lean/contributions/continuation-physical-equation-20261209-4b60.json'
+      - 'tools/lean/continuation_physical_equation_check_4b60.py'
+      - '.github/workflows/continuation-physical-equation-check-4b60.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-physical-equation-check-4b60-${{ github.ref }}-portable-v1
+  cancel-in-progress: false
+
+jobs:
+  scoped-proof-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 270
+    env:
+      CONTRIBUTION: ci/lean/contributions/continuation-physical-equation-20261209-4b60.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check path and original source rejection cases
+        run: python3 tools/lean/continuation_physical_equation_check_4b60.py self-test
+      - name: Reserve swap for the serialized proof worker
+        shell: bash
+        run: |
+          free -h
+          test ! -e /mnt/jain-physical-equation-swap-4b60
+          sudo fallocate -l 8G /mnt/jain-physical-equation-swap-4b60
+          sudo chmod 600 /mnt/jain-physical-equation-swap-4b60
+          sudo mkswap /mnt/jain-physical-equation-swap-4b60
+          sudo swapon /mnt/jain-physical-equation-swap-4b60
+          free -h
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Compute the standard compatible cache key
+        id: cache-key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Restore standard external incremental artifacts
+        id: external-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-physical-equation-4b60-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: |
+            lean-v1-${{ steps.cache-key.outputs.key }}-
+      - name: Restore this lane's source-qualified dependency progress
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-physical-equation-dependency-progress-4b60
+          key: physical-equation-dependencies-4b60-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: |
+            physical-equation-dependencies-4b60-v1-${{ steps.cache-key.outputs.key }}-
+      - name: Restore locked packages and official mathlib cache
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Qualify original checkpoint, replay missing dependencies, check every owned root freshly
+        id: build
+        timeout-minutes: 210
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORED_ACTIONS_CACHE_KEY: ${{ steps.external-cache.outputs.cache-matched-key }}
+        run: python3 tools/lean/continuation_physical_equation_check_4b60.py run --contribution "$CONTRIBUTION"
+      - name: Package complete bounded owned evidence and dependency qualification
+        id: evidence
+        if: always() && steps.build.outcome != 'skipped'
+        run: python3 tools/lean/continuation_physical_equation_check_4b60.py pack --contribution "$CONTRIBUTION"
+      - name: Upload source, outputs, receipts, qualification and logs
+        if: always() && steps.evidence.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-physical-equation-check-4b60-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .lean-ci-physical-equation-evidence-4b60/evidence.tar.gz
+            .lean-ci-physical-equation-evidence-4b60/evidence.sha256
+            .lean-ci-physical-equation-evidence-4b60/manifest.json
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Preserve successful source-qualified dependency progress
+        if: always() && steps.cache-key.outcome == 'success' && steps.build.outcome != 'skipped'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-physical-equation-dependency-progress-4b60
+          key: physical-equation-dependencies-4b60-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}
+      - name: Preserve compatible external package progress
+        if: always() && steps.cache-key.outcome == 'success' && steps.build.outcome != 'skipped'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-physical-equation-4b60-${{ github.sha }}-${{ github.run_attempt }}
