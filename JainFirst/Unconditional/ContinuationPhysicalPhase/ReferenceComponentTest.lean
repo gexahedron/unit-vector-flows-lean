@@ -29,6 +29,7 @@ set_option maxHeartbeats 4200000
 
 local notation "Point" => (ℝ × ℝ)
 local notation "IP" => 𝓘(ℝ, Point)
+local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
 /-- The fixed bounded physical component window, chosen before the
 reference neck and every subsequent neck. -/
@@ -134,8 +135,9 @@ theorem contMDiffOn_referencePhaseCovector
     ContMDiffOn IP (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞
       (fun z ↦ (⟨stripMap u.map z, referencePhaseCovector S q J z⟩ : CotangentBundle I M))
       openStrip :=
-  contMDiffOn_cutoff_reference_covector S i u hU hUi q hq hqi hcentre
-    (fun _ ↦ J.covector) contDiffOn_const J.cutoff J.smooth hJU
+  (contMDiffOn_cutoff_reference_covector S i u hU hUi q hq hqi hcentre
+    (fun _ ↦ J.covector) contDiffOn_const J.cutoff J.smooth hJU).mono
+      (fun _ hz ↦ Ioo_subset_Icc_self hz)
 
 include i in
 /-- The original normalization is accompanied by full intrinsic
