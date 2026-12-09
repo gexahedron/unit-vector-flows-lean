@@ -19,13 +19,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      JAIN_TRANSPORT_DIR: ${{ runner.temp }}/jain-autonomous-weights-6c82
+      JAIN_TRANSPORT_DIR: /tmp/jain-autonomous-weights-6c82
     steps:
       - name: Sparse checkout of frozen transport and exact proof sources
         uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |

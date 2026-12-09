@@ -29,6 +29,8 @@ REPOSITORY_ID = 1477884363
 BRANCH = 'evidence/autonomous-weights-6c82-transport'
 PROOF_HEAD = '3f924377866a9811ab9d4de8891e681ade14f1e9'
 PROOF_TREE = '28415ab9f9a51f686b663083dd50f5c21f20afc2'
+PUBLISHED_TRANSPORT_HEAD = '156535eded6eb50c65e7379688cd0ccb573b4da0'
+PUBLISHED_TRANSPORT_TREE = 'd3a9e67792aaf2a72314e18f04a246c22a2508f4'
 RUN, JOB, ATTEMPT = 48190535899, 147916863844, 1
 WORKFLOW_ID = 444060126
 ORIGINAL_WORKFLOW = '.github/workflows/lean-ci.yml'
@@ -199,6 +201,9 @@ def validate_jobs(value):
 def verify_sources(manifest_path):
     data = read_json(manifest_path)
     require(data['source_base'] == PROOF_HEAD and data['source_tree'] == PROOF_TREE
+            and data['transport_parent'] == PUBLISHED_TRANSPORT_HEAD
+            and data['transport_parent_tree'] == PUBLISHED_TRANSPORT_TREE
+            and data['transport_ancestry'] == [PUBLISHED_TRANSPORT_HEAD, PROOF_HEAD]
             and data['original_run'] == RUN and data['original_attempt'] == ATTEMPT
             and data['original_job'] == JOB and data['transport_branch'] == BRANCH,
             'Transport source manifest identity mismatch')
@@ -213,7 +218,11 @@ def verify_sources(manifest_path):
     require(checked_head == os.environ.get('GITHUB_SHA'), 'Sparse checkout differs from transport push commit')
     # Only git object/byte inspection. No source is executed or compiled here.
     parent = subprocess.check_output(['git', 'rev-parse', 'HEAD^'], cwd=ROOT, text=True).strip()
-    require(parent == PROOF_HEAD, 'Frozen transport commit must be a direct child of the designated proof head')
+    grandparent = subprocess.check_output(['git', 'rev-parse', 'HEAD^^'], cwd=ROOT, text=True).strip()
+    parent_tree = subprocess.check_output(['git', 'rev-parse', parent + '^{tree}'], cwd=ROOT, text=True).strip()
+    require(parent == PUBLISHED_TRANSPORT_HEAD and grandparent == PROOF_HEAD
+            and parent_tree == PUBLISHED_TRANSPORT_TREE,
+            'Frozen transport update must have the exact published parent and designated proof grandparent')
     for name, value in data['original_files'].items():
         committed = subprocess.check_output(['git', 'show', PROOF_HEAD + ':' + name], cwd=ROOT)
         require(hashlib.sha256(committed).hexdigest() == value, 'Original source is not pinned to the designated git object: ' + name)
