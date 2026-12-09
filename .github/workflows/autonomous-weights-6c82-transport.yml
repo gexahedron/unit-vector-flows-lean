@@ -1,0 +1,74 @@
+name: Autonomous weights evidence transport 6c82
+
+on:
+  push:
+    branches:
+      - evidence/autonomous-weights-6c82-transport
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: autonomous-weights-6c82-transport-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  transport:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      JAIN_TRANSPORT_DIR: ${{ runner.temp }}/jain-autonomous-weights-6c82
+    steps:
+      - name: Sparse checkout of frozen transport and exact proof sources
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/autonomous-weights-6c82-transport.yml
+            /.github/workflows/lean-ci.yml
+            /tools/lean/autonomous_weights_transport_6c82.py
+            /tools/lean/autonomous_weights_selective_transport_6c82.py
+            /tools/lean/autonomous_weights_evidence_review_6c82.py
+            /tools/lean/autonomous_weights_transport_manifest_6c82.json
+            /tools/lean/ci.py
+            /tools/lean/lean_gate.py
+            /lean-toolchain
+            /lakefile.toml
+            /lake-manifest.json
+            /ci/lean/contributions/autonomous-continuation-weights-6c82.json
+            /JainFirst/Unconditional/CylindricalAutonomousContinuationWeights/UpperTransport.lean
+            /JainFirst/Unconditional/CylindricalAutonomousContinuationWeights/View.lean
+            /JainFirst/Unconditional/CylindricalAutonomousContinuationWeights/Class.lean
+            /JainFirst/Unconditional/CylindricalAutonomousContinuationWeights/Evaluation.lean
+            /JainFirst/Unconditional/CylindricalAutonomousContinuationWeights/Retained.lean
+            /JainFirst/Unconditional/AutonomousContinuationWeights/Matrix.lean
+            /JainFirst/Unconditional/AutonomousContinuationWeights/Consumer.lean
+            /JainFirst/Unconditional/AutonomousContinuationWeights/Audit.lean
+            /blueprint/evidence/autonomous-continuation-weights-6c82/original-action.json
+            /blueprint/evidence/autonomous-continuation-weights-6c82/source-provenance.json
+            /blueprint/evidence/autonomous-continuation-weights-6c82/source-review.md
+      - name: Await original attempt and transport authenticated raw evidence
+        env:
+          JAIN_TRANSPORT_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/lean/autonomous_weights_transport_6c82.py \
+            --output "$JAIN_TRANSPORT_DIR" \
+            --manifest tools/lean/autonomous_weights_transport_manifest_6c82.json
+      - name: Upload compact packet and original-run diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: autonomous-weights-6c82-transport-${{ github.run_attempt }}
+          path: |
+            ${{ env.JAIN_TRANSPORT_DIR }}/packet.tar.gz
+            ${{ env.JAIN_TRANSPORT_DIR }}/packet.transport-receipt.json
+            ${{ env.JAIN_TRANSPORT_DIR }}/transport-report.json
+            ${{ env.JAIN_TRANSPORT_DIR }}/primary/
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
