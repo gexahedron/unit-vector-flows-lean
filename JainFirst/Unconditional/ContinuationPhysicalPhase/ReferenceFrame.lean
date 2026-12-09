@@ -34,6 +34,7 @@ set_option maxHeartbeats 4200000
 
 local notation "Point" => (ℝ × ℝ)
 local notation "IP" => 𝓘(ℝ, Point)
+local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
 private theorem reference_isOpen_openStrip : IsOpen openStrip :=
   isOpen_Ioo.preimage continuous_snd
@@ -66,8 +67,15 @@ theorem contDiffOn_referenceTubeAmbientVertical :
   have hd : ContDiffOn ℝ ∞
       (fun p : Point × E ↦ fderiv ℝ (fun x : E ↦ i (S.tube (p.1, x))) p.2)
       (openStrip ×ˢ ball 0 S.radius) := by
-    simpa using ContDiffOn.fderiv_right (f := fun z x ↦ i (S.tube (z, x)))
-      (n := ∞) isOpen_ball (by simpa [Function.uncurry] using ht)
+    refine ContDiffOn.fderiv_right (f := fun z x ↦ i (S.tube (z, x)))
+      (n := ∞) isOpen_ball ?_
+    have he : (Function.uncurry (fun z x ↦ i (S.tube (z, x))) : Point × E → A) =
+        (fun p ↦ i (S.tube p)) := by
+      funext p
+      rcases p with ⟨z, x⟩
+      rfl
+    rw [he]
+    simpa using ht
   exact hd.comp (contDiffOn_id.prodMk contDiffOn_const)
     (fun z hz ↦ ⟨hz, mem_ball_self S.radius_pos⟩)
 
@@ -90,8 +98,16 @@ theorem referenceTubeAmbientVertical_apply {z : Point} (hz : z ∈ openStrip) (v
     have hv : S.value 0 ⟨z, reference_openStrip_subset_closedStrip hz⟩ = (0 : E) :=
       congrArg (fun f : C₀(ClosedStripDomain, E) ↦
         f ⟨z, reference_openStrip_subset_closedStrip hz⟩) S.value.map_zero
-    erw [hv] at h
-    exact h
+    let F (a : E) : E ≃L[ℝ] E :=
+      if ha : a ∈ ball 0 S.radius then S.tube_frame z a ha else ContinuousLinearEquiv.refl ℝ E
+    have hF (a : E) (ha : a ∈ ball 0 S.radius) :
+        F a = (S.tube_frame z a ha : E ≃L[ℝ] E) := by
+      simp only [F, dif_pos ha]
+    calc
+      (S.frame 0 z : E ≃L[ℝ] E) = F (S.value 0 ⟨z, reference_openStrip_subset_closedStrip hz⟩) :=
+        h.trans (hF _ (S.value_ball S.zero_mem_region _)).symm
+      _ = F 0 := congrArg F hv
+      _ = S.tube_frame z 0 hball := hF 0 hball
   have hd := mfderiv_comp_apply (0 : E) (i.contMDiff.mdifferentiableAt (by simp)) hf v
   rw [mfderiv_eq_fderiv] at hd
   change referenceTubeAmbientVertical S i z v =
