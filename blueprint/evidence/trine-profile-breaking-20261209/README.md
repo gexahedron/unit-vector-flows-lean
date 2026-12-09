@@ -52,3 +52,8 @@ records the older main fallback checkpoint and all source/run identities.
 This source publication launches no Linux build and changes no blueprint status,
 dependency, layout, header or manuscript. Selection proof acceptance remains
 separate from this contribution.
+
+Exact recovered proof source: `6a711deac4be654b98880130b318552004719051`.
+The draft-PR documentation head uses `[skip ci]` to defer automatic Linux work
+until the reviewed portable checkpoint is available. The final acceptance build
+must be deliberately launched with its own six-root manifest and fresh checks.
