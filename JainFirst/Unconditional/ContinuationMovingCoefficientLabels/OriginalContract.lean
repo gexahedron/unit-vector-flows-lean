@@ -87,7 +87,7 @@ local notation "Low" => movingCoefficientLower G edge hRef upper hUpper a
 local notation "High" => JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s)
 local notation "Labels" =>
   commonLabels G edge (movingCoefficientHeightImage hRef upper hUpper a) hR s
-local notation "Track" prof =>
+local notation "Track" prof:max =>
   cobordismFixedBoundaryLower prof
     (compactSupport edge (originalMovedLower G hRef upper hUpper a))
 
@@ -213,17 +213,17 @@ local notation "Low" => movingCoefficientLower G edge hRef upper hUpper a
 local notation "High" => JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s)
 local notation "KTrack" => Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack
   G edge hRef upper hUpper (NativeCylindricalAdmissible.bufferedWindow W) a forward
-local notation "HTrack" T => Pairwise.NativeRelativeContinuationMoving.lowerTrack
+local notation "HTrack" T:max => Pairwise.NativeRelativeContinuationMoving.lowerTrack
   G edge hRef upper hUpper (NativeCylindricalAdmissible.bufferedWindow W) a forward T
-local notation "HData" T c => Pairwise.NativeRelativeContinuationMoving.selectedData
+local notation "HData" T:max c:max => Pairwise.NativeRelativeContinuationMoving.selectedData
   hQ W Kfirst Ksecond bfirst bsecond T c
 
 -- These are exactly the bodies of retainedK_coefficientView and
 -- retainedH_coefficientView in Paper.lean, with the same data and parameters.
-local notation "KView" c u => movingStripCoefficientView
+local notation "KView" c:max u:max => movingStripCoefficientView
   (A := Kfirst.family.data c) G edge hRef upper hUpper hR
   (NativeCylindricalAdmissible.bufferedWindow W) s a forward u
-local notation "HView" T c u => relativeStripCoefficientView
+local notation "HView" T:max c:max u:max => relativeStripCoefficientView
   (A := HData T c) G edge hRef upper hUpper hR
   (NativeCylindricalAdmissible.bufferedWindow W) s a forward T u
 
