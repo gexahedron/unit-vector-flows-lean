@@ -181,6 +181,29 @@ theorem nonempty_paperFiniteCorrections (ordinaryAxes : Dart E → Vec3) {ε : �
   exact paperOriginalFrame_residual hQ W ordinaryAxes F aL hWeight
     (selected i).1 (T (selected i).1) (selected i).2
 
+/-- Apply the producer to every representative in the entire supplied
+allowed original carrier. The carrier action supplies its finiteness;
+using its subtype and canonical inclusion makes coverage of the whole
+carrier literal. There is no separate sampling or coverage premise. -/
+theorem nonempty_wholePaperCarrierCorrections (ordinaryAxes : Dart E → Vec3) {ε : ℝ}
+    (F : TrineAmbient.TrineKleinHilbertHeightFamily ε) (aL : Λ) {δ : ℝ}
+    (hWeight : OriginalPacketCylindricalWeight hQ W ordinaryAxes F aL δ)
+    (T : ∀ problem, RetainedPaperFrames hQ W ordinaryAxes F aL δ problem)
+    (allowed : Set (AllPaperBreakingIndex hQ W ordinaryAxes F aL δ T))
+    (hfinite : allowed.Finite)
+    (phase : ∀ i : allowed, ∀ q : Ici
+      (selectedPaperOriginalFrames hQ W ordinaryAxes F aL δ T (fun b : allowed ↦ b.val) i).frames.start,
+      framedSource (selectedPaperOriginalFrames hQ W ordinaryAxes F aL δ T (fun b : allowed ↦ b.val) i).frames q
+        →L[ℝ] ℝ)
+    (A : ∀ i : allowed, FramedSliceInverse
+      (selectedPaperOriginalFrames hQ W ordinaryAxes F aL δ T (fun b : allowed ↦ b.val) i).frames (phase i)) :
+    Nonempty (FiniteFramedCorrections
+      (fun i ↦ (selectedPaperOriginalFrames hQ W ordinaryAxes F aL δ T (fun b : allowed ↦ b.val) i).frames)
+      phase A hWeight.1.1.1.le) := by
+  letI : Fintype allowed := hfinite.fintype
+  exact nonempty_paperFiniteCorrections hQ W ordinaryAxes F aL hWeight T
+    (fun b : allowed ↦ b.val) phase A
+
 end Paper
 
 end JainFirst.Unconditional.ContinuationCoherentCorrections

@@ -1,22 +1,49 @@
-# Coherent continuation corrections — source checkpoint
+# Coherent continuation corrections — complete source checkpoint
 
-Claim: [#192](https://github.com/gexahedron/unit-vector-flows-lean/issues/192).
-Baseline: `a288d3696904c763b280d842895a7d1d955650ad`.
+Claim [#192](https://github.com/gexahedron/unit-vector-flows-lean/issues/192),
+draft [PR #193](https://github.com/gexahedron/unit-vector-flows-lean/pull/193).
 Action: `continuation-maps--breaking-coherent-corrections`.
+Source baseline: `a288d3696904c763b280d842895a7d1d955650ad`.
 
-This checkpoint is work in progress. The original blueprint action remains
-Open. No theorem in this packet is credited as accepted before strict
-compilation, exhaustive axiom/origin audit, and independent contract review.
+## Result and acceptance boundary
 
-The construction selects zeros of the literal retained sections by the
-quantitative Newton theorem. It preserves the supplied right inverses,
-phase slices, positive weight, source gauges and selected frames. The first
-source fixes a common radius and threshold before all parameters, proves
-the exponential bound and uniqueness, and keeps the zeros strictly within
-half the radius. The continuity source uses the existing moving-slice
-theorem without assuming continuity of the right inverses.
+The complete original-paper implication is implemented in nineteen new Lean
+implementation modules. The final declaration is
+`JainFirst.Unconditional.ContinuationCoherentCorrections.exists_paperCoherentCorrections`
+in `Main.lean`. Independent source review found no remaining mathematical
+assembly gap or manuscript mismatch in its stated implication.
 
-The five original prerequisites are unchanged:
+**The original action remains Open. This is a source checkpoint, not an
+accepted formalization.** Fresh strict compilation of the complete source,
+execution of the full audit, artifact reconciliation and independent evidence
+acceptance remain pending. No blueprint statement, prerequisite, status or
+frozen position was changed.
+
+## Original mathematical inputs and constructed output
+
+The final theorem uses the exact continuous retained frames supplied by the
+equation-continuity predecessor. The carrier is the whole supplied finite
+set of once-selected allowed original representatives, indexed by its subtype
+and canonical inclusion. Both breaking signs and all nine original paper
+constructors, including both moving directions, use their literal original
+continuation datum, tracks, ends, weight and frames.
+
+The original physical phases and their sliced inverses are supplied before
+construction. The original paper residual and fixed-coefficient nonlinear
+estimates are discharged by existing theorems. The finite Newton construction
+chooses common constants and constructs one zero family. It gives the actual
+equation, original phase kernel, coordinate region, exponential decay, strict
+interior estimate and same-slice uniqueness. It assumes no correction states
+or continuity of an inverse family.
+
+One final neck is then chosen above every physical phase neck. Restriction
+preserves the already selected states and all inverse data literally. At
+every member and every base beyond that common neck, the original equation
+predecessor supplies an actual source gauge. The original physical-phase
+predecessor supplies an open relative phase neighbourhood containing the
+base. The same selected corrections are continuous in that same gauge.
+
+The five original prerequisites remain unchanged:
 
 1. `continuation-maps--breaking-preglue-error`.
 2. `continuation-maps--breaking-equation-continuity`.
@@ -24,34 +51,61 @@ The five original prerequisites are unchanged:
 4. `continuation-maps--breaking-sliced-inverse`.
 5. `continuation-maps--breaking-carrier-finite`.
 
-The source now includes finite-carrier uniformity, heterogeneous original
-retained-frame attachments, continuity at actual regional zeros, and
-continuity of the same selected finite family. `OriginalCarriers` and
-`PaperFinite` explicitly read all nine original paper constructors and both
-breaking signs, discharge their residuals, and apply the finite constructor
-once to a fixed finite selection of original representatives. Neither the
-space of parametrized strips nor the full Hilbert family is assumed finite.
+The physical phase certificate is a transitive input of the sliced-inverse
+predecessor, not a new blueprint obligation. Finiteness of all parametrized
+strips or of all Hilbert parameters is never assumed. The finite-carrier and
+sliced-inverse actions themselves are not proved by this contribution.
 
-The exact physical-phase neighborhood adapter is in progress. Fresh strict
-compilation and exhaustive evidence acceptance remain pending for the
-original adapters. Generic Newton and continuity results alone do not close
-this action. The contribution manifest currently checks only `Newton`,
-`Finite`, `Continuity` and their explicitly scoped `GenericAudit`.
+## Module map
 
-The equation-continuity predecessor is owned by PR #134. Its local ball at
-each base neck is insufficient to guarantee that exponentially small zeros
-fit those possibly shrinking balls. The implemented source attachment uses its
-canonical physical-background and original-offset continuity on the full
-regional Banach model. We do not change that owner's source or publish its
-blocked raw evidence archive.
+| Layer | Modules |
+| --- | --- |
+| Construct zeros and common constants | `Newton`, `Finite` |
+| Continuity of the selected states | `Continuity`, `GaugeContinuity`, `RegionalContinuity`, `OriginalContinuity` |
+| Original restored equations and finite heterogeneous families | `Framed`, `FramedFinite`, `FramedFiniteContinuity` |
+| Original compact, moving and paper readers | `Classes`, `Paper`, `OriginalFrameData`, `OriginalCarriers`, `PaperFinite`, `EquationCarrier` |
+| Exact physical phase and one final neck | `PhaseContinuity`, `PhaseFinite`, `CoherentFamily` |
+| Final original-paper producer | `Main` |
 
-Independent source review found no mathematical defect in the eleven
-implementation files inspected in its first complete pass. This is a
-source review, not compiler or artifact acceptance. The initial strict
-continuity root passed. A later Newton check reached only an unused binder
-warning, treated as an error; the binder and unnecessarily broad exponential
-import were corrected, and a fresh generic pass is running. Earlier process
-interruptions have no mathematical diagnosis and are retained as such.
+The regional continuity argument works at every state of the original
+coordinate region. It does not infer that exponential decay places the
+correction inside the predecessor's possibly shrinking, base-dependent C1
+ball.
 
-The manuscript invokes standard regular continuation breaking and gluing.
-The current review has found no manuscript correction needed for this work.
+## Validation actually obtained
+
+An earlier isolated run strictly passed the unchanged owned `Continuity`
+source and two imported Newton prerequisites. A separate Newton check reached
+one unused `hA` binder warning, treated as an error; that source warning was
+corrected to `_hA`, and the exponential import was narrowed. These facts do
+not constitute complete acceptance.
+
+Subsequent fresh `Continuity` and corrected `Newton` runs were SIGKILLed with
+empty Lean logs. An import-only probe, containing the same imports and no
+proof declarations, was also SIGKILLed. These are execution interruptions,
+not identified mathematical errors. `Finite` and `GenericAudit` were blocked
+by those runs; the original-frame and paper adapters have no fresh receipts.
+Exact records and reproduction support are preserved with this checkpoint.
+
+The contribution manifest currently checks only `Newton`, `Finite`,
+`Continuity` and `GenericAudit`. It does not certify `Main`. `Audit.lean` is
+prepared for all nineteen implementation origins: 101 required public heads,
+all exported full types and kinds, all explicit contract-definition bodies,
+and recursive Std3 checking of every actual-origin declaration including
+private and generated declarations. It has not been executed.
+
+## Peer and publication boundaries
+
+Read-only predecessor source pins:
+
+- PR #134, equation continuity: `ce64be11f681e2d7f4a14d503af8c8fc723df174`.
+- PR #143, original physical phases: `25f9fa2018f6d182d0d38b7d9b98f9e15faa54ae`.
+
+Both pins were still current, open and draft when checked against main
+`3743428f6731f92240cbec759b8eb67904d9543e`. No peer source was changed.
+No bytes from PR #134's blocked raw archive are published here. The standalone
+independent final source review records compatibility of the original
+contract and manuscript with the subsequent main changes.
+
+The manuscript needs no amendment on the evidence inspected. The source
+claim remains separate from the pending compiler and artifact acceptance.
