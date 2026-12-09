@@ -1,0 +1,69 @@
+{
+  "schema": "continuation-native-core-hosted-failure-review/v1",
+  "source_commit": "8d97f174ae83909a0a607e1d7e922d0c77c52904",
+  "run_id": 48300685698,
+  "run_attempt": 1,
+  "job_id": 148291843708,
+  "workflow": ".github/workflows/continuation-native-core-check-0b33.yml",
+  "conclusion": "failure",
+  "failure_stage": "incremental dependency/root build before strict fresh roots and audit",
+  "first_diagnostic": {
+    "time_utc": "2026-12-09T12:25:15Z",
+    "file": "JainFirst/Unconditional/ContinuationPhysicalPhase/SourceProbes.lean",
+    "line": 118,
+    "column": 37,
+    "kind": "Application type mismatch",
+    "detail": "norm_nonneg was ambiguous; the goal expects the operator norm of the continuous linear map underlying g.symm."
+  },
+  "other_diagnostics": [
+    {
+      "time_utc": "2026-12-09T12:32:33Z",
+      "file": "JainFirst/Unconditional/ContinuationPhysicalPhase/NativeContract.lean",
+      "line": 35,
+      "column": 51,
+      "kind": "Application type mismatch",
+      "detail": "The infinity notation was parsed as ENNReal; IsManifold requires the ContDiff differentiability order."
+    }
+  ],
+  "required_targets_reported_failed": [
+    "JainFirst.Unconditional.ContinuationPhysicalPhase.SourceProbes",
+    "JainFirst.Unconditional.ContinuationPhysicalPhase.NativeContract"
+  ],
+  "complete_fresh_receipts": false,
+  "strict_audit_reached": false,
+  "previous_local_repair_commits": {
+    "SourceProbes": "6d808516101aa79c8a2e2fc4a545dcb5817b32eb",
+    "NativeContract": "e4cc367a81bc3c63bdd0d5caef1078e34843f6cf"
+  },
+  "repair_scope_note": "The hosted failure remains pinned to the older source. These diagnostics match the separately recorded later local repairs; this packet does not validate those later sources.",
+  "compatible_cache": {
+    "restored_key": "lean-v1-46bc52e7df9951794fac271d46a5013a-656486d3de6a4eda4378536b0dc9da705fa10b3b-1",
+    "saved_key": "phase-0b33-46bc52e7df9951794fac271d46a5013a-native-core-8d97f174ae83909a0a607e1d7e922d0c77c52904-1",
+    "saved_archive_bytes": 2007925011,
+    "saved_successfully": true,
+    "acceptance": "compatible-dependency-progress-only"
+  },
+  "artifact": {
+    "id": 16286317880,
+    "name": "continuation-native-core-0b33-48300685698-1",
+    "zip_bytes": 58303,
+    "zip_sha256": "72cc12ed6d560e03154f57530e1495b6a721bee8e36d0259133ea77aae362f25",
+    "inner_tar_bytes": 50041,
+    "inner_tar_sha256": "6351e0c5d28d4ec72ea91ab110281405116052da37ece87fe045ae53926849de",
+    "manifest_files_verified": 24,
+    "tar_members": 25,
+    "unpacked_bytes": 210089,
+    "all_original_manifest_hashes_verified": true,
+    "local_directory": "/home/agent/jain-0b33-hosted-review/48300685698"
+  },
+  "job_log_sha256": "92667f0a06f6f0972df3a432e4ed87c4cd4bf7ae0bebc34710fb4b5c2373d70f",
+  "full_action_acceptance": false,
+  "reviewer": "/root/paper_gap_audit",
+  "review_date": "2026-12-09",
+  "limits": [
+    "No compiler was run by this monitor.",
+    "The evidence packet contains the failed incremental build log and source snapshot, but no strict fresh-root success or completed audit.",
+    "Cache restoration or incremental Lake success is not whole-contribution acceptance.",
+    "The old warm/full run and newer source/integration runs have their own distinct source pins."
+  ]
+}
