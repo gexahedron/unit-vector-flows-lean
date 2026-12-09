@@ -61,12 +61,12 @@ theorem contMDiffOn_negativeFormula_joint :
     (C.straight_smooth u.map u.smooth).comp
       (hz.add (hr.prodMk contDiff_const)).contMDiff.contMDiffOn
       (fun p hp ↦ ⟨mem_univ _, by
-        simpa only [Floer.closedStrip, z, Prod.snd_add, add_zero] using hp.2⟩)
+        simpa only [Floer.closedStrip, Set.mem_setOf_eq, z, Prod.snd_add, add_zero] using hp.2⟩)
   have hw : ContMDiffOn 𝓘(ℝ, ℝ × Point) I ∞
       (fun p ↦ C.straight w.map (z p - (r p, 0))) (Ici N ×ˢ Floer.closedStrip) :=
     (C.straight_smooth w.map w.smooth).comp
       (hz.sub (hr.prodMk contDiff_const)).contMDiff.contMDiffOn
-      (fun p hp ↦ ⟨mem_univ _, by simpa only [Floer.closedStrip, z, Prod.snd_add, Prod.snd_sub,
+      (fun p hp ↦ ⟨mem_univ _, by simpa only [Floer.closedStrip, Set.mem_setOf_eq, z, Prod.snd_add, Prod.snd_sub,
         add_zero, sub_zero] using hp.2⟩)
   have hneck : ∀ p : ℝ × Point, p ∈ Ici N ×ˢ Floer.closedStrip → |(z p).1| ≤ 2 →
       C.straight u.map (z p + (r p, 0)) ∈ C.chart.source ∧
@@ -123,14 +123,14 @@ theorem contMDiffOn_positiveFormula_joint :
       (fun p ↦ C.straight w.map (z p + (r p, 0))) (Ici N ×ˢ Floer.closedStrip) :=
     (C.straight_smooth w.map w.smooth).comp
       (hz.add (hr.prodMk contDiff_const)).contMDiff.contMDiffOn
-      (fun p hp ↦ ⟨mem_univ _, by simpa only [Floer.closedStrip, z, Prod.snd_add, Prod.snd_sub,
+      (fun p hp ↦ ⟨mem_univ _, by simpa only [Floer.closedStrip, Set.mem_setOf_eq, z, Prod.snd_add, Prod.snd_sub,
         add_zero, sub_zero] using hp.2⟩)
   have hu : ContMDiffOn 𝓘(ℝ, ℝ × Point) I ∞
       (fun p ↦ C.straight u.map (z p - (r p, 0))) (Ici N ×ˢ Floer.closedStrip) :=
     (C.straight_smooth u.map u.smooth).comp
       (hz.sub (hr.prodMk contDiff_const)).contMDiff.contMDiffOn
       (fun p hp ↦ ⟨mem_univ _, by
-        simpa only [Floer.closedStrip, z, Prod.snd_sub, sub_zero] using hp.2⟩)
+        simpa only [Floer.closedStrip, Set.mem_setOf_eq, z, Prod.snd_sub, sub_zero] using hp.2⟩)
   have hneck : ∀ p : ℝ × Point, p ∈ Ici N ×ˢ Floer.closedStrip → |(z p).1| ≤ 2 →
       C.straight w.map (z p + (r p, 0)) ∈ C.chart.source ∧
       C.straight u.map (z p - (r p, 0)) ∈ C.chart.source ∧

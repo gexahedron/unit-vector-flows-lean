@@ -117,7 +117,7 @@ theorem continuous_negativeBreakingPreglue :
   intro p
   have hc := (B.at_length p.1 p.1.property).continuous_raw
   change negativeRaw C w u p.1 p.2 = negativeBreakingPreglue C w u p.1 p.2
-  rw [negativeBreakingPreglue, dif_pos hc]
+  rw [negativeBreakingPreglue, dite_eq_left hc, ContinuousMap.coe_mk]
 
 end Negative
 
@@ -193,7 +193,7 @@ theorem continuous_positiveBreakingPreglue :
   intro p
   have hc := (B.at_length p.1 p.1.property).continuous_raw
   change positiveRaw C w u p.1 p.2 = positiveBreakingPreglue C w u p.1 p.2
-  rw [positiveBreakingPreglue, dif_pos hc]
+  rw [positiveBreakingPreglue, dite_eq_left hc, ContinuousMap.coe_mk]
 
 end Positive
 

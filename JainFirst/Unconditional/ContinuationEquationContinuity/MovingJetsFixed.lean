@@ -76,10 +76,10 @@ theorem exists_zeroHStripEndJets (hω : form.IsSymplectic)
     (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) u.toContinuation g hEnd hp hq W
   exact ⟨W.rate, W.rate_pos, hEnd.symm ▸ hJets⟩
 
+omit [I.Boundaryless] [FiniteDimensional ℝ E] in
 /-- Extract the complete first-jet profile of any smooth finite-dimensional
 ambient readout. The actual end chord is constant because its Hamiltonian is
 zero; consequently its full physical derivative is literally zero. -/
-omit [I.Boundaryless] in
 theorem zeroHChord_readoutProfile
     (hH : ∀ t y, P.hamiltonian (t, y) = 0)
     {K : ContinuationData form} {lower upper : ChordInterval → Set M}
@@ -119,13 +119,11 @@ end ZeroHEnds
 section Moving
 
 variable {D : Type} [Fintype D]
-local notation "Target" => CobordismFixedBoundaryAmbient (D → UnitSphere)
-local notation "Amb" => ((ℂ × (Vec3 × Vec3)) × (D → Vec3))
-local notation "incl" => cobordismFixedBoundary_fullAmbientInclusion D
-local notation "IM" => (ModelWithCorners.prod
-  (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))
-
-variable {form : SmoothTwoForm IM Target} {P : StripData form} {L₀ L₁ : Set Target}
+  {form : SmoothTwoForm
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))
+    (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {P : StripData form} {L₀ L₁ : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
   (hH : ∀ t y, P.hamiltonian (t, y) = 0)
   {x y : HamiltonianChord P L₀ L₁} (u : Strip P x y)
   (T : StripProductTransport (sphereCoordsC u.map))
@@ -148,11 +146,15 @@ theorem movingTransportFeatures_derivative_tails :
   have hJets : ContinuationEndJetsAt u.toContinuation (!positive) g.val rate := by
     cases positive <;> simpa [g] using hEnd
   have hAmbient := zeroHChord_readoutProfile hH u.toContinuation g (!positive) hJets
-    incl (cobordismFixedBoundary_fullAmbientInclusion D).contMDiff
+    (cobordismFixedBoundary_fullAmbientInclusion D)
+    (cobordismFixedBoundary_fullAmbientInclusion D).contMDiff
   have hAmbient' : ∃ A > (0 : ℝ), ∀ᶠ s in (if positive = true then (atTop : Filter ℝ) else atBot), ∀ t ∈ Width,
-      DifferentiableWithinAt ℝ (fun z ↦ incl (stripMap u.map z)) S₀ (s, t) ∧
-      ‖incl (stripMap u.map (s, t)) - incl (g.val chordStart)‖ +
-        ‖fderivWithin ℝ (fun z ↦ incl (stripMap u.map z)) S₀ (s, t)‖ ≤
+      DifferentiableWithinAt ℝ (fun z ↦
+        (cobordismFixedBoundary_fullAmbientInclusion D) (stripMap u.map z)) S₀ (s, t) ∧
+      ‖(cobordismFixedBoundary_fullAmbientInclusion D) (stripMap u.map (s, t)) -
+        (cobordismFixedBoundary_fullAmbientInclusion D) (g.val chordStart)‖ +
+        ‖fderivWithin ℝ (fun z ↦
+          (cobordismFixedBoundary_fullAmbientInclusion D) (stripMap u.map z)) S₀ (s, t)‖ ≤
           A * Real.exp (-rate * |s|) := by
     cases positive <;> simpa using hAmbient
   obtain ⟨A, hA, hAmb⟩ := hAmbient'
@@ -164,7 +166,7 @@ theorem movingTransportFeatures_derivative_tails :
         ‖fderivWithin ℝ (fun z ↦ ofLp (stripMap (sphereCoordsC u.map) z i : Vec3)) S₀ (s, t)‖ ≤
           B * Real.exp (-rate * |s|) := by
     have h := zeroHChord_readoutProfile hH u.toContinuation g (!positive) hJets
-      (fun q ↦ sphereProj i (incl q))
+      (fun q ↦ sphereProj i ((cobordismFixedBoundary_fullAmbientInclusion D) q))
       ((sphereProj i).contDiff.contMDiff.comp (cobordismFixedBoundary_fullAmbientInclusion D).contMDiff)
     cases positive <;> simpa only [Bool.not_false, Bool.not_true, Bool.false_eq_true,
       if_false, if_true, Function.comp_apply, sphereProj_incl, sphereCoordsC_apply,
@@ -186,7 +188,8 @@ theorem movingTransportFeatures_derivative_tails :
     rw [mul_zero] at h
     exact (tendsto_order.1 h).2 ε hε
   filter_upwards [hAmb, hMatrix, hsmall] with s hs hM hsmall t ht
-  have hAd : ‖fderivWithin ℝ (fun z ↦ incl (stripMap u.map z)) S₀ (s, t)‖ ≤
+  have hAd : ‖fderivWithin ℝ (fun z ↦
+      (cobordismFixedBoundary_fullAmbientInclusion D) (stripMap u.map z)) S₀ (s, t)‖ ≤
       A * Real.exp (-rate * |s|) :=
     (le_add_of_nonneg_left (norm_nonneg _)).trans (hs t ht).2
   have hTd : ‖fderivWithin ℝ (stripMap T.matrixMap) S₀ (s, t)‖ ≤
@@ -196,7 +199,9 @@ theorem movingTransportFeatures_derivative_tails :
     (T.matrixMap_smooth.differentiableOn (by simp)) (s, t) ht
   have hD := ((hs t ht).1.hasFDerivWithinAt.prodMk hTs.hasFDerivWithinAt).fderivWithin
     (uniqueDiffOn_closedStrip_sections _ ht)
-  change ‖fderivWithin ℝ (fun z ↦ (incl (stripMap u.map z), stripMap T.matrixMap z)) S₀ (s, t)‖ ≤ ε
+  change ‖fderivWithin ℝ (fun z ↦
+    ((cobordismFixedBoundary_fullAmbientInclusion D) (stripMap u.map z), stripMap T.matrixMap z))
+      S₀ (s, t)‖ ≤ ε
   rw [hD, ContinuousLinearMap.opNorm_prod, Prod.norm_def]
   exact max_le (by nlinarith [Real.exp_nonneg (-rate * |s|)])
     (by nlinarith [Real.exp_nonneg (-rate * |s|)])

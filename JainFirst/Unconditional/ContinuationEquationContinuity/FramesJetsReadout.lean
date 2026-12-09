@@ -50,7 +50,8 @@ def readoutInputDerivative (L : Point →L[ℝ] X) : Point →L[ℝ] (Q × (ℝ 
 theorem readoutInputDerivative_eq (L : Point →L[ℝ] X) :
     readoutInputDerivative (Q := Q) L =
       (0 : Point →L[ℝ] Q).prod ((ContinuousLinearMap.snd ℝ ℝ ℝ).prod L) := by
-  ext z
+  apply ContinuousLinearMap.ext
+  intro z
   simp [readoutInputDerivative]
 
 theorem continuous_readoutInputDerivative :
@@ -85,7 +86,7 @@ theorem readoutFirstJet_eq_slice (f : C(Square, X))
   have hz' : ((z.1 + c, z.2) : Point) ∈ Floer.closedStrip := hz
   have hd := hasFDerivWithinAt_translate c
     (((hf.differentiableOn (by simp)) (z.1 + c, z.2) hz'))
-  have hInput := (hasFDerivAt_const z q).hasFDerivWithinAt.prodMk
+  have hInput := (hasFDerivAt_const q z).hasFDerivWithinAt.prodMk
     (hasFDerivAt_snd.hasFDerivWithinAt.prodMk hd)
   have hD := ((hH.differentiable (by simp))
     (q, z.2, stripMap f (z.1 + c, z.2))).hasFDerivAt.comp_hasFDerivWithinAt z hInput
@@ -135,7 +136,7 @@ theorem tendstoUniformlyOn_translatedJet
   have he := (hc.tendsto a).eventually (Metric.ball_mem_nhds (c a) hρ)
   filter_upwards [he] with a' ha' z hz
   have hdist : |c a' - c a| ≤ ρ := by
-    rw [mem_ball, Real.dist_eq] at ha'
+    rw [Real.dist_eq] at ha'
     exact ha'.le
   have h := hsmall (c a' - c a) hdist (z.1 + c a, z.2) hz
   have hshift : ((z.1 + c a, z.2) : Point) + (c a' - c a, 0) = (z.1 + c a', z.2) := by
@@ -186,7 +187,7 @@ theorem tendstoUniformlyOn_readoutFirstJet_translated
     TendstoUniformlyOn (fun a' z ↦ readoutFirstJet H (q a', z.2, J (z.1 + c a', z.2)))
       (fun z ↦ readoutFirstJet H (q a, z.2, J (z.1 + c a, z.2))) (𝓝 a) Floer.closedStrip :=
   tendstoUniformlyOn_readoutFirstJet H hH q hq
-    (fun a' z ↦ J (z.1 + c a', z.2)) (fun _ z hz ↦ hB _ hz) a
+    (fun a' z ↦ J (z.1 + c a', z.2)) (fun _ _ hz ↦ hB _ hz) a
     (tendstoUniformlyOn_translatedJet J hJ c hc a)
 
 /-- The unshifted continuation exterior needs only its existing jet bound.
