@@ -44,6 +44,7 @@ variable {A : Type} [TopologicalSpace A]
   (hR : Continuous fun a ↦ (S a).R)
   (hG : ∀ a, (S a).Good Tu Tv c f)
 
+include hU hG in
 /-- The actual midpoint rotation of the explicit splice is continuous. -/
 theorem continuous_splice_align : Continuous fun a ↦ (S a).align c := by
   have hmid : Continuous fun a ↦ rawPt ((S a).U (mid, mid)) :=
@@ -52,6 +53,7 @@ theorem continuous_splice_align : Continuous fun a ↦ (S a).align c := by
   exact (contDiffOn_spherePairRotationMatrix (n := 0)).continuousOn.comp_continuous
     (hmid.prodMk continuous_const) fun a ↦ (hG a).2
 
+include hU hR hG in
 /-- The literal matrix formula is jointly continuous on parameter × compactified square. -/
 theorem continuous_splice_matrixFun :
     Continuous fun p : A × Square ↦ (S p.1).matrixFun Tu Tv c f p.2 := by
@@ -77,6 +79,7 @@ theorem continuous_splice_matrixFun :
       fun p ↦ SpliceData.input_mem_spliceOpen (hG p.1) p.2
   exact hframe.mul ((continuous_splice_align S hU hG).comp continuous_fst)
 
+include hU hR in
 /-- Canonical spliced transports vary continuously in the compact-open topology. -/
 theorem continuous_splice_transport (hF : SpliceFixed Tu Tv c f) :
     Continuous fun a ↦ ((S a).transport hF (hG a)).matrix := by
@@ -98,6 +101,7 @@ variable {A D : Type} [TopologicalSpace A] [Fintype D]
   (hF : ∀ d, SpliceFixed (Tu d) (Tv d) (c d) (unitOrtho (c d)))
   (hG : ∀ q d, (neckSpliceData (hN q) d).Good (Tu d) (Tv d) (c d) (unitOrtho (c d)))
 
+include hY hκ in
 /-- Recentering a continuous family gives precisely the centre family used by the splice. -/
 theorem continuous_neckSpliceData_U (d : D) :
     Continuous fun q ↦ (neckSpliceData (hN q) d).U := by
@@ -107,6 +111,7 @@ theorem continuous_neckSpliceData_U (d : D) :
   exact (continuous_apply d).comp
     (continuous_eval.comp ((hs.comp continuous_fst).prodMk continuous_snd))
 
+include hY hR hκ in
 /-- The canonical recentred transport at each sphere factor is continuous. -/
 theorem continuous_neckTransport_matrix (d : D) :
     Continuous fun q ↦ (neckTransport (hN q) hF (hG q) d).matrix := by
@@ -114,6 +119,7 @@ theorem continuous_neckTransport_matrix (d : D) :
     (continuous_neckSpliceData_U Y R κ hY hκ hN d)
     (hR.div_const 2) (fun q ↦ hG q d) (hF d)
 
+include hY hR hκ in
 /-- The evaluation of that transport at the original compactified point is continuous. -/
 theorem continuous_neckTransport_backShift (d : D) :
     Continuous fun p : A × Square ↦
@@ -126,12 +132,14 @@ theorem continuous_neckTransport_backShift (d : D) :
 
 variable (ρ : RotationFamily D)
 
+include hY hR hκ in
 /-- The midpoint normalization in the literal formula is continuous. -/
 theorem continuous_splicedConst (d : D) :
     Continuous fun q ↦ splicedConst ρ (hN q) hF (hG q) d := by
   exact (((continuous_neckTransport_backShift Y R κ hY hR hκ hN hF hG d).comp
     (continuous_id.prodMk continuous_const)).matrix_transpose).mul continuous_const
 
+include hY hR hκ in
 /-- The complete rotated frame is continuous uniformly on the compactified square. -/
 theorem continuous_splicedMatrix (d : D) :
     Continuous fun q ↦ splicedMatrix ρ (hN q) hF (hG q) d := by
@@ -141,6 +149,7 @@ theorem continuous_splicedMatrix (d : D) :
       (continuous_neckTransport_backShift Y R κ hY hR hκ hN hF hG d)).mul
     ((continuous_splicedConst Y R κ hY hR hκ hN hF hG ρ d).comp continuous_fst)
 
+include hY hR hκ in
 /-- The left exterior alignment of the same canonical field is continuous. -/
 theorem continuous_splicedLeftAlign (d : D) :
     Continuous fun q ↦ leftAlign ρ (hN q) hF (hG q) d := by
@@ -149,6 +158,7 @@ theorem continuous_splicedLeftAlign (d : D) :
   exact (continuous_const.mul hal).mul
     (continuous_splicedConst Y R κ hY hR hκ hN hF hG ρ d)
 
+include hY hR hκ in
 /-- The right exterior alignment of the same canonical field is continuous. -/
 theorem continuous_splicedRightAlign (d : D) :
     Continuous fun q ↦ rightAlign ρ (hN q) hF (hG q) d := by

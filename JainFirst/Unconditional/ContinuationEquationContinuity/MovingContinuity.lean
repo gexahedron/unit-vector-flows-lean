@@ -49,6 +49,8 @@ variable {A D : Type} [TopologicalSpace A] [Fintype D]
   (certificate : ∀ q, NeckRotationFormula Ta Tb c (Y q) (R q) (κ q) (RF q) (La q) (Lb q))
   (q₀ : A) (hY : Continuous Y) (hR : Continuous R) (hκ : Continuous κ)
 
+include certificate q₀ hY hR hκ
+
 /-- The selected complete matrix is continuous because its certificate
 identifies it with the original canonical splice formula. -/
 theorem continuous_formulaRotationMatrix (d : D) : Continuous (fun q ↦ (RF q).matrix d) := by
@@ -109,6 +111,8 @@ variable {input : C(ChordInterval, Target)}
   {w : ContinuationStrip K lower upper input x.val} {u : Strip P x y}
   (T : NegativeMovingFrames W forward lowerBrane upperBrane δ C w u)
   (hFormula : NegativeMovingFormula W forward T)
+
+include hFormula
 
 /-- Continuity of the actual retained negative rotation fields, with
 all midpoint normalization and original alignments preserved. -/
@@ -177,6 +181,8 @@ variable {output : C(ChordInterval, Target)}
   {w : ContinuationStrip K lower upper x.val output} {u : Strip P y x}
   (T : PositiveMovingFrames W forward lowerBrane upperBrane δ C w u)
   (hFormula : PositiveMovingFormula W forward T)
+
+include hFormula
 
 /-- Continuity of the actual retained positive rotation fields, with
 all midpoint normalization and original alignments preserved. -/

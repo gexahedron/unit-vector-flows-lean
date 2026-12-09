@@ -80,6 +80,7 @@ theorem exists_zeroHStripEndJets (hω : form.IsSymplectic)
 /-- Extract the complete first-jet profile of any smooth finite-dimensional
 ambient readout. The actual end chord is constant because its Hamiltonian is
 zero; consequently its full physical derivative is literally zero. -/
+omit [I.Boundaryless] in
 theorem zeroHChord_readoutProfile
     (hH : ∀ t y, P.hamiltonian (t, y) = 0)
     {K : ContinuationData form} {lower upper : ChordInterval → Set M}
@@ -133,6 +134,8 @@ variable {form : SmoothTwoForm IM Target} {P : StripData form} {L₀ L₁ : Set 
     (T.coords i).matrix)
   (hEnds : ∀ out : Bool, ∃ rate > (0 : ℝ),
     ContinuationEndJetsAt u.toContinuation out (if out then y.val else x.val) rate)
+
+include hH hCert hEnds
 
 /-- The literal full ambient-and-transport feature has vanishing complete
 derivative tails. Both the planar derivative and every certified sphere

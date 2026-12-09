@@ -1,0 +1,156 @@
+name: Continuation equation continuity scoped check (830f)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'JainFirst/Unconditional/ContinuationEquationContinuity/**'
+      - 'ci/lean/contributions/continuation-equation-continuity-20261209-830f.json'
+      - 'tools/lean/continuation_equation_continuity_evidence_830f.py'
+      - '.github/workflows/continuation-equation-continuity-check-830f.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-equation-continuity-check-830f
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.event.pull_request.head.ref == 'codex/continuation-equation-continuity-20261209-830f' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        id: toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Verify the unchanged common build gates
+        run: python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
+      - name: Compute the compatible native cache key
+        id: key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Verify the base of the exact checked integration commit
+        id: checked-base
+        run: |
+          python3 - <<'PY'
+          import os
+          import subprocess
+          from pathlib import Path
+          parents = subprocess.check_output(["git", "rev-list", "--parents", "-n", "1", "HEAD"], text=True).split()
+          if len(parents) != 3 or parents[0] != os.environ["GITHUB_SHA"] or parents[2] != os.environ["PR_HEAD_SHA"]:
+              raise SystemExit("The checked commit is not the expected two-parent PR integration")
+          subprocess.run(["git", "merge-base", "--is-ancestor", os.environ["BASE_SHA"], parents[1]], check=True)
+          with Path(os.environ["GITHUB_ENV"]).open("a") as output:
+              output.write(f"CHECKED_BASE_SHA={parents[1]}\n")
+          print(f"Checked integration {parents[0]} against actual base {parents[1]}; event base {os.environ['BASE_SHA']}")
+          PY
+      - name: Plan the exact owned implementation and exhaustive audit roots
+        id: plan
+        run: python3 tools/lean/ci.py plan --base "$CHECKED_BASE_SHA" --contribution ci/lean/contributions/continuation-equation-continuity-20261209-830f.json
+      - name: Restore compatible incremental artifacts
+        id: incremental-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.key.outputs.key }}-continuation-equation-830f-full-48169698680-1-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: |
+            lean-v1-${{ steps.key.outputs.key }}-continuation-equation-830f-full-48169698680-1-
+      - name: Restore pinned full checkpoint after an owned-cache miss
+        if: steps.incremental-cache.outputs.cache-matched-key == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import shutil
+          import stat
+          import subprocess
+          import tempfile
+          import zipfile
+          from pathlib import Path
+          # Authenticated successful main dependency checkpoint, Lean CI
+          # 48169698680/1 at source 8dff0128950400292d98f16e584be93e058ac31e.
+          # Cache restoration confers no proof acceptance for owned sources.
+          artifact = "repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16223281123/zip"
+          zip_sha = "c2d351c71d4fe6482ae076447b46f9e58688d7022c5d13c359dcbd321bcb581f"
+          with tempfile.TemporaryDirectory(prefix="full-baseline-830f-", dir=".lean-ci") as directory:
+              outer = Path(directory) / "artifact.zip"
+              checkpoint = Path(directory) / "checkpoint.tar.gz"
+              with outer.open("xb") as output:
+                  subprocess.run(["gh", "api", "--method", "GET", artifact], stdout=output, check=True)
+              if outer.stat().st_size != 3599096777:
+                  raise SystemExit("Pinned checkpoint ZIP size differs")
+              with outer.open("rb") as source:
+                  if hashlib.file_digest(source, "sha256").hexdigest() != zip_sha:
+                      raise SystemExit("Pinned checkpoint ZIP digest differs")
+              with zipfile.ZipFile(outer) as archive:
+                  entries = archive.infolist()
+                  if len(entries) != 2 or {entry.filename for entry in entries} != {"checkpoint.tar.gz", "checkpoint.sha256"}:
+                      raise SystemExit("Unexpected checkpoint ZIP inventory")
+                  if any(entry.is_dir() or stat.S_ISLNK(entry.external_attr >> 16) or entry.flag_bits & 1 for entry in entries):
+                      raise SystemExit("Linked, directory or encrypted checkpoint ZIP member")
+                  # This checksum file is authenticated by the pinned outer ZIP.
+                  checksum = archive.read("checkpoint.sha256").decode("ascii")
+                  fields = checksum.split()
+                  if len(fields) != 2 or fields[1] != "checkpoint.tar.gz" or len(fields[0]) != 64:
+                      raise SystemExit("Unexpected authenticated checkpoint checksum")
+                  if any(c not in "0123456789abcdef" for c in fields[0]):
+                      raise SystemExit("Malformed authenticated checkpoint digest")
+                  checkpoint_sha = fields[0]
+                  with archive.open("checkpoint.tar.gz") as source, checkpoint.open("xb") as output:
+                      shutil.copyfileobj(source, output, length=1024 * 1024)
+              # Release the outer ZIP before the common restorer stages cache files.
+              outer.unlink()
+              subprocess.run(["python3", "tools/lean/ci.py", "restore", str(checkpoint),
+                              "--sha256", checkpoint_sha], check=True)
+          print("Restored pinned full dependency progress; fresh owned-root checks remain mandatory.")
+          PY
+      - name: Restore locked package sources and official mathlib cache
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Run existing incremental and fresh owned-root checks
+        id: build
+        timeout-minutes: 270
+        run: python3 tools/lean/ci.py build --plan .lean-ci/plan.json --fresh --jobs 1 --memory-mib 10000
+      - name: Package complete scoped compiler evidence
+        id: evidence
+        if: always() && steps.build.outcome != 'skipped'
+        run: python3 tools/lean/continuation_equation_continuity_evidence_830f.py --contribution ci/lean/contributions/continuation-equation-continuity-20261209-830f.json --output .continuation-equation-continuity-evidence-830f
+      - name: Publish small logs, receipts, hashes, and owned fresh outputs
+        if: always() && steps.evidence.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-equation-continuity-check-830f-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .continuation-equation-continuity-evidence-830f/evidence.tar.gz
+            .continuation-equation-continuity-evidence-830f/evidence.sha256
+            .continuation-equation-continuity-evidence-830f/manifest.json
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Preserve incremental progress after publishing the small evidence
+        if: always() && steps.key.outcome == 'success' && steps.build.outcome != 'skipped'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.key.outputs.key }}-continuation-equation-830f-full-48169698680-1-${{ github.sha }}-${{ github.run_attempt }}

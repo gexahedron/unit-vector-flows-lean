@@ -1,5 +1,6 @@
 module
 
+public import JainFirst.Unconditional.ContinuationEquationContinuity.CompactClass
 public import JainFirst.Unconditional.ContinuationEquationContinuity.CompactContinuity
 public import JainFirst.Unconditional.ContinuationEquationContinuity.CompactSelection
 public import JainFirst.Unconditional.ContinuationEquationContinuity.CompactSourceGauge
@@ -21,6 +22,10 @@ public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsC
 public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsExterior
 public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsFeatures
 public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsFixed
+public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsMoving
+public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsMovingCore
+public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsMovingExterior
+public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsMovingReadout
 public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsReadout
 public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesNaturality
 public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesProjection
@@ -30,18 +35,27 @@ public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesSecti
 public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesSplice
 public import JainFirst.Unconditional.ContinuationEquationContinuity.JointStripJets
 public import JainFirst.Unconditional.ContinuationEquationContinuity.MovingCanonical
+public import JainFirst.Unconditional.ContinuationEquationContinuity.MovingClass
 public import JainFirst.Unconditional.ContinuationEquationContinuity.MovingContinuity
+public import JainFirst.Unconditional.ContinuationEquationContinuity.MovingEquationContinuity
 public import JainFirst.Unconditional.ContinuationEquationContinuity.MovingJetsBound
 public import JainFirst.Unconditional.ContinuationEquationContinuity.MovingJetsFixed
+public import JainFirst.Unconditional.ContinuationEquationContinuity.MovingPaper
 public import JainFirst.Unconditional.ContinuationEquationContinuity.MovingSections
+public import JainFirst.Unconditional.ContinuationEquationContinuity.MovingSourceGauge
 public import JainFirst.Unconditional.ContinuationEquationContinuity.MovingSpliceFormula
 public import JainFirst.Unconditional.ContinuationEquationContinuity.NativeTube
 public import JainFirst.Unconditional.ContinuationEquationContinuity.OffsetSupport
+public import JainFirst.Unconditional.ContinuationEquationContinuity.Paper
+public import JainFirst.Unconditional.ContinuationEquationContinuity.PaperCompact
+public import JainFirst.Unconditional.ContinuationEquationContinuity.PaperStatement
 public import JainFirst.Unconditional.ContinuationEquationContinuity.Preglue
 public import JainFirst.Unconditional.ContinuationEquationContinuity.PreglueCompactification
 public import JainFirst.Unconditional.ContinuationEquationContinuity.PreglueJoint
 public import JainFirst.Unconditional.ContinuationEquationContinuity.PreglueJointSmooth
 public import JainFirst.Unconditional.ContinuationEquationContinuity.PreglueSmooth
+public import JainFirst.Unconditional.ContinuationEquationContinuity.Retained
+import all JainFirst.Unconditional.ContinuationEquationContinuity.CompactClass
 import all JainFirst.Unconditional.ContinuationEquationContinuity.CompactContinuity
 import all JainFirst.Unconditional.ContinuationEquationContinuity.CompactSelection
 import all JainFirst.Unconditional.ContinuationEquationContinuity.CompactSourceGauge
@@ -63,6 +77,10 @@ import all JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsComp
 import all JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsExterior
 import all JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsFeatures
 import all JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsFixed
+import all JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsMoving
+import all JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsMovingCore
+import all JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsMovingExterior
+import all JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsMovingReadout
 import all JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsReadout
 import all JainFirst.Unconditional.ContinuationEquationContinuity.FramesNaturality
 import all JainFirst.Unconditional.ContinuationEquationContinuity.FramesProjection
@@ -72,18 +90,26 @@ import all JainFirst.Unconditional.ContinuationEquationContinuity.FramesSections
 import all JainFirst.Unconditional.ContinuationEquationContinuity.FramesSplice
 import all JainFirst.Unconditional.ContinuationEquationContinuity.JointStripJets
 import all JainFirst.Unconditional.ContinuationEquationContinuity.MovingCanonical
+import all JainFirst.Unconditional.ContinuationEquationContinuity.MovingClass
 import all JainFirst.Unconditional.ContinuationEquationContinuity.MovingContinuity
+import all JainFirst.Unconditional.ContinuationEquationContinuity.MovingEquationContinuity
 import all JainFirst.Unconditional.ContinuationEquationContinuity.MovingJetsBound
 import all JainFirst.Unconditional.ContinuationEquationContinuity.MovingJetsFixed
+import all JainFirst.Unconditional.ContinuationEquationContinuity.MovingPaper
 import all JainFirst.Unconditional.ContinuationEquationContinuity.MovingSections
+import all JainFirst.Unconditional.ContinuationEquationContinuity.MovingSourceGauge
 import all JainFirst.Unconditional.ContinuationEquationContinuity.MovingSpliceFormula
 import all JainFirst.Unconditional.ContinuationEquationContinuity.NativeTube
 import all JainFirst.Unconditional.ContinuationEquationContinuity.OffsetSupport
+import all JainFirst.Unconditional.ContinuationEquationContinuity.Paper
+import all JainFirst.Unconditional.ContinuationEquationContinuity.PaperCompact
+import all JainFirst.Unconditional.ContinuationEquationContinuity.PaperStatement
 import all JainFirst.Unconditional.ContinuationEquationContinuity.Preglue
 import all JainFirst.Unconditional.ContinuationEquationContinuity.PreglueCompactification
 import all JainFirst.Unconditional.ContinuationEquationContinuity.PreglueJoint
 import all JainFirst.Unconditional.ContinuationEquationContinuity.PreglueJointSmooth
 import all JainFirst.Unconditional.ContinuationEquationContinuity.PreglueSmooth
+import all JainFirst.Unconditional.ContinuationEquationContinuity.Retained
 import Lean
 
 /-! Exhaustive actual-origin audit, including private and generated declarations.
@@ -98,6 +124,14 @@ run_cmd do
   let fullEnv := env.setExporting false
   let publicEnv := env.setExporting true
   let scopes : Array (Name × Array (Name × String)) := #[
+    (`JainFirst.Unconditional.ContinuationEquationContinuity.CompactClass, #[
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.CompactContinuousFramesOf, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.CompactContinuousFramesOf.toAdmissible, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.exists_negativeContinuousCompactFrames_ofSets, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.exists_positiveContinuousCompactFrames_ofSets, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.exists_negativeContinuousCompactFrames_branes, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.exists_positiveContinuousCompactFrames_branes, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.compactFamilyContinuousFrames, "theorem")]),
     (`JainFirst.Unconditional.ContinuationEquationContinuity.CompactContinuity, #[
       (`JainFirst.Unconditional.ContinuationEquationContinuity.negative_compact_hasLocalNativeC1, "theorem"),
       (`JainFirst.Unconditional.ContinuationEquationContinuity.positive_compact_hasLocalNativeC1, "theorem")]),
@@ -284,6 +318,60 @@ run_cmd do
       (`JainFirst.Unconditional.ContinuationEquationContinuity.fixedStraightFeatures_derivative_tails, "theorem"),
       (`JainFirst.Unconditional.ContinuationEquationContinuity.fixedStraightFeatures_jet_translation, "theorem"),
       (`JainFirst.Unconditional.ContinuationEquationContinuity.fixedStraightFeatures_jet_bound, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsMoving, #[
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.movingFixedClocks, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.contDiffOn_movingFixedClocks, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.exists_movingFixedClocks_jet_bound, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.movingPhysicalFeatureReadout, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.contDiff_movingPhysicalFeatureReadout, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.negativeMovingFeatures_eq_smoothReadout, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.tendstoUniformlyOn_negativeMovingFeatureJet, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.positiveMovingFeatures_eq_smoothReadout, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.tendstoUniformlyOn_positiveMovingFeatureJet, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsMovingCore, #[
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.negativeMovingCoreJoint, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.contDiffOn_negativeMovingCoreJoint, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.negativeMovingCoreJoint_eq, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.contDiffOn_negativeMovingCoreFeatures, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.tendstoUniformlyOn_negativeMovingCoreFeatureJet, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.exists_negativeMovingCoreFeatureJet_bound, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.positiveMovingCoreJoint, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.contDiffOn_positiveMovingCoreJoint, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.positiveMovingCoreJoint_eq, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.contDiffOn_positiveMovingCoreFeatures, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.tendstoUniformlyOn_positiveMovingCoreFeatureJet, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.exists_positiveMovingCoreFeatureJet_bound, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsMovingExterior, #[
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.movingExteriorReadout, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.contDiff_movingExteriorReadout, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.negativeMovingCoreFeatures, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.negativeMovingBeyondJet, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.negativeMovingCentralJet, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.negativeMovingCore_beyond, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.negativeMovingCore_central, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.negativeMovingCoreJet_beyond, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.negativeMovingCoreJet_central, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.tendstoUniformlyOn_negativeMovingBeyondJet, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.tendstoUniformlyOn_negativeMovingCentralJet, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.positiveMovingCoreFeatures, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.positiveMovingCentralJet, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.positiveMovingBeyondJet, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.positiveMovingCore_central, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.positiveMovingCore_beyond, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.positiveMovingCoreJet_central, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.positiveMovingCoreJet_beyond, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.tendstoUniformlyOn_positiveMovingCentralJet, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.tendstoUniformlyOn_positiveMovingBeyondJet, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsMovingReadout, #[
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.smoothReadoutMap, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.smoothReadoutJet, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.continuous_smoothReadoutJet, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.featureJet_smoothReadoutMap, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.tendstoUniformlyOn_featureJet_smoothReadout, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.exists_featureJet_bound_of_derivative_bound, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.exists_featureJet_prodMk_bound, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.exists_readoutFirstJet_bound, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.exists_featureJet_bound_of_exteriors, "theorem")]),
     (`JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsReadout, #[
       (`JainFirst.Unconditional.ContinuationEquationContinuity.readoutInputDerivative, "definition"),
       (`JainFirst.Unconditional.ContinuationEquationContinuity.readoutInputDerivative_eq, "theorem"),
@@ -355,6 +443,9 @@ run_cmd do
       (`JainFirst.Unconditional.ContinuationEquationContinuity.MovingTraceFamily, "definition"),
       (`JainFirst.Unconditional.ContinuationEquationContinuity.exists_negativeMovingFormula, "theorem"),
       (`JainFirst.Unconditional.ContinuationEquationContinuity.exists_positiveMovingFormula, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationEquationContinuity.MovingClass, #[
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.MovingContinuousFramesOf, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.MovingContinuousFramesOf.toAdmissible, "theorem")]),
     (`JainFirst.Unconditional.ContinuationEquationContinuity.MovingContinuity, #[
       (`JainFirst.Unconditional.ContinuationEquationContinuity.continuous_formulaRotationMatrix, "theorem"),
       (`JainFirst.Unconditional.ContinuationEquationContinuity.continuous_formulaRotationMatrixMap, "theorem"),
@@ -365,6 +456,11 @@ run_cmd do
       (`JainFirst.Unconditional.ContinuationEquationContinuity.continuous_positiveMovingMatrixMap, "theorem"),
       (`JainFirst.Unconditional.ContinuationEquationContinuity.continuous_positiveMovingAlignments, "theorem"),
       (`JainFirst.Unconditional.ContinuationEquationContinuity.continuous_positiveMovingFeatures, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationEquationContinuity.MovingEquationContinuity, #[
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.negativeMoving_nativeC1_of_uniformJets, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.positiveMoving_nativeC1_of_uniformJets, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.negativeMoving_nativeC1, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.positiveMoving_nativeC1, "theorem")]),
     (`JainFirst.Unconditional.ContinuationEquationContinuity.MovingJetsBound, #[
       (`JainFirst.Unconditional.ContinuationEquationContinuity.movingTransportFeatures, "definition"),
       (`JainFirst.Unconditional.ContinuationEquationContinuity.contDiffOn_movingTransportFeatures, "theorem"),
@@ -376,8 +472,12 @@ run_cmd do
       (`JainFirst.Unconditional.ContinuationEquationContinuity.movingTransportFeatures_derivative_tails, "theorem"),
       (`JainFirst.Unconditional.ContinuationEquationContinuity.movingTransportFeatures_jet_translation, "theorem"),
       (`JainFirst.Unconditional.ContinuationEquationContinuity.movingTransportFeatures_jet_bound, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationEquationContinuity.MovingPaper, #[
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.paperContinuousFrames_moving, "theorem")]),
     (`JainFirst.Unconditional.ContinuationEquationContinuity.MovingSections, #[
       (`JainFirst.Unconditional.ContinuationEquationContinuity.exists_uniformMovingSections_natural, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationEquationContinuity.MovingSourceGauge, #[
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.nonempty_sourceGauge_ofMovingTrace, "theorem")]),
     (`JainFirst.Unconditional.ContinuationEquationContinuity.MovingSpliceFormula, #[
       (`JainFirst.Unconditional.ContinuationEquationContinuity.NeckRotationFormula, "inductive"),
       (`JainFirst.Unconditional.ContinuationEquationContinuity.exists_neckRotationFields_formula, "theorem"),
@@ -397,6 +497,24 @@ run_cmd do
       (`JainFirst.Unconditional.ContinuationEquationContinuity.centreCoefficient_eq_framedResidual, "theorem"),
       (`JainFirst.Unconditional.ContinuationEquationContinuity.negative_centreCoefficient_support, "theorem"),
       (`JainFirst.Unconditional.ContinuationEquationContinuity.positive_centreCoefficient_support, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationEquationContinuity.Paper, #[
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.paperContinuousFrames, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.paperContinuousFrames_admissible, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.paperContinuousFrames_toPreglue, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationEquationContinuity.PaperCompact, #[
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.paperContinuousFrames_ordinary, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.paperContinuousFrames_compactPhysical, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.paperContinuousFrames_compactFinal, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.paperContinuousFrames_ordinaryToIncoming, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.paperContinuousFrames_incomingToOrdinary, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.paperContinuousFrames_selectedCompact, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.paperContinuousFrames_ordinaryToSelectedIncoming, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.paperContinuousFrames_selectedIncomingToOrdinary, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.paperContinuousFrames_compact, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.paperContinuousFrames_of_moving, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationEquationContinuity.PaperStatement, #[
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.PaperContinuousFrames, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.PaperContinuousFrames.toAdmissible, "theorem")]),
     (`JainFirst.Unconditional.ContinuationEquationContinuity.Preglue, #[
       (`JainFirst.Unconditional.ContinuationEquationContinuity.continuous_straight, "theorem"),
       (`JainFirst.Unconditional.ContinuationEquationContinuity.continuousOn_negativeFormula, "theorem"),
@@ -413,8 +531,18 @@ run_cmd do
       (`JainFirst.Unconditional.ContinuationEquationContinuity.contMDiffOn_negativeFormula_joint, "theorem"),
       (`JainFirst.Unconditional.ContinuationEquationContinuity.contMDiffOn_negativeBreakingPreglue_joint, "theorem"),
       (`JainFirst.Unconditional.ContinuationEquationContinuity.contMDiffOn_positiveFormula_joint, "theorem"),
-      (`JainFirst.Unconditional.ContinuationEquationContinuity.contMDiffOn_positiveBreakingPreglue_joint, "theorem")])]
-  unless scopes.size == 42 do
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.contMDiffOn_positiveBreakingPreglue_joint, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationEquationContinuity.Retained, #[
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.RetainedCompactIsContinuous, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.retainCompactContinuousFrames, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.RetainedMovingIsContinuous, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.retainMovingContinuousFrames, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.PaperRetainedIsContinuous, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.retainedPaperFramesWithContinuity, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.continuousRetainedPaperFrames, "definition"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.continuousRetainedPaperFrames_continuous, "theorem"),
+      (`JainFirst.Unconditional.ContinuationEquationContinuity.continuousRetainedPaperFrames_toPreglue, "theorem")])]
+  unless scopes.size == 55 do
     throwError "Unexpected implementation origin count"
   let kindOf : ConstantInfo → String := fun info ↦
     match info with
@@ -515,7 +643,7 @@ run_cmd do
       ("private", toJson originPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"CONTINUATION_EQUATION_ORIGIN {originSummary.compress}"
-  unless checkedPublic.size == 274 do
+  unless checkedPublic.size == 363 do
     throwError "Unexpected required public head count"
   let summary := Json.mkObj [
     ("origins", toJson checkedOwners.size),
