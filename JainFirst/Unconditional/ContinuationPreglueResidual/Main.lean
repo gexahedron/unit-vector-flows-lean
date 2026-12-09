@@ -83,7 +83,7 @@ theorem negative_residual_of_original_weight
   have hu' : ∀ᶠ s in atTop, ∀ t ∈ Width,
       C.straight u.map (s, t) ∈ C.chart.source ∧
         ‖C.chart (C.straight u.map (s, t))‖ +
-          ‖fderivWithin ℝ (C.chart ∘ C.straight u.map) closedStrip (s, t)‖ ≤
+          ‖fderivWithin ℝ (C.chart ∘ C.straight u.map) Floer.closedStrip (s, t)‖ ≤
             (Bu + Bw) * Real.exp (-(rate * s)) := by
     filter_upwards [hu, eventually_ge_atTop (0 : ℝ)] with s hs hsgn t ht
     obtain ⟨hsrc, hb⟩ := hs t ht
@@ -95,7 +95,7 @@ theorem negative_residual_of_original_weight
   have hw' : ∀ᶠ s in atBot, ∀ t ∈ Width,
       C.straight w.map (s, t) ∈ C.chart.source ∧
         ‖C.chart (C.straight w.map (s, t))‖ +
-          ‖fderivWithin ℝ (C.chart ∘ C.straight w.map) closedStrip (s, t)‖ ≤
+          ‖fderivWithin ℝ (C.chart ∘ C.straight w.map) Floer.closedStrip (s, t)‖ ≤
             (Bu + Bw) * Real.exp (rate * s) := by
     filter_upwards [hw, eventually_le_atBot (0 : ℝ)] with s hs hsgn t ht
     obtain ⟨hsrc, hb⟩ := hs t ht
@@ -124,7 +124,7 @@ theorem positive_residual_of_original_weight
   have hw' : ∀ᶠ s in atTop, ∀ t ∈ Width,
       C.straight w.map (s, t) ∈ C.chart.source ∧
         ‖C.chart (C.straight w.map (s, t))‖ +
-          ‖fderivWithin ℝ (C.chart ∘ C.straight w.map) closedStrip (s, t)‖ ≤
+          ‖fderivWithin ℝ (C.chart ∘ C.straight w.map) Floer.closedStrip (s, t)‖ ≤
             (Bu + Bw) * Real.exp (-(rate * s)) := by
     filter_upwards [hw, eventually_ge_atTop (0 : ℝ)] with s hs hsgn t ht
     obtain ⟨hsrc, hb⟩ := hs t ht
@@ -136,7 +136,7 @@ theorem positive_residual_of_original_weight
   have hu' : ∀ᶠ s in atBot, ∀ t ∈ Width,
       C.straight u.map (s, t) ∈ C.chart.source ∧
         ‖C.chart (C.straight u.map (s, t))‖ +
-          ‖fderivWithin ℝ (C.chart ∘ C.straight u.map) closedStrip (s, t)‖ ≤
+          ‖fderivWithin ℝ (C.chart ∘ C.straight u.map) Floer.closedStrip (s, t)‖ ≤
             (Bu + Bw) * Real.exp (rate * s) := by
     filter_upwards [hu, eventually_le_atBot (0 : ℝ)] with s hs hsgn t ht
     obtain ⟨hsrc, hb⟩ := hs t ht
@@ -205,9 +205,6 @@ section Moving
 
 variable {D : Type} [Fintype D]
 
-local notation "Target" => CobordismFixedBoundaryAmbient (D → UnitSphere)
-local notation "IM" => (ModelWithCorners.prod
-  (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))
 local notation "R²" => EuclideanSpace ℝ (Fin 2)
 local notation "Fibre" => ((ℂ × (R² × R²)) × (D → R²))
 local notation "Amb" => ((ℂ × (Vec3 × Vec3)) × (D → Vec3))
@@ -234,10 +231,16 @@ local instance movingResidualJetProper : ProperSpace Jet := by
   exact FiniteDimensional.proper ℝ Jet
 
 variable {rW : ℝ} {hrW : 0 < rW} {W : NativeCylindricalTestWindow hrW} {forward : Bool}
-  {form : SmoothTwoForm IM Target} {K : ContinuationData form}
-  {lower upper : ChordInterval → Set Target}
-  {lowerBrane upperBrane : ChordInterval → BraneData IM Target}
-  {δ : ℝ} {Pm Pp : StripData form} {L₀m L₁m L₀p L₁p : Set Target}
+  {form : SmoothTwoForm (ModelWithCorners.prod
+    (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))
+    (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {K : ContinuationData form}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {lowerBrane upperBrane : ChordInterval → BraneData (ModelWithCorners.prod
+    (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))
+    (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {δ : ℝ} {Pm Pp : StripData form}
+  {L₀m L₁m L₀p L₁p : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
   {Wm Wp : Type} [NormedAddCommGroup Wm] [NormedSpace ℝ Wm]
   [NormedAddCommGroup Wp] [NormedSpace ℝ Wp]
   {Cm : ∀ x : HamiltonianChord Pm L₀m L₁m, ChordFlowCoordinates Pm L₀m L₁m x.val Wm}

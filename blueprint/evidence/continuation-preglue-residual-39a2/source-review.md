@@ -241,6 +241,13 @@ The next norm-transfer join replaces simplification through derivative
 coercions by explicit congruence of readout evaluation and of the native
 frame norm. It uses precisely the same established frame equality, then
 the original generic frame theorem, followed by the same centre equality.
+The first final-assembly repair explicitly names `Floer.closedStrip` in
+the four raw-tail bounds, matching the already proved coordinate and
+physical APIs. It expands the moving model and target in the variable
+declarations to the identical product model and cylindrical target used
+by `ContinuationBreakingFrames.Paper`. Removing the two captured-variable
+notations does not change those types. Every bound predicate, both signs,
+the nine cases, original frame witnesses and all hypotheses are unchanged.
 
 SHA-256 values at this checkpoint:
 
@@ -251,7 +258,7 @@ SHA-256 values at this checkpoint:
 | `Paper.lean` | `8a5bd38ee35f08fbc8b3d7d666bf3d462347c4a84f02fefb0425d4e82acff972` |
 | `Frame.lean` | `5658396fe1c8bf1f8ceb1fb912111bd4bd885113e173c2bcb9a1e58f00ad8458` |
 | `Norm.lean` | `c150b05b269ea0fcccf8d400fa6cfe314691117cf6c85fdbc59a5f00ee4843e9` |
-| `Main.lean` | `9f70ccc50e71b2eb98935733836b85cc3d18379a47fc718dedfcabf88d6f0f83` |
+| `Main.lean` | `0dd114746ea21f9bf57e8de8d90a397a4bbbd79bdfcceb1bcceb4a2fe98e0374` |
 | `Consumer.lean` | `63a864cbe3c53554eddfb0ed5c12a2768a87e4ada2bc75acaa94c1841f8699dd` |
 | `Window.lean` | `6d39e20838bb1d0615b0a7e5fcbd53b16ec1e733ec39de7260b529b6fc4be209` |
 

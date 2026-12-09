@@ -74,3 +74,17 @@ unverified. `diagnostic-b119/` preserves the bounded original diagnostic
 evidence. The independent whole-contract source review found no mismatch
 and correctly rejected the earlier failed packet; its report and verifier
 remain explicitly pending a successful complete original artifact.
+
+## Nine-root hosted checkpoint
+
+[Run 48244323802](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48244323802)
+checked exact source `8a43a9a3d150649dc636e93790e9895efd23fc7b`. All nine
+supporting implementation roots passed together, including both retained
+breaking estimates in Moving. Main reached first actual elaboration; its
+repair qualifies `Floer.closedStrip` and expands the original moving model
+and target in the variable declarations. The nine final paper cases,
+retained families, original weight and all conclusions remain unchanged.
+The bounded original packet is preserved under `diagnostic-8a43/`.
+Consumer and Audit have not yet passed. Independent complete source review
+continues to find no manuscript or original-contract mismatch; final
+compiler/audit/original-artifact acceptance remains pending.

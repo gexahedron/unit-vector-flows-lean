@@ -276,6 +276,32 @@ witnesses. Their independent source assessment does not establish fresh
 compiler or Audit success. Exact commit/body binding for this or a later
 snapshot will be repeated against the final authenticated artifact.
 
+### Frozen snapshot `8a43a9a3`
+
+The subsequent frozen proof is
+`8a43a9a3d150649dc636e93790e9895efd23fc7b` (tree
+`17a5a38a5980645cd6280f8248015345bf841b2d`), pinned by controller
+`08ea96ecf64c40b0ec434b9d6762cb7b7ab4b622`. I independently compared its
+committed implementation sources with the previously inspected `26d4bdbf`
+snapshot. The only further implementation changes are:
+
+| File | Further repair | Current SHA-256 |
+| --- | --- | --- |
+| `Compact.lean` | Replaced the two obsolete `<;> ring` tactic sequences by `; ring` after the same product-coordinate simplification | `75230c719701152b30d86e8c45857ed3abb2efab15b2b03fba67a2afea222497` |
+| `Moving.lean` | Opened the existing `NativeInterface.V2.BraneData` name and used `div_nonneg hR two_pos.le` to prove the same nonnegativity of `R / 2` in both sign branches | `a87145c7bf3ddcd2ef3319dc1578ee1e052b7f9f5cccbe02a412a975b3a1b051` |
+
+Neither repair changes a theorem statement, the chosen family, the weight,
+the splice location, the residual norm, or the quantifier order. The exact
+committed Audit source retains SHA-256
+`cf741344e3c1553ce7ba6b2d710c9d8a22548d868cd6cfc2e35de3964f88e61b`.
+I also checked the new committed controller and workflow: after replacing
+their literal proof pin by `<PROOF>`, their SHA-256 values are exactly the
+independently reviewed verifier pins. All executable gates are unchanged.
+
+Run `48244323802`, job `148098913419`, was still in strict checks when this
+source addendum was written. Earlier partial passed roots are not combined
+into a final acceptance claim.
+
 ## Final determination
 
 Pending complete authenticated original hosted evidence and completion of
