@@ -8,7 +8,7 @@ Reviewed control commit: `80e0a7915623e024c2aa328287079968145a452b`.
 
 No source-level blocking defect found. The local verifier is suitable for independently reviewing the scoped producer's original small artifact with authenticated connector records, independently obtained source snapshots and a separately reviewed current specification.
 
-This review establishes the control logic and its stated trust boundary. It does not assert a successful producer packet. The included first-run specification identifies failed diagnostic run `48320518023/1` and must remain diagnostic evidence. The corrected producer requires its own exact specification.
+This review establishes the control logic and its stated trust boundary. It does not assert a successful producer packet. The included first-run specification identifies failed diagnostic run `48320518023/1` and must remain diagnostic evidence. The corrected producer specification at `e898c49860badb755010f427a892fc81edbf2a65` is also reviewed below; no successful packet is asserted.
 
 ## Exact controls and retained acceptance logic
 
@@ -66,7 +66,7 @@ Borrowed dependency body availability remains an informational report. The accep
 
 The immutable corrected producer head is `e3d6b4242f984a948a67c85029b2e7c9205da555`, tree `202ef68a292014da6a865933ad9a0cd3f3846549`; I verified that commit/tree pair through GitHub.
 
-The current specification for run `48322839627/1` must include the separately reviewed corrected source hashes:
+The reviewed current specification for run `48322839627/1` includes the separately reviewed corrected source hashes:
 
 | File | Current SHA256 |
 | --- | --- |
@@ -77,7 +77,11 @@ The current specification for run `48322839627/1` must include the separately re
 
 I read the current helper/workflow at that immutable head. Relative to the previously reviewed exporter, the helper changes only the two source hashes and an explanatory comment; the workflow bytes are unchanged. The other five Lean hashes and common-control hashes remain those already independently reviewed and must be retained in the current specification.
 
-This control review does not itself approve an unseen specification or mark an in-progress producer successful.
+I independently reviewed `scoped-receiver-spec-e3d6b424.json` at commit `e898c49860badb755010f427a892fc81edbf2a65`, Git blob `3f45ed5355dd3e4ff2496372882591da14e02c21`, SHA256 `72d0b84d383e99e3afe8bddf177479289a90f70b29980c1d12d68ddaee56d1c7`. All sixteen pinned source/control hashes and all seven module hashes agree with independently reviewed bytes. The original proof reference, compiler/ABI, root inventories and all 24 required name/kind/owner rows are unchanged. The new run/head/tree/workflow identities agree with the intended corrected producer.
+
+The exact run-attempt API independently confirmed run `48322839627/1`, head `e3d6b4242f984a948a67c85029b2e7c9205da555`, and the custom workflow path. Its status was still `in_progress` during this review. The specification is suitable for the eventual packet at those identities; this approval does not mark the producer successful.
+
+The accompanying `source-snapshot-e3d6b424.json` report has SHA256 `a347862ceb0c7a1ca66ff28d27f3b0343c40cb217b422c433f1ed75f07d7255e` and records all sixteen pinned files. The eventual verifier must still bind the actual checked merge's independently fetched snapshots and Git tree.
 
 ## Verification boundary
 
