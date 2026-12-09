@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeSelectedStageZeroGeometry
 public import JainFirst.Unconditional.DiscNonlinear.CompletedFaceWeightedWeakCR
+import all JainFirst.Pairwise.NativeSelectedStageZeroGeometry
 import all JainFirst.Pairwise.MixedStageCompatibleCoreSpatialCoefficientIdentification
 import all JainFirst.Pairwise.MixedStageCompatibleCoreSpatialCoefficientDomain
 import all JainFirst.Pairwise.MixedStageCompatibleCoreSpatialCoefficients

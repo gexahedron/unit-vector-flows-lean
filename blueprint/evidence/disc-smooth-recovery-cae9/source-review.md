@@ -71,11 +71,17 @@ The reviewer independently inspected the actual five-file diff and full resultin
 
 The preceding hosted build at source `5c8fdf4515a0f91f5a45624c4fe8182126d7cc16` failed and supplies diagnostics only. No successful fresh compilation or executed audit is inferred for this repaired revision. Mathematical acceptance remains pending the exact revised-source build and independent original-artifact review.
 
+## Module visibility repair and retained selected data
+
+The reviewer independently checked the sole change in `fb1cd7794a41644d03aa383fc1b615022ffa8873`: `OrdinaryGeometry` privately imports all of `NativeSelectedStageZeroGeometry`, while retaining the existing public import. The existing `SelectedStageZero.ambientGeometry` definition is declared without exposed bodies and has the literal field `inclusion := sphereProductInclusion D`. Making that same body available allows the unchanged physical-readout proof to reduce its inclusion projection. This is a module-visibility repair; all public statements, hypotheses, coefficient-domain arguments, supplied states, tubes and proof bodies remain unchanged. The source-contract review passes at the updated fingerprint. The preceding `a417` build remains failed diagnostic evidence, and fresh compilation and exhaustive-audit acceptance of the repaired source are still pending.
+
+The reviewer also checked that `StageWeight` is part of the original retained selector, rather than a new analytic premise or a consequence of positivity alone. The already formalized `nonlinear-estimates--disc-face-sections` action retains this same selected weight with W. In `RetainedJointOriginalDiscWSelection.lean`, `selectedWeightOrder_retainedJointOriginalDiscW_with_physical_domains` returns both `∀ P, StageWeight G φ P δ` and the selected original W in one packet. `exists_retainedJointOriginalDiscW_with_physical_domains` uses that external `hw` when constructing W; the bare W record does not itself imply it. The Hamiltonian-identification lemma `retainedNativeDiscAxes_hamiltonian` uses the selected final-stage exclusion, with the original base-height identity at the empty stage and `P.height` otherwise. Smooth recovery uses that Hamiltonian identity and `hw.1.le`, not a new smoothness or Fredholm assumption. Consequently the original action retains its existing selected data and requires no additional unfinished prerequisite beyond the coherent correction family.
+
 ## Reviewed source fingerprints
 
 | File | SHA256 |
 | --- | --- |
-| `JainFirst/Unconditional/DiscSmoothRecovery/OrdinaryGeometry.lean` | `7c2ae22663fa78f684d476191894c4e83f99e1950b308363f5aed09e93bc7b49` |
+| `JainFirst/Unconditional/DiscSmoothRecovery/OrdinaryGeometry.lean` | `ad391560d209142b66f4f61a074a14a8e6dbdef19a98a89cac0c0a683033d592` |
 | `JainFirst/Unconditional/DiscSmoothRecovery/OrdinaryCore.lean` | `df66f9246d6f330ce76db4d6440dd77ee3ec4967a4be24f6de23b7ca65d93fca` |
 | `JainFirst/Unconditional/DiscSmoothRecovery/Ordinary.lean` | `c7f978e1d3055c357e5fac66b9a6939f7834b5b161f20ec8a7d72b2056d2d919` |
 | `JainFirst/Unconditional/DiscNonlinear/CompletedTrineFaceWMeasuredZeroRegularity.lean` | `d10e52b075c55867dddc870ccc67db2579749e8337ebaf17624c6a1bd7991e77` |
