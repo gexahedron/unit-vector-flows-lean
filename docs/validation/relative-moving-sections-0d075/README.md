@@ -40,3 +40,26 @@ Lean 4.36.0, release commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`.
 Dependencies are to be verified against the locked manifest and current
 source before reuse.  Fresh owned roots, exhaustive origin/axiom audits,
 and independent original-contract/evidence review will be recorded here.
+
+## First hosted compiler result
+
+Run `48400404474` authenticated the exact inherited cohort and invoked the
+unchanged common strict checker on source commit
+`7111b973ca114feec5f479d374e32fcfe90ae160`.
+`NativeRelativeContinuationSectionMovingZero` passed with stable inputs and
+all six output parts. Four other roots reported elaboration or strict-linter
+errors; seven roots, including the audit, were blocked by those failures.
+The source repairs are being checked in a new fresh run. The contribution
+has not yet received executable or mathematical acceptance.
+
+The first hosted provider archive, raw receipts, complete logs and output
+hashes are recorded in the accompanying hosted-run review. The separate
+local diagnostic archive retains the earlier local failures and interruptions;
+its zero-pass status describes those local attempts only.
+
+The independently reviewed `moving-native-atlas-handoff.md` gives the exact
+remaining relative-atlas adapters, their existing theorem suppliers, and
+their unreduced hypotheses. In particular, the existing finite-energy
+theorem's fixed collars cannot be filled directly by the translated family's
+neck-dependent tails. The roadmap correction is also pinned in the lossless
+diagnostic transport index.

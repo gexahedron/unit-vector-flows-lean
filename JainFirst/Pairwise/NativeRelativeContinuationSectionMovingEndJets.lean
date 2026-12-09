@@ -74,7 +74,7 @@ theorem movingRelativeContinuation_fullEndJets_of_actualRates {δ : ℝ}
     (Kminus : Family G φ edge hRef Up hUp hR W s a Datum (!forward))
     (bplus bminus : Λ) (T : ℝ) (c : Λ × Λ)
     {input output : HamiltonianChord Datum
-      (movingLowerTrack G edge hRef Up hUp W a forward chordStart)
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp W a forward chordStart)
       (upperBrane edge hR s).support}
     (u : ContinuationStrip
       (translatedData Kplus.family Kminus.family bplus bminus T c)
@@ -109,7 +109,7 @@ theorem movingRelativeContinuation_fullEndJets_of_actualRates {δ : ℝ}
       fun r hr t x ↦ hExact.complexStructure r (Or.inl hr) t x⟩
   have hLowTail : ∀ r ∈ sourceTails (|T| + 2),
       lowerTrack G edge hRef Up hUp W a forward T (stripParameter r) =
-        movingLowerTrack G edge hRef Up hUp W a forward chordStart := by
+        NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp W a forward chordStart := by
     intro r hr
     have hT : T ∈ Ioo (T - 1) (T + 1) := ⟨by linarith, by linarith⟩
     unfold lowerTrack
@@ -118,7 +118,7 @@ theorem movingRelativeContinuation_fullEndJets_of_actualRates {δ : ℝ}
   cases forward with
   | true =>
     -- Both ends of the outgoing-based round trip are the original outgoing brane.
-    have hBase : movingLowerTrack G edge hRef Up hUp W a true chordStart = L₀_out.support := by
+    have hBase : NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp W a true chordStart = L₀_out.support := by
       simpa only [ite_true] using Kplus.lower_negative_collar chordStart (Or.inl rfl)
     let input' : HamiltonianChord A L₀_out.support L₁.support :=
       ⟨input.val, hBase ▸ input.property.1, input.property.2.1, input.property.2.2.1,
@@ -143,7 +143,7 @@ theorem movingRelativeContinuation_fullEndJets_of_actualRates {δ : ℝ}
         Wp.rate_pos Wn.rate_pos hp_jets hn_jets⟩
   | false =>
     -- Both ends of the incoming-based round trip are the original incoming brane.
-    have hBase : movingLowerTrack G edge hRef Up hUp W a false chordStart = L₀_in.support := by
+    have hBase : NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp W a false chordStart = L₀_in.support := by
       simpa only [Bool.false_eq_true, ite_false] using
         Kplus.lower_negative_collar chordStart (Or.inl rfl)
     let input' : HamiltonianChord A L₀_in.support L₁.support :=
@@ -177,8 +177,10 @@ local notation "hRef" => Native.Slice.Block.productStructure_compatible (Dart E)
 local notation "Up" => manuscriptUpper hR edge
 local notation "hUp" => manuscriptUpper_compatible hR edge
 
-variable {Q : EndFamily hRef Up hUp a U}
-  (hQ : EndMembers G φ edge hRef Up hUp hR a U Q)
+variable {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) a U}
+  (hQ : EndMembers G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR a U Q)
   (W : NativeCylindricalTestWindow hR) (s : Finset E) (p b : Λ)
 
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
@@ -189,15 +191,15 @@ moving relative continuation family.  The original common weight and both
 complete endpoint paths are unchanged. -/
 theorem movingRelativeContinuation_fullEndJets_of_retainedRates {δ : ℝ}
     (outgoing : EdgeMemberSpectralRateWeight hQ W s
-      (contDiff_cylindricalTestProfile WB.H (WB.C + 1)) δ)
+      (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) δ)
     (incoming : EdgeMemberSpectralRateWeight hQ W s
-      (contDiff_cylindricalTestProfile WB.H (-WB.C - 2)) δ)
+      (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) δ)
     {forward : Bool}
     (Kplus : Family G φ edge hRef Up hUp hR WB s a Datum forward)
     (Kminus : Family G φ edge hRef Up hUp hR WB s a Datum (!forward))
     (bplus bminus : Λ) (T : ℝ) (c : Λ × Λ)
     {input output : HamiltonianChord Datum
-      (movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
       (upperBrane edge hR s).support}
     (u : ContinuationStrip
       (translatedData Kplus.family Kminus.family bplus bminus T c)

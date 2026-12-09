@@ -51,6 +51,7 @@ def jointDomain (q : P × (X × E) → A) (O : Set A) : Set (P × (Jet(X) × E))
   {p | Injective (jointVertical q (p.1, p.2.1.1, p.2.2)) ∧
     q (p.1, p.2.1.1, p.2.2) ∈ O}
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ A] in
 theorem vertical_atParameter (q : P × (X × E) → A)
     (hq : ContDiff ℝ ∞ q) (a : P) (y : X × E) :
     vertical (fun r : X × E ↦ q (a, r)) y = jointVertical q (a, y) := by
@@ -61,6 +62,7 @@ theorem vertical_atParameter (q : P × (X × E) → A)
   rw [vertical, hf]
   rfl
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ A] in
 theorem horizontal_atParameter (q : P × (X × E) → A)
     (hq : ContDiff ℝ ∞ q) (a : P) (p : Jet(X) × E) (v : Point) :
     horizontal (fun r : X × E ↦ q (a, r)) p v = jointHorizontal q (a, p) v := by

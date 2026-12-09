@@ -2,6 +2,8 @@ module
 
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceGeometry
 public import JainFirst.Pairwise.NativeSelectedContinuationSectionTangents
+import all JainFirst.Floer.V4.PairExistence.CompactFiberDerivative
+import all JainFirst.Native.BlockF2TraceBound
 
 /-!
 # Construct the actual finite readout at every moving reference neck
@@ -186,7 +188,7 @@ theorem exists_movingReferenceReadout
     exists_continuationBoundedLength_compactification (R := |T₀| + 2) (by positivity)
   let ℓ : C(Square, ℝ) := ⟨l ∘ Prod.fst, l.continuous.comp continuous_fst⟩
   let t : C(Square, ℝ) := ⟨fun a ↦ (a.2 : ℝ), continuous_subtype_val.comp continuous_snd⟩
-  let p : C(Square, Ambient) := ⟨incl ∘ v, incl.contMDiff.continuous.comp v.continuous⟩
+  let p : C(Square, Ambient) := ⟨incl ∘ v, (incl).contMDiff.continuous.comp v.continuous⟩
   let compactFeature : C(Square, Feature) := ℓ.prodMk (cobordismFixedBoundaryFeature incl v Fr.matrix)
   let χ := stripMap compactFeature
   let rawReadout (x : Feature × Fibre) := T.smoothReadout (x.1.2, x.2)
@@ -200,7 +202,7 @@ theorem exists_movingReferenceReadout
     (contDiff_relativePhysicalReadout W forward 0 hclock hRawReadout).comp
       (contDiff_const.prodMk contDiff_id)
   have pSmooth : ContDiffOn ℝ ∞ (stripMap p) Floer.closedStrip :=
-    (incl.contMDiff.comp_contMDiffOn hv).contDiffOn
+    ((incl).contMDiff.comp_contMDiffOn hv).contDiffOn
   have tSmooth : ContDiffOn ℝ ∞ (stripMap t) Floer.closedStrip :=
     contDiff_snd.contDiffOn.congr fun z hz ↦ congrArg Subtype.val (projIcc_of_mem zero_le_one hz)
   have hℓ : stripMap ℓ = fun z : Point ↦ continuationBoundedLength (|T₀| + 2) z.1 :=

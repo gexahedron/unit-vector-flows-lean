@@ -23,7 +23,6 @@ namespace JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference
 open Floer Floer.V4 Analysis NativeInterface.V2 Unconditional.ContinuationEndJets
   NativeCylindricalSelectedComparison NativeSelectedContinuationSection
   NativeRelativeContinuationSection NativeRelativeContinuationMoving.Readout
-open JainFirst.Native.Slice.Block (uniqueDiffOn_closedStrip)
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -179,14 +178,14 @@ theorem exists_reference_ambient_firstJetBound
   dsimp only
   let r : C(Square, ℝ) :=
     ⟨sectionGaugeClock forward T₀ 0, continuous_sectionGaugeClock forward T₀ 0⟩
-  let p : C(Square, Ambient) := ⟨incl ∘ u.map, incl.contMDiff.continuous.comp u.map.continuous⟩
+  let p : C(Square, Ambient) := ⟨incl ∘ u.map, (incl).contMDiff.continuous.comp u.map.continuous⟩
   have pSmooth : ContDiffOn ℝ ∞ (stripMap p) Floer.closedStrip :=
-    (incl.contMDiff.comp_contMDiffOn u.smooth).contDiffOn
+    ((incl).contMDiff.comp_contMDiffOn u.smooth).contDiffOn
   have rSmooth : ContDiffOn ℝ ∞ (stripMap r) Floer.closedStrip :=
     (contDiffOn_sectionGaugeClock_spatial forward T₀).comp
       (contDiff_const.prodMk contDiff_id).contDiffOn (fun _ hz ↦ ⟨mem_univ _, hz⟩)
   obtain ⟨BP, hBP, hP⟩ :=
-    global_firstJet_bound_of_continuationStripFullEndJets hEnd incl incl.contMDiff
+    global_firstJet_bound_of_continuationStripFullEndJets hEnd incl (incl).contMDiff
   obtain ⟨BR, hBR, hRbound⟩ := exists_referenceClock_firstJetBound forward T₀
   obtain ⟨BA, hBA, hA⟩ := exists_nativeContinuation_prodMk_firstJetBound r p
     rSmooth pSmooth hBR hBP hRbound hP
@@ -195,7 +194,7 @@ theorem exists_reference_ambient_firstJetBound
   obtain ⟨B, hB, hBound⟩ := exists_nativeContinuation_comp_firstJetBound (r.prodMk p) m hm
     (rSmooth.prodMk pSmooth) hBA hA
   refine ⟨B, hB, ?_⟩
-  have heq : stripMap ((⟨m, hm.continuous⟩ : C(ℝ × Ambient, Ambient)).comp (r.prodMk p)) =
+  have heq : m ∘ stripMap (r.prodMk p) =
       fun w : Point ↦ incl (stripMap (sectionGaugePhysicalMap W forward T₀ 0 u.map) w) := by
     funext w
     exact planarGaugeAmbientMotion_inclusion W _ _

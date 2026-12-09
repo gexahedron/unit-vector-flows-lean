@@ -2,6 +2,8 @@ module
 
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReadout
 public import JainFirst.Floer.V4.PairExistence.SpatialSphereNormalization
+import all JainFirst.Floer.V4.PairExistence.SpatialSphereNormalization
+import all JainFirst.Floer.V4.PairExistence.StationarySphereFrameNorm
 
 /-!
 # Normalization of the original full cylindrical ambient product
@@ -78,6 +80,7 @@ theorem contMDiffOn_fullAmbientNormalize :
   simp only [fullAmbientNormalize, cobordismFixedBoundary_fullAmbientInclusion,
     cobordismFixedBoundary_prodAmbient_apply, cobordismFixedBoundary_sphereInclusion,
     cobordismFixedBoundary_sphereProductInclusion, SmoothEmbedding.coe_ofIsSmoothEmbedding,
-    normalizeSphere_inclusion, sphereProductNormalize_inclusion]
+    normalizeSphere_inclusion, sphereProductNormalize_inclusion,
+    SmoothEmbedding.coe_id, id_eq]
 
 end JainFirst.Pairwise.NativeRelativeContinuationMoving.Readout

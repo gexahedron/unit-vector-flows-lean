@@ -71,8 +71,10 @@ local instance movingSelectedAttachmentTraceAtlas : ChartedSpace ((ℝ × ℝ) �
 local instance movingSelectedAttachmentTraceManifold : IsManifold IT ∞ (cylindricalTrace hR) :=
   cylindricalTraceSmoothAtlas_isManifold hR (Fact.out (p := R < 1 / 8))
 
-variable {Q : EndFamily hRef Up hUp a U}
-  (hQ : EndMembers G φ edge hRef Up hUp hR a U Q)
+variable {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) a U}
+  (hQ : EndMembers G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR a U Q)
   (W : NativeCylindricalTestWindow hR) (s : Finset E) (p b : Λ)
 
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
@@ -85,7 +87,7 @@ variable {forward : Bool}
   (Kminus : Family G φ edge hRef Up hUp hR WB s a Datum (!forward))
   (bplus bminus : Λ) (p₀ : Parameter)
   {input output : HamiltonianChord Datum
-    (movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
+    (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
     (upperBrane edge hR s).support}
   (u : ContinuationStrip
     (translatedData Kplus.family Kminus.family bplus bminus p₀.1 p₀.2)
@@ -142,9 +144,9 @@ coefficient formulas, smoothness proof, readback, or full-end-jet premise. -/
 theorem exists_retainedMovingRelative_nativeContinuationSection
     {δ : ℝ} (hδ : 0 ≤ δ)
     (outgoing : EdgeMemberSpectralRateWeight hQ W s
-      (contDiff_cylindricalTestProfile WB.H (WB.C + 1)) δ)
+      (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) δ)
     (incoming : EdgeMemberSpectralRateWeight hQ W s
-      (contDiff_cylindricalTestProfile WB.H (-WB.C - 2)) δ) :
+      (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) δ) :
     RetainedMovingNativeSectionAt hQ W s p b
       Kplus Kminus bplus bminus p₀ u δ := by
   have hlo (c : ChordInterval) :

@@ -105,3 +105,13 @@ The exact established-theorem reuse path and the remaining relative native-chart
 ## JointReadout elaboration repair source finding: pass
 
 The reviewed second JointReadout source replaces two direct rewrites by explicit typed `fderiv` equalities obtained from the same existing `HasFDerivAt` proof. This reconciles the syntactic composition `q ∘ Prod.mk a` with its definitionally equal lambda. Neither theorem statement, hypothesis, definition nor mathematical dependency changes. The first snapshot remains preserved and the revised proof bytes are recorded separately. Compiler acceptance still depends on the final fresh strict run.
+
+## Repairs after the first hosted run: source finding pass
+
+The full seven-file diff against frozen source commit `7111b973ca114feec5f479d374e32fcfe90ae160` was independently reviewed. `JointReadout` explicitly omits two unused finite-dimensional instances, for E and A, from the vertical/horizontal specialization identities. Those two helper statements become more general; no lint is disabled and the finite-dimensional requirements of the actual left-inverse construction remain intact.
+
+`MovingNormalize` explicitly imports the already used private normalization/frame lemmas and simplifies the identity embedding in the inclusion proof. `MovingReferenceGeometry` removes an unused private namespace opening, parenthesizes local-notation projections, and states its comparison using the actual composed function. `MovingReference` adds the required private-lemma imports and parenthesizes the same ambient-inclusion projection. These repairs change no normalization, tube, frame, feature, radius, state completion or selected witness.
+
+`MovingEndJets`, `MovingReferenceSelected` and `MovingSelectedAttachment` fully qualify the intended selected-comparison lower track, expand the existing retained-family structure notations in the dependent variable declarations, and parenthesize buffered-window field projections. The original datum, full chords, retained weight/rates and conclusion predicates are unchanged. No target theorem is introduced as a premise.
+
+All four newly explicit direct dependency imports already belong to the exact inherited cohort and retain their qualified source hashes. The implementation/audit scope remains eleven plus one. Seven new immutable source revisions are recorded in `round-2-source-review.json` and the snapshot manifest; every earlier snapshot remains available. The first hosted run's one strict `MovingZero` success does not replace fresh checks of this repaired contribution or the still-blocked exhaustive audit. The original action remains Open.
