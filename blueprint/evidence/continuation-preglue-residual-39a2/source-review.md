@@ -223,6 +223,13 @@ rewrites, with the same incoming/outgoing profiles in each Boolean case.
 The four ordinary/incoming bridges rewrite the original support identity
 in the goal before applying the same ordinary endpoint supplier. These
 changes preserve all nine branches and introduce no new weight or endpoint.
+The subsequent moving-track repair uses the published `track_start_eq`
+and `track_finish_eq` lemmas from `ContinuationBreakingPreglue.ClassesMoving`,
+as the original paper preglue and frame constructors do. Their assumptions
+are exactly the same stored negative and positive collar fields. Their
+Boolean cases give the same buffered incoming/outgoing lower branes; they
+bridge the two namespace presentations of the original track without
+changing the theorem's track expressions or selecting a new track.
 The first norm-transfer amendments were also inspected: the two actual
 zero-section frame identities now explicitly prove that evaluation of the
 zero vector is zero, then transport the dependent `tube_frame` through that
@@ -230,6 +237,10 @@ equality. Transport of the actual centre through `mfderiv` is
 expressed using congruence of an explicitly ambient-valued function. These
 are the same original centre equalities, with no change to the frame,
 uniform constant or physical norm hypotheses.
+The next norm-transfer join replaces simplification through derivative
+coercions by explicit congruence of readout evaluation and of the native
+frame norm. It uses precisely the same established frame equality, then
+the original generic frame theorem, followed by the same centre equality.
 
 SHA-256 values at this checkpoint:
 
@@ -237,9 +248,9 @@ SHA-256 values at this checkpoint:
 | --- | --- |
 | `CoordinateJets.lean` | `9ef4dc957964e6c9efb5e7d45ad25d0ff3a711bd2b0457d8bc8009badb868d39` |
 | `EndJets.lean` | `c8a58ad18132973a2a678137fad0df31b5eec81e3cc32e399bcba6a150dc4bf3` |
-| `Paper.lean` | `21dfeca8f9d906d34ee4935d6bff3e65f07fd9ff69e7c2f2072958b74d98bb2b` |
+| `Paper.lean` | `8a5bd38ee35f08fbc8b3d7d666bf3d462347c4a84f02fefb0425d4e82acff972` |
 | `Frame.lean` | `5658396fe1c8bf1f8ceb1fb912111bd4bd885113e173c2bcb9a1e58f00ad8458` |
-| `Norm.lean` | `b6ae6a57021533672f65502b9098f870e76edcd0df1478f6cccef426005bfd75` |
+| `Norm.lean` | `c150b05b269ea0fcccf8d400fa6cfe314691117cf6c85fdbc59a5f00ee4843e9` |
 | `Main.lean` | `9f70ccc50e71b2eb98935733836b85cc3d18379a47fc718dedfcabf88d6f0f83` |
 | `Consumer.lean` | `63a864cbe3c53554eddfb0ed5c12a2768a87e4ada2bc75acaa94c1841f8699dd` |
 | `Window.lean` | `6d39e20838bb1d0615b0a7e5fcbd53b16ec1e733ec39de7260b529b6fc4be209` |

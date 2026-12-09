@@ -81,8 +81,12 @@ theorem readout_vertical_centre_frame {z : Point} (hz : z ∈ Floer.closedStrip)
   have h := readout_vertical_tube_frame W.tube incl (stripMap W.features)
     A.readout A.readout_smooth hRead hz hx v
   calc
-    _ = (show Amb from mfderiv I 𝓘(ℝ, Amb) incl (W.tube.tube (z, 0)) v) := by
-      simpa only [← hFrame] using h
+    _ = ((fderiv ℝ A.readout (stripMap W.features z, 0)).comp
+        (ContinuousLinearMap.inr ℝ F X)) (W.tube.tube_frame z 0 hx v) :=
+      congrArg (fun e : X ≃L[ℝ] X ↦
+        ((fderiv ℝ A.readout (stripMap W.features z, 0)).comp
+          (ContinuousLinearMap.inr ℝ F X)) (e v)) hFrame
+    _ = (show Amb from mfderiv I 𝓘(ℝ, Amb) incl (W.tube.tube (z, 0)) v) := h
     _ = _ := congrArg (fun p : M ↦ (show Amb from mfderiv I 𝓘(ℝ, Amb) incl p v)) hCentre
 
 /-- A bound for the actual unweighted framed centre residual gives the
@@ -134,11 +138,12 @@ theorem exists_uniform_centre_frame_bound (A : FixedCoefficients incl F) :
     exact W.readout_tube q hq x (by simpa only [W.tube_radius] using hx)
   have h := hBound δ W.planes W.tube (stripMap W.features)
     (fun q _ ↦ W.features_mem (stripParameter q.1, chordParameter q.2)) hRead z hz v
-  have h' : ‖W.tube.frame 0 z v‖ ≤
-      B * ‖(show Amb from mfderiv I 𝓘(ℝ, Amb) incl (W.tube.tube (z, 0)) v)‖ := by
-    simpa only [← hFrame] using h
-  exact h'.trans_eq (congrArg (fun a : Amb ↦ B * ‖a‖)
-    (congrArg (fun p : M ↦ (show Amb from mfderiv I 𝓘(ℝ, Amb) incl p v)) hCentre))
+  calc
+    ‖W.tube.frame 0 z v‖ = ‖W.tube.tube_frame z 0 hx v‖ :=
+      congrArg (fun e : X ≃L[ℝ] X ↦ ‖e v‖) hFrame
+    _ ≤ B * ‖(show Amb from mfderiv I 𝓘(ℝ, Amb) incl (W.tube.tube (z, 0)) v)‖ := h
+    _ = _ := congrArg (fun a : Amb ↦ B * ‖a‖)
+      (congrArg (fun p : M ↦ (show Amb from mfderiv I 𝓘(ℝ, Amb) incl p v)) hCentre)
 
 /-- Transfer an eventual ambient physical residual estimate to the exact
 retained section family. Every tube, full endpoint path, boundary track and

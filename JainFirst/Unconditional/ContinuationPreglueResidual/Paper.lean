@@ -162,14 +162,14 @@ theorem selectedMoving_rateSuppliers (s : Finset E) (p b : Λ) (forward : Bool)
       (movingLowerTrack G edge hRef Up hUp WB a forward chordFinish)
       (upperBrane edge hR s).support δ := by
   constructor
-  · rw [K.lower_negative_collar chordStart (Or.inl rfl)]
-    cases forward <;> simp only [Bool.false_eq_true, ite_false, ite_true]
+  · rw [track_start_eq G φ edge hR hRef Up hUp WB a forward K.lower_negative_collar]
+    cases forward
     · exact retainedProfile_endpointRateSupplier hQ W s p b
         (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) hIn
     · exact retainedProfile_endpointRateSupplier hQ W s p b
         (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) hOut
-  · rw [K.lower_positive_collar chordFinish (Or.inl rfl)]
-    cases forward <;> simp only [Bool.false_eq_true, ite_false, ite_true]
+  · rw [track_finish_eq G φ edge hR hRef Up hUp WB a forward K.lower_positive_collar]
+    cases forward
     · exact retainedProfile_endpointRateSupplier hQ W s p b
         (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) hOut
     · exact retainedProfile_endpointRateSupplier hQ W s p b

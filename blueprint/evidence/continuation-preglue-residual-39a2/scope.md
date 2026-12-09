@@ -39,3 +39,17 @@ The earlier released preglue-error lane reported unpublished partial files. Thos
 The unique contribution manifest lists eleven implementation origins and one exhaustive audit. The audit requires all 58 public theorem/definition heads at their actual module origins, inspects every originating private/generated declaration recursively for axioms, and prints complete types plus the bodies of the five contract definitions. Only `propext`, `Classical.choice` and `Quot.sound` are allowed. The audit is source code awaiting successful execution; its presence is not acceptance.
 
 Independent source reviews of the coordinate transfer, physical splice, frame comparison, original weight suppliers, all-nine attachment and threshold consumers found no contract mismatch. Their exact reviewed source digests are recorded separately. Final exact-source compilation and evidence review remain pending.
+
+## Second complete diagnostic run
+
+[Run 48239230268](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48239230268)
+checked exact source `804bd3bfcb4e96560a10115512de775ca4e94565`. The five
+independent roots Window, Frame, Core, EndJets and CoordinateJets passed
+fresh strict compilation. Norm retained two expression-transport errors,
+Compact reached its first actual diagnostics, and Paper retained two
+namespace-presentation rewrite errors. The downstream four roots remained
+blocked. Original diagnostics are preserved under `diagnostic-804/`.
+Reviewed repairs use explicit equality transport and existing literal
+endpoint-track identities; no mathematical statement or premise changes.
+Complete compiler, exhaustive audit and independent original-artifact
+acceptance are still pending.
