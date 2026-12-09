@@ -28,6 +28,7 @@ open JainFirst.Floer JainFirst.Pairwise
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2400000
+set_option linter.unusedSectionVars false
 
 variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -72,7 +73,7 @@ theorem endJetsAt_mono_rate {K : ContinuationData form}
 
 /-- The opposite matched ends of a negative breaking admit one rate
 strictly above the retained weight. -/
-theorem negative_matchedEndJets {K : ContinuationData form}
+theorem negative_matchedEndJets [I.Boundaryless] {K : ContinuationData form}
     {lower upper : ChordInterval → Set M} {P : StripData form} {L₀ L₁ : Set M}
     {δ : ℝ} (hRate : EndpointRateSupplier P L₀ L₁ δ)
     (hcol : NegativeExactCollar K lower upper P L₀ L₁)
@@ -93,7 +94,7 @@ theorem negative_matchedEndJets {K : ContinuationData form}
 
 /-- The opposite matched ends of a positive breaking admit one rate
 strictly above the same retained weight. -/
-theorem positive_matchedEndJets {K : ContinuationData form}
+theorem positive_matchedEndJets [I.Boundaryless] {K : ContinuationData form}
     {lower upper : ChordInterval → Set M} {P : StripData form} {L₀ L₁ : Set M}
     {δ : ℝ} (hRate : EndpointRateSupplier P L₀ L₁ δ)
     (hcol : PositiveExactCollar K lower upper P L₀ L₁)

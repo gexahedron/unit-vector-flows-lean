@@ -76,16 +76,16 @@ theorem ordinary_endpointRateSupplier
     (P : OrdinaryStageFamily G φ ordinaryAxes F aL) (s : Finset E) {δ : ℝ}
     (hOrd : OrdinaryStageAllStagesAdmissible G φ P δ) :
     EndpointRateSupplier (P.data s) G.vertexConstraint (edgeStage s) δ := by
-  intro K out s₀ hExact lower upper input output hLow hUp u g hg
-  exact ordinaryStage_endJetsAt G φ P s hOrd out hExact hLow hUp u g hg
+  intro K out s₀ hExact lower upper input output hLow hUpperEnd u g hg
+  exact ordinaryStage_endJetsAt G φ P s hOrd out hExact hLow hUpperEnd u g hg
 
 /-- The literal original physical cylindrical endpoint supplies its rate. -/
 theorem physical_endpointRateSupplier (i : Finset E × Bool) {δ : ℝ}
     (hCyl : CylindricalCompactEndsAdmissible G φ edge hRef Up hUp hR a δ) :
     EndpointRateSupplier (Physical i) G.vertexConstraint (Y i).support δ := by
-  intro K out s₀ hExact lower upper input output hLow hUp u g hg
+  intro K out s₀ hExact lower upper input output hLow hUpperEnd u g hg
   exact cylindricalCompact_physical_endJetsAt G φ edge hRef Up hUp hR a i hCyl
-    out hExact hLow hUp u g hg
+    out hExact hLow hUpperEnd u g hg
 
 /-- The original final-time endpoint supplies its rate on its moved
 lower brane, without replacing the complete chord path. -/
@@ -93,16 +93,16 @@ theorem final_endpointRateSupplier (i : Finset E × Bool) {δ : ℝ}
     (hCyl : CylindricalCompactEndsAdmissible G φ edge hRef Up hUp hR a δ) :
     EndpointRateSupplier (Final i)
       (chordFinalLower (Physical i) G.vertexConstraint) (Y i).support δ := by
-  intro K out s₀ hExact lower upper input output hLow hUp u g hg
+  intro K out s₀ hExact lower upper input output hLow hUpperEnd u g hg
   exact cylindricalCompact_final_endJetsAt G φ edge hRef Up hUp hR a i hCyl
-    out hExact hLow hUp u g hg
+    out hExact hLow hUpperEnd u g hg
 
 /-- A selected compact endpoint uses the selected member's own witness. -/
 theorem selectedCompact_endpointRateSupplier (p : Λ) (i : Finset E × Bool) {δ : ℝ}
     (hRate : CompactMemberRateWeight (G := G) (φ := φ) (edge := edge) (hR := hR) Q δ) :
     EndpointRateSupplier (Q.data p i) G.vertexConstraint (Y i).support δ := by
-  intro K out s₀ hExact lower upper input output hLow hUp u g hg
-  exact selectedCompact_endJetsAt G φ edge hRate p i out hExact hLow hUp u g hg
+  intro K out s₀ hExact lower upper input output hLow hUpperEnd u g hg
+  exact selectedCompact_endJetsAt G φ edge hRate p i out hExact hLow hUpperEnd u g hg
 
 end Compact
 
@@ -135,7 +135,7 @@ theorem retainedProfile_endpointRateSupplier (s : Finset E) (p b : Λ)
   let _ : UB.model.Boundaryless :=
     inferInstanceAs ((IT).prod (nativeStageModel (remainingActive edge s))).Boundaryless
   let _ : IsManifold UB.model ∞ UB.carrier := upperBrane_isManifold edge hR s
-  intro K out s₀ hExact lower upper input output hLow hUp u g hg
+  intro K out s₀ hExact lower upper input output hLow hUpperEnd u g hg
   obtain ⟨x, y, hx, hy, Wrate, hδW⟩ := (hRate p b g).2 out
   refine ⟨Wrate.rate, Wrate.rate_pos, hδW, ?_⟩
   exact exists_zeroHContinuation_endJets_of_witness
@@ -143,7 +143,7 @@ theorem retainedProfile_endpointRateSupplier (s : Finset E) (p b : Λ)
       (sphereProductForm_isSymplectic (RemainingDart edge)))
     (retainedData_hamiltonian_zero hQ W s p b) rfl rfl
     (lowerBrane_isLagrangian G φ edge (Physical (∅, false)) hp)
-    (upperBrane_isLagrangian edge hR s) out hExact hLow hUp u g hg hx hy Wrate
+    (upperBrane_isLagrangian edge hR s) out hExact hLow hUpperEnd u g hg hx hy Wrate
 
 /-- Both ordered endpoint suppliers of the actual selected moving
 family.  The stored collar identities determine which profile belongs

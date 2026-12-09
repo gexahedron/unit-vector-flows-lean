@@ -185,8 +185,8 @@ theorem exists_negative_ambient_residual_exp
           ‖fderivWithin ℝ (C.chart ∘ C.straight w.map) closedStrip (s, t)‖ ≤
             B * Real.exp (rate * s)) :
     ∃ M₀ > (0 : ℝ), ∀ᶠ R in atTop, ∀ z ∈ openStrip, |z.1 + R / 2| ≤ 1 →
-      ‖(mfderiv I 𝓘(ℝ, A) i (stripMap (negativeBreakingPreglue C w u R) z)
-        (continuationNativeResidual K (negativeBreakingPreglue C w u R) z) : A)‖ ≤
+      ‖(show A from mfderiv I 𝓘(ℝ, A) i (stripMap (negativeBreakingPreglue C w u R) z)
+        (continuationNativeResidual K (negativeBreakingPreglue C w u R) z))‖ ≤
           M₀ * Real.exp (-(rate * (R / 2))) := by
   obtain ⟨r, hr, _, D, hD, hphysical⟩ := exists_ambient_residual_chart_bound i C
   obtain ⟨B₀, hB₀, hjet⟩ := eventually_cutoffCoordinate_C1 C u.map w.map
@@ -292,8 +292,8 @@ theorem exists_positive_ambient_residual_exp
           ‖fderivWithin ℝ (C.chart ∘ C.straight u.map) closedStrip (s, t)‖ ≤
             B * Real.exp (rate * s)) :
     ∃ M₀ > (0 : ℝ), ∀ᶠ R in atTop, ∀ z ∈ openStrip, |z.1 - R / 2| ≤ 1 →
-      ‖(mfderiv I 𝓘(ℝ, A) i (stripMap (positiveBreakingPreglue C w u R) z)
-        (continuationNativeResidual K (positiveBreakingPreglue C w u R) z) : A)‖ ≤
+      ‖(show A from mfderiv I 𝓘(ℝ, A) i (stripMap (positiveBreakingPreglue C w u R) z)
+        (continuationNativeResidual K (positiveBreakingPreglue C w u R) z))‖ ≤
           M₀ * Real.exp (-(rate * (R / 2))) := by
   obtain ⟨r, hr, _, D, hD, hphysical⟩ := exists_ambient_residual_chart_bound i C
   obtain ⟨B₀, hB₀, hjet⟩ := eventually_cutoffCoordinate_C1 C w.map u.map

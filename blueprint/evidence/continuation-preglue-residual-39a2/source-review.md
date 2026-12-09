@@ -185,10 +185,12 @@ implementation origins and all fifty-eight required named public heads. It
 checks public visibility, actual owner, declaration kind and closed types,
 and enumerates every actual-origin declaration, including private and
 generated declarations, for recursive standard-three axiom checking.
-It prints public types and origin/axiom records. Five copied diagnostic
-messages retained another lane's name; the parent was asked to correct that
-cosmetic residue. This is inspection of the gate's source, not a report that
-the gate has run successfully. Fresh exact-source execution and the final
+It prints public types and origin/axiom records, and also the bodies of the
+five contract definitions (`ResidualDecay`, the compact/moving/paper bounds,
+and `CentreEstimate`) so their actual quantifiers can be inspected. Five
+copied diagnostic messages were corrected to name the current lane. This is
+inspection of the gate's source, not a report that the gate has run
+successfully. Fresh exact-source execution and the final
 repository manifest attachment remain separate acceptance requirements.
 
 No manuscript mismatch was found in the independently reviewed components.
@@ -204,8 +206,8 @@ SHA-256 values at this checkpoint:
 | `CoordinateJets.lean` | `5c37020ed4baf8d5671d332ddeee9916a29ecefbf9baa90764b45ca34514e23d` |
 | `EndJets.lean` | `6a7a465dbd93cb781cb66eb09d6585b9b9abddcb0cc99151697444a3719e9eb3` |
 | `Paper.lean` | `7f086802d9854b5fba4418493a858ef3f8afa8f252f05fd1fe585ba90c219ead` |
-| `Frame.lean` | `69e9c8039e471b456eed2c6dd906f1829f5f1d7871c9c6c3451cb293184679cc` |
-| `Norm.lean` | `e6efd4e8029362dbfbae0d63de7ed85879c48a85be6aa68eb69de4954a2c3dd3` |
+| `Frame.lean` | `5658396fe1c8bf1f8ceb1fb912111bd4bd885113e173c2bcb9a1e58f00ad8458` |
+| `Norm.lean` | `a38efd6f136fccb7316c9f16609e79b3876e41912a0263e21df77cb400217d76` |
 | `Main.lean` | `9f70ccc50e71b2eb98935733836b85cc3d18379a47fc718dedfcabf88d6f0f83` |
 | `Consumer.lean` | `63a864cbe3c53554eddfb0ed5c12a2768a87e4ada2bc75acaa94c1841f8699dd` |
 | `Window.lean` | `6d39e20838bb1d0615b0a7e5fcbd53b16ec1e733ec39de7260b529b6fc4be209` |

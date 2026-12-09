@@ -104,7 +104,7 @@ theorem exists_uniform_centre_frame_bound (A : FixedCoefficients incl F) :
       (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre),
       ∀ z ∈ Floer.closedStrip, ∀ v : X,
         ‖W.tube.frame 0 z v‖ ≤
-          B * ‖(mfderiv I 𝓘(ℝ, Amb) incl (stripMap centre z) v : Amb)‖ := by
+          B * ‖(show Amb from mfderiv I 𝓘(ℝ, Amb) incl (stripMap centre z) v)‖ := by
   obtain ⟨B, hB, hBound⟩ := exists_uniform_tube_centre_frame_bound incl A.readout
     A.readout_smooth A.featureSet_compact A.readout_injective
   refine ⟨B, hB, fun centre W z hz v ↦ ?_⟩
@@ -131,8 +131,8 @@ theorem exists_restoredResidual_bound_of_ambient
     (hδ : 0 ≤ δ) (rate : ℝ) (c : ℝ → ℝ)
     (hc : ∀ R : ℝ, 0 ≤ R → |c R| ≤ R / 2)
     (hphysical : ∃ B > (0 : ℝ), ∀ᶠ R : ℝ in atTop, ∀ z ∈ residualWindow (c R),
-      ‖(mfderiv I 𝓘(ℝ, Amb) incl (stripMap (preglue R) z)
-        (continuationNativeResidual K (preglue R) z) : Amb)‖ ≤
+      ‖(show Amb from mfderiv I 𝓘(ℝ, Amb) incl (stripMap (preglue R) z)
+        (continuationNativeResidual K (preglue R) z))‖ ≤
           B * Real.exp (-(rate * (R / 2))))
     (hsupport : ∀ (R : ℝ), T.start ≤ R → ∀ z ∈ Floer.openStrip,
       1 < |z.1 - c R| → continuationNativeResidual K (preglue R) z = 0) :
@@ -149,8 +149,8 @@ theorem exists_restoredResidual_bound_of_ambient
   · intro z hz
     have hzS : z ∈ Floer.closedStrip := Ioo_subset_Icc_self (mem_residualWindow_iff.1 hz).2
     calc
-      _ ≤ M * ‖(mfderiv I 𝓘(ℝ, Amb) incl (stripMap (preglue R) z)
-          (continuationNativeResidual K (preglue R) z) : Amb)‖ :=
+      _ ≤ M * ‖(show Amb from mfderiv I 𝓘(ℝ, Amb) incl (stripMap (preglue R) z)
+          (continuationNativeResidual K (preglue R) z))‖ :=
         hFrame (preglue R) (T.frames R hR) z hzS _
       _ ≤ M * (B * Real.exp (-(rate * (R / 2)))) :=
         mul_le_mul_of_nonneg_left (hPhysicalR z hz) hM.le

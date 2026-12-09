@@ -114,6 +114,9 @@ run_cmd do
     `JainFirst.Unconditional.ContinuationPreglueResidual.MovingResidualBounds,
     `JainFirst.Unconditional.ContinuationPreglueResidual.PaperResidualBounds,
     `JainFirst.Unconditional.ContinuationPreglueResidual.CentreEstimate]
+  for contractName in contractDefinitions do
+    unless required.any (fun row ↦ row.1 == contractName && row.2.2 == "definition") do
+      throwError m!"Residual contract definition is absent from required inventory: {contractName}"
   let kindOf : ConstantInfo → String := fun info ↦ match info with
     | .axiomInfo _ => "axiom"
     | .defnInfo _ => "definition"

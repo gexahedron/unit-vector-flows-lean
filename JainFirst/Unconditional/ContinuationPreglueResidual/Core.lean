@@ -86,11 +86,13 @@ theorem ambient_residual_eq_chart_derivatives
   let D := fderiv ℝ g (z.2, ξ z)
   let L : E →L[ℝ] A := mfderiv I 𝓘(ℝ, A) i (stripMap m z)
   let T : Point →L[ℝ] E := mfderiv 𝓘(ℝ, Point) I (stripMap m) z
+  let X : E := form.hamiltonianVectorField (fun a ↦ P.hamiltonian (z.2, a)) (stripMap m z)
   have hvalue : stripMap m z = y := hmap.eq_of_nhds
   have hψ := (C.chart.symm.mdifferentiableAt (by simp) hTarget).comp z hξ.mdifferentiableAt
+  have hsnd : MDifferentiableAt 𝓘(ℝ, Point) 𝓘(ℝ) (Prod.snd : Point → ℝ) z :=
+    (hasFDerivAt_snd (p := z)).differentiableAt.mdifferentiableAt
   have hq : MDifferentiableAt 𝓘(ℝ, Point) I q z :=
-    C.flow_smooth.mdifferentiableAt (by simp) |>.comp z
-      (contMDiff_snd.mdifferentiableAt (by simp) |>.prodMk hψ)
+    (C.flow_smooth.mdifferentiableAt (by simp)).comp z (hsnd.prodMk hψ)
   have hm : MDifferentiableAt 𝓘(ℝ, Point) I (stripMap m) z :=
     hq.congr_of_eventuallyEq hmap
   have hg : DifferentiableAt ℝ g (z.2, ξ z) :=
@@ -112,8 +114,7 @@ theorem ambient_residual_eq_chart_derivatives
       exact hcomp.fderiv
     have hh := DFunLike.congr_fun (hc.symm.trans he) v
     exact hh
-  have htime : D (1, 0) =
-      L (form.hamiltonianVectorField (fun a ↦ P.hamiltonian (z.2, a)) (stripMap m z)) := by
+  have htime : D (1, 0) = L X := by
     have hline : HasFDerivAt (fun t : ℝ ↦ (t, ξ z))
         ((ContinuousLinearMap.id ℝ ℝ).prod (0 : ℝ →L[ℝ] V)) z.2 :=
       (hasFDerivAt_id z.2).prodMk (hasFDerivAt_const _ _)
@@ -121,20 +122,22 @@ theorem ambient_residual_eq_chart_derivatives
     have hflow : MDifferentiableAt 𝓘(ℝ) I (fun t ↦ C.flow t x) z.2 :=
       (C.flow_smooth.comp (contMDiff_id.prodMk contMDiff_const)).mdifferentiableAt (by simp)
     have hi := mfderiv_comp z.2 (i.contMDiff.mdifferentiableAt (by simp)) hflow
-    have hi1 := DFunLike.congr_fun hi (1 : ℝ)
-    rw [mfderiv_eq_fderiv] at hi1
-    have hEq : (fun t ↦ i (C.flow t x)) = fun t ↦ g (t, ξ z) := rfl
-    rw [hEq, htcomp.fderiv] at hi1
-    change D (1, 0) = mfderiv I 𝓘(ℝ, A) i y
-      (mfderiv 𝓘(ℝ) I (fun t ↦ C.flow t x) z.2 1) at hi1
-    rw [C.hamiltonian_flow.2.2 z.2 (Ioo_subset_Icc_self hz) x] at hi1
-    change D (1, 0) = _
-    simpa only [L, hvalue, y] using hi1
+    have hTimeRead : mfderiv 𝓘(ℝ) 𝓘(ℝ, A) (i ∘ fun t ↦ C.flow t x) z.2 =
+        D.comp ((ContinuousLinearMap.id ℝ ℝ).prod (0 : ℝ →L[ℝ] V)) :=
+      htcomp.hasMFDerivAt.mfderiv
+    have htime0 : D (1, 0) = mfderiv I 𝓘(ℝ, A) i y
+        (mfderiv 𝓘(ℝ) I (fun t ↦ C.flow t x) z.2 1) :=
+      DFunLike.congr_fun (hTimeRead.symm.trans hi) (1 : ℝ)
+    have hODE : (show E from mfderiv 𝓘(ℝ) I (fun t ↦ C.flow t x) z.2 1) =
+        (show E from form.hamiltonianVectorField (fun a ↦ P.hamiltonian (z.2, a)) y) :=
+      C.hamiltonian_flow.2.2 z.2 (Ioo_subset_Icc_self hz) x
+    have htime1 := htime0.trans (congrArg
+      (fun v : E ↦ (show A from mfderiv I 𝓘(ℝ, A) i y v)) hODE)
+    simpa only [L, X, hvalue, y] using htime1
   have hds := hread (1, 0)
   have hdt := hread (0, 1)
   have hdt' :
-      L (T (0, 1) -
-        form.hamiltonianVectorField (fun a ↦ P.hamiltonian (z.2, a)) (stripMap m z)) =
+      L (T (0, 1) - X) =
           D (0, fderiv ℝ ξ z (0, 1)) := by
     rw [map_sub, hdt, ← htime]
     have hh : ((1 : ℝ), fderiv ℝ ξ z (0, 1)) =
@@ -144,8 +147,7 @@ theorem ambient_residual_eq_chart_derivatives
   rw [continuationNativeResidual_eq_of_exact hExact m (mem_singleton _), map_add]
   change L (T (1, 0)) +
       L (P.complexStructure.tangentEndomorphism (z.2, stripMap m z)
-        (T (0, 1) - form.hamiltonianVectorField
-          (fun a ↦ P.hamiltonian (z.2, a)) (stripMap m z))) = _
+        (T (0, 1) - X)) = _
   rw [hds, ← hJ, hdt']
 
 /-- Fixed finite-dimensional flow and structure coefficients on a compact
@@ -161,7 +163,7 @@ theorem exists_ambient_residual_chart_bound
         (z : Point), z ∈ openStrip → DifferentiableAt ℝ ξ z → ‖ξ z‖ ≤ r →
         (stripMap m =ᶠ[𝓝 z] fun q ↦ C.flow q.2 (C.chart.symm (ξ q))) →
         K.ExactOnStripData P {z.1} →
-        ‖(mfderiv I 𝓘(ℝ, A) i (stripMap m z) (continuationNativeResidual K m z) : A)‖ ≤
+        ‖(show A from mfderiv I 𝓘(ℝ, A) i (stripMap m z) (continuationNativeResidual K m z))‖ ≤
           B * ‖fderiv ℝ ξ z‖ := by
   let _ : Nonempty M := ⟨γ chordStart⟩
   obtain ⟨O, hO, hiO, _, n, hn, hni⟩ :=

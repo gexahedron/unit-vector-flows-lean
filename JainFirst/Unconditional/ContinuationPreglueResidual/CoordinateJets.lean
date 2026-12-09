@@ -46,7 +46,7 @@ set_option linter.unusedSectionVars false
 
 local notation "Point" => (ℝ × ℝ)
 local notation "Width" => Icc (0 : ℝ) 1
-local notation "Tail" out => (if out then (atBot : Filter ℝ) else atTop)
+local notation "Tail" out => (ite (out = true) (atBot : Filter ℝ) atTop)
 
 variable {E H M A V : Type}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -87,9 +87,15 @@ theorem ambient_relativeFirstJet_of_endJets
     have hv₀ := h₀ s t ht hs₀
     rw [norm_iteratedFDerivWithin_zero] at hv₀
     have hv₁ := h₁ s t ht hs₁
-    have hsub := ((hu.differentiableOn (by simp) (s,t) ht).hasFDerivWithinAt.sub
-      (hv.differentiableOn (by simp) (s,t) ht).hasFDerivWithinAt).fderivWithin
-        (uniqueDiffOn_closedStrip' (s,t) ht)
+    have hsub :
+        fderivWithin ℝ (fun z : Point ↦ i (stripMap u.map z) -
+          i (γ (chordParameter z.2))) closedStrip (s,t) =
+        fderivWithin ℝ (i ∘ stripMap u.map) closedStrip (s,t) -
+          fderivWithin ℝ (fun z : Point ↦ i (γ (chordParameter z.2)))
+            closedStrip (s,t) :=
+      ((hu.differentiableOn (by simp) (s,t) ht).hasFDerivWithinAt.sub
+        (hv.differentiableOn (by simp) (s,t) ht).hasFDerivWithinAt).fderivWithin
+          (uniqueDiffOn_closedStrip' (s,t) ht)
     rw [norm_iteratedFDerivWithin_one _ (uniqueDiffOn_closedStrip' (s,t) ht), hsub] at hv₁
     calc
       _ ≤ B₀ * Real.exp (-rate * |s|) + B₁ * Real.exp (-rate * |s|) := add_le_add hv₀ hv₁
@@ -118,9 +124,14 @@ theorem exists_smooth_originalCoordinateReadout [I.Boundaryless]
     i.exists_contMDiffOn_retraction isOpen_univ (subset_univ _)
   let b : ℝ × A → M := fun p ↦ C.back p.1 (r p.2)
   have hb : ContMDiffOn 𝓘(ℝ, ℝ × A) I ∞ b (univ ×ˢ W) := by
-    exact C.back_smooth.comp_contMDiffOn
-      (contDiff_fst.contMDiff.contMDiffOn.prodMk
-        (hr.comp contDiff_snd.contMDiff.contMDiffOn (fun _ hp ↦ hp.2)))
+    have ht : ContMDiffOn 𝓘(ℝ, ℝ × A) 𝓘(ℝ) ∞
+        (fun p : ℝ × A ↦ p.1) (univ ×ˢ W) :=
+      contDiff_fst.contMDiff.contMDiffOn
+    have hrp : ContMDiffOn 𝓘(ℝ, ℝ × A) I ∞
+        (fun p : ℝ × A ↦ r p.2) (univ ×ˢ W) :=
+      hr.comp contDiff_snd.contMDiff.contMDiffOn
+        (fun (p : ℝ × A) (hp : p ∈ (univ ×ˢ W)) ↦ hp.2)
+    exact C.back_smooth.comp_contMDiffOn (ht.prodMk hrp)
   let O : Set (ℝ × A) := (univ ×ˢ W) ∩ b ⁻¹' C.chart.source
   have hO : IsOpen O := hb.continuousOn.isOpen_inter_preimage
     (isOpen_univ.prod hW) C.chart.open_source

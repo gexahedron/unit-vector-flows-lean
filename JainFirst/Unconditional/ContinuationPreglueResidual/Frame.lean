@@ -35,6 +35,7 @@ variable {X H M Amb F : Type}
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ X}
 
+omit [IsManifold I ∞ M] in
 /-- Differentiating the same ambient fibre readout identifies its vertical
 derivative with the inclusion of the inverse native tube frame. The statement
 holds at every actual fibre point, including its centre. -/
@@ -80,6 +81,7 @@ theorem readout_vertical_tube_frame
 
 variable [FiniteDimensional ℝ X]
 
+omit [IsManifold I ∞ M] in
 /-- Compactness of the fixed feature carrier gives a bound for every centre
 frame of every tube read by the same data. The constant precedes the choice
 of tube and its features, so it remains uniform in a continuation neck. -/
@@ -97,7 +99,7 @@ theorem exists_uniform_tube_centre_frame_bound
         readout (features z, x) = incl (S.tube (z, x))) →
       ∀ z ∈ Floer.closedStrip, ∀ v : X,
         ‖S.tube_frame z 0 (mem_ball_self S.radius_pos) v‖ ≤
-          B * ‖(mfderiv I 𝓘(ℝ, Amb) incl (S.tube (z, 0)) v : Amb)‖ := by
+          B * ‖(show Amb from mfderiv I 𝓘(ℝ, Amb) incl (S.tube (z, 0)) v)‖ := by
   let D (f : F) : X →L[ℝ] Amb :=
     (fderiv ℝ readout (f, 0)).comp (ContinuousLinearMap.inr ℝ F X)
   have hD : Continuous D :=

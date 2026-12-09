@@ -1,23 +1,107 @@
-# Physical residual source review
+# Independent physical residual source review
 
-Status: independent source review only; kernel elaboration, recursive axiom audit, exact-source build evidence and final acceptance remain pending.
+Reviewer: agent `/root/norm_transfer`, session `39a2a626808e`.
 
-The reviewer authored `CoordinateJets.lean` and `Consumer.lean`, but did not author the three physical residual modules reviewed here. A second source review of `Core.lean` and `Compact.lean` by the frame/norm author reached the same conclusion. This is not a substitute for review of compiled elaborated statements and proof evidence.
+Action: `continuation-maps--breaking-preglue-error`.
 
-## Findings against the original contract
+Status: independent mathematical and original-contract **source review** of
+`Core.lean`, `Compact.lean`, and `Moving.lean`. Their author is the separate
+agent `/root/gap_scout`. This reviewer authored the window/frame/norm transfer
+and final assembly; this report does not count as independent review of those
+components. Kernel elaboration, exhaustive axiom checks, imported cache
+qualification and final acceptance remain separate requirements.
 
-- `Core.lean` differentiates the literal original Hamiltonian flow and original chart. Its time derivative is exactly the original Hamiltonian vector field, with the convention in the paper. That term cancels inside the actual physical residual before taking any norm. The remaining two terms are bounded by the first derivative of the same coordinate field.
-- The auxiliary ambient extension is only used to bound the actual embedded tangent residual. Compactness is of the original full time interval times one fixed coordinate ball. Compactness of the target manifold is not assumed, so the argument also applies to the moving continuation target.
-- `Compact.lean` uses the stored preglue formula and the stored buffered neck-chart property. The width-two buffer supplies a genuine open-neighborhood germ at both endpoints of the width-one defect window. The physical map is smooth there, so differentiability of the literal cutoff coordinate follows from the actual physical germ and inverse chart.
-- For negative breaking, the coordinate is evaluated at `z + (R/2,0)` and the autonomous piece at `z + (R,0)`. For positive breaking, the corresponding signs are negative. The continuation component stays at its original source point. The derivative of each translation is the identity.
-- The reusable cutoff first-jet estimate keeps the actual matched end rate. At the retained splice locations it gives `exp(-rate*R/2)`. The coordinate radius and coefficient bounds are fixed before the neck length; only thresholds are raised.
-- `Moving.lean` uses the supplied `T` and its actual `T.preglue_at` fields. The residual vanishes outside the exact stored splice window, by the original preglue theorem. The norm-transfer theorem then estimates precisely `(T.frames R hR).sectionMap 0` at the original weight, yielding the positive exponent `(rate-δ)/2`.
-- The final all-family theorem still needs to discharge the tail inputs to these analytic lemmas. That discharge is implemented in `Main.lean`; its separate source review is recorded in `source-review.md`.
+## The original geometric equation
 
-No mathematical mismatch with the original residual action or with the paper's continuation setup was found in these three modules. Compilation status must be read from the build receipts, not from this review.
+`ambient_residual_eq_chart_derivatives` starts with the actual
+`continuationNativeResidual K m z`, read through the given ambient embedding.
+It does not replace `K` by a separately chosen datum. The input exact-collar
+identity identifies the actual coefficients at the source point with the
+original endpoint datum `P`.
 
-## Reviewed source digests
+The coordinate tube is literally the retained chart inverse followed by the
+retained Hamiltonian flow. The chain rule splits the transverse derivative
+into its flow-time term and the derivative of the coordinate field. The
+Hamiltonian-flow identity makes the first term equal to the ambient image of
+the original Hamiltonian vector field. Subtraction in the physical residual
+cancels this term. The remaining longitudinal and transverse terms involve
+only the derivative of the same coordinate field, with the original almost
+complex structure in the latter term.
 
-- `JainFirst/Unconditional/ContinuationPreglueResidual/Core.lean`: `69814ba3a3545fb9457c60dfbeec5e9cd7fcc1ee23f5907b0b615bf0c5d4d3b3`
-- `JainFirst/Unconditional/ContinuationPreglueResidual/Compact.lean`: `58754b1521fc16d536854b55b7f3210b0ed37ce461b1a955989efaf2b6173ba4`
-- `JainFirst/Unconditional/ContinuationPreglueResidual/Moving.lean`: `61d497f1898207e2846a21840d8edc3620403aaf01b21da547ec884706e5ee92`
+The auxiliary ambient almost-complex map is constructed using the existing
+smooth retraction theorem. Its application to the embedded actual tangent is
+proved to equal the embedded original almost-complex tangent action. The
+extension is used only to obtain a coefficient norm bound; it changes no
+physical coefficient or equation.
+
+`exists_ambient_residual_chart_bound` takes its uniform constants on the
+compact set `[0,1] × closedBall 0 r` in the finite-dimensional retained
+coordinate space. This is a fixed coordinate ball, not a compactness
+assumption on the target manifold. The radius and the comparison constant
+precede every map, coordinate field and neck length. The resulting estimate
+is an estimate of the actual ambient physical residual.
+
+## The literal two splice formulas
+
+Reviewed `negativeCoordinate` and `positiveCoordinate` against the original
+`ChordFlowCoordinates.negativeSplice` / `positiveSplice` definitions. The
+negative formula centres the cutoff at `-R/2` and translates only the
+autonomous strip by `+R`. The positive formula centres it at `R/2` and
+translates only the autonomous strip by `-R`. The continuation component
+stays at its original source coordinate in both cases.
+
+The germ theorems use the original `NegativeBreakingPreglueAtLength` and
+`PositiveBreakingPreglueAtLength` records. Their `neck_chart` field has the
+buffered width-two hypothesis. This supplies a genuine open neighborhood of
+every point in the closed width-one splice window, including its two seam
+endpoints. It proves that the actual physical preglue has the asserted
+literal chart formula there. Differentiability is then recovered from the
+actual smooth physical preglue and the inverse-flow/chart identity.
+
+The reused `preglue_C1_of_within_tails` theorem was checked against its source
+in `Native/BlockG2NeckLinearization.lean`. Its assumptions control the actual
+within-strip first jets of the opposite matched tails, and its conclusion
+controls the ordinary derivative on the open strip. Its interpolation
+parameter is `R/2` in the present formulas. Exact translation identities for
+the Fréchet derivative preserve its derivative norm. Thus the bound is
+`B * exp(-rate * R/2)` at the actual splice, with the same tail rate.
+
+The coordinate field eventually lies in the fixed compact ball because the
+positive-rate exponential tends to zero. The actual `splice_exact` field
+then supplies the exact coefficient identity used in the physical estimate.
+Every radius, coefficient bound and interpolation constant is chosen before
+the neck length. The proof does not assume the desired physical estimate.
+
+## Same retained sections and unchanged weight
+
+`Moving.lean` applies these estimates to any original
+`NegativeBreakingFrames` or `PositiveBreakingFrames` value. The preglue and
+off-window equation identity come from that supplied value's `preglue_at`
+field. There is no new choice of a frame family and no continuity assumption
+on the per-neck choices.
+
+The generic norm transfer receives the two literal centres `-R/2` and
+`R/2`, with the original weight `delta`. It is given the actual residual on
+the width-one window and the original residual's exact vanishing outside
+that window. It returns the norm of the same retained
+`(T.frames R hR).sectionMap 0`. Its positive exponent is
+`(rate - delta)/2`, justified by the original strict end-weight gap.
+
+Consequently the physical estimates and their connectors apply to both the
+compact sphere-product targets and the moving selected endpoint target.
+No target compactness, altered weight, shortened chord, replacement
+coordinate chart, replacement preglue, or assumed residual conclusion was
+found in these statements or proofs. No mathematical mismatch with the
+original action contract was identified in this review.
+
+## Reviewed source snapshots
+
+| File in `JainFirst/Unconditional/ContinuationPreglueResidual/` | SHA-256 |
+| --- | --- |
+| `Core.lean` | `7c44af86c33f67609bd47192bbbc9e9189b4c2def705ea7c22513a381e2bae29` |
+| `Compact.lean` | `d0e8eaf0742b27e5cf83eede4270914a02f94aeca3c0545c4e5fa0516e6e7467` |
+| `Moving.lean` | `61d497f1898207e2846a21840d8edc3620403aaf01b21da547ec884706e5ee92` |
+
+These are source identifiers, not build receipts. Later changes require
+review against this checkpoint. The original action remains Open until its
+separate compilation, axiom-audit and acceptance gates are satisfied.
