@@ -57,6 +57,10 @@ The final ordinary/trine wrappers use the original published area identities dir
 
 The full hosted build at source `57a9b6e0029f966c64e26fdbb4bba5df2d0d67c5` compiled the required native dependencies but failed in three owned roots. The Density and DiscEnergyCore corrections already have fresh strict local receipts. DiscFaces now explicitly imports the existing `Disc.reparametrize` implementation needed by its definitional equality proof. This import-only repair is independently reviewed and awaits its strict compile. The failed run supplies dependency progress only and grants no contribution acceptance.
 
+## Second full hosted compile feedback
+
+Run `48255963264` at source `36c9a48547da0447aadb1792494c67d8e2c8b7b5` elaborated the native strip and disc source-translation adapters, but found the prior DiscFaces visibility issue, the disc coordinate rewrite issue and a notation-scoping issue in the strip-lift section telescope. The disc reading bridges now expose the original real/imaginary pair before rewriting. The strip-lift telescope spells out the same original carrier types instead of capturing local notation identifiers. No public theorem conclusion, witness or mathematical premise changes; strict full verification remains pending.
+
 ## Validation
 
 Use the pinned Lean 4.36 compiler and source/import/output-qualified existing dependency caches. Fresh strict elaboration of every owned root, exhaustive actual-origin/public-type/kind/recursive-axiom audit, and independent original-contract/evidence review are required. The action stays Open until all obligations are met. If published disc-native convergence is used by the completed proof, add its genuine prerequisite arrow without moving existing blueprint nodes.

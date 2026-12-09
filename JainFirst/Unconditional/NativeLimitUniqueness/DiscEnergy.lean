@@ -62,7 +62,9 @@ theorem discReading_coreMass_tendsto
   have hread (n : ℕ) (z : ℂ) :
       (w n).val.complexMap (boundaryAffine upper (R.node n) (R.scale n) z) =
         stripMap (w n).val.map (rescaledPoint upper (R.node n) (R.scale n) z) := by
-    change stripMap (w n).val.map _ = _
+    change stripMap (w n).val.map
+      ((boundaryAffine upper (R.node n) (R.scale n) z).re,
+        (boundaryAffine upper (R.node n) (R.scale n) z).im) = _
     rw [boundaryAffine_real_read]
   exact physicalDisc_coreMass_tendsto hω he he' (fun n ↦ (w n).val) upper R.node R.scale
     R.scale_pos R.scale_tendsto hv
@@ -85,7 +87,9 @@ theorem discReading_exteriorMass_small
   have hread (n : ℕ) (z : ℂ) :
       (w n).val.complexMap (boundaryAffine upper (R.node n) (R.scale n) z) =
         stripMap (w n).val.map (rescaledPoint upper (R.node n) (R.scale n) z) := by
-    change stripMap (w n).val.map _ = _
+    change stripMap (w n).val.map
+      ((boundaryAffine upper (R.node n) (R.scale n) z).re,
+        (boundaryAffine upper (R.node n) (R.scale n) z).im) = _
     rw [boundaryAffine_real_read]
   exact physicalDisc_exteriorMass_small hω he he' (fun n ↦ (w n).val) upper R.node R.scale
     R.scale_pos R.scale_tendsto hv

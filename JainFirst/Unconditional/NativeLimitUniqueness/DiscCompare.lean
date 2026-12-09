@@ -81,7 +81,8 @@ theorem discReadings_positive_affine
       (w n).val.complexMap (comparisonBoundaryAffine upper a ε z) =
         stripMap (w n).val.map (rescaledPoint upper a ε z) := by
     rw [comparisonBoundaryAffine_eq]
-    change stripMap (w n).val.map _ = _
+    change stripMap (w n).val.map
+      ((boundaryAffine upper a ε z).re, (boundaryAffine upper a ε z).im) = _
     rw [boundaryAffine_real_read]
   have hval₁ : ∀ K : Set ℂ, IsCompact K → K ⊆ comparisonHalfPlane →
       TendstoUniformlyOn (fun n z ↦ (w n).val.complexMap

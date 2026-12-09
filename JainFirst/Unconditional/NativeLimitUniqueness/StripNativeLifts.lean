@@ -40,7 +40,6 @@ variable {E H M O : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 local notation "X" => (![a,b] : Fin 2 → O)
 local notation "x" => unaryInputs D a b input
-local notation "U" => D.Configurations X x output
 
 variable (hTP : TwoPointCharts I M) (hU : UnaryComponentStable D J)
   (hData : ∀ d : PolygonDomain 1, unaryMarkedData D ![a,b] d =
@@ -48,8 +47,10 @@ variable (hTP : TwoPointCharts I M) (hU : UnaryComponentStable D J)
       explicitPolygonExpansion (UnaryStrip.polygonData (D.pairData a b) d)⟩)
   (hMass : CompactMassReadback (D.pairData a b) (L a) (L b)) (hab : a ≠ b)
   (d : PolygonDomain 1) (hLa : IsClosed (L a)) (hLb : IsClosed (L b))
-  (u u' : ℕ → U)
-  (hpoint : ∀ n, moduliPoint D X x output (u n) = moduliPoint D X x output (u' n))
+  (u u' : ℕ → D.Configurations ![a,b] (unaryInputs D a b input) output)
+  (hpoint : ∀ n,
+    moduliPoint D ![a,b] (unaryInputs D a b input) output (u n) =
+      moduliPoint D ![a,b] (unaryInputs D a b input) output (u' n))
 
 include hTP hData hMass hab d hLa hLb hpoint
 
