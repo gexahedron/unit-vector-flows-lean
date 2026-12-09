@@ -55,6 +55,15 @@ local instance : IsManifold (𝓡 2) ∞ UnitSphere :=
   IsManifold.of_le (I := 𝓡 2) (M := UnitSphere) (m := ∞) (n := ω) le_top
 attribute [local instance] complexEuclideanRealInnerProduct
 
+-- Use the existing restricted normed-space structure directly, as in the
+-- maintained moving-section implementation; do not unfold the weighted
+-- state subtype during each local instance search.
+private local instance finiteHLoopStateNormedSpace (index : Type) [Fintype index]
+    (weight : ℝ)
+    (boundaryPlanes : Bool → ℝ → Submodule ℝ ((ℂ × (R² × R²)) × (index → R²))) :
+    NormedSpace ℝ (StripW1p weight boundaryPlanes 4) :=
+  Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p weight boundaryPlanes 4)
+
 variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [NormedAddCommGroup B₀] [NormedSpace ℝ B₀] [FiniteDimensional ℝ B₀]
   [NormedAddCommGroup B₁] [NormedSpace ℝ B₁] [FiniteDimensional ℝ B₁]

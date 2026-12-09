@@ -25,7 +25,7 @@ point: the displayed formula in the paper already has the correct form.
 
 ## Saved proof sources
 
-Checkpoint 4 retains the native-chart integration and adds a faithful
+Checkpoint 5 retains the native-chart integration and the faithful
 strengthening of the original simultaneous paper selector. The current
 inventory has 39 implementation roots plus the exhaustive origin/type/axiom
 audit. Source files are still proof candidates until their individual strict
@@ -63,17 +63,21 @@ checks and the complete audit pass.
   The original joint coefficient smoothness and physical readbacks remain
   explicit, matching the separately owned parameter-sections action.
 
-## Remaining original-contract integration
+## Original-contract integration and limits
 
 The original action refers to the identical original fixed-parameter state
 block. A previously selected chart or parameter from an erased, weaker
 predicate cannot be upgraded by inspecting the producer's proof. The new
 K selector retains its geometric certificate before erasure. The additive
-paper selector now constructs one common parameter satisfying all original
-conditions together with that certificate. Downstream uses must retain and
-consume the stronger witness when choosing the required K member. No theorem
-claims that an independently previously chosen parameter or erased chart
-witness automatically satisfies the new stronger property.
+paper selector constructs one common parameter satisfying all original
+conditions together with that certificate. The current downstream
+class-constancy and index-one-fibre interfaces consume the original regularity
+projection directly, at that same parameter. No global opaque choice from
+the weaker selector was found in the current repository, so no additional
+parameter choice or downstream wrapper is required for this source-level
+composition. The theorem does not upgrade an arbitrary externally fixed
+parameter or erased chart witness; that limitation is not an identified
+current integration blocker.
 
 For H, the current formal witness is a displayed joint section with native
 coefficient readbacks, not an unrelated preselected RetainedNativeChart.
@@ -88,21 +92,48 @@ index implication. A global H regularity selector and identity-face
 regularity remain separate actions. See the exact H witness assessment.
 
 The original action contract remains verbatim in `original-contract.json`.
-The paper's relative formula does not require correction. These remaining
-selection/data-retention questions are formal integration obligations.
+The paper's relative formula does not require correction. The saved
+source route preserves the original K selection and the exact same-tube H
+state block. Final source-qualified compiler and audit acceptance are still
+required; separately owned H construction and regularity actions retain
+their existing status.
 
 ## Current acceptance status
 
-The action is **Open** and PR #168 remains a draft. At the checkpoint-4
-pre-restart snapshot, the receipt inventory has 106 successful dependency or
-owned-module receipts, including eight fresh owned implementation passes.
-Six older blocked-by-dependency records are retained and excluded from passes.
-The `FiniteHAnalyticLoop` attempt was interrupted without a completed result;
-that interruption is neither an accepted pass nor a reported proof failure.
-The remaining implementation roots and full audit are pending. Earlier
-resource aborts and elaboration errors are preserved with their exact source
-hashes; failed or interrupted attempts are not counted as accepted proofs.
-No full contribution or blueprint acceptance is asserted.
+The action is **Open** and PR #168 remains a draft. Checkpoint 5 preserves
+106 successful strict dependency or owned-module diagnostic receipts,
+including eight owned implementation passes. It contains 636 fresh compiler
+artifacts; the archive verifier checked all 1,026 members. Six older
+blocked-by-dependency records remain evidence of their original attempts
+and are excluded from passes. The complete fresh gate for all 39
+implementation roots plus Audit is still pending.
+
+The resource outcomes are recorded separately. A `FiniteHAnalyticLoop`
+process exited with signal 9 (`-9`) and an empty Lean log. A later Python
+driver was killed while compiling the existing
+`NativeRelativeContinuationSectionFamily` predecessor; its shell exit was
+137 and no final compiler receipt was obtained. The proof-free import-only
+probe also exited with signal 9 before its import-completion marker, with
+an empty log. These outcomes do not provide a Lean source diagnostic or a
+mathematical counterexample. The earlier tool interruption likewise remains
+an unfinished attempt. At the checkpoint-5 process inspection, no Lean
+compiler from our session remained active. No full contribution or blueprint acceptance is
+asserted.
+
+The [portable checkpoint guide](checkpoint-5/README.md),
+[archive manifest](checkpoint-5/fresh-progress-106.manifest.json),
+[verification receipt](checkpoint-5/replay-verification.json), and
+[source-qualified replay tool](checkpoint-5/replay_fresh_progress.py)
+preserve the usable progress and exact identities. The
+[independent replay review](checkpoint-5/review-replay-independent.md)
+covers its source and metadata, including optimized-Python rejection and
+exclusive output installation. The
+[import-only probe source](checkpoint-5/import-only-probe/FiniteHAnalyticLoopImports.lean),
+[source binding](checkpoint-5/import-only-probe/source-binding.json), and
+[result](checkpoint-5/import-only-probe/result.json) distinguish that
+resource diagnostic from an owned-root theorem check. Earlier failed or
+interrupted attempts retain their exact source hashes and are not counted
+as accepted proofs.
 
 Fresh strict checks of every owned implementation and audit root, exhaustive
 origin/type/axiom inspection, independent original-contract review and exact

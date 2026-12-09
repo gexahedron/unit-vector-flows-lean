@@ -13,3 +13,5 @@ The modifications give explicit types to the existing inverse centres, symplecti
 Explicit `(D := D)` and `(n := n)` arguments select the already existing fibre index and measured dimension. They add no hypotheses and do not select different geometry. Both proofs still construct the original relative analytic loop from the same packets, same complete copied ends, original weight and same original operators.
 
 The companion JSON records independently computed pre/post hashes and unchanged-prefix checks. This review only concerns the displayed elaboration annotations; exact compiler acceptance must be supplied by the resumed qualified build.
+
+A subsequent private alias for the existing state normed-space instance is independently reviewed in `review-analytic-loop-normed-space-independent.md`. Its JSON binds the newer current source hashes; the before/after values in this annotation review remain the historical record of the earlier edit.

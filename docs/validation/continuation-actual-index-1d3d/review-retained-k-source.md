@@ -34,7 +34,7 @@ No peer implementation or blueprint record was changed by this review. Fresh str
 |---|---|
 | `JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKNormalizedState.lean` | `23bed2c36951bd33b3a94a42cd667ab754191e2012b2b7b059b057c9a3b92902` |
 | `JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKPacket.lean` | `f0d3bbded9be915dce98d1d5dfb0bcdf85f570b2525fc3b33298132c3c17a90f` |
-| `JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKAnalyticLoop.lean` | `12addb785c38d62a9cd7d94eae3d02136f71ed9bf3df4ea1d6a24bdbe3bc30fd` |
+| `JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKAnalyticLoop.lean` | `b48be0cc3fb6b47cefc09db52a02845dba5fa12c8a457df9b960966ae41f8bb3` |
 | `JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKRelativeIndex.lean` | `cf897d7c10dd3b0b95f11d12b5ca40bc01ca93a2d252f1afb3db5078530fd0cc` |
 
 
@@ -46,3 +46,5 @@ Rechecked the later `EndFamily` / `EndMembers` variable binders after the author
 ## Analytic-loop annotation recheck
 
 The explicit local types and D/n arguments in `RetainedKAnalyticLoop` were independently rechecked against the maintained measured-round theorem. The public statement prefix is byte-identical; only proof elaboration annotations changed. See `review-analytic-loop-elaboration-independent.md` for the narrow review and before/after hashes. Compiler acceptance remains pending.
+
+The later private state normed-space alias is the literal existing `Submodule.normedSpace`, matching the maintained moving-section instance. The entire public theorem and proof tail is byte-identical to the preceding version. See `review-analytic-loop-normed-space-independent.md`; this prospective elaboration change makes no claim about an external signal-9 exit or compiler success.
