@@ -153,12 +153,12 @@ theorem selectedRelativeContinuation_area_eq_originalDegree_of_originalPacketWei
           (movingLowerTrack G edge hRef Up hUp WB axes forward chordStart) FixedUpper)
         (_Gplus : CenteredBoundaryGeometry ψplus (input.val chordStart)
           (movingLowerTrack G edge hRef Up hUp WB axes forward chordStart) FixedUpper),
-      ∀ (T : ℝ) (hT : 0 ≤ T) (c : HilbertParameters × HilbertParameters)
+      ∀ (T : ℝ) (_hT : 0 ≤ T) (c : HilbertParameters × HilbertParameters)
         (u : ContinuationStrip
           (translatedData Kfirst.family Ksecond.family bfirst bsecond T c)
           (lowerTrack G edge hRef Up hUp WB axes forward T)
           (fun _ ↦ FixedUpper) input.val output.val)
-        (T' : ℝ) (hT' : 0 ≤ T') (c' : HilbertParameters × HilbertParameters)
+        (T' : ℝ) (_hT' : 0 ≤ T') (c' : HilbertParameters × HilbertParameters)
         (v : ContinuationStrip
           (translatedData Kfirst.family Ksecond.family bfirst bsecond T' c')
           (lowerTrack G edge hRef Up hUp WB axes forward T')

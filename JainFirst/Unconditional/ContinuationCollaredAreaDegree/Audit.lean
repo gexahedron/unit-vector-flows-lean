@@ -117,7 +117,17 @@ run_cmd do
       if info.type.hasMVar || info.type.hasFVar || info.type.hasLooseBVars then
         throwError m!"Required collared-area-degree head has an open elaborated type: {name}"
       let renderedType ← liftTermElabM do
-        return (← Meta.ppExpr info.type).pretty
+        -- Keep readable notation, but print every proof term and binder type.
+        -- Reject any remaining finite-budget omission below.
+        withOptions (fun opts =>
+          let opts := opts.setBool `pp.deepTerms true
+          let opts := opts.set `pp.maxSteps (1000000 : Nat)
+          let opts := opts.setBool `pp.proofs true
+          let opts := opts.setBool `pp.funBinderTypes true
+          opts.setBool `pp.letVarTypes true) do
+          return (← Meta.ppExpr info.type).pretty
+      if renderedType.contains '⋯' then
+        throwError m!"Incomplete collared-area-degree public type rendering: {name}"
       let row := Json.mkObj [
         ("name", toJson name.toString),
         ("module", toJson owner.toString),
