@@ -1,0 +1,35 @@
+name: Native interior checkpoint inspection d032
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/native-interior-cache-inspect-d032.yml'
+      - 'tools/lean/native_interior_cache_inspect_d032.py'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: native-interior-cache-inspect-d032-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    if: github.event.pull_request.head.ref == 'codex/paper-frontier-20261209-d032'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Authenticate producer and inspect original checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean/native_interior_cache_inspect_d032.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-inspection-d032
+          path: native-interior-cache-inspection-d032/
+          if-no-files-found: error
+          retention-days: 14
