@@ -17958,7 +17958,7 @@
       "paperLabel": "§3.1"
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "transverse-test-image",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -17970,13 +17970,23 @@
         "continuation-analysis--native-local-zeros",
         "signed-classes",
         "native-labelled-square",
-        "capped-weights--continuation-moving-track-labels"
+        "continuation-regularity"
       ],
       "files": [
         "JainFirst/Pairwise/ContinuationNativeLabelledClass.lean",
-        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean"
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean",
+        "JainFirst/Unconditional/ContinuationNativeClassLocalConstancy/Radial.lean",
+        "JainFirst/Unconditional/ContinuationNativeClassLocalConstancy/Class.lean",
+        "JainFirst/Unconditional/ContinuationNativeClassLocalConstancy/RegularWitnessRegion.lean",
+        "JainFirst/Unconditional/ContinuationNativeClassLocalConstancy/RegularWitnessClass.lean",
+        "JainFirst/Unconditional/ContinuationNativeClassLocalConstancy/RegularWitnessReadback.lean",
+        "JainFirst/Unconditional/ContinuationNativeClassLocalConstancy/RegularWitnessMoving.lean",
+        "JainFirst/Unconditional/ContinuationClassLocalConstancy/Topology.lean",
+        "JainFirst/Unconditional/ContinuationClassLocalConstancy/Main.lean",
+        "JainFirst/Unconditional/ContinuationClassLocalConstancy/Consumer.lean",
+        "JainFirst/Unconditional/ContinuationClassLocalConstancy/Audit.lean"
       ],
-      "evidence": "Open. The class is ContinuationStrip.polygonClass (JainFirst/Pairwise/ContinuationNativeLabelledClass.lean); the fibre topology is that of exists_continuation_nativeZero_homeomorph_of_sameChart (JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean). Missing: the labelled homotopy between nearby strips.",
+      "evidence": "The original labelled class is locally constant on every native fibre of all nine required PaperContinuation constructors at the same retained regular member. Compact branches use the literal polygonClass; moving branches use the installed retainedK_coefficientClass with the original full chord endpoints and boundary tracks. Main.paperClassLocallyConstant_of_same_regularMember proves this before index restriction, and Consumer.exists_original_regular_parameter_with_class_constancy uses the original regularity selector once. Consumer.original_fixedPair_indexOne_fibre and Consumer.original_selected_moving_indexOne_fibre restrict to index one of the actual retained fixed-state derivative. Fresh hosted checks of all ten roots, the exhaustive nine-origin Std3 audit, and independent original-contract/evidence acceptance are recorded in evidence/continuation-class-constancy-577a/accepted/independent-acceptance.json.",
       "assumptions": "Use the required selected comparison problems and retained data specified in continuation-analysis--end-window-passage."
     },
     {
@@ -18952,7 +18962,7 @@
       "paperLabel": "§3.1"
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "cylindrical-comparison",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -18962,16 +18972,23 @@
       "statement": "For every proper stage s and every native strip v of the selected member A between complete chords over either test curve, the native continuation weight of v regarded as a continuation strip of ofStripData A (Strip.toContinuation) equals the weight of v in the native weighted strip matrix of A over that test curve.",
       "needs": [
         "end-blocks",
-        "capped-weights--continuation-moving-track-labels",
         "trace-character",
         "lower-cylinder-weight"
       ],
       "files": [
         "JainFirst/Floer/ContinuationCore.lean",
         "JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean",
-        "JainFirst/Unconditional/CylindricalEndBlocks/Main.lean"
+        "JainFirst/Unconditional/CylindricalEndBlocks/Main.lean",
+        "JainFirst/Unconditional/CylindricalAutonomousContinuationWeights/UpperTransport.lean",
+        "JainFirst/Unconditional/CylindricalAutonomousContinuationWeights/View.lean",
+        "JainFirst/Unconditional/CylindricalAutonomousContinuationWeights/Class.lean",
+        "JainFirst/Unconditional/CylindricalAutonomousContinuationWeights/Evaluation.lean",
+        "JainFirst/Unconditional/CylindricalAutonomousContinuationWeights/Retained.lean",
+        "JainFirst/Unconditional/AutonomousContinuationWeights/Matrix.lean",
+        "JainFirst/Unconditional/AutonomousContinuationWeights/Consumer.lean",
+        "JainFirst/Unconditional/AutonomousContinuationWeights/Audit.lean"
       ],
-      "evidence": "Open. Strip.toContinuation_polygonClass in JainFirst/Pairwise/ContinuationNativeLabelledClass.lean proves literal class preservation for unchanged constant labels. The remaining attachment is naturality under the actual cylindrical label inclusion and evaluation by the same character used in end-blocks. stageContinuationWeight_toContinuation in JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean is the compact-stage specialization, not the cylindrical attachment.",
+      "evidence": "Formalized at proof 64249185c6924e54ab153103e1688ec4a5a0ea0d. Signed-square naturality identifies the actual installed continuation class with the lower-inclusion image of the original polygon class. The same common character and coefficient units then give the named retainedMovingWeight on both original buffered profiles, every original strip with complete endpoints, and the actual strip-translation quotient. No isolation, finite-count or extra normalization premise is introduced. The five preexisting implementation modules are preserved; Matrix and independent Consumer attach the result to the original end-block coefficients. The unchanged common checker freshly checked all eight roots: seven implementation origins,193 declarations including122 private declarations,21 complete public types,48 output companions, and only propext/Classical.choice/Quot.sound. The exact inclusion named in the unchanged assumptions is constructed directly here, so the broader selected K/H_tau moving-track application is not an input to this autonomous proof and remains Open. Actual source, compiler and full-original-contract evidence is recorded under blueprint/evidence/autonomous-continuation-weights-6c82/.",
       "assumptions": "Retain the selected A and the same coefficient units and common ambient labelled evaluation used by end-blocks. Regard the autonomous strip as a continuation strip through Strip.toContinuation, and transport its lower-side class into the common coefficient label through the exact inclusion supplied by capped-weights--continuation-moving-track-labels. This is an equality of evaluations on the same map and transported class; it does not depend on constructing a finite continuation count or independently normalizing either end evaluation."
     },
     {
@@ -27770,7 +27787,7 @@
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. The weight is centred at the fixed original s=0, as in RetainedNativeChart.physical_residual. Any alternative neck-dependent norm requires proved transport back to this completion; no such equivalence is assumed. The theorem holds for every δ ≥ 0; consumers instantiate it at the original retained weight. One admissible family is retained per breaking; its member at each neck length is a per-R choice and no continuity in R is asserted (continuation-maps--breaking-equation-continuity may re-select a neck-continuous member of the same admissible types). For the selected moving problem the retained frame is that of the planar-gauge pullback of the preglue, read through the published physical readout. The same chosen family is used in the continuity, inverse and nonlinear estimates."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -27789,9 +27806,21 @@
       ],
       "files": [
         "JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean",
-        "JainFirst/Unconditional/ContinuationEndJets/ConsumerFit.lean"
+        "JainFirst/Unconditional/ContinuationEndJets/ConsumerFit.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/Audit.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/Compact.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/Consumer.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/CoordinateJets.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/Core.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/EndJets.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/Frame.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/Main.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/Moving.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/Norm.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/Paper.lean",
+        "JainFirst/Unconditional/ContinuationPreglueResidual/Window.lean"
       ],
-      "evidence": "Open. The weighted residual identity is the physical_residual clause of RetainedNativeChart (JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean); weighted_tail_decay_of_continuationStripFullEndJets (JainFirst/Unconditional/ContinuationEndJets/ConsumerFit.lean) gives the surplus decay of K-strips at weight δ. Template: preglue-error--proper-stage. Missing: the estimate for continuation preglues.",
+      "evidence": "Formalized for every member of all nine original PaperContinuation constructors and both breaking signs. Main.paperResidualBounds bounds the actual restored sectionMap 0 for every supplied original retained frame family; retainedPaperResidualBounds applies it to the exact inherited selection. Consumer.ResidualDecay.centreEstimate gives a positive rate, a nonnegative constant and a threshold at least the retained start, all before the neck length; ResidualDecay.mono changes only that threshold. The original packet weight supplies the end-rate gap, so no additional residual or rate assumption is required. The same full endpoint paths, preglues, weight, frames and encoded phase/correction choices remain fixed. Exact proof f02f13163d0743de61a7ad85c40cfc55db97dc4c passed all 12 fresh roots in run 48248844443, attempt 1; the exhaustive audit covers 243 declarations in 11 implementation origins, all 58 required full types and five contract bodies, with only propext, Classical.choice and Quot.sound recursively. Independent original-contract and executable-evidence review accepted this original action. See blueprint/evidence/continuation-preglue-residual-39a2/verification.json and independent-final-review.md. Coherent corrections, inverses and neck continuity retain their separate obligations.",
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
     },
     {
@@ -42321,6 +42350,282 @@
           ]
         }
       ]
+    },
+    "autonomousContinuationWeights6c82": {
+      "action": "cylindrical-comparison--autonomous-continuation-weights",
+      "status": "proved",
+      "sourcePullRequest": 127,
+      "proofSource": "64249185c6924e54ab153103e1688ec4a5a0ea0d",
+      "proofTree": "7d1726b6d7281e35fbdc07643c663a1911e01eef",
+      "templateState": "finalized-from-actual-accepted-evidence",
+      "acceptance": "accepted-original-autonomous-weight-action",
+      "sourceInventory": [
+        {
+          "path": "JainFirst/Unconditional/CylindricalAutonomousContinuationWeights/UpperTransport.lean",
+          "sha256": "2f3aa905008236cf9ed8a8e9431b10e059a4066a7457d7fafae2fd0d79f845ef"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalAutonomousContinuationWeights/View.lean",
+          "sha256": "822cf69e10c15fa85f5e50c0edbcf331a83a1c5e744bbddc001d417d88e65788"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalAutonomousContinuationWeights/Class.lean",
+          "sha256": "e805d9570f2559efcf17916718ce3225d55ac9de1bf674c96b39e1fe4b9b05ba"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalAutonomousContinuationWeights/Evaluation.lean",
+          "sha256": "e208f61685974c3257427b826f22b148961919f3fb643e20b393dd3cc6102c2a"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalAutonomousContinuationWeights/Retained.lean",
+          "sha256": "bf2744611c890e755091494d86c31a7bc1698235db6f1658f2a58694683fa08b"
+        },
+        {
+          "path": "JainFirst/Unconditional/AutonomousContinuationWeights/Matrix.lean",
+          "sha256": "7ce3c046da46c4f76202db7480a17cc3016ffedf116a8e92ee16e3072f65e481"
+        },
+        {
+          "path": "JainFirst/Unconditional/AutonomousContinuationWeights/Consumer.lean",
+          "sha256": "1337355eceb235bb56b921ad1c584c3eac1b65200e9e87ade6428f325080b7d4"
+        },
+        {
+          "path": "JainFirst/Unconditional/AutonomousContinuationWeights/Audit.lean",
+          "sha256": "1d1560326ea8f9681db37a578577f75a1f37a315f8f7428b68713466514ca4e1"
+        }
+      ],
+      "expectedFreshRoots": 8,
+      "expectedImplementationOrigins": 7,
+      "expectedRequiredPublicHeads": 21,
+      "expectedOwnedOutputCompanions": 48,
+      "run": 48219482730,
+      "attempt": 1,
+      "job": 148015680289,
+      "workflowId": 446290296,
+      "controllerCommit": "744c6536cb06e1efc184e710bc6bf053339de66e",
+      "controllerTree": "960ff04676faa3ea55f2ec326a3bb76d97f3edba",
+      "artifact": {
+        "bytes": 83185535,
+        "digest": "sha256:54f569988f549bc5b6eb2c0ebc75a81b75bb5806f94103251315cecdf36a6fa9",
+        "id": 16246266831,
+        "name": "autonomous-weights-cached-raw-6c82-48219482730-1",
+        "actualDownloadedZipRehashed": true,
+        "completeOriginalCompactPacketPreserved": true
+      },
+      "freshRoots": 8,
+      "origins": 7,
+      "declarations": 193,
+      "privateDeclarations": 122,
+      "requiredPublicHeads": 21,
+      "ownedOutputCompanionsRehashed": 48,
+      "rawDirectImportFileEntries": 223,
+      "distinctAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "evidence": "blueprint/evidence/autonomous-continuation-weights-6c82/verification.json",
+      "independentEvidenceReviewSha256": "45c79ef4b0bf7584685f78efe42575fdc3bd43ba9b5eabc66f242c5dd4d2157d",
+      "independentEvidenceReviewAccepted": true,
+      "finalSourceReviewSha256": "4de5fb0ec39389a599f34d9ea49416eacc5c3254b1e8ed2d523afb399b5f6db4",
+      "selectedPacketInventory": "blueprint/evidence/autonomous-continuation-weights-6c82/packet-inventory.json",
+      "graphStatusReason": "Remove only the dependency from cylindrical-comparison--autonomous-continuation-weights to capped-weights--continuation-moving-track-labels after accepted evidence for the complete original action. The exact autonomous lower inclusion is proved directly by physicalProfile_subset_movingCoefficientLower and endpointStripCoefficientView, then signed-square naturality and the same installed evaluation give both original retained weights. The stronger selected K/H_tau application remains Open. Preserve the original statement, title and assumptions verbatim, every other node, all node positions and all surviving arrow geometry.",
+      "pendingInputs": [],
+      "failedAttemptsAreNotCompilerAcceptance": true,
+      "selectedPacketInventorySha256": "2afdaee948a34b0477649170079d352180f6eb6f938f22c52d219b57c15ef682",
+      "structuralRevision": {
+        "removedDependency": "capped-weights--continuation-moving-track-labels",
+        "originalContractVerbatim": true,
+        "allOtherNodesPreserved": true,
+        "allPositionsAndSurvivingGeometryPreserved": true
+      },
+      "supportSourceInventory": [
+        {
+          "path": "JainFirst/Unconditional/ContinuationMovingCoefficientLabels/Geometry.lean",
+          "sha256": "8019ed199f8f5f49b4eb74437c059a7916db884a4e8fe40f57f7c04bc18efc57"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationMovingCoefficientLabels/NativeView.lean",
+          "sha256": "f2ab5454e3ba4d4613b1cb67be76ff3cab2abcc18cad9a5065b885c62708c672"
+        }
+      ]
+    },
+    "continuationPreglueResidual39a2": {
+      "action": "continuation-maps--breaking-preglue-error",
+      "status": "proved",
+      "current": true,
+      "acceptance": "accepted-original-continuation-preglue-residual-action",
+      "sourcePullRequest": 135,
+      "proofSourceCommit": "f02f13163d0743de61a7ad85c40cfc55db97dc4c",
+      "proofTree": "a5aca1d2b5dee986f2672cae2fd6166b4bff7cb3",
+      "controllerCommit": "399abc9d6dca5c268b15f92975cb2b77b5c3da51",
+      "controllerTree": "3a799b9a7d124e4a992bede7134f0cfdd6a08106",
+      "run": 48248844443,
+      "attempt": 1,
+      "job": 148113938160,
+      "artifact": {
+        "id": 16258454438,
+        "name": "continuation-residual-raw-39a2-1",
+        "bytes": 11710249,
+        "sha256": "99c216b746d6330488417c00e2e4b48080676b5dae0c9d28c9b40a31ff463a9d",
+        "innerArchiveSha256": "8d4cc13e99b3caf5e200a559e47158f00057c55649028356e97a893ec76c0140",
+        "originalInnerFiles": 120,
+        "partsManifest": "blueprint/evidence/continuation-preglue-residual-39a2/raw/artifact-parts.json",
+        "partsManifestSha256": "f145b3d2f5cb9c185d4a2e34beda94249b7c66e529d9494437bf4946932cd801",
+        "parts": 15,
+        "originalZipConcatenationRehashed": true
+      },
+      "contributionManifest": {
+        "path": "ci/lean/contributions/continuation-preglue-residual-20261209-39a2.json",
+        "sha256": "394f8a01e322395d84c4b970a55bf5f4930cfb5b57efd7cf4ec4c4b20c12556b"
+      },
+      "freshOwnedRoots": 12,
+      "freshOwnedCompanions": 72,
+      "audit": {
+        "contract_bodies": 5,
+        "declarations": 243,
+        "distinct_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "exported": 119,
+        "modules": 11,
+        "private": 124,
+        "required_definitions": 13,
+        "required_inductives": 0,
+        "required_public": 58,
+        "required_theorems": 45
+      },
+      "reviews": {
+        "originalContractReview": {
+          "path": "blueprint/evidence/continuation-preglue-residual-39a2/independent-final-review.md",
+          "sha256": "52bde855bb583764645407b0baf002bbcd747e240d96166a2bc7e1582bfbda7f",
+          "accepted": true,
+          "reviewer": "Independent original-contract/evidence referee (/root/original_contract_referee)"
+        },
+        "independentExecutableReview": {
+          "path": "blueprint/evidence/continuation-preglue-residual-39a2/independent-final-evidence.json",
+          "sha256": "663f2c3fa39f53db9484b59a2a3082ef64a47e00c0eaa04764386f3f3b7c45e8",
+          "mechanicalChecksPassed": true,
+          "errors": []
+        },
+        "executableReviewer": {
+          "path": "blueprint/evidence/continuation-preglue-residual-39a2/verify-original-evidence.py",
+          "sha256": "ca09e825471032512ffc6a11bf67642c24f61ba9fbd4a9e538fc130703a71c6f"
+        }
+      },
+      "inheritedBasis": {
+        "projectModules": 3084,
+        "borrowedCompanionRecords": 40092,
+        "qualification": "Pinned native no-build rehash and source-qualified closed graph; stable borrowed inputs. No owned cached companion.",
+        "binaryReplayBoundary": "The complete original packet omits borrowed binary bodies; the independent review checks their native qualification and stability receipts, without claiming a second independent local binary replay."
+      },
+      "records": [
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/Audit.lean",
+          "sourceSha256": "cf741344e3c1553ce7ba6b2d710c9d8a22548d868cd6cfc2e35de3964f88e61b",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/Compact.lean",
+          "sourceSha256": "75230c719701152b30d86e8c45857ed3abb2efab15b2b03fba67a2afea222497",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/Consumer.lean",
+          "sourceSha256": "cf8cd20786a0f597a3d40748d25919b49fcfa8336e00421115a7cd07f66695c6",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/CoordinateJets.lean",
+          "sourceSha256": "9ef4dc957964e6c9efb5e7d45ad25d0ff3a711bd2b0457d8bc8009badb868d39",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/Core.lean",
+          "sourceSha256": "218b4156d8138d98a05f690613d37447b3e8e23f082607790bd8964a6d22d4f9",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/EndJets.lean",
+          "sourceSha256": "c8a58ad18132973a2a678137fad0df31b5eec81e3cc32e399bcba6a150dc4bf3",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/Frame.lean",
+          "sourceSha256": "5658396fe1c8bf1f8ceb1fb912111bd4bd885113e173c2bcb9a1e58f00ad8458",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/Main.lean",
+          "sourceSha256": "0dd114746ea21f9bf57e8de8d90a397a4bbbd79bdfcceb1bcceb4a2fe98e0374",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/Moving.lean",
+          "sourceSha256": "a87145c7bf3ddcd2ef3319dc1578ee1e052b7f9f5cccbe02a412a975b3a1b051",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/Norm.lean",
+          "sourceSha256": "c150b05b269ea0fcccf8d400fa6cfe314691117cf6c85fdbc59a5f00ee4843e9",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/Paper.lean",
+          "sourceSha256": "8a5bd38ee35f08fbc8b3d7d666bf3d462347c4a84f02fefb0425d4e82acff972",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPreglueResidual/Window.lean",
+          "sourceSha256": "6d39e20838bb1d0615b0a7e5fcbd53b16ec1e733ec39de7260b529b6fc4be209",
+          "activeSupport": [
+            "continuation-maps--breaking-preglue-error"
+          ]
+        }
+      ],
+      "evidence": "blueprint/evidence/continuation-preglue-residual-39a2/verification.json",
+      "originalAction": {
+        "path": "blueprint/evidence/continuation-preglue-residual-39a2/original-action.json",
+        "sha256": "dcf3a1cbffa2da455e3dedb27dbfa8b2520b8cc146851fc048fc277aa13b6c93",
+        "originalContractPreserved": true,
+        "originalPrerequisites": [
+          "continuation-maps--breaking-preglue",
+          "continuation-maps--breaking-uniform-frames",
+          "continuation-analysis--end-jets",
+          "continuation-analysis--common-weight",
+          "mixed-regularity--selected-end-jets",
+          "mixed-regularity--base-stage",
+          "decay"
+        ],
+        "allOriginalPrerequisitesFormalized": true
+      },
+      "scope": "Every original PaperContinuation constructor and every member of its stored family; both breaking signs and every allowed matched breaking; the same original weight, full chords, preglues, supplied retained frames and restored StripLp 4 section at zero. The positive rate, nonnegative constant and admissible threshold precede the neck length.",
+      "remainingBoundary": "Original inherited geometric/problem parameters, EndMembers, test window and packet weight remain the prerequisites. No global selection of all prerequisite data, gluing solution, inverse, neck continuity, regularity, orientation or count identity is established by this residual action.",
+      "failedAttemptsAreNotAcceptance": true,
+      "mathematicalStructureAndFrozenLayoutUnchanged": true
     }
   }
 }

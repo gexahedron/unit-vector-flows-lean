@@ -6,9 +6,32 @@ Each active node states one self-contained mathematical action, with its own sta
 
 Formalized means the full stated theorem has its recorded proof evidence, including any explicitly stated generic hypotheses. Open means the construction or selected-data application has not been established. Conditional means a checked deduction still needs the geometric inputs linked by its `conditionalOn` arrows. Those inputs and their statuses appear in the node details; a conditional action cannot have no inputs or only formalized premise inputs.
 
-The [complete source audit](evidence/complete-source-audit.md) reviewed all 536 previously active actions and their inputs and consumers after pulling main through `65f9f04`. The current graph contains 791 actions and 2338 arrows: 600 Formalized, 186 Open and 5 Conditional. Exact hypotheses, source declarations, selected witnesses and final dispositions are recorded for every action. Thirteen unnecessary or superseded records remain preserved outside the active proof. This was a source/dependency audit, not a fresh whole-project Lean replay. Earlier contribution paragraphs retain their original checkpoint counts and scopes.
+The [complete source audit](evidence/complete-source-audit.md) reviewed all 536 previously active actions and their inputs and consumers after pulling main through `65f9f04`. The current graph contains 791 actions and 2337 arrows: 603 Formalized, 182 Open and 6 Conditional. Exact hypotheses, source declarations, selected witnesses and final dispositions are recorded for every action. Thirteen unnecessary or superseded records remain preserved outside the active proof. This was a source/dependency audit, not a fresh whole-project Lean replay. Earlier contribution paragraphs retain their original checkpoint counts and scopes.
 
 <!-- BEGIN actual-continuation-endpoint-attachments-19401 -->
+## Original continuation class local constancy
+
+The original class-local-constancy action in §3.1 is Formalized for all nine
+required continuation cases, including both selected moving directions.
+The same retained regular member gives local constancy of the original integral
+class on the full native fibre; restriction gives the original index-one
+statement. The original datum, positive weight, complete endpoints, actual
+moving tracks and selected parameter are unchanged. One original regularity
+selection supplies all required problems at once.
+
+Ten fresh roots, 60 rehashed compiled companions, an exhaustive nine-origin audit
+of 236 declarations (150 private), all 23 complete public types and independent
+original-contract/complete-packet review passed. The six pre-existing geometric
+modules are credited and unchanged. No manuscript correction is needed.
+[Proof and scope](evidence/continuation-class-constancy-577a/proof-map.md) ·
+[Complete accepted evidence](evidence/continuation-class-constancy-577a/accepted/README.md).
+
+The prerequisite correction replaces only the unused broader relative moving-label
+parent by the proved regularity selector. The original statement and assumptions
+remain verbatim. Only the target node and its five incident routes move to retain
+strict prerequisite ordering; all 790 other nodes, all 2332 other routes, the
+visual areas and header are preserved.
+
 ## Actual continuation caps and endpoint area corrections
 
 The actual continuation endpoint contribution constructs the full-product caps for the same one-way strips and the literal relative family at every nonnegative neck and both independent parameters. It retains the original datum, packet weight, selected families and base parameters, complete chord paths, charts and cuts. A common transverse reparametrization attaches those caps to a globally smooth finite window of the actual collared strip. The signed smooth ambient chain has exactly those three physical pieces, labelled sides and complete seam cancellation.
