@@ -51,69 +51,79 @@ constancy. The moving consumer fixes the original feature space and branes,
 and exposes literal map, full-end and physical-density readbacks.
 
 The source-bound independent mathematical review is recorded in
-`mathematical-review.md`; it reports no manuscript mismatch. The prospective
+`mathematical-review.md`; it reports no manuscript mismatch. The reviewed
 dependency correction in `dependency-review.md` replaces the broader relative
 moving-label prerequisite by the accepted regular-parameter selection actually
 used here. It preserves the original statement and assumptions and the final
-theorem's complete ancestor set. No graph or status change has yet been made.
+theorem's complete ancestor set. The original action is now Formalized. The dependency correction preserves the final theorem's complete ancestor set; all 164 distinct upstream actions used by this proof are Formalized.
 
 ## Verification and limits
 
-The exact ten-root hosted proof source is
-`0318bed02034cb3b7c20ec554aa084f38de1c51f`, checked against main
-`240b0bb997acdbdce7fed7211309aca7506bc1e6`.
-[Run 48230401036](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48230401036),
-attempt 1, completed successfully: incremental dependency checks, all ten fresh
-roots, exhaustive Audit, complete evidence packaging, original artifact upload,
-compatible cache save and portable checkpoint upload all passed. The exact
-source inventory is recorded in `current-proof-checkpoint.json`. All nine
-implementation sources are unchanged from the independently reviewed proof.
-Earlier unsuccessful attempts remain preserved as historical diagnostics.
+The exact proof source is `0318bed02034cb3b7c20ec554aa084f38de1c51f`,
+checked against `240b0bb997acdbdce7fed7211309aca7506bc1e6`.
+[Fresh run 48230401036](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48230401036),
+attempt 1, passed all ten roots under Lean 4.36.0 with warnings treated as errors.
+The complete packet was independently accepted by
+[review run 48235105906](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48235105906)
+at receiver source `5513b5df46ff17197eba5e112dcd8e95338b6f2c`.
 
-The complete original proof ZIP is artifact `16250272247`, 17,039,566 bytes,
-SHA256 `1dd27617d9ad477759151e04dd7489debd627b67b5e53125881219b0c40dd743`.
-Its measured 95-file uncompressed inventory is 686,993,178 bytes, including the
-entire fresh-driver and Audit transcripts. The scoped exporter storage bound
-was explicitly reviewed and enlarged to 2 GiB without changing source,
-compiler, receipt, companion, audit or compressed-size checks. The exact
-official run, job log, inventory and artifact metadata are saved under
-`run10-success/`. This compiler success is not yet independent acceptance.
+[Accepted evidence](accepted/README.md) preserves the complete original provider
+ZIP, manifest, compiler receipts, full inherited-import inventory, original
+authority records and entire Audit transcript. The original ZIP has 17,039,566
+bytes and SHA256 `1dd27617d9ad477759151e04dd7489debd627b67b5e53125881219b0c40dd743`.
+Its 95-file inventory totals 686,993,178 bytes. All 60 fresh output companions,
+356 imported-artifact hash entries and 18 actual freshly produced owned import
+relationships were checked. The compatible dependency cache was verified and
+reused, then saved for subsequent work.
 
-The original independent checker was then exercised on all 23 distinct full
-public type rows in the authenticated run9 console. Three types passed, fifteen
-exposed its incorrect parsing of comma-delimited bare universe constructor
-applications, and five exceeded its two-million-token resource bound. The
-largest complete type has 232,998,365 bytes and 37,505,227 nonwhitespace tokens.
-The primary Lean 4.36 sources confirm the universe-list grammar error.
-`original-parser-diagnostic/` preserves the complete diagnostic job log and
-measured per-type results. A strictly validating streaming parser is being
-implemented and independently reviewed. No type, constructor check, binder
-check, closed-type condition or original proof evidence will be omitted.
+The exhaustive audit covers 236 actual originating declarations across nine
+implementation modules: 150 private and 86 exported. Its 23 required public
+heads are nineteen theorems and four definitions. Eight public theorems come
+from the six reused geometric modules; the new attachment contributes eleven
+theorems and four definitions. Generated and private declarations are included
+recursively, with exactly `propext`, `Classical.choice`, and `Quot.sound`.
+Every required declaration's complete printed and raw type, origin, visibility,
+kind and closure are checked.
 
-The exhaustive Audit covers nine actual implementation origins and 23 public
-heads: nineteen theorems and four definitions. Every originating declaration,
-including private and generated declarations, is scanned recursively, with only
-`propext`, `Classical.choice`, and `Quot.sound` permitted. It retains complete
-printed and raw types, declaration kinds/origins/visibility, closed types,
-fresh output companions and exact compiler/source provenance. Final reviewed
-declaration counts await independent complete-packet acceptance.
+The independent checker initially rejected valid universe-list representations
+and exceeded its old token allowance. The source-reviewed repair uses typed
+streaming traversal and exact comma boundaries, retaining every constructor,
+binder, free-variable, metavariable and full-input check. Its separate actual
+validation passed 51 focused cases and all 23 complete types. Both original
+audit passes agree on every originating declaration. The largest type retains
+all 232,998,365 bytes, 37,505,227 tokens and 7,563,093 expression nodes. The full
+packet then passed the same repaired checker. No Lean theorem or mathematical
+hypothesis changed for this repair.
 
-The earlier lossless Audit-format repair removes generated indentation from
-both complete type renderings. Its exact-diff and primary-source reviews are
-saved in `audit-format-source-review.json`, `audit-format-root-review.json`,
-and the mathematical review. Superseded own runs 48221304845 and 48224765847
-were retired by the exact-ID/source-guarded controller run 48226743473. No peer
-run was selected. Compatible dependency artifacts were reused; run10 restored
-the verified run9 cache and produced another reusable checkpoint.
+The accepted original packet remains unchanged. The additional full Audit
+publication copy uses deterministic gzip and passed complete byte-for-byte
+round-trip validation. Earlier failed compiler, packaging and parser attempts
+remain recorded as historical diagnostics; none is represented as acceptance.
 
-The unchanged normal blueprint builder passed the integrated baseline in
-[run 48226490462](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48226490462).
-The baseline leaves this action Open. Main integrations preserve all peer
-sources, claims, the disc-continuity proof, conditional collared area-degree
-result and edge1615 reroute. Their exact disjoint path inventories are saved in
-the `integration-main-73f4a032` and `integration-main-240b0bb9` records.
+## Paper correspondence and dependencies
 
-No blueprint status promotion is made by this checkpoint. No moving-family
-construction, relative homotopy, continuation index comparison, energy bound,
-compactification, phase slice, disc gluing, or complete Jain conjecture proof
-is claimed here.
+The [source-bound mathematical review](mathematical-review.md) accepts the
+original contract. The [endpoint-convention review](endpoint-convention-review.md)
+records that the manuscript's negative end x is Lean's output at chordStart,
+and its positive end y is input at chordFinish. Thus the existing signed
+boundary is e_input - e_output = e_y - e_x. Full parametrized paths, signed
+integral labels and the physical moving equation are retained. No manuscript
+amendment is needed for this action.
+
+The four direct prerequisites are native-local-zeros, signed-classes,
+native-labelled-square and continuation-regularity. They and all 164 distinct
+upstream actions used by this proof are already Formalized. The fixed-K
+coefficient inclusion is supplied by existing accepted geometry. The broader
+relative K/H_tau label-family construction retains its separate Open status.
+The original action statement and assumptions are unchanged.
+
+The local dependency correction requires one target-node move and five incident
+route adjustments. Its exact 25 JSON edits preserve all 790 other node subtrees,
+all 2332 other edge subtrees, visual areas, panels and viewport. Four existing
+underpassing routes are recorded honestly in the preparation diagnostics. No
+crossing-free global layout or whole-project Lean compilation is claimed.
+
+This action does not establish continuation counts, weighted count identities,
+relative-family construction, geometric index comparison, an energy bound,
+compactification, phase slices, disc gluing, or the full Jain conjecture.
+Those obligations keep their individual statuses.
