@@ -101,7 +101,7 @@ theorem exists_normalized_shifted_reference_component_test
     intro he
     exact hn ((S.frame 0 (z.1 + r, z.2)).injective
       (he.trans (map_zero (S.frame 0 (z.1 + r, z.2))).symm))
-  exact JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlices.exists_normalized_componentPhaseTest
+  exact exists_normalized_componentPhaseTest
     hU hUi hf hz hne
 
 
