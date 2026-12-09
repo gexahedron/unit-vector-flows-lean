@@ -27,6 +27,24 @@ exhaustive axiom review, independent original-contract review, and independently
 verified real hosted artifacts. The synthetic exporter fixtures are not proof
 or acceptance evidence.
 
+## Concrete layout refinement after the initial review
+
+The initial geometry proposed below has been superseded by the separately
+prepared and reviewed candidate saved in `layout/`. Its centre is
+`(7570.00, -3862.07)`, delta `(+53.30, +227.11)`, on the existing sewing-weight
+and rigid-compactness row. It has 26.57 pt and 34.41 pt horizontal gaps to its
+neighbors. The final candidate reduces preserved edge underpasses from the
+initial proposal's eight to three, matching the original location's count.
+
+The unchanged renderer/order/input checks and full DAG/final-ancestor checks
+pass on isolated copies. Exactly the same one node and five incident edges
+change; every other node, edge and layout subtree remains identical. The new
+routes avoid every nonincident node with 2 pt padding. Root inspected the
+rendered local crop independently. See `layout/report.json`,
+`layout/exact-changes.json` and `layout/candidate.patch` for exact evidence and
+`layout/README.md` for guarded re-preparation against a fresh checkout.
+No actual blueprint change or proof-status promotion is made by this plan.
+
 ## Unchanged mathematical contract
 
 Original statement:
@@ -154,7 +172,7 @@ to avoid it.
 mathematical-structure change. Neither command is suitable for the requested
 bounded correction.
 
-## Candidate one-node adjustment
+## Initial candidate one-node adjustment (superseded)
 
 Move only the local-constancy action to:
 
