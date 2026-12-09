@@ -81,6 +81,10 @@ The reviewer also checked that `StageWeight` is part of the original retained se
 
 The reviewer independently checked the exact two-import change in `a03a1491b7bb7f3538fd748d1e579df2f7b04cff`. `Ordinary` privately imports all of `NativeSelectedStageZeroGeometry` and `NativeInterface.V2.Application`. The former's unchanged `boundaryEmbedding` wraps the original mixed-stage brane embedding; the latter's `graphBranes` is marked `@[no_expose]` and uses the original vertex parametrization. The new imports expose these existing definitions to the unchanged support-to-range boundary-trace proof. Both original boundary branes, every supplied state, all hypotheses and the complete theorem/proof body are preserved. Source-contract review passes at the updated Ordinary fingerprint. The preceding `913f0f0` run remains failed diagnostic evidence; acceptance still requires fresh compilation and the executed exhaustive audit of the repaired source.
 
+## Public projection and predicate qualification review
+
+Independently reviewed the actual two-file repair commit `72cb13092256916f752b9d8618344ba9cc824612`, against parent `153229c97d010cbff2bae8a581b671204ee78c6a`. Main and Consumer now name `SelectedWeight.StageWeight` explicitly at their three existing ordinary binders. This is the unchanged predicate defined in namespace `JainFirst.Unconditional.SelectedWeight` in `SelectedWeight/Interfaces.lean`, retained by the original selected packet as documented above; the qualification neither introduces a new predicate nor strengthens the selected-data requirement. In each Main proof, `dsimp only` reduces the leading target `let Q` before `intro d hd hz`, so `d` is the original measured source state. The unchanged projection `.2.2.2.1` is the smoothness component of the respective existing ordinary/local-S recovery theorem. The literal map, regional-zero premises, closed-strip domain, both boundary lines, and all-stage coverage including the empty stage are unchanged. This is source review only: failed run `48218655713` remains diagnostic-only, and acceptance requires a fresh successful build and the actual origin/axiom audit.
+
 ## Reviewed source fingerprints
 
 | File | SHA256 |
@@ -89,8 +93,8 @@ The reviewer independently checked the exact two-import change in `a03a1491b7bb7
 | `JainFirst/Unconditional/DiscSmoothRecovery/OrdinaryCore.lean` | `df66f9246d6f330ce76db4d6440dd77ee3ec4967a4be24f6de23b7ca65d93fca` |
 | `JainFirst/Unconditional/DiscSmoothRecovery/Ordinary.lean` | `9bc92e96a254e4fdc5973aa27ed9dfc0a0a5911813b4bd083a662b6b4156b713` |
 | `JainFirst/Unconditional/DiscNonlinear/CompletedTrineFaceWMeasuredZeroRegularity.lean` | `d10e52b075c55867dddc870ccc67db2579749e8337ebaf17624c6a1bd7991e77` |
-| `JainFirst/Unconditional/DiscSmoothRecovery/Main.lean` | `1ca12c5f4556560e4f45655861f46d490e8d743b4424d9892c808c245bd454e5` |
-| `JainFirst/Unconditional/DiscSmoothRecovery/Consumer.lean` | `f1f67804110e022c00513be0ab702c7fa19d868519509151dddb770db1e9b1b9` |
+| `JainFirst/Unconditional/DiscSmoothRecovery/Main.lean` | `8832caafc53311064405c0c71e4f0fb94b25c5f6423ae382e3b0380633dd599a` |
+| `JainFirst/Unconditional/DiscSmoothRecovery/Consumer.lean` | `fe4a74a20782a2e494f8a012c4249eca255c4674cf276bc0385870d9127ff912` |
 | `JainFirst/Unconditional/DiscSmoothRecovery/Audit.lean` | `62f1292f0d1a3bb97086e0294d892a5203544931d377e0ef7302987372c6f166` |
 | `ci/lean/contributions/disc-smooth-recovery-20261209-cae9.json` | `b4345af163dd71ab5b4813b42dc30592f91d212f1d58a51ae1c6ec257126c1fb` |
 | `blueprint/evidence/disc-smooth-recovery-cae9/original-action.json` | `54ac92d1b7a86148900c5bc6cf0e414993574888fd10f82d46fc774db84ae5d6` |
