@@ -39,6 +39,10 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
 
+attribute [local instance] movingAssemblyBaseNormedGroup movingAssemblyBaseNormedSpace
+  movingAssemblyFeatureNormedSpace movingAssemblyFeatureDerivativeNormedSpace
+  movingAssemblyJetNormedSpace movingAssemblyJetProper
+
 attribute [local instance] assemblyJetProper
 set_option maxHeartbeats 6200000
 set_option synthInstance.maxHeartbeats 240000
@@ -247,10 +251,14 @@ local notation "Base" => CobordismFixedBoundaryFeatures Fibre Amb
 
 variable {rW : ℝ} {hrW : 0 < rW} {W : NativeCylindricalTestWindow hrW}
   {forward : Bool}
-  {form : SmoothTwoForm IM Target}
-  {K : ContinuationData form} {lower upper : ChordInterval → Set Target}
-  {lowerBrane upperBrane : ChordInterval → BraneData IM Target}
-  {δ : ℝ} {P : StripData form} {L₀ L₁ : Set Target}
+  {form : SmoothTwoForm (ModelWithCorners.prod
+    (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+    (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {K : ContinuationData form} {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {lowerBrane upperBrane : ChordInterval → BraneData (ModelWithCorners.prod
+    (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+    (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {δ : ℝ} {P : StripData form} {L₀ L₁ : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
   {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {x y : HamiltonianChord P L₀ L₁}
   {C : ChordFlowCoordinates P L₀ L₁ x.val V}
@@ -413,11 +421,15 @@ local notation "Base" => CobordismFixedBoundaryFeatures Fibre Amb
 variable {rW : ℝ} {hrW : 0 < rW} {W : NativeCylindricalTestWindow hrW}
   {forward : Bool}
 
-variable {form : SmoothTwoForm (IM) (Target)}
-  {K : ContinuationData form} {lower upper : ChordInterval → Set (Target)}
-  {lowerBrane upperBrane : ChordInterval → BraneData (IM) (Target)}
+variable {form : SmoothTwoForm ((ModelWithCorners.prod
+    (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+    (sphereProductModel D))) ((CobordismFixedBoundaryAmbient (D → UnitSphere)))}
+  {K : ContinuationData form} {lower upper : ChordInterval → Set ((CobordismFixedBoundaryAmbient (D → UnitSphere)))}
+  {lowerBrane upperBrane : ChordInterval → BraneData ((ModelWithCorners.prod
+    (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+    (sphereProductModel D))) ((CobordismFixedBoundaryAmbient (D → UnitSphere)))}
   {δ : ℝ} {Pm Pp : StripData form}
-  {L₀m L₁m L₀p L₁p : Set (Target)}
+  {L₀m L₁m L₀p L₁p : Set ((CobordismFixedBoundaryAmbient (D → UnitSphere)))}
   {Wm Wp : Type} [NormedAddCommGroup Wm] [NormedSpace ℝ Wm]
   [NormedAddCommGroup Wp] [NormedSpace ℝ Wp]
   {Cm : ∀ x : HamiltonianChord Pm L₀m L₁m, ChordFlowCoordinates Pm L₀m L₁m x.val Wm}
