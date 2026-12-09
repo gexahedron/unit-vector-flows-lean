@@ -15,6 +15,8 @@ import os
 from pathlib import Path
 import subprocess
 import tarfile
+import shutil
+import tempfile
 
 ACTION = "continuation-maps--breaking-phase-slice"
 CONTRIBUTION = "ci/lean/contributions/continuation-physical-phase-20261209-0b33.json"
@@ -54,6 +56,86 @@ def scope(repo):
     return ci, plan
 
 
+def bootstrap(repo):
+    """Restore one pinned successful main checkpoint through unchanged ci.restore."""
+    ci, _ = scope(repo)
+    require(not os.environ.get("RESTORED_ACTIONS_CACHE_KEY"),
+            "Portable bootstrap is only for an actual Actions cache miss")
+    state = repo / ".lean-ci"
+    provenance = state / "phase-main-cache-provenance"
+    provenance.mkdir(exist_ok=False)
+    repository = "gexahedron/unit-vector-flows-lean"
+    source = "8dff0128950400292d98f16e584be93e058ac31e"
+    run_id = 48169698680
+    archive_sha = "3d6f3eb2457059362a4cea43697333472e2b4df61c75aff7db2b14aab979b051"
+    run = json.loads(subprocess.check_output(
+        ["gh", "api", f"repos/{repository}/actions/runs/{run_id}"], cwd=repo, text=True))
+    ci.write_json(provenance / "run.json", run)
+    require(run["id"] == run_id and run["head_sha"] == source
+            and run["head_branch"] == "main" and run["event"] == "push"
+            and run["path"] == ".github/workflows/lean-ci.yml"
+            and run["conclusion"] == "success" and run["run_attempt"] == 1
+            and run["head_repository"]["full_name"] == repository,
+            "Portable cache producer is not the pinned successful main run")
+    listing = json.loads(subprocess.check_output(
+        ["gh", "api", f"repos/{repository}/actions/runs/{run_id}/artifacts"],
+        cwd=repo, text=True))
+    ci.write_json(provenance / "artifacts.json", listing)
+    matches = [a for a in listing["artifacts"] if a["name"] == "lean-checkpoint-1"]
+    require(len(matches) == 1, "Pinned checkpoint artifact is absent or ambiguous")
+    artifact = matches[0]
+    require(artifact["id"] == 16223281123
+            and artifact["size_in_bytes"] == 3599096777
+            and artifact["digest"] == "sha256:c2d351c71d4fe6482ae076447b46f9e58688d7022c5d13c359dcbd321bcb581f"
+            and artifact["expired"] is False
+            and artifact["workflow_run"]["id"] == run_id
+            and artifact["workflow_run"]["head_sha"] == source,
+            "Pinned checkpoint artifact metadata differs")
+    # Account for the compressed archive before transferring it. The exact
+    # unpacked inventory is measured below, before the common restore mutates.
+    require(shutil.disk_usage(state).free > artifact["size_in_bytes"] + 6 * 1024**3,
+            "Insufficient disk for the pinned archive and initial headroom")
+    with tempfile.TemporaryDirectory(dir=state) as directory:
+        command = ["gh", "run", "download", str(run_id), "--repo", repository,
+                   "--name", "lean-checkpoint-1", "--dir", directory]
+        ci.write_json(provenance / "download-command.json", command)
+        with (provenance / "download.log").open("w") as stream:
+            subprocess.run(command, cwd=repo, check=True, stdout=stream, stderr=subprocess.STDOUT)
+        archive = Path(directory) / "checkpoint.tar.gz"
+        require(archive.stat().st_size == 3599096419 and digest(archive) == archive_sha,
+                "Pinned portable checkpoint body differs")
+        require((Path(directory) / "checkpoint.sha256").read_text().split()[0] == archive_sha,
+                "Original portable checksum sidecar differs")
+        count, unpacked = 0, 0
+        with tarfile.open(archive, "r|gz") as tar:
+            for member in tar:
+                count += 1
+                unpacked += member.size
+                require(unpacked <= 64 * 1024**3, "Checkpoint exceeds the common archive limit")
+                if member.name == "checkpoint.json":
+                    require(member.isfile() and member.size < 64 * 1024**2,
+                            "Invalid original checkpoint marker")
+                    marker = json.load(tar.extractfile(member))
+                    ci.write_json(provenance / "checkpoint.json", marker)
+        require(count == 101477, "Pinned checkpoint inventory count differs")
+        resource_plan = {"archive_bytes": archive.stat().st_size,
+                         "unpacked_bytes": unpacked, "member_count": count,
+                         "free_bytes": shutil.disk_usage(state).free,
+                         "future_headroom_bytes": 6 * 1024**3}
+        ci.write_json(provenance / "resource-plan.json", resource_plan)
+        require(resource_plan["free_bytes"] >= unpacked + resource_plan["future_headroom_bytes"],
+                "Insufficient disk for verified staging and subsequent proof work")
+        # No source, recipe, receipt or common guard is changed. The original
+        # complete inventory and ABI checks run before its cache is installed.
+        ci.restore(repo, state, archive, archive_sha)
+    ci.write_json(provenance / "restored.json", {
+        "producer_run": run_id, "producer_source": source, "artifact_id": artifact["id"],
+        "archive_sha256": archive_sha, "identity": ci.identity(repo),
+        "actual_actions_cache_key": os.environ.get("RESTORED_ACTIONS_CACHE_KEY"),
+        "acceptance": "compatible-dependency-progress-only-owned-fresh-checks-still-required"})
+    print("Pinned main checkpoint restored; owned fresh checks remain required", flush=True)
+
+
 def pack(repo):
     ci, plan = scope(repo)
     state = repo / ".lean-ci"
@@ -84,6 +166,12 @@ def pack(repo):
         if relative.parts[0] == "strict" and "/".join(relative.parts[1:]) not in allowed:
             continue
         files["run/" + relative.as_posix()] = path
+    provenance = state / "phase-main-cache-provenance"
+    if provenance.exists():
+        for path in sorted(provenance.rglob("*")):
+            require(not path.is_symlink(), "Cache provenance must not contain links")
+            if path.is_file():
+                files["cache-provenance/" + path.relative_to(provenance).as_posix()] = path
     for module in plan["roots"]:
         path = ci.module_source(repo, module)
         files["source/" + path.relative_to(repo).as_posix()] = path
@@ -130,12 +218,14 @@ def pack(repo):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("scope", "pack"))
+    parser.add_argument("mode", choices=("scope", "bootstrap", "pack"))
     args = parser.parse_args()
     repo = Path.cwd().resolve()
     if args.mode == "scope":
         _, plan = scope(repo)
         print(json.dumps({"action": ACTION, "roots": plan["roots"], "audits": plan["audits"]}))
+    elif args.mode == "bootstrap":
+        bootstrap(repo)
     else:
         pack(repo)
 
