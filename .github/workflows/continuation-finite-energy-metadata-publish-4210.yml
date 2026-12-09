@@ -1,0 +1,44 @@
+name: Publish reviewed continuation finite-energy metadata (4210)
+
+on:
+  push:
+    branches:
+      - codex/continuation-finite-energy-metadata-20261209-4210
+    paths:
+      - 'docs/validation/continuation-finite-energy-4210/publication-payload/**'
+      - 'tools/lean/continuation_finite_energy_metadata_publish_4210.py'
+      - '.github/workflows/continuation-finite-energy-metadata-publish-4210.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: continuation-finite-energy-metadata-publish-4210
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/continuation-finite-energy-metadata-20261209-4210'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the exact isolated publication commit
+        uses: actions/checkout@v4
+        with:
+          repository: gexahedron/unit-vector-flows-lean
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: true
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/continuation-finite-energy-metadata-publish-4210.yml
+            /tools/lean/continuation_finite_energy_metadata_publish_4210.py
+            /docs/validation/continuation-finite-energy-4210/publication-payload/*
+            /blueprint/atomic/catalogue.json
+            /blueprint/coordination.md
+            /blueprint/dependency_graph.svg
+            /blueprint/evidence/complete-source-audit.json
+            /blueprint/index.html
+            /blueprint/milestones.json
+      - name: Publish only the six exact reviewed metadata files
+        run: python3 tools/lean/continuation_finite_energy_metadata_publish_4210.py
