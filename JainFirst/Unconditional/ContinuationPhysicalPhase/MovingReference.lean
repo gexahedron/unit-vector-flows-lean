@@ -130,13 +130,19 @@ theorem exists_negative_moving_physical_reference (hu : u.Nonstationary) :
       (cobordismFixedBoundary_fullAmbientInclusion D) u (-R₀)
       (isOpen_componentPhaseWindow B) (componentPhaseWindow_subset_openStrip B) hc hz₀ hn
   obtain ⟨χ, hχsource, hχ⟩ := exists_augmentedTubeChart S
+  have hshift : (fun z : Point ↦ (z.1 + -R₀, z.2)) = negativeEndPoint R₀ := by
+    funext z
+    exact Prod.ext (sub_eq_add_neg z.1 R₀).symm rfl
   refine ⟨B, hB, z₀, hz₀, hn, R₀, hR₀, hlarge, χ, J, ?_, hχ,
     hJS, hJnonneg, ?_, ?_, ?_, ?_⟩
   · exact hχsource.trans (congrArg (fun r : ℝ ↦ openStrip ×ˢ ball (0 : Fibre) r)
       (T.frames R₀ hR₀).tube_radius)
-  · simpa only [negativeEndPoint, sub_eq_add_neg] using hJone
-  · simpa only [negativeEndPoint, sub_eq_add_neg] using hJsmooth
-  · simpa only [negativeEndPoint, sub_eq_add_neg] using hJcompact
+  · rw [← hshift]
+    exact hJone
+  · rw [← hshift]
+    exact hJsmooth
+  · rw [← hshift]
+    exact hJcompact
   · intro R hR z hz
     exact negative_moving_reference_centre T (hR₀.trans hR) (hlarge.trans hR) hz
 
